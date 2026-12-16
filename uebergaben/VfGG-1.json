@@ -473,6 +473,6 @@
   "| [`VfGG/Enthebung.lean`](AustrianLawLean/VfGG/Enthebung.lean) | § 10 VfGG (Enthebung: Gründe, Einleitung, vorläufige Enthebung, Zweidrittelmehrheit in zwei Lesarten) | `litB_wie_art147`, `mehrheit_lesarten`, `lesart_alle_strenger` |",
   "| [`VfGG/Ausschluss.lean`](AustrianLawLean/VfGG/Ausschluss.lean) | § 12 VfGG (Ausschluss und Ablehnung von Mitgliedern) | `keine_ablehnung`, `ausgeschlossen_ja_schlaegt_offen`, `abs5_beispiele` |",
   "| [`VfGG/Schriftsaetze.lean`](AustrianLawLean/VfGG/Schriftsaetze.lean) | §§ 14a, 17, 18 VfGG (elektronische Einbringung, Haftung, Anwaltspflicht, Behandlung der Schriftsätze) | `verstoss_ist_mangel`, `anwaltspflicht_ausnahmen`, `behandlung_beispiele` |",
-  "| [`VfGG/Entscheidungsform.lean`](AustrianLawLean/VfGG/Entscheidungsform.lean) | §§ 19, 19a, 20, 20a VfGG (Entscheidung ohne Verhandlung, Schranke nach Vorlage, einstweiliger Rechtsschutz, Zuständigkeit, Akteneinsicht), RS0120947 | `mandatsverlust_immer_verhandlung`, `antrag_noetig`, `vorher_ausgenommen_gesperrt` |"
+  "| [`VfGG/Entscheidungsform.lean`](AustrianLawLean/VfGG/Entscheidungsform.lean) | §§ 19, 19a, 20, 20a VfGG (Entscheidung ohne Verhandlung, Schranke nach Vorlage, einstweiliger Rechtsschutz, Zuständigkeit, Akteneinsicht), RS0120947 | `mandatsverlust_aktenlage_unerheblich`, `antrag_noetig`, `vorher_ausgenommen_gesperrt` |"
  ]
 }

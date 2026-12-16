@@ -54,8 +54,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 16. Dezember 2026 (RIS Justiz, `ris.py judikatur`, mit Text, erste zehn Treffer je Paragraph): § 19 VfGG ein Treffer, §§ 19a, 20 und 20a VfGG ohne Treffer (das heißt nur, dass unter der Norm „VfGG §n“ im
 RIS (Justiz) nichts verzeichnet ist). VwGH und VfGH: nicht abgefragt.
 
-* **RS0120947** (`ECLI:AT:AUSL000:1996:RS0120947`, Rechtssatz der Europäischen Kommission für Menschenrechte, Bsw16717/90 und Bsw32636/96, 21. 3. 2002; unter den Normen des Rechtssatzes steht „VfGG §19 Abs4“): »Da der österreichiche VfGH mündliche Verhandlungen nur auf Antrag einer Partei durchführt, ist bei Fehlen eines solchen Antrages Verzicht der Partei auf die mündliche Verhandlung anzunehmen. Wenn im gegenständlichen Fall (Individualbeschwerde wegen Witwerpension) kein öffentliches Interesse an der Durchführung einer mündlichen Verhandlung besteht, verletzt die Unterlassung einer solchen nicht Art 6 Abs 1 MRK.«
-  Eingeordnet: Der Rechtssatz beschreibt die Praxis des VfGH zum Absehen von der Verhandlung und beurteilt sie am Maßstab des Art 6 Abs 1 EMRK; er stammt nicht vom VfGH.
+* **RS0120947** (`ECLI:AT:AUSL000:1996:RS0120947`, im RIS-Zwischenspeicher als Rechtssatz der Europäischen Kommission für Menschenrechte geführt, Bsw16717/90 und Bsw32636/96, Datum 21. 3. 2002; unter den Normen des Rechtssatzes steht „VfGG §19 Abs4“, daneben aber auch drei Normen des Mediengesetzes, die zum Inhalt nicht passen): »Da der österreichiche VfGH mündliche Verhandlungen nur auf Antrag einer Partei durchführt, ist bei Fehlen eines solchen Antrages Verzicht der Partei auf die mündliche Verhandlung anzunehmen. Wenn im gegenständlichen Fall (Individualbeschwerde wegen Witwerpension) kein öffentliches Interesse an der Durchführung einer mündlichen Verhandlung besteht, verletzt die Unterlassung einer solchen nicht Art 6 Abs 1 MRK.«
+  Eingeordnet (mit Vorbehalt): Die Zuordnung zu § 19 Abs 4 beruht allein auf der Normenliste des Rechtssatzes; wegen der Mediengesetz-Normen gehört die Liste vermutlich zu mehreren Rechtssätzen derselben Kette. Die Angabe der Herkunft (Kommission, Datum 2002) übernimmt das Modell aus dem Zwischenspeicher, ohne sie geprüft zu haben. Der Rechtssatz beschreibt die Praxis des VfGH zum Absehen von der Verhandlung und beurteilt sie am Maßstab des Art 6 Abs 1 EMRK; er stammt, soweit die Herkunftsangabe stimmt, nicht vom VfGH.
   Er geht über den Wortlaut des geltenden § 19 Abs 4 Satz 1 hinaus (kein Parteiantrag im Text). Ob § 19 Abs 4 zur Zeit der Entscheidung (2002) gleich lautete, wurde nicht geprüft.
 
 ## Spannungen
@@ -66,6 +66,7 @@ rechnet nach dem geltenden Wortlaut und führt den Parteiantrag nicht (`verhandl
 
 **Wortlautfragen:**
 
+* § 19 Abs 4 Satz 2 nimmt Anträge auf Mandatsverlust vom Absehen aus; § 19 Abs 3 Z 4 (klargestellte Rechtsfrage, Beschluss ohne Verhandlung) hat keine solche Ausnahme. Ob ein Antrag auf Mandatsverlust nach Z 4 ohne Verhandlung beschlossen werden darf, sagt der Text nicht ausdrücklich; das Modell wendet die Z 4 nach ihrem Wortlaut („Rechtssachen“) an.
 * § 19 Abs 1 nimmt die Erkenntnisse nach „§ 10, § 36d, § 92 und § 93 in Verbindung mit § 92“ von der Verhandlung aus; ob § 93 für sich genommen ebenfalls ausgenommen ist, sagt der Text nicht (nur „in Verbindung mit § 92“). Das Modell
   führt § 93 nicht als eigenen Ausnahmefall.
 * § 20 Abs 2 regelt die Ab- oder Zurückweisung eines Antrags auf Verfahrenshilfe nur für den Fall, dass der Gerichtshof nicht versammelt ist (Präsident auf Antrag des Referenten); für den versammelten Gerichtshof sagt der Satz
@@ -76,8 +77,9 @@ rechnet nach dem geltenden Wortlaut und führt den Parteiantrag nicht (`verhandl
 
 * **Das Erkenntnis folgt in der Regel einer öffentlichen mündlichen Verhandlung (`verhandlung`):** Ausgenommen sind die Erkenntnisse nach § 10, § 36d und § 92; für Beschlüsse nach Abs 3 gilt die nichtöffentliche Sitzung ohne Verhandlung
   auf Antrag des Referenten (`ohneVerhandlungBeschliessbar`); beim Absehen nach Abs 4 steht es im Ermessen des Gerichtshofes (`imErmessen`), wenn die Aktenlage nichts mehr erwarten lässt.
-* **Mandatsverlust verlangt immer die Verhandlung (`mandatsverlust_immer_verhandlung`):** Das Absehen nach Abs 4 gilt nicht bei Anträgen auf Mandatsverlust nach Art 141 Abs 1 lit c B-VG.
-* **Die klargestellte Rechtsfrage ist eine Wertung (`beschlussOhneVerhandlung`):** Z 4 greift nur bei „ja“; „offen“ lässt die Form offen.
+* **Mandatsverlust: kein Absehen nach Abs 4 (`mandatsverlust_aktenlage_unerheblich`):** Das Absehen nach Abs 4 gilt nicht bei Anträgen auf Mandatsverlust nach Art 141 Abs 1 lit c B-VG; die Aktenlage ist dort unerheblich. Abs 3 Z 4 kennt diese Ausnahme nicht; das Modell lässt die Z 4 auch beim Mandatsverlust gelten (Spannung unten).
+* **Die klargestellte Rechtsfrage ist eine Wertung neben dem Gegenstand (`beschlussOhneVerhandlung`):** Z 4 greift nur bei „ja“; „offen“ lässt die Form offen. Die Beschlüsse nach Abs 3 Z 1 bis 3 brauchen keine Verhandlung (`verhandlung`).
+* **Zustellung des Vorlagebeschlusses (`vorlagebeschlussZugestellt`):** Der Beschluss, dem EuGH eine Frage vorzulegen, ist den Parteien zuzustellen (§ 19a Abs 1 Satz 1); eine Frist nennt der Satz nicht.
 * **Die Schranke nach der Vorlage endet mit der Vorabentscheidung (`schrankeNachVorlage`):** Zwischen Vorlage und Vorabentscheidung dürfen nur Handlungen und Entscheidungen erfolgen, die durch die Vorabentscheidung nicht beeinflusst werden können,
   oder die die Frage nicht abschließend regeln und keinen Aufschub gestatten; vor der Vorlage und nach der Vorabentscheidung gibt es diese Schranke nicht.
 * **Zurückziehung (`zurueckziehenPflicht`):** Das Ersuchen ist zurückzuziehen, wenn die Vorabentscheidung noch nicht ergangen ist und der Gerichtshof die Bestimmung nicht mehr anwendet.
@@ -93,13 +95,12 @@ rechnet nach dem geltenden Wortlaut und führt den Parteiantrag nicht (`verhandl
 
 ## Mutationstest
 
-`tools/mutiere.py`: 43 Mutanten, 38 gültig, 36 getötet, 2 überlebt, 5 ungültig. Beide Überlebenden vertauschen Argumente von `Wertung.oder`/`Wertung.und` (gleichwertig).
+`tools/mutiere.py`: 51 Mutanten, 45 gültig, 42 getötet, 3 überlebt, 6 ungültig. Alle drei Überlebenden vertauschen Argumente von `Wertung.oder`/`Wertung.und` (gleichwertig). `mandatsverlust_aktenlage_unerheblich` hat keinen brechenden Mutanten: Der Satz hält die Unabhängigkeit von einem Parameter fest, und kein Mutant führt die Abhängigkeit ein.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p19/abs2: Formvorschrift (Verkündung und Ausfertigung „im Namen der Republik“) ohne prüfbare Voraussetzung oder Rechtsfolge.
 * @nicht-modelliert p19/abs4/satz3: Anmerkung (Abs. 5 aufgehoben durch BGBl. I Nr. 92/2014), keine geltende Regel.
-* @nicht-modelliert p19a/abs1/satz1: Zustellung des Vorlagebeschlusses an die Parteien: Pflicht ohne Frist und Rechtsfolge; die Zustellung selbst regelt das ZustG.
 * @nicht-modelliert p20/abs3: Aufzählung der Beweisbefugnisse des Referenten (Vernehmung, Augenschein, Urkunden, Akten, Auskünfte) ohne Voraussetzung, Frist oder Grenze.
 * @nicht-modelliert p20/abs5: Befugnis des Referenten, Erhebungen selbst durchzuführen oder darum zu ersuchen, ohne Voraussetzung oder messbare Größe.
 * @nicht-modelliert p20/abs6: Beglaubigung der Ausfertigungen durch die Kanzlei mit dem Vermerk „Für die Richtigkeit der Ausfertigung“: Formvorschrift ohne Rechenregel.
@@ -127,8 +128,6 @@ inductive Gegenstand where
   | zurueckweisung
   /-- Einstellung wegen Zurücknahme oder Klaglosstellung (§ 86; Abs 3 Z 3). -/
   | einstellung
-  /-- Entscheidung in Rechtssachen, in denen die Rechtsfrage durch die bisherige Rechtsprechung genügend klargestellt ist (Abs 3 Z 4; Wertung). -/
-  | klargestellteRechtsfrage (klargestellt : Wertung)
   /-- Antrag auf Mandatsverlust nach Art 141 Abs 1 lit c B-VG. -/
   | mandatsverlust
   /-- Jedes andere Erkenntnis. -/
@@ -136,7 +135,8 @@ inductive Gegenstand where
   deriving DecidableEq, Repr
 
 /-- **§ 19 Abs 3:** Ohne weiteres Verfahren und ohne vorangegangene Verhandlung können in nichtöffentlicher Sitzung auf Antrag des Referenten beschlossen werden: die Ablehnung der Behandlung (Z 1), die Zurückweisung aus den Gründen
-der Z 2, die Einstellung (Z 3) und die Entscheidung bei klargestellter Rechtsfrage (Z 4, Wertung).
+der Z 2, die Einstellung (Z 3) und die Entscheidung in Rechtssachen, in denen die Rechtsfrage durch die bisherige Rechtsprechung genügend klargestellt ist (Z 4); die Z 4 ist eine Wertung
+(`rechtsfrageKlargestellt`), die neben dem Gegenstand steht und bei jedem Gegenstand außer den Fällen der Z 1 bis 3 gilt.
 @key p19/abs3/satz1
 @key p19/abs3/z1
 @key p19/abs3/z2/satz1
@@ -147,24 +147,24 @@ der Z 2, die Einstellung (Z 3) und die Entscheidung bei klargestellter Rechtsfra
 @key p19/abs3/z2/lite
 @key p19/abs3/z3
 @key p19/abs3/z4 -/
-def beschlussOhneVerhandlung : Gegenstand → Wertung
+def beschlussOhneVerhandlung (g : Gegenstand) (rechtsfrageKlargestellt : Wertung) : Wertung :=
+  match g with
   | .ablehnungDerBehandlung => .ja
   | .zurueckweisung => .ja
   | .einstellung => .ja
-  | .klargestellteRechtsfrage w => w
-  | _ => .nein
+  | _ => rechtsfrageKlargestellt
 
 /-- Ob ein Beschluss ohne Verhandlung auch tatsächlich ergehen darf: Voraussetzung ist der Antrag des Referenten (Abs 3 Satz 1). -/
-def ohneVerhandlungBeschliessbar (g : Gegenstand) (antragReferent : Bool) : Wertung :=
-  if antragReferent then beschlussOhneVerhandlung g else .nein
+def ohneVerhandlungBeschliessbar (g : Gegenstand) (rechtsfrageKlargestellt : Wertung) (antragReferent : Bool) : Wertung :=
+  if antragReferent then beschlussOhneVerhandlung g rechtsfrageKlargestellt else .nein
 
 /-- Ob eine mündliche Verhandlung erforderlich ist. -/
 inductive Verhandlung where
   /-- Eine öffentliche mündliche Verhandlung ist erforderlich (Abs 1). -/
   | erforderlich
-  /-- Keine Verhandlung nötig (Ausnahme nach Abs 1 oder Beschluss nach Abs 3). -/
+  /-- Keine Verhandlung nötig (Ausnahme nach Abs 1 oder Beschluss nach Abs 3 Z 1 bis 3). -/
   | nichtErforderlich
-  /-- Der Gerichtshof kann nach Abs 4 von der Verhandlung absehen (Ermessen). -/
+  /-- Der Gerichtshof kann nach Abs 4 von der Verhandlung absehen oder nach Abs 3 Z 4 ohne sie beschließen (Ermessen). -/
   | imErmessen
   /-- Es hängt von einer offenen Wertung ab. -/
   | offen
@@ -172,21 +172,25 @@ inductive Verhandlung where
 
 /-- **§ 19 Abs 1 und 4:** Erkenntnisse werden nach öffentlicher mündlicher Verhandlung geschöpft, ausgenommen die nach § 10, § 36d und § 92 (Abs 1) und die Beschlüsse nach Abs 3 (die nichtöffentlich ergehen, wenn der Referent
 beantragt: eigene Prüfung). Der Gerichtshof kann von der mündlichen Verhandlung absehen, wenn die Schriftsätze und Akten erkennen lassen, dass die mündliche Erörterung eine weitere Klärung nicht erwarten lässt
-(`aktenlageLaesstNichtsErwarten`, Wertung), außer bei Anträgen auf Mandatsverlust.
+(`aktenlageLaesstNichtsErwarten`, Wertung), außer bei Anträgen auf Mandatsverlust (dort bleibt nur Abs 3 Z 4, `rechtsfrageKlargestellt`, ohne Beschränkung im Text).
 @key p19/abs1
 @key p19/abs4/satz1
 @key p19/abs4/satz2 -/
-def verhandlung (g : Gegenstand) (aktenlageLaesstNichtsErwarten : Wertung) : Verhandlung :=
+def verhandlung (g : Gegenstand) (rechtsfrageKlargestellt aktenlageLaesstNichtsErwarten : Wertung) : Verhandlung :=
+  let ausWertung (w : Wertung) : Verhandlung :=
+    match w with
+    | .ja => .imErmessen
+    | .nein => .erforderlich
+    | .offen => .offen
   match g with
   | .enthebungNach10 => .nichtErforderlich
   | .erkenntnisNach36d => .nichtErforderlich
   | .erkenntnisNach92 => .nichtErforderlich
-  | .mandatsverlust => .erforderlich
-  | _ =>
-    match aktenlageLaesstNichtsErwarten with
-    | .ja => .imErmessen
-    | .nein => .erforderlich
-    | .offen => .offen
+  | .ablehnungDerBehandlung => .nichtErforderlich
+  | .zurueckweisung => .nichtErforderlich
+  | .einstellung => .nichtErforderlich
+  | .mandatsverlust => ausWertung rechtsfrageKlargestellt
+  | .sonstigesErkenntnis => ausWertung (Wertung.oder rechtsfrageKlargestellt aktenlageLaesstNichtsErwarten)
 
 /-! ## Vorabentscheidung (§ 19a) und einstweiliger Rechtsschutz (§ 20a) -/
 
@@ -201,6 +205,12 @@ inductive Schranke where
   /-- Die Antwort hängt von offenen Wertungen ab. -/
   | offen
   deriving DecidableEq, Repr
+
+/-- **§ 19a Abs 1 Satz 1:** Beschlüsse, dem Gerichtshof der Europäischen Union eine Frage zur Vorabentscheidung vorzulegen, sind den Parteien zuzustellen. `ja`: der Vorlagebeschluss
+ist allen Parteien zugestellt; `nein`: nicht (die Pflicht ist verletzt); andere Beschlüsse regelt der Satz nicht (`offen`). Eine Frist nennt der Satz nicht.
+@key p19a/abs1/satz1 -/
+def vorlagebeschlussZugestellt (istVorlagebeschluss zugestelltAnAlleParteien : Bool) : Wertung :=
+  if istVorlagebeschluss then Wertung.ofBool zugestelltAnAlleParteien else .offen
 
 /-- **§ 19a Abs 1 Satz 2:** Hat der Gerichtshof beschlossen, dem Gerichtshof der Europäischen Union eine Frage vorzulegen, darf er bis zum Einlangen der Vorabentscheidung nur Handlungen, Anordnungen und Entscheidungen vornehmen, die durch die
 Vorabentscheidung nicht beeinflusst werden können oder die die Frage nicht abschließend regeln und keinen Aufschub gestatten.
@@ -298,33 +308,45 @@ def akteneinsicht (vorherAusgenommen : Bool) (v : Verlangen) : Einsicht :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Beschluss ohne Verhandlung: alle Gegenstände; nur die Z 4 hängt von der Wertung ab. -/
+/-- Beschluss ohne Verhandlung: Z 1 bis 3 immer; bei allen anderen Gegenständen (auch beim Mandatsverlust) hängt es allein von der Wertung der Z 4 ab. -/
 theorem beschluss_beispiele :
-    beschlussOhneVerhandlung .ablehnungDerBehandlung = .ja ∧ beschlussOhneVerhandlung .zurueckweisung = .ja ∧
-    beschlussOhneVerhandlung .einstellung = .ja ∧ beschlussOhneVerhandlung (.klargestellteRechtsfrage .ja) = .ja ∧
-    beschlussOhneVerhandlung (.klargestellteRechtsfrage .nein) = .nein ∧ beschlussOhneVerhandlung (.klargestellteRechtsfrage .offen) = .offen ∧
-    beschlussOhneVerhandlung .sonstigesErkenntnis = .nein ∧ beschlussOhneVerhandlung .mandatsverlust = .nein ∧
-    beschlussOhneVerhandlung .enthebungNach10 = .nein ∧ beschlussOhneVerhandlung .erkenntnisNach36d = .nein ∧
-    beschlussOhneVerhandlung .erkenntnisNach92 = .nein := by decide
+    beschlussOhneVerhandlung .ablehnungDerBehandlung .nein = .ja ∧ beschlussOhneVerhandlung .zurueckweisung .nein = .ja ∧
+    beschlussOhneVerhandlung .einstellung .nein = .ja ∧ beschlussOhneVerhandlung .sonstigesErkenntnis .ja = .ja ∧
+    beschlussOhneVerhandlung .sonstigesErkenntnis .nein = .nein ∧ beschlussOhneVerhandlung .sonstigesErkenntnis .offen = .offen ∧
+    beschlussOhneVerhandlung .mandatsverlust .ja = .ja ∧ beschlussOhneVerhandlung .mandatsverlust .nein = .nein ∧
+    beschlussOhneVerhandlung .enthebungNach10 .nein = .nein ∧ beschlussOhneVerhandlung .erkenntnisNach36d .ja = .ja ∧
+    beschlussOhneVerhandlung .erkenntnisNach92 .offen = .offen := by decide
 
 /-- Ohne Antrag des Referenten kein Beschluss ohne Verhandlung. -/
-theorem antrag_noetig (g : Gegenstand) : ohneVerhandlungBeschliessbar g false = .nein := rfl
+theorem antrag_noetig (g : Gegenstand) (w : Wertung) : ohneVerhandlungBeschliessbar g w false = .nein := rfl
 
 /-- Mit Antrag gilt die Liste des Abs 3. -/
 theorem antrag_beispiele :
-    ohneVerhandlungBeschliessbar .zurueckweisung true = .ja ∧ ohneVerhandlungBeschliessbar .zurueckweisung false = .nein ∧
-    ohneVerhandlungBeschliessbar .sonstigesErkenntnis true = .nein ∧ ohneVerhandlungBeschliessbar (.klargestellteRechtsfrage .offen) true = .offen := by decide
+    ohneVerhandlungBeschliessbar .zurueckweisung .nein true = .ja ∧ ohneVerhandlungBeschliessbar .zurueckweisung .ja false = .nein ∧
+    ohneVerhandlungBeschliessbar .sonstigesErkenntnis .nein true = .nein ∧ ohneVerhandlungBeschliessbar .sonstigesErkenntnis .offen true = .offen ∧
+    ohneVerhandlungBeschliessbar .mandatsverlust .ja true = .ja := by decide
 
-/-- Verhandlung: die Ausnahmen des Abs 1, das Absehen nach Abs 4 und der Mandatsverlust. -/
+/-- Verhandlung: die Ausnahmen des Abs 1, die Beschlüsse nach Abs 3 Z 1 bis 3, das Absehen nach Abs 4 und der Mandatsverlust (nur Z 4, nicht die Aktenlage). -/
 theorem verhandlung_beispiele :
-    verhandlung .enthebungNach10 .nein = .nichtErforderlich ∧ verhandlung .erkenntnisNach36d .ja = .nichtErforderlich ∧
-    verhandlung .erkenntnisNach92 .offen = .nichtErforderlich ∧ verhandlung .sonstigesErkenntnis .ja = .imErmessen ∧
-    verhandlung .sonstigesErkenntnis .nein = .erforderlich ∧ verhandlung .sonstigesErkenntnis .offen = .offen ∧
-    verhandlung .mandatsverlust .ja = .erforderlich ∧ verhandlung .mandatsverlust .nein = .erforderlich ∧
-    verhandlung .mandatsverlust .offen = .erforderlich := by decide
+    verhandlung .enthebungNach10 .nein .nein = .nichtErforderlich ∧ verhandlung .erkenntnisNach36d .nein .ja = .nichtErforderlich ∧
+    verhandlung .erkenntnisNach92 .nein .offen = .nichtErforderlich ∧ verhandlung .ablehnungDerBehandlung .nein .nein = .nichtErforderlich ∧
+    verhandlung .zurueckweisung .nein .nein = .nichtErforderlich ∧ verhandlung .einstellung .nein .nein = .nichtErforderlich ∧
+    verhandlung .sonstigesErkenntnis .nein .ja = .imErmessen ∧ verhandlung .sonstigesErkenntnis .nein .nein = .erforderlich ∧
+    verhandlung .sonstigesErkenntnis .nein .offen = .offen ∧ verhandlung .sonstigesErkenntnis .ja .nein = .imErmessen ∧
+    verhandlung .sonstigesErkenntnis .offen .nein = .offen ∧ verhandlung .sonstigesErkenntnis .offen .ja = .imErmessen ∧
+    verhandlung .mandatsverlust .nein .ja = .erforderlich ∧ verhandlung .mandatsverlust .nein .nein = .erforderlich ∧
+    verhandlung .mandatsverlust .ja .nein = .imErmessen ∧ verhandlung .mandatsverlust .offen .ja = .offen := by decide
 
-/-- Beim Mandatsverlust gilt die Verhandlungspflicht ohne Rücksicht auf die Aktenlage. -/
-theorem mandatsverlust_immer_verhandlung (w : Wertung) : verhandlung .mandatsverlust w = .erforderlich := rfl
+/-- Beim Mandatsverlust ist die Aktenlage unerheblich (Abs 4 Satz 2); ohne klargestellte Rechtsfrage ist die Verhandlung erforderlich. -/
+theorem mandatsverlust_aktenlage_unerheblich (r a b : Wertung) : verhandlung .mandatsverlust r a = verhandlung .mandatsverlust r b := rfl
+
+/-- Der Mandatsverlust ohne klargestellte Rechtsfrage verlangt die Verhandlung, was auch die Aktenlage ergibt. -/
+theorem mandatsverlust_ohne_z4 (a : Wertung) : verhandlung .mandatsverlust .nein a = .erforderlich := rfl
+
+/-- Zustellung des Vorlagebeschlusses: ja, nein, und für andere Beschlüsse nichts geregelt. -/
+theorem vorlagebeschluss_beispiele :
+    vorlagebeschlussZugestellt true true = .ja ∧ vorlagebeschlussZugestellt true false = .nein ∧
+    vorlagebeschlussZugestellt false true = .offen ∧ vorlagebeschlussZugestellt false false = .offen := by decide
 
 /-- Schranke nach Vorlage: keine ohne Vorlage und nach Eingang der Vorabentscheidung; dazwischen erlaubt, untersagt oder offen je nach den Wertungen; „nicht beeinflussbar“ allein genügt;
 die zweite Alternative verlangt beide Teile. -/

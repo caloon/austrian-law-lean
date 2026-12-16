@@ -41,10 +41,10 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 **Wortlautfragen:**
 
 * **Wovon sind „zwei Dritteln der Mitglieder“ zu rechnen (Abs 4 Satz 1)?** Vom Gerichtshof mit allen 14 Mitgliedern oder von den an der Entscheidung mitwirkenden Stimmführern (mit Ersatzmitgliedern)?
-  Der Text sagt „der Mitglieder“; das Modell rechnet beide Lesarten (`mehrheitAllerMitglieder`, `mehrheitMitwirkender`) und sagt `offen`, wo sie auseinandergehen
+  Der Text sagt „der Mitglieder“; das Modell rechnet beide Lesarten (`mehrheitErreicht`: Basis alle Mitglieder oder die Mitwirkenden, beides mit `zweidrittel`) und sagt `offen`, wo sie auseinandergehen
   (`mehrheitErreicht`; Beispiel: neun von dreizehn Mitwirkenden).
-* **Gilt die Zweidrittelmehrheit auch für die Feststellung nach lit b?** Satz 1 spricht von einem Erkenntnis „nach Abs. 1“; Satz 2 sagt, die Feststellung nach lit b „steht einem Erkenntnis auf
-  Enthebung vom Amt gleich“. Ob damit auch das Mehrheitserfordernis gilt, sagt der Text nicht ausdrücklich (`mehrheitErforderlich`: `offen` für lit b).
+* **Gilt die Zweidrittelmehrheit auch für die Feststellung nach lit b?** Satz 1 spricht von einem Erkenntnis „nach Abs. 1“, und lit b ist Teil von Abs 1; Satz 2 sagt zudem, die Feststellung nach lit b „steht einem Erkenntnis auf
+  Enthebung vom Amt gleich“. Das Modell nimmt deshalb die Zweidrittelmehrheit für alle vier Gründe an (Annahme) und hat dafür keine eigene Unterscheidung.
 * **Abs 2 Satz 1 nennt die Fälle lit a bis c, nicht lit d:** Für lit d verweist Abs 3 nur auf Vorschriften des Richterdisziplinargesetzes; die Einleitungsvoraussetzungen stehen also nicht in diesem Gesetz
   (`einleitungZulaessig` gibt dort `offen`).
 
@@ -56,7 +56,7 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 * **Das Verfahren braucht vier Schritte (`einleitungZulaessig`):** Vernehmung, Anhörung des Generalprokurators, nichtöffentliche Sitzung, bestimmte Bezeichnung der Anschuldigungspunkte; fehlt einer, steht das Nein fest,
   auch wenn der Grund offen ist.
 * **Zwei Drittel von 14 sind zehn (`zweidrittel_beispiele`):** neun Stimmen genügen nicht (27 < 28), zehn genügen; bei dreizehn Mitwirkenden genügen neun von dreizehn nach der zweiten Lesart.
-* **Die Folge einer Feststellung nach lit b (`inhalt`):** sie beschränkt sich auf die Feststellung und steht der Enthebung gleich (`feststellung_wirkt_wie_enthebung`).
+* **Die Folge einer Feststellung nach lit b (`inhalt`):** sie beschränkt sich auf die Feststellung; dass sie der Enthebung gleichsteht (Satz 2), ist eine Rechtsfolge ohne Rechenregel und im Modell nur durch den Inhalt `feststellung` ausgedrückt.
 * **Die vorläufige Enthebung (`vorlaeufigeEnthebungMoeglich`):** nur nach eingeleitetem Verfahren und in nichtöffentlicher Sitzung.
 
 **Annahmen:**
@@ -66,7 +66,7 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 
 ## Mutationstest
 
-`tools/mutiere.py`: 54 Mutanten, 53 gültig, 48 getötet, 5 überlebt, 1 ungültig. Zwei Überlebende vertauschen Argumente von `Wertung.oder` (gleichwertig). In `mehrheitErreicht` ersetzen zwei Mutanten `mehrheitAllerMitglieder` durch `mehrheitMitwirkender` und `mehrheitMitwirkender` durch `zweidrittel`; die drei Funktionen sind dieselbe Rechnung unter verschiedenen Namen (bewusst, jede Lesart hat ihren Namen), die Mutanten sind gleichwertig. `lageOffen` mit einer Einladung statt keiner bleibt unter der Grenze von drei und ändert nichts. `mitglieder_vierzehn` hat keinen brechenden Mutanten (Satz über eine Konstante des Moduls `AustrianLawLean.BVG.VfGHOrganisation`). Der Satz `enthebungsgrund_beispiele` ist wegen früherer Überlebender in `enthebungsgrundVorhanden` entstanden.
+`tools/mutiere.py`: 44 Mutanten, 44 gültig, 41 getötet, 3 überlebt, 0 ungültig. Zwei Überlebende vertauschen Argumente von `Wertung.oder` (gleichwertig). `lageOffen` mit einer Einladung statt keiner bleibt unter der Grenze von drei und ändert nichts. `mitglieder_vierzehn` hat keinen brechenden Mutanten (Satz über eine Konstante des Moduls `AustrianLawLean.BVG.VfGHOrganisation`). Der Satz `enthebungsgrund_beispiele` ist wegen früherer Überlebender in `enthebungsgrundVorhanden` entstanden; die doppelten Funktionen der beiden Lesarten (und ihre gleichwertigen Mutanten) gibt es nicht mehr.
 
 ## Nicht modelliert
 
@@ -145,24 +145,13 @@ def vorlaeufigeEnthebungMoeglich (verfahrenEingeleitet nichtoeffentlich : Bool) 
 /-- Zweidrittelmehrheit: `stimmen` von `basis` genügen, wenn `stimmen / basis ≥ 2/3` (ganzzahlig: `2 * basis ≤ 3 * stimmen`). -/
 def zweidrittel (basis stimmen : Nat) : Bool := decide (2 * basis ≤ 3 * stimmen)
 
-/-- **§ 10 Abs 4 Satz 1, Lesart 1:** Zwei Drittel aller Mitglieder des Gerichtshofes (`mitglieder`, nach Art 147 Abs 1 B-VG vierzehn). -/
-def mehrheitAllerMitglieder (mitglieder stimmen : Nat) : Bool := zweidrittel mitglieder stimmen
-
-/-- **§ 10 Abs 4 Satz 1, Lesart 2:** Zwei Drittel der an der Entscheidung mitwirkenden Stimmführer. -/
-def mehrheitMitwirkender (mitwirkende stimmen : Nat) : Bool := zweidrittel mitwirkende stimmen
-
-/-- Ist die Mehrheit erreicht? Beide Lesarten einig: ja oder nein; sonst `offen`.
+/-- **§ 10 Abs 4 Satz 1:** Ist die Mehrheit von wenigstens zwei Dritteln der Mitglieder erreicht? Lesart 1: Basis alle Mitglieder des Gerichtshofes (`mitglieder`, nach Art 147 Abs 1 B-VG vierzehn);
+Lesart 2: Basis die an der Entscheidung mitwirkenden Stimmführer (`mitwirkende`). Beide Lesarten einig: ja oder nein; sonst `offen`.
 @key p10/abs4/satz1 -/
 def mehrheitErreicht (mitglieder mitwirkende stimmen : Nat) : Wertung :=
-  let a := mehrheitAllerMitglieder mitglieder stimmen
-  let b := mehrheitMitwirkender mitwirkende stimmen
+  let a := zweidrittel mitglieder stimmen
+  let b := zweidrittel mitwirkende stimmen
   if a = b then Wertung.ofBool a else .offen
-
-/-- Ob die Zweidrittelmehrheit erforderlich ist: für lit a, c und d ja, für die Feststellung nach lit b offen (siehe Spannungen).
-@key p10/abs4/satz1 -/
-def mehrheitErforderlich : Enthebungsgrund → Wertung
-  | .litB => .offen
-  | _ => .ja
 
 /-- Der Inhalt der Entscheidung. -/
 inductive Inhalt where
@@ -177,11 +166,6 @@ inductive Inhalt where
 def inhalt : Enthebungsgrund → Inhalt
   | .litB => .feststellung
   | _ => .enthebung
-
-/-- Die Wirkung der Entscheidung: Beide Inhalte beenden das Amt (`feststellung` steht der Enthebung gleich). -/
-def beendetAmt : Inhalt → Bool
-  | .enthebung => true
-  | .feststellung => true
 
 /-! ## Sätze und Beispiele -/
 
@@ -232,24 +216,17 @@ theorem mehrheit_lesarten :
     mehrheitErreicht 14 14 10 = .ja ∧ mehrheitErreicht 14 12 8 = .offen := by decide
 
 /-- Die Lesart mit allen Mitgliedern verlangt nie weniger Stimmen als die mit weniger Mitwirkenden (bei höchstens vierzehn Mitwirkenden). -/
-theorem lesart_alle_strenger (m w s : Nat) (h : w ≤ m) (hs : mehrheitAllerMitglieder m s = true) : mehrheitMitwirkender w s = true := by
-  unfold mehrheitAllerMitglieder mehrheitMitwirkender zweidrittel at *
+theorem lesart_alle_strenger (m w s : Nat) (h : w ≤ m) (hs : zweidrittel m s = true) : zweidrittel w s = true := by
+  unfold zweidrittel at *
   simp only [decide_eq_true_eq] at *
   omega
 
 /-- Die vierzehn Mitglieder nach § 1 Abs 1 (Art 147 Abs 1 B-VG) sind die Bezugsgröße der ersten Lesart. -/
 theorem mitglieder_vierzehn : mitgliederzahl sollStellen = 14 := by decide
 
-/-- Mehrheitserfordernis je Grund. -/
-theorem mehrheitErforderlich_beispiele :
-    mehrheitErforderlich .litA = .ja ∧ mehrheitErforderlich .litB = .offen ∧ mehrheitErforderlich .litC = .ja ∧ mehrheitErforderlich .litD = .ja := by decide
-
-/-- Inhalt je Grund; die Feststellung wirkt wie die Enthebung. -/
+/-- Inhalt je Grund: Feststellung nur bei lit b. -/
 theorem inhalt_beispiele :
     inhalt .litA = .enthebung ∧ inhalt .litB = .feststellung ∧ inhalt .litC = .enthebung ∧ inhalt .litD = .enthebung := by decide
-
-/-- Die Feststellung nach lit b steht der Enthebung gleich: gleiche Wirkung. -/
-theorem feststellung_wirkt_wie_enthebung : beendetAmt .feststellung = beendetAmt .enthebung := rfl
 
 /-- Irgendein Grund: jeder der vier für sich genügt (ja), ohne Umstände offen, wenn nichts feststeht, und nein, wenn alle vier ausgeschlossen sind. -/
 theorem enthebungsgrund_beispiele :

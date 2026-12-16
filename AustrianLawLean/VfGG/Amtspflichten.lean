@@ -12,7 +12,7 @@ Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, VfGG (Gesetzesn
 Das Modul erfasst die Amtspflichten der Mitglieder und Ersatzmitglieder: das Gelöbnis vor dem Amtsantritt und wem es abzulegen ist (§ 8), die Geheimhaltung nach dem
 Informationsfreiheitsgesetz mit Aussagepflichten vor Gericht und Behörden und der Entbindung durch den Gerichtshof (§ 8a), wer den Urlaub erteilt (§ 9) und die Meldung
 beruflicher und leitender Tätigkeiten binnen eines Monats mit der Veröffentlichung auf der Website (§ 11). Die Monatsfrist rechnet wie bei der Ausschreibung nach
-`AustrianLawLean.VfGG.Zusammensetzung` mit zwei Lesarten (`rechtzeitigNachMonaten`), die Dreijahresdauer der Veröffentlichung mit `innerhalbDauerJahre`. Die Enthebung wegen
+`AustrianLawLean.VfGG.Zusammensetzung` mit zwei Lesarten (`rechtzeitigNachMonaten`), die Dreijahresdauer der Veröffentlichung mit einer eigenen Rechnung. Die Enthebung wegen
 gröblicher Verletzung der Geheimhaltung (§ 10 Abs 1 lit c) steht in `AustrianLawLean.VfGG.Enthebung`.
 
 Zitate:
@@ -61,13 +61,13 @@ Wortlaut selbst:
   des Aussageinteresses die Entbindung auslöst, ist die natürliche Lesart, sagt der Satz aber nicht ausdrücklich (Annahme).
 * **Andere Rechtsformen in § 11 Abs 1 Z 2:** Die Liste (Aktiengesellschaft, GmbH, Genossenschaft, Stiftung, Sparkasse) nennt Kommandit- und Offene Gesellschaften und Vereine nicht; ob
   eine leitende Stellung dort zu melden ist, sagt der Text nicht (`offen`, kein Umkehrschluss auf „nein“).
-* **Beginn der Dreijahresdauer (§ 11 Abs 3):** „nach Beendigung“; der Tag der Beendigung zählt als Beginn, am dritten Jahrestag ist die Aufrechterhaltung offen (siehe `innerhalbDauerJahre`).
+* **Ende der Dreijahresdauer (§ 11 Abs 3):** „für die Dauer von drei Jahren nach Beendigung“; während der Tätigkeit gilt Abs 2 (die Veröffentlichung ist aufrechtzuerhalten), Abs 3 verlängert nur um drei Jahre nach der Beendigung. Am dritten Jahrestag der Beendigung ist offen, ob die Dauer noch läuft.
 
 ## Befunde
 
 * **Wem das Gelöbnis abzulegen ist (`gelobtVor`):** Präsident und Vizepräsident vor dem Bundespräsidenten, Mitglieder und Ersatzmitglieder vor dem Präsidenten (§ 8 Abs 2). Die religiöse
   Beteuerung ist zulässig, nicht vorgeschrieben (`religioeseBeteuerungZulaessig`).
-* **Die Geheimhaltung dauert über das Amt hinaus (`geheimhaltungspflicht`):** Ob das Mitglied noch im Amt oder ausgeschieden ist, ändert nichts (`geheimhaltung_nach_amtsende`); die Pflicht
+* **Die Geheimhaltung dauert über das Amt hinaus (§ 8a Abs 2):** Der Text unterscheidet nicht nach dem Amtsstatus; das Modell hat deshalb keinen Parameter dafür (`geheimhaltungspflicht`). Die Pflicht
   besteht nur, soweit sie erforderlich **und** verhältnismäßig ist (beides Wertungen; ein „nein“ entscheidet).
 * **Die Aussage hat zwei Wege (`verhalten`):** Erkennt man schon aus der Ladung, dass Geheimes berührt sein könnte, ist dem Präsidenten zu melden; zeigt sich das erst bei der Vernehmung,
   ist die Beantwortung weiterer Fragen zu verweigern; sonst gibt es keine besondere Pflicht.
@@ -76,7 +76,7 @@ Wortlaut selbst:
 * **Der Urlaub (`urlaubErteiltVon`):** Der Bundespräsident erteilt dem Präsidenten und Vizepräsidenten, der Präsident den Mitgliedern und Ersatzmitgliedern.
 * **Die Meldefrist hat dieselbe Randfrage wie die Ausschreibung (`meldungRechtzeitig`):** Fällt das Fristende auf einen Samstag, gehen die Lesarten auseinander
   (`meldung_lesarten`).
-* **Dreijahresdauer (`veroeffentlichungAufrechtzuerhalten`):** drei Jahre nach Beendigung; am Jahrestag offen.
+* **Dreijahresdauer (`veroeffentlichungAufrechtzuerhalten`):** vor und bis drei Jahre nach der Beendigung ja (vor der Beendigung nach Abs 2), am Jahrestag offen, danach nein.
 
 **Annahmen:**
 
@@ -85,7 +85,7 @@ Wortlaut selbst:
 
 ## Mutationstest
 
-`tools/mutiere.py`: 46 Mutanten, 39 gültig, 38 getötet, 1 überlebt, 7 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `zuVeroeffentlichen` (gleichwertig).
+`tools/mutiere.py`: 50 Mutanten, 44 gültig, 42 getötet, 2 überlebt, 6 ungültig. Beide Überlebenden vertauschen die Argumente von `Wertung.und` in `geheimhaltungspflicht` und `zuVeroeffentlichen` (gleichwertig).
 
 ## Nicht modelliert
 
@@ -99,7 +99,7 @@ namespace AustrianLawLean.VfGG.Amtspflichten
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.VfGG.Zusammensetzung (rechtzeitigNachMonaten innerhalbDauerJahre)
+open AustrianLawLean.VfGG.Zusammensetzung (rechtzeitigNachMonaten)
 
 /-! ## Gelöbnis (§ 8) und Urlaub (§ 9) -/
 
@@ -154,22 +154,12 @@ def urlaubErteiltVon : Amtsinhaber → Stelle
 
 /-! ## Geheimhaltung (§ 8a) -/
 
-/-- Ob der Betroffene noch im Amt ist. -/
-inductive Amtsstatus where
-  /-- Im Amt. -/
-  | imAmt
-  /-- Aus dem Amt ausgeschieden. -/
-  | ausgeschieden
-  deriving DecidableEq, Repr
-
 /-- **§ 8a Abs 1 und 2:** Die Pflicht zur Geheimhaltung besteht, soweit und solange sie aus den in § 6 Abs 1 IFG genannten Gründen erforderlich und verhältnismäßig ist; sie besteht auch
-nach Beendigung der Amtstätigkeit (der Amtsstatus ändert nichts).
+nach Beendigung der Amtstätigkeit; die Vorschrift unterscheidet nicht nach dem Amtsstatus, ein Parameter dafür wäre wirkungslos.
 @key p8a/abs1
 @key p8a/abs2 -/
-def geheimhaltungspflicht (status : Amtsstatus) (erforderlich verhaeltnismaessig : Wertung) : Wertung :=
-  match status with
-  | .imAmt => Wertung.und erforderlich verhaeltnismaessig
-  | .ausgeschieden => Wertung.und erforderlich verhaeltnismaessig
+def geheimhaltungspflicht (erforderlich verhaeltnismaessig : Wertung) : Wertung :=
+  Wertung.und erforderlich verhaeltnismaessig
 
 /-- Was das Mitglied tun muss, wenn es auszusagen hat. -/
 inductive Aussageschritt where
@@ -280,9 +270,12 @@ bleibt es offen; eine nicht erfolgte Meldung führt zu `nein`.
 def zuVeroeffentlichen (t : Taetigkeit) (gemeldet : Bool) : Wertung :=
   Wertung.und (meldepflichtig t) (Wertung.ofBool gemeldet)
 
-/-- **§ 11 Abs 3:** Die Veröffentlichungen sind für die Dauer von drei Jahren nach Beendigung der Tätigkeit aufrechtzuerhalten.
+/-- **§ 11 Abs 3:** Die Veröffentlichungen sind für die Dauer von drei Jahren nach Beendigung der Tätigkeit aufrechtzuerhalten. Vor der Beendigung gilt Abs 2 (die Veröffentlichung besteht), deshalb `ja`; am dritten Jahrestag der Beendigung `offen`, danach `nein`.
 @key p11/abs3 -/
-def veroeffentlichungAufrechtzuerhalten (beendigung heute : Datum) : Wertung := innerhalbDauerJahre beendigung heute 3
+def veroeffentlichungAufrechtzuerhalten (beendigung heute : Datum) : Wertung :=
+  if Datum.lt heute (beendigung.plusJahre 3) then .ja
+  else if heute = beendigung.plusJahre 3 then .offen
+  else .nein
 
 /-! ## Sätze und Beispiele -/
 
@@ -307,14 +300,11 @@ theorem urlaub_beispiele :
 /-- Wer den Urlaub erteilt, nimmt auch das Gelöbnis ab (dieselbe Stelle je Amtsinhaber). -/
 theorem urlaub_wie_geloebnis (a : Amtsinhaber) : urlaubErteiltVon a = gelobtVor a := by cases a <;> rfl
 
-/-- Die Geheimhaltung besteht nach dem Amt wie im Amt: Der Amtsstatus ändert nichts. -/
-theorem geheimhaltung_nach_amtsende (e v : Wertung) : geheimhaltungspflicht .imAmt e v = geheimhaltungspflicht .ausgeschieden e v := rfl
-
 /-- Die Geheimhaltung verlangt beide Voraussetzungen; ein „nein“ entscheidet vor einem offenen anderen. -/
 theorem geheimhaltung_beispiele :
-    geheimhaltungspflicht .imAmt .ja .ja = .ja ∧ geheimhaltungspflicht .imAmt .ja .nein = .nein ∧ geheimhaltungspflicht .imAmt .nein .ja = .nein ∧
-    geheimhaltungspflicht .ausgeschieden .offen .nein = .nein ∧ geheimhaltungspflicht .ausgeschieden .offen .ja = .offen ∧
-    geheimhaltungspflicht .ausgeschieden .ja .ja = .ja := by decide
+    geheimhaltungspflicht .ja .ja = .ja ∧ geheimhaltungspflicht .ja .nein = .nein ∧ geheimhaltungspflicht .nein .ja = .nein ∧
+    geheimhaltungspflicht .offen .nein = .nein ∧ geheimhaltungspflicht .offen .ja = .offen ∧
+    geheimhaltungspflicht .ja .ja = .ja := by decide
 
 /-- Aussage: alle drei Ausgänge; die Ladung geht vor der Vernehmung. -/
 theorem verhalten_beispiele :
@@ -353,8 +343,8 @@ theorem veroeffentlichung_beispiele :
 
 /-- Dauer drei Jahre nach Beendigung am 31. 3. 2026: am 30. 3. 2029 ja, am 31. 3. 2029 offen, danach nein; vor der Beendigung nein. -/
 theorem dauer_grenzen :
+    veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2026, 3, 30⟩ = .ja ∧ veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .ja ∧
     veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2029, 3, 30⟩ = .ja ∧ veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2029, 3, 31⟩ = .offen ∧
-    veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2029, 4, 1⟩ = .nein ∧ veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2026, 3, 30⟩ = .nein ∧
-    veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .ja := by decide
+    veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2029, 4, 1⟩ = .nein := by decide
 
 end AustrianLawLean.VfGG.Amtspflichten

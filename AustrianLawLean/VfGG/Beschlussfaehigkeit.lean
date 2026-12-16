@@ -43,6 +43,7 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 * **Gilt das Verlangen des Schlussteils auch im Umlaufweg?** Der Schlussteil spricht von der „(weiteren) Beratung“; für den Umlaufweg nennt Abs 3 Satz 2 die Zustimmungszahlen
   und kein Verlangen (das Modell kennt es dort nicht).
 * **Außergewöhnliche Verhältnisse und „in angemessener Frist“ (Abs 3 Satz 1)** sind unbestimmte Rechtsbegriffe; die Wertungen sind Eingaben mit offenem Ausgang.
+* **Zwei Lesarten der Wochenfrist (Abs 3 Satz 3):** „spätestens eine Woche vor ihrem Beginn“ kann heißen, dass die Mitteilung am siebenten Tag vor dem Beginn noch rechtzeitig ist (Tag gleicher Benennung), oder dass sieben volle Tage dazwischen liegen müssen (spätestens am achten Tag vor dem Beginn); das Modell führt beide (`mitteilungRechtzeitig`: `offen`, wo sie auseinandergehen).
 * **Die Wochenfrist des Abs 3 Satz 3 ist eine Rückwärtsfrist:** „spätestens eine Woche vor ihrem Beginn“. Sie wird vom Beginn zurückgerechnet; eine Verschiebung auf einen
   Werktag kennt das Modell nicht (Art 1 EuFrÜb nimmt zurückberechnete Fristen aus).
 
@@ -54,9 +55,9 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 * **Feststehend schlägt offen:** Sind vier bis sieben Stimmführer da und steht fest, dass kein Fall des Abs 2 vorliegt (Z 1 „nein“, Z 2 nicht), ist der Gerichtshof nicht
   beschlussfähig, auch wenn nichts sonst offen ist; ist die Klarstellung der Rechtsfrage offen, ist die Beschlussfähigkeit offen (`beschlussfaehig_offen`).
 * **Der Umlaufweg braucht mehr (`umlaufZustimmung`):** neun Stimmführer, in den Fällen des Abs 2 vier; das sind dieselben Zahlen wie bei der Beschlussfähigkeit plus eins
-  beim Regelfall (neun statt acht, weil der Vorsitzende dort nicht mitgerechnet wird).
+  beim Regelfall. Die Zählung ist nicht dieselbe: Abs 1 verlangt den Vorsitzenden und acht weitere Stimmführer, also neun Anwesende; Abs 3 verlangt neun Zustimmende, ohne den Vorsitzenden mitzuzählen (§ 3 Abs 5 Satz 2). Der Vergleich in `umlauf_schaerfer_im_regelfall` stellt deshalb acht Stimmführer bei der Beschlussfähigkeit neun Zustimmenden gegenüber, jeweils ohne den Vorsitzenden gezählt.
 * **Die Mitteilung des Umlaufverfahrens (`mitteilungFristgerecht`):** spätestens sieben Tage vor Beginn; am siebenten Tag vor dem Beginn noch rechtzeitig, am sechsten nicht
-  (`mitteilung_grenzen`).
+  (`mitteilung_grenzen`); die zweite Lesart (achter Tag) steht in `mitteilung_lesarten`.
 
 **Annahmen:**
 
@@ -65,7 +66,7 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 
 ## Mutationstest
 
-`tools/mutiere.py`: 37 Mutanten, 35 gültig, 33 getötet, 2 überlebt, 2 ungültig. Beide Überlebenden vertauschen Argumente von `Wertung.oder`/`Wertung.und` (gleichwertig).
+`tools/mutiere.py`: 51 Mutanten, 49 gültig, 46 getötet, 3 überlebt, 2 ungültig. Alle drei Überlebenden vertauschen Operanden von `Wertung.oder`/`Wertung.und` oder der Bool-Verknüpfung `&&` in `mitteilungRechtzeitig` (gleichwertig, die Verknüpfungen sind kommutativ).
 
 ## Nicht modelliert
 
@@ -119,6 +120,14 @@ sind weitere Voraussetzungen der Mitteilung.
 def mitteilungFristgerecht (beginn mitteilung : Datum) (alleMitglieder rechtssachenAngegeben : Bool) : Bool :=
   Datum.le mitteilung (Datum.ofTag (Datum.toTag beginn - 7)) && alleMitglieder && rechtssachenAngegeben
 
+/-- Zweite Lesart von § 7 Abs 3 Satz 3: „spätestens eine Woche vor ihrem Beginn“ verlangt sieben volle Tage dazwischen, die Mitteilung also spätestens am achten Tag vor dem Beginn.
+Ob die Lesart gilt, ist offen: Das Ergebnis ist `ja`, wenn beide Lesarten rechtzeitig sagen, `nein`, wenn keine, sonst `offen`; die weiteren Voraussetzungen gelten in beiden.
+@key p7/abs3/satz3 -/
+def mitteilungRechtzeitig (beginn mitteilung : Datum) (alleMitglieder rechtssachenAngegeben : Bool) : Wertung :=
+  let sieben := mitteilungFristgerecht beginn mitteilung alleMitglieder rechtssachenAngegeben
+  let acht := Datum.le mitteilung (Datum.ofTag (Datum.toTag beginn - 8)) && alleMitglieder && rechtssachenAngegeben
+  if acht then .ja else if sieben then .offen else .nein
+
 /-! ## Sätze und Beispiele -/
 
 /-- Grenzen der Beschlussfähigkeit (alle Fälle): acht Stimmführer mit Vorsitzendem ja, sieben ohne Ausnahmefall nein, sieben im Ausnahmefall ja, vier im Ausnahmefall ja, drei nein; ohne
@@ -163,7 +172,7 @@ theorem umlauf_beispiele :
     umlaufZustimmung 4 .ja false = .ja ∧ umlaufZustimmung 4 .nein true = .ja ∧ umlaufZustimmung 3 .ja true = .nein ∧
     umlaufZustimmung 8 .offen false = .offen ∧ umlaufZustimmung 13 .nein false = .ja := by decide
 
-/-- Der Umlaufweg verlangt im Regelfall mehr Zustimmende als die Beschlussfähigkeit Anwesende (neun statt acht). -/
+/-- Der Umlaufweg verlangt im Regelfall mehr Zustimmende (neun) als die Beschlussfähigkeit Stimmführer ohne den Vorsitzenden (acht); die Zählungen sind nicht dieselbe (siehe Befunde). -/
 theorem umlauf_schaerfer_im_regelfall :
     beschlussfaehig true 8 .nein false false = .ja ∧ umlaufZustimmung 8 .nein false = .nein := by decide
 
@@ -179,5 +188,13 @@ theorem mitteilung_grenzen :
     mitteilungFristgerecht ⟨2027, 1, 20⟩ ⟨2026, 12, 31⟩ true true = true ∧ mitteilungFristgerecht ⟨2027, 1, 20⟩ ⟨2027, 1, 13⟩ false true = false ∧
     mitteilungFristgerecht ⟨2027, 1, 20⟩ ⟨2027, 1, 13⟩ true false = false ∧ mitteilungFristgerecht ⟨2027, 1, 7⟩ ⟨2026, 12, 31⟩ true true = true ∧
     mitteilungFristgerecht ⟨2027, 1, 7⟩ ⟨2027, 1, 1⟩ true true = false := by decide +kernel
+
+/-- Zwei Lesarten der Wochenfrist: Beginn am 20. 1. 2027; Mitteilung am 12. 1. (achter Tag davor) in beiden rechtzeitig, am 13. 1. (siebenter Tag) nur nach der ersten (offen), am 14. 1. in keiner;
+über den Jahreswechsel und mit fehlenden Voraussetzungen. -/
+theorem mitteilung_lesarten :
+    mitteilungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 12⟩ true true = .ja ∧ mitteilungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 13⟩ true true = .offen ∧
+    mitteilungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 14⟩ true true = .nein ∧ mitteilungRechtzeitig ⟨2027, 1, 20⟩ ⟨2026, 12, 31⟩ true true = .ja ∧
+    mitteilungRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 30⟩ true true = .ja ∧ mitteilungRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 31⟩ true true = .offen ∧
+    mitteilungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 12⟩ false true = .nein ∧ mitteilungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 12⟩ true false = .nein := by decide +kernel
 
 end AustrianLawLean.VfGG.Beschlussfaehigkeit

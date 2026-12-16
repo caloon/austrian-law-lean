@@ -53,7 +53,7 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 * § 4 Abs 3 spricht von „ein Zehntel der für einen Monat entfallenden Entschädigung“ und nennt keine Rundung auf Cent; das Modell rechnet in
   ganzen Cent mit Abrundung (Annahme) und zeigt die Rundung im Beispiel.
 * § 4 Abs 2 sagt, dass der Vizepräsident für die Funktion des ständigen Referenten „keine Entschädigung“ erhält; weil beide Funktionen 160 vH
-  tragen, ändert das den Betrag gegenüber dem Vizepräsidenten ohne Referat nicht (`vizepraesident_referat_unerheblich`).
+  tragen, ist der Betrag der des Vizepräsidenten allein und nicht die Summe beider Stufen (`vizepraesident_nicht_summe`); das Modell hat dafür keinen eigenen Parameter, weil ein Parameter „zugleich Referent“ nichts änderte.
 * § 4 Abs 6 stellt den Präsidenten einem Bundesminister und den Vizepräsidenten einem Staatssekretär gleich, „außer den Bezügen“ (also nicht in der
   Entschädigung); für die anderen Mitglieder ist nichts bestimmt (`nichtGeregelt`).
 * § 13b Abs 1 Satz 2 gleicht den Leiter des Evidenzbüros einem ständigen Referenten „hinsichtlich der geldentschädigungs- und pensionsrechtlichen
@@ -78,7 +78,7 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 
 ## Mutationstest
 
-`tools/mutiere.py`: 34 Mutanten, 33 gültig, 32 getötet, 1 überlebt, 1 ungültig. Der Überlebende negiert `zugleichReferent` in `entschaedigungVizepraesident`; beide Zweige liefern dasselbe, das ist der Inhalt der Vorschrift (siehe Befunde) und durch den Satz `vizepraesident_referat_unerheblich` festgehalten. `vh_geordnet` hat keinen brechenden Mutanten, weil die Mutationen der Stufen von `vh` deren Ordnung nicht verletzen; die Werte selbst sichert `vh_stufen`.
+`tools/mutiere.py`: 32 Mutanten, 31 gültig, 30 getötet, 1 überlebt, 1 ungültig. Der Überlebende ersetzt in `entschaedigungVizepraesident` die Stufe des Vizepräsidenten durch die des ständigen Referenten; beide betragen nach § 4 Abs 1 160 vH, der Mutant ist gleichwertig (§ 4 Abs 2 sagt gerade, dass die Referentenfunktion nichts hinzufügt). `vh_geordnet` hat keinen brechenden Mutanten, weil die Mutationen der Stufen von `vh` deren Ordnung nicht verletzen; die Werte selbst sichert `vh_stufen`.
 
 ## Nicht modelliert
 
@@ -127,8 +127,7 @@ def entschaedigung (f : Funktion) (ausgangsbetragCent : Nat) : Nat := ausgangsbe
 /-- **§ 4 Abs 2:** Bekleidet der Vizepräsident auch die Funktion eines ständigen Referenten, erhält er für diese Funktion keine Entschädigung: Er
 bekommt die Entschädigung des Vizepräsidenten, nicht die Summe beider Stufen.
 @key p4/abs2 -/
-def entschaedigungVizepraesident (ausgangsbetragCent : Nat) (zugleichReferent : Bool) : Nat :=
-  if zugleichReferent then entschaedigung .vizepraesident ausgangsbetragCent else entschaedigung .vizepraesident ausgangsbetragCent
+def entschaedigungVizepraesident (ausgangsbetragCent : Nat) : Nat := entschaedigung .vizepraesident ausgangsbetragCent
 
 /-- **§ 4 Abs 3:** Ersatzmitglieder erhalten für jede Sitzung, an der sie teilgenommen haben, für jeden Sitzungstag ein Zehntel der für einen
 Monat entfallenden Entschädigung der übrigen Mitglieder (Abs 1 Z 3).
@@ -213,12 +212,16 @@ theorem entschaedigung_exakt (a : Nat) (f : Funktion) : entschaedigung f (100 * 
 theorem evidenzbuero_wie_referent (a : Nat) :
     entschaedigung .leiterEvidenzbuero a = entschaedigung .staendigerReferent a := rfl
 
-/-- Der Vizepräsident erhält als Referent nichts zusätzlich: Mit und ohne Referat bleibt es bei der Entschädigung des Vizepräsidenten, und diese
-ist nicht die Summe beider Stufen. -/
-theorem vizepraesident_referat_unerheblich (a : Nat) :
-    entschaedigungVizepraesident a true = entschaedigungVizepraesident a false ∧
-    entschaedigungVizepraesident a true = entschaedigung .vizepraesident a := by
-  simp [entschaedigungVizepraesident]
+/-- Die Entschädigung des Vizepräsidenten ist die seiner Stufe: bei 1 000 000 Cent Ausgangsbetrag 1 600 000 Cent, die des Präsidenten 1 800 000 Cent. -/
+theorem vizepraesident_betrag :
+    entschaedigungVizepraesident 1000000 = 1600000 ∧ entschaedigung .praesident 1000000 = 1800000 := by decide
+
+/-- Der Vizepräsident erhält als zugleich ständiger Referent nichts zusätzlich: Seine Entschädigung ist echt kleiner als die Summe beider Stufen (sobald der
+Ausgangsbetrag mindestens 1 Cent beträgt) und gleich der des Vizepräsidenten allein. -/
+theorem vizepraesident_nicht_summe (a : Nat) (h : 1 ≤ a) :
+    entschaedigungVizepraesident a < entschaedigung .vizepraesident a + entschaedigung .staendigerReferent a := by
+  simp only [entschaedigungVizepraesident, entschaedigung, vh]
+  omega
 
 /-- Ersatzmitglieder: Beispiel 1 000 000 Cent Ausgangsbetrag, Monatsentschädigung 900 000, je Sitzungstag 90 000; fünf Tage 450 000; null Tage nichts. -/
 theorem ersatz_beispiele :

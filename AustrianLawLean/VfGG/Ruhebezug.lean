@@ -74,14 +74,22 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 
 * **Beginn des Ruhebezuges (§ 5b Abs 1 Satz 2):** Der Ruhebezug gebührt „von dem auf den Antrag folgenden Monatsersten an, frühestens jedoch nach Ablauf der Zeit“
   des Weiterbezuges. Endet der Weiterbezug mitten im Monat, sagt der Text nicht, ob der Ruhebezug am Tag danach oder erst am nächsten Monatsersten beginnt; das Modell
-  nimmt den nächsten Monatsersten nach dem letzten Tag des Weiterbezuges (`ruhebezugBeginn`).
+  führt beide Lesarten (`ruhebezugBeginn`: nächster Monatserster, `ruhebezugBeginnTagNach`: Tag danach) und `beginnEindeutig` zeigt, ob sie auseinandergehen (`beginn_lesarten`).
 * **Angebrochene Monate (§ 5b Abs 2 Satz 2 Z 2):** Die Kürzung gilt „für jeden Monat, der zwischen dem Zeitpunkt der Amtsenthebung und dem Ablauf des
   Monats liegt“, in dem das 65. Lebensjahr vollendet wird. Ob der angebrochene Monat der Enthebung zählt, sagt der Text nicht; `monateBis65` rechnet beide Lesarten, und
   `lesarten_monate_bis_65` zeigt den Unterschied.
 * **Untergrenze (§ 5b Abs 2 Schlussteil Satz 1):** „40% der Ruhegenussbemessungsgrundlage“: ob die gekürzte oder die ungekürzte Grundlage gemeint ist, sagt der Satz nicht
-  (`Untergrenze`); die zwei Lesarten liefern bei Kürzung verschiedene Beträge (`untergrenze_lesarten`).
+  (`Untergrenze`); die zwei Lesarten liefern bei Kürzung verschiedene Beträge (`untergrenze_lesarten`). Für die zweite Lesart (von der ungekürzten Grundlage) spricht, dass sie
+  überhaupt eine Wirkung hat: Bei der Lesart von der gekürzten Grundlage ist die Untergrenze immer wirkungslos, weil die Staffel nach Satz 1 schon mindestens 40 vH der
+  gekürzten Grundlage ergibt (`untergrenze_wirkungslos`); bei der Lesart von der ungekürzten greift sie bei jeder Kürzung und ersetzt den gekürzten Betrag durch
+  den Wert der Staffel ohne Kürzung bei acht Jahren. Ein Gesetzgeber, der einen Satz schreibt, wollte ihm wohl eine Wirkung geben; das ist ein Auslegungsargument, kein Beweis.
 * **Ruhebezug unter acht Jahren (§ 5b Abs 2 Satz 1):** Der Satz nennt Prozentsätze erst „nach Vollendung von acht Jahren“; für kürzere Amtszeiten bestimmt er nichts
   (`ruhebezugVH` ist dort `none`, nicht „null“); die pensionsrechtlichen Vorschriften, auf die verwiesen wird, stehen außerhalb dieses Gesetzes.
+* **Verweis „nach § 5b Abs. 2 letzter Satz“ (§ 5c Abs 1 Satz 4):** Der letzte Satz des § 5b Abs 2 ist heute die Übergangsregel für bis 31. 12. 2003 erworbene Anwartschaften (Schlussteil Satz 3), die keine
+  Kürzung enthält. Das Modell liest den Verweis als Kürzung nach Satz 2 Z 2 (die einzige Kürzung des Absatzes); der Verweis stammt vermutlich aus einer früheren Fassung und ist beim Einfügen
+  der Schlusssätze nicht angepasst worden (Annahme).
+* **Maßgebliches Lebensjahr (§ 5b Abs 2 Schlussteil Satz 2):** Auf das „nach Z 1 und 2 jeweils in Betracht kommende Lebensjahr“ ist § 236c Abs 1 BDG anzuwenden. § 236c wurde nicht gelesen; ob er das
+  Alter von 65 Jahren ändert, ist offen. Das Modell nimmt 65 an (`monateBis65`), das Lebensjahr ist aber ein Parameter (`monateBisLebensjahr`).
 * **Zeiten, die „nicht zur Auswirkung gelangen“ (§ 5c Abs 1 Satz 3):** Der Satz rechnet sie der nächst niedrigeren Funktion zu. Welche Zeiten das sind (wegen
   der Höchstgrenze nach Satz 2 oder wegen eines unvollen Jahres), sagt der Text nicht; deshalb ist Satz 3 nicht modelliert.
 * **Teilverzicht (§ 5e Satz 2):** Der Beitrag für den „entsprechenden Teil“ der Geldentschädigung bei Verzicht auf nur eine der beiden Anwartschaften ist im
@@ -91,6 +99,7 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 
 * **Acht Jahre sind die Schwelle (`ruhebezugVH`):** 95 Monate Amtstätigkeit geben nach § 5b Abs 2 Satz 1 nichts vor, 96 Monate 40 vH, jedes weitere volle Jahr 5 vH
   mehr, jeder restliche Monat 0,417 vH (`ruhebezug_grenzen`); zwölf Monate zu 0,417 vH ergeben 5,004 vH, also etwas mehr als das volle Jahr (`monate_vs_jahr`).
+* **Voraussetzungen des Anspruchs (`zuerkennungVoraussetzungen`):** § 5b Abs 1 Satz 1 verlangt einen Antrag und die Beendigung der Amtstätigkeit; ohne beides fehlen die Voraussetzungen der Zuerkennung.
 * **Kein Ruhebezug bei Enthebung nach lit b und c (`ruhebezugAusgeschlossen`):** nur diese beiden Endegründe; die Enthebung nach lit a und d kürzt (`kuerzungAnwendbar`).
 * **Die Kürzung hängt an den Monaten bis zum 65. Lebensjahr (`rgblProzentGekuerzt`):** je Monat 0,28 Prozentpunkte von 80; ab 286 Monaten wäre die Grundlage 0
   (Abrundung auf null, kein negativer Wert).
@@ -115,12 +124,12 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 
 ## Mutationstest
 
-`tools/mutiere.py`: 194 Mutanten, 187 gültig, 185 getötet, 2 überlebt, 7 ungültig. Die beiden Überlebenden verschieben in `monatsIndex` den Monat um eins (`- 0`, `+ 1`); `monatsIndex` wird nur für Differenzen verwendet, bei denen sich eine gleichmäßige Verschiebung aufhebt (gleichwertig). `monate_vs_jahr` hat keinen brechenden Mutanten (reine Zahlenrechnung ohne Bezug zu einer mutierbaren Definition). `Milli` hat keinen gültigen Mutanten (Abkürzung für `Nat`). Die Sätze `monate_ueber_jahre`, `gekuerzt_beispiele` und `zulage_hoechstausmass_funktion` sind wegen früherer Überlebender (Jahresfaktor von `monatsIndex`, Teiler und Staffel der Kürzung, Funktionswahl der Zulage) entstanden.
+`tools/mutiere.py`: 210 Mutanten, 201 gültig, 199 getötet, 2 überlebt, 9 ungültig. Die beiden Überlebenden verschieben in `monatsIndex` den Monat um eins (`- 0`, `+ 1`); `monatsIndex` wird nur für Differenzen verwendet, bei denen sich eine gleichmäßige Verschiebung aufhebt (gleichwertig). `monate_vs_jahr` hat keinen brechenden Mutanten (reine Zahlenrechnung ohne Bezug zu einer mutierbaren Definition). `Milli` hat keinen gültigen Mutanten (Abkürzung für `Nat`). Die Sätze `monate_ueber_jahre`, `gekuerzt_beispiele`, `zulage_hoechstausmass_funktion` und `beginn_lesarten` sind wegen früherer Überlebender entstanden.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p5b/abs2/satz2: Verweisung auf § 5 Abs 2 PG 1965 mit Maßgaben; die Maßgaben stehen in Z 1 und Z 2 (modelliert), der Inhalt des § 5 Abs 2 PG im Pensionsgesetz.
-* @nicht-modelliert p5b/abs2/s1/satz2: Verweisung auf § 236c Abs 1 BDG 1979 (Lebensjahr nach Z 1 und 2); der Inhalt steht im Beamten-Dienstrechtsgesetz.
+* @nicht-modelliert p5b/abs2/s1/satz2: Verweisung auf § 236c Abs 1 BDG 1979 (maßgebliches Lebensjahr nach Z 1 und 2); § 236c wurde nicht gelesen, das Modell nimmt 65 an und führt das Lebensjahr als Parameter (`monateBisLebensjahr`, siehe Spannungen).
 * @nicht-modelliert p5b/abs2/s1/satz3: Übergangsregel für bis 31. 12. 2003 nach altem Recht erworbene Anwartschaften („bleiben unberührt“) ohne Rechenregel; die alte Rechtslage ist nicht Teil des geltenden Textes.
 * @nicht-modelliert p5b/abs3/satz1: Verweisung auf Abschnitt XIII PG 1965 (Hinterbliebenen- und Pensionsbemessung) mit Maßgaben; Inhalt im Pensionsgesetz und im APG.
 * @nicht-modelliert p5b/abs3/z1: Maßgabe zur Verweisung auf Abschnitt XIII PG 1965 (Dauer der Amtstätigkeit statt ruhegenussfähiger Gesamtdienstzeit); keine eigene Rechenregel, Inhalt im Pensionsgesetz.
@@ -144,6 +153,11 @@ abbrev Milli := Nat
 
 /-! ## Beginn und Bemessung (§ 5b) -/
 
+/-- **§ 5b Abs 1 Satz 1:** Den Mitgliedern ist auf ihren Antrag nach Beendigung ihrer Amtstätigkeit ein monatlicher Ruhebezug zuzuerkennen: Voraussetzungen sind der
+Antrag und die Beendigung der Amtstätigkeit; das Ergebnis `false` besagt nur, dass diese beiden Voraussetzungen nicht beide erfüllt sind.
+@key p5b/abs1/satz1 -/
+def zuerkennungVoraussetzungen (antragGestellt amtstaetigkeitBeendet : Bool) : Bool := antragGestellt && amtstaetigkeitBeendet
+
 /-- Der erste Tag des Monats nach dem Monat von `d`. -/
 def monatsersterNach (d : Datum) : Datum :=
   if d.monat = 12 then ⟨d.jahr + 1, 1, 1⟩ else ⟨d.jahr, d.monat + 1, 1⟩
@@ -156,6 +170,18 @@ def ruhebezugBeginn (antrag : Datum) (letzterTagWeiterbezug : Option Datum) : Da
   match letzterTagWeiterbezug with
   | none => c
   | some e => if Datum.le c e then monatsersterNach e else c
+
+/-- Zweite Lesart von § 5b Abs 1 Satz 2: Fällt der Monatserste nach dem Antrag in die Zeit des Weiterbezuges, beginnt der Ruhebezug am Tag nach Ablauf dieser Zeit
+(nicht erst am nächsten Monatsersten). -/
+def ruhebezugBeginnTagNach (antrag : Datum) (letzterTagWeiterbezug : Option Datum) : Datum :=
+  let c := monatsersterNach antrag
+  match letzterTagWeiterbezug with
+  | none => c
+  | some e => if Datum.le c e then e.plusTage 1 else c
+
+/-- Ob beide Lesarten zum selben Beginn führen (`ja`) oder auseinandergehen (`offen`). -/
+def beginnEindeutig (antrag : Datum) (letzterTagWeiterbezug : Option Datum) : Wertung :=
+  if ruhebezugBeginn antrag letzterTagWeiterbezug = ruhebezugBeginnTagNach antrag letzterTagWeiterbezug then .ja else .offen
 
 /-- Die Gründe, aus denen die Amtstätigkeit endet (soweit § 5b sie unterscheidet). -/
 inductive Endegrund where
@@ -173,7 +199,7 @@ inductive Endegrund where
 
 /-- **§ 5b Abs 2 Satz 1 (erster Halbsatz):** Kein Anspruch auf Ruhebezug besteht, wenn die Amtstätigkeit infolge eines der in § 10 Abs 1 lit b und c genannten
 Gründe endet; `false` heißt nur, dass dieser Ausschluss nicht greift.
-@key p5b/abs1/satz1 -/
+@key p5b/abs2/satz1 -/
 def ruhebezugAusgeschlossen : Endegrund → Bool
   | .enthebungLitB => true
   | .enthebungLitC => true
@@ -211,11 +237,14 @@ def monatsIndex (d : Datum) : Nat := d.jahr * 12 + (d.monat - 1)
 vollendet haben wird. Lesart `angebrochenZaehlt = true`: der angebrochene Monat der Enthebung zählt mit; Lesart `false`: nur volle Monate (ein Enthebungsdatum am
 Monatsersten zählt den Monat voll). Ab dem 65. Geburtstag keine Kürzung (0).
 @key p5b/abs2/z2 -/
-def monateBis65 (angebrochenZaehlt : Bool) (enthebung geburt : Datum) : Nat :=
-  let g := geburt.plusJahre 65
+def monateBisLebensjahr (lebensjahr : Nat) (angebrochenZaehlt : Bool) (enthebung geburt : Datum) : Nat :=
+  let g := geburt.plusJahre lebensjahr
   if Datum.lt enthebung g then
     monatsIndex g - monatsIndex enthebung + (if angebrochenZaehlt || enthebung.tag == 1 then 1 else 0)
   else 0
+
+/-- Der Fall des 65. Lebensjahres (Annahme, siehe Spannungen: § 236c BDG nicht gelesen). -/
+def monateBis65 (angebrochenZaehlt : Bool) (enthebung geburt : Datum) : Nat := monateBisLebensjahr 65 angebrochenZaehlt enthebung geburt
 
 /-- **§ 5b Abs 2 Satz 2 Z 2:** Die Ruhegenussbemessungsgrundlage von 80 vH ist je Monat um 0,28 Prozentpunkte zu kürzen (Milli; nicht unter 0).
 @key p5b/abs2/z2 -/
@@ -418,7 +447,7 @@ theorem lesarten_monate_bis_65 :
 
 /-- Die Lesart mit angebrochenem Monat kürzt nie weniger als die mit vollen Monaten. -/
 theorem angebrochen_kuerzt_mehr (e g : Datum) : monateBis65 false e g ≤ monateBis65 true e g := by
-  unfold monateBis65
+  unfold monateBis65 monateBisLebensjahr
   by_cases h : Datum.lt e (g.plusJahre 65) = true
   · simp only [h, ite_true, Bool.false_or, Bool.true_or]
     split <;> omega
@@ -501,6 +530,47 @@ theorem zuschlag_grenzen :
 theorem monate_ueber_jahre :
     monateBis65 false ⟨2018, 5, 20⟩ ⟨1955, 3, 10⟩ = 22 ∧ monateBis65 true ⟨2018, 5, 20⟩ ⟨1955, 3, 10⟩ = 23 ∧
     monateBis65 false ⟨2018, 5, 1⟩ ⟨1955, 3, 10⟩ = 23 ∧ monateBis65 true ⟨2019, 12, 15⟩ ⟨1955, 2, 10⟩ = 3 := by decide +kernel
+
+/-- Beginn in beiden Lesarten: Antrag am 15. 3. 2027; endet der Weiterbezug am Monatsende (30. 6.), gehen die Lesarten nicht auseinander (1. 7.), endet er mitten im Monat
+(15. 6.), beginnt der Ruhebezug nach der ersten Lesart am 1. 7., nach der zweiten am 16. 6.; ohne Weiterbezug und bei früherem Ende ist der Monatserste maßgeblich. -/
+theorem beginn_lesarten :
+    ruhebezugBeginn ⟨2027, 3, 15⟩ (some ⟨2027, 6, 30⟩) = ⟨2027, 7, 1⟩ ∧ ruhebezugBeginnTagNach ⟨2027, 3, 15⟩ (some ⟨2027, 6, 30⟩) = ⟨2027, 7, 1⟩ ∧
+    beginnEindeutig ⟨2027, 3, 15⟩ (some ⟨2027, 6, 30⟩) = .ja ∧
+    ruhebezugBeginn ⟨2027, 3, 15⟩ (some ⟨2027, 6, 15⟩) = ⟨2027, 7, 1⟩ ∧ ruhebezugBeginnTagNach ⟨2027, 3, 15⟩ (some ⟨2027, 6, 15⟩) = ⟨2027, 6, 16⟩ ∧
+    beginnEindeutig ⟨2027, 3, 15⟩ (some ⟨2027, 6, 15⟩) = .offen ∧ beginnEindeutig ⟨2027, 3, 15⟩ none = .ja ∧
+    beginnEindeutig ⟨2027, 3, 15⟩ (some ⟨2027, 2, 28⟩) = .ja ∧
+    ruhebezugBeginn ⟨2027, 3, 15⟩ (some ⟨2027, 4, 1⟩) = ⟨2027, 5, 1⟩ ∧ ruhebezugBeginnTagNach ⟨2027, 3, 15⟩ (some ⟨2027, 4, 1⟩) = ⟨2027, 4, 2⟩ := by decide +kernel
+
+/-- Anspruchsvoraussetzungen: nur mit Antrag und beendeter Amtstätigkeit. -/
+theorem zuerkennung_beispiele :
+    zuerkennungVoraussetzungen true true = true ∧ zuerkennungVoraussetzungen true false = false ∧ zuerkennungVoraussetzungen false true = false ∧
+    zuerkennungVoraussetzungen false false = false := by decide
+
+/-- Das maßgebliche Lebensjahr ist ein Parameter: Mit 63 statt 65 Jahren sind es für dieselbe Enthebung 24 Monate weniger. -/
+theorem lebensjahr_parameter :
+    monateBisLebensjahr 63 true ⟨2018, 5, 20⟩ ⟨1955, 3, 10⟩ = 0 ∧ monateBisLebensjahr 65 true ⟨2018, 5, 20⟩ ⟨1955, 3, 10⟩ = 23 ∧
+    monateBisLebensjahr 64 true ⟨2018, 5, 20⟩ ⟨1955, 3, 10⟩ = 11 ∧ monateBis65 true ⟨2018, 5, 20⟩ ⟨1955, 3, 10⟩ = 23 := by decide +kernel
+
+/-- Die Untergrenze von der gekürzten Grundlage ist nie wirksam: Die Staffel (mindestens 40 000 Tausendstel vH) liefert immer mindestens so viel. -/
+theorem untergrenze_wirkungslos (a m k : Nat) (h : ruhebezugVH m ≠ none) :
+    ruhebezugGekuerzt .vonGekuerzter a m k = (ruhebezugVH m).map fun v => rgblCent a (rgblProzentGekuerzt k) * v / 100000 := by
+  unfold ruhebezugGekuerzt
+  cases hv : ruhebezugVH m with
+  | none => exact absurd hv h
+  | some v =>
+    simp only [Option.map_some]
+    congr 1
+    have hv40 : 40000 ≤ v := by
+      unfold ruhebezugVH at hv
+      by_cases hm : m / 12 < 8
+      · simp [hm] at hv
+      · simp only [hm, ite_false, Option.some.injEq] at hv
+        have h2 : (40000 : Nat) ≤ 40000 + 5000 * (m / 12 - 8) + 417 * (m % 12) := by omega
+        rw [hv] at h2
+        exact h2
+    unfold untergrenzeCent
+    apply Nat.max_eq_left
+    exact Nat.div_le_div_right (Nat.mul_le_mul_left _ hv40)
 
 /-- Gekürzter Ruhebezug bei Ausgangsbetrag 1 000 000 Cent und 20 Kürzungsmonaten: 120 Monate 334 800 Cent (ungekürzt 360 000), 100 Monate 279 008 Cent, 96 Monate
 267 840 Cent (die Staffel wirkt auf die gekürzte Grundlage); unter 96 Monaten nichts. -/
