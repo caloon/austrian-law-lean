@@ -15,6 +15,8 @@ Tatbestände, die nicht als Zeile in einem Modul stehen, und nichts über die St
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Vergleich der drei Länder | `alle_ess_zulaessig`, `groesste_geldstrafe`, `sechs_wochen_nur_veranlassen`
+
 namespace AustrianLawLean.Landespolizeistrafrecht.Vergleich
 
 open AustrianLawLean.Landespolizeistrafrecht.Rahmen

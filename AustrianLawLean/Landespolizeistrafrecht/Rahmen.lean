@@ -34,6 +34,8 @@ Strafbestimmung des Oö. Polizeistrafgesetzes (VwGH 2002/09/0156 betrifft §§ 5
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16 Abs 2 VStG | `essZulaessig_wochen_iff`, `Ersatz.hoechstWochen_nichtBestimmt`
+
 namespace AustrianLawLean.Landespolizeistrafrecht.Rahmen
 
 /-- Die Ersatzfreiheitsstrafe, die ein Landesgesetz für den Fall der Uneinbringlichkeit einer

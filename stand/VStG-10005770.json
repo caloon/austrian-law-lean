@@ -176,7 +176,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+        "AustrianLawLean/LMSVG/Strafrahmen.lean",
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
       ],
       "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
     },

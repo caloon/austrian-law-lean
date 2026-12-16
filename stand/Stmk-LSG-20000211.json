@@ -1,0 +1,45 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000211",
+  "indizes": [
+    "4000 Sicherheit, Anstandsverletzung, Ehrenkränkung, Lärmerregung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. LSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LST40034593",
+      "land": "Steiermark",
+      "notiz": "nur zitiert (Tatbestand in § 4 Abs 1)",
+      "dateien": [
+        "AustrianLawLean/StLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. LSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40034594",
+      "land": "Steiermark",
+      "notiz": "Strafbestimmungen Abs 1 bis 4",
+      "dateien": [
+        "AustrianLawLean/StLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. LSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LST40003196",
+      "land": "Steiermark",
+      "notiz": "Abs 3: Jugendliche ohne soziale Leistung, 218 Euro, keine Ersatzfreiheitsstrafe",
+      "dateien": [
+        "AustrianLawLean/StLSG/Strafrahmen.lean"
+      ]
+    }
+  ]
+}

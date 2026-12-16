@@ -52,6 +52,8 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 1, § 2 Abs 1 und 3, § 3 Abs 4 WLSG (Wien) | `wien_einheitlich`, `bettelei_701`, `betteleiVerwaltungsrechtlich`
+
 namespace AustrianLawLean.WLSG.Strafen
 
 open AustrianLawLean.Landespolizeistrafrecht.Rahmen

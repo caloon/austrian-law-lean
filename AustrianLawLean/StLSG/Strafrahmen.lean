@@ -42,6 +42,8 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219`
+
 namespace AustrianLawLean.StLSG.Strafen
 
 open AustrianLawLean.Landespolizeistrafrecht.Rahmen

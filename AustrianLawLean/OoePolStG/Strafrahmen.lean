@@ -46,6 +46,8 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden. Der einzige Oö-Treff
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501`
+
 namespace AustrianLawLean.OoePolStG.Strafen
 
 open AustrianLawLean.Landespolizeistrafrecht.Rahmen

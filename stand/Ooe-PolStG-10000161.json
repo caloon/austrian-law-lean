@@ -1,0 +1,45 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000161",
+  "indizes": [
+    "20 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40017867",
+      "land": "Oberösterreich",
+      "notiz": "nur zitiert (Tatbestand in § 10 Abs 1 lit a)",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LOO40015452",
+      "land": "Oberösterreich",
+      "notiz": "Abs 2 (Veranlassen der Bettelei) in § 10 Abs 1 lit c",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40017866",
+      "land": "Oberösterreich",
+      "notiz": "Strafbestimmungen Abs 1 bis 3",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+      ]
+    }
+  ]
+}
