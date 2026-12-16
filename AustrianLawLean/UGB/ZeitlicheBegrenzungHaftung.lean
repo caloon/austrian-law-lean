@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.UGB.OGGesellschafterpflichten
 
 /-!
 # Zeitliche Begrenzung der Haftung: Verjährung der Ansprüche gegen einen Gesellschafter (§ 159 UGB)
@@ -23,15 +24,15 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 159 Abs 1 nimmt Ansprüche aus, die gegen die Gesellschaft „einer kürzeren Verjährung“ unterliegen. Ob dann nur die kürzere Dauer gilt (gerechnet ab dem Beginn nach Abs 2 und 3) oder die kürzere Verjährung samt ihrem eigenen Beginn (dem gegen die Gesellschaft), sagt der Wortlaut nicht. Das Modell rechnet beide Lesarten und gibt dazwischen `offen` (`verjaehrungsende`).
+* § 159 Abs 1 nimmt Ansprüche aus, die gegen die Gesellschaft „einer kürzeren Verjährung“ unterliegen. Ob dann nur die kürzere Dauer gilt (gerechnet ab dem Beginn nach Abs 2 und 3) oder die kürzere Verjährung samt ihrem eigenen Beginn (dem gegen die Gesellschaft), sagt der Wortlaut nicht. Das Modell rechnet beide Lesarten und gibt dazwischen `offen` (`endeDerVerjaehrung`).
 * § 159 Abs 3 lässt die Verjährung „mit dem Zeitpunkt der Fälligkeit“ beginnen, Abs 2 „mit dem Ende des Tages“ der Eintragung. Innerhalb desselben Kalendertags ergibt sich kein verschiedenes Fristende (die Frist von fünf Jahren endet mit Ablauf des Tages, der durch seine Zahl dem Tag des Ereignisses entspricht, § 902 Abs 2 ABGB); das Modell rechnet daher mit Kalendertagen und unterscheidet nicht nach der Uhrzeit.
-* Ob ein Fristende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist für die Verjährung (anders als für Erklärungsfristen) nicht gesichert; das Modell rechnet beide Lesarten (ohne Verschiebung und nach `Regel.zivilrecht`) und gibt dazwischen `offen`.
+* Ob eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, auf den nächsten Werktag verschoben wird (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), ist für Verjährungsfristen nicht entschieden; das Modell rechnet beide Lesarten mit `OGGesellschafterpflichten.verjaehrungsende` (Karfreitag offen) und gibt dazwischen `offen`, wie das OG-Modul zu § 113.
 * § 159 Abs 4 spricht von der „Unterbrechung der Verjährung“; das Modell führt, wer von ihr erfasst wird (`unterbrechungWirktGegenueber`), nicht die Voraussetzungen der Unterbrechung selbst.
 * Wie sich § 159 zu § 160 Abs 1 verhält (Nachhaftung des ausgeschiedenen Gesellschafters; Modul `Personengesellschaften`), sagt § 159 nicht; beide Vorschriften werden getrennt modelliert.
 
 ## Befunde
 
-* **Fünf Jahre ab Eintragung (`verjaehrungsbeginn`, `verjaehrungsende`, `verjaehrt`):** Die Verjährung der Ansprüche gegen einen Gesellschafter aus Gesellschaftsverbindlichkeiten läuft fünf Jahre ab der Eintragung der Auflösung, bei späterer Fälligkeit ab dieser (`nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`).
+* **Fünf Jahre ab Eintragung (`verjaehrungsbeginn`, `endeDerVerjaehrung`, `verjaehrt`):** Die Verjährung der Ansprüche gegen einen Gesellschafter aus Gesellschaftsverbindlichkeiten läuft fünf Jahre ab der Eintragung der Auflösung, bei späterer Fälligkeit ab dieser (`nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`).
 * **Kürzere Verjährung (`lesarten_kuerzere_frist`):** Hängt die Verjährung des Anspruchs gegen die Gesellschaft kürzer, ist das Ergebnis zwischen den Lesarten `offen`.
 * **Fristende am Wochenende (`grenzfall_wochenende`):** Fällt das rechnerische Ende auf einen Samstag, ist das Ergebnis bis zum nächsten Werktag `offen`.
 * **Unterbrechung (`unterbrechungWirktGegenueber`):** Die Unterbrechung gegenüber der aufgelösten Gesellschaft wirkt gegenüber den Gesellschaftern, die ihr zur Zeit der Auflösung angehörten; für andere sagt Abs 4 nichts (`none`).
@@ -44,9 +45,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 33 Mutanten, 25 gültig, 18 getötet, 7 überlebt, 8 ungültig (Fehler in einer Definition). Nach Ergänzung von `grenzfall_karfreitag` und `kuerzere_frist_grenze` fiel der Mutant `k < 59` und das Verhalten bei 58 und 59 Monaten.
-* Überlebende, alle gleichwertig: `verjaehrungsbeginn`, `Datum.lt` zu `Datum.le` (bei gleichem Tag ergibt sich derselbe Tag); `verjaehrungsbeginn e faellig` mit vertauschten Argumenten (das Ergebnis ist in beiden Fällen der spätere Tag); `k < 61` und `k ≤ 60` (60 Monate sind fünf Jahre, dasselbe Datum, auch bei der Klemmregel); die Voreinstellung `karfreitag := .ja` statt `.offen` in `endeAb`, `verjaehrungsende` und `verjaehrt` (`endeAb` verwendet nur das späte Ende der Verschiebung, das bei `ja` und `offen` zum Karfreitag gleich ist; `grenzfall_karfreitag` zeigt den Unterschied zu `nein`).
-* Definition ohne Killer: `endeAb` (nur die gleichwertige Voreinstellung überlebt; der Parameter `nein` wird von `grenzfall_karfreitag` unterschieden).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 28 Mutanten, 22 gültig, 18 getötet, 4 überlebt, 6 ungültig (Fehler in einer Definition). `grenzfall_karfreitag` und `kuerzere_frist_grenze` töten die Mutanten zu `k < 59` und zum Karfreitag.
+* Überlebende, alle gleichwertig: `Datum.lt` zu `Datum.le` in `verjaehrungsbeginn` (bei gleichem Tag derselbe Tag); vertauschte Argumente von `verjaehrungsbeginn` (das Ergebnis ist in beiden Fällen der spätere Tag); `k < 61` und `k ≤ 60` (60 Monate sind fünf Jahre, dasselbe Datum).
 * Keine Sätze ohne brechenden Mutanten.
 
 ## Nicht modelliert
@@ -60,7 +60,8 @@ namespace AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende)
+open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.UGB.OGGesellschafterpflichten (verjaehrungsende)
 
 /-- Ein Anspruch gegen einen Gesellschafter aus einer Verbindlichkeit der aufgelösten Gesellschaft. -/
 structure Gesellschafteranspruch where
@@ -80,14 +81,10 @@ structure Gesellschafteranspruch where
 def verjaehrungsbeginn (eintragung faellig : Datum) : Datum :=
   if Datum.lt eintragung faellig then faellig else eintragung
 
-/-- Das Ende nach beiden Lesarten zur Verschiebung eines Fristendes auf einem freien Tag: das rechnerische Ende, oder (nach `Regel.zivilrecht`, mit der offenen Wertung zum Karfreitag) der nächste Werktag; dazwischen `offen`. -/
-def endeAb (rechnerisch : Datum) (karfreitag : Wertung := .offen) : Ende :=
-  Ende.aus (Datum.toTag rechnerisch) (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag rechnerisch)).spaet
-
 /-- § 159 Abs 1: Das Ende der Verjährung der Ansprüche gegen einen Gesellschafter: fünf Jahre nach dem Beginn, sofern nicht der Anspruch gegen die Gesellschaft einer kürzeren Verjährung unterliegt; dann zwei Lesarten (kürzere Dauer ab dem Beginn nach Abs 2 und 3, oder kürzere
     Verjährung mit dem Beginn gegen die Gesellschaft), zwischen denen das Ende `offen` ist. `none`, wenn die Auflösung noch nicht eingetragen ist (die Verjährung hat nach § 159 nicht begonnen).
     @key p159/abs1 -/
-def verjaehrungsende (a : Gesellschafteranspruch) (karfreitag : Wertung := .offen) : Option Ende :=
+def endeDerVerjaehrung (a : Gesellschafteranspruch) : Option Ende :=
   match a.aufloesungEingetragenAm with
   | none => none
   | some e =>
@@ -95,18 +92,18 @@ def verjaehrungsende (a : Gesellschafteranspruch) (karfreitag : Wertung := .offe
     match a.kuerzereVerjaehrungMonate with
     | some k =>
       if k < 60 then
-        let lesartB := endeAb (Datum.plusMonate b k) karfreitag
+        let lesartB := verjaehrungsende (Datum.plusMonate b k)
         match a.beginnGegenGesellschaft with
         | none => some lesartB
         | some bg =>
-          let lesartA := endeAb (Datum.plusMonate bg k) karfreitag
+          let lesartA := verjaehrungsende (Datum.plusMonate bg k)
           some (Ende.aus (min lesartA.frueh lesartB.frueh) (max lesartA.spaet lesartB.spaet))
-      else some (endeAb (Datum.plusJahre b 5) karfreitag)
-    | none => some (endeAb (Datum.plusJahre b 5) karfreitag)
+      else some (verjaehrungsende (Datum.plusJahre b 5))
+    | none => some (verjaehrungsende (Datum.plusJahre b 5))
 
 /-- § 159 Abs 1: Ist der Anspruch am Tag `tag` verjährt? `nein` bis zum Ende der Verjährung, `ja` danach, dazwischen (offene Lesarten) und vor Beginn der Verjährung `offen`. -/
-def verjaehrt (a : Gesellschafteranspruch) (tag : Datum) (karfreitag : Wertung := .offen) : Wertung :=
-  match verjaehrungsende a karfreitag with
+def verjaehrt (a : Gesellschafteranspruch) (tag : Datum) : Wertung :=
+  match endeDerVerjaehrung a with
   | none => .offen
   | some e => Wertung.nicht (e.rechtzeitig (Datum.toTag tag))
 
@@ -152,8 +149,8 @@ theorem lesarten_kuerzere_frist :
 
 /-- Eine Verjährung von 60 Monaten oder mehr gegen die Gesellschaft ist nicht „kürzer“: Es bleibt bei den fünf Jahren. -/
 theorem nicht_kuerzer :
-    verjaehrungsende { beispielFrueh with kuerzereVerjaehrungMonate := some 60 } = verjaehrungsende beispielFrueh ∧
-    verjaehrungsende { beispielFrueh with kuerzereVerjaehrungMonate := some 120 } = verjaehrungsende beispielFrueh := by decide +kernel
+    endeDerVerjaehrung { beispielFrueh with kuerzereVerjaehrungMonate := some 60 } = endeDerVerjaehrung beispielFrueh ∧
+    endeDerVerjaehrung { beispielFrueh with kuerzereVerjaehrungMonate := some 120 } = endeDerVerjaehrung beispielFrueh := by decide +kernel
 
 /-- Ohne Eintragung hat die Verjährung nach § 159 nicht begonnen: `offen`, nicht `nein`. -/
 theorem ohne_eintragung_offen (tag : Datum) : verjaehrt { beispielFrueh with aufloesungEingetragenAm := none } tag = .offen := rfl
@@ -162,11 +159,12 @@ theorem ohne_eintragung_offen (tag : Datum) : verjaehrt { beispielFrueh with auf
 theorem nachhaftung_unterbrechung_beispiele :
     unterbrechungWirktGegenueber true = some true ∧ unterbrechungWirktGegenueber false = none := by decide
 
-/-- Grenzfall zum Karfreitag (§ 159 Abs 1): Eintragung am 26. 3. 2027, rechnerisches Ende Karfreitag, 26. 3. 2032. Am Samstag, 27. 3., ist die Verjährung `offen`, wenn der Karfreitag als Feiertag zählt oder offen ist (spätes Ende Dienstag, 30. 3., nach dem Ostermontag); zählt er nicht, ist sie eingetreten (Ende am Freitag). -/
+/-- Grenzfall zum Karfreitag (§ 159 Abs 1): Eintragung am 26. 3. 2027, rechnerisches Ende Karfreitag, 26. 3. 2032. Am Samstag, 27. 3., ist die Verjährung `offen` (spätes Ende Dienstag, 30. 3., nach dem Ostermontag); am 31. 3. ist sie eingetreten; am 26. 3. nicht. -/
 theorem grenzfall_karfreitag :
+    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 26⟩ = .nein ∧
     verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 27⟩ = .offen ∧
-    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 27⟩ .ja = .offen ∧
-    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 27⟩ .nein = .ja := by decide +kernel
+    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 30⟩ = .offen ∧
+    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 31⟩ = .ja := by decide +kernel
 
 /-- Grenze der „kürzeren“ Verjährung (beidseitig): 58 Monate gegen die Gesellschaft sind kürzer als fünf Jahre (Ende 15. 1. 2032); 59 Monate ebenso (rechnerisches Ende Sonntag, 15. 2. 2032, späteres Ende Montag, 16. 2.); 60 Monate sind es nicht, dann gilt das Ende nach fünf Jahren. -/
 theorem kuerzere_frist_grenze :

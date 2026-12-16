@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
+import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 
 /-!
 # Kommanditgesellschaft: Anmeldung, Verhältnis der Gesellschafter, Wettbewerb, Kontrollrecht (§§ 162, 163, 165, 166 UGB)
@@ -31,11 +33,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 162 (1 Tr
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 162 Abs 1 nennt Tatsachen des Firmenbuchgesetzes nach Paragraph und Ziffer; ihren Inhalt regelt das FBG und ist hier nicht Teil des Pakets (das Modell führt nur die Nummern, `pflichtangaben`, `gegebenenfallsAngaben`). „Gegebenenfalls“ ist eine Wertung, ob die Tatsache im Fall vorliegt (Parameter `einschlaegig`).
+* § 162 Abs 1 nennt Tatsachen des Firmenbuchgesetzes nach Paragraph und Ziffer; ihren Inhalt regelt das FBG und ist hier nicht Teil des Pakets (das Modell führt nur die Nummern, `pflichtangaben`, `gegebenenfallsAngaben`). „Gegebenenfalls“ ist eine Wertung je Stelle, ob die Tatsache im Fall vorliegt (Eingabe des Aufrufers).
 * § 162 Abs 3 sagt „diese Vorschriften“; ob damit nur Abs 1 oder auch Abs 2 gemeint ist, sagt der Wortlaut nicht. Das Modell führt nur, dass für den Eintritt eines Kommanditisten in eine bestehende Gesellschaft und das Ausscheiden eines Kommanditisten die Vorschriften „entsprechend“ gelten (`absatzAnwendbar`), nicht welche Absätze.
 * § 163 gilt „in Ermangelung abweichender Bestimmungen des Gesellschaftsvertrags“; ob eine Abweichung wirksam ist, sagt die Vorschrift nicht (`offen`).
 * § 165 sagt, § 112 Abs 2 und 3 und § 113 finden auf Kommanditisten „keine Anwendung“; für übrige Vorschriften (auch § 112 Abs 1) sagt § 165 nichts (`offen`, nicht „anwendbar“ und nicht „unanwendbar“).
-* § 166 Abs 3 sagt, das Gericht „kann“ auf Antrag eines Kommanditisten bei wichtigen Gründen „jederzeit“ anordnen; ob es auch ohne wichtigen Grund anordnen kann, sagt der Absatz nicht. Das Modell gibt dann `nein` im Sinn von: von dieser Vorschrift nicht gedeckt.
+* § 166 Abs 3 sagt, das Gericht „kann“ auf Antrag eines Kommanditisten bei wichtigen Gründen „jederzeit“ anordnen; ob es auch ohne wichtigen Grund anordnen kann, sagt der Absatz nicht. Das Modell gibt dann `Deckung.nichtGedeckt` (die Vorschrift trägt die Anordnung nicht), nicht „unzulässig“ (wie bei § 140 Abs 1 und § 146 Abs 2). Gedeckt ist es nur bei Antrag und feststehendem wichtigen Grund.
 
 ## Befunde
 
@@ -46,18 +48,18 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 162 (1 Tr
 * **Kontrolle (`kommanditistHatRecht`, `gerichtlicheAnordnung`):** Der Kommanditist kann die Mitteilung des Jahresabschlusses und die Prüfung unter Einsicht der Bücher verlangen, die weiteren Rechte nach § 118 stehen ihm nicht zu; auf Antrag ordnet das Gericht bei wichtigem Grund jederzeit weiter an. Die Durchsetzung geschieht im Außerstreitverfahren (RS0133140), bei Streit über die Grundlagen im Klagsweg.
 
 **Annahmen:**
-* Der Inhalt des § 118 und des FBG ist nicht Teil dieses Pakets; die Verweise werden als Nummern geführt.
+* Der Inhalt des FBG und des § 118 wird nicht abgebildet; die Verweise werden als Nummern geführt. Die Ziffern des § 106 Satz 2 sind die des OG-Moduls (`OGAnmeldungBeteiligung.erforderlich`, Satz `fbg_wie_p106`).
 * Welche Gesellschafter die Anmeldung vornehmen (§ 162 Abs 2 spricht vom Eintretenden), regelt der Absatz nur für den Kommanditisten, der unter der Bedingung der Eintragung eintritt.
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 114 Mutanten, 114 gültig, 113 getötet, 1 überlebt, 0 ungültig.
-* Überlebender: `gerichtlicheAnordnung`, Vertauschung der Operanden von `Wertung.und`: gleichwertig, weil `und` symmetrisch ist.
-* Sätze ohne brechenden Mutanten: `verfahrensart_unabhaengig_von_ausscheiden` (Strukturbeweis: Der Parameter geht in die Definition nicht ein).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 118 Mutanten, 118 gültig, 117 getötet, 1 überlebt, 0 ungültig.
+* Überlebender, gleichwertig: `gerichtlicheAnordnung`, vertauschte Operanden von `Wertung.und` (kommutativ).
+* Satz ohne brechenden Mutanten: `verfahrensart_unabhaengig_von_ausscheiden` (Aussage über eine Verfahrensart, die in der Definition nicht vom Ausscheiden abhängt; ein Mutant müsste eine Abhängigkeit erst einbauen).
 
 ## Nicht modelliert
 
-* Der Inhalt der Tatsachen des FBG, der Inhalt des § 118 und die Rechnungslegungspflicht nach dem Dritten Buch (das Modell nimmt die Pflicht als Tatsache `rechnungslegungspflicht`).
+* Der Inhalt der Tatsachen des FBG, der Inhalt des § 118 (die Kontrollrechte führt das OG-Modul `OGGeschaeftsfuehrung`) und die Rechnungslegungspflicht nach dem Dritten Buch (das Modell nimmt die Pflicht als Tatsache).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -65,6 +67,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter (Deckung)
 
 /-! ## § 162: Anmeldung zum Firmenbuch -/
 
@@ -91,13 +94,17 @@ def fehlendePflichtangaben (angegeben : List FbgStelle) : List FbgStelle :=
 /-- § 162 Abs 1: Enthält die Anmeldung alle Tatsachen? `nein`, wenn eine Pflichtangabe fehlt oder eine fehlende „gegebenenfalls“-Angabe feststehend einschlägig ist (feststehend schlägt offen); `offen`, wenn nur bei offener Einschlägigkeit etwas fehlt; sonst `ja`.
     `einschlaegig` sagt je Stelle, ob die Tatsache im Fall vorliegt.
     @key p162/abs1 -/
-def anmeldungVollstaendig (angegeben : List FbgStelle) (einschlaegig : FbgStelle → Wertung) : Wertung :=
+def anmeldungVollstaendigNach162 (angegeben : List FbgStelle) (einschlaegig : FbgStelle → Wertung) : Wertung :=
   if fehlendePflichtangaben angegeben ≠ [] then .nein
   else
     let fehlend := gegebenenfallsAngaben.filter (fun s => !angegeben.contains s)
     if fehlend.any (fun s => einschlaegig s = .ja) then .nein
     else if fehlend.any (fun s => einschlaegig s = .offen) then .offen
     else .ja
+
+/-- Die angegebenen Stellen als Anmeldung im Sinn des OG-Moduls (`OGAnmeldungBeteiligung.Anmeldung`, Ziffern des § 3 und des § 4 FBG). § 162 Abs 1 nennt dieselben Ziffern wie § 106 Satz 2, dazu § 4 Z 6 FBG als Pflichtangabe. -/
+def alsOGAnmeldung (angegeben : List FbgStelle) : AustrianLawLean.UGB.OGAnmeldungBeteiligung.Anmeldung :=
+  ⟨(angegeben.filter (fun s => s.paragraph = 3)).map (fun s => s.ziffer), (angegeben.filter (fun s => s.paragraph = 4)).map (fun s => s.ziffer)⟩
 
 /-- § 162 Abs 2: Erfolgt der Eintritt eines Kommanditisten unter der Bedingung der Eintragung in das Firmenbuch, hat auch der Eintretende an der Anmeldung mitzuwirken (`some true`); sonst sagt der Absatz nichts (`none`).
     @key p162/abs2 -/
@@ -182,11 +189,11 @@ inductive Abschlussart where
 def gegenstandDerMitteilung (rechnungslegungspflicht : Bool) : Abschlussart :=
   if rechnungslegungspflicht then .jahresabschluss else .sonstigeAbrechnung
 
-/-- § 166 Abs 3: Auf Antrag eines Kommanditisten kann das Gericht, wenn wichtige Gründe vorliegen, die Mitteilung einer Bilanz oder sonstiger Aufklärungen sowie die Vorlegung der Bücher und Schriften jederzeit anordnen. `ja`: Antrag gestellt und wichtiger Grund `ja`;
-    `nein`: Antrag fehlt oder wichtiger Grund `nein` (von der Vorschrift nicht gedeckt); sonst `offen`.
+/-- § 166 Abs 3: Auf Antrag eines Kommanditisten kann das Gericht, wenn wichtige Gründe vorliegen, die Mitteilung einer Bilanz oder sonstiger Aufklärungen sowie die Vorlegung der Bücher und Schriften jederzeit anordnen. `gedeckt`: Antrag gestellt und wichtiger Grund `ja`;
+    `nichtGedeckt`: Antrag fehlt oder wichtiger Grund `nein` (die Vorschrift trägt die Anordnung nicht; „kann … wenn wichtige Gründe vorliegen“ sagt nichts über den Fall ohne wichtigen Grund, kein Umkehrschluss auf „unzulässig“); sonst `offen`.
     @key p166/abs3 -/
-def gerichtlicheAnordnung (antragEinesKommanditisten : Bool) (wichtigerGrund : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool antragEinesKommanditisten) wichtigerGrund
+def gerichtlicheAnordnung (antragEinesKommanditisten : Bool) (wichtigerGrund : Wertung) : Deckung :=
+  Deckung.ofWertung (Wertung.und (Wertung.ofBool antragEinesKommanditisten) wichtigerGrund)
 
 /-- Art des Verfahrens. -/
 inductive Verfahren where
@@ -213,19 +220,29 @@ theorem listen_ueberschneiden_sich_nicht : ∀ s ∈ pflichtangaben, s ∉ gegeb
 
 /-- § 162 Abs 1: Vollständigkeit (Grenzfälle): alle Pflichtangaben und nichts „gegebenenfalls“ Einschlägiges; eine Pflichtangabe fehlt; eine einschlägige Angabe fehlt; eine offene fehlt. -/
 theorem fbg_anmeldung_vollstaendig_beispiele :
-    anmeldungVollstaendig pflichtangaben (fun _ => .nein) = .ja ∧
-    anmeldungVollstaendig (pflichtangaben.drop 1) (fun _ => .nein) = .nein ∧
-    anmeldungVollstaendig (pflichtangaben.drop 1) (fun _ => .offen) = .nein ∧
-    anmeldungVollstaendig pflichtangaben (fun s => if s = ⟨3, 6⟩ then .ja else .nein) = .nein ∧
-    anmeldungVollstaendig pflichtangaben (fun s => if s = ⟨4, 7⟩ then .offen else .nein) = .offen ∧
-    anmeldungVollstaendig (pflichtangaben ++ [⟨3, 6⟩]) (fun s => if s = ⟨3, 6⟩ then .ja else .nein) = .ja ∧
-    anmeldungVollstaendig (pflichtangaben ++ gegebenenfallsAngaben) (fun _ => .ja) = .ja ∧
+    anmeldungVollstaendigNach162 pflichtangaben (fun _ => .nein) = .ja ∧
+    anmeldungVollstaendigNach162 (pflichtangaben.drop 1) (fun _ => .nein) = .nein ∧
+    anmeldungVollstaendigNach162 (pflichtangaben.drop 1) (fun _ => .offen) = .nein ∧
+    anmeldungVollstaendigNach162 pflichtangaben (fun s => if s = ⟨3, 6⟩ then .ja else .nein) = .nein ∧
+    anmeldungVollstaendigNach162 pflichtangaben (fun s => if s = ⟨4, 7⟩ then .offen else .nein) = .offen ∧
+    anmeldungVollstaendigNach162 (pflichtangaben ++ [⟨3, 6⟩]) (fun s => if s = ⟨3, 6⟩ then .ja else .nein) = .ja ∧
+    anmeldungVollstaendigNach162 (pflichtangaben ++ gegebenenfallsAngaben) (fun _ => .ja) = .ja ∧
     fehlendePflichtangaben pflichtangaben = [] ∧ fehlendePflichtangaben [] = pflichtangaben := by decide
+
+/-- Anschluss an § 106 Satz 2 (`OGAnmeldungBeteiligung.erforderlich`): Die Pflichtziffern des § 3 FBG sind in § 162 Abs 1 dieselben wie in § 106; die Ziffern des § 3, die nur „gegebenenfalls“ gelten, ebenfalls (§ 4 Z 6 ist die Pflichtangabe, die § 106 nicht nennt).
+    Für eine Anmeldung mit allen Pflichtangaben und ohne bedingte Tatsachen stimmen beide Vollständigkeitsprüfungen überein. -/
+theorem fbg_wie_p106 :
+    ((pflichtangaben.filter (fun s => s.paragraph = 3)).map (fun s => s.ziffer)) = (AustrianLawLean.UGB.OGAnmeldungBeteiligung.erforderlich ⟨[], []⟩).1 ∧
+    ((gegebenenfallsAngaben.filter (fun s => s.paragraph = 3)).map (fun s => s.ziffer)) = [6, 9, 11, 15] ∧
+    AustrianLawLean.UGB.OGAnmeldungBeteiligung.anmeldungVollstaendig (alsOGAnmeldung pflichtangaben) ⟨[], []⟩ = true ∧
+    anmeldungVollstaendigNach162 pflichtangaben (fun _ => .nein) = .ja ∧
+    AustrianLawLean.UGB.OGAnmeldungBeteiligung.anmeldungVollstaendig (alsOGAnmeldung (pflichtangaben.drop 1)) ⟨[], []⟩ = false ∧
+    anmeldungVollstaendigNach162 (pflichtangaben.drop 1) (fun _ => .nein) = .nein := by decide
 
 /-- § 162 Abs 1: Feststehend schlägt offen: Fehlt eine Pflichtangabe, ist das Ergebnis `nein`, egal wie die „gegebenenfalls“-Angaben stehen. -/
 theorem fehlende_pflichtangabe_nein (angegeben : List FbgStelle) (e : FbgStelle → Wertung) (h : fehlendePflichtangaben angegeben ≠ []) :
-    anmeldungVollstaendig angegeben e = .nein := by
-  simp [anmeldungVollstaendig, h]
+    anmeldungVollstaendigNach162 angegeben e = .nein := by
+  simp [anmeldungVollstaendigNach162, h]
 
 /-- § 162 Abs 2 und 3. -/
 theorem abs2_abs3_beispiele :
@@ -245,8 +262,8 @@ theorem wettbewerb_beispiele :
 theorem kommanditist_kontrolle_beispiele :
     kommanditistHatRecht .mitteilungDesAbschlusses = .ja ∧ kommanditistHatRecht .pruefungUnterEinsichtInBuecher = .ja ∧ kommanditistHatRecht .weitereRechteNach118 = .nein ∧
     gegenstandDerMitteilung true = .jahresabschluss ∧ gegenstandDerMitteilung false = .sonstigeAbrechnung ∧
-    gerichtlicheAnordnung true .ja = .ja ∧ gerichtlicheAnordnung true .nein = .nein ∧ gerichtlicheAnordnung true .offen = .offen ∧
-    gerichtlicheAnordnung false .ja = .nein ∧ gerichtlicheAnordnung false .offen = .nein := by decide
+    gerichtlicheAnordnung true .ja = .gedeckt ∧ gerichtlicheAnordnung true .nein = .nichtGedeckt ∧ gerichtlicheAnordnung true .offen = .offen ∧
+    gerichtlicheAnordnung false .ja = .nichtGedeckt ∧ gerichtlicheAnordnung false .offen = .nichtGedeckt := by decide
 
 /-- RS0133140: Außerstreitverfahren, außer bei Streit über die Grundlagen. -/
 theorem verfahrensart_beispiele :
@@ -255,5 +272,9 @@ theorem verfahrensart_beispiele :
 
 /-- RS0133140 (auch eines ausgeschiedenen Kommanditisten): Ob der Kommanditist ausgeschieden ist, ändert die Verfahrensart nicht. -/
 theorem verfahrensart_unabhaengig_von_ausscheiden (a b c : Bool) (x y : Bool) : verfahrensart a b c x = verfahrensart a b c y := rfl
+
+/-- Die angegebenen Stellen werden nach Paragraph geordnet: Ziffern des § 3 und des § 4 FBG; Stellen anderer Paragraphen zählen nicht. -/
+theorem als_og_anmeldung_beispiele :
+    (alsOGAnmeldung [⟨3, 2⟩, ⟨4, 6⟩, ⟨5, 1⟩, ⟨2, 9⟩]).z3 = [2] ∧ (alsOGAnmeldung [⟨3, 2⟩, ⟨4, 6⟩, ⟨5, 1⟩, ⟨2, 9⟩]).z4 = [6] := by decide
 
 end AustrianLawLean.UGB.KommanditistAnmeldungKontrolle

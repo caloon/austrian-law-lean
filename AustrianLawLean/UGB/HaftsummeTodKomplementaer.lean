@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
@@ -33,17 +34,17 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 174 (0 Tr
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 174 spricht von Gläubigern, deren Forderungen „zur Zeit der Eintragung begründet waren“. Wird die Forderung am Tag der Eintragung selbst begründet, lässt der Wortlaut offen, ob sie vor oder nach der Eintragung entstand; das Modell gibt dann `zwischen` beide Haftsummen. Für Forderungen, die erst nach der Eintragung begründet werden, sagt Satz 2 nichts; das Modell liest Satz 1 so, dass die Herabsetzung ab der Eintragung wirkt (Annahme).
-* § 175 Satz 2: § 24 FBG ist nicht Teil dieses Pakets; das Modell führt nur, dass er bei Erhöhung und Herabsetzung der Haftsumme nicht anzuwenden ist. Für andere Änderungen sagt die Vorschrift nichts.
-* § 177 nennt nur den Tod eines Kommanditisten; für den Tod eines Komplementärs sagt die Vorschrift nichts (`nichtVon177Geregelt`).
+* § 174 spricht von Gläubigern, deren Forderungen „zur Zeit der Eintragung begründet waren“. Wird die Forderung am Tag der Eintragung selbst begründet, lässt der Wortlaut offen, ob sie vor oder nach der Eintragung entstand; das Modell gibt dann `Haftsumme.zwischen` beide Haftsummen. Für Forderungen, die erst nach der Eintragung begründet werden, sagt Satz 2 nichts; das Modell liest Satz 1 so, dass die Herabsetzung ab der Eintragung wirkt (Annahme).
+* § 175 Satz 2: § 24 FBG ist nicht abgebildet; das Modell führt nur, dass er bei Erhöhung und Herabsetzung der Haftsumme nicht anzuwenden ist. Für andere Änderungen sagt die Vorschrift nichts.
+* § 177 nennt nur den Tod eines Kommanditisten; für den Tod eines Komplementärs sagt die Vorschrift nichts. Das Modell wendet darauf über § 161 Abs 2 die Regel der offenen Gesellschaft an (§ 131 Z 4, `OGAufloesung.aufloesung`, Annahme): Auflösung, sofern der Gesellschaftsvertrag nichts anderes bestimmt (`Wegfallfolge177.aufgeloestNachP131Z4`).
 * § 178 Satz 1 verbindet zwei Wege („vereinbaren ... oder ... erklärt“) mit „oder“; was gilt, wenn beide vorliegen, sagt die Vorschrift nicht; in beiden Fällen tritt das Ausscheiden ein. Ob die „Vereinbarung“ mit nur einem verbleibenden Kommanditisten möglich ist, ist eine Wortlautfrage; das Modell nimmt die Vereinbarung als Tatsache und verlangt mindestens einen Verbleibenden.
-* § 178 Satz 2 „Ansonsten“ erfasst nach dem Wortlaut alle Fälle, in denen keiner der beiden Wege vorliegt; für ein Ausscheiden aus anderen Gründen als Gesellschaftsvertrag oder Kündigungsrecht sagt Satz 1 nichts (`nichtVon178Geregelt`).
+* § 178 Satz 2 „Ansonsten“ erfasst nach dem Wortlaut alle Fälle, in denen keiner der beiden Wege vorliegt; für ein Ausscheiden aus anderen Gründen als Gesellschaftsvertrag oder Kündigungsrecht sagt Satz 1 nichts (`Ausscheidensfolge178.nichtVon178Geregelt`).
 
 ## Befunde
 
 * **Herabsetzung (`haftsumme`, `haftsumme_beispiele`):** Ohne Eintragung gilt gegenüber Gläubigern die bisherige Haftsumme, mit Eintragung für vor der Eintragung begründete Forderungen ebenfalls, für spätere die herabgesetzte, am Tag der Eintragung ist es offen.
 * **Anmeldung (`anmeldekreisHaftsumme`):** Erhöhung und Herabsetzung melden sämtliche Gesellschafter an, § 24 FBG ist nicht anzuwenden (`fbg24Anwendbar`).
-* **Tod des Kommanditisten (`folgeDesWegfalls`):** Keine Auflösung; vertraglich abweichend (etwa Eintrittsrecht) nach Vertrag; bei Verschmelzung des Kommanditisten entsprechend (Analogie, RS0122219).
+* **Tod (`folgeDesWegfalls`):** Beim Kommanditisten keine Auflösung; vertraglich abweichend (etwa Eintrittsrecht) nach Vertrag; bei Verschmelzung des Kommanditisten entsprechend (Analogie, RS0122219); beim Komplementär nach § 131 Z 4 (Annahme, über § 161 Abs 2).
 * **Einziger Komplementär (`ausscheidenDesEinzigenKomplementaers`, `komplementaer_beispiele`):** Das Ausscheiden tritt nur ein, wenn die verbleibenden Kommanditisten fortsetzen und einer Komplementär wird oder der einzige verbleibende Kommanditist das Vermögen übernimmt (§ 142, `uebernahme_nach_142`); sonst ist die Gesellschaft aufgelöst und wird unter Beteiligung des Komplementärs abgewickelt.
 
 **Annahmen:**
@@ -52,9 +53,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 174 (0 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 22 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 0 ungültig. Die zwei zuerst überlebenden Mutanten zu `ausscheidenDesEinzigenKomplementaers` (`1 ≤` zu `2 ≤` und `1 <`) tötet der Satz `komplementaer_ein_verbleibender`.
-* Sätze ohne brechenden Mutanten: `uebernahme_nach_142` (Alias-Beweis über `nachVerbleibenEinesGesellschafters`, deren Mutanten andere Sätze töten).
-* Von Hand geschriebene Mutanten für Definitionen ohne gültigen Werkzeug-Mutanten (je eine Abwandlung der Definition, alle von einem Beispielsatz getötet, einzeln übersetzt und geprüft): `anmeldekreisHaftsumme` (Herabsetzung ohne Anmeldung nach dieser Norm).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 26 Mutanten, 26 gültig, 25 getötet, 1 überlebt, 0 ungültig.
+* Überlebender, gleichwertig: der `.offen`-Zweig in `folgeDesWegfalls` ist nicht erreichbar (alle Fälle davor sind erschöpfend), seine Änderung bleibt ohne Wirkung.
+* Satz ohne brechenden Mutanten: `uebernahme_nach_142` (Gleichheit über eine Definition ohne gültigen Mutanten; nicht weiter untersucht).
+* Definition `anmeldekreisHaftsumme` ohne gültigen automatischen Mutanten; Handmutant getötet.
 
 ## Nicht modelliert
 
@@ -139,27 +141,35 @@ inductive Wegfall where
   deriving DecidableEq, Repr
 
 /-- Folge für die Gesellschaft. -/
-inductive Folge177 where
+inductive Wegfallfolge177 where
   /-- Die Gesellschaft wird nicht aufgelöst. -/
   | keineAufloesung
   /-- Nach dem Gesellschaftsvertrag (RS0109667: § 177 ist nicht zwingend). -/
   | nachVertrag
+  /-- Die Gesellschaft ist nach § 131 Z 4 (über § 161 Abs 2) aufgelöst: Tod eines Komplementärs ohne abweichende Bestimmung des Gesellschaftsvertrags. -/
+  | aufgeloestNachP131Z4
   /-- Die Vorschrift sagt nichts. -/
   | nichtVon177Geregelt
   deriving DecidableEq, Repr
 
 /-- § 177 und RS0109667, RS0122219: Der Tod eines Kommanditisten hat die Auflösung der Gesellschaft nicht zur Folge; abweichende Vereinbarung (etwa bloßes Eintrittsrecht) geht vor; bei Verschmelzung des Kommanditisten gilt § 177 entsprechend (Analogie).
-    Für den Komplementär sagt die Vorschrift nichts.
+    Für den Tod eines Komplementärs sagt § 177 nichts; nach § 161 Abs 2 gelten die Vorschriften der offenen Gesellschaft, soweit nichts anderes bestimmt ist (Annahme): Er löst nach § 131 Z 4 (`OGAufloesung.aufloesung`) auf, sofern der Gesellschaftsvertrag nichts anderes bestimmt (`nachVertrag`).
+    Die Verschmelzung eines Komplementärs ist nicht geregelt.
     @key p177/t1 -/
-def folgeDesWegfalls (a : Beteiligungsart) (_g : Wegfall) (vertraglichAbweichend : Bool) : Folge177 :=
-  match a with
-  | .komplementaer => .nichtVon177Geregelt
-  | .kommanditist => if vertraglichAbweichend then .nachVertrag else .keineAufloesung
+def folgeDesWegfalls (a : Beteiligungsart) (g : Wegfall) (vertraglichAbweichend : Bool) : Wegfallfolge177 :=
+  match a, g with
+  | .kommanditist, _ => if vertraglichAbweichend then .nachVertrag else .keineAufloesung
+  | .komplementaer, .tod =>
+    match AustrianLawLean.UGB.OGAufloesung.aufloesung (.todEinesGesellschafters vertraglichAbweichend) with
+    | .aufgeloest => .aufgeloestNachP131Z4
+    | .keinGrundNachP131 => .nachVertrag
+    | .offen => .nichtVon177Geregelt
+  | .komplementaer, .verschmelzungDesKommanditisten => .nichtVon177Geregelt
 
 /-! ## § 178: Ausscheiden des einzigen Komplementärs -/
 
 /-- Anlass des Ausscheidens des einzigen Komplementärs. -/
-inductive Ausscheidensanlass where
+inductive Anlass178 where
   /-- Aufgrund einer Bestimmung des Gesellschaftsvertrags. -/
   | gesellschaftsvertrag
   /-- Durch die Ausübung eines im Gesellschaftsvertrag eingeräumten Kündigungsrechts. -/
@@ -181,7 +191,7 @@ structure Lage where
   deriving DecidableEq, Repr
 
 /-- Folge für die Gesellschaft. -/
-inductive Folge178 where
+inductive Ausscheidensfolge178 where
   /-- Das Ausscheiden tritt ein. -/
   | ausscheidenTritEin
   /-- Die Gesellschaft ist aufgelöst und wird unter Beteiligung des Komplementärs abgewickelt. -/
@@ -194,7 +204,7 @@ inductive Folge178 where
     oder wenn der einzige verbleibende Kommanditist die Übernahme erklärt; ansonsten ist die Gesellschaft aufgelöst und wird unter Beteiligung des Komplementärs abgewickelt.
     @key p178/t1/satz1
     @key p178/t1/satz2 -/
-def ausscheidenDesEinzigenKomplementaers (a : Ausscheidensanlass) (l : Lage) : Folge178 :=
+def ausscheidenDesEinzigenKomplementaers (a : Anlass178) (l : Lage) : Ausscheidensfolge178 :=
   match a with
   | .andererGrund => .nichtVon178Geregelt
   | _ =>
@@ -226,7 +236,9 @@ theorem haftsumme_anmeldung_beispiele :
 theorem haftsumme_tod_wegfall_beispiele :
     folgeDesWegfalls .kommanditist .tod false = .keineAufloesung ∧ folgeDesWegfalls .kommanditist .tod true = .nachVertrag ∧
     folgeDesWegfalls .kommanditist .verschmelzungDesKommanditisten false = .keineAufloesung ∧ folgeDesWegfalls .kommanditist .verschmelzungDesKommanditisten true = .nachVertrag ∧
-    folgeDesWegfalls .komplementaer .tod false = .nichtVon177Geregelt ∧ folgeDesWegfalls .komplementaer .tod true = .nichtVon177Geregelt := by decide
+    folgeDesWegfalls .komplementaer .tod false = .aufgeloestNachP131Z4 ∧ folgeDesWegfalls .komplementaer .tod true = .nachVertrag ∧
+    folgeDesWegfalls .komplementaer .verschmelzungDesKommanditisten false = .nichtVon177Geregelt ∧
+    folgeDesWegfalls .kommanditist .tod false ≠ .aufgeloestNachP131Z4 := by decide
 
 /-- § 178 (Grenzfälle): Fortsetzung mit neuem Komplementär; Übernahme durch den einzigen Verbleibenden; ohne beides aufgelöst; Fortsetzung ohne Komplementär reicht nicht; Übernahmeerklärung bei zwei Verbleibenden reicht nicht; anderer Grund nicht geregelt. -/
 theorem komplementaer_beispiele :

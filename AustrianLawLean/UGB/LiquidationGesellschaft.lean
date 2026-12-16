@@ -1,6 +1,8 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
+import AustrianLawLean.UGB.OGAufloesung
+import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 
 /-!
 # Liquidation der Gesellschaft: Notwendigkeit, Liquidatoren, Anmeldung, Aufgaben (§§ 145 bis 150 UGB)
@@ -65,8 +67,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 **Modell:** `beteiligter` rechnet zwei Lesarten: nach dem Wortlaut sind Gesellschafter und der kündigende Verwalter Beteiligte und der Interessent `offen`; nach der Rechtsprechung ist auch der Interessent antragsberechtigt (`ja`). `beteiligter_lesarten` zeigt den Unterschied an einem Beispiel. Was für sonstige Personen ohne Interesse gilt, sagt keine der beiden Quellen (`offen`).
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 145 Abs 1 lässt die Liquidation „sofern nicht“ entfallen, wenn eine andere Art der Auseinandersetzung vereinbart oder das Insolvenzverfahren eröffnet ist; Abs 2 sagt, dass die Liquidation in den dort genannten Fällen „nur mit Zustimmung ... unterbleiben“ kann. Ob Abs 2 auch den Entfall durch Insolvenzverfahren über die Gesellschaft erfasst, sagt der Wortlaut nicht; das Modell gibt dort `offen` (`liquidationsLage`).
-* § 146 Abs 2 Satz 1 verlangt „wichtige Gründe“ und einen Antrag; was ein wichtiger Grund ist, ist eine Wertung (RS0060068 nennt die Uneinigkeit der Liquidatoren als einen Fall).
+* § 145 Abs 1 lässt die Liquidation „sofern nicht“ entfallen, wenn eine andere Art der Auseinandersetzung vereinbart oder das Insolvenzverfahren eröffnet ist; Abs 2 sagt, dass die Liquidation in den dort genannten Fällen „nur mit Zustimmung ... unterbleiben“ kann. Ob Abs 2 auch den Entfall durch Insolvenzverfahren über die Gesellschaft erfasst, sagt der Wortlaut nicht; das Modell gibt dort `Liquidationslage.offen` (`liquidationsLage`). § 145 Abs 1 spricht vom „Insolvenzverfahren“, die §§ 141 und 143 vom „Konkursverfahren“; das Modell liest die Eröffnung des Konkursverfahrens (`Insolvenzereignis.konkurseroeffnung`) als Eröffnung des Insolvenzverfahrens, die anderen Formen der § 131 Z 3 (Abänderung, Nichteröffnung, Aufhebung mangels Vermögens) nicht (Satz `liquidation_andere_insolvenzformen`; Wortlautfrage wie bei § 141).
+* § 146 Abs 2 Satz 1 verlangt „wichtige Gründe“ und einen Antrag; was ein wichtiger Grund ist, ist eine Wertung (RS0060068 nennt die Uneinigkeit der Liquidatoren als einen Fall). Der Satz sagt „kann“ bei wichtigen Gründen und nichts über den Fall ohne wichtigen Grund: Das Modell gibt dann `Deckung.nichtGedeckt` (die Vorschrift trägt die Ernennung nicht), nicht „unzulässig“ (wie bei § 140 Abs 1).
+* § 147 sagt, die Abberufung „kann“ auf Antrag aus wichtigen Gründen auch durch das Gericht erfolgen; ohne Antrag oder wichtigen Grund ist sie von der Vorschrift nicht getragen (`Deckung.nichtGedeckt`), mehr sagt der Satz nicht.
 * § 147 verlangt einen „einstimmigen Beschluß“; ob Enthaltungen oder nicht abgegebene Stimmen schaden, sagt die Vorschrift nicht (`offen`).
 * § 148 Abs 1 Satz 2 „jede Änderung“ umfasst auch die Abberufung durch Beschluss; das Modell liest sie so.
 * § 149 Abs 1 Satz 1 sagt, zur Beendigung schwebender Geschäfte „können sie auch neue Geschäfte eingehen“; ob sie andere neue Geschäfte nicht eingehen dürfen, sagt der Satz nicht (`offen`).
@@ -77,7 +80,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 * **Liquidation (`liquidationsLage`, `liquidations_beispiele`):** Die Liquidation unterbleibt bei vereinbarter anderer Auseinandersetzung oder eröffnetem Insolvenzverfahren; bei Kündigung durch Privatgläubiger oder Konkurs eines Gesellschafters nur mit Zustimmung des Verwalters.
 * **Liquidatoren (`liquidatorenNachGesetz`):** Ohne Übertragung sind es sämtliche Gesellschafter; gerichtliche Ernennung braucht Antrag, wichtigen Grund und das Sitzgericht (`gerichtlicheErnennung`, `ernennung_kleene`).
 * **Abberufung (`abberufungDurchBeschluss`, `abberufungDurchGericht`):** einstimmig durch die Beteiligten oder gerichtlich; ein Schiedsgericht ist nicht zuständig.
-* **Anmeldung (`eintragungsweg`):** Gesellschafter oder Vertrag bestellte Liquidatoren und jede Änderung meldet der Kreis der sämtlichen Gesellschafter an, die gerichtliche Bestellung und Abberufung trägt das Gericht von Amts wegen ein.
+* **Anmeldung (`eintragungsweg`, `eintragungOhneErbenLiquidator`):** Gesellschafter oder Vertrag bestellte Liquidatoren und jede Änderung meldet der Kreis der sämtlichen Gesellschafter an, die gerichtliche Bestellung und Abberufung trägt das Gericht von Amts wegen ein.
 * **Vertretung (`handelnWirksam`, `handeln_beispiele`):** Mehrere Liquidatoren handeln gemeinsam, soweit nichts anderes bestimmt oder einer ermächtigt ist; bei Kollision eines von zwei Gemeinschaftsvertretern wird der andere nicht alleinvertretungsbefugt (RS0049011).
 
 **Annahmen:**
@@ -86,14 +89,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 97 Mutanten, 93 gültig, 90 getötet, 3 überlebt, 4 ungültig (Fehler in einer Definition).
-* Überlebende: `gerichtlicheErnennung` und `abberufungDurchGericht` (Vertauschung der Operanden von `Wertung.und`) und `eintragungOhneErbenLiquidator` (Vertauschung der Argumente von `eintragungOhneErben`): gleichwertig, weil `Wertung.und` und die Bedingung `beide ja` symmetrisch sind.
-* Sätze ohne brechenden Mutanten: `liquidator_eintragung_beispiele` (die Definition `eintragungOhneErbenLiquidator` ist ein Alias, ihr einziger Mutant gleichwertig; `eintragungsweg` wird vom Handmutanten unten getötet) und `gegenstand_wie_137` (Alias-Beweis, Strukturbeweis).
-* Von Hand geschriebene Mutanten für Definitionen ohne gültigen Werkzeug-Mutanten (je eine Abwandlung der Definition, alle von einem Beispielsatz getötet, einzeln übersetzt und geprüft): `eintragungsweg` (gerichtliche Abberufung als Anmeldung), `gegenstandInLiquidation` (Zustand ignoriert).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 104 Mutanten, 98 gültig, 95 getötet, 3 überlebt, 6 ungültig (Fehler in einer Definition).
+* Überlebende, alle gleichwertig: vertauschte Argumente von `gerichtlicheErnennung`, `abberufungDurchGericht` und `eintragungOhneErbenLiquidator` (die Operanden werden symmetrisch verknüpft).
+* Satz ohne brechenden Mutanten: `gegenstand_wie_137` (Gleichheit über eine Definition ohne gültigen Mutanten; nicht weiter untersucht).
+* Definitionen ohne gültigen automatischen Mutanten: `eintragungsweg`, `gegenstandInLiquidation`; Handmutanten beide getötet.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p148/abs3: Formpflicht der Liquidatoren (Namensunterschrift bei Gericht zeichnen) ohne Frist, Ausnahme oder prüfbare Voraussetzung.
 * Das Verfahren der gerichtlichen Ernennung und Abberufung, Rechte und Pflichten der Liquidatoren im Einzelnen (Verwertung, Befriedigung der Gläubiger) und die zwingende Wirkung bei der GmbH & Co KG über `gebotZwingend` hinaus.
 
 Keine Rechtsauskunft. Siehe README.
@@ -102,7 +104,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UGB.LiquidationGesellschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter (GegenstandZustand GegenstandFolge ueberlassenerGegenstand)
+open AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter (GegenstandZustand GegenstandFolge ueberlassenerGegenstand Deckung)
+open AustrianLawLean.UGB.OGAufloesung (Insolvenzereignis)
 open AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden (Anmeldekreis eintragungOhneErben)
 
 /-! ## § 145: Notwendigkeit der Liquidation -/
@@ -111,12 +114,18 @@ open AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden (Anmeldekreis eintragung
 structure Aufloesung where
   /-- Eine andere Art der Auseinandersetzung ist von den Gesellschaftern vereinbart. -/
   andereArtVereinbart : Bool
-  /-- Über das Vermögen der Gesellschaft ist das Insolvenzverfahren eröffnet. -/
-  insolvenzverfahrenUeberGesellschaft : Bool
+  /-- Das Insolvenzereignis über das Vermögen der Gesellschaft (`OGAufloesung.Insolvenzereignis`), falls eines eingetreten ist. -/
+  insolvenz : Option Insolvenzereignis
   /-- Die Gesellschaft ist durch Kündigung nach § 339 Abs 1 EO oder durch Konkurs über das Vermögen eines Gesellschafters aufgelöst (Abs 2). -/
   kuendigungOderKonkursGesellschafter : Bool
   /-- Der Verwalter oder Masseverwalter stimmt zu, dass die Liquidation unterbleibt. -/
   zustimmungVerwalter : Bool
+
+/-- „Das Insolvenzverfahren eröffnet ist“ (§ 145 Abs 1): die Eröffnung des Konkursverfahrens (`Insolvenzereignis.konkurseroeffnung`, rechtskräftig oder nicht). Wortlautlesart: Abänderung, Nichteröffnung und Aufhebung mangels Vermögens (ebenfalls § 131 Z 3) sind keine Eröffnung (Spannungen, wie bei § 141). -/
+def Aufloesung.insolvenzverfahrenEroeffnet (a : Aufloesung) : Bool :=
+  match a.insolvenz with
+  | some (.konkurseroeffnung _) => true
+  | _ => false
 
 /-- Ob die Liquidation stattfindet. -/
 inductive Liquidationslage where
@@ -134,8 +143,8 @@ inductive Liquidationslage where
     @key p145/abs2 -/
 def liquidationsLage (a : Aufloesung) : Liquidationslage :=
   if a.kuendigungOderKonkursGesellschafter && !a.zustimmungVerwalter then
-    (if a.insolvenzverfahrenUeberGesellschaft then .offen else .liquidation)
-  else if a.insolvenzverfahrenUeberGesellschaft || a.andereArtVereinbart then .unterbleibt
+    (if a.insolvenzverfahrenEroeffnet then .offen else .liquidation)
+  else if a.insolvenzverfahrenEroeffnet || a.andereArtVereinbart then .unterbleibt
   else .liquidation
 
 /-! ## § 146: Bestellung der Liquidatoren -/
@@ -188,14 +197,16 @@ def beteiligter (l : Lesart) (a : Antragsteller) : Wertung :=
   | .sonstiger => .offen
 
 /-- § 146 Abs 2 Satz 1: Auf Antrag eines Beteiligten kann aus wichtigen Gründen die Ernennung von Liquidatoren durch das Gericht erfolgen, in dessen Sprengel die Gesellschaft ihren Sitz hat. Das Ergebnis `ja` heißt: Die Vorschrift trägt die Ernennung;
-    `nein` heißt nur: Die Vorschrift trägt sie nicht (nicht „unzulässig“). Kleene-Verknüpfung: ein feststehendes Fehlen einer Voraussetzung schlägt offene Wertungen.
+    `nichtGedeckt` heißt nur: Die Vorschrift trägt sie nicht (nicht „unzulässig“; die Vorschrift sagt nichts über die Ernennung ohne wichtigen Grund). Kleene-Verknüpfung: ein feststehendes Fehlen einer Voraussetzung schlägt offene Wertungen.
     @key p146/abs2/satz1 -/
-def gerichtlicheErnennung (l : Lesart) (a : Antragsteller) (wichtigerGrund : Wertung) (imSprengelDesSitzes : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool imSprengelDesSitzes) (Wertung.und (beteiligter l a) wichtigerGrund)
+def gerichtlicheErnennung (l : Lesart) (a : Antragsteller) (wichtigerGrund : Wertung) (imSprengelDesSitzes : Bool) : Deckung :=
+  Deckung.ofWertung (Wertung.und (Wertung.ofBool imSprengelDesSitzes) (Wertung.und (beteiligter l a) wichtigerGrund))
 
-/-- § 146 Abs 2 Satz 1 zweiter Halbsatz: Das Gericht kann in einem solchen Fall auch Personen zu Liquidatoren ernennen, die nicht zu den Gesellschaftern gehören.
+/-- § 146 Abs 2 Satz 1 zweiter Halbsatz: Das Gericht kann „in einem solchen Falle“ auch Personen zu Liquidatoren ernennen, die nicht zu den Gesellschaftern gehören: Die Deckung für den Nichtgesellschafter besteht genau unter den Voraussetzungen der gerichtlichen Ernennung
+    (Antrag eines Beteiligten, wichtiger Grund, Sitzgericht); der Halbsatz erweitert nur den Kreis der Ernennbaren.
     @key p146/abs2/satz1 -/
-def nichtGesellschafterErnennbar : Wertung := .ja
+def nichtGesellschafterErnennbar (l : Lesart) (a : Antragsteller) (wichtigerGrund : Wertung) (imSprengelDesSitzes : Bool) : Deckung :=
+  gerichtlicheErnennung l a wichtigerGrund imSprengelDesSitzes
 
 /-- Wer an Stelle des Gesellschafters Liquidator ist. -/
 inductive Vertreter where
@@ -242,12 +253,13 @@ inductive Organ where
   | schiedsgericht
   deriving DecidableEq, Repr
 
-/-- § 147 (zweiter Halbsatz) und RS0133279: Auf Antrag eines Beteiligten kann das Gericht aus wichtigen Gründen abberufen; die Übertragung dieser Befugnis an ein Schiedsgericht ist nicht zulässig (`nein`).
+/-- § 147 (zweiter Halbsatz) und RS0133279: Auf Antrag eines Beteiligten kann das Gericht aus wichtigen Gründen abberufen; die Übertragung dieser Befugnis an ein Schiedsgericht ist nicht zulässig (`nichtGedeckt`).
+    Fehlt feststehend Antrag oder wichtiger Grund, trägt die Vorschrift die gerichtliche Abberufung nicht (`nichtGedeckt`), sagt aber nicht, dass sie unzulässig ist.
     @key p147/t1 -/
-def abberufungDurchGericht (o : Organ) (antragEinesBeteiligten wichtigerGrund : Wertung) : Wertung :=
+def abberufungDurchGericht (o : Organ) (antragEinesBeteiligten wichtigerGrund : Wertung) : Deckung :=
   match o with
-  | .schiedsgericht => .nein
-  | .staatlichesGericht => Wertung.und antragEinesBeteiligten wichtigerGrund
+  | .schiedsgericht => .nichtGedeckt
+  | .staatlichesGericht => Deckung.ofWertung (Wertung.und antragEinesBeteiligten wichtigerGrund)
 
 /-- RS0060068: Ist infolge der Uneinigkeit der Liquidatoren eine ordnungsgemäße Beendigung der Abwicklung ohne Nachteil des antragstellenden Gesellschafters nicht gewährleistet, liegt ein wichtiger Grund vor (`ja`); für andere Umstände sagt der Rechtssatz nichts (`offen`). -/
 def wichtigerGrundAbberufung (uneinigkeitDerLiquidatoren ordnungsgemaesseBeendigungOhneNachteilNichtGewaehrleistet : Bool) : Wertung :=
@@ -285,10 +297,15 @@ def eintragungsweg (v : Vorgang) : Eintragungsweg :=
   | .bestellungDurchGesellschafterOderVertrag | .aenderungPersonenOderVertretungsmacht => .anmeldung .saemtlicheGesellschafter
 
 /-- § 148 Abs 1 Satz 3: Im Fall des Todes eines Gesellschafters kann die Eintragung auch ohne Mitwirkung der Erben erfolgen, wenn anzunehmen ist, dass die Anmeldung den Tatsachen entspricht, soweit besondere Hindernisse entgegenstehen
-    (gleich gebaut wie § 143 Abs 3: `ja` nur bei beiden Voraussetzungen, sonst `offen`).
+    (gleich gebaut wie § 143 Abs 3: `ja` nur bei beiden Voraussetzungen, sonst `offen`; ohne Todesfall sagt Satz 3 nichts, `offen`).
     @key p148/abs1/satz3 -/
-def eintragungOhneErbenLiquidator (anmeldungEntsprichtTatsachen besondereHindernisse : Wertung) : Wertung :=
-  eintragungOhneErben anmeldungEntsprichtTatsachen besondereHindernisse
+def eintragungOhneErbenLiquidator (todEinesGesellschafters : Bool) (anmeldungEntsprichtTatsachen besondereHindernisse : Wertung) : Wertung :=
+  if todEinesGesellschafters then eintragungOhneErben anmeldungEntsprichtTatsachen besondereHindernisse else .offen
+
+/-- § 148 Abs 3: Die Liquidatoren haben ihre Namensunterschrift zur Aufbewahrung bei Gericht zu zeichnen: Zeichnungspflichtig sind alle Liquidatoren (wie § 107 Abs 2 bei der Anmeldung der Gesellschaft: `OGAnmeldungBeteiligung.zeichnungspflichtige`, hier mit dem Merkmal „ist Liquidator“ für jeden).
+    @key p148/abs3 -/
+def liquidatorenZeichnungspflichtig (liquidatoren : List Nat) : List Nat :=
+  AustrianLawLean.UGB.OGAnmeldungBeteiligung.zeichnungspflichtige (liquidatoren.map (fun l => (l, true)))
 
 /-! ## § 149: Rechte und Pflichten der Liquidatoren -/
 
@@ -355,12 +372,12 @@ def handelnWirksam (r : Vertretungsregel) (liquidatoren handelnde : Nat) (ermaec
     | .gemeinschaft => if handelnde = liquidatoren || ermaechtigt then .ja else .nein
     | .jeZwei => if 2 ≤ handelnde || ermaechtigt then .ja else .nein
 
-/-- § 150 Abs 1 letzter Halbsatz: Die Bestimmung, dass die Liquidatoren einzeln handeln können, ist zur Eintragung anzumelden (`ja`); beim gesetzlichen Regelfall gibt es keine Bestimmung (`nein`); für die Bestimmung je zwei (Rechtsprechung, nicht Wortlaut) `offen`.
+/-- § 150 Abs 1 letzter Halbsatz: Die Bestimmung, dass die Liquidatoren einzeln handeln können, ist zur Eintragung anzumelden (`ja`); für den gesetzlichen Regelfall und für die Bestimmung je zwei (Rechtsprechung, nicht Wortlaut) sagt der Halbsatz nichts (`offen`).
     @key p150/abs1 -/
 def anmeldepflichtigeBestimmung (r : Vertretungsregel) : Wertung :=
   match r with
   | .einzeln => .ja
-  | .gemeinschaft => .nein
+  | .gemeinschaft => .offen
   | .jeZwei => .offen
 
 /-- § 150 Abs 2 Satz 2 mit § 125 Abs 2 Satz 3 UGB: Ist der Gesellschaft gegenüber eine Willenserklärung abzugeben, genügt jedenfalls die Abgabe gegenüber einem der zur Mitwirkung bei der Vertretung befugten Liquidatoren (`ja`); ohne einen solchen Adressaten sagt die Vorschrift nichts (`offen`).
@@ -375,16 +392,23 @@ def verbliebenerAlleinvertretungsbefugt (r : Vertretungsregel) (liquidatoren dur
 
 /-- § 145: Die Fälle des Abs 1 und 2 an Beispielen (beidseitig: andere Art, Insolvenz, Abs 2 mit und ohne Zustimmung). -/
 theorem liquidations_beispiele :
-    liquidationsLage ⟨false, false, false, false⟩ = .liquidation ∧ liquidationsLage ⟨true, false, false, false⟩ = .unterbleibt ∧
-    liquidationsLage ⟨false, true, false, false⟩ = .unterbleibt ∧
-    liquidationsLage ⟨true, false, true, false⟩ = .liquidation ∧ liquidationsLage ⟨true, false, true, true⟩ = .unterbleibt ∧
-    liquidationsLage ⟨false, false, true, true⟩ = .liquidation ∧ liquidationsLage ⟨false, true, true, false⟩ = .offen ∧
-    liquidationsLage ⟨false, true, true, true⟩ = .unterbleibt := by decide
+    liquidationsLage ⟨false, none, false, false⟩ = .liquidation ∧ liquidationsLage ⟨true, none, false, false⟩ = .unterbleibt ∧
+    liquidationsLage ⟨false, some (.konkurseroeffnung true), false, false⟩ = .unterbleibt ∧
+    liquidationsLage ⟨true, none, true, false⟩ = .liquidation ∧ liquidationsLage ⟨true, none, true, true⟩ = .unterbleibt ∧
+    liquidationsLage ⟨false, none, true, true⟩ = .liquidation ∧ liquidationsLage ⟨false, some (.konkurseroeffnung true), true, false⟩ = .offen ∧
+    liquidationsLage ⟨false, some (.konkurseroeffnung true), true, true⟩ = .unterbleibt := by decide
+
+/-- § 145 Abs 1 und § 131 Z 3: Die anderen Formen der Z 3 (Abänderung, Nichteröffnung, Aufhebung mangels Vermögens) sind nach dem Wortlaut keine Eröffnung des Insolvenzverfahrens; die Liquidation findet statt. -/
+theorem liquidation_andere_insolvenzformen :
+    liquidationsLage ⟨false, some .abaenderungSanierungInKonkurs, false, false⟩ = .liquidation ∧
+    liquidationsLage ⟨false, some (.nichteroeffnungMangelsVermoegen true), false, false⟩ = .liquidation ∧
+    liquidationsLage ⟨false, some (.aufhebungMangelsVermoegen true), false, false⟩ = .liquidation := by decide
 
 /-- § 145 Abs 2: Ohne Zustimmung des Verwalters unterbleibt die Liquidation in den Fällen des Abs 2 nie, es sei denn, der Wortlaut lässt es offen (Insolvenz über die Gesellschaft). -/
-theorem abs2_ohne_zustimmung_nie_unterbleibt (andere insolvenz : Bool) :
+theorem abs2_ohne_zustimmung_nie_unterbleibt (andere : Bool) (insolvenz : Option Insolvenzereignis) :
     liquidationsLage ⟨andere, insolvenz, true, false⟩ ≠ .unterbleibt := by
-  cases andere <;> cases insolvenz <;> decide
+  cases andere <;> rcases insolvenz with _ | e <;> try cases e
+  all_goals simp [liquidationsLage, Aufloesung.insolvenzverfahrenEroeffnet]
 
 /-- § 146 Abs 1: Ohne Übertragung alle Gesellschafter; Vertreter der Erben ab zwei Erben. -/
 theorem liquidatoren_beispiele :
@@ -398,12 +422,15 @@ theorem beteiligter_lesarten :
     beteiligter .wortlaut .verwalterNach338EO = .ja ∧ beteiligter .rechtsprechung .verwalterNach338EO = .ja ∧
     beteiligter .wortlaut .sonstiger = .offen ∧ beteiligter .rechtsprechung .sonstiger = .offen := by decide
 
-/-- § 146 Abs 2 Satz 1: Feststehendes Fehlen schlägt Offenes (Kleene): Fehlt die Zuständigkeit des Sitzgerichts oder der wichtige Grund, ist es `nein`, auch wenn der Antragsteller offen ist; alles erfüllt `ja`. -/
+/-- § 146 Abs 2 Satz 1: Feststehendes Fehlen schlägt Offenes (Kleene): Fehlt die Zuständigkeit des Sitzgerichts oder der wichtige Grund, ist die Ernennung nicht gedeckt, auch wenn der Antragsteller offen ist; alles erfüllt: gedeckt.
+    Der Nichtgesellschafter ist unter denselben Voraussetzungen ernennbar, nicht unbedingt. -/
 theorem ernennung_kleene :
-    gerichtlicheErnennung .wortlaut .gesellschafter .ja true = .ja ∧ gerichtlicheErnennung .wortlaut .gesellschafter .ja false = .nein ∧
-    gerichtlicheErnennung .wortlaut .gesellschafter .nein true = .nein ∧ gerichtlicheErnennung .wortlaut .interessentAnVerwertung .nein true = .nein ∧
-    gerichtlicheErnennung .wortlaut .interessentAnVerwertung .ja false = .nein ∧ gerichtlicheErnennung .wortlaut .interessentAnVerwertung .ja true = .offen ∧
-    gerichtlicheErnennung .rechtsprechung .interessentAnVerwertung .ja true = .ja ∧ nichtGesellschafterErnennbar = .ja := by decide
+    gerichtlicheErnennung .wortlaut .gesellschafter .ja true = .gedeckt ∧ gerichtlicheErnennung .wortlaut .gesellschafter .ja false = .nichtGedeckt ∧
+    gerichtlicheErnennung .wortlaut .gesellschafter .nein true = .nichtGedeckt ∧ gerichtlicheErnennung .wortlaut .interessentAnVerwertung .nein true = .nichtGedeckt ∧
+    gerichtlicheErnennung .wortlaut .interessentAnVerwertung .ja false = .nichtGedeckt ∧ gerichtlicheErnennung .wortlaut .interessentAnVerwertung .ja true = .offen ∧
+    gerichtlicheErnennung .rechtsprechung .interessentAnVerwertung .ja true = .gedeckt ∧
+    nichtGesellschafterErnennbar .wortlaut .gesellschafter .ja true = .gedeckt ∧ nichtGesellschafterErnennbar .wortlaut .gesellschafter .nein true = .nichtGedeckt ∧
+    nichtGesellschafterErnennbar .wortlaut .gesellschafter .offen true = .offen := by decide
 
 /-- § 146 Abs 3: Konkurs und Sanierungsverfahren ohne Eigenverwaltung: Insolvenzverwalter; sonst nichts geregelt. -/
 theorem liquid_insolvenz_beispiele :
@@ -415,10 +442,10 @@ theorem abberufung_beschluss_beispiele :
     abberufungDurchBeschluss 3 3 0 = .ja ∧ abberufungDurchBeschluss 3 2 1 = .nein ∧ abberufungDurchBeschluss 3 2 0 = .offen ∧
     abberufungDurchBeschluss 0 0 0 = .offen ∧ abberufungDurchBeschluss 3 0 3 = .nein := by decide
 
-/-- § 147 mit RS0133279 und RS0060068: Das Schiedsgericht kann nie abberufen; das staatliche Gericht braucht Antrag und wichtigen Grund; die Uneinigkeit der Liquidatoren mit Nachteil ist ein wichtiger Grund. -/
+/-- § 147 mit RS0133279 und RS0060068: Das Schiedsgericht kann nie abberufen; das staatliche Gericht braucht Antrag und wichtigen Grund (sonst ist die Abberufung durch das Gericht nicht gedeckt, nicht „unzulässig“); die Uneinigkeit der Liquidatoren mit Nachteil ist ein wichtiger Grund. -/
 theorem abberufung_gericht_beispiele :
-    abberufungDurchGericht .schiedsgericht .ja .ja = .nein ∧ abberufungDurchGericht .staatlichesGericht .ja .ja = .ja ∧
-    abberufungDurchGericht .staatlichesGericht .ja .nein = .nein ∧ abberufungDurchGericht .staatlichesGericht .offen .ja = .offen ∧
+    abberufungDurchGericht .schiedsgericht .ja .ja = .nichtGedeckt ∧ abberufungDurchGericht .staatlichesGericht .ja .ja = .gedeckt ∧
+    abberufungDurchGericht .staatlichesGericht .ja .nein = .nichtGedeckt ∧ abberufungDurchGericht .staatlichesGericht .offen .ja = .offen ∧
     wichtigerGrundAbberufung true true = .ja ∧ wichtigerGrundAbberufung true false = .offen ∧ wichtigerGrundAbberufung false true = .offen := by decide
 
 /-- § 148: Die Bestellung durch die Gesellschafter und jede Änderung wird von sämtlichen Gesellschaftern angemeldet, die gerichtliche Bestellung und Abberufung von Amts wegen eingetragen; Tod: ohne Erben nur bei beiden Voraussetzungen. -/
@@ -426,7 +453,12 @@ theorem liquidator_eintragung_beispiele :
     eintragungsweg .bestellungDurchGesellschafterOderVertrag = .anmeldung .saemtlicheGesellschafter ∧
     eintragungsweg .aenderungPersonenOderVertretungsmacht = .anmeldung .saemtlicheGesellschafter ∧
     eintragungsweg .bestellungDurchGericht = .vonAmtswegen ∧ eintragungsweg .abberufungDurchGericht = .vonAmtswegen ∧
-    eintragungOhneErbenLiquidator .ja .ja = .ja ∧ eintragungOhneErbenLiquidator .ja .nein = .offen ∧ eintragungOhneErbenLiquidator .nein .ja = .offen := by decide
+    eintragungOhneErbenLiquidator true .ja .ja = .ja ∧ eintragungOhneErbenLiquidator true .ja .nein = .offen ∧ eintragungOhneErbenLiquidator true .nein .ja = .offen ∧
+    eintragungOhneErbenLiquidator false .ja .ja = .offen := by decide
+
+/-- § 148 Abs 3: Zeichnungspflichtig sind alle Liquidatoren. -/
+theorem liquidator_zeichnung_beispiele :
+    liquidatorenZeichnungspflichtig [1, 2, 3] = [1, 2, 3] ∧ liquidatorenZeichnungspflichtig [] = [] := by decide
 
 /-- § 149: Die aufgezählten Aufgaben und das neue Geschäft zur Beendigung sind Befugnisse (`ja`); ein anderes neues Geschäft oder eine sonstige Handlung ist `offen`, nie `nein`. -/
 theorem befugnis_beispiele :
@@ -446,9 +478,9 @@ theorem handeln_beispiele :
     handelnWirksam .einzeln 3 1 false = .ja ∧ handelnWirksam .jeZwei 3 2 false = .ja ∧ handelnWirksam .jeZwei 3 1 false = .nein ∧ handelnWirksam .jeZwei 3 1 true = .ja ∧
     handelnWirksam .gemeinschaft 1 1 false = .ja ∧ handelnWirksam .gemeinschaft 3 0 false = .offen ∧ handelnWirksam .gemeinschaft 3 4 true = .offen := by decide
 
-/-- § 150 Abs 1: Die Bestimmung des Einzelhandelns ist anzumelden, der Regelfall braucht keine, bei je zwei offen. Abs 2 Satz 2: Empfang bei einem Liquidator genügt. -/
+/-- § 150 Abs 1: Die Bestimmung des Einzelhandelns ist anzumelden, für den Regelfall und für je zwei sagt der Halbsatz nichts. Abs 2 Satz 2: Empfang bei einem Liquidator genügt. -/
 theorem anmeldung_empfang_beispiele :
-    anmeldepflichtigeBestimmung .einzeln = .ja ∧ anmeldepflichtigeBestimmung .gemeinschaft = .nein ∧ anmeldepflichtigeBestimmung .jeZwei = .offen ∧
+    anmeldepflichtigeBestimmung .einzeln = .ja ∧ anmeldepflichtigeBestimmung .gemeinschaft = .offen ∧ anmeldepflichtigeBestimmung .jeZwei = .offen ∧
     empfangGenuegt 1 = .ja ∧ empfangGenuegt 3 = .ja ∧ empfangGenuegt 0 = .offen := by decide
 
 /-- RS0049011: Bei zwei Gemeinschaftsvertretern, von denen einer verhindert ist, nicht allein vertretungsbefugt; sonst offen. -/

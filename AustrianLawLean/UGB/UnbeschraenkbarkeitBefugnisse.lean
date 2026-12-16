@@ -41,34 +41,34 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 151 bis
 * § 151 erklärt eine „Beschränkung des Umfanges der Befugnisse der Liquidatoren“ Dritten gegenüber für unwirksam; ob eine Weisung nach § 152 (einstimmig beschlossene Anordnung) eine solche Beschränkung ist, sagt der Wortlaut nicht. Das Modell trifft keine Aussage über die Außenwirkung einer Weisung; `weisungBindend` betrifft nur die Pflicht der Liquidatoren, Folge zu leisten.
 * § 152 sagt, die Liquidatoren haben den einstimmig beschlossenen Anordnungen „Folge zu leisten“; für nicht einstimmige Anordnungen sagt die Vorschrift nichts (`offen`, nicht „keine Bindung“).
 * § 154 Abs 1: Die Liquidatoren haben bei Beginn und bei Beendigung eine Bilanz aufzustellen; ob zwischendurch (etwa jährlich) eine aufzustellen ist, sagt der Absatz nicht (`offen`).
-* § 155 Abs 1: „Unter Berücksichtigung ihrer Guthaben und Verbindlichkeiten“ nennt nicht die Rechenart. Das Modell rechnet zwei Lesarten (Verrechnung des Saldos mit dem Quotenanteil gegen reine Quote) und gibt dazwischen ein offenes Ergebnis (`Verteilung.zwischen`).
-* § 155 Abs 2 Satz 1: „entbehrlich“ ist eine Wertung der Liquidatoren; das Modell nimmt den Betrag des Entbehrlichen und des Zurückzubehaltenden als Eingabe.
+* § 155 Abs 1: „Unter Berücksichtigung ihrer Guthaben und Verbindlichkeiten“ nennt nicht die Rechenart. Das Modell rechnet über alle Gesellschafter zwei Lesarten (Rest berichtigt um die Summe der Salden und eigener Saldo, gegen reine Quote); jede verteilt genau den Rest, dazwischen ist das Ergebnis offen (`Verteilung.zwischen`).
+* § 155 Abs 2 Satz 1: „entbehrlich“ ist eine Wertung der Liquidatoren; das Modell gibt nur die Obergrenze (`hoechstbetragVorlaeufigeVerteilung`), nicht die Aussage, dass dieser Betrag zu verteilen ist. Ob die Aussetzungspflicht nach Abs 3 auch die vorläufige Verteilung nach Abs 2 erfasst, sagt der Wortlaut nicht (nicht modelliert).
 * § 155 Abs 4 Satz 1: „im Verhältnis ihrer Verbindlichkeiten“: Hat kein übriger Gesellschafter eine Verbindlichkeit, ist das Verhältnis nicht bestimmt; das Modell gibt `none` (`verhaeltnisAnteile`). Satz 2 verteilt den Ausfall „wie ein Verlust“ nach der Beteiligung.
-* § 156: „soweit sich nicht ... aus dem Zwecke der Liquidation ein anderes ergibt“ ist eine Wertung; nach der Beendigung der Liquidation sagt die Vorschrift nichts (`offen`).
+* § 156: „soweit sich nicht ... aus dem Zwecke der Liquidation ein anderes ergibt“ ist eine Wertung je Vorschrift (`vorschriftAnwendbar`, `vorschriftenAnwendbar`); nach der Beendigung der Liquidation sagt die Vorschrift nichts (`offen`). Welche Vorschriften zum zweiten und dritten Titel gehören, ist hier nicht festgelegt; angeschlossen ist nur der Fall des § 122 Abs 1 (`anderesNachParagraph155`).
 
 ## Befunde
 
 * **Außenverhältnis (`beschraenkungWirksam`):** Eine Beschränkung der Befugnisse der Liquidatoren ist Dritten gegenüber unwirksam; im Innenverhältnis sagt § 151 nichts.
-* **Verteilung (`verteilung`, `liquidator_verteilung_beispiele`):** Der Anspruch auf das nach Berücksichtigung der Schulden verbleibende Vermögen folgt der Beteiligung; mit Guthaben und Verbindlichkeiten weichen die beiden Lesarten genau dann voneinander ab, wenn der Saldo nicht null ist (`lesarten_gleich_gdw_saldo_null`).
-* **Zurückbehalt (`vorlaeufigVerteilbar`, `zurueckbehalt`):** Vorläufig verteilt wird nur, was nach dem Zurückzubehaltenden bleibt (`verteilbar_und_zurueckbehalt`).
+* **Verteilung (`verteilung`, `liquidator_verteilung_beispiele`):** Der Anspruch auf das nach Berücksichtigung der Schulden verbleibende Vermögen folgt der Beteiligung; die Beträge aller Gesellschafter ergeben in jeder Lesart zusammen den Rest (`summe_quote`, `summe_verrechnung`); ohne Salden stimmen die Lesarten überein (`lesarten_gleich_ohne_salden`).
+* **Zurückbehalt (`hoechstbetragVorlaeufigeVerteilung`, `zurueckbehalt`):** Vorläufig verteilt wird nur, was nach dem Zurückzubehaltenden bleibt (`hoechstbetrag_und_zurueckbehalt`).
 * **Nachschuss (`verhaeltnisAnteile`):** Fehlt das Vermögen für Guthaben, tragen die übrigen Gesellschafter den Fehlbetrag im Verhältnis ihrer Verbindlichkeiten; die Anteile ergeben zusammen den Betrag (`summe_anteile`).
 * **Unterschrift (`unterschriftEntsprichtParagraph153`):** Verlangt sind die Liquidationsfirma und der Name.
 
 **Annahmen:**
 * Beträge in ganzen Cent; Beteiligungen und Verhältnisse als Brüche mit ganzzahliger Kreuzmultiplikation (Anteil mal Nenner), ohne Rundung.
-* § 109 UGB (Beteiligung am Gewinn und Verlust, nicht Teil dieses Pakets) wird nur als gegebene Beteiligung vorausgesetzt.
-* Die Verweisungen auf § 122 Abs 1 und auf den zweiten und dritten Titel werden nicht inhaltlich ausgewertet.
+* Die Beteiligung der Gesellschafter nach § 109 UGB ist `OGAnmeldungBeteiligung.Beteiligung`; ihre Gewichte (Zähler) sind die Gewichte der `Gesellschafter` bei der Verteilung (`Quote` aus `quoteVon` für den einzelnen).
+* Von den Verweisungen auf den zweiten und dritten Titel ist nur der Fall des § 122 Abs 1 ausgewertet.
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 55 Mutanten, 44 gültig, 43 getötet, 1 überlebt, 11 ungültig (Fehler in einer Definition).
-* Überlebender: `vorlaeufigVerteilbar`, Vertauschung der Argumente von `zurueckbehalt`: gleichwertig, weil `min` symmetrisch ist.
-* Sätze ohne brechenden Mutanten: `weisung_gerichtlich_unerheblich` (Strukturbeweis: Der Parameter geht in die Definition nicht ein), `liquidator_ergebnis_beispiele` und `summe_anteile` (Beispiele und allgemeiner Satz zu `liquidationsergebnisAnteil` bzw. `verhaeltnisAnteile`, deren Mutanten ungültig sind oder von den Handmutanten getötet werden).
-* Von Hand geschriebene Mutanten für Definitionen ohne gültigen Werkzeug-Mutanten (je eine Abwandlung der Definition, alle von einem Beispielsatz getötet, einzeln übersetzt und geprüft): `liquidationsergebnisAnteil` (Ergebnis negiert), `anspruchNachQuote` (Rest um eins erhöht), `ausfallAnteile` (Ausfall um eins erhöht).
+`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 76 Mutanten, 63 gültig, 62 getötet, 1 überlebt, 13 ungültig (Fehler in einer Definition).
+* Überlebender, gleichwertig: `hoechstbetragVorlaeufigeVerteilung`, vertauschte Argumente von `min` (kommutativ).
+* Sätze ohne brechenden Mutanten: `weisung_gerichtlich_unerheblich`, `liquidator_ergebnis_beispiele`, `summe_linear`, `summe_anteile` (Aussagen über Definitionen, die nur ungültige Mutanten zulassen; nicht weiter untersucht).
+* Definitionen ohne gültigen automatischen Mutanten: `liquidationsergebnisAnteil`, `summeGewichte`, `summeSalden`, `ausfallAnteile`; Handmutanten alle getötet.
 
 ## Nicht modelliert
 
-* Der Inhalt der verwiesenen Vorschriften des zweiten und dritten Titels (§ 156) und des § 122 Abs 1, das Verfahren der Streitentscheidung über die Verteilung (§ 155 Abs 3) über die Aussetzungspflicht hinaus und die Haftung der Liquidatoren bei Verletzung des Zurückbehaltungsgebots.
+* Der Inhalt der verwiesenen Vorschriften des zweiten und dritten Titels (§ 156) im Einzelnen, das Verfahren der Streitentscheidung über die Verteilung (§ 155 Abs 3) über die Aussetzungspflicht hinaus und die Haftung der Liquidatoren bei Verletzung des Zurückbehaltungsgebots.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,7 +76,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter (Beteiligung anteilMalNenner)
+open AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter (Quote anteilMalNenner)
 
 /-! ## § 151: Unbeschränkbarkeit -/
 
@@ -139,45 +139,63 @@ def bilanzAufzustellen (z : Liquidationszeitpunkt) : Wertung :=
 
 /-- § 154 Abs 2: Der Liquidationsgewinn oder -verlust wird nach der Beteiligung der Gesellschafter zugewiesen (§ 109 UGB); Ergebnis mit dem Nenner multipliziert (negativ: Verlust), `none` bei ungültiger Beteiligung.
     @key p154/abs2 -/
-def liquidationsergebnisAnteil (ergebnis : Int) (b : Beteiligung) : Option Int := anteilMalNenner ergebnis b
+def liquidationsergebnisAnteil (ergebnis : Int) (b : Quote) : Option Int := anteilMalNenner ergebnis b
 
 /-! ## § 155: Verteilung und Ausgleich -/
 
 /-- Das nach Berücksichtigung der Schulden verbleibende Vermögen (Cent); übersteigen die Schulden das Vermögen, bleibt nichts (null). -/
 def restvermoegen (vermoegen schulden : Int) : Nat := (vermoegen - schulden).toNat
 
-/-- Ergebnis der Verteilung an einen Gesellschafter (mit dem Nenner der Beteiligung multipliziert). -/
+/-- Ergebnis der Verteilung an einen Gesellschafter (mit der Summe der Gewichte multipliziert). -/
 inductive Verteilung where
   /-- Der Betrag steht fest. -/
   | betrag (mitNenner : Int)
-  /-- Der Betrag hängt von der Lesart ab: Er liegt zwischen den beiden Lesarten. -/
-  | zwischen (a b : Int)
-  /-- Die Beteiligung ist ungültig. -/
-  | ungueltigeBeteiligung
+  /-- Der Betrag hängt von der Lesart ab: Er liegt zwischen den beiden Lesarten (kleinerer, größerer Wert). -/
+  | zwischen (kleiner groesser : Int)
   deriving DecidableEq, Repr
 
-/-- Lesart 1 des § 155 Abs 1: Quotenanteil am Rest, dazu der Saldo aus Guthaben und Verbindlichkeiten (mit dem Nenner multipliziert). -/
-def anspruchMitVerrechnung (rest : Nat) (b : Beteiligung) (guthaben verbindlichkeit : Nat) : Option Int :=
-  (anteilMalNenner rest b).map (fun a => a + ((guthaben : Int) - (verbindlichkeit : Int)) * b.nenner)
+/-- Ein Gesellschafter bei der Verteilung: sein Gewicht (Zähler seiner Beteiligung nach § 109 zum gemeinsamen Nenner `OGAnmeldungBeteiligung.Beteiligung.nachKapitalanteilen`), sein Guthaben und seine Verbindlichkeit aus dem Gesellschaftsverhältnis (Cent). -/
+structure Gesellschafter where
+  gewicht : Nat
+  guthaben : Nat
+  verbindlichkeit : Nat
+  deriving DecidableEq, Repr
 
-/-- Lesart 2 des § 155 Abs 1: Nur der Quotenanteil am Rest. -/
-def anspruchNachQuote (rest : Nat) (b : Beteiligung) : Option Int := anteilMalNenner rest b
+/-- Der Saldo aus Guthaben und Verbindlichkeit (Cent, negativ: Verbindlichkeit überwiegt). -/
+def Gesellschafter.saldo (g : Gesellschafter) : Int := (g.guthaben : Int) - (g.verbindlichkeit : Int)
+
+/-- Die Summe der Gewichte aller Gesellschafter (der gemeinsame Nenner). -/
+def summeGewichte (gs : List Gesellschafter) : Nat := (gs.map Gesellschafter.gewicht).sum
+
+/-- Die Summe der Salden aller Gesellschafter (Cent). -/
+def summeSalden (gs : List Gesellschafter) : Int := (gs.map Gesellschafter.saldo).sum
+
+/-- Lesart 2 des § 155 Abs 1: Nur die Quote am Rest; jeder Betrag ist mit der Summe der Gewichte multipliziert (Rest mal Gewicht). -/
+def anspruchNachQuote (rest : Nat) (gs : List Gesellschafter) : List Int :=
+  gs.map (fun g => (rest : Int) * g.gewicht)
+
+/-- Lesart 1 des § 155 Abs 1: Der Rest wird um die Summe der Salden aller Gesellschafter berichtigt (der verteilbare Teil ist Rest minus Summe der Salden), darauf entfällt die Quote, dazu kommt der eigene Saldo.
+    Jeder Betrag ist mit der Summe der Gewichte multipliziert: (Rest − Summe der Salden) mal Gewicht plus Saldo mal Summe der Gewichte. Die Beträge aller Gesellschafter ergeben zusammen den Rest (`summe_verrechnung`). -/
+def anspruchMitVerrechnung (rest : Nat) (gs : List Gesellschafter) : List Int :=
+  gs.map (fun g => ((rest : Int) - summeSalden gs) * g.gewicht + g.saldo * (summeGewichte gs : Int))
 
 /-- § 155 Abs 1: Das nach Berücksichtigung der Schulden verbleibende Vermögen ist nach dem Verhältnis der Beteiligung unter Berücksichtigung der Guthaben und Verbindlichkeiten aus dem Gesellschaftsverhältnis unter die Gesellschafter zu verteilen.
-    Die Rechenart der „Berücksichtigung“ nennt der Wortlaut nicht; das Modell rechnet beide Lesarten und gibt bei verschiedenem Ergebnis `zwischen`.
+    Die Rechenart der „Berücksichtigung“ nennt der Wortlaut nicht; das Modell rechnet über alle Gesellschafter beide Lesarten, jede ist eine mögliche Verteilung des ganzen Rests (die Summe der Auszahlungen ist gleich dem Rest: `summe_quote`, `summe_verrechnung`), und gibt bei verschiedenem Ergebnis `zwischen`.
+    `none`, wenn die Summe der Gewichte null ist (keine Verteilung nach dem Verhältnis möglich).
     @key p155/abs1 -/
-def verteilung (rest : Nat) (b : Beteiligung) (guthaben verbindlichkeit : Nat) : Verteilung :=
-  match anspruchMitVerrechnung rest b guthaben verbindlichkeit, anspruchNachQuote rest b with
-  | some x, some y => if x = y then .betrag x else .zwischen y x
-  | _, _ => .ungueltigeBeteiligung
+def verteilung (rest : Nat) (gs : List Gesellschafter) : Option (List Verteilung) :=
+  if summeGewichte gs = 0 then none
+  else some (((anspruchMitVerrechnung rest gs).zip (anspruchNachQuote rest gs)).map
+    (fun p => if p.1 = p.2 then .betrag p.1 else .zwischen (min p.1 p.2) (max p.1 p.2)))
 
 /-- § 155 Abs 2 Satz 2: Das zur Deckung noch nicht fälliger oder streitiger Verbindlichkeiten sowie zur Sicherung der Schlussverteilungsbeträge Erforderliche ist zurückzubehalten (aus dem verfügbaren Geld, höchstens dieses).
     @key p155/abs2/satz2 -/
 def zurueckbehalt (verfuegbaresGeld erforderlich : Nat) : Nat := min verfuegbaresGeld erforderlich
 
-/-- § 155 Abs 2 Satz 1: Das während der Liquidation entbehrliche Geld wird vorläufig verteilt: Verfügbares Geld abzüglich des Zurückzubehaltenden.
+/-- § 155 Abs 2 Satz 1: Das während der Liquidation „entbehrliche“ Geld wird vorläufig verteilt. Was entbehrlich ist, ist eine Wertung der Liquidatoren; die Funktion gibt nur die Obergrenze: das verfügbare Geld abzüglich des Zurückzubehaltenden.
+    Mehr als diese Obergrenze ist nie entbehrlich (`hoechstbetrag_und_zurueckbehalt`); dass der Höchstbetrag zu verteilen ist, folgt aus dem Satz nicht.
     @key p155/abs2/satz1 -/
-def vorlaeufigVerteilbar (verfuegbaresGeld erforderlich : Nat) : Nat := verfuegbaresGeld - zurueckbehalt verfuegbaresGeld erforderlich
+def hoechstbetragVorlaeufigeVerteilung (verfuegbaresGeld erforderlich : Nat) : Nat := verfuegbaresGeld - zurueckbehalt verfuegbaresGeld erforderlich
 
 /-- Rechtsprechung RS0074939: Das Zurückbehaltungsgebot ist bei der GmbH & Co KG im eigentlichen Sinn zwingend (`ja`), sonst sagt der Rechtssatz nichts (`offen`). -/
 def zurueckbehaltungsgebotZwingend (gmbhCoKgImEigentlichenSinn : Bool) : Wertung :=
@@ -221,15 +239,24 @@ def ausfallAnteile (ausfall : Nat) (beteiligungszaehlerUebrige : List Nat) : Opt
 
 /-! ## § 156: Rechtsverhältnis der bisherigen Gesellschafter -/
 
-/-- § 156: Bis zur Beendigung der Liquidation kommen für das Rechtsverhältnis der bisherigen Gesellschafter untereinander und der Gesellschaft zu Dritten die Vorschriften des zweiten und dritten Titels zur Anwendung, soweit sich nicht aus dem Titel der Liquidation oder aus dem Zwecke der Liquidation ein anderes ergibt:
-    `anderesErgibtSich` ist die Wertung; nach der Beendigung `offen`.
+/-- § 156: Bis zur Beendigung der Liquidation kommen für das Rechtsverhältnis der bisherigen Gesellschafter untereinander und der Gesellschaft zu Dritten die Vorschriften des zweiten und dritten Titels zur Anwendung, soweit sich nicht aus dem Titel der Liquidation oder aus dem Zwecke der Liquidation ein anderes ergibt.
+    „Soweit“ gilt je Vorschrift: Die Anwendbarkeit wird für eine einzelne Vorschrift bestimmt (`anderesErgibtSich`: ob sich für sie ein anderes ergibt), nicht für den ganzen Titel. Anwendbar (`ja`) bei feststehend keinem anderen, nicht anwendbar (`nein`) bei einem anderen; nach der Beendigung der Liquidation sagt die Vorschrift nichts (`offen`).
     @key p156/t1 -/
-def titelZweiUndDreiAnwendbar (liquidationBeendet : Bool) (anderesErgibtSich : Wertung) : Wertung :=
+def vorschriftAnwendbar (liquidationBeendet : Bool) (anderesErgibtSich : Wertung) : Wertung :=
   if liquidationBeendet then .offen
   else match anderesErgibtSich with
     | .ja => .nein
     | .nein => .ja
     | .offen => .offen
+
+/-- Die Anwendbarkeit mehrerer Vorschriften des zweiten und dritten Titels während der Liquidation: je (Paragraph, Absatz) die Wertung „anderes ergibt sich“; das Ergebnis je Vorschrift (`vorschriftAnwendbar`). -/
+def vorschriftenAnwendbar (liquidationBeendet : Bool) (vorschriften : List (Nat × Nat × Wertung)) : List (Nat × Nat × Wertung) :=
+  vorschriften.map (fun v => (v.1, v.2.1, vorschriftAnwendbar liquidationBeendet v.2.2))
+
+/-- Anschluss an die OG-Regeln (§§ 108 bis 130): Für § 122 Abs 1 ergibt sich aus § 155 Abs 2 Satz 3 ein anderes (während der Liquidation nicht anwendbar, `vorschrift122Abs1Anwendbar`); für jede andere Vorschrift sagt § 155 nichts (`offen`).
+    Die Gewinnauszahlung nach `OGGewinnVertretung.auszahlbar` (§ 122 Abs 1) bleibt in der Liquidation damit außer Betracht. -/
+def anderesNachParagraph155 (paragraph absatz : Nat) : Wertung :=
+  if paragraph = 122 && absatz = 1 && vorschrift122Abs1Anwendbar .liquidation = some false then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -251,43 +278,77 @@ theorem liquidator_unterschrift_beispiele :
 /-- § 154 Abs 1: Bilanz bei Beginn und Beendigung; dazwischen offen. -/
 theorem bilanz_beispiele : bilanzAufzustellen .beginn = .ja ∧ bilanzAufzustellen .beendigung = .ja ∧ bilanzAufzustellen .zwischendurch = .offen := by decide
 
-/-- § 154 Abs 2: Ein Viertel von 1000 Cent Gewinn (mit Nenner 4 multipliziert: 1000), von 400 Cent Verlust −400; ungültige Beteiligung `none`. -/
+/-- § 154 Abs 2: Ein Viertel von 1000 Cent Gewinn (mit Nenner 4 multipliziert: 1000), von 400 Cent Verlust −400; ungültige Quote `none`. -/
 theorem liquidator_ergebnis_beispiele :
     liquidationsergebnisAnteil 1000 ⟨1, 4⟩ = some 1000 ∧ liquidationsergebnisAnteil (-400) ⟨1, 4⟩ = some (-400) ∧ liquidationsergebnisAnteil 1000 ⟨5, 4⟩ = none := by decide
 
-/-- § 155 Abs 1: Rest 1000 Cent bei Beteiligung ein Viertel: ohne Saldo steht der Betrag fest; mit Guthaben 100 und Verbindlichkeit 40 liegt er zwischen den Lesarten; ungültige Beteiligung. -/
-theorem liquidator_verteilung_beispiele :
-    verteilung 1000 ⟨1, 4⟩ 0 0 = .betrag 1000 ∧ verteilung 1000 ⟨1, 4⟩ 50 50 = .betrag 1000 ∧
-    verteilung 1000 ⟨1, 4⟩ 100 40 = .zwischen 1000 1240 ∧ verteilung 1000 ⟨1, 4⟩ 40 100 = .zwischen 1000 760 ∧
-    verteilung 1000 ⟨1, 0⟩ 0 0 = .ungueltigeBeteiligung ∧ restvermoegen 5000 1200 = 3800 ∧ restvermoegen 1000 1500 = 0 := by decide
+/-- Beispiel: Drei gleiche Drittel, Guthaben 300 bei A, sonst nichts. -/
+def beispielDrittel : List Gesellschafter := [⟨1, 300, 0⟩, ⟨1, 0, 0⟩, ⟨1, 0, 0⟩]
 
-/-- § 155 Abs 1: Die beiden Lesarten stimmen bei gültiger Beteiligung genau dann überein, wenn Guthaben und Verbindlichkeit gleich sind. -/
-theorem lesarten_gleich_gdw_saldo_null (rest : Nat) (b : Beteiligung) (g v : Nat) (h : b.gueltig = true) :
-    anspruchMitVerrechnung rest b g v = anspruchNachQuote rest b ↔ g = v := by
-  have hn : 0 < b.nenner := by
-    simp [Beteiligung.gueltig] at h
+/-- § 155 Abs 1 (Rest 900 Cent, drei Drittel, Guthaben 300 bei A): Die Lesart nach reiner Quote gibt jedem 900 (mal 3: 300 Cent), die Verrechnung A 1500 (500 Cent), B und C je 600 (200 Cent); für jeden Gesellschafter liegt das Ergebnis zwischen den Lesarten.
+    Ohne Salden stehen die Beträge fest; ohne Gewichte `none`. -/
+theorem liquidator_verteilung_beispiele :
+    verteilung 900 beispielDrittel = some [.zwischen 900 1500, .zwischen 600 900, .zwischen 600 900] ∧
+    anspruchNachQuote 900 beispielDrittel = [900, 900, 900] ∧ anspruchMitVerrechnung 900 beispielDrittel = [1500, 600, 600] ∧
+    verteilung 900 [⟨1, 0, 0⟩, ⟨1, 0, 0⟩, ⟨1, 0, 0⟩] = some [.betrag 900, .betrag 900, .betrag 900] ∧
+    verteilung 900 [⟨1, 50, 50⟩, ⟨1, 20, 20⟩] = some [.betrag 900, .betrag 900] ∧
+    verteilung 900 [⟨0, 0, 0⟩] = none ∧ verteilung 900 [] = none ∧ restvermoegen 5000 1200 = 3800 ∧ restvermoegen 1000 1500 = 0 := by decide
+
+/-- Hilfssatz: Die Summe der linear aus Gewicht und Saldo berechneten Beträge. -/
+theorem summe_linear (a c : Int) (gs : List Gesellschafter) :
+    (gs.map (fun g => a * (g.gewicht : Int) + g.saldo * c)).sum = a * (summeGewichte gs : Int) + summeSalden gs * c := by
+  induction gs with
+  | nil => simp [summeGewichte, summeSalden]
+  | cons g gs ih =>
+    simp only [List.map_cons, List.sum_cons, ih, summeGewichte, summeSalden] at *
+    simp only [Int.natCast_add, Int.mul_add, Int.add_mul]
     omega
-  simp only [anspruchMitVerrechnung, anspruchNachQuote, anteilMalNenner, h, ite_true, Option.map_some, Option.some.injEq]
-  constructor
-  · intro e
-    have e2 : ((g : Int) - (v : Int)) * b.nenner = 0 := by omega
-    have : ((g : Int) - (v : Int)) = 0 ∨ (b.nenner : Int) = 0 := Int.mul_eq_zero.mp e2
-    rcases this with h1 | h1
-    · omega
-    · omega
-  · intro e
-    subst e
+
+/-- § 155 Abs 1, Lesart 2: Die Beträge aller Gesellschafter ergeben zusammen den Rest (mal Summe der Gewichte). -/
+theorem summe_quote (rest : Nat) (gs : List Gesellschafter) :
+    (anspruchNachQuote rest gs).sum = (rest : Int) * (summeGewichte gs : Int) := by
+  have h := summe_linear (rest : Int) 0 gs
+  simp only [anspruchNachQuote]
+  have e : (gs.map (fun g => (rest : Int) * g.gewicht)) = gs.map (fun g => (rest : Int) * (g.gewicht : Int) + g.saldo * 0) := by
     simp
+  rw [e, h]
+  simp
+
+/-- § 155 Abs 1, Lesart 1: Auch bei Verrechnung mit Guthaben und Verbindlichkeiten ergeben die Beträge aller Gesellschafter zusammen den Rest (mal Summe der Gewichte): Jede Lesart ist eine mögliche Verteilung. -/
+theorem summe_verrechnung (rest : Nat) (gs : List Gesellschafter) :
+    (anspruchMitVerrechnung rest gs).sum = (rest : Int) * (summeGewichte gs : Int) := by
+  have h := summe_linear ((rest : Int) - summeSalden gs) (summeGewichte gs : Int) gs
+  simp only [anspruchMitVerrechnung]
+  rw [h]
+  rw [Int.sub_mul]
+  omega
+
+/-- § 155 Abs 1: Haben alle Gesellschafter den Saldo null, stimmen die beiden Lesarten überein. -/
+theorem lesarten_gleich_ohne_salden (rest : Nat) (gs : List Gesellschafter) (h : ∀ g ∈ gs, g.saldo = 0) :
+    anspruchMitVerrechnung rest gs = anspruchNachQuote rest gs := by
+  have hs : summeSalden gs = 0 := by
+    unfold summeSalden
+    induction gs with
+    | nil => rfl
+    | cons g gs ih =>
+      simp only [List.map_cons, List.sum_cons]
+      rw [h g (by simp), ih (fun x hx => h x (by simp [hx]))]
+      rfl
+  simp only [anspruchMitVerrechnung, anspruchNachQuote, hs]
+  apply List.map_congr_left
+  intro g hg
+  rw [h g hg]
+  simp
 
 /-- § 155 Abs 2: Zurückbehalten und vorläufig Verteilbares ergeben zusammen das verfügbare Geld. -/
-theorem verteilbar_und_zurueckbehalt (geld erforderlich : Nat) : vorlaeufigVerteilbar geld erforderlich + zurueckbehalt geld erforderlich = geld := by
-  simp only [vorlaeufigVerteilbar, zurueckbehalt]
+theorem hoechstbetrag_und_zurueckbehalt (geld erforderlich : Nat) : hoechstbetragVorlaeufigeVerteilung geld erforderlich + zurueckbehalt geld erforderlich = geld := by
+  simp only [hoechstbetragVorlaeufigeVerteilung, zurueckbehalt]
   omega
 
 /-- § 155 Abs 2 Satz 1 und 2 an Beispielen (beidseitig: Geld reicht gerade, reicht nicht). -/
-theorem verteilbar_beispiele :
-    vorlaeufigVerteilbar 1000 300 = 700 ∧ zurueckbehalt 1000 300 = 300 ∧ vorlaeufigVerteilbar 1000 1000 = 0 ∧ vorlaeufigVerteilbar 1000 1500 = 0 ∧ zurueckbehalt 1000 1500 = 1000 ∧
-    vorlaeufigVerteilbar 1000 0 = 1000 := by decide
+theorem hoechstbetrag_beispiele :
+    hoechstbetragVorlaeufigeVerteilung 1000 300 = 700 ∧ zurueckbehalt 1000 300 = 300 ∧ hoechstbetragVorlaeufigeVerteilung 1000 1000 = 0 ∧ hoechstbetragVorlaeufigeVerteilung 1000 1500 = 0 ∧ zurueckbehalt 1000 1500 = 1000 ∧
+    hoechstbetragVorlaeufigeVerteilung 1000 0 = 1000 := by decide
 
 /-- § 155 Abs 2 Satz 3, Abs 3 und RS0074939. -/
 theorem sonstiges_155_beispiele :
@@ -307,9 +368,15 @@ theorem liquidator_nachschuss_beispiele :
     nachschussAnteile 1000 1000 [100, 200] = some [0, 0] ∧ fehlbetrag 400 1000 = 600 ∧ fehlbetrag 1000 400 = 0 ∧
     ausfallAnteile 90 [1, 2] = some [90, 180] := by decide
 
-/-- § 156: Anwendbar, solange nichts anderes folgt; nach der Beendigung offen. -/
+/-- § 156 („soweit“): Je Vorschrift anwendbar, solange sich nichts anderes ergibt; bei einem anderen nicht; nach der Beendigung offen. Eine Liste von Vorschriften gibt für jede ein eigenes Ergebnis. -/
 theorem liquidation_titel_beispiele :
-    titelZweiUndDreiAnwendbar false .nein = .ja ∧ titelZweiUndDreiAnwendbar false .ja = .nein ∧ titelZweiUndDreiAnwendbar false .offen = .offen ∧
-    titelZweiUndDreiAnwendbar true .nein = .offen := by decide
+    vorschriftAnwendbar false .nein = .ja ∧ vorschriftAnwendbar false .ja = .nein ∧ vorschriftAnwendbar false .offen = .offen ∧
+    vorschriftAnwendbar true .nein = .offen ∧
+    vorschriftenAnwendbar false [(121, 2, .nein), (122, 1, .ja), (118, 1, .offen)] = [(121, 2, .ja), (122, 1, .nein), (118, 1, .offen)] := by decide
+
+/-- § 156 mit § 155 Abs 2 Satz 3 und § 122 Abs 1 (OG-Regeln): Für § 122 Abs 1 ergibt sich in der Liquidation ein anderes, die Vorschrift ist nicht anwendbar; für § 121 Abs 2 und § 122 Abs 2 sagt § 155 nichts, die Anwendbarkeit bleibt `offen` (das Ergebnis hängt von der Wertung „anderes ergibt sich“ ab). -/
+theorem liquidation_titel_og_beispiele :
+    vorschriftAnwendbar false (anderesNachParagraph155 122 1) = .nein ∧ vorschriftAnwendbar false (anderesNachParagraph155 121 2) = .offen ∧
+    vorschriftAnwendbar false (anderesNachParagraph155 122 2) = .offen := by decide
 
 end AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
