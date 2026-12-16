@@ -87,6 +87,8 @@ def zeile_aus_kopf(pfad: str, text: str) -> str | None:
         teile = kurz[0].split(" | ")
         if len(teile) != 2:
             raise Fehler(f"{pfad}: „-- Modultabelle:“ braucht genau ein ` | ` zwischen Bestimmungen und Sätzen")
+        if "ZUORDNEN" in kurz[0]:
+            raise Fehler(f"{pfad}: „-- Modultabelle:“ enthält noch den Platzhalter ZUORDNEN (Skelett von tools/paket_vorbereiten.py)")
         rel = pfad.removeprefix(LEAN + "/")
         return f"| [`{rel}`]({pfad}) | {teile[0]} | {teile[1]} |"
     if roh:

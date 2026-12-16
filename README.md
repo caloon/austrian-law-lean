@@ -94,7 +94,8 @@ Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen geg
 - [Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html), [Fälle](https://dev.harald.schil.ly/austrian-law-lean/faelle.html) und [Prüfungen](https://dev.harald.schil.ly/austrian-law-lean/pruefungen.html) von Dokumenten
 - [Plan](https://dev.harald.schil.ly/austrian-law-lean/plan.html), [API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4), [Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz)
 
-Die Quelle der Modultabelle ist [`site/module.md`](site/module.md). Jede Lean-Datei beginnt mit dem zitierten
+Die Modultabelle [`site/module.md`](site/module.md) erzeugt `python3 tools/module_erzeugen.py` aus der Zeile
+`-- Modultabelle:` jedes Moduls (dazu `AustrianLawLean.lean` mit allen Importen). Jede Lean-Datei beginnt mit dem zitierten
 Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 
 ## Papers
@@ -165,14 +166,16 @@ Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wi
 [CONTRIBUTING.md](CONTRIBUTING.md). Wer einen eigenen KI-Agenten mithelfen lässt, gibt ihm
 [MITMACHEN.md](MITMACHEN.md) als Einstieg.
 
-Wer Branches lokal mergt, richtet einmal je Klon den Merge-Treiber für die Dateien in [`stand/`](stand/) ein:
+Wer Branches lokal mergt, richtet einmal je Klon die Merge-Treiber für die Dateien in [`stand/`](stand/) und die
+erzeugten Dateien `AustrianLawLean.lean` und `site/module.md` ein:
 
 ```sh
-tools/git_einrichten.sh             # git merge mergt stand/*.json dann je Eintrag (tools/merge_stand.py), nicht je Zeile
+tools/git_einrichten.sh             # git merge mergt stand/*.json dann je Eintrag (tools/merge_stand.py), nicht je Zeile,
+                                    # und die erzeugten Dateien je Import und Modul (danach python3 tools/module_erzeugen.py)
 tools/git_einrichten.sh --pruefen   # ist er eingerichtet?
 ```
 
-Ohne Einrichtung nimmt git den Textmerge. Der gibt Konflikte in der 3,7 MB großen Datei und hat schon einmal still Felder
+Ohne Einrichtung nimmt git den Textmerge. Der gibt Konflikte und hat schon einmal still Felder
 benachbarter Einträge vertauscht. Ändern beide Seiten dasselbe Feld eines Eintrags verschieden, meldet der Treiber den Konflikt
 mit Eintrag und allen drei Werten und setzt Marker in die Datei; das löst man von Hand. Beim Rebase ist „eigen“ der
 Zielzweig. Der Merge-Knopf auf GitHub kennt den Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den

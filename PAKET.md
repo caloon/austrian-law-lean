@@ -106,8 +106,8 @@ die Fragen.
 ## Regeln für paralleles Arbeiten
 
 * Lege nur **neue** Dateien an: deine Module, deine Fragen-Datei, deinen Fall bzw. deine Prüfung,
-  deine Übergabedatei. Ändere **keine** bestehende Datei: nicht `AustrianLawLean.lean`,
-  `AustrianLawLean/Fragen.lean`, `stand/`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
+  deine Übergabedatei. Ändere **keine** bestehende Datei: nicht `AustrianLawLean.lean` und `site/module.md` (beide
+  erzeugt), nicht `AustrianLawLean/Fragen.lean`, `stand/`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
   `tools/`, und keine Module anderer Pakete. Brauchst du dort eine Änderung, beschreibe sie in der
   Übergabedatei unter `hinweise`. Bestehende Module importieren darfst du.
 * Keine git-Befehle, die etwas verändern (kein `commit`, `add`, `stash`, `checkout`, `reset`).
@@ -158,9 +158,6 @@ die Fragen.
   "judikatur": [
     {"norm": "GBG 1955 §32", "gericht": "Justiz", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
   ],
-  "readme": [
-    "| [`GBG/Eintragung.lean`](AustrianLawLean/GBG/Eintragung.lean) | §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` |"
-  ],
   "befund": "**Kurzer Titel.** Ein bis zwei Sätze für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
   "commit": "Commit-Nachricht auf Deutsch: erste Zeile ≤ 72 Zeichen, Leerzeile, dann was formalisiert ist und welche Befunde.",
   "offen": "Was vom Paket offen bleibt (für PLAN.md).",
@@ -177,8 +174,11 @@ die Fragen.
   `normen`, mit der geltenden Fassung als `dokumentnummer`.
 * `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
   `Vfgh`).
-* `readme`: eine Tabellenzeile pro neuem Modul, Fall oder Prüfung für die Tabelle der Module in
-  `site/module.md` (Fragen-Dateien brauchen keine). Die README selbst enthält keine Modulliste mehr.
+* Die Zeile für die Tabelle der Module (`site/module.md`) steht nicht in der Übergabedatei, sondern in deinem Modul,
+  direkt unter dem Modulkopf: ``-- Modultabelle: §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` `` (Spalte
+  „Bestimmungen“, ` | `, Spalte „Beispiele für Sätze“), eine je Modul, Fall oder Prüfung (Fragen-Dateien brauchen
+  keine). `AustrianLawLean.lean` und `site/module.md` erzeugt der Hauptagent daraus (`tools/module_erzeugen.py`).
+  Ein altes Feld `readme` übernimmt `tools/integrieren.py` noch in die Köpfe.
 
 ## Lean-Hinweise
 

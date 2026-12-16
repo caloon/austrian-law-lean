@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Quellen-Prüfung, ergänzt verify/Axioms.lean. Aus dem Repo-Wurzelverzeichnis ausführen.
 # 1. Jede Datei unter AustrianLawLean/ wird in AustrianLawLean.lean importiert, damit `lake build`
-#    sie übersetzt und verify/Axioms.lean sie prüft.
+#    sie übersetzt und verify/Axioms.lean sie prüft (die Datei erzeugt tools/module_erzeugen.py, siehe 15).
 # 2. Keine Optionen oder Befehle, die einen Beweis am Kernel vorbeischleusen oder Teile einer Datei
 #    verstecken. (Übernommen aus math-convex-analysis.)
 # 3. Kernlogik, hart (AGENTS.md 3.2, Issue #744): Keine stille Wertung als Voreinstellung. In `structure`-Feldern und
@@ -214,5 +214,9 @@ if grep -nE '(ROOT|root|wurzel)\s*/\s*"stand\.json"|:stand\.json"|open\("stand\.
   echo "stand.json direkt gelesen oder geschrieben (siehe oben): über tools/stand_daten.py gehen"
   fail=1
 fi
+# 15. Erzeugte Dateien (tools/module_erzeugen.py): AustrianLawLean.lean importiert alle Module (alphabetisch), site/module.md
+#    ist die Tabelle aus den Zeilen „-- Modultabelle:“ der Module plus site/module-text.md; beide wie erzeugt.
+python3 tools/module_erzeugen.py --pruefen || fail=1
+python3 verify/test_module_erzeugen.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"
