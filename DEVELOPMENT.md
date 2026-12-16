@@ -26,6 +26,12 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 
 **Prüfung vor Veröffentlichung (Gate und Ratschen).** Jede Änderung läuft durch dasselbe Gate (Bau, Quellprüfung, Zitate und Hashes, Verweise, Schnappschüsse der Webseite, Größenwächter, Negativkontrollen, Vergleichsrechnungen; AGENTS.md Abschnitt 3). Wo ein Altbestand nicht sofort sauber ist, steht eine **Ratsche**: Die Liste darf nur schrumpfen (Beispiel: `verify/bool_defaults.json`). Neue Module sind von Anfang an sauber. Eine Ratsche ist ein Werkzeug, kein Ziel: Hält sie gewollte Arbeit auf, wird sie zur Entscheidung vorgelegt und nicht durch Weglassen von Inhalt bedient (Beispiel: die Ratsche der Seitengröße führte dazu, dass Befunde und ein Fall aus Beiträgen fielen, und wurde am 15. 12. 2026 abgeschafft).
 
+**Negativkontrollen nur bei Prüfcode (Label `negativkontrollen`).** Die Negativkontrollen (`verify/check_negative.sh`, #915) dauern etwa neun Minuten. Die CI (`lean.yml`) führt sie deshalb nicht bei jedem Lauf aus, sondern nur
+- jede Nacht auf `main` (Nachtlauf um 02:17 UTC) und bei manuellem Start,
+- in einem PR, der das Label `negativkontrollen` trägt. Setzen des Labels startet den Lauf neu.
+
+Das Label muss gesetzt werden, wenn der PR Prüfcode ändert: `verify/`, `tools/`, `NegativeControls/`, `site/build.py`, `lakefile`, `lake-manifest.json`, `lean-toolchain`, oder ein Modul, das die Negativkontrollen (transitiv) importieren. Bei anderen Änderungen (Formalisierung, Texte, Webseite) wird es nicht gesetzt. Schlägt der Nachtlauf fehl, hat das Vorrang vor neuer Arbeit.
+
 **Beiträge brauchen ein Review.** Jeder Beitrag, auch von einem Agenten, wird vor dem Mergen an den Quellen geprüft (CONTRIBUTING.md). Reviews stehen im Verzeichnis `reviews/`.
 
 **Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen gebaut: `site/build.py` liefert die Daten, Astro (`web/`) baut die Seiten (seit U5; den alten Bau mit HTML aus Python gibt es seit U6 nicht mehr, siehe unten); die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
