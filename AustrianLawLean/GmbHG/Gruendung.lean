@@ -1,7 +1,7 @@
 /-!
 # GmbH gründen: Gesellschaftsvertrag, Stammkapital, Einlagen (§§ 3, 4, 6, 6a, 9a, 10 GmbHG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. GmbHG § 3 (`NOR12038606`), § 4
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. GmbHG (Gesetzesnummer `10001720`) § 3 (`NOR12038606`), § 4
 (`NOR40208405`), § 6 (`NOR40258368`), § 6a (`NOR40098230`), § 9a (`NOR40258369`), § 10
 (`NOR40258370`); § 127 (`NOR40275547`).
 
