@@ -7,11 +7,14 @@
   Reihenfolge (alphabetisch).
 * Kopfzeile: Rundweg (Kurzform und ganze Zeile), Einfügen unter dem Modulkopf, zwei Zeilen und falscher Link sind Fehler.
 * `--pruefen` findet eine veraltete Tabelle und einen fehlenden Import.
-* Merge-Treiber: Importe als Menge, Tabellenzeilen je Datei, Fließtext; Konflikt bei beidseitig verschiedener Zeile.
+* Merge-Treiber: Importe als Menge, Tabellenzeilen je Datei, Fließtext; Konflikt bei beidseitig verschiedener Zeile und
+  bei einer von Hand gepflegten Tabelle auf einer Seite (eigene oder andere), ohne eine Zeile zu verlieren.
 * `nachziehen` (Branch von vor der Umstellung): neue Zeile, geänderte Zeile, geänderter Fließtext; eine auf beiden Seiten
   verschieden geänderte Zeile ist ein Konflikt und bleibt wie bei uns.
 """
 import collections
+import contextlib
+import io
 import re
 import shutil
 import subprocess
@@ -130,6 +133,29 @@ class Treiber(unittest.TestCase):
         self.assertEqual(erg, md([z("A", "a2"), z("B", "b"), z("C", "c"), z("D", "d")], "Text.\nMehr.\n"))
         rc, erg = self.mergen("site/module.md", o, md([z("A", "x"), z("B", "b")]), md([z("A", "y"), z("B", "b")]))
         self.assertEqual(rc, 1)
+
+    def test_alte_seite(self):
+        """Eine Seite pflegt die Tabelle noch von Hand (Branch von vor der Erzeugung), in beiden Richtungen: Konflikt mit
+        Hinweis auf --nach-merge, keine Zeile geht verloren (PR #1110: Zeile eines Moduls ohne Kopfzeile still weg)."""
+        def md(zeilen, text="Text.\n"):
+            return me.KOPF_MD + "\n" + me.TABELLENKOPF + "".join(z + "\n" for z in zeilen) + "\n" + text
+        def hand(zeilen):   # noqa: E306
+            return "Einleitung.\n\n" + me.TABELLENKOPF + "".join(z + "\n" for z in zeilen) + "\nText.\n"
+        z = lambda n, s: f"| [`ABGB/{n}.lean`](AustrianLawLean/ABGB/{n}.lean) | {s} | `x` |"  # noqa: E731
+        o = hand([z("A", "a")])
+        for a, b, seite in ((hand([z("A", "a"), z("Alt", "alt")]), md([z("A", "a"), z("Neu", "n")]), "eigene"),
+                            (md([z("A", "a"), z("Neu", "n")]), hand([z("A", "a"), z("Alt", "alt")]), "andere")):
+            with self.subTest(seite=seite):
+                fehler = io.StringIO()
+                with contextlib.redirect_stderr(fehler):
+                    rc, erg = self.mergen("site/module.md", o, a, b)
+                self.assertEqual(rc, 1)
+                self.assertIn(f"die {seite} Seite ist eine von Hand gepflegte Tabelle", fehler.getvalue())
+                self.assertIn("--nach-merge", fehler.getvalue())
+                self.assertIn(z("Alt", "alt"), erg)
+                self.assertIn(z("Neu", "n"), erg)
+        rc, _ = self.mergen("site/module.md", md([z("A", "a")]), md([z("A", "a"), z("B", "b")]), md([z("A", "a2")]))
+        self.assertEqual(rc, 0)   # beide Seiten erzeugt: kein Konflikt
 
 
 class GleicheReihenfolge(unittest.TestCase):
