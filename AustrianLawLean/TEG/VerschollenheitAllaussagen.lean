@@ -13,7 +13,7 @@ Voraussetzungen, die der Satz trägt:
 
 * **§ 3 Abs 1 und 2** (`frist3_iff`, für jedes `Datum`, ohne Gültigkeitsvoraussetzung): Die Frist ist genau dann
   abgelaufen, wenn das Kalenderjahr des Tags nach dem Jahr der letzten Nachricht plus fünf oder zehn Jahre liegt und
-  nach dem Jahr des 25. Geburtstags. Daraus folgt: nie im sechsten Jahr nach der letzten Nachricht oder davor
+  nach dem Jahr des 25. Geburtstags. Daraus folgt: nie im Jahr `y + 5` oder davor (`y` = Jahr der letzten Nachricht, also höchstens bis zum fünften Jahr danach; im sechsten Jahr kann sie schon abgelaufen sein)
   (`frist3_nie_vor_sechs_jahren`), nie im Jahr `geburt.jahr + 25` oder davor (`frist3_nie_im_jahr_des_25_geburtstags`),
   und sicher abgelaufen ab dem elften Jahr nach der letzten Nachricht, sobald die Sperre des Abs 2 vorbei ist
   (`frist3_spaetestens_nach_elf_jahren`). Lesarten des Grundmoduls: Ablauf des 31. Dezember als Fristende, der 80. und
@@ -42,6 +42,8 @@ Voraussetzungen, die der Satz trägt:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 bis 7 TEG (Fristen für alle Eingaben) | `frist3_nie_vor_sechs_jahren`, `frist3_spaetestens_nach_elf_jahren`, `frist4_abs2_nie_spaeter`, `fristenfolge`, `monateSeit_laenge`, `frist5_kuerzerer_vorlauf`
+
 namespace AustrianLawLean.TEG.VerschollenheitAllaussagen
 
 open AustrianLawLean.Grundlagen
@@ -52,7 +54,8 @@ open AustrianLawLean.TEG.Verschollenheit
 
 /-- **Satz (§ 3 Abs 1 und 2, genau):** Die Todeserklärung nach § 3 ist am Tag `tag` genau dann zeitlich zulässig (Lesarten des Grundmoduls, siehe Kopf), wenn
     das Jahr des Tags nach dem Jahr des letzten Lebenszeichens plus fünf bzw. zehn Jahre liegt und nach dem Jahr des
-    25. Geburtstags. Für jede Geburt, jedes Jahr der letzten Nachricht und jeden Tag. -/
+    25. Geburtstags. Für jede Geburt, jedes Jahr der letzten Nachricht und jeden Tag (reine Entfaltung der Definition
+    `frist3`, ausgewiesen; Grundlage der folgenden Sätze). -/
 theorem frist3_iff (geburt : Datum) (y : Nat) (tag : Datum) :
     frist3 geburt y tag = true ↔
       y + fristJahre3 geburt tag < tag.jahr ∧ geburt.jahr + 25 < tag.jahr := by

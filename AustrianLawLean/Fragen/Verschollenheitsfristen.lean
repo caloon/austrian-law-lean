@@ -26,13 +26,14 @@ theorem frage_fuenf_jahre_nie :
 
 /-- **Frage:** Ein Soldat wurde am 3. Mai 2025 während des Krieges unter Umständen vermisst, die eine hohe
     Wahrscheinlichkeit seines Todes begründen; der Krieg endete 2025. Ab wann ist die Frist des § 4 TEG abgelaufen?
-    **Antwort:** Nein, kein Nachteil gegenüber dem Kriegsende als Beginn: Weil Abs 2 gilt (hohe Wahrscheinlichkeit
+    **Antwort:** Am 4. Mai 2026, kein Nachteil gegenüber dem Kriegsende als Beginn: Weil Abs 2 gilt (hohe Wahrscheinlichkeit
     des Todes, Wertung des Gerichts), beginnt die Jahresfrist mit dem Vermisstwerden und ist am 4. Mai 2026 abgelaufen,
     statt erst am 1. Jänner 2027 nach Abs 1. Wurde er während des Krieges vermisst, ist der Rechenwert des Abs 2 an jedem
     Tag abgelaufen, an dem der des Abs 1 es ist (`frist4_abs2_nie_spaeter`, hier an einem Tag gezeigt). Ohne die hohe
     Wahrscheinlichkeit gilt nur Abs 1. -/
 theorem frage_soldat_vermisst :
-    frist4Abs2 ⟨some 2025, ⟨2025, 5, 3⟩⟩ ⟨2026, 5, 4⟩ = true ∧ frist4Abs1 ⟨some 2025, ⟨2025, 5, 3⟩⟩ ⟨2026, 5, 4⟩ = false := by
+    frist4Abs2 ⟨some 2025, ⟨2025, 5, 3⟩⟩ ⟨2026, 5, 3⟩ = false ∧ frist4Abs2 ⟨some 2025, ⟨2025, 5, 3⟩⟩ ⟨2026, 5, 4⟩ = true ∧
+    frist4Abs1 ⟨some 2025, ⟨2025, 5, 3⟩⟩ ⟨2026, 12, 31⟩ = false ∧ frist4Abs1 ⟨some 2025, ⟨2025, 5, 3⟩⟩ ⟨2027, 1, 1⟩ = true := by
   decide
 
 /-- **Frage:** Bei einem Schiffsunglück ist der Untergang nicht feststellbar; das Gericht hat den Vorlauf von einem Jahr
@@ -41,8 +42,9 @@ theorem frage_soldat_vermisst :
     (`frist5_kuerzerer_vorlauf_als_zwoelf`). Letzter intakter Tag 10. 1. 2025: mit drei Monaten Vorlauf ist die Frist am
     11. 10. 2025 abgelaufen, mit zwölf erst am 11. 7. 2026. -/
 theorem frage_vorlauf_verkuerzt :
+    frist5 ⟨none, ⟨2025, 1, 10⟩, 3, ⟨2025, 1, 20⟩⟩ ⟨2025, 10, 10⟩ = false ∧
     frist5 ⟨none, ⟨2025, 1, 10⟩, 3, ⟨2025, 1, 20⟩⟩ ⟨2025, 10, 11⟩ = true ∧
-    frist5 ⟨none, ⟨2025, 1, 10⟩, 12, ⟨2025, 1, 20⟩⟩ ⟨2025, 10, 11⟩ = false ∧
+    frist5 ⟨none, ⟨2025, 1, 10⟩, 12, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 10⟩ = false ∧
     frist5 ⟨none, ⟨2025, 1, 10⟩, 12, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 11⟩ = true ∧
     frist5 ⟨none, ⟨2025, 1, 10⟩, 3, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 11⟩ = true := by
   decide
