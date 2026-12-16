@@ -8,7 +8,7 @@ und die Regel der Gruppe), holt je Eintrag die Dokumente aus dem RIS, zieht die 
 `AustrianLawLean/Gruppen/<Name>Daten.lean`. Was ein Muster nicht sicher trifft, wird `none` (offen) und steht in der Meldung am
 Ende; es wird nie geraten.
 
-    python3 tools/gruppen_formal.py                      # beide Gruppen offline aus dem Zwischenspeicher erzeugen und schreiben
+    python3 tools/gruppen_formal.py                      # alle Gruppen offline aus dem Zwischenspeicher erzeugen und schreiben
     python3 tools/gruppen_formal.py --gruppe akademische-grade
     python3 tools/gruppen_formal.py --holen              # fehlende Texte aus dem RIS holen (höchstens 1 Abruf pro Sekunde)
     python3 tools/gruppen_formal.py --pruefen            # erzeugt im Speicher, vergleicht mit der Datei, Exit 1 bei Abweichung
@@ -17,8 +17,8 @@ Ende; es wird nie geraten.
 Dokument, ist die Prüfung nicht möglich (Exit 2) und sagt, welches fehlt.
 
 Quelle der Daten: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0; Bundesrecht konsolidiert, Fassung vom `STICHTAG`
-(die Gruppen enthalten nur Vorschriften, die an diesem Tag im RIS stehen), und für die Rechnungsabschlüsse das BGBl authentisch
-(Ausgabedatum, Beschlussdatum im Nationalrat). Keine Rechtsauskunft.
+(die Gruppen enthalten nur Vorschriften, die an diesem Tag im RIS stehen), und für die Rechnungsabschlüsse und die Kaufkraftzulagen das
+BGBl authentisch (Ausgabedatum, bei Gesetzen das Beschlussdatum im Nationalrat). Keine Rechtsauskunft.
 
 Nur Standardbibliothek.
 """
@@ -109,16 +109,18 @@ class Quelle:
             p = self._schreibziel(name)
         return json.loads(p.read_text(encoding="utf-8"))
 
-    def bgbl_auth(self, nummer: str, jahr: int) -> dict | None:
-        """BGBl authentisch, Teil I, Nummer `nummer`/`jahr` (Ausgabedatum, Datum des Nationalratsbeschlusses); nur ab 2004 im RIS."""
-        name = f"bgbl-auth_I_{nummer}_{jahr}.json"
+    def bgbl_auth(self, nummer: str, jahr: int, teil: str = "I") -> dict | None:
+        """BGBl authentisch, Teil `teil` ("I" oder "II"), Nummer `nummer`/`jahr` (Ausgabedatum, Datum des Nationalratsbeschlusses bei
+        Gesetzen); Teil I nur ab 2004, Teil II (Verordnungen) ab 2004 und, soweit geprüft, auch 2007."""
+        rom = {"I": "Teil1", "II": "Teil2"}[teil]
+        name = f"bgbl-auth_{teil}_{nummer}_{jahr}.json"
         p = self._datei(name)
         if p is None:
             if not self.holen:
-                raise NichtImSpeicher(f"BGBl. I Nr. {nummer}/{jahr} (BGBl authentisch)")
+                raise NichtImSpeicher(f"BGBl. {teil} Nr. {nummer}/{jahr} (BGBl authentisch)")
             _, docs = ris.abfrage("Bundesrecht", {"Applikation": "BgblAuth", "Bgblnummer": f"{nummer}/{jahr}"})
             treffer = [d["Data"]["Metadaten"]["Bundesrecht"] for d in docs
-                       if d["Data"]["Metadaten"]["Bundesrecht"].get("BgblAuth", {}).get("Teil") == "Teil1"]
+                       if d["Data"]["Metadaten"]["Bundesrecht"].get("BgblAuth", {}).get("Teil") == rom]
             self._schreibziel(name).write_text(json.dumps(treffer, ensure_ascii=False, indent=1), encoding="utf-8")
             p = self._schreibziel(name)
         treffer = json.loads(p.read_text(encoding="utf-8"))
@@ -527,9 +529,215 @@ def grade_lean(q: Quelle, offen: list[str]) -> str:
     return "".join(z)
 
 
+# --- Gruppe 3: Hundertsätze der Kaufkraftausgleichszulagen ----------------------------------------------------------------
+
+KK_ART1 = re.compile(r"für den Monat (?P<m>" + _MONATE_RE + r") (?P<j>(?:19|20)\d{2})\s+(?:jeweils\s+)?wie folgt festgesetzt\s*:")
+KK_TITEL = re.compile(r"[–-]\s*(?P<m>" + _MONATE_RE + r") (?P<j>(?:19|20)\d{2})$")
+KK_NACHSPANN = re.compile(r"\s+\d{2}\.\d{2}\.\d{4}\s+\d{8}\s+NOR\d+\s*$")   # „06.11.2026 20013327 NOR40281710“ hinter der Tabelle
+KK_GRUNDLAGE = re.compile(r"(?:Auf Grund|Aufgrund|Gemäß)\s+des\s+§\s*(?P<p>\d+[a-z]?)\s+Abs\.\s*(?P<a>\d+(?:\s*(?:,|und)\s*\d+)*)"
+                          r"\s+des\s+Gehaltsgesetzes\s+1956")
+KK_STRICHE = "–-—"
+
+
+def kaufkraft_monat(text: str) -> tuple[int, int] | None:
+    """Der Monat, für den eine Tabelle die Hundertsätze festsetzt, aus dem Wortlaut („für den Monat November 2026 wie folgt
+    festgesetzt“)."""
+    a = KK_ART1.search(text)
+    return (int(a.group("j")), MONATE[a.group("m")]) if a else None
+
+
+def kaufkraft_titel_monat(kurztitel: str) -> tuple[int, int] | None:
+    """Der Monat am Ende des Kurztitels („… des Bundes – November 2026“)."""
+    t = KK_TITEL.search(kurztitel.strip())
+    return (int(t.group("j")), MONATE[t.group("m")]) if t else None
+
+
+def kaufkraft_tabelle(art1: str) -> list[tuple[str, int | str]] | None:
+    """Die Tabelle „Dienstort, Hundertsatz“ aus Art. 1: je Dienstort eine Zahl (der Hundertsatz), `"strich"` (im Wortlaut steht ein
+    Strich) oder `"ohne"` (im Wortlaut steht gar kein Wert). Gelesen wird Wort für Wort: Namen sind alle Wörter ohne Ziffer, ein
+    Wert ist eine Zahl oder ein Strich allein; Punktreihen („……“) trennen nur. `None`, wenn es keine Tabelle gibt (das RIS führt
+    sie bei manchen Verordnungen als Bild), ein Wert ohne Namen vor ihm steht oder ein Name eine Ziffer enthält (dann ist die
+    Tabelle nicht sicher gelesen)."""
+    m = KK_ART1.search(art1)
+    if not m:
+        return None
+    teile = re.sub(r"\.{2,}", " ", KK_NACHSPANN.sub("", art1[m.end():])).split()
+    zeilen: list[tuple[str, int | str]] = []
+    name: list[str] = []
+    for t in teile:
+        if t.isdigit() or t in KK_STRICHE:
+            if not name:
+                return None
+            zeilen.append((" ".join(name), int(t) if t.isdigit() else "strich"))
+            name = []
+        else:
+            if any(c.isdigit() for c in t):
+                return None
+            name.append(t)
+    if name:
+        zeilen.append((" ".join(name), "ohne"))
+    return zeilen or None
+
+
+def kaufkraft_verschmolzen(tabellen: list[list[tuple[str, int | str]] | None]) -> list[list[str]]:
+    """Je Tabelle die Namen, die wohl zwei Dienstorte verschmelzen (nie raten: solche Tabellen gelten als nicht sicher gelesen).
+
+    `kaufkraft_tabelle` liest Wort für Wort: ein Name ohne Wert (oder eine Unterschrift vor der Tabelle) hängt am nächsten Namen
+    („Plassnik Abidjan 25“, „London Rio de Janeiro 5“). Das sieht man erst im Vergleich aller Tabellen: Ein Name, der in genau einer Tabelle
+    steht und sich an einer Wortgrenze so teilen lässt, dass ein Teil als eigener Name in mindestens zwei Tabellen vorkommt, gilt als
+    verschmolzen. Echte Einmal-Orte („Confingnon“, „Mezőberény“) haben keinen solchen Teil und bleiben. Ein Name, der in zwei oder mehr
+    Tabellen steht (auch ein Tippfehler wie „Ammam“), wird nie beanstandet. `None`-Tabellen zählen nicht."""
+    je_name: dict[str, int] = {}
+    for t in tabellen:
+        for n in {o for o, _ in (t or [])}:
+            je_name[n] = je_name.get(n, 0) + 1
+    aus: list[list[str]] = []
+    for t in tabellen:
+        verdaechtig = []
+        for n in dict.fromkeys(o for o, _ in (t or [])):
+            w = n.split(" ")
+            if je_name[n] == 1 and any(je_name.get(" ".join(w[:i]), 0) >= 2 or je_name.get(" ".join(w[i:]), 0) >= 2
+                                       for i in range(1, len(w))):
+                verdaechtig.append(n)
+        aus.append(verdaechtig)
+    return aus
+
+
+def kaufkraft_namen_pruefen(liste: list["Kaufkraft"], offen: list[str]) -> None:
+    """Setzt jede Tabelle (auch Nachträge), die einen verschmolzenen Namen hat (`kaufkraft_verschmolzen`), auf `None` und meldet sie."""
+    tabs = [(k, None) for k in liste] + [(k, n) for k in liste for n in k.nachtraege]
+    for (k, n), namen in zip(tabs, kaufkraft_verschmolzen([(k if n is None else n).zeilen for k, n in tabs])):
+        if not namen:
+            continue
+        if n is None:
+            k.zeilen = None
+        else:
+            n.zeilen = None
+        was = "Tabelle" if n is None else f"Nachtrag für {n.monat}"
+        offen.append(f"{k.gesetzesnummer}: {was} nicht sicher gelesen, Name verschmilzt wohl zwei Dienstorte: " + ", ".join(namen))
+
+
+def kaufkraft_grundlage(kopf: str) -> tuple[str, list[int]] | None:
+    """Die Ermächtigung aus dem Ingress („Auf Grund des § 21b Abs. 2 und 3 des Gehaltsgesetzes 1956 …“)."""
+    m = KK_GRUNDLAGE.search(kopf)
+    if not m:
+        return None
+    return (m.group("p"), [int(x) for x in re.findall(r"\d+", m.group("a"))])
+
+
+@dataclass
+class Nachtrag:
+    """Eine weitere Tabelle derselben Verordnung (ein zweiter Paragraph „… für den Monat Juli 2020 …“, meist für einen früheren Monat)."""
+    monat: tuple[int, int] | None
+    zeilen: list[tuple[str, int | str]] | None
+    nor: str
+
+
+@dataclass
+class Kaufkraft:
+    monat: tuple[int, int] | None       # Geltungsmonat (Jahr, Monat) der ersten Tabelle, aus dem Wortlaut
+    titel_monat: tuple[int, int] | None  # Monat am Ende des Kurztitels
+    teil: str                           # BGBl. II
+    nr: int
+    bgbl_jahr: int
+    ausgabe: str | None                 # Ausgabedatum des BGBl (BGBl authentisch)
+    inkraft: str
+    zeilen: list[tuple[str, int | str]] | None
+    grundlage: tuple[str, list[int]] | None
+    nachtraege: list[Nachtrag]
+    gesetzesnummer: str
+    nor: str                            # erste Tabelle (Art. 1, § 1 oder Anl. 1)
+    nor_kopf: str                       # § 0 (Titel und Ingress)
+
+
+def kaufkraft(q: Quelle, e: Eintrag, offen: list[str]) -> Kaufkraft:
+    docs = [doc_felder(d) for d in q.bestimmungen(e.gesetzesnummer)]
+    kopf = [d for d in docs if d["bezeichnung"] == "§ 0"]
+    if len(kopf) != 1:
+        raise ValueError(f"{e.gesetzesnummer}: erwartet genau ein § 0, gefunden {len(kopf)}")
+    k0 = kopf[0]
+    nr = e.gesetzesnummer
+    kd = kundmachung(k0["organ"])
+    if kd is None or kd[0] != "II" or k0["inkraft"] is None:
+        raise ValueError(f"{nr}: Fundstelle oder Inkrafttreten nicht lesbar: {k0['organ']!r}")
+    # Tabellen: jedes Dokument außer § 0, dessen Text „für den Monat … wie folgt festgesetzt:“ enthält (Art. 1, § 1 und § 2 oder Anl. 1)
+    teile = [(d, q.text(d["nor"])) for d in docs if d["bezeichnung"] != "§ 0"]
+    teile = [(d, t) for d, t in teile if KK_ART1.search(t)]
+    if not teile:
+        raise ValueError(f"{nr}: keine Tabelle mit „für den Monat … festgesetzt“ gefunden")
+    if any(d["organ"] != k0["organ"] or d["inkraft"] != k0["inkraft"] for d, _ in teile):
+        raise ValueError(f"{nr}: Fundstelle oder Inkrafttreten der Teile weicht von § 0 ab")
+    (a1, t1), weitere = teile[0], teile[1:]
+    t0 = q.text(k0["nor"])
+    monat, titel_monat = kaufkraft_monat(t1), kaufkraft_titel_monat(k0["kurztitel"])
+    if monat is None:
+        offen.append(f"{nr}: Geltungsmonat nicht gelesen")
+    if titel_monat is None or titel_monat != monat:
+        offen.append(f"{nr}: Monat im Kurztitel ({titel_monat}) weicht vom Wortlaut ({monat}) ab")
+    zeilen = kaufkraft_tabelle(t1)
+    if zeilen is None:
+        offen.append(f"{nr}: Tabelle nicht gelesen (im RIS-Text nicht oder nicht sicher lesbar, etwa als Bild)")
+    elif any(w == "ohne" for _, w in zeilen):
+        offen.append(f"{nr}: Dienstort ohne Wert im Text: " + ", ".join(o for o, w in zeilen if w == "ohne"))
+    nachtraege = [Nachtrag(kaufkraft_monat(t), kaufkraft_tabelle(t), d["nor"]) for d, t in weitere]
+    if nachtraege:
+        offen.append(f"{nr}: {len(nachtraege)} weitere Tabelle(n) für " + ", ".join(str(n.monat) for n in nachtraege))
+    grundlage = kaufkraft_grundlage(t0)
+    if grundlage is None:
+        offen.append(f"{nr}: Rechtsgrundlage im Ingress nicht gelesen")
+    b = q.bgbl_auth(str(kd[1]), kd[2], "II")
+    ausgabe = (b.get("Ausgabedatum") or None) if b else None
+    if ausgabe is None:
+        offen.append(f"{nr}: Ausgabedatum des BGBl. II Nr. {kd[1]}/{kd[2]} nicht im BGBl authentisch")
+    return Kaufkraft(monat, titel_monat, kd[0], kd[1], kd[2], ausgabe, k0["inkraft"], zeilen, grundlage, nachtraege, nr, a1["nor"], k0["nor"])
+
+
+def lean_kaufkraft_satz(w: int | str) -> str:
+    return f"Satz.prozent {w}" if isinstance(w, int) else {"strich": "Satz.strich", "ohne": "Satz.ohneWert"}[w]
+
+
+def lean_monat(m: tuple[int, int] | None) -> str:
+    return "none" if m is None else f"some ⟨{m[0]}, {m[1]}⟩"
+
+
+def lean_zeilen(z: list[tuple[str, int | str]] | None, nummern: dict[str, int]) -> str:
+    """Die Tabelle als Lean-Liste; der Dienstort steht als Nummer in `orteNamen` (so vergleicht der Kernel Dienstorte als Zahlen)."""
+    return "none" if z is None else "some [" + ", ".join(f"⟨{nummern[o]}, {lean_kaufkraft_satz(w)}⟩" for o, w in z) + "]"
+
+
+def kaufkraft_lean(q: Quelle, offen: list[str]) -> str:
+    liste = [kaufkraft(q, e, offen) for e in eintraege("kaufkraftausgleichszulagen")]
+    kaufkraft_namen_pruefen(liste, offen)
+    liste.sort(key=lambda k: (k.monat is None, k.monat or (0, 0), k.bgbl_jahr, k.nr))
+    namen = sorted({o for k in liste for o, _ in (k.zeilen or []) + [x for n in k.nachtraege for x in (n.zeilen or [])]})
+    nummern = {o: i for i, o in enumerate(namen)}
+    z = [KOPF, "import AustrianLawLean.Gruppen.Kaufkraftzulagen\n\nnamespace AustrianLawLean.Gruppen.Kaufkraftzulagen\n\n",
+         f"/-- Die {len(namen)} Dienstorte, die in den Tabellen vorkommen, wie im RIS-Text geschrieben, alphabetisch (nach Unicode-Wert). "
+         "`Zeile.ort` ist die Stelle in dieser Liste. -/\n"
+         "def orteNamen : List String := [" + ", ".join(lean_string(o) for o in namen) + "]\n\n",
+         "set_option maxRecDepth 100000 in\n",
+         f"/-- Alle {len(liste)} Verordnungen „Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen“ der Gruppe "
+         "`kaufkraftausgleichszulagen` im RIS-Bestand (Bundesrecht konsolidiert, Fassung vom 16. 12. 2026), nach Geltungsmonat und "
+         "Fundstelle geordnet. Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/\n"
+         "def daten : List Verordnung := [\n"]
+    for i, k in enumerate(liste):
+        gl = "none" if k.grundlage is None else f"some ⟨{lean_string(k.grundlage[0])}, {k.grundlage[1]}⟩"
+        nt = "[" + ", ".join(f"⟨{lean_monat(n.monat)}, {lean_zeilen(n.zeilen, nummern)}, {lean_string(n.nor)}⟩" for n in k.nachtraege) + "]"
+        z.append(f"  {{ monat := {lean_monat(k.monat)}, titelMonat := {lean_monat(k.titel_monat)}, bgbl := ⟨BglTeil.ii, {k.nr}, {k.bgbl_jahr}⟩,\n"
+                 f"    ausgabe := {lean_datum(k.ausgabe)}, inkraft := {lean_datum_pflicht(k.inkraft)},\n"
+                 f"    grundlage := {gl},\n"
+                 f"    zeilen := {lean_zeilen(k.zeilen, nummern)},\n"
+                 f"    nachtraege := {nt},\n"
+                 f"    gesetzesnummer := {lean_string(k.gesetzesnummer)}, nor := {lean_string(k.nor)}, norKopf := {lean_string(k.nor_kopf)} }}"
+                 f"{',' if i + 1 < len(liste) else ''}\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.Kaufkraftzulagen\n")
+    return "".join(z)
+
+
 GRUPPEN = {
     "bundesrechnungsabschluesse": ("AustrianLawLean/Gruppen/RechnungsabschluesseDaten.lean", rechnungsabschluesse_lean),
     "akademische-grade": ("AustrianLawLean/Gruppen/AkademischeGradeDaten.lean", grade_lean),
+    "kaufkraftausgleichszulagen": ("AustrianLawLean/Gruppen/KaufkraftzulagenDaten.lean", kaufkraft_lean),
 }
 
 

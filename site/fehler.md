@@ -20,7 +20,8 @@ was das Modell tut.
   [Spannungen](spannungen.html) und in den Issues. Dort stehen auch die Fälle, in denen Wortlaut und Rechtsprechung auseinandergehen.
 * Die Seite sagt nie, wie ein Gericht oder eine Behörde entscheiden muss. „Mutmaßlicher Fehler“ heißt: Der Text ist so, wie er im RIS
   steht, in sich nicht stimmig. Das RIS ist nicht die authentische Fassung (das ist das Bundesgesetzblatt); ein Fehler könnte
-  im Abdruck liegen. Wo ein Fund nur für einen Teil der Fälle gilt (Übergangsrecht), steht das auf der Unterseite.
+  im Abdruck liegen. Stellen, an denen nachweislich nur der RIS-Text vom Bundesgesetzblatt abweicht, stehen unter
+  [Abweichungen im RIS](ris-abweichungen.html). Wo ein Fund nur für einen Teil der Fälle gilt (Übergangsrecht), steht das auf der Unterseite.
 * Das Modell ändert den Gesetzestext nie. Es liest die Stelle in einer ausdrücklich genannten Lesart (meist: wie der Zusammenhang
   es nahelegt) und macht die Abweichung als Spannung oder Annahme im Kopf des Lean-Moduls sichtbar.
 
