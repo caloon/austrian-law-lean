@@ -1,0 +1,339 @@
+{
+  "gesetzesnummer": "10001720",
+  "normen": [
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12038606",
+      "hash": "sha256:fde0520208d22495ad2f25a865ff3e45123385e674013a58afa2148437330497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gruendung.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40208405",
+      "hash": "sha256:8dd7cca4e0d47ff335dbaf2bd2adaacb88a5709f6a0b876f00e5ef155d496a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean",
+        "AustrianLawLean/Pruefungen/Gesellschaftsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258368",
+      "hash": "sha256:5e138f48f93a911b563bb4c75061a455d7ca2bc086b874b0dc5f95ca01a0b1ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40098230",
+      "hash": "sha256:6bade3747ac8631219bcac3d9f07547a5e39b153edfbf99b2f69a66bc9791e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40258369",
+      "hash": "sha256:271a565adbc8efe1294fa6796123b02321a6c668743cfe0dbb0af9a0e527acdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gruendung.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40258370",
+      "hash": "sha256:1378ccf88a3dbc364920ed64d165bf1b5237c8b4c197fed0c07ed5dbe93449d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GmbHG/Gruendung.lean",
+        "AustrianLawLean/GmbHG/GruendungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40258362",
+      "hash": "sha256:6752afab2c8804a58d21d4745a1e22bf3cbe1cd09fe1300d3bc8eb4a7b63b9b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40070212",
+      "hash": "sha256:88606f6f6415f3373e3a77d0d4dc7c4b0ac9570685fe43d1855a3b61189f747d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12023007",
+      "hash": "sha256:280ced0b753618f79013f2b7ce86c16b6a751fe34cba026a30ca0ed4907c04de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40173820",
+      "hash": "sha256:6ab1d92c7ca2ece0beeacad18b7242420248f105ae1685f916a322bfc02a0fe5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/GmbHG/Organe.lean",
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12023033",
+      "hash": "sha256:a681f13c844ec90d94f4f036609e252a5f9ff86a9ad5386aae3861b0ba825f87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12038609",
+      "hash": "sha256:96fc60ffdc0d014341fc5d9b8a9b3a437151f5d873c6f1ed5c63cccd9118b48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40152069",
+      "hash": "sha256:7672606943ff7cf268996f0f57feed885f9bfcc3da8d1f374dc8332e5a196741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/GmbHG/Gesellschafter.lean",
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12040500",
+      "hash": "sha256:191c0c23cbd3c8ee1e53328baca2a5c5b90434f43294da40221f9c10dc3c9a27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12023049",
+      "hash": "sha256:c6e88fcb317f58f723dfb0f2c389b7e9086a52d13307b98d94418d6b7caa9212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean",
+        "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40233217",
+      "hash": "sha256:ebf7e141ac2a162518c8650968c41f8ba81dbedb309160e99cb1b44509c45717",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12023081",
+      "hash": "sha256:c89dd82be4be6be23fe7946bb2d35d00e7acb67d1a846246f99a29a252bb5e78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40070217",
+      "hash": "sha256:aa295a923f244c126c7bfbdde3010287c4e45a39d8eb719569aee48a8cf45be9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12023062",
+      "hash": "sha256:69a02f47a75302905b5146d9e6d77b4ca29599e6b92928a1904abd0f4a5f5e48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR12038612",
+      "hash": "sha256:4797a7deffb05a8a75265d56888f0844bd786977835c76a6be7b1cee48a83589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12038613",
+      "hash": "sha256:ea59c2dc81104b17ef3a6a0a6aacb6f84847f598c9c569b2969d0d5ca68f4a83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12038614",
+      "hash": "sha256:88e5e4488c6745b43eb2939bae76eb46d9d91084c2bb896ae90b0db7613bf2f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §25 Abs3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    }
+  ]
+}

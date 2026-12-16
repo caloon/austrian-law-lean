@@ -1,0 +1,23 @@
+{
+  "gesetzesnummer": "20013291",
+  "normen": [
+    {
+      "kurz": "Inflationsanpassungsverordnung 2027",
+      "gesetzesnummer": "20013291",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280617",
+      "hash": "sha256:d9d95600a4181cbb2e4f32aff0b935cdbfda8a7717bae21677a5b93b98a841f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
+        "AustrianLawLean/EStG/Belastung.lean",
+        "AustrianLawLean/EStG/Sonderzahlungen.lean",
+        "AustrianLawLean/EStG/Veranlagung.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000169",
+  "normen": [
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40015018",
+      "hash": "sha256:cbda286983984aec1dd2f1e5bb24b94b18dd456b5ccd1a7d57da509a78c62d74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40015022",
+      "hash": "sha256:475ee2fbeb89c864acea8313b82a7101ca7aa0af25bada7d8ed17c92c0c4faca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40016962",
+      "hash": "sha256:2baf912d720a9715610f4d31176bc2f404eab8fce8477538231ac22e4bcae687",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40027116",
+      "hash": "sha256:e7f88d07e193ad20ef8205fed3b9451a5de6db149d79544710b5580f204892fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40027117",
+      "hash": "sha256:35b0c79e8514e2183a6be360fd1792908ca066993c00227390412310febc6d69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

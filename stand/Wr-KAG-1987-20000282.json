@@ -1,0 +1,38 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000282",
+  "normen": [
+    {
+      "kurz": "Wr. KAG 1987",
+      "gesetzesnummer": "20000282",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "LWI40012480",
+      "hash": "sha256:e30fc668391b57c19f32a2bca681ca4b05453ed0fb4d3d32ff601b0812752204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Kostenbeitrag in Wien, ermäßigter Beitrag",
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. KAG 1987",
+      "land": "Wien",
+      "gesetzesnummer": "20000282",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40005284",
+      "hash": "sha256:970802b735e184eaffc5b7f4a4c8aa67d8d75aa91ac4e38bab8f976d8ed2381f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme der Patienten (Ausführungsgesetz, Issue #128)."
+    }
+  ]
+}

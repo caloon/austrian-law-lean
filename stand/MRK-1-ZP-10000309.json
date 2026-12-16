@@ -1,0 +1,64 @@
+{
+  "gesetzesnummer": "10000309",
+  "normen": [
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000310",
+      "dateien": [
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016952",
+      "hash": "sha256:60f2c40545e95277252702339a2c3455d276d1e7f61ee303795eb171d20568e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/Fragen/Gleichheit.lean"
+      ]
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016951",
+      "hash": "sha256:c38a06f0ce8cc4e2aebe740072b35fec7948083e43d1305fcef3f860a17fe031",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Bildung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "Recht auf Bildung und Elternrecht; nur das, was G287/09 und G3494/2023 tragen; Satz 1 nicht modelliert"
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016950",
+      "hash": "sha256:5c6144b5718fdd7525e41ade94d694e948919a6b5ed8b4f81b20f20a48b80f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "Schutz des Eigentums (Wortlaut vollständig); Vorbehalt Österreichs steht im § 0 der Konvention (NOR40233921)"
+    }
+  ]
+}

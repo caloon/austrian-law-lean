@@ -1,0 +1,114 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000006",
+  "normen": [
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LWI40016441",
+      "hash": "sha256:9386b321ea88c3e7c20a04659de55c69c96ecaa74e7485e35d7e2b1f611b9062",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WrBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean",
+        "AustrianLawLean/Faelle/Gartenhaus.lean"
+      ],
+      "notiz": "Abs 1 lit a, b, j"
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LWI40018195",
+      "hash": "sha256:ad11ead3aaf7c16736232efd71c90e5d98849c57d797b5fd34af557076bfd03a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WrBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "nur als Abgrenzung genannt (Bauanzeige betrifft keines der fünf Vorhaben)"
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "62a",
+      "dokumentnummer": "LWI40018196",
+      "hash": "sha256:e67cfddf1f35c60789161d4c794ab72c42dbe0c2be523a4c0fed7c42bad7eda3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WrBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean",
+        "AustrianLawLean/Faelle/Gartenhaus.lean"
+      ],
+      "notiz": "Abs 1 Z 5, 13, 21, 22, 24a; Abs 2, 3"
+    },
+    {
+      "kurz": "Wr. BO",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LWI40017998",
+      "hash": "sha256:cc5abe8e35c07d8c90b5cbfba409be4e1b085b8195181b7faaebf0c74d795745",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40000089",
+      "hash": "sha256:23a4f09f3e12fe2348302682c52595f1cb4dc55b41560cbb5d6844d737a93f21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40013164",
+      "hash": "sha256:9bcb39eff9044c4f2902e2085e874c3506aadbeb077bd9f76f90063e8d48e1eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016426",
+      "hash": "sha256:7ffeb8aa9fc4bb7a6ddd3f028807d79f8b173ab34a4101f38837958d409d9010",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

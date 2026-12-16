@@ -1,0 +1,21 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000124",
+  "normen": [
+    {
+      "kurz": "Wr BA-VLT-ZuschlagsabgabenG",
+      "land": "Wien",
+      "gesetzesnummer": "20000124",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002425",
+      "hash": "sha256:16f772c3a8857259bd555c4f940b0d6f544fe095359e554f09ef8eab0464f640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 %"
+    }
+  ]
+}

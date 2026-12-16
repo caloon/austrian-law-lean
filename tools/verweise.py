@@ -58,6 +58,9 @@ import hoeflich  # noqa: E402
 import ris  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 
 
 from gesamtfassung import (CACHE, GESAMT_URL, LadeFehler, Bestimmung, Knoten, _RisParser, bereinigen, label_norm,  # noqa: E402,F401
@@ -968,7 +971,7 @@ def einordnung(status: str, hinweise: list[str]) -> str:
 
 def stand_namen() -> dict[str, tuple[str, str]]:
     """Kurzname (klein) → (Kurzname, Gesetzesnummer) aus stand.json (Bundesrecht, ohne Netz)."""
-    d = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    d = stand_daten.laden(ROOT)
     out: dict[str, tuple[str, str]] = {}
     for n in d.get("normen", []) + d.get("abdeckung", []):
         if n.get("land") or not n.get("gesetzesnummer"):
@@ -1015,7 +1018,7 @@ def zusammenfassung(zeilen: list[dict]) -> dict:
 
 def gesetze_aus_stand() -> list[tuple[str | None, str, str]]:
     """Alle Gesetze (Land oder None, Gesetzesnummer, Kurzname) aus den Normen von stand.json, geordnet nach Land und Kurzname."""
-    d = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    d = stand_daten.laden(ROOT)
     gesehen: dict[tuple[str | None, str], str] = {}
     for n in d.get("normen", []):
         gesehen.setdefault((n.get("land"), n["gesetzesnummer"]), n["kurz"])

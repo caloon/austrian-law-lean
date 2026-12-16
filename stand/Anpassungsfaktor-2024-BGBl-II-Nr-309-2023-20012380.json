@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20012380",
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2024 (BGBl. II Nr. 309/2023)",
+      "gesetzesnummer": "20012380",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40256378",
+      "hash": "sha256:6b780efdd4ae9e2c3c095b05db902bab5fd10b69868ba9a40c399603941f4e51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2024; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2024"
+    }
+  ]
+}

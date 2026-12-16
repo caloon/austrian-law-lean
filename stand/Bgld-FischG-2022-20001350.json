@@ -1,0 +1,20 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001350",
+  "normen": [
+    {
+      "kurz": "Bgld. FischG 2022",
+      "gesetzesnummer": "20001350",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40024447",
+      "hash": "sha256:2ed3935f2a9f1d50c2806145b7f971fe0e3f45ee583c07a0df4ac5d2da3e4392",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

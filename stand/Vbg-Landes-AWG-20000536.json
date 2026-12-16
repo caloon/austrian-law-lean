@@ -1,0 +1,20 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000536",
+  "normen": [
+    {
+      "kurz": "Vbg. Landes-AWG",
+      "gesetzesnummer": "20000536",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40006911",
+      "hash": "sha256:f1cdf598c948914af2f630f841f0aea02e94a08f52221b6d11f215cabf7c895d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

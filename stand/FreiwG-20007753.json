@@ -1,0 +1,306 @@
+{
+  "gesetzesnummer": "20007753",
+  "normen": [
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254757",
+      "hash": "sha256:395b5b3765ef1dc366a30493d4bc0fdaf38ac915277bef4903d157d35eb38d31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254758",
+      "hash": "sha256:a111e65684a892ca7b37385118191c47d8fea0f0b7e238e170ed2c6cb92b9c4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40254762",
+      "hash": "sha256:9fe5d5ade0c8b4d5a14026d4bd95dadf1546b523c8ab677c5a6da05d1bbf6c68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254763",
+      "hash": "sha256:84d306ef6e9f2e388b0562a07f11b94aa4a48fdba298010a14724d48c4822b94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "historisch": [
+        "NOR40235896"
+      ],
+      "notiz": "NOR40235896: Fassung bis 31.8.2023 (besondere Eignung ab 16, ohne Erwerbssperre), Vergleich in FreiwG/Sozialjahr.lean"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40254764",
+      "hash": "sha256:0aff5ec8a37476148bf444dcedbe2befabc18057ca0e8dc439375a68b98ea0ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "historisch": [
+        "NOR40137439"
+      ],
+      "notiz": "NOR40137439: Fassung bis 31.8.2023 (Taschengeld mindestens 50 %), Vergleich in FreiwG/Dienste.lean"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40254765",
+      "hash": "sha256:2ce6edc0713da1683aa130d8dc825bb1fd6e336d9a97df46e4a768e827da0608",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254768",
+      "hash": "sha256:53a3bde1021c12471790596e2506755146f7e2ba601d4ca6dadbc46682efe691",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40254769",
+      "hash": "sha256:f15d9ad5b467df580c8bc9ab3f97a4e5081bdf16b766852b89daea3acede9f67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "historisch": [
+        "NOR40137444"
+      ],
+      "notiz": "Abs 1 gleichlautend mit der Fassung bis 31.8.2023 (NOR40137444)"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40254798",
+      "hash": "sha256:7e928e7ab885d53bb984068907d25db252590eba166228f8a73830a8396f3193",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40254770",
+      "hash": "sha256:3fd480797807d90e42d2972321d503adcf77fb2367eb56e9aad9340f4847d706",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40254772",
+      "hash": "sha256:61546e4ac1a5c042e4751af4ee7c99842cd5f17410834e086e12d27887aedf75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40254775",
+      "hash": "sha256:740fe1b27fdb696c8dd954e58d3aafe2884c7b09ad00732048960f31c12d4d3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40254777",
+      "hash": "sha256:d2de0ecf9fb4e71f197d61950b3f68e6b5bc9346aa7d3c3ee4182d14c45ac90c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40176578",
+      "hash": "sha256:b084132174ffd945f0eed36e2df1042c0ca6f7a109a6d7b7fa91322bcbae5dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean",
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean"
+      ],
+      "notiz": "Regelungsgegenstand des Abschnitts 4; zitiert für die Lesart zum Gedenkdienst im Inland (kein Modell)"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40254778",
+      "hash": "sha256:9024743968b31b9f6ead1721787dc7e2c2745b84df77571100b0daaf3729c4c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40254799",
+      "hash": "sha256:2a1a9b6979759fe693d11034c1076c01da507a1309315002cf454252f24fad4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean",
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean",
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean"
+      ],
+      "historisch": [
+        "NOR40137458"
+      ],
+      "notiz": "NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40280200",
+      "hash": "sha256:87b10964e400094a7f7127f2b14d7b96ff862bcba14e99da6e4e9c3feb775666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FreiwG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ],
+      "notiz": "0 Treffer (11.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ],
+      "notiz": "0 Treffer (11.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG §7",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG §12",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG §6",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    }
+  ]
+}

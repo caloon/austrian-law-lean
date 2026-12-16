@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20009095",
+  "normen": [
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40275927",
+      "hash": "sha256:a294cf07defd5bc99b8a110b7465cb9ff7f58cea465377c5afccd66331e5bd0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VAG/Grossrisiken.lean"
+      ],
+      "notiz": "Begriffsbestimmungen, Großrisiken (Z 34: 6,6 Mio Bilanz, 13,6 Mio Umsatz, 250 Arbeitnehmer)"
+    },
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40244523",
+      "hash": "sha256:a1d7158c19a1dd0a234cf88ea51b12506cf7c16872081594fa2a0687085e14e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VAG/Mindestkapital.lean"
+      ],
+      "notiz": "Mindestkapital nach Unternehmensart"
+    },
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40169115",
+      "hash": "sha256:7ce5985f3f1e77be56e978d79ef1b6a30d6c71320f99a832a3f12e615728caa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VAG/Mindestkapital.lean"
+      ],
+      "notiz": "Bedeckung des Mindestkapitals, Komposit"
+    }
+  ]
+}

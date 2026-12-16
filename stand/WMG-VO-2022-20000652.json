@@ -1,0 +1,34 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000652",
+  "normen": [
+    {
+      "kurz": "WMG-VO 2022",
+      "land": "Wien",
+      "gesetzesnummer": "20000652",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016042",
+      "historisch": [
+        "LWI40015156"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2022; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40015156)",
+      "ausser_kraft": "2022-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2022",
+      "land": "Wien",
+      "gesetzesnummer": "20000652",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40015161",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 81/2021, Kundmachung 22.12.2021, in Kraft 1.1.2022"
+    }
+  ]
+}

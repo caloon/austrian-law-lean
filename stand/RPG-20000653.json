@@ -1,0 +1,92 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000653",
+  "normen": [
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40043680",
+      "hash": "sha256:2791b087a31091f1800e7bb22d8536e735f45fea6aa6cf79811bb1fadf645872",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40043687",
+      "hash": "sha256:018fffd953973bf0ddf8034371cbb4b49dad610273217a197c1f7310deadf810",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40043689",
+      "hash": "sha256:bf7286b89cf6b9bbe7b17311d380693d649b1cf14fd439b0412c1de25de598fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abs 1, 4, 10: Vorbehaltsflächen, Einlösung, Löschung"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40044472",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Vorarlberg",
+      "befristet": "2028-12-30",
+      "notiz": "§ 22 bis 30. 12. 2028; ab 31. 12. 2028 LVB40044473 ohne Abs 2a (Windmessanlagen); das Modell verwendet nur Abs 1 und 3, unverändert in beiden Fassungen.",
+      "bekannt": [
+        "LVB40044473"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    }
+  ]
+}

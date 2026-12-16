@@ -2,7 +2,7 @@
 """Zeichnet die Karte „Wie weit ist das Projekt“: eine Treemap aller geltenden RIS-Dokumente je Gesetz, darin die
 Gesetze, zu denen das Projekt Bestimmungen formalisiert hat.
 
-    python3 tools/umfang_karte.py [--umfang site/umfang.json] [--stand stand.json] [--aus site/umfang.svg]
+    python3 tools/umfang_karte.py [--umfang site/umfang.json] [--stand stand/] [--aus site/umfang.svg]
 
 Fläche je Kasten = Zahl der geltenden Dokumente des Gesetzes (meist Paragraphen, Artikel, Anlagen; `tools/ris_umfang.py`).
 Farbe = Anteil der Dokumente, die `stand.json` für dieses Gesetz als formalisiert führt (grau: keine). Die Karte zeigt
@@ -18,6 +18,8 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 B, H = 1200, 760  # Zeichenfläche
 KOPF = 54         # Platz für die Überschrift im Bild
 FUSS = 40
@@ -210,10 +212,10 @@ def karte_daten(umfang: dict, stand: dict, seiten: dict[str, str] | None = None)
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--umfang", default=str(ROOT / "site" / "umfang.json"))
-    ap.add_argument("--stand", default=str(ROOT / "stand.json"))
+    ap.add_argument("--stand", default=str(ROOT), help="Stand: Repo-Wurzel, stand/ oder eine JSON-Datei (Standard: dieses Repo)")
     ap.add_argument("--aus", default=str(ROOT / "site" / "umfang.svg"))
     a = ap.parse_args()
-    svg = zeichnen(json.loads(Path(a.umfang).read_text(encoding="utf-8")), json.loads(Path(a.stand).read_text(encoding="utf-8")))
+    svg = zeichnen(json.loads(Path(a.umfang).read_text(encoding="utf-8")), stand_daten.laden(a.stand))
     Path(a.aus).write_text(svg, encoding="utf-8")
     print(f"{a.aus}: {len(svg) // 1024} KiB")
     return 0

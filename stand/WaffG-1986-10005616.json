@@ -1,0 +1,17 @@
+{
+  "gesetzesnummer": "10005616",
+  "normen": [
+    {
+      "kurz": "WaffG 1986",
+      "gesetzesnummer": "10005616",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12064757",
+      "dateien": [
+        "AustrianLawLean/WaffG/Verlaesslichkeit.lean"
+      ],
+      "ausser_kraft": "1997-06-30",
+      "notiz": "Vorläufer von WaffG 1996 § 8 (aufgehoben durch BGBl. I Nr. 12/1997); Abs 2 Z 1 und Abs 3 Z 2 zur Normgeschichte zitiert (Issue #68)"
+    }
+  ]
+}

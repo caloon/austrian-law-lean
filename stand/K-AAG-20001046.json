@@ -1,0 +1,118 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20001046",
+  "normen": [
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40021096",
+      "hash": "sha256:53bb0ad493d02361df09327a75802aa016bb06368f0fe2e3b220cd875962de91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40021097",
+      "hash": "sha256:933136820ca76d5d4bafa38cdf4cb2476b7c029e66a5f9571932f35eaa0826ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40021098",
+      "hash": "sha256:75e998f03d63ae6917e3e5d7ae3d0aaae301684d03098c8cdb1e2cf04c5ccdd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40021099",
+      "hash": "sha256:6789e8c1bb1bf2e143c6bfdaa9588b85523461209b143acaed155e415ffba89b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40021100",
+      "hash": "sha256:8d559755bd4a87fff8acc2cae48574a7c81a9a8c6963f29dfb402042ecb82116",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40021101",
+      "hash": "sha256:9892a84ddfceb7c9d15b1e20efb354b413f0c21dfd346861abbbf936cc045763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40021102",
+      "hash": "sha256:baed90c87b589e5f23b27fd6c9f6af9908744a5b7b64cf663db45fdb092071a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40021109",
+      "hash": "sha256:c53b1c87e86c3cc7a7ee9292266b39bc6963b40f453f67bb3e2a72c9f1538a10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "10009575",
+  "normen": [
+    {
+      "kurz": "SchZG",
+      "gesetzesnummer": "10009575",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40244978",
+      "hash": "sha256:f987d0e6d05972bb706e9cd5545c401aed475c655b83dfcdda9ce95a8df53f44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/SchZG/Schuljahr.lean"
+      ]
+    }
+  ]
+}

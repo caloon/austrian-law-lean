@@ -1,0 +1,32 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000888",
+  "normen": [
+    {
+      "kurz": "LVAV 2012",
+      "gesetzesnummer": "20000888",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40013532",
+      "hash": "sha256:c8b38ea1d5c040ef7139d8b6e16fbbdc0336b7d0421f016171f37b1a81a2ce95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "LVAV 2012",
+      "gesetzesnummer": "20000888",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LBG40020643",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

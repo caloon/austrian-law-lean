@@ -1,0 +1,44 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000752",
+  "normen": [
+    {
+      "kurz": "NÖ AWG 1992",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40007025",
+      "hash": "sha256:2a77b81c89160ef6adc16784722dfa5998d66fe778850c53d5c5f7a838ec3bfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ AWG 1992",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40062560",
+      "hash": "sha256:41ec1f1d9d76f407539fe4eed5abca83004a9ae40737cc87d77bced1fbf08e89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ AWG 1992 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ]
+    }
+  ]
+}

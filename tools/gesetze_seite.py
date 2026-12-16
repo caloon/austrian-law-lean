@@ -638,7 +638,8 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
     """Ergebnis: (Karten, Tabelle für `gesetze.md`, weitere Seiten, Zahlen). Fehlt etwas, bricht `ValueError` ab."""
     verz = root / "site" / "gesetze"
     liste = gg.gesetze_liste(verz / "liste.json")
-    stand = json.loads((root / "stand.json").read_text(encoding="utf-8"))
+    import stand_daten
+    stand = stand_daten.laden(root)
     umfang = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))
     seiten: list[dict] = []
     detail: list[dict] = []

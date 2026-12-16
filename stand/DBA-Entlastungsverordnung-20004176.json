@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20004176",
+  "normen": [
+    {
+      "kurz": "DBA-Entlastungsverordnung",
+      "gesetzesnummer": "20004176",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40246888",
+      "hash": "sha256:f858c309accd5853a2e66f2b7481f882e5281f21f7a29582bf7a375e1e4ede40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ],
+      "notiz": "Z 4 und Abs 3 aufgehoben durch BGBl. II Nr. 318/2022; nur als Befund zitiert"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Subagenten, die parallel an verschiedenen Paketen arbeiten, ändern nur ihre eig
 und beschreiben alles Gemeinsame in einer Übergabedatei `paket/APnn.json` (Format in `PAKET.md`).
 Dieses Skript übernimmt daraus:
 
-* `normen` und `judikatur` nach `stand.json` (doppelte Einträge werden zusammengeführt),
+* `normen` und `judikatur` in den Stand `stand/` (doppelte Einträge werden zusammengeführt; `tools/stand_daten.py`),
 * Importe der Dateien des Pakets nach `AustrianLawLean.lean`: alle `.lean`-Pfade, die in der
   Übergabe vorkommen, dazu weitere Dateien von der Kommandozeile (etwa die Fragen-Datei). Dateien
   anderer, noch laufender Pakete bleiben unberührt,
@@ -19,16 +19,16 @@ Dieses Skript übernimmt daraus:
 * im PLAN die Zeile des Pakets als erledigt markieren (mit `offen`),
 * `befund` als Punkt auf der Seite „Befunde“ (`site/befunde.md`, Abschnitt „Neu, noch nicht eingeordnet“).
 
-Danach meldet es zitierte Dokumentnummern, die noch in `stand.json` fehlen.
+Danach meldet es zitierte Dokumentnummern, die noch im Stand (`stand/`) fehlen.
 
 **Übergabedateien für Pakete in eigenen Worktrees** (`uebergaben/<Gesetz>-<nr>.json`, im Repo versioniert, eine Datei
-je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `stand.json`, `AustrianLawLean.lean` und
+je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `stand/`, `AustrianLawLean.lean` und
 `site/module.md` haben, gilt für diese drei Dateien: Was ein Paket dort ändert, steht vollständig in seiner
 Übergabedatei, und beim Merge werden die drei Dateien aus der eigenen Fassung und den Übergabedateien neu erzeugt.
 
     python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json [--basis main]
         # im Worktree des Pakets: schreibt die Übergabe aus dem Unterschied der drei Dateien zur Basis
-        # (neue oder geänderte Einträge in stand.json, neue Importe, neue Zeilen der Modultabelle)
+        # (neue oder geänderte Einträge in stand/, neue Importe, neue Zeilen der Modultabelle)
     python3 tools/integrieren.py --trocken uebergaben/ABGB-25.json
         # zeigt, was das Einpflegen ändern würde, ohne zu schreiben (Exit 1, wenn etwas fehlt)
     python3 tools/integrieren.py [--trocken] --entfalten
@@ -36,14 +36,15 @@ je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `sta
         # Änderungsgesetz, etwa ABGB „Art. 10“), wieder als eigene Einträge; danach ris.py stand --hash-nachtragen
     python3 tools/integrieren.py [--trocken] --eintraege AustrianLawLean/StGB/Weisungen.lean […]
         # legt für jede Bestimmung der „Fassung:“-Zeile („§ 51 (`NOR40250135`)“, Gesetzesnummer im selben Absatz) den
-        # Eintrag in stand.json an oder ergänzt `dateien`; den Hash trägt danach ris.py stand --hash-nachtragen nach
+        # Eintrag in stand/ an oder ergänzt `dateien`; den Hash trägt danach ris.py stand --hash-nachtragen nach
     python3 tools/integrieren.py --nach-merge
         # beim Merge (nach `git merge`, auch mit Konflikten): die drei Dateien = Fassung von HEAD plus alle
         # Übergabedateien, die der gemergte Branch gegenüber der Merge-Basis hinzufügt oder ändert; danach `git add`.
-        # Mit Merge-Treiber (tools/git_einrichten.sh, tools/merge_stand.py) bleibt stand.json, wie git es gemergt hat,
-        # wenn der Treiber nachweislich diesen Merge gemacht hat oder nur eine Seite stand.json geändert hat (die Übergaben
+        # Mit Merge-Treiber (tools/git_einrichten.sh, tools/merge_stand.py) bleibt stand/, wie git es gemergt hat,
+        # wenn der Treiber nachweislich jede beidseitig geänderte Datei gemergt hat (die Übergaben
         # kommen idempotent dazu); bei echten Konflikten dort bricht es ohne Änderung ab. Lief der Merge ohne Treiber,
-        # gilt mit Warnung die alte Regel (HEAD plus Übergaben).
+        # gilt mit Warnung die alte Regel (HEAD plus Übergaben). Ein Branch von vor der Aufteilung (noch mit stand.json):
+        # dessen Änderungen an stand.json je Eintrag auf stand/ (tools/stand_daten.py nachmergen), stand.json entfernt.
 
 Das Einpflegen ist idempotent und von der Reihenfolge der Pakete unabhängig (gleiche Einträge werden zusammengeführt,
 neue Importe und Tabellenzeilen kommen hinter die letzte Zeile desselben Gesetzes).
@@ -57,10 +58,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 
 
 TROCKEN = False
-DREI = ("stand.json", "AustrianLawLean.lean", "site/module.md")
+STAND = "stand"   # Verzeichnis des Rechtsstands (tools/stand_daten.py)
+DREI = (STAND, "AustrianLawLean.lean", "site/module.md")
 
 
 def _gleich_bezeichnet_mehrmals(n: dict, paket: dict) -> bool:
@@ -82,8 +87,7 @@ def _gleich_bezeichnet_mehrmals(n: dict, paket: dict) -> bool:
 
 
 def stand_mergen(paket: dict) -> None:
-    p = ROOT / "stand.json"
-    s = json.loads(p.read_text(encoding="utf-8"))
+    s = stand_daten.laden(ROOT)
     for n in paket.get("normen", []):
         alt = next((x for x in s["normen"] if x.get("dokumentnummer") == n.get("dokumentnummer")
                     or n.get("dokumentnummer") in x.get("historisch", [])), None)
@@ -133,16 +137,16 @@ def stand_mergen(paket: dict) -> None:
             s["judikatur"].append({"gesichtet": [], **j})
     if TROCKEN:
         return
-    p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    stand_daten.speichern(s, ROOT)
 
 
 FASSUNG_BEST = re.compile(r"(§|Art\.?(?:\s*\d+[a-z]*\s*§)?|Anl(?:age|\.)?)\s*(\d+[a-z]*)\s*\(`(NOR\d{8})`\)")
 
 
 def eintraege(module: list[str]) -> int:
-    """stand.json-Einträge aus den „Fassung:“-Zeilen der Module (Bund): neue Bestimmungen anlegen, `dateien` ergänzen.
+    """Einträge im Stand (`stand/`) aus den „Fassung:“-Zeilen der Module (Bund): neue Bestimmungen anlegen, `dateien` ergänzen.
     Kurzname aus vorhandenen Einträgen derselben Gesetzesnummer. Danach `ris.py stand --hash-nachtragen --gesetz KURZ`."""
-    s = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    s = stand_daten.laden(ROOT)
     kurz_zu = {n["gesetzesnummer"]: n["kurz"] for n in s["normen"] if n.get("kurz") and n.get("gesetzesnummer")
                and not n.get("land")}
     normen, rc = [], 0
@@ -174,7 +178,7 @@ def eintraege(module: list[str]) -> int:
         return rc
     stand_mergen(paket)
     neu = [n for n in normen if n["dokumentnummer"] not in vorher]
-    print(f"{len(normen)} Bestimmungen aus {len(module)} Modul(en), {len(neu)} neu in stand.json"
+    print(f"{len(normen)} Bestimmungen aus {len(module)} Modul(en), {len(neu)} neu in stand/"
           + (f"; jetzt python3 tools/ris.py stand --hash-nachtragen --gesetz {neu[0]['kurz']}" if neu else ""))
     return rc
 
@@ -186,8 +190,7 @@ def entfalten() -> int:
     trägt danach `python3 tools/ris.py stand --hash-nachtragen --gesetz <KURZ>` nach (über die Dokumentnummer)."""
     sys.path.insert(0, str(ROOT / "tools"))
     import saetze  # noqa: E402
-    p = ROOT / "stand.json"
-    s = json.loads(p.read_text(encoding="utf-8"))
+    s = stand_daten.laden(ROOT)
     lean = {f.relative_to(ROOT).as_posix(): f.read_text(encoding="utf-8") for f in (ROOT / "AustrianLawLean").rglob("*.lean")}
     neu = []
     for n in s["normen"]:
@@ -210,7 +213,7 @@ def entfalten() -> int:
             del n["historisch"]
     if neu and not TROCKEN:
         s["normen"] += neu
-        p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        stand_daten.speichern(s, ROOT)
     print(f"{'(trocken) ' if TROCKEN else ''}{len(neu)} Einträge entfaltet"
           + ("; jetzt python3 tools/ris.py stand --hash-nachtragen --gesetz <KURZ>" if neu else ""))
     return 0
@@ -293,7 +296,7 @@ def befund(text: str) -> None:
 
 
 def fehlende_nummern(dateien: list[str]) -> list[str]:
-    stand = (ROOT / "stand.json").read_text(encoding="utf-8")
+    stand = stand_daten.text(ROOT)
     nummern = set()
     for f in dateien:
         if (ROOT / f).exists():
@@ -328,8 +331,8 @@ def _key(x: dict) -> str:
 def uebergabe_schreiben(ziel: str, basis: str) -> int:
     """Schreibt die Übergabe aus dem Unterschied der drei gemeinsamen Dateien (Arbeitsverzeichnis) zur Merge-Basis."""
     mb = _git("merge-base", "HEAD", basis).strip()
-    alt_stand = json.loads(_git("show", f"{mb}:stand.json"))
-    neu_stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    alt_stand = stand_daten.laden_rev(mb, ROOT)
+    neu_stand = stand_daten.laden(ROOT)
     def geaendert(feld: str) -> list[dict]:
         alt = {_key(x) for x in alt_stand.get(feld, [])}
         return [x for x in neu_stand.get(feld, []) if _key(x) not in alt]
@@ -351,39 +354,42 @@ def uebergabe_schreiben(ziel: str, basis: str) -> int:
 
 
 def _stand_vom_treiber(ours: str, theirs: str, mb: str) -> bool:
-    """Stammt stand.json im Arbeitsverzeichnis aus einem Merge, dem man trauen kann? Ja, wenn der Merge-Treiber
-    eingerichtet ist und (a) nur eine Seite stand.json geändert hat (git nimmt sie, ohne zu mergen) oder (b) der Treiber
-    genau diese beiden Fassungen gemergt hat (Spur `merge_stand.json` im git-Verzeichnis, `tools/merge_stand.py`).
-    Sonst (Textmerge, etwa weil der Treiber erst nach dem Merge eingerichtet wurde) gilt die alte Regel: HEAD plus
-    Übergaben, mit Warnung."""
+    """Stammt `stand/` im Arbeitsverzeichnis aus einem Merge, dem man trauen kann? Ja, wenn der Merge-Treiber eingerichtet
+    ist und jede Datei, die beide Seiten geändert haben, nachweislich der Treiber gemergt hat (Spur `merge_stand.json` im
+    git-Verzeichnis, `tools/merge_stand.py`); Dateien, die nur eine Seite geändert hat, nimmt git ohne Merge. Sonst
+    (Textmerge, etwa weil der Treiber erst nach dem Merge eingerichtet wurde) gilt die alte Regel: HEAD plus Übergaben,
+    mit Warnung."""
     import subprocess
 
-    def blob(rev: str) -> str:
-        r = subprocess.run(["git", "rev-parse", "-q", "--verify", f"{rev}:stand.json"], cwd=ROOT, capture_output=True, text=True)
+    def blob(rev: str, pfad: str) -> str:
+        r = subprocess.run(["git", "rev-parse", "-q", "--verify", f"{rev}:{pfad}"], cwd=ROOT, capture_output=True, text=True)
         return r.stdout.strip() if r.returncode == 0 else ""
 
     eingerichtet = bool(subprocess.run(["git", "config", "--get", "merge.stand.driver"], cwd=ROOT, capture_output=True,
                                        text=True).stdout.strip())
     if not eingerichtet:
         return False
-    b, o, t = blob(mb), blob(ours), blob(theirs)
-    if o == t or b == o or b == t:
-        return True
+    beide = sorted(set(_git("diff", "--name-only", mb, ours, "--", STAND).split())
+                   & set(_git("diff", "--name-only", mb, theirs, "--", STAND).split()))
     try:
         git_dir = ROOT / _git("rev-parse", "--git-dir").strip()   # absoluter Pfad bleibt absolut
         spur = json.loads((git_dir / "merge_stand.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         spur = {}
-    if spur.get("eigen") == o and spur.get("andere") == t:
+    fremd = [f for f in beide
+             if not (spur.get(f, {}).get("eigen") == blob(ours, f) and spur.get(f, {}).get("andere") == blob(theirs, f))]
+    if not fremd:
         return True
-    print("WARNUNG: stand.json wurde in diesem Merge nicht vom Merge-Treiber gemergt (Textmerge; vermutlich war er beim Merge "
-          "noch nicht eingerichtet). Es gilt die alte Regel: Fassung von HEAD plus Übergaben; Änderungen der anderen Seite "
-          "ohne Übergabe (etwa neue Hashes) gehen dabei verloren. Besser: `git merge --abort` und neu mergen.")
+    print(f"WARNUNG: {', '.join(fremd[:5])}{' …' if len(fremd) > 5 else ''} wurde(n) in diesem Merge nicht vom Merge-Treiber "
+          "gemergt (Textmerge; vermutlich war er beim Merge noch nicht eingerichtet). Es gilt die alte Regel: Fassung von HEAD "
+          "plus Übergaben; Änderungen der anderen Seite ohne Übergabe (etwa neue Hashes) gehen dabei verloren. Besser: "
+          "`git merge --abort`, tools/git_einrichten.sh und neu mergen.")
     return False
 
 
 def nach_merge() -> int:
-    """Die drei Dateien aus der eigenen Fassung neu erzeugen und die Übergaben des gemergten Branches einpflegen.
+    """Die drei gemeinsamen Teile (`stand/`, Importe, Modultabelle) aus der eigenen Fassung neu erzeugen und die Übergaben
+    des gemergten Branches einpflegen.
 
     Während eines Merges (MERGE_HEAD vorhanden): eigene Fassung = HEAD. Nach einem Merge ohne Konflikt (HEAD ist ein
     Merge-Commit): eigene Fassung = HEAD^1, gemergt = HEAD^2; danach `git commit --amend --no-edit`."""
@@ -399,25 +405,47 @@ def nach_merge() -> int:
         ours, theirs = eltern
     mb = _git("merge-base", ours, theirs).strip()
     behalten = set()
-    if _stand_vom_treiber(ours, theirs, mb):
-        if "stand.json" in _git("diff", "--name-only", "--diff-filter=U").split():
-            print("stand.json hat echte Konflikte aus dem Merge-Treiber (Marker in der Datei, Meldungen beim Merge): von Hand "
-                  "lösen, `git add stand.json`, dann `python3 tools/integrieren.py --nach-merge` noch einmal. Nichts geändert.")
+
+    def hat(rev: str, pfad: str) -> bool:
+        return subprocess.run(["git", "cat-file", "-e", f"{rev}:{pfad}"], cwd=ROOT, capture_output=True).returncode == 0
+    offen_alt = any(f == "stand.json" or f.startswith(STAND + "/") for f in _git("diff", "--name-only", "--diff-filter=U").split())
+    if hat(theirs, "stand.json") and not hat(ours, "stand.json") and not offen_alt and not (ROOT / stand_daten.ALT).exists():
+        print("stand.json des alten Zweigs ist schon aufgelöst (nachmergen und Handlösung): stand/ bleibt, wie es ist")
+        behalten.add(STAND)
+    elif hat(theirs, "stand.json") and not hat(ours, "stand.json"):
+        # Zweig von vor der Aufteilung: seine Änderungen an stand.json je Eintrag auf stand/ anwenden (nicht verwerfen)
+        print(f"{theirs[:10]} hat noch stand.json: Änderungen des Zweigs werden je Eintrag auf stand/ angewandt")
+        if stand_daten.nachmergen_befehl(ROOT, theirs, mb, ours) != 0:
+            print("Konflikte im Stand (siehe oben): von Hand lösen, `python3 tools/stand_daten.py ordnen`, "
+                  "`git rm stand.json`, `git add stand`, dann `python3 tools/integrieren.py --nach-merge` noch einmal.")
             return 1
-        behalten.add("stand.json")
+        behalten.add(STAND)
+    elif _stand_vom_treiber(ours, theirs, mb):
+        offen = [f for f in _git("diff", "--name-only", "--diff-filter=U").split() if f.startswith(STAND + "/")]
+        if offen:
+            print(f"{', '.join(offen)}: echte Konflikte aus dem Merge-Treiber (Marker in der Datei, Meldungen beim Merge): von "
+                  "Hand lösen, `git add`, dann `python3 tools/integrieren.py --nach-merge` noch einmal. Nichts geändert.")
+            return 1
+        behalten.add(STAND)
     for f in DREI:
-        if f not in behalten:
+        if f in behalten:
+            continue
+        if f == STAND:   # das ganze Verzeichnis auf die eigene Fassung, auch hinzugekommene Dateien weg
+            for x in (ROOT / STAND).glob("*.json"):
+                x.unlink()
+            _git("checkout", ours, "--", STAND)
+        else:
             (ROOT / f).write_text(_git("show", f"{ours}:{f}"), encoding="utf-8")
     liste = [x for x in _git("diff", "--name-only", "--diff-filter=AM", mb, theirs, "--", "uebergaben/").split() if x.endswith(".json")]
     rc = 0
     for u in sorted(liste):
         print(f"== {u}")
         rc |= main([str(ROOT / u)])
-    json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))  # gültiges JSON
-    _git("add", *DREI)
+    stand_daten.laden(ROOT)  # gültiges JSON
+    _git("add", "-A", *DREI)
     neu = [f for f in DREI if f not in behalten]
     print(f"nach Merge: {len(liste)} Übergabe(n) eingepflegt, {', '.join(neu)} aus {ours} neu erzeugt und vorgemerkt"
-          + ("; stand.json aus dem Merge von git (Treiber oder nur eine Seite geändert)" if behalten else "")
+          + ("; stand/ behalten (Treiber, nur eine Seite geändert oder alter Zweig nachgemergt)" if behalten else "")
           + ("" if ours == "HEAD" else "; jetzt `git commit --amend --no-edit`"))
     return rc
 
@@ -464,7 +492,7 @@ def main(argv: list[str]) -> int:
     fehlt = [n for n in fehlende_nummern(dateien)
              if not (TROCKEN and any(x.get("dokumentnummer") == n for x in paket.get("normen", [])))]
     for n in fehlt:
-        print("FEHLT in stand.json:", n)
+        print("FEHLT in stand/:", n)
     grundrechte_hinweis(dateien)
     return 1 if fehlt else 0
 

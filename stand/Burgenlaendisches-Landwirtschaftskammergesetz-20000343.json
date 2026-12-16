@@ -1,0 +1,21 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000343",
+  "normen": [
+    {
+      "kurz": "Burgenländisches Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000343",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40015707",
+      "hash": "sha256:2acc37faf3c0076a038bfc29e605ee4e08f5c0b1360ea7756abd75fc69a2d9eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Kammerumlagen: Grundbetrag und Hebesatz auf den Grundsteuermessbetrag"
+    }
+  ]
+}

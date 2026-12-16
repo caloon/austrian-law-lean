@@ -203,9 +203,14 @@ def namensverzeichnis(dateien: dict[str, tuple[Path, str]] | None = None, umfang
             gid = gesetz_id(g["gesetzesnummer"], LAND_CODES.get(kreis) if kreis != "Bund" else None)
             nm.neu(g["titel"], gid, kreis)
             nm.dokumente[gid] = g.get("dokumente", 0)
-    sp = stand if stand is not None else ROOT / "stand.json"
-    if sp.exists():
-        for n in json.loads(sp.read_text(encoding="utf-8")).get("normen", []):
+    sp = stand if stand is not None else ROOT
+    import stand_daten
+    try:
+        stand_normen = stand_daten.laden(sp).get("normen", [])
+    except FileNotFoundError:
+        stand_normen = []
+    if stand_normen:
+        for n in stand_normen:
             if not n.get("gesetzesnummer") or not n.get("kurz"):
                 continue
             land = n.get("land")

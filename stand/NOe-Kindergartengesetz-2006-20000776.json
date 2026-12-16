@@ -1,0 +1,121 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000776",
+  "normen": [
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LNO40064971",
+      "hash": "sha256:1878b410224256ba5609dc5ef8bb4ab199bf2d925542e0f69fe153a429adaba0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Pflichtjahr.lean",
+        "AustrianLawLean/NOeKGG/Besuch.lean",
+        "AustrianLawLean/NOeKGG/Strafe.lean",
+        "AustrianLawLean/NOeKGG/Anschluss.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 1 bis 4 und 8 zitiert (Pflichtjahr), Abs 5 und 6 (Besuch)"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40087828",
+      "hash": "sha256:7c6f23bbd95db1f15cf57b4fc9d35b46b406b00de1c822141f256ffe8c8ef425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Besuch.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 3 Satz 2 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40077874",
+      "hash": "sha256:e93c6a1fc0511b849cf7963cb50ec96a559bf08ca403ad7c57775d86ca58e79e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Strafe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40073014",
+      "hash": "sha256:f983f54069d0bcdd251e4b2c75ac4bd230d9c0325375b74576e8e70fed467649",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Besuch.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 2 Satz 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40064977",
+      "hash": "sha256:6ee7eb3c331a44f40ac43fbdd10e7fc29e067b9cd2df3423d3dbcd8ae075b663",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Besuch.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 1, 2 (Satz 1, 2, 4) und 5 Satz 1 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LNO40077890",
+      "hash": "sha256:2c18bd8d33cac8a335aa5caadb1018f27ea46688a5eba698d3cfe9d731509a49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Strafe.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 2 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ Kindergartengesetz 2006 §19a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Pflichtjahr.lean",
+        "AustrianLawLean/NOeKGG/Besuch.lean",
+        "AustrianLawLean/NOeKGG/Strafe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ Kindergartengesetz 2006 §19a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Pflichtjahr.lean"
+      ]
+    }
+  ]
+}

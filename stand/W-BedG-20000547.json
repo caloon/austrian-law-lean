@@ -1,0 +1,21 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000547",
+  "normen": [
+    {
+      "kurz": "W-BedG",
+      "gesetzesnummer": "20000547",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "LWI40012009",
+      "hash": "sha256:45308524a6035d1987fb4c3ebdde328b8b82ca8ba2a01861e72c4ce9b198d17a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Ablauf einer Woche ab Zugang (Parallelnorm zu § 33 VBG, Issue #125)"
+    }
+  ]
+}

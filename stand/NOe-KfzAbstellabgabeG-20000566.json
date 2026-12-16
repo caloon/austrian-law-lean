@@ -1,0 +1,48 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000566",
+  "normen": [
+    {
+      "kurz": "NÖ KfzAbstellabgabeG",
+      "gesetzesnummer": "20000566",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004090",
+      "hash": "sha256:6614015c354cfe76e04d78294ba8e884d393d2e16e7e269eedd4a02f9e2a9f1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KfzAbstellabgabeG",
+      "gesetzesnummer": "20000566",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40050489",
+      "hash": "sha256:93d7d0c22bf6bbc95308a18267aeb400117235957c32dc129da9618a31eaf360",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KfzAbstellabgabeG",
+      "gesetzesnummer": "20000566",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40050493",
+      "hash": "sha256:25fc896290245a27e9f8893a846e0b586739b983b980392177ea2a43e7570511",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

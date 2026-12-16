@@ -1,0 +1,34 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000141",
+  "normen": [
+    {
+      "kurz": "Wr. AWG",
+      "gesetzesnummer": "20000141",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40002712",
+      "hash": "sha256:285b72a00f3d77ae6bc84826fd95f48311f2d68d876a0f7fbf71e05016445ccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. AWG",
+      "gesetzesnummer": "20000141",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40013912",
+      "hash": "sha256:037922e49f290f2d3dc3de1260ec55923c7a05b4aa948e96e6aaa53293ebbe03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

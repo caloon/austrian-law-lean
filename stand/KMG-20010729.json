@@ -1,0 +1,181 @@
+{
+  "gesetzesnummer": "20010729",
+  "normen": [
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40216513",
+      "dateien": [
+        "AustrianLawLean/WAG/Kundeneinstufung.lean"
+      ],
+      "notiz": "Begriff qualifizierter Anleger (Z 6); bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276837) im Modul",
+      "historisch": [
+        "NOR40276837"
+      ],
+      "bekannt": [
+        "NOR40276837"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40216514",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean",
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Öffentliches Angebot nur mit Prospekt, spätestens einen Bankarbeitstag davor; Ausnahmen Abs 3; bis 31.12.2026 (kontrollierter Prospekt); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276838) im Modul",
+      "historisch": [
+        "NOR40276838"
+      ],
+      "bekannt": [
+        "NOR40276838"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40276839",
+      "hash": "sha256:81955a2489c393d74291e411180d39f5c3b2b6d6ca94a92a1e995b0392e38032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "Ausnahmen von der Prospektpflicht (100 000 Euro, 150 Personen, zwei Millionen Euro in zwölf Monaten, sieben Jahre Laufzeit); in beiden Fassungen gleich"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40276840",
+      "hash": "sha256:ebc084ba9e0720d617f9c1000e640d37c1244517ae88e4edf827b64811d28962",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "Wertpapiere und Veranlagungen bis zwölf Millionen Euro; in beiden Fassungen gleich"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40216518",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Prospektverfahren, Frist; bis 31.12.2026 geltende Fassung (keine gesetzliche Frist); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276842) im Modul",
+      "historisch": [
+        "NOR40276842"
+      ],
+      "bekannt": [
+        "NOR40276842"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216519",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Nachtrag: Frist; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276843) im Modul",
+      "historisch": [
+        "NOR40276843"
+      ],
+      "bekannt": [
+        "NOR40276843"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216520",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Gültigkeit des Prospekts; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276844) im Modul",
+      "historisch": [
+        "NOR40276844"
+      ],
+      "bekannt": [
+        "NOR40276844"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40276847",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "Veranlagungen ab zwölf Millionen Euro: Prospekt nach der Prospektverordnung; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276848) im Modul",
+      "historisch": [
+        "NOR40276848"
+      ],
+      "bekannt": [
+        "NOR40276848"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40216533",
+      "hash": "sha256:436d8e8739dee7c7c99318f893dbc8ad3ed154c2abf4cfb3f5127181081a4af9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Prospekthaftung: Ersatz höchstens Erwerbspreis ohne Vorsatz, Rücktritt, Zurückziehen sieben Arbeitstage; unverändert"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40276853",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Prospektkontrollor/Abschlussprüfer; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276854) im Modul",
+      "historisch": [
+        "NOR40276854"
+      ],
+      "bekannt": [
+        "NOR40276854"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40276858",
+      "hash": "sha256:80c0dbd011123d0f2c0bf5132d6cc2c75ca78f94f8af5b0bbda2a9e698504ed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Inkrafttreten: Änderungen und Außerkrafttreten zum 1.1.2027 (BGBl. I Nr. 27/2026)"
+    }
+  ]
+}

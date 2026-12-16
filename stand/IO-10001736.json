@@ -1,0 +1,413 @@
+{
+  "gesetzesnummer": "10001736",
+  "normen": [
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40117970",
+      "hash": "sha256:1f532d89b90f1c432b00cfd9b247a680a3261dbdc32d20582c524df9c82e5d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
+        "AustrianLawLean/IO/Sanierung.lean",
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40193996",
+      "hash": "sha256:5b41be980a285523e1ede490bf93ed4cd77a657a9f4883f4bfe635ee36180b4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40193997",
+      "hash": "sha256:24c1583fdb08b1e76887ac16c45b073ddd15cf0c0178a5142a097e9e06765dcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40194014",
+      "hash": "sha256:66beb953881a9058fecfc1911066352e119cf110939fd94d76a9ef09e0ee5609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40236981",
+      "hash": "sha256:7a868a24d6cbb71748924df82d3cbb1440da29c883727d329e448de400ce3799",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40118016",
+      "hash": "sha256:134b19c9378e36d7cbf6ce2c234e73bdcfe053b97e6be4264defbd6110e80a77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40118519",
+      "hash": "sha256:30ebd136e0b5acd2caa53b812181cf79ca5ccb62eb09a49143ad8c3a78a9df3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40236984",
+      "hash": "sha256:ad72fc0290baca22e42277d318427a09bcdf2e37729ccdc973295a51bfe43c77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40118521",
+      "hash": "sha256:b328f20eea4dd43325c8dc4acf825d0ab5b673fbe7bce120dad12499e8546a07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40236985",
+      "hash": "sha256:7b6e774e42a168f39f69aa68587ffe42e3c529a772b218ad56f635a023c65cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40236986",
+      "hash": "sha256:c298b7af104e248eee8f4bafd9ef7e3a79d2fad4f103e71802db60064ef518b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40236987",
+      "hash": "sha256:0114771061c14a1e8a435361856045f920c4b5e87586832e81c566c8facea923",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40236991",
+      "hash": "sha256:deefaed845093bb50bd1cbcb21818e9ba14898d729a31afbc3fb894b26c26c25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40118531",
+      "hash": "sha256:ed32c8de5fefe3a83f454a530cbd906a9a16b0b295226246680332518b42d2a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40236994",
+      "hash": "sha256:d6046871d4e9ad3395a64fc246485f6f24148be763c15a374a1c5b691494f793",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40237003",
+      "hash": "sha256:124424decea9e31a5762fb61faebbf794d30dd1e32433fd0bf5cbefc03119b90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ],
+      "notiz": "nur Abs 9 zitiert (Tilgungsplan für Verbraucher)"
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40236929",
+      "hash": "sha256:f21d97df02933fa0053fb84ab2a61deab03fd9ad67b6d7ac370d12f4bda1c4f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40236930",
+      "hash": "sha256:90255bf0f77cc7c21b8a800fb08f05d0ed7143eaf863d060bfb8b4789e9942f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40236931",
+      "hash": "sha256:65c097f33e9cb782827b14ef1d8a31ff587f64b7834d8ae4c7d60120c4f7eb74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40117962",
+      "hash": "sha256:878e4766b05e338a443fa923d447ecf2449f138e259333e0f48aa6f33fbb4a28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40117963",
+      "hash": "sha256:307cc27027eb3e61221195b55023daee7a0a55f628b19989900f00e90086fefc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40236978",
+      "hash": "sha256:9347fce8630f1f814dc068ea3496089626dd7db542c046d58d557789017e5414",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40117971",
+      "hash": "sha256:9ccfb55ce8c21a9f0e1e9311745bf99ebe1e3d98238ab4c683ad8ef40cf7b384",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40118001",
+      "hash": "sha256:36064993291c97c90428815403f23f1f45a5ddb4ac2ef37cefbe27a367d01dda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40118003",
+      "hash": "sha256:8fe65649f75dabccd113a2b6c3925b21d54a245b58bbf6888abb2dbd6a71b657",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40118004",
+      "hash": "sha256:b6efa4e4f4acb27d32205311abe7d90363de9979f9bf2062896b89beba9c7f0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "IO §199",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §194",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §211",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §66",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §69",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §141",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    }
+  ]
+}

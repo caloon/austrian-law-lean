@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20013040",
+  "normen": [
+    {
+      "kurz": "Feststellung der Ausgleichstaxe 2026",
+      "gesetzesnummer": "20013040",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273186",
+      "hash": "sha256:9b5d2f8591eca9ff58fa62727a07d7f62064cde6f8b0e3be10a2369b79bba87d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 280/2025, gilt bis 2026-12-31; Verordnung für 2027: BGBl. II Nr. 360/2026 (kundgemacht 2026-12-04; 356, 501, 529 Euro), am 2026-12-07 im konsolidierten RIS noch ohne NOR-Nummer (RIS-Id BGBLA_2026_II_360), im Modell satzEuro 2027; Beträge ab 2028 noch nicht kundgemacht, nie hochgerechnet",
+      "befristet": "2026-12-31"
+    }
+  ]
+}

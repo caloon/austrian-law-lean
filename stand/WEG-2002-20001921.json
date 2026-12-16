@@ -1,0 +1,282 @@
+{
+  "gesetzesnummer": "20001921",
+  "normen": [
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40240614",
+      "hash": "sha256:8e6ffd18ad208b1761795bd95ada591d5cd9634f747ede29cf13e7c76d72baad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean",
+        "AustrianLawLean/WEG/Beschluss.lean",
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40080349",
+      "hash": "sha256:f44a257090948476086a617807dec1ab78f37d27a9784be85210cb75648c3417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40138439",
+      "hash": "sha256:fcc9918c22de311bd76ede3b48a0ac916f41898123476b38b6a28da1b3b7b080",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40167131",
+      "hash": "sha256:4b0cf6ad9fd781170260d964c2d296413aa85b716ef68ce983d2424bb3e6616e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40080362",
+      "hash": "sha256:e8465f024d85433f28b2c6c9fedc2ab07bb7c6c958479d39bde2b45b80104abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40120311",
+      "hash": "sha256:36495576cfbec49793ee70fc548c3dc03d8519dbc4bc5687097b5949f3d1fb1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Partnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40173260",
+      "hash": "sha256:60223af0044ccb157ea56a2c96f4aa93927baa1da796385d596dc8613176fdd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Partnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40263403",
+      "hash": "sha256:619bea43085f24467599e8d582246a935d89485229bb0dfa29d3506cfd9e5dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Aenderung.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40240624",
+      "hash": "sha256:fe4bd233fe5aba0199c4a2bbf20f8d80abe1a1c5dd6266857fd191ac056ded15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40240625",
+      "hash": "sha256:687eed473c021eb537688e8620db5db4bbccd4e28cc5caeaf917503a29eb2556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40240616",
+      "hash": "sha256:0cb3b860f681ed539c7db4adcecdb05249f3c3202b1a9d178f6b30c93b53a4ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean",
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40240617",
+      "hash": "sha256:e74e144048f00262162f5c4ae450381f979a9b7e71e59293a1309454a0943011",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40240618",
+      "hash": "sha256:95161a4e80d8724df39d43c60fd7f07226fb0d9dd408d8ebe3066ec451218e61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40240619",
+      "hash": "sha256:c18c8cd98dde79a1c415f9dffd42d476f5a2c2422006bfe69db3b7e096f4fa8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean",
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40240620",
+      "hash": "sha256:b08925e4a5fd1b3b380cdd9e29065fe53726d47f172ae8a9e7246fde19c4175a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean",
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40029921",
+      "hash": "sha256:4db97ed0cb1af1b57eab3829c59234ac3dc0165727737acc81f9d9dc79b29877",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WEG/Ausschluss.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Aenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean",
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Ausschluss.lean"
+      ]
+    }
+  ]
+}

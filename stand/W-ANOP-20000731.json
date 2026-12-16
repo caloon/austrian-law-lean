@@ -1,0 +1,21 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000731",
+  "normen": [
+    {
+      "kurz": "W-ANOP",
+      "gesetzesnummer": "20000731",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017767",
+      "hash": "sha256:bcbca97b9d57dcd1c8ea709b292dbf39d1d0e92cb6e07c1becb8e893b24c434c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ],
+      "notiz": "Anlage (Tatbestände und Beträge) im RIS nur als PDF"
+    }
+  ]
+}

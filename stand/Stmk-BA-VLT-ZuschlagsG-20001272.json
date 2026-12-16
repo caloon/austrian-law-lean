@@ -1,0 +1,21 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001272",
+  "normen": [
+    {
+      "kurz": "Stmk BA-VLT-ZuschlagsG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001272",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40019466",
+      "hash": "sha256:3d02d62e0378f3aa0304fd6e2aa11580f28e9d5143ea14f64cd543b958a2c52b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 %"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "gesetzesnummer": "20008715",
+  "normen": [
+    {
+      "kurz": "VwGH-Aufwandersatzverordnung 2014",
+      "gesetzesnummer": "20008715",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40159201",
+      "hash": "sha256:f04b561aa3b9561e2e08396fc1c78f0cd21f27bb5df2ca2384c34381e8ee74ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean",
+        "AustrianLawLean/Praxisfaelle/EingabengebuehrFristsetzung.lean"
+      ],
+      "notiz": "Z 1 lit a: Schriftsatzaufwand 1 106,40 Euro, bei Fristsetzungsantrag 553,20 Euro (nur als Konstante im Praxisfall)"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000025",
+  "normen": [
+    {
+      "kurz": "Wr. KanalanlagenG",
+      "gesetzesnummer": "20000025",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40018005",
+      "hash": "sha256:243ca30258991e72f3ef5b99262e56ca91df4e534f9e80f85337b15b002dc9f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

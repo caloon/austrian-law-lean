@@ -1,0 +1,48 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000466",
+  "normen": [
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40006403",
+      "hash": "sha256:c1508a21e62d7489e24376f91e2ca7794ae23fa420231ffbda8be7039ce00a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40006428",
+      "hash": "sha256:cc60f57e120cbbf13b28d4ac5c146712e96d30e93aa2c3e104ddeb730b954237",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40038792",
+      "hash": "sha256:0b2962162f9d9664748ef4752df8c2ad8cc5034b8a3ee5a1edaaaa1c56e8afae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

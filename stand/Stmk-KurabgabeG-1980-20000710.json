@@ -1,0 +1,66 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000710",
+  "normen": [
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40022624",
+      "hash": "sha256:881a5e97018b49d2de54daad5c6ccdc0b18c53c9757e66730dec02f5d0157f41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40010272",
+      "hash": "sha256:54940581044301aa587f0447550f96d61649bf5622d2eb71b76a94d1dd50eb1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean",
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Höchstbetrag ein Euro, Befreiung nach § 2 Abs 2"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40010270",
+      "hash": "sha256:da9719681b3f221aa5aff2a1429d1695807c6f0e8e0d501999949793d54d5199",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40010273",
+      "hash": "sha256:eb5d50830cbc5d2011be31be1df78fed3cbb9b1ca1518cf2a807e79ee191a17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung ange
 
 | Ebene | Behauptet | Ausdrücklich nicht behauptet |
 | --- | --- | --- |
-| **Quelle & Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder tagesaktuelle Geltung ohne erneuten RIS-Abgleich. |
+| **Quelle & Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand/`](stand/) (eine Datei je Gesetz). | Authentische BGBl.-/LGBl.-Fassung oder tagesaktuelle Geltung ohne erneuten RIS-Abgleich. |
 | **Wortlaut & Übersetzung** | Gesetzeszitate (über 25 Zeichen, mit NOR-Nummer) sind mit `tools/zitate.py` gegen das RIS prüfbar und werden bei jedem Arbeitspaket geprüft; jedes Normmodul nennt `## Nicht modelliert`. | Fehlerfreie juristische Übersetzung des Wortlauts in Lean-Code; Abweichungen und Korrekturen stehen in [`CORRECTIONS.md`](CORRECTIONS.md) und [`reviews/`](reviews/). |
 | **Beweise (Lean-Kernel)** | Jeder Satz ist vom Lean-Kernel geprüft: kein `sorry`, kein eigenes `axiom`, kein `native_decide`, nur die drei Standardaxiome. | Dass eine bewiesene Eigenschaft über das echte Recht gilt — ein Beweis gilt immer nur *im Modell*. |
 | **Wertungen & Ermessen** | Dreiwertige `Grundlagen.Wertung` (`ja`, `nein`, `offen`) mit `Monoton`/`Exakt` über `Grundlagen.WertungSchnittstelle`; neue Module ohne stille `Bool`-Defaults. | Dass das Modell Abwägungen trifft; ein Teil der Altbestands-Module wird erst schrittweise umgestellt (Kernlogik-Audit, AP 209). |
@@ -124,7 +124,7 @@ Nur Lean-Core, ohne Mathlib. Die Lean-Version steht in [`lean-toolchain`](lean-t
 lake build AustrianLawLean --wfail   # jede Warnung, auch `sorry`, lässt den Build scheitern
 verify/check_sources.sh              # jede Datei importiert, kein Umgehen des Kernels
 lake env lean verify/Axioms.lean     # nur die drei Standardaxiome propext, Classical.choice, Quot.sound
-python3 verify/test_ris.py           # Offline-Tests für tools/ris.py und stand.json
+python3 verify/test_ris.py           # Offline-Tests für tools/ris.py und den Rechtsstand in stand/
 ```
 
 Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle vier bei jedem Push auf `main` und in jedem Pull Request aus.
@@ -151,7 +151,7 @@ python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
 python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh
 ```
 
-Ist das Modell noch aktuell? [`stand.json`](stand.json) hält fest, welche Fassungen wir zitieren und bis wann
+Ist das Modell noch aktuell? [`stand/`](stand/) hält je Gesetz fest, welche Fassungen wir zitieren und bis wann
 alles aufgearbeitet ist. `python3 tools/ris.py stand` meldet neue und schon angekündigte Fassungen sowie neue
 Rechtsprechung, und `python3 tools/ris.py aenderungen --tage 30 --pakete` sucht im Bundesgesetzblatt (`BgblAuth`)
 nach neuen Bundesgesetzen und Novellen für künftige Arbeitspakete (Ablauf in [PLAN.md](PLAN.md) und
@@ -165,10 +165,10 @@ Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wi
 [CONTRIBUTING.md](CONTRIBUTING.md). Wer einen eigenen KI-Agenten mithelfen lässt, gibt ihm
 [MITMACHEN.md](MITMACHEN.md) als Einstieg.
 
-Wer Branches lokal mergt, richtet einmal je Klon den Merge-Treiber für [`stand.json`](stand.json) ein:
+Wer Branches lokal mergt, richtet einmal je Klon den Merge-Treiber für die Dateien in [`stand/`](stand/) ein:
 
 ```sh
-tools/git_einrichten.sh             # git merge mergt stand.json dann je Eintrag (tools/merge_stand.py), nicht je Zeile
+tools/git_einrichten.sh             # git merge mergt stand/*.json dann je Eintrag (tools/merge_stand.py), nicht je Zeile
 tools/git_einrichten.sh --pruefen   # ist er eingerichtet?
 ```
 

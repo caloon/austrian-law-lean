@@ -17,11 +17,15 @@ set -euo pipefail
 fail=0
 python3 - <<'PY' || fail=1
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, "tools")
+import stand_daten
 
 root_imports = Path("AustrianLawLean.lean").read_text(encoding="utf-8")
 importiert = set(re.findall(r"^(?:public )?import\s+(\S+)\s*$", root_imports, re.M))
-stand_nors = set(re.findall(r'"((?:NOR|L[A-Z]{2})[0-9]{5,})"', Path("stand.json").read_text(encoding="utf-8")))
+stand_nors = set(re.findall(r'"((?:NOR|L[A-Z]{2})[0-9]{5,})"', stand_daten.text()))
 nor_re = re.compile(r"(NOR|L[A-Z]{2})[0-9]{5,}")
 
 gefunden_nors: set[str] = set()
@@ -37,7 +41,7 @@ for f in sorted(Path("AustrianLawLean").rglob("*.lean")):
 
 for nor in sorted(gefunden_nors):
     if nor not in stand_nors:
-        print(f"zitierte Fassung {nor} fehlt in stand.json")
+        print(f"zitierte Fassung {nor} fehlt in stand/")
         bad = True
 
 if bad:
@@ -47,7 +51,7 @@ if grep -rnE "debug\.|#exit|native_decide|implemented_by|@\[extern" AustrianLawL
   echo "verbotene Option oder verbotener Befehl (siehe oben)"
   fail=1
 fi
-# 3. (inkl. aller NOR…/L??…-Prüfungen oben in einem Durchgang gegen stand.json geprüft)
+# 3. (inkl. aller NOR…/L??…-Prüfungen oben in einem Durchgang gegen stand/ geprüft)
 # 4. Literatur ist Gegenstand der Untersuchung, nie Beleg (AGENTS.md Abschnitt 4 Punkt 9): Nur Dateien unter
 #    AustrianLawLean/Literatur/ und die Sammeldatei AustrianLawLean.lean dürfen Literatur-Module importieren.
 if grep -rlE "^(public )?import AustrianLawLean\.Literatur\." AustrianLawLean | grep -v "^AustrianLawLean/Literatur/"; then
@@ -196,8 +200,19 @@ python3 verify/test_beitraege.py || fail=1
 # 12. Zwischenspeicher (offline): Werkzeuge schreiben im git worktree in den `.ris-cache` des Haupt-Checkouts, damit geholte
 #    RIS-Texte das Entfernen des Worktrees überleben (tools/zwischenspeicher.py).
 python3 verify/test_zwischenspeicher.py || fail=1
-# 13. Merge-Treiber für stand.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag, Konflikte, Byte-Gleichheit
+# 13. Merge-Treiber für stand/*.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag und Datei, Konflikte, Byte-Gleichheit
 #    (tools/merge_stand.py, eingerichtet mit tools/git_einrichten.sh).
 python3 verify/test_merge_stand.py || fail=1
+# 14. Rechtsstand je Gesetz (tools/stand_daten.py): jede Datei in stand/ im Format, jeder Eintrag in der Datei seines
+#    Gesetzes, kein altes stand.json mehr. Werkzeuge lesen und schreiben den Stand nur über tools/stand_daten.py (laden,
+#    speichern, text, laden_rev), nie stand.json direkt (Ausnahmen: Tests mit eigenen Dateien, die Webseite schreibt
+#    eine Gesamtdatei zum Herunterladen).
+python3 tools/stand_daten.py pruefen || fail=1
+python3 verify/test_stand_daten.py || fail=1
+if grep -nE '(ROOT|root|wurzel)\s*/\s*"stand\.json"|:stand\.json"|open\("stand\.json"' tools/*.py site/*.py verify/*.py verify/*.sh \
+    | grep -vE '^(tools/stand_daten\.py|verify/test_[a-z_]+\.py|site/build\.py:.*ziel / "stand\.json"):'; then
+  echo "stand.json direkt gelesen oder geschrieben (siehe oben): über tools/stand_daten.py gehen"
+  fail=1
+fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

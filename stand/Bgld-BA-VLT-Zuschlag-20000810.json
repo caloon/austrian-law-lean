@@ -1,0 +1,36 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000810",
+  "normen": [
+    {
+      "kurz": "Bgld BA-VLT-Zuschlag",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000810",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40011472",
+      "hash": "sha256:ea71050b04c36678778be09961edb72f619249bb6988a51ffffcaea7feb353b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 %"
+    },
+    {
+      "kurz": "Bgld BA-VLT-Zuschlag",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000810",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40011473",
+      "hash": "sha256:6e4b5cc9dbafc9044d7a63d353949f3e8c766e794eb69df971487a5e7fd8195b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 50 zu 50"
+    }
+  ]
+}

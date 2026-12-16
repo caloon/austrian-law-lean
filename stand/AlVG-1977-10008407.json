@@ -1,0 +1,1275 @@
+{
+  "gesetzesnummer": "10008407",
+  "normen": [
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40210695",
+      "hash": "sha256:e3ec5789723b0ca6efdfe4161fb301489271108bdfd6eec94b2288eedc37d74f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40262564",
+      "hash": "sha256:79c26b7d7821dcbe0fbeb35664b4ad75362b66549741974c2c8145d9c0e4299d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosengeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40270644",
+      "hash": "sha256:b2fb93ee2139d5565e06a76aa599cd1b175ce413ce5325d78a474d54bd9e1d89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosengeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40099685",
+      "hash": "sha256:3800d1876cf33b624cec004a686db14e26aad3f3e3705916cf383457881d16a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AlVG/Notstandshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40210704",
+      "hash": "sha256:45f4cc4cfd4b7fc4bebb8ad3fd9c764d258c5b39eca0572aee988c36d06368e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AlVG/Notstandshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40182408",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "außer Kraft seit 1.4.2025 (§ 80 Abs 19 AlVG, erstmals in NOR40268880 ab 2025-03-19, BGBl. I Nr. 7/2025); zitiert in der Fassung vom 31.3.2025, im RIS nur mit --datum 2025-03-31 abrufbar; ris.py stand meldet sie seit 7.12.2026 als \"gilt heute nicht mehr\", das Modell bildet das ab (rechtslage)",
+      "ausser_kraft": "2025-03-31"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40190607",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "außer Kraft seit 1.4.2025 (§ 80 Abs 19 AlVG, erstmals in NOR40268880 ab 2025-03-19, BGBl. I Nr. 7/2025); zitiert in der Fassung vom 31.3.2025, im RIS nur mit --datum 2025-03-31 abrufbar; ris.py stand meldet sie seit 7.12.2026 als \"gilt heute nicht mehr\", das Modell bildet das ab (rechtslage)",
+      "ausser_kraft": "2025-03-31"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40280227",
+      "hash": "sha256:a8fa253f8ed02ff88bb68618bda99a64d5dd595c89f649993244b2fec3b96470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "nur Abs 19 zitiert; Abs 19 steht erstmals in NOR40268880 (ab 2025-03-19, BGBl. I Nr. 7/2025), davor NOR40255760 ohne Abs 19",
+      "historisch": [
+        "NOR40255760",
+        "NOR40268880"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40269865",
+      "hash": "sha256:03598a3ae4bc7db2ac12553e18fd36acfbf225d5a856e9f5647b989007bc4bff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "nur Abs 19 zitiert"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40269857",
+      "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
+        "AustrianLawLean/AlVG/Versicherungspflicht.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean",
+        "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+      ],
+      "notiz": "Art 1, Abs 1 lit a; NOR40280219 (ab 2027-01-01, BGBl. I Nr. 62/2026): Abs 2 lit e ohne Ausnahme für die Korridorpension und ohne Altersgrenze (Parameter sonstigeAusnahme im Modell); Abs 1, Abs 2 lit d und Abs 4 wörtlich gleich.",
+      "bekannt": [
+        "NOR40280219"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 1 §",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40269866",
+      "hash": "sha256:06d5d13cc69605adb445c9e307062068038c246032fffe7bdbfa1a7996d7c9b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12098164",
+      "hash": "sha256:2e997c8209b5fd450512502e182aa389fb37cd561baaad33bcf9965a69132187",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40210694",
+      "hash": "sha256:8058a2e5b98716177e8aae8c4dd5ba11f5ca7b7b8ab309df3a29d08434f9aa6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269858",
+      "hash": "sha256:7b37b3159bb5053350070555010486d53b0a1da38b9b1d8dcfa6dbe60da5fba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40269859",
+      "hash": "sha256:da541d7265d8abccfcf9e0c30607e5a54b1ec7cf4b16ae931304442c936dcc44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Versicherungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40224996",
+      "hash": "sha256:211d668b8d1850e394f37ace82ef6fd941560cbf900b029879b736cf9b49c439",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40223006",
+      "hash": "sha256:2a74021c764296af15dc1f99c27604683b8ce6a41eda04221b9fb780f007f630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40259125",
+      "hash": "sha256:b2a79d2b64cedcd688796fd61b3b8d0f69a739787dcad20b631c41b13d63efb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Anspruchsvoraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40095431",
+      "hash": "sha256:9eb83a98de193ff50bb955157677833de516e4780d0009c54384e7223777805d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Zumutbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR40144543",
+      "hash": "sha256:81edfd08db28cfabe68b66c763ba0794b02799acfc611e440a9b5068e6e0bc37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR40095433",
+      "hash": "sha256:b5103866a8560780ffea67586be60de9cdf4377f38f66b8afacdaedbf909384f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "13",
+      "dokumentnummer": "NOR12098175",
+      "hash": "sha256:1fb0db46b45b29de581fe6e988de9e1dcc651584e12623374c409139b8ad0821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40273685",
+      "hash": "sha256:5c106e4cac6f4e78ff02963c86b7d95d89dec405c5384a967bbaf30041b37659",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40210696",
+      "hash": "sha256:df81fd04ed65be7c7818441b59b2ffa45c216bd271194dcc1c823e7d173807a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Rahmenfristerstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "19",
+      "dokumentnummer": "NOR40262565",
+      "hash": "sha256:16a5c8242ab8f9b66a7262b4f07b157e4eabbbf7cc6b6f35d16e7a2627e6fbe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Rahmenfristerstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "16",
+      "dokumentnummer": "NOR40223008",
+      "hash": "sha256:fd3d4e91c0efdc531d7527749e475af921ce20c0ddcf20b84067c18ffd081be2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "17",
+      "dokumentnummer": "NOR40262563",
+      "hash": "sha256:0a54c8baceb75a2612f68beba79a69e46c07f7476a74357b9b94e18b572577ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR40272227",
+      "hash": "sha256:d9ac90428a82d3bcffef84c144db1ed943845b3061ce48bd9132d6854b499004",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Leistungshoehe.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40053737",
+      "hash": "sha256:0b69da26af514e2443bd9e4694eae3c39b350f2ec2ac57fadd274db8ab103a6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Leistungshoehe.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "22",
+      "dokumentnummer": "NOR40144548",
+      "hash": "sha256:66d7f168513ca7707c5071962e2e8e25891a82d4303552934d4ab24bbdf91641",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Pensionsleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "23",
+      "dokumentnummer": "NOR40210700",
+      "hash": "sha256:9394a97a8a602e362dd5b93ddb847e444300ae0d63d56661769138c0c25766e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Pensionsleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "24",
+      "dokumentnummer": "NOR40191789",
+      "hash": "sha256:30e486da25f68d16af0f280893dd36dc54d1da7a7f6f094dab7a080c3b3d57bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "25",
+      "dokumentnummer": "NOR40280222",
+      "hash": "sha256:b5b2bb0aaff17d218fae27a7ab2a423b71311b784469db9726bce9fc28f846ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "27",
+      "dokumentnummer": "NOR40280223",
+      "hash": "sha256:e814dd4ceea02a4556edf13172f562cf2d790a7c137091c1cf6dc3c8c32d64cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Altersteilzeitgeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "28",
+      "dokumentnummer": "NOR40270646",
+      "hash": "sha256:6ad7c1d1b42d84deb4252bb881073abd230710c203d9719ffa9d74079fba1833",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Altersteilzeitgeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "29",
+      "dokumentnummer": "NOR40254029",
+      "hash": "sha256:68cb1a23881219520c4ee1dc0be0f13a55d0dc8dcdffcce8d26d73ba5ad006a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "30",
+      "dokumentnummer": "NOR40254030",
+      "hash": "sha256:58f65a821dc7071bb4e03d1e99270d3c78959efcc8b0b7615c006b93e3a4feb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "31",
+      "dokumentnummer": "NOR40254031",
+      "hash": "sha256:4273585c48f61b22e8d11180d17175abbf2c76251e291a72ce5a58dc54167ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenfuersorgePflegekarenz.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "32",
+      "dokumentnummer": "NOR40254032",
+      "hash": "sha256:cda51f07cedb32ba5d83af8052eff101eb0e6aaec435f70dbab7174018259048",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenfuersorgePflegekarenz.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "35",
+      "dokumentnummer": "NOR40120686",
+      "hash": "sha256:ffafc5f7af47d53af7fd66e0bdd51f1bbc091c890706c5ba8d0e2d06a85c0b58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40269861",
+      "hash": "sha256:5c1b207e81ded85370ab0d137aec1e25e17e2df1ec82c66f51e1b47b12074e6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "36b",
+      "dokumentnummer": "NOR12114850",
+      "hash": "sha256:e8c5237ac41b252c3cdbf03dc2b37bf1d0ac8dbe4bfb9f54e252c5c8359c3c5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "36c",
+      "dokumentnummer": "NOR40235906",
+      "hash": "sha256:3b90343f04b113b2f26704a2f7ef026cafcca0d14ea40e9aeaf65f55185386be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "37",
+      "dokumentnummer": "NOR40099687",
+      "hash": "sha256:a23d083808521b4708651de83e3f6c9859c94638e4e6c33119c75916adaff457",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "38",
+      "dokumentnummer": "NOR12098204",
+      "hash": "sha256:8d2f8148960ae52f1cdbd47bf97a4774822f1f0df870d5af8a1962a02f598928",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "39",
+      "dokumentnummer": "NOR40138037",
+      "hash": "sha256:511fe1474b002c900fa872fdca4be676b6d778868ef171455ecfaaeedaa8c07a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/UebergangsgeldUmschulungsgeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "39b",
+      "dokumentnummer": "NOR40269862",
+      "hash": "sha256:7b48a3f07b55d92e0f954f254f65f5fec64b41c92e5748c99de09480bdcdafad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/UebergangsgeldUmschulungsgeld.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "40",
+      "dokumentnummer": "NOR40210705",
+      "hash": "sha256:32cbc33b685368fac1a333e1eb75e19a866d6adfdbcea7ecc78ca364427650da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40149271",
+      "hash": "sha256:832d8993565fffa9b8ff7963682a9ebba10a8266462bd655ef8b451c6cfb8f07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "41",
+      "dokumentnummer": "NOR40240907",
+      "hash": "sha256:485a1fc4d1c18df66e68991f0634cf5d961786320c8d0d4c88ffb078a3546930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "42",
+      "dokumentnummer": "NOR40269863",
+      "hash": "sha256:8b7a634516ee5efb4ab667bca2438fb862056248bc34d7f979cf6036323372e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "43",
+      "dokumentnummer": "NOR40198284",
+      "hash": "sha256:f13983333f40408e05c94e2f7cc98894cabc21dc353f26457d2ac7ced28f5246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 2 §",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40210707",
+      "hash": "sha256:504ea586cd505b8dc1a324f44de11bf9bb42aa740057fac2f59436f6bfc6bf73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "44",
+      "dokumentnummer": "NOR40210708",
+      "hash": "sha256:8f94f957f4b39af105803df033b92d9262f8690e44079beb7fde3dc34f0c677a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "45",
+      "dokumentnummer": "NOR40138041",
+      "hash": "sha256:71f0a9788d8756e4dfc58349eb2849dc5f8c4ec22c7cd946c84b56596eb000d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "46",
+      "dokumentnummer": "NOR40270647",
+      "hash": "sha256:9d83d2e3f2ac5fa01fb4b218d5e60d279c3c0235c940a856890a71b15c1a74ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40262569",
+      "hash": "sha256:5287ad504f792b13f86bec179c9dae226a6bf39b9399852123309e9aa59a188c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "47",
+      "dokumentnummer": "NOR40251684",
+      "hash": "sha256:12429c0063919f915ff59c0b07acbd4a1275b15c477890a40c3d8fdcaaec3979",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "48",
+      "dokumentnummer": "NOR40149279",
+      "hash": "sha256:f19ce5007424a239337849300e04a5316aa14a22a7d5198e9ff5adc39fa9cb18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/ZustaendigkeitAntragVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "49",
+      "dokumentnummer": "NOR40174007",
+      "hash": "sha256:0eb61f146be7eb5fb936cc479cd2e17b06cde3f93a96878332096c25883cd673",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "50",
+      "dokumentnummer": "NOR40149273",
+      "hash": "sha256:fb1d0c98846fb179201c6170094e24252d698e96d257279111373db0d939a301",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "51",
+      "dokumentnummer": "NOR40210710",
+      "hash": "sha256:2f172ff96078b492dae74b51c61b8363ce09f9d25507e88734bcb9f3d183ad47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "52",
+      "dokumentnummer": "NOR40030005",
+      "hash": "sha256:a314862e205e2bc03a4a822e3bc61f18111841c122624d6fb26ef3467d3d15ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "53",
+      "dokumentnummer": "NOR12109075",
+      "hash": "sha256:a65866354b69bb3eb9ae9972ab3caf245f7a17204004520046f7b2db5094c4eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "54",
+      "dokumentnummer": "NOR40210711",
+      "hash": "sha256:6111690f817de8f2c409df0ad4ca97e54beacbcad734d0bdfca212f789775d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "55",
+      "dokumentnummer": "NOR40262567",
+      "hash": "sha256:1d5de997d7c4da4216ac41ab218c7b8433d7764ae81e281b3c1ae6ba0be85630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40198908",
+      "hash": "sha256:6dd963716a869a7f9b8a558ff57bb9b633248e072e6a927eb227c5c48913ecd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den normalisierten Text des Abschnitts Langtitel des Einzeldokuments NOR40198908 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "56",
+      "dokumentnummer": "NOR40168302",
+      "hash": "sha256:e3d96014262beff7fddb3e7469d59576c682e5ee28ce6b5818566da0c200306a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/VerfahrenAMS56.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "57",
+      "dokumentnummer": "NOR12115453",
+      "hash": "sha256:d0b2980b4696efabd5e74ff4996d50bd86917b16377472ebe2583f0afdb1e98d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/VerfahrenAMS56.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 3 §",
+      "nummer": "58",
+      "dokumentnummer": "NOR12113802",
+      "hash": "sha256:2f6779fb73e457f29044b055800fa4bc40bb2bc71f930a50ad4a50e350da8291",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/VerfahrenAMS56.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 4 §",
+      "nummer": "66",
+      "dokumentnummer": "NOR40245102",
+      "hash": "sha256:e1f1398f88e267e9a9d18013add3114f743be025410a058207898dceef96676b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Einmalzahlungen66.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 5 §",
+      "nummer": "66a",
+      "dokumentnummer": "NOR40210717",
+      "hash": "sha256:cad225fc14b318840054bace063fc06b8b19507352508765494fbf3a8347cb21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafgefangene66a.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "67",
+      "dokumentnummer": "NOR12109077",
+      "hash": "sha256:7256e7c0d76f212e991338acdf7b4290b38f1cd4c887cfc2e34850c704fb2dc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "68",
+      "dokumentnummer": "NOR40069447",
+      "hash": "sha256:d843bd0c585e2057b4d1f079e5dcf8a1ad079227248d42071faee9cdb89c491c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "69",
+      "dokumentnummer": "NOR40210718",
+      "hash": "sha256:f063ee37da1d019dfca5bf9324f09841d5291d53c1f6bac6c7bdd175a79b00b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "70",
+      "dokumentnummer": "NOR40174010",
+      "hash": "sha256:39ae745ede72797d885b9eeb30b2f4a7a4bf4e4a8e0d47a708aa4be143158f98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Sonderregeln67bis70.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "71",
+      "dokumentnummer": "NOR40053750",
+      "hash": "sha256:89b582fdfda8445c50de746698b1a4877839dd068d5ff52d8a27ed19366722c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafbestimmungen71.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "72",
+      "dokumentnummer": "NOR40013505",
+      "hash": "sha256:8e9bbb299f6473a820d3df78ea682c9be6f99aeeff0587c54619902e9b9ffb54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafbestimmungen71.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 6 §",
+      "nummer": "73",
+      "dokumentnummer": "NOR40013506",
+      "hash": "sha256:78f3e68984a110e75bb29bf45dbd29e71c3072ed56a6ae4c0ae1b9893761d78b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Strafbestimmungen71.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "74",
+      "dokumentnummer": "NOR12098242",
+      "hash": "sha256:2a5b98a020ff13648c5eb462401535b3ee2278f5a6b66d3bc5013723d6ce9c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "75",
+      "dokumentnummer": "NOR12098243",
+      "hash": "sha256:eb5301574528637ecac86e8b197faa8a158e6d4325373db4e53f51ff433eb201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "76",
+      "dokumentnummer": "NOR12109103",
+      "hash": "sha256:022f6ec1697df6b8d0e6b7e5c74f55abbaced74d1ae0902f10092aec1cb569d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "76a",
+      "dokumentnummer": "NOR12098245",
+      "hash": "sha256:da404691246738535c587fa6c0bd22d858c706ed134c43a8c18322e2865f2fbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "77",
+      "dokumentnummer": "NOR12098246",
+      "hash": "sha256:b17f4e1bf6b453f388b9a48e0afc3fc75a76fccb768f06d0e76c83f49dad2206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "78",
+      "dokumentnummer": "NOR40210714",
+      "hash": "sha256:444dd724df5863c6264044deb00929dc03c4900cc649062ab0b507865dcff48b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang74bis78.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "79",
+      "dokumentnummer": "NOR40280226",
+      "hash": "sha256:145cc8e0189ea52501890ea3352e610487fc8d4add765ae8e1b0cb6641d48836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Inkrafttreten79.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "82",
+      "dokumentnummer": "NOR40280228",
+      "hash": "sha256:5fe5b2a2ed98b20eec5db657142963d0bcb0e6dd44627a56ac1f058784b324f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Altersteilzeit82.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "83",
+      "dokumentnummer": "NOR40163672",
+      "hash": "sha256:7b01fe5a2a0ff1ca781d77fc5b1ac4f6b75c4ed1c003b605aec6d69a24140cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Evaluierung83.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art. 7 §",
+      "nummer": "84",
+      "dokumentnummer": "NOR40174014",
+      "hash": "sha256:3ef58920bdf8ef7b48734837d8b5c8a648f4717719de621e46e91a51e4e56544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Evaluierung83.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161260",
+      "hash": "sha256:0da5fe4c2651e03a91a3342315f2853992eca32d37a1c8f1915b363d67aa61cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1988.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR12161261",
+      "hash": "sha256:11fb3d09b48b71ca313a5a86c40f7fa404430c622924f647488ad657007ea096",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1989.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "24",
+      "dokumentnummer": "NOR12161615",
+      "hash": "sha256:2cd748ca40645bc7159ab11ba15f0f9427c9870a6afdadeb5e3df4b47722e96e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1990.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161262",
+      "hash": "sha256:3818ef1c1a862c81b29d2cd094060409942d8fb65798e19159109a46371e2631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1991Nr681.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12161263",
+      "hash": "sha256:03c03b43ee95d1aac5b21986260ddaab60c85af877ba041cb2483db3b040408c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang1991Nr682.lean"
+      ]
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40112862",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Uebergang2009.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AlVG 1977 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlVG/Arbeitslosengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlVG 1977 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlVG/Notstandshilfe.lean"
+      ]
+    }
+  ]
+}

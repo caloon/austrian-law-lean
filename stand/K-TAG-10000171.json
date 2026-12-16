@@ -1,0 +1,90 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000171",
+  "normen": [
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40011683",
+      "hash": "sha256:3c84a60eb490dde9db776c607eeb17f8471b83f9032e64b4b28a0c4e69eae785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40007237",
+      "hash": "sha256:3903ef02392d946c548b18b2d9002db131f4361cd9c94ec227ccf43baa7b276b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12002745",
+      "hash": "sha256:9fdc934eb98f2ee1bd59ebfddaa69cae27ff7d1f5b99fc7839afcc51c3a9cfe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12002746",
+      "hash": "sha256:87c74c92b8a4198edef6637d73737393785e0019ab6856453bf5478c2e14d5b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12002747",
+      "hash": "sha256:845e09c3cf2a2f98b2a9afbb5069abf19097958898e45cdbca6aea88a7b06695",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020064",
+      "hash": "sha256:9851c219d8d89865e88541979406e4421149d91fc5cdf0a72ab2504e1faaba5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

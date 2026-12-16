@@ -1,0 +1,202 @@
+{
+  "gesetzesnummer": "10008713",
+  "normen": [
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40120870",
+      "hash": "sha256:6169b807965fc0652a8de53baccbc95734fcb8f034df3c68905cf40ad8ea8a77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40035675",
+      "hash": "sha256:23c568e7d60ee56643469ff78b6f6b5ad19f0d7293a9ef77f44a11d62fead1b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40278486",
+      "hash": "sha256:2235f10609e4de1c851505c056629b83fc5239ae73ab4cbde41346512d2aa40b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert; Altfassung NOR40163653 (bis 2026-08-31) im Kopf von BBG/Verfahren.lean genannt (Abs 2 unverändert)",
+      "historisch": [
+        "NOR40163653"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40263948",
+      "hash": "sha256:b963a8b9725b11d51ca4b9760b54046866854eaff863cbc2bcf6cdb77cb0872a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40263949",
+      "hash": "sha256:77bd6c91d8cc824285c81e376c455502df5f3568171f39004b86b0f27e58883e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12104729",
+      "hash": "sha256:fea28aaa6d9b43e8e1124fdd67715c1f5868f5fddca0a9a125f5ed69f091f723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40263950",
+      "hash": "sha256:afaaa69d768514a851f22e1078d33f829dbd95873e5f8c1b97491ba5e9567de7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1, 2 und 6 zitiert"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40170149",
+      "hash": "sha256:95a22eca2b66fd93ab61a64adf0d33c290329bc86d96c9796a26958071e3d623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12108190",
+      "hash": "sha256:8fa586799e0dc761370ed45f3f41a82f0fe717a5b49bcd42e62b2e562e02deb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40278487",
+      "hash": "sha256:56b559c186351c869666207522ef9764a48da26bc0096e108d9e828c8a0cfeb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 28 zitiert (Inkrafttreten von § 41 Abs 1a)"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40263963",
+      "hash": "sha256:449cbf00995788a59f19cae2da06a5b594666d7b17080ae1a19c1c140f63f729",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 5 Satz 2 zitiert (Nicht modelliert)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BBG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ]
+    }
+  ]
+}

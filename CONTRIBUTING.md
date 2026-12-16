@@ -99,7 +99,7 @@ Die verbindlichen Regeln stehen in [`AGENTS.md`](AGENTS.md), Abschnitt 3. Das Wi
 - **Ehrliche Ergebnistypen:** „nicht geregelt“ oder „nicht modelliert“ ist nie „erlaubt“.
 - **Fälle sind fiktiv**, ohne echte Personen und ohne selbst vergebene Fallnummer. Fragen beginnen mit Ja, Nein
   oder Offen.
-- **Jede zitierte RIS-Fassung** steht in `stand.json`.
+- **Jede zitierte RIS-Fassung** steht im Rechtsstand in `stand/` (eine Datei je Gesetz).
 - Lean 4 ohne Mathlib, kein `sorry`, kein `axiom`, kein `native_decide`.
 
 ## Prüfen vor dem PR

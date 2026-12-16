@@ -1,0 +1,756 @@
+{
+  "gesetzesnummer": "10002326",
+  "normen": [
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40267158",
+      "hash": "sha256:19eebca8dcb6bef94a6ba8a49e380bd5b49b628df24e329c230e07c6d4895786",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40181022",
+      "hash": "sha256:162ef1734b9c6a55c2d0d4604f32966aaf2dcbfadd9cdd5a4a323a6b4776977b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40221668",
+      "hash": "sha256:7301e9db281e0f8bfed47fe54b31612f4ac27e58b04cd6643900948007d571e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40261194",
+      "hash": "sha256:6d74afaa933367c7d2eb05090c73de8f364f837e1a0c163e813bd00a5664c68a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40181026",
+      "hash": "sha256:497c18a0fe6bbd2ccaab4ebbec3685af7d5e89549505a474ee81df3b016086a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
+        "AustrianLawLean/StPO/Rechte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40267162",
+      "hash": "sha256:598308d6993d2004f915653f31168c503b3cde206487a0b0f39839493ff641a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40229378",
+      "hash": "sha256:a29d5540633262479b76d223e3baaf4308ed337458507f343d5a8a8655c17038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
+        "AustrianLawLean/StPO/Rechte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40258338",
+      "hash": "sha256:d2ab8268fe6124ab2bc5d85ef5c6956f6ea02309f7524f2a072b201330980d33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40281254",
+      "hash": "sha256:cbe9d5b95a0f6845b421ff08a2f8cb87474d0acfa00b36622164d1b09b01fd11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40267187",
+      "hash": "sha256:e8972c489450621d609def75d57cf4accde37087757c28f9e62e637a283f1b63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40189439",
+      "hash": "sha256:afc32ae8d0d0aebbc49044d5fddb123684231f145ae30da69973d82f17f4316a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40267188",
+      "hash": "sha256:2f4a1c8400a0b05b4d42f5729cde5492e3a783f7933d7bfeb32f52bdfdcd63bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40092941",
+      "hash": "sha256:4965449c68557279ff272712a0402d51d0df55f78085bc05ca8896c6bb4da8c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40189442",
+      "hash": "sha256:b8570049bfb3c22652f03ea23b7af9d730c0a66fa69afa06679573e8d67cd91a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40189463",
+      "dateien": [
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/StPO/Diversion.lean"
+      ],
+      "bekannt": [
+        "NOR40281256"
+      ],
+      "befristet": "2028-12-31",
+      "notiz": "Tritt mit Ablauf des 31.12.2028 außer Kraft (§ 514 Abs 35, NOR40281256: „§ 31 Abs. 6 Z 3 und § 199 in der Fassung des Bundesgesetzes BGBl. I Nr. 121/2016 treten mit Ablauf des 31. Dezember 2028 außer Kraft.“), ebenso §§ 209a und 209b (§ 514 Abs 50); im RIS keine Folgefassung ab 2029. Im Modell nur als „nicht modelliert“ (gerichtliche Diversion nach Anklage) erwähnt"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40092944",
+      "hash": "sha256:690ed923da21e7f2b4db7867f0f8514ce5805271c5fa0848187cb7b950b9ce9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40092945",
+      "hash": "sha256:0896a877d54fdd93071a13d600a09d032e3ace70e7cda51964a953dae4d92513",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40050661",
+      "hash": "sha256:9a3731520602845050a5990c92055dd2da3c3fd92b8597285fb8346746681a08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40092946",
+      "hash": "sha256:a1b8f68b428cdf0f97e10232d532667bae57b58465f92a1a4a57db801e1b6550",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40173771",
+      "hash": "sha256:9b93f7ab161d3cc4088f625b0fa318a8455a3daf7ffd38970fd9c0df0527e51a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40164029",
+      "hash": "sha256:bde3c762131cd0ed93eef659ffe7784ea393c9e958c8f57aa04960ea59b8003f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40267192",
+      "hash": "sha256:df32f70471d8eace7ab0c56cdedb53c0154262c5b6b74791d08e34477f007a4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR40267194",
+      "hash": "sha256:95475277e10b14f8aa90eeebf8b0bebcbe64990eba13d5e46914cff715d42512",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "466",
+      "dokumentnummer": "NOR40267205",
+      "hash": "sha256:bacdde27749029a4f00546842f1c2d4e337881de2a746eb34417a38baa6411e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40279849",
+      "hash": "sha256:4f7623674452d1ee89f5cd43b6ea1d74835afc8ad3c791ff5b794893a4c31499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "463",
+      "dokumentnummer": "NOR40093569",
+      "hash": "sha256:d45ec6b762e77eb52b939048b3af76c60bbe5ff89cd1e88140f87841ef968942",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "467",
+      "dokumentnummer": "NOR40166309",
+      "hash": "sha256:2c9c6344bad3cd63029c433fe2154055796fbc631260b9e7af34429e19b94d83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "489",
+      "dokumentnummer": "NOR40181059",
+      "hash": "sha256:70f6b127e63a2863f5dba980a9b38e035e021dab35ca38bfb56b7371a3c17c69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40181042",
+      "hash": "sha256:779bec257e96b10859b8c4e532d5552a7e67dd0fdc7cd5e53fdd551ed64ecefd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Entschlagungsrecht der Berufsgeheimnisträger im Strafverfahren"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40124598",
+      "hash": "sha256:0c373afb7d64b3fb71cb941b7a7fe5f5fdbf5e912e7ae8cc3584ee5ebd56ad0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/PersFrBVG/Festnahme.lean"
+      ],
+      "notiz": "Nur Abs 1 Z 3 bis 5 zitiert (Berechnung von Fristen); gilt im Modell für GRBG und, als Lesart, für die Stundenfristen"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40267174",
+      "hash": "sha256:59d1d5d5414b258b1313e8a34095cfdc389ac66873e35cf608f7e6416094f484",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Sicherstellung: Gründe und Anordnung; alte Fassung (Kontrolle nur durch die Staatsanwaltschaft) und seit 1. 1. 2025"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40267176",
+      "hash": "sha256:13aac4508a23cb60d18c46751d68bacc10d1561c74439bd6a46a0999da542f7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Herausgabepflicht und Durchführung der Sicherstellung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "115f",
+      "dokumentnummer": "NOR40267211",
+      "hash": "sha256:06f5dc4815eefef6dc9b90512ad6d9889068ff510bae04833c6ad1fb4977c4f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Beschlagnahme von Datenträgern und Daten: Voraussetzungen, gerichtliche Bewilligung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "115g",
+      "dokumentnummer": "NOR40267212",
+      "hash": "sha256:0be153da4735f7f3698630ffc0a1f2f9dba972483342df2fc45503773b76961d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean"
+      ],
+      "notiz": "Beschlagnahme von Datenträgern und Daten: Durchführung (Zugang, Herausgabe von Daten)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "516",
+      "dokumentnummer": "NOR40272235",
+      "hash": "sha256:684b630a1fdf4d7286653be140345c333a9452c12ca51ee73e01c6ca6b675e7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean"
+      ],
+      "notiz": "Abs 13: Übergangsbestimmung zu §§ 115f bis 115l; zwei einzeln hinreichende Fälle (Lesart)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40202492",
+      "hash": "sha256:7f08169c76a2465bbfde4bd49fd3fce5b2cf5086c0863f672ee52e242a3f49f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean"
+      ],
+      "notiz": "Begriffsbestimmung (Z 2 Durchsuchung von Orten und Gegenständen)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40050578",
+      "hash": "sha256:c4650ab7061ac710ab880aff169282d6edfca88147011029a24b6c4247da759b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Durchsuchung von Orten und Gegenständen: Voraussetzungen, Wohnung, Anordnung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40092930",
+      "hash": "sha256:71c2752b509357250e8ee9fa612714f677157490684d7008e0c1523e7d29ae1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Anordnung und Bewilligung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40050580",
+      "hash": "sha256:a0a25b376288f5d5c4020fc85cd9ba0cd5267cfc7ea077b4143235d2da7e9154",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Durchführung der Durchsuchung, Aufforderung und Bestätigung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40092931",
+      "hash": "sha256:e65ce37ba0afb7465555b16b40d53843bbe25274010c531c2d870a94a238e2f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean"
+      ],
+      "notiz": "Bericht der Kriminalpolizei an die Staatsanwaltschaft und nachträgliche Bewilligung (Durchsuchung bei Gefahr im Verzug)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40258330",
+      "hash": "sha256:9966a8dc6e6ce4a0491a1bb7424109cea9e146eb4ad6920a7fd7af3260047487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Begriffsbestimmungen der Überwachung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40258331",
+      "hash": "sha256:9efa67cc3cbd7e95d0da541c0fca06cef1b401c9de3c387829aa27b5c7ea67de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Beschlagnahme von Briefen, Auskunft über Stamm-, Zugangs- und Nachrichtendaten, Überwachung von Nachrichten: Voraussetzungen, Schwelle mehr als ein Jahr"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40258333",
+      "hash": "sha256:41ea989ffb0c34e9001d0c766ebb28197fc1bfb1871ea7d905fbf876acec6eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean"
+      ],
+      "notiz": "Gemeinsame Bestimmungen (Zuständigkeit: Kriminalpolizei von sich aus, auf Ersuchen, mit Anordnung und Bewilligung)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40258337",
+      "hash": "sha256:8e8937fe1385c15f8b7bae24b91ca79664c6c9552076aa59c82537dc82f4ef30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Inhalt von Anordnung und Bewilligung, Zustellung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40279850",
+      "hash": "sha256:6c02fdc530be8446c2cf0644889c0dfbc15da785c4783447413c8f1b1b2af394",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Besetzung), in Kraft seit 1. 8. 2026"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40250146",
+      "hash": "sha256:0909cd62a7cfb6c99b1fbd044ad61447619cdb624fde69e5be79e8c7475dd285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StPO §198",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §173",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
+        "AustrianLawLean/StPO/Rechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §191",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §284",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §110",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/DSG/Beschraenkung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH G352/2021 vom 14. 12. 2023 (ECLI:AT:VFGH:2023:G352.2021): § 110 Abs 1 Z 1 StPO verfassungswidrig, Aufhebung mit Ablauf 31. 12. 2024; G167/2026 vom 7. 10. 2026 (Antrag zu § 516 Abs 13 StPO abgelehnt)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "OGH RS0125171, RS0131252 (Durchsuchung, nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §115f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean"
+      ],
+      "notiz": "OGH RS0143683 (nur soweit im Rechtssatz wörtlich)"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000022",
+  "normen": [
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG12000348",
+      "hash": "sha256:fd4fc7bc9ac94e35cf2a9d01c282028b09c348c6d1de7efdb2cddd8bb276ef11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG12000349",
+      "hash": "sha256:cf4578e8d4f6ffad2c8a54a58c8cc8574cd835364d315565214d0b154528a76b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40002063",
+      "hash": "sha256:e17f27998db132694ff83dcc8107081a6d22609492697d674dfe46afb4f1b0f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40009913",
+      "hash": "sha256:ca90ed8cc56898767eb3ed534d0581af74f6b1135e51c0f7e88d67a41c1609ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40010222",
+      "hash": "sha256:45a635a8bea5484bf2545dc8ddd1086b6e3f6f3c4d067b07a8009255780d3684",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}
