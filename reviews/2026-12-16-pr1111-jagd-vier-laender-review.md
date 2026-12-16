@@ -76,7 +76,7 @@ Tirol `grundC` hat weiterhin keinen gültigen Mutanten (Bool-Feld ohne Verknüpf
 
 * Selbst gelaufen (nur die berührten Dateien): `lake build` der sechs Module mit `--wfail`, `tools/hinweise.py`, `tools/zitate.py`, `verify/zitate_gate.py`, `tools/module_erzeugen.py --pruefen`,
   `verify/test_ris.py`, `tools/stand_daten.py pruefen`, `verify/kernlogik.py`: grün.
-* **Gate: volles Gate grün** (fährt der Maintainer nach dem Review).
+* **Gate: volles Gate grün** (alle 19 Spalten 0) auf f2fc51c9 (Zweitlesungs-Commit 54e5e7c6 mit main vom 16. 12.).
 
 ## Nicht geprüft
 
