@@ -258,7 +258,8 @@ theorem postenlauf_beispiele :
 
 /-- § 109 BAO: Beginn der Frist ist der Tag der Bekanntgabe; ohne Bekanntgabe (nicht zugestellt) läuft
     keine Frist (`none`). Die Bekanntgabe schriftlicher Erledigungen erfolgt durch Zustellung (§ 97
-    Abs 1 lit a, nicht zitiert; mündliche Verkündung ist nicht modelliert). -/
+    Abs 1 lit a, nicht zitiert; mündliche Verkündung ist nicht modelliert). Auch `nochNichtZugestellt`
+    (Abwesenheit dauert an, § 17 Abs 3 Satz 4 ZustG) heißt hier: die Frist läuft (noch) nicht. -/
 def fristbeginnErledigung : Zustellung → Option Tag
   | .zugestellt t => some t
   | .nichtZugestellt => none
@@ -266,6 +267,9 @@ def fristbeginnErledigung : Zustellung → Option Tag
 
 /-- Befund: Ohne Bekanntgabe kein Fristbeginn. -/
 theorem ohne_bekanntgabe_kein_fristbeginn : fristbeginnErledigung .nichtZugestellt = none := rfl
+
+/-- Befund: Solange die Zustellung noch nicht bewirkt ist (Abwesenheit dauert an), beginnt keine Frist. -/
+theorem noch_nicht_zugestellt_kein_fristbeginn : fristbeginnErledigung .nochNichtZugestellt = none := rfl
 
 /-- Befund: Mit der Zustellung am Tag `t` beginnt die Frist an diesem Tag. -/
 theorem zustellung_ist_fristbeginn (t : Tag) : fristbeginnErledigung (.zugestellt t) = some t := rfl

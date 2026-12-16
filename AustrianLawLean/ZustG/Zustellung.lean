@@ -68,7 +68,10 @@ Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten
 * **Ohne Verständigung keine Zustellung (`hinterlegung_ohne_verstaendigung_wirkungslos`).**
 * **Wirkung nach der Abwesenheit (`rueckkehr_nie_frueher`):** Die Zustellung wird nie früher als am Tag
   nach der Rückkehr wirksam und nie vor dem Beginn der Abholfrist; ist die Abholfrist schon vorbei,
-  bleibt es im Modell bei „nicht zugestellt“ (`abwesenheit_beispiele`).
+  bleibt es im Modell bei „nicht zugestellt“ (`abwesenheit_beispiele`; gilt für `Rueckkehr.zurueckAm`).
+* **Abwesenheit dauert an (`hinterlegung_andauernd_noch_nicht_zugestellt`):** Ist der Empfänger noch nicht
+  zurück (`Rueckkehr.andauernd`), ist die Zustellung noch nicht bewirkt (`nochNichtZugestellt`), nie still
+  am Beginn der Abholfrist.
 * **Zustellung ohne Nachweis (`ohne_nachweis_wochentage`):** Am dritten Werktag nach der Übergabe; der
   Samstag zählt als Werktag (`werktagMoSa`, Lesart, offen, siehe Annahme 1). Ohne Feiertage: Übergabe
   am Montag, Dienstag oder Mittwoch gilt am Donnerstag, Freitag bzw. Samstag, am Donnerstag am Montag,
@@ -135,6 +138,9 @@ wurden hier nicht gelesen (nicht abrufbar). Das Modell bleibt bei der Lesart ohn
 * Dass der Zusteller seine Beurkundung im Zustellnachweis (§ 22 Abs 1) falsch führen kann (Gegenbeweis).
   Die Zustellung mit Nachweis ist hier auf das beurkundete Datum der Übernahme reduziert (Anwendung von
   § 22 Abs 2).
+* `Rueckkehr.andauernd` ist ohne Stichtag modelliert: Ist die Abholfrist längst vorbei und der Empfänger noch
+  nicht zurück, wäre nach § 17 Abs 3 Satz 4 („innerhalb der Abholfrist“) schon feststehend „nicht
+  zugestellt“; das Modell bleibt bei `nochNichtZugestellt`.
 * Abs 4 (beschädigte oder entfernte Verständigung): Das Modell nimmt die Verständigung als richtig an;
   die Beweisfrage, ob sie überhaupt eingelegt wurde, bleibt offen (VwGH Ra 2025/02/0065).
 

@@ -131,6 +131,9 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
   auch eine längst verjährte Forderung nicht abgewiesen.
 * **Hemmung kürzt nie (`hemmung_nie_verkuerzt`, § 1494 Abs 3):** Die Ablaufhemmung (zwei Jahre nach Wegfall
   des Hindernisses) lässt die Frist nie früher enden.
+* **Fortdauerndes Hindernis ist nie verjährt (`dauertAn_nie_verjaehrt`, § 1494 Abs 3):** Besteht das Hindernis
+  noch (`Hindernis.dauertAn`), steht kein Fristende fest (`ende = none`); nach der Grundfrist ist der Stand
+  `hindernisDauertAn`, nie `verjaehrt`.
 * **Verlängerung im Voraus unwirksam (`verlaengerung_nie_wirksam`, § 1502):** Eine längere Frist als die
   gesetzliche kann nie wirksam vereinbart werden; ein Verzicht im Voraus ebenso nicht. Die Vereinbarung
   einer kürzeren Frist ist vom Wortlaut des § 1502 nicht erfasst (Ergebnis `nichtErfasst`, nicht
@@ -142,7 +145,8 @@ Tag des Monats; dieselbe Regel steht in § 32 Abs 2 AVG, und die Datumsarithmeti
 Repos setzt sie um (Beispiele und Februar 29: `fristende_beispiele`). (3) Die Rechtsfolgen treten nach § 903
 Satz 2 mit Ablauf des letzten Tages ein: eine Klage am Endtag ist rechtzeitig. (4) Anerkenntnisse sind in
 zeitlicher Reihenfolge angegeben. (5) § 1494 Abs 3 wird als Untergrenze für das Fristende
-(Wegfalltag plus zwei Jahre) modelliert; der verschobene Beginn nach Abs 1 und 2 ist Sache des Aufrufers
+(Wegfalltag plus zwei Jahre) modelliert; besteht das Hindernis noch (`Hindernis.dauertAn`), steht das Ende
+nicht fest (`ende = none`); der verschobene Beginn nach Abs 1 und 2 ist Sache des Aufrufers
 (Datum des Wegfalls als `beginn`).
 
 ## Wertungen (AP 177)
@@ -155,15 +159,17 @@ gehörigen Fortsetzung) hat jetzt den Typ `Grundlagen.Wertung.Wertung` (`ja`, `n
 Voreinstellung `offen`.
 
 `klageWirkt` liefert `Grundlagen.Wertung.Wertung`: Ohne Klage (`klage = none`), nach Fristende
-(`ende v < k`) oder bei rechtskräftiger Unstatthaftigkeit (`klageUnstatthaft = true`) steht `nein` auch bei
+(feststehendes Fristende `ende v = some e` mit `e < k`) oder bei rechtskräftiger Unstatthaftigkeit (`klageUnstatthaft = true`) steht `nein` auch bei
 offenem `klageGehoerigFortgesetzt` fest; sonst entscheidet `klageGehoerigFortgesetzt` (Kleene-„und“).
 `Stand` und `Ausgang` tragen jeweils den eigenen Offen-Ausgang `klageFortsetzungOffen`: In `stand` liefert
 ein offenes `klageWirkt` stets `klageFortsetzungOffen` (da `durchKlageUnterbrochen` gegen `laeuft` bzw.
-`verjaehrt` steht); in `ausgang` steht bei noch laufender Frist (`heute ≤ ende v`) `nichtVerjaehrt` bereits
-fest, und nach Fristende (`ende v < heute`) ergibt ein offenes `klageWirkt` `klageFortsetzungOffen`, nie
+`verjaehrt` steht); in `ausgang` steht bei noch laufender Frist (`heute` nicht nach dem Fristende bzw. bei `dauertAn` nicht
+nach der Grundfrist) `nichtVerjaehrt` bereits fest, und nach einem feststehenden Fristende (`some e` mit
+`e < heute`) ergibt ein offenes `klageWirkt` `klageFortsetzungOffen`, nie
 `nichtVerjaehrt` und nie `verjaehrtUndEingewendet` (`klageWirkt_mono`, `klageWirkt_bestimmt_bleibt`,
 `klageWirkt_offen_nie_ja`, `stand_mono`, `stand_bestimmt_bleibt`, `stand_offen_nie_unterbrochen`,
-`ausgang_mono`, `ausgang_bestimmt_bleibt`).
+`ausgang_mono`, `ausgang_bestimmt_bleibt`). Nach der Grundfrist bei fortdauerndem Hindernis tragen beide den
+Ausgang `hindernisDauertAn` (`dauertAn_nie_verjaehrt`).
 
 **Verbleibende `Bool`-Parameter und ihre Einordnung:**
 * `Sachverhalt.klageUnstatthaft : Bool := false` (Verfahrensparameter zu § 1497 Satz 2: „durch einen
@@ -193,7 +199,7 @@ fest, und nach Fristende (`ende v < heute`) ergibt ein offenes `klageWirkt` `kla
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `schadenersatz_klagefrist_ist_frist`, `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
+-- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `schadenersatz_klagefrist_ist_frist`, `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt`, `dauertAn_nie_verjaehrt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
 
 namespace AustrianLawLean.ABGB.Verjaehrung
 
@@ -236,12 +242,12 @@ theorem fristende_beispiele :
 /-! ## Der Lauf der Frist: Anerkenntnis, Hemmung, Klage -/
 
 /-- Ablaufhemmung nach § 1494 Abs 3 ABGB („kann aber nie früher als zwei Jahre nach Wegfall der
-    Hindernisse enden“): kein Hindernis, fortdauerndes Hindernis (Wegfall noch nicht eingetreten/offen)
+    Hindernisse enden“): kein Hindernis, fortdauerndes Hindernis (Wegfall noch nicht eingetreten)
     oder weggefallenes Hindernis am Datum `d`. -/
 inductive Hindernis where
   /-- Es bestand kein Hindernis nach § 1494 Abs 3. -/
   | keines
-  /-- Ein Hindernis nach § 1494 Abs 3 besteht noch (Wegfalldatum unbekannt/offen). -/
+  /-- Ein Hindernis nach § 1494 Abs 3 besteht noch (es ist noch nicht weggefallen). -/
   | dauertAn
   /-- Das Hindernis nach § 1494 Abs 3 ist am Datum `d` weggefallen. -/
   | weggefallen (d : Datum)

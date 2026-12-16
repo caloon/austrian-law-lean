@@ -69,7 +69,8 @@ def berger : Fall :=
     geburt := none,
     hindernis := .keines }
 
-/-- Letzter Tag der Klagefrist nach dem Grundmodell (ohne Verschiebung). -/
+/-- Letzter Tag der Klagefrist nach dem Grundmodell (ohne Verschiebung); an `ende berger` gebunden durch
+    `frist_ab_ursache` (`ende berger = some endeOhneVerschiebung`). -/
 def endeOhneVerschiebung : Tag := tagNr 2026 12 6
 
 /-- Letzter Tag der Klagefrist nach der Rechtsprechung, mit Verschiebung nach § 903 Satz 3. -/
