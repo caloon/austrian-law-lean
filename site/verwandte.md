@@ -8,6 +8,10 @@ Eingeteilt ist nach Projekten: Offenes Recht, die drei Länderprojekte (USA, Kan
 die übrigen gebündelt nach „in Lean“ und „anderer Ansatz“. Was alle Projekte gemeinsam betrifft, steht weiter unten auf dieser
 Seite: [Was anders ist](#was-anders-ist), [Was wir übersehen](#was-wir-ubersehen), [Was wir mitnehmen können](#was-wir-mitnehmen-konnen).
 
+Eine Übersicht über alle bekannten Projekte weltweit führt die [Lean Law Map](https://lszoszk.github.io/lean-law-map/): eine Karte
+mit Stand, Ansatz und Prüfung des Lean-Baus je Eintrag (am 16. 12. 2026 über 300 Einträge aus 69 Ländern, in 139 läuft ein
+Lean-Bau in GitHub Actions). Dieses Projekt ist dort unter „austrian-law-lean“ eingetragen.
+
 | Projekt | Gegenstand | Was Lean dort prüft | Unterseite |
 |---|---|---|---|
 | [Offenes Recht](https://offenesrecht.at/) (Österreich) | Plattform für Kommentare und Änderungsvorschläge; Bots codieren das Bundesrecht je Paragraph | Kompilieren jeder Einheit, Befunde als Sätze, vor allem Mehrdeutigkeiten | [Offenes Recht](verwandte/offenes-recht.html) |

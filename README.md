@@ -218,6 +218,9 @@ Law as Code in Österreich:
 
 ## Verwandte Projekte (international)
 
+- [Lean Law Map](https://lszoszk.github.io/lean-law-map/): Weltkarte der Projekte, die Recht in Lean schreiben, mit Stand
+  und Prüfung des Lean-Baus je Eintrag (am 16. 12. 2026 über 300 Einträge aus 69 Ländern, in 139 läuft ein Lean-Bau in
+  GitHub Actions; dieses Projekt ist dort eingetragen)
 - [Catala](https://github.com/catalalang/catala): Programmiersprache für Gesetze, u. a. im französischen Steuer- und Sozialrecht
 - [lexifina/global-law, `lean-proofs`](https://github.com/lexifina/global-law/tree/main/lean-proofs): Lean-4-Modell für
   Gesetzesänderungen über die Zeit, mit Beweisen zu toten Verweisen
