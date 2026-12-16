@@ -164,6 +164,23 @@
         "AustrianLawLean/Faelle/Beamtengehalt.lean"
       ],
       "notiz": "Dienstalterszulage, Fassung seit 1. Juli 2026"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21b",
+      "dokumentnummer": "NOR40274328",
+      "hash": "sha256:6c076722238b352a971ecc5deadf0d7048e81c5cf83aa516ecca0f90a5cea103",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "historisch": [
+        "NOR40088993"
+      ],
+      "dateien": [
+        "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean"
+      ],
+      "notiz": "Abs 1 bis 3: Kaufkraftausgleichszulage, monatliche Hundertsätze durch Verordnung; Fassung 2007: NOR40088993"
     }
   ],
   "judikatur": [
