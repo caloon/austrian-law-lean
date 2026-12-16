@@ -24,7 +24,7 @@ const ortText = (o: { name: string | null; gemeinde: string | null }) =>
   o.gemeinde && o.name !== o.gemeinde ? `${o.name} (Gemeinde ${o.gemeinde})` : (o.name ?? '–');
 const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(t)}. ${Number(m)}. ${j}`; };
 ---
-<Seite titel={g.name} aktuell="gesetze.html">
+<Seite titel={g.name} aktuell="gesetze/gruppen.html" seite={g.pfad}>
 <p class="quelle"><a href={ziel('gesetze/gruppen.html')}>← Alle Gruppen</a> · <a href={ziel('gesetze/alle.html')}>Alle Gesetze im Modell</a></p>
 <h1 id={anker(g.name)}>{g.name}</h1>
 <p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
