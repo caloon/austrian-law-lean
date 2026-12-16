@@ -11,15 +11,15 @@ namespace AustrianLawLean.Fragen.ParteienSpendenGrenzen
 
 open PartG.Spenden PartG.Valorisierung PartG.SpendenAllaussagen
 
-/-- **Frage:** Ein Spender (kein Verbotsgrund nach Abs 6, Partei in Regellage mit 100 000 Euro Spenden im Jahr) hat einer Partei im Jahr 2026 schon 9 800 Euro gespendet und gibt noch 100 Euro. Darf die Partei das annehmen, und was gilt bei 100,01 Euro?
+/-- **Frage:** Ein Spender (kein Verbotsgrund nach Abs 6, Partei in Regellage mit 100 000 Euro Spenden im Jahr) hat einer Partei im Jahr 2026 schon 9 800 Euro gespendet und gibt noch 100 Euro. Darf die Partei das annehmen, und was gilt bei 100,01 Euro? (Annahme: Das Modell prüft hier nur die Grenzen der Summen; ob Zuwendungen bis 150 Euro nach § 2 Z 5b lit h überhaupt „Spenden“ sind, prüft `pruefe` nicht.)
     **Antwort:** Ja, bei genau 9 900 Euro Jahressumme ist die Grenze des § 6 Abs 5 PartG erreicht, aber nicht überschritten („nur in der Höhe von insgesamt“); mit einem Cent mehr ist sie überschritten
-    und die Spende rückzuerstatten oder an den Rechnungshof weiterzuleiten (Abs 7). Das gilt nach `abwicklung_keine_gdw` für jede Summe, nicht nur für dieses Beispiel. -/
+    und die Spende rückzuerstatten oder an den Rechnungshof weiterzuleiten (Abs 7). Nach `abwicklung_keine_gdw` ist „keine Abwicklung“ für jede Summe genau dann der Fall, wenn die Summen höchstens an der Grenze liegen (die Art der Abwicklung darüber zeigt das Beispiel). -/
 theorem frage_spender_an_der_grenze :
     abwicklung (pruefe betraege2026 {} false { betrag := 10000 } 990000 10000000) = .keine ∧
     abwicklung (pruefe betraege2026 {} false { betrag := 10001 } 990001 10000000) = .rueckerstattenSonstRechnungshof := by
   decide
 
-/-- **Frage:** Eine Bekannte will einer Partei 580,01 Euro bar geben, eine andere genau 580 Euro. Wer darf?
+/-- **Frage:** Eine Bekannte will einer Partei 580,01 Euro bar geben, eine andere genau 580 Euro. Wer darf? (Annahme: Beträge 2026, sonst keine Verbotsgründe.)
     **Antwort:** Genau 580 Euro (Schwelle 2026) sind nicht verboten, 580,01 Euro schon: Das Verbot des § 6 Abs 6 Z 7 PartG gilt für Barspenden, die „im Einzelfall den Betrag von € 500,-“ (valorisiert 580 Euro)
     **übersteigen**; mehr Betrag macht ein Verbot nie rückgängig (`verbot_mono_betrag`). -/
 theorem frage_barspende_schwelle :

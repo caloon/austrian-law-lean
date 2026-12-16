@@ -8,7 +8,7 @@ Fassung: wie `AustrianLawLean.KBGG.Kinderbetreuungsgeld` (RIS, geltende Fassung 
 Dieses Modul ändert keine Definition; es beweist für alle Eingaben (Abschnitte Rundung, Höchstdauer, Bonus,
 Tagesbetrag, Ruhen), was dort nur an einzelnen Werten mit `decide` geprüft ist, und bindet die Zahlen des Gesetzes an
 beiden Seiten ihrer Grenze mit Beispielen (`zahlen_des_gesetzes`, `konto_dauer_grenzen`, `konto_max_raender`,
-`bezug_grenzen`, `einkuenfte_grenzen`; das sind `decide`-Beispiele, keine Allaussagen). Das Modell rechnet nur § 24a Abs 1
+`bezug_grenzen`, `einkuenfte_grenzen`; das sind `decide`-Beispiele, keine Allaussagen). Beim Bezugsplan (`bezug_grenzen`) sind die 91 unübertragbaren Tage und die Verknüpfung von Blöcken und Tagen nicht modelliert. Das Modell rechnet nur § 24a Abs 1
 Z 1 (Wochengeldbezieherin), nicht Z 2 bis 5.
 
 Quellen (wörtlich wie im Kopf von `Kinderbetreuungsgeld`):
@@ -40,8 +40,8 @@ gleichen Verhältnis“) und dass die 80 % des Wochengeldes abgerundet werden.
   Das Gesetz nennt nur die Endpunkte 456 und 1063; die Werte dazwischen sind die **Lesart** „verhältnismäßig“
   (91 · d / 365, abgerundet).
 * **Der Partnerschaftsbonus ist genau: je mindestens 124 Tage, keiner über 60 %** (`bonus_gdw_hoechstens_60`): Die Modellformel
-  (jeder mindestens 40 %) und der Gesetzestext („wenn der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 % bezieht“) sagen für alle
-  Tage dasselbe. Bis zu 310 gemeinsamen Tagen entscheidet allein die 124-Tage-Grenze (`bonus_bis_310_nur_124`); darüber
+  (jeder mindestens 40 %) und die **Lesart** des Gesetzestextes („wenn der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 % bezieht“) als
+  „keiner über 60 %“ (symmetrisch, für beide Elternteile) sagen für alle Tage dasselbe; wörtlich („der eine … der andere“) gelesen wäre die Bedingung fast immer erfüllt. Bis zu 310 gemeinsamen Tagen entscheidet allein die 124-Tage-Grenze (`bonus_bis_310_nur_124`); darüber
   kann die 40-%-Grenze den Bonus verhindern: Wer 124 Tage bezieht, darf den Bonus nur behalten, wenn der andere
   höchstens 186 Tage bezieht (`bonus_bei_124_gdw`).
 * **Der Bonus setzt mindestens 248 gemeinsame Tage voraus** (`bonus_mindestens_248`) und ist bei jeder gültigen Dauer des
@@ -202,9 +202,9 @@ example : kontoMaxMitPartner 365 = 456 ∧ kontoMaxMitPartner 600 = 749 ∧ kont
 
 /-! ## Partnerschaftsbonus (§ 5b) -/
 
-/-- **Äquivalenz zum Gesetzestext:** Die Modellformel (jeder mindestens 40 % der gemeinsamen Tage) ist für alle Tage
-    gleichwertig mit der Fassung des Gesetzes (der eine mindestens 40 %, der andere maximal 60 %), jeweils mit
-    mindestens 124 Tagen. -/
+/-- **Äquivalenz zur symmetrischen Lesart des Gesetzestextes:** Die Modellformel (jeder mindestens 40 % der gemeinsamen Tage) ist für alle Tage
+    gleichwertig mit „keiner über 60 %“, jeweils mit mindestens 124 Tagen. Dass § 5b („der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 %“) so gemeint ist,
+    ist eine **Lesart**. -/
 theorem bonus_gdw_hoechstens_60 (a b : Nat) :
     partnerschaftsbonus a b = true ↔
       124 ≤ a ∧ 124 ≤ b ∧ 100 * a ≤ 60 * (a + b) ∧ 100 * b ≤ 60 * (a + b) := by

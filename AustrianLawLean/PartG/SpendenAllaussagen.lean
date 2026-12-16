@@ -21,7 +21,7 @@ Die Sätze betreffen § 6 Abs 1a („höchstens Spenden im Gesamtwert von“), A
   Ob das Gesetz einen solchen Fall überhaupt kennt, sagt es nicht; das Modell führt keine Unterscheidung ein (Eingabe nicht modelliert), und der Satz zeigt nur, was `gesamtgrenze` für diese Eingabe rechnet. Keine Aussage über die Rechtslage.
 * **Rückerstattung: 120 bis 123 Tage** (`rueckerstattung_laenge`): Unter der **Lesart** von `rueckerstattungBis` (Monatsfrist mit Klemmregel, ohne Verschiebung über freie Tage; das Gesetz ordnet keine Berechnung an) endet die Frist von vier Monaten 120 bis 123 Tage nach dem Erhalt,
   für gültige Daten ab dem Jahr 2000, aus `Datum.monate_laenge`. Beide Enden werden erreicht (`rueckerstattung_laenge_erreicht`). Wer später erhält, muss nicht früher zurückerstatten (`rueckerstattungBis_mono`).
-* **Bagatellgrenze und Meldeschwelle für alle Beträge** (`bagatell_luecke_alle`): Für jeden Betrag über 150 Euro und bis 180 Euro ist die Zuwendung eine Spende (nicht mehr lit h) und nicht über der Meldeschwelle 2026; ebenso ist eine anonyme Spende über 150 bis 180 Euro nicht nach Z 8 verboten (Schwelle 2026).
+* **Bagatellgrenze und Meldeschwelle für alle Beträge** (`bagatell_luecke_alle`): Für jeden Betrag über 150 Euro und bis 180 Euro fällt die Zuwendung nicht mehr unter lit h (bewiesen: `keineSpendeBagatell = false`) und liegt über der Meldeschwelle 2026; ebenso ist eine anonyme Spende über 150 bis 180 Euro nicht nach Z 8 verboten (valorisierte Schwelle 2026 von 180 Euro, Annahme).
   Voraussetzung: das Modell rechnet lit h mit 150 Euro (Wortlaut); ob lit h mitwächst, ist die offene Frage im Kopf von `Spenden` (Issue #153).
 
 ## Nicht modelliert
