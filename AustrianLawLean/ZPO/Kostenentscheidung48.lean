@@ -82,9 +82,19 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 
 **Modell:** `kostenfolge51` gibt bei Verschulden beider Parteien den Ausgang `aufgehobenWegenBeiderseitigemVerschulden` (`kostenfolge51_beispiele`). Der Text sagt zu diesem Fall nichts; Abs 2 („außer diesen Fällen“) und der Rechtssatz stimmen im Ergebnis überein.
 
+### Verschulden beider Parteien am Aufhebungsgrund selbst: RS0035966 nennt nur die Einleitung und Fortführung
+**Art:** Analogie
+
+**Wortlaut:** § 51 Abs 1: „[…] oder wenn der Grund der Aufhebung im Verschulden einer Partei selbst gelegen ist, so kann dieser Partei auf Antrag oder von amtswegen der Ersatz der Kosten des aufgehobenen Verfahrens, sowie des etwaigen Rechtsmittelverfahrens auferlegt werden.“ (`NOR12020183`)
+
+**Rechtsprechung:** OGH RS0035966: »Kostenaufhebung, wenn beide Parteien ein Verschulden an der Einleitung und Fortführung des Verfahrens trotz eines Nichtigkeitsgrundes trifft.«
+
+**Modell:** Der Rechtssatz betrifft die erste Alternative (Verschulden an der Einleitung oder Fortführung trotz des Grundes). `Verschulden51` fasst beide Alternativen je Partei zu einer Wertung zusammen; der Ausgang `aufgehobenWegenBeiderseitigemVerschulden` gilt dadurch auch, wenn beide Parteien den Grund der Aufhebung selbst verschuldet haben. Diese Übertragung auf die zweite Alternative ist eine Analogie und nicht durch den Rechtssatz gedeckt.
+
 **Wortlautfragen:**
 
 * **Welche Fristen § 126 Abs 2 ZPO verschiebt:** Die Notfristen des § 54 (14 Tage, vier Wochen) sind Fristen, bis zu deren Ende eine Handlung vorzunehmen ist; das Modell wendet `Regel.zpo126` an (Samstag, Sonntag, Feiertag, Karfreitag; der 24. Dezember zählt nicht). Eine Rückwärts- oder Höchstfrist kommt in diesem Modul nicht vor.
+* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner nur die Notfristen im Berufungs-, Revisions-, Rekurs- und Revisionsrekursverfahren. Die Fristen des § 54 Abs 1a und Abs 2 laufen in der Regel vor dem Gericht, das das Kostenverzeichnis prüft; ob sie im Rechtsmittelverfahren Notfristen im Sinn des § 222 sind, sagt § 54 nicht. Das Modell rechnet ohne Hemmung (`einwendungsfristEnde`, `ergaenzungsfristEnde`).
 * **Wann die Frist des § 54 Abs 2 Satz 3 bei einer Zahlungspflicht beginnt:** Der Wortlaut („wenn … zahlenmäßig bekanntgegeben und wenn sie fällig oder wenn sie vorher gezahlt wird“) lässt sich so lesen: bekanntgegeben und (fällig oder vorher gezahlt); das Modell nimmt den späteren Tag aus der Bekanntgabe und dem früheren von Fälligkeit und Zahlung (`fristbeginn_beispiele`). Die Lesart ist eine eigene; der Text nennt nur die Bedingungen.
 * **Die Zeiten des § 54 Abs 1:** „vor Schluss der … Verhandlung“ lässt offen, ob der Schlusstag selbst noch zählt; das Modell lässt die Übergabe bis einschließlich dieses Tages zu (`uebergabe_grenzen`).
 * **Satz 1 und 2 des § 54 Abs 1 im RIS-Text** sind durch die Abkürzung „§.“ an der Stelle des Verweises auf § 52 künstlich geteilt; beide Sätze gelten für dieselbe Übergabepflicht.
@@ -93,7 +103,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 ## Befunde
 
 * **Ersatz aus Verspätung oder Zwischenfall unabhängig vom Ausgang (`ermaechtigt_beispiele`):** Der Anlass (schuldhaftes verspätetes Vorbringen oder Zwischenfall nach Verschulden oder Zufall des Gegners) und die verursachten Kosten ermächtigen das Gericht; die Höhe wird festgestellt oder nach § 273 geschätzt (`festgestellter_betrag_geht_vor`); eine bereits zugesprochene Kostenfolge muss nicht zurückgezahlt werden (`wiedererstattung_unerheblich_der_hauptsache`).
-* **Rechtsmittelverfahren (`umfang50_beispiele`, `vorinstanz_unerheblich`, `massstab50_beispiele`):** Ändert ein Rechtsmittelgericht die Entscheidung, entscheidet es über die Kosten des gesamten Verfahrens; der Erfolg vor den Vorinstanzen ist unerheblich; bei nachträglichem Wegfall des Rechtsschutzinteresses ist der Wegfall unbeachtlich, außer die Klärung ist unverhältnismäßig (dann freie Überzeugung).
+* **Rechtsmittelverfahren (`umfang50_beispiele`, `vorinstanz_nicht_massgebend`, `massstab50_beispiele`):** Ändert ein Rechtsmittelgericht die Entscheidung, entscheidet es über die Kosten des gesamten Verfahrens; die Sprüche der Vorinstanzen sind für den Ersatz nicht maßgebend; bei nachträglichem Wegfall des Rechtsschutzinteresses ist der Wegfall unbeachtlich, außer die Klärung ist unverhältnismäßig (dann freie Überzeugung).
 * **§ 51: Aufhebung nur, wenn niemand schuld ist (`kostenfolge51_beispiele`):** Die Kosten sind gegenseitig aufzuheben, wenn keine Partei ein Verschulden trifft; bei Verschulden nur einer Partei kann ihr der Ersatz auferlegt werden; bei Verschulden beider hebt die Rechtsprechung auf.
 * **§ 52: Entscheidung oder Vorbehalt (`vorbehalt_beispiele`, `besondere_arten_jedenfalls_unzulaessig`, `kostenentscheidung_beispiele`):** Bei Zahlungsbefehl, Wechselzahlungsauftrag, Versäumungs-, Verzichts- und Anerkenntnisurteil ist der Vorbehalt jedenfalls unzulässig, sonst nur bei anfechtbarer Entscheidung und zweckmäßigem Vorbehalt; ein unzulässiger Vorbehalt ändert nichts an der Pflicht, sofort zu entscheiden.
 * **Notfristen mit Verschiebung (`einwendungsfrist_beispiele`, `ergaenzungsfrist_beispiele`, `ergaenzungsfrist_nie_kuerzer`):** Die Stellungnahme zum Kostenverzeichnis (14 Tage) und der Ergänzungsantrag (28 Tage) enden am letzten Tag, nach § 126 Abs 2 am nächsten Werktag; der 24. Dezember verschiebt nicht.
@@ -108,7 +118,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 103 Mutanten, 88 gültig, 87 getötet, 1 überlebt, 15 ungültig. Der Überlebende vertauscht in `einwendungsfristEnde` Ereignis und Tage (die Summe ist gleich). `ersatzbetrag_beispiele`, `festgestellter_betrag_geht_vor` und `entstehung_beispiele` hatten keinen brechenden Mutanten, weil `ersatzbetrag48`, `betragFestzustellen` und `entstehungstag` keinen gültigen Mutanten haben; Handmutanten (`schaetzung` statt `b`; `=` statt `≠`; `begruendung` statt `zahlung`) sind alle getötet.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 113 Mutanten, 95 gültig, 94 getötet, 1 überlebt, 18 ungültig. Der Überlebende vertauscht in `einwendungsfristEnde` Ereignis und Tage (die Summe ist gleich). `ersatzbetrag_beispiele`, `festgestellter_betrag_geht_vor` und `entstehung_beispiele` haben keinen brechenden Mutanten, weil `ersatzbetrag48`, `betragFestzustellen` und `entstehungstag` keinen gültigen haben; Handmutanten (`schaetzung` statt `b`; `=` statt `≠`; `begruendung` statt `zahlung`) sind getötet. Die Mutation von `sonstigerBeschluss` zu `zahlungsbefehl` in `kostenentscheidung` wird nach den zwei Fällen in `kostenentscheidung_beispiele` getötet.
 
 ## Nicht modelliert
 
@@ -157,10 +167,10 @@ def ersatzbetrag48 (festgestellt : Option Nat) (schaetzung : Nat) : Nat :=
   | none => schaetzung
 
 /-- **§ 48 Abs 2:** Wurde der Partei der Ersatz solcher Kosten bereits während des Rechtsstreits zugesprochen, ist sie zur
-Wiedererstattung auch dann nicht verpflichtet, wenn sie in der Hauptsache zum Ersatz der Gerichtskosten verurteilt wird (`some false`);
-sonst trifft der Absatz keine Aussage (`none`).
+Wiedererstattung auch dann nicht verpflichtet, wenn sie in der Hauptsache zum Ersatz der Gerichtskosten verurteilt wird (`some false`;
+ob sie dort verurteilt wird, ändert daran nichts und ist deshalb keine Eingabe); sonst trifft der Absatz keine Aussage (`none`).
 @key p48/abs2 -/
-def wiedererstattungspflicht (bereitsZugesprochen _inHauptsacheVerurteilt : Bool) : Option Bool :=
+def wiedererstattungspflicht (bereitsZugesprochen : Bool) : Option Bool :=
   if bereitsZugesprochen then some false else none
 
 /-! ## § 50: Rechtsmittelverfahren -/
@@ -184,13 +194,9 @@ def umfangKostenentscheidung (rechtsmittelgericht entscheidungGeaendert : Bool) 
   else if entscheidungGeaendert then .gesamtesVerfahren else .nurRechtsmittelverfahren
 
 /-- **§ 50 Abs 1 Satz 2:** Dass eine Partei Sprüche der unteren Instanzen für sich hat, ist für die Frage des Kostenersatzes nicht
-maßgebend.
+maßgebend. Wer den Ersatz erhält, regelt § 41 (`ZPO.Kosten`); § 50 sagt dazu nichts.
 @key p50/abs1/satz2 -/
 def spruchVorinstanzMassgeblich : Bool := false
-
-/-- Der Ersatzanspruch nach dem Erfolg im Rechtsmittelverfahren: Die Sprüche der unteren Instanzen ändern ihn nicht. -/
-def ersatzAnspruchBesteht (erfolgImRechtsmittel _spruchUntererInstanzFuerPartei : Bool) : Bool :=
-  if spruchVorinstanzMassgeblich then _spruchUntererInstanzFuerPartei else erfolgImRechtsmittel
 
 /-- Maßstab der Kostenentscheidung bei Wegfall des Rechtsschutzinteresses. -/
 inductive Massstab50 where
@@ -247,7 +253,8 @@ inductive Kostenfolge51 where
 /-- **§ 51 Abs 1 und 2:** Wird das Verfahren infolge eines Rechtsmittels oder von Amts wegen aufgehoben oder für nichtig erklärt, kann der
 Partei, der das Verschulden zuzurechnen ist, der Ersatz der Kosten des aufgehobenen Verfahrens und des etwaigen Rechtsmittelverfahrens
 auferlegt werden; außer diesen Fällen sind die Kosten gegenseitig aufzuheben. Trifft beide Parteien Verschulden, hebt die Rechtsprechung
-auf (RS0035966); das Modell führt das als eigenen Ausgang.
+auf (RS0035966, dort nur für das Verschulden an Einleitung und Fortführung; die Übertragung auf den Aufhebungsgrund selbst ist eine
+Analogie, siehe Spannungen); das Modell führt das als eigenen Ausgang.
 @key p51/abs1
 @key p51/abs2 -/
 def kostenfolge51 (aufgehoben : Bool) (v : Verschulden51) : Kostenfolge51 :=
@@ -289,22 +296,40 @@ structure Entscheidung52 where
 def vorbehaltAusgeschlossen (a : Art52) : Bool :=
   decide (a = .zahlungsbefehl ∨ a = .wechselzahlungsauftrag ∨ a = .versaeumungsurteil ∨ a = .verzichtsurteil ∨ a = .anerkenntnisurteil)
 
-/-- **§ 52 Abs 2:** Der Vorbehalt der Kostenentscheidung ist nur zulässig, wenn die Entscheidung durch ein Rechtsmittel anfechtbar und
-der Vorbehalt aus Gründen der Verfahrensökonomie zweckmäßig ist (Wertung); bei Zahlungsbefehl, Wechselzahlungsauftrag, Versäumungs-,
-Verzichts- und Anerkenntnisurteil ist er jedenfalls unzulässig. Für einen sonstigen Beschluss gilt Abs 1 Satz 3, nicht der Vorbehalt.
+/-- Ob § 52 Abs 2 dem Vorbehalt der Kostenentscheidung entgegensteht. -/
+inductive Vorbehalt52 where
+  /-- Ein Hindernis des Abs 2 liegt vor (besondere Art der Entscheidung, nicht anfechtbar oder nicht zweckmäßig): Der Vorbehalt ist unzulässig. -/
+  | ausgeschlossen
+  /-- Kein Hindernis des Abs 2: Abs 2 steht dem Vorbehalt nicht entgegen (die Bedingungen sind notwendig, nicht hinreichend). -/
+  | nichtAusgeschlossen
+  /-- Ob der Vorbehalt zweckmäßig ist, steht nicht fest. -/
+  | offen
+  /-- Abs 2 betrifft die Entscheidung nicht (sonstiger Beschluss: Abs 1 Satz 3). -/
+  | nichtErfasst
+  deriving DecidableEq, Repr
+
+/-- **§ 52 Abs 2:** Der Vorbehalt der Kostenentscheidung ist „nur zulässig“, wenn die Entscheidung durch ein Rechtsmittel anfechtbar und der
+Vorbehalt aus Gründen der Verfahrensökonomie zweckmäßig ist (Wertung): beides sind notwendige Bedingungen. Fehlt eine, ist er unzulässig
+(`ausgeschlossen`); sind beide erfüllt, steht Abs 2 nicht entgegen (`nichtAusgeschlossen`); bei Zahlungsbefehl, Wechselzahlungsauftrag,
+Versäumungs-, Verzichts- und Anerkenntnisurteil ist er jedenfalls unzulässig. Für einen sonstigen Beschluss gilt Abs 1 Satz 3, nicht der
+Vorbehalt des Abs 2 (`nichtErfasst`).
 @key p52/abs2/satz1
 @key p52/abs2/satz2 -/
-def vorbehaltZulaessig (e : Entscheidung52) : Wertung :=
-  if vorbehaltAusgeschlossen e.art then .nein
-  else if e.art = .sonstigerBeschluss then .nein
-  else if !e.anfechtbar then .nein
-  else e.vorbehaltZweckmaessig
+def vorbehaltZulaessig (e : Entscheidung52) : Vorbehalt52 :=
+  if e.art = .sonstigerBeschluss then .nichtErfasst
+  else if vorbehaltAusgeschlossen e.art then .ausgeschlossen
+  else if !e.anfechtbar then .ausgeschlossen
+  else match e.vorbehaltZweckmaessig with
+    | .ja => .nichtAusgeschlossen
+    | .nein => .ausgeschlossen
+    | .offen => .offen
 
-/-- **§ 52 Abs 1 Satz 3:** In anderen Beschlüssen kann über den Ersatz der Kosten nur insoweit erkannt werden, als die Ersatzpflicht vom
-Ausgang der Hauptsache unabhängig ist (`kostenpflichtUnabhaengigVomAusgang`).
+/-- **§ 52 Abs 1 Satz 3:** In anderen Beschlüssen kann über den Ersatz der Kosten „nur insoweit“ erkannt werden, als die Ersatzpflicht vom
+Ausgang der Hauptsache unabhängig ist: Ist sie abhängig, kann nicht erkannt werden (`some false`); ist sie unabhängig, sagt der Satz nicht,
+dass erkannt werden kann (`none`), ebenso wenig für Entscheidungen, die kein sonstiger Beschluss sind (`none`).
 @key p52/abs1/satz3 -/
-def kannUeberKostenErkennen (sonstigerBeschluss kostenpflichtUnabhaengigVomAusgang : Bool) : Bool :=
-  !sonstigerBeschluss || kostenpflichtUnabhaengigVomAusgang
+def kannUeberKostenErkennen (sonstigerBeschluss kostenpflichtUnabhaengigVomAusgang : Bool) : Option Bool :=
+  if sonstigerBeschluss && !kostenpflichtUnabhaengigVomAusgang then some false else none
 
 /-- Die Kostenentscheidung im Urteil oder erledigenden Beschluss. -/
 inductive Kostenentscheidung52 where
@@ -326,18 +351,19 @@ def kostenentscheidung (e : Entscheidung52) (vorbehaltErklaert : Bool) : Kostene
   if e.art = .sonstigerBeschluss then .nichtErfasst
   else if !vorbehaltErklaert then .jetzt
   else match vorbehaltZulaessig e with
-    | .ja => .vorbehalten
-    | .nein => .jetzt
+    | .nichtAusgeschlossen => .vorbehalten
+    | .ausgeschlossen => .jetzt
     | .offen => .offen
+    | .nichtErfasst => .nichtErfasst
 
 /-- **§ 52 Abs 1 Satz 2:** Ein solcher Vorbehalt kann nicht angefochten werden.
 @key p52/abs1/satz2 -/
 def vorbehaltAnfechtbar : Bool := false
 
 /-- **§ 52 Abs 3 Satz 1:** Hat ein Gericht die Kostenentscheidung vorbehalten, ist im weiteren Rechtsgang keine Kostenentscheidung zu
-treffen.
+treffen (`some false`: es ist keine zu treffen); ohne Vorbehalt sagt der Satz nichts (`none`).
 @key p52/abs3/satz1 -/
-def kostenentscheidungImWeiterenRechtsgang (vorbehalten : Bool) : Bool := !vorbehalten
+def kostenentscheidungImWeiterenRechtsgang (vorbehalten : Bool) : Option Bool := if vorbehalten then some false else none
 
 /-- Das Gericht, das nach rechtskräftiger Erledigung über die Kosten entscheidet. -/
 inductive Gericht52 where
@@ -356,13 +382,18 @@ inductive Teilurteil52 where
   | gleichzeitigEntschieden
   /-- Im Urteil ist auszusprechen, inwiefern die Entscheidung einem weiteren Urteil vorbehalten bleibt. -/
   | vorbehaltImUrteilAuszusprechen
+  /-- Ob das Gericht „nicht in der Lage“ ist, steht nicht fest (Wertung). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- **§ 52 Abs 4:** Ist das Gericht bei Erlassung eines Teilurteils nicht in der Lage, über den abgeurteilten Anspruch zugleich über die
 Kosten zu entscheiden, ist im Urteil auszusprechen, inwiefern die Entscheidung einem weiteren Urteil vorbehalten bleibt.
 @key p52/abs4 -/
-def teilurteilKosten (gleichzeitigMoeglich : Bool) : Teilurteil52 :=
-  if gleichzeitigMoeglich then .gleichzeitigEntschieden else .vorbehaltImUrteilAuszusprechen
+def teilurteilKosten (gleichzeitigMoeglich : Wertung) : Teilurteil52 :=
+  match gleichzeitigMoeglich with
+  | .ja => .gleichzeitigEntschieden
+  | .nein => .vorbehaltImUrteilAuszusprechen
+  | .offen => .offen
 
 /-- **§ 52 Abs 5:** Über die Verpflichtung zum Kostenersatz ist von Amts wegen zu entscheiden, wenn rechtzeitig ein Kostenverzeichnis
 gelegt wurde (`some true`); sonst trifft der Absatz keine Aussage (`none`; dann ist ein Antrag zu klären).
@@ -495,10 +526,10 @@ theorem festgestellter_betrag_geht_vor (b s : Nat) : ersatzbetrag48 (some b) s =
 
 /-- § 48 Abs 2: Ist der Ersatz schon zugesprochen, besteht keine Pflicht zur Wiedererstattung, gleich ob in der Hauptsache zum Ersatz der
 Gerichtskosten verurteilt wird. -/
-theorem wiedererstattung_unerheblich_der_hauptsache (v : Bool) :
-    wiedererstattungspflicht true v = some false := rfl
+theorem wiedererstattung_unerheblich_der_hauptsache :
+    wiedererstattungspflicht true = some false := rfl
 
-theorem wiedererstattung_sonst_nicht_geregelt (v : Bool) : wiedererstattungspflicht false v = none := rfl
+theorem wiedererstattung_sonst_nicht_geregelt : wiedererstattungspflicht false = none := rfl
 
 /-- § 50 Abs 1 Satz 1: Alle Ausgänge. -/
 theorem umfang50_beispiele :
@@ -506,9 +537,9 @@ theorem umfang50_beispiele :
     umfangKostenentscheidung true false = .nurRechtsmittelverfahren ∧
     umfangKostenentscheidung false true = .nichtErfasst ∧ umfangKostenentscheidung false false = .nichtErfasst := by decide
 
-/-- § 50 Abs 1 Satz 2: Der Spruch der Vorinstanz ändert den Anspruch nicht. -/
-theorem vorinstanz_unerheblich (e s : Bool) : ersatzAnspruchBesteht e s = e := by
-  simp [ersatzAnspruchBesteht, spruchVorinstanzMassgeblich]
+/-- Dokumentationssatz zu § 50 Abs 1 Satz 2: Der Text nennt die Sprüche der unteren Instanzen für den Kostenersatz „nicht maßgebend“. Wer den
+Ersatz zugesprochen erhält, sagt § 41 (`ZPO.Kosten`), nicht § 50; der Satz beweist nichts über den Ersatzanspruch selbst. -/
+theorem vorinstanz_nicht_massgebend : spruchVorinstanzMassgeblich = false := rfl
 
 /-- § 50 Abs 2: Alle Ausgänge. -/
 theorem massstab50_beispiele :
@@ -532,17 +563,23 @@ theorem verschulden_klaeger_feststehend (aufgehoben : Bool) (h : aufgehoben = tr
 /-- § 52 Abs 2: Zulässigkeit des Vorbehalts: Der Ausschluss der besonderen Arten schlägt eine offene Zweckmäßigkeit (feststehend schlägt
 offen). -/
 theorem vorbehalt_beispiele :
-    vorbehaltZulaessig ⟨.urteil, true, .ja⟩ = .ja ∧ vorbehaltZulaessig ⟨.urteil, true, .nein⟩ = .nein ∧
-    vorbehaltZulaessig ⟨.urteil, true, .offen⟩ = .offen ∧ vorbehaltZulaessig ⟨.urteil, false, .ja⟩ = .nein ∧
-    vorbehaltZulaessig ⟨.versaeumungsurteil, true, .ja⟩ = .nein ∧ vorbehaltZulaessig ⟨.anerkenntnisurteil, true, .offen⟩ = .nein ∧
-    vorbehaltZulaessig ⟨.zahlungsbefehl, true, .ja⟩ = .nein ∧ vorbehaltZulaessig ⟨.wechselzahlungsauftrag, true, .ja⟩ = .nein ∧
-    vorbehaltZulaessig ⟨.verzichtsurteil, true, .ja⟩ = .nein ∧ vorbehaltZulaessig ⟨.sonstigerBeschluss, true, .ja⟩ = .nein ∧
-    vorbehaltZulaessig ⟨.beschlussVollstaendigErledigend, true, .ja⟩ = .ja := by decide
+    vorbehaltZulaessig ⟨.urteil, true, .ja⟩ = .nichtAusgeschlossen ∧ vorbehaltZulaessig ⟨.urteil, true, .nein⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.urteil, true, .offen⟩ = .offen ∧ vorbehaltZulaessig ⟨.urteil, false, .ja⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.urteil, false, .offen⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.versaeumungsurteil, true, .ja⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.anerkenntnisurteil, true, .offen⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.zahlungsbefehl, true, .ja⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.wechselzahlungsauftrag, true, .ja⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.verzichtsurteil, true, .ja⟩ = .ausgeschlossen ∧
+    vorbehaltZulaessig ⟨.sonstigerBeschluss, true, .ja⟩ = .nichtErfasst ∧
+    vorbehaltZulaessig ⟨.beschlussVollstaendigErledigend, true, .ja⟩ = .nichtAusgeschlossen := by decide
 
 /-- § 52 Abs 2 Satz 2: Bei den besonderen Arten ist der Vorbehalt jedenfalls unzulässig, was immer die Zweckmäßigkeit ist. -/
 theorem besondere_arten_jedenfalls_unzulaessig (a : Art52) (h : vorbehaltAusgeschlossen a = true) (t : Bool) (w : Wertung) :
-    vorbehaltZulaessig ⟨a, t, w⟩ = .nein := by
-  simp [vorbehaltZulaessig, h]
+    vorbehaltZulaessig ⟨a, t, w⟩ = .ausgeschlossen := by
+  have hs : a ≠ Art52.sonstigerBeschluss := by
+    intro e; subst e; simp [vorbehaltAusgeschlossen] at h
+  simp [vorbehaltZulaessig, h, hs]
 
 /-- § 52 Abs 1 Satz 1 und 3: Alle Ausgänge. -/
 theorem kostenentscheidung_beispiele :
@@ -551,15 +588,18 @@ theorem kostenentscheidung_beispiele :
     kostenentscheidung ⟨.urteil, true, .nein⟩ true = .jetzt ∧
     kostenentscheidung ⟨.urteil, true, .offen⟩ true = .offen ∧
     kostenentscheidung ⟨.anerkenntnisurteil, true, .ja⟩ true = .jetzt ∧
+    kostenentscheidung ⟨.zahlungsbefehl, true, .ja⟩ true = .jetzt ∧
+    kostenentscheidung ⟨.urteil, true, .ja⟩ true ≠ .nichtErfasst ∧
     kostenentscheidung ⟨.sonstigerBeschluss, true, .ja⟩ true = .nichtErfasst ∧
-    kannUeberKostenErkennen true false = false ∧ kannUeberKostenErkennen true true = true ∧
-    kannUeberKostenErkennen false false = true := by decide
+    kannUeberKostenErkennen true false = some false ∧ kannUeberKostenErkennen true true = none ∧
+    kannUeberKostenErkennen false false = none ∧ kannUeberKostenErkennen false true = none := by decide
 
 /-- § 52 Abs 1 Satz 2, Abs 3, Abs 4 und Abs 5. -/
 theorem abs3_bis_abs5_beispiele :
-    vorbehaltAnfechtbar = false ∧ kostenentscheidungImWeiterenRechtsgang true = false ∧
-    kostenentscheidungImWeiterenRechtsgang false = true ∧ entscheidetNachVorbehalt = .ersteInstanz ∧
-    teilurteilKosten true = .gleichzeitigEntschieden ∧ teilurteilKosten false = .vorbehaltImUrteilAuszusprechen ∧
+    vorbehaltAnfechtbar = false ∧ kostenentscheidungImWeiterenRechtsgang true = some false ∧
+    kostenentscheidungImWeiterenRechtsgang false = none ∧ entscheidetNachVorbehalt = .ersteInstanz ∧
+    teilurteilKosten .ja = .gleichzeitigEntschieden ∧ teilurteilKosten .nein = .vorbehaltImUrteilAuszusprechen ∧
+    teilurteilKosten .offen = .offen ∧
     vonAmtsWegenZuEntscheiden true = some true ∧ vonAmtsWegenZuEntscheiden false = none := by decide
 
 /-- § 53: Der Betrag ist festzustellen, außer bei Aufhebung; Vorbehalt der Festsetzung nur bei mündlicher Verkündung mit schriftlicher

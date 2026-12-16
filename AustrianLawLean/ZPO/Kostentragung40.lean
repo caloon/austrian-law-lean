@@ -73,7 +73,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (38 Tr
 * **Gerichtlich veranlasste Kosten im Interesse beider tragen die Parteien gemeinschaftlich (`zunaechstZuBestreiten`):** jede Partei die ihrer eigenen Handlungen, die gemeinschaftlich veranlassten und die im Interesse beider vorgenommenen beide gemeinsam (`zunaechst_zu_bestreiten_beispiele`).
 * **Persönliche Bemühungen sind nie ersatzfähig, der Schaden durch notwendiges Erscheinen schon (`abs1_beispiele`):** `verguetungPersoenlicheBemuehungen` ist 0; Zeitversäumnisschaden und Reiseauslagen kommen hinzu, wenn das persönliche Erscheinen notwendig war.
 * **Vertreter ohne Anwalts- oder Notariatsstand beschränken den Ersatz auf Gebühren und Barauslagen, außer bei der Finanzprokuratur (`abs2_beispiele`, `abs2_summe`).**
-* **Verspätung kostet auch den Obsiegenden (`obsiegen_unerheblich`):** Die Ermächtigung nach § 44 hängt von der Möglichkeit früherer Geltendmachung (Wertung) und der Verzögerung ab (`ermaechtigung_beispiele`), nie vom Erfolg in der Sache.
+* **Verspätung kostet auch den Obsiegenden (`kostenfolge44_beispiele`):** Die Ermächtigung nach § 44 hängt von der Möglichkeit früherer Geltendmachung und der Verzögerung ab, beides Wertungen (`ermaechtigung_beispiele`); bei ausgeübter Ermächtigung überlagert sie die Kostenfolge der Hauptsache auch zulasten der obsiegenden Partei.
 * **Ehesachen: Aufheben, wenn der Unterlegene nicht schuldig ist; der Schuldige ersetzt bei § 55 EheG mit Verschuldensausspruch (`kostenfolge45a_beispiele`):** Der Mehrbetrag der Barauslagen über die Hälfte hinaus steht nur im Fall der Aufhebung zu (`mehrbetrag_grenzen`, `mehrbetrag_hoechstens_eigene`).
 * **Mehrere Ersatzpflichtige: Kopfteile, außer bei erheblich verschiedener Beteiligung; Solidarhaftung in der Hauptsache gilt auch für die Kosten (`verteilung46_beispiele`, `kopfteile_summe`).** Die übrigen haften nicht für die besonderen Handlungen einzelner (`besondere_handlung_beispiele`).
 * **Vergleichskosten sind ohne andere Vereinbarung aufgehoben (`vergleichskosten_beispiele`):** Auch der Vorbehalt der Kostenentscheidung zugunsten des Gerichts ist eine „andere Vereinbarung“ (RS0035864, RS0035866).
@@ -87,7 +87,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (38 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 78 Mutanten, 61 gültig, 57 getötet, 4 überlebt, 17 ungültig. Die Überlebenden sind gleichwertig oder gewollt träge: `ermaechtigtZurAuferlegung` verneint den unbenutzten Parameter `obsiegt` (gewollt, § 44: „auch wenn sie obsiegt“; Handmutant, der `obsiegt` verwendet, wird von `obsiegen_unerheblich` getötet) und vertauscht die Argumente des Kleene-`und`; `mehrbetragBarauslagen` ändert `<` zu `≤` oder 2 zu 3 in einer Bedingung, deren Zweige auf der Grenze beide 0 ergeben. `obsiegen_unerheblich` und `verhandlungskosten_beispiele` hatten keinen brechenden Mutanten; Handmutanten (`obsiegt` im Ergebnis; `| some _ => .nochOffen` in `verhandlungskosten`) sind getötet. `nachAbs2` mit `||` statt `&&` wird nach Ergänzung eines Falls in `kostenfolge45a_beispiele` getötet.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 83 Mutanten, 58 gültig, 56 getötet, 2 überlebt, 25 ungültig. Beide Überlebenden vertauschen die Argumente eines Kleene-`und` oder `oder` (kommutativ) in `ersatzPersoenlichesErscheinen` und `ermaechtigtZurAuferlegung` und sind gleichwertig. `verhandlungskosten_beispiele` hat keinen brechenden Mutanten, weil `verhandlungskosten` keinen gültigen hat; Handmutant `| some _ => .nochOffen` getötet. Der frühere Überlebende am unbenutzten Parameter `obsiegt` entfällt: § 44 ist jetzt mit `kostenfolgeNach44` auf die Kostenfolge der Hauptsache bezogen (`kostenfolge44_beispiele`), `mehrbetragBarauslagen` ohne die überflüssige Fallunterscheidung.
 
 ## Nicht modelliert
 
@@ -142,11 +142,27 @@ def zunaechstZuBestreiten : Veranlasser → Kostentraeger
 @key p42/abs1/satz1 -/
 def verguetungPersoenlicheBemuehungen : Nat := 0
 
-/-- **§ 42 Abs 1 Satz 2:** War das persönliche Erscheinen vor Gericht notwendig, ist für den durch Zeitversäumnis entstandenen
-Schaden und die Reiseauslagen Ersatz zu leisten (Cent); war es nicht notwendig, trifft der Satz keine Aussage (`none`).
+/-- Ergebnis des § 42 Abs 1 Satz 2. -/
+inductive Ersatz42 where
+  /-- Ersatz in Cent ist zu leisten. -/
+  | ersatz (cent : Nat)
+  /-- Der Satz sagt zu diesem Fall nichts (kein Umkehrschluss). -/
+  | nichtGeregelt
+  /-- Die Wertung „nothwendig“ ist nicht entschieden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 42 Abs 1 Satz 2:** War das persönliche Erscheinen vor Gericht notwendig (Wertung), und insbesondere wenn die Partei im Verfahren vor
+Bezirksgerichten ohne Bevollmächtigten erscheint, ist für den durch Zeitversäumnis entstandenen Schaden und die Reiseauslagen Ersatz zu leisten
+(Cent). Der zweite Fall ist ein Beispiel des ersten („insbesondere“) und löst den Ersatz ebenfalls aus; sonst sagt der Satz nichts
+(`nichtGeregelt`).
 @key p42/abs1/satz2 -/
-def ersatzPersoenlichesErscheinen (notwendig : Bool) (zeitversaeumnisSchaden reiseauslagen : Nat) : Option Nat :=
-  if notwendig then some (zeitversaeumnisSchaden + reiseauslagen) else none
+def ersatzPersoenlichesErscheinen (notwendig : Wertung) (bezirksgerichtOhneBevollmaechtigten : Bool)
+    (zeitversaeumnisSchaden reiseauslagen : Nat) : Ersatz42 :=
+  match Wertung.oder notwendig (Wertung.ofBool bezirksgerichtOhneBevollmaechtigten) with
+  | .ja => .ersatz (zeitversaeumnisSchaden + reiseauslagen)
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-- Wer die Partei vertritt. -/
 inductive Vertreter where
@@ -170,23 +186,36 @@ def ersatzNachAbs2 (v : Vertreter) (finanzprokuratur : Bool) (gebuehren barausla
 
 /-! ## § 44: Kosten wegen verspäteten Vorbringens -/
 
-/-- Die Fälle des § 44. -/
-inductive Fall44 where
-  /-- Abs 1: Behauptungen oder Beweismittel, die die Partei früher geltend machen konnte. -/
-  | allgemein
-  /-- Abs 2: Vorbringen, das schon im vorbereitenden Schriftsatz der obsiegenden Partei hätte angebracht werden sollen. -/
-  | vorbereitenderSchriftsatz
-  deriving DecidableEq, Repr
-
-/-- **§ 44:** Das Gericht kann der Partei, die verspätetes Vorbringen macht, auch wenn sie obsiegt, den Ersatz der Prozesskosten ganz oder
-teilweise auferlegen, wenn die Überzeugung besteht, dass sie das Vorbringen früher geltend machen konnte (bzw. im Fall des Abs 2 früher
-hätte anbringen sollen: Wertung des Gerichts) und die Zulassung die Erledigung verzögert. Das Ergebnis ist die Ermächtigung (`ja`), nicht
-die Pflicht (Ermessen, „kann“). Ob die Partei obsiegt, ist ohne Einfluss (`obsiegen_unerheblich`).
+/-- **§ 44 Abs 1 und 2:** Das Gericht kann der Partei, die verspätetes Vorbringen macht, auch wenn sie obsiegt, den Ersatz der Prozesskosten ganz
+oder teilweise auferlegen, wenn die Überzeugung besteht, dass sie das Vorbringen früher geltend machen konnte (Abs 2: früher hätte anbringen
+sollen, so im vorbereitenden Schriftsatz der obsiegenden Partei) und die Zulassung die Erledigung verzögert. Beides sind Wertungen des Gerichts.
+Das Ergebnis ist die Ermächtigung (`ja`), nicht die Pflicht (Ermessen, „kann“). Wie sie auf die Kostenfolge der Hauptsache wirkt, steht in
+`kostenfolgeNach44`.
 @key p44/abs1
 @key p44/abs2 -/
-def ermaechtigtZurAuferlegung (_fall : Fall44) (frueherGeltendMachbar : Wertung) (verzoegerung obsiegt : Bool) : Wertung :=
-  let _ := obsiegt
-  Wertung.und frueherGeltendMachbar (Wertung.ofBool verzoegerung)
+def ermaechtigtZurAuferlegung (frueherGeltendMachbar verzoegerung : Wertung) : Wertung :=
+  Wertung.und frueherGeltendMachbar verzoegerung
+
+/-- Welche Partei das verspätete Vorbringen macht. -/
+inductive Partei44 where
+  | klaeger
+  | beklagter
+  deriving DecidableEq, Repr
+
+/-- **§ 44, Wirkung auf die Kostenfolge der Hauptsache:** Die Ermächtigung überlagert die Kostenfolge der Hauptsache (`ZPO.Kosten.Kostenfolge`),
+„auch wenn sie obsiegt“. Übt das Gericht die Ermächtigung aus und legt der verspätet vorbringenden Partei den ganzen Ersatz auf, trägt sie ihn,
+auch wenn sie nach der Hauptsache obsiegt hätte. Besteht die Ermächtigung nicht (`nein`), ändert § 44 an der Kostenfolge nichts. In den übrigen
+Fällen (Ermächtigung offen; Ermächtigung ohne Auferlegung des ganzen Ersatzes, also Teil oder nichts, Ermessen) sagt das Modell nichts (`none`).
+@key p44/abs1 -/
+def kostenfolgeNach44 (hauptsache : Kostenfolge) (verspaetet : Partei44) (ermaechtigt : Wertung) (ganzenErsatzAuferlegt : Bool) :
+    Option Kostenfolge :=
+  match ermaechtigt with
+  | .nein => some hauptsache
+  | .ja =>
+    if ganzenErsatzAuferlegt then
+      some (match verspaetet with | .klaeger => .klaegerErsetztAlles | .beklagter => .beklagterErsetztAlles)
+    else none
+  | .offen => none
 
 /-! ## § 45a: Kosten in Ehesachen -/
 
@@ -241,7 +270,14 @@ Absatz über die Aufhebung der Kosten; er gilt hier nur für diese Folge, sonst 
 @key p45a/abs1/satz2 -/
 def mehrbetragBarauslagen (f : Kostenfolge45a) (gesamt eigene : Nat) : Option Nat :=
   match f with
-  | .gegeneinanderAufgehoben => some (if gesamt < 2 * eigene then (2 * eigene - gesamt) / 2 else 0)
+  | .gegeneinanderAufgehoben => some ((2 * eigene - gesamt) / 2)
+  | _ => none
+
+/-- Die Kostenfolge des § 45a als Kostenfolge der Hauptsache (`ZPO.Kosten.Kostenfolge`), soweit sie sich ohne Angabe der Partei abbilden lässt:
+gegeneinander aufgehoben ist `aufgehoben`; wer der schuldige Teil ist, steht nicht in `Kostenfolge45a`, deshalb `none`.
+@key p45a/abs1/satz1 -/
+def alsKostenfolge : Kostenfolge45a → Option Kostenfolge
+  | .gegeneinanderAufgehoben => some .aufgehoben
   | _ => none
 
 /-! ## § 46: Mehrere Ersatzpflichtige -/
@@ -355,8 +391,11 @@ theorem eigene_handlung_eigene_kosten (v : Veranlasser) (h1 : v ≠ .beideGemein
 25 Euro Reise), sonst keine Aussage. -/
 theorem abs1_beispiele :
     verguetungPersoenlicheBemuehungen = 0 ∧
-    ersatzPersoenlichesErscheinen true 8000 2500 = some 10500 ∧
-    ersatzPersoenlichesErscheinen false 8000 2500 = none := by decide
+    ersatzPersoenlichesErscheinen .ja false 8000 2500 = .ersatz 10500 ∧
+    ersatzPersoenlichesErscheinen .nein false 8000 2500 = .nichtGeregelt ∧
+    ersatzPersoenlichesErscheinen .offen false 8000 2500 = .offen ∧
+    ersatzPersoenlichesErscheinen .nein true 8000 2500 = .ersatz 10500 ∧
+    ersatzPersoenlichesErscheinen .offen true 8000 2500 = .ersatz 10500 := by decide
 
 /-- § 42 Abs 2: Nur ein Bevollmächtigter außerhalb von Anwalts- und Notariatsstand beschränkt den Ersatz (auf Gebühren und Barauslagen);
 bei der Finanzprokuratur gilt die Beschränkung nicht; Rechtsanwalt und Notar: keine Aussage. -/
@@ -369,18 +408,21 @@ theorem abs2_beispiele :
 /-- § 42 Abs 2: Die Beschränkung hängt weder von den Gebühren noch von den Barauslagen allein ab: Beide zählen mit. -/
 theorem abs2_summe (g b : Nat) : ersatzNachAbs2 .sonstiger false g b = some (g + b) := rfl
 
-/-- § 44: Alle Ausgänge: Beides gegeben `ja`; keine Verzögerung `nein` (auch wenn früher möglich); früher nicht möglich `nein`
-(auch bei Verzögerung); offene Wertung bei Verzögerung `offen`; offene Wertung ohne Verzögerung `nein`. -/
+/-- § 44: Alle Ausgänge der Ermächtigung (Kleene-`und` der beiden Wertungen): beides `ja` gibt `ja`; ein `nein` genügt für `nein`, auch bei
+offener anderer Wertung; sonst `offen`. -/
 theorem ermaechtigung_beispiele :
-    ermaechtigtZurAuferlegung .allgemein .ja true false = .ja ∧
-    ermaechtigtZurAuferlegung .allgemein .ja false false = .nein ∧
-    ermaechtigtZurAuferlegung .allgemein .nein true false = .nein ∧
-    ermaechtigtZurAuferlegung .vorbereitenderSchriftsatz .offen true false = .offen ∧
-    ermaechtigtZurAuferlegung .vorbereitenderSchriftsatz .offen false false = .nein := by decide
+    ermaechtigtZurAuferlegung .ja .ja = .ja ∧ ermaechtigtZurAuferlegung .ja .nein = .nein ∧
+    ermaechtigtZurAuferlegung .nein .ja = .nein ∧ ermaechtigtZurAuferlegung .offen .ja = .offen ∧
+    ermaechtigtZurAuferlegung .offen .nein = .nein ∧ ermaechtigtZurAuferlegung .offen .offen = .offen := by decide
 
-/-- § 44: Das Obsiegen ist unerheblich („auch wenn sie obsiegt“). -/
-theorem obsiegen_unerheblich (f : Fall44) (w : Wertung) (v : Bool) :
-    ermaechtigtZurAuferlegung f w v true = ermaechtigtZurAuferlegung f w v false := rfl
+/-- § 44, „auch wenn sie obsiegt“: Der obsiegende Kläger, der verspätet vorbringt, trägt bei ausgeübter Ermächtigung die Kosten; ebenso der
+obsiegende Beklagte; ohne Ermächtigung bleibt die Kostenfolge der Hauptsache; offen oder Teilauferlegung: keine Aussage. -/
+theorem kostenfolge44_beispiele :
+    kostenfolgeNach44 .beklagterErsetztAlles .klaeger .ja true = some .klaegerErsetztAlles ∧
+    kostenfolgeNach44 .klaegerErsetztAlles .beklagter .ja true = some .beklagterErsetztAlles ∧
+    kostenfolgeNach44 .beklagterErsetztAlles .klaeger .nein true = some .beklagterErsetztAlles ∧
+    kostenfolgeNach44 .aufgehoben .klaeger .ja false = none ∧
+    kostenfolgeNach44 .aufgehoben .klaeger .offen true = none := by decide
 
 /-- § 45a: Die vier Ausgänge. Scheidung ohne Schuld des Unterlegenen: aufgehoben; Scheidung nach § 55 EheG mit Verschuldensausspruch und
 schuldigem Unterlegenen: der Schuldige ersetzt; Verschuldensausspruch bei nicht schuldigem Unterlegenen: offen; Abweisung der Klage: nicht geregelt. -/
@@ -391,6 +433,11 @@ theorem kostenfolge45a_beispiele :
     kostenfolge45a ⟨false, false, false, false⟩ = .nichtGeregelt ∧
     kostenfolge45a ⟨true, true, false, false⟩ = .nichtGeregelt ∧
     kostenfolge45a ⟨false, false, false, true⟩ = .nichtGeregelt := by decide
+
+/-- § 45a: Nur die Aufhebung lässt sich als Kostenfolge der Hauptsache abbilden. -/
+theorem als_kostenfolge_beispiele :
+    alsKostenfolge .gegeneinanderAufgehoben = some .aufgehoben ∧ alsKostenfolge .schuldigerErsetzt = none ∧
+    alsKostenfolge .nichtGeregelt = none ∧ alsKostenfolge .offenAbs1GegenAbs2 = none := by decide
 
 /-- § 45a Abs 1 Satz 2, beidseitig: Bei einer Summe von 1 000 Cent bringt genau die Hälfte keinen Mehrbetrag, ein Cent mehr einen von
 1 Cent, 300 Cent mehr einen von 300 Cent; bei ungerader Summe (1 001 Cent, eigene 501) beträgt der Mehrbetrag einen halben Cent, abgerundet 0. -/
@@ -405,7 +452,7 @@ theorem mehrbetrag_grenzen :
 theorem mehrbetrag_hoechstens_eigene (g e : Nat) :
     (mehrbetragBarauslagen .gegeneinanderAufgehoben g e).getD 0 ≤ e := by
   simp only [mehrbetragBarauslagen, Option.getD_some]
-  split <;> omega
+  omega
 
 /-- § 46: Nicht solidarisch haftende Personen: Kopfteile, bei erheblicher Verschiedenheit nach Beteiligung, sonst offen; Solidarhaftung
 gilt unabhängig davon. -/

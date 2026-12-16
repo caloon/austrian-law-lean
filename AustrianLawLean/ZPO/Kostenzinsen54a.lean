@@ -31,7 +31,6 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 54a (6 Tr
 **Wortlautfragen, nicht entschieden:**
 
 * **Zeitpunkt „vor Eintritt der Vollstreckbarkeit“ (§ 54a Abs 1 Satz 1):** Der Text unterscheidet nicht nach Tageszeit; am Tag des Eintritts der Vollstreckbarkeit bleibt offen, ob die Zahlung noch davor liegt (`verzugszinsenGeschuldet`).
-* **„Ab dem Datum der Kostenentscheidung“:** Ob der Tag der Entscheidung ein Zinstag ist, sagt der Text nicht; das Modell zählt ihn als ersten Zinstag (`zinstage`).
 * **„nur mittels Recurs“ (§ 55):** Der Text sagt, die Kostenentscheidung kann ohne gleichzeitige Anfechtung der Hauptsache nur mit Rekurs angefochten werden; wie sie bei gleichzeitiger Anfechtung anzufechten ist, steht nicht darin (`anfechtungswegKostenpunkt` liefert `none`). Der OGH nennt dafür die Berufung im Kostenpunkt (RS0132026), ohne dass der Wortlaut es sagt.
 
 ## Befunde
@@ -43,11 +42,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 54a (6 Tr
 **Annahmen:**
 
 * Beträge in Cent; der Zinssatz ist als Promille je Jahr Eingabe, das Jahr hat 365 Tage, Zinsen werden abgerundet.
-* Zeitpunkte sind Tage seit einem Bezugstag; die Tage zählen ab dem Tag der Entscheidung einschließlich (Annahme).
+* Zeitpunkte sind Tage seit einem Bezugstag; die Tage zählen ab dem Tag der Entscheidung einschließlich (Annahme, in `zinstage` entschieden; der Text sagt „ab dem Datum der Kostenentscheidung“ und lässt offen, ob der Tag selbst zählt).
 
 ## Mutationstest
 
-`tools/mutiere.py`: 33 Mutanten, 28 gültig, 27 getötet, 1 überlebt, 5 ungültig. Der Überlebende vertauscht `promille` und `tage` in `zinsenBetrag` (das Produkt ist gleich). Die Mutanten 365001 und 364999 in `zinsbetrag` werden nach Ergänzung zweier Grenzfälle in `zinsbetrag_beispiele` getötet. `zinsbetrag_ohne_kosten` hatte keinen brechenden Mutanten; Handmutant `(kosten + 1) * …` getötet.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 33 Mutanten, 28 gültig, 27 getötet, 1 überlebt, 5 ungültig. Der Überlebende vertauscht `promille` und `tage` in `zinsenBetrag` (das Produkt ist gleich). `zinsbetrag_ohne_kosten` hat keinen brechenden Mutanten; Handmutant `(kosten + 1) * …` getötet.
 
 ## Nicht modelliert
 

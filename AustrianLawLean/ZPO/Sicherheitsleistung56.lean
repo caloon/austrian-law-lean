@@ -77,7 +77,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 
 **Rechtsprechung:** OGH RS0036088: »Dem Kläger steht die Frist zum Erlage der Sicherheit oder zur Anbietung des Armeneides so lange offen, bis nicht über den Antrag des Beklagten ausgesprochen wurde, daß die Klage als zurückgenommen gelte.«
 
-**Modell:** `folgeNachWortlaut` stellt auf das Fristende ab, `folgeNachRechtsprechung` auf den Ausspruch über die Zurücknahme. Wo beide verschieden ausgehen (Erlag nach dem Fristende, aber vor dem Beschluss), ist `folge60` `offen` (`folge60_beispiele`).
+**Modell:** `folgeNachWortlaut` stellt auf das Fristende ab, `folgeNachRechtsprechung` auf den Ausspruch über die Zurücknahme. Wo beide verschieden ausgehen (Erlag nach dem Fristende, aber vor dem Beschluss), ist `folge60` `offen` (`folge60_beispiele`). Erfolgt der Erlag am Tag des Beschlusses selbst, ist unbekannt, ob er davor oder danach lag; auch das ist `offen` (`Folge60.offenGleichtag`), wie bei § 54a am Tag der Vollstreckbarkeit.
 
 ### Zeitpunkt des Antrags im Fall des § 58: Wortlaut gegen RS0036040
 **Art:** Höchstgericht
@@ -95,7 +95,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 
 **Rechtsprechung:** OGH RS0143728: »§ 57 Abs 1 ZPO ist teleologisch dahin zu reduzieren, dass die formelle Geltung eines Staatsvertrags im Sinn dieser Bestimmung der Auferlegung einer aktorischen Kaution nur dann zwingend entgegensteht, wenn in jenem Vertragsstaat, in dem eine zu Gunsten des inländischen Beklagten ergangene Kostenentscheidung zu vollstrecken wäre (hier: Russische Föderation), die Vollstreckung auch tatsächlich durchgeführt und nicht aus politischen oder sonstigen Gründen faktisch verweigert wird.«
 
-**Modell:** Der Staatsvertrag ist die Wertung `staatsvertragSetztAnderesFest`; wer sie belegt, trägt die Frage der tatsächlichen Vollstreckung dort ein (`offen`, wenn ungeklärt).
+**Modell:** Der Staatsvertrag ist die Wertung `Klaeger57.staatsvertragSetztAnderesFest`; wer sie belegt, trägt die Frage der tatsächlichen Vollstreckung dort ein (`offen`, wenn ungeklärt).
 
 ## Befunde
 
@@ -112,7 +112,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 146 Mutanten, 120 gültig, 108 getötet, 12 überlebt, 26 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`und` und `oder` (sie sind kommutativ) in `zulaessig56` und `sicherheitZuLeisten`; in `fristEnde60` Ereignis und Tage vertauscht (gleiche Summe); in `folge60` der Zweig, in dem Wortlaut und Rechtsprechung übereinstimmen; vier Änderungen der Beispielwerte in der Konstanten `stand` (Beispieldaten, die die Sätze nicht an einen einzelnen Tag binden). `fristEnde60` hat deshalb keinen Killer. `widerklage_unerheblich` hatte keinen brechenden Mutanten, `antragNennHoehe`, `entscheidungsform` und `sicherheitssumme` keinen gültigen; Handmutanten (`isNone`; zweiter Konstruktor `verfuegung`; Summe mit den Widerklagekosten) sind alle getötet. Die Mutation `und` zu `oder` bei den Bürgen wird nach Ergänzung von `zulaessig56 .buergen lageBasis` getötet.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 175 Mutanten, 139 gültig, 128 getötet, 11 überlebt, 36 ungültig. Die Überlebenden sind gleichwertig oder Beispieldaten: vertauschte Argumente des Kleene-`und` und `oder` (kommutativ) in `zulaessig56` und `sicherheitZuLeisten`; in `fristEnde60` Ereignis und Tage vertauscht (gleiche Summe; deshalb hat `fristEnde60` keinen Killer); in `folgeNachRechtsprechung` `erfuelltBis s b` statt `erfuelltAm s b` (nach dem ersten Zweig `erfuelltBis s (b - 1)` gleich); im Zweig von `folge60`, in dem Wortlaut und Rechtsprechung übereinstimmen; drei Änderungen des Tages `heute` in der Beispielkonstanten `stand`. `widerklage_unerheblich` hat keinen brechenden Mutanten, `antragNennHoehe`, `entscheidungsform` und `sicherheitssumme` keinen gültigen; Handmutanten (`isNone`; zweiter Konstruktor `verfuegung`; Summe mit den Widerklagekosten) sind getötet. Der Satz `widerklage_unerheblich` ist ein Dokumentationssatz.
 
 ## Nicht modelliert
 
@@ -160,12 +160,17 @@ structure Lage56 where
   andereArtSchwerBeschaffbar : Wertung
   /-- Die Bürgen sind zahlungsfähig (Wertung). -/
   buergenZahlungsfaehig : Wertung
+  /-- Die Wertpapiere sind tauglich: nicht außer Kurs gesetzt und mit den laufenden Scheinen und Talons versehen (Abs 1 Satz 2, `wertpapierTauglich`). -/
+  wertpapiereTauglich : Bool
+  /-- Die Bürgen haben ihren allgemeinen Gerichtsstand im Inland (Abs 2 Satz 2). -/
+  buergenGerichtsstandInland : Bool
   deriving DecidableEq, Repr
 
 /-- **§ 56 Abs 1 und 2:** Ist nichts anderes vereinbart: Bargeld und mündelsichere Wertpapiere sind zulässig (Abs 1 Satz 1); andere
 börsennotierte Wertpapiere nur in Ermangelung und bei genügender Deckung nach Ermessen; Einlagebücher nach Ermessen des Gerichts
 (Abs 2 Satz 1); Hypothek und Bürgen nur, wenn eine andere Art nicht oder nur schwer beschaffbar ist, und nach Ermessen (Abs 2 Satz 2).
-Haben die Parteien etwas anderes vereinbart, trifft § 56 keine Aussage (`offen`).
+Wertpapiere müssen tauglich sein (Abs 1 Satz 2, `Lage56.wertpapiereTauglich`), Bürgen ihren allgemeinen Gerichtsstand im Inland haben
+(`Lage56.buergenGerichtsstandInland`). Haben die Parteien etwas anderes vereinbart, trifft § 56 keine Aussage (`offen`).
 @key p56/abs1/satz1
 @key p56/abs2/satz1
 @key p56/abs2/satz2 -/
@@ -173,12 +178,14 @@ def zulaessig56 (a : Art56) (l : Lage56) : Wertung :=
   if l.vereinbartAnderes then .offen
   else match a with
     | .bargeld => .ja
-    | .muendelsichereWertpapiere => .ja
+    | .muendelsichereWertpapiere => Wertung.ofBool l.wertpapiereTauglich
     | .andereBoersennotierteWertpapiere =>
-        Wertung.und (Wertung.ofBool l.keinBargeldOderMuendelsichere) l.deckungGenuegend
+        Wertung.und (Wertung.und (Wertung.ofBool l.keinBargeldOderMuendelsichere) l.deckungGenuegend) (Wertung.ofBool l.wertpapiereTauglich)
     | .einlagebuch => l.ermessenLaesstZu
     | .hypothek => Wertung.und l.andereArtSchwerBeschaffbar l.ermessenLaesstZu
-    | .buergen => Wertung.und (Wertung.und l.andereArtSchwerBeschaffbar l.ermessenLaesstZu) l.buergenZahlungsfaehig
+    | .buergen =>
+        Wertung.und (Wertung.und (Wertung.und l.andereArtSchwerBeschaffbar l.ermessenLaesstZu) l.buergenZahlungsfaehig)
+          (Wertung.ofBool l.buergenGerichtsstandInland)
 
 /-- **§ 56 Abs 1 Satz 2:** Die Wertpapiere dürfen nicht außer Kurs gesetzt sein und müssen mit den laufenden Zins- oder
 Gewinnanteilscheinen und Talons versehen sein.
@@ -214,7 +221,7 @@ inductive Klageart57 where
   deriving DecidableEq, Repr
 
 /-- Der Kläger und seine Umstände (alle Felder Pflichtfelder). -/
-structure Kaeger57 where
+structure Klaeger57 where
   auslaender : Bool
   /-- Ein Staatsvertrag setzt etwas anderes fest (Wertung). -/
   staatsvertragSetztAnderesFest : Wertung
@@ -243,7 +250,7 @@ Befreiungsgrund schlägt eine offene Wertung. Kein Ausländer: § 57 Abs 1 greif
 @key p57/abs2/z3
 @key p57/abs2/z4
 @key p57/abs3 -/
-def sicherheitZuLeisten (k : Kaeger57) : Wertung :=
+def sicherheitZuLeisten (k : Klaeger57) : Wertung :=
   let befreiung :=
     Wertung.oder k.staatsvertragSetztAnderesFest
       (Wertung.oder (Wertung.ofBool (k.gewoehnlicherAufenthaltOesterreich || k.befreitDurchVerfahrenshilfe
@@ -255,11 +262,12 @@ def sicherheitZuLeisten (k : Kaeger57) : Wertung :=
 
 /-- **§ 58:** Der Beklagte kann auch dann Sicherheit verlangen, wenn der Kläger während des Rechtsstreits die Eigenschaft eines Inländers
 verliert oder die Voraussetzung wegfällt, unter der der Ausländer befreit war, und nicht ein zur Deckung ausreichender Teil des erhobenen
-Anspruchs unbestritten ist. `some true`: Verlangen möglich; `some false`: ein deckender Teil ist unbestritten; `none`: weder Verlust noch
-Wegfall, § 58 greift nicht.
+Anspruchs unbestritten ist. `some true`: Verlust oder Wegfall und kein deckender unbestrittener Teil: Verlangen nach § 58 möglich; `none`:
+sonst sagt § 58 nichts. Ein unbestrittener deckender Teil nimmt nur das „auch dann“ des § 58 weg; ob der Beklagte dann anderweitig, etwa nach
+§ 57, Sicherheit verlangen kann, regelt § 58 nicht (kein `some false`).
 @key p58/t1 -/
 def verlangenNachAenderung (verlustInlaender befreiungsgrundWeggefallen deckenderTeilUnbestritten : Bool) : Option Bool :=
-  if verlustInlaender || befreiungsgrundWeggefallen then some (!deckenderTeilUnbestritten) else none
+  if (verlustInlaender || befreiungsgrundWeggefallen) && !deckenderTeilUnbestritten then some true else none
 
 /-! ## § 59: Antrag -/
 
@@ -314,6 +322,8 @@ inductive Folge60 where
   | rechtsmittelGiltAlsZurueckgezogen
   /-- Wortlaut und Rechtsprechung (RS0036088) gehen verschieden aus. -/
   | offenWortlautGegenRechtsprechung
+  /-- Erlag oder Ansuchen am Tag des Beschlusses über die Zurücknahme: Die Reihenfolge innerhalb des Tages ist nicht bekannt. -/
+  | offenGleichtag
   deriving DecidableEq, Repr
 
 /-- Der Stand des Verfahrens nach dem Beschluss. -/
@@ -355,18 +365,27 @@ def folgeNachWortlaut (k : Fristkalender) (s : Stand60) : Folge60 :=
   else if s.imRechtsmittelverfahren then .rechtsmittelGiltAlsZurueckgezogen
   else .klageGiltAlsZurueckgenommen
 
+/-- Wurde genau am Tag `t` erlegt oder um die Eidestagsatzung angesucht? -/
+def erfuelltAm (s : Stand60) (t : Tag) : Bool :=
+  (match s.erlag with | some e => decide (e = t) | none => false) ||
+  (match s.ansuchenEid with | some e => decide (e = t) | none => false)
+
 /-- Der Ausgang nach RS0036088: Der Kläger kann bis zum Beschluss über die Zurücknahme noch erlegen oder anbieten (die Frist bleibt
-offen, solange nicht über den Antrag des Beklagten ausgesprochen wurde). -/
+offen, solange nicht über den Antrag des Beklagten ausgesprochen wurde). Am Tag des Beschlusses selbst ist unbekannt, ob der Erlag davor
+oder danach lag: `offenGleichtag` (wie bei § 54a am Tag der Vollstreckbarkeit). -/
 def folgeNachRechtsprechung (k : Fristkalender) (s : Stand60) : Folge60 :=
-  let ende := match s.beschlussZuruecknahme with
-    | some b => b
-    | none => max s.heute (fristEnde60 k s)
-  if erfuelltBis s ende then .erfuellt
-  else if s.heute ≤ fristEnde60 k s then .fristLaeuft
-  else if !s.einvernommen then .einvernehmungAusstehend
-  else if !s.antragBeklagter then .antragAusstehend
-  else if s.imRechtsmittelverfahren then .rechtsmittelGiltAlsZurueckgezogen
-  else .klageGiltAlsZurueckgenommen
+  let rest :=
+    if s.heute ≤ fristEnde60 k s then .fristLaeuft
+    else if !s.einvernommen then .einvernehmungAusstehend
+    else if !s.antragBeklagter then .antragAusstehend
+    else if s.imRechtsmittelverfahren then .rechtsmittelGiltAlsZurueckgezogen
+    else .klageGiltAlsZurueckgenommen
+  match s.beschlussZuruecknahme with
+  | some b =>
+    if erfuelltBis s (b - 1) then .erfuellt
+    else if erfuelltAm s b then .offenGleichtag
+    else rest
+  | none => if erfuelltBis s (max s.heute (fristEnde60 k s)) then .erfuellt else rest
 
 /-- **§ 60 Abs 1, Abs 2 Sätze 2 und 3, Abs 3:** Gibt dem Antrag statt, bestimmt das Gericht Betrag und Frist, binnen der zu erlegen oder die
 Unfähigkeit zum Erlag eidlich zu bekräftigen ist; der Kläger muss binnen der Frist um die Tagsatzung ansuchen; die Eidesleistung selbst
@@ -379,7 +398,8 @@ RS0036088 verschieden ausgehen, ist das Ergebnis offen.
 @key p60/abs3/satz2
 @key p60/abs3/satz3 -/
 def folge60 (k : Fristkalender) (s : Stand60) : Folge60 :=
-  if folgeNachWortlaut k s = folgeNachRechtsprechung k s then folgeNachWortlaut k s
+  if folgeNachRechtsprechung k s = .offenGleichtag then .offenGleichtag
+  else if folgeNachWortlaut k s = folgeNachRechtsprechung k s then folgeNachWortlaut k s
   else .offenWortlautGegenRechtsprechung
 
 /-! ## § 61: Wirkung des Antrags -/
@@ -402,7 +422,7 @@ def rekursGegenAnordnung : Bool := false
 /-! ## Sätze -/
 
 /-- § 56 Abs 1 und 2: Ohne Vereinbarung: Bargeld und mündelsichere Papiere ja; andere Papiere nur bei Ermangelung und genügender Deckung. -/
-def lageBasis : Lage56 := ⟨false, false, .ja, .ja, .nein, .ja⟩
+def lageBasis : Lage56 := ⟨false, false, .ja, .ja, .nein, .ja, true, true⟩
 
 theorem zulaessig56_abs1_beispiele :
     zulaessig56 .bargeld lageBasis = .ja ∧ zulaessig56 .muendelsichereWertpapiere lageBasis = .ja ∧
@@ -415,8 +435,12 @@ theorem zulaessig56_abs1_beispiele :
 
 /-- § 56 Abs 2: Einlagebuch nach Ermessen; Hypothek und Bürgen nur, wenn eine andere Art schwer beschaffbar ist. -/
 theorem zulaessig56_abs2_beispiele :
-    zulaessig56 .einlagebuch lageBasis = .ja ∧ zulaessig56 .einlagebuch { lageBasis with ermessenLaesstZu := .nein } = .nein ∧
-    zulaessig56 .hypothek lageBasis = .nein ∧ zulaessig56 .buergen lageBasis = .nein ∧ zulaessig56 .hypothek { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧
+    zulaessig56 .einlagebuch lageBasis = .ja ∧
+    zulaessig56 .muendelsichereWertpapiere { lageBasis with wertpapiereTauglich := false } = .nein ∧
+    zulaessig56 .andereBoersennotierteWertpapiere { lageBasis with keinBargeldOderMuendelsichere := true, wertpapiereTauglich := false } = .nein ∧ zulaessig56 .einlagebuch { lageBasis with ermessenLaesstZu := .nein } = .nein ∧
+    zulaessig56 .hypothek lageBasis = .nein ∧ zulaessig56 .buergen lageBasis = .nein ∧
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja, buergenGerichtsstandInland := false } = .nein ∧
+    zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧ zulaessig56 .hypothek { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧
     zulaessig56 .hypothek { lageBasis with andereArtSchwerBeschaffbar := .offen } = .offen ∧
     zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja } = .ja ∧
     zulaessig56 .buergen { lageBasis with andereArtSchwerBeschaffbar := .ja, buergenZahlungsfaehig := .nein } = .nein ∧
@@ -435,32 +459,32 @@ theorem papiere_und_pfandrecht :
     pfandrechtDurchErlag true = some true ∧ pfandrechtDurchErlag false = none := by decide
 
 /-- Ein ausländischer Kläger ohne Befreiung. -/
-def kaeger : Kaeger57 := ⟨true, .nein, false, .nein, .nein, .gewoehnlich, false⟩
+def klaeger : Klaeger57 := ⟨true, .nein, false, .nein, .nein, .gewoehnlich, false⟩
 
 /-- § 57: Alle Ausgänge: Ausländer ohne Befreiung: Sicherheit; jede Befreiung einzeln: nein; offene Befreiung: offen; feststehende Befreiung
 schlägt offene; Inländer: nein. -/
 theorem sicherheit_beispiele :
-    sicherheitZuLeisten kaeger = .ja ∧
-    sicherheitZuLeisten { kaeger with auslaender := false } = .nein ∧
-    sicherheitZuLeisten { kaeger with staatsvertragSetztAnderesFest := .ja } = .nein ∧
-    sicherheitZuLeisten { kaeger with gewoehnlicherAufenthaltOesterreich := true } = .nein ∧
-    sicherheitZuLeisten { kaeger with vollstreckungImAufenthaltsstaat := .ja } = .nein ∧
-    sicherheitZuLeisten { kaeger with hinreichendesInlandsvermoegen := .ja } = .nein ∧
-    sicherheitZuLeisten { kaeger with art := .ehestreitigkeit } = .nein ∧
-    sicherheitZuLeisten { kaeger with art := .mandatsverfahren } = .nein ∧
-    sicherheitZuLeisten { kaeger with art := .wechselverfahren } = .nein ∧
-    sicherheitZuLeisten { kaeger with art := .widerklage } = .nein ∧
-    sicherheitZuLeisten { kaeger with art := .aufforderungsklage } = .nein ∧
-    sicherheitZuLeisten { kaeger with befreitDurchVerfahrenshilfe := true } = .nein ∧
-    sicherheitZuLeisten { kaeger with vollstreckungImAufenthaltsstaat := .offen } = .offen ∧
-    sicherheitZuLeisten { kaeger with vollstreckungImAufenthaltsstaat := .offen, art := .widerklage } = .nein ∧
-    sicherheitZuLeisten { kaeger with staatsvertragSetztAnderesFest := .offen, hinreichendesInlandsvermoegen := .ja } = .nein := by
+    sicherheitZuLeisten klaeger = .ja ∧
+    sicherheitZuLeisten { klaeger with auslaender := false } = .nein ∧
+    sicherheitZuLeisten { klaeger with staatsvertragSetztAnderesFest := .ja } = .nein ∧
+    sicherheitZuLeisten { klaeger with gewoehnlicherAufenthaltOesterreich := true } = .nein ∧
+    sicherheitZuLeisten { klaeger with vollstreckungImAufenthaltsstaat := .ja } = .nein ∧
+    sicherheitZuLeisten { klaeger with hinreichendesInlandsvermoegen := .ja } = .nein ∧
+    sicherheitZuLeisten { klaeger with art := .ehestreitigkeit } = .nein ∧
+    sicherheitZuLeisten { klaeger with art := .mandatsverfahren } = .nein ∧
+    sicherheitZuLeisten { klaeger with art := .wechselverfahren } = .nein ∧
+    sicherheitZuLeisten { klaeger with art := .widerklage } = .nein ∧
+    sicherheitZuLeisten { klaeger with art := .aufforderungsklage } = .nein ∧
+    sicherheitZuLeisten { klaeger with befreitDurchVerfahrenshilfe := true } = .nein ∧
+    sicherheitZuLeisten { klaeger with vollstreckungImAufenthaltsstaat := .offen } = .offen ∧
+    sicherheitZuLeisten { klaeger with vollstreckungImAufenthaltsstaat := .offen, art := .widerklage } = .nein ∧
+    sicherheitZuLeisten { klaeger with staatsvertragSetztAnderesFest := .offen, hinreichendesInlandsvermoegen := .ja } = .nein := by
   decide
 
-/-- § 58: Alle Ausgänge. -/
+/-- § 58: Alle Ausgänge; ein unbestrittener deckender Teil nimmt § 58 weg, ohne dass § 58 das Verlangen sonst verneint (`none`). -/
 theorem aenderung_beispiele :
     verlangenNachAenderung true false false = some true ∧ verlangenNachAenderung false true false = some true ∧
-    verlangenNachAenderung true true true = some false ∧ verlangenNachAenderung false false false = none ∧
+    verlangenNachAenderung true true true = none ∧ verlangenNachAenderung false false false = none ∧
     verlangenNachAenderung false false true = none := by decide
 
 /-- § 59 Abs 1, beidseitig: Der Antrag vor dem Vorbringen und der Verhandlung ist zeitgerecht, gleichzeitig oder danach nicht; in den Fällen
@@ -474,29 +498,37 @@ theorem antrag_inhalt :
     antragNennHoehe (some 100000) = true ∧ antragNennHoehe none = false ∧ antragFormgerecht (some 5) = some true ∧
     antragFormgerecht none = none ∧ entscheidungsform = .beschluss := by decide
 
-/-- § 60 Abs 2 Satz 1: Die Kosten der Widerklage ändern die Sicherheitssumme nicht. -/
+/-- Dokumentationssatz zu § 60 Abs 2 Satz 1: Die Kosten der Widerklage gehen in die Sicherheitssumme nicht ein; der Satz folgt aus der Definition
+(der Parameter wird nicht benutzt) und beweist nichts über das Gesetz. -/
 theorem widerklage_unerheblich (v w w' : Nat) : sicherheitssumme v w = sicherheitssumme v w' := rfl
 
-/-- Ein Stand: Beschluss zugestellt am Montag, 7. 12. 2026 (Tag), Frist 14 Tage (Ende Montag, 21. 12.). -/
+/-- Ein Stand: Beschluss zugestellt am Dienstag, 8. 12. 2026, Frist 14 Tage (Ende Dienstag, 22. 12., ein Werktag), heute Mittwoch, 23. 12. -/
 def stand : Stand60 :=
-  ⟨tagNr 2026 12 7, 14, tagNr 2026 12 22, none, none, true, true, false, none⟩
+  ⟨tagNr 2026 12 8, 14, tagNr 2026 12 23, none, none, true, true, false, none⟩
 
 /-- § 60 Abs 3: Die Ausgänge: Frist läuft, erfüllt (Erlag, Ansuchen), einvernehmungs- und antragsabhängige Folgen, Klage gilt als
-zurückgenommen, Rechtsmittel als zurückgezogen; Wortlaut gegen Rechtsprechung: offen. -/
+zurückgenommen, Rechtsmittel als zurückgezogen; Wortlaut gegen Rechtsprechung: offen; am Tag des Beschlusses: offen (Gleichtag). -/
 theorem folge60_beispiele :
-    fristEnde60 kalender2026 stand = tagNr 2026 12 21 ∧
-    folge60 kalender2026 { stand with heute := tagNr 2026 12 21 } = .fristLaeuft ∧
+    fristEnde60 kalender2026 stand = tagNr 2026 12 22 ∧
+    folge60 kalender2026 { stand with heute := tagNr 2026 12 22 } = .fristLaeuft ∧
     folge60 kalender2026 stand = .klageGiltAlsZurueckgenommen ∧
     folge60 kalender2026 { stand with imRechtsmittelverfahren := true } = .rechtsmittelGiltAlsZurueckgezogen ∧
     folge60 kalender2026 { stand with einvernommen := false } = .einvernehmungAusstehend ∧
     folge60 kalender2026 { stand with antragBeklagter := false } = .antragAusstehend ∧
-    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 21) } = .erfuellt ∧
-    folge60 kalender2026 { stand with ansuchenEid := some (tagNr 2026 12 21) } = .erfuellt ∧
-    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 22) } = .offenWortlautGegenRechtsprechung ∧
-    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 22), beschlussZuruecknahme := some (tagNr 2026 12 22) } =
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 22) } = .erfuellt ∧
+    folge60 kalender2026 { stand with ansuchenEid := some (tagNr 2026 12 22) } = .erfuellt ∧
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 23) } = .offenWortlautGegenRechtsprechung ∧
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 23), beschlussZuruecknahme := some (tagNr 2026 12 24) } =
       .offenWortlautGegenRechtsprechung ∧
-    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 23), beschlussZuruecknahme := some (tagNr 2026 12 22) } =
-      .klageGiltAlsZurueckgenommen := by decide
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 23), beschlussZuruecknahme := some (tagNr 2026 12 23) } =
+      .offenGleichtag ∧
+    folge60 kalender2026 { stand with ansuchenEid := some (tagNr 2026 12 23), beschlussZuruecknahme := some (tagNr 2026 12 23) } =
+      .offenGleichtag ∧
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 24), beschlussZuruecknahme := some (tagNr 2026 12 23) } =
+      .klageGiltAlsZurueckgenommen ∧
+    folge60 kalender2026 { stand with beschlussZuruecknahme := some (tagNr 2026 12 23) } = .klageGiltAlsZurueckgenommen ∧
+    folge60 kalender2026 { stand with erlag := some (tagNr 2026 12 22), beschlussZuruecknahme := some (tagNr 2026 12 24), heute := tagNr 2026 12 24 } =
+      .erfuellt := by decide
 
 /-- § 60 Abs 3: Fällt das Ende der Frist auf einen Sonntag, rückt es nach § 126 Abs 2 auf den Montag: Zustellung Freitag, 4. 12.; 16 Tage
 später Sonntag, 20. 12.; der Erlag am Montag, 21. 12., ist rechtzeitig. -/

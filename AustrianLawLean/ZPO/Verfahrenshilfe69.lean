@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Erschleichen der Verfahrenshilfe, Einhebung beim Gegner und Verfahren (§§ 69, 70, 72 ZPO)
@@ -49,8 +50,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (3 Tre
 
 * **Verhältnis der doppelten Gerichtsgebühren zur Nachzahlung (§ 69 Satz 2):** Der Text sagt „vorbehaltlich der Nachzahlungspflicht der Partei (§ 68 Abs. 2)“; ob Beträge, die nach § 68 Abs 2 zu entrichten sind, auf die doppelte Gebühr angerechnet werden, sagt er nicht. `doppelteGebuehren` rechnet nur das Doppelte.
 * **Verschiebung der Vierwochenfrist (§ 70 Satz 3):** Der Text sagt nicht, ob § 126 Abs 2 auf diese Frist des Gerichts anzuwenden ist; zwischen dem rechnerischen und dem verschobenen Ende ist das Ergebnis `offen` (`revisor_wochenende`).
-* **Zustellung des Rekurses an den Gegner (§ 72 Abs 2a Satz 1):** Der Vorbehalt „vorbehaltlich des § 65 Abs. 2“ sagt nicht, was gilt, solange dem Gegner die Klage nicht zugestellt ist; das Modell liefert dort `offen` (`zustellung_beispiele`).
-* **Rekursrecht des Antragstellers (§ 72 Abs 2 Satz 1):** Der Satz nennt nur „auch dem Gegner sowie dem Revisor“; für den Antragsteller liefert das Modell `offen`.
+* **Zustellung des Rekurses an den Gegner (§ 72 Abs 2a Satz 1):** Der Vorbehalt „vorbehaltlich des § 65 Abs. 2“ sagt nicht, was gilt, solange dem Gegner die Klage nicht zugestellt ist; das Modell liefert dort `Ausgang.nichtGeregelt` (`zustellung_beispiele`).
+* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner die Notfristen im Rekursverfahren. Ob die Frist zur Rekursbeantwortung nach § 72 Abs 2a Satz 2 eine Notfrist ist und daher gehemmt wird, sagt § 72 nicht; `rekursbeantwortungEnde` rechnet ohne Hemmung, ebenso die Vierwochenfrist des § 70 Satz 3 (keine Rechtsmittelfrist).
+* **Rekursrecht des Antragstellers (§ 72 Abs 2 Satz 1):** Der Satz nennt nur „auch dem Gegner sowie dem Revisor“; für den Antragsteller liefert das Modell `Ausgang.nichtGeregelt` (das „auch“ setzt sein Rekursrecht voraus; es folgt aus den allgemeinen Vorschriften).
 
 ## Befunde
 
@@ -65,7 +67,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (3 Tre
 
 ## Mutationstest
 
-`tools/mutiere.py`: 65 Mutanten, 61 gültig, 58 getötet, 3 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`und` in `mutwillensstrafeZuVerhaengen` und Ereignis und Tage in `revisorMussBeantragen` und `rekursbeantwortungEnde` (gleiche Summe). `beigebung_aendert_nichts` hatte keinen brechenden Mutanten, weil `festzusetzenderAnwaltsaufwand` den Parameter nicht benutzt (gewollt, § 70 Satz 4) und `antragNach68Vorbehalten` keinen gültigen Mutanten hat; Handmutanten (Beigebung kürzt auf 0; Ergebnis `.offen`) sind getötet.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 58 Mutanten, 54 gültig, 51 getötet, 3 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`und` in `mutwillensstrafeZuVerhaengen` und Ereignis und Tage in `revisorMussBeantragen` und `rekursbeantwortungEnde` (gleiche Summe). `beigebung_aendert_nichts` ist ein Dokumentationssatz (der Parameter wird nicht benutzt) und hat keinen brechenden Mutanten; `festzusetzenderAnwaltsaufwand`, `rekursZu` und `antragNach68Vorbehalten` haben keinen gültigen Mutanten; Handmutanten (Beigebung kürzt auf 0; `.nichtGeregelt` statt `.besteht`) sind getötet.
 
 ## Nicht modelliert
 
@@ -77,6 +79,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ZPO.Verfahrenshilfe69
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde tagesfristEndeOffen)
@@ -149,29 +152,29 @@ muss (`none`).
 def ohneVerhandlungZuFassen (gerichtHaeltVerhandlungFuerErforderlich : Bool) : Option Bool :=
   if gerichtHaeltVerhandlungFuerErforderlich then none else some true
 
-/-- **§ 72 Abs 2 Satz 1:** Gegen die Beschlüsse steht auch dem Gegner sowie dem Revisor der Rekurs zu. Für den Antragsteller sagt § 72 nichts (`offen`;
-sein Rekursrecht folgt aus anderen Vorschriften).
+/-- **§ 72 Abs 2 Satz 1:** Gegen die Beschlüsse steht auch dem Gegner sowie dem Revisor der Rekurs zu (`besteht`). Für den Antragsteller ordnet § 72
+nichts an (`nichtGeregelt`): Das „auch“ setzt sein Rekursrecht voraus, das aus den allgemeinen Vorschriften folgt (Verweis), nicht aus diesem Satz.
 @key p72/abs2/satz1 -/
-def rekursZu (r : Rolle) : Wertung :=
+def rekursZu (r : Rolle) : Ausgang :=
   match r with
-  | .gegner => .ja
-  | .revisor => .ja
-  | .antragsteller => .offen
+  | .gegner => .besteht
+  | .revisor => .besteht
+  | .antragsteller => .nichtGeregelt
 
-/-- **§ 72 Abs 2 Satz 2:** Das Recht, einen Antrag nach § 68 Abs 1 oder 2 zu stellen, bleibt dem Gegner und dem Revisor vorbehalten (`ja`); für den
-Antragsteller sagt der Satz nichts (`offen`).
+/-- **§ 72 Abs 2 Satz 2:** Das Recht, einen Antrag nach § 68 Abs 1 oder 2 zu stellen, bleibt dem Gegner und dem Revisor vorbehalten (`besteht`); für
+den Antragsteller sagt der Satz nichts (`nichtGeregelt`).
 @key p72/abs2/satz2 -/
-def antragNach68Vorbehalten (r : Rolle) : Wertung := rekursZu r
+def antragNach68Vorbehalten (r : Rolle) : Ausgang := rekursZu r
 
 /-- **§ 72 Abs 2a Satz 1:** Ein Rekurs ist, vorbehaltlich des § 65 Abs 2, den Parteien und dem Revisor zuzustellen: dem Revisor und dem
-Antragsteller ja; dem Gegner nur, wenn ihm die Klage schon zugestellt ist (Vorbehalt § 65 Abs 2, der Beschluss geht dem Gegner nicht vor der
-Klage zu); sonst sagt der Vorbehalt nicht, was gilt (`offen`).
+Antragsteller ja (`besteht`); dem Gegner nur, wenn ihm die Klage schon zugestellt ist (Vorbehalt § 65 Abs 2, der Beschluss geht dem Gegner nicht
+vor der Klage zu); sonst sagt der Vorbehalt nicht, was gilt (`nichtGeregelt`).
 @key p72/abs2a/satz1 -/
-def rekursZuzustellen (empfaenger : Rolle) (klageDemGegnerZugestellt : Bool) : Wertung :=
+def rekursZuzustellen (empfaenger : Rolle) (klageDemGegnerZugestellt : Bool) : Ausgang :=
   match empfaenger with
-  | .revisor => .ja
-  | .antragsteller => .ja
-  | .gegner => if klageDemGegnerZugestellt then .ja else .offen
+  | .revisor => .besteht
+  | .antragsteller => .besteht
+  | .gegner => if klageDemGegnerZugestellt then .besteht else .nichtGeregelt
 
 /-- **§ 72 Abs 2a Satz 2:** Die Beteiligten können binnen 14 Tagen ab Zustellung des Rekurses eine Rekursbeantwortung einbringen: das Ende der
 Frist (§ 125 Abs 1, § 126 Abs 2).
@@ -184,7 +187,7 @@ def rekursbeantwortungRechtzeitig (k : Fristkalender) (zustellung tag : Tag) : B
 /-- **§ 72 Abs 3 Satz 1:** Einer Vertretung durch Rechtsanwälte bedürfen die Parteien bei den nach diesem Titel bei Gericht vorzunehmenden Handlungen
 auch im Anwaltsprozess nicht.
 @key p72/abs3/satz1 -/
-def anwaltspflichtBeiHandlungenNachTitel (_anwaltsprozess : Bool) : Bool := false
+def anwaltspflichtBeiHandlungenNachTitel : Bool := false
 
 /-- Die Handlungen, deren Erklärung zu Protokoll § 72 Abs 3 Satz 2 regelt. -/
 inductive Handlung72 where
@@ -241,20 +244,22 @@ theorem revisor_wochenende :
     revisorMussBeantragen kalender2026 (tagNr 2026 11 22) (tagNr 2026 12 20) none = .nein ∧
     revisorMussBeantragen kalender2026 (tagNr 2026 11 22) (tagNr 2026 12 22) none = .ja := by decide
 
-/-- § 70 Satz 4: Die Beigebung ändert den festzusetzenden Aufwand nicht. -/
+/-- Dokumentationssatz zu § 70 Satz 4: Die Beigebung ändert den festzusetzenden Aufwand nicht; der Satz folgt aus der Definition (der Parameter wird
+nicht benutzt) und beweist nichts über das Gesetz. -/
 theorem beigebung_aendert_nichts (b b' : Bool) (t : Nat) : festzusetzenderAnwaltsaufwand b t = festzusetzenderAnwaltsaufwand b' t := rfl
 
 /-- § 72 Abs 1 und 2: Alle Ausgänge. -/
 theorem abs72_1_2_beispiele :
     ohneVerhandlungZuFassen false = some true ∧ ohneVerhandlungZuFassen true = none ∧
-    rekursZu .gegner = .ja ∧ rekursZu .revisor = .ja ∧ rekursZu .antragsteller = .offen ∧
-    antragNach68Vorbehalten .gegner = .ja ∧ antragNach68Vorbehalten .revisor = .ja ∧ antragNach68Vorbehalten .antragsteller = .offen := by
+    rekursZu .gegner = .besteht ∧ rekursZu .revisor = .besteht ∧ rekursZu .antragsteller = .nichtGeregelt ∧
+    antragNach68Vorbehalten .gegner = .besteht ∧ antragNach68Vorbehalten .revisor = .besteht ∧
+    antragNach68Vorbehalten .antragsteller = .nichtGeregelt := by
   decide
 
 /-- § 72 Abs 2a Satz 1: Alle Ausgänge. -/
 theorem zustellung_beispiele :
-    rekursZuzustellen .revisor false = .ja ∧ rekursZuzustellen .antragsteller false = .ja ∧
-    rekursZuzustellen .gegner true = .ja ∧ rekursZuzustellen .gegner false = .offen := by decide
+    rekursZuzustellen .revisor false = .besteht ∧ rekursZuzustellen .antragsteller false = .besteht ∧
+    rekursZuzustellen .gegner true = .besteht ∧ rekursZuzustellen .gegner false = .nichtGeregelt := by decide
 
 /-- § 72 Abs 2a Satz 2: Zustellung des Rekurses Montag, 7. 12. 2026: Ende Montag, 21. 12.; am Ende rechtzeitig, am Tag danach nicht; fällt das
 Ende auf einen Werktag (Zustellung Freitag, 4. 12.: Ende Freitag, 18. 12.), rückt es nicht. -/
@@ -272,7 +277,7 @@ theorem rekursbeantwortung_verschoben :
 
 /-- § 72 Abs 3: Kein Anwaltszwang, Protokoll nur für die genannten Handlungen, kein Kostenersatz. -/
 theorem abs72_3_beispiele :
-    anwaltspflichtBeiHandlungenNachTitel true = false ∧ anwaltspflichtBeiHandlungenNachTitel false = false ∧
+    anwaltspflichtBeiHandlungenNachTitel = false ∧
     zuProtokollBeiGerichtshof .rekursGegenBeschlussUeberVerfahrenshilfe = some true ∧
     zuProtokollBeiGerichtshof .rekursbeantwortung = some true ∧ zuProtokollBeiGerichtshof .andere = none ∧
     kostenersatzFindetStatt72 = false := by decide

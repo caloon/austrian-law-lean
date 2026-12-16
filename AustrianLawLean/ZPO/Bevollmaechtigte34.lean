@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ZPO.Auktorbenennung
 
 /-!
 # Prozessvollmacht, Vollmachtsmangel und einstweilige Zulassung (§§ 34 bis 39 ZPO)
@@ -114,12 +115,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 34 (11 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 85 Mutanten, 79 gültig, 76 getötet, 3 überlebt, 6 ungültig. Die Überlebenden sind gleichwertig: (1) `tagesfristEnde` setzt den Karfreitag-Schalter von `Regel.zpo126.verschiebe` auf `true` (er wirkt nur bei Art 5 EuFrÜb, nicht bei § 126 ZPO); (2) `endeBefugnisNachKuendigung` vertauscht Ereignis und Tage (die Summe ist gleich); (3) `fristEndeNachVerlaengerung` ändert den Zweig `max`/`min`, der wegen `fristVerlaengerbar37 = false` nie erreicht wird. `partei_regel_beispiele` hatte keinen brechenden Mutanten (`parteiregelGiltFuerBevollmaechtigte` hat keinen gültigen Mutanten, nur eine Verneinung); Handmutant `gesetzUnterscheidet` statt `nicht gesetzUnterscheidet`: getötet von `partei_regel_beispiele`. `tagesfrist_heiliger_abend` und ein Fall in `erledigung37_beispiele` wurden nach dem ersten Lauf ergänzt und töten die Mutanten des 24. Dezembers und von `| some _, none`.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 86 Mutanten, 80 gültig, 77 getötet, 3 überlebt, 6 ungültig. Die Überlebenden sind gleichwertig: (1) `tagesfristEnde` setzt den Karfreitag-Schalter von `Regel.zpo126.verschiebe` auf `true` (er wirkt nur bei Art 5 EuFrÜb, nicht bei § 126 ZPO; `tagesfristEnde_ist_zpo126_ende` beweist, dass das Ende davon unabhängig ist); (2) `endeBefugnisNachKuendigung` vertauscht Ereignis und Tage (die Summe ist gleich); (3) `fristEndeNachVerlaengerung` ändert den Zweig `max`/`min`, der wegen `fristVerlaengerbar37 = false` nie erreicht wird. Ohne brechenden Mutanten sind `zustellung_der_anzeige_wie_paragraph25` und `partei_regel_beispiele`, weil `zustellungDerAnzeige` (eine einzige Konstante) und `parteiregelGiltFuerBevollmaechtigte` keinen gültigen Mutanten haben; Handmutanten (`.nichtGeregelt` statt `.besteht`; `gesetzUnterscheidet` statt `nicht gesetzUnterscheidet`) sind getötet.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p36/abs1/satz3: Verweis auf § 25 ZPO (liegt nicht in diesem Paket); der Text „In Bezug auf diese Zustellung gilt die Vorschrift des §. 25.“ ist im RIS durch den Punkt nach „§“ in die Sätze 3 und 4 geteilt (Satzzählung des Textes, kein Inhalt). Die Wirksamkeitsprüfung `wirksamGegenueberGegner` verlangt Zustellung des Schriftsatzes, die Zustellungsregeln selbst sind hier nicht modelliert.
-* @nicht-modelliert p36/abs1/satz4: Rest des Verweises „25.“ (siehe Satz 3).
+* Die Zustellungsregeln des § 25 selbst (Senatsbeschluss, Schriftsätze der §§ 18, 21, 22) stehen in `Auktorbenennung`; hier ist nur der Verweis des § 36 Abs 1 als `zustellungDerAnzeige` geführt.
 * Rechtsprechung zu Zustellungen an mehrere Bevollmächtigte, zur Heilung und zur Vollmachtsform (Gemeinden, juristische Personen): nur zitiert (siehe oben).
 
 Keine Rechtsauskunft. Siehe README.
@@ -130,6 +130,7 @@ namespace AustrianLawLean.ZPO.Bevollmaechtigte34
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Fristbausteine (§§ 125, 126 ZPO), von den späteren Modulen dieses Pakets mitverwendet -/
 
@@ -148,6 +149,14 @@ wenn beide Lesarten übereinstimmen, sonst `offen` zwischen dem rechnerischen En
 def tagesfristEndeOffen (k : Fristkalender) (ereignis : Tag) (tage : Nat) : Ende :=
   Ende.aus (tagesfristRechnerisch ereignis tage) (tagesfristEnde k ereignis tage)
 
+/-- Der Baustein ist kein eigenes Fristrecht: `tagesfristEnde` ist das Ende, das `Grundlagen.Fristende` für `Regel.zpo126` liefert. Bei
+`Regel.zpo126` hat der Karfreitag-Schalter keine Wirkung, deshalb steht das Ende auch bei offener Notifikation fest (`.am`). -/
+theorem tagesfristEnde_ist_zpo126_ende (k : Fristkalender) (e n : Tag) :
+    Regel.zpo126.ende k (e + n) = .am (tagesfristEnde k e n) := by
+  have hf : Regel.zpo126.frei k true = Regel.zpo126.frei k false := rfl
+  unfold Regel.ende tagesfristEnde
+  cases h : k.karfreitagNotifiziert <;> simp [Regel.verschiebe, hf, Ende.aus]
+
 /-! ## § 34: Wirkung der Prozesshandlungen des Bevollmächtigten -/
 
 /-- Eine Prozesshandlung, die ein Bevollmächtigter für die Partei vornimmt (alle Felder Pflichtfelder). -/
@@ -156,9 +165,10 @@ structure Handlung34 where
   aufGrundProzessvollmacht : Bool
   /-- Die Handlung ist ein Geständnis oder eine andere tatsächliche Erklärung. -/
   tatsaechlicheErklaerung : Bool
-  /-- Die miterschienene Partei hat die Erklärung sofort widerrufen oder berichtigt (setzt voraus, dass die Partei
-  miterschienen ist). -/
-  sofortVonMiterschienenerParteiWiderrufenOderBerichtigt : Bool
+  /-- Die Partei ist mit dem Bevollmächtigten erschienen. -/
+  parteiMiterschienen : Bool
+  /-- Die Partei hat die Erklärung sofort widerrufen oder berichtigt (wirkt nur, wenn sie miterschienen ist). -/
+  sofortWiderrufenOderBerichtigt : Bool
   deriving DecidableEq, Repr
 
 /-- Wirkung einer Handlung im Verhältnis zur Gegenpartei. -/
@@ -180,7 +190,7 @@ und wirkt daher (Annahme: ganz oder gar nicht, der Teilumfang des „insoweit“
 @key p34/t1/satz2 -/
 def wirkung34 (h : Handlung34) : Wirkung34 :=
   if !h.aufGrundProzessvollmacht then .nichtGeregelt
-  else if h.tatsaechlicheErklaerung && h.sofortVonMiterschienenerParteiWiderrufenOderBerichtigt then .durchWiderrufBeseitigt
+  else if h.tatsaechlicheErklaerung && h.parteiMiterschienen && h.sofortWiderrufenOderBerichtigt then .durchWiderrufBeseitigt
   else .wieParteiSelbst
 
 /-! ## § 35: Fortbestand der Prozessvollmacht -/
@@ -273,12 +283,23 @@ def wirksamNachRechtsprechung (bezirksgerichtlichOhneAnwalt : Bool) (a : Aufhebu
 
 /-- **Wirksamkeit der Aufhebung gegenüber dem Gegner** (§ 36 Abs 1): `ja` und `nein`, wenn Wortlaut und Rechtsprechungslesart
 übereinstimmen, `offen` dazwischen (Anzeige durch Protokoll).
-@key p36/abs1/satz3
-@key p36/abs1/satz4 -/
+@key p36/abs1/satz2 -/
 def wirksamGegenueberGegner (bezirksgerichtlichOhneAnwalt : Bool) (a : Aufhebung36) : Wertung :=
   if wirksamNachWortlaut a = wirksamNachRechtsprechung bezirksgerichtlichOhneAnwalt a then
     Wertung.ofBool (wirksamNachWortlaut a)
   else .offen
+
+/-- **§ 36 Abs 1 Satz 3 und 4:** „In Bezug auf diese Zustellung gilt die Vorschrift des §. 25.“ (im RIS durch den Punkt nach „§“ in zwei Sätze
+geteilt). Für die Zustellung des Schriftsatzes der Anzeige verfügt der Vorsitzende die Zustellung ohne vorgängige Beschlussfassung des
+Senates (`besteht`), wie § 25 es für die in den §§ 18, 21 und 22 bezeichneten Schriftsätze sagt (`Auktorbenennung.vorsitzenderVerfuegtZustellung`).
+@key p36/abs1/satz3
+@key p36/abs1/satz4 -/
+def zustellungDerAnzeige : Ausgang := .besteht
+
+/-- Der Verweis des § 36 Abs 1 auf § 25 führt zu demselben Ausgang wie die Zustellung der Schriftsätze, die § 25 nennt. -/
+theorem zustellung_der_anzeige_wie_paragraph25 :
+    zustellungDerAnzeige = Auktorbenennung.vorsitzenderVerfuegtZustellung .auktorAufforderung ∧
+    zustellungDerAnzeige = Auktorbenennung.vorsitzenderVerfuegtZustellung .nebenintervention := by decide
 
 /-- **§ 36 Abs 2:** Das Ende der vierzehn Tage, die der Bevollmächtigte nach der Kündigung noch berechtigt und verpflichtet ist.
 Ob § 126 Abs 2 auf diesen Zeitraum angewendet wird (er ist keine Frist, in der eine Handlung vorzunehmen ist), sagt der Text nicht;
@@ -287,8 +308,9 @@ beide Lesarten werden gerechnet.
 def endeBefugnisNachKuendigung (k : Fristkalender) (kuendigung : Tag) : Ende :=
   tagesfristEndeOffen k kuendigung 14
 
-/-- Ist der Bevollmächtigte am Tag `heute` (nicht vor der Kündigung) noch berechtigt und verpflichtet zu handeln? Die Befugnis
-besteht nur, soweit es nötig ist, um den Vollmachtgeber vor Rechtsnachteilen zu schützen (Wertung). -/
+/-- Ist der Bevollmächtigte nach § 36 Abs 2 (Innenverhältnis; das Außenverhältnis zum Gegner regelt `wirksamGegenueberGegner`, Abs 1) am
+Tag `heute` (nicht vor der Kündigung) noch berechtigt und verpflichtet zu handeln? `nein` nach dem vierzehnten Tag sagt nur, dass Abs 2
+ihn nicht mehr berechtigt; die Wirksamkeit gegenüber dem Gegner bleibt bis zur Anzeige davon unberührt. Die Befugnis besteht nur, soweit es nötig ist, um den Vollmachtgeber vor Rechtsnachteilen zu schützen (Wertung). -/
 def befugtNachKuendigung (k : Fristkalender) (kuendigung heute : Tag) (zumSchutzNoetig : Wertung) : Wertung :=
   Wertung.und ((endeBefugnisNachKuendigung k kuendigung).rechtzeitig heute) zumSchutzNoetig
 
@@ -423,28 +445,30 @@ def abgesondertAnfechtbar : Beschluss38 → Option Bool
 /-! ## § 39: Bestimmungen über die Parteien gelten auch für Bevollmächtigte -/
 
 /-- **§ 39:** Soweit das Gesetz nicht unterscheidet, gelten die Bestimmungen über die Parteien auch für die Bevollmächtigten.
-Ob eine Bestimmung zwischen Partei und Bevollmächtigtem unterscheidet, ist Auslegungsfrage (Wertung).
+Ob eine Bestimmung zwischen Partei und Bevollmächtigtem unterscheidet, ist Auslegungsfrage (Wertung). Unterscheidet das Gesetz, sagt § 39
+nichts (`nichtGeregelt`, kein Umkehrschluss), wie bei § 5 (`Prozessfaehigkeit.giltAuchFuerVertreter`).
 @key p39/t1 -/
-def parteiregelGiltFuerBevollmaechtigte (gesetzUnterscheidet : Wertung) : Wertung :=
-  Wertung.nicht gesetzUnterscheidet
+def parteiregelGiltFuerBevollmaechtigte (gesetzUnterscheidet : Wertung) : Ausgang :=
+  Ausgang.ausWertung (Wertung.nicht gesetzUnterscheidet)
 
 /-! ## Sätze -/
 
 /-- § 34 Satz 1: Eine Handlung auf Grund einer Prozessvollmacht, die keine tatsächliche Erklärung ist, wirkt wie die der Partei,
 auch wenn die Partei etwas widerruft. -/
 theorem handlung_wirkt_wie_partei (w : Bool) :
-    wirkung34 ⟨true, false, w⟩ = .wieParteiSelbst := by
+    wirkung34 ⟨true, false, true, w⟩ = .wieParteiSelbst := by
   cases w <;> rfl
 
 /-- § 34 Satz 2: Das sofortige Widerrufen oder Berichtigen durch die miterschienene Partei nimmt der tatsächlichen Erklärung die
 Wirkung, ohne Widerruf bleibt sie wirksam. -/
 theorem widerruf_nur_bei_tatsaechlicher_erklaerung :
-    wirkung34 ⟨true, true, true⟩ = .durchWiderrufBeseitigt ∧
-    wirkung34 ⟨true, true, false⟩ = .wieParteiSelbst ∧
-    wirkung34 ⟨true, false, true⟩ = .wieParteiSelbst := by decide
+    wirkung34 ⟨true, true, true, true⟩ = .durchWiderrufBeseitigt ∧
+    wirkung34 ⟨true, true, true, false⟩ = .wieParteiSelbst ∧
+    wirkung34 ⟨true, false, true, true⟩ = .wieParteiSelbst ∧
+    wirkung34 ⟨true, true, false, true⟩ = .wieParteiSelbst := by decide
 
 /-- § 34: Ohne Prozessvollmacht trifft die Bestimmung nichts, auch wenn widerrufen wird. -/
-theorem ohne_vollmacht_nicht_geregelt (t w : Bool) : wirkung34 ⟨false, t, w⟩ = .nichtGeregelt := by
+theorem ohne_vollmacht_nicht_geregelt (t m w : Bool) : wirkung34 ⟨false, t, m, w⟩ = .nichtGeregelt := by
   simp [wirkung34]
 
 /-- § 35 Abs 1: Tod, Verlust der Prozessfähigkeit und Wechsel des gesetzlichen Vertreters heben die Vollmacht nicht auf; für
@@ -567,10 +591,10 @@ theorem innehalten_oder_vorgehen (f h : Tag) (n : Option Tag) :
 theorem abs3_beispiele :
     abgesondertAnfechtbar .zulassungOderAnordnung = some false ∧ abgesondertAnfechtbar .ersatzKostenUndSchaeden = none := by decide
 
-/-- § 39: Unterscheidet das Gesetz nicht, gilt die Parteiregel auch für den Bevollmächtigten; unterscheidet es, nicht; ist es
+/-- § 39: Unterscheidet das Gesetz nicht, gilt die Parteiregel auch für den Bevollmächtigten; unterscheidet es, sagt § 39 nichts; ist es
 offen, bleibt es offen. -/
 theorem partei_regel_beispiele :
-    parteiregelGiltFuerBevollmaechtigte .nein = .ja ∧ parteiregelGiltFuerBevollmaechtigte .ja = .nein ∧
+    parteiregelGiltFuerBevollmaechtigte .nein = .besteht ∧ parteiregelGiltFuerBevollmaechtigte .ja = .nichtGeregelt ∧
     parteiregelGiltFuerBevollmaechtigte .offen = .offen := by decide
 
 /-- § 126 Abs 2 ZPO (anders als § 33 Abs 2 AVG): Der 24. Dezember verschiebt das Fristende nicht. Eine 14-Tage-Frist ab Donnerstag, 10. 12. 2026

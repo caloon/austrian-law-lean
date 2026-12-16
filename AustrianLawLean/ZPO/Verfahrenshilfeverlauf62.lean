@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Verfahrenshilfe
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Ergänzung der Sicherheit, Verfahrenshilfe-Verlauf und Entziehung (§§ 62, 64a, 64b, 65, 67, 68 ZPO)
@@ -90,6 +91,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 62 (11 Tr
 **Wortlautfragen, nicht entschieden:**
 
 * **Beschluss kommt nach Fristablauf (§ 68 Abs 4 Satz 2):** Der Text sagt, die Zustellung „unterbricht den Lauf“ der Frist; ob eine schon abgelaufene Frist wieder anläuft, sagt er nicht. Das Modell unterbricht nur eine noch laufende Frist (`fristEnde68`).
+* **Hemmung der Notfristen (§ 222 ZPO):** § 222 Abs 1 hemmt zwischen dem 15. Juli und dem 17. August sowie dem 24. Dezember und dem 6. Jänner die Notfristen im Berufungs-, Revisions- und Rekursverfahren. Die Fristen nach § 68 Abs 4 Satz 2 (Beantwortung der Klage, Rechtsmittel gegen andere Entscheidungen) können Notfristen im Rechtsmittelverfahren sein; `fristEnde68` rechnet ohne Hemmung. Eine Frist, die in einen dieser Zeiträume fällt, endet daher in der Wirklichkeit später als gerechnet.
 * **Jahr in § 68 Abs 1a:** Ob die Jahresfrist nach § 126 Abs 2 verschoben wird, sagt der Text nicht; zwischen dem rechnerischen und dem verschobenen Tag ist das Ergebnis `offen` (`ueberpruefung_wochenende`).
 * **Voraussetzungen des § 63 bei § 64b:** Der Satz sagt, die Verfahrenshilfe „wird gewährt“, und nennt die Bedürftigkeit nicht; das Modell sagt `some true` ohne Prüfung des § 63 und lässt die Frage offen (`verfahrenshilfeNachbarrecht`).
 
@@ -108,7 +110,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 62 (11 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 104 Mutanten, 100 gültig, 97 getötet, 3 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`und` in `wunschZuEntsprechen` und `oder` in `erloschenZuErklaeren`; der Karfreitag-Schalter von `Regel.zpo126.verschiebe` in `ueberpruefungGeboten` (wirkt nur bei Art 5 EuFrÜb). `umfasst64b_ohne_rechtsanwalt` hatte keinen brechenden Mutanten (Liste von Konstanten); Handmutant mit zusätzlichem `.rechtsanwalt` getötet.
+`tools/mutiere.py` (Lauf nach der Überarbeitung): 108 Mutanten, 105 gültig, 101 getötet, 4 überlebt, 3 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-`oder` in `erloschenZuErklaeren`; der Karfreitag-Schalter von `Regel.zpo126.verschiebe` in `ueberpruefungGeboten`; die Länge des Februar im falschen Folgejahr in `ueberpruefungGeboten` (nur im Schaltjahr gibt es einen 29. Februar, im Jahr danach, davor und zwei Jahre danach ist der Februar nicht lang). `umfasst64b_ohne_rechtsanwalt` und `frist68_verschoben` haben keinen brechenden Mutanten in diesem Modul (die Verschiebung selbst liegt in `Bevollmaechtigte34`, deren Mutanten dort laufen); Handmutant mit zusätzlichem `.rechtsanwalt` getötet. `ueberpruefung_schaltjahr` tötet die Mutanten der Schalttagsrechnung (29. 2. 2024).
 
 ## Nicht modelliert
 
@@ -119,7 +121,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Verfahrenshilfeverlauf62
 
-open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.AVG.Fristen (Tag tagNr tageImMonat)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
@@ -208,13 +211,14 @@ inductive Antragsform where
 
 /-- **§ 65 Abs 1 Satz 1 und 2:** Die Verfahrenshilfe ist beim Prozessgericht erster Instanz schriftlich oder zu Protokoll zu beantragen. Liegt
 der Sitz des Prozessgerichts außerhalb des Bezirksgerichtssprengels, in dem die Partei ihren Aufenthalt hat, kann sie den Antrag beim
-Bezirksgericht ihres Aufenthalts zu Protokoll erklären. Außerhalb dieser Ausnahme bleibt es bei Satz 1 (`nein`).
+Bezirksgericht ihres Aufenthalts zu Protokoll erklären. Außerhalb dieser Ausnahme sagt § 65 zum Antrag beim Bezirksgericht des Aufenthalts nichts (`nichtGeregelt`; Satz 1 nennt nur das Prozessgericht, ein Verbot steht
+nicht im Text).
 @key p65/abs1/satz1
 @key p65/abs1/satz2 -/
-def antragZulaessig (ort : Antragsort) (form : Antragsform) (sitzAusserhalbSprengel : Bool) : Bool :=
+def antragZulaessig (ort : Antragsort) (form : Antragsform) (sitzAusserhalbSprengel : Bool) : Ausgang :=
   match ort with
-  | .prozessgerichtErsterInstanz => true
-  | .bezirksgerichtAufenthalt => sitzAusserhalbSprengel && decide (form = .zuProtokoll)
+  | .prozessgerichtErsterInstanz => .besteht
+  | .bezirksgerichtAufenthalt => if sitzAusserhalbSprengel && decide (form = .zuProtokoll) then .besteht else .nichtGeregelt
 
 /-- **§ 65 Abs 1 Satz 2 zweiter Teil:** Im Fall des § 64 Abs 1 Z 4 kann die Partei gemeinsam mit dem Antrag die Klage, den Widerspruch gegen
 ein Versäumungsurteil oder den Einspruch gegen einen Zahlungsbefehl zu Protokoll erklären; die Voraussetzungen der Z 4 sind die des
@@ -230,9 +234,9 @@ inductive Instanz where
   deriving DecidableEq, Repr
 
 /-- **§ 65 Abs 2 Satz 1:** Über den Antrag hat stets das Prozessgericht erster Instanz zu entscheiden, auch wenn sich die Notwendigkeit erst
-im Verfahren vor einer höheren Instanz ergibt.
+im Verfahren vor einer höheren Instanz ergibt (die Instanz, in der die Notwendigkeit entsteht, ist deshalb keine Eingabe).
 @key p65/abs2/satz1 -/
-def entscheidendeInstanz (_notwendigkeitEntstandenIn : Instanz) : Instanz := .erste
+def entscheidendeInstanz : Instanz := .erste
 
 /-- **§ 65 Abs 2 Satz 2:** Der Beschluss darf dem Gegner frühestens mit der Klage zugestellt werden: nicht vor der Zustellung der Klage; ist
 die Klage noch nicht zugestellt, ist die Zustellung unzulässig. Die Zeitpunkte sind laufende Nummern.
@@ -252,10 +256,16 @@ def zustaendigeKammer (beigebungBeschlossen : Bool) (sitzProzessgericht : Nat) (
   if beigebungBeschlossen then some (kammerFuerSitz sitzProzessgericht) else none
 
 /-- **§ 67 Satz 2:** Wünschen der Partei über die Auswahl des Rechtsanwalts ist im Einvernehmen mit dem namhaft gemachten Rechtsanwalt nach
-Möglichkeit zu entsprechen: Ohne Einvernehmen nicht; im Übrigen entscheidet die Möglichkeit (Wertung).
+Möglichkeit zu entsprechen: Ohne Einvernehmen sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss); im Einvernehmen entscheidet die
+Möglichkeit (Wertung): möglich ist Entsprechen geboten (`besteht`), nicht möglich entfällt die Pflicht (`ausgeschlossen`).
 @key p67/t1/satz2 -/
-def wunschZuEntsprechen (einvernehmenMitNamhaftGemachtem : Bool) (moeglich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool einvernehmenMitNamhaftGemachtem) moeglich
+def wunschZuEntsprechen (einvernehmenMitNamhaftGemachtem : Bool) (moeglich : Wertung) : Ausgang :=
+  if einvernehmenMitNamhaftGemachtem then
+    match moeglich with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen
+  else .nichtGeregelt
 
 /-! ## § 68: Erlöschen und Entziehung der Verfahrenshilfe -/
 
@@ -271,12 +281,13 @@ def erloschenZuErklaeren (vermoegensaenderungErfordertEs offenbarMutwilligOderAu
   Wertung.oder vermoegensaenderungErfordertEs offenbarMutwilligOderAussichtslos
 
 /-- **§ 68 Abs 1a:** Wird nicht innerhalb eines Jahres nach Abschluss des Rechtsstreits ein Vollstreckungsverfahren eingeleitet, ist bei dessen
-Einleitung von Amts wegen zu überprüfen, ob die Voraussetzungen weiterhin vorliegen. Das Jahr endet an dem Tag, der dem Abschlusstag nach
-Monat und Tag entspricht; ob die Fristverschiebung des § 126 Abs 2 auf dieses Jahr anzuwenden ist, sagt der Text nicht: Zwischen dem rechnerischen
+Einleitung von Amts wegen zu überprüfen, ob die Voraussetzungen weiterhin vorliegen. Das Jahr endet nach § 125 Abs 2 Satz 1 an dem Tag, der dem Abschlusstag nach
+Monat und Tag entspricht; fehlt dieser Tag im letzten Monat (29. Februar eines Schaltjahres), endet es nach Satz 2 mit dem letzten Tag dieses Monats
+(28. Februar). Ob die Fristverschiebung des § 126 Abs 2 auf dieses Jahr anzuwenden ist, sagt der Text nicht: Zwischen dem rechnerischen
 und dem verschobenen Tag ist das Ergebnis `offen`; bis zum rechnerischen Tag ist die Überprüfung nicht geboten (`nein`), danach geboten (`ja`).
 @key p68/abs1a -/
 def ueberpruefungGeboten (k : Fristkalender) (jahr monat tag : Nat) (einleitung : Tag) : Wertung :=
-  let rechnerisch := tagNr (jahr + 1) monat tag
+  let rechnerisch := tagNr (jahr + 1) monat (min tag (tageImMonat (jahr + 1) monat))
   let e := Ende.aus rechnerisch (Regel.zpo126.verschiebe k false rechnerisch)
   Wertung.nicht (e.rechtzeitig einleitung)
 
@@ -321,21 +332,54 @@ Rechtsnachteilen zu schützen (`some true`). Nach der Rechtskraft oder ohne Besc
 def anwaltBleibtBefugt (beschlussErloschenOderEntzogen rechtskraftEingetreten : Bool) : Option Bool :=
   if beschlussErloschenOderEntzogen && !rechtskraftEingetreten then some true else none
 
+/-- Die Fristen, für die § 68 Abs 4 Satz 2 die Unterbrechung anordnet. -/
+inductive Frist68 where
+  /-- Frist zur Beantwortung der Klage. -/
+  | klagebeantwortung
+  /-- Frist zur Erhebung von Rechtsmitteln gegen andere Entscheidungen des Gerichts. -/
+  | rechtsmittelGegenAndereEntscheidung
+  /-- Jede andere Frist: Satz 2 erfasst sie nicht. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Das Ende der Frist nach § 68 Abs 4. -/
+inductive Ende68 where
+  /-- Die Frist endet an diesem Tag. -/
+  | am (tag : Tag)
+  /-- Die Frist ist unterbrochen, ein Ende steht noch nicht fest. -/
+  | unterbrochen
+  /-- Ob ein Enthebungsantrag des bestellten Rechtsanwalts die Frist unterbricht, ist in der Rechtsprechung streitig (RS0034825 gegen
+  RS0116897 und RS0036170). -/
+  | offenUnterbrechungDurchEnthebungsantrag
+  /-- Die Frist gehört nicht zu den von Satz 2 erfassten. -/
+  | nichtErfasst
+  deriving DecidableEq, Repr
+
 /-- **§ 68 Abs 4 Satz 2 und 3:** Die Zustellung des Beschlusses an den Rechtsanwalt unterbricht den Lauf der Frist zur Beantwortung der Klage
-oder zur Erhebung von Rechtsmitteln bis zum Eintritt der Rechtskraft; mit der Rechtskraft beginnt die volle Frist von neuem. `some ende`:
-das Ende der Frist; `none`: die Frist ist unterbrochen, ein Ende steht noch nicht fest. Eine schon abgelaufene Frist wird nicht
-unterbrochen (es läuft nichts, das unterbrochen werden könnte). Das Ende rechnet nach § 125 Abs 1, § 126 Abs 2.
+oder zur Erhebung von Rechtsmitteln gegen andere Entscheidungen des Gerichts bis zum Eintritt der Rechtskraft; mit der Rechtskraft beginnt die
+volle Frist von neuem. Für andere Fristen sagt der Satz nichts (`nichtErfasst`). `unterbrochen`: ein Ende steht noch nicht fest. Eine schon
+abgelaufene Frist wird nicht unterbrochen (es läuft nichts, das unterbrochen werden könnte). Hat der bestellte Rechtsanwalt innerhalb der Frist
+einen Enthebungsantrag gestellt und liegt noch kein Beschluss zugestellt vor, bleibt offen, ob das die Frist unterbricht
+(`offenUnterbrechungDurchEnthebungsantrag`, siehe Spannungen). Das Ende rechnet nach § 125 Abs 1, § 126 Abs 2; die Hemmung der Notfristen im
+Rechtsmittelverfahren nach § 222 ZPO ist nicht eingerechnet (siehe Wortlautfragen).
 @key p68/abs4/satz2
 @key p68/abs4/satz3 -/
-def fristEnde68 (k : Fristkalender) (beginn : Tag) (tage : Nat) (zustellungBeschluss rechtskraft : Option Tag) : Option Tag :=
-  let urspruenglich := tagesfristEnde k beginn tage
-  match zustellungBeschluss with
-  | none => some urspruenglich
-  | some z =>
-    if urspruenglich < z then some urspruenglich
-    else match rechtskraft with
-      | none => none
-      | some r => some (tagesfristEnde k r tage)
+def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) (zustellungBeschluss rechtskraft enthebungsantrag : Option Tag) :
+    Ende68 :=
+  match art with
+  | .andere => .nichtErfasst
+  | _ =>
+    let urspruenglich := tagesfristEnde k beginn tage
+    match zustellungBeschluss with
+    | none =>
+      match enthebungsantrag with
+      | some a => if a ≤ urspruenglich then .offenUnterbrechungDurchEnthebungsantrag else .am urspruenglich
+      | none => .am urspruenglich
+    | some z =>
+      if urspruenglich < z then .am urspruenglich
+      else match rechtskraft with
+        | none => .unterbrochen
+        | some r => .am (tagesfristEnde k r tage)
 
 /-! ## Sätze -/
 
@@ -371,17 +415,17 @@ theorem umfasst64b_ohne_rechtsanwalt :
 
 /-- § 65 Abs 1: Alle Ausgänge der Antragstellung. -/
 theorem antrag65_beispiele :
-    antragZulaessig .prozessgerichtErsterInstanz .schriftlich false = true ∧
-    antragZulaessig .prozessgerichtErsterInstanz .zuProtokoll false = true ∧
-    antragZulaessig .bezirksgerichtAufenthalt .zuProtokoll true = true ∧
-    antragZulaessig .bezirksgerichtAufenthalt .schriftlich true = false ∧
-    antragZulaessig .bezirksgerichtAufenthalt .zuProtokoll false = false ∧
+    antragZulaessig .prozessgerichtErsterInstanz .schriftlich false = .besteht ∧
+    antragZulaessig .prozessgerichtErsterInstanz .zuProtokoll false = .besteht ∧
+    antragZulaessig .bezirksgerichtAufenthalt .zuProtokoll true = .besteht ∧
+    antragZulaessig .bezirksgerichtAufenthalt .schriftlich true = .nichtGeregelt ∧
+    antragZulaessig .bezirksgerichtAufenthalt .zuProtokoll false = .nichtGeregelt ∧
     klageGemeinsamMitAntrag false false true = true ∧ klageGemeinsamMitAntrag true false true = false ∧
     klageGemeinsamMitAntrag false true true = false ∧ klageGemeinsamMitAntrag false false false = false := by decide
 
 /-- § 65 Abs 2: Das Prozessgericht erster Instanz entscheidet immer; der Beschluss geht dem Gegner nicht vor der Klage zu. -/
 theorem abs65_2_beispiele :
-    entscheidendeInstanz .hoehere = .erste ∧ entscheidendeInstanz .erste = .erste ∧
+    entscheidendeInstanz = .erste ∧
     beschlussZustellbarAnGegner 5 (some 5) = true ∧ beschlussZustellbarAnGegner 6 (some 5) = true ∧
     beschlussZustellbarAnGegner 4 (some 5) = false ∧ beschlussZustellbarAnGegner 4 none = false := by decide
 
@@ -390,8 +434,9 @@ theorem kammer_folgt_sitz (f : Nat → Nat) (sitz : Nat) : zustaendigeKammer tru
 
 theorem abs67_beispiele :
     zustaendigeKammer false 3 (fun s => s + 100) = none ∧ zustaendigeKammer true 3 (fun s => s + 100) = some 103 ∧
-    wunschZuEntsprechen true .ja = .ja ∧ wunschZuEntsprechen false .ja = .nein ∧ wunschZuEntsprechen true .nein = .nein ∧
-    wunschZuEntsprechen true .offen = .offen ∧ wunschZuEntsprechen false .offen = .nein := by decide
+    wunschZuEntsprechen true .ja = .besteht ∧ wunschZuEntsprechen false .ja = .nichtGeregelt ∧
+    wunschZuEntsprechen true .nein = .ausgeschlossen ∧ wunschZuEntsprechen true .offen = .offen ∧
+    wunschZuEntsprechen false .offen = .nichtGeregelt := by decide
 
 /-- § 68 Abs 1: Alle Ausgänge; ein feststehender Grund entscheidet gegen ein offenes Ergebnis. -/
 theorem abs68_1_beispiele :
@@ -406,6 +451,15 @@ theorem ueberpruefung_beispiele :
     ueberpruefungGeboten kalender2026 2025 12 15 (tagNr 2026 12 14) = .nein ∧
     ueberpruefungGeboten kalender2026 2025 12 15 (tagNr 2026 12 15) = .nein ∧
     ueberpruefungGeboten kalender2026 2025 12 15 (tagNr 2026 12 16) = .ja := by decide
+
+/-- § 68 Abs 1a, § 125 Abs 2 Satz 2: Abschluss am 29. 2. 2024 (Schaltjahr): Das Jahr endet am letzten Tag des Februar 2025, am Freitag, 28. 2. (nicht am
+1. 3.). Einleitung am 28. 2. 2025: nicht geboten; am 1. 3. und 3. 3. 2025: geboten. Abschluss am 29. 2. 2024 wäre sonst am 1. 3. 2025 noch innerhalb
+des Jahres. -/
+theorem ueberpruefung_schaltjahr :
+    ueberpruefungGeboten kalender2026 2024 2 29 (tagNr 2025 2 28) = .nein ∧
+    ueberpruefungGeboten kalender2026 2024 2 29 (tagNr 2025 3 1) = .ja ∧
+    ueberpruefungGeboten kalender2026 2024 2 29 (tagNr 2025 3 3) = .ja ∧
+    ueberpruefungGeboten kalender2026 2023 2 28 (tagNr 2024 2 28) = .nein := by decide
 
 /-- § 68 Abs 1a: Fällt das Jahresende auf einen Samstag (Abschluss 19. 12. 2025; Jahrestag Samstag, 19. 12. 2026), ist am Samstag und
 am Montag nicht klar, ob verschoben wird: Einleitung am Montag, 21. 12.: offen; am Dienstag, 22. 12.: geboten; am Samstag: nicht geboten. -/
@@ -426,24 +480,38 @@ theorem abs68_3_4_beispiele :
     anwaltBleibtBefugt true false = some true ∧ anwaltBleibtBefugt true true = none ∧ anwaltBleibtBefugt false false = none := by decide
 
 /-- § 68 Abs 4 Satz 2 und 3: Berufungsfrist 4 Wochen (28 Tage) ab Montag, 2. 11. 2026: Ende Montag, 30. 11. Zustellung des Beschlusses am
-10. 11.: Frist unterbrochen, kein Ende; Rechtskraft am 20. 11. (Freitag): neue Frist bis Freitag, 18. 12. (20. 11. + 28). -/
+10. 11.: Frist unterbrochen, kein Ende; Rechtskraft am 20. 11. (Freitag): neue Frist bis Freitag, 18. 12. (20. 11. + 28). Andere Fristen sind
+nicht erfasst; ein Enthebungsantrag innerhalb der Frist ohne Beschluss lässt die Unterbrechung offen. -/
 theorem frist68_beispiele :
-    fristEnde68 kalender2026 (tagNr 2026 11 2) 28 none none = some (tagNr 2026 11 30) ∧
-    fristEnde68 kalender2026 (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) none = none ∧
-    fristEnde68 kalender2026 (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) (some (tagNr 2026 11 20)) = some (tagNr 2026 12 18) ∧
-    fristEnde68 kalender2026 (tagNr 2026 11 2) 28 (some (tagNr 2026 11 30)) none = none ∧
-    fristEnde68 kalender2026 (tagNr 2026 11 2) 28 (some (tagNr 2026 12 1)) none = some (tagNr 2026 11 30) := by decide
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none none = .am (tagNr 2026 11 30) ∧
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) none none = .unterbrochen ∧
+    fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) (some (tagNr 2026 11 20)) none =
+      .am (tagNr 2026 12 18) ∧
+    fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 (some (tagNr 2026 11 30)) none none = .unterbrochen ∧
+    fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 (some (tagNr 2026 12 1)) none none = .am (tagNr 2026 11 30) ∧
+    fristEnde68 kalender2026 .andere (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) none none = .nichtErfasst ∧
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (tagNr 2026 11 20)) =
+      .offenUnterbrechungDurchEnthebungsantrag ∧
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (tagNr 2026 11 30)) =
+      .offenUnterbrechungDurchEnthebungsantrag ∧
+    fristEnde68 kalender2026 .rechtsmittelGegenAndereEntscheidung (tagNr 2026 11 2) 28 none none (some (tagNr 2026 12 1)) =
+      .am (tagNr 2026 11 30) := by decide
 
 /-- § 68 Abs 4 Satz 3: Die volle Frist beginnt neu; ein Ende auf einem Sonntag rückt auf den Montag (Rechtskraft am 22. 11. 2026, 28 Tage
 später Sonntag, 20. 12.: Ende Montag, 21. 12.). -/
 theorem frist68_verschoben :
-    fristEnde68 kalender2026 (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) (some (tagNr 2026 11 22)) = some (tagNr 2026 12 21) := by decide
+    fristEnde68 kalender2026 .klagebeantwortung (tagNr 2026 11 2) 28 (some (tagNr 2026 11 10)) (some (tagNr 2026 11 22)) none =
+      .am (tagNr 2026 12 21) := by decide
 
 /-- § 68 Abs 4 Satz 3: Läuft die Frist bei der Zustellung noch, beginnt sie mit der Rechtskraft von neuem, unabhängig vom ursprünglichen
 Beginn. -/
-theorem frist68_neubeginn_ab_rechtskraft (k : Fristkalender) (b : Tag) (n : Nat) (z r : Tag)
-    (h : tagesfristEnde k b n ≥ z) : fristEnde68 k b n (some z) (some r) = some (tagesfristEnde k r n) := by
+theorem frist68_neubeginn_ab_rechtskraft (k : Fristkalender) (a : Frist68) (ha : a ≠ .andere) (b : Tag) (n : Nat) (z r : Tag)
+    (h : tagesfristEnde k b n ≥ z) (e : Option Tag) :
+    fristEnde68 k a b n (some z) (some r) e = .am (tagesfristEnde k r n) := by
   have h' : ¬ tagesfristEnde k b n < z := Nat.not_lt.mpr h
-  simp [fristEnde68, h']
+  cases a
+  · simp [fristEnde68, h']
+  · simp [fristEnde68, h']
+  · exact absurd rfl ha
 
 end AustrianLawLean.ZPO.Verfahrenshilfeverlauf62
