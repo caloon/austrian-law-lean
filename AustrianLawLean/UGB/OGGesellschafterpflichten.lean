@@ -49,25 +49,26 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 110 (0 Tr
 * § 112 Abs 1 Satz 1: Die drei Pflichten sind unbestimmte Rechtsbegriffe („nach Kräften“, „gebotener Sorgfalt“, „redlich“, „Gesellschaftsinteressen“); das Modell verknüpft sie nach Kleene (ein `nein` entscheidet, `ja` nur zusammen mit `ja`).
 * § 112 Abs 1 Satz 2: Bei ungleichen Voraussetzungen sagt der Satz nichts; das Modell gibt `offen`. Wurde gleich behandelt, ist die Pflicht gewahrt, ob die Voraussetzungen gleich waren oder nicht („feststehend schlägt offen“).
 * § 112 Abs 2: Das Verbot gilt für Geschäfte „im Geschäftszweig der Gesellschaft“ und die Teilnahme an einer „gleichartigen“ Gesellschaft „als unbeschränkt haftender Gesellschafter“; die Teilnahme als Kommanditist oder an einer ungleichartigen Gesellschaft nennt der Text nicht (`nichtErfasst`, nicht „erlaubt“). Ob eine Gesellschaft „gleichartig“ ist, ist Eingabe.
-* § 112 Abs 3: Die Einwilligung gilt nur für die Teilnahme als erteilt, nicht für Geschäfte im Geschäftszweig. Die Aufgabe der anderen Beteiligung muss „ausdrücklich bedungen“ sein; eine stillschweigende Vereinbarung genügt nicht (Modell: Tatsache `aufgabeAusdruecklichBedungen`).
+* § 112 Abs 3: Die Einwilligung gilt nur für die Teilnahme als erteilt, nicht für Geschäfte im Geschäftszweig. Die Aufgabe der anderen Beteiligung muss „ausdrücklich bedungen“ sein; eine stillschweigende Vereinbarung genügt nicht (Modell: feststehende Tatsache).
 * § 113 Abs 1: „statt dessen“ macht Schadensersatz und Eintrittsrecht zu Alternativen; die Alternative wählt die Gesellschaft.
+* § 113 Abs 2: Bleibt nach dem Ausschluss des Verletzers kein Stimmberechtigter, gibt das Modell `Wertung.offen`; die Kopfrechnung des § 119 Abs 2 Satz 3 wird über die verbleibenden Gesellschafter gerechnet (Annahme).
 * § 113 Abs 2: „die übrigen Gesellschafter“ beschließen; wie (einstimmig oder mit Mehrheit), sagt § 113 nicht, es gilt § 119 (Einstimmigkeit, Mehrheit nur bei Klausel im Gesellschaftsvertrag). Der verletzende Gesellschafter stimmt nicht mit.
 * § 113 Abs 3: Ob eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, auf den nächsten Werktag verschoben wird (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), ist für Verjährungsfristen nicht entschieden; das Modell gibt `offen`, wenn die Verjährung nur davon abhängt (Fristende nach `Grundlagen.Fristende`, beide Lesarten). Die Frist von drei Monaten rechnet nach § 902 ABGB (der Tag der Kenntnis zählt nicht mit, Ende am entsprechenden Tag des dritten Folgemonats, `Datum.plusMonate`). Die Fünfjahresfrist („ohne Rücksicht auf diese Kenntnis“) ist wie die Dreimonatsfrist behandelt; ihre Eigenschaft als Höchstfrist ändert an ihrer Berechnung nichts, die Verschiebungsfrage ist dieselbe.
 * § 113 Abs 4: Das Auflösungsverlangen bleibt unberührt, gleich ob ein Verstoß vorliegt.
 
 ## Befunde
 
-* **Ersatz für Aufwendungen und Verluste, Vorschuss, Herausgabe (`OGGesellschafterpflichten.aufwendungsersatz_beispiele`, `OGGesellschafterpflichten.verlustersatz_beispiele`, `OGGesellschafterpflichten.vorschuss_beispiele`, `OGGesellschafterpflichten.herausgabe_beispiele`).**
-* **Zinsen ab dem Tag der Aufwendung und bei Verzug (`OGGesellschafterpflichten.zinsen_beispiele`, `OGGesellschafterpflichten.verzugszinsen_beispiele`, `OGGesellschafterpflichten.weiterer_schaden_beispiele`).**
-* **Pflichten der Gesellschafter und Gleichbehandlung als Wertungen (`OGGesellschafterpflichten.pflichten_beispiele`, `OGGesellschafterpflichten.gleichbehandlung_beispiele`).**
+* **Ersatz für Aufwendungen und Verluste, Vorschuss, Herausgabe (`OGGesellschafterpflichten.aufwendungsersatz_beispiele`, `OGGesellschafterpflichten.verlustersatz_beispiele`, `OGGesellschafterpflichten.og_pflichten_vorschuss_beispiele`, `OGGesellschafterpflichten.herausgabe_beispiele`).**
+* **Zinsen ab dem Tag der Aufwendung und bei Verzug (`OGGesellschafterpflichten.og_pflichten_zinsen_beispiele`, `OGGesellschafterpflichten.verzugszinsen_beispiele`, `OGGesellschafterpflichten.weiterer_schaden_beispiele`).**
+* **Pflichten der Gesellschafter und Gleichbehandlung als Wertungen (`OGGesellschafterpflichten.og_pflichten_pflichten_beispiele`, `OGGesellschafterpflichten.og_pflichten_gleichbehandlung_beispiele`).**
 * **Wettbewerbsverbot mit fingierter Einwilligung bei bekannter Teilnahme (`OGGesellschafterpflichten.wettbewerb_beispiele`).**
-* **Folgen eines Verstoßes: Schadensersatz oder Eintritt, Beschluss der übrigen, kurze Verjährung mit beiden Lesarten des Fristendes (`OGGesellschafterpflichten.wahl_beispiele`, `OGGesellschafterpflichten.eintritt_beispiele`, `OGGesellschafterpflichten.beschluss_geltendmachung_beispiele`, `OGGesellschafterpflichten.verjaehrung_beispiele`, `OGGesellschafterpflichten.vertragsstrafe_nicht_p113`).**
+* **Folgen eines Verstoßes: Schadensersatz oder Eintritt, Beschluss der übrigen, kurze Verjährung mit beiden Lesarten des Fristendes (`OGGesellschafterpflichten.og_pflichten_wahl_beispiele`, `OGGesellschafterpflichten.og_pflichten_eintritt_beispiele`, `OGGesellschafterpflichten.beschluss_geltendmachung_beispiele`, `OGGesellschafterpflichten.og_pflichten_verjaehrung_beispiele`, `OGGesellschafterpflichten.vertragsstrafe_nicht_p113`).**
 
 **Annahmen:** (1) Beträge sind Cent, Zinssätze Basispunkte je Jahr (365 Tage), Teilungen runden ab. (2) Die Voraussetzungen („unmittelbar“, „erforderlich halten darf“, „nötig“) sind Wertungen oder feststehende Eingaben, nie `true`-Voreinstellungen. (3) Ein Gesellschafter wird durch eine Zahl bezeichnet. (4) Der Vorrang des Gesellschaftsvertrags gilt für alle Vorschriften dieser Paragraphen, soweit nicht eine selbst Abweichungen ausschließt (§ 108).
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 66 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 12 ungültig. Überlebende, alle gleichwertig: Vertauschung der Argumente von `Wertung.oder` (`verlustersatz`; kommutativ), der letzten beiden Argumente von `zinsen` in `zinsenAufAufwendung` und `verzugszinsen` (Zinsen sind Produkt, kommutativ), Umklammerung in `Wertung.und` (`pflichtenErfuellt`; assoziativ) und `verjaehrungsende` mit `argKalender .ja` statt `.offen` (`.spaet` ist in beiden Fällen der verschobene Tag). Der Mutant `zinsen` mit 9999 statt 10000 wurde durch ein weiteres Beispiel getötet. Für `aufwendungsersatz`, `vorschuss`, `Verzug.zinsbeginn` und `fristAbgelaufen` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (Negation, Zinsbeginn um einen Monat verschoben, `Wertung.nicht` entfernt) werden getötet. Satz `vertragsstrafe_nicht_p113`: allgemeine Aussage (`rfl`), ohne brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 66 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 12 ungültig. Überlebende, alle gleichwertig: Vertauschung der Argumente von `Wertung.oder` (`verlustersatz`; kommutativ), der letzten beiden Argumente von `zinsen` in `zinsenAufAufwendung` und `verzugszinsen` (Zinsen sind ein Produkt, kommutativ), Umklammerung in `Wertung.und` (`pflichtenErfuellt`; assoziativ) und `verjaehrungsende` mit `argKalender .ja` statt `.offen` (`.spaet` ist in beiden Fällen der verschobene Tag). Für `aufwendungsersatz`, `vorschuss`, `Verzug.zinsbeginn` und `fristAbgelaufen` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (Negation, Zinsbeginn um einen Monat verschoben, `Wertung.nicht` entfernt) werden getötet. Satz `vertragsstrafe_nicht_p113`: allgemeine Aussage (`rfl`), ohne brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -136,7 +137,7 @@ def zinsen (kapital basispunkte tage : Nat) : Nat := kapital * basispunkte * tag
 def zinsenAufAufwendung (aufwand basispunkte : Nat) (aufwendungstag zahltag : Datum) : Nat :=
   zinsen aufwand basispunkte (zinstage aufwendungstag zahltag)
 
-theorem zinsen_beispiele :
+theorem og_pflichten_zinsen_beispiele :
     -- 365 Tage zu 4 % (400 Basispunkte) aus 100 000 Cent: 4 000 Cent
     zinsenAufAufwendung 100000 400 ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = 4000 ∧
     -- Zahlung am Tag der Aufwendung: keine Zinsen; ein Tag später: ein Tag Zinsen
@@ -154,7 +155,7 @@ theorem zinsen_beispiele :
     @key p110/abs3 -/
 def vorschuss (noetigerBetrag : Nat) (noetig : Wertung) : Anspruch := anspruchAus noetig noetigerBetrag
 
-theorem vorschuss_beispiele :
+theorem og_pflichten_vorschuss_beispiele :
     vorschuss 800 .ja = .besteht 800 ∧ vorschuss 800 .nein = .nichtErfasst ∧ vorschuss 800 .offen = .offen := by
   decide
 
@@ -204,6 +205,7 @@ theorem verzugszinsen_beispiele :
     @key p111/abs2 -/
 def weitererSchadenAusgeschlossen (_zinsenGeschuldet : Bool) : Bool := false
 
+/-- Dokumentationssatz (kein Prüfsatz): § 111 Abs 2 schließt den weiteren Schaden nicht aus; die Funktion ist konstant. -/
 theorem weiter_schaden_beispiele : weitererSchadenAusgeschlossen true = false ∧ weitererSchadenAusgeschlossen false = false := by decide
 
 /-! ## § 112: Mitwirkung, Gleichbehandlung, Wettbewerb -/
@@ -224,7 +226,7 @@ structure Mitwirkung where
 def pflichtenErfuellt (m : Mitwirkung) : Wertung :=
   Wertung.und m.wirktMitSorgfaeltig (Wertung.und m.foerdertRedlich m.unterlaesstSchaedliches)
 
-theorem pflichten_beispiele :
+theorem og_pflichten_pflichten_beispiele :
     pflichtenErfuellt ⟨.ja, .ja, .ja⟩ = .ja ∧ pflichtenErfuellt ⟨.ja, .nein, .ja⟩ = .nein ∧
     pflichtenErfuellt ⟨.ja, .ja, .nein⟩ = .nein ∧ pflichtenErfuellt ⟨.nein, .ja, .ja⟩ = .nein ∧
     pflichtenErfuellt ⟨.ja, .ja, .offen⟩ = .offen ∧
@@ -242,7 +244,7 @@ def gleichbehandlungGewahrt (gleicheVoraussetzungen : Wertung) (gleichBehandelt 
     | .ja => .nein
     | _ => .offen
 
-theorem gleichbehandlung_beispiele :
+theorem og_pflichten_gleichbehandlung_beispiele :
     gleichbehandlungGewahrt .ja true = .ja ∧ gleichbehandlungGewahrt .ja false = .nein ∧
     gleichbehandlungGewahrt .nein false = .offen ∧ gleichbehandlungGewahrt .offen false = .offen ∧
     gleichbehandlungGewahrt .nein true = .ja ∧ gleichbehandlungGewahrt .offen true = .ja := by
@@ -332,7 +334,7 @@ def wahlmoeglichkeiten (verletzt : Bool) : Option (List Wahl) :=
 /-- „Statt dessen“: Schadensersatz und Eintrittsrecht sind Alternativen; nur dieselbe Wahl lässt sich mit sich selbst verbinden. -/
 def vereinbar (a b : Wahl) : Bool := a == b
 
-theorem wahl_beispiele :
+theorem og_pflichten_wahl_beispiele :
     wahlmoeglichkeiten true = some [.schadensersatz, .eintrittsrecht] ∧ wahlmoeglichkeiten false = none ∧
     vereinbar .schadensersatz .eintrittsrecht = false ∧ vereinbar .eintrittsrecht .schadensersatz = false ∧
     vereinbar .schadensersatz .schadensersatz = true ∧ vereinbar .eintrittsrecht .eintrittsrecht = true := by
@@ -360,7 +362,7 @@ def eintrittsfolge : Rechnung → Eintrittsfolge
   | .eigene => .gilt_als_fuer_gesellschaft
   | .fremde => .verguetung_herausgeben_oder_abtreten
 
-theorem eintritt_beispiele :
+theorem og_pflichten_eintritt_beispiele :
     eintrittsfolge .eigene = .gilt_als_fuer_gesellschaft ∧ eintrittsfolge .fremde = .verguetung_herausgeben_oder_abtreten := by
   decide
 
@@ -375,7 +377,9 @@ theorem beschluss_geltendmachung_beispiele :
     geltendmachungBeschlossen false [(1, ⟨true, 1, .dagegen⟩), (2, ⟨true, 1, .dafuer⟩), (3, ⟨true, 1, .dafuer⟩)] 1 = .ja ∧
     -- ein Dritter dagegen: nicht einstimmig, aber mit Mehrheitsklausel
     geltendmachungBeschlossen false [(1, ⟨true, 1, .dagegen⟩), (2, ⟨true, 1, .dafuer⟩), (3, ⟨true, 1, .dagegen⟩)] 1 = .nein ∧
-    geltendmachungBeschlossen true [(1, ⟨true, 1, .dagegen⟩), (2, ⟨true, 1, .dafuer⟩), (3, ⟨true, 1, .dafuer⟩), (4, ⟨true, 1, .dagegen⟩)] 1 = .ja := by
+    geltendmachungBeschlossen true [(1, ⟨true, 1, .dagegen⟩), (2, ⟨true, 1, .dafuer⟩), (3, ⟨true, 1, .dafuer⟩), (4, ⟨true, 1, .dagegen⟩)] 1 = .ja ∧
+    -- bleibt nach dem Ausschluss des Verletzers niemand, steht nichts fest
+    geltendmachungBeschlossen false [(1, ⟨true, 1, .dagegen⟩)] 1 = .offen ∧ geltendmachungBeschlossen true [] 1 = .offen := by
   decide
 
 /-- Das Ende einer Verjährungsfrist, wenn offen ist, ob ein Fristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 903 Satz 3 ABGB, Art 5 EuFrÜb):
@@ -415,7 +419,7 @@ def verjaehrungNachP113 (art : Anspruchsart) (entstehung : Datum) (kenntnis : Op
        | none => .nein
        | some k => fristAbgelaufen (kurzfristEnde k) tag))
 
-theorem verjaehrung_beispiele :
+theorem og_pflichten_verjaehrung_beispiele :
     -- Kenntnis am Donnerstag, 15. 1. 2026: Ende Mittwoch, 15. 4. 2026 (kein freier Tag); beidseitig
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 15⟩) ⟨2026, 4, 15⟩ = some .nein ∧
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 15⟩) ⟨2026, 4, 16⟩ = some .ja ∧
@@ -441,6 +445,7 @@ theorem vertragsstrafe_nicht_p113 (e : Datum) (k : Option Datum) (t : Datum) :
     @key p113/abs4 -/
 def aufloesungsrechtBeruehrt (_verstoss : Bool) : Bool := false
 
+/-- Dokumentationssatz (kein Prüfsatz): § 113 Abs 4 lässt das Recht, die Auflösung zu verlangen, unberührt; die Funktion ist konstant. -/
 theorem aufloesungsrecht_beispiele : aufloesungsrechtBeruehrt true = false ∧ aufloesungsrechtBeruehrt false = false := by decide
 
 end AustrianLawLean.UGB.OGGesellschafterpflichten

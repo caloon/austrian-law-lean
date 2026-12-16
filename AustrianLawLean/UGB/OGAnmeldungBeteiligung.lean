@@ -47,8 +47,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 106 (1 Tr
 * § 106 Satz 1: Ob der Sitz im Sprengel des Gerichts liegt, ist Eingabe (Zeichenkette für den Sprengel).
 * § 107 Abs 1: „sämtlichen Gesellschaftern“: Wer Gesellschafter ist, kann streitig sein (der Rechtssatz RI0100154 betrifft Zweifel am Beitritt einer Gesellschafterin); das Modell nimmt die Liste der Gesellschafter als feststehend an.
 * § 107 Abs 2: Wer „die Gesellschaft vertreten soll“, ergibt sich aus dem Gesellschaftsvertrag und § 125; das Modell nimmt das Merkmal als Eingabe je Gesellschafter.
-* § 108: „nur insoweit“: Der Satz erfasst die §§ 109 bis 122. Für andere Vorschriften (etwa § 124 Abs 1 mit eigener Klausel zum Vorrang des Gesellschaftsvertrags) sagt § 108 nichts; `OGAnmeldungBeteiligung.quelleP108` gibt dort `none`. Einzelne Vorschriften des Bereichs schließen Abweichungen selbst aus (etwa § 109 Abs 4 Satz 3, § 117 Abs 2 Satz 2, § 118 Abs 2): das ist die Eingabe `zwingendNachNorm`.
-* § 109 Abs 1 Satz 1 und 2: Ein Arbeitsgesellschafter, dem der Gesellschaftsvertrag keinen Kapitalanteil zubilligt, hat keinen bestimmten Wert der Einlage. Der Text sagt nicht, ob dann Satz 1 mit dem Wert null (kein Anteil) oder Satz 2 („im Zweifel“ gleiche Teile) gilt. Das Modell gibt `offen`, solange ein Beitrag keinen bestimmten Wert hat (`OGAnmeldungBeteiligung.beteiligung_beispiele`); sind alle Werte null, gilt Satz 2 (gleiche Teile).
+* § 108: „nur insoweit“: Der Satz erfasst die §§ 109 bis 122. Für andere Vorschriften (etwa § 124 Abs 1 mit eigener Klausel zum Vorrang des Gesellschaftsvertrags) sagt § 108 nichts; `OGAnmeldungBeteiligung.quelleP108` gibt dort `none` (`Option.none`). Einzelne Vorschriften des Bereichs schließen Abweichungen selbst aus (etwa § 109 Abs 4 Satz 3, § 117 Abs 2 Satz 2, § 118 Abs 2): das ist eine feststehende Eingabe.
+* § 109 Abs 1 Satz 1 und 2: Ein Arbeitsgesellschafter, dem der Gesellschaftsvertrag keinen Kapitalanteil zubilligt, hat keinen bestimmten Wert der Einlage. Der Text sagt nicht, ob dann Satz 1 mit dem Wert null (kein Anteil) oder Satz 2 („im Zweifel“ gleiche Teile) gilt. Das Modell gibt `offen`, solange ein Beitrag keinen bestimmten Wert hat (`OGAnmeldungBeteiligung.og_anmeldung_beteiligung_beispiele`); sind alle Werte null, gilt Satz 2 (gleiche Teile).
 * § 109 Abs 4 Satz 1: „Im Verhältnis ihrer Kapitalanteile“ rechnet das Modell ganzzahlig und rundet je Anteil ab; ein Rest bleibt unverteilt (der Text nennt keine Rundungsregel).
 * § 109 Abs 4 Satz 2: „innerhalb angemessener Frist“ ist eine Wertung; „kann“ gibt das Recht zum Austritt oder die Möglichkeit der Klage, nicht ihr Gelingen. Das Modell gibt Voraussetzungen, keine Entscheidung des Gerichts.
 * § 109 Abs 3 und 4: „Auch ohne Vereinbarung im Gesellschaftsvertrag“ setzt voraus, dass der Gesellschaftsvertrag Nachschüsse vorsehen kann; das Modell nimmt an, dass eine vertragliche Nachschusspflicht besteht (und gilt), wenn sie vereinbart ist.
@@ -56,17 +56,17 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 106 (1 Tr
 ## Befunde
 
 * **Anmeldung beim Gericht des Sitzes, Pflichttatsachen und Vollständigkeit (`OGAnmeldungBeteiligung.gericht_beispiele`, `OGAnmeldungBeteiligung.anmeldung_vollstaendig_beispiele`).**
-* **Anmeldung durch sämtliche Gesellschafter, Pflicht auch nach der Auflösung, Musterzeichnung der Vertretenden (`OGAnmeldungBeteiligung.anmelder_beispiele`, `OGAnmeldungBeteiligung.anmeldepflicht_auch_nach_aufloesung`, `OGAnmeldungBeteiligung.zeichnung_beispiele`).**
-* **Gesellschaftsvertrag geht vor, nur im Bereich der §§ 109 bis 122 (`OGAnmeldungBeteiligung.quelle_beispiele`, `OGAnmeldungBeteiligung.massgeblich_beispiele`).**
-* **Beteiligung nach dem Wert der Einlagen, im Zweifel gleiche Teile, Arbeitsgesellschafter offen (`OGAnmeldungBeteiligung.beteiligung_beispiele`, `OGAnmeldungBeteiligung.arbeitsgesellschafter_ohne_anteil_offen`).**
-* **Mitwirkung im gleichen Ausmaß, Einbringung quoad sortem und quoad usum (`OGAnmeldungBeteiligung.mitwirkung_beispiele`, `OGAnmeldungBeteiligung.einbringung_beispiele`).**
-* **Nachschüsse: keine Pflicht ohne Vereinbarung oder Beschluss, Folgen der Weigerung, Verzicht, Stichtag (`OGAnmeldungBeteiligung.nachschuss_beispiele`, `OGAnmeldungBeteiligung.nachschuss_verteilung_beispiele`, `OGAnmeldungBeteiligung.nichtleistung_beispiele`, `OGAnmeldungBeteiligung.verzicht_beispiele`, `OGAnmeldungBeteiligung.stichtag_beispiele`).**
+* **Anmeldung durch sämtliche Gesellschafter, Pflicht auch nach der Auflösung, Musterzeichnung der Vertretenden (`OGAnmeldungBeteiligung.og_anmeldung_anmelder_beispiele`, `OGAnmeldungBeteiligung.anmeldepflicht_auch_nach_aufloesung`, `OGAnmeldungBeteiligung.og_anmeldung_zeichnung_beispiele`).**
+* **Gesellschaftsvertrag geht vor, nur im Bereich der §§ 109 bis 122 (`OGAnmeldungBeteiligung.quelle_beispiele`, `OGAnmeldungBeteiligung.og_anmeldung_massgeblich_beispiele`).**
+* **Beteiligung nach dem Wert der Einlagen, im Zweifel gleiche Teile, Arbeitsgesellschafter offen (`OGAnmeldungBeteiligung.og_anmeldung_beteiligung_beispiele`, `OGAnmeldungBeteiligung.arbeitsgesellschafter_ohne_anteil_offen`).**
+* **Mitwirkung im gleichen Ausmaß, Einbringung quoad sortem und quoad usum (`OGAnmeldungBeteiligung.og_anmeldung_mitwirkung_beispiele`, `OGAnmeldungBeteiligung.og_anmeldung_einbringung_beispiele`).**
+* **Nachschüsse: keine Pflicht ohne Vereinbarung oder Beschluss, Folgen der Weigerung, Verzicht, Stichtag (`OGAnmeldungBeteiligung.og_anmeldung_nachschuss_beispiele`, `OGAnmeldungBeteiligung.nachschuss_verteilung_beispiele`, `OGAnmeldungBeteiligung.nichtleistung_beispiele`, `OGAnmeldungBeteiligung.og_anmeldung_verzicht_beispiele`, `OGAnmeldungBeteiligung.stichtag_beispiele`).**
 
 **Annahmen:** (1) Gesellschafter werden durch Zahlen bezeichnet; die Liste der Gesellschafter steht fest. (2) Beträge und Kapitalanteile sind ganze Zahlen (Cent), Teilungen runden ab. (3) „Im Zweifel“ in Satz 2 des Abs 1 wird nur angewandt, wenn alle Werte null sind; ein Beitrag ohne bestimmten Wert macht das Ergebnis `offen`. (4) Beschlüsse nach Abs 4 Satz 1 stehen als Tatsache (Mehrheit vorhanden) fest; wie die Mehrheit zu berechnen ist, regelt § 119 (Modul `OGBeschlussfassung`).
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 98 Mutanten, 86 gültig, 86 getötet, 0 überlebt, 12 ungültig. Für `alleHabenAngemeldet`, `zeichnungspflichtige`, `massgeblich`, `beteiligungMitAbrede` und `stichtagAuseinandersetzung` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (`all` zu `any`, Filter umgekehrt, Vorrang des Vertrags entfernt, Abrede ignoriert, Stichtag auf Austrittstag) werden von `anmelder_beispiele`, `zeichnung_beispiele`, `massgeblich_beispiele`, `beteiligung_beispiele` und `stichtag_beispiele` getötet. Der Satz `arbeitsgesellschafter_ohne_anteil_offen` bindet nur einen Sonderfall (Rechenregel in `beteiligung_beispiele` mitgeprüft). Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 98 Mutanten, 86 gültig, 85 getötet, 1 überlebt, 12 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `nachschusspflicht` und ist gleichwertig (kommutativ). Für `alleHabenAngemeldet`, `zeichnungspflichtige`, `massgeblich`, `beteiligungMitAbrede` und `stichtagAuseinandersetzung` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (`all` zu `any`, Filter umgekehrt, Vorrang des Vertrags entfernt, Abrede ignoriert, Stichtag auf den Austrittstag) werden von den zugehörigen Beispielsätzen getötet. Der Satz `arbeitsgesellschafter_ohne_anteil_offen` bindet einen Sonderfall (die Rechenregel prüft `og_anmeldung_beteiligung_beispiele`). Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -146,7 +146,7 @@ def alleHabenAngemeldet (gesellschafter anmelder : List Nat) : Bool := gesellsch
 /-- RS0111762: Die Anmeldepflicht besteht auch noch nach der Auflösung der Gesellschaft (`_aufgeloest` ist unerheblich). -/
 def anmeldepflichtBesteht (_aufgeloest : Bool) : Bool := true
 
-theorem anmelder_beispiele :
+theorem og_anmeldung_anmelder_beispiele :
     alleHabenAngemeldet [1, 2, 3] [3, 2, 1] = true ∧
     -- fehlt einer, ist die Anmeldung nicht von sämtlichen bewirkt (auch wenn ein Fremder mitwirkt)
     alleHabenAngemeldet [1, 2, 3] [1, 2] = false ∧ alleHabenAngemeldet [1, 2, 3] [1, 2, 4] = false ∧
@@ -161,7 +161,7 @@ theorem anmeldepflicht_auch_nach_aufloesung : anmeldepflichtBesteht true = true 
 def zeichnungspflichtige (gesellschafter : List (Nat × Bool)) : List Nat :=
   (gesellschafter.filter (fun g => g.2)).map (fun g => g.1)
 
-theorem zeichnung_beispiele :
+theorem og_anmeldung_zeichnung_beispiele :
     zeichnungspflichtige [(1, true), (2, false), (3, true)] = [1, 3] ∧ zeichnungspflichtige [(1, false)] = [] ∧
     zeichnungspflichtige [] = [] := by
   decide
@@ -197,7 +197,7 @@ theorem quelle_beispiele :
 /-- Der Baustein für den Vorrang des Gesellschaftsvertrags (§ 108): Ist im Vertrag etwas bestimmt (`vertraglich`), gilt es; sonst die gesetzliche Regel. -/
 def massgeblich {α : Type} (vertraglich : Option α) (gesetzlich : α) : α := vertraglich.getD gesetzlich
 
-theorem massgeblich_beispiele :
+theorem og_anmeldung_massgeblich_beispiele :
     massgeblich (some 3) 5 = 3 ∧ massgeblich (none : Option Nat) 5 = 5 ∧ massgeblich (some false) true = false := by
   decide
 
@@ -244,7 +244,7 @@ def beteiligung (beitraege : List Beitrag) : Beteiligung :=
 def beteiligungMitAbrede (vereinbart : Option Beteiligung) (beitraege : List Beitrag) : Beteiligung :=
   massgeblich vereinbart (beteiligung beitraege)
 
-theorem beteiligung_beispiele :
+theorem og_anmeldung_beteiligung_beispiele :
     beteiligung [.einlage 300, .einlage 100] = .nachKapitalanteilen [300, 100] 400 ∧
     beteiligung [.einlage 0, .einlage 0] = .gleicheTeile 2 ∧
     -- ein Arbeitsgesellschafter mit zugebilligtem Kapitalanteil zählt mit, ohne einen nicht
@@ -266,7 +266,7 @@ theorem arbeitsgesellschafter_ohne_anteil_offen (rest : List Beitrag) :
     @key p109/abs2/satz1 -/
 def mitwirkungsausmass (vereinbart : Option (List Nat)) (anzahl : Nat) : List Nat := massgeblich vereinbart (List.replicate anzahl 1)
 
-theorem mitwirkung_beispiele :
+theorem og_anmeldung_mitwirkung_beispiele :
     mitwirkungsausmass none 3 = [1, 1, 1] ∧ mitwirkungsausmass (some [2, 1]) 2 = [2, 1] ∧ mitwirkungsausmass none 0 = [] := by
   decide
 
@@ -292,7 +292,7 @@ inductive Zuordnung where
 def sacheBeiAufloesung (e : Einbringung) (abrede : Option Zuordnung) : Zuordnung :=
   massgeblich abrede (match e with | .quoadSortem => .liquidationsmasse | .quoadUsum => .eigentuemer)
 
-theorem einbringung_beispiele :
+theorem og_anmeldung_einbringung_beispiele :
     sacheBeiAufloesung .quoadSortem none = .liquidationsmasse ∧ sacheBeiAufloesung .quoadUsum none = .eigentuemer ∧
     sacheBeiAufloesung .quoadSortem (some .eigentuemer) = .eigentuemer ∧
     sacheBeiAufloesung .quoadUsum (some .liquidationsmasse) = .liquidationsmasse := by
@@ -310,22 +310,23 @@ inductive Nachschusspflicht where
 
 /-- § 109 Abs 3: Die Gesellschafter sind nicht verpflichtet, Nachschüsse zur vertraglich zugesagten Einlage zu leisten. Abs 4 Satz 1: Auch ohne Vereinbarung im
     Gesellschaftsvertrag können sie mit Stimmenmehrheit Nachschüsse im Verhältnis der Kapitalanteile beschließen, wenn die Fortführung der Gesellschaft sonst nicht
-    möglich wäre (`fortfuehrungSonstUnmoeglich`: Wertung). Ist die Pflicht im Vertrag vereinbart, besteht sie (Annahme).
+    möglich wäre (`fortfuehrungSonstUnmoeglich`: Wertung); die Stimmenmehrheit (`stimmenmehrheitBeschluss`) ist ebenfalls eine Wertung, damit der Aufrufer das Ergebnis von `OGBeschlussfassung.mehrheit` (Enthaltungen) einsetzen kann. Ist die Pflicht im Vertrag vereinbart, besteht sie (Annahme).
     @key p109/abs3, p109/abs4/satz1 -/
-def nachschusspflicht (imVertragVereinbart stimmenmehrheitBeschluss : Bool) (fortfuehrungSonstUnmoeglich : Wertung) : Nachschusspflicht :=
+def nachschusspflicht (imVertragVereinbart : Bool) (stimmenmehrheitBeschluss fortfuehrungSonstUnmoeglich : Wertung) : Nachschusspflicht :=
   if imVertragVereinbart then .besteht
-  else if !stimmenmehrheitBeschluss then .keine
   else
-    match fortfuehrungSonstUnmoeglich with
+    match Wertung.und stimmenmehrheitBeschluss fortfuehrungSonstUnmoeglich with
     | .ja => .besteht
     | .nein => .keine
     | .offen => .offen
 
-theorem nachschuss_beispiele :
-    nachschusspflicht false false .ja = .keine ∧
-    nachschusspflicht false true .ja = .besteht ∧ nachschusspflicht false true .nein = .keine ∧
-    nachschusspflicht false true .offen = .offen ∧
-    nachschusspflicht true false .nein = .besteht ∧ nachschusspflicht true true .nein = .besteht := by
+theorem og_anmeldung_nachschuss_beispiele :
+    nachschusspflicht false .nein .ja = .keine ∧
+    nachschusspflicht false .ja .ja = .besteht ∧ nachschusspflicht false .ja .nein = .keine ∧
+    nachschusspflicht false .ja .offen = .offen ∧
+    -- die Stimmenmehrheit ist eine Wertung (Enthaltungen, `OGBeschlussfassung.mehrheit`): offen bleibt offen
+    nachschusspflicht false .offen .ja = .offen ∧ nachschusspflicht false .offen .nein = .keine ∧
+    nachschusspflicht true .nein .nein = .besteht ∧ nachschusspflicht true .ja .nein = .besteht := by
   decide
 
 /-- Abs 4 Satz 1: Die beschlossenen Nachschüsse verteilen sich im Verhältnis der Kapitalanteile (ganzzahlig abgerundet; ein Rest bleibt unverteilt). -/
@@ -360,7 +361,7 @@ theorem nichtleistung_beispiele :
     @key p109/abs4/satz3 -/
 def verzichtAufAustrittWirksam (imVorhinein : Bool) : Wertung := if imVorhinein then .nein else .offen
 
-theorem verzicht_beispiele : verzichtAufAustrittWirksam true = .nein ∧ verzichtAufAustrittWirksam false = .offen := by decide
+theorem og_anmeldung_verzicht_beispiele : verzichtAufAustrittWirksam true = .nein ∧ verzichtAufAustrittWirksam false = .offen := by decide
 
 /-- Abs 4 Satz 4: Für die Auseinandersetzung mit dem ausgetretenen oder ausgeschlossenen Gesellschafter und die Ermittlung seiner Beteiligung an schwebenden
     Geschäften ist der Zeitpunkt der Beschlussfassung über die Nachschusspflicht maßgeblich, nicht der des Austritts oder Ausschlusses (`_austrittOderAusschluss`).

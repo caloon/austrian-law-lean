@@ -26,23 +26,23 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 129 (0 Tr
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 129 Abs 1: Der Satz regelt Einwendungen, die „nicht in seiner Person begründet“ sind; über Einwendungen in der Person des Gesellschafters sagt er nichts (`none`), nicht „zulässig“ und nicht „unzulässig“.
-* § 129 Abs 2 Satz 1: „solange … zusteht“ nennt das Recht zur Anfechtung oder zur Aufrechnung als Voraussetzung des Leistungsverweigerungsrechts; fehlen beide, gibt der Satz das Recht nicht, sagt aber nichts über andere Gründe zur Verweigerung (`offen`, nicht `nein`).
+* § 129 Abs 1: Der Satz regelt Einwendungen, die „nicht in seiner Person begründet“ sind; „nur insoweit“ nennt eine notwendige Bedingung und sagt nicht, dass sie genügt: Ist die Einwendung nicht von der Gesellschaft erhebbar, gibt das Modell `some false`, sonst `none`. Über Einwendungen in der Person des Gesellschafters sagt der Satz ebenfalls nichts (`none`), nicht „zulässig“ und nicht „unzulässig“.
+* § 129 Abs 2 Satz 1: „solange … zusteht“ nennt das Recht zur Anfechtung oder zur Aufrechnung als Voraussetzung des Leistungsverweigerungsrechts; fehlen beide, gibt der Satz das Recht nicht, sagt aber nichts über andere Gründe zur Verweigerung (`Wertung.offen`, nicht `Wertung.nein`).
 * § 129 Abs 2 Satz 2: aufgehoben durch BGBl. I Nr. 83/2014; die Nummerierung („(3)“) im Dokument ist ein Rest der Aufhebung.
-* § 129 Abs 4: Gesichert ist nur der Titel „gegen die Gesellschaft“; für einen Titel gegen den Gesellschafter selbst sagt der Satz nichts (`offen`).
-* § 130 Abs 1: „vor seinem Eintritt begründet“: Eine Verbindlichkeit, die am Tag des Eintritts begründet wird, lässt der Text offen (Modell: `offen`); spätere sind nicht von § 130 erfasst (`nichtErfasst`, nicht „keine Haftung“: dafür gilt § 128).
-* § 130 Abs 2: Dritten gegenüber unwirksam; im Innenverhältnis der Gesellschafter sagt der Satz nichts (`offen`).
+* § 129 Abs 4: Gesichert ist nur der Titel „gegen die Gesellschaft“; für einen Titel gegen den Gesellschafter selbst sagt der Satz nichts (`Wertung.offen`).
+* § 130 Abs 1: „vor seinem Eintritt begründet“: Eine Verbindlichkeit, die am Tag des Eintritts begründet wird, lässt der Text offen (Modell: `Eintrittshaftung.offen`); spätere sind nicht von § 130 erfasst (`Eintrittshaftung.nichtErfasst`, nicht „keine Haftung“: dafür gilt § 128).
+* § 130 Abs 2: Dritten gegenüber unwirksam; im Innenverhältnis der Gesellschafter sagt der Satz nichts (`Wertung.offen`).
 
 ## Befunde
 
-* **Einwendungen der Gesellschaft, Leistungsverweigerung, Vollstreckungsschutz (`OGHaftungEinwendungen.einwendung_beispiele`, `OGHaftungEinwendungen.verweigerung_beispiele`, `OGHaftungEinwendungen.vollstreckung_beispiele`).**
-* **Haftung des Eintretenden für Altverbindlichkeiten, unabhängig von der Firma, Vereinbarung nur im Innenverhältnis offen (`OGHaftungEinwendungen.eintritt_beispiele`, `OGHaftungEinwendungen.firma_unerheblich`, `OGHaftungEinwendungen.abrede_beispiele`).**
+* **Einwendungen der Gesellschaft, Leistungsverweigerung, Vollstreckungsschutz (`OGHaftungEinwendungen.og_haftung_einwendung_beispiele`, `OGHaftungEinwendungen.og_haftung_verweigerung_beispiele`, `OGHaftungEinwendungen.og_haftung_vollstreckung_beispiele`).**
+* **Haftung des Eintretenden für Altverbindlichkeiten, unabhängig von der Firma, Vereinbarung nur im Innenverhältnis offen (`OGHaftungEinwendungen.og_haftung_eintritt_beispiele`, `OGHaftungEinwendungen.firma_unerheblich`, `OGHaftungEinwendungen.og_haftung_abrede_beispiele`).**
 
 **Annahmen:** (1) Ob eine Einwendung „in der Person“ des Gesellschafters begründet ist und ob die Gesellschaft sie erheben kann, ist feststehende Eingabe. (2) Daten sind Kalendertage; der Tag der Begründung zählt vor, an oder nach dem Eintritt. (3) „Dritter“ ist jeder Gläubiger der Gesellschaft.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 21 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 1 ungültig. Satz `firma_unerheblich`: allgemeine Aussage über einen bewusst wirkungslosen Parameter (Unterstrich), ohne brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 25 Mutanten, 24 gültig, 24 getötet, 0 überlebt, 1 ungültig. Satz `firma_unerheblich`: allgemeine Aussage über einen bewusst wirkungslosen Parameter (Unterstrich), ohne brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -66,14 +66,15 @@ structure Einwendung where
   vonGesellschaftErhebbar : Bool
   deriving DecidableEq, Repr
 
-/-- § 129 Abs 1: Einwendungen, die nicht in seiner Person begründet sind, kann der Gesellschafter nur insoweit geltend machen, als sie von der Gesellschaft erhoben werden können. Für Einwendungen
-    in der Person sagt der Satz nichts (`none`).
+/-- § 129 Abs 1: Einwendungen, die nicht in seiner Person begründet sind, kann der Gesellschafter nur insoweit geltend machen, als sie von der Gesellschaft erhoben werden können. Das ist eine notwendige
+    Bedingung: Eine nicht in der Person begründete Einwendung, die die Gesellschaft nicht erheben kann, ist nicht zulässig (`some false`); sonst sagt der Satz nichts (`none`),
+    auch nicht für Einwendungen in der Person.
     @key p129/abs1 -/
 def einwendungZulaessig (e : Einwendung) : Option Bool :=
-  if e.inDerPerson then none else some e.vonGesellschaftErhebbar
+  if !e.inDerPerson && !e.vonGesellschaftErhebbar then some false else none
 
-theorem einwendung_beispiele :
-    einwendungZulaessig ⟨false, true⟩ = some true ∧ einwendungZulaessig ⟨false, false⟩ = some false ∧
+theorem og_haftung_einwendung_beispiele :
+    einwendungZulaessig ⟨false, true⟩ = none ∧ einwendungZulaessig ⟨false, false⟩ = some false ∧
     einwendungZulaessig ⟨true, true⟩ = none ∧ einwendungZulaessig ⟨true, false⟩ = none := by
   decide
 
@@ -83,7 +84,7 @@ theorem einwendung_beispiele :
 def leistungsverweigerung (anfechtungsrechtDerGesellschaft aufrechnungMitFaelligerForderungMoeglich : Bool) : Wertung :=
   if anfechtungsrechtDerGesellschaft || aufrechnungMitFaelligerForderungMoeglich then .ja else .offen
 
-theorem verweigerung_beispiele :
+theorem og_haftung_verweigerung_beispiele :
     leistungsverweigerung true false = .ja ∧ leistungsverweigerung false true = .ja ∧ leistungsverweigerung true true = .ja ∧
     leistungsverweigerung false false = .offen := by
   decide
@@ -97,13 +98,13 @@ inductive Titel where
   deriving DecidableEq, Repr
 
 /-- § 129 Abs 4: Aus einem gegen die Gesellschaft gerichteten vollstreckbaren Schuldtitel findet die Zwangsvollstreckung gegen die Gesellschafter nicht statt. Für einen Titel gegen den
-    Gesellschafter sagt der Absatz nichts (`offen`).
+    Gesellschafter sagt der Absatz nichts (`Wertung.offen`).
     @key p129/abs4 -/
 def vollstreckungGegenGesellschafter : Titel → Wertung
   | .gegenGesellschaft => .nein
   | .gegenGesellschafter => .offen
 
-theorem vollstreckung_beispiele :
+theorem og_haftung_vollstreckung_beispiele :
     vollstreckungGegenGesellschafter .gegenGesellschaft = .nein ∧ vollstreckungGegenGesellschafter .gegenGesellschafter = .offen := by
   decide
 
@@ -127,7 +128,7 @@ def haftungAltverbindlichkeit (begruendet eintritt : Datum) (_firmaGeaendert : B
   else if begruendet = eintritt then .offen
   else .nichtErfasst
 
-theorem eintritt_beispiele :
+theorem og_haftung_eintritt_beispiele :
     haftungAltverbindlichkeit ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ false = .haftetGleichAndere ∧
     haftungAltverbindlichkeit ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false = .offen ∧
     haftungAltverbindlichkeit ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ false = .nichtErfasst ∧
@@ -139,10 +140,10 @@ theorem eintritt_beispiele :
 /-- Die Firma, ob geändert oder nicht, ändert an der Haftung nichts. -/
 theorem firma_unerheblich (b e : Datum) : haftungAltverbindlichkeit b e true = haftungAltverbindlichkeit b e false := rfl
 
-/-- § 130 Abs 2: Eine entgegenstehende Vereinbarung ist Dritten gegenüber unwirksam (`dritterGegenueber`: Wirkung gegenüber einem Gläubiger); im Innenverhältnis sagt der Absatz nichts (`offen`).
+/-- § 130 Abs 2: Eine entgegenstehende Vereinbarung ist Dritten gegenüber unwirksam (`dritterGegenueber`: Wirkung gegenüber einem Gläubiger); im Innenverhältnis sagt der Absatz nichts (`Wertung.offen`).
     @key p130/abs2 -/
 def abredeWirksam (dritterGegenueber : Bool) : Wertung := if dritterGegenueber then .nein else .offen
 
-theorem abrede_beispiele : abredeWirksam true = .nein ∧ abredeWirksam false = .offen := by decide
+theorem og_haftung_abrede_beispiele : abredeWirksam true = .nein ∧ abredeWirksam false = .offen := by decide
 
 end AustrianLawLean.UGB.OGHaftungEinwendungen

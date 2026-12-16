@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Offene Gesellschaft: Auflösungsgründe, Kündigung und gerichtliche Auflösung (§§ 131 bis 134 UGB)
@@ -39,12 +40,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 131 (2 Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 131 Satz 1: „wird aufgelöst“ nennt Gründe, ohne zu sagen, dass es keine anderen gibt; für ein Ereignis außerhalb der Liste gibt das Modell kein Auflösungsgrund nach § 131, nicht „keine Auflösung“.
-* § 131 Z 1 und § 134: Läuft die Zeit ab und wird die Gesellschaft stillschweigend fortgesetzt, behandelt § 134 sie für die §§ 132 und 133 wie eine Gesellschaft auf unbestimmte Zeit. Ob dann dennoch die Auflösung nach Z 1 eintritt, sagt der Text nicht; das Modell gibt `offen` (`OGAufloesung.aufloesung_beispiele`).
+* § 131 Z 1 und § 134: Läuft die Zeit ab und wird die Gesellschaft stillschweigend fortgesetzt, behandelt § 134 sie für die §§ 132 und 133 wie eine Gesellschaft auf unbestimmte Zeit. Ob dann dennoch die Auflösung nach Z 1 eintritt, sagt der Text nicht; das Modell gibt `offen` (`OGAufloesung.og_aufloesung_aufloesung_beispiele`).
 * § 131 Z 3 und 5: Die vier Formen („rechtskräftige Eröffnung“, „Abänderung der Bezeichnung“, „rechtskräftige Nichteröffnung“, „Aufhebung“) lösen auf; andere Insolvenzereignisse (etwa die Eröffnung ohne Rechtskraft) nennt der Text nicht und das Modell wertet sie als kein Grund nach Z 3 oder 5.
 * § 131 Z 4: „sofern sich aus dem Gesellschaftsvertrag nichts anderes ergibt“: Der Vertrag kann etwas anderes bestimmen (Fortsetzung mit den Erben, Ausscheiden); das Modell nimmt das als Eingabe.
 * § 131 Z 6: Die Kündigung löst auf, wenn sie nach § 132 zulässig und rechtzeitig ist; die Wertung wird in das Ereignis übernommen.
-* § 132 Abs 1: „mindestens sechs Monate vor diesem Zeitpunkte“ ist eine zurückgerechnete Frist (vom Schluss des Geschäftsjahres): Art 1 Abs 1 EuFrÜb nimmt zurückberechnete Fristen aus, ein freier Tag wird nicht verschoben. Das Modell prüft, dass sechs Monate nach dem Tag der Kündigung (Zugang) nicht nach dem Schluss des Geschäftsjahres liegen (`Datum.plusMonate` mit Klemmregel, § 902 Abs 2 ABGB): Kündigung zum 31. 12. spätestens am 30. 6.
-* § 132 Abs 1: „Gesellschaft für unbestimmte Zeit“: Für eine befristete Gesellschaft sagt § 132 Abs 1 nichts (`offen`); § 134 stellt die Gesellschaft auf Lebenszeit und die stillschweigend fortgesetzte gleich.
+* § 132 Abs 1: „mindestens sechs Monate vor diesem Zeitpunkte“ ist eine zurückgerechnete Frist (vom Schluss des Geschäftsjahres). Ob ein Fristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist für zurückgerechnete Fristen strittig: Art 1 Abs 1 EuFrÜb nimmt sie aus, die Rechtsprechung wendet auf rückzurechnende materiellrechtliche Fristen des Privatrechts aber die §§ 902 bis 904 ABGB an (RS0116194), und OGH 1 Ob 9/03k nennt die Frage bei der Fristrückrechnung „strittig“ (so die Darstellung in `Grundlagen.Fristende`). Das Modell rechnet den spätesten rechnerischen Tag (`Datum.plusMonate` mit Klemmregel, § 902 Abs 2 ABGB: Kündigung zum 31. 12. spätestens am 30. 6.) und kennt zwei Lesarten: ohne Verschiebung endet die Frist an diesem Tag, mit Verschiebung am nächsten Werktag; dazwischen gibt es `Wertung.offen` (wie bei § 113 Abs 3 in `OGGesellschafterpflichten`). Beispiel: Schluss 31. 12. 2029, spätester rechnerischer Tag Samstag, 30. 6. 2029; eine Kündigung am Montag, 2. 7. 2029 ist `Wertung.offen`.
+* § 132 Abs 1: „nur für den Schluß eines Geschäftsjahrs erfolgen“ und „sie muß mindestens sechs Monate vor diesem Zeitpunkte stattfinden“ nennen notwendige Bedingungen und sagt nicht, dass sie genügen: Fehlt eine, ist das Ergebnis `Wertung.nein`; sind beide erfüllt, `Wertung.offen` (kein Umkehrschluss).
+* § 132 Abs 1: „Gesellschaft für unbestimmte Zeit“: Für eine befristete Gesellschaft sagt § 132 Abs 1 nichts (`Wertung.offen`); § 134 stellt die Gesellschaft auf Lebenszeit und die stillschweigend fortgesetzte gleich.
 * § 132 Abs 2: „angemessene Verlängerung der Kündigungsfrist“ ist eine Wertung; eine unangemessene Verlängerung ist eine Erschwerung „in anderer Weise“ und nichtig.
 * § 133 Abs 1: „wichtiger Grund“ ist eine Wertung; die Entscheidung trifft das Gericht („kann … ausgesprochen werden“). Das Modell prüft die Voraussetzungen, nicht die Entscheidung. Für andere Kläger als Gesellschafter sagt Abs 1 nichts (`offen`).
 * § 133 Abs 2: Die Beispiele („insbesondere“) sind wichtige Gründe; weitere sind möglich. Das Beispiel „wesentliche Verpflichtung“ ist eine Wertung, Vorsatz oder grobe Fahrlässigkeit ist feststehende Eingabe, die Unmöglichkeit der Erfüllung ersetzt das Verschulden.
@@ -52,15 +54,15 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 131 (2 Tr
 
 ## Befunde
 
-* **Auflösungsgründe der Liste mit den Ausnahmen (Zeitablauf, Beschluss, Insolvenz, Tod, Kündigung, Entscheidung) (`OGAufloesung.aufloesung_beispiele`, `OGAufloesung.insolvenz_beispiele`).**
-* **Kündigung nur zum Schluss des Geschäftsjahres mit sechs Monaten Vorlauf, beidseitige Grenzfälle, Gleichstellung nach § 134 (`OGAufloesung.kuendigung_beispiele`, `OGAufloesung.dauer_beispiele`).**
-* **Erschwerung des Kündigungsrechts nichtig, Auflösung durch Gericht bei wichtigem Grund, Abrede nichtig (`OGAufloesung.erschwerung_beispiele`, `OGAufloesung.wichtiger_grund_beispiele`, `OGAufloesung.klage_beispiele`, `OGAufloesung.abrede_beispiele`).**
+* **Auflösungsgründe der Liste mit den Ausnahmen (Zeitablauf, Beschluss, Insolvenz, Tod, Kündigung, Entscheidung) (`OGAufloesung.og_aufloesung_aufloesung_beispiele`, `OGAufloesung.og_aufloesung_insolvenz_beispiele`).**
+* **Kündigung nur zum Schluss des Geschäftsjahres mit sechs Monaten Vorlauf, beidseitige Grenzfälle, Gleichstellung nach § 134 (`OGAufloesung.og_aufloesung_kuendigung_beispiele`, `OGAufloesung.og_aufloesung_dauer_beispiele`).**
+* **Erschwerung des Kündigungsrechts nichtig, Auflösung durch Gericht bei wichtigem Grund, Abrede nichtig (`OGAufloesung.erschwerung_beispiele`, `OGAufloesung.wichtiger_grund_beispiele`, `OGAufloesung.og_aufloesung_klage_beispiele`, `OGAufloesung.og_aufloesung_abrede_beispiele`).**
 
 **Annahmen:** (1) Die Kündigung wirkt zum Tag des Zugangs; der Schluss des Geschäftsjahres ist ein Datum. (2) Wertungen („wichtiger Grund“, „wesentlich“, „angemessen“, „zuwider“) sind Eingaben oder bleiben `offen`; Tatsachen („Vorsatz“, „Rechtskraft“, „vertragliches Ausscheiden“) sind feststehende Eingaben. (3) Die Ausnahme im Gesellschaftsvertrag nach RS0061918 gilt hier auch für die offene Gesellschaft (Annahme, Analogie).
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 39 Mutanten, 36 gültig, 36 getötet, 0 überlebt, 3 ungültig. Alle Sätze haben einen brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 54 Mutanten, 48 gültig, 44 getötet, 4 überlebt, 6 ungültig. Die Überlebenden sind gleichwertig: Der Suchlauf in `spaetesterKuendigungstag` hat 400 Schritte Vorrat, gebraucht werden höchstens rund 190, ein Schritt mehr oder weniger ändert nichts (zwei Mutanten); `kuendigungsfristEnde` mit `argKalender .ja` statt `.offen` ändert nur den frühesten Wert, nicht den spätesten (`.spaet`, wie bei `OGGesellschafterpflichten.verjaehrungsende`); `kuendigungZulaessig` vertauscht die Argumente von `Wertung.und` (kommutativ). Für `kuendigungRechtzeitig` gab es keinen gültigen Werkzeug-Mutanten; Handmutant (Tag um 30 verschoben) wird getötet. Alle Sätze haben einen brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -73,6 +75,7 @@ namespace AustrianLawLean.UGB.OGAufloesung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Regel Ende argKalender)
 
 /-! ## § 131: Auflösungsgründe -/
 
@@ -155,7 +158,7 @@ def aufloesung : Ereignis → Ausgang
   | .gerichtlicheEntscheidung ergangen => Ausgang.ofBool ergangen
   | .sonstiges => .keinGrundNachP131
 
-theorem aufloesung_beispiele :
+theorem og_aufloesung_aufloesung_beispiele :
     aufloesung (.zeitablauf false) = .aufgeloest ∧ aufloesung (.zeitablauf true) = .offen ∧
     aufloesung (.gesellschafterbeschluss .ja) = .aufgeloest ∧ aufloesung (.gesellschafterbeschluss .nein) = .keinGrundNachP131 ∧
     aufloesung (.gesellschafterbeschluss .offen) = .offen ∧
@@ -166,7 +169,7 @@ theorem aufloesung_beispiele :
     aufloesung .sonstiges = .keinGrundNachP131 := by
   decide
 
-theorem insolvenz_beispiele :
+theorem og_aufloesung_insolvenz_beispiele :
     -- Gesellschaft: die vier Formen lösen auf, wenn rechtskräftig bzw. immer bei der Abänderung
     aufloesung (.insolvenzGesellschaft (.konkurseroeffnung true)) = .aufgeloest ∧
     aufloesung (.insolvenzGesellschaft (.konkurseroeffnung false)) = .keinGrundNachP131 ∧
@@ -207,40 +210,75 @@ def Dauer.gleichUnbestimmterZeit : Dauer → Bool
   | .lebenszeit => true
   | .stillschweigendFortgesetzt => true
 
-theorem dauer_beispiele :
+theorem og_aufloesung_dauer_beispiele :
     Dauer.unbestimmt.gleichUnbestimmterZeit = true ∧ Dauer.lebenszeit.gleichUnbestimmterZeit = true ∧
     Dauer.stillschweigendFortgesetzt.gleichUnbestimmterZeit = true ∧ (Dauer.bestimmt ⟨2030, 1, 1⟩).gleichUnbestimmterZeit = false := by
   decide
 
-/-- § 132 Abs 1 (sechs Monate): Die Kündigung muss mindestens sechs Monate vor dem Schluss des Geschäftsjahres stattfinden: sechs Monate nach dem Tag der Kündigung (Zugang) liegen nicht nach dem
-    Schluss (zurückgerechnete Frist, kein Verschieben bei freiem Tag).
-    @key p132/abs1 -/
-def kuendigungRechtzeitig (kuendigung schlussDesGeschaeftsjahrs : Datum) : Bool :=
+/-- Ohne Verschiebung: Sechs Monate nach dem Tag der Kündigung liegen nicht nach dem Schluss des Geschäftsjahrs (`Datum.plusMonate` mit Klemmregel, § 902 Abs 2 ABGB).
+    Das ist die erste Lesart der zurückgerechneten Frist (siehe Spannungen). -/
+def kuendigungRechtzeitigOhneVerschiebung (kuendigung schlussDesGeschaeftsjahrs : Datum) : Bool :=
   Datum.le (Datum.plusMonate kuendigung 6) schlussDesGeschaeftsjahrs
 
+/-- Der Tageszähler des spätesten rechnerischen Kündigungstags: der späteste Tag, dessen sechs Monate nicht nach dem Schluss enden, von hinten gesucht (höchstens
+    400 Tage zurück). -/
+def spaetesterKuendigungstagSuche : Nat → Datum → Nat → Nat
+  | 0, _, t => t
+  | n + 1, schluss, t =>
+    if Datum.le (Datum.plusMonate (Datum.ofTag t) 6) schluss then t else spaetesterKuendigungstagSuche n schluss (t - 1)
+
+/-- Der späteste rechnerische Tag der Kündigung zum Schluss des Geschäftsjahrs (als Tageszahl). -/
+def spaetesterKuendigungstag (schluss : Datum) : Nat := spaetesterKuendigungstagSuche 400 schluss schluss.toTag
+
+/-- § 132 Abs 1: Das Ende der Frist, innerhalb deren die Kündigung zu erfolgen hat, wenn offen ist, ob ein freier Tag am Fristende auf den nächsten Werktag rückt
+    (Art 5 EuFrÜb nach der Rechtsprechung zu §§ 902 bis 904 ABGB, RS0116194) oder nicht (Art 1 Abs 1 EuFrÜb nimmt zurückberechnete Fristen aus; 1 Ob 9/03k „strittig“):
+    der rechnerische Tag als frühestes, der verschobene als spätestes Ende. -/
+def kuendigungsfristEnde (schluss : Datum) : Ende :=
+  Ende.aus (spaetesterKuendigungstag schluss) ((Regel.zivilrecht.ende (argKalender .offen) (spaetesterKuendigungstag schluss)).spaet)
+
+/-- § 132 Abs 1: Ob die Kündigung am Tag `kuendigung` mindestens sechs Monate vor dem Schluss des Geschäftsjahrs erfolgt: `ja` bis zum rechnerischen Ende, `nein` nach dem
+    verschobenen Ende, dazwischen `offen`. -/
+def kuendigungRechtzeitig (kuendigung schlussDesGeschaeftsjahrs : Datum) : Wertung :=
+  (kuendigungsfristEnde schlussDesGeschaeftsjahrs).rechtzeitig kuendigung.toTag
+
 /-- § 132 Abs 1: Ist die Gesellschaft für unbestimmte Zeit eingegangen (oder gleichgestellt, § 134), kann die Kündigung nur für den Schluss eines Geschäftsjahres erfolgen
-    (`istSchlussEinesGeschaeftsjahrs`) und muss mindestens sechs Monate davor stattfinden. Für eine befristete Gesellschaft sagt § 132 Abs 1 nichts (`offen`).
+    (`istSchlussEinesGeschaeftsjahrs`) und muss mindestens sechs Monate davor stattfinden. Beides sind notwendige Bedingungen: fehlt eine, `nein`; sind beide erfüllt, `offen`
+    (kein Umkehrschluss auf die Zulässigkeit). Für eine befristete Gesellschaft sagt § 132 Abs 1 nichts (`offen`).
     @key p132/abs1 -/
 def kuendigungZulaessig (d : Dauer) (istSchlussEinesGeschaeftsjahrs : Bool) (kuendigung schluss : Datum) : Wertung :=
-  if d.gleichUnbestimmterZeit then Wertung.ofBool (istSchlussEinesGeschaeftsjahrs && kuendigungRechtzeitig kuendigung schluss) else .offen
+  if d.gleichUnbestimmterZeit then
+    match Wertung.und (Wertung.ofBool istSchlussEinesGeschaeftsjahrs) (kuendigungRechtzeitig kuendigung schluss) with
+    | .nein => .nein
+    | _ => .offen
+  else .offen
 
-theorem kuendigung_beispiele :
-    -- Schluss 31. 12. 2026: spätestens am 30. 6. 2026; am 1. 7. zu spät (beidseitig)
-    kuendigungRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = true ∧ kuendigungRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = false ∧
-    kuendigungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ = true ∧
+theorem og_aufloesung_kuendigung_beispiele :
+    -- Schluss 31. 12. 2026 (Donnerstag): spätester Tag 30. 6. 2026 (Dienstag, kein freier Tag); am 1. 7. zu spät (beidseitig)
+    kuendigungRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .ja ∧ kuendigungRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
+    kuendigungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ = .ja ∧
     -- Schluss 30. 6. 2026: die Kündigung am 31. 12. 2025 (Klemmregel auf den 30. 6.) ist rechtzeitig, am 1. 1. 2026 nicht
-    kuendigungRechtzeitig ⟨2025, 12, 30⟩ ⟨2026, 6, 30⟩ = true ∧ kuendigungRechtzeitig ⟨2025, 12, 31⟩ ⟨2026, 6, 30⟩ = true ∧
-    kuendigungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 6, 30⟩ = false ∧
+    kuendigungRechtzeitig ⟨2025, 12, 30⟩ ⟨2026, 6, 30⟩ = .ja ∧ kuendigungRechtzeitig ⟨2025, 12, 31⟩ ⟨2026, 6, 30⟩ = .ja ∧
+    kuendigungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 6, 30⟩ = .nein ∧
     -- Schluss Ende Februar: Kündigung bis zum 31. 8. rechtzeitig (Klemmregel: 29. bis 31. 8. enden am 28. 2.), am 1. 9. nicht
-    kuendigungRechtzeitig ⟨2026, 8, 28⟩ ⟨2027, 2, 28⟩ = true ∧ kuendigungRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = true ∧
-    kuendigungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 2, 28⟩ = false ∧
+    kuendigungRechtzeitig ⟨2026, 8, 28⟩ ⟨2027, 2, 28⟩ = .ja ∧ kuendigungRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    kuendigungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 2, 28⟩ = .nein ∧
     -- am Schluss selbst und danach nicht
-    kuendigungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = false ∧
-    -- Zusammen mit Dauer und Termin
-    kuendigungZulaessig .unbestimmt true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .ja ∧
+    kuendigungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .nein ∧
+    -- Schluss 31. 12. 2029: spätester rechnerischer Tag Samstag, 30. 6. 2029; Montag, der 2. 7., ist offen, Dienstag, der 3. 7., zu spät
+    spaetesterKuendigungstag ⟨2029, 12, 31⟩ = (Datum.toTag ⟨2029, 6, 30⟩) ∧
+    kuendigungRechtzeitig ⟨2029, 6, 30⟩ ⟨2029, 12, 31⟩ = .ja ∧ kuendigungRechtzeitig ⟨2029, 7, 1⟩ ⟨2029, 12, 31⟩ = .offen ∧
+    kuendigungRechtzeitig ⟨2029, 7, 2⟩ ⟨2029, 12, 31⟩ = .offen ∧ kuendigungRechtzeitig ⟨2029, 7, 3⟩ ⟨2029, 12, 31⟩ = .nein ∧
+    -- Karfreitag als spätester Tag (Schluss 3. 10. 2026, spätester Tag Freitag, 3. 4. 2026): bis dahin rechtzeitig, danach offen
+    kuendigungRechtzeitig ⟨2026, 4, 3⟩ ⟨2026, 10, 3⟩ = .ja ∧ kuendigungRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 10, 3⟩ = .offen ∧
+    -- die erste Lesart (ohne Verschiebung) ist die frühere Grenze; am Grenztag selbst (sechs Monate genau bis zum Schluss) rechtzeitig
+    kuendigungRechtzeitigOhneVerschiebung ⟨2025, 12, 31⟩ ⟨2026, 6, 30⟩ = true ∧
+    kuendigungRechtzeitigOhneVerschiebung ⟨2029, 6, 30⟩ ⟨2029, 12, 31⟩ = true ∧ kuendigungRechtzeitigOhneVerschiebung ⟨2029, 7, 1⟩ ⟨2029, 12, 31⟩ = false ∧
+    -- Zusammen mit Dauer und Termin: notwendige Bedingungen erfüllt ist offen, nicht erfüllt ist nein
+    kuendigungZulaessig .unbestimmt true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
     kuendigungZulaessig .unbestimmt true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
     kuendigungZulaessig .unbestimmt false ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .nein ∧
-    kuendigungZulaessig .lebenszeit true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .ja ∧
+    kuendigungZulaessig .unbestimmt true ⟨2029, 7, 2⟩ ⟨2029, 12, 31⟩ = .offen ∧
+    kuendigungZulaessig .lebenszeit true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
     kuendigungZulaessig .stillschweigendFortgesetzt true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
     kuendigungZulaessig (.bestimmt ⟨2030, 1, 1⟩) true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen := by
   decide +kernel
@@ -316,7 +354,7 @@ def klageVoraussetzungen (k : Klaeger) (wichtigerGrund : Wertung) : Wertung :=
   | .gesellschafter => wichtigerGrund
   | .andere => .offen
 
-theorem klage_beispiele :
+theorem og_aufloesung_klage_beispiele :
     klageVoraussetzungen .gesellschafter .ja = .ja ∧ klageVoraussetzungen .gesellschafter .nein = .nein ∧
     klageVoraussetzungen .gesellschafter .offen = .offen ∧ klageVoraussetzungen .andere .ja = .offen := by
   decide
@@ -335,7 +373,7 @@ def abredeNichtig : Abrede → Wertung
   | .ausschluss => .ja
   | .beschraenkung zuwider => zuwider
 
-theorem abrede_beispiele :
+theorem og_aufloesung_abrede_beispiele :
     abredeNichtig .ausschluss = .ja ∧ abredeNichtig (.beschraenkung .ja) = .ja ∧ abredeNichtig (.beschraenkung .nein) = .nein ∧
     abredeNichtig (.beschraenkung .offen) = .offen := by
   decide

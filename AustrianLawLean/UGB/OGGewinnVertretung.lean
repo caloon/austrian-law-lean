@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 import AustrianLawLean.UGB.ProkuraUmfangWiderruf
+import AustrianLawLean.UGB.ProkuraErteilungUmfang
 import AustrianLawLean.UGB.OGGeschaeftsfuehrung
 
 /-!
@@ -42,7 +43,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 120 (0 Treffer), § 121 (0), § 122 (0), § 124 (3), § 126 (2), § 127 (1). Nicht abgefragt: VwGH und VfGH.
 * **RS0061550** (`ECLI:AT:OGH0002:1977:RS0061550`, 5Ob308/76 u. a.; 2016-01-19), zu § 124: »Die Mitgliedschaft an einer Personengesellschaft ist nach der gesetzlichen Regel unübertragbar, wohl aber auf Grund des Gesellschaftsvertrages oder mit Zustimmung aller Gesellschafter und des Beitretenden.« Das geht über den Wortlaut des § 124 Abs 1 hinaus, der von der Verfügung über den Anteil spricht: Bei der Übertragung an einen Dritten kommt die Zustimmung des Beitretenden hinzu (`OGGewinnVertretung.verfuegungUeberAnteilZulaessig`).
-* **RS0123002** (`ECLI:AT:OGH0002:2007:RS0123002`, 6Ob224/07w; 6Ob43/09f; 2009-04-16), zu § 126: »Dieses Ergebnis widerspricht dem Grundsatz, dass der Prokurist vom Prinzipal verschieden sein muss und niemand sein eigener Bevollmächtigter sein kann. Dies gilt auch für den gesetzlichen Vertreter des Unternehmens, weil er die Person des Geschäftsinhabers repräsentiert.« Das Modell gibt den Grundsatz als Bedingung der Prokura wieder (`OGGewinnVertretung.prokuraPersonZulaessig`); der Fall der GmbH & Co KG (Komplementärgesellschaft, Geschäftsführer) ist nicht eigens modelliert.
+* **RS0123002** (`ECLI:AT:OGH0002:2007:RS0123002`, 6Ob224/07w; 6Ob43/09f; 2009-04-16), zu § 126: »Dieses Ergebnis widerspricht dem Grundsatz, dass der Prokurist vom Prinzipal verschieden sein muss und niemand sein eigener Bevollmächtigter sein kann. Dies gilt auch für den gesetzlichen Vertreter des Unternehmens, weil er die Person des Geschäftsinhabers repräsentiert.« Der Grundsatz steht im Modul `ProkuraErteilungUmfang` (`ProkuraErteilungUmfang.prokuraAnOrgan`); hier wird er nicht wiederholt, sondern im Satz `OGGewinnVertretung.og_gewinn_prokura_organ_beispiele` angewandt; der Fall der GmbH & Co KG (Komplementärgesellschaft, Geschäftsführer) ist nicht eigens modelliert.
 * **RS0114556** (`ECLI:AT:OGH0002:2000:RS0114556`, 1Ob137/00d; 6Ob224/07w; 6Ob43/09f; 2009-04-16), zu § 126: »Der Gesetzgeber erstrebt den Schutz des Rechtsverkehrs in dessen Vertrauen darauf, dass Rechtsgeschäfte, die mit der GmbH eingegangen werden, auch wirksam sind.« Betrifft die GmbH; der Gedanke deckt sich mit § 126 Abs 2 (Beschränkung der Vertretungsmacht Dritten gegenüber unwirksam), eine Analogie wird nicht modelliert.
 * **RW0001034** (`ECLI:AT:OLG0009:2023:RW0001034`, 33R69/23v; 2023-07-17), zu § 127: Verfahrensrecht der GmbH (einheitliche Streitpartei), nicht übertragen; siehe Modul `OGGeschaeftsfuehrung`.
 * **Gelesen und als nicht einschlägig gestrichen:** RS0129977 (Wertpapierbegriff im Kapitalmarktgesetz, § 124 betrifft die Gesamthand nicht) und RS0122219 (Verschmelzung einer Kapitalgesellschaft als Kommanditistin, § 177 UGB entsprechend: betrifft die Kommanditgesellschaft).
@@ -53,27 +54,29 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 120 (0 Tr
 * § 120: Ob „nach den Vorschriften des Dritten Buches“ eine Pflicht zur Rechnungslegung besteht, ist Eingabe; die Pflicht selbst steht im Modul `Rechnungslegung`.
 * § 120: Der Anteil jedes Gesellschafters wird „berechnet“; wie er verteilt wird, regelt § 121. Die Rundung nennt der Text nicht; das Modell rundet je Anteil ab (ein Rest bleibt unverteilt).
 * § 121 Abs 1 Satz 1: „sofern alle … in gleichem Ausmaß zur Mitwirkung verpflichtet sind“; fehlt das und gibt der Vertrag nichts vor, sagt Abs 2 nur „angemessen zu berücksichtigen“. Das Modell gibt dann `offen`, nicht eine Verteilung.
-* § 121 Abs 1 Satz 2: „im Zweifel“: Steht fest, dass die abweichende Bestimmung nur für Gewinn oder nur für Verlust gewollt ist, gilt sie nur dafür; sonst für beide (Eingabe `nurFuerEinesGewollt`).
+* § 121 Abs 1 Satz 2: „im Zweifel“: Steht fest, dass die abweichende Bestimmung nur für Gewinn oder nur für Verlust gewollt ist, gilt sie nur dafür; sonst für beide (Eingabe: ob das feststeht).
 * § 121 Abs 3: Ein „den Umständen nach angemessener Betrag“ für Arbeitsgesellschafter ist eine Wertung; das Modell nimmt ihn als Eingabe und rechnet nur den Rest aus. Übersteigt er den Jahresgewinn, wird er auf den Jahresgewinn begrenzt (Annahme). Ob der Rest den Arbeitsgesellschaftern ohne Kapitalanteil mit zugewiesen wird („im Verhältnis ihrer Beteiligung“), hängt an der Beteiligung (§ 109 Abs 1, dort offen).
-* § 122 Abs 1 Satz 2: „soweit“ erlaubt eine teilweise Sperre; der Sperrgrund „zum offenbaren Schaden der Gesellschaft“ ist eine Wertung, die Einlagenrückstände wirken in ihrer Höhe. Wo der Schaden offen ist, gibt das Modell eine Spanne (kleinster und größter auszahlbarer Betrag).
-* § 122 Abs 2: „im Übrigen“ trennt die Entnahme vom Gewinnanspruch: Entnahmen innerhalb des auszahlbaren Gewinns brauchen keine Einwilligung (Annahme), darüber hinaus ist sie nötig.
+* § 122 Abs 1 Satz 2: „soweit“ erlaubt eine teilweise Sperre; der Betrag, dessen Auszahlung zum offenbaren Schaden gereicht, ist Eingabe (Feld `Sperre.schadensbetrag`), die Einlagenrückstände wirken in ihrer Höhe. Der Sperrgrund „zum offenbaren Schaden der Gesellschaft“ ist eine Wertung; wo der Schaden offen ist, gibt das Modell eine Spanne (kleinster und größter auszahlbarer Betrag).
+* § 122 Abs 2: „im Übrigen“ trennt die Entnahme vom Gewinnanspruch: Entnahmen innerhalb des auszahlbaren Gewinns sind der Gewinnanspruch nach Abs 1 (Annahme); darüber hinaus ist die Einwilligung der anderen notwendig, aber nicht hinreichend: ohne sie `Wertung.nein`, mit ihr `Wertung.offen`.
+* § 124 Abs 1: „nicht ohne Zustimmung aller“ nennt eine notwendige Bedingung; das Modell gibt ohne sie `Wertung.nein`, mit ihr `Wertung.offen`; eine Abrede im Gesellschaftsvertrag geht vor (§ 108).
+* § 126 Abs 2 und 3: Die Beschränkung der Vertretungsmacht regelt `ProkuraUmfangWiderruf.wirkungGegenDritte`; das Modul nimmt sie unverändert (mit dem Ergebnis `Wirkung.offen` bei verschiedenen Firmen als notwendiger Bedingung).
 * § 124 Abs 3 Satz 2: Der Text nimmt Geschäftsführungsansprüche nur aus, „soweit deren Befriedigung vor der Auseinandersetzung verlangt werden kann“; das Modell fragt das mit einer Eingabe ab.
 * § 126 Abs 1: Das Modell nennt die Handlungen, die der Text aufzählt; was darüber hinaus „alle gerichtlichen und außergerichtlichen Geschäfte“ sind, ist die Summe der ersten beiden Arten.
 * § 127: Das Modell prüft die Voraussetzungen (Klage aller übrigen, wichtiger Grund), nicht die Entscheidung des Gerichts („kann … entzogen werden“).
 
 ## Befunde
 
-* **Ergebnisgrundlage und Verteilung nach Kapitalanteilen, Abweichungen nach Gewinn und Verlust, ungleiche Mitwirkung offen (`OGGewinnVertretung.grundlage_beispiele`, `OGGewinnVertretung.verteilung_beispiele`, `OGGewinnVertretung.zweifelsregel_beispiele`, `OGGewinnVertretung.anteile_beispiele`).**
-* **Arbeitsgesellschafter: angemessener Betrag, dann Rest nach Beteiligung; Entgelt für Dienste (`OGGewinnVertretung.arbeitsgesellschafter_beispiele`, `OGGewinnVertretung.entgelt_beispiele`).**
-* **Auszahlung des Gewinnanteils mit Sperrgründen, Entnahmen (`OGGewinnVertretung.auszahlbar_beispiele`, `OGGewinnVertretung.entnahme_beispiele`).**
-* **Gesamthandbindung: Verfügung, Aufrechnung, Übertragung und Pfändung von Ansprüchen (`OGGewinnVertretung.verfuegung_beispiele`, `OGGewinnVertretung.aufrechnung_beispiele`, `OGGewinnVertretung.verbot_beispiele`).**
-* **Vertretungsmacht: Umfang, unwirksame Beschränkung, Niederlassung, Entzug (`OGGewinnVertretung.vertretungsmacht_beispiele`, `OGGewinnVertretung.beschraenkung_beispiele`, `OGGewinnVertretung.prokura_person_beispiele`, `OGGewinnVertretung.entzug_vertretung_beispiele`).**
+* **Ergebnisgrundlage und Verteilung nach Kapitalanteilen, Abweichungen nach Gewinn und Verlust, ungleiche Mitwirkung offen (`OGGewinnVertretung.og_gewinn_grundlage_beispiele`, `OGGewinnVertretung.og_gewinn_verteilung_beispiele`, `OGGewinnVertretung.zweifelsregel_beispiele`, `OGGewinnVertretung.anteile_beispiele`).**
+* **Arbeitsgesellschafter: angemessener Betrag, dann Rest nach Beteiligung; Entgelt für Dienste (`OGGewinnVertretung.arbeitsgesellschafter_beispiele`, `OGGewinnVertretung.og_gewinn_entgelt_beispiele`).**
+* **Auszahlung des Gewinnanteils mit Sperrgründen, Entnahmen (`OGGewinnVertretung.auszahlbar_beispiele`, `OGGewinnVertretung.og_gewinn_entnahme_beispiele`).**
+* **Gesamthandbindung: Verfügung, Aufrechnung, Übertragung und Pfändung von Ansprüchen (`OGGewinnVertretung.og_gewinn_verfuegung_beispiele`, `OGGewinnVertretung.og_gewinn_aufrechnung_beispiele`, `OGGewinnVertretung.og_gewinn_verbot_beispiele`).**
+* **Vertretungsmacht: Umfang, unwirksame Beschränkung, Niederlassung, Entzug (`OGGewinnVertretung.vertretungsmacht_beispiele`, `OGGewinnVertretung.og_gewinn_beschraenkung_beispiele`, `OGGewinnVertretung.og_gewinn_prokura_organ_beispiele`, `OGGewinnVertretung.entzug_vertretung_beispiele`).**
 
-**Annahmen:** (1) Beträge sind Cent; Teilungen runden ab. (2) Gesellschafter werden durch ihre Gewichte (Kapitalanteile, Beteiligung) in einer Liste bezeichnet. (3) Die Wertungen („offenbarer Schaden“, „wichtiger Grund“, „angemessen“) sind Eingaben oder bleiben `offen`. (4) Der Vorrang des Gesellschaftsvertrags (§ 108) gilt für die §§ 120 bis 122; Abweichungen stehen als Eingabe.
+**Annahmen:** (1) Beträge sind Cent; Teilungen runden ab. (2) Gesellschafter werden durch ihre Gewichte (Kapitalanteile, Beteiligung) in einer Liste bezeichnet. (3) Die Wertungen („offenbarer Schaden“, „wichtiger Grund“, „angemessen“) sind Eingaben oder bleiben `Wertung.offen`. (4) Der Vorrang des Gesellschaftsvertrags (§ 108) gilt für die §§ 120 bis 122; Abweichungen stehen als Eingabe.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 63 Mutanten, 57 gültig, 57 getötet, 0 überlebt, 6 ungültig. Ein früherer Überlebender (`verteilung`, Negation von `nurFuerEinesGewollt`) wurde durch zwei weitere Beispiele getötet. Für `wirkungBeschraenkung` gab es keinen gültigen Werkzeug-Mutanten; Handmutant (Umfangsbeschränkung wirksam) wird von `beschraenkung_beispiele` getötet. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 62 Mutanten, 56 gültig, 56 getötet, 0 überlebt, 6 ungültig. `wirkungBeschraenkung` ist eine Abkürzung für `ProkuraUmfangWiderruf.wirkungGegenDritte` und hat keinen gültigen Werkzeug-Mutanten; Handmutant (konstant `unwirksam`) wird von `wirkung_beschraenkung_ist_p50` getötet. Die Sätze `wirkung_beschraenkung_ist_p50`, `og_gewinn_beschraenkung_beispiele` und `og_gewinn_prokura_organ_beispiele` haben keinen Werkzeug-Mutanten, weil die Definitionen woanders stehen (`ProkuraUmfangWiderruf`, `ProkuraErteilungUmfang`); dort prüft der Mutationstest sie. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -104,7 +107,7 @@ inductive Grundlage where
 def ergebnisgrundlage (rechnungslegungspflicht : Bool) : Grundlage :=
   if rechnungslegungspflicht then .jahresabschluss else .sonstigeAbrechnung
 
-theorem grundlage_beispiele :
+theorem og_gewinn_grundlage_beispiele :
     ergebnisgrundlage true = .jahresabschluss ∧ ergebnisgrundlage false = .sonstigeAbrechnung := by decide
 
 /-- § 120 (Berechnung des Anteils): Der Anteil jedes Gesellschafters am Betrag (Gewinn oder Verlust, Cent) im Verhältnis der Gewichte, abgerundet; ohne Gewichte (Summe 0) ist
@@ -159,7 +162,7 @@ def verteilung (gleichesAusmassMitwirkung : Bool) (a : Abweichung) (kapitalantei
   | .keine => if gleichesAusmassMitwirkung then .zugewiesen (anteilsbetraege betrag kapitalanteile) else .offen
   | _ => .zugewiesen (anteilsbetraege betrag (gewichte a kapitalanteile nurFuerEinesGewollt fuerGewinn))
 
-theorem verteilung_beispiele :
+theorem og_gewinn_verteilung_beispiele :
     verteilung true .keine [60, 40] false true 1000 = .zugewiesen [600, 400] ∧
     -- ungleiche Mitwirkung ohne Abrede: offen
     verteilung false .keine [60, 40] false true 1000 = .offen ∧
@@ -205,7 +208,8 @@ theorem arbeitsgesellschafter_beispiele :
     @key p121/abs4 -/
 def gesellschafterstellungSteheEntgeltEntgegen (_istGesellschafter : Bool) : Bool := false
 
-theorem entgelt_beispiele :
+/-- Dokumentationssatz (kein Prüfsatz): § 121 Abs 4 sagt, dass die Gesellschafterstellung einem Entgelt nicht entgegensteht; die Funktion ist konstant. -/
+theorem og_gewinn_entgelt_beispiele :
     gesellschafterstellungSteheEntgeltEntgegen true = false ∧ gesellschafterstellungSteheEntgeltEntgegen false = false := by
   decide
 
@@ -219,41 +223,49 @@ structure Sperre where
   anderesBeschlossen : Bool
   /-- Der Betrag der Einlage, den der Gesellschafter vereinbarungswidrig nicht geleistet hat (Cent). -/
   einlageRueckstand : Nat
+  /-- Der Betrag, dessen Auszahlung zum offenbaren Schaden der Gesellschaft gereicht (Cent); nur maßgebend, wenn `offenbarerSchaden` nicht `nein` ist („soweit“). -/
+  schadensbetrag : Nat
   deriving DecidableEq, Repr
 
 /-- § 122 Abs 1: Jeder Gesellschafter hat Anspruch auf Auszahlung seines Gewinnanteils (Satz 1); der Anspruch kann nicht geltend gemacht werden, soweit die Auszahlung zum offenbaren Schaden der
     Gesellschaft gereicht, die Gesellschafter ein anderes beschließen oder der Gesellschafter vereinbarungswidrig seine Einlage nicht geleistet hat (Satz 2). Das Ergebnis ist die Spanne
-    (mindestens, höchstens) des geltend zu machenden Betrags; sie ist nur bei offenem Schaden breiter als ein Punkt.
+    (mindestens, höchstens) des geltend zu machenden Betrags; sie ist nur bei offenem Schaden breiter als ein Punkt. Der Schaden sperrt nur „soweit“ (`schadensbetrag`).
     @key p122/abs1/satz1, p122/abs1/satz2 -/
 def auszahlbar (gewinnanteil : Nat) (s : Sperre) : Nat × Nat :=
   if s.anderesBeschlossen then (0, 0)
   else
     let ohneSchaden := gewinnanteil - min gewinnanteil s.einlageRueckstand
+    let nachSchaden := ohneSchaden - min ohneSchaden s.schadensbetrag
     match s.offenbarerSchaden with
-    | .ja => (0, 0)
+    | .ja => (nachSchaden, nachSchaden)
     | .nein => (ohneSchaden, ohneSchaden)
-    | .offen => (0, ohneSchaden)
+    | .offen => (nachSchaden, ohneSchaden)
 
 theorem auszahlbar_beispiele :
-    auszahlbar 1000 ⟨.nein, false, 0⟩ = (1000, 1000) ∧ auszahlbar 1000 ⟨.ja, false, 0⟩ = (0, 0) ∧
-    auszahlbar 1000 ⟨.offen, false, 0⟩ = (0, 1000) ∧ auszahlbar 1000 ⟨.nein, true, 0⟩ = (0, 0) ∧
-    auszahlbar 1000 ⟨.offen, true, 0⟩ = (0, 0) ∧
+    auszahlbar 1000 ⟨.nein, false, 0, 0⟩ = (1000, 1000) ∧ auszahlbar 1000 ⟨.ja, false, 0, 1000⟩ = (0, 0) ∧
+    auszahlbar 1000 ⟨.offen, false, 0, 1000⟩ = (0, 1000) ∧ auszahlbar 1000 ⟨.nein, true, 0, 0⟩ = (0, 0) ∧
+    auszahlbar 1000 ⟨.offen, true, 0, 1000⟩ = (0, 0) ∧
+    -- „soweit“: der Schaden sperrt nur seinen Betrag
+    auszahlbar 1000 ⟨.ja, false, 0, 400⟩ = (600, 600) ∧ auszahlbar 1000 ⟨.offen, false, 0, 400⟩ = (600, 1000) ∧
+    auszahlbar 1000 ⟨.nein, false, 0, 400⟩ = (1000, 1000) ∧
     -- Einlagerückstand: soweit nicht geleistet, gesperrt; mehr als der Gewinn sperrt alles
-    auszahlbar 1000 ⟨.nein, false, 300⟩ = (700, 700) ∧ auszahlbar 1000 ⟨.nein, false, 1000⟩ = (0, 0) ∧
-    auszahlbar 1000 ⟨.nein, false, 2000⟩ = (0, 0) ∧ auszahlbar 1000 ⟨.offen, false, 300⟩ = (0, 700) := by
+    auszahlbar 1000 ⟨.nein, false, 300, 0⟩ = (700, 700) ∧ auszahlbar 1000 ⟨.nein, false, 1000, 0⟩ = (0, 0) ∧
+    auszahlbar 1000 ⟨.nein, false, 2000, 0⟩ = (0, 0) ∧ auszahlbar 1000 ⟨.offen, false, 300, 1000⟩ = (0, 700) ∧
+    auszahlbar 1000 ⟨.ja, false, 300, 200⟩ = (500, 500) := by
   decide
 
 /-- § 122 Abs 2: Im Übrigen ist ein Gesellschafter nicht befugt, ohne Einwilligung der anderen Gesellschafter Entnahmen zu tätigen. Eine Entnahme bis zum sicher auszahlbaren Betrag
-    ist der Gewinnanspruch (Annahme: keine Einwilligung nötig); darüber hinaus braucht sie die Einwilligung der anderen; liegt sie nur im offenen Bereich, ist das Ergebnis offen.
+    ist der Gewinnanspruch (Annahme: keine Einwilligung nötig); darüber hinaus ist die Einwilligung der anderen notwendig, aber nicht hinreichend: ohne Einwilligung
+    `nein` (liegt die Entnahme nur im offenen Bereich, `offen`), mit Einwilligung `offen`.
     @key p122/abs2 -/
 def entnahmeZulaessig (betrag : Nat) (auszahlbar : Nat × Nat) (einwilligungDerAnderen : Bool) : Wertung :=
-  if einwilligungDerAnderen || betrag ≤ auszahlbar.1 then .ja
-  else if betrag ≤ auszahlbar.2 then .offen
+  if betrag ≤ auszahlbar.1 then .ja
+  else if einwilligungDerAnderen || betrag ≤ auszahlbar.2 then .offen
   else .nein
 
-theorem entnahme_beispiele :
+theorem og_gewinn_entnahme_beispiele :
     entnahmeZulaessig 500 (1000, 1000) false = .ja ∧ entnahmeZulaessig 1000 (1000, 1000) false = .ja ∧
-    entnahmeZulaessig 1001 (1000, 1000) false = .nein ∧ entnahmeZulaessig 1001 (1000, 1000) true = .ja ∧
+    entnahmeZulaessig 1001 (1000, 1000) false = .nein ∧ entnahmeZulaessig 1001 (1000, 1000) true = .offen ∧
     entnahmeZulaessig 500 (0, 1000) false = .offen ∧ entnahmeZulaessig 1000 (0, 1000) false = .offen ∧
     entnahmeZulaessig 1001 (0, 1000) false = .nein ∧ entnahmeZulaessig 0 (0, 0) false = .ja ∧
     entnahmeZulaessig 1 (0, 0) false = .nein := by
@@ -262,18 +274,20 @@ theorem entnahme_beispiele :
 /-! ## § 124: Gesamthandbindung -/
 
 /-- § 124 Abs 1: Soweit im Gesellschaftsvertrag nichts anderes bestimmt ist (`vertraglich`: ob der Vertrag die Verfügung erlaubt), kann ein Gesellschafter nicht ohne Zustimmung aller
-    Gesellschafter über seinen Gesellschaftsanteil verfügen. Bei der Übertragung an einen Dritten (`anDritten`) verlangt die Rechtsprechung zusätzlich die Zustimmung des Beitretenden
+    Gesellschafter über seinen Gesellschaftsanteil verfügen: Die Zustimmung ist notwendige Bedingung; ohne sie `nein`, mit ihr `offen`. Bei der Übertragung an einen Dritten (`anDritten`) verlangt die Rechtsprechung zusätzlich die Zustimmung des Beitretenden
     (RS0061550).
     @key p124/abs1 -/
-def verfuegungUeberAnteilZulaessig (vertraglich : Option Bool) (zustimmungAller anDritten zustimmungBeitretender : Bool) : Bool :=
-  massgeblich vertraglich (zustimmungAller && (!anDritten || zustimmungBeitretender))
+def verfuegungUeberAnteilZulaessig (vertraglich : Option Bool) (zustimmungAller anDritten zustimmungBeitretender : Bool) : Wertung :=
+  massgeblich (vertraglich.map (fun b => if b then Wertung.ja else Wertung.nein))
+    (if zustimmungAller && (!anDritten || zustimmungBeitretender) then .offen else .nein)
 
-theorem verfuegung_beispiele :
-    verfuegungUeberAnteilZulaessig none true false false = true ∧ verfuegungUeberAnteilZulaessig none false false false = false ∧
+theorem og_gewinn_verfuegung_beispiele :
+    -- die Zustimmung aller ist notwendig, nicht hinreichend: mit ihr offen, ohne sie nein
+    verfuegungUeberAnteilZulaessig none true false false = .offen ∧ verfuegungUeberAnteilZulaessig none false false false = .nein ∧
     -- Übertragung an einen Dritten: auch der Beitretende muss zustimmen
-    verfuegungUeberAnteilZulaessig none true true false = false ∧ verfuegungUeberAnteilZulaessig none true true true = true ∧
+    verfuegungUeberAnteilZulaessig none true true false = .nein ∧ verfuegungUeberAnteilZulaessig none true true true = .offen ∧
     -- der Vertrag geht vor, in beide Richtungen
-    verfuegungUeberAnteilZulaessig (some true) false true false = true ∧ verfuegungUeberAnteilZulaessig (some false) true false false = false := by
+    verfuegungUeberAnteilZulaessig (some true) false true false = .ja ∧ verfuegungUeberAnteilZulaessig (some false) true false false = .nein := by
   decide
 
 /-- Gegen wen sich die Forderung richtet, mit der der Schuldner aufrechnen will. -/
@@ -291,7 +305,7 @@ def aufrechnungMoeglich : Gegner → Wertung
   | .einzelnerGesellschafter => .nein
   | .gesellschaft => .offen
 
-theorem aufrechnung_beispiele :
+theorem og_gewinn_aufrechnung_beispiele :
     aufrechnungMoeglich .einzelnerGesellschafter = .nein ∧ aufrechnungMoeglich .gesellschaft = .offen := by decide
 
 /-- Die Arten der Ansprüche aus dem Gesellschaftsverhältnis in § 124 Abs 3. -/
@@ -317,7 +331,7 @@ def verbotUebertragungPfaendung (a : Anspruchsart) (vorAuseinandersetzungVerlang
   | .auseinandersetzungsguthaben => false
   | .sonstiger => true
 
-theorem verbot_beispiele :
+theorem og_gewinn_verbot_beispiele :
     verbotUebertragungPfaendung .sonstiger false = true ∧ verbotUebertragungPfaendung .sonstiger true = true ∧
     verbotUebertragungPfaendung .geschaeftsfuehrung true = false ∧ verbotUebertragungPfaendung .geschaeftsfuehrung false = true ∧
     verbotUebertragungPfaendung .gewinnanteil false = false ∧ verbotUebertragungPfaendung .gewinnanteil true = false ∧
@@ -347,6 +361,7 @@ inductive Handlungsart where
     @key p126/abs1 -/
 def vertretungsmachtErstrecktSich (_h : Handlungsart) : Bool := true
 
+/-- Dokumentationssatz (Strukturbeweis durch `rfl`, kein Prüfsatz): § 126 Abs 1 ordnet die Erstreckung für alle genannten Handlungsarten an; die Funktion ist konstant. -/
 theorem vertretungsmacht_beispiele :
     (∀ h : Handlungsart, vertretungsmachtErstrecktSich h = true) := by
   intro h; cases h <;> rfl
@@ -354,24 +369,24 @@ theorem vertretungsmacht_beispiele :
 /-- § 126 Abs 2 und 3: Eine Beschränkung des Umfangs der Vertretungsmacht ist Dritten gegenüber unwirksam; für die Beschränkung auf den Betrieb einer von mehreren Niederlassungen gilt
     § 50 Abs 3 entsprechend (`ProkuraUmfangWiderruf.wirkungGegenDritte`).
     @key p126/abs2, p126/abs3 -/
-def wirkungBeschraenkung : Gegenstand → Wirkung
-  | .umfang _ => .unwirksam
-  | .niederlassung a b => ProkuraUmfangWiderruf.wirkungGegenDritte (.niederlassung a b)
+abbrev wirkungBeschraenkung : Gegenstand → Wirkung := ProkuraUmfangWiderruf.wirkungGegenDritte
 
-theorem beschraenkung_beispiele :
+/-- Die Beschränkung der Vertretungsmacht ist dieselbe Funktion wie bei der Prokura (§ 126 Abs 2 und 3 verweisen auf § 50), nicht eine zweite Rechenregel. -/
+theorem wirkung_beschraenkung_ist_p50 : wirkungBeschraenkung = ProkuraUmfangWiderruf.wirkungGegenDritte := rfl
+
+theorem og_gewinn_beschraenkung_beispiele :
     wirkungBeschraenkung (.umfang .gewisseZeit) = .unwirksam ∧
     wirkungBeschraenkung (.niederlassung ProkuraUmfangWiderruf.hauptsitz ProkuraUmfangWiderruf.zweigOhneZusatz) = .unwirksam ∧
-    wirkungBeschraenkung (.niederlassung ProkuraUmfangWiderruf.hauptsitz ProkuraUmfangWiderruf.zweigMitZusatz) = .wirksam ∧
-    wirkungBeschraenkung (.niederlassung ProkuraUmfangWiderruf.hauptsitz ProkuraUmfangWiderruf.zweigAndereFirma) = .wirksam := by
+    wirkungBeschraenkung (.niederlassung ProkuraUmfangWiderruf.hauptsitz ProkuraUmfangWiderruf.zweigMitZusatz) = .offen ∧
+    wirkungBeschraenkung (.niederlassung ProkuraUmfangWiderruf.hauptsitz ProkuraUmfangWiderruf.zweigAndereFirma) = .offen := by
   decide
 
-/-- **Rechtsprechungssatz (RS0123002):** Der Prokurist muss vom Prinzipal verschieden sein; niemand kann sein eigener Bevollmächtigter sein, und das gilt auch für den gesetzlichen Vertreter des
-    Unternehmens. Ist der Prokurist der Prinzipal oder dessen gesetzlicher Vertreter, ist die Prokura nicht zulässig (`nein`); sonst sagt der Grundsatz nichts (`offen`). -/
-def prokuraPersonZulaessig (istPrinzipalOderGesetzlicherVertreter : Bool) : Wertung :=
-  if istPrinzipalOderGesetzlicherVertreter then .nein else .offen
-
-theorem prokura_person_beispiele :
-    prokuraPersonZulaessig true = .nein ∧ prokuraPersonZulaessig false = .offen := by decide
+/-- **Rechtsprechungssatz (RS0123002), angewandt:** Der Prokurist muss vom Prinzipal verschieden sein; ein Organ mit Einzelvertretungsbefugnis kann keine Prokura erhalten, gleich ob als
+    Einzel- oder Gesamtprokura (`ProkuraErteilungUmfang.prokuraAnOrgan`); die Rechenregel steht dort, nicht hier. -/
+theorem og_gewinn_prokura_organ_beispiele :
+    ProkuraErteilungUmfang.prokuraAnOrgan .organEinzel .einzelprokura = .nein ∧
+    ProkuraErteilungUmfang.prokuraAnOrgan .organEinzel .gesamtprokura = .nein ∧
+    ProkuraErteilungUmfang.prokuraAnOrgan .keinOrgan .einzelprokura = .ja := by decide
 
 /-! ## § 127: Entziehung der Vertretungsmacht -/
 

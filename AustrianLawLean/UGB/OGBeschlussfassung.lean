@@ -29,8 +29,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: „UGB §119
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 119: Ohne Stimmberechtigten (leere Liste) gibt das Modell `Wertung.offen`, nicht die leere Allquantifizierung „einstimmig“. Die Köpfe-Regel des Abs 2 Satz 3 („nicht alle Gesellschafter am Kapital beteiligt“) rechnet über die Liste, die der Aufrufer übergibt; schließt er einen Gesellschafter aus (etwa nach § 113 Abs 2), gilt die Kopfrechnung für die übrigen (Annahme).
 * § 119 Abs 1: „aller zur Mitwirkung bei der Beschlussfassung berufenen Gesellschafter“: Wer zur Mitwirkung berufen ist (etwa ob ein von der Geschäftsführung ausgeschlossener Gesellschafter bei einem Geschäftsführungsbeschluss mitwirkt), sagt Abs 1 nicht; das Modell nimmt die Liste der berufenen Gesellschafter als Eingabe.
-* § 119 Abs 2 Satz 1: „nach den abgegebenen gültigen Stimmen“: Ob eine Enthaltung als abgegebene gültige Stimme zählt, sagt der Text nicht. Zählt sie mit, braucht die Mehrheit mehr Stimmen. Das Modell rechnet beide Lesarten und gibt `ja`, wenn die Mehrheit auch bei Mitzählen der Enthaltungen besteht, `nein`, wenn sie auch ohne sie fehlt, und sonst `offen` (`OGBeschlussfassung.mehrheit_beispiele`).
+* § 119 Abs 2 Satz 1: „nach den abgegebenen gültigen Stimmen“: Ob eine Enthaltung als abgegebene gültige Stimme zählt, sagt der Text nicht. Zählt sie mit, braucht die Mehrheit mehr Stimmen. Das Modell rechnet beide Lesarten und gibt `ja`, wenn die Mehrheit auch bei Mitzählen der Enthaltungen besteht, `nein`, wenn sie auch ohne sie fehlt, und sonst `offen` (`OGBeschlussfassung.og_beschluss_mehrheit_beispiele`).
 * § 119 Abs 2 Satz 1: „die Mehrheit“ ist mehr als die Hälfte; bei Stimmengleichheit gibt es keine Mehrheit (`nein`: es fehlt die Mehrheit; was dann gilt, sagt § 119 nicht).
 * § 119 Abs 2 Satz 2: Das Stimmgewicht „entspricht den Beteiligungsverhältnissen“; das Modell nimmt es als gegebene Zahl je Gesellschafter (aus § 109 Abs 1 oder einer Vereinbarung).
 * § 119 Abs 2 Satz 3 und 4: Wenn auch nur ein Gesellschafter nicht am Kapital beteiligt ist, wird nach Köpfen gerechnet; ein Arbeitsgesellschafter ohne zugebilligten Kapitalanteil ist so ein Gesellschafter, einer mit zugebilligtem Kapitalanteil nicht (`OGBeschlussfassung.stimmberechtigter`).
@@ -38,14 +39,14 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: „UGB §119
 ## Befunde
 
 * **Einstimmigkeit aller berufenen Gesellschafter (`OGBeschlussfassung.einstimmig_beispiele`).**
-* **Mehrheit nach Stimmgewicht oder nach Köpfen, Enthaltungen in zwei Lesarten (`OGBeschlussfassung.mehrheit_beispiele`, `OGBeschlussfassung.koepfe_beispiele`, `OGBeschlussfassung.stimmberechtigter_beispiele`).**
-* **Ob ein Beschluss gefasst ist: Mehrheitsklausel oder Einstimmigkeit (`OGBeschlussfassung.beschluss_beispiele`).**
+* **Mehrheit nach Stimmgewicht oder nach Köpfen, Enthaltungen in zwei Lesarten (`OGBeschlussfassung.og_beschluss_mehrheit_beispiele`, `OGBeschlussfassung.koepfe_beispiele`, `OGBeschlussfassung.stimmberechtigter_beispiele`).**
+* **Ob ein Beschluss gefasst ist: Mehrheitsklausel oder Einstimmigkeit (`OGBeschlussfassung.og_beschluss_beschluss_beispiele`).**
 
 **Annahmen:** (1) Die Mehrheitsklausel im Gesellschaftsvertrag ist Eingabe (`mehrheitsklausel`). (2) Das Stimmgewicht je Gesellschafter ist eine Zahl; nicht abgegebene und ungültige Stimmen zählen nicht, Enthaltungen nach den zwei Lesarten. (3) Gleichstand ist keine Mehrheit.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 36 Mutanten, 35 gültig, 34 getötet, 1 überlebt, 1 ungültig. Die zwei Überlebenden bei `gewicht` wurden durch zusätzliche Beispiele in `koepfe_beispiele` getötet. Der Überlebende in `mehrheitOhneEnthaltungen` ersetzt `dafuer` durch `dagegen` in der Summe; er ist gleichwertig, weil `d + g < 2d` und `g + g < 2d` beide genau `g < d` bedeuten. Für `stimmberechtigter` gab es keinen gültigen Werkzeug-Mutanten; Handmutant (Negation von `isSome`) wird getötet. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 37 Mutanten, 36 gültig, 35 getötet, 1 überlebt, 1 ungültig. Der Überlebende ersetzt `dafuer` durch `dagegen` in der Summe von `mehrheitOhneEnthaltungen` und ist gleichwertig, weil `d + g < 2d` und `g + g < 2d` beide genau `g < d` bedeuten. Für `stimmberechtigter` gab es keinen gültigen Werkzeug-Mutanten; Handmutant (Negation von `isSome`) wird getötet. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -134,7 +135,7 @@ def mehrheitMitEnthaltungen (gs : List Stimmberechtigter) : Bool :=
 def mehrheit (gs : List Stimmberechtigter) : Wertung :=
   if mehrheitMitEnthaltungen gs then .ja else if !mehrheitOhneEnthaltungen gs then .nein else .offen
 
-theorem mehrheit_beispiele :
+theorem og_beschluss_mehrheit_beispiele :
     -- klare Mehrheit nach Gewicht
     mehrheit [⟨true, 60, .dafuer⟩, ⟨true, 40, .dagegen⟩] = .ja ∧
     -- Stimmengleichheit ist keine Mehrheit
@@ -170,13 +171,16 @@ theorem koepfe_beispiele :
     Gesellschafter zustimmen (Abs 1).
     @key p119/abs1, p119/abs2/satz1 -/
 def beschlussGefasst (mehrheitsklausel : Bool) (gs : List Stimmberechtigter) : Wertung :=
-  if mehrheitsklausel then mehrheit gs else Wertung.ofBool (einstimmig gs)
+  if gs.isEmpty then .offen
+  else if mehrheitsklausel then mehrheit gs else Wertung.ofBool (einstimmig gs)
 
-theorem beschluss_beispiele :
+theorem og_beschluss_beschluss_beispiele :
     -- ohne Klausel braucht es alle, auch bei klarer Mehrheit
     beschlussGefasst false [⟨true, 60, .dafuer⟩, ⟨true, 40, .dagegen⟩] = .nein ∧
     beschlussGefasst true [⟨true, 60, .dafuer⟩, ⟨true, 40, .dagegen⟩] = .ja ∧
-    beschlussGefasst false [⟨true, 60, .dafuer⟩, ⟨true, 40, .dafuer⟩] = .ja := by
+    beschlussGefasst false [⟨true, 60, .dafuer⟩, ⟨true, 40, .dafuer⟩] = .ja ∧
+    -- ohne einen Stimmberechtigten gibt es nichts zu beschließen: offen, nicht (leere Allquantifizierung) einstimmig
+    beschlussGefasst false [] = .offen ∧ beschlussGefasst true [] = .offen := by
   decide
 
 end AustrianLawLean.UGB.OGBeschlussfassung
