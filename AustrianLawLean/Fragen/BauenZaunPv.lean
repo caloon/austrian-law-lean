@@ -22,7 +22,8 @@ theorem zaun_ooe_mauer :
   decide
 
 /-- **Frage:** Eine dachparallele Photovoltaikanlage mit 16 kW (Höhe 1 m) in Wien (gewöhnlicher Hausgarten: keine
-    Schutzzone, keine elektrizitätsrechtliche Pflicht): Brauche ich eine Baubewilligung, wenn 15 kW noch frei wären?
+    Schutzzone, keine elektrizitätsrechtliche Pflicht und keine Pflicht nach den übrigen Fachrechten des § 60 Abs 1
+    lit j Z 3 sublit bb BO für Wien): Brauche ich eine Baubewilligung, wenn 15 kW noch frei wären?
     **Antwort:** Ja, im Modell sind 15 kW baurechtlich frei, 16 kW baubewilligungspflichtig
     (§ 60 Abs 1 lit j BO für Wien nach dem Querschnitt `WrBO`). -/
 theorem pv_wien_16kw :
