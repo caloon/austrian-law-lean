@@ -34,14 +34,8 @@ jobs:
       - name: Offline-Tests für den Verweisgraphen (tools/verweisgraph.py, Fixtures ohne Netz)
         run: python3 verify/test_verweisgraph.py -v
       - name: Ausgaben der Prüfungsseiten gegen die Schnappschüsse prüfen (verify/snapshots/pruefungen)
-        env:
-          # Ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher); eine kleine Grenze lässt Lean
-          # keine Threads anlegen. Auf dem Runner genügt eine große Grenze.
-          BEGRENZT_MAX: 64G
         run: verify/check_snapshots.sh
       - name: DOT-Dateien der Diagramme gegen die Ausgabe von Lean prüfen (site/dot/*.dot; der SVG-Vergleich entfällt, kein Graphviz nötig)
-        env:
-          BEGRENZT_MAX: 64G
         run: tools/dot_export.sh --pruefen
       - name: Node für den Bau mit Astro (Version aus web/.nvmrc)
         uses: actions/setup-node@v4
@@ -60,12 +54,8 @@ jobs:
       - name: Seitengröße der Webseite prüfen (Bau mit Astro; Hinweis ab 100 KB, Fehler ab 1 MB)
         run: verify/check_seitengroesse.sh web/dist
       - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)
-        env:
-          BEGRENZT_MAX: 64G
         run: verify/check_negative.sh
       - name: Vergleichsrechnung prüfen (Lean-Tabellen gegen unabhängige Python-Rechnungen für Fristen, Fristende, PartG-Valorisierung und AMPFG, verify/golden)
-        env:
-          BEGRENZT_MAX: 64G
         run: verify/check_golden.sh
       - name: Karte Grundrechte prüfen (site/grundrechte.json gegen die Dateien, Schablone zu Artikel)
         run: python3 tools/grundrechte_karte.py --pruefen
