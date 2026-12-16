@@ -159,7 +159,8 @@ def wahlbar (k : Kandidat) : Wertung :=
 /-- Wahlvorschläge: Zahl der nötigen Unterstützungsunterschriften (§ 55 Abs 4 ArbVG iVm § 20 Abs 2 BRWO 1974).
     Unter 5 Arbeitnehmern kein Betriebsrat (`none`); bis 100 Arbeitnehmer doppelt so viele wie Betriebsratsmitglieder;
     ab 101 für je weitere 100 (ab 1001 für je weitere 400) je eine weitere Unterschrift, Bruchteile von 100 und 400 für voll
-    gerechnet (§ 20 Abs 2 Satz 3 BRWO 1974). -/
+    gerechnet (§ 20 Abs 2 Satz 3 BRWO 1974). Lesart: Die weiteren Unterschriften kommen zu den 8 Unterschriften bei 100 Arbeitnehmern
+    hinzu (der Wortlaut sagt das nicht ausdrücklich; so rechnet auch die Praxis, z. B. 9 Unterschriften bei 101 bis 200 Arbeitnehmern). -/
 def unterschriftenNoetig (arbeitnehmer : Nat) : Option Nat :=
   if arbeitnehmer < 5 then none
   else if arbeitnehmer < 101 then some (2 * mitgliederzahl arbeitnehmer)

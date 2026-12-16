@@ -13,7 +13,6 @@
       "hash": "sha256:a499a7205a7c74a7da25a70802cdd581fc78fd4476d4b70ccf7aa801184aa8f9",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
-      "fassung_ab": "2021-06-01",
       "dateien": [
         "AustrianLawLean/ArbVG/Wahlrecht.lean"
       ]
