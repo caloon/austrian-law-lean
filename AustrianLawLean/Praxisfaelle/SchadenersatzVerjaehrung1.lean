@@ -83,7 +83,7 @@ def spaetestens2019 : Wissen := { beiErkundigung := some ⟨2019, 12, 31⟩ }
 def tueren : Fall :=
   { handlung := ⟨2010, 2, 9⟩, schadenseintritt := ⟨2013, 1, 1⟩,
     schaden := spaetestens2019, schaediger := spaetestens2019, ursache := spaetestens2019,
-    geburt := none, hindernis := .keines }
+    geburt := .volljaehrig, hindernis := .keines }
 
 /-- Tag der Klage: 8. 2. 2024. -/
 def klagetag : Tag := tagNr 2024 2 8

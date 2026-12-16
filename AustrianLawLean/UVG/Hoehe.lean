@@ -109,6 +109,8 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
   3 Euro (jeder echte Betrag) übersteigt kein Vorschuss, gleich nach welchem Grund, den Höchstbetrag;
   der Titelvorschuss ist außerdem nie höher als der Titel und nie höher als der gesetzliche Unterhalt
   (`titelvorschuss_hoechstens_titel`, `titelvorschuss_hoechstens_gesetzlich`).
+* **Fehlende Obergrenze (`vorschuss_none_gdw`):** Bei § 4 Z 4 ohne begehrte oder vereinbarte Höhe liefert `vorschuss`
+  `none`, sonst immer `some`; die Aussage „nie über dem Höchstbetrag“ gilt für jeden bestimmten Vorschuss.
 * **Titel über dem Höchstbetrag (`titel_ueber_hoechstbetrag`):** Ein Titel von 900 Euro ergibt 2026 nur
   855,16 Euro Vorschuss; die Differenz bleibt Unterhaltsforderung gegen den Schuldner.
 * **Eigene Einkünfte (`eigene_einkuenfte_senken_sondervorschuss`):** Bei den Gründen § 4 Z 2 bis 4
@@ -149,7 +151,7 @@ im Einzelnen bemisst, ist nicht entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 8, 18, 22, 24, 26 bis 29 UVG, § 293 ASVG, OGH RS0042675, RS0076314 | `staffel_monoton_im_alter`, `vorschuss_le_hoechstbetrag`, `verteile27_vorrang_laufender`
+-- Modultabelle: §§ 5 bis 8, 18, 22, 24, 26 bis 29 UVG, § 293 ASVG, OGH RS0042675, RS0076314 | `staffel_monoton_im_alter`, `vorschuss_le_hoechstbetrag`, `vorschuss_none_gdw`, `verteile27_vorrang_laufender`
 
 namespace AustrianLawLean.UVG.Hoehe
 
@@ -196,8 +198,9 @@ structure Bemessung where
   /-- § 7 Abs 1 Z 2: selbsterhaltungsfähig. -/
   selbsterhaltungsfaehig : Bool := false
   /-- § 5 Abs 4: im Antrag auf Unterhaltsfestsetzung begehrte oder im Vergleich vereinbarte Höhe
-      (für § 4 Z 4). Pflichtfeld; `none`: nicht erheblich (kein Fall des § 4 Z 4). Bei `vorschuss .abstammung` und
-      `begehrt = none` deckelt `sondervorschuss` nicht und zahlt den vollen Staffelbetrag. -/
+      (für § 4 Z 4). Pflichtfeld; `none` bei anderen Gründen. Bei `vorschuss .abstammung` und
+      `begehrt = none` fehlt die gesetzliche Obergrenze des § 5 Abs 4, weshalb `vorschuss` `none`
+      liefert (nie ungedeckelt den vollen Staffelbetrag). -/
   begehrt : Option Nat
   deriving DecidableEq, Repr
 
@@ -207,20 +210,24 @@ structure Bemessung where
 def titelvorschuss (b : Bemessung) : Nat :=
   min (min b.beantragt (min b.titelbetrag b.gesetzlich)) b.hoechst
 
-/-- § 4 Z 2 bis 4: Vorschuss nach der Staffel des § 6 Abs 2, bei Z 4 höchstens der begehrte oder
-    vereinbarte Betrag (§ 5 Abs 4, `begrenzt`; bei `begehrt = none` entfällt die Deckelung), dann nach § 7 Abs 1 Z 2 gemindert um eigene Einkünfte;
-    bei Selbsterhaltungsfähigkeit null. -/
-def sondervorschuss (b : Bemessung) (begrenzt : Bool) : Nat :=
+/-- § 4 Z 2 bis 4: Vorschuss nach der Staffel des § 6 Abs 2, bei Z 4 (`begrenzt = true`) höchstens der
+    begehrte oder vereinbarte Betrag (§ 5 Abs 4; fehlt `b.begehrt`, liefert die Funktion `none`), dann
+    nach § 7 Abs 1 Z 2 gemindert um eigene Einkünfte; bei Selbsterhaltungsfähigkeit null. -/
+def sondervorschuss (b : Bemessung) (begrenzt : Bool) : Option Nat :=
   let basis := staffelbetrag b.hoechst b.alterMonate
-  let bis := if begrenzt then (match b.begehrt with | some x => min basis x | none => basis) else basis
-  if b.selbsterhaltungsfaehig then 0
-  else ABGB.Unterhalt.anspruchNachEigenemEinkommen bis b.eigene b.geldAnteil
+  let bis? : Option Nat :=
+    if begrenzt then b.begehrt.map (min basis) else some basis
+  bis?.map fun bis =>
+    if b.selbsterhaltungsfaehig then 0
+    else ABGB.Unterhalt.anspruchNachEigenemEinkommen bis b.eigene b.geldAnteil
 
-/-- Monatlicher Vorschuss nach dem Grund (§ 3, § 4 Z 1 bis 4 UVG). -/
-def vorschuss (g : Grund) (b : Bemessung) : Nat :=
+/-- Monatlicher Vorschuss nach dem Grund (§ 3, § 4 Z 1 bis 4 UVG). Liefert `none` genau dann, wenn
+    `g = .abstammung` (§ 4 Z 4) und `b.begehrt = none` (§ 5 Abs 4 verlangt die begehrte oder vereinbarte
+    Höhe als Obergrenze); für alle anderen Gründe immer `some`. -/
+def vorschuss (g : Grund) (b : Bemessung) : Option Nat :=
   match g with
-  | .titel => titelvorschuss b
-  | .aussichtslos => titelvorschuss b
+  | .titel => some (titelvorschuss b)
+  | .aussichtslos => some (titelvorschuss b)
   | .festsetzung => sondervorschuss b false
   | .haft => sondervorschuss b false
   | .abstammung => sondervorschuss b true
@@ -321,10 +328,16 @@ theorem titelvorschuss_hoechstens_gesetzlich (b : Bemessung) : titelvorschuss b 
 theorem titelvorschuss_hoechstens_beantragt (b : Bemessung) : titelvorschuss b ≤ b.beantragt := by
   unfold titelvorschuss; omega
 
+/-- Befund (§ 5 Abs 4 iVm § 4 Z 4): `vorschuss` ist genau dann `none`, wenn der Grund `.abstammung` ist
+    und `b.begehrt` fehlt; alle anderen Gründe liefern immer `some`. -/
+theorem vorschuss_none_gdw (g : Grund) (b : Bemessung) :
+    vorschuss g b = none ↔ g = .abstammung ∧ b.begehrt = none := by
+  cases g <;> cases h : b.begehrt <;> simp [vorschuss, sondervorschuss, h]
+
 /-- Der Vorschuss ist bei keinem Grund höher als der Höchstbetrag (§ 6 Abs 1), wenn dieser mindestens
     3 Euro beträgt. -/
-theorem vorschuss_le_hoechstbetrag (g : Grund) (b : Bemessung) (hh : 300 ≤ b.hoechst) :
-    vorschuss g b ≤ b.hoechst := by
+theorem vorschuss_le_hoechstbetrag (g : Grund) (b : Bemessung) (v : Nat) (hh : 300 ≤ b.hoechst)
+    (hv : vorschuss g b = some v) : v ≤ b.hoechst := by
   have hs := staffelbetrag_le_hoechst b.hoechst b.alterMonate hh
   have ht : titelvorschuss b ≤ b.hoechst := by unfold titelvorschuss; omega
   have hk : ∀ bis, bis ≤ b.hoechst → (if b.selbsterhaltungsfaehig then 0
@@ -333,32 +346,69 @@ theorem vorschuss_le_hoechstbetrag (g : Grund) (b : Bemessung) (hh : 300 ≤ b.h
     split
     · omega
     · unfold ABGB.Unterhalt.anspruchNachEigenemEinkommen; omega
-  have hsv : ∀ bg, sondervorschuss b bg ≤ b.hoechst := by
-    intro bg
-    unfold sondervorschuss
-    simp only []
-    apply hk
-    split
-    · split <;> omega
-    · omega
-  cases g <;> first | exact ht | exact hsv _
+  have hsv : ∀ bg, sondervorschuss b bg = some v → v ≤ b.hoechst := by
+    intro bg hbg
+    unfold sondervorschuss at hbg
+    cases bg with
+    | false =>
+        simp only [Bool.false_eq_true, ↓reduceIte, Option.map_some, Option.some.injEq] at hbg
+        rw [← hbg]
+        exact hk _ hs
+    | true =>
+        cases hbeg : b.begehrt with
+        | none => simp [hbeg] at hbg
+        | some x =>
+            simp only [↓reduceIte, hbeg, Option.map_some, Option.some.injEq] at hbg
+            rw [← hbg]
+            apply hk
+            omega
+  cases g with
+  | titel => simp [vorschuss] at hv; rw [← hv]; exact ht
+  | aussichtslos => simp [vorschuss] at hv; rw [← hv]; exact ht
+  | festsetzung => exact hsv false hv
+  | haft => exact hsv false hv
+  | abstammung => exact hsv true hv
 
 /-- Befund (§ 7 Abs 1 Z 2): Mehr eigene Einkünfte des Kindes lassen den Vorschuss nach § 4 Z 2 bis 4
     nie steigen. -/
-theorem eigene_einkuenfte_senken_sondervorschuss (b : Bemessung) (e : Nat) (begrenzt : Bool)
-    (he : b.eigene ≤ e) :
-    sondervorschuss { b with eigene := e } begrenzt ≤ sondervorschuss b begrenzt := by
-  unfold sondervorschuss
-  simp only []
-  split
-  · omega
-  · exact ABGB.Unterhalt.eigene_einkuenfte_mindern _ _ _ _ he
+theorem eigene_einkuenfte_senken_sondervorschuss (b : Bemessung) (e v1 v2 : Nat) (begrenzt : Bool)
+    (he : b.eigene ≤ e)
+    (h1 : sondervorschuss { b with eigene := e } begrenzt = some v1)
+    (h2 : sondervorschuss b begrenzt = some v2) :
+    v1 ≤ v2 := by
+  unfold sondervorschuss at h1 h2
+  cases begrenzt with
+  | false =>
+      simp only [Bool.false_eq_true, ↓reduceIte, Option.map_some, Option.some.injEq] at h1 h2
+      rw [← h1, ← h2]
+      split
+      · omega
+      · exact ABGB.Unterhalt.eigene_einkuenfte_mindern _ _ _ _ he
+  | true =>
+      cases hbeg : b.begehrt with
+      | none => simp [hbeg] at h2
+      | some x =>
+          simp only [↓reduceIte, hbeg, Option.map_some, Option.some.injEq] at h1 h2
+          rw [← h1, ← h2]
+          split
+          · omega
+          · exact ABGB.Unterhalt.eigene_einkuenfte_mindern _ _ _ _ he
 
-/-- Befund (§ 7 Abs 1 Z 2): Selbsterhaltungsfähige bekommen nach § 4 Z 2 bis 4 nichts. -/
-theorem selbsterhaltungsfaehig_nichts (g : Grund) (b : Bemessung) (hg : g ≠ .titel ∧ g ≠ .aussichtslos)
-    (h : b.selbsterhaltungsfaehig = true) : vorschuss g b = 0 := by
+/-- Befund (§ 7 Abs 1 Z 2): Selbsterhaltungsfähige bekommen nach § 4 Z 2 bis 4 nichts (sofern der
+    Vorschuss bestimmt ist). -/
+theorem selbsterhaltungsfaehig_nichts (g : Grund) (b : Bemessung) (v : Nat)
+    (hg : g ≠ .titel ∧ g ≠ .aussichtslos) (h : b.selbsterhaltungsfaehig = true)
+    (hv : vorschuss g b = some v) : v = 0 := by
   obtain ⟨h1, h2⟩ := hg
-  cases g <;> simp_all [vorschuss, sondervorschuss]
+  cases g with
+  | titel => exact absurd rfl h1
+  | aussichtslos => exact absurd rfl h2
+  | festsetzung => simp [vorschuss, sondervorschuss, h] at hv; exact hv.symm
+  | haft => simp [vorschuss, sondervorschuss, h] at hv; exact hv.symm
+  | abstammung =>
+      cases hbeg : b.begehrt with
+      | none => simp [vorschuss, sondervorschuss, hbeg] at hv
+      | some x => simp [vorschuss, sondervorschuss, hbeg, h] at hv; exact hv.symm
 
 /-- Befund (§ 27 Abs 1): Reicht der hereingebrachte Betrag nicht für den laufenden Unterhalt ohne
     Vorschuss, bekommen weder der Bund noch die Rückstände etwas. -/
@@ -407,16 +457,19 @@ theorem titel_ueber_hoechstbetrag :
   decide
 
 /-- Beispiele für die übrigen Gründe: Haft (35 Prozent, 300 Euro), Abstammung mit begehrtem Betrag unter
-    der Staffel (150 Euro), eigene Einkünfte von 100 Euro (voll angerechnet), selbsterhaltungsfähig. -/
+    der Staffel (150 Euro), Abstammung mit höherem begehrtem Betrag (gedeckelt auf 300 Euro), Abstammung
+    ohne Angabe von `begehrt` (`none`), eigene Einkünfte von 100 Euro (voll angerechnet),
+    selbsterhaltungsfähig. -/
 theorem beispiel_sondervorschuss :
     let b : Bemessung := { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 0,
                            titelbetrag := 0, gesetzlich := 0, begehrt := none }
-    vorschuss .haft b = 30000 ∧
-    vorschuss .festsetzung { b with alterMonate := 100 } = 42800 ∧
-    vorschuss .abstammung { b with begehrt := some 15000 } = 15000 ∧
-    vorschuss .abstammung b = 30000 ∧
-    vorschuss .haft { b with eigene := 10000 } = 20000 ∧
-    vorschuss .haft { b with selbsterhaltungsfaehig := true } = 0 := by
+    vorschuss .haft b = some 30000 ∧
+    vorschuss .festsetzung { b with alterMonate := 100 } = some 42800 ∧
+    vorschuss .abstammung { b with begehrt := some 15000 } = some 15000 ∧
+    vorschuss .abstammung { b with begehrt := some 50000 } = some 30000 ∧
+    vorschuss .abstammung b = none ∧
+    vorschuss .haft { b with eigene := 10000 } = some 20000 ∧
+    vorschuss .haft { b with selbsterhaltungsfaehig := true } = some 0 := by
   decide
 
 /-- Beispiele zur Dauer, Weitergewährung, Rückzahlung und Verteilung. -/
