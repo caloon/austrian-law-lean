@@ -16,6 +16,7 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
         "AustrianLawLean/Faelle/Planungsbuero.lean"
@@ -33,6 +34,7 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
       ]
     },
@@ -176,7 +178,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean"
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean"
       ]
     },
     {
@@ -190,6 +193,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/BetriebsratsschutzAllaussagen.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
       ]
     },
@@ -204,6 +208,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/BetriebsratsschutzAllaussagen.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
       ]
     },
@@ -217,7 +222,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean"
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/BetriebsratsschutzAllaussagen.lean"
       ]
     },
     {
@@ -231,8 +237,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/BetriebsratsschutzAllaussagen.lean",
         "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
@@ -287,7 +295,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsrat.lean",
-        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
+        "AustrianLawLean/ArbVG/BetriebsratAllaussagen.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
       ]
     },
     {
@@ -365,7 +375,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/BetriebsratAllaussagen.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
       ]
     },
     {
