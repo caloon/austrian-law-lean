@@ -1025,6 +1025,7 @@ import AustrianLawLean.Faelle.Zivildienst
 import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
+import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
