@@ -13,10 +13,10 @@ wo nichts anderes dabeisteht. Wortlaut und Zitate stehen im Kopf von `GOGNR/Anfr
 * **Fristende der Anfrage (§ 91 Abs 4):** `rechtzeitig` ist genau der Vergleich mit dem Fristende (`rechtzeitig_gdw`), ist für jeden
   Übergabetag am Fristende wahr und am Tag danach falsch (`beantwortung_letzter_tag`, ohne Voraussetzung an das Datum) und
   ist monoton in der Antwort: wer früher antwortet als eine rechtzeitige Antwort, ist ebenfalls rechtzeitig (`rechtzeitig_frueher`).
-* **Debatte über die Beantwortung (§ 92 Abs 1, 2):** ohne fünf Verlangende oder bei schon verbrauchtem Verlangen des Klubs in der
-  Sitzungswoche nie zulässig (`debatte_ohne_fuenf`, `debatte_klub_verbraucht`); der letzte zulässige Tag ist der Tag gleicher
-  Benennung zwei Monate nach dem Einlangen, der Tag danach nicht mehr (`debatte_letzter_tag`); ein früheres Verlangen bleibt zulässig
-  (`debatte_frueher`).
+* **Debatte über die Beantwortung (§ 92 Abs 1, 2):** ohne fünf Verlangende, bei schon verbrauchtem Verlangen des Klubs in der
+  Sitzungswoche oder vor dem Einlangen der Beantwortung nie zulässig (`debatte_ohne_fuenf`, `debatte_klub_verbraucht`,
+  `debatte_vor_einlangen`); der letzte zulässige Tag ist der Tag gleicher Benennung zwei Monate nach dem Einlangen, der Tag
+  danach nicht mehr (`debatte_letzter_tag`); ein früheres Verlangen ab dem Einlangen bleibt zulässig (`debatte_frueher`).
 * **Dringliche Anfrage (§ 93 Abs 1 bis 3):** welcher Weg offen ist, entscheidet genau eine Bedingung (eine Konjunktion) je Weg
   (`weg_beschluss_gdw`, `weg_verlangen_gdw`, `weg_klub_gdw`), jeder Weg ist höchstens einmal genannt (`wege_ohne_doppelte`).
 * **Zeitfenster der Begründung (§ 93 Abs 1):** `begruendungMoeglich` ist genau frühestens drei Stunden nach Eingang und spätestens
@@ -38,8 +38,7 @@ sonst dem des Zweitunterzeichners) ist nicht modelliert: `bisherDesKlubs` ist di
 („steht … zu“, „kommt … zu“) liest das Modell als höchstens zulässige Redezeit; die Liste sind die Redner eines Klubs in der Debatte, ohne den Begründer (20 Minuten, nicht modelliert).
 ‚Ohne Voraussetzung an das
 Datum‘ heißt: auch für ungültige Daten und Antworten vor der Übergabe, wo `rechtzeitig` trivial wahr ist. `debatteUeberBeantwortung`
-prüft nur die Obergrenze (zwei Monate nach dem Einlangen), keine Untergrenze (Verlangen vor dem Einlangen); `debatte_frueher` ist
-deshalb nur eine Aussage über die Obergrenze. Zum Beschluss nach § 93 Abs 3 (`NOR12015941`): „Auf Antrag von fünf
+prüft beide Grenzen (`eingelangt ≤ heute ≤ eingelangt + 2 Monate`); `debatte_frueher` gilt ab dem Einlangen (`Datum.le e h = true`). Zum Beschluss nach § 93 Abs 3 (`NOR12015941`): „Auf Antrag von fünf
 Abgeordneten kann ohne Debatte vor Eingang in die Tagesordnung beschlossen werden, daß eine zum selben Zeitpunkt einzubringende
 schriftliche Anfrage“ dringlich behandelt wird; ein Kontingent nennt Abs 3 nicht. Im Modul `Anfragen` ist der Antrag deshalb ab fünf
 Abgeordneten stets ein Weg (Lesart); ob der Nationalrat ihn beschließt, regelt das Modell nicht.
@@ -130,15 +129,30 @@ theorem debatte_klub_verbraucht (v k : Nat) (e h : Datum) (hk : 1 ≤ k) :
   have : decide (k = 0) = false := by simp; omega
   simp [debatteUeberBeantwortung, this]
 
-/-- Ein früheres Verlangen bleibt zulässig, wenn (nur Obergrenze: `debatteUeberBeantwortung` kennt keine Untergrenze, siehe Kopf) das spätere zulässig war (bei gleichen übrigen Angaben). -/
-theorem debatte_frueher (v k : Nat) (e h h' : Datum) (hh : Datum.le h h' = true)
+/-- Zwei Monate nach einem Datum liegen nie vor diesem Datum (ohne Voraussetzung an die Gültigkeit des Datums). -/
+theorem le_plusMonate_zwei (e : Datum) : Datum.le e (Datum.plusMonate e 2) = true := by
+  unfold Datum.plusMonate Datum.le
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+  omega
+
+/-- Vor dem Einlangen der Beantwortung ist ein Verlangen auf Debatte nie zulässig (§ 92 Abs 2). -/
+theorem debatte_vor_einlangen (v k : Nat) (e h : Datum) (hvor : Datum.le e h = false) :
+    debatteUeberBeantwortung v k e h = false := by
+  simp [debatteUeberBeantwortung, hvor]
+
+/-- Ein früheres Verlangen bleibt zulässig, wenn es ab dem Einlangen liegt (`eingelangt ≤ h`) und das spätere zulässig war
+    (bei gleichen übrigen Angaben). -/
+theorem debatte_frueher (v k : Nat) (e h h' : Datum) (he : Datum.le e h = true) (hh : Datum.le h h' = true)
     (hz : debatteUeberBeantwortung v k e h' = true) : debatteUeberBeantwortung v k e h = true := by
   simp only [debatteUeberBeantwortung, Bool.and_eq_true] at hz ⊢
-  exact ⟨hz.1, le_trans' _ _ _ hh hz.2⟩
+  exact ⟨⟨hz.1.1, he⟩, le_trans' _ _ _ hh hz.2⟩
 
-/-- **Modellgrenze (keine Aussage des Gesetzes):** `debatteUeberBeantwortung` kennt keine Untergrenze. Ein Verlangen am 9. Oktober 2027 für eine erst am 10. Oktober 2027
-    eingelangte Beantwortung gilt im Modell als zulässig, obwohl die Beantwortung noch nicht „eingelangt“ ist (§ 92 Abs 2). `debatte_frueher` ist deshalb nur eine Aussage über die Obergrenze. -/
-example : debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 9⟩ = true := by decide
+/-- Beispiel zu `debatte_vor_einlangen` und der Untergrenze: Einlangen am 10. Oktober 2027 — am 9. Oktober nicht zulässig,
+    am 10. und 11. Oktober zulässig. -/
+example :
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 9⟩ = false ∧
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = true ∧
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 11⟩ = true := by decide
 
 /-- Der letzte zulässige Tag ist für jedes Einlangen der Tag, der zwei Monate danach (Klemmregel, Lesart) endet; der Tag danach ist
     verspätet (bei fünf Verlangenden und unverbrauchtem Verlangen des Klubs; ohne die Hemmung nach § 107, siehe Kopf). -/
@@ -146,7 +160,7 @@ theorem debatte_letzter_tag (e : Datum) :
     debatteUeberBeantwortung 5 0 e (Datum.plusMonate e 2) = true ∧
     debatteUeberBeantwortung 5 0 e (Datum.folgetag (Datum.plusMonate e 2)) = false := by
   refine ⟨?_, ?_⟩
-  · simp [debatteUeberBeantwortung, anfrageGueltig, unterschriften, le_refl']
+  · simp [debatteUeberBeantwortung, anfrageGueltig, unterschriften, le_plusMonate_zwei, le_refl']
   · have := le_folgetag_falsch (Datum.plusMonate e 2)
     simp [debatteUeberBeantwortung, this]
 

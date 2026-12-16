@@ -117,6 +117,19 @@ theorem beatmung_unterbleibt :
       (status antonsVerfuegung 91)).zustimmung = .unterbleibt := by
   decide
 
+/-- Variante zu Teil 2 (Annahme zu „Hinweise“, § 253 Abs 4 ABGB): Bleibt offen, ob sich die medizinische
+    Wissenschaft wesentlich geändert hat (§ 10 Abs 1 Z 3 PatVG, `.offen`), ist der Status `unwirksamkeitOffen`.
+    `Behandlung.mitVerfuegung` setzt `hinweiseUnwirksam := true`, sodass die Behandlung nicht nach § 253 Abs 4
+    unterbleibt, sondern Bertas Zustimmung maßgeblich wird. -/
+theorem beatmung_bei_offener_wirksamkeit :
+    let vOffen := { antonsVerfuegung with wissenschaftWesentlichGeaendert := .offen }
+    let b := ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche } : Behandlung).mitVerfuegung
+      (status vOffen 91)
+    status vOffen 91 = .unwirksamkeitOffen ∧
+    b.hinweiseUnwirksam = true ∧
+    b.zustimmung = .vertreter := by
+  decide
+
 /-- Teil 3: Nach 110 Monaten wäre die Verfügung bei einem Patienten, der noch hätte erneuern können, nur
     noch beachtlich und bindet Berta nicht; dann ist ihre Zustimmung maßgeblich. Hat Anton die
     Entscheidungsfähigkeit schon im Monat 80 verloren (innerhalb der 96 Monate), bleibt sie verbindlich

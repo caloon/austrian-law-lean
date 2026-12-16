@@ -19,10 +19,10 @@ open LandesAbg.Wohnsitzabgaben in
     **Antwort:** Nein: Für Freizeitwohnsitze mit mehr als 60 bis 90 m² liegt der Rahmen bei mindestens 340 Euro und höchstens 810 Euro (§ 4 Abs 3 lit c des Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetzes).
     Die Landesregierung hat den Höchstbetrag mit der Verordnung LGBl. Nr. 85/2025 ab 1. 1. 2026 auf 893 Euro angehoben; auch das reicht nicht für 900 Euro. 893 Euro sind gerade noch zulässig. -/
 theorem frage_tirol_freizeitwohnsitz :
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨80, 12, false, .c, 0⟩ 90000 = .ausserhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨80, 12, false, .c, 0⟩ 89300 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨80, 12, false, .c, 0⟩ 81000 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨80, 12, false, .c, 0⟩ 81001 = .ausserhalb := by
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨80, 12, false, .c, none⟩ 90000 = .ausserhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨80, 12, false, .c, none⟩ 89300 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨80, 12, false, .c, none⟩ 81000 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨80, 12, false, .c, none⟩ 81001 = .ausserhalb := by
   decide
 
 /-! ## Die Kärntner Zweitwohnungsabgabe ab 2027 -/
@@ -43,9 +43,9 @@ open LandesAbg.Wohnsitzabgaben in
     **Antwort:** Nein: Die Verordnung der Landesregierung LGBl. Nr. 114/2026 setzt den Höchstbetrag für Neubauwohnungen mit mehr als 70 bis 100 m² auf 2.205 Euro; die Neubaubeträge sind ab 2027 nicht überall das Doppelte der Beträge
     für sonstige Wohnungen. 2.205 Euro sind gerade noch zulässig. -/
 theorem frage_salzburg_neubau :
-    pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, true, .c, 0⟩ 220600 = .ausserhalb ∧
-    pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, true, .c, 0⟩ 220500 = .innerhalb ∧
-    pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ 110300 = .innerhalb := by
+    pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, true, .c, none⟩ 220600 = .ausserhalb ∧
+    pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, true, .c, none⟩ 220500 = .innerhalb ∧
+    pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, false, .c, none⟩ 110300 = .innerhalb := by
   decide
 
 /-! ## Die Vorarlberger Zweitwohnungsabgabe für große Wohnungen -/
@@ -56,11 +56,11 @@ open LandesAbg.Wohnsitzabgaben in
     Legt die Gemeinde einen niedrigeren Satz je m² fest (etwa 12 Euro), ist die Abgabe für 200 m² (2.400 Euro) trotzdem höher als für 150 m² (1.800 Euro); beide liegen im Rahmen.
     Das gilt für die Beträge im Gesetz; die Beträge nach der jährlichen Indexänderung (§ 5 Abs 3) sind im Modell nicht gelesen. -/
 theorem frage_vorarlberg_150 :
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 277501 = .ausserhalb ∧
-    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ 180000 = .innerhalb ∧
-    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 240000 = .innerhalb := by
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, none⟩ = .rahmen ⟨0, 277500⟩ ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, none⟩ 277501 = .ausserhalb ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, none⟩ 180000 = .innerhalb ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, none⟩ 240000 = .innerhalb := by
   decide
 
 /-! ## Die Tiroler Mindestbeträge bei größeren Freizeitwohnsitzen -/
@@ -70,9 +70,9 @@ open LandesAbg.Wohnsitzabgaben in
     **Antwort:** Ja: Bis 30 m² liegt der Rahmen bei 115 bis 309 Euro (§ 4 Abs 3 lit a TFLAG, Höchstbetrag nach der Verordnung LGBl. Nr. 85/2025), von mehr als 30 m² bis 60 m² verlangt lit b mindestens 230 Euro.
     In Tirol steigt mit der Fläche auch der Mindestbetrag. Außerhalb der Tiroler Freizeitwohnsitzabgabe gibt es im Modell keinen Mindestbetrag; dort bleibt ein Betrag, der für eine Wohnung im Rahmen liegt, für dieselbe Wohnung mit größerer Fläche im Rahmen (`innerhalb_bleibt_ausser_tirol`, für Länder, für die das Modell einen Rahmen liefert; in Vorarlberg nach den Beträgen des Gesetzes). -/
 theorem frage_tirol_mindestbetrag :
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 20000 = .innerhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 20000 = .ausserhalb ∧
-    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 23000 = .innerhalb := by
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, none⟩ 20000 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, none⟩ 20000 = .ausserhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, none⟩ 23000 = .innerhalb := by
   decide
 
 /-! ## Die Salzburger Anpassung der Höchstbeträge ab 2027 -/
