@@ -12,8 +12,8 @@ letzte Änderung LGBl. Nr. 44/2026. Dokumentnummern: § 23 `LOO40025506` (gülti
 vollenden, als Feuerwehrmitglieder der Reserve.“
 
 Modelliert werden nur diese beiden Bestimmungen. Das Alter wird in vollendeten Jahren eingegeben. Die Reserve
-rechnet mit Kalenderjahren: `geburtsjahr` ist das Jahr, in dem das 65. Lebensjahr vollendet wird, das Modell
-rechnet mit `geburtsjahr + 65`.
+rechnet mit Kalenderjahren: `geburtsjahr` ist das Geburtsjahr; das 65. Lebensjahr wird im Jahr `geburtsjahr + 65`
+vollendet.
 
 ## Lesarten
 

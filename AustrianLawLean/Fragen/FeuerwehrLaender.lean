@@ -19,8 +19,8 @@ open AustrianLawLean.NOeFwG.Dienstpflicht
 open AustrianLawLean.KtnFwG.Dienstpflicht
 open AustrianLawLean.VbgFwG.Dienstpflicht
 
-/-- **Frage:** Ich bin 16 Jahre alt. Darf ich in Oberösterreich aktives Mitglied der Freiwilligen Feuerwehr werden?
-    **Antwort:** Ja. Nach § 23 Abs 3 Z 3 Oö. FWG 2015 wird das vollendete 16. Lebensjahr verlangt; die übrigen Aufnahmevoraussetzungen
+/-- **Frage:** Ich bin 16 Jahre alt. Erfülle ich in Oberösterreich die Altersvoraussetzung für ein aktives Mitglied der Freiwilligen Feuerwehr?
+    **Antwort:** Ja, was das Alter betrifft. Nach § 23 Abs 3 Z 3 Oö. FWG 2015 wird das vollendete 16. Lebensjahr verlangt; die übrigen Aufnahmevoraussetzungen
     prüft das Modell nicht. -/
 theorem frage_ooe_mit_16 : ooeMitglied 16 = true := by decide
 
@@ -30,11 +30,11 @@ theorem frage_ooe_mit_16 : ooeMitglied 16 = true := by decide
 theorem frage_ooe_reserve_erst_2027 :
     ooeReserve 1961 2026 = false ∧ ooeReserve 1961 2027 = true := by decide
 
-/-- **Frage:** Ich bin 15 Jahre alt. Darf ich in der Steiermark schon aktiv Dienst machen?
-    **Antwort:** Ja, ab dem vollendeten 15. Lebensjahr (§ 6 Abs 2 StFWG). Das Modell nimmt ganze Jahre an. -/
+/-- **Frage:** Ich bin 15 Jahre alt. Erfülle ich in der Steiermark die Altersvoraussetzung für aktiven Dienst?
+    **Antwort:** Ja, was das Alter betrifft: ab dem vollendeten 15. Lebensjahr (§ 6 Abs 2 StFWG). Das Modell nimmt ganze Jahre an. -/
 theorem frage_stmk_mit_15 : stmkAktivDienst 15 = true := by decide
 
-/-- **Frage:** Ich bin in Kärnten 66 Jahre alt (Geburtsjahr 1959) und bin aktives Mitglied. Bin ich 2025 noch aktiv?
+/-- **Frage:** Ich bin in Kärnten im Jahr 1959 geboren und aktives Mitglied. Bin ich 2025 noch aktiv?
     **Antwort:** Nein. Die aktive Mitgliedschaft endet nach § 9 Abs 1 K-FWG 2021 mit dem Ablauf des Jahres, in dem das
     65. Lebensjahr vollendet wird; bei Geburtsjahr 1959 ist das 2024. Im Jahr 2025 bist du nicht mehr aktiv (Lesart:
     Kalenderjahre, im Dateikopf begründet). -/
@@ -44,14 +44,14 @@ theorem frage_ktn_aktiv_ende : ktnAktiv 1959 2025 = false := by decide
     **Antwort:** Nein. Die aktive Mitgliedschaft endet nach § 40 Abs 3 NÖ FG 2015 mit Vollendung des 65. Lebensjahres. -/
 theorem frage_noe_mit_65 : noeAktiv 65 = false := by decide
 
-/-- **Frage:** Ich bin in Kärnten 58 Jahre alt und möchte aufgenommen werden. Ist das möglich?
-    **Antwort:** Ja. § 8 K-FWG 2021 nennt das Alter 15 bis 60; das Modell liest die Grenze so, dass 60 noch zählt
+/-- **Frage:** Ich bin in Kärnten 58 Jahre alt und möchte aufgenommen werden. Erfülle ich die Altersvoraussetzung für die Aufnahme?
+    **Antwort:** Ja, was das Alter betrifft. § 8 K-FWG 2021 nennt das Alter 15 bis 60; das Modell liest die Grenze so, dass 60 noch zählt
     (Lesart, im Dateikopf begründet). -/
 theorem frage_ktn_mit_58 : ktnAufnahme 58 = true := by decide
 
-/-- **Frage:** Ich bin ein 45 Jahre alter Mann, der ständig in einer Vorarlberger Gemeinde wohnt. Bin ich zur Feuerwehr
-    dienstpflichtig?
-    **Antwort:** Ja. § 15 Abs 1 der Feuerpolizeiordnung verpflichtet Männer im Alter von 18 bis 60 Jahren, die in der
+/-- **Frage:** Ich bin ein 45 Jahre alter Mann, der ständig in einer Vorarlberger Gemeinde wohnt. Erfülle ich die Altersvoraussetzung der
+    Dienstpflicht nach § 15 Abs 1 (nach Maßgabe des bestehenden Bedarfes)?
+    **Antwort:** Ja, was Alter, Geschlecht und Wohnsitz betrifft. § 15 Abs 1 der Feuerpolizeiordnung verpflichtet Männer im Alter von 18 bis 60 Jahren, die in der
     Gemeinde ständig wohnen. -/
 theorem frage_vbg_dienstpflicht_45 : vbgDienstpflicht true true 45 = true := by decide
 

@@ -19,9 +19,9 @@ Tatsache (Parameter `staendigWohnhaft`).
 
 * **„Im Alter von 18 bis 60 Jahren“ (Lesart):** Das Modell nimmt das Alter 18 und das Alter 60 als noch verpflichtet an
   (`18 ≤ alter ≤ 60`), wie der Wortlaut „18 bis 60 Jahren“ nahelegt. Ob das Alter 60 eingeschlossen ist, ist offen:
-  § 36 Abs 3 spricht von „bis zum vollendeten 60. Lebensjahr“ und wird in diesem Modell nicht gelesen. Die Grenze 60
+  § 36 Abs 3 spricht von „bis zum vollendeten 60. Lebensjahr“ und ist nicht modelliert und kann die Grenze 60 anders lesen (Spannung zwischen zwei Stellen derselben Norm). Die Grenze 60
   ist deshalb ausgewiesen.
-* **Männer (Wortlaut):** Die Verpflichtung trifft nach dem Wortlaut nur Männer. Ob diese Unterscheidung mit dem
+* **Männer (Wortlaut):** Die Verpflichtung nach § 15 Abs 1 trifft nach dem Wortlaut nur Männer (Umkehrschluss: Frauen sind nach dieser Stelle nicht verpflichtet; andere Normen sind nicht geprüft). Ob diese Unterscheidung mit dem
   Gleichheitsgebot vereinbar ist, ist eine Rechtsfrage, die das Modell nicht entscheidet; das Modell bildet den
   geltenden Wortlaut ab.
 
@@ -56,6 +56,7 @@ theorem vbg_grenzen :
     vbgDienstpflicht true true 60 = true ∧ vbgDienstpflicht true true 61 = false := by
   decide
 
+/-- Definitionsentfaltung (ausgewiesen): nach § 15 Abs 1 keine Pflicht ohne das Merkmal „Mann“. -/
 theorem vbg_frau_nicht_verpflichtet (alter : Nat) :
     vbgDienstpflicht false true alter = false := by
   simp [vbgDienstpflicht]

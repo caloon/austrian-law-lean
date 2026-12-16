@@ -55,7 +55,7 @@ namespace AustrianLawLean.KtnFwG.Dienstpflicht
 /-- § 8 Abs 1 Z 3 K-FWG 2021 (Lesart: Alter 15 bis einschließlich 60, ganze Jahre). -/
 def ktnAufnahme (alter : Nat) : Bool := decide (15 ≤ alter) && decide (alter ≤ 60)
 
-/-- § 6 Abs 3 Z 7 K-FWG 2021: Überstellung in die Reserve auf Wunsch eines Mitglieds ab vollendetem 55. Lebensjahr. -/
+/-- § 6 Abs 3 Z 7 K-FWG 2021 (Aufgabe des Ortsfeuerwehrkommandanten, kein Anspruch; `false` unter 55 ist ein Umkehrschluss, die Stelle regelt andere Wege nicht aus): Überstellung in die Reserve auf Wunsch eines Mitglieds ab vollendetem 55. Lebensjahr. -/
 def ktnReserveAufWunsch (alter : Nat) : Bool := decide (55 ≤ alter)
 
 /-- § 9 Abs 1 K-FWG 2021: aktive Mitgliedschaft bis zum Ablauf des Jahres, in dem das 65. Lebensjahr vollendet wird
