@@ -90,7 +90,7 @@ inductive Gegenstand where
   | paragraph6Abs2 (mitParagraph16Abs2 : Bool)
   /-- § 19a. -/
   | paragraph19a
-  /-- Jede andere Bestimmung des Gesetzes. § 16 Abs 2 allein fällt hierher: er gilt nur „in den Fällen des § 6 Abs. 2“, die
+  /-- Jede andere Bestimmung des Gesetzes. § 16 Abs 2 allein fällt hierher: er gilt nur in den Fällen des § 6 Abs 2, die
       Verbindung mit § 6 Abs 2 ist `paragraph6Abs2 true`. -/
   | anderes
   deriving DecidableEq, Repr
