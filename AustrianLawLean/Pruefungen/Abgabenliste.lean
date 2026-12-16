@@ -165,12 +165,12 @@ def nameText : Name → String
 
 /-- Lesbarer Grund, warum ein Betrag im Modell nicht berechenbar ist. -/
 def grundText : Grund → String
-  | .eingabeFehlt => "Eingabe fehlt (Gemeindesatz/Einheitswert/Verbrauch)"
+  | .eingabeFehlt => "Eingabe fehlt, nämlich Gemeindesatz, Einheitswert oder Verbrauch"
   | .satzNichtGelesen => "Satz im RIS nicht gelesen oder nicht kundgemacht"
   | .satzUnzulaessig => "Gemeindesatz außerhalb des gesetzlichen Rahmens"
   | .keinLandesgesetzGefunden => "kein Landesgesetz gefunden"
-  | .landesgesetzRegeltNicht => "Landesgesetz regelt diesen Fall nicht (nur FAG-Ermächtigung)"
-  | .nichtFestgestellt => "Steuermessbetrag unter 15 Cent (nicht festgestellt)"
+  | .landesgesetzRegeltNicht => "Landesgesetz regelt diesen Fall nicht, nur die FAG-Ermächtigung"
+  | .nichtFestgestellt => "Steuermessbetrag unter 15 Cent, nicht festgestellt"
   | .modulOhneBetrag => "Modul nennt keinen Betrag"
 
 /-- Formatiert Cent als Euro-Betrag (z. B. `7267` → `"72,67 Euro"`). -/
@@ -180,7 +180,7 @@ def centText (c : Nat) : String :=
   let restStr := if rest < 10 then s!"0{rest}" else s!"{rest}"
   s!"{euro},{restStr} Euro"
 
-/-- Erzeugt die lesbare Aufstellung direkt aus der Lean-Liste `List Eintrag`. -/
+/-- Erzeugt die Feldübersicht der Aufstellung direkt aus der Lean-Liste `List Eintrag`. -/
 def formularText (titel : String) (auf : List Eintrag) : String :=
   let zeilen := auf.map fun e => s!"- {nameText e.name}: {centText e.betragCent}"
   String.intercalate "\n" ([s!"ABGABENAUFSTELLUNG: {titel}", ""] ++ zeilen)
@@ -196,7 +196,7 @@ private def befundBlock (nr : Nat) : Befund → String
   | .doppelt n =>
       s!"[{nr}] DOPPELT — {nameText n}\n    Mehrfach in der Aufstellung genannt (geprüft wird nur der erste Posten)."
   | .nichtPruefbar n g =>
-      s!"[{nr}] NICHT PRÜFBAR (kein Fehler) — {nameText n}\n    Das Modell nennt keinen Betrag ({grundText g})."
+      s!"[{nr}] NICHT PRÜFBAR (kein Fehler) — {nameText n}\n    Das Modell nennt keinen Betrag: {grundText g}."
 
 /-- Vollständiger Prüfbericht als Text. -/
 def bericht (titel : String) (l : Lebenslage) (auf : List Eintrag) : String :=
@@ -205,9 +205,10 @@ def bericht (titel : String) (l : Lebenslage) (auf : List Eintrag) : String :=
     | .nichtPruefbar _ _ => false
     | _ => true
   let offen := bs.length - fehler.length
+  let nichtPruefbar := if offen == 1 then "1 Posten nicht prüfbar" else s!"{offen} Posten nicht prüfbar"
   let ergebnis :=
-    if fehler.isEmpty then s!"BESTANDEN (0 Abweichungen, {offen} nicht prüfbare Posten)"
-    else s!"{fehler.length} BEFUND(E) ({offen} nicht prüfbare Posten)"
+    if fehler.isEmpty then s!"BESTANDEN im Modell (0 Abweichungen; {nichtPruefbar}, kein Beweis der Richtigkeit)"
+    else s!"NICHT BESTANDEN im Modell ({if fehler.length == 1 then "1 Befund" else s!"{fehler.length} Befunde"}; {nichtPruefbar})"
   let kopf := [
     s!"PRÜFBERICHT: {titel}",
     s!"Posten in der Aufstellung: {auf.length}; Abgaben im Modell: {(abgaben l).length}.",

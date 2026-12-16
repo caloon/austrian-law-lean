@@ -2,32 +2,33 @@ WOHNUNGSKAUFVERTRAG: Eigentumswohnung Top 12, EZ 1234 KG Landstraße (Entwurf mi
 
 Urkundenart: Privaturkunde; Form gültig: ja; ordentlich/lesbar: ja.
 Verkäuferin: bezeichnet=ja, Geburtsdatum=ja; Käufer: bezeichnet=ja, Geburtsdatum=ja.
-Kaufgegenstand genau bezeichnet: ja; Kaufpreis: 300000 Euro (in Geld=ja, bestimmt=ja, gesetzmäßig=ja).
+Kaufgegenstand genau bezeichnet: ja; Kaufpreis: 300000,00 Euro (in Geld=ja, bestimmt=ja, gesetzmäßig=ja).
+Allgemeine Gültigkeit des Vertrags (Geschäftsfähigkeit, Einigung, Verkehrsfähigkeit): ja.
 Ort und Datum: FEHLT; Aufsandungserklärung: FEHLT.
-Beglaubigung: keine; Geburtsdatum im Beglaubigungsvermerk: ja.
+Beglaubigung: keine; Geburtsdatum im Beglaubigungsvermerk: –.
 PRÜFBERICHT: Entwurf ohne Ort/Datum, ohne Beglaubigung und ohne Aufsandung
 Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG (Anspruch auf Eigentumsverschaffung besteht).
 Stufe 2 (Verbücherung, GBG §§ 26–33): 3 Mängel.
-Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR.
+Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR im Modell.
 
 [1] Stufe 2 (Verbücherung) — § 27 Abs 3 GBG (NOR40138273)
     Angabe von Ort, Tag, Monat und Jahr der Ausfertigung fehlt.
 [2] Stufe 2 (Verbücherung) — § 31 Abs 1 GBG (NOR40204928)
     Unterschriften auf der Privaturkunde sind nicht gerichtlich oder notariell beglaubigt.
-[3] Stufe 2 (Verbücherung) — § 32 Abs 1 lit b GBG (NOR12025548; OGH RS0010950, RS0060642)
+[3] Stufe 2 (Verbücherung) — § 32 Abs 1 lit b GBG (NOR12025548; einschlägig: OGH RS0010950, RS0060642)
     Ausdrückliche Aufsandungserklärung (Einwilligung in die Einverleibung) fehlt.
 
 Keine Rechtsauskunft. Gilt nur im Modell.
 PRÜFBERICHT: Muster-Kaufvertrag (verbücherungsfähig)
 Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG.
 Stufe 2 (Verbücherung, GBG §§ 26–33): 0 Mängel.
-Ergebnis: VERBÜCHERUNGSFÄHIG.
+Ergebnis: VERBÜCHERUNGSFÄHIG im Modell.
 
 Keine Rechtsauskunft. Gilt nur im Modell.
 PRÜFBERICHT: Weitere Grundbuch-Mängel (Form, Lesbarkeit, Personen, Liegenschaft, Vermerk)
 Stufe 1 (Titel, ABGB §§ 1053–1055): GÜLTIG (Anspruch auf Eigentumsverschaffung besteht).
 Stufe 2 (Verbücherung, GBG §§ 26–33): 6 Mängel.
-Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR.
+Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR im Modell.
 
 [1] Stufe 2 (Verbücherung) — § 26 Abs 1 GBG (NOR12025542)
     Urkunde liegt nicht in der vorgeschriebenen Form vor.
@@ -45,17 +46,33 @@ Ergebnis: TITEL GÜLTIG, ABER NICHT VERBÜCHERBAR.
 Keine Rechtsauskunft. Gilt nur im Modell.
 PRÜFBERICHT: Kaufpreis unbestimmt (Titel ungültig)
 Stufe 1 (Titel, ABGB §§ 1053–1055): UNGÜLTIG.
-Ergebnis: KAUFVERTRAG UNGÜLTIG (keine Verbücherung auf Grund dieses Titels).
+Ergebnis: KAUFVERTRAG UNGÜLTIG im Modell (keine Verbücherung auf Grund dieses Titels).
 
 [1] Stufe 1 (Titel) — § 1054 Satz 2 ABGB (NOR12018783)
     Der Kaufpreis ist nicht bestimmt.
 
 Keine Rechtsauskunft. Gilt nur im Modell.
-PRÜFBERICHT: Kaufpreis nicht in Geld (Titel ungültig)
-Stufe 1 (Titel, ABGB §§ 1053–1055): UNGÜLTIG.
-Ergebnis: KAUFVERTRAG UNGÜLTIG (keine Verbücherung auf Grund dieses Titels).
+PRÜFBERICHT: Kaufpreis nicht in Geld (als Kauf nicht gültig)
+Stufe 1 (Titel, ABGB §§ 1053–1055): ALS KAUF NICHT GÜLTIG.
+Ergebnis: ALS KAUF IM MODELL NICHT VERBÜCHERBAR; Tausch und gemischte Verträge nicht geprüft.
 
 [1] Stufe 1 (Titel) — § 1054 Satz 2, § 1055 ABGB (NOR12018783, NOR12018784)
-    Der Kaufpreis besteht nicht in barem Geld (kein Kaufvertrag im Sinne des § 1053 ABGB).
+    Der Kaufpreis besteht nicht (nur) in barem Geld (§ 1054 Satz 2 ABGB); ob Tausch oder gemischter Vertrag (§ 1055) vorliegt, prüft das Modell nicht.
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Kaufpreis gesetzwidrig (Titel ungültig)
+Stufe 1 (Titel, ABGB §§ 1053–1055): UNGÜLTIG.
+Ergebnis: KAUFVERTRAG UNGÜLTIG im Modell (keine Verbücherung auf Grund dieses Titels).
+
+[1] Stufe 1 (Titel) — § 1054 Satz 2 ABGB (NOR12018783)
+    Der Kaufpreis ist gesetzwidrig.
+
+Keine Rechtsauskunft. Gilt nur im Modell.
+PRÜFBERICHT: Sonstiger Vertragsmangel (Titel ungültig)
+Stufe 1 (Titel, ABGB §§ 1053–1055): UNGÜLTIG.
+Ergebnis: KAUFVERTRAG UNGÜLTIG im Modell (keine Verbücherung auf Grund dieses Titels).
+
+[1] Stufe 1 (Titel) — § 1054 Satz 1 ABGB (NOR12018783)
+    Allgemeiner Gültigkeitsmangel nach den Regeln über Verträge.
 
 Keine Rechtsauskunft. Gilt nur im Modell.

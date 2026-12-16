@@ -17,6 +17,7 @@
       "nummer": 3,
       "datei": "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
       "beginn": "ONLINE-SHOP-AGB:",
+      "formular_ueberschrift": "Feldübersicht des Entwurfs",
       "defs": ["musterAGB", "entwurfGutscheinUndGebuehr", "entwurfGewaehrleistungGekuerzt", "entwurfWeitere"],
       "berichte": ["Entwurf mit Gutscheinzwang, Bearbeitungsgebühr und Originalverpackung", "Die Muster-AGB", "Verkürzte Gewährleistung und eingeschränktes Wahlrecht", "Weitere Mängel: Belehrung, Kosteninfo, Fristen und Produktinfo-Ausschluss"],
       "kurz": "Online-Shop-AGB gegenüber Verbrauchern: Rücktrittsrecht, Rückzahlung, Gewährleistung und OGH-Klauseln (FAGG, VGG, KSchG)."
@@ -27,8 +28,9 @@
       "nummer": 5,
       "datei": "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean",
       "beginn": "WOHNUNGSKAUFVERTRAG:",
-      "defs": ["musterKaufvertrag", "beispielEntwurf", "entwurfWeitereMaengel", "entwurfPreisUnbestimmt", "entwurfNichtInGeld"],
-      "berichte": ["Entwurf ohne Ort/Datum, Beglaubigung und Aufsandung", "Der Muster-Kaufvertrag", "Weitere Grundbuch-Mängel", "Unbestimmter Kaufpreis (Titel ungültig)", "Kaufpreis nicht in Geld (Titel ungültig)"],
+      "formular_ueberschrift": "Feldübersicht des Entwurfs",
+      "defs": ["musterKaufvertrag", "beispielEntwurf", "entwurfWeitereMaengel", "entwurfPreisUnbestimmt", "entwurfNichtInGeld", "entwurfPreisGesetzwidrig", "entwurfSonstigerMangel"],
+      "berichte": ["Entwurf ohne Ort/Datum, Beglaubigung und Aufsandung", "Der Muster-Kaufvertrag", "Weitere Grundbuch-Mängel", "Unbestimmter Kaufpreis (Titel ungültig)", "Kaufpreis nicht in Geld (als Kauf nicht gültig)", "Gesetzwidriger Kaufpreis (Titel ungültig)", "Sonstiger Vertragsmangel (Titel ungültig)"],
       "kurz": "Kaufvertrag über eine Eigentumswohnung: Titel (ABGB) und Einverleibungsfähigkeit im Grundbuch (GBG, Aufsandung, Beglaubigung)."
     },
     {
@@ -37,7 +39,8 @@
       "nummer": 6,
       "datei": "AustrianLawLean/Pruefungen/Gesellschaftsvertrag.lean",
       "beginn": "GESELLSCHAFTSVERTRAG:",
-      "defs": ["musterVertrag", "muster", "beispielEntwurf", "entwurfKapitalMaengel", "entwurfLeer", "entwurfAlleKlauseln"],
+      "formular_ueberschrift": "Feldübersicht des Entwurfs",
+      "defs": ["musterVertrag", "muster", "nurSchriftlich", "schlechteKlauseln", "beispielEntwurf", "entwurfKapitalMaengel", "entwurfLeer", "entwurfAlleKlauseln"],
       "berichte": ["Entwurf mit Formmangel und vier unzulässigen Klauseln", "Der Muster-Gesellschaftsvertrag", "Kapital-, Einlagen- und Baranteil-Mängel", "Unvollständiger Entwurf ohne Mindestinhalt", "Alle sechs unzulässigen Klauseln (Stufe 2)"],
       "kurz": "GmbH-Gesellschaftsvertrag: Mindestinhalt, Kapital, Einlagen, Notariatsakt und zwingende Klauseln (GmbHG)."
     },
@@ -91,6 +94,7 @@
       "nummer": 12,
       "datei": "AustrianLawLean/Pruefungen/Abgabenliste.lean",
       "beginn": "ABGABENAUFSTELLUNG:",
+      "formular_ueberschrift": "Die Aufstellung als Liste der Posten",
       "defs": ["muster", "beispielAufstellung"],
       "berichte": ["Aufstellung mit allen fünf Befundarten", "Die Muster-Aufstellung (Familie aus Faelle.Abgabenjahr)"],
       "kurz": "Abgaben-Aufstellung eines Haushalts gegen Abgaben.Lebenslage: fehlende, überzählige, abweichende, doppelte und nicht prüfbare Posten."

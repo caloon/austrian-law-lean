@@ -255,9 +255,35 @@ def folgeText : Folge → String
   | .nurImInnenverhaeltnis => "gegen Dritte unwirksam, nur im Innenverhältnis verbindlich (§ 20 Abs 2 GmbHG)"
   | .bestellungNichtMoeglich => "Bestellung nicht möglich (§ 15 Abs 1 GmbHG)"
 
-/-- Erzeugt die lesbare Fassung eines `Entwurf`-Werts direkt aus seinen Feldern. -/
+/-- Rechtsfolge einer Klausel im Bericht: bei der formlosen Abtretung nennt der Bericht außer der
+    wirkungslosen Klausel die Folge für die Übertragung selbst (OGH RS0060256). -/
+def klauselFolgeText (k : Klausel) : String :=
+  match k with
+  | .abtretungOhneNotariatsakt =>
+      "Übertragung ohne Notariatsakt unwirksam (§ 76 Abs 2 GmbHG; RS0060256); Klausel " ++
+        folgeText k.folge
+  | _ => folgeText k.folge
+
+/-- Formatiert Cent als Euro-Betrag auf den Cent genau (z. B. `2000000` → `"20000,00 Euro"`). -/
+def centText (c : Nat) : String :=
+  let rest := c % 100
+  s!"{c / 100},{if rest < 10 then "0" else ""}{rest} Euro"
+
+/-- „1 Mangel“, sonst „n Mängel“. -/
+def maengelText (n : Nat) : String := if n == 1 then "1 Mangel" else s!"{n} Mängel"
+
+/-- „1 Klausel“, sonst „n Klauseln“. -/
+def klauselnText (n : Nat) : String := if n == 1 then "1 Klausel" else s!"{n} Klauseln"
+
+/-- Die Mängel einer Stufe-1-Prüfung als Liste. -/
+def mangelListe : Befund → List Mangel
+  | .tauglich => []
+  | .mitMaengeln ms => ms
+
+/-- Erzeugt die Feldübersicht eines `Entwurf`-Werts direkt aus seinen Feldern (jedes Feld kommt vor). -/
 def formularText (titel : String) (e : Entwurf) : String :=
   let v := e.vertrag
+  let ja := fun (b : Bool) => if b then "ja" else "nein"
   let formStr := match v.form with
     | .notariatsakt => "Notariatsakt"
     | .elektronischIdentifiziert => "elektronisch identifiziert (§ 9a GmbHG)"
@@ -265,40 +291,45 @@ def formularText (titel : String) (e : Entwurf) : String :=
     | .schriftlich => "nur schriftlich (kein Notariatsakt)"
     | .muendlich => "mündlich"
   let kapStr := match v.stammkapitalAngabe with
-    | some c => s!"{c / 100} Euro"
+    | some c => centText c
     | none => "FEHLT"
+  let einlagenZeilen := v.einlagen.zipIdx.map fun (l, i) =>
+    s!"Einlage {i + 1}: bar {centText l.bar}, Sacheinlage {centText l.sach}, eingezahlt {centText l.eingezahlt}, " ++
+      s!"Sachleistung sofort bewirkt: {ja l.sachBewirkt}."
   let klauselStr :=
     if e.klauseln.isEmpty then "keine beanstandeten Klauseln"
-    else String.intercalate "; " (e.klauseln.map fun k => (klauselBeschreibung k).2)
-  String.intercalate "\n" [
+    else String.intercalate "; " (e.klauseln.map fun k => ((klauselBeschreibung k).2.dropEndWhile '.').toString)
+  String.intercalate "\n" ([
     s!"GESELLSCHAFTSVERTRAG: {titel}",
     "",
     "Firma: " ++ (if v.firma then "bestimmt" else "FEHLT") ++
       "; Sitz: " ++ (if v.sitz then "bestimmt" else "FEHLT") ++
       "; Gegenstand: " ++ (if v.gegenstand then "bestimmt" else "FEHLT") ++ ".",
-    s!"Stammkapital: {kapStr}; Stammeinlagen: {v.einlagen.length} Posten; Form: {formStr}.",
+    s!"Stammkapital: {kapStr}; Stammeinlagen: {v.einlagen.length} Posten; Form: {formStr}."
+  ] ++ einlagenZeilen ++ [
+    s!"Ausnahme nach § 6a Abs 2 bis 4 GmbHG: {ja v.ausnahme6a}; Voraussetzungen der vereinfachten Gründung (§ 9a Abs 1): {ja v.vereinfachtVoraussetzungen}.",
     s!"Zusatzklauseln: {klauselStr}."
-  ]
+  ])
 
 /-- Vollständiger Prüfbericht als Text (Stufe 1 Eintragungshindernisse, Stufe 2 Klausel-Rechtsfolgen). -/
 def bericht (titel : String) (e : Entwurf) : String :=
   let (st1, st2) := pruefe e
-  let ms1 := match st1 with | .tauglich => [] | .mitMaengeln ms => ms
+  let ms1 := mangelListe st1
   let ergebnis :=
-    if ms1.isEmpty && st2.isEmpty then "TAUGLICH (kein Mangel in Stufe 1 oder Stufe 2)"
-    else if ms1.isEmpty then s!"STUFE 1 TAUGLICH, {st2.length} UNZULÄSSIGE KLAUSEL(N) IN STUFE 2"
-    else s!"EINTRAGUNGSHINDERNIS ({ms1.length} Mängel in Stufe 1, {st2.length} in Stufe 2)"
+    if ms1.isEmpty && st2.isEmpty then "TAUGLICH im Modell (kein Mangel in Stufe 1 oder Stufe 2)"
+    else if ms1.isEmpty then s!"STUFE 1 TAUGLICH im Modell, {klauselnText st2.length} UNZULÄSSIG IN STUFE 2"
+    else s!"EINTRAGUNGSHINDERNIS im Modell ({maengelText ms1.length} in Stufe 1, {st2.length} in Stufe 2)"
   let kopf := [
     s!"PRÜFBERICHT: {titel}",
-    s!"Stufe 1 (Mindestinhalt/Kapital/Form): {ms1.length} Mängel; Stufe 2 (zwingende Klauseln): {st2.length} Klauseln.",
+    s!"Stufe 1 (Mindestinhalt/Kapital/Form): {maengelText ms1.length}; Stufe 2 (zwingende Klauseln): {klauselnText st2.length}.",
     s!"Ergebnis: {ergebnis}."
   ]
   let b1 := ms1.zipIdx.map fun (m, i) =>
     let (norm, text) := gruendungMangelBeschreibung m
     s!"[{i + 1}] Stufe 1 — {norm}\n    {text}"
-  let b2 := st2.zipIdx.map fun ((k, f), i) =>
+  let b2 := st2.zipIdx.map fun ((k, _), i) =>
     let (norm, text) := klauselBeschreibung k
-    s!"[{ms1.length + i + 1}] Stufe 2 — {norm}\n    {text}\n    Rechtsfolge: {folgeText f}."
+    s!"[{ms1.length + i + 1}] Stufe 2 — {norm}\n    {text}\n    Rechtsfolge: {klauselFolgeText k}."
   let bloecke := b1 ++ b2
   String.intercalate "\n" (kopf ++ (if bloecke.isEmpty then [] else [""] ++ bloecke) ++
     ["", "Keine Rechtsauskunft. Gilt nur im Modell."])
@@ -326,7 +357,8 @@ def entwurfAlleKlauseln : Entwurf :=
        .vertretungsbeschraenkungGegenDritte, .juristischePersonAlsGeschaeftsfuehrer,
        .gesellschafterOhneStimme] }
 
-theorem entwuerfe_alle_mangelarten :
+/-- Befund: Die Mängel von `entwurfKapitalMaengel` und `entwurfLeer` in der Reihenfolge des Prüfers. -/
+theorem entwuerfe_kapital_und_leer :
     (pruefe entwurfKapitalMaengel).1 = .mitMaengeln
       [.stammkapitalZuNiedrig, .summeStimmtNicht, .stammeinlageZuGering,
        .barAnteilZuGering, .einzahlungZuGering] ∧
@@ -334,6 +366,29 @@ theorem entwuerfe_alle_mangelarten :
       [.firmaFehlt, .sitzFehlt, .gegenstandFehlt, .stammkapitalFehlt,
        .stammeinlageFehlt, .einzahlungZuGering] := by
   decide
+
+/-- Befund: Der Entwurf mit allen sechs Klauseln besteht Stufe 1, und jede Klausel erhält ihre
+    Rechtsfolge (drei Arten: wirkungslos, nur im Innenverhältnis, Bestellung nicht möglich). -/
+theorem entwurf_alle_klauseln :
+    pruefe entwurfAlleKlauseln =
+      (.tauglich, [(.zinsenAnGesellschafter, .ohneRechtlicheWirkung),
+        (.stammeinlageRueckforderbar, .ohneRechtlicheWirkung),
+        (.abtretungOhneNotariatsakt, .ohneRechtlicheWirkung),
+        (.vertretungsbeschraenkungGegenDritte, .nurImInnenverhaeltnis),
+        (.juristischePersonAlsGeschaeftsfuehrer, .bestellungNichtMoeglich),
+        (.gesellschafterOhneStimme, .ohneRechtlicheWirkung)]) := by
+  decide
+
+/-- Befund: Jede der sechs Klauselarten steht in `entwurfAlleKlauseln`. -/
+theorem alle_klauselarten (k : Klausel) : k ∈ entwurfAlleKlauseln.klauseln := by
+  cases k <;> decide
+
+/-- Befund: Die Entwürfe `beispielEntwurf` (Formmangel), `entwurfKapitalMaengel` und `entwurfLeer`
+    zeigen zusammen jede der elf Mangelarten der Stufe 1. -/
+theorem entwuerfe_alle_elf_mangelarten (m : Mangel) :
+    m ∈ mangelListe (pruefe beispielEntwurf).1 ++ mangelListe (pruefe entwurfKapitalMaengel).1 ++
+        mangelListe (pruefe entwurfLeer).1 := by
+  cases m <;> decide
 
 #eval IO.println (formularText "Donaustahl Werkzeuge GmbH (Entwurf mit Formmangel und Klauseln)" beispielEntwurf)
 #eval IO.println (bericht "Entwurf mit Formmangel und vier unzulässigen Klauseln" beispielEntwurf)

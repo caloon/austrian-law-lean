@@ -6,10 +6,10 @@ ONLINE-SHOP-AGB: AlpenKlang Elektronik GmbH (Entwurf mit unzulässigen Klauseln)
 § 4 Ausschluss wegen Produktinformationen: nein.
 PRÜFBERICHT: Entwurf mit Gutscheinzwang, Bearbeitungsgebühr und Originalverpackung
 Stufe 1 (Pflichtinhalte): 0 Mängel; Stufe 2 (Rechtskonformität): 3 Mängel.
-Ergebnis: NICHT ZULÄSSIG (3 Mängel).
+Ergebnis: NICHT ZULÄSSIG im Modell (3 Mängel).
 
 [1] Stufe 2 (Rechtskonformität) — § 14 Abs 1 Satz 2 FAGG (NOR40245433)
-    Erstattung nur als Gutschein verstößt gegen die Pflicht zur Rückzahlung mit demselben Zahlungsmittel.
+    Erstattung nur als Gutschein, ohne ausdrückliche Vereinbarung mit dem Verbraucher, verstößt gegen die Pflicht zur Rückzahlung mit demselben Zahlungsmittel; die Vereinbarung prüft das Modell nicht.
 [2] Stufe 2 (Rechtskonformität) — § 14 Abs 1, § 15 Abs 5 FAGG (NOR40245433, NOR40162341)
     Bearbeitungs- oder Wiedereinlagerungsgebühr bei Rücktritt ist unzulässig.
 [3] Stufe 2 (Rechtskonformität) — § 11, § 15 Abs 4 FAGG (NOR40162337, NOR40162341)
@@ -18,22 +18,22 @@ Ergebnis: NICHT ZULÄSSIG (3 Mängel).
 Keine Rechtsauskunft. Gilt nur im Modell.
 PRÜFBERICHT: Muster-AGB (AlpenKlang Elektronik GmbH)
 Stufe 1 (Pflichtinhalte): 0 Mängel; Stufe 2 (Rechtskonformität): 0 Mängel.
-Ergebnis: ZULÄSSIG (kein Mangel im Modell).
+Ergebnis: ZULÄSSIG im Modell (kein Mangel).
 
 Keine Rechtsauskunft. Gilt nur im Modell.
 PRÜFBERICHT: Entwurf mit verkürzter Gewährleistung und eingeschränktem Wahlrecht
 Stufe 1 (Pflichtinhalte): 0 Mängel; Stufe 2 (Rechtskonformität): 2 Mängel.
-Ergebnis: NICHT ZULÄSSIG (2 Mängel).
+Ergebnis: NICHT ZULÄSSIG im Modell (2 Mängel).
 
 [1] Stufe 2 (Rechtskonformität) — § 3, § 10 Abs 4 VGG; § 9 KSchG (NOR40237864, NOR40279639, NOR40237225)
     Verkürzung oder Ausschluss der gesetzlichen Gewährleistung gegenüber Verbrauchern ist unzulässig.
-[2] Stufe 2 (Rechtskonformität) — § 12 Abs 2 VGG; § 9 KSchG (NOR40279640, NOR40237225; OGH RS0065562)
+[2] Stufe 2 (Rechtskonformität) — § 12 Abs 2 VGG; § 9 KSchG (NOR40279640, NOR40237225; einschlägig: OGH RS0065562)
     Einschränkung des Wahlrechts zwischen Verbesserung und Austausch ist unzulässig.
 
 Keine Rechtsauskunft. Gilt nur im Modell.
 PRÜFBERICHT: Weitere Mängel: Belehrung, Kosteninfo, Fristen und Produktinfo-Ausschluss
 Stufe 1 (Pflichtinhalte): 2 Mängel; Stufe 2 (Rechtskonformität): 3 Mängel.
-Ergebnis: NICHT ZULÄSSIG (5 Mängel).
+Ergebnis: NICHT ZULÄSSIG im Modell (5 Mängel).
 
 [1] Stufe 1 (Pflichtinhalt) — § 4 Abs 1 Z 8, § 12 Abs 1 FAGG (NOR40162338)
     Widerrufsbelehrung fehlt: Rücktrittsfrist verlängert sich auf 12 Monate + 14 Tage, Wertersatz entfällt (§ 15 Abs 4 Satz 2 FAGG).

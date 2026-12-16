@@ -150,7 +150,7 @@ def mangelBeschreibung : AgbMangel → String × String × String
        "Rückzahlungsfrist überschreitet die gesetzliche Höchstfrist von 14 Tagen.")
   | .gutscheinZwangUnzulaessig =>
       ("Stufe 2 (Rechtskonformität)", "§ 14 Abs 1 Satz 2 FAGG (NOR40245433)",
-       "Erstattung nur als Gutschein verstößt gegen die Pflicht zur Rückzahlung mit demselben Zahlungsmittel.")
+       "Erstattung nur als Gutschein, ohne ausdrückliche Vereinbarung mit dem Verbraucher, verstößt gegen die Pflicht zur Rückzahlung mit demselben Zahlungsmittel; die Vereinbarung prüft das Modell nicht.")
   | .bearbeitungsgebuehrUnzulaessig =>
       ("Stufe 2 (Rechtskonformität)", "§ 14 Abs 1, § 15 Abs 5 FAGG (NOR40245433, NOR40162341)",
        "Bearbeitungs- oder Wiedereinlagerungsgebühr bei Rücktritt ist unzulässig.")
@@ -161,7 +161,7 @@ def mangelBeschreibung : AgbMangel → String × String × String
       ("Stufe 2 (Rechtskonformität)", "§ 3, § 10 Abs 4 VGG; § 9 KSchG (NOR40237864, NOR40279639, NOR40237225)",
        "Verkürzung oder Ausschluss der gesetzlichen Gewährleistung gegenüber Verbrauchern ist unzulässig.")
   | .wahlrechtUnzulaessigEingeschraenkt =>
-      ("Stufe 2 (Rechtskonformität)", "§ 12 Abs 2 VGG; § 9 KSchG (NOR40279640, NOR40237225; OGH RS0065562)",
+      ("Stufe 2 (Rechtskonformität)", "§ 12 Abs 2 VGG; § 9 KSchG (NOR40279640, NOR40237225; einschlägig: OGH RS0065562)",
        "Einschränkung des Wahlrechts zwischen Verbesserung und Austausch ist unzulässig.")
   | .ruecktrittAusschlussWegenInfoUnzulaessig =>
       ("Stufe 2 (Rechtskonformität)", "§ 11, § 18 FAGG (NOR40162337, NOR40245435; OGH RS0135514)",
@@ -191,15 +191,18 @@ private def mangelBlock (nr : Nat) (m : AgbMangel) : String :=
   let (stufe, norm, text) := mangelBeschreibung m
   s!"[{nr}] {stufe} — {norm}\n    {text}"
 
+/-- „1 Mangel“, sonst „n Mängel“. -/
+def maengelText (n : Nat) : String := if n == 1 then "1 Mangel" else s!"{n} Mängel"
+
 /-- Vollständiger Prüfbericht als Text (Stufe 1 und Stufe 2). -/
 def bericht (titel : String) (a : OnlineShopAGB) : String :=
   let p := fehlendePflichtinhalte a
   let r := rechtsverstoesse a
   let alle := pruefeAGB a
-  let ergebnis := if alle.isEmpty then "ZULÄSSIG (kein Mangel im Modell)" else s!"NICHT ZULÄSSIG ({alle.length} Mängel)"
+  let ergebnis := if alle.isEmpty then "ZULÄSSIG im Modell (kein Mangel)" else s!"NICHT ZULÄSSIG im Modell ({maengelText alle.length})"
   let kopf := [
     s!"PRÜFBERICHT: {titel}",
-    s!"Stufe 1 (Pflichtinhalte): {p.length} Mängel; Stufe 2 (Rechtskonformität): {r.length} Mängel.",
+    s!"Stufe 1 (Pflichtinhalte): {maengelText p.length}; Stufe 2 (Rechtskonformität): {maengelText r.length}.",
     s!"Ergebnis: {ergebnis}."
   ]
   let bloecke := alle.zipIdx.map fun (m, i) => mangelBlock (i + 1) m
@@ -222,6 +225,13 @@ theorem entwurf_weitere_fuenf_maengel :
       [.fehltRuecktrittsbelehrung, .fehltRuecksendekostenRegelung, .ruecktrittsfristZuKurz,
        .rueckzahlungsfristZuLang, .ruecktrittAusschlussWegenInfoUnzulaessig] := by
   decide
+
+/-- Befund: Die drei Entwürfe `entwurfGutscheinUndGebuehr`, `entwurfGewaehrleistungGekuerzt` und
+    `entwurfWeitere` zeigen zusammen jede der zehn Mangelarten des Prüfers. -/
+theorem entwuerfe_alle_mangelarten (m : AgbMangel) :
+    m ∈ pruefeAGB entwurfGutscheinUndGebuehr ++ pruefeAGB entwurfGewaehrleistungGekuerzt ++
+        pruefeAGB entwurfWeitere := by
+  cases m <;> decide
 
 #eval IO.println (formularText "AlpenKlang Elektronik GmbH (Entwurf mit unzulässigen Klauseln)" entwurfGutscheinUndGebuehr)
 #eval IO.println (bericht "Entwurf mit Gutscheinzwang, Bearbeitungsgebühr und Originalverpackung" entwurfGutscheinUndGebuehr)
