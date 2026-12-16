@@ -33,7 +33,7 @@ Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach �
   Bei bestehendem Betriebsrat und Verständigung genügt eine abgegebene Stellungnahme an jedem Tag (`stellungnahme_genuegt`); ohne Verständigung ist die Kündigung bei bestehendem Betriebsrat (Lesart) an jedem Tag unwirksam (`ohne_verstaendigung_unwirksam`; bei zweifelhafter Verständigung bleibt der Ausgang offen), ohne Betriebsrat entfällt das Vorverfahren (`ohne_betriebsrat_kein_vorverfahren`).
   **Grenze:** Das Modell behandelt einen Kündigungstag vor dem Tag der Verständigung wie einen Tag innerhalb der Frist (`unwirksamVorAblaufDerFrist`) und nicht als `unwirksamOhneVerstaendigung`; die Eingabe `Verstaendigung.am v` setzt eine Verständigung vor der Kündigung voraus.
 * **Die Anfechtungsfristen für alle Zugangstage:** Der Arbeitnehmer hat ohne Widerspruch des Betriebsrats und ohne Betriebsrat mit Errichtungspflicht ein Fristende von mindestens 14 Tagen nach dem Zugang (`anfechtung_zwei_wochen`); der Betriebsrat hat nur nach Widerspruch auf Verlangen
-  des Arbeitnehmers eine Frist (`betriebsrat_nur_nach_widerspruch_und_verlangen`); nach Widerspruch kommt die Frist des Arbeitnehmers mindestens 14 Tage nach der des Betriebsrats (`arbeitnehmer_nach_widerspruch`). Ein späterer Zugang gibt (Arbeitnehmer, bestehender Betriebsrat ohne Stellungnahme) nie ein früheres Fristende, aber nicht
+  des Arbeitnehmers eine Frist (`betriebsrat_nur_nach_widerspruch_und_verlangen`); nach Widerspruch und auf Verlangen des Arbeitnehmers beim Betriebsrat kommt die Frist des Arbeitnehmers mindestens 14 Tage nach der des Betriebsrats (`arbeitnehmer_nach_widerspruch`). Ein späterer Zugang gibt (Arbeitnehmer, bestehender Betriebsrat ohne Stellungnahme) nie ein früheres Fristende, aber nicht
   streng später (`anfechtung_zugang_mono` für „nie früher“, das Beispiel danach für „nicht streng“; Beispiel: Zugang am 18., 19. und 21. 12. 2026 haben dasselbe Fristende, den 4. 1. 2027). Eine rechtzeitige Anfechtung bleibt rechtzeitig, wenn sie früher erhoben wird (`rechtzeitig_frueher_auch`, `rechtzeitig_gdw`).
 * **Beratungsfrist der Entlassung (Anwendung, `dritterArbeitstag_montagBisFreitag`):** Im Betriebskalender Montag bis Freitag liegt der dritte Arbeitstag nach der Verständigung nie weniger als drei und nie mehr als fünf Kalendertage danach (3, 4 oder 5 je nach Wochentag).
   Ob „Arbeitstag“ in § 106 Abs 1 wie in der Rechtsprechung zu § 105 Abs 1 (RS0111403) zu lesen ist, ist eine **Analogie**; der Kalender ist ein Beispiel (der Betriebskalender ist im Modell Parameter).
@@ -203,7 +203,7 @@ theorem stellungnahme_genuegt (k : Kalender) (v tag : Datum) :
 theorem ohne_verstaendigung_unwirksam (k : Kalender) (st : Bool) (tag : Datum) :
     kuendigungAusgesprochen k .betriebsratBesteht .keine st tag = .unwirksamOhneVerstaendigung := rfl
 
-/-- Besteht kein Betriebsrat (mit oder ohne Errichtungspflicht), entfällt das Vorverfahren für jede Verständigung, Stellungnahme, jeden Tag und Kalender (RS0051100). -/
+/-- Besteht kein Betriebsrat (mit oder ohne Errichtungspflicht), entfällt das Vorverfahren für jede Verständigung, Stellungnahme, jeden Tag und Kalender (RS0051100 betrifft den Betrieb ohne Betriebsrat trotz Errichtungspflicht; die Anwendung auf Betriebe ohne Errichtungspflicht ist eine Anwendung des Wortlauts von § 105 Abs 1, nicht des Rechtssatzes). -/
 theorem ohne_betriebsrat_kein_vorverfahren (k : Kalender) (lage : BrLage) (h : lage = .keinBetriebsratAberZuErrichten ∨ lage = .keineErrichtungspflicht)
     (ver : Verstaendigung) (st : Bool) (tag : Datum) :
     kuendigungAusgesprochen k lage ver st tag = .ohneMangelDesVorverfahrens := by
@@ -270,7 +270,7 @@ theorem anfechtung_zwei_wochen (k : Kalender) (lage : BrLage)
     cases br <;> simp_all [anfechtungsfrist]
   · simp [anfechtungsfrist]
 
-/-- **Der Betriebsrat hat nur dann eine Anfechtungsfrist, wenn er besteht, ausdrücklich widersprochen hat und der Arbeitnehmer es verlangt hat** (§ 105 Abs 4 ArbVG, RS0133000): In jedem anderen Fall liefert `anfechtungsfrist` für den Betriebsrat nie ein Fristende. -/
+/-- **Der Betriebsrat hat nur dann eine Anfechtungsfrist, wenn er besteht, ausdrücklich widersprochen hat und der Arbeitnehmer es verlangt hat** (§ 105 Abs 4 Satz 2 ArbVG, Wortlaut; RS0133000 betrifft nur die Seite des Arbeitnehmers): In jedem anderen Fall liefert `anfechtungsfrist` für den Betriebsrat nie ein Fristende. -/
 theorem betriebsrat_nur_nach_widerspruch_und_verlangen (k : Kalender) (lage : BrLage) (br : BrStellung) (verlangt : Bool)
     (vom z : Datum) (e : Datum) (h : anfechtungsfrist k lage .betriebsrat br verlangt vom z = .bis e) :
     lage = .betriebsratBesteht ∧ br = .widerspruch ∧ verlangt = true := by

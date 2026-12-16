@@ -198,7 +198,7 @@ theorem schutz_bei_einstellung (k : AVG.Fristen.Kalender) (m : BrMandat) (e t : 
       Datum.le m.annahmeDerWahl t = true ∧ Datum.le t m.ablaufTaetigkeitsdauer = true := by
   simp [brSchutzAm, brMandatsschutz, h, hne]
 
-/-- **Satz (laufender Schutz):** Solange die Mitgliedschaft besteht, ist jeder Tag ab der Annahme der Wahl geschützt (kein Ende, kein Kalender nötig). -/
+/-- **Satz (laufender Schutz):** Solange die Mitgliedschaft besteht, ist jeder Tag ab der Annahme der Wahl geschützt (kein Ende, kein Kalender nötig). Modellgrenze: Die dauernde Einstellung des Betriebs (§ 120 Abs 3) wird nur bei erloschener Mitgliedschaft berücksichtigt. -/
 theorem schutz_laufend (k : AVG.Fristen.Kalender) (m : BrMandat) (t : Datum) (h : m.erloschenAm = none) :
     brSchutzAm k m t = Datum.le m.annahmeDerWahl t := by
   simp [brSchutzAm, brMandatsschutz, h]

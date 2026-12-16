@@ -24,10 +24,10 @@ Arbeitnehmergruppen.“
 * **Die Freistellung übersteigt nie die Mitglieder** (`freistellung_le_mitgliederzahl`): Für jede Arbeitnehmerzahl ist `freistellungMindestens` höchstens `mitgliederzahl`; das
   Modell verlangt also nie, mehr Mitglieder freizustellen, als der Betriebsrat hat. Die Freistellung beginnt genau über 150 Arbeitnehmern (`freistellung_pos_iff`) und ist
   monoton (`freistellung_mono`). Die Monotonie und die Schranke gelten unter der **Lesart** von `freistellungMindestens` (Bruchteile der weiteren dreitausend nicht gerechnet, im Gesetz nicht geregelt); der Beginn über 150 hängt davon nicht ab.
-* **Getrennte Betriebsräte sind mit dem gemeinsamen nicht vergleichbar** (`freistellung_getrennt_unvergleichbar`): Zwei Gruppen zu je 100 Arbeitnehmern haben getrennt keine
+* **Getrennte Betriebsräte sind bei der Freistellung mit dem gemeinsamen nicht vergleichbar** (`freistellung_getrennt_unvergleichbar`): Zwei Gruppen zu je 100 Arbeitnehmern haben getrennt keine
   Freistellung, als ein Betrieb mit 200 Arbeitnehmern eine; zwei Gruppen zu je 151 haben getrennt zwei, als ein Betrieb mit 302 nur eine. Je Gruppe gilt aber die
-  Monotonie (`freistellung_getrennt_mono`). Ebenso bei der Mitgliederzahl, **wenn § 50 Abs 1 je Arbeitnehmergruppe angewandt wird** (Anwendung; `mitgliederzahl_gruppen_unvergleichbar`):
-  zwei Gruppen zu je 4 haben keinen Betriebsrat, 8 zusammen einen (ob so kleine Gruppen eigene Betriebsräte wählen, regeln §§ 40, 41 Abs 3, hier nicht modelliert); zwei Gruppen zu je 100 haben zusammen 8 Mitglieder, 200 zusammen nur 5.
+  Monotonie (`freistellung_getrennt_mono`). Bei der Mitgliederzahl gilt, **wenn § 50 Abs 1 je Arbeitnehmergruppe angewandt wird** (Anwendung; `mitgliederzahl_gruppen_getrennt_mehr`), nur eine Richtung:
+  zwei Gruppen zu je 100 haben zusammen 8 Mitglieder, 200 zusammen nur 5. Kleine Gruppen unter fünf Arbeitnehmern bilden nach § 40 Abs 2, 3 keine getrennten Betriebsräte (`Betriebsrat.organisation_nur_eine_gruppe`: 4 und 4 ergeben einen gemeinsamen); für Gruppen ab fünf wird die andere Richtung nicht behauptet.
 
 ## Nicht modelliert
 
@@ -36,7 +36,7 @@ Wie in `Betriebsrat`; insbesondere keine Rechtsprechung zur Berechnung der Bruch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 50, 117 ArbVG (Allaussagen zu `ArbVG/Betriebsrat.lean`) | `mitgliederzahl_schritt`, `mitgliederzahl_sprung_gdw`, `freistellung_pos_iff`, `freistellung_mono`, `freistellung_le_mitgliederzahl`, `freistellung_getrennt_unvergleichbar`, `mitgliederzahl_gruppen_unvergleichbar`
+-- Modultabelle: §§ 50, 117 ArbVG (Allaussagen zu `ArbVG/Betriebsrat.lean`) | `mitgliederzahl_schritt`, `mitgliederzahl_sprung_gdw`, `freistellung_pos_iff`, `freistellung_mono`, `freistellung_le_mitgliederzahl`, `freistellung_getrennt_unvergleichbar`, `mitgliederzahl_gruppen_getrennt_mehr`
 
 namespace AustrianLawLean.ArbVG.Betriebsrat
 
@@ -77,7 +77,7 @@ theorem freistellung_mono {n m : Nat} (h : n ≤ m) : freistellungMindestens n �
   repeat' split
   all_goals omega
 
-/-- Zu `freistellung_mono`: von 701 auf 3000 bleibt es bei zwei, bei 3001 sind es drei. -/
+/-- Zu `freistellung_mono`: von 701 auf 3001 steigt die Freistellung nicht (die Werte zwei bei 3000 und drei bei 3001 beweist der Satz nicht, sie folgen aus der Definition). -/
 example : freistellungMindestens 701 ≤ freistellungMindestens 3001 :=
   freistellung_mono (by decide)
 
@@ -88,7 +88,7 @@ theorem freistellung_le_mitgliederzahl (n : Nat) : freistellungMindestens n ≤ 
   repeat' split
   all_goals omega
 
-/-- Zu `freistellung_le_mitgliederzahl`: bei 151 Arbeitnehmern eine Freistellung bei fünf Mitgliedern; bei 701 zwei bei elf; bei 3001 drei bei 19. Ab fünf Arbeitnehmern ist die Schranke nie scharf (bei weniger als fünf sind beide Seiten 0). -/
+/-- Zu `freistellung_le_mitgliederzahl`: bei 151 Arbeitnehmern eine Freistellung bei fünf Mitgliedern; bei 701 zwei bei elf; bei 3001 drei bei 19. (Dass die Schranke ab fünf Arbeitnehmern nie scharf ist, ist hier nicht bewiesen.) -/
 theorem freistellung_le_mitgliederzahl_beispiele :
     freistellungMindestens 151 = 1 ∧ mitgliederzahl 151 = 5 ∧ freistellungMindestens 701 = 2 ∧ mitgliederzahl 701 = 11 ∧
     freistellungMindestens 3001 = 3 ∧ mitgliederzahl 3001 = 19 := by
@@ -114,16 +114,14 @@ example :
     freistellungGetrennt 151 151 = 2 ∧ freistellungMindestens 302 = 1 := by
   decide
 
-/-- **Anwendung** von § 50 Abs 1 je Arbeitnehmergruppe („Betrieben (Arbeitnehmergruppen)“): Die Mitgliederzahlen zweier Gruppen zusammen können kleiner
-    oder größer sein als die des Betriebs mit der Gesamtzahl. -/
-theorem mitgliederzahl_gruppen_unvergleichbar :
-    (∃ a b, mitgliederzahl a + mitgliederzahl b < mitgliederzahl (a + b)) ∧
-    (∃ a b, mitgliederzahl (a + b) < mitgliederzahl a + mitgliederzahl b) :=
-  ⟨⟨4, 4, by decide⟩, ⟨100, 100, by decide⟩⟩
+/-- **Anwendung** von § 50 Abs 1 je Arbeitnehmergruppe („Betrieben (Arbeitnehmergruppen)“): Zwei Gruppen, die je für sich mindestens fünf Arbeitnehmer haben (§ 40 Abs 2: nur dann
+    getrennte Betriebsräte), können zusammen mehr Mitglieder haben als der Betrieb mit der Gesamtzahl. Nur diese Richtung ist behauptet; ob sie auch umgekehrt ausfallen kann, sagt der Satz nicht. -/
+theorem mitgliederzahl_gruppen_getrennt_mehr :
+    ∃ a b, 5 ≤ a ∧ 5 ≤ b ∧ mitgliederzahl (a + b) < mitgliederzahl a + mitgliederzahl b :=
+  ⟨100, 100, by decide, by decide, by decide⟩
 
-/-- Zu `mitgliederzahl_gruppen_unvergleichbar`: 4 + 4: 0 gegen 1; 100 + 100: 8 gegen 5. -/
+/-- Zu `mitgliederzahl_gruppen_getrennt_mehr`: 100 + 100: 8 gegen 5. -/
 example :
-    mitgliederzahl 4 + mitgliederzahl 4 = 0 ∧ mitgliederzahl 8 = 1 ∧
     mitgliederzahl 100 + mitgliederzahl 100 = 8 ∧ mitgliederzahl 200 = 5 := by
   decide
 
