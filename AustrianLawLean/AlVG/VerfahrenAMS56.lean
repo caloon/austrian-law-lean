@@ -79,7 +79,7 @@ Rechtsbegriffe); der Wert ist Eingabe, Voreinstellung gibt es nicht. (4) Die Tag
 
 ## Mutationstest
 
-`tools/mutiere.py`, 36 Mutanten, 33 gültig, 31 getötet, 2 überlebt, 3 ungültig. Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer. Überlebende, beide äquivalent:
+`tools/mutiere.py`, 36 Mutanten, 33 gültig, 31 getötet, 2 überlebt, 3 ungültig (nach der Überarbeitung von `notstandshilfe_wie_arbeitslosengeld` unverändert). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer. Überlebende, beide äquivalent:
 * `vorschlagZulaessig` (Argumente vertauscht): `Wertung.und` ist kommutativ, der Mutant berechnet dasselbe.
 * `nichtigerklaerungBefugt` (Argumente von `paragraf57Fehler` vertauscht): `paragraf57Fehler` ist in `widerspruch` und `ermessensakt` symmetrisch (`Wertung.oder`).
 
@@ -229,7 +229,7 @@ def vorschlagsrecht : Kreis → Vorschlagsstelle
 
 /-- § 56 Abs 4 Satz 1 und 2 AlVG: Ein Vorschlag ist zulässig, wenn ihn die Stelle macht, der das Vorschlagsrecht für den Kreis zusteht, und die
     vorgeschlagene Person besondere fachliche Kenntnisse betreffend den Arbeitsmarkt und die Arbeitslosenversicherung hat (Wertung). Die
-    zuständige Stelle mit entschiedener Kenntnis entscheidet; fehlt die Kenntnis feststehend, ist der Vorschlag nicht zulässig, auch wenn die
+    zuständige Stelle mit feststehender Kenntnis entscheidet; fehlt die Kenntnis feststehend, ist der Vorschlag nicht zulässig, auch wenn die
     Stelle offen ist; macht der Vorschlag eine andere Stelle, bleibt er offen (der Satz sagt nicht, dass andere Stellen kein Recht haben).
     `ja`: zulässig; `nein`: unzulässig; `offen`: offen.
     @key art3p56/abs4/satz2 -/
@@ -342,11 +342,13 @@ structure Verfahrensregel where
 def verfahrensregel (_ : Leistung) : Verfahrensregel :=
   ⟨zustaendigkeit .leistungsanspruch, ⟨1, 1⟩, bveWochen⟩
 
-/-- **Satz (Notstandshilfe wie Arbeitslosengeld):** Für Notstandshilfe gelten dieselben Regeln wie für Arbeitslosengeld: regionale
-    Geschäftsstelle, ein Laienrichter je Kreis, zehn Wochen. -/
+/-- **Satz (Notstandshilfe wie Arbeitslosengeld; gilt per Konstruktion):** § 58 ordnet die Gleichheit an, die Definition `verfahrensregel` setzt sie um (der Parameter ist ungenutzt). Der Satz ist daher
+    kein unabhängiger Test der Leistung, sondern bindet für beide Leistungen jedes Feld an die Bausteine der §§ 56 und 57 (`zustaendigkeit`, `bveWochen`, ein Laienrichter je Kreis) und an die Werte
+    (regionale Geschäftsstelle, ein Laienrichter je Kreis, zehn Wochen). -/
 theorem notstandshilfe_wie_arbeitslosengeld :
     verfahrensregel .notstandshilfe = verfahrensregel .arbeitslosengeld ∧
-    verfahrensregel .notstandshilfe = ⟨some .regionaleGeschaeftsstelle, ⟨1, 1⟩, 10⟩ := by
-  decide
+    verfahrensregel .notstandshilfe = ⟨some .regionaleGeschaeftsstelle, ⟨1, 1⟩, 10⟩ ∧
+    (∀ l : Leistung, (verfahrensregel l).stelle = zustaendigkeit .leistungsanspruch ∧ (verfahrensregel l).wochen = bveWochen) := by
+  refine ⟨by decide, by decide, fun l => ⟨rfl, rfl⟩⟩
 
 end AustrianLawLean.AlVG.VerfahrenAMS56

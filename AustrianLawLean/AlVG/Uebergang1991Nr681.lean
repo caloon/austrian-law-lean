@@ -28,7 +28,8 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 **Keine Spannung zwischen Rechtssätzen** (es gibt keine Rechtssätze). Wortlautfragen ohne Rechtssatz (nicht entschieden):
 * **„bis zur Vollendung des zweiten Lebensjahres“ (Abs 2):** Ob der Tag der Vollendung (der zweite Geburtstag) noch zum Zeitraum gehört, sagt der Text nicht; das Modell nimmt ihn noch dazu (`imZweitenLebensjahr`: der Tag ist höchstens der zweite Geburtstag), bei Teilzeitbeschäftigung entsprechend der dritte.
 * **„309. Kalendertag“ (Abs 2):** Gezählt wird ab Beginn der jeweiligen Karenzurlaubsgeldbezüge; das Modell nimmt die Zahl der Kalendertage seit Beginn (Beginn = 1. Tag) als Eingabe.
-* **Zeitpunkt der Übernahme (Abs 3 Satz 1):** „ab dem Zeitpunkt des Inkrafttretens dieses Bundesgesetzes“; welcher Tag das ist, steht nicht in diesem Text, das Modell nimmt ihn als Eingabe.
+* **Zeitpunkt der Übernahme (Abs 3 Satz 1):** „ab dem Zeitpunkt des Inkrafttretens dieses Bundesgesetzes“; welcher Tag das ist, steht nicht in diesem Text, das Modell nimmt ihn als Eingabe (`inkraftTag`).
+* **Neueintretende Bedienstete (Abs 3 Satz 5):** „Die vorstehenden Bestimmungen gelten weiters für neueintretende Bedienstete.“ Ob damit auch Satz 1 (Übernahme) und Satz 2 (Eintritt in die Arbeitgeberrechte) gemeint sind, die für bisher Beschäftigte formuliert sind, sagt der Text nicht; das Modell erstreckt Satz 3 und 4 (Weitergeltung des Dienstrechts und des Personalvertretungsrechts) auf neueintretende Bedienstete und lässt Satz 1 und 2 für sie ohne Aussage (`none`).
 
 ## Befunde
 
@@ -40,13 +41,11 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 
 ## Mutationstest
 
-`tools/mutiere.py`, 68 Mutanten, 65 gültig, 65 getötet, 0 überlebt, 3 ungültig (der Überlebende `imZweitenLebensjahr` mit `4` statt `3` Jahren bei Teilzeit wird durch `zweites_lebensjahr_beispiele` getötet). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
+`tools/mutiere.py`, 81 Mutanten, 74 gültig, 74 getötet, 0 überlebt, 7 ungültig (mit `Bediensteter`, `arbeitgeber`, `dienstrechtGiltWeiter`, `personalvertretungGiltWeiter` für neueintretende Bedienstete). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
 
 ## Nicht modelliert
 
-* @nicht-modelliert art3@NOR12161262/abs3/satz1: Überleitung der Vertragsbediensteten der Landesarbeitsämter und Arbeitsämter in den Fonds der Arbeitsmarktverwaltung; Personalübergang ohne Rechenregel, Tag des Inkrafttretens nicht im Text.
-* @nicht-modelliert art3@NOR12161262/abs3/satz2: Eintritt des Fonds in die Arbeitgeberrechte und -pflichten des Bundes; Rechtsnachfolge ohne Rechenregel.
-* @nicht-modelliert art3@NOR12161262/abs3/satz5: Erstreckung der Sätze 1 bis 4 auf neueintretende Bedienstete; keine eigene Rechenregel.
+Keine. Jede Stelle trägt eine Regel (Abs 3 Satz 1, 2 und 5 in `arbeitgeber`, `dienstrechtGiltWeiter`, `personalvertretungGiltWeiter`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,19 +89,60 @@ theorem ausgleichsfonds_beispiele :
     ausgleichsfondsVH 1991 309 ⟨1990, 3, 15⟩ ⟨1991, 12, 31⟩ false = none ∧ ausgleichsfondsVH 1993 309 ⟨1991, 3, 15⟩ ⟨1993, 3, 1⟩ false = none := by
   decide
 
-/-- Abs 3 Satz 3 und 4 AlVG: Bis zu einer Neuregelung nach § 64 Abs 2 Z 2 AlVG gilt für die übernommenen Arbeitnehmer das bisherige Dienst- und Besoldungsrecht weiter (`neuregelungErlassen` ist `false`), das
-    Personalvertretungsrecht bis 30. Juni 1993. Das Ergebnis `some true`: Weitergeltung; `none`: Abs 3 sagt nichts.
+/-- Die Gruppen von Bediensteten in Abs 3. -/
+inductive Bediensteter where
+  /-- Bisher bei den Landesarbeitsämtern und Arbeitsämtern beschäftigte Vertragsbedienstete des Bundes (Satz 1 bis 4). -/
+  | bisherigeVertragsbedienstete
+  /-- Neueintretende Bedienstete (Satz 5). -/
+  | neueintretende
+  /-- Andere Personen: Abs 3 sagt nichts. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Der Arbeitgeber der Bediensteten. -/
+inductive Arbeitgeber where
+  /-- Der Bund. -/
+  | bund
+  /-- Der Fonds der Arbeitsmarktverwaltung (§ 64 AlVG). -/
+  | fonds
+  deriving DecidableEq, Repr
+
+/-- Abs 3 Satz 1 und 2 AlVG: Die bei den Landesarbeitsämtern und Arbeitsämtern beschäftigten Vertragsbediensteten werden ab dem Zeitpunkt des Inkrafttretens als Arbeitnehmer des Fonds der Arbeitsmarktverwaltung
+    übernommen, der Fonds tritt in die Rechte und Pflichten des Bundes als Arbeitgeber ein: Arbeitgeber ist ab `inkraftTag` der Fonds. Für andere Bedienstete und für neueintretende Bedienstete (Satz 5, siehe
+    Spannungen) und vor dem Tag sagt der Text nichts (`none`).
+    @key art3@NOR12161262/abs3/satz1
+    @key art3@NOR12161262/abs3/satz2 -/
+def arbeitgeber (b : Bediensteter) (tag inkraftTag : Datum) : Option Arbeitgeber :=
+  match b with
+  | .bisherigeVertragsbedienstete => if Datum.le inkraftTag tag then some .fonds else none
+  | _ => none
+
+/-- Abs 3 Satz 3 und 5 AlVG: Bis zu einer Neuregelung nach § 64 Abs 2 Z 2 AlVG gilt für die übernommenen Arbeitnehmer das bisherige Dienst- und Besoldungsrecht weiter (`neuregelungErlassen` ist `false`); nach
+    Satz 5 auch für neueintretende Bedienstete. Das Ergebnis `some true`: Weitergeltung; `none`: Abs 3 sagt nichts.
     @key art3@NOR12161262/abs3/satz3
+    @key art3@NOR12161262/abs3/satz5 -/
+def dienstrechtGiltWeiter (b : Bediensteter) (neuregelungErlassen : Bool) : Option Bool :=
+  match b with
+  | .andere => none
+  | _ => if neuregelungErlassen then none else some true
+
+/-- Abs 3 Satz 4 und 5: Das Personalvertretungsrecht gilt für die übernommenen Arbeitnehmer und für neueintretende Bedienstete bis 30. Juni 1993 weiter; danach sagt die Bestimmung nichts (`none`).
     @key art3@NOR12161262/abs3/satz4 -/
-def dienstrechtGiltWeiter (neuregelungErlassen : Bool) : Option Bool := if neuregelungErlassen then none else some true
+def personalvertretungGiltWeiter (b : Bediensteter) (tag : Datum) : Option Bool :=
+  match b with
+  | .andere => none
+  | _ => if Datum.le tag ⟨1993, 6, 30⟩ then some true else none
 
-/-- Abs 3 Satz 4: Das Personalvertretungsrecht gilt bis 30. Juni 1993 weiter; danach sagt die Bestimmung nichts (`none`). -/
-def personalvertretungGiltWeiter (tag : Datum) : Option Bool := if Datum.le tag ⟨1993, 6, 30⟩ then some true else none
-
-/-- **Satz (Beispiele, beidseitig):** Personalvertretungsrecht am 30. 6. 1993 ja, am 1. 7. 1993 keine Aussage; Dienstrecht ohne Neuregelung ja, mit Neuregelung keine Aussage. -/
+/-- **Satz (Beispiele, beidseitig):** Personalvertretungsrecht am 30. 6. 1993 ja, am 1. 7. 1993 keine Aussage, auch für neueintretende Bedienstete, nicht für andere; Dienstrecht ohne Neuregelung ja, mit Neuregelung
+    keine Aussage; Arbeitgeber der bisherigen Vertragsbediensteten ist ab dem Tag des Inkrafttretens (hier angenommen 1. 1. 1992) der Fonds, am Vortag keine Aussage, für neueintretende keine Aussage. -/
 theorem personalvertretung_beispiele :
-    personalvertretungGiltWeiter ⟨1993, 6, 30⟩ = some true ∧ personalvertretungGiltWeiter ⟨1993, 7, 1⟩ = none ∧
-    dienstrechtGiltWeiter false = some true ∧ dienstrechtGiltWeiter true = none := by
+    personalvertretungGiltWeiter .bisherigeVertragsbedienstete ⟨1993, 6, 30⟩ = some true ∧ personalvertretungGiltWeiter .bisherigeVertragsbedienstete ⟨1993, 7, 1⟩ = none ∧
+    personalvertretungGiltWeiter .neueintretende ⟨1993, 6, 30⟩ = some true ∧ personalvertretungGiltWeiter .neueintretende ⟨1993, 7, 1⟩ = none ∧
+    personalvertretungGiltWeiter .andere ⟨1993, 6, 30⟩ = none ∧
+    dienstrechtGiltWeiter .bisherigeVertragsbedienstete false = some true ∧ dienstrechtGiltWeiter .bisherigeVertragsbedienstete true = none ∧
+    dienstrechtGiltWeiter .neueintretende false = some true ∧ dienstrechtGiltWeiter .neueintretende true = none ∧ dienstrechtGiltWeiter .andere false = none ∧
+    arbeitgeber .bisherigeVertragsbedienstete ⟨1992, 1, 1⟩ ⟨1992, 1, 1⟩ = some .fonds ∧ arbeitgeber .bisherigeVertragsbedienstete ⟨1991, 12, 31⟩ ⟨1992, 1, 1⟩ = none ∧
+    arbeitgeber .neueintretende ⟨1992, 1, 1⟩ ⟨1992, 1, 1⟩ = none ∧ arbeitgeber .andere ⟨1992, 1, 1⟩ ⟨1992, 1, 1⟩ = none := by
   decide
 
 /-- Der Status der Arbeitnehmer des Fonds der Arbeitsmarktverwaltung. -/

@@ -11926,6 +11926,20 @@
       "kurz": "AlVG 1977",
       "gesetzesnummer": "10008407",
       "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40198908",
+      "hash": "sha256:6dd963716a869a7f9b8a558ff57bb9b633248e072e6a927eb227c5c48913ecd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AlVG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den normalisierten Text des Abschnitts Langtitel des Einzeldokuments NOR40198908 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
       "nummer": "14",
       "dokumentnummer": "NOR40210695",
       "hash": "sha256:e3ec5789723b0ca6efdfe4161fb301489271108bdfd6eec94b2288eedc37d74f",

@@ -260,8 +260,8 @@ RIS Justiz, Abfrage „AlVG §79“ und „AlVG Art79“, mit Text, erste zehn T
 * VwGH Ra 2021/08/0149 (ECLI:AT:VWGH:2023:RA2021080149.L02) zu Abs 161: Für »vor dem 1. Juli 2018 verwirklichte Zeiträume gemäß § 79 Abs. 161 zweiter Satz AlVG 1977« ist weiterhin die alte Rechtslage anzuwenden. Das Gericht liest also den zweiten Satz mit dem Stichtag 1. Juli 2018.
 * VwGH Ra 2018/08/0193 (ECLI:AT:VWGH:2018:RA2018080193.L02) zu Abs 161: gelesen; der Rechtssatz betrifft den Inhalt des § 36 Abs 5 in der Fassung vor BGBl. I Nr. 157/2017 und fügt der Stichtagsregel nichts hinzu.
 * VwGH 2009/08/0213 (ECLI:AT:VWGH:2011:2009080213.X01) zu Abs 94: Die Wiedermeldung »nach §46 Abs. 5 AlVG stellt weder eine« Geltendmachung des Anspruchs im Sinn des § 79 Abs 94 dar. Die Tabelle bildet nur den Stichtag ab (Geltendmachung nach Ablauf des 31. Dezember 2008); was als Geltendmachung zählt, bleibt außerhalb des Modells.
-* VwGH 2005/08/0105 (ECLI:AT:VWGH:2006:2005080105.X01) zu Abs 73: Ein Anspruch nach der bis 2003 geltenden Fassung des § 27 »besteht bei allen Altersteilzeitvereinbarungen, die vor dem 1. Jänner 2004 wirksam geworden sind«, allerdings nur, wenn der Anspruch »auch schon vor dem Ablauf des 31. Dezember 2003 geltend gemacht worden sein muss«. Das Modell (`atzAltesRechtErhalten`) fordert beides.
-* VwGH 2005/08/0105 (ECLI:AT:VWGH:2006:2005080105.X02) zu Abs 73: Die Frist ist »eine materiellrechtliche Frist«, eine Einrechnung des Postenlaufs kommt deshalb nicht in Betracht. Das Modell rechnet die Frist daher ohne Postlaufeinrechnung und ohne Verschiebung (der letzte Tag, der 31. Dezember 2003, ist ein Mittwoch).
+* VwGH 2005/08/0105 (ECLI:AT:VWGH:2006:2005080105.X01) zu Abs 73: Ein Anspruch nach der bis 2003 geltenden Fassung des § 27 »besteht bei allen Altersteilzeitvereinbarungen, die vor dem 1. Jänner 2004 wirksam geworden sind«, allerdings nur, wenn der Anspruch »auch schon vor dem Ablauf des 31. Dezember 2003 geltend gemacht worden sein muss«. Das Modell (`atzAltesRechtErhalten`) folgt dem Text von Satz 2 (die rechtzeitige Geltendmachung genügt allein); die zusätzliche Forderung des Rechtssatzes, die Vereinbarung sei vor 2004 wirksam geworden, bleibt als Eingabe der Verbindung zu § 82 Abs 1 außerhalb, und ein Fall zwischen den Sätzen ist `offen`.
+* VwGH 2005/08/0105 (ECLI:AT:VWGH:2006:2005080105.X02) zu Abs 73: Die Frist ist »eine materiellrechtliche Frist«, eine Einrechnung des Postenlaufs kommt deshalb nicht in Betracht. Das Modell rechnet die Frist daher ohne Postlaufeinrechnung und ohne Verschiebung (der letzte Tag, der 31. Dezember 2003, ist ein Mittwoch). Anders als bei den Antragsfristen der Abs 14 und § 75 (siehe `Uebergang1990`, `Uebergang74bis78`), die als Wertung mit `offen` zwischen den Lesarten geführt werden, ist die Verschiebung hier durch den Rechtssatz entschieden.
 * VwGH 2007/08/0078 (ECLI:AT:VWGH:2007:2007080078.X01) zu Abs 73: Der Rechtssatz sieht im Stichtag keine Verletzung des Vertrauensschutzes, weil »ausreichend Zeit bestanden hat, sich auf die neue Rechtslage einzurichten«; das Modell nimmt den Stichtag unverändert.
 * VwGH 2007/08/0078 (ECLI:AT:VWGH:2007:2007080078.X02) zu § 82 Abs 1 und Abs 73: Die Übergangsregelung des § 82 Abs 1 »setzt einen Anspruch auf Altersteilzeitgeld nach § 27 in der Fassung des BGBl. I Nr. 92/2000 voraus«. Gelesen und im Modul zu § 82 (`AustrianLawLean.AlVG.Altersteilzeit82`) angewandt.
 * Gelesen und nicht übernommen: VwGH 2005/08/0019 (ECLI:AT:VWGH:2005:2005080019.X01), betrifft § 7 Abs 6 und die Beschäftigungsbewilligung, nur nebenbei § 79 Abs 75.
@@ -270,17 +270,20 @@ RIS Justiz, Abfrage „AlVG §79“ und „AlVG Art79“, mit Text, erste zehn T
 
 **Keine Spannung zwischen Rechtssätzen festgestellt.** Wortlautfragen ohne eigenen Rechtssatz (nicht entschieden):
 * **„31. Juni 2018“ (Abs 161 Satz 1):** Der Text nennt »Zeiträume nach dem 31. Juni 2018«, einen Tag, den es nicht gibt (`datum_31_juni_ungueltig`). Das Modell nimmt als Stichtag den 1. Juli 2018; dafür sprechen der Inkrafttretenstag desselben Satzes (1. Juli 2018), der folgende Satz (»Für Zeiträume vor dem 1. Juli 2018«) und VwGH Ra 2021/08/0149.
-* **Stichtag und Anknüpfungspunkt:** Je nach Absatz knüpft die Anwendungsregel an die Geltendmachung, den Anfall, die Zuerkennung, die Geburt, den Beginn der Laufzeit oder an einen Zeitraum an. Die Tabelle führt nur den Stichtag; der Anknüpfungspunkt steht im Text der Stelle und wird nicht modelliert.
+* **„nach dem 31. Juni 2018“, zweite Lesart (Abs 161 Satz 1):** Wer den nicht vorhandenen 31. Juni als Überlauf auf den 1. Juli liest, erhielte „nach dem 1. Juli“, also die Geltung erst ab 2. Juli 2018; zwischen beiden Lesarten läge der 1. Juli 2018 als ein Tag, an dem die Lesart über das neue Recht entschiede. Das Modell nimmt den 1. Juli (Inkrafttretenstag desselben Satzes, Satz 2, VwGH Ra 2021/08/0149 zu Satz 2); die andere Lesart ist nicht modelliert und nicht entschieden.
+* **Stichtag und Anknüpfungspunkt:** Je nach Absatz knüpft die Anwendungsregel an die Geltendmachung, den Anfall, die Zuerkennung, die Geburt, den Beginn der Laufzeit oder an einen Zeitraum an. Die Tabelle führt nur den Stichtag; der Anknüpfungspunkt steht im Text der Stelle und wird nicht modelliert. Deshalb liefert `neuesRechtAnwendbar` nur für nachgewiesen gleichförmige Zeilen (`gleichfoermig`: das neue Recht gilt ab dem einzigen Stichtag) ein Ergebnis, sonst `none`.
 * **Grenze „bis zum 30. Juni 2026“ (Abs 189 Satz 3):** Ob die Beendigung am 30. Juni 2026 selbst noch rechtzeitig ist, sagt der Text nicht ausdrücklich; das Modell nimmt den 30. Juni als noch rechtzeitig (»bis zum«).
 * **Verhältnis von Abs 194 Satz 1 und Satz 2:** Satz 1 verlangt für die Neuregelung Vereinbarungen, deren Laufzeit nach dem 31. Oktober 2026 beginnt; Satz 2 knüpft Lohnausgleich und Aufwandsersatz bei späterem Anspruchsbeginn an den Anspruchsbeginn. Ob Satz 2 die Laufzeitgrenze des Satzes 1 verschiebt, sagt der Text nicht; das Modell lässt diesen Fall `offen` (`neueBerechnung194`).
+* **Abs 3 Satz 2: „zu diesem Zeitpunkt anhängige Verfahren“:** Ob am 1. Juli 1993 selbst begonnene oder beendete Verfahren „anhängig“ sind, sagt der Text nicht; `abs48NochNichtAnzuwenden` lässt diese Randfälle `offen`.
 * **Mehrere Stichtage in einem Satz:** Bei Abs 19 Satz 1, 103 Satz 2, 106 Satz 2 und 130 stehen mehrere Tage im selben Satz; die Tabelle führt sie als `weitere` Tage beziehungsweise als weitere Stichtage der Anwendung, ohne zu sagen, auf welche Teilbestimmung sich jeder bezieht.
 
 ## Befunde
 
 * **Inkrafttreten (`termine_beispiele`, `ausserKraft_beispiele`):** Eine Bestimmung gilt ab dem genannten Tag (am Vortag noch nicht); bei Außerkrafttreten „mit“ einem genannten Tag gilt sie nach der Annahme (2) an diesem Tag noch, am nächsten nicht mehr (zum Beispiel Abs 169, Bildungsbonus bis 31. Dezember 2023).
-* **Anwendungsregeln (`stichtag_beispiele`):** Das neue Recht gilt ab dem Stichtag, davor das alte (zum Beispiel Abs 161: 30. Juni 2018 alt, 1. Juli 2018 neu).
+* **Anwendungsregeln (`stichtag_beispiele`, `ungleichfoermig_beispiele`):** Bei gleichförmigen Zeilen gilt das neue Recht ab dem Stichtag, davor das alte (zum Beispiel Abs 161: 30. Juni 2018 alt, 1. Juli 2018 neu); bei den übrigen Zeilen (zum Beispiel Abs 40 Satz 3, Abs 124) sagt die Funktion nichts (`none`).
+* **Weitere Regeln (`abs48NochNichtAnzuwenden`, `neuerlicheBeurteilung47`, `abs39Ersetzung`):** Abs 3 Satz 2 (anhängige Verfahren am 1. Juli 1993), Abs 47 Satz 2 (neuerliche Beurteilung auf Antrag), Abs 39 Satz 4, 6, 7 (Ersetzungen und Antragstellung).
 * **Tabelle Zeile für Zeile (`termine_zeilenweise`):** Jede Zeile führt genau die im RIS-Text gelesenen Tage, als JJJJMMTT.
-* **Aktuelle Stichtagsregeln:** Abs 147 (`fassung21`), Abs 189 Satz 3 (`atzAbs28Gebuehrt`), Abs 194 (`neueBerechnung194`), Abs 180 und 171, 172, 174 (§ 67, `paragraf67Ausgenommen`), Abs 73 (`atzAltesRechtErhalten`), Abs 17, 4, 6 und 21 (Kundmachung).
+* **Aktuelle Stichtagsregeln:** Abs 147 (`fassung21`), Abs 189 Satz 3 (`atzAbs28Ausgeschlossen`), Abs 194 (`neueBerechnung194`), Abs 180 und 171, 172, 174 (§ 67, `paragraf67Ausgenommen`), Abs 73 (`atzAltesRechtErhalten`), Abs 17, 4, 6 und 21 (Kundmachung).
 
 * **„mit 31. Dezember … außer Kraft“ (zum Beispiel Abs 27 Satz 1, Abs 168, Abs 169):** Der Text sagt nicht „mit Ablauf des“; wörtlich könnte der 31. Dezember schon der erste Tag ohne die Bestimmung sein. Das Modell nimmt den genannten Tag als letzten Geltungstag; dafür spricht Abs 27 Satz 2, wonach damit die früheren Bestimmungen wieder in Kraft treten (Abs 27: Satz 1 bis 31. 12. 1997, die früheren Bestimmungen ab 1. 1. 1998 ohne Lücke).
 
@@ -292,19 +295,16 @@ RIS Justiz, Abfrage „AlVG §79“ und „AlVG Art79“, mit Text, erste zehn T
 * `d` mit Klemmung des Tages auf das Monatsende (`min t (Datum.tageImMonat j m)`): bricht `datum_31_juni_ungueltig` (und `termine_zeilenweise`); `d` mit Tag plus 1: bricht `termine_zeilenweise`.
 * `inkraftNachKundmachung` und `verordnungFruehestensErlassbar` mit `Datum.vortag` statt `Datum.folgetag`: brechen `kundmachung_beispiele`.
 Die Tabelle `termine` (rund 2000 Mutanten) ist durch `termine_zeilenweise` gebunden; kein Mutant der Tabelle überlebt. Überlebende, alle äquivalent:
-* `atzAltesRechtErhalten` (4), `fassung21` (1), `atzAbs28Gebuehrt` (3) und `neueBerechnung194` (2): Datumsliterale mit einem Tag oder Monat außerhalb des Kalenders (`d 2004 0 1`, `d 2003 12 32`, `d 2026 6 31`, `d 2026 11 0` und ähnlich). Zwischen dem gültigen Tag und dem mutierten Wert liegt kein gültiges Datum, die Vergleiche (`Datum.lt`, `Datum.le`) liefern für alle gültigen Eingaben dasselbe Ergebnis.
+* `atzAltesRechtErhalten` (4), `fassung21` (1), `atzAbs28Gebuehrt` (3, die Definition heißt jetzt `atzAbs28Ausgeschlossen`) und `neueBerechnung194` (2): Datumsliterale mit einem Tag oder Monat außerhalb des Kalenders (`d 2004 0 1`, `d 2003 12 32`, `d 2026 6 31`, `d 2026 11 0` und ähnlich). Zwischen dem gültigen Tag und dem mutierten Wert liegt kein gültiges Datum, die Vergleiche (`Datum.lt`, `Datum.le`) liefern für alle gültigen Eingaben dasselbe Ergebnis.
 * `imZeitraum` (`| _, _ => false` durch `true`) und `paragraf67Ausgenommen` (`| none => false` durch `true`) überlebten zunächst; die Ergänzungen töten den ersten (Zeile ohne Außerkrafttreten) und machen den zweiten unerreichbar (die drei Stellen stehen in der Tabelle, `paragraf67_stellen_vorhanden`; äquivalent).
+
+Nach der Überarbeitung (Prüfung des Pakets) lief `tools/mutiere.py` für die neuen oder geänderten Definitionen (`gleichfoermig`, `neuesRechtAnwendbar`, `atzAltesRechtErhalten`, `atzAbs28Ausgeschlossen`, `abs48NochNichtAnzuwenden`, `abs39Ersetzung`, `antragBeiRegionalerGeschaeftsstelle`, `neuerlicheBeurteilung47`) mit `--def`: 107 Mutanten, 102 gültig, 92 getötet, 10 überlebt, 5 ungültig; keine Definition ohne Killer. Die 10 Überlebenden sind äquivalent: Datumsliterale mit einem Tag oder Monat außerhalb des Kalenders (`d 2003 13 31`, `d 2003 12 32`, `d 2004 0 1`, `d 2004 1 0`, `d 1993 6 31`, `d 1993 7 0`, `d 2026 0 1`, `d 2026 1 0` und ähnlich; zwischen dem gültigen und dem mutierten Wert liegt kein gültiges Datum) und das Vertauschen der Argumente von `Wertung.und` in `abs48NochNichtAnzuwenden` (kommutativ). Die Sätze ohne brechenden Mutanten dieses Laufs betreffen nur die nicht mutierten Definitionen (Tabelle, Hilfsfunktionen). Handmutanten (mit `lake env lean` geprüft, alle getötet): eine Zeile mit zwei Stichtagen (`abs19/satz1`) oder `abs124` in die Liste `gleichfoermig` aufgenommen, `abs7/satz2` aus ihr entfernt, ein Tippfehler im Schlüssel (`abs193/satz2x`): brechen `gleichfoermig_in_tabelle` oder `ungleichfoermig_beispiele`; die Bedingung `gleichfoermig.contains` durch `true` ersetzt und `Datum.le` durch `Datum.lt` in `neuesRechtAnwendbar`: brechen `ungleichfoermig_beispiele` und `stichtag_beispiele`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert art7p79/abs10/satz2: Anmerkung des RIS (Abs 11 bis 13 aufgehoben), kein geltender Normtext.
 * @nicht-modelliert art7p79/abs29/satz2: Anmerkung des RIS (Abs 30 aufgehoben), kein geltender Normtext.
 * @nicht-modelliert art7p79/abs187/satz3: Anmerkung des RIS (Abs 188 nicht vergeben), kein geltender Normtext.
-* @nicht-modelliert art7p79/abs3/satz2: Anknüpfung an die Anhängigkeit eines Verfahrens zum Stichtag 1. Juli 1993, nicht an ein Sachverhaltsdatum; ob am 1. Juli selbst anhängige Verfahren erfasst sind, sagt der Satz nicht (Wortlautfrage); die damals anhängigen Verfahren sind nach über dreißig Jahren nicht mehr als Modellfall vorgesehen.
-* @nicht-modelliert art7p79/abs39/satz4: Textersetzung (Maßgabe) für die am 30. Juni 1997 geltende Fassung des § 31a Abs 1; ohne Stichtagsregel und ohne heutige Anwendung auf neue Sachverhalte.
-* @nicht-modelliert art7p79/abs39/satz6: Anordnung, die Bestimmungen des Karenzgeldgesetzes mit einer Textersetzung (Karenzurlaubsgeld statt Karenzgeld) anzuwenden; Regelung zum KGG, nicht zum AlVG, ohne Stichtagsregel.
-* @nicht-modelliert art7p79/abs39/satz7: Anordnung, § 43 Abs 2 KGG mit einer Textersetzung anzuwenden und den Antrag auch bei der regionalen Geschäftsstelle zuzulassen; Regelung zum KGG, nicht zum AlVG.
-* @nicht-modelliert art7p79/abs47/satz2: Verfahrensanordnung (neuerliche Beurteilung auf Antrag, wenn Notstandshilfe nach Abs 40 versagt wurde) ohne Frist und ohne Stichtag; die Voraussetzung (Versagung auf Grund des Abs 40) ist ein Verfahrensergebnis, kein Datum.
 * @nicht-modelliert art7p79/abs95/satz1: Einleitung zu Z 1 und Z 2, die Tage stehen in den Ziffern.
 * @nicht-modelliert art7p79/abs110/satz1: Satz ist durch einen Zeilenumbruch in der Fundstelle vom folgenden Satz getrennt; das Inkrafttretensdatum (1. Jänner 2011) steht im folgenden Satz und ist dort erfasst.
 * @nicht-modelliert art7p79/abs129/satz2: Anordnung, dass die genannten Änderungen wegen Abs 130 nicht in Kraft treten; kein Datum, keine Rechenregel.
@@ -332,7 +332,7 @@ structure Termin where
   weitere : List Datum
   /-- Der letzte Tag, an dem die Bestimmung noch gilt (`none`: kein Außerkrafttreten). -/
   letzterTag : Option Datum
-  /-- Die Stichtage der Anwendungsregel: ab diesem Tag gilt für den Sachverhalt das neue, davor das alte Recht (der erste Eintrag ist der Hauptstichtag). -/
+  /-- Die Stichtage der Anwendungsregel (der erste Eintrag ist der Hauptstichtag). Nur bei den Zeilen der Liste `gleichfoermig` gilt ab diesem Tag das neue, davor das alte Recht; bei den übrigen Zeilen bezeichnet der Tag zum Beispiel die weitergeltende Fassung, das Ende einer Geltung oder ein Geburtsdatum. -/
   anwendung : List Datum
   deriving DecidableEq, Repr
 
@@ -800,8 +800,22 @@ def inKraftGetreten (t : Termin) (tag : Datum) : Option Bool := t.inkraft.map (f
 /-- Ist die Bestimmung am Tag schon außer Kraft getreten (der letzte Geltungstag liegt davor)? `none`: kein Außerkrafttreten. -/
 def ausserKraftGetreten (t : Termin) (tag : Datum) : Option Bool := t.letzterTag.map (fun l => Datum.lt l tag)
 
-/-- Gilt für einen Sachverhalt am Tag das neue Recht (Hauptstichtag)? `none`: keine Anwendungsregel. -/
-def neuesRechtAnwendbar (t : Termin) (sachverhalt : Datum) : Option Bool := t.anwendung.head?.map (fun g => Datum.le g sachverhalt)
+/-- Die Zeilen, die nachgewiesen gleichförmig sind: genau ein Stichtag, an dem für den Sachverhalt (Geltendmachung, Anfall, Geburt, Laufzeitbeginn, Zeitraum und so weiter, je nach Zeile) das neue Recht ab dem
+    Stichtag gilt und davor das alte. Nicht aufgenommen sind Zeilen, deren Stichtag die weiterhin geltende Fassung für die übrigen Fälle bezeichnet (zum Beispiel Abs 40 Satz 3, Abs 7 Satz 3), das Ende einer
+    Geltung (Abs 39 Satz 3 und 5), ein Geburtsdatum der Personen (Abs 124), mehrere Stichtage (Abs 19, 103) oder Zeilen mit Ausnahmen im selben Satz. -/
+def gleichfoermig : List String :=
+  [ "abs7/satz2", "abs14", "abs20/satz1", "abs25/satz2", "abs26", "abs28", "abs40/satz1", "abs42/satz2", "abs42/satz3", "abs50", "abs52", "abs57/satz1", "abs59",
+    "abs62/satz1", "abs63", "abs71", "abs73/satz1", "abs75", "abs77/satz1", "abs78/satz1", "abs92", "abs97", "abs98", "abs103/satz1", "abs111", "abs112", "abs113",
+    "abs122", "abs123", "abs125", "abs127", "abs150", "abs153", "abs161", "abs189/satz2", "abs189/satz4", "abs193/satz2", "abs194/satz1" ]
+
+/-- Gilt für einen Sachverhalt am Tag das neue Recht (Hauptstichtag)? `none`: die Zeile ist nicht als gleichförmig nachgewiesen (`gleichfoermig`) oder hat keine Anwendungsregel. -/
+def neuesRechtAnwendbar (t : Termin) (sachverhalt : Datum) : Option Bool :=
+  if gleichfoermig.contains t.stelle then t.anwendung.head?.map (fun g => Datum.le g sachverhalt) else none
+
+/-- **Satz (Schutz der Gleichförmigkeit):** Jede Zeile der Liste steht in der Tabelle und hat genau einen Stichtag; die Liste hat 38 Einträge (so fällt jede Änderung der Liste auf). -/
+theorem gleichfoermig_in_tabelle :
+    gleichfoermig.all (fun s => match termin s with | some t => t.anwendung.length == 1 | none => false) = true ∧ gleichfoermig.length = 38 := by
+  decide +kernel
 
 /-- Liegt der Tag im Zeitraum von `inkraft` bis `letzterTag` des Eintrags? -/
 def imZeitraum (t : Termin) (tag : Datum) : Bool :=
@@ -1078,6 +1092,16 @@ theorem stichtag_beispiele :
     (termin "abs194/satz1").map (fun t => (neuesRechtAnwendbar t (d 2026 10 31), neuesRechtAnwendbar t (d 2026 11 1))) = some (some false, some true) := by
   decide +kernel
 
+/-- **Satz (ungleichförmige Zeilen, keine Aussage):** Abs 40 Satz 3 (Stichtag ist die weitergeltende Fassung für die übrigen Fälle), Abs 124 (Stichtag ist ein Geburtsdatum), Abs 7 Satz 3 und Abs 39 Satz 3
+    liefern an jedem Tag `none`; eine Zeile ohne Anwendungsregel (Abs 1) ebenso. -/
+theorem ungleichfoermig_beispiele :
+    (termin "abs40/satz3").map (fun t => (neuesRechtAnwendbar t (d 1998 3 30), neuesRechtAnwendbar t (d 1998 3 31))) = some (none, none) ∧
+    (termin "abs124").map (fun t => neuesRechtAnwendbar t (d 1953 1 1)) = some none ∧
+    (termin "abs7/satz3").map (fun t => neuesRechtAnwendbar t (d 1994 1 1)) = some none ∧
+    (termin "abs39/satz3").map (fun t => neuesRechtAnwendbar t (d 1998 1 1)) = some none ∧
+    (termin "abs1").map (fun t => neuesRechtAnwendbar t (d 1993 1 1)) = some none := by
+  decide +kernel
+
 /-- **Satz (Abs 161: der Tag „31. Juni 2018“ existiert nicht):** Der im Text genannte Tag ist kein gültiges Datum; das Modell nimmt den 1. Juli 2018 als Stichtag (siehe Spannungen). -/
 theorem datum_31_juni_ungueltig : (d 2018 6 31).gueltig = false ∧ (d 2018 7 1).gueltig = true := by
   decide
@@ -1107,16 +1131,95 @@ theorem kundmachung_beispiele :
 
 /-! ## Abs 73: Altersteilzeitgeld nach der bis 2003 geltenden Fassung -/
 
-/-- Abs 73 Satz 2 AlVG (und Satz 1, Stichtag 1. Jänner 2004): Der Anspruch auf Altersteilzeitgeld richtet sich nach der bisherigen Fassung des § 27, wenn die Vereinbarung
-    vor dem 1. Jänner 2004 wirksam wurde und der Anspruch vor dem Ablauf des 31. Dezember 2003 erfolgreich geltend gemacht wurde (VwGH 2005/08/0105, materiellrechtliche
-    Frist, keine Verschiebung und keine Einrechnung des Postlaufs). -/
-def atzAltesRechtErhalten (vereinbarungWirksam geltendGemacht : Datum) : Bool :=
-  Datum.lt vereinbarungWirksam (d 2004 1 1) && Datum.le geltendGemacht (d 2003 12 31)
+/-- Abs 73 Satz 1 und 2 AlVG: Der Anspruch auf Altersteilzeitgeld richtet sich nach der bisherigen Fassung des § 27, wenn er vor dem Ablauf des 31. Dezember 2003 erfolgreich geltend gemacht wurde
+    (Satz 2; dieser Satz genügt allein). Satz 1 knüpft das neue Recht an den Laufzeitbeginn der Vereinbarung nach dem 31. Dezember 2003. Ergebnis: `ja`: bisherige Fassung (Geltendmachung bis 31. 12. 2003,
+    materiellrechtliche Frist ohne Verschiebung und ohne Einrechnung des Postlaufs, VwGH 2005/08/0105); `nein`: Laufzeit nach dem 31. Dezember 2003 und später geltend gemacht, also neues Recht; `offen`: Laufzeit
+    bis 31. 12. 2003 und erst später geltend gemacht (der Text sagt dazu nichts).
+    @key art7p79/abs73/satz1
+    @key art7p79/abs73/satz2 -/
+def atzAltesRechtErhalten (laufzeitBeginn geltendGemacht : Datum) : Wertung :=
+  if Datum.le geltendGemacht (d 2003 12 31) then .ja
+  else if Datum.le (d 2004 1 1) laufzeitBeginn then .nein
+  else .offen
 
-/-- **Satz (Beispiele, beidseitig):** Wirksam am 31. 12. 2003 und geltend gemacht am 31. 12. 2003: altes Recht; Geltendmachung am 1. 1. 2004 oder Wirksamkeit ab 1. 1. 2004: nicht. -/
+/-- **Satz (Beispiele, beidseitig):** Geltendmachung am 31. 12. 2003: altes Recht (auch bei Laufzeitbeginn 2004); am 1. 1. 2004 und Laufzeit 1. 1. 2004: neues Recht; am 1. 1. 2004 bei Laufzeit am 31. 12. 2003
+    oder früher (zum Beispiel 1. 12. 2003): offen. -/
 theorem atz_altes_recht_beispiele :
-    atzAltesRechtErhalten (d 2003 12 31) (d 2003 12 31) = true ∧ atzAltesRechtErhalten (d 2003 12 31) (d 2004 1 1) = false ∧
-    atzAltesRechtErhalten (d 2004 1 1) (d 2003 12 31) = false := by
+    atzAltesRechtErhalten (d 2003 12 31) (d 2003 12 31) = .ja ∧ atzAltesRechtErhalten (d 2003 12 31) (d 2004 1 1) = .offen ∧
+    atzAltesRechtErhalten (d 2004 1 1) (d 2003 12 31) = .ja ∧ atzAltesRechtErhalten (d 2004 1 1) (d 2004 1 1) = .nein ∧
+    atzAltesRechtErhalten (d 2003 12 1) (d 2004 1 15) = .offen := by
+  decide
+
+/-! ## Abs 3 Satz 2, Abs 39 Satz 4, 6, 7 und Abs 47 Satz 2 -/
+
+/-- Abs 3 Satz 2 AlVG: Auf zum Zeitpunkt des Inkrafttretens (1. Juli 1993) anhängige Verfahren ist § 48 Abs 1 idF BGBl. Nr. 257/1993 noch nicht anzuwenden. `eingeleitet`: Tag, an dem das Verfahren anhängig
+    wurde; `beendet`: Tag der Beendigung (`none`: nicht beendet). `ja`: noch nicht anzuwenden (am 30. 6. 1993 oder früher eingeleitet und am 2. 7. 1993 oder später oder nicht beendet); `nein`: nicht anhängig am
+    1. Juli 1993; `offen`: Einleitung oder Beendigung am 1. 7. 1993 selbst (siehe Spannungen).
+    @key art7p79/abs3/satz2 -/
+def abs48NochNichtAnzuwenden (eingeleitet : Datum) (beendet : Option Datum) : Wertung :=
+  let anfang : Wertung := if Datum.le eingeleitet (d 1993 6 30) then .ja else if Datum.le eingeleitet (d 1993 7 1) then .offen else .nein
+  let ende : Wertung :=
+    match beendet with
+    | none => .ja
+    | some e => if Datum.le (d 1993 7 2) e then .ja else if Datum.le (d 1993 7 1) e then .offen else .nein
+  Wertung.und anfang ende
+
+/-- **Satz (Beispiele, beidseitig):** Eingeleitet am 30. 6. 1993 und nicht beendet: noch nicht anzuwenden; beendet am 30. 6. 1993: nein; beendet am 1. 7. 1993 oder eingeleitet am 1. 7. 1993: offen; eingeleitet am
+    2. 7. 1993: nein; beendet am 2. 7. 1993: ja. -/
+theorem abs48_beispiele :
+    abs48NochNichtAnzuwenden (d 1993 6 30) none = .ja ∧ abs48NochNichtAnzuwenden (d 1993 6 1) (some (d 1993 6 30)) = .nein ∧
+    abs48NochNichtAnzuwenden (d 1993 6 1) (some (d 1993 7 1)) = .offen ∧ abs48NochNichtAnzuwenden (d 1993 7 1) none = .offen ∧
+    abs48NochNichtAnzuwenden (d 1993 7 2) none = .nein ∧ abs48NochNichtAnzuwenden (d 1993 6 1) (some (d 1993 7 2)) = .ja := by
+  decide
+
+/-- Die Stellen, an denen Abs 39 Satz 4, 6 und 7 Ausdrücke ersetzen. -/
+inductive Norm39 where
+  /-- § 31a Abs 1 in der am 30. Juni 1997 geltenden Fassung (Satz 4). -/
+  | paragraf31aAbs1
+  /-- § 2 Abs 3 bis 5 und § 45 Abs 3 KGG in der Fassung BGBl. I Nr. 6/1998 (Satz 6). -/
+  | kggParagraf2und45
+  /-- § 43 Abs 2 KGG in der Fassung BGBl. I Nr. 6/1998 (Satz 7). -/
+  | kggParagraf43Abs2
+  deriving DecidableEq, Repr
+
+/-- Abs 39 Satz 4, 6 und 7 AlVG: An die Stelle des Ausdrucks „Anwartschaft“ tritt in § 31a Abs 1 der Ausdruck „Voraussetzungen“ (Satz 4); an die Stelle des Karenzgeldes tritt in den genannten Bestimmungen des
+    KGG das Karenzurlaubsgeld (Satz 6 und 7). Das Ergebnis ist der Ausdruck, der an die Stelle des Ausdrucks `wort` tritt (`none`: die Bestimmung ersetzt diesen Ausdruck nicht).
+    @key art7p79/abs39/satz4
+    @key art7p79/abs39/satz6
+    @key art7p79/abs39/satz7 -/
+def abs39Ersetzung (n : Norm39) (wort : String) : Option String :=
+  match n, wort with
+  | .paragraf31aAbs1, "Anwartschaft" => some "Voraussetzungen"
+  | .kggParagraf2und45, "Karenzgeld" => some "Karenzurlaubsgeld"
+  | .kggParagraf43Abs2, "Karenzgeld" => some "Karenzurlaubsgeld"
+  | _, _ => none
+
+/-- Abs 39 Satz 7 AlVG: Der Antrag nach § 43 Abs 2 KGG kann auch bei der zuständigen regionalen Geschäftsstelle des Arbeitsmarktservice gestellt werden. `some true`: die Stelle ist zugelassen (nur für § 43 Abs 2
+    KGG); `none`: die Bestimmung sagt nichts. -/
+def antragBeiRegionalerGeschaeftsstelle (n : Norm39) : Option Bool :=
+  match n with
+  | .kggParagraf43Abs2 => some true
+  | _ => none
+
+/-- **Satz (Beispiele, alle Fälle):** Die drei Ersetzungen; ein anderer Ausdruck oder eine andere Bestimmung ergibt `none`; nur Satz 7 lässt die regionale Geschäftsstelle zu. -/
+theorem abs39_beispiele :
+    abs39Ersetzung .paragraf31aAbs1 "Anwartschaft" = some "Voraussetzungen" ∧ abs39Ersetzung .kggParagraf2und45 "Karenzgeld" = some "Karenzurlaubsgeld" ∧
+    abs39Ersetzung .kggParagraf43Abs2 "Karenzgeld" = some "Karenzurlaubsgeld" ∧ abs39Ersetzung .paragraf31aAbs1 "Karenzgeld" = none ∧
+    abs39Ersetzung .kggParagraf2und45 "Anwartschaft" = none ∧
+    antragBeiRegionalerGeschaeftsstelle .kggParagraf43Abs2 = some true ∧ antragBeiRegionalerGeschaeftsstelle .kggParagraf2und45 = none ∧
+    antragBeiRegionalerGeschaeftsstelle .paragraf31aAbs1 = none := by
+  decide
+
+/-- Abs 47 Satz 2 AlVG: Wurde die Gewährung von Notstandshilfe auf Grund des Abs 40 versagt, hat auf Antrag eine neuerliche Beurteilung zu erfolgen. `some true`: die neuerliche Beurteilung ist
+    vorzunehmen (Versagung nach Abs 40 und Antrag); `none`: der Satz verpflichtet nicht (ohne Antrag oder ohne solche Versagung sagt er nichts; eine Frist nennt er nicht).
+    @key art7p79/abs47/satz2 -/
+def neuerlicheBeurteilung47 (versagtNachAbs40 antrag : Bool) : Option Bool :=
+  if versagtNachAbs40 && antrag then some true else none
+
+/-- **Satz (Beispiele, alle Fälle):** Nur mit Versagung nach Abs 40 und Antrag ist die neuerliche Beurteilung vorzunehmen. -/
+theorem abs47_beispiele :
+    neuerlicheBeurteilung47 true true = some true ∧ neuerlicheBeurteilung47 true false = none ∧
+    neuerlicheBeurteilung47 false true = none ∧ neuerlicheBeurteilung47 false false = none := by
   decide
 
 /-! ## Abs 147: § 21 AlVG, Beitragsgrundlagen -/
@@ -1167,18 +1270,22 @@ theorem paragraf67_beispiele :
 /-! ## Abs 189 und 194: Altersteilzeitgeld ab 2026 -/
 
 /-- Abs 189 Satz 3 AlVG: § 28 Abs 2 gilt für Altersteilzeitvereinbarungen, deren Laufzeit vor Ablauf des 31. Dezember 2025 begonnen hat, mit der Maßgabe, dass Altersteilzeitgeld nur gebührt,
-    wenn Altersteilzeitgeld ausschließende Beschäftigungen bei anderen Arbeitgebern bis zum 30. Juni 2026 beendet werden. `ausschliessendeBeschaeftigung`: es besteht eine solche
-    Beschäftigung; `beendetAm`: der Tag der Beendigung (`none`: nicht beendet). `none` im Ergebnis: Laufzeit ab 1. 1. 2026, dafür gilt Satz 3 nicht. -/
-def atzAbs28Gebuehrt (laufzeitBeginn : Datum) (ausschliessendeBeschaeftigung : Bool) (beendetAm : Option Datum) : Option Bool :=
+    wenn Altersteilzeitgeld ausschließende Beschäftigungen bei anderen Arbeitgebern bis zum 30. Juni 2026 beendet werden. Das ist eine Ausschlussregel („nur …, wenn“): `some true`: der Anspruch ist
+    ausgeschlossen (Laufzeit vor 2026, ausschließende Beschäftigung besteht und ist nicht bis 30. Juni 2026 beendet); `none`: der Satz schließt nicht aus und spricht den Anspruch auch nicht zu (er ergibt sich
+    aus anderen Voraussetzungen), oder die Laufzeit begann ab 1. 1. 2026, wofür Satz 3 nicht gilt. `ausschliessendeBeschaeftigung`: es besteht eine solche Beschäftigung; `beendetAm`: der Tag der Beendigung
+    (`none`: nicht beendet).
+    @key art7p79/abs189/satz3 -/
+def atzAbs28Ausgeschlossen (laufzeitBeginn : Datum) (ausschliessendeBeschaeftigung : Bool) (beendetAm : Option Datum) : Option Bool :=
   if Datum.le (d 2026 1 1) laufzeitBeginn then none
-  else some (!ausschliessendeBeschaeftigung || (match beendetAm with | some e => Datum.le e (d 2026 6 30) | none => false))
+  else if ausschliessendeBeschaeftigung && !(match beendetAm with | some e => Datum.le e (d 2026 6 30) | none => false) then some true
+  else none
 
-/-- **Satz (Beispiele, beidseitig):** Laufzeit am 31. 12. 2025: Beendigung am 30. 6. 2026 rechtzeitig, am 1. 7. 2026 nicht, ohne Beendigung nicht, ohne ausschließende Beschäftigung
-    kein Hindernis; Laufzeit ab 1. 1. 2026: Satz 3 gilt nicht. -/
+/-- **Satz (Beispiele, beidseitig):** Laufzeit am 31. 12. 2025: Beendigung am 30. 6. 2026 rechtzeitig (nicht ausgeschlossen), am 1. 7. 2026 oder ohne Beendigung ausgeschlossen, ohne ausschließende Beschäftigung
+    kein Ausschluss; Laufzeit ab 1. 1. 2026: Satz 3 gilt nicht. -/
 theorem atz_abs28_beispiele :
-    atzAbs28Gebuehrt (d 2025 12 31) true (some (d 2026 6 30)) = some true ∧ atzAbs28Gebuehrt (d 2025 12 31) true (some (d 2026 7 1)) = some false ∧
-    atzAbs28Gebuehrt (d 2025 12 31) true none = some false ∧ atzAbs28Gebuehrt (d 2025 12 31) false none = some true ∧
-    atzAbs28Gebuehrt (d 2026 1 1) true none = none := by
+    atzAbs28Ausgeschlossen (d 2025 12 31) true (some (d 2026 6 30)) = none ∧ atzAbs28Ausgeschlossen (d 2025 12 31) true (some (d 2026 7 1)) = some true ∧
+    atzAbs28Ausgeschlossen (d 2025 12 31) true none = some true ∧ atzAbs28Ausgeschlossen (d 2025 12 31) false none = none ∧
+    atzAbs28Ausgeschlossen (d 2026 1 1) true none = none := by
   decide
 
 /-- Abs 194 AlVG: Die Neuregelung des § 27 Abs 2 Z 3 lit a und Abs 5 gilt für Altersteilzeitvereinbarungen, deren Laufzeit nach Ablauf des 31. Oktober 2026 beginnt (Satz 1); besteht der

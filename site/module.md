@@ -344,6 +344,7 @@
 | [`ASVG/Beitragsgrundlage.lean`](AustrianLawLean/ASVG/Beitragsgrundlage.lean) | §§ 44, 45, 49, 51, 108, 293 ASVG | `ueber_hoechstgrundlage_gleich`, `zwei_jobs_je_einzeln`, `anteile_nie_mehr_als_ganzes` |
 | [`APG/Pension.lean`](AustrianLawLean/APG/Pension.lean) | § 4, § 16 Abs 6, § 38 Abs 2 APG, § 253 ASVG, OGH RS0129869 | `regelalter_frau_monoton`, `geboren_1965`, `korridor_nie_vor_62`, `korridor_tabelle` |
 | [`APG/Pensionskonto.lean`](AustrianLawLean/APG/Pensionskonto.lean) | §§ 5, 11, 12 APG | `teilgutschrift_gedeckelt`, `korridor_zwei_jahre_10_2_prozent`, `zuschlag_ab_36_monaten` |
+| [`AlVG/Gesetzeskopf.lean`](AustrianLawLean/AlVG/Gesetzeskopf.lean) | § 0 AlVG (Kopf: Stammfassung, Erfassungsstichtag) | `stammfassung_vor_erfassungsstichtag`, `kopf_beispiel` |
 | [`AlVG/Arbeitslosengeld.lean`](AustrianLawLean/AlVG/Arbeitslosengeld.lean) | §§ 1, 14, 18, 21 AlVG, VwGH Ra 2024/08/0124 | `jung_nie_schlechter`, `bezugsdauer_monoton`, `tagessatz_hoechstens_obergrenze`, `tagessatz_monoton` |
 | [`AlVG/Notstandshilfe.lean`](AustrianLawLean/AlVG/Notstandshilfe.lean) | §§ 33, 36 AlVG, VwGH Ra 2024/08/0048 | `notstandshilfe_nie_hoeher`, `notstandshilfe_beispiele` |
 | [`AlVG/VerfahrenAMS56.lean`](AustrianLawLean/AlVG/VerfahrenAMS56.lean) | §§ 56, 57, 58 AlVG, VwGH Ro 2018/09/0010, Ra 2017/08/0065, Ra 2019/08/0135, Ra 2024/04/0008 | `zustaendigkeit_beispiele`, `senat_beispiele`, `bve_frist_beispiele`, `bve_binnen_70_tagen`, `bve_zehn_wochen_beispiele`, `vorschlag_beispiele` |

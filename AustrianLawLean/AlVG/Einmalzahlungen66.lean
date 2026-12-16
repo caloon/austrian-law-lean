@@ -45,6 +45,7 @@ Der VfGH wurde nicht abgefragt.
 
 ## Befunde
 
+* **Leistungsart (`ausmass_leistungsart`):** Abs 1 bis 3 gelten für Arbeitslosengeld oder Notstandshilfe, Abs 4 und 5 für Geldleistungen nach § 6 Abs 1 Z 1 bis 3 oder Z 9; die jeweils andere Art begründet nichts.
 * **Ausmaß (`ausmass_beispiele`):** Beidseitige Grenzen: 59 Tage keine, 60 Tage 450 Euro (Abs 1); 14 keine, 15 Tage 150, 29 Tage 150, 30 Tage 300, 44 Tage 300, 45 Tage 450 Euro (Abs 2); 29 keine, 30 Tage 150 Euro (Abs 3 und 4); 30 keine, 31 Tage 300 Euro (Abs 5).
 * **Zeiträume (`zeitraum_tage`):** Die Zeiträume haben 123, 91, 61, 59 und 61 Tage; die Mindestzahlen liegen darin.
 * **Ruhen (`bezugstage_ohne_ruhen`):** Ruhenstage zählen nicht als Bezugstage.
@@ -54,11 +55,11 @@ Der VfGH wurde nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py`, 126 Mutanten, 116 gültig, 116 getötet, 0 überlebt, 10 ungültig. Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
+`tools/mutiere.py`, 128 Mutanten, 116 gültig, 116 getötet, 0 überlebt, 12 ungültig. Keine Definition ohne Killer. Gemeldet wurde ein Satz ohne brechenden Mutanten (`ausmass_leistungsart`; die Mutationsarten ändern die Muster der Leistungsart nicht); Handmutanten (mit `lake env lean` geprüft, getötet): `| .abs1, .arbeitslosengeldOderNotstandshilfe, n` durch `| .abs1, _, n` und `| .abs4, .geldleistungParagraf6Abs1Z1bis3oderZ9, n` durch `| .abs4, _, n` ersetzt: brechen `ausmass_leistungsart`.
 
 ## Nicht modelliert
 
-* Der Auszahlungsmonat („für Dezember 2020“, Abs 2 Satz 1) und die Auszahlung (Zahlungsweg, Termin), die Prüfung der Voraussetzungen im Einzelnen (Zählung der Tage aus den Leistungsdaten) und der Inhalt der Verweise (§ 8 Abs 1 Z 2 lit b ASVG, § 7 Abs 5 Sozialhilfe-Grundsatzgesetz).
+* Die Zuordnung einer Leistung zu `Leistungsart` (insbesondere welche Leistungen unter § 6 Abs 1 Z 1 bis 3 oder Z 9 fallen; Eingabe), der Auszahlungsmonat („für Dezember 2020“, Abs 2 Satz 1) und die Auszahlung (Zahlungsweg, Termin), die Prüfung der Voraussetzungen im Einzelnen (Zählung der Tage aus den Leistungsdaten) und der Inhalt der Verweise (§ 8 Abs 1 Z 2 lit b ASVG, § 7 Abs 5 Sozialhilfe-Grundsatzgesetz).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -108,9 +109,20 @@ theorem zeitraum_tage :
     gewährt, es liegt kein Bezug vor). -/
 def bezugstage (leistungstage ruhenstage : Nat) : Nat := leistungstage - ruhenstage
 
+/-- Die Art der bezogenen Leistung, auf die die Einmalzahlungen abstellen. -/
+inductive Leistungsart where
+  /-- Arbeitslosengeld oder Notstandshilfe (Abs 1 bis 3). -/
+  | arbeitslosengeldOderNotstandshilfe
+  /-- Eine Geldleistung aus der Arbeitslosenversicherung nach § 6 Abs 1 Z 1 bis 3 oder Z 9 (Abs 4 und 5); die Einordnung steht in § 6. -/
+  | geldleistungParagraf6Abs1Z1bis3oderZ9
+  /-- Jede andere Leistung. -/
+  | andere
+  deriving DecidableEq, Repr
+
 /-- Das Ausmaß der Einmalzahlung in Cent bei `n` Bezugstagen im Zeitraum; `none`: kein Anspruch nach dieser Bestimmung. Abs 1: mindestens 60 Tage,
     450 Euro; Abs 2: mindestens 15, 30, 45 Tage, 150, 300, 450 Euro (höchste erreichte Stufe); Abs 3 und 4: mindestens 30 Tage, 150 Euro; Abs 5:
-    mindestens 31 Tage, 300 Euro.
+    mindestens 31 Tage, 300 Euro. Die Leistungsart ist Voraussetzung: Abs 1 bis 3 verlangen Arbeitslosengeld oder Notstandshilfe, Abs 4 und 5 eine Geldleistung nach § 6 Abs 1 Z 1 bis 3 oder Z 9; für eine andere
+    Art (auch für die jeweils andere Gruppe) begründet die Bestimmung keinen Betrag (`none`). Die Einordnung einer Leistung unter § 6 Abs 1 Z 1 bis 3 oder Z 9 steht in § 6 und ist Eingabe.
     @key art4p66/abs1/satz1
     @key art4p66/abs2/z1
     @key art4p66/abs2/z2
@@ -118,28 +130,35 @@ def bezugstage (leistungstage ruhenstage : Nat) : Nat := leistungstage - ruhenst
     @key art4p66/abs3/satz1
     @key art4p66/abs4/satz1
     @key art4p66/abs5/satz1 -/
-def ausmass : Zahlung → Nat → Option Nat
-  | .abs1, n => if 60 ≤ n then some 45000 else none
-  | .abs2, n => if 45 ≤ n then some 45000 else if 30 ≤ n then some 30000 else if 15 ≤ n then some 15000 else none
-  | .abs3, n => if 30 ≤ n then some 15000 else none
-  | .abs4, n => if 30 ≤ n then some 15000 else none
-  | .abs5, n => if 31 ≤ n then some 30000 else none
+def ausmass : Zahlung → Leistungsart → Nat → Option Nat
+  | .abs1, .arbeitslosengeldOderNotstandshilfe, n => if 60 ≤ n then some 45000 else none
+  | .abs2, .arbeitslosengeldOderNotstandshilfe, n => if 45 ≤ n then some 45000 else if 30 ≤ n then some 30000 else if 15 ≤ n then some 15000 else none
+  | .abs3, .arbeitslosengeldOderNotstandshilfe, n => if 30 ≤ n then some 15000 else none
+  | .abs4, .geldleistungParagraf6Abs1Z1bis3oderZ9, n => if 30 ≤ n then some 15000 else none
+  | .abs5, .geldleistungParagraf6Abs1Z1bis3oderZ9, n => if 31 ≤ n then some 30000 else none
+  | _, _, _ => none
 
 /-- **Satz (Grenzfälle beidseitig, alle Absätze):** Abs 1: 59 keine, 60 Tage 450 Euro; Abs 2: 14 keine, 15 und 29 Tage 150, 30 und 44 Tage 300, 45 Tage
     450 Euro; Abs 3 und 4: 29 keine, 30 Tage 150 Euro; Abs 5: 30 keine, 31 Tage 300 Euro. -/
 theorem ausmass_beispiele :
-    ausmass .abs1 59 = none ∧ ausmass .abs1 60 = some 45000 ∧
-    ausmass .abs2 14 = none ∧ ausmass .abs2 15 = some 15000 ∧ ausmass .abs2 29 = some 15000 ∧ ausmass .abs2 30 = some 30000 ∧
-    ausmass .abs2 44 = some 30000 ∧ ausmass .abs2 45 = some 45000 ∧
-    ausmass .abs3 29 = none ∧ ausmass .abs3 30 = some 15000 ∧
-    ausmass .abs4 29 = none ∧ ausmass .abs4 30 = some 15000 ∧
-    ausmass .abs5 30 = none ∧ ausmass .abs5 31 = some 30000 := by
+    ausmass .abs1 .arbeitslosengeldOderNotstandshilfe 59 = none ∧ ausmass .abs1 .arbeitslosengeldOderNotstandshilfe 60 = some 45000 ∧
+    ausmass .abs2 .arbeitslosengeldOderNotstandshilfe 14 = none ∧ ausmass .abs2 .arbeitslosengeldOderNotstandshilfe 15 = some 15000 ∧ ausmass .abs2 .arbeitslosengeldOderNotstandshilfe 29 = some 15000 ∧ ausmass .abs2 .arbeitslosengeldOderNotstandshilfe 30 = some 30000 ∧
+    ausmass .abs2 .arbeitslosengeldOderNotstandshilfe 44 = some 30000 ∧ ausmass .abs2 .arbeitslosengeldOderNotstandshilfe 45 = some 45000 ∧
+    ausmass .abs3 .arbeitslosengeldOderNotstandshilfe 29 = none ∧ ausmass .abs3 .arbeitslosengeldOderNotstandshilfe 30 = some 15000 ∧
+    ausmass .abs4 .geldleistungParagraf6Abs1Z1bis3oderZ9 29 = none ∧ ausmass .abs4 .geldleistungParagraf6Abs1Z1bis3oderZ9 30 = some 15000 ∧
+    ausmass .abs5 .geldleistungParagraf6Abs1Z1bis3oderZ9 30 = none ∧ ausmass .abs5 .geldleistungParagraf6Abs1Z1bis3oderZ9 31 = some 30000 := by
+  decide
+
+/-- **Satz (Leistungsart, beidseitig):** Mit der falschen oder einer anderen Leistungsart begründet keine Bestimmung einen Betrag, auch nicht bei ausreichender Zahl von Tagen. -/
+theorem ausmass_leistungsart :
+    ausmass .abs1 .geldleistungParagraf6Abs1Z1bis3oderZ9 60 = none ∧ ausmass .abs2 .andere 45 = none ∧ ausmass .abs3 .geldleistungParagraf6Abs1Z1bis3oderZ9 30 = none ∧
+    ausmass .abs4 .arbeitslosengeldOderNotstandshilfe 30 = none ∧ ausmass .abs5 .andere 31 = none := by
   decide
 
 /-- **Satz (Ruhen zählt nicht):** Von 70 Leistungstagen bei 11 Ruhenstagen bleiben 59 Bezugstage (kein Anspruch nach Abs 1); bei 10 Ruhenstagen 60
     (Anspruch). -/
 theorem bezugstage_ohne_ruhen :
-    ausmass .abs1 (bezugstage 70 11) = none ∧ ausmass .abs1 (bezugstage 70 10) = some 45000 := by
+    ausmass .abs1 .arbeitslosengeldOderNotstandshilfe (bezugstage 70 11) = none ∧ ausmass .abs1 .arbeitslosengeldOderNotstandshilfe (bezugstage 70 10) = some 45000 := by
   decide
 
 /-- Die Wirkungen der Einmalzahlung, soweit § 66 sie anordnet. `false` heißt: § 66 ordnet diese Wirkung nicht an (nicht: es gilt das Gegenteil). -/

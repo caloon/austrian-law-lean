@@ -34,7 +34,8 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 
 **Keine Spannung zwischen Rechtssätzen** (es gibt keine Rechtssätze). Wortlautfragen ohne Rechtssatz (nicht entschieden):
 * **Verlängerung der Meldefrist (Abs 3 Satz 2):** Die Meldefristen „verlängern sich … um vier Wochen nach der Kundmachung“. Gemeint sein kann, dass die Frist vier Wochen nach der Kundmachung endet (`bisVierWochenNachKundmachung`), oder dass sich die bisherige Frist um vier Wochen verlängert (`umVierWochen`). Das Modell führt beide Lesarten (`Lesart`) und entscheidet nicht.
-* **Antragsfrist von fünf Monaten (Abs 14):** Ob die Frist des Abs 14 nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben wird und ob der Postlauf eingerechnet wird, sagt der Text nicht. Das Modell wendet die Verschiebung an (Antrag an die regionale Geschäftsstelle im Verwaltungsverfahren) und rechnet ohne Postlaufeinrechnung (maßgeblich ist das Einlangen); `antrag_beispiele` zeigt den Unterschied zu einem Fristende ohne Verschiebung.
+* **Grenze der Geburten (Abs 3 Satz 2):** „zwischen dem 1. Juli 1990 und der Kundmachung“ sagt nicht, ob der Tag der Kundmachung eingeschlossen ist. Das Modell schließt beide Grenztage ein (Annahme, nicht entschieden); eine Geburt am Tag nach der Kundmachung bleibt außerhalb. Die Verlängerung kürzt die bisherige Frist nie (Lesart A ergibt den späteren Tag).
+* **Antragsfrist von fünf Monaten (Abs 14):** Ob die Frist des Abs 14 nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben wird und ob der Postlauf eingerechnet wird, sagt der Text nicht. Das Modell führt beide Lesarten (`antragFristEndeOhneVerschiebung`, `antragFristEnde`) und urteilt in `antragRechtzeitig` nur außerhalb des Zwischenbereichs (`ja` bis zum unverschobenen Ende, `nein` nach dem verschobenen, dazwischen `offen`); es rechnet ohne Postlaufeinrechnung (maßgeblich ist das Einlangen). Die Beispiele mit dem Kalender 2026 sind Illustrationen für die Rechnung (die Frist lief 1997/98 ab).
 * **Mehrfach vergebener Schlüssel:** In der Fundstelle des RIS steht die Anmerkung zu den Abs 7 bis 10 unter derselben Satzbezeichnung wie die Absatznummer 6 (`art24/abs6/satz1`); das Modell behandelt sie als Anmerkung.
 
 ## Befunde
@@ -42,13 +43,13 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 * **Kinder nach dem Stichtag (`anspruch_beispiele`):** Ansprüche nach diesem Bundesgesetz hat nur, wer ein nach dem 30. Juni 1990 geborenes Kind hat; für davor geborene Kinder gilt das bisherige Recht (`fassung_beispiele`).
 * **Meldefristen (`meldefrist_beispiele`):** Bei Geburten zwischen dem 1. Juli 1990 und der Kundmachung verlängert sich die Frist, beide Lesarten, beidseitig.
 * **Dienstrecht (`abs3_beispiele`):** Abs 3 gilt nicht für die in Abs 5 genannten Normen, für die in Abs 6 genannten nur bei Anspruchsfällen nach Z 3 und 4.
-* **Art. XXI (`artXXI_beispiele`, `antrag_beispiele`):** In Kraft ab 1. Juli 1996 (Abs 1 idF 1996), außer Kraft mit Ablauf des 31. Dezember 1997; für bis dahin eingebrachte Anträge weiter anzuwenden.
+* **Art. XXI (`artXXI_beispiele`, `antrag_beispiele`):** In Kraft seit 1. Juli 1990 (Abs 1 Satz 1); nur die Fassung BGBl. Nr. 201/1996 ab 1. Juli 1996 (Abs 12); außer Kraft mit Ablauf des 31. Dezember 1997; für bis dahin eingebrachte Anträge weiter anzuwenden. Die Antragsfrist des Abs 14 wird als Wertung mit `offen` im Zwischenbereich der Verschiebung geführt.
 
-**Annahmen:** (1) Die Regeln haben heute keine laufenden Anwendungsfälle mehr; sie werden als Stichtagsregeln abgebildet. (2) Die Eltern-, Adoptiv- oder Pflegeeltern-Eigenschaft ist Eingabe. (3) „Kundmachung“ ist ein Tag als Eingabe; sein Datum steht nicht in diesem Text.
+**Annahmen:** (0) Der Tag der Kundmachung zählt zum Zeitraum der Geburten (siehe Spannungen). (1) Die Regeln haben heute keine laufenden Anwendungsfälle mehr; sie werden als Stichtagsregeln abgebildet. (2) Die Eltern-, Adoptiv- oder Pflegeeltern-Eigenschaft ist Eingabe. (3) „Kundmachung“ ist ein Tag als Eingabe; sein Datum steht nicht in diesem Text.
 
 ## Mutationstest
 
-`tools/mutiere.py`, 92 Mutanten, 89 gültig, 89 getötet, 0 überlebt, 3 ungültig (vor der Ergänzung von `inkraft_beispiele` und den Monatsende-Grenzfällen in `vier_wochen_beispiele` waren es 6 Überlebende, darunter die Definition `inkraft` ohne Killer). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
+`tools/mutiere.py`, 115 Mutanten, 109 gültig, 107 getötet, 2 überlebt, 6 ungültig (nach den Änderungen `spaeter`, `anspruchsmoeglichkeit`, `artXXIFassung1996Gilt`, `antragRechtzeitig`). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer. Überlebende, beide äquivalent: `spaeter` mit `lt` statt `le` (bei gleichen Tagen ist das Ergebnis dasselbe) und `spaeter` mit vertauschten Argumenten (der spätere von zwei Tagen ist symmetrisch). Der frühere Mangel (Lesart A verkürzte die Frist) ist durch die Beispiele mit bisherigem Fristende nach dem Tag vier Wochen nach der Kundmachung in `meldefrist_beispiele` gebunden.
 
 ## Nicht modelliert
 
@@ -63,7 +64,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.AlVG.Uebergang1990
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.AVG.Fristen (Kalender kalender2026 tagNr Tag fristEndeMonate)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.AVG.Fristen (Kalender kalender2026 tagNr Tag fristEndeMonate verschiebe maxVerschiebung plusMonate)
 
 /-- Der erste Tag, ab dem die Art. I bis VIII und XI bis XXII gelten: 1. Juli 1990.
     @key art24/abs1/satz1 -/
@@ -74,8 +76,11 @@ theorem inkraft_beispiele : Datum.le inkraft ⟨1990, 6, 30⟩ = false ∧ Datum
   decide
 
 /-- Abs 3 Satz 1 AlVG: Ansprüche nach diesem Bundesgesetz haben nur Eltern, Adoptiv- oder Pflegeeltern, wenn das Kind nach dem 30. Juni 1990 geboren wurde (`elternteil`: die Eigenschaft liegt vor).
+    Die Regel ist eine Ausschlussregel („nur …, wenn“): Fehlt die Eigenschaft oder wurde das Kind vor dem 1. Juli 1990 geboren, ist der Anspruch ausgeschlossen (`nein`); sind beide Bedingungen
+    erfüllt, folgt daraus noch kein Anspruch (`offen`: die übrigen Voraussetzungen sind nicht Gegenstand dieser Bestimmung).
     @key art24/abs3/satz1 -/
-def anspruchBerechtigt (elternteil : Bool) (geburt : Datum) : Bool := elternteil && Datum.le ⟨1990, 7, 1⟩ geburt
+def anspruchsmoeglichkeit (elternteil : Bool) (geburt : Datum) : Wertung :=
+  if elternteil && Datum.le ⟨1990, 7, 1⟩ geburt then .offen else .nein
 
 /-- Die anzuwendende Fassung. -/
 inductive Fassung where
@@ -89,9 +94,9 @@ inductive Fassung where
     @key art24/abs3/satz3 -/
 def fassung (geburt : Datum) : Fassung := if Datum.lt geburt ⟨1990, 7, 1⟩ then .alt else .neu
 
-/-- **Satz (Beispiele, beidseitig):** Geburt am 30. 6. 1990: kein Anspruch nach dem Gesetz, alte Fassung; am 1. 7. 1990: Anspruch, neue Fassung; ohne die Elterneigenschaft kein Anspruch. -/
+/-- **Satz (Beispiele, beidseitig):** Geburt am 30. 6. 1990: Anspruch ausgeschlossen, alte Fassung; am 1. 7. 1990: Anspruch nicht ausgeschlossen (`offen`, nicht zugesprochen), neue Fassung; ohne die Elterneigenschaft ausgeschlossen. -/
 theorem anspruch_beispiele :
-    anspruchBerechtigt true ⟨1990, 6, 30⟩ = false ∧ anspruchBerechtigt true ⟨1990, 7, 1⟩ = true ∧ anspruchBerechtigt false ⟨1990, 7, 1⟩ = false := by
+    anspruchsmoeglichkeit true ⟨1990, 6, 30⟩ = .nein ∧ anspruchsmoeglichkeit true ⟨1990, 7, 1⟩ = .offen ∧ anspruchsmoeglichkeit false ⟨1990, 7, 1⟩ = .nein := by
   decide
 
 /-- **Satz (Beispiele, beidseitig):** Fassung nach dem Geburtsdatum des Kindes. -/
@@ -105,6 +110,9 @@ def plusVierWochen (x : Datum) : Datum :=
   else if x.monat == 12 then ⟨x.jahr + 1, 1, x.tag + 28 - n⟩
   else ⟨x.jahr, x.monat + 1, x.tag + 28 - n⟩
 
+/-- Der spätere von zwei Tagen. Eine Verlängerung kann die bisherige Frist nie verkürzen; deshalb endet die Frist in der Lesart `bisVierWochenNachKundmachung` nie vor ihrem bisherigen Ende. -/
+def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
+
 /-- Wie die Verlängerung der Meldefrist in Abs 3 Satz 2 zu lesen ist (ungeklärt, siehe Spannungen). -/
 inductive Lesart where
   /-- Die Frist endet vier Wochen nach der Kundmachung. -/
@@ -114,12 +122,12 @@ inductive Lesart where
   deriving DecidableEq, Repr
 
 /-- Abs 3 Satz 2 AlVG: Die Meldefristen für Karenzurlaube oder Teilzeitbeschäftigungen verlängern sich nach Geburten, die zwischen dem 1. Juli 1990 und der Kundmachung erfolgen, um vier Wochen nach
-    der Kundmachung. Das Ergebnis ist das Ende der Meldefrist als Datum; `none`: Satz 2 sagt nichts (Geburt vor dem 1. Juli 1990 oder nach der Kundmachung).
+    der Kundmachung. Eine Verlängerung verkürzt nie: Lesart A ergibt den späteren Tag aus dem bisherigen Fristende und dem Tag vier Wochen nach der Kundmachung. Das Ergebnis ist das Ende der Meldefrist als Datum; `none`: Satz 2 sagt nichts (Geburt vor dem 1. Juli 1990 oder nach der Kundmachung).
     @key art24/abs3/satz2 -/
 def verlaengerteMeldefristEnde (l : Lesart) (geburt kundmachung ursprungEnde : Datum) : Option Datum :=
   if Datum.le ⟨1990, 7, 1⟩ geburt && Datum.le geburt kundmachung then
     match l with
-    | .bisVierWochenNachKundmachung => some (plusVierWochen kundmachung)
+    | .bisVierWochenNachKundmachung => some (spaeter ursprungEnde (plusVierWochen kundmachung))
     | .umVierWochen => some (plusVierWochen ursprungEnde)
   else none
 
@@ -130,13 +138,18 @@ theorem vier_wochen_beispiele :
   decide
 
 /-- **Satz (Beispiele, beidseitig):** Geburt am 30. 6. 1990 keine Aussage, am 1. 7. 1990 verlängert; Geburt am Tag der Kundmachung (1. 9. 1990) verlängert, am Tag danach nicht; Lesart A: 29. 9. 1990;
-    Lesart B: alter Ablauf 15. 9. 1990 plus 28 Tage: 13. 10. 1990. -/
+    Lesart B: alter Ablauf 15. 9. 1990 plus 28 Tage: 13. 10. 1990. Liegt das bisherige Fristende nach dem Tag vier Wochen nach der Kundmachung (31. 12. 1990 gegen 29. 9. 1990), bleibt es in Lesart A
+    unverändert (keine Verkürzung); fällt es auf den Tag selbst, ebenfalls. -/
 theorem meldefrist_beispiele :
     verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 6, 30⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = none ∧
     verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 9, 29⟩ ∧
     verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 9, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 9, 29⟩ ∧
     verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 9, 2⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = none ∧
-    verlaengerteMeldefristEnde .umVierWochen ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 10, 13⟩ := by
+    verlaengerteMeldefristEnde .umVierWochen ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 10, 13⟩ ∧
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 12, 31⟩ = some ⟨1990, 12, 31⟩ ∧
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 29⟩ = some ⟨1990, 9, 29⟩ ∧
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 28⟩ = some ⟨1990, 9, 29⟩ ∧
+    verlaengerteMeldefristEnde .umVierWochen ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 12, 31⟩ = some ⟨1991, 1, 28⟩ := by
   decide
 
 /-- Die Normen, auf die sich Abs 5 und Abs 6 beziehen. -/
@@ -183,29 +196,50 @@ def artXXIInkraft : Datum := ⟨1996, 7, 1⟩
     @key art24/abs13 -/
 def artXXILetzterTag : Datum := ⟨1997, 12, 31⟩
 
-/-- Gilt Art. XXI am Tag? Hier ab dem Tag des Abs 12 bis zum letzten Tag des Abs 13 (die frühere Stammfassung des Art. XXI ist nicht modelliert). -/
-def artXXIGilt (tag : Datum) : Bool := Datum.le artXXIInkraft tag && Datum.le tag artXXILetzterTag
+/-- Gilt Art. XXI am Tag? Art. XXI gilt als Ganzes seit dem Inkrafttreten der Art. XI bis XXII am 1. Juli 1990 (Abs 1 Satz 1) bis zum letzten Tag des Abs 13; nur seine Fassung BGBl. Nr. 201/1996
+    gilt erst ab 1. Juli 1996 (`artXXIFassung1996Gilt`). -/
+def artXXIGilt (tag : Datum) : Bool := Datum.le inkraft tag && Datum.le tag artXXILetzterTag
+
+/-- Gilt Art. XXI Abs 1 in der Fassung BGBl. Nr. 201/1996 am Tag (Abs 12: ab 1. Juli 1996)? `none`: vor dem 1. Juli 1996 sagt die Bestimmung nichts über die Fassung (es galt die Stammfassung, nicht modelliert);
+    `some b`: ab dem 1. Juli 1996, `b` ist die Geltung des Art. XXI an diesem Tag. -/
+def artXXIFassung1996Gilt (tag : Datum) : Option Bool :=
+  if Datum.le artXXIInkraft tag then some (artXXIGilt tag) else none
 
 /-- Abs 14 Satz 1 AlVG: Für die bis 31. Dezember 1997 eingebrachten Anträge ist Art. XXI weiterhin anzuwenden (`einbringung`: der Tag der Einbringung).
     @key art24/abs14 -/
 def artXXIWeiterAnzuwenden (einbringung : Datum) : Bool := Datum.le einbringung artXXILetzterTag
 
-/-- Abs 14 AlVG: Anträge auf Beihilfen sind spätestens innerhalb von fünf Monaten nach der erfolgten Wiedereinstellung bei der regionalen Geschäftsstelle einzubringen: das Ende der Frist,
-    verschoben nach § 33 Abs 2 AVG (Annahme, siehe Spannungen). -/
+/-- Abs 14 AlVG: Anträge auf Beihilfen sind spätestens innerhalb von fünf Monaten nach der erfolgten Wiedereinstellung bei der regionalen Geschäftsstelle einzubringen: das Ende der Frist ohne Verschiebung
+    (Lesart: keine Verschiebung nach § 33 Abs 2 AVG). -/
+def antragFristEndeOhneVerschiebung (wiedereinstellung : Datum) : Tag := (plusMonate wiedereinstellung 5).toTag
+
+/-- Das Ende der Frist, verschoben nach § 33 Abs 2 AVG (Lesart: Verschiebung auf den nächsten Werktag). -/
 def antragFristEnde (k : Kalender) (wiedereinstellung : Datum) : Tag := fristEndeMonate k wiedereinstellung 5
 
-/-- **Satz (Beispiele, beidseitig):** Art. XXI gilt am 30. 6. 1996 nicht, am 1. 7. 1996 ja, am 31. 12. 1997 ja, am 1. 1. 1998 nicht; Anträge, die am 31. 12. 1997 eingebracht werden, sind erfasst, am
+/-- Rechtzeitigkeit des Antrags (`einlangen`: Tag des Einlangens): `ja`, wenn er spätestens am unverschobenen Fristende einlangt; `nein`, wenn er nach dem verschobenen Fristende einlangt; dazwischen `offen`,
+    weil der Text nicht sagt, ob § 33 Abs 2 AVG anzuwenden ist (siehe Spannungen). -/
+def antragRechtzeitig (k : Kalender) (wiedereinstellung : Datum) (einlangen : Tag) : Wertung :=
+  if einlangen ≤ antragFristEndeOhneVerschiebung wiedereinstellung then .ja
+  else if einlangen ≤ antragFristEnde k wiedereinstellung then .offen
+  else .nein
+
+/-- **Satz (Beispiele, beidseitig):** Art. XXI gilt seit dem 1. 7. 1990 (am 30. 6. 1990 nicht, am 1. 7. 1990 ja, auch am 30. 6. 1996 ja), am 31. 12. 1997 ja, am 1. 1. 1998 nicht; die Fassung 201/1996 gilt
+    erst ab dem 1. 7. 1996 (davor `none`); Anträge, die am 31. 12. 1997 eingebracht werden, sind erfasst, am
     1. 1. 1998 eingebrachte nicht. -/
 theorem artXXI_beispiele :
-    artXXIGilt ⟨1996, 6, 30⟩ = false ∧ artXXIGilt ⟨1996, 7, 1⟩ = true ∧ artXXIGilt ⟨1997, 12, 31⟩ = true ∧ artXXIGilt ⟨1998, 1, 1⟩ = false ∧
+    artXXIGilt ⟨1990, 6, 30⟩ = false ∧ artXXIGilt ⟨1990, 7, 1⟩ = true ∧ artXXIGilt ⟨1996, 6, 30⟩ = true ∧ artXXIGilt ⟨1996, 7, 1⟩ = true ∧
+    artXXIFassung1996Gilt ⟨1996, 6, 30⟩ = none ∧ artXXIFassung1996Gilt ⟨1996, 7, 1⟩ = some true ∧ artXXIFassung1996Gilt ⟨1998, 1, 1⟩ = some false ∧ artXXIGilt ⟨1997, 12, 31⟩ = true ∧ artXXIGilt ⟨1998, 1, 1⟩ = false ∧
     artXXIWeiterAnzuwenden ⟨1997, 12, 31⟩ = true ∧ artXXIWeiterAnzuwenden ⟨1998, 1, 1⟩ = false := by
   decide
 
 /-- **Satz (Antragsfrist, beidseitig, mit und ohne Verschiebung):** Wiedereinstellung am 15. 1. 2026 (Mittwoch): fünf Monate enden am 15. 6. 2026 (Montag), keine Verschiebung. Wiedereinstellung am
-    1. 11. 2025: das Ende fällt auf den 1. 4. 2026, einen Mittwoch. Wiedereinstellung am 3. 12. 2025: Ende am 3. 5. 2026, einem Sonntag, verschoben auf Montag, 4. 5. 2026. -/
+    1. 11. 2025: das Ende fällt auf den 1. 4. 2026, einen Mittwoch. Wiedereinstellung am 3. 12. 2025: Ende am 3. 5. 2026, einem Sonntag, verschoben auf Montag, 4. 5. 2026; dann ist der Antrag bis zum 3. 5. rechtzeitig, am 4. 5. offen, am 5. 5. verspätet. -/
 theorem antrag_beispiele :
     antragFristEnde kalender2026 ⟨2026, 1, 15⟩ = tagNr 2026 6 15 ∧ antragFristEnde kalender2026 ⟨2025, 11, 1⟩ = tagNr 2026 4 1 ∧
-    antragFristEnde kalender2026 ⟨2025, 12, 3⟩ = tagNr 2026 5 4 := by
+    antragFristEnde kalender2026 ⟨2025, 12, 3⟩ = tagNr 2026 5 4 ∧ antragFristEndeOhneVerschiebung ⟨2025, 12, 3⟩ = tagNr 2026 5 3 ∧
+    antragRechtzeitig kalender2026 ⟨2025, 12, 3⟩ (tagNr 2026 5 3) = .ja ∧ antragRechtzeitig kalender2026 ⟨2025, 12, 3⟩ (tagNr 2026 5 4) = .offen ∧
+    antragRechtzeitig kalender2026 ⟨2025, 12, 3⟩ (tagNr 2026 5 5) = .nein ∧
+    antragRechtzeitig kalender2026 ⟨2026, 1, 15⟩ (tagNr 2026 6 15) = .ja ∧ antragRechtzeitig kalender2026 ⟨2026, 1, 15⟩ (tagNr 2026 6 16) = .nein := by
   decide +kernel
 
 end AustrianLawLean.AlVG.Uebergang1990

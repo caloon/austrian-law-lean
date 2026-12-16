@@ -393,6 +393,7 @@ import AustrianLawLean.APG.Pensionskonto
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.AlVG.Arbeitslosengeld
+import AustrianLawLean.AlVG.Gesetzeskopf
 import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.AlVG.VerfahrenAMS56
 import AustrianLawLean.AlVG.Einmalzahlungen66

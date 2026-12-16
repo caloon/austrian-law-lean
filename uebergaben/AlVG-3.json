@@ -5,6 +5,20 @@
   {
    "kurz": "AlVG 1977",
    "gesetzesnummer": "10008407",
+   "art": "§",
+   "nummer": "0",
+   "dokumentnummer": "NOR40198908",
+   "hash": "sha256:6dd963716a869a7f9b8a558ff57bb9b633248e072e6a927eb227c5c48913ecd5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/AlVG/Gesetzeskopf.lean"
+   ],
+   "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den normalisierten Text des Abschnitts Langtitel des Einzeldokuments NOR40198908 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+  },
+  {
+   "kurz": "AlVG 1977",
+   "gesetzesnummer": "10008407",
    "art": "Art. 3 §",
    "nummer": "56",
    "dokumentnummer": "NOR40168302",
@@ -369,6 +383,7 @@
  ],
  "judikatur": [],
  "importe": [
+  "AustrianLawLean/AlVG/Gesetzeskopf.lean",
   "AustrianLawLean/AlVG/VerfahrenAMS56.lean",
   "AustrianLawLean/AlVG/Einmalzahlungen66.lean",
   "AustrianLawLean/AlVG/Strafgefangene66a.lean",
@@ -386,6 +401,7 @@
   "AustrianLawLean/AlVG/Uebergang2009.lean"
  ],
  "readme": [
+  "| [`AlVG/Gesetzeskopf.lean`](AustrianLawLean/AlVG/Gesetzeskopf.lean) | § 0 AlVG (Kopf: Stammfassung, Erfassungsstichtag) | `stammfassung_vor_erfassungsstichtag`, `kopf_beispiel` |",
   "| [`AlVG/VerfahrenAMS56.lean`](AustrianLawLean/AlVG/VerfahrenAMS56.lean) | §§ 56, 57, 58 AlVG, VwGH Ro 2018/09/0010, Ra 2017/08/0065, Ra 2019/08/0135, Ra 2024/04/0008 | `zustaendigkeit_beispiele`, `senat_beispiele`, `bve_frist_beispiele`, `bve_binnen_70_tagen`, `bve_zehn_wochen_beispiele`, `vorschlag_beispiele` |",
   "| [`AlVG/Einmalzahlungen66.lean`](AustrianLawLean/AlVG/Einmalzahlungen66.lean) | § 66 AlVG (Einmalzahlungen 2020 bis 2022), VwGH Ro 2022/08/0010, Ra 2022/10/0094 | `zeitraum_tage`, `ausmass_beispiele`, `bezugstage_ohne_ruhen`, `wirkung_tabelle`, `abs4_nicht_anrechenbar_sozialhilfe_nicht_angeordnet` |",
   "| [`AlVG/Strafgefangene66a.lean`](AustrianLawLean/AlVG/Strafgefangene66a.lean) | § 66a AlVG (Strafgefangene), OGH RS0121168, VwGH 2009/08/0129, Ro 2016/08/0002 | `arbeitspflicht_beispiele`, `arbeitspflicht_monoton`, `pflichtversichert_beispiele`, `pflichtversichert_mono`, `versichert_am_grenzen`, `bemessung_beispiele` |",

@@ -27,7 +27,7 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 
 ## Befunde
 
-* **Rückwirkende Verordnung (`verordnung_beispiele`):** Die Verordnung kann den Beitrag ab November 1991 festsetzen; früher nicht.
+* **Rückwirkende Verordnung (`verordnung_beispiele`):** Die Verordnung kann den Beitrag mit Beginn des Beitragszeitraums November 1991 festsetzen; für einen anderen Beginn sagt der Satz nichts (`none`, weder zulässig noch unzulässig).
 * **Dienstgeber (`dienstgeber_beispiele`):** Ist der Dienstnehmer vor Kundmachung der Verordnung ausgeschieden und das Entgelt ausgezahlt, muss der Dienstgeber den Arbeitnehmeranteil der Erhöhung nicht zahlen.
 * **Inkrafttreten (`inkraft_beispiele`):** Abs 2 ab Beitragsperiode November 1991, das Gesetz im Übrigen ab 1. Jänner 1992.
 
@@ -35,7 +35,7 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 
 ## Mutationstest
 
-`tools/mutiere.py`, 25 Mutanten, 25 gültig, 25 getötet, 0 überlebt. Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
+`tools/mutiere.py`, 39 Mutanten, 39 gültig, 39 getötet, 0 überlebt, 0 ungültig (mit `Option Bool` bei `anspruchNichtBeruehrt` und `rueckwirkendFestsetzbar`). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
 
 ## Nicht modelliert
 
@@ -60,14 +60,15 @@ def inkraftImUebrigen : Datum := ⟨1992, 1, 1⟩
 def abs2InKraft (tag : Datum) : Bool := Datum.le beitragsperiodeNovember1991 tag
 
 /-- Abs 1 AlVG: Durch die Änderung des Art. I Z 2 und 3 werden vor dem Inkrafttreten des Bundesgesetzes erfolgreich geltend gemachte Ansprüche nicht berührt (`geltendGemachtAm`: Tag des erfolgreichen Geltendmachens).
-    `true`: nicht berührt.
+    `some true`: nicht berührt (vor dem 1. Jänner 1992 geltend gemacht); `none`: Abs 1 sagt nichts (später geltend gemachte Ansprüche regelt Abs 1 nicht; sie sind nicht als berührt festgestellt).
     @key art3@NOR12161263/abs1 -/
-def anspruchNichtBeruehrt (geltendGemachtAm : Datum) : Bool := Datum.lt geltendGemachtAm inkraftImUebrigen
+def anspruchNichtBeruehrt (geltendGemachtAm : Datum) : Option Bool := if Datum.lt geltendGemachtAm inkraftImUebrigen then some true else none
 
-/-- Abs 2 Satz 1 AlVG: Der Bundesminister kann durch Verordnung den Beitrag nach § 61 Abs 1 und 2 mit Beginn des Beitragszeitraums November 1991 rückwirkend festsetzen: Ab diesem Tag darf die Festsetzung
-    rückwirken.
+/-- Abs 2 Satz 1 AlVG: Der Bundesminister kann durch Verordnung den Beitrag nach § 61 Abs 1 und 2 mit Beginn des Beitragszeitraums November 1991 rückwirkend festsetzen: Der Text nennt genau diesen Beginn („mit Beginn“, nicht „ab“).
+    `some true`: die Festsetzung mit Beginn November 1991 ist zulässig; `none`: für einen anderen Beginn sagt Satz 1 nichts (weder zulässig noch unzulässig).
     @key art3@NOR12161263/abs2/satz1 -/
-def rueckwirkendFestsetzbar (beginnDerFestsetzung : Datum) : Bool := Datum.le beitragsperiodeNovember1991 beginnDerFestsetzung
+def rueckwirkendFestsetzbar (beginnDerFestsetzung : Datum) : Option Bool :=
+  if Datum.le beitragsperiodeNovember1991 beginnDerFestsetzung && Datum.le beginnDerFestsetzung beitragsperiodeNovember1991 then some true else none
 
 /-- Abs 2 Satz 2 AlVG: Ist der Dienstnehmer vor Kundmachung der Verordnung aus dem Dienstverhältnis ausgeschieden und sein Entgelt bereits ausgezahlt worden, ist der Dienstgeber nicht verpflichtet, den
     Arbeitnehmeranteil für den Zeitraum der nachträglichen Beitragserhöhung zu bezahlen (`some false`); sonst sagt Satz 2 nichts (`none`).
@@ -75,9 +76,9 @@ def rueckwirkendFestsetzbar (beginnDerFestsetzung : Datum) : Bool := Datum.le be
 def dienstgeberMussArbeitnehmeranteilZahlen (ausgeschiedenVorKundmachung entgeltAusgezahlt : Bool) : Option Bool :=
   if ausgeschiedenVorKundmachung && entgeltAusgezahlt then some false else none
 
-/-- **Satz (Beispiele, beidseitig):** Verordnung ab 1. 10. 1991 nicht, ab 1. 11. 1991 ja. -/
+/-- **Satz (Beispiele, beidseitig):** Festsetzung mit Beginn 1. 11. 1991: zulässig; mit Beginn 1. 10. 1991 oder 1. 12. 1991: keine Aussage. -/
 theorem verordnung_beispiele :
-    rueckwirkendFestsetzbar ⟨1991, 10, 1⟩ = false ∧ rueckwirkendFestsetzbar ⟨1991, 11, 1⟩ = true := by
+    rueckwirkendFestsetzbar ⟨1991, 10, 1⟩ = none ∧ rueckwirkendFestsetzbar ⟨1991, 11, 1⟩ = some true ∧ rueckwirkendFestsetzbar ⟨1991, 12, 1⟩ = none := by
   decide
 
 /-- **Satz (Beispiele, alle Ausgänge):** Nur wenn beides zutrifft, besteht keine Pflicht; sonst keine Aussage. -/
@@ -86,10 +87,10 @@ theorem dienstgeber_beispiele :
     dienstgeberMussArbeitnehmeranteilZahlen false true = none ∧ dienstgeberMussArbeitnehmeranteilZahlen false false = none := by
   decide
 
-/-- **Satz (Beispiele, beidseitig):** Abs 2 gilt am 31. 10. 1991 nicht, am 1. 11. 1991 ja; erfolgreich geltend gemachte Ansprüche vom 31. 12. 1991 sind unberührt, vom 1. 1. 1992 nicht. -/
+/-- **Satz (Beispiele, beidseitig):** Abs 2 gilt am 31. 10. 1991 nicht, am 1. 11. 1991 ja; erfolgreich geltend gemachte Ansprüche vom 31. 12. 1991 sind unberührt, für solche vom 1. 1. 1992 sagt Abs 1 nichts. -/
 theorem inkraft_beispiele :
     abs2InKraft ⟨1991, 10, 31⟩ = false ∧ abs2InKraft ⟨1991, 11, 1⟩ = true ∧
-    anspruchNichtBeruehrt ⟨1991, 12, 31⟩ = true ∧ anspruchNichtBeruehrt ⟨1992, 1, 1⟩ = false := by
+    anspruchNichtBeruehrt ⟨1991, 12, 31⟩ = some true ∧ anspruchNichtBeruehrt ⟨1992, 1, 1⟩ = none := by
   decide
 
 end AustrianLawLean.AlVG.Uebergang1991Nr682

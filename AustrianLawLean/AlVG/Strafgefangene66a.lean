@@ -58,17 +58,16 @@ Der VfGH wurde nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py`, 25 Mutanten, 25 gültig, 25 getötet, 0 überlebt. Gemeldet wurden zwei Sätze ohne brechenden Mutanten (`arbeitspflicht_monoton`, `beitragsgrundlage_ohne_verguetung_beispiele`) und eine Definition ohne gültigen Mutanten (`beitragsgrundlageOhneVerguetung`). Handmutanten (mit `lake env lean` geprüft, alle getötet):
+`tools/mutiere.py`, 37 Mutanten, 35 gültig, 35 getötet, 0 überlebt, 2 ungültig (die neuen Abschnitte `beitragsEmpfaenger` und `zeitFuerAnwartschaft` sind mit gemessen). Gemeldet wurden zwei Sätze ohne brechenden Mutanten (`arbeitspflicht_monoton`, `beitragsgrundlage_ohne_verguetung_beispiele`) und eine Definition ohne gültigen Mutanten (`beitragsgrundlageOhneVerguetung`). Handmutanten (mit `lake env lean` geprüft, alle getötet):
 * `beitragsgrundlageOhneVerguetung`: `letzte.getD niedrigste` durch `niedrigste` und durch `letzte.getD 0` ersetzt: bricht `beitragsgrundlage_ohne_verguetung_beispiele`.
 * `arbeitspflichtErfuellt`: Zweig `sonstigerGrund` mit `offen` auf `ja` abgebildet (nicht monoton): bricht `arbeitspflicht_monoton` und `arbeitspflicht_beispiele`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert art5p66a/abs4/satz3: Verordnungsermächtigung (die näheren Bestimmungen erlässt der zuständige Bundesminister im Einvernehmen mit dem Justizminister durch Verordnung); keine Rechenregel.
-* @nicht-modelliert art5p66a/abs6/satz1: Adressat der Beitragszahlung (Österreichische Gesundheitskasse); Zuständigkeits- und Zahlungswegregel ohne Rechenschritt, Zuständigkeit nach der Rechtsprechung (VwGH 2001/08/0099) nicht Gegenstand dieses Pakets.
 * @nicht-modelliert art5p66a/abs6/satz3: Verordnungsermächtigung für Meldung und Beitragsabfuhr; keine Rechenregel.
 * @nicht-modelliert art5p66a/abs7: Gleichstellung der Strafgefangenen mit Arbeitnehmern und der Justizanstalten mit Betriebsinhabern bei der Anwendung von § 69 (Rechtshilfe- und Auskunftspflicht); wirkt nur in § 69, dort ist die Pflicht beschrieben (siehe `AustrianLawLean.AlVG.Sonderregeln67bis70`).
-* @nicht-modelliert art5p66a/abs8/satz2: Anwendung von § 14 Abs 4 lit f mit der Maßgabe, dass Zeiten der Erfüllung der Arbeitspflicht an die Stelle von Zeiten krankenversicherungspflichtiger Erwerbstätigkeit treten; Textersetzung in einer Bestimmung der Anwartschaft (§ 14), die nicht Teil dieses Pakets ist.
+* Zu Abs 6 Satz 1 (Adressat der Beitragszahlung) und Abs 8 Satz 2 (Maßgabe zu § 14 Abs 4 lit f) siehe `beitragsEmpfaenger` und `zeitFuerAnwartschaft`; die Zuständigkeit nach der Rechtsprechung (VwGH 2001/08/0099) ist nicht abgefragt.
 * Die Höhe der Arbeitsvergütung nach § 52 StVG und des Kollektivvertrags für die eisen- und metallerzeugende Industrie (Parameter), die Zuständigkeit für Meldung und Beitragseinhebung, der Inhalt von § 1 Abs 2 lit e, § 21 und § 46 Abs 4.
 
 Keine Rechtsauskunft. Siehe README.
@@ -240,6 +239,64 @@ def vollstaendig (b : Bestaetigung) : Bool := b.dauerFreiheitsstrafe && b.dauerV
 theorem bestaetigung_beispiele :
     vollstaendig ⟨true, true, true⟩ = true ∧ vollstaendig ⟨false, true, true⟩ = false ∧
     vollstaendig ⟨true, false, true⟩ = false ∧ vollstaendig ⟨true, true, false⟩ = false := by
+  decide
+
+/-! ## Abs 6 Satz 1 und Abs 8 Satz 2 -/
+
+/-- Wer in Abs 6 Satz 1 betroffen ist. -/
+inductive Person where
+  /-- Strafgefangene. -/
+  | strafgefangener
+  /-- In einer Maßnahme Untergebrachte (Abs 6 Satz 1 nennt nur Strafgefangene). -/
+  | untergebrachter
+  /-- Andere Personen. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Der Empfänger der Beiträge. -/
+inductive Beitragsempfaenger where
+  /-- Die Österreichische Gesundheitskasse. -/
+  | gesundheitskasse
+  deriving DecidableEq, Repr
+
+/-- § 66a Abs 6 Satz 1 AlVG: Für Strafgefangene sind die Beiträge zur Arbeitslosenversicherung an die Österreichische Gesundheitskasse zu entrichten; für Untergebrachte und andere Personen sagt der Satz nichts (`none`).
+    @key art5p66a/abs6/satz1 -/
+def beitragsEmpfaenger : Person → Option Beitragsempfaenger
+  | .strafgefangener => some .gesundheitskasse
+  | _ => none
+
+/-- **Satz (Beispiele, alle Fälle):** Nur für Strafgefangene ist die Gesundheitskasse bestimmt. -/
+theorem empfaenger_beispiele :
+    beitragsEmpfaenger .strafgefangener = some .gesundheitskasse ∧ beitragsEmpfaenger .untergebrachter = none ∧ beitragsEmpfaenger .andere = none := by
+  decide
+
+/-- Die Arten von Zeiten, auf die § 14 Abs 4 lit f abstellt. -/
+inductive Zeitart where
+  /-- Zeiten einer krankenversicherungspflichtigen Erwerbstätigkeit. -/
+  | krankenversicherungspflichtigeErwerbstaetigkeit
+  /-- Zeiten der Erfüllung der Arbeitspflicht nach Abs 1. -/
+  | erfuellungArbeitspflicht
+  /-- Andere Zeiten. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 66a Abs 8 Satz 2 AlVG: Besteht die Versicherungspflicht nach Abs 2 nicht, weil die Strafgefangenen oder Untergebrachten als Dienstnehmer nach § 1 Abs 2 lit e ausgenommen wären (`satz1Fall`, Satz 1), ist § 14 Abs 4
+    lit f mit der Maßgabe anzuwenden, dass an die Stelle der Zeiten einer krankenversicherungspflichtigen Erwerbstätigkeit die Zeiten der Erfüllung der Arbeitspflicht treten. `some true`: die Zeit zählt für lit f;
+    `some false`: sie ist ersetzt und zählt nicht; `none`: die Maßgabe sagt nichts (andere Zeiten oder nicht der Fall des Satzes 1).
+    @key art5p66a/abs8/satz2 -/
+def zeitFuerAnwartschaft (satz1Fall : Bool) (z : Zeitart) : Option Bool :=
+  if satz1Fall then
+    match z with
+    | .erfuellungArbeitspflicht => some true
+    | .krankenversicherungspflichtigeErwerbstaetigkeit => some false
+    | .andere => none
+  else none
+
+/-- **Satz (Beispiele, alle Fälle):** Im Fall des Satzes 1 zählen die Zeiten der Arbeitspflicht und nicht die der krankenversicherungspflichtigen Erwerbstätigkeit; andere Zeiten und andere Fälle: keine Aussage. -/
+theorem zeit_anwartschaft_beispiele :
+    zeitFuerAnwartschaft true .erfuellungArbeitspflicht = some true ∧ zeitFuerAnwartschaft true .krankenversicherungspflichtigeErwerbstaetigkeit = some false ∧
+    zeitFuerAnwartschaft true .andere = none ∧ zeitFuerAnwartschaft false .erfuellungArbeitspflicht = none ∧
+    zeitFuerAnwartschaft false .krankenversicherungspflichtigeErwerbstaetigkeit = none := by
   decide
 
 end AustrianLawLean.AlVG.Strafgefangene66a
