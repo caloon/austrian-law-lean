@@ -304,18 +304,25 @@ def werktagNach (werktag : Tag → Bool) : Nat → Nat → Tag → Tag
   | f + 1, n + 1, t => werktagNach werktag f (if werktag (t + 1) then n else n + 1) (t + 1)
 
 /-- § 26 Abs 2 Satz 1 ZustG: Die Zustellung gilt als am dritten Werktag nach der Übergabe an das
-    Zustellorgan bewirkt. Wegen Abwesenheit ohne rechtzeitige Kenntnis (Satz 3) wird sie mit dem der
-    Rückkehr folgenden Tag wirksam, nie früher. -/
-def zustellungOhneNachweis (werktag : Tag → Bool) (uebergabe : Tag) (rueckkehr : Option Tag := none) :
+    Zustellorgan bewirkt. Wegen Abwesenheit ohne rechtzeitige Kenntnis (Satz 3) ist sie bei fortdauernder
+    Abwesenheit (`Rueckkehr.andauernd`) noch nicht zugestellt (`Zustellung.nochNichtZugestellt`) und wird
+    bei Rückkehr (`Rueckkehr.zurueckAm r`) mit dem der Rückkehr folgenden Tag wirksam, nie früher. -/
+def zustellungOhneNachweis (werktag : Tag → Bool) (uebergabe : Tag) (rueckkehr : Rueckkehr) :
     Zustellung :=
   let t := werktagNach werktag 60 3 uebergabe
   match rueckkehr with
-  | none => .zugestellt t
-  | some r => .zugestellt (max t (r + 1))
+  | .keine => .zugestellt t
+  | .andauernd => .nochNichtZugestellt
+  | .zurueckAm r => .zugestellt (max t (r + 1))
+
+/-- Befund (§ 26 Abs 2 Satz 3): Dauert die Abwesenheit an (`Rueckkehr.andauernd`), ist die Zustellung
+    ohne Nachweis noch nicht bewirkt (`Zustellung.nochNichtZugestellt`, nie still am dritten Werktag). -/
+theorem ohne_nachweis_andauernd_noch_nicht_zugestellt (w : Tag → Bool) (u : Tag) :
+    zustellungOhneNachweis w u .andauernd = .nochNichtZugestellt := rfl
 
 /-- Befund (§ 26 Abs 2): Die Zustellung gilt nie vor der Übergabe. -/
-theorem ohne_nachweis_nie_vor_uebergabe (w : Tag → Bool) (u : Tag) (t : Tag)
-    (h : zustellungOhneNachweis w u = .zugestellt t) : u ≤ t := by
+theorem ohne_nachweis_nie_vor_uebergabe (w : Tag → Bool) (u : Tag) (r : Rueckkehr) (t : Tag)
+    (h : zustellungOhneNachweis w u r = .zugestellt t) : u ≤ t := by
   have key : ∀ (f n x : Nat), x ≤ werktagNach w f n x := by
     intro f
     induction f with
@@ -328,34 +335,43 @@ theorem ohne_nachweis_nie_vor_uebergabe (w : Tag → Bool) (u : Tag) (t : Tag)
         simp only [werktagNach]
         have := ih (if w (x + 1) = true then n else n + 1) (x + 1)
         omega
-  simp only [zustellungOhneNachweis, Zustellung.zugestellt.injEq] at h
-  have := key 60 3 u
-  rw [← h]
-  exact this
+  have hk := key 60 3 u
+  cases r with
+  | keine =>
+    simp only [zustellungOhneNachweis, Zustellung.zugestellt.injEq] at h
+    rw [← h]
+    exact hk
+  | andauernd =>
+    simp [zustellungOhneNachweis] at h
+  | zurueckAm d =>
+    simp only [zustellungOhneNachweis, Zustellung.zugestellt.injEq] at h
+    rw [← h]
+    exact Nat.le_trans hk (Nat.le_max_left _ _)
 
 /-- Befund: Wenn Montag bis Freitag Werktage sind (keine Feiertage), liegt die Zustellung ohne Nachweis
     bei Übergabe am Montag, Dienstag, Mittwoch oder Sonntag drei Tage, am Donnerstag, Freitag oder Samstag
     vier Tage nach der Übergabe. Wochentage 0 bis 6 sind Montag bis Sonntag. -/
 theorem ohne_nachweis_wochentage :
-    ∀ t : Nat, t < 7 → zustellungOhneNachweis (werktagMoSa {}) t =
+    ∀ t : Nat, t < 7 → zustellungOhneNachweis (werktagMoSa {}) t .keine =
       .zugestellt (t + (if wtNr t ≤ 2 ∨ wtNr t = 6 then 3 else 4)) := by
   decide
 
 set_option maxRecDepth 20000 in
 /-- Beispiel: Die Strafverfügung wird am Freitag 11. Dezember 2026 der Post übergeben (ohne Nachweis):
     Samstag 12. Dezember (1.), Montag 14. (2.), Dienstag 15. Dezember (3. Werktag): zugestellt am 15. Dezember.
-    Bei Abwesenheit bis zum 19. Dezember wirkt sie am 20. Dezember. Rund um Weihnachten: Übergabe am
-    Montag 21. Dezember: Dienstag 22., Mittwoch 23., Donnerstag 24. Dezember (Werktag): zugestellt
-    am 24. Dezember; Übergabe am Dienstag 22. Dezember: 23., 24. und (Freitag 25. Dezember Feiertag,
-    Samstag 26. Dezember Feiertag) Montag 28. Dezember. -/
+    Bei fortdauernder Abwesenheit noch nicht zugestellt; bei Rückkehr am 19. Dezember wirkt sie am 20. Dezember.
+    Rund um Weihnachten: Übergabe am Montag 21. Dezember: Dienstag 22., Mittwoch 23., Donnerstag 24. Dezember
+    (Werktag): zugestellt am 24. Dezember; Übergabe am Dienstag 22. Dezember: 23., 24. und (Freitag 25. Dezember
+    Feiertag, Samstag 26. Dezember Feiertag) Montag 28. Dezember. -/
 example :
-    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) ∧
-    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) (some (tagNr 2026 12 19))
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) .keine = .zugestellt (tagNr 2026 12 15) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) .andauernd = .nochNichtZugestellt ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) (.zurueckAm (tagNr 2026 12 19))
       = .zugestellt (tagNr 2026 12 20) ∧
-    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 21) = .zugestellt (tagNr 2026 12 24) ∧
-    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 22) = .zugestellt (tagNr 2026 12 28) ∧
-    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 4 1) = .zugestellt (tagNr 2026 4 4) ∧
-    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) := by
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 21) .keine = .zugestellt (tagNr 2026 12 24) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 22) .keine = .zugestellt (tagNr 2026 12 28) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 4 1) .keine = .zugestellt (tagNr 2026 4 4) ∧
+    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) .keine = .zugestellt (tagNr 2026 12 15) := by
   decide
 
 /-- Gegenlesart zu `werktagMoSa` (Issue #5, offen): Samstag zählt nicht als Werktag, wie es die Verwaltungsgerichte
@@ -364,14 +380,14 @@ example :
     (statt Samstag 7. März). Beide Lesarten gehen an Tagen ohne Samstag im Lauf gleich aus (Montag 2. November
     2026 gilt beidemal am Donnerstag 5. November). -/
 example :
-    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 12 11) =
+    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 12 11) .keine =
       .zugestellt (tagNr 2026 12 16) ∧
-    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) ∧
-    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 3 4) =
+    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) .keine = .zugestellt (tagNr 2026 12 15) ∧
+    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 3 4) .keine =
       .zugestellt (tagNr 2026 3 9) ∧
-    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 3 4) = .zugestellt (tagNr 2026 3 7) ∧
-    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 11 2) =
-      zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 11 2) := by
+    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 3 4) .keine = .zugestellt (tagNr 2026 3 7) ∧
+    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 11 2) .keine =
+      zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 11 2) .keine := by
   decide
 
 /-! ## Zustellung mit Zustellnachweis, zu eigenen Handen (§§ 21, 22 ZustG) -/

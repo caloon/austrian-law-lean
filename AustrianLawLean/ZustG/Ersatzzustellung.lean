@@ -256,38 +256,46 @@ theorem massstaebe_beispiel :
 /-! ## Wann die Ersatzzustellung wirksam wird (§ 16 Abs 5) -/
 
 /-- § 16 Abs 5 ZustG: Tag, an dem eine zulässige Ersatzzustellung, die am Tag `uebernahme` erfolgt, wirksam wird.
-    Hat der Empfänger wegen Abwesenheit von der Abgabestelle nicht rechtzeitig Kenntnis erlangen können (nur dann ist
-    `rueckkehr` gesetzt, VwGH Ra 2022/11/0123), gilt sie als nicht bewirkt und wird mit dem der Rückkehr folgenden Tag
-    wirksam, nie früher als an der Übernahme. -/
-def wirksamAm (uebernahme : Tag) (rueckkehr : Option Tag) : Zustellung :=
+    Hat der Empfänger wegen Abwesenheit von der Abgabestelle nicht rechtzeitig Kenntnis erlangen können
+    (VwGH Ra 2022/11/0123), gilt sie bei fortdauernder Abwesenheit (`Rueckkehr.andauernd`) als noch nicht
+    bewirkt (`Zustellung.nochNichtZugestellt`) und wird bei Rückkehr (`Rueckkehr.zurueckAm r`) mit dem der
+    Rückkehr folgenden Tag wirksam, nie früher als an der Übernahme. -/
+def wirksamAm (uebernahme : Tag) (rueckkehr : Rueckkehr) : Zustellung :=
   match rueckkehr with
-  | none => .zugestellt uebernahme
-  | some r => .zugestellt (max uebernahme (r + 1))
+  | .keine => .zugestellt uebernahme
+  | .andauernd => .nochNichtZugestellt
+  | .zurueckAm r => .zugestellt (max uebernahme (r + 1))
 
 /-- Die Zustellung durch Ersatzzustellung: Ist sie zulässig, wirkt sie nach Abs 5; sonst nicht (`nichtZugestellt`
-    heißt: diese Ersatzzustellung greift nicht, Heilung nach § 7 bleibt offen). -/
-def zustellungDurchErsatz (m : Massstab) (f : Fall) (uebernahme : Tag) (rueckkehr : Option Tag) : Zustellung :=
+    heißt: diese Ersatzzustellung greift nicht, Heilung nach § 7 bleibt offen; auch bei fortdauernder
+    Abwesenheit). -/
+def zustellungDurchErsatz (m : Massstab) (f : Fall) (uebernahme : Tag) (rueckkehr : Rueckkehr) : Zustellung :=
   match pruefe m f with
   | .zulaessig => wirksamAm uebernahme rueckkehr
   | .unzulaessig _ => .nichtZugestellt
 
 /-- Befund (§ 16 Abs 5): Die Zustellung wird nie vor der Übernahme und nie vor dem Tag nach der Rückkehr wirksam. -/
-theorem rueckkehr_nie_frueher (u r t : Tag) (h : wirksamAm u (some r) = .zugestellt t) :
+theorem rueckkehr_nie_frueher (u r t : Tag) (h : wirksamAm u (.zurueckAm r) = .zugestellt t) :
     u ≤ t ∧ r + 1 ≤ t := by
   simp only [wirksamAm, Zustellung.zugestellt.injEq] at h
   subst h
   exact ⟨Nat.le_max_left _ _, Nat.le_max_right _ _⟩
 
 /-- Befund (§ 16 Abs 5): Ohne Abwesenheit wirkt die Ersatzzustellung am Tag der Übernahme. -/
-theorem ohne_abwesenheit_am_uebernahmetag (u : Tag) : wirksamAm u none = .zugestellt u := rfl
+theorem ohne_abwesenheit_am_uebernahmetag (u : Tag) : wirksamAm u .keine = .zugestellt u := rfl
 
-/-- Befund: Eine unzulässige Ersatzzustellung wirkt nie (ohne Heilung). -/
-theorem unzulaessig_wirkt_nie (m : Massstab) (f : Fall) (u : Tag) (r : Option Tag) (g : Hindernis)
+/-- Befund (§ 16 Abs 5): Dauert die Abwesenheit an (`Rueckkehr.andauernd`), ist die zulässige
+    Ersatzzustellung noch nicht wirksam (`Zustellung.nochNichtZugestellt`). -/
+theorem andauernd_noch_nicht_zugestellt (u : Tag) : wirksamAm u .andauernd = .nochNichtZugestellt := rfl
+
+/-- Befund: Eine unzulässige Ersatzzustellung wirkt nie (ohne Heilung), auch bei fortdauernder Abwesenheit. -/
+theorem unzulaessig_wirkt_nie (m : Massstab) (f : Fall) (u : Tag) (r : Rueckkehr) (g : Hindernis)
     (h : pruefe m f = .unzulaessig g) : zustellungDurchErsatz m f u r = .nichtZugestellt := by
   simp [zustellungDurchErsatz, h]
 
 /-- Beispiele: Übernahme am Freitag 4. Dezember 2026 durch eine geeignete Person: ohne Abwesenheit wirksam am
-    4. Dezember; bei Rückkehr des Empfängers am Mittwoch 9. Dezember am Donnerstag 10. Dezember; bei Rückkehr
+    4. Dezember; bei fortdauernder Abwesenheit noch nicht zugestellt (bei unzulässiger Ersatzzustellung nicht
+    zugestellt); bei Rückkehr des Empfängers am Mittwoch 9. Dezember am Donnerstag 10. Dezember; bei Rückkehr
     schon am 3. Dezember (vor der Übernahme) am 4. Dezember. -/
 theorem ersatzzustellung_beispiele :
     let f : Fall := { art := .mitNachweis, zustellerHatteGrund := true, aufenthalt := true,
@@ -296,19 +304,22 @@ theorem ersatzzustellung_beispiele :
                                   annahmebereit := true },
                       durchZustelldienst := true, ausschlussBeimZustelldienstVerlangt := false,
                       ausschlussVermerk := false }
-    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) none = .zugestellt (tagNr 2026 12 4) ∧
-    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) (some (tagNr 2026 12 9))
+    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) .keine = .zugestellt (tagNr 2026 12 4) ∧
+    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) .andauernd = .nochNichtZugestellt ∧
+    zustellungDurchErsatz .tatsaechlicherAufenthalt { f with ausschlussVermerk := true } (tagNr 2026 12 4) .andauernd
+      = .nichtZugestellt ∧
+    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) (.zurueckAm (tagNr 2026 12 9))
       = .zugestellt (tagNr 2026 12 10) ∧
-    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) (some (tagNr 2026 12 3))
+    zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) (.zurueckAm (tagNr 2026 12 3))
       = .zugestellt (tagNr 2026 12 4) ∧
-    zustellungDurchErsatz .tatsaechlicherAufenthalt { f with ausschlussVermerk := true } (tagNr 2026 12 4) none
+    zustellungDurchErsatz .tatsaechlicherAufenthalt { f with ausschlussVermerk := true } (tagNr 2026 12 4) .keine
       = .nichtZugestellt ∧
-    zustellungDurchErsatz .tatsaechlicherAufenthalt { f with art := .eigeneHaende } (tagNr 2026 12 4) none
+    zustellungDurchErsatz .tatsaechlicherAufenthalt { f with art := .eigeneHaende } (tagNr 2026 12 4) .keine
       = .nichtZugestellt ∧
     zustellungDurchErsatz .tatsaechlicherAufenthalt
-      { f with ausschlussBeimZustelldienstVerlangt := true } (tagNr 2026 12 4) none = .nichtZugestellt ∧
+      { f with ausschlussBeimZustelldienstVerlangt := true } (tagNr 2026 12 4) .keine = .nichtZugestellt ∧
     zustellungDurchErsatz .tatsaechlicherAufenthalt
-      { f with person := { f.person with erwachsen := false } } (tagNr 2026 12 4) none = .nichtZugestellt := by
+      { f with person := { f.person with erwachsen := false } } (tagNr 2026 12 4) .keine = .nichtZugestellt := by
   decide
 
 /-- Beispiel (Rechtsprechung, VwGH Ra 2023/09/0049 L05): Ist die Ersatzzustellung am 4. Dezember 2026 unzulässig
@@ -322,7 +333,7 @@ theorem unzulaessige_ersatzzustellung_heilung_beispiel :
                                   annahmebereit := true },
                       durchZustelldienst := false, ausschlussBeimZustelldienstVerlangt := false,
                       ausschlussVermerk := false }
-    let z := zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) none
+    let z := zustellungDurchErsatz .tatsaechlicherAufenthalt f (tagNr 2026 12 4) .keine
     z = .nichtZugestellt ∧
     mitHeilung { ohneHeilung := z, zukommen := .originalFestgestellt (tagNr 2026 12 12),
                  anRichtigenAdressaten := true, uebermittlungZulaessig := true } = .zugestellt (tagNr 2026 12 12) ∧

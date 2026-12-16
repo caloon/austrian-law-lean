@@ -128,16 +128,16 @@ set_option maxRecDepth 20000 in
     Gegenschluss aus § 35 Abs 6 ZustG, BVwG W218 2289675-1, keine Entscheidung des VwGH); der Satz rechnet mit `ZustG.Zustellung.zustellungOhneNachweis`. -/
 theorem befund_zustg26 :
     Mehrdeutigkeit
-      (fun u : AVG.Fristen.Tag => ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoSa AVG.Fristen.kalender2026) u)
-      (fun u : AVG.Fristen.Tag => ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoFr AVG.Fristen.kalender2026) u) :=
+      (fun u : AVG.Fristen.Tag => ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoSa AVG.Fristen.kalender2026) u .keine)
+      (fun u : AVG.Fristen.Tag => ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoFr AVG.Fristen.kalender2026) u .keine) :=
   ⟨AVG.Fristen.tagNr 2026 12 11, by decide⟩
 
 set_option maxRecDepth 20000 in
 /-- Das konkrete Beispiel zu `befund_zustg26`: Übergabe am Freitag, 11. Dezember 2026, ohne Nachweis. Mit Samstag als Werktag am 15. Dezember, ohne am 16. Dezember. -/
 theorem befund_zustg26_beispiel :
-    ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoSa AVG.Fristen.kalender2026) (AVG.Fristen.tagNr 2026 12 11)
+    ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoSa AVG.Fristen.kalender2026) (AVG.Fristen.tagNr 2026 12 11) .keine
       = .zugestellt (AVG.Fristen.tagNr 2026 12 15) ∧
-    ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoFr AVG.Fristen.kalender2026) (AVG.Fristen.tagNr 2026 12 11)
+    ZustG.Zustellung.zustellungOhneNachweis (AVG.Fristen.werktagMoFr AVG.Fristen.kalender2026) (AVG.Fristen.tagNr 2026 12 11) .keine
       = .zugestellt (AVG.Fristen.tagNr 2026 12 16) := by
   decide
 
