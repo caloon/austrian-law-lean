@@ -21,8 +21,8 @@ theorem frage_klippe_weniger_geld :
   decide
 
 open AustrianLawLean.WMG.Mindeststandards AustrianLawLean.WMG.MindeststandardsAllaussagen in
-/-- **Frage:** Wir sind ein Paar in Wien, beide über 25, leben in einem Haushalt (Bedarfsgemeinschaft nach § 7 Abs 2 Z 2 WMG), haben kein Einkommen und keiner von uns ist dauerhaft
-    arbeitsunfähig oder im Regelpensionsalter (sonst gälten 75 vH nach § 8 Abs 2 Z 2a). Bekommen wir zusammen weniger als zwei Alleinstehende?
+/-- **Frage:** Wir sind ein Paar in Wien, beide über 25, leben in einem Haushalt (Bedarfsgemeinschaft nach § 7 Abs 2 Z 2 WMG), haben kein Einkommen und keiner von uns fällt unter § 8 Abs 3
+    WMG (etwa auf Dauer arbeitsunfähig oder im Regelpensionsalter; sonst gälten 75 vH nach § 8 Abs 2 Z 2a). Bekommen wir zusammen weniger als zwei Alleinstehende?
     **Antwort:** Ja: Jede Person hat 70 vH des Werts nach Z 1, also 860,92 Euro (WMG-VO 2026), zusammen 1 721,84 Euro; zwei Alleinstehende hätten je 1 229,89 Euro, zusammen 2 459,78 Euro.
     Zusammen sind es 140 % des Werts nach Z 1, bis auf einen Cent Rundung (`paar_zusammen_140_prozent`). -/
 theorem frage_paar_weniger_als_zwei :

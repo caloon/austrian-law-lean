@@ -13,7 +13,7 @@ open FSG.Klassen
 open FSG.KlassenAllaussagen
 
 /-- **Frage:** Ich habe nur die Klasse A2. Darf ich ein Motorrad lenken, das die Grenzen der Klasse A1 einhält (höchstens 125 ccm, 11 kW, 0,1 kW/kg), aber von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet ist (also selbst nicht in die Klasse A2 fällt)?
-    **Antwort:** Ja, nach dem Modell (Lesart der Tabelle des § 2 Abs 3 FSG als einstufig, keine Rechtsprechung dazu gefunden): Das Motorrad fällt in die Klasse A1, und die Lenkberechtigung A2 umfasst die Lenkberechtigung A1 (§ 2 Abs 3 Z 2 FSG); in A2
+    **Antwort:** Ja, nach dem Modell (Lesart der Tabelle des § 2 Abs 3 FSG als einstufig, keine Rechtsprechung dazu gefunden): Das Motorrad fällt in die Klasse A1, und die Lenkberechtigung A2 umfasst die Lenkberechtigung A1 (§ 2 Abs 3 Z 1 FSG); in A2
     fällt es nach Abs 1 Z 3 letzter Halbsatz nicht. Das gilt für jedes solche Motorrad (`a2_abgeleitet_nur_ueber_a1`). Hält es die Grenzen der Klasse A1 nicht ein (etwa 250 ccm), ist es im Modell durch A2 nicht gedeckt (`deckt_a2_gdw`; hier nicht eigens nachgerechnet). Ausnahmen des § 1 Abs 3 Satz 2 ff und Genehmigungsvorbehalte sind nicht geprüft. -/
 theorem frage_a2_abgeleitetes_motorrad :
     let m : Fahrzeug := { Fahrzeug.leer .motorrad with hubraumCcm := 125, leistungWatt := 11000, eigengewichtKg := 110, abgeleitetVonDoppelterLeistung := true }

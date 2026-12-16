@@ -4,8 +4,8 @@ import AustrianLawLean.Bauordnung.GartenhausMonoton
 # Einfriedung und Photovoltaik in allen neun Bauordnungen: ein kleineres Vorhaben ist nie strenger behandelt
 
 `Bauordnung.GartenhausMonoton` beweist für jedes Gartenhaus, dass ein kleineres Häuschen in keinem der neun Länder
-strenger behandelt wird als ein größeres. Dort steht, Einfriedung und Photovoltaik hätten keine allgemeine
-Größenordnung und seien nicht untersucht. Dieses Modul holt das für beide nach, jeweils für die Maße, die die
+strenger behandelt wird als ein größeres; Einfriedung und Photovoltaik blieben dort und in
+`Bauordnung.SchwimmbeckenCarportMonoton` offen, weil es über die Bauart hinweg keine allgemeine Größenordnung gibt. Dieses Modul holt das für beide nach, jeweils für die Maße, die die
 Querschnitte tatsächlich verwenden: Für **jede** Einfriedung (Höhe, Sockelhöhe, gleiche Bauart `mauerartig`) und
 **jede** Photovoltaikanlage (Leistung, Gesamthöhe, gleiche Anbringung `aufBauwerk` und `dachparallel`) gilt in allen
 neun Ländern, dass eine in allen Maßen kleinere oder gleich große Ausführung bei sonst gleicher `Lage` (Abstandsflächen
@@ -23,11 +23,15 @@ größter Wert) und keine Aussage eines Gesetzes.
 * **Einfriedung (`einfriedung_niedriger_nie_strenger`):** In jedem Land, für jede Höhe und Sockelhöhe, jede Bauart und
   jede `Lage` mit eingehaltenen Abstandsflächen ist eine Einfriedung, die höchstens so hoch ist und einen höchstens so hohen Sockel
   hat, nicht strenger behandelt (`rang`). Bauart und `Lage` (etwa „gegen öffentliche Verkehrsflächen“) sind auf beiden Seiten
-  dieselben; der Satz sagt nichts über den Wechsel von Zaun zu Mauer.
+  dieselben; der Satz sagt nichts über den Wechsel von Zaun zu Mauer. Wo das Modell für die höhere Einfriedung keine
+  Antwort hat (`none`, zählt als strengster Wert), sagt der Satz nichts: in Tirol und im Burgenland über 2 m, in Kärnten
+  für jede Mauer und jeden Sockel über 0,50 m (`ohne_antwort_zaun_pv`).
 * **Photovoltaik (`photovoltaik_kleiner_nie_strenger`):** Ebenso für Leistung und Gesamthöhe bei gleicher Anbringung. In Tirol
   und im Burgenland kennt das Modell keine Photovoltaikanlage, in Kärnten ist sie außerhalb der Schutzzone immer mitteilungspflichtig
   (`pv_ohne_groessenabhaengigkeit`; in der Schutzzone `none`, `pv_schutzzone_none`); echt von der Größe abhängig ist die Antwort nur dort, wo die Querschnitte
-  Schwellen für Leistung oder Höhe kennen (Beispiele unten: Wien 15 kW, Steiermark 3,50 m).
+  Schwellen für Leistung oder Höhe kennen (Beispiele unten: Wien 15 kW, Steiermark 3,50 m). Salzburg außerhalb der Schutzzone
+  und Vorarlberg haben für eine Anlage, die nicht auf einem Bauwerk angebracht ist, keine Antwort; dort sagt der Satz nichts
+  (`ohne_antwort_zaun_pv`).
 * **Die Voraussetzung eingehaltener Abstandsflächen ist in der Steiermark nötig
   (`abstandsflaechen_voraussetzung_zaun_pv`):** Eine Einfriedung mit 1,51 m braucht dort das vereinfachte Verfahren;
   eine mit 1,50 m wäre mitteilungspflichtig, aber nur bei eingehaltenen Abstandsflächen (`StmkBauG.meldung`), sonst kennt das
@@ -46,7 +50,7 @@ größter Wert) und keine Aussage eines Gesetzes.
 * Eine Änderung der Lage mit der Größe (etwa eine höhere Einfriedung, die in den Sichtbereich einer Verkehrsfläche ragt).
 * Der Wechsel der Bauart (Zaun zu Mauer, Anbringung auf dem Dach oder frei im Gelände): dort gibt es keine Ordnung
   nach Größe; nicht untersucht.
-* Schwimmbecken und Carport: `Bauordnung.SchwimmbeckenCarportMonoton` (eigener Beitrag).
+* Schwimmbecken und Carport: `Bauordnung.SchwimmbeckenCarportMonoton`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,6 +114,24 @@ theorem pv_schutzzone_none (p : Photovoltaik) (l : Lage) (hs : l.schutzzone = tr
     verfahren .tirol (.photovoltaik p) l = none ∧ verfahren .burgenland (.photovoltaik p) l = none ∧
     verfahren .kaernten (.photovoltaik p) l = none := by
   simp [verfahren, TBO.verfahren, BgldBauG.verfahren, KBO.verfahren, hs]
+
+/-- Wo der Satz nichts sagt, weil das Modell für das Vorhaben keine Antwort hat (`none`, für jede `Lage` mit den genannten Ausnahmen): Einfriedungen über 2 m in Tirol und im Burgenland, in Kärnten jede Mauer und jeder Sockel über 0,50 m
+    (Querschnitte `TBO`, `BgldBauG`, `KBO`); Photovoltaik, die nicht auf einem Bauwerk angebracht ist, in Salzburg (außerhalb der
+    Schutzzone) und in Vorarlberg (bei eingehaltenen Abstandsflächen; Querschnitte `SbgBauPolG`, `VbgBauG`). -/
+theorem ohne_antwort_zaun_pv (h s : Nat) (m : Bool) (l : Lage) (p : Photovoltaik) :
+    (200 < h → verfahren .tirol (.einfriedung h s m) l = none ∧ verfahren .burgenland (.einfriedung h s m) l = none) ∧
+    ((m = true ∨ 50 < s) → verfahren .kaernten (.einfriedung h s m) l = none) ∧
+    (p.aufBauwerk = false → l.schutzzone = false → verfahren .salzburg (.photovoltaik p) l = none) ∧
+    (p.aufBauwerk = false → l.abstandsflaechenEingehalten = true → verfahren .vorarlberg (.photovoltaik p) l = none) := by
+  refine ⟨fun hh => ⟨?_, ?_⟩, fun hm => ?_, fun ha hs => ?_, fun ha hab => ?_⟩
+  · have : ¬ h ≤ 150 := by omega
+    have : ¬ h ≤ 200 := by omega
+    simp [verfahren, TBO.verfahren, *]
+  · have : ¬ h ≤ meter 2 := by simp [meter]; omega
+    simp [verfahren, BgldBauG.verfahren, this]
+  · rcases hm with hm | hm <;> simp [verfahren, KBO.verfahren, hm]
+  · simp [verfahren, SbgBauPolG.verfahren, ha, hs]
+  · simp [verfahren, VbgBauG.verfahren, ha, hab]
 
 /-- Beispiel zu `einfriedung_niedriger_nie_strenger`: Gegenüber dem 1,20-m-Zaun von `Bauordnung.zaun120` (Sockel 30 cm,
     Leichtbauweise) ist ein 1-m-Zaun mit 20 cm Sockel in allen neun Ländern nicht strenger behandelt. -/

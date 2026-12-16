@@ -27,7 +27,7 @@ Bewiesen wird eine Eigenschaft des Modells (`umfasst`, `inKlasse`, `deckt`), nic
   Erweiterung des Abs 1a, die in `deckt` nicht eingebaut ist), C1 genau die Klasse C1, C genau die Klasse C (C1 liegt in C), D die Klassen D und D1. Insbesondere deckt C1 nie einen Kraftwagen über
   7500 kg (`c1_nie_ueber_7500`) und B nie einen über 3500 kg (`b_nie_ueber_3500`), wie schwer er auch ist.
 
-**Lesart und Annahmen:** Die Sätze beruhen auf der Lesart von § 2 Abs 3 als einstufiger Tabelle (`umfasst`, siehe `FSG.Klassen`; für die sieben Klassen hier fällt sie mit dem transitiven Abschluss zusammen, weil Z 1, Z 4 und Z 7 die Stufen ausdrücklich nennen)
+**Lesart und Annahmen:** Die Sätze beruhen auf der Lesart von § 2 Abs 3 als einstufiger Tabelle (`umfasst`, siehe `FSG.Klassen`; für die sieben Klassen hier fällt sie mit dem transitiven Abschluss zusammen, weil Z 2, Z 4 und Z 7 die Stufen ausdrücklich nennen)
 und darauf, dass die Deckung nur über eine Klasse geht, in die das Fahrzeug fällt (§ 1 Abs 3 Satz 1); keine Rechtsprechung. Die Fahrzeugmerkmale sind gegeben (`Fahrzeug`); Anhänger, die Erweiterung des Abs 1a, der Vorbehalt der Genehmigung und die Ausnahmen des § 1 Abs 3 Satz 2 ff sind wie in
 `FSG.Klassen` nicht modelliert. „Besitz einer einzigen Klasse“ heißt die Liste `[k]`; für mehrere Klassen gilt `deckt_mono` (mehr Besitz deckt nie weniger), aber keine Gleichung.
 
@@ -100,7 +100,7 @@ theorem umfasst_d (k' : Klasse) :
     umfasst .D k' ([Klasse.D].contains .D) = true ↔ (k' = .D ∨ k' = .D1 ∨ k' = .AM) := by
   cases k' <;> decide
 
-/-- **Befund (für jedes Fahrzeug; im Beweis `deckt_einzel` mit `umfasst_a1`, also eine Zusammensetzung der Entfaltungen):** Der Besitz von A1 allein deckt ein Fahrzeug genau dann, wenn es in A1 oder in AM fällt (§ 2 Abs 3 Z 2: A2 umfasst A1, aber nicht umgekehrt;
+/-- **Befund (für jedes Fahrzeug; im Beweis `deckt_einzel` mit `umfasst_a1`, also eine Zusammensetzung der Entfaltungen):** Der Besitz von A1 allein deckt ein Fahrzeug genau dann, wenn es in A1 oder in AM fällt (§ 2 Abs 3 Z 1: A2 umfasst A1, aber nicht umgekehrt;
     Z 7: jede Klasse außer AM umfasst AM). -/
 theorem deckt_a1_gdw (f : Fahrzeug) :
     deckt [.A1] f = true ↔ (inKlasse .A1 f = true ∨ inKlasse .AM f = true) := by
@@ -114,7 +114,7 @@ theorem deckt_a1_gdw (f : Fahrzeug) :
     · exact ⟨.A1, (umfasst_a1 _).2 (Or.inl rfl), h⟩
     · exact ⟨.AM, (umfasst_a1 _).2 (Or.inr rfl), h⟩
 
-/-- **Befund (für jedes Fahrzeug; Zusammensetzung von `deckt_einzel` und `umfasst_a2`):** Der Besitz von A2 allein deckt ein Fahrzeug genau dann, wenn es in A2, A1 oder AM fällt (§ 2 Abs 3 Z 2, Z 7). -/
+/-- **Befund (für jedes Fahrzeug; Zusammensetzung von `deckt_einzel` und `umfasst_a2`):** Der Besitz von A2 allein deckt ein Fahrzeug genau dann, wenn es in A2, A1 oder AM fällt (§ 2 Abs 3 Z 1, Z 7). -/
 theorem deckt_a2_gdw (f : Fahrzeug) :
     deckt [.A2] f = true ↔ (inKlasse .A2 f = true ∨ inKlasse .A1 f = true ∨ inKlasse .AM f = true) := by
   rw [deckt_einzel]
@@ -129,7 +129,7 @@ theorem deckt_a2_gdw (f : Fahrzeug) :
     · exact ⟨.A1, (umfasst_a2 _).2 (Or.inr (Or.inl rfl)), h⟩
     · exact ⟨.AM, (umfasst_a2 _).2 (Or.inr (Or.inr rfl)), h⟩
 
-/-- **Befund (für jedes Fahrzeug; Zusammensetzung von `deckt_einzel` und `umfasst_a`):** Der Besitz von A allein deckt ein Fahrzeug genau dann, wenn es in A, A2, A1 oder AM fällt (§ 2 Abs 3 Z 1, Z 7). -/
+/-- **Befund (für jedes Fahrzeug; Zusammensetzung von `deckt_einzel` und `umfasst_a`):** Der Besitz von A allein deckt ein Fahrzeug genau dann, wenn es in A, A2, A1 oder AM fällt (§ 2 Abs 3 Z 2, Z 7). -/
 theorem deckt_a_gdw (f : Fahrzeug) :
     deckt [.A] f = true ↔
       (inKlasse .A f = true ∨ inKlasse .A2 f = true ∨ inKlasse .A1 f = true ∨ inKlasse .AM f = true) := by
@@ -147,7 +147,7 @@ theorem deckt_a_gdw (f : Fahrzeug) :
     · exact ⟨.A1, (umfasst_a _).2 (Or.inr (Or.inr (Or.inl rfl))), h⟩
     · exact ⟨.AM, (umfasst_a _).2 (Or.inr (Or.inr (Or.inr rfl))), h⟩
 
-/-- **Befund (schließt die Lücke aus `FSG.Klassen`, für jedes Fahrzeug):** Was in die Klasse A1 fällt, deckt der Besitz von A2, auch wenn das Fahrzeug selbst nicht in A2 fällt (§ 2 Abs 3 Z 2). -/
+/-- **Befund (schließt die Lücke aus `FSG.Klassen`, für jedes Fahrzeug):** Was in die Klasse A1 fällt, deckt der Besitz von A2, auch wenn das Fahrzeug selbst nicht in A2 fällt (§ 2 Abs 3 Z 1). -/
 theorem a2_deckt_a1_fahrzeug (f : Fahrzeug) (h : inKlasse .A1 f = true) : deckt [.A2] f = true :=
   (deckt_a2_gdw f).2 (Or.inr (Or.inl h))
 
@@ -266,7 +266,7 @@ theorem deckt_c_kraftwagen (f : Fahrzeug) (h : f.art = .kraftwagen) : deckt [.C]
   · intro h1
     exact ⟨.C, (umfasst_c _).2 (Or.inl rfl), h1⟩
 
-/-- **Befund (für jeden Kraftwagen):** Der Besitz von D allein deckt einen Kraftwagen genau dann, wenn er in D oder D1 fällt (§ 2 Abs 3 Z 5: D umfasst D1). -/
+/-- **Befund (für jeden Kraftwagen):** Der Besitz von D allein deckt einen Kraftwagen genau dann, wenn er in D oder D1 fällt (§ 2 Abs 3 Z 3: D umfasst D1). -/
 theorem deckt_d_kraftwagen (f : Fahrzeug) (h : f.art = .kraftwagen) :
     deckt [.D] f = true ↔ (inKlasse .D f = true ∨ inKlasse .D1 f = true) := by
   rw [deckt_einzel]
@@ -280,7 +280,7 @@ theorem deckt_d_kraftwagen (f : Fahrzeug) (h : f.art = .kraftwagen) :
     · exact ⟨.D, (umfasst_d _).2 (Or.inl rfl), h1⟩
     · exact ⟨.D1, (umfasst_d _).2 (Or.inr (Or.inl rfl)), h1⟩
 
-/-- **Befund (für jeden Kraftwagen, jede Masse):** Über 7500 kg höchster zulässiger Gesamtmasse deckt der Besitz von C1 den Kraftwagen nie (Z 7: „bis 7500 kg“). -/
+/-- **Befund (für jeden Kraftwagen, jede Masse):** Über 7500 kg höchster zulässiger Gesamtmasse deckt der Besitz von C1 den Kraftwagen nie (Abs 1 Z 7: „nicht mehr als 7500 kg“). -/
 theorem c1_nie_ueber_7500 (f : Fahrzeug) (h : f.art = .kraftwagen) (hm : 7500 < f.gesamtmasseKg) :
     deckt [.C1] f = false := by
   cases hd : deckt [.C1] f
