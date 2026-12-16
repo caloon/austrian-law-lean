@@ -42,6 +42,8 @@ Ausnahmen nach § 6 Abs 2 (Ausstellungen, Silvester, Fasching, Fremdenverkehrssa
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 8, 9 Bgld BuG | `dauer_grenzen`, `dauer_sechs_monate`, `rechtzeitig_schliesst_frist`
+
 namespace AustrianLawLean.BgldBuG
 
 /-- Eine Uhrzeit als Minuten seit Mitternacht; 24 Uhr ist 1440. -/

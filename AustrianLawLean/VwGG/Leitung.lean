@@ -126,6 +126,8 @@ Werkzeug `tools/mutiere.py` (am 15. Dezember 2026): 71 Mutanten, 68 gültig, 65 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8 bis 12 VwGG (Vertretung des Präsidenten, Beschlussfähigkeit der Vollversammlung, Senate, Geschäftsverteilung, Zuständigkeit von Fünfersenat, Dreiersenat und Strafsenat) | `leitender_beispiele`, `beschlussfaehig_grenzen`, `dreier_nie_in_verwaltungsstrafsache`, `beraten_bleibt_fuenfer`, `dreierZustaendig_ohne_antrag`
+
 namespace AustrianLawLean.VwGG.Leitung
 
 open AustrianLawLean.Grundlagen

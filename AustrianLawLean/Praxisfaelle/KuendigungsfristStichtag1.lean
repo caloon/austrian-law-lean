@@ -76,6 +76,8 @@ vorhanden), die Höhe der Kündigungsentschädigung, die Urlaubsersatzleistung, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 7: OGH 8 ObS 5/23b, 8 ObS 5/24d, 9 ObA 60/24z, RS0134935, RS0028823 (Kündigungsfrist nach dem letztmöglichen Kündigungstag) | `frist_wie_entschieden`, `stichtag_zum_endtermin`, `frist_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.KuendigungsfristStichtag1
 
 open AustrianLawLean.AngG.Arbeitsvertrag

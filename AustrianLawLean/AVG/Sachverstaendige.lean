@@ -61,6 +61,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 53 AVG (Amts- und nichtamtliche Sachverständige, Ausschluss, Ablehnung, Geheimhaltung), OGH RS0040656 | `nichtamtlich_ausnahmsweise`, `ausschluss_gruende`, `amtssv_z3_nichtamtlicher_nicht`, `ablehnung_rechtzeitig`, `staendige_gutachten_geeignet`
+
 namespace AustrianLawLean.AVG.Sachverstaendige
 
 open AustrianLawLean.Grundlagen.Wertung

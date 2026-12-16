@@ -96,6 +96,8 @@ Dokumentationssätze für ignorierte Parameter: `kuendigung_befristung_unerhebli
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 184 bis 188 UGB (stille Gesellschaft: Kündigung, Auflösung, Auseinandersetzung, Insolvenz, Anfechtung), OGH RS0131532, RS0131533, RS0102971 | `kuendigung_wichtiger_grund`, `kuendigung_befristung_unerheblich`, `abrede_nichtig`, `tod_stiller_loest_nicht_auf`, `tod_inhaber_loest_auf`, `zweck_erreicht_beendet`
+
 namespace AustrianLawLean.UGB.StilleGesellschaftBeendigung
 
 open AustrianLawLean.Grundlagen (Datum)

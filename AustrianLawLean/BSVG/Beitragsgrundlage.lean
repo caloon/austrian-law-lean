@@ -176,6 +176,8 @@ bei Option ist in `BSVG.Beitrag` modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 23 BSVG, Verordnung BGBl. II Nr. 263/2025 (Versicherungswert aus dem Einheitswert nach Hundertsätzen, Mindest- und Höchstgrundlage, Option, Nebentätigkeit), VwGH Ro 2022/08/0008, Ro 2014/08/0036 | `vw_5000`, `vw_10000`, `vw_monoton`, `bgl_ew2000`, `bgl_ew2100`, `hoechstgrenze_ew`, `bgl_zwischen`, `uv_mindest_hoeher`, `option_zwischen`, `option_verlust`, `option_vorlaeufig`, `nebentaetigkeit_dreissig`, `summe_schritt`, `grenzbetrag_satz`, `grenzbetrag_2026`, `grenzbetrag_hoechst_in_stufe2`, `bgl_monoton`, `mindest_genau`, `uv_mindest_genau`, `hoechst_genau`
+
 namespace AustrianLawLean.BSVG.Beitragsgrundlage
 
 open AustrianLawLean.ASVG

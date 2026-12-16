@@ -54,6 +54,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §172"` (9
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 172, 173, 174, 176 ABGB, OGH RS0086105 | `gericht_anrufbar_gdw`, `vermutung_muendig`, `erfordernis_entscheidungsfaehig_schwer`, `dringend_nichts_erforderlich`, `deliktsfaehig_ab_14`
+
 namespace AustrianLawLean.ABGB.KindEinwilligung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

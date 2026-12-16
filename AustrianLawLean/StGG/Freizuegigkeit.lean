@@ -124,6 +124,8 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 4 und Art 6 Abs 1 StGG, Art 2 und 3 des 4. ZP EMRK: Freizügigkeit, drei Prüfungen für denselben Sachverhalt (Art 4: Jedermann-Recht im Modell, Art 6: Staatsbürger, 4. ZP: rechtmäßiger Aufenthalt), eigener Zielkatalog mit ordre public, Gebietsziel nur für Abs 1; Art 3 (Ausweisung eigener Staatsangehöriger, Vorbehalt Österreichs als Wertung); Spannung Art 4 „keiner Beschränkung“ gegen V90/2021 | `beispiel_gerechtfertigt`, `fremder_nur_zp`, `unrechtmaessiger_aufenthalt`, `rechtmaessigkeit_offen`, `gebietsziel_nicht_bei_ausreise`, `ohne_gesetz_verletzt`, `verhaeltnismaessigkeit_offen`, `art3_alle_ausgaenge`, `art3_offen_bleibt_offen`
+
 namespace AustrianLawLean.StGG.Freizuegigkeit
 
 open Grundlagen.Wertung EMRK.Eingriff

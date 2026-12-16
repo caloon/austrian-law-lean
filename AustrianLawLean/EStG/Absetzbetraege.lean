@@ -144,6 +144,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33 Abs 2, 3a, 4–8 EStG 1988 (2026 & ab 2027), Inflationsanpassungsverordnung 2027 § 3, VwGH Ro 2023/13/0017, Ra 2022/15/0057, VfGH VfSlg 19.517/2011 | `gesetzliche_reihenfolge_nie_schlechter`, `reihenfolge_spart_volles_avab`, `ab2027_verlust_einverdiener_paar`, `sechs_monate_weder_avab_noch_aeab`, `erhoehter_vab_grenzbelastung_ueber_55`, `betraege2027_nach_verordnung`
+
 namespace AustrianLawLean.EStG.Absetzbetraege
 
 /-! ## Inflationsangepasste Beträge pro Kalenderjahr (§ 33 Abs 1a, 4 bis 6, 8) -/

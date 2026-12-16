@@ -67,6 +67,8 @@ Abgefragt: `ris.py judikatur "UbG §19" --gericht Justiz --text` (10 Treffer, al
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20, 26, 28 UbG (Anhörung binnen vier Tagen, Verhandlung, Beschluss bis drei Monate, Rekurs), OGH RS0131695 | `kenntnis_nach_amtsende_spaeter`, `anhoerung_nie_vor_kenntnis`, `aufschub_nur_mit_beiden`, `beschluss_hoechstens_drei_monate`, `ohne_voraussetzungen_nie_zulaessig`, `rekurs_nur_gegen_beschwerenden_beschluss`, `abteilungsleiter_frist_kuerzer`
+
 namespace AustrianLawLean.UbG.Kontrolle
 
 open AustrianLawLean.AVG.Fristen (tagNr)

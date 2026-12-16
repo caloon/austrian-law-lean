@@ -42,6 +42,8 @@ Neu ist eine Sicht daneben, die zeigt, ob die Wahl der Lesart etwas ändert. Jed
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Zwei Lesarten vergleichen: einig oder abhängig, Sicht `offen` genau bei verschiedenen Lesarten (reine Logik, keine Norm; `Verfeinerbar`, `Monoton`, `Exakt` in der Wahl der Lesart) | `vergleich`, `sichtBool_offen_gdw`, `sichtVon_offen_gdw`, `vergleich_comm`, `vergleich_self`, `zusammen_comm`, `nachWahl_exakt`, `wahlBool_offen_gdw`
+
 namespace AustrianLawLean.Grundlagen.Lesarten
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

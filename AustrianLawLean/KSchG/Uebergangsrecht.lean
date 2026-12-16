@@ -93,6 +93,8 @@ heißt ab 1. Jänner 1998. (4) Die Ressortbezeichnungen sind die im Gesetz genan
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38 bis 42, Art. 2, Art. 4 § 2, Art. 32 KSchG (Inkrafttreten, Altverträge, Verfahrensstichtage, Vollziehung), OGH RS0128856, RS0052430, RS0046868, RS0044990, RS0044723 | `grenzfall_stichtag`, `dauerschuldverhaeltnis_unerheblich`, `spaetere_handlung_unerheblich`, `einwendungsfrist_vor_stichtag_nein`, `ratengesetz_grenzfall`, `klage_grenzfall`
+
 namespace AustrianLawLean.KSchG.Uebergangsrecht
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

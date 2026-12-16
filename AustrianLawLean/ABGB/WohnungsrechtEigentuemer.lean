@@ -50,6 +50,8 @@ Abfrage am 15. 12. 2026, Justiz, `ris.py judikatur "ABGB §522" --text --anzahl 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 522 ABGB (Wohnungsrecht, Rechte des Eigentümers), OGH RS0109358 | `verfuegung_ausserhalb_wohnung`, `verfuegung_wohnung_keine_aussage`, `wortlaut_folgt_notwendigkeit`, `lesarten_522_weichen_ab`, `ohne_notwendigkeit_keine_aussage`, `aufsichtsrecht_miteigentuemer`
+
 namespace AustrianLawLean.ABGB.WohnungsrechtEigentuemer
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

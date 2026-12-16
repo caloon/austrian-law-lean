@@ -82,6 +82,8 @@ für Hütten ohne Aufenthaltsfunktion (Anwendung dieses Rechtssatzes, nicht dess
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle`
+
 namespace AustrianLawLean.StmkBauG
 
 open Grundlagen.Bauen

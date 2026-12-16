@@ -66,6 +66,8 @@ Keine Stelle ist ausgenommen; alle Stellen sind einer Definition oder einem Satz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 11, 13 AlVG | `mindestdauer_beispiele`, `mindestdauer_monoton`, `mindestdauer_sechs_oder_acht`, `verlust_beispiele`, `verlust_mindestens`, `nachsicht_beispiele`
+
 namespace AustrianLawLean.AlVG.Sanktionen
 
 open AustrianLawLean.Grundlagen

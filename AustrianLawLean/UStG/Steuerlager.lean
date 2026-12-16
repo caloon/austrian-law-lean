@@ -68,6 +68,8 @@ Letzter Lauf (`tools/mutiere.py`): 12 Mutanten, 11 gültig, 11 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24b UStG 1994 | `einzelhandel_nur_bei_zollager`, `endverbrauch_nie`
+
 namespace AustrianLawLean.UStG.Steuerlager
 
 /-! ## Steuerlager (§ 24b UStG): Verordnungsermächtigung und ihre gesetzlichen Schranken -/

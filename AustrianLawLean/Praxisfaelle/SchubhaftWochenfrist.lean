@@ -44,6 +44,8 @@ die Entscheidung am 22. 10. wäre rechtzeitig gewesen (`pruefeArt6`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 20: VfGH E4272/2019 (Wochenfrist des Art 6 Abs 1 PersFrBVG, maßgeblich der Tag des Zugehens der Entscheidung, nicht die Protokollierung) | `wochenfrist_versaeumt`, `protokollierung_nicht_massgeblich`, `grenze_und_ende`
+
 namespace AustrianLawLean.Praxisfaelle.SchubhaftWochenfrist
 
 open AustrianLawLean.PersFrBVG.Verfahren

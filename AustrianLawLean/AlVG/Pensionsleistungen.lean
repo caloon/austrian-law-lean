@@ -87,6 +87,8 @@ Keine Stelle ist ausgenommen; alle Stellen sind einer Definition oder einem Satz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 22, 23 AlVG | `ausschluss_beispiele`, `beendigung_beispiele`, `korridor_beispiele`, `vorlaeufig_beispiele`, `ausland_beispiele`, `angenommen_beispiele`
+
 namespace AustrianLawLean.AlVG.Pensionsleistungen
 
 open AustrianLawLean.Grundlagen.Fristende

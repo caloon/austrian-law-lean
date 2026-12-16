@@ -119,6 +119,8 @@ Alle Beträge in ganzen Schilling, wie im Text; die Lohnsteuer des Lohnsteuertar
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 72, 73, 74 EStG 1988 (Jahresausgleich durch Arbeitgeber, Finanzamt von Amts wegen und auf Antrag, Durchführung, Lohnsteuerkarte) | `arbeitgeber_zustaendig_faelle`, `amtswegig_summengrenze`, `antragsfrist_grenze`, `monatsteil_zwoelf`
+
 namespace AustrianLawLean.EStG.Jahresausgleich
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -68,6 +68,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1363"` (17 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1363, 1367 ABGB, OGH RS0032155, RS0111691, RS0032209, RS0032358 | `haftung_endet_mit_hauptschuld`, `lesarten_zeit_beispiel`, `erloschen_nach_tod_grenzen`, `wechselbuergschaft_nicht_erfasst`
+
 namespace AustrianLawLean.ABGB.BuergschaftErloeschen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

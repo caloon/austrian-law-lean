@@ -51,6 +51,8 @@ Wortlaut und Rechtsprechung stehen zu §§ 1275 bis 1277 in keinem nachweisbaren
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1275–1277 ABGB, OGH RS0024837 | `kaufart_beispiele`, `vereitelt_verlust_preis`, `saldo_monoton`, `preis_nach_mass_null`
+
 namespace AustrianLawLean.ABGB.Hoffnungskauf
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

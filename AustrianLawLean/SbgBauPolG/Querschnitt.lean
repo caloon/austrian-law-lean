@@ -75,6 +75,8 @@ Rechtsprechung übernommen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Sbg. BauPolG 1997 | `gartenhaus_frei_nur_wenn`, `pv_schutzgebiet_freistehend`, `einfriedung_randfaelle`
+
 namespace AustrianLawLean.SbgBauPolG
 
 open Grundlagen.Bauen

@@ -67,6 +67,8 @@ RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Eine Tischlerei und der Hof des Bruders (vorläufige und endgültige Beitragsgrundlage, Nachbemessung, Arbeitslosen- und Unfallversicherung, IESG-Zuschlag und Wohnbauförderung für die Gesellin, Pensionsbeitrag bei Aufschub nach dem BSVG; erfundene Zahlen und Namen) | `lena_vorlaeufig`, `lena_nachzahlung`, `lena_alv`, `lena_unfall`, `gesellin`, `jonas_aufschub`
+
 namespace AustrianLawLean.Faelle.Tischlerei
 
 open GSVG.Beitragsgrundlage GSVG.Beitrag

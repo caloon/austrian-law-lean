@@ -92,6 +92,8 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 6 VfGG (Zahl der Mitglieder und Ersatzmitglieder, Mitteilung des Freiwerdens, Monatsfristen in zwei Lesarten, Ausschreibung, Amtsdauer, Bestellung, Ladung der Ersatzmitglieder) | `lesarten_unterscheiden_sich`, `amtsdauer_grenzen`, `ladung_beispiele`
+
 namespace AustrianLawLean.VfGG.Zusammensetzung
 
 open AustrianLawLean.Grundlagen

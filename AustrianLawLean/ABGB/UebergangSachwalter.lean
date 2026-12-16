@@ -46,6 +46,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften im Sachwalterrecht (BGBl. I Nr. 92/2006 Art. 10 §§ 1, 2, 4: Vereinssachwalter; BGBl. I Nr. 52/2009 Art. 16: Eignung der Sachwalter) | `vereinssachwalter_uebergang`, `vereinssachwalter_nur_vor_inkrafttreten`, `paragraph279_neu_ab_2007`, `paragraph279_neu_nur_erstmalig`, `paragraph279_abs5_ab_folgetag`, `ueberpruefung_nur_bei_unerfuellten_voraussetzungen`
+
 namespace AustrianLawLean.ABGB.UebergangSachwalter
 
 open AustrianLawLean.Grundlagen

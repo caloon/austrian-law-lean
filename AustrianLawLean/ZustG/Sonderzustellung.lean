@@ -92,6 +92,8 @@ die Rangfolge ‚zurücklassen, sonst hinterlegen‘ nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 19, 20, 23, 24a ZustG (Nachsendung, Rücksendung, Verweigerung der Annahme, Hinterlegung ohne Zustellversuch, Zustellung am Ort des Antreffens), § 17 Abs 3, VwGH Ra 2015/11/0079, Ra 2025/20/0530 | `nachzusenden_gdw`, `rueckverfuegung_gdw`, `zurueckgelassen_gilt_sofort`, `ohne_versuch_zugestellt_am_ersten_tag`, `ort_antreffen_gdw`
+
 namespace AustrianLawLean.ZustG.Sonderzustellung
 
 open AustrianLawLean.AVG.Fristen

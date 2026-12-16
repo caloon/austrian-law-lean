@@ -52,6 +52,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine ein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 322, 323, 327, 328 StGB (Fassung mit Bundesgesetzen, Verweisungen, Umsetzung von Richtlinien in 11 Ziffern, Vollziehung), Rechtssätze zum alten § 322 bis 328 nur genannt | `ausserhalb_327`, `verweisFassung`, `vollziehungBetraut`
+
 namespace AustrianLawLean.StGB.Schlussbestimmungen
 
 /-- Das Ziel einer Verweisung in einem Paragraphen des StGB (für § 322 Satz 1). -/

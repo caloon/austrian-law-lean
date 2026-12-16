@@ -230,6 +230,8 @@ besitzt zwei entschiedene Verfeinerungen mit verschiedenem Ergebnis): `Ausnahme.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 191 bis 196 ABGB (Voraussetzungen, Alter, Zustimmung, Anhörung), OGH RS0108316 nur als Quelle | `unter_25_nie_bewilligbar`, `nicht_aelter_nie_bewilligbar`, `spaeter_nie_zu_jung`, `einzelner_ehegatte_braucht_ausnahme`, `verweigerung_ohne_grund_ersetzbar`, `volljaehriges_wahlkind_nicht_ersetzbar`
+
 namespace AustrianLawLean.ABGB.Adoption
 
 open AustrianLawLean.Grundlagen

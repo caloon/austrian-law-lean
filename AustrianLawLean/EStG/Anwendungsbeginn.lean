@@ -107,6 +107,8 @@ Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 150 Mutanten, 136 gültig, 136
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 124a bis 127 und 130 bis 134 EStG 1988 (Anwendungsbeginn, Inkrafttreten, Vollziehung) | `beginn1996_grenzen`, `sonstiger_abzug_grenze`, `vorbehalt_monoton`
+
 namespace AustrianLawLean.EStG.Anwendungsbeginn
 
 open AustrianLawLean.Grundlagen

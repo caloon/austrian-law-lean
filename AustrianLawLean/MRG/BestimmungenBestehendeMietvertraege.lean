@@ -128,6 +128,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43, 45, 46, 46a, 46b, 46c MRG (Altverträge: Anhebung, Eintritt, Geschäftsräume, Aufforderung, Belohnung), OGH RS0008695, RS0128661, RS0125427, RS0110764 u. a. | `altvertrag_grenzen`, `bisheriges_recht_grenzen`, `anhebung45_grenzen`, `anhebung45_geschaeft_grenzen`, `begehren_rechtzeitig_grenzen`, `betraege_ab2023_ordnung`, `zins46_beispiele`, `alte_fassung_grenzen`
+
 namespace AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege
 
 open AustrianLawLean.Grundlagen

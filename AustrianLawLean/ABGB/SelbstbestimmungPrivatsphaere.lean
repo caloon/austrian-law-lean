@@ -58,6 +58,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1328, 1328a ABGB, OGH RS0131391, RS0031608, RS0031648, RS0031614, RS0112622, RS0111431 | `tatbestand1328_gdw`, `strafausschliessungsgrund_nimmt_strafbarkeit`, `anspruch1328a_gdw`, `abs2_schliesst_aus`, `lesarten_oeffentlich_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.SelbstbestimmungPrivatsphaere
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

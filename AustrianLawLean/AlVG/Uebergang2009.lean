@@ -41,6 +41,8 @@ Keine. Jede Stelle trägt eine Regel.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 79 BGBl. I Nr. 135/2009 (Inkrafttreten, Strafsachen) | `inkraft_beispiele`, `vorgehen_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang2009
 
 open AustrianLawLean.Grundlagen (Datum)

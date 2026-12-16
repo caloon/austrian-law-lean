@@ -92,6 +92,8 @@ Rechtsbegriffe); der Wert ist Eingabe, Voreinstellung gibt es nicht. (4) Die Tag
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56, 57, 58 AlVG, VwGH Ro 2018/09/0010, Ra 2017/08/0065, Ra 2019/08/0135, Ra 2024/04/0008 | `zustaendigkeit_beispiele`, `senat_beispiele`, `bve_frist_beispiele`, `bve_binnen_70_tagen`, `bve_zehn_wochen_beispiele`, `vorschlag_beispiele`
+
 namespace AustrianLawLean.AlVG.VerfahrenAMS56
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

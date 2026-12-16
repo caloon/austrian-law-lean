@@ -99,6 +99,8 @@ des Verbrauchs und die Tagessätze liefert der Aufrufer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 UrlG (Fassungen vor und nach 1. 11. 2022), OGH RS0133974 | `austritt_nie_mehr`, `nie_beides`, `austritt_neu_nie_weniger_als_alt`, `ersatz_hoechstens_aliquot`
+
 namespace AustrianLawLean.UrlG.Ersatzleistung
 
 open Anspruch

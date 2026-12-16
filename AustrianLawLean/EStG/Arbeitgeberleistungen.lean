@@ -93,6 +93,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 26 EStG 1988 | `lehrausbildung_nie_steuerfrei`, `tagesgeld_grenzfaelle`, `telearbeit_hoechstens_300`, `bv_kasse_beispiel`
+
 namespace AustrianLawLean.EStG.Arbeitgeberleistungen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

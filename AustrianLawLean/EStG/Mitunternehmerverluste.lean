@@ -84,6 +84,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23a, 24 EStG 1988, RS0114748, RS0117186 | `grenzfall_kapitalkonto`, `wartetaste_nur_ueber_kapitalkonto`, `haftungswechsel_loest_alles`, `freibetrag_grenzfall`
+
 namespace AustrianLawLean.EStG.Mitunternehmerverluste
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

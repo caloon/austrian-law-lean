@@ -72,6 +72,8 @@ Der VfGH wurde nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 74 bis 78 AlVG (Geringfügigkeitsgrenzen, Hausbesorger, Regionalbeirat, Außerkrafttreten, Vollziehung), VwGH Ro 2015/08/0026 | `fortbestand_beispiele`, `antrag_frist_beispiele`, `wirkung_beispiele`, `schritt_beispiele`, `schritt_monoton`, `beirat_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang74bis78
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

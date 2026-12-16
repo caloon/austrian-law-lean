@@ -65,6 +65,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 6, § 4a E-GovG, VwGH Ra 2023/02/0023 (Registrierung des E-ID, Alter 14, Fremde, Zertifikat drei Jahre, Echtbetrieb ab 5. Dezember 2023) | `eid_echtbetrieb_5_12_2023`, `staatsbuerger_ab_14_amtswegig`, `staatsbuerger_unter_14_nein`, `fremde_nur_auf_verlangen`, `widerspruch_nur_amtswegig`, `zertifikat_fremde_3_jahre`
+
 namespace AustrianLawLean.EGovG.Identifikation
 
 open AustrianLawLean.Grundlagen

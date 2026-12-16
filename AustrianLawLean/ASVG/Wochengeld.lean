@@ -226,6 +226,8 @@ Versicherten; andere Träger können andere Hundertsätze haben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 120, 162, 163, 165, 166 ASVG, Kundmachung BGBl. II Nr. 263/2025, Satzung ÖGK § 45, OGH RS0117195, RS0084099, RS0131923, RS0132476 (Spannungen: Rehabilitationsgeld, Auslandszeiten) | `abs1_le_abs2`, `wochengeld_normal_113`, `zuschlag_monoton`, `geringfuegig_pauschal`, `kbg_bezieherin_gesamt`, `ausgezahlt_antiton`, `rehageld_ne_wortlaut`, `ausland_ne_wortlaut`
+
 namespace AustrianLawLean.ASVG.Wochengeld
 
 open AustrianLawLean.MSchG.Schutzfristen

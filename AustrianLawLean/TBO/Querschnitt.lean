@@ -57,6 +57,8 @@ abzuschließen.“ Das Modell setzt voraus, dass das Vorhaben eine Einfriedung i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 28 TBO 2022, VwGH Ra 2023/06/0154 | `gartenhaus_randfaelle`, `einfriedung_randfaelle`, `carport_nie_frei`
+
 namespace AustrianLawLean.TBO
 
 open Grundlagen.Bauen

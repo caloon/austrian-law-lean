@@ -110,6 +110,8 @@ nicht geprüft). Die Höchstbeitragsgrundlage und der Referenzbetrag des GehG si
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 21 BDG (Auflösung, Ausbildungskostenersatz, Wartefrist, Austritt), VwGH Ra 2015/12/0031, Ro 2019/12/0008 | `kein_ersatz_bei_tod`, `restbetrag_le`, `restbetrag_mono`, `restbetrag_null`, `ersatz_le_kosten`, `ersatz_mono`, `ersatz_null_nach_48_monaten`, `ersatz_pilot_nach_48_monaten`, `ersatz_entfaellt_bei_gesundheit`, `strafe_ist_dreifacher_monatsbezug`, `kleiner_bezug_ausgenommen`, `austritt_nie_frueher_als_abgabemonat`, `ruhestand_aufloesung_nur_ohne_nachsicht`
+
 namespace AustrianLawLean.BDG.Aufloesung
 
 open Grundlagen

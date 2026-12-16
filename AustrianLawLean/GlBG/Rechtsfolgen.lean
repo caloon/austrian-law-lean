@@ -71,6 +71,8 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §12"` (18 Rechtssätze), `"G
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 Abs 1 bis 6, 11 bis 14, § 26 GlBG (Ersatz bei Einstellung und Aufstieg: zwei Monatsentgelte, drei Monate Entgeltdifferenz, 500 Euro; Belästigung mindestens 1 000 Euro; Beweislast), OGH RS0130287, RS0111216, RS0123960 | `einstellung_grenzen`, `aufstieg_grenzen`, `belaestigung_grenzen`, `beweislast_ausgaenge`, `offen_nie_festgestellt`, `unverzichtbares_geschlecht_nur_teil_eins`, `beendigung_ohne_betrag`
+
 namespace AustrianLawLean.GlBG.Rechtsfolgen
 
 open Grundlagen.Wertung

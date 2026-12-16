@@ -90,6 +90,8 @@ Keine belegten Spannungen: Die einzige Rechtsprechung, die zu Art 132 und 133 vo
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 129, 132, 133 B-VG: elf Verwaltungsgerichte, Beschwerdeberechtigte, Erschöpfung des Instanzenzuges bei Gemeinden, Zuständigkeit des Verwaltungsgerichtshofes, Ermessen, Revision bei grundsätzlicher Bedeutung, Revisionsberechtigte, Fristsetzung | `elf_verwaltungsgerichte`, `minister_nur_in_den_angelegenheiten`, `gemeinde_vor_erschoepfung_nein`, `vfgh_zustaendig_schliesst_aus`, `revision_zulaessig_beispiele`, `minister_beschwerde_wie_revision`
+
 namespace AustrianLawLean.BVG.VerwaltungsgerichteRechtsschutz
 
 open AustrianLawLean.Grundlagen (Bundesland)

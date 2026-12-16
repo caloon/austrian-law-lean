@@ -104,6 +104,8 @@ und `afaHoechstbetrag` (`false`: immer der einfache Normalsatz). (4) Ob ein Geb�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 28, § 16 Abs 1 Z 8, § 8 Abs 1 und 1a EStG, § 7 Abs 3 KStG, VwGH Ra 2024/15/0085 | `afa_drei_jahre`, `afa_steigt_nie`, `afa_altbestand`, `gmbh_gewerbebetrieb`, `unentgeltlich_setzt_fort`
+
 namespace AustrianLawLean.EStG.Vermietung
 
 /-! ## Einkunftsart -/

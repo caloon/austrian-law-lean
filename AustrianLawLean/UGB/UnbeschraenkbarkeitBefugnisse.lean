@@ -75,6 +75,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 151 bis
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 151 bis 156 UGB (Unbeschränkbarkeit der Befugnisse, Bilanz, Verteilung, Nachschuss, Rechtsverhältnis), OGH RS0074939 | `beschraenkung_beispiele`, `liquidator_weisung_beispiele`, `weisung_gerichtlich_unerheblich`, `liquidator_unterschrift_beispiele`, `bilanz_beispiele`, `liquidator_ergebnis_beispiele`
+
 namespace AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -84,6 +84,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, jeweils die ersten zehn Treffer mit Te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1002–1008, 1027–1029 ABGB, OGH RS0104095, RS0019354, RS0019351, RS0019376, RS0128321 | `begriff_alle_merkmale`, `lesarten_form_weichen_nur_ab`, `satz1_gattung_noetig`, `lesarten_besondere_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Bevollmaechtigung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

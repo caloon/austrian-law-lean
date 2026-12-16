@@ -61,6 +61,8 @@ Abfrage `ris.py judikatur "UrhG §1" --gericht Justiz` (Rechtssätze des OGH):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 10, 12 UrhG, OGH RS0076367, RS0076587 | `werk_gdw`, `nicht_eigentuemlich_kein_werk`, `eng_impliziert_weit`, `vermutung_widerlegbar`
+
 namespace AustrianLawLean.UrhG.Werk
 
 /-- Die Gebiete des § 1 Abs 1 UrhG sowie „etwas anderes“ (kein Gebiet des § 1 Abs 1). -/

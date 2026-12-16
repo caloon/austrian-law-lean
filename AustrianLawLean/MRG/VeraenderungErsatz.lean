@@ -191,6 +191,8 @@ Altfassungen, Zurechnung zu anderen Normen) betreffen, die das Modell nicht abbi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 11, 12a, 13, 15 MRG (Veränderung, Ersatzanspruch, Untervermietung, Anhebung, Wohnungstausch, Zinsbestandteile), OGH RS0069551, RS0069848, RS0070127 | `alle_nein_wenn_eine_nein`, `ersatz_nie_ueber_aufwand`, `zwanzig_jahre_grenzfall`, `anzeigefrist_grenzfaelle`, `anhebung_nie_ueber_angemessen`, `tausch_abs4_faelle`, `aufgliederung_summe`
+
 namespace AustrianLawLean.MRG.VeraenderungErsatz
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

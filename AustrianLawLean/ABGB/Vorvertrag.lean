@@ -56,6 +56,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §936"` (337 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 936, 937 ABGB, OGH RS0019160, RS0018780, RS0018776 | `verbindlich_gdw`, `dringen_am_letzten_tag`, `ohne_dringen_nach_frist`, `lesarten_verzicht_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Vorvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

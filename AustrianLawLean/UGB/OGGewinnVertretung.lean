@@ -85,6 +85,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 62 Mutanten, 56 gültig, 5
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 120 bis 122, 124, 126, 127 UGB (Ergebnisverteilung, Arbeitsgesellschafter, Auszahlung, Entnahmen, Gesamthandbindung, Vertretungsmacht), OGH RS0061550, RS0123002 | `og_gewinn_verteilung_beispiele`, `zweifelsregel_beispiele`, `arbeitsgesellschafter_beispiele`, `auszahlbar_beispiele`, `og_gewinn_entnahme_beispiele`, `og_gewinn_verfuegung_beispiele`, `og_gewinn_beschraenkung_beispiele`
+
 namespace AustrianLawLean.UGB.OGGewinnVertretung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

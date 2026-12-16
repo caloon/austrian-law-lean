@@ -94,6 +94,8 @@ Rangordnung (siehe `GBG.Rangordnung`), Gebühren (siehe `GGG`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 8, 9, 26, 27, 31, 32, 33 GBG, OGH RS0010950, RS0060642 | `ohne_aufsandung_nicht_einverleibbar`, `privaturkunde_braucht_beglaubigung`, `jeder_mangel_verhindert`
+
 namespace AustrianLawLean.GBG.Eintragung
 
 /-- Arten der Eintragung (§ 8). -/

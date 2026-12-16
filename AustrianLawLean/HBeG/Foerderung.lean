@@ -45,6 +45,8 @@ Keine. Es gibt keine Rechtsvorschrift, nach der eine Förderung gesucht werden k
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Förderrichtlinie 24-Stunden-Betreuung (nur Parameter, Platzhalterwerte) | `zuschuss_le_aufwand`, `einkommen_monoton`, `ohne_rechtmaessigkeit_kein_zuschuss`
+
 namespace AustrianLawLean.HBeG.Foerderung
 
 open Betreuung

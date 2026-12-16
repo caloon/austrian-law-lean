@@ -46,6 +46,8 @@ Judikatur (in den Modulen zitiert): VfGH G76/2026 ua, G4/2020; OGH RS0131190, RS
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.20 (erfunden, ohne Aktenzahl): Schule, Kopftuch und Rechtsweg: Verbot nach dem Wortlaut, Stichtage, Antrag vor und nach dem Inkrafttreten, der 14. Geburtstag, Strafe der Erziehungsberechtigten, Verweis auf den Arbeitsplatz | `haupt_wortlaut`, `haupt_verfassung_offen`, `stichtage`, `variante_antrag_vorher`, `variante_antrag_nachher`, `variante_geburtstag`, `variante_strafe`, `neutralitaet_offen`, `arbeitsplatz_verweis`
+
 namespace AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 
 open AustrianLawLean.Grundlagen (Datum)

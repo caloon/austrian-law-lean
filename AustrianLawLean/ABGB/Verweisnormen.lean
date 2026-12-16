@@ -42,6 +42,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §867"` (71 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 867, 897 ABGB, OGH RS0014699, RS0014709, RS0012728 | `genehmigung_heilt`, `ohne_erfordernisse`, `vereitelung_gilt_als_eingetreten`
+
 namespace AustrianLawLean.ABGB.Verweisnormen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

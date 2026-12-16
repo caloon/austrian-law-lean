@@ -56,6 +56,8 @@ sie sind auf die geltende Fassung nicht ohne Weiteres übertragbar und werden hi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 18 BFA-VG, § 7 VwGVG (Beschwerdefrist, aufschiebende Wirkung) | `zehn_tage_nie_kuerzer`, `unzulaessiger_antrag_ohne_massnahme_vier_wochen`, `ausweisung_nie_aberkennbar`, `abzuerkennen_nur_bei_grund`, `abs7_stellt_wirkung_her`
+
 namespace AustrianLawLean.BFAVG.Beschwerde
 
 open AustrianLawLean.AVG.Fristen

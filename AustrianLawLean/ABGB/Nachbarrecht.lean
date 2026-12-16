@@ -154,6 +154,8 @@ eine unzulässige unmittelbare Zuleitung `unterlassung` unabhängig von den Wert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 353, 354, 364, 364a, 422, 1319 ABGB | `baum_licht_enger_als_immission`, `genehmigte_anlage_nur_schaden`, `kosten_summe`, `schnitt_baumschutz_geht_vor`, `anspruchBeiImmission_bestimmt_bleibt`, `lichtUntersagbar_bestimmt_bleibt` (verbleibende `Bool` mit Voreinstellung `false`: `ABGB.Nachbarrecht.Immission.unmittelbareZuleitung` und `ABGB.Nachbarrecht.Baum.entzugVonLichtOderLuft` sowie Rechtslagenparameter `ABGB.Nachbarrecht.Baum.baumschutzvorschrift` permissiv; `ABGB.Nachbarrecht.Immission.besondererRechtstitel`, `ABGB.Nachbarrecht.Baum.wurzelnDringenEin`, `ABGB.Nachbarrecht.Baum.aesteHaengenUeber` sowie Tatsachen- und Wertungsparameter `ABGB.Nachbarrecht.Immission.genehmigteAnlage` streng)
+
 namespace AustrianLawLean.ABGB.Nachbarrecht
 
 /-- § 364 Abs 2 ABGB: Die ausdrücklich genannten Arten von Einwirkungen, dazu „ähnliche“. -/

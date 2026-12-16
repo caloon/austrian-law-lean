@@ -47,6 +47,8 @@ Abgefragt: keine Abfrage zu § 174 (die Strafrahmen stehen im Wortlaut). Der Sat
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 174 ForstG (Strafrahmen Abs 1 und 3, Pilze über 2 kg pro Tag) | `abs1_stufen`, `rodung_oberste_stufe`, `abs3_hoechstens_stufe_b`, `abs3_stufen`, `pilze_grenzen`
+
 namespace AustrianLawLean.ForstG.Strafen
 
 /-- Ein Strafrahmen nach § 174 ForstG: der Höchstbetrag der Geldstrafe in Cent und die Freiheitsstrafe bis zu so vielen Wochen. -/

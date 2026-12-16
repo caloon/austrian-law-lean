@@ -65,6 +65,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 705 bis 708 ABGB, OGH RS0102067, RS0012752, RS0012754 | `am_termin_offen`, `unmoeglicher_anfangstermin_ungueltig`, `lesarten_707_weichen_ab_gdw`, `endtermin_wie_vorerbe`
+
 namespace AustrianLawLean.ABGB.EinschraenkungBefristung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -71,6 +71,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 54 Mutanten, 48 gültig, 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 131 bis 134 UGB (Auflösungsgründe, Kündigung zum Geschäftsjahresschluss mit sechs Monaten, wichtiger Grund, Dauer), OGH RS0061918 | `og_aufloesung_aufloesung_beispiele`, `og_aufloesung_insolvenz_beispiele`, `og_aufloesung_kuendigung_beispiele`, `erschwerung_beispiele`, `wichtiger_grund_beispiele`
+
 namespace AustrianLawLean.UGB.OGAufloesung
 
 open AustrianLawLean.Grundlagen

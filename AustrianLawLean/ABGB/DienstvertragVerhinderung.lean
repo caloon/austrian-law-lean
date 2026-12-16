@@ -53,6 +53,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1154b, 1156 ABGB | `wochen_staffel`, `kuerzer_als_efzg_im_zweiten_bis_fuenften_jahr`, `nie_laenger_als_efzg`, `hemmung_grenze`
+
 namespace AustrianLawLean.ABGB.DienstvertragVerhinderung
 
 open AustrianLawLean.Grundlagen (Datum)

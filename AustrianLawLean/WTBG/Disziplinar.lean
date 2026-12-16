@@ -53,6 +53,8 @@ Abgefragt: `ris.py judikatur "WTBG 2017 §127"`, `"§128"` und `"§150"` (Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 127, 128, 138, 148, 150 WTBG 2017 mit § 31 VStG (Geldbußenrahmen, Ersatzuntersagung mit Lücke bei 25 000 Euro, Ordnungsstrafe, Einspruch, Kosten, Verjährung) | `ersatz_luecke_25000`, `untersagung_nur_bei_schwerem_schaden`, `unterschleif_erhoehter_rahmen`, `verjaehrung_ist_vstg`
+
 namespace AustrianLawLean.WTBG.Disziplinar
 
 open AustrianLawLean.AVG.Fristen

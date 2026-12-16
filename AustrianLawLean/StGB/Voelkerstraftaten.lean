@@ -76,6 +76,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 321 bis 321g StGB (Völkerstraftaten, nur Strafrahmenstufen), OGH RS0074103, RS0089815, RS0092389 | `folge_wirkt_nur_bei_tatbestand`, `vorgesetzter_wie_taeter`, `verabredung_milder`
+
 namespace AustrianLawLean.StGB.Voelkerstraftaten
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -80,6 +80,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 135, 135a, 136 B-VG: Einzelrichter und Senate, Bildung durch Vollversammlung oder Ausschuss, Geschäftsverteilung im Voraus, Abnahme einer Sache, nichtrichterliche Bedienstete, Gesetzgebungszuständigkeit für Organisation und Verfahren | `spruchkoerper_beispiele`, `bildungsorgan_grenzen`, `voraus_beispiele`, `abnahme_beispiele`, `weisung_beispiele`, `verfahrensgrundlagen_beispiele`
+
 namespace AustrianLawLean.BVG.VerwaltungsgerichteOrganisation
 
 open AustrianLawLean.Grundlagen (Datum)

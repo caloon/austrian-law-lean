@@ -79,6 +79,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23i, 23
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 23i bis 23k B-VG: Ermächtigung des Mitglieds im Europäischen Rat (Vorschlag, Nationalrat, Bundesrat mit Zweidrittelmehrheit), Ablehnung, Eigenmittel, Stimmrecht und Vorbehalt bei Missionen, Zuständigkeit von Haupt- und Unterausschuss | `ermaechtigung_alle_drei`, `ablehnung_faelle`, `eigenmittel_faelle`, `vorbehalt_und_einvernehmen_faelle`, `zustaendigkeit_faelle`
+
 open AustrianLawLean.BVG
 
 namespace AustrianLawLean.BVG.EUBeschluesse

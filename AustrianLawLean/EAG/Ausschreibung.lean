@@ -82,6 +82,8 @@ Die Verlängerung „um bis zu“ ist ein Parameter: der Aufrufer gibt die gewä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 22, 27, 28, 34 EAG (Sicherheit, Pönale, Zweitsicherheit mit Werktagen, Inbetriebnahmefrist) | `klein_poenale_nur_gebotsmenge`, `poenale_zweitsicherheit_hoechstens_voll`, `gesamtfrist_hoechstens_24_monate`, `gesamtfrist_begrenzt`, `gebot_100kw_klein`
+
 namespace AustrianLawLean.EAG.Ausschreibung
 
 open AustrianLawLean.Grundlagen

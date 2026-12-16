@@ -63,6 +63,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1333–1335 ABGB, OGH RS0043297, RS0031994, RS0019303, RS0109502, RS0032929, RS0129621 | `zinsen_gdw`, `betreibungskosten_gdw`, `verzug_bestimmter_tag_gdw`, `verzug_unbestimmt_gdw`, `lesarten_zinsgrenze_weichen_nur_bei_gleichheit_ab`
+
 namespace AustrianLawLean.ABGB.Verzugszinsen
 
 open AustrianLawLean.ABGB.Schadenersatz (Verschuldensgrad)

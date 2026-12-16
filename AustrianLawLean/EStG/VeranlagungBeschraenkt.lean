@@ -84,6 +84,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 102 EStG 1988 | `veranlagung_wie_abzugsteuer`, `veranlagungsart_beispiele`, `ausgaben_ausschluss_genau`
+
 namespace AustrianLawLean.EStG.VeranlagungBeschraenkt
 
 open AustrianLawLean.Grundlagen (Datum)

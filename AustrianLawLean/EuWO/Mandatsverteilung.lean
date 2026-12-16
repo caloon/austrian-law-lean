@@ -106,6 +106,8 @@ EuWO hat keiner der Treffer in der Sache entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 63, 73, 77 EuWO | `mandat_sicher_europawahl`, `vier_prozent_ohne_mandat`, `verteilung_monoton`, `sperrklausel_bindet`, `vorzug_schadet_nie`, `meiste_vorzugsstimmen_erstes_mandat`
+
 namespace AustrianLawLean.EuWO.Mandatsverteilung
 
 open NRWO.Mandatsverteilung

@@ -56,6 +56,8 @@ in Stunden (eine Woche sind 168 Stunden). (3) Die Wertungen `besondersGefaehrlic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 99 StVO (Abs 2 lit a, c, d, 2c Z 1–4, 3 lit a und b, 6 lit a–d; Rahmen in Cent und Stunden), VwGH 87/18/0062, 81/03/0294, 91/02/0023, 92/02/0168, 2004/02/0405 | `rahmen_wohlgeformt`, `abs2_strenger_als_abs3`, `abs3_wie_geschwindigkeit`, `z4_grenze`, `zuordnung_beispiele`, `ausschluss_keiner_iff`, `rahmen_genau_wenn`, `ausschluss_geht_vor`, `rahmen_werte`, `lit_d_nur_parkschein`, `Strafen.strafrahmen_beispiele`
+
 namespace AustrianLawLean.StVO.Strafen
 
 open AustrianLawLean.Grundlagen.Wertung

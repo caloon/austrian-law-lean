@@ -120,6 +120,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 137 (5 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 137 bis 142 UGB (Auseinandersetzung mit dem ausscheidenden Gesellschafter, Erben, Ausschluss, Fortsetzungsbeschluss), OGH RS0014235, RS0061746, RS0061758, RS0061779, RS0061822, RS0061855, RS0061859, RS0061919, RS0061940, RS0062037, RS0062054, RS0074939, RS0107982, RS0123943, RS0123944, RS0123945, RS0124996, RS0129331, RS0131365, RS0133206, RS0134015 | `ausscheiden_abrechnung_beispiele`, `abfindung_oder_ausgleich`, `abfindung_ist_saldo`, `ausscheiden_gegenstand_beispiele`, `wertermittlung_beispiele`, `ausscheiden_befreiung_beispiele`
+
 namespace AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 
 open AustrianLawLean.Grundlagen

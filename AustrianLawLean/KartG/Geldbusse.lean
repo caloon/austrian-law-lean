@@ -96,6 +96,8 @@ nicht zu § 35 KartG im Besonderen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29, 30, 35 KartG, OGH RS0134925, RS0124135, RS0122743, RS0120560, RS0134667, RS0119698 | `rahmen_zehnfach`, `hoechstbetrag_monoton`, `ohne_verschulden_unzulaessig`, `kleinere_buss_im_rahmen`, `gruende_nebeneinander`, `zwangsgeld_beispiele`
+
 namespace AustrianLawLean.KartG.Geldbusse
 
 open AustrianLawLean.AVG.Fristen

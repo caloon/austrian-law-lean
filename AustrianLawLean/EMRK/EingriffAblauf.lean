@@ -46,6 +46,8 @@ berührt wird, nicht, dass die Maßnahme erlaubt wäre (so schon `Eingriff.Ergeb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Die Eingriffsprüfung nach Art 8, 10, 11 EMRK (`EMRK/Eingriff.lean`) als Diagramm mit Weg durch die Stufen (vier Entscheidungsknoten, elf Endknoten; seit AP 204 mit dem Endknoten „offen: Eingriff“) | `pfad_endet_im_ergebnis`, `pfad_folgt_kanten`, `knotenId_endknoten`, `endknoten_erreichbar`, `pfadDiagramm_aktuell_iff`, `diagramm_wohlgeformt`
+
 namespace AustrianLawLean.EMRK.EingriffAblauf
 
 open Grundlagen.Wertung Grundlagen.Diagramm EMRK.Eingriff

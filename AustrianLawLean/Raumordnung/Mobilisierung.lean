@@ -84,6 +84,8 @@ nicht freigegeben). Das Modell bleibt bei der Schwelle.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Mobilisierungsabgaben für unbebautes Bauland (Salzburger ROG § 77b, Bgld. RPG § 24a, Stmk. ROG § 36), Betrag in Cent aus dem Sachverhalt, VwGH Ro 2025/13/0042 RS 4 und weitere Rechtssätze | `nur_drei_laender`, `sbg_tarif_tabelle`, `sbg_monoton`, `sbg_mindestbetrag`, `bgld_ausnahme_z9`, `stmk_landwirtschaft_nicht_faellig`
+
 namespace AustrianLawLean.Raumordnung.Mobilisierung
 
 open Grundlagen

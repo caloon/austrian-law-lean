@@ -157,6 +157,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 56 M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 3a, 3b, 6 BPGG | `zugehoerig_ohne_bezug`, `zugehoerig_pension_ohne_kausalitaet`, `zugehoerig_vollrente`, `zugehoerig_z2`
+
 namespace AustrianLawLean.BPGG.Anspruchsberechtigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

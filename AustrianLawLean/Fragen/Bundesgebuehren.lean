@@ -12,6 +12,8 @@ Beispielfragen an die Module von AP 124 (Eingabengebühren bei VfGH und VwGH, Ei
 Die Antworten gelten im Modell (siehe Dateikopf der Module; die Wirkung einer verspäteten Verfahrenshilfe und die Rundung der Feuerschutzsteuer sind Lesarten), Stand 7.12.2026. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Bundesgebühren (Revision beim VwGH, verspätete Verfahrenshilfe beim VfGH, Eingabe und Verwaltungsabgabe, Auskunftsbescheid, Feuerschutzsteuer) | `frage_revision_vwgh`, `frage_verfahrenshilfe_spaet`, `frage_eingabe_und_verwaltungsabgabe`, `frage_auskunftsbescheid`, `frage_feuerschutzsteuer`
+
 namespace AustrianLawLean.Fragen.Bundesgebuehren
 
 /-! ## Eine Revision beim Verwaltungsgerichtshof -/

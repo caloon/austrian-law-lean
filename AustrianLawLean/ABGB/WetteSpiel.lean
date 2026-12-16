@@ -69,6 +69,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1270–1274 ABGB, OGH RS0111136, RS0108423, RS0106600, RS0106836, RS0024140 | `wette_lesarten`, `buchmacher_lesarten`, `klagbar_nur_wenn`, `spiel_wie_wette`, `anerkennung_aendert_nichts`
+
 namespace AustrianLawLean.ABGB.WetteSpiel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

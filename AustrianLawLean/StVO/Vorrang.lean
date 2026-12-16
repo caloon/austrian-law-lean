@@ -76,6 +76,8 @@ sich aus Abs. 4 nichts anderes ergibt“); die übrige Reihenfolge ist eine Mode
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 19 StVO, OGH RS0074916, RS0073424 | `vorrang_vertauscht`, `nie_beide`, `einsatzfahrzeug_immer_vorrang`, `rechtsregel_zirkel`, `zeichen_schlaegt_rechtsregel`
+
 namespace AustrianLawLean.StVO.Vorrang
 
 /-- Was der Lenker an der Kreuzung vorhat. -/

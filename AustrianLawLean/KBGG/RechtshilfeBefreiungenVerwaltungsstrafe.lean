@@ -82,6 +82,8 @@ Gestrichen (RS0047370, zu § 42 verzeichnet): Der Rechtssatz betrifft den Gleich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41 bis 46 KBGG | `rechtshilfe_beispiele`, `einsicht_beispiele`, `pfaendung_und_steuer_beispiele`
+
 namespace AustrianLawLean.KBGG.RechtshilfeBefreiungenVerwaltungsstrafe
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

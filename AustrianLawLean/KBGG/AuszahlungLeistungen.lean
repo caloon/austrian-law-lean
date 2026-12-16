@@ -59,6 +59,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 33 (0 Treffer), § 34 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 34 KBGG | `zehnter_grenzen`, `auszahlung_grenzen`, `lesarten_weichen_beim_konto_ab`
+
 namespace AustrianLawLean.KBGG.AuszahlungLeistungen
 
 open AustrianLawLean.Grundlagen

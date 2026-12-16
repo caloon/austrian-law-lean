@@ -104,6 +104,8 @@ erster Instanz steht für Landesgericht und selbständiges Handelsgericht (§ 51
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49, 50, 54, 65, 66, 81, 88, 104 JN, OGH RS0046466 (Analogie) | `grenze_bezirksgericht`, `mehr_wert_nie_bezirksgericht`, `zinsen_aendern_zustaendigkeit_nicht`, `einlassung_ohne_schutz_heilt_nie`
+
 namespace AustrianLawLean.JN.Zustaendigkeit
 
 /-- Grenze für die Zuständigkeit des Bezirksgerichts in Cent: 15 000 Euro (§ 49 Abs 1 JN). -/

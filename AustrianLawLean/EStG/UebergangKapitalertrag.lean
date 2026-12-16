@@ -79,6 +79,8 @@ Nichts ist hier bewusst ausgelassen; § 123 Abs 6 ist als Fundstelle geführt (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 123 EStG 1988 (Kapitalertragsteuer, Übergangsregeln) | `satz1996_nur_abs3`, `freiwillig_satz_grenzen`, `freiwillig_je_jahr`
+
 namespace AustrianLawLean.EStG.UebergangKapitalertrag
 
 open AustrianLawLean.Grundlagen

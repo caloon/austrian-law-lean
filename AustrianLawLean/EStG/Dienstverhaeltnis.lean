@@ -59,6 +59,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 47, 48 EStG 1988 | `dienstverhaeltnis_beispiele`, `lohnsteuerabzug_beispiele`, `barzahlung_beispiele`
+
 namespace AustrianLawLean.EStG.Dienstverhaeltnis
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -101,6 +101,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung in den modelliert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 43 bis 46 EStG 1988 | `zahllast_oder_gutschrift`, `saldo`, `vorauszahlung_beispiele`, `fristen_beispiele`
+
 namespace AustrianLawLean.EStG.Veranlagungsverfahren
 
 open AustrianLawLean.Grundlagen (Datum)

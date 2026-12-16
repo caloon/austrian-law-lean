@@ -47,6 +47,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 261 StGB (Anwendungsbereich Wahlen und Volksabstimmungen), OGH RS0095685, RS0095686 | `abs1_beispiele`, `abs2_gleichgestellt`, `bg_beispiele`
+
 namespace AustrianLawLean.StGB.WahlenGeltungsbereich
 
 /-- Die Veranstaltung, auf die sich der Abschnitt beziehen soll. -/

@@ -66,6 +66,8 @@ Die Pflicht nach § 13 Abs 4 gilt im Modell nur, wenn die Aufnahme ab dem 1. Jul
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13 Abs 4, 24a TSchG | `ohne_kurs_nicht_erfuellt`, `praxiseinheit_nur_ab_sechs_monaten`, `meldung_frist`
+
 namespace AustrianLawLean.TSchG.Hundehaltung
 
 /-- Kalendertag: der gemeinsame Datumstyp `Grundlagen.Datum`. -/

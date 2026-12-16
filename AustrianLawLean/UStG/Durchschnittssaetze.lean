@@ -57,6 +57,8 @@ Letzter Lauf (`tools/mutiere.py`): 16 Mutanten, 15 gültig, 15 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 25 UStG 1994 | `wesentliche_abweichung_unzulaessig`, `widerruf_beidseitig`, `lesarten_erneut_gehen_auseinander`
+
 namespace AustrianLawLean.UStG.Durchschnittssaetze
 
 open AustrianLawLean.Grundlagen

@@ -74,6 +74,8 @@ Verordnung der Landesregierung (hier Parameter).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 42, 63, 64 Oö. Jagdgesetz 2024 | `ganzjaehrig_geschont_kein_ersatz`, `abgelehnte_schutzmassnahme_verliert`, `wechselwild_rueckgriff_nur_bei_fehlenden_vorkehrungen`
+
 namespace AustrianLawLean.OoeJagdG.Wild
 
 /-- § 42 Abs 2 und 3: Gilt das Verbot, das Tier zu jagen, zu fangen oder absichtlich zu töten? Es gilt in der Schonzeit

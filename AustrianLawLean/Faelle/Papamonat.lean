@@ -69,6 +69,8 @@ Abs 2 Satz 2 FamZeitbG).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (ohne Nummer): Kaiserschnitt im Dezember, Familienzeit über den Jahreswechsel (§§ 2, 3, 12 FamZeitbG, § 3 MeldeG) | `lukas_indiziert`, `lukas_nicht_indiziert`, `lukas_offen`, `lukas_meldung`, `lukas_betrag`, `lukas_varianten`
+
 namespace AustrianLawLean.Faelle.Papamonat
 
 open AustrianLawLean.Grundlagen.Wertung

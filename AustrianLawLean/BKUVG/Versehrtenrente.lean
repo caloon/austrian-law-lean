@@ -52,6 +52,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 95, 101, 103, 104, 105 B-KUVG (Versehrtenrente, Zusatzrente, Kinderzuschuss, Abfindung) | `vollrente_zwei_drittel`, `teilrente_hoechstens_vollrente`, `rente_plus_zusatz_hoechstens_bemessungsgrundlage`, `gesamt_hoechstens_bemessungsgrundlage`, `ohne_schwerversehrtheit_kein_zusatz`, `kinderzuschuss_gedeckelt`, `berufskrankheit_schwelle_50`, `abfindung_bis_25`, `abfindung_ueber_25`
+
 namespace AustrianLawLean.BKUVG.Versehrtenrente
 
 /-- § 103 Abs 2 Z 1: die Vollrente, 66⅔ v. H. (zwei Drittel) der Bemessungsgrundlage `bgl` (Cent je Monat), abgerundet auf Cent (Lesart). -/

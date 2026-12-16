@@ -54,6 +54,8 @@ Nichts: jede Stelle des Artikels ist einer Definition zugeordnet (Verweise auf A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 2 EStG 1988 (BGBl. Nr. 660/1989: Anwendung der Novelle 1989, Lastkraftwagen, Versicherungsverträge, Verluste) | `z1_grenzen`, `z2_spaeter_als_z1`, `ziffer_grenzen`, `verlustErstreckung_grenzen`
+
 namespace AustrianLawLean.EStG.Uebergang1989
 
 open AustrianLawLean.Grundlagen

@@ -74,6 +74,8 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen selbst nicht):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Tabelle Äußerung → Norm → Ziel nach Art 10 Abs 2 EMRK → Ventil (Ehrverletzung, Hassrede, Betriebsgeheimnis, Amtsverschwiegenheit); Brücken zu `MedienG.Entschaedigung` und `BDG.Dienstpflichten`; Spannung „Form der Äußerung“ | `zeile_art`, `tabelle_vollstaendig`, `tabelle_im_katalog`, `hassrede_ohne_ventil`, `falsches_ziel_nie_gerechtfertigt`, `wirtschaft_nicht_art10`, `bdg_ohne_ziel`, `medienG_offen_kein_vorfall`
+
 namespace AustrianLawLean.StGG.Schranken
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -63,6 +63,8 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 1 EStG 1988 (BGBl. Nr. 253/1993 und Nr. 12/1993: Anwendung, Kapitalertragsteuer, Steuersatz 1993, Aufträge) | `bgbl253_grenzen`, `kapitalertragRegel_grenzen`, `steuersatz_grenzen`, `steuersatz_steigend`, `auftrag_grenzen`
+
 namespace AustrianLawLean.EStG.Uebergang1993
 
 open AustrianLawLean.Grundlagen

@@ -188,6 +188,8 @@ Keine belegten Spannungen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 150, 152, Anl. 1 B-VG: Erlassung und Inkrafttreten von Gesetzen, die erst einer neuen Fassung bundesverfassungsgesetzlicher Bestimmungen entsprechen; Vollziehung | `erlassung_grenzen`, `inkrafttreten_grenzen`, `vollziehung_beispiele`
+
 namespace AustrianLawLean.BVG.Schlussbestimmungen
 
 open AustrianLawLean.Grundlagen (Datum)

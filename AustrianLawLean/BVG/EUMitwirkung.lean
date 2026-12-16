@@ -114,6 +114,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 23b, 23
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 23b bis 23h B-VG: Bezüge im Europäischen Parlament (25 %), Vorschläge für Ernennungen, Mitwirkung der Länder, des Nationalrates und Bundesrates (zwingende Gründe, Widerspruch), Subsidiarität (14 Tage) | `universitaetslehrer_ein_viertel`, `schritte_tabelle`, `laenderstellungnahme_faelle`, `nationalrat_widerspruch_sperrt`, `regelfrist_grenzen`
+
 namespace AustrianLawLean.BVG.EUMitwirkung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -69,6 +69,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 480 (86 Treffer) und § 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 480, 481, 486 ABGB (Titel und Modus der Dienstbarkeit, mehrere Dienstbarkeiten an einem Grundstück, Lesarten zur Entstehung ohne Eintragung), OGH RS0131628, RS0011618, RS0011631 | `titel480_gdw`, `erwerbsart_je_gegenstand`, `erwerb_titel_modus_gdw`, `eintragung_ohne_titel_keine_aussage`, `lesarten_481_weichen_nur_ab`, `leidendes_recht_unzulaessig`, `offenes_leiden_offen`
+
 namespace AustrianLawLean.ABGB.DienstbarkeitErwerbTitelModus
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

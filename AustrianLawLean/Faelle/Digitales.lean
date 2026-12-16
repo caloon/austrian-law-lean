@@ -55,6 +55,8 @@ RIS, geltende Fassung am 9. Dezember 2026. Der Wortlaut steht in den importierte
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Rechenzentrum, verspätete Registrierung, verspätete Meldung, Strafrahmen, Sperre durch die Datenschutzbehörde, Aufsicht (NISG 2026) | `fall_einstufung`, `fall_registrierung`, `fall_meldung`, `fall_berichte`, `fall_strafrahmen`, `fall_dsgvo`, `fall_aufsicht`
+
 namespace AustrianLawLean.Faelle.Digitales
 
 open AustrianLawLean.NISG

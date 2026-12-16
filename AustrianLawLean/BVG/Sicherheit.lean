@@ -84,6 +84,8 @@ Keine als Spannung geführt. Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 78a bis 81 B-VG: Sicherheitsbehörden, Landespolizeidirektionen, Wachkörper, Aufgaben und Befugnisse beim Bundesheer | `kette_faelle`, `hilfeleistung_faelle`, `bestellung_faelle`, `wachkoerper_faelle`, `einschreiten_faelle`
+
 namespace AustrianLawLean.BVG.Sicherheit
 
 open AustrianLawLean.Grundlagen

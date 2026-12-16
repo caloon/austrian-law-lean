@@ -41,6 +41,8 @@ Nichts; der Baustein hat keine Stelle.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Baustein ohne Gesetzestext: erstmalige Anwendung nach den Übergangsbestimmungen der Änderungsgesetze zum EStG 1988 (Veranlagung, Lohnzahlungszeitraum, sonstiger Steuerabzug) | `nachTag_grenze`, `zeitraumNach_grenzen`, `dreiteilung_beispiel`, `lohn_gleichlauf_veranlagung`
+
 namespace AustrianLawLean.EStG.NovellenAnwendung
 
 open AustrianLawLean.Grundlagen

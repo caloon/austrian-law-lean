@@ -44,6 +44,8 @@ RIS, geltende Fassung am 7./8. Dezember 2026, CC BY 4.0. Der Wortlaut steht in d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall Gasthaus, erfundene Zahlen | `gasthaus_ku1`, `gasthaus_ku2`, `gasthaus_ak`, `gasthaus_neu`, `gasthaus_grund`
+
 namespace AustrianLawLean.Faelle.Kammerumlagen
 
 open WKG.Kammerumlage

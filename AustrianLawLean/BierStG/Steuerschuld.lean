@@ -88,6 +88,8 @@ und unrechtmäßigen Eingang nennt § 10 in den gelesenen Absätzen keine Frist;
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 7, 8, 10 BierStG 2022 (Steuerentstehung, Schuldner, Fristen) | `zerstoerung_keine_steuerschuld`, `weiterverarbeitung_keine_entnahme`, `schankraum_entnahme`, `faelligkeit_ein_monat_spaeter`, `fristen`
+
 namespace AustrianLawLean.BierStG.Steuerschuld
 
 /-- Die Tatbestände der Steuerentstehung: § 7 Abs 1 Z 1 bis 5, Abs 2 (Schankraum), Abs 3 (bestimmungswidrige Verwendung). -/

@@ -55,6 +55,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Bäckerei am Marktplatz: Einbringung eines Teilbetriebs mit Frist und Ersatzstichtag, Grunderwerbsteuer, Zusammenschluss, Umwandlung auf die Hauptgesellschafterin mit Sondersteuer in zwei Fassungen, Spaltung mit Zuzahlung | `maria_einbringung`, `maria_frist`, `maria_grunderwerbsteuer`, `paul_zusammenschluss`, `anna_umwandlung`, `holding_spaltung`
+
 namespace AustrianLawLean.Faelle.Umgruendung
 
 open AustrianLawLean.Grundlagen

@@ -48,6 +48,8 @@ Die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfragen zu `ForstG.Wieder
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Abs 2, 5, 6, 8, § 82 Abs 1 und 2 ForstG (Allaussagen) | `rechtzeitig_gdw`, `notlage_spaetestens_jahr_plus_7`, `grosskahlhieb_kleine_flaeche`, `grosskahlhieb_breite_mono`
+
 namespace AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 
 open AustrianLawLean.ForstG.Wiederbewaldung

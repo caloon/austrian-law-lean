@@ -95,6 +95,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 AlVG | `arbeitslos_beispiele`, `ausnahmen_beispiele`, `geringfuegig_vereinbar_grenzen`, `geringfuegig_grenzen`, `geringfuegig_summe_deckt_einzeln`, `ausbildung_ausnahme_beispiele`
+
 namespace AustrianLawLean.AlVG.Arbeitslosigkeit
 
 open AustrianLawLean.Grundlagen

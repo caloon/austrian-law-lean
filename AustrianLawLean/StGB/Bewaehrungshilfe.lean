@@ -58,6 +58,8 @@ werden kann, dass er auch ohne eine solche Anordnung keine weiteren strafbaren H
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 50 Abs 2 Z 1 bis 4, § 52 Abs 3 StGB (Bewährungshilfe), OGH 11 Os 154/17g, RS0131914, ErläutRV 678 BlgNR 23. GP | `lesarten_weichen_ab_gdw`, `ogh_z2a_zwingend`, `z2a_nie_offen`, `unguenstig_stets_anordnen`, `bewaehrungshilfe_monoton`
+
 namespace AustrianLawLean.StGB.Bewaehrungshilfe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

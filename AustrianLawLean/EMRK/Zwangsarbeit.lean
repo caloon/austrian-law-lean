@@ -60,6 +60,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 4 EMRK (Sklaverei, Leibeigenschaft, Zwangsarbeit; Ausnahmen des Abs 3; Zivildienst nach dem ZDG als Ersatzdienst), VfGH B967/2012, G152/2024 | `haltung_verboten_iff`, `verletzt_iff`, `ausnahme_schlaegt_offen`, `offen_nie_verletzt`, `kein_zwang_keine_zwangsarbeit`, `zivildienst_keine_zwangsarbeit`, `ohne_zivildienstpflicht_offen`
+
 namespace AustrianLawLean.EMRK.Zwangsarbeit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

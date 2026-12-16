@@ -77,6 +77,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5a Abs 6 bis 8 StudHG | `anspruch_ueberschritten`, `anspruch_bund_nein`, `anspruch_monoton`
+
 namespace AustrianLawLean.StudHG.Verlaengerung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

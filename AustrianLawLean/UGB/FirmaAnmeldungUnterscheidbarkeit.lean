@@ -85,6 +85,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 28 (1 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28 bis 31 UGB (Anmeldung, Unterscheidbarkeit der Firma, Anmeldepflicht, amtswegiges Erlöschen, Zeichnung), OGH-Rechtsprechung | `paragraph28_anmeldung_beispiele`, `paragraph29_unterscheidbarkeit_beispiele`, `paragraph29_zusatz_beispiele`, `sitzverlegung_prueft_unterscheidbarkeit`, `paragraph30_aenderung_beispiele`, `erloeschen_fristgrenzen`
+
 namespace AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 
 open AustrianLawLean.Grundlagen

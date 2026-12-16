@@ -62,6 +62,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 101 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 101, 102, 103 StGB, OGH RS0092830, RS0092862, RS0092835, RS0120379, RS0093295, RS0093262, RS0092941, RS0132010 | `rahmen_grenzen`, `alle_rahmen_verbrechen`, `beurteile101_ausgaenge`, `unmuendig_grenze`, `ohne_absicht_kein_tatbestand101`, `beurteile102_ausgaenge`
+
 namespace AustrianLawLean.StGB.Entfuehrung
 
 open AustrianLawLean.Grundlagen.Wertung

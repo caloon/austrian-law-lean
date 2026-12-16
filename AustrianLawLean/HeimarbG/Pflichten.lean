@@ -74,6 +74,8 @@ modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 12, 26, 27a, 27b, 64 HeimarbG | `meldung_grenze`, `ausgabe_verboten_beispiele`, `pflegefall_hoechstens_sechs`, `strafrahmen_ausnahmen`
+
 namespace AustrianLawLean.HeimarbG.Pflichten
 
 open AustrianLawLean.Grundlagen AustrianLawLean.ARG.Feiertage

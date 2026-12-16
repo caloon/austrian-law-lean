@@ -55,6 +55,8 @@ Der Anspruch ist `Folgen` (welche Rechtsfolgen zustehen), mit Offen-Ausgang.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1330 Abs 1 und 2 ABGB (Ehrenbeleidigung, Kreditschädigung): Anspruchsvoraussetzungen, Privileg des Satzes 3, Widerruf nur bei Abs 2; Spannung zur Meinungsfreiheit | `abs2_ohne_tatsache_kein_anspruch`, `privileg_satz3`, `widerruf_nur_abs2`, `abs2_gibt_widerruf`
+
 namespace AustrianLawLean.ABGB.Ehre
 
 open AustrianLawLean.Grundlagen.Wertung

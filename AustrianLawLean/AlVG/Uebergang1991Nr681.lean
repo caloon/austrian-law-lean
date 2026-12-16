@@ -50,6 +50,8 @@ Keine. Jede Stelle trägt eine Regel (Abs 3 Satz 1, 2 und 5 in `arbeitgeber`, `d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 3 BGBl. Nr. 681/1991 (Verwaltungskosten, Ausgleichsfonds, Fonds der Arbeitsmarktverwaltung) | `verwaltung_beispiele`, `ausgleichsfonds_beispiele`, `personalvertretung_beispiele`, `status_beispiele`, `voranschlag_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang1991Nr681
 
 open AustrianLawLean.Grundlagen (Datum)

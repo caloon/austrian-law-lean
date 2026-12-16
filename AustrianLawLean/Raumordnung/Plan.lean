@@ -60,6 +60,8 @@ entscheiden Einzelfragen der Widmung, nicht die Gliederung. Zur Wirkung des Plan
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Flächenwidmungsplan, Widmungsarten und Träger der neun Länder (Tabelle, Wien §§ 1, 4 BO; NÖ ROG §§ 14, 15, 17; Oö. ROG § 18; Salzburger ROG § 27; Stmk. ROG §§ 25, 26, 33; Tiroler ROG §§ 29, 35, 53; Vorarlberger RPG § 12; K-ROG § 13; Bgld. RPG §§ 23, 31, 32) | `bauland_in_allen_laendern`, `verkehr_ausser_tirol`, `bauerwartung_nur_vorarlberg`, `freiland_nur_stmk_tirol`
+
 namespace AustrianLawLean.Raumordnung.Plan
 
 open Grundlagen

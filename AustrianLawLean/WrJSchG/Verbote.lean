@@ -117,6 +117,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich`
+
 namespace AustrianLawLean.WrJSchG
 
 /-! ## § 9: Glücksspiel und Lokale -/

@@ -121,6 +121,8 @@ Tatsache, die der Aufrufer festlegt. Wertungen wie „offenkundig“, „unverz�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 102, 103, 104, 105, 106, 109, 112 B-VG: Katalog der 44 unmittelbar zu besorgenden Angelegenheiten und Zustimmung der Länder für alle anderen, Notkompetenz des Landeshauptmannes, Weitergabe von Weisungen, Privatwirtschaftsverwaltung und Übertragung an den Landeshauptmann (Widerruf), Verantwortlichkeit und Immunität, Quorum für die Anklage (Hälfte), Landesamtsdirektor, Wien (Bürgermeister als Landeshauptmann, drei Ausnahmen von den Gemeindebestimmungen) | `katalog_anzahl`, `unmittelbar_beispiele`, `notkompetenz_faelle`, `weitergabe_faelle`, `besorgung_faelle`, `verantwortung_beispiele`, `anklage_quorum_grenzfaelle`, `wien_beispiele`
+
 namespace AustrianLawLean.BVG.MittelbareBundesverwaltung
 
 open AustrianLawLean.Grundlagen

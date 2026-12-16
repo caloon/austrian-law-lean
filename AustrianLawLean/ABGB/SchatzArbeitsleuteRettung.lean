@@ -43,6 +43,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 401 bis 403 ABGB (Schatz, Dritteil für zufälliges Finden, Belohnung bei Rettung), OGH RS0012008, RS0012004 | `zufaellig_drittel`, `gedungen_nur_lohn`, `drittel_hoechstens`, `drittel_weniger_als_finderhaelfte`, `grenze_zehn_hundertteile`, `lesarten_bezug_weichen_ab`
+
 namespace AustrianLawLean.ABGB.SchatzArbeitsleuteRettung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

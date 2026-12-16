@@ -11,6 +11,8 @@ Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung,
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fünf Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`
+
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
 /-! ## Rechtsanwälte: Honorar, Haftpflichtversicherung, Fassung ab 2028 -/

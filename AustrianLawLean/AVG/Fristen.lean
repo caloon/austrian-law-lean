@@ -83,6 +83,8 @@ und 2027 (Ostern: 5. April 2026 und 28. März 2027).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32, 33 AVG (Fristberechnung, Wochenende/Feiertag, Postlauf), VwGH Ra 2024/04/0322 | `vier_wochen_gleicher_wochentag`, `samstag_wird_montag`, `verschiebe_nie_frueher`, `neujahr_verschiebt_fristende`, `postlauf_nie_nachteilig`
+
 namespace AustrianLawLean.AVG.Fristen
 
 /-- Ein Kalendertag als Zählung ab dem 1. Jänner 2000 (Tag 0, ein Samstag). -/

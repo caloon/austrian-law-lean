@@ -95,6 +95,8 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat zu diesen Par
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14a, 17, 18 VfGG (elektronische Einbringung, Haftung, Anwaltspflicht, Behandlung der Schriftsätze) | `verstoss_ist_mangel`, `anwaltspflicht_ausnahmen`, `behandlung_beispiele`
+
 namespace AustrianLawLean.VfGG.Schriftsaetze
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

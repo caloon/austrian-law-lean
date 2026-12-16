@@ -82,6 +82,8 @@ Alle Zitate sind aus dem RIS gelesen (Abfragen `ris.py judikatur "StGG Art15"`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 15 und 16 StGG: Rechte der gesetzlich anerkannten Kirche und Religionsgesellschaft mit „anerkannt“ als Parameter (Wertung), häusliche Religionsübung nicht anerkannter Bekenntnisse; Spannung (Ergänzung): VfGH B72/50, Art 63 Abs 2 StV St Germain ergänzt die öffentliche Religionsübung | `art15_ausgaenge`, `art15_voreinstellung_offen`, `art16_ausgaenge`, `art16_anerkannt_nicht_erfasst`, `art16_oeffentlich_nicht_erfasst`, `spannung_oeffentliche_uebung`
+
 namespace AustrianLawLean.StGG.Religionsgemeinschaften
 
 open Grundlagen.Wertung

@@ -19,6 +19,8 @@ Die Beurteilung ist keine Doppelung der Wertung: Sie kennt kein `offen` und brau
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Vorprüfung aus Tatsachen: `verletzt`, `nichtAusgeschlossen`, `nichtErfasst`; Konvention Beurteilung, Wertung, Option (reine Logik, keine Norm) | `Beurteilung`
+
 namespace AustrianLawLean.Grundlagen.Beurteilung
 
 /-- Ergebnis einer verfassungsrechtlichen Vorprüfung: `verletzt` (eine Voraussetzung fehlt feststehend), `nichtAusgeschlossen` (die Voraussetzungen

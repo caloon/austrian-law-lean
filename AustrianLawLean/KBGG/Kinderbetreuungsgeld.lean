@@ -122,6 +122,8 @@ durch die Tage, abgerundet; die Rundungsvorschrift (§ 5 sagt nur „im gleichen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 5, 5b, 6, 24, 24a, 24b, 24d, 51 KBGG | `eae_nie_weniger_als_konto`, `eae_alv_bezug_kein_anspruch`, `bonus_beide_mindestens_124`, `zuverdienst_konto_groesser`, `laenger_weniger_taeglich`
+
 namespace AustrianLawLean.KBGG.Kinderbetreuungsgeld
 
 /-- Welches Modell wird gewählt? -/

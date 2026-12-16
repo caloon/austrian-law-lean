@@ -149,6 +149,8 @@ Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`einkommensjahr`, `
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 15, 19, 21, 23 EStG 1988 (Einkunftsarten, Einkommen, Zufluss, Land- und Forstwirtschaft, Gewerbebetrieb) | `paragraphen_verschieden`, `ermittlung_je_einkunftsart`, `gewinn_gdw_ziffer_hoechstens_drei`
+
 namespace AustrianLawLean.EStG.Einkunftsarten
 
 open AustrianLawLean.Grundlagen.Wertung

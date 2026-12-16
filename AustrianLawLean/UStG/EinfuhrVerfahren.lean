@@ -68,6 +68,8 @@ Letzter Lauf (`tools/mutiere.py`): 14 Mutanten, 12 gültig, 12 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 26 UStG 1994 (Abs 1 Satz 2, Abs 5 lit d), OGH RS0124512 | `voller_abzug_nur_mit_antrag_bei_lit_a`, `ohne_vollen_abzug_erstattung`, `fehlbetrag_gilt_nur_bei_unrichtiger_anmeldung`
+
 namespace AustrianLawLean.UStG.EinfuhrVerfahren
 
 /-! ## Erstattung und Erlass der Einfuhrumsatzsteuer (§ 26 Abs 1 Satz 2) -/

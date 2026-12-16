@@ -107,6 +107,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 108a, 108b EStG 1988 | `satz_grenzen`, `erstattung_hoechstens`, `investmentfonds_offen`
+
 namespace AustrianLawLean.EStG.PensionsvorsorgePraemie
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

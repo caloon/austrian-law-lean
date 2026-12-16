@@ -64,6 +64,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §9" --gericht Vwgh --text` und `ris.py j
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 137 WRG (Strafrahmen in Cent, Verjährung), VwGH Ra 2021/07/0005, Ra 2024/07/0151 | `erheblich_nie_milder`, `erheblich_hebt_bei_38_und_41`, `entwaesserung_ohne_stufe_3`, `stufen_beispiele`, `benutzung_strenger_als_bau`
+
 namespace AustrianLawLean.WRG.Strafen
 
 open AustrianLawLean.AVG.Fristen

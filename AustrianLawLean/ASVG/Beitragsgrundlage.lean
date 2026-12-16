@@ -162,6 +162,8 @@ gerechnet, ohne Rundung des Tagesdurchschnitts).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 45, 49, 51, 108, 293 ASVG | `ueber_hoechstgrundlage_gleich`, `zwei_jobs_je_einzeln`, `anteile_nie_mehr_als_ganzes`
+
 namespace AustrianLawLean.ASVG.Beitragsgrundlage
 
 /-- Die tägliche Höchstbeitragsgrundlage für 2026 in Cent (Art. 1 § 1 Z 2 der Verordnung

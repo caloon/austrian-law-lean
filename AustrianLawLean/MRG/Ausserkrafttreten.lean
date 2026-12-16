@@ -55,6 +55,8 @@ Einordnung (die vier behaltenen Rechtssätze gelesen, die übrigen vier der acht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 58 MRG (Inkrafttreten 1. Jänner 1982, Außerkrafttreten des Mietengesetzes und anderer Vorschriften) und Bausteine für Stichtagsregeln | `inkraft_grenze`, `bestand_grenzen`, `bausteine_grenzen`, `anhaengig_grenzen`, `vorher_begruendet_grenzen`, `aufgehobene_fuenf`, `verweisziel_grenzen`
+
 namespace AustrianLawLean.MRG.Ausserkrafttreten
 
 open AustrianLawLean.Grundlagen

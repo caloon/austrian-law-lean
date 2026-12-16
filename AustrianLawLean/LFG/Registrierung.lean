@@ -66,6 +66,8 @@ Gültigkeitsdauer gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24j Abs 3 bis 6 und 8 LFG in beiden Fassungen (Gültigkeit der Registrierung drei Jahre, Alter und Polizzennummer, Auskünfte an Behörden ab 31.3.2027), § 173 LFG | `ende_gleicher_monat`, `nur_mit_polizze_und_alter`, `neue_fassung_erweitert`, `nur_neue_fassung_sicherheitsbehoerden`, `fassung_am_stichtag`
+
 namespace AustrianLawLean.LFG.Registrierung
 
 open AustrianLawLean.Grundlagen (Datum)

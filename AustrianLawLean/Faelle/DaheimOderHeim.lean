@@ -85,6 +85,8 @@ HBeG §§ 1, 3, 4, 5 (`NOR40097466`, `NOR40088231`, `NOR40097467`, `NOR40088233`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.10: von der 24-Stunden-Betreuung ins Pflegeheim | `gerti_stufe_und_hbeg`, `jana_arbeitszeit`, `birgit_heimvertrag`, `gerti_kuendigung`
+
 namespace AustrianLawLean.Faelle.DaheimOderHeim
 
 open BPGG.Pflegegeld HBeG ABGB.Erwachsenenschutz

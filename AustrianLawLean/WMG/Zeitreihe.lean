@@ -188,6 +188,8 @@ nicht gelesen. (4) Gerundet wird kaufmännisch auf ganze Cent (`rund`); weder WM
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: WMG-VO 2017 bis 2026 (Mindeststandards Wien, Zeitreihe), Vergleich mit Ausgleichszulagenrichtsatz (§ 293 ASVG) und Höchstsatz (§ 5 SH-GG), VfGH G 270/2022 | `alleinstehend_streng_monoton`, `aufwertung_2026_unter_richtsatz`, `wg_2026_unter_2025`, `paar_2024_2025_nur_rundung`, `abzug_nahe_bei_satz`, `rundungsfenster`
+
 namespace AustrianLawLean.WMG.Zeitreihe
 
 open Mindeststandards

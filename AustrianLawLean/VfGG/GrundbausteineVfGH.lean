@@ -65,6 +65,8 @@ Nicht abgefragt: Dieses Hilfsmodul modelliert keine Norm; die Rechtsprechung ste
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Hilfsmodul zu den §§ 51 bis 67 VfGG (Pflichtinhalt von Schriftsätzen, Wochenfristen nach § 35 VfGG, § 125 und § 126 ZPO, Rückwärtsfrist für Äußerungen, Innehalten bis zum Erkenntnis, Verknüpfung „für rechtswidrig zu erklären“) | `fehlend_vollstaendig`, `zwei_wochen_werktag`, `zwei_wochen_samstag`, `zwei_wochen_feiertag`, `lesarten_beginn_beispiel`, `aeusserung_grenzen`, `handlungErlaubt_beispiele`, `fuerRechtswidrig_beispiele`
+
 namespace AustrianLawLean.VfGG.GrundbausteineVfGH
 
 open AustrianLawLean.Grundlagen.Wertung

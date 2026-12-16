@@ -70,6 +70,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 23 UStG 1994 | `verlustreise_keine_aussage`, `margeNetto_le`, `nachweis_noetig`, `vorsteuer_ausgeschlossen`
+
 namespace AustrianLawLean.UStG.Reisebuero
 
 open AustrianLawLean.UStG.Steuersatz

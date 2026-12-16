@@ -51,6 +51,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Zum geltenden Text fand sich ke
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 214, 222, 223, 224 ABGB, OGH RS0135260, RS0133259, RS0133180 | `pflichten214_gdw`, `ohne_notfall_ohne_vorteil_unzulaessig`, `notfall_zulaessig_auch_bei_offenem_vorteil`, `grenze_zehntausend`, `schuldner_befreit_nur_wenn_vermoegen`
+
 namespace AustrianLawLean.ABGB.KindesvermoegenAufsicht
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

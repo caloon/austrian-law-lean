@@ -94,6 +94,8 @@ Aus einer Zahl unter 10 Prozent folgt nie „keine zweisprachige Aufschrift“ (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 7 Z 1 bis 5 des Staatsvertrags von Wien: Rang nur für Z 2 bis 4 nach RIS-Hinweis (BVG BGBl. Nr. 59/1964), Elementarunterricht (G233/89, G2/00), Amtssprache für jedermann (G55/87, Gemeinde als Bezugsgröße), zweisprachige Aufschriften (Ortschaft, „jedenfalls mehr als 10%“ hinreichend, V124/10); Spannungen Höchstgericht und Novelle | `rang_z2_z3_z4_ja`, `rang_z1_z5_nie_nein`, `bezugsgroesse_satz1_gemeinde_satz2_ortschaft`, `grenze_zehn_prozent`, `unter_zehn_prozent_nie_nein`, `bevoelkerung_offen_nie_zulassung`, `fremdsprache_genuegt_nicht`
+
 namespace AustrianLawLean.StVWien.Minderheitenrechte
 
 open Grundlagen.Wertung

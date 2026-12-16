@@ -107,6 +107,8 @@ beide gelesen); `ris.py judikatur "Behindertenpass Neuerungsverbot" --gericht Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41 Abs 2, 43 Abs 2, 45 Abs 6, 46 BBG, § 14 VwGVG, VwGH 2008/11/0083, Ra 2023/11/0140 | `bbg_frist_nie_kuerzer`, `bve_laenger_als_zwei_monate`, `kein_antrag_auf_befristungsaenderung`, `neuerungen_in_der_beschwerde`
+
 namespace AustrianLawLean.BBG.Verfahren
 
 open AustrianLawLean.Grundlagen

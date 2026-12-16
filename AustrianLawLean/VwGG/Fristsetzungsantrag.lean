@@ -99,6 +99,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38, § 38
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38 bis 38b VwGG (Fristsetzungsantrag, Rechtssachen mit gleichartigen Rechtsfragen, Vorabentscheidung) | `nichtEingerechnet_faelle`, `fristsetzungsantragStellbar_grenzen`, `auftragsfristZulaessig_grenzen`, `wirkungBesteht_grenzen`, `handlungErlaubt_faelle`, `rueckziehungspflicht_faelle`
+
 namespace AustrianLawLean.VwGG.Fristsetzungsantrag
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

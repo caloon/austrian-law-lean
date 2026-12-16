@@ -74,6 +74,8 @@ Rechtssätze zu „AStG 1999“ (Ausländerbeschäftigung/Studienrecht, nicht di
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4 AStG (keine Rechtsprechung im RIS) | `feststehend_schlaegt_offen`, `pruefen_monoton_exakt`, `zustaendige_faelle`
+
 namespace AustrianLawLean.AStG.Anwendungsbereich
 
 open AustrianLawLean.Grundlagen.Wertung

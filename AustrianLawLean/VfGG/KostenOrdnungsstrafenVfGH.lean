@@ -61,6 +61,8 @@ Beide Treffer zu § 27 sind gelesen und eingeordnet:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27 und 28 VfGG (Kostenersatz nur bei ausdrücklicher Vorschrift, Ordnungs- und Mutwillensstrafen), OGH RS0132387, LG RFE0100035 | `kostenersatzMoeglich_nie_ja`, `verzeichnung_faelle`, `verhaengung_faelle`, `strafeImRahmen_grenzen`, `strafe_fliesst_dem_bund_zu`, `exekution_ordentliche_gerichte`
+
 namespace AustrianLawLean.VfGG.KostenOrdnungsstrafenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

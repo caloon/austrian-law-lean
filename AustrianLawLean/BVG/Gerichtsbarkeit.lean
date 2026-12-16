@@ -97,6 +97,8 @@ verfassungsrechtlichen Voraussetzungen des Artikels erfüllt sind; die einfachge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 82, 84, 86, 87a, 88, 88a B-VG: Mindestzahl des Besetzungsvorschlags (drei, bei mehreren Stellen das Doppelte, bei zu wenigen Bewerbern ungeregelt), Ernennung der Richter, Übertragung auf nichtrichterliche Bedienstete, Altersgrenze, Entsetzung und Versetzung wider Willen samt Ausnahme bei Änderung der Gerichtsorganisation (Entsetzung nie befreit), zeitweise Enthebung, Sprengelrichter bis 3 vH, Nichturteil (OGH RS0040740) | `mindestzahl_beispiele`, `vorschlag_grenzfaelle`, `ernennung_beispiel`, `entsetzung_nie_befreit`, `amtsenthebung_beispiele`, `sprengel_grenzfaelle`, `nichturteil_ein_mitglied`
+
 namespace AustrianLawLean.BVG.Gerichtsbarkeit
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -57,6 +57,8 @@ Letzter Lauf (`tools/mutiere.py`): 32 Mutanten, 30 gültig, 30 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24a UStG 1994 | `hersteller_zusaetzlich`, `identifizierung_beidseitig`, `option_goldhaendler_braucht_sublit_aa`
+
 namespace AustrianLawLean.UStG.Anlagegold
 
 /-! ## Vorsteuerabzug trotz Steuerbefreiung (Abs 1 und 2) -/

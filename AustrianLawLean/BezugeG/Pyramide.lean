@@ -75,6 +75,8 @@ Die Materialien binden nicht; sie bestätigen den Wortlaut. Die Kundmachungen de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 21 BBezG, §§ 1, 3 BezBegrBVG (Bezugspyramide der obersten Organe in Prozent des Ausgangsbetrags, Rundung auf 10 Cent, Nullrunde 2026 und Faktor 1,01 ab 1. 1. 2027, Obergrenzen der Länder) | `bundespraesident_betrag`, `bezug_monoton`, `mehrere_bezuege`, `anpassung_2027`, `anpassung_2027_erhoeht`, `kundmachung_vor_wirksamkeit`, `landesobergrenzen`, `landesobergrenzen_unter_dem_bund`
+
 namespace AustrianLawLean.BezugeG.Pyramide
 
 open Grundlagen

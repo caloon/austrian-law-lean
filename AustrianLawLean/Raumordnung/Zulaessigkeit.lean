@@ -60,6 +60,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Widmung als Voraussetzung der Baubewilligung in neun Ländern, verbunden mit `Bauordnung.verfahren` (Oö. BauO § 30 Abs 6, Salzburger BauPolG § 9, NÖ BO § 20, Tiroler BO § 34, Wiener BO § 4, VwGH Ra 2022/05/0140) | `wien_nie_verfahren`, `widerspruch_nie_verfahren`, `verboten_nie_keinWiderspruch`, `aufschliessung_noe_sbg`, `bausperre_nur_noe`
+
 namespace AustrianLawLean.Raumordnung.Zulaessigkeit
 
 open Grundlagen Grundlagen.Bauen Plan

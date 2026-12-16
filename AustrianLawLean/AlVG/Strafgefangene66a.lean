@@ -73,6 +73,8 @@ Der VfGH wurde nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 66a AlVG (Strafgefangene), OGH RS0121168, VwGH 2009/08/0129, Ro 2016/08/0002 | `arbeitspflicht_beispiele`, `arbeitspflicht_monoton`, `pflichtversichert_beispiele`, `pflichtversichert_mono`, `versichert_am_grenzen`, `bemessung_beispiele`
+
 namespace AustrianLawLean.AlVG.Strafgefangene66a
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

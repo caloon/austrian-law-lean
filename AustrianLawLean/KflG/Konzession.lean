@@ -76,6 +76,8 @@ Abgefragt: `ris.py judikatur "KflG 1999 §7"` (80 Treffer, die ersten zehn geseh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5, 7, 15, 18, 25 KflG (Antragsfrist, Anhörung, Erteilung, Dauer, Betriebsaufnahme, Widerruf) | `antragsfrist_beispiele`, `ohne_anhoerung_nichtig`, `erteilung_beispiele`, `dauer_beispiele`, `bescheid_nicht_noetig`
+
 namespace AustrianLawLean.KflG.Konzession
 
 open AustrianLawLean.Grundlagen

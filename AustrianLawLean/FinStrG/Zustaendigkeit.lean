@@ -126,6 +126,8 @@ betrifft nur § 35, nicht § 37. „Dieselbe Finanzstrafbehörde“ ist ein Para
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 53, 58 FinStrG, OGH RS0086282, RS0086992 | `gruppe_monoton`, `finanzordnungswidrigkeit_nie_gericht`, `ustbetrug_immer_gericht`, `zusammenrechnung_beispiel`
+
 namespace AustrianLawLean.FinStrG.Zustaendigkeit
 
 /-- Art des Finanzvergehens für die Wertgrenzen: § 53 Abs 2 senkt die Grenze bei Schmuggel, Hinterziehung

@@ -42,6 +42,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 59 (0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 59 MRG (Vollziehung) | `vollzug_beispiele`, `bundesrechte_nur_landesregierungen`, `justiz_nur_uebrige`
+
 namespace AustrianLawLean.MRG.Vollziehung
 
 /-- Die Bestimmungen, die § 59 einzeln nennt, und alle übrigen. -/

@@ -40,6 +40,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 UVP-G 2000, Anhang 1 Z 1 bis 3, VwGH Ra 2025/05/0207, Ra 2024/07/0212 | `wahl_prioritaet`, `massenabfalldeponie_schutzgebiet_nie_milder`, `mischdeponie_summe`, `mischdeponie_schutzgebiet`, `einzelfallpruefung_nur_bei`
+
 namespace AustrianLawLean.UVPG.Abfallanlagen
 
 /-- Kategorie des schutzwürdigen Gebiets nach Anhang 2 (soweit für Abfallanlagen in Anhang 1 benannt). `keines`: Das Vorhaben liegt in keinem (am maßgeblichen Tag ausgewiesenen) schutzwürdigen Gebiet. -/

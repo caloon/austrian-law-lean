@@ -51,6 +51,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, da keine Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 76a, 77, 78, 80, Art. 25 VwGG (Datenschutz, Vollziehung, dynamische Verweisung; zum Teil nur zitiert) | `vollziehung_beispiele`, `fassung_beispiele`
+
 namespace AustrianLawLean.VwGG.Schlussbestimmungen
 
 open AustrianLawLean.Grundlagen

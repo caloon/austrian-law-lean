@@ -75,6 +75,8 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §11“ und „§2“ am 10. Dezember 2026 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 FSG-GV (Zuckerkrankheit: 60 und 36 Monate, Kontrollen, Wartefrist), § 2 Abs 1 FSG-GV, VwGH Ra 2020/11/0052, Ra 2015/11/0072 | `hoechstdauer_grenzen`, `gruppe2_alle_fuenf`, `begruendungNoetig_grenzen`, `kontrolle_nie_allein`, `wartefrist_grenzen`
+
 namespace AustrianLawLean.FSGGV.Zucker
 
 open AustrianLawLean.Grundlagen.Wertung

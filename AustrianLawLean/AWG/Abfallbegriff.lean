@@ -40,6 +40,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §2" --gericht Vwgh --text`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5 AWG 2002, VwGH Ra 2025/13/0109, Ra 2024/13/0096, Ra 2024/13/0128 | `nebenprodukt_nie_abfall`, `neue_sache_ohne_entledigung_kein_abfall`, `abfallende_braucht_produktanforderungen`, `alle_ausgaenge`
+
 namespace AustrianLawLean.AWG.Abfallbegriff
 
 /-- Der Sachverhalt für die Einstufung einer beweglichen Sache nach § 2 Abs 1, 3 und 3a AWG; alle Wertungen sind Eingaben. -/

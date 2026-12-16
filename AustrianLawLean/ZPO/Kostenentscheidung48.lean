@@ -130,6 +130,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (19 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 50, 51, 52, 53, 54 ZPO (Kostenentscheidung: Umfang, Vorbehalt, Einwendungsfrist, Ergänzungsfrist) | `kostenentscheidung_beispiele`
+
 namespace AustrianLawLean.ZPO.Kostenentscheidung48
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)

@@ -195,6 +195,8 @@ Wechsel in die bisher vermietete Wohnung, Abriss durch einen Bauträger) sind ni
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: EStG 1988 § 30 Abs 1 Satz 3 und Abs 2 Z 1 (Fassungen bis 31. 3. 2012 und seit 1. 4. 2012), § 124b Z 215, ErläutRV 1680 BlgNR XXIV. GP, BFG RV/7105679/2015 (Besitzzeit des Erblassers, zwei Lesarten); EStR 2000 Rz 6632, 6633, 6639, 6641, 6642, 6643, 6644 (Richtlinie, Findok, neben den Lesarten: nach Gesetz / nach Richtlinie) | `altrecht_besitzzeit_zaehlt`, `altrecht_ohne_aufgabe`, `neues_recht_verlangt_aufgabe`, `lesarten_unterscheiden_sich`, `lesart_b_impliziert_a`, `lesart_b_wie_immobilienertragsteuer`, `richtlinie_nicht_weiter_als_lesart_b`, `praxis_deckt_oder_enger`, `richtlinie_enger_nur_wegen_lit_a`, `richtlinie_ohne_aufgabe_nicht_befreit`, `nachRichtlinie_none_iff`, `richtlinie_enger_beispiel`
+
 namespace AustrianLawLean.EStG.GeerbteWohnung
 
 open Grundlagen

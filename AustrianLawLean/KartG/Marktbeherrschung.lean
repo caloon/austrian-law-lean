@@ -86,6 +86,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §4" --gericht Justiz --text` (zehn Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 4a, 5 KartG, OGH RS0110205, RS0063539, RS0123263 | `vermutung_30_prozent`, `beweislast_nicht_erwiesen`, `gegenbeweis_widerlegt`, `relative_marktmacht_genuegt`, `unter_einstand_beweislast`, `ohne_beherrschung_kein_missbrauch`
+
 namespace AustrianLawLean.KartG.Marktbeherrschung
 
 /-- § 4 Abs 2 KartG: Angaben zum Unternehmer und zum relevanten Markt für die Vermutung. Anteile in Promille. -/

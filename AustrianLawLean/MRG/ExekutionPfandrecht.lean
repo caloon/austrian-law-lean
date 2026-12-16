@@ -76,6 +76,8 @@ abbildet. VwGH und VfGH wurden nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41, 42, 42a MRG (Aufhebung der Unterbrechung, Exekutionsbeschränkungen, Vorzugspfandrecht), OGH RS0102513, RS0070465, RS0112851 | `aufhebung_braucht_alle_voraussetzungen`, `verfuegung_faelle`, `entzogen_faelle`, `barzahlung_und_uebernahme_decken_forderung`
+
 namespace AustrianLawLean.MRG.ExekutionPfandrecht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

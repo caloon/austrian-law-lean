@@ -175,6 +175,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30 bis 33b BPGG | `reisekosten_beispiele`, `verarbeitung_beispiele`, `mitwirkung_beispiele`, `statistik_beispiele`, `statistik_praefix`, `brz_ueberlassung_beispiele`
+
 namespace AustrianLawLean.BPGG.MitwirkungQualitaetBPGG
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -61,6 +61,8 @@ Gestrichen: RS0091146 (Spezialität von Blutschande und Nötigung zum Beischlaf)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 106, 106a StGB, OGH RS0092959, RS0092878, RS0092957, RS0092088, RS0093043, RS0134880, RS0093747, RS0090842, RS0132259 | `rahmen_grenzen`, `rahmen_verbrechen`, `beurteile106_ausgaenge`, `selbstmord_rahmen`, `ohne_abs1_kein_abs2`, `ohne_noetigung_kein_tatbestand106`
+
 namespace AustrianLawLean.StGB.SchwereNoetigung
 
 open AustrianLawLean.Grundlagen.Wertung

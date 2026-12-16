@@ -64,6 +64,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 162 (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 162, 163, 165, 166 UGB (Anmeldung der Kommanditgesellschaft, Wettbewerb, Kontrollrecht), OGH RS0133140, RS0142798 | `listen_162`, `listen_ueberschneiden_sich_nicht`, `fbg_anmeldung_vollstaendig_beispiele`, `fbg_wie_p106`, `fehlende_pflichtangabe_nein`, `abs2_abs3_beispiele`
+
 namespace AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

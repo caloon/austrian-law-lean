@@ -74,6 +74,8 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 58, 59 VwGG (Zuerkennung auf Antrag, Antragsfrist, Vollstreckung; Übung bei Verspätung) | `abs2_monoton`, `entscheidung_ohne_antrag`, `rechtzeitig_wochenende`, `jedenfalls_nur_diese`
+
 namespace AustrianLawLean.VwGG.AufwandersatzAntrag
 
 open AustrianLawLean.Grundlagen

@@ -135,6 +135,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 45, 46, 46a, 47, 48 AlVG | `antrag_beispiele`, `mitteilung_beispiele`, `wiederaufnahme_beispiele`
+
 namespace AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 
 open AustrianLawLean.Grundlagen

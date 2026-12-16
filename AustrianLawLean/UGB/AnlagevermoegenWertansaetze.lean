@@ -75,6 +75,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 203 (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 203, 204 UGB (Anschaffungs- und Herstellungskosten, Firmenwert, Abschreibungen), OGH RS0133702 | `anschaffungskosten_rechnung`, `herstellungskosten_rechnung`, `gemeinkosten_unterbeschaeftigung`, `wahlrechte_herstellungskosten`, `verwaltung_vertrieb_nie`, `ansatz_anlagevermoegen`
+
 namespace AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -87,6 +87,8 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 53 VwGG (Aufwandersatz: Schriftsatz-, Fahrt-, Aufenthalts- und Verhandlungsaufwand, Gebührenersatz; mehrere Revisionswerber und Parteien, Teilung, niedrigste Geschäftszahl), VwGH Ra 2026/03/0022, Ra 2024/01/0289, Ra 2025/04/0236 | `teilen_beispiele`, `fahrtkosten_kette`, `ersatz_hoechstens_entrichtet`, `teilen_summe`, `niedrigste_le`
+
 namespace AustrianLawLean.VwGG.AufwandersatzMehrere
 
 open AustrianLawLean.Grundlagen

@@ -162,6 +162,8 @@ Summe nicht (Lesart, keine Rechtsprechung gefunden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton`
+
 namespace AustrianLawLean.TilgG.Tilgungsfrist
 
 /-- Vollzugsstand einer Verurteilung für den Beginn der Tilgungsfrist (§ 2 Abs 1 und 2 TilgG). -/

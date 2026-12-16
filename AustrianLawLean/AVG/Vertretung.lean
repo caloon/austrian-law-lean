@@ -70,6 +70,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9 bis 12 AVG (Handlungsfähigkeit, Vertreter, Vollmacht, Rechtsbeistand, Kurator) | `vorschrift_geht_vor`, `erwachsenenvertretung_schliesst_aus`, `mangel_ist_verbesserung`, `bestellung_schliesst_nicht_aus`
+
 namespace AustrianLawLean.AVG.Vertretung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

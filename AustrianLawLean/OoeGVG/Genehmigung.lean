@@ -100,6 +100,8 @@ nach § 4 keine Genehmigung nötig.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis`
+
 namespace AustrianLawLean.OoeGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -96,6 +96,8 @@ Keine belegten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 49a bis 50d B-VG: Wiederverlautbarung (B-VG ausgenommen, sechs Änderungen), Genehmigung von Staatsverträgen (drei Ausgänge, Länderzustimmung, Sprachfassungen, Quorum des Art 50 Abs 4 Satz 2 gleich `EUBeschluesse.beschlussMitQuorum`), Europäischer Stabilitätsmechanismus (Ermächtigung des Vertreters, Stellungnahme) | `quorum_art50_gleich`, `genehmigung_monoton`, `sprachgrundlage_nie_nein`, `muss_ablehnen_gdw_nicht_zustimmen`, `geltungstag_wie_art49`
+
 namespace AustrianLawLean.BVG.Staatsvertraege
 
 open AustrianLawLean.Grundlagen (Datum)

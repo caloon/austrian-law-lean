@@ -65,6 +65,8 @@ Abgefragt: `ris.py judikatur "NÖ Fischereigesetz 2001 §9" --gericht Vwgh` (und
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 10, 12, 36 NÖ Fischereigesetz 2001 | `aneignung_erlaubt_genau_dann`, `bescheid_nie_strenger`, `nachweis_geht_vor`
+
 namespace AustrianLawLean.NOeFischG.Fischereirecht
 
 /-- Art des Gewässers für die Zuordnung des Fischereirechts nach § 4 Abs 4. -/

@@ -77,6 +77,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1097, 1098, 1110, 1111 ABGB, OGH RS0020583, RS0020683, RS0020748 | `klage_am_letzten_tag`, `klage_zu_spaet`, `ohne_klage_frist`, `anzeigepflicht_ohne_anzeige`, `anzeige_erfuellt_oder_nicht_verlangt`
+
 namespace AustrianLawLean.ABGB.BestandGebrauch
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

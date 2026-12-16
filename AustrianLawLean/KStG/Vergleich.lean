@@ -52,6 +52,8 @@ Mindeststeuer ist als jährlicher Betrag ohne Anrechnung (hier gilt nur die Zahl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: GmbH oder Einzelunternehmen (KöSt, KESt, § 33 EStG) | `gesamtbelastung_hoechstens`, `kleiner_gewinn_einzel`, `grenze_unter`, `grenze_ueber`
+
 namespace AustrianLawLean.KStG.Vergleich
 
 open Koerperschaftsteuer

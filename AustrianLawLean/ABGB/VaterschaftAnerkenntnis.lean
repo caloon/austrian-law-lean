@@ -54,6 +54,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Die gelesenen Rechts
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 144–147 ABGB, OGH RS0143738, RS0128912, RS0130561 | `vater144_gdw`, `ehe144_dreihundert_tage`, `widerspruchRechtzeitig146_gdw`, `rechtswirksam147_gdw`
+
 namespace AustrianLawLean.ABGB.VaterschaftAnerkenntnis
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

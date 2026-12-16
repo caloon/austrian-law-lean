@@ -61,6 +61,8 @@ acht Länder weiterhin `none`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt`
+
 namespace AustrianLawLean.Jugendschutz
 
 open Grundlagen

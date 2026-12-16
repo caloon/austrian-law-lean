@@ -117,6 +117,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §38" --gericht Vwgh --text` (676 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38, 40, 41 BDG (Versetzung, Verwendungsänderung, Überstellung), VwGH Ra 2022/12/0158, Ra 2023/12/0097, Ra 2023/12/0082 | `ressortwechsel_ohne_zustimmung_nichtig`, `provisorisch_ohne_interesse_zulaessig`, `ortsverbot_nicht_bei_z4_z5`, `dienstbereich_ohne_interessenpruefung`, `ueberstellung_von_amts_wegen_nur_gleich_oder_hoeher`, `ueberstellung_abwaerts_nur_mit_zustimmung`, `abberufung_gleichwertig_keine_versetzung`, `abberufung_ohne_zuweisung_ist_versetzung`, `keine_zuweisung_nicht_rechtzeitig`
+
 namespace AustrianLawLean.BDG.Verwendung
 
 open AustrianLawLean.Grundlagen

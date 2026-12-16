@@ -117,6 +117,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3a UStG 1994, OGH RS0114955 | `verwendung_ohne_vorsteuerabzug`, `grundstueck_verwendung_offen`, `aufmerksamkeit_nicht_gleichgestellt`, `besorgung_wie_besorgte`, `kurzfristig_grenzen`
+
 namespace AustrianLawLean.UStG.OrtSonstigeLeistung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

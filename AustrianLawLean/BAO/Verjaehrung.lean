@@ -115,6 +115,8 @@ Entstehungstag zehn Jahre später entspricht (ohne Verschieben auf einen Werktag
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 207, 208, 209, 209a, 238 BAO, VwGH Ro 2022/16/0020, Ra 2024/13/0121 | `antragsfrist_gleich_verjaehrung`, `verlaengerung_nie_kuerzer`, `festsetzung_nie_nach_absoluter_grenze`, `gutschrift_rettet_vor_verjaehrung`, `einhebung_nie_vor_festsetzung`
+
 namespace AustrianLawLean.BAO.Verjaehrung
 
 open AustrianLawLean.AVG.Fristen (Tag Datum plusJahre tagNr)

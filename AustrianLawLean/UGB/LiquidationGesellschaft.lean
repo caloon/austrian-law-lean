@@ -101,6 +101,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 145 (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 145 bis 150 UGB (Liquidation, Liquidatoren, Bestellung, Abberufung, Eintragung, Befugnisse), OGH RS0049011, RS0060068, RS0061834, RS0062298, RS0074939, RS0114803, RS0119052, RS0122887, RS0126312, RS0131959, RS0133279 | `liquidations_beispiele`, `liquidation_andere_insolvenzformen`, `abs2_ohne_zustimmung_nie_unterbleibt`, `liquidatoren_beispiele`, `beteiligter_lesarten`, `ernennung_kleene`
+
 namespace AustrianLawLean.UGB.LiquidationGesellschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -46,6 +46,8 @@ Die Entscheidung des VfGH im Anlassfall E1890/2018 ist hier nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 22: VfGH V20/2019 (Plakatierungsverbot, Meinungsfreiheit); Zahlen der Entscheidung (30 auf 4 Flächen, 80 € auf 50 €) festgehalten, Eingriff ohne gesetzliche Grundlage verletzt | `zahlen_der_entscheidung`, `verletzt_meinungsfreiheit`, `ohne_grundlage_unverhaeltnismaessig`, `abwaegung_offen_nie_gerechtfertigt`, `keine_zensur_nur_eingriffspruefung`
+
 namespace AustrianLawLean.Praxisfaelle.Plakatierungsverbot
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

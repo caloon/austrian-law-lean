@@ -56,6 +56,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 159 UGB (zeitliche Begrenzung der Gesellschafterhaftung) | `nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`, `grenzfall_spaete_faelligkeit`, `grenzfall_wochenende`, `lesarten_kuerzere_frist`, `nicht_kuerzer`
+
 namespace AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
 
 open AustrianLawLean.Grundlagen

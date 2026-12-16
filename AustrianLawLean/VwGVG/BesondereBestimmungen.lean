@@ -60,6 +60,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 21 Mutanten, 17 gültig, 17 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 36, 53, 54 VwGVG | `gemeint36_beispiele`, `aufruf53_beispiele`, `frist_verhalten_vier_wochen`, `vorstellung_beispiele`
+
 namespace AustrianLawLean.VwGVG.BesondereBestimmungen
 
 open AustrianLawLean.AVG.Fristen

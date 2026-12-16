@@ -62,6 +62,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 256 bis 258 StGB (Nachrichtendienst, Feinddienst, Beweismittelfälschung), OGH RS0095683, RS0094378 | `p256_beispiele`, `p257_beispiele`, `p258_beispiele`, `verrat_nicht_noetig`
+
 namespace AustrianLawLean.StGB.Landesverrat
 
 open AustrianLawLean.Grundlagen.Wertung

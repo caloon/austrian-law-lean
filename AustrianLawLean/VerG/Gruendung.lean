@@ -135,6 +135,8 @@ Abs 2 EMRK, Verstoß gegen Strafgesetze usw.) sind Eingabe; Voreinstellung `offe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12, 13, 14, 29, 31 VerG 2002: Errichtungsanzeige, Erklärung „Gründung nicht gestattet“ als Wertung, Fristen tagesgenau mit Verschiebung nach § 33 AVG, Auflösung, Strafrahmen; Brücke zu `VerG/Organe` | `fristEnde_werktag`, `erklaerung_frist_grenzen`, `entstanden_grenze`, `bruecke_organe`, `unvollstaendig_fristlauf_offen`, `rechtzeitige_erklaerung_zustellversuch`, `erklaerung_ohne_art11_nie_geboten`, `kein_rechtsanspruch_auf_untersagung`, `meldung_grenze`, `aufloesbarkeit_stimmt_mit_organe_ueberein`, `paragraph31_strafrahmen`
+
 namespace AustrianLawLean.VerG.Gruendung
 
 open Grundlagen.Wertung AVG.Fristen

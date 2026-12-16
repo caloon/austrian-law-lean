@@ -97,6 +97,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 107 EStG 1988 | `interesse_hochwasser`, `abzugsteuer_beispiel`, `vorschreibung_wie_paragraph_100`
+
 namespace AustrianLawLean.EStG.Leitungsrechte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

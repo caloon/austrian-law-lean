@@ -56,6 +56,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 49j (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49j, 50, 51, 52, 52a MRG (4. Mietrechtliches Inflationslinderungsgesetz, Mietzinsreserve, Abtretung, Pfandrechte), OGH RS0008712 | `abs49j_grenzen`, `abs51_52a_grenzen`
+
 namespace AustrianLawLean.MRG.UebergangsregelungMietrechtlichenInflationslinderungsgesetz
 
 open AustrianLawLean.Grundlagen

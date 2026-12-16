@@ -92,6 +92,8 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 15, 30 Kärntner Veranstaltungsgesetz 2010 | `antragsfrist`, `versagungsfrist`, `versagung_in_antragszeit`
+
 namespace AustrianLawLean.KtnVAG.Anzeige
 
 /-- Gruppe der Veranstaltung nach § 15 Abs 1 (Zusammenfassung der Buchstaben des § 6 Abs 1):

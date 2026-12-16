@@ -85,6 +85,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Rechtssätze be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 37, 38, 38a, 39, 39a AVG (Vorfragen, Vorabentscheidung, Verbindung, Schluss des Ermittlungsverfahrens in acht Wochen, Dolmetscher), OGH RS0036845, RS0049771 | `zwei_akte_keine_vorfrage`, `aussetzung_nur_bei_anhaengigkeit`, `vorabentscheidung_beschraenkt`, `schluss_grenze_acht_wochen`, `fortsetzung_braucht_antrag_und_merkmale`
+
 namespace AustrianLawLean.AVG.ZweckGangErmittlungsverfahrens
 
 open AustrianLawLean.Grundlagen.Wertung

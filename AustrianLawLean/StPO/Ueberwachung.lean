@@ -45,6 +45,8 @@ Zitate (wörtlich):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 134, 135, 137, 138 StPO: Auskunft über Daten, Beschlagnahme von Briefen, Überwachung von Nachrichten; Zuständigkeit als geschlossene Liste, Schwelle mehr als ein Jahr (12/13 Monate), Zustellung, Brücke zu Art 10a | `form_mangel_schlaegt_offen`, `verkehrsdaten_trotzdem_bewilligung`, `stammdaten_ersuchen`, `schwelle_beidseitig`, `brief_schwelle`, `ohne_bewilligung_art10a_verletzt`
+
 namespace AustrianLawLean.StPO.Ueberwachung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

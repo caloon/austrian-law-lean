@@ -175,6 +175,8 @@ Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24a VwGG (Revision, Fristsetzungsantrag, Wiederaufnahme, Wiedereinsetzung; 340 Euro, Befreiungen, Verfahrenshilfe; Zählung bei mehreren Absprüchen), VwGH Fr 2025/18/0011, Fr 2024/02/0009, Fr 2025/15/0001, Ra 2026/14/0025, Ra 2025/02/0148 | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `gebietskoerperschaft_befreit`, `nachtraeglich_keine_befreiung`, `befreit_nichts_entrichtet`, `satz_wie_vfgg`, `gesamtgebuehr_monoton`
+
 namespace AustrianLawLean.VwGG.Eingabengebuehr
 
 open AustrianLawLean.Grundlagen

@@ -131,6 +131,8 @@ des OGH.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 1 bis 5 MRG (Voll-, Teil-, Ausnahmebereich), OGH RS0066883, RS0069666, RS0133596 | `neubau_nach_1953_nie_voll`, `teil_gilt_kein_richtwert`, `vollausnahme_geht_vor`, `wirtschaftspark_ohne_kaution`
+
 namespace AustrianLawLean.MRG.Anwendungsbereich
 
 open Grundlagen

@@ -95,6 +95,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 39, 39b AlVG | `satz2_unerheblich`, `beruecksichtigung_nie_nein`, `mindestbetrag_greift`
+
 namespace AustrianLawLean.AlVG.UebergangsgeldUmschulungsgeld
 
 open AustrianLawLean.Grundlagen

@@ -44,6 +44,8 @@ Der Umfang des Afterpfandrechts (die Höhe der gesicherten Forderung im Verhält
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 454, 455, 460 ABGB, OGH RS0004231 | `afterpfand_gdw`, `afterpfand_braucht_pfandrecht`, `zahlung_nur_mit_willen_oder_hinterlegung`, `haftung_gdw`
+
 namespace AustrianLawLean.ABGB.Afterpfand
 
 /-! ## § 454: Wann wird die Weiterverpfändung zum Afterpfand? -/

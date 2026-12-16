@@ -89,6 +89,8 @@ Vollendung des 35. Lebensjahres zu leisten“ wie heute. Materialien zu spätere
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 5, § 7 ZDG, VwGH Ra 2024/11/0124 | `praesenzdienst_nie_laenger`, `mindestens_vier_monate`, `ab_35_nur_nach_praesenzdienst`
+
 namespace AustrianLawLean.ZDG.Dauer
 
 open Grundlagen

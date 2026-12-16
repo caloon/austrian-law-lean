@@ -51,6 +51,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Beamtin A 2, Gehalt und Sonderzahlung 2026, Ruhestandsversetzung 1. 1. 2027, Ruhegenuss, Pensionssicherungsbeitrag, Hinterbliebene | `pensionssystem`, `gehalt_stufe_18`, `vorrueckung_und_zulage`, `sonderzahlung_q4`, `ruhegenuss_ruhestand_2027`, `sicherungsbeitrag_gleich`, `ruhegenuss_ohne_kuerzung`, `hinterbliebene`
+
 namespace AustrianLawLean.Faelle.Beamtengehalt
 
 open Grundlagen

@@ -89,6 +89,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 19 AlVG | `fuenf_jahre_tage`, `inland_hoechstens_fuenf_jahre`, `krankheit_unbegrenzt`, `selbstaendig_mit_und_ohne_vorzeit`, `lesarten_unterscheiden_sich`, `gemeinsam_hoechstens_je_absatz`
+
 namespace AustrianLawLean.AlVG.Rahmenfristerstreckung
 
 open AustrianLawLean.Grundlagen.Fristende

@@ -140,6 +140,8 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 Abs 6 Z 1 lit a bis f, § 27a Abs 3 Z 2 lit b und Z 4 lit b, § 1, § 31 EStG, VwGH 2013/13/0038 | `nichtfestsetzung_nur_auf_antrag_in_eu`, `nachweispflicht_grenze`, `bemessung_nie_ueber_wegzugswert`, `wiedereintritt_ak_hoechstens_urspruenglich`
+
 namespace AustrianLawLean.EStG.WegzugFolgen
 
 open Wegzug WegzugBetrieb Grundlagen

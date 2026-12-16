@@ -65,6 +65,8 @@ des Unternehmers von der Überschreitung und von den Umständen der groben Fahrl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 KSchG, OGH RS0019707, RS0065571, RS0121954, RS0121435, RS0126152, RS0126153 | `bewusste_beschraenkung_wirkt`, `unbewusste_beschraenkung_wirkt_nicht`, `ruecktritt_nur_bei_grober_fahrlaessigkeit`, `vorbehalt_verstoesst`, `schriftform_vs_ausschluss`
+
 namespace AustrianLawLean.KSchG.Vertretungsmacht
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

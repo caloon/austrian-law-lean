@@ -53,6 +53,8 @@ und ob alle Gesellschafter zum Personenkreis zählen, sind Eingaben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 5, § 22 Abs 5 UmgrStG, § 4 Abs 4, § 7 Abs 1 Z 2 lit c GrEStG (Grunderwerbsteuer bei Umgründungen, Immobiliengesellschaft), VwGH Ro 2020/16/0049 | `immobiliengesellschaft_dreieinhalb`, `nahestehende_gesellschafter_halbes_prozent`, `umgruendung_regelsatz_verweis`, `immobiliengesellschaft_nie_billiger`, `gleich_wie_anteile`
+
 namespace AustrianLawLean.UmgrStG.Grunderwerbsteuer
 
 /-- Sachverhalt: der grunderwerbsteuerliche Erwerbsvorgang aus einer Verschmelzung oder Einbringung. Beträge in Cent. -/

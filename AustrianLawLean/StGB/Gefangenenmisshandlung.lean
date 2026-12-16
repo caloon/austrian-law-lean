@@ -53,6 +53,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 312, 312a, 312b StGB (Quälen eines Gefangenen, Folter, Verschwindenlassen), OGH RS0090636, RS0092359, RS0092871, RS0096334, RS0096336, RS0096357, RS0096361, RS0096364, RS0128224 | `rahmen312_folgen`, `rahmen312a_folgen`, `faktisch_nur_bei_ausfall`
+
 namespace AustrianLawLean.StGB.Gefangenenmisshandlung
 
 open AustrianLawLean.Grundlagen.Wertung

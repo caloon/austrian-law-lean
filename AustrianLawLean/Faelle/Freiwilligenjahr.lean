@@ -55,6 +55,8 @@ RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Sozialjahr nach der Matura statt des Zivildienstes (FreiwG, ZDG, FLAG) | `fall_zivildienst`, `fall_variante_abbruch`
+
 namespace AustrianLawLean.Faelle.Freiwilligenjahr
 
 open Grundlagen Grundlagen.Wertung

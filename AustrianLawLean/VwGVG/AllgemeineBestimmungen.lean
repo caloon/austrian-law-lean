@@ -95,6 +95,8 @@ Jede Stelle der §§ 1 bis 6 ist einer Definition zugeordnet (`@key`). Nicht mit
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1–6 VwGVG (Zuständigkeit, Rechtshilfe, Enthaltung) | `landessache_geht_vor`, `bvwg_schlaegt_alles`, `zustaendigkeit_monoton`, `lesarten_unterscheiden_sich_genau_bei_bestimmbarer_unzustaendigkeit`, `enthaltung_monoton_exakt`, `z1_genuegt_fuer_enthaltung`
+
 namespace AustrianLawLean.VwGVG.AllgemeineBestimmungen
 
 open AustrianLawLean.Grundlagen (Bundesland)

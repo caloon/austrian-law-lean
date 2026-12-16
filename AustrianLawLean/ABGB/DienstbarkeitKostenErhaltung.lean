@@ -75,6 +75,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 483 (26 Treffer, die erst
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 483, 487, 490, 491, 494 ABGB (Erhaltungsaufwand, verhältnismäßiger Beitrag, Mauer und Schornstein, Regenwasser, Gräben, Wegerhaltung, Lesarten zum Notweg), OGH RS0011750, RS0116384, RS0038228, RS0038236, RS0011682 | `beitrag_hoechstens_aufwand`, `anteile483_ergeben_aufwand`, `lesarten_483_weichen_nur_ab`, `unzumutbar_kein_beitrag`, `abtretung_befreit`, `notweg_nur_berechtigter_ohne_anteil`, `zwei_nutzer_hoechstens_aufwand`
+
 namespace AustrianLawLean.ABGB.DienstbarkeitKostenErhaltung
 
 /-! ## Erhaltungsaufwand und verhältnismäßiger Beitrag (§ 483 ABGB) -/

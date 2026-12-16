@@ -98,6 +98,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7 bis 12 UGB (Firmenbuch, Einsicht, Veröffentlichung, öffentliche Beglaubigung, Zweigniederlassung), OGH RS0132801, RS0123719 | `einzelunternehmer_beispiele`, `eintragung_nach_schwellenueberschreitung`, `loeschung_grenzen`, `gesbr_beispiele`, `gesbr_lesarten_gehen_auseinander`, `einsicht_beispiele`
+
 namespace AustrianLawLean.UGB.FirmenbuchFuehrung
 
 open AustrianLawLean.Grundlagen

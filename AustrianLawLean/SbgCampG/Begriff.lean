@@ -37,6 +37,8 @@ Der erste Satz von § 2 Z 2 (Tourismus, Zwecke, Abstellen von Kraftfahrzeugen), 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 Z 2, 7 Abs 2, 12 S.CampG, VwGH Ro 2020/06/0006 | `woche_grenze`, `gaeste_grenze`, `sechs_grenze`, `mobilheim_ab_erstem`, `erlischt_grenze`, `leerstand_grenze`, `erlischt_verwirklicht_nie`, `beseitigung_hoechstens_fuenf`
+
 namespace AustrianLawLean.SbgCampG.Begriff
 
 /-! ## Begriff „Campingplatz“ (§ 2 Z 2) -/

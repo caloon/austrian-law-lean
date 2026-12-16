@@ -75,6 +75,8 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 VfGG (Beschlussfähigkeit, Umlaufverfahren, Rückwärtsfrist von sieben Tagen) | `beschlussfaehig_grenzen`, `beschlussfaehig_mono_ja`, `mitteilung_grenzen`
+
 namespace AustrianLawLean.VfGG.Beschlussfaehigkeit
 
 open AustrianLawLean.Grundlagen

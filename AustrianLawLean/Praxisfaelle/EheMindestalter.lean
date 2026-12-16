@@ -47,6 +47,8 @@ Spruch: Der Antrag wird abgewiesen. Die Wortfolge „volljährig und“ in § 1 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 25: VfGH G81/2026 vom 7. 10. 2026 (Nichtigerklärung einer im Ausland geschlossenen Ehe der 16-Jährigen, Volljährigkeit als heiratsfähiges Alter, Art 12 und 8 EMRK, § 1 und § 22 EheG) | `zahlen_der_entscheidung`, `ehefaehigkeit_der_beiden`, `altersgrenze_haelt`
+
 namespace AustrianLawLean.Praxisfaelle.EheMindestalter
 
 open AustrianLawLean.Grundlagen (Datum)

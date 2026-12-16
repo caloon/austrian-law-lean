@@ -64,6 +64,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 21a AlVG | `tagesbetrag_beispiele`, `kind_beispiele`, `partner_beispiele`, `familienzuschlag_beispiele`, `anpassung_beispiele`, `dauerstufe_beispiele`
+
 namespace AustrianLawLean.AlVG.Leistungshoehe
 
 open AustrianLawLean.Grundlagen

@@ -66,6 +66,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: 11 Anmerkungsartikel des StGB mit Umsetzungs- und Notifikationshinweisen zu Richtlinien (Dokumentnummer und BGBl. geprüft) | `umsetzungen_anzahl`, `umsetzung_zuordnung_beispiele`, `ohne_paragraph_327`
+
 namespace AustrianLawLean.StGB.AnmerkungsartikelUmsetzung
 
 open AustrianLawLean.StGB.Schlussbestimmungen

@@ -60,6 +60,8 @@ anders zitiert, ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 66 VfGG (Staatsverträge: Abschnitt H oder F je nach Art, Vertretung, Ladung, Zustellung an drei Stellen, Inhalt der Kundmachung) | `abschnitt_beispiele`, `vertretung_beispiele`, `zustellung_beispiele`, `kundmachung_maengel`, `bundeskanzler_nur_bei_nationalrat`
+
 namespace AustrianLawLean.VfGG.StaatsvertragspruefungVfGH
 
 open AustrianLawLean.Grundlagen

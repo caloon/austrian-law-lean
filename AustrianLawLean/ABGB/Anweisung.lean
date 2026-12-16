@@ -54,6 +54,8 @@ Keine Spannung belegt: Die gelesenen Rechtssätze bestätigen oder ergänzen den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1400–1403 ABGB, OGH RS0032722, RS0033004 | `anspruch_gdw_zugekommen`, `folgepflicht_ist_min`, `einwendung_gdw`, `verjaehrung_grenze`
+
 namespace AustrianLawLean.ABGB.Anweisung
 
 /-! ## Annahme und Anspruch (§ 1400 ABGB) -/

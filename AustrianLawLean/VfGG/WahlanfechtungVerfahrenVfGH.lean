@@ -99,6 +99,8 @@ Definitionen ohne gültigen Mutanten (das Werkzeug erreicht sie nicht): `fristge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 68, 69, 70 VfGG (Wahlanfechtung: Vierwochenfrist mit Postlauf und Verschiebung nach ZPO, Instanzenzug der Gemeinde, Ladungen, Stattgabe, Aufhebung, Wählbarkeit, Fernbleiben und Mandat bei Wiederholungswahl) | `wahlfrist_beispiele`, `wahlanfechtung_grenzen`, `postlauf_beispiele`, `wochenfristEnde_nie_offen`, `stattgabe_beispiele`, `ohne_nachweis_nicht_offen`, `fernbleiben_beispiele`, `mandat_beispiele`
+
 namespace AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

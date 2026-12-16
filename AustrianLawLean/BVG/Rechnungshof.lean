@@ -92,6 +92,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 121 bis 126 B-VG: Rechnungshof als Organ von Nationalrat und Landtag, Gegenzeichnung von Finanzschulden, Einkommensbericht, Wahl (Zweidrittelquorum, zwölf Jahre, Wählbarkeit), Abberufung, Vertretung, Ernennung der Bediensteten, Unvereinbarkeit | `organ_beispiele`, `gegenzeichnung_lediglich`, `einkommensbericht_grenzen`, `gewaehlt_braucht_beide`, `abberufung_wie_wahl`, `fuenfjahresgrenze_beidseitig`, `waehlbar_ausschluss_schlaegt_offen`, `unvereinbar_nie_nein`
+
 namespace AustrianLawLean.BVG.Rechnungshof
 
 open AustrianLawLean.Grundlagen (Datum)

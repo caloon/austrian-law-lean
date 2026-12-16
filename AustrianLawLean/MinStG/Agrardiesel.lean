@@ -58,6 +58,8 @@ das Modell prüft den Betrag nach der Kürzung (`auszahlung`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 MinStG 2022 (temporäre Agrardieselvergütung 2023 bis 2025) | `zeitraum_gilt`, `keine_verguetung_ab_2026`, `verguetung_beispiele`, `kuerzung_im_zeitraum`, `beide_massnahmen_2025`, `gesamt_im_zeitraum`
+
 namespace AustrianLawLean.MinStG.Agrardiesel
 
 /-- Die Vergütungszeiträume des § 7 Abs 1. -/

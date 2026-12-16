@@ -102,6 +102,8 @@ fehlendes Nachholen oder ein nicht tragender Grund wird bei `nein` also als `kei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 58, 61, 71 AVG (Parteistellung, Bescheid, Rechtsmittelbelehrung, Wiedereinsetzung) | `belehrung_nie_schaedlich`, `antrag_nach_frist_abgewiesen`, `grobes_verschulden_schliesst_z1_aus`, `wiedereinsetzung_grund_z2`
+
 namespace AustrianLawLean.AVG.Bescheid
 
 open AustrianLawLean.AVG.Fristen

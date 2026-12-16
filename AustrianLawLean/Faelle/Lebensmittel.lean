@@ -60,6 +60,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. LMSVG §§ 5, 36, 38, 39, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall Feinkost Mustermann GmbH: Etikett, Probenahme, Maßnahmen und Fristen, Verantwortlichkeit, Strafrahmen, Verfolgung | `etikett_und_verdorben`, `probe_ohne_gegenprobe`, `keine_aufforderung_vor_verbot`, `fristen_massnahme_und_beschlagnahme`, `verantwortlich_geschaeftsfuehrer`, `rahmen_und_vermutung`, `verfolgung_jahresfrist`, `keine_entschaedigung`
+
 namespace AustrianLawLean.Faelle.Lebensmittel
 
 open AustrianLawLean.Grundlagen AustrianLawLean.LMSVG

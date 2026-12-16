@@ -77,6 +77,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Eine Wortlautfrage,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21 bis 31 AVG (Verweisung auf das ZustG, Zustellnachweis, eigene Hände) | `zustellart_beispiele`, `gesetzlich_schlaegt_offen`, `zustellart_monoton_besonders`, `zustellart_monoton_wichtig`
+
 namespace AustrianLawLean.AVG.Zustellung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

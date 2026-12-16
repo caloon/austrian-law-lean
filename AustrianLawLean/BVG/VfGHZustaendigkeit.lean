@@ -107,6 +107,8 @@ Keine belegten Spannungen: Die gelesenen Rechtssätze füllen Wortlautmerkmale (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 137, 138, 138a, 138b, 139a, 140a B-VG: Zuständigkeit des VfGH für vermögensrechtliche Ansprüche, Kompetenzkonflikte, Feststellungen, Viertelanträge, Fristen und Wirkung von Erkenntnissen | `vfghZustaendigArt137`, `kompetenzkonflikt_symmetrisch`, `antragsberechtigt138b`, `fristHoechstdauer`
+
 namespace AustrianLawLean.BVG.VfGHZustaendigkeit
 
 open AustrianLawLean.Grundlagen (Datum)

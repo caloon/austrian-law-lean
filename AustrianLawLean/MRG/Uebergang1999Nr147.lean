@@ -47,6 +47,8 @@ Nicht abgefragt: Zu dieser Übergangsbestimmung wurde die Rechtsprechung nicht a
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. I Nr. 147/1999 (Art. 9 MRG) (Übergang, Stichtage) | `grenzen`
+
 namespace AustrianLawLean.MRG.Uebergang1999Nr147
 
 open AustrianLawLean.Grundlagen

@@ -104,6 +104,8 @@ werden in Promille des Gesamtwerts gerechnet, der Unterschiedsbetrag wird abgeru
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 6 UmgrStG (Verschmelzung: Buchwert und aufgedeckte Reserven, Verschmelzungskapital, Anschaffungskosten, Zuwendung, Verlustübergang) | `buchwert_deckt_nichts_auf`, `gemeinerWert_deckt_reserven_auf`, `eingeschraenkt_nicht_anwendbar`, `zuzahlung_kuerzt_anschaffungskosten`, `verlust_hoechstens_zurechenbar`, `verschmelzung_stille_reserven`
+
 namespace AustrianLawLean.UmgrStG.Verschmelzung
 
 open AustrianLawLean.Grundlagen

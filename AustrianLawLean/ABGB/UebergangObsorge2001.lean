@@ -45,6 +45,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften zum Kindschaftsrechts-Änderungsgesetz 2001 (BGBl. I Nr. 135/2000 Art. XVIII §§ 2, 3, 4, 9: Obsorge, Anerkenntnisse, Verlängerung der Minderjährigkeit) | `satz1_vormund_betraut`, `satz1_satz3_beide_fuer_sachwalter`, `satz2_wirkung_wie_154b`, `satz4_jugendwohlfahrtstraeger_vertreter`, `anerkenntnis_abs1_grenze`, `anerkenntnis_abs2_grenze`
+
 namespace AustrianLawLean.ABGB.UebergangObsorge2001
 
 open AustrianLawLean.Grundlagen

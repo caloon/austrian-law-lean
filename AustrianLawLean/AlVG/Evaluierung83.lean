@@ -53,6 +53,8 @@ RIS Justiz, Abfrage „AlVG §83“ und „AlVG §84“, mit Text, erste zehn Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 83, 84 AlVG (Evaluierungsfristen, Verweisung auf die geltende Fassung) | `frist_beispiele`, `bericht_beispiele`, `bildungsteilzeit_beispiele`, `fassung_beispiele`
+
 namespace AustrianLawLean.AlVG.Evaluierung83
 
 open AustrianLawLean.Grundlagen (Datum)

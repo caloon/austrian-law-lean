@@ -35,6 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 5 AVG (Übergangsbestimmung aus BGBl. I Nr. 5/2008) | (nur Zitate)
+
 namespace AustrianLawLean.AVG.Uebergang2008
 
 end AustrianLawLean.AVG.Uebergang2008

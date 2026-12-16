@@ -78,6 +78,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 404 bis 412 ABGB (natürlicher Zuwachs: Früchte, Tiernutzungen, Inseln, verlassenes Beet, Anspülung, Jahresfrist), OGH RS0010223, RS0011038, RS0011042, RS0011043, RS0011047, RS0123534 | `zuwachs405_gdw`, `redlicher_besitzer_erwirbt_fruechte`, `austrocknung_bleibt`, `entschaedigung_und_rest_ergeben_wert`, `lesarten410_weichen_ab_gdw`, `lesarten411_weichen_ab_gdw`, `rechtzeitig_behalten`, `verspaetet_verliert`
+
 namespace AustrianLawLean.ABGB.ZuwachsNatuerlich
 
 open AustrianLawLean.AVG.Fristen

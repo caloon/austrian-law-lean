@@ -88,6 +88,8 @@ Auslegung des Gesetzes.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 8, 10 NÖ Hundehaltegesetz (Ergänzung zu `NOeHHG/Fuehren.lean`; Rechtsprechung dort) | `haftpflicht_gdw`, `haftpflicht_in_euro`, `frist_junger_hund_geburtstag`, `lesarten_unterscheiden_sich_gdw`, `mehr_ausstattung_weniger_verletzungen`, `abs3_verletzt_dann_abs4`, `verfall_nur_bei_abs4_oder_5`
+
 namespace AustrianLawLean.NOeHHG.FuehrenAllaussagen
 
 open AustrianLawLean.NOeHHG.Fuehren

@@ -103,6 +103,8 @@ ist nicht geprüft. Gesamtbetrag in Cent einschließlich Umsatzsteuer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 UStG 1994, VwGH Ra 2026/13/0071 | `voll_genuegt_klein`, `klein_ohne_uid_genuegt`, `grenze_400`, `uid_empfaenger_ab_10000`, `reverse_charge_ohne_steuerausweis`, `leistungsdatum_pflicht`
+
 namespace AustrianLawLean.UStG.Rechnung
 
 /-! ## Die Rechnung und ihr Umfeld -/

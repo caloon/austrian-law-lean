@@ -153,6 +153,8 @@ Nicht einzeln modelliert, mit Grund:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 13, 33 VwGVG | `fristen_wochen`, `binnen_28_tagen_rechtzeitig`, `saeumnis_nicht_vor_fristende`, `aufschiebende_wirkung_beispiele`
+
 namespace AustrianLawLean.VwGVG.Beschwerde
 
 open AustrianLawLean.AVG

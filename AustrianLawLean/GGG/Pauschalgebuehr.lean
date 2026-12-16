@@ -111,6 +111,8 @@ und die Hundertsatzgebühr auf den nächsthöheren Eurobetrag aufgerundet (`grun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Tarifpost 1, §§ 2, 6, 18 GGG | `gebuehr_monoton`, `ermaessigt_nie_teurer`, `erweiterung_zahlt_nur_differenz`, `arbeitsrecht_bis_2500_gratis`
+
 namespace AustrianLawLean.GGG.Pauschalgebuehr
 
 /-- Ein Stufenzuschlag: ab einem Streitwert über `grenze` kommt `zuschlag` hinzu. Die Tarifstufen werden

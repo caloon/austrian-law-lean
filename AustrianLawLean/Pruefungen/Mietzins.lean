@@ -72,6 +72,8 @@ Prüfung 10 wählt die Fassung nach dem Abschlusstag.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 9: Hauptmietzins im Mietvertrag (§ 16 MRG, Befristungsabschlag, Wertsicherung) | `muster_mietzins_zulaessig`, `gegenbeispiel_abschlag_vergessen`, `gegenbeispiel_wertsicherung`, `gegenbeispiel_neubau_frei`, `abschlag_mangel_nur_zwischen_den_grenzen`
+
 namespace AustrianLawLean.Pruefungen.Mietzins
 
 open MRG.Mietzins MRG.Anwendungsbereich

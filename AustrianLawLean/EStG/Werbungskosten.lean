@@ -125,6 +125,8 @@ Massenverkehrsmittels ist ein Parameter (die Pendlerverordnung ist nicht modelli
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16 Abs 1 Z 6, Z 7a, Abs 3, § 33 Abs 5 Z 4 EStG, VwGH Ro 2023/13/0009 | `gross_nie_weniger_als_klein`, `bei_genau_20km_klein_groesser`, `pauschale_monoton_klein`, `pauschbetrag_kein_verlust`, `nachweis_ersetzt_pauschbetrag`
+
 namespace AustrianLawLean.EStG.Werbungskosten
 
 /-! ## Pendlerpauschale (§ 16 Abs 1 Z 6) -/

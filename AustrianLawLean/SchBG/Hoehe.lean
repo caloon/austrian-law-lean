@@ -249,6 +249,8 @@ hat das SchBG nicht. (3) In § 12 Abs 5 Z 2 werden lit. a und b zusammengezählt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 11, 11a, 12, 18 SchBG, Schülerbeihilfen-Valorisierungsverordnungen 2025 und 2026; VwGH 92/10/0434, BVwG W128 2235160-2 | `elternstaffel_grenzrate`, `betrag_monoton_eltern`, `schulbeihilfe_letzter_euro`, `jeVoll_beide_weniger`, `antrag_jaenner_sechs_zehntel`, `betraege_nach_verordnung`, `erhoehungen_genau`, `eltern_und_ehegatte`
+
 namespace AustrianLawLean.SchBG.Hoehe
 
 /-! ## Beträge -/

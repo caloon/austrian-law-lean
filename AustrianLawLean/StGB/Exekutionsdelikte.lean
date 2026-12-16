@@ -47,6 +47,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 292a bis 292c StGB (falsches Vermögensverzeichnis, tätige Reue, unzulässige Bieterabsprachen); Verdrängung durch betrügerische Krida, beide Seiten der Bieterabsprache | `vermoegensverzeichnis_merkmale`, `reue_292b`, `vermoegensverzeichnis_verdraengt`, `bieterabsprache_seiten`
+
 namespace AustrianLawLean.StGB.Exekutionsdelikte
 
 open AustrianLawLean.Grundlagen.Wertung

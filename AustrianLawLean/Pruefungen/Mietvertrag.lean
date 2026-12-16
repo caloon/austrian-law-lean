@@ -61,6 +61,8 @@ Prüfung 10 wählt die Fassung nach dem Abschlusstag.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 2: Wohnungsmietvertrag (MRG, ABGB, KSchG & OGH-Klauselkontrolle) | `muster_mietvertrag_zulaessig`, `vier_jahre_unternehmer_vs_privat`, `klassiker_ausmalen_therme_errichtungskosten`
+
 namespace AustrianLawLean.Pruefungen.Mietvertrag
 
 open MRG.Mietvertrag

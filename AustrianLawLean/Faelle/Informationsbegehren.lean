@@ -67,6 +67,8 @@ B-VG Art 22a (`NOR40260260`), Art 130 (`NOR40211956`); IFG § 1 (`NOR40260535`),
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.8: Veröffentlichung, Teilzugang, Frist, Säumnisbeschwerde, Private | `teil1_veroeffentlichung`, `teil2_teilzugang`, `teil3_fristen`, `teil4_rechtsschutz`, `teil5_private`
+
 namespace AustrianLawLean.Faelle.Informationsbegehren
 
 open AustrianLawLean.AVG.Fristen

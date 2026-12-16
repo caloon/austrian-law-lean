@@ -54,6 +54,8 @@ Die Stufe im besonderen Vorbildungsausgleich wird nur für eine nicht gedeckelte
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2`
+
 namespace AustrianLawLean.VBG.Entlohnung
 
 open Grundlagen

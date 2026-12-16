@@ -14,6 +14,8 @@ Beispielfragen an die Module `TabStG.Steuer`, `AlkStG.Steuer`, `BierStG.Steuer`,
 Fragen sind erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: TabStG, BierStG, AlkStG, Teil 2 und 3 BierStG, SchaumwStG: fünf Fragen (Zigarettenpackung, Kasten Bier, Flasche Wodka, Sekt und Likörwein, Schaumweinsteuergesetz) | `frage_zigaretten_packung`, `frage_kasten_bier`, `frage_flasche_wodka`, `frage_sekt_wein_likoerwein`, `frage_schaumweinsteuergesetz`
+
 namespace AustrianLawLean.Fragen.Genussmittelsteuern
 
 open TabStG.Steuer in

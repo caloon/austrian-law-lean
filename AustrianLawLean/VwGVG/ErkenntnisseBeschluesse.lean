@@ -122,6 +122,8 @@ Aufrufer. Tage sind Tageszahlen (`AVG/Fristen.lean`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28–31 VwGVG (Erkenntnisse, Beschlüsse) | `ermessen_geht_vor`, `sacheSelbst_monoton`, `aufhebungGeboten_monoton`, `auftragsfrist_grenze`
+
 namespace AustrianLawLean.VwGVG.ErkenntnisseBeschluesse
 
 open AustrianLawLean.AVG.Fristen

@@ -61,6 +61,8 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 24 BGBl. Nr. 408/1990 (Geburtsstichtag 1. Juli 1990, Meldefristen, Art. XXI) | `anspruch_beispiele`, `fassung_beispiele`, `vier_wochen_beispiele`, `meldefrist_beispiele`, `abs3_beispiele`, `artXXI_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang1990
 
 open AustrianLawLean.Grundlagen (Datum)

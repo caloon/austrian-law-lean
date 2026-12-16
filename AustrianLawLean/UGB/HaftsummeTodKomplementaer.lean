@@ -65,6 +65,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 174 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 174, 175, 177, 178 UGB (Haftsumme, Tod des Kommanditisten, Ausscheiden des einzigen Komplementärs), OGH RS0109667, RS0122219, RS0124996 | `haftsumme_beispiele`, `ohne_eintragung_bisherige`, `haftsumme_anmeldung_beispiele`, `haftsumme_tod_wegfall_beispiele`, `komplementaer_beispiele`, `uebernahme_nach_142`
+
 namespace AustrianLawLean.UGB.HaftsummeTodKomplementaer
 
 open AustrianLawLean.Grundlagen

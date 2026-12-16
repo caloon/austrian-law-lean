@@ -69,6 +69,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 22 bis 25 ZPO (Fristbeginn in zwei Lesarten) | `frist_28_tage_werktag`, `zpo126_karfreitag_unabhaengig`, `entbindung_zeitgrenze`, `eintritt_ohne_zustimmung_nicht_offen`
+
 namespace AustrianLawLean.ZPO.Auktorbenennung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -56,6 +56,8 @@ keinen Rechtssatz, der hier gelesen oder eingeordnet werden könnte.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6 UGB (Anknüpfung der Bücher, öffentliches Recht unberührt; keine Rechtsprechung gefunden) | `anknuepfung_beispiele`, `achter_abschnitt_weicht_ab`, `anknuepfung_fuenftesBuch`, `oeffentliches_recht_beruehrt_nicht`, `ohne_befugnis_trotzdem_unternehmer`, `befugnis_ohne_unternehmen_kein_unternehmer`
+
 namespace AustrianLawLean.UGB.AnwendungsbereichBuecher
 
 open AustrianLawLean.UGB

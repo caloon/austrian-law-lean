@@ -85,6 +85,8 @@ Modulen: StbG 1985 § 10 (`NOR40278073`), § 10a (`NOR40193317`), § 11 (`NOR401
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.1: Der Weg zur Staatsbürgerschaft (§§ 10, 10a, 11a, 15, 27 StbG) | `dilara_regulaer`, `dilara_zu_lange_im_ausland`, `dilara_ehe`
+
 namespace AustrianLawLean.Faelle.Einbuergerung
 
 open StbG.Verleihung StbG.Lebensunterhalt

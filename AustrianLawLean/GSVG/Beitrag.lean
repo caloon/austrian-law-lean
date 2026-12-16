@@ -125,6 +125,8 @@ Pensionsversicherung“ ist als Hälfte des Eigenanteils von 18,5 Prozent gelese
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 GSVG (Sätze 2026 und ab 2027, Aufschub nach Abs 6), § 27f (Beitragsgutschrift 2026 und 2027), Nachbemessung, VwGH Ra 2022/08/0133 | `hoechstbeitrag2026`, `mindestbeitrag2026`, `selbst_monoton`, `nachbemessung_nullsumme`, `nachbemessung_beispiel`, `auskunft_hoechst`, `aufschub_2026_haelfte`, `aufschub_2027_hoeher`, `tabelle_halbiert`, `gutschrift_2026_beispiel`, `gutschrift_2028`
+
 namespace AustrianLawLean.GSVG.Beitrag
 
 open AustrianLawLean.ASVG

@@ -57,6 +57,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §276" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 276 ABGB, OGH RS0153226 | `prozent_grenzen`, `regel_volles_jahr`, `kuerzer_weniger`, `erhoehung_gdw`, `lesarten_entgelt_weichen_ab`
+
 namespace AustrianLawLean.ABGB.ErwachsenenvertreterEntschaedigung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

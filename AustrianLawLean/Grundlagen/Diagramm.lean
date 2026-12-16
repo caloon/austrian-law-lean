@@ -43,6 +43,8 @@ den Text; das Repository enthält die fertigen SVG-Dateien (`site/dot/`), damit 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Diagramme (Knoten, beschriftete Kanten, Endzustände) und ihr Export als DOT-Text; Seite „Abläufe als Diagramme“ | `farbe_injektiv`, `zeilen_laenge`, `zeile_knoten_enthalten`, `zeile_kante_enthalten`
+
 namespace AustrianLawLean.Grundlagen.Diagramm
 
 /-- Die Art eines Knotens: Anfang, Zwischenzustand oder einer von vier Endzuständen (erfüllt, verletzt, offen, ohne Wertung). -/

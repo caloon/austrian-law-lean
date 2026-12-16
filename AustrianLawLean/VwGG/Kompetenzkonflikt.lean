@@ -51,6 +51,8 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 71 VwGG (Kompetenzkonflikte zwischen Verwaltungsgerichten: Verweisliste des VfGG, Zulässigkeit nach der Rechtsprechung, Aufwandersatz nur auf Antrag), VwGH Ko 2025/03/0001, Ko 2026/03/0002 | `zulaessig_jede_bedingung`, `aufwandersatz_ohne_antrag`, `verweisung_beispiele`
+
 namespace AustrianLawLean.VwGG.Kompetenzkonflikt
 
 open AustrianLawLean.AVG.Fristen (Kalender)

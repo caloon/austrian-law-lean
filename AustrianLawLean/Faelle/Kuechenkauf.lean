@@ -75,6 +75,8 @@ KSchG § 1 (`NOR12041200`), § 3 (`NOR40204682`), § 3a (`NOR40204683`), § 5 (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.6: Die Küche von der Werbefahrt (§§ 1, 3, 3a, 5, 6, 9, 14, 15 KSchG) | `ruecktritt_werbefahrt`, `ruecktritt_kredit_ausgeblieben`, `gerichtsstand_nur_graz`
+
 namespace AustrianLawLean.Faelle.Kuechenkauf
 
 open KSchG

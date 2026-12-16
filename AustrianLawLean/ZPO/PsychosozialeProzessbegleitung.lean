@@ -57,6 +57,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73b (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 73b ZPO | `fehlende_voraussetzung_nicht_offen`, `prozessbegleitungImZivilprozess_monoton`, `gewaehrt_hoechstens_hoechstbetrag`, `frist_vier_wochen`
+
 namespace AustrianLawLean.ZPO.PsychosozialeProzessbegleitung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

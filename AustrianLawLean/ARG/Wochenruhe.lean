@@ -79,6 +79,8 @@ nach RS0052343.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 6 ARG, OGH RS0052343 | `beginn_fenster_allgemein`, `wochenendruhe_reicht_bis_montag`, `ersatzruhe_hoechstens_arbeit`
+
 namespace AustrianLawLean.ARG.Wochenruhe
 
 /-- Betriebsart für den spätesten Beginn der Wochenendruhe (§ 3 ARG). -/

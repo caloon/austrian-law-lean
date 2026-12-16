@@ -107,6 +107,8 @@ juristische Personen mit Hauptniederlassung in Österreich oder einem EU/EWR-Sta
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Jagd- und Fischereiabgaben der Länder: Jagdkartenabgabe (Burgenland, Niederösterreich, Steiermark) und Fischerkartenabgabe (Burgenland, Steiermark, Niederösterreich) mit Grundbetrag des Gesetzes und geltendem Wert nach Verordnung oder Kundmachung getrennt (Burgenland 2026 und 2027, NÖ Verordnung LGBl. Nr. 62/2026, Steiermark erst ab Jagdjahr 2027), Jagdabgabe in Prozent des Jagdwerts (Kärnten mit Mindestjagdwert, Oberösterreich mit Neubemessung, Steiermark mit Ertragsverteilung, Tirol, Vorarlberg), Fischereiabgabe als Prozent (Tirol, Salzburg); Salzburger Jagdabgabe und weitere Länder: nicht gefunden (nicht „gibt es nicht“); VfGH G36/11, G212/98 | `bgld_grund_und_geltend`, `bgld_2027_gast`, `noe_jagdkarte_2027`, `stmk_jagdkarte_erst_ab_2027`, `stmk_fischerkarte_erst_ab_2027`, `noe_fischerkarte_nicht_gelesen`, `sbg_jagd_nicht_gefunden`, `jagdabgabe_laender`, `ktn_beispiel_inlaender`, `ktn_beispiel_drittstaat`, `ktn_mindestjagdwert`, `ooe_neubemessung_grenze`, `stmk_ertrag_verteilung`, `fischereiabgabe_laender`
+
 namespace AustrianLawLean.LandesAbg.JagdFischerei
 
 open Wohnsitzabgaben (Land Stufe)

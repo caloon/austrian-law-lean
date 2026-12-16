@@ -84,6 +84,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1090 bis 1095 ABGB, OGH RS0020445, RS0108658, RS0020361 | `bestandvertrag_alle_merkmale`, `bestandvertrag_ein_merkmal_fehlt`, `bestandvertrag_offen`, `lesarten_preis_weichen_nur_ab`, `miete_nach_wortlaut`
+
 namespace AustrianLawLean.ABGB.Bestandvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

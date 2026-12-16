@@ -70,6 +70,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (2 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 49 UGB (Erteilung und Umfang der Prokura, Eintragung nur deklarativ), OGH RS0123002, RS0124999, RS0019733, RS0061456 | `prokura_erteilung_beispiele`, `gesamtprokura_beispiele`, `prokura_organ_beispiele`, `prokura_umfang_beispiele`, `ungewoehnlich_unerheblich`, `keine_besondere_vollmacht`
+
 namespace AustrianLawLean.UGB.ProkuraErteilungUmfang
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

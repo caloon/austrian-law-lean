@@ -72,6 +72,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1009"` (140 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1009–1013 ABGB, OGH RS0123047, RS0110235, RS0019482 | `haftung_ueberschreitung`, `mitwirkung_aller`, `lesarten_mehrere_weichen_nur_ab`, `lesarten_zuwendung_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.GewalthaberPflichten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

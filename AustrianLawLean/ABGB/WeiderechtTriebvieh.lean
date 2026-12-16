@@ -78,6 +78,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 498 (4 Treffer), § 499 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 498 bis 503 ABGB (Weiderecht, Gattung und Anzahl des Triebviehes, Mittelzahl, Triftzeit, Maß des Genusses, andere Servituten, Lesarten zu Genehmigung und fremdem Vieh), OGH RS0011585, RS0038070, RS0128683 | `schutz_ab_dreissig_jahren`, `lesarten_498_weichen_nur_ab`, `stets_ausgeschlossen`, `lesarten_499_weichen_nur_ab`, `mittelzahl_zwischen`, `durchwinterung_nur_ohne_mittelzahl`, `wirtschaftsbetrieb_geht_vor`, `massstab_503`, `nicht_zweifelhaft_keine_aussage_499`
+
 namespace AustrianLawLean.ABGB.WeiderechtTriebvieh
 
 /-! ## Schutz des Besitzes (§ 498 ABGB) -/

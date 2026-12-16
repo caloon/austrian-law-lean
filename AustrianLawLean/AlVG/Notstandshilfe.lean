@@ -68,6 +68,8 @@ und Notlage sind Parameter (unbestimmte Begriffe). (3) Beträge in Cent, kaufmä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 36 AlVG, VwGH Ra 2024/08/0048 | `notstandshilfe_nie_hoeher`, `notstandshilfe_beispiele`
+
 namespace AustrianLawLean.AlVG.Notstandshilfe
 
 open Arbeitslosengeld

@@ -85,6 +85,8 @@ Keine belegten Spannungen: Der einzige gelesene und übernommene Rechtssatz (RS0
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 142, 143, 145, 146 B-VG: Anklageorgane je Fall, Folgen des Erkenntnisses, Begnadigung, Strafverfahren und Vollstreckung der Erkenntnisse | `anklageorgane`, `kannAnklagen`, `folgeZulaessig`, `zustaendigArt145`
+
 namespace AustrianLawLean.BVG.VfGHAnklage
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

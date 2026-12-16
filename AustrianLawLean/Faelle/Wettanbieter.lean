@@ -45,6 +45,8 @@ FAG 2024 § 15 (`NOR40258543`); Tiroler Zuschlagsabgabegesetz § 1 und § 2 (`LT
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Das Wettbüro und der Automatenaufsteller (Wette von 100 Euro, Monatsabrechnung, Wettterminals, Automat in Tirol, Automat ohne Bewilligung, Kartenturnier; erfundene Zahlen) | `jonas_wette`, `monatsabrechnung`, `wettterminals`, `automat_tirol`, `automat_ohne_bewilligung`, `kartenturnier`
+
 namespace AustrianLawLean.Faelle.Wettanbieter
 
 open AustrianLawLean.GebG.Wettgebuehr

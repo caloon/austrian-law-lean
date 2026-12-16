@@ -126,6 +126,8 @@ Abs 9 oder 10. Was „sonst“ in einem Fall bedeutet, in dem schon eine Steuers
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 6 bis 11, 13, 14 TabStG 2022 (Steuerentstehung, Schuldner, Befreiung, Erstattung) | `steuerlagerinhaber_schuldner_bei_wegbringung`, `jeder_tatbestand_hat_schuldner`, `zerstoerung_keine_steuerschuld`, `drittland_nur_tabakwaren`, `verbleib_unbekannt_gilt_als_verwendet`, `befreiung_braucht_bewilligung`, `antragsfrist_mindestens_folgejahr`
+
 namespace AustrianLawLean.TabStG.Steuerschuld
 
 /-- Die Tatbestände der Steuerentstehung: § 9 Abs 1 Z 1 bis 5 (Tabakwaren), Abs 3 (bestimmungswidrige Verwendung) und Abs 7 Z 1 bis 4

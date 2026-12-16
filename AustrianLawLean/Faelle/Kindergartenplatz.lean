@@ -53,6 +53,8 @@ Anzeige als Verfahren, die Bewilligung des Kindergartens (§§ 5 bis 7), die Inh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Ein neuer Kindergarten in Wien (WKGG): Frühaufnahme, Inklusion, Leitungsstunden, Assistenzpädagogin, Elternabend | `fall_frueh`, `fall_inklusion`, `fall_leitung`, `fall_personal`, `fall_elternabend`
+
 namespace AustrianLawLean.Faelle.Kindergartenplatz
 
 open AustrianLawLean.WrKGG

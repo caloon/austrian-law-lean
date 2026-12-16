@@ -14,6 +14,8 @@ Grundsatzgesetzgebung, Art 15 Abs 2 ff, Kompetenzfeststellung durch den VfGH u. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 15 Abs 1 B-VG | `lueckenlos`, `nicht_bund_dann_land`
+
 namespace AustrianLawLean.BVG.Kompetenz
 
 inductive Gebietskoerperschaft

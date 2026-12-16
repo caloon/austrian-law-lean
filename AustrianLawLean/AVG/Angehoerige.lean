@@ -49,6 +49,8 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 36a AVG (Angehörige: Verwandte, Verschwägerte, Pflege, Lebensgemeinschaft, eingetragene Partner) | `seitenlinie_grenzen`, `schwager_seitenlinie_zweiter_grad`, `partnerschaft_wie_ehe`, `ende_aendert_nichts`, `pflege_nach_ende_offen`
+
 namespace AustrianLawLean.AVG.Angehoerige
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -102,6 +102,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Artikel: A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 17, 19, 21, 22, 23 B-VG: Privatwirtschaftsverwaltung (RS0045438), oberste Organe, Dienstrecht der Länder und Gemeinden, Amtshilfe, Amtshaftung und Rückgriff (RS0038400 als widersprüchlich dokumentiert) | `zuordnung`, `einvernehmenZulaessig`, `zustaendig`, `diensthoheit`, `hilfeleistungspflicht`, `haftungDesRechtstraegers`, `rueckgriff`
+
 namespace AustrianLawLean.BVG.Vollziehung
 
 open AustrianLawLean.Grundlagen.Wertung

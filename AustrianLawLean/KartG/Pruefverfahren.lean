@@ -111,6 +111,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10 Abs 4, 11, 12, 13, 14, 17 KartG, OGH RS0121876, RS0134923, RS0124420, RS0130902 | `pruefungsfrist_beispiele`, `verlaengerung_nur_in_frist`, `frist_nie_kuerzer`, `entscheidungsfrist_beispiele`, `entscheide_beispiele`, `medienvielfalt_nur_z2`, `zurueckweisung_genau_wenn`, `durchfuehrung_beispiele`, `untersagt_verboten`, `durchfuehrung_mit_auflagen`
+
 namespace AustrianLawLean.KartG.Pruefverfahren
 
 open AustrianLawLean.AVG.Fristen

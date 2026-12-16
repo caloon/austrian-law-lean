@@ -102,6 +102,8 @@ Abgabenhoheit nach § 2 Abs 4 (Ort der Beschäftigung, Zuständigkeit des Kranke
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2 WFBG 2018 und die Tarifgesetze von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark, Tirol und Wien sowie § 24 des Vorarlberger Wohnbauförderungsgesetzes (keine Vollständigkeit) | `tarif_beispiele`, `wien_hoeher`, `hoechst_wien`, `vorarlberg_tarif`, `selbstaendig_frei`, `ausnahmen_frei`, `bemessung_gedeckelt`
+
 namespace AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 
 open AustrianLawLean.ASVG

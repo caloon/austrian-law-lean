@@ -37,6 +37,8 @@ beginnt am 1. Jänner 2024). (4) Hat der Letztvertreiber in einer Kategorie kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13q, 14b AWG 2002 (Mehrwegquoten, Verkaufsstellen, Auszeichnung) | `quote_monoton`, `bereinigung_kleinpfand`, `grenze_400_unterschied`, `nachweis_beispiel`
+
 namespace AustrianLawLean.AWG.Mehrweg
 
 open AustrianLawLean.Grundlagen

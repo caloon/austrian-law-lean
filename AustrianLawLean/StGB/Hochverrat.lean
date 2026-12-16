@@ -56,6 +56,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 242 bis 245 StGB (Hochverrat, Tätige Reue) | `beurteile242`, `beurteile244`, `aufhebung243`, `aufhebung245`
+
 namespace AustrianLawLean.StGB.Hochverrat
 
 open AustrianLawLean.Grundlagen.Wertung

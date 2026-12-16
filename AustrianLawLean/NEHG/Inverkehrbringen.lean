@@ -72,6 +72,8 @@ gleich (`inVerkehr`) und beurteilt „ordnungsgemäß“ nicht. Keine Entscheidu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 22 NEHG 2022 | `handelsteilnehmer_ist_steuerschuldner`, `tankkunde_nie_handelsteilnehmer`, `inVerkehr_gleich_entsteht`, `befreiung_gleich_ausgenommen`, `abgabepflicht_ohne_befreiung`, `registrierung_vier_monate`
+
 namespace AustrianLawLean.NEHG.Inverkehrbringen
 
 open MinStG.Steuerschuld

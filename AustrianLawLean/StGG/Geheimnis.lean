@@ -56,6 +56,8 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen selbst nicht):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 10, 10a StGG: Brief- und Fernmeldegeheimnis als Richtervorbehalt (Wortlaut), Datenarten (Inhalt ja, Verkehrs-, Zugangs-, Stammdaten nein, Standort und gespeicherte Nachrichten offen), Eingriff durch Private offen | `offen_nie_zulaessig`, `ohne_befehl_fehlt`, `art10a_nur_befehl`, `brief_verhaftung`, `verkehrsdaten_nicht_art10a`, `standort_offen`, `gespeichert_offen`, `privater_offen`
+
 namespace AustrianLawLean.StGG.Geheimnis
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

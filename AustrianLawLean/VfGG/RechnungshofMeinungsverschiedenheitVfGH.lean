@@ -83,6 +83,8 @@ Nicht abgefragt: VwGH und VfGH; gerade zu Meinungsverschiedenheiten über die Zu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 36 bis 36g VfGG (Meinungsverschiedenheiten über die Zuständigkeit des Rechnungshofes: Exekutionstitel, Antrag und Jahresfrist, Aufschub, Parteien, Richtwert von sechs Monaten, Kosten, politische Parteien) | `exekutionstitel_faelle`, `antragsberechtigt36a_faelle`, `antragsfrist_beispiele`, `aufschub_faelle`, `beizuziehen_faelle`, `sollwert_faelle`, `kostenersatz_faelle`
+
 namespace AustrianLawLean.VfGG.RechnungshofMeinungsverschiedenheitVfGH
 
 open AustrianLawLean.Grundlagen (Datum)

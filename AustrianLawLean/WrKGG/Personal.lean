@@ -101,6 +101,8 @@ und die Gruppenanzahl, auf die sich die Leitung bezieht (siehe `WrKGG.Gruppen`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1a Abs 3, § 3a Abs 1 und 2, § 3b WKGG | `leiter_monoton_exakt`, `ohne_fortbildung_untersagt`, `assistenz_genuegt`, `einsatzEnde_nach_anzeige`, `weitereAnzeige_grenzen`
+
 namespace AustrianLawLean.WrKGG.Personal
 
 open AustrianLawLean.Grundlagen

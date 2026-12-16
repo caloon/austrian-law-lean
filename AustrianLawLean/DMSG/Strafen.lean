@@ -95,6 +95,8 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 37 DMSG | `nur_zerstoerung_gerichtlich`, `rangfolge_hoechstbetraege`, `fahrlaessig_nicht_nach_37`
+
 namespace AustrianLawLean.DMSG.Strafen
 
 open Bodenfunde (sondengaenger)

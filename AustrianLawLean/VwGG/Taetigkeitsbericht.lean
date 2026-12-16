@@ -52,6 +52,8 @@ Definitionsgleichung ohne brechenden Mutanten) ist ersetzt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 20 VwGG (Bericht nach Schluss des Jahres, Mitteilung an den Bundeskanzler) | `berichtspflicht_grenzen`, `berichtspflicht_eigenschaften`
+
 namespace AustrianLawLean.VwGG.Taetigkeitsbericht
 
 open AustrianLawLean.Grundlagen

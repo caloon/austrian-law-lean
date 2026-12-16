@@ -66,6 +66,8 @@ dieses Moduls sind Aussagen über das Modell (Rechnung mit Tageszahlen), keine R
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 26, 33, 46, 107 GOG-NR (Ergänzung zu `GOGNR/Fristen.lean`; keine Rechtsprechung) | `endeMitHemmung_nicht_frueher`, `ende_nie_in_der_pause`, `vorberatung_erster_tag`, `berichtsverlangen_letzter_tag`, `wochenfrist_wochentag`, `zweistufig_hoechstens_zwei_tage`
+
 namespace AustrianLawLean.GOGNR.FristenAllaussagen
 
 open Grundlagen Fristen

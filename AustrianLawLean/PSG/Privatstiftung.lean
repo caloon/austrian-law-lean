@@ -124,6 +124,8 @@ Eingabe. Ob die Stifter nach der Stiftungsurkunde auch anders als gemeinsam hand
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 9, 10, 15, 33, 34 PSG, OGH RS0115134, RS0118046, RS0119643 | `widerruf_nur_mit_vorbehalt`, `juristische_person_nie_widerruf`, `mindestvermoegen_grenze`, `begunstigter_nie_im_vorstand`
+
 namespace AustrianLawLean.PSG.Privatstiftung
 
 /-! ## Stiftungserklärung (§§ 4, 9, 10) -/

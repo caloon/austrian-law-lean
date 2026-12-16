@@ -101,6 +101,8 @@ Zu §§ 40, 41 und 45 wurde keine Rechtsprechung gefunden (die Abfragen nach den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 41, 45, 50 AbgEO (Wartefrist von drei Wochen, Übernahme- und Anbotsgrenzen, Gold und Metallwert, andere Verwertung, Abholfrist) | `versteigerung_grenze`, `wartefrist_beispiele`, `ausnahme_hebt_wartefrist_auf`, `nach_ablauf_zulaessig`, `uebernahme_grenzen`, `anbot_grenze`, `gold_metallwert`, `metallwert_nur_strenger`
+
 namespace AustrianLawLean.AbgEO.Verkauf
 
 open AustrianLawLean.AVG.Fristen

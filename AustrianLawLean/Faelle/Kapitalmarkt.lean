@@ -67,6 +67,8 @@ Versicherungsaufsichtsgesetz 2016 § 5 (`NOR40275927`), § 193 (`NOR40244523`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv): Windpark-Anleihe, Kundeneinstufung, Beratung und Kosten, Beteiligungsmeldung, Großrisiko | `windpark_prospektpflicht`, `windpark_verfahren_2027`, `kundeneinstufung`, `beratung_kosten_aufzeichnung`, `karl_beteiligung`, `versicherung_grossrisiko_mindestkapital`
+
 namespace AustrianLawLean.Faelle.Kapitalmarkt
 
 open AustrianLawLean.Grundlagen

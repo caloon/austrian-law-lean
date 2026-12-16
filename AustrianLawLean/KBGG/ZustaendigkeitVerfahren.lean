@@ -64,6 +64,8 @@ ist als Träger auch der Verbindungsstelle ein einziger Wert `oesterreichischeGe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 25, 25a, 26 KBGG | `zustaendigkeit_beispiele`, `fortbezug_beispiele`, `wiedermeldung_wie_antrag`
+
 namespace AustrianLawLean.KBGG.ZustaendigkeitVerfahren
 
 open AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto (bezugsbeginnMoeglich)

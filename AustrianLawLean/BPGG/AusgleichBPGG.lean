@@ -92,6 +92,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 45 BPGG (Ausgleichszahlungen) | `z1_beispiele`, `z2_beispiele`, `z3_beispiele`, `nicht_erfasst`, `ausgleich_hoechstens_bisherig`, `ausgleich_ab_inkrafttreten`
+
 namespace AustrianLawLean.BPGG.AusgleichBPGG
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -77,6 +77,8 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 64 bis 70 VwGG (Feststellungsanträge in Amts- und Organhaftungssachen: Antrag, Ergänzungsfrist, Akten, Beschluss, Wirkung, Kosten, Verweise), VwGH Fe 2024/11/0001 | `anwendung_feststehend_schlaegt_offen`, `ergaenzung_grenze`, `abs3_nicht_vor_fristablauf`, `ergaenzung_wochenende`
+
 namespace AustrianLawLean.VwGG.FeststellungAmtshaftung
 
 open AustrianLawLean.Grundlagen

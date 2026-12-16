@@ -194,6 +194,8 @@ Stelle).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 Abs 1, 5, 16 UIG, Art 18 B-VG, §§ 8, 12 IFG, RL 2003/4/EG, VwGH 2013/07/0081, Ra 2018/07/0346, Ra 2021/04/0016 | `verspaetete_verlaengerung_unwirksam`, `ein_monat_uig_vs_vier_wochen_ifg`, `register_und_einsicht_immer_kostenlos`, `praezisierungsfrist_grenze`, `praezisierung_verschiebt_beginn_grenze`, `beantwortungsfrist_feiertag_lesarten_grenze`, `bereitstellung_angemessenheit_grenze`, `ohne_verordnung_nie_zulaessig_entschieden`, `kostenpruefung_ohne_verordnung_konsistent`, `uig16_vs_ifg12_abgabenfreiheit`, `teilmitteilung_bei_trennbarer_schranke`, `entscheide_bestimmt_bleibt`
+
 namespace AustrianLawLean.UIG.Zugang
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

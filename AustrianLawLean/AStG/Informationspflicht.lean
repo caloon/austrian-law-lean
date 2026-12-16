@@ -66,6 +66,8 @@ Nicht gefunden (Abfragen: siehe `AStG/Anwendungsbereich.lean`, Abschnitt Rechtsp
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 29 AStG (keine Rechtsprechung im RIS) | `verstoss_feststehend`, `verstoss_monoton`, `verstoss_offen_gdw`
+
 namespace AustrianLawLean.AStG.Informationspflicht
 
 open AustrianLawLean.Grundlagen.Wertung

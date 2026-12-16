@@ -92,6 +92,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 99a EStG 1988 | `verbunden_grenzen`, `behaltefrist_grenze`, `unternehmen_jedes_merkmal`
+
 namespace AustrianLawLean.EStG.ZinsenLizenzgebuehren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

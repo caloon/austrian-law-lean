@@ -170,6 +170,8 @@ Monaten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 54 bis 59 AsylG, VwGH Ra 2026/17/0023 | `plus_wie_rwr_kartePlus`, `plus_braucht_modul1_oder_erwerb`, `titel56_braucht_fuenf_und_drei_jahre`, `antragsart_schutz_wie_nag`, `art8_titel_wenn_unverhaeltnismaessig`
+
 namespace AustrianLawLean.AsylG.Aufenthaltsberechtigung
 
 open Schutzstatus

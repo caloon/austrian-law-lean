@@ -116,6 +116,8 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44a bis 44g AVG (Großverfahren: Edikt ab mehr als 50 Beteiligten, Einwendungsfrist, Präklusion, Zustellung durch Edikt, Kosten) | `edikt_grenze_fuenfzig`, `edikt_inhalt_grenzen`, `einwendung_edikt_grenze`, `abs5_nicht_anwendbar`, `zustellung_edikt_zwei_wochen`, `kosten_zahlung_frist`
+
 namespace AustrianLawLean.AVG.Grossverfahren
 
 open AustrianLawLean.Grundlagen.Wertung

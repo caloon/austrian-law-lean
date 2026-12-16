@@ -79,6 +79,8 @@ sind Eingaben ohne Vorgabe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Landwirtschaftskammergesetze der neun Länder (Grundbetrag, Hebesatz, Messbetrag, Mindestfläche) | `grundbetrag_tabelle`, `hebesatz_tabelle`, `umlage_monoton_messbetrag`, `umlage_monoton_hebesatz`, `salzburg_keine_grenze`, `kaernten_1200`, `tirol_grenzen`, `ooe_erhoehung_nur_bei_750`, `wien_grundbetrag_max`, `stmk_drei_prozent`, `unter_ein_hektar_frei`
+
 namespace AustrianLawLean.LWKammer.Umlage
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

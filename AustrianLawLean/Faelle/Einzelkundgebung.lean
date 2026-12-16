@@ -112,6 +112,8 @@ Geschäftszahlen in den drei Modulen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.13: Die einzelne Protestierende auf der Straße (VersG, StVO § 82, Art 10 EMRK, Art 13 StGG) | `einzelperson_nie_nach_paragraph19`, `variante_c_47_stunden`, `bruecke_fall_7_2`, `variante_d_fahrbahn`, `bestrafung_gehsteig_art10`
+
 namespace AustrianLawLean.Faelle.Einzelkundgebung
 
 open VersG.Begriff VersG.Anzeige StVO.Verkehrsfremd EMRK.Eingriff StGG.Grundrechte

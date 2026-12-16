@@ -59,6 +59,8 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (60 Treff
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1a, 4 ForstG (Waldbegriff, Mindestgröße, Neubewaldung), VwGH Ro 2014/10/0047, Ra 2021/10/0172 | `mindestmass_grenzen`, `angrenzender_wald_hilft`, `angrenzend_mono`, `ausnahme_geht_vor`, `waldeigenschaft_beispiele`
+
 namespace AustrianLawLean.ForstG.Wald
 
 open AustrianLawLean.Grundlagen

@@ -79,6 +79,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 72 bis 76 VwGG (elektronischer Rechtsverkehr: Wege, Verordnung, Signatur, Teilnahmepflicht, Einbringungs- und Zustellungszeitpunkt), VwGH Ra 2016/16/0080, Ra 2014/01/0180 | `formmangel_monoton`, `formmangel_feststehend_schlaegt_offen`, `zustellung_ist_werktag`, `schuld_ueber_erv`, `einbringung_beispiele`, `einstellung_beispiele`
+
 namespace AustrianLawLean.VwGG.ElektronischerRechtsverkehr
 
 open AustrianLawLean.Grundlagen

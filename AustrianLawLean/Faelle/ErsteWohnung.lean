@@ -73,6 +73,8 @@ lit b (`NOR40280379`), § 26 (`NOR40232522`), § 26a (`NOR40243698`); GrEStG § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.1: Die erste Wohnung (ABGB, GBG, GGG, GrEStG, MaklerG) | `lena_nebenkosten`, `lena_eigentum`, `lena_rang`, `lena_vom_vater`
+
 namespace AustrianLawLean.Faelle.ErsteWohnung
 
 open ABGB GBG GGG GrEStG MaklerG

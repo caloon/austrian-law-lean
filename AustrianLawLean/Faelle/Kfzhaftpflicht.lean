@@ -78,6 +78,8 @@ KHVG 1994 § 5 (`NOR12154630`), § 7 (`NOR40030063`), § 9 (`NOR40256446`), § 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.9: EKHG, StVO § 5, KHVG §§ 5, 7, 11, 14, 24, 26, VersVG § 6 | `fall_direktanspruch`, `fall_regress`, `fall_nachfrist`
+
 namespace AustrianLawLean.Faelle.Kfzhaftpflicht
 
 open KHVG

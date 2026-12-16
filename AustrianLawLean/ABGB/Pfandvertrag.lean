@@ -100,6 +100,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1368"` (32 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1368–1373 ABGB, OGH RS0011353, RS0131098, RS0032402, RS0032282 | `pfandrecht_braucht_einigung_und_einraeumung`, `ohne_befriedigung_keine_pflicht`, `lesarten_zeitpunkt_beispiel`, `fruchtnie_ohne_wirkung_pfand_bleibt`
+
 namespace AustrianLawLean.ABGB.Pfandvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

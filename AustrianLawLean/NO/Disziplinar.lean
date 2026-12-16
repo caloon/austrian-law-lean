@@ -54,6 +54,8 @@ Das Modell nimmt den Schaden deshalb als Betrag in Cent (Vermögensschaden) und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 155, 156, 158, 160 NO (Standespflichtverletzung, Disziplinarvergehen oder Ordnungswidrigkeit, Strafrahmen, Verjährung kumulativ als Lesart) | `grenze_3600`, `ordnungsgeldbusse_kleiner`, `unverjaehrbar_nie_ausgeschlossen`, `disziplinarvergehen_kein_z1`
+
 namespace AustrianLawLean.NO.Disziplinar
 
 open AustrianLawLean.Grundlagen

@@ -127,6 +127,8 @@ Keine belegten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 51 bis 51d B-VG: Vorlagefristen (zehn Wochen), Rahmen über vier Jahre, Obergrenzen, Zusatzmittel (2 vT bei Gefahr im Verzug, 10 vH im Verteidigungsfall, Einvernehmen nach zwei Wochen), Haushalt ohne Bundesfinanzgesetz (Hälfte der Höchstbeträge), Bindung, Überschreitungen, Berichtsfristen | `vorlage_grenze`, `rahmen_vier_jahre`, `zusatzmittel_grenzen`, `einvernehmen_grenzen`, `schulden_grenzen`, `uebertragbar_beispiele`
+
 namespace AustrianLawLean.BVG.Bundeshaushalt
 
 open AustrianLawLean.Grundlagen (Datum)

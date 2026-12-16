@@ -107,6 +107,8 @@ Abfrage `ris.py judikatur "VfGG §17a" --gericht Vfgh --text` (45 Treffer, die e
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 17a VfGG (Eingabengebühr 340 Euro, bis 30. 6. 2025 240 Euro, Befreiung der Gebietskörperschaften und der Mitglieder des Nationalrates, Verfahrenshilfe als Lesart, Anpassung mit Index), VfGH G274/2016, G662/2015, E4253/2019, E3414/2019, E1559/2021, E3355/2021 | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `satz_stichtag`, `nachtraeglich_keine_befreiung`, `rechtzeitige_verfahrenshilfe`, `neuerSatz_nicht_kleiner`, `gebuehr_nicht_leer`
+
 namespace AustrianLawLean.VfGG.Eingabengebuehr
 
 open AustrianLawLean.Grundlagen

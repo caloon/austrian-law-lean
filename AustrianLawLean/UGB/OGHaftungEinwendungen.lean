@@ -51,6 +51,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 25 Mutanten, 24 gültig, 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 129, 130 UGB (Einwendungen des Gesellschafters, Haftung des Eintretenden) | `og_haftung_einwendung_beispiele`, `og_haftung_verweigerung_beispiele`, `og_haftung_eintritt_beispiele`, `firma_unerheblich`
+
 namespace AustrianLawLean.UGB.OGHaftungEinwendungen
 
 open AustrianLawLean.Grundlagen

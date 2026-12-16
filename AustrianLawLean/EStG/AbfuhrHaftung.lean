@@ -119,6 +119,8 @@ Beträge in Cent, Prozentsätze abgerundet. Ob die Abfuhr „auffallend gering e
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 79 bis 83 EStG 1988 (Abfuhr, Lohnsteueranmeldung, Betriebsstätte, Haftung, Auftraggeberhaftung bei Bauleistungen, Steuerschuldner), OGH RS0030848, RS0115086, RS0123007 | `faelligkeit_beispiele`, `haftung_beispiele`, `inanspruchnahme_beispiele`, `entfallen_beispiele`
+
 namespace AustrianLawLean.EStG.AbfuhrHaftung
 
 open AustrianLawLean.Grundlagen (Datum)

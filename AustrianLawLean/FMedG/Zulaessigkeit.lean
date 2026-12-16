@@ -127,6 +127,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 2a, 3, 4 Abs 2, 11 FMedG, § 144 ABGB (Vergleich), OGH RS0106728, VfGH G14/10, G16/2013 | `nach_tod_oder_trennung_unzulaessig`, `zwei_frauen_ohne_wertung`, `frau_mann_braucht_wertung`, `z3_nennt_ehe_nicht`, `fremdsamen_ehe_zweier_frauen`, `pid_feststehend_unzulaessig`, `eizellen_dritter_grenze`, `pruefen_monoton_exakt`
+
 namespace AustrianLawLean.FMedG.Zulaessigkeit
 
 open AustrianLawLean.Grundlagen (Datum)

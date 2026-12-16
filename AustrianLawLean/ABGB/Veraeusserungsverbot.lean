@@ -53,6 +53,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 364c, 365 ABGB (Veräußerungs- und Belastungsverbot, Personenkreis, Eintragung, Lesarten des § 365 mit und ohne allgemeines Beste), OGH RS0010823 | `nur_erster_eigentuemer_verpflichtet`, `ohne_eintragung_keine_drittwirkung`, `drittwirkung_gdw`, `schwiegerkind_offen`, `lesarten_weichen_ab`, `ohne_allgemeines_beste_nie`
+
 namespace AustrianLawLean.ABGB.Veraeusserungsverbot
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

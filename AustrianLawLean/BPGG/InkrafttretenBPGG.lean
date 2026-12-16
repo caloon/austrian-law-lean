@@ -122,6 +122,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 37, § 49, Art. 3 BPGG | `jeder_absatz_vorhanden`, `tage_abs_1_bis_15`, `tage_abs_16_bis_28`, `tage_abs_29_bis_40`, `kundmachung_grenzen`, `ereignis_beispiele`
+
 namespace AustrianLawLean.BPGG.InkrafttretenBPGG
 
 open AustrianLawLean.Grundlagen (Datum)

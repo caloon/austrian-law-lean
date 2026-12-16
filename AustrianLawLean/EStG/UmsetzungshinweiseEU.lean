@@ -55,6 +55,8 @@ Keine. Die Dokumente enthalten nur Hinweise auf Unionsrecht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 1 EStG 1988 (BGBl. I Nr. 77/2011, Nr. 135/2013 und Nr. 34/2015: Umsetzungshinweise zu Unionsrecht, nur zitiert) | keine Sätze (Umsetzungshinweise ohne Rechtsfolge)
+
 namespace AustrianLawLean.EStG.UmsetzungshinweiseEU
 
 end AustrianLawLean.EStG.UmsetzungshinweiseEU

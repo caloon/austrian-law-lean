@@ -38,6 +38,8 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 7 BGBl. Nr. 642/1989 (Überweisungen des Reservefonds) | `zahlungen_zeilenweise`, `zahlungen_summe`, `faellig_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang1989
 
 open AustrianLawLean.Grundlagen (Datum)

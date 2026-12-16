@@ -43,6 +43,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §368" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 368 ABGB (Redlichkeit des Besitzers, Unternehmer, Überlassung, Beweis) | `redlich368_ja_gdw`, `wissen_ohne_unternehmer_nie_redlich`, `unternehmer_befugnisglaube_genuegt`, `ueberlassung_gdw`, `abs2_beweis_schliesst_redlichkeit_aus`, `ohne_beweis_redlich_nach_abs2`
+
 namespace AustrianLawLean.ABGB.RedlichkeitBesitzer
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

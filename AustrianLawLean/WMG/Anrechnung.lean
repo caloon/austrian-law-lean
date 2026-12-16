@@ -79,6 +79,8 @@ sind Parameter; die Voraussetzungen des § 4 Abs 1 sind ein Bool je Ziffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 10, 12 WMG, WMG-VO 2026 (Einkommen, Vermögensfreibetrag) | `vermoegensfreibetrag_sechsfach`, `partner_anrechnung`, `ohne_voraussetzung_kein_anspruch`
+
 namespace AustrianLawLean.WMG.Anrechnung
 
 open Mindeststandards

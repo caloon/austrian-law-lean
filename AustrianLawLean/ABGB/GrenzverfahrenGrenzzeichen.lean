@@ -62,6 +62,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 850, 851, 852, 853, 853a ABGB, OGH RS0013882, RS0038025 | `im_grenzkataster_kein_recht`, `anlass_gibt_recht`, `besitzstand_zuerst`, `lesarten_verfahrensart_weichen_ab_gdw`, `kostenanteil_hoechstens_kosten`, `antragsteller_traegt_alles_bei_nicht_notwendig`
+
 namespace AustrianLawLean.ABGB.GrenzverfahrenGrenzzeichen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

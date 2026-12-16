@@ -124,6 +124,8 @@ Cent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41, 43, 45 ZPO | `netto_monoton`, `netto_voller_erfolg`, `anerkenntnis_nie_bei_veranlassung`
+
 namespace AustrianLawLean.ZPO.Kosten
 
 /-- Wem werden die Kosten zugesprochen? -/

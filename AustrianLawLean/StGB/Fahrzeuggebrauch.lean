@@ -54,6 +54,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 136 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 136 StGB, OGH RS0093826, RS0093818, RS0093593, RS0132180, RS0094235, RS0130727, RS0089517, RS0093922 | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile136_ausgaenge`, `abs4_nie_strafbar`, `ohne_vorsatz_kein_tatbestand136`
+
 namespace AustrianLawLean.StGB.Fahrzeuggebrauch
 
 open AustrianLawLean.Grundlagen.Wertung

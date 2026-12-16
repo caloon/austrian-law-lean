@@ -71,6 +71,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 190 (2 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 190 bis 192 UGB (Buchführung, Aufbewahrung, Inventar und Inventur), OGH RS0126674, RS0126675 | `buchfuehrung_ordnungsmaessig`, `buchfuehrung_nein_schlaegt_offen`, `abkuerzungen_nur_wenn_verwendet`, `veraenderung_verstoss`, `elektronisch_bedingung`, `elektronisch_urschrift_entfaellt`
+
 namespace AustrianLawLean.UGB.BuchfuehrungInventar
 
 open AustrianLawLean.Grundlagen (Datum)

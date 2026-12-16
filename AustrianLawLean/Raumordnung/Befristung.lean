@@ -53,6 +53,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Befristung von Bauland und Bebauungsfrist in sieben Ländern (NÖ ROG § 17, Salzburger ROG § 29, Stmk. ROG §§ 34, 36, Vorarlberger RPG § 12 Abs 5, K-ROG § 35, Bgld. RPG § 24, Wiener BO § 4 Abs 4), Fristende und Verlängerung (Lesart) | `hoechstdauer_noe_sbg`, `pflicht_muss_nur_salzburg`, `folge_tabelle`, `stand_bebaut_rechtzeitig`, `verlaengerung_nie_ueber_hoechstmass`
+
 namespace AustrianLawLean.Raumordnung.Befristung
 
 open Grundlagen Plan

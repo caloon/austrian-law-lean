@@ -126,6 +126,8 @@ Die Namen der Rechtsformen in den Buchstaben von Z 1 (fremdsprachige Bezeichnung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Anl. 2 zu § 94 Z 2 EStG 1988 (Mutter-Tochter-Richtlinie) | `staaten_und_striche`, `steuertexte_in_strichfolge`, `gesellschaft_am_stichtag`
+
 namespace AustrianLawLean.EStG.Anlage2MutterTochter
 
 open AustrianLawLean.Grundlagen

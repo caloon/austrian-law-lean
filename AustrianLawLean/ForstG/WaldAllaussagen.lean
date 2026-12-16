@@ -57,6 +57,8 @@ Wie in `ForstG.Wald`. Zusätzlich: § 4 Abs 1 Satz 2 ForstG (die Bestimmungen de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1a, § 4 ForstG (Allaussagen) | `mindestmass_gdw`, `waldeigenschaft_wald_gdw`, `aufforstung_gdw`, `aufforstung_erster_tag`, `hochlage_nie_frueher`
+
 namespace AustrianLawLean.ForstG.WaldAllaussagen
 
 open AustrianLawLean.Grundlagen

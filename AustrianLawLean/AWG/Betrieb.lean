@@ -37,6 +37,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §10" --gericht Vwgh --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 11 AWG 2002 (Abfallwirtschaftskonzept, Abfallbeauftragter) | `schwelle_awk`, `beauftragter_impliziert_awk_schwelle`, `konzept_spaetestens`, `fortschreibung_spaetestens`
+
 namespace AustrianLawLean.AWG.Betrieb
 
 open AustrianLawLean.Grundlagen

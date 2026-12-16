@@ -47,6 +47,8 @@ Keine Spannung mit der Rechtsprechung belegt. **Wortlautfragen, die das Modell o
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1030 bis 1034 ABGB, OGH RS0122388, RS0059304 | `ladenvollmacht_gdw`, `vollmacht_vermutet_gdw`, `vorsorge_gdw`
+
 namespace AustrianLawLean.ABGB.VollmachtVermutung
 
 /-! ## Ladenvollmacht (§ 1030 ABGB) -/

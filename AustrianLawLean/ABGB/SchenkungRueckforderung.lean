@@ -57,6 +57,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 947 (6 Treffer), § 950 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 947, 950, 953, 954, 955 ABGB, OGH RS0121550, RS0121546 | `lesarten_mangel_weichen_nur_ab`, `verteile_summe`, `frueherer_nur_nach_spaeterem`
+
 namespace AustrianLawLean.ABGB.SchenkungRueckforderung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

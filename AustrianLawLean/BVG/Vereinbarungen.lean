@@ -54,6 +54,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 15a (6 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 15a B-VG: Vereinbarungen zwischen Bund und Ländern und der Länder untereinander, Kundmachungspflicht (zwei Lesarten), Rechtswirkung nach RS0112551 und RS0110640 | `bundLandMoeglich`, `kundmachungspflichtig`, `laenderMoeglich`, `entfaltetRechtswirkung`
+
 namespace AustrianLawLean.BVG.Vereinbarungen
 
 open AustrianLawLean.Grundlagen.Wertung

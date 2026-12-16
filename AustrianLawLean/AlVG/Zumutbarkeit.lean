@@ -80,6 +80,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9 AlVG | `zumutbar_beispiele`, `arbeitswillig_beispiele`, `wegzeit_grenzen`, `wegzeit_vollzeit_laenger`, `entlohnung_beispiele`, `berufsschutz_beispiele`
+
 namespace AustrianLawLean.AlVG.Zumutbarkeit
 
 open AustrianLawLean.Grundlagen

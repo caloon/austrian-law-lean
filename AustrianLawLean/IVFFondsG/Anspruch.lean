@@ -136,6 +136,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 1a, 2, 4, 5b IVF-Fonds-Gesetz, OGH RS0102743, VwGH Ro 2025/13/0034 | `hoechstens_vier_ohne_schwangerschaft`, `nach_schwangerschaft_vier_weitere`, `alter_frau_grenze`, `zwei_frauen_ohne_sterilitaet`, `fassung2003_weicht_ab`, `belastung_ausgeschlossen_wenn_unzulaessig`
+
 namespace AustrianLawLean.IVFFondsG.Anspruch
 
 open AustrianLawLean.Grundlagen (Datum)

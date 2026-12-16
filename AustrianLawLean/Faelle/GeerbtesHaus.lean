@@ -79,6 +79,8 @@ Modulen: ABGB § 825 (`NOR12018549`), § 828 (`NOR40030007`), § 829 (`NOR120185
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle-Zeile: | [`Faelle/GeerbtesHaus.lean`](AustrianLawLean/Faelle/GeerbtesHaus.lean) (Fall 1.5) | Miteigentum, Nachbarbaum, Dienstbarkeit | `dach_und_vermietung`, `zubau_und_teilung`, `baum_und_ziegel`, `ohne_anna_keine_mehrheit` |
+
 namespace AustrianLawLean.Faelle.GeerbtesHaus
 
 open ABGB

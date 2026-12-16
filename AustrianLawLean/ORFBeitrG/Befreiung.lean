@@ -82,6 +82,8 @@ wird so gelesen: Ist das Einkommen höher als die Grenze, zählt das Einkommen a
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 15 ORFBeitrG | `mehr_einkommen_nie_besser`, `pauschale_2028_kleiner`, `grenze_2026`
+
 namespace AustrianLawLean.ORFBeitrG.Befreiung
 
 /-- Die Befreiungsgründe des § 5 Abs 1 Z 1 bis 9. -/

@@ -158,6 +158,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 101 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21c, 21d, 21e, 21f BPGG | `gebuehrtDemGrundeNach_beispiele`, `bezugsmonate_beispiele`, `bezugsmonate_hoechstens_sechs`, `rehaBegleitungTage_beispiele`
+
 namespace AustrianLawLean.BPGG.Pflegekarenzgeld
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender fristEndeWochen fristEndeMonate kalender2026 tagNr)

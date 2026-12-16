@@ -172,6 +172,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 22, 25–27 AngG, § 1159 ABGB (inkl. Abs 6 freie Dienstnehmer 2026), §§ 2, 4, 5, 7, 12 UrlG, §§ 3, 9–12 AZG, § 2 AVRAG (2024), acht OGH-Rechtssätze | `angg_und_abgb_kuendigungsfrist_identisch`, `ag_kuendigungsfrist_monoton`, `kuendigungsfrist_symmetrie_und_erschwerungsverbot`, `stichtag_entscheidend_nicht_erklaerungstag`, `urlaub_verjaehrt_nicht_ohne_hinweispflicht`, `urlaub_krankheit_3_vs_4_tage`, `ueberstunden_wahlrecht_ab_10_und_50`, `grundgehalt_nie_nur_verweis`
+
 namespace AustrianLawLean.AngG.Arbeitsvertrag
 
 /-! ## Kündigungsfristen und -termine (§ 20 AngG, § 1159 ABGB) -/

@@ -97,6 +97,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12, 14, 15, 18 FAGG, §§ 3, 10–12 VGG (inkl. Recht auf Reparatur 2026), §§ 922, 924, 932, 933 ABGB, § 9 KSchG, sechs OGH-Rechtssätze | `ohne_belehrung_zweifacher_schutz`, `ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung`, `abhilfe_hinweis_im_mangelfall`, `verbesserung_verlaengert_einmal_auf_36`, `vermutungsfrist_vgg_vs_abgb`
+
 namespace AustrianLawLean.FAGG.Verbraucherkauf
 
 /-! ## Rücktrittsrecht im Fernabsatz und bei Auswärtsgeschäften (§§ 11, 12, 14, 15, 18 FAGG) -/

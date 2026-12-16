@@ -30,6 +30,8 @@ Hier stehen dieselben Grenzen als Aussagen **für jedes Monatsentgelt und jeden 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 Abs 1, 5, 11, 12 GlBG (Ergänzung zu `GlBG/Rechtsfolgen.lean`; Rechtsprechung dort) | `einstellung_z1_gdw`, `einstellung_z2_gdw`, `z1_z2_ueberschneiden_gdw`, `belaestigung_entschaedigung_im_rahmen`, `beweislast_exakt`
+
 namespace AustrianLawLean.GlBG.RahmenAllgemein
 
 open Grundlagen.Wertung

@@ -60,6 +60,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1a, 1b, 21 E-GovG, VwGH Ro 2022/03/0041 (Recht auf elektronischen Verkehr, Teilnahme der Unternehmen an der elektronischen Zustellung, Vorlage elektronischer Akten) | `teilnahme_2026_pflicht`, `widerspruch_nur_kleine_unternehmen`, `widerspruch_unwirksam_nach_2019`, `vorlage_naechster_tag`, `vorlage_am_letzten_tag_zu_spaet`, `wahlfreiheit_verlangt_andere_art`
+
 namespace AustrianLawLean.EGovG.Verkehr
 
 open AustrianLawLean.Grundlagen

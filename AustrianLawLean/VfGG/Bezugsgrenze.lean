@@ -69,6 +69,8 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5i VfGG (Bezugsgrenze für Hauptbezug und Ruhebezug, Kürzung, Meldung) | `grenze_grenzen`, `kuerzung_aequivalent`, `kuerzung_haelt_grenze`
+
 namespace AustrianLawLean.VfGG.Bezugsgrenze
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

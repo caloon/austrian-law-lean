@@ -54,6 +54,8 @@ juristischen Person gleich ihr Organ als Empfänger bezeichnet, ist der Fall, da
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Abs 1 und 3 ZustG (Zustellung an die angeordnete Person), § 2 Z 1, § 9 ZustG, VwGH 90/16/0187, Ra 2023/13/0048, OGH RS0083681 | `ohne_anordnung_gleich`, `lesarten_weichen_ab_gdw`, `ersetzung_ignoriert_empfaenger`, `empfaenger_zuerst_ignoriert_anordnung`
+
 namespace AustrianLawLean.ZustG.Empfaenger
 
 /-! ## Die Personen und die Anordnung -/

@@ -88,6 +88,8 @@ Verkürzungsbetrag (OGH RS0134460).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 28a, § 39 Abs 3 FinStrG, §§ 2, 3 VbVG, OGH RS0134460, RS0134213, VwGH Ra 2024/13/0008 | `uebergabe_an_finstrg`, `behoerde_nie_ueber_geldstrafe`, `gericht_hoechstens_anderthalbfach`, `anderthalbfach_nie_milder`, `verantwortlichW` (Sicht ohne Grund), `folge_geldbusse_gdw`
+
 namespace AustrianLawLean.FinStrG.Verband
 
 open Strafrahmen (Delikt geldstrafeHoechstCent)

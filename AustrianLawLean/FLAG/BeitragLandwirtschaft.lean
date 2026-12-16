@@ -48,6 +48,8 @@ vorliegt, sagt § 44 nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 44 FLAG 1967 (Beitrag von land- und forstwirtschaftlichen Betrieben, 125 v. H. des Grundsteuermessbetrags) | `beitrag_ist_125`, `beitrag_monoton`, `gleicher_satz`
+
 namespace AustrianLawLean.FLAG.BeitragLandwirtschaft
 
 /-- § 204 Abs 1 und 2 BAO: kaufmännische Rundung eines Bruchs `z / n` auf ganze Einheiten: `(2 z + n) / (2 n)`. -/

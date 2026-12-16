@@ -47,6 +47,8 @@ die Inkrafttretensbestimmungen der einzelnen Novellen sind nicht Teil dieses Mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 ZPO (Kopf: Stammfassung, Erfassungsstichtag, Einführung) | `einfuehrung_nach_beschluss`, `stichtag_nach_einfuehrung`, `juengste_novelle_nach_stammfassung`
+
 namespace AustrianLawLean.ZPO.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

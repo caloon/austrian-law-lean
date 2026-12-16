@@ -109,6 +109,8 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 BTVG, § 902 ABGB | `nie_nach_sechs_wochen`, `kappe_ab_tag_28`, `spaetere_info_nie_kuerzer`, `nie_nach_tag_46`, `foerderung_nie_nach_sechs_wochen`
+
 namespace AustrianLawLean.BTVG.Ruecktritt
 
 open Grundlagen.Wertung (Wertung)

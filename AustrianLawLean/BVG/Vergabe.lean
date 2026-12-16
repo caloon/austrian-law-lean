@@ -81,6 +81,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 14b (0 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 14b B-VG: Vergabe von Aufträgen, Zuständigkeit für Gesetzgebung und Vollziehung nach Auftraggeber, Nachprüfung, zuständiges Land bei mehreren Merkmalen, Kundmachung | `vollziehung`, `zustaendigkeitVergabe`, `zustaendigesLand`, `kundmachungGesperrt`
+
 namespace AustrianLawLean.BVG.Vergabe
 
 open AustrianLawLean.BVG.Kompetenz (Gebietskoerperschaft)

@@ -104,6 +104,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 14, 15 UStG 1994 | `verpflegung_nur_pauschal`, `naechtigung_wahl`, `verpflegung_gedeckelt`, `ohne_beleg_kein_abzug`, `hoechstbetrag_grenzen`
+
 namespace AustrianLawLean.UStG.VorsteuerPauschalen
 
 open AustrianLawLean.UStG.Steuersatz

@@ -128,6 +128,8 @@ unentschieden (`jahresgrenze_beide_seiten` zeigt beide Seiten).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 Abs 8, § 93 Abs 6, § 97 Abs 2 EStG | `ausgleichbar_wie_krypto`, `verlust_zuerst_dann_gewinn`, `schritt_gutschrift_hoechstens`, `option_nie_mehr_steuer`
+
 namespace AustrianLawLean.EStG.Verlustausgleich
 
 open Kapitalertraege Krypto KryptoAbzug

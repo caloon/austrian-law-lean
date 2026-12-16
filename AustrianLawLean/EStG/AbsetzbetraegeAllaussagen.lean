@@ -39,6 +39,8 @@ geprüft. Allaussagen über das Modell würden diese Lesart festschreiben, bevor
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33 EStG (Allaussagen) | `einschleifen_nie_ueber_einkommenszuwachs`, `vab_nie_mehr_verlust_als_mehreinkommen`, `uabErfuellteMonate_grenzen`, `svRueckerstattung_schranken`
+
 namespace AustrianLawLean.EStG.Absetzbetraege
 
 /-! ## Einschleifen -/

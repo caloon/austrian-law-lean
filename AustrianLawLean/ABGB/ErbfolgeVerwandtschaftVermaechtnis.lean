@@ -47,6 +47,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 742, 743, 749, 751 ABGB (mehrfache Verwandtschaft, vier Linien, außerordentliches Erbrecht der Vermächtnisnehmer) | `vier_linien_grenze`, `in_den_vier_linien_gdw`, `erbrecht749_gdw`, `verhaeltnismaessig_summe_hoechstens`, `gleiche_gewichte_gleiche_teile`
+
 namespace AustrianLawLean.ABGB.ErbfolgeVerwandtschaftVermaechtnis
 
 /-! ## § 742: Mehrfache Verwandtschaft -/

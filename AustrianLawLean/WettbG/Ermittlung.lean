@@ -93,6 +93,8 @@ Abgefragt: `ris.py judikatur "WettbG §12"` (zehn von 30), `"WettbG §11a"` (sie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 11a, 12 WettbG, OGH RS0127267, RS0127268, RS0125748, RS0119410 | `bescheid_nie_milder`, `hausdurchsuchung_braucht_verdacht`, `entscheidet_beispiele`, `rechtsmittel_beispiele`, `hausdurchsuchung_beispiele`, `geldstrafe_beispiele`
+
 namespace AustrianLawLean.WettbG.Ermittlung
 
 /-- Die Maßnahmen der Bundeswettbewerbsbehörde, die dieses Modul unterscheidet. -/

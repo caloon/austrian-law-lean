@@ -89,6 +89,8 @@ LVR 2014 (Flugbeschränkungsgebiete); es ist ein Entscheidungstext, kein Rechtss
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 18, 18a, 18b Luftverkehrsregeln 2014 (Höhe 120 m, Kontrollzone, Ausnahme unter 250 g bis 30 m, Ballone, Ausweichen, Geografische Gebiete), § 173 LFG | `abs1_grenze_120`, `hoehe_monoton`, `kleine_drohne_in_kontrollzone`, `luftfahrtgeraet_ohne_ausnahme`, `kumulativ`, `ballon_immer_genehmigung`, `unbemannt_weicht_aus`, `kategorie7_verweis_ins_leere`
+
 namespace AustrianLawLean.LFG.Luftverkehrsregeln
 
 open AustrianLawLean.Grundlagen (Datum)

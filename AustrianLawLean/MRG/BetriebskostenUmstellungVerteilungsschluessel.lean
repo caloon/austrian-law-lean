@@ -123,6 +123,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 (4 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 47, 48, 49, 49a, 49b, 49c MRG (Betriebskosten, Verteilungsschlüssel, Kündigungsschutz, Befristung, Wohnrechtsänderung 1997, Wohnrechtsnovelle 2000), OGH RS0070439, RS0116820, RS0106017 u. a. | `betriebskosten_und_schluessel_grenzen`, `kuendigungsschutz_grenzen`, `befristung_grenzen`, `inkraft1997_tag`, `abs49b_grenzen`, `inkraft2000_tag`, `verminderung_ausweisung_unerheblich`, `abs49c_grenzen`
+
 namespace AustrianLawLean.MRG.BetriebskostenUmstellungVerteilungsschluessel
 
 open AustrianLawLean.Grundlagen

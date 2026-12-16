@@ -33,6 +33,8 @@ Zahlungstermine und die Zuordnung zu einem Zahlungsempfänger.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung: die eigene Aufstellung der Abgaben eines Haushalts gegen die Liste des Modells (fehlt, überzählig, doppelt, abweichend, nicht prüfbar; Musterdokument und Gegenbeispiele) | `muster_besteht`, `ohne_vignette_fehlt`, `hundeabgabe_doppelt`, `ueberzaehlig_nicht_in_liste`
+
 namespace AustrianLawLean.Pruefungen.Abgabenliste
 
 open AustrianLawLean.Abgaben.Lebenslage AustrianLawLean.Faelle.Abgabenjahr

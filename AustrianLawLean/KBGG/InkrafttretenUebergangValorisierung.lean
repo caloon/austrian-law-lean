@@ -205,6 +205,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 und §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 47 bis 51 KBGG | `geburtsregel_grenzen`, `fassungen_schliessen_sich_aus`, `aussetzung_grenzen`
+
 namespace AustrianLawLean.KBGG.InkrafttretenUebergangValorisierung
 
 open AustrianLawLean.Grundlagen

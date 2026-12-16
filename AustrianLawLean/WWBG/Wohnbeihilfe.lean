@@ -119,6 +119,8 @@ es im Gesetz). (3) Einkommen im Sinn des § 7 Abs 1 und 2 ist ein Parameter in C
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 bis 8 Wiener Wohnbeihilfegesetz | `mehr_einkommen_nie_mehr_beihilfe`, `zumutbar_le_ueberschuss`, `mindestsicherung_schliesst_aus`
+
 namespace AustrianLawLean.WWBG.Wohnbeihilfe
 
 /-- Anteil in Promille, abgerundet auf ganze Cent. -/

@@ -120,6 +120,8 @@ des Gesetzestextes (§ 9 Abs 3, § 12).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 8a, 8b KBGG, OGH RS0125539, RS0124063, RS0132947, RS0132593, RS0134060, RS0129025, RS0132709, RS0127796, RS0133757 | `lesarten_zuordnungsnachweis`, `beihilfe_einschleifung_beispiele`, `einschleifung_nie_mehr_als_gebuehrt`, `individueller_grenzbetrag_beispiele`, `bescheid_aenderung_beachtlich`
+
 namespace AustrianLawLean.KBGG.MassgeblicheEinkuenfte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

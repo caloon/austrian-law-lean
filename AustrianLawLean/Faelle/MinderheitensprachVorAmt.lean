@@ -42,6 +42,8 @@ RIS, 11. Dezember 2026, CC BY 4.0. Wortlaut und Rechtsprechung stehen in `StVStG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.22 (erfunden, ohne Aktenzahl): Minderheitensprache vor Amt; drei Grundlagen, andere Behörde (Abs 3), nicht genannte Sprache, nur deutsch zugestellt (B610/12, § 17 Abs 1), Dolmetscher, offene Voraussetzungen | `haupt_alle_ja`, `variante_b_abs3`, `variante_c_slowakisch`, `variante_d_nicht_erlassen`, `variante_e_dolmetscher`, `variante_f_offen`
+
 namespace AustrianLawLean.Faelle.MinderheitensprachVorAmt
 
 open AustrianLawLean.VoGrG.Amtssprache

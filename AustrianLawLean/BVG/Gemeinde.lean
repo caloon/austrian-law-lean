@@ -184,6 +184,8 @@ Aufrufers. Die Katalogliste des Art 118 Abs 3 ist nicht abschließend („insbes
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 115, 116, 116a, 116b, 117, 118, 118a B-VG: Stadtrecht ab 20 000 Einwohnern, Handlungsform nach der Rechtsprechung, Genehmigungsanspruch und Mindestorgane von Gemeindeverbänden, Wahlberechtigung und Aufenthaltsklausel (elf gegen zwölf Monate), Gemeinderatsbeschluss (einfache Mehrheit der Anwesenden), Öffentlichkeit der Sitzungen, eigener Wirkungsbereich mit konstitutiver Bezeichnung (OGH RS0080010), Katalog des Abs 3, ortspolizeiliche Verordnungen, Übertragung auf staatliche Behörden, Gemeindewachkörper | `stadtrecht_grenzfaelle`, `genehmigung_beispiele`, `verband_beispiele`, `wahlberechtigt_beispiele`, `aufenthalt_grenzfaelle`, `beschluss_grenzfaelle`, `oeffentlichkeit_beispiele`, `ohne_bezeichnung_nie_ja`, `ortspolizei_beispiele`, `uebertragung_beispiele`
+
 namespace AustrianLawLean.BVG.Gemeinde
 
 open AustrianLawLean.Grundlagen.Wertung

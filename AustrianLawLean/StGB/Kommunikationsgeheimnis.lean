@@ -56,6 +56,8 @@ Zu RS0104581 (zu § 119, aber ein Rechtssatz des deutschen Bundesverfassungsgeri
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 118, 118a, 119, 119a StGB, OGH RS0075387, RS0126825, RS0104581 | `rahmen118a_grenzen`, `rahmen_deliktsart`, `verfolgbarkeit118_ausgaenge`, `ermaechtigung_ausgaenge`, `beurteile118_ausgaenge`, `adressat_darf_oeffnen`
+
 namespace AustrianLawLean.StGB.Kommunikationsgeheimnis
 
 open AustrianLawLean.Grundlagen.Wertung

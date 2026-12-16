@@ -74,6 +74,8 @@ Handmutanten, alle getötet: `hemmungstage` ohne die Bedingung des Antrags inner
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 78 bis 81 VfGG (Anklagen: Beginn der Verhandlung, Ersatzansprüche, Jahresfrist der Erhebung mit Hemmung bis sechs Monate, Gesetzgebungsperiode) | `gehemmte_tage_beispiele`, `gehemmte_tage_hoechstens_sechs_monate`, `anklagefrist_mit_hemmung`, `hemmung_verkuerzt_nie`, `ersatz_nie_nein`
+
 namespace AustrianLawLean.VfGG.AnklageVerhandlungVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

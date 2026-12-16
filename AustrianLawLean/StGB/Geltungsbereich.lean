@@ -58,6 +58,8 @@ Mehrere Ziffern des § 64 für dieselbe Tat (etwa Z 4a und Z 9) kennt das Modell
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62 bis 67 StGB (Inlandstat, Flagge, Katalog des § 64, stellvertretende Strafrechtspflege, Anrechnung, Zeit und Ort der Tat), OGH RS0092155, RS0092169, RS0124030, RS0129745 | `katalog_bedingungen`, `stellvertretend`, `entfall_abs4`, `geltung_monoton`
+
 namespace AustrianLawLean.StGB.Geltungsbereich
 
 open AustrianLawLean.Grundlagen (Datum)

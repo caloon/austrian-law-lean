@@ -110,6 +110,8 @@ Abweichungen durch diese Rundungsannahmen sind möglich.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 290, 290a, 290b, 291, 291a EO, § 293 ASVG (Richtsatz), OGH RS0106529, RS0013502 | `pfaendbar_monoton`, `freibetrag_monoton`, `pfaendbar_sinkt_mit_unterhaltspflichten`, `unter_richtsatz_nichts_pfaendbar`, `sonderzahlung_mit_eigenem_freibetrag`, `ueber_hoechstgrenze_ganz_pfaendbar`, `steigerung_ohne_rest`
+
 namespace AustrianLawLean.EO.Existenzminimum
 
 /-- Abrunden auf ein Vielfaches von `schritt` (Cent). -/

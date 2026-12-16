@@ -55,6 +55,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1318, 1319b ABGB, OGH RS0029761, RS0029597, RS0029570, RS0029610, RS0029655, RS0029742 | `haftet1318_gdw`, `haftung_unabhaengig_vom_verschulden`, `lesarten_entlastung_weichen_nur_ab`, `haftet1319b_gdw`, `sorgfalt_nur_bei_erforderlich_und_zumutbar`
+
 namespace AustrianLawLean.ABGB.WohnungBaumHaftung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

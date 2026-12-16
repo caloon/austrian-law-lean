@@ -87,6 +87,8 @@ Gelesen und nicht übernommen: RS0055589 (Disziplinarrecht, wiederholtes Einbrin
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33 bis 37a VwGG (Einstellung, Zurückweisung, Abweisung und Aufhebung ohne Verfahren, Revisionsbeantwortung) | `einstellung_lesarten`, `pruefungVwGH_art133_schlaegt_alles`, `vwg_grund_bleibt_grund`, `aufhebungOhneVerfahren_faelle`, `aufforderungBeantwortung_faelle`, `fortzufuehren_immer`
+
 namespace AustrianLawLean.VwGG.Einstellung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

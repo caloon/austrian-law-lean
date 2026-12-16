@@ -77,6 +77,8 @@ Nutzungsrecht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.4: Haus, zwei Söhne, das 100 000-€-Geschenk vor `N` Jahren & Fruchtgenuss (ABGB §§ 509, 752–755, 758, 781–791) | `sohn1_kein_zeitlimit_und_vpi_aufwertung`, `gesetzliche_erbfolge_haus_und_geschenk`, `testament_sohn1_pflichtteil_sohn2_trotz_erlass785`, `dritter_zwei_jahres_grenze_alle_varianten`, `extremfall_haus_vorab_verschenkt_758_abs3_und_789`, `fruchtgenuss_sohn1_lebenszeit_vs_fortbestand`
+
 namespace AustrianLawLean.Faelle.SchenkungVorDemTod
 
 open ABGB.Erbrecht ABGB.Schenkungsanrechnung

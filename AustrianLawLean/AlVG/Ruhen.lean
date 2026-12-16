@@ -96,6 +96,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 17 AlVG | `gruende_einzeln`, `ausnahmen`, `ein_grund_genuegt`, `grund_einzeln_ausland`, `gleichstellung`, `vorschuss_beispiele`
+
 namespace AustrianLawLean.AlVG.Ruhen
 
 open AustrianLawLean.Grundlagen

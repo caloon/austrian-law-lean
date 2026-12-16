@@ -79,6 +79,8 @@ medikamentöse Maßnahmen sowie deren Androhung; weitere Mittel sind nicht model
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 bis 7 HeimAufG (Geltung, Begriff, Zulässigkeit, Anordnung, ärztliches Dokument, Dokumentation, Verständigung), OGH RS0121662, RS0121227, RS0121221, RS0135232, RS0123874 | `begriff_iff`, `medikament_ohne_zweck_nie`, `zustimmung_schliesst_beschraenkung_aus`, `zulaessigkeit_iff`, `behinderung_genuegt_nur_im_heim`, `keine_beschraenkung_nie_zulaessig`, `zulaessig_nur_wenn_alles`, `pflege_nur_dgkp_mit_betrauung`, `dokument_ab_48_stunden`, `dokument_bei_30_stunden`, `leiter_vertreter_vertrauensperson_immer`
+
 namespace AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 
 open AustrianLawLean.UbG.Voraussetzungen (Aufnahmeart)

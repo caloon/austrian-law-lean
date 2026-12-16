@@ -118,6 +118,8 @@ Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_20
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2b, 13, 14, 16, 17, 20, 22 FMedG, VfGH G52/2024 | `vorsorge_vor_april_2027`, `vorsorge_2026_ne_2027`, `altersgrenze_nur_eizellen`, `spenderin_grenzen`, `drei_paare_grenze`, `barauslagen_grenze`, `embryonen_zehn_jahre`, `kind_auskunft_grenze`
+
 namespace AustrianLawLean.FMedG.Spende
 
 open AustrianLawLean.Grundlagen (Datum)

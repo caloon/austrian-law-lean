@@ -186,6 +186,8 @@ Keine neuen belegten Spannungen. Die Spannung zum Kindermehrbetrag (Wortlaut geg
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 33a EStG 1988, RS0121799 | `abs1_stufen_2026`, `abs3a_betraege_und_aufteilung`, `abs8_erstattung_2026`, `anpassung_2027_ist_verordnung`
+
 namespace AustrianLawLean.EStG.Tarifstellen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

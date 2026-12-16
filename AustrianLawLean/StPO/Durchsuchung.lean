@@ -52,6 +52,8 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 117 Z 2, 119 bis 122 StPO: Durchsuchung von Orten und Gegenständen, Anordnung und Bewilligung, Durchführung, Bestätigung (24 Stunden), Zusammenspiel mit HausrG und Art 8 EMRK | `zulaessig_iff`, `mangel_schlaegt_offen`, `wohnung_ohne_anordnung`, `stpo_unzulaessig_verletzt`, `hausrecht_fehlt_verletzt`, `bestaetigung_grenze_beidseitig`
+
 namespace AustrianLawLean.StPO.Durchsuchung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

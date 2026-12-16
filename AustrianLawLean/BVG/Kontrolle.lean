@@ -109,6 +109,8 @@ Abgefragt am 15. Dezember 2026 (OGH, `ris.py judikatur`, je Artikel): Art 52, 52
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 52 bis 55 B-VG: Kontrollrechte, Unternehmungen ab 50 vH, Gründe für den Wegfall der Auskunftspflicht, Aktenvorlage und Beweisersuchen (OGH RS0053457 zur früheren Fassung, im Modell offen), Untersuchungsausschuss (Viertel), Quorum des Hauptausschusses | `kontrollierbar_grenzen`, `kettePruefen_vs_einzeln`, `auskunftspflicht_beispiele`, `einsetzung_grenzen`, `hauptausschuss_grenzen`
+
 namespace AustrianLawLean.BVG.Kontrolle
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

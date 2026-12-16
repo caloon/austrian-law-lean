@@ -44,6 +44,8 @@ Offenhaltezeit, Tageszahl oder Untersagungsfrist des K-BuG aus.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen`
+
 namespace AustrianLawLean.KtnBuG
 
 /-- Eine Uhrzeit als Minuten seit Mitternacht; 23 Uhr ist 1380. -/

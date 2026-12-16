@@ -63,6 +63,8 @@ Rechtsfolgen wie die Feststellung des Verlusts sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 StbG, VwGH Ra 2025/01/0217 | `beibehaltung_schuetzt`, `kind_ab_14_braucht_eigene_zustimmung`
+
 namespace AustrianLawLean.StbG.Verlust
 
 /-- Sachlage zu § 27 StbG: Erwerb einer fremden Staatsangehörigkeit durch einen Staatsbürger. -/

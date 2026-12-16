@@ -93,6 +93,8 @@ nicht gelten, steht im Wortlaut nur für § 68 Abs 2 ausdrücklich (§ 68 Abs 5)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 67, 68 ASchG | `ohne_bildschirmarbeit_keine_rechte`, `kosten_nie_beim_arbeitnehmer`, `homeoffice_kein_tischanspruch`
+
 namespace AustrianLawLean.ASchG.Bildschirmarbeit
 
 /-- Art des Geräts oder der Einrichtung für die Frage, wie weit § 67 Abs 2 und 3 gelten. -/

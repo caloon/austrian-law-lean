@@ -89,6 +89,8 @@ Nebenaussagen, die nur im Kommentar stehen: die Gleichstellung des Abs 7 (freige
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 68 EStG 1988 (Schmutz-, Erschwernis- und Gefahrenzulagen, Sonntags-, Feiertags- und Nachtzuschläge, Überstundenzuschläge: 400 und 120 Euro monatlich) | `abs1_grenzen`, `abs2_grenzen`, `besteuerung_summe`, `ueberstunde_innerbetrieblich`
+
 namespace AustrianLawLean.EStG.Zuschlaege
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

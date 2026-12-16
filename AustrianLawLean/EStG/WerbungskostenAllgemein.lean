@@ -171,6 +171,8 @@ Die Sätze zu den Pendlerpauschalen, den Fahrtagen, dem Mobiliar und dem Pauschb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16 EStG 1988 (Werbungskosten im Überblick) | `renten_grenze`, `krankenversicherung_hoechstens`, `erstattung_beispiele`
+
 namespace AustrianLawLean.EStG.WerbungskostenAllgemein
 
 open AustrianLawLean.Grundlagen

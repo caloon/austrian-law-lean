@@ -39,6 +39,8 @@ Außerkrafttretensdaten sind, ist aus dem Kopf allein nicht ersichtlich, sie sin
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 EStG 1988 (Kopf: Stammfassung, Novelle) | `novelle_nach_stammfassung`, `kopf_beispiel`
+
 namespace AustrianLawLean.EStG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

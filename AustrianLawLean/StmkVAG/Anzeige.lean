@@ -110,6 +110,8 @@ Altbewilligungen von 2012.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 7, 8, 9, 29 Stmk. Veranstaltungsgesetz 2012 | `verfahren`, `klein_nicht_gross`, `klein_grenze_300`, `lesarten_klein_verschieden_gdw`, `verfahren_monoton_exakt`
+
 namespace AustrianLawLean.StmkVAG.Anzeige
 
 open AustrianLawLean.Grundlagen

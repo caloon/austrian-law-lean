@@ -63,6 +63,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 28 Mutanten, 26 gültig, 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 50 bis 53 UGB (Prokura: Unbeschränkbarkeit des Umfangs, Niederlassungsbeschränkung, Zeichnung, Widerruf, Übertragung, Tod, Anmeldung) | `prokura_wirkung_beispiele`, `umfang_nie_wirksam`, `widerruf_unabhaengig_vom_grundverhaeltnis`, `anmeldepflichten_beispiele`
+
 namespace AustrianLawLean.UGB.ProkuraUmfangWiderruf
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

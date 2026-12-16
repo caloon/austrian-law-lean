@@ -103,6 +103,8 @@ Parameter; ob eines wirksam ist, entscheidet die Behörde.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 103 Abs 1 und 9 KFG, § 5 VStG, VwGH Ra 2026/02/0033 (Kontrollsystem) | `anweisungen_genuegen_nicht`, `ueberlassen_nur_an_berechtigte`, `winter_stichtage`, `lebende_person_mit_mindestalter`
+
 namespace AustrianLawLean.KFG.Zulassungsbesitzer
 
 /-! ## Überlassen des Lenkens (Abs 1 Z 3) -/

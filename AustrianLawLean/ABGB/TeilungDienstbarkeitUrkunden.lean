@@ -85,6 +85,8 @@ Die Entscheidung über Bedarf und Bedingung einer Servitut bei der Teilung (§ 8
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 842, 844 bis 849 (mit 848a) ABGB, OGH RS0011815, RS0011660, RS0013870, RS0116389 | `servitut_nicht_teilbar`, `aeltester_allein`, `uebrige_erloeschen`, `lesarten_844_weichen_ab_gdw`, `grenzzeichen_genuegen_nur_wenn_alle`, `ohne_einverleibung_kein_dingliches_recht`, `lesarten_848a_weichen_ab_gdw`, `erschwerung_schlaegt_billigkeit`
+
 namespace AustrianLawLean.ABGB.TeilungDienstbarkeitUrkunden
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

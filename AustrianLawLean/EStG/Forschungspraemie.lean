@@ -128,6 +128,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 108c EStG 1988 | `praemie_keine_betriebseinnahme`, `auftragspraemie_hoechstens`, `forschung_antragsfrist`
+
 namespace AustrianLawLean.EStG.Forschungspraemie
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

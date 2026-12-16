@@ -78,6 +78,8 @@ vorsätzliches Handeln strafbar.“).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 94, 95 StGB, OGH RS0093408, RS0093422, RS0093506, RS0093431 | `imstich_beispiele`, `imstich_strafrahmen`, `geleistet_kein_tatbestand`, `ohne_vorsatz_kein_tatbestand`, `imstich95_beispiele`
+
 namespace AustrianLawLean.StGB.Imstichlassen
 
 open AustrianLawLean.Grundlagen.Wertung

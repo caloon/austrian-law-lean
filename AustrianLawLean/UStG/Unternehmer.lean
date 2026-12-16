@@ -71,6 +71,8 @@ Keine belegte Spannung. Offen sind die folgenden Wortlautfragen (nicht entschied
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 UStG 1994 | `und_nein_rechts`, `und_nein_links`, `ohne_einnahmen_kein_unternehmer`, `weisungsgebunden_kein_unternehmer`, `funktionaer_kein_unternehmer`
+
 namespace AustrianLawLean.UStG.Unternehmer
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

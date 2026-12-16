@@ -99,6 +99,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 130 (8 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 130, 131, 132, 132a, 133 ZPO, OGH RS0036639, RS0036633 (Videotagsatzung, Kostenverzeichnis in zwei Lesarten) | `rechtsmittel_beispiele`, `rechtsmittel_lesarten_weichen_ab`, `parteien_recht_beispiele`, `kostenverzeichnisEnde_ist_baustein`
+
 namespace AustrianLawLean.ZPO.TagsatzungAnberaumung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

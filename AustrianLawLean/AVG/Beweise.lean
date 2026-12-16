@@ -54,6 +54,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung: Die Rechtssätze zu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 45, 46, 47 AVG (Beweisbedürftigkeit, Gehör zum Beweisergebnis, Beweismittel, Urkunden), OGH RS0049652 | `beweis_entbehrlich`, `gehoer_nachtraegliche_beweisaufnahme`, `beweismittel_beide_merkmale`, `urkunde_liefert_beweis`
+
 namespace AustrianLawLean.AVG.Beweise
 
 open AustrianLawLean.Grundlagen.Wertung

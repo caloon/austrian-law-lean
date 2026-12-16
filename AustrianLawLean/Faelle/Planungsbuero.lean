@@ -81,6 +81,8 @@ ASchG § 4 (`NOR40144391`), § 5 (`NOR12108902`), § 10 (`NOR40166425`), § 67 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.15: ASchG §§ 4, 5, 10, 67, 68, 77a, 82a, 130, ArbVG § 105 | `evaluierung_dokument_fehlt`, `svp_bei_20_und_55`, `betreuung_waechst`, `praeventionszeit_55`, `max_kuendigung`
+
 namespace AustrianLawLean.Faelle.Planungsbuero
 
 open ASchG

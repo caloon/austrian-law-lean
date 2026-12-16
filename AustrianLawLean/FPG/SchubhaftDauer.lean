@@ -56,6 +56,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 80, 81, 77 Abs 4 FPG (Höchstdauer der Schubhaft, Freilassung, Unterkunft), VwGH Ra 2023/21/0101, Ro 2022/21/0008 | `volljaehrig_sechs_monate`, `minderjaehrig_drei_monate`, `abs4_achtzehn_monate`, `antragsteller_zehn_monate`, `freilassung_21_tage`
+
 namespace AustrianLawLean.FPG.SchubhaftDauer
 
 open AustrianLawLean.AVG.Fristen

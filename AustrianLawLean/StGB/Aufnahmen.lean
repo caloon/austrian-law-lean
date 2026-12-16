@@ -59,6 +59,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 120 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 120, 120a StGB, OGH RS0093553, RS0089708, RS0089344, RS0027216, RS0093532, RS0031784, RS0127498, RS0104666 | `rahmen_grenzen`, `rahmen_deliktsart`, `ermaechtigung_ausgaenge`, `beurteile120_ausgaenge`, `abs2a_verdraengt`, `beurteile120a_ausgaenge`
+
 namespace AustrianLawLean.StGB.Aufnahmen
 
 open AustrianLawLean.Grundlagen.Wertung

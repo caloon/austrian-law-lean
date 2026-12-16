@@ -106,6 +106,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 108 Mutanten, 106 gültig, 100 getötet, 6
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38, 38a, 39, 40, 41, 42, 49, 50 VwGVG | `vstgAnwendbar_beispiele`, `dolmetscherRecht_beispiele`, `kontakt_beispiele`, `video_beispiele`
+
 namespace AustrianLawLean.VwGVG.Strafsachen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

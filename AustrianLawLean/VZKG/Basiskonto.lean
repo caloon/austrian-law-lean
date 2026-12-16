@@ -185,6 +185,8 @@ Voraussetzungen der einzelnen Gruppen (etwa Richtsatz nach § 293 ASVG) prüft d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23 bis 27, 32 VZKG, OGH RS0132480 | `gesperrtes_konto_kein_ablehnungsgrund`, `ohne_ablehnungsgrund_muss_eroeffnet_werden`, `schutzbeduerftig_nie_teurer`, `sofort_nur_bei_z1_z3`
+
 namespace AustrianLawLean.VZKG.Basiskonto
 
 /-! ## Wer hat das Recht, und wann darf abgelehnt werden (§§ 23, 24) -/

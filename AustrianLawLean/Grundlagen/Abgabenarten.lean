@@ -268,6 +268,8 @@ im Modell die Summe aus Erhaltung und Betrieb sowie Verzinsung und Tilgung (`jah
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 13 B-VG, §§ 3, 5 bis 8 F-VG 1948, §§ 9, 10, 15, 16, 17 FAG 2024, §§ 1, 3 BAO, § 10 ORF-BG 2024, VfGH G 26/62, B 1408/01, B 514/04, G 219/01, G 26/05, E 4624/2024, E 103/2025, E 3469/2025, V 5/2026, V 77/05, E 248/2019, V 31/2019, V 435/2020 | `zweckwidmung_aendert_nichts`, `ertrag_bei_gebietskoerperschaft_ist_abgabe`, `steuererfindung`, `zuschlag_zulaessig_iff`, `ermaechtigung_alternativ`, `interessentenbeitrag_braucht_landesgesetz`, `aequivalenz_genuegt_fag`, `kette_ohne_vorrang`, `zoll_nur_in_zoelle`, `bao_weiter_als_fvg`
+
 namespace AustrianLawLean.Grundlagen.Abgabenarten
 
 open AustrianLawLean.Grundlagen.Stufenbau (Stufe hoeherB)

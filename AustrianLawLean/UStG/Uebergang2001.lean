@@ -39,6 +39,8 @@ Letzter Lauf (`tools/mutiere.py`): 6 Mutanten, 6 gültig, 6 getötet, 0 überleb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 3 BGBl. I Nr. 59/2001 (UStG 1994) | `stichtag_beidseitig`, `neunzehn_eintraege`
+
 namespace AustrianLawLean.UStG.Uebergang2001
 
 open AustrianLawLean.Grundlagen

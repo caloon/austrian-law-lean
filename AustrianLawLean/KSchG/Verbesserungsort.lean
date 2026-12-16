@@ -43,6 +43,8 @@ nach einem Ort im Inland, dieser Ort; ein Bestimmungsort im Ausland ist nach dem
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 KSchG (Ort der Verbesserung, Gefahr der Übersendung) | `ort_nach_z1`, `z2_nur_wenn_alle_voraussetzungen`, `z2_ausgeschlossen_im_ausland`, `gleicher_massstab_schliesst_aus`, `gefahr_der_uebersendung_beim_unternehmer`
+
 namespace AustrianLawLean.KSchG.Verbesserungsort
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

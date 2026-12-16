@@ -128,6 +128,8 @@ Letzter Lauf (`tools/mutiere.py`): 144 Mutanten, 138 gültig, 138 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Anlagen 1 bis 3 UStG 1994 | `anlage1_vierunddreissig_ziffern`, `anlage2_dreizehn_ziffern`, `anlage3_zwoelf_ziffern`, `speisesalz_doppelt`, `kunstgegenstand_lieferung_nur_unter_bedingung`
+
 namespace AustrianLawLean.UStG.Anlagen
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -133,6 +133,8 @@ Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 12, 15, 17 DSGVO (EUR-Lex, CELEX 32016R0679) | `frist_hoechstens_drei_monate`, `ohne_grund_keine_loeschpflicht`, `ausnahme_sperrt_loeschung`
+
 namespace AustrianLawLean.DSGVO.Betroffenenrechte
 
 /-! ## Art 12: Fristen und Kosten -/

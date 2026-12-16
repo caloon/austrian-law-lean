@@ -66,6 +66,8 @@ RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.19 (fiktiv): Unfall mit Fahrerflucht (§ 4 StVO, §§ 83–88, 94 StGB, § 103 KFG) | `gruber_pflichten`, `gruber_imstichlassen`, `kv_und_abs4`, `gruber_lenkerauskunft`, `variante_meldung`
+
 namespace AustrianLawLean.Faelle.Unfallflucht
 
 open AustrianLawLean.StVO.Unfall AustrianLawLean.Grundlagen.Wertung.Wertung

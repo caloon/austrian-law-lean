@@ -154,6 +154,8 @@ vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 131 ASVG, OGH RS0113972 | `selbstbehalt_mindestens_20_prozent`, `prozent_nur_mit_luecke`
+
 namespace AustrianLawLean.ASVG.Kostenerstattung
 
 /-- Wie die Krankenbehandlung in Anspruch genommen wurde. -/

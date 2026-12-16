@@ -150,6 +150,8 @@ und das Vermögen (§ 12) sind erfüllt; sie stehen in `WMG.Anrechnung`. (4) Das
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 Abs 2, 9 Abs 1 und 2 WMG, LVwG Wien VGW-141/086/2746/2026 | `gesamt_sinkt_gdw`, `sprung_mietbeihilfe`, `offen_gdw`, `ergebnis_exakt`
+
 namespace AustrianLawLean.WMG.Gesamtleistung
 
 open Mindeststandards Anrechnung

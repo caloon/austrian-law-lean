@@ -42,6 +42,8 @@ Abgefragt: `ris.py judikatur "VersStG 1953 §5"` (1 Treffer, VwGH 97/17/0311, si
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 VersStG 1953 (Sätze nach Versicherungsart, Nachsteuer, Summenrundung), VwGH Ro 2017/16/0016 | `satz_lebens_lit_a`, `lebens_kurz_11`, `lesart_unterschied`, `satz_pflanzen_nutztiere`, `nachsteuer_gleicht_aus`, `kfz_gesamt_getrennt`
+
 namespace AustrianLawLean.VersStG.Steuersatz
 
 /-- Die Lesarten von § 5 Abs 5 Z 1 lit a (Annahme 1). -/

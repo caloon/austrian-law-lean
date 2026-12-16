@@ -48,6 +48,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 179 (3 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 179 UGB (stille Gesellschaft), OGH RS0062141, RS0075202, RS0131723 | `einlage_beispiele`, `geschaefte_beispiele`, `stiller_gesellschafter_nie`, `atypisch_beispiele`, `eigenkapital_beispiele`
+
 namespace AustrianLawLean.UGB.StilleGesellschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

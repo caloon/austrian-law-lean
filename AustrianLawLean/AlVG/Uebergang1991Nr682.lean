@@ -44,6 +44,8 @@ Keine. Jede Stelle trägt eine Regel.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 3 BGBl. Nr. 682/1991 (rückwirkende Beitragsfestsetzung) | `verordnung_beispiele`, `dienstgeber_beispiele`, `inkraft_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang1991Nr682
 
 open AustrianLawLean.Grundlagen (Datum)

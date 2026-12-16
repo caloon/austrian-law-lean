@@ -42,6 +42,8 @@ Keine. Die Rechtssätze ergänzen den Wortlaut („geeignet“, „der Art nach 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 178, 179 StGB (Gefährdung durch übertragbare Krankheiten), OGH RS0133917, RS0133918, RS0133916, RS0134136 | `beurteile178_faelle`, `vorsatzlos_faellt_auf_179`, `fahrlaessig_milder`, `beide_vergehen`
+
 namespace AustrianLawLean.StGB.UebertragbareKrankheiten
 
 open AustrianLawLean.Grundlagen.Wertung

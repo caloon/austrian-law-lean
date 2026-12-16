@@ -41,6 +41,8 @@ Abgefragt: `ris.py judikatur "BUAG §4" --gericht Justiz --text` (ein Rechtssatz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3 BUAG (Geltungsbereich, Ausnahmen, Mischbetriebe) | `ausnahme_geht_vor`, `mischbetrieb_aufnahme_bleibt`, `eigenbedarf_nie`
+
 namespace AustrianLawLean.BUAG.Geltung
 
 /-- Die Ausnahmen des § 1 Abs 2. -/

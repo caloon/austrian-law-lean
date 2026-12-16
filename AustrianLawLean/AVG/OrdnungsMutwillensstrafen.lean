@@ -56,6 +56,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Abfrage liefert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 34, 35, 36 AVG (Ordnungs- und Mutwillensstrafen bis 726 Euro, Disziplinarrecht, Anzeige) | `betrag_grenze`, `geldstrafe_ueber_rahmen_nein`, `ohne_ermahnung_nein`, `disziplin_schliesst_geldstrafe_aus`, `mutwille_oder`
+
 namespace AustrianLawLean.AVG.OrdnungsMutwillensstrafen
 
 open AustrianLawLean.Grundlagen.Wertung

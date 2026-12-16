@@ -35,6 +35,8 @@ Abgefragt: `ris.py judikatur "VAG 2016 §5"` beim OGH (`Justiz`) und beim VwGH; 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 Z 34 VAG 2016 | `transport_immer`, `kredit_braucht_erwerbstaetigkeit`, `zwei_von_drei`, `schwellen_genau_nicht_ueberschritten`
+
 namespace AustrianLawLean.VAG.Grossrisiken
 
 /-- Die Kennzahlen eines Versicherungsnehmers nach § 5 Z 34 lit c (Angaben des Aufrufers). -/

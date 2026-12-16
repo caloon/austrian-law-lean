@@ -65,6 +65,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 121 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 121, 122, 123, 124 StGB, OGH RS0105775, RS0093020, RS0089728, RS0051635, RS0125292, RS0125351, RS0125352, RS0125353 | `rahmen_grenzen`, `rahmen_deliktsart`, `ermaechtigung_ausgaenge`, `rechtfertigendes_interesse_nie_strafbar`, `beurteile121_ausgaenge`, `verdraengt_nie_straflos`
+
 namespace AustrianLawLean.StGB.Berufsgeheimnisse
 
 open AustrianLawLean.Grundlagen.Wertung

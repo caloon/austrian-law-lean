@@ -71,6 +71,8 @@ Rechtsprechung: VwGH 2013/13/0038 (RS X01), VwGH 2005/15/0076 (RS X01, X02, X04)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.13: Daniel zieht mit Depot, Bitcoin und Einzelunternehmen nach Deutschland | `daniel_einkuenfte`, `daniel_verkauf`, `daniel_rueckkehr`, `daniel_raten`
+
 namespace AustrianLawLean.Faelle.Wegzugsbesteuerung
 
 open EStG Altbestand WegzugFolgen WegzugBetrieb Grundlagen

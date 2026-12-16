@@ -73,6 +73,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62, 65, 67, 68 NVG (Witwen(Witwer)pension, Waisenpension, Bestattungskostenbeitrag, Kinderzuschuss) | `mindestbetrag_nach_kuerzung`, `witwe_sechzig_prozent`, `abs6_ehedauer_15_jahre`, `frueher_ohne_abs6_hoechstens_unterhalt`, `waisenpension_mindestens_mindestbetrag`, `bestattung_aufteilung`, `kinderzuschuss_greift_bei_mindestpension`
+
 namespace AustrianLawLean.NVG.Hinterbliebene
 
 open AustrianLawLean.NVG.Beitrag

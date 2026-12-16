@@ -36,6 +36,8 @@ RIS, geltende Fassung am 7. Dezember 2026 (die gelesenen Gesetze sind ab 1. Jän
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Baurestmassen und Reststoffe auf Deponien mit Altlastenbeitrag, Abbruchausnahme, und Verkehrsflächenbeitrag für ein Einfamilienhaus, Zubau, Dachausbau und Eckgrundstück in Oberösterreich; erfundene Zahlen | `fall_a_betraege`, `fall_a_abbruch`, `fall_b_beitrag`, `fall_b_eckgrundstueck`
+
 namespace AustrianLawLean.Faelle.Abschluss1
 
 open ALSAG.Beitrag ALSAG.Befreiungen

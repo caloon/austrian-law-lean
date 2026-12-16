@@ -153,6 +153,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (nur ein Rechtssatz,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 85 bis 92 EStG 1988, OGH RS0124296 | `lohnzettel_ohne_doppelzaehlung`, `pruefung_aufzaehlung`, `bindung_ausnahmen`
+
 namespace AustrianLawLean.EStG.LohnsteuerPruefung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

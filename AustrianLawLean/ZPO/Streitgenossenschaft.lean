@@ -77,6 +77,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11 bis 16 ZPO | `z1_ohne_zustaendigkeit`, `z2_braucht_zustaendigkeit`, `hauptintervention_grenze`, `ladung_unabhaengig_von_frueherem_versaeumnis`
+
 namespace AustrianLawLean.ZPO.Streitgenossenschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

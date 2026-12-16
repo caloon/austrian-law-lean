@@ -114,6 +114,8 @@ Letzter Lauf (`tools/mutiere.py`): 93 Mutanten, 81 gültig, 81 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24 UStG 1994 | `kunst_regelbesteuert_nur_ueber_abs2`, `edelmetall_ausgenommen`, `grenze_beidseitig`, `bemessung_plus_steuer`, `lesarten_gehen_auseinander`
+
 namespace AustrianLawLean.UStG.Differenzbesteuerung
 
 open AustrianLawLean.Grundlagen

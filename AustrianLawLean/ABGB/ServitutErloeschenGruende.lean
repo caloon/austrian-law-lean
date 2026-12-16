@@ -76,6 +76,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 524 bis 528 ABGB (Erlöschen von Dienstbarkeiten: Gründe, Untergang, Vereinigung, Nichtausübung), OGH RS0012164, RS0011628 | `erlischtDurch524`, `gutglaeubiger_erwerb_gdw`, `ruhen_laesst_bestehen`, `zwecklos_folgt_wertung`, `eingestellt_gdw`, `wiederherstellung_hebt_auf`, `voruebergehend_kein_erloeschen`, `lesarten_525_weichen_ab`, `vereinigung_ohne_veraeusserung`, `befugnis_gdw`
+
 namespace AustrianLawLean.ABGB.ServitutErloeschenGruende
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

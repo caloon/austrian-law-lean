@@ -37,6 +37,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. Nr. 654/1989 (Art. 5 § 2 MRG) (Übergang, Stichtage) | `entscheidung1989_grenze`
+
 namespace AustrianLawLean.MRG.Uebergang1989
 
 open AustrianLawLean.Grundlagen

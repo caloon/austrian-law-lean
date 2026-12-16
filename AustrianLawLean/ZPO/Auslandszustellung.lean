@@ -69,6 +69,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 121 (14 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 121 ZPO, OGH RS0036474 (Rückschein ohne Zulassung unwirksam) | `post_rueckschein_grenzfaelle`, `wirksamkeit_grenzfaelle`, `satz1_grenzfaelle`, `eu_verordnung_beispiele`
+
 namespace AustrianLawLean.ZPO.Auslandszustellung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

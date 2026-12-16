@@ -53,6 +53,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 213, 21
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 213 bis 216 UGB (Vorlage der Bücher im Rechtsstreit, Einsicht, Hilfsmittel) | `vorlage_befugnis`, `vorlage_geboten`, `einsicht_umfang`, `ganzer_inhalt`, `hilfsmittel_pflicht`
+
 namespace AustrianLawLean.UGB.BuecherVorlageGericht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

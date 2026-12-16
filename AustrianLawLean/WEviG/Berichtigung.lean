@@ -125,6 +125,8 @@ bei VwGH und BVwG sind nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 6 bis 11, 13 WEviG 2018 | `zweiWochen_nie_frueher`, `zweiWochen_ist_werktag`, `zweiWochen_weihnachten`, `kalendervierteljahr_bereich`, `strafausgang_monoton`, `strafausgang_nein_geht_vor`
+
 namespace AustrianLawLean.WEviG.Berichtigung
 
 open Grundlagen.Wertung Grundlagen.WertungSchnittstelle

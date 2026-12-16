@@ -109,6 +109,8 @@ und VfGH.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56i bis 56k VfGG (Beschwerde wegen Persönlichkeitsrechten: Sechswochenfrist mit Behinderung, Mindestfrist der Äußerung, Anfechtung der Klassifizierung mit aufschiebender Wirkung, Zustellung an den Präsidenten des Nationalrates) | `beschwerde_lesarten`, `mindestfrist_grenzen`, `anfechtung56j_grenzen`, `entscheidungWirkt_beispiele`, `zustellung_beispiele`, `sechsWochenfrist_beispiele`
+
 namespace AustrianLawLean.VfGG.UntersuchungsausschussBeschwerdeVfGH
 
 open AustrianLawLean.Grundlagen.Wertung

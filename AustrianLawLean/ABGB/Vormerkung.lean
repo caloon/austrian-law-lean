@@ -46,6 +46,8 @@ Das Grundbuchsverfahren der Vormerkung (§§ 35 ff GBG), die Rangwirkung im Einz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 438, 439, 453 ABGB, OGH RS0111341, RS0122018, RS0005198, RS0015164 | `klage_am_14_tag_rechtzeitig`, `klage_am_15_tag_loeschbar`, `ohne_klage_nach_frist_loeschbar`, `bedingt_bis_rechtfertigung`
+
 namespace AustrianLawLean.ABGB.Vormerkung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

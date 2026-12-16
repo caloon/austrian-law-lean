@@ -153,6 +153,8 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 60 Abs 3, 5 und 6 B-VG, §§ 4, 6 bis 9, 24 BPräsWG, §§ 41, 42 Abs 1, 123 NRWO, VfGH WI-9/98, WI-15/92, WI5/2016, WI10/2022 | `kostenbeitrag_nicht_verbesserungsfaehig`, `unterstuetzungen_verbesserungsfaehig`, `waehlbar_dann_achtzehn`, `rechtzeitig_jede_uhrzeit`, `verbesserungsfrist_sonntag`, `verschiebung_grenzen`
+
 namespace AustrianLawLean.BPraesWG.Wahlvorschlag
 
 open Grundlagen Grundlagen.Datum

@@ -97,6 +97,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 294 (129 Treffer), § 295
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 291–300 ABGB, OGH RS0000744, RS0002860, RS0002876, RS0003689, RS0003765, RS0009825, RS0009832, RS0009833, RS0009842, RS0009865, RS0009909, RS0009939, RS0009950, RS0009958, RS0009966, RS0009970, RS0009972, RS0009981, RS0009982, RS0011252, RS0127633, RS0130570, RS0135429 | `lesarten294_weichen_ab_gdw`, `anteil296_hoechstens_erforderlich`, `lesarten297_absicht_weichen_ab_gdw`, `lesarten297_fest_weichen_ab_gdw`, `anmerkung297a_hemmung`, `voraussetzungen300_gdw`
+
 namespace AustrianLawLean.ABGB.SachenBeweglichkeit
 
 open AustrianLawLean.Grundlagen (Datum)

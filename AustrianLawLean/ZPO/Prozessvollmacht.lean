@@ -94,6 +94,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30 bis 33 ZPO, OGH RS0035621 | `nachweis_erste_handlung`, `kanzleibeamter_voraussetzungen`, `nur_z2_z3_beschraenkbar`, `erteilbar_art_unerheblich`
+
 namespace AustrianLawLean.ZPO.Prozessvollmacht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

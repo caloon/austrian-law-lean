@@ -90,6 +90,8 @@ Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`betriebsgewoehnlic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 7a, 13 EStG 1988 (lineare und degressive AfA, GWG) | `anlagevermoegen_grenze`, `linear_summe`, `linear_beispiele`
+
 namespace AustrianLawLean.EStG.AbsetzungAbnutzung
 
 open AustrianLawLean.Grundlagen

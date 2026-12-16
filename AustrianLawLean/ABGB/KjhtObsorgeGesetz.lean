@@ -60,6 +60,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §207"` (1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 207, 207a, 212 ABGB, OGH RS0130956 | `kraft_gesetzes_gdw`, `bekannte_eltern_nicht_207`, `unbegleitet_gdw`, `lesarten_antragspflicht_weichen_nur_ab`, `zustaendig_rangfolge`, `unbegleitet_wechsel`
+
 namespace AustrianLawLean.ABGB.KjhtObsorgeGesetz
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

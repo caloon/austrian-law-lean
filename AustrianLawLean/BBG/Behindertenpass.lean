@@ -114,6 +114,8 @@ betreffen das Verfahren (Gutachten, mündliche Verhandlung); gelesen und hier ve
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 42 bis 45 BBG, VwGH 2007/11/0228, Ra 2020/11/0190, Ro 2021/11/0008 | `abs1_braucht_fuenfzig`, `geldleistung_allein_genuegt_nicht`, `beguenstigt_hat_anspruch`, `abgelaufen_ungueltig`
+
 namespace AustrianLawLean.BBG.Behindertenpass
 
 open AustrianLawLean.Grundlagen

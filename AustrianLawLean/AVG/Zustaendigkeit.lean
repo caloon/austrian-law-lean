@@ -68,6 +68,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung in den gelesenen Ste
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 6 AVG (sachliche und örtliche Zuständigkeit, mehrere Behörden, Notmaßnahmen, Streit, Unzuständigkeit) | `gefahr_schlaegt_leiter`, `notmassnahme_ohne_voraussetzung_nie_gedeckt`, `unzustaendig_nie_selbst`, `anders_bestimmt_geht_vor`
+
 namespace AustrianLawLean.AVG.Zustaendigkeit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

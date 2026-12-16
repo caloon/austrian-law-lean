@@ -206,6 +206,8 @@ Parameter. Stütze im inländischen Recht: OGH 4 Ob 68/18f (ohne weitere Beurtei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 1a, 2, 39 UWG samt Anhang (49 Ziffern), OGH RS0121669 | `schwarze_liste_geht_vor` (alle Teile des Anhangs), `fehlende_pflichtangabe_irrefuehrend`, `anspruch_setzt_unlauterkeit_voraus`, `anhang_anzahl`, `unlauter_wie_bisher`, `einordnung_exakt`, `schadenersatzanspruchW_monoton_exakt_vollstaendig` (Sorgfaltswidrigkeit und fehlende Pflichtangaben als Wertungen)
+
 namespace AustrianLawLean.UWG.Geschaeftspraktik
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

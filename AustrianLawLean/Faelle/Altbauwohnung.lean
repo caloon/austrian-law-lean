@@ -72,6 +72,8 @@ MRG § 1 (`NOR40105099`), § 15a (`NOR40268862`), § 16 (`NOR40273694`), § 27 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.2: Altbauwohnung in Wien, befristet (MRG, RichtWG, Mieten-Wertsicherungsgesetz) | `mia_voll`, `mia_hoechstzins`, `mia_zuviel`, `mia_abloese`, `mia_wertsicherung`, `mia_pruefung`
+
 namespace AustrianLawLean.Faelle.Altbauwohnung
 
 open MRG.Anwendungsbereich MRG.Mietzins MRG.Abloese MRG.Wertsicherung RichtWG.Richtwert

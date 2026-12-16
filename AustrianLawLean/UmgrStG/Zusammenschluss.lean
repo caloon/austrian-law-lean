@@ -63,6 +63,8 @@ Feststellung der Einkünfte der Personengesellschaft zuständigen Finanzamt erfo
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23, 24, 27, 29 UmgrStG (Zusammenschluss und Realteilung, Ausgleichszahlung höchstens ein Drittel, Ausgleichsposten über 15 Jahre), VwGH Ra 2025/13/0080, 2011/15/0046 | `kapitalanteil_allein_nicht_zusammenschluss`, `nicht_beguenstigtes_neben_beguenstigtem`, `zusammenschluss_verlangt_verkehrswert`, `ausgleich_hoechstens_ein_drittel`, `ausgleich_monoton`, `ausgleichsposten_summe`
+
 namespace AustrianLawLean.UmgrStG.Zusammenschluss
 
 open AustrianLawLean.Grundlagen

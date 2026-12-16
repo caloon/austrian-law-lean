@@ -47,6 +47,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 488 (5 Treffer) und § 48
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 488, 489 ABGB (Fensterrecht, Vergitterung, Haftung, Dachtraufe, Rinnen, Schnee, Erhöhung des Daches), OGH RS0011730, RS0105769 | `anspruch_fensterrecht`, `vergitterung_gdw`, `haftung488_gdw`, `natuerlicher_ablauf_ohne_dienstbarkeit`, `befugnisse_489`, `vorkehrungspflicht_nach_laestigkeit`
+
 namespace AustrianLawLean.ABGB.FensterrechtDachtraufe
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

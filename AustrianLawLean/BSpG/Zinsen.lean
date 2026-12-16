@@ -80,6 +80,8 @@ Rechtssatz gelesen (die Entscheidungen zu RS0117365 nicht), keiner betrifft § 7
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 Abs 3, § 4 Abs 2 und 3 BSpG | `abs3_ja_gdw`, `ohne_erhoehung_nein`, `abs3_monoton`
+
 namespace AustrianLawLean.BSpG.Zinsen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

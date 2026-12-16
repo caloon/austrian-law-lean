@@ -262,6 +262,8 @@ Ausgänge hängen nicht an der Wertung; `haftung_offen_bleibt` hält fest: Ist d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 55, 58, 63 bis 68 ZaDiG 2018, OGH RS0133685, RS0128543, RS0132540; Analogie RS0128542, RS0131357 | `ohne_ska_keine_haftung`, `leicht_hoechstens_50_euro`, `ohne_unterstuetzende_beweismittel_keine_schwere_haftung`, `erstattung_unabhaengig_von_verschulden`
+
 namespace AustrianLawLean.ZaDiG.NichtAutorisiert
 
 open ABGB.Schadenersatz

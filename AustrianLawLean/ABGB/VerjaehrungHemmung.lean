@@ -247,6 +247,8 @@ nach der Wertung der Notifikation (offen, wenn nicht entschieden), den 24. Dezem
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 903, 933, 1478, 1495, 1496, 1497 ABGB, §§ 10, 28 VGG, OGH RS0017550, RS0034518, RS0034636, RS0034942, RS0085090, RS0133946 (§ 1497: ungewöhnliche Untätigkeit und triftiger Grund als Wertung, bewiesener Grund als Tatsache) | `feiertag_rettet_klage`, `hemmung_nie_verkuerzt`, `vergleich_einrede_unwirksam`, `exekution_nach_ablauf`, `vgg_frist_wie_abgb`, `gehoerigW_wie_bisher`, `gehoerigW_monoton`, `gehoerigW_exakt`, `gehoerig_offen_beispiele`
+
 namespace AustrianLawLean.ABGB.VerjaehrungHemmung
 
 open AustrianLawLean.AVG.Fristen

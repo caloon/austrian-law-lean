@@ -52,6 +52,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text: § 220b (3 Treffer, alle geles
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 220b StGB (Tätigkeitsverbot), OGH RS0128602, RS0128997, RS0135416 | `wortlaut_ohne_taetigkeit_weiter`, `pruefung_ueberfaellig`, `aufhebung_beispiele`
+
 namespace AustrianLawLean.StGB.Taetigkeitsverbot
 
 open AustrianLawLean.Grundlagen.Wertung

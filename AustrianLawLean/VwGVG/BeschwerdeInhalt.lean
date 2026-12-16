@@ -73,6 +73,8 @@ Angaben (Mängelbehebung, Zurückweisung) nennt § 9 nicht und ist hier nicht mo
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10 VwGVG (Inhalt der Beschwerde, Mitteilung) | `organ_und_behoerde_nie_beide`, `belangte_behoerde_injektiv`, `aeusserungsfrist_grenze`, `mitteilungPflicht_monoton_exakt`
+
 namespace AustrianLawLean.VwGVG.BeschwerdeInhalt
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

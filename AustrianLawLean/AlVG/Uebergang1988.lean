@@ -41,6 +41,8 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 2 BGBl. Nr. 232/1988 (Inkrafttreten, § 18 Abs 2 lit c und Abs 5) | `inkraft_beispiele`, `stichtag_beispiele`
+
 namespace AustrianLawLean.AlVG.Uebergang1988
 
 open AustrianLawLean.Grundlagen (Datum)

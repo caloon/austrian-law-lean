@@ -78,6 +78,8 @@ der Wortlaut des Rechtssatzes wurde nicht gelesen und wird nicht zitiert. Keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 4, 5, 5a, 7, 8 FHG: Zugang zu Bachelor und Master, Zusatzprüfungen, Kaution | `bachelor_reife_ja`, `bachelor_monoton`, `master_monoton`, `zusatz_frist_hoechstens_drittes_semester`
+
 namespace AustrianLawLean.FHG.Zugang
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

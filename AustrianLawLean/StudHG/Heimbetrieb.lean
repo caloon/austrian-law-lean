@@ -78,6 +78,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 8, 14, 15, 17a StudHG | `sprecher_hoechstens_einer`, `kaution_monoton`, `zutritt_frueher_genuegt`
+
 namespace AustrianLawLean.StudHG.Heimbetrieb
 
 open AustrianLawLean.Grundlagen

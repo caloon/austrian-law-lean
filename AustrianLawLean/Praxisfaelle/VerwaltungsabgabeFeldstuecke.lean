@@ -42,6 +42,8 @@ Spruch: Das Erkenntnis wird aufgehoben, soweit die Verwaltungsabgaben mit 6,50 E
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 14: VwGH Ro 2022/07/0015, RS J05 und J07 (Zählung der Bewilligungen nach Feldstücken, Tarifpost 1 BVwAbgV); 591,00 Euro der Behörde weichen um 50 Cent von 91 mal 6,50 Euro ab | `behoerde_abweichung`, `verwaltungsgericht_ein_antrag`, `feldstuecke_massgeblich`
+
 namespace AustrianLawLean.Praxisfaelle.VerwaltungsabgabeFeldstuecke
 
 open AustrianLawLean.BVwAbgV.Tarif

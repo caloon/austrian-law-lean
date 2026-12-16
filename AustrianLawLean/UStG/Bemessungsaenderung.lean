@@ -66,6 +66,8 @@ Keine belegte Spannung. Offene Wortlautfrage:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16 UStG 1994, OGH RS0064902 | `berichtigungsjahr_unabhaengig_von_leistung`, `uneinbringlich_dann_vereinnahmt_ausgleich`, `rueckgaengig_entfaellt_ganz`, `eust_herabsetzung_hoechstens_null`
+
 namespace AustrianLawLean.UStG.Bemessungsaenderung
 
 open AustrianLawLean.UStG.Steuersatz AustrianLawLean.Grundlagen

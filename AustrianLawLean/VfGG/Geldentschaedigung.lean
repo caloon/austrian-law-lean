@@ -89,6 +89,8 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5a, 13b Abs 1 Satz 2 VfGG (Entschädigung in Hundertsteln der Bezugsgrundlage, Ersatzmitglieder, Gleichstellung, Dienstwagen, Reisekosten) | `vh_geordnet`, `entschaedigung_exakt`, `ersatz_rundung`
+
 namespace AustrianLawLean.VfGG.Geldentschaedigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

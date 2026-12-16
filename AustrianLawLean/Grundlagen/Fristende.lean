@@ -176,6 +176,8 @@ Geschäftsstunden) ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fristende an einem freien Tag: Art 5 EuFrÜb, § 903 Satz 3 ABGB, § 33 Abs 2 AVG, § 126 ZPO in einer Regel; Karfreitag als offene Wertung | `ende_abgb903_le_art5`, `ende_art5_le_avg33`, `ende_mono`, `verschiebe_idempotent`, `ende_monoton`, `ende_exakt`, `rechtzeitig_monoton`, `rechtzeitig_exakt`, `ende_beispiele_dezember_2026`, `karfreitag_ende_beispiele`, `samstag_regeln_unterscheiden`
+
 namespace AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.AVG.Fristen (Tag wtNr maxVerschiebung tagNr)

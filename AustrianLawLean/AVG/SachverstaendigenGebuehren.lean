@@ -62,6 +62,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 53a, 53b AVG (Gebühren der nichtamtlichen Sachverständigen und Dolmetscher: Aufrunden auf 10 Cent, Nach- und Rückzahlung) | `aufrunden_grenzen`, `aufrunden_vielfaches`, `ausgleich_summe`, `dolmetscher_wie_sachverstaendiger`
+
 namespace AustrianLawLean.AVG.SachverstaendigenGebuehren
 
 open AustrianLawLean.Grundlagen.Wertung

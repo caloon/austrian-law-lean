@@ -85,6 +85,8 @@ ab; das Gesetz sagt dazu nichts (`bemessungsgrundlage`). § 62a Z 1 „nicht vor
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62, 62a EStG 1988 (Abzugsposten, Nettolohnvereinbarung) | `nettolohn_monoton`, `nettolohn_ausnahme_schlaegt_offen`
+
 namespace AustrianLawLean.EStG.LohnsteuerAbzugsposten
 
 open AustrianLawLean.Grundlagen.Wertung

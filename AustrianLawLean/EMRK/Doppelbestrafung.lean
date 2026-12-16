@@ -92,6 +92,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: 7. ZP Art 4 (ne bis in idem: Strafverfahren, endgültig, dieselbe Tat, derselbe Staat, Wiederaufnahme und Komplementarität als Ausnahmen) mit Anschluss an § 22 und § 30 VStG, VfGH E3995/2024, E2917/2020, E1698/2017, G9/96 (Gradinger), B559/08, EGMR RS0127286 (Zolotukhin), RS0133161/RS0133197 (A und B) | `erklaerung_nicht_massgeblich`, `endgueltig_grenze`, `verboten_iff`, `kein_voraussetzung_schlaegt_offen`, `ausnahme_schlaegt_offen`, `art4_geht_vor`, `offen_nie_zulaessig`, `endgueltigW_offen`, `endgueltigW_monoton_exakt`
+
 namespace AustrianLawLean.EMRK.Doppelbestrafung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

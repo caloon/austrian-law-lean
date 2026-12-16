@@ -78,6 +78,8 @@ ABGB §§ 578 bis 580, 583, 584, 587 bis 591 (`TestamentForm`), §§ 713, 714, 7
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.7: Hermanns Testamente, das Nottestament im Spital und die überschuldete Verlassenschaft (alle fünf Module) | `testament_2026_scheitert_zweimal`, `nottestament_verfall_2019_gilt_wieder`, `lena_voraus_oder_hinein`, `ueberschuldete_verlassenschaft`
+
 namespace AustrianLawLean.Faelle.HermannsTestament
 
 open ABGB AussStrG

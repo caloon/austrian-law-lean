@@ -70,6 +70,8 @@ nur eine beglaubigte).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12 ZustG (Zustellung ausländischer Dokumente im Inland, Annahmeerklärung binnen drei Tagen) | `mit_uebersetzung_unbeschraenkt`, `zaehlungen_weichen_ab_gdw`, `grenze_dritter_tag`, `grenze_vierter_tag`
+
 namespace AustrianLawLean.ZustG.Ausland
 
 open AustrianLawLean.AVG.Fristen

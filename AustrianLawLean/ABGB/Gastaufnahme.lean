@@ -63,6 +63,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 970 (94 Treffer): die ers
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 970, 970a, 970b, 970c ABGB, OGH RS0044608, RS0019197 | `grenze_ist_550_euro`, `lesarten_grenze_ordnung`, `haftet_als_verwahrer_gdw`
+
 namespace AustrianLawLean.ABGB.Gastaufnahme
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

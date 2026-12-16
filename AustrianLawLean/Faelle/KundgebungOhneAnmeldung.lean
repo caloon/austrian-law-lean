@@ -83,6 +83,8 @@ Ra 2017/01/0359 (Spontanversammlung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.16 (erfunden, ohne Aktenzahl): Kundgebung ohne Anmeldung, Anzeigepflicht, Strafbarkeit des Veranstalters, Auflösung, Art 11 EMRK und Art 12 StGG; sechs Varianten | `haupt_pflicht`, `haupt_strafbar`, `haupt_aufloesung`, `haupt_art11`, `haupt_beide_grundrechte`, `bruecke_fall_7_2`, `variante_b`, `variante_c`, `variante_d`, `variante_e`, `variante_f`, `kernbereich_aufloesung`
+
 namespace AustrianLawLean.Faelle.KundgebungOhneAnmeldung
 
 open Grundlagen.Wertung VersG.Anzeige VersG.Untersagung EMRK.Eingriff StGG.Art12

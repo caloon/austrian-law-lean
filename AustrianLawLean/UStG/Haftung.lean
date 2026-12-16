@@ -67,6 +67,8 @@ Letzter Lauf (`tools/mutiere.py`): 28 Mutanten, 28 gültig, 28 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 UStG 1994 | `ohne_beteiligung_keine_haftung`, `beteiligung_und_sorgfalt_offen`, `drittlandunternehmer_ohne_amtshilfe_pflicht`, `sonstiger_mit_antrag_haengt_von_eignung_ab`
+
 namespace AustrianLawLean.UStG.Haftung
 
 open AustrianLawLean.Grundlagen.Wertung

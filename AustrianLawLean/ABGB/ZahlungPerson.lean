@@ -64,6 +64,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1421"` (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1421–1424 ABGB, OGH RS0033376, RS0033441, RS0033405, RS0121638 | `richtig_verfallen_befreit`, `ungewiss_oder_unfaellig_rueckforderbar`, `nichtschuld_nicht_erfasst`, `verlangen_einloesung`
+
 namespace AustrianLawLean.ABGB.ZahlungPerson
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

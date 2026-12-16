@@ -134,6 +134,8 @@ Daher ist die Sicht `zulaessigW` bei `Kuendigung.keinBenannterGrund` nicht `nein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13 Abs 5, 18 bis 24 HbG, OGH RS0061453, RS0063068 | `eigentuemer_frist_laenger`, `grund_schlaegt_offen`, `pruefen_monoton`, `weiterdienst_nie_kuerzer`, `schutz_unabhaengig_von_anderer_wohnung`
+
 namespace AustrianLawLean.HbG.Beendigung
 
 open AustrianLawLean.Grundlagen

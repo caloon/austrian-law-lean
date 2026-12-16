@@ -65,6 +65,8 @@ Art. 3 § 1 (`NOR40273001`); ASVG § 5 (`NOR40264322`), § 7 (`NOR40276428`), §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.5: Pflegegeld für die Mutter (BPGG, ASVG, APG, AlVG) | `hilde_stufen`, `lena_versicherung`, `lena_abhilfe`, `lena_pension`
+
 namespace AustrianLawLean.Faelle.Pflegegeld
 
 open BPGG.Pflegegeld ASVG.Pflichtversicherung

@@ -59,6 +59,8 @@ Ergebnis (`mitVoreinstellung_offen`, `voreinstellung_entscheidet_bei_offen`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Wertungen als `ja`, `nein`, `offen` (reine Logik, keine Norm) | `halbordnung`, `und_mono`, `oder_mono`, `nicht_mono`, `bestimmt_bleibt`, `ausdruck_bestimmt_bleibt`, `voreinstellung_entscheidet_bei_offen`
+
 namespace AustrianLawLean.Grundlagen.Wertung
 
 /-- Ergebnis einer Wertung. `offen` heißt: nicht entschieden. -/

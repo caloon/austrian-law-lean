@@ -151,6 +151,8 @@ davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 13 WEviG 2018, VfGH WIV90/2020 | `eintragbar_iff`, `auskunftssperre_unerheblich`, `alterAusland_iff`, `inland_gleich_ausland`, `eu_evidenz_geht_vor`, `abs2_nur_ohne_abs1`, `erklaerungsfrist_zehn_jahre`
+
 namespace AustrianLawLean.WEviG.Eintragung
 
 open Grundlagen Grundlagen.Datum

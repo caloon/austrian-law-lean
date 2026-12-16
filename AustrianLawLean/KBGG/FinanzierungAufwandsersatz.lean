@@ -59,6 +59,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 38 und § 39 (je 0 Treffer;
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38, 39 KBGG | `ersatzbetrag_beispiele`, `neufestsetzung_grenzen`, `endabrechnung_grenzen`
+
 namespace AustrianLawLean.KBGG.FinanzierungAufwandsersatz
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

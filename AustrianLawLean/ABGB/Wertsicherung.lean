@@ -37,6 +37,8 @@ Abfrage am 14. 12. 2026: `ris.py judikatur "ABGB §879a"` (Justiz, 2 Treffer, be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 879a ABGB, OGH RS0142805, RS0016914 | `satz2_vor_satz1`, `satz1_abzuwaegen`, `ausserhalb_nicht_erfasst`
+
 namespace AustrianLawLean.ABGB.Wertsicherung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

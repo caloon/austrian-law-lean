@@ -224,6 +224,8 @@ nicht gilt, entschieden ist es nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 StVO (Abs 1–6), VwGH Ra 2026/01/0011, Ra 2025/02/0149, Ra 2026/02/0124, 93/02/0269, 2004/02/0003, OGH RS0074169, RS0074194, RS0074495 | `personenschaden_polizei_sofort`, `fremdschaden_ohne_nachweis`, `mitwirken_wortlaut_gegen_vwgh`, `unbeteiligt_keine_pflichten`, `zeuge_beispiele`, `gebuehr_beispiele`
+
 namespace AustrianLawLean.StVO.Unfall
 
 open AustrianLawLean.Grundlagen.Wertung

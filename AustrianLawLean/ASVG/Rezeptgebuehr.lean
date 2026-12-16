@@ -72,6 +72,8 @@ des Abs 2 Satz 2 ist nur ein zusätzlicher Grund, nicht auf Rechnung abzugeben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 136 ASVG | `befreiung_senkt_nie`, `billig_nicht_auf_rechnung`
+
 namespace AustrianLawLean.ASVG.Rezeptgebuehr
 
 /-- Der kundgemachte Betrag für 2025 in Cent (RIS-Text § 136, Anmerkung 1, BGBl. II Nr. 417/2024:

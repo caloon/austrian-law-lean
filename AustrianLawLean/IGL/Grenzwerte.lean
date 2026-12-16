@@ -37,6 +37,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "IG-L §3" --gericht Vwgh --text`, `.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 26a, Anlagen 1, 4, 6 IG-L (Rundungsregel, Datenverfügbarkeit) | `gleich_ist_keine_ueberschreitung`, `halbe_stelle`, `pm10_zulaessige_tage`, `jmw_datenverfuegbarkeit`
+
 namespace AustrianLawLean.IGL.Grenzwerte
 
 open AustrianLawLean.Grundlagen

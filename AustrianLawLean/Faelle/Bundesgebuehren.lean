@@ -38,6 +38,8 @@ RIS, geltende Fassung am 7./8. Dezember 2026, CC BY 4.0. Der Wortlaut steht in d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Bewilligungsansuchen mit Beilagen, Bescheid und Revision, Eingabengebühr, Beilagengebühr, Verwaltungsabgabe und Revisionsgebühr, erfundene Zahlen | `fall_antrag`, `fall_elektronisch`, `fall_verwaltungsabgabe`, `fall_revision`, `fall_anzeige`
+
 namespace AustrianLawLean.Faelle.Bundesgebuehren
 
 /-- Der Antrag: eine einfache Eingabe im Privatinteresse, eine Ausfertigung. -/

@@ -50,6 +50,8 @@ Alle Zitate sind aus dem RIS gelesen (Abfrage `ris.py judikatur "EMRK 1. ZP Art2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 2 des 1. ZP zur EMRK, soweit die Rechtssätze tragen: Pflicht zur Achtung der Überzeugungen der Eltern, keine Pflicht zur besonderen Erziehung in staatlichen Einrichtungen (VfGH G287/09), keine Garantie der Schulpflichterfüllung durch häuslichen Unterricht (G3494/2023) | `bildung_ausgaenge`, `achtung_ist_keine_besondere_erziehung`, `nichtstaatlich_nie_ja`
+
 namespace AustrianLawLean.EMRK.Bildung
 
 open Grundlagen.Wertung

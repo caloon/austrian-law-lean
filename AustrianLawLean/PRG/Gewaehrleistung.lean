@@ -165,6 +165,8 @@ heißt weniger als 24 Monate.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12 PRG, HG Wien RWH0000089 | `preisminderung_hoechstens_preis`, `preisminderung_monoton`, `ersatz_urlaubsfreude_nur_bei_erheblichkeit`, `ausschluss_z1_z2_z3`, `unterbringung_drei_naechte` (Obergrenze), `ersatz_wie_bisher`, `ersatz_exakt` (Ausschlussgründe Z 2 und Z 3 als Wertungen, Ausgang `ausschlussOffen`)
+
 namespace AustrianLawLean.PRG.Gewaehrleistung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -132,6 +132,8 @@ Gelesen und nicht übernommen: RS0038796, RS0036853 und RS0038789 (§ 42; Anwend
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 42 bis 46 VwGG (Erkenntnis, Aufhebung, Verkündung und Ausfertigung, Wiederaufnahme, Wiedereinsetzung), OGH RS0082023, RS0102896, RS0132058 | `aufhebungsgrund_faelle`, `erkenntnisart_faelle`, `erkenntnisart_monoton`, `ausfertigungFormgerecht_faelle`, `antragRechtzeitig_grenzen`, `wiedereinsetzungPflicht_faelle`, `gestelltBei_faelle`
+
 namespace AustrianLawLean.VwGG.Erkenntnisse
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

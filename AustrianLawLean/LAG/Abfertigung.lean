@@ -114,6 +114,8 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 111 LAG (Abfertigung alt), § 95 LAG in beiden Fassungen (bis 31. 12. 2027, ab 1. 1. 2028, BGBl. I Nr. 88/2026), OGH RS0028953 (Vorgänger) | `prozent_monoton`, `anspruch_ausgaenge`, `faellig_plus_raten`, `fassung_2028_mehr`, `verfuegungsfrist_grenzen`, `verfuegungMoeglichW`, `verfuegungMoeglichW_offen_gdw`
+
 namespace AustrianLawLean.LAG.Abfertigung
 
 open AustrianLawLean.Grundlagen

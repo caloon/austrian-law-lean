@@ -210,6 +210,8 @@ WI6/2016 bleiben die allgemeinen Verfahrensbestimmungen des VfGG anwendbar.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 60 Abs 2 B-VG, §§ 1, 10, 11, 14, 17 bis 21, 24 BPräsWG, § 123 NRWO, § 35 VfGG, VfGH WI11/2022, WI9/2022, WI6/2016, WI12/2016, WI-6/04, WI5/2016, WI10/2022 | `hoechstens_einer_gewaehlt`, `wiederholen_genau_bei_gleichstand`, `abstimmung_wie_mehrheit`, `zweiter_wahlgang_sonntag`, `vfgh_wi11_2022`, `anfechtung_legitimation`
+
 namespace AustrianLawLean.BPraesWG.Ergebnis
 
 open Grundlagen

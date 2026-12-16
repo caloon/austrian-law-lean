@@ -66,6 +66,8 @@ Im Modell: Zuwendung und Höhe als Lesarten (siehe Spannungen); der Vorrang vor 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 677, 678 ABGB, OGH RS0133721, RS0135398, RS0133720, RS0133722 | `unter_sechs_monate_nein`, `grenze_sechs_monate`, `hoehe_nie_ueber_wert`, `lesarten_zuwendung_weichen_ab_gdw`, `lesarten_hoehe_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.PflegevermaechtnisGesetzlich
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

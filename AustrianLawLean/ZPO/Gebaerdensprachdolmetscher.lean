@@ -46,6 +46,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73a (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 73a ZPO, OGH RS0133001 | `beizuziehen_ohne_verstaendigung_nicht_offen`, `dolmetscherBeizuziehen_monoton`, `verguetung_hoechstens_aufwand`, `verguetung_hoechstens_gebuehrenausmass`
+
 namespace AustrianLawLean.ZPO.Gebaerdensprachdolmetscher
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

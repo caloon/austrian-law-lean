@@ -99,6 +99,8 @@ Abweichung betrifft also nur wenige Tage um das Ende der Frist (`lesarten_abstan
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 100 Abs 7 LAG: Verlängerung der Verjährungsfrist um die Karenz in Kalendertagen (§§ 35, 36 LAG), Vergleich mit der Rechnung in ganzen Monaten | `verjaehrt_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`, `verlaengerung_monate`, `lesarten_abstand`, `abstand_scharf`, `keine_monatszahl_trifft`, `verjaehrtW`, `verjaehrtW_offen_gdw`
+
 namespace AustrianLawLean.LAG.UrlaubKarenz
 
 open AustrianLawLean.Grundlagen

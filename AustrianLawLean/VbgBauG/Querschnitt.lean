@@ -67,6 +67,8 @@ modellierten Schwellen betroffen ist. Es wird keine Rechtsprechung übernommen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 19, 20 Vbg. BauG | `gartenhaus_randfaelle`, `ohne_abstaende_bewilligung`, `pool_anzeige`
+
 namespace AustrianLawLean.VbgBauG
 
 open Grundlagen.Bauen

@@ -62,6 +62,8 @@ für Justiz und VwGH: 0 Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 DLSG | `preis_zerlegung`, `zuschlag_unabhaengig_vom_uv_satz`, `zuschlag_zwei_vh`, `preis_monoton`
+
 namespace AustrianLawLean.DLSG.Scheck
 
 open AustrianLawLean.ASVG

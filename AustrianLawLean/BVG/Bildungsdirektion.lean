@@ -99,6 +99,8 @@ Bestellung läuft nach der Klemmregel von `Datum.plusJahre`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 113 B-VG: Vollziehung im Schulwesen nach Fallgruppen (Zentrallehranstalten, Kindergarten und Hort, Landesvollziehung), Übertragung weiterer Angelegenheiten mit den Zustimmungen, Bestellung des Bildungsdirektors auf fünf Jahre, Weisungsquellen mit Präsident, Kundmachung des Bundesgesetzes nur mit Zustimmung der Länder | `vollzieher_beispiele`, `uebertragung_beispiele`, `bestellung_beispiele`, `bestellung_grenzfaelle`, `weisungsquellen_beispiele`, `kundmachung_beispiele`
+
 namespace AustrianLawLean.BVG.Bildungsdirektion
 
 open AustrianLawLean.Grundlagen

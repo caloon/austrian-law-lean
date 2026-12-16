@@ -98,6 +98,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 56 Mutanten, 47 gültig, 47 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 35, 52 VwGVG | `obsiegend_beispiele`, `aufwandersatz_beispiele`, `pauschaliert_beispiele`, `beitrag_beispiele`
+
 namespace AustrianLawLean.VwGVG.Kosten
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

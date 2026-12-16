@@ -79,6 +79,8 @@ Sätze ohne brechenden Mutanten: `zustellung_offen_wenn_partei_offen`; Definitio
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 89 bis 93 VfGG (Meinungsverschiedenheiten über die Zuständigkeit der Volksanwaltschaft: Antragsrecht, Vierwochenfrist, Mitteilung, Aufschub, Parteien, Soll-Frist von sechs Monaten, Landesfälle) | `antragsrecht_beispiele`, `parteistellung_gleich_antragsrecht`, `fristbeginn_beispiele`, `volksanwaltschaft_antragsfrist_beispiele`, `mitteilung_wechselseitig`, `sollfrist_beispiele`
+
 namespace AustrianLawLean.VfGG.VolksanwaltschaftStreitVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

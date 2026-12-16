@@ -71,6 +71,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 355, 356, 358, 362, 363, 364b ABGB, OGH RS0010357, RS0010444, RS0110726, RS0010710, RS0053282, RS0010449 | `ohne_beweis_kann_erwerben`, `beschraenkungen_aendern_nichts`, `unvollstaendig_nicht_im_widerspruch`, `lesarten_362_weichen_ab_gdw`, `verbot_gdw`, `lesarten_364b_weichen_ab`
+
 namespace AustrianLawLean.ABGB.EigentumSchranken
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

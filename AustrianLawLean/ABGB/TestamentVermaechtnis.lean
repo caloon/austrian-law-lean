@@ -83,6 +83,8 @@ Beweisregel.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 647 bis 651, 653 ABGB, OGH RS0012583, RS0107755 | `voraus_nie_weniger_als_hinein`, `beitraege_summe_hoechstens_leistung`, `untervermaechtnis_wert_unerheblich`
+
 namespace AustrianLawLean.ABGB.TestamentVermaechtnis
 
 /-! ## Voraus- und Hineinvermächtnis (§ 648) -/

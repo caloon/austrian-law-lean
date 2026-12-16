@@ -56,6 +56,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 349 bis 352 ABGB, OGH RS0010334, RS0010333, RS0034309 | `innerer_entschluss_genuegt_nicht`, `verlust_oder_erhaltung`, `buch_loeschung_oder_umschreibung`, `beispiel_weiter_ausgeuebt`, `nichtgebrauch_allein_nicht`
+
 namespace AustrianLawLean.ABGB.BesitzEnde
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -105,6 +105,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 18a UStG 1994 | `kennzeichen_geht_vor`, `schwelle_grenze`, `ausnahme_zaehlt_mit`
+
 namespace AustrianLawLean.UStG.Zahlungsdienstleister
 
 open AustrianLawLean.Grundlagen

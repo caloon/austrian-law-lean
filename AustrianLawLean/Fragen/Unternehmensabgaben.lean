@@ -11,6 +11,8 @@ Beispielfragen an die Module von AP 123 (Werbeabgabe, Digitalsteuer, Stabilität
 Stand 7.12.2026. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Unternehmensabgaben (Werbeabgabe, Digitalsteuer, Stabilitätsabgabe, Ergänzungssteuer, Abzugsteuer) | `frage_zeitung_werbeabgabe`, `frage_digitalsteuer_schwelle`, `frage_stabilitaetsabgabe`, `frage_ergaenzungssteuer`, `frage_abzugsteuer_beratung`
+
 namespace AustrianLawLean.Fragen.Unternehmensabgaben
 
 /-! ## Anzeigen in einer Zeitung und die Werbeabgabe -/

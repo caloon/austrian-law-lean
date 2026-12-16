@@ -169,6 +169,8 @@ geprüften Absätze; andere Vorschriften (§§ 13, 15, 19 und weitere) bleiben u
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 11, 12 StVO, OGH RS0073306, RS0073342, RS0073321, RS0027803, RS0073793, RS0079255 | `rechtsfahren_beispiele`, `nebeneinander_grenze`, `wechsel_beispiele`, `reissverschluss_grenze`, `einordnen_beispiele`
+
 namespace AustrianLawLean.StVO.Fahrordnung
 
 open AustrianLawLean.Grundlagen.Wertung

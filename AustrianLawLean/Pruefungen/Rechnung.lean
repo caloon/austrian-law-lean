@@ -117,6 +117,8 @@ RIS, geltende Fassung am 4. Dezember 2026 (UGB: 15. Dezember 2026), CC BY 4.0. D
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 7: Rechnung nach § 11 UStG (Checkliste aller Pflichtangaben) und § 14 UGB | `muster_ist_ordnungsgemaess`, `checkliste_stimmt`, `checkliste_deckt_alle_maengel`, `gegenbeispiel_leistender`, `gegenbeispiel_leistungsbeschreibung`, `gegenbeispiel_leistungsdatum`, `gegenbeispiel_ausstellungsdatum`, `gegenbeispiel_firmenbuchnummer`, `kleinbetrag_genuegt`, `reverse_charge_rechnung`
+
 namespace AustrianLawLean.Pruefungen.Rechnung
 
 open UStG.Rechnung UStG.Vorsteuer

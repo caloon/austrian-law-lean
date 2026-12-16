@@ -44,6 +44,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 50a, 51 AMG (Werbung nur mit Status, Laienwerbung, Impfkampagne) | `rezeptpflichtig_nie_an_laien`, `ohne_status_keine_werbung`, `impfkampagne_nur_fuer_rezeptpflicht`
+
 namespace AustrianLawLean.AMG.Werbung
 
 /-- Der Status der beworbenen Arzneispezialität nach § 50a Abs 1. -/

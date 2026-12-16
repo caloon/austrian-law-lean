@@ -87,6 +87,8 @@ Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 68 Mutanten, 56 gültig, 55 ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 119, 120, 124 EStG 1988 (Übergangsbestimmungen zu Einkünften, Zehntelabsetzung, Pensionsübertragung) | `abs2_nur_todes_wegen`, `unterschied_grenzen`, `genussschein_grenzen`
+
 namespace AustrianLawLean.EStG.UebergangEinkuenfte
 
 open AustrianLawLean.Grundlagen

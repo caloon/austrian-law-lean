@@ -72,6 +72,8 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 2 (BGBl. Nr. 680/1994), Art. 1 (BGBl. Nr. 681/1994 und Nr. 21/1995) EStG 1988 (Anwendung, Beitritt zur Europäischen Union) | `bgbl680_z22_grenzen`, `bgbl680_z23_grenzen`, `anknuepfung_ziffer18`, `lesarten_681_verschieden`, `lesarten_21_verschieden`
+
 namespace AustrianLawLean.EStG.Uebergang1994
 
 open AustrianLawLean.Grundlagen

@@ -45,6 +45,8 @@ Spruch: Dem Revisionsrekurs wird nicht Folge gegeben. Der Antrag war nicht präk
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 10: OGH 5 Ob 150/21a, RS0112243, RS0126514 (§ 16 Abs 8, § 29 Abs 1 Z 3 MRG) | `monate_stimmen`, `praeklusion_wie_entschieden`, `praeklusion_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.MietzinsPraeklusion
 
 open AustrianLawLean.Grundlagen AustrianLawLean.MRG.Mietzins

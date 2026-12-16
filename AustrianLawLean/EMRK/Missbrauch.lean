@@ -39,6 +39,8 @@ Zielt die Tätigkeit oder Handlung auf die Abschaffung der Konventionsrechte ode
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 17 EMRK (Verbot des Missbrauchs der Rechte): feststehender Missbrauch schlägt die Eingriffsprüfung, offener Missbrauch ist nie „zulässig“; Rechtsprechung gesucht und nicht gefunden | `missbrauch_schlaegt_alles`, `kein_missbrauch_eingriffspruefung`, `mitArt17_offen`
+
 namespace AustrianLawLean.EMRK.Missbrauch
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -47,6 +47,8 @@ Alle Mutanten wurden getötet; `beispielBetraege` ist ein Beispielwert und nicht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 211 UGB (Wertansätze von Passivposten, Abzinsung) | `ansatz_je_art`, `abzinsung_grenze`, `barwert_beispiel`, `kann_regeln`
+
 namespace AustrianLawLean.UGB.PassivpostenWertansaetze
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -150,6 +150,8 @@ hat keinen gültigen Mutanten (Typfehler bei jeder Änderung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 67 Abs 1 Satz 4, Abs 2 bis 6, 8 bis 11 EStG 1988; OGH RS0057947, RS0057948, RS0057960 | `fuenftel_beispiele`, `abs3_grundlagen`, `buag_beispiele`, `fester_steuersatz_nach_satz3`
+
 namespace AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
 
 open AustrianLawLean.Grundlagen

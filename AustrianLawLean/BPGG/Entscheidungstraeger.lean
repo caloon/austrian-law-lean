@@ -113,6 +113,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 38 M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 22 bis 25 BPGG, OGH RS0110818, RS0106708, RS0112454 | `traeger_beispiele`, `antragNoetig_beispiele`, `richtigEingebracht_beispiele`, `antragsberechtigt_beispiele`
+
 namespace AustrianLawLean.BPGG.Entscheidungstraeger
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -106,6 +106,8 @@ Vorschriftszeichen „Halt“ und das stehende Schienenfahrzeug (Lesart; eine Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 46, 47, 49 Abs 3 EisbG; §§ 96, 97, 99 EisbKrV; VwGH Ra 2022/03/0229, Ra 2018/03/0098 (Anhalten bei Zeichen, Halteabstand, Haltepflicht des Lkw über 7,5 t, Übersetzen, Betreten) | `rot_und_schranken_anhalten`, `rot_erstes_zeichen_nicht_anhaltbar`, `gelb_gebote`, `gebote_ausgaenge`, `andreaskreuz_mindestens_3m`, `haltepunkt_ist_der_fernste`, `lkw_grenze`, `uebersetzen_grenze`, `betreten_regel`
+
 namespace AustrianLawLean.EisbG.Verhalten
 
 /-! ## Anhalten bei Zeichen (§ 99 EisbKrV) -/

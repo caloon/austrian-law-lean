@@ -50,6 +50,8 @@ ohne Verschiebung, weil rückwärts gerechnet wird). Die Gutachten müssen nach 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 30 UbG (weitere Unterbringung, sechs Monate und ein Jahr, Gutachten, Mitteilung), OGH RS0129101 | `zulaessig_hoechstens_ein_jahr`, `ueber_sechs_nur_ueber_jahr`, `innerhalb_jahr_sechs_monate`, `ein_gutachten_reicht_nicht_beim_ersten_mal`, `ein_gutachten_genuegt_danach`, `mitteilung_vor_ablauf`
+
 namespace AustrianLawLean.UbG.Fortdauer
 
 /-- Ein Antrag auf weitere Unterbringung, wie ihn das Gericht nach § 30 UbG prüft. Alle Felder sind Parameter, keine Voreinstellung. -/

@@ -119,6 +119,8 @@ Judikatur (VfGH, abgefragt mit `ris.py judikatur "EMRK Art11" --gericht Vfgh`): 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.2 „Die untersagte Versammlung“: Art 11 EMRK, Art 12 StGG, §§ 2, 6, 13 VersG | `stoerung_allein_genuegt_nicht`, `zweck_ist_wertung`, `haengt_an_verhaeltnismaessigkeit`, `variante_d`
+
 namespace AustrianLawLean.Faelle.Versammlung
 
 open EMRK.Eingriff StGG.Grundrechte Grundlagen.Wertung

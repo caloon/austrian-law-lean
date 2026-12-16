@@ -93,6 +93,8 @@ Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 17 Abs 1 bis 3a EStG | `deckel_bei_kleinunternehmergrenze`, `pauschal_gdw`, `gewinn_monoton`, `sperrfristen`
+
 namespace AustrianLawLean.EStG.Pauschalierung
 
 open AustrianLawLean.UStG

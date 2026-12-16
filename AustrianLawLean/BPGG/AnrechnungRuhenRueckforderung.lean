@@ -137,6 +137,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 136 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 10, 11, 12, 13 BPGG | `pflegegeldNachAnrechnung_beispiele`, `vorschussZulaessig_beispiele`, `vorschuss_rest_und_ueberzahlung`, `ersatzpflicht_beispiele`
+
 namespace AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender fristEndeWochen fristEndeMonate rechtzeitigMitPostlauf kalender2026 tagNr)

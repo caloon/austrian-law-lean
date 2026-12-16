@@ -81,6 +81,8 @@ Nicht abgefragt: VwGH und VfGH; zur Beschlussfassung im Gerichtshof gibt es kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29 bis 32 VfGG (Protokolle, Beratung und Abstimmung, Beschlussfassung mit Stimme des Vorsitzenden, Einstimmigkeit, Wiederholung der Umfrage) | `protokollInhalt_faelle`, `ablauf_faelle`, `stimmreihenfolge_beispiele`, `stimmreihenfolge_length`, `beschlussfassung_faelle`, `mehrheit_grenzen`, `vorsitz_bei_mehrheit_unerheblich`, `mittlereSumme_faelle`, `einstimmig_faelle`, `schritt_faelle`
+
 namespace AustrianLawLean.VfGG.BeratungAbstimmungProtokollVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

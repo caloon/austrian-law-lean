@@ -58,6 +58,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §871"` (334 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 871, 872, 873 ABGB, OGH RS0014933, RS0016237, RS0016260 | `keineVerbindlichkeit_gdw_nurInhalt`, `lesarten_kausalitaet_weichen_nur_ab`, `relativ_ungleich_differenz`, `lesarten_anpassung_weichen_nur_ab`, `befugnis_wie_person`
+
 namespace AustrianLawLean.ABGB.Irrtum
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -39,6 +39,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. I Nr. 140/1997 (Art. 32 MRG) (Übergang, Stichtage) | `entscheidung1997_grenze`
+
 namespace AustrianLawLean.MRG.Uebergang1997
 
 open AustrianLawLean.Grundlagen

@@ -84,6 +84,8 @@ ob es Rechtsprechung gibt, die die Bestimmungen anders zitiert, ist damit nicht 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 51 bis 56 VfGG (Kompetenzerkenntnis, Kosten, Antrag nach Art 138 Abs 2 B-VG mit Pflichtinhalt je Gegenstand, Verhandlung, Ladung der Regierungen, Äußerung eine Woche vor der Verhandlung, Rechtssatz und Kundmachung) | `verlangt_je_gegenstand`, `geladen_ohne_antragsteller_laenge`, `aeusserungRechtzeitig_grenzen`, `kundmachungGenuegt_beispiele`, `kostenersatzGebietskoerperschaft_beispiele`, `erkenntnis_maengel`
+
 namespace AustrianLawLean.VfGG.KompetenzfeststellungVfGH
 
 open AustrianLawLean.Grundlagen

@@ -105,6 +105,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 148f bis 148j B-VG: Zuständigkeitsstreit vor dem VfGH, Mitglieder (drei, sechs Jahre, einmalige Wiederwahl, Mandatsstärke, Vorsitzrotation, Nachfolge, Unvereinbarkeit), Bedienstete, Menschenrechtsbeirat, Rentenkommission, Länder | `funktionsperiode_grenzen`, `vorsitz_zyklus`, `staerker_beispiele`, `voraussetzungen_beispiele`, `land_pflicht_beispiele`
+
 namespace AustrianLawLean.BVG.VolksanwaltschaftOrganisation
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -55,6 +55,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1417"` (21 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1417–1420 ABGB, OGH RS0033283, RS0017554, RS0031962, RS0014556 | `einmahnung_am_stichtag`, `ohne_einmahnung_keine_pflicht`, `bestimmte_frist_nicht_erfasst`, `vorausbezahlung_genuegt`
+
 namespace AustrianLawLean.ABGB.ZahlungFrist
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

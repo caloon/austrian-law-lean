@@ -147,6 +147,8 @@ für Treibstoff, der im Preis anderer Waren steckt; Fahrten ohne eigenen Pkw (Mi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Welche Abgaben treffen mich? Liste der 20 Abgaben einer Lebenslage (Lohnsteuer als Jahresrechnung, Umsatzsteuer, Mineralölsteuer, CO2-Bepreisung, Versicherungssteuer, NoVA, Hunde-, Wasser-, Abfall-, Park-, Orts- und Elektrizitätsabgabe, ORF-Beitrag u. a.) mit Betrag in Cent oder `nichtBerechenbar` samt Grund; Lesarten (alle, nur Geschuldete, nur laufende), untere Schranke der Summe; Modellfolge, keine Rechtsaussage | `summeBetrag_cent_iff`, `mieter_nie_vollstaendig`, `ohne_pkw_keine_kfz_abgaben`, `lesart_nur_laufende_le`, `lohnsteuer_gutschrift_null`, `nova_vor_2022`, `co2_nur_modellierte_ware`
+
 namespace AustrianLawLean.Abgaben.Lebenslage
 
 open Grundlagen

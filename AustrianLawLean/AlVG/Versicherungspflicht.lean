@@ -126,6 +126,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 1a, 2, 3, 4, 5 AlVG | `versichert_beispiele`, `versichert_braucht_kreis_und_kv`, `feststehende_ausnahme_schlaegt_offen`, `schulpflicht_juli_grenzfall`, `lit_e_stichtag`, `pension_vor_1953_keine_ausnahme`
+
 namespace AustrianLawLean.AlVG.Versicherungspflicht
 
 open AustrianLawLean.Grundlagen.Fristende

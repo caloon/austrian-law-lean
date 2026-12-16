@@ -65,6 +65,8 @@ Art. 15: nicht abgefragt (Übergangsbestimmung aus BGBl. Nr. 334/1993; das RIS f
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 94a, 95, 96, Art. 15 VfGG (Personenbezeichnungen, Vollziehung, dynamische Verweisung, Anrechnung des Einkommens bei Versorgungsbezügen des überlebenden Ehegatten) | `bezeichnung_nie_nein`, `verweisung_dynamisch`, `einkommen_beispiele`, `einkommen_hoechstens_einkommen`, `einkommen_grundlage_grenze`
+
 namespace AustrianLawLean.VfGG.SchlussbestimmungenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

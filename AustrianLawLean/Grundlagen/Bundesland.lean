@@ -11,6 +11,8 @@ Jugendschutz) sind Landesrecht und je Land verschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle-Zeile: | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Datum (gemeinsamer Kalendertyp mit Tageszählung und Monatsfristen: `toTag_lt`, `toTag_folgetag`, `plusMonate_klemmt`, `ofTag_toTag`, `toTag_ofTag`, `monatsfrist_laenge`, `jahresfrist_laenge`, `plusMonate_mono`, `monate_laenge`, `zwei_jahre_laenge`), Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
+
 namespace AustrianLawLean.Grundlagen
 
 /-- Die neun Länder (Art 2 Abs 2 B-VG). -/

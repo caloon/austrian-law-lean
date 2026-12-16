@@ -40,6 +40,8 @@ steht in dessen Dateikopf. Keine Rechtsauskunft. Siehe README.
 Diese Datei ist die Quelle der Beispiele auf der Webseite.
 -/
 
+-- Modultabelle: Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere
+
 namespace AustrianLawLean.Fragen
 
 /-! ## Wahlrecht -/

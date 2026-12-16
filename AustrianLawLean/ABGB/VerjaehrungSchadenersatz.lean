@@ -118,6 +118,8 @@ Ablaufhemmung nach Abs 3 und die Beginnhemmung nach Abs 2 Satz 1 und Abs 1 gibt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`
+
 namespace AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 
 open AustrianLawLean.AVG.Fristen

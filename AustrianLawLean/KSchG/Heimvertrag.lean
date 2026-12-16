@@ -229,6 +229,8 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27b, 27d bis 27i KSchG, OGH RS0130860, RS0130861, RS0124338, RS0121719 | `z4_braucht_ermahnung_und_zwei_monate`, `genehmigung_entfaellt_nur_bei_gedecktem_entgelt`, `sprung_bei_vier_tagen`, `erstattung_le_voraus`, `grundLiegtVorW_exakt`, `abhilfe_zumutbarkeit_beispiele`
+
 namespace AustrianLawLean.KSchG.Heimvertrag
 
 open Geltungsbereich (Partei verbrauchergeschaeft)

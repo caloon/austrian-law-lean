@@ -64,6 +64,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §891"` (83 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 891, 892, 893, 894, 895, 896 ABGB, OGH RS0017334, RS0017310, RS0017350, RS0017522 | `lesarten_ausdruecklich_weichen_nur_bei_schluessig`, `rest_null_gdw`, `erfuellung_gegen_nachsicht`, `lesarten_nachsicht_weichen_nur_bei_verzicht`, `lesarten_ausfall_weichen_nur_bei_ausfall`
+
 namespace AustrianLawLean.ABGB.Solidarschuld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

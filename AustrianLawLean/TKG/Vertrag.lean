@@ -162,6 +162,8 @@ im TKG, § 4, nicht modelliert).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 135, 129 Abs 4 und 5 TKG 2021 (Mindestvertragsdauer, Kündigung, Änderung, Abschlagszahlung, Umzug); Vergleich mit § 24 ElWG und § 15 KSchG | `bindung_laenger_als_elwg`, `tkg_nie_spaeter_als_kschg15`, `abschlag_sinkt_nach_monat_sechs`, `abschlag_sprung_nach_monat_sechs`
+
 namespace AustrianLawLean.TKG.Vertrag
 
 open KSchG.Geltungsbereich

@@ -50,6 +50,8 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §6"`, `"GlBG §7"` und `"GlB
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 21 GlBG (sexuelle, geschlechtsbezogene und sonstige Belästigung, Tatformen, Umfeld oder Entscheidungsgrundlage, Offen-Ausgang), OGH RS0124662, RS0131404, RS0134725 | `liegt_vor_voraussetzungen`, `zurueckweisung_nicht_noetig`, `andere_gruende_nur_umfeld`, `abhilfe_nur_bei_unterlassen`, `alle_ausgaenge`
+
 namespace AustrianLawLean.GlBG.Belaestigung
 
 open Grundlagen.Wertung

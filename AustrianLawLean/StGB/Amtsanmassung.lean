@@ -50,6 +50,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 314, 315 StGB (Amtsanmaßung, Erschleichung eines Amtes), OGH RS0094023, RS0094481, RS0094635, RS0095478, RS0095955, RS0096393, RS0096410, RS0096413, RS0096414, RS0096416, RS0096419 | `beide_faelle_gleich`, `auftreten_ohne_amtshandlung`, `verdraengt_ist_nicht_straflos`
+
 namespace AustrianLawLean.StGB.Amtsanmassung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -55,6 +55,8 @@ Zu §§ 1284 bis 1287 stehen Wortlaut und die gelesene Rechtsprechung in keinem 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1284–1287 ABGB, OGH RS0122297 | `leibrente_gdw`, `zahlweise_im_zweifel`, `gezahlt_monoton`, `hinterlegung_hoechstens`
+
 namespace AustrianLawLean.ABGB.Leibrente
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

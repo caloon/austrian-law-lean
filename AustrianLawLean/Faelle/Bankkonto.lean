@@ -66,6 +66,8 @@ Bankgeheimnis OGH RS0130973).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.15 (fiktiv): Bankenkonkurs, Sparbuch, Bankgeheimnis | `hanna_gedeckt`, `hanna_frist`, `schwester_sparbuch`, `schwester_meldung`, `finanzamt_und_nachbar`
+
 namespace AustrianLawLean.Faelle.Bankkonto
 
 open Grundlagen

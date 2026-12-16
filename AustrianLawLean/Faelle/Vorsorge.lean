@@ -71,6 +71,8 @@ ABGB § 242 (`NOR40193048`), § 245 (`NOR40193051`), § 246 (`NOR40269688`), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.6: Vorsorgevollmacht, Patientenverfügung und die Demenz des Vaters | `beatmung_unterbleibt`, `verfuegung_nach_neun_jahren`, `karl_ohne_vorsorge`
+
 namespace AustrianLawLean.Faelle.Vorsorge
 
 open ABGB.Erwachsenenschutz ABGB.ErwachsenenschutzBehandlung PatVG.Patientenverfuegung

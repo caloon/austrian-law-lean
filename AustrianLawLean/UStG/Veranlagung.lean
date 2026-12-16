@@ -164,6 +164,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 21 UStG 1994 | `quartal_grenze`, `befreit_grenze`
+
 namespace AustrianLawLean.UStG.Veranlagung
 
 open AustrianLawLean.Grundlagen

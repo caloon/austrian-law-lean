@@ -77,6 +77,8 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 VfGG (Enthebung: Gründe, Einleitung, vorläufige Enthebung, Zweidrittelmehrheit in zwei Lesarten) | `litB_wie_art147`, `mehrheit_lesarten`, `lesart_alle_strenger`
+
 namespace AustrianLawLean.VfGG.Enthebung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

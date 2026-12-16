@@ -57,6 +57,8 @@ Keine belegt. Dass die Rechtssätze zur Gewinnzusage noch unter der alten Nummer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5b, 5c KSchG, § 5j alt (NOR12041210), OGH RS0117343, RS0117775, RS0130884 | `nichtig_gdw`, `kein_eigener_anruf_nicht_nichtig`, `klare_ziehung_keine_pflicht`, `unabhaengig_von_kaufverknuepfung`, `kein_sender_keine_pflicht`
+
 namespace AustrianLawLean.KSchG.Gewinnzusagen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -157,6 +157,8 @@ vier). Grundbetrag für alle 365 Geburtstage des Jahres 2023 in den 24 Monaten 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5 Abs 1, 8 Abs 2, 10 Abs 2 FLAG 1967, VwGH Ra 2023/16/0125, Ra 2018/16/0003, 2601/77, 95/08/0240 | `vollendungsmonat_formel`, `stufenwechsel`, `grundbetrag_wie_lebensalter_am_monatsende`, `lesarten_genau_am_ersten`, `vollendungsjahr_formel`, `altersgrenze_monate`, `anspruchImMonat_wie_lebensalter_vormonatsende`, `anspruchImMonat_wie_lebensalter_monatserster`, `kuerzungsjahr_erster_jaenner`, `anspruchImMonatW`, `anspruchImMonatW_offen_gdw`, `vollendungsmonatLesarten_einig_gdw`
+
 namespace AustrianLawLean.FLAG.Kalender
 
 open Grundlagen Grundlagen.Datum FLAG.Familienbeihilfe

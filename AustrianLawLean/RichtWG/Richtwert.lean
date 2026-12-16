@@ -88,6 +88,8 @@ Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5 RichtWG, BGBl. II Nr. 81/2023, OGH RS0111204 | `richtwert_2026_hoechstens_ein_prozent`, `richtwert_2027_hoechstens_zwei_prozent`, `richtwerte_2023_ueber_2019`, `normwohnung_gdw_keine_abweichung`
+
 namespace AustrianLawLean.RichtWG.Richtwert
 
 open MRG.Wertsicherung

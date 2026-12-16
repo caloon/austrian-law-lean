@@ -55,6 +55,8 @@ die Frage, wer „Empfänger“ ist, die Zurechnung bei mehreren Beteiligten, Ev
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 17 PakStG (Steuergegenstand, Versandhändler über 100 Millionen Euro, 2 Euro je Paket oder Bestellung, Entstehung, Anwendung ab 1.10.2026) | `steuerbar_alle_merkmale`, `versandhaendler_monoton`, `bestellung_hoechstens_paket`, `ein_paket_zwei_euro`, `nach_zustellung_endgueltig`
+
 namespace AustrianLawLean.PakStG.Steuer
 
 open AustrianLawLean.Einfuhr.Zoll (monat)

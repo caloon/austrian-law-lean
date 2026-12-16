@@ -62,6 +62,8 @@ Z 1 bis 4 zusammen, ohne sie einzeln zu prüfen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen`
+
 namespace AustrianLawLean.KOVG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

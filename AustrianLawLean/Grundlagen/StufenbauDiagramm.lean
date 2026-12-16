@@ -63,6 +63,8 @@ Modell passt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Der Stufenbau aus `Grundlagen/Stufenbau.lean` als Diagramm (keine neue Norm): ein Knoten je Stufe, ein Pfeil je unmittelbarer Rangbeziehung, Unionsrecht als eigene Gruppe mit gestricheltem Anwendungsvorrang-Pfeil, Erlässe und Richtlinien der Verwaltung als eigener Rahmen ohne Rang; Ablauf der Normkonflikt-Entscheidung und des Fehlerkalküls mit Weg durch das Diagramm; Seite „Stufenbau“ | `stufenbau_wohlgeformt`, `direkt_kante`, `rangkante_direkt`, `direkt_nicht_ueber_die_grenze`, `anwendungsvorrang_zwischen_den_gruppen`, `unvergleichbar_passt`, `keine_rangkante_zu_erlaessen`, `erlass_linien_ohne_rang`, `konfliktWeg_endet`, `fehlerkalkuelWeg_endet`, `fehlerkalkuelWeg_folgt_kanten`
+
 namespace AustrianLawLean.Grundlagen.StufenbauDiagramm
 
 open AustrianLawLean.Grundlagen.Stufenbau (Stufe direkt hoeherB anwendungsvorrang Metaregel Regel Ausgang Norm Lage vorTag urteil entscheide

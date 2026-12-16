@@ -80,6 +80,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 971 (46 Treffer), § 974 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 971 bis 980 ABGB, OGH RS0019106, RS0019212 | `lesarten_zeit_weichen_nur_ab`, `lesarten_bittleihe_weichen_nur_ab`, `lesarten_979_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Leihvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -87,6 +87,8 @@ Vorbesitz in ganzen Monaten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41, 41a NAG | `karte_ohne_unterkunft_und_unterhalt`, `dauer_hoechstens_zwei_jahre`, `kurzer_vertrag_plus_drei_monate`, `karte_plus_braucht_zwei_jahre`
+
 namespace AustrianLawLean.NAG.RWRKarte
 
 open Voraussetzungen

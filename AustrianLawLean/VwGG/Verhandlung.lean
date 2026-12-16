@@ -114,6 +114,8 @@ Gelesen und nicht übernommen: RS0120814 (§ 39: Vorbehalt zu Art 6 EMRK beim Ag
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 39 bis 41 VwGG (Verhandlung, Absehen von der Verhandlung, Ausschluss der Öffentlichkeit, Niederschrift, Prüfungsumfang), OGH RS0082048, EGMR RS0121317, RS0120986 | `verhandlungspflicht_faelle`, `absehenMoeglich_faelle`, `ausschlussZulaessig_faelle`, `einverstaendnisGilt_grenzen`, `niederschriftVollstaendig_faelle`, `bindungAnSachverhalt_faelle`
+
 namespace AustrianLawLean.VwGG.Verhandlung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

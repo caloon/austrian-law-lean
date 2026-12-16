@@ -55,6 +55,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1379" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1379–1381 ABGB, OGH RS0032417, RS0108881 | `lesarten_nebenbestimmung_weichen_nur_ab`, `aufgeloest_gdw`, `vergleich_gdw`, `erlass_schenkung_gdw`
+
 namespace AustrianLawLean.ABGB.Vergleich
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

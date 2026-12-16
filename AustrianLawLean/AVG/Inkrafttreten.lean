@@ -104,6 +104,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 82 (0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 82 AVG (Inkrafttreten und Außerkrafttreten, Termine der Novellen) | `termine_beispiele`, `ausserKraft_grenzen`, `ablauf_des_tages_beispiele`
+
 namespace AustrianLawLean.AVG.Inkrafttreten
 
 open AustrianLawLean.Grundlagen (Datum)

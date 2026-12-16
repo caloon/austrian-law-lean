@@ -67,6 +67,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1233–1236, 1262 ABGB, OGH RS0125567, RS0125565, RS0104949 | `ehe_allein_genuegt_nicht`, `teilen_summe`, `ganzes_zieht_mehr_ab`, `glaeubiger_grenze`, `konkurs_wie_tod`
+
 namespace AustrianLawLean.ABGB.Guetergemeinschaft
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

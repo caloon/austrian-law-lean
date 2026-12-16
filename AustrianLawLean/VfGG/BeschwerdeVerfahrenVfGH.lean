@@ -96,6 +96,8 @@ Erwerbsbetätigung, nicht vom Erkenntnis des Verfassungsgerichtshofes über eine
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 83, 84, 86, 87, 88, 88a, 88b VfGG (Beschwerde nach Art 144 B-VG: Akteneinsicht, Verhandlung, Klaglosstellung, Erkenntnis, Herstellung, Abtretung mit Zweiwochenfrist, Kosten, Beschlüsse der Verwaltungsgerichte, DSGVO) | `klaglosstellung_beispiele`, `nach_schluss_nichtGeregelt`, `abtretung_beispiele`, `abtretung_verschiebung`, `beschwerdeweg_beispiele`, `verfahrensleitend_nicht_abgesondert`
+
 namespace AustrianLawLean.VfGG.BeschwerdeVerfahrenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

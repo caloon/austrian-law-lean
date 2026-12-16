@@ -38,6 +38,8 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 1 Z 3 EStG 1988 (BGBl. I Nr. 29/2000: erstmalige Anwendung des § 37 Abs. 9) | `bgbl2000_z3_grenzen`, `geaenderterParagraph_werte`
+
 namespace AustrianLawLean.EStG.Uebergang2000
 
 open AustrianLawLean.Grundlagen

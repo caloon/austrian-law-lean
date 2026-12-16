@@ -55,6 +55,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §904"` (81 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 904, 905 ABGB, OGH RS0123392, RS0017614, RS0017598 | `sogleich_wenn_nichts_bestimmt`, `lesarten_zeit_weichen_nur_ab`, `verzug_erst_mit_mahnung`, `gefahr_mit_uebergabe`
+
 namespace AustrianLawLean.ABGB.ErfuellungZeitOrt
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

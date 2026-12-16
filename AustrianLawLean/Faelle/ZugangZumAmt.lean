@@ -52,6 +52,8 @@ Judikatur: VfGH B70/94 (10. 10. 1995); WII-1/96 (14. 3. 1997); G181/02 (29. 11. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.14: Zugang zum Amt (fiktiv): Art 3 StGG, Art 7 Abs 1 und 4 B-VG, StbG | `hauptfall_fremder`, `weg_staatsbuergerschaft`, `behinderung_verboten`, `bruecke`, `variante_c_unsachlich`, `variante_d`
+
 namespace AustrianLawLean.Faelle.ZugangZumAmt
 
 open StbG.Verleihung

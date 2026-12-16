@@ -44,6 +44,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung. Zwei Wortlautfragen, nicht 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 916 ABGB, OGH RS0018103, RS0018136, RS0016780 | `nichtig_gdw`, `verborgenes_nur_bei_schein`, `dritter_geschuetzt`, `umgehung_absicht_gleichgueltig`
+
 namespace AustrianLawLean.ABGB.Scheingeschaeft
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

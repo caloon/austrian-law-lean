@@ -66,6 +66,8 @@ der Tag davor ist sein Ende; Zeiten sind ganze Tage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 193 bis 196a UGB (Pflicht, Aufstellung, Inhalt und Form des Jahresabschlusses) | `aufzustellen_anlaesse`, `aufstellung_frist_beidseitig`, `aufstellung_frist_samstag`, `geschaeftsjahr_zwoelf_monate_beidseitig`, `abschluss_abs4`, `dokumentation_drei_teile`
+
 namespace AustrianLawLean.UGB.Jahresabschluss
 
 open AustrianLawLean.Grundlagen (Datum)

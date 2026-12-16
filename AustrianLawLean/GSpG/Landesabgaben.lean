@@ -79,6 +79,8 @@ durch Verordnung oder Beschluss (Eingabe). (5) Die Steiermark hat zum 1. Septemb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 15 Abs 2 FAG 2024, Zuschläge und Pauschalabgaben der Länder (Wien, Burgenland, Kärnten, Steiermark, Tirol, Niederösterreich, Oberösterreich, Salzburg, Vorarlberg) | `zuschlag_hoechstens_150`, `zuschlag_monoton_stamm`, `wien_beispiel`, `gesamtlast_unter_abs3`, `teilung_verliert_nichts`, `teilung_summe`, `wien_wettterminal_jahr`, `wien_automat_beispiel`, `stmk_satz_sprung`, `ooe_grenze_acht`, `tirol_lesarten_unterschied`
+
 namespace AustrianLawLean.GSpG.Landesabgaben
 
 open AustrianLawLean.GSpG.Gluecksspielabgabe
