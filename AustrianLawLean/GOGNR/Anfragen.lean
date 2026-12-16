@@ -33,7 +33,7 @@ Danach gilt die Frist von drei Stunden auch dann, wenn die Uhrzeitgrenze übersc
 
 * **Fünf Unterschriften, die Frage eingeschlossen (`anfrageGueltig`, `anfrage_grenze`):** Vier Unterschriften genügen nicht, fünf genügen.
 * **Zwei Monate (`beantwortungSpaetestens`, `beantwortung_zwei_monate`):** Eine am 31. Dezember 2026 übergebene Anfrage ist spätestens am 28. Februar 2027 zu beantworten (Klemmregel); wer nach dem 28. Februar antwortet, antwortet verspätet. Das Gesetz sagt nichts über die Folge einer Verspätung (nur die Debatte nach § 92 Abs 1 über eine eingelangte Beantwortung).
-* **Debatte über die Beantwortung (`debatteUeberBeantwortung`, `debatte_zwei_monate_grenze`):** Das Verlangen ist nur für Beantwortungen zulässig, die innerhalb der letzten zwei Monate im Nationalrat eingelangt sind; ein Einlangen am 10. Oktober 2027 genügt noch am 10. Dezember 2027, nicht mehr am 11. Dezember (Lesart: „innerhalb der letzten zwei Monate“ endet mit dem Tag gleicher Benennung, vgl. `Fristen.lean`). Die Hemmung durch die tagungsfreie Zeit (§ 107, der § 92 Abs 2 nennt) ist in `GOGNR/Fristen.lean` modelliert (`Fristen.endeMitHemmung`) und hier nicht angewandt (`debatte_gehemmt`).
+* **Debatte über die Beantwortung (`debatteUeberBeantwortung`, `debatte_zwei_monate_grenze`, `debatte_untergrenze`):** Das Verlangen ist nur für Beantwortungen zulässig, die schon und innerhalb der letzten zwei Monate im Nationalrat eingelangt sind; ein Einlangen am 10. Oktober 2027 erlaubt kein Verlangen am 9. Oktober 2027, aber ab dem 10. Oktober 2027 bis einschließlich 10. Dezember 2027, nicht mehr am 11. Dezember (Lesart: „innerhalb der letzten zwei Monate“ endet mit dem Tag gleicher Benennung, vgl. `Fristen.lean`). Die Hemmung durch die tagungsfreie Zeit (§ 107, der § 92 Abs 2 nennt) ist in `GOGNR/Fristen.lean` modelliert (`Fristen.endeMitHemmung`) und hier nicht angewandt (`debatte_gehemmt`).
 * **Dringliche Anfrage (`dringlicheWeg`, `dringliche_wege`):** Ein Abgeordneter darf pro Jahr nur ein Verlangen nach Abs 1 unterzeichnen; zusätzlich kann jeder Klub vier Verlangen mit fünf Unterschriften seiner Abgeordneten einbringen (Abs 2), und ein Antrag nach Abs 3 geht über einen Beschluss. Mit Verlangen im Jahr: das erste Verlangen eines Abgeordneten über Abs 1, danach nur noch über Abs 2 (bis vier je Klub), dann nur noch über den Beschluss nach Abs 3 (`dringliche_kontingent_erschoepft`).
 * **Zeitfenster der Begründung (`begruendungMoeglich`, `begruendung_fenster`):** „spätestens jedoch 15 Uhr, frühestens aber drei Stunden nach Eingang in die Tagesordnung“. Beide Grenzen zugleich bedeuten: Ist der Eingang in die Tagesordnung später als 12:00 Uhr, ist das Fenster leer (`fenster_leer_nach_mittag`). Das Gesetz sagt nicht, was dann gilt; hier eine **Lesart** (beide Grenzen gelten; keine Entscheidung darüber, ob die 15-Uhr-Grenze zurücktritt; die Materialien zur älteren Fassung sprechen dafür, siehe Rechtsprechung).
 * **Redezeit (`redezeitZulaessig`, `klub_redezeit_grenze`):** Der Begründer hat 20 Minuten (nicht modelliert), in der Debatte jeder Redner zehn und jeder Klub insgesamt 25: drei Redner mit je zehn Minuten überschreiten die 25 Minuten eines Klubs (zwei Redner mit zehn und einer mit fünf Minuten nicht).
@@ -84,14 +84,24 @@ theorem beantwortung_zwei_monate :
 /-! ## Debatte über die schriftliche Beantwortung (§ 92) -/
 
 /-- § 92 Abs 1 und 2: Ein Verlangen auf Debatte ist zulässig, wenn fünf Abgeordnete es stellen, der Klub in der Sitzungswoche
-    noch kein solches Verlangen eingebracht hat (`bisherDesKlubs`) und die Beantwortung innerhalb der letzten zwei Monate eingelangt
-    ist (Einlangen höchstens zwei Monate vor `heute`). -/
+    noch kein solches Verlangen eingebracht hat (`bisherDesKlubs`) und die Beantwortung bereits und innerhalb der letzten zwei
+    Monate eingelangt ist (`eingelangt ≤ heute ≤ eingelangt + 2 Monate`). -/
 def debatteUeberBeantwortung (verlangende bisherDesKlubs : Nat) (eingelangt heute : Datum) : Bool :=
-  anfrageGueltig verlangende && decide (bisherDesKlubs = 0) && Datum.le heute (Datum.plusMonate eingelangt 2)
+  anfrageGueltig verlangende && decide (bisherDesKlubs = 0) &&
+    Datum.le eingelangt heute && Datum.le heute (Datum.plusMonate eingelangt 2)
 
-/-- Einlangen am 10. Oktober 2027: Verlangen am 10. Dezember 2027 noch zulässig, am 11. Dezember nicht mehr; mit vier
-    Verlangenden oder bei verbrauchtem Kontingent des Klubs nie. -/
+/-- Einlangen am 10. Oktober 2027 — Untergrenze (Tag vor, am und nach dem Einlangen): am 9. Oktober nicht zulässig, am 10. und
+    11. Oktober zulässig. -/
+theorem debatte_untergrenze :
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 9⟩ = false ∧
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = true ∧
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 10, 11⟩ = true := by
+  decide
+
+/-- Einlangen am 10. Oktober 2027 — Obergrenze (Tag vor, am und nach dem Fristende): am 9. und 10. Dezember 2027 zulässig, am
+    11. Dezember nicht mehr; mit vier Verlangenden oder bei verbrauchtem Kontingent des Klubs nie. -/
 theorem debatte_zwei_monate_grenze :
+    debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 12, 9⟩ = true ∧
     debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 12, 10⟩ = true ∧
     debatteUeberBeantwortung 5 0 ⟨2027, 10, 10⟩ ⟨2027, 12, 11⟩ = false ∧
     debatteUeberBeantwortung 4 0 ⟨2027, 10, 10⟩ ⟨2027, 12, 10⟩ = false ∧
