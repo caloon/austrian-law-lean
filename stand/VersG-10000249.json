@@ -305,6 +305,60 @@
         "AustrianLawLean/VersG/Ordnung.lean"
       ],
       "notiz": "Schutzbereich um Versammlungen (50 m, Festlegung bis 150 m)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000250",
+      "dateien": [
+        "AustrianLawLean/VersG/Gesetzeskopf.lean"
+      ],
+      "hash": "sha256:2812187b65c52a00287093c4b5ff8f69f88056cb5182b647251da09188c6791d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11000250 (norm-text-v1, zweite Zeile von `ris.py \"Versammlungsgesetz 1953\" § 0`), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12006447",
+      "dateien": [
+        "AustrianLawLean/VersG/Gesetzeskopf.lean"
+      ],
+      "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "notiz": "aufgehoben durch den Verfassungsgerichtshof (BGBl. Nr. 69/1965); im RIS nur die Anmerkung, die als RIS-Anmerkung kein Normtext ist, daher der Hash des leeren Textes; nur zitiert, nicht modelliert; die Gesamtfassung führt § 3 nicht, `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40193091",
+      "hash": "sha256:e10baca2a45ecd6f60f9fb4568e7ef887700dae6094b571ba16fb9273706214a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VersG/Inkrafttreten.lean"
+      ]
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40193092",
+      "hash": "sha256:aadc610d42eabd9f98127e6cfd6ede916e0568dcdf5c8e26fd5b6cc8ae651ea1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VersG/Inkrafttreten.lean"
+      ]
     }
   ],
   "judikatur": [

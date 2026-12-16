@@ -2260,6 +2260,8 @@ import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
+import AustrianLawLean.VersG.Gesetzeskopf
+import AustrianLawLean.VersG.Inkrafttreten
 import AustrianLawLean.VersG.Ordnung
 import AustrianLawLean.VersG.Untersagung
 import AustrianLawLean.VersStG.Gegenstand
