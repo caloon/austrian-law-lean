@@ -235,8 +235,21 @@ theorem fristende_beispiele :
 
 /-! ## Der Lauf der Frist: Anerkenntnis, Hemmung, Klage -/
 
+/-- Ablaufhemmung nach § 1494 Abs 3 ABGB („kann aber nie früher als zwei Jahre nach Wegfall der
+    Hindernisse enden“): kein Hindernis, fortdauerndes Hindernis (Wegfall noch nicht eingetreten/offen)
+    oder weggefallenes Hindernis am Datum `d`. -/
+inductive Hindernis where
+  /-- Es bestand kein Hindernis nach § 1494 Abs 3. -/
+  | keines
+  /-- Ein Hindernis nach § 1494 Abs 3 besteht noch (Wegfalldatum unbekannt/offen). -/
+  | dauertAn
+  /-- Das Hindernis nach § 1494 Abs 3 ist am Datum `d` weggefallen. -/
+  | weggefallen (d : Datum)
+  deriving DecidableEq, Repr
+
 /-- Sachverhalt einer Verjährung. Das Wertungsfeld `klageGehoerigFortgesetzt` hat den Typ
-    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`. -/
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`. `hindernis` ist ein Pflichtfeld ohne
+    Voreinstellung (§ 1494 Abs 3). -/
 structure Sachverhalt where
   /-- Die anwendbare Frist. -/
   frist : Frist
@@ -246,9 +259,9 @@ structure Sachverhalt where
   /-- Zeitpunkte von Anerkenntnissen des Schuldners (§ 1497 Satz 1, ausdrücklich oder stillschweigend),
       in zeitlicher Reihenfolge. -/
   anerkenntnisse : List Datum := []
-  /-- § 1494 Abs 3: Wegfall des Hindernisses (Entscheidungsunfähigkeit, fehlender gesetzlicher
-      Vertreter), falls ein solches bestand. -/
-  hindernisWegfall : Option Datum := none
+  /-- § 1494 Abs 3: Hindernis (Entscheidungsunfähigkeit, fehlender gesetzlicher Vertreter) — keines,
+      dauert noch an oder weggefallen am Datum `d` (Pflichtfeld, keine Voreinstellung). -/
+  hindernis : Hindernis
   /-- Tag der Klage des Berechtigten (§ 1497 Satz 1 zweiter Teil). -/
   klage : Option Tag := none
   /-- § 1497: „die Klage gehörig fortgesetzt wird“ (RS0034849: keine ungewöhnliche Untätigkeit;
@@ -265,7 +278,7 @@ def Sachverhalt.Verfeinert (v v' : Sachverhalt) : Prop :=
   v.frist = v'.frist ∧
   v.beginn = v'.beginn ∧
   v.anerkenntnisse = v'.anerkenntnisse ∧
-  v.hindernisWegfall = v'.hindernisWegfall ∧
+  v.hindernis = v'.hindernis ∧
   v.klage = v'.klage ∧
   Grundlagen.Wertung.Wertung.Verfeinert v.klageGehoerigFortgesetzt v'.klageGehoerigFortgesetzt ∧
   v.klageUnstatthaft = v'.klageUnstatthaft
@@ -279,25 +292,35 @@ def endeNachAnerkenntnis (v : Sachverhalt) : Tag :=
     (endeNach v.frist.jahre v.beginn)
 
 /-- Letzter Tag, an dem die Forderung noch nicht verjährt ist: das Fristende nach Anerkenntnissen,
-    nach § 1494 Abs 3 nie früher als zwei Jahre nach Wegfall des Hindernisses. Die Rechtsfolgen treten
+    nach § 1494 Abs 3 nie früher als zwei Jahre nach Wegfall des Hindernisses. Bei noch fortdauerndem
+    Hindernis (`Hindernis.dauertAn`) steht das Fristende nicht fest (`none`). Die Rechtsfolgen treten
     erst mit Ablauf dieses Tages ein (§ 903 Satz 2). -/
-def ende (v : Sachverhalt) : Tag :=
-  match v.hindernisWegfall with
-  | some w => max (endeNachAnerkenntnis v) (endeNach 2 w)
-  | none => endeNachAnerkenntnis v
+def ende (v : Sachverhalt) : Option Tag :=
+  match v.hindernis with
+  | .keines => some (endeNachAnerkenntnis v)
+  | .weggefallen w => some (max (endeNachAnerkenntnis v) (endeNach 2 w))
+  | .dauertAn => none
 
 /-- § 1497 Satz 1 zweiter Teil und Satz 2: Die Klage unterbricht die Verjährung, wenn sie vor dem
     Verlauf der Frist erhoben und gehörig fortgesetzt wird und nicht rechtskräftig für unstatthaft
     erklärt wird (`Grundlagen.Wertung.Wertung`). Fehlt eine Klage, war sie verspätet oder rechtskräftig
-    unstatthaft, steht `nein` auch bei offenem `klageGehoerigFortgesetzt` fest; sonst entscheidet die
-    Wertung. -/
+    unstatthaft, steht `nein` auch bei offenem `klageGehoerigFortgesetzt` fest; bei fortdauerndem
+    Hindernis (`dauertAn`) ist eine Klage innerhalb der Grundfrist sicher rechtzeitig, danach offen. -/
 def klageWirkt (v : Sachverhalt) : Grundlagen.Wertung.Wertung :=
   match v.klage with
   | none => .nein
   | some k =>
-      Grundlagen.Wertung.Wertung.und
-        (Grundlagen.Wertung.Wertung.ofBool (decide (k ≤ ende v) && !v.klageUnstatthaft))
-        v.klageGehoerigFortgesetzt
+      if v.klageUnstatthaft then .nein
+      else
+        match ende v with
+        | some e =>
+            Grundlagen.Wertung.Wertung.und
+              (Grundlagen.Wertung.Wertung.ofBool (decide (k ≤ e)))
+              v.klageGehoerigFortgesetzt
+        | none =>
+            Grundlagen.Wertung.Wertung.und
+              (if k ≤ endeNachAnerkenntnis v then .ja else .offen)
+              v.klageGehoerigFortgesetzt
 
 /-- Stand der Verjährung am Tag `heute`. -/
 inductive Stand where
@@ -309,9 +332,12 @@ inductive Stand where
       § 1501). -/
   | verjaehrt
   /-- § 1497 (OGH RS0034849): Rechtzeitige, nicht unstatthafte Klage liegt vor, aber die gehörige
-      Fortsetzung (`klageGehoerigFortgesetzt`) ist offen; ob die Klage unterbricht, ist nicht
-      entschieden (AP 177). -/
+      Fortsetzung (`klageGehoerigFortgesetzt`) oder bei fortdauerndem Hindernis die Rechtzeitigkeit
+      der Klage ist offen; ob die Klage unterbricht, ist nicht entschieden (AP 177). -/
   | klageFortsetzungOffen
+  /-- § 1494 Abs 3: Die Grundfrist ist abgelaufen, aber das Hindernis dauert noch an; der Wegfall
+      steht nicht fest, die Verjährung ist daher offen (nie still `verjaehrt`). -/
+  | hindernisDauertAn
   deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `Stand`: `klageFortsetzungOffen` liegt unterhalb jedes Standes. -/
@@ -323,7 +349,10 @@ def stand (v : Sachverhalt) (heute : Tag) : Stand :=
   match klageWirkt v with
   | .ja => .durchKlageUnterbrochen
   | .offen => .klageFortsetzungOffen
-  | .nein => if heute ≤ ende v then .laeuft else .verjaehrt
+  | .nein =>
+      match ende v with
+      | some e => if heute ≤ e then .laeuft else .verjaehrt
+      | none => if heute ≤ endeNachAnerkenntnis v then .laeuft else .hindernisDauertAn
 
 /-- Ausgang eines Verfahrens über die Forderung. -/
 inductive Ausgang where
@@ -338,6 +367,9 @@ inductive Ausgang where
       Klage wurde erhoben, aber die gehörige Fortsetzung (`klageGehoerigFortgesetzt`) ist offen; ob die
       Forderung verjährt ist oder durch Klage unterbrochen wurde, ist nicht entschieden (AP 177). -/
   | klageFortsetzungOffen
+  /-- § 1494 Abs 3: Die Grundfrist ist überschritten, aber das Hindernis dauert noch an; die
+      Verjährung steht nicht fest (offen, nie still verjährt). -/
+  | hindernisDauertAn
   deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `Ausgang`: `klageFortsetzungOffen` liegt unterhalb jedes Ausgangs. -/
@@ -346,14 +378,18 @@ def Ausgang.Verfeinert (a a' : Ausgang) : Prop :=
 
 /-- § 1501 mit § 1451 und § 1497: Verjährung wirkt nur auf Einwendung. `verzichtNachEintritt`: Der
     Schuldner hat nach Eintritt der Verjährung auf die Einrede verzichtet (RS0032386, RS0032401). Läuft
-    die Frist am Tag `heute` noch (`heute ≤ ende v`), steht `nichtVerjaehrt` unabhängig von einer offenen
-    Klagefortsetzung fest; nach Fristende ergibt eine offene Klagefortsetzung `klageFortsetzungOffen`. -/
+    die Frist am Tag `heute` noch, steht `nichtVerjaehrt` unabhängig von einer offenen Klagefortsetzung
+    fest; nach Fristende ergibt eine offene Klagefortsetzung `klageFortsetzungOffen`, ein fortdauerndes
+    Hindernis `hindernisDauertAn`. -/
 def ausgang (v : Sachverhalt) (heute : Tag) (eingewendet verzichtNachEintritt : Bool) : Ausgang :=
   match stand v heute with
   | .verjaehrt => if eingewendet && !verzichtNachEintritt then .verjaehrtUndEingewendet
                   else .verjaehrtNichtEingewendet
+  | .hindernisDauertAn => .hindernisDauertAn
   | .klageFortsetzungOffen =>
-      if heute ≤ ende v then .nichtVerjaehrt else .klageFortsetzungOffen
+      match ende v with
+      | some e => if heute ≤ e then .nichtVerjaehrt else .klageFortsetzungOffen
+      | none => if heute ≤ endeNachAnerkenntnis v then .nichtVerjaehrt else .klageFortsetzungOffen
   | _ => .nichtVerjaehrt
 
 /-! ## § 1502: Verzicht im Voraus und längere Fristen -/
@@ -390,7 +426,8 @@ theorem schadenersatz_klagefrist_ist_frist (s k : Nat) :
     20. November 2026, die Forderung ist am 25. November verjährt. -/
 theorem monatsmodell_ist_grober :
     ABGB.Schadenersatz.verjaehrt ⟨0, some 0, false⟩ 36 = false ∧
-    stand { frist := .schadenersatz, beginn := ⟨2023, 11, 20⟩, klage := some (tagNr 2026 11 25) }
+    stand { frist := .schadenersatz, beginn := ⟨2023, 11, 20⟩, hindernis := .keines,
+            klage := some (tagNr 2026 11 25) }
       (tagNr 2026 12 5) = .verjaehrt := by
   decide
 
@@ -405,14 +442,23 @@ theorem ahg_ohne_hemmung_ist_1489 (v : AHG.Haftung.Verjaehrung) (h10 : v.zehnJah
 theorem klageWirkt_mono {v v' : Sachverhalt} (h : v.Verfeinert v') :
     Grundlagen.Wertung.Wertung.Verfeinert (klageWirkt v) (klageWirkt v') := by
   obtain ⟨hf, hb, ha, hw, hk, hgf, hu⟩ := h
+  have hena : endeNachAnerkenntnis v = endeNachAnerkenntnis v' := by
+    simp [endeNachAnerkenntnis, hf, hb, ha]
   have hende : ende v = ende v' := by
-    simp [ende, endeNachAnerkenntnis, hf, hb, ha, hw]
+    simp [ende, hena, hw]
   unfold klageWirkt
-  rw [← hk, ← hende, ← hu]
+  rw [← hk, ← hende, ← hena, ← hu]
   cases v.klage with
   | none => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
   | some k =>
-    exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hgf
+    cases v.klageUnstatthaft with
+    | true => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    | false =>
+      cases ende v with
+      | some e =>
+        exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hgf
+      | none =>
+        exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hgf
 
 /-- **Satz (bestimmt bleibt bestimmt, `klageWirkt`, AP 177).** -/
 theorem klageWirkt_bestimmt_bleibt {v v' : Sachverhalt} (h : v.Verfeinert v')
@@ -427,19 +473,29 @@ theorem klageWirkt_offen_nie_ja (v : Sachverhalt) (ho : v.klageGehoerigFortgeset
   cases v.klage with
   | none => simp
   | some k =>
-    rw [ho]
-    cases h : (decide (k ≤ ende v) && !v.klageUnstatthaft) <;>
-      simp [h, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+    cases v.klageUnstatthaft with
+    | true => simp
+    | false =>
+      rw [ho]
+      cases ende v with
+      | some e =>
+        cases h : decide (k ≤ e) <;>
+          simp [h, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+      | none =>
+        by_cases hle : k ≤ endeNachAnerkenntnis v <;>
+          simp [hle, Grundlagen.Wertung.Wertung.und]
 
 /-- **Satz (Monotonie von `stand`, AP 177).** -/
 theorem stand_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag) :
     (stand v heute).Verfeinert (stand v' heute) := by
   have hkw := klageWirkt_mono h
   obtain ⟨hf, hb, ha, hw, _, _, _⟩ := h
+  have hena : endeNachAnerkenntnis v = endeNachAnerkenntnis v' := by
+    simp [endeNachAnerkenntnis, hf, hb, ha]
   have hende : ende v = ende v' := by
-    simp [ende, endeNachAnerkenntnis, hf, hb, ha, hw]
+    simp [ende, hena, hw]
   unfold stand Stand.Verfeinert
-  rw [← hende]
+  rw [← hende, ← hena]
   rcases hkw with ho | heq
   · simp [ho]
   · simp [← heq]
@@ -462,7 +518,7 @@ theorem stand_offen_nie_unterbrochen (v : Sachverhalt) (heute : Tag)
   | offen => simp
   | nein =>
     dsimp only
-    split <;> simp
+    cases ende v <;> dsimp only <;> split <;> simp
 
 /-- **Satz (Monotonie von `ausgang`, AP 177).** -/
 theorem ausgang_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
@@ -471,23 +527,41 @@ theorem ausgang_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
       (ausgang v' heute eingewendet verzichtNachEintritt) := by
   have hs := stand_mono h heute
   obtain ⟨hf, hb, ha, hw, _, _, _⟩ := h
+  have hena : endeNachAnerkenntnis v = endeNachAnerkenntnis v' := by
+    simp [endeNachAnerkenntnis, hf, hb, ha]
   have hende : ende v = ende v' := by
-    simp [ende, endeNachAnerkenntnis, hf, hb, ha, hw]
+    simp [ende, hena, hw]
   unfold ausgang Ausgang.Verfeinert
-  rw [← hende]
+  rw [← hende, ← hena]
   rcases hs with ho | heq
   · simp only [ho]
-    by_cases hle : heute ≤ ende v
-    · simp only [hle, ↓reduceIte]
-      have hnv : stand v' heute ≠ .verjaehrt := by
-        unfold stand
-        cases klageWirkt v' <;> simp [← hende, hle]
-      cases hst' : stand v' heute with
-      | verjaehrt => exact absurd hst' hnv
-      | klageFortsetzungOffen => simp
-      | laeuft => simp
-      | durchKlageUnterbrochen => simp
-    · simp [hle]
+    cases he : ende v with
+    | some e =>
+      by_cases hle : heute ≤ e
+      · simp only [hle, ↓reduceIte]
+        have hnv : stand v' heute ≠ .verjaehrt ∧ stand v' heute ≠ .hindernisDauertAn := by
+          unfold stand
+          cases klageWirkt v' <;> simp [← hende, he, hle]
+        cases hst' : stand v' heute with
+        | verjaehrt => exact absurd hst' hnv.1
+        | hindernisDauertAn => exact absurd hst' hnv.2
+        | klageFortsetzungOffen => simp
+        | laeuft => simp
+        | durchKlageUnterbrochen => simp
+      · simp [hle]
+    | none =>
+      by_cases hle : heute ≤ endeNachAnerkenntnis v
+      · simp only [hle, ↓reduceIte]
+        have hnv : stand v' heute ≠ .verjaehrt ∧ stand v' heute ≠ .hindernisDauertAn := by
+          unfold stand
+          cases klageWirkt v' <;> simp [← hende, ← hena, he, hle]
+        cases hst' : stand v' heute with
+        | verjaehrt => exact absurd hst' hnv.1
+        | hindernisDauertAn => exact absurd hst' hnv.2
+        | klageFortsetzungOffen => simp
+        | laeuft => simp
+        | durchKlageUnterbrochen => simp
+      · simp [hle]
   · simp [← heq]
 
 /-- **Satz (bestimmt bleibt bestimmt, `ausgang`, AP 177).** -/
@@ -500,39 +574,84 @@ theorem ausgang_bestimmt_bleibt {v v' : Sachverhalt} (h : v.Verfeinert v') (heut
   · exact absurd ho hb
   · exact heq.symm
 
-/-- Befund (§ 1497): Eine Klage wirkt nur, wenn sie spätestens am Ende der Frist erhoben wurde. -/
+/-- Befund (§ 1497): Eine Klage wirkt nur, wenn sie spätestens am feststehenden Fristende (oder bei
+    fortdauerndem Hindernis spätestens am Ende der Grundfrist) erhoben wurde. -/
 theorem klage_wirkt_nur_rechtzeitig (v : Sachverhalt) (h : klageWirkt v = .ja) :
-    ∃ k, v.klage = some k ∧ k ≤ ende v := by
+    ∃ k, v.klage = some k ∧
+      match ende v with
+      | some e => k ≤ e
+      | none => k ≤ endeNachAnerkenntnis v := by
   unfold klageWirkt at h
   cases hk : v.klage with
   | none => simp [hk] at h
   | some k =>
     simp only [hk] at h
-    by_cases hle : k ≤ ende v
-    · exact ⟨k, rfl, hle⟩
-    · simp [hle, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und] at h
+    cases hu : v.klageUnstatthaft with
+    | true => simp [hu] at h
+    | false =>
+      simp only [hu, Bool.false_eq_true, ↓reduceIte] at h
+      cases he : ende v with
+      | some e =>
+        simp only [he] at h
+        by_cases hle : k ≤ e
+        · exact ⟨k, rfl, hle⟩
+        · simp [hle, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und] at h
+      | none =>
+        simp only [he] at h
+        by_cases hle : k ≤ endeNachAnerkenntnis v
+        · exact ⟨k, rfl, hle⟩
+        · cases hgf : v.klageGehoerigFortgesetzt <;>
+            simp [hle, hgf, Grundlagen.Wertung.Wertung.und] at h
 
-/-- Befund (§ 1497 Satz 1): Verjährt ist nur, wenn keine wirksame Klage vorliegt (`klageWirkt v = .nein`)
-    und das Ende der Frist überschritten ist. -/
+/-- Befund (§ 1497 Satz 1): Verjährt ist nur, wenn keine wirksame Klage vorliegt (`klageWirkt v = .nein`),
+    das Fristende feststeht und überschritten ist. -/
 theorem verjaehrt_nur_ohne_klage (v : Sachverhalt) (heute : Tag) (h : stand v heute = .verjaehrt) :
-    klageWirkt v = .nein ∧ ende v < heute := by
+    klageWirkt v = .nein ∧ ∃ e, ende v = some e ∧ e < heute := by
   unfold stand at h
   cases hkw : klageWirkt v with
   | ja => simp [hkw] at h
   | offen => simp [hkw] at h
   | nein =>
     simp only [hkw] at h
-    by_cases h2 : heute ≤ ende v
-    · simp [h2] at h
-    · exact ⟨rfl, Nat.lt_of_not_le h2⟩
+    cases he : ende v with
+    | none =>
+      simp only [he] at h
+      split at h <;> simp at h
+    | some e =>
+      simp only [he] at h
+      by_cases h2 : heute ≤ e
+      · simp [h2] at h
+      · exact ⟨rfl, e, rfl, Nat.lt_of_not_le h2⟩
 
 /-- Befund: Ist die Forderung am Tag `heute` verjährt, ist sie es an jedem späteren Tag (ohne dass sich
     der Sachverhalt ändert). -/
 theorem verjaehrt_bleibt (v : Sachverhalt) (heute heute' : Tag) (h : heute ≤ heute')
     (hv : stand v heute = .verjaehrt) : stand v heute' = .verjaehrt := by
-  obtain ⟨h1, h2⟩ := verjaehrt_nur_ohne_klage v heute hv
-  have h3 : ¬ heute' ≤ ende v := Nat.not_le.mpr (Nat.lt_of_lt_of_le h2 h)
-  simp [stand, h1, h3]
+  obtain ⟨h1, e, he, h2⟩ := verjaehrt_nur_ohne_klage v heute hv
+  have h3 : ¬ heute' ≤ e := Nat.not_le.mpr (Nat.lt_of_lt_of_le h2 h)
+  simp [stand, h1, he, h3]
+
+/-- Befund (§ 1494 Abs 3): Solange ein Hindernis andauert (`Hindernis.dauertAn`), ist die Forderung nie
+    verjährt (weder in `stand` noch in `ausgang`), auch nach Ablauf der Grundfrist. -/
+theorem dauertAn_nie_verjaehrt (v : Sachverhalt) (heute : Tag) (hd : v.hindernis = .dauertAn) :
+    stand v heute ≠ .verjaehrt ∧
+    ∀ e z, ausgang v heute e z ≠ .verjaehrtUndEingewendet ∧
+      ausgang v heute e z ≠ .verjaehrtNichtEingewendet := by
+  have he : ende v = none := by simp [ende, hd]
+  have hs : stand v heute ≠ .verjaehrt := by
+    unfold stand
+    cases klageWirkt v <;> simp [he]
+    split <;> simp
+  refine ⟨hs, fun e z => ?_⟩
+  unfold ausgang
+  cases hst : stand v heute with
+  | verjaehrt => exact absurd hst hs
+  | hindernisDauertAn => simp
+  | klageFortsetzungOffen =>
+    simp only [he]
+    split <;> simp
+  | laeuft => simp
+  | durchKlageUnterbrochen => simp
 
 /-- Befund (§ 1501): Ohne Einwendung des Schuldners wird die Forderung nie wegen Verjährung abgewiesen. -/
 theorem ohne_einwendung_nie_abgewiesen (v : Sachverhalt) (heute : Tag) (verzicht : Bool) :
@@ -540,7 +659,8 @@ theorem ohne_einwendung_nie_abgewiesen (v : Sachverhalt) (heute : Tag) (verzicht
   unfold ausgang
   split
   · simp
-  · split <;> simp
+  · simp
+  · cases ende v <;> dsimp only <;> split <;> simp
   · simp
 
 /-- Befund (§ 1501): Eine Abweisung wegen Verjährung setzt voraus, dass die Forderung verjährt ist und
@@ -553,26 +673,27 @@ theorem abweisung_braucht_einwendung (v : Sachverhalt) (heute : Tag) (e z : Bool
   · rename_i hs
     refine ⟨hs, ?_⟩
     cases e <;> cases z <;> simp at h ⊢
-  · split at h <;> simp at h
+  · simp at h
+  · split at h <;> split at h <;> simp at h
   · simp at h
 
 /-- Befund (§ 1494 Abs 3): Die Hemmung (Ablaufhemmung) verkürzt die Frist nie. -/
 theorem hemmung_nie_verkuerzt (v : Sachverhalt) (w : Datum) :
-    ende { v with hindernisWegfall := none } ≤ ende { v with hindernisWegfall := some w } := by
-  simp only [ende, endeNachAnerkenntnis]
+    ∃ e0 ew, ende { v with hindernis := .keines } = some e0 ∧
+      ende { v with hindernis := .weggefallen w } = some ew ∧ e0 ≤ ew := by
+  refine ⟨endeNachAnerkenntnis v, max (endeNachAnerkenntnis v) (endeNach 2 w), rfl, rfl, ?_⟩
   exact Nat.le_max_left _ _
 
 /-- Befund (§ 1494 Abs 3): Mit Hemmung endet die Frist nicht vor zwei Jahren nach Wegfall des
     Hindernisses. -/
 theorem hemmung_zwei_jahre (v : Sachverhalt) (w : Datum) :
-    endeNach 2 w ≤ ende { v with hindernisWegfall := some w } := by
-  simp only [ende]
-  exact Nat.le_max_right _ _
+    ∃ ew, ende { v with hindernis := .weggefallen w } = some ew ∧ endeNach 2 w ≤ ew := by
+  exact ⟨max (endeNachAnerkenntnis v) (endeNach 2 w), rfl, Nat.le_max_right _ _⟩
 
 /-- Befund (§ 1497): Ein Anerkenntnis nach dem Ende der Frist (ohne Hemmung) ändert das Fristende nicht:
     es belebt die verjährte Forderung im Modell nicht. -/
 theorem anerkenntnis_nach_ablauf_wirkungslos (v : Sachverhalt) (a : Datum)
-    (h0 : v.anerkenntnisse = []) (hw : v.hindernisWegfall = none)
+    (h0 : v.anerkenntnisse = []) (hw : v.hindernis = .keines)
     (h : endeNach v.frist.jahre v.beginn < a.toTag) :
     ende { v with anerkenntnisse := [a] } = ende v := by
   have : ¬ a.toTag ≤ endeNach v.frist.jahre v.beginn := Nat.not_le.mpr h
@@ -581,9 +702,9 @@ theorem anerkenntnis_nach_ablauf_wirkungslos (v : Sachverhalt) (a : Datum)
 /-- Befund (§ 1497): Ein Anerkenntnis, das spätestens am Endtag abgegeben wird, lässt die Frist neu
     beginnen: Das neue Ende ist `endeNach` ab dem Anerkenntnis. -/
 theorem anerkenntnis_rechtzeitig (v : Sachverhalt) (a : Datum)
-    (hw : v.hindernisWegfall = none)
+    (hw : v.hindernis = .keines)
     (h : a.toTag ≤ endeNach v.frist.jahre v.beginn) :
-    ende { v with anerkenntnisse := [a] } = endeNach v.frist.jahre a := by
+    ende { v with anerkenntnisse := [a] } = some (endeNach v.frist.jahre a) := by
   simp [ende, endeNachAnerkenntnis, hw, h]
 
 /-- Befund (§ 1502): Eine längere als die gesetzliche Frist ist nie wirksam vereinbar. -/
@@ -605,8 +726,8 @@ theorem verzicht_im_voraus_nie_wirksam (g n : Nat) :
     am 5. Dezember 2026 ist verjährt. Wendet der Schuldner nicht ein, spricht das Gericht trotzdem zu
     (§ 1501). -/
 theorem werk_beispiele :
-    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩ }
-    ende v = tagNr 2026 11 20 ∧
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .keines }
+    ende v = some (tagNr 2026 11 20) ∧
     stand v (tagNr 2026 11 20) = .laeuft ∧ stand v (tagNr 2026 11 21) = .verjaehrt ∧
     stand { v with klage := some (tagNr 2026 11 20), klageGehoerigFortgesetzt := .ja }
       (tagNr 2026 12 5) = .durchKlageUnterbrochen ∧
@@ -630,7 +751,7 @@ theorem werk_beispiele :
     `klageWirkt_offen_nie_ja` und `stand_offen_nie_unterbrochen`. -/
 example :
     let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩,
-                             klage := some (tagNr 2026 11 21) }
+                             hindernis := .keines, klage := some (tagNr 2026 11 21) }
     let v' : Sachverhalt := { v with klageGehoerigFortgesetzt := .ja }
     klageWirkt v' = klageWirkt v ∧
     stand v' (tagNr 2026 12 5) = stand v (tagNr 2026 12 5) ∧
@@ -644,7 +765,7 @@ example :
 
 example :
     let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩,
-                             klage := some (tagNr 2026 11 10) }
+                             hindernis := .keines, klage := some (tagNr 2026 11 10) }
     klageWirkt v ≠ .ja ∧ stand v (tagNr 2026 12 5) ≠ .durchKlageUnterbrochen := by
   intro v
   exact ⟨klageWirkt_offen_nie_ja v rfl, stand_offen_nie_unterbrochen v _ rfl⟩
@@ -655,13 +776,30 @@ example :
     das Recht eines Minderjährigen ohne Vertreter, der am 1. Jänner 2026 handlungsfähig wird, hält die
     Frist bis 1. Jänner 2028 offen. -/
 theorem anerkenntnis_beispiele :
-    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩ }
-    ende { v with anerkenntnisse := [⟨2026, 9, 15⟩] } = tagNr 2029 9 15 ∧
-    ende { v with anerkenntnisse := [⟨2026, 12, 1⟩] } = tagNr 2026 11 20 ∧
-    ende { v with anerkenntnisse := [⟨2025, 5, 3⟩, ⟨2028, 5, 3⟩] } = tagNr 2031 5 3 ∧
-    ende { v with hindernisWegfall := some ⟨2026, 1, 1⟩ } = tagNr 2028 1 1 ∧
-    ende { v with hindernisWegfall := some ⟨2023, 12, 1⟩ } = tagNr 2026 11 20 ∧
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .keines }
+    ende { v with anerkenntnisse := [⟨2026, 9, 15⟩] } = some (tagNr 2029 9 15) ∧
+    ende { v with anerkenntnisse := [⟨2026, 12, 1⟩] } = some (tagNr 2026 11 20) ∧
+    ende { v with anerkenntnisse := [⟨2025, 5, 3⟩, ⟨2028, 5, 3⟩] } = some (tagNr 2031 5 3) ∧
+    ende { v with hindernis := .weggefallen ⟨2026, 1, 1⟩ } = some (tagNr 2028 1 1) ∧
+    ende { v with hindernis := .weggefallen ⟨2023, 12, 1⟩ } = some (tagNr 2026 11 20) ∧
     stand { v with anerkenntnisse := [⟨2026, 9, 15⟩] } (tagNr 2026 12 5) = .laeuft := by
+  decide
+
+/-- Beispiele zu `Hindernis.dauertAn` (§ 1494 Abs 3, beidseitig um das Ende der Grundfrist):
+    Bis einschließlich 20. November 2026 läuft die Frist ohnehin (`.laeuft`, `.nichtVerjaehrt`);
+    ab 21. November 2026 steht das Ende wegen des fortdauernden Hindernisses nicht fest (`ende = none`,
+    `stand = .hindernisDauertAn`, `ausgang = .hindernisDauertAn`), nie still `.verjaehrt`. Eine
+    Klage in der Grundfrist wirkt (bei gehöriger Fortsetzung), eine Klage danach bleibt offen. -/
+theorem hindernis_dauertAn_beidseitig :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .dauertAn }
+    ende v = none ∧
+    stand v (tagNr 2026 11 20) = .laeuft ∧
+    ausgang v (tagNr 2026 11 20) true false = .nichtVerjaehrt ∧
+    stand v (tagNr 2026 11 21) = .hindernisDauertAn ∧
+    ausgang v (tagNr 2026 11 21) true false = .hindernisDauertAn ∧
+    klageWirkt { v with klage := some (tagNr 2026 11 20), klageGehoerigFortgesetzt := .ja } = .ja ∧
+    klageWirkt { v with klage := some (tagNr 2026 11 21), klageGehoerigFortgesetzt := .ja } = .offen ∧
+    klageWirkt { v with klage := some (tagNr 2026 11 21), klageGehoerigFortgesetzt := .nein } = .nein := by
   decide
 
 /-- Beispiele: Dreißig Jahre für andere Rechte, drei Jahre für Annuitäten und Schadenersatz;
