@@ -7,7 +7,7 @@ import AustrianLawLean.AVG.Fristen
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 39 (`NOR40138037`), Art. 2 § 39b (`NOR40269862`).
 
-§ 39 AlVG gibt Personen mit einer Altersteilzeitvereinbarung nach § 27, die vor dem 1. Jänner 2013 wirksam geworden ist, ein Übergangsgeld in Höhe des Arbeitslosengeldes, wenn sie nach dem Ende des Dienstverhältnisses arbeitslos sind und wegen geänderter pensionsrechtlicher Voraussetzungen noch keine Pensionsleistung erhalten; die regionale Geschäftsstelle kann sie für eine bestimmte Zeit von der ständigen Arbeitsbereitschaft befreien. § 39b AlVG gibt Personen mit bescheidmäßig festgestelltem Rechtsanspruch auf berufliche Rehabilitation (§ 253e ASVG) das Umschulungsgeld: Anspruchsbeginn nach vier Wochen, Höhe (Arbeitslosengeld in der Planung, um 22 vH erhöhter Grundbetrag ab der ersten Maßnahme, Mindestbetrag), Mitwirkungspflicht mit der Sanktion des § 10 Abs 1 Z 2, die ausgeschlossenen Bestimmungen und die Valorisierung. Die Verweise auf Bestimmungen des Abschnitts 1 (etwa § 23 Abs 6, § 10) sind nicht nachgebildet; das Arbeitslosengeld selbst steht im Modul `AlVG.Arbeitslosengeld`, die übrigen Module des Pakets 1 (Zumutbarkeit, Sanktionen, Pensionsleistungen, Altersteilzeitgeld) sind auf diesem Stand nicht vorhanden und hier nur im Text genannt.
+§ 39 AlVG gibt Personen mit einer Altersteilzeitvereinbarung nach § 27, die vor dem 1. Jänner 2013 wirksam geworden ist, ein Übergangsgeld in Höhe des Arbeitslosengeldes, wenn sie nach dem Ende des Dienstverhältnisses arbeitslos sind und wegen geänderter pensionsrechtlicher Voraussetzungen noch keine Pensionsleistung erhalten; die regionale Geschäftsstelle kann sie für eine bestimmte Zeit von der ständigen Arbeitsbereitschaft befreien. § 39b AlVG gibt Personen mit bescheidmäßig festgestelltem Rechtsanspruch auf berufliche Rehabilitation (§ 253e ASVG) das Umschulungsgeld: Anspruchsbeginn nach vier Wochen, Höhe (Arbeitslosengeld in der Planung, um 22 vH erhöhter Grundbetrag ab der ersten Maßnahme, Mindestbetrag), Mitwirkungspflicht mit der Sanktion des § 10 Abs 1 Z 2, die ausgeschlossenen Bestimmungen und die Valorisierung. Die Verweise auf Bestimmungen des Abschnitts 1 (etwa § 23 Abs 6, § 10) sind nicht nachgebildet; das Arbeitslosengeld selbst steht im Modul `AlVG.Arbeitslosengeld`, die übrigen Module des Pakets 1 (Zumutbarkeit, Sanktionen, Pensionsleistungen, Altersteilzeitgeld) gehören zum AlVG-Paket 1 und sind hier weder importiert noch verlinkt; sie werden nur im Text genannt.
 
 Zitate:
 * **Art. 2 § 39 AlVG:**
@@ -56,10 +56,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 39 Abs 1 Satz 1 verlangt eine Altersteilzeitvereinbarung „im Sinne des § 27“; Satz 2 sagt, dass der Anspruch auch besteht, wenn der Arbeitgeber „nur deshalb“ kein Altersteilzeitgeld erhalten hat, weil das Entgelt die Höchstbeitragsgrundlage überschritten hat. Fehlt das Altersteilzeitgeld aus einem anderen Grund, sagt der Text nichts; das Modell gibt dann `offen` (`UebergangsgeldUmschulungsgeld.satz2_unerheblich`, `UebergangsgeldUmschulungsgeld.anderer_grund_offen`).
 * § 39 Abs 1 Satz 3 bis 5: Ob die Befreiung von der Arbeitsbereitschaft die Wirkung der Festlegung ist oder schon der Umstand fehlender Aussicht, sagt der Text nicht; das Modell lässt die Wirkung erst mit der Festlegung der Geschäftsstelle eintreten. Satz 5 sagt „hat festzulegen“; das Modell führt die Pflicht der Geschäftsstelle als Wertung (`UebergangsgeldUmschulungsgeld.festlegung_beispiele`).
-* § 39b Abs 1 Satz 1: „längstens bis zum Monatsende nach Beendigung der letzten Maßnahme“: Das Modell liest den Monat, in dem die letzte Maßnahme endet; die Lesart „Ende des folgenden Monats“ gäbe einen späteren Endtag (`UebergangsgeldUmschulungsgeld.monatsende_beispiele`).
+* § 39b Abs 1 Satz 1: „bis zur Beendigung dieser Maßnahmen, längstens bis zum Monatsende nach Beendigung der letzten Maßnahme“: „längstens“ ist eine Obergrenze; das Modell gibt für die Tage nach dem Ende der letzten Maßnahme bis zu dieser Obergrenze `offen`, nicht `ja`. Es liest den Monat, in dem die letzte Maßnahme endet; die Lesart „Ende des folgenden Monats“ gäbe einen späteren Endtag (`UebergangsgeldUmschulungsgeld.monatsende_beispiele`).
 * § 39b Abs 1 Satz 2: Eine Geltendmachung vor der Feststellung des Pensionsversicherungsträgers erwähnt der Text nicht; das Modell lässt den Anspruch ab der Feststellung beginnen. Die Vier-Wochen-Frist läuft im Verfahren vor dem Arbeitsmarktservice und wird nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben (`UebergangsgeldUmschulungsgeld.beginn_beispiele`).
 * § 39b Abs 1 Satz 3: „bis zur neuerlichen Entscheidung“: Das Modell lässt den Anspruch am Tag der Entscheidung enden (letzter Anspruchstag ist der Vortag).
 * § 39b Abs 3 Satz 4: „auch dann“ ist eine hinreichende Bedingung; für andere Fälle gilt § 10 Abs 3 unverändert, das Modell gibt dann `offen`, nicht `nein` (`UebergangsgeldUmschulungsgeld.beruecksichtigung_beispiele`).
+* § 39b Abs 4 Satz 1: „mindestens jedoch in der Höhe eines Dreißigstels des monatlichen Existenzminimums“ steht im Satzteil zur Teilnahme; das Modell wendet den Mindestbetrag nur in der Stufe der Teilnahme an (nicht in der Planungsphase und nicht nach Satz 3; Satz 2 behält die bisherige Höhe, also auch den bisherigen Mindestbetrag); die Gegenlesart bezöge ihn auf den ganzen Satz (`UebergangsgeldUmschulungsgeld.mindestbetrag_greift`).
+* § 39b Abs 6 Satz 1: Die Valorisierung vervielfacht nur den um 22 vH erhöhten Grundbetrag, nicht die Familienzuschläge und nicht den Mindestbetrag; der Anpassungsfaktor ist der für das Jahr wirksame (Eingabe, in Tausendsteln), in den Jahren 2026 und 2027 gilt der Faktor 1 (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`).
 * § 39b Abs 4 Satz 1: „in der Höhe des Arbeitslosengeldes“: Das Modell rechnet Grundbetrag und Familienzuschläge zusammen. „Kaufmännisch gerundet auf einen Cent“ bezieht das Modell auf den Gesamtbetrag am Ende (`UebergangsgeldUmschulungsgeld.hoehe_beispiele`).
 * § 39b Abs 6 Satz 1: Eine Rundung des vervielfachten Betrags nennt der Text nicht; das Modell gibt das Ergebnis in Tausendstel Cent (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`). Der Anpassungsfaktor (§ 108f ASVG) ist Eingabe.
 
@@ -76,7 +78,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 253 Mutanten, 205 gültig, 201 getötet, 4 überlebt, 48 ungültig (Fehler in einer Definition). Die Tabelle `ausgeschlosseneStellen` ist in `ausschluss_tabelle` ein zweites Mal aus dem Wortlaut abgeschrieben und bindet so jede Zahl und Teilbezeichnung. Sätze ohne brechenden Mutanten: `uebergangsgeld_wie_arbeitslosengeld`, `monatsende_beispiele`; Definitionen ohne gültigen Mutanten: `uebergangsgeldTag`, `wiederVerfuegbarkeitGeboten`, `monatsende`, `nichtAnzuwenden`; alle von Hand mutiert (Betrag plus 1, Wertung verneint, Tag auf 28 gesetzt, Monat plus 1, „alle“ statt „irgendeine“): getötet. Definitionen ohne Killer: keine. Überlebende: `befreiungZulaessig`, `abweichungZulaessig`, `beruecksichtigungswuerdigNachSatz4`, Argumente von `Wertung.und` vertauscht: gleichwertig, weil `Wertung.und` kommutativ ist; `erhoehterBetrag`, 150 zu 151: gleichwertig, weil der Zähler vor der Rundung immer gerade ist (366 mal Grundbetrag plus 300 mal Zuschläge bzw. 10 mal Existenzminimum), die beiden Rundungen sich nur bei einem Zähler mit Rest 149 modulo 300 unterscheiden würden.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 256 Mutanten, 209 gültig, 204 getötet, 5 überlebt, 47 ungültig (Fehler in einer Definition). Die Tabelle `ausgeschlosseneStellen` ist in `ausschluss_tabelle` ein zweites Mal aus dem Wortlaut abgeschrieben und bindet so jede Zahl und Teilbezeichnung; große Eingaben (`hoehe_grosse_eingaben`) binden die Zahlen von `erhoehterBetragMit`. Sätze ohne brechenden Mutanten: `uebergangsgeld_wie_arbeitslosengeld`, `monatsende_beispiele`; Definitionen ohne gültigen Mutanten: `uebergangsgeldTag`, `wiederVerfuegbarkeitGeboten`, `monatsende`, `nichtAnzuwenden`; alle von Hand mutiert (Betrag plus 1, Wertung verneint, Tag auf 28 gesetzt, „alle“ statt „irgendeine“): getötet. Definitionen ohne Killer: keine. Überlebende: `befreiungZulaessig`, `anspruchAm`, `abweichungZulaessig`, `beruecksichtigungswuerdigNachSatz4`, Argumente von `Wertung.und` vertauscht: gleichwertig, weil `Wertung.und` kommutativ ist; `erhoehterBetragMit`, 150000 zu 150001: gleichwertig, weil der Zähler vor der Rundung immer gerade ist (366 mal Grundbetrag mal Faktor plus 300000 mal Zuschläge bzw. 10000 mal Existenzminimum, dazu 150000), die beiden Rundungen sich nur bei einem Zähler mit Rest 149999 modulo 300000 unterscheiden würden.
 
 ## Nicht modelliert
 
@@ -279,23 +281,24 @@ structure Umschulung where
   neueEntscheidung : Option Datum
   deriving Repr
 
-/-- Abs 1 Satz 1 und 3: Das Umschulungsgeld gebührt ab dem Beginn bis zur Beendigung der Maßnahmen, längstens bis zum Monatsende nach der letzten
-    Maßnahme (Lesart: Monat der Beendigung); gelangt das Arbeitsmarktservice zur begründeten Auffassung, dass die Realisierbarkeit fehlt, gebührt es bis
+/-- Abs 1 Satz 1 und 3: Das Umschulungsgeld gebührt ab dem Beginn bis zur Beendigung der Maßnahmen, „längstens“ bis zum Monatsende nach der letzten
+    Maßnahme (Lesart: Monat der Beendigung). „Längstens“ ist eine Obergrenze: Die Tage nach dem Ende der letzten Maßnahme bis zu dieser Obergrenze sind
+    `offen` (sie müssen nicht gebühren), danach `nein`; gelangt das Arbeitsmarktservice zur begründeten Auffassung, dass die Realisierbarkeit fehlt, gebührt es bis
     zur neuerlichen Entscheidung (ohne den Tag der Entscheidung). Die Bereitschaft ist Wertung.
     @key art2p39b/abs1/satz1, art2p39b/abs1/satz3 -/
 def anspruchAm (u : Umschulung) (beginn tag : Datum) : Wertung :=
   if u.feststellung = false || Datum.lt tag beginn then .nein
   else
-    let zeit : Bool :=
+    let zeit : Wertung :=
       if u.realisierbarkeitFehlt then
         match u.neueEntscheidung with
-        | some e => Datum.lt tag e
-        | none => true
+        | some e => Wertung.ofBool (Datum.lt tag e)
+        | none => .ja
       else
         match u.letzteMassnahmeEnde with
-        | some e => Datum.le tag (monatsende e)
-        | none => true
-    if zeit then u.bereit else .nein
+        | some e => if Datum.le tag e then .ja else if Datum.le tag (monatsende e) then .offen else .nein
+        | none => .ja
+    Wertung.und zeit u.bereit
 
 /-- Beispiel: Maßnahmen laufen noch, Bereitschaft vorhanden. -/
 def beispielUmschulung : Umschulung :=
@@ -304,8 +307,11 @@ def beispielUmschulung : Umschulung :=
 theorem anspruch39b_beispiele :
     anspruchAm beispielUmschulung ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
     anspruchAm beispielUmschulung ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein ∧
-    -- letzte Maßnahme endet am 10. 6. 2026: Anspruch bis 30. 6. 2026
-    anspruchAm { beispielUmschulung with letzteMassnahmeEnde := some ⟨2026, 6, 10⟩ } ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ = .ja ∧
+    -- letzte Maßnahme endet am 10. 6. 2026: bis dahin ja, danach bis zur Obergrenze 30. 6. 2026 offen, dann nein
+    anspruchAm { beispielUmschulung with letzteMassnahmeEnde := some ⟨2026, 6, 10⟩ } ⟨2026, 3, 1⟩ ⟨2026, 6, 10⟩ = .ja ∧
+    anspruchAm { beispielUmschulung with letzteMassnahmeEnde := some ⟨2026, 6, 10⟩ } ⟨2026, 3, 1⟩ ⟨2026, 6, 11⟩ = .offen ∧
+    anspruchAm { beispielUmschulung with letzteMassnahmeEnde := some ⟨2026, 6, 10⟩ } ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩ = .offen ∧
+    anspruchAm { beispielUmschulung with letzteMassnahmeEnde := some ⟨2026, 6, 10⟩, bereit := .nein } ⟨2026, 3, 1⟩ ⟨2026, 6, 20⟩ = .nein ∧
     anspruchAm { beispielUmschulung with letzteMassnahmeEnde := some ⟨2026, 6, 10⟩ } ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ = .nein ∧
     -- ohne Feststellung kein Anspruch; Bereitschaft nein oder offen
     anspruchAm { beispielUmschulung with feststellung := false } ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ = .nein ∧
@@ -381,35 +387,55 @@ inductive Stufe where
   | nachPflichtverletzung
   deriving DecidableEq, Repr
 
+/-- Abs 4 Satz 1 mit Abs 6 Satz 1: Der Betrag je Tag ab der Teilnahme, wenn der um 22 vH erhöhte Grundbetrag mit dem Anpassungsfaktor (in Tausendsteln)
+    vervielfacht wird; die Familienzuschläge und der Mindestbetrag werden nicht vervielfacht. Gerechnet in Dreihunderttausendsteln Cent und am Ende
+    kaufmännisch auf einen Cent gerundet.
+    @key art2p39b/abs4/satz1, art2p39b/abs6/satz1 -/
+def erhoehterBetragMit (grundbetrag zuschlaege existenzminimum faktorTausendstel : Nat) : Nat :=
+  (max (366 * grundbetrag * faktorTausendstel + 300000 * zuschlaege) (10000 * existenzminimum) + 150000) / 300000
+
+/-- Abs 6 Satz 2: In den Jahren 2026 und 2027 erfolgt keine Valorisierung mit dem Anpassungsfaktor (der Faktor ist dann 1, in Tausendsteln 1000);
+    sonst gilt der für das Jahr wirksame Anpassungsfaktor (Eingabe, in Tausendsteln).
+    @key art2p39b/abs6/satz2 -/
+def anpassungsfaktor (jahr faktorTausendstel : Nat) : Nat := if jahr = 2026 || jahr = 2027 then 1000 else faktorTausendstel
+
 /-- Abs 4 Satz 1: Der um 22 vH erhöhte Grundbetrag des Arbeitslosengeldes zuzüglich der Familienzuschläge, mindestens ein Dreißigstel des monatlichen
     Existenzminimums nach § 291a Abs 2 Z 1 EO, kaufmännisch auf einen Cent gerundet (Tagesbetrag in Cent; gerechnet in Dreihundertsteln Cent und am Ende
-    gerundet).
-    @key art2p39b/abs4/satz1 -/
+    gerundet); ohne Valorisierung (Faktor 1). -/
 def erhoehterBetrag (grundbetrag zuschlaege existenzminimum : Nat) : Nat :=
-  (max (3 * (122 * grundbetrag + 100 * zuschlaege)) (10 * existenzminimum) + 150) / 300
+  erhoehterBetragMit grundbetrag zuschlaege existenzminimum 1000
 
 /-- Abs 4: Das Umschulungsgeld je Tag nach der Stufe: Satz 1 in der Planung die Höhe des Arbeitslosengeldes (Grundbetrag und Familienzuschläge), ab der
     Teilnahme der erhöhte Betrag; Satz 2 weiterhin die bisherige Höhe; Satz 3 nach der Pflichtverletzung nur die Höhe des Arbeitslosengeldes.
     @key art2p39b/abs4/satz2, art2p39b/abs4/satz3 -/
-def umschulungsgeldTag (s : Stufe) (grundbetrag zuschlaege existenzminimum bisherigeHoehe : Nat) : Nat :=
+def umschulungsgeldTag (s : Stufe) (grundbetrag zuschlaege existenzminimum bisherigeHoehe jahr faktorTausendstel : Nat) : Nat :=
   match s with
   | .auswahlPlanung => grundbetrag + zuschlaege
-  | .teilnahme => erhoehterBetrag grundbetrag zuschlaege existenzminimum
+  | .teilnahme => erhoehterBetragMit grundbetrag zuschlaege existenzminimum (anpassungsfaktor jahr faktorTausendstel)
   | .ohnePflichtverletzungUnterbrochen => bisherigeHoehe
   | .nachPflichtverletzung => grundbetrag + zuschlaege
 
 theorem hoehe_beispiele :
     -- Grundbetrag 3 000, Zuschläge 100, Existenzminimum 100 000 (ein Dreißigstel: 3 333,3)
-    umschulungsgeldTag .auswahlPlanung 3000 100 100000 0 = 3100 ∧
+    umschulungsgeldTag .auswahlPlanung 3000 100 100000 0 2026 1000 = 3100 ∧
     -- 1,22 mal 3 000 = 3 660, dazu 100 = 3 760
-    umschulungsgeldTag .teilnahme 3000 100 100000 0 = 3760 ∧
-    umschulungsgeldTag .nachPflichtverletzung 3000 100 100000 3760 = 3100 ∧
-    umschulungsgeldTag .ohnePflichtverletzungUnterbrochen 3000 100 100000 3760 = 3760 ∧
-    umschulungsgeldTag .ohnePflichtverletzungUnterbrochen 3000 100 100000 3100 = 3100 ∧
+    umschulungsgeldTag .teilnahme 3000 100 100000 0 2026 1000 = 3760 ∧
+    umschulungsgeldTag .nachPflichtverletzung 3000 100 100000 3760 2026 1000 = 3100 ∧
+    umschulungsgeldTag .ohnePflichtverletzungUnterbrochen 3000 100 100000 3760 2026 1000 = 3760 ∧
+    umschulungsgeldTag .ohnePflichtverletzungUnterbrochen 3000 100 100000 3100 2026 1000 = 3100 ∧
     -- kaufmännische Rundung: 1,22 mal 3 001 = 3 661,22, gerundet 3 661; 1,22 mal 3 002 = 3 662,44, gerundet 3 662
     erhoehterBetrag 3001 0 0 = 3661 ∧ erhoehterBetrag 3002 0 0 = 3662 ∧
     -- Rundung bei genau einem halben Cent: 1,22 mal 3 025 = 3 690,50, gerundet 3 691
     erhoehterBetrag 3025 0 0 = 3691 := by
+  decide
+
+/-- Große Eingaben binden die Zahlen der Rechnung: Zuschläge und Mindestbetrag gehen mit ihrem Gewicht ein, die Rundung auf den Cent ist genau. -/
+theorem hoehe_grosse_eingaben :
+    erhoehterBetragMit 0 300000 0 1000 = 300000 ∧ erhoehterBetragMit 0 300001 0 1000 = 300001 ∧ erhoehterBetragMit 0 299999 0 1000 = 299999 ∧
+    -- Mindestbetrag 2 985 hat ein Dreißigstel von genau 99,5, gerundet 100
+    erhoehterBetragMit 0 0 2985 1000 = 100 ∧ erhoehterBetragMit 0 0 2984 1000 = 99 ∧
+    -- der Grundbetrag mit Faktor: 3 000 mal 1,22 mal 1,5 = 5 490
+    erhoehterBetragMit 3000 0 0 1500 = 5490 := by
   decide
 
 /-- Der Mindestbetrag greift: Liegt der erhöhte Betrag unter einem Dreißigstel des Existenzminimums, gilt dieses; gleich hoch bleibt es beim Betrag. -/
@@ -484,17 +510,11 @@ theorem paragraph12_beispiele :
     paragraph12Abs1Z1Anzuwenden false true = true ∧ paragraph12Abs1Z1Anzuwenden false false = true := by
   decide
 
-/-- Abs 6: Der um 22 vH erhöhte Grundbetrag ist für die Dauer der Teilnahme an Maßnahmen jährlich mit Wirksamkeit ab 1. Jänner mit dem
-    Anpassungsfaktor des Kalenderjahres (§ 108f ASVG; in Tausendsteln, Eingabe) zu vervielfachen; in den Jahren 2026 und 2027 erfolgt keine Valorisierung.
-    Das Ergebnis steht in Tausendstel Cent.
-    @key art2p39b/abs6/satz1, art2p39b/abs6/satz2 -/
-def valorisiert (erhoehterGrundbetrag jahr faktorTausendstel : Nat) : Nat :=
-  if jahr = 2026 || jahr = 2027 then erhoehterGrundbetrag * 1000 else erhoehterGrundbetrag * faktorTausendstel
-
 theorem valorisierung_beispiele :
-    -- 2025 und 2028 mit Faktor 1,033, 2026 und 2027 ohne Valorisierung
-    valorisiert 3760 2025 1033 = 3760 * 1033 ∧ valorisiert 3760 2026 1033 = 3760 * 1000 ∧
-    valorisiert 3760 2027 1033 = 3760 * 1000 ∧ valorisiert 3760 2028 1033 = 3760 * 1033 := by
+    anpassungsfaktor 2025 1033 = 1033 ∧ anpassungsfaktor 2026 1033 = 1000 ∧ anpassungsfaktor 2027 1033 = 1000 ∧ anpassungsfaktor 2028 1033 = 1033 ∧
+    -- 2025 und 2028 mit Faktor 1,033, 2026 und 2027 ohne Valorisierung (nur der Grundbetrag wird vervielfacht)
+    erhoehterBetragMit 3000 0 0 1033 = 3781 ∧ erhoehterBetragMit 3000 0 0 1000 = 3660 ∧
+    erhoehterBetragMit 3000 100 0 1033 = 3881 ∧ erhoehterBetragMit 3000 100 0 (anpassungsfaktor 2026 1033) = 3760 := by
   decide
 
 end AustrianLawLean.AlVG.UebergangsgeldUmschulungsgeld

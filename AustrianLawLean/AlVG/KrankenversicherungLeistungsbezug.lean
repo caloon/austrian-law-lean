@@ -77,12 +77,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 40 Abs 2 Satz 1: Nach dem Text sind Bezieher von Bildungsteilzeitgeld entweder beim Träger ihres Arbeitsverhältnisses versichert oder haben, wenn sie von der Krankenversicherung ausgenommen sind, Anspruch auf Leistungen der betrieblichen Gesundheitseinrichtung; eine dritte Lage nennt er nicht. Das Modell kennt deshalb nur diese beiden (`KrankenversicherungLeistungsbezug.traeger_beispiele`).
-* § 40 Abs 3: Die Nachwirkung bezieht sich auf die Leistungen nach § 6 Abs 1 Z 1 bis 3 und 7 bis 9, nicht auf Z 4 und 5. Das Modell gibt für Z 4 und 5 keine Nachwirkung nach diesem Absatz (`KrankenversicherungLeistungsbezug.nachwirkung_beispiele`). „Längstens sechs Wochen“ zählt es als 42 Tage ohne Verschiebung (Höchstdauer, kein § 33 Abs 2 AVG).
+* § 40 Abs 3: Die Nachwirkung bezieht sich auf die Leistungen nach § 6 Abs 1 Z 1 bis 3 und 7 bis 9, nicht auf Z 4 und 5. Das Modell gibt für Z 4 und 5 „nicht erfasst“ (`none`), nicht null Tage (`KrankenversicherungLeistungsbezug.nachwirkung_beispiele`). „Längstens sechs Wochen“ zählt es als 42 Tage ohne Verschiebung (Höchstdauer, kein § 33 Abs 2 AVG).
 * § 40a Satz 2: „Dies gilt ebenso“ lässt offen, ob für Bezieher von Weiterbildungsgeld oder Bildungsteilzeitgeld ebenfalls die Teilnahme an einer der Maßnahmen des Satzes 1 verlangt ist. Das Modell gibt mit Teilnahme `ja`, ohne `offen` (`KrankenversicherungLeistungsbezug.ausbildung_beispiele`).
 * § 41 Abs 1 Satz 2 sagt, anders als Satz 1 und Satz 3, nichts über den Zusatzbetrag nach § 20 Abs 6; das Modell nimmt den Leistungsbezug als gegebene Eingabe.
 * § 41 Abs 1 Satz 2: Eine Rundung der um 80 vH erhöhten Leistung nennt der Text nicht; das Modell rechnet in Hundertstel Cent (`KrankenversicherungLeistungsbezug.wochengeld_beispiele`).
 * § 41 Abs 3: Der Text sagt nicht, wer die Leistung in den ersten drei Tagen zahlt, sondern nur, dass die bisher bezogene Leistung gebührt; § 42 Abs 2 Satz 1 spricht vom Krankengeld „ab dem vierten Tag“. Das Modell unterscheidet die Tage 1 bis 3 und ab 4 (`KrankenversicherungLeistungsbezug.anspruch_am_tag_beispiele`).
-* § 41 Abs 5 und 6: Ob der Krankengeldbezug „im Anschluss an Arbeitslosengeld oder Notstandshilfe“ und in den genannten Monaten liegt, ist Eingabe; unter 47 (Abs 5) bzw. 32 Tagen (Abs 6) gibt es keine Einmalzahlung nach diesen Absätzen.
+* § 41 Abs 5 und 6: Ob der Krankengeldbezug „im Anschluss an Arbeitslosengeld oder Notstandshilfe“ liegt, ist Eingabe; die „Monate“ sind gerechnet: Das Modell zählt nur die Bezugstage im Fenster (September bis November 2020, November bis Dezember 2021). Die Gegenlesart zählte alle Bezugstage, wenn der Bezug im Fenster liegt. Unter 47 (Abs 5) bzw. 32 Tagen (Abs 6) gibt es keine Einmalzahlung nach diesen Absätzen (`KrankenversicherungLeistungsbezug.einmalzahlung_beispiele`).
+* § 41 Abs 1 Satz 3: Das Modell rechnet den Arbeitsverdienst nach dem Text (Kinderbetreuungsgeld bis zum Höchstbetrag nach § 162 Abs 3a Z 2 ASVG, bei Leistungen nach diesem Bundesgesetz ohne Zusatzbetrag); wie das ASVG daraus das Wochengeld rechnet (§ 162 Abs 3 ASVG), steht nicht in diesem Text, das Modell setzt den Arbeitsverdienst als Tagesbetrag mal 100 an (Hundertstel Cent, Annahme) und nimmt „günstiger“ als den höheren Betrag (`KrankenversicherungLeistungsbezug.wochengeld_nh_beispiele`).
 * § 42 Abs 2 Satz 2: Eine Rundung des Zwölftels nennt der Text nicht; das Modell rundet ab. Der Ausgleich nach Satz 3 gleicht den Rest aus (`KrankenversicherungLeistungsbezug.ausgleich_schliesst`).
 * § 43a Abs 1: Die Zahlung „bis spätestens Ende Feber des darauffolgenden Jahres“ ist ein Zahlungstermin zwischen Rechtsträgern, keine Frist im Verfahren; ein freier Tag verschiebt ihn nicht (kein § 33 Abs 2 AVG).
 
@@ -101,7 +102,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 155 Mutanten, 139 gültig, 139 getötet, 0 überlebt, 16 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: `beitragsgrundlage_ist_leistung`; Definitionen ohne gültigen Mutanten: `beitragsgrundlageUnfall` (reicht den Betrag nur weiter); von Hand mutiert (Betrag plus 1): getötet. Definitionen ohne Killer: keine.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 186 Mutanten, 168 gültig, 168 getötet, 0 überlebt, 18 ungültig (Fehler in einer Definition). Die Ränder der Fenster der Einmalzahlungen (September bis November 2020, November bis Dezember 2021) sind in `einmalzahlung_beispiele` mit Schwellenfällen gebunden. Sätze ohne brechenden Mutanten: `beitragsgrundlage_ist_leistung`; Definitionen ohne gültigen Mutanten: `beitragsgrundlageUnfall` (reicht den Betrag nur weiter); von Hand mutiert (Betrag plus 1): getötet. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -221,17 +222,17 @@ def nachwirkungsleistung : Leistung → Bool
 
 /-- Abs 3: Zwischen dem Ende der Anspruchsberechtigung auf Leistungen der Krankenversicherung und dem Beginn (Wiederbeginn) des Anspruchs auf eine dieser
     Leistungen sind die Bezieher bei fehlender Schutzfrist nach § 122 Abs 2 Z 2 ASVG für längstens sechs Wochen (42 Tage) wie während der Schutzfrist
-    krankenversichert. Das Ergebnis ist die Zahl der Tage der Lücke, die erfasst sind.
+    krankenversichert. Das Ergebnis ist die Zahl der Tage der Lücke, die erfasst sind; `none`, wenn die Leistung vom Absatz nicht erfasst ist.
     @key art2p40/abs3 -/
-def nachwirkungTage (l : Leistung) (lueckeTage : Nat) (schutzfristNachAsvg : Bool) : Nat :=
-  if nachwirkungsleistung l && !schutzfristNachAsvg then min lueckeTage 42 else 0
+def nachwirkungTage (l : Leistung) (lueckeTage : Nat) (schutzfristNachAsvg : Bool) : Option Nat :=
+  if nachwirkungsleistung l then (if schutzfristNachAsvg then some 0 else some (min lueckeTage 42)) else none
 
 theorem nachwirkung_beispiele :
-    nachwirkungTage .arbeitslosengeld 41 false = 41 ∧ nachwirkungTage .arbeitslosengeld 42 false = 42 ∧
-    nachwirkungTage .arbeitslosengeld 43 false = 42 ∧ nachwirkungTage .arbeitslosengeld 0 false = 0 ∧
-    nachwirkungTage .arbeitslosengeld 30 true = 0 ∧
-    nachwirkungTage .weiterbildungsgeld 30 false = 0 ∧ nachwirkungTage .bildungsteilzeitgeld 30 false = 0 ∧
-    nachwirkungTage .umschulungsgeld 100 false = 42 ∧ nachwirkungTage .pensionsvorschuss 10 false = 10 := by
+    nachwirkungTage .arbeitslosengeld 41 false = some 41 ∧ nachwirkungTage .arbeitslosengeld 42 false = some 42 ∧
+    nachwirkungTage .arbeitslosengeld 43 false = some 42 ∧ nachwirkungTage .arbeitslosengeld 0 false = some 0 ∧
+    nachwirkungTage .arbeitslosengeld 30 true = some 0 ∧
+    nachwirkungTage .weiterbildungsgeld 30 false = none ∧ nachwirkungTage .bildungsteilzeitgeld 30 false = none ∧
+    nachwirkungTage .umschulungsgeld 100 false = some 42 ∧ nachwirkungTage .pensionsvorschuss 10 false = some 10 := by
   decide
 
 /-! ## § 40a: Unfallversicherung -/
@@ -318,15 +319,36 @@ theorem wochengeld_beispiele :
     wochengeld .weiterbildungsgeld 5000 none = 900000 ∧ wochengeld .bildungsteilzeitgeld 5000 none = 900000 := by
   decide
 
-/-- Satz 3: Ist es für Bezieherinnen einer Notstandshilfe günstiger, wird das Wochengeld mit der Maßgabe nach § 162 Abs 3 ASVG berechnet (Vergleichsbetrag
-    aus den Leistungen und dem Kinderbetreuungsgeld, Eingabe in Cent); das Wochengeld ist dann der höhere der beiden Beträge (in Hundertstel Cent).
+/-- Satz 3: Der Arbeitsverdienst für Zeiten, die nach § 162 Abs 3 ASVG heranzuziehen sind. -/
+inductive Bezugszeit where
+  /-- Zeit des Bezugs von Kinderbetreuungsgeld: das bezogene Kinderbetreuungsgeld und der nach § 162 Abs 3a Z 2 ASVG maßgebliche Höchstbetrag (Cent je Tag). -/
+  | kinderbetreuungsgeld (bezogen hoechstbetrag : Nat)
+  /-- Zeit des Bezugs einer Leistung nach diesem Bundesgesetz: die bezogene Leistung und ein allfälliger Zusatzbetrag nach § 20 Abs 6 (Cent je Tag). -/
+  | leistungNachAlvg (bezogeneLeistung zusatzbetrag : Nat)
+  deriving DecidableEq, Repr
+
+/-- Satz 3: Als Arbeitsverdienst ist heranzuziehen: bei Kinderbetreuungsgeld das bezogene Kinderbetreuungsgeld, höchstens der nach § 162 Abs 3a Z 2 ASVG
+    maßgebliche Betrag; bei einer Leistung nach diesem Bundesgesetz die jeweils bezogene Leistung ohne einen allfälligen Zusatzbetrag nach § 20 Abs 6.
     @key art2p41/abs1/satz3 -/
-def wochengeldNotstandshilfe (notstandshilfe asvgVergleich : Nat) : Nat := max (notstandshilfe * 180) (asvgVergleich * 100)
+def arbeitsverdienst : Bezugszeit → Nat
+  | .kinderbetreuungsgeld bezogen hoechstbetrag => min bezogen hoechstbetrag
+  | .leistungNachAlvg bezogeneLeistung zusatzbetrag => bezogeneLeistung - zusatzbetrag
+
+/-- Satz 3: Ist es für Bezieherinnen einer Notstandshilfe günstiger, wird das Wochengeld mit der Maßgabe nach § 162 Abs 3 ASVG berechnet, also aus dem
+    Arbeitsverdienst der Bezugszeit; das Wochengeld ist dann der höhere der beiden Beträge (in Hundertstel Cent). Wie das ASVG aus dem Arbeitsverdienst das
+    Wochengeld rechnet, steht nicht in diesem Text; das Modell nimmt den Arbeitsverdienst als Tagesbetrag und rechnet ihn hundertfach (Annahme).
+    @key art2p41/abs1/satz3 -/
+def wochengeldNotstandshilfe (notstandshilfe : Nat) (z : Bezugszeit) : Nat := max (notstandshilfe * 180) (arbeitsverdienst z * 100)
 
 theorem wochengeld_nh_beispiele :
     -- Vergleichsbetrag niedriger, gleich und höher als die erhöhte Notstandshilfe (9 000 Cent)
-    wochengeldNotstandshilfe 5000 8000 = 900000 ∧ wochengeldNotstandshilfe 5000 9000 = 900000 ∧
-    wochengeldNotstandshilfe 5000 9001 = 900100 := by
+    wochengeldNotstandshilfe 5000 (.kinderbetreuungsgeld 8000 20000) = 900000 ∧ wochengeldNotstandshilfe 5000 (.kinderbetreuungsgeld 9000 20000) = 900000 ∧
+    wochengeldNotstandshilfe 5000 (.kinderbetreuungsgeld 9001 20000) = 900100 ∧
+    -- Kinderbetreuungsgeld begrenzt durch den Höchstbetrag nach § 162 Abs 3a Z 2 ASVG
+    wochengeldNotstandshilfe 5000 (.kinderbetreuungsgeld 12000 9500) = 950000 ∧
+    -- Leistung nach diesem Bundesgesetz ohne Zusatzbetrag
+    wochengeldNotstandshilfe 5000 (.leistungNachAlvg 9500 600) = 900000 ∧ wochengeldNotstandshilfe 5000 (.leistungNachAlvg 9700 600) = 910000 ∧
+    arbeitsverdienst (.leistungNachAlvg 9500 0) = 9500 ∧ arbeitsverdienst (.kinderbetreuungsgeld 100 200) = 100 := by
   decide
 
 /-- Abs 2: Hängt ein Anspruch auf Leistungen der Krankenversicherung davon ab, ob der Leistungsbezieher seinen Angehörigen aus seinem Entgelt Unterhalt
@@ -390,12 +412,20 @@ theorem kostentragung_beispiele :
     kostentragungVoraussetzungenErfuellt ⟨true, true, true, true, false⟩ = false := by
   decide
 
+/-- Die Zahl der Tage eines Bezugs von `von` bis `bis` (beide eingeschlossen), die im Fenster von `fensterVon` bis `fensterBis` (beide eingeschlossen) liegen.
+    Lesart der Einmalzahlungen: Es zählen die Bezugstage in den genannten Monaten. -/
+def tageImFenster (von bis fensterVon fensterBis : Datum) : Nat :=
+  let a := max (Datum.toTag von) (Datum.toTag fensterVon)
+  let b := min (Datum.toTag bis) (Datum.toTag fensterBis)
+  if a ≤ b then b - a + 1 else 0
+
 /-- Abs 5: Wer in den Monaten September bis November 2020 im Anschluss an Arbeitslosengeld oder Notstandshilfe Krankengeld bezogen hat, erhält für Jänner 2021
     bei mindestens 47 Bezugstagen 150 Euro, bei mindestens 62 Tagen 300 Euro, bei mindestens 77 Tagen 450 Euro (Cent). Unter 47 Tagen besteht nach diesem
     Absatz kein Anspruch.
     @key art2p41/abs5/satz1, art2p41/abs5/z1, art2p41/abs5/z2, art2p41/abs5/z3 -/
-def einmalzahlungJaenner2021 (bezugstage : Nat) (imZeitraumImAnschluss : Bool) : Option Nat :=
-  if imZeitraumImAnschluss = false then none
+def einmalzahlungJaenner2021 (imAnschluss : Bool) (von bis : Datum) : Option Nat :=
+  let bezugstage := tageImFenster von bis ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩
+  if imAnschluss = false then none
   else if 77 ≤ bezugstage then some 45000
   else if 62 ≤ bezugstage then some 30000
   else if 47 ≤ bezugstage then some 15000
@@ -404,16 +434,33 @@ def einmalzahlungJaenner2021 (bezugstage : Nat) (imZeitraumImAnschluss : Bool) :
 /-- Abs 6: Wer in den Monaten November bis Dezember 2021 im Anschluss an Arbeitslosengeld oder Notstandshilfe Krankengeld für mindestens 32 Tage bezogen hat,
     erhält eine Einmalzahlung von 150 Euro (Cent).
     @key art2p41/abs6/satz1 -/
-def einmalzahlungDezember2021 (bezugstage : Nat) (imZeitraumImAnschluss : Bool) : Option Nat :=
-  if imZeitraumImAnschluss && 32 ≤ bezugstage then some 15000 else none
+def einmalzahlungDezember2021 (imAnschluss : Bool) (von bis : Datum) : Option Nat :=
+  if imAnschluss && 32 ≤ tageImFenster von bis ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ then some 15000 else none
 
 theorem einmalzahlung_beispiele :
-    einmalzahlungJaenner2021 46 true = none ∧ einmalzahlungJaenner2021 47 true = some 15000 ∧
-    einmalzahlungJaenner2021 61 true = some 15000 ∧ einmalzahlungJaenner2021 62 true = some 30000 ∧
-    einmalzahlungJaenner2021 76 true = some 30000 ∧ einmalzahlungJaenner2021 77 true = some 45000 ∧
-    einmalzahlungJaenner2021 90 true = some 45000 ∧ einmalzahlungJaenner2021 90 false = none ∧
-    einmalzahlungDezember2021 31 true = none ∧ einmalzahlungDezember2021 32 true = some 15000 ∧
-    einmalzahlungDezember2021 32 false = none := by
+    tageImFenster ⟨2020, 9, 1⟩ ⟨2020, 10, 31⟩ ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ = 61 ∧
+    tageImFenster ⟨2020, 8, 15⟩ ⟨2020, 9, 30⟩ ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ = 30 ∧ tageImFenster ⟨2020, 12, 1⟩ ⟨2020, 12, 31⟩ ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ = 0 ∧
+    tageImFenster ⟨2020, 9, 1⟩ ⟨2020, 9, 1⟩ ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ = 1 ∧
+    -- 1. 10. bis 16. 11. 2020 sind 47 Tage, bis 15. 11. nur 46
+    einmalzahlungJaenner2021 true ⟨2020, 10, 1⟩ ⟨2020, 11, 16⟩ = some 15000 ∧ einmalzahlungJaenner2021 true ⟨2020, 10, 1⟩ ⟨2020, 11, 15⟩ = none ∧
+    -- 1. 9. bis 31. 10. 2020 sind 61 Tage, bis 1. 11. 62 Tage
+    einmalzahlungJaenner2021 true ⟨2020, 9, 1⟩ ⟨2020, 10, 31⟩ = some 15000 ∧ einmalzahlungJaenner2021 true ⟨2020, 9, 1⟩ ⟨2020, 11, 1⟩ = some 30000 ∧
+    -- 1. 9. bis 15. 11. 2020 sind 76 Tage, bis 16. 11. 77 Tage
+    einmalzahlungJaenner2021 true ⟨2020, 9, 1⟩ ⟨2020, 11, 15⟩ = some 30000 ∧ einmalzahlungJaenner2021 true ⟨2020, 9, 1⟩ ⟨2020, 11, 16⟩ = some 45000 ∧
+    -- der Bezug über das Fenster hinaus zählt nur mit den Tagen im Fenster
+    einmalzahlungJaenner2021 true ⟨2020, 9, 1⟩ ⟨2020, 12, 31⟩ = some 45000 ∧ einmalzahlungJaenner2021 true ⟨2020, 8, 1⟩ ⟨2020, 9, 30⟩ = none ∧
+    einmalzahlungJaenner2021 false ⟨2020, 9, 1⟩ ⟨2020, 11, 30⟩ = none ∧
+    -- die Ränder des Fensters: 31. 8. liegt davor (46 Tage bis 16. 10.), 1. 12. dahinter (16. 10. bis 1. 12. nur 46 Tage im Fenster, ab 15. 10. 47)
+    einmalzahlungJaenner2021 true ⟨2020, 8, 31⟩ ⟨2020, 10, 16⟩ = none ∧ einmalzahlungJaenner2021 true ⟨2020, 9, 1⟩ ⟨2020, 10, 17⟩ = some 15000 ∧
+    einmalzahlungJaenner2021 true ⟨2020, 10, 16⟩ ⟨2020, 12, 1⟩ = none ∧ einmalzahlungJaenner2021 true ⟨2020, 10, 15⟩ ⟨2020, 12, 1⟩ = some 15000 ∧
+    einmalzahlungJaenner2021 true ⟨2020, 10, 16⟩ ⟨2021, 12, 31⟩ = none ∧
+    -- Abs 6: 1. 11. bis 2. 12. 2021 sind 32 Tage, bis 1. 12. nur 31
+    einmalzahlungDezember2021 true ⟨2021, 11, 1⟩ ⟨2021, 12, 2⟩ = some 15000 ∧ einmalzahlungDezember2021 true ⟨2021, 11, 1⟩ ⟨2021, 12, 1⟩ = none ∧
+    einmalzahlungDezember2021 true ⟨2021, 10, 20⟩ ⟨2021, 12, 31⟩ = some 15000 ∧ einmalzahlungDezember2021 true ⟨2021, 10, 1⟩ ⟨2021, 11, 20⟩ = none ∧
+    einmalzahlungDezember2021 false ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ = none ∧
+    -- die Ränder des Fensters: 31. 10. und 1. 1. 2022 liegen außerhalb
+    einmalzahlungDezember2021 true ⟨2021, 10, 31⟩ ⟨2021, 12, 1⟩ = none ∧ einmalzahlungDezember2021 true ⟨2021, 11, 30⟩ ⟨2021, 12, 31⟩ = some 15000 ∧
+    einmalzahlungDezember2021 true ⟨2021, 12, 1⟩ ⟨2022, 1, 1⟩ = none ∧ einmalzahlungDezember2021 true ⟨2021, 11, 30⟩ ⟨2021, 12, 30⟩ = none := by
   decide
 
 /-! ## § 42: Beitrag und Abgeltung -/

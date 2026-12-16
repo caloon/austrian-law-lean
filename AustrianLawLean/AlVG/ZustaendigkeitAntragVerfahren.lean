@@ -90,6 +90,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 46 Abs 1 Satz 5: Wird ein Mangel nach dem Verbesserungsauftrag verspätet behoben, gilt der Antrag nach dem Modell erst am Tag der Behebung als gestellt (Satz 4: „erst mit der Übermittlung des vollständig ausgefüllten Antragsformulars“); der Text sagt nichts zu einer Zurückweisung (`ZustaendigkeitAntragVerfahren.antrag_beispiele`).
 * § 46 Abs 2 Satz 2: Ob ein berücksichtigungswürdiger Grund vorliegt, ist Wertung; bei `offen` führt das Modell beide möglichen Antragstage (`ZustaendigkeitAntragVerfahren.versaeumnis_beispiele`).
 * § 46 Abs 3 Satz 1: „mehr als zwei Jahre“: Das Modell zählt ab dem letzten Tag des Bezugs und ist erst überschritten, wenn der Tag der Antragstellung nach dem Tag liegt, der zwei Jahre später gleich benannt ist. Die Frist „innerhalb von zwei Wochen ab der Antragstellung“ ist eine Verfahrensfrist mit Verschiebung nach § 33 Abs 2 AVG (`ZustaendigkeitAntragVerfahren.vorsprache_beispiele`).
+* § 46 Abs 1 Satz 5 und § 47 Abs 1: Die Behebung des Mangels und das Begehren des Bescheids sind Parteihandlungen vor dem Arbeitsmarktservice. Das Modell wendet wie § 36c Abs 2, § 39b Abs 1 Satz 2 und § 50 Abs 1 Satz 2 die Postlaufregel an (`AVG.Fristen.rechtzeitigMitPostlauf`): Eingabe ist der Tag der Übergabe an die Post; rechtzeitig ist, was am Tag des Fristendes (nach § 33 Abs 2 AVG verschoben, bei der Verbesserungsfrist von der Behörde gesetzt) zur Post gegeben wurde (`ZustaendigkeitAntragVerfahren.antrag_beispiele`, `ZustaendigkeitAntragVerfahren.mitteilung_beispiele`).
+* § 46 Abs 5 Satz 5: Ruhensgründe sind Unterbrechungsgründen gleichgestellt: Das Modell zählt die Tage mit Ruhensgrund zu den Tagen mit Unterbrechungsgrund; die Eingaben dürfen sich nicht überschneiden (`ZustaendigkeitAntragVerfahren.wiederaufnahme_beispiele`).
 * § 46 Abs 5 Satz 1: „Unterbrechung ... von mehr als 62 Tagen“: Das Modell zählt die Kalendertage der Unterbrechung ohne Verschiebung (eine Dauer, keine Frist) (`ZustaendigkeitAntragVerfahren.wiederaufnahme_beispiele`).
 * § 46 Abs 5 Satz 4: Der Text sagt nicht ausdrücklich, ob „Wiedermeldung“ auch die telefonische oder elektronische Mitteilung des Satzes 2 meint; das Modell setzt den Beginn des Leistungsbezugs auf den Tag der Wiedermeldung jeder zulässigen Art.
 * § 46 Abs 6 Satz 4: Die ärztliche Bestätigung ist notwendige Voraussetzung („nur wenn“); das Modell gibt bei Vorliegen der Bestätigung `offen`, weil die übrigen Voraussetzungen unberührt bleiben, nicht `ja` (`ZustaendigkeitAntragVerfahren.krankmeldung_beispiele`).
@@ -112,7 +114,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 142 Mutanten, 126 gültig, 126 getötet, 0 überlebt, 16 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: `erstattung_beispiele`; Definitionen ohne gültigen Mutanten: `Gebiet` (Typabkürzung auf eine Nummer, kein Rechenwert), `erstattungssatz` (zwei Zweige), `leistungsbeginnNachWiedermeldung` (reicht den Tag nur weiter); die beiden letzten von Hand mutiert (Zweige vertauscht, Tag plus 1): getötet. Definitionen ohne Killer: keine. Ein erster Lauf hatte drei Überlebende (Vertauschen von `bezugBeendet` und `neuerAnspruchGeltendGemacht` in `zustaendigeStelle`, Ergebnis `nichtErmittelbar`, Obergrenze von `mindestpruefungErfuellt`); sie sind durch `zustaendige_stelle_beispiele` und einen weiteren Fall in `mindestpruefung_beispiele` getötet.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 143 Mutanten, 127 gültig, 127 getötet, 0 überlebt, 16 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: `erstattung_beispiele`; Definitionen ohne gültigen Mutanten: `Gebiet` (Typabkürzung auf eine Nummer, kein Rechenwert), `erstattungssatz` (zwei Zweige), `leistungsbeginnNachWiedermeldung` (reicht den Tag nur weiter); die beiden letzten von Hand mutiert (Zweige vertauscht, Tag plus 1): getötet. Definitionen ohne Killer: keine. Ein früherer Lauf hatte drei Überlebende (Vertauschen von `bezugBeendet` und `neuerAnspruchGeltendGemacht` in `zustaendigeStelle`, Ergebnis `nichtErmittelbar`, Obergrenze von `mindestpruefungErfuellt`); sie sind durch `zustaendige_stelle_beispiele` und einen weiteren Fall in `mindestpruefung_beispiele` getötet.
 
 ## Nicht modelliert
 
@@ -123,7 +125,6 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 * @nicht-modelliert art3p46/abs4/satz1: Die arbeitslose Person hat ihren Anspruch nachzuweisen: allgemeine Nachweispflicht, konkretisiert in Satz 2.
 * @nicht-modelliert art3p46/abs4/satz3: Der Dienstgeber ist zur Ausstellung der Bestätigung verpflichtet: Pflicht des Dienstgebers ohne Voraussetzung und Rechtsfolge im Text (zum Rechtsweg RS0050758).
 * @nicht-modelliert art3p46/abs4/satz4: Verordnungsermächtigung für nähere Bestimmungen: keine Rechtsregel für Einzelfälle.
-* @nicht-modelliert art3p46/abs5/satz5: Ruhensgründe sind Unterbrechungsgründen gleichgestellt: Gleichstellung ohne eigene Rechenregel; das Ruhen steht in § 16.
 * @nicht-modelliert art3p46/abs5/satz6: § 17 Abs 2 ist bei Wiedermeldungen anzuwenden: Verweis auf § 17 Abs 2.
 * @nicht-modelliert art3p46/abs7/satz4: Kundmachung der Liste der Meldestellen im Internet: Verlautbarungspflicht ohne Rechenfolge.
 * @nicht-modelliert art3p46a/abs2/satz1: Zustellungen nach dem ZustG mit Ausnahme des 3. Abschnitts (Elektronische Zustellung): Verweis auf das Zustellgesetz (Module `ZustG.*`).
@@ -138,7 +139,7 @@ namespace AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.AVG.Fristen (Kalender Tag fristEndeWochen fristEndeMonate tagNr kalender2026)
+open AustrianLawLean.AVG.Fristen (Kalender Tag fristEndeWochen fristEndeMonate rechtzeitigMitPostlauf tagNr kalender2026)
 
 /-! ## § 44: Zuständigkeit -/
 
@@ -344,15 +345,17 @@ structure Antrag where
   vollstaendigAusgefuellt : Bool
   /-- Der Tag der Übermittlung. -/
   uebermittelt : Tag
-  /-- Das Ende der Frist des Verbesserungsauftrags, falls einer erging. -/
+  /-- Das Ende der Frist des Verbesserungsauftrags, falls einer erging (von der Behörde gesetzt, ein allfälliger freier Endtag schon nach § 33 Abs 2 AVG
+      berücksichtigt). -/
   verbesserungsfristEnde : Option Tag
-  /-- Der Tag, an dem der Mangel behoben wurde, falls er behoben wurde. -/
+  /-- Der Tag, an dem der Mangel behoben wurde (Tag der Übergabe an die Post, Postlaufregel des § 33 Abs 3 AVG), falls er behoben wurde. -/
   mangelBehobenAm : Option Tag
   deriving Repr
 
 /-- Abs 1 Satz 1, 4 und 5: Der Antrag gilt erst mit der Übermittlung des vollständig ausgefüllten bundeseinheitlichen Formulars als gestellt; wird ein Mangel
     nach einem Verbesserungsauftrag rechtzeitig behoben, gilt der Antrag als ursprünglich richtig gestellt. Wird er verspätet oder ohne Auftrag behoben, gilt
-    er am Tag der Behebung als gestellt; wird er nicht behoben, gilt er nicht als gestellt (`none`).
+    er am Tag der Behebung als gestellt; wird er nicht behoben, gilt er nicht als gestellt (`none`). Die Behebung ist eine Parteihandlung vor dem Arbeitsmarkt-
+    service: rechtzeitig ist sie, wenn sie am Tag des Fristendes spätestens zur Post gegeben wurde (`AVG.Fristen.rechtzeitigMitPostlauf`).
     @key art3p46/abs1/satz1, art3p46/abs1/satz4, art3p46/abs1/satz5 -/
 def antragGestelltAm (a : Antrag) : Option Tag :=
   if a.bundeseinheitlichesFormular && a.vollstaendigAusgefuellt then some a.uebermittelt
@@ -361,7 +364,7 @@ def antragGestelltAm (a : Antrag) : Option Tag :=
     | none => none
     | some b =>
       match a.verbesserungsfristEnde with
-      | some f => if b ≤ f then some a.uebermittelt else some b
+      | some f => if rechtzeitigMitPostlauf f b then some a.uebermittelt else some b
       | none => some b
 
 /-- Beispielantrag: unvollständig am Tag 100 übermittelt. -/
@@ -468,11 +471,17 @@ inductive Weg where
 
 /-- Abs 5 Satz 1 und 2: Bei einer Unterbrechung von mehr als 62 Tagen ist die Fortsetzung erneut zu beantragen; bei kürzeren genügt die Wiedermeldung. Die
     Tage zählen als Dauer ohne Verschiebung.
-    @key art3p46/abs5/satz1 -/
-def wiederaufnahmeweg (unterbrechungTage : Nat) : Weg := if 62 < unterbrechungTage then .neuerAntrag else .wiedermeldung
+    Satz 5 stellt Ruhensgründe den Unterbrechungsgründen gleich: Die Tage der Ruhensgründe zählen mit (Eingabe: die Tage mit Unterbrechungsgrund und die Tage
+    mit Ruhensgrund, ohne Überschneidung).
+    @key art3p46/abs5/satz1, art3p46/abs5/satz5 -/
+def wiederaufnahmeweg (unterbrechungsgrundTage ruhensgrundTage : Nat) : Weg :=
+  if 62 < unterbrechungsgrundTage + ruhensgrundTage then .neuerAntrag else .wiedermeldung
 
 theorem wiederaufnahme_beispiele :
-    wiederaufnahmeweg 0 = .wiedermeldung ∧ wiederaufnahmeweg 62 = .wiedermeldung ∧ wiederaufnahmeweg 63 = .neuerAntrag := by
+    wiederaufnahmeweg 0 0 = .wiedermeldung ∧ wiederaufnahmeweg 62 0 = .wiedermeldung ∧ wiederaufnahmeweg 63 0 = .neuerAntrag ∧
+    -- Satz 5: Ruhensgründe zählen wie Unterbrechungsgründe
+    wiederaufnahmeweg 0 62 = .wiedermeldung ∧ wiederaufnahmeweg 0 63 = .neuerAntrag ∧
+    wiederaufnahmeweg 40 22 = .wiedermeldung ∧ wiederaufnahmeweg 40 23 = .neuerAntrag := by
   decide
 
 /-- Die Arten, die Wiedermeldung abzugeben. -/
@@ -650,7 +659,7 @@ def folgeMitteilung (k : Kalender) (anerkannt hinweisEnthalten : Bool) (zustellu
   else
     match begehren with
     | some b =>
-      if Datum.toTag b ≤ ende then .bescheidZuErlassen else if hinweisEnthalten then .entschiedeneSache else .offen
+      if rechtzeitigMitPostlauf ende (Datum.toTag b) then .bescheidZuErlassen else if hinweisEnthalten then .entschiedeneSache else .offen
     | none =>
       if Datum.toTag stichtag ≤ ende then .fristLaeuft else if hinweisEnthalten then .entschiedeneSache else .offen
 

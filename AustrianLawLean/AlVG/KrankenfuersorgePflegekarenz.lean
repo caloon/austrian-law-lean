@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 31 (`NOR40254031`), Art. 2 § 32 (`NOR40254032`).
 
-§ 31 AlVG ersetzt für Personen im Dienstverhältnis, die auf Grund des Dienstverhältnisses nicht der Krankenversicherung unterliegen, die Beiträge zur Krankenversicherung durch entsprechende Beitragsleistungen an den Träger der Krankenfürsorge (oder der betrieblichen Gesundheitseinrichtung). § 32 AlVG versichert Arbeitslose, die sich vom Bezug von Arbeitslosengeld oder Notstandshilfe abmelden, um einen nahen Angehörigen zu begleiten oder zu pflegen, für höchstens sechs, neun, drei Monate oder vier Wochen in der Kranken- und Pensionsversicherung; Beitragsgrundlagen und Beitragssätze stehen im Text. Zuständigkeit, Kostentragung (Bund) und Durchführungsvereinbarungen sowie die Glaubhaftmachung des Abmeldegrundes bleiben außen. Das Modul steht neben der Weiterversicherung nach den §§ 29 und 30 AlVG (Modul zu Paket 1, auf diesem Stand nicht vorhanden; hier nur im Text genannt).
+§ 31 AlVG ersetzt für Personen im Dienstverhältnis, die auf Grund des Dienstverhältnisses nicht der Krankenversicherung unterliegen, die Beiträge zur Krankenversicherung durch entsprechende Beitragsleistungen an den Träger der Krankenfürsorge (oder der betrieblichen Gesundheitseinrichtung). § 32 AlVG versichert Arbeitslose, die sich vom Bezug von Arbeitslosengeld oder Notstandshilfe abmelden, um einen nahen Angehörigen zu begleiten oder zu pflegen, für höchstens sechs, neun, drei Monate oder vier Wochen in der Kranken- und Pensionsversicherung; Beitragsgrundlagen und Beitragssätze stehen im Text. Zuständigkeit, Kostentragung (Bund) und Durchführungsvereinbarungen sowie die Glaubhaftmachung des Abmeldegrundes bleiben außen. Das Modul steht neben der Weiterversicherung nach den §§ 29 und 30 AlVG (AlVG-Paket 1, in diesem Modul weder importiert noch verlinkt; hier nur im Text genannt).
 
 Zitate:
 * **Art. 2 § 31 AlVG:**
@@ -45,6 +45,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 31 Abs 1 Satz 2 nennt die §§ 14a bis 14c und 14e AVRAG, nicht § 14d; ob die Auslassung Absicht ist, sagt der Text nicht. Das Modell behandelt § 14d als nicht genannt: der Anspruch folgt dann nicht aus Satz 2, sondern bleibt eine Frage des vergleichbaren Anspruchs nach Satz 1 (`KrankenfuersorgePflegekarenz.satz2_par14d_bleibt_offen`).
 * § 31 Abs 1 Satz 1 verlangt „eines vergleichbaren gesetzlichen Anspruches“ auf Krankenfürsorge, Satz 2 sagt für die genannten Zeiten, dass „jedenfalls Anspruch“ besteht. Das Modell liest Satz 2 als Erfüllung der Voraussetzung des Satzes 1.
+* § 32 Abs 1 Schlussteil: Beginnt die Versicherung an einem Tag, den es im Zielmonat nicht gibt (30. 11. plus drei Monate), endet die Dauer nach dem Modell am letzten Tag des Zielmonats (28. 2.), nicht am Vortag des geklemmten Tages (27. 2.); die Gegenlesart verkürzt die Höchstdauer um einen Tag (`KrankenfuersorgePflegekarenz.hoechstdauer_beispiele`).
+* § 32 Abs 1 Schlussteil Satz 1: „keine anderweitige Pflichtversicherung in der Kranken- und Pensionsversicherung“ kann beide Zweige zusammen oder jeden für sich meinen. Das Modell nimmt die anderweitige Pflichtversicherung je Zweig als Eingabe: liegt sie in keinem vor, besteht die Versicherung, liegt sie in beiden vor, nicht; liegt sie nur in einem vor, ist das Ergebnis `offen` (`KrankenfuersorgePflegekarenz.versichert_beispiele`).
 * § 32 Abs 1: Der Text nennt keinen Beginn der Versicherung. Das Modell lässt sie an dem Tag beginnen, den die Eingabe nennt (angenommen: der Tag der Abmeldung), und zählt die Höchstdauer ab diesem Tag einschließlich (`KrankenfuersorgePflegekarenz.hoechstdauer_beispiele`).
 * § 32 Abs 2 Satz 2 und 3: Satz 3 steht ohne den Stichtag des Satzes 2 (1. Juli 2014); das Modell wendet ihn unabhängig vom Stichtag an (`KrankenfuersorgePflegekarenz.bestaetigung_beispiele`).
 * § 32 Abs 2 Satz 4 gleicht Personen mit Anspruch nach § 34 den Beziehern von Arbeitslosengeld oder Notstandshilfe an. Das Modell zählt sie bei der Bedingung „kein Leistungsbezug“ des Abs 1 als Bezieher; der Text sagt nicht ausdrücklich, dass die Gleichstellung diese Bedingung meint. § 34 AlVG gehört nicht zu den im RIS einzeln geführten Dokumenten dieses Pakets.
@@ -63,11 +65,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 77 Mutanten, 65 gültig, 64 getötet, 1 überlebt, 12 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: `abs3_gleiche_voraussetzungen` (eine Eigenschaft für alle Eingaben; die Beispielsätze töten die Mutanten von `beitragsweg` vorher); von Hand mutiert (bei „nein“ je nach Leistungsart verschiedenes Ergebnis): getötet. Definitionen ohne Killer: keine. Überlebender: `versichertAm`, Argumente von `giltAlsBezieher` vertauscht: gleichwertig, weil `giltAlsBezieher` das Oder zweier Bool-Werte ist und damit in den Argumenten symmetrisch.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 84 Mutanten, 71 gültig, 70 getötet, 1 überlebt, 13 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: `abs3_gleiche_voraussetzungen` (eine Eigenschaft für alle Eingaben; die Beispielsätze töten die Mutanten von `beitragsweg` vorher) und `beitragssatz_kf_beispiel`; Definitionen ohne gültigen Mutanten: `beitragssatzKrankenfuersorge` (reicht den Satz nur weiter); von Hand mutiert (bei „nein“ je nach Leistungsart verschiedenes Ergebnis; Satz plus 1): beide getötet. Definitionen ohne Killer: keine. Überlebender: `versichertAm`, Argumente von `giltAlsBezieher` vertauscht: gleichwertig, weil `giltAlsBezieher` das Oder zweier Bool-Werte ist und damit in den Argumenten symmetrisch.
 
 ## Nicht modelliert
 
-* @nicht-modelliert art2p31/abs2: Der Beitragssatz entspricht dem gesetzlichen Prozentsatz des Beitrags zur Deckung des Aufwands der Krankenfürsorge: Verweis auf andere Vorschriften, ohne Zahl im Text.
 * @nicht-modelliert art2p32/abs2/satz1: Glaubhaftmachung des Abmeldegrundes und Vorlage einer Bescheinigung auf Verlangen: Mitwirkungspflicht ohne eigene Rechtsfolge im Text.
 * @nicht-modelliert art2p32/abs3: Zuständiger Versicherungsträger entsprechend der Meldung des Arbeitsmarktservice: Verwaltungszuständigkeit ohne Rechenfolge.
 * @nicht-modelliert art2p32/abs4: Der Bund trägt die Beiträge, jährliche Abrechnung im Nachhinein: Kostentragung ohne Rechenregel.
@@ -146,6 +147,13 @@ def beitragsweg (art : Leistungsart) (d : Dienstverhaeltnis) : Beitragsweg :=
     | .nein => .keinFall
     | .offen => .offen
 
+/-- Abs 2: Der Beitragssatz entspricht dem Prozentsatz des jeweils gesetzlich vorgesehenen Beitrags zur Deckung des Aufwands für die Leistungen der
+    Krankenfürsorge oder eines gleichartigen Beitrags (Basispunkte, Eingabe; die Zahl steht nicht in diesem Text).
+    @key art2p31/abs2 -/
+def beitragssatzKrankenfuersorge (gesetzlicherSatz : Nat) : Nat := gesetzlicherSatz
+
+theorem beitragssatz_kf_beispiel : beitragssatzKrankenfuersorge 300 = 300 ∧ beitragssatzKrankenfuersorge 0 = 0 := ⟨rfl, rfl⟩
+
 /-- Beispiel: Beamtin ohne Krankenversicherung durch das Dienstverhältnis, mit vergleichbarem Anspruch. -/
 def beispielDienstverhaeltnis (v : Wertung) (m : Option AvragMassnahme) : Dienstverhaeltnis :=
   { imDienstverhaeltnis := true, krankenversichertAufGrundDienstverhaeltnis := false, vergleichbarerAnspruch := v, massnahme := m }
@@ -220,7 +228,10 @@ def hoechstdauer : Anlass → Dauer
     ein Versicherungsschutz, keine Frist für eine Parteihandlung; ein freier Endtag verschiebt sich daher nicht (kein § 33 Abs 2 AVG). -/
 def Dauer.letzterTag (d : Dauer) (beginn : Datum) : Datum :=
   match d with
-  | .monate n => Datum.vortag (Datum.plusMonate beginn n)
+  | .monate n =>
+    let ziel := Datum.plusMonate beginn n
+    -- Gibt es den Tag im Zielmonat nicht, endet die Dauer mit dem letzten Tag dieses Monats (§ 32 Abs 2 AVG sinngemäß), sonst am Vortag
+    if ziel.tag = beginn.tag then Datum.vortag ziel else ziel
   | .wochen n => Datum.vortag (Datum.plusTage beginn (7 * n))
 
 theorem hoechstdauer_beispiele :
@@ -228,8 +239,12 @@ theorem hoechstdauer_beispiele :
     (hoechstdauer .sterbebegleitung).letzterTag ⟨2026, 3, 15⟩ = ⟨2026, 9, 14⟩ ∧
     -- neun Monate ab 1. 4. 2026 enden am 31. 12. 2026
     (hoechstdauer .schwerErkranktesKind).letzterTag ⟨2026, 4, 1⟩ = ⟨2026, 12, 31⟩ ∧
-    -- drei Monate ab 30. 11. 2026 enden am 27. 2. 2027 (Klemmregel: 28. 2. 2027 minus ein Tag)
-    (hoechstdauer .pflegekarenz).letzterTag ⟨2026, 11, 30⟩ = ⟨2027, 2, 27⟩ ∧
+    -- drei Monate ab 30. 11. 2026: den 30. 2. 2027 gibt es nicht, die Dauer endet am letzten Tag des Monats, dem 28. 2. 2027
+    (hoechstdauer .pflegekarenz).letzterTag ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧
+    -- drei Monate ab 31. 5. 2026: 31. 8. 2026 minus ein Tag
+    (hoechstdauer .pflegekarenz).letzterTag ⟨2026, 5, 31⟩ = ⟨2026, 8, 30⟩ ∧
+    -- sechs Monate ab 31. 8. 2026: den 31. 2. 2027 gibt es nicht, Ende am 28. 2. 2027
+    (hoechstdauer .sterbebegleitung).letzterTag ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧
     -- vier Wochen ab Montag 5. 1. 2026 enden am Sonntag 1. 2. 2026; kein freier Tag verschiebt
     (hoechstdauer .rehabilitationsaufenthalt).letzterTag ⟨2026, 1, 5⟩ = ⟨2026, 2, 1⟩ := by
   decide +kernel
@@ -275,20 +290,21 @@ def umfang : Umfang := ⟨true, true⟩
 inductive Ergebnis where
   | versichert (u : Umfang)
   | nichtVersichert (grund : Ausschluss)
-  /-- Offen, weil nur der Zweck (die Wertung) offen ist. -/
+  /-- Offen, weil der Zweck (die Wertung) offen ist oder eine anderweitige Pflichtversicherung nur in einem der beiden Zweige besteht. -/
   | offen
   deriving DecidableEq, Repr
 
 /-- Abs 1 (Satz 1 und Schlussteil Satz 1): Kranken- und pensionsversichert ist, wer sich nach schriftlicher Abmeldung dem Anlass widmet, am Tag noch
     innerhalb der Höchstdauer ist, in dieser Zeit keinen Leistungsbezug hat (auch nicht nach Abs 2 Satz 4 gleichgestellt) und nicht anderweitig
-    pflichtversichert ist. Feststehende Ausschlüsse gehen der offenen Wertung des Zwecks vor.
+    pflichtversichert ist (je Zweig als Eingabe; nur in einem Zweig: `offen`, siehe Spannungen). Feststehende Ausschlüsse gehen der offenen Wertung des Zwecks vor.
     @key art2p32/abs1/satz1 -/
-def versichertAm (a : Abmeldung) (tag : Datum) (leistungsbezug anderweitigePflichtversicherung : Bool) : Ergebnis :=
+def versichertAm (a : Abmeldung) (tag : Datum) (leistungsbezug anderweitigKv anderweitigPv : Bool) : Ergebnis :=
   if a.schriftlichBekanntgegeben = false then .nichtVersichert .keineSchriftlicheAbmeldung
   else if a.zweckErfuellt = .nein then .nichtVersichert .zweckFehlt
   else if Datum.lt tag a.beginn || Datum.lt ((hoechstdauer a.anlass).letzterTag a.beginn) tag then .nichtVersichert .hoechstdauerAbgelaufen
   else if giltAlsBezieher leistungsbezug a.anspruchNachParagraph34 then .nichtVersichert .leistungsbezug
-  else if anderweitigePflichtversicherung then .nichtVersichert .anderweitigePflichtversicherung
+  else if anderweitigKv && anderweitigPv then .nichtVersichert .anderweitigePflichtversicherung
+  else if anderweitigKv != anderweitigPv then .offen
   else if a.zweckErfuellt = .offen then .offen
   else .versichert umfang
 
@@ -298,26 +314,27 @@ def beispielAbmeldung : Abmeldung :=
 
 theorem versichert_beispiele :
     -- am Beginn und am letzten Tag der Höchstdauer (drei Monate: bis 31. 8. 2026) versichert
-    versichertAm beispielAbmeldung ⟨2026, 6, 1⟩ false false = .versichert umfang ∧
-    versichertAm beispielAbmeldung ⟨2026, 8, 31⟩ false false = .versichert umfang ∧
+    versichertAm beispielAbmeldung ⟨2026, 6, 1⟩ false false false = .versichert umfang ∧
+    versichertAm beispielAbmeldung ⟨2026, 8, 31⟩ false false false = .versichert umfang ∧
     -- einen Tag davor und einen Tag danach nicht
-    versichertAm beispielAbmeldung ⟨2026, 5, 31⟩ false false = .nichtVersichert .hoechstdauerAbgelaufen ∧
-    versichertAm beispielAbmeldung ⟨2026, 9, 1⟩ false false = .nichtVersichert .hoechstdauerAbgelaufen ∧
+    versichertAm beispielAbmeldung ⟨2026, 5, 31⟩ false false false = .nichtVersichert .hoechstdauerAbgelaufen ∧
+    versichertAm beispielAbmeldung ⟨2026, 9, 1⟩ false false false = .nichtVersichert .hoechstdauerAbgelaufen ∧
     -- Leistungsbezug und anderweitige Pflichtversicherung schließen aus
-    versichertAm beispielAbmeldung ⟨2026, 7, 1⟩ true false = .nichtVersichert .leistungsbezug ∧
-    versichertAm beispielAbmeldung ⟨2026, 7, 1⟩ false true = .nichtVersichert .anderweitigePflichtversicherung ∧
+    versichertAm beispielAbmeldung ⟨2026, 7, 1⟩ true false false = .nichtVersichert .leistungsbezug ∧
+    versichertAm beispielAbmeldung ⟨2026, 7, 1⟩ false true true = .nichtVersichert .anderweitigePflichtversicherung ∧
+    versichertAm beispielAbmeldung ⟨2026, 7, 1⟩ false true false = .offen ∧ versichertAm beispielAbmeldung ⟨2026, 7, 1⟩ false false true = .offen ∧
     -- ohne schriftliche Abmeldung keine Versicherung
-    versichertAm { beispielAbmeldung with schriftlichBekanntgegeben := false } ⟨2026, 7, 1⟩ false false =
+    versichertAm { beispielAbmeldung with schriftlichBekanntgegeben := false } ⟨2026, 7, 1⟩ false false false =
       .nichtVersichert .keineSchriftlicheAbmeldung ∧
     -- Zweck verneint: nicht versichert; Zweck offen: offen; feststehender Ausschluss schlägt offenen Zweck
-    versichertAm { beispielAbmeldung with zweckErfuellt := .nein } ⟨2026, 7, 1⟩ false false = .nichtVersichert .zweckFehlt ∧
-    versichertAm { beispielAbmeldung with zweckErfuellt := .offen } ⟨2026, 7, 1⟩ false false = .offen ∧
-    versichertAm { beispielAbmeldung with zweckErfuellt := .offen } ⟨2026, 7, 1⟩ true false = .nichtVersichert .leistungsbezug := by
+    versichertAm { beispielAbmeldung with zweckErfuellt := .nein } ⟨2026, 7, 1⟩ false false false = .nichtVersichert .zweckFehlt ∧
+    versichertAm { beispielAbmeldung with zweckErfuellt := .offen } ⟨2026, 7, 1⟩ false false false = .offen ∧
+    versichertAm { beispielAbmeldung with zweckErfuellt := .offen } ⟨2026, 7, 1⟩ true false false = .nichtVersichert .leistungsbezug := by
   decide +kernel
 
 /-- Abs 2 Satz 4: Anspruch nach § 34 wirkt wie ein Leistungsbezug. -/
 theorem gleichgestellt_wie_bezieher :
-    versichertAm { beispielAbmeldung with anspruchNachParagraph34 := true } ⟨2026, 7, 1⟩ false false = .nichtVersichert .leistungsbezug ∧
+    versichertAm { beispielAbmeldung with anspruchNachParagraph34 := true } ⟨2026, 7, 1⟩ false false false = .nichtVersichert .leistungsbezug ∧
     giltAlsBezieher false false = false ∧ giltAlsBezieher true false = true ∧ giltAlsBezieher false true = true := by
   decide +kernel
 

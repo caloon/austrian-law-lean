@@ -7,7 +7,7 @@ import AustrianLawLean.AVG.Fristen
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 35 (`NOR40120686`), Art. 2 § 36a (`NOR40269861`), Art. 2 § 36b (`NOR12114850`), Art. 2 § 36c (`NOR40235906`), Art. 2 § 37 (`NOR40099687`), Art. 2 § 38 (`NOR12098204`).
 
-§ 35 AlVG begrenzt den Gewährungszeitraum der Notstandshilfe auf höchstens 52 Wochen. § 36a bestimmt, wie das Einkommen für die Arbeitslosigkeit (§ 12 Abs 6), den Familienzuschlag und die Anrechnung auf die Notstandshilfe festgestellt wird: Einkommen nach § 2 Abs 2 EStG 1988 mit Ausnahmen, Hinzurechnungen und Pauschalierungsausgleich, Nachweisarten und Monatswerte; § 36b stellt den Umsatz ebenso fest; § 36c regelt Mitwirkung, Fristen für Auskünfte und die Folge fehlender Nachweise. § 37 erlaubt den Fortbezug nach Unterbrechung innerhalb von fünf Jahren, § 38 erklärt die Bestimmungen des Abschnitts 1 sinngemäß für anwendbar. Die Höhe der Notstandshilfe selbst und die Anrechnung stehen in den §§ 33 und 36 (Modul `AlVG.Notstandshilfe`); die Rahmenfristerstreckung nach § 15 (auf diesem Stand nicht vorhanden, nur im Text genannt) verlängert die Frist des § 37.
+§ 35 AlVG begrenzt den Gewährungszeitraum der Notstandshilfe auf höchstens 52 Wochen. § 36a bestimmt, wie das Einkommen für die Arbeitslosigkeit (§ 12 Abs 6), den Familienzuschlag und die Anrechnung auf die Notstandshilfe festgestellt wird: Einkommen nach § 2 Abs 2 EStG 1988 mit Ausnahmen, Hinzurechnungen und Pauschalierungsausgleich, Nachweisarten und Monatswerte; § 36b stellt den Umsatz ebenso fest; § 36c regelt Mitwirkung, Fristen für Auskünfte und die Folge fehlender Nachweise. § 37 erlaubt den Fortbezug nach Unterbrechung innerhalb von fünf Jahren, § 38 erklärt die Bestimmungen des Abschnitts 1 sinngemäß für anwendbar. Die Höhe der Notstandshilfe selbst und die Anrechnung stehen in den §§ 33 und 36 (Modul `AlVG.Notstandshilfe`); die Rahmenfristerstreckung nach § 15 (AlVG-Paket 1, hier weder importiert noch verlinkt, nur im Text genannt) verlängert die Frist des § 37.
 
 Zitate:
 * **Art. 2 § 35 AlVG:**
@@ -69,6 +69,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 36c Abs 2 und 5: Der Text sagt nicht, ob die Fristen „vier Wochen ab Aufforderung“ und „binnen zwei Wochen nach dessen Erlassung“ nach § 33 Abs 2 AVG (Verschiebung auf den nächsten Werktag) laufen. Das Modell wendet § 33 Abs 2 AVG an, weil die Mitteilungen im Verfahren vor dem Arbeitsmarktservice zu erstatten sind; zur Frist des Abs 5, die an die Erlassung eines Steuerbescheids anknüpft, ist keine Rechtsprechung abgefragt (`NotstandshilfeEinkommen.mitteilungsfrist_beispiele`, `NotstandshilfeEinkommen.vorlagefrist_beispiele`).
 * § 36c Abs 4 Satz 3: Für andere Anlässe als Einstellung, Rückforderung oder Gewährung sagt der Text nichts über das Recht zur Abfrage; das Modell gibt „nicht geregelt“, nicht „verboten“ (`NotstandshilfeEinkommen.abfrage_beispiele`).
 * § 36c Abs 6: Der Text verbindet „kein geringfügiges Einkommen anzunehmen bzw. kein Anspruch des Leistungsbeziehers auf Familienzuschlag und auf Notstandshilfe gegeben“; das Modell ordnet sie den drei Zwecken des § 36a Abs 1 der Reihe nach zu (`NotstandshilfeEinkommen.folge_beispiele`).
+* § 37: „kann ihm innerhalb von fünf Jahren ... der Fortbezug ... gewährt werden“: Das Modell prüft den Stichtag als Tag der Gewährung. Die Gegenlesart bezieht die Frist auf die Antragstellung (eine Parteihandlung, deren Fristende ein freier Tag nach § 33 Abs 2 AVG auf den nächsten Werktag verschieben würde); der Text spricht von „gewährt werden“, das Modell folgt ihm (`NotstandshilfeEinkommen.fortbezug_beispiele`).
+* § 37 Satz 2: „verlängert sich darüber hinaus“ legt die Reihenfolge fest: zuerst fünf Jahre, dann die Tage nach § 15 und § 81 Abs 10 (`NotstandshilfeEinkommen.verlaengerung_nach_fuenf_jahren`). Das ältere Modul `AlVG.Notstandshilfe` rechnet die parallele Fünfjahresfrist des § 33 Abs 4 in Monaten (60 Monate plus Verlängerung), dieses Modul in Jahren plus Tagen; die Ergebnisse stimmen ohne Verlängerung überein, die Einheiten sind verschieden.
+* § 36a Abs 4 Satz 2: Der Pauschalierungsausgleich gilt nur für eine andere selbständige Erwerbstätigkeit, nicht für die Land- und Forstwirtschaft (Satz 1); das Modell fragt das mit einem eigenen Parameter ab (`NotstandshilfeEinkommen.pauschalierung_beispiele`).
 * § 37: Ob die Fünfjahresfrist eine Frist im Verfahren (Verschiebung nach § 33 Abs 2 AVG) oder eine materiell-rechtliche Höchstfrist ist, sagt der Text nicht. Das Modell behandelt sie als Höchstfrist ohne Verschiebung, weil sie von einem vergangenen Ereignis zurückgerechnet wird und keine Handlungsfrist ist; die Verlängerung um Zeiträume nach § 15 und § 81 Abs 10 hängt es nach dem Ende der fünf Jahre an (`NotstandshilfeEinkommen.fortbezug_beispiele`).
 * § 37: Was nach Ablauf der Frist gilt, sagt der Text nicht ausdrücklich; das Modell gibt „außerhalb der Frist“, das heißt nur: der Fortbezug nach § 37 ist nicht vorgesehen, nicht „ausgeschlossen“ schlechthin.
 * § 35: Der Zeitraum von „52 Wochen“ wird als 364 Tage mit beiden Randtagen gezählt (`NotstandshilfeEinkommen.zeitraum_beispiele`).
@@ -87,7 +90,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 108 Mutanten, 101 gültig, 100 getötet, 1 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Überlebender: `monatswert`, `0 < n` zu `0 ≤ n`: gleichwertig, weil die Ganzzahldivision durch 0 in Lean 0 ergibt und damit dasselbe wie der Zweig „sonst 0“; der Fall „n gleich 1“ ist durch einen eigenen Beispielsatz gebunden.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 110 Mutanten, 103 gültig, 102 getötet, 1 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Überlebender: `monatswert`, `0 < n` zu `0 ≤ n`: gleichwertig, weil die Ganzzahldivision durch 0 in Lean 0 ergibt und damit dasselbe wie der Zweig „sonst 0“; der Fall „n gleich 1“ ist durch einen eigenen Beispielsatz gebunden. Die Reihenfolge der Fünfjahresfrist und der Verlängerung in § 37 ist durch `verlaengerung_nach_fuenf_jahren` gebunden (der Mutant mit vertauschter Reihenfolge der Rechnung wird dort getötet).
 
 ## Nicht modelliert
 
@@ -197,13 +200,17 @@ theorem lfMonatseinkommen_beispiel :
 
 /-- Abs 4 Satz 2: Werden bei Einkünften aus einer anderen selbständigen Erwerbstätigkeit die Gewinne nach Durchschnittssätzen (§ 17 EStG 1988) ermittelt,
     sind die Einkünfte um 10 vH zu erhöhen (Pauschalierungsausgleich, abgerundet auf Cent).
+    Der Satz gilt nur für eine andere selbständige Erwerbstätigkeit; für Land- und Forstwirtschaft gilt Satz 1 (3 vH des Einheitswertes), daher
+    `andereSelbstaendigeErwerbstaetigkeit` (sonst 0).
     @key art2p36a/abs4/satz2 -/
-def pauschalierungsausgleich (einkuenfte : Nat) (nachDurchschnittssaetzen : Bool) : Nat :=
-  if nachDurchschnittssaetzen then einkuenfte / 10 else 0
+def pauschalierungsausgleich (einkuenfte : Nat) (andereSelbstaendigeErwerbstaetigkeit nachDurchschnittssaetzen : Bool) : Nat :=
+  if andereSelbstaendigeErwerbstaetigkeit && nachDurchschnittssaetzen then einkuenfte / 10 else 0
 
 theorem pauschalierung_beispiele :
-    pauschalierungsausgleich 500000 true = 50000 ∧ pauschalierungsausgleich 500000 false = 0 ∧
-    pauschalierungsausgleich 9 true = 0 ∧ pauschalierungsausgleich 10 true = 1 := by
+    pauschalierungsausgleich 500000 true true = 50000 ∧ pauschalierungsausgleich 500000 true false = 0 ∧
+    pauschalierungsausgleich 9 true true = 0 ∧ pauschalierungsausgleich 10 true true = 1 ∧
+    -- Land- und Forstwirtschaft: kein Pauschalierungsausgleich nach Satz 2
+    pauschalierungsausgleich 500000 false true = 0 := by
   decide
 
 /-- Die Einkunftsarten des Abs 5 Z 1 bis 4. -/
@@ -514,6 +521,12 @@ theorem fortbezug_beispiele :
     fortbezug ⟨2024, 3, 10⟩ ⟨2030, 1, 1⟩ 0 .offen = .ausserhalbDerFrist ∧
     -- Klemmregel: letzter Bezug 29. 2. 2024, fünf Jahre später gibt es keinen 29. 2.
     fristEndeFortbezug ⟨2024, 2, 29⟩ 0 = ⟨2029, 2, 28⟩ := by
+  decide +kernel
+
+/-- Satz 2 („darüber hinaus“): Die Verlängerung kommt nach den fünf Jahren dazu, nicht vor ihnen. Beim letzten Bezug am 28. 2. 2024 und einem
+    Verlängerungstag liegt das Ende am 1. 3. 2029, nicht am 28. 2. 2029 (fünf Jahre nach dem verlängerten 29. 2. 2024). -/
+theorem verlaengerung_nach_fuenf_jahren :
+    fristEndeFortbezug ⟨2024, 2, 28⟩ 1 = ⟨2029, 3, 1⟩ ∧ fristEndeFortbezug ⟨2024, 2, 28⟩ 1 ≠ ⟨2029, 2, 28⟩ := by
   decide +kernel
 
 end AustrianLawLean.AlVG.NotstandshilfeEinkommen

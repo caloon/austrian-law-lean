@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 
 /-!
 # Kontrollmeldung, Anzeigepflicht, Auszahlung und Mitwirkung der Gemeinden (Art. 3 §§ 49 bis 55 AlVG)
@@ -63,17 +64,19 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 49 Abs 2 Satz 1 und 2: „vom Tage der versäumten Kontrollmeldung an bis zur Geltendmachung des Fortbezuges“ und „mehr als 62 Tage“: Das Modell zählt die Tage von der versäumten Kontrollmeldung bis zum Tag der Geltendmachung als Unterschied der Tageszahlen (der Tag der versäumten Meldung zählt mit, der Tag der Geltendmachung nicht) und führt den Anspruchsverlust (Satz 1) und den Zeitraum über 62 Tage (Satz 2) als zwei getrennte Größen, weil der Text offen lässt, ob Satz 2 den Verlust ergänzt oder den Zeitraum begrenzt (`KontrollmeldungAuszahlung.verlust_beispiele`).
+* § 49 Abs 2 Satz 1 und 2: „vom Tage der versäumten Kontrollmeldung an bis zur Geltendmachung des Fortbezuges“ und „zwischen dem Tag der versäumten Kontrollmeldung und der Geltendmachung mehr als 62 Tage“: Das Modell zählt die Tage von der versäumten Kontrollmeldung bis zum Tag der Geltendmachung als Unterschied der Tageszahlen (der Tag der versäumten Meldung zählt mit, der Tag der Geltendmachung nicht); liegt die Geltendmachung vor der versäumten Meldung, gibt das Modell `none`. Gegenlesart: „zwischen“ schließt beide Randtage aus; bei einem Unterschied von 63 Tagen liegen dann 62 Tage dazwischen und nichts übersteigt, nach dem Modell übersteigt ein Tag (`KontrollmeldungAuszahlung.ohneAnspruchUeber62OhneRandtage`, `KontrollmeldungAuszahlung.verlust_beispiele`) und führt den Anspruchsverlust (Satz 1) und den Zeitraum über 62 Tage (Satz 2) als zwei getrennte Größen, weil der Text offen lässt, ob Satz 2 den Verlust ergänzt oder den Zeitraum begrenzt (`KontrollmeldungAuszahlung.verlust_beispiele`).
 * § 49 Abs 2 Satz 3: „Zeitraum des Anspruchsverlustes verkürzt sich um die Tage einer arbeitslosenversicherungspflichtigen Beschäftigung“: Das Modell kürzt nur den Verlustzeitraum des Satzes 1, nicht den Zeitraum über 62 Tage; der Text sagt dazu nichts.
+* § 49 Abs 1 Satz 1: „persönlich“ und „bei der nach seinem Wohnort zuständigen regionalen Geschäftsstelle“ sind gerechnet: Es zählen nur persönliche Meldungen bei der Stelle, die `ZustaendigkeitAntragVerfahren.zustaendigeStelle` für die Kontrollmeldung ergibt (bei Wohnsitz im Ausland der letzte Beschäftigungsort nach § 44 Abs 2); ist die Stelle nicht zu ermitteln, ist das Ergebnis `offen` (`KontrollmeldungAuszahlung.kontrollmeldung_beispiele`).
 * § 49 Abs 1 Satz 2 und 3: Ob die Lage auf dem Arbeitsmarkt eine Nachsicht oder eine öftere Meldung erlaubt und ob der Verdacht „begründet“ ist, sind Wertungen (`offen` bei fehlender Feststellung); das Modell fragt nur, ob die Vorschreibung zulässig ist, nicht ob sie im Ermessen geboten ist (`KontrollmeldungAuszahlung.vorschreibung_beispiele`).
 * § 50 Abs 1 Satz 1: „unverzüglich“ ist Wertung; eine Frist nennt der Text hier nicht; das Modell gibt die Wertung „unverzüglich“ unverändert weiter (`offen`, solange sie nicht feststeht) und `nein`, wenn keine Anzeige erstattet wurde (`KontrollmeldungAuszahlung.anzeige_beispiele`).
 * § 50 Abs 1 Satz 2: „ohne Verzug, spätestens jedoch binnen einer Woche seit dem Eintritt des Ereignisses“: Die Wochenfrist ist nach § 32 Abs 2 AVG berechnet und, weil die Anzeige im Verfahren vor dem Arbeitsmarktservice zu erstatten ist, nach § 33 Abs 2 AVG verschoben; das ist eine Annahme (siehe unten). Wer binnen der Frist anzeigt, aber nicht „ohne Verzug“, ist `offen`, nicht `ja`.
 * § 51 Abs 2 Satz 1: „Konto ... bei einer Kreditunternehmung im Inland, in einem anderen Mitgliedstaat des Europäischen Wirtschaftsraums oder in der Schweiz“: Das Modell prüft die Lage des Kontos; „Kreditunternehmung“ und der „bestimmte Tag im Monat“ sind Eingabe (`KontrollmeldungAuszahlung.auszahlung_beispiele`).
-* § 51 Abs 3: Ob ein besonders berücksichtigungswürdiger Fall vorliegt, ist Wertung; das Modell liefert die Zulässigkeit, nicht das Ermessen („kann“) (`KontrollmeldungAuszahlung.vorzeitig_beispiele`).
+* § 51 Abs 2 Satz 3 und Abs 3: Die Sonder- oder Zwischenauszahlung (Abs 2 Satz 3) hängt nur am besonders berücksichtigungswürdigen Fall; die Bedingungen des Abs 3 (Zuerkennung, Umgehungsabsicht) gelten für die vorzeitige Auszahlung. Ob ein besonders berücksichtigungswürdiger Fall vorliegt und ob die Absicht besteht, die monatliche Auszahlung zu umgehen, ist Wertung; das Modell liefert die Zulässigkeit, nicht das Ermessen („kann“) (`KontrollmeldungAuszahlung.vorzeitig_beispiele`).
 * § 51 Abs 4 Satz 1: Übersteigt der Einbehalt den auszuzahlenden Betrag, sagt der Text nichts; das Modell gibt dann `none` (`KontrollmeldungAuszahlung.einbehalt_beispiele`).
 * § 51 Abs 4 Satz 2: „Anfang Dezember“ ist kein Datum; das Modell begrenzt nur den abzuführenden Betrag.
+* § 53 Abs 3: „kann die Leistung verläßlichen Familienangehörigen oder der Aufenthaltsgemeinde zur Verwendung für den Bezugsberechtigten ausgezahlt werden“ ist eine Ermächtigung ohne Verbot anderer Empfänger; für sonstige Dritte gibt das Modell `offen`, nicht `nein`. „Verläßlich“ ist Wertung (`KontrollmeldungAuszahlung.dritte_beispiele`).
 * § 53 Abs 1: Der Text spricht nur vom Arbeitslosengeld; für die Notstandshilfe gibt das Modell `offen` (`KontrollmeldungAuszahlung.dritte_beispiele`).
-* § 55 Abs 1: Der Text nennt nur das Arbeitslosengeld; für die Notstandshilfe gibt das Modell `offen` (`KontrollmeldungAuszahlung.gemeinde_beispiele`).
+* § 55 Abs 1: „des Arbeitslosengeldes“ steht nur bei der Auszahlung; für die Geltendmachung und die Kontrollmeldung gibt das Modell bei jeder Leistungsart `ja`, für die Auszahlung der Notstandshilfe `offen` (`KontrollmeldungAuszahlung.gemeinde_beispiele`).
 
 ## Befunde
 
@@ -88,7 +91,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 108 Mutanten, 103 gültig, 101 getötet, 2 überlebt, 5 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `Cent` (Typabkürzung auf Nat, kein Rechenwert; jede Änderung des Typs bricht die Definitionen, die damit rechnen). Überlebende: `vorschreibungZulaessig` (`Wertung.oder` mit vertauschten Argumenten) und `vorzeitigeAuszahlungZulaessig` (`Wertung.und` mit vertauschten Argumenten): gleichwertig, weil `Wertung.oder` und `Wertung.und` kommutativ sind.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 131 Mutanten, 123 gültig, 120 getötet, 3 überlebt, 8 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: `Cent` (Typabkürzung auf Nat, kein Rechenwert; jede Änderung des Typs bricht die Definitionen, die damit rechnen) und `sonderauszahlungZulaessig` (reicht die Wertung nur weiter; von Hand mutiert mit verneinter Wertung: getötet). Überlebende: `vorschreibungZulaessig` (`Wertung.oder`), `vorzeitigeAuszahlungZulaessig` und `auszahlungAnDritten` (`Wertung.und`), jeweils mit vertauschten Argumenten: gleichwertig, weil `Wertung.oder` und `Wertung.und` kommutativ sind.
 
 ## Nicht modelliert
 
@@ -152,16 +155,41 @@ theorem vorschreibung_beispiele :
     vorschreibungZulaessig (.oefter 2) .offen .ja = .ja ∧ vorschreibungZulaessig (.oefter 2) .offen .nein = .offen := by
   decide
 
+/-- Eine erstattete Kontrollmeldung: persönlich oder nicht, und bei welcher Geschäftsstelle (Gebietsnummer). -/
+structure Meldung where
+  persoenlich : Bool
+  stelle : ZustaendigkeitAntragVerfahren.Gebiet
+  deriving DecidableEq, Repr
+
 /-- Abs 1 Satz 1: Die Kontrollmeldung ist persönlich bei der nach dem Wohnort zuständigen regionalen Geschäftsstelle zu erstatten; die Pflicht ist erfüllt,
-    wenn so viele persönliche Meldungen an der zuständigen Stelle vorliegen, wie die Vorschreibung verlangt.
+    wenn so viele persönliche Meldungen bei der zuständigen Stelle (Modul `ZustaendigkeitAntragVerfahren`, § 44 Abs 1 und 2: bei Wohnsitz im Ausland der
+    letzte Beschäftigungsort) vorliegen, wie die Vorschreibung verlangt. Ist die Stelle nicht zu ermitteln, ist das Ergebnis `offen`; bei Nachsicht (null
+    Meldungen) ist es `ja`.
     @key art3p49/abs1/satz1 -/
-def kontrollmeldungErfuellt (v : Vorschreibung) (persoenlicheMeldungenAnZustaendigerStelle : Nat) : Bool :=
-  decide (sollProWoche v ≤ persoenlicheMeldungenAnZustaendigerStelle)
+def kontrollmeldungErfuellt (v : Vorschreibung) (p : ZustaendigkeitAntragVerfahren.Person) (meldungen : List Meldung) : Wertung :=
+  if sollProWoche v = 0 then .ja
+  else
+    match ZustaendigkeitAntragVerfahren.zustaendigeStelle p .kontrollmeldung with
+    | .regionaleGeschaeftsstelle g =>
+      Wertung.ofBool (decide (sollProWoche v ≤ (meldungen.filter fun m => m.persoenlich && m.stelle == g).length))
+    | _ => .offen
 
 theorem kontrollmeldung_beispiele :
-    kontrollmeldungErfuellt .regel 1 = true ∧ kontrollmeldungErfuellt .regel 0 = false ∧
-    kontrollmeldungErfuellt .nachgesehen 0 = true ∧ kontrollmeldungErfuellt (.herabgesetzt 1) 1 = true ∧
-    kontrollmeldungErfuellt (.oefter 3) 2 = false ∧ kontrollmeldungErfuellt (.oefter 3) 3 = true := by
+    -- beispielPerson: Wohnsitz in Gebiet 1
+    kontrollmeldungErfuellt .regel ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 1⟩] = .ja ∧
+    kontrollmeldungErfuellt .regel ZustaendigkeitAntragVerfahren.beispielPerson [] = .nein ∧
+    -- nicht persönlich oder bei einer anderen Stelle zählt nicht
+    kontrollmeldungErfuellt .regel ZustaendigkeitAntragVerfahren.beispielPerson [⟨false, 1⟩] = .nein ∧
+    kontrollmeldungErfuellt .regel ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 2⟩] = .nein ∧
+    kontrollmeldungErfuellt .nachgesehen ZustaendigkeitAntragVerfahren.beispielPerson [] = .ja ∧
+    kontrollmeldungErfuellt (.herabgesetzt 1) ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 1⟩] = .ja ∧
+    kontrollmeldungErfuellt (.oefter 3) ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 1⟩, ⟨true, 1⟩] = .nein ∧
+    kontrollmeldungErfuellt (.oefter 3) ZustaendigkeitAntragVerfahren.beispielPerson [⟨true, 1⟩, ⟨true, 1⟩, ⟨true, 1⟩] = .ja ∧
+    -- Wohnsitz im Ausland: der letzte Beschäftigungsort (Gebiet 3) ist maßgebend
+    kontrollmeldungErfuellt .regel { ZustaendigkeitAntragVerfahren.beispielPerson with wohnsitzImAuslandBezugZulaessig := true } [⟨true, 3⟩] = .ja ∧
+    kontrollmeldungErfuellt .regel { ZustaendigkeitAntragVerfahren.beispielPerson with wohnsitzImAuslandBezugZulaessig := true } [⟨true, 1⟩] = .nein ∧
+    -- Stelle nicht zu ermitteln
+    kontrollmeldungErfuellt .regel { ZustaendigkeitAntragVerfahren.beispielPerson with anknuepfung := ⟨some 9, none, none⟩ } [⟨true, 1⟩] = .offen := by
   decide
 
 /-- Die Lage nach einer versäumten Kontrollmeldung. -/
@@ -180,17 +208,24 @@ def verlustTritt (v : Versaeumnis) : Wertung :=
   Wertung.und (Wertung.ofBool (v.belehrt && v.unterlassen)) (Wertung.nicht v.triftigerGrund)
 
 /-- Abs 2 Satz 1 und 2: Die Tage zwischen dem Tag der versäumten Kontrollmeldung und dem Tag der Geltendmachung (Unterschied der Tageszahlen). -/
-def zeitraum (versaeumt geltendmachung : Tag) : Nat := geltendmachung - versaeumt
+def zeitraum (versaeumt geltendmachung : Tag) : Option Nat :=
+  if versaeumt ≤ geltendmachung then some (geltendmachung - versaeumt) else none
 
 /-- Abs 2 Satz 2: Liegen mehr als 62 Tage dazwischen, gibt es für den übersteigenden Zeitraum kein Arbeitslosengeld bzw. keine Notstandshilfe; die Zahl
     der übersteigenden Tage. Eine Dauer, nicht verschoben.
     @key art3p49/abs2/satz2 -/
-def ohneAnspruchUeber62 (versaeumt geltendmachung : Tag) : Nat := zeitraum versaeumt geltendmachung - 62
+def ohneAnspruchUeber62 (versaeumt geltendmachung : Tag) : Option Nat :=
+  (zeitraum versaeumt geltendmachung).map (· - 62)
+
+/-- Gegenlesart zu „zwischen“ (Satz 2): Schließt „zwischen“ beide Randtage aus, liegen bei einem Unterschied der Tageszahlen von `d` genau `d - 1` Tage
+    dazwischen; der übersteigende Zeitraum ist dann um einen Tag kürzer. -/
+def ohneAnspruchUeber62OhneRandtage (versaeumt geltendmachung : Tag) : Option Nat :=
+  (zeitraum versaeumt geltendmachung).map (fun d => (d - 1) - 62)
 
 /-- Abs 2 Satz 3: Der Zeitraum des Anspruchsverlustes verkürzt sich um die Tage einer arbeitslosenversicherungspflichtigen Beschäftigung in diesem Zeitraum.
     @key art3p49/abs2/satz3 -/
-def verlorenTage (versaeumt geltendmachung : Tag) (beschaeftigungstage : Nat) : Nat :=
-  zeitraum versaeumt geltendmachung - beschaeftigungstage
+def verlorenTage (versaeumt geltendmachung : Tag) (beschaeftigungstage : Nat) : Option Nat :=
+  (zeitraum versaeumt geltendmachung).map (· - beschaeftigungstage)
 
 /-- Abs 2 Satz 4: Ist strittig, ob ein triftiger Grund vorliegt, ist der Regionalbeirat anzuhören.
     @key art3p49/abs2/satz4 -/
@@ -199,9 +234,13 @@ def regionalbeiratAnzuhoeren (strittig : Bool) : Bool := strittig
 theorem verlust_beispiele :
     verlustTritt ⟨true, true, .nein⟩ = .ja ∧ verlustTritt ⟨true, true, .ja⟩ = .nein ∧ verlustTritt ⟨true, true, .offen⟩ = .offen ∧
     verlustTritt ⟨false, true, .offen⟩ = .nein ∧ verlustTritt ⟨true, false, .nein⟩ = .nein ∧
-    zeitraum 100 110 = 10 ∧ zeitraum 100 100 = 0 ∧
-    ohneAnspruchUeber62 100 162 = 0 ∧ ohneAnspruchUeber62 100 163 = 1 ∧ ohneAnspruchUeber62 100 110 = 0 ∧
-    verlorenTage 100 110 3 = 7 ∧ verlorenTage 100 110 0 = 10 ∧ verlorenTage 100 110 10 = 0 ∧
+    zeitraum 100 110 = some 10 ∧ zeitraum 100 100 = some 0 ∧ zeitraum 110 100 = none ∧
+    ohneAnspruchUeber62 100 162 = some 0 ∧ ohneAnspruchUeber62 100 163 = some 1 ∧ ohneAnspruchUeber62 100 110 = some 0 ∧
+    ohneAnspruchUeber62 110 100 = none ∧
+    -- Gegenlesart: bei 63 Tagen Unterschied liegen 62 Tage dazwischen, nichts übersteigt
+    ohneAnspruchUeber62OhneRandtage 100 163 = some 0 ∧ ohneAnspruchUeber62OhneRandtage 100 164 = some 1 ∧
+    ohneAnspruchUeber62OhneRandtage 100 100 = some 0 ∧ ohneAnspruchUeber62OhneRandtage 110 100 = none ∧
+    verlorenTage 100 110 3 = some 7 ∧ verlorenTage 100 110 0 = some 10 ∧ verlorenTage 100 110 10 = some 0 ∧ verlorenTage 110 100 3 = none ∧
     regionalbeiratAnzuhoeren true = true ∧ regionalbeiratAnzuhoeren false = false := by
   decide
 
@@ -313,25 +352,36 @@ theorem auszahlung_beispiele :
     auszahlungsmonat 2026 3 = (2026, 4) ∧ auszahlungsmonat 2026 11 = (2026, 12) ∧ auszahlungsmonat 2026 12 = (2027, 1) := by
   decide
 
-/-- Abs 2 Satz 3 und Abs 3: In besonders berücksichtigungswürdigen Fällen kann die regionale Geschäftsstelle eine Sonder- oder Zwischenauszahlung
-    (Abs 2 Satz 3) bzw. eine vorzeitige Auszahlung (Abs 3 Satz 1) veranlassen; die vorzeitige Auszahlung kann auch vor der Zuerkennung erfolgen, sofern
-    mit ihr gerechnet werden kann (Satz 2); eine wiederholte vorzeitige Auszahlung ist nicht vorzunehmen, wenn sie in der Absicht begehrt wird, die
-    monatliche Auszahlung zu umgehen (Satz 3). Das Ergebnis ist die Zulässigkeit; das Ermessen ist nicht modelliert.
-    @key art3p51/abs2/satz3, art3p51/abs3/satz1, art3p51/abs3/satz2, art3p51/abs3/satz3 -/
+/-- Abs 2 Satz 3: In besonders berücksichtigungswürdigen Fällen kann die regionale Geschäftsstelle jeweils eine Sonder- oder Zwischenauszahlung veranlassen.
+    Das Ergebnis ist die Zulässigkeit (die Wertung „besonders berücksichtigungswürdig“); die Bedingungen des Abs 3 gelten hier nicht; das Ermessen ist nicht
+    modelliert.
+    @key art3p51/abs2/satz3 -/
+def sonderauszahlungZulaessig (beruecksichtigungswuerdig : Wertung) : Wertung := beruecksichtigungswuerdig
+
+/-- Abs 3: In besonders berücksichtigungswürdigen Fällen kann die regionale Geschäftsstelle eine vorzeitige Auszahlung vornehmen (Satz 1); sie kann auch vor
+    der Zuerkennung erfolgen, sofern mit der Zuerkennung gerechnet werden kann (Satz 2); eine wiederholte vorzeitige Auszahlung ist nicht vorzunehmen, wenn
+    sie in der Absicht begehrt wird, die monatliche Auszahlung zu umgehen (Satz 3; die Absicht ist Wertung). Das Ergebnis ist die Zulässigkeit; das Ermessen
+    ist nicht modelliert.
+    @key art3p51/abs3/satz1, art3p51/abs3/satz2, art3p51/abs3/satz3 -/
 def vorzeitigeAuszahlungZulaessig (beruecksichtigungswuerdig : Wertung) (zuerkannt : Bool) (zuerkennungZuErwarten : Wertung)
-    (wiederholtUmUmgehungWillen : Bool) : Wertung :=
-  if wiederholtUmUmgehungWillen then .nein
-  else Wertung.und beruecksichtigungswuerdig (if zuerkannt then .ja else zuerkennungZuErwarten)
+    (wiederholt : Bool) (absichtUmgehung : Wertung) : Wertung :=
+  Wertung.und (Wertung.und beruecksichtigungswuerdig (if zuerkannt then .ja else zuerkennungZuErwarten))
+    (if wiederholt then Wertung.nicht absichtUmgehung else .ja)
 
 /-- Abs 3 Satz 1: „unter Bedachtnahme auf die vorliegenden Anspruchstage“: Höchstbetrag der vorzeitigen Auszahlung (Tagessatz mal Anspruchstage, in Cent).
     @key art3p51/abs3/satz1 -/
 def hoechstbetragVorzeitig (tagessatz : Cent) (anspruchstage : Nat) : Cent := tagessatz * anspruchstage
 
 theorem vorzeitig_beispiele :
-    vorzeitigeAuszahlungZulaessig .ja true .nein false = .ja ∧ vorzeitigeAuszahlungZulaessig .ja false .ja false = .ja ∧
-    vorzeitigeAuszahlungZulaessig .ja false .nein false = .nein ∧ vorzeitigeAuszahlungZulaessig .ja false .offen false = .offen ∧
-    vorzeitigeAuszahlungZulaessig .nein true .ja false = .nein ∧ vorzeitigeAuszahlungZulaessig .offen true .ja false = .offen ∧
-    vorzeitigeAuszahlungZulaessig .ja true .ja true = .nein ∧ vorzeitigeAuszahlungZulaessig .offen true .ja true = .nein ∧
+    sonderauszahlungZulaessig .ja = .ja ∧ sonderauszahlungZulaessig .nein = .nein ∧ sonderauszahlungZulaessig .offen = .offen ∧
+    vorzeitigeAuszahlungZulaessig .ja true .nein false .nein = .ja ∧ vorzeitigeAuszahlungZulaessig .ja false .ja false .nein = .ja ∧
+    vorzeitigeAuszahlungZulaessig .ja false .nein false .nein = .nein ∧ vorzeitigeAuszahlungZulaessig .ja false .offen false .nein = .offen ∧
+    vorzeitigeAuszahlungZulaessig .nein true .ja false .nein = .nein ∧ vorzeitigeAuszahlungZulaessig .offen true .ja false .nein = .offen ∧
+    -- wiederholt: die Absicht, die monatliche Auszahlung zu umgehen, schließt aus; fehlt sie, bleibt es bei der Zulässigkeit; ist sie offen, bleibt es offen
+    vorzeitigeAuszahlungZulaessig .ja true .ja true .ja = .nein ∧ vorzeitigeAuszahlungZulaessig .offen true .ja true .ja = .nein ∧
+    vorzeitigeAuszahlungZulaessig .ja true .ja true .nein = .ja ∧ vorzeitigeAuszahlungZulaessig .ja true .ja true .offen = .offen ∧
+    -- nicht wiederholt: die Absicht spielt keine Rolle
+    vorzeitigeAuszahlungZulaessig .ja true .ja false .ja = .ja ∧
     hoechstbetragVorzeitig 2500 10 = 25000 ∧ hoechstbetragVorzeitig 2500 0 = 0 := by
   decide
 
@@ -416,7 +466,7 @@ def empfaenger (handlungsunfaehig : Bool) (v : Vertretung) : Option Empfaenger :
 
 /-- Die möglichen Dritten bei Sucht. -/
 inductive Dritter where
-  | verlaesslicherFamilienangehoeriger
+  | familienangehoeriger
   | aufenthaltsgemeinde
   | sonstiger
   deriving DecidableEq, Repr
@@ -424,20 +474,23 @@ inductive Dritter where
 /-- Abs 3: Ist der Bezugsberechtigte trunksüchtig oder rauschgiftsüchtig, kann die Leistung verlässlichen Familienangehörigen oder der Aufenthaltsgemeinde zur
     Verwendung für den Bezugsberechtigten ausgezahlt werden (Ergebnis: Zulässigkeit der Auszahlung an den Dritten).
     @key art3p53/abs3 -/
-def auszahlungAnDritten (suechtig : Wertung) (d : Dritter) : Wertung :=
+def auszahlungAnDritten (suechtig : Wertung) (d : Dritter) (verlaesslich : Wertung) : Wertung :=
   match d with
-  | .verlaesslicherFamilienangehoeriger => suechtig
+  | .familienangehoeriger => Wertung.und suechtig verlaesslich
   | .aufenthaltsgemeinde => suechtig
-  | .sonstiger => .nein
+  | .sonstiger => .offen
 
 theorem dritte_beispiele :
     anordnungZulaessig .arbeitslosengeld false true = .ja ∧ anordnungZulaessig .arbeitslosengeld true false = .ja ∧
     anordnungZulaessig .arbeitslosengeld true true = .nein ∧ anordnungZulaessig .notstandshilfe false false = .offen ∧
     empfaenger false .keine = some .bezugsberechtigter ∧ empfaenger true .gesetzlich = some .gesetzlicherVertreter ∧
     empfaenger true .bevollmaechtigt = some .bevollmaechtigter ∧ empfaenger true .keine = none ∧
-    auszahlungAnDritten .ja .verlaesslicherFamilienangehoeriger = .ja ∧ auszahlungAnDritten .ja .aufenthaltsgemeinde = .ja ∧
-    auszahlungAnDritten .offen .aufenthaltsgemeinde = .offen ∧ auszahlungAnDritten .nein .aufenthaltsgemeinde = .nein ∧
-    auszahlungAnDritten .ja .sonstiger = .nein := by
+    auszahlungAnDritten .ja .familienangehoeriger .ja = .ja ∧ auszahlungAnDritten .ja .aufenthaltsgemeinde .nein = .ja ∧
+    auszahlungAnDritten .ja .familienangehoeriger .nein = .nein ∧ auszahlungAnDritten .ja .familienangehoeriger .offen = .offen ∧
+    auszahlungAnDritten .nein .familienangehoeriger .offen = .nein ∧
+    auszahlungAnDritten .offen .aufenthaltsgemeinde .ja = .offen ∧ auszahlungAnDritten .nein .aufenthaltsgemeinde .ja = .nein ∧
+    -- andere Dritte: der Text sagt nichts (Ermächtigung, kein Verbot)
+    auszahlungAnDritten .ja .sonstiger .ja = .offen ∧ auszahlungAnDritten .nein .sonstiger .ja = .offen := by
   decide
 
 /-! ## § 55: Mitwirkung der Gemeinden -/
@@ -451,7 +504,9 @@ inductive Aufgabe where
   deriving DecidableEq, Repr
 
 /-- Abs 1: Die Gemeinden sind auf Verlangen der Landesgeschäftsstelle verpflichtet, bei der Geltendmachung des Anspruches, bei der Kontrollmeldung und bei
-    der Auszahlung des Arbeitslosengeldes mitzuwirken. Der Text nennt nur das Arbeitslosengeld; für die Notstandshilfe ist das Ergebnis `offen`.
+    der Auszahlung des Arbeitslosengeldes mitzuwirken. „des Arbeitslosengeldes“ steht nur bei der Auszahlung; Geltendmachung des Anspruches und Kontrollmeldung
+    sind allgemein gefasst (§ 49 nennt Arbeitslosengeld und Notstandshilfe), das Ergebnis ist dort für jede Leistungsart `ja`. Bei der Auszahlung der
+    Notstandshilfe ist es `offen`.
     @key art3p55/abs1 -/
 def gemeindeMussMitwirken (art : Leistungsart) (verlangtVonLandesgeschaeftsstelle : Bool) (a : Aufgabe) : Wertung :=
   if verlangtVonLandesgeschaeftsstelle = false then .nein
@@ -459,12 +514,15 @@ def gemeindeMussMitwirken (art : Leistungsart) (verlangtVonLandesgeschaeftsstell
     match art, a with
     | _, .sonstige => .nein
     | .arbeitslosengeld, _ => .ja
-    | .notstandshilfe, _ => .offen
+    | .notstandshilfe, .auszahlung => .offen
+    | .notstandshilfe, _ => .ja
 
 theorem gemeinde_beispiele :
     gemeindeMussMitwirken .arbeitslosengeld true .geltendmachung = .ja ∧ gemeindeMussMitwirken .arbeitslosengeld true .kontrollmeldung = .ja ∧
     gemeindeMussMitwirken .arbeitslosengeld true .auszahlung = .ja ∧ gemeindeMussMitwirken .arbeitslosengeld true .sonstige = .nein ∧
     gemeindeMussMitwirken .arbeitslosengeld false .auszahlung = .nein ∧ gemeindeMussMitwirken .notstandshilfe true .auszahlung = .offen ∧
+    gemeindeMussMitwirken .notstandshilfe true .geltendmachung = .ja ∧ gemeindeMussMitwirken .notstandshilfe true .kontrollmeldung = .ja ∧
+    gemeindeMussMitwirken .notstandshilfe false .kontrollmeldung = .nein ∧
     gemeindeMussMitwirken .notstandshilfe true .sonstige = .nein := by
   decide
 
