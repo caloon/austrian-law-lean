@@ -2106,9 +2106,12 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
+import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
+import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.BewertungGrundsaetze
@@ -2128,8 +2131,13 @@ import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
+import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
+import AustrianLawLean.UGB.KonsolidierungZusammenfassung
+import AustrianLawLean.UGB.KonzernanhangAngaben
+import AustrianLawLean.UGB.Konzernlagebericht
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
+import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.UGB.OGBeschlussfassung
@@ -2141,7 +2149,9 @@ import AustrianLawLean.UGB.PassivpostenWertansaetze
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.UGB.ProkuraErteilungUmfang
 import AustrianLawLean.UGB.ProkuraUmfangWiderruf
+import AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung
 import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.StilleGesellschaft
