@@ -42,8 +42,8 @@ HASH_ART = "eu-text-v1"
 # optional Berichtigung `R(01)` bzw. Fassung `(01)`; z. B. 32021R0782, 32003L0088, 62019CJ0311.
 CELEX_RE = re.compile(r"^[0-9]{5}[A-Z]{1,2}[0-9]{4}(?:R?\([0-9]{2}\))?$")
 SPRACHE_RE = re.compile(r"^[a-z]{2,3}$")
-# Ein abgerufener Rechtstext muss mindestens ein Artikelwort enthalten, sonst wird er nicht zwischengespeichert.
-PLAUSIBEL_RE = re.compile(r"\b(?:Artikel|Article)\b", re.I)
+# Ein abgerufener Rechtstext (Gesetz oder EuGH-Entscheidung) muss ein typisches Strukturwort enthalten, sonst wird er nicht zwischengespeichert.
+PLAUSIBEL_RE = re.compile(r"\b(?:Artikel|Article|Urteil|Beschluss|Judgment|Order|Gerichtshof)\b", re.I)
 SPRACHE_HEADER = {
     "deu": "de,deu;q=0.9",
     "de": "de,deu;q=0.9",
@@ -179,7 +179,7 @@ def hole_html(
             {"Accept": "application/xhtml+xml", "Accept-Language": lang_header},
         )
     except hoeflich.AbrufFehler as exc:
-        if exc.status != 406:
+        if exc.status not in (404, 406):
             raise
         daten = _http_get(
             url,

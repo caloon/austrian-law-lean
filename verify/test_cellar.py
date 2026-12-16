@@ -180,6 +180,26 @@ class TestCellarOffline(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("kein Zugriff", err.getvalue())
 
+    def test_404_fallback_und_eugh_plausibilitaet(self) -> None:
+        """Ältere EU-Akte (z. B. 32003L0088) liefern bei application/xhtml+xml HTTP 404 und erst bei text/html 200;
+        EuGH-Urteile (6…CJ…) enthalten „Urteil“/„Gerichtshof“ statt „Artikel“."""
+        eugh_html = "<html><body><h1>URTEIL DES GERICHTSHOFS</h1><p>Rn 51: Verbraucher nach Art. 2 Buchst. b.</p></body></html>"
+        aufrufe: list[str] = []
+
+        def fake_get(url: str, headers: dict[str, str]) -> bytes:
+            aufrufe.append(headers["Accept"])
+            if headers["Accept"] == "application/xhtml+xml":
+                raise hoeflich.AbrufFehler("HTTP 404", url=url, status=404)
+            return eugh_html.encode("utf-8")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            with mock.patch.object(cellar, "_http_get", side_effect=fake_get):
+                roh, _url, aus_cache = cellar.hole_html("62021CJ0570", cache_dir=cache)
+        self.assertFalse(aus_cache)
+        self.assertEqual(aufrufe, ["application/xhtml+xml", "text/html"])
+        self.assertIn("GERICHTSHOFS", roh)
+
 
 if __name__ == "__main__":
     unittest.main()
