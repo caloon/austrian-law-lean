@@ -33,7 +33,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 ## Befunde
 
 * **Fünf Jahre ab Eintragung (`verjaehrungsbeginn`, `endeDerVerjaehrung`, `verjaehrt`):** Die Verjährung der Ansprüche gegen einen Gesellschafter aus Gesellschaftsverbindlichkeiten läuft fünf Jahre ab der Eintragung der Auflösung, bei späterer Fälligkeit ab dieser (`nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`).
-* **Kürzere Verjährung (`lesarten_kuerzere_frist`):** Hängt die Verjährung des Anspruchs gegen die Gesellschaft kürzer, ist das Ergebnis zwischen den Lesarten `offen`.
+* **Kürzere Verjährung (`lesarten_kuerzere_frist`, `ohne_beginn_gegen_gesellschaft_offen`):** Unterliegt der Anspruch gegen die Gesellschaft einer kürzeren Verjährung, ist das Ergebnis zwischen den Lesarten `offen`; ist der Beginn gegen die Gesellschaft nicht angegeben (`beginnGegenGesellschaft = none`), liefert `endeDerVerjaehrung` `none` und `verjaehrt` durchgängig `offen`.
 * **Fristende am Wochenende (`grenzfall_wochenende`):** Fällt das rechnerische Ende auf einen Samstag, ist das Ergebnis bis zum nächsten Werktag `offen`.
 * **Unterbrechung (`unterbrechungWirktGegenueber`):** Die Unterbrechung gegenüber der aufgelösten Gesellschaft wirkt gegenüber den Gesellschaftern, die ihr zur Zeit der Auflösung angehörten; für andere sagt Abs 4 nichts (`none`).
 
@@ -73,7 +73,7 @@ structure Gesellschafteranspruch where
   faelligAm : Datum
   /-- Dauer der kürzeren Verjährung des Anspruchs gegen die Gesellschaft in Monaten, falls er einer kürzeren Verjährung unterliegt. -/
   kuerzereVerjaehrungMonate : Option Nat := none
-  /-- Beginn der kürzeren Verjährung nach den für den Anspruch gegen die Gesellschaft geltenden Regeln, falls bekannt. Pflichtfeld; `none`: nicht erheblich. Bei `kuerzereVerjaehrungMonate = some k` mit `k < 60` und `none` entscheidet `endeDerVerjaehrung` allein nach Lesart B (Beginn nach Abs 2 und 3), nicht `offen`. -/
+  /-- Beginn der kürzeren Verjährung nach den für den Anspruch gegen die Gesellschaft geltenden Regeln, falls bekannt. Pflichtfeld; bei `kuerzereVerjaehrungMonate = some k` mit `k < 60` und `none` steht das Ende nach Lesart A nicht fest, sodass `endeDerVerjaehrung` `none` und `verjaehrt` `.offen` liefert. -/
   beginnGegenGesellschaft : Option Datum
 
 /-- § 159 Abs 2 und 3: Die Verjährung beginnt mit dem Ende des Tages, an dem die Auflösung in das Firmenbuch eingetragen wird; wird der Anspruch gegen die Gesellschaft erst nach der Eintragung fällig, mit dem Zeitpunkt der Fälligkeit.
@@ -84,7 +84,7 @@ def verjaehrungsbeginn (eintragung faellig : Datum) : Datum :=
   if Datum.lt eintragung faellig then faellig else eintragung
 
 /-- § 159 Abs 1: Das Ende der Verjährung der Ansprüche gegen einen Gesellschafter: fünf Jahre nach dem Beginn, sofern nicht der Anspruch gegen die Gesellschaft einer kürzeren Verjährung unterliegt; dann zwei Lesarten (kürzere Dauer ab dem Beginn nach Abs 2 und 3, oder kürzere
-    Verjährung mit dem Beginn gegen die Gesellschaft), zwischen denen das Ende `offen` ist (bei `beginnGegenGesellschaft = none` und `k < 60` gilt allein Lesart B). `none`, wenn die Auflösung noch nicht eingetragen ist (die Verjährung hat nach § 159 nicht begonnen).
+    Verjährung mit dem Beginn gegen die Gesellschaft), zwischen denen das Ende `offen` ist. `none`, wenn die Auflösung noch nicht eingetragen ist (die Verjährung hat nach § 159 nicht begonnen) oder eine kürzere Verjährung (`k < 60`) ohne bekannten Beginn gegen die Gesellschaft (`beginnGegenGesellschaft = none`) vorliegt.
     @key p159/abs1 -/
 def endeDerVerjaehrung (a : Gesellschafteranspruch) : Option Ende :=
   match a.aufloesungEingetragenAm with
@@ -94,16 +94,16 @@ def endeDerVerjaehrung (a : Gesellschafteranspruch) : Option Ende :=
     match a.kuerzereVerjaehrungMonate with
     | some k =>
       if k < 60 then
-        let lesartB := verjaehrungsende (Datum.plusMonate b k)
         match a.beginnGegenGesellschaft with
-        | none => some lesartB
+        | none => none
         | some bg =>
+          let lesartB := verjaehrungsende (Datum.plusMonate b k)
           let lesartA := verjaehrungsende (Datum.plusMonate bg k)
           some (Ende.aus (min lesartA.frueh lesartB.frueh) (max lesartA.spaet lesartB.spaet))
       else some (verjaehrungsende (Datum.plusJahre b 5))
     | none => some (verjaehrungsende (Datum.plusJahre b 5))
 
-/-- § 159 Abs 1: Ist der Anspruch am Tag `tag` verjährt? `nein` bis zum Ende der Verjährung, `ja` danach, dazwischen (offene Lesarten) und vor Beginn der Verjährung `offen`. -/
+/-- § 159 Abs 1: Ist der Anspruch am Tag `tag` verjährt? `nein` bis zum Ende der Verjährung, `ja` danach, dazwischen (offene Lesarten), vor Beginn der Verjährung und bei kürzerer Verjährung ohne bekannten Beginn gegen die Gesellschaft `offen`. -/
 def verjaehrt (a : Gesellschafteranspruch) (tag : Datum) : Wertung :=
   match endeDerVerjaehrung a with
   | none => .offen
@@ -141,13 +141,26 @@ theorem grenzfall_wochenende :
     verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 18⟩ = .ja := by decide +kernel
 
 /-- Kürzere Verjährung gegen die Gesellschaft (36 Monate, Beginn gegen die Gesellschaft am 1. 1. 2027): Nach Lesart B (ab 15. 3. 2027) endet sie am 15. 3. 2030, nach Lesart A am 1. 1. 2030 (Neujahr, Verschiebung auf 2. 1.).
-    Bis 1. 1. 2030 nicht verjährt, am 2. 2. 2030 `offen`, nach dem 15. 3. 2030 verjährt; ohne Angabe des Beginns gegen die Gesellschaft entscheidet allein Lesart B. -/
+    Bis 1. 1. 2030 nicht verjährt, am 2. 2. 2030 `offen`, nach dem 15. 3. 2030 verjährt; ohne Angabe des Beginns gegen die Gesellschaft steht das Ende nach Lesart A nicht fest (`none` bzw. `offen` vor und nach dem Ende nach Lesart B). -/
 theorem lesarten_kuerzere_frist :
     verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36, beginnGegenGesellschaft := some ⟨2027, 1, 1⟩ } ⟨2030, 1, 1⟩ = .nein ∧
     verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36, beginnGegenGesellschaft := some ⟨2027, 1, 1⟩ } ⟨2030, 2, 2⟩ = .offen ∧
     verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36, beginnGegenGesellschaft := some ⟨2027, 1, 1⟩ } ⟨2030, 3, 16⟩ = .ja ∧
-    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36 } ⟨2030, 3, 15⟩ = .nein ∧
-    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36 } ⟨2030, 3, 16⟩ = .ja := by decide +kernel
+    endeDerVerjaehrung { beispielFrueh with kuerzereVerjaehrungMonate := some 36 } = none ∧
+    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36 } ⟨2030, 3, 15⟩ = .offen ∧
+    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 36 } ⟨2030, 3, 16⟩ = .offen := by decide +kernel
+
+/-- Bei kürzerer Verjährung (`k < 60`) ohne bekannten Beginn gegen die Gesellschaft (`beginnGegenGesellschaft = none`) bleibt `verjaehrt` für jeden Tag `offen`. -/
+theorem ohne_beginn_gegen_gesellschaft_offen (a : Gesellschafteranspruch) (k : Nat) (tag : Datum)
+    (hk : a.kuerzereVerjaehrungMonate = some k) (hlt : k < 60)
+    (hb : a.beginnGegenGesellschaft = none) :
+    endeDerVerjaehrung a = none ∧ verjaehrt a tag = .offen := by
+  have he : endeDerVerjaehrung a = none := by
+    unfold endeDerVerjaehrung
+    cases a.aufloesungEingetragenAm with
+    | none => rfl
+    | some e => simp [hk, hlt, hb]
+  exact ⟨he, by simp [verjaehrt, he]⟩
 
 /-- Eine Verjährung von 60 Monaten oder mehr gegen die Gesellschaft ist nicht „kürzer“: Es bleibt bei den fünf Jahren. -/
 theorem nicht_kuerzer :
@@ -168,12 +181,12 @@ theorem grenzfall_karfreitag :
     verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 30⟩ = .offen ∧
     verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2027, 3, 26⟩ } ⟨2032, 3, 31⟩ = .ja := by decide +kernel
 
-/-- Grenze der „kürzeren“ Verjährung (beidseitig): 58 Monate gegen die Gesellschaft sind kürzer als fünf Jahre (Ende 15. 1. 2032); 59 Monate ebenso (rechnerisches Ende Sonntag, 15. 2. 2032, späteres Ende Montag, 16. 2.); 60 Monate sind es nicht, dann gilt das Ende nach fünf Jahren. -/
+/-- Grenze der „kürzeren“ Verjährung (beidseitig, mit Beginn gegen die Gesellschaft am Eintragungstag 15. 3. 2027): 58 Monate gegen die Gesellschaft sind kürzer als fünf Jahre (Ende 15. 1. 2032); 59 Monate ebenso (rechnerisches Ende Sonntag, 15. 2. 2032, späteres Ende Montag, 16. 2.); 60 Monate sind es nicht, dann gilt das Ende nach fünf Jahren (auch ohne Angabe von `beginnGegenGesellschaft`). -/
 theorem kuerzere_frist_grenze :
-    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 58 } ⟨2032, 1, 15⟩ = .nein ∧
-    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 58 } ⟨2032, 1, 16⟩ = .ja ∧
-    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 59 } ⟨2032, 2, 14⟩ = .nein ∧
-    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 59 } ⟨2032, 2, 17⟩ = .ja ∧
+    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 58, beginnGegenGesellschaft := some ⟨2027, 3, 15⟩ } ⟨2032, 1, 15⟩ = .nein ∧
+    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 58, beginnGegenGesellschaft := some ⟨2027, 3, 15⟩ } ⟨2032, 1, 16⟩ = .ja ∧
+    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 59, beginnGegenGesellschaft := some ⟨2027, 3, 15⟩ } ⟨2032, 2, 14⟩ = .nein ∧
+    verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 59, beginnGegenGesellschaft := some ⟨2027, 3, 15⟩ } ⟨2032, 2, 17⟩ = .ja ∧
     verjaehrt { beispielFrueh with kuerzereVerjaehrungMonate := some 60 } ⟨2032, 2, 17⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
