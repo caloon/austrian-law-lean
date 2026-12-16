@@ -67,6 +67,16 @@ class MergeStandTest(unittest.TestCase):
         erg2, _ = mergen(BASIS, t, o)
         self.assertEqual(sorted(map(merge_stand._text, json.loads(erg2)["normen"])), sorted(map(merge_stand._text, d["normen"])))
 
+    def test_umordnung_einer_seite(self):
+        """Hat nur eine Seite bestehende Einträge umgeordnet, gilt deren Reihenfolge (wie beim Textmerge)."""
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"].append(norm("10", "NOR10000010", ["AustrianLawLean/ABGB/O.lean"]))
+        t["normen"].insert(0, t["normen"].pop(2))           # § 3 nach vorn
+        for b, x, y in ((BASIS, o, t), (BASIS, t, o)):
+            erg, konflikte = mergen(b, x, y)
+            self.assertEqual(konflikte, [])
+            self.assertEqual([n["nummer"] for n in json.loads(erg)["normen"]], ["3", "1", "2", "10"])
+
     def test_beidseitig_geaendert_ist_konflikt(self):
         o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
         o["normen"][1]["hash"] = "sha256:" + "1" * 64

@@ -23,8 +23,9 @@ Wie gemergt wird:
 * **Echter Konflikt** (dasselbe Feld auf beiden Seiten verschieden geändert, etwa `hash` oder `dokumentnummer`, oder
   gelöscht gegen geändert): Meldung mit Eintrag und beiden Werten, Konfliktmarker an der Stelle in der Datei, Exit 1.
   Git zeigt `stand.json` dann als Konflikt; von Hand lösen (beide Werte gegen das RIS prüfen), dann `git add`.
-* Reihenfolge: die eigene Fassung; neue Einträge der anderen Seite stehen hinter ihrem Vorgänger aus der anderen
-  Fassung (nach neuen eigenen Einträgen an derselben Stelle). Ausgabe wie die Werkzeuge schreiben
+* Reihenfolge der Einträge: die eigene Fassung, außer nur die andere Seite hat bestehende Einträge umgeordnet (dann
+  deren). Neue Einträge der anderen Seite stehen hinter ihrem Vorgänger aus deren Fassung (nach neuen Einträgen der
+  ersten Seite an derselben Stelle). Felder: Reihenfolge der eigenen Fassung, neue Felder hinter ihrem Vorgänger. Ausgabe wie die Werkzeuge schreiben
   (`json.dumps(…, indent=2, ensure_ascii=False)` und Zeilenende), ein Merge ohne Änderung ist bytegleich.
 * Ist eine der drei Fassungen kein gültiges JSON (etwa mit Konfliktmarkern) oder ist ein Schlüssel innerhalb einer
   Fassung doppelt, fällt der Treiber mit Meldung auf `git merge-file` (Textmerge mit Markern) zurück.
@@ -181,25 +182,39 @@ class Merge:
                        f"({x.get('dokumentnummer')})]"
             return f"{feld}[{' '.join(str(v) for v in k if v)}]"
 
-        erg: list[tuple[tuple, object]] = []
-        for k, ov in O.items():
-            bv, tv = B.get(k, FEHLT), T.get(k, FEHLT)
+        # Reihenfolge: die eigene Fassung; hat nur die andere Seite bestehende Einträge umgeordnet, deren Reihenfolge
+        def umgeordnet(X: dict) -> bool:
+            return [k for k in X if k in B] != [k for k in B if k in X]
+        eigen_zuerst = not (umgeordnet(T) and not umgeordnet(O))
+        P, S = (O, T) if eigen_zuerst else (T, O)
+
+        def zusammen(k, pv, sv, bv):
+            """Wert aus Haupt- (P) und Nebenseite (S), Konflikte immer als eigen/andere."""
+            ov, tv = (pv, sv) if eigen_zuerst else (sv, pv)
             if tv is FEHLT and bv is not FEHLT:          # auf der anderen Seite gelöscht
-                if ov == bv:
-                    continue
-                erg.append((k, self.konflikt(name(k, ov) + " (eigen geändert, andere Seite gelöscht)", ov, FEHLT, bv)))
+                return None if ov == bv else self.konflikt(
+                    name(k, ov) + " (eigen geändert, andere Seite gelöscht)", ov, FEHLT, bv)
+            if ov is FEHLT and bv is not FEHLT:          # auf der eigenen Seite gelöscht
+                return None if tv == bv else self.konflikt(
+                    name(k, tv) + " (eigen gelöscht, andere Seite geändert)", FEHLT, tv, bv)
+            if ov is FEHLT:
+                return tv
+            if tv is FEHLT:
+                return ov
+            return self.wert(bv, ov, tv, name(k, ov))
+
+        erg: list[tuple[tuple, object]] = []
+        for k, pv in P.items():
+            w = zusammen(k, pv, S.get(k, FEHLT), B.get(k, FEHLT))
+            if w is not None:
+                erg.append((k, w))
+        sreihe = list(S)
+        for k, sv in S.items():
+            if k in P:
                 continue
-            erg.append((k, ov if tv is FEHLT else self.wert(bv, ov, tv, name(k, ov))))
-        treihe = list(T)
-        for k, tv in T.items():
-            if k in O:
-                continue
-            bv = B.get(k, FEHLT)
-            if bv is not FEHLT:                          # auf der eigenen Seite gelöscht
-                if tv == bv:
-                    continue
-                tv = self.konflikt(name(k, tv) + " (eigen gelöscht, andere Seite geändert)", FEHLT, tv, bv)
-            _einfuegen(erg, treihe, k, (k, tv), lambda e: e[0], neu_eigen=lambda kk: kk not in B)
+            w = zusammen(k, FEHLT, sv, B.get(k, FEHLT))
+            if w is not None:
+                _einfuegen(erg, sreihe, k, (k, w), lambda e: e[0], neu_eigen=lambda kk: kk not in B)
         return [v for _, v in erg]
 
     def datei(self, b: dict, o: dict, t: dict) -> dict:
@@ -225,10 +240,15 @@ class Merge:
 
 def _einfuegen(erg: list, andere_reihe: list, k, eintrag, schl, neu_eigen) -> None:
     """`eintrag` (Schlüssel `k`, aus der anderen Fassung) hinter seinen nächsten Vorgänger aus der anderen Fassung setzen,
-    der schon im Ergebnis steht, und hinter die neuen eigenen Einträge, die direkt darauf folgen."""
+    der schon im Ergebnis steht, und hinter die neuen eigenen Einträge, die direkt darauf folgen. Steht dort nach ihm
+    nichts mehr, was auch im Ergebnis steht (angehängt), kommt er ans Ende."""
     pos = {schl(e): i for i, e in enumerate(erg)}
     andere = set(andere_reihe)
-    i = andere_reihe.index(k) - 1
+    j = andere_reihe.index(k)
+    if not any(x in pos for x in andere_reihe[j + 1:]):
+        erg.append(eintrag)
+        return
+    i = j - 1
     while i >= 0 and andere_reihe[i] not in pos:
         i -= 1
     stelle = pos[andere_reihe[i]] + 1 if i >= 0 else 0
