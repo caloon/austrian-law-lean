@@ -518,6 +518,7 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
@@ -1179,6 +1180,7 @@ import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
+import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
@@ -2029,6 +2031,7 @@ import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkVAG.Anzeige
@@ -2079,6 +2082,7 @@ import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
@@ -2218,6 +2222,7 @@ import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgJagdG.Jagdkarte
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

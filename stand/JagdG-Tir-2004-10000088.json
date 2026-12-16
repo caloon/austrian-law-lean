@@ -1,0 +1,62 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000088",
+  "normen": [
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40050100",
+      "hash": "sha256:f6c2886d6bc94121d8e1f72349150d0aeb31df1a50944dfdc9f9bad912c9d047",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LTI40042042",
+      "hash": "sha256:acede0274b450d26e988486e24c075817e8f0eef30fd081d38f50699c57636b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40050102",
+      "hash": "sha256:725a7de48c1a9806aada11f3c57c6c8af6627cbae7edd1b5fb770f568485ead3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40037560",
+      "hash": "sha256:8ae6efedffd57cd2faee7229a4a148e5f7f54d04d3800262421c0beb9af2ddbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    }
+  ]
+}
