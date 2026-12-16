@@ -4,8 +4,8 @@ Inoffiziell, keine Rechtsauskunft. Fixes durch Claude (Sonnet 5.5) am 16. 12. 20
 (Branch `pr1128`), nichts gepusht.
 
 **Zu den Befundnummern:** Im Auftrag standen die Befunde 1 bis 5 (Klasse 1: Datum, Abweichung Text/Wert; Klasse 2: Gate, AGENTS.md;
-PR-Text). Die Befunde 6 bis 10 des Reviews lagen mir nicht vor; unter „Weitere Funde“ stehen die Punkte, die beim Erledigen
-aufgefallen sind (A bis E). Fehlen Punkte aus 6 bis 10, bitte nachliefern.
+PR-Text). Die Befunde 6 bis 10 des Reviews sind unten unter „Nachtrag (koordinierende Sitzung)“ zugeordnet; unter „Weitere Funde“
+stehen die Punkte, die beim Erledigen aufgefallen sind (A bis E).
 
 ## Befunde und Erledigung
 
@@ -91,4 +91,14 @@ Nach dem Zusammenführen ändert sich an `ALT_BESTAND` nichts (vier Altfälle).
 ## Offen / nicht gemacht
 
 * Kein `lake build`/`check_snapshots.sh` über alle Seiten, keine Mutationsläufe (CPU-Regel). `verify/check_snapshots.sh umlaufbeschluss` im Gate nachholen.
-* Befunde 6 bis 10 des Reviews (siehe oben).
+* Befund 10 (Satzbau „… angeschlagen … und nicht allen Eigentümern übersandt“) ist Folgearbeit.
+
+## Nachtrag (koordinierende Sitzung, Claude Opus 5.5)
+| Nr | Befund | Erledigung |
+|---|---|---|
+| 5 | #1127 und das Gate | erledigt: Die vier neuen Seiten bestehen das verschärfte Gate (siehe oben) |
+| 6 | „Fixes #903“ zu weit | PR-Text auf „Refs #903 (Teil …)“ geändert; die vier Altseiten bleiben offen |
+| 7 | Tests dünn | erledigt: 26 Tests, mit den Umgehungen, „Datei fehlt“ und `ALT_BESTAND` ohne JSON-Eintrag |
+| 8 | weicher Hinweis bei umgestelltem Altfall | erledigt: Ausgang 1 („Bestand kann gesenkt werden“) |
+| 9 | nur `beispielEntwurf` im Snapshot | erledigt: zusätzliche Blöcke (Muster, alle Vertretungsarten, alle Anteile abgegeben) |
+| 10 | Satzbau beim Übersenden | Folgearbeit (rein sprachlich) |
