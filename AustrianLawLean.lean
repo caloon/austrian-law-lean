@@ -1001,6 +1001,12 @@ import AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.VfGG.Eingabengebuehr
 import AustrianLawLean.VwGG.Eingabengebuehr
+import AustrianLawLean.VwGG.AufschiebendeWirkung
+import AustrianLawLean.VwGG.Aufwandersatz
+import AustrianLawLean.VwGG.Einstellung
+import AustrianLawLean.VwGG.Erkenntnisse
+import AustrianLawLean.VwGG.Fristsetzungsantrag
+import AustrianLawLean.VwGG.Verhandlung
 import AustrianLawLean.VwGG.AufwandersatzMehrere
 import AustrianLawLean.VwGG.AufwandersatzSonderfaelle
 import AustrianLawLean.VwGG.AufwandersatzAntrag
