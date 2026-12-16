@@ -610,9 +610,10 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
 * 2026-12-04 (AP 20): RIS-HTML (von `tools/zitate.py` gelesen) und API-Text (`tools/ris.py`) weichen
   manchmal ab, etwa in WiEReG § 2 „natürliche“ gegenüber „natürlichen Personen“. `zitate.py` sollte
   beide Fassungen versuchen oder den API-Text verwenden.
-* 2026-12-04: `tools/zitate.py` prüft bisher nur Normtexte (NOR…, L??…). Zitate aus Urteilen und
-  Rechtssätzen (RS…, ECLI) ergeben Fehlalarme. Diese Dokumente sollten ebenfalls geholt und
-  zwischengespeichert werden.
+* 2026-12-04 (Stand 16. 12. 2026): `tools/zitate.py` prüft „…“ gegen Normtexte (NOR…, L??…), Richtlinienregister
+  und im Zwischenspeicher gespeicherte Rechtssatz-/Entscheidungstexte (RS…, ECLI, JJx_…); die Rechtsprechungstexte
+  zählen nur zusätzlich zu einem Normtext in derselben Datei. Fehlt ein genannter Text im Zwischenspeicher, ist die
+  Datei nicht prüfbar (übersprungen und gezählt). Die Form »…« (Rechtsprechung) prüft weiter `tools/hinweise.py`.
 * 2026-12-04: Beim ersten Lauf über die vorhandenen Dateien wurde ein Zitat in
   `FSG/Mindestalter.lean` (§ 19 Abs 1 FSG) nicht im RIS-Text gefunden. Wahrscheinlich ist es eine
   ältere Fassung; das ist zu prüfen.
