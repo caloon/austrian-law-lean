@@ -43,7 +43,7 @@ namespace AustrianLawLean.Faelle.Landesabgaben1
 open LandesAbg
 
 /-- Die Ferienwohnung: 80 m² Nutzfläche, volles Jahr. -/
-def wohnung : Wohnsitzabgaben.Wohnung := ⟨80, 12, false, .c, 0⟩
+def wohnung : Wohnsitzabgaben.Wohnung := ⟨80, 12, false, .c, none⟩
 
 /-- **Frage:** Passt der Satz von 800 Euro für 80 m² in den Rahmen? **Antwort:** Ja: Der Rahmen ist 340 bis 810 Euro (Gesetz), 340 bis 893 Euro nach der Verordnung; 893,01 Euro wären unzulässig, 339,99 Euro auch. -/
 theorem fall_rahmen :
