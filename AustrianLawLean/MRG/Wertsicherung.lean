@@ -81,6 +81,8 @@ Wertsicherungsgesetz gibt es im RIS noch keine Rechtssätze (Abfragen `MieWeG §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Mieten-Wertsicherungsgesetz, § 16 Abs 9 MRG, OGH RS0135378 | `deckel_2025_ein_prozent`, `deckel_2026_zwei_prozent`, `halbierung_ueber_drei_prozent`, `wirksamer_zins_nie_ueber_hoechstzins`
+
 namespace AustrianLawLean.MRG.Wertsicherung
 
 /-- § 1 Abs 2 Z 3 MieWeG (ebenso § 16 Abs 6 MRG, § 5 Abs 2 RichtWG): Neues Entgelt in ganzen Cent

@@ -92,6 +92,8 @@ Zuordnung nach § 7 Abs 2 WMG wird nicht geprüft. (2) Die Beträge stammen aus 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 8 WMG, WMG-VO 2026 (Mindeststandards Wien) | `vo2026_stimmt_mit_prozentsaetzen`, `grundbetrag_ist_ein_viertel`, `unter_fuenf_euro_nichts`
+
 namespace AustrianLawLean.WMG.Mindeststandards
 
 /-- Konstellationen des § 8 Abs 2 WMG, soweit sie das Modell unterscheidet. -/

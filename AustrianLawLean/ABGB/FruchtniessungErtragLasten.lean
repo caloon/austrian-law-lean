@@ -82,6 +82,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 510 bis 513, 518, 519 ABGB (Fruchtgenuss: Berechtigung, Ertrag, Lasten, Wertminderung, Beweis, Ende), OGH RS0122435 | `verbrauchbar_nie_gegenstand`, `berechtigung_bargeld_kapital`, `schatz_nie`, `ertrag_gehoert_gdw`, `tragung_hoechstens_nutzungen`, `tragung_hoechstens_betrag`, `tragung_gdw`, `ohne_nutzungen_keine_tragung`, `rest_plus_tragung`, `nie_ja_verantwortlich`
+
 namespace AustrianLawLean.ABGB.FruchtniessungErtragLasten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

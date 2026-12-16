@@ -64,6 +64,8 @@ Höchstbeitragsgrundlage ausdrücklich, in den übrigen Ländern folgt sie aus d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Landarbeiterkammergesetze (Kärnten, NÖ, OÖ, Salzburg, Steiermark, Tirol) und Vorarlberg § 27 Abs 3 (Höchstsätze der Umlage) | `hoechstsatz_tabelle`, `kaernten_zustimmung`, `ein_prozent_zulaessig`, `umlage_monoton`, `hoechst_2026`
+
 namespace AustrianLawLean.LWKammer.Landarbeiterkammer
 
 open ASVG.Beitragsgrundlage

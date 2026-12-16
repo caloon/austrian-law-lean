@@ -72,6 +72,8 @@ verhältnismäßig ist und ob Gesundheitsschädlichkeit vorliegt, sind Parameter
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38, 39, 41 LMSVG (Aufforderung, Gefahr im Verzug, Beschlagnahme, Isolate) | `aufforderung_nicht_vor_z1_2_3_4_8`, `gefahr_im_verzug_frist`, `beschlagnahme_pflicht`, `beschlagnahme_vier_wochen`, `verfuegungsrecht_wechsel`, `isolate_zwei_tage`
+
 namespace AustrianLawLean.LMSVG.Massnahmen
 
 open AustrianLawLean.Grundlagen

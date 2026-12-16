@@ -54,6 +54,8 @@ die in Erfüllung eines nichtigen Vertrages erbracht wurde.«
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1174 ABGB, OGH RS0022095, RS0025591, RS0025607, RS0038378 | `wortlaut_ja_rechtsprechung_nein`, `rechtsprechung_ja_dann_wortlaut_ja`, `verhinderung_rueckforderung_angeordnet`, `darlehen_verbotenes_spiel`, `spiel_verboten_gdw`
+
 namespace AustrianLawLean.ABGB.UnerlaubterZweck
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

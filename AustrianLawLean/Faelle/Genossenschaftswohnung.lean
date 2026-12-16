@@ -75,6 +75,8 @@ WGG (Gesetzesnummer 10011509) § 13 (`NOR40268883`), § 14 (`NOR40268884`), § 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.8: Auszug oder Kauf der Genossenschaftswohnung | `berger_auszug`, `berger_kauf`, `berger_vorschreibung`, `gruber_befristung`
+
 namespace AustrianLawLean.Faelle.Genossenschaftswohnung
 
 open WGG

@@ -99,6 +99,8 @@ Abgefragt: `ris.py judikatur "WEG §36"` (Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 36 WEG 2002, OGH RS0113758, RS0082929, RS0042786 | `zahlung_rettet`, `mehrheit_ohne_beklagten`, `ohne_mehrheit_kein_ausschluss`, `beeintraechtigter_weg`, `versteigerung_nach_drei_monaten`, `zugerechnet_geringfuegig`
+
 namespace AustrianLawLean.WEG.Ausschluss
 
 open Frist

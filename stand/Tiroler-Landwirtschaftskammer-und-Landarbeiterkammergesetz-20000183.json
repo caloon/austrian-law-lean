@@ -1,0 +1,36 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000183",
+  "normen": [
+    {
+      "kurz": "Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz",
+      "gesetzesnummer": "20000183",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40044712",
+      "hash": "sha256:8c2ca5f7c685fa0ce637a43af7b8d54d7238a9a7b2f89c675b5c11d62bbe23ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Umlage der Landwirtschaftskammer, Grundbetrag 40 Euro, Hebesatz höchstens 1500 Prozent"
+    },
+    {
+      "kurz": "Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz",
+      "gesetzesnummer": "20000183",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LTI40044717",
+      "hash": "sha256:368fbd04a8ba3e8b7d6b8c6c805aef7823487d011ba7827a5ace9d1dcf3b712f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Umlage der Landarbeiterkammer, Höchstsatz 1 Prozent"
+    }
+  ]
+}

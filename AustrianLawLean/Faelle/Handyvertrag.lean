@@ -77,6 +77,8 @@ ElWG § 24 und § 34 (Module `ElWG.Lieferung`, `ElWG.Versorgung`) und KSchG § 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.7: Handyvertrag mit Preiserhöhung (§§ 118, 119, 135, 142, 143, 145 TKG 2021) | `bindung_und_angebot`, `erhoehung`, `kuendigung_und_abschlag`, `einspruch`, `mahnung_und_sperre`, `umzug_und_nummer`
+
 namespace AustrianLawLean.Faelle.Handyvertrag
 
 open TKG

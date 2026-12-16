@@ -107,6 +107,8 @@ zählt vom Tag der Verlustmeldung 28 Tage (der Tag der Meldung zählt nicht; das
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 31, 32 BWG, OGH RS0122157, RS0122474, RS0127419 | `namentlich_nie_losungswort`, `ab_15000_nur_identifizierter_kunde`, `hemmung_geht_vor`, `vertreter_unterschied`, `zinsen_mono`, `vorschusszinsen_le_habenzinsen`
+
 namespace AustrianLawLean.BWG.Sparbuch
 
 open Grundlagen

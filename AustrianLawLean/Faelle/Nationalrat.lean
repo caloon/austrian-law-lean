@@ -60,6 +60,8 @@ Bezügegesetz 1972 § 49e (`NOR40106520`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Verlangen auf Untersuchungsausschuss, Anfrage mit Debatte, Ausscheiden einer Abgeordneten mit Bezugsfortzahlung, Beiträgen und ohne Ruhebezug (§§ 33, 91, 92 GOG-NR; §§ 4, 6, 12, 13 BBezG; § 49e BezügeG) | `verlangen_im_fall`, `ausschuss_fristen_im_fall`, `anfrage_im_fall`, `bezug_im_fall`, `fortzahlung_im_fall`, `beitrag_im_fall`, `kein_ruhebezug_im_fall`
+
 namespace AustrianLawLean.Faelle.Nationalrat
 
 open Grundlagen

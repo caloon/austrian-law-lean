@@ -90,6 +90,8 @@ verlangt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: TP 9 lit b, §§ 26, 26a GGG | `pfandrecht_teurer_als_eigentum`, `beguenstigt_nie_teurer`, `eigentumsgebuehr_monoton`
+
 namespace AustrianLawLean.GGG.Eintragungsgebuehr
 
 /-- Das Verhältnis zwischen dem Vorberechtigten und dem Erwerber nach § 26a Abs 1 Z 1 (der

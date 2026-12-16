@@ -148,6 +148,8 @@ dass das Organ medizinisch geeignet ist.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5 bis 7 OTPG (Widerspruchslösung, Widerspruchsregister) | `widerspruch_geht_vor`, `angehoerige_ohne_wirkung`, `vertreter_widerspruch_wirkt`, `zulaessig_nur_wenn`
+
 namespace AustrianLawLean.OTPG.Verstorbene
 
 /-- Die Erklärungen zur Organspende, soweit sie nach § 5 Abs 1 und § 6 zählen können. -/

@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 22, 23, 26, 27, 28, 33, 38, 39 ABGB, OGH RS0106730, RS0114632, RS0131682, RS0009089 | `stellung22_lebend`, `geburt23_gegenbeweis`, `gleichgestellt33_gdw`, `immunitaet38_uebung_genuegt_nicht`
+
 namespace AustrianLawLean.ABGB.Rechtsfaehigkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

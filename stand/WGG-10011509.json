@@ -1,0 +1,215 @@
+{
+  "gesetzesnummer": "10011509",
+  "normen": [
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40268883",
+      "hash": "sha256:cadd839cf7730a1258babfbcf856c9a67b436be7ceb3aac869ae208a1c6ab52b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Abs 1 und 4a, 4b zitiert, Abs 2 bis 3 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40268884",
+      "hash": "sha256:45778b8b36e7fdaea10cea0710957e4a56e3c6b8f982f441f2cd05e27e2c5a31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Abs 1, 7a zitiert; Abs 2 bis 6, 7 bis 9 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40268885",
+      "hash": "sha256:ae5dab32ce89d310a0bac046482b71bdb7cda928476138ec4ffe009cd789c664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Abs 2, 4 (Entgelt) und Abs 5 Satz 2 (Eigentum)",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40216877",
+      "hash": "sha256:19b7e125ca13227d98d35c856b41004ee304c2d78187438571eeb610a3375756",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40216878",
+      "hash": "sha256:aeccd13118e4c2a4e57ca32b450eb7ec1fcd6d8be38e944b258e2eb27ba90409",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "NOR40026145",
+      "hash": "sha256:0ca318180772e65040215420403d54821938edc9f08e79542840c58a59304d78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "nur Abs 1 und 2 zitiert; Abs 2 Frist von sechs Monaten modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15e",
+      "dokumentnummer": "NOR40216879",
+      "hash": "sha256:25ddca1225e59749c5f820527e4ef8bed4ea53a65410206fb50b7354a2a7ca02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Abs 1 und Eingang von Abs 3 modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40177541",
+      "hash": "sha256:e5b497e5fbc0e538020c5d755ab483b58da9f4f514c80da05586780fd1998b18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40216882",
+      "hash": "sha256:91fb3532242fe6b51ed1045cc888737930f24c3edae2959f6a40351948d816fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "nur Abs 2 zitiert und modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40244831",
+      "hash": "sha256:cbcb5be8b3eef3064cb895b8c990b4dbb5bd1c42ef2badbfeceb2a7d4251b983",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Abs 1, 4, 5 zitiert; Abs 2, 3, 3a, 6 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Mietrecht.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40268886",
+      "hash": "sha256:8d00d8de108b96cf43adc118935766336563a4e63149d76c73c84aa084c53ea3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Übergangsbestimmungen; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216869",
+      "hash": "sha256:21aa6849c3c6a520aea7be190baefa3f52dca83d16a5a131e4d228151f3fbdc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "nur Abs 3 Eingang zitiert (grundsätzlich unbefristete Vergabe, Issue #62), nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §14d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §15c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean"
+      ]
+    }
+  ]
+}

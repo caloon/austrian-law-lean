@@ -12,6 +12,8 @@ getrennt (`Grundlagen.Richtlinie.Beurteilung`). Wo das Gesetz schweigt oder die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: vier Fragen zur geerbten Wohnung, nach Gesetz und nach Richtlinie (EStR 2000, Findok; Auslegungsbehelf, bindet Gerichte nicht) | `frage_geerbt_36_monate`, `frage_geerbt_besitzzeit_erblasserin`, `frage_geerbt_zeit_vor_erwerb`, `frage_geerbt_ohne_aufgabe`
+
 namespace AustrianLawLean.Fragen.VerwaltungspraxisWohnung
 
 /-! ## Geerbte Wohnung: Hauptwohnsitzbefreiung nach Gesetz und nach Richtlinie -/

@@ -108,6 +108,8 @@ dem AVG (Fristende an Sonn- und Feiertagen) ist nicht modelliert. (2) Das Ergebn
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 70, 71 SchUG, § 9 Abs 6 SchPflG | `erlaubnis_nicht_anfechtbar`, `richtig_aendert_nichts`, `widerspruch_beispiele`
+
 namespace AustrianLawLean.SchUG.Widerspruch
 
 open AustrianLawLean.SchUG.Aufsteigen

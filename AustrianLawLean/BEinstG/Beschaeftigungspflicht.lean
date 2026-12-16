@@ -167,6 +167,8 @@ nicht abgezogen, wohl aber auf die Pflichtzahl angerechnet (§ 5 Abs 1 mit § 2 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 7, 9, 9a BEinstG, Ausgleichstaxe 2024 bis 2026 (VO BGBl. II Nr. 280/2025), OGH RS0125135, VwGH Ra 2018/11/0219 | `pflicht_erst_ab_25`, `einstellung_senkt_taxe_nie`, `erfuellt_keine_taxe`, `stufen_steigen`
+
 namespace AustrianLawLean.BEinstG.Beschaeftigungspflicht
 
 /-- Staatsangehörigkeit im Sinne des § 2 Abs 1: Österreich, Gleichgestellte (Satz 2 Z 1 bis 3: etwa

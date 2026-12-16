@@ -156,6 +156,8 @@ Einzelfalles ab“) und kommt als Eingabe (`Wirken`). Das Modell klassifiziert n
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1, § 2 Abs 1 VersG, VfGH B706/89, V1/2018, VwGH Ra 2017/01/0359 | `istVersammlung_iff`, `einzelperson_keine_versammlung`, `zahl_allein_genuegt_nicht`, `b706_89_fuenf_personen_keine_versammlung`, `hoehere_mindestzahl_nie_mehr_versammlungen`
+
 namespace AustrianLawLean.VersG.Begriff
 
 /-- Wie die Anwesenden wirken. Die Einordnung eines Geschehens ist die Wertung des Einzelfalles

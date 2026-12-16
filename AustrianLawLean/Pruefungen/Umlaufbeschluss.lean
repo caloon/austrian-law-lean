@@ -80,6 +80,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 8: Umlaufbeschluss der Eigentümergemeinschaft, § 24 WEG 2002 | `muster_umlaufbeschluss_zulaessig`, `gegenbeispiel_einer_vergessen`, `gegenbeispiel_mehrheit_fehlt`, `ohne_anschlag_keine_frist`
+
 namespace AustrianLawLean.Pruefungen.Umlaufbeschluss
 
 open WEG WEG.Frist WEG.Minderheit

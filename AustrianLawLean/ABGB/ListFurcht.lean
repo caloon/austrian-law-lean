@@ -70,6 +70,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, jeweils die ersten zehn Treffer mit Te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 870, 874, 875, 876, 877 ABGB, OGH RS0016298, RS0016310, RS0134519, RS0016328 | `dritter_allein_loest_nicht`, `lesarten_dritter_weichen_nur_bei_hilfsorgan`, `lesarten_genugtuung_weichen_nur_bei_dritten`, `saldo_ist_differenz`
+
 namespace AustrianLawLean.ABGB.ListFurcht
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

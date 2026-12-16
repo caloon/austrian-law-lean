@@ -92,6 +92,8 @@ Abgefragt: VwGH, Norm „FSG 1997 §8“ (Treffer gelesen: 10 von 100) und „FS
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9 FSG, § 2 FSG-GV (Ausspruch, Alter von 18 Monaten, Befristung ab Ausfertigung, Weiterlenken drei Monate, Beobachtungsfahrt), VwGH 2001/11/0165, Ra 2020/11/0052 | `befristung_ab_ausfertigung`, `weiterlenken_vwgh_2001`, `weiterlenken_grenzen`, `gutachtenAktuell_grenzen`, `tragt_erteilung_faelle`
+
 namespace AustrianLawLean.FSG.Gutachten
 
 open AustrianLawLean.Grundlagen.Wertung

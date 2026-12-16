@@ -76,6 +76,8 @@ Abgefragt: `ris.py judikatur "NISG" --gericht Vwgh` und `--gericht Vfgh` (je 0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 45, 46 NISG 2026 (Höchststrafen in Cent, Wiederholung, juristische Personen, DSGVO-Sperre, öffentliche Verwaltung) | `wesentlich_bis_500_mio_fix`, `wichtig_bis_500_mio_fix`, `hoechststrafe_wesentlich_800_mio`, `abs4_wiederholung_doppelt`, `oeffentliche_verwaltung_keine_geldstrafe`, `dsgvo_busse_sperrt_geldstrafe`
+
 namespace AustrianLawLean.NISG.Strafen
 
 open AustrianLawLean.Grundlagen

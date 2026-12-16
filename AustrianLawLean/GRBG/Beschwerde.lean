@@ -79,6 +79,8 @@ Zustellung endet die Frist „nicht vor Ablauf von 14 Tagen ab dem Tag der Zuste
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 0 bis 13 GRBG (Grundrechtsbeschwerde: Beschwerdegegenstand, 14-Tage-Frist mit Kalender der StPO, Unterschrift des Verteidigers, Verletzungsgründe, Senat, Kosten, StEG), OGH RS0122464, RS0110492, RS0121605, RS0061460, RS0114092 | `frist_grenzen`, `heiligabend_unterschied`, `ohne_unterschrift_nie_zulaessig`, `nur_unterschrift_fehlt`, `mangel_vor_offen`, `freiheitsentziehung_offen`, `verletzung_iff_nein`, `senat_iff`
+
 namespace AustrianLawLean.GRBG.Beschwerde
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

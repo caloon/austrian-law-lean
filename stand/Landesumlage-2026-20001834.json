@@ -1,0 +1,20 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001834",
+  "normen": [
+    {
+      "kurz": "Landesumlage 2026",
+      "gesetzesnummer": "20001834",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045446",
+      "hash": "sha256:e4921fd4cfb5bcb9bdd2605d9b40811a4cc176ec8612ccd5a5421062a20aa2df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

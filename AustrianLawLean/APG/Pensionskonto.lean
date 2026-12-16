@@ -95,6 +95,8 @@ Monate zwischen Pensionsantritt (Monatserster) und Regelpensionsalter (siehe `AP
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 11, 12 APG | `teilgutschrift_gedeckelt`, `korridor_zwei_jahre_10_2_prozent`, `zuschlag_ab_36_monaten`
+
 namespace AustrianLawLean.APG.Pensionskonto
 
 open Pension

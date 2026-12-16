@@ -98,6 +98,8 @@ Gesamtausmaß von 40 Abzugsstunden, so stehen 17 Abzugsstunden zur Verteilung [�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 53 LDG (Lehrverpflichtung an Berufsschulen, Leitung; beide Fassungen von § 52 Abs 3) | `lehrverpflichtung_werte`, `vollbeschaeftigt_grenzen`, `mischverwendung_grenze`, `nur_hoehere`, `fassungen_grenzen`, `viertel_fassungen`, `minderung_schularbeiten_stufen`, `edv_stufen`, `leiter_abzug_grenzen`, `stellvertretung_grenzen`, `stellvertretung_minimum_hoechstens_23`, `freistellung_grenze`, `schulveranstaltung_grenzen`
+
 namespace AustrianLawLean.LDG.Berufsschule
 
 open Grundlagen

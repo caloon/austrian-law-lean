@@ -78,6 +78,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 695 bis 699 ABGB, OGH RS0012728, RS0012714, RS0012711, RS0012718, RS0012720 | `ohne_erfuellung_ausgeschlossen`, `jeder_mangel_genuegt`, `vereitelung_weicht_ab`, `lesarten_drittwille_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.EinschraenkungBedingungArten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -64,6 +64,8 @@ erfüllt. Ob die Preisregelung vorliegt, ob die Leistung ausreicht und ob ein De
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 1 Z 12 bis 14 EWG (Fernwärme, 80-Prozent-Grenze, Dekarbonisierungsplan, Gebiet) | `achtzig_prozent_grenze`, `mehr_anteil_nie_schlechter`, `alle_kriterien_noetig`
+
 namespace AustrianLawLean.EWG.Fernwaerme
 
 open Grundlagen

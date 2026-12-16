@@ -130,9 +130,8 @@ class TestRisTools(unittest.TestCase):
         self.assertEqual(alle[3]["betrifft"], ["EStG 1988"])
 
     def test_stand_json_konsistent(self):
-        pfad = os.path.join(ROOT, "stand.json")
-        with open(pfad, encoding="utf-8") as f:
-            cfg = json.load(f)
+        import stand_daten
+        cfg = stand_daten.laden(ROOT)
 
         self.assertIn("stand", cfg)
         self.assertIn("normen", cfg)
@@ -1073,8 +1072,8 @@ class TestHashGate(unittest.TestCase):
         self.assertIn("gehören zusammen", fehler[0])
 
     def test_stand_json_im_repo_besteht_das_gate(self):
-        with open(os.path.join(ROOT, "stand.json"), encoding="utf-8") as f:
-            normen = json.load(f)["normen"]
+        import stand_daten
+        normen = stand_daten.laden(ROOT)["normen"]
         fehler, ohne = hash_gate.pruefe(normen, "9999-12-31")
         self.assertEqual(fehler, [])
         with open(hash_gate.BESTAND, encoding="utf-8") as f:

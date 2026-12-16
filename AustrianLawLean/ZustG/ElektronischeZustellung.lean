@@ -114,6 +114,8 @@ Zulässigkeit der Abfrage (Abs 2) nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28, 28b, 34, 36, 37, 37a ZustG (elektronische Zustellung, Abmeldung, Bereithaltungsfrist), § 26 Abs 2, § 35 Abs 7, VwGH Ro 2023/02/0017, Ra 2020/22/0102, Ra 2024/02/0006 | `mit_nachweis_gdw`, `adressierbar_gdw`, `abmeldung_lesarten_ein_tag`, `bereithaltung_lesarten_ein_tag`, `zustellung_am_bereithaltungstag`
+
 namespace AustrianLawLean.ZustG.ElektronischeZustellung
 
 open AustrianLawLean.AVG.Fristen

@@ -117,6 +117,8 @@ ganzen Cent bzw. Anteilen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 9, 10, 11, 12 FlexKapGG | `flexco_kapital_wie_gmbh`, `flexco_form_weiter_als_gmbh`, `schriftlich_weiter_als_gmbh`, `mitverkauf_preis_nie_unter_neupreis`
+
 namespace AustrianLawLean.FlexKapGG.Anteile
 
 open GmbHG GmbHG.Gruendung GmbHG.Gesellschafter

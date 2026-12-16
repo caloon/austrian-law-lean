@@ -62,6 +62,8 @@ offen ist (`ZustG.Uebersendung`), wird hier nicht gerechnet. Die Einschränkung 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 25 Abs 1 ZustG (Kundmachung an der Amtstafel), § 8, § 24 ZustG | `zulaessig_gdw`, `strafverfahren_nie`, `lesarten_weichen_ab`, `jede_voraussetzung_wirkt`, `folgefrist_verschieden`
+
 namespace AustrianLawLean.ZustG.OeffentlicheBekanntmachung
 
 open AustrianLawLean.AVG.Fristen

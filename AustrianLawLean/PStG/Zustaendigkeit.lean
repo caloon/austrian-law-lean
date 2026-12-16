@@ -89,6 +89,8 @@ in `PStG/Berichtigung.lean`. Rechtsprechung zu den Auslandsfällen des § 35 Abs
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 10, 19, 26, 29, 35, 66 PStG 2013 | `geburtsort_fiktion`, `todeseintragung_grenze`, `auslandsfall_beispiele`, `ausland_nur_mit_personenkreis`
+
 namespace AustrianLawLean.PStG.Zustaendigkeit
 
 open AustrianLawLean.AVG.Fristen

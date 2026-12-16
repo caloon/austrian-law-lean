@@ -60,6 +60,8 @@ des Art 5 Abs 5 EMRK. **Das Modell überträgt diese Rechtsprechung auf Art 7 (S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 7 PersFrBVG (Anspruch auf volle Genugtuung einschließlich nicht vermögensrechtlichen Schadens, ohne Verschulden; Offen-Ausgang), VfGH G235/2015, OGH RS0037896 (Analogie) | `anspruch_umfasst_nichtvermoegen`, `anspruch_iff`, `offen_nie_anspruch`, `nachtraeglich_kein_anspruch`, `kein_grund_gibt_anspruch`, `frist_ueberschritten_gibt_anspruch`, `art7_ohne_verschulden`, `pruefe_monoton_exakt`, `beispiel_lagen`
+
 namespace AustrianLawLean.PersFrBVG.Genugtuung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

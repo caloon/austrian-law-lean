@@ -237,6 +237,8 @@ Gutachtens, keine Wertungen des Modells.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 4a BPGG, §§ 1, 2 EinstV, § 8 Kinder-EinstV, OGH RS0113680, RS0113004 | `nur_hilfe_keine_stufe`, `fuenfzehnter_geburtstag`, `keine_addition`, `kind_unter_drei`, `blind_lesarten_verschieden`, `im_bereich`, `blindW`, `blindW_offen_gdw`, `sehNrLesarten_einig_gdw`
+
 namespace AustrianLawLean.BPGG.Einstufung
 
 open Pflegegeld Grundlagen.Wertung Grundlagen.Wertung.Wertung

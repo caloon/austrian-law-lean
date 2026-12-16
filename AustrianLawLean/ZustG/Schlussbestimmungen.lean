@@ -77,6 +77,8 @@ Menge überschritten“ heißt mehr als 25 Millionen. (3) Die Kosten von Teilneh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 38, 39, 40, 41 und Art. 5 ZustG (Formulare, Verweisungen, Vollziehung, Inkrafttreten, Kosten des Teilnehmerverzeichnisses, Notifikation) | `vollziehung_beispiele`, `vollziehung_nennt_aufgehobenen_32`, `inkrafttreten_beispiele`, `kostenfrei_grenze`, `hoechstens_sieben_cent`
+
 namespace AustrianLawLean.ZustG.Schlussbestimmungen
 
 open AustrianLawLean.AVG.Fristen

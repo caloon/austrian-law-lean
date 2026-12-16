@@ -53,6 +53,8 @@ Abgefragt (Issue #364, Stand 10. 12. 2026), Aufrundung der Bruchteile (Fünftel 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 33, 43, 46, 66, 67, 84, 85, 86 GOG-NR, VfGH UA1/2024 (Schwellen der Abgeordnetenzahl: 46 von 183 für den Untersuchungsausschuss, Drittel, Fünftel, Mehrheit; Einsetzungswege; Klub-Anrechnung) | `bund_ein_viertel`, `schwellen_in_zahlen`, `erforderlich_grenze`, `ausgeuebt_mono`, `fuenf_gegen_zwanzig`, `angerechnet_an_klub`, `einsetzungswege`, `verfassungswidriger_gegenstand_aendert_nichts`
+
 namespace AustrianLawLean.GOGNR.Minderheitsrechte
 
 open Beschluesse (mitglieder)

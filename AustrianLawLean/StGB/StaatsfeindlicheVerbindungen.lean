@@ -67,6 +67,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 246 bis 248 StGB (staatsfeindliche Verbindungen und Bewegung) | `beurteile246`, `beurteileBewegung`, `beurteile248`
+
 namespace AustrianLawLean.StGB.StaatsfeindlicheVerbindungen
 
 open AustrianLawLean.Grundlagen.Wertung

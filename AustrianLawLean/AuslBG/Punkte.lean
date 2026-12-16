@@ -119,6 +119,8 @@ Berufsausbildung, die Eignung der Beschäftigung und § 4 Abs 1 ohne Z 1 sind Pa
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 12a, 12b, 12c AuslBG, Anlagen A bis C, VwGH Ra 2023/09/0009 | `punkte_a_hoechstens_100`, `punkte_b_hoechstens_95`, `punkte_c_hoechstens_115`, `entgelt_schluesselkraft_2026`, `studienabsolvent_ohne_punkte`, `arbeitsmarktpruefung_entfaellt`
+
 namespace AustrianLawLean.AuslBG.Punkte
 
 /-! ## Sprachen -/

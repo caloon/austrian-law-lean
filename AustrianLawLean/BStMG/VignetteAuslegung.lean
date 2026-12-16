@@ -71,6 +71,8 @@ Jedes Argument hat eine Methode (`Auslegung.Methode`), eine Stütze (`Auslegungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 Abs 1 und 2, § 12 Abs 5 BStMG, §§ 6, 7 ABGB, VwGH Ra 2025/12/0085, VfGH B54/72 | `wortlaut_enger_als_beginn`, `beginn_pflicht_enger_als_wortlaut`, `ordnung_echt`, `rangfolge_entscheidet_vignette`, `eindeutigkeit_aendert_antwort`
+
 namespace AustrianLawLean.BStMG.VignetteAuslegung
 
 open AustrianLawLean.ABGB.Auslegung

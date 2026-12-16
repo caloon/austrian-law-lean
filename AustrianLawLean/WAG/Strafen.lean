@@ -44,6 +44,8 @@ Abgefragt: `ris.py judikatur "WAG 2018 §94"` und `"WAG 2018 §95"` beim OGH (`J
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 94, 95, 96, 100, 102 WAG 2018 | `lesarten_niedrigerer_hoechstens_hoeherer`, `juristische_person_nur_kernverstoesse`, `umsatzGrenze_gleichwertig`, `verfolgung_nach_ende_unzulaessig`
+
 namespace AustrianLawLean.WAG.Strafen
 
 open AustrianLawLean.AVG.Fristen

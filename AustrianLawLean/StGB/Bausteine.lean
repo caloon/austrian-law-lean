@@ -91,6 +91,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 29 StGB (Zusammenrechnung) und gemeinsame Bausteine des Strafrechts: Strafrahmen, Wertstufen 5 000/300 000 €, Qualifikationsstufen, Prüfstufen Tatbestand–Rechtswidrigkeit–Schuld, OGH RS0114927, RS0132829, RS0121981 | `verbrechen_gdw_mehrAls_36`, `wertstufe_grenzen`, `zusammenrechnung_kippt_wertstufe`, `qualifiziere_monoton`, `ergebnis_monoton`
+
 namespace AustrianLawLean.StGB.Bausteine
 
 open AustrianLawLean.StGB.AllgemeinerTeil

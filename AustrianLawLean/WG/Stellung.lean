@@ -64,6 +64,8 @@ denselben Beschluss; bei drei verschiedenen Stimmen gibt es keine Mehrheit. (2) 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 18 WG 2001, VwGH Ro 2014/11/0021 | `tauglich_braucht_arzt`, `abwesenheit_kein_beschluss`, `geistlicher_befreit`
+
 namespace AustrianLawLean.WG.Stellung
 
 /-- Die drei möglichen Beschlüsse der Stellungskommission (§ 17 Abs 2 Satz 1). -/

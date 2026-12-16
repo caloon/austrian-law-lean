@@ -121,6 +121,8 @@ Stiftungen ebenso. (3) Das Modell kennt je Tat nur eine Anknüpfungsperson.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 3 VbVG, OGH RS0132041, RS0131245 | `mitarbeiter_schuld_unerheblich`, `organisationsmangel_nur_bei_mitarbeitern`, `vorsatzdelikt_braucht_vorsatz_des_mitarbeiters`, `abs1_alternativ`, `ergebnis_wie_bisher`, `ergebnis_exakt` (Rechtswidrigkeit, Schuld und Sorgfaltswidrigkeit als Wertungen, Ausgang `anknuepfungstatOffen`), `verantwortlichW` (Sicht ohne Grund)
+
 namespace AustrianLawLean.VbVG.Verantwortlichkeit
 
 /-! ## Verband (§ 1) -/

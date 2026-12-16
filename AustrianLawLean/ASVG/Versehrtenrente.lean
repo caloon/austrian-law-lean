@@ -97,6 +97,8 @@ dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Eur
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 178 Abs 2, 203, 205 ASVG, OGH RS0084203, RS0106723 | `anspruch_gdw`, `teilrente_le_vollrente`, `vollrente_zwei_drittel`, `schwerversehrt_gdw_summe`
+
 namespace AustrianLawLean.ASVG.Versehrtenrente
 
 open AustrianLawLean.Grundlagen

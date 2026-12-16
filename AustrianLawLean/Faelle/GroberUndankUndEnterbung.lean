@@ -66,6 +66,8 @@ Schenkungswiderruf wegen groben Undanks nach §§ 948, 949 ABGB ermöglicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.3: „Grober Undank“, Familiendiebstahl und Enterbung im Erbrecht (ABGB §§ 539–542, 770–773, 948–949 & StGB § 166) | `familiendiebstahl_10000_erbunwuerdigkeit_vs_schenkungswiderruf`, `kv_schwelle_und_enkel_eintrittsrecht`, `ruecktritt_vom_versuch_rettet_erbrecht`, `enterbung_versoehnung_testierfaehig_vs_demenz`, `gute_absicht_771_vs_begruendete_strafanzeige`
+
 namespace AustrianLawLean.Faelle.GroberUndankUndEnterbung
 
 open ABGB.Erbrecht ABGB.Erbunwuerdigkeit StGB.AllgemeinerTeil StGB.Delikte

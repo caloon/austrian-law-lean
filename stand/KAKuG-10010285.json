@@ -1,0 +1,135 @@
+{
+  "gesetzesnummer": "10010285",
+  "normen": [
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40203839",
+      "hash": "sha256:634e3c269b422c9217a411fa154f6e0da4950bc5f9b99564998cb8a6c17c85e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Wartezeiten (Sonderfächer, elektive Operationen)"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40134463",
+      "hash": "sha256:609636e076f032711eef5377a2f30e4078788d05c8cba000033dba25f92bc4ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40211928",
+      "hash": "sha256:3d1f5326698ac28f2d64d8e341c315bb29dbe7d93a54d1a6edc58329f2a0430b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Entlassung"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40271164",
+      "hash": "sha256:947035fb785ff81747a45ede6e974787593feb242c21328322646deca26613dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Krankengeschichte, Pflichtinhalt"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40203841",
+      "hash": "sha256:104a8ddfdae35144fece2314a869457403085da53b4c6c2d6f3989df8f7fc37d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Aufbewahrung der Krankengeschichte, Geheimhaltung"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40190593",
+      "hash": "sha256:1ee1f7761845165aa57d3c25d5b83e1d3cf3e1b6a4b8bc7559ebcac12ec3374f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Kostenbeitrag je Verpflegstag, höchstens 28 Tage; Lesart: 0,73 Euro je Verpflegstag"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "62a",
+      "dokumentnummer": "NOR40096665",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean"
+      ],
+      "bekannt": [
+        "NOR40143490"
+      ],
+      "ausser_kraft": "2012-12-13",
+      "notiz": "Vorgängerbestimmung des § 5 OTPG (Fassung 20. 3. 2008 bis 13. 12. 2012); Abs 1 Satz 2 zitiert (Issue #47); die heutige Fassung NOR40143490 (ab 14. 12. 2012, Konsumentenschutz) ist eine andere Bestimmung unter derselben Nummer"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ]
+    }
+  ]
+}

@@ -66,6 +66,8 @@ gilt das frühere von Bestellung eines gesetzlichen Vertreters und Eintritt der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1201, 1203 bis 1205 ABGB, OGH RS0131780 | `uebergang_hoechstens_ganz`, `lesarten_ohne_hinweis_nach_frist_verschieden`, `leistung_an_beide_gdw`, `abfindung_hoechstens_vermoegen`, `erbenhaftung_nur_in_frist`
+
 namespace AustrianLawLean.ABGB.GesbRNachfolge
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

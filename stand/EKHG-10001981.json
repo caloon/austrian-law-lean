@@ -1,0 +1,137 @@
+{
+  "gesetzesnummer": "10001981",
+  "normen": [
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12026251",
+      "hash": "sha256:29adee8f7504dd2039b52dcb82c3323070e4c7af182f2b07ea413236e9a7e43c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40055770",
+      "hash": "sha256:a033a5f3b2023fb0a606a82851194827bbb88a45fd16863f0422025a7f837624",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12026255",
+      "hash": "sha256:1cd7c7fd9180bd808d1ae7bad5f843a882fd083db33f12e793e55d6fe7c45120",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12026257",
+      "hash": "sha256:36162825a83a1e83c3dc27b93b4190d2dcd9df4be66696086ade1d80db126408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12026258",
+      "hash": "sha256:181f08d482a0a62bc5c4614032aeb741764c93ba9e5951cb6d399eece31bbd08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/HundUndFahrrad.lean"
+      ],
+      "notiz": "nur im Fall erwähnt"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12026259",
+      "hash": "sha256:3bcdd028458b266d7576984100100883858c3f29f68d4132074de8d9022c904e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40241345",
+      "hash": "sha256:45acd709e75fddc41c2dbd273f28de7c28d246b6bb84b9ae78365b5ca23368b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (Z 1)"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40241346",
+      "hash": "sha256:89155e8d2254e90ecbba4323177ef8cc66b53fb1881e9638b5bcf5a8241ea57d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "Abs 1 Z 1, Abs 2"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40055771",
+      "hash": "sha256:93cf21e6bba9e71bfd4914764b168279f9abbac94fb21ba476db1febee32edfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EKHG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    }
+  ]
+}

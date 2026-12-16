@@ -114,6 +114,8 @@ Argumente gegeneinander.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Huber, ALJ 2018, 89 (Dual-Use-Verträge) als Prämissen und Folgerungen | `systematik_spricht_fuer_ueberwiegen`, `bruecke_fehlt`, `these_unvereinbar_mit_gruber`, `fertigparkett_weicht_ab`
+
 namespace AustrianLawLean.Literatur.Huber2018
 
 open AustrianLawLean.KSchG.GemischterZweck

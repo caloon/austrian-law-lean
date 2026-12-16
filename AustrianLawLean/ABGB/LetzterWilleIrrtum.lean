@@ -68,6 +68,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 570, 571, 572 ABGB, OGH RS0012431, RS0132880 | `motivirrtum_gdw`, `kausalitaet_genuegt_nicht`, `lesarten_angabe_weichen_nur_ab`, `lesarten_zeit_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.LetzterWilleIrrtum
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

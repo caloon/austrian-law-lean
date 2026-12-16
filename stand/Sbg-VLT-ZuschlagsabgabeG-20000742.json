@@ -1,0 +1,21 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000742",
+  "normen": [
+    {
+      "kurz": "Sbg VLT-ZuschlagsabgabeG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000742",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030492",
+      "hash": "sha256:0fa44a506908e277d9fe7be4139d13c65d008869a31e1f714722459f5172ed28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 % für VLT"
+    }
+  ]
+}

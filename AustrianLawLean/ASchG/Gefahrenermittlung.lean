@@ -72,6 +72,8 @@ ein Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5 ASchG, VwGH Ra 2015/02/0145, Ra 2015/02/0131 | `maengel_leer_iff`, `jeder_anlass_verlangt_ueberpruefung`, `strafziffern_nur_5_6_7`
+
 namespace AustrianLawLean.ASchG.Gefahrenermittlung
 
 /-- Anlass für die Überprüfung der Evaluierung nach § 4 Abs 5 ASchG (Z 1 bis 6, mit Z 2a). -/

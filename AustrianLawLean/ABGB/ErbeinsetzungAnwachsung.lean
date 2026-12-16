@@ -51,6 +51,8 @@ Keine Spannung belegt: Die gelesenen Rechtssätze bestätigen den Wortlaut („i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 560, 563 ABGB (Anwachsung, Lasten des frei gewordenen Teils), OGH RS0107602, RS0015374 | `anwachsung_gdw`, `anderer_wille_geht_vor`, `ersatzerbe_fuer_diesen_hindert`, `gemeinsamer_ersatzerbe_hindert_nicht`, `ohne_uebrigen_erben_keine_anwachsung`, `gesetzliche_gdw_keine_anwachsung`, `ersatzerbe_oder_wille_keine_aussage`, `anwachsung_und_anfall_nie_beides`, `zuwachs_nie_weniger`, `zuwachs_im_verhaeltnis`, `nenner_nach_anwachsung`
+
 namespace AustrianLawLean.ABGB.ErbeinsetzungAnwachsung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -46,6 +46,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 667, 672, 673 ABGB, OGH RS0012622, RS0009535, RS0012631, RS0012362 | `gleicher_betrag_keine_vermutung`, `anordnung_geht_vor`, `ausbildung_umfasst_passende`, `lebensunterhalt_bei_unzumutbarer_erwerbstaetigkeit`
+
 namespace AustrianLawLean.ABGB.VermaechtnisSchuldUnterhaltAusbildung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

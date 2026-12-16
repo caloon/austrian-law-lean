@@ -67,6 +67,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §9" --gericht Vwgh --text` (219 Treffer,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 10 WRG (Gemeingebrauch, Bewilligungspflicht der Benutzung, Grundwasser), VwGH Ra 2024/07/0128 | `gemeingebrauch_oeffentlich_iff`, `ohne_vorrichtungen_nie_gemeingebrauch`, `artesisch_immer_bewilligungspflichtig`, `nichtEigentuemer_bewilligungspflichtig`, `befreit_nur_unter_bedingungen`
+
 namespace AustrianLawLean.WRG.Benutzung
 
 /-- Die Art des Gewässers, auf die es für § 8 und § 9 ankommt. -/

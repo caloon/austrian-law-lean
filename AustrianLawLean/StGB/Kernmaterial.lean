@@ -58,6 +58,8 @@ Keine belegten. Der Wortlaut von § 177b Abs 4 Satz 2 und § 177c Abs 2 Satz 2 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 177a–177e StGB (Massenvernichtungswaffen, Kernmaterial, radioaktive Stoffe, ozonabbauende Stoffe; Stufen, Grenze 50 000 Euro; keine Rechtsprechung gefunden) | `beurteile177a_stufen`, `abs2_grenze_50000`, `beurteile177b_stufen`, `beurteile177b_offene_stufe`, `fahrlaessig_nie_strenger`, `ohne_vorsatz_faellt_auf_177c`
+
 namespace AustrianLawLean.StGB.Kernmaterial
 
 open AustrianLawLean.Grundlagen.Wertung

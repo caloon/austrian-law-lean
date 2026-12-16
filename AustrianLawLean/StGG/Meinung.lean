@@ -81,6 +81,8 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze und Leitsätze; die Entscheidungen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 13 StGG (Zensurverbot, Konzession, Postverbot als verbotene Vorprüfung ohne Abwägung), Art 17 und 17a (Wissenschaft und Kunst mit immanenten Schranken, gezielter Eingriff und unterbliebene Abwägung verletzt), Art 11 (Petitionsrecht) | `zensur_schlaegt_gerechtfertigt`, `offene_vorpruefung_nie_gerechtfertigt`, `zensur_verboten_unabhaengig`, `nachtraeglich_nicht_erfasst`, `art17_gleich_art17a`, `immanent_beispiele`, `gezielt_verletzt`, `ohne_abwaegung_verletzt`, `schutzbereich_offen_offen`
+
 namespace AustrianLawLean.StGG.Meinung
 
 open AustrianLawLean.Grundlagen.Wertung

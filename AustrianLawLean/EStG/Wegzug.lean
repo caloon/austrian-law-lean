@@ -94,6 +94,8 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (siehe `EStG/We
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 Abs 6 Z 1 und 2, § 27a Abs 3 Z 2 lit b EStG, VwGH Ro 2020/15/0016 | `wegzug_ist_veraeusserung`, `uebertrag_ohne_auftrag_ist_veraeusserung`, `neue_kosten_neutral`
+
 namespace AustrianLawLean.EStG.Wegzug
 
 open Altbestand

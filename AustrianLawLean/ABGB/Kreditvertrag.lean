@@ -53,6 +53,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §988"` (90 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 988–991 ABGB, OGH RS0130662, RS0131462, RS0017053 | `kredit_geld_entgeltlich`, `lesarten_abruf_weichen_nur_ab`, `lesarten_dauer_weichen_nur_ab`, `rueckzahlung_am_ende_grenze`
+
 namespace AustrianLawLean.ABGB.Kreditvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

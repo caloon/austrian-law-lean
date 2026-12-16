@@ -87,6 +87,8 @@ Raufhandel, Verzicht, …) schlägt die offene Wertung (`opferAusgeschlossenW_fe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 VOG, VwGH 2011/11/0025, 2012/11/0209 | `raufhandel_schliesst_alles_aus`, `hinterbliebene_ohne_raufhandel_und_selbstgefaehrdung`, `weigerung_heilverfahren_nur_abs4`, `opferAusgeschlossenW_wie_bisher`, `opferAusgeschlossenW_monoton_exakt` (grobe Fahrlässigkeit als Wertung)
+
 namespace AustrianLawLean.VOG.Ausschluss
 
 open Leistungen

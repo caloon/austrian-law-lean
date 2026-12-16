@@ -118,6 +118,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §92" --gericht Vwgh --text` (581 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 91, 92, 93, 94, 112, 118, 125a, 126, 134 BDG (Strafen, Verjährung, Suspendierung, Einstellung), VwGH Ra 2024/09/0018, Ra 2026/09/0067, Ra 2021/09/0257 | `geldstrafenart_geldbusse_iff`, `geldstrafenart_geldstrafe_iff`, `geldstrafenart_ueber_fuenf`, `erschwerungsgruende_zaehlen`, `ruhestandsstrafe_ohne_geldbusse_und_entlassung`, `ohne_massnahme_verjaehrt`, `strafrechtliche_verjaehrung_nie_kuerzer`, `auszahlung_gekuerzt_hoechstens_zwei_drittel`, `vorlaeufig_ungekuerzt`, `dienstverhaeltnis_ende_beendet_verfahren`, `geringfuegig_nur_kumulativ`
+
 namespace AustrianLawLean.BDG.Disziplinar
 
 open AustrianLawLean.Grundlagen

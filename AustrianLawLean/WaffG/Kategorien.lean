@@ -115,6 +115,8 @@ Verordnung nach Abs 2), ist ein Parameter (`sonstigeVerbotsmerkmale`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 18, 19, 30 WaffG (Kategorien A, B, C, Ausnahmebewilligung) | `kriegsmaterial_ist_a`, `groesseres_magazin_bleibt_a`, `schiesssport_reicht_nicht`, `ausnahmeA_wie_bisher`, `ausnahmeA_monoton_exakt` (Verfassungsgefährdung und gewichtige Gegeninteressen als Wertungen, Ausgang `Kategorien.Ausnahme.offen`)
+
 namespace AustrianLawLean.WaffG.Kategorien
 
 open AustrianLawLean.Grundlagen

@@ -39,6 +39,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 14 Abs 5a B-VG und Rechtssatz VfGH G4/2020: Neutralitätsmaßstab für selektive Schulregelungen als Schablone („nicht vereinbar“ nur bei selektiv und ohne Rechtfertigung, sonst offen; kein Umkehrschluss) | `voreinstellung_offen`, `beispiele`, `nichtSelektiv_bleibt_offen`, `gerechtfertigt_nicht_vereinbar`, `nichtVereinbar_iff`, `mangel_schlaegt_offen`, `neuerParagraph_offen`
+
 namespace AustrianLawLean.BVG.SchuleNeutralitaet
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

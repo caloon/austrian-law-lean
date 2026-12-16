@@ -64,6 +64,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Wasseranschlussbeiträge und Wassergebühren der Gemeinden (Burgenland, Kärnten ohne Eurodeckel, Niederösterreich mit Verrechnungsgröße und Bereitstellungsgebühr, Steiermark, Burgenland mit 70-vH-Regel für kleine Wohngebäude und 25 vH für Löschwasser, Wien mit Kennzahl und Anrechnung, Einheitssatz nachrangig); Tirol und Vorarlberg sowie die laufende Gebühr im Burgenland: nicht gefunden | `bgld_grenze`, `noe_grenze`, `stmk_grenze`, `ktn_kein_deckel`, `wien_einheitssatz`, `wien_kennzahl_monoton`, `wien_anrechnung`, `schluessel_offen_und_nicht_gefunden`, `wasser_gebuehr_doppeltes_erfordernis`, `noe_verrechnungsgroesse`, `noe_bereitstellung`, `noe_grundgebuehr`, `fuenf_laender_zulaessig`
+
 namespace AustrianLawLean.GemeindeAbg.Wasser
 
 open Kanal

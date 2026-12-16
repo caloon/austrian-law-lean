@@ -56,6 +56,8 @@ gefunden; das Modell setzt nur den Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 45, 46 B-VG, §§ 1, 2 VAbstG | `stimmberechtigung_unterscheidet_sich`, `keine_mindestbeteiligung`, `gleichstand_nicht_angenommen`
+
 namespace AustrianLawLean.VAbstG.Volksabstimmung
 
 open AVG.Fristen (Tag Kalender wtNr tagNr Datum)

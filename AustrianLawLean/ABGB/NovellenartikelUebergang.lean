@@ -64,6 +64,8 @@ Die sieben Umsetzungs- und Notifikationshinweise (Art. 5 zu BGBl. I Nr. 48/2001,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Anmerkungsartikel zum ABGB (BGBl. Nr. 656/1989, BGBl. I Nr. 91/2003, 58/2004, 51/2005 und sieben Umsetzungshinweise) | `neues_recht_gdw`, `erbrecht_nach_inkrafttreten_anzuwenden`, `altes_verbot_steht_abtretung_nicht_entgegen`, `pfandleihe_altnorm_nicht_mehr`, `einigung_in_frist_klage_unzulaessig`
+
 namespace AustrianLawLean.ABGB.NovellenartikelUebergang
 
 open AustrianLawLean.Grundlagen

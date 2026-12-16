@@ -48,6 +48,8 @@ Greift eine Ausnahme des § 26d (Zustimmung, Abs 3 Z 1: vorgeschrieben oder erla
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26b, 26c, 26d UWG (Geschäftsgeheimnis, Rechtswidrigkeit, Ausnahmen für Meinungsfreiheit und Aufdeckung); Ausnahme schlägt Rechtswidrigkeit, Offen nie rechtswidrig | `ausnahme_schlaegt_rechtswidrig`, `meinungsfreiheit_rechtmaessig`, `kein_geheimnis_keine_rechtswidrigkeit`, `aufdeckung_braucht_absicht`, `meinungsfreiheit_offen_nie_rechtswidrig`
+
 namespace AustrianLawLean.UWG.Geschaeftsgeheimnis
 
 open AustrianLawLean.Grundlagen.Wertung

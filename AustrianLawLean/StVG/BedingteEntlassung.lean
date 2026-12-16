@@ -95,6 +95,8 @@ Eine Entscheidung dazu, ob die Vorhaft für die „mindestens drei Monate“ zä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 46 StGB, §§ 133a, 150, 152, 156 StVG (Hälfte und zwei Drittel, mindestens drei Monate, lebenslang nach 15 Jahren, von Amts wegen, vorläufiges Absehen, Zuschuss), OGH RS0087340, RS0124405 | `zweiDrittel_nur_nach_haelfte`, `ohne_prognose_nie_entlassen`, `lebenslang_nie_vor_15_jahren`, `von_amts_wegen_nur_wenn_noch_nicht_erreicht`, `zuschuss_viertel_mono`
+
 namespace AustrianLawLean.StVG.BedingteEntlassung
 
 open AustrianLawLean.AVG.Fristen

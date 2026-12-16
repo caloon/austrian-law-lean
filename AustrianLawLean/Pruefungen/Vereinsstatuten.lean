@@ -64,6 +64,8 @@ RIS, geltende Fassung am 3. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 1: Vereinsstatuten-Prüfung (Musterstatuten + sechs Gegenbeispiele) | `wsdv_vollstaendig_und_rechtskonform`, `entwurf_ohne_aufloesung`, `entwurf_mv_schlichtung_und_rechtswegausschluss`
+
 namespace AustrianLawLean.Pruefungen.Vereinsstatuten
 
 open VerG.Statuten

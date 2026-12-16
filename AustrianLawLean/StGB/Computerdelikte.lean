@@ -54,6 +54,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: §§ 126
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 126a, 126b, 126c StGB | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile126a_ausgaenge`, `ohne_vorsatz_kein_tatbestand126a`, `beurteile126b_ausgaenge`
+
 namespace AustrianLawLean.StGB.Computerdelikte
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -1,0 +1,191 @@
+{
+  "gesetzesnummer": "10011027",
+  "normen": [
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192299",
+      "hash": "sha256:34978be32261bc367242747fdbe6b4843f118619566306375ad753c453513444",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Grenzwerte und Alarmwerte (Abs 1, 2)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40192316",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Anlage 1a und 1b: Immissionsgrenzwerte, PM-10-Überschreitungstage"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40120352",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Alarmwerte Schwefeldioxid und Stickstoffdioxid"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40192318",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Anlage 6 lit a und c: Überschreitung, Rundung, Mindestdatenmenge"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40019222",
+      "hash": "sha256:c5ebc046ded30d56d18fb944bf85f995307f9c466ffb1799d333cce9fa0d40a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Information der Bevölkerung im Alarmfall (Abs 1, 4)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40192301",
+      "hash": "sha256:11024a30c5ddcc7a7be06246ec561d1a1d592a6d484f726c83efe2b76b9a248d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ],
+      "notiz": "Ausweisung der Überschreitung (Berichtsart)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40192302",
+      "hash": "sha256:b4db837218e5fe1bac9d77adedc145338b66a167cddac0a11bae1de9dbd51f97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ],
+      "notiz": "Statuserhebung: neun Monate, Ausnahmeursachen, Unterbleiben (Abs 1, 5, 6, 7)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40192304",
+      "hash": "sha256:508d42fc63a69e7b815035b41c923b1abbc9e16b8b01b2d1c291dd3cb82b0d26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ],
+      "notiz": "Maßnahmenverordnung: 21 Monate nach Ablauf des Jahres (Abs 1)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40208921",
+      "hash": "sha256:86a11a066cd058b0db451648c63f2d3c165afa7de2f2c9878f9c40bac11c3e1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean"
+      ],
+      "notiz": "Abs 1 bis 3: Beschränkungen für Kraftfahrzeuge, Ausnahmen, Dauer"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40120338",
+      "hash": "sha256:8e48d2c8bf42261966cf4bf73335010deea20556a0ef3a4103b531a7a19bd002",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean"
+      ],
+      "notiz": "Abs 1 und 2: zusätzliche Maßnahmen, Fahrverbote, Ausnahmen"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40208922",
+      "hash": "sha256:a8acd2bd1529b9522341c2a940050a684feafeba123c7c6c2d02bf081c306083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IGL/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmungen Abs 1, 3: Rahmen, Organstrafverfügung, vorläufige Sicherheit"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40120322",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Abs 13: Begriff der Toleranzmarge (Stützung der Toleranzmarge beim NO2-Jahresmittelwert)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "IG-L §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean",
+        "AustrianLawLean/IGL/Grenzwerte.lean",
+        "AustrianLawLean/IGL/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IG-L §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean",
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IG-L §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean",
+        "AustrianLawLean/IGL/Strafen.lean"
+      ]
+    }
+  ]
+}

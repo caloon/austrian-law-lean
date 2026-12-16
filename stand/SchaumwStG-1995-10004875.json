@@ -1,0 +1,111 @@
+{
+  "gesetzesnummer": "10004875",
+  "normen": [
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11004928",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung des Gesetzes zitiert; das RIS führt das Gesetz ohne Außerkrafttretensdatum"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40178718",
+      "hash": "sha256:aa135afe63acafb774c08d2ca992ffa8c2721575d64abf93e9fdf524829fcbb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Begriff Schaumwein (Fassung bis 31.12.2021, zum Vergleich)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40223545",
+      "hash": "sha256:09528f210ee851ac393a2eeed4c82bf440e10c224a4d095dcc3b74928f00c6f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Steuersatz Schaumwein 0 Euro (bis 31.12.2021)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40223548",
+      "hash": "sha256:87a31815e2b605b49c6e5cabe0c0d2ea384956ab2e96bc38be36330f1bf170cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Steuersatz Zwischenerzeugnisse 80 Euro (bis 31.12.2021)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40217748",
+      "hash": "sha256:ce4eb7630ec25ec0f6ba81291ea6ded927c07b8b9322f8c6873042c6c6e22655",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Herstellung von Zwischenerzeugnissen (bis 31.12.2021)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40217751",
+      "hash": "sha256:bba5aa0d6ba50218427b4127f7949bb5f11c43344f8400c306a90b1f7947169a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Verbringen von Wein außerhalb des Steueraussetzungsverfahrens (gilt für Wein bis 12.2.2023 weiter, § 53 Abs 8 BierStG)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "48k",
+      "dokumentnummer": "NOR40240464",
+      "hash": "sha256:7a9aaa8d74f9b618a811ab716ae28695572105c8c20eac7cbcf3621852ece119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2021, Weitergeltung für Altfälle (Issue Nr. 120)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SchaumwStG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ]
+    }
+  ]
+}

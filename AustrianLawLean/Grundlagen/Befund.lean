@@ -83,6 +83,8 @@ Die Sätze sind Sätze über die Definitionen, nicht über das Recht. Einige ent
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Befundarten als Lean-Aussagen (reine Logik, keine Norm; Idee von Offenes Recht) | `Widerspruch`, `Luecke`, `Leerlauf`, `Redundanz`, `Mehrdeutigkeit`, `VerweisInsLeere`, `Schwellensprung`, `redundanz_antisymm`, `redundanz_iff_basis`, `mehrdeutigkeit_dreieck`, `mehrdeutigkeit_lesart_iff`, `luecke_cons_leerlauf`
+
 namespace AustrianLawLean.Grundlagen.Befund
 
 /-! ## Regeln -/

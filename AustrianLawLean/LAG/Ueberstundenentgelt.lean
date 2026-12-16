@@ -71,6 +71,8 @@ für § 10 AZG die Rechtsprechung zum Überstundenzuschlag und zum Freizeitausgl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 166 LAG (Entlohnung der Überstunden, Nacht-, Sonn- und Feiertagsarbeit) | `entgelt_monoton_in_prozent`, `abgeltung_entweder_oder`, `feiertagsarbeit_nie_weniger`, `ueberstunde_wie_azg`
+
 namespace AustrianLawLean.LAG.Ueberstundenentgelt
 
 /-- Wann eine Arbeit geleistet wird: untertags an einem Werktag, in der Nachtruhezeit, an einem Sonntag oder an einem freien Tag

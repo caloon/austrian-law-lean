@@ -1,0 +1,34 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000656",
+  "normen": [
+    {
+      "kurz": "Stmk. KanalabgabenG 1955",
+      "gesetzesnummer": "20000656",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40009936",
+      "hash": "sha256:809add4aa21470540219a9c398a9c644e287b2a3021f8d302b12c324d7250c10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KanalabgabenG 1955",
+      "gesetzesnummer": "20000656",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40013436",
+      "hash": "sha256:8839d56dda9f02ff53a07de8a7fc9b9d4798556b68ab64fe06a9a9e0782e2cf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

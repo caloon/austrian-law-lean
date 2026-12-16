@@ -127,6 +127,8 @@ ein Parameter. Die Seite, die erklärt, wird mit angegeben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 15a BAG | `ohne_schriftform_nie_wirksam`, `minderjaehriger_braucht_zustimmung`, `termin15a_nur_12_und_24`, `lehrberechtigter_ohne_mediation`
+
 namespace AustrianLawLean.BAG.Aufloesung
 
 /-- Gründe, die den Lehrberechtigten zur vorzeitigen Auflösung berechtigen (§ 15 Abs 3 lit a bis g). -/

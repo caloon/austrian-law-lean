@@ -244,6 +244,8 @@ Materialien nur Stichtage 2027 nennen (Beispiel Juni). Eine Entscheidung dazu gi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 57a Abs 3 KFG („Pickerl“, Fassung bis 18. Mai 2027 und ab 19. Mai 2027), § 132 Abs 37, § 135 Abs 51 Z 2 und § 36 lit e KFG, VwGH Ra 2016/02/0045 | `pkw_in_zehn_jahren`, `begutachtungsjahr_neu_pkw`, `drei_weniger`, `nachfrist_entfaellt`, `z1_hatte_nie_nachfrist`, `verwenden_grenzen`, `austausch_lohnt`, `uebergang_zaehlt_nicht_weiter`, `jaenner_2027_genau`, `lesarten_nur_juli`, `fristgerecht2027Sicht`, `fristgerechtAmTagJahr_zusaetzlich`, `lesarten_annahme_7_beispiele`
+
 namespace AustrianLawLean.KFG.Begutachtung
 
 open Grundlagen.Wertung

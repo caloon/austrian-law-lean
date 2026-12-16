@@ -84,6 +84,8 @@ je Paragraph gelesen; mehr als zehn Treffer, die übrigen nicht gelesen. Nicht a
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 164, 165, 165a StGB, OGH RS0120218, RS0119272, RS0094947, RS0095357, RS0091358, RS0090397, RS0090384, RS0094974 | `hehlerei_stufen`, `hehlerei_vortat`, `hehlerei_privileg`, `kriminelleTaetigkeit_grenze`
+
 namespace AustrianLawLean.StGB.Hehlerei
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

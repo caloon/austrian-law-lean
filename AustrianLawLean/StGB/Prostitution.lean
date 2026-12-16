@@ -75,6 +75,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 215, 215a, 216, 217 StGB (Förderung der Prostitution, Zuhälterei, Menschenhandel), OGH RS0095330, RS0095458, RS0095393, RS0121924, RS0095382, RS0095454, RS0095452, RS0091339 | `beispiele_215a`, `mitwirkt_alle_merkmale`, `beispiele_217`
+
 namespace AustrianLawLean.StGB.Prostitution
 
 open AustrianLawLean.Grundlagen.Wertung

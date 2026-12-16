@@ -68,6 +68,8 @@ Schaltjahre mindestens vier Jahre auseinander liegen). Dieses Modul schließt di
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fristen von vollen Jahren (reines Kalendermodul, keine Norm; Ergänzung zu `Grundlagen/Datum.lean`) | `jahre_laenge`, `jahre_obergrenze`, `vier_jahre_laenge`, `plusMonate_jahre_mehr`, `jahre_schranken_erreicht`, `jahre_beispiel_zwei_jahrhunderte`, `jahre_untergrenze_104`, `jahre_untergrenze_ab_104`, `monate_obergrenze_scharf`, `monate_obergrenze_scharf_erreicht`, `monateObergrenzeScharf_lt`, `plusMonate_vier_jahre_grenzen`
+
 namespace AustrianLawLean.Grundlagen
 namespace Datum
 

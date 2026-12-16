@@ -119,6 +119,8 @@ Eingabe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33 Tarifpost 5 GebG, VwGH Ro 2025/16/0003, Ro 2025/16/0004, Ra 2023/16/0059, Ro 2024/16/0004 | `wohnraum_immer_befreit`, `bestimmt_hoechstens_18_jahreswerte`, `kurz_bestimmt_billiger_als_unbestimmt`, `kombination_ueber_deckel`
+
 namespace AustrianLawLean.GebG.Mietvertrag
 
 open Grundlagen

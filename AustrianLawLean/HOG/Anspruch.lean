@@ -73,6 +73,8 @@ Keine Rechtsauskunft. Siehe README.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 HOG, OGH RS0143764, RS0133504, RS0133915 | `anspruchDemGrunde`, `nachweis_genuegt_ohne_entschaedigung`, `zeitraum_grenzen`
+
 namespace AustrianLawLean.HOG.Anspruch
 
 /-- Datum als Zahl JJJJMMTT (Kodierung; Vergleiche wie auf Kalendertagen). -/

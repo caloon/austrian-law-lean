@@ -50,6 +50,8 @@ Modell: Das Verbot nach § 7 steht fest (`ja`), die Auflösung ist ohne weitere 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 23: VfGH E102/2025 vom 4. 3. 2026 (Bannmeile, Landtag Vorarlberg); Zahlen der Entscheidung (Mittagspause 108 min, Verbleib 8 min, Festnahme 30 min, 100 Euro je, Ersatzfreiheitsstrafe 140 Stunden) | `zahlen_der_entscheidung`, `strafe_im_rahmen`, `landtag_versammelt`, `verbot_steht_fest`, `aufloesung_ohne_weitere_gruende`, `bestrafung_gerechtfertigt`
+
 namespace AustrianLawLean.Praxisfaelle.Bannmeile
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

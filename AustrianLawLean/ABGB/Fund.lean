@@ -141,6 +141,8 @@ offener Wertung ist das Ergebnis `ausschlussOffen`. (3) Fristen rechnen mit der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 388 bis 400 ABGB (verloren, vergessen, Anzeige, Finderlohn mit den Ausschlussgründen schuldhafte Pflichtverletzung und Gefährdung als Wertung und Offen-Ausgang `ausschlussOffen`, Eigentumserwerb, Schatz), OGH RS0012100 | `vergessen_hoechstens_halb`, `finderlohn_monoton`, `schuldhafte_verletzung_kein_lohn`, `anspruch_haelt_eigentum_ab`, `kurze_frist_nur_bis_100_euro`, `schatz_summe`, `finderlohn_wie_bisher`, `finderlohn_wertung_monoton`, `finderlohn_wertung_exakt`, `finderlohn_offen_beispiele`
+
 namespace AustrianLawLean.ABGB.Fund
 
 open AustrianLawLean.AVG.Fristen

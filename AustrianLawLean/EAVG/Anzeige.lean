@@ -74,6 +74,8 @@ der unveränderten Stelle (Annahme, keine Entscheidung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3, § 10 Abs 3, § 10a Abs 2 EAVG (Kennzahlen im Inserat, zwei oder drei Angaben je Fassung) | `neue_fassung_verlangt_drei_angaben`, `alte_fassung_zwei_angaben`, `ausweis_2010_altes_genuegt`, `genuegt_mono`, `verletzt_nur_bei_pflicht`
+
 namespace AustrianLawLean.EAVG.Anzeige
 
 open Grundlagen

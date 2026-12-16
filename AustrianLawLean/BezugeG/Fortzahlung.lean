@@ -44,6 +44,8 @@ Abschnitt I des Bezügegesetzes 1972 ist nach § 49e Abs 4 nicht mehr anzuwenden
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 BBezG (Bezugsfortzahlung: 75% mit anteiligen Sonderzahlungen, Abzug der Jahreseinkünfte, drei oder sechs Monate, Verzicht) | `fortzahlung_beispiel`, `gesamtfortzahlung_beispiele`, `verzicht_schliesst_aus`, `fortzahlung_unter_bezug`, `einkuenfte_mindern`
+
 namespace AustrianLawLean.BezugeG.Fortzahlung
 
 open Pyramide (rundeZehn)

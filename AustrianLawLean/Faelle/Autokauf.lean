@@ -62,6 +62,8 @@ VStG §§ 49a, 50 (über `VStG/Strafverfahren.lean`); UStG § 10 (über `UStG/St
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.10: NoVA mit Altwerten, motorbezogene Versicherungssteuer, Parkometer | `lena_nova`, `lena_versicherungssteuer`, `lena_parken`
+
 namespace AustrianLawLean.Faelle.Autokauf
 
 open NoVAG VersStG.Motorbezogen WrParkG

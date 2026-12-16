@@ -177,6 +177,8 @@ einer offenen Unverzüglichkeitswertung, liefert `entlassung` den eigenen Offen-
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 MSchG, OGH RS0070716, RS0111954, RS0122552, RS0101984 (Spannungen: Klagefrist, Mitteilungsobliegenheit) | `entlassung_ohne_zustimmung_z1_3_unwirksam`, `ohne_grund_nie_wirksam`, `verspaetete_klage_unwirksam`, `unwissender_dienstgeber`, `entlassung_bestimmt_bleibt`, `entlassungWortlaut_bestimmt_bleibt`, `vorherige_zustimmung_offen_nie_wirksam`, `klage_offen_nie_nachtraeglich_wirksam_oder_schwebend` (verbleibende `Bool`-Voreinstellungen: Verfahrensparameter `MSchG.Entlassungsschutz.Verfahren.vorherZustimmung` `false` = streng gegen den Dienstgeber; Tatsachen- bzw. Fristparameter `MSchG.Entlassungsschutz.Verfahren.kenntnis` und `MSchG.Entlassungsschutz.Verfahren.nachgemeldet` `true` = streng zugunsten des Entlassungsschutzes)
+
 namespace AustrianLawLean.MSchG.Entlassungsschutz
 
 open Mutterschutz (Lage inSchutzfrist)

@@ -1,0 +1,149 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000256",
+  "normen": [
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB12003083",
+      "hash": "sha256:7182d981f14dc429964a7341eab1f487dbda98599689832db7930e94cda54d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40002238",
+      "hash": "sha256:db1faa1cbd4fe71ae16c57e9f0980df5979e48529e8beb04563c102a9cab5035",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40002239",
+      "hash": "sha256:b7b43faa25e1da63deab57b4257d25853a3878a5d69d96140736ad7e2260a100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40002236",
+      "hash": "sha256:956f2ac856861924e70a3ddb10546dfbf3475e654aa8001209f4a89140816a83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12003076",
+      "hash": "sha256:e6c91bf4f7449c981141e44e17d15f745502f88a3340acfecda438e8bd136c85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40020021",
+      "hash": "sha256:f6a8890e93f6dcd4669cf74c85d1c7e35bdafd7ec24362f6feed0750e16325b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LSB40002241",
+      "hash": "sha256:c883d292961c7a38d249bd5107909a8088633a94a958c31b1107c2302a36155f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB12003085",
+      "hash": "sha256:518fd0e3b8326159ae42ce33bc0fdcc29e72600c499b05ac789c824f720920fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40011217",
+      "hash": "sha256:acec4f8387d096be1da3d7688e1f42bbb91bf2447a70ec09c72a420ce383f087",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB12003088",
+      "hash": "sha256:4c83e87f365ddcec1529f27ab49b5938ca2778c32e91ce7b7c8c1d5e2f239f0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

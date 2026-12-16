@@ -199,6 +199,8 @@ sind fünf Schultage. (4) Der Wunsch nach § 2 Abs 2 ist als Eingabe `some Tag` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 5, 9, 11, 24, 25 SchPflG | `schulpflichtig_alter`, `beginn_charakterisierung`, `urlaub_braucht_erlaubnis`, `jeder_untersagungsgrund_wirkt`, `strafrahmen_erhoeht`
+
 namespace AustrianLawLean.SchPflG.Schulpflicht
 
 open AustrianLawLean.Grundlagen

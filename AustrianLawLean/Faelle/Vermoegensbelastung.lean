@@ -94,6 +94,8 @@ GrEStG § 4 (`NOR40273537`), § 7 (`NOR40273540`); GGG Tarifpost 9 lit b (`NOR40
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.10: Familie kauft, erbt, schenkt, hält Depot und Bitcoin, widmet einer Stiftung | `kauf_haus`, `erbe_baugrund`, `halten_pro_jahr`, `schenkung_ferienhaus`, `stiftung_geld_und_haus`, `gesamt`
+
 namespace AustrianLawLean.Faelle.Vermoegensbelastung
 
 open Vermoegen.Belastung Grundlagen

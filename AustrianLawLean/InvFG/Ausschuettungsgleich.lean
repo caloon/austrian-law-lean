@@ -94,6 +94,8 @@ Wortlaut, Bezeichnungen wie „Meldefonds“ werden nicht verwendet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 186 InvFG 2011, VwGH Ra 2021/15/0085 | `doppelbesteuerung_vermieden`, `schaetzung_mindestens_zehntel`, `privat_hoechstens_betrieb`
+
 namespace AustrianLawLean.InvFG.Ausschuettungsgleich
 
 open Grundlagen

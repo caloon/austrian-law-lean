@@ -42,6 +42,8 @@ abgefragt, weil das Modul nur die Rechenregel des Wortlauts nachbildet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 204 BAO, § 5 ElAbgG, § 6 ErdgasAbgG (gemeinsame Grundlagen der Energieabgaben: Millicent, Rundung, Fälligkeit, Tatbestände, Schuldner) | `inCentGerundet_zwischen`, `gerundet_gegen_abgerundet`, `faelligkeit_dezember`, `antrag_frist`, `lieferung_an_endverbraucher`, `lieferung_ohne_tatbestand`, `verbrauch_tatbestand`
+
 namespace AustrianLawLean.Energieabgaben.Gemeinsam
 
 /-- Die Einheit des Moduls: 1 Millicent ist ein Tausendstel Cent (0,00001 Euro). Alle Sätze der Energieabgaben sind ganze

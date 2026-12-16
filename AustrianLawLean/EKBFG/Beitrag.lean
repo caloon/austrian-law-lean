@@ -98,6 +98,8 @@ Betrages) und den Beitrag nicht übersteigt; die Höchstgrenze wird in Millicent
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 6, 9 EKBFG, VwGH Ro 2025/16/0009 | `beispiel_2026`, `abzugsfaehig_nein`, `negativer_durchschnitt_null`, `bis_zur_schwelle_nichts`, `freibetrag_le_freigrenze`, `lesarten_unterscheiden_sich`, `absetzbetrag_hoechstens`, `bemessung_monoton`
+
 namespace AustrianLawLean.EKBFG.Beitrag
 
 open Energieabgaben.Gemeinsam

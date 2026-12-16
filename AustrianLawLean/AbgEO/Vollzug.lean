@@ -94,6 +94,8 @@ AbgEO ausdrücklich behandelt. „Keine Rechtsprechung gefunden“ heißt hier n
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 6a, 1 AbgEO (Vollstreckungszeiten: Ruhetage und Nacht, Ausnahmen; Frist der Vollzugsbeschwerde nach § 108 BAO) | `zeit_beispiele`, `sperrzeit_grenze`, `ruhetage_beispiele`, `versuch_in_sperrzeit_hilft_nicht`, `regulaer_unabhaengig`, `ausnahme_nur_in_sperrzeit`, `vollzugsbeschwerde_grenze`, `vollzugsbeschwerde_verschoben`
+
 namespace AustrianLawLean.AbgEO.Vollzug
 
 open AustrianLawLean.AVG.Fristen

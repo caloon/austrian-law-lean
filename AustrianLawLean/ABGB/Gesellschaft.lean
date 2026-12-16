@@ -112,6 +112,8 @@ bleibt dem Aufrufer (OGH RS0110698).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1175, 1176, 1189 bis 1191, 1197, 1199, 1202 ABGB, OGH RS0022210, RS0014571 | `ohne_vertrag_keine_gesbr`, `gesbr_nie_rechtsfaehig`, `ausserordentlich_braucht_einstimmigkeit`, `nachhaftung_monoton`
+
 namespace AustrianLawLean.ABGB.Gesellschaft
 
 /-- Einstufung eines Zusammenschlusses nach § 1175 ABGB. -/

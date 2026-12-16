@@ -61,6 +61,8 @@ Feststellungsverfahren nach § 1 Abs 5 KoPl-G 2021) und zwölf Treffer beim BVwG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 10 KDD-G (Rahmen 1 % und 6 %, Zwangsgeld je Tag, Verteilung an die RTR-GmbH, Außerkrafttreten des KoPl-G am 17. Februar 2024) | `rahmen_information_ein_prozent`, `rahmen_sonst_sechs_prozent`, `zwangsgeld_beispiel`, `zwangsgeld_monoton`, `rtr_anteil_beispiel`, `kopl_g_bis_16_2_2024`
+
 namespace AustrianLawLean.KDDG.Strafen
 
 open AustrianLawLean.Grundlagen

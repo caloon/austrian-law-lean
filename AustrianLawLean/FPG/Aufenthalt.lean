@@ -65,6 +65,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §31" --gericht Vwgh --text` (die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15a, 31 FPG, NAG §§ 51, 53, 55 (rechtmäßiger Aufenthalt, EWR ohne Anmeldung), VwGH Ra 2022/17/0092, Ra 2022/21/0173 | `geduldet_allein_nicht_rechtmaessig`, `ausreisefrist_allein_nicht_rechtmaessig`, `ohne_anmeldung_bleibt_rechtmaessig`, `anzeige_ohne_einfluss`, `nach_drei_monaten_ohne_51_unrechtmaessig`
+
 namespace AustrianLawLean.FPG.Aufenthalt
 
 open AustrianLawLean.AVG.Fristen

@@ -114,6 +114,8 @@ aussieht. Wer „geeignet“ als Wertung lesen will, stellt das Feld wie die Fel
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 16, 31, 33, 41f WaffG | `verbot_verhindert_registrierung`, `munition_c_ohne_urkunde`, `munition_eignung_nur_bei_anderer_urkunde`, `munition_beispiele`, `meldepflicht_monoton` (alle vier Felder von `MunitionErwerber` sind Pflichtfelder)
+
 namespace AustrianLawLean.WaffG.Registrierung
 
 open Kategorien

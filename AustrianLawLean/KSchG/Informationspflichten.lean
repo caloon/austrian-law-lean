@@ -85,6 +85,8 @@ Umständen ergeben“ (Abs 1 Einleitung) ist als Menge `ausDenUmstaenden` der In
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5a, 27c KSchG, OGH RS0132913, RS0132914 | `ausgenommen_keine_pflicht`, `ersatzteile_nur_ohne_reparierbarkeitswert`, `honorarverweis_genuegt_nie`, `heim_info_nur_auf_verlangen`, `werbung_ohne_angabe_verstoss`
+
 namespace AustrianLawLean.KSchG.Informationspflichten
 
 /-! ## Ausnahmen (§ 5a Abs 2 KSchG) -/

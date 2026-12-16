@@ -79,6 +79,8 @@ ASVG § 175 (`NOR40264390`), § 176 (`NOR40264349`), § 177 (`NOR40260727`), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.17: Selma stürzt auf dem Weg zum Kindergarten (§§ 175, 203, 205, 333 ASVG) | `selma_kindergarten`, `variante_einkauf`, `selma_rente`, `selma_chef_grob`
+
 namespace AustrianLawLean.Faelle.Wegunfall
 
 open ASVG.Arbeitsunfall ASVG.Versehrtenrente ASVG.Dienstgeberhaftung

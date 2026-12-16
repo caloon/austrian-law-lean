@@ -74,6 +74,8 @@ jeweiligen Berufsgesetzen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 49 ÄrzteG (Übertragung ärztlicher Tätigkeiten, Studierende, Meldung) | `ausserhalb_taetigkeitsbereich_nie`, `aufsicht_haengt_vom_gesundheitsberuf_ab`, `student_nie_operieren`, `student_nur_katalog`, `meldung_am_letzten_tag_noch_rechtzeitig`
+
 namespace AustrianLawLean.AerzteG.Berufspflichten
 
 open Grundlagen

@@ -82,6 +82,8 @@ Abgefragt: `ris.py judikatur "BSpG"` und `"BSpG §7"` sowie `"Bausparkassengeset
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 BSpG, OGH RS0119033 | `erfasst_nein_bei_fehlendem_bezug`, `erfasst_monoton`, `glaeubiger_unabhaengig`
+
 namespace AustrianLawLean.BSpG.Begriffe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

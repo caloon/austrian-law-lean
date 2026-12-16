@@ -55,6 +55,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1397" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1397–1399 ABGB, OGH RS0032773, RS0032766 | `fuenf_faelle_sind_versehen`, `haftung_nie_ueber_erhaltenes`, `lesarten_einbringlichkeit_weichen_nur_ab`, `zufall_oder_versehen_keine_haftung`
+
 namespace AustrianLawLean.ABGB.ZessionHaftung
 
 /-! ## Versehen des Übernehmers (§ 1399 ABGB) -/

@@ -44,6 +44,8 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 SchZG | `schulbeginn_fenster`, `fenster_aneinander`
+
 namespace AustrianLawLean.SchZG.Schuljahr
 
 open AustrianLawLean.Grundlagen

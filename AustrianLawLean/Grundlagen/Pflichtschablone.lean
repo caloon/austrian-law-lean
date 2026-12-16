@@ -71,6 +71,8 @@ zugeordnet; ob ein tatsächliches Verhalten diese Handlung ist, entscheidet der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Pflichten-Schablone: Partei, Handlung, Frist (Datum), Folgen; Zustand erfüllt, verletzt oder offen aus einer Ereignisliste (Wertung, Hinderungsgrund und Vorzeitigkeit mit Voreinstellung offen); DOT-Diagramm der Pflicht | `zustand_perm`, `zustand_mono`, `zustand_bestimmt_bleibt`, `zustand_nach_stichtag`, `verletzt_bleibt`, `letzter_tag_erfuellt`, `naechster_tag_verletzt`, `monatsfrist_grenzen_allgemein`, `diagramm_markiert_zustand`
+
 namespace AustrianLawLean.Grundlagen.Pflichtschablone
 
 open Grundlagen.Wertung

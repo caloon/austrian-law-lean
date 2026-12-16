@@ -1,0 +1,58 @@
+{
+  "gesetzesnummer": "20009635",
+  "normen": [
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40186754",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Kopf der VZKG-V (BGBl. II Nr. 255/2016), Verordnung nach § 26 Abs 2 VZKG; Issue #57"
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186751",
+      "hash": "sha256:4abe6d4c9b770829c5411f840d0dae8c55c663aeac1b70a0d8d9c260f464ee76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Gruppen besonders schutzbedürftiger Verbraucher (Z 1 bis 13), Schutzgruppen; Issue #57"
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40186752",
+      "hash": "sha256:d2ab76d438fa15adebde584fda7dbeb3e51e4ebdf5b9cb33e17c21496f4ee5fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "VZKG-V § 2; Issue #57"
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40186753",
+      "hash": "sha256:779a2f99ba942027b9d9967e6e0d37854174b55a016204f8bc7151b978f5cacd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "VZKG-V § 3 (Inkrafttreten); Issue #57"
+    }
+  ]
+}

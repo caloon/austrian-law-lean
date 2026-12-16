@@ -101,6 +101,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf`
+
 namespace AustrianLawLean.WrJSchG
 
 /-- Die Gebote und Verbote des Gesetzes, nach Paragraph, Absatz und Ziffer. -/

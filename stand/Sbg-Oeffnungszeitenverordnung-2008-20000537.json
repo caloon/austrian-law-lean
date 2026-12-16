@@ -1,0 +1,21 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000537",
+  "normen": [
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40008999",
+      "hash": "sha256:818473afb27456cc1517ddef52ce77a4ff9552cbfc367e14685e603c2596ba49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 2 (Bäckereien ab 5:30 Uhr) zitiert (Issue #51)"
+    }
+  ]
+}

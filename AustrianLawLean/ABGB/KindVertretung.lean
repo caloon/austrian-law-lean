@@ -53,6 +53,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §167"` (4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 167, 169 ABGB, OGH RS0048176, RS0048142, RS0129074, RS0134264, RS0048110 | `katalog_braucht_zustimmung`, `vermoegen_ausserordentlich`, `lesarten_weichen_nur_ab`, `genehmigung_nein_bei_minderung`, `verfahren_zuvorkommen`
+
 namespace AustrianLawLean.ABGB.KindVertretung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

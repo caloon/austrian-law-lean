@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20012951",
+  "normen": [
+    {
+      "kurz": "Schülerbeihilfen-ValorisierungsV 2025",
+      "gesetzesnummer": "20012951",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40271518",
+      "hash": "sha256:b2d6c05a23d769118bc5a834384bdfaafea2bf07aff5d50c0447d33f9785e248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ],
+      "notiz": "Beträge ab 1. 9. 2025 (BGBl. II Nr. 181/2025); im Modul nur § 9 Abs 1a zitiert, die übrigen als „statt“-Beträge der Verordnung 2026"
+    }
+  ]
+}

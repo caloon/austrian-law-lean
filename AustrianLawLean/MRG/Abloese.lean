@@ -139,6 +139,8 @@ Leistung von `0` Cent steht `verbotenerBetrag = some 0` und `verboten = nein` au
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 MRG (verbotene Ablösen, Rückforderung, Strafe), OGH RS0069842, RS0069942, RS0079716, RS0079715 | `abloese_bis_gegenwert_zulaessig`, `ueberschuss_ist_rueckforderbar`, `verbotener_betrag_monoton`, `strafe_nie_ueber_22500`, `verbotenerBetrag_bestimmt_bleibt`, `zulaessigerBetrag_bestimmt_bleibt`, `verboten_bestimmt_bleibt`, `verboten_offen_iff_betrag_none` (verbleibende `Bool`-Voreinstellungen: Tatsachenparameter `MRG.Abloese.Vereinbarung.beiAbschlussFuerZ4oderZ6` und Beweisparameter `MRG.Abloese.Vereinbarung.umstaendeNachgewiesen` `false` = streng gegen die Ausnahme nach § 27 Abs 2 lit b)
+
 namespace AustrianLawLean.MRG.Abloese
 
 /-- Die Fälle des § 27 Abs 1 MRG (Z 1 bis 5). -/

@@ -208,6 +208,8 @@ heran, nimmt also an, dass keine weiteren Umstände (Ort, Aufmerksamkeit, Rücks
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 Abs 1 Z 15 und 16, 20, 99 Abs 2d–2f, 3 StVO, §§ 4 Abs 6, 7 Abs 3 Z 3 und 4, 26 Abs 2a–4 FSG, VwGH 2005/11/0023, 2002/11/0135, Ra 2018/11/0187, Ra 2024/11/0062 | `autobahn_und_ortsgebiet_41_zu_schnell`, `probefuehrerschein_21_im_ortsgebiet`, `mehr_ueberschreitung_nie_mildere_stufe`, `unter_schwelle_keine_entziehung`, `raser_81_im_ortsgebiet`, `entziehung_nur_mit_abs2e`, `erstmalig_dauer_gdw`, `schneller_nie_kuerzer`, `geschwindigkeit_allein_entscheidet_nicht`
+
 namespace AustrianLawLean.StVO.Geschwindigkeit
 
 open FSG.Entziehung

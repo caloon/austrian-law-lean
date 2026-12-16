@@ -50,6 +50,8 @@ Judikatur (in den Modulen zitiert): OGH RS0075690 und RS0075702 (Tatsachen und W
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.15 (erfunden): Beitrag im Netz über den Chef; üble Nachrede, Entlassung, § 1330 ABGB, Art 10 EMRK in fünf Varianten | `haupt_nachrede`, `haupt_entlassung_und_anspruch`, `haupt_rahmen`, `variante_b`, `variante_c`, `variante_c_unterschied`, `variante_d`, `variante_d_anspruch`, `variante_e`, `keine_verhetzung`, `rahmen_tagessaetze`, `art10_offen`, `medienG_vorfall`
+
 namespace AustrianLawLean.Faelle.KritikAmDienstgeber
 
 open AustrianLawLean.Grundlagen.Wertung

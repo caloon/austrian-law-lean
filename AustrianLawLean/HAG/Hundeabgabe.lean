@@ -82,6 +82,8 @@ einigen Tagen gilt im Modell noch als nicht abgabepflichtig).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3 (Fassungen bis 2026 und ab 2027), 5 Hundeabgabegesetz Wien | `fassung_2027_nie_niedriger`, `listenhund_ab_2027_doppelt`, `listenhund_2026_kein_aufschlag`, `schuldner_minderjaehriger_halter`
+
 namespace AustrianLawLean.HAG.Hundeabgabe
 
 /-- Die beiden Fassungen des § 3: bis 31. Dezember 2026 und ab 1. Jänner 2027. -/

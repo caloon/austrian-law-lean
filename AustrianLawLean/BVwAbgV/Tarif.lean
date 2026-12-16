@@ -125,6 +125,8 @@ Abfrage `ris.py judikatur "AVG §78" --gericht Vwgh --anzahl 20 --text` (80 Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 78 AVG und BVwAbgV 1983 (Allgemeiner Teil des Tarifs: Tarifposten 1 bis 7, Höchstbetrag 1 090 Euro als Lesart, Befreiungen, keine Abgabe im Straf- und Vollstreckungsverfahren), VwGH Ro 2022/07/0015, 2013/03/0125, Ra 2017/16/0122 | `abgabe_beispiele`, `abgabe_grenzfaelle`, `betrag_hoechstens`, `betrag_waechst_mit_anzahl`, `privatperson_zahlt`, `straf_keine_abgabe`, `tp1_tp2_gleich`
+
 namespace AustrianLawLean.BVwAbgV.Tarif
 
 /-- Die Tarifposten des Allgemeinen Teils (Anlage 1, Teil A). -/

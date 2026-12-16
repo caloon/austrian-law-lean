@@ -66,6 +66,8 @@ RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.16: Schlag gegen die Zugbegleiterin (§§ 83 bis 87 StGB, Notwehr, Diversion § 198 StPO, VOG-Pauschale) | `tobias_strafrahmen`, `variante_dauerfolge`, `diversion_nach_stufen`, `tobias_notwehr`, `berat_vog`
+
 namespace AustrianLawLean.Faelle.Zugbegleiterin
 
 open StGB.AllgemeinerTeil StGB.Koerperverletzung VOG.Anspruch VOG.Leistungen

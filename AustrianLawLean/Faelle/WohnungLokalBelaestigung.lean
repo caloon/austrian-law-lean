@@ -45,6 +45,8 @@ RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.21: Wohnungsinserat, Lokal, Belästigung (fiktiv): §§ 31, 32, 33, 35, 36, 37, 38, 61, 62 GlBG | `selma_inserat`, `jovan_lokal`, `jovan_beweislast`, `mara_belaestigung`, `mara_frist`, `jovan_klagsverband`, `brueckenfall`
+
 namespace AustrianLawLean.Faelle.WohnungLokalBelaestigung
 
 open Grundlagen.Wertung

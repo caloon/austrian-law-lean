@@ -84,6 +84,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: 18 Anmerkungsartikel des StGB mit Inkrafttreten und Übergang (Urteil erster Instanz, Verjährung 25. Abschnitt, § 52b, Tilgung, Strafregister) | `art1_stichtag`, `regel_ohne_aufhebung`, `nichtVerjaehrt_grenzen`, `paragraph52b_grenzen`, `novellen_alle_gruende`
+
 namespace AustrianLawLean.StGB.AnmerkungsartikelUebergang
 
 open AustrianLawLean.Grundlagen.Wertung

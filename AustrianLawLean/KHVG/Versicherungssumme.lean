@@ -89,6 +89,8 @@ Gefahrgut befördert, das zu kennzeichnen ist, ist ein Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10 KHVG (Anschluss an §§ 15, 16 EKHG) | `pauschal_ist_summe_der_teile`, `pkw_teile_wie_ekhg`, `ekhg_einzelhoechstbetrag_gedeckt`, `innerhalb_teile_voll_gedeckt`, `rente_nie_mehr_als_vereinbart`
+
 namespace AustrianLawLean.KHVG.Versicherungssumme
 
 /-! ## Fahrzeugarten und Summen (§ 9 Abs 3 bis 6) -/

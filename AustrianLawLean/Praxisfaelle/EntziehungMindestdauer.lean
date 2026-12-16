@@ -40,6 +40,8 @@ Spruch: Die Revision wird zurückgewiesen (Beschluss nach § 34 VwGG); es bleibt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 11: VwGH Ra 2025/11/0054, Stammrechtssatz Ra 2023/11/0148 (§ 26 Abs 3 FSG) | `entziehung_wie_entschieden`, `entziehung_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.EntziehungMindestdauer
 
 open AustrianLawLean.StVO.Geschwindigkeit AustrianLawLean.FSG.Entziehung

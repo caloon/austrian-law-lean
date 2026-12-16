@@ -119,6 +119,8 @@ herein. Beträge in Cent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4 GSpG, VwGH Ro 2025/12/0027, Ra 2025/12/0008 | `ohne_unternehmer_keine_verbotene_ausspielung`, `mit_konzession_nie_verboten`, `turnier_grenzen`, `tombola_grenzen`
+
 namespace AustrianLawLean.GSpG.Begriffe
 
 /-- Wer das Spiel anbietet (§ 2 Abs 2). -/

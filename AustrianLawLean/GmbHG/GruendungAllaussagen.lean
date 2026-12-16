@@ -38,6 +38,8 @@ Wie in `GmbHG.Gruendung`: die Ausnahmen des § 6a Abs 2 bis 4 (die Sätze gelten
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 6, 6a, 10 GmbHG (Ergänzung zu `GmbHG/Gruendung.lean`; Zitate dort) | `maengel_nil_iff`, `tauglich_folgerungen`, `einzahlung_einzeln_genau`, `einzahlung_einzeln_schwelle`, `tauglich_antitone`
+
 namespace AustrianLawLean.GmbHG.Gruendung
 
 /-! ## Mängelfreiheit als Konjunktion -/

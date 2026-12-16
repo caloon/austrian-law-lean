@@ -76,6 +76,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1355"` (9 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1355–1357 ABGB, OGH RS0127851, RS0120351 | `zahler_immer_belangbar`, `buerge_braucht_vorausgegangene_einmahnung`, `ausnahme_insolvenz_ohne_nachlaessigkeit`, `lesarten_zahler_weichen_immer_ab`
+
 namespace AustrianLawLean.ABGB.BuergschaftInanspruchnahme
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

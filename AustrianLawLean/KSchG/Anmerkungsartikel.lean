@@ -111,6 +111,8 @@ Vorschrift der Umsetzung eines sektorspezifischen Rechtsakts dient oder ein unmi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Anmerkungsartikel des KSchG (Umsetzungshinweise, Art. 5 § 2 Widerspruchsregel, Art. 10 § 2, Anlage 1) | `ausschluss_braucht_erfassung`, `ausschluss_braucht_widerspruch`, `ausschluss_beispiele`
+
 namespace AustrianLawLean.KSchG.Anmerkungsartikel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

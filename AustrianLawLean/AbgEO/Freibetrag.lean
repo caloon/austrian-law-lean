@@ -91,6 +91,8 @@ Abgefragt: `ris.py judikatur "AbgEO §59" --gericht Vwgh --text` (vier Rechtssä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 53, 54, 59, 60 AbgEO (anwendbare EO-Vorschriften, pfändbarer Betrag über `EO.Existenzminimum`, Kontenschutz, Freibetrag im Ausnahmefall, Wirkung nur für die Zukunft) | `verweis_beispiele`, `lohn_beispiel`, `konto_beispiele`, `freigabe_le_guthaben`, `abs3_hoechstens_abs1`, `wartezeit_grenze`, `ausnahme_beispiele`, `wirkung_grenze`
+
 namespace AustrianLawLean.AbgEO.Freibetrag
 
 open AustrianLawLean.AVG.Fristen

@@ -95,6 +95,8 @@ Nicht modelliert: RS0091885 (OGH 9Os141/86: Strafrest unter einem Jahr, Probezei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 50, 52 StGB, § 20 BewHG (Anordnung der Bewährungshilfe bei bedingter Entlassung, Mindest- und Höchstdauer, Jahresprüfung, erster Bericht, Probezeit), OGH RS0131914, RS0131740 | `stets_bei_z2a_z3_z4`, `absehen_nur_bei_z1_z2`, `wirksam_nie_ueber_probezeit`, `zu_kurz_unter_mindestdauer`, `probezeit_mindestens_ein_jahr`
+
 namespace AustrianLawLean.BewHG.Anordnung
 
 open AustrianLawLean.AVG.Fristen

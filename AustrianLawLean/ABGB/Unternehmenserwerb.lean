@@ -77,6 +77,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1409" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1409, 1409a ABGB, OGH RS0033168, RS0010033 | `lesarten_erwerb_weichen_nur_ab`, `haftet_gdw`, `haftung_nie_ueber_rahmen`, `nachteilige_vereinbarung_unwirksam`
+
 namespace AustrianLawLean.ABGB.Unternehmenserwerb
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

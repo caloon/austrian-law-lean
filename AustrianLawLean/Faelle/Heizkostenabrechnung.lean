@@ -73,6 +73,8 @@ RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.6: Heizkostenabrechnung im Mietshaus (HeizKG §§ 3, 10, 13, 17, 21, 23, 24) | `anteile_standard`, `fehlbetrag_berger`, `ueberschuss_variante`, `einwendung_frist`, `wechsel_cerny`
+
 namespace AustrianLawLean.Faelle.Heizkostenabrechnung
 
 open HeizKG.Aufteilung HeizKG.Abrechnung HeizKG.Verhaeltnis

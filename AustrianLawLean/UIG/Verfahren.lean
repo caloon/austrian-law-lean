@@ -189,6 +189,8 @@ Veröffentlichung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9a UIG, § 8 VwGVG, §§ 11, 14, 16 IFG, VwGH Ra 2018/07/0454, Ra 2022/07/0216, Ro 2017/07/0026, Ra 2026/09/0019, Ra 2026/09/0036, Ra 2026/09/0032, BVwG W113 2254514-1, W127 2304305-1 | `bescheid_ohne_extra_antrag`, `bescheid_ohne_zweitantrag_gegen_ifg`, `saeumnis_nach_zwei_monaten_ab_begehren`, `rechtsschutz_uig_vs_ifg`, `prtr_loeschfrist_grenze`, `bescheidfrist_grenze_nach_praezisierung`, `weiterleitung_lesarten_weichen_ab`, `uig_kern_verdraengt_ifg_ohne_beeintraechtigungsschranke`, `ablehnung_nach_uig_sperrwirkung_lesarten`, `pruefeVerhaeltnisUigIfg_bestimmt_bleibt`
+
 namespace AustrianLawLean.UIG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

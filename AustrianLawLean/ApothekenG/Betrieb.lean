@@ -46,6 +46,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 41 ApoG (Betriebspflicht, Anzeige der Stilllegung zwei Monate vorher, Strafrahmen 10 000, 5 000, 3 500 Euro) | `wiederholung_verdoppelt`, `rahmen_abgestuft`, `betriebsurlaub_verletzt`
+
 namespace AustrianLawLean.ApothekenG.Betrieb
 
 open AustrianLawLean.Grundlagen (Datum)

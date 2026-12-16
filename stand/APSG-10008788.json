@@ -1,0 +1,118 @@
+{
+  "gesetzesnummer": "10008788",
+  "normen": [
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40232287",
+      "hash": "sha256:c41e133a7e848ac2c4d224b7bdaccf51cdec6413b5cef21faa9c1fabaadd832e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40065150",
+      "hash": "sha256:2da42d67b811dd012a2f51a9cd3b138217b1511b218621527067f15f50c509fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40047443",
+      "hash": "sha256:d15259ec2733cf6ee99c3a94a3e6d479890034a28aa88980592ba5b89ca8842a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40047448",
+      "hash": "sha256:a12d74179217ee44bb7872c0bddb96809e4f3ec5cfd998f5900305c260ae8835",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40065151",
+      "hash": "sha256:1c11df9866a5a3a2c6913e88b27d7c649019ddf40ccd30e4212b5515f011d089",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40047444",
+      "hash": "sha256:249f22446ec86c1c33f10c6579e478ce0c8ab8460b94e6122137ed53705753f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Fristen.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12115415",
+      "hash": "sha256:dc2400bc410b643983b0474018fa6cd15c645e74c4def322b63087eb726371b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APSG/Fristen.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "APSG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "APSG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/APSG/Fristen.lean"
+      ]
+    }
+  ]
+}

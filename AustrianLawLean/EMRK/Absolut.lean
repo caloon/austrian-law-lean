@@ -54,6 +54,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 3 EMRK als unabwägbares Recht (nur Zurechenbarkeit und Mindestschwere, kein Ziel, keine Verhältnismäßigkeit; Ergebnis verboten, nicht betroffen, offen) und Art 15 Abs 2 EMRK (nicht außer Kraft zu setzende Rechte), VfGH B711/94, U2131/2012 | `verboten_iff`, `nein_schlaegt_offen`, `offen_nie_verboten`, `verboten_ohne_abwaegung`, `gegenstueck_eingriff_gerechtfertigt`, `abs2_sperrt_art3_art4_art7`, `art2_nur_kriegshandlung`
+
 namespace AustrianLawLean.EMRK.Absolut
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -68,6 +68,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1104 bis 1108 ABGB, OGH RS0020783, RS0024906, RS0020817 | `befreiung_gdw`, `befreiung_genannte_zufaelle`, `gaenzlich_nicht_bei_anderer_nutzung`, `mieter_voll_gebrauch_kein_erlass`, `mieter_ohne_gebrauch_voller_erlass`
+
 namespace AustrianLawLean.ABGB.BestandZinsErlass
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

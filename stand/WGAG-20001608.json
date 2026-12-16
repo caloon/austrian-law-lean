@@ -1,0 +1,21 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001608",
+  "normen": [
+    {
+      "kurz": "WGAG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20001608",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40041059",
+      "hash": "sha256:28dc2dfb56344640f2f4165773e2d7ecd09c3a30303e40b44fc43aa2ea77d783",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "700 Euro je Wettterminal, 1 000 Euro je Glücksspielgerät und Kalendermonat"
+    }
+  ]
+}

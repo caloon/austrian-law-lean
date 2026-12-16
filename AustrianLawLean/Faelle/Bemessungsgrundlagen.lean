@@ -68,6 +68,8 @@ Modulen: ASVG § 125 (`NOR40190884`), § 138 (`NOR40276435`), § 141 (`NOR401887
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.18: Was der Verdienst im Krankenstand und nach dem Unfall zählt (§§ 125, 178, 179, 181b, 205 ASVG) | `tobias_krankengeld`, `tobias_unfall`, `jan_hochrechnung`, `mia_rente`
+
 namespace AustrianLawLean.Faelle.Bemessungsgrundlagen
 
 open ASVG

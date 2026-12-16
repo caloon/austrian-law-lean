@@ -1,0 +1,121 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000131",
+  "normen": [
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40013694",
+      "hash": "sha256:10c3f4885ef83129ef7241d625233b8f605b7429a217be07391afa1c3d81667c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Höhe nach dem Tarif (Abs 2)"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40015629",
+      "hash": "sha256:0cfc0b78b31ef62775405b2c58605d9c2bec8e5e08ecde03c93b4ec13fe46d9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abgabepflicht mit und ohne Gebrauchserlaubnis (Abs 1 und 1a)"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016410",
+      "hash": "sha256:2c1062cccfe61682d14168233ef8752bab47763f33a319b92c3de20a5d404338",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Gebrauchserlaubnis, Anlagen-Anzeige (Abs 3)"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "LWI40018018",
+      "hash": "sha256:8e0aa4b42fdf5e02030e89b38f8aaf0f87ae69130f915fe72ec105010f2c9fa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Valorisierung nach dem VPI 2010, Schwellenwert 3 %, Aufrunden auf 10 Cent"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LWI40018020",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Anlage I (RIS-Bezeichnung seit der Fassung ab 1. 3. 2026: „Anl. 1“, RIS-Anhang, PDF) Z 1 bis 22: Z 17 Sonnenschutz, Z 20 Wetterschutz und Vordächer, Z 22 Lampen oder Scheinwerfer; ohne Tarifpost. Am 9. 12. 2026 mit Nummer 1 abgeglichen: gleiche Dokumentnummer, gilt seit 1. 3. 2026."
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40018244",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "bekannt": [
+        "LWI40018346"
+      ],
+      "notiz": "§ 18 mit Tarif in der Fassung vom 7. 12. 2026 (gültig 1. 8. bis 31. 12. 2026); Abs 16 Z 3, Abs 18 Z 2 und 4; ab 1. 1. 2027 LWI40018346"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Wr. GebrauchsabgabeG 1966 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. GebrauchsabgabeG 1966 Tarif D Post 2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20260922_26V00062_01@2026-12-10"
+      ],
+      "norm": "Wr. GebrauchsabgabeG 1966 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ]
+    }
+  ]
+}

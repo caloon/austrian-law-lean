@@ -139,6 +139,8 @@ Monaten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 35, 37, 38 SMG, OGH RS0117053, RS0132559, RS0131952, RS0121807 | `abs1_zwingend_ohne_schuld_und_praevention`, `abs2_schwere_schuld_sperrt`, `eigengebrauch_unter_fuenf_jahren`
+
 namespace AustrianLawLean.SMG.Ruecktritt
 
 /-- Art der Straftat für § 35 SMG. -/

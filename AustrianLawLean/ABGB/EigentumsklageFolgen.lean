@@ -46,6 +46,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 376 bis 379 ABGB (Leugnen, Vorgeben, Aufgeben des Besitzes im Eigentumsprozess), OGH RS0012091 | `besitz_abtreten_gdw`, `voller_schaden`, `ersatz_gdw`, `anspruch378_gdw`, `gleicher_zeitpunkt_kein_anspruch`, `aufgabe_entgeht_klage_nicht`
+
 namespace AustrianLawLean.ABGB.EigentumsklageFolgen
 
 open AustrianLawLean.ABGB.EigentumsklageBeweis

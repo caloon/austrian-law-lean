@@ -64,6 +64,8 @@ modelliert (siehe `ABGB.Zinsen`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1181 bis 1184 ABGB | `zwingende_gehen_vor`, `anteil_hoechstens_ganzes`, `teile_zusammen_hoechstens_ganzes`, `zinsen_ab_beginn`, `nachschuss_beschluss_braucht_notlage`
+
 namespace AustrianLawLean.ABGB.GesbRBeteiligung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

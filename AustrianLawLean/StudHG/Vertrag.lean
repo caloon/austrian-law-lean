@@ -113,6 +113,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5a, 5b, 12 StudHG, OGH RS0133964 | `kuendigungsende_dauer`, `semesterfrist_frueher_auch`, `wirksamesEnde_le_vereinbart`, `betreiberkuendigung_monoton`
+
 namespace AustrianLawLean.StudHG.Vertrag
 
 open AustrianLawLean.Grundlagen

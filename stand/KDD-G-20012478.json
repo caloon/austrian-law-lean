@@ -1,0 +1,67 @@
+{
+  "gesetzesnummer": "20012478",
+  "normen": [
+    {
+      "kurz": "KDD-G",
+      "gesetzesnummer": "20012478",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40258862",
+      "hash": "sha256:09437898ddc5ac9180531c15112324e18aa990fea534b5758e27a8aebc80ec00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "Verwaltungsübertretungen von Vermittlungsdiensten; nur als Gegenstand der Rahmen in § 6 geführt, die rund siebzig Tatbestände nicht einzeln"
+    },
+    {
+      "kurz": "KDD-G",
+      "gesetzesnummer": "20012478",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258863",
+      "hash": "sha256:0b3512d3ecc3d59a3c937832daff0d68a9c6bb46787d6fca02484600465dbf04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "Geldstrafe bis 1 % oder 6 % des Umsatzes, Zwangsgeld bis 5 % des Tagesumsatzes je Tag, Verteilung an die RTR-GmbH"
+    },
+    {
+      "kurz": "KDD-G",
+      "gesetzesnummer": "20012478",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40258867",
+      "hash": "sha256:60213545d050b6d3a7aded6252e1d6308be6bfab9f5db7c45f2379f3dc598d37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "Inkrafttreten 17. Februar 2024, gleichzeitig Außerkrafttreten des KoPl-G (Abs 1)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KDD-G",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "je 0 Treffer (ebenso BVwG); KoPl-G (aufgehoben): 2 VwGH-Rechtssätze und 12 BVwG-Treffer zum Feststellungsverfahren, nicht zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KDD-G",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "je 0 Treffer (ebenso BVwG); KoPl-G (aufgehoben): 2 VwGH-Rechtssätze und 12 BVwG-Treffer zum Feststellungsverfahren, nicht zitiert"
+    }
+  ]
+}

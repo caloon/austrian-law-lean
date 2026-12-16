@@ -55,6 +55,8 @@ Zu diesen Bestimmungen wurde keine Rechtsprechung gefunden: `ris.py judikatur` m
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Vorbehaltsflächen: Einlösung und Löschung in sieben Ländern (NÖ ROG § 22, Oö. ROG § 19, Salzburger ROG §§ 41, 42, Tiroler ROG § 52, Vorarlberger RPG § 20, K-ROG § 29, Bgld. RPG § 41) | `wartefrist_tabelle`, `schweigen_folge`, `nur_tirol_zustimmungGilt`, `keine_ablauffrist`, `abgelaufen_setzt_voraus`
+
 namespace AustrianLawLean.Raumordnung.Vorbehalt
 
 open Grundlagen

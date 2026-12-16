@@ -107,6 +107,8 @@ Kreis der Anspruchsberechtigten) sind Eingabe; das Modell liest § 1 Abs 6 nicht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 IESG bis 2026 und ab 2027, IESG-Zuschlagsverordnungen BGBl. II Nr. 580/2021 und 338/2026 (0,1 vH, ab 2027 0,185 vH, Wegfall der Ausnahme ab 63), VwGH 98/11/0011 | `satz_2026`, `satz_2027`, `saetze_unter_gesetz`, `beispiel_3000`, `hoechst`, `lehrling_frei`, `ab63_2027`, `zuschlag_monoton`, `bezug_unterschied`, `zuschlag_abrundung`, `zuschlag_null_gdw`, `erster_cent`, `zuschlag2026_hoechstens`, `zuschlag2027_hoechstens`, `zuschlag_laufend_monoton`, `zuschlag2026_laufend_monoton`, `wechsel_2027`, `wechsel_2027_ab_60`, `vomAnteil_klein`, `neu_pflichtig`, `zuschlagLesarten`, `zuschlagLesarten_einig_gdw`
+
 namespace AustrianLawLean.IESG.Zuschlag
 
 open AustrianLawLean.AMPFG

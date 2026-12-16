@@ -1,0 +1,22 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000514",
+  "normen": [
+    {
+      "kurz": "WWAG",
+      "land": "Wien",
+      "gesetzesnummer": "20000514",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40018000",
+      "hash": "sha256:2e3741ae5f2a811c23b6ba805c2927b11c019e90ea00356658b713f2f959e277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Wettterminal 525 Euro je Terminal und Kalendermonat ab 1.3.2026"
+    }
+  ]
+}

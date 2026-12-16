@@ -92,6 +92,8 @@ Zu § 234, § 235 und § 241 (außer RS0126901) wurde kein Rechtssatz gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 232 bis 237, 241 StGB (Geldfälschung und Verwandtes), OGH RS0132567 u. a. | `p232_beispiele`, `z1_z2_gleicher_rahmen`, `ohne_vorsatz_kein_tatbestand`
+
 namespace AustrianLawLean.StGB.Geldfaelschung
 
 open AustrianLawLean.Grundlagen.Wertung

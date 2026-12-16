@@ -49,6 +49,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §164"` (1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 164, 165, 166, 168 ABGB, OGH RS0133259 | `unterhalt_aus_vermoegen_gdw`, `erhaltungspflicht_gdw`, `verwalter_beide_ausgeschlossen`, `verwalter_alleinige_obsorge`, `volljaehrig_ohne_erklaerung`
+
 namespace AustrianLawLean.ABGB.KindVermoegen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

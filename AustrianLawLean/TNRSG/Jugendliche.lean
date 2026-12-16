@@ -56,6 +56,8 @@ Parameter. (3) Beträge in Cent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 Z 1e, 2b, 14 Abs 1 Z 7 TNRSG | `laender_stimmen_mit_bund_ueberein`, `bund_strenger_beim_ort`, `verkauf_genau_unter_18`
+
 namespace AustrianLawLean.TNRSG.Jugendliche
 
 open Grundlagen

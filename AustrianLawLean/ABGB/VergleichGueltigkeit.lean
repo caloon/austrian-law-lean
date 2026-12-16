@@ -86,6 +86,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1385" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1382–1388 ABGB, OGH RS0032463, RS0032543, RS0032661 | `vergleich_ehe_nie_zulaessig`, `lesarten_irrtum_weichen_nur_ab`, `lesarten_verkuerzung_weichen_nur_ab`, `rechnungsfehler_richtige_summe_gdw`
+
 namespace AustrianLawLean.ABGB.VergleichGueltigkeit
 
 /-! ## Unzulässige Gegenstände (§§ 1382 bis 1384 ABGB) -/

@@ -176,6 +176,8 @@ mit Treffern ohne Aussage zu § 6 Abs 5 (BVwG 22. 10. 2025, W602 1216636-2; 8. 5
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 6 TilgG 1972, §§ 9, 10 StRegG, VwGH 96/01/0985 | `getilgt_nie_in_auskunft`, `waffenbehoerde_sieht_beschraenktes`, `alles_oder_nichts`, `besondere_bescheinigung_ignoriert_beschraenkung`, `lebenslang_nie_beschraenkt`
+
 namespace AustrianLawLean.TilgG.Auskunft
 
 open Tilgungsfrist

@@ -1,0 +1,166 @@
+{
+  "gesetzesnummer": "10000044",
+  "normen": [
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "63",
+      "dokumentnummer": "NOR12000956",
+      "hash": "sha256:665fa9cda8dc040fc3bb67f058318ff356b4df711356c44836dbd656fa1acb5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean",
+        "AustrianLawLean/StVStGermain/Gleichheit.lean"
+      ],
+      "notiz": "Schutz von Leben und Freiheit aller Einwohner, freie Religionsübung mit Schranke; in StGG/Religionsgemeinschaften.lean zitiert, modelliert in StVStGermain/Gleichheit.lean (AP 198)"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "62",
+      "dokumentnummer": "NOR12000955",
+      "hash": "sha256:40e663fca4ac635d3bcae176bf091114748998bf4a0e2ff191556b615ae9bb9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "Abschnitt V als Grundgesetze; kein Gesetz, keine Verordnung, keine amtliche Handlung im Widerspruch; VfGH B25/25, B101/26; späteres Verfassungsgesetz kann ändern (B39/48)"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "64",
+      "dokumentnummer": "NOR12000957",
+      "hash": "sha256:720995f2fc67fcdec36828d91a2af68b3b46c5cdaa473cd23068884a0517d1ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "nur Wortlaut und Tatbestand modelliert; Fortgeltung nicht belegt (kein Rechtssatz gelesen), keine Rechtsfolge hergeleitet"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "65",
+      "dokumentnummer": "NOR12000958",
+      "hash": "sha256:49b44cdb195048c23cfcc20e3d5248c3889a9808193718bd336bc713b22a1298",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "nur Wortlaut und Tatbestand; RIS-Anmerkung: für Personen, die nach dem 16. 7. 1920 geboren wurden, vgl. Art 64; Fortgeltung nicht belegt"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "66",
+      "dokumentnummer": "NOR12000959",
+      "hash": "sha256:ed50ee98a481c002a10feb22097dd0495a2efd9898ccb4c8c97753b7423313c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/StVStGermain/Gleichheit.lean"
+      ],
+      "notiz": "Satz 1 (Gleichheit) mit gleichheit_pruefe, Satz 3 (Sprachgebrauch), Satz 4 (Sprache vor Gericht: angemessene Erleichterungen); RIS gliedert nicht in Absätze, der VfGH nennt Satz 4 „Abs 4“"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "67",
+      "dokumentnummer": "NOR40034348",
+      "hash": "sha256:dafb30712124a470b81d3536e1838c29292f517838ffb2614c2f2ab87a87cb5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Gleichheit.lean"
+      ],
+      "notiz": "gleiche Behandlung rechtlich und faktisch, eigene Einrichtungen auf eigene Kosten; Fassung ab 7. 8. 2002 (nur Schreibung und Wortform geändert)",
+      "historisch": [
+        "NOR12000960"
+      ]
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "68",
+      "dokumentnummer": "NOR12000961",
+      "hash": "sha256:075df66244a1f1c6775d266c6c192765416cd644c3cfb49ad9abee6d962f5c67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Volksschule.lean"
+      ],
+      "notiz": "Volksschulunterricht in der Minderheitensprache, Schwelle „verhältnismäßig beträchtliche Zahl“ als Wertung, Anteil öffentlicher Mittel; keine Zahl in gelesener Rechtsprechung"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "69",
+      "dokumentnummer": "NOR40034440",
+      "hash": "sha256:68205627d2b1245eecfb7842af1fd068eb6282cca946ffc187906238b13c6e3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "nur Wortlaut; RIS-Anmerkung „infolge Auflösung des Völkerbundes unanwendbar“; keine Entscheidung gelesen, Modell sagt offen; Fassung ab 7. 8. 2002 (nur Schreibung)",
+      "historisch": [
+        "NOR12000962"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JFR_10118788_88B00013_01@2026-12-11",
+        "JFR_10128788_87G00055_01@2026-12-11",
+        "JFR_10159080_78B00568_01@2026-12-11",
+        "JFR_19740607_74B00065_01@2026-12-11",
+        "JFR_19721208_70B00039_01@2026-12-11",
+        "JFR_19620622_61B00251_01@2026-12-11",
+        "JFR_19521217_52B00160_01@2026-12-11",
+        "JFR_19481213_48B00111_01@2026-12-11",
+        "JFR_19481213_48B00039_01@2026-12-11",
+        "JFR_19261011_26B00101_01@2026-12-11",
+        "JFR_19260621_26B00044_01@2026-12-11",
+        "JFR_19251019_25B00025_01@2026-12-11"
+      ],
+      "norm": "StV St. Germain Art66",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean",
+        "AustrianLawLean/StVStGermain/Gleichheit.lean",
+        "AustrianLawLean/StVStGermain/Volksschule.lean",
+        "AustrianLawLean/StGG/Volksstaemme.lean",
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean"
+      ],
+      "notiz": "alle zwölf Rechtssätze gelesen; sie betreffen Art 62, 63, 66, 67 und 68 (nicht Art 64, 65, 69; für Art 65 siehe die Abfrage „StV St. Germain Art65“); B568/78 (Tiroler Flurverfassung) ohne Belang; B44/26 gelesen, im Modul nicht zitiert; für Art 64 und 69 keine Rechtsprechung gefunden"
+    },
+    {
+      "gesichtet": [
+        "JFR_19471022_47B00112_01@2026-12-11",
+        "JFR_19490324_48B00164_01@2026-12-11"
+      ],
+      "norm": "StV St. Germain Art65",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean",
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean"
+      ],
+      "notiz": "5 Treffer; B112/47 und B164/48 gelesen (Art 65 angewendet; B164/48 schränkt den Anwendungsbereich ein); B5/32, B23/31 und B51/26 nicht gelesen"
+    }
+  ]
+}

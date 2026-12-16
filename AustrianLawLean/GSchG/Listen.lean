@@ -132,6 +132,8 @@ erforderliche Personenzahl des § 13 Abs 5 wird als Bruch gerechnet (`lesarten_h
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 10, 13, 14, 16, 19 GSchG, §§ 32, 84 StPO; OGH RS0122934 | `entscheidungsfrist_werktag`, `wien_doppelt`, `geschworene_viermal`, `hoechstens_fuenf_verhandlungen`, `rs0122934_beginn_entscheidet`
+
 namespace AustrianLawLean.GSchG.Listen
 
 open Grundlagen

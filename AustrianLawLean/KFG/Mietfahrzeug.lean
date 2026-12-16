@@ -134,6 +134,8 @@ der Zulassungsbesitzer weiter verpflichtet bleibt; das Modell sagt dazu `none`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 103, 103a KFG, VwGH 90/03/0164 (X01, X03), 92/03/0228, Ra 2025/02/0190, 2005/02/0145 | `offenlassen_genuegt_nie`, `nur_mieter_genuegt`, `auskunft_verdraengt_zustand_nicht`, `mieter_wie_zulassungsbesitzer`
+
 namespace AustrianLawLean.KFG.Mietfahrzeug
 
 /-! ## Wer welche Pflicht erfüllt (§ 103a Abs 1) -/

@@ -166,6 +166,8 @@ bleibt `formgerecht` `Bool := true` (konservativ gegen `zustimmungFingiert`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16 WEG 2002, OGH RS0083236 | `wallbox_fiktion`, `widerspruch_zu_spaet`, `schnellladen_keine_fiktion`, `widerspruch_verhindert_fiktion`, `fiktion_nie_vor_fristablauf`, `einzelladestation_fuenf_jahre`, `ersetzbarW_bestimmt_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`, `ersetzbarW_exakt`
+
 namespace AustrianLawLean.WEG.Aenderung
 
 open Frist

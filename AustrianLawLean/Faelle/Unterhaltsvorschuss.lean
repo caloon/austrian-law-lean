@@ -62,6 +62,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.8: UVG §§ 2 bis 8, 18, 26 bis 29, Pfändung wegen Unterhalts (EO § 291b) | `mia_titelvorschuss`, `pauls_verteilung`, `pauls_haft`
+
 namespace AustrianLawLean.Faelle.Unterhaltsvorschuss
 
 open UVG.Voraussetzungen UVG.Hoehe EO.Existenzminimum EO.Unterhaltsexekution

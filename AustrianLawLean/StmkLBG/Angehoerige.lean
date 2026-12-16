@@ -56,6 +56,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * Die Haushaltsgemeinschaft „bis zu ihrem Tode“ als Tatsache (als vorhanden angegeben).
 -/
 
+-- Modultabelle: § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung`
+
 namespace AustrianLawLean.StmkLBG.Angehoerige
 
 /-- Die Gruppen des § 17 Abs 1 StLBG in der Reihenfolge des Gesetzes. -/

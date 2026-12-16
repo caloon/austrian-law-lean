@@ -1,0 +1,182 @@
+{
+  "gesetzesnummer": "10011026",
+  "normen": [
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40264584",
+      "hash": "sha256:59ff4471cb58827c222a7488f6c0c003c09c9d8a577fa7657819a7080c8fc29f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Dokumentation, Aufbewahrung"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40217991",
+      "hash": "sha256:78a116ec5ffbd710bd5947e72330019f430be6e13d522977af15112a68cee5ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Verschwiegenheit"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40217992",
+      "hash": "sha256:4961b15958d71cb41e1173509f5626bfae386223708568d4884057cee2409b68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Anzeigepflicht bei Verdacht"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40264586",
+      "hash": "sha256:f5b4ae6149e36c97eeabdfc6be3fe8447f2d37e33380684dc3706227ae5a85e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Kompetenzbereich (Kern, medizinische Diagnostik und Therapie, multiprofessionell)"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40185023",
+      "hash": "sha256:ba59a8e57f740930a0da4a8ab07306c0f466d8710817eef9ba1d93633600469d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Kernkompetenz; Vergleich mit der Fassung bis 1. August 2016 (NOR40113498)",
+      "historisch": [
+        "NOR40113498"
+      ]
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40264587",
+      "hash": "sha256:862bd3122f04da8ec7e7b75ac032223b942bd778acffa9227ed8c818d4a477a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Medizinische Diagnostik und Therapie nach ärztlicher Anordnung, Delegierbarkeit"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40185026",
+      "hash": "sha256:3723c673cb48d1f6f819ee16134a4312e905c006cc56356ec79e418941c0e5af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Multiprofessionelle Versorgung"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40244593",
+      "hash": "sha256:4f501c5e508af372997897dd9fff231474310b3ff678ee326f92e329e8703d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Berufsberechtigung, Eintragung"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40185031",
+      "hash": "sha256:060ce4812c9ad9ae392a5d43d3619a8dd0e4f87d0337910ef58ceb51c730e5d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Abs 2: Überlassung (Lesart der Basis der 15 v.H.)"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40264600",
+      "hash": "sha256:cf5b3518fd4f021828d5d4cd0e2bb809843812e5744194dd136023047638cbc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Fortbildung: 60 Stunden in fünf Jahren (Lesart)"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40185050",
+      "hash": "sha256:2d7a41659cf94f6506bc17a2a23b0e6d1531ad8d9a285ceab30284a97fa3bac8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Pflegeassistenz: Ausbildung in Stunden und Jahren"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GuKG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GuKG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ]
+    }
+  ]
+}

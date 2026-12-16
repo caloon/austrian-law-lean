@@ -90,6 +90,8 @@ und der heute geltende Betrag sind nicht modelliert und nicht aus dem RIS gelese
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19a Abs 5, 6, 23 Abs 2, 25, 18 Abs 3 NÖ KG 2006 | `vier_tage_bildungszeit_zu_wenig`, `urlaub_ueber_fuenf_wochen_nie_zulaessig`, `werktage_7_bis_13_beitragsfrei`, `pflichtkind_kein_drittbeitrag`
+
 namespace AustrianLawLean.NOeKGG.Besuch
 
 /-! ## Ausmaß (§ 19a Abs 5, § 23 Abs 2) -/

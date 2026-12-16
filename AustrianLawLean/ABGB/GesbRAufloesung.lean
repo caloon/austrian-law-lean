@@ -65,6 +65,8 @@ nach § 1210 vorliegt, sind Wertungen (`ja`, `nein`, `offen`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1208, 1209, 1211, 1213 bis 1216 ABGB | `tod_ohne_abrede_aufloesung`, `kuendigung_rechtzeitig_grenze`, `innengesellschaft_nie_nichtig`, `ausschluss_unabhaengig_von_verbleibenden`, `erlischt_nur_bei_einem_verbleibenden`
+
 namespace AustrianLawLean.ABGB.GesbRAufloesung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

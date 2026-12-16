@@ -79,6 +79,8 @@ Einrichtung ist nicht modelliert (`Feststellung` ist ausschließend). (7) „Zwe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 225, 226, 227, 231 EisbG; VwGH Ra 2022/03/0229, Ra 2018/03/0098 (Strafrahmen je Tatbestand, Rückfallstufen beim Verhalten am Eisenbahnübergang, Sachschaden und Verständigung, Verteilung der Strafgelder, Bau und Betrieb ohne Berechtigung) | `hoechststrafe_staffel`, `rahmen_grenze`, `geldstrafe_immer_726`, `freiheitsstrafe_nur_mit_vorstrafe_und_bedarf`, `rahmen_abs3`, `strafbarkeit_regel`, `verteilung_hoechstens_betrag`, `verteilung_regel`, `ohne_konzession_regel`
+
 namespace AustrianLawLean.EisbG.Strafen
 
 open EisbG.Genehmigung (Bahnart Erlaubnis Vorhaben Pflicht erforderlich baugenehmigung betriebsbewilligungErforderlich)

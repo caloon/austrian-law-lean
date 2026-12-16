@@ -40,6 +40,8 @@ In dieser Funktion Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Landesabgaben zum ORF-Beitrag nach Bundesland (Burgenland; sonst `none`) | `nur_burgenland`, `burgenland_gesamt`
+
 namespace AustrianLawLean.Rundfunkabgabe
 
 open Grundlagen

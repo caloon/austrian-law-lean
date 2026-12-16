@@ -12,6 +12,8 @@ Beispielfragen an die Module von AP 170 (Abgabenexekutionsordnung, AbgEO, mit de
 Die Frage ist jeweils eine Frage nach dem Gesetz, keine Entscheidung eines Einzelfalls. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fünf Ja/Nein-Fragen: Mahnfrist, Wartefrist, Pfändungsgebühr, Rang, Rechtsmittel gegen die Überweisung | `frage_mahnfrist`, `frage_wartefrist`, `frage_pfaendungsgebuehr`, `frage_rang`, `frage_rechtsmittel_ueberweisung`
+
 namespace AustrianLawLean.Fragen.Abgabenexekution
 
 open AustrianLawLean.AVG.Fristen (kalender2026 tagNr)

@@ -46,6 +46,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §26" --gericht Vfgh`, `"GOG-
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 26, 33, 44, 46, 107 GOG-NR (Fristen der Ausschüsse, Berichte, Volksbegehren, Untersuchungsausschuss, 24 Stunden vor der Verhandlung, Sitzung binnen acht Tagen, Hemmung durch die tagungsfreie Zeit) | `hemmung_verlaengert`, `vorberatung_verlangen_grenze`, `berichtsverlangen_zaehlung`, `zweistufig_gegen_fuenf_monate`, `untersuchungsausschuss_fristen`, `vierundzwanzig_stunden_grenze`, `sitzung_acht_werktage`
+
 namespace AustrianLawLean.GOGNR.Fristen
 
 open Grundlagen

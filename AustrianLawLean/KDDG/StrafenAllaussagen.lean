@@ -63,6 +63,8 @@ Modell (Rechnung in Cent mit Tageszahlen), keine Rechtsprechungssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 KDD-G, § 10 Abs 1 (Ergänzung zu `KDDG/Strafen.lean`; keine Rechtsprechung) | `hoechststrafe_scharf`, `sechs_prozent_gegen_ein_prozent`, `zwangsgeld_ganzes_jahr`, `zwangsgeld_gegen_tageweise`, `zwangsgeld_teilen`, `tage_folgetag`, `rtr_summe_gegen_einzeln`, `kopl_g_letzter_tag`
+
 namespace AustrianLawLean.KDDG.StrafenAllaussagen
 
 open AustrianLawLean.Grundlagen

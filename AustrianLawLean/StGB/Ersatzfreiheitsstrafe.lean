@@ -57,6 +57,8 @@ ist ein Parameter (sie steht im Urteil); die Obergrenze je Delikt (die Strafdroh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 19 Abs 1 und 3, § 18 Abs 2 StGB, OGH RS0090380 | `lesarten_weichen_ab_gdw`, `unterschied_hoechstens_ein_tag`, `mindestens_ein_tag`, `ab_mono`, `auf_mono`
+
 namespace AustrianLawLean.StGB.Ersatzfreiheitsstrafe
 
 /-! ## Die zwei Lesarten -/

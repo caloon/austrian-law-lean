@@ -85,6 +85,8 @@ ob ein verspäteter Antrag zählt, ist eine Lehrfrage, keine Rechtsprechung gefu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 118, 119 TKG 2021 (Anbieterwechsel, Rufnummernmitnahme) | `unterbrechung_hoechstens_ein_arbeitstag`, `antrag_binnen_monat_keine_rueckuebertragung`, `rueckuebertragung_nach_ablauf_der_antragsfrist`
+
 namespace AustrianLawLean.TKG.Wechsel
 
 /-- § 118 Abs 3 Satz 2 und § 119 Abs 3 Z 4: Der Dienst darf höchstens einen Arbeitstag unterbrochen

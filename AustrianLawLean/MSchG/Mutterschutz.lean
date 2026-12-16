@@ -131,6 +131,8 @@ Bekanntgabe rechtzeitig war, ist ein Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5, 10, 15, 15a, 15h, 15i, 15j MSchG | `kuendigung_schwangere_unwirksam`, `kuendigung_nach_entbindung_unwirksam`, `nachmeldung_rettet`, `gesamtschutzfrist_normal`, `gesamtschutzfrist_spaet`, `teilzeit_ohne_drei_jahre_kein_anspruch`, `teilzeit_ohne_haushalt_ausgeschlossen`
+
 namespace AustrianLawLean.MSchG.Mutterschutz
 
 /-! ## Beschäftigungsverbote (§§ 3, 5) -/

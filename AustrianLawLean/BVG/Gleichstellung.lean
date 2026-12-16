@@ -79,6 +79,8 @@ einer Fördermaßnahme „zulässig“ sagen (`wortlautZulaessig`); `wortlaut_un
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 7 Abs 2 bis 4 B-VG (Fördermaßnahmen, Amtsbezeichnungen, politische Rechte öffentlich Bediensteter), VfGH B803/2013, B1202/02 | `wortlaut_ungleich_rechtsprechung`, `abs2_nie_zulaessig_ohne_nachweis`, `abs3_nie_nein`, `abs4_gewaehrleistet`, `abs2_bestimmt_bleibt`
+
 namespace AustrianLawLean.BVG.Gleichstellung
 
 open Grundlagen.Wertung

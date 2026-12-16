@@ -160,6 +160,8 @@ einschlägig ist, ist Eingabe. § 21 Abs 5 (Zerstörung oder Verlust) steht als 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4, 5, 9, 10, 21, 22, 43 MinStG 2022, VwGH Ro 2023/16/0006, Ro 2014/16/0070, Ra 2016/16/0087 | `entnahme_schuldner_nur_steuerlagerinhaber`, `tankkunde_nicht_schuldner_bei_entnahme`, `privater_verwender_schuldet_nur_ohne_betrieb`, `zerstoert_keine_steuerschuld`, `befreiung_luftfahrt_nur_aus_steuerlager`, `kein_gewinn_keine_befreiung`, `privat_kanister_nicht_frei`
+
 namespace AustrianLawLean.MinStG.Steuerschuld
 
 open Steuersaetze

@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "10003456",
+  "normen": [
+    {
+      "kurz": "GenRevG",
+      "gesetzesnummer": "10003456",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40167768",
+      "hash": "sha256:9150dc5598b1afa490c2f3aa4a273b37df2a9c8c6ccfd89253e6d27e92c1b6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ],
+      "notiz": "Genossenschaftsrevisionsgesetz 1997, Art. 1 § 1 Abs 1"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "gesetzesnummer": "20007944",
+  "normen": [
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278181",
+      "hash": "sha256:0c2517768a3bc75da75c48986021909071b5f6ea8eb9d062c7d26f1c314cc633",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Privatleben.lean"
+      ],
+      "notiz": "Schutz des Privat- und Familienlebens, Abs 1 bis 6"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40278188",
+      "hash": "sha256:4ac9522934388f6ca50e48f5b69d198451fb322d1c18e061bc3045367156a9e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Beschwerde.lean"
+      ],
+      "notiz": "Beschwerdefristen (Abs 1)"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40278189",
+      "hash": "sha256:1af8615362f825a3f52db6d3563770567ac7e4585441f878227e6f315765ae57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Beschwerde.lean"
+      ],
+      "notiz": "Aufschiebende Wirkung, Aberkennung"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40171261",
+      "hash": "sha256:321fdb2512bd75fbbd3389a12ad6d170a0f6fa3f6b93a19bc8b3fa453bb44718",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Schubhaftkontrolle.lean"
+      ],
+      "notiz": "Rechtsschutz bei Festnahme, Anhaltung und Schubhaft; Fassung seit 19.6.2015 (BGBl. I 70/2015), seither nicht geändert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JWR_2023220017_20261117L07@2026-12-10",
+        "JWR_2023220017_20261117L08@2026-12-10",
+        "JWR_2024220067_20261104L01@2026-12-10"
+      ],
+      "norm": "BFA-VG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Privatleben.lean"
+      ]
+    }
+  ]
+}

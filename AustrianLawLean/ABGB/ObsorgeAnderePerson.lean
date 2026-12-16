@@ -55,6 +55,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §204"` (2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 204, 205, 206, 209 ABGB, VfGH G223/2022, OGH RS0123509, RS0134069, RS0130763 | `betrauung_kjht_nachrangig`, `wunsch_zuwendender_nur_im_fall_166`, `darf_betraut_werden_gdw`, `ablehnung_nur_bei_unzumutbarkeit`, `lesarten209_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.ObsorgeAnderePerson
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

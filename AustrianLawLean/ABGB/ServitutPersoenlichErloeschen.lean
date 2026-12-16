@@ -55,6 +55,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 529, 530 ABGB (persönliche Dienstbarkeiten: Tod, juristische Person, Rente), OGH RS0011587 | `endetMitTod`, `geltung_auf_erben_gdw`, `familie_alle_mitglieder`, `nichtgebrauch_beendet_nicht`, `lesarten_529_weichen_ab`, `rente_nicht_persoenlich`, `rente_529_gilt_nicht`, `art_nach_hauptinhalt_gdw`
+
 namespace AustrianLawLean.ABGB.ServitutPersoenlichErloeschen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

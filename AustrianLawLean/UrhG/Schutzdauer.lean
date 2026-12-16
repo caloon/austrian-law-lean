@@ -79,6 +79,8 @@ errechneten Fristende ist.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 60, 61, 64, 74 Abs 6 UrhG, OGH RS0105338 | `geschuetzt_gdw`, `miturheber_dazu_nie_kuerzer`, `veroeffentlichung_nie_kuerzer`, `spaete_veroeffentlichung_wirkungslos`, `offenbarung_nie_kuerzer_als_ab_schaffung`, `lichtbild_kuerzer_als_werk`, `werk_urheber_gestorben_1950`
+
 namespace AustrianLawLean.UrhG.Schutzdauer
 
 /-- Dauer nach § 60 Abs 1 und § 61 Abs 1: siebzig Jahre. -/

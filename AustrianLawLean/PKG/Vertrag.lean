@@ -38,6 +38,8 @@ Abgefragt (9. 12. 2026): VfGH mit der Norm „PensionskassenG“ (5 Treffer, gel
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 15 PKG (Pensionskassenvertrag, Nichtigkeit bei Verstoß), VwGH 2009/17/0024, OGH RS0121810 | `nichtigkeit_grenze`, `stand_ausgaenge`, `ohne_auftrag_nie_nichtig`, `kapitalgarantie_fuehrt_zur_nichtigkeit`
+
 namespace AustrianLawLean.PKG.Vertrag
 
 open Grundlagen

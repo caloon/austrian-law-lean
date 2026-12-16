@@ -84,6 +84,8 @@ KFG § 103 (`NOR40253991`), § 103a (`NOR40034359`), § 134 (`NOR40279612`), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.18: Mietwagen, Radarfoto, Maut, Wunschkennzeichen | `berger_auskunft`, `berger_maut`, `berger_haftung`, `berger_wunschkennzeichen`
+
 namespace AustrianLawLean.Faelle.Mietwagenurlaub
 
 open AustrianLawLean.KFG AustrianLawLean.BStMG AustrianLawLean.AVG.Fristen

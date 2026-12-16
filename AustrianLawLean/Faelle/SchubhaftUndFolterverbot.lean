@@ -50,6 +50,8 @@ Judikatur: VwGH Ra 2023/21/0101 (Schubhaft zur Sicherung der Abschiebung nur bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.23: Schubhaft zur Sicherung der Abschiebung bei möglicher Folter im Zielstaat, drei Varianten (Gefahr feststehend, offen, verneint); Art 3 und Art 5 EMRK mit FPG, BFA-VG (fiktiver Fall) | `fpg_schubhaft`, `variante_a_unzulaessig`, `variante_b_nicht_zulaessig`, `art5_variante_a`, `art5_variante_b`, `gesamt_variante_a`, `gesamt_variante_b`, `gesamt_variante_c`, `variante_a_aufhebung`, `hoechstdauer`, `entscheidungsfrist`, `ueberpruefung_21_tage`, `termine`
+
 namespace AustrianLawLean.Faelle.SchubhaftUndFolterverbot
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

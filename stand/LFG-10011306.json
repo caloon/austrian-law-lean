@@ -1,0 +1,327 @@
+{
+  "gesetzesnummer": "10011306",
+  "normen": [
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40236136",
+      "hash": "sha256:0b0c585eafea6cfc5afe3396ee6d72a60db1a95b670d870f7682cc84fb7741ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12159870",
+      "hash": "sha256:6423a815223217ed955f55f8736c988d33eab37e8716e864d35f8f4dd07ebe21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24f",
+      "dokumentnummer": "NOR40280129",
+      "hash": "sha256:65e0a38f1f377ccaeb3e0b6f852c7f26ffc9c33080d882fb7a11f5975d26dfab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean",
+        "AustrianLawLean/LFG/Haftung.lean",
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24g",
+      "dokumentnummer": "NOR40236146",
+      "hash": "sha256:04b8a76485fc6fa5837707dbca539a3d1b6e769f25b0eb6b070a0894fe5d3ecd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24j",
+      "dokumentnummer": "NOR40280183",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean",
+        "AustrianLawLean/LFG/Gebiete.lean",
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean",
+        "AustrianLawLean/LFG/Registrierung.lean",
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ],
+      "bekannt": [
+        "NOR40280187"
+      ],
+      "notiz": "Abs 8 hat ab 31.3.2027 einen zweiten Satz (NOR40280187, BGBl. I Nr. 80/2026, § 173 Abs 49); beide Fassungen modelliert (LFG.Registrierung)"
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24k",
+      "dokumentnummer": "NOR40236150",
+      "hash": "sha256:9cc235e2315fd98738af32626173783fa425365b3fbdc1b50efa032b5a25cc4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24l",
+      "dokumentnummer": "NOR40236151",
+      "hash": "sha256:bd4e135cff08dc6234d28539a72b0167490809f7c8d6202abe2815f0c10a3b02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24m",
+      "dokumentnummer": "NOR40280184",
+      "hash": "sha256:bc4a247b78fddf090149b3d285de016d3de94e5b2a5b0b58a99ce11e62d9add5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Gebiete.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40078306",
+      "hash": "sha256:f50d19fbf1aaaa24aa6427b30b0acc9c25ec42010f4881c03b235b404ef4c64f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40078307",
+      "hash": "sha256:4288e3521e202b1d658d2751100a81e9cd20678299bccaec86712c688cb20c2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40078308",
+      "hash": "sha256:fc164097146bbcf5243f85ea31ca56f0c3a0f819dcdbf1b16bf18898c83419c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40151639",
+      "hash": "sha256:e4d8ed1fa789bb17fce30ff6a8e70cba8777979832a722ca1261e9aa1a71f53f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40078310",
+      "hash": "sha256:c0ec6fcd677f0b58c51348288080195d868b091cec2943d06c40d6372ba46d1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40078311",
+      "hash": "sha256:a85ef01d9fe250c51c43fcfc9efda9a0d1552cea8001bd66d0410994305b6563",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40078313",
+      "hash": "sha256:c2ded08fce06b94ea553b70bed108db42942ded113dea62e1f489fdddf12c832",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40078319",
+      "hash": "sha256:6f15822c60a2f6a711c4ee4a07e8fb1ceaa2a5cee212782cd0756d661190df88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40236212",
+      "hash": "sha256:2fe25e0d858fcfb37c69e22031ae7379760f30833dfa57307746af6e5df16936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40078324",
+      "hash": "sha256:9f35722bd964a4cecf62212e17c687feca1cd2b9e24512f28a97bc8586807d94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40280178",
+      "hash": "sha256:cde58181c74f3c16074505064e769f62852a9f65a034eb39bd21b604b0b32356",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40280179",
+      "hash": "sha256:a921a45113968580109da777cc6091cccc21395e3dc03e498cb1c4662680fd66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Gebiete.lean"
+      ],
+      "historisch": [
+        "NOR12157754",
+        "NOR40074827"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40280181",
+      "hash": "sha256:85d02070833039fbeeca1316a7cafc96a2abb1487853b89419b2ff33e83a48e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Gebiete.lean",
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean",
+        "AustrianLawLean/LFG/Registrierung.lean"
+      ],
+      "notiz": "nur Abs 49 und die Inkrafttretensdaten (1.10.2026, 31.3.2027) zitiert"
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40280126",
+      "hash": "sha256:e659e4bb9948edc7fb3d2ea90d6fd34a96e3584a88422c82cf535b5b7d6a74b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR40236142"
+      ],
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ],
+      "notiz": "Luftfahrtgerät: Z 2 nimmt unbemannte Luftfahrzeuge aus (beide Fassungen: NOR40236142 mit Verweis auf § 24f und § 24g, NOR40280126 ohne); Drohne ist Luftfahrzeug, Staffel des § 151 Abs 1"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LFG §148",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LFG §164",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    }
+  ]
+}

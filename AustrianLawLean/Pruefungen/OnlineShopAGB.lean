@@ -37,6 +37,8 @@ Gegenbeispielen mit verbreiteten unzulässigen Shop-Klauseln.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 3: Online-Shop-AGB (FAGG, VGG, KSchG & OGH) | `muster_agb_zulaessig`, `gegenbeispiel_gutschein_und_gebuehr`, `gegenbeispiel_ohne_belehrung`, `gegenbeispiel_ohne_kosteninfo_und_spaete_rueckzahlung`
+
 namespace AustrianLawLean.Pruefungen.OnlineShopAGB
 
 open FAGG.Verbraucherkauf

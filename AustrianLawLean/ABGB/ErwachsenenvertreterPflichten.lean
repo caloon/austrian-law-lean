@@ -58,6 +58,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Zum geltenden Text fand sich ke
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 247, 248, 249, 250, 251, 259 ABGB, OGH RS0132245 | `monatskontakt_gdw`, `gericht_immer_offenlegen`, `ersatz249_wie_obsorge`, `personensorgeTaetig_gdw`, `ablehnung_unwirksam_ohne_gefaehrdung`, `bericht_grenze`
+
 namespace AustrianLawLean.ABGB.ErwachsenenvertreterPflichten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung AustrianLawLean.ABGB.Erwachsenenschutz

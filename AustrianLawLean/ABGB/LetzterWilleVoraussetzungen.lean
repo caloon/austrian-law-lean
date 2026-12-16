@@ -70,6 +70,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 564, 565, 567, 575, 576, 601 ABGB, OGH RS0012513, RS0012512 | `hoechstpersoenlichkeit_noetig`, `gueltig_folgt_mangelfreiheit`, `wegfall_heilt_nicht`, `lesarten_601_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.LetzterWilleVoraussetzungen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

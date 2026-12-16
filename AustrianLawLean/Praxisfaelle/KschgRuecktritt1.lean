@@ -58,6 +58,8 @@ Verbrauchergeschäft vorgegeben); das FAGG (hier nicht anwendbar, Rz 17); Zug um
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 6: OGH 10 Ob 7/22k, RS0065497, RS0119797 (Anbahnung schließt Rücktritt nach § 3 KSchG aus) | `fahrzeugverkauf_wie_entschieden`, `fahrzeugverkauf_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.KschgRuecktritt1
 
 open AustrianLawLean.KSchG.Ruecktritt

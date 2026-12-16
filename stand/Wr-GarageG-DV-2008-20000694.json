@@ -1,0 +1,20 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000694",
+  "normen": [
+    {
+      "kurz": "Wr. GarageG-DV 2008",
+      "gesetzesnummer": "20000694",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016635",
+      "hash": "sha256:8eb643aa3dad311e51bdfecd85ec5f9f5c8b2cc70785f5f22ba273d5dd1647f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

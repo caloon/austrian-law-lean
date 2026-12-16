@@ -56,6 +56,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 299 bis 301 StGB (Begünstigung, Befreiung von Gefangenen, verbotene Veröffentlichung), OGH RS0094974, RS0095968, RS0096070, RS0096072, RS0096083, RS0096089, RS0096100, RS0096137, RS0096144, RS0117599, RS0120218, RS0123351 | `abs4_braucht_abwaegung`, `rahmen301_stufen`
+
 namespace AustrianLawLean.StGB.Beguenstigung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -1,0 +1,50 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000047",
+  "normen": [
+    {
+      "kurz": "K-JAG",
+      "gesetzesnummer": "10000047",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000310",
+      "hash": "sha256:cd11c47053d888f4d004fbeb9e109b34b8e7e7aea755732d5c19ea6b86e00cba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-JAG",
+      "gesetzesnummer": "10000047",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LKT12000312",
+      "hash": "sha256:6d58c98da94607f37d9dfa90fe09c0bdee51190a83f3b733dc9bad089dad083e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-JAG",
+      "gesetzesnummer": "10000047",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011973",
+      "hash": "sha256:ab8b5d0d4c453f73591b716adffe94ba1fcea02b0c399f60292623df678b6b3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

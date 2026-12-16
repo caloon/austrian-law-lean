@@ -92,6 +92,8 @@ PRG § 2 (`NOR40192807`), § 8 (`NOR40192813`), § 10 (`NOR40192815`), § 11 (`N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.4: PRG §§ 2, 8, 10, 11, 12; VersVG §§ 6, 39, 96 | `preiserhoehung_zu_spaet`, `einbruch_obliegenheit`, `folgepraemie_zehn_tage`
+
 namespace AustrianLawLean.Faelle.UrlaubKreta
 
 open AVG.Fristen

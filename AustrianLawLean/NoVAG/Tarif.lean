@@ -89,6 +89,8 @@ Tarif nach Abs 1, 2 und 7 steht in diesen zehn Treffern nichts. Das Modell setzt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1, 2, 4, 6, 7 NoVAG (Abzugsbetrag, Malus, Jahreswerte 2025 bis 2027, Altwerte) | `pkw_jahreswerte`, `steuerPkw_monoton_co2`, `steuerPkw_monoton_jahr`, `altwerte_nie_teurer`
+
 namespace AustrianLawLean.NoVAG.Tarif
 
 /-- Fahrzeugklasse im Sinne von § 2 Abs 1 NoVAG, soweit der Tarif sie unterscheidet. -/

@@ -56,6 +56,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §120" --gericht Vwgh --text` (die ersten
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 120 FPG (Verwaltungsübertretungen: Strafrahmen, Organstrafverfügung, Ausschlüsse), VwGH Ro 2025/17/0003, Ra 2024/17/0068, Ra 2022/17/0189 | `rahmen_nicht_leer`, `organ_aufenthalt_ist_mindeststrafe`, `geduldet_keine_uebertretung_1a`, `schutz_keine_uebertretung`, `ausreisepflicht_neben_verbot`
+
 namespace AustrianLawLean.FPG.Strafen
 
 open AustrianLawLean.FPG.Aufenthalt

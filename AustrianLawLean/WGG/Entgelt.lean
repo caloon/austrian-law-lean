@@ -149,6 +149,8 @@ sind damit höchstens einen Cent zu niedrig.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 14, 14d WGG, OGH RS0118036, RS0133453 | `kostendeckung_angemessen_iff`, `evbSatz_mono`, `evbSatz_le_hoechst`, `evb_elftes_jahr`, `evb_tabelle_nah_an_formel`, `eigenzins_mono`, `auslauf_deckel_iff`, `unwirksam_iff`
+
 namespace AustrianLawLean.WGG.Entgelt
 
 /-! ## § 13 Abs 1: Kostendeckungsprinzip -/

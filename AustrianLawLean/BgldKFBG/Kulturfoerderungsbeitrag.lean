@@ -75,6 +75,8 @@ und c ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 3 Bgld. KFBG 2024, VwGH Ra 2025/15/0014 | `rundung_hoechstens_fuenf_cent`, `abgabe_privat`, `monatsrundung_vs_jahr`
+
 namespace AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 
 open ORFBeitrG

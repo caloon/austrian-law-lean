@@ -47,6 +47,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1151–1153 ABGB, OGH RS0021494 | `beides_gemischt`, `abgrenzung_offen_wenn_wille_offen`, `bestimmtes_entgelt_geht_vor`, `abweichung_hebt_beides_auf`
+
 namespace AustrianLawLean.ABGB.DienstvertragBegriff
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

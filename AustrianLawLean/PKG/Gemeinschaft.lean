@@ -50,6 +50,8 @@ Abgefragt (Issue #324, Stand 10. 12. 2026): OGD-API Justiz mit Suchworten „Pen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13 PKG (Veranlagungs- und Risikogemeinschaft, Mindestzahl, Sub-VG, Wechsel, Termin; beide Fassungen von § 12), VwGH | `mindestzahl_grenze`, `unterschreitung_grenze`, `weiterfuehrung_grenze_700`, `trennung_beispiele`, `sub_vg_grenze`, `wechsel_gleich_viele_2027`, `subvg_beliebig_oft_2028`, `leistungsberechtigte_wechsel`, `termin_grenze`, `vrg_vermoegen_nur_fuer_vrg_schulden`
+
 namespace AustrianLawLean.PKG.Gemeinschaft
 
 open Grundlagen

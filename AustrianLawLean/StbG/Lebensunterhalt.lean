@@ -270,6 +270,8 @@ Monaten« (zu `StbG 1985 §10 Abs5`, VwGH) ergaben keinen Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 Abs 1 Z 7, 1b, 5 StbG, §§ 292, 293 ASVG, § 291a EO, VwGH Ra 2021/01/0338, Ra 2017/01/0127 | `hoehere_aufwendungen_nie_besser`, `schwelle_genau`, `gleichmaessig_genau`, `miete600_genau`, `satz4_hilft_nur`, `lesartB_dann_lesartA`, `pruefen_kbg_schadet_nie`
+
 namespace AustrianLawLean.StbG.Lebensunterhalt
 
 /-- Der Richtsatz für Alleinstehende 2024 in Cent (§ 293 ASVG, Anmerkung 2): 1 217,96 Euro. Die

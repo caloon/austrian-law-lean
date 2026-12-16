@@ -88,6 +88,8 @@ Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Ist Abs 1 verneint (das
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 8, 10 K-GVG 2002 | `ergebnis`, `spekulation_versagt`, `ausnahmeFestgestellt`
+
 namespace AustrianLawLean.KGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung

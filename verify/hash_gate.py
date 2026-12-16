@@ -22,6 +22,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from gesamtfassung import BEKANNTE_HASH_ARTEN, HASH_RE  # noqa: E402
 
@@ -57,7 +60,7 @@ def main(argv: list[str]) -> int:
     if modus not in ("", "--aktualisieren", "--erzeugen"):
         print(f"unbekannte Option {modus}; erlaubt: --aktualisieren, --erzeugen")
         return 2
-    normen = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))["normen"]
+    normen = stand_daten.laden(ROOT)["normen"]
     fehler, ohne = pruefe(normen, datetime.date.today().isoformat())
     if modus == "--erzeugen":
         if BESTAND.exists():

@@ -80,6 +80,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 170–177, 187 StGB (Feuersbrunst fahrlässig, Kernenergie, Sprengmittel, Vorbereitung, Gemeingefährdung, Hinderung der Bekämpfung; Folgenstufen, Lesarten zur Fahrlässigkeit und zur Absicht), OGH RS0095009, RS0090141, RS0118702, RS0112558, RS0134839 | `fahrlaessig_nie_strenger`, `lesarten_weichen_ab_gdw`, `doppelter_vorsatz_noetig`, `ohne_gefahrvorsatz_faellt_auf_174`, `lesart175_gleich`, `aufhebung175_nur_mit_erfolg`, `besondere_handlung_schliesst_176_aus`, `uebersteigt50000_grenze`
+
 namespace AustrianLawLean.StGB.Gemeingefaehrdung
 
 open AustrianLawLean.Grundlagen.Wertung

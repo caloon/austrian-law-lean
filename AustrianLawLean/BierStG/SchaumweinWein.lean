@@ -104,6 +104,8 @@ ausschließlich durch Gärung entstanden ist (Z 1); Z 3 für die Unterpositionen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 47 bis 49, 53 BierStG 2022 (Teil 3: Abgrenzung Schaumwein, Wein, Zwischenerzeugnis, Satz 0 Euro, kleine Weinerzeuger) | `wein_17_prozent_angereichert_zwischenerzeugnis`, `grenzen`, `genau_eine_klasse`, `keine_luecke`, `schaumwein_wein_keine_steuer`, `grenze_1000_hl`, `kleiner_erzeuger_stets_durch_anzeige`
+
 namespace AustrianLawLean.BierStG.SchaumweinWein
 
 /-- Die Einreihung des Erzeugnisses in die Kombinierte Nomenklatur, soweit § 47 daran anknüpft. -/

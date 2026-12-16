@@ -1,0 +1,375 @@
+{
+  "gesetzesnummer": "10007795",
+  "normen": [
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40147505",
+      "hash": "sha256:8892e4942be0240f0aae93e4970b0af7285998d484a2246677970ac58a13dfa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Konzessionspflicht, Entscheidungsfrist drei Monate"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40216002",
+      "hash": "sha256:09f332de24354bd32e00c3a855675584539df09da9cb6d94f5ee24d2c1d17f70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Gewerbearten: Ausflugswagen, Mietwagen mit Omnibussen, Taxi, Gästewagen"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40147506",
+      "hash": "sha256:6b05da068a6f29eba21f15cd3821d4eb698d63fa56e44b555379d7c19e70648c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Fahrzeugzahl der Konzession, Genehmigung bei Vermehrung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40270578",
+      "hash": "sha256:b3e8211fce45538f45f1a42cdabcbbca5294261ea9060c4c0186b692f79eb5bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean"
+      ],
+      "notiz": "Voraussetzungen, Zuverlässigkeit, Nachweise, Fristen"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40216004",
+      "hash": "sha256:d922b91800f1a519cc3855279cf746a8b5a717bcc80f8d9ebc3ee7c7b60cb364",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean"
+      ],
+      "notiz": "Staatsangehörigkeit und Sitz, Entziehung, Gesellschaftereintritt"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40216005",
+      "hash": "sha256:237333a52145f93125602ab6c2bcf05b65f3989446a636a48dc580815c7b3c05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Ausflugsfahrten, Platzvergabe, Bezeichnung, Verwendungsbestimmung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40270589",
+      "hash": "sha256:bade8cc6f1d8c31590c9690b36565e3540916539a3848b1d184aa81b0068a08b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Meldung der Kennzeichen von Mietfahrzeugen M2, M3, O1 bis O4"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40229010",
+      "hash": "sha256:96f0dc4f9af3f6626ff4a1a7a38134563a70babaceca1cede6b0a8f9a48b6179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Grenzüberschreitende Beförderung durch ausländische Unternehmer, Genehmigung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40229013",
+      "hash": "sha256:45b00aa365af4db40e6024fe3c8260d8be120da72bf430b493966b325ff13219",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Abs 3a: Beförderungspflicht für Assistenzhunde"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40229025",
+      "hash": "sha256:aada8151dd8b13c33fc018d04fa498481a7d92190656f52d174f3d31a778967c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Tarif.lean"
+      ],
+      "notiz": "Tarife, Ausnahmen Abs 1a, Preisband Abs 1b, geteilte Fahrt Abs 1c, Omnibus-Mietwagen Abs 3, Preisnachlässe Abs 4"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40270580",
+      "hash": "sha256:0c8443a1eb621c7a5716d2453597218e825a3328fead67feec019a372af94583",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Fahrerqualifizierungsnachweis: Mitführpflicht, Stichtage 2008 und 2013"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40270582",
+      "hash": "sha256:1747641e7c8aeb77c7b6b31aca37b87afe23ea064a4ce837b34af996c95d0ca4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Weiterbildung alle fünf Jahre, Ermächtigung der Ausbildungsstätten"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40242619",
+      "hash": "sha256:0bdf37ebd1706b412856c5f7dfeaefc0b49b1b15a9d5c21b7fd2f1fca64f0f5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean"
+      ],
+      "notiz": "Strafrahmen, Mindeststrafen, Verfall, Ausland, Geschäftsführer"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40270584",
+      "hash": "sha256:0c78ed92c894d2ddb05c21149d327c9b4bcd2c19fc21873748239f3777a53261",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean"
+      ],
+      "notiz": "Vorläufige Sicherheit: Lenker als Vertreter"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40229020",
+      "hash": "sha256:e34d324d212baea4f43f39b9192c753071398bbb5ec1a86e8b44965a9ef19955",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Zuständigkeit: Landeshauptmann, Bezirksverwaltungsbehörde"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40147522",
+      "hash": "sha256:9fbeb8430165a636e04c6f8ab2fde692465e6bef8e9e12de1f4c2b6afdc26d8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Begriffe des selbstständigen Kraftfahrers (Nachtzeit, Nachtarbeit)"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR40147523",
+      "hash": "sha256:6b390168464d3acd92c87c3066540e76e28447a6a99ffe6679e923fc0e2504e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Wochenarbeitszeit 48 und 60 Stunden"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18d",
+      "dokumentnummer": "NOR40147524",
+      "hash": "sha256:58e30d32526292c40e1330a503495a75f84a977ab50294f13e8ab046a2de4472",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Ruhepausen 30 und 45 Minuten, Teilung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18e",
+      "dokumentnummer": "NOR40147525",
+      "hash": "sha256:4c9d318f413ad9818b0f6aff51e886365b05e9caac9f4712edf581bb35315e9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Nachtarbeit: zehn Stunden, Ausgleich binnen 14 Tagen"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40222689",
+      "hash": "sha256:5f14833ac675ea4f22b972ad41984fd75ffca0adf88228a6e7935eecb132a2c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean",
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Übergang: Umwandlung 2021 (Abs 7, 8), erste Nachweise (Abs 9)"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40270587",
+      "hash": "sha256:e5d556bf3c6565fe12985b78499bbaf5af52df8c13022c18c83555519bb92473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Inkrafttreten (Abs 8: 1. Jänner 2021)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GelverkG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean"
+      ],
+      "notiz": "1112 Treffer, die ersten zehn Rechtssätze gelesen; VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L02 bis L05) wörtlich zitiert, Stammrechtssätze Ra 2015/03/0001 RS 3 und Ra 2016/03/0086 RS 2 bis 4"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelverkG §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Tarif.lean"
+      ],
+      "notiz": "17 Treffer, die ersten zehn gelesen: Entscheidungen 1995 und 1996 zu § 14 Abs 1 Z 6 in früherer Fassung (Betriebsordnung); keine zur geltenden Fassung. Die Abfrage `GelVerkG 1996 §14` brachte 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "4 Treffer; VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02) und Ra 2022/03/0201 (ECLI:AT:VWGH:2022:RA2022030201.L01) wörtlich zitiert: keine Konzession ohne Fahrzeugzahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "1 Treffer (Ra 2023/09/0023, betrifft die Betriebsstätte nach den COVID-19-Maßnahmen, nicht verwendet)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "2 Treffer; VwGH Ra 2020/03/0074 (ECLI:AT:VWGH:2020:RA2020030074.L01) wörtlich zitiert: nicht kundgemachtes Protokoll ist keine Rechtsnorm"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 18c und § 18d)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "2 Treffer, beide Ra 2016/03/0063; ECLI:AT:VWGH:2017:RA2016030063.L09 wörtlich zitiert (Widerruf der Ermächtigung nicht wegen Qualitätssicherungssystem allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean",
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "17 Treffer, die ersten zehn gesehen: Ra 2020/03/0074 und Ra 2016/04/0002 anderswo verwendet, die übrigen (2005 bis 2015) betreffen § 15 Abs 1 Z 6 in früherer Fassung (Landesbetriebsordnungen); keine Regel übernommen"
+    }
+  ]
+}

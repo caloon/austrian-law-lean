@@ -84,6 +84,8 @@ Gründe, Unzumutbarkeit des Zusammenlebens, Rechtsmissbrauch und Unvermögen sin
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 11, 12 EPG (Gestaltung, gesonderte Wohnung, Mitwirkung im Erwerb mit Abgeltung in Cent und Verjährung, Unterhalt während der Partnerschaft) | `mitwirkung_genau_dann`, `abgeltung_mit_dienstverhaeltnis_summe`, `abgeltung_ohne_dienstverhaeltnis_vertrag`, `verjaehrt_beispiel`, `unterhaltsgruende_beispiele`, `verzicht_im_vorhinein_unwirksam`
+
 namespace AustrianLawLean.EPG.Pflichten
 
 open Grundlagen

@@ -1,0 +1,118 @@
+{
+  "gesetzesnummer": "10008365",
+  "normen": [
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40245601",
+      "hash": "sha256:e915af4588a962a042452c19539120325698bbf6da4d6f7d0a1a56f80afefaf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ]
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40257948",
+      "hash": "sha256:f33aafee45de8ef8bcf3179bef9ddb846a6dc03f0ef4939802c82151ba6218eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ]
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40245602",
+      "hash": "sha256:f874d61428bc68fa5db953c99dc56557c418d91ee1857dcc4b2d4094bf043613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ]
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40245603",
+      "hash": "sha256:441e601df012bdc88eabe465896dfd01573b7001aa7e4fe6560b7321034fa25c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ],
+      "notiz": "Abs 1 und 5 zitiert"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40278051",
+      "hash": "sha256:aa0630b9cd2390aaf97c7fbdcc9acb4fe0ab707c868795cc9ac3acd9b706ea4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/RWRKarte.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 4 (Zuordnung der Ziffern) zitiert"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40252044",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ],
+      "notiz": "Anlage A, in Zahlen wiedergegeben"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40252045",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Anlage B, in Zahlen wiedergegeben"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40252046",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ],
+      "notiz": "Anlage C, in Zahlen wiedergegeben"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AuslBG §12b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ]
+    }
+  ]
+}

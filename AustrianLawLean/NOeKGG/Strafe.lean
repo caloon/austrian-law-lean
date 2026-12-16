@@ -64,6 +64,8 @@ gelten nur für ein besuchspflichtiges Kind (Parameter `verpflichtet`, aus `Pfli
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 37 Abs 2, 21 Abs 1 NÖ KG 2006 | `nur_fuenf_absaetze_erfasst`, `ohne_pflicht_nur_elternpflichten`, `verletzt_ist_erfasst`
+
 namespace AustrianLawLean.NOeKGG.Strafe
 
 open Pflichtjahr Besuch

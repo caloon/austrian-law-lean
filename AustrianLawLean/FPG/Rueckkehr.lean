@@ -96,6 +96,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §52" --gericht Vwgh --text` und `ris.py 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 59, 60 FPG (Rückkehrentscheidung, Unterbleiben, Gegenstandslosigkeit), VwGH Ra 2025/17/0070, Ra 2026/20/0426 | `erlassen_gdw`, `bestehende_verhindert_neue`, `unzulaessig_verhindert`, `gegenstandslos_bei_schutz`, `asylwerber_rechtmaessig`
+
 namespace AustrianLawLean.FPG.Rueckkehr
 
 open AustrianLawLean.AVG.Fristen

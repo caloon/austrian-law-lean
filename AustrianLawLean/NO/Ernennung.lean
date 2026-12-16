@@ -47,6 +47,8 @@ Abgefragt: `ris.py judikatur "NO §6"` (1 Treffer, ein Rechtssatz von 1952 zur F
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 9 NO (Ernennungsvoraussetzungen, Praxis, Anrechnung, Höchstalter als Lesart, Unvereinbarkeit, Verordnungslage) | `anrechenbar_hoechstens_60`, `fehlt_nichts_iff`, `lehramt_nicht_unvereinbar`, `verordnung_nur_mit_gutachten`
+
 namespace AustrianLawLean.NO.Ernennung
 
 open AustrianLawLean.Grundlagen

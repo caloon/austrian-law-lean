@@ -41,6 +41,8 @@ Abgefragt: `ris.py judikatur "NO §56"` (3 Treffer) und `"NO §79"` (11 Treffer,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56, 57, 79 NO (Aktszeugen, Ausschlussgründe, Beglaubigung von Unterschriften auf Papier und elektronisch) | `letztwillig_immer_zeugen`, `unter_18_nie_geeignet`, `beglaubigung_papier_drei`, `beglaubigung_elektronisch_vier`
+
 namespace AustrianLawLean.NO.Beurkundung
 
 /-! ## Aktszeugen (§§ 56, 57 NO) -/

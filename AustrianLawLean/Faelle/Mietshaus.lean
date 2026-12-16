@@ -74,6 +74,8 @@ RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.7: Das Mietshaus mit Bäckerei, Grundsteuer und Mietvertragsgebühr | `grundsteuer_haus`, `gebuehr_lokal`, `sportplatz`
+
 namespace AustrianLawLean.Faelle.Mietshaus
 
 open AustrianLawLean

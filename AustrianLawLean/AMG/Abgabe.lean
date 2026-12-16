@@ -60,6 +60,8 @@ Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 57, 59, 59a AMG (Abgabe durch Großhandel, Apotheken und Drogisten, Selbstbedienung, Fernabsatz mit Anzeige) | `selbstbedienung_nie_zulaessig`, `rezeptpflichtig_nie_im_fernabsatz`, `drogist_nie_rezeptpflichtig`, `fernabsatz_ohne_anzeige_verboten`
+
 namespace AustrianLawLean.AMG.Abgabe
 
 /-- Wer an Verbraucher abgibt. -/

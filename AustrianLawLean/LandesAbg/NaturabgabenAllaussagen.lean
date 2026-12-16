@@ -58,6 +58,8 @@ Nicht modelliert ist außerdem, ob die Länder die Rundung des Betrags wie das M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Ergänzung zu `LandesAbg/Naturabgaben.lean` (Quellen und Rechtsprechung dort) | `betrag_zerlegt`, `geltend_nicht_unter_grundbetrag`, `vbg_steine_halb_allgemein`, `tirol_sport_grenze_geltend`, `faelltAn_mono`, `anteilGemeinde_zerlegt`
+
 namespace AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 
 open AustrianLawLean.LandesAbg.Naturabgaben

@@ -54,6 +54,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 297, 298 StGB (Verleumdung, Vortäuschung), OGH RS0091965, RS0092089, RS0094535, RS0095850, RS0095898, RS0095900, RS0095915, RS0095965, RS0096083, RS0096527, RS0096618, RS0096638, RS0096720, RS0096770, RS0096788, RS0096807, RS0096828, RS0096879, RS0097595, RS0109693, RS0120109, RS0120218 | `rahmen297_grenze`, `reue_nach_behoerdenschritt`, `vortaeuschung_nach_297`
+
 namespace AustrianLawLean.StGB.Verleumdung
 
 open AustrianLawLean.Grundlagen.Wertung

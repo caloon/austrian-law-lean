@@ -40,6 +40,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke`
+
 namespace AustrianLawLean.NRWO.Wahlrecht
 
 /-- Was über eine Person für eine bestimmte Nationalratswahl bekannt sein muss. -/

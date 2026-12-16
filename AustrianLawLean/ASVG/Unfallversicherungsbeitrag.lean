@@ -93,6 +93,8 @@ einem halben Cent aufwärts) ist Annahme, sie stimmt mit der Verordnung 2026 üb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 51 Abs 1 Z 2, 74 ASVG, Verordnung BGBl. II Nr. 263/2025 (Monatsbetrag der Selbständigen 12,95 Euro, Dienstgeberbeitrag 1,1 Prozent), VwGH 2004/08/0180 | `selbstaendig_2026`, `z2_2026_wert`, `aufwertung_2026_stimmt`, `selbstaendig2027_monoton`, `selbstaendig_teiljahr`, `dienstgeber_hoechst`, `selbstaendig_kleiner`, `dienstgeber_ab`, `dienstgeber_monoton`, `dienstgeber_mindestens_selbstaendig_gdw`, `dienstgeber_monat_hoechstens`, `selbstaendig2027_gleich_gdw`, `selbstaendig_jahr_hoechstens`
+
 namespace AustrianLawLean.ASVG.Unfallversicherungsbeitrag
 
 /-- Der Beitrag nach § 74 Abs 1 Z 1 ASVG für 2026 in Cent: 12,95 Euro im Kalendermonat (Art. 1 § 2 Z 10 der

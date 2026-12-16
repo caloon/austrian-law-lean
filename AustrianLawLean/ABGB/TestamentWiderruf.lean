@@ -111,6 +111,8 @@ Fortbestand erkennbar lässt, ist der Parameter `fortbestandErkennbar`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 713, 714, 717 bis 719, 721 bis 724 ABGB, OGH RS0012766, RS0012770 | `kodizill_nicht_durch_teilverfuegung`, `widerruf_ohne_testierfaehigkeit_unwirksam`, `zerstoerung_vs_zufall`, `nottestament_verfall_haengt_widerruf_auf`, `aufhebung_ganz_gdw`, `widerruft_zerstoerung_gdw`, `fruehere_lebt_auf_gdw`, `widerruf_vermutet_gdw`
+
 namespace AustrianLawLean.ABGB.TestamentWiderruf
 
 open TestamentForm

@@ -77,6 +77,8 @@ Abgefragt: `ris.py judikatur "WRG §38" --gericht Vwgh --text` (410 Treffer, die
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32, 38, 40, 41 WRG (Düngung, Hochwasserabfluss, Bau an Ufern, Entwässerung, Schutzbauten), VwGH Ra 2025/07/0006, Ra 2026/06/0033 | `duenger_grenzen`, `wirtschaftsduenger_zaehlt_mit`, `mit_gruendeckung_hoehere_grenze`, `duenger_mono`, `hochwasserabfluss_beispiele`
+
 namespace AustrianLawLean.WRG.Anlagen
 
 /-- Die Art der landwirtschaftlichen Fläche, für die § 32 Abs 2 lit f die Schwelle bestimmt. -/

@@ -44,6 +44,7 @@ _TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 import hoeflich  # noqa: E402
+import stand_daten  # noqa: E402
 
 API = "https://data.bka.gv.at/ris/api/v2.6"
 USER_AGENT = hoeflich.USER_AGENT
@@ -513,15 +514,14 @@ def hinweis_neubelegung(norm: dict, neu: dict) -> str | None:
     return None
 
 
-def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
+def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
     global _ABFRAGEN
     _ABFRAGEN = 0
     _CLIENT.abfragen = 0
     gefiltert = bool(normen or gerichte)
     if speichern and gefiltert:
         raise SystemExit("--speichern kann nicht mit --norm oder --gericht kombiniert werden")
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = stand_daten.laden(pfad)
 
     alle_gruppiert = gruppierte_gesetze(cfg)
 
@@ -691,10 +691,8 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
             # gesichtete Rechtsprechung vor dem neuen Stand wird nicht mehr gebraucht
             for j in cfg["judikatur"]:
                 j["gesichtet"] = [s for s in j.get("gesichtet", []) if s.split("@")[1] >= cfg["stand"]]
-        with open(pfad, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        print(f"Gespeichert in {pfad}" + (f", Stand jetzt {cfg['stand']}." if not offen else "."))
+        stand_daten.speichern(cfg, pfad)
+        print(f"Gespeichert in {pfad or 'stand/'}" + (f", Stand jetzt {cfg['stand']}." if not offen else "."))
     return 0
 
 
@@ -865,9 +863,8 @@ def klassifiziere_bgbl(docs: list[dict], cfg: dict, teil: str = "1") -> list[dic
     return ergebnis
 
 
-def aenderungen(pfad: str, seit: str | None, tage: int | None, teil: str, pakete: bool, als_json: bool) -> int:
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+def aenderungen(pfad: str | None, seit: str | None, tage: int | None, teil: str, pakete: bool, als_json: bool) -> int:
+    cfg = stand_daten.laden(pfad)
     heute = datetime.date.today()
     if seit:
         von = seit
@@ -931,7 +928,8 @@ def main(argv: list[str]) -> int:
             prog="ris.py aenderungen",
             description="Sucht im BGBl (BgblAuth) nach neuen Gesetzen und Novellen für Arbeitspakete",
         )
-        p.add_argument("--datei", default="stand.json")
+        p.add_argument("--datei", default=None,
+                       help="Stand: Repo-Wurzel, Verzeichnis stand/ oder eine einzelne JSON-Datei (Standard: stand/ dieses Repos)")
         p.add_argument("--seit", help="Kundmachungsdatum ab (JJJJ-MM-TT; Standard: stand aus stand.json)")
         p.add_argument("--tage", type=int, help="statt --seit: letzte N Tage ab heute")
         p.add_argument("--teil", choices=["1", "2", "3", "alle"], default="1",
@@ -947,7 +945,8 @@ def main(argv: list[str]) -> int:
             description="Gleicht stand.json mit dem RIS ab: neue Fassungen, neue Rechtsprechung",
             epilog="Beispiele: ris.py stand --norm 'ABGB § 367', ris.py stand --gericht Vwgh",
         )
-        p.add_argument("--datei", default="stand.json")
+        p.add_argument("--datei", default=None,
+                       help="Stand: Repo-Wurzel, Verzeichnis stand/ oder eine einzelne JSON-Datei (Standard: stand/ dieses Repos)")
         p.add_argument("--speichern", action="store_true",
                        help="Ergebnis in die Datei schreiben; ist nichts offen, rückt der Stand auf heute vor (nicht mit --norm/--gericht)")
         p.add_argument("--norm", action="append", metavar="NORM",

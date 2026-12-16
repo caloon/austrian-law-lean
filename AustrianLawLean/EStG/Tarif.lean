@@ -1,7 +1,7 @@
 /-!
 # Einkommensteuertarif (§ 33 Abs 1 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 3. Dezember 2026, <https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893>.
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, <https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893>.
 Abs 1 lautete am 1. Jänner 2026 gleich, und ebenso in der ab 1. Jänner 2027 geltenden Fassung
 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279911>): Auch dort stehen die Grenzbeträge für
 2026. Die Anmerkungen des RIS sind weggelassen.
@@ -68,6 +68,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung`
 
 namespace AustrianLawLean.EStG.Tarif
 

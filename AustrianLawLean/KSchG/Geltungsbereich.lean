@@ -109,6 +109,8 @@ Abgefragt: `ris.py judikatur "KSchG §1" --gericht Justiz` (67 Treffer, 10 gesic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5, 6a, 9 KSchG, OGH RS0065309, RS0122900 | `verbraucher_gdw_nicht_unternehmer`, `gruendungsgeschaeft_ist_verbrauchergeschaeft`, `gewaehrleistungsausschluss_im_agb_ist_beanstandet`
+
 namespace AustrianLawLean.KSchG.Geltungsbereich
 
 /-! ## Unternehmer und Verbraucher (§ 1 KSchG) -/

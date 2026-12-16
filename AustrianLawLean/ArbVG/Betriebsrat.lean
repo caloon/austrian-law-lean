@@ -117,6 +117,8 @@ Wortlaut an. Ob die Zählung bei 6 000 oder erst bei 6 001 beginnt, sagt der Wor
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 36, 40, 49, 50, 117, 123 ArbVG | `organeZuBilden_vier_fuenf`, `mitgliederzahl_grenzen`, `mitgliederzahl_hundert_bruchteile`, `mitgliederzahl_vierhundert_bruchteile`, `freistellung_grenzen`
+
 namespace AustrianLawLean.ArbVG.Betriebsrat
 
 open AustrianLawLean.Grundlagen.Wertung

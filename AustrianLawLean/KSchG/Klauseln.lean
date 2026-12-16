@@ -86,6 +86,8 @@ gelesen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1 bis 3 KSchG (Auswahl), OGH RS0110647 | `abs1_unabhaengig_vom_aushandeln`, `verzugszinsen_grenze`, `personenschaden_nie_ausschliessbar`
+
 namespace AustrianLawLean.KSchG.Klauseln
 
 /-! ## Die Klauseln -/

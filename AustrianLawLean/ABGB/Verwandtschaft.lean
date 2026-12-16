@@ -50,6 +50,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 42 ABGB, OGH RS0116994, RS0124550, RS0087918 | `verwandt40_gdw`, `schwaegerschaft40_entstehung`, `lesarten_schwaegerschaft_weichen_nur_ab`, `grad_unerheblich`
+
 namespace AustrianLawLean.ABGB.Verwandtschaft
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

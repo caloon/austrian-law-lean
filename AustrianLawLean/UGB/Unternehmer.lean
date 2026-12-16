@@ -55,6 +55,8 @@ ob eine Tätigkeit eine „auf Dauer angelegte Organisation“ ist, bleibt ein P
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4 UGB | `kraftRechtsform_ist_unternehmer`, `dauerhaft_selbstaendig_ist_unternehmer`, `freiberufler_ohne_eintrag`
+
 namespace AustrianLawLean.UGB.Unternehmer
 
 /-- Rechtsformen aus § 2 UGB (Unternehmer kraft Rechtsform). -/

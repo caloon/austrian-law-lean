@@ -55,6 +55,8 @@ lean-hungarian-law, HuLaw/Basic.lean, dort refOkAt) mit den Befundarten `Grundla
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Verweisprüfung über Bestandsfunktionen (reine Logik, ehrlicher Ergebnistyp, Brücke zu `VerweisInsLeere` und `TeilweiseLeer`; Beispiel EPG § 19 Abs 2 Z 4 mit Übergangsrecht § 45 Abs 5 Z 2) | `alleTreffen_gdw_nichtTreffende_leer`, `trifft_monoton`, `gesetz_nicht_im_bestand_nie_fehler`, `stelleFehlt_gdw_verweisInsLeere`, `verweis_teilweise_leer`, `epg_verweis_alt_trifft`, `epg_verweis_neu_fehlt`, `epg_verweis_teilweise_leer`, `abgb_nicht_im_epg_bestand`, `epg_falscher_index_weicht_ab`
+
 namespace AustrianLawLean.Grundlagen.Verweispruefung
 
 open AustrianLawLean.Grundlagen.Befund

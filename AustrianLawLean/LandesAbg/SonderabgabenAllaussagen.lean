@@ -62,6 +62,8 @@ Zusätzlich (Review): die weiteren Ausnahmen der Kurabgabe (§ 2 Abs 2 lit a zwe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Rechtsprechung zur Bauabgabe im Kopf: VwGH 2007/17/0084 und Ro 2023/13/0022, bewilligte Fläche und Anrechnung nicht modelliert) | `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
+
 namespace AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 
 open AustrianLawLean.LandesAbg.Sonderabgaben

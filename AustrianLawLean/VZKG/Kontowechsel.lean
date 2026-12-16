@@ -94,6 +94,8 @@ Postlaufzeit zwischen Abschicken und Erhalt ist null (`Zugang = Absendung`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 16 bis 21 VZKG | `fruehester_stichtag_hoechstens_13`, `ermaechtigung_alle_inhaber`, `langer_vertrag_kein_kuendigungsentgelt`
+
 namespace AustrianLawLean.VZKG.Kontowechsel
 
 /-! ## Verfügbarkeit und Ermächtigung (§§ 14, 16) -/

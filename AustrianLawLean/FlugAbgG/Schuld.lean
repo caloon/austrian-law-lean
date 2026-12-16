@@ -69,6 +69,8 @@ und Säumnis- und Verspätungszuschläge.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 8, 11 Abs 7 FlugAbgG (Schuldner, Haftung, Fälligkeit am 15. des zweitfolgenden Monats, Fiskalvertreter; VwGH Ro 2025/13/0008: Haftung ohne Verschulden, aber nur bei Pflichtverstoß) | `passagier_zahlt_nicht`, `flugplatzhalter_haftung_entfaellt`, `faellig_zweitfolgend`, `zugelassen_braucht_faehigkeit`, `fiskalvertreter_haftet_dem_grunde_nach`, `fiskalvertreter_verschuldensunabhaengig`, `fiskalvertreter_haftet_nur_bei_pflichtverstoss`
+
 namespace AustrianLawLean.FlugAbgG.Schuld
 
 open AustrianLawLean.FlugAbgG.Abgabe

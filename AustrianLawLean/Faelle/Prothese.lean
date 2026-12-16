@@ -139,6 +139,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.2: Das künstliche Bein — Körperverletzung oder Sachbeschädigung? (StGB, ABGB & OGH RS0092466, RS0115363, RS0098852, RS0093212, RS0031108) | `implantat_ist_koerperteil_keine_sachbeschaedigung`, `abnehmbar_gezielt_teure_prothese`, `unwissenheits_paradoxon`, `streit_eventualvorsatz_konkurrenz`, `fahrlaessiger_unfall_strafrecht_vs_zivilrecht`
+
 namespace AustrianLawLean.Faelle.Prothese
 
 open StGB.AllgemeinerTeil StGB.Delikte

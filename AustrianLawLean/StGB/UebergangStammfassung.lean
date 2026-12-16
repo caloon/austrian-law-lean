@@ -58,6 +58,8 @@ Keine belegte Spannung: Die Rechtssätze zu „Berufung“ (RS0096515, RS0096519
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 326 StGB (Übergang der Stammfassung: Urteil erster Instanz vor Inkrafttreten, §§ 1, 61), OGH RS0096515, RS0096519 zum alten § 323 | `urteil_stichtag`, `satz1_ohne_aufhebung`, `strafberufung_keine_aufhebung`
+
 namespace AustrianLawLean.StGB.UebergangStammfassung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -39,6 +39,8 @@ Abgefragt (8. 12. 2026): `ris.py judikatur "K-GGBG"` beim VwGH, VfGH und Landesv
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Kärntner Gemeindegrund-Benützungsabgabe für Gemeindeunternehmen, K-GGBG §§ 1 bis 3: Ermächtigung mit Obergrenze von 6 v.H. der Nettoerlöse (Satz ist Eingabe, Rahmenprüfung ohne Satz weder ja noch nein), Durchleitung und Pauschale als Lesart, Fälligkeit; keine Rechtsprechung | `satz_im_rahmen`, `abgabe_hoechstens_6_prozent`, `abgabe_beispiel`, `abgabe_monoton`, `durchleitung_gleicher_satz`, `pauschale_im_rahmen`, `erfasst_beispiele`, `faelligkeit_beispiel`
+
 namespace AustrianLawLean.GemeindeAbg.Gemeindegrundbenuetzung
 
 /-- Die Art des Unternehmens nach § 1 Abs 1: Versorgung (Energie, Gas, Wasser) oder Verkehr. -/

@@ -63,6 +63,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1112, 1113 ABGB, OGH RS0069313, RS0118607, RS0020742 | `aufgeloest_wortlaut`, `lesarten_untergang_weichen_nur_ab`, `abbruch_loest_auf_gdw`, `ersatz_bei_verschulden`, `ersatz_unglueck`
+
 namespace AustrianLawLean.ABGB.BestandEnde
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

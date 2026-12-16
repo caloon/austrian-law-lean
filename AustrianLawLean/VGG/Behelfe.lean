@@ -147,6 +147,8 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12 bis 15, 26 VGG (Behelfe als Wertung je Behelf, mit der Liste der feststehenden und der offenen; Preisminderung in Cent, Kosten bei Ein- und Ausbau, Rückzahlungsfrist; § 12 und § 13 in zwei Fassungen), OGH RS0134868, RS0134574 | `ohne_mangel_kein_behelf`, `zunaechst_nur_herstellung`, `geringfuegig_nur_minderung`, `zweifel_zu_lasten_unternehmer`, `wahl_nur_wenn_beide_moeglich`, `minderung_hoechstens_preis`, `minderung_bei_gleichem_wert_null`, `minderung_monoton`, `montage_kosten_unternehmer`, `rueckzahlung_frist`, `verweigerbar_exakt`, `z4_getrennt`, `behelfeW_einzelabhilfe_exakt`
+
 namespace AustrianLawLean.VGG.Behelfe
 
 /-- Rechtsbehelfe des Verbrauchers (§ 12 Abs 1 VGG; § 20 Abs 1 VGG für digitale Leistungen). -/

@@ -65,6 +65,8 @@ Issue #182: Zu § 2 PStG-DV 2013 („PStG-DV 2013 §2“) liefert `ris.py judika
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 38 Abs 2a, 4, 5, 6 PStG 2013, § 2 Abs 2 PStG-DV 2013 | `vornamen_40_tage_grenze`, `dv_vorlagefrist_grenze`, `eid_familienname_grenze`, `lesarten_eid_unterscheiden_sich`
+
 namespace AustrianLawLean.PStG.Vornamen
 
 open AustrianLawLean.Grundlagen

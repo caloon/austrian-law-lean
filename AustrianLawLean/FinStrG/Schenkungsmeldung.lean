@@ -63,6 +63,8 @@ einen Werktag.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 49a Abs 1 und 2 FinStrG | `fahrlaessig_straflos`, `rechtzeitig_nie_strafbar`, `hoechststrafe_zehntel`, `selbstanzeige_beispiele`
+
 namespace AustrianLawLean.FinStrG.Schenkungsmeldung
 
 open AustrianLawLean.AVG.Fristen

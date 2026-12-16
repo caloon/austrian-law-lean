@@ -51,6 +51,8 @@ Abgefragt: `ris.py judikatur "VersStG 1953 §1"` (8 Treffer), `§3` (7), `§4` (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4 VersStG 1953 (Steuergegenstand, Versicherungsentgelt, Ausnahmen, Fassung 2028), VwGH Ra 2017/16/0123, 97/17/0311, 2012/17/0449 | `steuerbar_nur_mit_inlandsbezug`, `feuerschutz_nicht_im_entgelt`, `gewinnanteil_mindert`, `hinterlegung_nur_45`, `behinderung_nur_mit_allen`, `einmalerlag_ab_2028`
+
 namespace AustrianLawLean.VersStG.Gegenstand
 
 /-! ## Steuergegenstand (§ 1) -/

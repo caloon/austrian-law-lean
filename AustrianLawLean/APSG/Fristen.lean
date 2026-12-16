@@ -69,6 +69,8 @@ Werktage nach der Entlassung zählt der Aufrufer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7 APSG, OGH RS0126744 | `hemmung_nie_frueher`, `ohne_mitteilung_keine_hemmung`, `wiederantritt_sechs_werktage`
+
 namespace AustrianLawLean.APSG.Fristen
 
 open Grundlagen

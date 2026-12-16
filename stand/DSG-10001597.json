@@ -1,0 +1,51 @@
+{
+  "gesetzesnummer": "10001597",
+  "normen": [
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40139563",
+      "hash": "sha256:f894ee95aa35379795ca2149127b051ca6d59e8ae8de6cc7ccab99c5b8260442",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DSG/Beschraenkung.lean",
+        "AustrianLawLean/DSG/Grundrecht.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "notiz": "Art. 1 § 1",
+      "historisch": [
+        "NOR12017601"
+      ]
+    },
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40262693",
+      "hash": "sha256:4bbb2b6a9dcfd64ef0aeb0c62f2e35afab60b4bf180a16c5c634ce957be0c98f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DSG/Grundrecht.lean"
+      ],
+      "notiz": "Art. 2 § 24, Abs 1, 4, 7, 8 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "DSG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DSG/Grundrecht.lean",
+        "AustrianLawLean/DSGVO/Betroffenenrechte.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "gesetzesnummer": "20005362",
+  "normen": [
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097466",
+      "hash": "sha256:097471c90084b4e10ff37bc7bdc1733403721d4985be5367607923ae178bb755",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean",
+        "AustrianLawLean/HBeG/Foerderung.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "Art. 1 § 1; Abs 2 zitiert"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40088231",
+      "hash": "sha256:8549ff2a044804e13592cd85915ffe8c1f06da01eb60eae8b70e1aed7e5abf1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "Art. 1 § 3; Abs 1 bis 4 und 6 zitiert"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40097467",
+      "hash": "sha256:467bf9608078ce51118f64f9bf1e755d8eda5f62ee57cd896472dbf00e49213d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Art. 1 § 4; Abs 1 zitiert"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40088233",
+      "hash": "sha256:39a86ffe90d87870d0711b93f8bbf5cfa821c3c09dd962d384f0aa66615ec6a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Art. 1 § 5; nur Abs 1 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HBeG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer (auch Hausbetreuungsgesetz, HBeG §1)"
+    }
+  ]
+}

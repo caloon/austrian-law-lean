@@ -126,6 +126,8 @@ ist, wurde nicht untersucht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 15 bis 18 VersG, § 13 Abs 2: Untersagung als Wertung (geboten, möglich, kein Grund, offen) in zwei Lesarten (Wortlaut; ultima ratio nach VfGH E1446/2025 ua), zuständige Behörde, Dringlichkeitsbefugnis, Auflösung, Beschwerde, Brücke zu Art 11 EMRK | `untersagung_alle_ausgaenge`, `grund_ja_unverhaeltnismaessig_spannung`, `abs2_nie_geboten`, `bundesregierung_nur_abs2`, `paragraph17_offen`, `aufloesung_stimmt_mit_lage_ueberein`, `anzeigemangel_allein_traegt_nicht`, `beschwerde_termin_aendert_nichts`, `ohne_grund_verletzt_art11`, `offener_grund_nie_gerechtfertigt`, `grund_aber_nicht_notwendig`
+
 namespace AustrianLawLean.VersG.Untersagung
 
 open Grundlagen.Wertung EMRK.Eingriff Anzeige

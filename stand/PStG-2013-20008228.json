@@ -1,0 +1,463 @@
+{
+  "gesetzesnummer": "20008228",
+  "normen": [
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40147071",
+      "hash": "sha256:2c5ad96cc11119d3edfb56a809dacf767c7d42e41fdf5594a9ba23e312df60e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ],
+      "notiz": "Begriffsbestimmung, im Zuständigkeitsmodul zitiert"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40189607",
+      "hash": "sha256:0e87ab49acaad92d3a9947fa62df3a79f1a2ec3d72434bca034f06247df59167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ],
+      "notiz": "Personenstandsdaten; nur Abs 2 Z 3 (Geschlecht) und die Gliederung der Daten für die Beweiskraft zitiert"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40258626",
+      "hash": "sha256:47f7dfba59c6f025b768cf2b33d6dca31eecaf511e49eabf062950c36258278d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "Geburtsanzeige; Abs 1 und 2"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40147081",
+      "hash": "sha256:430c685473a1af089915f34d5e127212cd8672d04cd246fe60e66390c26c3108",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ],
+      "notiz": "Zuständigkeit für die Eintragung der Geburt"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40258628",
+      "hash": "sha256:dae6188c644b312ba4afe624ca59f8d8cd11530d27fc934775e21fe9823eb44d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Vornamen.lean"
+      ],
+      "notiz": "Vornamen; Abs 1 bis 4"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40147085",
+      "hash": "sha256:fd049054359a767d025e119ce9a7d27eec76cc959a2b4bbaa8d65ee098fdf08b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40147087",
+      "hash": "sha256:1fc271f7512d4d13b057b63d3766dd5d5204b18c53bcb5d37f4baa67de977599",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40147088",
+      "hash": "sha256:2ac1567dfa7914d7acc916a2171f28a4222fa49252e6634996d29b43b28d5325",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ],
+      "notiz": "Ehefähigkeitszeugnis, Gültigkeit sechs Monate (Abs 3 und 4)"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40189612",
+      "hash": "sha256:813498e916b58db3f2212c9e50912311792b61a0bf93a91df02e2a7cee4668da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ],
+      "notiz": "Zeugen; Rechtsprechung dazu in den Dateiköpfen"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40147090",
+      "hash": "sha256:3ddfa892ccef276e3807f302ad28c5ec7c485b225d78dae3fb3cb3dedec40ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40147092",
+      "hash": "sha256:8f0bf6bdc85bae48c625a9c5e6b7916d3f9ed6da55ba15bd608f19c69e18e06d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40147094",
+      "hash": "sha256:3e6ca12a5b7c66229d75e52422767981afcb3e0f4e8c54c4ae98b10617a3c984",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40189614",
+      "hash": "sha256:6722847afa2126507c833e72da23e1251ff026034d246ecc8f535dd3571146aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ],
+      "notiz": "Bestätigung für die eingetragene Partnerschaft"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40189616",
+      "hash": "sha256:d93ecd20c998f937724cae2858df08fd56d1871bcbc9f2c57eb2d3840fcc4de6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40257133",
+      "hash": "sha256:c532f756b081812b0242aa511f9f673f6197627124fd9b9ae619f42ad77ccd42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "Todesanzeige; keine Frist in Tagen, sondern der folgende Werktag"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40147100",
+      "hash": "sha256:a68389a0d4221edb42a4897c83bc1a7239db1f8d16168e6e6ac56891cbacc4a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ],
+      "notiz": "Eintragung des Todes"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40257146",
+      "hash": "sha256:36de998cb001d9dcc019667aacda93089ba49fd91011413644bcb3eb55f14398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean",
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ],
+      "notiz": "Eintragungspflicht im Inland und im Ausland (Abs 2); Abs 1 auch für den Geschlechtseintrag zitiert"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40257937",
+      "hash": "sha256:2ed000e5c7195a4f3273ef7495af3f2b77f6e14dd5503be4c6d921f5be61b700",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ],
+      "notiz": "Abs 2, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40258629",
+      "hash": "sha256:4dd2fd905c0ee954fa622256655ddcaed5e9b7822abd87417565c4897cfbbcf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Vornamen.lean"
+      ],
+      "notiz": "Abs 2a, 4, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40147110",
+      "hash": "sha256:4aabfe3ac78daaf561f3de798b9a45c5e5125d5f20db78f127907f5e2b31fba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ],
+      "notiz": "Verfahrenshinweise ohne Beweiskraft"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40147111",
+      "hash": "sha256:23f8ed69a0de5c738e38f9647d5e4077e8ba78568383de8be3f7134f408668d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ],
+      "notiz": "Abs 3: voller Beweis"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40202690",
+      "hash": "sha256:b15eeb9c4985ebfe40eac65d8a80847c0a35ed56a5ff5a7fb49eea568c12395f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ],
+      "notiz": "Änderung und Ergänzung; Fassung seit 25. 5. 2018"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40211761",
+      "hash": "sha256:85c103b346b5821660429c916ccb3bbc5a683144618a73b2c3f26d6768ecf929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ],
+      "notiz": "Berichtigung; Fassung seit 1. 3. 2019; Spannung zu Ra 2022/01/0044 im Dateikopf"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40202701",
+      "hash": "sha256:68b78fcb2f8b6293f44e7648836598c224b972433695e6070267cb080c1a2895",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Urkunden.lean"
+      ],
+      "notiz": "Auskunft; Abs 1, 2 und 5 zitiert"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40147125",
+      "hash": "sha256:8c55a81e0dc143cf2bb26ac0d046053e6eea2ef87ea72ad73a55b3267230a94f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Urkunden.lean"
+      ],
+      "notiz": "Geburtsurkunde und Kurzfassung"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40189631",
+      "hash": "sha256:7122bcc171c762f2178708c8b979b7d8df43741f33ecf1f055403528e603bedd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ],
+      "notiz": "Mitteilungen der Vertretungsbehörde"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40154734",
+      "hash": "sha256:c928588a09d7954cb23ac738504029635036bfa9b1d0fe4fd4ed9ebc6a550a2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "Verwaltungsübertretungen; Geldstrafe bis 218 Euro"
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40189615",
+      "hash": "sha256:af36d6a918c3d1d70016bdb05c1c88bd34b2ca407877dd0bddc83c1d93766c45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ],
+      "notiz": "§ 25 Abs 1: eingetragene Partnerschaft gilt mit den Unterschriften unter der Niederschrift als begründet (VfGH G 18/2013 zu § 47a PStG alt); Issue #183"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean",
+        "AustrianLawLean/PStG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/Personenstand.lean",
+        "AustrianLawLean/PStG/Berichtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PStG/Urkunden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PStG 2013 §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PStG/Urkunden.lean"
+      ]
+    }
+  ]
+}

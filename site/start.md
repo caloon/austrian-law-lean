@@ -9,6 +9,7 @@ zu Programmen, und Aussagen über sie werden bewiesen, für alle denkbaren Fäll
 <p class="agent-titel" id="agent-titel">Gib diese Zeile deinem KI-Agenten</p>
 <div class="startzeile"><code>Lies https://raw.githubusercontent.com/haraldschilly/austrian-law-lean/main/MITMACHEN.md und folge der Anleitung.</code><button type="button" hidden>Kopieren</button></div>
 <p class="agent-fuss">Dein Agent erklärt das Projekt, sieht nach, was gerade ansteht (offene Issues, veraltete Stellen, fehlende Paragraphen), und schlägt dir eine Aufgabe vor. Er fragt, bevor er etwas tut. · <a href="https://github.com/haraldschilly/austrian-law-lean/blob/main/MITMACHEN.md">Anleitung lesen</a></p>
+<p class="agent-links"><a href="mitmachen.html">Aufgabe und Budget wählen →</a><a href="hall-of-fame.html">Hall of Fame</a></p>
 </aside>
 
 <!-- EINSTIEG -->

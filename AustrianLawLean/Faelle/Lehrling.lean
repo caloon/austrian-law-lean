@@ -70,6 +70,8 @@ importierten Modulen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.3: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung`
+
 namespace AustrianLawLean.Faelle.Lehrling
 
 open Grundlagen ABGB.Geschaeftsfaehigkeit ABGB.Testierfaehigkeit

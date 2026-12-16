@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "10001317",
+  "normen": [
+    {
+      "kurz": "BVG Beitritt Österreichs zur Europäischen Union",
+      "gesetzesnummer": "10001317",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12014878",
+      "hash": "sha256:501875be3e562df802b039eafa68b46c0d9c1b9b1bf8d2b89f78c5de780609e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Art I (BGBl. Nr. 744/1994)"
+    }
+  ]
+}

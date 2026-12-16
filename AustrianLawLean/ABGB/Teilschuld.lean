@@ -51,6 +51,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, jeweils die ersten zehn Treffer mit Te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 888, 889, 890 ABGB, OGH RS0013931, RS0013214, RS0017321 | `zwei_anteile_hoechstens_gesamt`, `teilbar_nur_anteil`, `mehrere_glaeubiger`, `mehrere_beide_nicht_geregelt`
+
 namespace AustrianLawLean.ABGB.Teilschuld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

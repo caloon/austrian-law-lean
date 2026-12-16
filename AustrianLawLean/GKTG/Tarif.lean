@@ -147,6 +147,8 @@ zur Z 8 und zum Abzug in § 13 Abs 2 Z 9 fand sich keine Entscheidung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 11, 12a, 13, 14, 23 GKTG, Zuschlagsverordnungen 2010 und 2023, RV 760 BlgNR XXI. GP | `gebuehr13_monoton`, `regel12a_beispiel`, `sprung_5090`, `landwirtschaft_nicht_monoton`, `zweimal_gerundet`
+
 namespace AustrianLawLean.GKTG.Tarif
 
 open Grundlagen

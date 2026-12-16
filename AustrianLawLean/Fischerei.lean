@@ -44,6 +44,8 @@ modelliert nennen (Verordnungen, Abgaben, Verfahren, Ermessen der Behörden, Pac
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Länderauswahl Niederösterreich und Oberösterreich | `untermassig_gleich`, `mindestalter_vergleich`, `gasttage_vergleich`, `strafen_vergleich`
+
 namespace AustrianLawLean.Fischerei
 
 open Grundlagen

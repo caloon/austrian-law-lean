@@ -112,6 +112,8 @@ berechtigten Interesse eines anderen“ in Z 7), die Erforderlichkeit und Verhä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6, § 9 Abs 2 und 3, § 13 Abs 2 IFG, VwGH Ra 2026/09/0019 | `ohne_grund_keine_geheimhaltung`, `teil_nie_ganz`, `allgemein_verfuegbare_daten_kein_grund`, `private_nie_weniger_geheim`, `erforderlichkeit_offen_nie_frei`, `geheim_monoton`, `geheimPrivat_exakt`, `geheim_monoton_exakt`, `geheim_offen_gdw`
+
 namespace AustrianLawLean.IFG.Geheimhaltung
 
 open AustrianLawLean.DSG

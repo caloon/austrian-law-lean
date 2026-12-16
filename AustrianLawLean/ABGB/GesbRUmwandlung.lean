@@ -47,6 +47,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1206, 1207 ABGB | `umwandlung_braucht_einstimmigkeit`, `vermoegen_nicht_vor_eintragung`, `lesarten_weichen_nur_bei_auseinanderfallen_ab`, `haftung_weiter_nur_vorher_begruendet`, `leistung_befreit_nur_ohne_kenntnis`
+
 namespace AustrianLawLean.ABGB.GesbRUmwandlung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

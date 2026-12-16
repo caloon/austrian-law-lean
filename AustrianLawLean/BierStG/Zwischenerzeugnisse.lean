@@ -77,6 +77,8 @@ sagt nichts über eine Anrechnung; das Modell rechnet daher keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44 bis 46, 53 BierStG 2022 (Teil 2: 80 Euro je hl, Herstellung aus versteuerten Bestandteilen, Anwendungszeitraum) | `flasche_zwischenerzeugnis`, `steuer_doppelte_menge`, `rundung_hoechstens_halbcent`, `herstellung_ueber_bestandteile`, `mehr_alkoholsteuer_nie_schaedlich`, `alkoholsteuer_der_bestandteile_steigt`, `anwendung_ab_2022`
+
 namespace AustrianLawLean.BierStG.Zwischenerzeugnisse
 
 open AustrianLawLean.BierStG.SchaumweinWein

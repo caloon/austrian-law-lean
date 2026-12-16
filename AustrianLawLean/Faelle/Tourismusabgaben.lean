@@ -36,6 +36,8 @@ RIS, geltende Fassung am 7. Dezember 2026, Fassung ab 1. Jänner 2027 nach den k
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Familie mit zwei Kindern und einem Jugendlichen, Wochenende in Wien (Ortstaxe 5 vH, ab 1. 7. 2027 8 vH) und Urlaubswoche in Tirol und in Kärnten (Altersgrenzen 15 und 16, Betrag im Gesetz, geltender Wert in Kärnten unbekannt), erfundene Zahlen | `fall_wien`, `fall_tirol`, `fall_kaernten`, `fall_kaernten_geltend`, `fall_jugendlicher`
+
 namespace AustrianLawLean.Faelle.Tourismusabgaben
 
 open TourismusAbg.Naechtigungsabgabe

@@ -1,0 +1,20 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001501",
+  "normen": [
+    {
+      "kurz": "Sbg. Naturschutzabgabe-Neufestsetzung",
+      "gesetzesnummer": "20001501",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028672",
+      "hash": "sha256:b4c585aec427f8760b3be1b481c52a1a16dfec881a3dee070380cfaaed812286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

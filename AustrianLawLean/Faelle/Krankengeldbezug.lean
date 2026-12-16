@@ -84,6 +84,8 @@ Modulen: ASVG § 138 (`NOR40276435`), § 139 (`NOR40276436`), § 141 (`NOR401887
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.16: Krankengeld nach der Entgeltfortzahlung | `bernd_tage`, `bernd_summen`, `variante_neu_im_betrieb`
+
 namespace AustrianLawLean.Faelle.Krankengeldbezug
 
 open ASVG.Krankengeld

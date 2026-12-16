@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ändert Einträge in stand.json gezielt, auch wenn mehrere Agenten gleichzeitig arbeiten.
+"""Ändert Einträge im Rechtsstand (`stand/`, je Gesetz eine Datei) gezielt, auch wenn mehrere Agenten gleichzeitig arbeiten.
 
 Aufruf (aus dem Repo-Wurzelverzeichnis):
 
@@ -7,7 +7,7 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
 
 `patch.json` ist eine Liste von Änderungen. Jede Änderung ist eine der beiden Formen:
 
-    {"dokumentnummer": "NOR40258537",                 # Norm, wie sie in stand.json steht
+    {"dokumentnummer": "NOR40258537",                 # Norm, wie sie in stand/ steht
      "setzen": {"befristet": "2028-12-31", "notiz": "…"},   # Felder überschreiben (optional)
      "bekannt_dazu": ["NOR40280838"],                   # bekannte weitere Fassungen (optional)
      "dateien_dazu": ["AustrianLawLean/…lean"]}         # optional
@@ -15,8 +15,8 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
     {"judikatur": {"norm": "UStG 1994 §12", "gericht": "Vwgh"},
      "gesichtet_dazu": ["JWR_2023150056_20260902L01@2026-12-07"]}   # Schlüssel aus der Ausgabe von ris.py stand
 
-Die Datei wird unter einer Sperre gelesen und geschrieben (flock), das Format bleibt `json.dumps(…,
-ensure_ascii=False, indent=2)` mit Zeilenende. Eine Änderung, die ihr Ziel nicht findet, bricht ab (nichts wird
+Der Stand wird unter einer Sperre auf dem Verzeichnis `stand/` gelesen und geschrieben (flock); geschrieben werden nur
+geänderte Dateien, im Format `json.dumps(…, ensure_ascii=False, indent=2)` mit Zeilenende (`tools/stand_daten.py`). Eine Änderung, die ihr Ziel nicht findet, bricht ab (nichts wird
 geschrieben).
 """
 
@@ -28,7 +28,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STAND = ROOT / "stand.json"
+sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 
 
 def anwenden(s: dict, patch: list[dict]) -> int:
@@ -37,7 +38,7 @@ def anwenden(s: dict, patch: list[dict]) -> int:
         if "dokumentnummer" in p:
             ziele = [n for n in s["normen"] if n.get("dokumentnummer") == p["dokumentnummer"]]
             if len(ziele) != 1:
-                raise SystemExit(f"Norm {p['dokumentnummer']}: {len(ziele)} Treffer in stand.json (erwartet 1)")
+                raise SystemExit(f"Norm {p['dokumentnummer']}: {len(ziele)} Treffer in stand/ (erwartet 1)")
             z = ziele[0]
             z.update(p.get("setzen", {}))
             if p.get("bekannt_dazu"):
@@ -48,7 +49,7 @@ def anwenden(s: dict, patch: list[dict]) -> int:
             j = p["judikatur"]
             ziele = [x for x in s["judikatur"] if x["norm"] == j["norm"] and x["gericht"] == j["gericht"]]
             if len(ziele) != 1:
-                raise SystemExit(f"Judikatur {j}: {len(ziele)} Treffer in stand.json (erwartet 1)")
+                raise SystemExit(f"Judikatur {j}: {len(ziele)} Treffer in stand/ (erwartet 1)")
             z = ziele[0]
             z["gesichtet"] = sorted(set(z.get("gesichtet", [])) | set(p.get("gesichtet_dazu", [])))
             if p.get("dateien_dazu"):
@@ -64,14 +65,16 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     patch = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
-    with open(STAND, "r+", encoding="utf-8") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        s = json.load(f)
+    import os
+    fd = os.open(ROOT / stand_daten.VERZEICHNIS, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        s = stand_daten.laden(ROOT)
         n = anwenden(s, patch)
-        f.seek(0)
-        f.truncate()
-        f.write(json.dumps(s, ensure_ascii=False, indent=2) + "\n")
-    print(f"{n} Änderungen in stand.json")
+        geschrieben = stand_daten.speichern(s, ROOT)
+    finally:
+        os.close(fd)
+    print(f"{n} Änderungen in stand/ ({len(geschrieben)} Dateien geschrieben)")
     return 0
 
 

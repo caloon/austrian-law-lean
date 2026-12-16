@@ -118,6 +118,8 @@ Die Tarifposten 5 und 6 in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 TP 5 und 6 GebG (Beilagen 6 Euro je Bogen, höchstens 36 Euro, elektronisch 6 Euro; Eingaben 21 Euro, erhöht 70 Euro, Staatsbürgerschaft 163 und 89 Euro, Feldstück 44 Euro; Gleichschriften als Lesart; Ausnahmen nach Abs 5 in Auswahl), VwGH Ra 2017/16/0122 | `gebuehr_beispiele`, `beilagenGebuehr_hoechstens`, `ausnahme_kostet_nichts`, `ohne_privatinteresse_nichts`, `grundbetrag_mindestens`, `zwei_ausfertigungen`
+
 namespace AustrianLawLean.GebG.Eingaben
 
 /-- Die Art der Eingabe, die die Höhe nach Abs 1 bis 3 bestimmt. -/

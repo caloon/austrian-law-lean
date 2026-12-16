@@ -53,6 +53,8 @@ Die Bedachtnahme auf die Interessen des Pfandgebers und der Preis der Verwertung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 460a, 466a, 466b, 466c ABGB, OGH RS0127015, RS0003648 | `verkauf_gdw`, `monatsfrist_noetig`, `wertpapier_nur_freihaendig`, `kaufpreis_aufgeteilt`, `mehrbetrag_gdw`, `anderes_recht_erlischt_gdw`
+
 namespace AustrianLawLean.ABGB.PfandVerwertungAussergerichtlich
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

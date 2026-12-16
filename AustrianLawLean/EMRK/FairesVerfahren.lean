@@ -62,6 +62,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 6 EMRK als Katalog von 13 Garantien (Gericht, Öffentlichkeit, angemessene Frist nur als Wertung, Unschuldsvermutung, Verteidigungsrechte, Dolmetscher), VfGH G1743/2023, B4/01, G407/2016, B413/2013, EGMR/OGH RS0120945 (Engel-Kriterien) | `gewahrt_iff`, `mangel_schlaegt_offen`, `frist_offen_nie_gewahrt`, `ungeprueft_nie_fair`, `zivil_ohne_abs23`, `ausschluss_nur_verhandlung`, `dolmetscher_grenze`
+
 namespace AustrianLawLean.EMRK.FairesVerfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

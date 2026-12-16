@@ -40,6 +40,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall Mia und Noah: Übertritt in die AHS, Aufnahme, Ablehnung, Tagesbetreuung, Studienberechtigungsprüfung | `mia_uebertritt`, `noah_aufnahme`, `ablehnung`, `tagesbetreuung`, `jonas`
+
 namespace AustrianLawLean.Faelle.Schulorganisation
 
 open AustrianLawLean.Grundlagen AustrianLawLean.SchOG

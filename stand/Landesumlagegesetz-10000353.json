@@ -1,0 +1,62 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000353",
+  "normen": [
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12004871",
+      "hash": "sha256:ccbbabc0634750b556b13d550e4f281ee0ea9687ebfb92ec71a09e717d2bb5f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12004872",
+      "hash": "sha256:1629afa3c861eef598bba33825f28a2eada78abe6e119c1bd6b1e2ee29940369",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026263",
+      "hash": "sha256:ed65981cf6df37f4e2ca6c1c90381ff5f761beb32d81751d67ef0ac80fa894bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40027466",
+      "hash": "sha256:b3063f69772608f4b7ee3c5b4d7d844999a75c068c07ba4be1a05e05311fb51a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

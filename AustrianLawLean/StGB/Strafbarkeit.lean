@@ -87,6 +87,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 8, 9, 11 StGB (Unterlassung, Schuld, Putativnotwehr, Rechtsirrtum, Zurechnungsunfähigkeit), OGH RS0089526, RS0089302, RS0132391, RS0089390, RS0089266, RS0102148 | `kein_erfolgsdelikt_kein_paragraph2`, `grund_des_irrtums_unerheblich`, `sthenischer_putativexzess_vorsatz`, `rechtsirrtum_faelle`, `zustand_allein_genuegt_nicht`
+
 namespace AustrianLawLean.StGB.Strafbarkeit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

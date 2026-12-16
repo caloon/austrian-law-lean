@@ -171,6 +171,8 @@ sind nur Rechtssätze, die über den Wortlaut hinausgehen (die Sätze stehen bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 5, 7, 12 bis 16 Wiener Kleingartengesetz 1996, VwGH 2003/05/0032, 2009/05/0012, 2013/05/0043, 2005/05/0316 | `flaeche_zulaessig_gdw`, `volle_flaeche_ab`, `plan_erhoeht_nie`, `balkon_freibetrag`, `abstand_sprung_10m`, `haus_terrasse_drittel`, `grenzen_reichen_nicht`
+
 namespace AustrianLawLean.WKlG.Bebauung
 
 open AustrianLawLean.Grundlagen.Bauen (kubikmeter)

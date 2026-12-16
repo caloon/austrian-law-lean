@@ -67,6 +67,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 709 bis 712 ABGB, OGH RS0122290, RS0012600, RS0123304, RS0134706 | `vor_erhalt_nicht_faellig`, `alleinverschulden_im_zweifel_aufloesend`, `lesarten_712_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.EinschraenkungAuflage
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

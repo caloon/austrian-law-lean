@@ -107,6 +107,8 @@ Fächerliste (`aufnahmsprueungAllgemein`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 40 Abs 2 und 3, § 55 Abs 1a SchOG (Aufnahmsprüfung je Fach beim Übertritt) | `berechtigt_gdw_kein_defizit`, `pruefung_nur_in_defizitfaechern`, `gut_grenze`, `standardAHS_grenzen`, `wertung_aendert_nur_standardAHS`, `poly_uebrige_grenze`, `nicht_besuchte_fremdsprache`, `ohne_abschluss`, `poly_strenger_als_mittelschule`, `bms_niveau_grenze`, `bms_herkunft`, `bms_dauer_grenze`
+
 namespace AustrianLawLean.SchOG.Uebertritt
 
 open AustrianLawLean.SchUG.Aufsteigen (Note)

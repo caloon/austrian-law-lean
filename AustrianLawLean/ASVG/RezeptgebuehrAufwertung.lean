@@ -66,6 +66,8 @@ trifft sie unter dieser Lesart; sie widerlegt sie auch nicht), was die Lesart im
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 136 Abs 3, § 108 Abs 6 ASVG (Aufwertung, Rundung) | `kundgemacht_nachgerechnet`, `auf5Runden_ueber_cent`, `fortschreibung_mono_az`, `fortschreibung_nie_unter_vorjahr`, `gebuehr2027_schwelle`
+
 namespace AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 
 /-- Rundung eines Cent-Betrags, gegeben als Tausendstel-Cent-Produkt `p` (= Betrag in Cent mal tausend), auf ein Vielfaches von fünf Cent

@@ -164,6 +164,8 @@ Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 6 bis 9 AsylG, VwGH Ra 2025/19/0354 | `ab_zweiter_verlaengerung_fuenf_jahre`, `subsidiaer_nur_ohne_asyl`, `rueckkehr_nach_fuenf_jahren`, `vordringlich_ist_keine_entziehung`
+
 namespace AustrianLawLean.AsylG.Schutzstatus
 
 /-- Der Status, der aus internationalem Schutz folgt: Asylberechtigter (Flüchtlingseigenschaft,

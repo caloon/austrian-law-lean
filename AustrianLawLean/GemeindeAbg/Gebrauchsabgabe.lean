@@ -85,6 +85,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Gebrauchsabgaben der Gemeinden: Wiener Tarif (Schanigarten D 2, Stand A 11, gedeckte Vorbauten D 3) in der Fassung vom 7. 12. 2026 und ab 1. 1. 2027, Anlage I ohne Tarifpost (Issue 118), Kärntner Obergrenzen je Zeitbasis, Niederösterreichische Höchstsätze, Unternehmensabgabe in Oberösterreich, Steiermark, Salzburg und Tirol, Linzer Staffel, Entgelte in Graz und Linz (Rechtsnatur nicht geklärt); Burgenland und Vorarlberg: nicht gefunden; VwGH Ra 2025/13/0061, Ro 2025/05/0012 | `unternehmen_hoechstsatz`, `linz_staffel`, `ktn_deckel`, `noe_hoechstsatz`, `schanigarten_fassungen`, `satz_monoton`, `anlageI_ohne_tarifpost`, `d3_uebergang`, `graz_gastgarten`, `linz_zonen`
+
 namespace AustrianLawLean.GemeindeAbg.Gebrauchsabgabe
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

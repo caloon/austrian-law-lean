@@ -23,6 +23,8 @@ inhaltlichen Bauvorschriften gelten weiter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Gemeinsame Typen: Vorhaben, Lage, Verfahren (Maße in cm, dm², Liter, Watt) | `Lage.hausgarten`
+
 namespace AustrianLawLean.Grundlagen.Bauen
 
 /-- Quadratmeter als Quadratdezimeter (Einheit der Flächen in diesem Modell). -/

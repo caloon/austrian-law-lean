@@ -82,6 +82,8 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §7“ (4 Treffer, alle gelesen) und „FSG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8 FSG-GV (Visus, Gesichtsfeld, Gläser, Einäugigkeit, Doppeltsehen), VwGH 2006/11/0130, 2000/11/0242 | `visus_grenzen`, `gesichtsfeld_grenzen`, `glaeser_grenzen`, `einaeugigkeit_wartefrist`, `gesichtsfeld_teil_gruppen`
+
 namespace AustrianLawLean.FSGGV.Sehen
 
 open AustrianLawLean.Grundlagen.Wertung

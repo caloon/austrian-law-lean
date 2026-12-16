@@ -75,6 +75,8 @@ Parameter; die Voraussetzung, dass die Bedarfsgemeinschaft Mindestsicherung nach
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9 WMG, WMG-VO 2026 (Mietbeihilfe, Obergrenzen) | `mietbeihilfe_le_obergrenze_minus_grundbetrag`, `mietbeihilfe_mono`, `erhoeht_nie_niedriger`
+
 namespace AustrianLawLean.WMG.Mietbeihilfe
 
 /-- WMG-VO 2026 Art. 1 § 2 Abs 1 Z 2 lit a bis j: Obergrenze für Alleinerziehende mit `k` Kindern in Cent

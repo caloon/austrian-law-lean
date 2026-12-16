@@ -53,6 +53,8 @@ Teile). (5) Die Abgabe wird für den Abrechnungszeitraum gerechnet, den der Aufr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 28 GSpG (Spielbankabgabe, Abzug von Sonderjetons oder Besuchsbetrag) | `spielbank_beispiel`, `abgabe_antiton_gewinne`, `abzug_senkt_hoechstens`, `negativ_keine_abgabe`, `ohne_konzession_keine_spielbankabgabe`, `nie_beide`, `automat_spielbank_teurer`, `spielbank_faelligkeit_beispiel`, `spielbank_spaeter_faellig`
+
 namespace AustrianLawLean.GSpG.Spielbankabgabe
 
 open AustrianLawLean.GSpG.Gluecksspielabgabe AustrianLawLean.GSpG.Abgabenschuld

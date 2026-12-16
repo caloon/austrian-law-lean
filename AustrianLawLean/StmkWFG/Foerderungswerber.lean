@@ -73,6 +73,8 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Vwg
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 Abs 1 bis 3, 5 Stmk. WFG 1993 | `ergebnis`, `eigenheim_ohne_staatsbuerger`, `ergebnis_nahestehend_offen`
+
 namespace AustrianLawLean.StmkWFG.Foerderungswerber
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

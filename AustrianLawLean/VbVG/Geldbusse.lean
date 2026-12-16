@@ -108,6 +108,8 @@ Höchstmaß der Strafdrohung ab; Mindeststrafen bleiben unberücksichtigt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 bis 7 VbVG, OGH RS0129907, RS0130896 | `hoechstbusse_nie_ueber_5_4_mio`, `hoechstzahl_monoton`, `ueber_70_nie_ganz_nachgesehen`, `teilnachsicht_nie_ganz`
+
 namespace AustrianLawLean.VbVG.Geldbusse
 
 open StGB.AllgemeinerTeil

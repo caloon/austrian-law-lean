@@ -154,6 +154,8 @@ Förderung (Z 1 lit b) ist Parameter in ganzen Jahren, mindestens 1.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 20 WGG (Anwendung des MRG), OGH RS0118768 | `entgeltregeln_ausser_2a`, `mrg_unternehmer_laenger`, `ersatz_mono`, `ausnahme_nie_mehr`
+
 namespace AustrianLawLean.WGG.Mietrecht
 
 /-- Die Lage des Miet- oder Nutzungsgegenstands nach § 20 Abs 1. -/

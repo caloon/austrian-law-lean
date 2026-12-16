@@ -42,6 +42,8 @@ Spruch: Die Beschwerde wird als unbegründet abgewiesen; der Beitrag bleibt bei 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 15: VwGH Ro 2024/15/0020, RS J05 (Verwaltungskostenbeitrag unabhängig von Mängeln des Auskunftsbescheids, Abs 11 abschließend; einzige Entscheidung, Test mit Vorbehalt) | `beitrag_wie_entschieden`, `gegenstueck_bfg`
+
 namespace AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel
 
 open AustrianLawLean.BAO.Verwaltungskostenbeitrag

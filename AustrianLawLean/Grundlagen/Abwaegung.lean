@@ -92,6 +92,8 @@ Zitat: **§ 879 Abs 1 ABGB:** „Ein Vertrag, der gegen ein gesetzliches Verbot 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Abwägung nach Kriterien, § 879 ABGB, OGH RS0016914, RS0048309, RS0048300, RS0113490, RS0122794 | `praeordnung`, `staerkerFuer_dual`, `a_fortiori`, `nie_umgekehrt`, `ohne_praejudiz_offen`, `widerspruch_iff`
+
 namespace AustrianLawLean.Grundlagen.Abwaegung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

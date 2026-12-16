@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 806 bis 809 ABGB (Bindung an Erbantrittserklärung und Ausschlagung, Inventar, Berufung auf das Gesetz, Übertragung des Erbrechts), OGH RS0013035, RS0015100 | `aenderung806_tabelle`, `inventar807_tabelle`, `inventar_beschraenkt_haftung`, `lesarten_weichen_ab`, `wahl808_tabelle`, `uebergang809_tabelle`
+
 namespace AustrianLawLean.ABGB.ErbantrittBindungInventar
 
 open AustrianLawLean.ABGB.Erbantritt (Art Entscheidung eigenesVermoegen)

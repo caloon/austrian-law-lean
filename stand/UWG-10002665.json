@@ -1,0 +1,242 @@
+{
+  "gesetzesnummer": "10002665",
+  "normen": [
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279746",
+      "hash": "sha256:2a11c1ef34c57481ec55d71e603a02b41dd0492b1cb19f779d11bf753e645733",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026)"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40279747",
+      "hash": "sha256:1a14cc8e008ac75a65e51fc0a2748dbd38520e071d110236f0c263e48e0e6174",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279748",
+      "hash": "sha256:012165c2facf9f4c6c81b6c80710163253a664235e76a70dd7720874526d16e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026); Abs 1, 2, 4, 6 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279754",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "Anhang; nur Auszug zitiert (Z 2a, 7, 20, 29), alle 49 Ziffern der Aufzählung modelliert; die Bestimmungsart „Anl.“ kennt tools/ris.py stand evtl. nicht"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245450",
+      "hash": "sha256:721a271765f608502b74968567afe2ca523cd975f9b1c43dc5b406ac3262743f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40279753",
+      "hash": "sha256:7c1f2c396fbaab10dbaeb2fa059845e5f2c6093e6f5c49f8bf687e60028baa19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ],
+      "notiz": "Abs 1 bis 3 und 5 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40245451",
+      "hash": "sha256:beada877723d1aa6bf0aea8656fa5d53d1519bf55f955ec1ba502f0e6626cb21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40245453",
+      "hash": "sha256:7a2abb8a9a67301cf4424418c08d7dd08aff1fb4857729c6aff6a95ed79477af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12033588",
+      "hash": "sha256:970b317fa5144bc017657107cbbc9bd823f4794bac833bc8fdb1cc37748db9ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40245455",
+      "hash": "sha256:3268559c7674dec6a7446426736973c744c84840ecc84784ae3eee33042b3a9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12033612",
+      "hash": "sha256:929ad442a7658f6a469ad7195741a17cabb0e4f297c96a231901e134fdaf867d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26b",
+      "dokumentnummer": "NOR40212408",
+      "hash": "sha256:735b8c49df28138fa157474cac2eca658fb397bad55aa6629a7f8b618a0e0a27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Geschäftsgeheimnis"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "NOR40212409",
+      "hash": "sha256:4a84214e8141ba7b4ab4d16f52fcad72e680e9c11051f1269ee0fe113e3e7917",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Rechtswidrigkeit"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26d",
+      "dokumentnummer": "NOR40212410",
+      "hash": "sha256:e3ecf34e15745c519b517b275ba105c60280bb1c9d7804183499c4b9b79217a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Ausnahmen, Meinungsfreiheit und Aufdeckung"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "UWG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "OGH RS0133480, RS0133481, RS0133483, RS0135255, RS0133484 (Geschäftsgeheimnis); zu § 26d keine Rechtssätze gefunden"
+    }
+  ]
+}

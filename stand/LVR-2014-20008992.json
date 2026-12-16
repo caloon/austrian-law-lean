@@ -1,0 +1,58 @@
+{
+  "gesetzesnummer": "20008992",
+  "normen": [
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40211423",
+      "hash": "sha256:3c954b6994c6ebf61dd48368fc9c5a7b5fd3683bde5b010b0ae247634842cc50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40268452",
+      "hash": "sha256:f5b04d77c807588fe05a04d44280b3be42bf443a9505f06a442f273b2e5d7730",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40244713",
+      "hash": "sha256:17f09efa8774bf2d05c838901a34ca44f1325d7869df8089608390e3e1646bd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40268453",
+      "hash": "sha256:9d6323398475d349b19c62f596a8eb0645658106326191ceb12c4f8ef96eed47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ],
+      "notiz": "Z 7 verweist auf § 24f Abs 6 LFG, der seit 1.10.2026 aufgehoben ist (siehe offen)"
+    }
+  ]
+}

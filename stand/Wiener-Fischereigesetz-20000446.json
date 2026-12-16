@@ -1,0 +1,20 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000446",
+  "normen": [
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40014707",
+      "hash": "sha256:5ea4705cc26bf499fc94e1721569ed482826d407f8bcef1cebeebf3fe5f06cc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

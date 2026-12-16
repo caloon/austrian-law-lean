@@ -1,0 +1,62 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000917",
+  "normen": [
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40056229",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:0595fc598f76f3d6a71bb5de2b4c659d3781d33941e7674fc97bf01317afc3f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40009130",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:96f97e9f75ff8125bc7e8b02bb12c128fcc295ebd0edc8c0dd6ae449469cef8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40009131",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:a1a3db2154a0015b4829f1eb891d36f74eb7721b152966fa5ca7d13397a1ff8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40009132",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:aaa59596cf8f62915e8223b595533f903dd79facce40c13117c88a15821c6dae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    }
+  ]
+}

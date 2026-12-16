@@ -47,6 +47,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1154–1155 ABGB | `faellig_spaetestens_bei_beendigung`, `schlusstag_nicht_vor_leistungstag`, `vorschuss_nur_bei_stueck_vor_faelligkeit`, `anspruch_nie_ueber_entgelt`
+
 namespace AustrianLawLean.ABGB.DienstvertragEntgelt
 
 open AustrianLawLean.Grundlagen (Datum)

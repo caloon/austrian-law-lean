@@ -95,6 +95,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 473 (48 Treffer), § 474 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 473 bis 479 ABGB (Einteilung der Dienstbarkeiten, Grund- und persönliche Dienstbarkeit, Haus- und Feldservituten, unregelmäßige Dienstbarkeit), OGH RS0135292, RS0126482, RS0037968, RS0011621 | `grunddienstbarkeit_gdw`, `persoenlich473_gdw`, `lesarten_473_weichen_nur_ab`, `hausservitut_ziffer_injektiv`, `wohnrecht_ist_gebrauch_oder_fruchtgenuss`, `offener_vorteil_offen`
+
 namespace AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
 
 open AustrianLawLean.ABGB

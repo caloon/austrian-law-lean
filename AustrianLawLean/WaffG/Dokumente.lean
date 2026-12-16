@@ -187,6 +187,8 @@ sie … Bedarf zum Führen … haben“ (§ 21 Abs 3) ist wie in Annahme 4 ein e
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 11, 20, 21, 22, 44c WaffG, VwGH Ra 2025/03/0051 | `ermessen_ist_kein_anspruch`, `jagdkarte_senkt_mindestalter`, `waffenpass_ohne_bedarf_nur_ermessen`, `wbk_fuehren_nur_bei_jagd`, `waffenbesitzkarte_wie_bisher`, `waffenbesitzkarte_monoton_exakt` (Verfassungsgefährdung und Erforderlichkeit für Beruf und Jagd als Wertungen, Ausgang `Dokumente.Entscheidung.offen`), `waffenpass_wie_bisher`, `waffenpass_monoton_exakt`, `waffenpass_unabhaengig_von_erforderlichkeit` (Nachweis des Bedarfs zum Führen, § 21 Abs 3, als Wertung), `altersgrenzen_mit_wertungen`
+
 namespace AustrianLawLean.WaffG.Dokumente
 
 open Kategorien

@@ -47,6 +47,8 @@ Spruch: Aufhebung der Wortfolge „mindestens sechzehn Jahre“ in § 193 Abs 2 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 26: VfGH G18/2014 vom 11. 12. 2014 (Mindestaltersabstand sechzehn Jahre bei der Adoption, § 193 Abs 2 ABGB, Art 1 und 7 BVG über die Rechte von Kindern) | `zahlen_der_entscheidung`, `nicht_sechzehn_aelter`, `damals_und_heute`, `unabhaengig_vom_ziel`
+
 namespace AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
 
 open AustrianLawLean.Grundlagen (Datum)

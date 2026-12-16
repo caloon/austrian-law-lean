@@ -73,6 +73,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Landesumlagen der Gemeinden (Burgenland 7,6 %, Kärnten mit auslaufender Verminderung, Oberösterreich 6,93 % plus 3 Mio. Euro bis 2043, Salzburg 7,66 % (§ 36 ALHG 2018), Steiermark 7,66 %, Tirol 7,46 %, Vorarlberg 7,66 % für 2026) im Rahmen des Höchstsatzes nach § 7 FAG 2024, Bezirksumlage Oberösterreich (Hebesatz höchstens 25 v. H.), Finanzkraft-Schlüssel und Aufteilung; Niederösterreich und Wien: nicht gefunden (nicht „gibt es nicht“), Vorarlberg 2027 nicht gelesen; VfGH A31/04, A6/83 | `satz_laender_2026`, `umlage_nicht_gefunden`, `ktn_abschlaege`, `vbg_2027_nicht_gelesen`, `stmk_hoechstsatz`, `satz_im_fag_rahmen`, `ooe_rahmen_haengt_von_ertragsanteilen`, `umlage_beispiele`, `ooe_festbetrag_bis_2043`, `bezirks_hebesatz`, `finanzkraft_schluessel`, `anteil_beispiel`
+
 namespace AustrianLawLean.LandesAbg.Umlagen
 
 open Wohnsitzabgaben (Land)

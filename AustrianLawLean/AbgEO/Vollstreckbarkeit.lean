@@ -197,6 +197,8 @@ den Materialien. `verweis_lit_a_spannung` zeigt: bis 2026 fallen beide zusammen,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4 AbgEO; §§ 227, 229, 230 BAO, § 227 Abs 4 lit a mit §§ 98, 99 BAO (Vollstreckungsweg je Art der Forderung, Rückstandsausweis als Titel, Mahnfrist, Verweis auf die elektronische Zustellung bis 2026 und ab 2027, Hemmung der Einbringung und Vollstreckungsbescheid) | `weg_beweglich`, `weg_liegenschaft`, `weg_gerichtlich_oder_beide`, `ausweis_beispiele`, `tauglich_gdw`, `mahnfrist_beispiele`, `mahnfrist_grenze`, `fassung_lit_a_grenze`, `verweis_lit_a_spannung`, `ohne_vollstreckbarkeit_nie`
+
 namespace AustrianLawLean.AbgEO.Vollstreckbarkeit
 
 open AustrianLawLean.AVG.Fristen

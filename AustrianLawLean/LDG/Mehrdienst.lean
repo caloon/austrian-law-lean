@@ -113,6 +113,8 @@ Abgefragt: `ris.py judikatur "LDG 1984 §50" --gericht Vwgh --text` (67 Treffer,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 50, 51 LDG (Mehrdienstleistung, Vergütung, Zeitkonto, Schulleitung), VwGH Ra 2016/12/0005 | `anspruch_grenzen`, `abs3_beide_ueberschreitungen`, `anspruch_hoechstens_ueberschreitung`, `verguetung_beispiel`, `verguetung_rundung`, `abwesenheit_woche`, `erklaerung_frist_grenze`, `verbrauch_voraussetzungen`, `foerderminderung_stufen`, `leiter_volksschule_beispiele`, `leiter_befreit_ab_acht`
+
 namespace AustrianLawLean.LDG.Mehrdienst
 
 open Grundlagen

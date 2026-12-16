@@ -1,0 +1,22 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001036",
+  "normen": [
+    {
+      "kurz": "Tiroler Naturschutzabgabe 2026",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40053568",
+      "hash": "sha256:8e71b062d8179ac0d90a164cd44f06094bea7e7303f648a5c5031aa76605175f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Tirol",
+      "befristet": "2026-12-31",
+      "notiz": "Naturschutzabgabe, Höhe für das Jahr 2026 (LGBl. Nr. 84/2025): tritt mit Ablauf des 31. 12. 2026 außer Kraft; am 9. 12. 2026 keine Verordnung für 2027 im RIS, das Modell antwortet für 2027 mit geltenderWertNichtGelesen (Grundbetrag des Gesetzes bleibt)."
+    }
+  ]
+}

@@ -141,6 +141,8 @@ im Web, siehe Issue #1). Der Quotenanteil wird abgerundet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 14 EKEG, OGH RS0133188, ErläutRV 124 BlgNR XXII. GP | `ohne_krise_nie_ersetzend`, `kennzahlenkrise_braucht_erkennbarkeit`, `beteiligung_unter_25_prozent_frei`, `sperre_bis_zur_sanierung`, `quote_begrenzt_auch_nach_sanierung`, `rueckforderbar_le`
+
 namespace AustrianLawLean.EKEG.Eigenkapitalersatz
 
 open AustrianLawLean.IO.Insolvenzgruende AustrianLawLean.URG.Reorganisation

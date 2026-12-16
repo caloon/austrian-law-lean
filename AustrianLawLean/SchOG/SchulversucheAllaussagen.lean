@@ -64,6 +64,8 @@ eigener Fall; das Modell rechnet nach Annahme 4 des Ausgangsmoduls in beiden Fä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 SchOG (Ergänzung zu `SchOG/Schulversuche.lean`; keine Rechtsprechung zu diesen Zahlen) | `dauer_scharf`, `hoechstdauer_verlaengerung_hilft`, `zustimmung_scharf`, `zustimmung_ohne_schueler_nie`, `klassenanteil_scharf`, `hindernisse_leer_gdw`, `hindernisse_leer_verlaengert`
+
 namespace AustrianLawLean.SchOG.SchulversucheAllaussagen
 
 open AustrianLawLean.SchOG.Schulversuche

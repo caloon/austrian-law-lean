@@ -67,6 +67,8 @@ dieser Tag ist nach § 73 Abs 3 der Einlangenstag. Wo „Zählen“ des Anfangst
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 73 Abs 3 AVG (Devolutionsantrag), § 32 Abs 2 AVG, § 8 VwGVG, VwGH 2001/17/0207 | `gleich_wie_vwgvg_8`, `lesarten_weichen_um_einen_tag_ab`, `vwgh_2001_17_0207`, `verschoben_verschieden_wenn_vortag_werktag`
+
 namespace AustrianLawLean.AVG.Entscheidungsfrist
 
 open AustrianLawLean.AVG.Fristen

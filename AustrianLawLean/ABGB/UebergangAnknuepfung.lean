@@ -47,6 +47,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften zu Rechtsgeschäft 2005, Löschungsverpflichtung 1997, Verfahren und Ehepakte 2009, Strafurteile 2009 (BGBl. I Nr. 30/1997, 120/2005, 75/2009, 135/2009; Schlussbestimmungen, Stichtage mit `Datum`) | `stichtag2005_grenze`, `paragraphen2005_alle_gleich`, `ausserhalb_liste_ungeregelt`, `beispiel_rechtsgeschaeft2005`, `stichtag1997_grenze`, `stichtag1997_ohne_luecke`
+
 namespace AustrianLawLean.ABGB.UebergangAnknuepfung
 
 open AustrianLawLean.Grundlagen

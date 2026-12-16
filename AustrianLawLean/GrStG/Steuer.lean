@@ -103,6 +103,8 @@ gegeben. Die Rundung des Jahresbetrags nach § 27 ist im Gesetz nicht geregelt; 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 18, 19, 24, 26, 27 GrStG, MRG § 21 Abs 2 (Verweis) | `ermaessigung_nie_teurer`, `messbetrag_monoton`, `jahresbetrag_monoton_hebesatz`, `zerlegung_summe_kann_abweichen`
+
 namespace AustrianLawLean.GrStG.Steuer
 
 open AustrianLawLean.MRG.Mietvertrag

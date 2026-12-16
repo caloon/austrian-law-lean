@@ -92,6 +92,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19a, 20, 20a, 20b, 20c, 26 StGB (Konfiskation, Verfall, erweiterter Verfall, Einziehung), OGH RS0129178 | `dritter_unkenntnis_kein_wertersatz`, `ansprueche_mindern`, `einziehung_ohne_verfolgung`, `zurechnungsunfaehig_keine_konfiskation_aber_einziehung`
+
 namespace AustrianLawLean.StGB.VerfallEinziehung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

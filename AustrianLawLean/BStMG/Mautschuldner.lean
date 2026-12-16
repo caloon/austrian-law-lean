@@ -148,6 +148,8 @@ muss in der Frist und richtig erfolgen (`BStMG/Mautprellerei.beurteilung`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 11, 14, 19, 20, 23, 33 BStMG | `gesamtschuld`, `zahler_gleichgueltig`, `ersatzmaut_zahler`, `haftung_nur_abs2_bei_miete`, `umregistrierung_hoechstens_20`
+
 namespace AustrianLawLean.BStMG.Mautschuldner
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.BStMG.Mautprellerei

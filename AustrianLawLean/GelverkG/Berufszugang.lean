@@ -117,6 +117,8 @@ Abgefragt: `ris.py judikatur "GelverkG §5" --gericht Vwgh --text` (1112 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 19 Abs 9 GelverkG (Voraussetzungen, Zuverlässigkeit, wiederkehrende Nachweise, Taxi-Nachweis, Nachfrist, Befähigungsnachweis, Gesellschaftereintritt) | `entziehen_gdw_nicht_erteilbar`, `verurteilung_grenzen`, `beispiele_nicht_abschliessend`, `nachweisIntervall_beispiele`, `keine_nachfrist_ohne_zuverlaessigkeit`, `erstNachweis_nie_vor_fuenf_jahren`
+
 namespace AustrianLawLean.GelverkG.Berufszugang
 
 open AustrianLawLean.Grundlagen

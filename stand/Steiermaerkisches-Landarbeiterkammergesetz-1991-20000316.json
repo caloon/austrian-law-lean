@@ -1,0 +1,21 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000316",
+  "normen": [
+    {
+      "kurz": "Steiermärkisches Landarbeiterkammergesetz 1991",
+      "gesetzesnummer": "20000316",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40005089",
+      "hash": "sha256:b96686aa205dd7c74935585e208a5cea00c990030cdb59b49245c933b70b952b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Kammerbeiträge, höchstens 1 Prozent"
+    }
+  ]
+}

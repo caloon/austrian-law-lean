@@ -53,6 +53,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1324, 1331, 1332, 1332a ABGB, OGH RS0030644, RS0030272, RS0030510, RS0028020, RS0030372, RS0022442 | `art_gdw`, `art_monoton`, `leicht_nur_gemeiner_wert`, `vorliebe_nur_bei_grund`, `ueber_wert_gdw`
+
 namespace AustrianLawLean.ABGB.ErsatzUmfang
 
 open AustrianLawLean.ABGB.Schadenersatz (Verschuldensgrad)

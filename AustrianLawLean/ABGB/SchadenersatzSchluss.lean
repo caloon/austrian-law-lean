@@ -46,6 +46,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1337"` (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1337, 1338, 1340, 1341 ABGB | `erben_haften_nach_tod`, `ohne_auftrag_zivilgericht`, `erkenntnis_nach_bestimmbarkeit`, `beschaedigter_rechtsweg`
+
 namespace AustrianLawLean.ABGB.SchadenersatzSchluss
 
 /-! ## Übergang auf die Erben (§ 1337 ABGB) -/

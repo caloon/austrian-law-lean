@@ -70,6 +70,8 @@ Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 154, 155 StGB, OGH RS0016896, RS0016875, RS0016874, RS0094571, RS0089583, RS0094573, RS0038793, RS0096842 | `geldwucher_gewerbsmaessig`, `geldwucher_vollendung`, `geldwucher_schwaeche`, `geldwucher_forderungsverwertung`
+
 namespace AustrianLawLean.StGB.Wucher
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

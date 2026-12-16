@@ -1,0 +1,49 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000035",
+  "normen": [
+    {
+      "kurz": "K-GAbgG",
+      "gesetzesnummer": "10000035",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000141",
+      "hash": "sha256:4248aabbc810fb25b34a929c798f2da0ecb6dfba35d9cd59da32ed2d7b4d9647",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GAbgG",
+      "gesetzesnummer": "10000035",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000145",
+      "hash": "sha256:d11a1e30e653a128e766b0cc2ca552988a7786cbcb4113468bf77c6672209e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GAbgG",
+      "gesetzesnummer": "10000035",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT12000146",
+      "hash": "sha256:4fbaa3c191fd984fb194167c4f0ae8aabc7743f7d0032b510295733669f916ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Obergrenzen 22/109/363 Euro (Abs 5), Zeitbasis (Abs 3)"
+    }
+  ]
+}

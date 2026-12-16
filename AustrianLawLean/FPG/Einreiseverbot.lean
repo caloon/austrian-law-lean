@@ -64,6 +64,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §53" --gericht Vwgh --text` (die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 53, 60 FPG (Einreiseverbot: Höchstdauer, Beginn und Ende, Verkürzung), VwGH Ra 2024/21/0236, Ra 2026/21/0123, Ra 2025/17/0075, Ra 2024/21/0191 | `nur_abs4_drei_jahre`, `ohne_gefahr_hoechstens_fuenf`, `zehn_jahre_ohne_z5bis9`, `unbefristet_nur_mit_z5bis9`, `geldstrafe_grenze`, `ende_klemmt_am_29_februar`, `halbe_zeit_nicht_genug`
+
 namespace AustrianLawLean.FPG.Einreiseverbot
 
 open AustrianLawLean.AVG.Fristen

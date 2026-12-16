@@ -132,6 +132,8 @@ nachgesehen sein muss, steht dort nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21–25, 45, 47 StGB (forensisch-therapeutisches Zentrum, Entwöhnung, Rückfallstäter, Vollzugsreihenfolge, Dauer, bedingte Nachsicht, Entlassung), OGH RS0134875, RS0090093, RS0090112, RS0121151; Spannung zum aufgehobenen § 45 Abs 1 | `befuerchtung_grenzen`, `strafhaft_grenze`, `rueckfall_grenzen`, `forensisch_vorrangig`, `hoechstdauer_grenzen`, `nur_entwoehnung_nachsehbar`
+
 namespace AustrianLawLean.StGB.VorbeugendeMassnahmen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

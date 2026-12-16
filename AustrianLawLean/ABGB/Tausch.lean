@@ -72,6 +72,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 1045 (28 Treffer), § 104
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1045 bis 1052 ABGB, OGH RS0019859, RS0019857 | `uebergabe_gdw`, `lesarten_grenze_weichen_nur_ab`, `verweigerung_ja`
+
 namespace AustrianLawLean.ABGB.Tausch
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

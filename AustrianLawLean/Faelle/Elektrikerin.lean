@@ -76,6 +76,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.5: AuslBG §§ 12a, 12b mit Anlage B; NAG §§ 11, 24, 41, 41a, 45, 46 | `amira_fachkraft`, `amira_karte`, `amira_karte_plus`, `karim_nachzug`, `amira_daueraufenthalt`
+
 namespace AustrianLawLean.Faelle.Elektrikerin
 
 open NAG AuslBG.Punkte

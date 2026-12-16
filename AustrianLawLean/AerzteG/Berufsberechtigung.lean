@@ -107,6 +107,8 @@ nimmt den Klemmtag (Randfall der Lesart). (4) Die Fristen von drei Monaten in §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 27, 59 ÄrzteG (Berufsberechtigung, Eintragung, Erlöschen), OGH RS0111591 | `ohne_eintragung_keine_ausuebung`, `selbststaendig_braucht_allgemeine_erfordernisse`, `ohne_deutsch_nicht_berechtigt`, `nur_doktorat_nur_turnus`, `krankheit_loescht_nie`, `studium_bis_zwoelf_monate_nie_einstellung`, `studium_ueber_zwei_jahre_immer_einstellung`, `pause_sechs_monate_genau_noch_nicht`, `pause_sieben_monate_erloschen`
+
 namespace AustrianLawLean.AerzteG.Berufsberechtigung
 
 open Grundlagen

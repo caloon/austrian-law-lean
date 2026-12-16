@@ -100,6 +100,8 @@ gilt das Gesetz nach § 8 Abs 2 nicht, und dann ist auch keine Genehmigung nach 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 15, 16, 17, 31, 34, 35, 36 EisbG; VwGH Ra 2024/03/0012, Ro 2024/03/0005 (Konzession, Verkehrsgenehmigung und -konzession je Bahnart, Baugenehmigung und Betriebsbewilligung mit den Ausnahmen des § 36) | `strassenbahn_immer_konzession`, `bundeseigen_verkehrsdienste_nicht_frei`, `bundeseigene_nebenbahn_frei`, `nichtoeffentlich_genehmigung`, `baugenehmigung_frei_nur_mit_allen_voraussetzungen`
+
 namespace AustrianLawLean.EisbG.Genehmigung
 
 /-! ## Konzession, Verkehrsgenehmigung, Genehmigung (§§ 14 bis 17) -/

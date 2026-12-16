@@ -29,9 +29,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hoeflich  # noqa: E402
 import ris  # noqa: E402
+import stand_daten  # noqa: E402
+import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / ".ris-cache"
+CACHE = zwischenspeicher.schreibziel()  # im Worktree der des Haupt-Checkouts
 GESAMT_URL = "https://ogd.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={nr}&FassungVom={datum}"
 
 
@@ -403,8 +405,9 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
     Bei Zeitüberschreitung, Netzfehler oder HTTP 429/5xx wird nach `wartezeiten` erneut versucht (nie schneller);
     sonst oder danach `LadeFehler`. Die Abfragegrenze bricht mit `SystemExit` ab."""
     pfad = cache_pfad(nr, datum, land)
-    if cache and pfad.exists():
-        return pfad.read_text(encoding="utf-8"), True
+    vorhanden = (pfad if pfad.exists() else zwischenspeicher.finde(pfad.name)) if cache else None  # auch der des Worktrees
+    if vorhanden is not None:
+        return vorhanden.read_text(encoding="utf-8"), True
     url = gesamt_url(nr, datum, land)
     letzter = ""
     for versuch in range(wiederholungen + 1):
@@ -441,7 +444,7 @@ def laden(nr: str, datum: str, max_abfragen: int, pause: float, cache: bool = Tr
             raise LadeFehler(f"Gesetzesnummer {nr}: keine Gesamte Rechtsvorschrift im Ergebnis (Sperre oder falsche Nummer?)")
         text = bereinigen(roh)
         if cache:
-            CACHE.mkdir(exist_ok=True)
+            CACHE.mkdir(parents=True, exist_ok=True)
             pfad.write_text(text, encoding="utf-8")
         return text, False
     raise LadeFehler(f"Gesetzesnummer {nr}: nach {wiederholungen + 1} Versuchen nicht erreichbar ({letzter})")
@@ -537,7 +540,7 @@ def nor_dokument(nor: str, max_abfragen: int, pause: float, cache: bool = True) 
     if ">Text</h1>" not in roh:
         raise LadeFehler(f"{nor}: kein Dokument mit Abschnitt „Text“")
     if cache:
-        CACHE.mkdir(exist_ok=True)
+        CACHE.mkdir(parents=True, exist_ok=True)
         (CACHE / f"{nor}.html").write_text(roh, encoding="utf-8")
     return roh
 
@@ -592,15 +595,14 @@ def _mit_hash(n: dict, h: str, datum: str) -> dict:
     return neu
 
 
-def hash_nachtragen(pfad: str, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
+def hash_nachtragen(pfad: str | None, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
                     pause: float = 3.0, schreiben: bool = True, ausgabe=print) -> dict:
     """Trägt den Hash je Norm nach; vorhandene Hashes werden nie überschrieben (andere Werte werden nur gemeldet).
     Eine Abfrage je Gesetz (Zwischenspeicher `.ris-cache/`). Gibt die Zähler zurück."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = stand_daten.laden(pfad)
     zaehler = {"neu": 0, "gleich": 0, "abweichend": 0, "ausgeschlossen": 0, "nicht_gefunden": 0, "gesetze": 0, "fehler": 0}
     ersetzt: dict[int, dict] = {}
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
@@ -654,16 +656,14 @@ def hash_nachtragen(pfad: str, kurz: str | None = None, datum: str | None = None
             zaehler["neu"] += 1
     if schreiben and ersetzt:
         cfg["normen"] = [ersetzt.get(id(n), n) for n in cfg["normen"]]
-        with open(pfad, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+        stand_daten.speichern(cfg, pfad)
     ausgabe(f"Hash nachgetragen: {zaehler['neu']} neu, {zaehler['gleich']} unverändert, {zaehler['abweichend']} abweichend, "
             f"{zaehler['nicht_gefunden']} nicht gefunden, {zaehler['ausgeschlossen']} ausgeschlossen; "
             f"{zaehler['gesetze']} Gesetze geladen, {zaehler['fehler']} Fehler, {ris._ABFRAGEN} Abfragen")
     return zaehler
 
 
-def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
+def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
                  pause: float = 3.0, ausgabe=print) -> int:
     """Holt die Gesamtfassung neu (kein Zwischenspeicher) und meldet jede Norm, deren Text nicht mehr zum gespeicherten Hash
     passt (GEÄNDERT), mit einem Wortvergleich, wenn der alte Text noch im Zwischenspeicher liegt. Exit 1 bei Änderungen
@@ -671,8 +671,7 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = stand_daten.laden(pfad)
     geaendert = geprueft = 0
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
         mit = [n for n in eintraege if n.get("hash")]
@@ -706,8 +705,8 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
                 continue
             geaendert += 1
             ausgabe(f"GEÄNDERT: {name} ({n['dokumentnummer']}, Hash vom {n.get('hash_stand', '?')}): {n['hash']} -> {norm_hash(b)}")
-            alt = cache_pfad(nr, n.get("hash_stand", ""), land)
-            if alt.exists():
+            alt = zwischenspeicher.finde(cache_pfad(nr, n.get("hash_stand", ""), land).name)
+            if alt is not None:
                 ab = bestimmung_zu_norm(n["art"], n["nummer"], zerlegen(alt.read_text(encoding="utf-8")))
                 if ab is not None:
                     for z in difflib.unified_diff(norm_text(ab).split(" "), norm_text(b).split(" "), "alt", "neu", lineterm="", n=3):

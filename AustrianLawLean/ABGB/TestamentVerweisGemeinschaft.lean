@@ -51,6 +51,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 585, 586 ABGB | `verweis_wirksam_gdw`, `abs2_vorgesehen_gdw`, `schluss_nur_bei_gegenseitiger_einsetzung`
+
 namespace AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -120,6 +120,8 @@ Wohnungen. Das ist eine Lesart; eine Entscheidung dazu wurde nicht gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15b bis 15e, 14d Abs 5 WGG, OGH RS0114513, RS0134530, RS0131096 | `fenster_genau_6_bis_20`, `litA_nach_30_jahren_nie`, `litA_verlangt_alles`, `bauberechtigte_litB`
+
 namespace AustrianLawLean.WGG.Eigentum
 
 /-- § 15c lit a Z 1 und 2: Anlass des Einmalbetrags. -/

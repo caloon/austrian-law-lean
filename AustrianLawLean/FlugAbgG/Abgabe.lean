@@ -61,6 +61,8 @@ die Umsatzsteuer im Einzelnen, die Pflichten der Halter (§§ 9, 10, 11, in `Flu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 16 FlugAbgG (Gegenstand, Befreiungen, Tarif 12 und 30 Euro seit 1.9.2020, Staffel 3,50/7,50/17,50 Euro bis 31.8.2020, Übergang nach Rechtsgeschäft) | `neu_mindestens_12_euro`, `neu_langstrecke_billiger`, `neu_kurzstrecke_teurer`, `alle_befreit_abgabe_null`, `abgabe_monoton_passagiere`, `nicht_unterliegend_keine_abgabe`, `flugabgabeTyp_in_gruppe`
+
 namespace AustrianLawLean.FlugAbgG.Abgabe
 
 open AustrianLawLean.Grundlagen.Abgabenarten (Typ)

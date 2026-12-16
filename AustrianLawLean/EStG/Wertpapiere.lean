@@ -181,6 +181,8 @@ Ergebnis nach altem Recht, das das Modell nicht ausrechnet, ist `none`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 27a EStG, VwGH Ro 2020/15/0016; EStR 2000 Rz 6103e, 6225a, 6225b und InvFR 2018 Rz 149, 154 (Richtlinie, Findok; Teilverkauf aus Alt- und Neubestand: nach Gesetz / nach Richtlinie) | `nebenkosten_nie_abziehbar_privat`, `kauf_vertauschbar`, `verkauf_erhaelt_kosten`, `anrechnung_hoechstens`, `praxis_ergaenzt_oder_offen`, `richtlinie_zuordnung_zulaessig`, `richtlinie_ohne_dokumentation_fifo`, `annahme_fifo_nur_auslegung`
+
 namespace AustrianLawLean.EStG.Wertpapiere
 
 open Kapitalertraege Altbestand

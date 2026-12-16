@@ -100,6 +100,8 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `zustimmung_am_fristende`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`
+
 namespace AustrianLawLean.WKlG.Verfahren
 
 open AustrianLawLean.Grundlagen (Datum)

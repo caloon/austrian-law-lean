@@ -1,0 +1,76 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000943",
+  "normen": [
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40018275",
+      "hash": "sha256:0464a0b51665fd02c24165168c3b0437573fce247baa31688f614cda20530126",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40018276",
+      "hash": "sha256:4179094484c55ec28c059edd9f900672fc7bfe8a06b37ee43180898346671bae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40018278",
+      "hash": "sha256:cce5880a3e6b0182be9dc60bfb8ce31454408dbd571c89dedee8e81ad66777db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40024441",
+      "hash": "sha256:4f41630aed078f781b64e56ce299e7b9bd9dea15bd0d36997d0e711be3f06892",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40024442",
+      "hash": "sha256:c8624e19c777a126be1f2024c29a7be713e1d65ffae4bedad974750bf78daa0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

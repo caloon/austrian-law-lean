@@ -53,6 +53,8 @@ Abfrage `ris.py judikatur "AÜG §4" --gericht Justiz` am 4. Dezember 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4 AÜG, OGH RS0129695 | `ein_kriterium_genuegt`, `arbeitnehmeraehnlich_braucht_beides`
+
 namespace AustrianLawLean.AUeG.Begriff
 
 /-- Eine Person, die Arbeit leistet, mit den Tatsachen aus § 3 Abs 4 AÜG. -/

@@ -49,6 +49,8 @@ zulässig, weil sie die wirtschaftlichen Interessen berücksichtigte**: Mit beja
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 30 (VfGH G86/2026, 30. 9. 2026): § 17 Abs 3 und 6 Vlbg Baugesetz (Freigabe des Abbruchs nur nach Orts- und Landschaftsbild) wegen unberücksichtigter wirtschaftlicher Interessen des Eigentümers aufgehoben, Aufhebung mit Ablauf 31. 10. 2027; keine Widmung; Daten, Wochentage und Fristen, Ergebnis nach den Wertungen des Gerichts: verletzt, unverhältnismäßig | `wochentage`, `fristen`, `ergebnis_nach_g86`, `gegenprobe`
+
 namespace AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
 
 open AustrianLawLean.Grundlagen (Datum)

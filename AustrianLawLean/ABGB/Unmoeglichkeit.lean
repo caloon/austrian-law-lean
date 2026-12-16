@@ -56,6 +56,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §878"` (115 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 878, 880, 880a ABGB, OGH RS0016928, RS0016374 | `teilgueltig_gdw`, `ersatz_gdw`, `lesarten_entzug_weichen_nur_ab`, `genugtuung_gdw`
+
 namespace AustrianLawLean.ABGB.Unmoeglichkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

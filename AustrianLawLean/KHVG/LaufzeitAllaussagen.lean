@@ -51,6 +51,8 @@ Die Sätze sind Folgerungen aus den Definitionen von `Laufzeit` und der Kalender
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 14a, 14b KHVG 1994 (Ergänzung zu `KHVG/Laufzeit.lean`; keine Rechtsprechung, Analogie siehe dort) | `laufzeit_sonst`, `rechtzeitig_streng_gdw`, `milde_gewinnt_genau_einen_tag`, `erhoehung_fenster_mind`, `anpassung_abstand`
+
 namespace AustrianLawLean.KHVG.LaufzeitAllaussagen
 
 open AVG.Fristen KHVG.Laufzeit

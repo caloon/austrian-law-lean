@@ -103,6 +103,8 @@ nicht modelliert). Das GmbH-Mindeststammkapital ist das aus `GmbHG.Gruendung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 7, 22, 24 KStG 1988, VwGH Ro 2021/13/0015 | `verlustjahr_zahlt_mindeststeuer`, `zahlung_plus_vortrag`, `zahlung_mindestens_mindeststeuer`
+
 namespace AustrianLawLean.KStG.Koerperschaftsteuer
 
 /-! ## Steuerpflicht (§ 1) -/

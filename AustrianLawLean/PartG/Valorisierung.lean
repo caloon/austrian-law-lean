@@ -60,6 +60,8 @@ den Rechtsgrund selbst (Verbraucherpreisindex 2015, Jahresdurchschnitt 2022: 8,5
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 Abs 2 PartG und die Verlautbarung von Statistik Austria 2022 bis 2026 (valorisierte Euro-Beträge, Rechnung der Aufrundung und Fortschreibung) | `betraege2026`, `jahr_zu_jahr_steigend`, `gesamtgrenze_2026_ueber_wortlaut`, `betraege_2027_unbekannt`, `fortschreiben_zwischen`, `rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`, `rechnung_2023_ohne_cent`
+
 namespace AustrianLawLean.PartG.Valorisierung
 
 open AustrianLawLean.Grundlagen

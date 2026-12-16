@@ -72,6 +72,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1249, 1251–1254 ABGB, § 602 ABGB, OGH RS0017048 | `gueltig_gdw`, `viertel_grenze`, `viertel_lesarten`, `pflichtteil_unberuehrt`
+
 namespace AustrianLawLean.ABGB.Erbvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

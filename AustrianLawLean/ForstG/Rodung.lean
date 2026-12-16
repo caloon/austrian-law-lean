@@ -65,6 +65,8 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §17" --gericht Vwgh --text` (847 Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 18 ForstG (Rodungsverbot und Bewilligung, Ersatzleistung), VwGH Ra 2025/10/0059 | `rodung_vier_ausgaenge`, `schutzwald_keine_befreiung`, `abs3_nur_wenn_abs2_nicht`, `verbot_bleibt`, `befristete_rodung_keine_ersatzleistung`
+
 namespace AustrianLawLean.ForstG.Rodung
 
 /-- Die Entscheidungslage bei der Rodung. -/

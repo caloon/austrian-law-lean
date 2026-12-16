@@ -71,6 +71,8 @@ Abgefragt: `ris.py judikatur "NISG" --gericht Vwgh` und `--gericht Vfgh` (je 0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38, 39, 41 NISG 2026 (Aufsichtsmaßnahmen, Durchsetzung in Stufen, schwerer Verstoß, Beschwerdegericht) | `wichtig_nur_bei_verdacht`, `wichtig_keine_adhoc_pruefung`, `abs4_nur_wesentlich`, `abs4_nie_oeffentliche_verwaltung`, `bescheid_setzt_nichtbefolgung_voraus`, `beschwerdegericht_csb`
+
 namespace AustrianLawLean.NISG.Aufsicht
 
 open AustrianLawLean.NISG.Einstufung (Einstufung)

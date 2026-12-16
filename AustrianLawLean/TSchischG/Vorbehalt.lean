@@ -95,6 +95,8 @@ nicht zulässig:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 3, § 57 Abs 1 lit a Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2018/28/1562-3 | `unentgeltlich_nicht_erfasst`, `vereinsausnahme_nein_trotz_umgehung_offen`, `vorbehalt_braucht_entschiedene_freistellung`, `strafrahmen_grenze`, `lvwg_gesbr_gesellschafter`
+
 namespace AustrianLawLean.TSchischG.Vorbehalt
 
 open AustrianLawLean.Grundlagen.Wertung

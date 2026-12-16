@@ -59,6 +59,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, jeweils die ersten zehn Treffer mit Te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 883, 884, 885, 886 ABGB, OGH RS0033421, RS0017286, RS0017216, RS0131340 | `form_fehlt_nicht_nichtig`, `vermutung_gdw`, `begruendet_gdw`, `handzeichen_vor_zeugen`
+
 namespace AustrianLawLean.ABGB.Vertragsform
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

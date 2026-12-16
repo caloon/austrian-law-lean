@@ -69,6 +69,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1404" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1404–1408, 1410 ABGB, OGH RS0108117, RS0033476 | `art_nach_einwilligung_gdw`, `lesarten_beitritt_weichen_nur_ab`, `aufforderung_grenze_sechs_monate`, `wechselart_gdw`
+
 namespace AustrianLawLean.ABGB.SchuldUebernahme
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

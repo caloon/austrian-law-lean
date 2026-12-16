@@ -63,6 +63,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 293 bis 296 StGB (Beweismittel, Reue), OGH RS0096383, RS0096420, RS0096446, RS0096449, RS0096452, RS0096463, RS0096478, RS0096498, RS0103663, RS0104974, RS0104980, RS0115039, RS0117739, RS0118181, RS0118500, RS0118718, RS0120003, RS0120886, RS0128875, RS0131006, RS0133495 | `gebrauch_ohne_subsidiaritaet`, `feststehend_vor_offen`, `andere_handlung_kein_tatbestand`, `reue_nur_bei_strafbar`, `reue_beispiele`
+
 namespace AustrianLawLean.StGB.Beweismittel
 
 open AustrianLawLean.Grundlagen.Wertung

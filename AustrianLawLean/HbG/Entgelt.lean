@@ -79,6 +79,8 @@ Maßeinheit noch Rundung; ein Verhältnis in Monaten wäre ebenso lesbar). (4) D
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7 Abs 2, 14, 15 HbG | `unfall_laenger_gdw`, `volle_wochen_nie_laenger_als_efzg`, `urlaub_wochen_gleich`, `anteilig_le`
+
 namespace AustrianLawLean.HbG.Entgelt
 
 open AustrianLawLean.Grundlagen

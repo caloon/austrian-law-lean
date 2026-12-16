@@ -58,6 +58,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 11 Abs 2, 12, 23, 25 NVG (Mindestbeitrag, Fremdleistung, Solidaritätsbeitrag, Anpassung fester Beträge) | `mindestbeitrag_ab_11_prozent`, `beitrag_mindestens_mindestbeitrag`, `beitrag_monoton`, `fortschreiben_nie_weniger`, `fremdleistung_zwischen_75_und_100`, `solidaritaet_hoechstens_2_3`, `solidaritaet_laesst_mindestbetrag`
+
 namespace AustrianLawLean.NVG.Beitrag
 
 /-- Kaufmännische Rundung von `z / n` auf eine ganze Zahl (Lesart: Halbe aufrunden). -/

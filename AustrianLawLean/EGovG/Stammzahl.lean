@@ -64,6 +64,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 9, 13, 14, 22 E-GovG, VwGH Ro 2025/13/0001 (Quelle der Stammzahl, bPK je Bereich, Strafe bis 20 000 Euro) | `einzelunternehmer_privat_zmr`, `einzelunternehmer_als_unternehmer_firmenbuch`, `firmenbuch_vor_vereinsregister`, `bpk_nur_im_eigenen_bereich`, `strafe22_subsidiaer`, `strafe22_z1_ohne_absicht`
+
 namespace AustrianLawLean.EGovG.Stammzahl
 
 open AustrianLawLean.NISG.Einstufung (euro)

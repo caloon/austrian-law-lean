@@ -55,6 +55,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 369 bis 371 ABGB (Eigentumsklage, Macht, Beweis, Beschreibung, Mengenvindikation), OGH RS0010919, RS0010926 | `macht_gdw`, `beweis_gdw`, `ohne_macht_kein_beweis`, `rechtsprechung_enger_als_wortlaut`, `genuegt370_gdw`, `ununterscheidbar_beide_noetig`, `moeglich_gdw_beide`
+
 namespace AustrianLawLean.ABGB.EigentumsklageBeweis
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

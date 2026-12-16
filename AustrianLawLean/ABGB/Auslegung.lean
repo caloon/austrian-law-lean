@@ -139,6 +139,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7 ABGB, OGH RS0008896, RS0016495, RS0008877, RS0008836, RS0098756, RS0008866, RS0008845, RS0008870, RS0008979, RS0008912, VwGH Ra 2023/04/0058, Ro 2026/12/0001, VfGH B54/72 | `echtEnger_halbordnung`, `enger_antisymm`, `analogie_nur_ausserhalb_wortsinn`, `ohne_erwiesene_luecke_keine_analogie`, `analogie_ueberschreitet_wortsinn`, `reduktion_echt_enger_gdw`, `reduktion_analogie_kette`, `rangfolgen_aendern_antwort`, `stufe1_geht_vor`, `offen_gdw`, `wortsinn_schwelle`
+
 namespace AustrianLawLean.ABGB.Auslegung
 
 open AustrianLawLean.Grundlagen.Stufenbau (Halbordnung)

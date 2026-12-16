@@ -68,6 +68,8 @@ Gestrichen: RS0121889 (zu § 107a; betrifft einen Unterlassungsanspruch nach § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 107a, 107b, 107c StGB, OGH RS0130054, RS0129915, RS0132824, RS0143807, RS0127377, RS0127378, RS0132318, RS0129716 | `rahmen_grenzen`, `rahmen_deliktsart`, `ein_jahr_grenze`, `beurteile107a_ausgaenge`, `ohne_handlung_kein_tatbestand107a`, `offen_bleibt_offen107a`
+
 namespace AustrianLawLean.StGB.Nachstellung
 
 open AustrianLawLean.Grundlagen.Wertung

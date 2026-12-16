@@ -53,6 +53,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 168a, 168b StGB, OGH RS0134721, RS0134720, RS0134601, RS0107038, RS0131862 | `pyramide_ausnahmen`, `pyramide_foerdern`, `pyramide_schwer`, `absprache_aufhebung`
+
 namespace AustrianLawLean.StGB.PyramidenspielVergabe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

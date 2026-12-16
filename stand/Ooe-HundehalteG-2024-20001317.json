@@ -1,0 +1,58 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001317",
+  "normen": [
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40025304",
+      "hash": "sha256:4ea013ef30022fa7ac4a27686fdd25709c3b56eefa2653161d1073aaac84954c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40025305",
+      "hash": "sha256:1c70f29204b5ec47e8f8bb03163e673a7514a795f20d7803cf7a661d182c7a87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40025306",
+      "hash": "sha256:42b73f4c2414c4dd4f422e56618037a01be2a0232a6085cd6020b1bf0656809c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. HundehalteG 2002 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ]
+    }
+  ]
+}

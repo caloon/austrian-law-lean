@@ -1,0 +1,84 @@
+{
+  "gesetzesnummer": "10003479",
+  "normen": [
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12039428",
+      "hash": "sha256:e33b60cfc542dd634840a6604fe01e99f7f111b79136293efbd0ef9583478e8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40119976",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ],
+      "bekannt": [
+        "NOR40280792"
+      ],
+      "notiz": "nur im Dateikopf erwähnt (Anwendungsbereich); ab 2028-01-05 kommen betriebliche Vorsorgekassen hinzu"
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40119981",
+      "hash": "sha256:35d19e59448a7d24ddce419bccb3df04efc3e64636ce7452a8ef71dd98915a08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40181499",
+      "hash": "sha256:95e113809dc664cd7a1b3a34f407c56648eb001efb7bc7325577b1fbdae7bcb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40181500",
+      "hash": "sha256:de3efeb1def974ee596d1cc0f3baeb460a97c71ebcf9ad9b122988502d3312e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "URG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    }
+  ]
+}

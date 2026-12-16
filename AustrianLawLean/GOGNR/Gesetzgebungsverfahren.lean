@@ -44,6 +44,8 @@ Rechtsprechung zu diesen Bestimmungen im RIS gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 69, 74, 77 GOG-NR (erste Lesung nur auf Beschluss oder Verlangen, Zuweisung in der nächst- oder zweitfolgenden Sitzung, Anträge in erster und dritter Lesung, Einspruch des Bundesrates und Wiederholung nach Art 42 B-VG) | `erste_lesung_wann`, `zuweisung_sitzungen`, `initiativantrag_nicht_spaeter`, `antraege_lesungen`, `wiederholung_grenze`, `wiederholung_hebt_einspruch`
+
 namespace AustrianLawLean.GOGNR.Gesetzgebungsverfahren
 
 open Grundlagen

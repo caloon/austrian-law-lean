@@ -63,6 +63,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21 Abs 2, 566, 568, 569, 584 ABGB, OGH RS0021949 | `unmuendig_nie_testierfaehig`, `muendig_minderjaehrig_kein_privattestament`, `ohne_protokoll_ungueltig`
+
 namespace AustrianLawLean.ABGB.Testierfaehigkeit
 
 open Geschaeftsfaehigkeit

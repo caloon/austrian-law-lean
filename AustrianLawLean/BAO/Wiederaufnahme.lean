@@ -108,6 +108,8 @@ des § 304 lit b rechnet nach § 108 BAO (`BAO.Fristen`, mit Verschieben auf den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 303, 304 BAO, VwGH Ra 2024/13/0035, Ra 2024/13/0123 | `vor_verjaehrung_keine_frist`, `nach_verjaehrung_nur_304`, `ohne_kausalitaet_keine_wiederaufnahme`
+
 namespace AustrianLawLean.BAO.Wiederaufnahme
 
 open AustrianLawLean.AVG.Fristen (Tag Datum Kalender kalender2026 tagNr)

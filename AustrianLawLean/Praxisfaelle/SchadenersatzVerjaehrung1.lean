@@ -69,6 +69,8 @@ Kosten. Nicht modelliert ist, ob die Mängelliste vom 3. 11. 2011 für sich scho
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 5: OGH 7 Ob 219/25v, RS0034951 (Beginn der Verjährung nach § 1489 ABGB bei Erkundigungsobliegenheit) | `tueren_wie_entschieden`, `tueren_gegenstueck`, `tueren_rz18`
+
 namespace AustrianLawLean.Praxisfaelle.SchadenersatzVerjaehrung1
 
 open AustrianLawLean.ABGB.VerjaehrungSchadenersatz

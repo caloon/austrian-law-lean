@@ -70,6 +70,8 @@ WaffG 1996 § 7 (`NOR12066044`), § 8 (`NOR40271898`), § 17 (`NOR40271905`), §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.8: Der junge Jäger und seine Waffenbesitzkarte (§§ 8, 17 bis 23, 33, 41f WaffG) | `jonas_kategorien`, `jonas_verlaesslichkeit`, `jonas_waffenbesitzkarte`
+
 namespace AustrianLawLean.Faelle.Jungjaeger
 
 open WaffG WaffG.Kategorien WaffG.Verlaesslichkeit WaffG.Dokumente WaffG.Anzahl WaffG.Registrierung

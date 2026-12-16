@@ -1,0 +1,125 @@
+{
+  "gesetzesnummer": "10010583",
+  "normen": [
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40279921",
+      "hash": "sha256:42d71c37f8a4fa54fb26ac8e7ed3ca8fa228096aee764d97b32bc745af5bac02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean",
+        "AustrianLawLean/ALSAG/Befreiungen.lean"
+      ],
+      "notiz": "Abs 1, 1a, 2, 3b, 4 zitiert; Fassung ab 30. 7. 2026"
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40261229",
+      "hash": "sha256:571624344cb594afa31aa2b92214bfa243b214a3f057bba3d640018356412224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40261230",
+      "hash": "sha256:a570f8e0d8ef9de0b6cd4b2e347ac13de4b2e222ea53c5e3b8e96a768847fc6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40261231",
+      "hash": "sha256:d59e1caddffcded19b3ab09406cbbf5c69b3257b7fdd5e1ef775871a485f010e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40096279",
+      "hash": "sha256:56a47fc4561e80f48395807a7bff258e9d404700cb2caca41f33bd521e20c124",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261232",
+      "hash": "sha256:cfb60daad24c5aeb87a68ea774c41e002aa286f1e66803c4b624b93713519389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217613",
+      "hash": "sha256:7c88362a0d66dbef90915e39ab2cc8727194ab3ae98fc2363f0c91d8810829ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ALSAG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean",
+        "AustrianLawLean/ALSAG/Befreiungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ALSAG 1989 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ALSAG 1989 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    }
+  ]
+}

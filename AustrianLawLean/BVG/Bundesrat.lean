@@ -79,6 +79,8 @@ ursprünglichen Beschlusses) sind in diesem Parameter enthalten und nicht modell
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 42 und Art 44 Abs 2 B-VG: Einspruch, Beharrungsbeschluss, Ausnahmen nach Abs 5, Zustimmung des Bundesrates | `einspruch_ist_nur_aufschiebend`, `einspruch_nach_frist_wirkungslos`, `zustimmung_ohne_zweidrittel_fehlt`, `zweidrittel_wie_nationalrat`
+
 namespace AustrianLawLean.BVG.Bundesrat
 
 open Verfassungsgesetz (mitglieder)

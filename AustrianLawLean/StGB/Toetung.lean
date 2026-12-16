@@ -64,6 +64,8 @@ Versuch (§ 15) und Beteiligung (§ 12), Kausalität und Zurechnung, Konkurrenze
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 75 bis 79 StGB (Mord, Totschlag, Tötung auf Verlangen, Mitwirkung an der Selbsttötung, Kindestötung), OGH RS0113431 (Spannung: Hilfe zur Selbsttötung eines Unmündigen) | `privileg_77_schlaegt_mord`, `zwei_privilegierungen`, `lesarten_unmuendig_verschieden`, `hilfe_grenze_18`, `privilegierung_monoton`
+
 namespace AustrianLawLean.StGB.Toetung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

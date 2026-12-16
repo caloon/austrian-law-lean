@@ -94,6 +94,8 @@ teilbaren“ (1 Treffer, VwGH 93/09/0375 zum Heeresversorgungsgesetz, nicht eins
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 2 BBG, §§ 1 bis 3 Einschätzungsverordnung, VwGH Ra 2014/11/0109 | `festgestellt_ab_fuenfzig`, `gesamtgrad_nie_unter_hoechstem`, `zweimal_dreissig_offen`, `zahl_verfeinert`
+
 namespace AustrianLawLean.BBG.Einschaetzung
 
 open AustrianLawLean.Grundlagen

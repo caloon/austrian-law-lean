@@ -42,6 +42,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 79 StGB (BGBl. I Nr. 135/2009: Inkrafttreten der aufgezählten Artikel, Urteil vor Inkrafttreten) | `inkraft_grenzen`, `art7_aufgezaehlt`, `urteilsregel_stichtag`, `stichtag_aus_abs1`
+
 namespace AustrianLawLean.StGB.Uebergang2009Nr135
 
 open AustrianLawLean.Grundlagen (Datum)

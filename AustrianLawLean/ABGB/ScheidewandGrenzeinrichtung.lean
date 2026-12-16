@@ -77,6 +77,8 @@ Die Aufzählung der Arten von Scheidewänden (§ 854), die Art und Weise der Ben
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 854 bis 858 ABGB, OGH RS0128837, RS0123729, RS0013904, RS0013892, RS0013899 | `gemeinschaftliches_eigentum_vermutet`, `gefahr_oder_hinderung_verbietet`, `erhaltungsanteil_hoechstens_kosten`, `lesarten_857_weichen_ab_gdw`, `lesarten_858_weichen_ab_gdw`, `lesarten_einschliessung_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.ScheidewandGrenzeinrichtung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

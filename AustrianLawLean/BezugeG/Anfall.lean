@@ -41,6 +41,8 @@ anderen Module dieses Verzeichnisses). Keine Rechtsprechung zum BBezG im RIS gef
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5, 7, 7a BBezG (Teilmonat mit einem Dreißigstel je Tag, Tod, Sonderzahlung, Auszahlung am vorhergehenden Arbeitstag, Rundung auf 10 Cent) | `teilmonat_beispiele`, `teilmonat_nicht_ueber_vollbezug`, `jahressumme_zwei_monatsbezuege`, `auszahlung_beispiele`, `sonderzahlung_vor_quartalsende`
+
 namespace AustrianLawLean.BezugeG.Anfall
 
 open Grundlagen

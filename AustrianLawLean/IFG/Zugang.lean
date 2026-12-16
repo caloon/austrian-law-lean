@@ -146,6 +146,8 @@ die dreiwertige Datenschutz-Wertung aus `IFG.Geheimhaltung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 22a Abs 2 B-VG, §§ 7, 9, 10, 13 Abs 4, 16 IFG, VfGH G136/2025, VwGH Ro 2026/09/0007 | `ohne_tatbestand_voller_zugang`, `gericht_kein_zugang`, `privat_formmangel`, `unzustaendig_wird_weitergeleitet`, `anhoerung_unterbleibt_nur_bei_grundrecht`, `entscheide_monoton`
+
 namespace AustrianLawLean.IFG.Zugang
 
 open Pflicht Geheimhaltung

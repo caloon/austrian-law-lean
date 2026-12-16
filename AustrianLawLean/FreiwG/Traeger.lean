@@ -96,6 +96,8 @@ für die Folgen in anderen Gesetzen: BVwG W213 2194699-1 (siehe `ZDG.Freiwillige
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 21, 24, 27 Z 8 FreiwG | `anerkennung_grenzen`, `widerruf_wenn_einsatzstellen_fehlen`, `zuwendung_nur_bei_vollem_taschengeld`, `anerkennung_gemeinnuetzig_monoton`
+
 namespace AustrianLawLean.FreiwG.Traeger
 
 open Grundlagen.Wertung FreiwG.Dienste
