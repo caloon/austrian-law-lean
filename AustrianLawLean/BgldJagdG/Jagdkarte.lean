@@ -82,8 +82,8 @@ Abgefragt: RIS-Suche nach „Jagdkarte Burgenland“, Vwgh (15. 12. 2026); die j
   Bestrafung“), sie kann aber auch die ganze Ziffer meinen; ein Gesetz, das Z 8 und Z 9 befristet, wird eine verabscheuungswürdige
   Tat kaum ohne Ende sperren, und Abs 2 spricht nur von der Mindestdauer. Das Modell entscheidet das nicht: Die Lesart, dass die Grenze für beide Fälle gilt, ist
   `z10ErsterFallMitDauer`, die Lesart, dass sie nur für den zweiten Fall gilt und der erste Fall ohne Ende ist, ist `z10ErsterFallUnbefristet`; `z10ErsterFall`
-  fasst beide mit `zusammen` (`ja`, wenn beide `ja`, `nein`, wenn beide `nein`, sonst `offen`). Innerhalb der ersten drei Jahre ist die
-  Antwort beider Lesarten gleich, danach gehen sie auseinander: `offen`, nie ein stilles „für immer“. Die Rechtssätze zu § 64 (Ro 2026/03/0016) äußern sich dazu nicht.
+  fasst beide mit `zusammen` (`ja`, wenn beide `ja`, `nein`, wenn beide `nein`, sonst `offen`). Solange die festgesetzte Dauer, spätestens die
+  drei Jahre, nicht vorbei sind, ist die Antwort beider Lesarten gleich; danach gehen sie auseinander: `offen`, nie ein stilles „für immer“ (auch eine kürzere festgesetzte Dauer, etwa 24 von 30 Monaten, lässt sie schon vor Ablauf von drei Jahren auseinandergehen). Die Rechtssätze zu § 64 (Ro 2026/03/0016) äußern sich dazu nicht.
 * **Z 10, erster Fall: Bestrafung ist Tatsache, „verabscheuungswürdig“ ist Wertung (`z10_erst_nicht_verabscheuungswuerdig_ja`):** Ohne
   Bestrafung gibt es keinen Grund, was auch immer die Wertung sagt (`z10_ohne_bestrafung_ja`).
 * **Feststehender Grund schlägt offene Wertung (`verurteilung_schlaegt_offen`):** Eine rechtskräftige Verurteilung nach Z 8 in der
@@ -234,14 +234,16 @@ def gastkarteFestgestellt (b : Bewerber) : Bool := b.jagdkarteAnderesLand && b.h
 
 /-- § 62 Abs 3: Die beiden Gültigkeitsdauern der Jagdgastkarte. -/
 inductive Gastgeltung where
-  /-- 24 Stunden ab dem Zeitpunkt der Ausstellung durch die Jagdausübungsberechtigte oder den Jagdausübungsberechtigten. -/
+  /-- 24 Stunden ab dem Zeitpunkt der Ausstellung durch die Jagdausübungsberechtigte oder den Jagdausübungsberechtigten
+      (in `gastkarteGiltNoch` zählt die Eingabe vollendete Stunden). -/
   | stunden24
-  /-- Ein Monat, gerechnet vom Tag der Ausfolgung an den Jagdgast. -/
+  /-- Ein Monat, gerechnet vom Tag der Ausfolgung an den Jagdgast (in `gastkarteGiltNoch` zählt die Eingabe vollendete Monate; zur Zählung
+      am Jahrestag und am Monatsende siehe `Grundlagen.Hoechstdauer`). -/
   | einMonat
   deriving DecidableEq, Repr
 
 /-- § 62 Abs 3: Gilt die Jagdgastkarte noch? Eingabe `vergangen`: bei `stunden24` die vollendeten Stunden seit der Ausstellung, bei
-    `einMonat` die vollendeten Monate seit dem Tag der Ausfolgung (die Einheit hängt von der Art ab). Das Land Burgenland als Geltungsgebiet
+    `einMonat` die vollendeten Monate seit dem Tag der Ausfolgung (die Einheit hängt von der Art ab, siehe `Gastgeltung`). Das Land Burgenland als Geltungsgebiet
     ist nicht modelliert. -/
 def gastkarteGiltNoch : Gastgeltung → Nat → Bool
   | .stunden24, vergangeneStunden => vergangeneStunden < 24
@@ -369,13 +371,15 @@ theorem z10_erst_in_der_frist_nein :
     ausstellbar { beispiel 30 with tierschutzBestraftErst := some (Lauf.mit 20 30), tierschutzVerabscheuungswuerdig := ja } = nein := by
   decide
 
-/-- § 64 Abs 1 Z 10, erster Fall, nach drei Jahren: Die beiden Lesarten gehen verschieden aus (mit Dauerklausel: keine Verweigerung,
-    ohne: Verweigerung ohne Ende), die Antwort ist `offen`, nicht „für immer“. Auch vorher, wenn keine Dauer festgesetzt ist, ist die Antwort `offen`. -/
+/-- § 64 Abs 1 Z 10, erster Fall, nach Ablauf der festgesetzten Dauer, spätestens nach drei Jahren: Die beiden Lesarten gehen verschieden aus (mit
+    Dauerklausel: keine Verweigerung, ohne: Verweigerung ohne Ende), die Antwort ist `offen`, nicht „für immer“. Auch vorher, wenn keine Dauer
+    festgesetzt ist, ist die Antwort `offen`; ebenso bei einer kürzer festgesetzten Dauer, die vorbei ist (30 von 24 Monaten). -/
 theorem z10_erst_lesarten_offen :
     z10ErsterFallMitDauer (some (Lauf.ohne 40)) = nein ∧
     z10ErsterFallUnbefristet (some (Lauf.ohne 40)) = ja ∧
     ausstellbar { beispiel 30 with tierschutzBestraftErst := some (Lauf.ohne 40), tierschutzVerabscheuungswuerdig := ja } = offen ∧
-    ausstellbar { beispiel 30 with tierschutzBestraftErst := some (Lauf.ohne 18), tierschutzVerabscheuungswuerdig := ja } = offen := by
+    ausstellbar { beispiel 30 with tierschutzBestraftErst := some (Lauf.ohne 18), tierschutzVerabscheuungswuerdig := ja } = offen ∧
+    ausstellbar { beispiel 30 with tierschutzBestraftErst := some (Lauf.mit 30 24), tierschutzVerabscheuungswuerdig := ja } = offen := by
   decide
 
 /-- § 64 Abs 1 Z 10, erster Fall: Ist die Übertretung nicht verabscheuungswürdig, gibt es keinen Grund (auch bei einer Bestrafung);

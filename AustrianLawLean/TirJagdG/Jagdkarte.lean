@@ -82,9 +82,10 @@ Spanne nicht: Die Felder der lit b, d, e und f sind Läufe (`Lauf`) mit den voll
 Behörde bemessenen Dauer; das Modell rechnet kein Datum. Im ersten Jahr verweigert die Karte immer („mindestens für ein Jahr“), nach der Obergrenze nie
 mehr, dazwischen entscheidet die bemessene Dauer, und ohne sie ist die Antwort `offen`. Eine bemessene Dauer außerhalb der Spanne zählt als
 Untergrenze oder Obergrenze.
-Lesart: Die Einziehung nach § 29 Abs 2 folgt einem Mangel nach § 28 oder einem Grund nach Abs 1 (`einzuziehen`); dort rechnet das Gesetz die
-Dauer ab Rechtskraft der Entscheidung über die Ungültigerklärung und Einziehung (Abs 2 Satz 2), und die Zeit seit diesem Zeitpunkt gibt der
-Aufrufer in `vergangen` ein.
+Die Einziehung nach § 29 Abs 2 folgt einem Mangel nach § 28 oder dem Vorliegen eines Grundes nach Abs 1 (`einzuziehen`), ohne Spanne und ohne
+Geringfügigkeitsklausel (Abs 2 verweist nicht darauf). Die Dauer nach lit b, d, e, f rechnet das Gesetz erst ab Rechtskraft der Entscheidung über
+die Ungültigerklärung und Einziehung (Abs 2 Satz 2); dafür gibt es `ausstellbarNachEinziehung` mit der Zeit seit der Einziehung als eigenem
+Parameter. `Lauf.vergangen` bei den Feldern der lit b, d, e, f hat sonst nur die Bedeutung: seit Rechtskraft der zugrunde liegenden Entscheidung.
 
 ## Nicht modelliert
 
@@ -195,9 +196,32 @@ def verweigert (b : Bewerber) : Wertung := oder (grundA b) (oder (grundC b) (gru
     Voraussetzung nach § 28 fest, ist das Ergebnis `nein`. -/
 def ausstellbar (b : Bewerber) : Wertung := und (ofBool (voraussetzungen b)) (nicht (verweigert b))
 
-/-- § 29 Abs 2: Fehlt nach der Ausstellung eine Voraussetzung nach § 28 oder tritt ein Grund nach Abs 1 ein, ist die Karte für
-    ungültig zu erklären und einzuziehen (`ja`, wenn ein Mangel feststeht). -/
-def einzuziehen (b : Bewerber) : Wertung := oder (ofBool (!voraussetzungen b)) (verweigert b)
+/-- § 29 Abs 2 Satz 1: Fehlt nach der Ausstellung eine Voraussetzung nach § 28 oder ist eine der im Abs 1 angeführten Tatsachen eingetreten,
+    ist die Karte für ungültig zu erklären und einzuziehen (`ja`, wenn ein Mangel feststeht). Die Einziehung kennt keine Spanne und keine
+    Geringfügigkeitsklausel: Abs 1 letzter Satz betrifft nur die Ausstellung („nicht zu versagen“), und die Dauer nach lit b, d, e, f bemisst
+    sich erst ab der Einziehung (Abs 2 Satz 2, `ausstellbarNachEinziehung`). Daher zählt hier nur, dass der Tatbestand vorliegt (`Option.isSome`),
+    nicht die Zeit seit der Rechtskraft der zugrunde liegenden Entscheidung. -/
+def einzuziehen (b : Bewerber) : Wertung :=
+  oder (ofBool (!voraussetzungen b))
+    (oder (grundA b)
+      (oder (grundC b)
+        (ofBool (b.wiederholtJagdUebertretung.isSome || b.eingriffFremdesJagdrecht.isSome || b.strengerVerweis.isSome
+          || b.auslandsEntzug.isSome))))
+
+/-- § 29 Abs 2 Satz 2: Nach der Einziehung beginnt die Dauer nach lit b, d, e, f mit der Rechtskraft der Entscheidung über die Ungültigerklärung
+    und Einziehung. Für die nächste Ausstellung zählt daher die Zeit seit dieser Entscheidung (`seitEinziehung`, vollendete Monate), nicht die
+    seit der Rechtskraft der ursprünglichen Entscheidung (diese Bedeutung hat `Lauf.vergangen` in `ausstellbar`). Die bemessene Dauer
+    (`festgesetzt`) bleibt. -/
+def mitEinziehungslauf (b : Bewerber) (seitEinziehung : Nat) : Bewerber :=
+  let neu : Option Lauf → Option Lauf := fun t => t.map fun l => { l with vergangen := seitEinziehung }
+  { b with wiederholtJagdUebertretung := neu b.wiederholtJagdUebertretung,
+           eingriffFremdesJagdrecht := neu b.eingriffFremdesJagdrecht,
+           strengerVerweis := neu b.strengerVerweis,
+           auslandsEntzug := neu b.auslandsEntzug }
+
+/-- § 29 Abs 1 und 2 Satz 2: Die Ausstellung nach einer Einziehung; die Dauer rechnet ab der Einziehung (`seitEinziehung`). -/
+def ausstellbarNachEinziehung (b : Bewerber) (seitEinziehung : Nat) : Wertung :=
+  ausstellbar (mitEinziehungslauf b seitEinziehung)
 
 /-- Musterperson für die Beispiele: alles erfüllt, keine Tatsache, Wertungen auf `nein` (kein Grund). -/
 def beispiel (lebensjahre : Nat) : Bewerber where
@@ -357,12 +381,37 @@ theorem einziehen_bei_mangel : einzuziehen { beispiel 30 with beitragEingezahlt 
   decide
 
 /-- § 29 Abs 2: Tritt nach der Ausstellung ein Grund nach Abs 1 ein, ist die Karte einzuziehen, auch wenn alle Voraussetzungen nach § 28
-    erfüllt sind (Waffenverbot, Eingriff in fremdes Jagdrecht innerhalb der Dauer); ohne Grund nicht (`nein`), bei offener Verlässlichkeit offen. -/
+    erfüllt sind (Waffenverbot, Eingriff in fremdes Jagdrecht); ohne Grund nicht (`nein`), bei offener Verlässlichkeit offen. -/
 theorem einziehen_bei_grund :
     einzuziehen { beispiel 30 with waffenverbot := true } = ja ∧
     einzuziehen { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.mit 6 24) } = ja ∧
     einzuziehen (beispiel 30) = nein ∧
     einzuziehen { beispiel 30 with unzuverlaessigWaffG := offen } = offen := by
+  decide
+
+/-- § 29 Abs 2: Jeder Tatbestand der lit b, d, e, f für sich und die abgesprochene Fähigkeit (lit c) genügen für die Einziehung. -/
+theorem einziehen_je_tatbestand :
+    einzuziehen { beispiel 30 with faehigkeitAbgesprochen := true } = ja ∧
+    einzuziehen { beispiel 30 with wiederholtJagdUebertretung := some (Lauf.ohne 0) } = ja ∧
+    einzuziehen { beispiel 30 with strengerVerweis := some (Lauf.ohne 0) } = ja ∧
+    einzuziehen { beispiel 30 with auslandsEntzug := some (Lauf.ohne 0) } = ja := by
+  decide
+
+/-- § 29 Abs 2: Die Einziehung hängt nicht an der Spanne und nicht an der Geringfügigkeit. Auch nach der Obergrenze (hier 100 Monate seit der
+    Rechtskraft des Urteils, lit d: sechs Jahre) und bei bejahter Geringfügigkeit ist einzuziehen, obwohl die Ausstellung dann nicht mehr
+    versagt würde. -/
+theorem einziehen_trotz_obergrenze :
+    einzuziehen { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.ohne 100) } = ja ∧
+    ausstellbar { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.ohne 100) } = ja ∧
+    einzuziehen { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.mit 6 24), geringfuegig := ja } = ja ∧
+    ausstellbar { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.mit 6 24), geringfuegig := ja } = ja := by
+  decide
+
+/-- § 29 Abs 2 Satz 2: Nach der Einziehung zählt die Zeit seit der Einziehung: Eine Karte, die wegen eines Eingriffs (lit d) eingezogen wurde, ist
+    nach 6 Monaten seit der Einziehung noch zu versagen, auch wenn das Urteil schon 100 Monate zurückliegt; nach 72 Monaten nicht mehr. -/
+theorem nach_einziehung_zaehlt_einziehung :
+    ausstellbarNachEinziehung { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.ohne 100) } 6 = nein ∧
+    ausstellbarNachEinziehung { beispiel 30 with eingriffFremdesJagdrecht := some (Lauf.ohne 100) } 72 = ja := by
   decide
 
 /-! ## Jagdgastkarte (§ 27a) -/

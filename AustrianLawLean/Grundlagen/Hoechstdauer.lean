@@ -26,7 +26,14 @@ im Bescheid fest; das Gesetz gibt nur die Grenzen vor. Eine solche Obergrenze is
   (`ohne_festsetzung_offen`); erst die Obergrenze beendet sie in jedem Fall (`nach_obergrenze_nein`).
 
 **Annahmen:** Die Untergrenze wirkt zwingend („mindestens“). Die Zeit seit Fristbeginn und die festgesetzte Dauer gibt der Aufrufer
-in vollendeten Monaten ein; das Modell rechnet kein Datum (Fristbeginn, Rechtskraft, Tilgungsfrist: Sache des Aufrufers).
+in vollendeten Monaten ein; das Modell rechnet kein Datum (Fristbeginn, Rechtskraft, Tilgungsfrist: Sache des Aufrufers). Lesart zur
+Zählung: Ein Monat ist vollendet, wenn der Tag des nächsten Monats mit derselben Zahl wie der Fristbeginn erreicht ist; am Jahrestag
+selbst sind die Monate also schon vollendet, und das Modell sagt dort „Frist vorbei“. Wird der Tag des Fristbeginns nicht mitgerechnet
+(„gerechnet vom Eintritt der Rechtskraft“), läuft die Frist erst am Ende dieses Tages ab; das Modell liegt dann bis zu einen Tag daneben, und
+am Monatsende kommt die Klemmung von `Datum.plusMonate` hinzu (31. 1. plus ein Monat ist der 28. 2.). Wo es auf den Tag ankommt, rechnet der
+Aufrufer mit `Datum.plusMonate` und gibt `vergangen` danach ein. Eine festgesetzte Dauer außerhalb der Spanne zählt als Untergrenze oder
+Obergrenze (Lesart: Der Aufrufer gibt die gesetzlich zulässige Dauer ein; ein rechtswidrig kürzerer oder längerer, rechtskräftiger Bescheid
+wird hier nicht als solcher abgebildet).
 
 ## Nicht modelliert
 
@@ -127,6 +134,19 @@ theorem ja_nur_vor_obergrenze (s : Spanne) (l : Lauf) (h : s.wirkt l = ja) : l.v
 
 /-- Ein Tatbestand, der nicht vorliegt, wirkt nicht, gleich wie die Spanne ist. -/
 theorem wirktBei_none (s : Spanne) : s.wirktBei none = nein := rfl
+
+/-- Die Umrechnung von Jahren in Monate: Untergrenze und Obergrenze sind zwölfmal die Jahre. -/
+theorem jahre_untergrenze (a b : Nat) : (Spanne.jahre a b).untergrenze = 12 * a := rfl
+
+/-- Die Umrechnung von Jahren in Monate: Obergrenze zwölfmal die Jahre. -/
+theorem jahre_obergrenze (a b : Nat) : (Spanne.jahre a b).obergrenze = 12 * b := rfl
+
+/-- Grenzfälle der Spanne ein bis drei Jahre: nach 11 Monaten wirkt die Frist (Untergrenze), nach 12 ohne Festsetzung offen; nach 35 Monaten
+    offen, nach 36 vorbei. -/
+theorem grenzfaelle_ein_bis_drei_jahre :
+    (Spanne.jahre 1 3).wirkt (Lauf.ohne 11) = ja ∧ (Spanne.jahre 1 3).wirkt (Lauf.ohne 12) = offen ∧
+    (Spanne.jahre 1 3).wirkt (Lauf.ohne 35) = offen ∧ (Spanne.jahre 1 3).wirkt (Lauf.ohne 36) = nein := by
+  decide
 
 /-- Beispiel: Spanne ein bis drei Jahre (12 bis 36 Monate). Nach 40 Monaten wirkt die Frist nicht mehr; nach 6 Monaten wirkt sie;
     nach 20 Monaten ohne festgesetzte Dauer ist es offen; mit festgesetzten 24 Monaten wirkt sie nach 20, nicht nach 24 Monaten. -/

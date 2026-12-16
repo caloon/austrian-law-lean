@@ -84,3 +84,23 @@ Tirol `grundC` hat weiterhin keinen gültigen Mutanten (Bool-Feld ohne Verknüpf
 * Rechtsprechung zur Reichweite der Dauerklausel in Burgenland Z 10 (keine gefunden; die beiden Rechtssätze zu § 64 betreffen Z 2) und zu Fristbeginn und Bemessung in Tirol und Vorarlberg.
 * Die Bemessung der Dauer innerhalb der Spanne und die Fristbeginne (Tilgungsfrist, Rechtskraft) im Einzelnen: Eingaben des Aufrufers.
 * Ob die Eingabe „vollendete Monate“ in jedem Fall mit dem Fristende des Gesetzes zusammenfällt (Tagesgenauigkeit).
+
+## Zweitlesung (Stand f3dcb816: 1× Klasse 1, 4× Klasse 3, 3× Klasse 4, alle umgesetzt)
+
+1. **Klasse 1, Vorarlberg `jagdkarteEntziehen`:** Der Jagdförderungsbeitrag (Abs 5) gehört nicht zu den Voraussetzungen des Abs 2; Abs 6 entzieht nur bei fehlenden
+   Voraussetzungen nach Abs 2 oder 3. Die Entziehung rechnet jetzt aus Eignung, Haftpflicht und Verlässlichkeit ohne Beitrag; Satz `ohne_beitrag_kein_entziehen`.
+   Die Gästejagdkarte hat `gaestejagdkarteEntziehen` (Verlässlichkeit, Haftpflicht; Satz `gast_entziehen`); dass Jagderlaubnis und Kartenzahl die Entziehung tragen, ist „Nicht modelliert“.
+2. **Tirol `einzuziehen`:** ohne Spanne und ohne Geringfügigkeit, nur das Vorliegen der Tatbestände (Abs 1) und die Mängel nach § 28. `Lauf.vergangen` hat in den Feldern nur
+   die Bedeutung „seit Rechtskraft der zugrunde liegenden Entscheidung“; für die Dauer ab Einziehung (Abs 2 Satz 2) gibt es `ausstellbarNachEinziehung` mit eigenem Parameter
+   (`mitEinziehungslauf`). Sätze `einziehen_trotz_obergrenze` (nach der Obergrenze und bei bejahter Geringfügigkeit ist trotzdem einzuziehen), `nach_einziehung_zaehlt_einziehung`, `einziehen_je_tatbestand`.
+3. **Hoechstdauer:** Zählung in vollendeten Monaten als Annahme ausgewiesen (Jahrestag, Tag des Fristbeginns, Klemmung am Monatsende, Verweis auf `Datum.plusMonate`);
+   ein `Datum`-gestützter Baustein ist nicht gebaut.
+4. **`Spanne.jahre`:** `jahre_untergrenze`, `jahre_obergrenze` (`rfl`) und `grenzfaelle_ein_bis_drei_jahre` (11/12, 35/36 Monate); Mutation Hoechstdauer: 16 gültig, 16 getötet.
+5. **Steiermark `entziehen`:** zwei Lesarten (Abs 1 allein: `verweigertAbs1`; mit Ermessen: `verweigert`), verbunden mit `zusammen`; bei bejahtem Ermessen ohne Grund nach Abs 1 `offen`
+   (`entziehen_ermessen_offen`); ohne Ermessen gleich der Verweigerung (`entziehen_wie_verweigern`).
+6. **Bgld Z 10 Kopf und Satz:** „solange die festgesetzte Dauer, spätestens die drei Jahre, nicht vorbei sind“; Beispiel 30 von 24 Monaten in `z10_erst_lesarten_offen`.
+7. **Annahme zum Bescheid außerhalb der Spanne** (rechtswidrig kürzer oder länger, rechtskräftig) steht im Kopf von `Hoechstdauer`.
+8. **Bgld `gastkarteGiltNoch`:** Einheit je Konstruktor von `Gastgeltung` dokumentiert (Stunden bzw. Monate).
+
+Mutation nach der Zweitlesung: Hoechstdauer 0, Vorarlberg 0, Steiermark 0 (nach Zusatzsatz `lit_d_e_je_fuer_sich`; verbleibend nur die kommutative Vertauschung in `entziehen`, gleichwertig), Tirol 2 gleichwertige
+(`spanneLitD`/`spanneLitE`, `spanneLitB`/`spanneLitF` mit gleichen Spannen).

@@ -84,7 +84,7 @@ Die Wertungen (lit c: Bedeutung der Gründe, lit d, e, Abs 2) entscheidet der Au
 Rechtskraft der letzten Bestrafung und, wenn bekannt, die bemessene Dauer; eine bemessene Dauer außerhalb der Spanne zählt als Untergrenze
 oder Obergrenze); die Fristen der lit f und g sind feste Dauern, die das Modell aus den vollendeten Monaten seit Fristbeginn rechnet (Beginn: Sache des Aufrufers). „Bis zum vollendeten 16. Lebensjahr“ (lit a) liest das Modell als
 die Lesart, dass vor Vollendung des 16. Lebensjahres verweigert wird, weil lit b mit „zwischen dem vollendeten 16. Lebensjahr“ beginnt (Lesart, ohne Rechtsprechung abgefragt).
-Die Entziehung nach § 42 folgt denselben Tatbeständen wie die Verweigerung.
+Die Entziehung nach § 42 folgt den Verweigerungsgründen des § 41 Abs 1; ob das Ermessen nach Abs 2 dazugehört, ist offen (zwei Lesarten, `entziehen`).
 
 ## Nicht modelliert
 
@@ -212,19 +212,24 @@ def strafGrund (b : Bewerber) : Wertung :=
 /-- § 41 lit c: Ein Sachwalter ist bestellt, und die Gründe sind für die Jagd von Bedeutung. Ohne Bestellung steht `nein` fest. -/
 def sachwalterGrund (b : Bewerber) : Wertung := und (ofBool b.sachwalterBestellt) b.sachwalterBedeutsam
 
-/-- § 41: Die Verweigerung. Feststehende Gründe (Alter, Strafe, Waffenverbot, Voraussetzung, Ausschluss) gehen vor; die Wertungen
-    (lit c, d, e und das Ermessen nach Abs 2) bleiben offen, wenn niemand sie entscheidet. -/
-def verweigert (b : Bewerber) : Wertung :=
+/-- § 41 Abs 1: Die zwingenden Verweigerungsgründe (ohne das Ermessen nach Abs 2). Feststehende Gründe (Alter, Strafe, Waffenverbot,
+    Voraussetzung, Ausschluss) gehen vor; die Wertungen (lit c, d, e) bleiben offen, wenn niemand sie entscheidet. -/
+def verweigertAbs1 (b : Bewerber) : Wertung :=
   oder (altersgrund b)
     (oder (strafGrund b)
       (oder (ofBool (b.waffenverbot || b.voraussetzungFehlt || b.landesjaegerschaftAusgeschlossen))
-        (oder (sachwalterGrund b) (oder b.gesundheitGefaehrdet (oder b.verhaltenGefahr b.ermessen)))))
+        (oder (sachwalterGrund b) (oder b.gesundheitGefaehrdet b.verhaltenGefahr))))
+
+/-- § 41: Die Verweigerung, Abs 1 und das Ermessen nach Abs 2 („kann“; Wertung `ermessen`). -/
+def verweigert (b : Bewerber) : Wertung := oder (verweigertAbs1 b) b.ermessen
 
 /-- § 37 Abs 4 und § 41: Die Jagdkarte darf ausgestellt werden (`ja`), darf nicht (`nein`) oder ist offen. -/
 def ausstellbar (b : Bewerber) : Wertung := und (ofBool b.pruefungOderBefreit) (nicht (verweigert b))
 
-/-- § 42 Satz 1: Die Entziehung folgt denselben Tatbeständen wie die Verweigerung. -/
-def entziehen (b : Bewerber) : Wertung := verweigert b
+/-- § 42 Satz 1: Die Entziehung ist zwingend, wenn „einer der Verweigerungsgründe des § 41 eintritt oder bekannt wird“. Ob die Kann-Bestimmung des
+    § 41 Abs 2 dazu zählt, sagt der Text nicht: Lesart 1 schließt sie aus (nur Abs 1), Lesart 2 nimmt sie auf (`verweigert`). Beide sind
+    verbunden (`zusammen`): Gehen sie verschieden aus, ist die Antwort `offen`. -/
+def entziehen (b : Bewerber) : Wertung := zusammen (verweigertAbs1 b) (verweigert b)
 
 /-- Musterperson: erwachsen, Prüfung bestanden, kein Grund; Wertungen auf `nein` bzw. wie angegeben. -/
 def beispiel (lebensjahre : Nat) : Bewerber where
@@ -251,7 +256,8 @@ theorem unter_sechzehn_nein (b : Bewerber) (h : b.lebensjahre < 16) : ausstellba
   have ha : altersgrund b = ja := by
     unfold altersgrund altersgrundAlternativ altersgrundKumulativ
     simp [h16, ofBool, zusammen]
-  have hv : verweigert b = ja := by unfold verweigert; simp [ha, oder]
+  have h1 : verweigertAbs1 b = ja := by unfold verweigertAbs1; simp [ha, oder]
+  have hv : verweigert b = ja := by unfold verweigert; rw [h1]; rfl
   unfold ausstellbar
   rw [hv]
   cases b.pruefungOderBefreit <;> rfl
@@ -346,6 +352,12 @@ theorem lit_c_sachwalter :
     ausstellbar { beispiel 30 with sachwalterBestellt := true, sachwalterBedeutsam := offen } = offen := by
   decide
 
+/-- § 41 lit d und e: Jede der beiden Wertungen genügt für sich (bejaht: `nein`). -/
+theorem lit_d_e_je_fuer_sich :
+    ausstellbar { beispiel 30 with gesundheitGefaehrdet := ja } = nein ∧
+    ausstellbar { beispiel 30 with verhaltenGefahr := ja } = nein := by
+  decide
+
 /-- § 41 Abs 2: Das Ermessen ist kein zwingender Grund; bei offenem Ermessen bleibt die Karte offen. -/
 theorem ermessen_offen : ausstellbar { beispiel 30 with ermessen := offen } = offen := by
   decide
@@ -365,8 +377,23 @@ theorem lit_j_k_nein :
     ausstellbar { beispiel 30 with landesjaegerschaftAusgeschlossen := true, gesundheitGefaehrdet := offen } = nein := by
   decide
 
-/-- § 42 Satz 1: Die Entziehung folgt denselben Tatbeständen wie die Verweigerung (Gleichheit, keine Frage der Entscheidung). -/
-theorem entziehen_wie_verweigern (b : Bewerber) : entziehen b = verweigert b := rfl
+/-- § 42 Satz 1: Ohne Ermessen (Abs 2 verneint) folgt die Entziehung denselben Tatbeständen wie die Verweigerung. -/
+theorem entziehen_wie_verweigern (b : Bewerber) (h : b.ermessen = nein) : entziehen b = verweigert b := by
+  have hv : verweigert b = verweigertAbs1 b := by
+    unfold verweigert
+    rw [h]
+    cases verweigertAbs1 b <;> rfl
+  unfold entziehen
+  rw [hv]
+  cases verweigertAbs1 b <;> rfl
+
+/-- § 42 Satz 1: Bejaht das Ermessen nach § 41 Abs 2 (und liegt kein Grund nach Abs 1 vor), ist die Entziehung `offen`, nicht `ja`: Ob Abs 2
+    ein „Verweigerungsgrund“ im Sinn des § 42 ist, sagt der Text nicht. Ein Grund nach Abs 1 entzieht in jedem Fall. -/
+theorem entziehen_ermessen_offen :
+    entziehen { beispiel 30 with ermessen := ja } = offen ∧
+    entziehen { beispiel 30 with ermessen := ja, waffenverbot := true } = ja ∧
+    entziehen (beispiel 30) = nein := by
+  decide
 
 /-! ## Jagdgastkarte (§ 39 Abs 2 und 3) -/
 

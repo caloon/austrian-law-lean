@@ -82,6 +82,7 @@ Zahl der im Jagdjahr schon ausgestellten Gästejagdkarten sind Tatsachen.
 ## Nicht modelliert
 
 * § 23 (Jagdgäste, Jagderlaubnis; nur als Tatsache `jagderlaubnis`), § 24 Abs 3 letzter Satz (Jagen nur in Begleitung) und § 24 Abs 4 (Jagdhaftpflichtversicherung im Einzelnen, Mindestversicherungssummen).
+* Die Entziehung der Gästejagdkarte ist nur mit Verlässlichkeit und Haftpflicht modelliert (`gaestejagdkarteEntziehen`); ob Jagderlaubnis und Zahl der Karten sie tragen, nicht.
 * § 24 Abs 7 und 8 (Mitführen, Mitteilung an andere Länder) und § 25 Abs 3 bis 10 (Jagdprüfungskommission, Wiederholung, Verordnung).
 * Die Entziehung im Verfahren (Bescheid, Rückgabe) und die Bemessung des Zeitpunkts im Bescheid (§ 26 Abs 3 Satz 2). Die festgesetzte Dauer
   gibt der Aufrufer als Eingabe an (`Lauf`).
@@ -180,10 +181,18 @@ def gaestejagdkarte (b : Bewerber) : Wertung :=
   und (ofBool (b.haftpflicht && b.beitragEntrichtet && b.jagderlaubnis && decide (b.gastkartenImJagdjahr < gastMaxProJahr)))
     (nicht (verlaesslichkeitMangelt b))
 
-/-- § 24 Abs 6: Die Jagdkarte ist zu entziehen (`ja`), wenn die Voraussetzungen nach Abs 2 nicht (mehr) erfüllt sind, nicht zu entziehen
-    (`nein`), wenn sie erfüllt sind, sonst `offen`. Die Entziehung folgt derselben Prüfung wie die Versagung; sie ist keine Strafe
-    (VwGH 99/03/0046). -/
-def jagdkarteEntziehen (b : Bewerber) : Wertung := nicht (jagdkarte b)
+/-- § 24 Abs 6: Die Jagdkarte ist zu entziehen (`ja`), wenn die Voraussetzungen nach Abs 2 (Eignung, Verlässlichkeit, Haftpflicht) nicht (mehr)
+    erfüllt sind, nicht zu entziehen (`nein`), wenn sie erfüllt sind, sonst `offen`. Der Jagdförderungsbeitrag (Abs 5, Aushändigung) gehört nicht
+    zu den Voraussetzungen des Abs 2; sein Fehlen führt nach Abs 5 zur Zurückweisung des Antrags, nicht zur Entziehung nach Abs 6. Die Entziehung
+    ist keine Strafe (VwGH 99/03/0046). -/
+def jagdkarteEntziehen (b : Bewerber) : Wertung :=
+  nicht (und (ofBool (b.eignung && b.haftpflicht)) (nicht (verlaesslichkeitMangelt b)))
+
+/-- § 24 Abs 6 mit Abs 3: Die Gästejagdkarte ist zu entziehen, wenn die Voraussetzungen nach Abs 3 (Verlässlichkeit, Haftpflicht) nicht (mehr) erfüllt
+    sind. Jagderlaubnis und Zahl der Karten im Jagdjahr (Abs 3 Satz 2 und 3) betreffen die Ausstellung; ob sie die Entziehung tragen, sagt Abs 6 nicht
+    ausdrücklich und ist hier nicht modelliert; der Beitrag (Abs 5) gehört nicht dazu. -/
+def gaestejagdkarteEntziehen (b : Bewerber) : Wertung :=
+  nicht (und (ofBool b.haftpflicht) (nicht (verlaesslichkeitMangelt b)))
 
 /-- § 24 Abs 2: Die Gültigkeit einer auszustellenden Jagdkarte ist zulässig, wenn sie ein bis sechs Jagdjahre beträgt. -/
 def jagdkarteDauerZulaessig (jagdjahre : Nat) : Bool := jahreMin ≤ jagdjahre && jagdjahre ≤ jahreMax
@@ -351,6 +360,22 @@ theorem entziehen_wie_versagen :
     jagdkarteEntziehen (beispiel 30) = nein ∧
     jagdkarteEntziehen { beispiel 30 with gesundheitMangel := offen } = offen ∧
     jagdkarteEntziehen { beispiel 30 with eignung := false } = ja := by
+  decide
+
+/-- § 24 Abs 5 und 6: Ohne Jagdförderungsbeitrag ist die Karte nicht auszuhändigen (Ausstellung `nein`), aber nicht aus diesem Grund zu entziehen. -/
+theorem ohne_beitrag_kein_entziehen :
+    jagdkarteEntziehen { beispiel 30 with beitragEntrichtet := false } = nein ∧
+    jagdkarte { beispiel 30 with beitragEntrichtet := false } = nein := by
+  decide
+
+/-- § 24 Abs 6 mit Abs 3: Die Gästejagdkarte ist bei fehlender Haftpflicht oder rechtskräftigem Waffenverbot zu entziehen, bei fehlendem Beitrag oder
+    fehlender Jagderlaubnis nicht aus diesem Grund. -/
+theorem gast_entziehen :
+    gaestejagdkarteEntziehen { beispiel 30 with haftpflicht := false } = ja ∧
+    gaestejagdkarteEntziehen { beispiel 30 with waffenverbotRechtskraeftig := true } = ja ∧
+    gaestejagdkarteEntziehen { beispiel 30 with beitragEntrichtet := false } = nein ∧
+    gaestejagdkarteEntziehen { beispiel 30 with jagderlaubnis := false } = nein ∧
+    gaestejagdkarteEntziehen { beispiel 30 with eignung := false } = nein := by
   decide
 
 end AustrianLawLean.VbgJagdG.Jagdkarte
