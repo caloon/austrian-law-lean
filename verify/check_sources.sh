@@ -182,6 +182,7 @@ sys.exit(1 if fehler else 0)
 PY
 # 7. Kernlogik-Gate (Regeln 3 und 4 im Kopf dieser Datei): verify/kernlogik.py, gleiche Fehlerausgabe und Exit-Konvention
 python3 verify/kernlogik.py || fail=1
+python3 verify/test_kernlogik.py || fail=1
 # 8. Richtlinien-Gate (offline, konzepte/bmf-richtlinien.md Abschnitt 5c): prüft quellen/richtlinien/ (Pflichtfelder,
 #    Abrufdatum nicht in der Zukunft, Alter >= 180 Tage als Warnung, status != geaendert/entfallen), Fundstellen
 #    `<Kürzel> Rz <Nr>` in Lean-Dateien gegen das Register und den Ratchet verify/richtlinien_bestand.json.
@@ -200,8 +201,10 @@ python3 verify/test_gesetzesgruppen.py || fail=1
 python3 verify/test_aufgaben.py || fail=1
 python3 verify/test_beitraege.py || fail=1
 # 12. Zwischenspeicher (offline): Werkzeuge schreiben im git worktree in den `.ris-cache` des Haupt-Checkouts, damit geholte
-#    RIS-Texte das Entfernen des Worktrees überleben (tools/zwischenspeicher.py).
+#    RIS-Texte das Entfernen des Worktrees überleben (tools/zwischenspeicher.py). Dazu Offline-Tests für tools/zitate.py und tools/cellar.py.
 python3 verify/test_zwischenspeicher.py || fail=1
+python3 verify/test_zitate.py || fail=1
+python3 verify/test_cellar.py || fail=1
 # 13. Merge-Treiber für stand/*.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag und Datei, Konflikte, Byte-Gleichheit
 #    (tools/merge_stand.py, eingerichtet mit tools/git_einrichten.sh).
 python3 verify/test_merge_stand.py || fail=1

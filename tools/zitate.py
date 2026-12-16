@@ -7,14 +7,21 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
 
 Für jede Datei werden alle zitierten Dokumentnummern (NOR… im Bundesrecht, LWI…, LNO… usw. im
 Landesrecht) gesammelt und deren Text einmal aus dem RIS geholt (Zwischenspeicher `.ris-cache/`,
-nicht im Repo). Zusätzlich werden alle passenden Stellen aus `quellen/richtlinien/*.json` geladen
-(über `dateien` oder die Register-ID im Quelltext, offline). Dann wird jedes Zitat in „…“ gesucht;
+nicht im Repo). Zusätzlich werden alle passenden Stellen aus `quellen/richtlinien/*.json` (über
+`dateien` oder die Register-ID im Quelltext, offline) sowie im Zwischenspeicher vorliegende
+Rechtssätze und Entscheidungen (`RS…`, `ECLI:AT:…`, `JJR_…`/`JJT_…`/`JWR_…`/`JWT_…`/`JFR_…`/`JFT_…`
+über `tools/rechtsprechung.py`, offline) geladen; diese Texte gelten nur zusätzlich zu mindestens einem
+Normtext (NOR…/L??…) oder Richtlinientext in der Datei. Fehlt der Text einer genannten Rechtsprechungs-
+Kennung im Zwischenspeicher, ist die Datei nicht prüfbar (sie wird übersprungen und gezählt). Dann wird jedes Zitat in „…“ gesucht;
 Auslassungen „[…]“ oder „…“ trennen Bruchstücke, die einzeln vorkommen müssen. Gemeldet werden
 Zitate (über 25 Zeichen), die in keinem der zitierten Dokumente der Datei stehen. Kürzere Zitate
-und Zitate aus Urteilen (die keine NOR-Nummer haben) prüft das Werkzeug nicht. Bindestriche
+und Zitate aus nicht zwischengespeicherten Entscheidungen prüft das Werkzeug nicht. Bindestriche
 innerhalb von Wörtern werden auf beiden Seiten entfernt, weil das RIS Silbentrennungen mitliefert
 („vorzuneh-men“). Eine Meldung bei einer Umschreibung in Anführungszeichen (kein Gesetzes- oder
 Richtlinienzitat) ist ein Fehlalarm.
+
+Geprüft wird nur die Form „…“ (Gesetzeswortlaut, ältere Module auch Rechtsprechung) gegen Normtexte und gespeicherte
+Rechtssatz-/Entscheidungstexte. Die Form »…« (Rechtsprechung, AGENTS.md) prüft weiter `tools/hinweise.py`.
 
 Mit `--offline` (für das Gate) fragt das Werkzeug das RIS nicht ab: Es liest nur den Zwischenspeicher (auch den des
 Haupt-Checkouts) und die Gesamtfassungen; ohne Dateiangabe prüft es alle Module. Dateien, für deren Dokumente kein
@@ -32,6 +39,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rechtsprechung  # noqa: E402
 import ris  # noqa: E402
 import zwischenspeicher  # noqa: E402
 
@@ -120,8 +128,77 @@ def richtlinien_texte(datei: Path, src: str, quellen_dir: Path | None = None) ->
     return texte
 
 
+_JUDIKATUR_ID_RE = re.compile(
+    r"ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]+|\bRS\d{7}\b|\b(?:JJR|JJT|JWR|JWT|JFR|JFT)_[A-Z0-9_]+\b"
+)
+
+
+def judikatur_texte(src: str, *, judikatur_dir: Path | None = None, fehlend: list[str] | None = None) -> list[str]:
+    """Lädt offline Volltexte aller in `src` genannten Rechtssätze und Entscheidungen aus dem Zwischenspeicher.
+
+    Erkennt `RS…`, `ECLI:AT:…` sowie RIS-Dokumentnummern (`JJR_…`, `JJT_…`, `JWR_…`, `JWT_…`, `JFR_…`, `JFT_…`).
+    Ohne Netz: Kennungen ohne gespeicherten Text werden in `fehlend` (falls angegeben) gesammelt; die Datei ist dann
+    nicht prüfbar.
+    """
+    kennungen = sorted(set(_JUDIKATUR_ID_RE.findall(src)))
+    if not kennungen:
+        return []
+
+    if judikatur_dir is not None:
+        dok_dir = judikatur_dir / "dok"
+        if not dok_dir.is_dir():
+            if fehlend is not None:
+                fehlend.extend(kennungen)
+            return []
+        idx: dict[str, dict] = {}
+        by_id: dict[str, dict] = {}
+        for p in sorted(dok_dir.glob("*.json")):
+            try:
+                e = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(e, dict) or not e.get("text"):
+                continue
+            if isinstance(e.get("id"), str):
+                by_id[e["id"]] = e
+            for r in e.get("rs", []):
+                if e.get("dokumenttyp") == "Rechtssatz" or r not in idx:
+                    idx[r] = e
+            if e.get("ecli"):
+                idx[e["ecli"]] = e
+        finde_dok = by_id.get
+    else:
+        idx = rechtsprechung.index()
+        finde_dok = rechtsprechung.dokument
+
+    texte: list[str] = []
+    gesehen: set[str] = set()
+    for k in kennungen:
+        e = idx.get(k)
+        if e is None:
+            rs_m = re.search(r"RS\d{7}", k)
+            if rs_m:
+                e = idx.get(rs_m.group(0))
+        if e is None:
+            e = finde_dok(k)
+        if not isinstance(e, dict) or not e.get("text"):
+            if fehlend is not None:
+                fehlend.append(k)
+            continue
+        dok_id = str(e.get("id") or k)
+        if dok_id in gesehen:
+            continue
+        gesehen.add(dok_id)
+        vt = rechtsprechung.volltext(e)
+        if vt.strip():
+            texte.append(vt)
+    return texte
+
+
 def norm(s: str) -> str:
-    s = s.replace(" ", " ").replace("–", "-").replace("‑", "-").replace("„", "").replace("“", "")
+    for alt, neu in (("\u00a0", " "), ("–", "-"), ("‑", "-"), ("„", ""), ("“", ""), ("”", ""),
+                     ("»", ""), ("«", ""), ("‚", ""), ("‘", ""), ('"', "")):
+        s = s.replace(alt, neu)
     s = re.sub(r"(\w)- ?(\w)", r"\1\2", s)  # Silbentrennung im RIS („vorzuneh-men“), beidseitig
     s = re.sub(r"\s+", " ", s).replace("Abs. ", "Abs ").replace("Z. ", "Z ").replace("lit. ", "lit ")
     # Leerraum an Tag-Grenzen des RIS („BGBl. Nr. 210/1958</a>, …“ ergibt „1958 ,“): vor Satzzeichen, nach Klammer auf
@@ -135,22 +212,32 @@ def norm(s: str) -> str:
     return s.strip().lower()
 
 
-def pruefen(datei: Path, *, quellen_dir: Path | None = None) -> int:
+def pruefen(datei: Path, *, quellen_dir: Path | None = None, judikatur_dir: Path | None = None) -> int:
     src = datei.read_text(encoding="utf-8")
     nummern = sorted(set(re.findall(r"(?:NOR|L[A-Z]{2})[0-9]{5,}", src)))
     rl_texte = richtlinien_texte(datei, src, quellen_dir=quellen_dir)
+    jud_fehlt: list[str] = []
+    jud_texte = judikatur_texte(src, judikatur_dir=judikatur_dir, fehlend=jud_fehlt)
+    # Rechtssatz- und Entscheidungstexte sind nur ein Zusatz: Eine Datei ohne NOR-/L??-Nummer und ohne Richtlinientext
+    # zitiert ihre Gesetze auf anderem Weg (z. B. über die Gesetzesnummer); ihre Zitate lassen sich nicht prüfen.
     if not nummern and not rl_texte:
         return 0
     texte = [text(n) for n in nummern]
     if OFFLINE and any(n in NICHT_PRUEFBAR for n in nummern):
         return 0  # ohne alle Texte der Datei lässt sich nicht sagen, ob ein Zitat fehlt
-    alles = norm(" || ".join(texte + rl_texte))
-    hinweis = (
-        "nicht im RIS-Text gefunden (auch nicht im Richtlinienregister)"
-        if rl_texte
-        else "nicht im RIS-Text gefunden"
-    )
+    if jud_fehlt:
+        NICHT_PRUEFBAR.update(jud_fehlt)  # nie still: fehlende Rechtsprechungstexte werden vermerkt (die Datei bleibt prüfbar, ihr Normtext liegt vor)
+    alles = norm(" || ".join(texte + rl_texte + jud_texte))
+    if rl_texte and jud_texte:
+        hinweis = "nicht im RIS-Text gefunden (auch nicht im Richtlinienregister oder in gespeicherter Rechtsprechung)"
+    elif rl_texte:
+        hinweis = "nicht im RIS-Text gefunden (auch nicht im Richtlinienregister)"
+    elif jud_texte:
+        hinweis = "nicht im RIS-Text gefunden (auch nicht in gespeicherter Rechtsprechung)"
+    else:
+        hinweis = "nicht im RIS-Text gefunden"
     fehler = 0
+    meldungen: list[str] = []
     for m in re.finditer(r"„(.+?)“", src, re.S):
         q = re.sub(r"\s*(--|///|/--|-/)\s*", " ", m.group(1))
         if len(q) <= 25:
@@ -159,8 +246,10 @@ def pruefen(datei: Path, *, quellen_dir: Path | None = None) -> int:
         schlecht = [x for x in stuecke if norm(x).strip(" .,;") not in alles]
         if schlecht:
             zeile = src[:m.start()].count("\n") + 1
-            print(f"{datei}:{zeile}: {hinweis}: {q[:160]!r}")
             fehler += 1
+            meldungen.append(f"{datei}:{zeile}: {hinweis}: {q[:160]!r}")
+    for m_ in meldungen:
+        print(m_)
     return fehler
 
 
