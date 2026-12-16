@@ -1219,6 +1219,7 @@ import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
+import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.Landesverfassungen
@@ -1632,6 +1633,8 @@ import AustrianLawLean.LandesAbg.Verwaltungsabgaben
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.Windkraft
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
+import AustrianLawLean.Landespolizeistrafrecht.Rahmen
+import AustrianLawLean.Landespolizeistrafrecht.Vergleich
 import AustrianLawLean.Landesverfassung.Aufloesung
 import AustrianLawLean.Landesverfassung.Organe
 import AustrianLawLean.Landesverfassung.Tabelle
@@ -1773,6 +1776,7 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeLBG.Fristen
+import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
@@ -2067,6 +2071,7 @@ import AustrianLawLean.StGG.Volksstaemme
 import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
+import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkJagdG.Jagdkarte
@@ -2457,6 +2462,7 @@ import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
 import AustrianLawLean.WKlG.Bebauung
 import AustrianLawLean.WKlG.Verfahren
+import AustrianLawLean.WLSG.Strafrahmen
 import AustrianLawLean.WMG.Anrechnung
 import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WMG.Mietbeihilfe
