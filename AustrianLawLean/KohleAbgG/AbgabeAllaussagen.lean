@@ -38,6 +38,8 @@ Wie in `Abgabe` (Erhebung, Jahresausgleich nach § 6 Abs 2, Vergütung); der Jah
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6 KohleAbgG (Sätze für alle Mengen) | `abgabe_cent`, `abgabe_gerundet_gleich_abgerundet`, `abgabe_add`, `zuEntrichten_abgabe_null_gdw`, `zuEntrichten_superadditiv`, `ausfall_hoechstens`, `ausfall_kohle_hoechstens`, `ausfall_jahr_hoechstens`
+
 namespace AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 
 open Energieabgaben.Gemeinsam

@@ -1052,6 +1052,7 @@ import AustrianLawLean.FLAG.Freiwilligendienst
 import AustrianLawLean.FLAG.Kalender
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
+import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
 import AustrianLawLean.FlugAbgG.Schuld
 import AustrianLawLean.FMedG.Spende
 import AustrianLawLean.FMedG.Verfahren
@@ -1151,6 +1152,7 @@ import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.Fischerei
+import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
@@ -1204,6 +1206,7 @@ import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.Koerperverletzung
+import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.Konsumentenschutz
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.Kraftstoff
@@ -1302,6 +1305,7 @@ import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.Urlaubskarenz
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
+import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.Fragen.VersammlungUndVerein
@@ -1377,6 +1381,7 @@ import AustrianLawLean.GemeindeAbg.Hundeabgabe
 import AustrianLawLean.GemeindeAbg.Kanal
 import AustrianLawLean.GemeindeAbg.Parkabgabe
 import AustrianLawLean.GemeindeAbg.Vergnuegungssteuer
+import AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen
 import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
 import AustrianLawLean.GenG.Genossenschaft
@@ -1559,6 +1564,7 @@ import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
+import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
@@ -2122,6 +2128,7 @@ import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.TNRSG.Rauchverbot
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
+import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
 import AustrianLawLean.TSchG.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei

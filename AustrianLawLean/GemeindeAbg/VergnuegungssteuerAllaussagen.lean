@@ -44,6 +44,8 @@ Wie in `GemeindeAbg.Vergnuegungssteuer`. Insbesondere keine Aussage über die Fr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Vergnügungssteuer der Gemeinden: Allaussagen zur Rundung auf 10 Cent (Salzburg § 7 Abs 4), zu Freikarten (Salzburg § 9 Abs 2: mehr ausgegebene Karten können weniger Karten in der Bemessung ergeben), zum Kartenpreis und zur Flächenabgabe | `runde10_gesetz`, `runde10_abstand`, `sbg_karten_nicht_monoton`, `sbg_karten_fast_monoton`, `sbg_karten_mindestens_sieben_zehntel`, `kartenpreis_abstand`, `flaechenabgabe_monoton`, `flaechenabgabe_sbg_hoechstens`
+
 namespace AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen
 
 open AustrianLawLean.GemeindeAbg.Vergnuegungssteuer

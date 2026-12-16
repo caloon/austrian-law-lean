@@ -7,6 +7,8 @@ Beispielfragen an `KohleAbgG.AbgabeAllaussagen`. Die Antworten gelten im Modell 
 7. Dezember 2026. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: KohleAbgG: drei Fragen (900 kg im Monat, Rundung bei Aufteilung, Jahr knapp unter der Grenze) | `frage_neunhundert_kilo`, `frage_rundung_aufteilung`, `frage_jahr_knapp_unter_grenze`
+
 namespace AustrianLawLean.Fragen.Kohleabgabe
 
 open Energieabgaben.Gemeinsam

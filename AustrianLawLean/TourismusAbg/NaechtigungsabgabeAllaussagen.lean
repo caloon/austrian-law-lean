@@ -71,6 +71,8 @@ Wie in `Naechtigungsabgabe.lean` (Kurabgaben, Pauschalen außer Kärnten und Ste
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Ergänzung zu `TourismusAbg/Naechtigungsabgabe.lean` (Tir. AufenthaltsabgabeG 2003 § 6, K-AAG § 3, Sbg. NAG § 5, Vbg. TourismusG § 16, Wr. TourismusförderungsG § 14); keine Rechtsprechung | `satz_monoton_in_fassung`, `tirol_rahmen`, `salzburg_rahmen_c`, `kalenderjahr_nie_strenger`, `unterVollendetem_gdw`, `noe_befreit_dann_tirol`, `wienOrtstaxe_erhoehung`, `wienOrtstaxe_teilen`, `summe_linear_in_naechten`, `kaerntenPauschale_stufen`
+
 namespace AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 
 open AustrianLawLean.Grundlagen
