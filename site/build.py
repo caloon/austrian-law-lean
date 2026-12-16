@@ -2048,6 +2048,7 @@ def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
             "modul_name": modul_name, "modul_seite": f"pruefungen/{datei_slug(datei)}.html",
             "anzahl_berichte": ZAHLWORT.get(anzahl, f"{anzahl} Prüfberichte"),
             "einleitung": abschnitte["einleitung"], "gesetze": abschnitte["gesetze"],
+            "formular_ueberschrift": s.get("formular_ueberschrift", "Das Dokument, wie die Parteien es lesen"),
             "formular_text": abschnitte["formular_text"], "lean_text": abschnitte["lean_text"],
             "nachwort": abschnitte.get("nachwort", ""),
             "berichte": "\n\n".join(f"### {titel}\n\n" + (abschnitte.get(f"bericht_{i}", "") + "\n\n").lstrip()
