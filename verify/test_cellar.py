@@ -200,6 +200,14 @@ class TestCellarOffline(unittest.TestCase):
         self.assertEqual(aufrufe, ["application/xhtml+xml", "text/html"])
         self.assertIn("GERICHTSHOFS", roh)
 
+    def test_plausibel_nach_sektor(self) -> None:
+        """Wörter aus dem Entscheidungskopf zählen nur bei Rechtsprechung (Sektor 6), nicht bei Rechtsakten."""
+        fehlerseite = "We are sorry. In order to continue, please enable cookies."
+        self.assertFalse(cellar.plausibel("32003L0088", fehlerseite))
+        self.assertTrue(cellar.plausibel("32003L0088", "Artikel 1 Gegenstand"))
+        self.assertTrue(cellar.plausibel("62021CJ0570", "URTEIL DES GERICHTSHOFS"))
+        self.assertFalse(cellar.plausibel("62021CJ0570", "Seite nicht gefunden"))
+
 
 if __name__ == "__main__":
     unittest.main()
