@@ -13,7 +13,7 @@ dieses Modul zitiert keinen neuen Wortlaut und verändert keine Definition. Es t
   mindestens einem zugestellten Paket (`steuer_jeBestellung_eq`). Die Differenz ist genau 2 Euro mal die Zahl der Pakete, die über das erste Paket ihrer Bestellung hinausgehen (`steuer_ersparnis`, mit
   `steuer_jeBestellung_le` als Ungleichung für alle Listen). Beide Berechnungen führen genau dann zum selben Betrag, wenn keine Bestellung mehr als ein Paket umfasst (`steuer_gleich_gdw`).
   Eine Bestellung mit mehr als einem Paket macht die Wahl je Bestellung also stets billiger (`steuer_echt_billiger`).
-* **Erklärungszeitraum (§ 3 Abs 2 Satz 2):** Die Steuer ist über Bestellungen additiv (`steuer_append`): Wird die Bestellliste an beliebiger Stelle geteilt, ist die Summe der Teile die Steuer des Ganzen,
+* **Additivität (Folgerung aus der Definition der Steuer, kein eigener Gesetzessatz; Bezug § 3 Abs 2 Satz 2):** Die Steuer ist über Bestellungen additiv (`steuer_append`): Wird die Bestellliste an beliebiger Stelle geteilt, ist die Summe der Teile die Steuer des Ganzen,
   in beiden Berechnungen. Bestellungen ohne zugestelltes Paket ändern nichts (`steuer_null_bestellung`).
 * **Schwelle (§ 2 Abs 4):** Die Eigenschaft „Versandhändler“ hängt für alle Beträge nur von der Summe aus eigenen und unterstützten Umsätzen ab, nicht von deren Aufteilung (`versandhaendler_nur_summe`), und
   ist genau dann gegeben, wenn Versandhandelsumsätze ausgeführt werden und die Summe die 100 Millionen Euro übersteigt (`versandhaendler_gdw`). Der Wechsel geschieht bei genau einem Cent (`versandhaendler_kipp`).
@@ -106,7 +106,7 @@ example : zusatzPakete [1, 3, 2] = 3 ∧ steuer .jePaket [1, 3, 2] = steuer .jeB
 example : steuer .jeBestellung [2, 1] < steuer .jePaket [2, 1] :=
   steuer_echt_billiger _ ⟨2, by simp, by omega⟩
 
-/-! ## Erklärungszeitraum: Additivität -/
+/-! ## Additivität (folgt aus der Definition; Bezug § 3 Abs 2 Satz 2) -/
 
 /-- Die Steuer ist in beiden Berechnungen über die Bestellliste additiv. -/
 theorem steuer_append (b : Berechnung) (p q : List Nat) : steuer b (p ++ q) = steuer b p + steuer b q := by

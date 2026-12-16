@@ -22,7 +22,7 @@ können die bis zum 31. Dezember eines Jahres geltenden Werte weiter angewendet 
   Malusgrenze** nie über 31 % und erreicht den Höchststeuersatz dort nie (`satzPkw_unter_malusgrenze`).
 * **Pkw-Steuer:** wächst mit der Bemessungsgrundlage (`steuerPkw_monoton_bmg`); ist genau dann null, wenn Satzbetrag und Malus zusammen höchstens den Abzugsposten
   von 350 Euro ergeben (`steuerPkw_null_gdw`), unter der Malusgrenze genau bei `Bemessungsgrundlage · Satz < 3 500 100` (`steuerPkw_null_gdw_ohne_malus`); jedes
-  weitere g/km über der Malusgrenze kostet mindestens den Malusbetrag (`steuerPkw_malus_je_gramm`); die Steuer übersteigt nie Satzbetrag plus Malus
+  weitere g/km über der Malusgrenze kostet mindestens den Malusbetrag, sofern schon Steuer anfällt (`steuerPkw_malus_je_gramm`, Hypothese `0 < Steuer`); die Steuer übersteigt nie Satzbetrag plus Malus
   (`steuerPkw_hoechstens`).
 * **Krafträder mit CO2-Wert:** Satz null genau bis `Abzugsbetrag + 1` (`satzKraftrad_null_gdw`), Höchstsatz 30 % genau ab `Abzugsbetrag + 118` (`satzKraftrad_dreissig_gdw`);
   jedes g/km über 150 kostet mindestens 20 Euro mehr (`steuerKraftrad_je_gramm`).
@@ -47,7 +47,7 @@ Modell (Rechnung mit ganzen Zahlen), keine Rechtsprechungssätze.
   höchstens 31 %; das Dach wirkt nur weit über der Malusgrenze. Gilt für die angewendeten Werte des Modells, nicht für Jahre mit anderen Schritten (2022, 2023). Die 31 % sind nur eine Schranke für alle Jahre; tatsächlich erreicht werden sie erst am Rand des Modells (2056, Abzugsbetrag 1); 2026 sind es 13 %. Ab 2057 gilt die Schranke nur, weil die `Nat`-Subtraktion den Abzugsbetrag bei null abschneidet (ohne Abschneiden wären es 2058 schon 32 %).
 * **Die 350 Euro Abzugsposten machen die Steuer bei kleinem Satz zur Schwelle** (`steuerPkw_null_gdw_ohne_malus`): Bei 1 % Satz ist die Steuer null bis zu einer Bemessungsgrundlage von
   35 000,99 Euro und ab 35 001,00 Euro 1 Cent (`steuerPkw_schwelle_beispiel`).
-* **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sobald überhaupt Steuer anfällt; steigt dabei der
+* **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sofern schon Steuer anfällt (Hypothese `0 < Steuer` des Satzes; bei null Steuer verschwindet der Malus im Abzugsposten, z. B. 155 g/km bei 2 692,30 Euro: Steuer 0, 156 g/km: 79,99 Euro); steigt dabei der
   Satz, kommt dessen Anteil hinzu (Beispiel `steuerPkw_malus_beispiel`: 80 Euro Unterschied zwischen 180 und 181 g/km bei 30 000 Euro Bemessungsgrundlage, Satz in beiden Fällen 18 %).
 * **Das Modell hat einen Rand im Jahr 2057** (`abzugPkw_ab_2057_null`): Der Abzugsbetrag sinkt jährlich um 3 (Abs 7), die Subtraktion in `Nat` schneidet bei null ab. Abs 7 nennt kein Ende der
   Absenkung und sagt nicht, was bei null geschieht; das Abschneiden bei null ist eine Annahme des Modells, es ist dort **nicht** als Gesetzesaussage zu lesen.
