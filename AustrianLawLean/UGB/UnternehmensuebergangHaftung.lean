@@ -47,22 +47,22 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38 (15 Tr
 
 ## Spannungen
 
-### Der Haftungsausschluss muss „beim Unternehmensübergang“ eingetragen werden: ein enger zeitlicher Zusammenhang genügt, ein Monat ist die Grenze
+### Der Haftungsausschluss muss „beim Unternehmensübergang“ eingetragen werden: ein enger zeitlicher Zusammenhang genügt, bei einem Monat wird er in der Literatur verneint
 **Art:** Höchstgericht
 
 **Wortlaut:** § 38 Abs 4 Satz 3 UGB (NOR40165275): „Eine davon abweichende Vereinbarung über die Haftung ist einem Dritten gegenüber nur wirksam, wenn sie beim Unternehmensübergang in das Firmenbuch eingetragen, auf verkehrsübliche Weise bekannt gemacht oder dem Dritten vom Veräußerer oder vom Erwerber mitgeteilt wurde.“
 
 **Rechtsprechung:** OGH RS0127524 (6Ob242/11y u. a., 2019-12-31): »Nach herrschender Auffassung reicht dabei zwar ein enger zeitlicher Zusammenhang aus.« und »Ein derartiger enger zeitlicher Zusammenhang wird in der Literatur bereits bei Ablauf eines Monats seit dem Unternehmensübergang verneint.« OGH RS0132820 (6Ob79/19i, 2019-08-29): »Ein derartiger enger zeitlicher Zusammenhang kann aber auch dann verneint werden, wenn sich die Verspätung aus einem – aufgrund eines Verbesserungsauftrags – längeren Firmenbuchverfahren zur Bewilligung der Eintragung des Haftungsausschlusses ergibt.«
 
-**Modell:** `beimUebergangEingetragen` rechnet den Wortlaut (am Tag des Übergangs: `ja`), die Rechtsprechung (innerhalb des Monats nach einer Wertung des Zusammenhangs, bei Verbesserungsauftrag nicht über `offen` hinaus; nach dem Monat `nein`; am Tag, der dem Übergang nach Monaten entspricht, `offen`); `eintragung_beim_uebergang_beispiele` zeigt die Grenzen. Der Monat ist eine Höchstgrenze und wird nicht auf einen Werktag verschoben (kein Beginn einer Handlungsfrist).
+**Modell:** `beimUebergangEingetragen` rechnet den Wortlaut (am Tag des Übergangs: `ja`), die Rechtsprechung (innerhalb des Monats nach einer Wertung des Zusammenhangs, bei Verbesserungsauftrag nicht über `offen` hinaus; ab dem Tag, der dem Übergang nach einem Monat entspricht, `offen`: Lehrmeinung, kein Holding); `eintragung_beim_uebergang_beispiele` zeigt die Grenzen. Der Monat ist eine Höchstgrenze und wird nicht auf einen Werktag verschoben (kein Beginn einer Handlungsfrist). Der Zeitbezug „beim Unternehmensübergang“ steht im Wortlaut vor allen drei Alternativen (Eintragung, Bekanntmachung, Mitteilung); die Rechtsprechung behandelt nur die Eintragung. Das Modell liest ihn für alle drei: `verkehrsueblichBekanntGemacht` und `demDrittenMitgeteilt` bedeuten „beim Übergang“, den Zeitbezug wendet der Aufrufer an. Der Monat nach dem Übergang ist eine berichtete Lehrmeinung, deshalb dort `offen` statt `nein`.
 
 **Wortlautfragen (ohne Rechtsprechung):**
 * § 38 Abs 2 Satz 1 verlangt den Hinweis auf das Widerspruchsrecht in der Mitteilung, sagt aber nicht, ob die Frist von drei Monaten ohne den Hinweis läuft. Das Modell gibt dann nach dem rechnerischen Ende `offen` statt `nein` (`widerspruchMoeglich`).
 * § 38 Abs 2 Satz 1 nennt keine Regel für ein Fristende an einem freien Tag; das Modell rechnet das rechnerische und das nach `Fristende.Regel.zivilrecht` verschobene Ende und gibt dazwischen `offen` (`widerspruch_fristgrenzen`).
-* § 39 Satz 1 („vor Ablauf von fünf Jahren nach dem Unternehmensübergang fällig“): Ob der Tag, der dem Übergang nach fünf Jahren entspricht, noch dazu gehört, sagt der Text nicht; das Modell gibt dort `offen` (`veraeussererHaftetFuerFaelligkeit`, `veraeusserer_haftung_grenzen`). Die Fünfjahresgrenze ist eine Höchstgrenze und wird nicht verschoben.
+* § 39 Satz 1 („vor Ablauf von fünf Jahren nach dem Unternehmensübergang fällig“) und § 10 Abs 1b (zumindest einen Monat lang) nennen den Endtag nicht; das Modell rechnet einheitlich nach § 902 Abs 2 ABGB: Die Frist endet mit Ablauf des Tages, der dem Ereignistag nach Jahren oder Monaten entspricht, dieser Tag zählt noch dazu (`veraeussererHaftetFuerFaelligkeit`, `veraeusserer_haftung_grenzen`). Ob der Übergang innerhalb des Tages einen früheren Schluss rechtfertigt, sagt der Text nicht; das Modell zieht diesen Schluss nicht. Die Fünfjahresgrenze ist eine Höchstgrenze und wird nicht auf einen Werktag verschoben. Übernimmt der Erwerber nicht, begrenzt § 39 die Veräußererhaftung nicht (Ergebnis `offen`).
 * § 39 Satz 2 („längstens jedoch in drei Jahren“) nennt den Beginn der Dreijahresgrenze nicht; das Modell rechnet nur ihre Länge (`hoechstverjaehrungMonate`).
 * § 40 Abs 2 Satz 1 („spätestens drei Monate nach Einantwortung“) nennt keine Regel für ein Ende an einem freien Tag; wie beim Widerspruch rechnet das Modell beide Enden (`erbeEinstellungRechtzeitig`).
-* § 40 Abs 2 Satz 2 („oder“ zwischen Bestellung eines gesetzlichen Vertreters und Eintritt der Geschäftsfähigkeit): Das Modell nimmt das Ereignis, das tatsächlich eintritt (Eingabe `ereignis`), nicht beide.
+* § 40 Abs 2 Satz 2 („oder“ zwischen Bestellung eines gesetzlichen Vertreters und Eintritt der Geschäftsfähigkeit): Das Modell nimmt das Ereignis, das tatsächlich eintritt (Feld `ereignis` von `Vertretung.ohneVertreter`), nicht beide.
 
 ## Befunde
 
@@ -80,9 +80,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38 (15 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 126 Mutanten, 118 gültig, 117 getötet, 1 überlebt, 8 ungültig (Fehler in einer Definition).
-* Überlebender: `erbeHaftetUnbeschraenkt`, Argumente von `Wertung.oder` vertauscht: Vertauschen der Argumente eines kommutativen Kleene-Operators (`Wertung.und`/`Wertung.oder`) ergibt dieselbe Funktion; gleichwertiger Mutant.
-* Frühere Überlebende (`istNutzungsuebergang` für Leihe, Fruchtnießung, Gebrauchsrecht; Monatszahl in `erbeEinstellungRechtzeitig` bei vorangehendem Ereignis) sind durch `nutzungsuebergang_beispiele` und zusätzliche Beispiele in `erbe_frist_grenzen` (Ereignis vor der Einantwortung, `max` wählt die Einantwortung) getötet; Handmutanten GETÖTET.
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 118 Mutanten, 112 gültig, 111 getötet, 1 überlebt, 6 ungültig (Fehler in einer Definition).
+* Überlebender: `erbeHaftetUnbeschraenkt`, Argumente von `Wertung.oder` vertauscht: Vertauschen der Argumente eines kommutativen Operators ergibt dieselbe Funktion: gleichwertiger Mutant.
+* Definitionen ohne gültigen Mutanten: `sicherheitBleibtAufrecht` und `veraeussererHaftetFortNachParagraph39` (delegieren an `satz2Und3Gelten`). Handmutanten (Ergebnis immer `none` bzw. immer `some true`; `satz2Und3Gelten .ausgenommen = some true`): alle GETÖTET durch `sicherheit_und_fortbestand`.
+* Das Vertauschen der Zeilen „nicht unternehmensbezogen“ und „abbedungen“ in `uebernahme` (Eigenmutant der Überprüfung) ist durch das neue Beispiel mit `anderesVereinbart = true` und nicht unternehmensbezogenem Rechtsverhältnis getötet.
 
 ## Nicht modelliert
 
@@ -176,15 +177,24 @@ def uebernahme (art : Erwerbsart) (erworbenUnterLebenden fortgefuehrt anderesVer
     | .ja => .ausgenommen
     | .offen => .offen
 
-/-- § 38 Abs 1 Satz 2: Für unternehmensbezogene Verbindlichkeiten des Veräußerers bestellte Sicherheiten bleiben aufrecht (`some true`), wenn Abs 1 anwendbar ist; sonst sagt die Vorschrift nichts (`none`).
-    @key p38/abs1/satz2 -/
-def sicherheitBleibtAufrecht (u : Uebernahme) : Option Bool :=
-  if u = .nichtAnwendbar then none else some true
+/-- Ob Satz 2 und 3 des § 38 Abs 1 gelten: Sie betreffen nur unternehmensbezogene Verbindlichkeiten, wenn Abs 1 anwendbar ist. Das steht bei `uebernommen` und `abbedungen` fest; bei `ausgenommen` (nicht
+    unternehmensbezogen oder höchstpersönlich), `offen` und `nichtAnwendbar` sagt die Vorschrift hier nichts (`none`; bei `ausgenommen` kann die Verbindlichkeit unternehmensbezogen sein, das Modell entscheidet es nicht). -/
+def satz2Und3Gelten : Uebernahme → Option Bool
+  | .uebernommen => some true
+  | .abbedungen => some true
+  | .ausgenommen => none
+  | .offen => none
+  | .nichtAnwendbar => none
 
-/-- § 38 Abs 1 Satz 3: Der Veräußerer haftet nach Maßgabe des § 39 fort (`some true`), wenn Abs 1 anwendbar ist; sonst sagt die Vorschrift nichts (`none`).
+/-- § 38 Abs 1 Satz 2: Für unternehmensbezogene Verbindlichkeiten des Veräußerers bestellte Sicherheiten bleiben aufrecht (`some true`), wenn Abs 1 anwendbar ist und die Verbindlichkeit unternehmensbezogen ist
+    (`satz2Und3Gelten`); sonst sagt die Vorschrift nichts (`none`).
+    @key p38/abs1/satz2 -/
+def sicherheitBleibtAufrecht (u : Uebernahme) : Option Bool := satz2Und3Gelten u
+
+/-- § 38 Abs 1 Satz 3: Der Veräußerer haftet nach Maßgabe des § 39 fort (`some true`), wenn Abs 1 anwendbar ist und die Verbindlichkeit unternehmensbezogen ist (`satz2Und3Gelten`); sonst sagt die Vorschrift
+    nichts (`none`).
     @key p38/abs1/satz3 -/
-def veraeussererHaftetFortNachParagraph39 (u : Uebernahme) : Option Bool :=
-  if u = .nichtAnwendbar then none else some true
+def veraeussererHaftetFortNachParagraph39 (u : Uebernahme) : Option Bool := satz2Und3Gelten u
 
 /-! ## § 38 Abs 2, 3, 5a: Widerspruch und Erklärungen -/
 
@@ -246,21 +256,20 @@ def erklaerungenAnNeuenUnternehmer (art : Erwerbsart) (fortfuehrungBekannt : Boo
 structure Publizitaet where
   /-- Die Vereinbarung wurde beim Unternehmensübergang in das Firmenbuch eingetragen (Wertung nach `beimUebergangEingetragen`). -/
   eingetragenBeimUebergang : Wertung := .offen
-  /-- Sie wurde auf verkehrsübliche Weise bekannt gemacht. -/
+  /-- Sie wurde beim Unternehmensübergang auf verkehrsübliche Weise bekannt gemacht (der Zeitbezug des Satzes gilt nach dem Wortlaut für alle drei Alternativen; der Aufrufer wendet ihn an). -/
   verkehrsueblichBekanntGemacht : Bool
-  /-- Sie wurde dem Dritten vom Veräußerer oder vom Erwerber mitgeteilt. -/
+  /-- Sie wurde beim Unternehmensübergang dem Dritten vom Veräußerer oder vom Erwerber mitgeteilt (Zeitbezug wie oben). -/
   demDrittenMitgeteilt : Bool
 
 /-- § 38 Abs 4 Satz 3 mit `RS0127524` und `RS0132820`: Ob eine Eintragung „beim Unternehmensübergang“ erfolgt ist. Am Tag des Übergangs `ja`; innerhalb des Monats nach dem Übergang nach der Wertung des engen zeitlichen
-    Zusammenhangs (bei Verspätung durch einen Verbesserungsauftrag höchstens `offen`); am Tag, der dem Übergang nach einem Monat entspricht, `offen`; danach `nein`. Vor dem Übergang sagen die Rechtssätze nichts (`offen`).
-    Der Monat ist eine Höchstgrenze (keine Verschiebung). -/
+    Zusammenhangs (bei Verspätung durch einen Verbesserungsauftrag höchstens `offen`); ab dem Tag, der dem Übergang nach einem Monat entspricht, `offen`: Der Rechtssatz berichtet nur, der enge Zusammenhang werde „in der Literatur“ bei Ablauf eines Monats verneint (Lehrmeinung,
+    kein Holding). Vor dem Übergang sagen die Rechtssätze nichts (`offen`). Der Monat ist eine Höchstgrenze (keine Verschiebung). -/
 def beimUebergangEingetragen (uebergang eintragung : Datum) (engerZusammenhang : Wertung) (verspaetungDurchVerbesserungsauftrag : Bool) : Wertung :=
   if Datum.lt eintragung uebergang then .offen
   else if eintragung = uebergang then .ja
   else if Datum.lt eintragung (Datum.plusMonate uebergang 1) then
     (if verspaetungDurchVerbesserungsauftrag then Wertung.und engerZusammenhang .offen else engerZusammenhang)
-  else if eintragung = Datum.plusMonate uebergang 1 then .offen
-  else .nein
+  else .offen
 
 /-- § 38 Abs 4 Satz 3: Die abweichende Vereinbarung wirkt einem Dritten gegenüber nur, wenn sie beim Übergang eingetragen, verkehrsüblich bekannt gemacht oder dem Dritten mitgeteilt wurde (Kleene-Oder: ein feststehendes `ja`
     genügt, sonst `offen`, wenn die Eintragung offen ist). Dazu muss sie spätestens beim Übergang vereinbart worden sein (`RS0127526`).
@@ -297,12 +306,14 @@ def erwerberhaftung (anwendbar uebernahmeUnterblieben : Bool) (wirkt : Wertung) 
 
 /-! ## § 39: Haftung des Veräußerers -/
 
-/-- § 39 Satz 1: Der Veräußerer haftet für unternehmensbezogene Verbindlichkeiten nur, soweit sie vor Ablauf von fünf Jahren nach dem Unternehmensübergang fällig werden: `ja` für Fälligkeit vor dem Tag, der dem Übergang nach
-    fünf Jahren entspricht, `offen` an diesem Tag (gehört er noch dazu?), `nein` danach. Höchstgrenze: keine Verschiebung auf einen Werktag.
+/-- § 39 Satz 1: Übernimmt der Erwerber die unternehmensbezogenen Rechtsverhältnisse mit den bis zum Übergang begründeten Rechten und Verbindlichkeiten, haftet der Veräußerer nur, soweit die Verbindlichkeiten vor Ablauf
+    von fünf Jahren nach dem Unternehmensübergang fällig werden. Die Frist wird nach § 902 Abs 2 ABGB wie die übrigen Fristen dieses Pakets gerechnet: Sie endet mit Ablauf des Tages, der dem Übergangstag nach fünf Jahren
+    entspricht (`Datum.plusJahre`); fällig an diesem Tag ist noch „vor Ablauf“ (`ja`), danach `nein`. Höchstgrenze: keine Verschiebung auf einen Werktag. Übernimmt der Erwerber nicht (`erwerberUebernimmt = false`), regelt
+    § 39 die Haftung des Veräußerers nicht (Erwerberhaftung nach § 38 Abs 4): `offen`.
     @key p39/t1/satz1 -/
-def veraeussererHaftetFuerFaelligkeit (uebergang faelligkeit : Datum) : Wertung :=
-  if Datum.lt faelligkeit (Datum.plusJahre uebergang 5) then .ja
-  else if faelligkeit = Datum.plusJahre uebergang 5 then .offen
+def veraeussererHaftetFuerFaelligkeit (erwerberUebernimmt : Bool) (uebergang faelligkeit : Datum) : Wertung :=
+  if !erwerberUebernimmt then .offen
+  else if Datum.le faelligkeit (Datum.plusJahre uebergang 5) then .ja
   else .nein
 
 /-- § 39 Satz 2: Ansprüche verjähren innerhalb der für die jeweilige Verbindlichkeit geltenden Verjährungsfrist, längstens in drei Jahren (36 Monaten). Der Beginn der Dreijahresgrenze ist nicht modelliert.
@@ -345,6 +356,7 @@ theorem uebernahme_beispiele :
     uebernahme .rechtsgeschaeft true true true ⟨true, .nein⟩ = .abbedungen ∧
     uebernahme .rechtsgeschaeft true true false ⟨true, .ja⟩ = .ausgenommen ∧
     uebernahme .rechtsgeschaeft true true false ⟨false, .nein⟩ = .ausgenommen ∧
+    uebernahme .rechtsgeschaeft true true true ⟨false, .nein⟩ = .ausgenommen ∧
     uebernahme .rechtsgeschaeft true true false ⟨true, .offen⟩ = .offen ∧
     uebernahme .rechtsgeschaeft true true false ⟨false, .offen⟩ = .ausgenommen ∧
     uebernahme .rechtsgeschaeft true true true ⟨true, .offen⟩ = .abbedungen ∧
@@ -359,7 +371,9 @@ theorem uebernahme_beispiele :
 /-- Sicherheiten und Forthaftung folgen der Anwendbarkeit des Abs 1. -/
 theorem sicherheit_und_fortbestand :
     sicherheitBleibtAufrecht .uebernommen = some true ∧ sicherheitBleibtAufrecht .nichtAnwendbar = none ∧
-    veraeussererHaftetFortNachParagraph39 .abbedungen = some true ∧ veraeussererHaftetFortNachParagraph39 .nichtAnwendbar = none := by decide
+    veraeussererHaftetFortNachParagraph39 .abbedungen = some true ∧ veraeussererHaftetFortNachParagraph39 .nichtAnwendbar = none ∧
+    sicherheitBleibtAufrecht .ausgenommen = none ∧ sicherheitBleibtAufrecht .offen = none ∧ sicherheitBleibtAufrecht .abbedungen = some true ∧
+    veraeussererHaftetFortNachParagraph39 .ausgenommen = none ∧ veraeussererHaftetFortNachParagraph39 .offen = none ∧ veraeussererHaftetFortNachParagraph39 .uebernommen = some true := by decide
 
 /-- Widerspruchsberechtigt sind der Vertragspartner und der Sicherheitenbesteller. -/
 theorem widerspruchsberechtigt_beispiele :
@@ -404,7 +418,8 @@ theorem eintragung_beim_uebergang_beispiele :
     beimUebergangEingetragen ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ .nein true = .nein ∧
     beimUebergangEingetragen ⟨2027, 1, 10⟩ ⟨2027, 2, 9⟩ .ja false = .ja ∧
     beimUebergangEingetragen ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ .ja false = .offen ∧
-    beimUebergangEingetragen ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ .ja false = .nein := by decide +kernel
+    beimUebergangEingetragen ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ .ja false = .offen ∧
+    beimUebergangEingetragen ⟨2027, 1, 10⟩ ⟨2027, 6, 11⟩ .nein false = .offen := by decide +kernel
 
 /-- Wirkung der Vereinbarung gegen Dritte: Eine der drei Kundmachungen genügt; ohne Vereinbarung spätestens beim Übergang wirkt sie nach § 38 Abs 4 letzter Satz (RS0127526) nicht; offene Eintragung bleibt offen, solange keine andere Kundmachung feststeht. -/
 theorem vereinbarung_wirkt_beispiele :
@@ -421,12 +436,13 @@ theorem erwerberhaftung_beispiele :
 
 /-- Haftung des Veräußerers, beidseitig (Übergang 10. 1. 2027): Fälligkeit am 9. 1. 2032 `ja`; am 10. 1. 2032 `offen`; am 11. 1. 2032 `nein`. Mit Schaltjahr: Übergang 29. 2. 2028: Ende 28. 2. 2033. -/
 theorem veraeusserer_haftung_grenzen :
-    veraeussererHaftetFuerFaelligkeit ⟨2027, 1, 10⟩ ⟨2032, 1, 9⟩ = .ja ∧
-    veraeussererHaftetFuerFaelligkeit ⟨2027, 1, 10⟩ ⟨2032, 1, 10⟩ = .offen ∧
-    veraeussererHaftetFuerFaelligkeit ⟨2027, 1, 10⟩ ⟨2032, 1, 11⟩ = .nein ∧
-    veraeussererHaftetFuerFaelligkeit ⟨2028, 2, 29⟩ ⟨2033, 2, 27⟩ = .ja ∧
-    veraeussererHaftetFuerFaelligkeit ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = .offen ∧
-    veraeussererHaftetFuerFaelligkeit ⟨2028, 2, 29⟩ ⟨2033, 3, 1⟩ = .nein := by decide +kernel
+    veraeussererHaftetFuerFaelligkeit true ⟨2027, 1, 10⟩ ⟨2032, 1, 9⟩ = .ja ∧
+    veraeussererHaftetFuerFaelligkeit true ⟨2027, 1, 10⟩ ⟨2032, 1, 10⟩ = .ja ∧
+    veraeussererHaftetFuerFaelligkeit true ⟨2027, 1, 10⟩ ⟨2032, 1, 11⟩ = .nein ∧
+    veraeussererHaftetFuerFaelligkeit true ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = .ja ∧
+    veraeussererHaftetFuerFaelligkeit true ⟨2028, 2, 29⟩ ⟨2033, 3, 1⟩ = .nein ∧
+    veraeussererHaftetFuerFaelligkeit false ⟨2027, 1, 10⟩ ⟨2027, 6, 1⟩ = .offen ∧
+    veraeussererHaftetFuerFaelligkeit false ⟨2027, 1, 10⟩ ⟨2033, 6, 1⟩ = .offen := by decide +kernel
 
 /-- Verjährung: kürzere geltende Fristen bleiben (6 Monate), längere werden auf 36 Monate begrenzt (30 Jahre = 360 Monate), genau 36 bleibt 36. -/
 theorem verjaehrung_beispiele :

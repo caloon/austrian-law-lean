@@ -44,7 +44,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 17 (7 Tre
 * § 19, OGH **RS0132498** (`ECLI:AT:OGH0002:2019:RS0132498`, 6Ob28/19i; 2019-02-27): »Ein haftungsbeschränkender Rechtsformzusatz nach § 19 Abs 2 UGB ist bei der Firma einer „mehrstöckigen OG“ nur dann erforderlich, wenn auf keiner Ebene eine natürliche Person unbeschränkt haftet.« Siehe Spannungen.
 * § 19, OGH **RS0122802** (`ECLI:AT:OGH0002:2007:RS0122802`, 6Ob132/07s; 2007-09-13): »Der Gesetzgeber hat in § 19 Abs 2 UGB die Rechtsprechung des Obersten Gerichtshofs ausdrücklich kodifiziert, wonach bei Personengesellschaften der Umstand, dass keine natürliche Person unbeschränkt haftet, aus der Firma erkennbar sein muss.« Bestätigt den Wortlaut; kein Rechtsprechungssatz im Sinn von AGENTS.md.
 * § 19, OGH **RS0061475** und **RS0049246** (GmbH & Co KG: Zeichnung der Firma, Hinweis auf die GmbH als einzigen Komplementär bei Fortführung): Sonderfälle der Zeichnung und der abgeleiteten Firma; nicht modelliert und nicht wörtlich übernommen.
-* Gestrichen: § 17, OLG **RI0100015** (Einzelprokura an ein sonst nur kollektiv vertretungsbefugtes Organ; betrifft die Prokura und steht im Modul `ProkuraErteilungUmfang` dort, wo § 48 behandelt wird).
+* Gestrichen: § 17, OLG **RI0100015** (Prokura gemeinsam mit dem Obmann oder dem Obmannstellvertreter bei einer Genossenschaft; betrifft die Prokura und steht im Modul `ProkuraErteilungUmfang` dort, wo § 48 behandelt wird).
 
 ## Spannungen
 
@@ -84,9 +84,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 17 (7 Tre
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 46 Mutanten, 39 gültig, 37 getötet, 2 überlebt, 7 ungültig (Fehler in einer Definition).
-* Überlebende: `firmaOkWortlaut` und `firmaOkRechtsprechung` mit vertauschten Argumenten von `Wertung.und`: Vertauschen der Argumente eines kommutativen Kleene-Operators (`Wertung.und`/`Wertung.oder`) ergibt dieselbe Funktion; gleichwertiger Mutant.
-* Die frühere Lücke bei `firmaOkRechtsprechung` (`und` zu `oder` für die abgeleitete Firma) und bei `firmaOkVorFirmenbuchgericht` (Wortlaut zu Rechtsprechung) ist durch zusätzliche Beispiele in `lesarten_gehen_auseinander` und `firmenbuchgericht_irrefuehrung_nur_ersichtlich` geschlossen; beide Handmutanten GETÖTET. Dass das Firmenbuchgericht nach dem Wortlaut (`firmaOkWortlaut`) und nicht nach `RS0061527` prüft, ist eine Modellentscheidung und mit dem Beispiel für die abgeleitete Firma festgehalten.
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 48 Mutanten, 41 gültig, 39 getötet, 2 überlebt, 7 ungültig (Fehler in einer Definition).
+* Überlebende: `firmaOkWortlaut` und `firmaOkRechtsprechung` mit vertauschten Argumenten von `Wertung.und`: Vertauschen der Argumente eines kommutativen Operators ergibt dieselbe Funktion: gleichwertiger Mutant.
+* Handmutanten (`und` zu `oder` für die abgeleitete Firma; `firmaOkVorFirmenbuchgericht` mit `firmaOkRechtsprechung`): beide GETÖTET durch `lesarten_gehen_auseinander` bzw. `firmenbuchgericht_irrefuehrung_nur_ersichtlich`. Dass das Firmenbuchgericht nach dem Wortlaut (`firmaOkWortlaut`) und nicht nach `RS0061527` prüft, ist eine Modellentscheidung und mit dem Beispiel für die abgeleitete Firma festgehalten.
 
 ## Nicht modelliert
 
@@ -114,20 +114,23 @@ inductive Verfahren where
   | zivilverfahren
   /-- Strafverfahren. -/
   | strafverfahren
-  /-- Verfahren vor einer Verwaltungsbehörde. -/
+  /-- Verfahren vor einer Verwaltungsbehörde (ohne Verwaltungsstrafverfahren). -/
   | verwaltungsverfahren
+  /-- Verwaltungsstrafverfahren: ob es unter „Strafverfahren“ in Satz 2 fällt, sagt die Norm nicht. -/
+  | verwaltungsstrafverfahren
   /-- Jedes andere Verfahren (§ 17 Abs 2 sagt dazu nichts). -/
   | sonstiges
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 2: In Verfahren vor Gerichten oder Verwaltungsbehörden kann der Unternehmer seine Firma als Parteibezeichnung führen (`some true`); für Einzelunternehmer gilt das nicht
-    in Strafverfahren (`some false`). Für andere Verfahren sagt die Vorschrift nichts (`none`).
+    in Strafverfahren (`some false`). Für andere Verfahren und für das Verwaltungsstrafverfahren (ob es „Strafverfahren“ ist, sagt die Norm nicht) sagt die Vorschrift nichts (`none`).
     @key p17/abs2/satz1
     @key p17/abs2/satz2 -/
 def firmaAlsPartei (v : Verfahren) (einzelunternehmer : Bool) : Option Bool :=
   match v with
   | .zivilverfahren => some true
   | .verwaltungsverfahren => some true
+  | .verwaltungsstrafverfahren => none
   | .strafverfahren => if einzelunternehmer then some false else some true
   | .sonstiges => none
 
@@ -277,7 +280,8 @@ theorem firma_ist_name_nicht_traeger :
 theorem firma_partei_beispiele :
     firmaAlsPartei .zivilverfahren true = some true ∧ firmaAlsPartei .verwaltungsverfahren false = some true ∧
     firmaAlsPartei .strafverfahren true = some false ∧ firmaAlsPartei .strafverfahren false = some true ∧
-    firmaAlsPartei .sonstiges true = none ∧ firmaAlsPartei .sonstiges false = none := by decide
+    firmaAlsPartei .sonstiges true = none ∧ firmaAlsPartei .sonstiges false = none ∧
+    firmaAlsPartei .verwaltungsstrafverfahren true = none ∧ firmaAlsPartei .verwaltungsstrafverfahren false = none := by decide
 
 /-- Prüfung der Firma: Alles entschieden und gut ergibt `ja`; feststehende Mängel schlagen offene Wertungen; Offenes bleibt offen, wo es entscheidet. -/
 theorem pruefung_beispiele :

@@ -36,7 +36,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (2 Tre
 
 **Rechtsprechung:** OGH RS0124999 (6Ob43/09f, 2009-04-16): »Die Erteilung der Einzelprokura an ein sonst nur kollektivvertretungsbefugtes Organ bei Personen- und Kapitalgesellschaften ist unzulässig.« OGH RS0123002 (6Ob224/07w, 2009-04-16): »Die Eintragung der Prokura für den Geschäftsführer der Komplementärgesellschaft bei einer GmbH & Co KG in das Firmenbuch ist nicht möglich.«
 
-**Modell:** `prokuraAnOrgan` folgt der Rechtsprechung: Ein Organ mit Einzelvertretungsbefugnis kann keine Prokura erhalten, ein nur kollektiv vertretungsbefugtes Organ keine Einzelprokura; für die Gesamtprokura an ein solches Organ lässt das Modell die Frage offen (nur das OLG hat sie verneint, `RI0100015`); `organ_beispiele` zeigt die Fälle. Der Wortlaut des § 48 Abs 1 kennt diese Einschränkung nicht.
+**Modell:** `prokuraAnOrgan` folgt der Rechtsprechung: Ein Organ mit Einzelvertretungsbefugnis kann keine Prokura erhalten, ein nur kollektiv vertretungsbefugtes Organ keine Einzelprokura; für die Gesamtprokura an ein solches Organ lässt das Modell die Frage offen (nur das OLG hat sie verneint, `RI0100015`); `prokura_organ_beispiele` zeigt die Fälle. Der Wortlaut des § 48 Abs 1 kennt diese Einschränkung nicht.
 
 **Wortlautfragen (ohne Rechtsprechung):**
 * § 48 Abs 1 verlangt „ausdrückliche Erklärung“; wie sie abzugeben ist (Form, Adressat), sagt die Vorschrift nicht. Das Modell übernimmt das Merkmal als Tatsache (Parameter von `prokuraErteilung`).
@@ -44,10 +44,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (2 Tre
 
 ## Befunde
 
-* **Erteilung (§ 48 Abs 1; `erteilung_beispiele`):** Die Prokura erteilt der eingetragene Unternehmer oder sein gesetzlicher Vertreter, nur ausdrücklich. Wer nicht eingetragen ist oder nicht ausdrücklich erklärt, kann sie nicht erteilen. Ob die Voraussetzungen ausreichen (Geschäftsfähigkeit, Annahme), sagt § 48 nicht.
+* **Erteilung (§ 48 Abs 1; `prokura_erteilung_beispiele`):** Die Prokura erteilt der eingetragene Unternehmer oder sein gesetzlicher Vertreter, nur ausdrücklich. Wer nicht eingetragen ist oder nicht ausdrücklich erklärt, kann sie nicht erteilen. Ob die Voraussetzungen ausreichen (Geschäftsfähigkeit, Annahme), sagt § 48 nicht.
 * **Gesamtprokura (§ 48 Abs 2; `gesamtprokura_beispiele`):** Möglich ab zwei Personen; für eine Person sagt die Vorschrift nichts.
-* **Organe (Rechtsprechung; `organ_beispiele`):** siehe Spannungen.
-* **Umfang (§ 49; `umfang_beispiele`, `ungewoehnlich_unerheblich`):** Betriebsgeschäfte gehören zur Prokura, ohne besondere Vollmacht nach § 1008 ABGB (`keine_besondere_vollmacht`); die Veräußerung und Belastung von Grundstücken nur bei besonderer Erteilung; ob das Geschäft gewöhnlich ist, spielt keine Rolle.
+* **Organe (Rechtsprechung; `prokura_organ_beispiele`):** siehe Spannungen.
+* **Umfang (§ 49; `prokura_umfang_beispiele`, `ungewoehnlich_unerheblich`):** Betriebsgeschäfte gehören zur Prokura, ohne besondere Vollmacht nach § 1008 ABGB (`keine_besondere_vollmacht`); die Veräußerung und Belastung von Grundstücken nur bei besonderer Erteilung; ob das Geschäft gewöhnlich ist, spielt keine Rolle.
 * **Eintragung (`eintragung_nur_deklarativ`):** Die Prokura besteht ohne Eintragung; die Eintragung erklärt nur.
 * **Dritte (`schutzwuerdig_beispiele`):** Der Dritte ist schutzwürdig, außer bei Kollusion.
 
@@ -57,8 +57,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 48 (2 Tre
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 38 Mutanten, 37 gültig, 37 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition).
-* Sätze ohne brechenden Mutanten: `ungewoehnlich_unerheblich` und `eintragung_nur_deklarativ` (Strukturbeweise: Feld bzw. Parameter kommen in der Definition nicht vor; das ist die Aussage der Rechtsprechung `RS0019733` bzw. `RS0061456`).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 38 Mutanten, 37 gültig, 36 getötet, 1 überlebt, 1 ungültig (Fehler in einer Definition).
+* Überlebender: `besondereVollmachtNach1008`, `grundstuecksbefugnisBesondersErteilt` zu `!grundstuecksbefugnisBesondersErteilt`: gleichwertig, weil `ermaechtigt` seit der Überarbeitung nur für Nicht-Grundstücksgeschäfte `ja` liefert und dort der Parameter nicht eingeht (bei Grundstücksgeschäften ist das Ergebnis `nein` oder `offen`, nie `ja`).
+* Sätze ohne brechenden Mutanten: `ungewoehnlich_unerheblich` und `eintragung_nur_deklarativ` (Dokumentationssätze, Strukturbeweise: Feld bzw. Parameter kommen in der Definition nicht vor; das ist die Aussage der Rechtsprechung `RS0019733` bzw. `RS0061456`).
 
 ## Nicht modelliert
 
@@ -141,11 +142,11 @@ structure Geschaeft where
   ungewoehnlich : Bool
 
 /-- § 49 Abs 1 Satz 1 und Abs 2: Die Prokura ermächtigt zu allen gerichtlichen und außergerichtlichen Geschäften und Rechtshandlungen, die der Betrieb eines Unternehmens mit sich bringt (`betriebsgeschaeft`);
-    zur Veräußerung und Belastung von Grundstücken nur, wenn ihm die Befugnis besonders erteilt ist (Abs 2). Ob die Prokura zu anderen Geschäften ermächtigt, sagt die Vorschrift nicht: `offen`, nicht `nein`.
+    zur Veräußerung und Belastung von Grundstücken „nur“, wenn ihm die Befugnis besonders erteilt ist (Abs 2): Ohne besondere Erteilung `nein`; mit ihr `offen`, denn „nur wenn“ nennt eine notwendige Bedingung und sagt nicht, dass sie genügt (etwa Reichweite der erteilten Befugnis). Ob die Prokura zu anderen Geschäften ermächtigt, sagt die Vorschrift nicht: `offen`, nicht `nein`.
     @key p49/abs1/satz1
     @key p49/abs2 -/
 def ermaechtigt (g : Geschaeft) (grundstuecksbefugnisBesondersErteilt : Bool) : Wertung :=
-  if g.grundstuecksveraeusserungOderBelastung then (if grundstuecksbefugnisBesondersErteilt then .ja else .nein)
+  if g.grundstuecksveraeusserungOderBelastung then (if grundstuecksbefugnisBesondersErteilt then .offen else .nein)
   else match g.betriebsgeschaeft with
     | .ja => .ja
     | _ => .offen
@@ -164,7 +165,7 @@ def schutzwuerdig (kollusion : Bool) : Wertung := if kollusion then .nein else .
 /-! ## Sätze -/
 
 /-- Erteilung: nur eingetragener Unternehmer oder gesetzlicher Vertreter, nur ausdrücklich. -/
-theorem erteilung_beispiele :
+theorem prokura_erteilung_beispiele :
     prokuraErteilung .eingetragenerUnternehmer true = .voraussetzungenErfuellt ∧ prokuraErteilung .gesetzlicherVertreter true = .voraussetzungenErfuellt ∧
     prokuraErteilung .eingetragenerUnternehmer false = .nichtErteilbar ∧ prokuraErteilung .nichtEingetragenerUnternehmer true = .nichtErteilbar ∧
     prokuraErteilung .sonstiger true = .nichtErteilbar := by decide
@@ -174,18 +175,18 @@ theorem gesamtprokura_beispiele :
     gesamtprokuraMoeglich 2 = some true ∧ gesamtprokuraMoeglich 5 = some true ∧ gesamtprokuraMoeglich 1 = none ∧ gesamtprokuraMoeglich 0 = none := by decide
 
 /-- Organe: kein Organ `ja`; Einzelprokura an ein kollektiv vertretungsbefugtes Organ `nein`, Gesamtprokura `offen`; Organ mit Einzelvertretung `nein`. -/
-theorem organ_beispiele :
+theorem prokura_organ_beispiele :
     prokuraAnOrgan .keinOrgan .einzelprokura = .ja ∧ prokuraAnOrgan .keinOrgan .gesamtprokura = .ja ∧
     prokuraAnOrgan .organKollektiv .einzelprokura = .nein ∧ prokuraAnOrgan .organKollektiv .gesamtprokura = .offen ∧
     prokuraAnOrgan .organEinzel .einzelprokura = .nein ∧ prokuraAnOrgan .organEinzel .gesamtprokura = .nein := by decide
 
 /-- Umfang: Betriebsgeschäfte ja; Grundstücke nur mit besonderer Befugnis (auch wenn betriebsbezogen); sonstige Geschäfte offen (nicht `nein`). -/
-theorem umfang_beispiele :
+theorem prokura_umfang_beispiele :
     ermaechtigt ⟨.ja, false, false⟩ false = .ja ∧ ermaechtigt ⟨.nein, false, false⟩ false = .offen ∧ ermaechtigt ⟨.offen, false, false⟩ false = .offen ∧
-    ermaechtigt ⟨.ja, true, false⟩ false = .nein ∧ ermaechtigt ⟨.ja, true, false⟩ true = .ja ∧ ermaechtigt ⟨.nein, true, false⟩ true = .ja ∧
+    ermaechtigt ⟨.ja, true, false⟩ false = .nein ∧ ermaechtigt ⟨.ja, true, false⟩ true = .offen ∧ ermaechtigt ⟨.nein, true, false⟩ true = .offen ∧
     ermaechtigt ⟨.offen, true, false⟩ false = .nein := by decide
 
-/-- Ob das Geschäft ungewöhnlich ist, ändert die Ermächtigung nicht (`RS0019733`). -/
+/-- Dokumentationssatz (Strukturbeweis, kein Prüfsatz): Ob das Geschäft ungewöhnlich ist, ändert die Ermächtigung nicht (`RS0019733`); das Feld kommt in der Definition nicht vor. -/
 theorem ungewoehnlich_unerheblich (g : Geschaeft) (b : Bool) (befugnis : Bool) :
     ermaechtigt { g with ungewoehnlich := b } befugnis = ermaechtigt g befugnis := by
   simp [ermaechtigt]
@@ -193,9 +194,9 @@ theorem ungewoehnlich_unerheblich (g : Geschaeft) (b : Bool) (befugnis : Bool) :
 /-- § 49 Abs 1 Satz 2: Für ermächtigte Geschäfte keine besondere Vollmacht; für andere Geschäfte bestimmt die Norm hier nichts (`none`). -/
 theorem keine_besondere_vollmacht :
     besondereVollmachtNach1008 ⟨.ja, false, false⟩ false = some false ∧ besondereVollmachtNach1008 ⟨.nein, false, false⟩ false = none ∧
-    besondereVollmachtNach1008 ⟨.ja, true, false⟩ false = none ∧ besondereVollmachtNach1008 ⟨.ja, true, false⟩ true = some false := by decide
+    besondereVollmachtNach1008 ⟨.ja, true, false⟩ false = none ∧ besondereVollmachtNach1008 ⟨.ja, true, false⟩ true = none := by decide
 
-/-- Die Eintragung hat nur deklarative Wirkung: Mit und ohne Eintragung ist das Ergebnis dasselbe. -/
+/-- Dokumentationssatz (Strukturbeweis durch `rfl`, kein Prüfsatz): Die Eintragung hat nur deklarative Wirkung (`RS0061456`): Mit und ohne Eintragung ist das Ergebnis dasselbe. -/
 theorem eintragung_nur_deklarativ (e : Erteilung) :
     prokuraBesteht e true = prokuraBesteht e false := rfl
 

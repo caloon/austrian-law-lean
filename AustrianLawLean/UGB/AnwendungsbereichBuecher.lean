@@ -22,9 +22,8 @@ keinen Rechtssatz, der hier gelesen oder eingeordnet werden könnte.
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 5 Satz 2 nennt als Anknüpfung des „Fünften Buches“ die §§ 1 bis 3; § 4 Abs 1 UGB sagt dagegen, das Erste Buch sei auf Unternehmer im Sinn der §§ 1 bis 3 anzuwenden. Der Wortlaut nennt für die §§ 1 bis 3 also zwei verschiedene Bücher. Das Modell führt beide Wortlaute
-  getrennt (`Gegenstand.fuenftesBuch` für § 5, `Unternehmer.erstesBuch` für § 4) und entscheidet nicht, welche Bezeichnung gemeint ist
-  (`fuenftesBuch_anknuepfung`).
+* § 5 Satz 2 nennt als Anknüpfung des „Fünften Buches“ die §§ 1 bis 3; § 4 Abs 1 UGB sagt dagegen, das Erste Buch sei auf Unternehmer im Sinn der §§ 1 bis 3 anzuwenden. Das Fünfte Buch ist der Seehandel (§ 474 ff, aufgehoben). Das ist ein mutmaßlicher Fehler im Gesetzestext (Verweis auf das falsche Ziel), keine Auslegungsfrage: siehe die Seite `site/fehler/ugb-5-satz-2-fuenftes-buch.md` (Fehler im Gesetz). Das Modell führt beide Wortlaute
+  getrennt (`Gegenstand.fuenftesBuch` für § 5, `Unternehmer.erstesBuch` für § 4) und entscheidet nicht, welche Bezeichnung gemeint ist (`anknuepfung_fuenftesBuch`).
 * Für das Erste Buch nennt § 5 selbst keine Anknüpfung; das Modell erfindet keine (`Gegenstand` hat keinen Fall dafür).
 
 ## Befunde
@@ -45,9 +44,9 @@ keinen Rechtssatz, der hier gelesen oder eingeordnet werden könnte.
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 28 Mutanten, 28 gültig, 28 getötet, 0 überlebt, 0 ungültig.
-* Sätze ohne brechenden Mutanten: `achter_abschnitt_weicht_ab` (die Mutanten der Zahlen 343 und 455 bleiben verschieden, der Satz sagt nur, dass beide Bücher verschieden angeknüpft werden), `oeffentliches_recht_beruehrt_nicht` (Strukturbeweis durch `rfl`: der Parameter kommt in der Definition nicht vor, das ist die Aussage des § 6), `ohne_befugnis_trotzdem_unternehmer` und `befugnis_ohne_unternehmen_kein_unternehmer` (die Definition `ugbAnwendbar` hat keinen gültigen Mutanten, siehe nächste Zeile).
-* Definitionen ohne gültigen Mutanten: `ugbAnwendbar` (der Parameter `_befugnis` ist absichtlich unbenutzt). Handmutant (Ergebnis immer `true`): GETÖTET durch `befugnis_ohne_unternehmen_kein_unternehmer` (Lean-Fehler beim Übersetzen).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 28 Mutanten, 28 gültig, 28 getötet, 0 überlebt, 0 ungültig.
+* Sätze ohne brechenden Mutanten: `achter_abschnitt_weicht_ab` (Mutanten der Zahlen 343 und 455 bleiben verschieden), `oeffentliches_recht_beruehrt_nicht` (Dokumentationssatz, Strukturbeweis durch `rfl`: der Parameter kommt in der Definition nicht vor, das ist die Aussage des § 6), `ohne_befugnis_trotzdem_unternehmer` und `befugnis_ohne_unternehmen_kein_unternehmer` (`ugbAnwendbar` hat keinen gültigen Mutanten).
+* Definition ohne gültigen Mutanten: `ugbAnwendbar` (der Parameter `_befugnis` ist absichtlich unbenutzt). Handmutant (Ergebnis immer `true`): GETÖTET durch `befugnis_ohne_unternehmen_kein_unternehmer`.
 
 ## Nicht modelliert
 
@@ -123,12 +122,12 @@ theorem anknuepfung_beispiele :
 theorem achter_abschnitt_weicht_ab :
     anknuepfung .viertesBuchAchterAbschnitt ≠ anknuepfung .viertesBuch := by decide
 
-/-- Das „Fünfte Buch“ des § 5 knüpft an dieselben Paragraphen wie § 4 Abs 1 für das Erste Buch (§§ 1 bis 3): beide Wortlaute nennen
-    denselben Bereich, aber verschiedene Bücher (siehe Spannungen). -/
-theorem fuenftesBuch_anknuepfung :
+/-- Nach dem Wortlaut des § 5 Satz 2 knüpft das „Fünfte Buch“ an die §§ 1 bis 3 (mutmaßlicher Fehler im Gesetz, siehe Spannungen und die Seite „Fehler“); das Modell hält nur diese Zahlen fest und vergleicht sie
+    nicht mit § 4 Abs 1. -/
+theorem anknuepfung_fuenftesBuch :
     (anknuepfung .fuenftesBuch).von = 1 ∧ (anknuepfung .fuenftesBuch).bis = 3 := by decide
 
-/-- § 6: Die öffentlich-rechtliche Befugnis ändert die Anwendbarkeit nicht (Ausschluss, Fehlen und Vorhandensein sind gleich). -/
+/-- Dokumentationssatz (Strukturbeweis durch `rfl`, kein Prüfsatz): § 6: Die öffentlich-rechtliche Befugnis ändert die Anwendbarkeit nicht (Ausschluss, Fehlen und Vorhandensein sind gleich); der Parameter kommt in der Definition nicht vor. -/
 theorem oeffentliches_recht_beruehrt_nicht (s : Unternehmer.Sachverhalt) (b b' : Befugnis) :
     ugbAnwendbar s b = ugbAnwendbar s b' := rfl
 

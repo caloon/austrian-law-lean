@@ -58,8 +58,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 32 (1 Tre
 
 * **Genehmigungsvorbehalt und Verlassenschaft (§ 32; `genehmigungsvorbehalt_beispiele`, `verlassenschaft_beispiele`):** Der Genehmigungsvorbehalt wird von Amts wegen eingetragen, aber nur wenn er die Führung des Unternehmens oder Gesellschafterrechte ganz oder teilweise umfasst, und nur für den Einzelunternehmer oder den vertretungsbefugten Gesellschafter einer OG oder KG; § 15 gilt dann nicht (`paragraph15_nicht_anzuwenden`). Der Verlassenschaftsvertreter wird auf Antrag eingetragen.
 * **Juristische Person (§ 33; `anmeldung_juristische_person_beispiele`, `einzutragende_angaben_beispiele`):** Alle vertretungsbefugten Organwalter melden an; Satzung und Bestellungsurkunden in Urschrift oder öffentlich beglaubigter Abschrift; Firma, Sitz und Vorstandsmitglieder sind einzutragen, besondere Vertretungsbestimmungen und die Zeitdauer zusätzlich, wo es sie gibt; Abs 1 bis 3 entfallen bei Sondervorschriften.
-* **Änderungen (§ 34; `aenderung_beispiele`, `anmelder_beispiele`):** Anmeldepflichtig sind Änderungen der Angaben und der Satzung, die Auflösung (nicht als Folge der Konkurseröffnung) und die Liquidatoren; bei Satzungsänderungen genügt die Bezugnahme, soweit sie die Angaben des § 33 Abs 2 nicht betrifft.
-* **Unterschrift (§ 35; `unterschrift_beispiele`):** Vorstandsmitglieder und Liquidatoren zeichnen ihre Unterschrift zur Aufbewahrung bei Gericht.
+* **Änderungen (§ 34; `paragraph34_aenderung_beispiele`, `anmelder_beispiele`):** Anmeldepflichtig sind Änderungen der Angaben und der Satzung, die Auflösung (nicht als Folge der Konkurseröffnung) und die Liquidatoren; bei Satzungsänderungen genügt die Bezugnahme, soweit sie die Angaben des § 33 Abs 2 nicht betrifft.
+* **Unterschrift (§ 35; `paragraph35_unterschrift_beispiele`):** Vorstandsmitglieder und Liquidatoren zeichnen ihre Unterschrift zur Aufbewahrung bei Gericht.
 * **Ehepakte (§ 36; `ehepakt_beispiele`, `ehepakt_angaben_beispiele`):** Die Forderung, die vor der Eintragung entstanden ist, geht dem Recht aus den Ehepakten vor, außer es war ihr bekannt oder in einem öffentlichen Buch eingetragen; nur Datum, Name und Geburtsdatum des Ehegatten werden eingetragen; für unbeschränkt haftende Gesellschafter gilt dasselbe.
 * **Unbefugter Firmengebrauch (§ 37; `unterlassung_beispiele`):** Unterlassung kann verlangen, wer durch unbefugten Gebrauch in seinen Rechten verletzt wird; beide Merkmale sind Wertungen, ein feststehendes Fehlen schlägt Offenes.
 
@@ -69,13 +69,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 32 (1 Tre
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 98 Mutanten, 93 gültig, 92 getötet, 1 überlebt, 5 ungültig (Fehler in einer Definition).
-* Überlebender: `unterlassungsanspruch` mit vertauschten Argumenten von `Wertung.und`: Vertauschen der Argumente eines kommutativen Kleene-Operators (`Wertung.und`/`Wertung.oder`) ergibt dieselbe Funktion; gleichwertiger Mutant.
-* Definition ohne gültigen Mutanten: `absaetze1Bis3Anwendbar` (Handmutant Ergebnis gleich der Sondervorschrift statt ihrer Verneinung: GETÖTET durch `anmeldung_juristische_person_beispiele`, `absaetze1Bis3Anwendbar .ja = .nein`).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 100 Mutanten, 94 gültig, 93 getötet, 1 überlebt, 6 ungültig (Fehler in einer Definition).
+* Überlebender: `unterlassungsanspruch` mit vertauschten Argumenten von `Wertung.und`: Vertauschen der Argumente eines kommutativen Operators ergibt dieselbe Funktion: gleichwertiger Mutant.
+* Definition ohne gültigen Mutanten: `absaetze1Bis3Anwendbar` (Handmutant Ergebnis gleich der Sondervorschrift statt ihrer Verneinung: GETÖTET durch `anmeldung_juristische_person_beispiele`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p32/abs3: Verweisnorm: § 31 Abs 3 gilt sinngemäß für die nach Abs 1 und 2 einzutragenden Personen; die Rechenregel steht in `FirmaAnmeldungUnterscheidbarkeit.unterschriftGenuegt`.
 * @nicht-modelliert p34/abs5: Verweisnorm auf § 31 (Insolvenzverfahren); die Regel steht in `FirmaAnmeldungUnterscheidbarkeit.paragraphen10Und15` und den Abs 1 bis 3 des § 31.
 * @nicht-modelliert p37/t1/satz2: Unberührtheitsklausel („ein nach sonstigen Vorschriften begründeter Anspruch auf Schadensersatz bleibt unberührt“) ohne eigene Rechtsfolge.
 * Das Verfahren der Eintragung von Amts wegen und der Prüfung durch das Gericht.
@@ -116,6 +115,13 @@ def paragraph15Anzuwenden (eintragungNachAbs1 : Bool) : Option Bool := if eintra
     @key p32/abs2 -/
 def verlassenschaftsvertreterEinzutragen (b : Betroffener) (verstorben antrag : Bool) : Option Bool :=
   if b ≠ .sonstiger && verstorben && antrag then some true else none
+
+/-- § 32 Abs 3: § 31 Abs 3 gilt sinngemäß für die nach Abs 1 und 2 einzutragenden Personen: Ihre Unterschrift ist zur Aufbewahrung bei Gericht zu zeichnen, persönlich, beglaubigt oder durch Hinweis auf eine hinterlegte
+    beglaubigte Zeichnung (`some true`); sonst sagt die Vorschrift nichts (`none`). `eintragungNachAbs1Oder2`: Die Person wird nach Abs 1 oder 2 eingetragen (`genehmigungsvorbehaltEinzutragen`,
+    `verlassenschaftsvertreterEinzutragen`). Die Regel ist die des § 31 Abs 3 (`FirmaAnmeldungUnterscheidbarkeit.unterschriftGenuegt`), hier für die Personen des § 32 angewendet.
+    @key p32/abs3 -/
+def unterschriftNachParagraph32 (eintragungNachAbs1Oder2 : Bool) (z : FirmaAnmeldungUnterscheidbarkeit.Zeichnung) : Option Bool :=
+  FirmaAnmeldungUnterscheidbarkeit.unterschriftGenuegt eintragungNachAbs1Oder2 z
 
 /-! ## § 33: Anmeldung einer juristischen Person -/
 
@@ -337,7 +343,7 @@ theorem einzutragende_angaben_beispiele :
     einzutragendeAngaben true true = [.firma, .sitz, .mitgliederDesVorstandes, .besondereVertretungsbestimmung, .zeitdauer] := by decide
 
 /-- Änderungen: anzumelden sind die genannten; die Auflösung nicht, wenn sie Folge der Konkurseröffnung ist; Bezugnahme genügt, soweit § 33 Abs 2 nicht betroffen ist. -/
-theorem aenderung_beispiele :
+theorem paragraph34_aenderung_beispiele :
     anmeldepflichtig .aenderungEinzutragenderTatsachen false = some true ∧ anmeldepflichtig .satzungsaenderung false = some true ∧
     anmeldepflichtig .aufloesung false = some true ∧ anmeldepflichtig .aufloesung true = some false ∧
     anmeldepflichtig .liquidatoren false = some true ∧ anmeldepflichtig .sonstiges false = none ∧
@@ -347,8 +353,13 @@ theorem aenderung_beispiele :
 theorem anmelder_beispiele :
     anmelder false = .vorstand ∧ anmelder true = .liquidatoren ∧ vonAmtsWegen true = some true ∧ vonAmtsWegen false = none := by decide
 
+/-- § 32 Abs 3: Für die nach Abs 1 und 2 einzutragenden Personen gilt § 31 Abs 3 sinngemäß; für andere Personen sagt § 32 nichts. -/
+theorem paragraph32_unterschrift :
+    unterschriftNachParagraph32 true .persoenlich = some true ∧ unterschriftNachParagraph32 true .beglaubigtEingereicht = some true ∧
+    unterschriftNachParagraph32 true .andere = none ∧ unterschriftNachParagraph32 false .persoenlich = none := by decide
+
 /-- Unterschrift: Vorstandsmitglieder und Liquidatoren zeichnen; für andere schweigt § 35. -/
-theorem unterschrift_beispiele :
+theorem paragraph35_unterschrift_beispiele :
     unterschriftZuZeichnen .vorstandsmitglied = some true ∧ unterschriftZuZeichnen .liquidator = some true ∧
     unterschriftZuZeichnen .sonstige = none := by decide
 

@@ -48,7 +48,7 @@ GmbH als einzigen Komplementär); er ist im Modul `Firma` eingeordnet und hier n
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 23 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 23 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition).
 * Keine Überlebenden, keine Sätze ohne brechenden Mutanten, keine Definitionen ohne Killer.
 
 ## Nicht modelliert

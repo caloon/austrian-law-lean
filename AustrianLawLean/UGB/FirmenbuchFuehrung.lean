@@ -60,7 +60,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 
 **Wortlautfragen (ohne Rechtsprechung):**
 * § 8 Abs 3 knüpft die Eintragungspflicht der Gesellschaft bürgerlichen Rechts daran, dass die Gesellschaft „den Schwellenwert des § 189“ überschreitet. Ob damit die Überschreitung im einzelnen Geschäftsjahr (700 000 Euro Umsatzerlöse) oder der Eintritt der Rechtsfolgen nach § 189 Abs 2 gemeint ist (mit Pufferjahr), sagt der Text nicht. Das Modell rechnet beide Lesarten und gibt `offen`, wo sie auseinandergehen (`gesbrEintragung`, `gesbr_lesarten_gehen_auseinander`).
-* § 10 Abs 1b verlangt „zumindest einen Monat lang“ Abfragbarkeit. Ob der Tag, der dem Tag der Aufnahme nach Monaten entspricht, noch dazu gehört, sagt der Text nicht; das Modell gibt für diesen Tag `offen` (`abfragbarkeitPflicht`, `abfragbarkeit_grenzen`).
+* § 10 Abs 1b verlangt „zumindest einen Monat lang“ Abfragbarkeit. Der Text nennt den Endtag nicht; das Modell rechnet nach § 902 Abs 2 ABGB wie bei den übrigen Fristen des Pakets: Der Tag, der dem Aufnahmetag nach einem Monat entspricht, zählt noch dazu (`abfragbarkeitPflicht`, `abfragbarkeit_grenzen`); die Mindestdauer wird nicht verschoben.
 * § 10 Abs 2 Satz 1 („tunlichst innerhalb eines Zeitraumes von zwei Monaten“) nennt keine Regel für ein Ende an einem freien Tag. Das Modell rechnet das rechnerische Ende und das nach `Fristende.Regel.zivilrecht` verschobene und gibt dazwischen `offen` (`veroeffentlichungTunlich`, `tunlich_lesarten`).
 * § 11 Abs 1 („in der Regel“) nennt die Ausnahmen nicht abschließend; das Modell gibt außerhalb von Abs 3 `offen`, wenn eine andere Vorschrift eine Ausnahme vorsehen könnte (`beglaubigungErforderlich`).
 
@@ -71,8 +71,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 * **Einsicht und Auszug (§ 9; `einsicht_beispiele`, `bestaetigung_nur_wenn_nicht_ersichtlich`):** Hauptbuch und Urkundensammlung sind für jedermann einsehbar; das gilt für andere Teile des Firmenbuchs nicht aus § 9 Abs 1 (offen). Der Auszug ist beglaubigt, wenn nicht verzichtet wird (`auszug_beglaubigt_grenzen`).
 * **Bekanntmachung (§ 10; `bekannt_grenzen`, `veroeffentlichung_beispiele`, `sonstige_veroeffentlichung_immer_amtsblatt`):** Die Eintragung gilt mit dem Beginn des Vollzugstages als bekannt gemacht, am Vortag nicht. Das Amtsblatt entfällt nur bei Einzelunternehmern und eingetragenen Personengesellschaften, sonstige Veröffentlichungen gehen immer in beide Medien.
 * **Höchstsätze (§ 10 Abs 2 Satz 3 und 4; `entgelt_grenzen`):** Der Höchstsatz kommt aus der Verordnung (Parameter); das Entgelt darf ihn erreichen, nicht überschreiten. Ob der Höchstsatz marktüblich ist, bleibt eine Wertung (`hoechstsatzMarktueblichW`).
-* **Anmeldung (§ 11; `beglaubigung_beispiele`):** Die E-ID-Anmeldung mit Online-Formular durch die unternehmerisch tätige natürliche Person selbst braucht keine Beglaubigung; schon eine Vertretung, ein anderer Kanal oder eine Person, die nicht nach § 8 Abs 1 unternehmerisch tätig ist, nimmt die Ausnahme weg. Die Vollmacht braucht stets dieselbe Form wie die Anmeldung.
-* **Zweigniederlassung (§ 12; `eintragungspflicht_zweigniederlassung_grenzen`, `eintragungsangaben_zweigniederlassung`):** Der ausländische Rechtsträger wird nur eingetragen, wenn er im Inland eine Zweigniederlassung hat; die Tätigkeit der Zweigniederlassung ist immer einzutragen, ein Register nur, wenn das Personalstatut eines vorsieht, eine Person nur, wenn sich ihre Vertretungsbefugnis auf die Zweigniederlassung erstreckt.
+* **Anmeldung (§ 11; `beglaubigung_beispiele`):** Die E-ID-Anmeldung mit Online-Formular durch die unternehmerisch tätige natürliche Person selbst braucht keine Beglaubigung; schon eine Vertretung, ein anderer Kanal oder eine Person, die nicht nach § 8 Abs 1 unternehmerisch tätig ist, nimmt die Ausnahme weg. Die Vollmacht braucht dieselbe Form wie die Anmeldung; das Modell gibt `offen`, wenn eine andere Ausnahme offen ist (`vollmachtForm`).
+* **Zweigniederlassung (§ 12; `eintragungspflicht_zweigniederlassung_grenzen`, `eintragungsangaben_zweigniederlassung`):** Der ausländische Rechtsträger wird nur eingetragen, wenn er im Inland eine Zweigniederlassung hat; die Tätigkeit der Zweigniederlassung ist immer einzutragen, ein Register nur, wenn das Personalstatut eines vorsieht, eine nicht kraft Gesetzes vertretungsbefugte Person nur dann, wenn sich ihre Vertretungsbefugnis auf die Zweigniederlassung erstreckt (`vertreterEinzutragen`: sonst ausgeschlossen, sonst `offen`, weil die Pflicht selbst aus § 3 FBG käme).
 
 **Annahmen:**
 * Tage sind Tagesnummern (`AVG.Fristen.Tag`), Datumsrechnung nach `Grundlagen.Datum`.
@@ -81,10 +81,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 104 Mutanten, 97 gültig, 94 getötet, 3 überlebt, 7 ungültig (Fehler in einer Definition).
-* Überlebende: `vollmachtForm`, je eines der drei Felder `selbstDurchNatuerlichePerson`, `mitEid`, `mitOnlineFormular` von `false` auf `true`: gleichwertig, weil `beglaubigungErforderlich` die Ausnahme nur bei allen drei zugleich gewährt (Abs 3); ein einzelnes Feld ändert das Ergebnis nicht. Der Mutant mit allen dreien wäre nicht gleichwertig und bricht den Satz mit `vollmachtForm .nein = .beglaubigt` (Zeile 510).
-* Satz ohne brechenden Mutanten: `marktueblich_voreinstellung_offen` (Zugriffsfunktion `hoechstsatzMarktueblichW` hat keinen gültigen Mutanten).
-* Definitionen ohne gültigen Mutanten: `endeBeiderLesarten` (Handmutant `Ende.aus nominal nominal`: GETÖTET, Lean-Fehler in `tunlich_lesarten`), `hoechstsatzMarktueblichW` (Handmutant Ergebnis immer `.offen`: GETÖTET durch `marktueblich_voreinstellung_offen`).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 99 Mutanten, 93 gültig, 90 getötet, 3 überlebt, 6 ungültig (Fehler in einer Definition).
+* Überlebende: `vollmachtForm`, je eines der drei Felder `selbstDurchNatuerlichePerson`, `mitEid`, `mitOnlineFormular` von `false` auf `true`: gleichwertig, weil `beglaubigungErforderlich` die Ausnahme nur bei allen drei zugleich gewährt (Abs 3). Der Mutant mit allen dreien bricht den Satz mit `vollmachtForm .nein = .beglaubigt`.
+* Satz ohne brechenden Mutanten: `marktueblich_voreinstellung_offen` (Zugriffsfunktion `hoechstsatzMarktueblichW`, Handmutant unten).
+* Definitionen ohne gültigen Mutanten: `endeBeiderLesarten` (Handmutant `Ende.aus nominal nominal`: GETÖTET durch `tunlich_lesarten`), `hoechstsatzMarktueblichW` (Handmutant Ergebnis immer `.offen`: GETÖTET durch `marktueblich_voreinstellung_offen`).
 
 ## Nicht modelliert
 
@@ -258,20 +258,17 @@ def veroeffentlichungsumfang (gesetzAnders : Bool) : Umfang :=
 inductive Pflicht where
   /-- Die Eintragung muss abfragbar sein. -/
   | abfragbar
-  /-- Die Lesarten gehen auseinander (Endtag des Monats). -/
-  | offen
   /-- Die Vorschrift verlangt nichts mehr. -/
   | keineBindung
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 1b zweiter Halbsatz: Aufgenommene Eintragungen müssen „zumindest einen Monat lang“ abfragbar bleiben. Der Tag, der nach Monaten dem Tag der Aufnahme entspricht
-    (`Datum.plusMonate aufnahme 1`), ist offen (Lesart 1: Monat vollendet, Lesart 2: Monat läuft am Folgetag ab); davor besteht die Pflicht, danach nicht mehr. Vor der
-    Aufnahme ist nichts abfragbar, die Pflicht fehlt dort nicht, sondern die Aufnahme ist offen (`unverzueglich`, nicht modelliert), hier `keineBindung`.
+/-- § 10 Abs 1b zweiter Halbsatz: Aufgenommene Eintragungen müssen „zumindest einen Monat lang“ abfragbar bleiben. Die Frist wird nach § 902 Abs 2 ABGB wie die übrigen Fristen dieses Pakets gerechnet: Sie endet mit
+    Ablauf des Tages, der nach Monaten dem Tag der Aufnahme entspricht (`Datum.plusMonate aufnahme 1`); an diesem Tag besteht die Pflicht noch, danach verlangt die Vorschrift nichts mehr (`keineBindung`; „zumindest“ sagt
+    nichts über die Zeit danach). Vor der Aufnahme ist nichts abfragbar, die Aufnahme selbst ist offen (`unverzueglich`, nicht modelliert), hier `keineBindung`. Mindestdauer: keine Verschiebung.
     @key p10/abs1b -/
 def abfragbarkeitPflicht (aufnahme t : Datum) : Pflicht :=
   if Datum.lt t aufnahme then .keineBindung
-  else if Datum.lt t (Datum.plusMonate aufnahme 1) then .abfragbar
-  else if Datum.le t (Datum.plusMonate aufnahme 1) then .offen
+  else if Datum.le t (Datum.plusMonate aufnahme 1) then .abfragbar
   else .keineBindung
 
 /-- § 10 Abs 2 Satz 1: Die Veröffentlichung im Amtsblatt soll „tunlichst“ innerhalb von zwei Monaten nach Erteilung der Druckgenehmigung erfolgen. `ja` bis zum rechnerischen Ende,
@@ -385,20 +382,20 @@ inductive Angabe where
   | personalstatut
   /-- Das Register und die Nummer der Eintragung, sofern das Personalstatut eine Registereintragung vorsieht (Satz 2). -/
   | registerUndNummer
-  /-- Personen, die nicht kraft Gesetzes vertretungsbefugt sind, wenn sich ihre Befugnis auf die inländische Zweigniederlassung erstreckt (Satz 3). -/
-  | vertreter
   deriving DecidableEq, Repr
 
-/-- Welche Angaben einzutragen sind. `personalstatutSiehtRegisterVor`: Das Personalstatut sieht eine Registereintragung vor. `vertreterNichtKraftGesetz` und
-    `befugnisErstrecktSichAufZweigniederlassung`: ob es eine Person gibt, die nicht kraft Gesetzes vertreten darf, und ob sich ihre Befugnis auf die
-    Zweigniederlassung erstreckt.
+/-- Welche Angaben einzutragen sind. `personalstatutSiehtRegisterVor`: Das Personalstatut sieht eine Registereintragung vor.
     @key p12/abs3/satz1
-    @key p12/abs3/satz2
+    @key p12/abs3/satz2 -/
+def eintragungsangaben (personalstatutSiehtRegisterVor : Bool) : List Angabe :=
+  [.angabenNachFbg, .taetigkeit, .personalstatut] ++ (if personalstatutSiehtRegisterVor then [.registerUndNummer] else [])
+
+/-- § 12 Abs 3 Satz 3: Personen, die nicht auf Grund des Gesetzes befugt sind, den Rechtsträger zu vertreten, sind „nur dann“ einzutragen, wenn sich die Vertretungsbefugnis auf die inländische Zweigniederlassung
+    erstreckt. Das ist eine notwendige Bedingung: Erstreckt sie sich nicht, ist die Eintragung ausgeschlossen (`nein`); erstreckt sie sich, folgt die Eintragung nicht aus dieser Vorschrift (die Pflicht
+    käme aus § 3 FBG, nicht gelesen): `offen`.
     @key p12/abs3/satz3 -/
-def eintragungsangaben (personalstatutSiehtRegisterVor vertreterNichtKraftGesetz befugnisErstrecktSichAufZweigniederlassung : Bool) : List Angabe :=
-  [.angabenNachFbg, .taetigkeit, .personalstatut] ++
-    (if personalstatutSiehtRegisterVor then [.registerUndNummer] else []) ++
-    (if vertreterNichtKraftGesetz && befugnisErstrecktSichAufZweigniederlassung then [.vertreter] else [])
+def vertreterEinzutragen (befugnisErstrecktSichAufZweigniederlassung : Bool) : Wertung :=
+  if befugnisErstrecktSichAufZweigniederlassung then .offen else .nein
 
 /-- § 12 Abs 2 Satz 1 und 2: Bei der Anmeldung ist das Bestehen des Rechtsträgers als solchen nachzuweisen, und die einzutragenden Tatsachen sind aufzunehmen. -/
 structure ZweigniederlassungAnmeldung where
@@ -469,15 +466,15 @@ theorem sonstige_veroeffentlichung_immer_amtsblatt :
     sonstigeVeroeffentlichung.amtsblatt = true ∧ sonstigeVeroeffentlichung.ediktsdatei = true := by decide
 
 /-- Umfang: ganzer Inhalt, wenn das Gesetz nichts anderes vorschreibt. -/
-theorem umfang_beispiele :
+theorem veroeffentlichungsumfang_beispiele :
     veroeffentlichungsumfang false = .ganzerInhalt ∧ veroeffentlichungsumfang true = .nachSondervorschrift := by decide
 
-/-- Abfragbarkeit, beidseitig: Aufnahme 10. 1. 2027: am 9. Jänner keine Bindung, bis 9. Februar abfragbar, am 10. Februar offen, ab 11. Februar keine Bindung. -/
+/-- Abfragbarkeit, beidseitig: Aufnahme 10. 1. 2027: am 9. Jänner keine Bindung, bis einschließlich 10. Februar abfragbar, ab 11. Februar keine Bindung. -/
 theorem abfragbarkeit_grenzen :
     abfragbarkeitPflicht ⟨2027, 1, 10⟩ ⟨2027, 1, 9⟩ = .keineBindung ∧
     abfragbarkeitPflicht ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = .abfragbar ∧
     abfragbarkeitPflicht ⟨2027, 1, 10⟩ ⟨2027, 2, 9⟩ = .abfragbar ∧
-    abfragbarkeitPflicht ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = .offen ∧
+    abfragbarkeitPflicht ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = .abfragbar ∧
     abfragbarkeitPflicht ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = .keineBindung := by decide +kernel
 
 /-- Die zwei Lesarten der Zweimonatsfrist: Druckgenehmigung am 5. 10. 2026 (Montag), rechnerisches Ende Samstag, 5. 12. 2026. Bis dahin `ja`; am Montag, 7. 12. 2026 (verschoben)
@@ -527,11 +524,9 @@ theorem eintragungspflicht_zweigniederlassung_grenzen :
 /-- Die Tätigkeit der Zweigniederlassung und das Personalstatut sind immer einzutragen (`RS0123719`: die Tätigkeit ist zwingend), das Register nur bei Vorsehen
     durch das Personalstatut, ein Vertreter nur, wenn seine Befugnis sich auf die Zweigniederlassung erstreckt. -/
 theorem eintragungsangaben_zweigniederlassung :
-    eintragungsangaben false false false = [.angabenNachFbg, .taetigkeit, .personalstatut] ∧
-    eintragungsangaben true false false = [.angabenNachFbg, .taetigkeit, .personalstatut, .registerUndNummer] ∧
-    eintragungsangaben false true true = [.angabenNachFbg, .taetigkeit, .personalstatut, .vertreter] ∧
-    eintragungsangaben false true false = [.angabenNachFbg, .taetigkeit, .personalstatut] ∧
-    eintragungsangaben false false true = [.angabenNachFbg, .taetigkeit, .personalstatut] := by decide
+    eintragungsangaben false = [.angabenNachFbg, .taetigkeit, .personalstatut] ∧
+    eintragungsangaben true = [.angabenNachFbg, .taetigkeit, .personalstatut, .registerUndNummer] ∧
+    vertreterEinzutragen false = .nein ∧ vertreterEinzutragen true = .offen := by decide
 
 /-- Die Anmeldung ist nur vollständig, wenn der Nachweis und die Tatsachen da sind. -/
 theorem anmeldung_vollstaendig_grenzen :

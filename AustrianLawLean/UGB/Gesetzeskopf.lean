@@ -34,9 +34,8 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 16 Mutanten, 16 gültig, 8 getötet, 8 überlebt, 0 ungültig.
-* Überlebende (8) und Definitionen ohne Killer: `einfuehrungInOesterreich` und `erfassungsstichtag`. Beide Daten sind Tatsachen aus dem Kopfdokument bzw. eine Festlegung des Projekts (Erfassungsstichtag); die Sätze `einfuehrung_nach_stammfassung` und `juengste_novelle_nach_einfuehrung` prüfen nur die Ordnung zu den anderen Kopfdaten, nicht die einzelnen Tage. Ein Satz, der die Tage wiederholt, wäre leer.
-* Sätze ohne brechenden Mutanten: `einfuehrung_nach_stammfassung`, `juengste_novelle_nach_einfuehrung` (derselbe Grund: Verschiebungen um einen Tag oder ein Jahr ändern die Ordnung nicht).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 16 Mutanten, 16 gültig, 16 getötet, 0 überlebt, 0 ungültig. `kopf_beispiel` hält alle vier Konstanten (Stammfassung, Einführung, jüngste Novelle, Erfassungsstichtag) mit `=` fest.
+* Sätze ohne brechenden Mutanten: `einfuehrung_nach_stammfassung`, `juengste_novelle_nach_einfuehrung` (Ordnung der Jahreszahlen; die Daten selbst hält `kopf_beispiel`).
 
 ## Nicht modelliert
 
@@ -68,9 +67,10 @@ theorem einfuehrung_nach_stammfassung : stammfassung.2 < einfuehrungInOesterreic
 /-- Befund (§ 0): Die jüngste genannte Novelle liegt nach der Einführung in Österreich. -/
 theorem juengste_novelle_nach_einfuehrung : einfuehrungInOesterreich.jahr < juengsteNovelleBgbl.2 := by decide
 
-/-- Nicht-Leerheit: gültige Daten, Stammfassung 219/1897, Novelle 61/2026, der Erfassungsstichtag liegt nach der Einführung. -/
+/-- Alle Kopfdaten wörtlich festgehalten: Stammfassung 219/1897, Einführung am 1. 3. 1939, Novelle 61/2026, Erfassungsstichtag 1. 1. 1991; die Daten sind gültig, der Stichtag liegt nach der Einführung. -/
 theorem kopf_beispiel :
-    stammfassung = (219, 1897) ∧ Datum.gueltig einfuehrungInOesterreich = true ∧ Datum.gueltig erfassungsstichtag = true ∧
+    stammfassung = (219, 1897) ∧ einfuehrungInOesterreich = ⟨1939, 3, 1⟩ ∧ erfassungsstichtag = ⟨1991, 1, 1⟩ ∧
+      Datum.gueltig einfuehrungInOesterreich = true ∧ Datum.gueltig erfassungsstichtag = true ∧
       juengsteNovelleBgbl = (61, 2026) ∧ Datum.lt einfuehrungInOesterreich erfassungsstichtag = true := by decide
 
 end AustrianLawLean.UGB.Gesetzeskopf

@@ -55,9 +55,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 13 (0 Tre
 
 ## Mutationstest
 
-`tools/mutiere.py` (16. Dezember 2026, dieses Modul): 56 Mutanten, 53 gültig, 51 getötet, 2 überlebt, 3 ungültig (Fehler in einer Definition).
-* Überlebende: `eingetragen` (`Wertung.und innerhalb beweis` zu `Wertung.und beweis innerhalb`) und `unrichtigeEintragung` (`Wertung.oder` mit vertauschten Argumenten): Vertauschen der Argumente eines kommutativen Kleene-Operators (`Wertung.und`/`Wertung.oder`) ergibt dieselbe Funktion; gleichwertiger Mutant.
-* Definition ohne gültigen Mutanten: `richtigesGerichtFuerAnmeldung` (Handmutant Ergebnis immer `true`: GETÖTET durch `verlegung_beispiele`, `1 2 = false`).
+`tools/mutiere.py` (16. Dezember 2026, nach der Überarbeitung nach dem Review, dieses Modul): 59 Mutanten, 56 gültig, 54 getötet, 2 überlebt, 3 ungültig (Fehler in einer Definition).
+* Überlebende: `eingetragen` (`Wertung.und innerhalb beweis` zu `Wertung.und beweis innerhalb`) und `unrichtigeEintragung` (`Wertung.oder` mit vertauschten Argumenten): Vertauschen der Argumente eines kommutativen Operators ergibt dieselbe Funktion: gleichwertiger Mutant.
+* Definition ohne gültigen Mutanten: `richtigesGerichtFuerAnmeldung` (Handmutant Ergebnis immer `true`: GETÖTET durch `verlegung_beispiele`). Handmutant für die neue Untergrenze in `innerhalb15Tagen` (Bedingung immer falsch): GETÖTET durch `publizitaet_innerhalb_15_tage`.
 
 ## Nicht modelliert
 
@@ -146,11 +146,12 @@ inductive Wirkung where
 def nichtEingetragen (dritterKannteDieTatsache : Bool) : Wirkung :=
   if dritterKannteDieTatsache then .gegenDrittenWirksam else .nichtEntgegenhaltbar
 
-/-- § 15 Abs 2 Satz 2: Ob eine Rechtshandlung innerhalb von 15 Tagen nach der Eintragung vorgenommen wurde. `ja` bis zum rechnerischen Ende (Eintragungstag plus 15 Tage),
+/-- § 15 Abs 2 Satz 2: Ob eine Rechtshandlung innerhalb von 15 Tagen nach der Eintragung vorgenommen wurde. Vor dem Eintragungstag liegt sie nicht „nach der Eintragung“ (`nein`; dann gilt Abs 1). `ja` bis zum rechnerischen Ende (Eintragungstag plus 15 Tage),
     `nein` nach dem spätesten verschobenen Ende (keine Regel der Norm), dazwischen `offen`. Die Frist ist eine Schutzfrist des Dritten (kein Zeitpunkt, bis zu dem eine Handlung
     zu setzen ist); wer die Verschiebung ablehnt, liest die untere, wer sie annimmt, die obere Grenze.
     @key p15/abs2/satz2 -/
 def innerhalb15Tagen (k : Fristkalender) (eintragung rechtshandlung : Datum) : Wertung :=
+  if Datum.lt rechtshandlung eintragung then .nein else
   (endeBeiderLesarten Regel.zivilrecht k (Datum.plusTage eintragung 15).toTag).rechtzeitig rechtshandlung.toTag
 
 /-- § 15 Abs 2 Satz 1 und 2: Ist die Tatsache eingetragen, muss der Dritte sie gegen sich gelten lassen, außer bei Rechtshandlungen innerhalb von 15 Tagen, sofern er
@@ -249,7 +250,9 @@ theorem fristende_lesarten :
     innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = .offen ∧
     innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ = .nein ∧
     innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 1⟩ ⟨2026, 12, 16⟩ = .ja ∧
-    innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 1⟩ ⟨2026, 12, 17⟩ = .nein := by decide +kernel
+    innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 1⟩ ⟨2026, 12, 17⟩ = .nein ∧
+    innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 10⟩ ⟨2026, 12, 9⟩ = .nein ∧
+    innerhalb15Tagen (Fristende.argKalender) ⟨2026, 12, 10⟩ ⟨2026, 12, 10⟩ = .ja := by decide +kernel
 
 /-- Unrichtige Eintragung: ohne Veranlassen und ohne verschuldetes Nichtlöschen keine Wirkung nach Abs 3; sonst Geltenlassen, wenn kein Gegenbeweis (`nein`, `nein`); jeder der
     beiden Gegenbeweise entlastet; offen, wenn keiner feststeht und einer offen ist. -/
