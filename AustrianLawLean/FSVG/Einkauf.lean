@@ -64,6 +64,7 @@ Keine aus Rechtsprechung oder Materialien belegt.
   Abs 5 und mindestens ein Viertel davon ist (Lesart: ein Viertel wird aufgerundet).
 * **Teilzahlung (`zahlungsweise_ja`, `zahlungsweise_nein`, `zahlungsweise_offen`; ausgewiesen als Entfaltung):** Ist die Zahlung in einem Betrag zumutbar,
   gibt es keine Raten; ist sie es nicht, bis zu 60 Monatsraten; steht die wirtschaftliche Lage nicht fest, ist das Ergebnis offen.
+  Der Offen-Ausgang ist monoton und exakt (`zahlungsweise_monoton`, `zahlungsweise_exakt`).
 * **Raten und Verzug (`rate_grenze`, `verzug_grenze`):** Mit 60 Raten ist die Grenze erreicht, mit 61 nicht mehr; zwei
   aufeinanderfolgende Raten im Verzug lassen die Bewilligung bestehen, drei lassen sie erlöschen.
 * **Fälligkeit (an Beispielen gezeigt, `rate_faellig_beispiele`; kein ∀-Satz):** Die erste Rate ist am 20. des auf die Zustellung folgenden Kalendermonats fällig,
@@ -94,6 +95,7 @@ namespace AustrianLawLean.FSVG.Einkauf
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton Exakt)
 
 /-- Das Geschlecht für den Betrag nach Abs 5. -/
 inductive Geschlecht where
@@ -164,6 +166,23 @@ theorem zahlungsweise_ja : zahlungsweise .ja = .einBetrag := rfl
 theorem zahlungsweise_nein : zahlungsweise .nein = .raten := rfl
 /-- Ausgewiesen (Entfaltung von `zahlungsweise`): ohne Angabe bleibt das Ergebnis offen. -/
 theorem zahlungsweise_offen : zahlungsweise = .offen := rfl
+
+/-- Flacher Ergebnistyp (`Grundlagen.WertungSchnittstelle`): genau `offen` ist offen. -/
+instance : Verfeinerbar Zahlungsweise := Verfeinerbar.flach Zahlungsweise.offen
+
+/-- **Monotonie:** Wer die offene Wertung „zumutbar“ entscheidet, ändert nie eine bereits feste Zahlungsweise. -/
+theorem zahlungsweise_monoton : Monoton (fun w : Wertung => zahlungsweise w) := by
+  intro a b h
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- **Exaktheit:** Die Zahlungsweise ist genau dann offen, wenn die Wertung „zumutbar“ offen ist; ihre zwei Entscheidungen
+    führen zu verschiedenen Zahlungsweisen (Einmalzahlung, Raten). -/
+theorem zahlungsweise_exakt : Exakt (fun w : Wertung => zahlungsweise w) := by
+  intro a ha
+  refine ⟨.ja, .nein, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals (cases a <;> simp_all [zahlungsweise, Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert] <;> decide)
 
 /-- § 20 Abs 6 Satz 2: Die Zahl der Monatsraten ist zulässig, wenn sie zwischen 1 und 60 liegt (Obergrenze aus dem Wortlaut
     „höchstens 60“; die Untergrenze 1 ist Lesart, der Wortlaut nennt keine, und ob eine einzige Rate noch eine „Teilzahlung“ ist,

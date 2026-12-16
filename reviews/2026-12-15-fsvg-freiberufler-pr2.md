@@ -107,3 +107,5 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 4, Klasse 4: 5
 | Klasse 4 Nr. 7 (fehlende Beispiele) | `bglPv_einkuenfte_beispiel` (auch `none`-Zweig) ergänzt; weitere Vergleichsbeispiele bleiben offen (Beispiele im Fragenmodul: `frage_beitrag_hoechst`). |
 | Klasse 4 Nr. 8 (Beispiel mit `orden`) | `uv_orden_alter_beispiel`; ein Beispiel mit Alter 14 bei offener Wertung für `pv` besteht bereits als allgemeiner Satz `pv_unter15_nie_offen`. |
 | Klasse 4 Nr. 9 (Antworten beginnen nicht mit Ja/Nein/Offen) | Offene W-Fragen; bewusst nicht geändert (Betragsfrage, Datumsfrage). |
+| Nachtrag Schlussprüfung (Fall) | Die Sätze im Fall heißen jetzt nach den Rollen: `aerztin_landesdienst`, `ziviltechniker_nicht_ausgenommen`, `aerztin_beginn`, `aerztin_beitrag` (früher mit Vornamen). |
+| Nachtrag Schlussprüfung (Einkauf) | `Zahlungsweise` hat jetzt eine Instanz `Verfeinerbar` und die Sätze `zahlungsweise_monoton` und `zahlungsweise_exakt` (AGENTS.md 3.2). Der Befund zum Einkauf nennt den Betrag nach Abs 5 als Grundbetrag ohne die Erhöhung nach Abs 8. |
