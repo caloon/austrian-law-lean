@@ -16,12 +16,12 @@ entrichteten Beträge von der tatsächlichen Jahresabgabenschuld auszugleichen.�
 * **Die Rundung nach § 204 BAO wirkt bei der Kohleabgabe nie** (`abgabe_cent`): Der Satz von 0,05 Euro je kg sind genau 5 Cent je kg;
   für jede Menge ist die Abgabe in Cent `5 * kg`, gerundet und ungerundet gleich (`abgabe_gerundet_gleich_abgerundet`). Das gilt für jede
   Menge, nicht nur für die Beispiele (anders als bei Erdgas und Strom, wo ein Satz auf Bruchteile eines Cents lauten kann).
-* **Die Abgabe ist über Teilmengen additiv** (`abgabe_add`): Mehrere Lieferungen im selben Monat dürfen zusammengerechnet werden, ohne dass
-  Rundung etwas verändert (Bemessungsgrundlage ist die gelieferte oder verbrauchte Menge in kg, § 5 Abs 1; der Kalendermonat als Zeitraum ist § 6 Abs 1 Satz 1).
+* **Die Abgabe ist über Teilmengen additiv** (`abgabe_add`): Die Abgabe ist in der Menge additiv (Linearität in kg und Cent), die Rundung
+  ändert dabei nichts; das ist eine Aussage über die Arithmetik, nicht über ein Zusammenrechnungsrecht (Bemessungsgrundlage ist die gelieferte oder verbrauchte Menge in kg, § 5 Abs 1; der Kalendermonat als Zeitraum ist § 6 Abs 1 Satz 1).
 * **Die Schwelle liegt bei 1 000 kg im Monat** (`zuEntrichten_abgabe_null_gdw`): Bei der **Lesart** der Bagatellgrenze je Kalendermonat (`Abgabe`,
-  Annahme 4) ist die Abgabe eines Monats genau dann nicht zu entrichten, wenn weniger als 1 000 kg geliefert oder verbraucht wurden (999 kg
-  sind 49,95 Euro, 1 000 kg sind 50 Euro).
-* **Die Grenze nimmt nie mehr, als sie fallen lässt** (`zuEntrichten_le`, `zuEntrichten_monoton`, `Abgabe.zuEntrichten_null_oder_voll`): Der entrichtete Betrag
+  Annahme 4) ist die Abgabe eines Monats genau dann nicht zu entrichten, wenn der Abgabenschuldner (Lieferer, § 1 Abs 1 Z 1, oder verbrauchender Kohlehändler oder -erzeuger, Z 2; § 4) im Kalendermonat insgesamt weniger als 1 000 kg geliefert oder verbraucht hat
+  (999 kg sind 49,95 Euro, 1 000 kg sind 50 Euro). Die Menge je Empfänger ist nicht maßgeblich: Ein Lieferer mit 900 kg an einen Haushalt und 5 000 kg an andere schuldet für alle 5 900 kg.
+* **Die Grenze fordert nie mehr als die Abgabe und lässt je Monat höchstens 4 999 Cent entfallen (Kohle: 4 995)** (`zuEntrichten_le`, `zuEntrichten_monoton`, `Abgabe.zuEntrichten_null_oder_voll`): Der entrichtete Betrag
   ist nie größer als die Abgabe und wächst mit ihr; für beliebige Cent-Beträge fallen höchstens 4 999 Cent aus (`ausfall_hoechstens`), bei der Kohleabgabe
   höchstens 4 995 Cent (`ausfall_kohle_hoechstens`; die Abgabe ist ein Vielfaches von 5 Cent, die Schranke gilt bei 999 kg scharf).
 * **Rechnerisch hilft Aufteilen auf Monate dem Schuldner** (`zuEntrichten_superadditiv`): Unter der Lesart je Kalendermonat ohne Jahresausgleich wird bei
@@ -48,7 +48,7 @@ open KohleAbgG.Abgabe
 /-! ## Satz und Rundung -/
 
 /-- § 5 Abs 2: Die Abgabe in Cent ist für jede Menge genau `5 * kg` (0,05 Euro je kg sind 5 Cent je kg); die kaufmännische Rundung nach
-    § 204 BAO ändert nichts. Satz über das Modell (Satz in Millicent, 1 Cent sind 1 000 Millicent). -/
+    § 204 BAO ändert nichts. Satz über das Modell, kein bloßer Definitionssatz (Befund: Millicent gegen Cent, keine Rundung; Satz in Millicent, 1 Cent sind 1 000 Millicent). -/
 theorem abgabe_cent (kg : Nat) : inCentGerundet (abgabe kg) = 5 * kg := by
   unfold inCentGerundet abgabe satz
   omega
@@ -56,7 +56,7 @@ theorem abgabe_cent (kg : Nat) : inCentGerundet (abgabe kg) = 5 * kg := by
 /-- Beispiel zu `abgabe_cent`: 2 000 kg sind 10 000 Cent, 1 kg sind 5 Cent. -/
 example : inCentGerundet (abgabe 2000) = 5 * 2000 ∧ inCentGerundet (abgabe 1) = 5 := by decide
 
-/-- Gerundet und abgerundet ist bei der Kohleabgabe dasselbe, für jede Menge. -/
+/-- Gerundet und abgerundet ist bei der Kohleabgabe dasselbe, für jede Menge. (Folgesatz aus `abgabe_cent`, im Kern eine Entfaltung der Definitionen, ausgewiesen.) -/
 theorem abgabe_gerundet_gleich_abgerundet (kg : Nat) : inCentGerundet (abgabe kg) = inCentAbgerundet (abgabe kg) := by
   unfold inCentGerundet inCentAbgerundet abgabe satz
   omega
@@ -64,7 +64,7 @@ theorem abgabe_gerundet_gleich_abgerundet (kg : Nat) : inCentGerundet (abgabe kg
 /-- Beispiel: 333 kg, 1 665 Cent in beiden Rechnungen. -/
 example : inCentGerundet (abgabe 333) = 1665 ∧ inCentAbgerundet (abgabe 333) = 1665 := by decide
 
-/-- Die Abgabe ist über Teilmengen additiv (Millicent und Cent). -/
+/-- Die Abgabe ist über Teilmengen additiv (Millicent und Cent). Teil 1 ist die Entfaltung der Definition (`Nat.add_mul`, Definitionssatz, ausgewiesen); Teil 2 folgt aus `abgabe_cent`. -/
 theorem abgabe_add (a b : Nat) :
     abgabe (a + b) = abgabe a + abgabe b ∧ inCentGerundet (abgabe (a + b)) = inCentGerundet (abgabe a) + inCentGerundet (abgabe b) := by
   refine ⟨?_, ?_⟩

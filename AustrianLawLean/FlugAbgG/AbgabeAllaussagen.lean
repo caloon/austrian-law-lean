@@ -14,14 +14,14 @@ Alle Sätze gelten für das **Modell**; was ein Satz über das Gesetz sagt, steh
 
 * **Mit der Entfernung nie teurer (`betrag_neu_fallend_in_entfernung`):** In der geltenden Fassung (`Fassung.ab2020`; sie gilt nach § 16 Abs 7 nicht für Abflüge, denen ein Rechtsgeschäft vor dem 1. September 2020 zugrunde liegt) ist der Tarif je Passagier in der Entfernung nicht steigend (schwach monoton, eine Stufe bei 350 km): 30 Euro unter 350 km,
   12 Euro ab 350 km (`betrag_neu_gdw`), unabhängig von der Zone. Das folgt aus § 5 Abs 1 und 2 FlugAbgG in der geltenden Fassung (Abs 2 „weniger als 350 km“) und ist eine
-  Eigenschaft des Wortlauts, keine Lesart; beide Seiten der Grenze: 349 999 m und 350 000 m (Beispiel unten).
+  Eigenschaft des Wortlauts, keine Lesart (die Abgabe sinkt nicht streng: 30 Euro unter 350 km, danach konstant 12 Euro; `betrag_neu_zonenfrei`, `betrag_alt_entfernungsfrei` sind Definitionssätze, ausgewiesen); beide Seiten der Grenze: 349 999 m und 350 000 m (Beispiel unten).
 * **Wann die Neufassung billiger ist (`neu_billiger_gdw`):** Für denselben Flug ist der Tarif seit 1. September 2020 genau dann niedriger als nach der Staffel bis 31. August 2020, wenn
-  die Zone die Langstrecke ist und die Entfernung mindestens 350 km beträgt. Annahme: Die Zone der Anlage 1 und 2 ist Eingabe und für die alte Fassung richtig bestimmt.
+  die Zone die Langstrecke ist und die Entfernung mindestens 350 km beträgt. Annahme: Die Zone der Anlage 1 und 2 ist Eingabe und für die alte Fassung richtig bestimmt; „Langstrecke“ meint hier die Zone der Anlagen (alte Fassung), die Entfernungsgrenze 350 km die der neuen.
 * **Welche Fassung gilt (`fassungFuer_frueher_gdw`, `fassungFuer_bis2020_gdw`, `fassungFuer_ab2020_gdw`, `fassungFuer_monoton`):** Die drei Fassungen sind eine vollständige Einteilung nach
   Abflugdatum und Rechtsgeschäft (§ 16 Abs 7 Satz 3 und 4; die Grenze 1. Jänner 2018 stammt aus dem Modell von `fassungFuer`, § 16 Abs 5, der hier nicht zitiert ist); mit festem Rechtsgeschäft geht die Fassung mit dem Abflugdatum nie zurück. Ein Rechtsgeschäft ab 1. September 2020 ändert nichts
   (`rechtsgeschaeft_ab_2020_ohne_wirkung`), eines vor diesem Tag hält die alte Fassung für jeden späteren Abflug am Leben (`altes_rechtsgeschaeft_haelt_alt`; Lesart zum Wortlaut „in Fällen,
   in denen einem Abflug nach dem 31. August 2020 ein Rechtsgeschäft zu Grunde liegt“: das Modell prüft nicht, ob das Rechtsgeschäft zeitlich vor dem Abflug liegt).
-* **Abgabe eines Abflugs (`abgabe_gdw_pflichtig`, `abgabe_nicht_pflichtig_null`, `abgabe_neu_grenzen`):** Für die nicht modellierte Fassung vor 2018 ist das Ergebnis `none`; sonst ist die Abgabe
+* **Abgabe eines Abflugs (`abgabe_pflichtig_eq`, `abgabe_nicht_pflichtig_null`, `abgabe_neu_grenzen`):** Für die nicht modellierte Fassung vor 2018 ist das Ergebnis `none`; sonst ist die Abgabe
   Tarif mal Zahl der nicht befreiten Personen, wenn der Abflug abgabepflichtig ist, und sonst 0. In der geltenden Fassung (`.ab2020`) liegt sie bei Pflicht zwischen 12 Euro und 30 Euro je zahlendem
   Passagier (nicht für Abflüge mit altem Rechtsgeschäft, die nach der Staffel zahlen, auch weniger). Die Umsatzsteuer ist nicht gesondert modelliert (§ 5 Abs 3: Lesart, Annahme (5) in `FlugAbgG.Abgabe`). Das Ergebnis `none` für die Fassung vor 2018 zeigt hier kein Satz, nur ein Beispiel in `FlugAbgG.Abgabe`.
 * **Additivität (`abgabe_append`):** Teilt man die Passagiere eines Abflugs in zwei Listen, ist die Abgabe die Summe der beiden Abgaben (gleicher Tarif, gleicher Abflug).
@@ -40,7 +40,7 @@ namespace AustrianLawLean.FlugAbgG.Abgabe
 
 /-! ## Tarif (§ 5) -/
 
-/-- § 5 Abs 1 und 2 (geltende Fassung): Der Tarif ist 30 Euro genau bei einer Entfernung unter 350 km, sonst 12 Euro; für jede Zone und jede Entfernung. -/
+/-- § 5 Abs 1 und 2 (geltende Fassung): Der Tarif ist 30 Euro genau bei einer Entfernung unter 350 km, sonst 12 Euro; für jede Zone und jede Entfernung. (Entfaltung von `betrag`, Definitionssatz, ausgewiesen.) -/
 theorem betrag_neu_gdw (z : Zone) (e : Nat) :
     (betrag .ab2020 z e = some 3000 ↔ e < kurzstreckeMeter) ∧ (betrag .ab2020 z e = some 1200 ↔ kurzstreckeMeter ≤ e) := by
   unfold betrag
@@ -48,10 +48,10 @@ theorem betrag_neu_gdw (z : Zone) (e : Nat) :
   · simp [h]
   · simp [h, Nat.not_lt.mp h]
 
-/-- Der Tarif seit 1. September 2020 hängt nicht von der Zone ab (§ 5 Abs 1 und 2 nennen keine Zone). -/
+/-- Der Tarif seit 1. September 2020 hängt nicht von der Zone ab (§ 5 Abs 1 und 2 nennen keine Zone). (Definitionssatz, ausgewiesen, `rfl`.) -/
 theorem betrag_neu_zonenfrei (z z' : Zone) (e : Nat) : betrag .ab2020 z e = betrag .ab2020 z' e := rfl
 
-/-- Der Tarif der Staffel bis 31. August 2020 hängt nicht von der Entfernung ab (§ 5 Abs 1 alte Fassung nennt nur die Zone). -/
+/-- Der Tarif der Staffel bis 31. August 2020 hängt nicht von der Entfernung ab (§ 5 Abs 1 alte Fassung nennt nur die Zone). (Definitionssatz, ausgewiesen, `rfl`.) -/
 theorem betrag_alt_entfernungsfrei (z : Zone) (e e' : Nat) : betrag .bis2020 z e = betrag .bis2020 z e' := rfl
 
 /-- Mit der Entfernung nie teurer (schwach monoton): In der geltenden Fassung `.ab2020` ist der Tarif je Passagier in der Entfernung nicht steigend. Das ist eine Eigenschaft des Wortlauts („weniger als 350 km“ kostet mehr); für Abflüge mit Rechtsgeschäft vor dem 1. September 2020 gilt die Staffel (`fassungFuer`). -/
@@ -129,7 +129,7 @@ def zahlende (ps : List Person) : Nat := (ps.filter (fun p => !personBefreit p))
 /-- Die Zahl der zahlenden Personen ist höchstens die Zahl aller Personen an Bord. -/
 theorem zahlende_le (ps : List Person) : zahlende ps ≤ ps.length := List.length_filter_le _ _
 
-/-- Ist der Abflug nicht abgabepflichtig (kein inländischer Flughafen, kein Mineralöl oder eine Befreiung nach § 3 Z 3, 4, 6, 7, 8), ist die Abgabe 0, für jede Fassung ab 2018. -/
+/-- (Definitionssatz, ausgewiesen.) Ist der Abflug nicht abgabepflichtig (kein inländischer Flughafen, kein Mineralöl oder eine Befreiung nach § 3 Z 3, 4, 6, 7, 8), ist die Abgabe 0, für jede Fassung ab 2018. -/
 theorem abgabe_nicht_pflichtig_null (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps : List Person) (h : abgabepflichtig a = false) (hf : f ≠ .frueher) :
     abgabe f z e a ps = some 0 := by
   cases f
@@ -137,8 +137,8 @@ theorem abgabe_nicht_pflichtig_null (f : Fassung) (z : Zone) (e : Nat) (a : Abfl
   · simp [abgabe, betrag, h]
   · simp [abgabe, betrag, h]
 
-/-- Implikation (kein „genau dann“): Ist der Abflug abgabepflichtig, ist die Abgabe der Tarif mal die Zahl der nicht befreiten Personen (§ 4: Lage des Zielflugplatzes und Zahl der beförderten Passagiere). -/
-theorem abgabe_gdw_pflichtig (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps : List Person) (b : Nat) (hb : betrag f z e = some b) (h : abgabepflichtig a = true) :
+/-- Implikation (kein „genau dann“; deshalb heißt der Satz `abgabe_pflichtig_eq`; Entfaltung der Definition, Definitionssatz, ausgewiesen): Ist der Abflug abgabepflichtig, ist die Abgabe der Tarif mal die Zahl der nicht befreiten Personen (§ 4: Lage des Zielflugplatzes und Zahl der beförderten Passagiere). -/
+theorem abgabe_pflichtig_eq (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps : List Person) (b : Nat) (hb : betrag f z e = some b) (h : abgabepflichtig a = true) :
     abgabe f z e a ps = some (b * zahlende ps) := by
   simp [abgabe, hb, h, zahlende]
 
@@ -146,8 +146,8 @@ theorem abgabe_gdw_pflichtig (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps
 theorem abgabe_neu_grenzen (z : Zone) (e : Nat) (a : Abflug) (ps : List Person) (h : abgabepflichtig a = true) :
     ∃ x, abgabe .ab2020 z e a ps = some x ∧ 1200 * zahlende ps ≤ x ∧ x ≤ 3000 * zahlende ps := by
   by_cases hk : e < kurzstreckeMeter
-  · exact ⟨3000 * zahlende ps, abgabe_gdw_pflichtig _ _ _ _ _ 3000 ((betrag_neu_gdw z e).1.2 hk) h, Nat.mul_le_mul_right _ (by omega), Nat.le_refl _⟩
-  · exact ⟨1200 * zahlende ps, abgabe_gdw_pflichtig _ _ _ _ _ 1200 ((betrag_neu_gdw z e).2.2 (Nat.not_lt.mp hk)) h, Nat.le_refl _, Nat.mul_le_mul_right _ (by omega)⟩
+  · exact ⟨3000 * zahlende ps, abgabe_pflichtig_eq _ _ _ _ _ 3000 ((betrag_neu_gdw z e).1.2 hk) h, Nat.mul_le_mul_right _ (by omega), Nat.le_refl _⟩
+  · exact ⟨1200 * zahlende ps, abgabe_pflichtig_eq _ _ _ _ _ 1200 ((betrag_neu_gdw z e).2.2 (Nat.not_lt.mp hk)) h, Nat.le_refl _, Nat.mul_le_mul_right _ (by omega)⟩
 
 /-- Additivität: Teilt man die Personen eines Abflugs in zwei Listen, ist die Abgabe der ganzen Liste die Summe der Abgaben der Teile (gleicher Tarif, gleicher Abflug). -/
 theorem abgabe_append (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps qs : List Person) :

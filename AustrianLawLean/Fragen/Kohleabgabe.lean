@@ -15,9 +15,9 @@ open Energieabgaben.Gemeinsam
 open KohleAbgG.Abgabe
 open KohleAbgG.AbgabeAllaussagen
 
-/-- **Frage:** Ich bekomme im Monat nur 900 kg Kohle geliefert. Muss die Abgabe dafür entrichtet werden?
+/-- **Frage:** Ich liefere oder verbrauche als Abgabenschuldner (Lieferer, § 1 Abs 1 Z 1, oder verbrauchender Kohlehändler oder -erzeuger, Z 2; § 4) im Monat insgesamt nur 900 kg Kohle. Muss die Abgabe dafür entrichtet werden?
     **Antwort:** Nein, nach der Lesart je Kalendermonat (`KohleAbgG.Abgabe`, Annahme 4; offen, falls der Jahresausgleich ihn erfasst): 900 kg sind 45 Euro, und Beträge
-    unter 50 Euro sind nicht zu entrichten (§ 6 Abs 1 Satz 2 KohleAbgG). Ab 1 000 kg im Monat ist der volle Betrag zu entrichten. Ob der
+    unter 50 Euro sind nicht zu entrichten (§ 6 Abs 1 Satz 2 KohleAbgG). Ab 1 000 kg im Monat ist der volle Betrag zu entrichten. Maßgeblich ist die Menge des Schuldners insgesamt im Kalendermonat (§ 6 Abs 1: „die im Kalendermonat gelieferte oder verbrauchte Menge“), nicht die Menge, die ein einzelner Empfänger bekommt: Ein Haushalt mit 900 kg schuldet die Abgabe nicht, ein Lieferer, der an ihn und an andere im Monat 5 000 kg liefert, schon (270 Euro bei 5 400 kg). Ob der
     Jahresausgleich (§ 6 Abs 2) den Betrag wieder erfasst, sagt der Wortlaut nicht (offen). -/
 theorem frage_neunhundert_kilo :
     inCentGerundet (abgabe 900) = 4500 ∧ zuEntrichten (inCentGerundet (abgabe 900)) = 0 ∧
@@ -25,12 +25,13 @@ theorem frage_neunhundert_kilo :
   decide
 
 /-- **Frage:** Kommt es bei der Kohleabgabe wegen der Rundung auf Cent darauf an, wie die Menge auf Lieferungen verteilt ist?
-    **Antwort:** Nein. 0,05 Euro je kg sind genau 5 Cent je kg; die Abgabe ist für jede Menge `5 * kg` Cent (`abgabe_cent`), und für beliebige
-    Teilmengen ist die Summe gleich (`abgabe_add`). -/
+    **Antwort:** Nein, für die Rundung: 0,05 Euro je kg sind genau 5 Cent je kg; die Abgabe ist für jede Menge `5 * kg` Cent (`abgabe_cent`), und für beliebige
+    Teilmengen ist die Summe gleich (`abgabe_add`). Das heißt nicht, dass die Verteilung auf Monate egal wäre: Wegen der 50-Euro-Grenze kann das Entrichtete davon abhängen
+    (`zuEntrichten_superadditiv`, Lesart je Kalendermonat). -/
 theorem frage_rundung_aufteilung (a b : Nat) :
     inCentGerundet (abgabe (a + b)) = inCentGerundet (abgabe a) + inCentGerundet (abgabe b) := (abgabe_add a b).2
 
-/-- **Frage:** Kann ich die Grenze nutzen, indem ich über das Jahr jeden Monat knapp unter 1 000 kg abnehme?
+/-- **Frage:** Als Abgabenschuldner liefere oder verbrauche ich über das Jahr jeden Monat insgesamt knapp unter 1 000 kg. Bleibt dann die Abgabe unentrichtet?
     **Antwort:** Offen. Nach der Lesart je Kalendermonat wäre in jedem Monat mit 999 kg nichts zu entrichten, im Jahr bei 11 988 kg (59 940 Cent);
     ob der Ausgleich zum letzten Fälligkeitstag (§ 6 Abs 2) diese Beträge erfasst, regelt der Wortlaut nicht (`Abgabe`, Befund zur Bagatellgrenze).
     Der Satz zeigt nur, was die Lesart ergäbe, nicht die Antwort. -/

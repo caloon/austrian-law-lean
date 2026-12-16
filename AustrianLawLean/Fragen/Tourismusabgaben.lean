@@ -62,11 +62,11 @@ theorem frage_kaernten_mindestens :
     ktagBeitrag 7 0 1000000 = 1635 ∧ ktagBeitrag 7 2 1000000 = 1635 := by
   decide
 
-/-! ## Silvester als 15. Geburtstag: Tirol und Niederösterreich -/
+/-! ## Letzter Tag des Jahres des 15. Geburtstags: Tirol und Niederösterreich -/
 
 open TourismusAbg.Naechtigungsabgabe in
-/-- **Frage:** Mein Kind ist am 1. Jänner 2011 geboren und übernachtet zu Silvester 2026 (31. Dezember) in einer Pension. Ist es in Tirol von der Aufenthaltsabgabe befreit?
-    **Antwort:** Ja: Tirol befreit Nächtigungen „bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden“, hier 2026. In Niederösterreich (Befreiung „bis zum vollendeten 15. Lebensjahr“, nach der Lesart des Modells: noch nicht 15 Jahre alt) wäre es am 31. Dezember 2026 mit genau 15 Jahren nicht mehr befreit.
+/-- **Frage:** Mein Kind ist am 1. Jänner 2011 geboren und übernachtet zu Silvester 2026 (31. Dezember) in einer Pension (Annahme: kein Hauptwohnsitz in der Gemeinde, kein Befreiungsgrund). Ist es in Tirol von der Aufenthaltsabgabe befreit?
+    **Antwort:** Ja (Tirol rechnet die Altersbefreiung bis zum Ende des Kalenderjahres, am 31. Dezember 2026 ist das Kind 15 Jahre und 364 Tage alt, der 15. Geburtstag war der 1. Jänner 2026): Tirol befreit Nächtigungen „bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden“, hier 2026. In Niederösterreich (Befreiung „bis zum vollendeten 15. Lebensjahr“, nach der Lesart des Modells: noch nicht 15 Jahre alt) wäre es am 31. Dezember 2026 mit genau 15 Jahren nicht mehr befreit.
     Die Tiroler Grenze ist nie strenger als die niederösterreichische (`TourismusAbg.NaechtigungsabgabeAllaussagen.kalenderjahr_nie_strenger`). Die Lesart der niederösterreichischen Grenze ist nicht durch eine Entscheidung belegt. -/
 theorem frage_silvester_tirol_noe :
     altersBefreit (abgabe .tirol).altersgrenze ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = true ∧
@@ -88,8 +88,8 @@ theorem frage_salzburg_untergrenze :
 /-! ## Eine Familie in Tirol -/
 
 open TourismusAbg.Naechtigungsabgabe in
-/-- **Frage:** Zwei Erwachsene und ein achtjähriges Kind übernachten im Februar 2027 drei Nächte in einer Pension in Tirol. Zahlen sie insgesamt mehr als 15 Euro Aufenthaltsabgabe?
-    **Antwort:** Ja: 15,60 Euro. Das Kind ist befreit (Lesart des Modells: bis zum Ende des Kalenderjahres der Vollendung des 15. Lebensjahres), die zwei Erwachsenen zahlen je Nacht 2,60 Euro (Betrag im Gesetz, ohne Verordnung für das Gebiet des Tourismusverbandes; welche Verordnung gilt, wurde nicht gelesen).
+/-- **Frage:** Zwei Erwachsene und ein achtjähriges Kind übernachten im Februar 2027 drei Nächte in einer Pension in Tirol (Annahme: kein Hauptwohnsitz in der Gemeinde, kein Befreiungsgrund). Zahlen sie insgesamt mehr als 15 Euro Aufenthaltsabgabe?
+    **Antwort:** Ja: 15,60 Euro. Das Kind ist befreit (Lesart des Modells: bis zum Ende des Kalenderjahres der Vollendung des 15. Lebensjahres), die zwei Erwachsenen zahlen je Nacht 2,60 Euro (Betrag im Gesetz, ohne Verordnung für das Gebiet des Tourismusverbandes; welche Verordnung gilt, wurde nicht gelesen; hebt die Verordnung des Verbands den Satz an, bis höchstens 5 Euro, ist der Betrag höher, die Antwort „mehr als 15 Euro“ bliebe wahr).
     Die Abgabe für drei Nächte ist das Dreifache der Abgabe für eine Nacht (`TourismusAbg.NaechtigungsabgabeAllaussagen.summe_linear_in_naechten`). -/
 theorem frage_tirol_familie :
     summe .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ 3

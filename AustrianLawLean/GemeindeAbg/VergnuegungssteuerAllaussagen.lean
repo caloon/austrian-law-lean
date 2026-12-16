@@ -11,6 +11,7 @@ Fassung: wie `GemeindeAbg.Vergnuegungssteuer` (RIS, Landesrecht, geltende Fassun
 
 Zitate (Wortlaut RIS):
 * **Salzburg § 7 Abs 4:** „Die Abgabensumme ist auf den nächsten durch 10 teilbaren Centbetrag zu runden; dabei sind Beträge ab einschließlich 5 Cent aufzurunden und Beträge unter 5 Cent abzurunden.“
+* **Salzburg § 9 Abs 2 Z 1 (Freikarten, Beruf und öffentliche Aufgabe):** „Bei der Abgabenbemessung für die im § 2 Abs. 2 Z 1 bis 3, 5 und 7 bis 12 genannten Veranstaltungen haben außer Betracht zu bleiben: 1. Freikarten, die an Personen ausgegeben werden, die an der Durchführung der Veranstaltung in Ausübung ihres Berufes oder ihrer öffentlichen Aufgabe beteiligt sind bis zum Ausmaß von 25 % aller für die Veranstaltungen ausgegebenen Eintrittskarten;“
 * **Salzburg § 9 Abs 2 Z 2 (Freikarten):** „sonstige Freikarten bis zum Ausmaß von 5% aller für die Veranstaltungen ausgegebenen Eintrittskarten, höchstens aber 50 Stück.“
 * **Salzburg § 18 Abs 1:** „Die Bauschabgabe kann von der Gemeinde bis zu einem Satz von 1,34 € für je angefangene 10 m2 des benützten Raumes, für die im Freien gelegenen Teile mit der Hälfte dieses Satzes, festgelegt werden.“
 
@@ -28,8 +29,8 @@ Alle Befunde gelten für die Funktionen des Moduls `Vergnuegungssteuer` (Annahme
   (`runde10_abstand`, beide Grenzen erreicht, `runde10_grenzen`), und das Ergebnis ist bei erneuter Rundung stabil (`runde10_idempotent`, `runde10_mono`). Die Salzburger Kartensteuer ist deshalb stets durch
   10 teilbar und weicht von der auf ganze Cent abgerundeten Abgabe um höchstens fünf Cent nach oben ab (`sbg_kartenabgabe_vielfaches`, `sbg_kartenabgabe_abstand`).
 * **Salzburg, Freikarten: Mehr ausgegebene Karten können weniger Karten in der Bemessung ergeben** (`sbg_karten_nicht_monoton`): Wegen der Obergrenzen in Hundertteilen wächst die Zahl der freien Karten mit der Zahl der
-  ausgegebenen. Bei 5 Berufs- und einer sonstigen Freikarte sind es bei 19 ausgegebenen Karten 15 in der Bemessung, bei 20 nur 14. Der Rückgang beträgt je ausgegebener Karte höchstens eine Karte
-  (`sbg_karten_fast_monoton`). **Annahmen:** die Zahl der tatsächlich vergebenen Freikarten ist Eingabe und bleibt gleich; im Gesetz sind sie nur nach oben beschränkt. Die beiden Obergrenzen (25 % für Berufs- und öffentliche-Aufgaben-Freikarten, § 9 Abs 2 Z 1, und 5 % bzw. 50 Stück für sonstige) werden wie im Basismodul getrennt gerechnet; ihre Summe von 30 % (Grundlage der „sieben Zehntel“) ist eine Lesart. § 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2 (nicht alle); das Modell prüft das nicht.
+  ausgegebenen. Bei 5 Berufs- und einer sonstigen Freikarte sind es bei 19 ausgegebenen Karten 15 in der Bemessung, bei 20 nur 14. Der Rückgang beträgt beim Schritt auf eine ausgegebene Karte mehr höchstens eine Karte
+  (`sbg_karten_fast_monoton`; für mehrere zusätzliche Karten folgt das durch Induktion, ist aber nicht bewiesen). Der Rückgang entsteht, weil bei 19 Karten die fünf Berufs-Freikarten die Obergrenze 25 % (4 Karten) um eine übersteigen: die überzählige wird besteuert, und bei 20 Karten (Obergrenze 5) nicht mehr. **Annahmen:** die Zahl der tatsächlich vergebenen Freikarten ist Eingabe und bleibt gleich; im Gesetz sind sie nur nach oben beschränkt. Die beiden Obergrenzen (25 % für Berufs- und öffentliche-Aufgaben-Freikarten, § 9 Abs 2 Z 1, und 5 % bzw. 50 Stück für sonstige) werden wie im Basismodul getrennt gerechnet; ihre Summe von 30 % (Grundlage der „sieben Zehntel“) ist eine Lesart. § 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2 (nicht alle); das Modell prüft das nicht.
 * **Salzburg, Freikarten, Schranken für alle Eingaben:** Mindestens sieben Zehntel der ausgegebenen Karten bleiben in der Bemessung (`sbg_karten_mindestens_sieben_zehntel`); je mehr Freikarten, desto weniger
   Karten in der Bemessung (`sbg_karten_antiton`); ohne Freikarten alle (`sbg_karten_ohne_frei`); die sonstigen Freikarten verringern die Zahl höchstens um 50 (`sbg_sonstige_hoechstens_50`).
 * **Kartenpreis: Grundlage und Abgabe zusammen liegen höchstens zwei Cent unter dem Kartenpreis, nie darüber** (`kartenpreis_abstand`, für jeden Hundertsatz unter 100 und jeden Preis). Bewiesen für Kärnten (Bemessung ohne Abgabe, `abgabeAusKartenpreis`; die Rechnung ist für die anderen Länder ohne Abgabe dieselbe, hier nicht gesondert bewiesen); es ist die Lesart des Moduls, dass die Abgabe im Kartenpreis enthalten ist.
@@ -101,7 +102,7 @@ example : kartenabgabe .salzburg 1000 25 = 250 ∧ kartenabgabe .salzburg 1001 2
 
 /-! ## Freikarten in Salzburg (§ 9 Abs 2) -/
 
-/-- Hilfssatz (Definition ausgewiesen): Die Zahl der Karten in der Bemessung in Salzburg als Formel. -/
+/-- Hilfssatz (Definitionssatz, ausgewiesen): Die Zahl der Karten in der Bemessung in Salzburg als Formel. -/
 theorem sbg_karten_formel (a b c : Nat) :
     kartenInBemessung .salzburg a b c =
       some (a - (min b (a * 25 / 100) + min c (min (a * 5 / 100) 50))) := rfl
@@ -174,7 +175,7 @@ example : grundlageAusKartenpreis .kaernten 35 3 + abgabeAusKartenpreis .kaernte
 
 /-! ## Flächenabgabe (Burgenland § 10, Salzburg § 18) -/
 
-/-- „Je angefangene 10 m²“: Die Zahl der angefangenen Zehner ist `m2 / 10` und höchstens um eins größer; sie deckt die Fläche und überschreitet sie um weniger als 10 m². -/
+/-- „Je angefangene 10 m²“: Die Zahl der angefangenen Zehner ist `m2 / 10` und höchstens um eins größer; sie deckt die Fläche und überschreitet sie um weniger als 10 m². (Entfaltung von `zehner`, Definitionssatz, ausgewiesen.) -/
 theorem zehner_angefangen (m2 : Nat) :
     m2 ≤ zehner m2 * 10 ∧ zehner m2 * 10 < m2 + 10 ∧ m2 / 10 ≤ zehner m2 ∧ zehner m2 ≤ m2 / 10 + 1 := by
   unfold zehner
@@ -194,12 +195,12 @@ theorem flaechenabgabe_freien_nie_mehr (l : Land) (m2 : Nat) (s x y : Nat)
     (hx : flaechenabgabe l m2 true s = some x) (hy : flaechenabgabe l m2 false s = some y) : x ≤ y := by
   cases l <;> simp [flaechenabgabe, flaechensatz, runde10] at hx hy <;> omega
 
-/-- Burgenland: Die Flächenabgabe ist 1,05 Euro je angefangene 10 m², unabhängig vom eingegebenen Satz (Hilfssatz zu `burgenland_flaeche_fest`, mit der Formel). -/
+/-- Burgenland: Die Flächenabgabe ist 1,05 Euro je angefangene 10 m², unabhängig vom eingegebenen Satz (Hilfssatz, Definitionssatz, ausgewiesen, zu `burgenland_flaeche_fest`, mit der Formel). -/
 theorem burgenland_flaeche_formel (m2 s : Nat) :
     flaechenabgabe .burgenland m2 false s = some (105 * zehner m2) := by
   simp [flaechenabgabe, flaechensatz]
 
-/-- Salzburg: Ein Satz über 1,34 Euro je angefangene 10 m² ist unzulässig (`none`), für jede Fläche, im Freien wie sonst. -/
+/-- Salzburg: Ein Satz über 1,34 Euro je angefangene 10 m² ist unzulässig (`none`), für jede Fläche, im Freien wie sonst. (Definitionssatz, ausgewiesen.) -/
 theorem flaechenabgabe_sbg_ueber (m2 s : Nat) (f : Bool) (h : 134 < s) :
     flaechenabgabe .salzburg m2 f s = none := by
   simp [flaechenabgabe, flaechensatz]
@@ -211,6 +212,15 @@ theorem flaechenabgabe_sbg_hoechstens (m2 s x : Nat) (f : Bool)
   have hm : s * zehner m2 ≤ 134 * zehner m2 := Nat.mul_le_mul_right _ (by
     simp [flaechenabgabe, flaechensatz] at hx; omega)
   cases f <;> simp [flaechenabgabe, flaechensatz, runde10] at hx ⊢ <;> omega
+
+/-- Beispiel (scharfe Stelle von `flaechenabgabe_sbg_hoechstens`): 25 m² sind drei Zehner, `runde10 (134 * 3)` ist 400, und die Abgabe im Saal bei 1,34 Euro Satz ist genau 400. -/
+example : flaechenabgabe .salzburg 25 false 134 = some (runde10 (134 * zehner 25)) ∧ runde10 (134 * zehner 25) = 400 := by decide
+
+/-- Beispiel (scharfe Stelle von `sbg_karten_mindestens_sieben_zehntel`, Schranke `7 * a ≤ 10 * x` mit Gleichheit): 20 ausgegebene Karten, 5 Berufs- und 1 sonstige Freikarte: 14 Karten in der Bemessung, `7 * 20 = 10 * 14`. Dazu `sbg_karten_antiton`: bei 3 statt 5 Berufs-Freikarten sind es 16 (nicht weniger). -/
+example : kartenInBemessung .salzburg 20 5 1 = some 14 ∧ 7 * 20 = 10 * 14 ∧ kartenInBemessung .salzburg 20 3 1 = some 16 := by decide
+
+/-- Beispiel (scharfe Stelle von `sbg_sonstige_hoechstens_50`): bei 2 000 ausgegebenen Karten und 60 sonstigen Freikarten bleiben 1 950 in der Bemessung, ohne sie 2 000; der Unterschied ist genau 50. -/
+example : kartenInBemessung .salzburg 2000 0 60 = some 1950 ∧ kartenInBemessung .salzburg 2000 0 0 = some 2000 := by decide
 
 /-- Beispiel: 25 m² sind drei angefangene Zehner; Burgenland 3,15 Euro, im Freien 1,57 Euro; Salzburg bei 1,34 Euro: 4,02 Euro wird 4,00 Euro, im Freien 2,01 Euro wird 2,00 Euro. -/
 example : flaechenabgabe .burgenland 25 false 0 = some (105 * zehner 25) ∧ flaechenabgabe .burgenland 25 true 7 = some 157 ∧

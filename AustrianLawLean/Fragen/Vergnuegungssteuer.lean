@@ -11,9 +11,9 @@ namespace AustrianLawLean.Fragen.Vergnuegungssteuer
 
 open GemeindeAbg.Vergnuegungssteuer GemeindeAbg.VergnuegungssteuerAllaussagen
 
-/-- **Frage:** Wir geben für ein Konzert in Salzburg mehr Karten aus (20 statt 19). Kann dadurch weniger Karten in die Bemessung der Kartensteuer kommen?
+/-- **Frage:** Wir geben für eine Veranstaltung in Salzburg, für die die Freikartenregel gilt (§ 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2, nicht für alle; das Modell prüft das nicht), mehr Karten aus (20 statt 19). Kann dadurch weniger Karten in die Bemessung der Kartensteuer kommen?
 **Antwort:** Ja. Im Modell (Salzburg § 9 Abs 2 Vergnügungssteuergesetz 1998: Freikarten bis zu bestimmten Hundertteilen der ausgegebenen Karten, sonstige höchstens 50 Stück) sind es bei 5 Berufs- und 1 sonstigen
-Freikarte 15 Karten bei 19 ausgegebenen und 14 bei 20, weil die Obergrenzen mit der Zahl der Karten steigen. Der Rückgang beträgt höchstens eine Karte je zusätzlich ausgegebener Karte.
+Freikarte 15 Karten bei 19 ausgegebenen und 14 bei 20, weil die Obergrenzen mit der Zahl der Karten steigen: Bei 19 Karten sind höchstens 4 Berufs-Freikarten außer Betracht, die fünfte wird besteuert, bei 20 Karten sind es 5. Beim Schritt auf eine Karte mehr beträgt der Rückgang höchstens eine Karte (für mehrere zusätzliche Karten folgt das durch Induktion, ist aber nicht bewiesen).
 Annahme: Die Zahl der tatsächlich vergebenen Freikarten bleibt gleich. -/
 theorem frage_mehr_karten_weniger_bemessung :
     kartenInBemessung .salzburg 19 5 1 = some 15 ∧ kartenInBemessung .salzburg 20 5 1 = some 14 ∧
@@ -31,7 +31,7 @@ theorem frage_salzburg_zehn_cent :
   ⟨sbg_kartenabgabe_vielfaches, sbg_kartenabgabe_abstand, by decide⟩
 
 /-- **Frage:** Eine Karte kostet 9,01 Euro einschließlich einer Vergnügungssteuer von 25 Hundertteilen (Kärnten). Ist die Summe aus Grundlage und Steuer immer genau der Kartenpreis?
-**Antwort:** Nein, im Modell nicht immer: Durch das Abrunden fehlen bis zu 2 Cent, nie ist die Summe höher als der Preis. Bei 9,01 Euro sind es 7,20 Euro Grundlage und 1,80 Euro Steuer, zusammen
+**Antwort:** Nein, im Modell nicht immer: Durch das Abrunden fehlen bei einem beliebigen Hundertsatz unter 100 höchstens 2 Cent (2 Cent werden erst bei sehr kleinen Sätzen erreicht, etwa 3 Hundertteilen und 0,35 Euro; bei 25 Hundertteilen, auch bei 10, fehlt nach Nachrechnung höchstens 1 Cent, das ist hier nicht bewiesen), nie ist die Summe höher als der Preis. Bei 9,01 Euro sind es 7,20 Euro Grundlage und 1,80 Euro Steuer, zusammen
 9 Euro. Annahmen: Die Steuer ist im Kartenpreis enthalten (Lesart des Moduls); die Umsatzsteuer bleibt in Kärnten außer Betracht (§ 5 Abs 1) und ist hier nicht enthalten. -/
 theorem frage_kartenpreis_rundung :
     grundlageAusKartenpreis .kaernten 901 25 + abgabeAusKartenpreis .kaernten 901 25 = 900 ∧

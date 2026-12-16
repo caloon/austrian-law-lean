@@ -5,8 +5,8 @@ import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 
 Fassung: wie `TourismusAbg/Naechtigungsabgabe.lean` (RIS, Landesrecht, Fassungen vom 7. Dezember 2026 und die schon kundgemachten Fassungen ab 2027; die Dokumentnummern
 `LTI40051516`, `LTI40051515`, `LKT40021098`, `LKT40021099`, `LSB40028520`, `LSB40028747`, `LWI40017989`, `LWI40017990`, `LVB40033106` und die übrigen stehen dort). Dieses Modul fügt **Sätze** und eine Hilfsdefinition (`schritt`, die Rechenschritt von `summe` benennt) hinzu
-und ändert keine Definition des Basismoduls. `Naechtigungsabgabe.lean` prüft einzelne Fassungen, Beträge und Geburtsdaten (`decide`); hier stehen Aussagen **für alle Fassungen,
-Beträge, Entgelte, Quadratmeter, Nächte, Gästegruppen und Daten**. Keine neue Norm, keine neue Dokumentnummer; die Wortlaute und das Ergebnis der Rechtsprechungsabfrage
+und ändert keine Definition des Basismoduls. `Naechtigungsabgabe.lean` prüft einzelne Fassungen, Beträge und Geburtsdaten (`decide`); hier stehen Aussagen **für alle Werte der Eingaben (Monat als Zahl, Beträge,
+Entgelte, Quadratmeter, Nächte, Gästegruppen und Daten**; für den Monat gilt das nur für die gelesenen Fassungen (siehe den Punkt Geltungsbereich der Fassungen unten). Keine neue Norm, keine neue Dokumentnummer; die Wortlaute und das Ergebnis der Rechtsprechungsabfrage
 stehen im Kopf von `Naechtigungsabgabe.lean`.
 
 Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe.lean`, dort gegen das RIS geprüft):
@@ -27,7 +27,7 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
   unter der Lesart des Moduls `Naechtigungsabgabe`, keine Aussage der Gesetze).
 * **Sätze je Fassung:** kein Satz der Tabelle sinkt mit späterer Fassung (`satz_monoton_in_fassung`), und ein einmal vorhandener Satz bleibt (`satz_bleibt`); Eigenschaften der gelesenen Tabelle.
 * **Rahmen der Festsetzung:** Wo das Gesetz den Betrag nennt, ist er ohne Verordnung der Abgabe (`fester_ohne_verordnung`); wo nur ein Höchstbetrag steht, bleibt ohne Festsetzung nur
-  `satzUnzulaessig` (`hoechstsatz_braucht_festsetzung`). Genaue Rahmen für alle Beträge und Fassungen: Tirol 2,60 bis 5 Euro (`tirol_rahmen`), Vorarlberg bis 3,80 Euro (`vorarlberg_rahmen`),
+  `satzUnzulaessig` (`hoechstsatz_braucht_festsetzung`). Genaue Rahmen für alle Beträge, **für die gelesenen Fassungen der Tabelle `satz`** (nicht für frühere Rechtslagen): Tirol 2,60 bis 5 Euro (`tirol_rahmen`), Vorarlberg bis 3,80 Euro (`vorarlberg_rahmen`),
   Salzburg 20 vH bis 100 vH des Höchstbetrags mit der Stichtagsgrenze 1. 10. 2026 (`salzburg_rahmen_c`, `salzburg_rahmen_ab`).
 * **Wien:** nie ein Betrag je Nacht (`wien_nie_betrag_je_nacht`); die Ortstaxe wächst mit der Fassung (`wienOrtstaxe_monoton_fassung`), ist nie über 8 vH des Entgelts
   (`wienOrtstaxe_hoechstens_entgelt`); die Erhöhung am 1. 7. 2027 ist `e * 3 / 100` oder einen Cent mehr, beide Enden erreicht (`wienOrtstaxe_erhoehung`); die Aufteilung des Entgelts verschiebt die Summe um höchstens einen Cent
@@ -39,6 +39,7 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
 
 ## Nicht bewiesen und Lesarten
 
+* **Geltungsbereich der Fassungen:** Die Sätze quantifizieren über jeden `Monat`, die Tabelle `satz` ist aber nur für die gelesenen Fassungen belegt (Dezember 2026, ab 2027, Salzburg ab 1. 10. 2024, Mobilitätsbeitrag ab 1. 5. 2025). Für frühere Monate geben die Sätze die Tabelle wieder, nicht die damalige Rechtslage (etwa Salzburg bis 30. 11. 2023 mit 1,80 Euro im Gesetz, Mobilitätsbeitrag vor Mai 2025, Wien vor der gelesenen Fassung); eine Aussage über das Gesetz machen sie nur für die gelesenen Fassungen.
 * Die Befunde zu Fassungen und Ländervergleich gelten für die **Tabelle des Moduls** (gelesene Bestimmungen, Stand 7. Dezember 2026), nicht für alle Landesgesetze oder künftige Fassungen.
 * Die Altersgrenzen ‚bis zum vollendeten N. Lebensjahr‘ sind eine **Lesart** (siehe `## Spannungen` in `Naechtigungsabgabe.lean`); die Sätze zu ihrem Verhältnis zur Kalenderjahr-Grenze und
   zum Geburtstag folgen aus dieser Lesart und aus der Rechenregel des Moduls `Lebensalter`, nicht aus einer Entscheidung.
@@ -164,7 +165,7 @@ theorem hoechstsatz_braucht_festsetzung (l : Land) (m : Monat) (k : Kategorie) (
     betragOhneBefreiung l m k q none = .satzUnzulaessig := by
   simp [betragOhneBefreiung, hs, hq, ha]
 
-/-- Tirol § 6 Abs 1 und 2: Der Satz für das Gebiet eines Tourismusverbandes ist genau dann zulässig, wenn er zwischen 2,60 und 5 Euro liegt (beide Grenzen eingeschlossen; für alle Fassungen und alle Beträge). -/
+/-- Tirol § 6 Abs 1 und 2: Der Satz für das Gebiet eines Tourismusverbandes ist genau dann zulässig, wenn er zwischen 2,60 und 5 Euro liegt (beide Grenzen eingeschlossen; für alle Beträge, Fassungen der gelesenen Tabelle; die Untergrenze ist Lesart). -/
 theorem tirol_rahmen (m : Monat) (e : Nat) :
     betragOhneBefreiung .tirol m .beherbergung .gesetz (some e) =
       if 260 ≤ e ∧ e ≤ 500 then .betrag e 0 else .satzUnzulaessig := by
@@ -176,7 +177,7 @@ theorem vorarlberg_rahmen (m : Monat) (e : Nat) :
       if e ≤ 380 then .betrag e 0 else .satzUnzulaessig := by
   simp [betragOhneBefreiung, satz, Satz.massgeblich]
 
-/-- Salzburg § 5 Abs 2 Z 1: Der Satz in Gemeinden ohne Tourismusverband oder mit Ortsklasse C liegt zwischen 20 vH des Höchstbetrags und dem Höchstbetrag, beide Grenzen eingeschlossen (bis 30. 9. 2026 60 bis 300 Cent, ab 1. 10. 2026 70 bis 350 Cent), und der Mobilitätsbeitrag kommt dazu (50 Cent, ab 1. 5. 2027 110 Cent). -/
+/-- Salzburg § 5 Abs 2 Z 1: Der Satz in Gemeinden ohne Tourismusverband oder mit Ortsklasse C liegt zwischen 20 vH des Höchstbetrags und dem Höchstbetrag, beide Grenzen eingeschlossen (ab 1. 10. 2024 bis 30. 9. 2026 60 bis 300 Cent, ab 1. 10. 2026 70 bis 350 Cent), und der Mobilitätsbeitrag kommt dazu (50 Cent, ab 1. 5. 2027 110 Cent). Gilt für die gelesene Tabelle (Fassung ab 1. 10. 2024, Mobilitätsbeitrag laut Gesetz erst ab 1. 5. 2025); für frühere Monate ist `satz` nicht belegt, der Satz sagt dort nichts über die damalige Rechtslage. -/
 theorem salzburg_rahmen_c (m : Monat) (e : Nat) :
     betragOhneBefreiung .salzburg m .beherbergung .gesetz (some e) =
       if (if m < 202610 then 60 else 70) ≤ e ∧ e ≤ (if m < 202610 then 300 else 350)
@@ -184,7 +185,7 @@ theorem salzburg_rahmen_c (m : Monat) (e : Nat) :
   unfold betragOhneBefreiung satz Satz.massgeblich
   by_cases h1 : m < 202610 <;> by_cases h2 : m < 202705 <;> simp [h1, h2] <;> omega
 
-/-- Salzburg § 5 Abs 2 Z 2: wie `salzburg_rahmen_c` für Ortsklasse B oder A (bis 30. 9. 2026 80 bis 400 Cent, ab 1. 10. 2026 100 bis 500 Cent). -/
+/-- Salzburg § 5 Abs 2 Z 2: wie `salzburg_rahmen_c` für Ortsklasse B oder A (ab 1. 10. 2024 bis 30. 9. 2026 80 bis 400 Cent, ab 1. 10. 2026 100 bis 500 Cent; gelesene Fassungen, wie dort). -/
 theorem salzburg_rahmen_ab (m : Monat) (e : Nat) :
     betragOhneBefreiung .salzburg m .hoehereOrtsklasse .gesetz (some e) =
       if (if m < 202610 then 80 else 100) ≤ e ∧ e ≤ (if m < 202610 then 400 else 500)
@@ -211,13 +212,13 @@ theorem wien_nie_betrag_je_nacht (m : Monat) (k : Kategorie) (q : Quelle) (e : O
     · have hm : gr ∉ (abgabe .wien).gruende := by simpa using hc
       right; simp [hm, betragOhneBefreiung, wien_kein_satz]
 
-/-- Die Wiener Ortstaxe für dasselbe Entgelt sinkt in einer späteren Fassung nie (5 vH, ab 1. 7. 2027 8 vH; für alle Fassungen und alle Entgelte). -/
+/-- Die Wiener Ortstaxe für dasselbe Entgelt sinkt in einer späteren Fassung nie (5 vH, ab 1. 7. 2027 8 vH; für alle Fassungen der gelesenen Tabelle und alle Entgelte). -/
 theorem wienOrtstaxe_monoton_fassung {m n : Nat} (h : m ≤ n) (e : Nat) :
     wienOrtstaxe m e ≤ wienOrtstaxe n e := by
   unfold wienOrtstaxe
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (wien_satz_monoton h))
 
-/-- Die Wiener Ortstaxe beträgt in keiner Fassung mehr als 8 vH des Entgelts (abgerundet; für alle Fassungen und Entgelte). -/
+/-- Die Wiener Ortstaxe beträgt in keiner Fassung mehr als 8 vH des Entgelts (abgerundet; für alle Fassungen der gelesenen Tabelle und alle Entgelte). -/
 theorem wienOrtstaxe_hoechstens_entgelt (m : Monat) (e : Nat) : wienOrtstaxe m e ≤ e * 8 / 100 := by
   unfold wienOrtstaxe wienSatz
   by_cases h : m < 202707 <;> simp [h] <;> omega
