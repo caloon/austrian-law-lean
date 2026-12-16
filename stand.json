@@ -106704,6 +106704,461 @@
       "dateien": [
         "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
       ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40271316",
+      "hash": "sha256:d7e70b125f6d17a9238756ee4b7d1447b398f4df4822e036287f45007d77964f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/Auslandszustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR12020256",
+      "hash": "sha256:84119b90cc841a187f750d91cd7c90dc1a8db3fb6a738e48915cc0b9657c4856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenFestsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR12020257",
+      "hash": "sha256:fd0ba9994bf1cede91c4a22a85398916cd64217f65f699360a0b5de3c84f40ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenFestsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12020261",
+      "hash": "sha256:d06a13f8df59ee9249eb30e94da7150968edb2b6681254653c77700fd283dd18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenFestsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR12020262",
+      "hash": "sha256:b2fd4f8c9c3c84a20e566c4a58510014b986c9a88692fcbe4496a7e315f1eaa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenFestsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR12020263",
+      "hash": "sha256:1333109d1664589e7bd6a741743dfa712aa0791f4fcd9023817101ca4b45fcd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungAnberaumung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR12020264",
+      "hash": "sha256:1a6f1be092c9126b1b31bfb7cc6932376980781a45ae5e9cbfce6f92520759e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungAnberaumung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12039001",
+      "hash": "sha256:b170ec09db18d2927c1e48fe740232f1767dab72919af267df7c1dbd63e25104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungAnberaumung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "132a",
+      "dokumentnummer": "NOR40254134",
+      "hash": "sha256:af3db959392f62e517cc64582e5afc87c58ca533292475c774e5234fe59714b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungAnberaumung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR12020266",
+      "hash": "sha256:9b5e1c5b629aaddc27b2a1b804c265235cd9e4ac4b61d3b7e57e718aa362ec4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungAnberaumung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40254131",
+      "hash": "sha256:1b057ca03252659fa691dae5a36b2dbd8eca4af013544952547859365e154b27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungErstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR12020268",
+      "hash": "sha256:ee8d588c0246ee95a5e0767d1a7c15e1f734ab9276ca2f70d24fe9ff44cca553",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungErstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR12020269",
+      "hash": "sha256:0e1fd4ee8d3fe0f320b1496b48e56a7e4b36d2c71ad5f7ccb1f3119f17ec5a1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungErstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR12020270",
+      "hash": "sha256:11227646b897d3b1943fa8fef6f9a34dc727fabe9ba569f737969fa852946b63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungErstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR12020271",
+      "hash": "sha256:765054f1ea9142cfd78add67f20836898648ebfd48900b5c744b3ea651e57a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungErstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR12020272",
+      "hash": "sha256:8e620a3258ceaefa61345ce545c8588914556911508db94279a21c2b10c342ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/TagsatzungErstreckung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR12020273",
+      "hash": "sha256:24e94cfcf2d3f1ebc8ca9375516ad24df8c9f52f750a076a5ddf0a8c6593fb89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenTagsatzungenGemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR12020274",
+      "hash": "sha256:74c89dbd504549b406390af2db28d4a1423870ef6d57b17c390f11fb6616132f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenTagsatzungenGemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR12020275",
+      "hash": "sha256:5ead8cdeec03a33bff5866cdbfa45d896b5e35597540fb3484627e42fb984c47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenTagsatzungenGemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR12020276",
+      "hash": "sha256:2f64408918c554b13689005d38554ed12bb2798352a849db1cdadc6997aa7ac1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/FristenTagsatzungenGemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR12020277",
+      "hash": "sha256:c77af25ab813e4ac0be4bc3c96da223522f9aac077401fec92a9737db625795a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR12020278",
+      "hash": "sha256:e281c1dba0ae462ef585b2e713fbc3b3844a7d22eb853974647712f9eed71ad4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR12020279",
+      "hash": "sha256:a26d39e3342b834d2136c127aa62f9710c40444ad4eff979d55345776b3cb1a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR12020280",
+      "hash": "sha256:f0c9db70411b2e8c703253aa9b37b46b27b8e11f581b8e4eb219d354d85561a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR12020281",
+      "hash": "sha256:c7b77ef81ecbd7e87bd2723d0785c18794ec0b416738925ebc6b09100e1afdda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR12020282",
+      "hash": "sha256:9596e31852cc2b56a7e4186a22fb3e1f72c75e9fe8db5b2b82627eb5fde378e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR12020283",
+      "hash": "sha256:cbaa73556e5546d93fcf84f9494570d3057ebcccb63a88dd18ca5a7e01e18475",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR12020285",
+      "hash": "sha256:26707f240b6d6ceb9649d1ea7e57d21396dccd5675aa6c2d4a798a92625aef6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR12020286",
+      "hash": "sha256:143b84a24635ba1e61b6dc756238c4e09cba278057ce15e69c2f36381f2efe46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR12020287",
+      "hash": "sha256:c0c5bfc415d8f97c1113bde79901e98e9f2b5b78154143b4d65da7eb69c77e1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR12020288",
+      "hash": "sha256:746c63eaf52dfe6ec0f1d261f67427dbebdf345d38f7129d4a12cf6670556289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/UnterbrechungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR12020289",
+      "hash": "sha256:3f909839d148b5d15d54f5c418fc91639a51f331aa2070da322264e84f06db89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/UnterbrechungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR12020290",
+      "hash": "sha256:2a757c8f1905be8370d2256b7d5db12f9b280efec59ebfed276537b6abdaa743",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/UnterbrechungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR12020291",
+      "hash": "sha256:b05241e6ddbdf194bd7301f711f21eba6397edb222ea919a428821f413d8b440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/UnterbrechungVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40119959",
+      "hash": "sha256:3d8b927cfe24281fafef9c0b2bd93f2ae5134b5af361fc6bdbf2363b531793b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZPO/UnterbrechungVerfahren.lean"
+      ]
     }
   ],
   "judikatur": [
