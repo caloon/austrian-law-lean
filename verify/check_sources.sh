@@ -182,6 +182,7 @@ sys.exit(1 if fehler else 0)
 PY
 # 7. Kernlogik-Gate (Regeln 3 und 4 im Kopf dieser Datei): verify/kernlogik.py, gleiche Fehlerausgabe und Exit-Konvention
 python3 verify/kernlogik.py || fail=1
+python3 verify/test_kernlogik.py || fail=1
 # 8. Richtlinien-Gate (offline, konzepte/bmf-richtlinien.md Abschnitt 5c): prüft quellen/richtlinien/ (Pflichtfelder,
 #    Abrufdatum nicht in der Zukunft, Alter >= 180 Tage als Warnung, status != geaendert/entfallen), Fundstellen
 #    `<Kürzel> Rz <Nr>` in Lean-Dateien gegen das Register und den Ratchet verify/richtlinien_bestand.json.
