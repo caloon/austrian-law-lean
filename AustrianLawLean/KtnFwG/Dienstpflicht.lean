@@ -8,11 +8,11 @@ Gesetzesnummer 20000381), Gesamtfassung abgerufen am 15. Dezember 2026, letzte �
 § 6 `LKT40020510` (gültig ab 1. August 2025), § 8 `LKT40015519` (gültig ab 1. April 2021), § 9 `LKT40015520`
 (gültig ab 1. April 2021).
 
-**§ 8 K-FWG 2021 (Auszug):** „… das 15. Lebensjahr vollendet und das 60. Lebensjahr noch nicht überschritten hat.“
+**§ 8 Abs 1 Z 3 K-FWG 2021 (Auszug; Aufnahme auf Probe):** „… das 15. Lebensjahr vollendet und das 60. Lebensjahr noch nicht überschritten hat.“
 **§ 9 Abs 1 K-FWG 2021 (Auszug):** „Die aktive Mitgliedschaft in einer Feuerwehr endet jedenfalls mit dem Ablauf des
 Jahres, in dem das Mitglied das 65. Lebensjahr vollendet. Mit seiner Zustimmung gilt das Mitglied der Feuerwehr danach
 bis zum Ablauf des Jahres, in dem es das 70. Lebensjahr vollendet, als Mitglied der Reserve.“
-**§ 6 K-FWG 2021 (Auszug):** „… über Wunsch eines aktiven Mitgliedes, das das 55. Lebensjahr vollendet hat, die
+**§ 6 Abs 3 Z 7 K-FWG 2021 (Auszug; Aufgabe des Ortsfeuerwehrkommandanten):** „… über Wunsch eines aktiven Mitgliedes, das das 55. Lebensjahr vollendet hat, die
 Überstellung in die Gruppe der Mitglieder der Reserve …“
 
 Modelliert werden die Altersgrenzen der Aufnahme, das Ende der aktiven Mitgliedschaft (Kalenderjahr) und die
@@ -31,8 +31,8 @@ Modelliert werden die Altersgrenzen der Aufnahme, das Ende der aktiven Mitglieds
 ## Nicht modelliert
 
 * § 9 Abs 1, Reserve mit Zustimmung bis zum Ablauf des Jahres des 70. Lebensjahres: nicht modelliert.
-* § 10 (Ruhen und Ende der Mitgliedschaft aus anderen Gründen) und die Datenschutzbestimmung über die Löschung von
-  Daten (die dort genannte Altersgrenze 60 betrifft die Datenlöschung, nicht die Mitgliedschaft): nicht modelliert.
+* § 10 (Ruhen und Ende der Mitgliedschaft aus anderen Gründen) und die Datenschutzbestimmung des § 71 über die Löschung
+  von Daten (die dort genannte Altersgrenze 60 betrifft die Datenlöschung, nicht die Mitgliedschaft): nicht modelliert.
 * Überstellung von Amts wegen und Ausschluss: nicht modelliert.
 
 ## Rechtsprechung
@@ -48,12 +48,14 @@ Das Modell folgt dem Wortlaut.
 * **Ende der aktiven Mitgliedschaft (`ktn_aktiv_grenze`):** Im Jahr `g + 65` noch aktiv, im Jahr `g + 66` nicht mehr.
 -/
 
+-- Modultabelle: §§ 6 Abs 3 Z 7, 8 Abs 1 Z 3, 9 Abs 1 K-FWG 2021 (Aufnahme 15 bis 60, Reserve auf Wunsch ab 55, Ende der aktiven Mitgliedschaft im Jahr des 65.) | `ktn_grenzen`, `ktn_reserve_grenze`, `ktn_aktiv_grenze`
+
 namespace AustrianLawLean.KtnFwG.Dienstpflicht
 
-/-- § 8 K-FWG 2021 (Lesart: Alter 15 bis einschließlich 60, ganze Jahre). -/
+/-- § 8 Abs 1 Z 3 K-FWG 2021 (Lesart: Alter 15 bis einschließlich 60, ganze Jahre). -/
 def ktnAufnahme (alter : Nat) : Bool := decide (15 ≤ alter) && decide (alter ≤ 60)
 
-/-- § 6 K-FWG 2021: Überstellung in die Reserve auf Wunsch eines Mitglieds ab vollendetem 55. Lebensjahr. -/
+/-- § 6 Abs 3 Z 7 K-FWG 2021: Überstellung in die Reserve auf Wunsch eines Mitglieds ab vollendetem 55. Lebensjahr. -/
 def ktnReserveAufWunsch (alter : Nat) : Bool := decide (55 ≤ alter)
 
 /-- § 9 Abs 1 K-FWG 2021: aktive Mitgliedschaft bis zum Ablauf des Jahres, in dem das 65. Lebensjahr vollendet wird

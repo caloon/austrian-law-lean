@@ -20,7 +20,7 @@ open AustrianLawLean.KtnFwG.Dienstpflicht
 open AustrianLawLean.VbgFwG.Dienstpflicht
 
 /-- **Frage:** Ich bin 16 Jahre alt. Darf ich in Oberösterreich aktives Mitglied der Freiwilligen Feuerwehr werden?
-    **Antwort:** Ja. Nach § 23 Oö. FWG 2015 wird das 16. Lebensjahr vollendet verlangt; die übrigen Aufnahmevoraussetzungen
+    **Antwort:** Ja. Nach § 23 Abs 3 Z 3 Oö. FWG 2015 wird das vollendete 16. Lebensjahr verlangt; die übrigen Aufnahmevoraussetzungen
     prüft das Modell nicht. -/
 theorem frage_ooe_mit_16 : ooeMitglied 16 = true := by decide
 
@@ -49,7 +49,7 @@ theorem frage_noe_mit_65 : noeAktiv 65 = false := by decide
     (Lesart, im Dateikopf begründet). -/
 theorem frage_ktn_mit_58 : ktnAufnahme 58 = true := by decide
 
-/-- **Frage:** Ich bin ein 45 Jahre alter Mann mit Hauptwohnsitz in einer Vorarlberger Gemeinde. Bin ich zur Feuerwehr
+/-- **Frage:** Ich bin ein 45 Jahre alter Mann, der ständig in einer Vorarlberger Gemeinde wohnt. Bin ich zur Feuerwehr
     dienstpflichtig?
     **Antwort:** Ja. § 15 Abs 1 der Feuerpolizeiordnung verpflichtet Männer im Alter von 18 bis 60 Jahren, die in der
     Gemeinde ständig wohnen. -/

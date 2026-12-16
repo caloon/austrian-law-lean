@@ -7,7 +7,7 @@ Quelle: RIS, Oö. Feuerwehrgesetz 2015 (Gesetzesnummer 20000798), Gesamtfassung 
 letzte Änderung LGBl. Nr. 44/2026. Dokumentnummern: § 23 `LOO40025506` (gültig ab 1. Dezember 2024),
 § 30 `LOO40025511` (gültig ab 1. Dezember 2024), § 44 `LOO40026882` (gültig ab 1. Juli 2026).
 
-**§ 23 Oö. FWG 2015 (Auszug):** „… das 16. Lebensjahr vollendet haben …“ (Mitgliedschaft in der aktiven Feuerwehr).
+**§ 23 Abs 3 Z 3 Oö. FWG 2015 (Auszug):** „… das 16. Lebensjahr vollendet haben …“ (Mitgliedschaft in der aktiven Feuerwehr).
 **§ 23 Abs 5 Oö. FWG 2015:** „Aktive Feuerwehrmitglieder gelten mit Ablauf des Jahres, in dem sie das 65. Lebensjahr
 vollenden, als Feuerwehrmitglieder der Reserve.“
 
@@ -44,9 +44,11 @@ ergab keine Entscheidung zu dieser Altersgrenze. Das Modell folgt dem Wortlaut.
 * **Allgemein (`ooeReserve_iff`):** `ooeReserve g j = true ↔ g + 65 < j`.
 -/
 
+-- Modultabelle: § 23 Abs 3 Z 3 und Abs 5 Oö. FWG 2015 (Mitgliedschaft ab 16, Reserve mit Ablauf des Jahres des 65. Lebensjahres) | `ooe_grenze_16`, `ooe_reserve_allgemein`, `ooe_reserve_grenze`
+
 namespace AustrianLawLean.OoeFwG.Dienstpflicht
 
-/-- § 23 Oö. FWG 2015: aktive Mitgliedschaft nur ab Vollendung des 16. Lebensjahres (Anwendung, nur das Alter; ganze Jahre). -/
+/-- § 23 Abs 3 Z 3 Oö. FWG 2015: aktive Mitgliedschaft nur ab Vollendung des 16. Lebensjahres (Anwendung, nur das Alter; ganze Jahre). -/
 def ooeMitglied (alter : Nat) : Bool := decide (16 ≤ alter)
 
 /-- § 23 Abs 5 Oö. FWG 2015: Reserve ab 1. Jänner des Jahres nach dem Jahr, in dem das 65. Lebensjahr vollendet wird
