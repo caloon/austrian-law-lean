@@ -44,6 +44,6 @@ Unauffällig, so weit nachgelesen:
 | Fund | Erledigung |
 |---|---|
 | F1 (Rundung als Lesart) | Docstring von `betrag_abgerundet` nennt die Lesart; Frage 1 nennt die Lesarten. |
-| F2 (Befund „nie früher“) | Befund nennt schon getrennt die Staffelstufe (`staffel_scharf`) und `≤` nach der Erhöhung; kein neuer Satz, Klasse 4. |
+| F2 (Befund „nie früher“) | Neuer Satz `bestand_vor_fuenf_weniger`: In den Jahren 1 bis 4 zahlt die Altanlage je Megawatt auch nach Erhöhung und Abrundung echt weniger (mit Beispiel Photovoltaik, viertes Jahr, 2025). Der Befund stützt „nie früher“ jetzt darauf, die doppelte Nennung von `staffel_scharf` ist entfernt. |
 | F3 (Name) | Umbenannt in `betrag_nicht_unter_vor_erhoehung`. |
 | F4 (Höchstbetrag) | Docstring sagt, dass es eine Eigenschaft der Zahlen ist, kein Befund über das Recht. |

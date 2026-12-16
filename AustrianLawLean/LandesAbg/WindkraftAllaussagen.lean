@@ -15,7 +15,7 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `LandesAbg/Windkr
 ## Was bewiesen ist (Aussagen mit `∀`; die Beispiele stehen bei den Sätzen oder in den Fragen)
 
 * **Staffel der Altanlagen (Verordnung § 2 Abs 2 und 3):** Sie sinkt mit dem Jahr der Abgabenpflicht nie (`staffel_monoton`), liegt nie über dem Grundbetrag, und sie erreicht ihn genau ab dem fünften Jahr
-  (`staffel_scharf`, beide Seiten der Grenze). Ab dem fünften Jahr gilt für Altanlagen für jedes Jahr der Entrichtung dieselbe Abgabe je Megawatt wie für Neuanlagen (`bestand_ab_fuenf_gleich_neu`); davor nie mehr (`bestand_nie_mehr_als_neu`).
+  (`staffel_scharf`, beide Seiten der Grenze). Ab dem fünften Jahr gilt für Altanlagen für jedes Jahr der Entrichtung dieselbe Abgabe je Megawatt wie für Neuanlagen (`bestand_ab_fuenf_gleich_neu`); davor nie mehr (`bestand_nie_mehr_als_neu`), in den Jahren 1 bis 4 sogar echt weniger (`bestand_vor_fuenf_weniger`).
 * **Rundung (§ 22e Abs 6 letzter Satz):** Der Betrag je Megawatt nach der Erhöhung ist die abgerundete exakte Rechnung: weniger als einen Cent unter dem exakten Wert, nie darüber (`betrag_abgerundet`),
   und nie kleiner als der Betrag vor der Erhöhung (`betrag_nicht_unter_vor_erhoehung`).
 * **Lesart zu Abs 5 (Höchstbetrag):** Jeder gelesene Betrag je Megawatt einer Neuanlage liegt **über** dem Höchstbetrag des Abs 5 (3 000 und 1 400 Euro; `neu_ueber_hoechstbetrag`; das Modell liest den Höchstbetrag als Grenze der Grundabgabe, nicht der erhöhten Beträge; Issue #122, offen).
@@ -32,7 +32,7 @@ Keine. Abfragen und Ergebnis stehen im Kopf von `LandesAbg/Windkraft.lean` („R
 
 ## Befunde
 
-* **Die Altanlage holt die Neuanlage am Anfang des fünften Jahres ein, nie früher** (`bestand_ab_fuenf_gleich_neu`; vor der Erhöhung ist die Staffelstufe in den Jahren 1 bis 4 echt kleiner, `staffel_scharf`). Vorher zahlt sie für jedes Jahr der Entrichtung und jede Leistung weniger oder gleich viel (`bestand_nie_mehr_als_neu`, `jahresabgabe_bestand_le_neu`); die Staffelstufe selbst ist vor der Erhöhung in den Jahren 1 bis 4 echt kleiner als der Grundbetrag (`staffel_scharf`).
+* **Die Altanlage holt die Neuanlage am Anfang des fünften Jahres ein, nie früher** (`bestand_ab_fuenf_gleich_neu`, `bestand_vor_fuenf_weniger`): In den Jahren 1 bis 4 der Abgabenpflicht zahlt sie je Megawatt in jedem Jahr der Entrichtung, für das ein Betrag gelesen ist, echt weniger, auch nach Erhöhung und Abrundung (die Staffelstufe selbst ist dort echt kleiner als der Grundbetrag, `staffel_scharf`); die Jahresabgabe ist für jede Leistung nie höher (`jahresabgabe_bestand_le_neu`).
   Annahme: Die Erhöhung wirkt auf die Staffelbeträge wie auf die Grundbeträge (Lesart des Moduls `Windkraft`, Annahme 4).
 * **Für Neuanlagen liest das Modell nur vier Beträge je Megawatt; jedes andere Jahr ist eine Lücke** (`betrag_gelesen_gdw`). Insbesondere gibt es **keinen** Betrag für 2026 und später (die jährliche Erhöhung nach Abs 6 ist im RIS nicht gelesen), und ein Modell darf das nicht als „unverändert“ lesen.
 * **Das Land bekommt von jedem ganzen Megawatt einer Neuanlage mehr als die Gemeinde** (`land_mehr_als_gemeinde`): 2025 je Megawatt Windkraft 2 598,30 gegen 1 500 Euro, Photovoltaik 1 212,54 gegen 700 Euro. Das gilt für die Lesart, dass die Gemeindebeträge des Abs 2 ohne weitere Verordnung wirken (`Windkraft.verteilung_neuanlage`; die Abgabe 2023 und 2024 ist nicht geteilt modelliert).
@@ -45,7 +45,7 @@ Keine. Abfragen und Ergebnis stehen im Kopf von `LandesAbg/Windkraft.lean` („R
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Allaussagen zu `LandesAbg/Windkraft` (§ 22e Bgld. RPG 2019, Verordnung zur Bemessungsgrundlage): Staffel der Altanlagen (monoton, scharf am fünften Jahr), Rundung der erhöhten Beträge, Jahresabgabe je Megawatt, Teilung zwischen Gemeinde und Land 2025, erste Fälligkeit, Schuldner; keine Rechtsprechung | `staffel_monoton`, `staffel_scharf`, `bestand_ab_fuenf_gleich_neu`, `bestand_nie_mehr_als_neu`, `betrag_abgerundet`, `neu_ueber_hoechstbetrag`, `betrag_gelesen_gdw`, `jahresabgabe_ganze_megawatt`, `jahresabgabe_je_megawatt`, `jahresabgabe_bestand_le_neu`, `verteilung_2025_ganze_megawatt`, `land_mehr_als_gemeinde`, `erstfaelligkeit_drei_monate`, `erstfaelligkeit_folgejahr_gdw`, `schuldner_frueherer_gdw`
+-- Modultabelle: Allaussagen zu `LandesAbg/Windkraft` (§ 22e Bgld. RPG 2019, Verordnung zur Bemessungsgrundlage): Staffel der Altanlagen (monoton, scharf am fünften Jahr), Rundung der erhöhten Beträge, Jahresabgabe je Megawatt, Teilung zwischen Gemeinde und Land 2025, erste Fälligkeit, Schuldner; keine Rechtsprechung | `staffel_monoton`, `staffel_scharf`, `bestand_ab_fuenf_gleich_neu`, `bestand_nie_mehr_als_neu`, `bestand_vor_fuenf_weniger`, `betrag_abgerundet`, `neu_ueber_hoechstbetrag`, `betrag_gelesen_gdw`, `jahresabgabe_ganze_megawatt`, `jahresabgabe_je_megawatt`, `jahresabgabe_bestand_le_neu`, `verteilung_2025_ganze_megawatt`, `land_mehr_als_gemeinde`, `erstfaelligkeit_drei_monate`, `erstfaelligkeit_folgejahr_gdw`, `schuldner_frueherer_gdw`
 
 namespace AustrianLawLean.LandesAbg.WindkraftAllaussagen
 
@@ -107,6 +107,33 @@ theorem bestand_nie_mehr_als_neu (a : Anlage) {j : Nat} (h1 : 1 ≤ j) (jahr x y
 
 /-- Beispiel zu `bestand_nie_mehr_als_neu`: im zweiten Jahr der Abgabenpflicht 2025 zahlt Windkraft 1 350 Euro mal 1,3661, also 1 844,235, abgerundet 1 844,23 Euro, die Neuanlage 4 098,30 Euro. -/
 example : centJeMW .wind (.bestand 2) 2025 = .cent 184423 ∧ centJeMW .wind .neu 2025 = .cent 409830 := by decide
+
+/-- **Allgemein, scharf:** In den Jahren 1 bis 4 der Abgabenpflicht zahlt die Altanlage je Megawatt im selben Jahr der Entrichtung echt weniger als die Neuanlage, auch nach Erhöhung und Abrundung (die Staffelstufe liegt mindestens 175 Euro unter dem Grundbetrag, die Abrundung nimmt weniger als einen Cent). Zusammen mit `bestand_ab_fuenf_gleich_neu` holt die Altanlage die Neuanlage also genau im fünften Jahr ein. -/
+theorem bestand_vor_fuenf_weniger (a : Anlage) {j : Nat} (h1 : 1 ≤ j) (h4 : j ≤ 4) (jahr x y : Nat)
+    (hx : centJeMW a (.bestand j) jahr = .cent x) (hy : centJeMW a .neu jahr = .cent y) : x < y := by
+  obtain ⟨s, hs, hle, hgdw⟩ := staffel_scharf a h1
+  have hlt : s + 1 ≤ grundCentJeMW a := by
+    have : s ≠ grundCentJeMW a := fun e => absurd (hgdw.1 e) (by omega)
+    omega
+  unfold centJeMW at hx hy
+  simp only [vorErhoehungCentJeMW, hs] at hx hy
+  cases hb : erhoehungBp a jahr with
+  | luecke l => simp [hb] at hx
+  | cent bp =>
+    simp only [hb, Wert.cent.injEq] at hx hy
+    subst hx hy
+    generalize grundCentJeMW a = g at hlt ⊢
+    have key : s * (10000 + bp) + 10000 ≤ g * (10000 + bp) := by
+      have : (s + 1) * (10000 + bp) ≤ g * (10000 + bp) := Nat.mul_le_mul_right _ hlt
+      rw [Nat.add_mul] at this
+      omega
+    have : s * (10000 + bp) / 10000 + 1 ≤ g * (10000 + bp) / 10000 := by
+      rw [← Nat.add_div_right _ (show 0 < 10000 by decide)]
+      exact Nat.div_le_div_right key
+    omega
+
+/-- Beispiel zu `bestand_vor_fuenf_weniger`: Photovoltaik im vierten Jahr der Abgabenpflicht 2025: 1 225 Euro mal 1,3661, also 1 673,4725, abgerundet 1 673,47 Euro, die Neuanlage 1 912,54 Euro. -/
+example : centJeMW .photovoltaik (.bestand 4) 2025 = .cent 167347 ∧ centJeMW .photovoltaik .neu 2025 = .cent 191254 := by decide
 
 /-! ## Rundung und Erhöhung (§ 22e Abs 6 letzter Satz, Verordnung § 2 Abs 4 bis 6) -/
 
@@ -269,8 +296,6 @@ example : jahresabgabe .wind (.bestand 3) 2025 2000 = .cent 519118 ∧ jahresabg
 theorem verteilung_2025_ganze_megawatt (mw : Nat) :
     verteilung .wind .neu 2025 (1000 * mw) = .geteilt (mw * 150000) (mw * 259830) ∧
     verteilung .photovoltaik .neu 2025 (1000 * mw) = .geteilt (mw * 70000) (mw * 121254) := by
-  have e1 : ∀ c g, 1000 * mw * c / 1000 = mw * c → 1000 * mw * g / 1000 = mw * g := by
-    intro c g _; rw [Nat.mul_assoc, Nat.mul_div_cancel_left _ (by omega)]
   have key : ∀ k : Nat, 1000 * mw * k / 1000 = mw * k := fun k => by
     rw [Nat.mul_assoc, Nat.mul_div_cancel_left _ (by omega)]
   constructor <;>
