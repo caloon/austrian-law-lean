@@ -66,10 +66,15 @@ def berger : Fall :=
     schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
-    geburt := none }
+    geburt := none,
+    hindernis := .keines }
+
+/-- Letzter Tag der Klagefrist nach dem Grundmodell (ohne Verschiebung); an `ende berger` gebunden durch
+    `frist_ab_ursache` (`ende berger = some endeOhneVerschiebung`). -/
+def endeOhneVerschiebung : Tag := tagNr 2026 12 6
 
 /-- Letzter Tag der Klagefrist nach der Rechtsprechung, mit Verschiebung nach § 903 Satz 3. -/
-def endeRsp : Tag := endeMitFeiertag kalender2026 (ABGB.VerjaehrungSchadenersatz.ende berger)
+def endeRsp : Tag := endeMitFeiertag kalender2026 endeOhneVerschiebung
 
 /-- Teil 1: Nach der engen Lesart endete die kurze Frist am 15. September 2026; mit der Ursache (RS0034951) am
     6. Dezember 2026; wäre die Ursache schon am 1. Oktober 2023 zumutbar zu erfahren gewesen, am
@@ -79,17 +84,18 @@ theorem frist_ab_ursache :
     kurzEnde berger = some (tagNr 2026 12 6) ∧
     kurzEnde { berger with ursache := { tatsaechlich := some ⟨2023, 12, 6⟩, beiErkundigung := some ⟨2023, 10, 1⟩ } }
       = some (tagNr 2026 10 1) ∧
-    langEnde berger = tagNr 2052 6 1 ∧ ABGB.VerjaehrungSchadenersatz.ende berger = tagNr 2026 12 6 := by
+    langEnde berger = some (tagNr 2052 6 1) ∧
+    ABGB.VerjaehrungSchadenersatz.ende berger = some endeOhneVerschiebung := by
   decide
 
 /-- Teil 2: Das Ende (6. Dezember 2026) ist ein Sonntag; die Klage am Montag ist nach der Rechtsprechung
     rechtzeitig, am Dienstag (8. Dezember, Feiertag, aber nach dem Montag) nicht mehr, und nach dem Wortlaut allein
     ist der Montag schon zu spät. -/
 theorem sonntag_rettet :
-    wtNr (ABGB.VerjaehrungSchadenersatz.ende berger) = 6 ∧ endeRsp = tagNr 2026 12 7 ∧
-    rechtzeitigWortlaut (ABGB.VerjaehrungSchadenersatz.ende berger) (tagNr 2026 12 7) = false ∧
-    rechtzeitigRsp kalender2026 (ABGB.VerjaehrungSchadenersatz.ende berger) (tagNr 2026 12 7) = true ∧
-    rechtzeitigRsp kalender2026 (ABGB.VerjaehrungSchadenersatz.ende berger) (tagNr 2026 12 8) = false := by
+    wtNr endeOhneVerschiebung = 6 ∧ endeRsp = tagNr 2026 12 7 ∧
+    rechtzeitigWortlaut endeOhneVerschiebung (tagNr 2026 12 7) = false ∧
+    rechtzeitigRsp kalender2026 endeOhneVerschiebung (tagNr 2026 12 7) = true ∧
+    rechtzeitigRsp kalender2026 endeOhneVerschiebung (tagNr 2026 12 8) = false := by
   decide
 
 /-- Teil 3: Die Gespräche ändern das Ende nicht. Klage am Montag: rechtzeitig. Klage am 20. Dezember 2026, drei
@@ -109,7 +115,7 @@ theorem gewaehrleistung_verjaehrt :
     gewaehrleistungEnde .unbeweglich ⟨2022, 7, 1⟩ = tagNr 2025 7 1 ∧
     verjaehrungEnde .unbeweglich ⟨2022, 7, 1⟩ = tagNr 2025 10 1 ∧
     verjaehrungEnde .unbeweglich ⟨2022, 7, 1⟩ < tagNr 2026 12 6 ∧
-    tagNr 2026 12 6 ≤ ABGB.VerjaehrungSchadenersatz.ende berger := by
+    ABGB.VerjaehrungSchadenersatz.ende berger = some (tagNr 2026 12 6) := by
   decide
 
 end AustrianLawLean.Faelle.Wasserschaden

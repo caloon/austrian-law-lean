@@ -1,7 +1,7 @@
 {
- "AustrianLawLean/ABGB/Adoption.lean": 2,
- "AustrianLawLean/ABGB/Verjaehrung.lean": 2,
- "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean": 3,
+ "AustrianLawLean/ABGB/Adoption.lean": 1,
+ "AustrianLawLean/ABGB/Verjaehrung.lean": 1,
+ "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean": 2,
  "AustrianLawLean/AHG/Haftung.lean": 3,
  "AustrianLawLean/AMG/Rezeptpflicht.lean": 2,
  "AustrianLawLean/APSG/Kuendigungsschutz.lean": 1,
@@ -17,7 +17,7 @@
  "AustrianLawLean/BStMG/Mautprellerei.lean": 3,
  "AustrianLawLean/BVG/Gesetzgebung.lean": 4,
  "AustrianLawLean/BWAG/Abgabe.lean": 1,
- "AustrianLawLean/EAVG/Anwendung.lean": 2,
+ "AustrianLawLean/EAVG/Anwendung.lean": 1,
  "AustrianLawLean/EMRK/StrafeOhneGesetz.lean": 1,
  "AustrianLawLean/EStG/KryptoAbzug.lean": 2,
  "AustrianLawLean/EWG/Verbot.lean": 2,
@@ -40,7 +40,6 @@
  "AustrianLawLean/KartG/Pruefverfahren.lean": 4,
  "AustrianLawLean/MRG/Anwendungsbereich.lean": 1,
  "AustrianLawLean/MRG/Kuendigung.lean": 1,
- "AustrianLawLean/MSchG/Entlassungsschutz.lean": 1,
  "AustrianLawLean/NAeG/Namensaenderung.lean": 1,
  "AustrianLawLean/NOeKGG/Pflichtjahr.lean": 1,
  "AustrianLawLean/NoVAG/Abgabe.lean": 3,
@@ -81,6 +80,5 @@
  "AustrianLawLean/VersVG/Beendigung.lean": 2,
  "AustrianLawLean/VersVG/Obliegenheit.lean": 1,
  "AustrianLawLean/VersVG/Praemienverzug.lean": 2,
- "AustrianLawLean/ZDG/Zivildiensterklaerung.lean": 3,
- "AustrianLawLean/ZustG/Zustellung.lean": 1
+ "AustrianLawLean/ZDG/Zivildiensterklaerung.lean": 3
 }

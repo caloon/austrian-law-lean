@@ -24,7 +24,7 @@ set_option maxRecDepth 20000 in
     zugestellt (4. Dezember), die vier Wochen enden rechnerisch am Freitag 1. Jänner 2027 (Feiertag),
     dann Samstag und Sonntag, also am Montag 4. Jänner; am 5. Jänner wäre es verspätet. -/
 theorem frage_beschwerdefrist_hinterlegung :
-    zustellungHinterlegung kalender2026 { beginn := tagNr 2026 12 4 } = .zugestellt (tagNr 2026 12 4) ∧
+    zustellungHinterlegung kalender2026 { beginn := tagNr 2026 12 4, rueckkehr := .keine } = .zugestellt (tagNr 2026 12 4) ∧
     zulaessigkeit kalender2026 .bescheid false (some (tagNr 2026 12 4)) (tagNr 2027 1 4) = .zulaessig ∧
     zulaessigkeit kalender2026 .bescheid false (some (tagNr 2026 12 4)) (tagNr 2027 1 5) = .verspaetet := by
   decide

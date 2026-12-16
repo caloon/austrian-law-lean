@@ -258,13 +258,18 @@ theorem postenlauf_beispiele :
 
 /-- § 109 BAO: Beginn der Frist ist der Tag der Bekanntgabe; ohne Bekanntgabe (nicht zugestellt) läuft
     keine Frist (`none`). Die Bekanntgabe schriftlicher Erledigungen erfolgt durch Zustellung (§ 97
-    Abs 1 lit a, nicht zitiert; mündliche Verkündung ist nicht modelliert). -/
+    Abs 1 lit a, nicht zitiert; mündliche Verkündung ist nicht modelliert). Auch `nochNichtZugestellt`
+    (Abwesenheit dauert an, § 17 Abs 3 Satz 4 ZustG) heißt hier: die Frist läuft (noch) nicht. -/
 def fristbeginnErledigung : Zustellung → Option Tag
   | .zugestellt t => some t
   | .nichtZugestellt => none
+  | .nochNichtZugestellt => none
 
 /-- Befund: Ohne Bekanntgabe kein Fristbeginn. -/
 theorem ohne_bekanntgabe_kein_fristbeginn : fristbeginnErledigung .nichtZugestellt = none := rfl
+
+/-- Befund: Solange die Zustellung noch nicht bewirkt ist (Abwesenheit dauert an), beginnt keine Frist. -/
+theorem noch_nicht_zugestellt_kein_fristbeginn : fristbeginnErledigung .nochNichtZugestellt = none := rfl
 
 /-- Befund: Mit der Zustellung am Tag `t` beginnt die Frist an diesem Tag. -/
 theorem zustellung_ist_fristbeginn (t : Tag) : fristbeginnErledigung (.zugestellt t) = some t := rfl
@@ -275,8 +280,8 @@ theorem zustellung_ist_fristbeginn (t : Tag) : fristbeginnErledigung (.zugestell
     am 14. Jänner 2027). Ohne Abwesenheit gilt der 4. Dezember als Zustelltag (Frist bis 4. Jänner). -/
 theorem hinterlegung_mit_abwesenheit_beispiel :
     let h : ZustG.Zustellung.Hinterlegung :=
-      { beginn := tagNr 2026 12 4, rueckkehr := some (tagNr 2026 12 12) }
-    let h0 : ZustG.Zustellung.Hinterlegung := { beginn := tagNr 2026 12 4 }
+      { beginn := tagNr 2026 12 4, rueckkehr := .zurueckAm (tagNr 2026 12 12) }
+    let h0 : ZustG.Zustellung.Hinterlegung := { beginn := tagNr 2026 12 4, rueckkehr := .keine }
     (fristbeginnErledigung (ZustG.Zustellung.zustellungHinterlegung kalender2026 h)).map
         (fun t => fristEnde kalender2026 (.monate 1) (Datum.ofTag t)) = some (tagNr 2027 1 14) ∧
     (fristbeginnErledigung (ZustG.Zustellung.zustellungHinterlegung kalender2026 h0)).map

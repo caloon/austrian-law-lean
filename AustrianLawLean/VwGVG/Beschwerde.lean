@@ -199,7 +199,9 @@ inductive Zulaessigkeit where
       Anfechtungsgegenstand, die Frist läuft nicht. Die Beschwerde ist damit nicht als
       zulässig zu behandeln (Anwendung: ohne Zustellung oder Verkündung ist der Bescheid nicht erlassen,
       eine Rechtsprechungsstelle dazu wurde nicht geprüft); eine Wiedereinsetzung
-      scheidet mangels Fristversäumnis aus (VwGH Ra 2025/02/0242). -/
+      scheidet mangels Fristversäumnis aus (VwGH Ra 2025/02/0242). Dazu zählt auch eine noch nicht
+      bewirkte Zustellung (`nochNichtZugestellt` in `ZustG/Zustellung.lean`, Abwesenheit dauert an): auch dann läuft
+      die Frist (noch) nicht. -/
   | nichtZugestellt
   deriving DecidableEq, Repr
 
