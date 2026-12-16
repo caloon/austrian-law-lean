@@ -152,10 +152,7 @@ prüfbar und aussagekräftig** ist:
      * **Das Gate prüft das (Ratchet).** `verify/check_sources.sh` ruft `verify/kernlogik.py` auf: `: Wertung := .ja/.nein` und
        `: Wertung := true/false` in `structure`-Feldern und Funktionsparametern sind ein harter Fehler; `Bool := true/false` in
        `structure`-Feldern darf je Datei nicht über den Bestand in `verify/bool_defaults.json` steigen (eine neue Datei darf keinen
-       Treffer haben). Ebenso zählt der Ratchet `verify/option_defaults.json` `Option … := none` (auch `.none`, `Option.none`,
-       Umbruch vor `:=`) in `structure`-Feldern, aber **nur** `Option Bool` und Felder, deren Name „ziel“ enthält (derzeit 6 Felder);
-       die übrigen rund 190 Vorkommen (`Option Nat`, `Option Datum`, `Option Tag` u. a.) sind noch nicht gesichtet. Das ist eine
-       Teilumsetzung von #951 (Issue bleibt offen). `verify/test_kernlogik.py` testet das. Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
+       Treffer haben). Ebenso `verify/option_defaults.json`: `Option Bool := none` und die Felder `ziel`, `geburt`, `begehrt`, `beginnGegen…` (je `: Option … := none` in `structure`, als ganze Wörter des Feldnamens). Alle übrigen `Option … := none` sind gesichtet (`reviews/2026-12-16-option-none-sichtung.md`) und je Datei in `verify/option_alle.json` gedeckelt; ein neues Feld trägt man bewusst von Hand ein. #951 bleibt offen bis zu den Entscheidungen zu den unklaren Feldern. `verify/test_kernlogik.py` testet das. Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
        schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
        Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
      * **Schnittstelle für Offen-Ausgänge (seit 11. 12. 2026, AP 209b und AP 203).** Neue Fach-Ergebnistypen mit offenem Ausgang

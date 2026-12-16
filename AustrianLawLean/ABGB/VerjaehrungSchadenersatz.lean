@@ -163,8 +163,10 @@ structure Fall where
   /-- § 1489 Satz 2 zweiter Fall: Schaden aus einer nur vorsätzlich begehbaren Straftat mit mehr als
       einjähriger Freiheitsstrafe. -/
   vorsatzstraftat : Bool := false
-  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt. -/
-  geburt : Option Datum := none
+  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt. Pflichtfeld; `none`: nicht erheblich (kein Minderjähriger oder keine Vorsatzstraftat). Bei
+      `vorsatzstraftat = true` und `geburt = none` rechnet `langBeginn` ab der Handlung, als wäre der Geschädigte
+      bei der Handlung volljährig gewesen. -/
+  geburt : Option Datum
   /-- Wegfall eines Hindernisses nach § 1494 (Ablaufhemmung, Abs 3), falls ein solches bestand. -/
   hindernisWegfall : Option Datum := none
   deriving DecidableEq, Repr
@@ -200,7 +202,8 @@ def satz2Anwendbar (f : Fall) : Bool :=
   decide (tagNr 2020 1 1 ≤ Verjaehrung.endeNach 30 f.handlung)
 
 /-- Beginn der 30 Jahre: die Handlung (RS0034502); bei Vorsatzstraftat eines Minderjährigen nicht vor dem 18.
-    Geburtstag (§ 1494 Abs 2 Satz 2, mit Übergangsrecht § 1503 Abs 14). -/
+    Geburtstag (§ 1494 Abs 2 Satz 2, mit Übergangsrecht § 1503 Abs 14). Bei `vorsatzstraftat = true` und
+    `geburt = none` gilt die Handlung als Beginn (der Geschädigte wird wie ein Volljähriger behandelt). -/
 def langBeginn (f : Fall) : Datum :=
   match f.vorsatzstraftat, f.geburt with
   | true, some g => if satz2Anwendbar f then spaeter f.handlung (plusJahre g 18) else f.handlung
@@ -287,7 +290,8 @@ def wasserschaden : Fall :=
   { handlung := ⟨2022, 6, 1⟩, schadenseintritt := ⟨2023, 9, 1⟩,
     schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
-    ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ } }
+    ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
+    geburt := none }
 
 /-- Nach der engen Lesart (nur Schaden und Schädiger) endete die Frist am 15. September 2026, nach der
     Rechtsprechung (Ursache, RS0034951) am 6. Dezember 2026. -/
@@ -316,7 +320,8 @@ theorem hoechstfrist_beispiel :
     let f : Fall := { handlung := ⟨2005, 3, 1⟩, schadenseintritt := ⟨2045, 1, 10⟩,
                       schaden := { tatsaechlich := some ⟨2045, 1, 10⟩ },
                       schaediger := { tatsaechlich := some ⟨2045, 1, 10⟩ },
-                      ursache := { tatsaechlich := some ⟨2045, 1, 10⟩ } }
+                      ursache := { tatsaechlich := some ⟨2045, 1, 10⟩ },
+                      geburt := none }
     kurzEnde f = some (tagNr 2048 1 10) ∧ ende f = tagNr 2035 3 1 ∧
     rechtzeitig f (tagNr 2035 3 1) = true ∧ rechtzeitig f (tagNr 2035 3 2) = false := by
   decide

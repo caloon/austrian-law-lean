@@ -196,8 +196,9 @@ structure Bemessung where
   /-- § 7 Abs 1 Z 2: selbsterhaltungsfähig. -/
   selbsterhaltungsfaehig : Bool := false
   /-- § 5 Abs 4: im Antrag auf Unterhaltsfestsetzung begehrte oder im Vergleich vereinbarte Höhe
-      (für § 4 Z 4). -/
-  begehrt : Option Nat := none
+      (für § 4 Z 4). Pflichtfeld; `none`: nicht erheblich (kein Fall des § 4 Z 4). Bei `vorschuss .abstammung` und
+      `begehrt = none` deckelt `sondervorschuss` nicht und zahlt den vollen Staffelbetrag. -/
+  begehrt : Option Nat
   deriving DecidableEq, Repr
 
 /-- § 3 und § 4 Z 1: Titelvorschuss in Cent: beantragt, höchstens der Titel (§ 5 Abs 1), höchstens der
@@ -207,7 +208,7 @@ def titelvorschuss (b : Bemessung) : Nat :=
   min (min b.beantragt (min b.titelbetrag b.gesetzlich)) b.hoechst
 
 /-- § 4 Z 2 bis 4: Vorschuss nach der Staffel des § 6 Abs 2, bei Z 4 höchstens der begehrte oder
-    vereinbarte Betrag (§ 5 Abs 4, `begrenzt`), dann nach § 7 Abs 1 Z 2 gemindert um eigene Einkünfte;
+    vereinbarte Betrag (§ 5 Abs 4, `begrenzt`; bei `begehrt = none` entfällt die Deckelung), dann nach § 7 Abs 1 Z 2 gemindert um eigene Einkünfte;
     bei Selbsterhaltungsfähigkeit null. -/
 def sondervorschuss (b : Bemessung) (begrenzt : Bool) : Nat :=
   let basis := staffelbetrag b.hoechst b.alterMonate
@@ -398,18 +399,18 @@ theorem beispiel_staffel :
     volle Titel; ist der Titel zu hoch (gesetzlich nur 300 Euro), nur 300 Euro. -/
 theorem titel_ueber_hoechstbetrag :
     titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 90000,
-                     titelbetrag := 90000, gesetzlich := 90000 } = 85516 ∧
+                     titelbetrag := 90000, gesetzlich := 90000, begehrt := none } = 85516 ∧
     titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 40000,
-                     titelbetrag := 40000, gesetzlich := 40000 } = 40000 ∧
+                     titelbetrag := 40000, gesetzlich := 40000, begehrt := none } = 40000 ∧
     titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 40000,
-                     titelbetrag := 40000, gesetzlich := 30000 } = 30000 := by
+                     titelbetrag := 40000, gesetzlich := 30000, begehrt := none } = 30000 := by
   decide
 
 /-- Beispiele für die übrigen Gründe: Haft (35 Prozent, 300 Euro), Abstammung mit begehrtem Betrag unter
     der Staffel (150 Euro), eigene Einkünfte von 100 Euro (voll angerechnet), selbsterhaltungsfähig. -/
 theorem beispiel_sondervorschuss :
     let b : Bemessung := { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 0,
-                           titelbetrag := 0, gesetzlich := 0 }
+                           titelbetrag := 0, gesetzlich := 0, begehrt := none }
     vorschuss .haft b = 30000 ∧
     vorschuss .festsetzung { b with alterMonate := 100 } = 42800 ∧
     vorschuss .abstammung { b with begehrt := some 15000 } = 15000 ∧

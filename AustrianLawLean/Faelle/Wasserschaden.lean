@@ -65,7 +65,8 @@ def berger : Fall :=
   { handlung := ⟨2022, 6, 1⟩, schadenseintritt := ⟨2023, 9, 1⟩,
     schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
-    ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ } }
+    ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
+    geburt := none }
 
 /-- Letzter Tag der Klagefrist nach der Rechtsprechung, mit Verschiebung nach § 903 Satz 3. -/
 def endeRsp : Tag := endeMitFeiertag kalender2026 (ABGB.VerjaehrungSchadenersatz.ende berger)
