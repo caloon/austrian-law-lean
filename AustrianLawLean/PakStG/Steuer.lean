@@ -44,7 +44,7 @@ Abfrage: `ris.py judikatur "PakStG"` und `"Paketsteuergesetz"` ergaben keine Ent
 * **Anwendungszeitpunkt (`anwendbar`):** Maßgeblich ist, wann die Steuerschuld entsteht (Annahme der Zahlung), nicht wann zugestellt wird: Zahlung im September 2026, Zustellung im Oktober 2026: nicht steuerpflichtig.
 
 **Annahmen:** (1) Der Abnehmer nach Art. 3 Abs 4 Anhang UStG (Kreis der Abnehmer ohne Vorsteuerabzug) und der Fernabsatzvertrag sind Eingaben (`Lieferung.abnehmerKreis`, `Lieferung.fernabsatz`); die Frage, ob bei Lieferungen
-aus einem Drittland der Verweis auf Art. 3 Abs 4 Anhang passt, ist nach dem Wortlaut kaum zweifelhaft: § 2 Abs 3 verweist nur auf den *Abnehmerkreis* des Art. 3 Abs 4 (nicht auf Abs 3, den innergemeinschaftlichen Versandhandel) und verlangt keinen Abgangsmitgliedstaat; § 9 Abs 1 (Fiskalvertreter für Versandhändler ohne Sitz in Union und EWR) setzt Händler aus Drittländern voraus (Wegweiser: Unternehmensserviceportal, „Die Ansässigkeit … spielt keine Rolle“, kein Beleg). Das Modell erfasst Drittlandlieferungen über die Eingabe `abnehmerKreis`; ein Issue ist nicht nötig. (2) Beträge in Cent; die Schwelle ist 100 Millionen Euro
+aus einem Drittland der Verweis auf Art. 3 Abs 4 Anhang passt, ist nach dem Wortlaut kaum zweifelhaft: § 2 Abs 3 verweist nur auf den *Abnehmerkreis* des Art. 3 Abs 4 (nicht auf Abs 3, den innergemeinschaftlichen Versandhandel) und verlangt keinen Abgangsmitgliedstaat; § 9 Abs 1 (Fiskalvertreter für Versandhändler ohne Sitz in Union und EWR) setzt Händler aus Drittländern voraus (Wegweiser: Unternehmensserviceportal, die Ansässigkeit spiele keine Rolle, kein Beleg). Das Modell erfasst Drittlandlieferungen über die Eingabe `abnehmerKreis`; ein Issue ist nicht nötig. (2) Beträge in Cent; die Schwelle ist 100 Millionen Euro
 (10 000 000 000 Cent); ob die Umsätze brutto oder ohne Umsatzsteuer zählen, sagt der Wortlaut nicht (Eingabe; das Unternehmensserviceportal nimmt die Bemessungsgrundlage ohne Umsatzsteuer, Wegweiser). (3) Monate als `Jahr * 100 + Monat` (`Einfuhr.Zoll.monat`). (4) Die Zahl der Pakete je Bestellung ist Eingabe.
 
 ## Nicht modelliert
@@ -76,13 +76,10 @@ def umsatzFuerSchwelle (eigene unterstuetzte : Nat) : Nat := eigene + unterstuet
 def versandhaendler (fuehrtVersandhandelsumsaetzeAus : Bool) (eigene unterstuetzte : Nat) : Bool :=
   fuehrtVersandhandelsumsaetzeAus && decide (schwelleCent < umsatzFuerSchwelle eigene unterstuetzte)
 
-/-- Genau 100 Millionen Euro sind nicht „überschritten“, ein Cent mehr genügt; ohne Versandhandelsumsätze nie; die Plattform zählt unterstützte Umsätze mit: 60 Millionen eigene und 40,01 Millionen unterstützte genügen. -/
-example : versandhaendler true schwelleCent 0 = false ∧ versandhaendler true (schwelleCent + 1) 0 = true ∧
+/-- Genau 100 Millionen Euro (10 000 000 000 Cent) sind nicht „überschritten“, ein Cent mehr genügt; ohne Versandhandelsumsätze nie; die Plattform zählt unterstützte Umsätze mit: 60 Millionen eigene und 40,01 Millionen unterstützte genügen. -/
+example : schwelleCent = 10000000000 ∧ versandhaendler true schwelleCent 0 = false ∧ versandhaendler true (schwelleCent + 1) 0 = true ∧
     versandhaendler false (schwelleCent + 1) 0 = false ∧ versandhaendler true 6000000000 4001000000 = true ∧
     versandhaendler true 6000000000 4000000000 = false := by decide
-
-/-- Die Schwelle in Cent mit ausgeschriebenen Werten: genau 100 000 000,00 Euro sind kein Überschreiten, ein Cent mehr schon. -/
-example : versandhaendler true 10000000000 0 = false ∧ versandhaendler true 10000000001 0 = true := by decide
 
 /-- Die Schwelle ist monoton: Mehr Umsatz macht aus einem Versandhändler nie einen Nichtversandhändler. -/
 theorem versandhaendler_monoton (v : Bool) {e u e' u' : Nat} (h1 : e ≤ e') (h2 : u ≤ u') :

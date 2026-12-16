@@ -32,8 +32,9 @@ Entscheidungen betrifft die Beträge, die Staffel oder die Rundung, auf die sich
   1 250 000 l liegt, 70 zwischen 1 250 000 l (eingeschlossen) und 2 500 000 l, 80 ab 2 500 000 l bis unter 3 750 000 l, 90 von 3 750 000 l bis einschließlich
   5 000 000 l und darüber 100. Das ist eine Folge der Definition (**ausgewiesen**), aber für jede Menge, nicht nur an den Grenzen.
 * **Bei gleichem Grad und ganzer Erzeugung zur Staffel: mehr Erzeugung heißt nie weniger Steuer (`gesamtsteuer_streng_monoton`):** Stellt eine kleine Brauerei ihre ganze Gesamtjahreserzeugung zum Satz der
-  Staffel, so zahlt sie bei größerer Erzeugung (gleicher Grad, Grad ab 1) immer mehr als bei kleinerer, auch an den Sprungstellen. In dieser Rechnung (ohne Lizenzbier, ohne steuerfreie oder nur weggebrachte Mengen, alles unter Steueraussetzung gebraut) erzeugt die Staffel also
-  keine Klippe, an der eine Brauerei durch mehr Bier weniger Steuer zahlt; zu den Voraussetzungen des Abs 5 (Lizenzhälfte, 50 000 hl) sagt der Satz nichts; das Beispiel `gesamtsteuer_sprung_beispiel` zeigt die Sprungstelle bei 12 500 hl.
+  Staffel, so zahlt sie bei größerer Erzeugung (gleicher Grad, Grad ab 1) immer mehr als bei kleinerer, auch an den Sprungstellen. In dieser Rechnung (ohne Lizenzbier, ohne steuerfreie oder nur weggebrachte Mengen, alles unter Steueraussetzung gebraut) zahlt eine Brauerei durch mehr Bier also nie weniger Steuer; die
+  Gesamtsteuer **springt aber an jeder Staffelgrenze**: bei 12 500 hl (1 250 000 l) steigt sie für einen Liter mehr um rund 30 000 Euro (12 Grad Plato: 179 999,856 Euro bei 1 249 999 l, 210 000 Euro bei 1 250 000 l;
+  `gesamtsteuer_sprung_beispiel`). Eine Klippe in dem Sinn, dass mehr Erzeugung weniger Steuer kostet, gibt es nicht; ein Sprung nach oben schon. Zu den Voraussetzungen des Abs 5 (Lizenzhälfte, 50 000 hl) sagt der Satz nichts.
   Die **Erstattung** dagegen fällt an der ersten Sprungstelle (`erstattung_faellt_an_sprungstelle`, bewiesen nur dort, bei 12 Grad): 1 249 999 l bekommen mehr zurück als 1 250 000 l; die weiteren Sprungstellen sind nicht eigens bewiesen.
 * **Erstattung in geschlossener Form (`erstattung_formel`, **ausgewiesen**):** Die Erstattung ist für jede Brauerei, jede Menge und jeden Grad genau `liter · grad · 2 · (100 − Satz)`
   in Hundertstel Cent; sie ist höchstens 40 vH der vollen Steuer (`erstattung_hoechstens_40_vh`).

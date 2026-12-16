@@ -28,8 +28,8 @@ können die bis zum 31. Dezember eines Jahres geltenden Werte weiter angewendet 
   jedes g/km über 150 kostet mindestens 20 Euro mehr (`steuerKraftrad_je_gramm`).
 * **Krafträder ohne CO2-Wert:** Satz null genau bis 124 ccm, 30 % genau ab 1 575 ccm (kaufmännische Lesart), dazwischen nie fallend (`satzKraftradOhneCo2_null_gdw`,
   `satzKraftradOhneCo2_dreissig_gdw`, `satzKraftradOhneCo2_monoton`).
-* **Altwerte (Abs 7 letzter Satz):** Für Vertragsmonate 1 bis 12 und Liefermonate 1 bis 12 sind sie genau dann anwendbar, wenn der Vertrag nicht im Dezember
-  geschlossen wurde und die Lieferung im selben Jahr oder bis März des Folgejahres erfolgt (`altwerte_gdw`).
+* **Altwerte (Abs 7 letzter Satz):** Für Vertragsmonate 1 bis 12 und Liefermonate 1 bis 12 sind sie im Modell genau dann anwendbar, wenn der Vertrag nicht im Dezember
+  geschlossen wurde und die Lieferung im selben Jahr oder bis März des Folgejahres erfolgt (`altwerte_gdw`; **Lesart:** Jahr Y = Vertragsjahr, wörtlich genügt irgendein Jahr Y, siehe Befunde).
 * **Jahreswerte:** Der Pkw-Abzugsbetrag sinkt von 2024 bis 2056 jedes Jahr um genau 3 und ist im Modell ab 2057 null (`abzugPkw_schritt`, `abzugPkw_ab_2057_null`); der
   Kraftrad-Abzugsbetrag bleibt innerhalb eines Zweijahresschritts gleich und sinkt dann um 2 (`abzugKraftrad_zweijahresschritt`).
 
@@ -43,15 +43,16 @@ Modell (Rechnung mit ganzen Zahlen), keine Rechtsprechungssätze.
 * **Der Pkw-Satz hat scharfe Randstellen** (`satzPkw_null_gdw`, `satzPkw_hoechst_gdw`; bewiesen sind Nullgrenze, Höchstgrenze, Dach und Monotonie, die Stufen dazwischen nur an Beispielen): Der Satz ist null, solange der CO2-Wert höchstens 2 g/km über dem Abzugsbetrag
   liegt (2026: null bis 93 g/km, 1 % ab 94 g/km, `satzPkw_hoechst_beispiele`). Das Höchststeuersatz-Dach (2026: 80 %) wird erst bei 489 g/km erreicht (`satzPkw_hoechst_beispiele`);
   **Lesart:** das „Auf- bzw. Abrunden“ ist wie in `Tarif.gerundet` kaufmännisch gelesen (halbe Prozent aufwärts), der Wortlaut sagt es nicht. Beim Pkw-Satz (Zähler durch fünf) hat sie keine Folge, weil nie genau ein halbes Prozent entsteht; bei den Schwellen für Krafträder (Zähler durch vier: `Abzugsbetrag + 1`, `+ 118`) und beim Hubraum (124/125, 1 575 ccm) **entscheidet** sie, dort gelten die Schwellen nur in dieser Lesart. Außerdem gilt der Hubraum-Satz nach § 2 Abs 1 Z 1 nur für Krafträder „mit einem Hubraum von mehr als 125 Kubikzentimetern“; die Grenze 124/125 ccm ist eine Eigenschaft der Formel, nicht des Anwendungsbereichs.
-* **Unter der Malusgrenze greift der Höchststeuersatz nie** (`satzPkw_unter_malusgrenze`): Mit den Werten ab 2024 (Malusgrenze 155 g/km, Höchstsatz 80 %) ist der Satz bei 155 g/km
+* **Unter der Malusgrenze greift der Höchststeuersatz nie, im Modell** (`satzPkw_unter_malusgrenze` ist eine Eigenschaft des Modells mit den angewendeten Werten, keine Gesetzesaussage): Mit den Werten ab 2024 (Malusgrenze 155 g/km, Höchstsatz 80 %) ist der Satz bei 155 g/km
   höchstens 31 %; das Dach wirkt nur weit über der Malusgrenze. Gilt für die angewendeten Werte des Modells, nicht für Jahre mit anderen Schritten (2022, 2023). Die 31 % sind nur eine Schranke für alle Jahre; tatsächlich erreicht werden sie erst am Rand des Modells (2056, Abzugsbetrag 1); 2026 sind es 13 %. Ab 2057 gilt die Schranke nur, weil die `Nat`-Subtraktion den Abzugsbetrag bei null abschneidet (ohne Abschneiden wären es 2058 schon 32 %).
 * **Die 350 Euro Abzugsposten machen die Steuer bei kleinem Satz zur Schwelle** (`steuerPkw_null_gdw_ohne_malus`): Bei 1 % Satz ist die Steuer null bis zu einer Bemessungsgrundlage von
-  35 000,99 Euro und ab 35 001,00 Euro 1 Cent (`steuerPkw_schwelle_beispiel`).
-* **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sofern schon Steuer anfällt (Hypothese `0 < Steuer` des Satzes; bei null Steuer verschwindet der Malus im Abzugsposten, z. B. 155 g/km bei 2 692,30 Euro: Steuer 0, 156 g/km: 79,99 Euro, `steuerPkw_malus_ohne_steuer_gegenbeispiel`); steigt dabei der
+  35 000,99 Euro und ab 35 001,00 Euro 1 Cent (`steuerPkw_schwelle_beispiel`). **Lesart:** Das Modell rundet den Betrag auf ganze Cent **ab** (Annahme von `NoVAG.Tarif`, `steuerPkw`); nach § 204 BAO
+  (`NOR40246305`: Beträge unter 0,5 Cent abrunden, ab 0,5 Cent aufrunden) würde ab 0,5 Cent aufgerundet, dann fiele die Steuer von 1 Cent schon ab 35 000,50 Euro an. Die Schwelle 35 001,00 Euro gilt nur in der Lesart des Modells.
+* **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sofern schon Steuer anfällt (Hypothese `0 < Steuer` des Satzes; bei null Steuer verschwindet der Malus im Abzugsposten, z. B. 155 g/km bei 2 500 Euro: Steuer 0, 156 g/km: 55 Euro, `steuerPkw_malus_ohne_steuer_gegenbeispiel`; das Beispiel ist rundungsfrei, die Bemessungsgrundlage ist ein Vielfaches von 100 Cent bei Satz 13 %); steigt dabei der
   Satz, kommt dessen Anteil hinzu (Beispiel `steuerPkw_malus_beispiel`: 80 Euro Unterschied zwischen 180 und 181 g/km bei 30 000 Euro Bemessungsgrundlage, Satz in beiden Fällen 18 %).
 * **Das Modell hat einen Rand im Jahr 2057** (`abzugPkw_ab_2057_null`): Der Abzugsbetrag sinkt jährlich um 3 (Abs 7), die Subtraktion in `Nat` schneidet bei null ab. Abs 7 nennt kein Ende der
   Absenkung und sagt nicht, was bei null geschieht; das Abschneiden bei null ist eine Annahme des Modells, es ist dort **nicht** als Gesetzesaussage zu lesen.
-* **Altwerte:** Die Dezember-Grenze und die Aprilgrenze sind scharf (`altwerte_gdw`). Annahme: Das Modell prüft nicht, dass die Lieferung nach dem Vertrag liegt (`altwerteAnwendbar` ist für
+* **Altwerte:** Die Dezember-Grenze und die Aprilgrenze sind scharf (`altwerte_gdw`). **Lesart:** Das Modell setzt das Jahr Y des Wortlauts („vor dem 1. Dezember eines Jahres“, „vor dem 1. April des Folgejahres“) mit dem **Vertragsjahr** gleich: Der Vertrag liegt im Jahr Y nicht im Dezember, die Lieferung im Jahr Y oder bis März Y+1. Wörtlich genügt es nach Abs 7 letzter Satz, dass **irgendein** Jahr Y mit Vertrag vor dem 1. Dezember Y und Lieferung vor dem 1. April Y+1 besteht; dann wäre auch ein Vertrag im Dezember 2025 mit Lieferung im Jänner 2027 erfasst (Y = 2026), und die bis 31. Dezember 2026 geltenden Werte könnten weiter angewendet werden. Das Modell (`altwerteAnwendbar`, `altwerte_gdw`) folgt dieser weiteren Lesart nicht. Annahme: Das Modell prüft nicht, dass die Lieferung nach dem Vertrag liegt (`altwerteAnwendbar` ist für
   `lieferJahr = vertragJahr` mit früherem Liefermonat auch wahr); der Wortlaut verlangt ohnehin einen Vertrag vor der Lieferung. **Bei Lieferung im Vertragsjahr** ist die Funktion zwar wahr, die „bis zum 31. Dezember eines Jahres geltenden Werte“ sind dann aber die laufenden Werte; `werteJahr` (Vorjahr) ist nur für eine Lieferung im Folgejahr gedacht, sonst entstünden falsche Vorjahreswerte.
 
 ## Nicht modelliert
@@ -153,7 +154,8 @@ theorem steuerPkw_null_gdw_ohne_malus (j c b : Nat) (hc : c ≤ malusgrenzePkw j
   unfold abzugspostenEuro
   omega
 
-/-- 2026, 94 g/km (Satz 1 %): bei einer Bemessungsgrundlage von 35 000,99 Euro keine Steuer, bei 35 001,00 Euro 1 Cent. -/
+/-- 2026, 94 g/km (Satz 1 %): bei einer Bemessungsgrundlage von 35 000,99 Euro keine Steuer, bei 35 001,00 Euro 1 Cent. **Lesart:** Das Modell rundet den Betrag auf ganze Cent ab (Annahme von `NoVAG.Tarif`);
+    nach § 204 BAO würde ab 0,5 Cent aufgerundet, dann fiele ab 35 000,50 Euro 1 Cent an. -/
 theorem steuerPkw_schwelle_beispiel :
     satzPkw 2026 94 = 1 ∧ steuerPkw 2026 94 3500099 = 0 ∧ steuerPkw 2026 94 3500100 = 1 := by
   decide
@@ -259,8 +261,10 @@ theorem steuer_klassen_beispiele :
 
 /-! ## Altwerte (§ 6 Abs 7 letzter Satz) und Jahreswerte -/
 
-/-- § 6 Abs 7 letzter Satz: Für Monate 1 bis 12 sind die Altwerte genau dann anwendbar, wenn der Vertrag vor dem 1. Dezember geschlossen wurde (Monat höchstens 11) und die Lieferung im selben Jahr oder
-    im Folgejahr bis einschließlich März erfolgt. -/
+/-- § 6 Abs 7 letzter Satz: Für Monate 1 bis 12 sind die Altwerte im Modell genau dann anwendbar, wenn der Vertrag vor dem 1. Dezember geschlossen wurde (Monat höchstens 11) und die Lieferung im selben Jahr oder
+    im Folgejahr bis einschließlich März erfolgt. **Lesart:** Das Modell setzt das Jahr Y des Wortlauts („vor dem 1. Dezember eines Jahres … vor dem 1. April des Folgejahres“) mit dem Vertragsjahr gleich. Wörtlich genügt es,
+    dass irgendein Jahr Y mit Vertrag vor dem 1. Dezember Y und Lieferung vor dem 1. April Y+1 besteht; danach wäre auch ein Vertrag im Dezember 2025 mit Lieferung im Jänner 2027 erfasst (Y = 2026). Die Funktion
+    ist nicht darauf ausgelegt; sie bildet nur die Lesart „Vertragsjahr = Y“ ab. -/
 theorem altwerte_gdw (vj vm lj lm : Nat) (h1 : 1 ≤ vm) (h2 : vm ≤ 12) (h3 : 1 ≤ lm) (h4 : lm ≤ 12) :
     altwerteAnwendbar vj vm lj lm = true ↔ vm ≤ 11 ∧ (lj = vj ∨ (lj = vj + 1 ∧ lm ≤ 3)) := by
   unfold altwerteAnwendbar
@@ -295,10 +299,10 @@ theorem abzugKraftrad_zweijahresschritt (k : Nat) (hk : k ≤ 25) :
 
 /-! ## Gegenbeispiel und Anwendungsbeispiele der Allaussagen -/
 
-/-- Gegenbeispiel zur Hypothese `0 < Steuer` in `steuerPkw_malus_je_gramm`: 2026, Bemessungsgrundlage 2 692,30 Euro: bei 155 g/km keine Steuer (Satz 13 %, 349,99 Euro gegen den
-    Abzugsposten von 350 Euro), bei 156 g/km 79,99 Euro, also weniger als der Malusbetrag von 80 Euro mehr. Ohne die Hypothese wäre der Satz falsch. -/
+/-- Gegenbeispiel zur Hypothese `0 < Steuer` in `steuerPkw_malus_je_gramm`: 2026, Bemessungsgrundlage 2 500 Euro (rundungsfrei: 13 % von 250 000 Cent sind genau 32 500 Cent): bei 155 g/km keine Steuer
+    (Satz 13 %, 325 Euro gegen den Abzugsposten von 350 Euro), bei 156 g/km 55 Euro (325 Euro plus 80 Euro Malus minus 350 Euro), also weniger als der Malusbetrag von 80 Euro mehr. Ohne die Hypothese wäre der Satz falsch. -/
 theorem steuerPkw_malus_ohne_steuer_gegenbeispiel :
-    steuerPkw 2026 155 269230 = 0 ∧ steuerPkw 2026 156 269230 = 7999 := by decide
+    steuerPkw 2026 155 250000 = 0 ∧ steuerPkw 2026 156 250000 = 5500 := by decide
 
 /-- `satzPkw_null_gdw`, `satzPkw_hoechst_gdw` und `satzPkw_unter_malusgrenze` für 2027 (Abzugsbetrag 88): null bis 90 g/km, Höchststeuersatz ab 486 g/km, an der Malusgrenze
     (155 g/km) höchstens 31 %. -/

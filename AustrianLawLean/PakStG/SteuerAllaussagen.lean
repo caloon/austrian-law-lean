@@ -10,8 +10,8 @@ dieses Modul zitiert keinen neuen Wortlaut und verändert keine Definition. Es t
 ## Was bewiesen ist
 
 * **Wahl je Bestellung gegen je Paket (§ 3 Abs 2):** Die Steuer je Paket ist 2 Euro mal die Zahl aller zugestellten Pakete (`steuer_jePaket_eq`), die je Bestellung 2 Euro mal die Zahl der Bestellungen mit
-  mindestens einem zugestellten Paket (`steuer_jeBestellung_eq`). Die Differenz ist genau 2 Euro mal die Zahl der Pakete, die über das erste Paket ihrer Bestellung hinausgehen (`steuer_ersparnis`, mit
-  `steuer_jeBestellung_le` als Ungleichung für alle Listen). Beide Berechnungen führen genau dann zum selben Betrag, wenn keine Bestellung mehr als ein Paket umfasst (`steuer_gleich_gdw`).
+  mindestens einem zugestellten Paket (`steuer_jeBestellung_eq`). Die Differenz ist genau 2 Euro mal die Zahl der Pakete, die über das erste Paket ihrer Bestellung hinausgehen (`steuer_ersparnis`, und
+  `bestellung_hoechstens_paket` aus `PakStG.Steuer` als Ungleichung für alle Listen). Beide Berechnungen führen genau dann zum selben Betrag, wenn keine Bestellung mehr als ein Paket umfasst (`steuer_gleich_gdw`).
   Eine Bestellung mit mehr als einem Paket macht die Wahl je Bestellung also stets billiger (`steuer_echt_billiger`).
 * **Additivität (Folgerung aus der Definition der Steuer, kein eigener Gesetzessatz; Bezug § 3 Abs 2 Satz 2):** Die Steuer ist über Bestellungen additiv (`steuer_append`): Wird die Bestellliste an beliebiger Stelle geteilt, ist die Summe der Teile die Steuer des Ganzen,
   in beiden Berechnungen. Bestellungen ohne zugestelltes Paket ändern nichts (`steuer_null_bestellung`).
@@ -72,10 +72,6 @@ theorem steuer_ersparnis (pakete : List Nat) :
   rw [steuer_jePaket_eq, steuer_jeBestellung_eq, summe_zerlegt]
   omega
 
-/-- Die Wahl je Bestellung ist für alle Listen nie teurer (dieselbe Aussage wie `bestellung_hoechstens_paket`, hier aus `steuer_ersparnis` abgeleitet; die Differenz steht in `steuer_ersparnis`). -/
-theorem steuer_jeBestellung_le (pakete : List Nat) : steuer .jeBestellung pakete ≤ steuer .jePaket pakete := by
-  rw [steuer_ersparnis]; omega
-
 /-- Hilfssatz: Es gibt genau dann keine Zusatzpakete, wenn keine Bestellung mehr als ein Paket umfasst. -/
 theorem zusatz_eq_null_gdw (pakete : List Nat) : zusatzPakete pakete = 0 ↔ ∀ n ∈ pakete, n ≤ 1 := by
   induction pakete with
@@ -93,7 +89,7 @@ theorem steuer_gleich_gdw (pakete : List Nat) :
 /-- Umfasst eine Bestellung mehr als ein Paket, ist die Wahl je Bestellung echt billiger. -/
 theorem steuer_echt_billiger (pakete : List Nat) (h : ∃ n ∈ pakete, 1 < n) :
     steuer .jeBestellung pakete < steuer .jePaket pakete := by
-  have h1 := steuer_jeBestellung_le pakete
+  have h1 := bestellung_hoechstens_paket pakete
   have h2 : steuer .jeBestellung pakete ≠ steuer .jePaket pakete := by
     intro e
     obtain ⟨n, hn, hn1⟩ := h
@@ -192,13 +188,13 @@ example : steuerDerZustellung 202610 beispielLieferung .jeBestellung [3, 1] = 40
 
 /-! ## Anwendungsbeispiele der Allaussagen -/
 
-/-- `steuer_ersparnis`, `steuer_jeBestellung_le`, `steuer_gleich_gdw`, `steuer_append` und `steuer_null_bestellung` an Bestelllisten. -/
+/-- `steuer_ersparnis`, `bestellung_hoechstens_paket`, `steuer_gleich_gdw`, `steuer_append` und `steuer_null_bestellung` an Bestelllisten. -/
 example : steuer .jePaket [4, 1] = steuer .jeBestellung [4, 1] + 200 * zusatzPakete [4, 1] ∧
     steuer .jeBestellung [4, 1] ≤ steuer .jePaket [4, 1] ∧
     steuer .jeBestellung [1, 1] = steuer .jePaket [1, 1] ∧
     steuer .jeBestellung ([4] ++ [1]) = steuer .jeBestellung [4] + steuer .jeBestellung [1] ∧
     steuer .jePaket (0 :: [4]) = steuer .jePaket [4] :=
-  ⟨steuer_ersparnis _, steuer_jeBestellung_le _, (steuer_gleich_gdw _).2 (by decide), steuer_append _ _ _,
+  ⟨steuer_ersparnis _, bestellung_hoechstens_paket _, (steuer_gleich_gdw _).2 (by decide), steuer_append _ _ _,
     steuer_null_bestellung _ _⟩
 
 /-- `versandhaendler_nur_summe`, `versandhaendler_gdw`, `versandhaendler_kipp`, `anwendbar_gdw`, `anwendbar_mono`, `steuerDerZustellung_le` und `steuerDerZustellung_eq`

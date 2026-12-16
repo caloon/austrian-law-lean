@@ -20,7 +20,7 @@ theorem frage_anhaenger_billiger :
 
 /-- **Frage:** Mein Lieferwagen (übriges Kraftfahrzeug bis 3,5 Tonnen, Verbrennungsmotor, nach dem 30. September 2020 erstmals zugelassen, ohne Haftpflichtversicherung nach § 6 VersStG) hat 134 kW. Steigt die Kraftfahrzeugsteuer noch, wenn
     ich ein Modell mit 135 kW nehme?
-    **Antwort:** Ja, von 79,33 auf 80,00 Euro im Monat. Ab 135 kW gilt der Höchstbetrag von 80 Euro (§ 5 Abs 1 Z 3 lit c KfzStG), und darüber steigt die Steuer nicht mehr. -/
+    **Antwort:** Ja, von 79,33 auf 80,00 Euro im Monat. Ab 135 kW gilt der Höchstbetrag von 80 Euro (§ 5 Abs 1 Z 3 lit c KfzStG, übrige Kraftfahrzeuge mit Verbrennungsmotor, erstmals nach dem 30. September 2020 zugelassen), und darüber steigt die Steuer nicht mehr. -/
 theorem frage_lieferwagen_deckel :
     (Steuersatz.Uebrige.neu 134).monatlich = 793320 ∧ (Steuersatz.Uebrige.neu 135).monatlich = 800000 ∧
     ∀ kw, 135 ≤ kw → (Steuersatz.Uebrige.neu kw).monatlich = 800000 :=
@@ -28,10 +28,15 @@ theorem frage_lieferwagen_deckel :
 
 /-- **Frage:** Mein Elektro-Kraftrad hat 60 kW und wiegt 300 kg. Zahle ich die Kraftfahrzeugsteuer (ausnahmsweise, ohne Haftpflichtversicherung) ab 2027 weniger?
     **Antwort:** Ja: 25,00 statt 27,50 Euro im Monat. Anders bei einem schweren, schwachen Kraftrad (10 kW, 400 kg): dort steigt sie von 2,50 auf 9,00 Euro. Nicht teurer wird es genau dann, wenn der angesetzte
-    kW-Wert mindestens 80 beträgt oder das Zweifache des angesetzten Gewichtswerts höchstens das Fünffache des kW-Werts ist (`KfzStG.SteuersatzAllaussagen.krad_elektro_vergleich_gdw`). -/
+    kW-Wert mindestens 80 beträgt oder das Zweifache des angesetzten Gewichtswerts höchstens das Fünffache des kW-Werts ist (`KfzStG.SteuersatzAllaussagen.krad_elektro_vergleich_gdw`).
+    „Angesetzt“ heißt um 5 kW bzw. 225 kg verringert (Mindestwerte 4 kW und 10 kg), der kW-Wert 80 also ab 85 kW Leistung. -/
 theorem frage_elektrokraftrad_ab_2027 :
     Steuersatz.kradElektro .bis2026 60 300 = 275000 ∧ Steuersatz.kradElektro .ab2027 60 300 = 250000 ∧
-    Steuersatz.kradElektro .bis2026 10 400 = 25000 ∧ Steuersatz.kradElektro .ab2027 10 400 = 90000 := by
-  decide
+    Steuersatz.kradElektro .bis2026 10 400 = 25000 ∧ Steuersatz.kradElektro .ab2027 10 400 = 90000 ∧
+    Steuersatz.kradElektro .ab2027 60 300 ≤ Steuersatz.kradElektro .bis2026 60 300 ∧
+    ¬ Steuersatz.kradElektro .ab2027 10 400 ≤ Steuersatz.kradElektro .bis2026 10 400 :=
+  ⟨by decide, by decide, by decide, by decide,
+    (SteuersatzAllaussagen.krad_elektro_vergleich_gdw 60 300).2 (Or.inr (by decide)),
+    fun h => by have := (SteuersatzAllaussagen.krad_elektro_vergleich_gdw 10 400).1 h; revert this; decide⟩
 
 end AustrianLawLean.Fragen.KfzsteuernAllaussagen

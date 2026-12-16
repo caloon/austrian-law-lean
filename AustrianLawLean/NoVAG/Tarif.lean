@@ -137,7 +137,7 @@ def malusbetragPkw (jahr : Nat) : Nat := 50 + 10 * schritte jahr
     Prozentpunkte von 2022 bis 2024). -/
 def hoechstsatzPkw (jahr : Nat) : Nat := 50 + 10 * schritte jahr
 
-/-- Abzugsposten in Euro (§ 6 Abs 2 Satz 4). -/
+/-- Abzugsposten in Euro (§ 6 Abs 2 Satz 5). -/
 def abzugspostenEuro : Nat := 350
 
 /-- § 6 Abs 1 mit Abs 7 Satz 1: CO2-Abzugsbetrag für Krafträder in g/km. Ausgangswert 55, ab 2024
