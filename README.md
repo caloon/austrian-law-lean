@@ -165,6 +165,19 @@ Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wi
 [CONTRIBUTING.md](CONTRIBUTING.md). Wer einen eigenen KI-Agenten mithelfen lässt, gibt ihm
 [MITMACHEN.md](MITMACHEN.md) als Einstieg.
 
+Wer Branches lokal mergt, richtet einmal je Klon den Merge-Treiber für [`stand.json`](stand.json) ein:
+
+```sh
+tools/git_einrichten.sh             # git merge mergt stand.json dann je Eintrag (tools/merge_stand.py), nicht je Zeile
+tools/git_einrichten.sh --pruefen   # ist er eingerichtet?
+```
+
+Ohne Einrichtung nimmt git den Textmerge. Der gibt Konflikte in der 3,7 MB großen Datei und hat schon einmal still Felder
+benachbarter Einträge vertauscht. Ändern beide Seiten dasselbe Feld eines Eintrags verschieden, meldet der Treiber den Konflikt
+mit Eintrag und allen drei Werten und setzt Marker in die Datei; das löst man von Hand. Beim Rebase ist „eigen“ der
+Zielzweig. Der Merge-Knopf auf GitHub kennt den Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den
+Branch mergt.
+
 ## Quellen und Lizenzen
 
 - **Code** in diesem Repo: [Apache License 2.0](LICENSE).

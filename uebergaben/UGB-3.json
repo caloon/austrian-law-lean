@@ -1,0 +1,486 @@
+{
+ "paket": "UGB-3",
+ "basis": "4521ce261eb6",
+ "normen": [
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "143",
+   "dokumentnummer": "NOR40120179",
+   "hash": "sha256:e1defe943adc1c28038a780f3afdb37c6f32260e4f5f64a8c58e227ea2d59832",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AnmeldungAufloesungAusscheiden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "144",
+   "dokumentnummer": "NOR40120180",
+   "hash": "sha256:d072687bab824df7f603feab813c90f9965e94c16be13ca6a75ea63c838473fc",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AnmeldungAufloesungAusscheiden.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "157",
+   "dokumentnummer": "NOR40069897",
+   "hash": "sha256:e0eafc122b33e8076aab62dedeec846777f1476b69adaf374934414780376c53",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AnmeldungErloeschensEinsichtsrecht.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "158",
+   "dokumentnummer": "NOR40069898",
+   "hash": "sha256:1a3f3f7d7e272089fd8243ad3281084db803c6800b4a76a0a6b57f6c23d08f57",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AnmeldungErloeschensEinsichtsrecht.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "137",
+   "dokumentnummer": "NOR40069853",
+   "hash": "sha256:24ff2af5b61c0cf269c26af1493baeac1049d50caacdec86fec3dbbb3aa8abe3",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "138",
+   "dokumentnummer": "NOR40069854",
+   "hash": "sha256:1400758399714329e8ccaada6904fcb82e3d2adb59700df8ca39fa6b8261072b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "139",
+   "dokumentnummer": "NOR40069855",
+   "hash": "sha256:0d59c63916cef4aeb95b4e082c8d69a4b4270135f10dc97ddfa6bdf54f11c50d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "140",
+   "dokumentnummer": "NOR40165290",
+   "hash": "sha256:715befbc745a7c4f26bb5732295ee68d01e21ec395e2e0f64a15188f1101eb87",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "141",
+   "dokumentnummer": "NOR40233272",
+   "hash": "sha256:345895ffa84f07421821c48570acb0a694f4b9541374e717ec10dece5249e5cb",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "142",
+   "dokumentnummer": "NOR40069858",
+   "hash": "sha256:8cb882facfcaea979632292c245cb160dbb8f992d6d493124794e99b2ec7b05b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "167",
+   "dokumentnummer": "NOR40069907",
+   "hash": "sha256:07e15b1fd57ee39fe37b3415ea7483c1ce5e0524835a373715f13c9d3475d2c2",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Gewinnausschuettung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "168",
+   "dokumentnummer": "NOR40069908",
+   "hash": "sha256:f1245f5fc3ea1b9b0e327c8c4cd7a15d2ad7ac445094a653b98892becf0f229e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Gewinnausschuettung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "169",
+   "dokumentnummer": "NOR40069909",
+   "hash": "sha256:19954c6d0ca5a3cb9a71a0007ecbf5a02e0cf17b10ad80849c272457965536ae",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Gewinnausschuettung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "174",
+   "dokumentnummer": "NOR40069914",
+   "hash": "sha256:85297a6a685fb66e514a3467b31c53a07e561fd57b4d7716f405c0e850b9a6f9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HaftsummeTodKomplementaer.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "175",
+   "dokumentnummer": "NOR40069915",
+   "hash": "sha256:8129fbfd51b99d563409e5333fb03c9a1a83afa6e7ce13a13fcea0434c3e15ee",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HaftsummeTodKomplementaer.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "177",
+   "dokumentnummer": "NOR40069917",
+   "hash": "sha256:2535e74489fe683ee775744d0a41f5c49c0e55e529a907659381f726ae7ae647",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HaftsummeTodKomplementaer.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "178",
+   "dokumentnummer": "NOR40165293",
+   "hash": "sha256:f8fbd5fd56f5d1bb50ef9be986c8b5b18232e39e8bad55c9a4e7e790bd54e133",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/HaftsummeTodKomplementaer.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "162",
+   "dokumentnummer": "NOR40069902",
+   "hash": "sha256:d75d55d8420d693e3b09d9d6dcf690159807d479df45b6f0ab3b417e46223ece",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/KommanditistAnmeldungKontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "163",
+   "dokumentnummer": "NOR40069903",
+   "hash": "sha256:bf2f5a92c27a8bd82a2cde69045627e3babd7f028b2777a1fb55ac53fdc37f06",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/KommanditistAnmeldungKontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "165",
+   "dokumentnummer": "NOR40233275",
+   "hash": "sha256:12af0f28f93088c8dd03c51a606ab55e4e64616655fd980e1cf5dc53a5499107",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/KommanditistAnmeldungKontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "166",
+   "dokumentnummer": "NOR40069906",
+   "hash": "sha256:697e57aec12b548149e4146188da1e601ab02e2d283d0bf71181e8b2acc81de1",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/KommanditistAnmeldungKontrolle.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "145",
+   "dokumentnummer": "NOR40233273",
+   "hash": "sha256:a9a44d238cdc84f07f7eb3c855eb8f7830624393b043305baea7f2006e34254b",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/LiquidationGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "146",
+   "dokumentnummer": "NOR40233274",
+   "hash": "sha256:63ac1592ed719312bfcb3036acd94231536cc93a06d7327ee4f1b50d6834e944",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/LiquidationGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "147",
+   "dokumentnummer": "NOR40069872",
+   "hash": "sha256:72e378c0bf61b5a18079909aa1c330419743c77bddcd9e24d303c837cd48ab33",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/LiquidationGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "148",
+   "dokumentnummer": "NOR40069874",
+   "hash": "sha256:ae8ea043d4138d9261a9b21d4ac79ba12f3039758a33a864cb8a3110a4688375",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/LiquidationGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "149",
+   "dokumentnummer": "NOR40069876",
+   "hash": "sha256:ca56dc77798d64066e0ba28b8ca59a2cd6c221cb144c5833e634c73b6863c106",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/LiquidationGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "150",
+   "dokumentnummer": "NOR40069878",
+   "hash": "sha256:e3a2a851f82d1e7c100177537f5164b4e5675203a1258c8fc29a39b7da498fc9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/LiquidationGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "179",
+   "dokumentnummer": "NOR40165294",
+   "hash": "sha256:13933dea1beb376d1ea01d8ede2f72ce13c5b2c166114ccabde2224c1b110af5",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaft.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "151",
+   "dokumentnummer": "NOR40069880",
+   "hash": "sha256:9987803fcc8337ff6f3f3980c635ac6661a8465b6fc0b9e13d4fd7e7be23b9b8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "152",
+   "dokumentnummer": "NOR40069882",
+   "hash": "sha256:05e4d56ccf356f3997ba2d00ff9acbbc5e8dfbd8c9e5bb8093f1e4e35446d90a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "153",
+   "dokumentnummer": "NOR40069884",
+   "hash": "sha256:9eb8fef1912baaccd655d1c7eeb18b9061c2b1db443246aca00b6b16c5cdc26f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "154",
+   "dokumentnummer": "NOR40069886",
+   "hash": "sha256:41c3ced417166a739cd7c3cd44cd3274ae8be203a69a68c9a08f3cf03956940c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "155",
+   "dokumentnummer": "NOR40069895",
+   "hash": "sha256:e5c1bdb341a7da3e7d9391cc9233c7647f896feb21b88d5e78e56acf8daf79f8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "156",
+   "dokumentnummer": "NOR40069896",
+   "hash": "sha256:1d40a6fe3428edae3d6f10fcb8bef6b758826ca1a996f660bff76926c3bfb97e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "159",
+   "dokumentnummer": "NOR40069899",
+   "hash": "sha256:19687ca6624b72f1301501e6863ca16dd1bd3e3cf705dc553ee32b294062aad8",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/ZeitlicheBegrenzungHaftung.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean",
+  "AustrianLawLean/UGB/AnmeldungAufloesungAusscheiden.lean",
+  "AustrianLawLean/UGB/LiquidationGesellschaft.lean",
+  "AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean",
+  "AustrianLawLean/UGB/AnmeldungErloeschensEinsichtsrecht.lean",
+  "AustrianLawLean/UGB/ZeitlicheBegrenzungHaftung.lean",
+  "AustrianLawLean/UGB/KommanditistAnmeldungKontrolle.lean",
+  "AustrianLawLean/UGB/Gewinnausschuettung.lean",
+  "AustrianLawLean/UGB/HaftsummeTodKomplementaer.lean",
+  "AustrianLawLean/UGB/StilleGesellschaft.lean"
+ ],
+ "readme": [
+  "| [`UGB/AuseinandersetzungAusscheidendenGesellschafter.lean`](AustrianLawLean/UGB/AuseinandersetzungAusscheidendenGesellschafter.lean) | §§ 137 bis 142 UGB (Auseinandersetzung mit dem ausscheidenden Gesellschafter, Erben, Ausschluss, Fortsetzungsbeschluss), OGH RS0014235, RS0061746, RS0061758, RS0061779, RS0061822, RS0061855, RS0061859, RS0061919, RS0061940, RS0062037, RS0062054, RS0074939, RS0107982, RS0123943, RS0123944, RS0123945, RS0124996, RS0129331, RS0131365, RS0133206, RS0134015 | `ausscheiden_abrechnung_beispiele`, `abfindung_oder_ausgleich`, `abfindung_ist_saldo`, `ausscheiden_gegenstand_beispiele`, `wertermittlung_beispiele`, `ausscheiden_befreiung_beispiele` |",
+  "| [`UGB/AnmeldungAufloesungAusscheiden.lean`](AustrianLawLean/UGB/AnmeldungAufloesungAusscheiden.lean) | §§ 143, 144 UGB (Anmeldung der Auflösung und des Ausscheidens, Fortsetzung nach Insolvenzverfahren) | `anmeldekreis_beispiele`, `anmeldekreis_andere_insolvenzformen`, `eintragung_ohne_erben_beispiele`, `eintragung_ohne_erben_nie_nein`, `anmeldung_fortsetzung_konkurs_beispiele`, `konkurs_nur_ueber_144` |",
+  "| [`UGB/LiquidationGesellschaft.lean`](AustrianLawLean/UGB/LiquidationGesellschaft.lean) | §§ 145 bis 150 UGB (Liquidation, Liquidatoren, Bestellung, Abberufung, Eintragung, Befugnisse), OGH RS0049011, RS0060068, RS0061834, RS0062298, RS0074939, RS0114803, RS0119052, RS0122887, RS0126312, RS0131959, RS0133279 | `liquidations_beispiele`, `liquidation_andere_insolvenzformen`, `abs2_ohne_zustimmung_nie_unterbleibt`, `liquidatoren_beispiele`, `beteiligter_lesarten`, `ernennung_kleene` |",
+  "| [`UGB/UnbeschraenkbarkeitBefugnisse.lean`](AustrianLawLean/UGB/UnbeschraenkbarkeitBefugnisse.lean) | §§ 151 bis 156 UGB (Unbeschränkbarkeit der Befugnisse, Bilanz, Verteilung, Nachschuss, Rechtsverhältnis), OGH RS0074939 | `beschraenkung_beispiele`, `liquidator_weisung_beispiele`, `weisung_gerichtlich_unerheblich`, `liquidator_unterschrift_beispiele`, `bilanz_beispiele`, `liquidator_ergebnis_beispiele` |",
+  "| [`UGB/AnmeldungErloeschensEinsichtsrecht.lean`](AustrianLawLean/UGB/AnmeldungErloeschensEinsichtsrecht.lean) | §§ 157, 158 UGB (Anmeldung des Erlöschens, Verwahrung der Bücher, Einsichtsrecht) | `erloeschen157_erloeschen_beispiele`, `anmeldekreise_verschieden`, `verwahrung_beispiele`, `erloeschen157_einsicht_beispiele`, `einsicht_nie_nein`, `andere_art_beispiele` |",
+  "| [`UGB/ZeitlicheBegrenzungHaftung.lean`](AustrianLawLean/UGB/ZeitlicheBegrenzungHaftung.lean) | § 159 UGB (zeitliche Begrenzung der Gesellschafterhaftung) | `nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`, `grenzfall_spaete_faelligkeit`, `grenzfall_wochenende`, `lesarten_kuerzere_frist`, `nicht_kuerzer` |",
+  "| [`UGB/KommanditistAnmeldungKontrolle.lean`](AustrianLawLean/UGB/KommanditistAnmeldungKontrolle.lean) | §§ 162, 163, 165, 166 UGB (Anmeldung der Kommanditgesellschaft, Wettbewerb, Kontrollrecht), OGH RS0133140, RS0142798 | `listen_162`, `listen_ueberschneiden_sich_nicht`, `fbg_anmeldung_vollstaendig_beispiele`, `fbg_wie_p106`, `fehlende_pflichtangabe_nein`, `abs2_abs3_beispiele` |",
+  "| [`UGB/Gewinnausschuettung.lean`](AustrianLawLean/UGB/Gewinnausschuettung.lean) | §§ 167 bis 169 UGB (Gewinn und Verlust, Auszahlung, Rückzahlung), OGH RS0132018 | `gewinn_zuweisung_beispiele`, `zuweisung_summe`, `gewinn_auszahlung_beispiele`, `voll_geleistet_ohne_verlust`, `verlangen_beispiele`, `rueckzahlung_und_gegner` |",
+  "| [`UGB/HaftsummeTodKomplementaer.lean`](AustrianLawLean/UGB/HaftsummeTodKomplementaer.lean) | §§ 174, 175, 177, 178 UGB (Haftsumme, Tod des Kommanditisten, Ausscheiden des einzigen Komplementärs), OGH RS0109667, RS0122219, RS0124996 | `haftsumme_beispiele`, `ohne_eintragung_bisherige`, `haftsumme_anmeldung_beispiele`, `haftsumme_tod_wegfall_beispiele`, `komplementaer_beispiele`, `uebernahme_nach_142` |",
+  "| [`UGB/StilleGesellschaft.lean`](AustrianLawLean/UGB/StilleGesellschaft.lean) | § 179 UGB (stille Gesellschaft), OGH RS0062141, RS0075202, RS0131723 | `einlage_beispiele`, `geschaefte_beispiele`, `stiller_gesellschafter_nie`, `atypisch_beispiele`, `eigenkapital_beispiele` |"
+ ]
+}
