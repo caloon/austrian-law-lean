@@ -59,13 +59,13 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): §§ 
 **Annahmen:**
 
 * Zeiten sind ganze Tage; die Frist des § 80 ist eine gesetzliche Frist, für die § 35 VfGG die ZPO-Regeln zur Berechnung und Verschiebung heranzieht.
-* Die Hemmung rechnet nur Tage, die in die Jahresfrist fallen (Antrag vor dem Ausscheiden: ab dem Ausscheiden) und nur bei einem Antrag innerhalb der noch offenen Frist (am letzten Tag der Frist ohne Hemmung noch).
+* Die Hemmung rechnet nur Tage, die in die Jahresfrist fallen (Antrag vor dem Ausscheiden: ab dem Ausscheiden) und nur bei einem Antrag innerhalb der noch offenen Frist (auch am letzten Tag des Fristendes ohne Hemmung, dem Endtag nach Verschiebung, hemmt der Antrag noch; am Tag danach nicht mehr).
 
 ## Mutationstest
 
-`tools/mutiere.py`: 60 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten: keine. Die fünf Überlebenden sind gleichwertig:
-Die Verschiebung der Grenze von sechs auf fünf Monate in der Bedingung von `gehemmteTage` ändert nichts, weil bei kleinerem Ende ohnehin null herauskommt; in `anklageRechtzeitig` bestimmen nur das früheste Ende (ohne Verschiebung, ohne Beschlusstag) und das späteste (mit Verschiebung und mit Beschlusstag) das Ergebnis,
-und die vier Mutanten tauschen die Argumente oder ersetzen eine der beiden mittleren Lesarten, ohne eines der beiden Enden zu ändern. Handmutanten, alle getötet: `hemmungstage` ohne die Bedingung des Antrags innerhalb der Frist bricht `antrag_nach_fristablauf`, `anklageRechtzeitig` ohne Hemmung bricht `anklagefrist_mit_hemmung`.
+`tools/mutiere.py`: 60 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten: keine. Die fünf Überlebenden sind gleichwertig oder nur durch die Schreibweise unterscheidbar:
+In der Bedingung von `gehemmteTage` ändert der Mutant mit sechs auf fünf Monate (Stand dieses Laufs) das Ergebnis nur, wo der Antrag mehr als fünf, aber höchstens sechs Monate vor dem Ausscheiden liegt (Test: `gehemmte_tage_beispiele`, Antrag 1. 1., Ausscheiden 15. 6. 2026, 16 Tage); dieser Fall ist seither als Satz angeschrieben. In `anklageRechtzeitig` bestimmen nur das früheste Ende (ohne Verschiebung, ohne Beschlusstag) und das späteste Ende (mit Verschiebung und mit Beschlusstag) das Ergebnis;
+vier Mutanten tauschen die Argumente oder ersetzen eine der beiden mittleren Lesarten, ohne eines der beiden Enden zu ändern, und sind gleichwertig. Handmutanten, alle getötet: `hemmungstage` ohne die Bedingung des Antrags innerhalb der Frist bricht `antrag_nach_fristablauf`, `anklageRechtzeitig` ohne Hemmung bricht `anklagefrist_mit_hemmung`.
 
 ## Nicht modelliert
 
@@ -127,7 +127,7 @@ def endeOhneHemmung (v : AustrianLawLean.VfGG.FristberechnungVfGH.Verschiebung) 
   AustrianLawLean.VfGG.FristberechnungVfGH.verschiebeEnde v k (ausgeschieden.plusJahre 1).toTag
 
 /-- Die gehemmten Tage, wenn ein Antrag im Vertretungskörper gestellt wurde (Antragstag und Beschlusstag), sonst null. Die Hemmung wirkt nur, wenn der Antrag innerhalb der noch offenen Frist gestellt wird
-(am letzten Tag des Fristendes ohne Hemmung noch); ein Antrag nach Ablauf der Jahresfrist hemmt nichts, weil keine Frist mehr läuft. -/
+(auch am Endtag der Frist ohne Hemmung, nach Verschiebung, noch); ein Antrag nach Ablauf der Jahresfrist hemmt nichts, weil keine Frist mehr läuft. -/
 def hemmungstage (v : AustrianLawLean.VfGG.FristberechnungVfGH.Verschiebung) (zusatz : Nat) (k : Fristkalender) (ausgeschieden : Datum)
     (hemmung : Option (Datum × Datum)) : Nat :=
   match hemmung with
@@ -199,7 +199,8 @@ theorem gehemmte_tage_beispiele :
     gehemmteTage 1 ⟨2026, 3, 31⟩ ⟨2026, 5, 1⟩ ⟨2026, 6, 15⟩ = 46 ∧
     gehemmteTage 1 ⟨2026, 3, 31⟩ ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ = 1 ∧
     gehemmteTage 1 ⟨2026, 3, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 20⟩ = 0 ∧
-    gehemmteTage 1 ⟨2026, 7, 15⟩ ⟨2026, 1, 1⟩ ⟨2026, 9, 1⟩ = 0 := by decide
+    gehemmteTage 1 ⟨2026, 7, 15⟩ ⟨2026, 1, 1⟩ ⟨2026, 9, 1⟩ = 0 ∧
+    gehemmteTage 0 ⟨2026, 6, 15⟩ ⟨2026, 1, 1⟩ ⟨2026, 9, 1⟩ = 16 := by decide
 
 /-- Die Hemmung ist nie länger als sechs Monate: Die gehemmten Tage übersteigen die Tage vom Antrag bis sechs Monate danach nicht. -/
 theorem gehemmte_tage_hoechstens_sechs_monate (a antrag b : Datum) :
