@@ -7,6 +7,10 @@ stehen die Gesetze, die das Projekt besonders breit abdecken will, mit Anteil im
 des Gesetzes mit Anteilsbalken und von dort zu den Tabellen aller Paragraphen mit Überschrift, Status und Lean-Modul.
 Darunter stehen die 40 Gesetze mit den meisten erfassten Dokumenten und der Link zur Liste aller Gesetze im Modell.
 
+Sehr viele kleine Vorschriften derselben Art (etwa rund 240 Verordnungen, die je eine Notarstelle errichten) stehen gesammelt auf
+eigenen Seiten: [Gruppen kleiner Gesetze und Verordnungen](gesetze/gruppen.html), je Gruppe eine Tabelle, bei räumlichem Bezug mit
+Österreich-Karte ([Notarstellen](gesetze/gruppen/notare.html), [Gemeindewappen in Niederösterreich](gesetze/gruppen/gemeindewappen-noe.html)).
+
 <!-- GESETZE_KARTEN -->
 
 ## Die Top 40
