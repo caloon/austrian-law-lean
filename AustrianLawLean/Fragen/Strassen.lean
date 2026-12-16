@@ -54,7 +54,7 @@ theorem frage_ktn_gebaeude_zwei_meter : abs2Pruefe .gebaeude 2 ja = .ausnahmeZul
 open AustrianLawLean.StmkStrG.Bauabstand in
 /-- **Frage:** In der Steiermark will ich eine Garage 14 m von einer Landesstraße entfernt bauen. Darf ich das ohne Zustimmung?
     **Antwort:** Nein, bei Landesstraßen gilt für Bauten eine Grenze von 15 m (§ 24 Abs 1 Z 2); ohne Ausnahme der Straßenverwaltung
-    ist die Garage nicht vorzunehmen. Bei 16 m wäre die Grenze eingehalten. -/
+    darf die Garage nicht errichtet werden. Bei 16 m wäre die Grenze eingehalten. -/
 theorem frage_stmk_garage_14 :
     pruefe .landesstrasse .bauwerk 14 nein = .nichtVorzunehmen ∧ pruefe .landesstrasse .bauwerk 16 nein = .ausserhalbGrenze := by
   decide
@@ -78,7 +78,7 @@ theorem frage_tir_carport_neun : pruefe .freiland .landesL .oberirdisch 9 nein =
   decide
 
 open AustrianLawLean.TirStrG.Bauabstand in
-/-- **Frage:** In Tirol will ich im Freiland ein Gebäude 4 m von einer Landesstraße B neu errichten. Kann der Straßenverwalter das
+/-- **Frage:** In Tirol will ich im Freiland ein Gebäude 4 m von einer Landesstraße B neu errichten (die Strecke gilt als Freilandstraße im Sinn der StVO 1960). Kann der Straßenverwalter das
     zulassen?
     **Antwort:** Nein, bei Neu- und Zubauten von Gebäuden an Landesstraßen darf der Abstand von 5 m nicht unterschritten werden (§ 49 Abs 4). -/
 theorem frage_tir_gebaeude_vier : pruefe .freiland .landesB .gebaeude 4 ja = .zuNah := by

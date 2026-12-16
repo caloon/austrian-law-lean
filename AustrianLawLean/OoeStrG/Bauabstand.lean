@@ -42,14 +42,21 @@ Rechtssatz. Ein Rechtssatz zur Zone wurde nicht gefunden. Alles Folgende stützt
 * **Die Zone ist 8 m breit, und die Grenze gehört dazu (`zone_grenze`):** Eine Anlage in 8 m Abstand braucht die Zustimmung,
   eine in 9 m nicht. Das ist eine Lesart: „innerhalb eines Bereichs von acht Metern“ wird als Abstand ≤ 8 m gelesen.
 * **Die Zustimmung hängt an einer Wertung (`zustimmung_beeintraechtigt_nicht`):** Ob die gefahrlose Benützbarkeit oder
-  künftige Straßenbaumaßnahmen beeinträchtigt werden, rechnet das Modell nicht aus. Ist die Beeinträchtigung festgestellt, ist die
-  Zustimmung nicht zu erteilen; ist sie ausgeschlossen, ist sie zu erteilen; ist sie offen, bleibt das Ergebnis offen.
+  künftige Straßenbaumaßnahmen beeinträchtigt werden, rechnet das Modell nicht aus. Ist die Beeinträchtigung ausgeschlossen, ist die
+  Zustimmung zu erteilen (Wortlaut); ist sie offen, bleibt das Ergebnis offen. Dass bei festgestellter Beeinträchtigung die
+  Zustimmung nicht zu erteilen ist, ist der Umkehrschluss (Lesart); dass sie dann verweigert werden darf, steht nicht im Wortlaut.
 * **Innen nach außen (`zone_nach_innen`):** Liegt eine Anlage in der Zone, liegt jede nähere Anlage ebenfalls in der Zone.
 * **Anrainer nach Straßenart (`anrainer_landesstrasse_ausserorts`):** Der Anrainerbereich ist außerhalb des Ortsgebiets bei
   Landesstraßen 50 m, sonst 25 m (§ 2 Z 12).
 
 ## Nicht modelliert
 
+* **§ 18 Abs 1 Satz 2 (Bauführungen über oder unter öffentlichen Straßen):** Die Zustimmungspflicht gilt auch dort; das Modell
+  rechnet nur mit dem Abstand neben dem Straßenrand.
+* **Ausnahme für Verkehrsflächen nach § 8 Abs 2 Z 3 (§ 18 Abs 1 Satz 1):** nicht modelliert; das Modell nimmt an, dass die Straße nicht
+  darunter fällt.
+* **Anrainer nach „Verkehrsflächen des Landes“ (§ 2 Z 12):** Das Modell nimmt dafür den Parameter `landesstrasse`; ob jede
+  Verkehrsfläche des Landes eine Landesstraße im Sinn des Modells ist, ist eine Lesart.
 * **Bebauungsplan (§ 18 Abs 1 Satz 1 „soweit der Bebauungsplan nichts anderes festlegt“):** Die Zone gilt nur, soweit kein
   Bebauungsplan eine andere Regelung trifft. Das Modell rechnet ohne Bebauungsplan.
 * **§ 40a Abs 3 Z 3 (15 m):** Die Zone von 15 m für Landesstraßen aus übertragenen Bundesstraßen ist nicht als eigener Satz
@@ -78,7 +85,7 @@ inductive Ergebnis where
   | keineZustimmungNoetig
   /-- In der Zone; die Zustimmung ist nach Satz 3 zu erteilen. -/
   | zustimmungErteilbar
-  /-- In der Zone; die Zustimmung ist nicht zu erteilen (Beeinträchtigung festgestellt). -/
+  /-- In der Zone; die Zustimmung ist nicht zu erteilen (Beeinträchtigung festgestellt; Umkehrschluss, Lesart). -/
   | zustimmungNichtErteilbar
   /-- In der Zone; ob die Zustimmung zu erteilen ist, ist nicht entschieden. -/
   | offen
@@ -125,8 +132,9 @@ theorem zone_nach_innen (a b : Nat) (h : a ≤ b) (hb : inZone b = true) : inZon
   simp only [decide_eq_true_eq] at *
   omega
 
-/-- **Satz (Zustimmung nur mit Beeinträchtigung ausgeschlossen):** In der Zone ist die Zustimmung genau dann zu erteilen,
-    wenn die Beeinträchtigung ausgeschlossen ist. Ist sie festgestellt, ist sie nicht zu erteilen. -/
+/-- **Satz (Zustimmung nach der Wertung):** In der Zone ist die Zustimmung zu erteilen, wenn die Beeinträchtigung
+    ausgeschlossen ist (Wortlaut). Bei festgestellter Beeinträchtigung liefert das Modell „nicht erteilbar“ (Umkehrschluss,
+    Lesart), bei offener Wertung „offen“. -/
 theorem zustimmung_beeintraechtigt_nicht (a : Nat) (ha : inZone a = true) :
     pruefe a nein = .zustimmungErteilbar ∧ pruefe a ja = .zustimmungNichtErteilbar ∧ pruefe a offen = .offen := by
   unfold pruefe

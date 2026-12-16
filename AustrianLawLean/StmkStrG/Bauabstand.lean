@@ -38,9 +38,10 @@ VwGH 2006/06/0230 betrifft die Straßengrenze, nennt aber § 24 nicht. Alles Fol
   „innerhalb der angeführten Grenzen“ als Abstand ≤ Grenze).
 * **Zäune, die den Schnee nicht stauen, fallen aus der Einfriedungsregel (`schneezaun_frei`):** Für sie gibt der Wortlaut keine
   Grenze; das Modell sagt „nicht geregelt“ und nicht „zulässig“.
-* **Die Ausnahme hängt an einer Wertung (`ausnahme_offen`):** Die Straßenverwaltung stimmt zu, soweit die Rücksichten nicht
-  beeinträchtigt werden; ob das so ist, rechnet das Modell nicht aus.
-* **Das Messen ist nicht überall gleich (`messpunkt_nicht_vergleichbar`):** § 24 Abs 2 misst vom Grabenrand, Böschungsfuß,
+* **Die Ausnahme hängt an einer Wertung (Parameter `ausnahme` von `pruefe`, Beispiel unten):** Die Straßenverwaltung „hat … zuzustimmen“,
+  soweit die Rücksichten nicht beeinträchtigt werden; ob das so ist, rechnet das Modell nicht aus. Dass bei Beeinträchtigung die
+  Maßnahme zu unterbleiben hat (`nichtVorzunehmen`), folgt aus Z 2 ohne Ausnahme.
+* **Das Messen ist nicht überall gleich (nicht modelliert, Hinweis):** § 24 Abs 2 misst vom Grabenrand, Böschungsfuß,
   Einschnittkante oder Bankettrand. Die Zahlen der Steiermark und der anderen Länder sind deshalb nicht ohne Blick auf den
   Messpunkt vergleichbar; das Modell nimmt die Zahl als Abstand vom gemessenen Punkt.
 
@@ -89,7 +90,8 @@ def grenze : Strasse → Anlage → Option Nat
 inductive Ergebnis where
   /-- Außerhalb der Grenze: die Tabelle verbietet die Maßnahme nicht. -/
   | ausserhalbGrenze
-  /-- Innerhalb der Grenze; die Straßenverwaltung kann die Ausnahme erteilen (Wertung ja, Ermessen). -/
+  /-- Innerhalb der Grenze; die Ausnahme ist zuzustimmen, weil die Rücksichten nicht beeinträchtigt werden (Wertung ja;
+      Z 3 sagt „hat … zuzustimmen“, kein Ermessen). -/
   | ausnahmeZuzustimmen
   /-- Innerhalb der Grenze, ohne Ausnahme: nicht vorzunehmen (Wertung nein). -/
   | nichtVorzunehmen
@@ -137,7 +139,7 @@ theorem zone_nach_innen (s : Strasse) (a b : Nat) (h : a ≤ b) (w : Wertung)
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Beispiel: Eine Garage an einer Landesstraße in 12 m Abstand braucht ohne Ausnahme nicht vorgenommen werden. -/
+/-- Beispiel: Eine Garage an einer Landesstraße in 12 m Abstand darf ohne Ausnahme nicht errichtet werden. -/
 example : pruefe .landesstrasse .bauwerk 12 nein = .nichtVorzunehmen := by decide
 
 /-- Beispiel: Ein Carport an einer Gemeindestraße in 6 m Abstand liegt außerhalb der Grenze. -/

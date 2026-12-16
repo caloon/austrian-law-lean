@@ -54,6 +54,13 @@ stützt sich allein auf den Wortlaut.
 ## Nicht modelliert
 
 * **Tiroler Bauordnung 2022 (Abs 1):** Abstände im Bauland und in Bebauungsplangebieten.
+* **Landesstraßen B nur auf Freilandstrecken (Abs 2 Satz 1):** Die 10 m gelten für Landesstraßen B auf den als Freilandstraßen im
+  Sinn der StVO 1960 geltenden Strecken. Das Modell rechnet für Landesstraßen B stets mit 10 m, ohne die Strecke zu prüfen
+  (Lesart: Freilandstrecke angenommen); für andere Strecken einer Landesstraße B käme nach dem Wortlaut („von den übrigen
+  Straßen mindestens 5 m“, Satz 2 lit a) ein anderer Wert in Betracht, das ist nicht modelliert.
+* **Abs 8 (sinngemäße Geltung für Stellplätze, Aufschüttungen, ortsfeste Anlagen):** nicht modelliert.
+* **Abs 5 (Höchstabstand 10 m bzw. 5 m bei Einfriedungen) und Abs 3 (Messpunkt):** nur der Wortlaut; das Modell nimmt den Abstand
+  vom gemessenen Punkt.
 * **Einfriedungen auf anderen Straßen (Abs 2 lit a, „übrige Straßen“):** als oberirdische bauliche Anlagen mit 5 m gerechnet (Lesart).
 * **Einfriedungen auf Landesstraßen B:** Die Zuordnung von Einfriedungen zu oberirdische bauliche Anlagen (Abs 2 erster Satz)
   ist Lesart; das Modell nimmt sie als bauliche Anlagen (10 m).
@@ -120,7 +127,8 @@ inductive Ergebnis where
   | ausreichend
   /-- Unterschritten, der Straßenverwalter kann zustimmen (Wertung ja, über der Untergrenze, Ermessen). -/
   | zustimmungZulaessig
-  /-- Unterschritten, ohne Zustimmung oder unter der Untergrenze: Beseitigung nach Abs 6. -/
+  /-- Unterschritten, ohne Zustimmung oder unter der Untergrenze: Verstoß gegen Abs 2; Abs 6 knüpft daran die Beseitigung auf
+      Antrag des Straßenverwalters (das Modell rechnet die Folge nicht). -/
   | zuNah
   /-- Keine feste Grenze im Wortlaut (Einfriedung auf Landesstraße L, Abs 5 Einzelfall). -/
   | nichtGeregelt

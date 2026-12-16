@@ -42,6 +42,9 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
   der Wortlaut keine Untergrenze (`sonstige_ohne_untergrenze`, Lesart unten).
 * **Die Ausnahme ist nicht unbegrenzt (`ausnahme_untergrenze`):** Der Wortlaut begrenzt nur die Zustimmung; ob sie erteilt wird,
   ist eine Wertung und bleibt offen, solange sie es ist.
+* **Abs 1 ohne Ermessen:** Die Straßenverwaltung „hat“ Ausnahmen zuzustimmen, soweit die Rücksichten der Straßenerhaltung nicht
+  beeinträchtigt werden; die Wertung `ja` bedeutet dort, dass die Zustimmung zu erteilen ist. Dass sie bei Beeinträchtigung zu
+  versagen ist, ist der Umkehrschluss (Lesart).
 * **Ermessen (Abs 2):** Die Straßenverwaltung „darf“ in berücksichtigungswürdigen Fällen auf Antrag zulassen. Das Modell führt
   die Ausnahme als Wertung (Ermessen), nicht als Anspruch. Das Merkmal „berücksichtigungswürdig“ ist eine Wertung und nicht
   formalisiert; die Wertung `ja` heißt deshalb nur „Ausnahme erteilbar“.
@@ -53,6 +56,8 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 * **§ 48 Abs 3 (größere Entfernung für gastgewerbliche und ähnliche Betriebe):** eine Wertung der Straßenverwaltung, nicht modelliert.
 * **Die Bauordnung 1996 (§ 6 lit a und b, § 7 Abs 1):** nur als Verweis; das Modell nennt die Anlagen nicht.
 * **Der Straßenrand (§ 7 Abs 3):** Das Modell nimmt den Abstand bereits vom Straßenrand gemessen an.
+* **Überregionale Radverkehrswege (Abs 2):** sind von Abs 2 ausgenommen; das Modell prüft die Straßenart nicht.
+* **Bedingungen und Auflagen (Abs 1 Satz 3, Abs 2 Satz 3) und Abs 3 (größere Entfernung):** nicht modelliert.
 * **Straßenart als Voraussetzung:** Abs 1 gilt nur für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets; das Modell
   nimmt die Straßenart als Tatsache an (`abs1Pruefe` hat keine Eingabe dafür). Eisenbahnzufahrtsstraßen und die Ortsgebiets-
   Abgrenzung (§ 7 Abs 2) sind nicht geprüft.
@@ -91,7 +96,8 @@ def ausnahmeUntergrenze : Anlage → Option Nat
 inductive Ergebnis1 where
   /-- Außerhalb der 15-m-Zone (§ 48 Abs 1 erfasst nur innerhalb). -/
   | ausserhalbZone
-  /-- Innerhalb der Zone; die Straßenverwaltung kann die Ausnahme erteilen (Wertung ja, Ermessen). -/
+  /-- Innerhalb der Zone; die Ausnahme ist zu erteilen, weil die Rücksichten der Straßenerhaltung nicht beeinträchtigt werden
+     (Wertung ja; Abs 1 Satz 2 sagt „hat … zuzustimmen“, anders als Abs 2 kein Ermessen). -/
   | ausnahmeZulaessig
   /-- Innerhalb der Zone, Ausnahme nicht zu erteilen (Wertung nein): verboten. -/
   | verboten
