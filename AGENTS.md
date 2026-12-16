@@ -189,7 +189,9 @@ prüfbar und aussagekräftig** ist:
      Register (`quellen/richtlinien/<gruppe>.json`) eingetragen; `verify/check_sources.sh` prüft
      Register, Pflichtfelder, Zukunftsdaten, Alter (Warnung ab 180 Tagen) und den Ratchet
      `verify/richtlinien_bestand.json` offline, und `tools/zitate.py` gleicht Zitate auch gegen das
-     Register ab. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
+     Register ab. Wörtliche Zitate in „…“ hinter einer Fundstelle prüft `verify/richtlinien_gate.py` gegen
+     den Registerwortlaut; übersprungene Zitate (Klammern, Normverweis im Text, zu kurz, ohne Wortlaut)
+     zählt die Schlusszeile je Grund. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
      Sitzung, nie im Gate oder CI; Hash und Wortlaut werden nur nach bewusster Prüfung mit
      `--uebernehmen <id>` überschrieben).
    * **Bekannte Lean-4-Kniffe in diesem Repo:**
