@@ -38,27 +38,13 @@ Abgefragt am 16. 12. 2026: `ris.py judikatur "BSpG §7"` (Justiz): 0 Treffer. Su
   mangels planwidriger Lücke zutreffend abgelehnt«. Das Argument aus § 7 Abs 3 BSpG wies der OGH zurück, weil dort »gerade kein einseitiges Zinsänderungsrecht
   der Beklagten vorgesehen ist«; § 7 Abs 3 Z 2 BSpG legte er nicht aus.
 * **OGH RS0117365** (5 Ob 266/02g u. a., zu § 6 Abs 1 Z 5 KSchG): »Nach dem Normzweck hat bei Zinsgleitklauseln eine Entgeltsenkung im gleichen Ausmaß und in
-  der gleichen zeitlichen Umsetzung wie eine Entgeltsteigerung zu erfolgen, um den Verbraucherschutz zu gewährleisten.« Das betrifft Entgelt des Verbrauchers
-  und schützt ihn vor einer fehlenden Senkung; beim Einlagenzins ist die Senkung für ihn nachteilig. Für die strenge Lesart der Z 2 gibt der Rechtssatz
-  deshalb nichts her.
+  der gleichen zeitlichen Umsetzung wie eine Entgeltsteigerung zu erfolgen, um den Verbraucherschutz zu gewährleisten.« Der Rechtssatz betrifft Entgelt, das
+  der Verbraucher zahlt. *Eigene Folgerung (kein Inhalt des Rechtssatzes):* Beim Einlagenzins ist die Senkung für den Verbraucher nachteilig; für die strenge
+  Lesart der Z 2 gibt der Rechtssatz deshalb nichts her.
 * **OGH RS0124365** (1 Ob 188/08s, KSchG § 28): Zinserhöhungsklausel für Bauspardarlehen, nicht Einlagenzinssatz; nicht übernommen.
-* **ErläutRV 641 BlgNR XXI. GP**, zu Art VII, § 7 Abs 3 (eingefügt durch BGBl. I Nr. 97/2001): Die Bestimmung stellt »insbesondere im Hinblick auf § 6 KSchG
-  die Voraussetzungen dafür klar«, unter denen variable Zinssätze auch für den Ansparbereich vorgesehen werden können. Zur Frage, ob die Herabsetzung
+* **ErläutRV 641 BlgNR XXI. GP**, zu Art VII, § 7 Abs 3 (eingefügt durch BGBl. I Nr. 97/2001): Die Bestimmung stellt ‚insbesondere im Hinblick auf § 6 KSchG
+  die Voraussetzungen dafür klar‘, unter denen variable Zinssätze auch für den Ansparbereich vorgesehen werden können. Zur Frage, ob die Herabsetzung
   verpflichtend sein muss, steht dort nichts.
-
-## Spannungen
-
-### Gleiches Ausmaß und gleiche Zeit der Zinsanpassung gelten nach § 6 KSchG nicht für den Einlagenzinssatz
-**Art:** Einschränkung
-
-**Wortlaut:** § 7 Abs 3 Z 2 BSpG (`NOR40020804`): „bei einer entsprechenden Änderung des Maßstabes gemäß Z 1 nicht nur eine Herabsetzung, sondern auch eine Erhöhung des
-Einlagenzinssatzes verpflichtend vorgesehen ist.“ Ob „entsprechenden“ auch gleiches Ausmaß und gleiche Zeit verlangt, sagt er nicht; das ist eine offene Wortlautfrage.
-
-**Rechtsprechung:** Für Zinsgleitklauseln nach § 6 Abs 1 Z 5 KSchG verlangt OGH RS0117365 eine »Entgeltsenkung im gleichen Ausmaß und in der gleichen zeitlichen Umsetzung
-wie eine Entgeltsteigerung«. OGH RS0131384 begrenzt diese Vorschrift aber auf »Entgelt, das der Verbraucher dem Unternehmer zu zahlen hat«; Zahlungen des Unternehmers
-an den Verbraucher erfasst sie nicht.
-
-**Modell:** Keine eigene Prüfung von Ausmaß und Zeit. Ein Ergebnis `ja` sagt nichts darüber, ob Erhöhung und Herabsetzung gleich stark und gleich schnell wirken.
 
 ## Offene Auslegungsfrage
 
@@ -66,6 +52,10 @@ an den Verbraucher erfasst sie nicht.
   Einlagenzinssatzes verpflichtend vorgesehen ist“. „Verpflichtend“ kann sich auf beides beziehen (`Lesart.beideVerpflichtend`), oder der Satz verlangt nur, dass
   zur Herabsetzung eine verpflichtende Erhöhung hinzukommt (`Lesart.erhoehungGenuegt`). Das Modell entscheidet das nicht: `abs3` rechnet die strenge Lesart,
   `abs3Lesarten` beide und ist dazwischen `offen`. Wann sie auseinandergehen, sagt `lesarten_unterscheiden_gdw`.
+* **Verlangt „entsprechenden“ auch gleiches Ausmaß und gleiche Zeit der Anpassung?** § 7 Abs 3 Z 2 sagt es nicht. Für Zinsgleitklauseln nach § 6 Abs 1 Z 5 KSchG verlangt
+  OGH RS0117365 eine Entgeltsenkung im gleichen Ausmaß und in der gleichen zeitlichen Umsetzung (Zitat oben); OGH RS0131384 beschränkt diese Vorschrift auf Entgelt, das der
+  Verbraucher dem Unternehmer zahlt, nicht auf Zahlungen des Unternehmers an den Verbraucher. Ob dieser Maßstab auf den Einlagenzinssatz übertragen wird, ist nicht entschieden
+  (keine gefundene Entscheidung legt Z 2 aus). Das Modell prüft Ausmaß und Zeit nicht: Ein Ergebnis `ja` sagt nichts darüber, ob Erhöhung und Herabsetzung gleich stark und gleich schnell wirken.
 
 ## Befunde
 
@@ -122,8 +112,8 @@ structure Klausel where
   unabhaengigVomWillen : Wertung := .offen
   /-- Z 2: Bei entsprechender Änderung des Maßstabes ist eine Erhöhung des Einlagenzinssatzes verpflichtend vorgesehen. -/
   erhoehungVerpflichtend : Bool
-  /-- Z 2 (Lesart, siehe `abs3`): Auch die Herabsetzung ist verpflichtend vorgesehen (`ja`), nur möglich (`nein`), oder die Klausel
-      lässt das nicht eindeutig erkennen (`offen`). -/
+  /-- Z 2 (Lesart, siehe `abs3`): Auch die Herabsetzung ist verpflichtend vorgesehen (`ja`), nur möglich oder gar nicht vorgesehen (`nein`;
+      die Wertung unterscheidet beides nicht), oder die Klausel lässt das nicht eindeutig erkennen (`offen`). -/
   herabsetzungVerpflichtend : Wertung := .offen
 
 /-- **§ 7 Abs 3 BSpG (nur Verbraucherverträge):** Ergebnis der Prüfung der Ausnahme „es sei denn …“. `ja`: die Klausel

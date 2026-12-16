@@ -6,11 +6,11 @@ Bericht des ausführenden Agenten, kein unabhängiges Review. Inoffiziell, keine
 ## Quellen (gelesen am 16. 12. 2026)
 
 * RIS: BSpG §§ 3, 7, 8, 10, 11; BSpkV §§ 1, 5, 6, 7; RS0117365, RS0131384; OGH 3 Ob 45/25a (Rz 29).
-* Materialien: ErläutRV 641 BlgNR XXI. GP zu Art VII (§ 7 Abs 3); ErläutRV 1130 BlgNR XVIII. GP zu §§ 8 und 10 (Stammfassung, gescannt).
+* Materialien: ErläutRV 641 BlgNR XXI. GP zu Art VII (§ 7 Abs 3); ErläutRV 1130 BlgNR XVIII. GP zu §§ 8 und 10 (Stammfassung, gescanntes Original mit Textebene, `https://www.parlament.gv.at/dokument/XVIII/I/1130/imfname_262366.pdf`, S. 165 f.); der Text zu ErläutRV 641 wurde bei der Nachprüfung nicht noch einmal gelesen.
 * Rechtsprechung zu §§ 7, 8 und 10 BSpG: Normsuche Justiz je 0 Treffer; Volltext „Bausparkassengesetz“: Justiz, VwGH, VfGH je 0, BVwG 9 (die Texte nach Fundstellen zu §§ 7, 8
   und 10 BSpG, „Beleihung“ und „Zuteilungsmasse“ durchsucht, keine gefunden).
 
-Der Auftrag ordnet die 70 vH dem § 8 Abs 1 zu; sie stehen in **§ 8 Abs 4 Satz 2** (Fonds zur bauspartechnischen Absicherung). § 8 Abs 1 regelt die Zuteilungsmasse.
+Die 70 vH stehen in **§ 8 Abs 4 Satz 2** (Fonds zur bauspartechnischen Absicherung); die Zuteilungsmasse regelt **§ 8 Abs 1**. Beides sind getrennte Punkte (#996 nennt die Zuteilungsmasse nach § 8 Abs 1 und die 70 vH getrennt).
 
 ## Was geändert wurde
 
@@ -18,12 +18,12 @@ Der Auftrag ordnet die 70 vH dem § 8 Abs 1 zu; sie stehen in **§ 8 Abs 4 Satz 
    bewiesen unverändert (`abs3_wie_bisher`). Die Umstellung allein lässt die Rechtsfrage aus #997 nicht offen: Wer `nein` angibt, bekommt nach der strengen Lesart `nein`. Neu sind deshalb
    `Lesart`, `abs3Lesart` und `abs3Lesarten` (beide Lesarten, dazwischen `offen`), mit `lesarten_unterscheiden_gdw`, `nur_moegliche_herabsetzung_offen` und `abs3Lesarten_monoton`.
 2. **Symmetrie (#996 Punkt 2): nicht eingebaut.** § 6 Abs 1 Z 5 KSchG gilt für den Einlagenzinssatz nicht: RS0131384 (»nur Entgelt, das der Verbraucher dem Unternehmer zu zahlen hat«);
-   3 Ob 45/25a lehnt auch die Analogie für Spareinlagen einer Bank ab. Eintrag unter „Spannungen“; offen bleibt, ob „entsprechenden“ in § 7 Abs 3 BSpG dasselbe verlangt.
+   3 Ob 45/25a lehnt auch die Analogie für Spareinlagen einer Bank ab. Kein Eintrag unter „Spannungen“ (keine Spannung zwischen Wortlaut und Rechtsprechung zu § 7 Abs 3), sondern unter „Offene Auslegungsfrage“; offen bleibt, ob „entsprechenden“ in § 7 Abs 3 BSpG dasselbe verlangt.
 3. **Vorrangige Pfandrechte (`BSpG/Sicherstellung.lean`; Punkt 3).** `beleihungMitVorlasten` rechnet die Vorlasten mit der vorhandenen 80-vH-Grenze ein, `beleihung` ist zwischen beiden Lesarten
    `offen` (`beleihung_offen_gdw`). Grenzfälle in Cent: `vorlasten_grenze`, `vorlasten_grenze_ausgeschoepft`, `beleihung_grenzen`.
 4. **Zuteilungsmasse und 70 vH (Punkt 4).** `Zuteilungsmasse` mit `summe` und `verfuegbar`. Zur Quote zwei Lesarten (`ZufuehrungLesart`: feste Quote oder Mindestquote), dazwischen `offen`;
    `zufuehrung_lesarten_unterscheiden_gdw`. Weniger als 70 vH ist nach beiden Lesarten `nein`: „ist … zuzuführen“ ist eine Pflicht, und für bloße Höchstgrenzen schreibt das Gesetz
-   „bis zu“ (§ 8 Abs 2) oder „höchstens“ (§ 10 Abs 1).
+   sonst (Wortlautargument, eigene Folgerung) „bis zu“ (§ 8 Abs 2) oder „höchstens“ (§ 10 Abs 1).
 5. **Abnehmer.** `Fragen/Bausparen.lean`: bestehende Antworten unverändert, drei neue Fragen. `stand/BSpG-10004829.json`: Beobachtung „BSpG §7“, „§8“, „§10“ (Justiz).
 
 ## Ergebnisänderungen

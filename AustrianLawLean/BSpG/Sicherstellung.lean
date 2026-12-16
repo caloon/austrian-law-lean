@@ -42,8 +42,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 16. 12. 2026: `ris.py judikatur "BSpG §8"` und `"BSpG §10"` (Justiz): je 0 Treffer; Suchworte `Zuteilungsmasse`,
 `Bausparkasse Beleihung Verkehrswert` und `Bausparkassengesetz` (Justiz, VwGH, VfGH): 0; BVwG 9 Treffer, keine Fundstelle zu § 8 oder § 10. ErläutRV 1130 BlgNR XVIII. GP
-(Stammfassung): zu § 10 ist »die maximale Beleihung mit 80 vH des Verkehrswertes begrenzt«, ohne Aussage zu vorrangigen Pfandrechten; zu § 8 nennt sie Zweck
-und Verwendung des Fonds, nicht aber, ob 70 vH eine Mindest- oder eine feste Quote sind. Das Modul enthält deshalb keinen Rechtsprechungssatz; die Vorschriften sind Aufsichtsrecht und berühren den
+(Stammfassung, Regierungsvorlage zum BWG mit dem BSpG als Artikel III; gelesen am 16. 12. 2026 im gescannten Original, Textebene der Digitalisierung, `https://www.parlament.gv.at/dokument/XVIII/I/1130/imfname_262366.pdf`,
+Erläuterungen zu § 8 und § 10 auf S. 165 f. d. B.): zu § 10 steht, dass ‚die maximale Beleihung mit 80 vH des Verkehrswertes begrenzt ist‘, ohne Aussage zu vorrangigen Pfandrechten; zu § 8 nennt sie Zweck
+und Verwendung des Fonds (Manövriermasse, Regelung der Bedingungen durch Verordnung), nicht aber, ob 70 vH eine Mindest- oder eine feste Quote sind. Das Modul enthält deshalb keinen Rechtsprechungssatz; die Vorschriften sind Aufsichtsrecht und berühren den
 einzelnen Bausparer nur mittelbar.
 
 ## Befunde
@@ -67,7 +68,7 @@ einzelnen Bausparer nur mittelbar.
 * **Vorrangige Pfandrechte verbrauchen den Spielraum** (`beleihungMitVorlasten`, `vorlasten_grenze`, `vorlasten_abzug`): Rechnet man sie ein, bleibt für das neue
   Darlehen nur, was die 80 vH nach Abzug der Vorlasten übrig lassen: bei 300 000 Euro Verkehrswert und 100 000 Euro Vorlast 140 000 Euro, kein Cent mehr.
 * **70 vH: weniger nie, mehr offen** (`zufuehrung_unter_nein`, `zufuehrung_lesarten_unterscheiden_gdw`): „ist … zuzuführen“ ist eine Pflicht; wer weniger zuführt, erfüllt sie
-  nach keiner Lesart. Eine bloße Höchstgrenze (bis zu 70 vH, weniger erlaubt) trägt der Wortlaut nicht; dafür schreibt das Gesetz sonst „bis zu“ (§ 8 Abs 2)
+  nach keiner Lesart. Eine bloße Höchstgrenze (bis zu 70 vH, weniger erlaubt) trägt der Wortlaut nach unserer Lesart nicht (*Wortlautargument, eigene Folgerung*): dafür schreibt das Gesetz sonst „bis zu“ (§ 8 Abs 2)
   oder „höchstens“ (§ 10 Abs 1). Ob mehr zugeführt werden darf, bleibt `offen`.
 * **Zuteilungsmasse** (`Zuteilungsmasse.summe`, `verfuegbar`): Summe der vier in § 8 Abs 1 Satz 2 genannten Gruppen; Vorsorgen gehen zu ihren Lasten.
 
@@ -76,7 +77,7 @@ einzelnen Bausparer nur mittelbar.
 * **Zählen vorrangige Pfandrechte zur „Beleihung“?** § 10 Abs 1 Satz 2 sagt es nicht ausdrücklich. „Die Beleihung“ im Verhältnis zum Verkehrswert legt die Summe
   aller Belastungen nahe, die dem neuen Pfandrecht vorgehen; eine Quelle dafür wurde nicht gefunden. `beleihung` rechnet deshalb mit und ohne Vorlasten und ist dazwischen
   `offen` (`beleihung_offen_gdw`).
-* **70 vH als Mindestquote oder als feste Quote?** (`ZufuehrungLesart`) § 8 Abs 4 Satz 2 lässt beides zu. Ohne Festlegung rechnet `zufuehrung`.
+* **70 vH als Mindestquote oder als feste Quote?** (`ZufuehrungLesart`) § 8 Abs 4 Satz 2 lässt beides zu. Ohne Festlegung rechnet `zufuehrung`. Die Lesart als bloße Höchstgrenze (weniger erlaubt) ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -292,7 +293,7 @@ def Zuteilungsmasse.summe (z : Zuteilungsmasse) : Nat :=
   z.sparzahlungen + z.tilgungszahlungen + z.verfuegbareMittel + z.kapitalisierteZinsen
 
 /-- **§ 8 Abs 1 Satz 3 BSpG:** Was nach den „zu Lasten der Zuteilungsmasse“ getroffenen Vorsorgen übrig bleibt; `none`, wenn die Vorsorgen die Masse
-    übersteigen. -/
+    übersteigen (hier heißt `none` also ‚Vorsorge übersteigt die Masse‘, nicht ‚unbekannt‘). -/
 def Zuteilungsmasse.verfuegbar (z : Zuteilungsmasse) (vorsorge : Nat) : Option Nat :=
   if vorsorge ≤ z.summe then some (z.summe - vorsorge) else none
 
