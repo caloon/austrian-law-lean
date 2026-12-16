@@ -27,7 +27,7 @@ theorem frage_ooe_carport_acht_meter : zustimmungNoetig 8 = true ∧ zustimmungN
   decide
 
 open AustrianLawLean.OoeStrG.Bauabstand in
-/-- **Frage:** Ich wohne 40 m neben einer Landesstraße außerhalb des Ortsgebiets in Oberösterreich. Bin ich Anrainer im Sinn des Gesetzes?
+/-- **Frage:** Mein Grundstück liegt 40 m neben einer Landesstraße außerhalb des Ortsgebiets in Oberösterreich und gehört mir. Bin ich Anrainer im Sinn des Gesetzes?
     **Antwort:** Ja, bei Landesstraßen außerhalb des Ortsgebiets reicht der Anrainerbereich bis 50 m (§ 2 Z 12); bei 51 m wäre ich es nicht mehr. -/
 theorem frage_ooe_anrainer_40 : istAnrainer .ausserhalb true 40 = true ∧ istAnrainer .ausserhalb true 51 = false := by
   decide
@@ -60,9 +60,9 @@ theorem frage_stmk_garage_14 :
   decide
 
 open AustrianLawLean.StmkStrG.Bauabstand in
-/-- **Frage:** In der Steiermark will ich einen Zaun 4 m von einer Landesstraße aufstellen, der den Schnee nicht am Räumen hindert.
+/-- **Frage:** In der Steiermark will ich einen Zaun 4 m von einer Landesstraße aufstellen, der die Ablagerung von Schnee nicht behindert.
     Gilt dafür die Einfriedungsgrenze von 5 m?
-    **Antwort:** Offen (das Modell sagt „nicht geregelt“). Der Wortlaut nimmt solche Zäune aus der Einfriedungsregel aus und nennt für sie keine Grenze (§ 24 Abs 1 Z 2);
+    **Antwort:** Offen (das Modell sagt „nicht geregelt“): Die 5-m-Einfriedungsgrenze gilt für solche Zäune nach dem Wortlaut nicht, eine andere Grenze nennt die Tabelle nicht. Der Wortlaut nimmt solche Zäune aus der Einfriedungsregel aus und nennt für sie keine Grenze (§ 24 Abs 1 Z 2);
     das Modell sagt deshalb „nicht geregelt“. -/
 theorem frage_stmk_schneezaun : pruefe .landesstrasse .schneezaun 4 nein = .nichtGeregelt := by
   decide

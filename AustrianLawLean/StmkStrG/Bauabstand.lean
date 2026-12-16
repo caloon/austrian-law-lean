@@ -51,6 +51,8 @@ VwGH 2006/06/0230 betrifft die Straßengrenze, nennt aber § 24 nicht. Alles Fol
   Festsetzung.
 * **Straßenbegriffe (§ 7 Abs 1):** welche Straße Landesstraße oder Gemeindestraße ist, ist eine Tatsachenfrage; das Modell nimmt die
   Art der Straße als Eingabe.
+* **§ 24 Abs 1 Z 4 (Ersatzentscheidung der Landesregierung bzw. Gemeinde nach sechs Wochen):** nur der Wortlaut; ohne Ausnahme bleibt das Modell bei „nicht vorzunehmen“.
+* **Straßengattungen (§ 7):** Eisenbahn-Zufahrtstraßen, Konkurrenzstraßen, Interessentenwege u. Ä. kennt das Modell nicht; es unterscheidet nur Landes- und Gemeindestraßen.
 * **§ 24 Abs 3 (Beseitigung auf Kosten des Verursachers)** und **§ 24 Abs 1 Z 5** (straßenpolizeiliche Vorschriften bleiben unberührt).
 * **Die Bauordnung der Steiermark:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
@@ -121,7 +123,8 @@ def pruefe (strasse : Strasse) (anlage : Anlage) (abstand : Nat) (ausnahme : Wer
 theorem bauten_landes_15 :
     pruefe .landesstrasse .bauwerk 15 nein = .nichtVorzunehmen ∧ pruefe .landesstrasse .bauwerk 16 nein = .ausserhalbGrenze ∧
       pruefe .gemeindestrasse .bauwerk 5 nein = .nichtVorzunehmen ∧ pruefe .gemeindestrasse .bauwerk 6 nein = .ausserhalbGrenze ∧
-      pruefe .landesstrasse .einfriedung 5 nein = .nichtVorzunehmen ∧ pruefe .landesstrasse .einfriedung 6 nein = .ausserhalbGrenze := by
+      pruefe .landesstrasse .einfriedung 5 nein = .nichtVorzunehmen ∧ pruefe .landesstrasse .einfriedung 6 nein = .ausserhalbGrenze ∧
+      pruefe .gemeindestrasse .einfriedung 2 nein = .nichtVorzunehmen ∧ pruefe .gemeindestrasse .einfriedung 3 nein = .ausserhalbGrenze := by
   decide
 
 /-- **Satz (Schneezaun, § 24 Abs 1 Z 2):** Ein Zaun, der die Ablagerung von Schnee nicht behindert, fällt aus der Einfriedungsregel;

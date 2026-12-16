@@ -47,7 +47,7 @@ Rechtssatz. Ein Rechtssatz zur Zone wurde nicht gefunden. Alles Folgende stützt
   Zustimmung nicht zu erteilen ist, ist der Umkehrschluss (Lesart); dass sie dann verweigert werden darf, steht nicht im Wortlaut.
 * **Innen nach außen (`zone_nach_innen`):** Liegt eine Anlage in der Zone, liegt jede nähere Anlage ebenfalls in der Zone.
 * **Anrainer nach Straßenart (`anrainer_landesstrasse_ausserorts`):** Der Anrainerbereich ist außerhalb des Ortsgebiets bei
-  Landesstraßen 50 m, sonst 25 m (§ 2 Z 12).
+  Landesstraßen 50 m, sonst 25 m (§ 2 Z 12; Satz prüft 25/26 m und 50/51 m). Eigentümereigenschaft ist nicht modelliert: der Bereich betrifft die Eigentümer der Grundstücke.
 
 ## Nicht modelliert
 
@@ -57,6 +57,8 @@ Rechtssatz. Ein Rechtssatz zur Zone wurde nicht gefunden. Alles Folgende stützt
   darunter fällt.
 * **Anrainer nach „Verkehrsflächen des Landes“ (§ 2 Z 12):** Das Modell nimmt dafür den Parameter `landesstrasse`; ob jede
   Verkehrsfläche des Landes eine Landesstraße im Sinn des Modells ist, ist eine Lesart.
+* **Landesstraßen aus übertragenen Bundesstraßen (§ 40a Abs 3 Z 3):** Für sie gilt statt 8 m eine Zone von 15 m; `zonenTiefe` und
+  `zone_grenze` gelten nur für die übrigen öffentlichen Straßen.
 * **Bebauungsplan (§ 18 Abs 1 Satz 1 „soweit der Bebauungsplan nichts anderes festlegt“):** Die Zone gilt nur, soweit kein
   Bebauungsplan eine andere Regelung trifft. Das Modell rechnet ohne Bebauungsplan.
 * **§ 40a Abs 3 Z 3 (15 m):** Die Zone von 15 m für Landesstraßen aus übertragenen Bundesstraßen ist nicht als eigener Satz
@@ -144,7 +146,8 @@ theorem zustimmung_beeintraechtigt_nicht (a : Nat) (ha : inZone a = true) :
     bei einer Gemeindestraße im Ortsgebiet nur bis 25 m. -/
 theorem anrainer_landesstrasse_ausserorts :
     istAnrainer .ausserhalb true 50 = true ∧ istAnrainer .ausserhalb true 51 = false ∧
-      istAnrainer .ortsgebiet false 26 = false := by
+      istAnrainer .ortsgebiet false 25 = true ∧ istAnrainer .ortsgebiet false 26 = false ∧
+      istAnrainer .ausserhalb false 25 = true ∧ istAnrainer .ausserhalb false 26 = false := by
   decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/
@@ -157,6 +160,9 @@ example : pruefe 12 .ja = .keineZustimmungNoetig := by decide
 
 /-- Beispiel: eine Hecke in 8 m Abstand, deren Beeinträchtigung offen ist, bleibt offen. -/
 example : pruefe 8 .offen = .offen := by decide
+
+/-- Beispiel: Eine Hecke in 3 m Abstand, deren Beeinträchtigung festgestellt ist, ist nicht zustimmungsfähig (Umkehrschluss, Lesart). -/
+example : pruefe 3 .ja = .zustimmungNichtErteilbar := by decide
 
 /-- Beispiel: Eine Anlage in 9 m Abstand braucht keine Zustimmung, auch wenn die Beeinträchtigung festgestellt wäre. -/
 example : pruefe 9 .ja = .keineZustimmungNoetig := by decide

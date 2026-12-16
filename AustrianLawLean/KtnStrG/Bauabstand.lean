@@ -34,14 +34,14 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 
 ## Befunde
 
-* **Die 15-m-Zone gilt nur für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (`abs1_grenze`):** Auf einer
+* **Die 15-m-Zone gilt für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (Annahme, `abs1Pruefe` prüft die Straßenart nicht; `abs1_grenze` beweist nur 15/16 m):** Auf einer
   Landesstraße ist eine bauliche Anlage in 15 m Abstand ohne Ausnahme verboten, in 16 m nicht. Die Grenze gehört zur Zone
   (Lesart: „innerhalb einer Entfernung von 15 m“ als Abstand ≤ 15).
 * **Auf anderen Straßen gilt eine Mindestentfernung von vier Metern (`abs2_mindest_vier`):** Darunter hilft nur eine Ausnahme,
   und die Ausnahme hat eine Untergrenze: zwei Meter bei Gebäuden, ein Meter bei Einfriedungen. Für „sonstige Anlagen“ nennt
   der Wortlaut keine Untergrenze (`sonstige_ohne_untergrenze`, Lesart unten).
 * **Die Ausnahme ist nicht unbegrenzt (`ausnahme_untergrenze`):** Der Wortlaut begrenzt nur die Zustimmung; ob sie erteilt wird,
-  ist eine Wertung und bleibt offen, solange sie es ist.
+  ist eine Wertung (Parameter `ausnahme`, `offen` ist möglich; der Satz selbst prüft nur `ja`).
 * **Abs 1 ohne Ermessen:** Die Straßenverwaltung „hat“ Ausnahmen zuzustimmen, soweit die Rücksichten der Straßenerhaltung nicht
   beeinträchtigt werden; die Wertung `ja` bedeutet dort, dass die Zustimmung zu erteilen ist. Dass sie bei Beeinträchtigung zu
   versagen ist, ist der Umkehrschluss (Lesart).
@@ -53,6 +53,7 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 
 * **§ 47 (Bauten im Ortsgebiet):** Baulinie (Abs 1) und Abstandsvorschriften der Bebauungspläne (Abs 2) sind nicht formalisiert;
   die Straßenbehörde-Ausnahme nach Abs 3 ist nur als Wortlaut genannt.
+* **§ 49 Abs 1 (Ersatzentscheidung der Straßenbehörde nach sechs Wochen):** nur der Wortlaut; das Modell liefert bei `nein` „verboten“ bzw. „zu nah“, ohne das Verfahren.
 * **§ 48 Abs 3 (größere Entfernung für gastgewerbliche und ähnliche Betriebe):** eine Wertung der Straßenverwaltung, nicht modelliert.
 * **Die Bauordnung 1996 (§ 6 lit a und b, § 7 Abs 1):** nur als Verweis; das Modell nennt die Anlagen nicht.
 * **Der Straßenrand (§ 7 Abs 3):** Das Modell nimmt den Abstand bereits vom Straßenrand gemessen an.
@@ -183,6 +184,12 @@ example : abs2Pruefe .einfriedung 1 ja = .ausnahmeZulaessig := by decide
 
 /-- Beispiel: Eine Ausnahme ist für die Straßenverwaltung offen, wenn die Rücksichten offen sind. -/
 example : abs1Pruefe 12 offen = .offen := by decide
+
+/-- Beispiel: In 15 m Abstand mit Wertung ja ist die Ausnahme zu erteilen (Abs 1 Satz 2). -/
+example : abs1Pruefe 15 ja = .ausnahmeZulaessig := by decide
+
+/-- Beispiel: Ein Gebäude in 3 m Abstand, Wertung offen: offen. -/
+example : abs2Pruefe .gebaeude 3 offen = .offen := by decide
 
 /-- Beispiel: Ein Gebäude in 4 m Abstand auf einer anderen Straße braucht keine Ausnahme. -/
 example : abs2Pruefe .gebaeude 4 offen = .ausreichend := by decide

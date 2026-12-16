@@ -48,8 +48,9 @@ stützt sich allein auf den Wortlaut.
   kann weniger zustimmen, aber nicht unter 5 m bei Neu- und Zubauten von Gebäuden an Landesstraßen. Bei anderen Anlagen und Straßen
   nennt der Wortlaut keine Untergrenze; das Modell liest das als Zustimmung ohne Untergrenze (Lesart). Die Zustimmung ist dann
   Wertung (ja/nein/offen), wie bei den übrigen Fällen.
-* **Im Bauland gilt die Bauordnung (`bauland_nicht_modelliert`):** Nach Abs 1 gilt dort die Tiroler Bauordnung 2022; das Modell
-  rechnet dafür nichts, sondern sagt „nicht modelliert“.
+* **Im Bauland gilt grundsätzlich die Bauordnung (`bauland_nicht_modelliert`):** Nach Abs 1 gilt dort die Tiroler Bauordnung 2022; Abs 2
+  Satz 1 („Abweichend vom Abs. 1“) regelt aber Landesstraßen B auf Freilandstrecken auch dort. Das Modell rechnet für das Bauland
+  nichts, sondern sagt „nicht modelliert“.
 
 ## Nicht modelliert
 
@@ -61,7 +62,10 @@ stützt sich allein auf den Wortlaut.
 * **Abs 8 (sinngemäße Geltung für Stellplätze, Aufschüttungen, ortsfeste Anlagen):** nicht modelliert.
 * **Abs 5 (Höchstabstand 10 m bzw. 5 m bei Einfriedungen) und Abs 3 (Messpunkt):** nur der Wortlaut; das Modell nimmt den Abstand
   vom gemessenen Punkt.
-* **Einfriedungen auf anderen Straßen (Abs 2 lit a, „übrige Straßen“):** als oberirdische bauliche Anlagen mit 5 m gerechnet (Lesart).
+* **Einfriedungen auf anderen Straßen (Abs 2 lit a, „übrige Straßen“):** als oberirdische bauliche Anlagen mit 5 m gerechnet (Lesart,
+  Satz `mindest_tabelle` beweist sie nur unter dieser Lesart). Denkbar ist auch, dass Einfriedungen insgesamt aus lit a herausfallen
+  und nur nach Abs 5 festgesetzt werden (dann wären sie wie auf Landesstraßen L „nicht geregelt“); der Wortlaut „mit Ausnahme der
+  Einfriedungen von Landesstraßen L“ spricht für die gewählte Lesart, entscheidet es aber nicht.
 * **Einfriedungen auf Landesstraßen B:** Die Zuordnung von Einfriedungen zu oberirdische bauliche Anlagen (Abs 2 erster Satz)
   ist Lesart; das Modell nimmt sie als bauliche Anlagen (10 m).
 * **Abs 4 Zustimmung ohne Schranke** und **Abs 5 (Einfriedungen im Einzelfall)**: nur der Wortlaut.
@@ -166,7 +170,9 @@ theorem mindest_tabelle :
       pruefe .freiland .landesL .unterirdisch 2 nein = .zuNah ∧
       pruefe .freiland .andere .oberirdisch 5 nein = .ausreichend ∧
       pruefe .freiland .andere .oberirdisch 4 nein = .zuNah ∧
-      pruefe .freiland .andere .einfriedung 4 nein = .zuNah := by
+      pruefe .freiland .andere .einfriedung 4 nein = .zuNah ∧
+      pruefe .freiland .landesB .oberirdisch 10 nein = .ausreichend ∧
+      pruefe .freiland .landesB .oberirdisch 9 nein = .zuNah := by
   decide
 
 /-- **Satz (Untergrenze der Zustimmung, § 49 Abs 4):** Bei Gebäuden an Landesstraßen ist die Zustimmung bis 5 m zulässig, darunter
