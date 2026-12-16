@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000746",
+  "indizes": [
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
   "normen": [
     {
       "kurz": "Wr. Anliegerbeitrag-Einheitssatz",

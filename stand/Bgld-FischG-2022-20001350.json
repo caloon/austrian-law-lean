@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001350",
+  "indizes": [
+    "6550 Fischerei"
+  ],
   "normen": [
     {
       "kurz": "Bgld. FischG 2022",

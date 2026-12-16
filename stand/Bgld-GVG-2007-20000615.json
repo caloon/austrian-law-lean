@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20000615",
+  "indizes": [
+    "6800 Ausländergrunderwerb, Grundverkehr"
+  ],
   "normen": [
     {
       "kurz": "Bgld. GVG 2007",

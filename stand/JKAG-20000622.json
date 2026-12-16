@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000622",
+  "indizes": [
+    "3710 Jagdabgabe"
+  ],
   "normen": [
     {
       "kurz": "JKAG",

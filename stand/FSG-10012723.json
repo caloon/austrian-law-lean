@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "10012723",
+  "indizes": [
+    "90/02 Kraftfahrrecht"
+  ],
   "normen": [
     {
       "kurz": "FSG",
@@ -197,7 +200,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FSG/Klassen.lean"
+        "AustrianLawLean/FSG/Klassen.lean",
+        "AustrianLawLean/FSG/KlassenAllaussagen.lean"
       ]
     },
     {

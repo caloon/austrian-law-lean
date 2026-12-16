@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001115",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. VStG 1998",

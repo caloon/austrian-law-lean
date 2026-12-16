@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000766",
+  "indizes": [
+    "37 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "NÖ GAG 1973",

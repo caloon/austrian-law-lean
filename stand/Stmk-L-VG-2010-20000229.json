@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000229",
+  "indizes": [
+    "0001 Landesverfassung"
+  ],
   "normen": [
     {
       "kurz": "Stmk. L-VG 2010",

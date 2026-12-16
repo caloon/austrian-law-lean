@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001565",
+  "indizes": [
+    "16 Veranstaltungswesen"
+  ],
   "normen": [
     {
       "kurz": "S. GSpAutG 2026",

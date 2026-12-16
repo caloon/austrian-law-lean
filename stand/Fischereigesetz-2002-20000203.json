@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000203",
+  "indizes": [
+    "7 Jagd und Fischerei"
+  ],
   "normen": [
     {
       "kurz": "Fischereigesetz 2002",

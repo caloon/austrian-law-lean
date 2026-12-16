@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001302",
+  "indizes": [
+    "7400 Fremdenverkehr, Tourismus"
+  ],
   "normen": [
     {
       "kurz": "Bgld. TourismusG 2021",

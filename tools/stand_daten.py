@@ -46,7 +46,7 @@ KOPF = "kopf.json"
 ALT = "stand.json"   # die eine Datei von vor der Aufteilung (alte Zweige, Tests)
 ALLGEMEIN = "judikatur-allgemein.json"
 LISTEN = ("normen", "judikatur", "abdeckung")
-KOPFFELDER_DATEI = ("land", "gesetzesnummer")   # Kopf einer Gesetzesdatei
+KOPFFELDER_DATEI = ("land", "gesetzesnummer", "indizes")   # Kopf einer Gesetzesdatei
 # Rechtsprechung schreibt manche Gesetze anders als der Kurzname im Stand: Anfang von `norm` → `kurz` im Stand
 JUDIKATUR_ALIAS = {
     "B-KUVG": "BKUVG",
@@ -55,9 +55,19 @@ JUDIKATUR_ALIAS = {
 }
 
 
+def kopf_zuerst(daten):
+    """Bei einer Gesetzesdatei (Objekt mit `gesetzesnummer`) stehen die Kopffelder immer vorn, in fester Reihenfolge
+    `land`, `gesetzesnummer`, `indizes`; danach der Rest in seiner Reihenfolge. Sonst (kopf.json, Listen) unverändert.
+    Auch der Merge-Treiber (`tools/merge_stand.py`) schreibt so; ein Merge kann `indizes` sonst hinter `abdeckung` setzen."""
+    if not (isinstance(daten, dict) and "gesetzesnummer" in daten):
+        return daten
+    kopf = {k: daten[k] for k in KOPFFELDER_DATEI if k in daten}
+    return {**kopf, **{k: v for k, v in daten.items() if k not in kopf}}
+
+
 def formatieren(daten) -> str:
     """Format aller Stand-Dateien (wie früher stand.json); der Merge-Treiber schreibt genauso."""
-    return json.dumps(daten, indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(kopf_zuerst(daten), indent=2, ensure_ascii=False) + "\n"
 
 
 def _ascii(text: str) -> str:
@@ -174,17 +184,23 @@ def judikatur_gesetz(norm: str, ziele: dict[str, tuple | None]) -> tuple | None:
 
 
 def verteilen(daten: dict, vorhandene_namen: dict[tuple, str] | None = None,
-              ziele: dict[str, tuple | None] | None = None) -> dict[str, dict]:
+              ziele: dict[str, tuple | None] | None = None,
+              koepfe: dict[tuple, dict] | None = None) -> dict[str, dict]:
     """Gesamtobjekt → {Dateiname: Inhalt}. `vorhandene_namen` (Gesetz → Dateiname) hält bestehende Namen fest; `ziele`
-    (Kurzname → Gesetz) ersetzt die Zuordnung der Judikatur aus den eigenen Normen (nachmergen: dieselbe für alle Seiten)."""
+    (Kurzname → Gesetz) ersetzt die Zuordnung der Judikatur aus den eigenen Normen (nachmergen: dieselbe für alle Seiten);
+    `koepfe` (Gesetz → zusätzliche Kopffelder wie `indizes`) bewahrt gesetzweite Metadaten im Dateikopf."""
     namen = dict(vorhandene_namen or {})
+    extra_koepfe = dict(koepfe or {})
     gesetze: dict[tuple, dict] = {}
     kurz_zaehler: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
 
     def fach(g: tuple) -> dict:
         if g not in gesetze:
             kopf = {"land": g[0]} if g[0] else {}
-            gesetze[g] = {**kopf, "gesetzesnummer": g[1], "normen": [], "judikatur": [], "abdeckung": []}
+            kopf["gesetzesnummer"] = g[1]
+            if g in extra_koepfe and "indizes" in extra_koepfe[g]:
+                kopf["indizes"] = extra_koepfe[g]["indizes"]
+            gesetze[g] = {**kopf, "normen": [], "judikatur": [], "abdeckung": []}
         return gesetze[g]
 
     for n in daten.get("normen", []):
@@ -226,8 +242,9 @@ def verteilen(daten: dict, vorhandene_namen: dict[tuple, str] | None = None,
     return erg
 
 
-def _vorhandene_namen(verz: Path) -> dict[tuple, str]:
-    namen = {}
+def _vorhandene_meta(verz: Path) -> tuple[dict[tuple, str], dict[tuple, dict]]:
+    namen: dict[tuple, str] = {}
+    koepfe: dict[tuple, dict] = {}
     for f in verz.glob("*.json"):
         if f.name in (KOPF, ALLGEMEIN):
             continue
@@ -236,11 +253,56 @@ def _vorhandene_namen(verz: Path) -> dict[tuple, str]:
         except (OSError, ValueError):
             continue
         if isinstance(d, dict) and d.get("gesetzesnummer"):
-            namen[_gesetz(d)] = f.name
-    return namen
+            g = _gesetz(d)
+            namen[g] = f.name
+            if "indizes" in d:
+                koepfe[g] = {"indizes": d["indizes"]}
+    return namen, koepfe
 
 
-def speichern(daten: dict, pfad: Path | str | None = None) -> list[str]:
+def _vorhandene_namen(verz: Path) -> dict[tuple, str]:
+    return _vorhandene_meta(verz)[0]
+
+
+def indizes(pfad: Path | str | None = None) -> dict[tuple, list[str] | None]:
+    """RIS-Indizes je Gesetz `(land, gesetzesnummer)` aus `stand/`; `None`, wenn das Feld fehlt, `[]` für „ohne Index“."""
+    p, einzeln = _verzeichnis(pfad)
+    if einzeln or not p.is_dir():
+        return {}
+    erg: dict[tuple, list[str] | None] = {}
+    for f in sorted(p.glob("*.json")):
+        if f.name in (KOPF, ALLGEMEIN):
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(d, dict) and d.get("gesetzesnummer"):
+            erg[_gesetz(d)] = d.get("indizes")
+    return erg
+
+
+def setze_indizes(updates: dict[tuple, list[str]], pfad: Path | str | None = None) -> list[str]:
+    """Schreibt `indizes` für die angegebenen Gesetze `(land, gesetzesnummer)` in den Kopf ihrer Datei in `stand/`."""
+    p, einzeln = _verzeichnis(pfad)
+    if einzeln:
+        raise ValueError("setze_indizes braucht das Verzeichnis stand/, keine Einzeldatei")
+    geaendert: list[str] = []
+    for f in sorted(p.glob("*.json")):
+        if f.name in (KOPF, ALLGEMEIN):
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if not (isinstance(d, dict) and d.get("gesetzesnummer")):
+            continue
+        g = _gesetz(d)
+        if g not in updates:
+            continue
+        neu = formatieren({**d, "indizes": list(updates[g])})   # `formatieren` setzt den Kopf in die feste Reihenfolge
+        if f.read_text(encoding="utf-8") != neu:
+            f.write_text(neu, encoding="utf-8")
+            geaendert.append(f.name)
+    return geaendert
+
+
+def speichern(daten: dict, pfad: Path | str | None = None,
+              koepfe: dict[tuple, dict] | None = None) -> list[str]:
     """Verteilt das Gesamtobjekt auf die Dateien; schreibt nur geänderte, entfernt Dateien ohne Inhalt.
     Gibt die geschriebenen und entfernten Dateinamen zurück. Nicht atomar: Die Dateien werden nacheinander geschrieben;
     bricht ein Lauf mitten drin ab, `git diff stand/` ansehen (`pruefen` findet nur falsch abgelegte Einträge)."""
@@ -252,7 +314,10 @@ def speichern(daten: dict, pfad: Path | str | None = None) -> list[str]:
             return [p.name]
         return []
     p.mkdir(parents=True, exist_ok=True)
-    soll = verteilen(daten, _vorhandene_namen(p))
+    namen, vorh_koepfe = _vorhandene_meta(p)
+    if koepfe:
+        vorh_koepfe.update(koepfe)
+    soll = verteilen(daten, namen, koepfe=vorh_koepfe)
     geaendert = []
     for name, inhalt in soll.items():
         f = p / name
@@ -341,8 +406,29 @@ def nachmergen(basis_rev: str, zweig_rev: str, wurzel: Path | str | None = None,
 
 # --- Prüfung (Gate) ------------------------------------------------------------------------------------------------------
 
+def ohne_indizes(wurzel: Path | str | None = None) -> list[str]:
+    """Dateien in `stand/`, deren Kopf noch kein Feld `indizes` hat (nur ein Hinweis, kein Fehler: die Webseite ordnet
+    das Gesetz dann unter „Ohne Zuordnung“ ein; nachtragen mit `python3 tools/ris.py indizes --speichern`)."""
+    p, einzeln = _verzeichnis(wurzel)
+    if einzeln or not p.is_dir():
+        return []
+    erg = []
+    for f in sorted(p.glob("*.json")):
+        if f.name in (KOPF, ALLGEMEIN):
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and d.get("gesetzesnummer") and "indizes" not in d:
+            erg.append(f.name)
+    return erg
+
+
 def pruefen(wurzel: Path | str | None = None) -> list[str]:
-    """Fehler: altes stand.json noch da, Datei nicht im Format, Eintrag in der falschen Datei, Kopf fehlt."""
+    """Fehler: altes stand.json noch da, Datei nicht im Format, Eintrag in der falschen Datei, Kopf fehlt, `indizes` mit
+    ungültigem Wert (Liste nicht-leerer Zeichenketten, `[]` heißt „ohne Index“). Ein fehlendes Feld `indizes` ist kein
+    Fehler (siehe `ohne_indizes`)."""
     w = Path(wurzel) if wurzel is not None else ROOT
     fehler = []
     if (w / "stand.json").exists():
@@ -367,15 +453,20 @@ def pruefen(wurzel: Path | str | None = None) -> list[str]:
             continue
         if formatieren(d) != t:
             fehler.append(f"{VERZEICHNIS}/{f.name}: nicht im Format (json.dumps indent=2, ensure_ascii=False, Zeilenende)")
-        if f.name not in (KOPF, ALLGEMEIN) and not (isinstance(d, dict) and d.get("gesetzesnummer")):
-            fehler.append(f"{VERZEICHNIS}/{f.name}: Kopf mit gesetzesnummer fehlt")
+        if f.name not in (KOPF, ALLGEMEIN):
+            if not (isinstance(d, dict) and d.get("gesetzesnummer")):
+                fehler.append(f"{VERZEICHNIS}/{f.name}: Kopf mit gesetzesnummer fehlt")
+            elif "indizes" in d:
+                if not isinstance(d["indizes"], list) or not all(isinstance(x, str) and x.strip() for x in d["indizes"]):
+                    fehler.append(f"{VERZEICHNIS}/{f.name}: indizes muss eine Liste nicht-leerer Zeichenketten sein (oder [] für ohne Index)")
         if not re.fullmatch(r"[A-Za-z0-9-]+\.json", f.name):
             fehler.append(f"{VERZEICHNIS}/{f.name}: Dateiname nur aus Buchstaben, Ziffern und - (keine Umlaute)")
         roh[f.name] = d
     if fehler:
         return fehler
     daten = _zusammensetzen(list(roh.items()))
-    soll = verteilen(daten, _vorhandene_namen(verz))
+    namen, koepfe = _vorhandene_meta(verz)
+    soll = verteilen(daten, namen, koepfe=koepfe)
     for name in sorted(set(soll) | set(roh)):
         if name not in roh:
             fehler.append(f"{VERZEICHNIS}/{name} fehlt (Einträge stehen in einer anderen Datei); "
@@ -453,6 +544,10 @@ def main(argv: list[str]) -> int:
     fehler = pruefen(w)
     for f in fehler:
         print("FEHLER:", f)
+    fehlt = ohne_indizes(w)
+    if fehlt:
+        print(f"HINWEIS: {len(fehlt)} Gesetz(e) ohne `indizes` im Kopf ({', '.join(fehlt[:5])}{', …' if len(fehlt) > 5 else ''}); "
+              "die Webseite ordnet sie unter „Ohne Zuordnung“ ein. Nachtragen: python3 tools/ris.py indizes --speichern")
     if not fehler:
         print(f"OK: {VERZEICHNIS}/ ({len(dateien(w))} Dateien)")
     return 1 if fehler else 0

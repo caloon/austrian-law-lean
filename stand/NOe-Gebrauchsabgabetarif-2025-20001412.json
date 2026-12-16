@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001412",
+  "indizes": [
+    "37 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "NÖ Gebrauchsabgabetarif 2025",

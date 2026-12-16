@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000979",
+  "indizes": [
+    "49 Sonstiges (Finanzrecht, Vergabewesen, Wohnbauförderung)"
+  ],
   "normen": [
     {
       "kurz": "Oö. Wohnbauförderungsbeitragsgesetz",

@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000169",
+  "indizes": [
+    "3715 Anliegerbeitrag, Kanalabgabe, Umweltabgabe"
+  ],
   "normen": [
     {
       "kurz": "Bgld. KanalabgabeG",

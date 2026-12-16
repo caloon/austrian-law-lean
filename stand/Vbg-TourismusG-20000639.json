@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000639",
+  "indizes": [
+    "84 Tourismus"
+  ],
   "normen": [
     {
       "kurz": "Vbg. TourismusG",

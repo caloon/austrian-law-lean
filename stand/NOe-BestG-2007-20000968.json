@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000968",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ BestG 2007",

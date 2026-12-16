@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001426",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
   "normen": [
     {
       "kurz": "Höhe des Tarifs des Wohnbauförderungsbeitrags",

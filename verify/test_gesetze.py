@@ -205,16 +205,94 @@ class TestSeiten(unittest.TestCase):
         for z in self.zahlen["detail"]:  # Gesetze mit Detailseite stehen mit denselben Zahlen und verlinkt in der Tabelle
             zeile = next(a for a in self.zahlen["alle"] if a["nr"] == z["gesetzesnummer"] and a["kreis"] == "Bund")
             self.assertEqual((zeile["x"], zeile["gesamt"], zeile["detail"]), (z["erfasst"], z["gesamt"], z["rel_url"]))
-        alle_seiten = "".join(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alle.html")
-        self.assertEqual(alle_seiten.count("<tr><td>"), len(self.zahlen["alle"]))
-        self.assertNotIn("Offenes Recht", self.karten + self.tabelle + alle_seiten)
+        alle_seite = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alle.html")
+        sg_seiten = [s for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/")]
+        self.assertGreaterEqual(len(sg_seiten), 9)
+        for sg in self.zahlen["sachgebiete_daten"]:
+            self.assertIn(f'href="{sg["pfad"]}"', alle_seite)
+        sg_md = "".join(s["md"] for s in sg_seiten)
+        self.assertEqual(sg_md.count("<tr><td>"), len(self.zahlen["alle"]))
+        self.assertNotIn("Offenes Recht", self.karten + self.tabelle + alle_seite + sg_md)
 
     def test_seitengroesse(self) -> None:
         for s in self.seiten:
-            if s["rel_url"] != "gesetze/alle.html":  # gewollt eine große Seite ohne Grenze
-                self.assertLess(len(s["md"].encode("utf-8")), MD_MAX, s["rel_url"])
+            self.assertLess(len(s["md"].encode("utf-8")), MD_MAX, s["rel_url"])   # auch die Seiten der Sachgebiete (#1122)
         urls = [s["rel_url"] for s in self.seiten]
         self.assertEqual(len(set(urls)), len(urls), "Seitenname doppelt")
+
+    def test_sachgebiet_zuordnen(self) -> None:
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Bund", ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]),
+            ("justiz", "20", "Privatrecht allgemein", "20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"),
+        )
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Bund", ["83 Natur-, Umwelt- und Klimaschutz"]),
+            ("gesundheit-umwelt", "83", "Natur-, Umwelt- und Klimaschutz", "83 Natur-, Umwelt- und Klimaschutz"),
+        )
+        # Landesrecht hat eigene Systematiken und wird nicht geraten
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Wien", ["10/10 Baurecht sowie Straßen- und Wegerecht"]),
+            ("ohne-zuordnung", "Wien", "Wien", "10/10 Baurecht sowie Straßen- und Wegerecht"),
+        )
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Bund", []),
+            ("ohne-zuordnung", "Bund", "Bund", "ohne Index"),
+        )
+
+    def test_landesrecht_eine_seite_je_bundesland(self) -> None:
+        sg = {s["id"]: s for s in self.zahlen["sachgebiete_daten"]}
+        laender = {z["kreis"] for z in self.zahlen["alle"] if z["kreis"] != "Bund"}
+        self.assertGreaterEqual(len(laender), 9)
+        for land in laender:
+            s = sg[gs.landesrecht_id(land)]
+            self.assertEqual(s["name"], f"Landesrecht {land}")
+            self.assertEqual(s["pfad"], f"gesetze/sachgebiet/{gs.landesrecht_id(land)}.html")
+            self.assertEqual({z["kreis"] for g in s["gruppen"] for z in g["zeilen"]}, {land})
+        self.assertEqual(gs.landesrecht_id("Oberösterreich"), "landesrecht-oberoesterreich")
+        # in `ohne-zuordnung` bleiben nur Bundesnormen ohne Index (auch neue Gesetze, deren `indizes` noch fehlt)
+        self.assertEqual({z["kreis"] for g in sg.get("ohne-zuordnung", {"gruppen": []})["gruppen"] for z in g["zeilen"]} - {"Bund"}, set())
+
+    def test_namen_amtlich_und_ohne_raten(self) -> None:
+        """Namen der Sachgebiete und Gruppen stammen aus dem Index des Bundesrechts (tools/ris_systematik.json), nichts ist geraten."""
+        syst = gs.SYSTEMATIK
+        self.assertTrue(syst["quelle"].startswith("https://www.ris.bka.gv.at/") and re.fullmatch(r"\d{4}-\d\d-\d\d", syst["abgerufen"]))
+        self.assertEqual(sorted(syst["sachgebiete"]), [str(i) for i in range(1, 10)])
+        # die Anzeige setzt nur die Schreibung um und ändert kein Wort
+        for code, amtlich in {**syst["sachgebiete"], **syst["gruppen"]}.items():
+            name = gs.anzeige_name(code, amtlich)
+            self.assertEqual(name.upper(), amtlich.upper(), code)
+            self.assertTrue(name[0].isupper() or not name[0].isalpha(), name)
+        self.assertEqual([n for _, _, n in gs.SACHGEBIETE][1], "Zivil- und Strafrecht")
+        self.assertEqual(gs.GRUPPEN_NAMEN["12"], "Internationale Angelegenheiten")
+        self.assertEqual(gs.GRUPPEN_NAMEN["81"], "Wasserrecht, Wasserbauten")           # nicht das geratene „Wasserrecht“
+        self.assertEqual(gs.GRUPPEN_NAMEN["64"], "Besonderes Dienst- und Besoldungsrecht")
+        self.assertEqual(gs.GRUPPEN_NAMEN["22"], "Zivilprozess, außerstreitiges Verfahren")
+        self.assertEqual(gs.GRUPPEN_NAMEN["71"], "Land- und forstwirtschaftliche Schulen")
+        self.assertEqual(gs.GRUPPEN_NAMEN["90"], "Straßenverkehrsrecht, Kraftfahrrecht")
+        self.assertEqual(gs.SACHGEBIET_BY_ZIFFER["9"][1], "Verkehr, Technik, Straßenbau, Wohnbau, Vergabewesen")
+        self.assertEqual(gs.GRUPPEN_NAMEN["65"], "Pensionsrecht für Bundesbedienstete")
+        self.assertEqual(gs.GRUPPEN_NAMEN["17"], "Vereinbarungen gemäß Art. 15a B-VG")
+        # Gruppen, die im RIS nicht vorkommen, heißen „Gruppe XX“, nie etwas Geratenes
+        self.assertEqual(gs.gruppe_name("28"), "Gruppe 28")   # im RIS „FREI“ (nicht vergeben)
+        self.assertEqual(gs.gruppe_name("00"), "Gruppe 00")
+        self.assertEqual(gs.sachgebiet_zuordnen("Bund", ["20/99 Neue Untergruppe"])[2], "Privatrecht allgemein")
+        self.assertEqual(gs.sachgebiet_zuordnen("Bund", ["19/01 Staatsverträge"])[1:3], ("19", "Völkerrechtliche Verträge"))
+
+    def test_jeder_code_im_stand_hat_einen_namen(self) -> None:
+        """Jeder in stand/ vorkommende Bundes-Code hat einen amtlichen Namen oder fällt sauber auf „Gruppe XX“ zurück."""
+        import stand_daten
+        gesehen = 0
+        for (land, nr), idx in stand_daten.indizes(ROOT).items():
+            for i in idx or []:
+                sid, gcode, gname, _ = gs.sachgebiet_zuordnen("Bund" if land is None else land, [i])
+                if land is not None or not re.match(r"^[1-9]\d(?:/\d{2})?\s", i):
+                    self.assertEqual(sid, "ohne-zuordnung", i)
+                    continue
+                gesehen += 1
+                self.assertNotEqual(sid, "ohne-zuordnung", i)
+                self.assertTrue(gname == gs.GRUPPEN_NAMEN.get(gcode) or gname == f"Gruppe {gcode}", (i, gname))
+                self.assertFalse(gname.isupper(), (i, gname))
+        self.assertGreater(gesehen, 100)
 
 
 class TestMutation(unittest.TestCase):

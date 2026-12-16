@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10000685",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. GAG",

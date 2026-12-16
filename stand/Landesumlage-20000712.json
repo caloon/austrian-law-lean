@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000712",
+  "indizes": [
+    "3200 Landesumlage"
+  ],
   "normen": [
     {
       "kurz": "Landesumlage",

@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001700",
+  "indizes": [
+    "3735 Zweitwohnsitz- und Leerstandsabgabe"
+  ],
   "normen": [
     {
       "kurz": "StZWAG",

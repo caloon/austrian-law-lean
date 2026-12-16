@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000655",
+  "indizes": [
+    "3716 Wasserleitungsbeitrag"
+  ],
   "normen": [
     {
       "kurz": "Stmk. WasserleitungsbeitragsG",

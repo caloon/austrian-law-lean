@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10000519",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
   "normen": [
     {
       "kurz": "Sbg. LBG 1986",

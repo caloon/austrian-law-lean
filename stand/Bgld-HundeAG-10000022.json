@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000022",
+  "indizes": [
+    "3702 Hundeabgabe"
+  ],
   "normen": [
     {
       "kurz": "Bgld. HundeAG",

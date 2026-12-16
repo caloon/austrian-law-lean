@@ -118,6 +118,63 @@ class SpeichernTest(unittest.TestCase):
         self.assertEqual(v["BKUVG-10008215.json"]["judikatur"], [d["judikatur"][0]])
         self.assertEqual(v[stand_daten.ALLGEMEIN]["judikatur"], [d["judikatur"][1]])
 
+    def test_indizes_kopf_und_gate(self):
+        w = self.tmp
+        d = {"stand": "2026-12-01", "normen": [norm("ABGB", "10001622", "1", "NOR1"),
+                                               norm("OhneG", "20009999", "1", "NOR2")]}
+        stand_daten.speichern(d, w / "stand")
+        # Ohne indizes: kein Fehler (das Gate bleibt grün), nur ein Hinweis; die Webseite ordnet das Gesetz unter „Ohne Zuordnung“ ein
+        self.assertEqual(stand_daten.pruefen(w), [])
+        self.assertEqual(stand_daten.ohne_indizes(w), ["ABGB-10001622.json", "OhneG-20009999.json"])
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "stand_daten.py"), "pruefen", "--wurzel", str(w)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("HINWEIS: 2 Gesetz(e) ohne `indizes`", r.stdout)
+        # Indizes setzen: einmal gefüllt, einmal ausdrücklich leer ("ohne Index")
+        geaendert = stand_daten.setze_indizes({
+            (None, "10001622"): ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"],
+            (None, "20009999"): [],
+        }, w / "stand")
+        self.assertEqual(sorted(geaendert), ["ABGB-10001622.json", "OhneG-20009999.json"])
+        self.assertEqual(stand_daten.pruefen(w), [])
+        self.assertEqual(stand_daten.ohne_indizes(w), [])
+        # Rundweg laden -> speichern bewahrt indizes (auch die leere Liste)
+        self.assertEqual(stand_daten.speichern(stand_daten.laden(w), w), [])
+        idx = stand_daten.indizes(w)
+        self.assertEqual(idx[(None, "10001622")], ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"])
+        self.assertEqual(idx[(None, "20009999")], [])
+        # Ungültiger Typ wird gemeldet
+        p = w / "stand" / "OhneG-20009999.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj["indizes"] = "20/01"
+        p.write_text(stand_daten.formatieren(obj), encoding="utf-8")
+        self.assertTrue(any("indizes muss eine Liste" in f for f in stand_daten.pruefen(w)))   # ungültiger Wert bleibt ein Fehler
+        obj["indizes"] = ["20/01 ok", ""]
+        p.write_text(stand_daten.formatieren(obj), encoding="utf-8")
+        self.assertTrue(any("indizes muss eine Liste" in f for f in stand_daten.pruefen(w)))
+
+    def test_kopffelder_feste_reihenfolge(self):
+        w = self.tmp
+        d = {"stand": "2026-12-01", "normen": [norm("ABGB", "10001622", "1", "NOR1")]}
+        stand_daten.speichern(d, w / "stand")
+        stand_daten.setze_indizes({(None, "10001622"): ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]}, w / "stand")
+        p = w / "stand" / "ABGB-10001622.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(list(obj)[:3], ["gesetzesnummer", "indizes", "normen"])
+        # Nach einem Merge steht `indizes` hinter `abdeckung`: das Format ist falsch, `speichern` (ordnen) richtet es
+        kaputt = {k: v for k, v in obj.items() if k != "indizes"}
+        kaputt["indizes"] = obj["indizes"]
+        p.write_text(json.dumps(kaputt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        self.assertTrue(any("nicht im Format" in f for f in stand_daten.pruefen(w)))
+        self.assertEqual(stand_daten.speichern(stand_daten.laden(w), w), ["ABGB-10001622.json"])
+        self.assertEqual(list(json.loads(p.read_text(encoding="utf-8")))[:3], ["gesetzesnummer", "indizes", "normen"])
+        self.assertEqual(stand_daten.pruefen(w), [])
+        # Landesrecht: land, gesetzesnummer, indizes
+        self.assertEqual(list(json.loads(stand_daten.formatieren({"normen": [], "indizes": ["x"], "gesetzesnummer": "1", "land": "Wien"}))),
+                         ["land", "gesetzesnummer", "indizes", "normen"])
+        # kopf.json und Listen bleiben unberührt
+        self.assertEqual(list(json.loads(stand_daten.formatieren({"stand": "x", "indizes": 1, "hinweis": "h"}))), ["stand", "indizes", "hinweis"])
+
 
 def git(w: Path, *a: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(w), *a], capture_output=True, text=True)

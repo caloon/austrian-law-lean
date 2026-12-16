@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000018",
+  "indizes": [
+    "43 Arbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "K-LAO",

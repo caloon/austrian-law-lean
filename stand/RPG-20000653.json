@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000653",
+  "indizes": [
+    "90 Raumplanung"
+  ],
   "normen": [
     {
       "kurz": "RPG",

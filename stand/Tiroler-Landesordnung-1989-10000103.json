@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000103",
+  "indizes": [
+    "0001 LVerfassung"
+  ],
   "normen": [
     {
       "kurz": "Tiroler Landesordnung 1989",

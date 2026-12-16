@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000709",
+  "indizes": [
+    "7010 Ladenschluss, Öffnungszeiten"
+  ],
   "normen": [
     {
       "kurz": "Stmk. Öffnungszeitenverordnung 2008",

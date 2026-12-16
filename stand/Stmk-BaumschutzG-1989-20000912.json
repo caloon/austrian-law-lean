@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000912",
+  "indizes": [
+    "5500 Naturschutz, Baumschutz"
+  ],
   "normen": [
     {
       "kurz": "Stmk. BaumschutzG 1989",

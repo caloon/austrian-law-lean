@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000937",
+  "indizes": [
+    "8240 Abfall, Müll"
+  ],
   "normen": [
     {
       "kurz": "Stmk. AWG 2004",

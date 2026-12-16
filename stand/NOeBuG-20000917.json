@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000917",
+  "indizes": [
+    "70 Regelungen des Gewerbes und anderer Wirtschaftstätigkeiten"
+  ],
   "normen": [
     {
       "kurz": "NOeBuG",

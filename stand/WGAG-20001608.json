@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20001608",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
   "normen": [
     {
       "kurz": "WGAG",

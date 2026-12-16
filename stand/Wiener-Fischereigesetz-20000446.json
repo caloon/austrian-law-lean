@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000446",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/40 Landwirtschaftliches Organisations-, Ausbildungs- und Arbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "Wiener Fischereigesetz",

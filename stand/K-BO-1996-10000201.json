@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000201",
+  "indizes": [
+    "95 Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "K-BO 1996",

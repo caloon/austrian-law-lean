@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20001047",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-ZWAG 2027",

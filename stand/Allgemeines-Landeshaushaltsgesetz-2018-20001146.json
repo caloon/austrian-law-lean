@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001146",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
   "normen": [
     {
       "kurz": "Allgemeines Landeshaushaltsgesetz 2018",

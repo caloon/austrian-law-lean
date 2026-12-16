@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000396",
+  "indizes": [
+    "7045 Buschenschank"
+  ],
   "normen": [
     {
       "kurz": "StmkBuG 1979",

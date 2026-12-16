@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001947",
+  "indizes": [
+    "3730 Fremdenverkehrsabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. Nächtigungsabgabe-Festsetzungsverordnung",

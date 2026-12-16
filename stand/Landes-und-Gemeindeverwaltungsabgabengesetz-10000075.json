@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000075",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
   "normen": [
     {
       "kurz": "Landes- und Gemeindeverwaltungsabgabengesetz",

@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000566",
+  "indizes": [
+    "37 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "NÖ KfzAbstellabgabeG",
