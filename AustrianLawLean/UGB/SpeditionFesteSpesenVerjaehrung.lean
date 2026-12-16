@@ -8,7 +8,7 @@ import AustrianLawLean.UGB.OGGesellschafterpflichten
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 413 (`NOR40070038`), § 414 (`NOR40070039`).
 
-Viertes Buch, Vierter Abschnitt „Speditionsgeschäft“. Modelliert ist, wann der Spediteur nur die Rechte und Pflichten eines Frachtführers hat (bestimmter Satz der Beförderungskosten, Sammelladung für eigene Rechnung), dass er Provisionen dann nur bei besonderer Vereinbarung verlangen kann und wie hoch die Fracht bei der Sammelladung höchstens ist (§ 413), und die einjährige Verjährung der Ansprüche gegen den Spediteur wegen Verlustes, Minderung, Beschädigung oder verspäteter Ablieferung mit ihrem Beginn, der vertraglichen Verlängerung, der Aufrechnung nach Vollendung der Verjährung bei früherer Anzeige oder gleichgestelltem Schritt und dem Vorsatz des Spediteurs als Ausnahme (§ 414). Die Verjährung rechnet in Kalendertagen: Sie beginnt mit dem Ablauf des Tages und endet mit dem Ablauf des Tages, der dem Beginntag nach der Zahl entspricht (§ 902 ABGB); ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist für Verjährungsfristen nicht entschieden, das Modell rechnet beide Lesarten wie `OGGesellschafterpflichten.verjaehrungsende` und lässt dazwischen `offen`. Die Aufrechnung nach dem ABGB steht in `ABGB.Aufrechnung` und `ABGB.AufrechnungGrenzen`, die Verjährung im ABGB in `ABGB.Verjaehrung`; die Pflichten des Spediteurs und der Selbsteintritt in `Speditionsgeschaeft`. Das Frachtgeschäft (§§ 425 ff, darunter § 662 und § 663) ist nicht Teil des Pakets.
+Viertes Buch, Vierter Abschnitt „Speditionsgeschäft“. Modelliert ist, wann der Spediteur nur die Rechte und Pflichten eines Frachtführers hat (bestimmter Satz der Beförderungskosten, Sammelladung für eigene Rechnung), dass er Provisionen dann nur bei besonderer Vereinbarung verlangen kann (notwendige Bedingung, nicht hinreichend) und wie hoch die Fracht bei der Sammelladung höchstens ist (§ 413), und die einjährige Verjährung der Ansprüche gegen den Spediteur wegen Verlustes, Minderung, Beschädigung oder verspäteter Ablieferung mit ihrem Beginn, der vertraglichen Verlängerung, der Aufrechnung nach Vollendung der Verjährung bei früherer Anzeige oder gleichgestelltem Schritt und dem Vorsatz des Spediteurs als Ausnahme (§ 414). Die Verjährung rechnet in Kalendertagen: Sie beginnt mit dem Ablauf des Tages und endet mit dem Ablauf des Tages, der dem Beginntag nach der Zahl entspricht (§ 902 ABGB); ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist für Verjährungsfristen nicht entschieden, das Modell rechnet beide Lesarten wie `OGGesellschafterpflichten.verjaehrungsende` und lässt dazwischen `offen`. Die Aufrechnung nach dem ABGB steht in `ABGB.Aufrechnung` und `ABGB.AufrechnungGrenzen`, die Verjährung im ABGB in `ABGB.Verjaehrung`; die Pflichten des Spediteurs und der Selbsteintritt in `Speditionsgeschaeft`. Das Frachtgeschäft (§§ 425 ff, darunter § 662 und § 663) ist nicht Teil des Pakets.
 
 Zitate:
 * **§ 413 UGB:**
@@ -36,6 +36,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 413 (0 Tr
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Der Rechtssatz betrifft die Frachtvorschriften (§§ 662, 663), die nicht Teil des Pakets sind; zu § 414 selbst sagt er nichts Eigenes.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 413 Abs 1 Satz 2 sagt, der Spediteur könne Provisionen „nur“ verlangen, „wenn“ es besonders vereinbart ist: eine notwendige Bedingung. Das Modell sagt ohne Vereinbarung `nein`, mit Vereinbarung nicht `ja`, sondern `offen` (`provisionVerlangbar`); die Lesart ‚die vereinbarte Provision begründet den Anspruch‘ ist nicht modelliert.
 * § 414 Abs 1 Satz 2 lässt die Verlängerung der Verjährungsfrist durch Vertrag zu; eine vereinbarte Verkürzung erwähnt der Text nicht. Das Modell nimmt eine Vereinbarung von mindestens zwölf Monaten als Verlängerung (`vereinbarteDauerWirksam`: `ja`), eine kürzere als nicht geregelt (`offen`); zur Frachtführer-Parallele siehe RS0132093 oben, die der Text von § 414 nicht trägt.
 * § 414 Abs 2 setzt den Beginn „mit dem Ablaufe des Tages“ der Ablieferung oder des Tages, an dem sie hätte bewirkt sein müssen; ein Anspruch wegen teilweisen Verlustes oder bei gemischten Schäden ist nicht geregelt. Das Modell nimmt eine Schadensart je Anspruch.
 * § 414 Abs 3 sagt, nach der Vollendung der Verjährung könnten die Ansprüche „nur aufgerechnet werden“, wenn vorher die Anzeige abgesendet wurde; sind die Voraussetzungen erfüllt, sagt der Text nicht, dass die Aufrechnung zulässig ist (`offen`, die sonstigen Voraussetzungen der Aufrechnung sind nicht geprüft).
@@ -43,7 +44,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Der Rechtssatz betri
 
 ## Befunde
 
-* **Feste Spesen (`feste_spesen_beispiele`, `frachtanspruch_beispiele`, `sammelladung_ohne_einigung`):** Ein bestimmter Satz der Beförderungskosten oder eine Sammelladung für eigene Rechnung macht den Spediteur zum Frachtführer; Provision gebührt dann nur bei besonderer Vereinbarung; bei Sammelladung ohne Einigung gebührt die angemessene Fracht, höchstens die gewöhnliche.
+* **Feste Spesen (`feste_spesen_beispiele`, `frachtanspruch_beispiele`, `sammelladung_ohne_einigung`):** Ein bestimmter Satz der Beförderungskosten oder eine Sammelladung für eigene Rechnung macht den Spediteur zum Frachtführer; Provision gebührt dann nur bei besonderer Vereinbarung (ohne Vereinbarung `nein`, mit Vereinbarung `offen`); bei Sammelladung ohne Einigung gebührt die angemessene Fracht, höchstens die gewöhnliche.
 * **Verjährungsbeginn und Ende (`beginn_beispiele`, `verjaehrung_grenzfaelle`, `verjaehrung_wochenende`):** Bei Beschädigung oder Minderung gilt die tatsächliche Ablieferung, bei Verlust oder verspäteter Ablieferung der Tag, an dem sie hätte erfolgen müssen; die Verjährung endet nach zwölf Monaten, beidseitig am Tag des Endes und am Tag danach.
 * **Verlängerung und Vorsatz (`dauer_beispiele`, `vorsatz_beispiele`):** Eine vertragliche Verlängerung gilt, eine kürzere Vereinbarung nicht (`offen`); bei Vorsatz des Spediteurs gelten die Vorschriften des § 414 nicht.
 * **Aufrechnung (`aufrechnung_beispiele`, `gleichgestellt_beispiele`):** Nach der Vollendung ist die Aufrechnung ausgeschlossen, wenn vorher keine Anzeige abgesendet und kein gleichgestellter Schritt (Beweissicherung, Streitverkündung) gesetzt wurde; ein früherer Schritt genügt.
@@ -88,10 +89,10 @@ def festeSpesen (s : Spedition) : Bool := s.bestimmterSatz.isSome || s.sammellad
     @key 10001702/p413/abs1/satz1 -/
 def nurFrachtfuehrerRechteUndPflichten (s : Spedition) : Wertung := if festeSpesen s then .ja else .offen
 
-/-- § 413 Abs 1 Satz 2: Der Spediteur kann in diesem Falle Provisionen nur verlangen, wenn es besonders vereinbart ist (`ja` bei Vereinbarung, `nein` ohne); sonst sagt § 413 nichts (`offen`).
+/-- § 413 Abs 1 Satz 2: Der Spediteur kann in diesem Falle Provisionen „nur“ verlangen, „wenn“ es besonders vereinbart ist: ohne Vereinbarung `nein`; mit Vereinbarung `offen`, denn die Vereinbarung ist nur eine notwendige, keine hinreichende Bedingung (wie § 390 Abs 2 im Kommissionsrecht); sonst sagt § 413 nichts (`offen`).
     @key 10001702/p413/abs1/satz2 -/
 def provisionVerlangbar (s : Spedition) : Wertung :=
-  if festeSpesen s then Wertung.ofBool s.provisionBesondersVereinbart else .offen
+  if festeSpesen s then (if s.provisionBesondersVereinbart then .offen else .nein) else .offen
 
 /-- § 413 Abs 2 Satz 2: Bei der Sammelladung ohne Einigung kann der Spediteur eine den Umständen nach angemessene Fracht verlangen, höchstens die für das einzelne Gut gewöhnliche; bei vereinbartem Satz gilt dieser; ohne beides sagt § 413 nichts (`none`).
     @key 10001702/p413/abs2/satz2 -/
@@ -103,7 +104,7 @@ def frachtanspruch (s : Spedition) (angemesseneFracht gewoehnlicheFrachtDesEinze
 theorem feste_spesen_beispiele :
     festeSpesen ⟨some 500, false, false⟩ = true ∧ festeSpesen ⟨none, true, false⟩ = true ∧ festeSpesen ⟨none, false, false⟩ = false ∧
     nurFrachtfuehrerRechteUndPflichten ⟨some 500, false, false⟩ = .ja ∧ nurFrachtfuehrerRechteUndPflichten ⟨none, false, true⟩ = .offen ∧
-    provisionVerlangbar ⟨some 500, false, true⟩ = .ja ∧ provisionVerlangbar ⟨some 500, false, false⟩ = .nein ∧
+    provisionVerlangbar ⟨some 500, false, true⟩ = .offen ∧ provisionVerlangbar ⟨some 500, false, false⟩ = .nein ∧
     provisionVerlangbar ⟨none, true, false⟩ = .nein ∧ provisionVerlangbar ⟨none, false, true⟩ = .offen := by decide
 
 theorem frachtanspruch_beispiele :

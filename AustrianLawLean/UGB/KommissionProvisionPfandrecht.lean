@@ -37,6 +37,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Der Rechtssatz RS012
 * § 396 Abs 1 Satz 2: Wer „gleichwohl den Anspruch auf die Auslieferungsprovision“ hat, wenn das Geschäft nicht ausgeführt wurde, und „auch“ die (volle) Provision verlangen kann, wenn nur ein Grund in der Person des Kommittenten die Ausführung des abgeschlossenen Geschäfts verhindert: Das Modell trennt die beiden Ansprüche (`auslieferungsprovision`, `volleProvision`); ob die Auslieferungsprovision neben der vollen Provision besteht oder in ihr aufgeht, sagt der Text nicht.
 * § 397 nennt Forderungen aus „laufender Rechnung in Kommissionsgeschäften“ und „in anderer Weise eingegangenen Verbindlichkeiten“; was darunter fällt, ist nicht abschließend bestimmt. Das Modell führt die ausdrücklich genannten Arten (`Forderungsart`), für sonstige Forderungen ist das Ergebnis `offen`.
 * § 397 verlangt Besitz; „insbesondere mittelst Konnossements, Ladescheins oder Lagerscheins darüber verfügen kann“ steht als Beispiel; das Modell nimmt Besitz oder Verfügungsmacht mittels Papier gleichwertig (`besitzOderVerfuegungsmacht`).
+* § 398 sagt zum Besitz nichts; er erlaubt die Befriedigung „aus dem Gute“ „nach Maßgabe der für das Pfandrecht geltenden Vorschriften“ „für die im § 397 bezeichneten Ansprüche“. Das Modell liest das so, dass die Befriedigung das Pfandrecht voraussetzt, das § 397 nur „sofern er es im Besitze hat“ oder mittels Papier darüber verfügen kann gewährt: ohne Besitz und ohne Verfügungsmacht ist die Befriedigung `nein`, sonst folgt sie `pfandrecht` (Lesart, in `befriedigungAusGut`; die Gegenlesart, § 398 gebe die Befriedigung unabhängig vom Besitz, ist nicht modelliert). Dasselbe gilt für § 404, der §§ 397 und 398 nur für den Selbsteintritt für anwendbar erklärt.
 * § 399 sagt, der Kommissionär könne sich aus den Forderungen „vor dem Kommittenten und dessen Gläubigern“ befriedigen; zum Verhältnis zu anderen Berechtigten sagt der Text nichts (`none`).
 * RS0123394 betrifft eine Bank und deren Bedingungen; ob dasselbe für andere Kommissionäre gilt, sagt der Rechtssatz nicht. Das Modell wendet ihn auf jeden Fall an, in dem der Kunde die Anschaffungskosten als Kaufpreis schuldet (Lesart, **Analogie**).
 
@@ -158,7 +159,7 @@ theorem pfandrecht_beispiele :
 theorem pfandrecht_ohne_besitz (f : Forderungsart) : pfandrecht false false f = .nein := by
   cases f <;> rfl
 
-/-- § 398: Der Kommissionär kann sich, auch wenn er Eigentümer des Kommissionsguts ist, für die im § 397 bezeichneten Ansprüche nach den Pfandrechtsvorschriften aus dem Gut befriedigen: wie beim Pfandrecht; ob er Eigentümer ist, ändert nichts.
+/-- § 398: Der Kommissionär kann sich, auch wenn er Eigentümer des Kommissionsguts ist, für die im § 397 bezeichneten Ansprüche nach den Pfandrechtsvorschriften aus dem Gut befriedigen: wie beim Pfandrecht nach § 397, also ohne Besitz und ohne Verfügungsmacht mittels Papier `nein` (Lesart: die „für das Pfandrecht geltenden Vorschriften“ setzen das Pfandrecht voraus, siehe Wortlautfragen); ob er Eigentümer ist, ändert nichts.
     @key 10001702/p398/t1 -/
 def befriedigungAusGut (_istEigentuemer : Bool) (imBesitz verfuegtMittelsPapier : Bool) (f : Forderungsart) : Wertung :=
   pfandrecht imBesitz verfuegtMittelsPapier f

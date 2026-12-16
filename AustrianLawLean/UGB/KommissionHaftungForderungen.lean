@@ -48,6 +48,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze g
 * § 393 Abs 1 lässt den Kommissionär ohne Zustimmung „auf eigene Gefahr“ handeln, Abs 2 gibt ihm die Stundung nach Ortsgebrauch („berechtigt“). Ob Abs 2 eine Ausnahme von Abs 1 ist, sagt der Text nicht; das Modell lässt es `offen` (`eigeneGefahr`: nach dem Wortlaut von Abs 1 `ja`, mit dem Vorrang des Abs 2 `nein`).
 * § 393 Abs 3 Satz 2 spricht vom „Unterschied nach § 386“; das Modell rechnet den Unterschied zwischen dem gesetzten Preis und dem Barpreis. Damit kann die Zahlung den Kreditkaufpreis übersteigen (`zahlung_kann_kaufpreis_uebersteigen`), wenn der gesetzte Preis höher ist.
 * § 394 Abs 2 Satz 1 bindet die Haftung an den „Zeitpunkt des Verfalls“ und an die Forderbarkeit aus dem Vertragsverhältnis, ohne zu sagen, was vor dem Verfall gilt; das Modell lässt es `offen`.
+* § 392 Abs 1 sagt, der Kommittent könne Forderungen dem Schuldner gegenüber „erst nach der Abtretung“ geltend machen: eine notwendige Bedingung. Das Modell sagt ohne Abtretung `nein`, mit Abtretung nicht `ja`, sondern `offen` (`kommittentKannSchuldnerInAnspruchNehmen`), weil die übrigen Voraussetzungen der Forderung nicht zum Text gehören.
 * § 391 Satz 1 setzt eine Einkaufskommission voraus, die „für beide Teile ein unternehmensbezogenes Geschäft ist“; das Modell führt das als die Eingabe `Kauf.beideUnternehmer` von `Maengelruege`.
 
 ## Befunde
@@ -55,7 +56,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze g
 * **Verfügungsverzug (`verfuegung_beispiele`, `ohne_verfuegungsverzug_keine_rechte`):** Unterlässt der Kommittent die Verfügung trotz Pflicht, hat der Kommissionär Hinterlegung und Selbsthilfeverkauf wie der Verkäufer; ohne Verzug ist keiner dieser Wege nach § 373 eröffnet.
 * **Haftung für das Gut (`verantwortung_beispiele`):** Der Kommissionär verantwortet Verlust und Beschädigung des verwahrten Gutes, es sei denn, sie waren trotz der Sorgfalt eines ordentlichen Unternehmers nicht abzuwenden; für die Versicherung nur, wenn er angewiesen war.
 * **Rüge des Kommittenten (`kommittent_ruege_beispiele`, `abtretung_egal`):** Bei der Einkaufskommission zwischen Unternehmern gilt die Rüge wie beim Käufer; die Abtretung der Rechte gegen den Dritten wird von einer verspäteten Anzeige nicht berührt.
-* **Forderungen (`forderungen_beispiele`):** Der Kommittent kann den Schuldner erst nach der Abtretung in Anspruch nehmen; im Verhältnis zum Kommissionär und dessen Gläubigern gelten die Forderungen auch ohne Abtretung als seine.
+* **Forderungen (`forderungen_beispiele`):** Der Kommittent kann den Schuldner erst nach der Abtretung in Anspruch nehmen (ohne Abtretung `nein`, mit Abtretung `offen`: nur notwendige Bedingung); im Verhältnis zum Kommissionär und dessen Gläubigern gelten die Forderungen auch ohne Abtretung als seine.
 * **Kredit (`kredit_beispiele`, `zahlung_beispiele`, `zahlung_kann_kaufpreis_uebersteigen`):** Bei unbefugtem Verkauf auf Kredit zahlt der Kommissionär den Kaufpreis; wäre der Barpreis geringer gewesen, nur diesen und, wenn er unter dem gesetzten Preis liegt, den Unterschied dazu.
 * **Delkredere (`delkredere_beispiele`, `haftung_beispiele`, `hinterlegung_selbsthilfe_wie_373`, `selbsthilfe_beispiele_kommissionaer`):** Einstehen muss er bei Übernahme oder Ortsgebrauch; die Haftung beginnt im Verfall (am Tag des Verfalls und danach, davor offen) und reicht nur, soweit die Erfüllung forderbar ist; dann gebührt die Delkredereprovision.
 
@@ -180,9 +181,10 @@ theorem abtretung_beispiele :
 theorem abtretung_egal (w : Wertung) :
     abtretungsanspruch true w = abtretungsanspruch false w := rfl
 
-/-- § 392 Abs 1: Der Kommittent kann Forderungen aus dem Geschäft, das der Kommissionär abgeschlossen hat, dem Schuldner gegenüber erst nach der Abtretung geltend machen.
+/-- § 392 Abs 1: Der Kommittent kann Forderungen aus dem Geschäft, das der Kommissionär abgeschlossen hat, dem Schuldner gegenüber „erst nach der Abtretung“ geltend machen: ohne Abtretung `nein`; mit Abtretung `offen`, denn die Abtretung ist nur eine notwendige, keine hinreichende Bedingung (wie § 390 Abs 2).
     @key 10001702/p392/abs1 -/
-def kommittentKannSchuldnerInAnspruchNehmen (abgetreten : Bool) : Bool := abgetreten
+def kommittentKannSchuldnerInAnspruchNehmen (abgetreten : Bool) : Wertung :=
+  if abgetreten then .offen else .nein
 
 /-- Das Verhältnis, in dem die Forderung aus dem Ausführungsgeschäft zugeordnet wird. -/
 inductive Verhaeltnis where
@@ -202,7 +204,7 @@ def giltAlsForderungDesKommittenten : Verhaeltnis → Option Bool
   | .glaeubigerDesKommissionaers => some true
 
 theorem forderungen_beispiele :
-    kommittentKannSchuldnerInAnspruchNehmen false = false ∧ kommittentKannSchuldnerInAnspruchNehmen true = true ∧
+    kommittentKannSchuldnerInAnspruchNehmen false = .nein ∧ kommittentKannSchuldnerInAnspruchNehmen true = .offen ∧
     giltAlsForderungDesKommittenten .zumSchuldner = none ∧ giltAlsForderungDesKommittenten .kommittentUndKommissionaer = some true ∧
     giltAlsForderungDesKommittenten .glaeubigerDesKommissionaers = some true := by decide
 

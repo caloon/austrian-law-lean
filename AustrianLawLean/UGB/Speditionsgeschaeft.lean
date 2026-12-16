@@ -41,7 +41,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze g
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 407 Abs 2 sagt, auf die Rechte und Pflichten des Spediteurs fänden die Kommissionsvorschriften Anwendung, „soweit dieser Abschnitt keine Vorschriften enthält“, „insbesondere“ die §§ 388 bis 390. Welche Frage der Abschnitt „enthält“, ist eine Auslegungsfrage; das Modell nimmt sie als Eingabe (`anzuwendendesRecht`), nicht als Wertung.
 * § 408 Abs 1 verlangt bei der Wahl der Frachtführer, Verfrachter und Zwischenspediteure die Sorgfalt eines ordentlichen Unternehmers; ob die Wahl auch bei der übrigen Ausführung zählt, ist ein Fall der Sorgfalt von § 384 Abs 1; das Modell führt die Wahl getrennt (`wahlDerBeteiligtenSorgfaeltig`).
-* § 408 Abs 2 verbietet eine höhere als die bedungene Fracht; die Rechnung einer niedrigeren Fracht regelt der Text nicht (`frachtBerechnungZulaessig`: zulässig, aber nicht gesagt, dass der Spediteur die Differenz behalten darf). Bei der Spedition zu festen Spesen gilt § 413 statt § 408 Abs 2 (`SpeditionFesteSpesenVerjaehrung`).
+* § 408 Abs 2 verbietet eine höhere als die bedungene Fracht; die Rechnung einer niedrigeren Fracht regelt der Text nicht (`berechtigtZurBerechnungAbs2`: bei niedrigerer oder gleicher Fracht `offen`; § 408 Abs 2 sagt weder, dass die Berechnung zulässig ist, noch, dass der Spediteur die Differenz behalten darf). Bei der Spedition zu festen Spesen gilt § 413 statt § 408 Abs 2 (`SpeditionFesteSpesenVerjaehrung`).
 * § 409 sagt, der Spediteur habe die Provision „zu fordern“, wenn das Gut übergeben ist; ob er sie früher fordern kann (zum Beispiel bei vereinbarter Vorauszahlung), sagt der Text nicht (`offen`).
 * § 411 Abs 2 sagt, Forderung und Pfandrecht gingen „soweit“ über, als der Vormann befriedigt wird; ob der Übergang anteilig oder zugleich mit der Zahlung eintritt, sagt der Text nicht; das Modell rechnet nach dem Betrag.
 
@@ -117,9 +117,10 @@ theorem recht_beispiele :
 def versendungPflichtenErfuellt (wahlDerBeteiligtenSorgfaeltig sonstigeAusfuehrungSorgfaeltig interesseWahrgenommen weisungenBefolgt : Wertung) : Wertung :=
   Kommissionsgeschaeft.ausfuehrungspflichtenErfuellt (Wertung.und wahlDerBeteiligtenSorgfaeltig sonstigeAusfuehrungSorgfaeltig) interesseWahrgenommen weisungenBefolgt
 
-/-- § 408 Abs 2: Der Spediteur ist nicht berechtigt, dem Versender eine höhere als die mit dem Frachtführer oder Verfrachter bedungene Fracht zu berechnen: Die berechnete Fracht ist zulässig, wenn sie die bedungene nicht übersteigt (gleich genügt).
+/-- § 408 Abs 2: Der Spediteur ist nicht berechtigt, dem Versender eine höhere als die mit dem Frachtführer oder Verfrachter bedungene Fracht zu berechnen: Übersteigt die berechnete Fracht die bedungene, ist er dazu nicht berechtigt (`nein`); sonst (niedriger oder gleich) sagt Abs 2 nichts (`offen`), insbesondere nicht, dass die Berechnung zulässig ist.
     @key 10001702/p408/abs2 -/
-def frachtBerechnungZulaessig (berechneteFracht bedungeneFracht : Nat) : Bool := decide (berechneteFracht ≤ bedungeneFracht)
+def berechtigtZurBerechnungAbs2 (berechneteFracht bedungeneFracht : Nat) : Wertung :=
+  if bedungeneFracht < berechneteFracht then .nein else .offen
 
 theorem pflichten_beispiele :
     versendungPflichtenErfuellt .ja .ja .ja .ja = .ja ∧ versendungPflichtenErfuellt .nein .ja .ja .ja = .nein ∧
@@ -127,7 +128,7 @@ theorem pflichten_beispiele :
     versendungPflichtenErfuellt .offen .ja .ja .nein = .nein := by decide
 
 theorem fracht_beispiele :
-    frachtBerechnungZulaessig 100 100 = true ∧ frachtBerechnungZulaessig 99 100 = true ∧ frachtBerechnungZulaessig 101 100 = false := by decide
+    berechtigtZurBerechnungAbs2 100 100 = .offen ∧ berechtigtZurBerechnungAbs2 99 100 = .offen ∧ berechtigtZurBerechnungAbs2 101 100 = .nein := by decide
 
 /-- § 409: Der Spediteur hat die Provision zu fordern, wenn das Gut dem Frachtführer oder Verfrachter zur Beförderung übergeben ist (`ja`); vorher sagt der Text nichts (`offen`).
     @key 10001702/p409/t1 -/

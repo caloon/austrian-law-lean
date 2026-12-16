@@ -195,9 +195,10 @@ def folgenWeisungswidrig (weisungBefolgt : Bool) (billigungAnzunehmen : Wertung)
     @key 10001702/p385/abs2/satz2 -/
 def anzeigepflicht (gefahrMitAufschub : Bool) : Bool := !gefahrMitAufschub
 
-/-- Verletzt der Kommissionär die Anzeige- und Wartepflicht des § 385 Abs 2 Satz 2, wenn er abweicht? -/
-def anzeigepflichtVerletzt (gefahrMitAufschub angezeigtUndAbgewartet : Bool) : Bool :=
-  anzeigepflicht gefahrMitAufschub && !angezeigtUndAbgewartet
+/-- Verletzt der Kommissionär die Anzeige- und Wartepflicht des § 385 Abs 2 Satz 2? Die Pflicht besteht „vor der Abweichung“: weicht er nicht ab, gibt es keine Pflicht und keine Verletzung (`false`); weicht er ab, ist sie verletzt, wenn Aufschub ohne Gefahr möglich war und er nicht angezeigt und abgewartet hat.
+    @key 10001702/p385/abs2/satz2 -/
+def anzeigepflichtVerletzt (weichtAb gefahrMitAufschub angezeigtUndAbgewartet : Bool) : Bool :=
+  weichtAb && anzeigepflicht gefahrMitAufschub && !angezeigtUndAbgewartet
 
 theorem weisungen_beispiele :
     folgenWeisungswidrig false .nein = .ja ∧ folgenWeisungswidrig false .ja = .nein ∧ folgenWeisungswidrig false .offen = .offen ∧
@@ -205,8 +206,10 @@ theorem weisungen_beispiele :
 
 theorem anzeigepflicht_beispiele :
     anzeigepflicht false = true ∧ anzeigepflicht true = false ∧
-    anzeigepflichtVerletzt false false = true ∧ anzeigepflichtVerletzt false true = false ∧
-    anzeigepflichtVerletzt true false = false ∧ anzeigepflichtVerletzt true true = false := by decide
+    anzeigepflichtVerletzt true false false = true ∧ anzeigepflichtVerletzt true false true = false ∧
+    anzeigepflichtVerletzt true true false = false ∧ anzeigepflichtVerletzt true true true = false ∧
+    anzeigepflichtVerletzt false false false = false ∧ anzeigepflichtVerletzt false false true = false ∧
+    anzeigepflichtVerletzt false true false = false ∧ anzeigepflichtVerletzt false true true = false := by decide
 
 /-- § 386 Abs 1 und § 387 Abs 2: Hat der Kommissionär unter dem gesetzten Preis verkauft oder den gesetzten Preis beim Einkauf überschritten? Bei gleichem Preis nicht.
     @key 10001702/p386/abs1 -/

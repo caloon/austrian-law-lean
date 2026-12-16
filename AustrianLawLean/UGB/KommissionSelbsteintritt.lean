@@ -259,7 +259,7 @@ theorem entgelt_beispiele :
 def pfandrechtBeiSelbsteintritt (_selbsteintritt : Bool) (imBesitz verfuegtMittelsPapier : Bool) (f : Forderungsart) : Wertung :=
   KommissionProvisionPfandrecht.pfandrecht imBesitz verfuegtMittelsPapier f
 
-/-- § 404: Die Befriedigung aus dem Gut gilt bei Selbsteintritt wie sonst. -/
+/-- § 404: Die Befriedigung aus dem Gut gilt bei Selbsteintritt wie sonst, also mit der Lesart von § 398 (ohne Besitz und ohne Verfügungsmacht `nein`, siehe `KommissionProvisionPfandrecht.befriedigungAusGut`). -/
 def befriedigungBeiSelbsteintritt (_selbsteintritt : Bool) (istEigentuemer imBesitz verfuegtMittelsPapier : Bool) (f : Forderungsart) : Wertung :=
   KommissionProvisionPfandrecht.befriedigungAusGut istEigentuemer imBesitz verfuegtMittelsPapier f
 
