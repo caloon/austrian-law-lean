@@ -1,0 +1,19 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000320",
+  "normen": [
+    {
+      "kurz": "StLAO 2001",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000320",
+      "art": "§",
+      "nummer": "85a",
+      "dokumentnummer": "LST40025556",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: 19. März und 29. Juni, Fassung LGBl. Nr. 100/2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

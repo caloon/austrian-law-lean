@@ -1,0 +1,715 @@
+{
+  "gesetzesnummer": "10009265",
+  "normen": [
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40212184",
+      "hash": "sha256:742634ee5d193961a9ed09d137a6bb7592a68b34ad4b0f39eb67769c614b5259",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40216780",
+      "hash": "sha256:dd27669c3769854f57b408a53c18224cff40ed98e1e64a37f496e10b28d124e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Schulorganisation.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean",
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40163181",
+      "hash": "sha256:b7062917915558fca3fcfb7768c13c1fd1343dd4ae5e0f0de95ed983d247d39b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulgeld.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40244961",
+      "dateien": [
+        "AustrianLawLean/SchOG/Fassung2027.lean"
+      ],
+      "bekannt": [
+        "NOR40275483"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40264621",
+      "hash": "sha256:60e3f5a3210ba6e48e8ffd0f6da314b3545060d4ea37dae177ba0a719be0066a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulversuche.lean",
+        "AustrianLawLean/SchOG/SchulversucheAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40212149",
+      "hash": "sha256:d69a7d80e4ef9da1debe0d8ea4b4c9596f2dcfe18b3ae402a91f9eea10543074",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "8c",
+      "dokumentnummer": "NOR40264622",
+      "hash": "sha256:434dbcf7f0ee91be9faa406582a3d6bdf254f0739a082bb266a6eecd1b5a43da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Schulorganisation.lean",
+        "AustrianLawLean/SchOG/Erwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "8d",
+      "dokumentnummer": "NOR40197611",
+      "hash": "sha256:bdb7826a403dd057736eb97ee1fac96bfc64d133ad2e8277a4f8fed1511533b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Schulorganisation.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean",
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "8h",
+      "dokumentnummer": "NOR40275485",
+      "hash": "sha256:c3cc863929cf93e6b2467cfbf5a32e4fb677cdda9cdc7040e50025dbddfc968d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean",
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "8i",
+      "dokumentnummer": "NOR40275486",
+      "hash": "sha256:35801b22270345a77809f79183577ebd3b5cbc67627374dfd5a0762e13f16d1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40197614",
+      "hash": "sha256:f569dd56ee885dd33055e0a43f41429355b9e5a20f37eb6c311e8eb9a97824f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean",
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40212151",
+      "hash": "sha256:a2000174bbb92fc4c158459a57fa79c15304914112bbb082388c5b2c86d5d086",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40197616",
+      "hash": "sha256:ed18dae4f154283c797bfc7063ca25c1b3d167d2ee40cade26bd3ce03f3ec43f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40197664",
+      "hash": "sha256:ba84d8c18ba7b65f387fed438309d14144cc461b4367f51b196200fd655d9276",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ],
+      "historisch": [
+        "NOR40197617"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "21c",
+      "dokumentnummer": "NOR40275489",
+      "hash": "sha256:5c639a7880e90443055db7be60df580be62523705c242a486939662c0584ee0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "NOR40212155",
+      "hash": "sha256:55d720208e0181d4b4b4f3fd1a69a013c2824e0884bf31fee708cde5d6ab6add",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean",
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "21e",
+      "dokumentnummer": "NOR40212156",
+      "hash": "sha256:02f69b28eddf31d359f56462348fd796a2dc89535b4b356e1682fd1a3858c100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "21f",
+      "dokumentnummer": "NOR40247629",
+      "hash": "sha256:da2e926b22baae12f41552f05b6e88b2cf1dd755e71c7b87f387955a7ecc8598",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "21g",
+      "dokumentnummer": "NOR40212158",
+      "hash": "sha256:9adce672eeb4d31b4414ca52df2db3f29b2731220dbf4164d5a72aa0c67501c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "21h",
+      "dokumentnummer": "NOR40212159",
+      "hash": "sha256:71770a32a9c78a744613fd494d46af13fd0da42cda287d3573789be47ee9c135",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40235366",
+      "hash": "sha256:1264a2d9aa68c02ff81c1609c4ad653c7055fd1f9f969764826a078c0a7f1a7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40216783",
+      "hash": "sha256:3ff977354f9d2f0aebbbfba6377a35f7099a79a75975cddee6496da9ced0e040",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean",
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40212167",
+      "hash": "sha256:7f49cce66c984b87e6f8aeb66cdffc72cfa1cb303e8e636424f211dd9d1cade1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40197642",
+      "hash": "sha256:f0d32910e1ecf314ee3d5382f49372ed53bc03d77e429a7d335487eb1d61819c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40197672",
+      "hash": "sha256:cc35aa70d746a83476ad57f5837523366042eb1d541c80c624161f4f89d036fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ],
+      "historisch": [
+        "NOR40197643"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40119287",
+      "dateien": [
+        "AustrianLawLean/SchOG/Fassung2027.lean",
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ],
+      "bekannt": [
+        "NOR40275490"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40247630",
+      "dateien": [
+        "AustrianLawLean/SchOG/Erwachsene.lean",
+        "AustrianLawLean/SchOG/Fassung2027.lean"
+      ],
+      "bekannt": [
+        "NOR40275491"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40279922",
+      "dateien": [
+        "AustrianLawLean/SchOG/Fassung2027.lean"
+      ],
+      "bekannt": [
+        "NOR40279923"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40247631",
+      "dateien": [
+        "AustrianLawLean/Faelle/Schulorganisation.lean",
+        "AustrianLawLean/SchOG/Erwachsene.lean",
+        "AustrianLawLean/SchOG/Fassung2027.lean",
+        "AustrianLawLean/SchOG/Uebertritt.lean",
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ],
+      "bekannt": [
+        "NOR40275493"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40228131",
+      "hash": "sha256:848f4634807e43bba1e2b977029de8bbd3eec269f2db394b7a11a4fd7b27cc95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean",
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR40150855"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40074657",
+      "dateien": [
+        "AustrianLawLean/SchOG/Fassung2027.lean"
+      ],
+      "bekannt": [
+        "NOR40275494"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40197603",
+      "hash": "sha256:8660113156894b6dc096c68b8a1ed81b16ed6949526c2acf8c869ff0ccda54a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Berufsschule.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40197649",
+      "hash": "sha256:6f6a7f484ef8aef754c9c40fe8364ff1bdb678340dca267dc742fef3527e556f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Berufsschule.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40252102",
+      "hash": "sha256:0bb99eaca3fd8d18b50f6df5dd31ccddf256e7fdeab40e199d3cf5d61e49447a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40197673",
+      "hash": "sha256:57c25f4d8058692c68bc819aa06d91e9c2e8b72908980e5eaaf171fe9b3db3c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ],
+      "historisch": [
+        "NOR40197651"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40182167",
+      "hash": "sha256:ab56ad79a84701696c469592da7e82f0c4c46bbcf88cbfbb31d902be74406fdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40212173",
+      "hash": "sha256:eb54441c7665fb37508f2b236494143a39022f0be8f5c8fcc2eef06b0ebc8210",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Uebertritt.lean",
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40244968",
+      "hash": "sha256:6f88fd4eab05063007a2c43ca60219ba2d530eb55cbe8c5b09cecb9cb699cd46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12126518",
+      "hash": "sha256:cbe3ae80ba39d3511f175346fc4e3f54ad2610ca17b9ae067c180b447e98d5e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40182173",
+      "hash": "sha256:7d4d98aaadc8f3ea3de03ff54180c1c8015367baf553a311c6b8e0266ca6f14f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40182176",
+      "hash": "sha256:0e3b5188bc283caabf75e15d4e3c7f9b49e94f3ee44a1263aad9940be36780d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40244970",
+      "hash": "sha256:82596b69eac8c09cfc2da740d8a8876284dd806eab661ff9aa78d3bd12dc3868",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Festlegung.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "130e",
+      "dokumentnummer": "NOR40275500",
+      "hash": "sha256:3c857d15b0ffae764b2a68108bf5da99aec852c0e0ae8c44202bf65a193cbb2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Mindestzahlen.lean",
+        "AustrianLawLean/SchOG/MindestzahlenAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40279924",
+      "hash": "sha256:f118b85130f7743e5ace3b7cd9ecdea8fea537073efc0025f3894ec0d8e7c0c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Fassung2027.lean",
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40197604",
+      "hash": "sha256:e786a96b898f9cce9c73de41c272f0ba61168d8d1ddee3abd1556fb2fbce5038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert (Verfassungsbestimmung: §§ 8a, 8b, 8e, 14, 21, 21h, 27, 33, 51 unmittelbar anzuwendendes Bundesrecht; Issue #188)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SchOG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Zugang.lean",
+        "AustrianLawLean/SchOG/Uebertritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §40",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Zugang.lean",
+        "AustrianLawLean/SchOG/Uebertritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulgeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulstufen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Erwachsene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §8h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Mindestzahlen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Schulversuche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchOG §21c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    }
+  ]
+}

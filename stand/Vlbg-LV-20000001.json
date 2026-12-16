@@ -1,0 +1,141 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000001",
+  "normen": [
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LVB40000019",
+      "hash": "sha256:890727cec855aa6cb1acd2e2629e29c75cb30415c7465ecbc7e8d697f29d6646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 2. 1999)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "41",
+      "dokumentnummer": "LVB40000023",
+      "hash": "sha256:10e0ae2f3b656bae23a3d14de58c8db2fee34cb853369336613864e713e69fa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 26. 2. 1999)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "LVB40000049",
+      "hash": "sha256:1004ec813e5a5eeb48b2792acc44dede2785bba9e869f29c42b578eaca8ae9ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 21. 5. 2008)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "LVB40000050",
+      "hash": "sha256:5077a66a681c6301b27944c78c7f0a40eb38a2bbc0eb9399428769c7caf6d5bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 21. 5. 2008)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "33",
+      "dokumentnummer": "LVB40000059",
+      "hash": "sha256:7c8fe8bb068f53e68d8927461b592816dcd439f9cf6a6315ef0c86e2b368b6ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 20. 1. 2012)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "58",
+      "dokumentnummer": "LVB40000066",
+      "hash": "sha256:07dcf1e6a92fbfc747450f699bdd7f0d54358df1771eeb643c915c4ac8975276",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 6. 2009)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "66",
+      "dokumentnummer": "LVB40000071",
+      "hash": "sha256:892863844cf0782ef3d982f803943a45b9e9685d7fb9cd8b47fcd456df52a365",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Untersuchungsausschuss (geltend seit 18. 7. 2014)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LVB40041549",
+      "hash": "sha256:18a6fac92d332a7e82757f4622e27dcd7271189cc2b9101b08e08f83f81bbf8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 9. 4. 2021)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "27",
+      "dokumentnummer": "LVB40041550",
+      "hash": "sha256:8f053fc4d481128911e91be0f118ccef84dd57d27554ce9cfb4a230de7538e52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 9. 4. 2021)"
+    }
+  ]
+}

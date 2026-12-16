@@ -1,0 +1,19 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000119",
+  "normen": [
+    {
+      "kurz": "Bgld. LAO 1977",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000119",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40000822",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 2: 11. November (Landespatron); sonstiger Feiertag nach § 163 Abs 8 Satz 3 LAG, Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

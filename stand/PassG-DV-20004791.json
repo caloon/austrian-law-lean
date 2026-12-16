@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20004791",
+  "normen": [
+    {
+      "kurz": "PassG-DV",
+      "gesetzesnummer": "20004791",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40236414",
+      "hash": "sha256:9f681f3edd3da5da2952db04bc4a5b4b7c8e3473b613ed6dd6fdfe5afd02921a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    }
+  ]
+}

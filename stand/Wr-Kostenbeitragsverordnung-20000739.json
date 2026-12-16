@@ -1,0 +1,36 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000739",
+  "normen": [
+    {
+      "kurz": "Wr. Kostenbeitragsverordnung",
+      "gesetzesnummer": "20000739",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017893",
+      "hash": "sha256:d9b45bd58fca1c65fd8678a98c72b74201bd893f18ef11d8884f7d6d1ca1b255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Beträge 13,41 und 9,90 Euro (LGBl. Nr. 71/2025)",
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. Kostenbeitragsverordnung",
+      "gesetzesnummer": "20000739",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017894",
+      "hash": "sha256:105e84b84b6bffb2922112ab5895b51008bbfff7696c8caa409e67b8666bcfcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Beträge: Fassung ab 1. Jänner 2026",
+      "land": "Wien"
+    }
+  ]
+}

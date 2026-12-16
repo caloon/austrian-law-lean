@@ -107,7 +107,7 @@ die Fragen.
 
 * Lege nur **neue** Dateien an: deine Module, deine Fragen-Datei, deinen Fall bzw. deine Prüfung,
   deine Übergabedatei. Ändere **keine** bestehende Datei: nicht `AustrianLawLean.lean`,
-  `AustrianLawLean/Fragen.lean`, `stand.json`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
+  `AustrianLawLean/Fragen.lean`, `stand/`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
   `tools/`, und keine Module anderer Pakete. Brauchst du dort eine Änderung, beschreibe sie in der
   Übergabedatei unter `hinweise`. Bestehende Module importieren darfst du.
 * Keine git-Befehle, die etwas verändern (kein `commit`, `add`, `stash`, `checkout`, `reset`).
@@ -170,7 +170,7 @@ die Fragen.
 
 * `normen`: **jede** Dokumentnummer, die in deinen Dateien vorkommt, genau ein Eintrag. `kurz` ist
   die Abkürzung aus dem RIS (Feld `Abkuerzung`, z. B. „GBG“; steht schon ein Eintrag desselben
-  Gesetzes in `stand.json`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
+  Gesetzes in `stand/`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
   zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“), `"bekannt"` (Liste der
   Dokumentnummern schon kundgemachter künftiger Fassungen) und `"historisch"` (Liste der
   Dokumentnummern älterer Fassungen, die du zum Vergleich zitierst). Eine Norm steht nur einmal in

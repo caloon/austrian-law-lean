@@ -1,0 +1,137 @@
+{
+  "gesetzesnummer": "10008209",
+  "normen": [
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12095204",
+      "hash": "sha256:a0e6c8bb30c6288c118a65cb3d290a6576fe8035f5ea585fbf331458cbc5f1bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ],
+      "notiz": "Geltungsbereich: Dienstnehmer, Lehrlinge, Heimarbeiter, Arbeitnehmerähnliche; Organe in Vollziehung ausgenommen"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264543",
+      "hash": "sha256:a5c0074fa217784518a84d3c6ddd86ffb1f6feaa87465aa56af0751293e2dc4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ],
+      "notiz": "Mäßigung oder Erlass, entschuldbare Fehlleistung; Abs 4 Telearbeit nicht eigens modelliert"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12095206",
+      "hash": "sha256:f6e8e4d04175ff7d11a2362ac2515a8dd1d4a77123eda99eab2364ff7a810fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Rueckgriff.lean"
+      ],
+      "notiz": "Vergütung des Dienstnehmers bei Inanspruchnahme durch Dritte"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12095207",
+      "hash": "sha256:b06d7edb7e06b6e4a24932a829f7b53ee912d0bdb52650ff7ad45c1e10eaa451",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Rueckgriff.lean"
+      ],
+      "notiz": "Rückgriff des Dienstgebers, Streitverkündigung"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12095208",
+      "hash": "sha256:eef00b4109e6e1b2fd4930ccc0d88ec836303e34e558bae5c8c92c47076b3b32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ],
+      "notiz": "Abdingbarkeit nur durch Kollektivvertrag"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12095209",
+      "hash": "sha256:5c598097958dc54e3fea8474452da60519b1acee981965d0555a635b92a72e2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Fristen.lean"
+      ],
+      "notiz": "Sechsmonatsfrist für Ansprüche aus minderem Grad (Lesart: Fristbeginn, § 903 Satz 3 ABGB analog)"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12095210",
+      "hash": "sha256:f1f3ad66d5102b98c6bebaa25eda2da2caf8c28a540da62054d2889a31f0e35f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Fristen.lean"
+      ],
+      "notiz": "Aufrechnung während des Dienstverhältnisses, Widerspruch binnen 14 Tagen"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "DHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §2 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Rueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Fristen.lean"
+      ]
+    }
+  ]
+}

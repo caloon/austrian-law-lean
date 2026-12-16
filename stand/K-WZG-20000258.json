@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000258",
+  "normen": [
+    {
+      "kurz": "K-WZG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020913",
+      "hash": "sha256:c23d364dcba309c70af0e1efe8def6221692cf74c35c9b9f896cd964256a08f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 v. H."
+    },
+    {
+      "kurz": "K-WZG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40009808",
+      "hash": "sha256:045c2882595e2060fdc07d0c7a46f0ccb2f2699579db84e72c7126286c88764f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 70 zu 30"
+    },
+    {
+      "kurz": "K-WZG",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40020911",
+      "hash": "sha256:e68b45ab93d34a0d25947b894315eb1e914958bc0add5da4094dcfb10017a9aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Tarif 5 vT"
+    }
+  ]
+}

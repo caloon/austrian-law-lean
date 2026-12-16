@@ -1,0 +1,278 @@
+{
+  "gesetzesnummer": "20007799",
+  "normen": [
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40138542",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Langtitel, Geltungsbereich (RL 2002/91/EG, 2010/31/EU, 2024/1275)"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40138530",
+      "hash": "sha256:c328be2ff7b9544246abf7766648a475f4494a92b8b2ae33123d17ae1679e67a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Ziele"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278043",
+      "hash": "sha256:e382a023a933f09d19990d9026e03c2b686c93e26a660f420ea20724c2761efa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anwendung.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Geschäfte und Ausnahmen; ab 2026-07-01 mit Verlängerung des Bestandvertrags; Altfassung NOR40138531",
+      "historisch": [
+        "NOR40138531"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40278044",
+      "hash": "sha256:92a35909b65787b58266aa4162fefd57c7ea1ff107ef33f6f787477262094850",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Angaben in Inseraten; ab 2026-07-01 drei Kennzahlen; Altfassung NOR40138532",
+      "historisch": [
+        "NOR40138532"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40278045",
+      "hash": "sha256:9c583cf8ed3da79fcb971a0b8685cb71615d6329685ee9de2d38fc9d599ca3ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Vorlage und Aushändigung; ab 2026-07-01; Altfassung NOR40138533",
+      "historisch": [
+        "NOR40138533"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40138534",
+      "hash": "sha256:72db214a2dcfee30d95ae8c24ff4060c88bf8dee0e2cd3c953bb28ea44fc16ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anwendung.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Ausnahmen für bestimmte Gebäude"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40138535",
+      "hash": "sha256:98ace9ec8f73835b64ca0ce806d2e8b93ab4629b30ca3e21b317af5cb4753d2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Folge unterlassener Vorlage"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40138536",
+      "hash": "sha256:1dcc3b6a140db158c467973f61b58b75c701717a2a49fb4182bb9ebb777d64a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Abweichung der Kennzahlen"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40138537",
+      "hash": "sha256:e5f7cb8ed9e24c1fbebe84e68cabf9677034bf45608fb57bfe349a81efc0f878",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Kostenersatz; Abreden"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278046",
+      "hash": "sha256:6209985fe6cf96130d3b02e1cfc722eb7ba22ea0ab3cbfafdf12ab35f01069d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Strafe.lean",
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Verwaltungsübertretungen; ab 2026-07-01; Altfassung NOR40138538",
+      "historisch": [
+        "NOR40138538"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40138539",
+      "hash": "sha256:b4c2b756948e42a64b7378b3960683a6fa07ffcef34e4fa5f8deda82f2393efa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean",
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean"
+      ],
+      "notiz": "Verweisungen, Übergangsbestimmungen"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40278049",
+      "hash": "sha256:a9b59594905d6735f02d461bf825e765c7b68767385255f6916ac8cd45168061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean",
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Stichtag 2026-07-01 für Anzeige und Geschäfte"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40278047",
+      "hash": "sha256:6666d474bfd0f1e5c0bc8342d1f2b97b397f96e9e9fcbb770980b366179439e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Inkrafttreten; Altfassung NOR40138540",
+      "historisch": [
+        "NOR40138540"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40278048",
+      "hash": "sha256:a1a013188800bca71d9a1764dd76f012440f966c81c8802cd3d03092b953cf57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Vollziehung; Altfassung NOR40138541",
+      "historisch": [
+        "NOR40138541"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anwendung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anzeige.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Vorlage.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Strafe.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    }
+  ]
+}

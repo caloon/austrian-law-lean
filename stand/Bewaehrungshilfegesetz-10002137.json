@@ -1,0 +1,76 @@
+{
+  "gesetzesnummer": "10002137",
+  "normen": [
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12028127",
+      "hash": "sha256:34fcf7c627432b198f946333c52cab376cd4918cc75f50707567aa7a24e32a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ],
+      "notiz": "Hauptamtliche Bewährungshelfer (kein Abkürzungsfeld im RIS, kurz ist der Kurztitel)"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40202587",
+      "hash": "sha256:6a9fe73f28d1fdb6c9b4c98878ac40f1383d2ec914772bc96b659bfda74e8485",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Ehrenamtliche Bewährungshelfer, Abs 2 und 4 zitiert"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40145202",
+      "hash": "sha256:7ed8a0c94861cb2e60593471b9e0ebb3281c184ef9c9da757bb98c544bcb81ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ],
+      "notiz": "Auswahl, nur Abs 3 (Betreuungsschlüssel)"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12039015",
+      "hash": "sha256:bfd956820c184ea6caa364e455c82b3b5665e2e708b6e32f6afecd00560d1ba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean"
+      ],
+      "notiz": "Pflichten des Bewährungshelfers, nur Abs 2 (Berichte)"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12039016",
+      "hash": "sha256:36169c23c2ad37298236b7b1d53d96021522afefc7350cbc4e6ec463e932934b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ],
+      "notiz": "Wechsel in der Person des Bewährungshelfers, nur Abs 1"
+    }
+  ]
+}

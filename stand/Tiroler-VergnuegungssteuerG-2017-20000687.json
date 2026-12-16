@@ -1,0 +1,21 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000687",
+  "normen": [
+    {
+      "kurz": "Tiroler VergnügungssteuerG 2017",
+      "land": "Tirol",
+      "gesetzesnummer": "20000687",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40044611",
+      "hash": "sha256:4cf64c1f4b56f831083347488fde3df59f0c2c58d40faef6b49a80f20888a645",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Abs 4 bis 6: Höchstsätze der Gemeinden; „ab drei Geräten“ als Lesart"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000965",
+  "normen": [
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2014",
+      "gesetzesnummer": "20000965",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40015328",
+      "hash": "sha256:e984084eea25fa236e5a3c4e920432246f25b3226df3d08460a6735c5eb8d459",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2014",
+      "gesetzesnummer": "20000965",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LBG40023472",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000563",
+  "normen": [
+    {
+      "kurz": "Wiener Wohnbauförderungsbeitragstarif 2018",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017920",
+      "hash": "sha256:e798d9387c23ba39f2c3470a28adbb9b863e2c6681c1cddb9f49f8efefd903f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 1: Tarif 0,75 Prozent; Fassung ab 1.1.2026"
+    }
+  ]
+}

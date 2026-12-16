@@ -1,0 +1,88 @@
+{
+  "gesetzesnummer": "20001612",
+  "normen": [
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40218180",
+      "hash": "sha256:f06c46b7d9bdcf839e73aeedcdedb99691a35181164e13e8a4bc3dafcad16380",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40155280",
+      "hash": "sha256:e55fa1327007be02b1016669023d838f1b52a542bdb9644af514af4b1749496c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40218184",
+      "hash": "sha256:0a4d935e379511c5c03a757f72c5b87398fe05ab9dc338566af5dbbd5c6acae7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40155277",
+      "hash": "sha256:8da3b4af80f117d9d0ca91e7a6718b6c36a2762e89f13110bbda12338cb1b894",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WG/Stellung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40155278",
+      "hash": "sha256:34805c10330ae426a0bfceb46a5c049d53886e979be26c5e03858c76aa11dbd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WG/Stellung.lean"
+      ],
+      "notiz": "Abs 1, 1b, 3 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40218189",
+      "hash": "sha256:75e327175cc224437cf26df019359916a38ffb79499841e26c4f2c8f03cb0fed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert"
+    }
+  ]
+}

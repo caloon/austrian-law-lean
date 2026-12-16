@@ -1,0 +1,140 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001224",
+  "normen": [
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "22e",
+      "dokumentnummer": "LBG40027529",
+      "hash": "sha256:d38292ddd6368ce56aaf9d1b7b5c54065cc60dd725543e2d7fa7e7f73f920763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40024719"
+      ],
+      "notiz": "Vorgänger § 53b (Fassung 1. 6. 2023, LBG40024719) als Normgeschichte zitiert (Issue #122)."
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40021150",
+      "hash": "sha256:06b9a9a8764965a4ded25d5ba2336a9c394b4b9f99682d6853fb432532aa63bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 2, 3: Erwerbsfrist fünf Jahre, Löschung auf Antrag"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40025544",
+      "hash": "sha256:d74fdb39d403605d5eca1a995a0a54a20e67076eac88a4f8cfdbd92f78f63776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "LBG40025547",
+      "hash": "sha256:f7be2231e3a6c5cda6153209504f762ff18f97cf9118cf995731668d6ba0691b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 5: Verordnung über den Quadratmeterpreis im RIS nicht gefunden"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LBG40026196",
+      "hash": "sha256:0e9504d4b5b2459b496911f7577f4b9e795e6577eaa1c3b04283f12d3f39a36e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 2, 5, 6, 12: Baulandmobilisierungsabgabe; Z 10 und Abs 7, 13, 14 nicht modelliert"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40027578",
+      "hash": "sha256:40257c82192d31da7815f2f75ee27382c1db274076059080bb9429b853819902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40027579",
+      "hash": "sha256:16dca70ecc8f28a5148a53c2f952bdcdcc9791ed78c4a31be930be79e4cfeba0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029737",
+      "hash": "sha256:ada9ed1a264ddbaeb39c7b9bbf27f40b406e4a83901e26627e2003310c668fbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LBG40027590",
+      "hash": "sha256:1930767752989c3dccb433873460d1ca3d7feefbcbe2d2181581ca47824546b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 13a: rückwirkende marktpreisabhängige Erhöhung zulässig, soweit angemessen (Issue #122)"
+    }
+  ]
+}

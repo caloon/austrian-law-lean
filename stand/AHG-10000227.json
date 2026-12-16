@@ -1,0 +1,123 @@
+{
+  "gesetzesnummer": "10000227",
+  "normen": [
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40148282",
+      "hash": "sha256:5271d51b9a1fbfdf64547619b550c216ad32c586cd1f7ddd7a0d909396d75870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40148283",
+      "hash": "sha256:e7c35f8582d5149ef9a7c84ac647a440f472498dedca556fe1859576f5036417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40148284",
+      "hash": "sha256:0bef20d8ac48ec24d6dd402da83472d7ca25545d0be8695d2f61b64212be150b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40153328",
+      "hash": "sha256:9d4d15e1264e2ba25cdd60195a86aa07003655cb228adae68fe7b265f091748b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40270761",
+      "hash": "sha256:505284db25c86ad001f616f0bccd29fc5f1e8580c16c9b86f7868bc46d46533c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12014359",
+      "hash": "sha256:082bb0a08bd612705f88f8354f2957838cde9e357aa413609cb9589dbe5c8612",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AHG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    }
+  ]
+}

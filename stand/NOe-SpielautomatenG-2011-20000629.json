@@ -1,0 +1,36 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000629",
+  "normen": [
+    {
+      "kurz": "NÖ SpielautomatenG 2011",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40005222",
+      "hash": "sha256:194996ec48c37ff8b6be4e41a59ed410b31dcc5af890e69c41a37632c5709282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Landeszuschlag 150 %"
+    },
+    {
+      "kurz": "NÖ SpielautomatenG 2011",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40039522",
+      "hash": "sha256:48b35e49b8eb6349cc58be6c29bc8fc724f80ef3c282524f98308fba8a7c8e43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung Land und Gemeinden; Anteile durch Verordnung"
+    }
+  ]
+}

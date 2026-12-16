@@ -1,0 +1,46 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001005",
+  "normen": [
+    {
+      "kurz": "Sbg. BauPolG 1997",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001005",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40029650",
+      "hash": "sha256:9678c9b8955185e606c20e1637d6eb2fd6b01bb75f367e7cda03a5d2be0589b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SbgBauPolG/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 7, 9; Abs 2 Z 1, 20, 24; Abs 4"
+    },
+    {
+      "kurz": "BauPolG",
+      "gesetzesnummer": "10001005",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40029653",
+      "hash": "sha256:a5208c828c9e53ec760a9c3b93b6a5e562157ef0bb17d88d651be31530f68bca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BauPolG 1997 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgBauPolG/Querschnitt.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "gesetzesnummer": "20009943",
+  "normen": [
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40203229",
+      "hash": "sha256:3077e66a1a8bd4f662fe2252d9e5810567e6db3f7e51e034bfad48bb7642bc23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Aufzeichnung.lean"
+      ],
+      "notiz": "Aufzeichnung: Mitteilung einmal vor Erbringung, mindestens jährlich (Abs 5); kein telefonisches Geschäft ohne Information (Abs 6); Aufbewahrung fünf Jahre, FMA-Verordnung bis höchstens sieben (Abs 9); keine künftige Fassung kundgemacht"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40195436",
+      "hash": "sha256:33d218cef9dfd95e335959c473ecb32c034824367a853d6a6218183d1e1de6e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Aufzeichnung.lean"
+      ],
+      "notiz": "Gelder bei Unternehmen der Gruppe höchstens 20 vH der Kundengelder (Abs 8)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40244331",
+      "hash": "sha256:bc88256bea2c7adef9d573a1e95a205fe9f8475effd96df28a140a3f795bb9ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Kosten.lean"
+      ],
+      "notiz": "Kosteninformation: Gesamtkosten, mindestens jährlich während der Laufzeit (Abs 1 Z 3); Nachholen bei Fernkommunikation (Abs 3)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40244333",
+      "hash": "sha256:92448a8f69822250476ef231cda2d290288edac1b666e3b9e597842789951ba1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Beratung.lean"
+      ],
+      "notiz": "Geeignetheitsprüfung bei Anlageberatung (Abs 1); nicht gegenüber professionellen Kunden (Abs 4)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40195453",
+      "hash": "sha256:2766185c017c3e240af0251963c45a4e5351be75b88f9ea64e7c838cedd5c5cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Beratung.lean"
+      ],
+      "notiz": "Angemessenheitsprüfung und Warnung bei unzureichenden Informationen (Abs 2, 3)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40195454",
+      "hash": "sha256:db5ab0414f0eb3c5529bfcc8f70496f095c1bb74da28b346d3fffb2a9884a066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Beratung.lean"
+      ],
+      "notiz": "Ausnahme von der Angemessenheitsprüfung bei nicht komplexen Instrumenten ohne Beratung (alle Voraussetzungen)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40244334",
+      "hash": "sha256:791debecbe4266452ce7580c3c7774859627fd1b5417ca81dacbeb4794baee89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Kosten.lean"
+      ],
+      "notiz": "Geeignetheitserklärung vor dem Geschäft auf dauerhaftem Datenträger; Nachholen nach Zustimmung (Abs 2, 3); nicht gegenüber professionellen Kunden (Abs 5)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40279200",
+      "hash": "sha256:a5a4b5b2232d7c29ce4707835158d611cec05730fc1031269c12aa56cc56d4e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Kundeneinstufung.lean"
+      ],
+      "notiz": "Professionelle Kunden kraft Gesetzes, große Unternehmen (zwei von drei Kriterien)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40195463",
+      "hash": "sha256:f494536ca7667f575d840c5c376dda7154a5ca04ca0c263cc17eb52c21c865ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Kundeneinstufung.lean"
+      ],
+      "notiz": "Professionelle Kunden auf Antrag (Portfolio 500 000 Euro) und höheres Schutzniveau"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40195490",
+      "hash": "sha256:8c56c69d652a5f654b3279b15d437b84d81ee8b0b229dcbbc85f7349a99c1ad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 5 Mio Euro oder Zweifaches des Nutzens (\"oder\" ohne \"höher\": Lesart); Verfolgungsverjährung 18 Monate nach § 102"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40281429",
+      "hash": "sha256:852b6eae533f24e1ab5b01e93d1cc107187f5292b950bd5c51449dadb918fa02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Feste Beträge: 20 000 Euro (Abs 4 Z 1 und 2), 100 000 Euro (Abs 4 Z 3 bis 5) und weitere Rahmen (Abs 3 bis 8)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40270935",
+      "hash": "sha256:13f88fd73e0bb528ece73e730da447f032df368b7c87479d1e7c973fc729af3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Juristische Personen: 5 Mio Euro, Zweifaches des Nutzens oder 10 vH des Gesamtumsatzes (Lesart zu \"oder\"); Umsatz nach dem letzten geprüften Jahresabschluss"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40279203",
+      "hash": "sha256:b6317553786be0cff29b8ac2073743d4ec087a1694f9804178a41b0e7fec2ec8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Bekanntmachung bleibt fünf Jahre auf der Internetseite zugänglich (Abs 6)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40281430",
+      "hash": "sha256:0fcdf15cf5d38232fb0935f34ea56946c2179bc7c496ebaa188ee47c5cef7c5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Verfolgungsverjährung 18 Monate; Verschiebung nach § 33 Abs 2 AVG ist Lesart"
+    }
+  ]
+}

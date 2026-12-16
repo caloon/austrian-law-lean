@@ -1,0 +1,83 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000136",
+  "normen": [
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017545",
+      "hash": "sha256:e1a05dce4aeec0757880ee023a989339c27a70aea3886d0dfc52784e304f355e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ],
+      "notiz": "nur Abs 1a zitiert"
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40002577",
+      "hash": "sha256:312c08ded6fa9eb06365fb207d92fcfa72ac73b35548473cd3221d36b4370dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ]
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40018079",
+      "hash": "sha256:21a64b7db86e4a0a6efa4ab41443f1f81b021eec78df6accdaf2c63c3273c934",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "Fassung ab 1. Juli 2026"
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40018080",
+      "hash": "sha256:5f4a52e74aac5c045f4df01b4d09ce301242699d7ff8315a054c0f8a9e8ae822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LWI40017549",
+      "hash": "sha256:c13edd0d09c7aba900c3254b5733d66f24417a31de76463eca4e3c15e8892ccd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ],
+      "notiz": "nur Abs 7 Satz 1 zitiert"
+    }
+  ]
+}

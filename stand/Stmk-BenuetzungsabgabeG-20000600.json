@@ -1,0 +1,35 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000600",
+  "normen": [
+    {
+      "kurz": "Stmk. BenützungsabgabeG",
+      "gesetzesnummer": "20000600",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40009561",
+      "hash": "sha256:0b5a65405693728e34be349c26ffaad27fb15e02447bc47102258100ccbe2e4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. BenützungsabgabeG",
+      "gesetzesnummer": "20000600",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40009562",
+      "hash": "sha256:2c4136b57c8611980d9beac85cb8922f4f7fa361a6af3c7647454f82ee4e8653",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "3 v. H. der Bruttoeinnahmen"
+    }
+  ]
+}

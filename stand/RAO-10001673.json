@@ -1,0 +1,198 @@
+{
+  "gesetzesnummer": "10001673",
+  "normen": [
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229635",
+      "hash": "sha256:747325889b68c6301486f80cfe94638d19c92dff8362c6eea9f326cf32a80217",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Erfordernisse zur Ausübung der Rechtsanwaltschaft (Studium, Praxis, Prüfung)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40271320",
+      "hash": "sha256:9c7fe8b93f78b235c9a90a1e2f989bf4e0520b2484fd2c6c529065d2370629b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Praktische Verwendung: Gesamtzeit fünf Jahre, Gerichtspraxis, Anwaltszeit"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263823",
+      "hash": "sha256:c952ab7584a7c03be7819617a3d87304f4db34f081a974a9001d772410b456b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Studium des österreichischen Rechts"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40094709",
+      "hash": "sha256:b98728a60ffb23f35e850687d77ded12473e079ba2e132e86e1b6ab73c106050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Eintragung in die Liste: Ansuchen, Entscheidung, Neuansuchen nach Sperrfrist (Lesart)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40263825",
+      "hash": "sha256:a31edf67de695a46ca346c3e22bb4b690492f557e77ae58cd5296e58f4c975e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Berufspflichten, Verschwiegenheit, Entbindung, Umgehungsverbot (Abs 2 bis 7)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40221681",
+      "hash": "sha256:1e612afe9fdadcb2403653b80519a83a46b0d5e97dbd1d1839273ea7e4409803",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Honorar.lean"
+      ],
+      "notiz": "Honorar frei vereinbar, Verbot des Ansichlösens, Entlohnung bestellter Rechtsanwälte (Obergrenze, Vergütung ab zehn Verhandlungstagen, Antragsfrist 31. März)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40244474",
+      "dateien": [
+        "AustrianLawLean/RAO/Fassung2028.lean"
+      ],
+      "notiz": "Kanzleisitz; Mitteilung von Ruhen und Erlöschen an den Rechtsanwaltskammertag (geltende Fassung bis 31. 12. 2027)",
+      "historisch": [
+        "NOR40280252"
+      ],
+      "bekannt": [
+        "NOR40280252"
+      ]
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40280253",
+      "hash": "sha256:11b92da1df3afb635901479d4f8dace162be0d698c10fd9b235a36c0ae52f8ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Haftpflicht.lean"
+      ],
+      "notiz": "Berufshaftpflichtversicherung: Mindestsummen 400 000 und 2 400 000 Euro, Untersagung, persönliche Haftung"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40244481",
+      "hash": "sha256:c308ef4823d23bb54907fb07b8db2bf3b8fbad13276bd0d009f4922406796634",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Erlöschen und Ruhen der Rechtsanwaltschaft (Ruhen wegen Kinderbetreuung)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40012494",
+      "dateien": [
+        "AustrianLawLean/RAO/Fassung2028.lean"
+      ],
+      "notiz": "Entscheidung über Leistungen der Versorgungseinrichtung binnen drei Monaten (geltende Fassung bis 31. 12. 2027)",
+      "historisch": [
+        "NOR40280272"
+      ],
+      "bekannt": [
+        "NOR40280272"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RAO §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "RS0055060 wörtlich zitiert (Verschwiegenheit als Grundlage der Berufsausübung)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §16 / ABGB §879",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Honorar.lean"
+      ],
+      "notiz": "RS0038729 (Quota litis, nur Tarif), RS0038371 (Erfolgshonorar wie Streitanteil), RS0024529 (Ansichlösen), RS0038770 (Sittenwidrigkeit zu hohen Honorars offen), RS0119465 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §21a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Haftpflicht.lean"
+      ],
+      "notiz": "RS0129673 und RS0133397 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §§ 2, 5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "RS0071662, RS0117212, RS0132900, RS0133317 wörtlich zitiert (Mindestdauer der Verwendung, Vertrauenswürdigkeit nicht durch Zeitablauf)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §§ 21, 54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Fassung2028.lean"
+      ],
+      "notiz": "RS0125924 und RS0072107 wörtlich zitiert (§ 21 als Ordnungsvorschrift)"
+    }
+  ]
+}

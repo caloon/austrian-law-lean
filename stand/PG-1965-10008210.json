@@ -1,0 +1,235 @@
+{
+  "gesetzesnummer": "10008210",
+  "normen": [
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229519",
+      "hash": "sha256:9e0b0d19ea34ef64375aca52cf41d6c12a033469f7a24951b75fe90e24ccf44e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 14: Anwendungsbereich (PG oder ASVG/APG)"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40265370",
+      "hash": "sha256:1d3c8278f9c4008a86918fdbda0a0ba4b347c694fcd7600f8a0cfb456357deea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ruhegenussberechnungsgrundlage"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40215185",
+      "hash": "sha256:2d7294ecf767472d46c3013a504d95f35eb79ade24a9bfa0309ba072c04affd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ruhegenussbemessungsgrundlage, Abschläge"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40031246",
+      "hash": "sha256:23678493e62076c1fd7fefed7e523dc1793dfea99be3eb44e05c1e4a5b4992ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 3: Gesamtdienstzeit in vollen Jahren und Monaten"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40043307",
+      "hash": "sha256:3ad11327bd693435b5c676160883ace58140a2ef0a53fa0d037d2aada273efc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ausmaß des Ruhegenusses"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40168603",
+      "hash": "sha256:5ef4e94eb606ac0e5e859c7a7797317bc3186973146358221e5d13e60e84095a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 1: Übergangsrecht zu § 7 (nicht modelliert, nur genannt)"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40058590",
+      "hash": "sha256:4803686c1c67a8519ab3b8d8ae6dfb01a818458ad60cff7c5e95a05877e33c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 3: Zahl der Beitragsmonate 2004 bis 2027 statt 480; Abs 5 und 6 (Beitragssatz) nur genannt",
+      "historisch": [
+        "NOR40048559"
+      ]
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40163046",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Pensionssicherungsbeitrag; Abs 2c in der Fassung ab 1. 1. 2027 anders",
+      "bekannt": [
+        "NOR40279740"
+      ]
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40134141",
+      "hash": "sha256:cfe5d26f0f2a74612c54377471f029b52cca69d4eabae6e4fa96373ad598e3aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Anspruch des überlebenden Ehegatten"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40229522",
+      "hash": "sha256:23eb6f5f3fc345783de810e8241575b014671811c846d83f913d62635cdb2d7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ausmaß der Witwen- und Witwerversorgung"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40265371",
+      "hash": "sha256:41da4d94c3c2a5b2b45720ecc720a34d6eab89c5069ee9fccb7462542a332a68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Anspruch auf Waisenversorgungsgenuss"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40229525",
+      "hash": "sha256:4cb21af6efb4462b91a050a93b475fbfddc9614b87ebb44a7f7c678b81a0769d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ausmaß des Waisenversorgungsgenusses"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40066922",
+      "hash": "sha256:a5acac7d382afa2b003ba5f9334c02254ecd4b7fbe55847ff2083de5dc628613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean"
+      ],
+      "notiz": "Abfindung bei Wiederverehelichung, Wiederaufleben"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §13a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §13a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean"
+      ]
+    }
+  ]
+}

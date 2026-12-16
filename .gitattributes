@@ -1,2 +1,3 @@
-# Dreiwegemerge je Eintrag (tools/merge_stand.py); wirkt erst nach tools/git_einrichten.sh, sonst Textmerge.
-stand.json merge=stand
+# Rechtsstand je Gesetz (tools/stand_daten.py): Dreiwegemerge je Eintrag (tools/merge_stand.py); wirkt erst nach
+# tools/git_einrichten.sh, sonst Textmerge.
+stand/*.json merge=stand

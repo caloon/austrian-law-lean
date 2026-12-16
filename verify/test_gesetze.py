@@ -31,7 +31,8 @@ NOR_LINK = re.compile(r'href="https://www\.ris\.bka\.gv\.at/Dokumente/Bundesnorm
 
 
 def stand_laden() -> dict:
-    return json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    import stand_daten
+    return stand_daten.laden(ROOT)
 
 
 def kopie_mit(aenderung) -> Path:
@@ -39,7 +40,8 @@ def kopie_mit(aenderung) -> Path:
     wurzel = Path(tempfile.mkdtemp(prefix="gesetze-test-"))
     (wurzel / "site").mkdir()
     shutil.copytree(ROOT / "site" / "gesetze", wurzel / "site" / "gesetze")
-    shutil.copy(ROOT / "stand.json", wurzel / "stand.json")
+    import stand_daten   # der ganze Stand als eine Datei: so lässt er sich im Test leicht verfälschen
+    (wurzel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
     aenderung(wurzel)
     return wurzel

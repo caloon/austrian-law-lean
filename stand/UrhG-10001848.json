@@ -1,0 +1,214 @@
+{
+  "gesetzesnummer": "10001848",
+  "normen": [
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12024402",
+      "hash": "sha256:d4df4e7a6c20d8f1c937c6ab3e42ac893d44cfcb11dd8552c997c43dcbcdacd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12038391",
+      "hash": "sha256:dbb8e1f75dd952c4d81d1d6a9dc5f92be315ba9853ef17dbd97173d888118527",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12024411",
+      "hash": "sha256:51627cd69b93ddec8fa8af48c5abc1ebdc835cc4d49951c910982ac5902c2e38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40041607",
+      "hash": "sha256:c69cfcb6415751fb07f467f59a96363d8e316c4365270ffcf3579b436cc23cba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40241392",
+      "hash": "sha256:5aefe89334c056e0f76e7f8a73ad1242ad05346386f60231b7607b53ad278125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "42f",
+      "dokumentnummer": "NOR40241393",
+      "hash": "sha256:6be6315dc6b359bc12c8a066a587cce77656329a7c8b0e4519ee3c6cef8a9689",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40173325",
+      "hash": "sha256:b1d591db1dd3ba8e133503c197b123e299ce9e5d5c1ae9da982a06d8cdfcbb43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40173326",
+      "hash": "sha256:2a96c7ee16e6bbf09cfbc43c6ebd1d7740eadde3eece6a332813a5e552b8444a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12024470",
+      "hash": "sha256:4823f8e68d67eec9cfed1ee627dbf1cd66e5e8db1414669e8b78b89e605938ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40241416",
+      "hash": "sha256:2caf86e88fea2f8d2f4e88d0665cc3fd529ce6d7d24a1a0681cc9c5d7db8e912",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12024485",
+      "hash": "sha256:9ab22bb038d0b9c4b99b24912e8e8789dfb000b96dc87e85225732a8c55e727f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UrhG/Bildnis.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "UrhG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §60",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §74",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §42f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §78",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Bildnis.lean"
+      ]
+    }
+  ]
+}

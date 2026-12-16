@@ -1,0 +1,134 @@
+{
+  "gesetzesnummer": "20007888",
+  "normen": [
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40140447",
+      "hash": "sha256:b50c4deb603df1f1e5664ef98896fbe74be6cf235df7c2d238b206eaaf94a079",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40140476",
+      "hash": "sha256:911b86d353e51b60927d77cdf17e25e53e7e42e72016a93053d3c0f2205b1606",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40140479",
+      "hash": "sha256:5b30e6e42a6e6c5bfa1ce6cd94dc048dea58139320926b5567cdd7c09eb67f36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40140481",
+      "hash": "sha256:08d0dc2889536df7e5e229281d9ba61353b014bfcad22bc06acb971f514e8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40140482",
+      "hash": "sha256:33225b3ead16f6d36816bc74e6105e84119e532fe458f4b1ac92682a1c45c097",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40280413",
+      "hash": "sha256:f6d0de50fe8497e4540c973c0512f1302c38f4ab8c3ccd6f103232ed797572b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ],
+      "notiz": "Fassung ab 5. August 2026"
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40140540",
+      "hash": "sha256:8612403a5c5f27d5df8a787ac121b9f08cffe54297ab68d77d48f856f62e2275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40280415",
+      "hash": "sha256:9ec06bcc09b9d056a3ad4435129eca36e978a13bc5bc131fd0a949cd9d84a3e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40140543",
+      "hash": "sha256:4da7d755195f1a633ac13232eca501763136e206ff9624828de249e543630ca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EisbKrV 2012 §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    }
+  ]
+}

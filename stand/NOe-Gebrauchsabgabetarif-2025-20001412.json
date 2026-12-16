@@ -1,0 +1,21 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001412",
+  "normen": [
+    {
+      "kurz": "NÖ Gebrauchsabgabetarif 2025",
+      "gesetzesnummer": "20001412",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40073434",
+      "hash": "sha256:2e1e311bfa65c1a950cc54df8267a16f9bda50b6aa389545328dd1e359e82d6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Höchstsätze des Tarifs 2025 (Art. 1)"
+    }
+  ]
+}

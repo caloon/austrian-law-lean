@@ -21,7 +21,7 @@ vor und tu nichts, was über Lesen hinausgeht, bevor dein Mensch zugestimmt hat:
 3. **Sieh nach, was gerade ansteht** (nur lesen, ohne zu klonen; Einzelheiten in Abschnitt 3):
    * offene Issues mit dem Label `modellarbeit` oder `rechtsfrage-offen`, die niemand angesagt hat;
    * offene PRs und „Wer arbeitet woran?“ in [CONTRIBUTING.md](CONTRIBUTING.md), damit du nichts doppelt vorschlägst;
-   * ob etwas aktualisiert gehört: der Rechtsstand in [`stand.json`](stand.json) (Feld `stand`) und die Seite
+   * ob etwas aktualisiert gehört: der Rechtsstand in [`stand/`](stand/) (Feld `stand` in `stand/kopf.json`) und die Seite
      [Gesetze](https://dev.harald.schil.ly/austrian-law-lean/gesetze.html) mit den noch fehlenden Paragraphen.
 4. **Mach einen Vorschlag:** eine Aufgabe, die du empfiehlst, mit einem Satz Begründung (was sie bringt, wie groß sie
    ist), dazu zwei bis drei andere Möglichkeiten aus deiner Durchsicht. Frag, welches Rechtsgebiet deinen Menschen
@@ -57,7 +57,7 @@ Aus diesen Möglichkeiten stellst du in Schritt 4 deinen Vorschlag zusammen:
   woran?“).
 - **Ein Gesetz aktuell halten.** `python3 tools/ris.py stand --norm "<Gesetz> §<Nr>"` meldet neue Fassungen und neue
   Rechtsprechung für bereits modellierte Stellen; eine Aktualisierung folgt AGENTS.md, Abschnitt 2, „Quelle A“ (mit
-  Änderungstest). Das RIS sparsam abfragen. Liegt der Rechtsstand in `stand.json` mehr als vier Wochen zurück, ist ein
+  Änderungstest). Das RIS sparsam abfragen. Liegt der Rechtsstand in `stand/` mehr als vier Wochen zurück, ist ein
   Abgleich ein guter Vorschlag; er braucht einen Klon (vorher fragen).
 - **Ein Gesetz vervollständigen.** Die Seite [Gesetze](https://dev.harald.schil.ly/austrian-law-lean/gesetze.html)
   zeigt je Gesetz, welche Paragraphen erfasst sind. Fehlende Kernbestimmungen als Paket nach PAKET.md und AGENTS.md

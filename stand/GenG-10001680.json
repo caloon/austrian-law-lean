@@ -1,0 +1,127 @@
+{
+  "gesetzesnummer": "10001680",
+  "normen": [
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40098041",
+      "hash": "sha256:4f3d97ad58bc000f9d3f8c37cec409a909032a276dcf8cff051406b71975f0f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263645",
+      "hash": "sha256:7b9fefca6580025c91edf32765e399c12af64b6b27b73d501c394347c5e042df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12019862",
+      "hash": "sha256:89136be8b92e868763173abbd09faa8164e56d676630799eab0ecc014973e095",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40070225",
+      "hash": "sha256:4ac6108567d6a55fda034f157773de0b734212df2fc72d438bd0b77f42eb6bfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40194119",
+      "hash": "sha256:16d83a58208170e9715586b7640954b75cdf9bba23fcc4f6a16d6f154800991a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40078739",
+      "hash": "sha256:1408c5aeb2e11d17404411069b17b467929406f3ea3b5a8a4406f91ca6a6c90c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40263648",
+      "hash": "sha256:e66cd0de4c7de818ea41cd01eee3c0bcda3c24e65c7c4663d022784ccfbf87e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40263651",
+      "hash": "sha256:dd780fa00504998b69389a2b43ecb6674afafd5738d39e184eef961fe5e3c296",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GenG §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "gesetzesnummer": "10008308",
+  "normen": [
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40198617",
+      "hash": "sha256:9687ddb8d90fbb9f2c4fd11f7b42db32569828d77c85273848068eebdd1d5fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12097391",
+      "hash": "sha256:c80fe1ef5e20b87f657038f8baca18d3d98aebe0c95c5a649b585cbb525b45bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean"
+      ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12097392",
+      "hash": "sha256:8b468a6e80942fdea6785dd90ad6ccd077f37cdf2c0ccc15d8b2e019aa1bf41d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean"
+      ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40198615",
+      "hash": "sha256:a531870f811080a103468047faf9d9efc368729e15227c63fc81cf20b1b2eecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EFZG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean"
+      ]
+    }
+  ]
+}

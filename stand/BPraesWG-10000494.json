@@ -1,0 +1,202 @@
+{
+  "gesetzesnummer": "10000494",
+  "normen": [
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40137005",
+      "hash": "sha256:bcbabd08a63f044efcf05f1ad28e653e4ac367f0a13fba125e0b8ffa30bf927e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40245544",
+      "hash": "sha256:784cc8d4fe99b8a79ec858c58a29e56af447bd732cf5f4d2f5fa53d10e13cb24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40129381",
+      "hash": "sha256:98299f0e2da26101e02b69d6a106632ef3123b79d9a918efee7fa2f70fdc280f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40250959",
+      "hash": "sha256:d3e27af59220f513c010c8b7675ed4e4d7a2ce9801c6b947fd64afd146141b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40180735",
+      "hash": "sha256:f13cd7eaa51c0c15fab0932e201417f1579e298a953c26315b916b88a0de2b13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40250960",
+      "hash": "sha256:2e79df993fd68b622e43d363147e6cd6347fc2481397f23b7584d1b39e5b9bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40250961",
+      "hash": "sha256:acf3ed5f28c56176175bbe8869c403eab0b901e938f14ecb56a956a662cb8ab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40250963",
+      "hash": "sha256:cf33178764564e7c4fcbd12696f4e4b0dbfb6cac83dedd5c50870169987bbd55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12017072",
+      "hash": "sha256:26d0af3f7405e268c97c76b14fe22d4600bd9324c2ac443dc746b7ede3872ed0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40129389",
+      "hash": "sha256:9e21f3b7339fa81547309be2ecd8df7790daebb5f8a92a25d9b3941f18e51b7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40250968",
+      "hash": "sha256:859687cf8d58d376a4b125d9235f5dc4399c44b53fdedc128ea6b0c36161bb2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40116322",
+      "hash": "sha256:f2448415ad9c8040573ced4145f44595821c5bd3421e1f44f3e448f742ea2a51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40116323",
+      "hash": "sha256:4505f692ff2ca8f31d4792a6e8d20f553588678af0a492355e50c800f25ca9ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40042613",
+      "hash": "sha256:1fec798f42e7c1638ee07e699eb40fff2e003174b057a5bd2500b230a4d7ead8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40250966",
+      "hash": "sha256:4d636cc9691b99ea0bbb01bbca264e0f0d1261f788c697a5429dadc720a5e284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "nur Abs 1 lit c und d, Abs 2 lit c bis e zitiert"
+    }
+  ]
+}

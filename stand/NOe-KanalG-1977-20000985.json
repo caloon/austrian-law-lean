@@ -1,0 +1,58 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000985",
+  "normen": [
+    {
+      "kurz": "NÖ KanalG 1977",
+      "gesetzesnummer": "20000985",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40010235",
+      "hash": "sha256:75db98e92df69ea723db37032d299b254c51deafbd8ede2bc72f25015e7c912a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KanalG 1977",
+      "gesetzesnummer": "20000985",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40010238",
+      "hash": "sha256:d2c583556079f4d25306d020a3b2e740038c4d89ba7c1d2799befd8fba55b1e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KanalG 1977",
+      "gesetzesnummer": "20000985",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LNO40010239",
+      "hash": "sha256:a3a5dc935dc5119d528a21f10f58003af98ffc2835ed464b01fc9eb64e541722",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ KanalG 1977 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ]
+    }
+  ]
+}

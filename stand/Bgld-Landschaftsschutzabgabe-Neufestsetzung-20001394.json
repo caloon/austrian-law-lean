@@ -1,0 +1,20 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001394",
+  "normen": [
+    {
+      "kurz": "Bgld. Landschaftsschutzabgabe-Neufestsetzung",
+      "gesetzesnummer": "20001394",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40027629",
+      "hash": "sha256:d0c50a4adb228c9ba37e1dcc368eccb4dc62c6fe636b2cbcc41fb19a56d97569",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

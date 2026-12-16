@@ -1,0 +1,62 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000561",
+  "normen": [
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004029",
+      "hash": "sha256:086d5a95ae5b10a6badab89ba0df5b3566c7eef99fc84b1f3e4a3a67ff2af715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004033",
+      "hash": "sha256:08f85e2be305c4ced320475d6fd29411af501683d471b7b999b53d59258483e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40021092",
+      "hash": "sha256:f514d14ad8532e55adfffab58313254885cb96618e943c97a7d2f9ac05c4b1a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40063387",
+      "hash": "sha256:523b8c9961d417a67ca8d7bb99e446b10fc9037923941c24225e72b77b370857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "gesetzesnummer": "10011056",
+  "normen": [
+    {
+      "kurz": "SGV",
+      "gesetzesnummer": "10011056",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40122602",
+      "hash": "sha256:1a722553ec6cc62d5b8c0628e2e7707e2fd296c1a64521cefaaf63c2f5b2b230",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ],
+      "notiz": "Suchtgift-Grenzmengenverordnung; Werte im Anhang nicht zitiert"
+    },
+    {
+      "kurz": "SGV",
+      "gesetzesnummer": "10011056",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12141499",
+      "hash": "sha256:4bd2025bd149fc6f2b4c552b743fb0fb04069bc1a2713bffc6a3a9f90aaf3fd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ],
+      "notiz": "Suchtgift-Grenzmengenverordnung"
+    }
+  ]
+}

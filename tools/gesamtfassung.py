@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hoeflich  # noqa: E402
 import ris  # noqa: E402
+import stand_daten  # noqa: E402
 import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -594,15 +595,14 @@ def _mit_hash(n: dict, h: str, datum: str) -> dict:
     return neu
 
 
-def hash_nachtragen(pfad: str, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
+def hash_nachtragen(pfad: str | None, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
                     pause: float = 3.0, schreiben: bool = True, ausgabe=print) -> dict:
     """Trägt den Hash je Norm nach; vorhandene Hashes werden nie überschrieben (andere Werte werden nur gemeldet).
     Eine Abfrage je Gesetz (Zwischenspeicher `.ris-cache/`). Gibt die Zähler zurück."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = stand_daten.laden(pfad)
     zaehler = {"neu": 0, "gleich": 0, "abweichend": 0, "ausgeschlossen": 0, "nicht_gefunden": 0, "gesetze": 0, "fehler": 0}
     ersetzt: dict[int, dict] = {}
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
@@ -656,16 +656,14 @@ def hash_nachtragen(pfad: str, kurz: str | None = None, datum: str | None = None
             zaehler["neu"] += 1
     if schreiben and ersetzt:
         cfg["normen"] = [ersetzt.get(id(n), n) for n in cfg["normen"]]
-        with open(pfad, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+        stand_daten.speichern(cfg, pfad)
     ausgabe(f"Hash nachgetragen: {zaehler['neu']} neu, {zaehler['gleich']} unverändert, {zaehler['abweichend']} abweichend, "
             f"{zaehler['nicht_gefunden']} nicht gefunden, {zaehler['ausgeschlossen']} ausgeschlossen; "
             f"{zaehler['gesetze']} Gesetze geladen, {zaehler['fehler']} Fehler, {ris._ABFRAGEN} Abfragen")
     return zaehler
 
 
-def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
+def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = None, max_abfragen: int = 100,
                  pause: float = 3.0, ausgabe=print) -> int:
     """Holt die Gesamtfassung neu (kein Zwischenspeicher) und meldet jede Norm, deren Text nicht mehr zum gespeicherten Hash
     passt (GEÄNDERT), mit einem Wortvergleich, wenn der alte Text noch im Zwischenspeicher liegt. Exit 1 bei Änderungen
@@ -673,8 +671,7 @@ def hash_pruefen(pfad: str, kurz: str | None = None, datum: str | None = None, m
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = stand_daten.laden(pfad)
     geaendert = geprueft = 0
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
         mit = [n for n in eintraege if n.get("hash")]

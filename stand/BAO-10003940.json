@@ -1,0 +1,675 @@
+{
+  "gesetzesnummer": "10003940",
+  "normen": [
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40173915",
+      "hash": "sha256:c59b56d511ddd91ff5fbd35efc96b08df0af8f1c09e101bd0c7eaafbae8f3edf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean",
+        "AustrianLawLean/EStG/Gewinnermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40225602",
+      "hash": "sha256:41b4aac79889d7b68714feee2cadd2895457f684d82e9e8883007a0410b5ed31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 als Hinweis"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR12043881",
+      "hash": "sha256:15b50fde6c4be9e1ea21e60ef9c39fe9340b50975225c2aa9bac227e4e173d24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12043882",
+      "hash": "sha256:1faaee89b3b72669b2cac48cff0acbd4525857de1d1a3216b1b43da6589ade56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12043883",
+      "hash": "sha256:3ebefc124bc6ddd416e4c2052bf39dd736482d6ab1acb66b1a8bf7e93f2f9afe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 Satz 1 modelliert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40161286",
+      "hash": "sha256:347a2fd7bce1f87e0bbd5c9fbfcf131a9b56bf1bd4a318fbc919af2f12669823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 2 und 5 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR40143753",
+      "hash": "sha256:6cdf79f811a4540e17eb678e6aa9bf12594074133695a5d90d8c1979e4c1238e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 1 lit a und Abs 2 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR40178362",
+      "hash": "sha256:0d7b4e27b56a92fc66da111a53570456bc1205373518384c5c5166b7fbce9d7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "209a",
+      "dokumentnummer": "NOR40205349",
+      "hash": "sha256:7b744e1800e3c2ce11b94e0005f23bc5708d80606aad0bbc8d098d4be460772f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1, 2 Satz 1 und Abs 4 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40013957",
+      "hash": "sha256:ba1f6c57b6ee6f28fcbad6a6bf45b71260b186e563affbb076eee0f34023e6b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FinStrG/Tatbestand.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40254851",
+      "hash": "sha256:2c8ce3aadeae435b5e719d10de90473be5de2a8726daaa45494534fefd2d6e89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1, 2, 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40205353",
+      "hash": "sha256:a2651c200661bf9455c8b7524a87edf90f0e89a23b89940a56f8514c9a0207b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1 bis 5, 7, 10 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR40246314",
+      "hash": "sha256:922aa6ab7309500f64bf469aa1c244a5341ed566ccffbf55fbbb4bc6db78a0a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40145084",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "gilt bis 31.12.2026; ab 1.1.2027 NOR40274688 (nur Abs 5: § 86 Abs 1 statt § 85 Abs 2)",
+      "bekannt": [
+        "NOR40274688"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40263547",
+      "hash": "sha256:fdaf46d436ab97470252fc8d0664811b52b1c851b606b3c7b199263deb97238b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert, Abs 5 (EU-BStbG) nicht"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40189978",
+      "hash": "sha256:51a681f5bd663bbc0723aed95b69164edacfaee46f9c79fdb36fea8f5703d0c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 lit a, 6 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "303",
+      "dokumentnummer": "NOR40145134",
+      "hash": "sha256:32ff9145e51409d8e15ea869fdeb2139c08c7a5552f124368a7b53fce6f8aa30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Wiederaufnahme.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "historisch": [
+        "NOR40032049"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "304",
+      "dokumentnummer": "NOR40205378",
+      "hash": "sha256:b41bf2a8cc24c458a2e33539a7bef7d05daf6934d0a60e21be3922899807ab98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Wiederaufnahme.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "121a",
+      "dokumentnummer": "NOR40217477",
+      "bekannt": [
+        "NOR40274641"
+      ],
+      "notiz": "künftige Fassung (ab 2028, Inkrafttreten nicht geprüft): Abs 5 FinanzOnline-Formular, Abs 6 aufgehoben",
+      "dateien": [
+        "AustrianLawLean/BAO/Schenkungsmeldung.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40112945",
+      "hash": "sha256:01a3adf0758296ce5d9623a03e5c58dd4a4b678b25dce2205f80ed8ee32b16b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BAO/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40274683",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean"
+      ],
+      "bekannt": [
+        "NOR40274685"
+      ],
+      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, im Modell nur als offener Punkt erwähnt) wörtlich gleich, Modell unverändert."
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40246305",
+      "hash": "sha256:ba9b2bbc47528e0a9cd9b66a260b5437301094b473debb25ca00f5f5d7cf00ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean",
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
+        "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean",
+        "AustrianLawLean/KfzStG/Berechnung.lean",
+        "AustrianLawLean/KfzStG/Steuersatz.lean",
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean",
+        "AustrianLawLean/NEHG/Literpreis.lean",
+        "AustrianLawLean/StabAbgG/Abgabe.lean",
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40217471",
+      "hash": "sha256:fdbe115a8ccf194a87551b3f6c49ac80bb5db3f09389586041038ac948a3c637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 im Auszug"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40246277",
+      "hash": "sha256:2eccb894fc413213058edd2d5895b98e7b966b160b0ec8d4d0ba8962c888aecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40254848",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Abs 10 und 11: Verwaltungskostenbeitrag, Fassung bis 31. 12. 2026; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40274640) ändert nur den Verweis in Abs 11 lit b (§ 86 Abs 1); beide Fassungen im Modul",
+      "historisch": [
+        "NOR40274640"
+      ],
+      "bekannt": [
+        "NOR40274640"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40104644",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026); Abgleich 9. 12. 2026: ab 1. 1. 2027 NOR40274628 (Anbringen neu geregelt, Mängelbehebung in § 86 Abs 1); Modul modelliert nur die Mängelbehebung",
+      "bekannt": [
+        "NOR40274628"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40274629",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ],
+      "notiz": "Abs 1: Mängelbehebung (ab 1. 1. 2027); Abgleich 9. 12. 2026: bis 31. 12. 2026 gilt die alte Fassung NOR12043859 (mündliche Anbringen), Mängelbehebung steht bis dahin in § 85 Abs 2",
+      "bekannt": [
+        "NOR12043859"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40246311",
+      "bekannt": [
+        "NOR40274686"
+      ],
+      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2, BGBl. I Nr. 97/2025); Abs 2 (Mahnfrist) unverändert. Der Verweis ist in AbgEO/Vollstreckbarkeit.lean in beiden Fassungen modelliert (verweisLitA); nach ErläutRV 294 BlgNR XXVIII. GP steht die Zustellregel ab 2027 in § 99 Abs 4 (Spannung, Issue #388).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40145080",
+      "hash": "sha256:2c3d19c51af4248c2d09b4c80929a4dd5581c47e124d7743a06697ff21aaf055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40246313",
+      "hash": "sha256:0709b4fc916239aad255c5fc4e249cd85c658f665e78c0f9bf73f7db89638e19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40145082",
+      "hash": "sha256:fda27c5ed11d24c4a3a13ad462e21dcb15b5187d10ee549c34230471a1d55813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40246323",
+      "hash": "sha256:7e3719d6bc98ca9c75903dcc830745c9d23e23ea9e837af5963bd4f1aada490d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40269939",
+      "bekannt": [
+        "NOR40274635"
+      ],
+      "notiz": "Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40274642",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Neu durch BGBl. I Nr. 97/2025 (Art. 13 Z 14), gilt ab 2027-01-01; vorher gibt es im RIS keinen § 99 BAO. Nur Abs 3 und Abs 4 Satz 1 zitiert: Abs 3 ist das Ziel des Verweises in § 227 Abs 4 lit a und § 228, Abs 4 enthält die Zustellregel des bisherigen § 98 Abs 2 (Issue #388). Das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen.",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40145079",
+      "bekannt": [
+        "NOR40274687"
+      ],
+      "notiz": "Nur Satz 2 und nur der Klammerausdruck „(§ 98 Abs. 2)“, ab 2027-01-01 (NOR40274687, BGBl. I Nr. 97/2025, Art. 13 Z 22) „(§ 99 Abs. 3)“: gleicher Verweisfehler wie in § 227 Abs 4 lit a, in AbgEO/Vollstreckbarkeit.lean in der Spannung erwähnt (Issue #388).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40258385",
+      "hash": "sha256:b0356cb4fc6fd5737fb8088944254e4cce9a29a04b9f74266c6995ccae5e5e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean"
+      ],
+      "notiz": "nur als Gegenüberstellung zu VereinsR 2001 Rz 106, 108 und 115 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BAO §108",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §245",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §207",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §209",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §217",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §303",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Wiederaufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §121a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §209 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/BAOVerjaehrung1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
+        "AustrianLawLean/Praxisfaelle/VerwaltungskostenbeitragMaengel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118 Abs10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118 Abs11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §227",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §230",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    }
+  ]
+}

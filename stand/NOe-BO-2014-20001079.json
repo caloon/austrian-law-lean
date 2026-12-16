@@ -1,0 +1,126 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001079",
+  "normen": [
+    {
+      "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40085452",
+      "hash": "sha256:f0508064e90e4a6837a6066a8b53f1bdd446ecac110d8202966d30f543b773b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean",
+        "AustrianLawLean/Faelle/Gartenhaus.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40085453",
+      "hash": "sha256:487cb412fbc68e48c5f84fd0856804db1b806f9a00db89868e7aff469c9e85c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean",
+        "AustrianLawLean/Faelle/Gartenhaus.lean"
+      ],
+      "notiz": "Z 8, 9, 10, 13"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40085455",
+      "hash": "sha256:cee662104554ce75dcca1cf21aabb8c133082e4d81a67bf848d92f5296487211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean",
+        "AustrianLawLean/Faelle/Gartenhaus.lean"
+      ],
+      "notiz": "Z 2, 8, 14"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LNO40083196",
+      "hash": "sha256:af568025fd588673d6cde71af19b555bc80cb746454e731d646538196b983580",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40085469",
+      "hash": "sha256:ff473aee7981ac70461f466d073117feebad2882926987f29c751e757a85e16f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40085470",
+      "hash": "sha256:c8f5def467da49ba956792d46301deedde0890cfd6f016a6672f8f6fcafe2aa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LNO40085496",
+      "hash": "sha256:ec151f948ed3f132bbd089930740a2f4c98b36d7e3d77680e3325bad61615788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40085458",
+      "hash": "sha256:2f898256cd1428e61611a0cc2d9cb818f54fe2a09f0ed865d633cebf6a18fa35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

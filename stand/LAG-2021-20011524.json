@@ -1,0 +1,548 @@
+{
+  "gesetzesnummer": "20011524",
+  "normen": [
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40232639",
+      "hash": "sha256:47f5647f0d42f8f6a78eec82a23bc8784fc99c644002a11394d8ae5c127db7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40232640",
+      "hash": "sha256:b64f65f5eeccc5f916fff7731136b6112128b7d7f0223a5c1a6815fbfaf8ea56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40232642",
+      "hash": "sha256:746fbeb4c3a8dc18fafc23e3f5b33b86ea94627a5671e644dc6e44e2ed35c50c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40232643",
+      "hash": "sha256:dea6094639b4c28c49662e0667f2919fab31566b8b80b8610e3981323c020745",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40232644",
+      "hash": "sha256:bb452c4f70d3ff498b5afcec306251fac7d43d4848a39dc71651bcd637ec7762",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40232645",
+      "hash": "sha256:98d02cddd0617037881d07ed27973129499e569bf8cf846351d652905e92501e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40255854",
+      "hash": "sha256:e8b80b7633255cd19c43c8619d5d5c1df273e25063fc13278815698b6769ed25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40232674",
+      "hash": "sha256:95cee306ec006ab9a82bd3230f5d0a5eb2eb53edd42e00e3c42e507761effd3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40232714",
+      "bekannt": [
+        "NOR40280860"
+      ],
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Verfügung über die Abfertigung neu, Fassung bis 31.12.2027; Abs 2 (Verfügungsfrist) zitiert"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40232715",
+      "hash": "sha256:acff73d0aed948c386891ad20d07b7468d79b80f2b314c80dfee364661c395f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Übertritt in die betriebliche Mitarbeitervorsorge, nur als Verweis genannt"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40232717",
+      "hash": "sha256:cfe56e953e6fdd0f983c3c9ebd77a0a9c2b31b25cbba5b453afa527798da7dd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40232718",
+      "hash": "sha256:962d4217aab7199d37165e2ba14770c595516e4a3ba725822d33c15b7a33c3ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40232719",
+      "hash": "sha256:9656c1f96861e47f549113cb1f32dabeef3631436f85f405130bd166da36365a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Urlaub.lean",
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40255855",
+      "hash": "sha256:5880e415c775355b118ddfb42ec5c65c28e69a377ab588346dc04aa603794b1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 (Karenz bis zum Ablauf des 22. Lebensmonats) und Abs 5 (mindestens zwei Monate) zitiert, Abs 1a, 2 Z 1 und 8 im Kopf genannt, nur als Hintergrund; Voraussetzungen der Karenz nicht modelliert"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40255856",
+      "hash": "sha256:05ef84e82aa667dfeea5d78b38df93924d1bc8aaa813149ae9db85fb08cfebba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 3 (Teilung, Mindestdauer eines Karenzteils) zitiert, nur als Hintergrund"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40232720",
+      "hash": "sha256:b747b2eb84666f307e0d5e4682cb77b28fb71c2db1123ef22ac180f4655aab9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40232721",
+      "hash": "sha256:82e39c927d2c3b02b9d37f2cc0a8beb4ae965a721cdc2f403038488d63aa887c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40232722",
+      "hash": "sha256:e304420be96411fc6ed0712bd07bdca6ace3434b9e1c71226ef4e29b0b1e3cb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40247602",
+      "hash": "sha256:b8f9d1dd4992bb64ce083479147643a65186aef7129cf5c28501b94b23949138",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Urlaubsersatz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40232725",
+      "hash": "sha256:f9b322e2b8d15a8cade45fe11933b7819a17b62ebe78b9da0239ea0738d8d400",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40273796",
+      "hash": "sha256:0b9da2c20289e0d1d6df06242df5cec2b0f6b14cec97f15f24fd25dac7773f16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40232727",
+      "hash": "sha256:4b08199545d4426af67f3c6e36e5726a8ad3eee01a7d6c62bc71e9cb7a6943a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40232728",
+      "hash": "sha256:02285bdadfc8d4e1b5320a0dc9d7982a9fd3ec612945fd3b5670bc2aa70f8eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40232729",
+      "hash": "sha256:c991dd0f65978124432e422ffabc625472116b0cd7ae82cfc2c3d215e0dd1b09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40232730",
+      "hash": "sha256:a9c4be98f596b5362ef7b5fecddff3993500762fd9774eace96d11172f294eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40232772",
+      "hash": "sha256:ca492fb58d51bd40c923c8026931d8cdb923c83c634ae2736ade1a82b695826a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40232774",
+      "hash": "sha256:734195909ccab652d66a48f6bd256bf17a8456095650339ce89af05dc242742b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40232778",
+      "hash": "sha256:64d6c4b88838abae710433d87cd8fa7785397b8b818f863f9ffc24fbc0cbe5f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40232779",
+      "hash": "sha256:e0e1352cd1c75df476f57f9946ea0cbb8ee4a106472ef0d11c7b1c92d27530de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40232780",
+      "hash": "sha256:232d02724b16c2aefb41e92457987782cd43ff4b7b4bbb1aab66fb2e22afa2d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40232781",
+      "hash": "sha256:58419b3e44bf66528d2db483477a8de6bf99e3327857e342118a77d802f5442e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40232782",
+      "hash": "sha256:06115160cddb7ff017dc90e5abf3cd2cfa7dc49d1d18138076180de8db0f00d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40232785",
+      "hash": "sha256:3e578b22323ccfd5b431c478ed90d253f37151518c64bfa57d42936f86586395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Ueberstundenentgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "429",
+      "dokumentnummer": "NOR40233048",
+      "hash": "sha256:b1e3be4c1461551c39d5316e81ab898ff1ea863b20acd91ad88ca8451de40053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "Vollziehung: Bund und Land (Nr 2: soweit sie dem Land zukommt, die Landesregierung); zitiert für die Rechtsnatur"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "430",
+      "dokumentnummer": "NOR40280861",
+      "hash": "sha256:f94100ad01684cb0ddb65d4d567bee39af5e2ec2f946d1570a31318e3fa94213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "AustrianLawLean/LAG/Kuendigung.lean",
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40268877",
+      "hash": "sha256:b64487d72e5fb753ca442fd23956705669d00b1a02c8e7e43a49babd5f6efbea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Abschnitt 9 gilt nicht für Arbeitsverhältnisse nach § 111); Issue #174"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §153 bis §160",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021; VwGH-Treffer nur zum Geltungsbereich (§ 4), nicht modelliert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §98 bis §105",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean",
+        "AustrianLawLean/LAG/UrlaubKarenz.lean",
+        "AustrianLawLean/LAG/Urlaubsersatz.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021; RS0063938 (OGH 4Ob72/82, UrlG und LAG 1984 §§ 65b, 68) zitiert, Vorgängerrecht, nicht übertragen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §166",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Ueberstundenentgelt.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021 (Abfrage über \"LAG\" ohne passenden Rechtssatz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §161 bis §163",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §23 bis §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021"
+    }
+  ]
+}

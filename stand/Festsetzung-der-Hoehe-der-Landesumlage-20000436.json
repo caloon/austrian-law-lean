@@ -1,0 +1,20 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000436",
+  "normen": [
+    {
+      "kurz": "Festsetzung der Höhe der Landesumlage",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40021532",
+      "hash": "sha256:586c76c530b5a4036d2f0bea555b61cb2063931d730a843f4403ff3fa9ee144d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

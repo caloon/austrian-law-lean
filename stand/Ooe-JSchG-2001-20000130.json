@@ -1,0 +1,82 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000130",
+  "normen": [
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40027111",
+      "hash": "sha256:3957a267d04655b1e305c80092c7f008b7da88ff3f202c71357f974e7a560ec7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "befristet": "2028-12-31",
+      "notiz": "Das gesamte Oö. JSchG 2001 ist nach § 15 Abs 4 bis 31. Dezember 2028 befristet (zuletzt verlängert durch LGBl.Nr. 102/2023).",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40019668",
+      "hash": "sha256:96c1af1dae3b2395cf7e09c8bc6237ae38252361808ad03c567d722fdfc156f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "befristet": "2028-12-31",
+      "notiz": "Befristet bis 31. Dezember 2028 (§ 15 Abs 4 Oö. JSchG 2001).",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40024476",
+      "hash": "sha256:51514e407ddf6da666b9e96a186aa8f11c672011a501174ab00b280ac6cde163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "befristet": "2028-12-31",
+      "notiz": "Befristet bis 31. Dezember 2028 (§ 15 Abs 4 Oö. JSchG 2001).",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "modelliert: Z 1 bis 4",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "modelliert: Abs 1 (Ausgehzeiten)",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen"
+      }
+    }
+  ]
+}

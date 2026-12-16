@@ -1,0 +1,44 @@
+{
+  "gesetzesnummer": "10000793",
+  "normen": [
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000795",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verfassungsbestimmung; Erklärungen und Vorbehalte"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016956",
+      "hash": "sha256:532381ac9daba6e9291d3173f1657e3694206ec9ef465a6208bd11c0b13bcccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Abschaffung der Todesstrafe"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016957",
+      "hash": "sha256:ba313a8bcf7f536288fcb05a18b309b942c98873986bd7bd430235f67210d0ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Todesstrafe in Kriegszeiten"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "gesetzesnummer": "10008275",
+  "normen": [
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40244525",
+      "hash": "sha256:ed84930a1fedc1db0516057fa3ae0336b6707f9a3c46da4f86d1dab1c29c097d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Geltung.lean"
+      ],
+      "notiz": "Geltungsbereich, Ausnahmen"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263574",
+      "hash": "sha256:c3b8c0390c327b593d1ab15dc735827d9bd05d5a312f58c8fbe389d3d4db2b1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Geltung.lean"
+      ],
+      "notiz": "Mischbetriebe"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40225163",
+      "hash": "sha256:e26a496f0807dd0aeb7fcf143923f3dade0d8e8091f2257c5be2fd232e1b40f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Urlaubsanspruch, Anwartschaftswochen (Lesart: Schwelle 1040 Wochen)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40144376",
+      "hash": "sha256:e4a8e3ed03560a067b9290ef0c945f315b3595fa1cc744cf197d3db49b978a39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Schichturlaub"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40119892",
+      "hash": "sha256:aa77fa992fbead65846cdee2f647717ab64f2793029814608c3504ce6e0cb51b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Beschäftigungswoche, Teilwochen"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40153926",
+      "hash": "sha256:06029e2102b30cc93c4be779b2acf1228f61a4f253c26874b7f063de23c9f9f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Verbrauch und Verfall des Urlaubs (Karenzverlängerung nicht modelliert); Altfassungen NOR40040260 (2. 7. 2001 bis 31. 12. 2010) und NOR40119893 (2011 bis 2014) in der Normgeschichte zitiert (Issue #136).",
+      "historisch": [
+        "NOR40040260",
+        "NOR40119893"
+      ]
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40244526",
+      "hash": "sha256:3cad6e94e39fdaf45f8869c3b49810a139bd4cd65fed8e59a83a3557844c4442",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Urlaubsentgelt aus der Kasse (Lesart: anteilig, kaufmännisch gerundet)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217507",
+      "hash": "sha256:5540ef002e4e35a62337a0fe764c0a16213b578cd7daa725c6cbab887d932ac5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Urlaubsersatzleistung"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40232185",
+      "hash": "sha256:7d166f3b61b55d42dc967add487bf6daa5df3c50c9787597af90cad30955af8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Abfindung"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40194415",
+      "hash": "sha256:12d6d2c9fae615bdf7da8cc2110b5c2d9d7cd89e22aceaf2e57248f2bddd6da4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Anlässe der Abfertigung; Z 1 noch mit ungleichem Pensionsalter; Abs 2 bis 4 Eltern"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40040270",
+      "hash": "sha256:92bc2cc7520139cf2002c7fd96f8e101fb244dc469a9078c8562943dfa9849ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Wartezeit (156 Wochen oder 92 in 156), Angestelltenabgrenzung Abs 8 und 9"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40270682",
+      "hash": "sha256:21ae5ba1844cf3eda1d6cccff0643e543ea5aeb1d09028065318988bce2ba351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Beendigungsart, Dienst- und Lehrzeiten, Fristen Abs 8"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13d",
+      "dokumentnummer": "NOR40279651",
+      "hash": "sha256:3ae193e22c9f540ff1d956006b99ea704603effd9e3a304cd13cf659527debfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Höhe: Staffel der Monatsentgelte, Monatsentgelt (Stunden und Sonderzahlungen als Parameter)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13e",
+      "dokumentnummer": "NOR40040273",
+      "hash": "sha256:6f47ab1a34fd76004639a1a272ee045106109efc205ef73df9ed2f0f91a02151",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Neuer Anspruch nach Auszahlung, Überhang"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13g",
+      "dokumentnummer": "NOR40040275",
+      "hash": "sha256:26db38519e7aee3dc17e6eff8bb704fb620aacadb2c2ad0fd8f22f8462e1aa1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Verfall nach drei Jahren"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40194420",
+      "hash": "sha256:ec1240a6c90a9a790c2c7495bf537f034e80b8a68668e139ca959af71b27c692",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Zuschlag: Stundenlohn mal 1,2, tageweise, Rundung auf zwei Dezimalstellen"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BUAG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §13b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §13d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ]
+    }
+  ]
+}

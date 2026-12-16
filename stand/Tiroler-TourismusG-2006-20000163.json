@@ -1,0 +1,105 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000163",
+  "normen": [
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40049640",
+      "hash": "sha256:a7892b8a9aa632ffe4039d9efbba15b9fdfae4dc36b6d5bb02609d5fe64a415b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Beitragspflicht, Bemessungszeitraum (Abs 4)"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40051512",
+      "hash": "sha256:73897de2b5ad4764fd9f154185d2a51464f5afb754aa225954d644539368e7a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "beitragspflichtiger Umsatz"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40039584",
+      "hash": "sha256:38282d84ceceef400970807da209fedffe003c1ce258ab1060528550b6440fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Beitragsgruppen"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40051513",
+      "hash": "sha256:ce309357869b0f000a670eabac8b10e35d0c6f906abf199ed339c25279e5febf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Grundzahl, Prozentsätze, Promillesatz, Mindestbeitrag, Kleinunternehmer, Aufrunden des Umsatzes"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40049643",
+      "hash": "sha256:b305dbd43ba20eaee771ac95301d463f5bb9c94ac424033b8967a402c7d1fc6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Rundung auf zehn Cent"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40049646",
+      "hash": "sha256:a1938b1472b6d44c579d0e486b4f18d86215c849844424617c754ec8c9c0c91a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Tiroler TourismusG 2006 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ]
+    }
+  ]
+}

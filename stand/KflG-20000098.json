@@ -1,0 +1,211 @@
+{
+  "gesetzesnummer": "20000098",
+  "normen": [
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40170307",
+      "hash": "sha256:3b76f79af88beabc50e3e5d58d98828c5b9b1b56cd57619ec086687743b5daf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Konzessionsantrag, Antragsfrist 12 bis 6 Monate"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40259181",
+      "hash": "sha256:cf252fd04ee20557022336d9f2c99fe37b7a46e205dca32c4fd80a64f4b2dda2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Anhörung bei sonstiger Nichtigkeit, Äußerungsfrist 30 bis 60 Tage"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40170308",
+      "hash": "sha256:d61f9b80a5a3fdb74eeec11bae116d1f8e42a6a8bb96f28fb968c9bbe63644af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Voraussetzungen der Konzession und Ausschließungsgründe"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40170311",
+      "hash": "sha256:d29c61c5639b86200021ff139d7d9a73932b63dd67af8abb600617b960c9ce8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Dauer der Konzession: höchstens zehn, ausnahmsweise 15 Jahre"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40147469",
+      "hash": "sha256:9bf31c4ae6d30648637cfc61f103d7151f49d7b3553a4bc844c9254013edd6b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Frist zur Aufnahme des Betriebes, Widerruf"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40170312",
+      "hash": "sha256:3bbe605ec31736732ee580bb97c406c6d167fbc2718822e0056285939fadb962",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Betriebspflicht, Beförderungspflicht, Tarifpflicht, Genehmigungspflicht für Besondere Preise"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40074078",
+      "hash": "sha256:00f07129a12b678182ce4731a159eaed598d784c81b58911b3b7955ca2ab6d7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Betriebsführung und Auftragsfahrten"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40147473",
+      "hash": "sha256:c0ab110dbbb6c899a325a3a0ff19b42639cf99423677b969fb9a5cac1d9e0d35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Widerruf nach wiederholter Zuwiderhandlung trotz zwei Verwarnungen"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40074084",
+      "hash": "sha256:e43036d16e4c5f7b25c7603eeacc268c88ac0592c02f97f02e181d1f28353db4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Beförderungspreise, Förderung durch Dritte (Abs 5), Besondere Preise (Abs 6)"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40270600",
+      "hash": "sha256:80b0b61ec2f8695bf26a80028183bf96db864811c4c7d6da4f7fc463b3351d76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Strafrahmen"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "80 Treffer, die ersten zehn gesehen (Ro 2024/03/0012, Ra 2019/03/0065 und andere); kein Rechtssatz zur Erteilung als Regel übernommen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "22 Treffer; VwGH 2012/03/0076 (ECLI:AT:VWGH:2015:2012030076.X01) wörtlich zitiert: Begründungspflicht bei Verkürzung (damals Höchstdauer acht Jahre, heute zehn)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean",
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "5 Treffer; Ro 2024/03/0012 (ECLI:AT:VWGH:2025:RO2024030012.J04) zu § 5 Abs 1 Z 8, VwGH 2004/03/0007 (ECLI:AT:VWGH:2008:2004030007.X03, X04) zum Betriebsführer, VwGH 2004/03/0217 (ECLI:AT:VWGH:2007:2004030217.X01, X02) zur Verwarnung wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "4 Treffer (2004/03/0007 und 2004/03/0217), verwendet wie bei § 20"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "2 Treffer (Ra 2019/11/0073, 2004/03/0007); letzterer verwendet; Ra 2019/11/0073 nicht gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "3 Treffer (Ra 2019/03/0048, Ra 2017/03/0064, 2013/03/0002), nicht gelesen; keine Regel übernommen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "0 Treffer"
+    }
+  ]
+}

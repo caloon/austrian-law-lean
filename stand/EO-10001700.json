@@ -1,0 +1,245 @@
+{
+  "gesetzesnummer": "10001700",
+  "normen": [
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40233593",
+      "hash": "sha256:23757ee5338665012ae5e9e001d5b92dc4f011c5ee830cc75e22abec2327f1fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290",
+      "dokumentnummer": "NOR40233791",
+      "hash": "sha256:fc135ad6f21ba72ecba0455477928416c1e20f33f4e031709cb90d60368720b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290a",
+      "dokumentnummer": "NOR40234147",
+      "hash": "sha256:fb936ea8fc6f9b7705393a2d42cf49ba8df93b5e3dd3ffcd83e92ba833a78b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290b",
+      "dokumentnummer": "NOR40041590",
+      "hash": "sha256:e39c037e54bda0387143fc108353115531a6b85a7a068a9ac281d445e058c24e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291",
+      "dokumentnummer": "NOR40041591",
+      "hash": "sha256:1e2e7e7ff54130a6f22b50802cc65edd48096de43dc4b75753e0e349026dcce5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291a",
+      "dokumentnummer": "NOR40233792",
+      "hash": "sha256:8b50312881187cd1c9bc57f0da81ccc6279436ee0af3ed20e8ce2e7434b96c15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Unterhaltsexekution.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291b",
+      "dokumentnummer": "NOR40234151",
+      "hash": "sha256:a2342b7c99db619f7eb89ab036534c5a654b3fa5c8dffe07ed312260299136df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Unterhaltsexekution.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382b",
+      "dokumentnummer": "NOR40233896",
+      "hash": "sha256:3f82c74cb41fc14ca391feddfef5f4501c9261234ba1818eda2baf21cae40447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382c",
+      "dokumentnummer": "NOR40233899",
+      "hash": "sha256:4bc4f8a64dd3d6bd79e810126414373dc1c5b645175a5a6127763c715d18918c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382d",
+      "dokumentnummer": "NOR40233901",
+      "hash": "sha256:c10fbb836f179a69f9885f272055666e2f194ac0a4b157a2344b0b113be804bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382e",
+      "dokumentnummer": "NOR40233916",
+      "hash": "sha256:3f8215a211df1de4ee2e05858f7d199dd507d9c9fa478100e96a71960b1034d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382f",
+      "dokumentnummer": "NOR40238965",
+      "hash": "sha256:2560d83b00bf058b19b83e6fa4e7ca80ae8134efeeb03924f0c2346ae72da1c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40237069",
+      "hash": "sha256:0f5c906272da54a9a5301ef8dcea4ac0aef26aebac3fb8470e0568e2540f0482",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Nur Abs 1 Z 2 zitiert, als Parallelnorm zu § 16 Abs 1 Z 3 AbgEO (Analogie, Issue #386).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40041557",
+      "hash": "sha256:3e85b15d927b1fa42109b3851a1cb7ba5153855998fdadbbd25a366edf0f7a1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Nur Abs 2 zitiert, als Vorbild des § 9 AbgEO (ErläutRV 981 BlgNR XXIV. GP, Issue #377).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EO §291a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Unterhaltsexekution.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EO §290b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EO §382b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "norm": "EO §39 Abs1 Z2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "EO §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ],
+      "gesichtet": []
+    }
+  ]
+}

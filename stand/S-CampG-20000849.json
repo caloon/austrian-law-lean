@@ -1,0 +1,115 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000849",
+  "normen": [
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40031099",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/Fragen/Campingplatz.lean"
+      ],
+      "hash": "sha256:c77d4a6cd13ff2859f273b1dab351faca50bb278014bdb43edf6a87c45512547",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40014880",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Stellplatz.lean"
+      ],
+      "hash": "sha256:a56302a10dd8c674af58807b55f5d602c8d880c76020643569884681cf0690c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40014882",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Begriff.lean"
+      ],
+      "hash": "sha256:0ac78bf957274181f7c6ff4e8ae2cffe3c6fb75fdd4e349b5ba208594484a2f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "LSB40026104",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Stellplatz.lean"
+      ],
+      "hash": "sha256:a316407217558c239ac6bc816d34ec50743e029b185327dea59d957330d09a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "7c",
+      "dokumentnummer": "LSB40031101",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Stellplatz.lean"
+      ],
+      "hash": "sha256:d446cbad9937b7256cb96a625fd3783cf86e29a949db596bd67cad09af13329e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40014887",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Begriff.lean"
+      ],
+      "hash": "sha256:d63a680890a146e82070473d3e6c44415ba8223868104084ccde3600c00fdf28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000849",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40031106",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Begriff.lean"
+      ],
+      "hash": "sha256:c94e79cea9f919bdf9a261fc664d373c85c28ccee9bab905c8c10822ea85e769",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "S.CampG §2 Z2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Begriff.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "gesetzesnummer": "20010182",
+  "normen": [
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40201147",
+      "hash": "sha256:b988cd7e38dce8b256f98a6b9b1f12ce20fd4d9e041942f926e9bc131e136c70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Z 20 und Z 28 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40201198",
+      "hash": "sha256:d22b5725358a28eb576ed4e53bda5a8b7d46df053918be6d18c13b12f09d1458",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ]
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40201201",
+      "hash": "sha256:c26aa32c3778afffe612da24d730af394141ad9b8f8473d9d9d96a9d2ab57962",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Satz 3 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40201206",
+      "hash": "sha256:11002e51f99a23c319c5cb4f4107dcec3bc004a0facb88937c55a66c744d54f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ]
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40201207",
+      "hash": "sha256:e5cd5eee4420b40941b1be3209f12a793469e2d95bb800420479eef8cd9c094c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 Z 2 und 3 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40201208",
+      "hash": "sha256:87f77a8fc7d729290041f1828123d02b9062a7319f7c95735e617db6b70b81bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40201209",
+      "hash": "sha256:b6562922d6a6c3722a9f7eb60cd9056d211032b484b81f43f62b0446fd687b67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40201210",
+      "hash": "sha256:8755831c0c5ebf60cdba639cd1be5f23253ec3c58c62e1e0a27c8b07c711b055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40201211",
+      "hash": "sha256:4c13df26c5d0cb692fd3752b61a41314738c74c676599b386d132b9b2f89d957",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 bis 6"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG 2018 §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG 2018 §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG 2018 §68",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/Phishing.lean",
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    }
+  ]
+}

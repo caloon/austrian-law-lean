@@ -1,0 +1,154 @@
+{
+  "gesetzesnummer": "10008220",
+  "normen": [
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40279689",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
+        "AustrianLawLean/WKG/Kammerumlage.lean"
+      ],
+      "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text; NOR40279691 (ab 2028-01-01, BGBl. I Nr. 62/2026): Abs 4 lit f (Altersausnahme ab 60) aufgehoben, § 55 Abs 72 Z 2 (NOR40280955); im Modell ab dem Kalenderjahr 2028 nicht mehr angewendet (Dienstgeberbeitrag.beitrag)",
+      "bekannt": [
+        "NOR40279691"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280887",
+      "hash": "sha256:d6cb019c22d97fdaae980347dfe7e0cf395b906d207eefa304e5b72653c8a092",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ],
+      "historisch": [
+        "NOR40136851"
+      ],
+      "notiz": "NOR40136851: Fassung vom 31.12.2012 (lit l schon mit dem Verweis auf BGBl. I Nr. 17/2012), zitiert in FLAG/Freiwilligendienst.lean"
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40269644",
+      "hash": "sha256:1b98f7db62364d3771c7dc7ca06cea687c1cdd20f5d823164ad15159f1fc72c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40269646",
+      "hash": "sha256:5fb5ee9508101bae584f79ef5e4f8449d732e558605a4f4be4aa4efac6dc2a00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40169865",
+      "hash": "sha256:211d210cc86a1fc6f57892af58828be2f14f14b4a687a00e05ffbc8b5b480173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40280955",
+      "hash": "sha256:c40a387514d993f756724a0b07eb892bc69ed1e8d391770947e0105a58810cdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+      ],
+      "notiz": "Abs 72 Z 2 zitiert (Außerkrafttreten § 41 Abs 4 lit f mit 2028-01-01)"
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40217822",
+      "hash": "sha256:bfe2ff5049f170411902d20608edf3301204d1ca81799715bc112b4b7918145e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ],
+      "notiz": "Beitrag von land- und forstwirtschaftlichen Betrieben, Abs 1 und 2"
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40176589",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ],
+      "notiz": "Abs 2 lit d und Abs 3: Beiträge von land- und forstwirtschaftlichen Betrieben, ausschließliche Bundesabgabe; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2028 (NOR40279688) ändert nur Abs 2 lit b (Einkommensteuer-Zuweisung), Abs 2 lit d und Abs 3 gleich",
+      "bekannt": [
+        "NOR40279688"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ]
+    }
+  ]
+}

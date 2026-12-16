@@ -1,0 +1,187 @@
+{
+  "gesetzesnummer": "20004242",
+  "normen": [
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277972",
+      "hash": "sha256:4da911fda321a266c3ca0932fdbc44df019de42f558edb555d739a505ea98c83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert, Z 9 bis 13 sinngemäß"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239020",
+      "hash": "sha256:a3c91bdf4accabd2c93c073a06d427e720e63b74b128f864f09668a6d5f20ff4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1 bis 5 Satz 3 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40277977",
+      "hash": "sha256:d0eb219e7308c06f96a99f60737ef26334134fa8cfc93a3b4fb2442e678276ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean"
+      ],
+      "notiz": "Abs 1, 1a, 2, 3, 4, 4a zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40277983",
+      "hash": "sha256:112609663b4d004129563a02f64287a4272e61412ea4664ece244e8480f1d263",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40277992",
+      "hash": "sha256:5950779578d4b16d9b5eeca4464ceae06c2a7b8f37e239184d558617b811ec0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/RWRKarte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40277993",
+      "hash": "sha256:51955b54c5f1880e7dfa2b1a3a39a018aabb82da76a0697c1b4523435ea52c04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/RWRKarte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 4, 6, 7a zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40277996",
+      "hash": "sha256:f323b3c158fce1380c6347168769ea48a0f8ade62f61b5f350fcee9ee019f5c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Bleiberecht.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean",
+        "AustrianLawLean/NAG/DauerFamilie.lean"
+      ],
+      "notiz": "Abs 1, 2, 4 bis 7, 9 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40277997",
+      "hash": "sha256:8f247ba549d85b6ca39d884f9c2f7b96094d81b839bdb1178dd79c0dd6fd7ecd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NAG/DauerFamilie.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 1a, 3 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40205364",
+      "hash": "sha256:8597c2dc76f8a16eb3da5cf7b686c6fde073f317cdb45113678f886503decf0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Aufenthaltsrecht für EWR-Bürger (Anschluss); Fassung seit 1.9.2018, seither nicht geändert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40149045",
+      "hash": "sha256:eda583e8d470b6adbab42ba5674902dc76889719aaeaed1f270eb90ffce7f710",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Anmeldebescheinigung (Anschluss); Fassung seit 18.4.2013, seither nicht geändert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40198416",
+      "hash": "sha256:701bf8dae0645b7abe8165b49642260b1bd81d9423ba3af993877314c48147de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Bleiberecht (Anschluss); Fassung seit 19.10.2017, seither nicht geändert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JWR_2023220017_20261117L03@2026-12-10",
+        "JWR_2023220017_20261117L04@2026-12-10",
+        "JWR_2023220017_20261117L05@2026-12-10",
+        "JWR_2023220017_20261117L06@2026-12-10",
+        "JWR_2023220017_20261117L07@2026-12-10",
+        "JWR_2023220017_20261117L08@2026-12-10",
+        "JWR_2023220017_20261117L09@2026-12-10",
+        "JWR_2024220067_20261104L01@2026-12-10",
+        "JWR_2024220067_20261104L02@2026-12-10"
+      ],
+      "norm": "NAG 2005 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NAG/Voraussetzungen.lean"
+      ]
+    }
+  ]
+}

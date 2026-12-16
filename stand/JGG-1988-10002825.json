@@ -1,0 +1,46 @@
+{
+  "gesetzesnummer": "10002825",
+  "normen": [
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40221713",
+      "hash": "sha256:da9dc7399aca14c9a1c57ef38c0c982f0720650dbf90135e0bbe0955242c2eb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40093020",
+      "hash": "sha256:1b2726b201f6ec365d7381750879b288630d3cc66cfae74d6027d389a539755b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "JGG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ],
+      "gesichtet": []
+    }
+  ]
+}

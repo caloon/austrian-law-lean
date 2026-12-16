@@ -1,0 +1,120 @@
+{
+  "gesetzesnummer": "20012142",
+  "normen": [
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40268834",
+      "hash": "sha256:2989a1c8502ac89d26c659d3fadce13d8566cbd767c62db044f380ba804984a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Beitragspflichtige Unternehmen (fossile Energieträger); EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40268835",
+      "hash": "sha256:31c9e7b93850c77a4b3707ecd0293fdc72f9fbf36926e606f0ea2beb1ecdb4af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Bemessung: Durchschnitt der Gewinne, Schwelle; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40269950",
+      "hash": "sha256:e15c4651be87903c3c60a349e1a6d18a99ae8a93699716375474fcd07279c5b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Absetzbetrag; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269951",
+      "hash": "sha256:656f1dcc06f75e17579fcde050ce13ba4116c27c707d52aa953adea5f3e3a6b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Beitragssatz 50 Prozent; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268838",
+      "hash": "sha256:d6c0045957c3d39213290830efed2596267df787fc96af2e10bd768e0e3297b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Nicht abzugsfähig; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268839",
+      "hash": "sha256:98918dcfbdb70695f09fd6489edfa5c3e63a19cde7995f91ea286cda4094eb7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Verfahren, Erklärung; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40269953",
+      "hash": "sha256:2451bb0b08b667d24ec8870e90a4e7c4e7488719cd95d60ba4d478cddaa99267",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2029",
+      "befristet": "2029-12-31"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EKBFG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ]
+    }
+  ]
+}

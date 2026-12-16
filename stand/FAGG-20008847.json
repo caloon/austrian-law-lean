@@ -1,0 +1,95 @@
+{
+  "gesetzesnummer": "20008847",
+  "normen": [
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40162337",
+      "hash": "sha256:df7ed90e5f29508b9beb42a7ac31a7d129764476d1c6943bc5fc3ecd4f79e84f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40162338",
+      "hash": "sha256:bb03595474e72505b550b8aff71493750c6b43902ecc857252af087d642cd328",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40245433",
+      "hash": "sha256:ec555d3010994af16983e4f9f55255321ea5d6617c27adde932adf8b0e94d954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40162341",
+      "hash": "sha256:d7a4e4b748cf2d9469376371d38ab3dcbc0369f7af47e1b0ba315d6a786b902e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40245435",
+      "hash": "sha256:aaeaa580ab50b2f6b0298ffa8a6c3a1f785e4ccf67018475d69b1f9474cc133c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "FAGG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "FAGG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ],
+      "gesichtet": []
+    }
+  ]
+}

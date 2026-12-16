@@ -1,0 +1,148 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000559",
+  "normen": [
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LNO40085768",
+      "hash": "sha256:7d70436f965b75013add44b5a5083adb7b9a4e27ca897fdbca23f806a2f7881a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5, 6 zitiert"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LNO40085769",
+      "hash": "sha256:f063ef376325af56fcb41ba94775a89d433d1dd6dc3c97e73cfec94c4f9ae1ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ],
+      "notiz": "Abs 1, 3, 5 zitiert"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LNO40035284",
+      "hash": "sha256:8c8147a4d079ca0118ec864b5b1c8fc3cfd5ef8c67505fec263c98e96d34a985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LNO40003921",
+      "hash": "sha256:f9eb3d9e41e6c06df613dba7c8639d613b7f2e966d7cfe048451b84da6f059bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LNO40003934",
+      "hash": "sha256:0b0a93a7671c00e3fa65839cb52318e3b5500a010434ed7269ede9d08fcdb7e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Wild.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "LNO40003969",
+      "hash": "sha256:b84641438be02550a046709499e1897ec6678322d97720c83188fe771a61e48c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Wild.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "LNO40003970",
+      "hash": "sha256:de33e61bee2d2bca6a3b47284f0422ac199a8b8503fed3288ed6f3c29dfaa7e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Wild.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ JG",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LNO40085773",
+      "hash": "sha256:30cbed57edf9f0641f5e4f307243ec01a5ebebc12f741048d77cffcf4b1853fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ Jagdgesetz 1974 §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ Jagdgesetz 1974 §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
+        "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    }
+  ]
+}

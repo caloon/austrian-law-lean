@@ -1,0 +1,1542 @@
+{
+  "judikatur": [
+    {
+      "norm": "JSchG Wr",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean",
+        "AustrianLawLean/WrJSchG/Ausgehzeiten.lean",
+        "AustrianLawLean/WrJSchG/Verbote.lean",
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "JSchG Wr 2002",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean",
+        "AustrianLawLean/WrJSchG/Ausgehzeiten.lean",
+        "AustrianLawLean/WrJSchG/Verbote.lean",
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "BundespräsidentenwahlG 1971 §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "WI-9/98, WI-15/92, WI-6/04, WI-11/98, WI5/2016, WI10/2022"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BundespräsidentenwahlG 1971 §21",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "WI11/2022, WI9/2022, WI6/2022, WI14/2016, WI12/2016, WI6/2016, WI5/2016, WI-6/04, WI-15/92"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Steuersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Rechnung.lean",
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/Pruefungen/Rechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Vorsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/UStG/Vermietung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litb",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KO §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO NÖ 2014 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeBO/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauG Stmk 1995 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkBauG/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO Tir 2022 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TBO/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeBauO/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauG Vlbg §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgBauG/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Bgld BauG 1997 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldBauG/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20260922_26E01498_01@2026-12-10"
+      ],
+      "norm": "EMRK Art11",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §33a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ParkometerG Wr 2006 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Behindertenpässe Ausstellung 2014 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Elementarpädagogik Art. 15a B-VG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Anschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Stellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sozialhilfe-GrundsatzG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SHGG/Anrechnung.lean",
+        "AustrianLawLean/SHGG/Bezugsberechtigung.lean",
+        "AustrianLawLean/SHGG/Hoechstsaetze.lean",
+        "AustrianLawLean/Sozialhilfe.lean",
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "5 Rechtssätze (G 164/2019, G 270/2022, G 134/2025, G 76/2025, G 158/2025); die Abfragen unter 'SH-GG', 'SHG-G' und dem ausgeschriebenen Titel waren leer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StabilitätsabgabeG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PunzierungsG 2000",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PunzierungsG 2000",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PunzierungsG 2000",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. VergnügungssteuerG 2005 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk KanalabgabenG 1955 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Naturschutzgesetz 2005 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vorarlberger Gesetz über Naturschutz und Landschaftsentwicklung §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ Seuchenvorsorgeabgabegesetz §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vorarlberger Landesumlagegesetz §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. Dienstgeberabgabegesetz §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anliegerleistungsgesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anliegerleistungsgesetz",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anliegerleistungsgesetz",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2024030016_20261111J03@2026-12-09"
+      ],
+      "norm": "UVPG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UVPG/Abfallanlagen.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UVPG §3a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UVPG/Abfallanlagen.lean",
+        "AustrianLawLean/UVPG/Aenderung.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Steuerfolgen.lean"
+      ],
+      "notiz": "24 Treffer, alle durchsucht: keine Entscheidung zu Photovoltaik"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Konzession.lean"
+      ],
+      "notiz": "1007 Treffer, 10 gesichtet; VwGH Ra 2024/10/0145 (ECLI:AT:VWGH:2026:RA2024100145.L01) zu Abs 2 Z 3, Abs 4 und 5 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean"
+      ],
+      "notiz": "3 Treffer; VwGH 2009/10/0251 (ECLI:AT:VWGH:2010:2009100251.X01) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean"
+      ],
+      "notiz": "7 Treffer; VwGH Ro 2019/10/0003 (ECLI:AT:VWGH:2019:RO2019100003.J02) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean"
+      ],
+      "notiz": "363 Treffer, 10 gesichtet; VwGH Ra 2019/10/0196 (L04) und Ra 2022/10/0168 (L01) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean"
+      ],
+      "notiz": "6 Treffer; VwGH 84/08/0117 (ECLI:AT:VWGH:1986:1984080117.X02) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "4 Treffer; VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02) und Ra 2022/03/0201 (ECLI:AT:VWGH:2022:RA2022030201.L01) wörtlich zitiert: keine Konzession ohne Fahrzeugzahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "1 Treffer (Ra 2023/09/0023, betrifft die Betriebsstätte nach den COVID-19-Maßnahmen, nicht verwendet)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "2 Treffer; VwGH Ra 2020/03/0074 (ECLI:AT:VWGH:2020:RA2020030074.L01) wörtlich zitiert: nicht kundgemachtes Protokoll ist keine Rechtsnorm"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 18c und § 18d)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "2 Treffer, beide Ra 2016/03/0063; ECLI:AT:VWGH:2017:RA2016030063.L09 wörtlich zitiert (Widerruf der Ermächtigung nicht wegen Qualitätssicherungssystem allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean",
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "17 Treffer, die ersten zehn gesehen: Ra 2020/03/0074 und Ra 2016/04/0002 anderswo verwendet, die übrigen (2005 bis 2015) betreffen § 15 Abs 1 Z 6 in früherer Fassung (Landesbetriebsordnungen); keine Regel übernommen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BewHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "3 Treffer; OGH RS0086022 (ECLI:AT:OGH0002:1990:RS0086022) wörtlich zitiert: eigener Anspruch der Angehörigen; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "OGH RS0112720 (ECLI:AT:OGH0002:1999:RS0112720, 3 Ob 306/98s) wörtlich zitiert: Behandlungsbeitrag trifft den Versicherten, nicht den Angehörigen; RS0112721 und RS0112722 (Unterhaltsanrechnung) nicht modelliert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Dienstunfall.lean"
+      ],
+      "notiz": "42 Treffer, die ersten zehn gelesen; OGH RS0084686 (ECLI:AT:OGH0002:1988:RS0084686) und RS0133633 (ECLI:AT:OGH0002:2021:RS0133633) wörtlich zitiert; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "1 Treffer: OGH RS0084457 (ECLI:AT:OGH0002:1981:RS0084457) wörtlich zitiert (höhere Sätze für doppelt Verwaiste auch bei nicht sozialversichertem zweiten Elternteil); §§ 111, 112, 116 0 Treffer; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §225",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2013030105_20131023X01@2026-12-10",
+        "JWR_2013030105_20131023X03@2026-12-10"
+      ],
+      "norm": "EisenbahnG 1957 §22a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean"
+      ],
+      "notiz": "VwGH 2013/03/0105 (ECLI:AT:VWGH:2013:2013030105.X01, .X03; JWR_2013030105_20131023X01/X03) zu VO 1371/2007 vs. Art. 19 Abs. 10 VO (EU) 2021/782 und § 78b Abs 2 EisbG"
+    },
+    {
+      "gesichtet": [
+        "JWR_2013030105_20131023X05@2026-12-10"
+      ],
+      "norm": "EisenbahnG 1957 §78b Abs2 Z1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ],
+      "notiz": "VwGH 2013/03/0105 (ECLI:AT:VWGH:2013:2013030105.X05; JWR_2013030105_20131023X05): Nach § 78b Abs 2 Z 1 EisbG aF (2010) keine behördliche Vorgabe konkreter Pünktlichkeitswerte; modifiziert durch § 78b Abs 2 letzter Satz EisbG nF"
+    },
+    {
+      "norm": "32003L0004 Umweltinformationen-RL Art4 Abs4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/UIG/Zugang.lean"
+      ],
+      "gesichtet": [
+        "JWR_2018070346_20180524L01@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UmweltinformationsG Wr 2001 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2022100104_20230918L01@2026-12-10",
+        "JWR_2022100193_20230515L01@2026-12-10",
+        "JWR_2022100063_20230425L01@2026-12-10",
+        "JWR_2022100063_20230425L05@2026-12-10"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WählerevidenzG 2018 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Berichtigung.lean",
+        "AustrianLawLean/WEviG/Kosten.lean"
+      ]
+    },
+    {
+      "norm": "UmweltinformationsG Stmk 2005 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "JWR_2026090032_20260910L02@2026-12-10"
+      ]
+    },
+    {
+      "norm": "AuskunftsG NÖ §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2019050078_20190925L09@2026-12-10",
+        "JWR_2018070346_20180524L02@2026-12-10"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG-Rassendiskriminierung ArtI Abs1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Diskriminierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 1. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Wahlen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ehegatten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "RS0037896, RS0050017 (Art 5 Abs 5 EMRK: Schadenersatz ohne Verschulden); EGMR/OGH RS0127935, RS0128084, RS0117311, RS0119882 (Freiheitsentziehung vs. Freiheitsbeschränkung), RS0122443, RS0122442 (Katalog/lit f), RS0122329, RS0126710, RS0134269, RS0121851 (Abs 3); VwGH Ra 2025/21/0082, Ra 2020/21/0378, Ra 2020/21/0492"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH B711/94 (Art 3 nicht abwägbar, Abschiebung), U2131/2012 (Ergänzung zur Mindestschwere), E300/2022 (Abschiebung und Art 3); nur wörtlich übernommen, was im Volltext steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "VfGH B1452/03 („unbedingt erforderlich“ als strenge Verhältnismäßigkeitsprüfung, Schusswaffengebrauch), B711/94 (Todesstrafe); G229/2023 nur als Verweis (Leitsatz gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "VfGH B967/2012 (notärztlicher Dienst auf vertraglicher Grundlage: Art 4 Abs 2 nicht anwendbar), G152/2024 (Analogie zu Art 4 Abs 3 lit a)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/FairesVerfahren.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH G1743/2023 (Verfahrensdauer, keine feste Zahl), B4/01, B304/04, G407/2016, G299/2022, B413/2013 (Engel-Kriterien): Katalog der Garantien, Öffentlichkeit, Frist"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH G94/2017 (lex mitior), G72/2014, G368/2020: Rückwirkungsverbot und Strafhöhe"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "VfGH G1743/2023: wirksame Beschwerde bei überlanger Dauer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "VfGH G235/2015 (Haft nach Freispruch ist kein Fehlurteil im Sinn des Art 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/Praxisfaelle/Doppelverfolgung.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH E3995/2024 (Praxisfall 21), E2917/2020 (endgültig), E507/2017, E1698/2017 (komplementäre Verfahren), G9/96 (Gradinger) und G275/96 (Erklärung Österreichs ungültig), B559/08 (Zolotukhin), G45/2025 (zivilrechtlicher Charakter), G609/2023"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "OGH RS0075696, RS0115541, RS0123667 (Schutz auch der Form; Politiker; public watchdog)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "VfGH B20/02, V183/2021, V20/2019 (Plakatierungsverbot, Praxisfall 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Schutzgueter.lean",
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "VfGH G16/2013 ua, G230/2021, B1405/10 (Familienleben der Lebensgemeinschaft im gemeinsamen Haushalt), G91/98;G116/98 (Kinderwunsch, Schutzbereich); G81/2026 (Verweis auf Art 12); nur Rechtssätze gelesen, EGMR nur soweit im Rechtssatz genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "VfGH G81/2026 (7. 10. 2026, Volljährigkeit als heiratsfähiges Alter; Praxisfall 25), B311/77, G91/98;G116/98, B777/03, B121/11 ua und G258/2017 ua (zur Spannung Art 12 und § 44 ABGB); 9 Treffer, alle gelesen; G81/2026: „nicht anwendbar“ für Minderjährige ist ein Schluss des Modells, nicht Wortlaut des Rechtssatzes"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
+      ],
+      "notiz": "VfGH G18/2014 (kein absoluter Vorrang, Rechtssatz und Volltext; Praxisfall 26), G308/2018, G152/2015 (VfSlg 20018); G223/2022 und G164/2019 nur Normenzeile und Leitsatz gelesen (G223/2022 auch der Rechtssatz); 8 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean"
+      ],
+      "notiz": "VfGH G494/2015 (Kontakt, Art 8 EMRK; 2 Treffer, gelesen); VfGH G114/11 nennt Art 2 Abs 1 nur nebenbei"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "VfGH E1993/2014 (1 Treffer, gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Praxisfaelle/BegraebnisFuenfzigPersonen.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "VfGH B1168/2012, G287/09, B3028/97, B1487/98, V2/2021 (Praxisfall 27); G4/2020 und G76/2026 gehören zu Lauf B; EGMR nur soweit im Rechtssatz genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 1. ZP Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Bildung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "VfGH G287/09 (Pflicht zur Achtung, keine Pflicht zur besonderen Erziehung in staatlichen Einrichtungen), G3494/2023 ua (kein Anspruch auf Schulpflichterfüllung durch häuslichen Unterricht); 8 Rechtssätze gesichtet, zwei gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Religionsunterrichtsgesetz §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean"
+      ],
+      "notiz": "0 Treffer bei Justiz, VfGH und VwGH in den Schreibweisen „Religionsunterrichtsgesetz §1“, „ReligionsunterrichtsG §1“, „RUG §1“ und „Religionsunterricht Abmeldung“ (nur VfGH und VwGH); heißt nur „nicht gefunden“"
+    },
+    {
+      "gesichtet": [
+        "JFR_20201211_20G00004_01@2026-12-11",
+        "JFR_20260625_26G00076_01@2026-12-11"
+      ],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean"
+      ],
+      "notiz": "2 Treffer (G76/2026 ua, 25. 6. 2026: Zurückweisung mangels aktueller Betroffenheit, Rechtssatz und Volltext gelesen; G4/2020, 11. 12. 2020: früherer § 43a in der Fassung BGBl. I Nr. 54/2019 aufgehoben, Rechtssatz und Volltext gelesen). Keine Sachentscheidung zum geltenden § 43a."
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer (11. 12. 2026); Suchworte „Kopftuch“ beim VwGH: 1 Treffer, ein Asyl-Rechtssatz (Ra 2016/18/0388), nicht einschlägig"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer in der Normensuche (11. 12. 2026); Suchworte „Kopftuchverbot“: 64 Treffer, nicht gelesen (Asyl, ORF und anderes)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer (11. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer (11. 12. 2026); die Schreibweise „SchUG §43a“ ergab bei allen fünf Gerichten 0 Treffer, die RIS-Schreibweise ist „SchulunterrichtsG“"
+    },
+    {
+      "gesichtet": [
+        "JFR_20260625_26G00076_01@2026-12-11"
+      ],
+      "norm": "SchulunterrichtsG §80b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean"
+      ],
+      "notiz": "1 Treffer (G76/2026 ua, Normen laut RIS: § 80b Abs 2 Z 3 und Z 4)"
+    },
+    {
+      "gesichtet": [
+        "JFR_20260930_26G00086_01@2026-12-11",
+        "JFR_20200714_20G00202_01@2026-12-11"
+      ],
+      "norm": "EMRK 1. ZP Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean"
+      ],
+      "notiz": "dieselben Rechtssätze wie bei StGG Art5; Rechtsprechung des EGMR nicht gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_20210624_21V00090_01@2026-12-11",
+        "JFR_20230616_22E03489_01@2026-12-11"
+      ],
+      "norm": "EMRK 4. ZP Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean"
+      ],
+      "notiz": "V90/2021 Volltext; E3489/2022 ua nur Rechtssatz (Ausreisefreiheit, Fremdenpass; EGMR-Verweise nur wie im Rechtssatz wiedergegeben)"
+    },
+    {
+      "gesichtet": [
+        "JFR_19790629_77B00076_01@2026-12-11"
+      ],
+      "norm": "EMRK 4. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "nur B76/77 gefunden (Art 3 schützt ausschließlich österreichische Staatsbürger)"
+    },
+    {
+      "gesichtet": [
+        "JFR_09889775_10V00124_01@2026-12-11"
+      ],
+      "norm": "VolksgruppenG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "6 Treffer; nur V124/10 gelesen (vor der Novelle BGBl. I Nr. 46/2011), die übrigen nicht"
+    },
+    {
+      "gesichtet": [
+        "JFR_20190313_18E00517_01@2026-12-11",
+        "JFR_09878989_12B00610_01@2026-12-11",
+        "JFR_10128788_87G00055_01@2026-12-11"
+      ],
+      "norm": "VolksgruppenG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Amtssprache.lean",
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean"
+      ],
+      "notiz": "3 Treffer, alle gelesen: E517/2018 (Rechtssatz), B610/12, G55/87"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litl",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean"
+      ],
+      "notiz": "1 Treffer (12.12.2026): 2013/16/0153 (Rechtssatz, frühere Fassung von lit d)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §10 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuropawahlO §80",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuropawahlO §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "7.ZPMRK Art4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "EGMR / OGH (RIS-Justiz): RS0127286 (Zolotukhin, Bsw14939/03), RS0133161 und RS0133197 (A und B gegen Norwegen, Bsw24130/11), RS0124159"
+    },
+    {
+      "gesichtet": [],
+      "norm": "4.ZPMRK Art4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "EGMR (RIS-Justiz): RS0125331 (Čonka gegen Belgien, Bsw51564/99), RS0129577 und RS0129578 (Hirsi Jamaa gegen Italien, Bsw27765/09), RS0131176, RS0132395"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Bebauung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG Wr 1996 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FortpflanzungsmedizinG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/FMedG/Spende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §4",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ],
+      "notiz": "LVwG-S-2478/001-2023 (Volksbrauchtum) und LVwG-S-1809/001-2021 (wer Veranstalter ist); § 4 Abs 1 (Reihenfolge der Stellen) nicht entschieden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ],
+      "notiz": "VwGH 27. 5. 2009, 2007/05/0180 (verspätete Unterlagen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Stmk 2012 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ],
+      "notiz": "VwGH 13. 8. 2024, Ra 2022/02/0217 (verspätete Anzeige ist zu behandeln)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Stmk 2012 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ],
+      "notiz": "keine Entscheidung zum „oder“ in Z 9 gefunden (14. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Stmk 2012 §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ],
+      "notiz": "keine Entscheidung zum „oder“ in Z 9 gefunden (14. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Krnt 2010 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ],
+      "notiz": "0 Treffer (14. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ],
+      "notiz": "VwGH 23. 4. 2010, 2008/02/0416 (Feuerwehrfeste nicht ausgenommen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FHStG 1993 §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FHStG 1993 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FHG/Pruefungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Schischulgesetz 1995, Tiroler §5",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wiener Baumschutzgesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KindergartenG Wien 2019 §14 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettenG Wr",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean",
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Landesrecht, Suchworte)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean",
+        "AustrianLawLean/BglGVG/Genehmigung.lean",
+        "AustrianLawLean/NoeGVG/Genehmigung.lean",
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage am 14. 12. 2026: ein Treffer, Tirol; kein Treffer zu den vier Gesetzen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehr Freizeitwohnsitz (Suchworte)",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage am 14. 12. 2026: Treffer Vorarlberg und Tirol; keiner zu Oberösterreich"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Dienstleistungsscheckgesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    }
+  ]
+}

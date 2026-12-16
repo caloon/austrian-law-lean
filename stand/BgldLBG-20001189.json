@@ -1,0 +1,21 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001189",
+  "normen": [
+    {
+      "kurz": "BgldLBG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40020402",
+      "hash": "sha256:fef7fe8fcd83ea748e5d058d09c622c0a05abfa00dd58709a0a8a3358a4829d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000504",
+  "normen": [
+    {
+      "kurz": "Bgld. BauG 1997",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000504",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40020734",
+      "hash": "sha256:226efab87b8b2b10a50fc722159413f8543370bd0a58a0356e23303e66906a0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldBauG/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1, 3"
+    },
+    {
+      "kurz": "Bgld. BauG 1997",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000504",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40029791",
+      "hash": "sha256:ffa80ed8fd35d2224884abe7dd0040c2c1d8f075935b56dca2eff02b29dfa7e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Bauordnung.lean",
+        "AustrianLawLean/BgldBauG/Querschnitt.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "notiz": "Abs 1"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "gesetzesnummer": "20013168",
+  "normen": [
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Mai 2026",
+      "gesetzesnummer": "20013168",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277640",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 110/2026; Monatsverordnung, im RIS bis 31. 05. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-05-31"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001480",
+  "normen": [
+    {
+      "kurz": "NÖ Landes-Verwaltungsabgabentarif 2026",
+      "gesetzesnummer": "20001480",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40084068",
+      "hash": "sha256:cab2affd6af1111da41e6d360a565b772ddf7dedf46d6c59e94ea3d4ec84ad92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Niederösterreich",
+      "befristet": "2026-12-31"
+    }
+  ]
+}

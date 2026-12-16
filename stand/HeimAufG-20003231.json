@@ -1,0 +1,223 @@
+{
+  "gesetzesnummer": "20003231",
+  "normen": [
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40192834",
+      "hash": "sha256:49b4078ccdadf40b956288f12835a0ca572aecd43c437acf2c4573b68acc8e72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean",
+        "AustrianLawLean/Faelle/Unterbringung.lean"
+      ],
+      "notiz": "Geltungsbereich"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192835",
+      "hash": "sha256:b302e042a7b7bdafd33dc0364359e143bd56d46962e321126d310f91741e5ac4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Begriff der Freiheitsbeschränkung; OGH RS0121227, RS0121221"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40116527",
+      "hash": "sha256:46dd53ee587814f3ffafaca527b0bf88b943966dee871f3bddb671d0747aaac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Zulässigkeit"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40192836",
+      "hash": "sha256:d512f25cc4af4b1f92540dd7203c1faeb2c3b27446ad2d35ac477fdc55bc9abe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Anordnungsbefugnis, ärztliches Dokument ab 48 Stunden; OGH RS0135232"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40050320",
+      "hash": "sha256:5afd8c0fbb0aa2f456877973907815aa03b5a4b9fadefc60b85a84eb88a2e8b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Abs 1: Dokumentation"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40116529",
+      "hash": "sha256:c3976111d9bd3d245187475d4cc8dba1732585de5707941f99a53e4dffe70f7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Abs 1 und 2: Aufklärung und Verständigung"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40192839",
+      "hash": "sha256:7a198a0b5c1c27dd332c88b74ccf0ae379e50956ab6fc28c97142aed0dd2c1d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean",
+        "AustrianLawLean/UbG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Antragsberechtigte"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254165",
+      "hash": "sha256:0cdf08b3e07c6f10323f45e3545d1021910950c4480c0f551798f152a6f8bede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Abs 1: Anhörung binnen sieben Tagen ab Einlangen"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40116533",
+      "hash": "sha256:c2cddad94893bbdf2c0d1505c8ad8d60182b51e44e544c870bc7cc4c1091f1c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "erste Entscheidung, Verhandlung binnen 14 Tagen"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40116535",
+      "hash": "sha256:fc7c2f091d86d5615c49e692ba0d68923fceabe84b14a68ea4739e78f40c3129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Beschluss, Frist höchstens sechs Monate; OGH RS0132278, RS0132722, RS0123718"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40116536",
+      "hash": "sha256:6ce4a2b6bf81be52303ec233f146a906ed8c79e5efc77e626823de152339ec77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Rekurs und Rekursbeantwortung"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40116538",
+      "hash": "sha256:41f2af33b0fef5766cfcc8c1805419c2c872724004f3995e00516c778bae88d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "länger dauernde Freiheitsbeschränkung, Jahresfrist"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40254169",
+      "hash": "sha256:54c448db9e136fb08d418d236abe78458f9564183606f00bc4850911bd4f91f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Abs 2: Inkrafttreten der Fassung BGBl. I Nr. 18/2010 (Spannung 24 gegen 48 Stunden)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ]
+    }
+  ]
+}

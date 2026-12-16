@@ -1,0 +1,327 @@
+{
+  "gesetzesnummer": "10008215",
+  "normen": [
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40276456",
+      "hash": "sha256:6417392d678d1001e8660ed31c02dfefc8463d113e64a652fd0f1e22620d4fb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Versicherte Personengruppen (Beamte Z 1, Ruhe- und Versorgungsbezieher Z 7 lit a, Vertragsbedienstete Z 17); übrige Gruppen als nichtModelliert"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264444",
+      "hash": "sha256:a28f1027baf4618b5560a730695b256c6912c48c26383d5a9002b9ff01a073f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Ausnahmen von der Krankenversicherung (Krankenfürsorge, Geringfügigkeit, Kurzarbeit Abs 3)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264445",
+      "hash": "sha256:c8c816e3c6134e6b2b7925470f0e2133feb23d38a33a0ab6ca00bef311ab9b9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Ausnahmen von der Unfallversicherung (keine Geringfügigkeitsausnahme, Ruhegenuss)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40243377",
+      "hash": "sha256:5739ee9ab2fe1bc9bfc4d9ce05c44ef7fd2421e08281ce7b09dbcd297fab3f7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Beitragsgrundlage, Höchstbeitragsgrundlage (6 930 Euro für 2026 in der Anmerkung), Beitragszeitraum 30 Tage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40269486",
+      "hash": "sha256:724f66f4271d264f0fcba3a8466c754f2ce7c10c07380bc2c7bb4312d8b0fb96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Beitragssätze 7,635 %, 7,65 %, 9,05 %, 3,35 % (Abs 1, 1a, 1b, 1c), Sonderzahlungen, Zusatzbeitrag Ruhebezug 1,9 %"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40174441",
+      "hash": "sha256:7bc02aaa9cc9e726e97229fda655fe363e08d23f5324975e89f89dbe534cb66e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Selbstversicherung: Betrag 2026 23,65 Euro, Folgejahr mit Aufwertungszahl"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40211873",
+      "hash": "sha256:41c862a4f3f0a884fb34b30c1711d8f7b0e3f99cfd30473fadcd7a5bdb4cf93a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Beitragslast: Versicherter und Dienstgeber (4,1 : 3,535 u. a.), Rundung jedes Teils, Waisenversorgungsgenuss"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40275116",
+      "hash": "sha256:1a80f94e0d3da9da5cd0aa5aac8c0f5e5bbcacbf3f8b60913f7d4be8bd50f636",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "Zusatzbeitrag für Ehegatten: 3,4 %, Ausnahmen (Kindererziehung, Pflegegeld ab Stufe 3), Abs 6"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40275120",
+      "hash": "sha256:2c969c570ec14507a511764f3b0829244399074a298c5ffc97db4588e6e92b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "Anspruch der Angehörigen: eigener Schutz geht vor, Kinder bis 18 und in Ausbildung bis 27, Erwerbslose 24 Monate"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12095513",
+      "hash": "sha256:e1334460e4da20b88f5cf670e3b7832ab61e206f47c6b5ea222c35b07a7faaa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Verfall: Leistungen zwei Jahre, Kostenerstattung 42 Monate, nachträgliche Feststellung, Rentenraten ein Jahr"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40125164",
+      "hash": "sha256:3c1ee3dc2b53f6486ba35ff66594cd0bbf99b3886dd2e850e140556a2032d6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Abs 1a: Leistungsanspruch sechs Wochen nach Ende der Anspruchsberechtigung (Nachwirkung)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40276457",
+      "hash": "sha256:5a0640d01f0e641868a3ed2abbaa5c38424fec85167325e04ba35e282e5930f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Abs 4: Behandlungsbeitrag, höchstens ein Fünftel der Kosten, verspätet plus 10 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40167915",
+      "hash": "sha256:ee35a4a3d4e1d6d077c3cc040f142e0e3ed90f308a83ae0942155d9bfc61eef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Krankengeld: Bemessungsgrundlage 7/180 der monatlichen Beitragsgrundlage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40264459",
+      "hash": "sha256:e60855ecc671235d277364255888f08a8b111f55dcb209a4a135b83265466eed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Dienstunfall.lean"
+      ],
+      "notiz": "Dienstunfall (Abs 1, 1a, 2 Z 1 und 2, 3): Handlungstendenz im Homeoffice (RS0133633), eigenwirtschaftliche Unterbrechung (RS0084686)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12095575",
+      "hash": "sha256:8771c246183dc0686d6d9aeff6844c75688894d66d9cb09fd3b3cee3fd0b7fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Abfindung der Versehrtenrente: bis 25 v. H. mit Zustimmung, darüber auf Antrag"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12095587",
+      "hash": "sha256:8f48359d18875610fbc018f3d93e46a454b4cced15a24242e418e930bc598f70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Anspruch auf Versehrtenrente ab 20 v. H. Minderung über drei Monate, Berufskrankheit nach § 92 Abs 3 ab 50 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12095589",
+      "hash": "sha256:724c683b1a8f565bc42b50933788da94a7d6107c5d1b11453a7700721e2b9adb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Vollrente 66⅔ v. H. der Bemessungsgrundlage, Teilrente, Schwerversehrte ab 50 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40016206",
+      "hash": "sha256:56297a2e7c291b2313e1bf97020d25bdcb21ca57dc53f0073d4dfb0762600dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Zusatzrente für Schwerversehrte: 20 % unter 70 v. H., 50 % ab 70 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40151015",
+      "hash": "sha256:9abc7189e166aee07497ec269b04667139f44396050b55c3aa12a6417a5101bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Kinderzuschuss 10 v. H., höchstens 76,31 Euro, Gesamtgrenze Bemessungsgrundlage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40114677",
+      "hash": "sha256:84db6218d59a042c1198aae10c6d30b74d8d63e1bbed76f9209947ed6c33f0c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Teilersatz der Bestattungskosten in Höhe der Bemessungsgrundlage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12095598",
+      "hash": "sha256:7ccbab67a1ceb11b91a14e48e422fe245517b3a2a4bf480de1420a6a787ebba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Witwen(Witwer)rente 20 oder 40 v. H., Abfertigung 35-fach, Wiederaufleben nach 2,5 Jahren"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR12095601",
+      "hash": "sha256:7c86c2e3bbd2fb8b200005e9d0c4665608d51a5dd3d585c05cfe3bd9c9941c23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Waisenrente 20 v. H. einfach, 30 v. H. doppelt verwaist (OGH RS0084457)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12095602",
+      "hash": "sha256:dd985ceb5b2f4d9916172d712477e482d955d2d7abab21faab4d33b7a0eb16d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Höchstausmaß 80 v. H. der Bemessungsgrundlage, verhältnismäßige Kürzung"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "gesetzesnummer": "10003850",
+  "normen": [
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40088538",
+      "hash": "sha256:f628cee20bda4fa078a88b01a385a19e3ecd364a5b2aa3947c72a0272b94aa93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/ErbStG/Rest.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
+      ],
+      "notiz": "Abs 1: Z 1 und Z 2 aufgehoben, Z 3 Zweckzuwendungen",
+      "historisch": [
+        "NOR12042592"
+      ]
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40105860",
+      "hash": "sha256:3253690ef86a99394c1ef296ee4740224d5b3984f1da8af003c4d4f0cdaa4c87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/ErbStG/Rest.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 13 und Z 14 zitiert"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12042593",
+      "hash": "sha256:c2cb57413bb763832ffbd9646b4b9d5750247609f0e3d0bfab425cd0a7d56771",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Z 1 zitiert; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12050549",
+      "hash": "sha256:1c7756ff14d6183792b6ff2e0243fb1fbc8047b164d092152872efc4a64c33c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 zitiert (fünf Steuerklassen); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40024932",
+      "hash": "sha256:9459f15c7e9f4fdbdc6e6f41da220d2045128f6b2e7162fc68fe515c518d9b8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert (Tarif, Härteausgleich, Stiftung, Grundstückszuschlag); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12042602",
+      "hash": "sha256:fad616941023ae06e7362c588e7c84d63a55dce11e81afe083a461a228a316cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Z 1 zitiert; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40019031",
+      "hash": "sha256:05cd243108c707cdce2e8f8f52a07ad3a54cc2c182d80b0c830d8a1c6d1948e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 zitiert (Freibeträge); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40072276",
+      "hash": "sha256:a5433d971edb593e00f9f0a837596e1b9932e7befd4b8176c4dac491579cd7b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Z 1 lit a zitiert (Hausrat), Z 17 genannt; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40062373",
+      "hash": "sha256:1a820852e1ad402efb3a0375d6ea2c5abc05c4243d2d9914b1b2e4b72e9634e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 2 Satz 1 zitiert (dreifacher Einheitswert); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12044900",
+      "hash": "sha256:85e8a9414daf3f26f62dd4f05cb24b9261bf56bb918a7596e50673184ba971f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 und 4 Z 1 zitiert; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40019034",
+      "hash": "sha256:b17f650f8a7df01a3c8bb514d22cf7bb40bfd33e34b3744417fa72bd20d870c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Rundung auf volle Euro; gleiche Dokumentnummer am 31. 7. 2008"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ErbStG 1955 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/ErbStG/Rest.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ErbStG 1955 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Rest.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ErbStG 1955 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ErbStG 1955 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ]
+    }
+  ]
+}

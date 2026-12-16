@@ -42,6 +42,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 
 # --- Zwischenspeicher -------------------------------------------------------------------------------------------------
 
@@ -64,7 +67,7 @@ def _cache_verzeichnisse() -> list[Path]:
 
 def _stand() -> dict:
     try:
-        return json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+        return stand_daten.laden(ROOT)
     except (OSError, json.JSONDecodeError):
         return {"normen": []}
 

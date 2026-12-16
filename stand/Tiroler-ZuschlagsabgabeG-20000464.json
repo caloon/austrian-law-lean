@@ -1,0 +1,38 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000464",
+  "normen": [
+    {
+      "kurz": "Tiroler ZuschlagsabgabeG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000464",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40039464",
+      "hash": "sha256:2e8e5821ae55d37029b07587c7402ca2047a6de31e01670f2c79848738e82994",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 v. H."
+    },
+    {
+      "kurz": "Tiroler ZuschlagsabgabeG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000464",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40039465",
+      "hash": "sha256:42e58a95bed364a583046299e4485600aa335a71bfa2a39e135e60714d01fe31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 75 zu 25"
+    }
+  ]
+}

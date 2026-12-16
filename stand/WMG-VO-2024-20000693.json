@@ -1,0 +1,31 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000693",
+  "normen": [
+    {
+      "kurz": "WMG-VO 2024",
+      "land": "Wien",
+      "gesetzesnummer": "20000693",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016858",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2024 (Paar 70 Prozent)",
+      "ausser_kraft": "2024-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2024",
+      "land": "Wien",
+      "gesetzesnummer": "20000693",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40016625",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 48/2023, Kundmachung 29.12.2023, in Kraft 1.1.2024"
+    }
+  ]
+}

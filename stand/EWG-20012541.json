@@ -1,0 +1,117 @@
+{
+  "gesetzesnummer": "20012541",
+  "normen": [
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40260603",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean"
+      ],
+      "notiz": "Inkrafttreten 2024-02-29"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260597",
+      "hash": "sha256:e40aac429a9aa6cd756083a8db4bd4c278a6a68323923b84ba159e9608fc75ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "Ziel und Anwendungsbereich"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260598",
+      "hash": "sha256:465fd969e43c894930637205403d24e0b17a6142240420578976e3fe5043bd48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean",
+        "AustrianLawLean/EWG/Fernwaerme.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Begriffe Z 1 bis 14"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40260599",
+      "hash": "sha256:8bcad32b46a6b957960075fb68f7d0b414507f6ea7693ddda2be1c3d828d8405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean",
+        "AustrianLawLean/EWG/Verbot.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Verbot fossiler Energieträger bei Neubau; Abs 2 Ausnahmen"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260600",
+      "hash": "sha256:f95bd570d3e0e4655623954e590b0f0105ef1807c51a8b0934f1b10ed30c2109",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Übergangs- und Sonderfälle"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40260601",
+      "hash": "sha256:87e07e6723e4a1eb91783a6252654ccc31a7d6a0e122e1a1ca014c3cb23d1d02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "Weitere Ausnahmen"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40260602",
+      "hash": "sha256:f8d875d36d86a8d74adb3e107466a2bbcb7b154528bad09cdf243732a6f4b67d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean",
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "Anwendungszeitpunkt"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EWG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "keine Treffer (auch nicht VwGH)"
+    }
+  ]
+}

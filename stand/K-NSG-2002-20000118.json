@@ -1,0 +1,62 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000118",
+  "normen": [
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "LKT40011207",
+      "hash": "sha256:3b924ec9f44eced0f29edfed3549a55d236583491a453eb958933287ef46482a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50c",
+      "dokumentnummer": "LKT40011208",
+      "hash": "sha256:5929ecbe411ab957e1d35583d413c2f0cbdc4e78a08d454fde880f18e152f083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50b",
+      "dokumentnummer": "LKT40011629",
+      "hash": "sha256:f6705c29e8f95af0c842ab2b6d993c0acc36a10825514cbcf8343a039d729574",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50d",
+      "dokumentnummer": "LKT40011630",
+      "hash": "sha256:b0e7d9e5acb798a9b67832b02c605bd9b99eda677b8961b26a74df901c7ba8f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

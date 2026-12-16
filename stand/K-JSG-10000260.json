@@ -1,0 +1,104 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000260",
+  "normen": [
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40007260",
+      "hash": "sha256:b206c017f99752f5cacf5b7c9e604c991e1669a9a0b8ced7927161621cb542ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12004772",
+      "hash": "sha256:02febf6f1e64f89d8ee322ddcaa43f27190cace174da9c2317dde4dc8fe79f61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40008519",
+      "hash": "sha256:9f87a7cbbf8e86f22def05f12be92cbd5e2d6cab768e74682f113716eaf8c32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40012420",
+      "hash": "sha256:8d066819a0f5aeb08097d7f09239b565b0372daeda50d09fa775ebd1dc8c3c0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Abs 1 (Altersstufen)",
+        "§ 4": "modelliert",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert: Abs 1 und 2 (Ausgehzeiten)",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 10a": "offen",
+        "§ 11": "offen",
+        "§ 12": "modelliert",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 14a": "offen",
+        "§ 14b": "offen",
+        "§ 14c": "offen",
+        "§ 14d": "offen",
+        "§ 14e": "offen",
+        "§ 14f": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "Anl. 1": "offen",
+        "Anl. 2": "offen"
+      }
+    }
+  ]
+}

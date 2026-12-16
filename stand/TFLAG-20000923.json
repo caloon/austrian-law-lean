@@ -1,0 +1,146 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000923",
+  "normen": [
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40048097",
+      "hash": "sha256:b05d1903ce0bca5a0cfb0619062021d86eb5a644bc6d4ff0b55accf4534caee9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40048098",
+      "hash": "sha256:1d25146aa62b18a0df1d608fd9ee822e1a79e482e4f6e369c675d7cad77751e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40048099",
+      "hash": "sha256:329b79d926eb56272b4f71fab75b4bee68bd19659c30230e614cd8cbf55c6294",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40051374",
+      "hash": "sha256:55aa1288539f9559011a4e3d4c1cda11695e3c95dd1a6a1ceae54682beec0835",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40052278",
+      "hash": "sha256:c5fc32f57b8e1a16cd706963ec2b910eed93765e651ef07bcb1efc94679acb47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40052279",
+      "hash": "sha256:ce236f50eb0109b1f5b43ee2e6dde9fcd1bfa58eac011f343078737b3b0d6075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40052280",
+      "hash": "sha256:f0ffae9931b6a09c43147da36c53fcd123070cba7ef69ba5d763f60a84b5f2c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40052282",
+      "hash": "sha256:5202f3233e7fd72adc9f8565513631d36fd903aaead543e0ead1263e1a1b2e0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055435",
+      "hash": "sha256:722a05e3d6433898eb323d3e2975d294ab427e74bb43eb8a5bbc86f788046324",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40055436",
+      "hash": "sha256:eae785702c05027083b5e57454dc234c6ee43844b43d721954b61bc466069f67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000370",
+  "normen": [
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40016689",
+      "hash": "sha256:044f2bd3110102bb0571622c872fe4235aa7279b7ce9f76f95e4a1283410cecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40021972",
+      "hash": "sha256:da89a6cc5e27949f94d290bf6823007a8c934e91c3a8c20fa6c929afac7dd646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40023759",
+      "hash": "sha256:89e326f742f92ee3db32aed776b9b1b94eae209107275237835cb014b292e3fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40016682",
+      "hash": "sha256:cfce5217a2816781240502517cb6ccd0c79d9ef1409d53d0226992d729236b4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 2, 3: Einlösung nach sechs Jahren"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40021966",
+      "hash": "sha256:22010de660d8be40dfbe956725ab5a190c58ce50e07ac44e92eb4512deabb031",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40021975",
+      "hash": "sha256:8054e78fbc4d1ae616205c48971b414b2e72241e20e11b35ec4aa4287b88cfd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 5: im Grünland nur Bauwerke, die nötig sind, es bestimmungsgemäß zu nutzen"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40021978",
+      "hash": "sha256:2863b443e32717f5f61d256ec246d7a2fd7e05483307e7457e31f8e7fa3437f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

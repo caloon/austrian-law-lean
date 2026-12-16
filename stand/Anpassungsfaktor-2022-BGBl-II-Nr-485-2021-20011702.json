@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20011702",
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2022 (BGBl. II Nr. 485/2021)",
+      "gesetzesnummer": "20011702",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40239062",
+      "hash": "sha256:7c9de465de4e2fe8695407aba7cc8ab71c4cf2b82112e3976b4bf4d5b567713d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2022; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2022"
+    }
+  ]
+}

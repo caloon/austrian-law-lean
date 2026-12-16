@@ -1,0 +1,77 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000152",
+  "normen": [
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40007506",
+      "hash": "sha256:32ffc06a02e31ee9bbbbc84d49d4a2031e66b8fe200d88f3e8921bf00b4f54b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020467",
+      "hash": "sha256:c6b83ecafc0c2f1a37321c334c9d5119b8b07a5419833c6cf46752550b60cd0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40020469",
+      "hash": "sha256:1e0792836bb83aeec3a9f0e1673999f7d97ea69c7bb44b8a4797cc34a6c6e8dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Querschnitt (Z 1 und 3)",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "modelliert: Abs 1 bis 3",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen"
+      }
+    }
+  ]
+}

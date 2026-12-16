@@ -1,0 +1,22 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000614",
+  "normen": [
+    {
+      "kurz": "Vorarlberger Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40008606",
+      "hash": "sha256:58c664b47f2648bf46e96a346ca50dbb4619882ab368a609832cbb790253859b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean",
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abs 1: Zuschlag zur Grundsteuer (Landwirtschaftskammer), Abs 3: Sektion der Dienstnehmer"
+    }
+  ]
+}

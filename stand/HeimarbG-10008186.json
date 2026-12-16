@@ -1,0 +1,226 @@
+{
+  "gesetzesnummer": "10008186",
+  "normen": [
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12094749",
+      "hash": "sha256:b003b29c5f6a9347a1049c68ee5121d0c50c8cd260f3ef6f6eaaaf7b68fe163d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40108516",
+      "hash": "sha256:560753d7812de44b85059e78647b757918b0cf8d58093975eb54addfbca82656",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12094760",
+      "hash": "sha256:78d26c2bc73ba93da43ed1dbfb5f38a792c7abf1a6dc8d6de23af62fa4dd98d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40009485",
+      "hash": "sha256:e75c9032030e3d9a2b563e53451cf8fab4a68c15bd19ed6f7c9d848bd9fa9405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40108528",
+      "hash": "sha256:81a7f286308789227a0e921c9daa8f02793f1c2d40621d22102ef219c347e2de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR12094767",
+      "hash": "sha256:a3400a7b2026096d5c6110fad588ea8e1de42ce670359b64411becb82e71ed91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40108518",
+      "hash": "sha256:71321bfaaaf26d590220864127466e0bdd358d9fdc48e261c2f3a2ba7db7b238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR12094757",
+      "hash": "sha256:5b38933d5a1c7c78882f65dafb50ea16f2c3e156f7f5f77be1626a56286100ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12094758",
+      "hash": "sha256:05aa08df03511eb2664ae512cd457e331c7b75d272449ff0c3ee223f47ed61f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR12094761",
+      "hash": "sha256:cbb54b77008459b25bc64b86e31d15fd68f8515aa7e3250e661352cb9d8d9925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40181302",
+      "hash": "sha256:23a9bd532fa03d592e8795b9316eafeee7ac5a3ee29df7da217d2bd616765e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12094748",
+      "hash": "sha256:9294785357ae3c47d2f1386efe6cca6b5bb09a189da0f8873e76e6c4dd52eecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40108512",
+      "hash": "sha256:ba3d4700248207ac9fded97a49d9a6e4e15efb4ab29e5cb5bd016650ceb14dea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40181304",
+      "hash": "sha256:d21f6a5f4e660abec5320433596e4029e81fc76aee5393ad99dc87087ba7149e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR12094768",
+      "hash": "sha256:376dec25fda8cfd2153aab37f540d664d21b675c3982bb971dac86540039ed4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40181308",
+      "hash": "sha256:a0ba5bfeac563075c013b8f182f4594b9538908ed7f080c5057d3507c14075bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HeimarbG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/Urlaub.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    }
+  ]
+}

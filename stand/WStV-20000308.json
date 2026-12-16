@@ -1,0 +1,209 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000308",
+  "normen": [
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40005604",
+      "hash": "sha256:56667b4dc63720a60cbd526b994581919d2d6627164f3e2c8257ffee4fea067f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40005607",
+      "hash": "sha256:b306b4c32f7bdd43d1d9670e142a83228b851581ec24f60057b0889502f0f442",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen; Doppelrolle der Wiener Organe, Untersuchungsantrag; Wahlalter und Wahlperiode (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40005628",
+      "hash": "sha256:92625e469c5ea7221bcea6823ef3742ba8fa3305a71648abc5c7fdc080868b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "112a",
+      "dokumentnummer": "LWI40005741",
+      "hash": "sha256:a2cf500a0a52ddf3394437e0b2e7651e8bbd63e18260f95a1c37580992771d4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014) – nur verwiesen: gilt für die Gemeinde, nicht für das Land"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "LWI40005749",
+      "hash": "sha256:5ca1a8c2539d8f8fc6d265c3bef78e7bdf2693ddbf76aa57ce6d72cd2900d915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "LWI40005750",
+      "hash": "sha256:8ed97549bc35253c0f58a00a64a2c8207989c4aaae3491de61bf6989afecbfc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "LWI40005779",
+      "hash": "sha256:281660267ec3cd6625d4143ae3d6a60070ef12049e35e7769979911cb0af588a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "131c",
+      "dokumentnummer": "LWI40005780",
+      "hash": "sha256:1e37e798cef9920f8444ecd47f85ac45023feb1b8c3cc79ae8be41d8bf8ddf7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "LWI40005781",
+      "hash": "sha256:c260cc0bb23fef39b357565511150ae2317ddacea79c962f46fc19b464227aa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "LWI40014967",
+      "hash": "sha256:8cf47cdf655815d3f6673fd049e0ed228447ae50daa9c7a60dc7e50462a09b7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Untersuchungsausschuss (geltend seit 4. 12. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "129c",
+      "dokumentnummer": "LWI40014972",
+      "hash": "sha256:07d6712a972130475f7aaa45c33182bf677c523d4b2729bcc8ca27d071c2a61d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Untersuchungsausschuss (geltend seit 4. 12. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "129d",
+      "dokumentnummer": "LWI40014973",
+      "hash": "sha256:22a6be7688901c4e70144a37beee550f30d2921cc606106dd667d8af15c964db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Untersuchungsantrag: Entscheidung des Präsidenten über die Zulässigkeit, Einsetzung ohne Beschluss (geltend seit 4. 12. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016234",
+      "hash": "sha256:e77e6a9eb02faf78f70cd4d07f3527a7ed88c3404c2d49c3b550cfb680abd150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag (geltend seit 1. 1. 2024)"
+    }
+  ]
+}

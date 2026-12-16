@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Git-Merge-Treiber für `stand.json`: Dreiwegemerge je Eintrag statt je Textzeile.
+"""Git-Merge-Treiber für den Rechtsstand `stand/*.json`: Dreiwegemerge je Eintrag statt je Textzeile.
+
+Der Stand liegt je Gesetz in einer Datei (`tools/stand_daten.py`); git ruft den Treiber für jede Datei einzeln auf, die
+beide Seiten geändert haben (auch für eine Datei, die beide Seiten neu angelegt haben: dann mit leerer Basis). Jede Datei
+hat dieselbe Form wie früher das eine `stand.json`: Kopffelder und die Listen `normen`, `judikatur`, `abdeckung`.
 
 Einrichtung (einmal je Klon, gilt für alle Worktrees): `tools/git_einrichten.sh`. Danach ruft git bei jedem Merge,
-Rebase oder Cherry-pick, der `stand.json` auf beiden Seiten ändert, auf:
+Rebase oder Cherry-pick, der eine Datei in `stand/` auf beiden Seiten ändert, auf:
 
     python3 tools/merge_stand.py %O %A %B %P
         # %O Basis, %A eigene Fassung (wird mit dem Ergebnis überschrieben), %B andere Fassung, %P Pfad (für Meldungen)
@@ -27,7 +31,7 @@ Wie gemergt wird:
     Seiten denselben `hash`, gilt die Seite mit dem späteren `hash_stand`.
 * **Echter Konflikt**, alles andere: dasselbe Feld auf beiden Seiten verschieden (etwa `dokumentnummer`, `notiz`, zwei
   verschiedene `hash`) oder gelöscht gegen geändert. Dann Meldung mit Eintrag und allen drei Werten, Konfliktmarker an der
-  Stelle in der Datei, Exit 1. Git zeigt `stand.json` als Konflikt; von Hand lösen (beide Werte gegen das RIS prüfen),
+  Stelle in der Datei, Exit 1. Git zeigt die Datei als Konflikt; von Hand lösen (beide Werte gegen das RIS prüfen),
   dann `git add`.
 * Reihenfolge der Einträge wie beim Textmerge, aber über die Schlüssel (`git merge-file --union`, ein Schlüssel je
   Zeile): Einfügungen und Umordnungen beider Seiten bleiben erhalten, an derselben Stelle erst „eigen“, dann „andere“.
@@ -42,7 +46,7 @@ Wie gemergt wird:
   „eigen“ der Zielzweig (worauf übertragen wird) und „andere“ der übertragene Commit, genau umgekehrt zum Gefühl beim
   Rebase eines Paket-Branches auf main.
 * Für `tools/integrieren.py --nach-merge` hinterlässt der Treiber eine Spur im git-Verzeichnis (`merge_stand.json`:
-  welche Fassungen er gemergt hat). Daran erkennt `--nach-merge`, dass `stand.json` wirklich vom Treiber stammt.
+  welche Fassungen er gemergt hat). Daran erkennt `--nach-merge`, dass die Dateien in `stand/` wirklich vom Treiber stammen.
 
 Auch ohne git aufrufbar, etwa zum Nachmergen von Hand:
     python3 tools/merge_stand.py basis.json eigen.json andere.json   # Ergebnis in eigen.json
@@ -395,7 +399,7 @@ def mit_markern(daten) -> str:
 
 
 def mergen(basis: str, eigen: str, andere: str) -> tuple[str, list[Konflikt]]:
-    """Dreiwegemerge der Texte dreier Fassungen von stand.json. Wirft json.JSONDecodeError (kein JSON), SchluesselFehler
+    """Dreiwegemerge der Texte dreier Fassungen einer Datei des Stands. Wirft json.JSONDecodeError (kein JSON), SchluesselFehler
     (Schlüssel doppelt, Eintrag kein Objekt) oder einen anderen Fehler, wenn es nicht je Eintrag geht."""
     m = Merge()
     erg = m.datei(json.loads(basis) if basis.strip() else {}, json.loads(eigen), json.loads(andere))
@@ -419,15 +423,22 @@ def _blob(text: str) -> str:
 
 
 def _spur(texte: list[str], ergebnis: str, konflikte: int, name: str) -> None:
-    """Spur für `tools/integrieren.py --nach-merge`: welche Fassungen der Treiber gemergt hat (im git-Verzeichnis des
-    Worktrees). Ohne git still nichts."""
+    """Spur für `tools/integrieren.py --nach-merge`: welche Fassungen der Treiber gemergt hat, je Pfad (im git-Verzeichnis
+    des Worktrees, `merge_stand.json`). Ohne git still nichts."""
     try:
         r = subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True)
         if r.returncode != 0:
             return
-        Path(r.stdout.strip(), "merge_stand.json").write_text(json.dumps(
-            {"pfad": name, "basis": _blob(texte[0]), "eigen": _blob(texte[1]), "andere": _blob(texte[2]),
-             "ergebnis": _blob(ergebnis), "konflikte": konflikte}, ensure_ascii=False) + "\n", encoding="utf-8")
+        datei = Path(r.stdout.strip(), "merge_stand.json")
+        try:
+            spur = json.loads(datei.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            spur = {}
+        if not isinstance(spur, dict) or "pfad" in spur:   # ältere Form: eine Spur für eine Datei
+            spur = {}
+        spur[name] = {"basis": _blob(texte[0]), "eigen": _blob(texte[1]), "andere": _blob(texte[2]),
+                      "ergebnis": _blob(ergebnis), "konflikte": konflikte}
+        datei.write_text(json.dumps(spur, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     except OSError:
         pass
 

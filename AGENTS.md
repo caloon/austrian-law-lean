@@ -76,7 +76,7 @@ Arbeitspakete entstehen aus **zwei Quellen**, die vor jedem neuen Zyklus geprüf
    * **`[NEU]` / `[NOVELLE]`** (neue Gesetze oder Novellen unmodellierter Materien) → wird nach
      Ring-Priorität bewertet und bei hoher Alltagsrelevanz in `PLAN.md` eingereiht.
 3. Jedes **Aktualisierungs-Arbeitspaket** umfasst zwingend:
-   * RIS-Text der neuen Fassung abrufen, Änderungen in das Lean-Modell einpflegen, `stand.json`
+   * RIS-Text der neuen Fassung abrufen, Änderungen in das Lean-Modell einpflegen, den Stand in `stand/`
      aktualisieren (`dokumentnummer` / `bekannt` / `notiz`).
    * **Änderungstest** in `AustrianLawLean/Aenderungen.lean` (Vorher/Nachher- oder Grenzfall-Satz),
      damit die Gesetzesänderung dauerhaft von CI und Lean-Kernel abgesichert ist.
@@ -100,7 +100,7 @@ prüfbar und aussagekräftig** ist:
      zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
      `AustrianLawLean/Pruefungen/`. Gibt ein Modul einen Prüfbericht als Text aus (`#eval IO.println (bericht …)`), bekommt es
      eine Seite „Ausprobieren“ (Abschnitt 3a unten).
-   * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
+   * Aktualisierung des Stands in `stand/` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
      `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
 3. **Archivierung erledigter Ringe in `plan-archiv/` (seit 11. 12. 2026):**
    * Sobald ein ganzer Ring oder ein abgeschlossener Themenblock vollständig erledigt ist (keine offenen
@@ -224,7 +224,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_ris.py
    python3 verify/test_richtlinien.py
    python3 verify/test_hoeflich.py
-   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand.json, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
+   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
    verify/check_seitengroesse.sh   # baut die Webseite ebenso und misst jede Seite in web/dist (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst einen fertigen Bau
@@ -237,7 +237,8 @@ prüfbar und aussagekräftig** ist:
    python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
    python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
    python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
-   python3 verify/test_merge_stand.py   # Merge-Treiber für stand.json (3d); läuft auch in verify/check_sources.sh
+   python3 verify/test_merge_stand.py   # Merge-Treiber für stand/*.json (3d); läuft auch in verify/check_sources.sh
+   python3 verify/test_stand_daten.py   # Laden/Speichern des Rechtsstands je Gesetz (tools/stand_daten.py, 3d); läuft auch in verify/check_sources.sh
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
@@ -249,10 +250,10 @@ prüfbar und aussagekräftig** ist:
      `art101`). Gibt es eine Bezeichnung im Gesetz mehrmals (Übergangsbestimmungen verschiedener Änderungsgesetze, etwa ABGB „Art. 10“ aus
      BGBl. Nr. 566/1983 und Nr. 136/1983), trägt der Schlüssel die Dokumentnummer: `10001622/art10@NOR12160107/z3/abs1` (offenesrecht.at
      hängt beim zweiten die letzten vier Ziffern an: `art10_0107`). Kanonisch ist `@NOR…` genau dann, wenn die Bezeichnung mehrdeutig ist
-     (die Gesamtfassung hat sie mehrmals oder stand.json kennt mehrere Dokumentnummern); ein mehrdeutiger Schlüssel ohne `@NOR…` ist ein
+     (die Gesamtfassung hat sie mehrmals oder stand/ kennt mehrere Dokumentnummern); ein mehrdeutiger Schlüssel ohne `@NOR…` ist ein
      Fehler. Der Text kommt immer aus dem Dokument dieser Dokumentnummer, nie aus einem anderen Artikel gleicher Nummer
      (`python3 tools/saetze.py ABGB art10@NOR12160107`). Alte Änderungsgesetze zählen in solchen Artikeln Ziffern: `z3/abs1/satz2`.
-     In stand.json sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
+     In stand/ sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
      Dokumentnummer, wenn dessen Text einer der gleich bezeichneten Bestimmungen der Gesamtfassung gleicht. Früher fälschlich als ältere
      Fassung gefaltete Einträge trennt `python3 tools/integrieren.py [--trocken] --entfalten`.
    * **Tags im Doc-Kommentar** einer Definition oder eines Satzes: `@key 10001622/p466b/abs1/satz2` (die Stelle ist hier modelliert) oder
@@ -274,17 +275,26 @@ prüfbar und aussagekräftig** ist:
      endet mit Exit 1. Übergangsbestimmungen aus Änderungsgesetzen werden je Gesetz zu `Uebergang<Jahr>` gruppiert; ihre Rechtsprechung
      steht als „nicht abgefragt“ mit Grund (das RIS führt sie nicht unter „ABGB Art. 10“; 0 Treffer hieße dort nichts). „§ 0“ (Titel mit
      Novellenliste, nicht hashbar) wird nicht angeboten. Kopf-Zitate stehen je Stelle (ohne „(Anm.: …)“), so dass `tools/zitate.py` sie findet.
-   * **stand.json-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
+   * **Stand-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
      für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
      `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.
-   * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (stand.json, Importe, Zeilen in `site/module.md`) zusätzlich als
+   * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (Stand in `stand/`, Importe, Zeilen in `site/module.md`) zusätzlich als
      `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
      mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
      geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
-   * **Merge-Treiber für stand.json (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon `tools/git_einrichten.sh`
+   * **Rechtsstand je Gesetz (`stand/`, seit 16. 12. 2026):** Statt eines `stand.json` liegt der Stand in `stand/`:
+     `kopf.json` (Stichtag `stand`, `geprueft`, `offen`, …), je Gesetz `<Kurz>-<Gesetzesnummer>.json` mit `land` (bei
+     Landesrecht; Gesetzesnummern der Länder sind nicht eindeutig), `gesetzesnummer` und den Listen `normen`, `judikatur`,
+     `abdeckung` dieses Gesetzes; Rechtsprechung ohne eindeutiges Gesetz steht in `judikatur-allgemein.json`. Die Einträge
+     haben dieselbe Form wie früher. Werkzeuge lesen und schreiben nur über `tools/stand_daten.py` (`laden`, `speichern`,
+     `text`, `laden_rev`); `speichern` legt jeden Eintrag in die Datei seines Gesetzes und schreibt nur geänderte Dateien.
+     `python3 tools/stand_daten.py pruefen` (auch in `verify/check_sources.sh`) prüft Format und Zuordnung, `ordnen`
+     verschiebt falsch abgelegte Einträge, `teilen` macht aus einem alten `stand.json` (etwa nach dem Merge eines Zweigs von
+     vor der Umstellung) wieder `stand/`, `zusammen` gibt den ganzen Stand als ein JSON aus.
+   * **Merge-Treiber für `stand/*.json` (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon `tools/git_einrichten.sh`
      aufrufen. Das gilt einmal für alle Worktrees. `--pruefen` zeigt, ob es eingerichtet ist; nach einer Änderung an
      `tools/merge_stand.py` erneut aufrufen; eine fremde `merge.stand.driver`-Einstellung ersetzt es nur mit `--erzwingen`.
-     Danach mergt git `stand.json` je Eintrag (`.gitattributes`: `merge=stand`). Schlüssel wie in `verify/test_ris.py`:
+     Danach mergt git jede Datei in `stand/` je Eintrag (`.gitattributes`: `stand/*.json merge=stand`). Schlüssel wie in `verify/test_ris.py`:
      (land, gesetzesnummer, art, nummer), bei mehrfach bezeichneten Artikeln mit Dokumentnummer; `judikatur` (norm,
      gericht), `abdeckung` (land, gesetzesnummer). Übernommen werden Änderungen nur einer Seite, neue Einträge beider Seiten
      und Löschungen; eine geänderte `art`/`nummer` bei gleicher Dokumentnummer gilt als derselbe Eintrag. Ändern beide Seiten
@@ -294,13 +304,13 @@ prüfbar und aussagekräftig** ist:
      - `stand` und `geprueft` im Kopf mit dem späteren Datum;
      - `hash`, `hash_art` und `hash_stand` nur gemeinsam von einer Seite (bei gleichem `hash` der spätere `hash_stand`).
      Alles andere, was beide Seiten verschieden ändern, ist ein **echter Konflikt**, ebenso gelöscht gegen geändert. Dann
-     gibt es eine Meldung mit Eintrag und allen drei Werten, Marker in der Datei, und git zeigt `stand.json` als Konflikt:
-     beide Werte gegen das RIS prüfen, von Hand lösen, `git add stand.json`. Kann der Treiber nicht je Eintrag mergen (kein
+     gibt es eine Meldung mit Eintrag und allen drei Werten, Marker in der Datei, und git zeigt die Datei in `stand/` als Konflikt:
+     beide Werte gegen das RIS prüfen, von Hand lösen, `git add stand/<Datei>`. Kann der Treiber nicht je Eintrag mergen (kein
      gültiges JSON, doppelter Schlüssel), fällt er auf den Textmerge zurück, endet aber immer mit Konflikt: Ergebnis prüfen
      (`python3 verify/test_ris.py`), dann `git add`.
      Ohne Einrichtung nimmt git den Textmerge: Konflikte, im schlimmsten Fall still vertauschte Felder.
-     `--nach-merge` behält `stand.json` aus dem Merge, wenn der Treiber nachweislich diesen Merge gemacht hat (Spur
-     `merge_stand.json` im git-Verzeichnis) oder nur eine Seite die Datei geändert hat. Dann gehen auch Änderungen der
+     `--nach-merge` behält `stand/` aus dem Merge, wenn der Treiber nachweislich jede von beiden Seiten geänderte Datei gemergt hat (Spur
+     `merge_stand.json` im git-Verzeichnis) oder nur eine Seite sie geändert hat. Dann gehen auch Änderungen der
      anderen Seite ohne Übergabe nicht verloren, etwa neue Hashes, und neu erzeugt werden nur `AustrianLawLean.lean` und
      `site/module.md`. Bei einem Konflikt des Treibers bricht `--nach-merge` ohne Änderung ab. Nach einem Textmerge warnt
      es und nimmt die alte Regel (HEAD plus Übergaben).
@@ -399,7 +409,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
-   (stand.json, Importe, Tabelle der Module in `site/module.md`; für Pakete aus Zweigen die Übergabedateien in `uebergaben/`, 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
+   (Stand in `stand/`, Importe, Tabelle der Module in `site/module.md`; für Pakete aus Zweigen die Übergabedateien in `uebergaben/`, 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
    (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und
@@ -492,7 +502,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 11a. **Karte „Wie weit ist das Projekt?“** (seit 9. 12. 2026): `site/umfang.json` ist die Zählung der geltenden RIS-Dokumente je
    Gesetz (`python3 tools/ris_umfang.py zaehlen`, rund 2700 Abfragen, 15 bis 30 Minuten, dann `aggregieren`; nur gelegentlich
    erneuern, etwa zu jedem Release). Die Zeichnung (`site/umfang.svg` für das README, die interaktive Seite
-   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand.json`; nach größeren Ergänzungen
+   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand/`; nach größeren Ergänzungen
    `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
 11. **Papers** (seit 6. 12. 2026). Zwei Arten, LaTeX (KOMA `scrartcl`, Libertinus); der technische Bericht erscheint seit
    11. 12. 2026 **nur auf Englisch** (Haralds Vorgabe: internationales Publikum, die deutsche Fassung ist entfallen;

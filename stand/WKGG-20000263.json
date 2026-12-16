@@ -1,0 +1,120 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000263",
+  "normen": [
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017500",
+      "hash": "sha256:867ddee81441cb353de782517dc85f86810f74f7ce97dc803e6203c0c9fe2e15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LWI40013484",
+      "hash": "sha256:f68889ade7af1531208540e54b0529c612e57f9b2d6e05836ab15214f6544041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean",
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LWI40015685",
+      "hash": "sha256:e7cac29635fa2704fb749bdd3f440690c703289594427ffe494ed60d5be2ae38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LWI40016940",
+      "hash": "sha256:2cd86c97d5cac027c33e9241a97c80c62749d266108a33afa3bd7a5f83d3a637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015677",
+      "hash": "sha256:3183fbab09ca7c6233e01cb030406bdefd47a8f68ec5da9713cc3a17ca7fbdb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean",
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LWI40016942",
+      "hash": "sha256:689ff9ac294c7f494c23f7b0744928a2b88241510f764b8d198ae952e4aa8222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40015683",
+      "hash": "sha256:b79734693558279fadc3a49b52459db7d7cce501c687b1cba4c2371f5898012c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40004978",
+      "hash": "sha256:24ca05f58ef577b2ca974c3d642da6cbf7585b9f469c91f6f952114d4ce49954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    }
+  ]
+}

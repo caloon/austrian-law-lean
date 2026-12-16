@@ -1,0 +1,418 @@
+{
+  "gesetzesnummer": "20011654",
+  "normen": [
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40237864",
+      "hash": "sha256:51d163668ab39fc5ac05505244d372e85a1d4e4534e77eb2cd3e76cf02b86b95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Zwingend.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40279639",
+      "hash": "sha256:9578249256f4daa2125c1f33751840ecb76f8dca13dce39f76fcdcb02f881692",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR40237871"
+      ],
+      "notiz": "Altfassung NOR40237871 (bis 2026-09-30) als Vorher-Vergleich in Aenderungen.lean zitiert; Neufassung NOR40279639 ab 2026-10-01 (§ 29 Abs 4 VGG, NOR40279642).",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40237872",
+      "hash": "sha256:f5292f68cc9a5724b7efeac916589cf0486189219e184138aedd061ccc151311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279640",
+      "hash": "sha256:a495e6968d99de4d70e245069fe0bf5a56de181fb89b5f64477e844435e77803",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ],
+      "historisch": [
+        "NOR40237873"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40237889",
+      "hash": "sha256:d037babdea17aaa0aa7afb681fd339c5a236e91ccb2f71b8f27cd8f104bbe783",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40279642",
+      "hash": "sha256:df0ffd340d868fb7d4c3d8419940a7256c0e32d5d6f7806330770d0aa6ce324c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40237862",
+      "hash": "sha256:80dbb36d53f71f694af6d2dbbfd7f1c5f1d55669eb844df0bf9b7d123e22f253",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/GemischterZweck.lean",
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ],
+      "notiz": "nur Abs 1 erwähnt (Verweis auf § 1 KSchG)"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40279638",
+      "hash": "sha256:4e41a702fbd1490609013c57cdfa34d74c84216a96b150b57d09d86aa1d3de7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ],
+      "notiz": "Abs 1 bis 3; ab 2026-10-01 (Abs 2 Z 5 mit „Reparierbarkeit“); Altfassung NOR40237867",
+      "historisch": [
+        "NOR40237867"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40237868",
+      "hash": "sha256:9f003474557255145c8d6fcc53fe45df9e6683155a6c2767a65d806e2bde17ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ],
+      "notiz": "Aktualisierungspflicht"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40237870",
+      "hash": "sha256:cbf45b8ae5b16730e72768adecde849bb0be31c7edde80a2534df7b47ec4fbfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ],
+      "notiz": "Anwendungsbereich 2. Abschnitt"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40279641",
+      "hash": "sha256:4a8c7d0bc931a1b5f4f8d7902ca42071c1e5508ba31b59af38426808f681ac27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Abs 1a und 2 Satz 2 ab 2026-10-01; Altfassung NOR40237874",
+      "historisch": [
+        "NOR40237874"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40237875",
+      "hash": "sha256:4d14505a43abadf55833eef31eeccb4c161863c7ea62c2b804ec82ba1c155e96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Preisminderung nach Wertverhältnis"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40237876",
+      "hash": "sha256:99380c141ca26af5c9be1852c1bea8f1833e231d7aea3055c23ec8d44399f710",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ],
+      "notiz": "Vertragsauflösung beim Warenkauf"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40237877",
+      "hash": "sha256:5d7b3947629781cbf0a7a6ff13ac7588adefb212bd916f03a578bd83ae01fca9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ],
+      "notiz": "Anwendungsbereich 3. Abschnitt"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40237879",
+      "hash": "sha256:c97596304dc864dbf66c04892165b59293eaa1e0fb0924d11cb0358ed5961762",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Gewährleistungsfrist digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40237880",
+      "hash": "sha256:65bf4edca067c52f9fefef217f18af78cff03846f47de13779ed705bb6b1cc6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Vermutung und Beweislast digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40237881",
+      "hash": "sha256:5642139b5b4495efeb4dd9ea61fc6ee624804811afb9037cb689ea9472d0b43c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Rechte aus der Gewährleistung digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40237883",
+      "hash": "sha256:280a098bea1a59b592c78136241b1f1183dbdcbb5efe198550fce4f27e22920e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Preisminderung digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40237885",
+      "hash": "sha256:68641a76aeba66643970e235ac57d59e223fa94ac7fc72668e84c3ee16efcb09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Pflichten des Unternehmers bei Vertragsauflösung"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40237887",
+      "hash": "sha256:92f7e71485513a4909d23fad43bb6aad13ede459da6f773c28279eb152a5d4d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ],
+      "notiz": "Rückzahlung binnen 14 Tagen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40237888",
+      "hash": "sha256:f7153ebd3c3d0a2559e0f918ee94fa7a7e9b05aefa2e3dc2a82c22665c240ba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Änderung der digitalen Leistung"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VGG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19901010_OGH0002_0020OB00535_9000000_001@2026-12-10",
+        "JJR_19800612_OGH0002_0070OB00562_8000000_001@2026-12-10"
+      ],
+      "norm": "VGG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ],
+      "notiz": "RS0018547, RS0018070: alte Rechtssätze zum ABGB (§§ 922, 923), im RIS neu mit VGG § 6 verschlagwortet (8Ob29/26m, Entscheidungstext noch nicht im RIS); im Kopf von VGG/Mangel.lean vermerkt, Modell unverändert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ]
+    }
+  ]
+}
