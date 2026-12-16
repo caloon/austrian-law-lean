@@ -45,6 +45,7 @@ Keine. Abfragen und Ergebnis stehen im Kopf von `LandesAbg/Windkraft.lean` („R
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: Allaussagen zu `LandesAbg/Windkraft` (§ 22e Bgld. RPG 2019, Verordnung zur Bemessungsgrundlage): Staffel der Altanlagen (monoton, scharf am fünften Jahr), Rundung der erhöhten Beträge, Jahresabgabe je Megawatt, Teilung zwischen Gemeinde und Land 2025, erste Fälligkeit, Schuldner; keine Rechtsprechung | `staffel_monoton`, `staffel_scharf`, `bestand_ab_fuenf_gleich_neu`, `bestand_nie_mehr_als_neu`, `betrag_abgerundet`, `neu_ueber_hoechstbetrag`, `betrag_gelesen_gdw`, `jahresabgabe_ganze_megawatt`, `jahresabgabe_je_megawatt`, `jahresabgabe_bestand_le_neu`, `verteilung_2025_ganze_megawatt`, `land_mehr_als_gemeinde`, `erstfaelligkeit_drei_monate`, `erstfaelligkeit_folgejahr_gdw`, `schuldner_frueherer_gdw`
 
 namespace AustrianLawLean.LandesAbg.WindkraftAllaussagen
 
