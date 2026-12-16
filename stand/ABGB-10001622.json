@@ -224,6 +224,7 @@
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
@@ -18610,7 +18611,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
-        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean"
       ]
     },
     {
@@ -18626,7 +18628,8 @@
       "norm": "ABGB §1495",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean"
       ]
     },
     {
