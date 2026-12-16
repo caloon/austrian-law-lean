@@ -27,8 +27,9 @@ Frist (mit dem Ende der Frist als Datum). Das Ergebnis ist als Text lesbar (`ber
 
 Eine Hausverwaltung GmbH (Unternehmerin) vermietet am 1. März 2026 einer Verbraucherin eine Wohnung im
 Gründerzeithaus in Wien (Baubewilligung 1890, Top 12, 60 m², Kategorie A, Vollanwendungsbereich). Das
-Formular hat fünfzehn Klauseln (`formularText`); vierzehn Befunde ergeben sich aus zwölf der fünfzehn
-Klauseln (`beispiel_maengel`): ein zu hoher Zins, eine Befristung von nur 48 Monaten mit 24 Monaten
+Formular hat dreizehn Klauseln mit Feld im Wert (`formularText`; die Nummern 1 bis 12 und 14 folgen dem ursprünglichen
+Formular mit fünfzehn Klauseln, die harmlosen Klauseln 13 und 15 haben kein Feld und stehen nicht im Text); vierzehn
+Befunde ergeben sich aus zwölf der dreizehn Klauseln (`beispiel_maengel`): ein zu hoher Zins, eine Befristung von nur 48 Monaten mit 24 Monaten
 Kündigungsverzicht der Mieterin, eine Kündigung der Vermieterin ohne Grund, eine unverzinste Kaution, eine
 einseitige Wertsicherung, eine Reparaturrücklage unter den Betriebskosten, Therme, Ausmalen,
 Vertragserrichtung, Zinsminderungsverzicht, eine Ablöse von 4500 Euro für Möbel mit 1800 Euro Zeitwert und
@@ -1993,7 +1994,8 @@ def formularNummern : List (Klauselart × Nat) :=
    (.zinsminderung, 11), (.abloese, 12), (.transparenz, 14)]
 
 /-- **Das Formular mit Mängeln:** Eine Hausverwaltung GmbH (Unternehmerin) vermietet einer Verbraucherin
-    eine Altbauwohnung in Wien am 1. März 2026; ein Formular mit fünfzehn Klauseln, vierzehn Mängeln.
+    eine Altbauwohnung in Wien am 1. März 2026; ein Formular mit dreizehn Klauseln (Nummern 1 bis 12 und 14; die
+    harmlosen Klauseln 13 und 15 des ursprünglichen Formulars haben kein Feld im Wert), vierzehn Mängeln.
     Angenommen (Wertungen des Prüfers, mit `ja` entschieden): Klausel 14 ist intransparent (§ 6 Abs 3 KSchG,
     `intransparent := .ja`) und die starre Ausmalpflicht in Klausel 9 benachteiligt gröblich (§ 879 Abs 3 ABGB,
     `ausmalenGroeblich := .ja`). -/
@@ -2018,26 +2020,234 @@ def beispielVertrag : Vertrag :=
     wertungen := { intransparent := .ja, ausmalenGroeblich := .ja }
     nummern := formularNummern }
 
-/-- Das Formular als Text, wie die Vertragsparteien es lesen. -/
-def formularText : String :=
+/-- Ein Datum mit ausgeschriebenem Monat (österreichisch „1. Jänner 2026“, „1. März 2026“). -/
+def datumTextLang (d : Datum) : String :=
+  let monate := ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+    "November", "Dezember"]
+  let monat := if 1 ≤ d.monat then (monate[d.monat - 1]?).getD (toString d.monat) else toString d.monat
+  s!"{d.tag}. {monat} {d.jahr}"
+
+/-- Eine Wertung als Text (`ja`, `nein`, `offen`). -/
+def wertungText : Wertung.Wertung → String
+  | .ja => "ja"
+  | .nein => "nein"
+  | .offen => "offen"
+
+/-- Einordnung der Ausmalpflicht samt Wertung, so wie `ausmalenOffen` und der Prüfer sie unterscheiden. -/
+inductive AusmalenStatus where
+  /-- Mietgegenstand nicht von der Prüfung erfasst (keine Wohnung oder Anwendungsbereich offen). -/
+  | nichtGeprueft
+  /-- Keine Ausmalpflicht oder nur Haftung für übermäßige Abnutzung. -/
+  | nichtStarr
+  /-- Starre Ausmalpflicht, aber kein Vertragsformblatt (§ 879 Abs 3 ABGB nicht anwendbar). -/
+  | keinFormblatt
+  /-- Starre Ausmalpflicht im Formblatt, als gröblich benachteiligend gewertet. -/
+  | groeblichJa
+  /-- Starre Ausmalpflicht im Formblatt, als nicht gröblich benachteiligend gewertet. -/
+  | groeblichNein
+  /-- Starre Ausmalpflicht im Formblatt, Gröblichkeit offen. -/
+  | groeblichOffen
+  deriving DecidableEq, Repr
+
+/-- Die Einordnung der Ausmalpflicht aus denselben Feldern wie `ausmalenOffen`. -/
+def ausmalenStatus (v : Vertrag) : AusmalenStatus :=
+  if !(v.objekt.wohnung && (zuP2 v).isSome) then .nichtGeprueft
+  else if !v.ausmalen.starr then .nichtStarr
+  else if !v.formblatt then .keinFormblatt
+  else match v.wertungen.ausmalenGroeblich with
+    | .ja => .groeblichJa
+    | .nein => .groeblichNein
+    | .offen => .groeblichOffen
+
+/-- Text und Prüfer ordnen die offene Gröblichkeitswertung der Ausmalpflicht für jeden Vertrag gleich ein. -/
+theorem ausmalenStatus_offen (v : Vertrag) :
+    (ausmalenStatus v == .groeblichOffen) = ausmalenOffen v := by
+  unfold ausmalenStatus ausmalenOffen
+  cases v.objekt.wohnung <;> cases (zuP2 v).isSome <;>
+    cases v.ausmalen.starr <;> cases v.formblatt <;>
+    cases v.wertungen.ausmalenGroeblich <;> simp
+
+/-- Ein Kostenposten als lesbarer Name. -/
+def Kostenposten.text : Kostenposten → String
+  | .wasser => "Wasser"
+  | .messgeraete => "Messgeräte"
+  | .rauchfangKanalUnrat => "Rauchfangkehrung/Kanal/Müll"
+  | .beleuchtung => "Beleuchtung"
+  | .feuerversicherung => "Feuerversicherung"
+  | .haftpflichtLeitungswasser => "Haftpflicht- und Leitungswasserversicherung"
+  | .andereVersicherung => "andere Versicherung"
+  | .verwaltung => "Verwaltung"
+  | .hausbetreuung => "Hausbetreuung"
+  | .oeffentlicheAbgaben => "öffentliche Abgaben"
+  | .reparaturruecklage => "Reparaturrücklage"
+  | .instandhaltungHaus => "Instandhaltung des Hauses"
+  | .sonstige s => s
+
+/-- Ja oder nein als Text. -/
+def jaNein (b : Bool) : String := if b then "ja" else "nein"
+
+/-- Eine Monatszahl mit richtiger Einzahl oder Mehrzahl („1 Monat“, „24 Monate“). -/
+def monateText (n : Nat) : String := s!"{n} {if n == 1 then "Monat" else "Monate"}"
+
+/-- Wie der Mietgegenstand entstanden ist (§ 1 Abs 4 Z 2, 2a MRG), in Worten. -/
+def entstehungText : MRG.Anwendungsbereich.Entstehung → String
+  | .imGebaeude => "im Gebäude selbst"
+  | .dachbodenausbauOderAufbau => "durch Dachbodenausbau oder Aufbau"
+  | .dachbodenMitAusbauabrede => "unausgebauter Dachboden mit Ausbauabrede"
+  | .zubau => "durch Zubau"
+
+/-- Die Tatsachen zum Mietgegenstand, alle Felder von `MRG.Anwendungsbereich.Objekt` (die `bereich` liest). -/
+def objektText (o : MRG.Anwendungsbereich.Objekt) : String :=
+  let befristet := match o.befristetMonate with
+    | some m => s!"Befristung nach Abs 2 Z 3: {monateText m}"
+    | none => "keine Befristung nach Abs 2 Z 3"
+  s!"Mietgegenstand (§ 1 MRG): Raummiete {jaNein o.raummiete}; Wohnung {jaNein o.wohnung}; " ++
+  s!"im Betrieb eines Beherbergungs-, Garagierungs- oder ähnlichen Unternehmens vermietet {jaNein o.betriebsRaum} (Abs 2 Z 1); " ++
+  s!"sozialpädagogisch betreutes Wohnen {jaNein o.karitativ} (Z 1a); Dienstwohnung {jaNein o.dienstwohnung} (Z 2); " ++
+  s!"{befristet}; Kategorie A oder B {jaNein o.kategorieAB}; berufsbedingte Zweitwohnung {jaNein o.berufszweitwohnung}; " ++
+  s!"Freizeit-Zweitwohnung {jaNein o.freizeitzweitwohnung} (Z 4); gewöhnlicher Aufenthalt anderswo {jaNein o.gewoehnlicherAufenthaltAnderswo}; " ++
+  s!"{o.selbstaendigeObjekte} selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung {jaNein o.gemeinnuetzigeBauvereinigung} (Abs 3); " ++
+  s!"Baubewilligung des Gebäudes {datumTextLang o.baubewilligungGebaeude}; öffentliche Mittel {jaNein o.oeffentlicheMittel}; " ++
+  s!"entstanden {entstehungText o.entstehung}; Baubewilligung des Ausbaus {datumTextLang o.baubewilligungAusbau}; " ++
+  s!"Wohnungseigentum {jaNein o.wohnungseigentum}; Wirtschaftspark {jaNein o.wirtschaftspark} (Abs 5)."
+
+/-- Die Angaben zur Ausstattung (§ 15a MRG), alle Felder von `MRG.Mietzins.Ausstattung`. -/
+def ausstattungText (a : MRG.Mietzins.Ausstattung) : String :=
+  s!"Ausstattung (§ 15a MRG): Nutzfläche {a.nutzflaecheM2} m²; brauchbar {jaNein a.brauchbar}; Standardräume {jaNein a.standardRaeume}; " ++
+  s!"Heizung {jaNein a.heizung}; Warmwasser {jaNein a.warmwasser}; Wasser im Inneren {jaNein a.wasserImInneren}; " ++
+  s!"Klosett im Inneren {jaNein a.wcImInneren}; Wasser und Klosett brauchbar {jaNein a.wasserWcBrauchbar}."
+
+/-- Die Fälle der freien Zinsvereinbarung (§ 16 Abs 1 MRG), alle Felder von `MRG.Mietzins.Abs1Lage`. -/
+def abs1Text (l : MRG.Mietzins.Abs1Lage) : String :=
+  s!"Freie Zinsvereinbarung (§ 16 Abs 1 MRG): nicht zu Wohnzwecken {jaNein l.nichtWohnzweck} (Z 1); Neubau nach 1945 {jaNein l.neubauNach1945} (Z 2); " ++
+  s!"Denkmalschutz mit Eigenmitteln {jaNein l.denkmalMitEigenmitteln} (Z 3); binnen sechs Monaten neu vermietet {jaNein l.neuvermietet6Monate} (Z 4); " ++
+  s!"spätere schriftliche Vereinbarung {jaNein l.spaetereSchriftlicheVereinbarung} (Z 5)."
+
+/-- Die Zu- und Abschläge (§ 16 Abs 2 bis 4 MRG, je Quadratmeter und Monat), alle Felder von `MRG.Mietzins.Zuschlaege`. -/
+def zuschlaegeText (z : MRG.Mietzins.Zuschlaege) : String :=
+  s!"Zu- und Abschläge je m² (§ 16 Abs 2 bis 4 MRG): sonstige Zuschläge {euro z.sonstigeZuschlaege}; sonstige Abschläge {euro z.sonstigeAbschlaege}; " ++
+  s!"Lagezuschlag begehrt {euro z.lagezuschlagBegehrt}; Lageabstrich {euro z.lageabstrich}; " ++
+  s!"Lage besser als durchschnittlich {jaNein z.lageBesserAlsDurchschnitt}; Umstände schriftlich bekanntgegeben {jaNein z.lageSchriftlichBekanntgegeben}; " ++
+  s!"Differenz der Grundkostenanteile {euro z.grundkostenDifferenz}."
+
+/-- Die Höchstbeträge der Kategorie D (§ 16 Abs 5 MRG), beide Felder von `MRG.Mietzins.KategorieD`. -/
+def katDText (d : MRG.Mietzins.KategorieD) : String :=
+  s!"Kategorie D (§ 16 Abs 5 MRG), Höchstbetrag je m²: unbrauchbar {euro d.grundbetrag}, brauchbar {euro d.brauchbarBetrag}."
+
+/-- Eine Ablösevereinbarung als Text (alle relevanten Felder samt Wertungen). -/
+def abloeseText (a : MRG.Abloese.Vereinbarung) : String :=
+  match a.art with
+  | .uebernahmeAbloese =>
+      s!"Übernahmeablöse {euro a.leistung} (Gegenleistung {euro a.gegenleistung}, Übersiedlungskosten {euro a.uebersiedlungskosten}, § 10-Ersatz {euro a.ersatzNachParagraph10})"
+  | .kuendigungsgrundVerzicht =>
+      s!"Entgelt für Kündigungsgrundverzicht {euro a.leistung} (bei Abschluss für Z 4/6: {if a.beiAbschlussFuerZ4oderZ6 then "ja" else "nein"}, Umstände nachgewiesen: {if a.umstaendeNachgewiesen then "ja" else "nein"}, Monatsmietzins {euro a.hauptmietzinsMonat})"
+  | .vermittlungsentgelt =>
+      s!"Vermittlungsentgelt {euro a.leistung} (offenbar übermäßig: {wertungText a.offenbarUebermaessig})"
+  | .auftragsvermittlung =>
+      s!"Auftragsvermittlungsentgelt {euro a.leistung}"
+  | .sittenwidrigeLeistung =>
+      s!"sonstige Leistung {euro a.leistung} (gegen die guten Sitten: {wertungText a.gegenDieGutenSitten})"
+
+/-- Das Formular als Text, erzeugt direkt aus den Feldern von `Vertrag` (Issue #903). Jedes Feld, das die Prüfung
+    liest, kommt im Text vor; die Ausmalpflicht verwendet dieselbe Einordnung wie `ausmalenOffen`
+    (`ausmalenStatus_offen`). -/
+def formularText (titel : String) (v : Vertrag) : String :=
+  let mietobjektText :=
+    match v.mietobjekt with
+    | some s => s!"{s}"
+    | none => "nicht angegeben"
+  let zinsText :=
+    let miete := match v.zins.mietzinsCent with | some c => s!"{euro c} monatlich netto" | none => "nicht angegeben"
+    let rw := match v.zins.richtwertCent with | some c => s!"Richtwert {euro c}/m²" | none => "ohne Richtwertangabe"
+    let lage :=
+      if v.zins.zuschlaege.lagezuschlagBegehrt == 0 then "ohne Lagezuschlag"
+      else s!"Lagezuschlag {euro v.zins.zuschlaege.lagezuschlagBegehrt}/m² (" ++
+           (if v.zins.zuschlaege.lageSchriftlichBekanntgegeben then "schriftlich bekanntgegeben" else "nicht schriftlich bekanntgegeben") ++ ")"
+    let unbefr :=
+      match v.zins.unbefristeterZinsAusgewiesenCent with
+      | some c => s!"unbefristeter Zins ausgewiesen: {euro c}"
+      | none => "unbefristeter Zins nicht ausgewiesen"
+    s!"{miete} ({v.zins.ausstattung.nutzflaecheM2} m², {rw}, {lage}, {unbefr})."
+  let dauerText :=
+    match v.dauer with
+    | none => "nicht angegeben."
+    | some .unbefristet => "unbefristet."
+    | some (.befristet m schr verz frist) =>
+        s!"befristet auf {monateText m} ({if schr then "schriftlich" else "nicht schriftlich"}); Kündigungsverzicht der Mieterin {monateText verz}, Kündigungsfrist {monateText frist}."
+  let kuendText :=
+    if v.vermieterKuendigtOhneGrund then "Die Vermieterin kann den Vertrag jederzeit ohne Angabe von Gründen kündigen."
+    else "Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG)."
+  let kautionText :=
+    match v.kaution with
+    | none => "keine Kaution vereinbart."
+    | some k =>
+        let anl := match k.veranlagung with
+          | .fruchtbringendMitZinsen => "fruchtbringend veranlagt mit Zinsen"
+          | .unverzinst => "unverzinst"
+        s!"{euro k.betragCent}, {anl}."
+  let wsText :=
+    match v.wertsicherung with
+    | .keine => "keine Wertsicherung vereinbart."
+    | .gesetzlichesModell => "Wertsicherung nach dem gesetzlichen Modell (§ 1 Abs 2 MieWeG)."
+    | .vertraglichAbweichend => "vertraglich abweichende Wertsicherung."
+    | .nurNachOben => "Der Zins erhöht sich mit dem Verbraucherpreisindex, er sinkt nie."
+  let bkText :=
+    if v.betriebskosten.isEmpty then "keine Betriebskosten aufgelistet."
+    else s!"{v.betriebskosten.length} Posten: " ++ String.intercalate ", " (v.betriebskosten.map Kostenposten.text) ++ "."
+  let thermeText :=
+    if v.thermeAufMieter then "Die Erhaltung der mitvermieteten Gastherme trägt die Mieterin."
+    else "Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG)."
+  let ausmalenText :=
+    let klausel := match v.ausmalen with
+      | .keine => "Keine Ausmalpflicht vereinbart"
+      | .uebermaessigeAbnutzung => "Haftung nur für übermäßige Abnutzung"
+      | .pauschalBeiRueckgabe => "Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen"
+      | .regelmaessigWaehrendMiete m => s!"Die Mieterin hat die Wände alle {monateText m} auszumalen"
+    let status := match ausmalenStatus v with
+      | .nichtGeprueft => " (nicht im Prüfbereich)"
+      | .nichtStarr => ""
+      | .keinFormblatt => " (kein Formblatt)"
+      | .groeblichJa => " (Wertung gröblich benachteiligend: ja)"
+      | .groeblichNein => " (Wertung gröblich benachteiligend: nein)"
+      | .groeblichOffen => " (Wertung gröblich benachteiligend: offen)"
+    klausel ++ status ++ "."
+  let errichtungText :=
+    if v.vertragserrichtungCent == 0 then "Die Mieterin trägt keine Kosten der Vertragserrichtung."
+    else s!"Die Mieterin trägt die Kosten der Vertragserrichtung ({euro v.vertragserrichtungCent})."
+  let zmText :=
+    if v.verzichtZinsminderung then "Die Mieterin verzichtet auf Zinsminderung bei Unbrauchbarkeit."
+    else "Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt."
+  let abloesenText :=
+    if v.abloesen.isEmpty then "Keine Ablösevereinbarung."
+    else s!"{v.abloesen.length} {if v.abloesen.length == 1 then "Vereinbarung" else "Vereinbarungen"}: " ++
+         String.intercalate "; " (v.abloesen.map abloeseText) ++ "."
+  let transpText :=
+    s!"Formblattklauseln: {if v.formblatt then "Vertragsformblatt/AGB" else "Einzelvertrag"}; Transparenz-Wertung (intransparent): {wertungText v.wertungen.intransparent}."
   String.intercalate "\n"
-    ["MIETVERTRAG (erfundenes Formular, Wien, am 1. März 2026)",
-     "Vermieterin: Hausverwaltung Musterhaus GmbH (Unternehmerin). Mieterin: Verbraucherin.",
-     "1. Mietgegenstand: Wien, Top 12, 60 m², Gründerzeithaus (Baubewilligung 1890).",
-     "2. Hauptmietzins: 680,00 Euro monatlich netto (Richtwert, Lagezuschlag 3,00 Euro je m² ausgewiesen).",
-     "3. Dauer: befristet auf 48 Monate; die Mieterin verzichtet 24 Monate auf ihr Kündigungsrecht (Frist 3 Monate).",
-     "4. Die Vermieterin kann den Vertrag jederzeit ohne Angabe von Gründen kündigen.",
-     "5. Kaution: 2.040,00 Euro (drei Monatsmieten), auf dem Girokonto der Vermieterin, unverzinst.",
-     "6. Wertsicherung: Der Zins erhöht sich mit dem Verbraucherpreisindex, er sinkt nie.",
-     "7. Betriebskosten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, Abgaben und eine Reparaturrücklage.",
-     "8. Die Erhaltung der mitvermieteten Gastherme trägt die Mieterin.",
-     "9. Die Mieterin hat bei Rückgabe die Wände auszumalen.",
-     "10. Die Mieterin trägt die Kosten der Vertragserrichtung (480,00 Euro).",
-     "11. Die Mieterin verzichtet auf Zinsminderung bei Unbrauchbarkeit.",
-     "12. Die Mieterin zahlt der Vormieterin 4.500,00 Euro für die Einbauküche (Zeitwert 1.800,00 Euro, Übersiedlung 300,00 Euro).",
-     "13. Die Betriebskosten werden jährlich bis 30. Juni abgerechnet; Einsicht in die Belege wird gewährt.",
-     "14. Die Mieterin trägt alle sonstigen Aufwendungen, die mit dem Gebrauch in Zusammenhang stehen.",
-     "15. Änderungen bedürfen der Schriftform; Gerichtsstand ist Wien."]
+    [s!"MIETVERTRAG ({titel}, am {datumTextLang v.abschluss})",
+     s!"Parteien: Vermieterin {if v.vermieterUnternehmer then "Unternehmerin" else "keine Unternehmerin"}, Mieterin {if v.mieterVerbraucher then "Verbraucherin" else "keine Verbraucherin"}. Anwendungsbereich: {bereichText (bereich v)} ({if v.objekt.wohnung then "Wohnung" else "keine Wohnung"}).",
+     objektText v.objekt,
+     s!"1. Mietgegenstand: {mietobjektText}.",
+     s!"2. Hauptmietzins: {zinsText}",
+     ausstattungText v.zins.ausstattung,
+     abs1Text v.zins.abs1,
+     zuschlaegeText v.zins.zuschlaege,
+     katDText v.zins.katD,
+     s!"3. Dauer: {dauerText}",
+     s!"4. Kündigung: {kuendText}",
+     s!"5. Kaution: {kautionText}",
+     s!"6. Wertsicherung: {wsText}",
+     s!"7. Betriebskosten: {bkText}",
+     s!"8. Erhaltung: {thermeText}",
+     s!"9. Ausmalen: {ausmalenText}",
+     s!"10. Vertragserrichtung: {errichtungText}",
+     s!"11. Zinsminderung: {zmText}",
+     s!"12. Ablöse: {abloesenText}",
+     s!"14. Transparenz: {transpText}"]
+
+/-- Ein Dokumenttext mit Überschrift für die Ausgabe, die nur der Schnappschuss prüft (nicht die Webseite). -/
+def zusatzText (titel : String) (v : Vertrag) : String :=
+  s!"ZUSATZ-SCHNAPPSCHUSS: {titel}\n{formularText titel v}"
 
 /-- **Der zulässige Mustervertrag:** gleicher Sachverhalt, aber fünf Jahre befristet, zulässige Klauseln.
     Angenommen (Wertung des Prüfers, mit `nein` entschieden): Die Formblattklauseln sind transparent (§ 6 Abs 3 KSchG,
@@ -2059,11 +2269,32 @@ def musterVertrag : Vertrag :=
     wertungen := { intransparent := .nein }
     nummern := formularNummern }
 
-#eval IO.println formularText
+#eval IO.println (formularText "erfundenes Formular, Wien" beispielVertrag)
 #eval IO.println (bericht "Mietvertrag Top 12 mit Mängeln (Beispielvertrag)" beispielVertrag)
 #eval IO.println (bericht "Mustervertrag Top 12 (zulässig)" musterVertrag)
 #eval IO.println (bericht "Beispielvertrag, Abschluss am 31. 12. 2025 (alte Rechtslage)"
   { beispielVertrag with abschluss := ⟨2025, 12, 31⟩ })
+
+-- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
+-- die Zweige von `formularText` im Schnappschuss fest.
+#eval IO.println (zusatzText "Mustervertrag (zulässig)" musterVertrag)
+#eval IO.println (zusatzText "Einzelvertrag, starre Ausmalintervalle, Kündigungsgrundverzicht, Zweitwohnung"
+  { musterVertrag with
+      formblatt := false, ausmalen := .regelmaessigWaehrendMiete 1,
+      dauer := some (.befristet 36 true 1 1),
+      objekt := { befristetMonate := some 6, kategorieAB := true, entstehung := .zubau, wirtschaftspark := true },
+      abloesen := [{ art := .kuendigungsgrundVerzicht, leistung := 200000, beiAbschlussFuerZ4oderZ6 := true,
+                     hauptmietzinsMonat := 47500 }] })
+#eval IO.println (zusatzText "Unbefristet, ohne Kaution/Ablöse, offene Wertungen"
+  { musterVertrag with
+      abschluss := ⟨2026, 1, 15⟩, vermieterUnternehmer := false, dauer := some .unbefristet,
+      kaution := none, wertsicherung := .keine, betriebskosten := [], ausmalen := .pauschalBeiRueckgabe,
+      abloesen := [], wertungen := {} })
+#eval IO.println (zusatzText "Fehlende Pflichtangaben und offene Vermittlungsablöse"
+  { musterVertrag with
+      mietobjekt := none, dauer := none,
+      zins := { musterVertrag.zins with mietzinsCent := none, richtwertCent := none, unbefristeterZinsAusgewiesenCent := none },
+      abloesen := [{ art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := .offen }] })
 
 /-! ## Die Beispiele als Theoreme -/
 
