@@ -718,18 +718,85 @@ theorem gegenbeispiel_nur_ustg :
 
 /-! ## Formular und Berichte der Webseite -/
 
-/-- Die Musterrechnung als Text, wie ihn der Empfänger liest. -/
-def formularText : String :=
-  String.intercalate "\n"
-    ["RECHNUNG (erfundene Musterrechnung)",
-     "Donaustahl Werkzeuge GmbH, Stahlstraße 1, 4020 Linz, UID ATU12345678",
-     "Sitz: Linz. Firmenbuchnummer FN 123456 a, Landesgericht Linz als Firmenbuchgericht.",
-     "An: Alpenbau Hoch- und Tiefbau GmbH, Salzburg",
-     "Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026",
-     "Geliefert am 28. November 2026: 20 Stück Bohrgestelle Typ B",
-     "Entgelt 1000,00 Euro, Umsatzsteuer 20 % = 200,00 Euro, Gesamtbetrag 1200,00 Euro"]
+/-- Hilfsfunktion: Wertung als Text (`ja`, `nein`, `offen`). -/
+def wertungText : Grundlagen.Wertung.Wertung → String
+  | .ja => "ja"
+  | .nein => "nein"
+  | .offen => "offen"
 
-#eval IO.println formularText
+/-- Die Rechtsform nach § 14 UGB als Text. -/
+def rechtsformText : UGB.Geschaeftsbriefe.Rechtsform → String
+  | .einzelunternehmer => "Einzelunternehmer"
+  | .offeneGesellschaft => "Offene Gesellschaft (OG)"
+  | .kommanditgesellschaft => "Kommanditgesellschaft (KG)"
+  | .gmbh => "GmbH"
+  | .aktiengesellschaft => "AG"
+  | .sonstige => "sonstige Rechtsform"
+
+/-- Die Schriftstückart nach § 14 UGB als Text. -/
+def schriftstueckArtText : UGB.Geschaeftsbriefe.Art → String
+  | .geschaeftsbrief => "Geschäftsbrief"
+  | .bestellschein => "Bestellschein"
+  | .webseite => "Webseite"
+
+/-- Die Prüfstufe der Rechnung im Text, abgeleitet mit derselben Funktion `kleinbetrag` wie in `ustgTeil`. -/
+def stufenText (u : Umstaende) (r : Rechnung) : String :=
+  if kleinbetrag u r then "Kleinbetragsrechnung (§ 11 Abs 6 UStG)" else "volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG)"
+
+/-- Text und Prüfer ordnen jede Rechnung derselben Prüfstufe zu. -/
+theorem stufenText_kleinbetrag (u : Umstaende) (r : Rechnung) :
+    (stufenText u r == "Kleinbetragsrechnung (§ 11 Abs 6 UStG)") = kleinbetrag u r := by
+  unfold stufenText
+  cases kleinbetrag u r <;> rfl
+
+/-- Hilfsfunktion: vorhanden oder fehlt. -/
+private def vorh (b : Bool) (ja nein : String) : String := if b then ja else nein
+
+/-- Die Rechnung als Text, erzeugt direkt aus `Bezug` (Umstände, UStG-Rechnungsangaben, Steuer) und `UgbDaten`
+    (Unternehmer, Schriftstück samt Wertungen, § 14-UGB-Angaben; Issue #903). Jedes Feld, das `ustgTeil` oder
+    `ugbTeil` liest, kommt im Text vor. -/
+def formularText (titel : String) (b : Bezug) (d : UgbDaten) : String :=
+  let r := b.rechnung
+  let u := b.umstaende
+  let un := d.unternehmer
+  let sc := d.schriftstueck
+  let ag := d.angaben
+  let ugbPflicht :=
+    String.intercalate ", "
+      [vorh ag.firma "Firma: genannt" "Firma: fehlt",
+       vorh ag.rechtsform "Rechtsform: genannt" "Rechtsform: fehlt",
+       vorh ag.sitz "Sitz: genannt" "Sitz: fehlt",
+       vorh ag.firmenbuchnummer "Firmenbuchnummer: genannt" "Firmenbuchnummer: fehlt",
+       vorh ag.firmenbuchgericht "Firmenbuchgericht: genannt" "Firmenbuchgericht: fehlt"]
+  let ugbZusatz :=
+    String.intercalate ", "
+      [vorh ag.liquidationshinweis "Liquidationshinweis: vorhanden" "Liquidationshinweis: keiner",
+       vorh ag.vollhafter "Vollhafter-Angaben: vorhanden" "Vollhafter-Angaben: keine",
+       vorh ag.name "Name Einzelunternehmer: genannt" "Name Einzelunternehmer: keiner",
+       vorh ag.kapital "Kapital: genannt" "Kapital: keines",
+       vorh ag.ausstehendeEinlagen "ausstehende Einlagen: genannt" "ausstehende Einlagen: keine",
+       vorh ag.zweigFirma "Zweigniederlassung Firma: genannt" "Zweigniederlassung Firma: keine",
+       vorh ag.zweigFirmenbuchnummer "Zweigniederlassung FN: genannt" "Zweigniederlassung FN: keine",
+       vorh ag.zweigFirmenbuchgericht "Zweigniederlassung Gericht: genannt" "Zweigniederlassung Gericht: keines"]
+  String.intercalate "\n"
+    [s!"RECHNUNG ({titel})",
+     s!"Prüfstufe: {stufenText u r}.",
+     s!"Aussteller (§ 11 Abs 1 Z 3 lit a, i): {vorh r.leistender "Name und Anschrift vorhanden" "Name und Anschrift fehlen"}; {vorh r.uidLeistender "UID des Leistenden vorhanden" "UID des Leistenden fehlt"}.",
+     s!"Empfänger (§ 11 Abs 1 Z 3 lit b): {vorh r.empfaenger "Name und Anschrift vorhanden" "Name und Anschrift fehlen"}; {vorh r.uidEmpfaenger "UID des Empfängers vorhanden" "UID des Empfängers fehlt"}.",
+     s!"Belegdaten (§ 11 Abs 1 Z 3 lit g, h): {vorh r.nummer "fortlaufende Nummer vorhanden" "fortlaufende Nummer fehlt"}; {vorh r.ausstellungsdatum "Ausstellungsdatum vorhanden" "Ausstellungsdatum fehlt"}.",
+     s!"Leistung (§ 11 Abs 1 Z 3 lit c, d): {vorh r.leistungsbeschreibung "Menge und Bezeichnung vorhanden" "Leistungsbeschreibung fehlt"}; {vorh r.leistungsdatum "Leistungsdatum vorhanden" "Leistungsdatum fehlt"}.",
+     s!"Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag {euro r.gesamtbetrag}, ausgewiesene Steuer {euro b.steuer}; {vorh r.entgelt "Entgelt ausgewiesen" "Entgelt fehlt"}; {vorh r.steuersatz "Steuersatz ausgewiesen" "Steuersatz fehlt"}; {vorh r.steuerbetrag "Steuerbetrag gesondert ausgewiesen" "kein gesonderter Steuerbetrag"}; {vorh r.hinweisSteuerschuldnerschaft "Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden" "kein Hinweis auf Steuerschuldnerschaft des Empfängers"}.",
+     s!"Umstände: Leistender im Inland ({vorh u.leistenderInland "ja" "nein"}), an Unternehmer ({vorh u.anUnternehmer "ja" "nein"}), Vorsteuerabzugsrecht des Leistenden ({vorh u.vorsteuerabzugsrecht "ja" "nein"}), Kleinunternehmer ({vorh u.kleinunternehmer "ja" "nein"}), Reverse Charge ({vorh u.reverseCharge "ja" "nein"}), Reverse Charge EU ({vorh u.reverseChargeEu "ja" "nein"}).",
+     s!"Unternehmer (§ 14 UGB): {rechtsformText un.rechtsform}, im Firmenbuch eingetragen ({vorh un.eingetragen "ja" "nein"}), in Liquidation ({vorh un.inLiquidation "ja" "nein"}), Vollhafter natürliche Person ({vorh un.vollhafterNatuerlichePerson "ja" "nein"}), Name ≠ Firma ({vorh un.nameUnterscheidetSichVonFirma "ja" "nein"}), ausländische Zweigniederlassung ({vorh un.zweigniederlassungAuslaendisch "ja" "nein"}), Einlagen ausstehend ({vorh un.einlagenAusstehend "ja" "nein"}).",
+     s!"Schriftstück (§ 14 UGB): {schriftstueckArtText sc.art}, an bestimmten Empfänger ({wertungText sc.anBestimmtenEmpfaenger}), Vordruck ({wertungText sc.vordruck}), Kapitalangaben ({vorh sc.kapitalAngegeben "ja" "nein"}).",
+     s!"Firmenbuchangaben (§ 14 Abs 1 UGB): {ugbPflicht}.",
+     s!"Sonderangaben (§ 14 Abs 1–3 UGB): {ugbZusatz}."]
+
+/-- Ein Dokumenttext mit Überschrift für die Ausgabe, die nur der Schnappschuss prüft (nicht die Webseite). -/
+def zusatzText (titel : String) (b : Bezug) (d : UgbDaten) : String :=
+  s!"ZUSATZ-SCHNAPPSCHUSS: {titel}\n{formularText titel b d}"
+
+#eval IO.println (formularText "erfundene Musterrechnung" (bezug umstaende muster) musterUgb)
 #eval IO.println ("PRÜFBERICHT: Die Checkliste: alle Pflichtangaben auf einen Blick\n\n" ++ checklisteText)
 #eval IO.println (bericht "Die Musterrechnung" (bezug umstaende muster) musterUgb)
 #eval IO.println (bericht "Ohne Leistenden, Leistungsbeschreibung und Ausstellungsdatum"
@@ -740,5 +807,16 @@ def formularText : String :=
 #eval IO.println (bericht "Kleinbetragsrechnung über 300 Euro" (bezug umstaende klein 5000) musterUgb)
 #eval IO.println (bericht "Reverse Charge: UID des Empfängers fehlt"
   (bezug reverseUmstaende { reverseRechnung with uidEmpfaenger := false } 160000) musterUgb)
+
+-- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
+-- die Zweige von `formularText` im Schnappschuss fest.
+#eval IO.println (zusatzText "Kleinbetragsrechnung über 300 Euro" (bezug umstaende klein 5000) musterUgb)
+#eval IO.println (zusatzText "Reverse Charge ohne UID des Empfängers"
+  (bezug reverseUmstaende { reverseRechnung with uidEmpfaenger := false } 160000) musterUgb)
+#eval IO.println (zusatzText "Offene Vordruck-Wertung, fehlende Firmenbuchnummer und Liquidation"
+  (bezug umstaende { muster with leistender := false, leistungsbeschreibung := false, ausstellungsdatum := false })
+  { unternehmer := { musterUnternehmer with inLiquidation := true, einlagenAusstehend := true }
+    schriftstueck := { musterSchriftstueck with vordruck := .offen, kapitalAngegeben := true }
+    angaben := { musterAngaben with firmenbuchnummer := false } })
 
 end AustrianLawLean.Pruefungen.Rechnung

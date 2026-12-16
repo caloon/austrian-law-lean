@@ -485,26 +485,132 @@ theorem entwuerfe_weitere_und_leer :
        .fehltPflichtinhalt .schlichtung, .fehltPflichtinhalt .aufloesungUndVermoegensverwertung] := by
   decide
 
-/-- Der Entwurf als Text, wie die Gründer ihn lesen. -/
-def formularText : String :=
-  String.intercalate "\n"
-    ["STATUTEN (erfundener Entwurf des „Wiener Schach- und Denksportvereins (WSDV)“)",
-     "Gründer: 4 Personen. Rechnungsjahr: Kalenderjahr.",
-     "§ 1 Name und Sitz: „Wiener Schach- und Denksportverein (WSDV)“, Sitz in München.",
-     "§ 2 Zweck: Der Verein schüttet Gewinne aus Turnieren an die Mitglieder aus.",
-     "§ 3 Tätigkeiten und Mittel: Turniere, Trainingsabende, Jugendkurse; Mitgliedsbeiträge, Spenden und Subventionen.",
-     "§ 4 Mitgliedschaft: Aufnahme durch Vorstandsbeschluss; Ende durch Tod, Austritt oder Ausschluss bei grober Pflichtverletzung.",
-     "§ 5 Rechte und Pflichten: Teilnahme und Stimmrecht; Beitragspflicht und Förderung der Vereinsinteressen.",
-     "§ 6 Organe: Die Generalversammlung tagt alle sechs Jahre; sie ist auf Verlangen eines Viertels der Mitglieder einzuberufen. Der Vorstand ist der Obmann allein. Rechnungsprüfer sind zwei Personen, darunter der Obmann.",
-     "§ 7 Bestellung: Vorstand und Rechnungsprüfer werden von der Generalversammlung auf zwei Jahre gewählt.",
-     "§ 8 Beschlüsse: einfache Mehrheit; Statutenänderung mit Zweidrittelmehrheit.",
-     "§ 9 Schlichtung: Die Generalversammlung entscheidet Streitigkeiten aus dem Vereinsverhältnis endgültig; der Rechtsweg ist ausgeschlossen."]
+/-- Einordnung der Rechtsweg-Klausel in der Schlichtungsregelung, so wie `pruefeSchlichtung` sie unterscheidet. -/
+inductive RechtswegArt where
+  /-- Der ordentliche Rechtsweg bleibt offen. -/
+  | offen
+  /-- Ausschluss des ordentlichen Rechtswegs mit echtem ZPO-Schiedsgericht (§§ 577 ff ZPO). -/
+  | echtesSchiedsgericht
+  /-- Unzulässiger Ausschluss des ordentlichen Rechtswegs ohne echtes ZPO-Schiedsgericht (§ 8 Abs 1 Satz 3 VerG). -/
+  | unzulaessigAusgeschlossen
+  deriving DecidableEq, Repr
 
-#eval IO.println formularText
+/-- Die Einordnung der Rechtsweg-Klausel, abgeleitet aus denselben Feldern wie in `pruefeSchlichtung`. -/
+def rechtswegArt (sc : Schlichtungsregelung) : RechtswegArt :=
+  if !sc.schliesstRechtswegAus then .offen
+  else if sc.echtesZpoSchiedsgericht then .echtesSchiedsgericht
+  else .unzulaessigAusgeschlossen
+
+/-- Der Text sagt über den Rechtswegausschluss dasselbe wie `pruefeSchlichtung`:
+    `rechtswegArt sc = .unzulaessigAusgeschlossen` gilt genau dann, wenn `pruefeSchlichtung` den Mangel
+    `.rechtswegUnzulaessigAusgeschlossen` meldet. -/
+theorem rechtswegArt_unzulaessig (sc : Schlichtungsregelung) :
+    (rechtswegArt sc == .unzulaessigAusgeschlossen) =
+      (sc.schliesstRechtswegAus && !sc.echtesZpoSchiedsgericht) := by
+  obtain ⟨_, _, a, b, _⟩ := sc
+  cases a <;> cases b <;> rfl
+
+/-- Hilfsfunktion: Ja- oder Nein-Text. -/
+private def janein (b : Bool) (ja nein : String) : String := if b then ja else nein
+
+/-- Der Entwurf als Text, erzeugt direkt aus den Feldern von `Statuten` (kein Auseinanderlaufen zwischen
+    Dokumenttext und Lean-Wert, Issue #903). Jedes Feld, das `pruefe` liest, kommt im Text vor. -/
+def formularText (titel : String) (s : Statuten) : String :=
+  let nameText :=
+    match s.name with
+    | none => "Name: fehlt."
+    | some n =>
+        s!"Name: „{n.text}“ (" ++
+        janein n.laesstSchlussAufZweckZu "lässt Schluss auf den Zweck zu" "lässt keinen Schluss auf den Zweck zu" ++ ", " ++
+        janein n.nichtIrrefuehrend "nicht irreführend" "irreführend" ++ ", " ++
+        janein n.nichtVerwechselbar "nicht verwechselbar" "verwechselbar" ++ ")."
+  let sitzText :=
+    match s.sitz with
+    | none => "Sitz: fehlt."
+    | some si =>
+        s!"Sitz: {si.ort} (" ++
+        janein si.imInland "im Inland" "nicht im Inland" ++ ", " ++
+        janein si.tatsaechlicheHauptverwaltung "Ort der tatsächlichen Hauptverwaltung" "nicht Ort der tatsächlichen Hauptverwaltung" ++ ")."
+  let zweckText :=
+    match s.zweck with
+    | none => "fehlt."
+    | some z =>
+        s!"{z.beschreibung} (" ++
+        janein z.ideell "ideell" "nicht ideell" ++ ", " ++
+        janein z.nichtAufGewinnBerechnet "nicht auf Gewinn berechnet" "auf Gewinn berechnet" ++ ", " ++
+        janein z.vermoegenNurFuerZweck "Vereinsvermögen nur für den Vereinszweck" "Vereinsvermögen nicht ausschließlich für den Vereinszweck" ++ ")."
+  let optText (o : Option String) : String :=
+    match o with
+    | some t => s!"{t}."
+    | none => "fehlt."
+  let organeText :=
+    match s.organe with
+    | none => "fehlt."
+    | some o =>
+        let aufsichtText :=
+          match o.aufsichtsorgan with
+          | none => "Kein Aufsichtsorgan."
+          | some a =>
+              s!"Aufsichtsorgan: {a.personen} {if a.personen == 1 then "Person" else "Personen"} (" ++
+              janein a.nurNatuerlichePersonen "nur natürliche Personen" "nicht nur natürliche Personen" ++ ", " ++
+              janein a.durchMitgliederversammlungBestellt "von der Mitgliederversammlung bestellt" "nicht von der Mitgliederversammlung bestellt" ++ ", " ++
+              janein a.unabhaengigUndUnvereinbarGewahrt "unabhängig und unbefangen" "nicht unabhängig/unvereinbar" ++ ")."
+        s!"Die Generalversammlung tagt alle {o.mitgliederversammlungIntervallJahre} {if o.mitgliederversammlungIntervallJahre == 1 then "Jahr" else "Jahre"}; " ++
+        s!"sie ist auf Verlangen von {o.minderheitenQuorumZaehler}/{o.minderheitenQuorumNenner} der Mitglieder einzuberufen. " ++
+        s!"Leitungsorgan: {o.leitungsorganPersonen} {if o.leitungsorganPersonen == 1 then "Person" else "Personen"} (" ++
+        janein o.leitungsorganNurNatuerlichePersonen "nur natürliche Personen" "auch juristische Personen" ++ ", " ++
+        janein o.geschaeftsfuehrungUndVertretungKlar "Geschäftsführung und Vertretung klar geregelt" "Geschäftsführung oder Vertretung unklar" ++ ", " ++
+        janein o.aussenvertretungInhaltlichBeschraenkt "Außenvertretung inhaltlich beschränkt" "Außenvertretung nicht inhaltlich beschränkt" ++ "). " ++
+        s!"{aufsichtText} " ++
+        s!"Rechnungsprüfer: {o.rechnungsprueferAnzahl} {if o.rechnungsprueferAnzahl == 1 then "Person" else "Personen"} (" ++
+        janein o.rechnungsprueferUnabhaengig "unabhängig" "nicht unabhängig" ++ ", " ++
+        janein o.rechnungsprueferDurchMitgliederversammlung "von der Mitgliederversammlung ausgewählt" "nicht von der Mitgliederversammlung ausgewählt" ++ ")."
+  let schlichtungText :=
+    match s.schlichtung with
+    | none => "fehlt."
+    | some sc =>
+        let artText :=
+          match sc.art with
+          | .paritaetischUndUnbefangen => "Paritätisches, unbefangenes Gremium"
+          | .mitgliederversammlung => "Die Mitgliederversammlung (Generalversammlung) entscheidet als Schlichtungseinrichtung"
+          | .einseitigDurchObmann => "Einseitige Besetzung durch den Obmann"
+        let rwText :=
+          match rechtswegArt sc with
+          | .offen => "ordentlicher Rechtsweg bleibt offen"
+          | .echtesSchiedsgericht => "Rechtsweg durch echtes ZPO-Schiedsgericht (§§ 577 ff ZPO) ausgeschlossen"
+          | .unzulaessigAusgeschlossen => "ordentlicher Rechtsweg ohne ZPO-Schiedsgericht ausgeschlossen"
+        s!"{artText}; " ++
+        janein sc.beiderseitigesGehoer "beiderseitiges Gehör gewährt" "kein beiderseitiges Gehör" ++ "; " ++
+        s!"{rwText}; Wartefrist bis zum ordentlichen Rechtsweg: {sc.wartefristMonate} {if sc.wartefristMonate == 1 then "Monat" else "Monate"}."
+  String.intercalate "\n"
+    [s!"STATUTEN ({titel})",
+     s!"Gründer: {s.gruenderAnzahl} {if s.gruenderAnzahl == 1 then "Person" else "Personen"}. Rechnungsjahr: {s.rechnungsjahrMonate} {if s.rechnungsjahrMonate == 1 then "Monat" else "Monate"}.",
+     s!"§ 1 Name und Sitz: {nameText} {sitzText}",
+     s!"§ 2 Zweck: {zweckText}",
+     s!"§ 3 Tätigkeiten und Mittel: {optText s.taetigkeitenUndMittel}",
+     s!"§ 4 Mitgliedschaft: {optText s.mitgliedschaft}",
+     s!"§ 5 Rechte und Pflichten: {optText s.rechteUndPflichten}",
+     s!"§ 6 Organe: {organeText}",
+     s!"§ 7 Bestellung und Funktionsdauer: {optText s.bestellungUndFunktionsdauer}",
+     s!"§ 8 Beschlüsse: {optText s.beschlussfassung}",
+     s!"§ 9 Schlichtung: {schlichtungText}",
+     s!"§ 10 Auflösung und Vermögensverwertung: {optText s.aufloesungUndVermoegensverwertung}"]
+
+/-- Ein Dokumenttext mit Überschrift für die Ausgabe, die nur der Schnappschuss prüft (nicht die Webseite). -/
+def zusatzText (titel : String) (s : Statuten) : String :=
+  s!"ZUSATZ-SCHNAPPSCHUSS: {titel}\n{formularText titel s}"
+
+#eval IO.println (formularText "erfundener Entwurf des „Wiener Schach- und Denksportvereins (WSDV)“" beispielEntwurf)
 #eval IO.println (bericht "Statuten-Entwurf mit Mängeln (beispielEntwurf)" beispielEntwurf)
 #eval IO.println (bericht "Statuten des WSDV (wsdvStatuten, zulässig)" wsdvStatuten)
 #eval IO.println (bericht "Nur die Schlichter bestimmt der Obmann (entwurfObmann)" entwurfObmann)
 #eval IO.println (bericht "Weitere Mängel der Rechtskonformität (entwurfWeitere)" entwurfWeitere)
 #eval IO.println (bericht "Ein leerer Entwurf (entwurfLeer)" entwurfLeer)
+
+-- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
+-- die Zweige von `formularText` im Schnappschuss fest.
+#eval IO.println (zusatzText "Musterstatuten des WSDV (zulässig)" wsdvStatuten)
+#eval IO.println (zusatzText "Weitere Mängel (mit Aufsichtsorgan)" entwurfWeitere)
+#eval IO.println (zusatzText "Leerer Entwurf (alle elf Pflichtpunkte fehlen)" entwurfLeer)
 
 end AustrianLawLean.Pruefungen.Vereinsstatuten

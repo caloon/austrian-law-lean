@@ -17,9 +17,9 @@ Die Donaustahl Werkzeuge GmbH (erfunden) stellt der Alpenbau Hoch- und Tiefbau G
 Angaben des Firmenbuchs:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird nicht der Text, sondern dieser Wert: `Umstaende` sagt, unter welchen Umständen die Rechnung ausgestellt wird, `Rechnung`
-sagt für jede Pflichtangabe nur, ob sie vorhanden ist, und die Firmenbuchangaben stehen in den Werten für § 14 UGB. Die
-Übersetzung vom Text in den Wert ist von Hand gemacht und gehört zum Modell; ob die Angabe inhaltlich genügt (etwa ob die
+Geprüft wird dieser Wert: `Umstaende` sagt, unter welchen Umständen die Rechnung ausgestellt wird, `Rechnung`
+sagt für jede Pflichtangabe, ob sie vorhanden ist, und die Firmenbuchangaben stehen in den Werten für § 14 UGB. Der
+Rechnungstext oben entsteht direkt aus diesen Werten über `formularText` (und der Satz `stufenText_kleinbetrag` hält fest, dass Text und Prüfer dieselbe Prüfstufe verwenden); ob eine vorhandene Angabe inhaltlich genügt (etwa ob die
 Anschrift stimmt), prüft das Modell nicht.
 
 <!-- ABSCHNITT bericht_1 -->

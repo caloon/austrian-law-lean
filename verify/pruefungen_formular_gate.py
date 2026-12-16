@@ -35,13 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Bestehende Prüfungsseiten von vor #903 mit parameterlosem `def formularText : String :=`.
-# Neue Seiten dürfen hier nicht eingetragen werden; umgestellte Seiten sind zu streichen.
-ALT_BESTAND: frozenset[str] = frozenset({
-    "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
-    "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
-    "AustrianLawLean/Pruefungen/Rechnung.lean",
-    "AustrianLawLean/Pruefungen/Vereinsstatuten.lean",
-})
+# Alle Altfälle wurden umgestellt (Bestand 0); neue Seiten dürfen hier nicht eingetragen werden.
+ALT_BESTAND: frozenset[str] = frozenset()
 
 DEF_RE = re.compile(r"(?m)^[ \t]*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*def\s+formularText\b")
 OEFFNER, SCHLIESSER = "([{⟨⦃", ")]}⟩⦄"

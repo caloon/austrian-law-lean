@@ -1,10 +1,15 @@
 RECHNUNG (erfundene Musterrechnung)
-Donaustahl Werkzeuge GmbH, Stahlstraße 1, 4020 Linz, UID ATU12345678
-Sitz: Linz. Firmenbuchnummer FN 123456 a, Landesgericht Linz als Firmenbuchgericht.
-An: Alpenbau Hoch- und Tiefbau GmbH, Salzburg
-Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026
-Geliefert am 28. November 2026: 20 Stück Bohrgestelle Typ B
-Entgelt 1000,00 Euro, Umsatzsteuer 20 % = 200,00 Euro, Gesamtbetrag 1200,00 Euro
+Prüfstufe: volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG).
+Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden vorhanden.
+Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
+Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
+Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, ausgewiesene Steuer 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
+Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
+Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
+Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
 PRÜFBERICHT: Die Checkliste: alle Pflichtangaben auf einen Blick
 
 [1] Name und Anschrift des leistenden Unternehmers
@@ -170,3 +175,42 @@ B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänge
    Ergebnis: alle verlangten Angaben stehen auf der Rechnung.
 
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
+ZUSATZ-SCHNAPPSCHUSS: Kleinbetragsrechnung über 300 Euro
+RECHNUNG (Kleinbetragsrechnung über 300 Euro)
+Prüfstufe: Kleinbetragsrechnung (§ 11 Abs 6 UStG).
+Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden fehlt.
+Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift fehlen; UID des Empfängers fehlt.
+Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer fehlt; Ausstellungsdatum vorhanden.
+Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 300,00 Euro, ausgewiesene Steuer 50,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
+Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
+Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
+Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
+ZUSATZ-SCHNAPPSCHUSS: Reverse Charge ohne UID des Empfängers
+RECHNUNG (Reverse Charge ohne UID des Empfängers)
+Prüfstufe: volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG).
+Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden fehlt.
+Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
+Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
+Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 8000,00 Euro, ausgewiesene Steuer 1600,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden.
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (nein), Kleinunternehmer (nein), Reverse Charge (ja), Reverse Charge EU (nein).
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
+Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
+Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
+Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
+ZUSATZ-SCHNAPPSCHUSS: Offene Vordruck-Wertung, fehlende Firmenbuchnummer und Liquidation
+RECHNUNG (Offene Vordruck-Wertung, fehlende Firmenbuchnummer und Liquidation)
+Prüfstufe: volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG).
+Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift fehlen; UID des Leistenden vorhanden.
+Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
+Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum fehlt.
+Leistung (§ 11 Abs 1 Z 3 lit c, d): Leistungsbeschreibung fehlt; Leistungsdatum vorhanden.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, ausgewiesene Steuer 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (ja), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (ja).
+Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (offen), Kapitalangaben (ja).
+Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: fehlt, Firmenbuchgericht: genannt.
+Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.

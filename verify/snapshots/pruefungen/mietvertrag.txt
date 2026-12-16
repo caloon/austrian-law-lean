@@ -1,20 +1,18 @@
 MIETVERTRAG (erfundenes Formular, Wien, am 1. März 2026)
-Vermieterin: Hausverwaltung Musterhaus GmbH (Unternehmerin). Mieterin: Verbraucherin.
-1. Mietgegenstand: Wien, Top 12, 60 m², Gründerzeithaus (Baubewilligung 1890).
-2. Hauptmietzins: 680,00 Euro monatlich netto (Richtwert, Lagezuschlag 3,00 Euro je m² ausgewiesen).
-3. Dauer: befristet auf 48 Monate; die Mieterin verzichtet 24 Monate auf ihr Kündigungsrecht (Frist 3 Monate).
-4. Die Vermieterin kann den Vertrag jederzeit ohne Angabe von Gründen kündigen.
-5. Kaution: 2.040,00 Euro (drei Monatsmieten), auf dem Girokonto der Vermieterin, unverzinst.
+Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
+2. Hauptmietzins: 680,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+3. Dauer: befristet auf 48 Monate (schriftlich); Kündigungsverzicht der Mieterin 24 Monate, Kündigungsfrist 3 Monate.
+4. Kündigung: Die Vermieterin kann den Vertrag jederzeit ohne Angabe von Gründen kündigen.
+5. Kaution: 2040,00 Euro, unverzinst.
 6. Wertsicherung: Der Zins erhöht sich mit dem Verbraucherpreisindex, er sinkt nie.
-7. Betriebskosten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, Abgaben und eine Reparaturrücklage.
-8. Die Erhaltung der mitvermieteten Gastherme trägt die Mieterin.
-9. Die Mieterin hat bei Rückgabe die Wände auszumalen.
-10. Die Mieterin trägt die Kosten der Vertragserrichtung (480,00 Euro).
-11. Die Mieterin verzichtet auf Zinsminderung bei Unbrauchbarkeit.
-12. Die Mieterin zahlt der Vormieterin 4.500,00 Euro für die Einbauküche (Zeitwert 1.800,00 Euro, Übersiedlung 300,00 Euro).
-13. Die Betriebskosten werden jährlich bis 30. Juni abgerechnet; Einsicht in die Belege wird gewährt.
-14. Die Mieterin trägt alle sonstigen Aufwendungen, die mit dem Gebrauch in Zusammenhang stehen.
-15. Änderungen bedürfen der Schriftform; Gerichtsstand ist Wien.
+7. Betriebskosten: 7 Posten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben, Reparaturrücklage.
+8. Erhaltung: Die Erhaltung der mitvermieteten Gastherme trägt die Mieterin.
+9. Ausmalen: Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen. (Wertung gröblich benachteiligend: ja).
+10. Vertragserrichtung: Die Mieterin trägt die Kosten der Vertragserrichtung (480,00 Euro).
+11. Zinsminderung: Die Mieterin verzichtet auf Zinsminderung bei Unbrauchbarkeit.
+12. Ablöse: 1 Vereinbarung: Übernahmeablöse 4500,00 Euro (Gegenleistung 1800,00 Euro, Übersiedlungskosten 300,00 Euro, § 10-Ersatz 0,00 Euro).
+14. Transparenz: Formblattklauseln: Vertragsformblatt/AGB; Transparenz-Wertung (intransparent): ja.
 PRÜFBERICHT: Mietvertrag Top 12 mit Mängeln (Beispielvertrag)
 Abschluss: 1. 3. 2026. § 29 MRG in der Fassung des 5. MILG (ab 1. 1. 2026, § 49k Abs 4 MRG).
 Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG).
@@ -218,3 +216,51 @@ Ergebnis: 13 Befunde.
 
 Hinweis: Der Vertrag wurde vor dem 1. 1. 2026 geschlossen: Für eine Verlängerung oder gesetzliche Erneuerung nach dem 31. 12. 2025 gilt § 29 MRG in der neuen Fassung (§ 49k Abs 4 MRG, Erläuterungen 269 BlgNR 28. GP); das ist hier nicht geprüft.
 Keine Rechtsauskunft. Die Wertungen (Transparenz, Gröblichkeit) sind Parameter des Prüfers.
+ZUSATZ-SCHNAPPSCHUSS: Mustervertrag (zulässig)
+MIETVERTRAG (Mustervertrag (zulässig), am 1. März 2026)
+Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
+2. Hauptmietzins: 475,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+3. Dauer: befristet auf 60 Monate (schriftlich); Kündigungsverzicht der Mieterin 12 Monate, Kündigungsfrist 3 Monate.
+4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
+5. Kaution: 1425,00 Euro, fruchtbringend veranlagt mit Zinsen.
+6. Wertsicherung: Wertsicherung nach dem gesetzlichen Modell (§ 1 Abs 2 MieWeG).
+7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
+8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
+9. Ausmalen: Haftung nur für übermäßige Abnutzung.
+10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.
+11. Zinsminderung: Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt.
+12. Ablöse: 1 Vereinbarung: Übernahmeablöse 1500,00 Euro (Gegenleistung 1500,00 Euro, Übersiedlungskosten 0,00 Euro, § 10-Ersatz 0,00 Euro).
+14. Transparenz: Formblattklauseln: Vertragsformblatt/AGB; Transparenz-Wertung (intransparent): nein.
+ZUSATZ-SCHNAPPSCHUSS: Unbefristet, ohne Kaution/Ablöse, offene Wertungen
+MIETVERTRAG (Unbefristet, ohne Kaution/Ablöse, offene Wertungen, am 15. Jänner 2026)
+Parteien: Vermieterin keine Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
+2. Hauptmietzins: 475,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+3. Dauer: unbefristet.
+4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
+5. Kaution: keine Kaution vereinbart.
+6. Wertsicherung: keine Wertsicherung vereinbart.
+7. Betriebskosten: keine Betriebskosten aufgelistet.
+8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
+9. Ausmalen: Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen. (Wertung gröblich benachteiligend: offen).
+10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.
+11. Zinsminderung: Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt.
+12. Ablöse: Keine Ablösevereinbarung.
+14. Transparenz: Formblattklauseln: Vertragsformblatt/AGB; Transparenz-Wertung (intransparent): offen.
+ZUSATZ-SCHNAPPSCHUSS: Fehlende Pflichtangaben und offene Vermittlungsablöse
+MIETVERTRAG (Fehlende Pflichtangaben und offene Vermittlungsablöse, am 1. März 2026)
+Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+1. Mietgegenstand: nicht angegeben.
+2. Hauptmietzins: nicht angegeben (60 m², ohne Richtwertangabe, Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins nicht ausgewiesen).
+3. Dauer: nicht angegeben.
+4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
+5. Kaution: 1425,00 Euro, fruchtbringend veranlagt mit Zinsen.
+6. Wertsicherung: Wertsicherung nach dem gesetzlichen Modell (§ 1 Abs 2 MieWeG).
+7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
+8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
+9. Ausmalen: Haftung nur für übermäßige Abnutzung.
+10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.
+11. Zinsminderung: Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt.
+12. Ablöse: 1 Vereinbarung: Vermittlungsentgelt 1000,00 Euro (offenbar übermäßig: offen).
+14. Transparenz: Formblattklauseln: Vertragsformblatt/AGB; Transparenz-Wertung (intransparent): nein.

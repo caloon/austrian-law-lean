@@ -12,12 +12,13 @@ Konkurrenzklausel §§ 36 und 37), AVRAG (Ausbildungskosten § 2d, Pauschalentge
 Der Prüfer baut auf der [Prüfung 4](../pruefungen.html) auf.
 
 <!-- ABSCHNITT formular_text -->
-Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine Angestellte zum 1. März 2026 an. Das Formular hat
-vierzehn Klauseln:
+Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine Angestellte zum 1. März 2026 an. Der Vertragstext
+wird direkt aus dem Lean-Wert erzeugt:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird nicht der Text, sondern dieser Wert. Die Übersetzung vom Formular in den Wert ist von Hand gemacht und gehört
-zum Modell. Daneben stehen der zulässige Mustervertrag und das Formular mit dem Abschlusstag 28. Dezember 2015: Die
+Geprüft wird dieser Wert (`Vertrag`), und der Vertragstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das
+der Prüfer liest, kommt im Text vor, und der Satz `konkurrenzStatus_offen` hält fest, dass Text und Prüfer eine offene
+Konkurrenzklausel gleich einordnen. Daneben stehen der zulässige Mustervertrag und das Formular mit dem Abschlusstag 28. Dezember 2015: Die
 Konkurrenzklausel und der Ausbildungskostenrückersatz gelten in der Fassung BGBl. I Nr. 152/2015 nur für Vereinbarungen ab
 dem 29. Dezember 2015.
 

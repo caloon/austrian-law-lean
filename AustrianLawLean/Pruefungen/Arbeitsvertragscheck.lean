@@ -1535,24 +1535,116 @@ def beispielVertrag : Vertrag :=
     dienstzettel := dienstzettelFormular
     nummern := formularNummern }
 
-/-- Das Formular als Text, wie die Vertragsparteien es lesen. -/
-def formularText : String :=
+/-- Ein Datum mit ausgeschriebenem Monat (österreichisch „4. Jänner 2016“, „2. Februar 2026“). -/
+def datumTextLang (d : Datum) : String :=
+  let monate := ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+    "November", "Dezember"]
+  let monat := if 1 ≤ d.monat then (monate[d.monat - 1]?).getD (toString d.monat) else toString d.monat
+  s!"{d.tag}. {monat} {d.jahr}"
+
+/-- Eine Wertung als Text (`ja`, `nein`, `offen`). -/
+def wertungText : Grundlagen.Wertung.Wertung → String
+  | .ja => "ja"
+  | .nein => "nein"
+  | .offen => "offen"
+
+/-- Der Kündigungstermin des Arbeitgebers als Text. -/
+def terminText : Kuendigungstermin → String
+  | .quartalsende => "Quartalsende"
+  | .fuenfzehnterOderLetzter => "15. oder Letzten eines Monats"
+  | .monatsletzter => "Monatsletzten"
+  | .jederTag => "jeden Tag"
+
+/-- Einordnung der Konkurrenzklausel für den Dokumenttext, abgeleitet mit derselben Funktion `konkErgebnisV`
+    wie `konkurrenzOffen` und `konkurrenzMaengel`. -/
+inductive KonkurrenzStatus where
+  /-- Keine Konkurrenzklausel vereinbart. -/
+  | keine
+  /-- Konkurrenzklausel vereinbart, Unbilligkeitswertung nach § 36 Abs 1 Z 3 AngG / § 2c Abs 1 Z 3 AVRAG offen. -/
+  | offen
+  /-- Konkurrenzklausel vereinbart und im Modell entschieden (wirksam, gekürzt oder unwirksam). -/
+  | entschieden
+  deriving DecidableEq, Repr
+
+/-- Die Einordnung der Konkurrenzklausel aus `konkErgebnisV`. -/
+def konkurrenzStatus (v : Vertrag) : KonkurrenzStatus :=
+  match v.konkurrenz with
+  | none => .keine
+  | some k => if konkErgebnisV v k == .offen then .offen else .entschieden
+
+/-- Text und Prüfer ordnen die offene Konkurrenzklausel gleich ein. -/
+theorem konkurrenzStatus_offen (v : Vertrag) :
+    (konkurrenzStatus v == .offen) = konkurrenzOffen v := by
+  unfold konkurrenzStatus konkurrenzOffen
+  cases h : v.konkurrenz with
+  | none => rfl
+  | some k =>
+      cases hc : konkErgebnisV v k <;> simp [hc]
+
+/-- Das Formular als Text, erzeugt direkt aus den Feldern von `Vertrag` (Issue #903). Jedes Feld, das die Prüfung
+    liest, kommt im Text vor; die Konkurrenzklausel verwendet dieselbe Einordnung wie `konkurrenzOffen`
+    (`konkurrenzStatus_offen`). -/
+def formularText (titel : String) (v : Vertrag) : String :=
+  let artText := if v.art == .angestellter then "Angestellte" else "Arbeiterin"
+  let befrText :=
+    match v.befristetBis with
+    | none => "unbefristet"
+    | some d =>
+        s!"befristet bis {datumTextLang d} ({v.anzahlBefristungen} {if v.anzahlBefristungen == 1 then "Befristung" else "Befristungen"}, besondere Gründe für Kette: {if v.wertungen.kettenGruende then "ja" else "nein"})"
+  let probeText :=
+    match v.probezeitMonate with
+    | none => "keine Probezeit vereinbart."
+    | some m => s!"{m} {if m == 1 then "Monat" else "Monate"} (beiderseits jederzeit lösbar)."
+  let kuendErschw :=
+    if v.erschwerungAnKuendigung then "kündigt die Arbeitnehmerin, ist die Kündigung wirtschaftlich erschwert (Vertragsstrafe/Kautionsverfall)."
+    else "keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung."
+  let konkText :=
+    match v.konkurrenz with
+    | none => "keine Konkurrenzklausel vereinbart."
+    | some k =>
+        let strafe := match k.strafeCent with | some s => s!"Konventionalstrafe {euro s}" | none => "keine Konventionalstrafe"
+        let status := match konkurrenzStatus v with
+          | .offen => " (Prüfstatus: offen)"
+          | _ => ""
+        s!"{k.dauerMonate} Monate nach Ende des Arbeitsverhältnisses, im Geschäftszweig ({if k.imGeschaeftszweig then "ja" else "nein"}), unbillige Erschwerung ({wertungText k.unbilligeErschwerung}), {strafe}{status}."
+  let ausbText :=
+    match v.ausbildung with
+    | none => "keine Ausbildungskostenrückersatzklausel vereinbart."
+    | some a =>
+        s!"Kosten {euro a.kosten}, Bindung {a.bindungMonate} Monate (schriftlich: {if a.schriftlich then "ja" else "nein"}, vor Ausbildung mit Höhe: {if a.vorAusbildungMitHoehe then "ja" else "nein"}, Ausbildungskosten: {if a.ausbildungskosten then "ja" else "nein"}, minderjährig: {if a.minderjaehrig then "ja" else "nein"}, Zustimmung Vertreter: {if a.zustimmungVertreter then "ja" else "nein"}, aliquot: {if a.aliquotVereinbart then "ja" else "nein"}, besonderer Fall: {if a.besondererFall then "ja" else "nein"}, freigestellt: {if a.freigestellt then "ja" else "nein"}, fortgezahltes Entgelt {euro a.fortgezahltesEntgelt})."
+  let grundgehaltText :=
+    match v.grundgehaltCent with
+    | some g => s!"Grundgehalt betragsmäßig ausgewiesen: {euro g}"
+    | none => "Grundgehalt nicht betragsmäßig ausgewiesen"
+  let allInText := if v.allIn then "Pauschalentgelt (All-in)" else "kein Pauschalentgelt (kein All-in)"
+  let az := v.arbeitszeit
+  let verfallText :=
+    match v.verfallMonate with
+    | none => "keine Verfallsklausel vereinbart (gesetzliche Verjährung gilt)."
+    | some m =>
+        s!"{m} {if m == 1 then "Monat" else "Monate"} (Prüferschwelle {v.wertungen.verfallSchwelleMonate} Monate, sachlicher Grund: {if v.wertungen.verfallSachlich then "ja" else "nein"})."
+  let dzFehlen := dienstzettelMaengel (dienstzettelP4 v)
+  let dzText :=
+    if dzFehlen.isEmpty then "alle Pflichtangaben nach § 2 AVRAG vorhanden."
+    else (if dzFehlen.length == 1 then "es fehlt 1 Pflichtangabe nach § 2 AVRAG: "
+          else s!"es fehlen {dzFehlen.length} Pflichtangaben nach § 2 AVRAG: ") ++
+         String.intercalate ", " (dzFehlen.map dienstzettelName) ++ "."
   String.intercalate "\n"
-    ["ARBEITSVERTRAG (erfundenes Formular der Nordlicht Handels GmbH, Wien, am 2. Februar 2026)",
-     "1. Parteien: Nordlicht Handels GmbH (Arbeitgeberin) und die Angestellte; Beginn 1. März 2026, unbefristet, 40 Wochenstunden.",
-     "2. Probezeit: Die ersten drei Monate gelten als Probezeit und sind beiderseits jederzeit lösbar.",
-     "3. Kündigung: Die Arbeitgeberin kündigt mit vier Wochen zum 15. oder Letzten eines Monats, die Angestellte mit drei Monaten; kündigt die Angestellte, verfällt eine Vertragsstrafe von einem Monatsentgelt.",
-     "4. Aufgaben und Dienstort: Vertriebsassistenz, Wien; die Arbeitgeberin darf andere zumutbare Aufgaben zuweisen.",
-     "5. Konkurrenz: Die Angestellte unterlässt zwei Jahre nach Ende des Arbeitsverhältnisses jede Tätigkeit im Handel mit Werkzeugen; bei Verstoß zahlt sie 40.800,00 Euro (zwölf Nettomonatsentgelte).",
-     "6. Ausbildung: Die Arbeitgeberin bezahlt einen Kurs für 6.000,00 Euro; scheidet die Angestellte in den nächsten 60 Monaten aus, zahlt sie die vollen Kosten zurück.",
-     "7. Entgelt: 5.200,00 Euro brutto im Monat; damit sind alle Überstunden abgegolten.",
-     "8. Urlaub: 25 Werktage im Jahr; nicht verbrauchter Urlaub verfällt am 30. Juni des Folgejahres und wird mit 100,00 Euro je Tag abgegolten.",
-     "9. Der Kollektivvertrag für Handelsangestellte wird in der Personalabteilung zur Einsicht aufgelegt.",
-     "10. Arbeitszeit: 40 Stunden pro Woche, in einzelnen Wochen bis zu 50, im Durchschnitt höchstens 48; bei Bedarf bis zu 13 Stunden am Tag; Überstunden werden mit 25 Prozent Zuschlag vergütet.",
-     "11. Verfall: Alle Ansprüche aus dem Arbeitsverhältnis verfallen, wenn sie nicht innerhalb von zwei Monaten schriftlich geltend gemacht werden.",
-     "12. Verschwiegenheit: Die Angestellte wahrt Geschäftsgeheimnisse auch nach Ende des Arbeitsverhältnisses.",
-     "13. Datenschutz: Die Daten werden zur Abwicklung des Arbeitsverhältnisses verarbeitet.",
-     "14. Änderungen bedürfen der Schriftform; Gerichtsstand ist Wien."]
+    [s!"ARBEITSVERTRAG ({titel}, am {datumTextLang v.abschluss})",
+     s!"1. Parteien: Arbeitgeberin und {artText} (minderjährig bei Abschluss: {if v.minderjaehrig then "ja" else "nein"}); Beginn {datumTextLang v.beginn}, {befrText}, {v.wochenstunden} Wochenstunden.",
+     s!"2. Probezeit: {probeText}",
+     s!"3. Kündigung: Arbeitgeberin {fristDauerText v.agFrist} zum {terminText v.agTermin}, Arbeitnehmerin {fristDauerText v.anFrist}; {kuendErschw}",
+     s!"5. Konkurrenz: {konkText}",
+     s!"6. Ausbildung: {ausbText}",
+     s!"7. Entgelt: {euro v.entgeltCent} brutto ({euro v.nettoCent} netto) im Monat; {allInText}; {grundgehaltText}.",
+     s!"8. Urlaub: {v.urlaubWerktage} Werktage im Jahr; Verfallsklausel vor Verjährung: {if v.urlaubVerfall then "ja" else "nein"}; Ablöse in Geld: {if v.urlaubAbloese then "ja" else "nein"}.",
+     s!"10. Arbeitszeit: Normalarbeitszeit {az.normalTagStunden} h/Tag, {az.normalWocheStunden} h/Woche (andere Verteilung: {if az.andereVerteilungNormalarbeitszeit then "ja" else "nein"}); Höchstgrenzen {az.maxTagStunden} h/Tag, {az.maxWocheStunden} h/Woche, {az.durchschnittWocheStunden} h im Durchschnitt; Überstundenzuschlag {az.ueberstundenZuschlagProzent} %; Ruhepause {az.ruhepauseMinuten} min (Verkürzung § 11 Abs 5: {if az.pausenverkuerzung11Abs5 then "ja" else "nein"}); tägliche Ruhezeit {az.taeglicheRuhezeitStunden} h (KV-Verkürzung § 12 Abs 2: {if az.kvRuhezeitverkuerzung12Abs2 then "ja" else "nein"}); Wochenruhe {az.wochenruheStunden} h.",
+     s!"11. Verfall: {verfallText}",
+     s!"Dienstzettel (§ 2 AVRAG): {dzText}"]
+
+/-- Ein Dokumenttext mit Überschrift für die Ausgabe, die nur der Schnappschuss prüft (nicht die Webseite). -/
+def zusatzText (titel : String) (v : Vertrag) : String :=
+  s!"ZUSATZ-SCHNAPPSCHUSS: {titel}\n{formularText titel v}"
 
 /-- **Der zulässige Mustervertrag:** gleicher Sachverhalt, aber Probezeit ein Monat, gesetzliche Fristen, Konkurrenzklausel
     für ein Jahr mit Strafe unter dem Sechsfachen, aliquote Ausbildungsvereinbarung, ausgewiesenes Grundgehalt. -/
@@ -1708,9 +1800,20 @@ theorem stichtage_nicht_leer :
 theorem beispiel_befunde : (befunde beispielVertrag).map (·.mangel) = maengel beispielVertrag :=
   befunde_mangel _
 
-#eval IO.println formularText
+#eval IO.println (formularText "erfundenes Formular der Nordlicht Handels GmbH, Wien" beispielVertrag)
 #eval IO.println (bericht "Arbeitsvertrag Nordlicht Handels GmbH mit Mängeln (Beispielvertrag)" beispielVertrag)
 #eval IO.println (bericht "Mustervertrag Nordlicht Handels GmbH (zulässig)" musterVertrag)
 #eval IO.println (bericht "Beispielvertrag, Abschluss am 28. 12. 2015 (alte Rechtslage)" beispielAlt)
+
+-- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
+-- die Zweige von `formularText` im Schnappschuss fest.
+#eval IO.println (zusatzText "Mustervertrag Nordlicht Handels GmbH (zulässig)" musterVertrag)
+#eval IO.println (zusatzText "Beispielvertrag, Abschluss am 28. Dezember 2015 (Beginn 4. Jänner 2016)" beispielAlt)
+#eval IO.println (zusatzText "Arbeiterin, Kettenbefristung, offene Konkurrenzklausel, ohne Ausbildung/Probezeit/Verfall"
+  { musterVertrag with
+      art := .arbeiter, befristetBis := some ⟨2027, 2, 28⟩, anzahlBefristungen := 3,
+      probezeitMonate := none,
+      konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, unbilligeErschwerung := .offen },
+      ausbildung := none, verfallMonate := none })
 
 end AustrianLawLean.Pruefungen.Arbeitsvertragscheck
