@@ -1007,7 +1007,7 @@
 | [`Faelle/Volksbegehren.lean`](AustrianLawLean/Faelle/Volksbegehren.lean) | Fall 7.12: Radwege jetzt, knapp an 100 000 vorbei | `mit_den_vier_100000`, `variante_anna_ohne_antrag`, `rueckerstattung_bei_100000` |
 | [`Faelle/Vorsorge.lean`](AustrianLawLean/Faelle/Vorsorge.lean) | Fall 1.6: Vorsorgevollmacht, Patientenverfügung und die Demenz des Vaters | `beatmung_unterbleibt`, `verfuegung_nach_neun_jahren`, `karl_ohne_vorsorge` |
 | [`Faelle/Waehlerevidenz.lean`](AustrianLawLean/Faelle/Waehlerevidenz.lean) | Fall: Mira, die Wählerevidenz und der Berichtigungsantrag (WEviG) | `mira_inland`, `y_inland_und_ausland`, `antrag_fristen`, `mira_ausland`, `pauschale_graz` |
-| [`Faelle/Wahlarztpraxis.lean`](AustrianLawLean/Faelle/Wahlarztpraxis.lean) | §§ 2, 5, 6, 8 FSVG | `anna_beginn`, `ben_nicht_ausgenommen` |
+| [`Faelle/Wahlarztpraxis.lean`](AustrianLawLean/Faelle/Wahlarztpraxis.lean) | §§ 2, 5, 6, 8 FSVG | `aerztin_beginn`, `ziviltechniker_nicht_ausgenommen` |
 | [`Faelle/Wallbox.lean`](AustrianLawLean/Faelle/Wallbox.lean) | Fall 3.3: Wallbox in der Tiefgarage (§§ 16, 24, 29, 32 WEG 2002) | `ohne_widerspruch`, `widerspruch_nachbar`, `wesentliche_beeintraechtigung`, `gemeinsame_ladeanlage` |
 | [`Faelle/Wanderblog.lean`](AustrianLawLean/Faelle/Wanderblog.lean) | Fall 7.3: §§ 1, 3, 42f, 60, 64, 74, 78 UrhG, §§ 9, 11, 13, 24, 25 MedienG, § 5 ECG | `grossvater_foto`, `rezension_zitat_wanderfuehrer`, `pauls_foto`, `impressum_und_offenlegung`, `karl_gegendarstellung` |
 | [`Faelle/Wasserschaden.lean`](AustrianLawLean/Faelle/Wasserschaden.lean) | Fall 4.14: Wasserschaden, Sonntag, Vergleichsgespräche, §§ 903, 933, 1489 ABGB | `frist_ab_ursache`, `sonntag_rettet`, `vergleich_einrede_unwirksam`, `gewaehrleistung_verjaehrt` |

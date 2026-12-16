@@ -56,9 +56,10 @@ Keine aus Rechtsprechung oder Materialien belegt.
 
 ## Befunde
 
-* **Die Einkaufssumme ist Monate mal Monatsbetrag, für Männer und Frauen verschieden (`einkaufssumme_beispiel`,
-  `frauen_billiger`):** 120 Monate kosten einen Mann 10 264,80 Euro, eine Frau 7 185,60 Euro (Betrag nach Abs 5, ohne die Erhöhung
-  nach Abs 8).
+* **Der Grundbetrag des Einkaufs nach Abs 5 ist Monate mal Monatsbetrag, für Männer und Frauen verschieden
+  (`einkaufssumme_beispiel`, `frauen_billiger`):** 120 Monate ergeben für einen Mann 10 264,80 Euro, für eine Frau 7 185,60 Euro.
+  Das ist nicht der zu zahlende Betrag: Nach Abs 8 erhöhen sich Beiträge, die nach dem 31. Dezember 1979 entrichtet werden, in jedem
+  Kalenderjahr um 8,5 v. H.; diese Erhöhung ist nicht modelliert (Annahme 2).
 * **Härtefall (`haerte_zulaessig_gdw`, ausgewiesen als Entfaltung; Grenzen beidseitig in `haerte_grenze`):** Der herabgesetzte Monatsbetrag ist genau dann zulässig, wenn er höchstens der Betrag nach
   Abs 5 und mindestens ein Viertel davon ist (Lesart: ein Viertel wird aufgerundet).
 * **Teilzahlung (`zahlungsweise_ja`, `zahlungsweise_nein`, `zahlungsweise_offen`; ausgewiesen als Entfaltung):** Ist die Zahlung in einem Betrag zumutbar,
@@ -81,6 +82,7 @@ in einem Betrag „nach seiner wirtschaftlichen Lage“ zumutbar ist, hat die Vo
 * Die Berechnung der einkaufbaren Monate aus den Lebensdaten (Abs 2), die Erhöhung der Beiträge (Abs 8), die Herabsetzung als
   Ermessen des Ministers (Abs 9, modelliert ist nur die Grenze), der Anfall der Alterspension frühestens nach Ablauf von 24 Monaten
   nach dem Einlangen des Antrags (Abs 11), Verfahren bei Tod des Antragstellers (Abs 4 und 12).
+* Die Frist für die Zahlung in einem Betrag (sechs Monate ab der Rechtskraft des Bewilligungsbescheids, Abs 6 Satz 1).
 * Die Zahl der Raten innerhalb von 60 und die Höhe jeder Rate (der Normtext bestimmt sie nicht).
 
 Keine Rechtsauskunft. Siehe README.
@@ -163,7 +165,9 @@ theorem zahlungsweise_nein : zahlungsweise .nein = .raten := rfl
 /-- Ausgewiesen (Entfaltung von `zahlungsweise`): ohne Angabe bleibt das Ergebnis offen. -/
 theorem zahlungsweise_offen : zahlungsweise = .offen := rfl
 
-/-- § 20 Abs 6 Satz 2: Die Zahl der Monatsraten ist zulässig, wenn sie zwischen 1 und 60 liegt. -/
+/-- § 20 Abs 6 Satz 2: Die Zahl der Monatsraten ist zulässig, wenn sie zwischen 1 und 60 liegt (Obergrenze aus dem Wortlaut
+    „höchstens 60“; die Untergrenze 1 ist Lesart, der Wortlaut nennt keine, und ob eine einzige Rate noch eine „Teilzahlung“ ist,
+    lässt er offen). -/
 def ratenZahlZulaessig (n : Nat) : Bool := decide (1 ≤ n ∧ n ≤ 60)
 
 /-- Beide Seiten der Grenze: 60 Raten sind zulässig, 61 nicht; null Raten sind keine Teilzahlung. -/
