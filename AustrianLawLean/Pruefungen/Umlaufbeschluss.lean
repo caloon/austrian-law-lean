@@ -447,16 +447,37 @@ theorem beispiel_uebrige_maengel :
       .anfechtbar [.stimmrechtMissachtet, .keineUebersendung, .tagDesAnschlagsFehlt] := by
   decide
 
-/-- Der Umlaufbeschluss als Text, wie ihn die Wohnungseigentümer lesen. -/
-def formularText : String :=
+/-- Der Umlaufbeschluss als Text, erzeugt direkt aus den Feldern des geprüften `UmlaufEntwurf`
+    (kein Auseinanderlaufen zwischen Dokumenttext und Lean-Wert, Issue #903). -/
+def formularText (e : UmlaufEntwurf) : String :=
+  let vText :=
+    if e.vertretungen.isEmpty then ""
+    else
+      let ohne := e.vertretungen.filter fun v => !v.schriftlicheVollmacht
+      if ohne.isEmpty then " Alle Vertretungen erfolgten mit schriftlicher Vollmacht."
+      else if ohne.any fun v => !v.nachtraeglichGenehmigt then
+        " Eine Stimme wurde durch eine Vertreterin ohne schriftliche Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt."
+      else
+        " Eine Stimme wurde ohne schriftliche Vollmacht abgegeben, jedoch vom Eigentümer nachträglich genehmigt."
+  let anschlagText :=
+    match e.anschlag with
+    | some a => s!"Der Beschluss wurde am {tagText a} im Haus angeschlagen"
+    | none => "Der Beschluss wurde nicht im Haus angeschlagen"
+  let uebersandtText :=
+    if e.uebersandt then "und allen Eigentümern übersandt."
+    else "und nicht allen Eigentümern übersandt."
+  let fristText :=
+    match e.fristendeGenannt with
+    | some f => s!"Der Beschluss kann bis {tagText f} angefochten werden."
+    | none => "Ein Ende der Anfechtungsfrist ist nicht genannt."
   String.intercalate "\n"
     ["UMLAUFBESCHLUSS (erfundener Entwurf der Eigentümergemeinschaft Mustergasse 12, 1010 Wien)",
      "1. Vorschlag: Der Rücklagenbeitrag wird auf 1,15 Euro je Quadratmeter Nutzfläche und Monat erhöht. Bitte ankreuzen: Ja / Nein.",
-     "2. Abstimmung: Von 1000 Anteilen haben 300 mit Ja und 100 mit Nein gestimmt, die übrigen nicht geantwortet. Eine Stimme wurde durch eine Vertreterin ohne schriftliche Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt.",
-     "3. Anschlag: Der Beschluss wurde am 10. Februar 2027 im Haus angeschlagen und allen Eigentümern übersandt.",
-     "4. Anfechtung: Der Beschluss kann bis 11. März 2027 angefochten werden."]
+     s!"2. Abstimmung: Von {e.gesamt} Anteilen haben {e.ja} mit Ja und {e.nein} mit Nein gestimmt, die übrigen nicht geantwortet.{vText}",
+     s!"3. Anschlag: {anschlagText} {uebersandtText}",
+     s!"4. Anfechtung: {fristText}"]
 
-#eval IO.println formularText
+#eval IO.println (formularText beispielEntwurf)
 #eval IO.println (bericht "Umlaufbeschluss mit Mängeln (beispielEntwurf)" beispielEntwurf)
 #eval IO.println (bericht "Muster-Umlaufbeschluss (musterUmlaufbeschluss, ordnungsgemäß)" musterUmlaufbeschluss)
 #eval IO.println (bericht "Einem Eigentümer wurde die Gelegenheit nicht gegeben"

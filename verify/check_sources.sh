@@ -223,5 +223,8 @@ fi
 #    ist die Tabelle aus den Zeilen „-- Modultabelle:“ der Module plus site/module-text.md; beide wie erzeugt.
 python3 tools/module_erzeugen.py --pruefen || fail=1
 python3 verify/test_module_erzeugen.py || fail=1
+# 16. Prüfungsseiten-Formular-Gate (#903): neue Seiten erzeugen `formularText` aus dem Lean-Wert (kein parameterloser String).
+python3 verify/pruefungen_formular_gate.py || fail=1
+python3 verify/test_pruefungen_formular.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"
