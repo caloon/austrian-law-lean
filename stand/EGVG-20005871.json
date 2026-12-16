@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20005871",
+  "indizes": [
+    "40/01 Verwaltungsverfahrensgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "EGVG",
+      "gesetzesnummer": "20005871",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40148193",
+      "hash": "sha256:c0ad7565ada45e2b3d5ed3adeb1e2614404e0d42cce67dd762a6cae14a60bd2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
+      ],
+      "notiz": "nur Abs 2 Z 2 (VStG auf das Strafverfahren der Verwaltungsbehörden) zitiert"
+    }
+  ]
+}

@@ -86,14 +86,14 @@ def bem400 : Bemessung :=
 /-- Teil 1: Mia hat Anspruch, der Grund ist § 3, der Vorschuss beträgt 400 Euro. -/
 theorem mia_titelvorschuss :
     anspruchsberechtigt mia = true ∧ pruefe mia lage = .gewaehrbar [.titel] ∧
-    vorschuss .titel bem400 = 40000 ∧ rueckzahler .titel = .kindSoweitHereingebracht := by
+    vorschuss .titel bem400 = some 40000 ∧ rueckzahler .titel = .kindSoweitHereingebracht := by
   decide
 
 /-- Teil 2: Titel von 900 Euro: 855,16 Euro; ist der Titel zu hoch (300 Euro gesetzlich geschuldet),
     300 Euro. -/
 theorem titel_900 :
-    vorschuss .titel { bem400 with beantragt := 90000, titelbetrag := 90000, gesetzlich := 90000 } = 85516 ∧
-    vorschuss .titel { bem400 with gesetzlich := 30000 } = 30000 := by
+    vorschuss .titel { bem400 with beantragt := 90000, titelbetrag := 90000, gesetzlich := 90000 } = some 85516 ∧
+    vorschuss .titel { bem400 with gesetzlich := 30000 } = some 30000 := by
   decide
 
 /-- Teil 3: Pauls Exekution (1 500 Euro netto, zwei Unterhaltsberechtigte, Mia führt Exekution): 375 Euro
@@ -118,8 +118,8 @@ theorem pauls_verteilung :
     den Haftvorschuss nach Billigkeit selbst zurück. -/
 theorem pauls_haft :
     pruefe mia { lage with haftMonate := 8, haftHindertZahlung := true } = .gewaehrbar [.titel, .haft] ∧
-    vorschuss .haft bem400 = 30000 ∧
-    vorschuss .haft { bem400 with alterMonate := 72 } = 42800 ∧
+    vorschuss .haft bem400 = some 30000 ∧
+    vorschuss .haft { bem400 with alterMonate := 72 } = some 42800 ∧
     rueckzahler .haft = .schuldnerNachBilligkeit := by
   decide
 

@@ -66,7 +66,7 @@ def berger : Fall :=
     schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
-    geburt := none,
+    geburt := .volljaehrig,
     hindernis := .keines }
 
 /-- Letzter Tag der Klagefrist nach dem Grundmodell (ohne Verschiebung); an `ende berger` gebunden durch
