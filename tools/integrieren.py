@@ -39,7 +39,9 @@ je Paket; Format wie oben, dazu `importe`): Damit Merges keine Konflikte in `sta
         # Eintrag in stand.json an oder ergänzt `dateien`; den Hash trägt danach ris.py stand --hash-nachtragen nach
     python3 tools/integrieren.py --nach-merge
         # beim Merge (nach `git merge`, auch mit Konflikten): die drei Dateien = Fassung von HEAD plus alle
-        # Übergabedateien, die der gemergte Branch gegenüber der Merge-Basis hinzufügt oder ändert; danach `git add`
+        # Übergabedateien, die der gemergte Branch gegenüber der Merge-Basis hinzufügt oder ändert; danach `git add`.
+        # Mit Merge-Treiber (tools/git_einrichten.sh, tools/merge_stand.py) bleibt stand.json, wie der Treiber es gemergt
+        # hat (die Übergaben kommen idempotent dazu); bei echten Konflikten dort bricht es ohne Änderung ab.
 
 Das Einpflegen ist idempotent und von der Reihenfolge der Pakete unabhängig (gleiche Einträge werden zusammengeführt,
 neue Importe und Tabellenzeilen kommen hinter die letzte Zeile desselben Gesetzes).
@@ -362,8 +364,23 @@ def nach_merge() -> int:
             return 2
         ours, theirs = eltern
     mb = _git("merge-base", ours, theirs).strip()
+    # Mit Merge-Treiber (tools/git_einrichten.sh) ist stand.json schon je Eintrag gemergt, auch mit Änderungen der anderen
+    # Seite, die in keiner Übergabe stehen (Hashes, Löschungen). Dann bleibt diese Fassung, die Übergaben kommen nur dazu.
+    # Hat der Treiber echte Konflikte gemeldet, wird nichts überschrieben (sonst gewönne still HEAD): erst stand.json von
+    # Hand lösen und `git add stand.json`, dann `--nach-merge` noch einmal.
+    treiber = bool(subprocess.run(["git", "config", "--get", "merge.stand.driver"], cwd=ROOT, capture_output=True,
+                                  text=True).stdout.strip()) \
+        and _git("check-attr", "merge", "--", "stand.json").strip().endswith(": stand")
+    behalten = set()
+    if treiber:
+        if "stand.json" in _git("diff", "--name-only", "--diff-filter=U").split():
+            print("stand.json hat echte Konflikte aus dem Merge-Treiber (Marker in der Datei, Meldungen beim Merge): von Hand "
+                  "lösen, `git add stand.json`, dann `python3 tools/integrieren.py --nach-merge` noch einmal. Nichts geändert.")
+            return 1
+        behalten.add("stand.json")
     for f in DREI:
-        (ROOT / f).write_text(_git("show", f"{ours}:{f}"), encoding="utf-8")
+        if f not in behalten:
+            (ROOT / f).write_text(_git("show", f"{ours}:{f}"), encoding="utf-8")
     liste = [x for x in _git("diff", "--name-only", "--diff-filter=AM", mb, theirs, "--", "uebergaben/").split() if x.endswith(".json")]
     rc = 0
     for u in sorted(liste):
@@ -371,7 +388,9 @@ def nach_merge() -> int:
         rc |= main([str(ROOT / u)])
     json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))  # gültiges JSON
     _git("add", *DREI)
-    print(f"nach Merge: {len(liste)} Übergabe(n) eingepflegt, {', '.join(DREI)} aus {ours} neu erzeugt und vorgemerkt"
+    neu = [f for f in DREI if f not in behalten]
+    print(f"nach Merge: {len(liste)} Übergabe(n) eingepflegt, {', '.join(neu)} aus {ours} neu erzeugt"
+          + (", stand.json aus dem Merge-Treiber" if behalten else "") + ", vorgemerkt"
           + ("" if ours == "HEAD" else "; jetzt `git commit --amend --no-edit`"))
     return rc
 

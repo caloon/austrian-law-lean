@@ -5,7 +5,8 @@ In einer Wegwerf-Kopie des Repos (git clone --shared nach /tmp, ändert das Repo
 `stand.json`, `AustrianLawLean.lean` und `site/module.md` wie ein Agent und schreibt seine Übergabe mit
 `--uebergabe-schreiben`. Der zweite Merge hat Konflikte in den drei Dateien; `--nach-merge` löst sie. Geprüft wird:
 keine Konfliktmarker, gültiges JSON, beide Pakete vollständig, gleicher Inhalt unabhängig von der Reihenfolge (als
-Mengen), zweites Einpflegen ändert nichts. Aufruf: `python3 verify/test_integrieren.py` (etwa 10 bis 30 Sekunden).
+Mengen), zweites Einpflegen ändert nichts; dazu ein Lauf mit Merge-Treiber für stand.json (`tools/git_einrichten.sh`),
+der dieselben Einträge ergeben muss. Aufruf: `python3 verify/test_integrieren.py` (etwa 10 bis 30 Sekunden).
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ def sh(cwd: Path, *args: str, ok: bool = True) -> subprocess.CompletedProcess:
     return r
 
 
-def paket(repo: Path, name: str, nor: str, modul: str, bestehend: str) -> None:
+def paket(repo: Path, name: str, nor: str, modul: str, bestehend: str, treiber: bool = False) -> None:
     sh(repo, "git", "checkout", "-q", "-b", name, "main")
     (repo / "AustrianLawLean" / "ABGB" / f"{modul}.lean").write_text(f"-- {nor}\n", encoding="utf-8")
     s = json.loads((repo / "stand.json").read_text(encoding="utf-8"))
@@ -45,7 +46,8 @@ def paket(repo: Path, name: str, nor: str, modul: str, bestehend: str) -> None:
     for n in s["normen"]:  # bestehende Norm, die das Paket zusätzlich zitiert
         if n.get("dokumentnummer") == bestehend:
             n["dateien"] = sorted(set(n.get("dateien", [])) | {f"AustrianLawLean/ABGB/{modul}.lean"})
-    s["stand"] = f"anders-{name}"  # Kopfdaten ändern sich beim Agenten auch; beim Merge gilt HEAD
+    # Kopfdaten ändern sich beim Agenten auch; beim Merge gilt HEAD, mit Merge-Treiber das spätere Datum
+    s["stand"] = f"2026-12-2{name[-1]}" if treiber else f"anders-{name}"
     (repo / "stand.json").write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     lean = repo / "AustrianLawLean.lean"
     lean.write_text(lean.read_text(encoding="utf-8") + f"import AustrianLawLean.ABGB.{modul}\n", encoding="utf-8")
@@ -67,19 +69,23 @@ def zustand(repo: Path) -> tuple:
     return normen, imp, md, s.get("stand")
 
 
-def lauf(reihenfolge: list[str]) -> tuple:
+def lauf(reihenfolge: list[str], treiber: bool = False) -> tuple:
     d = Path(tempfile.mkdtemp(prefix="integrieren-"))
     try:
         repo = d / "repo"
         sh(ROOT, "git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(repo))
         sh(repo, "git", "checkout", "-q", "-b", "main", "HEAD")
-        for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py"):
+        for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py", "tools/merge_stand.py",
+                  "tools/git_einrichten.sh", ".gitattributes"):
             shutil.copy(ROOT / f, repo / f)
         sh(repo, "git", "config", "user.email", "test@example.invalid")
         sh(repo, "git", "config", "user.name", "Test")
+        sh(repo, "git", "add", "-A", "tools", ".gitattributes")
         sh(repo, "git", "commit", "-q", "-am", "Werkzeug", ok=False)
-        paket(repo, "9001", "NOR99990001", "TestPaketA", "NOR40070099")
-        paket(repo, "9002", "NOR99990002", "TestPaketB", "NOR40070099")
+        if treiber:   # Merge-Treiber für stand.json: --nach-merge behält dessen Ergebnis
+            sh(repo, "sh", "tools/git_einrichten.sh")
+        paket(repo, "9001", "NOR99990001", "TestPaketA", "NOR40070099", treiber)
+        paket(repo, "9002", "NOR99990002", "TestPaketB", "NOR40070099", treiber)
         sh(repo, "git", "checkout", "-q", "main")
         konflikte = 0
         for b in reihenfolge:
@@ -113,7 +119,8 @@ def lauf(reihenfolge: list[str]) -> tuple:
         sh(repo, "python3", "tools/integrieren.py", "uebergaben/ABGB-9001.json")
         sh(repo, "python3", "tools/integrieren.py", "uebergaben/ABGB-9002.json")
         pruefe(zustand(repo) == vorher, "zweites Einpflegen ändert nichts")
-        print(f"Reihenfolge {reihenfolge}: {konflikte} Merge(s) mit Git-Konflikt, gelöst mit --nach-merge")
+        print(f"Reihenfolge {reihenfolge}{' mit Merge-Treiber' if treiber else ''}: {konflikte} Merge(s) mit Git-Konflikt, "
+              "gelöst mit --nach-merge")
         return z
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -187,5 +194,7 @@ gleich_bezeichnet()
 a = lauf(["9001", "9002"])
 b = lauf(["9002", "9001"])
 pruefe(a == b, "Ergebnis hängt von der Reihenfolge ab")
+c = lauf(["9001", "9002"], treiber=True)
+pruefe(c[0] == a[0], "mit Merge-Treiber: andere Einträge in stand.json als ohne")
 print("OK: integrieren" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

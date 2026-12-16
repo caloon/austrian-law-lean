@@ -1,0 +1,2 @@
+# Dreiwegemerge je Eintrag (tools/merge_stand.py); wirkt erst nach tools/git_einrichten.sh, sonst Textmerge.
+stand.json merge=stand

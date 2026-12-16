@@ -237,6 +237,7 @@ prüfbar und aussagekräftig** ist:
    python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
    python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
    python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
+   python3 verify/test_merge_stand.py   # Merge-Treiber für stand.json (3d); läuft auch in verify/check_sources.sh
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
@@ -280,6 +281,19 @@ prüfbar und aussagekräftig** ist:
      `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
      mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
      geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
+   * **Merge-Treiber für stand.json (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon `tools/git_einrichten.sh`
+     (einmal, gilt für alle Worktrees; `--pruefen` zeigt, ob es eingerichtet ist; nach einer Änderung an `tools/merge_stand.py`
+     erneut aufrufen). Dann mergt git `stand.json` je Eintrag (`.gitattributes`: `merge=stand`; Schlüssel wie in
+     `verify/test_ris.py`: (land, gesetzesnummer, art, nummer), bei mehrfach bezeichneten Artikeln mit Dokumentnummer;
+     `judikatur` (norm, gericht), `abdeckung` (land, gesetzesnummer)): Änderungen nur einer Seite, neue Einträge beider Seiten,
+     Löschungen, `dateien` und andere Listen als Mengen, bei `stand`, `geprueft`, `hash_stand` das spätere Datum. Ein **echter
+     Konflikt** (dasselbe Feld beidseitig verschieden, etwa `hash` oder `dokumentnummer`, oder gelöscht gegen geändert) endet
+     mit Meldung, Markern in der Datei und `stand.json` als Konflikt in git: beide Werte gegen das RIS prüfen, von Hand lösen,
+     `git add stand.json`. Nie still eine Seite nehmen. Ohne Einrichtung fällt git auf den Textmerge zurück (Konflikte, im
+     schlimmsten Fall still vertauschte Felder). `--nach-merge` behält mit Treiber dessen `stand.json` (auch Änderungen der
+     anderen Seite ohne Übergabe, etwa neue Hashes) und erzeugt nur `AustrianLawLean.lean` und `site/module.md` neu; bei einem
+     Konflikt des Treibers bricht es ohne Änderung ab. Der Treiber greift auch in Branches von vor seiner Einführung
+     (`info/attributes` und eine Kopie des Treibers im gemeinsamen git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub.
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
      Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.
      `Datum.lt`/`le` tauschen, Listenelement weglassen) in Definitionen. Musterfälle und Beispieldaten (`muster*`, `beispiel*`) werden

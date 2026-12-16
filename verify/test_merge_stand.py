@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Offline-Tests für den Merge-Treiber `tools/merge_stand.py` (stand.json je Eintrag, nicht je Zeile).
+
+Geprüft wird: disjunkte neue Einträge beider Seiten, beidseitig verschieden geänderter Eintrag (Konflikt mit Meldung und
+Markern, Exit 1), Löschung gegen Änderung, feldweises Zusammenführen (`dateien`, `hash_stand`), mehrfach bezeichnete
+Artikel (Schlüssel mit Dokumentnummer), Byte-Gleichheit bei einem Merge ohne Änderung am echten stand.json, und ein
+echter `git merge` in einem Wegwerf-Repo nach `tools/git_einrichten.sh`, auch in einem Branch ohne `.gitattributes` und ohne
+Treiber im Arbeitsverzeichnis (alter Paket-Branch). Aufruf: `python3 verify/test_merge_stand.py` (wenige Sekunden).
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import merge_stand  # noqa: E402
+
+
+def norm(nr: str, nor: str, dateien: list[str], **mehr) -> dict:
+    return {"kurz": "ABGB", "gesetzesnummer": "10001622", "art": "§", "nummer": nr, "dokumentnummer": nor,
+            "hash": "sha256:" + "0" * 64, "hash_art": "norm-text-v1", "hash_stand": "2026-12-13", "dateien": dateien, **mehr}
+
+
+BASIS = {
+    "hinweis": "Abgleich mit dem RIS",
+    "stand": "2026-12-09",
+    "geprueft": "2026-12-09",
+    "offen": [],
+    "normen": [norm("1", "NOR10000001", ["AustrianLawLean/ABGB/A.lean"]),
+               norm("2", "NOR10000002", ["AustrianLawLean/ABGB/A.lean"]),
+               norm("3", "NOR10000003", ["AustrianLawLean/ABGB/B.lean"])],
+    "judikatur": [{"norm": "ABGB §1", "gericht": "Justiz", "dateien": ["AustrianLawLean/ABGB/A.lean"], "gesichtet": []}],
+    "abdeckung": [],
+}
+
+
+def text(d: dict) -> str:
+    return merge_stand.formatieren(d)
+
+
+def mergen(b: dict, o: dict, t: dict) -> tuple[str, list]:
+    return merge_stand.mergen(text(b), text(o), text(t))
+
+
+class MergeStandTest(unittest.TestCase):
+    def test_disjunkte_neue_eintraege(self):
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"].append(norm("10", "NOR10000010", ["AustrianLawLean/ABGB/O.lean"]))
+        o["judikatur"].append({"norm": "ABGB §10", "gericht": "Justiz", "dateien": ["AustrianLawLean/ABGB/O.lean"], "gesichtet": []})
+        t["normen"].insert(1, norm("20", "NOR10000020", ["AustrianLawLean/ABGB/T.lean"]))
+        t["normen"].append(norm("21", "NOR10000021", ["AustrianLawLean/ABGB/T.lean"]))
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(konflikte, [])
+        d = json.loads(erg)
+        self.assertEqual([n["nummer"] for n in d["normen"]], ["1", "20", "2", "3", "10", "21"])
+        self.assertEqual([j["norm"] for j in d["judikatur"]], ["ABGB §1", "ABGB §10"])
+        # beide Reihenfolgen: dieselben Einträge
+        erg2, _ = mergen(BASIS, t, o)
+        self.assertEqual(sorted(map(merge_stand._text, json.loads(erg2)["normen"])), sorted(map(merge_stand._text, d["normen"])))
+
+    def test_beidseitig_geaendert_ist_konflikt(self):
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"][1]["hash"] = "sha256:" + "1" * 64
+        t["normen"][1]["hash"] = "sha256:" + "2" * 64
+        t["normen"][0]["dateien"].append("AustrianLawLean/ABGB/T.lean")   # daneben: konfliktfreie Änderung
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(len(konflikte), 1)
+        self.assertIn("ABGB § 2 (NOR10000002)", konflikte[0].pfad)
+        self.assertIn(".hash", konflikte[0].pfad)
+        self.assertIn("<<<<<<< eigen", erg)
+        self.assertIn('"hash": "sha256:' + "1" * 64 + '",', erg)
+        self.assertIn('"hash": "sha256:' + "2" * 64 + '",', erg)
+        with self.assertRaises(ValueError):
+            json.loads(erg)
+
+    def test_loeschung_gegen_aenderung(self):
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        del o["normen"][2]                                   # eigen gelöscht
+        t["normen"][2]["dateien"].append("AustrianLawLean/ABGB/T.lean")   # andere geändert
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(len(konflikte), 1)
+        self.assertIn("eigen gelöscht", konflikte[0].pfad)
+        # umgekehrt
+        erg, konflikte = mergen(BASIS, t, o)
+        self.assertEqual(len(konflikte), 1)
+        self.assertIn("andere Seite gelöscht", konflikte[0].pfad)
+        # Löschung gegen unverändert: gelöscht
+        erg, konflikte = mergen(BASIS, o, copy.deepcopy(BASIS))
+        self.assertEqual(konflikte, [])
+        self.assertEqual([n["nummer"] for n in json.loads(erg)["normen"]], ["1", "2"])
+
+    def test_feldweise(self):
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"][0]["dateien"].append("AustrianLawLean/Faelle/O.lean")
+        o["normen"][0]["hash_stand"] = "2026-12-14"
+        o["stand"] = "2026-12-10"
+        t["normen"][0]["dateien"] = ["AustrianLawLean/ABGB/B.lean"]          # A.lean entfernt, B.lean neu
+        t["normen"][0]["hash_stand"] = "2026-12-15"
+        t["normen"][0]["notiz"] = "neu"
+        t["stand"] = "2026-12-11"
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(konflikte, [])
+        d = json.loads(erg)
+        n = d["normen"][0]
+        self.assertEqual(n["dateien"], ["AustrianLawLean/ABGB/B.lean", "AustrianLawLean/Faelle/O.lean"])
+        self.assertEqual(n["hash_stand"], "2026-12-15")
+        self.assertEqual(n["notiz"], "neu")
+        self.assertEqual(d["stand"], "2026-12-11")
+        # Feldreihenfolge wie bisher (neues Feld hinter seinem Vorgänger)
+        self.assertEqual(list(n), ["kurz", "gesetzesnummer", "art", "nummer", "dokumentnummer", "hash", "hash_art",
+                                   "hash_stand", "dateien", "notiz"])
+
+    def test_beide_neu_gleiche_norm(self):
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"].append(norm("9", "NOR10000009", ["AustrianLawLean/ABGB/O.lean"]))
+        t["normen"].append(norm("9", "NOR10000009", ["AustrianLawLean/ABGB/T.lean"]))
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(konflikte, [])
+        d = json.loads(erg)
+        self.assertEqual([n["dateien"] for n in d["normen"] if n["nummer"] == "9"],
+                         [["AustrianLawLean/ABGB/O.lean", "AustrianLawLean/ABGB/T.lean"]])
+        # verschiedene Dokumentnummer derselben Bezeichnung: Konflikt, nicht still eine Seite
+        t["normen"][-1]["dokumentnummer"] = "NOR10000099"
+        _, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(len(konflikte), 1)
+        self.assertIn("dokumentnummer", konflikte[0].pfad)
+
+    def test_mehrfach_bezeichnet(self):
+        """ABGB „Art. 10“ zweimal (verschiedene Änderungsgesetze): Schlüssel mit Dokumentnummer, beide bleiben."""
+        art = lambda nor, d: {**norm("10", nor, d), "art": "Art."}  # noqa: E731
+        b = copy.deepcopy(BASIS)
+        b["normen"].append(art("NOR12160107", ["AustrianLawLean/ABGB/U.lean"]))
+        o, t = copy.deepcopy(b), copy.deepcopy(b)
+        t["normen"].append(art("NOR12160200", ["AustrianLawLean/ABGB/U.lean"]))
+        o["normen"][-1]["dateien"].append("AustrianLawLean/ABGB/V.lean")
+        erg, konflikte = mergen(b, o, t)
+        self.assertEqual(konflikte, [])
+        d = json.loads(erg)
+        arts = {n["dokumentnummer"]: n["dateien"] for n in d["normen"] if n["art"] == "Art."}
+        self.assertEqual(arts, {"NOR12160107": ["AustrianLawLean/ABGB/U.lean", "AustrianLawLean/ABGB/V.lean"],
+                                "NOR12160200": ["AustrianLawLean/ABGB/U.lean"]})
+
+    def test_byte_gleich_echtes_stand_json(self):
+        roh = (ROOT / "stand.json").read_text(encoding="utf-8")
+        self.assertEqual(merge_stand.formatieren(json.loads(roh)), roh, "stand.json nicht im Format der Werkzeuge")
+        erg, konflikte = merge_stand.mergen(roh, roh, roh)
+        self.assertEqual((erg, konflikte), (roh, []))
+        # nur eine Seite geändert: Ergebnis ist bytegleich diese Seite
+        d = json.loads(roh)
+        d["normen"][5]["dateien"] = d["normen"][5]["dateien"] + ["AustrianLawLean/Test/X.lean"]
+        d["normen"].insert(10, {**d["normen"][10], "nummer": "9999z", "dokumentnummer": "NOR99999999"})
+        geaendert = merge_stand.formatieren(d)
+        self.assertEqual(merge_stand.mergen(roh, roh, geaendert), (geaendert, []))
+        self.assertEqual(merge_stand.mergen(roh, geaendert, roh), (geaendert, []))
+
+    def test_ungueltiges_json_faellt_auf_textmerge(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "o").write_text(text(BASIS), encoding="utf-8")
+            (p / "a").write_text("<<<<<<< kaputt\n", encoding="utf-8")
+            (p / "b").write_text(text(BASIS), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "merge_stand.py"), *(str(p / x) for x in "oab"), "stand.json"],
+                               capture_output=True, text=True)
+            self.assertIn("Textmerge", r.stderr)
+
+
+def sh(cwd: Path, *args: str, ok: bool = True) -> subprocess.CompletedProcess:
+    r = subprocess.run(list(args), cwd=cwd, capture_output=True, text=True)
+    if ok and r.returncode != 0:
+        raise AssertionError(f"{' '.join(args)}: {r.stdout}{r.stderr}")
+    return r
+
+
+class GitMergeTest(unittest.TestCase):
+    """Echter `git merge` mit dem eingerichteten Treiber in einem Wegwerf-Repo (ändert dieses Repo nicht)."""
+
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp(prefix="merge-stand-"))
+        self.repo = r = self.d / "repo"
+        r.mkdir()
+        sh(r, "git", "init", "-q", "-b", "main")
+        sh(r, "git", "config", "user.email", "test@example.invalid")
+        sh(r, "git", "config", "user.name", "Test")
+        (r / "stand.json").write_text(text(BASIS), encoding="utf-8")
+        sh(r, "git", "add", "-A")
+        sh(r, "git", "commit", "-q", "-m", "Basis ohne Treiber")
+        sh(r, "git", "branch", "alt")   # alter Paket-Branch: weder .gitattributes noch tools/merge_stand.py
+        (r / "tools").mkdir()
+        for f in ("merge_stand.py", "git_einrichten.sh"):
+            shutil.copy(ROOT / "tools" / f, r / "tools" / f)
+        shutil.copy(ROOT / ".gitattributes", r / ".gitattributes")
+        sh(r, "git", "add", "-A")
+        sh(r, "git", "commit", "-q", "-m", "Treiber")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def aendern(self, zweig: str, start: str, f) -> None:
+        sh(self.repo, "git", "checkout", "-q", "-B", zweig, start)
+        d = json.loads((self.repo / "stand.json").read_text(encoding="utf-8"))
+        f(d)
+        (self.repo / "stand.json").write_text(text(d), encoding="utf-8")
+        sh(self.repo, "git", "commit", "-q", "-am", zweig)
+
+    def test_ohne_und_mit_einrichtung(self):
+        r = self.repo
+        self.assertEqual(sh(r, "sh", "tools/git_einrichten.sh", "--pruefen", ok=False).returncode, 1)
+        # beide Seiten hängen eine Norm an: Textmerge gibt einen Konflikt
+        self.aendern("a", "main", lambda d: d["normen"].append(norm("10", "NOR10000010", ["AustrianLawLean/ABGB/X.lean"])))
+        self.aendern("b", "main", lambda d: d["normen"].append(norm("11", "NOR10000011", ["AustrianLawLean/ABGB/Y.lean"])))
+        sh(r, "git", "checkout", "-q", "a")
+        self.assertNotEqual(sh(r, "git", "merge", "-q", "--no-edit", "b", ok=False).returncode, 0, "ohne Treiber: Textkonflikt")
+        sh(r, "git", "merge", "--abort")
+        sh(r, "sh", "tools/git_einrichten.sh")
+        sh(r, "sh", "tools/git_einrichten.sh")   # wiederholbar
+        self.assertEqual(sh(r, "sh", "tools/git_einrichten.sh", "--pruefen", ok=False).returncode, 0)
+        self.assertEqual(sh(r, "git", "merge", "-q", "--no-edit", "b", ok=False).returncode, 0, "mit Treiber konfliktfrei")
+        d = json.loads((r / "stand.json").read_text(encoding="utf-8"))
+        self.assertEqual([n["nummer"] for n in d["normen"]], ["1", "2", "3", "10", "11"])
+
+    def test_alter_branch_und_konflikt(self):
+        r = self.repo
+        sh(r, "sh", "tools/git_einrichten.sh")
+        self.aendern("main", "main", lambda d: d["normen"][1]["dateien"].append("AustrianLawLean/ABGB/X.lean"))
+        # alter Branch ohne .gitattributes und ohne Treiber im Arbeitsverzeichnis, main hineinmergen (aus Unterverzeichnis)
+        self.aendern("alt", "alt", lambda d: d["normen"][1]["dateien"].append("AustrianLawLean/ABGB/Y.lean"))
+        (r / "unter").mkdir()
+        self.assertEqual(sh(r / "unter", "git", "merge", "-q", "--no-edit", "main", ok=False).returncode, 0)
+        d = json.loads((r / "stand.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["normen"][1]["dateien"],
+                         ["AustrianLawLean/ABGB/A.lean", "AustrianLawLean/ABGB/X.lean", "AustrianLawLean/ABGB/Y.lean"])
+        # echter Konflikt: git meldet stand.json als nicht gemergt, Meldung nennt den Eintrag
+        self.aendern("k1", "main", lambda d: d["normen"][0].update(hash="sha256:" + "1" * 64))
+        self.aendern("k2", "main", lambda d: d["normen"][0].update(hash="sha256:" + "2" * 64))
+        m = sh(r, "git", "merge", "--no-edit", "k1", ok=False)
+        self.assertNotEqual(m.returncode, 0)
+        self.assertIn("KONFLIKT normen[ABGB § 1 (NOR10000001)].hash", m.stdout + m.stderr)
+        self.assertEqual(sh(r, "git", "diff", "--name-only", "--diff-filter=U").stdout.split(), ["stand.json"])
+
+
+if __name__ == "__main__":
+    unittest.main()
