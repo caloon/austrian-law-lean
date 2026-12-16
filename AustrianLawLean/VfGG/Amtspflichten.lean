@@ -341,7 +341,7 @@ theorem veroeffentlichung_beispiele :
     zuVeroeffentlichen .beruf true = .ja ∧ zuVeroeffentlichen .beruf false = .nein ∧ zuVeroeffentlichen .sonstige true = .offen ∧
     zuVeroeffentlichen .sonstige false = .nein ∧ zuVeroeffentlichen (.leitendeStellung .gmbh) true = .ja := by decide
 
-/-- Dauer drei Jahre nach Beendigung am 31. 3. 2026: am 30. 3. 2029 ja, am 31. 3. 2029 offen, danach nein; vor der Beendigung nein. -/
+/-- Dauer drei Jahre nach Beendigung am 31. 3. 2026: am 30. 3. 2029 ja, am 31. 3. 2029 offen, danach nein; vor der Beendigung ja (Abs 2). -/
 theorem dauer_grenzen :
     veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2026, 3, 30⟩ = .ja ∧ veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .ja ∧
     veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2029, 3, 30⟩ = .ja ∧ veroeffentlichungAufrechtzuerhalten ⟨2026, 3, 31⟩ ⟨2029, 3, 31⟩ = .offen ∧

@@ -14,7 +14,7 @@ Ernennungswege und die Wohnsitzquote, hier nicht doppelt), die Mitteilung einer 
 eines Monats (§ 1 Abs 2 bis 4), die Dauer der Amtszeit der ständigen Referenten (§ 2) und die Ladung zur Verhandlung mit dem Eintritt
 der Ersatzmitglieder (§ 6). Die Monatsfrist des § 1 Abs 3 ist eine **Frist ohne Verfahrensbezug**: das Modell rechnet sie nach zwei
 Lesarten (Ende am Datumstag; Ende nach Art 5 EuFrÜb verschoben) und lässt die Rechtzeitigkeit offen, wo beide auseinandergehen.
-Die Hilfen `rechtzeitigNachMonaten` und `innerhalbDauerJahre` werden von `AustrianLawLean.VfGG.Amtspflichten` mitverwendet.
+Die Hilfe `rechtzeitigNachMonaten` wird von `AustrianLawLean.VfGG.Amtspflichten` mitverwendet.
 
 Zitate:
 * **§ 1 VfGG:**
