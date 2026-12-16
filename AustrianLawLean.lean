@@ -355,6 +355,15 @@ import AustrianLawLean.Faelle.Kommanditgesellschaft
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.Personengesellschaften
+import AustrianLawLean.UGB.ProkuraUmfangWiderruf
+import AustrianLawLean.UGB.HandlungsvollmachtLaden
+import AustrianLawLean.UGB.OGAnmeldungBeteiligung
+import AustrianLawLean.UGB.OGBeschlussfassung
+import AustrianLawLean.UGB.OGGesellschafterpflichten
+import AustrianLawLean.UGB.OGGeschaeftsfuehrung
+import AustrianLawLean.UGB.OGGewinnVertretung
+import AustrianLawLean.UGB.OGHaftungEinwendungen
+import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AVG.Akteneinsicht
 import AustrianLawLean.AVG.Anbringen
