@@ -200,7 +200,7 @@ python3 verify/test_beitraege.py || fail=1
 # 12. Zwischenspeicher (offline): Werkzeuge schreiben im git worktree in den `.ris-cache` des Haupt-Checkouts, damit geholte
 #    RIS-Texte das Entfernen des Worktrees überleben (tools/zwischenspeicher.py).
 python3 verify/test_zwischenspeicher.py || fail=1
-# 13. Merge-Treiber für stand.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag, Konflikte, Byte-Gleichheit
+# 13. Merge-Treiber für stand/*.json (offline, Wegwerf-Repo in /tmp): Dreiwegemerge je Eintrag und Datei, Konflikte, Byte-Gleichheit
 #    (tools/merge_stand.py, eingerichtet mit tools/git_einrichten.sh).
 python3 verify/test_merge_stand.py || fail=1
 # 14. Rechtsstand je Gesetz (tools/stand_daten.py): jede Datei in stand/ im Format, jeder Eintrag in der Datei seines

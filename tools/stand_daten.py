@@ -43,6 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERZEICHNIS = "stand"
 KOPF = "kopf.json"
+ALT = "stand.json"   # die eine Datei von vor der Aufteilung (alte Zweige, Tests)
 ALLGEMEIN = "judikatur-allgemein.json"
 LISTEN = ("normen", "judikatur", "abdeckung")
 KOPFFELDER_DATEI = ("land", "gesetzesnummer")   # Kopf einer Gesetzesdatei

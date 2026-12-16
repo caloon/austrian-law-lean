@@ -289,8 +289,14 @@ prüfbar und aussagekräftig** ist:
      haben dieselbe Form wie früher. Werkzeuge lesen und schreiben nur über `tools/stand_daten.py` (`laden`, `speichern`,
      `text`, `laden_rev`); `speichern` legt jeden Eintrag in die Datei seines Gesetzes und schreibt nur geänderte Dateien.
      `python3 tools/stand_daten.py pruefen` (auch in `verify/check_sources.sh`) prüft Format und Zuordnung, `ordnen`
-     verschiebt falsch abgelegte Einträge, `teilen` macht aus einem alten `stand.json` (etwa nach dem Merge eines Zweigs von
-     vor der Umstellung) wieder `stand/`, `zusammen` gibt den ganzen Stand als ein JSON aus.
+     verschiebt falsch abgelegte Einträge, `zusammen` gibt den ganzen Stand als ein JSON aus.
+     **Zweige von vor der Umstellung** (noch mit `stand.json`): Der Merge endet mit einem Konflikt auf `stand.json`
+     (bei uns gelöscht, im Zweig geändert). `python3 tools/integrieren.py --nach-merge` (oder `python3 tools/stand_daten.py
+     nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
+     Merge-Treibers auf `stand/` an und entfernt `stand.json`; was main seither geändert hat, bleibt. Bei einem echten
+     Konflikt stehen Marker in der Datei: von Hand lösen, `python3 tools/stand_daten.py ordnen`, `git rm stand.json`,
+     `git add stand`. **Nicht** `teilen`: Das schreibt `stand/` ganz aus dem `stand.json` des Zweigs neu und verliert
+     alle Änderungen von main seit dem Abzweigen (nur für die einmalige Umstellung gedacht).
    * **Merge-Treiber für `stand/*.json` (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon `tools/git_einrichten.sh`
      aufrufen. Das gilt einmal für alle Worktrees. `--pruefen` zeigt, ob es eingerichtet ist; nach einer Änderung an
      `tools/merge_stand.py` erneut aufrufen; eine fremde `merge.stand.driver`-Einstellung ersetzt es nur mit `--erzwingen`.

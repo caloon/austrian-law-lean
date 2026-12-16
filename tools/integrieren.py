@@ -409,7 +409,7 @@ def nach_merge() -> int:
     def hat(rev: str, pfad: str) -> bool:
         return subprocess.run(["git", "cat-file", "-e", f"{rev}:{pfad}"], cwd=ROOT, capture_output=True).returncode == 0
     offen_alt = any(f == "stand.json" or f.startswith(STAND + "/") for f in _git("diff", "--name-only", "--diff-filter=U").split())
-    if hat(theirs, "stand.json") and not hat(ours, "stand.json") and not offen_alt and not (ROOT / "stand.json").exists():
+    if hat(theirs, "stand.json") and not hat(ours, "stand.json") and not offen_alt and not (ROOT / stand_daten.ALT).exists():
         print("stand.json des alten Zweigs ist schon aufgelöst (nachmergen und Handlösung): stand/ bleibt, wie es ist")
         behalten.add(STAND)
     elif hat(theirs, "stand.json") and not hat(ours, "stand.json"):
@@ -445,7 +445,7 @@ def nach_merge() -> int:
     _git("add", "-A", *DREI)
     neu = [f for f in DREI if f not in behalten]
     print(f"nach Merge: {len(liste)} Übergabe(n) eingepflegt, {', '.join(neu)} aus {ours} neu erzeugt und vorgemerkt"
-          + ("; stand/ aus dem Merge von git (Treiber oder nur eine Seite geändert)" if behalten else "")
+          + ("; stand/ behalten (Treiber, nur eine Seite geändert oder alter Zweig nachgemergt)" if behalten else "")
           + ("" if ours == "HEAD" else "; jetzt `git commit --amend --no-edit`"))
     return rc
 
