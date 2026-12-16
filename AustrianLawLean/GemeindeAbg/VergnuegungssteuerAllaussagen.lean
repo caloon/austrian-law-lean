@@ -227,4 +227,15 @@ example : flaechenabgabe .burgenland 25 false 0 = some (105 * zehner 25) ∧ fla
     flaechenabgabe .salzburg 25 false 134 = some 400 ∧ flaechenabgabe .salzburg 25 true 134 = some 200 := by
   decide
 
+/-- Beispiele zu `runde10_mono`, `runde10_idempotent` und `flaechenabgabe_sbg_ueber` an Zahlen: 2,54 Euro (gerundet 2,50) wird nie höher gerundet als 2,55 Euro
+(gerundet 2,60); 2,60 Euro bleiben bei erneuter Rundung; ein Salzburger Satz von 1,35 Euro je angefangene 10 m² ist unzulässig. -/
+example : runde10 254 ≤ runde10 255 ∧ runde10 (runde10 255) = runde10 255 ∧ flaechenabgabe .salzburg 25 false 135 = none :=
+  ⟨runde10_mono (by decide), runde10_idempotent 255, flaechenabgabe_sbg_ueber 25 135 false (by decide)⟩
+
+/-- Beispiele zu `flaechenabgabe_monoton` und `flaechenabgabe_freien_nie_mehr` (Annahmen an Zahlen erfüllt): Burgenland 25 m² (drei Zehner, 3,15 Euro) gegen
+31 m² (vier Zehner, 4,20 Euro); Salzburg 25 m² bei 1,34 Euro im Freien 2 Euro, im Saal 4 Euro. -/
+example : 315 ≤ 420 ∧ 200 ≤ 400 :=
+  ⟨flaechenabgabe_monoton .burgenland 25 31 false 0 315 420 (by decide) (by decide) (by decide),
+    flaechenabgabe_freien_nie_mehr .salzburg 25 134 200 400 (by decide) (by decide)⟩
+
 end AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen

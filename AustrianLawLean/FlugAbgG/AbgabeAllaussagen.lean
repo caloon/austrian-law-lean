@@ -171,4 +171,22 @@ example : abgabe .ab2020 .lang 349999 linienflug personenBeispiel = some (3000 *
     abgabe .ab2020 .lang 1000000 linienflug (personenBeispiel.take 50 ++ personenBeispiel.drop 50) = some 105600 ∧
     abgabe .ab2020 .lang 300000 linienflug personenBeispiel = some (3000 * 88) := by decide
 
+/-- Beispiele zu `fassungFuer_monoton`, `rechtsgeschaeft_ab_2020_ohne_wirkung` und `altes_rechtsgeschaeft_haelt_alt` an Daten: Ein Abflug am 1. September 2020
+statt am 31. August 2020 gibt nie eine ältere Fassung; ein Ticket vom 1. Jänner 2021 für einen Abflug am 1. März 2025 wirkt wie gar keines; ein Ticket vom
+24. Dezember 2019 hält für denselben Abflug die Staffel am Leben. -/
+example : rang (fassungFuer (datum 2020 8 31) none) ≤ rang (fassungFuer (datum 2020 9 1) none) ∧
+    fassungFuer (datum 2025 3 1) (some (datum 2021 1 1)) = fassungFuer (datum 2025 3 1) none ∧
+    fassungFuer (datum 2025 3 1) (some (datum 2019 12 24)) = .bis2020 :=
+  ⟨fassungFuer_monoton _ _ none (by decide), rechtsgeschaeft_ab_2020_ohne_wirkung _ _ (by decide),
+    altes_rechtsgeschaeft_haelt_alt _ _ (by decide) (by decide)⟩
+
+/-- Beispiele zu `abgabe_neu_grenzen`, `abgabe_nicht_pflichtig_null` und `zahlende_le` an `personenBeispiel`: Der Linienflug über 1 000 km liegt zwischen 12 und
+30 Euro je zahlendem Passagier; derselbe Flug mit einem Luftfahrzeug von höchstens 2 000 kg Abfluggewicht ist befreit (§ 3 Z 7) und kostet nach der Staffel 0;
+es zahlen nie mehr Personen, als an Bord sind. -/
+example : (∃ x, abgabe .ab2020 .lang 1000000 linienflug personenBeispiel = some x ∧ 1200 * zahlende personenBeispiel ≤ x ∧
+      x ≤ 3000 * zahlende personenBeispiel) ∧
+    abgabe .bis2020 .kurz 300000 { linienflug with abfluggewichtKg := 2000 } personenBeispiel = some 0 ∧
+    zahlende personenBeispiel ≤ personenBeispiel.length :=
+  ⟨abgabe_neu_grenzen _ _ _ _ (by decide), abgabe_nicht_pflichtig_null _ _ _ _ _ (by decide) (by decide), zahlende_le _⟩
+
 end AustrianLawLean.FlugAbgG.Abgabe
