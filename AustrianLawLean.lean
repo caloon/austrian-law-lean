@@ -532,6 +532,7 @@ import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
+import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
 import AustrianLawLean.BKUVG.Angehoerige
@@ -1115,6 +1116,7 @@ import AustrianLawLean.Fragen.Betriebsrat
 import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
+import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
@@ -1196,6 +1198,7 @@ import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
+import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -1239,6 +1242,7 @@ import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
 import AustrianLawLean.Fragen.ParteienMeldung
@@ -1535,6 +1539,7 @@ import AustrianLawLean.KflG.Konzession
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
+import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KHVG.Direktanspruch
@@ -1734,6 +1739,7 @@ import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
+import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NVG.Beitrag
@@ -1760,6 +1766,7 @@ import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
 import AustrianLawLean.OTPG.Verstorbene
 import AustrianLawLean.PakStG.Steuer
+import AustrianLawLean.PakStG.SteuerAllaussagen
 import AustrianLawLean.PakStG.Verfahren
 import AustrianLawLean.PartG.Foerderung
 import AustrianLawLean.PartG.Meldung
