@@ -118,6 +118,34 @@ class SpeichernTest(unittest.TestCase):
         self.assertEqual(v["BKUVG-10008215.json"]["judikatur"], [d["judikatur"][0]])
         self.assertEqual(v[stand_daten.ALLGEMEIN]["judikatur"], [d["judikatur"][1]])
 
+    def test_indizes_kopf_und_gate(self):
+        w = self.tmp
+        d = {"stand": "2026-12-01", "normen": [norm("ABGB", "10001622", "1", "NOR1"),
+                                               norm("OhneG", "20009999", "1", "NOR2")]}
+        stand_daten.speichern(d, w / "stand")
+        # Ohne indizes meldet indizes_pflicht=True Fehler für beide Gesetze
+        fehler = stand_daten.pruefen(w, indizes_pflicht=True)
+        self.assertEqual(len(fehler), 2, fehler)
+        self.assertTrue(all("indizes fehlt" in f for f in fehler))
+        # Indizes setzen: einmal gefüllt, einmal ausdrücklich leer ("ohne Index")
+        geaendert = stand_daten.setze_indizes({
+            (None, "10001622"): ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"],
+            (None, "20009999"): [],
+        }, w / "stand")
+        self.assertEqual(sorted(geaendert), ["ABGB-10001622.json", "OhneG-20009999.json"])
+        self.assertEqual(stand_daten.pruefen(w, indizes_pflicht=True), [])
+        # Rundweg laden -> speichern bewahrt indizes (auch die leere Liste)
+        self.assertEqual(stand_daten.speichern(stand_daten.laden(w), w), [])
+        idx = stand_daten.indizes(w)
+        self.assertEqual(idx[(None, "10001622")], ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"])
+        self.assertEqual(idx[(None, "20009999")], [])
+        # Ungültiger Typ wird gemeldet
+        p = w / "stand" / "OhneG-20009999.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj["indizes"] = "20/01"
+        p.write_text(stand_daten.formatieren(obj), encoding="utf-8")
+        self.assertTrue(any("indizes muss eine Liste" in f for f in stand_daten.pruefen(w, indizes_pflicht=True)))
+
 
 def git(w: Path, *a: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(w), *a], capture_output=True, text=True)

@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000974",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. IBG 2015",

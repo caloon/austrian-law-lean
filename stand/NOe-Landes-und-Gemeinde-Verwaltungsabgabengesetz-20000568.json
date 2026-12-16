@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000568",
+  "indizes": [
+    "38 Verwaltungsabgaben und Gebühren"
+  ],
   "normen": [
     {
       "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",

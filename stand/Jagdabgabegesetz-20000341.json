@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000341",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
   "normen": [
     {
       "kurz": "Jagdabgabegesetz",

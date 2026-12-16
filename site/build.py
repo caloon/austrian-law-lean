@@ -2316,6 +2316,11 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
                                                              encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
+    (ziel / "sachgebiete").mkdir(exist_ok=True)
+    for sg in DATEN_GESETZE.get("sachgebiete", []):
+        (ziel / "sachgebiete" / f"{sg['id']}.json").write_text(
+            json.dumps(sg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
     sys.path.insert(0, str(ROOT / "tools"))
     import gesetzesgruppen  # Seiten der Gruppen kleiner Gesetze (gesetze/gruppen/<id>.html): eigenes Werkzeug, nur Daten
     try:
@@ -2404,7 +2409,11 @@ def main() -> None:
     import gesetze_seite
     try:
         _, _, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT)
-        DATEN_GESETZE.update(gesetze=[d["daten"] for d in gesetze_zahlen["detail"]], alle=gesetze_zahlen["alle_daten"])
+        DATEN_GESETZE.update(
+            gesetze=[d["daten"] for d in gesetze_zahlen["detail"]],
+            alle=gesetze_zahlen["alle_daten"],
+            sachgebiete=gesetze_zahlen["sachgebiete_daten"],
+        )
     except ValueError as exc:
         raise SystemExit(f"FEHLER (Gesetze): {exc}") from exc
     inhalt_liste = inhalt_seiten()[1]
@@ -2521,7 +2530,12 @@ def main() -> None:
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:
-        art = "gesetze-alle" if e["rel_url"] == "gesetze/alle.html" else f"gesetz-{e['tiefe']}"
+        if e["rel_url"] == "gesetze/alle.html":
+            art = "gesetze-alle"
+        elif e["rel_url"].startswith("gesetze/sachgebiet/"):
+            art = "gesetze-sachgebiet"
+        else:
+            art = f"gesetz-{e['tiefe']}"
         eintragen(e["titel"], "gesetze.html", pfad=e["rel_url"], art=art)
 
     # Unterseiten unter Diagramme (DIAGRAMM_SEITEN) und Verwandte Projekte (VERWANDTE_SEITEN)

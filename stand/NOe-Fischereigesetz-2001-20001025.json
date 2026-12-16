@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001025",
+  "indizes": [
+    "65 Jagd- und Fischereirecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ Fischereigesetz 2001",

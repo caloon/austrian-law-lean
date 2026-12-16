@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001130",
+  "indizes": [
+    "20 Förderungs- und Fondswesen"
+  ],
   "normen": [
     {
       "kurz": "Festsetzung der Höhe des Wohnbauförderungsbeitrags",

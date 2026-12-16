@@ -205,16 +205,40 @@ class TestSeiten(unittest.TestCase):
         for z in self.zahlen["detail"]:  # Gesetze mit Detailseite stehen mit denselben Zahlen und verlinkt in der Tabelle
             zeile = next(a for a in self.zahlen["alle"] if a["nr"] == z["gesetzesnummer"] and a["kreis"] == "Bund")
             self.assertEqual((zeile["x"], zeile["gesamt"], zeile["detail"]), (z["erfasst"], z["gesamt"], z["rel_url"]))
-        alle_seiten = "".join(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alle.html")
-        self.assertEqual(alle_seiten.count("<tr><td>"), len(self.zahlen["alle"]))
-        self.assertNotIn("Offenes Recht", self.karten + self.tabelle + alle_seiten)
+        alle_seite = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alle.html")
+        sg_seiten = [s for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/")]
+        self.assertGreaterEqual(len(sg_seiten), 9)
+        for sg in self.zahlen["sachgebiete_daten"]:
+            self.assertIn(f'href="{sg["pfad"]}"', alle_seite)
+        sg_md = "".join(s["md"] for s in sg_seiten)
+        self.assertEqual(sg_md.count("<tr><td>"), len(self.zahlen["alle"]))
+        self.assertNotIn("Offenes Recht", self.karten + self.tabelle + alle_seite + sg_md)
 
     def test_seitengroesse(self) -> None:
         for s in self.seiten:
-            if s["rel_url"] != "gesetze/alle.html":  # gewollt eine große Seite ohne Grenze
+            if not s["rel_url"].startswith("gesetze/sachgebiet/"):
                 self.assertLess(len(s["md"].encode("utf-8")), MD_MAX, s["rel_url"])
         urls = [s["rel_url"] for s in self.seiten]
         self.assertEqual(len(set(urls)), len(urls), "Seitenname doppelt")
+
+    def test_sachgebiet_zuordnen(self) -> None:
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Bund", ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]),
+            ("justiz", "20", "Privatrecht", "20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"),
+        )
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Bund", ["83 Natur-, Umwelt- und Klimaschutz"]),
+            ("gesundheit-umwelt", "83", "Natur-, Umwelt- und Klimaschutz", "83 Natur-, Umwelt- und Klimaschutz"),
+        )
+        # Landesrecht hat eigene Systematiken und wird nicht geraten
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Wien", ["10/10 Baurecht sowie Straßen- und Wegerecht"]),
+            ("ohne-zuordnung", "Wien", "Wien", "10/10 Baurecht sowie Straßen- und Wegerecht"),
+        )
+        self.assertEqual(
+            gs.sachgebiet_zuordnen("Bund", []),
+            ("ohne-zuordnung", "Bund", "Bund", "ohne Index"),
+        )
 
 
 class TestMutation(unittest.TestCase):

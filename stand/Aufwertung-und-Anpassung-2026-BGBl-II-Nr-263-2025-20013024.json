@@ -1,5 +1,10 @@
 {
   "gesetzesnummer": "20013024",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz",
+    "66/02 Andere Sozialversicherungsgesetze",
+    "66/03 Sonstiges Sozialversicherung"
+  ],
   "normen": [
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",

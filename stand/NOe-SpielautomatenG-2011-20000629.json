@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000629",
+  "indizes": [
+    "70 Regelungen des Gewerbes und anderer Wirtschaftstätigkeiten"
+  ],
   "normen": [
     {
       "kurz": "NÖ SpielautomatenG 2011",

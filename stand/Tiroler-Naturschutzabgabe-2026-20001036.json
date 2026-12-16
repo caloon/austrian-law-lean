@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20001036",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
   "normen": [
     {
       "kurz": "Tiroler Naturschutzabgabe 2026",

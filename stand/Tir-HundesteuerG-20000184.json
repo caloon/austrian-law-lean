@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000184",
+  "indizes": [
+    "3702 Hundeabgabe"
+  ],
   "normen": [
     {
       "kurz": "Tir. HundesteuerG",

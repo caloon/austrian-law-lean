@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000614",
+  "indizes": [
+    "69 Wasserrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ GWLG 1978",

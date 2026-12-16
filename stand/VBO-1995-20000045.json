@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000045",
+  "indizes": [
+    "20 Dienstrecht (D)",
+    "20/10 Dienst-, Besoldungs- und Pensionsrecht"
+  ],
   "normen": [
     {
       "kurz": "VBO 1995",

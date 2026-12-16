@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000404",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/20 Veterinärrecht, Tierhaltung, Tierzuchtförderung"
+  ],
   "normen": [
     {
       "kurz": "Wiener Tierhaltegesetz",

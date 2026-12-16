@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000536",
+  "indizes": [
+    "63 Abfall"
+  ],
   "normen": [
     {
       "kurz": "Vbg. Landes-AWG",

@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000224",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
   "normen": [
     {
       "kurz": "OoeLBG",

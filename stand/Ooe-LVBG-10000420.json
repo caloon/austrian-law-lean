@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000420",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
   "normen": [
     {
       "kurz": "Oö. LVBG",

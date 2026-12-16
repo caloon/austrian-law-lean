@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000296",
+  "indizes": [
+    "7070 Veranstaltung, Theater"
+  ],
   "normen": [
     {
       "kurz": "Stmk. VeranstG 2012",

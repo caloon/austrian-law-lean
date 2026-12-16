@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001124",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
   "normen": [
     {
       "kurz": "Bgld. JagdG 2017",

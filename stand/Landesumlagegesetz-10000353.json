@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000353",
+  "indizes": [
+    "3200 Landesumlage"
+  ],
   "normen": [
     {
       "kurz": "Landesumlagegesetz",

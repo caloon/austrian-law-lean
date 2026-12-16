@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000413",
+  "indizes": [
+    "91 Grundverkehr"
+  ],
   "normen": [
     {
       "kurz": "Oö. GVG 1994",

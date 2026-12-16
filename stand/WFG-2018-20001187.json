@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001187",
+  "indizes": [
+    "8300 Wohnbauförderung, Wohnhaussanierung"
+  ],
   "normen": [
     {
       "kurz": "WFG 2018",

@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000119",
+  "indizes": [
+    "9020 Landarbeitsordnung"
+  ],
   "normen": [
     {
       "kurz": "Bgld. LAO 1977",

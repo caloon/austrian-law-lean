@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000142",
+  "indizes": [
+    "3700 Benützungsabgabe, Gebrauchsabgabe"
+  ],
   "normen": [
     {
       "kurz": "Tir. GebrauchsabgabeG",

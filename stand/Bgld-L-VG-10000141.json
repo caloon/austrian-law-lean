@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000141",
+  "indizes": [
+    "0001 LVerfassung"
+  ],
   "normen": [
     {
       "kurz": "Bgld. L-VG",

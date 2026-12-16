@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000849",
+  "indizes": [
+    "15 Fremdenverkehr"
+  ],
   "normen": [
     {
       "kurz": "S.CampG",

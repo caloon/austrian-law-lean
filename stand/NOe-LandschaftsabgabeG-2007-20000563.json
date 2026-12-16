@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000563",
+  "indizes": [
+    "36 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "NÖ LandschaftsabgabeG 2007",

@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000038",
+  "indizes": [
+    "00 Landesverfassung, Landtag und Landesregierung"
+  ],
   "normen": [
     {
       "kurz": "NÖ LV 1979",

@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001126",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
   "normen": [
     {
       "kurz": "Sbg. AWG 1998",

@@ -46,7 +46,7 @@ KOPF = "kopf.json"
 ALT = "stand.json"   # die eine Datei von vor der Aufteilung (alte Zweige, Tests)
 ALLGEMEIN = "judikatur-allgemein.json"
 LISTEN = ("normen", "judikatur", "abdeckung")
-KOPFFELDER_DATEI = ("land", "gesetzesnummer")   # Kopf einer Gesetzesdatei
+KOPFFELDER_DATEI = ("land", "gesetzesnummer", "indizes")   # Kopf einer Gesetzesdatei
 # Rechtsprechung schreibt manche Gesetze anders als der Kurzname im Stand: Anfang von `norm` → `kurz` im Stand
 JUDIKATUR_ALIAS = {
     "B-KUVG": "BKUVG",
@@ -174,17 +174,23 @@ def judikatur_gesetz(norm: str, ziele: dict[str, tuple | None]) -> tuple | None:
 
 
 def verteilen(daten: dict, vorhandene_namen: dict[tuple, str] | None = None,
-              ziele: dict[str, tuple | None] | None = None) -> dict[str, dict]:
+              ziele: dict[str, tuple | None] | None = None,
+              koepfe: dict[tuple, dict] | None = None) -> dict[str, dict]:
     """Gesamtobjekt → {Dateiname: Inhalt}. `vorhandene_namen` (Gesetz → Dateiname) hält bestehende Namen fest; `ziele`
-    (Kurzname → Gesetz) ersetzt die Zuordnung der Judikatur aus den eigenen Normen (nachmergen: dieselbe für alle Seiten)."""
+    (Kurzname → Gesetz) ersetzt die Zuordnung der Judikatur aus den eigenen Normen (nachmergen: dieselbe für alle Seiten);
+    `koepfe` (Gesetz → zusätzliche Kopffelder wie `indizes`) bewahrt gesetzweite Metadaten im Dateikopf."""
     namen = dict(vorhandene_namen or {})
+    extra_koepfe = dict(koepfe or {})
     gesetze: dict[tuple, dict] = {}
     kurz_zaehler: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
 
     def fach(g: tuple) -> dict:
         if g not in gesetze:
             kopf = {"land": g[0]} if g[0] else {}
-            gesetze[g] = {**kopf, "gesetzesnummer": g[1], "normen": [], "judikatur": [], "abdeckung": []}
+            kopf["gesetzesnummer"] = g[1]
+            if g in extra_koepfe and "indizes" in extra_koepfe[g]:
+                kopf["indizes"] = extra_koepfe[g]["indizes"]
+            gesetze[g] = {**kopf, "normen": [], "judikatur": [], "abdeckung": []}
         return gesetze[g]
 
     for n in daten.get("normen", []):
@@ -226,8 +232,9 @@ def verteilen(daten: dict, vorhandene_namen: dict[tuple, str] | None = None,
     return erg
 
 
-def _vorhandene_namen(verz: Path) -> dict[tuple, str]:
-    namen = {}
+def _vorhandene_meta(verz: Path) -> tuple[dict[tuple, str], dict[tuple, dict]]:
+    namen: dict[tuple, str] = {}
+    koepfe: dict[tuple, dict] = {}
     for f in verz.glob("*.json"):
         if f.name in (KOPF, ALLGEMEIN):
             continue
@@ -236,11 +243,64 @@ def _vorhandene_namen(verz: Path) -> dict[tuple, str]:
         except (OSError, ValueError):
             continue
         if isinstance(d, dict) and d.get("gesetzesnummer"):
-            namen[_gesetz(d)] = f.name
-    return namen
+            g = _gesetz(d)
+            namen[g] = f.name
+            if "indizes" in d:
+                koepfe[g] = {"indizes": d["indizes"]}
+    return namen, koepfe
 
 
-def speichern(daten: dict, pfad: Path | str | None = None) -> list[str]:
+def _vorhandene_namen(verz: Path) -> dict[tuple, str]:
+    return _vorhandene_meta(verz)[0]
+
+
+def indizes(pfad: Path | str | None = None) -> dict[tuple, list[str] | None]:
+    """RIS-Indizes je Gesetz `(land, gesetzesnummer)` aus `stand/`; `None`, wenn das Feld fehlt, `[]` für „ohne Index“."""
+    p, einzeln = _verzeichnis(pfad)
+    if einzeln or not p.is_dir():
+        return {}
+    erg: dict[tuple, list[str] | None] = {}
+    for f in sorted(p.glob("*.json")):
+        if f.name in (KOPF, ALLGEMEIN):
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(d, dict) and d.get("gesetzesnummer"):
+            erg[_gesetz(d)] = d.get("indizes")
+    return erg
+
+
+def setze_indizes(updates: dict[tuple, list[str]], pfad: Path | str | None = None) -> list[str]:
+    """Schreibt `indizes` für die angegebenen Gesetze `(land, gesetzesnummer)` in den Kopf ihrer Datei in `stand/`."""
+    p, einzeln = _verzeichnis(pfad)
+    if einzeln:
+        raise ValueError("setze_indizes braucht das Verzeichnis stand/, keine Einzeldatei")
+    geaendert: list[str] = []
+    for f in sorted(p.glob("*.json")):
+        if f.name in (KOPF, ALLGEMEIN):
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if not (isinstance(d, dict) and d.get("gesetzesnummer")):
+            continue
+        g = _gesetz(d)
+        if g not in updates:
+            continue
+        neu_obj: dict = {}
+        if d.get("land"):
+            neu_obj["land"] = d["land"]
+        neu_obj["gesetzesnummer"] = d["gesetzesnummer"]
+        neu_obj["indizes"] = list(updates[g])
+        for k, v in d.items():
+            if k not in ("land", "gesetzesnummer", "indizes"):
+                neu_obj[k] = v
+        neu = formatieren(neu_obj)
+        if f.read_text(encoding="utf-8") != neu:
+            f.write_text(neu, encoding="utf-8")
+            geaendert.append(f.name)
+    return geaendert
+
+
+def speichern(daten: dict, pfad: Path | str | None = None,
+              koepfe: dict[tuple, dict] | None = None) -> list[str]:
     """Verteilt das Gesamtobjekt auf die Dateien; schreibt nur geänderte, entfernt Dateien ohne Inhalt.
     Gibt die geschriebenen und entfernten Dateinamen zurück. Nicht atomar: Die Dateien werden nacheinander geschrieben;
     bricht ein Lauf mitten drin ab, `git diff stand/` ansehen (`pruefen` findet nur falsch abgelegte Einträge)."""
@@ -252,7 +312,10 @@ def speichern(daten: dict, pfad: Path | str | None = None) -> list[str]:
             return [p.name]
         return []
     p.mkdir(parents=True, exist_ok=True)
-    soll = verteilen(daten, _vorhandene_namen(p))
+    namen, vorh_koepfe = _vorhandene_meta(p)
+    if koepfe:
+        vorh_koepfe.update(koepfe)
+    soll = verteilen(daten, namen, koepfe=vorh_koepfe)
     geaendert = []
     for name, inhalt in soll.items():
         f = p / name
@@ -341,8 +404,9 @@ def nachmergen(basis_rev: str, zweig_rev: str, wurzel: Path | str | None = None,
 
 # --- Prüfung (Gate) ------------------------------------------------------------------------------------------------------
 
-def pruefen(wurzel: Path | str | None = None) -> list[str]:
-    """Fehler: altes stand.json noch da, Datei nicht im Format, Eintrag in der falschen Datei, Kopf fehlt."""
+def pruefen(wurzel: Path | str | None = None, *, indizes_pflicht: bool = False) -> list[str]:
+    """Fehler: altes stand.json noch da, Datei nicht im Format, Eintrag in der falschen Datei, Kopf fehlt.
+    Mit `indizes_pflicht=True` (Gate): jede Gesetzesdatei braucht `indizes` (Liste von RIS-Indizes oder `[]` für „ohne Index“)."""
     w = Path(wurzel) if wurzel is not None else ROOT
     fehler = []
     if (w / "stand.json").exists():
@@ -367,15 +431,22 @@ def pruefen(wurzel: Path | str | None = None) -> list[str]:
             continue
         if formatieren(d) != t:
             fehler.append(f"{VERZEICHNIS}/{f.name}: nicht im Format (json.dumps indent=2, ensure_ascii=False, Zeilenende)")
-        if f.name not in (KOPF, ALLGEMEIN) and not (isinstance(d, dict) and d.get("gesetzesnummer")):
-            fehler.append(f"{VERZEICHNIS}/{f.name}: Kopf mit gesetzesnummer fehlt")
+        if f.name not in (KOPF, ALLGEMEIN):
+            if not (isinstance(d, dict) and d.get("gesetzesnummer")):
+                fehler.append(f"{VERZEICHNIS}/{f.name}: Kopf mit gesetzesnummer fehlt")
+            elif "indizes" in d:
+                if not isinstance(d["indizes"], list) or not all(isinstance(x, str) and x.strip() for x in d["indizes"]):
+                    fehler.append(f"{VERZEICHNIS}/{f.name}: indizes muss eine Liste nicht-leerer Zeichenketten sein (oder [] für ohne Index)")
+            elif indizes_pflicht:
+                fehler.append(f"{VERZEICHNIS}/{f.name}: indizes fehlt (mit `python3 tools/ris.py indizes --speichern` ergänzen oder [] für ohne Index)")
         if not re.fullmatch(r"[A-Za-z0-9-]+\.json", f.name):
             fehler.append(f"{VERZEICHNIS}/{f.name}: Dateiname nur aus Buchstaben, Ziffern und - (keine Umlaute)")
         roh[f.name] = d
     if fehler:
         return fehler
     daten = _zusammensetzen(list(roh.items()))
-    soll = verteilen(daten, _vorhandene_namen(verz))
+    namen, koepfe = _vorhandene_meta(verz)
+    soll = verteilen(daten, namen, koepfe=koepfe)
     for name in sorted(set(soll) | set(roh)):
         if name not in roh:
             fehler.append(f"{VERZEICHNIS}/{name} fehlt (Einträge stehen in einer anderen Datei); "
@@ -423,6 +494,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--zweig", default="MERGE_HEAD", help="nachmergen: der gemergte Zweig (Standard: MERGE_HEAD)")
     ap.add_argument("--basis", help="nachmergen: Basis (Standard: git merge-base HEAD ZWEIG)")
     ap.add_argument("--wurzel", default=str(ROOT), help="Repo-Wurzel (Standard: dieses Repo)")
+    ap.add_argument("--ohne-indizes", action="store_true", help="pruefen: fehlende `indizes` im Kopf nicht als Fehler melden")
     a = ap.parse_args(argv)
     w = Path(a.wurzel)
     if a.befehl == "teilen":
@@ -450,7 +522,7 @@ def main(argv: list[str]) -> int:
     if a.befehl == "zusammen":
         sys.stdout.write(formatieren(laden(Path(a.aus) if a.aus else w)))
         return 0
-    fehler = pruefen(w)
+    fehler = pruefen(w, indizes_pflicht=not a.ohne_indizes)
     for f in fehler:
         print("FEHLER:", f)
     if not fehler:

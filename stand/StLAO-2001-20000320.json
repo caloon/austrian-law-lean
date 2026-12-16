@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000320",
+  "indizes": [
+    "6040 Landarbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "StLAO 2001",

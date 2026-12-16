@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000003",
+  "indizes": [
+    "8 Natur- und Tierschutz"
+  ],
   "normen": [
     {
       "kurz": "Sbg. NSchG 1999",

@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000297",
+  "indizes": [
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
   "normen": [
     {
       "kurz": "WrBuG",

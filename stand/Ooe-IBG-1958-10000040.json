@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000040",
+  "indizes": [
+    "43 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "Oö. IBG 1958",

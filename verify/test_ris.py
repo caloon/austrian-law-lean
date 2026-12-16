@@ -1145,6 +1145,14 @@ class TestGleichBezeichnet(unittest.TestCase):
         self.assertIs(ris._bevorzugt(tr, None), tr[0])
         self.assertIs(ris._bevorzugt(tr, {"NOR99"}), tr[0])
 
+    def test_indizes_aus_doc(self):
+        bund = {"Data": {"Metadaten": {"Bundesrecht": {"BrKons": {"Indizes": {"item": "20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"}}}}}}
+        self.assertEqual(ris.indizes_aus_doc(bund), ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"])
+        wien = {"Data": {"Metadaten": {"Landesrecht": {"LrKons": {"Indizes": {"item": ["10 Bau", "10/10 Baurecht", "10 Bau"]}}}}}}
+        self.assertEqual(ris.indizes_aus_doc(wien), ["10 Bau", "10/10 Baurecht"])
+        leer = {"Data": {"Metadaten": {"Bundesrecht": {"BrKons": {}}}}}
+        self.assertEqual(ris.indizes_aus_doc(leer), [])
+
 
 if __name__ == "__main__":
     unittest.main()

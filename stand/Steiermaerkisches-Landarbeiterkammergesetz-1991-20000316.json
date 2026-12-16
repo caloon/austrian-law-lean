@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000316",
+  "indizes": [
+    "6020 Landarbeiterkammer"
+  ],
   "normen": [
     {
       "kurz": "Steiermärkisches Landarbeiterkammergesetz 1991",

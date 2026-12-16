@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000243",
+  "indizes": [
+    "63 Wasserrecht"
+  ],
   "normen": [
     {
       "kurz": "K-GWVG",

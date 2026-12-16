@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000948",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
   "normen": [
     {
       "kurz": "WFG 1993",

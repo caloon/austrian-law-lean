@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000363",
+  "indizes": [
+    "43 Volkswohnungswesen, Wohnbauförderung"
+  ],
   "normen": [
     {
       "kurz": "Vorarlberger Wohnbauförderungsgesetz",

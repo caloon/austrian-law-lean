@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000183",
+  "indizes": [
+    "7050 Schischule"
+  ],
   "normen": [
     {
       "kurz": "TSchischG 1995",

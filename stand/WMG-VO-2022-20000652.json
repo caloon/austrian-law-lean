@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000652",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
   "normen": [
     {
       "kurz": "WMG-VO 2022",

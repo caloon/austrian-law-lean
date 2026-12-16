@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000752",
+  "indizes": [
+    "82 Baurecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ AWG 1992",

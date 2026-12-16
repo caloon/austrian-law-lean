@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001438",
+  "indizes": [
+    "3610 Kulturförderungsabgabe, Rundfunkabgabe"
+  ],
   "normen": [
     {
       "kurz": "Bgld. KFBG 2024",
