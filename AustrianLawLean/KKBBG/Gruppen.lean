@@ -17,14 +17,14 @@ mitgerechnet, die Grenze von höchstens neun schulpflichtigen Kindern in lit d i
 
 ## Rechtsprechung
 
-Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten zu „Kinderbildungs Kinderbetreuung“ ohne Treffer; VwGH zu allen drei Ländern ohne Treffer zu K-KBBG § 10 (Suchworte, nicht nach Norm). Keine Rechtssätze zu § 10. Die Suche nach Norm je Paragraph steht aus.
+Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten zu den Suchworten Kinderbildungs Kinderbetreuung ohne Treffer; VwGH zu allen drei Ländern ohne Treffer zu K-KBBG § 10 (Suchworte, nicht nach Norm). Keine Rechtssätze zu § 10. Die Suche nach Norm je Paragraph steht aus.
 
 ## Geltungsdauer
 
-Zwei Fassungen von § 10: die Dokumentnummer LKT40020077 gilt von 01.01.2025 bis 31.12.2026 (Eintrag in stand.json);
-die Nachfolgefassung ab 01.01.2027 (eigene Dokumentnummer, noch ohne Eintrag, RIS-Abruf des Readers am 16.12.2026) hat in
-Abs 2 lit a, c und d denselben Wortlaut der Staffel (24, 23, 22, 21, 20; lit c mit dem Stichtag „zu Beginn des
-Kindergartenjahres“). Die übrigen Absätze sind nicht verglichen; das Modell stützt sich nur auf Abs 2.
+Zwei Fassungen von § 10: die Dokumentnummer LKT40020077 gilt von 01.01.2025 bis 31.12.2026 (Eintrag im Stand, `stand/`);
+die Nachfolgefassung ab 01.01.2027 (Dokumentnummer LKT40020078, im Stand als künftige Fassung vermerkt; Abruf der RIS-Seite am 16.12.2026) hat in
+Abs 2 lit a und d denselben Wortlaut der Staffel (24, 23, 22, 21, 20) und in lit c dieselbe Grenze (20, höchstens sieben; Stichtag „zu Beginn des jeweiligen
+Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wortlaut zur Anwesenheit (Ausnahme für Einrichtungen nach Abs 2 lit a oder d); er ist nicht modelliert. Die übrigen Absätze sind nicht verglichen; das Modell stützt sich nur auf Abs 2.
 
 ## Lesart
 
@@ -37,7 +37,7 @@ Kindergartenjahres“). Die übrigen Absätze sind nicht verglichen; das Modell 
 
 ## Befunde
 
-* **Die Obergrenze sinkt von Kindergartenjahr zu Kindergartenjahr nicht steigend (`kindergarten_staffel_fallend`); die
+* **Die Obergrenze steigt von Kindergartenjahr zu Kindergartenjahr nie (`kindergarten_staffel_fallend`); die
   Tabelle gibt von 2026/27 (24) bis 2030/31 (20) je Jahr eine Stufe weniger, das ist für beide Fassungen (bis 2026 und ab 2027) aus der Tabelle abgelesen, nicht als Satz bewiesen.
 * **Dieselbe Gruppe ist in zwei Jahren verschieden zulässig.** Eine Gruppe mit 22 Kindern ist im Kindergartenjahr 2028/29
   zulässig, im Kindergartenjahr 2029/30 nicht mehr (`zweiundzwanzig_nur_bis_2028`).
@@ -48,7 +48,8 @@ Kindergartenjahres“). Die übrigen Absätze sind nicht verglichen; das Modell 
 * Abs 3: Kinder mit Behinderung zählen doppelt (höchstens fünf je Gruppe).
 * Abs 4: Erhöhung um höchstens zwei Kinder auf Antrag, mit Voraussetzungen zu Anwesenheit, Beruf und Familie.
 * Abs 2 lit d: die Grenze von höchstens neun schulpflichtigen Kindern in der alterserweiterten Gruppe ab drei Jahren.
-* Abs 5 bis 7 und § 17a (Sonderformen): nicht untersucht.
+* Abs 5: Genehmigung einer Gruppengröße von 27 Kindern im Einzelfall (befristet auf höchstens drei Jahre); Abs 6: weitere Kinder während der Hauptferien.
+* Abs 4 Satz 2: bei Inklusionsgruppen ist keine Überschreitung zulässig; Abs 2 lit c: Mindestalter „ab Vollendung des ersten Lebensjahres“.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,7 +88,9 @@ def hoechstzahl (jahr : Nat) : Gruppenart → Nat
   | .foerderhort => 10
   | .kindertagesstaette => 15
 
-/-- § 10 Abs 2 als Prüfung: Darf eine Gruppe der Art `g` im Kindergartenjahr `jahr` mit `n` Kindern geführt werden? -/
+/-- § 10 Abs 2 als Prüfung der Gesamtzahl: Liegt `n` unter der Obergrenze der Art `g` im Kindergartenjahr `jahr`? Die
+Teilgrenze der alterserweiterten Gruppe nach lit c prüft nur `kleinkindZulaessig`; die neun schulpflichtigen Kinder der
+lit d sind nicht modelliert. -/
 def zulaessig (jahr : Nat) (g : Gruppenart) (n : Nat) : Bool :=
   decide (n ≤ hoechstzahl jahr g)
 

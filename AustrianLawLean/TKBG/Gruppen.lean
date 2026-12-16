@@ -23,9 +23,11 @@ Abgefragt am 16.12.2026 (Reader, Suchworte „Kinderbildungs- und Kinderbetreuun
 
 Die Ausnahmen der lit a (Obergrenze 6 bzw. 10 für Kinderkrippengruppen) setzen nach dem Wortlaut nur die
 **Obergrenze** außer Kraft; die Untergrenze „mindestens acht“ bleibt bestehen, weil der Wortlaut sie nicht
-ausdrücklich ersetzt. Ist das richtig, ist eine Krippengruppe mit höchstens sechs Kindern nach dem Wortlaut nie
+ausdrücklich ersetzt. Ist das richtig, ist eine Krippengruppe mit höchstens sechs Kindern nach dem Wortlaut des Abs 1 lit a (ohne die Genehmigung nach Abs 7) nie
 zulässig (siehe `krippe_ausnahme_unter_untergrenze`). Ob der Gesetzgeber die Untergrenze mit senken wollte, sagt
 der Wortlaut nicht; das Modell folgt dem Wortlaut und markiert die Lesart.
+
+Auch der Bezug von „ohne den Einsatz von Stützstunden“ ist eine Lesart: Das Modell bezieht es nur auf die Ausnahme „höchstens zehn“ (zwei Kinder unter eineinhalb Jahren), nicht auf die Ausnahme „höchstens sechs“.
 
 Die Reihenfolge der beiden Ausnahmen (zuerst sechs, dann zehn) ist ebenfalls eine Lesart: Trifft beides zu, gilt die
 strengere Grenze 6 (`krippeObergrenze`).
@@ -46,18 +48,18 @@ Integration gibt es diese Teilgrenze nicht; dort ist nur die Grundregel geprüft
 * **Ausnahme-Untergrenze.** Die Ausnahme auf höchstens sechs Kinder ist mit der Untergrenze acht nicht zugleich
   erfüllbar (`krippe_ausnahme_unter_untergrenze`). Das ist eine Lesart, kein gesicherter Befund; Modell und Wortlaut
   stehen oben.
-* **Nicht-Abnahme.** Mehr Kinder unter neun Monaten machen die Obergrenze nie größer
+* **Monotonie.** Mehr Kinder unter neun Monaten machen die Obergrenze nie größer
   (`krippe_obergrenze_fallend`).
 * **Teilgrenze bei Integration.** Eine Integrationsgruppe mit vier Kindern mit Förderbedarf ist unzulässig, auch wenn
   die Gesamtzahl in der Spanne liegt (`integration_teilgrenze`).
 
 ## Nicht modelliert
 
-* Abs 2: Teilung von Kinderbetreuungsplätzen (Kindergarten nur nach 11.30 Uhr, hort höchstens 40 angemeldete Kinder).
+* Abs 2: Teilung von Kinderbetreuungsplätzen (in Kindergartengruppen nur nach 11.30 Uhr; in Hortgruppen höchstens 40 angemeldete Kinder).
 * Abs 3: gleich große Gruppen (keine Zahlenregel).
 * Abs 4 bis 6: vorübergehende Überschreitung um ein bis zwei Kinder, Anzeige und Genehmigung mit Fristen.
-* Abs 7 ff.: Kleinkinderkrippengruppen mit fünf bis sieben Kindern, weitere Sonderformen.
-* §§ 18 ff.: Einzelheiten der Integration und der flexiblen Organisationsformen.
+* Abs 7: Kleinkinderkrippengruppen mit fünf bis sieben Kindern und Kleinkindergarten- oder Kleinhortgruppen mit fünf bis neun Kindern auf Genehmigung der Landesregierung.
+* §§ 18 ff.: Einzelheiten der Integration (Stützstunden), nicht untersucht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,7 +108,7 @@ def krippeObergrenze (unterNeunMonaten unterEineinhalbJahren : Nat) (stuetzstund
 
 /-! ## Grenzen der Grundregel (beidseitig, § 10 Abs 1) -/
 
-/-- § 10 Abs 1 lit a: Krippengruppe, letzter zulässiger Wert 8 und 12, erster unzulässiger 7 und 13. -/
+/-- § 10 Abs 1 lit a: Krippengruppe, erster zulässiger Wert 8, letzter zulässiger 12, letzter unzulässiger 7, erster unzulässiger 13. -/
 theorem krippe_grenzen :
     grundregelZulaessig .krippe 7 = false ∧ grundregelZulaessig .krippe 8 = true ∧
       grundregelZulaessig .krippe 12 = true ∧ grundregelZulaessig .krippe 13 = false := by

@@ -43,7 +43,7 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
 ## Befunde
 
 * **Vorarlberg verlangt die Besuchspflicht auch mit vier Jahren**, wenn ein Sprachförderbedarf festgestellt ist (Abs 1 lit b).
-  Die Tirol-Regel (§ 26 Abs 1 TKBG, Modul `AustrianLawLean.TKBG.Besuchspflicht`) kennt diesen Weg nicht: dort gilt die
+  In § 26 Abs 1 TKBG (Modul `AustrianLawLean.TKBG.Besuchspflicht`) steht dieser Weg nicht: dort gilt die
   Besuchspflicht erst ab fünf vollendeten Jahren. Modelliert in `besuchspflichtig` (`vier_mit_sprachbedarf`).
 * **Entgeltfreiheit nur bei Gebietskörperschaften und erst ab fünf Jahren.** Anders als Tirol (ab vier Jahren, jeder
   Rechtsträger) gilt § 27 Abs 1 nur für Einrichtungen einer Gebietskörperschaft und erst für Kinder mit fünf
@@ -59,9 +59,12 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
   mit Frist Ende Mai.
 * § 27 Abs 1 („jedenfalls aber vormittags bis 12.30 Uhr“) und Abs 2 (soziale Staffelung der Tarife): Die Entgeltfreiheit
   ist hier als Ja/Nein für den Besuch modelliert, ihr zeitlicher Umfang nicht; die Tarifhöhe ist nicht geregelt.
+* § 27 Abs 1 Satz 2: Informationspflicht der Rechtsträger bis zum 1. April; § 26 Abs 1 lit b Halbsatz 2: Antrag auf Bescheid binnen vierzehn Tagen.
 * § 27 Abs 3: Ein Beitrag zu den Kosten für Mahlzeiten oder Spezialangebote wird nicht ausgeschlossen.
 * § 26 Abs 1 lit b: die Feststellung nach § 25 oder im Zuge des Besuches einer Kleinkindgruppe.
-* § 21 Abs 2 bis 5: Gruppenführung und Gruppengrößen (Verordnung).
+* § 26 Abs 2: Die Besuchspflicht gilt nicht in den Hauptferien und an schulfreien Tagen; Abs 2 Halbsatz 2 (Näheres bestimmt der Rechtsträger).
+* § 26 Abs 5 und 6: Auskunftspflichten, Fernbleiben bei gerechtfertigter Verhinderung.
+* § 21 Abs 2 bis 5: Gruppenführung und Gruppengrößen (Verordnung nach Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,12 +76,11 @@ namespace AustrianLawLean.VbgKBBG.Besuchspflicht
 /-- Die Tatsachen, aus denen § 26 Abs 1 die Besuchspflicht ableitet. Jedes Feld ist Pflicht; es gibt bewusst keine
 Voreinstellung. -/
 structure Kind where
-  /-- Am 31. August vor Beginn des Betreuungsjahres das fünfte Lebensjahr vollendet (§ 26 Abs 1 lit a). -/
-  fuenfJahreAm31August : Bool
+  /-- Zahl der am 31. August vor Beginn des Betreuungsjahres vollendeten Lebensjahre (§ 26 Abs 1 lit a: mindestens fünf;
+  lit b: mindestens vier). -/
+  vollendeteJahre : Nat
   /-- Im Folgejahr schulpflichtig (§ 26 Abs 1 lit a). -/
   schulpflichtImFolgejahr : Bool
-  /-- Am 31. August vor Beginn des Betreuungsjahres das vierte Lebensjahr vollendet (§ 26 Abs 1 lit b). -/
-  vierJahreAm31August : Bool
   /-- Sprachförderbedarf festgestellt oder wird festgestellt (§ 26 Abs 1 lit b). -/
   sprachfoerderbedarf : Bool
   /-- Das Kind besucht vorzeitig die Schule („sofern sie nicht vorzeitig die Schule besuchen“, § 26 Abs 1). -/
@@ -88,7 +90,7 @@ structure Kind where
 vollendete Jahre und Schulpflicht im Folgejahr (lit a), oder vier vollendete Jahre und ein Sprachförderbedarf (lit b).
 Ausnahmen nach § 26 Abs 3 sind nicht berücksichtigt. -/
 def besuchspflichtig (k : Kind) : Bool :=
-  !k.vorzeitigSchule && ((k.fuenfJahreAm31August && k.schulpflichtImFolgejahr) || (k.vierJahreAm31August && k.sprachfoerderbedarf))
+  !k.vorzeitigSchule && ((decide (5 ≤ k.vollendeteJahre) && k.schulpflichtImFolgejahr) || (decide (4 ≤ k.vollendeteJahre) && k.sprachfoerderbedarf))
 
 /-- § 26 Abs 2: Umfang, als Mindestmaß gelesen (Lesart, siehe Kopf): mindestens 20 Stunden in der Woche an mindestens
 vier Werktagen. -/
@@ -116,32 +118,32 @@ theorem umfang_grenze :
 /-! ## Besuchspflicht: beide Wege von § 26 Abs 1 -/
 
 /-- § 26 Abs 1 lit a: Ein Kind mit fünf vollendeten Jahren und Schulpflicht im Folgejahr ist besuchspflichtig. -/
-example : besuchspflichtig ⟨true, true, false, false, false⟩ = true := by decide
+example : besuchspflichtig ⟨5, true, false, false⟩ = true := by decide
 
 /-- § 26 Abs 1 lit b: Ein Kind mit vier vollendeten Jahren und festgestelltem Sprachförderbedarf ist besuchspflichtig,
 auch ohne Schulpflicht im Folgejahr. Beispiel: vier Jahre, Sprachförderbedarf, kein Schuleintritt. -/
 theorem vier_mit_sprachbedarf :
-    besuchspflichtig ⟨false, false, true, true, false⟩ = true ∧
-      besuchspflichtig ⟨false, false, true, false, false⟩ = false := by
+    besuchspflichtig ⟨4, false, true, false⟩ = true ∧
+      besuchspflichtig ⟨4, false, false, false⟩ = false := by
   decide
 
 /-- Der Sprachförderbedarf allein genügt nicht: ohne vier vollendete Jahre entsteht keine Pflicht nach lit b. -/
-theorem sprachbedarf_allein_genuegt_nicht : besuchspflichtig ⟨false, false, false, true, false⟩ = false := by
+theorem sprachbedarf_allein_genuegt_nicht : besuchspflichtig ⟨3, false, true, false⟩ = false := by
   decide
 
 /-- § 26 Abs 1 („sofern sie nicht vorzeitig die Schule besuchen“): Ein Kind, das vorzeitig die Schule besucht, ist auch
 dann nicht besuchspflichtig, wenn es fünf Jahre alt ist und im Folgejahr schulpflichtig würde. Beispiel: fünf Jahre,
 Schulpflicht im Folgejahr, vorzeitiger Schulbesuch: nicht besuchspflichtig. -/
 theorem vorzeitig_befreit :
-    besuchspflichtig ⟨true, true, false, false, true⟩ = false ∧
-      besuchspflichtig ⟨false, false, true, true, true⟩ = false := by
+    besuchspflichtig ⟨5, true, false, true⟩ = false ∧
+      besuchspflichtig ⟨4, false, true, true⟩ = false := by
   decide
 
 /-! ## Vergleich mit Tirol -/
 
 /-- Vergleich mit Tirol (§ 40 Abs 1 TKBG): In Tirol ist der Besuch ab vier vollendeten Jahren im Ausmaß der Besuchspflicht (20 Stunden) entgeltfrei, in
 Vorarlberg erst ab fünf, und nur bei Gebietskörperschaften. Beispiel: ein vierjähriges Kind in einer privaten
-Einrichtung in Tirol ist entgeltfrei, in Vorarlberg nicht. -/
+Einrichtung in Tirol ist nach § 40 Abs 1 TKBG entgeltfrei; in Vorarlberg folgt aus § 27 Abs 1 keine Entgeltfreiheit (ob sonst ein Entgelt verlangt werden darf, sagt die Bestimmung nicht). -/
 theorem vergleich_tirol_entgeltfrei :
     AustrianLawLean.TKBG.Besuchspflicht.entgeltfreiImAusmass 4 = true ∧ entgeltfreiImAusmass false 4 = false ∧
       entgeltfreiImAusmass true 4 = false := by

@@ -35,14 +35,15 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
   Kindergartenjahres“ und nur bis 20 Stunden. Die Beitragsfreiheit (`elternbeitragFrei`) ist deshalb an den Pflichtjahr-
   Tatbestand gebunden; die Höhe eines Beitrags außerhalb davon ist nicht geregelt.
 * **Tatsachen.** Hauptwohnsitz in Kärnten, das Kindergartenjahr vor Schulpflicht und eine Ausnahme nach § 21 Abs 2
-  sind Tatsachen. Eine Ausnahme wird nach § 21 Abs 3 durch Bescheid festgestellt; das Modell übernimmt die
+  sind Tatsachen. Die Ausnahmen des § 21 Abs 2 gelten kraft Gesetzes, auf Antrag stellt sie die Landesregierung nach Abs 3 durch Bescheid fest; das Modell übernimmt die
   Feststellung als Tatsache und prüft den Bescheid nicht.
 
 ## Befunde
 
-* **Zwei Tatbestände, ein Pflichtjahr.** Die Pflicht hängt am Kindergartenjahr vor der Schulpflicht, nicht an einem
-  Lebensalter (`pflichtig`). Ein Kind mit Hauptwohnsitz in Kärnten im falschen Jahr ist nicht pflichtig, auch wenn es
-  alt genug wäre.
+* **Drei Tatsachen, ein Pflichtjahr.** § 21 Abs 1 knüpft die Pflicht an das Kindergartenjahr vor der Schulpflicht, nicht
+  an ein Lebensalter; das Modell hat deshalb kein Altersfeld, sondern die drei Tatsachen Hauptwohnsitz, Pflichtjahr und
+  Ausnahme (`pflichtig`). Fehlt eine Voraussetzung oder liegt eine Ausnahme vor, ist das Kind nicht pflichtig; bewiesen
+  ist das für drei Einzelfälle (`pflicht_nur_ohne_ausnahme`).
 * **Beitragsfreiheit und Pflicht sind nicht dasselbe.** Die Beitragsfreiheit reicht nur bis 20 Stunden, die Pflicht verlangt 20 Stunden (Lesart Mindestmaß, siehe oben); beide Grenzen sind an der Schwelle geprüft (`umfang_grenze`, `beitrag_grenze`).
 
 ## Nicht modelliert
@@ -69,7 +70,7 @@ structure Kind where
   hauptwohnsitzKaernten : Bool
   /-- Das Kindergartenjahr liegt vor Beginn der Schulpflicht (§ 21 Abs 1). -/
   kindergartenjahrVorSchulpflicht : Bool
-  /-- Eine Ausnahme nach § 21 Abs 2 liegt vor (festgestellt nach § 21 Abs 3). -/
+  /-- Eine Ausnahme nach § 21 Abs 2 liegt vor (kraft Gesetzes; auf Antrag stellt sie die Landesregierung nach § 21 Abs 3 durch Bescheid fest). -/
   ausnahmeNachAbs2 : Bool
 
 /-- § 21 Abs 1: Besteht die Besuchsverpflichtung? Hauptwohnsitz in Kärnten und das Kindergartenjahr vor der Schulpflicht,

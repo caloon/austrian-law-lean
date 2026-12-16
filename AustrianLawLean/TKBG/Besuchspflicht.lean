@@ -43,11 +43,12 @@ Abgefragt am 16.12.2026 (Reader): kein Rechtssatz zu §§ 26, 40 gefunden. Entsc
 ## Nicht modelliert
 
 * § 26 Abs 2 Satz 2 (Unbenützbarkeit des Gebäudes, § 8 Abs 8 Schulzeitgesetz 1985) und Abs 3 (Informationspflicht der Gemeinde bis Dezember).
-* § 26 Abs 4 bis 7: Ausnahmen von der Besuchspflicht auf Anzeige (medizinische Gründe, vorzeitige Schule,
+* § 26 Abs 4 bis 6: Ausnahmen von der Besuchspflicht auf Anzeige (medizinische Gründe, vorzeitige Schule,
   Praxiskindergarten, sonstige Betreuung, häusliche Erziehung), Fristen und Genehmigungsfiktion.
-* § 26 Abs 7: Fernbleiben bei gerechtfertigter Verhinderung.
+* § 26 Abs 7: Fernbleiben bei gerechtfertigter Verhinderung; Abs 8: Festlegung der Besuchszeiten durch den Erhalter.
 * § 40 Abs 1 Satz 2: Entgelte für Betreuung außerhalb der besuchspflichtigen Zeiten und außerhalb des Kindergartenjahres
   sind zulässig; die Höhe der Entgelte ist nicht geregelt.
+* § 40 Abs 1 Satz 2 auch Entgelte nach § 39 Abs 3; § 26 Abs 2 Satz 2 (Besuchspflicht gilt während des Kindergartenjahres).
 * § 40 Abs 2: Pauschalersatz des Landes an den Erhalter.
 
 Keine Rechtsauskunft. Siehe README.
@@ -86,7 +87,7 @@ def entgeltfreiImAusmass (alterAm31August : Nat) : Bool :=
 /-! ## Grenzen (beidseitig) -/
 
 /-- § 40 Abs 1: Die Grenze liegt bei vier vollendeten Jahren. Mit drei Jahren ist der Besuch nicht nach § 40 Abs 1 entgeltfrei,
-mit vier Jahren nicht mehr. -/
+mit vier Jahren schon. -/
 theorem entgeltfrei_grenze : entgeltfreiImAusmass 3 = false ∧ entgeltfreiImAusmass 4 = true := by
   decide
 
@@ -113,10 +114,9 @@ theorem besuchspflicht_nur_mit_allen_tatsachen :
 example : umfangErfuellt 25 5 = true := by decide
 
 /-- § 40 Abs 1 und § 26 Abs 1 sind getrennte Schwellen. Der Satz hält zwei Aussagen nebeneinander, keine über ein
-Kind: Alter 4 ist entgeltfrei im Ausmaß der Pflicht, und das Tatsachenbündel aus Hauptwohnsitz in Tirol, fünf Jahren vor dem 1. September und Schulpflicht
-im Folgejahr ist ohne die Altersschwelle nicht besuchspflichtig. -/
+Kind: Alter 4 ist entgeltfrei im Ausmaß der Pflicht, und ein Kind mit Hauptwohnsitz in Tirol und Schulpflicht im Folgejahr, das aber die Fünf-Jahre-Tatsache nicht erfüllt, ist nicht besuchspflichtig. -/
 theorem entgelt_vor_pflicht :
-    entgeltfreiImAusmass 4 = true ∧ besuchspflichtig ⟨true, false, false⟩ = false := by
+    entgeltfreiImAusmass 4 = true ∧ besuchspflichtig ⟨true, false, true⟩ = false := by
   decide
 
 end AustrianLawLean.TKBG.Besuchspflicht
