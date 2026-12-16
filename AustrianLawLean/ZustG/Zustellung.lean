@@ -44,20 +44,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "ZustG §26" --gericht Vwgh` (nach „Werktag“ durchsucht).
-* **VwGH Ra 2026/19/0315:** „Die in § 17 Abs. 2 ZustG genannte Verständigung des Empfängers von
+* **VwGH Ra 2026/19/0315:** »Die in § 17 Abs. 2 ZustG genannte Verständigung des Empfängers von
   der Hinterlegung ist unabdingbare Voraussetzung einer Zustellung durch Hinterlegung gemäß § 17 Abs. 3
   ZustG […]. Eine Hinterlegung ohne schriftliche Verständigung oder auf Grund einer fehlerhaften
-  Verständigung entfaltet keine Rechtswirkungen“ (ECLI:AT:VWGH:2026:RA2026190315.L02). Das Modell
+  Verständigung entfaltet keine Rechtswirkungen« (ECLI:AT:VWGH:2026:RA2026190315.L02). Das Modell
   bildet das als Parameter `verstaendigungOk` (`hinterlegung_ohne_verstaendigung_wirkungslos`).
 * **VwGH Ra 2015/21/0081:** Gegen eine Strafverfügung ist bei Zustellung durch Hinterlegung nicht
   die Zustellfiktion des § 26 Abs 2 ZustG maßgeblich, sondern der amtswegig zu ermittelnde Beginn der
-  Frist zur Abholung nach § 17 Abs 3 Satz 1 bis 3; „es käme in diesem Fall nur auf den Beginn der
-  Abholfrist an“ (ECLI:AT:VWGH:2015:RA2015210081.L02). Dass dem Empfänger die Sendung vorerst ohne sein
+  Frist zur Abholung nach § 17 Abs 3 Satz 1 bis 3; »es käme in diesem Fall nur auf den Beginn der
+  Abholfrist an« (ECLI:AT:VWGH:2015:RA2015210081.L02). Dass dem Empfänger die Sendung vorerst ohne sein
   Verschulden nicht ausgehändigt wurde, ändert daran nichts (dort nach E 2005/21/0344).
 * **VwGH Ro 2026/15/0002 (zu § 98 BAO, nach dessen Wortlaut gleich gebaut):** Die Wirkung des
-  § 17 Abs 3 Satz 3 wird nicht durch Abwesenheit schlechthin ausgeschlossen, „sondern nur durch eine
+  § 17 Abs 3 Satz 3 wird nicht durch Abwesenheit schlechthin ausgeschlossen, »sondern nur durch eine
   solche Abwesenheit von der Abgabestelle […], die bewirkt, dass der Empfänger wegen seiner Abwesenheit
-  von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte“
+  von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte«
   (ECLI:AT:VWGH:2026:RO2026150002.J01). Das Modell nimmt genau dies als Eingabe (`rueckkehr`).
 
 ## Befunde
@@ -88,7 +88,7 @@ Entscheidungstexten nach „Samstag“ und „Werktag“). Für die Lesart spric
 am ersten Werktag nach der Versendung der ersten elektronischen Verständigung bewirkt, wobei Samstage nicht
 als Werktage gelten.“; § 26 Abs 2 enthält diesen Zusatz nicht (Gegenschluss, kein Beleg der Rechtsprechung).
 Dagegen rechnet das BVwG in W218 2289675-1 (17. 7. 2024, Zustellung ohne Nachweis, Übergabe Freitag
-15. Dezember 2023) „unter Ausklammerung des Wochenendes“ mit dem 20. Dezember 2023, also ohne Samstag. Die
+15. Dezember 2023) »unter Ausklammerung des Wochenendes« mit dem 20. Dezember 2023, also ohne Samstag. Die
 Frage bleibt offen; `zustellungOhneNachweis` nimmt den Werktagsbegriff als Parameter.
 Issue #5, teilweise (Stand 9. 12. 2026), nur Wegweiser, keine bindende Entscheidung: (a) Die Wendung
 „wobei Samstage nicht als Werktage gelten“ in § 35 Abs 6 ZustG stammt aus BGBl. I Nr. 40/2017
@@ -103,8 +103,8 @@ Norm „ZustG“: nur 2012/11/0106 und 2006/01/0537, beide ohne Aussage dazu; Vw
 (1. 9. 2026, Übergabe Mittwoch 4. 3. 2026, ohne Zustellnachweis) nimmt „am 09.03.2026“ (Montag), also
 ohne den Samstag 7. 3.; ebenso BVwG W218 2289675-1 (oben). LVwG Wien VGW-031/068/4238/2024 (4. 10. 2024)
 rechnet bei Übergabe am Donnerstag 27. 4. 2023 mit Freitag 28. 4. als erstem und Mittwoch 3. 5. 2023 als
-drittem Werktag (1. 5. Feiertag) und begründet den Ausschluss des Samstags mit „gemäß § 35
-Abs. 6 Zustellgesetz“, was nach dem Wortlaut nur für § 35 gilt (Analogie des Gerichts).
+drittem Werktag (1. 5. Feiertag) und begründet den Ausschluss des Samstags mit »gemäß § 35
+Abs. 6 Zustellgesetz«, was nach dem Wortlaut nur für § 35 gilt (Analogie des Gerichts).
 (2) Der Tag, an dem das hinterlegte Dokument behoben werden könnte, ist im
 Modell der erste Tag nach der Rückkehr, der kein Samstag, Sonntag oder freier Tag des Kalenders ist
 (Annahme). (3) Liegt die Rückkehr nach dem Ende der Abholfrist, wird im Modell nicht zugestellt;
@@ -118,9 +118,9 @@ Abholfrist diese hinausschiebt, ist offen. Gelesen (RIS): (a) Der Wortlaut des �
 ZustG enthalten keine Regel zum Fristende an Samstag, Sonntag oder Feiertag; ein Verweis auf § 33 AVG
 steht nicht darin.
 (b) VwGH 28. 11. 1996, 96/11/0143 (RIS JWR_1996110143_19961128X02): Für die Zustellung nach § 17 Abs 3
-vierter Satz „kommt es nicht darauf an, ob die Sendung nach Ende der Abholfrist noch abholbar ist, sondern
+vierter Satz »kommt es nicht darauf an, ob die Sendung nach Ende der Abholfrist noch abholbar ist, sondern
 nur darauf, wann die Abholfrist, welche sich nach dem Beginn der Abholbarkeit der Sendung richtet und
-welche in der Hinterlegungsanzeige aufzuscheinen hat […], endet“; das Ende zählt also, die Entscheidung
+welche in der Hinterlegungsanzeige aufzuscheinen hat […], endet«; das Ende zählt also, die Entscheidung
 sagt aber nichts zu Wochenende oder Feiertag. (c) VwGH Ra 2021/02/0091 (15. 6. 2021, RS
 JWR_2021020091_20210615L02) und Ro 2019/03/0027 (1. 9. 2021) behandeln ein Wochenende nur innerhalb der Abholfrist
 (Rechtzeitigkeit), nicht an ihrem Ende. (d) Die Volltextabfragen der OGD-API (VwGH, VfGH, OGH:
@@ -153,7 +153,7 @@ namespace AustrianLawLean.ZustG.Zustellung
 
 open AustrianLawLean.AVG.Fristen
 
-/-- Ergebnis einer Zustellung. „Nicht zugestellt“ heißt nicht „zugestellt zu einem späteren Zeitpunkt“;
+/-- Ergebnis einer Zustellung. „Nicht zugestellt“ heißt nicht, dass die Zustellung später gilt;
     „noch nicht zugestellt“ heißt: wegen fortdauernder Abwesenheit (§ 17 Abs 3 Satz 4 ZustG) steht noch
     offen, ob und wann die Zustellung innerhalb der Abholfrist wirksam wird. -/
 inductive Zustellung where
