@@ -2316,6 +2316,12 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
                                                              encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
+    sys.path.insert(0, str(ROOT / "tools"))
+    import gesetzesgruppen  # Seiten der Gruppen kleiner Gesetze (gesetze/gruppen/<id>.html): eigenes Werkzeug, nur Daten
+    try:
+        gesetzesgruppen.daten_schreiben(ziel, ROOT)
+    except ValueError as exc:
+        raise SystemExit(f"FEHLER (Gesetzesgruppen): {exc}") from exc
 
 
 def daten_leeren(ziel: Path) -> None:
