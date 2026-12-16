@@ -33,9 +33,9 @@
 <blockquote>„… entweder die Mehrheit aller Miteigentumsanteile oder die Mehrheit von zwei Dritteln der abgegebenen Stimmen … Im zweitgenannten Fall muss die Mehrheit überdies zumindest ein Drittel aller Miteigentumsanteile erreichen.“ <cite>§ 24 Abs 4 WEG 2002</cite></blockquote>
 <div class="bogen" aria-hidden="true"></div>
 <p class="anleitung">Für Weg 1 muss das Ja über die Hälfte aller Anteile reichen, für Weg 2 bis zum <b>blauen Strich</b> (zwei Drittel der abgegebenen) und bis zum Drittel aller Anteile.</p>
-<p class="anleitung">21 Wohnungen mit je 30 bis 130 Anteilen, je größer das Fenster, desto mehr Anteile. Eine Wohnung anklicken wechselt: Ja, Nein, Enthaltung.</p>
+<p class="anleitung">21 Wohnungen mit je 40 bis 130 Anteilen; je breiter das Fenster, desto mehr Anteile, die größte ist das Dachgeschoss. Eine Wohnung anklicken wechselt: Ja, Nein, Enthaltung.</p>
 <div class="haus" role="group" aria-label="Das Haus mit 21 Wohnungen"></div>
-<p class="ergebnis" role="status"><b>Beschlossen.</b> Weg 2: 640 der 870 abgegebenen Anteile sind mindestens zwei Drittel und auch mindestens ein Drittel aller 1680.</p>
+<p class="ergebnis" role="status"><b>Beschlossen.</b> Weg 2: 590 der 795 abgegebenen Anteile sind mindestens zwei Drittel und auch mindestens ein Drittel aller 1680.</p>
 </div>
 <div class="beweis">
 <h2>Dieselbe Regel in Lean</h2>
@@ -43,12 +43,12 @@
 <p>Zwei Wege führen zum Ja, einer genügt. Mit den gewählten Anteilen eingesetzt:</p>
 <ul class="probe">
 <li class="weg nein"><b>Weg 1: Mehrheit aller Anteile</b></li>
-<li class="nein"><code>1680 &lt; 2 * 640</code><span>mehr als die Hälfte aller Anteile</span></li>
+<li class="nein"><code>1680 &lt; 2 * 590</code><span>mehr als die Hälfte aller Anteile</span></li>
 <li class="weg"><b>Weg 2: zwei Drittel der abgegebenen Stimmen</b></li>
-<li><code>2 * (640 + 230) ≤ 3 * 640</code><span>zwei Drittel der abgegebenen</span></li>
-<li><code>1680 ≤ 3 * 640</code><span>ein Drittel aller Anteile</span></li>
+<li><code>2 * (590 + 205) ≤ 3 * 590</code><span>zwei Drittel der abgegebenen</span></li>
+<li><code>1680 ≤ 3 * 590</code><span>ein Drittel aller Anteile</span></li>
 </ul>
-<div class="highlight beispiel"><pre><b class="k">example</b> : beschlossen 1680 <b class="j">640</b> <b class="n">230</b> = true := <b class="k">by</b> decide</pre></div>
+<div class="highlight beispiel"><pre><b class="k">example</b> : beschlossen 1680 <b class="j">590</b> <b class="n">205</b> = true := <b class="k">by</b> decide</pre></div>
 <p class="womit">Lean rechnet diesen einen Fall aus.</p>
 <h2>Und ein Beweis für alle Fälle</h2>
 <!-- LEAN WEG/Beschluss.lean#mindestens_ein_drittel -->
