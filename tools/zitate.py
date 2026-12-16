@@ -136,7 +136,8 @@ def norm(s: str) -> str:
 
 
 def pruefen(datei: Path, *, quellen_dir: Path | None = None) -> int:
-    src = datei.read_text(encoding="utf-8")
+    # Die Zeile der Modultabelle (`-- Modultabelle: …`, tools/module_erzeugen.py) beschreibt das Modul, zitiert nichts
+    src = re.sub(r"^-- Modultabelle(?:-Zeile)?: .*$", "", datei.read_text(encoding="utf-8"), flags=re.M)
     nummern = sorted(set(re.findall(r"(?:NOR|L[A-Z]{2})[0-9]{5,}", src)))
     rl_texte = richtlinien_texte(datei, src, quellen_dir=quellen_dir)
     if not nummern and not rl_texte:
