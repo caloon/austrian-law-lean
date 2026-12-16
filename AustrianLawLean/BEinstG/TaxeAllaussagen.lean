@@ -3,9 +3,11 @@ import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 /-!
 # Ausgleichstaxe nach dem BEinstG: Aussagen für jede Betriebsgröße (§§ 1, 4, 5, 9 BEinstG)
 
-Fassung: wie `BEinstG.Beschaeftigungspflicht` (RIS, geltende Fassung am 5. Dezember 2026; Gesetzesnummer
+Fassung: wie `BEinstG.Beschaeftigungspflicht` (RIS, geltende Fassung am 5. Dezember 2026, Zitate und Beträge
+am 16. Dezember 2026 erneut geprüft; Gesetzesnummer
 10008253; § 1 `NOR12116769`, § 4 `NOR40066768`, § 5 `NOR12096100`, § 7 `NOR12096102`, § 9
-`NOR40124735`; Ausgleichstaxe 2026: BGBl. II Nr. 280/2025, `NOR40273186`; 2027: BGBl. II Nr. 360/2026).
+`NOR40124735`; Ausgleichstaxe 2026: BGBl. II Nr. 280/2025, `NOR40273186`; 2027: BGBl. II Nr. 360/2026, inzwischen
+auch in den Anmerkungen zu § 9 Abs 2 im RIS genannt).
 
 `BEinstG.Beschaeftigungspflicht` rechnet die Taxe an einzelnen Betrieben vor (`example`) und beweist
 nur wenige Aussagen über alle Betriebe. Dieses Modul beweist, was das Gesetz an den Stufengrenzen
@@ -62,7 +64,7 @@ Beträge gelten nur für 2024 bis 2027 (für andere Jahre gibt das Modell keinen
 
 ## Rechtsprechung
 
-Keine eigene: Die Sätze folgen aus Wortlaut und Modellannahmen. VwGH 2013/11/0130 (siehe
+Keine eigene: Die Sätze folgen aus Wortlaut und Modellannahmen. VwGH 2013/11/0130 (ECLI:AT:VWGH:2015:2013110130.X01, siehe
 `BEinstG.Beschaeftigungspflicht`) bestätigt die Zählung nach Köpfen, die hier vorausgesetzt wird.
 
 ## Nicht modelliert
@@ -73,7 +75,7 @@ nach § 1 Abs 2); Jahre ab 2028.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 4, 5, 9 BEinstG: Pflichtzahl und Stufen genau an 25, 100, 400; Taxe ohne beschäftigte behinderte Personen sinkt mit der Betriebsgröße nie; eine entlohnte begünstigte Einstellung erhöht die Taxe nie, auch über die Stufengrenze (Gegenbeispiel ohne Entlohnung) | `pflichtzahl_grenzen`, `stufe_gdw`, `taxe_ohne_behinderte_monoton`, `einstellung_ueber_stufengrenze`, `einstellung_nicht_entlohnt_erhoeht`
+-- Modultabelle: §§ 1, 4, 5, 9 BEinstG: Pflichtzahl und Stufen genau an 25, 100, 400; Taxe ohne beschäftigte behinderte Personen sinkt mit der Betriebsgröße nie; eine entlohnte begünstigte Einstellung erhöht die Taxe nie, auch über die Stufengrenze (Gegenbeispiel ohne Entlohnung) | `pflichtzahl_grenzen`, `taxe_ohne_behinderte_monoton`, `einstellung_ueber_stufengrenze`, `einstellung_nicht_entlohnt_erhoeht`
 
 namespace AustrianLawLean.BEinstG.TaxeAllaussagen
 
@@ -98,7 +100,7 @@ theorem pflichtzahl_ab_eins_gdw (b : Betrieb) :
   omega
 
 /-- § 9 Abs 2 Satz 1 und 2: Stufen genau an den Grenzen 100 und 400 der Gesamtzahl (entfaltet die Definition
-    `Betrieb.stufe` zu Äquivalenzen; kein Satz über das Gesetz hinaus). -/
+    `Betrieb.stufe` zu Äquivalenzen; Hilfssatz, kein Satz über das Gesetz hinaus). -/
 theorem stufe_gdw (b : Betrieb) :
     (b.stufe = .bis99 ↔ b.gesamt ≤ 99) ∧
     (b.stufe = .von100 ↔ 100 ≤ b.gesamt ∧ b.gesamt ≤ 399) ∧
@@ -117,8 +119,8 @@ example :
 /-! ## Beträge der Jahre 2024 bis 2027 -/
 
 /-- Für jedes der Jahre 2024 bis 2027 sind die drei Monatsbeträge bekannt und echt aufsteigend
-    (Verallgemeinerung von `stufen_steigen`, das die vier Jahre einzeln aufzählt, über ein
-    beliebiges Jahr dieses Bereichs). -/
+    (dieselbe Aussage wie `stufen_steigen`, als Existenzform mit den Werten je Jahr; die vier
+    Jahre werden einzeln durchgegangen). -/
 theorem satz_stufen_steigen (jahr : Nat) (h1 : 2024 ≤ jahr) (h2 : jahr ≤ 2027) :
     ∃ a b c, satzEuro jahr .bis99 = some a ∧ satzEuro jahr .von100 = some b ∧
       satzEuro jahr .ab400 = some c ∧ a < b ∧ b < c := by
