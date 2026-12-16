@@ -371,9 +371,9 @@ inductive Beschlussart where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Einstimmig: alle abgegebenen Stimmen (mindestens eine) auf eine Meinung. -/
+/-- Einstimmig: alle abgegebenen Stimmen (mindestens eine) auf eine Meinung. Genau eine Meinung mit mindestens einer Stimme schließt „mindestens eine Stimme“ ein; ein eigener Konjunkt `0 < gesamtStimmen a` wäre redundant (beim Mutationstest überlebten Änderungen daran) und steht deshalb nicht da. -/
 def einstimmig (a : Abstimmung) : Bool :=
-  decide (0 < gesamtStimmen a) && decide ((stellenMit (fun m => decide (0 < m)) a.stimmen 0).length = 1)
+  decide ((stellenMit (fun m => decide (0 < m)) a.stimmen 0).length = 1)
 
 /-- § 31 Satz 6 VfGG: Beschlüsse gemäß § 19 Abs 3 Z 1 bedürfen der Einstimmigkeit; andere nach der Regel der Sätze 1 bis 4.
     @key p31/t1/satz6 -/

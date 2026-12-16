@@ -41,7 +41,7 @@ Berechnung von Fristen nach § 35 VfGG und zur Frage, welche Fristregel dort gil
   ausdrücklich im Satz steht. Die Gegenlesart, dass gar keine Verschiebung eines Fristendes auf einen freien Tag gilt, ist als `Verschiebung.keine` auswählbar; die beiden Lesarten gehen auseinander, wenn ein Fristende auf einen
   Samstag, Sonntag, Feiertag oder Karfreitag fällt (`lesarten_gehen_auseinander`).
 * **Beginn bei „nach Ablauf des Tages“:** Mehrere Fristen des VfGG laufen „nach Ablauf des Tages“, an dem etwas geschehen ist (§ 42 Abs 2, § 47 Abs 2). § 125 Abs 2 Satz 1 ZPO lässt eine Wochenfrist mit dem Tag enden, der dem Tag
-  entspricht, „an welchem die Frist begonnen hat“. Die Hauptlesart nimmt den Tag des Ereignisses als diesen Tag (`Beginn.ereignistag`, wie in `AustrianLawLean.AVG.Fristen.fristEndeWochen`), die Gegenlesart den Tag danach
+  entspricht, „an welchem die Frist begonnen hat“. Die Hauptlesart nimmt den Tag des Ereignisses als diesen Tag (`Beginn.ereignistag`). Begründung: § 125 Abs 1 ZPO rechnet bei Tagesfristen den Ereignistag nicht mit, und § 125 Abs 2 ZPO lässt die Frist mit dem Tag enden, der dem Tag des Fristbeginns entspricht; der Ereignistag als Bezugstag ist die zu Abs 2 passende Lesart (derselbe Ansatz wie in `AustrianLawLean.AVG.Fristen.fristEndeWochen`, aber nicht nur davon abgeleitet), die Gegenlesart den Tag danach
   (`Beginn.folgetag`, die Frist „beginnt“ erst nach Ablauf des Tages). Der Unterschied ist ein Tag (`folgetag_einen_tag_spaeter`).
 * **Wie mit dem 24. Dezember zu rechnen ist:** § 126 Abs 2 ZPO nennt den 24. Dezember nicht (anders als § 33 Abs 2 AVG); das Modell folgt dem Wortlaut der ZPO (`heiligerAbend_kein_freier_tag`).
 
@@ -54,7 +54,7 @@ Berechnung von Fristen nach § 35 VfGG und zur Frage, welche Fristregel dort gil
 * **Jahresfrist (`jahresfristEnde_beispiele`):** Ein Ereignis am 29. 2. 2028 führt zu einem Ende am 28. 2. 2029 (Mittwoch); ein Ereignis am Freitag, 5. 12. 2025, zu einem Ende am Samstag, 5. 12. 2026, das auf Montag, 7. 12. 2026, rückt.
 * **Karfreitag-Notifikation ohne Wirkung (`zpo126_unabhaengig_von_karfreitagsannahme`):** Die ZPO nennt den Karfreitag ausdrücklich; die offene Wertung des Art 5 EuFrÜb (`AustrianLawLean.Grundlagen.Fristende`) spielt für die ZPO-Regel
   keine Rolle.
-* **Postlauf (`postlauf_unerheblich`, `rechtzeitig_grenzen`):** Bei Aufgabe zur Post zählt der Tag der Übergabe; wann die Sendung beim Gerichtshof einlangt, ändert das Ergebnis nicht. Am Endtag selbst ist es noch rechtzeitig, am Tag danach nicht.
+* **Postlauf (`postlauf_unerheblich`, `rechtzeitig_grenzen`):** Das Modell stützt sich allein auf § 35 Abs 2 VfGG (Tage des Postlaufs werden nicht eingerechnet); § 89 GOG ist nicht gelesen. Bei Aufgabe zur Post zählt der Tag der Übergabe; wann die Sendung beim Gerichtshof einlangt, ändert das Ergebnis nicht. Am Endtag selbst ist es noch rechtzeitig, am Tag danach nicht.
 * **§§ 33 und 34 VfGG:** Der Textabruf zu § 33 und § 34 lieferte im RIS-Zwischenspeicher keinen Text (kein Dokument in der Paketliste); sie sind hier weder gelesen noch modelliert.
 
 **Annahmen:**

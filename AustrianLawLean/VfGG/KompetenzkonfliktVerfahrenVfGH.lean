@@ -446,8 +446,9 @@ theorem unterbrechung_ausloeser_verschieden :
 /-- Das Ende der ersten Frist des § 48 Satz 2: vier Wochen nach dem Begehren. -/
 def ersteFristEnde (l : Fristlesart) (k : Fristkalender) (begehren : Tag) : Tag := wochenfristEnde l k begehren 4
 
-/-- Das Ende der „weiteren vier Wochen“: vier Wochen nach dem Ende der ersten Frist. -/
-def weitereFristEnde (l : Fristlesart) (k : Fristkalender) (begehren : Tag) : Tag := wochenfristEnde l k (ersteFristEnde l k begehren) 4
+/-- Das Ende der „weiteren vier Wochen“: vier Wochen nach dem Ende der ersten Frist. Die weitere Frist schließt an das Ende der ersten an; ein Ereignis „nach Ablauf des Tages“ gibt es hier nicht. Deshalb wird die Beginn-Lesart `folgetag` nicht ein zweites Mal angewandt, sondern der Endtag der ersten Frist ist der Beginntag (`Beginn.ereignistag`); die Verschiebung der Lesart `l` gilt weiter. -/
+def weitereFristEnde (l : Fristlesart) (k : Fristkalender) (begehren : Tag) : Tag :=
+  wochenfristEnde { l with beginn := .ereignistag } k (ersteFristEnde l k begehren) 4
 
 /-- Die Konflikte, für die § 48 Satz 1 das Begehren vorsieht (§§ 42, 43 und 47). -/
 inductive Konfliktparagraph where
@@ -498,6 +499,12 @@ theorem weitereFrist_nach_verschobenem_ende :
     ersteFristEnde hauptlesart (argKalender) (tagNr 2026 12 4) = tagNr 2027 1 4 ∧
     weitereFristEnde hauptlesart (argKalender) (tagNr 2026 12 4) = tagNr 2027 2 1 ∧
     tagNr 2026 12 4 + 56 = tagNr 2027 1 29 := by
+  decide +kernel
+
+/-- **Satz (Gegenlesart Folgetag):** Mit `Beginn.folgetag` beginnt nur die erste Frist einen Tag später (Begehren Montag, 7. 12. 2026: erste Frist bis Dienstag, 5. 1. 2027); die weitere Frist schließt an dieses Ende an und endet vier Wochen später, Dienstag, 2. 2. 2027, nicht erst am Mittwoch, 3. 2. 2027. -/
+theorem weitereFrist_gegenlesart_folgetag :
+    ersteFristEnde ⟨.zpo126, .folgetag⟩ (argKalender) (tagNr 2026 12 7) = tagNr 2027 1 5 ∧
+    weitereFristEnde ⟨.zpo126, .folgetag⟩ (argKalender) (tagNr 2026 12 7) = tagNr 2027 2 2 := by
   decide +kernel
 
 /-! ## § 50: Verneinender Kompetenzkonflikt zwischen Ländern und Bund -/
