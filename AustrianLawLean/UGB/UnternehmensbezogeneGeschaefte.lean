@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 345 (0 Treffer), § 346 (3 Treffer, alle gelesen), § 347 (0), § 348 (0), § 349 (0), § 351 (0), § 353 (0). Nicht abgefragt: VwGH und VfGH. Keine Rechtssätze gefunden zu §§ 345, 347, 348, 349, 351, 353 (0 Treffer heißt nur: unter „UGB §…“ ist im RIS nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmungen anders zitiert, ist nicht geprüft).
-* § 346, OGH **RS0042274** (`ECLI:AT:OGH0002:1954:RS0042274`, 2Ob36/54; 5Ob479/58; 5Ob178/61; 6Ob1/62 und weitere bis 3Ob25/26m; 2026-04-29): »Ob ein Handelsbrauch oder eine Usance besteht, ist eine Tatfrage. Das diesbezüglich erst im Rechtsmittelverfahren Vorgebrachte ist also als Neuerung unbeachtlich. Im Übrigen wäre ein solcher Handelsbrauch dann nicht zu beachten, wenn sich jemand darauf beriefe, um sich dadurch einer Vertragsverpflichtung zu entziehen, weil dies gegen Treu und Glauben verstoßen würde.« Im Modell `brauchZuBeachten` und `neuerungUnbeachtlich`.
+* § 346, OGH **RS0042274** (`ECLI:AT:OGH0002:1954:RS0042274`, 2Ob36/54; 5Ob479/58; 5Ob178/61; 6Ob1/62 und weitere bis 3Ob25/26m; 2026-04-29): »Ob ein Handelsbrauch oder eine Usance besteht, ist eine Tatfrage. Das diesbezüglich erst im Rechtsmittelverfahren Vorgebrachte ist also als Neuerung unbeachtlich. Im Übrigen wäre ein solcher Handelsbrauch dann nicht zu beachten, wenn sich jemand darauf beriefe, um sich dadurch einer Vertragsverpflichtung zu entziehen, weil dies gegen Treu und Glauben verstoßen würde.« Im Modell `brauchZuBeachten` und `brauchVorbringenBeachtlich`.
 * § 346, OGH **RS0124519** (`ECLI:AT:OGH0002:2009:RS0124519`, 9Ob59/08d; 5Ob85/12d; 2012-06-12): Gelesen, nicht modelliert. Der Rechtssatz betrifft die Einordnung des Vertrags zwischen dem Organisator eines Barter-Pools und dem Teilnehmer als atypischer Vertrag, nicht den Inhalt des § 346.
 * § 346, OGH **RS0127772** (`ECLI:AT:OGH0002:2012:RS0127772`, 8Ob31/12k; 2012-03-28): »Im Fall einer Vertragslücke wird ein festgestellter Unternehmensbrauch iSd § 346 UGB als hypothetischer Parteiwille zum Vertragsinhalt, sofern sich nicht aus den übrigen Bestimmungen bzw aus dem Zweck des Geschäfts etwas anderes ergibt. Im österreichischen Kreditwesen besteht eine generelle Usance, dass Kreditzinsen auf Basis von 360 Tagen jährlich berechnet werden. Außerhalb eines Verbraucherkredits (vgl dazu § 33 Abs 4 BWG bzw nunmehr Anlage I zum VKrG) ist die Vereinbarung maßgebend, wobei im Fall einer Vertragslücke auf den Unternehmensbrauch zurückzugreifen und die 30/360-Berechnungsmethode anzuwenden ist.« Im Modell `brauchWirdVertragsinhalt` und `kreditzinsBasis`. Der Rechtssatz steht auch unter § 354 (siehe `EntgeltKontokorrent`, nur im Text).
 
@@ -96,14 +96,15 @@ theorem einseitig_beispiele :
 def brauchZuBeachten (beideUnternehmer : Bool) (brauchFeststeht : Wertung) (beruftSichUmVerpflichtungZuEntziehen : Bool) : Option Wertung :=
   if beideUnternehmer then some (if beruftSichUmVerpflichtungZuEntziehen then .nein else brauchFeststeht) else none
 
-/-- RS0042274: Das erst im Rechtsmittelverfahren Vorgebrachte zum Bestehen eines Handelsbrauchs ist als Neuerung unbeachtlich. -/
-def neuerungUnbeachtlich (erstImRechtsmittelverfahrenVorgebracht : Bool) : Bool := erstImRechtsmittelverfahrenVorgebracht
+/-- RS0042274: Das erst im Rechtsmittelverfahren Vorgebrachte zum Bestehen eines Handelsbrauchs ist als Neuerung unbeachtlich (`some false`: nicht beachtlich). Für früher Vorgebrachtes sagt der Rechtssatz nichts (`none`). -/
+def brauchVorbringenBeachtlich (erstImRechtsmittelverfahrenVorgebracht : Bool) : Option Bool :=
+  if erstImRechtsmittelverfahrenVorgebracht then some false else none
 
 theorem brauch_beispiele :
     brauchZuBeachten true .ja false = some .ja ∧ brauchZuBeachten true .nein false = some .nein ∧ brauchZuBeachten true .offen false = some .offen ∧
     brauchZuBeachten true .ja true = some .nein ∧ brauchZuBeachten true .offen true = some .nein ∧ brauchZuBeachten false .ja false = none := by decide
 
-theorem brauch_neuerung_beispiele : neuerungUnbeachtlich true = true ∧ neuerungUnbeachtlich false = false := by decide
+theorem brauch_neuerung_beispiele : brauchVorbringenBeachtlich true = some false ∧ brauchVorbringenBeachtlich false = none := by decide
 
 /-- RS0127772: In der Vertragslücke wird ein festgestellter Unternehmensbrauch als hypothetischer Parteiwille zum Vertragsinhalt, sofern sich nicht aus den übrigen Bestimmungen oder dem Zweck des Geschäfts etwas anderes ergibt.
     Ohne Lücke oder ohne festgestellten Brauch sagt der Rechtssatz nichts (`none`).

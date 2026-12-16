@@ -10,7 +10,7 @@ import AustrianLawLean.UGB.OffenlegungJahresabschluss
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 281c (`NOR40279627`), § 282 (`NOR40275583`), § 283 (`NOR40275584`), § 284 (`NOR40276908`), § 285 (`NOR40167730`).
 
-Dritter Titel des Dritten Buchs. Modelliert sind die Aufforderungsfrist nach § 281c, die Prüfung und die Fiktion der unrichtigen Inanspruchnahme von Größenerleichterungen (§ 282), die Zwangsstrafen nach § 283 (Rahmen in Cent, Kleinstkapitalgesellschaften, Strafverfügung und Einspruch, weitere Verfügungen im Zweimonatsrhythmus, Abstand, Faktoren für mittelgroße und große Gesellschaften, Vollstreckung, Adressaten), die Höchstbeträge und die Verjährung nach § 284 und die Stundung und der Nachlass nach § 285. Beträge sind in Cent. Was ein „unvorhergesehenes oder unabwendbares Ereignis“, eine „besondere Härte“ oder ein „geringes Verschulden“ ist, sind Wertungen (Eingaben); die Rechtssätze dazu sind im Modell als eigene Regeln festgehalten.
+§ 281c gehört zum Zweiten Titel („Offenlegung, Veröffentlichung und Vervielfältigung, Prüfung durch das Firmenbuchgericht“), §§ 282 bis 285 gehören zum Dritten Titel („Prüfungspflicht und Zwangsstrafen“) des Zweiten Abschnitts im Dritten Buch („Rechnungslegung und sonstige Unternehmensberichterstattung“). Modelliert sind die Aufforderungsfrist nach § 281c, die Prüfung und die Fiktion der unrichtigen Inanspruchnahme von Größenerleichterungen (§ 282), die Zwangsstrafen nach § 283 (Rahmen in Cent, Kleinstkapitalgesellschaften, Strafverfügung und Einspruch, weitere Verfügungen im Zweimonatsrhythmus, Abstand, Faktoren für mittelgroße und große Gesellschaften, Vollstreckung, Adressaten), die Höchstbeträge und die Verjährung nach § 284 und die Stundung und der Nachlass nach § 285. Beträge sind in Cent. Was ein „unvorhergesehenes oder unabwendbares Ereignis“, eine „besondere Härte“ oder ein „geringes Verschulden“ ist, sind Wertungen (Eingaben); die Rechtssätze dazu sind im Modell als eigene Regeln festgehalten.
 
 Zitate:
 * **§ 281c UGB:**
@@ -115,13 +115,14 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 * § 283 Abs 5 Satz 2: „diese Beträge“ erhöhen sich bei großen Kapitalgesellschaften auf das Sechsfache. Ob das auch den Betrag der ersten Strafverfügung nach Abs 2 meint (Satz 1 nennt für mittelgroße ausdrücklich nur Abs 4, 1 und 3), sagt der Text nicht; das Modell lässt den Betrag der ersten Verfügung bei großen Gesellschaften `none` (offen, `faktor`).
 * § 283 Abs 4 Satz 3: „mindestens sechs Wochen liegen“: Das Modell rechnet vom Tag der früheren Erlassung 42 Tage weiter (§ 902 ABGB); ein Abstand von genau 42 Tagen genügt (`abstandGewahrt`).
 * § 284 Abs 3 Satz 3: „endet jedoch jedenfalls zehn Jahre nach Beendigung der Rechtsverletzung“. Wann die Rechtsverletzung beendet ist, sagt der Text nicht; ohne Beendigung greift die Zehnjahresgrenze noch nicht (`verjaehrungNochNichtEingetreten`, Eingabe `beendigung = none`).
+* § 284 Abs 3 Satz 4: „Die Dauer des Gerichtsverfahrens wird in die Frist nicht eingerechnet.“ Das Modell nimmt die Dauer als Eingabe `verfahrensTage` (Tage des Gerichtsverfahrens in der laufenden Frist) und verlängert die Fünfjahresfrist um sie. „Die Frist“ steht im Satz nach der Zehnjahresgrenze des Satzes 3; ob die Nichteinrechnung auch diese Grenze verschiebt, sagt der Text nicht: Liegt der Tag zwischen der Zehnjahresgrenze und der um `verfahrensTage` verlängerten Grenze, ist das Ergebnis `offen`. Wann und wie die Dauer zu ermitteln ist (Beginn und Ende des Verfahrens, Verfahren gegen mehrere), ist nicht modelliert (Eingabe).
 
 ## Befunde
 
 * **§ 281c (`aufforderung_beispiele`):** Die Aufforderung an die gesetzlichen Vertreter setzt eine Frist von vier Wochen (28 Tage) nach Zustellung; wer nach Fristablauf nicht vorschriftsgemäß übermittelt hat, wird im Zwangsstrafverfahren behandelt.
 * **§ 282 (`unrichtige_inanspruchnahme_beispiele`, `bekanntmachung_beispiele`):** Unterlässt die Gesellschaft die verlangte Mitteilung fristgemäß, gelten die Größenerleichterungen als zu Unrecht in Anspruch genommen; die Bekanntmachung erfordert einen Antrag eines Berechtigten, dessen späterer Wegfall und dessen Rücknahme keine Wirkung haben.
 * **§ 283 (`rahmen_beispiele`, `verfuegung_beispiele`, `faktor_beispiele`, `einspruch_beispiele`, `weitere_verfuegung_beispiele`):** Der Rahmen beträgt 700 bis 3 600 Euro, für Kleinstkapitalgesellschaften 350 bis 1 800 Euro; die erste Verfügung 700 beziehungsweise 350 Euro, nicht mehr bei Offenlegung bis zum Vortag der Erlassung; weitere Verfügungen im Zweimonatsrhythmus mit mindestens 42 Tagen Abstand; mittelgroße Gesellschaften das Dreifache, große das Sechsfache bei weiteren Verfügungen und im ordentlichen Verfahren.
-* **§ 284 (`hoechstbetrag_beispiele`, `verjaehrung_beispiele`):** Höchstbetrag 7 000 Euro, bei kleinen 3 600 Euro, nach § 24 Abs 5 FBG bei mittelgroßen 20 000 und großen 50 000 Euro; Verjährung fünf Jahre, mit Unterbrechung neu, jedenfalls zehn Jahre nach Beendigung der Rechtsverletzung.
+* **§ 284 (`hoechstbetrag_beispiele`, `bestimmungen_wortlaut`, `bewehrt_z1_vollstaendig`, `verjaehrung_beispiele`, `verjaehrung_verfahrensdauer_beispiele`):** Höchstbetrag 7 000 Euro, bei kleinen 3 600 Euro, nach § 24 Abs 5 FBG bei mittelgroßen 20 000 und großen 50 000 Euro; die 20 + 2 + 1 Bestimmungen der Z 1 bis 3 sind wörtlich festgehalten (nicht aufgezählt heißt `none`, nicht „nicht bewehrt“); Verjährung fünf Jahre, mit Unterbrechung neu, jedenfalls zehn Jahre nach Beendigung der Rechtsverletzung; die Dauer des Gerichtsverfahrens wird nicht eingerechnet (Eingabe `verfahrensTage`, bei der Zehnjahresgrenze `offen`).
 * **§ 285 (`stundung_beispiele`, `nachlass_beispiele`):** Die Voraussetzungen des Nachlasses müssen kumulativ vorliegen; leistungsfähige Zahlungspflichtige scheiden aus, ebenso Beharrliche.
 
 **Annahmen:**
@@ -138,7 +139,6 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 * @nicht-modelliert p283/abs2/satz7: Wiedereinsetzung in den vorigen Stand nach § 21 AußStrG; das AußStrG ist nicht gelesen, die Voraussetzungen stehen dort.
 * @nicht-modelliert p283/abs3/satz4: Rechtsmittel nach §§ 45 ff AußStrG; das AußStrG ist nicht gelesen.
 * @nicht-modelliert p283/abs5/satz3: Befugnis des Gerichts, den zuletzt vorgelegten Jahresabschluss für die Größenklasse heranzuziehen; die Größenklasse ist Eingabe des Modells (`klasse`), die Bestimmung hat keine eigene Rechenregel.
-* @nicht-modelliert p284/abs3/satz4: Die Dauer des Gerichtsverfahrens wird in die Frist nicht eingerechnet; wie lange das Verfahren dauert und ob das auch für die Zehnjahresgrenze gilt, sagt der Text nicht, ohne Eingabe nicht rechenbar.
 * @nicht-modelliert p285/abs1/satz2: Klarstellung, dass die Rechte von Gesellschaftern und Dritten, die Offenlegung einzufordern, unberührt bleiben; der Satz ändert nichts und enthält keine Rechenregel.
 * Die Rechtssätze RS0120357 (Rekursverhandlung), RS0113285 und RS0113089 (Unions- und Verfassungsrecht), RS0115894 (Begründung bei nachträglicher Offenlegung), RS0115833 (Ausmessung im Einzelfall), RS0131911 (Verhältnis zu § 9 GEG), RS0131163 (Wiederaufleben der Offenlegungspflicht) und der Teil von RS0127331 über den Spruch; die übrigen 50 Rechtssätze zu § 283, die nicht abgefragt sind.
 
@@ -298,25 +298,32 @@ inductive Verfahrensstufe where
   | ordentlich
   deriving DecidableEq, Repr
 
+/-- § 283 Abs 5: Der Faktor für die weiteren Verfügungen nach Abs 4 und das ordentliche Verfahren (Abs 1 und 3): 1 für kleine und Kleinstkapitalgesellschaften, 3 für mittelgroße, 6 für große. Er ist nie offen. -/
+def faktorAbAbs4 (klasse : Klasse) : Nat :=
+  if klasse == Klasse.mittel then 3 else if klasse == Klasse.gross then 6 else 1
+
 /-- § 283 Abs 5: Bei einem Organ einer mittelgroßen Kapitalgesellschaft erhöhen sich die Strafen der Verfügung nach Abs 4 und die in Abs 1 und 3 angedrohten Strafen im ordentlichen Verfahren auf das Dreifache (Satz 1); wird das Verfahren gegen ein Organ einer
     großen Kapitalgesellschaft geführt, erhöhen sich „diese Beträge“ auf das Sechsfache (Satz 2). Der Faktor ist `none` für die erste Verfügung nach Abs 2 bei großen Gesellschaften (der Text sagt nicht, ob „diese Beträge“ auch sie meint).
     @key 10001702/p283/abs5/satz1, 10001702/p283/abs5/satz2 -/
 def faktor (klasse : Klasse) : Verfahrensstufe → Option Nat
   | .erstverfuegung => if klasse == Klasse.gross then none else some 1
-  | _ => if klasse == Klasse.mittel then some 3 else if klasse == Klasse.gross then some 6 else some 1
+  | _ => some (faktorAbAbs4 klasse)
 
 /-- § 283 Abs 2 Satz 1 und Abs 4 Satz 1: Der Betrag der Strafverfügung in Cent: 700 Euro, bei Kleinstkapitalgesellschaften 350 Euro, mal dem Faktor. -/
 def verfuegungsbetrag (klasse : Klasse) (stufe : Verfahrensstufe) : Option Nat := (faktor klasse stufe).map (· * (grundrahmen klasse).untergrenze)
 
 /-- Der Rahmen im ordentlichen Verfahren (Abs 1 und 3, mit Faktor nach Abs 5). -/
-def ordentlichRahmen (klasse : Klasse) : Option Rahmen :=
-  (faktor klasse .ordentlich).map fun f => ⟨f * (grundrahmen klasse).untergrenze, f * (grundrahmen klasse).obergrenze⟩
+def ordentlichRahmen (klasse : Klasse) : Rahmen :=
+  ⟨faktorAbAbs4 klasse * (grundrahmen klasse).untergrenze, faktorAbAbs4 klasse * (grundrahmen klasse).obergrenze⟩
+
+/-- Im ordentlichen Verfahren ist der Faktor nie offen (`none` gibt es nur für die erste Verfügung bei großen Gesellschaften). -/
+theorem faktor_ordentlich (k : Klasse) : faktor k .ordentlich = some (faktorAbAbs4 k) := rfl
 
 /-- § 283 Abs 3 Satz 2 und 3: Über die Verhängung ist im ordentlichen Verfahren mit Beschluss zu entscheiden; die Zwangsstrafe kann ohne vorherige Androhung im Rahmen verhängt werden (3 600 Euro, bei Kleinstkapitalgesellschaften 1 800 Euro, mit Faktor).
     Eine vorausgegangene Androhung hat keine Wirkung auf die Zulässigkeit (`ordentlich_ohne_androhung`).
     @key 10001702/p283/abs3/satz2, 10001702/p283/abs3/satz3 -/
-def ordentlichZulaessig (klasse : Klasse) (betrag : Nat) (_androhungVorausgegangen : Bool) : Option Bool :=
-  (ordentlichRahmen klasse).map (imRahmen · betrag)
+def ordentlichZulaessig (klasse : Klasse) (betrag : Nat) (_androhungVorausgegangen : Bool) : Bool :=
+  imRahmen (ordentlichRahmen klasse) betrag
 
 theorem ordentlich_ohne_androhung (k : Klasse) (b : Nat) (a₁ a₂ : Bool) : ordentlichZulaessig k b a₁ = ordentlichZulaessig k b a₂ := rfl
 
@@ -428,9 +435,9 @@ theorem faktor_beispiele :
     faktor .klein .ordentlich = some 1 ∧ faktor .mittel .ordentlich = some 3 ∧ faktor .gross .ordentlich = some 6 ∧ faktor .kleinst .ordentlich = some 1 ∧
     faktor .mittel .weitereVerfuegung = some 3 ∧ faktor .gross .weitereVerfuegung = some 6 ∧ faktor .klein .weitereVerfuegung = some 1 ∧
     faktor .klein .erstverfuegung = some 1 ∧ faktor .mittel .erstverfuegung = some 1 ∧ faktor .gross .erstverfuegung = none ∧
-    ordentlichRahmen .klein = some ⟨70000, 360000⟩ ∧ ordentlichRahmen .kleinst = some ⟨35000, 180000⟩ ∧ ordentlichRahmen .mittel = some ⟨210000, 1080000⟩ ∧ ordentlichRahmen .gross = some ⟨420000, 2160000⟩ ∧
-    ordentlichZulaessig .mittel 1080000 false = some true ∧ ordentlichZulaessig .mittel 1080001 true = some false ∧ ordentlichZulaessig .mittel 209999 false = some false ∧
-    ordentlichZulaessig .kleinst 180000 false = some true ∧ ordentlichZulaessig .kleinst 180001 false = some false ∧ ordentlichZulaessig .gross 2160000 false = some true := by decide
+    ordentlichRahmen .klein = ⟨70000, 360000⟩ ∧ ordentlichRahmen .kleinst = ⟨35000, 180000⟩ ∧ ordentlichRahmen .mittel = ⟨210000, 1080000⟩ ∧ ordentlichRahmen .gross = ⟨420000, 2160000⟩ ∧
+    ordentlichZulaessig .mittel 1080000 false = true ∧ ordentlichZulaessig .mittel 1080001 true = false ∧ ordentlichZulaessig .mittel 209999 false = false ∧
+    ordentlichZulaessig .kleinst 180000 false = true ∧ ordentlichZulaessig .kleinst 180001 false = false ∧ ordentlichZulaessig .gross 2160000 false = true := by decide
 
 set_option maxRecDepth 20000 in
 theorem einspruch_beispiele :
@@ -471,9 +478,26 @@ def bestimmungen : Pflichtiger → List String
   | .aufsichtsrat => [ "§ 270 Abs 1 zweiter Satz", "§ 270 Abs 1 sechster Satz" ]
   | .zweigniederlassung => [ "§ 280a" ]
 
-/-- § 284 Abs 1 Satz 1 und Z 1 bis 3: Ob eine Bestimmung für den Pflichtigen mit Zwangsstrafen durchzusetzen ist. Bestimmungen, die nicht aufgezählt sind, sind es nach § 284 nicht (ob sie anderswo bewehrt sind, sagt § 284 nicht).
+/-- § 284 Abs 1 Z 1 bis 3, Wort für Wort: Z 1 nennt 20 Bestimmungen („§ 244 Abs. 1 bis 3“, „§ 272 Abs. 1 bis 3“ und „§ 281 Abs. 1 bis 3“ je dreifach, „§ 270 Abs. 1 sechster Satz in Verbindung mit dem siebenten Satz und Abs. 4 dritter Satz“ zweifach), Z 2 zwei, Z 3 eine (RIS, geltende Fassung vom 16. Dezember 2026). -/
+theorem bestimmungen_wortlaut :
+    bestimmungen .vertreterUndGesellschaft =
+      [ "§ 222 Abs 1", "§ 243b", "§ 243c Abs 2 Z 2a", "§ 244 Abs 1", "§ 244 Abs 2", "§ 244 Abs 3", "§ 247 Abs 3", "§ 249 Abs 3", "§ 265 Abs 2", "§ 267a",
+        "§ 270 Abs 1 sechster Satz in Verbindung mit dem siebenten Satz", "§ 270 Abs 4 dritter Satz", "§ 272 Abs 1", "§ 272 Abs 2", "§ 272 Abs 3", "§ 277 Abs 4", "§ 280 Abs 3",
+        "§ 281 Abs 1", "§ 281 Abs 2", "§ 281 Abs 3" ] ∧
+    (bestimmungen .vertreterUndGesellschaft).length = 20 ∧
+    bestimmungen .aufsichtsrat = [ "§ 270 Abs 1 zweiter Satz", "§ 270 Abs 1 sechster Satz" ] ∧
+    bestimmungen .zweigniederlassung = [ "§ 280a" ] := by decide
+
+/-- § 284 Abs 1 Satz 1 und Z 1 bis 3: Ob eine Bestimmung für den Pflichtigen mit Zwangsstrafen durchzusetzen ist: `some true`, wenn sie aufgezählt ist. Sonst sagt § 284 nichts (`none`): ob sie anderswo bewehrt ist
+    (etwa § 277 Abs 1 und 6 und § 280 Abs 1 und 2 durch § 283), sagt § 284 nicht, `none` heißt also nicht „nicht bewehrt“.
     @key 10001702/p284/abs1/z1, 10001702/p284/abs1/z2, 10001702/p284/abs1/z3 -/
-def bewehrt (p : Pflichtiger) (bestimmung : String) : Bool := (bestimmungen p).contains bestimmung
+def bewehrt (p : Pflichtiger) (bestimmung : String) : Option Bool :=
+  if (bestimmungen p).contains bestimmung then some true else none
+
+/-- Jede der 20 Bestimmungen der Z 1 ist bewehrt (`some true`); mit Z 2 und Z 3 stehen die einzelnen Einträge im Satz `bestimmungen_wortlaut`. -/
+theorem bewehrt_z1_vollstaendig :
+    bewehrt .vertreterUndGesellschaft "§ 249 Abs 3" = some true ∧ bewehrt .vertreterUndGesellschaft "§ 281 Abs 2" = some true ∧ bewehrt .vertreterUndGesellschaft "§ 281 Abs 4" = none ∧
+    bewehrt .vertreterUndGesellschaft "§ 244 Abs 3" = some true ∧ bewehrt .vertreterUndGesellschaft "§ 270 Abs 4 dritter Satz" = some true ∧ bewehrt .vertreterUndGesellschaft "§ 265 Abs 2" = some true := by decide
 
 /-- § 284 Abs 1 Satz 1 und Abs 2: Der Höchstbetrag der Zwangsstrafe in Cent: 7 000 Euro, bei einer kleinen Kapitalgesellschaft 3 600 Euro; im Fall des § 24 Abs 5 FBG bei einer mittelgroßen Kapitalgesellschaft 20 000 Euro und bei einer großen 50 000 Euro.
     Kleinstkapitalgesellschaften zählen als klein (§ 221 Abs 1a).
@@ -507,38 +531,55 @@ def unterbrochen (eingeleitetGegen betroffen : Wer) : Option Bool :=
 
 /-- § 284 Abs 3 Satz 1 und 3: Die Strafbarkeit verjährt fünf Jahre nach dem Zeitpunkt, zu dem die Einreichung spätestens hätte vorgenommen werden müssen (`fristEnde`); mit jeder Unterbrechung beginnt die Frist neu zu laufen (ab dem Tag der letzten Unterbrechung); sie endet jedoch jedenfalls zehn Jahre
     nach Beendigung der Rechtsverletzung. Ohne Beendigung greift die Zehnjahresgrenze nicht. Der letzte Tag der Fünf- und der Zehnjahresfrist zählt noch (§ 902 ABGB, `Datum.plusJahre`).
-    @key 10001702/p284/abs3/satz1, 10001702/p284/abs3/satz3 -/
-def verjaehrungNochNichtEingetreten (fristEnde heute : Datum) (letzteUnterbrechung beendigung : Option Datum) : Bool :=
-  heute.le ((letzteUnterbrechung.getD fristEnde).plusJahre 5) &&
-    (match beendigung with
-      | none => true
-      | some b => heute.le (b.plusJahre 10))
+    Die Dauer des Gerichtsverfahrens wird in die Frist nicht eingerechnet (Satz 4): `verfahrensTage` (Tage des Gerichtsverfahrens in der laufenden Frist, Eingabe) verlängern die Fünfjahresfrist.
+    Ob das auch für die Zehnjahresgrenze gilt, sagt der Text nicht; liegt `heute` zwischen der Zehnjahresgrenze und der um `verfahrensTage` verlängerten, ist das Ergebnis `offen`.
+    `ja` heißt: noch nicht verjährt; `nein` heißt: verjährt; ohne Verfahren (`verfahrensTage = 0`) ist das Ergebnis stets `ja` oder `nein`.
+    @key 10001702/p284/abs3/satz1, 10001702/p284/abs3/satz3, 10001702/p284/abs3/satz4 -/
+def verjaehrungNochNichtEingetreten (fristEnde heute : Datum) (letzteUnterbrechung beendigung : Option Datum) (verfahrensTage : Nat) : Wertung :=
+  let fuenfJahre := Wertung.ofBool (heute.le (((letzteUnterbrechung.getD fristEnde).plusJahre 5).plusTage verfahrensTage))
+  let zehnJahre :=
+    match beendigung with
+    | none => Wertung.ja
+    | some b =>
+      if heute.le (b.plusJahre 10) then Wertung.ja
+      else if heute.le ((b.plusJahre 10).plusTage verfahrensTage) then Wertung.offen
+      else Wertung.nein
+  Wertung.und fuenfJahre zehnJahre
 
-/-- § 284 Abs 4 Satz 1: Den bestraften Personen sind auch angefallene Verfahrenskosten, die vorläufig aus Amtsgeldern getragen wurden, zur Zahlung aufzutragen. -/
-def kostenAuftrag (bestraft kostenAngefallen : Bool) : Bool := bestraft && kostenAngefallen
+/-- § 284 Abs 4 Satz 1: Den bestraften Personen sind auch angefallene Verfahrenskosten, die vorläufig aus Amtsgeldern getragen wurden, zur Zahlung aufzutragen. Ohne Bestrafung oder ohne angefallene Kosten sagt der Satz nichts (`none`).
+    @key 10001702/p284/abs4/satz1 -/
+def kostenAuftrag (bestraft kostenAngefallen : Bool) : Option Bool := if bestraft && kostenAngefallen then some true else none
 
 /-- § 284 Abs 4 Satz 2: Gesellschaften mit Sitz im Inland haften für die über ihre Vertreter nach Abs 1 verhängten Geldstrafen und allfällige Verfahrenskosten zur ungeteilten Hand; für Gesellschaften mit Sitz im Ausland sagt der Text nichts (`none`).
     @key 10001702/p284/abs4/satz1, 10001702/p284/abs4/satz2 -/
 def haftungGesellschaft (sitzImInland : Bool) : Option Bool := if sitzImInland then some true else none
 
 theorem hoechstbetrag_beispiele :
-    bewehrt .vertreterUndGesellschaft "§ 222 Abs 1" = true ∧ bewehrt .vertreterUndGesellschaft "§ 280 Abs 3" = true ∧ bewehrt .vertreterUndGesellschaft "§ 281 Abs 3" = true ∧
-    bewehrt .vertreterUndGesellschaft "§ 277 Abs 1" = false ∧ bewehrt .vertreterUndGesellschaft "§ 280a" = false ∧ bewehrt .aufsichtsrat "§ 270 Abs 1 zweiter Satz" = true ∧ bewehrt .aufsichtsrat "§ 270 Abs 1 sechster Satz" = true ∧
-    bewehrt .aufsichtsrat "§ 270 Abs 1 dritter Satz" = false ∧ bewehrt .zweigniederlassung "§ 280a" = true ∧ bewehrt .zweigniederlassung "§ 280" = false ∧
+    bewehrt .vertreterUndGesellschaft "§ 222 Abs 1" = some true ∧ bewehrt .vertreterUndGesellschaft "§ 280 Abs 3" = some true ∧ bewehrt .vertreterUndGesellschaft "§ 281 Abs 3" = some true ∧
+    bewehrt .vertreterUndGesellschaft "§ 277 Abs 1" = none ∧ bewehrt .vertreterUndGesellschaft "§ 280a" = none ∧ bewehrt .aufsichtsrat "§ 270 Abs 1 zweiter Satz" = some true ∧ bewehrt .aufsichtsrat "§ 270 Abs 1 sechster Satz" = some true ∧
+    bewehrt .aufsichtsrat "§ 270 Abs 1 dritter Satz" = none ∧ bewehrt .zweigniederlassung "§ 280a" = some true ∧ bewehrt .zweigniederlassung "§ 280" = none ∧
     hoechstbetrag .kleinst false = 360000 ∧ hoechstbetrag .klein false = 360000 ∧ hoechstbetrag .mittel false = 700000 ∧ hoechstbetrag .gross false = 700000 ∧
     hoechstbetrag .klein true = 360000 ∧ hoechstbetrag .mittel true = 2000000 ∧ hoechstbetrag .gross true = 5000000 ∧ hoechstbetrag .kleinst true = 360000 ∧
-    fbgAbs4Anwendbar true = false ∧ fbgAbs4Anwendbar false = true ∧ kostenAuftrag true true = true ∧ kostenAuftrag true false = false ∧ kostenAuftrag false true = false ∧
+    fbgAbs4Anwendbar true = false ∧ fbgAbs4Anwendbar false = true ∧ kostenAuftrag true true = some true ∧ kostenAuftrag true false = none ∧ kostenAuftrag false true = none ∧
     haftungGesellschaft true = some true ∧ haftungGesellschaft false = none := by decide
 
-set_option maxRecDepth 20000 in
 theorem verjaehrung_beispiele :
     unterbrochen .verletzer .verletzer = some true ∧ unterbrochen .verletzer .gesellschaft = some true ∧ unterbrochen .gesellschaft .gesellschaft = some true ∧
     unterbrochen .gesellschaft .verletzer = none ∧
-    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 6, 30⟩ none none = true ∧ verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 7, 1⟩ none none = false ∧
-    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2032, 6, 30⟩ (some ⟨2027, 6, 30⟩) none = true ∧ verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2032, 7, 1⟩ (some ⟨2027, 6, 30⟩) none = false ∧
-    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 6, 30⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) = true ∧
-    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 7, 1⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) = false ∧
-    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2033, 1, 1⟩ (some ⟨2031, 1, 1⟩) (some ⟨2026, 6, 30⟩) = true := by decide
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 6, 30⟩ none none 0 = .ja ∧ verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 7, 1⟩ none none 0 = .nein ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2032, 6, 30⟩ (some ⟨2027, 6, 30⟩) none 0 = .ja ∧ verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2032, 7, 1⟩ (some ⟨2027, 6, 30⟩) none 0 = .nein ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 6, 30⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) 0 = .ja ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 7, 1⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) 0 = .nein ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2033, 1, 1⟩ (some ⟨2031, 1, 1⟩) (some ⟨2026, 6, 30⟩) 0 = .ja := by decide +kernel
+
+/-- § 284 Abs 3 Satz 4: Die Dauer des Gerichtsverfahrens (hier 100 Tage) wird in die Fünfjahresfrist nicht eingerechnet; sie läuft entsprechend länger. Ohne die Eingabe meldete das Modell „verjährt“. Die Zehnjahresgrenze bleibt offen, wo der Text schweigt. -/
+theorem verjaehrung_verfahrensdauer_beispiele :
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 10, 8⟩ none none 100 = .ja ∧ verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 10, 9⟩ none none 100 = .nein ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 7, 1⟩ none none 100 = .ja ∧ verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2031, 7, 1⟩ none none 0 = .nein ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 7, 1⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) 10 = .offen ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 7, 10⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) 10 = .offen ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 7, 11⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) 10 = .nein ∧
+    verjaehrungNochNichtEingetreten ⟨2026, 6, 30⟩ ⟨2036, 6, 30⟩ (some ⟨2034, 1, 1⟩) (some ⟨2026, 6, 30⟩) 10 = .ja := by decide +kernel
 
 /-! ## § 285: Ausnahmen, Stundung und Nachlass -/
 

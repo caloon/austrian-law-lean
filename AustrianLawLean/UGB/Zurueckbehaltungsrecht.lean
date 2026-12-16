@@ -37,7 +37,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 369 (5 Treffer, alle gelesen), § 370 (0), § 371 (0), § 372 (0). Nicht abgefragt: VwGH und VfGH. Die Rechtssätze zu § 369 betreffen zum Teil § 369 HGB (vor dem UGB); wo nur das HGB genannt ist, steht es dabei.
-* § 369, OGH **RS0062545** (`ECLI:AT:OGH0002:1988:RS0062545`, 4Ob544/88; 5Ob113/09t; 7Ob139/15i; 8Ob54/20d; 2020-10-23), zu § 369 HGB: »Die Anwendung des § 369 HGB setzt fällige Forderungen eines Kaufmannes gegen einen anderen aus den zwischen ihnen geschlossenen beiderseitigen Handelsgeschäften voraus; Minderkaufmannseigenschaft ist ausreichend.« Das Modell verlangt nach dem Wortlaut des UGB, dass beide Seiten Unternehmer sind (`unternehmerBeide`); den Satz über Minderkaufleute überträgt es nicht aufs UGB (nicht geprüft, ob und wie er fortgilt).
+* § 369, OGH **RS0062545** (`ECLI:AT:OGH0002:1988:RS0062545`, 4Ob544/88; 5Ob113/09t; 7Ob139/15i; 8Ob54/20d; 2020-10-23), zu § 369 HGB: »Die Anwendung des § 369 HGB setzt fällige Forderungen eines Kaufmannes gegen einen anderen aus den zwischen ihnen geschlossenen beiderseitigen Handelsgeschäften voraus; Minderkaufmannseigenschaft ist ausreichend.« Das Modell verlangt nach dem Wortlaut des UGB, dass beide Seiten Unternehmer sind (`glaeubigerUnternehmer` und `schuldnerUnternehmer`); den Satz über Minderkaufleute überträgt es nicht aufs UGB (nicht geprüft, ob und wie er fortgilt).
 * § 369, OGH **RS0015228** (`ECLI:AT:OGH0002:1932:RS0015228`, 2Ob167/32; 6Ob130/02i; 5Ob113/09t; 3Ob168/11v; 2012-01-18): »Wer eine Sache, auf die er einen Aufwand gemacht hat, vor dessen Bezahlung herausgibt, kann wegen dieses Aufwandes das Zurückbehaltungsrecht an der Sache nicht mehr ausüben, mag auch diese wieder in seine Innehabung gekommen sein.« Im Modell `rueckgabeWirkung`.
 * § 369, OGH **RS0011480** (`ECLI:AT:OGH0002:1981:RS0011480`, 4Ob503/80; 3Ob578/91; 5Ob113/09t; 7Ob164/10h; 2010-11-24): »Nach §§ 410, 440 HGB sowie § 471 ABGB ist Konnexität zwischen dem Herausgabeanspruch und den zu sichernden Forderungen notwendig. Das kaufmännische Zurückbehaltungsrecht des § 369 HGB kann zwar auch zugunsten nicht konnexer Forderungen ausgeübt werden; die Zurückbehaltung darf aber nicht einer vom Schuldner vor oder bei der Übergabe erteilten Anweisung oder der vom Gläubiger (z.B. Spediteur oder Frachtführer) übernommene Verpflichtung widersprechen, mit dem Gegenstand in einer bestimmten Weise zu verfahren.« Im Modell ist Konnexität unerheblich (`zurueckbehaltungsrecht_konnexitaet_egal`), die Anweisung ein Hindernis (`anweisungWiderstreitet`).
 * § 369, OGH **RS0125671** (`ECLI:AT:OGH0002:2009:RS0125671`, 5Ob113/09t; 2009-11-24): »Das Einverständnis des Schuldners mit der Gewahrsame des Gläubigers an der zurückbehaltenen Sache ist nach § 369 UGB Voraussetzung für das Entstehen des Zurückbehaltungsanspruchs. Der Einwand eines Willensmangels ist daher grundsätzlich beachtlich und zu prüfen, auch wenn § 1440 ABGB auf unternehmensbezogene Geschäfte nicht unmittelbar anwendbar ist.« Im Modell die Wertung `mitWillenInnegehabt`; sie schließt den Einwand eines Willensmangels ein. Wie ein Willensmangel wirkt, sagt der Rechtssatz nicht („beachtlich und zu prüfen“); das Modell entscheidet es nicht.
@@ -52,16 +52,17 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 * RS0015228 (Aufwand, Herausgabe vor Bezahlung) und RS0125668 (Forderung, die schon einmal durch dieselbe, ohne Vorbehalt zurückgestellte Sache gesichert war) betreffen beide die Rückgabe einer Sache. Sie stammen aus derselben Entscheidung (5Ob113/09t steht in beiden Ketten); wie sie sich für eine Aufwandsforderung abgrenzen, die früher durch dieselbe Sache gesichert war, geht aus den Rechtssätzen nicht hervor. Das Modell lässt diesen Überschneidungsfall `offen` (`rueckgabe_ueberschneidung_offen`); die Entscheidungen sind nicht gelesen.
 * § 370 Abs 1 Z 1 nennt das „Konkursverfahren“; ob etwa ein Sanierungsverfahren darunter fällt, sagt der Text nicht. Das Modell führt es als Wertung `konkursverfahren`.
 * § 371 Abs 2 Satz 2 sagt „eine solche von einer Woche“; ob die Frist am siebenten oder erst am achten Tag nach der Androhung endet, sagt der Text nicht. Das Modell lässt den Verkauf am siebenten Tag nach der Androhung zu (`verkaufNachWochenfrist`, beidseitig geprüft).
+* § 371 Abs 2 Satz 2 und § 368 ersetzen die Monatsfrist des § 466b Abs 1 ABGB durch eine Woche. Das ABGB-Modul (`ABGB.PfandVerwertungAussergerichtlich.verkaufZulaessig`) hat die Monatsfrist fest und nimmt Monate als Zahl; die Wochenfrist ist hier eigenständig mit `Datum` gerechnet (`verkaufNachWochenfrist`). Ein gemeinsamer Frist-Parameter besteht nicht; das ABGB-Modul bleibt unverändert, damit seine Sätze nicht brechen.
 * § 372 sagt „weiß“; fahrlässige Unkenntnis nennt der Text nicht, das Modell prüft nur die Kenntnis (`eigentumsfiktionGreift`).
 * Die Überschrift von § 372 im RIS nennt auch eine „Rechtskraftwirkung“; der Text des § 372 enthält davon nichts (Anzeige, kein Gesetzestext).
 
 ## Befunde
 
 * **Zurückbehaltungsrecht (`zbr_beispiele`, `zbr_ohne_unternehmer_nein`):** Es besteht nur, wenn beide Unternehmer sind, die Forderung fällig ist (oder § 370 gilt), die Sache beweglich und dem Schuldner zuzurechnen ist, mit seinem Willen innegehabt wird und die Innehabung fortbesteht; Konnexität ist nicht nötig (`zurueckbehaltungsrecht_konnexitaet_egal`).
-* **Dritte und Anweisung (`zbr_dritter_nein`, `zbr_anweisung_beispiele`):** Gegenüber einem dinglich berechtigten Dritten besteht es nicht, auch nicht, wenn alle Voraussetzungen offen sind (feststehend schlägt offen); eine widerstreitende Anweisung schließt es aus, außer die Tatsachen des § 370 Abs 1 wurden erst nach der Übergabe bekannt.
+* **Dritte und Anweisung (`zbr_dritter_nein`, `zbr_anweisung_beispiele`):** Gegenüber einem dinglich berechtigten Dritten besteht es nicht, auch nicht, wenn alle Voraussetzungen offen sind (feststehend schlägt offen); eine widerstreitende Anweisung schließt es aus, außer die Tatsachen des § 370 Abs 1 wurden erst nach der Übergabe bekannt; ist offen, ob diese Tatsachen vorliegen, ist auch offen, ob das Hindernis wegfällt (`anweisungHindernis` rechnet nach Kleene).
 * **Abwendung (`abwendung_beispiele`):** Der Schuldner kann das Zurückbehaltungsrecht durch Sicherheit abwenden, durch Bürgen nicht.
 * **Außerordentliches Zurückbehaltungsrecht (`aussergewoehnlich_beispiele`):** Konkursverfahren, Zahlungseinstellung oder erfolglose Zwangsvollstreckung ersetzen die Fälligkeit.
-* **Befriedigung (`verkauf_beispiele`, `wochenfrist_grenzen`, `vorrang_beispiele`, `titel_beispiele`):** Der Verkauf ist ohne vollstreckbaren Titel (gegen den Eigentümer, bei eigenem Eigentum gegen den Schuldner) nicht rechtmäßig, außer im Wege der Zwangsvollstreckung; die Frist beträgt eine Woche; der Vorrang vor einem später durch Pfändung entstandenen Pfandrecht gilt nur für Pfandrechte nach dem Zurückbehaltungsrecht.
+* **Befriedigung (`verkauf_beispiele`, `wochenfrist_grenzen`, `vorrang_beispiele`, `titel_beispiele`):** Der Verkauf ist ohne vollstreckbaren Titel (gegen den Eigentümer, bei eigenem Eigentum gegen den Schuldner; `titelGenuegt` trennt, wem der Gegenstand gehört und gegen wen der Titel lautet) nicht rechtmäßig, außer im Wege der Zwangsvollstreckung; die Frist beträgt eine Woche (`verkaufRechtmaessig` verbindet Zurückbehaltungsrecht, Titel und Wochenfrist); der Vorrang vor einem später durch Pfändung entstandenen Pfandrecht gilt nur für Pfandrechte nach dem Zurückbehaltungsrecht.
 * **Eigentumsfiktion (`fiktion_beispiele`):** Der Schuldner gilt für die Befriedigung weiter als Eigentümer, wenn er es beim Erwerb der Innehabung war und der Gläubiger das Ende des Eigentums nicht kennt.
 * **Rückgabe (`rueckgabe_beispiele`):** Wer eine Sache vor Bezahlung des Aufwands herausgibt, kann wegen dieses Aufwands nicht mehr zurückbehalten (RS0015228); eine früher gesicherte, ohne Vorbehalt zurückgestellte Forderung kann bei neuer Innehabung wieder gesichert sein (RS0125668).
 
@@ -97,14 +98,18 @@ structure Lage where
   ausUnternehmensbezogenenGeschaeften : Bool
   /-- Der Gegenstand ist eine bewegliche Sache oder ein Wertpapier. -/
   beweglicheSacheOderWertpapier : Bool
-  /-- Der Gegenstand gehört dem Schuldner (Satz 1) oder ist ihm zurückzuübertragen (Satz 2). -/
-  gehoertDemSchuldner : Bool
+  /-- Der Gegenstand gehört dem Schuldner (Satz 1). -/
+  schuldnerEigentuemer : Bool
+  /-- Das Eigentum ist vom Schuldner auf den Gläubiger übergegangen oder von einem Dritten für den Schuldner auf den Gläubiger übertragen worden, ist aber auf den Schuldner zurückzuübertragen (Satz 2). -/
+  eigentumZurueckzuuebertragen : Bool
   /-- Der Gegenstand ist mit dem Willen des Schuldners in die Innehabung des Gläubigers gelangt (einschließlich des Einwands eines Willensmangels, RS0125671). -/
   mitWillenInnegehabt : Wertung
   /-- Der Gegenstand ist auf Grund von unternehmensbezogenen Geschäften in die Innehabung gelangt. -/
   aufGrundUnternehmensbezogenerGeschaefte : Bool
-  /-- Der Gläubiger hat den Gegenstand noch inne oder kann darüber mittels Konnossement, Ladeschein oder Lagerschein verfügen. -/
-  nochInnegehabt : Bool
+  /-- Der Gläubiger hat den Gegenstand tatsächlich noch inne. -/
+  tatsaechlichInne : Bool
+  /-- Der Gläubiger kann über den Gegenstand mittels Konnossement, Ladeschein oder Lagerschein verfügen. -/
+  verfuegtMittelsPapier : Bool
   /-- Eine Anweisung des Schuldners vor oder bei der Übergabe oder eine vom Gläubiger übernommene Verpflichtung widerstreitet der Zurückbehaltung. -/
   anweisungWiderstreitet : Wertung
 
@@ -125,18 +130,23 @@ def aussergewoehnlich370 (konkursverfahren : Wertung) (zahlungenEingestellt zwan
 
 /-- § 370 Abs 2: Die Anweisung oder die übernommene Verpflichtung steht dem Zurückbehaltungsrecht nicht entgegen, wenn die Tatsachen des § 370 Abs 1 Z 1 und 2 dem Gläubiger erst nach der Übergabe des Gegenstands
     oder nach der Übernahme der Verpflichtung bekannt wurden. Dann ist das Hindernis des § 369 Abs 3 weggefallen (`nein`); sonst bleibt es, wie es ist.
+    Ob die Tatsachen des § 370 Abs 1 vorliegen (`aussergewoehnlich`), ist eine Wertung: Ist sie offen, ist auch offen, ob das Hindernis wegfällt (`Wertung.und` nach Kleene);
+    ein feststehendes „nein“ des Hindernisses bleibt dabei `nein`, ein feststehendes „ja“ wird `offen`.
     @key 10001702/p370/abs2 -/
 def anweisungHindernis (anweisungWiderstreitet aussergewoehnlich : Wertung) (tatsachenErstNachUebergabeBekannt : Bool) : Wertung :=
-  if tatsachenErstNachUebergabeBekannt && aussergewoehnlich == .ja then .nein else anweisungWiderstreitet
+  let hindernisFaellt := Wertung.und (Wertung.ofBool tatsachenErstNachUebergabeBekannt) aussergewoehnlich
+  Wertung.und anweisungWiderstreitet (Wertung.nicht hindernisFaellt)
 
 /-- § 369 Abs 1 und 3: Das Zurückbehaltungsrecht besteht, wenn beide Unternehmer sind, die Forderung fällig ist (oder § 370 Abs 1 gilt), sie aus unternehmensbezogenen Geschäften zwischen ihnen stammt, der Gegenstand eine bewegliche Sache
     oder ein Wertpapier des Schuldners ist, mit dessen Willen auf Grund unternehmensbezogener Geschäfte noch innegehabt wird und keine Anweisung widerstreitet (Abs 3, mit § 370 Abs 2). Die Konnexität der Forderung zum Gegenstand ist nicht verlangt
     (RS0011480), der Parameter `_konnex` ist daher ohne Wirkung (`zurueckbehaltungsrecht_konnexitaet_egal`).
+    Der Gegenstand gilt als „des Schuldners“ nach Satz 1 und 2 (`gehoertDemSchuldnerNach369`), die Innehabung umfasst die Verfügung mittels Konnossement, Ladeschein oder Lagerschein (`innehabungNach369`).
     @key 10001702/p369/abs1/satz1, 10001702/p369/abs3 -/
 def zbr369 (l : Lage) (aussergewoehnlich : Wertung) (tatsachenErstNachUebergabeBekannt : Bool) (_konnex : Bool) : Wertung :=
   let faelligkeit := Wertung.oder (Wertung.ofBool l.forderungFaellig) aussergewoehnlich
   let tatsachen := Wertung.ofBool (l.glaeubigerUnternehmer && l.schuldnerUnternehmer && l.ausUnternehmensbezogenenGeschaeften && l.beweglicheSacheOderWertpapier &&
-    l.gehoertDemSchuldner && l.aufGrundUnternehmensbezogenerGeschaefte && l.nochInnegehabt)
+    gehoertDemSchuldnerNach369 l.schuldnerEigentuemer l.eigentumZurueckzuuebertragen && l.aufGrundUnternehmensbezogenerGeschaefte &&
+    innehabungNach369 l.tatsaechlichInne l.verfuegtMittelsPapier)
   Wertung.und tatsachen (Wertung.und faelligkeit (Wertung.und l.mitWillenInnegehabt (Wertung.nicht (anweisungHindernis l.anweisungWiderstreitet aussergewoehnlich tatsachenErstNachUebergabeBekannt))))
 
 /-- Der Gegner, gegenüber dem das Zurückbehaltungsrecht geltend gemacht wird. -/
@@ -156,8 +166,8 @@ def zurueckbehaltungsrecht (l : Lage) (aussergewoehnlich : Wertung) (tatsachenEr
 /-- Eine Lage, in der alle Voraussetzungen erfüllt sind (Beispiel, keine Voreinstellung). -/
 def musterLage : Lage :=
   { glaeubigerUnternehmer := true, schuldnerUnternehmer := true, forderungFaellig := true, ausUnternehmensbezogenenGeschaeften := true,
-    beweglicheSacheOderWertpapier := true, gehoertDemSchuldner := true, mitWillenInnegehabt := .ja, aufGrundUnternehmensbezogenerGeschaefte := true,
-    nochInnegehabt := true, anweisungWiderstreitet := .nein }
+    beweglicheSacheOderWertpapier := true, schuldnerEigentuemer := true, eigentumZurueckzuuebertragen := false, mitWillenInnegehabt := .ja, aufGrundUnternehmensbezogenerGeschaefte := true,
+    tatsaechlichInne := true, verfuegtMittelsPapier := false, anweisungWiderstreitet := .nein }
 
 theorem zbr_beispiele :
     zbr369 musterLage .nein false true = .ja ∧
@@ -166,9 +176,11 @@ theorem zbr_beispiele :
     zbr369 { musterLage with forderungFaellig := false } .offen false true = .offen ∧
     zbr369 { musterLage with mitWillenInnegehabt := .offen } .nein false true = .offen ∧
     zbr369 { musterLage with mitWillenInnegehabt := .nein } .nein false true = .nein ∧
-    zbr369 { musterLage with nochInnegehabt := false } .nein false true = .nein ∧
+    zbr369 { musterLage with tatsaechlichInne := false } .nein false true = .nein ∧
+    zbr369 { musterLage with tatsaechlichInne := false, verfuegtMittelsPapier := true } .nein false true = .ja ∧
     zbr369 { musterLage with beweglicheSacheOderWertpapier := false } .nein false true = .nein ∧
-    zbr369 { musterLage with gehoertDemSchuldner := false } .nein false true = .nein ∧
+    zbr369 { musterLage with schuldnerEigentuemer := false } .nein false true = .nein ∧
+    zbr369 { musterLage with schuldnerEigentuemer := false, eigentumZurueckzuuebertragen := true } .nein false true = .ja ∧
     zbr369 { musterLage with aufGrundUnternehmensbezogenerGeschaefte := false } .nein false true = .nein ∧
     zbr369 { musterLage with ausUnternehmensbezogenenGeschaeften := false } .nein false true = .nein := by decide
 
@@ -189,7 +201,12 @@ theorem zbr_anweisung_beispiele :
     zbr369 { musterLage with anweisungWiderstreitet := .ja } .ja true true = .ja ∧
     zbr369 { musterLage with anweisungWiderstreitet := .ja } .ja false true = .nein ∧
     zbr369 { musterLage with anweisungWiderstreitet := .ja } .nein true true = .nein ∧
-    anweisungHindernis .ja .ja true = .nein ∧ anweisungHindernis .ja .ja false = .ja ∧ anweisungHindernis .ja .nein true = .ja := by decide
+    zbr369 { musterLage with anweisungWiderstreitet := .ja } .offen true true = .offen ∧
+    zbr369 { musterLage with anweisungWiderstreitet := .nein } .offen true true = .ja ∧
+    zbr369 { musterLage with anweisungWiderstreitet := .ja } .offen false true = .nein ∧
+    anweisungHindernis .ja .ja true = .nein ∧ anweisungHindernis .ja .ja false = .ja ∧ anweisungHindernis .ja .nein true = .ja ∧
+    anweisungHindernis .ja .offen true = .offen ∧ anweisungHindernis .nein .offen true = .nein ∧ anweisungHindernis .offen .ja true = .nein ∧
+    anweisungHindernis .offen .offen true = .offen ∧ anweisungHindernis .ja .offen false = .ja := by decide
 
 /-- RS0011480: Die Konnexität der Forderung zum Gegenstand ist für das Zurückbehaltungsrecht nicht nötig. -/
 theorem zurueckbehaltungsrecht_konnexitaet_egal (l : Lage) (a : Wertung) (t : Bool) (g : Gegner) :
@@ -256,32 +273,9 @@ theorem rueckgabe_beispiele :
 theorem rueckgabe_ueberschneidung_offen :
     rueckgabeWirkung { aufwand := true, vorBezahlungHerausgegeben := true, wiederInnegehabt := true, fruehererSicherung := true } = .offen := by decide
 
-/-- § 371 Abs 1 Satz 1 und Abs 3: Der Verkauf aus dem zurückbehaltenen Gegenstand ist rechtmäßig, wenn das Zurückbehaltungsrecht besteht und die Befriedigung im Wege der Zwangsvollstreckung stattfindet
-    oder ein vollstreckbarer Titel für das Recht auf Befriedigung erlangt wurde; ohne Titel ist der Verkauf nicht rechtmäßig (Abs 3 Satz 2).
-    @key 10001702/p371/abs1/satz1, 10001702/p371/abs3/satz1, 10001702/p371/abs3/satz2 -/
-def verkaufRechtmaessig (zurueckbehaltungsrechtBesteht : Wertung) (imWegeZwangsvollstreckung titelErlangt : Bool) : Wertung :=
-  Wertung.und zurueckbehaltungsrechtBesteht (Wertung.ofBool (imWegeZwangsvollstreckung || titelErlangt))
-
-/-- Der Gegner eines Titels. -/
-inductive Titelgegner where
-  | eigentuemer
-  | schuldner
-  | andere
-  deriving DecidableEq, Repr
-
-/-- § 371 Abs 3 Satz 1: Der Titel richtet sich gegen den Eigentümer oder, wenn der Gegenstand dem Gläubiger selbst gehört, gegen den Schuldner. -/
-def titelGenuegt (gegenstandGehoertGlaeubiger : Bool) (gegen : Titelgegner) : Bool :=
-  if gegenstandGehoertGlaeubiger then gegen == .schuldner else gegen == .eigentuemer
-
-theorem titel_beispiele :
-    titelGenuegt false .eigentuemer = true ∧ titelGenuegt false .schuldner = false ∧ titelGenuegt true .schuldner = true ∧
-    titelGenuegt true .eigentuemer = false ∧ titelGenuegt false .andere = false ∧ titelGenuegt true .andere = false := by decide
-
-theorem verkauf_beispiele :
-    verkaufRechtmaessig .ja false true = .ja ∧ verkaufRechtmaessig .ja true false = .ja ∧ verkaufRechtmaessig .ja false false = .nein ∧
-    verkaufRechtmaessig .nein false true = .nein ∧ verkaufRechtmaessig .offen false true = .offen ∧ verkaufRechtmaessig .offen false false = .nein := by decide
-
 /-- § 371 Abs 2 Satz 2: An die Stelle der Frist von einem Monat des § 466b Abs 1 ABGB tritt eine Frist von einer Woche. Der Verkauf ist erst eine Woche nach der Androhung zulässig: frühestens am siebenten Tag danach.
+    Diese Rechnung steht hier allein: Im ABGB-Modul `ABGB.PfandVerwertungAussergerichtlich` hat `verkaufZulaessig` die Monatsfrist fest (`monateSeitAndrohung`, Grenze 1) und kennt keine Wochenfrist;
+    für den Verkauf nach § 371 UGB (und nach § 368) gilt daher diese Funktion und nicht `verkaufZulaessig`. Beide Rechnungen sind getrennt (die Monatsfrist rechnet mit Monaten, diese mit Datum), ein gemeinsamer Frist-Parameter fehlt.
     @key 10001702/p371/abs2/satz2 -/
 def verkaufNachWochenfrist (androhung verkauf : Datum) : Bool := Datum.le (androhung.plusTage 7) verkauf
 
@@ -289,6 +283,70 @@ theorem wochenfrist_grenzen :
     verkaufNachWochenfrist ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = true ∧ verkaufNachWochenfrist ⟨2027, 3, 1⟩ ⟨2027, 3, 7⟩ = false ∧
     verkaufNachWochenfrist ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = true ∧ verkaufNachWochenfrist ⟨2027, 2, 25⟩ ⟨2027, 3, 4⟩ = true ∧
     verkaufNachWochenfrist ⟨2027, 2, 25⟩ ⟨2027, 3, 3⟩ = false ∧ verkaufNachWochenfrist ⟨2028, 2, 25⟩ ⟨2028, 3, 3⟩ = true := by decide +kernel
+
+/-- Wem der zurückbehaltene Gegenstand gehört (§ 371 Abs 3 Satz 1). -/
+inductive Eigentuemer where
+  /-- dem Gläubiger selbst. -/
+  | glaeubiger
+  /-- dem Schuldner. -/
+  | schuldner
+  /-- einem Dritten. -/
+  | dritter
+  deriving DecidableEq, Repr
+
+/-- Gegen wen ein vollstreckbarer Titel auf Befriedigung lautet. -/
+inductive Titelgegner where
+  /-- gegen den Schuldner (auch dann, wenn er der Eigentümer ist). -/
+  | schuldner
+  /-- gegen den Dritten, dem der Gegenstand gehört. -/
+  | eigentuemerDritter
+  /-- gegen eine andere Person. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 371 Abs 3 Satz 1: Der Titel richtet sich gegen den Eigentümer oder, wenn der Gegenstand dem Gläubiger selbst gehört, gegen den Schuldner. Ist der Schuldner Eigentümer, ist ein Titel gegen den Schuldner ein Titel
+    gegen den Eigentümer. Die Rollen sind getrennt geführt: wem der Gegenstand gehört (`Eigentuemer`), gegen wen der Titel lautet (`Titelgegner`).
+    @key 10001702/p371/abs3/satz1 -/
+def titelGenuegt (eigentuemer : Eigentuemer) (gegen : Titelgegner) : Bool :=
+  match eigentuemer, gegen with
+  | .glaeubiger, .schuldner => true
+  | .schuldner, .schuldner => true
+  | .dritter, .eigentuemerDritter => true
+  | _, _ => false
+
+theorem titel_beispiele :
+    titelGenuegt .schuldner .schuldner = true ∧ titelGenuegt .dritter .eigentuemerDritter = true ∧ titelGenuegt .glaeubiger .schuldner = true ∧
+    titelGenuegt .dritter .schuldner = false ∧ titelGenuegt .schuldner .eigentuemerDritter = false ∧ titelGenuegt .glaeubiger .eigentuemerDritter = false ∧
+    titelGenuegt .schuldner .andere = false ∧ titelGenuegt .dritter .andere = false ∧ titelGenuegt .glaeubiger .andere = false := by decide
+
+/-- § 371 Abs 1 Satz 1, Abs 2 Satz 2 und Abs 3: Der Verkauf aus dem zurückbehaltenen Gegenstand ist rechtmäßig, wenn das Zurückbehaltungsrecht besteht und die Befriedigung im Wege der Zwangsvollstreckung stattfindet
+    oder ein vollstreckbarer Titel gegen den richtigen Gegner (`titelGenuegt`) erlangt wurde und die Wochenfrist seit der Androhung verstrichen ist (`verkaufNachWochenfrist`); ohne Titel ist der Verkauf nicht rechtmäßig (Abs 3 Satz 2).
+    Wurde der Verkauf nicht angedroht (`androhung = none`), sagt dieses Modell nichts (`offen`): nach § 466b Abs 1 ABGB kommt es dann darauf an, ob die Androhung untunlich war (nicht modelliert, Modul `ABGB.PfandVerwertungAussergerichtlich`).
+    Im Wege der Zwangsvollstreckung gilt die Wochenfrist nicht (sie ersetzt nur die Frist des außergerichtlichen Pfandverkaufs).
+    @key 10001702/p371/abs1/satz1, 10001702/p371/abs3/satz1, 10001702/p371/abs3/satz2 -/
+def verkaufRechtmaessig (zurueckbehaltungsrechtBesteht : Wertung) (imWegeZwangsvollstreckung : Bool) (eigentuemer : Eigentuemer) (titelGegen : Option Titelgegner)
+    (androhung : Option Datum) (verkauf : Datum) : Wertung :=
+  if imWegeZwangsvollstreckung then zurueckbehaltungsrechtBesteht
+  else
+    let titel := Wertung.ofBool (match titelGegen with | some g => titelGenuegt eigentuemer g | none => false)
+    let frist := match androhung with | some a => Wertung.ofBool (verkaufNachWochenfrist a verkauf) | none => Wertung.offen
+    Wertung.und zurueckbehaltungsrechtBesteht (Wertung.und titel frist)
+
+theorem verkauf_beispiele :
+    verkaufRechtmaessig .ja true .schuldner none none ⟨2027, 3, 1⟩ = .ja ∧
+    verkaufRechtmaessig .ja false .schuldner (some .schuldner) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .ja ∧
+    verkaufRechtmaessig .ja false .glaeubiger (some .schuldner) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .ja ∧
+    verkaufRechtmaessig .ja false .dritter (some .eigentuemerDritter) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .ja ∧
+    verkaufRechtmaessig .ja false .dritter (some .schuldner) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .nein ∧
+    verkaufRechtmaessig .ja false .schuldner none (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .nein ∧
+    verkaufRechtmaessig .ja false .schuldner (some .schuldner) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 7⟩ = .nein ∧
+    verkaufRechtmaessig .ja false .schuldner (some .schuldner) none ⟨2027, 3, 8⟩ = .offen ∧
+    verkaufRechtmaessig .ja false .schuldner none none ⟨2027, 3, 8⟩ = .nein ∧
+    verkaufRechtmaessig .nein true .schuldner none none ⟨2027, 3, 1⟩ = .nein ∧
+    verkaufRechtmaessig .nein false .schuldner (some .schuldner) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .nein ∧
+    verkaufRechtmaessig .offen true .schuldner none none ⟨2027, 3, 1⟩ = .offen ∧
+    verkaufRechtmaessig .offen false .schuldner (some .schuldner) (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .offen ∧
+    verkaufRechtmaessig .offen false .schuldner none (some ⟨2027, 3, 1⟩) ⟨2027, 3, 8⟩ = .nein := by decide +kernel
 
 /-- § 371 Abs 1 Satz 2: Der Gläubiger hat gegenüber einem an dem Gegenstand nach der Entstehung des Zurückbehaltungsrechts durch Pfändung entstandenen Pfandrecht den Vorrang.
     Entstand das Pfandrecht früher oder am selben Tag, sagt der Satz nichts (`none`).
@@ -313,6 +371,7 @@ theorem fiktion_beispiele :
 /-- § 370 Abs 2 über `zurueckbehaltungsrecht`: Widerstreitet eine Anweisung, bleibt das Recht dem Schuldner gegenüber ausgeschlossen; erfuhr der Gläubiger die Tatsachen des § 370 Abs 1 erst nach der Übergabe, ist das Hindernis weggefallen. -/
 theorem zbr_anweisung_gegner :
     zurueckbehaltungsrecht { musterLage with anweisungWiderstreitet := .ja } .ja true false .schuldner = .ja ∧
-    zurueckbehaltungsrecht { musterLage with anweisungWiderstreitet := .ja } .ja false false .schuldner = .nein := by decide
+    zurueckbehaltungsrecht { musterLage with anweisungWiderstreitet := .ja } .ja false false .schuldner = .nein ∧
+    zurueckbehaltungsrecht { musterLage with anweisungWiderstreitet := .ja } .offen true false .schuldner = .offen := by decide
 
 end AustrianLawLean.UGB.Zurueckbehaltungsrecht

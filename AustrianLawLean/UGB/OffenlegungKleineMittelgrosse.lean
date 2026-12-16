@@ -107,7 +107,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Nicht modelliert
 
 * @nicht-modelliert p279/z1/satz3: Verweis auf die Angaben nach § 229; deren Inhalt steht dort (nicht gelesen), der Satz sagt nur, dass sie zu machen sind.
-* @nicht-modelliert p280/abs1/s1/satz2: Verweis auf das elektronische Berichtsformat nach § 267a Abs 11; das Format ist dort geregelt und nicht Teil dieses Pakets.
+* @nicht-modelliert p280/abs1/s1/satz2: Pflicht, Konzernlageberichte „gegebenenfalls“ im elektronischen Berichtsformat nach § 267a Abs 11 einzureichen. Ob ein Konzernlagebericht im Format einzureichen ist („gegebenenfalls“), hängt davon ab, ob und wann § 267a Abs 11 das Format vorschreibt; diese Bedingung steht in § 267a Abs 11 und ist hier nicht gelesen, der Satz nennt keine eigene Zahl und keine eigene Bedingung. Dass einzureichen ist, deckt `konzernEinzureichen` (Konzernlagebericht) ab; nur die Formatpflicht ist nicht modelliert.
+* Verweisteile von Sätzen, die sonst modelliert sind: § 280 Abs 1 Schlussteil Satz 1 („§ 277 Abs. 3 und Abs. 6 erster bis dritter Satz sind anzuwenden“, nur die Gebührenfreiheit ist modelliert, `konzernabschlussGebuehrenfrei`) und § 280 Abs 3 Schlussteil („§ 277 Abs. 4 zweiter Satz ist anzuwenden“: wer die Erklärung abgeben kann, ist nicht modelliert, `erklaerungAngabe`).
 * @nicht-modelliert p281/abs3: Verweis auf die in § 14 Abs 1 erster Satz vorgeschriebenen Informationen; deren Inhalt steht in § 14, das nicht Teil dieses Pakets ist (nicht gelesen).
 * @nicht-modelliert p281a/abs6: Verordnungsermächtigung der Bundesministerin für Justiz; eine Befugnis zur Rechtsetzung, der Gesetzestext enthält keine Zahl und keine Voraussetzung, die zu rechnen wäre.
 * @nicht-modelliert p281b/abs1/satz1: Bestimmung der Sammelstelle (Bundesministerin für Justiz) und ihres Auftragsverarbeiters: Organisationsnorm ohne Rechtsfolge für die Rechnungslegung der Gesellschaft.
@@ -275,7 +276,10 @@ theorem konzern_unterlagen_beispiele :
 /-- § 280 Abs 1 Satz 1: Die Einreichung hat „gleichzeitig mit dem Jahresabschluss“ zu erfolgen (`gleichzeitig`). -/
 def konzernGleichzeitig (jahresabschluss konzernUnterlage : Datum) : Wertung := gleichzeitig jahresabschluss konzernUnterlage
 
-/-- § 280 Abs 1 Schlussteil Satz 1: Konzernabschlüsse einer großen Aktiengesellschaft sind gebührenfrei abfragbar; für andere Gesellschaften sagt der Satz nichts (`none`; zu § 277 Abs 3 und Abs 6 ist hier nichts modelliert).
+/-- § 280 Abs 1 Schlussteil Satz 1: Konzernabschlüsse einer großen Aktiengesellschaft sind gebührenfrei abfragbar; für andere Gesellschaften sagt der Satz nichts (`none`).
+    Nicht modelliert ist der erste Teil des Satzes: „§ 277 Abs. 3 und Abs. 6 erster bis dritter Satz sind anzuwenden“ (Angabe der Posten in vollen 1 000 Euro; elektronische Einreichung, Aufnahme in die Urkundensammlung und öffentliche Zugänglichkeit,
+    Bestätigung der Übereinstimmung bei nicht im Original eingereichten Unterlagen, Angabe des Datums der Aufstellung und der Unterschrift des Vermerks). Diese Regeln stehen in § 277 und werden hier für den Konzernabschluss nicht gerechnet;
+    der Satz sagt in diesem Modell daher nur etwas über die Gebührenfreiheit.
     @key 10001702/p280/abs1/s1/satz1 -/
 def konzernabschlussGebuehrenfrei (rechtsform : Rechtsform) (klasse : Klasse) : Option Bool :=
   if rechtsform == Rechtsform.aktiengesellschaft && klasse == Klasse.gross then some true else none
@@ -323,7 +327,8 @@ inductive Angabe where
 
 /-- § 280 Abs 3 Z 1 bis 3: Die Erklärung muss enthalten, ob das Mutterunternehmen der Konzernberichterstattungspflicht unterliegt; falls nein den Befreiungstatbestand (lit a), falls ja ob und welcher Befreiungstatbestand von der
     konsolidierten Nachhaltigkeitsberichterstattung vorliegt (lit b); ob es die Kriterien des § 267b erfüllt (Z 2); ob es die Kriterien des § 267c Abs 1 erster Satz erfüllt und, falls ja, ob es nach § 267c Abs 2 befreit ist (Z 3).
-    Die Verweisung auf § 277 Abs 4 zweiter Satz im Schlussteil ist nicht modelliert.
+    Nicht modelliert ist der Schlussteil: „§ 277 Abs. 4 zweiter Satz ist anzuwenden“ (die Erklärung kann auch von einem gesetzlichen Vertreter im Namen der übrigen, von einem Revisionsverband oder von einem berufsmäßigen Parteienvertreter im Namen der vertretungsbefugten Organe abgegeben werden);
+    `erklaerungAngabe` sagt daher nur, welche Angaben die Erklärung enthält, nicht, wer sie abgeben kann.
     @key 10001702/p280/abs3 -/
 def erklaerungAngabe (unterliegtKonzernberichterstattung erfuellt267c : Bool) : Angabe → Bool
   | .befreiungstatbestand => !unterliegtKonzernberichterstattung
@@ -395,10 +400,12 @@ structure AndereForm where
   deriving DecidableEq, Repr
 
 /-- § 281 Abs 2: Werden die Unterlagen in Veröffentlichungen, die nicht durch Gesetz, Gesellschaftsvertrag oder Satzung vorgeschrieben sind, nicht in der gesetzlichen Form wiedergegeben, ist auf die abweichende Form hinzuweisen,
-    ein Vermerk darf nicht beigefügt werden, bei verpflichtender Prüfung ist über dessen Inhalt zu berichten, und es ist anzugeben, ob die Offenlegung schon erfolgt ist. Entspricht die Wiedergabe der gesetzlichen Form, regelt Abs 2 nichts (`none`).
+    ein Vermerk darf nicht beigefügt werden, bei verpflichtender Prüfung ist über dessen Inhalt zu berichten, und es ist anzugeben, ob die Offenlegung schon erfolgt ist.
+    Abs 2 gilt nur für Veröffentlichungen, die nicht durch Gesetz, Gesellschaftsvertrag oder Satzung vorgeschrieben sind (`vorgeschrieben = false`); ist die Veröffentlichung vorgeschrieben, aber in abweichender Form, verstößt sie gegen Abs 1
+    und löst die Pflichten des Abs 2 nicht aus (`none`). Entspricht die Wiedergabe der gesetzlichen Form, regelt Abs 2 ebenfalls nichts (`none`).
     @key 10001702/p281/abs2 -/
-def andereFormPflichten (inGesetzlicherForm verpflichtendGeprueft : Bool) : Option AndereForm :=
-  if inGesetzlicherForm then none else some ⟨true, false, verpflichtendGeprueft, true⟩
+def andereFormPflichten (vorgeschrieben inGesetzlicherForm verpflichtendGeprueft : Bool) : Option AndereForm :=
+  if !vorgeschrieben && !inGesetzlicherForm then some ⟨true, false, verpflichtendGeprueft, true⟩ else none
 
 /-- § 281 Abs 4: Muss ein Unternehmen nach dem Unionsrecht Teile seiner Nachhaltigkeitsberichterstattung durch eine akkreditierte unabhängige dritte Partei überprüfen lassen, ist der Bericht entweder als Anlage zum Lagebericht
     oder auf andere öffentlich zugängliche Weise bereitzustellen. Besteht die Pflicht nicht, sagt die Bestimmung nichts (`none`).
@@ -427,7 +434,8 @@ theorem form_beispiele :
     wiedergabeEntspricht true true = true ∧ wiedergabeEntspricht true false = false ∧ wiedergabeEntspricht false true = false ∧ wiedergabeEntspricht false false = false ∧
     vermerkWiedergabe true false false = some ⟨true, false⟩ ∧ vermerkWiedergabe true true true = some ⟨true, true⟩ ∧ vermerkWiedergabe true true false = some ⟨true, false⟩ ∧
     vermerkWiedergabe true false true = some ⟨true, false⟩ ∧ vermerkWiedergabe false true true = none ∧
-    andereFormPflichten true true = none ∧ andereFormPflichten false true = some ⟨true, false, true, true⟩ ∧ andereFormPflichten false false = some ⟨true, false, false, true⟩ ∧
+    andereFormPflichten false true true = none ∧ andereFormPflichten false false true = some ⟨true, false, true, true⟩ ∧ andereFormPflichten false false false = some ⟨true, false, false, true⟩ ∧
+    andereFormPflichten true false true = none ∧ andereFormPflichten true false false = none ∧ andereFormPflichten true true true = none ∧
     drittberichtBereitgestellt true true false = some true ∧ drittberichtBereitgestellt true false true = some true ∧ drittberichtBereitgestellt true false false = some false ∧
     drittberichtBereitgestellt false true true = none ∧
     unterschriftGenuegt true .haendisch = .ja ∧ unterschriftGenuegt false .haendisch = .nein ∧ unterschriftGenuegt true .handysignatur = .ja ∧ unterschriftGenuegt false .handysignatur = .nein ∧

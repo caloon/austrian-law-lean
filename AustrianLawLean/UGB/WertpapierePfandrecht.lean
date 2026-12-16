@@ -141,11 +141,14 @@ theorem indossierbar_beispiele :
     indossierbar { musterAnweisung with art := .lagerschein, anstaltErmaechtigt := true } = some true ∧ indossierbar { musterAnweisung with art := .lagerschein } = none ∧
     indossierbar { musterAnweisung with art := .lagerschein, anstaltErmaechtigt := true, anOrder := false } = none ∧ indossierbar { musterAnweisung with art := .sonstige } = none := by decide
 
-/-- § 364 Abs 1: Durch das Indossament gehen alle Rechte aus dem indossierten Papier auf den Indossatar über. Ohne Indossament sagt der Absatz nichts (`none`).
+/-- § 364 Abs 1: Durch das Indossament gehen alle Rechte aus dem indossierten Papier auf den Indossatar über. Das Indossament wirkt nur bei einem nach § 363 indossierbaren Papier (`indossierbar`); sonst und ohne Indossament sagt der Absatz nichts (`none`).
     @key 10001702/p364/abs1 -/
-def alleRechteGehenUeber (indossiert : Bool) : Option Bool := if indossiert then some true else none
+def alleRechteGehenUeber (u : Urkunde) (indossiert : Bool) : Option Bool :=
+  if indossiert && indossierbar u == some true then some true else none
 
-theorem indossament_wirkung_beispiele : alleRechteGehenUeber true = some true ∧ alleRechteGehenUeber false = none := by decide
+theorem indossament_wirkung_beispiele :
+    alleRechteGehenUeber musterAnweisung true = some true ∧ alleRechteGehenUeber musterAnweisung false = none ∧
+    alleRechteGehenUeber { musterAnweisung with anOrder := false } true = none ∧ alleRechteGehenUeber { musterAnweisung with art := .sonstige } true = none := by decide
 
 /-- Eine Einwendung des Schuldners gegen den legitimierten Inhaber (§ 364 Abs 2). -/
 inductive Einwendung where
@@ -172,11 +175,13 @@ theorem einwendung_beispiele :
     einwendungZulaessig .gueltigkeitDerErklaerung = true ∧ einwendungZulaessig .ausInhaltDerUrkunde = true ∧ einwendungZulaessig .unmittelbarGegenInhaber = true ∧
     einwendungZulaessig .sonstige = false := by decide
 
-/-- § 364 Abs 3: Der Schuldner ist nur gegen Aushändigung der quittierten Urkunde zur Leistung verpflichtet.
+/-- § 364 Abs 3: Der Schuldner ist nur gegen Aushändigung der quittierten Urkunde zur Leistung verpflichtet: Ohne Aushändigung darf er die Leistung verweigern (Zug um Zug, `some true`).
+    Mit Aushändigung sagt der Absatz nichts darüber, ob er zu leisten hat (`none`); ob die Forderung besteht und fällig ist, regelt er nicht.
     @key 10001702/p364/abs3 -/
-def schuldnerLeistungspflichtig (urkundeQuittiertAusgehaendigt : Bool) : Bool := urkundeQuittiertAusgehaendigt
+def schuldnerKannLeistungVerweigern (urkundeQuittiertAusgehaendigt : Bool) : Option Bool :=
+  if urkundeQuittiertAusgehaendigt then none else some true
 
-theorem leistung_beispiele : schuldnerLeistungspflichtig true = true ∧ schuldnerLeistungspflichtig false = false := by decide
+theorem leistung_beispiele : schuldnerKannLeistungVerweigern false = some true ∧ schuldnerKannLeistungVerweigern true = none := by decide
 
 /-- § 365 Abs 2 Satz 1: Ist die Urkunde vernichtet oder abhanden gekommen, so unterliegt sie der Kraftloserklärung im Wege des Aufgebotsverfahrens. Sonst sagt der Satz nichts (`none`).
     @key 10001702/p365/abs2/satz1 -/
@@ -251,7 +256,9 @@ theorem wartefrist_gesetzlich_beispiele :
     wartefristGesetzlichesPfandrecht .frachtfuehrer true false = some .eineWoche ∧ wartefristGesetzlichesPfandrecht .frachtfuehrer false false = none ∧
     wartefristGesetzlichesPfandrecht .sonstiger true true = none := by decide
 
-/-- Der Verkauf ist nach Ablauf der Wartefrist zulässig: bei einer Woche frühestens am siebenten Tag nach der Androhung (`Zurueckbehaltungsrecht.verkaufNachWochenfrist`), bei einem Monat frühestens am gleichen Tag des Folgemonats. -/
+/-- Der Verkauf ist nach Ablauf der Wartefrist zulässig: bei einer Woche frühestens am siebenten Tag nach der Androhung (`Zurueckbehaltungsrecht.verkaufNachWochenfrist`), bei einem Monat frühestens am gleichen Tag des Folgemonats.
+    Die Rechnung steht für sich: Das ABGB-Modul `ABGB.PfandVerwertungAussergerichtlich` (§ 466b Abs 1 ABGB) hat die Monatsfrist fest und rechnet mit „Monaten seit der Androhung“ als Zahl (`verkaufZulaessig`); es kennt keine Wochenfrist.
+    Dieses Modul importiert das ABGB-Modul nicht; die beiden Monatsrechnungen (Datum, Zahl der Monate) sind nicht miteinander verbunden, die Sätze des ABGB-Moduls bleiben unberührt. -/
 def verkaufNachWartefrist (f : Wartefrist) (androhung verkauf : Datum) : Bool :=
   match f with
   | .eineWoche => Zurueckbehaltungsrecht.verkaufNachWochenfrist androhung verkauf

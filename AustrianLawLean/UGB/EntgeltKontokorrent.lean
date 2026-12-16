@@ -219,14 +219,18 @@ theorem berufung_beispiele :
 
 /-- § 355 Abs 4 Satz 4: Wem beim Rechnungsabschluss ein Überschuss gebührt, kann vom Tag des Abschlusses an Zinsen vom Überschuss verlangen, auch soweit in der Rechnung Zinsen enthalten sind:
     Zinsbeginn ist der Tag des Abschlusses, Zinsbasis der ganze Überschuss (Cent). Der in der Rechnung enthaltene Zinsanteil ändert die Basis nicht (`zinsen_ueberschuss_ohne_zinsenanteil`).
+    Ohne festgestellten Abschluss oder ohne Überschuss (0 Cent) sagt der Satz nichts (`none`).
     @key 10001702/p355/abs4/satz4 -/
-def zinsenAufUeberschuss (abschlusstag : Datum) (ueberschussCent : Nat) (_darinEnthalteneZinsenCent : Nat) : Datum × Nat := (abschlusstag, ueberschussCent)
+def zinsenAufUeberschuss (festgestellt : Bool) (abschlusstag : Datum) (ueberschussCent : Nat) (_darinEnthalteneZinsenCent : Nat) : Option (Datum × Nat) :=
+  if festgestellt && 0 < ueberschussCent then some (abschlusstag, ueberschussCent) else none
 
-theorem zinsen_ueberschuss_ohne_zinsenanteil (d : Datum) (u z z' : Nat) : zinsenAufUeberschuss d u z = zinsenAufUeberschuss d u z' := rfl
+theorem zinsen_ueberschuss_ohne_zinsenanteil (f : Bool) (d : Datum) (u z z' : Nat) : zinsenAufUeberschuss f d u z = zinsenAufUeberschuss f d u z' := rfl
 
 theorem zinsen_ueberschuss_beispiele :
-    zinsenAufUeberschuss ⟨2027, 12, 31⟩ 6000 500 = (⟨2027, 12, 31⟩, 6000) ∧ (zinsenAufUeberschuss ⟨2027, 12, 31⟩ 6000 0).2 = 6000 ∧
-    (zinsenAufUeberschuss ⟨2027, 12, 31⟩ 6000 0).1 ≠ ⟨2028, 1, 1⟩ := by decide
+    zinsenAufUeberschuss true ⟨2027, 12, 31⟩ 6000 500 = some (⟨2027, 12, 31⟩, 6000) ∧ (zinsenAufUeberschuss true ⟨2027, 12, 31⟩ 6000 0).map (·.2) = some 6000 ∧
+    (zinsenAufUeberschuss true ⟨2027, 12, 31⟩ 6000 0).map (·.1) ≠ some ⟨2028, 1, 1⟩ ∧
+    zinsenAufUeberschuss false ⟨2027, 12, 31⟩ 6000 0 = none ∧ zinsenAufUeberschuss true ⟨2027, 12, 31⟩ 0 0 = none ∧
+    zinsenAufUeberschuss true ⟨2027, 12, 31⟩ 1 0 = some (⟨2027, 12, 31⟩, 1) := by decide
 
 /-- § 355 Abs 5: Die laufende Rechnung kann im Zweifel auch während der Dauer einer Rechnungsperiode jederzeit gekündigt werden. Ist anderes vereinbart, sagt die Zweifelsregel nichts mehr (`none` für diesen Fall: offen).
     @key 10001702/p355/abs5 -/
@@ -258,16 +262,18 @@ theorem agb_beispiele :
 
 /-- § 356 Abs 1 und 2: Wird eine Forderung, die durch Pfand, Bürgschaft oder in anderer Weise gesichert ist, in die laufende Rechnung aufgenommen, hindert die Anerkennung des Rechnungsabschlusses den Gläubiger nicht, aus der Sicherheit
     insoweit Befriedigung zu suchen, soweit die gesicherte Forderung nach § 355 Abs 3 fortbesteht (Betrag in Cent); gleiches gilt gegen einen Dritten, der als Gesamtschuldner haftet. Die Anerkennung ändert den Betrag nicht
-    (`sicherheit_anerkennung_egal`).
+    (`sicherheit_anerkennung_egal`). Ist die Forderung nicht gesichert oder nicht in die laufende Rechnung aufgenommen, sagt die Bestimmung nichts (`none`).
     @key 10001702/p356/abs1, 10001702/p356/abs2 -/
-def befriedigungAusSicherheit (fortbestehendeForderungCent : Nat) (_abschlussAnerkannt : Bool) (_gegenGesamtschuldner : Bool) : Nat := fortbestehendeForderungCent
+def befriedigungAusSicherheit (gesichertUndInRechnungAufgenommen : Bool) (fortbestehendeForderungCent : Nat) (_abschlussAnerkannt : Bool) (_gegenGesamtschuldner : Bool) : Option Nat :=
+  if gesichertUndInRechnungAufgenommen then some fortbestehendeForderungCent else none
 
 theorem sicherheit_beispiele :
-    befriedigungAusSicherheit 8000 true false = 8000 ∧ befriedigungAusSicherheit 0 true false = 0 ∧ befriedigungAusSicherheit 8000 false true = 8000 ∧ befriedigungAusSicherheit 1 true true = 1 := by decide
+    befriedigungAusSicherheit true 8000 true false = some 8000 ∧ befriedigungAusSicherheit true 0 true false = some 0 ∧ befriedigungAusSicherheit true 8000 false true = some 8000 ∧
+    befriedigungAusSicherheit true 1 true true = some 1 ∧ befriedigungAusSicherheit false 8000 true false = none := by decide
 
-theorem sicherheit_anerkennung_egal (f : Nat) (g : Bool) : befriedigungAusSicherheit f true g = befriedigungAusSicherheit f false g := rfl
+theorem sicherheit_anerkennung_egal (s : Bool) (f : Nat) (g : Bool) : befriedigungAusSicherheit s f true g = befriedigungAusSicherheit s f false g := rfl
 
-theorem sicherheit_dritter_wie_sicherheit (f : Nat) (a : Bool) : befriedigungAusSicherheit f a true = befriedigungAusSicherheit f a false := rfl
+theorem sicherheit_dritter_wie_sicherheit (s : Bool) (f : Nat) (a : Bool) : befriedigungAusSicherheit s f a true = befriedigungAusSicherheit s f a false := rfl
 
 /-- Ob ein Posten nach dem Tag der Pfändung entstanden ist: `ja` am Tag danach oder später, `nein` davor, am Tag der Pfändung selbst `offen` (der Text sagt „nach der Pfändung“). -/
 def entstandenNachPfaendung (pfaendung entstanden : Datum) : Wertung :=
