@@ -119,12 +119,14 @@ SEITEN = [
 ]
 # Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
 # Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
-# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name); es klappt im Kopf seitlich auf und fehlt auf der Startseite.
+# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es klappt im Kopf seitlich auf und fehlt auf der
+# Startseite. Trenner True zieht nach dem Eintrag einen Strich.
 # Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz.
-def gruppen_untermenue() -> list[tuple[str, str]]:
-    """Untermenü „Kleine Vorschriften“: je Gruppe aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), dann „Alle Gruppen“."""
+def gruppen_untermenue() -> list[tuple]:
+    """Untermenü „Kleine Vorschriften“: zuerst „Alle Gruppen“ mit Trennstrich, dann je Gruppe aus `site/gesetzesgruppen.json`
+    (Feld `menuename`, sonst `name`)."""
     gruppen = json.loads((ROOT / "site" / "gesetzesgruppen.json").read_text(encoding="utf-8"))["gruppen"]
-    return [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen] + [("gesetze/gruppen.html", "Alle Gruppen")]
+    return [("gesetze/gruppen.html", "Alle Gruppen", True)] + [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen]
 
 
 MENUE = [
@@ -1460,7 +1462,7 @@ FRAGEN_GRUPPE = {
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean
     # AustrianLawLean/Fragen/<Datei>.lean
     "Staatsbuergerschaft": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Studentenheim": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Waehlerevidenz": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3,
-    "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2,
+    "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2,
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "Berufsreifepruefung": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
@@ -1766,7 +1768,7 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple]
 def menue_pruefen() -> None:
     """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
     ziele = [e[0] for _, _, eintraege in MENUE for e in eintraege]
-    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, _ in (e[3] if len(e) > 3 else [])]
+    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
@@ -2317,7 +2319,8 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     """Daten für den Bau mit Astro (`web/`): Seiten und Menü als JSON. Das Schema steht in `web/src/content.config.ts`."""
     ziel.mkdir(parents=True, exist_ok=True)
     gruppen = [{"titel": g, "eintraege": [{"ziel": e[0], "name": e[1],
-                                                         **({"unter": [{"ziel": z, "name": n} for z, n in e[3]]} if len(e) > 3 else {})}
+                                                         **({"unter": [{"ziel": u[0], "name": u[1], **({"trenner": True} if len(u) > 2 and u[2] else {})}
+                                                                    for u in e[3]]} if len(e) > 3 else {})}
                                                         for e in eintraege]}
                for g, _, eintraege in menue(hat_docs, hat_leanviz)]
     allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen}
