@@ -400,6 +400,66 @@ class TestRisTools(unittest.TestCase):
         self.addCleanup(lambda p=tmp.name: os.path.exists(p) and os.unlink(p))
         return tmp.name
 
+    def _pruefe_stand_neubelegung(self, norm: dict, *fassungen,
+                                 speichern: bool = False) -> tuple[str, list]:
+        pfad = self._stand_datei({
+            "stand": "2026-06-01", "normen": [norm], "judikatur": [], "offen": [],
+        })
+        ausgabe = io.StringIO()
+        with mock.patch.object(ris, "fassung", side_effect=fassungen), \
+                contextlib.redirect_stdout(ausgabe):
+            args = ["stand", "--datei", pfad]
+            if speichern:
+                args.append("--speichern")
+            self.assertEqual(ris.main(args), 0)
+        with open(pfad, encoding="utf-8") as f:
+            return ausgabe.getvalue(), json.load(f)["offen"]
+
+    def test_stand_nummer_nach_aufhebung_nur_hinweis(self):
+        norm = _norm("ABGB", "§", "184", gesetzesnummer="10001622",
+                     dokumentnummer="NOR12017905", ausser_kraft="2013-01-31")
+        neu = {"nor": "NOR40146796", "ab": "2013-02-01", "bis": "9999-01-01",
+               "kundmachung": "BGBl. I Nr. 15/2013"}
+        ausgabe, offen = self._pruefe_stand_neubelegung(norm, neu, speichern=True)
+        self.assertIn("[INFO] Mögliche Neubelegung", ausgabe)
+        self.assertIn("NOR40146796 ab 2013-02-01", ausgabe)
+        self.assertIn("0 offen.", ausgabe)
+        self.assertEqual(offen, [])
+
+    def test_stand_nummer_neubelegung_bei_angekuendigter_fassung(self):
+        norm = _norm("G", "§", "1", ausser_kraft="2090-01-01")
+        alt = {"nor": norm["dokumentnummer"], "ab": "2000-01-01", "bis": "2090-01-01",
+               "kundmachung": ""}
+        neu = {"nor": "NOR40000002", "ab": "2090-01-02", "bis": "9999-01-01",
+               "kundmachung": ""}
+        ausgabe, _ = self._pruefe_stand_neubelegung(norm, alt, neu)
+        self.assertIn("[INFO] Mögliche Neubelegung", ausgabe)
+        self.assertNotIn("angekündigte Fassung", ausgabe)
+        self.assertIn("0 offen.", ausgabe)
+
+    def test_stand_gewoehnliche_fassung_bleibt_offen(self):
+        neu = {"nor": "NOR40000003", "ab": "2024-01-01", "bis": "9999-01-01",
+               "kundmachung": ""}
+        for zusatz, beginn in (({}, "2024-01-01"),
+                               ({"ausser_kraft": "2024-01-01"}, "2024-01-01"),
+                               ({"ausser_kraft": "2024-01-01"}, None),
+                               ({"ausser_kraft": "2013-01-31", "bekannt": ["NOR40146796"]},
+                                "2024-01-01")):
+            with self.subTest(zusatz=zusatz, beginn=beginn):
+                norm = _norm("G", "§", "1", **zusatz)
+                ausgabe, offen = self._pruefe_stand_neubelegung(
+                    norm, {**neu, "ab": beginn}, speichern=True)
+                self.assertIn("neue geltende Fassung", ausgabe)
+                self.assertNotIn("Mögliche Neubelegung", ausgabe)
+                self.assertEqual(len(offen), 1)
+
+    def test_stand_bekannte_aufhebung_ohne_nachfolger(self):
+        norm = _norm("G", "§", "1", ausser_kraft="2090-01-01")
+        alt = {"nor": norm["dokumentnummer"], "ab": "2000-01-01", "bis": "2090-01-01",
+               "kundmachung": ""}
+        ausgabe, _ = self._pruefe_stand_neubelegung(norm, alt, None)
+        self.assertIn("0 offen.", ausgabe)
+
     def test_stand_norm_filter_und_multi_gz_ecli(self):
         pfad = self._stand_datei(self._beispiel_stand_cfg())
         abfragen: list[tuple[str, dict]] = []
