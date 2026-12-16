@@ -58,6 +58,8 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21, 23 K-KBBG (Kärnten): Besuchspflicht im Jahr vor der Schulpflicht, Umfang, Beitragsfreiheit bis 20 Stunden | `pflichtig`, `umfang_grenze`, `beitrag_grenze`
+
 namespace AustrianLawLean.KKBBG.Besuchspflicht
 
 /-- Die Tatsachen, aus denen § 21 Abs 1 die Besuchsverpflichtung ableitet. Jedes Feld ist Pflicht; es gibt bewusst

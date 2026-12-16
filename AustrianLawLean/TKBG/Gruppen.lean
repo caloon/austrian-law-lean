@@ -62,6 +62,8 @@ Integration gibt es diese Teilgrenze nicht; dort ist nur die Grundregel geprüft
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 TKBG (Tirol): Gruppengrößen, Integrations-Teilgrenze, Krippen-Ausnahme (Lesart) | `grundregelZulaessig`, `integrationZulaessig`, `krippe_ausnahme_unter_untergrenze`
+
 namespace AustrianLawLean.TKBG.Gruppen
 
 /-- Die Gruppenarten, für die § 10 Abs 1 eine zulässige Kinderzahl nennt (lit a bis d). -/

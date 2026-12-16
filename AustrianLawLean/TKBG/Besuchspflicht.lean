@@ -53,6 +53,8 @@ Abgefragt am 16.12.2026 (Reader): kein Rechtssatz zu §§ 26, 40 gefunden. Entsc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 40 TKBG (Tirol): Besuchspflicht ab fünf Jahren, Umfang, Entgeltfreiheit ab vier Jahren | `besuchspflichtig`, `umfang_grenze`, `entgeltfrei_grenze`
+
 namespace AustrianLawLean.TKBG.Besuchspflicht
 
 /-- Die Tatsachen, aus denen § 26 Abs 1 die Besuchspflicht ableitet. Jedes Feld ist Pflicht: es gibt bewusst

@@ -66,6 +66,8 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 27 Vbg. KBBG: Besuchspflicht auch mit vier Jahren und Sprachbedarf, vorzeitige Schule befreit, Entgelt nur bei Gebietskörperschaften | `besuchspflichtig`, `vorzeitig_befreit`, `entgeltfrei_grenze`
+
 namespace AustrianLawLean.VbgKBBG.Besuchspflicht
 
 /-- Die Tatsachen, aus denen § 26 Abs 1 die Besuchspflicht ableitet. Jedes Feld ist Pflicht; es gibt bewusst keine

@@ -53,6 +53,8 @@ Kindergartenjahres“). Die übrigen Absätze sind nicht verglichen; das Modell 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 K-KBBG (Kärnten): Gruppengrößen, Staffel der Kindergartengruppe bis 2030/31 (Fassungen bis 31. 12. 2026 und ab 1. 1. 2027, Staffel gleich) | `zulaessig`, `kindergarten_grenzen`, `kindergarten_staffel_fallend`
+
 namespace AustrianLawLean.KKBBG.Gruppen
 
 /-- Die Gruppenarten des § 10 Abs 2 (lit a bis g). -/

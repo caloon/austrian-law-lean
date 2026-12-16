@@ -1,0 +1,54 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001711",
+  "indizes": [
+    "31 Kinderbildung- und Betreuung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40043028",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "RIS-Abkürzung des Gesetzes: KBBG",
+      "hash": "sha256:dfa9ff058bfcb5188ad1793f221e46fae15d3425a60fb378e3ddf846d8673e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40043029",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "RIS-Abkürzung des Gesetzes: KBBG",
+      "hash": "sha256:912c4deb5113f675b5143ca9576237b99b786b762650a372bf3150a0470e8f0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40043024",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "nur im Zitat (Betreuungsjahr), nicht modelliert",
+      "hash": "sha256:38a9228fe53abc94df7b2112c0457fc5a64b230cc20b7d106bf3710a92b5a7f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16"
+    }
+  ]
+}
