@@ -144,6 +144,10 @@ jobs:
             echo "::warning::Aufgaben und Hall of Fame nicht aktualisiert (GitHub-API); eingecheckter Stand bleibt"
           fi
       - name: Daten der Webseite (API-Index, Ausprobieren, API-Dokumentation, Deklarationskarte)
+        env:
+          # für tools/pruefungen_ausgaben.sh: ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher);
+          # eine kleine Grenze lässt Lean keine Threads anlegen
+          BEGRENZT_MAX: 64G
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
           lake env lean --run verify/ApiIndex.lean > "$RUNNER_TEMP/api-index.tsv"
