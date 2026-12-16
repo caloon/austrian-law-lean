@@ -2162,6 +2162,7 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UGB.Ablieferungshindernisse
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
 import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
 import AustrianLawLean.UGB.AnhangAngaben
@@ -2183,11 +2184,13 @@ import AustrianLawLean.UGB.FirmaFortfuehrung
 import AustrianLawLean.UGB.FirmenbuchFuehrung
 import AustrianLawLean.UGB.FirmenbuchJuristischePersonenEhepakte
 import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
+import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.Gesetzeskopf
 import AustrianLawLean.UGB.Gewinnausschuettung
 import AustrianLawLean.UGB.GremiumUmsetzung
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
+import AustrianLawLean.UGB.HaftungGehilfenFolgefrachtfuehrer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
@@ -2202,7 +2205,9 @@ import AustrianLawLean.UGB.KonzernabschlussInhalt
 import AustrianLawLean.UGB.KonzernabschlussPflicht
 import AustrianLawLean.UGB.KonzernanhangAngaben
 import AustrianLawLean.UGB.Konzernlagebericht
+import AustrianLawLean.UGB.Ladeschein
 import AustrianLawLean.UGB.LageberichtPflichten
+import AustrianLawLean.UGB.Lagergeschaeft
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
@@ -2216,6 +2221,7 @@ import AustrianLawLean.UGB.OGGewinnVertretung
 import AustrianLawLean.UGB.OGHaftungEinwendungen
 import AustrianLawLean.UGB.PassivpostenWertansaetze
 import AustrianLawLean.UGB.Personengesellschaften
+import AustrianLawLean.UGB.PfandrechtFrachtfuehrer
 import AustrianLawLean.UGB.ProkuraErteilungUmfang
 import AustrianLawLean.UGB.ProkuraUmfangWiderruf
 import AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung
@@ -2223,6 +2229,7 @@ import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
+import AustrianLawLean.UGB.RuecknahmeGutes
 import AustrianLawLean.UGB.RuegeAliudAufbewahrung
 import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
 import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
@@ -2236,6 +2243,7 @@ import AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
 import AustrianLawLean.UGB.UnternehmensuebergangHaftung
 import AustrianLawLean.UGB.Unternehmer
+import AustrianLawLean.UGB.VerfuegungsrechtEmpfaenger
 import AustrianLawLean.UGB.Warenkauf
 import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
