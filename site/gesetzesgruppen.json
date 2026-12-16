@@ -43,8 +43,8 @@
    "menuename": "Kaufkraftausgleichszulagen",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Monatliche Verordnungen, die die Hundertsätze für die Kaufkraftausgleichszulagen von im Ausland verwendeten Bundesbediensteten festsetzen, je Monat eine.",
-   "regel": {"titel": "^Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen", "typ": ["V"], "kreis": ["Bund"]},
-   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen“.",
+   "regel": {"titel": "^Festsetzung von Hundertsätzen für die Bemessung von\\s+(Kaufkraftausgleichszulagen|für im Ausland verwendete)", "typ": ["V"], "kreis": ["Bund"]},
+   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen“ (auch bei doppeltem Leerzeichen dahinter) oder mit „… Bemessung von für im Ausland verwendete …“ (BGBl. II Nr. 343/2022, dessen Kurztitel das Wort Kaufkraftausgleichszulagen auslässt).",
    "rechtsgrundlagen": [],
    "karte": null,
    "grafik": "kaufkraft"
