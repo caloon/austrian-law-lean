@@ -30,7 +30,11 @@ Prüfungen (alle offline):
    ein wörtliches Zitat in „…“ (über 25 Zeichen, außerhalb von Klammer-Metadaten und vor einer anderen
    Quelle wie `Verhältnis zum modellierten Gesetz`, `§`, `NOR…` oder `VwGH`), muss es nach Normalisierung
    (Auslassungen mit `[…]`/`…` erlaubt) in `wortlaut` oder `wortlaut_ausschnitte` des Registereintrags
-   vorkommen.
+   vorkommen. Klammer-Einschübe mit Normverweis im Zitat (`(§ 27 EStG)`) zählen als Auslassung.
+   Nicht geprüft (Heuristik, Grenze) werden Zitate in Klammern, nach einem Normverweis/NOR/Gericht im
+   Text, bis 25 Zeichen und solche, deren Registereintrag keinen Wortlaut hat; die Schlusszeile nennt
+   deren Zahl je Grund (keine stille Ausnahme). Bruchstücke bis 5 Zeichen zwischen Auslassungen werden
+   nicht verglichen, und `…`/`...` im Zitat gilt stets als Auslassung.
 """
 
 from __future__ import annotations
@@ -460,6 +464,12 @@ _ANDERE_QUELLE_RE = re.compile(
     r"(?:§|Art\.?)\s*\d+|"
     r"\b(?:VwGH|Vwgh|OGH|VfGH|BFG|RIS-Judikatur)\b"
 )
+UEBERSPRUNGEN_GRUENDE = (
+    "Normverweis/Gericht im Text",
+    "in Klammern",
+    "zu kurz",
+    "Register ohne Wortlaut",
+)
 _ABSCHNITTSGRENZE_PREFIXE = (
     "#",
     "def ",
@@ -563,17 +573,31 @@ def _in_spanne(pos: int, spannen: list[tuple[int, int]]) -> bool:
     return any(a <= pos < b for a, b in spannen)
 
 
-def pruefe_zitate(root: Path, kuerzel: set[str]) -> tuple[list[str], int]:
-    """Prüft wörtliche Richtlinienzitate in `AustrianLawLean/**/*.lean` gegen `quellen/richtlinien/*.json`."""
+def _ohne_einschuebe(q: str) -> str:
+    """Ersetzt Klammer-Einschübe mit Normverweis (z. B. `(§ 27 EStG)`) im Zitat durch eine Auslassung."""
+    spannen = [(a, b) for a, b in _klammer_spannen(q) if _ANDERE_QUELLE_RE.search(q[a:b])]
+    for a, b in reversed(spannen):
+        q = q[:a] + " … " + q[b:]
+    return q
+
+
+def pruefe_zitate(root: Path, kuerzel: set[str]) -> tuple[list[str], int, dict[str, int]]:
+    """Prüft wörtliche Richtlinienzitate in `AustrianLawLean/**/*.lean` gegen `quellen/richtlinien/*.json`.
+
+    Gibt `(fehler, geprüfte Zitate, nicht geprüfte Zitate je Grund)` zurück. Nicht geprüft werden
+    (siehe `UEBERSPRUNGEN_GRUENDE`) Zitate in Klammern, nach einem Normverweis/einer Gerichtsangabe im
+    Text, bis 25 Zeichen und solche ohne Wortlaut im Register; sie werden gezählt, nie still ignoriert.
+    """
     fehler: list[str] = []
     anzahl = 0
+    uebersprungen: dict[str, int] = {g: 0 for g in UEBERSPRUNGEN_GRUENDE}
     lean_dir = root / "AustrianLawLean"
     if not lean_dir.is_dir() or not kuerzel:
-        return fehler, anzahl
+        return fehler, anzahl, uebersprungen
 
     register_texte = _lade_register_texte(root)
     if not register_texte:
-        return fehler, anzahl
+        return fehler, anzahl, uebersprungen
 
     pat_vor, pat_rueck, kanon = _baue_fundstellen_muster(kuerzel)
 
@@ -640,20 +664,25 @@ def pruefe_zitate(root: Path, kuerzel: set[str]) -> tuple[list[str], int]:
 
             for qs, _qe, qroh in zitate_treffer:
                 if _in_spanne(qs, klammer_spannen):
+                    uebersprungen["in Klammern"] += 1
                     continue
                 vorher = [t for t in treffer if t[1] <= qs]
                 if not vorher:
                     continue
                 _h_start, h_end, rl, rzs = vorher[-1]
                 if any(h_end <= g < qs for g in grenzen):
+                    uebersprungen["Normverweis/Gericht im Text"] += 1
                     continue
                 q = re.sub(r"\s*(--|///|/--|-/)\s*", " ", qroh).strip()
                 if len(q) <= 25:
+                    uebersprungen["zu kurz"] += 1
                     continue
+                q = _ohne_einschuebe(q)
                 reg_teile: list[str] = []
                 for rz in rzs:
                     reg_teile.extend(register_texte.get((rl.lower(), rz), []))
                 if not reg_teile:
+                    uebersprungen["Register ohne Wortlaut"] += 1
                     continue
                 anzahl += 1
                 alles = _norm_zitat(" || ".join(reg_teile))
@@ -666,7 +695,7 @@ def pruefe_zitate(root: Path, kuerzel: set[str]) -> tuple[list[str], int]:
                         f"{rel}:{zeile}: Richtlinienzitat weicht vom Register ab ({rl} Rz {rz_label}): {q[:160]!r}"
                     )
 
-    return fehler, anzahl
+    return fehler, anzahl, uebersprungen
 
 
 def lies_bestand(pfad: Path) -> dict[str, int]:
@@ -698,7 +727,7 @@ def pruefe_projekt(
     fehler, warnungen, registriert, kuerzel, eintrag_anzahl = _pruefe_register(root, stichtag)
     stellen_fehler, stellen_anzahl = pruefe_stellen(root)
     fehler.extend(stellen_fehler)
-    zitat_fehler, zitat_anzahl = pruefe_zitate(root, kuerzel)
+    zitat_fehler, zitat_anzahl, zitat_uebersprungen = pruefe_zitate(root, kuerzel)
     fehler.extend(zitat_fehler)
 
     lean_dir = root / "AustrianLawLean"
@@ -788,9 +817,10 @@ def pruefe_projekt(
             ausgabe.append(f"Bestand kann gesenkt werden: {datei} ({bestand[datei]} -> {n}) (erst die Fehler beheben)")
 
     ausgabe.extend(warnungen)
+    zitat_text = "nicht geprüft: " + ", ".join(f"{n} {g}" for g, n in zitat_uebersprungen.items())
     ausgabe.append(
         f"Richtlinien: {eintrag_anzahl} Registereinträge, {stellen_anzahl} Stellen in Lean, "
-        f"{zitat_anzahl} Richtlinienzitate, "
+        f"{zitat_anzahl} Richtlinienzitate geprüft ({zitat_text}), "
         f"{sum(zaehler.values())} ungeregistrierte Fundstellen in {len(zaehler)} Dateien "
         f"(Bestand {sum(bestand.values())}), {len(fehler)} Fehler, {len(warnungen)} Warnungen"
     )

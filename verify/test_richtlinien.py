@@ -1088,6 +1088,72 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertTrue(any("Richtlinienzitat weicht vom Register ab" in z for z in zeilen), zeilen)
 
+    def _zitat_eintrag(self, wortlaut: str | None = "Die einfache Eingabengebühr beträgt 14,30 Euro je Eingabe.") -> dict:
+        e = {
+            "id": "bmf-findok/estr-2000/rz-100",
+            "gruppe": "bmf-findok",
+            "art": "richtlinie",
+            "richtlinie": "EStR 2000",
+            "titel": "Einkommensteuerrichtlinien 2000",
+            "stelle": {"rz": "100", "kapitel": "1.1 Beispiel"},
+            "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+            "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+            "abgerufen": "2026-12-13",
+            "hash": findok.berechne_hash(wortlaut or "x"),
+            "hash_art": "rz-text-v1",
+            "status": "gilt",
+            "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+        }
+        if wortlaut is not None:
+            e["wortlaut"] = wortlaut
+        else:
+            e["wortlaut_ausschnitte"] = [" "]
+        return e
+
+    def test_gate_zitate_uebersprungene_werden_gezaehlt(self) -> None:
+        """AGENTS.md 3.3: Nicht geprüfte Zitate stehen je Grund in der Schlusszeile (keine stille Ausnahme)."""
+        lean_text = (
+            "/-!\n"
+            "* **EStR 2000 Rz 100:** siehe § 27 EStG: „Die einfache Eingabengebühr beträgt 99 Euro je Eingabe.“\n\n"
+            "* **EStR 2000 Rz 100** (Stand „Die einfache Eingabengebühr beträgt 99 Euro je Eingabe.“)\n\n"
+            "* **EStR 2000 Rz 100:** „Kurz.“\n"
+            "-/\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag()], lean_text=lean_text)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 0, "\n".join(zeilen))
+            schluss = zeilen[-1]
+            self.assertIn("0 Richtlinienzitate geprüft", schluss)
+            self.assertIn("1 Normverweis/Gericht im Text", schluss)
+            self.assertIn("1 in Klammern", schluss)
+            self.assertIn("1 zu kurz", schluss)
+            self.assertIn("0 Register ohne Wortlaut", schluss)
+
+    def test_gate_zitate_register_ohne_wortlaut_wird_gezaehlt(self) -> None:
+        lean_text = "/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr beträgt 14,30 Euro je Eingabe.“\n-/\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag(None)], lean_text=lean_text)
+            _rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertIn("nicht geprüft", zeilen[-1])
+
+    def test_gate_zitate_einschub_mit_normverweis_wird_herausgenommen(self) -> None:
+        """Ein Einschub `(§ 27 EStG)` im Zitat überspringt nicht das ganze Zitat: der Rest wird geprüft."""
+        gut = (
+            "/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr (§ 27 EStG) beträgt 14,30 Euro je Eingabe.“\n-/\n"
+        )
+        schlecht = gut.replace("14,30", "14,40")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag()], lean_text=gut)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 0, "\n".join(zeilen))
+            self.assertIn("1 Richtlinienzitate geprüft", zeilen[-1])
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag()], lean_text=schlecht)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("weicht vom Register ab" in z for z in zeilen), zeilen)
+
     def test_finde_fundstellen_erweiterte_muster(self) -> None:
         kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
         text = (
