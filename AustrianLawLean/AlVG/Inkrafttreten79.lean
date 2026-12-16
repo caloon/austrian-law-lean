@@ -271,10 +271,12 @@ RIS Justiz, Abfrage „AlVG §79“ und „AlVG Art79“, mit Text, erste zehn T
 **Keine Spannung zwischen Rechtssätzen festgestellt.** Wortlautfragen ohne eigenen Rechtssatz (nicht entschieden):
 * **„31. Juni 2018“ (Abs 161 Satz 1):** Der Text nennt »Zeiträume nach dem 31. Juni 2018«, einen Tag, den es nicht gibt (`datum_31_juni_ungueltig`). Das Modell nimmt als Stichtag den 1. Juli 2018; dafür sprechen der Inkrafttretenstag desselben Satzes (1. Juli 2018), der folgende Satz (»Für Zeiträume vor dem 1. Juli 2018«) und VwGH Ra 2021/08/0149.
 * **„nach dem 31. Juni 2018“, zweite Lesart (Abs 161 Satz 1):** Wer den nicht vorhandenen 31. Juni als Überlauf auf den 1. Juli liest, erhielte „nach dem 1. Juli“, also die Geltung erst ab 2. Juli 2018; zwischen beiden Lesarten läge der 1. Juli 2018 als ein Tag, an dem die Lesart über das neue Recht entschiede. Das Modell nimmt den 1. Juli (Inkrafttretenstag desselben Satzes, Satz 2, VwGH Ra 2021/08/0149 zu Satz 2); die andere Lesart ist nicht modelliert und nicht entschieden.
+* **Abs 73 Satz 1 gegen Satz 2:** Satz 1 lässt § 27 neu für Vereinbarungen mit Laufzeit nach dem 31. Dezember 2003 gelten, Satz 2 lässt für vor Ablauf des 31. Dezember 2003 erfolgreich geltend gemachte Ansprüche die bisherige Fassung weitergelten. Für eine Laufzeit ab 1. Jänner 2004 mit Geltendmachung bis 31. Dezember 2003 widersprechen sich beide Sätze wörtlich; das Modell lässt den Fall `offen` (`atzAltesRechtErhalten`), und die Zeile `abs73/satz1` steht deshalb nicht in `gleichfoermig` (`neuesRechtAnwendbar` liefert dafür `none`).
 * **Stichtag und Anknüpfungspunkt:** Je nach Absatz knüpft die Anwendungsregel an die Geltendmachung, den Anfall, die Zuerkennung, die Geburt, den Beginn der Laufzeit oder an einen Zeitraum an. Die Tabelle führt nur den Stichtag; der Anknüpfungspunkt steht im Text der Stelle und wird nicht modelliert. Deshalb liefert `neuesRechtAnwendbar` nur für nachgewiesen gleichförmige Zeilen (`gleichfoermig`: das neue Recht gilt ab dem einzigen Stichtag) ein Ergebnis, sonst `none`.
 * **Grenze „bis zum 30. Juni 2026“ (Abs 189 Satz 3):** Ob die Beendigung am 30. Juni 2026 selbst noch rechtzeitig ist, sagt der Text nicht ausdrücklich; das Modell nimmt den 30. Juni als noch rechtzeitig (»bis zum«).
 * **Verhältnis von Abs 194 Satz 1 und Satz 2:** Satz 1 verlangt für die Neuregelung Vereinbarungen, deren Laufzeit nach dem 31. Oktober 2026 beginnt; Satz 2 knüpft Lohnausgleich und Aufwandsersatz bei späterem Anspruchsbeginn an den Anspruchsbeginn. Ob Satz 2 die Laufzeitgrenze des Satzes 1 verschiebt, sagt der Text nicht; das Modell lässt diesen Fall `offen` (`neueBerechnung194`).
 * **Abs 3 Satz 2: „zu diesem Zeitpunkt anhängige Verfahren“:** Ob am 1. Juli 1993 selbst begonnene oder beendete Verfahren „anhängig“ sind, sagt der Text nicht; `abs48NochNichtAnzuwenden` lässt diese Randfälle `offen`.
+* **Abs 39 Satz 6 „Statt dessen“:** Satz 6 ordnet die Anwendung der KGG-Bestimmungen „statt dessen“ an, also anstelle des in Satz 5 für Zeiträume nach dem 31. Dezember 1997 nicht mehr anzuwendenden § 26 Abs 3 lit e; das Modell bildet diese Verbindung in `kggStattLitE` ab, nicht aber, was die lit e vor 1998 geregelt hat.
 * **Mehrere Stichtage in einem Satz:** Bei Abs 19 Satz 1, 103 Satz 2, 106 Satz 2 und 130 stehen mehrere Tage im selben Satz; die Tabelle führt sie als `weitere` Tage beziehungsweise als weitere Stichtage der Anwendung, ohne zu sagen, auf welche Teilbestimmung sich jeder bezieht.
 
 ## Befunde
@@ -300,6 +302,7 @@ Die Tabelle `termine` (rund 2000 Mutanten) ist durch `termine_zeilenweise` gebun
 
 Nach der Überarbeitung (Prüfung des Pakets) lief `tools/mutiere.py` für die neuen oder geänderten Definitionen (`gleichfoermig`, `neuesRechtAnwendbar`, `atzAltesRechtErhalten`, `atzAbs28Ausgeschlossen`, `abs48NochNichtAnzuwenden`, `abs39Ersetzung`, `antragBeiRegionalerGeschaeftsstelle`, `neuerlicheBeurteilung47`) mit `--def`: 107 Mutanten, 102 gültig, 92 getötet, 10 überlebt, 5 ungültig; keine Definition ohne Killer. Die 10 Überlebenden sind äquivalent: Datumsliterale mit einem Tag oder Monat außerhalb des Kalenders (`d 2003 13 31`, `d 2003 12 32`, `d 2004 0 1`, `d 2004 1 0`, `d 1993 6 31`, `d 1993 7 0`, `d 2026 0 1`, `d 2026 1 0` und ähnlich; zwischen dem gültigen und dem mutierten Wert liegt kein gültiges Datum) und das Vertauschen der Argumente von `Wertung.und` in `abs48NochNichtAnzuwenden` (kommutativ). Die Sätze ohne brechenden Mutanten dieses Laufs betreffen nur die nicht mutierten Definitionen (Tabelle, Hilfsfunktionen). Handmutanten (mit `lake env lean` geprüft, alle getötet): eine Zeile mit zwei Stichtagen (`abs19/satz1`) oder `abs124` in die Liste `gleichfoermig` aufgenommen, `abs7/satz2` aus ihr entfernt, ein Tippfehler im Schlüssel (`abs193/satz2x`): brechen `gleichfoermig_in_tabelle` oder `ungleichfoermig_beispiele`; die Bedingung `gleichfoermig.contains` durch `true` ersetzt und `Datum.le` durch `Datum.lt` in `neuesRechtAnwendbar`: brechen `ungleichfoermig_beispiele` und `stichtag_beispiele`.
 
+Nach der Zweitlesung lief `tools/mutiere.py` erneut für `gleichfoermig`, `atzAltesRechtErhalten` und `kggStattLitE` (`--def`): 41 Mutanten, 41 gültig, 33 getötet, 8 überlebt; keine Definition ohne Killer. Die 8 Überlebenden sind äquivalent: Datumsliterale mit einem Tag oder Monat außerhalb des Kalenders (`d 2003 13 31`, `d 2003 12 32`, `d 2004 0 1`, `d 2004 1 0`, `d 1997 12 32` und ähnlich; zwischen dem gültigen und dem mutierten Wert liegt kein gültiges Datum). Die Liste `gleichfoermig` hat jetzt 36 Einträge (ohne `abs73/satz1` und `abs189/satz2`); `ungleichfoermig_beispiele` bindet beide Ausschlüsse.
 ## Nicht modelliert
 
 * @nicht-modelliert art7p79/abs10/satz2: Anmerkung des RIS (Abs 11 bis 13 aufgehoben), kein geltender Normtext.
@@ -802,19 +805,19 @@ def ausserKraftGetreten (t : Termin) (tag : Datum) : Option Bool := t.letzterTag
 
 /-- Die Zeilen, die nachgewiesen gleichförmig sind: genau ein Stichtag, an dem für den Sachverhalt (Geltendmachung, Anfall, Geburt, Laufzeitbeginn, Zeitraum und so weiter, je nach Zeile) das neue Recht ab dem
     Stichtag gilt und davor das alte. Nicht aufgenommen sind Zeilen, deren Stichtag die weiterhin geltende Fassung für die übrigen Fälle bezeichnet (zum Beispiel Abs 40 Satz 3, Abs 7 Satz 3), das Ende einer
-    Geltung (Abs 39 Satz 3 und 5), ein Geburtsdatum der Personen (Abs 124), mehrere Stichtage (Abs 19, 103) oder Zeilen mit Ausnahmen im selben Satz. -/
+    Geltung (Abs 39 Satz 3 und 5), ein Geburtsdatum der Personen (Abs 124), mehrere Stichtage (Abs 19, 103), Zeilen mit Ausnahmen im selben Satz (Abs 73 Satz 1 wegen Satz 2) und Zeilen, die nur für eine Art der Vereinbarung gelten (Abs 189 Satz 2: nur kontinuierliche Altersteilzeitvereinbarungen). -/
 def gleichfoermig : List String :=
   [ "abs7/satz2", "abs14", "abs20/satz1", "abs25/satz2", "abs26", "abs28", "abs40/satz1", "abs42/satz2", "abs42/satz3", "abs50", "abs52", "abs57/satz1", "abs59",
-    "abs62/satz1", "abs63", "abs71", "abs73/satz1", "abs75", "abs77/satz1", "abs78/satz1", "abs92", "abs97", "abs98", "abs103/satz1", "abs111", "abs112", "abs113",
-    "abs122", "abs123", "abs125", "abs127", "abs150", "abs153", "abs161", "abs189/satz2", "abs189/satz4", "abs193/satz2", "abs194/satz1" ]
+    "abs62/satz1", "abs63", "abs71", "abs75", "abs77/satz1", "abs78/satz1", "abs92", "abs97", "abs98", "abs103/satz1", "abs111", "abs112", "abs113",
+    "abs122", "abs123", "abs125", "abs127", "abs150", "abs153", "abs161", "abs189/satz4", "abs193/satz2", "abs194/satz1" ]
 
 /-- Gilt für einen Sachverhalt am Tag das neue Recht (Hauptstichtag)? `none`: die Zeile ist nicht als gleichförmig nachgewiesen (`gleichfoermig`) oder hat keine Anwendungsregel. -/
 def neuesRechtAnwendbar (t : Termin) (sachverhalt : Datum) : Option Bool :=
   if gleichfoermig.contains t.stelle then t.anwendung.head?.map (fun g => Datum.le g sachverhalt) else none
 
-/-- **Satz (Schutz der Gleichförmigkeit):** Jede Zeile der Liste steht in der Tabelle und hat genau einen Stichtag; die Liste hat 38 Einträge (so fällt jede Änderung der Liste auf). -/
+/-- **Satz (Schutz der Gleichförmigkeit):** Jede Zeile der Liste steht in der Tabelle und hat genau einen Stichtag; die Liste hat 36 Einträge (so fällt jede Änderung der Liste auf). -/
 theorem gleichfoermig_in_tabelle :
-    gleichfoermig.all (fun s => match termin s with | some t => t.anwendung.length == 1 | none => false) = true ∧ gleichfoermig.length = 38 := by
+    gleichfoermig.all (fun s => match termin s with | some t => t.anwendung.length == 1 | none => false) = true ∧ gleichfoermig.length = 36 := by
   decide +kernel
 
 /-- Liegt der Tag im Zeitraum von `inkraft` bis `letzterTag` des Eintrags? -/
@@ -1099,7 +1102,9 @@ theorem ungleichfoermig_beispiele :
     (termin "abs124").map (fun t => neuesRechtAnwendbar t (d 1953 1 1)) = some none ∧
     (termin "abs7/satz3").map (fun t => neuesRechtAnwendbar t (d 1994 1 1)) = some none ∧
     (termin "abs39/satz3").map (fun t => neuesRechtAnwendbar t (d 1998 1 1)) = some none ∧
-    (termin "abs1").map (fun t => neuesRechtAnwendbar t (d 1993 1 1)) = some none := by
+    (termin "abs1").map (fun t => neuesRechtAnwendbar t (d 1993 1 1)) = some none ∧
+    (termin "abs73/satz1").map (fun t => neuesRechtAnwendbar t (d 2004 1 1)) = some none ∧
+    (termin "abs189/satz2").map (fun t => neuesRechtAnwendbar t (d 2026 1 1)) = some none := by
   decide +kernel
 
 /-- **Satz (Abs 161: der Tag „31. Juni 2018“ existiert nicht):** Der im Text genannte Tag ist kein gültiges Datum; das Modell nimmt den 1. Juli 2018 als Stichtag (siehe Spannungen). -/
@@ -1132,21 +1137,21 @@ theorem kundmachung_beispiele :
 /-! ## Abs 73: Altersteilzeitgeld nach der bis 2003 geltenden Fassung -/
 
 /-- Abs 73 Satz 1 und 2 AlVG: Der Anspruch auf Altersteilzeitgeld richtet sich nach der bisherigen Fassung des § 27, wenn er vor dem Ablauf des 31. Dezember 2003 erfolgreich geltend gemacht wurde
-    (Satz 2; dieser Satz genügt allein). Satz 1 knüpft das neue Recht an den Laufzeitbeginn der Vereinbarung nach dem 31. Dezember 2003. Ergebnis: `ja`: bisherige Fassung (Geltendmachung bis 31. 12. 2003,
+    (Satz 2). Satz 1 knüpft das neue Recht an den Laufzeitbeginn der Vereinbarung nach dem 31. Dezember 2003. Ergebnis: `ja`: bisherige Fassung (Geltendmachung bis 31. 12. 2003 bei Laufzeitbeginn bis 31. 12. 2003,
     materiellrechtliche Frist ohne Verschiebung und ohne Einrechnung des Postlaufs, VwGH 2005/08/0105); `nein`: Laufzeit nach dem 31. Dezember 2003 und später geltend gemacht, also neues Recht; `offen`: Laufzeit
-    bis 31. 12. 2003 und erst später geltend gemacht (der Text sagt dazu nichts).
+    bis 31. 12. 2003 und erst später geltend gemacht (der Text sagt dazu nichts) und Laufzeit ab 1. 1. 2004 bei Geltendmachung bis 31. 12. 2003 (Satz 1 und Satz 2 widersprechen einander, siehe Spannungen).
     @key art7p79/abs73/satz1
     @key art7p79/abs73/satz2 -/
 def atzAltesRechtErhalten (laufzeitBeginn geltendGemacht : Datum) : Wertung :=
-  if Datum.le geltendGemacht (d 2003 12 31) then .ja
+  if Datum.le geltendGemacht (d 2003 12 31) then (if Datum.le (d 2004 1 1) laufzeitBeginn then .offen else .ja)
   else if Datum.le (d 2004 1 1) laufzeitBeginn then .nein
   else .offen
 
-/-- **Satz (Beispiele, beidseitig):** Geltendmachung am 31. 12. 2003: altes Recht (auch bei Laufzeitbeginn 2004); am 1. 1. 2004 und Laufzeit 1. 1. 2004: neues Recht; am 1. 1. 2004 bei Laufzeit am 31. 12. 2003
+/-- **Satz (Beispiele, beidseitig):** Geltendmachung am 31. 12. 2003 bei Laufzeit bis 31. 12. 2003: altes Recht, bei Laufzeitbeginn 1. 1. 2004 offen; am 1. 1. 2004 und Laufzeit 1. 1. 2004: neues Recht; am 1. 1. 2004 bei Laufzeit am 31. 12. 2003
     oder früher (zum Beispiel 1. 12. 2003): offen. -/
 theorem atz_altes_recht_beispiele :
     atzAltesRechtErhalten (d 2003 12 31) (d 2003 12 31) = .ja ∧ atzAltesRechtErhalten (d 2003 12 31) (d 2004 1 1) = .offen ∧
-    atzAltesRechtErhalten (d 2004 1 1) (d 2003 12 31) = .ja ∧ atzAltesRechtErhalten (d 2004 1 1) (d 2004 1 1) = .nein ∧
+    atzAltesRechtErhalten (d 2004 1 1) (d 2003 12 31) = .offen ∧ atzAltesRechtErhalten (d 2003 12 31) (d 2003 12 30) = .ja ∧ atzAltesRechtErhalten (d 2004 1 1) (d 2004 1 1) = .nein ∧
     atzAltesRechtErhalten (d 2003 12 1) (d 2004 1 15) = .offen := by
   decide
 
@@ -1208,6 +1213,15 @@ theorem abs39_beispiele :
     abs39Ersetzung .kggParagraf2und45 "Anwartschaft" = none ∧
     antragBeiRegionalerGeschaeftsstelle .kggParagraf43Abs2 = some true ∧ antragBeiRegionalerGeschaeftsstelle .kggParagraf2und45 = none ∧
     antragBeiRegionalerGeschaeftsstelle .paragraf31aAbs1 = none := by
+  decide
+
+/-- Abs 39 Satz 5 und 6 AlVG: § 26 Abs 3 lit e (Fassung vom 30. Juni 1997) ist auf Zeiträume nach dem 31. Dezember 1997 nicht mehr anzuwenden (Satz 5); „statt dessen“ sind § 2 Abs 3 bis 5 und § 45 Abs 3 KGG
+    in der Fassung BGBl. I Nr. 6/1998 anzuwenden (Satz 6, mit den Ersetzungen von `abs39Ersetzung`). `some true`: für den Zeitraum (ein Tag darin) gilt statt der lit e das KGG; `none`: bis 31. 12. 1997 sagt Satz 6
+    nichts (dort gilt die lit e noch). -/
+def kggStattLitE (zeitraumTag : Datum) : Option Bool := if Datum.lt (d 1997 12 31) zeitraumTag then some true else none
+
+/-- **Satz (Beispiele, beidseitig):** Zeitraum am 31. 12. 1997: `none` (lit e gilt noch); am 1. 1. 1998: das KGG statt lit e. -/
+theorem kgg_statt_lit_e_beispiele : kggStattLitE (d 1997 12 31) = none ∧ kggStattLitE (d 1998 1 1) = some true := by
   decide
 
 /-- Abs 47 Satz 2 AlVG: Wurde die Gewährung von Notstandshilfe auf Grund des Abs 40 versagt, hat auf Antrag eine neuerliche Beurteilung zu erfolgen. `some true`: die neuerliche Beurteilung ist

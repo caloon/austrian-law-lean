@@ -60,7 +60,7 @@ def letzteNovelleBgblI : Nat × Nat := (62, 2026)
 /-- Erfassungsstichtag der Rechtsdokumentation laut Kopfdokument („Erfassungsstichtag: 1.7.1993“). -/
 def erfassungsstichtag : Datum := ⟨1993, 7, 1⟩
 
-/-- Befund (§ 0): Die Stammfassung wurde im Jahr vor dem Erfassungsstichtag kundgemacht (das Jahr 1977 liegt 16 Jahre vor dem Jahr 1993); der Stichtag ist kein Inkrafttretensdatum. -/
+/-- Befund (§ 0): Die Stammfassung wurde 16 Jahre vor dem Jahr des Erfassungsstichtags kundgemacht (1977 gegen 1993); der Stichtag ist kein Inkrafttretensdatum. -/
 theorem stammfassung_vor_erfassungsstichtag :
     stammfassungBgbl.2 < erfassungsstichtag.jahr ∧ erfassungsstichtag.jahr - stammfassungBgbl.2 = 16 := by decide
 

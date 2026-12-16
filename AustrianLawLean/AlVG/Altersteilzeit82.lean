@@ -72,7 +72,7 @@ Der VfGH wurde nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py`, 400 Mutanten, 376 gültig, 349 getötet, 27 überlebt, 24 ungültig (mit `verlaengerungen`, `tageImCovidZeitraum`, `verlaengerterJahreszeitraumTage`, `lohnausgleichFassung`, `Dauer` und `erfuellungSchadetNicht`; `hoechstausmassMonate` ist entfallen). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer. Die 27 Überlebenden sind äquivalent:
+`tools/mutiere.py`, 418 Mutanten, 394 gültig, 367 getötet, 27 überlebt, 24 ungültig (nach der Zweitlesung mit `Wertung` bei `abs2NichtEntgegen` und `Option Bool` bei `abs1Anwendbar`, `abs6Satz1` bis `abs6Satz3`; vorher mit `verlaengerungen`, `tageImCovidZeitraum`, `verlaengerterJahreszeitraumTage`, `lohnausgleichFassung`, `Dauer` und `erfuellungSchadetNicht`; `hoechstausmassMonate` ist entfallen). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer. Die 27 Überlebenden sind äquivalent:
 * 20 Mutanten setzen in einem Datumsliteral einen Tag oder Monat außerhalb des Kalenders (zum Beispiel `d 2003 3 32`, `d 2028 13 31`, `d 2005 0 1`, `d 2004 1 0`, `d 2013 0 1`): Zwischen dem gültigen Tag und dem mutierten Wert liegt kein gültiges Datum, die Vergleiche (`Datum.lt`, `Datum.le`) liefern für alle gültigen Eingaben dasselbe Ergebnis.
 * 3 Mutanten ändern den Tag im Datum `⟨jahr, monat, 1⟩` in `monatsletzter` und `abs1LetzterTag`: Das Monatsende hängt nur vom Monat ab, nicht vom Tag.
 * `massgeblichesJahr` (`lt` durch `le`) und `aufwandsersatzPromille` (Argumente von `massgeblichesJahr` vertauscht): Es ist das Jahr des späteren der beiden Tage; bei gleichem Tag ist das Jahr gleich.
@@ -123,15 +123,15 @@ theorem monatsletzter_beispiele :
   decide
 
 /-- Abs 1: Die Vereinbarung wurde nach dem 31. März 2003 und vor dem 1. Jänner 2004 wirksam, der Arbeitgeber hat Anspruch nach § 27 in der Fassung BGBl. I Nr. 92/2000
-    (`anspruchNachAltemRecht`), die Person kann wegen des höheren Mindestalters nicht mit dem Ende in Pension gehen (`nichtInPension`) und die übrigen Voraussetzungen sind erfüllt. -/
-def abs1Anwendbar (wirksam : Datum) (anspruchNachAltemRecht nichtInPension uebrigeErfuellt : Bool) : Bool :=
-  Datum.lt (d 2003 3 31) wirksam && Datum.lt wirksam (d 2004 1 1) && anspruchNachAltemRecht && nichtInPension && uebrigeErfuellt
+    (`anspruchNachAltemRecht`), die Person kann wegen des höheren Mindestalters nicht mit dem Ende in Pension gehen (`nichtInPension`) und die übrigen Voraussetzungen sind erfüllt. `some true`: Abs 1 gilt; `none`: Abs 1 sagt nichts (nicht: gilt nicht). -/
+def abs1Anwendbar (wirksam : Datum) (anspruchNachAltemRecht nichtInPension uebrigeErfuellt : Bool) : Option Bool :=
+  if Datum.lt (d 2003 3 31) wirksam && Datum.lt wirksam (d 2004 1 1) && anspruchNachAltemRecht && nichtInPension && uebrigeErfuellt then some true else none
 
 /-- **Satz (Beispiele, beidseitig):** Wirksam am 31. 3. 2003 nicht, am 1. 4. 2003 ja; am 31. 12. 2003 ja, am 1. 1. 2004 nicht; Lesarten für das Erreichen am 15. 6. 2026 (30. 6. und 31. 7. 2026), am 31. 12. 2026 (31. 12. 2026 und 31. 1. 2027). -/
 theorem abs1_beispiele :
-    abs1Anwendbar (d 2003 3 31) true true true = false ∧ abs1Anwendbar (d 2003 4 1) true true true = true ∧
-    abs1Anwendbar (d 2003 12 31) true true true = true ∧ abs1Anwendbar (d 2004 1 1) true true true = false ∧
-    abs1Anwendbar (d 2003 6 1) false true true = false ∧
+    abs1Anwendbar (d 2003 3 31) true true true = none ∧ abs1Anwendbar (d 2003 4 1) true true true = some true ∧
+    abs1Anwendbar (d 2003 12 31) true true true = some true ∧ abs1Anwendbar (d 2004 1 1) true true true = none ∧
+    abs1Anwendbar (d 2003 6 1) false true true = none ∧
     abs1LetzterTag .erreichungsmonat (d 2026 6 15) = d 2026 6 30 ∧ abs1LetzterTag .folgemonat (d 2026 6 15) = d 2026 7 31 ∧
     abs1LetzterTag .erreichungsmonat (d 2026 12 31) = d 2026 12 31 ∧ abs1LetzterTag .folgemonat (d 2026 12 31) = d 2027 1 31 := by
   decide
@@ -139,12 +139,16 @@ theorem abs1_beispiele :
 /-! ## Abs 2 und 3: § 27 Abs 3 steht dem Anspruch nicht entgegen -/
 
 /-- Abs 2 AlVG: Liegen die Anspruchsvoraussetzungen für eine Pensionsleistung nur auf Grund der genannten Übergangsrechte vor (`nurUebergangsrecht`) und wird sie nicht bezogen, steht § 27 Abs 3
-    dem Anspruch nicht entgegen: bei einer Vereinbarung, die vor dem 1. Jänner 2005 wirksam wurde (Satz 1); bei später wirksamen nur, wenn das Ende der Laufzeit nach dem zum Abschluss bestehenden
-    voraussichtlichen frühestmöglichen Pensionsstichtag festgelegt wurde (`laufzeitNachStichtag`, Satz 2). `none`: Abs 2 sagt nichts.
+    dem Anspruch nicht entgegen: bei einer Vereinbarung, die vor dem 1. Jänner 2005 wirksam wurde (Satz 1, hinreichend: `ja`); bei später wirksamen gilt das „nur dann, wenn“ das Ende der Laufzeit nach dem
+    zum Abschluss bestehenden voraussichtlichen frühestmöglichen Pensionsstichtag festgelegt wurde (`laufzeitNachStichtag`, Satz 2): ohne diese Bedingung `nein`; mit ihr nur `offen`, weil die Bedingung notwendig,
+    nicht als hinreichend bezeichnet ist (die übrigen Voraussetzungen des Satzes 1 gelten weiter). Fehlen die Voraussetzungen des Satzes 1 (`nurUebergangsrecht`, nicht bezogen), sagt Abs 2 nichts (`offen`).
     @key art7p82/abs2/satz1
     @key art7p82/abs2/satz2 -/
-def abs2NichtEntgegen (nurUebergangsrecht bezogen : Bool) (wirksam : Datum) (laufzeitNachStichtag : Bool) : Option Bool :=
-  if nurUebergangsrecht && !bezogen && (Datum.lt wirksam (d 2005 1 1) || laufzeitNachStichtag) then some true else none
+def abs2NichtEntgegen (nurUebergangsrecht bezogen : Bool) (wirksam : Datum) (laufzeitNachStichtag : Bool) : Wertung :=
+  if !(nurUebergangsrecht && !bezogen) then .offen
+  else if Datum.lt wirksam (d 2005 1 1) then .ja
+  else if laufzeitNachStichtag then .offen
+  else .nein
 
 /-- Abs 3 AlVG: Liegen die Voraussetzungen für eine Korridor- oder Schwerarbeitspension nach § 4 Abs 2 oder 3 APG vor, wird sie nicht bezogen und wurde das Ende der Laufzeit nach dem zum Abschluss
     bestehenden voraussichtlichen frühestmöglichen Pensionsstichtag festgelegt, steht § 27 Abs 3 dem Anspruch nicht entgegen; sonst sagt Abs 3 nichts (`none`).
@@ -152,14 +156,15 @@ def abs2NichtEntgegen (nurUebergangsrecht bezogen : Bool) (wirksam : Datum) (lau
 def abs3NichtEntgegen (korridorOderSchwerarbeit bezogen laufzeitNachStichtag : Bool) : Option Bool :=
   if korridorOderSchwerarbeit && !bezogen && laufzeitNachStichtag then some true else none
 
-/-- **Satz (Beispiele, beidseitig):** Abs 2: wirksam am 31. 12. 2004 genügt; am 1. 1. 2005 nur mit Laufzeit nach dem Stichtag; bei Bezug oder ohne die Übergangsrechte nichts. Abs 3: alle drei Voraussetzungen nötig. -/
+/-- **Satz (Beispiele, beidseitig):** Abs 2: wirksam am 31. 12. 2004 `ja`; am 1. 1. 2005 ohne die Bedingung des Satzes 2 `nein`, mit ihr nur `offen`; bei Bezug oder ohne die Übergangsrechte `offen`. Abs 3: alle drei Voraussetzungen nötig. -/
 theorem entgegen_beispiele :
-    abs2NichtEntgegen true false (d 2004 12 31) false = some true ∧ abs2NichtEntgegen true false (d 2005 1 1) false = none ∧
-    abs2NichtEntgegen true false (d 2005 1 1) true = some true ∧ abs2NichtEntgegen true true (d 2004 1 1) true = none ∧
-    abs2NichtEntgegen false false (d 2004 1 1) true = none ∧
+    abs2NichtEntgegen true false (d 2004 12 31) false = .ja ∧ abs2NichtEntgegen true false (d 2005 1 1) false = .nein ∧
+    abs2NichtEntgegen true false (d 2005 1 1) true = .offen ∧ abs2NichtEntgegen true true (d 2004 1 1) true = .offen ∧
+    abs2NichtEntgegen false false (d 2004 1 1) true = .offen ∧
     abs3NichtEntgegen true false true = some true ∧ abs3NichtEntgegen true false false = none ∧ abs3NichtEntgegen true true true = none ∧
     abs3NichtEntgegen false false true = none := by
   decide
+
 
 /-! ## Abs 4: Verlängerung kontinuierlicher Vereinbarungen -/
 
@@ -259,24 +264,26 @@ theorem jahreszeitraum_beispiele :
 /-- Abs 6 Satz 1 AlVG: Vereinbarungen, bei denen sich durch BGBl. I Nr. 11/2023 ein früheres Pensionsantrittsalter ergibt, können wie bewilligt fortgeführt oder früher beendet werden, wenn sie vor dem
     Inkrafttreten (1. Jänner 2023, Annahme 3) bewilligt wurden.
     @key art7p82/abs6/satz1 -/
-def abs6Satz1 (bewilligt : Datum) (fruehereresPensionsalter : Bool) : Bool := fruehereresPensionsalter && Datum.lt bewilligt (d 2023 1 1)
+def abs6Satz1 (bewilligt : Datum) (fruehereresPensionsalter : Bool) : Option Bool :=
+  if fruehereresPensionsalter && Datum.lt bewilligt (d 2023 1 1) then some true else none
 
 /-- Abs 6 Satz 2 AlVG: Vereinbarungen mit weiblichen Versicherten, für die bis spätestens Ende 2023 ein Antrag gestellt wird, können einen Zeitraum von höchstens sechs Monaten nach Vollendung des
     Regelpensionsalters umfassen.
     @key art7p82/abs6/satz2 -/
-def abs6Satz2 (weiblich : Bool) (antrag : Datum) (monateNachRegelpensionsalter : Nat) : Bool :=
-  weiblich && Datum.le antrag (d 2023 12 31) && monateNachRegelpensionsalter ≤ 6
+def abs6Satz2 (weiblich : Bool) (antrag : Datum) (monateNachRegelpensionsalter : Nat) : Option Bool :=
+  if weiblich && Datum.le antrag (d 2023 12 31) && monateNachRegelpensionsalter ≤ 6 then some true else none
 
 /-- Abs 6 Satz 3 AlVG: Entgegenstehende Bestimmungen des § 27 sind für diese Vereinbarungen unbeachtlich, sofern die höchstmögliche Bezugsdauer von fünf Jahren (60 Monate) nicht überschritten
     wird und keine der in § 27 Abs 3 genannten Versicherungsleistungen bezogen wird.
     @key art7p82/abs6/satz3 -/
-def abs6Satz3 (bezugsdauerMonate : Nat) (versicherungsleistungBezogen : Bool) : Bool := bezugsdauerMonate ≤ 60 && !versicherungsleistungBezogen
+def abs6Satz3 (bezugsdauerMonate : Nat) (versicherungsleistungBezogen : Bool) : Option Bool :=
+  if bezugsdauerMonate ≤ 60 && !versicherungsleistungBezogen then some true else none
 
-/-- **Satz (Beispiele, beidseitig):** Satz 1: bewilligt am 31. 12. 2022 ja, am 1. 1. 2023 nein. Satz 2: Antrag am 31. 12. 2023 ja, am 1. 1. 2024 nein; 6 Monate ja, 7 nein; nur für Frauen. Satz 3: 60 Monate ja, 61 nein. -/
+/-- **Satz (Beispiele, beidseitig):** Satz 1: bewilligt am 31. 12. 2022 `some true`, am 1. 1. 2023 keine Aussage (`none`). Satz 2: Antrag am 31. 12. 2023 `some true`, am 1. 1. 2024 keine Aussage; 6 Monate ja, 7 keine Aussage; für Männer sagt der Satz nichts. Satz 3: 60 Monate `some true`, 61 keine Aussage. -/
 theorem abs6_beispiele :
-    abs6Satz1 (d 2022 12 31) true = true ∧ abs6Satz1 (d 2023 1 1) true = false ∧
-    abs6Satz2 true (d 2023 12 31) 6 = true ∧ abs6Satz2 true (d 2024 1 1) 6 = false ∧ abs6Satz2 true (d 2023 12 31) 7 = false ∧ abs6Satz2 false (d 2023 12 31) 6 = false ∧
-    abs6Satz3 60 false = true ∧ abs6Satz3 61 false = false ∧ abs6Satz3 60 true = false := by
+    abs6Satz1 (d 2022 12 31) true = some true ∧ abs6Satz1 (d 2023 1 1) true = none ∧
+    abs6Satz2 true (d 2023 12 31) 6 = some true ∧ abs6Satz2 true (d 2024 1 1) 6 = none ∧ abs6Satz2 true (d 2023 12 31) 7 = none ∧ abs6Satz2 false (d 2023 12 31) 6 = none ∧
+    abs6Satz3 60 false = some true ∧ abs6Satz3 61 false = none ∧ abs6Satz3 60 true = none := by
   decide
 
 /-! ## Abs 7: Blockzeitvereinbarungen -/

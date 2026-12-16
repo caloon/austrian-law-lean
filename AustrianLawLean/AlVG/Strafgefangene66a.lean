@@ -58,7 +58,7 @@ Der VfGH wurde nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py`, 37 Mutanten, 35 gültig, 35 getötet, 0 überlebt, 2 ungültig (die neuen Abschnitte `beitragsEmpfaenger` und `zeitFuerAnwartschaft` sind mit gemessen). Gemeldet wurden zwei Sätze ohne brechenden Mutanten (`arbeitspflicht_monoton`, `beitragsgrundlage_ohne_verguetung_beispiele`) und eine Definition ohne gültigen Mutanten (`beitragsgrundlageOhneVerguetung`). Handmutanten (mit `lake env lean` geprüft, alle getötet):
+`tools/mutiere.py`, 37 Mutanten, 35 gültig, 35 getötet, 0 überlebt, 2 ungültig (die neuen Abschnitte `beitragsEmpfaenger` und `zeitFuerAnwartschaft`, nach der Zweitlesung ohne `some false`, sind mit gemessen). Gemeldet wurden zwei Sätze ohne brechenden Mutanten (`arbeitspflicht_monoton`, `beitragsgrundlage_ohne_verguetung_beispiele`) und eine Definition ohne gültigen Mutanten (`beitragsgrundlageOhneVerguetung`). Handmutanten (mit `lake env lean` geprüft, alle getötet):
 * `beitragsgrundlageOhneVerguetung`: `letzte.getD niedrigste` durch `niedrigste` und durch `letzte.getD 0` ersetzt: bricht `beitragsgrundlage_ohne_verguetung_beispiele`.
 * `arbeitspflichtErfuellt`: Zweig `sonstigerGrund` mit `offen` auf `ja` abgebildet (nicht monoton): bricht `arbeitspflicht_monoton` und `arbeitspflicht_beispiele`.
 
@@ -281,20 +281,21 @@ inductive Zeitart where
   deriving DecidableEq, Repr
 
 /-- § 66a Abs 8 Satz 2 AlVG: Besteht die Versicherungspflicht nach Abs 2 nicht, weil die Strafgefangenen oder Untergebrachten als Dienstnehmer nach § 1 Abs 2 lit e ausgenommen wären (`satz1Fall`, Satz 1), ist § 14 Abs 4
-    lit f mit der Maßgabe anzuwenden, dass an die Stelle der Zeiten einer krankenversicherungspflichtigen Erwerbstätigkeit die Zeiten der Erfüllung der Arbeitspflicht treten. `some true`: die Zeit zählt für lit f;
-    `some false`: sie ist ersetzt und zählt nicht; `none`: die Maßgabe sagt nichts (andere Zeiten oder nicht der Fall des Satzes 1).
+    lit f mit der Maßgabe anzuwenden, dass an die Stelle der Zeiten einer krankenversicherungspflichtigen Erwerbstätigkeit die Zeiten der Erfüllung der Arbeitspflicht treten. `some true`: die Zeit der Arbeitspflicht zählt
+    für lit f; `none`: die Maßgabe sagt nichts (Zeiten krankenversicherungspflichtiger Erwerbstätigkeit sind nur in lit f durch die Arbeitspflichtzeiten ersetzt; ob sie anderswo noch zählen, regelt der Satz nicht;
+    ebenso andere Zeiten oder nicht der Fall des Satzes 1).
     @key art5p66a/abs8/satz2 -/
 def zeitFuerAnwartschaft (satz1Fall : Bool) (z : Zeitart) : Option Bool :=
   if satz1Fall then
     match z with
     | .erfuellungArbeitspflicht => some true
-    | .krankenversicherungspflichtigeErwerbstaetigkeit => some false
+    | .krankenversicherungspflichtigeErwerbstaetigkeit => none
     | .andere => none
   else none
 
-/-- **Satz (Beispiele, alle Fälle):** Im Fall des Satzes 1 zählen die Zeiten der Arbeitspflicht und nicht die der krankenversicherungspflichtigen Erwerbstätigkeit; andere Zeiten und andere Fälle: keine Aussage. -/
+/-- **Satz (Beispiele, alle Fälle):** Im Fall des Satzes 1 zählen die Zeiten der Arbeitspflicht für lit f; zu den Zeiten krankenversicherungspflichtiger Erwerbstätigkeit, anderen Zeiten und anderen Fällen sagt der Satz nichts. -/
 theorem zeit_anwartschaft_beispiele :
-    zeitFuerAnwartschaft true .erfuellungArbeitspflicht = some true ∧ zeitFuerAnwartschaft true .krankenversicherungspflichtigeErwerbstaetigkeit = some false ∧
+    zeitFuerAnwartschaft true .erfuellungArbeitspflicht = some true ∧ zeitFuerAnwartschaft true .krankenversicherungspflichtigeErwerbstaetigkeit = none ∧
     zeitFuerAnwartschaft true .andere = none ∧ zeitFuerAnwartschaft false .erfuellungArbeitspflicht = none ∧
     zeitFuerAnwartschaft false .krankenversicherungspflichtigeErwerbstaetigkeit = none := by
   decide

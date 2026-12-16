@@ -41,7 +41,7 @@ Der VfGH wurde nicht abgefragt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * **Welche Erhöhung (§ 74):** Der Text spricht vom jeweiligen Bundesgesetz, das die Beträge des § 5 Abs 2 lit a bis c ASVG erhöht; er nennt weder Jahre noch Beträge. Das Modell nimmt die drei Tatsachen (am Vortag versichert; nach dem neuen Recht nicht versichert; weiter krankenversichert aus derselben Beschäftigung) als Eingabe und führt keine Erhöhung nach Datum.
-* **Fristende „bis zum 30. Juni“ (§ 75 Satz 1):** Der Antrag geht an den Krankenversicherungsträger; ob die Verschiebung nach § 33 Abs 2 AVG auf den nächsten Werktag gilt, wenn der 30. Juni auf einen Samstag, Sonntag oder Feiertag fällt, sagt § 75 nicht. Das Modell führt beide Lesarten (`antragFristEndeOhneVerschiebung`, `antragFristEnde`) und urteilt in `antragRechtzeitig` nur außerhalb des Zwischenbereichs (`ja` bis zum 30. Juni, `nein` nach dem verschobenen Ende, dazwischen `offen`); den Unterschied zeigt `antrag_frist_beispiele`.
+* **Fristende „bis zum 30. Juni“ (§ 75 Satz 1):** Der Antrag geht an den Krankenversicherungsträger; ob die Verschiebung nach § 33 Abs 2 AVG auf den nächsten Werktag gilt, wenn der 30. Juni auf einen Samstag, Sonntag oder Feiertag fällt, sagt § 75 nicht. Das Modell führt beide Lesarten (`antragFristEndeOhneVerschiebung`, `antragFristEnde`; die Rechnung gilt erst ab dem Jahr 2000, davor `offen`, und der Beginn des Antragsrechts (vor dem 1. Jänner des Jahres) ist `offen`) und urteilt in `antragRechtzeitig` nur außerhalb des Zwischenbereichs (`ja` bis zum 30. Juni, `nein` nach dem verschobenen Ende, dazwischen `offen`); den Unterschied zeigt `antrag_frist_beispiele`.
 * **Beginn des Antragsrechts (§ 75 Satz 1):** Der Satz nennt nur die Obergrenze (30. Juni des Jahres der Erhöhung); ab wann der Antrag gestellt werden kann, sagt er nicht. Das Modell prüft nur die Obergrenze.
 * **Einhelligkeit (§ 76 Abs 1):** „Einhellig“ heißt, dass kein Mitglied des Regionalbeirats widerspricht; ob Stimmenthaltungen schaden, sagt der Satz nicht. Das Modell nimmt „einhellig“ als Tatsache.
 * **Zuständige regionale Geschäftsstelle (§ 76 Abs 2):** Wer nach Wohnsitz oder beruflichen Merkmalen zuständig ist, steht nicht in § 76; das Modell nennt nur, dass es deren Regionalbeirat ist (`beiratFuerAnhoerung`).
@@ -59,7 +59,7 @@ Der VfGH wurde nicht abgefragt.
 
 ## Mutationstest
 
-`tools/mutiere.py`, 50 Mutanten, 43 gültig, 41 getötet, 2 überlebt, 7 ungültig (nach der Umstellung von `antragRechtzeitig` auf `Wertung` mit `antragFristEndeOhneVerschiebung`). Gemeldet wurde ein Satz ohne brechenden Mutanten (`schritt_monoton`). Handmutant (getötet): `schrittAbs1` bildet bei offener Bedachtnahme auf `anhoerung` ab, was die Monotonie bricht (bricht `schritt_monoton` und `schritt_beispiele`). Überlebende, beide äquivalent: `interessenvertretungAnzuhoeren` und `ausserKraft` (Argumente von `Wertung.und` vertauscht; `Wertung.und` ist kommutativ).
+`tools/mutiere.py`, 60 Mutanten, 53 gültig, 50 getötet, 3 überlebt, 7 ungültig (mit `antragRechtzeitig` als `Wertung` samt Untergrenze 1. Jänner und Jahren vor 2000; der dritte Überlebende setzt `tagNr jahr 0 1` mit Monat 0 ein: gleichwertig). Gemeldet wurde ein Satz ohne brechenden Mutanten (`schritt_monoton`). Handmutant (getötet): `schrittAbs1` bildet bei offener Bedachtnahme auf `anhoerung` ab, was die Monotonie bricht (bricht `schritt_monoton` und `schritt_beispiele`). Die anderen Überlebenden, beide äquivalent: `interessenvertretungAnzuhoeren` und `ausserKraft` (Argumente von `Wertung.und` vertauscht; `Wertung.und` ist kommutativ).
 
 ## Nicht modelliert
 
@@ -105,20 +105,23 @@ def antragFristEnde (k : Kalender) (jahr : Nat) : Tag := verschiebe k maxVerschi
 /-- Das Ende der Frist ohne Verschiebung: der 30. Juni selbst (Lesart: keine Verschiebung). -/
 def antragFristEndeOhneVerschiebung (jahr : Nat) : Tag := tagNr jahr 6 30
 
-/-- Rechtzeitigkeit des Antrags (Obergrenze; zum Beginn sagt § 75 nichts): `ja` bis zum 30. Juni; `nein` nach dem verschobenen Fristende; dazwischen `offen`, weil § 75 nicht sagt, ob § 33 Abs 2 AVG gilt. -/
+/-- Rechtzeitigkeit des Antrags (`eingang`: Tag des Einlangens; die Tageszählung der Fristen beginnt erst im Jahr 2000, für frühere Jahre ist das Ergebnis `offen`, keine Rechnung; vor dem 1. Jänner des Jahres sagt § 75 zum Beginn nichts: `offen`): `ja` bis zum 30. Juni (ab 1. Jänner); `nein` nach dem verschobenen Fristende; dazwischen `offen`, weil § 75 nicht sagt, ob § 33 Abs 2 AVG gilt. -/
 def antragRechtzeitig (k : Kalender) (jahr : Nat) (eingang : Tag) : Wertung :=
-  if eingang ≤ antragFristEndeOhneVerschiebung jahr then .ja
+  if jahr < 2000 || eingang < tagNr jahr 1 1 then .offen
+  else if eingang ≤ antragFristEndeOhneVerschiebung jahr then .ja
   else if eingang ≤ antragFristEnde k jahr then .offen
   else .nein
 
 /-- **Satz (Grenzfälle beidseitig, mit und ohne Verschiebung):** 2026: Der 30. Juni ist ein Dienstag; der Antrag am 30. 6. ist rechtzeitig, am 1. 7. nicht.
-    2029: Der 30. Juni ist ein Samstag, das Fristende rückt auf Montag, 2. 7. 2029; bis 30. 6. ist der Antrag rechtzeitig, am 1. und 2. 7. offen, am 3. 7. nicht. -/
+    2029: Der 30. Juni ist ein Samstag, das Fristende rückt auf Montag, 2. 7. 2029; bis 30. 6. ist der Antrag rechtzeitig, am 1. und 2. 7. offen, am 3. 7. nicht. Vor dem 1. Jänner des Jahres (31. 12. 2025) und für Jahre vor 2000 `offen`. -/
 theorem antrag_frist_beispiele :
     antragFristEnde kalender2026 2026 = tagNr 2026 6 30 ∧ antragRechtzeitig kalender2026 2026 (tagNr 2026 6 30) = .ja ∧
     antragRechtzeitig kalender2026 2026 (tagNr 2026 7 1) = .nein ∧
     antragFristEnde kalender2026 2029 = tagNr 2029 7 2 ∧ antragRechtzeitig kalender2026 2029 (tagNr 2029 6 30) = .ja ∧
     antragRechtzeitig kalender2026 2029 (tagNr 2029 7 1) = .offen ∧ antragRechtzeitig kalender2026 2029 (tagNr 2029 7 2) = .offen ∧
-    antragRechtzeitig kalender2026 2029 (tagNr 2029 7 3) = .nein := by
+    antragRechtzeitig kalender2026 2029 (tagNr 2029 7 3) = .nein ∧
+    antragRechtzeitig kalender2026 2026 (tagNr 2025 12 31) = .offen ∧ antragRechtzeitig kalender2026 2026 (tagNr 2026 1 1) = .ja ∧
+    antragRechtzeitig kalender2026 1999 (tagNr 2000 1 1) = .offen ∧ antragRechtzeitig kalender2026 2000 (tagNr 2000 1 1) = .ja := by
   decide +kernel
 
 /-- § 75 Satz 2 AlVG: Einem solchen Antrag hat der Versicherungsträger mit Wirkung von dem auf den Antrag folgenden Monatsersten stattzugeben: der Erste des
