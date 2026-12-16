@@ -1,0 +1,21 @@
+# Abweichungen im RIS
+
+*Inoffiziell, keine Rechtsauskunft.*
+
+Authentisch kundgemacht ist Bundesrecht im **Bundesgesetzblatt** (BGBl), seit 2004 elektronisch im RIS. Das Projekt liest
+aber meist den Text aus „Bundesrecht konsolidiert“, der Datenbank im RIS, die Gesetze und Verordnungen in der jeweils
+geltenden Fassung aufbereitet. Diese Seite sammelt Stellen, an denen dieser Text vom authentischen Bundesgesetzblatt abweicht:
+ein fehlender Wert in einer Tabelle, ein Tippfehler, ein falscher Kurztitel, eine Verordnung, die im konsolidierten Bestand fehlt.
+Jede hat eine Unterseite mit dem Text im RIS, dem Text im Bundesgesetzblatt und dem Beleg.
+
+Anders als bei den [Fehlern im Gesetz](fehler.html) ist hier das Recht selbst in Ordnung: Der Fehler liegt in der Aufbereitung.
+
+<!-- RIS_ABWEICHUNGEN -->
+
+## Was hier steht und was nicht
+
+* **Aufgenommen** wird nur, was am authentischen Bundesgesetzblatt nachgeprüft ist (PDF, Ausgabe und Nummer auf der Unterseite).
+* **Nicht aufgenommen** werden bloße Formatfragen ohne Folgen für den Inhalt (doppelte Leerzeichen, Zeilenumbrüche, die
+  Reihenfolge von Unterschrift und Tabelle), solange alle Werte richtig zugeordnet bleiben.
+* Die Funde stammen vor allem aus den [kleinen Vorschriften](gesetze/gruppen.html): Dort liest ein Erzeuger hunderte gleich
+  gebaute Verordnungen, und was nicht ins Schema passt, fällt auf.

@@ -176,7 +176,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+        "AustrianLawLean/LMSVG/Strafrahmen.lean",
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
       ],
       "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
     },
@@ -254,6 +255,20 @@
         "AustrianLawLean/EMRK/Doppelbestrafung.lean"
       ],
       "notiz": "Zusammentreffen mehrerer strafbarer Handlungen"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40095487",
+      "hash": "sha256:3ea9b37a3ab5fa90b4972645f321ae160a0a85801ad6375fc2c484f978241c52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
+      ],
+      "notiz": "nur Abs 1 (Strafart und Strafsatz richten sich nach den Verwaltungsvorschriften) zitiert"
     }
   ],
   "judikatur": [

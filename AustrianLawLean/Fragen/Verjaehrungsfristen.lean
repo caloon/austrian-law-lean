@@ -23,7 +23,7 @@ theorem frage_ursache_unbekannt :
                   schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
                   schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
                   ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
-                  geburt := none, hindernis := .keines } (tagNr 2026 11 20) = .ja := by
+                  geburt := .volljaehrig, hindernis := .keines } (tagNr 2026 11 20) = .ja := by
   decide
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.ABGB.VerjaehrungHemmung in
@@ -65,7 +65,7 @@ open AustrianLawLean.ABGB.VerjaehrungSchadenersatz AustrianLawLean.AVG.Fristen i
     endet am 1. Mai 2049. -/
 theorem frage_kind_vorsatztat :
     rechtzeitig { handlung := ⟨2003, 3, 10⟩, schadenseintritt := ⟨2003, 3, 10⟩, vorsatzstraftat := true,
-                  geburt := some ⟨2001, 5, 1⟩, hindernis := .keines } (tagNr 2045 6 1) = .ja := by
+                  geburt := .geborenAm ⟨2001, 5, 1⟩, hindernis := .keines } (tagNr 2045 6 1) = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Verjaehrungsfristen

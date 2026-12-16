@@ -264,10 +264,10 @@ theorem zustellung_am_bereithaltungstag (t : Tag) : zustellungElektronisch (some
 /-- Befund (§ 36 Abs 4 gegen § 26 Abs 2): Wird ein Dokument am Tag `u` elektronisch bereitgehalten (oder an die
     Adresse gesandt) und am selben Tag `u` physisch der Post übergeben, gilt es elektronisch nie später als
     physisch ohne Zustellnachweis. -/
-theorem elektronisch_nie_spaeter_als_physisch (w : Tag → Bool) (u t : Tag)
-    (h : zustellungOhneNachweis w u = .zugestellt t) :
+theorem elektronisch_nie_spaeter_als_physisch (w : Tag → Bool) (u : Tag) (r : Rueckkehr) (t : Tag)
+    (h : zustellungOhneNachweis w u r = .zugestellt t) :
     zustellungElektronisch (some u) = .zugestellt u ∧ u ≤ t :=
-  ⟨rfl, ohne_nachweis_nie_vor_uebergabe w u t h⟩
+  ⟨rfl, ohne_nachweis_nie_vor_uebergabe w u r t h⟩
 
 /-- Beispiel (Rechtsprechung, VwGH Ra 2020/22/0102 L04 und Fr 2023/18/0014): Das Dokument langt am Montag 7. Dezember
     2026 elektronisch ein und gilt an diesem Tag als zugestellt. Hatte die Zustellung einen Mangel (nicht
