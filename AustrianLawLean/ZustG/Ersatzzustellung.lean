@@ -63,6 +63,7 @@ Abfragen am 14. 12. 2026: `ris.py judikatur "ZustG §16" --gericht Vwgh` (160 Tr
 * **Annahmebereitschaft allein genügt nicht (`annahmebereitschaft_ersetzt_nichts`), im gemeinsamen Haushalt ist sie nicht nötig (`haushalt_ohne_annahmebereitschaft`).**
 * **Eigene Hände (`eigene_haende_nie`).**
 * **Abwesenheit (`rueckkehr_nie_frueher`, `ersatzzustellung_beispiele`):** Die Zustellung wird nie früher als am Tag nach der Rückkehr wirksam und nie vor der Übernahme.
+  Dauert die Abwesenheit an, ist die zulässige Ersatzzustellung noch nicht bewirkt (`andauernd_noch_nicht_zugestellt`).
 * **Unzulässige Ersatzzustellung und Heilung (`unzulaessige_ersatzzustellung_heilung_beispiel`):** Eine unzulässige Ersatzzustellung bleibt unwirksam, bis das Original dem Empfänger festgestellt zukommt; dann gilt sie an
   diesem Tag als bewirkt (`ZustG.Grundsaetze.mitHeilung`).
 
@@ -82,7 +83,7 @@ Zusatz, an welchem Tag das Dokument behoben werden könnte). (3) Die Zustellungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14, 15, 16 ZustG (Ersatzzustellung, Ersatzempfänger), § 13, § 21, VwGH Ra 2025/22/0068 | `zulaessig_gdw`, `eigene_haende_nie`, `massstaebe_weichen_ab_gdw`, `rueckkehr_nie_frueher`
+-- Modultabelle: §§ 14, 15, 16 ZustG (Ersatzzustellung, Ersatzempfänger), § 13, § 21, VwGH Ra 2025/22/0068 | `zulaessig_gdw`, `eigene_haende_nie`, `massstaebe_weichen_ab_gdw`, `rueckkehr_nie_frueher`, `andauernd_noch_nicht_zugestellt`
 
 namespace AustrianLawLean.ZustG.Ersatzzustellung
 

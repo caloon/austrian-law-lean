@@ -24,7 +24,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 159 Abs 1 nimmt Ansprüche aus, die gegen die Gesellschaft „einer kürzeren Verjährung“ unterliegen. Ob dann nur die kürzere Dauer gilt (gerechnet ab dem Beginn nach Abs 2 und 3) oder die kürzere Verjährung samt ihrem eigenen Beginn (dem gegen die Gesellschaft), sagt der Wortlaut nicht. Das Modell rechnet beide Lesarten und gibt dazwischen `offen` (`endeDerVerjaehrung`).
+* § 159 Abs 1 nimmt Ansprüche aus, die gegen die Gesellschaft „einer kürzeren Verjährung“ unterliegen. Ob dann nur die kürzere Dauer gilt (gerechnet ab dem Beginn nach Abs 2 und 3) oder die kürzere Verjährung samt ihrem eigenen Beginn (dem gegen die Gesellschaft), sagt der Wortlaut nicht. Das Modell rechnet beide Lesarten und gibt dazwischen `offen` (`endeDerVerjaehrung`). Ohne bekannten Beginn gegen die Gesellschaft (`beginnGegenGesellschaft = none`, kürzere Frist) ist das Ende unbestimmt (`none`) und `verjaehrt` durchgängig `offen` (`ohne_beginn_gegen_gesellschaft_offen`).
+* Offen ist auch, ob die fünf Jahre ab Eintragung oder Fälligkeit (§ 159 Abs 1) bei der kürzeren Verjährung mit eigenem Beginn (erste Lesart) eine absolute Obergrenze bilden. Das Modell deckelt nicht; wäre es so, stünde nach Ablauf der fünf Jahre sicher `ja`.
 * § 159 Abs 3 lässt die Verjährung „mit dem Zeitpunkt der Fälligkeit“ beginnen, Abs 2 „mit dem Ende des Tages“ der Eintragung. Innerhalb desselben Kalendertags ergibt sich kein verschiedenes Fristende (die Frist von fünf Jahren endet mit Ablauf des Tages, der durch seine Zahl dem Tag des Ereignisses entspricht, § 902 Abs 2 ABGB); das Modell rechnet daher mit Kalendertagen und unterscheidet nicht nach der Uhrzeit.
 * Ob eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, auf den nächsten Werktag verschoben wird (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), ist für Verjährungsfristen nicht entschieden; das Modell rechnet beide Lesarten mit `OGGesellschafterpflichten.verjaehrungsende` (Karfreitag offen) und gibt dazwischen `offen`, wie das OG-Modul zu § 113.
 * § 159 Abs 4 spricht von der „Unterbrechung der Verjährung“; das Modell führt, wer von ihr erfasst wird (`unterbrechungWirktGegenueber`), nicht die Voraussetzungen der Unterbrechung selbst.
@@ -56,7 +57,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 159 UGB (zeitliche Begrenzung der Gesellschafterhaftung) | `nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`, `grenzfall_spaete_faelligkeit`, `grenzfall_wochenende`, `lesarten_kuerzere_frist`, `nicht_kuerzer`
+-- Modultabelle: § 159 UGB (zeitliche Begrenzung der Gesellschafterhaftung) | `nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`, `grenzfall_spaete_faelligkeit`, `grenzfall_wochenende`, `lesarten_kuerzere_frist`, `ohne_beginn_gegen_gesellschaft_offen`, `nicht_kuerzer`
 
 namespace AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
 

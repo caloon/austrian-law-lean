@@ -109,6 +109,8 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
   3 Euro (jeder echte Betrag) übersteigt kein Vorschuss, gleich nach welchem Grund, den Höchstbetrag;
   der Titelvorschuss ist außerdem nie höher als der Titel und nie höher als der gesetzliche Unterhalt
   (`titelvorschuss_hoechstens_titel`, `titelvorschuss_hoechstens_gesetzlich`).
+* **Fehlende Obergrenze (`vorschuss_none_gdw`):** Bei § 4 Z 4 ohne begehrte oder vereinbarte Höhe liefert `vorschuss`
+  `none`, sonst immer `some`; die Aussage „nie über dem Höchstbetrag“ gilt für jeden bestimmten Vorschuss.
 * **Titel über dem Höchstbetrag (`titel_ueber_hoechstbetrag`):** Ein Titel von 900 Euro ergibt 2026 nur
   855,16 Euro Vorschuss; die Differenz bleibt Unterhaltsforderung gegen den Schuldner.
 * **Eigene Einkünfte (`eigene_einkuenfte_senken_sondervorschuss`):** Bei den Gründen § 4 Z 2 bis 4
@@ -149,7 +151,7 @@ im Einzelnen bemisst, ist nicht entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 8, 18, 22, 24, 26 bis 29 UVG, § 293 ASVG, OGH RS0042675, RS0076314 | `staffel_monoton_im_alter`, `vorschuss_le_hoechstbetrag`, `verteile27_vorrang_laufender`
+-- Modultabelle: §§ 5 bis 8, 18, 22, 24, 26 bis 29 UVG, § 293 ASVG, OGH RS0042675, RS0076314 | `staffel_monoton_im_alter`, `vorschuss_le_hoechstbetrag`, `vorschuss_none_gdw`, `verteile27_vorrang_laufender`
 
 namespace AustrianLawLean.UVG.Hoehe
 

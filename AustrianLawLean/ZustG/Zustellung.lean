@@ -77,6 +77,8 @@ Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten
   am Montag, Dienstag oder Mittwoch gilt am Donnerstag, Freitag bzw. Samstag, am Donnerstag am Montag,
   am Freitag am Dienstag, am Samstag am Mittwoch, am Sonntag am Mittwoch. Übergabe am Freitag
   11. Dezember 2026 gilt am Dienstag 15. Dezember (Samstag 12. Dezember zählt mit).
+  Kehrt der abwesende Empfänger nicht zurück (`Rueckkehr.andauernd`), ist auch sie noch nicht bewirkt
+  (`ohne_nachweis_andauernd_noch_nicht_zugestellt`).
 * **Eigene Hände (`eigene_haende_kein_ersatzempfaenger`):** Kein Ersatzempfänger; bei der Zustellung ohne
   Nachweis (§ 26) gibt es keine Ersatzzustellung, das Modell sagt `none`.
 
@@ -147,7 +149,7 @@ wurden hier nicht gelesen (nicht abrufbar). Das Modell bleibt bei der Lesart ohn
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 21, 22, 26 ZustG, VwGH Ra 2026/19/0315 | `hinterlegung_beginnt_am_ersten_tag`, `hinterlegung_ohne_verstaendigung_wirkungslos`, `rueckkehr_nie_frueher`, `ohne_nachweis_wochentage`
+-- Modultabelle: §§ 17, 21, 22, 26 ZustG, VwGH Ra 2026/19/0315 | `hinterlegung_beginnt_am_ersten_tag`, `hinterlegung_ohne_verstaendigung_wirkungslos`, `rueckkehr_nie_frueher`, `ohne_nachweis_wochentage`, `ohne_nachweis_andauernd_noch_nicht_zugestellt`
 
 namespace AustrianLawLean.ZustG.Zustellung
 
