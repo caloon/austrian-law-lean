@@ -7307,7 +7307,8 @@
       "dokumentnummer": "NOR40280960",
       "dateien": [
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
       ],
       "bekannt": [
         "NOR40280961"
@@ -97505,6 +97506,345 @@
       "dateien": [
         "AustrianLawLean/VwGVG/ErkenntnisseBeschluesse.lean"
       ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40182272",
+      "hash": "sha256:71d8eb9e712dc8fbaa28add257d3f4abb27ad1cd9c38182ae94cb72251362282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Leistungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24e",
+      "dokumentnummer": "NOR40254088",
+      "hash": "sha256:4c5c958f7f8a6795b2046bfe93a1d9dc27c4b4904ee44566d555a3e14743ff8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Leistungsarten.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40213399",
+      "hash": "sha256:ffd5b8cb23b5188de47bfed645a1470c6c1207d3f607e70c645edff325237f40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40254079",
+      "hash": "sha256:23b8138bba81859d846bb166f5ee24469a29326425a24ccf8c9d8ec6e00820d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40182276",
+      "hash": "sha256:9fe83cd7558f43c0784949e201e6f449fb61f0019f1b3ccee3720452fd2cef67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40182307",
+      "hash": "sha256:e2035693f0d10a7db2090dce7f0340248b17cf477062f7920b43bf28c49f731a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40182280",
+      "hash": "sha256:12ca0716a55891dd2cd3ac39452e4e2fa5aad658bb95ce71292917ff07db9f1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5d",
+      "dokumentnummer": "NOR40182308",
+      "hash": "sha256:3a9ac0c95080a93c8e76415551c2e54efd4121546faec48bae24ddce40181d1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/GleichzeitigerBezug.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254086",
+      "hash": "sha256:e6f01a6a705f565d1e8ebc93f79f73c5922ece2ed429db26e58d3428525a212d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ElternKindPass.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24c",
+      "dokumentnummer": "NOR40255889",
+      "hash": "sha256:e5ca63587745320c5872bdb080f206628af946699ccf811b208299851a390bde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ElternKindPass.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40182283",
+      "hash": "sha256:2a8b6235970a8f7416e1a14214325cea3805d8bef4f1e93553f3a696d4d54d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MassgeblicheEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40111561",
+      "hash": "sha256:eaa417e5e93a551cbb03187a4743068256d6a667398f4c264541d8d90b516489",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MassgeblicheEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40247572",
+      "hash": "sha256:1822f84cbe00b22e79e7ed28ce24f0c2135f3e11be807dd02e39d6a9a7a27efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MassgeblicheEinkuenfte.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40268782",
+      "hash": "sha256:9de58adf9d600201a9194b6b03ea0b3c620d5d72e851ec24e8ce06098f187211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40111563",
+      "hash": "sha256:7658e6c334a504314a6bc01222246edb2cb585b2af209853a6c6a6efce8bc4c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40111564",
+      "hash": "sha256:cdf55ca5e1fc9caa07174e97a2924c65134ca4369e4e2d45064584c6941a5a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40249542",
+      "hash": "sha256:a55bfd4a2dd0c84d956393392110bceccedd3bab6a037756b2ef3474781b6e90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40111566",
+      "hash": "sha256:f4cd2fe0b6613b22e4c02c0a995f16389e89ac9c526c06b54e10a9e1f86bd332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40182286",
+      "hash": "sha256:00aa2e601237f5098c94e2f1f2b4ab9fd1dd998206ad982b8bcebf7f2159b8f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40111568",
+      "hash": "sha256:c815c1a637b1119472e0c66caf8c7335d987b6b4b4aac7912703e1ed25c31429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Verstaendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40021467",
+      "hash": "sha256:febf6b29f46cae34e8b2940f168aae17adf2f576bd21025957120f37a64fba95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Verstaendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40021468",
+      "hash": "sha256:4421d73994ae85e27593236bef7b18f39040b4fb0bd59452f18ce274ed3da0bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Verstaendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40210508",
+      "hash": "sha256:71a2589c5750bf38388ce9775df6806feeaf48835a1f95db84df563f9d6fc6ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40182292",
+      "hash": "sha256:74f18c0fb1875b42950d9c65d97b680656ff260e219de1260065d50f79ba33f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40182293",
+      "hash": "sha256:26d8ba0e7298fe34bbdd132d6a572986529a26b99954b882a38afcca2b2d2238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30001602",
+      "hash": "sha256:d88cfe97e0460aa714ed07470225275fc4ce8dcf891539ca892b0b64acb68119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR30001602 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     }
   ],
   "judikatur": [
