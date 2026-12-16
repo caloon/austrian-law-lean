@@ -119,9 +119,10 @@ const allgemein = defineCollection({
     rechtsstand: z.string(),
     menue: z.array(z.object({
       titel: z.string(),
-      // `unter`: optionales Untermenü (dritte Ebene), im Kopf seitlich aufklappend
+      // `unter`: optionales Untermenü (dritte Ebene), im Kopf seitlich aufklappend; `trenner`: Strich nach dem Eintrag
       eintraege: z.array(z.object({ ziel: z.string(), name: z.string(),
-                                    unter: z.array(z.object({ ziel: z.string(), name: z.string() })).optional() })),
+                                    unter: z.array(z.object({ ziel: z.string(), name: z.string(),
+                                                              trenner: z.boolean().optional() })).optional() })),
     })),
   }),
 });
