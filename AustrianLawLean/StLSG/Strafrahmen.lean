@@ -25,8 +25,8 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 
 ## Befunde
 
-* `stmk_ess_nur_vstg`: Außer dem Jugendlichen-Fall nennt das Landesgesetz keine Ersatzfreiheitsstrafe;
-  dort gilt § 16 Abs 2 VStG mit zwei Wochen. Das ist eine Anwendung des Bundesrechts (siehe Rahmen).
+* `stmk_ess_nur_vstg`: Das Landesgesetz nennt keine Ersatzfreiheitsstrafe; in allen Zeilen außer dem Jugendlichen-Fall
+  gilt deshalb § 16 Abs 2 VStG mit zwei Wochen (beim Jugendlichen ist sie verboten). Das ist eine Anwendung des Bundesrechts (siehe Rahmen).
 * `stmk_jugend_keine_ersatzfreiheit`: Wer als Jugendlicher die soziale Leistung nicht erbringt, bekommt
   höchstens 218 Euro und keine Ersatzfreiheitsstrafe.
 * `stmk_ess_zulaessig`: Jeder Strafrahmen des StLSG liegt innerhalb von § 16 Abs 2 VStG.
@@ -74,8 +74,9 @@ def strafrahmen : Tatbestand → Strafrahmen
 def geldstrafeZulaessig (t : Tatbestand) (betrag : Nat) : Bool :=
   decide (betrag ≤ (strafrahmen t).geldstrafeEuro)
 
-/-- Befund: Das Landesgesetz regelt die Ersatzfreiheitsstrafe genau außer beim Jugendlichen-Fall nicht
-(dort gilt § 16 Abs 2 VStG, zwei Wochen; siehe `Ersatz.hoechstWochen_nichtBestimmt`). -/
+/-- Befund: Das Landesgesetz regelt die Ersatzfreiheitsstrafe nur beim Jugendlichen-Fall (Verbot), sonst nicht
+(in den übrigen Zeilen gilt § 16 Abs 2 VStG, zwei Wochen; siehe `Ersatz.hoechstWochen_nichtBestimmt`; beim
+Jugendlichen ist sie verboten). -/
 theorem stmk_ess_nur_vstg : ∀ t : Tatbestand,
     (strafrahmen t).ersatz = .nichtBestimmt ↔ t ≠ .jugendlicherOhneLeistung := by
   intro t; cases t <;> decide

@@ -56,7 +56,8 @@ open AustrianLawLean.Landespolizeistrafrecht.Rahmen
 inductive Tatbestand where
   /-- § 10 Abs 1 lit a: §§ 1 und 3. -/
   | paragraph1und3
-  /-- § 10 Abs 1 lit b: § 1a Abs 1, 3 und 4 sowie § 2 Abs 2 (Bettelei). -/
+  /-- § 10 Abs 1 lit b: § 1a Abs 1, 3 und 4 (Bettelei) sowie § 2 Abs 2 (Widersetzen gegen die Wegweisung durch
+Zwangsanwendung; das ist kein Betteln). Der Name `bettelei` bezeichnet die ganze Gruppe der lit b. -/
   | bettelei
   /-- § 10 Abs 1 lit c: § 1a Abs 2 (Veranlassen oder Organisieren des Bettelns). -/
   | betteleiVeranlassen

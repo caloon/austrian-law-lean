@@ -24,7 +24,8 @@ Strafbestimmung des Oö. Polizeistrafgesetzes (VwGH 2002/09/0156 betrifft §§ 5
 
 * `essZulaessig_wochen_iff`: Eine Ersatzfreiheitsstrafe von `n` Wochen ist genau dann zulässig, wenn
   `n ≤ 6`; die Grenze liegt bei sechs Wochen, bei sieben nicht mehr.
-* `Ersatz.hoechstWochen_nichtBestimmt`: Ohne Regelung im Landesgesetz sind es zwei Wochen (ausgewiesen).
+* `Ersatz.hoechstWochen_nichtBestimmt`: Ohne Regelung im Landesgesetz sind es zwei Wochen (ausgewiesen, unter der Annahme, dass § 16 Abs 2 VStG
+  auf diese Landesverwaltungsübertretungen anzuwenden ist; im Modell nicht geprüft).
 
 ## Nicht modelliert
 
