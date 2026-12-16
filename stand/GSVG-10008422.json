@@ -117,6 +117,20 @@
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "Anmerkung zur Höchstbeitragsgrundlage; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40248159",
+      "hash": "sha256:25e8b5498933424bc649deb19c990e7f4e3630ff9914a71fc9c4ced48a1f7bb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "notiz": "nur Abs 9 Satz 1 zitiert",
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
+      ]
     }
   ],
   "judikatur": [
