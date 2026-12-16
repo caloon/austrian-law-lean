@@ -6,12 +6,12 @@ type Stimme = 'j' | 'n' | '';
 interface Wohnung { anteil: number; stimme: Stimme; top: number; knopf: HTMLButtonElement }
 
 export function einrichten(um: HTMLElement): void {
-  // Ein Zinshaus mit vier Stockwerken zu je fünf Wohnungen (von unten: Top 1 bis 20) und einer 21. Wohnung unter dem Dach (Top 21).
+  // Ein Zinshaus mit vier Stockwerken zu je fünf Wohnungen (von unten: Top 1 bis 20) und der größten, 21. Wohnung im Dachgeschoss (Top 21, ein Dreieck wie das Dach).
   // Die Breite eines Fensters ist der Anteil der Wohnung; die 21 Anteile ergeben zusammen G = 1680.
   const stockwerke: [number, Stimme][][] = [
-    [[130, 'j'], [70, ''], [40, 'j'], [85, ''], [95, 'j']], [[60, 'n'], [120, 'n'], [45, ''], [75, ''], [65, '']],
-    [[105, 'j'], [70, ''], [90, 'j'], [120, ''], [55, '']], [[100, 'j'], [85, ''], [110, ''], [80, 'j'], [50, 'n']]];
-  const dachwohnung: [number, Stimme] = [30, ''];
+    [[80, 'j'], [70, ''], [40, 'j'], [85, ''], [95, 'j']], [[60, 'n'], [95, 'n'], [45, ''], [75, ''], [65, '']],
+    [[105, 'j'], [70, ''], [90, 'j'], [95, ''], [55, '']], [[100, 'j'], [85, ''], [110, ''], [80, 'j'], [50, 'n']]];
+  const dachwohnung: [number, Stimme] = [130, ''];
   const wohnungen: Wohnung[] = [], G = 1680;
   const worte = { j: 'Ja', n: 'Nein', '': 'Enthaltung' }, weiter: Record<Stimme, Stimme> = { j: 'n', n: '', '': 'j' };
   const klasse = { j: 'ja', n: 'nein', '': '' };

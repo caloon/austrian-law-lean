@@ -1,4 +1,5 @@
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
+import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
 
 /-!
@@ -59,6 +60,40 @@ open TourismusAbg.Tourismusbeitrag in
     **Antwort:** Ja: Der Satz von 0,29 bis 0,32 Promille ergäbe unter 4 Euro, die Abgabe beträgt aber mindestens 16,35 Euro (§ 6 Abs 1 K-TAG, unabhängig von der Gruppe). Die Zuordnung deines Berufs zur Abgabegruppe wurde nicht gelesen. -/
 theorem frage_kaernten_mindestens :
     ktagBeitrag 7 0 1000000 = 1635 ∧ ktagBeitrag 7 2 1000000 = 1635 := by
+  decide
+
+/-! ## Letzter Tag des Jahres des 15. Geburtstags: Tirol und Niederösterreich -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Mein Kind ist am 1. Jänner 2011 geboren und übernachtet zu Silvester 2026 (31. Dezember) in einer Pension (Annahme: kein Hauptwohnsitz in der Gemeinde, kein Befreiungsgrund). Ist es in Tirol von der Aufenthaltsabgabe befreit?
+    **Antwort:** Ja (Tirol rechnet die Altersbefreiung bis zum Ende des Kalenderjahres, am 31. Dezember 2026 ist das Kind 15 Jahre und 364 Tage alt, der 15. Geburtstag war der 1. Jänner 2026): Tirol befreit Nächtigungen „bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden“, hier 2026. In Niederösterreich (Befreiung „bis zum vollendeten 15. Lebensjahr“, nach der Lesart des Modells: noch nicht 15 Jahre alt) wäre es am 31. Dezember 2026 mit genau 15 Jahren nicht mehr befreit.
+    Die Tiroler Grenze ist nie strenger als die niederösterreichische (`TourismusAbg.NaechtigungsabgabeAllaussagen.kalenderjahr_nie_strenger`). Die Lesart der niederösterreichischen Grenze ist nicht durch eine Entscheidung belegt. -/
+theorem frage_silvester_tirol_noe :
+    altersBefreit (abgabe .tirol).altersgrenze ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = true ∧
+    altersBefreit (abgabe .niederoesterreich).altersgrenze ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = false := by
+  decide
+
+/-! ## Gemeindesatz in Salzburg -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Darf eine Salzburger Gemeinde ohne Tourismusverband im Jänner 2027 eine allgemeine Nächtigungsabgabe von 0,60 Euro je Nacht festsetzen?
+    **Antwort:** Nein: Der Höchstbetrag beträgt ab 1. Oktober 2026 3,50 Euro, und „20 % des in Betracht kommenden Höchstbetrages dürfen nicht unterschritten werden“, also mindestens 0,70 Euro. Bis 30. September 2026 waren 0,60 Euro zulässig (Untergrenze 20 % von 3,00 Euro).
+    Das gilt nach dem Höchstbetrag im Gesetz; wie sich dazu die Verordnung LGBl. Nr. 83/2023 (1,95 Euro) verhält, ist ungeklärt (nach ihr wären 0,60 Euro erlaubt). Dazu kommt der Mobilitätsbeitrag von 0,50 Euro je Nächtigung (ab 1. Mai 2027 1,10 Euro). -/
+theorem frage_salzburg_untergrenze :
+    betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 60) = .satzUnzulaessig ∧
+    betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 70) = .betrag 70 50 ∧
+    betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 60) = .betrag 60 50 := by
+  decide
+
+/-! ## Eine Familie in Tirol -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Zwei Erwachsene und ein achtjähriges Kind übernachten im Februar 2027 drei Nächte in einer Pension in Tirol (Annahme: kein Hauptwohnsitz in der Gemeinde, kein Befreiungsgrund). Zahlen sie insgesamt mehr als 15 Euro Aufenthaltsabgabe?
+    **Antwort:** Ja: 15,60 Euro. Das Kind ist befreit (Tirol: bis zum Ende des Kalenderjahres, in dem das 15. Lebensjahr vollendet wird), die zwei Erwachsenen zahlen je Nacht 2,60 Euro (Betrag im Gesetz, ohne Verordnung für das Gebiet des Tourismusverbandes; welche Verordnung gilt, wurde nicht gelesen; hebt eine Verordnung der Landesregierung für das Gebiet des Tourismusverbandes (§ 6 Abs 2) den Satz an, bis höchstens 5 Euro, ist der Betrag höher, die Antwort „mehr als 15 Euro“ bliebe wahr).
+    Die Abgabe für drei Nächte ist das Dreifache der Abgabe für eine Nacht (`TourismusAbg.NaechtigungsabgabeAllaussagen.summe_linear_in_naechten`). -/
+theorem frage_tirol_familie :
+    summe .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ 3
+      [⟨⟨1985, 1, 1⟩, false, none⟩, ⟨⟨1987, 1, 1⟩, false, none⟩, ⟨⟨2018, 9, 1⟩, false, none⟩] = some 1560 := by
   decide
 
 end AustrianLawLean.Fragen.Tourismusabgaben
