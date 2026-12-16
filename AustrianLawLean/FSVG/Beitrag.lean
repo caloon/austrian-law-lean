@@ -100,6 +100,8 @@ nach dem Regelpensionsalter) sind Eingabe (`abs6`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 8 FSVG (beide Fassungen von § 8), VwGH 2013/08/0264 | `selbst_hoeher_als_gsvg`, `anteile_summe_hoechstens_hoechst`, `teile_nie_mehr_als_ganzes`
+
 namespace AustrianLawLean.FSVG.Beitrag
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -106,6 +106,8 @@ die erste nach der Reihenfolge der Ziffern; ob eine Ausnahme zutrifft, ändert d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5, 5b FSVG, VwGH Ro 2014/08/0060, Ra 2022/08/0069 | `pv_ziviltechniker_oeffDienst_egal`, `pv_ausnahme_schlaegt_offen`, `pv_monoton_freiberuflich`
+
 namespace AustrianLawLean.FSVG.Pflichtversicherung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

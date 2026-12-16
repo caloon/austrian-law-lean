@@ -38,6 +38,8 @@ RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5, 6, 8 FSVG | `anna_beginn`, `ben_nicht_ausgenommen`
+
 namespace AustrianLawLean.Faelle.Wahlarztpraxis
 
 open AustrianLawLean.FSVG.Pflichtversicherung

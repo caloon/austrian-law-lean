@@ -86,6 +86,8 @@ in einem Betrag „nach seiner wirtschaftlichen Lage“ zumutbar ist, hat die Vo
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 20 FSVG | `haerte_zulaessig_gdw`, `rate_grenze`, `verzug_grenze`
+
 namespace AustrianLawLean.FSVG.Einkauf
 
 open AustrianLawLean.Grundlagen (Datum)

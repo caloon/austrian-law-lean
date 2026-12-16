@@ -1008,6 +1008,7 @@ import AustrianLawLean.Faelle.Vignette
 import AustrianLawLean.Faelle.Volksbegehren
 import AustrianLawLean.Faelle.Vorsorge
 import AustrianLawLean.Faelle.Waehlerevidenz
+import AustrianLawLean.Faelle.Wahlarztpraxis
 import AustrianLawLean.Faelle.Wallbox
 import AustrianLawLean.Faelle.Wanderblog
 import AustrianLawLean.Faelle.Wasserschaden
@@ -1154,6 +1155,7 @@ import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.Flugabgabe
+import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
@@ -1357,6 +1359,9 @@ import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.FSGGV.Zucker
+import AustrianLawLean.FSVG.Beitrag
+import AustrianLawLean.FSVG.Einkauf
+import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.Eintragung
 import AustrianLawLean.GBG.Rangordnung
 import AustrianLawLean.GebG.Eingaben
