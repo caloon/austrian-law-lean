@@ -46,6 +46,8 @@ Keine eigene Abfrage; die Aussagen folgen aus den Zahlen des Wortlauts und den D
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 2, 3, § 12a Abs 1 Z 3, 4, Abs 2, § 24 Abs 4 PKG (Ergänzung zu `PKG/Ertrag.lean`; Rechtsprechung dort) | `kein_fehlbetrag_gdw`, `fehlbetrag_mono_rendite`, `fehlbetrag_gdw_aufzinsung`, `zuschuss_ergaenzt_auf_garantie`, `wechsel_zulaessig_gdw`, `sollwert_vorhanden_gdw`
+
 namespace AustrianLawLean.PKG.ErtragAllaussagen
 
 open Grundlagen

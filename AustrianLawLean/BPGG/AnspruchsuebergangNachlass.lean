@@ -116,6 +116,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 61 M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14a, 15, 16, 17, 18a, 19 BPGG | `uebergang14a_beispiele`, `geltendmachungEnde_beispiele`, `uebergangSchadenersatz_beispiele`, `anrechnung_und_rest`
+
 namespace AustrianLawLean.BPGG.AnspruchsuebergangNachlass
 
 open AustrianLawLean.BPGG.Entscheidungstraeger (Verfahren nachVerfahren)

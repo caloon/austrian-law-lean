@@ -54,6 +54,8 @@ ABGB § 903 (`NOR12018627`), § 933 (`NOR40237220`), § 1489 (`NOR12019236`), §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.14: Wasserschaden, Sonntag, Vergleichsgespräche, §§ 903, 933, 1489 ABGB | `frist_ab_ursache`, `sonntag_rettet`, `vergleich_einrede_unwirksam`, `gewaehrleistung_verjaehrt`
+
 namespace AustrianLawLean.Faelle.Wasserschaden
 
 open ABGB.VerjaehrungSchadenersatz ABGB.VerjaehrungHemmung AVG.Fristen

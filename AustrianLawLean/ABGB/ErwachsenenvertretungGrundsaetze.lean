@@ -62,6 +62,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 239, 240, 241, 243, 244 ABGB, OGH RS0133505, RS0132528, RS0133935 | `erwachsenenvertreter_nur_ohne_unterstuetzung`, `entscheidungsfaehigkeit_unerheblich`, `grenze_fuenfzehn`, `liste_ueber_fuenfzehn_pruefung`, `lesarten_widerruf_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.ErwachsenenvertretungGrundsaetze
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung AustrianLawLean.ABGB.Erwachsenenschutz

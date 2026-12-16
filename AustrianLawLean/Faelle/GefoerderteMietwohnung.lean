@@ -50,6 +50,8 @@ Bewerbung und Einzug liegen im Jahr 2014; die Module bilden die Fassung ab 1. J√
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (ohne Nummer): gef√∂rderte Wiener Mietwohnung von Einzug bis Auszug (WWFSG) | `fall_beguenstigt`, `fall_laufzeit`, `fall_auszug`
+
 namespace AustrianLawLean.Faelle.GefoerderteMietwohnung
 
 open AustrianLawLean.Grundlagen (Datum)

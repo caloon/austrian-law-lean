@@ -87,6 +87,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 153, 153a, 153b, 153c, 153d, 153e StGB, OGH RS0094545, RS0094733, RS0094595, RS0130418, RS0105921, RS0094836, RS0094723, RS0094387 | `untreue_stufen`, `untreue_wissentlich`, `geschenkannahme_pruefung`, `foerderungsmissbrauch_stufen`
+
 namespace AustrianLawLean.StGB.Untreue
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

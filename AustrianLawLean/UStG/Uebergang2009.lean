@@ -43,6 +43,8 @@ Letzter Lauf (`tools/mutiere.py`): 55 Mutanten, 55 gültig, 55 getötet, 0 über
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 79 BGBl. I Nr. 135/2009 (UStG 1994) | `ustg_art29_beidseitig`, `neunzehn_artikel`, `anwendung_faelle`
+
 namespace AustrianLawLean.UStG.Uebergang2009
 
 open AustrianLawLean.Grundlagen

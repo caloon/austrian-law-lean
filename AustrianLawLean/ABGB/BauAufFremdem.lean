@@ -81,6 +81,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 417 bis 420 ABGB (Bau mit fremden Materialien, Bau auf fremdem Grund, Saat und Pflanzen), OGH RS0011088, RS0009865, RS0015108, RS0103701, RS0011090, RS0131338 | `gebaeude_folgt_dem_boden`, `redlich_gemeiner_preis`, `redlich_gdw`, `anwendbar418_gdw`, `lesarten418_satz3_weichen_ab_gdw`, `lesarten418_gebaeude_weichen_ab_gdw`, `anspruch_nur_gegen_bauf`, `lesarten420_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.BauAufFremdem
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

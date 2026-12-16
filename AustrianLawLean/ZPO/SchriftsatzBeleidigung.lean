@@ -64,6 +64,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 86 (41 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 86, 86a ZPO | `ordnungsstrafeGegen_monoton`, `zurueckweisung_ohne_versuch_nicht_offen`, `ohne_verbesserung_beispiele`
+
 namespace AustrianLawLean.ZPO.SchriftsatzBeleidigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

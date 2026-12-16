@@ -151,6 +151,8 @@ dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Nivea
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 19, 20, 22, 23, 25, 27 SchUG | `zwei_nicht_genuegend_nie`, `konferenz_hilft_nur`, `vorjahr_nicht_genuegend_verhindert`, `berechtigung_bleibt`, `fruehwarnung_ohne_einfluss`
+
 namespace AustrianLawLean.SchUG.Aufsteigen
 
 /-! ## Noten (§ 18 Abs 2) -/

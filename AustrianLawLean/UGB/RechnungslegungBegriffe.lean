@@ -79,6 +79,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 189a (1 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 189a UGB (Begriffsbestimmungen des Dritten Buchs), OGH RS0134442 | `oeffentliches_interesse_lit_a`, `oeffentliches_interesse_lit_b_ausnahme`, `oeffentliches_interesse_gross`, `beteiligung_schwelle_20_prozent`, `assoziiert_schwelle`, `zeitwert_stufen`
+
 namespace AustrianLawLean.UGB.RechnungslegungBegriffe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

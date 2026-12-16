@@ -78,6 +78,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73 (46 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 73 ZPO, OGH RS0123515, RS0123690 | `fristbeginn_nie_vor_ereignis`, `frist_ende_sonntag`, `unzulaessig_wortlaut_und_rechtsprechung`, `nach_bestellung_wortlaut_und_rechtsprechung`
+
 namespace AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

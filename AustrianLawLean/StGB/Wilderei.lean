@@ -50,6 +50,8 @@ Keine. Keine Rechtsprechung zu diesen Paragraphen gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 139, 140 StGB | `verfolgung139_unabhaengig_vom_tatbestand`, `rahmen140_immer_verbrechen`, `gewaltWilderer_folge`, `gewaltWilderer_ohne_beuteabsicht`
+
 namespace AustrianLawLean.StGB.Wilderei
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

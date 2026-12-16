@@ -78,6 +78,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 36, § 37, § 37a, § 37b (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 36, 37, 37a, 37b KBGG | `katalog_zwoelf`, `rechtslage_beispiele`, `loeschung_grenzen`
+
 namespace AustrianLawLean.KBGG.KinderbetreuungsgeldDatenbank
 
 open AustrianLawLean.Grundlagen

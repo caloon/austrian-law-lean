@@ -67,6 +67,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 317 bis 325 ABGB, OGH RS0010151, RS0010155, RS0010162, RS0010164, RS0010160 | `titelMoeglich`, `ueberlassung_nur_rechtmaessiger`, `nie_eigenmaechtig`, `eintragung_noetig`, `buch_ausschliesslich`, `lesarten_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.BesitzTitel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

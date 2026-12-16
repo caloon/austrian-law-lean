@@ -48,6 +48,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1313, 1314, 1316, 1317 ABGB, OGH RS0028394, RS0134037, RS0134038, RS0016312, RS0009102, RS0022392 | `regel1313_gdw`, `rueckersatz_gdw`, `haftet1314_gdw`, `haftet1316_gdw`, `unentgeltlich_kein_gast`
+
 namespace AustrianLawLean.ABGB.HaftungFremdeHandlungen
 
 /-! ## Fremde Handlungen und Rückersatz (§ 1313 ABGB) -/

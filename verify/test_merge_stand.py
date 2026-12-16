@@ -328,7 +328,7 @@ class GitMergeTest(unittest.TestCase):
         sh(r, "git", "commit", "-q", "-m", "Basis ohne Treiber")
         sh(r, "git", "branch", "alt")   # alter Paket-Branch: weder .gitattributes noch tools/merge_stand.py
         (r / "tools").mkdir()
-        for f in ("merge_stand.py", "git_einrichten.sh"):
+        for f in ("merge_stand.py", "git_einrichten.sh", "module_erzeugen.py"):
             shutil.copy(ROOT / "tools" / f, r / "tools" / f)
         shutil.copy(ROOT / ".gitattributes", r / ".gitattributes")
         sh(r, "git", "add", "-A")
@@ -366,7 +366,8 @@ class GitMergeTest(unittest.TestCase):
         attr.parent.mkdir(parents=True, exist_ok=True)
         attr.write_text("*.bin binary", encoding="utf-8")            # ohne Zeilenumbruch am Ende
         sh(r, "sh", "tools/git_einrichten.sh")
-        self.assertEqual(attr.read_text(encoding="utf-8"), "*.bin binary\nstand/*.json merge=stand\n")
+        self.assertEqual(attr.read_text(encoding="utf-8"), "*.bin binary\nstand/*.json merge=stand\n"
+                         "AustrianLawLean.lean merge=erzeugt\nsite/module.md merge=erzeugt\n")
         self.assertEqual(sh(r, "git", "check-attr", "merge", "--", DATEI).stdout.strip(), f"{DATEI}: merge: stand")
         sh(r, "git", "config", "merge.stand.driver", "mein-treiber %O %A %B")
         e = sh(r, "sh", "tools/git_einrichten.sh", ok=False)

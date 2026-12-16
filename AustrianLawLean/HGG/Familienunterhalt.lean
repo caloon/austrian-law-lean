@@ -249,6 +249,8 @@ Modell nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23 bis 26, 29 bis 32, 35, 54 HGG 2001, VwGH Ra 2020/11/0191, 2012/11/0150 | `verspaetet_nach_antrag`, `viertes_kind_bringt_nichts`, `mehr_im_haushalt_nie_weniger`, `mehrkosten_lesarten`, `wkb_und_familienunterhalt`, `anspruch_offen_gdw`
+
 namespace AustrianLawLean.HGG.Familienunterhalt
 
 open Grundlagen

@@ -111,6 +111,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1072 bis 1079 ABGB, OGH RS0020189, RS0123235, RS0119205 | `lesarten_vorkaufsfall_weichen_ab`, `eintragung_verdinglicht`, `beweglich_bleibt_persoenlich`, `ohne_eintragung_persoenlich`, `abtretung_ausgeschlossen`
+
 namespace AustrianLawLean.ABGB.Vorkaufsrecht
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

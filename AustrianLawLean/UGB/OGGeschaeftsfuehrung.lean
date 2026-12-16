@@ -84,6 +84,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 73 Mutanten, 70 gültig, 6
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 114 bis 118 UGB (Geschäftsführung: Pflichten, Einzel- und Gesamtführung, Befugnis, Prokura, Entzug, Kündigung, Kontrollrecht), OGH RS0061757 | `og_fuehrung_geschaeftsfuehrer_beispiele`, `og_fuehrung_handlung_beispiele`, `befugnis_beispiele`, `prokura_beispiele`, `og_fuehrung_entzug_beispiele`, `og_fuehrung_kuendigung_beispiele`, `sachverstaendiger_beispiele`
+
 namespace AustrianLawLean.UGB.OGGeschaeftsfuehrung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

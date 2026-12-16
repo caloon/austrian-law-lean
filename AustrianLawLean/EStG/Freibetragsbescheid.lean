@@ -95,6 +95,8 @@ Die Rangfolge Verspätung vor zu geringem Betrag in `bescheidAbs3` ist durch `ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 63 bis 65 EStG 1988 (Freibetragsbescheid und Mitteilung) | `bescheid_monoton`, `abs3_monoton`, `keine_betraege_unter_90`
+
 namespace AustrianLawLean.EStG.Freibetragsbescheid
 
 open AustrianLawLean.Grundlagen

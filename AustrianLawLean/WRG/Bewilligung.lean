@@ -87,6 +87,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 21, 27 WRG (Befristung, Wiederverleihung, Erlöschen durch Unterbrechung), VwGH Ra 2024/07/0106 | `bewaesserung_kuerzer`, `befristung_bewaesserung_mono`, `befristung_grenzen`, `ohne_bestimmung_gilt_hoechstdauer`, `antragszeitpunkt_drei_ausgaenge`
+
 namespace AustrianLawLean.WRG.Bewilligung
 
 open AustrianLawLean.Grundlagen

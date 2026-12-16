@@ -210,6 +210,8 @@ nicht: Für Daten vor 2000 oder ein Ende vor dem Beginn ist das Ergebnis ohne Be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 11, 22 MeldeG, VwGH Ra 2023/10/0399, VwGH 98/02/0449 | `anmeldung_hoechstens_drei_tage_nach_einzug`, `ummeldung_abmeldung_mit_anmeldung`, `keiner_iff`, `eindeutig_ueberwiegt`, `laenger_bleibt_pflicht`, `pendeln_vor_zwei_monaten`, `wohnung_ohne_nachfrist`
+
 namespace AustrianLawLean.MeldeG.Meldepflicht
 
 /-! ## § 1: Wohnung und Hauptwohnsitz -/

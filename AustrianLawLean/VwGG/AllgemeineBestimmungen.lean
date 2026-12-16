@@ -183,6 +183,8 @@ Werkzeug `tools/mutiere.py` (am 16. Dezember 2026): 139 Mutanten, 129 gültig, 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21 bis 25a VwGG (Parteien, Eintritt, Vertretung, Einbringung und Anwaltspflicht, Ausfertigungen, Akteneinsicht, Revision: Beschlüsse, geringe Geldstrafen, Verzicht), OGH RS0130585 | `partei_beispiele`, `anwaltspflicht_beispiele`, `revisionNachAbs4_grenzen`, `abs4_schliesst_revision_art133_aus`, `verzicht_widerruf_grenzen`
+
 namespace AustrianLawLean.VwGG.AllgemeineBestimmungen
 
 open AustrianLawLean.Grundlagen

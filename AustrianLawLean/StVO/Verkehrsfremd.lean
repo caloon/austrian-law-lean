@@ -208,6 +208,8 @@ geprüft und ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 82, 83, 86, 99 Abs 3 lit d, Abs 4 lit c StVO, VfGH B203/78, B970/87, VwGH 88/02/0034, 92/02/0204, 2013/02/0249 | `rsp_enger_als_wortlaut`, `versammlung_nie_bewilligung82`, `politisch_aktuell_geringfuegig_frei`, `versammlung_ohne_anzeige_milder`, `strafrahmen86_milder`
+
 namespace AustrianLawLean.StVO.Verkehrsfremd
 
 open VersG.Begriff VersG.Anzeige

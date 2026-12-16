@@ -105,6 +105,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 8 AlVG | `versicherungen_tabelle`, `unfall_oder_pension_gibt_krankenversicherung`, `versicherungen_abs3_abs4`, `bereithalten_stunden`, `bereithalten_sonderfaelle`, `aufenthalt_beispiele`
+
 namespace AustrianLawLean.AlVG.Anspruchsvoraussetzungen
 
 open AustrianLawLean.Grundlagen

@@ -84,6 +84,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. RS0129038 bestätig
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 48c BPGG, OGH RS0129038 | `beginn_ist_folgetag`, `ueberleitung_grenzen`, `stufe_bleibt`, `fiktion_und_einstellung_grenzen`, `verschlechterungsverbot_auch_befristet`, `laufende_verfahren_grenzen`
+
 namespace AustrianLawLean.BPGG.UebergangLaenderBPGG
 
 open AustrianLawLean.Grundlagen (Datum Bundesland)

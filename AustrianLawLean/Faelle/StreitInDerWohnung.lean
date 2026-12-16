@@ -75,6 +75,8 @@ SPG § 38a (`NOR40235793`), § 25 (`NOR40229126`), § 38b (`NOR40185376`); EO §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.6: §§ 38a, 38b SPG, §§ 382b bis 382e EO, §§ 12, 13 WaffG | `betretungsverbot_dauer`, `waffenverbot`, `einstweilige_verfuegung`, `gewaltpraeventionsberatung`
+
 namespace AustrianLawLean.Faelle.StreitInDerWohnung
 
 open AVG.Fristen SPG WaffG

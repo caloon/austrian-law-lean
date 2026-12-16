@@ -97,6 +97,8 @@ Modulen: EFZG § 2 (`NOR40198617`), § 5 (`NOR40198615`); AngG § 8 (`NOR4021691
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.4: Krankenstand, dann Kündigung (EFZG, AngG, ArbVG, BMSVG, GlBG) | `anna_entgelt`, `anna_kuendigung_im_krankenstand`, `anna_anfechtung`, `anna_abfertigung_neu`, `anna_altvertrag`
+
 namespace AustrianLawLean.Faelle.KrankenstandKuendigung
 
 /-- Anna im Krankenstand: Krankheit, sechs vollendete Dienstjahre, im Arbeitsjahr noch nichts

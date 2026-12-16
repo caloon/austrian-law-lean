@@ -142,6 +142,8 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5b, 5c, 5e bis 5h VfGG (Ruhebezug, Staffel, Kürzung, Untergrenze in zwei Lesarten, Zulage, Verzicht, Versorgung, Beitrag) | `ruhebezug_grenzen`, `angebrochen_kuerzt_mehr`, `untergrenze_lesarten`, `zuschlag_grenzen`
+
 namespace AustrianLawLean.VfGG.Ruhebezug
 
 open AustrianLawLean.Grundlagen

@@ -100,6 +100,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (38 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 42, 44, 45a, 46, 47 ZPO, OGH RS0035834 (Kostentragung bei Streitgenossen, Kostenauferlegung, Vergleichskosten) | `kostenfolge44_beispiele`, `mehrbetrag_grenzen`
+
 namespace AustrianLawLean.ZPO.Kostentragung40
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

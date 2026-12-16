@@ -132,6 +132,8 @@ Kumulation nach § 22 VStG ist nicht geprüft.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 53, 54 GSpG, § 168 StGB, VwGH Ra 2024/12/0057, OGH RS0135233 | `abs3_vorrang`, `gericht_nur_ohne_verwaltungsuebertretung`, `rahmen_pro_geraet_hoechstens_abs1`, `wiederholung_nie_milder`
+
 namespace AustrianLawLean.GSpG.Strafen
 
 open Begriffe StGB.AllgemeinerTeil

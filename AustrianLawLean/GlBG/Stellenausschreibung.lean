@@ -39,6 +39,8 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur` zu den Normen §§ 9, 10, 23 und 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 23, 24 GlBG (diskriminierende Stellenausschreibung und fehlende Entgeltangabe: Ermahnung beim ersten Verstoß, Geldstrafe bis 360 Euro, nur auf Antrag) | `ohne_antrag_nicht_strafbar`, `arbeitsvermittler_gleich_geldstrafe`, `arbeitgeber_ausgaenge`, `entgeltangabe_gleich_fuer_beide`, `geldstrafe_grenzen`
+
 namespace AustrianLawLean.GlBG.Stellenausschreibung
 
 open Grundlagen.Wertung

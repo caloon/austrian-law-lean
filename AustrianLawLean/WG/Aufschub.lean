@@ -73,6 +73,8 @@ und 3 Treffer).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 26 WG 2001, VwGH Ra 2022/11/0196, 2008/11/0087, 2003/11/0013 | `aufschubEnde_hoechstens`, `einberufen_binnen_jahr_kein_z1`, `harmonisierung_verletzt_keine_befreiung`
+
 namespace AustrianLawLean.WG.Aufschub
 
 open Grundlagen

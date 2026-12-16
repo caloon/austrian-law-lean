@@ -51,6 +51,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §55" --gericht Vwgh --text` und `ris.py 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 55, 52 Abs 8, 59 FPG (Frist für die freiwillige Ausreise, Durchsetzbarkeit, Verschiebung) | `frist_mindestens_14`, `einreiseverbot_keine_frist`, `fluchtgefahr_keine_frist`, `verschoben_nie_frueher`, `beginn_nie_vor_durchsetzbarkeit`
+
 namespace AustrianLawLean.FPG.Ausreisefrist
 
 open AustrianLawLean.AVG.Fristen

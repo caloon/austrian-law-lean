@@ -58,6 +58,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28, 29, 30 ApoG (ärztliche Hausapotheke: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung nach drei Jahren, Verabreichung) | `einstellung_nicht_vor_drei_jahren`, `einstellung_nicht_vor_inbetriebnahme`, `verlegung_andere_gemeinde_erlischt`, `sechs_kilometer_genau_nicht`
+
 namespace AustrianLawLean.ApothekenG.Hausapotheke
 
 open AustrianLawLean.Grundlagen (Datum)

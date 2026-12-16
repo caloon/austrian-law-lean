@@ -48,6 +48,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §905a"` (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 905a, 906, 907 ABGB, OGH RS0017692, RS0024643, RS0037081 | `mittlere_genuegt_gdw`, `schuldnerwahl_massgebend`, `glaeubigerwahl_in_frist`, `wertdifferenz_hoechstens_voller_wert`
+
 namespace AustrianLawLean.ABGB.Wahlschuld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

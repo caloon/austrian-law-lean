@@ -183,6 +183,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 65 M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 21, 21a, 21b BPGG | `sachleistungZulaessig_beispiele`, `ruhtWegenWeigerung_beispiele`, `nachzahlung_beispiel`, `nachzuzahlen_ohne_abzug`
+
 namespace AustrianLawLean.BPGG.SachleistungenZuwendungen
 
 open AustrianLawLean.BPGG.Pflegegeld (Stufe)

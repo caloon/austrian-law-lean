@@ -111,6 +111,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §49" --gericht Vwgh --text` (176 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 48a, 48b, 49, 50 BDG (Dienstzeit, Höchstgrenzen, Ruhepause, Mehrdienstleistung, Rufbereitschaft), VwGH Ra 2025/12/0101, Ra 2023/12/0056 | `tagesdienstzeit_ueber_13_ohne_ausnahme_unzulaessig`, `mehr_als_48_nur_mit_zustimmung`, `ruhepause_ab_sechs_stunden`, `gleichhaltung_alle_vier`, `werktag_nicht_ausgeglichen_wird_ueberstunde`, `sonntag_immer_ueberstunde`, `freizeit_mindestens_anderthalbfach`, `rufbereitschaft_keine_dienstzeit`
+
 namespace AustrianLawLean.BDG.Dienstzeit
 
 open AustrianLawLean.Grundlagen

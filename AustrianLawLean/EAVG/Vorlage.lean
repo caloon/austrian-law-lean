@@ -94,6 +94,8 @@ liefert der Aufrufer. Der
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4, § 10 Abs 2, § 10a Abs 2 EAVG, §§ 902, 903 ABGB (Vorlage, Alter höchstens zehn Jahre, Aushändigungsfrist mit Feiertagen) | `zehn_jahre_grenze`, `zu_alt_nie_erfuellt`, `kein_ausweis_verletzt`, `spaete_vorlage_verletzt`, `verschiebe_nie_frueher`
+
 namespace AustrianLawLean.EAVG.Vorlage
 
 open Grundlagen

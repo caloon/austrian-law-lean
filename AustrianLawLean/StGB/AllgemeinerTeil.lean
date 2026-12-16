@@ -105,6 +105,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 7, 10, 15, 16, 17, 57 StGB, OGH RS0088842, RS0089266, RS0089390, RS0089877, RS0090216, RS0090338 | `verbrechen_verjaehrung_mindestens_5_jahre`, `ehre_nicht_notwehrfaehig`, `asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`, `sthenischer_exzess_greift_nicht`, `fehlgeschlagen_kein_ruecktritt`
+
 namespace AustrianLawLean.StGB.AllgemeinerTeil
 
 /-! ## Strafdrohung, Verbrechen/Vergehen (§ 17) und Verjährung (§ 57) -/

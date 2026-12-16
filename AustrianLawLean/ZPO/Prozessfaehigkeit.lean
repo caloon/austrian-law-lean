@@ -101,6 +101,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5 ZPO, OGH RS0009075, RS0035226, RS0035178 | `prozessfaehig_gleich_geschaeftsfaehig`, `vertretung_nimmt_prozessfaehigkeit`, `ehesache_und_vertretung_offen`, `nur_heimatrecht_wortlaut_und_rechtsprechung`, `nachweis_erste_handlung_urkundlich`
+
 namespace AustrianLawLean.ZPO.Prozessfaehigkeit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

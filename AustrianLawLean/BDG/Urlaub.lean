@@ -81,6 +81,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §65" --gericht Vwgh --text` (20 Treffer,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 64, 65, 66 BDG (Erholungsurlaub: Ausmaß, Eintrittsjahr, Teilzeit, Aliquotierung), VwGH Ro 2018/12/0011, Ra 2024/12/0080 | `geburtstag_im_juni_ab_selben_jahr`, `geburtstag_am_ersten_juli_erst_im_folgejahr`, `aufrunden_nie_weniger`, `aufrunden_hoechstens_knapp_mehr`, `sechs_monate_voller_urlaub`, `aliquot_nicht_mehr_als_voll`, `aliquot_ohne_abzug`, `dienstfreie_tage_verbrauchen_nichts`
+
 namespace AustrianLawLean.BDG.Urlaub
 
 open AustrianLawLean.Grundlagen

@@ -98,6 +98,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29, 32 EStG 1988 | `renten_grenzfall`, `z3_freigrenze`, `z3_ausgleich_nie_negativ`, `anrechnung_grenzfaelle`
+
 namespace AustrianLawLean.EStG.SonstigeEinkuenfte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

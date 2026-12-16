@@ -48,6 +48,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 28 (0 Treffer; das heißt n
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 28 KBGG | `versichert_z2_grenzen`, `reihenfolge_beispiele`, `abs2_antragstraeger`
+
 namespace AustrianLawLean.KBGG.KrankenversicherungZustaendigkeit
 
 /-- Der Träger, der die Krankenversicherung des Beziehers durchführt: ein bestimmter Krankenversicherungsträger (Nummer als

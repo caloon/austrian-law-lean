@@ -144,6 +144,8 @@ nicht anwendbar ist (sonst bleibt der Einsatz Bemessungsgrundlage). (7) Die Baga
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 57, 58, 60 Abs 47 GSpG (Glücksspielabgabe in drei Fassungen, Befreiungen, Bagatelle, Gewinnspiele), VwGH Ro 2023/16/0004, Ra 2022/16/0076, Ro 2018/17/0003, Ra 2021/17/0138 | `fassung_juli_2025`, `satz_nie_gesenkt`, `abs3_hoeher_als_abs4`, `verbotene_wie_erlaubte`, `z3_nur_abs3_bis_6`, `freispiel_einsatz_null`, `saldo_gesamt_hoechstens_einzeln`, `bagatelle_freigrenze`, `bagatelle_lesart_unterschied`, `gewinnspiel_basis_beispiel`
+
 namespace AustrianLawLean.GSpG.Gluecksspielabgabe
 
 open AustrianLawLean.GSpG.Begriffe

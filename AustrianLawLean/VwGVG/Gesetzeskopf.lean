@@ -52,6 +52,8 @@ Datum angegeben, die Inkrafttretensbestimmungen (§ 59) sind nicht Teil dieses M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 VwGVG (Kopf: Titel, Fundstellen) | `kundmachungen_nach_jahr_geordnet`, `stammfassung_vor_aenderungen`, `vermerk_nicht_juengste`, `vermerk_ist_juengste_ohne_vfgh`
+
 namespace AustrianLawLean.VwGVG.Gesetzeskopf
 
 /-- Eine im Kopf genannte Kundmachung: Nummer und Jahr im Bundesgesetzblatt I, und ob der Zusatz „(VfGH)“ dabeisteht (Lesart: Kundmachung

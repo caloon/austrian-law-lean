@@ -105,6 +105,8 @@ Keine belegte Spannung. Offene Wortlautfragen (nicht entschieden, im Modell sich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 UStG 1994 | `ohne_vorsteuerabzug_keine_besteuerung`, `aufmerksamkeit_nicht_gleichgestellt`, `plattform_grenze_einschliesslich`, `feste_verbindung_unerheblich`, `lieferumfang_hoechstens_gehalt`
+
 namespace AustrianLawLean.UStG.Lieferung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

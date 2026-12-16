@@ -53,6 +53,8 @@ Abgefragt: `ris.py judikatur "BörseG 2018 §130" --gericht Vwgh` (11 Treffer, d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 130, 131, 132, 135, 137 BörseG 2018, VwGH Ro 2022/02/0013 | `schwellenBeruehrt_symmetrisch`, `schwelle_exakt_erreicht`, `ruhen_ist_differenz`, `ruhen_nachgeholt_unter_grenzen`, `zusammenrechnung_loest_aus`
+
 namespace AustrianLawLean.BoerseG.Beteiligungen
 
 open Grundlagen

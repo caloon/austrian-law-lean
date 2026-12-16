@@ -124,6 +124,8 @@ Fenster, die es enthalten). Bei Arbeitsstätten mit 0 Arbeitnehmern gibt es kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 73, 77a, 78a, 82a ASchG | `praeventionszeit_monoton`, `anteile_mindestens_75`, `groessere_staette_nie_seltener`, `lehrlinge_bis_53`
+
 namespace AustrianLawLean.ASchG.Praeventivdienste
 
 /-! ## Präventionszeit (§ 82a) -/

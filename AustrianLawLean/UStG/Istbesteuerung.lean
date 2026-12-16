@@ -75,6 +75,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 17 UStG 1994, OGH RS0108087, RS0108092 | `ist_oder_soll_nach_umsatz`, `werke_ohne_wahlrecht`, `geschaeftsveraeusserung_keine_aussage`, `uebergang_offene_nicht_vereinnahmte`, `gleichgestellte_zaehlen_bei_ist`
+
 namespace AustrianLawLean.UStG.Istbesteuerung
 
 open AustrianLawLean.UStG.Steuersatz AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -78,6 +78,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 3, 5, 6 PersFrBVG (Freiheitsstrafe durch Verwaltungsbehörden: sechs Wochen und drei Monate, Freilassung gegen Sicherheit, gelindere Mittel, Überprüfung binnen einer Woche, Anschluss an § 22a BFA-VG), OGH RS0112353, VfGH E4272/2019 | `sechs_wochen_grenzen`, `drei_monate_grenzen`, `schwere_offen_nie_freizulassen`, `freizulassen_iff`, `gelindere_mittel_gehen_vor`, `art6_grenze_beidseitig`, `folgepruefung_keine_wochenfrist`, `art6_hoechstens_bfavg`, `art6_bfavg_beispiel`
+
 namespace AustrianLawLean.PersFrBVG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

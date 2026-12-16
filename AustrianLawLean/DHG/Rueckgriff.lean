@@ -70,6 +70,8 @@ Kein Praxisfall: Zu den Beträgen gibt es keinen gefestigten Rechtssatz mit Zahl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4 DHG (Vergütung des Dienstnehmers, Rückgriff des Dienstgebers, Streitverkündigung), OGH RS0054917, RS0054490, RS0038121 | `rueckgriff_nur_nach_leistung`, `rueckgriff_nur_bei_einverstaendnis_oder_urteil`, `rueckgriff_entschuldbar_nie`, `rueckgriff_hoechstens_summe`, `verguetung_entschuldbar_gaenze`, `verguetung_grob_nie_gaenze`, `verguetung_hoechstens_summe`, `streitverkuendung_nie_mehr`
+
 namespace AustrianLawLean.DHG.Rueckgriff
 
 open AustrianLawLean.DHG.Haftung (Grad Geltung untergrenze obergrenze)

@@ -43,6 +43,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §981"` (10 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 981, 982 ABGB, OGH RS0019086, RS0120897, RS0019260 | `ordentliche_kosten_traegt_entlehner`, `meldung_am_letzten_tag`, `meldung_zu_spaet`, `ohne_meldung_nach_frist`
+
 namespace AustrianLawLean.ABGB.LeiheKosten
 
 open AustrianLawLean.Grundlagen (Datum)

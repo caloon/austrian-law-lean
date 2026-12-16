@@ -111,6 +111,8 @@ Keine belegte Spannung mit dem heutigen Wortlaut: RS0034840 stammt von 1956 und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 41, 42, 43, 43a, 44 AVG (Verhandlungsort, Anberaumung, Präklusion, nachträgliche Einwendung, Gehör, Verhandlungsschrift, Videoverhandlung), OGH RS0034840, RS0049782 | `einwendung_rechtzeitig_grenze`, `unverstaendigt_bekannter_beteiligter_bleibt_partei`, `projektaenderung_hebt_praeklusion_auf`, `nachtrag_zwei_wochen`, `widerspruch_grenze`
+
 namespace AustrianLawLean.AVG.MuendlicheVerhandlung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -34,6 +34,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Bestimmung unter 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. I Nr. 50/2013 (Art. 9 MRG) (Übergang, Stichtage) | `umgesetzt_zwei`
+
 namespace AustrianLawLean.MRG.Uebergang2013
 
 /-- Die Richtlinien, die das Bundesgesetz BGBl. I Nr. 50/2013 umsetzt (Art. 9). -/

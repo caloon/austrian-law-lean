@@ -59,6 +59,8 @@ Beschlüsse einzuzahlen.“
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.3: Die KG der Geschwister (§§ 123, 128, 171, 172, 176 UGB, Vergleich GmbH) | `vor_eintragung`, `nach_eintragung`, `rueckzahlung`, `vergleich_gmbh`
+
 namespace AustrianLawLean.Faelle.Kommanditgesellschaft
 
 open UGB.Personengesellschaften

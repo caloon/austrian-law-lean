@@ -42,6 +42,8 @@ RIS, Fassung vom 13. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.22: Drei Bewerbungen an der Fachhochschule (fiktiv; FHG) | `marie_zugang`, `tarek_zugang`, `ida_zugang`, `tarek_anerkennung`
+
 namespace AustrianLawLean.Faelle.Fachhochschulstudium
 
 open AustrianLawLean.FHG

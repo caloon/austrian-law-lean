@@ -100,6 +100,8 @@ Keine als Spannung geführt. Wortlautfragen ohne Rechtsprechung:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 69, 73 bis 78 B-VG: Zusammensetzung, Vertretung, Beschlussfassung, Vertrauensversagung und Vertagung, Teilnahme an Verhandlungen, Anklage, Leitung der Ministerien, Staatssekretäre | `vertreter_faelle`, `beschluss_faelle`, `auftrag_faelle`, `vertrauen_grenzen`, `vertagung_faelle`, `anklage_grenzen`, `staatssekretaer_faelle`
+
 namespace AustrianLawLean.BVG.Bundesregierung
 
 open AustrianLawLean.Grundlagen

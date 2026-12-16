@@ -79,6 +79,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Artikel: A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 1, 3 bis 6 B-VG: Staatsform, Bundesgebiet und Grenzänderung (Verfassungsgesetz und Landesgesetze), Einheitlichkeit, Bundeshauptstadt, Landesbürgerschaft über den Hauptwohnsitz | `hauptwohnsitz`, `landesbuerger`, `massgeblicherHauptwohnsitz`, `verletztEinheitlichkeit`, `verlegungNachAbs2`
+
 namespace AustrianLawLean.BVG.Staatsgrundlagen
 
 open AustrianLawLean.Grundlagen.Wertung

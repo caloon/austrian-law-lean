@@ -41,6 +41,8 @@ Spruch: Das angefochtene Erkenntnis wird wegen Rechtswidrigkeit des Inhaltes auf
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 16: VwGH Ra 2020/11/0052, RS L01 (Kontrolluntersuchungen bei Insulin: zwei im Abstand von 2,5 Jahren, häufigere brauchen Begründung) | `befristung_wie_entschieden`, `begruendung_noetig_wie_entschieden`, `begruendung_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.KontrollintervallDiabetes
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung

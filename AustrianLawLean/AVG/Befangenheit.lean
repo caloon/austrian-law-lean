@@ -54,6 +54,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Eine Wortlautfrage 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 AVG (Befangenheit von Verwaltungsorganen, Gefahr im Verzug) | `z1_genuegt`, `z4_braucht_beides`, `befangen_feststehend_schlaegt_offen`, `gefahr_unaufschiebbar_selbst`
+
 namespace AustrianLawLean.AVG.Befangenheit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

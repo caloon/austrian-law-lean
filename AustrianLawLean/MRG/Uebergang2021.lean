@@ -40,6 +40,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. I Nr. 59/2021 (Art. 3 § 2 MRG) (Übergang, Stichtage) | `abs6a_grenzen`
+
 namespace AustrianLawLean.MRG.Uebergang2021
 
 open AustrianLawLean.Grundlagen

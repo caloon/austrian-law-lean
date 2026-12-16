@@ -77,6 +77,8 @@ Keine belegten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 36 bis 42a B-VG: Vorsitz im Bundesrat (halbjährlich alphabetisch, Vorsitzpartei, Viertel für die Einberufung), Beschlüsse und Geschäftsordnung des Bundesrates, Bundesversammlung (Einberufer, Vorsitz), Zustimmung der Länder (acht Wochen, Kundmachungssperre) | `vorsitz_nach_neun_halbjahren`, `beschluss_wie_nationalrat`, `geschaeftsordnung_strenger`, `zustimmungsstand_grenzen`, `kundmachung_braucht_jedes`
+
 namespace AustrianLawLean.BVG.BundesratVorsitz
 
 open AustrianLawLean.Grundlagen (Datum Bundesland)

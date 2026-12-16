@@ -106,6 +106,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 134 (12 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 134 bis 139 ZPO, OGH RS0114577, RS0036664, OLG Innsbruck RI0100184 | `begruendung_beispiele`, `antragszeitpunkt_beispiele`, `bekanntgabe_zweck_unerheblich`
+
 namespace AustrianLawLean.ZPO.TagsatzungErstreckung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

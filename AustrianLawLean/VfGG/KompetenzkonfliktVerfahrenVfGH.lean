@@ -99,6 +99,8 @@ Nicht abgefragt: VwGH und VfGH. Der Treffer zu § 42 und § 44 ist derselbe und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 42 bis 50 VfGG (Kompetenzkonflikte: Antrag und Frist, Unterbrechung, Maßnahmen, Ladung, verneinender Konflikt, Länder und Bund, Antrag der Partei), LG RRI0000040 | `antragZulaessig42_faelle`, `unterbrechung_faelle`, `unterbrechung_ausloeser_verschieden`, `ausgang43_faelle`, `verneinendNach46_faelle`, `antragRechtzeitig47_grenzen`, `parteiAntrag48_faelle`, `weitereFrist_nach_verschobenem_ende`
+
 namespace AustrianLawLean.VfGG.KompetenzkonfliktVerfahrenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -131,6 +131,8 @@ die Unterschrift unter der Vereinbarung nach § 12.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 12 bis 14, 17 FreiwG | `alter_novelle_2023`, `tatsache_fehlt_dann_nein`, `freistellung_aufgerundet`, `erwerbssperre_lesarten`, `sperre_dann_nein`
+
 namespace AustrianLawLean.FreiwG.Sozialjahr
 
 open Grundlagen Grundlagen.Wertung

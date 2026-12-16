@@ -107,6 +107,8 @@ Beträge in Cent, die Beträge des § 75 in ganzen Schilling. Prozentsätze werd
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 69, 70, 71, 75 EStG 1988 (Pauschbeträge, besondere Einbehalte, beschränkt Steuerpflichtige, mehrere Arbeitgeber, Nichtvorlage der Lohnsteuerkarte) | `pauschbetrag_voraussetzungen`, `heeres_lesarten`, `steuer_beschraenkt`, `hinzurechnung_beispiele`
+
 namespace AustrianLawLean.EStG.LohnsteuerBesondere
 
 open AustrianLawLean.Grundlagen (Datum)

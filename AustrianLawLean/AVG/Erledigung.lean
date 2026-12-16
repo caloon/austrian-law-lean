@@ -77,6 +77,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Eine Wortlautfrage,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 18a AVG (Genehmigung, Ausfertigung, vollständig automatisierte Erledigung) | `genehmigt_beispiele`, `hindernis_schlaegt_offene_eignung`, `genehmigung_nur_ohne_automatisierung`, `zulaessigkeit_monoton`
+
 namespace AustrianLawLean.AVG.Erledigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

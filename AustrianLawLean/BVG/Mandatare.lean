@@ -123,6 +123,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 56 (1 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 56 bis 59b B-VG: erneute Zuweisung des Mandats, berufliche und außerberufliche Immunität, Zustimmungsfiktion nach acht Wochen, Unvereinbarkeit, Bezüge öffentlich Bediensteter, Kommission zur Kontrolle der Bezüge | `zuweisung_faelle`, `zustimmung_faelle`, `zustimmungsfrist_grenze`, `immunitaet_grenze`, `bezugsanteil_faelle`, `mitgliederzahl_faelle`
+
 namespace AustrianLawLean.BVG.Mandatare
 
 open AustrianLawLean.Grundlagen

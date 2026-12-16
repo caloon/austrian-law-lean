@@ -67,6 +67,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. Nr. 68/1991 (Art. 5 MRG) (Übergang, Stichtage) | `ersatz_grenzen`, `abs1_bis_abs4_grenzen`
+
 namespace AustrianLawLean.MRG.Uebergang1991
 
 open AustrianLawLean.Grundlagen

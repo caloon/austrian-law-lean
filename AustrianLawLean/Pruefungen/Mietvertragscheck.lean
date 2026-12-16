@@ -292,6 +292,8 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 10: strukturierter Wohnungsmietvertrag (Objektfakten, Abschlusstag, Klauseln mit Zahlen) mit Befunden samt Norm, OGH-Rechtssatz, Rechtsfolge und Frist; § 29, § 16, § 27 MRG, § 49k Abs 4 MRG, MieWeG § 4 Abs 3, OGH RS0112440, RS0134671, RS0126571, RS0115215, RS0083814 u. a. | `abwaerts_p2`, `abwaerts_p9`, `ersetze_monoton`, `stichtag_befristung`, `norm_total`, `beispiel_maengel`, `muster_zulaessig`, `zulaessigWertung_bestimmt_bleibt`, `beispiel_intransparent_offen`, `beispiel_abloese_offen`
+
 namespace AustrianLawLean.Pruefungen.Mietvertragscheck
 
 open Grundlagen

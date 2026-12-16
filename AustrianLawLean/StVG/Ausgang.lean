@@ -80,6 +80,8 @@ Die unbestimmten Begriffe („besonders gefährlich“, „nicht missbrauchen we
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 99, 99a, 147, 93 Abs 2 StVG (Unterbrechung der Freiheitsstrafe, Ausgang, Ausgang im Entlassungsvollzug, Einrechnung), OGH RS0088402, RS0088399 | `unterbrechung_hoechstens_vierzehn_tage`, `ausgang_hoechstens_48_stunden`, `ausgang_nie_bei_missbrauch`, `widerruf_verschiebt_strafende`, `gefaehrlich_nie_unterbrechung`
+
 namespace AustrianLawLean.StVG.Ausgang
 
 open AustrianLawLean.AVG.Fristen

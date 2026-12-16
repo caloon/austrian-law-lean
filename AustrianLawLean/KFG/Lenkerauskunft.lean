@@ -160,6 +160,8 @@ objektiv erfüllt; ob Verschulden vorliegt (§ 5 VStG), ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 103 Abs 2 KFG, VwGH 93/03/0156 (VS), Ra 2026/02/0067, Ra 2023/02/0246, Ra 2026/11/0032, Ra 2024/16/0005 (Spannung: Einmaligkeit) | `postaufgabe_genuegt`, `frist_weihnachten`, `fristende_nie_vor_14_tagen`, `verweigerungsrecht_tritt_zurueck`, `wiedereinsetzung_heilt_verspaetung`, `wiederholung_beispiele`
+
 namespace AustrianLawLean.KFG.Lenkerauskunft
 
 open AustrianLawLean.AVG.Fristen

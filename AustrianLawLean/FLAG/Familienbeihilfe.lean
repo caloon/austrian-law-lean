@@ -142,6 +142,8 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5, 8, 10 FLAG 1967, VwGH Ra 2023/16/0067, 2011/16/0086, Ro 2021/16/0003 | `studium_ein_semester_toleranz`, `studium_leistungsnachweis`, `studium_anspruch_genau_wenn`, `monatsbetrag_monoton`, `rueckwirkend_hoechstens_60_monate`, `euro_fuer_euro`, `wegfall_genau_ab_grenze`, `monatsbetrag_weiteres_kind`, `weiteres_kind_zu_geschwistern`, `zuwachs_nicht_gleichmaessig`
+
 namespace AustrianLawLean.FLAG.Familienbeihilfe
 
 /-! ## Höhe (§ 8) -/

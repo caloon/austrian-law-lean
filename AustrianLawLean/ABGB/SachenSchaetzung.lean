@@ -59,6 +59,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 302 (76 Treffer) und § 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 301–306 ABGB, OGH RS0007799, RS0009991, RS0009999, RS0010033, RS0010059, RS0010060, RS0010074, RS0010075, RS0111291, RS0113651, RS0118023 | `verbrauchbar301_gdw`, `preisart305_gdw`, `massstab305_gdw`, `richtschnur306_gdw`
+
 namespace AustrianLawLean.ABGB.SachenSchaetzung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

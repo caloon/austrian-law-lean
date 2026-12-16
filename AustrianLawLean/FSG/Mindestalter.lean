@@ -71,6 +71,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 19, 20 FSG | `minimum_ist_15`, `stufen_a_aufsteigend`, `klasse_a_dreiraedrig_sonderregel`, `l17_spart_zwei_jahre_ausbildung`
+
 namespace AustrianLawLean.FSG.Mindestalter
 
 /-- Die im § 6 Abs 1 FSG genannten Lenkberechtigungsklassen. -/

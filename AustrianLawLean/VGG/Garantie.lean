@@ -108,6 +108,8 @@ Rechtsprechung vor (Bestimmungen seit 1. Oktober 2026).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9a, 9b, 9c KSchG (Garantieerklärung, Bindung an die Werbung, Herstellergarantie, Reparaturpflicht des Herstellers und Kette der Verpflichteten ab 1. Oktober 2026) | `garantie_bleibt_verbindlich`, `fehlende_angaben_haftung`, `werbung_schlaegt_schlechtere_karte`, `reparaturpflicht_nicht_innerhalb_gewaehrleistung`, `ausserhalb_gewaehrleistung_nach_fristende`, `kette_bevollmaechtigter_vor_importeur`
+
 namespace AustrianLawLean.VGG.Garantie
 
 open Behelfe (Behelf)

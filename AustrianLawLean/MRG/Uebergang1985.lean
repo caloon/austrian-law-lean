@@ -61,6 +61,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. Nr. 559/1985 (Art. 4 MRG) (Übergang, Stichtage) | `z2_z3_grenzen`, `klausel_grenzen`, `verfahren_grenzen`, `z7_grenzen`, `p16a_rechtskraft_unerheblich`, `z8_z9_beispiele`
+
 namespace AustrianLawLean.MRG.Uebergang1985
 
 open AustrianLawLean.Grundlagen

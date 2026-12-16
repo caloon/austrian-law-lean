@@ -100,6 +100,8 @@ Jahreswechsel kundgemacht, § 46a Abs 4 Wr. KAG). Beispiele und Fall rechnen dah
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27a KAKuG, § 46a Wr. KAG, Wr. Kostenbeitragsverordnung (Kostenbeitrag je Verpflegstag) | `unter_achtzehn_zahlt_nichts`, `hoechstens_28_tage`, `mehr_tage_nie_weniger`, `nie_mehr_als_28_tage`, `wien_tagessatz_normal`, `wien_tagessatz_ermaessigt`, `wien_hoeher_als_grundsatz`
+
 namespace AustrianLawLean.KAKuG.Kostenbeitrag
 
 /-- Die Gebührenklasse des Pfleglings. -/

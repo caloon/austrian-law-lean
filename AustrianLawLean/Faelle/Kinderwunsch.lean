@@ -50,6 +50,8 @@ RIS, geltende Fassung am 12. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.17: Zwei Paare mit Kinderwunsch (FMedG, IVF-Fonds-Gesetz) | `lena_tobias`, `mira_anna`, `mira_anna_verheiratet`
+
 namespace AustrianLawLean.Faelle.Kinderwunsch
 
 open AustrianLawLean.FMedG.Zulaessigkeit

@@ -143,6 +143,8 @@ nach dem GebAG ist nicht Teil des Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23–27 VwGVG (Verhandlung, Öffentlichkeit, Gebühren, Prüfungsumfang) | `sprengel_unerheblich`, `verhandlung_monoton`, `verzicht_frist_grenze`, `aufrunden_vielfaches_nicht_kleiner`, `pruefungsumfang_monoton_exakt`
+
 namespace AustrianLawLean.VwGVG.Verhandlung
 
 open AustrianLawLean.AVG.Fristen

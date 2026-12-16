@@ -115,6 +115,8 @@ und ändert sich durch keine Konstantenänderung, die Abtretungszweige selbst si
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 28, 29 VwGG (Beginn und Ende der Revisionsfrist, Verfahrenshilfe, Abtretung durch den Verfassungsgerichtshof, Inhalt der Revision, weitere Ausfertigung) | `grundbeginn_beispiele`, `ende_verschiebung_beispiele`, `beginn_verfahrenshilfe_beispiele`, `fehlendeBestandteile_beispiele`
+
 namespace AustrianLawLean.VwGG.Revisionsfrist
 
 open AustrianLawLean.AVG.Fristen (Tag Kalender fristEndeWochen rechtzeitigMitPostlauf kalender2026 tagNr wtNr)

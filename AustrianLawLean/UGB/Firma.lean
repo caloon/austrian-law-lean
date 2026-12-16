@@ -97,6 +97,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 17 (7 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17 bis 20 UGB (Firma, Firmenbildung, Rechtsformzusätze, Firmenwahrheit), OGH-Rechtsprechung | `firma_ist_name_nicht_traeger`, `firma_partei_beispiele`, `pruefung_beispiele`, `lesarten_gehen_auseinander`, `firmenbuchgericht_irrefuehrung_nur_ersichtlich`, `zusaetze_beispiele`
+
 namespace AustrianLawLean.UGB.Firma
 
 open AustrianLawLean.UGB

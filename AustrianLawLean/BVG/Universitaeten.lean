@@ -41,6 +41,8 @@ Keine als Spannung geführt. Wortlautfrage: Art 81c Abs 2 Satz 1 sagt, die Täti
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 81c B-VG: Satzung, Weisungsfreiheit der Kollegialorgane, Tätigkeit ohne Staatsbürgerschaft | `universitaet_faelle`
+
 namespace AustrianLawLean.BVG.Universitaeten
 
 open AustrianLawLean.Grundlagen.Wertung

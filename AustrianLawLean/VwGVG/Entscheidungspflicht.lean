@@ -96,6 +96,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 56 Mutanten, 45 gültig, 45 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 34, 37, 43, 51 VwGVG | `tage_strafsachen_beispiele`, `saeumnis_nie_mehr_als_entscheidung`, `monate_beispiele`, `beginn_beispiele`
+
 namespace AustrianLawLean.VwGVG.Entscheidungspflicht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

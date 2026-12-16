@@ -106,6 +106,8 @@ abgerundet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 34, 35 EStG, VwGH Ra 2024/13/0110, Ra 2019/15/0113 | `selbstbehalt_sprung`, `selbstbehalt_monoton`, `kind_senkt_selbstbehalt`, `abzug_antiton_einkommen`, `behinderung_ist_wahl`
+
 namespace AustrianLawLean.EStG.Belastung
 
 open Absetzbetraege (Betraege)

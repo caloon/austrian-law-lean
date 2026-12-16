@@ -95,6 +95,8 @@ des Abs 6 Z 2 liest das Modell »bei einer Dienstzeit von X Jahren« als »ab X 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 67 Abs 1, 2, 3, 6, 10, 12 EStG, VwGH Ra 2024/15/0019, Ro 2021/13/0004 | `fest_basis_hoechstens_sechstel`, `fest_steuer_monoton`, `freigrenze_sprung`, `dienstzeit_monoton`, `beguenstigt_hoechstens`
+
 namespace AustrianLawLean.EStG.Sonderzahlungen
 
 open Tarif (teil)

@@ -105,6 +105,8 @@ Fruchtgenuss ist Auslegung des Einzelfalls und hier Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 472, 482, 484, 485, 504, 520, 521, 523 ABGB, OGH RS0101793 | `miteigentuemer_allein_unzulaessig`, `alle_teile_ohne_einschraenkung_ist_fruchtgenuss`, `beweislast_beim_klaeger`
+
 namespace AustrianLawLean.ABGB.Dienstbarkeiten
 
 /-- § 472 ABGB: Rechtsnatur eines Rechts an einer Sache. -/

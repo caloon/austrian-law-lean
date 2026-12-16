@@ -62,6 +62,8 @@ Zur Vergnügungssteuer für **Veranstaltungen** (Eintrittsgeld) wurde im RIS kei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Vergnügungssteuer (Lustbarkeitsabgabe) für Veranstaltungen in Burgenland, Kärnten, Salzburg, Steiermark und Vorarlberg (Kartensteuer 25 vH, Film 10 vH, Salzburg vom Preis mit Abgabe, Pauschalrahmen Kärnten und Steiermark, Befreiungen, Freikarten, Flächenabgabe); Niederösterreich, Oberösterreich und Tirol: kein Landesgesetz für Veranstaltungen gefunden | `hoechstsaetze_grenzen`, `burgenland_beispiel`, `karte_gleicher_preis`, `sbg_ueber_fag`, `theater_befreit`, `gspg_befreit`, `unterricht_befreiung`, `pauschal_rahmen`, `flaeche_beispiele`, `freikarten_beispiele`
+
 namespace AustrianLawLean.GemeindeAbg.Vergnuegungssteuer
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

@@ -65,6 +65,8 @@ Alle Zitate sind aus dem RIS gelesen (Abfrage `ris.py judikatur "StGG Art17" --g
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 17 Satz 2 bis 5 StGG: Gründung von Unterrichtsanstalten (Staatsbürger, Befähigung als Wertung), häuslicher Unterricht (Schulpflichterfüllung nicht gewährleistet: VfGH G377/2018, E2766/2022), Sorge für den Religionsunterricht, Staatsaufsicht | `satz2_ausgaenge`, `satz2_nur_staatsbuerger`, `satz2_offen_nie_berechtigt`, `satz3_ausgaenge`, `schulpflicht_nicht_gewaehrleistet`, `zustaendig_verschieden`
+
 namespace AustrianLawLean.StGG.Unterricht
 
 open Grundlagen.Wertung

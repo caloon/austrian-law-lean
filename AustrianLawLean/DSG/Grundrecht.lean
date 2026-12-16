@@ -148,6 +148,8 @@ entschiedene Verfeinerungen für jedes `offen`) sind bewiesen (`interesseBesteht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1, § 24 DSG, VwGH Ra 2021/04/0009 | `behoerde_braucht_gesetz`, `beschwerde_hoechstens_drei_jahre`, `bvwg_ab_vier_monaten_monoton`
+
 namespace AustrianLawLean.DSG.Grundrecht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

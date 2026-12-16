@@ -317,6 +317,8 @@ Nach der Zweitlesung lief `tools/mutiere.py` erneut für `gleichfoermig`, `atzAl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 79 AlVG (Inkrafttreten und Stichtage, Tabelle), VwGH Ra 2024/08/0081, Ra 2020/08/0187, 2005/08/0105 | `termine_zeilenweise`, `termine_beispiele`, `ausserKraft_beispiele`, `stichtag_beispiele`, `datum_31_juni_ungueltig`, `kundmachung_beispiele`
+
 namespace AustrianLawLean.AlVG.Inkrafttreten79
 
 open AustrianLawLean.Grundlagen (Datum)

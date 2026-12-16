@@ -76,6 +76,8 @@ Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13a bis 13e, 13g BUAG (Anlässe, Wartezeit, Beendigungsart, Staffel, Eltern, Überhang, Fristen, Verfall), OGH RS0052540, RS0029058 | `kein_anlass_ohne_gruende`, `wartezeit_z1`, `lange_unterbrechung_schadet`, `andere_immer_beruecksichtigt`, `monatsentgelte_monoton`, `monatsentgelte_hoechstens_zwoelf`, `unter_156_keine_monatsentgelte`, `restanspruch_hoechstens_zwoelf`, `eltern_hoechstens_drei_monatsentgelte`, `vater_nach_haushaltsaufloesung_nichts`, `neue_wochen_ohne_260`, `neue_wochen_mit_260`, `feiertag_nie_frueher`, `neue_beschaeftigung_verhindert_verfall`, `anspruch_voraussetzungen`
+
 namespace AustrianLawLean.BUAG.Abfertigung
 
 open AustrianLawLean.AVG.Fristen (Tag Datum Kalender plusJahre)

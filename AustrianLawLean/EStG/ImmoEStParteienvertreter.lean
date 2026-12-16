@@ -70,6 +70,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30b, 30c EStG 1988 | `abrunden_auf_volle_euro`, `faelligkeit_beispiele`, `veranlagungsoption_hoechstens_eines`, `erloeschen_grenzfall`
+
 namespace AustrianLawLean.EStG.ImmoEStParteienvertreter
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

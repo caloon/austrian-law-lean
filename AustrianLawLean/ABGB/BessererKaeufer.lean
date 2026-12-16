@@ -50,6 +50,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1083 bis 1085 ABGB | `vorzug_unabhaengig_vom_mehrgebot`, `zeitende_ausdruecklich`, `zeitende_vermutet`, `bedingung_eingetreten_gdw`, `meldung_zu_spaet_kein_eintritt`
+
 namespace AustrianLawLean.ABGB.BessererKaeufer
 
 open AustrianLawLean.Grundlagen (Datum)

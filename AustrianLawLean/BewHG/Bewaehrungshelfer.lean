@@ -65,6 +65,8 @@ Abgefragt: `ris.py judikatur "BewHG"`, `"BewHG §2"`, `"BewHG §12"`, `"BewHG §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 12, 17, 22 BewHG (Alter 24 oder 21, Aufnahme ehrenamtlicher Bewährungshelfer, Entschädigung 64 Euro, Betreuungsschlüssel, Wechsel), OGH RS0052912 | `alter_unter_21_nie`, `ab_24_nie_ausnahme`, `polizei_nie`, `moeglich_nur_bei_allen_voraussetzungen`, `entschaedigung_erhoeht_nie_weniger`
+
 namespace AustrianLawLean.BewHG.Bewaehrungshelfer
 
 /-- Die Altersstufe nach § 2 Abs 1 und § 12 Abs 2 BewHG, gemessen in vollendeten Lebensjahren. -/

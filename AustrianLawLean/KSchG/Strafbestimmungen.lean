@@ -91,6 +91,8 @@ Keine Rechtsprechung gelesen, daher keine Spannung zwischen Wortlaut und Rechtsp
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32, 32a KSchG (Verwaltungsübertretung, Strafrahmen, 4 % des Jahresumsatzes, Verjährungsbeginn, Bemessung, Unterlassungsexekution) | `gerichtlich_strafbar_nein`, `umsatzgrenze_beispiele`, `lesarten_weichen_ab`, `kleiner_umsatz_unter_grundgrenze`, `verjaehrungsbeginn_frueher`, `bemessung_nur_bei_daten`
+
 namespace AustrianLawLean.KSchG.Strafbestimmungen
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

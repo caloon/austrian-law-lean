@@ -132,6 +132,8 @@ der Beginn der Schulpflicht folgt daraus nach `SchPflG/Schulpflicht.lean` (Annah
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 19a Abs 1 bis 4, 8 NÖ KG 2006 | `pflichtjahre_ein_jahr`, `verpflichtet_vor_schulpflicht`, `ausnahme_verdraengt_pflicht`, `haeuslich_lage`, `status_wie_bisher`, `status_exakt` (Gefährdung oder Störung als Wertung, Ausgang `Status.ausnahmeOffen`), `verpflichtetW` (Sicht ohne Grund), `verpflichtetW_exakt`
+
 namespace AustrianLawLean.NOeKGG.Pflichtjahr
 
 open AustrianLawLean.Grundlagen

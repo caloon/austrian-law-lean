@@ -269,6 +269,8 @@ Kein Mutant überlebt, keine Definition ohne Mutanten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4a bis 4d EStG 1988 (Zuwendungen, 10-Prozent-Grenze, Stiftungen) | `zehnProzent_aufteilung`, `zehnProzent_grenze`, `verlust_kein_abzug`
+
 namespace AustrianLawLean.EStG.Spendenabzug
 
 open AustrianLawLean.Grundlagen

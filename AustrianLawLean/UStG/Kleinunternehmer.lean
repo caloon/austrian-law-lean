@@ -74,6 +74,8 @@ Abgefragt: `ris.py judikatur "UStG 1994 §6 Abs1 Z27" --gericht Vwgh` (18 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1 Z 27 und Abs 3, § 12 Abs 3 Z 1 UStG, VwGH Ro 2018/13/0007 | `befreit_monoton`, `toleranz_nicht_im_folgejahr`, `ueber_toleranz`, `verzicht_ueberschattet_grenzen_nicht`
+
 namespace AustrianLawLean.UStG.Kleinunternehmer
 
 /-- „55 000 Euro (Kleinunternehmergrenze)“ in Cent. -/

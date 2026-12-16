@@ -39,6 +39,8 @@ Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 12 Mutanten, 12 gültig, 12 ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 1 des Umsetzungsgesetzes (EStG 1988, Fundstellen) | `fundstellen_genau`
+
 namespace AustrianLawLean.EStG.Uebergang2005
 
 open AustrianLawLean.Grundlagen

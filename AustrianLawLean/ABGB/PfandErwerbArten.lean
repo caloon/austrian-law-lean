@@ -65,6 +65,8 @@ Die Titel des Pfandrechts im Einzelnen (§ 449, `ABGB.Pfandrecht`), die gesetzli
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 450, 452, 456 ABGB, OGH RS0010898, RS0010897, RS0011185, RS0011378, RS0011137 | `koerperlich_moeglich_schliesst_zeichen_aus`, `lesarten_452_weichen_ab_gdw`, `lesarten_anvertraut_weichen_ab_gdw`, `vorrang_nur_bei_redlichkeit`
+
 namespace AustrianLawLean.ABGB.PfandErwerbArten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

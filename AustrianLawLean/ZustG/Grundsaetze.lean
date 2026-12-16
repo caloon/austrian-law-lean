@@ -81,6 +81,8 @@ wirksamen Zustellungen die Tage, an denen die Zustellungen nach ihren Regeln wir
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 0, 3 bis 7 ZustG (Durchführung, Stellung des Zustellers, Zustellverfügung, mehrmalige Zustellung, Heilung von Zustellmängeln), § 9 Abs 3, VwGH 2010/13/0118, Ra 2024/18/0543, Ra 2025/10/0198 | `spaetere_aendern_nichts`, `heilung_nur_bei_original`, `kopie_heilt_nicht`, `falscher_adressat_heilt_nicht`
+
 namespace AustrianLawLean.ZustG.Grundsaetze
 
 open AustrianLawLean.AVG.Fristen

@@ -93,6 +93,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §9" --gericht Justiz --text` (sieben R
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 22 KartG, OGH RS0135346, RS0135347, RS0135348, RS0128932, RS0128934 | `abs4_nur_ohne_abs1`, `abs4_monoton_gegenleistung`, `ohne_zusammenschluss_keine_pflicht`, `schwellen_beispiele`, `ausnahme_beispiele`, `medien_z3_nicht_vervielfacht`
+
 namespace AustrianLawLean.KartG.Anmeldeschwellen
 
 open Zusammenschluss

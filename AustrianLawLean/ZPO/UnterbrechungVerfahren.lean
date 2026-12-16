@@ -98,6 +98,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 155 (31 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 155 bis 159 ZPO, OGH RS0116063, RS0053149 (§ 159 nur Verweis) | `tod_beispiele`, `tod_lesarten_weichen_ab`, `dauer_beispiele`, `entscheidung_beispiele`, `veraenderung_beispiele`
+
 namespace AustrianLawLean.ZPO.UnterbrechungVerfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

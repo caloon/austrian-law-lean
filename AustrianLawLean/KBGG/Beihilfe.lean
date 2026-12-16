@@ -115,6 +115,8 @@ statt eine Lesart zu wählen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9 bis 14 KBGG, OGH RS0135509, RS0124063, RS0119470, RS0047456 | `beihilfe_nur_zum_konto`, `beihilfe_grenzfaelle`, `beihilfe_gruppe_offen`, `beihilfe_tage_hoechstens_365`, `beihilfe_hoechstbetrag`
+
 namespace AustrianLawLean.KBGG.Beihilfe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

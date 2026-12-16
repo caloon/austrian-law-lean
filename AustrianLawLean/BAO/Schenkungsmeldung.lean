@@ -115,6 +115,8 @@ das prüft der Aufrufer. (3) Ob eine Schenkung vorliegt, ist ein Parameter (`Vor
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 121a Abs 1 bis 4, 8, § 25 BAO, VwGH Ra 2023/13/0118 | `zusammenrechnung_loest_aus`, `mehr_wert_bleibt_anzeigepflichtig`, `angehoerige_nie_strenger`, `cousin_ja_cousinenkind_nein`, `frist_beispiele`
+
 namespace AustrianLawLean.BAO.Schenkungsmeldung
 
 open AustrianLawLean.AVG.Fristen

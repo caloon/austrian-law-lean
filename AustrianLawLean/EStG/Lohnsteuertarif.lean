@@ -53,6 +53,8 @@ Modell bei null ab. Der Lohnzahlungszeitraum ist in ganzen Monaten oder Kalender
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 66 EStG 1988 (Lohnsteuertarif) | `lohnsteuer_monoton`, `jahreseinkommen_monoton`, `lohnsteuer_ohne_absetzbetrag_nicht_negativ`
+
 namespace AustrianLawLean.EStG.Lohnsteuertarif
 
 /-! ## Lohnzahlungszeitraum und Hochrechnungsfaktor (Abs 3) -/

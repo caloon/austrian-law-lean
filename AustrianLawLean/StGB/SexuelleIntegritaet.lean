@@ -115,6 +115,8 @@ Bei allen Paragraphen mit mehr als zehn Treffern sind nur die ersten zehn gelese
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 201, 202, 205, 205a, 206, 207, 207b StGB (Vergewaltigung, geschlechtliche Nötigung, Schändung, Missbrauch Unmündiger und Jugendlicher), OGH RS0130997, RS0095071, RS0118696, RS0095232, RS0095776, RS0120379, RS0090720, RS0094905 | `vorrang_201_202`, `ausschluss_206_grenzen`, `ausschluss_207_grenzen`, `beispiele_207b`
+
 namespace AustrianLawLean.StGB.SexuelleIntegritaet
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -67,6 +67,8 @@ bzw. 66 l). Die Anlage 1 sagt „Beimischung biogener Stoffe“ ohne Messvorschr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 1 UStG 1994, § 3 MinStG 2022, § 10 NEHG 2022 | `brutto_ist_summe`, `ust_auf_summe`, `diesel_dezember_2026`, `diesel_jaenner_2027`, `benzin_dezember_2026`, `jaenner_2027_teurer`, `co2_2026_gleich_2027`
+
 namespace AustrianLawLean.NEHG.Literpreis
 
 open MinStG.Steuersaetze

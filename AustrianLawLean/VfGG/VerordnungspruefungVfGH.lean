@@ -118,6 +118,8 @@ Die Rechtssätze zu § 62a, die dieselbe Innehaltungspflicht betreffen, stehen i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 57 bis 61b VfGG (Verordnungsprüfung: Pflichtinhalt je Antragsteller, Antragsvoraussetzung, Parteiantrag mit acht Verfahrensarten, Innehalten, Ladung, Äußerungsfrist, Erkenntnis, Erstreckung mit Höchstdauer, sinngemäße Anwendung, Kosten), OGH RS0126242, RS0131361, RS0131360 | `verlangt_beispiele`, `antragErlaubt_beispiele`, `parteiantragMoeglich_beispiele`, `aeusserungRechtzeitig_grenzen`, `hoechstdauer_grenzen`, `erstreckung_beispiele`, `rekursGegenUnterbrechung_beispiele`
+
 namespace AustrianLawLean.VfGG.VerordnungspruefungVfGH
 
 open AustrianLawLean.Grundlagen

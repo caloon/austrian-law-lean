@@ -140,6 +140,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 139 Mutanten, 133 gültig, 127 getötet, 6
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 44, 45, 46, 47, 48, 48a VwGVG | `absehenNachAbs3_beispiele`, `antrag_beispiele`, `absehenNachAbs4_beispiele`, `verzicht_beispiele`
+
 namespace AustrianLawLean.VwGVG.VerhandlungStrafsachen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

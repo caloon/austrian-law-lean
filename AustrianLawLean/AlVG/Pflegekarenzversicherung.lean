@@ -52,6 +52,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29, 30 AlVG | `versichert_beispiele`, `grundlagen_beispiele`, `ruhegenuss_beispiele`, `versorgung_beispiele`
+
 namespace AustrianLawLean.AlVG.Pflegekarenzversicherung
 
 open AustrianLawLean.Grundlagen

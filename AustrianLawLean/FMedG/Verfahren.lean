@@ -75,6 +75,8 @@ Modell.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8 FMedG | `ep_notar_ohne_notariatsakt`, `zwei_frauen_notariatsakt`, `beratung_frist_grenze`, `zustimmung_zwei_jahre_grenze`, `zustimmung_schalttag`, `aeltere_zustimmung_zaehlt`
+
 namespace AustrianLawLean.FMedG.Verfahren
 
 open AustrianLawLean.Grundlagen (Datum)

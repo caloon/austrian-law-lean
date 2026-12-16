@@ -1,3 +1,6 @@
 # Rechtsstand je Gesetz (tools/stand_daten.py): Dreiwegemerge je Eintrag (tools/merge_stand.py); wirkt erst nach
 # tools/git_einrichten.sh, sonst Textmerge.
 stand/*.json merge=stand
+# Erzeugte Dateien (tools/module_erzeugen.py): Importe als Menge, Tabellenzeilen je Modul; danach neu erzeugen.
+AustrianLawLean.lean merge=erzeugt
+site/module.md merge=erzeugt

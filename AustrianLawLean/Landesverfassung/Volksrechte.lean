@@ -145,6 +145,8 @@ dieser drei Länder, Review AP 160 a).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Volksbegehren, Volksabstimmung, Volksbefragung und die zweite Stufe in den neun Landesverfassungen (Quoren als Zahl oder Hundertsatz, Abstimmungsregel, Beteiligungsquorum in Wien und Tirol) | `volksbegehren_absolutzahlen`, `volksbegehren_prozent`, `stufe2_nur_vier_laender`, `nur_salzburg_mit_volksabstimmung_vor_vorlage`, `abstimmung_wien_tirol_beteiligungsquorum`, `prozent_iff_mindestzahl`, `wien_tirol_grenzfall`, `pruefe_erreichtDurch`
+
 namespace AustrianLawLean.Landesverfassung.Volksrechte
 
 open Grundlagen

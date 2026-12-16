@@ -102,6 +102,8 @@ Abfrage `ris.py judikatur "AÜG §10 Abs1" --gericht Justiz` am 4. Dezember 2026
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 AÜG, OGH RS0050789, RS0129354 | `mindestentgelt_ge_kv_beschaeftiger`, `mindestentgelt_genuegt`, `entgeltstunden_nie_unter_vereinbart`, `kv_kann_gesetzliche_frist_unterschreiten`
+
 namespace AustrianLawLean.AUeG.Entgelt
 
 /-- § 10 Abs 1 Satz 2 und 3 AÜG mit RS0050789: Das Mindestentgelt je Stunde (in Cent) während der

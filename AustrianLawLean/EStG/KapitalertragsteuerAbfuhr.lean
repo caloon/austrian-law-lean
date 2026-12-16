@@ -98,6 +98,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 96 EStG 1988, OGH RS0076083 | `abfuhr_termine`, `lit_d_einen_monat_nach_101`, `vorauszahlung_und_rest`
+
 namespace AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
 
 open AustrianLawLean.Grundlagen (Datum)

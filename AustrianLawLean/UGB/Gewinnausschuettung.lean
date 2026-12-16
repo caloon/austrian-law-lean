@@ -60,6 +60,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 167 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 167 bis 169 UGB (Gewinn und Verlust, Auszahlung, Rückzahlung), OGH RS0132018 | `gewinn_zuweisung_beispiele`, `zuweisung_summe`, `gewinn_auszahlung_beispiele`, `voll_geleistet_ohne_verlust`, `verlangen_beispiele`, `rueckzahlung_und_gegner`
+
 namespace AustrianLawLean.UGB.Gewinnausschuettung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

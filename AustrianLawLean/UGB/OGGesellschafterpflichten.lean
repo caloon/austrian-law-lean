@@ -77,6 +77,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 66 Mutanten, 54 gültig, 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 110 bis 113 UGB (Aufwendungsersatz, Verzinsung, Treuepflicht, Wettbewerbsverbot mit fingierter Einwilligung, kurze Verjährung mit beiden Lesarten des Fristendes), OGH RS0034478 | `aufwendungsersatz_beispiele`, `og_pflichten_zinsen_beispiele`, `wettbewerb_beispiele`, `og_pflichten_verjaehrung_beispiele`, `vertragsstrafe_nicht_p113`
+
 namespace AustrianLawLean.UGB.OGGesellschafterpflichten
 
 open AustrianLawLean.Grundlagen

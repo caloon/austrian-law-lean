@@ -63,6 +63,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut und die NOR-N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: neue Apotheke in Beispieltal, Hausapotheke, Rezept, Werbeinserat, Parallelimport, Bevorratung, Stilllegung (ApoG §§ 10, 13, 29, 30, 41; AMG §§ 7, 10c, 51, 84, 94k; RezeptPG §§ 4, 6) | `bedarf_hausapotheke`, `bedarf_personen`, `hausapotheke_ruecknahme`, `rezept_abgaben`, `bevorratung_fall`, `stilllegung_fall`
+
 namespace AustrianLawLean.Faelle.Arzneimittel
 
 open AustrianLawLean.Grundlagen (Datum)

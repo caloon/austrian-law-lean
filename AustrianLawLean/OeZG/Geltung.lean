@@ -73,6 +73,8 @@ Kleinverkauf bestimmt ist, liefert der Aufrufer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 7 ÖZG; keine Rechtsprechung (VwGH, OGH abgefragt) | `ausnahme_nur_wenn_erfasst`, `geltung_gilt_iff`, `genossenschaft_erfasst`, `bahnhof_flaeche`
+
 namespace AustrianLawLean.OeZG.Geltung
 
 /-- Die Ausnahmen des § 2 ÖZG (nach Ziffer). -/

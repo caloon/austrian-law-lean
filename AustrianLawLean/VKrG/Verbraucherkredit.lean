@@ -100,6 +100,8 @@ nicht berücksichtigt). (3) Zinsen auf Basis 365 Tage, Zinssatz in Promille je J
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 25, 28, 29 VKrG 2026, OGH RS0129532 (Analogie) | `ruecktritt_nach_frist`, `spaetere_info_verlaengert`, `hoechstfrist_gilt_immer`, `ruecktritt_ohne_belehrung_unbefristet`, `kuendigungsfrist_ueber_ein_monat_unwirksam`, `bis_10000_keine_entschaedigung`, `entschaedigung_hoechstens_ein_prozent`
+
 namespace AustrianLawLean.VKrG.Verbraucherkredit
 
 /-- Rücktrittsfrist in Tagen (§ 25 Abs 1 Satz 1: vierzehn Tage). -/

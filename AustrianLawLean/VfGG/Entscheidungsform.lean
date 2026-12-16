@@ -108,6 +108,8 @@ rechnet nach dem geltenden Wortlaut und führt den Parteiantrag nicht (`verhandl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 19a, 20, 20a VfGG (Entscheidung ohne Verhandlung, Schranke nach Vorlage, einstweiliger Rechtsschutz, Zuständigkeit, Akteneinsicht), RS0120947 | `mandatsverlust_aktenlage_unerheblich`, `antrag_noetig`, `vorher_ausgenommen_gesperrt`
+
 namespace AustrianLawLean.VfGG.Entscheidungsform
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

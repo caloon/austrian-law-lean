@@ -133,6 +133,8 @@ Jahresfrist“ in Abs 7 beginnt wie in VStG § 31 Abs 1 (Lesart; Abs 7 nennt kei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 90 Abs 7 und 9, §§ 92, 93 LMSVG, VStG §§ 5, 9, 31 (Fahrlässigkeitsvermutung, Jahresfrist, Zuständigkeit, Verantwortlichkeit, Verfall), VwGH Ra 2017/10/0121, Ra 2017/10/0147 | `vermutung_hoechstrahmen`, `vermutung_vor_2019`, `fahrlaessigkeit_beispiel`, `abs7_gleich_vstg`, `frist_ab_expedition`, `zustaendigkeit_abs9_luecken`, `beauftragter_alle_vier`, `verfall_lesarten_und_erloes`
+
 namespace AustrianLawLean.LMSVG.Verfolgung
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.VStG.Verjaehrung AustrianLawLean.LMSVG.Strafrahmen

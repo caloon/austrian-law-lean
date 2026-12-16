@@ -40,6 +40,8 @@ Abgefragt: `ris.py judikatur "RAO §21a" --gericht Justiz --text` (5 Rechtssätz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 21a RAO (Mindestversicherungssummen 400 000 und 2 400 000 Euro, Untersagung, persönliche Haftung der Gesellschafter als Lesart) | `mindestsumme_kapitalform_sechsfach`, `genuegt_iff`, `untersagung_nur_nach_aufforderung`, `haftung_hoechstens_mindestsumme`
+
 namespace AustrianLawLean.RAO.Haftpflicht
 
 /-- Form der Kanzlei, soweit sie die Mindestversicherungssumme bestimmt (§ 21a Abs 3 und 4 RAO). -/

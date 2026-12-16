@@ -59,6 +59,8 @@ weil der Text „den Partner des Elternteiles (§§ 12, 13)“ nennt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 16, 17 KBGG | `verstaendigung15_beispiele`, `verstaendigung16_beispiele`
+
 namespace AustrianLawLean.KBGG.Verstaendigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

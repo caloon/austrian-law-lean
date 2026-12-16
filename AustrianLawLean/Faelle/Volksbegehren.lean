@@ -76,6 +76,8 @@ Volksbegehrengesetz 2018 § 3 (`NOR40250987`), § 6 (`NOR40202848`), § 7 (`NOR4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.12: Radwege jetzt, knapp an 100 000 vorbei | `mit_den_vier_100000`, `variante_anna_ohne_antrag`, `rueckerstattung_bei_100000`
+
 namespace AustrianLawLean.Faelle.Volksbegehren
 
 open AVG.Fristen (Datum tagNr kalender2026)

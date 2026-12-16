@@ -71,6 +71,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 14a (0 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 14a B-VG: Schulwesen in der Land- und Forstwirtschaft, Verteilung der Gesetzgebung und Vollziehung nach Gegenständen, Zustimmung des Bundes bei Einrichtungen | `verteilung`, `ausfuehrungsermaechtigungMoeglich`, `errichtungZulaessig`, `bundWahrtEinhaltung`
+
 namespace AustrianLawLean.BVG.SchulwesenLandForst
 
 open AustrianLawLean.BVG.Kompetenz (Gebietskoerperschaft)

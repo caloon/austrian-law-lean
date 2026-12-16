@@ -142,6 +142,8 @@ Werkzeug `tools/mutiere.py` (am 15. Dezember 2026): 95 Mutanten, 93 gültig, 93 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13 bis 19 VwGG (Verstärkung des Senates, Berichter und Mitberichter, Stimmreihenfolge, Mehrheit, Telekommunikation und Umlaufweg, Vernichtung nichtelektronischer Dokumente) | `verstaerkung_aufwandersatz_unzulaessig`, `mehrheit_grenzen`, `telekommunikation_beispiele`, `lesarten_unterscheiden_sich_am_stichtag`, `folgetag_staerker`
+
 namespace AustrianLawLean.VwGG.Berichter
 
 open AustrianLawLean.Grundlagen

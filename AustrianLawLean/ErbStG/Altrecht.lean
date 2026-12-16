@@ -155,6 +155,8 @@ Das Modell schätzt nicht, ob der Fall ein Anlassfall ist.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: ErbStG 1955 §§ 7, 8, 12, 14, 15, 19, 20, 28 für Erwerbe bis 31. 7. 2008 (Steuerklassen, Tarif mit Härteausgleich, Zuschlag auf Grundstücke, Stichtag), BAO § 204, VfGH G54/06, G23/07, G119/08, VwGH 2008/16/0121, 2010/16/0155, 2009/16/0261 | `haerteausgleich`, `netto_an_grenzen_steigt`, `ueberschuldet_trotzdem_zuschlag`, `zuschlag_nach_naheverhaeltnis`, `steuer_einmal_gerundet`, `pflichtteil_nach_stichtag_keine_steuer`, `anlassfall_keine_steuer`, `nach_stichtag_nie_steuer`
+
 namespace AustrianLawLean.ErbStG.Altrecht
 
 open Grundlagen

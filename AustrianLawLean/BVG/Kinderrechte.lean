@@ -70,6 +70,8 @@ Gesetz, ein Ziel außerhalb des Katalogs, feststehend unverhältnismäßig) schl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 1, 7 und 8 BVG über die Rechte von Kindern (BGBl. I Nr. 4/2011): Kindeswohl als vorrangige Erwägung, Schranke des Art 7 als `EMRK.Eingriff`-Schema ohne „Moral“, VfGH G18/2014 (kein absoluter Vorrang), G308/2018 (bindet auch den Gesetzgeber) | `art7_ohne_moral`, `art7_teil_von_art8`, `moral_rechtfertigt_nicht`, `jedes_ziel_traegt`, `art7_nennt_genau_1_2_4_6`, `erwaegung_heilt_nicht`, `unverhaeltnismaessig_verletzt`, `kein_absoluter_vorrang`
+
 namespace AustrianLawLean.BVG.Kinderrechte
 
 open Grundlagen.Wertung

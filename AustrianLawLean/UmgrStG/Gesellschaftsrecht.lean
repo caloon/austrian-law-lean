@@ -83,6 +83,8 @@ Mehrheit sind Anzahl der Stimmen oder Nennbeträge, nicht Geld.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 220, 221 AktG, §§ 96 bis 98 GmbHG, § 2 UmwG (Neun-Monats-Frist der Schlussbilanz, Beschlussmehrheiten), OGH RS0117286, RS0117285 | `neun_monate_ab_stichtag`, `behebbarer_mangel_wahrt_frist`, `schwerer_mangel_nie_gewahrt`, `ag_drei_viertel`, `satzung_verschaerft`, `ag_gegen_gmbh_mehrheit`
+
 namespace AustrianLawLean.UmgrStG.Gesellschaftsrecht
 
 open AustrianLawLean.Grundlagen

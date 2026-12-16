@@ -141,6 +141,8 @@ nicht (Abfragen `EPG §19` und `EPG §5`: keine Treffer). Das Modell lässt die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 42 EPG (Nichtigkeitsgründe, Heilung nach fünf Jahren, Klageberechtigung, vermögensrechtliche Folgen; Spannung: Verweis auf § 5 Abs 1 Z 3; Adoptionsverbot offen) | `heilung_nur_bei_drei_gruenden`, `ohne_urteil_wirksam`, `geheilt_nie_nichtig`, `status_adoption_beispiele`, `status_monoton_exakt`, `klageberechtigtW_monoton_exakt`, `nach_aufloesung_nur_staatsanwaltschaft`, `frueherer_nur_bei_doppelbindung`, `erklaerung_beendet_auflosungsregeln`
+
 namespace AustrianLawLean.EPG.Nichtigkeit
 
 open Grundlagen

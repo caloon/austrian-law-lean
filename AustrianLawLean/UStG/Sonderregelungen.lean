@@ -194,6 +194,8 @@ Letzter Lauf (`tools/mutiere.py`): 221 Mutanten, 205 gültig, 205 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 25a, 25b, 26a UStG 1994 | `frist_quartal_beidseitig`, `beendigung_beidseitig`, `lesarten_beendigung_ein_tag`, `sperre_beidseitig`, `sendung_beidseitig`, `nicht_beide_sonderregelungen`
+
 namespace AustrianLawLean.UStG.Sonderregelungen
 
 open AustrianLawLean.Grundlagen

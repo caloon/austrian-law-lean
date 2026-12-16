@@ -75,6 +75,8 @@ Abs 52), nicht das Schuljahr; für klassenweise aufsteigendes Inkrafttreten (§ 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 35, 37, 39, 40, 45 SchOG in der Fassung bis und ab 2027 (Sonderformen der AHS, Semestrierung) | `aufbau_entfaellt`, `neue_sonderformen_waren_alt`, `anzahl_sonderformen`, `werkschulheim_gleich`, `fassung_grenze`, `aufbau_am_stichtag`, `semestrierungsfrist_beispiel`
+
 namespace AustrianLawLean.SchOG.Fassung2027
 
 open AustrianLawLean.Grundlagen

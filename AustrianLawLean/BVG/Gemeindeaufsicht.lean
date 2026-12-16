@@ -138,6 +138,8 @@ gestrichen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 119, 119a, 120, 120a, 120b, 120c B-VG: Weisungsbindung und Amtsverlust im übertragenen Wirkungsbereich, Aufsichtsträger und Auflösung des Gemeinderates, Frist von drei Monaten für die Mitteilung nach der Gebarungsüberprüfung (Klemmregel), Auskunftspflicht, Aufhebung gesetzwidriger Verordnungen, Ersatzvornahme, Genehmigungsvorbehalt, Selbstverwaltungskörper (Errichtung, Weisungsfreiheit, übertragener Wirkungsbereich, Organbildung) | `behoerde_faelle`, `mitteilung_grenzfaelle`, `mitteilung_klemmregel`, `amtsverlust_beispiele`, `aufsichtstraeger_faelle`, `aufhebung_beispiele`, `ersatzvornahme_beispiele`, `genehmigungsvorbehalt_beispiele`, `selbstverwaltung_beispiele`
+
 namespace AustrianLawLean.BVG.Gemeindeaufsicht
 
 open AustrianLawLean.Grundlagen

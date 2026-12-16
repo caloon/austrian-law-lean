@@ -100,6 +100,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Die gelesenen Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48a, 48b, 48d, 48e, 48f BPGG | `erhoehung2009_beispiele`, `abs2_beispiele`, `bisheriges_recht_grenzen`, `gerichtlich_beispiele`, `minderung_beispiele`, `minderung_verfahren_beispiele`
+
 namespace AustrianLawLean.BPGG.UebergangNovellenBPGG
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -165,6 +165,8 @@ gibt es keine Entscheidung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13 bis 16, 27, 35 GuKG (Kompetenzbereich, Berufsberechtigung, Überlassung) | `ohne_anordnung_keine_medizinische_massnahme`, `kern_ohne_anordnung`, `nicht_delegierbar_geht_vor`, `generelle_anordnung_nur_fuer_standardisierte_diagnostik`, `imTaetigkeitsbereich_eq`, `nachAnordnung_delegierbar`, `nichtDelegierbar_ergebnis`, `uebertragung_gleichlauf`, `verurteilung_ueber_einem_jahr_nie_vertrauenswuerdig`, `ohne_eintragung_nie_berechtigt`, `ueberlassung_15_prozent`, `weniger_ueberlassene_bleibt_ok`
+
 namespace AustrianLawLean.GuKG.Kompetenz
 
 /-! ## Kompetenzbereich (§§ 13 bis 16) -/

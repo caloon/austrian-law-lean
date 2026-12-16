@@ -223,6 +223,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 108d (0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 108d bis 108i EStG 1988 (Hochwasser-Sonderprämie, Investitionszuwachsprämie, Lehrlingsausbildungsprämie, Zukunftsvorsorge) | `sonderpraemie_beispiele`, `praemienbeguenstigt_beispiele`, `lehrlingspraemie_beispiele`, `erstattung_beispiele`, `zwischen_lesarten`, `verfuegung_beispiele`
+
 namespace AustrianLawLean.EStG.PraemienZukunftsvorsorge
 
 open AustrianLawLean.Grundlagen (Datum)

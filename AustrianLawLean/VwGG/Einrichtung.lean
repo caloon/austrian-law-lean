@@ -122,6 +122,8 @@ und Juli in `ausschreibungszeit_monatsende` getötet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4, 6, 7 VwGG (Aufbau, Ausschreibung und Dreiervorschläge, Angelobung, Außerdienststellung, Reihung, Zweidrittelmehrheit für die Dienstentlassung) | `ausschreibungszeit_grenzen`, `angelobung_praesident_unabhaengig`, `praesident_vor_allen`, `senatspraesident_vor_rat`, `dienstentlassung_grenzen`
+
 namespace AustrianLawLean.VwGG.Einrichtung
 
 open AustrianLawLean.Grundlagen

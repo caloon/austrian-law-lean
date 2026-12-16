@@ -91,6 +91,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Artikel: A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 8, 8a, 9, 9a B-VG: Staatssprache und Minderheitenrechte, Farben, Flagge und Wappen, Völkerrecht als Bestandteil des Bundesrechts (zwei Lesarten), Landesverteidigung und Zivildienst | `sprachlichZulaessig`, `bundeswappen`, `wegTraegt`, `wehrstatus`, `zivildienstpflicht`
+
 namespace AustrianLawLean.BVG.Staatsmerkmale
 
 open AustrianLawLean.Grundlagen.Wertung

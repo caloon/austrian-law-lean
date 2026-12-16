@@ -92,6 +92,8 @@ Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 189, 221 UGB, UGB-Schwellenwerte-Verordnung, §§ 124, 125 BAO | `unter_schwelle_nie_pflicht`, `zwei_jahre_pflicht_im_vierten`, `klasse_monoton`
+
 namespace AustrianLawLean.UGB.Rechnungslegung
 
 /-! ## Rechnungslegungspflicht (§ 189 UGB) -/

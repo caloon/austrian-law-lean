@@ -58,6 +58,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 207a StGB (Stufen, Strafausschlüsse Abs 5 und 6), OGH RS0128662, RS0132691, RS0132692, RS0130262, RS0127379, RS0123352 | `beispiele_207a`, `ausschluesse_207a`
+
 namespace AustrianLawLean.StGB.Kindesmissbrauchsmaterial
 
 open AustrianLawLean.Grundlagen.Wertung

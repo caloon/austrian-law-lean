@@ -66,6 +66,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 1035 (43 Treffer), § 103
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1035 bis 1040 ABGB, OGH RS0114088, RS0134256 | `goa_gdw`, `lesarten_interessen_weichen_nur_ab`, `folge1040_gdw`
+
 namespace AustrianLawLean.ABGB.GeschaeftsfuehrungOhneAuftrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -103,6 +103,8 @@ privatrechtlichem Vertrag, was hier mit dem ASVG-Dienstnehmer gleichgesetzt wird
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 22 Z 2, § 25 EStG, § 4 ASVG, § 2 GSVG, § 1 AlVG, § 1 BMSVG, VwGH Ra 2025/08/0025 | `vier_mal_25_gegen_zwei_mal_50`, `grenze_25_prozent`, `einkunftsart_und_versicherung_laufen_auseinander`, `einfluss_monoton`
+
 namespace AustrianLawLean.GmbHG.GesellschafterGeschaeftsfuehrer
 
 open Gesellschafter

@@ -59,6 +59,8 @@ Keine Spannung zwischen Wortlaut und gelesener Rechtsprechung, die ich belegen k
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1157, 1163, 1164, 1164a ABGB, OGH RS0021660, RS0030868, RS0021554 | `abs2_nur_bei_hausgemeinschaft`, `zwingend_liste`, `bereich_1156_bis_1159b`, `z4_gdw_befristet`, `lesarten_abs3_z2`
+
 namespace AustrianLawLean.ABGB.DienstvertragPflichten
 
 open AustrianLawLean.Grundlagen (Datum)

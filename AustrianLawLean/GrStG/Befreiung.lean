@@ -132,6 +132,8 @@ Maß nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 8, 18 Abs 4, 21, 22, 23 GrStG, VwGH 2008/16/0128, Ro 2020/16/0043 | `wohnen_nie_befreit`, `landforst_nie_befreit`, `bundesbahn_betrieb_nie_voll`, `befreit_erst_ab_folgejahr`
+
 namespace AustrianLawLean.GrStG.Befreiung
 
 open AustrianLawLean.GrStG.Steuer

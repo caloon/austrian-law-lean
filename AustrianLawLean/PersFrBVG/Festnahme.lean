@@ -81,6 +81,8 @@ den nächsten Werktag: Die Stunden laufen durch Nacht, Samstag, Sonntag und Feie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 4 PersFrBVG (Befehl, Gefahr im Verzug, Fristen 24 Stunden, 48 Stunden und 24 Stunden mit Grenzen beidseitig, Unterrichtung und Verständigung), Anschluss an StPO § 174 (Entscheidungsfrist), VfGH B260/96, B46/94, G155/91 | `grenze_abs1_beidseitig`, `grenze_abs2_beidseitig`, `grenze_abs5_beidseitig`, `abs5_strenger_als_abs2`, `anhaltung_hoechstens_96`, `befehl_offen_nie_zulaessig`, `gefahr_im_verzug_ersetzt_befehl`, `uebergabe_hoechstfrist_schlaegt_offen`, `rechtzeitig_iff`, `rechtePruefung_ja_iff`
+
 namespace AustrianLawLean.PersFrBVG.Festnahme
 
 open AustrianLawLean.Grundlagen (Datum Uhrzeit)

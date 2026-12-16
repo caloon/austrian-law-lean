@@ -61,6 +61,8 @@ Staatsbürgerschaft selbst (`StbG/Verleihung.lean`; der Fall 7.14, `Faelle/Zugan
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 3 StGG (Zugang zu öffentlichen Ämtern, Fremde), Anschluss an `StGG.Grundrechte.gleichheit_pruefe`, VfGH B70/94, WII-1/96, G181/02 | `kein_anspruch_auf_bestellung`, `fremde_brauchen_staatsbuergerschaft`, `staatsbuerger_wie_gleichheit`, `pruefe_bestimmt_bleibt`
+
 namespace AustrianLawLean.StGG.Aemter
 
 open Grundlagen.Wertung

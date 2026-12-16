@@ -50,6 +50,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (der Wortlaut des Ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 17a AVG (Akteneinsicht, Ausnahmen, Blinde) | `einsicht_beispiele`, `kein_recht_schlaegt_offene_ausnahme`, `kosten_beispiele`, `ausnahme_feststehend_schlaegt_offen`
+
 namespace AustrianLawLean.AVG.Akteneinsicht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -44,6 +44,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 80 (0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 80, 80a, 81 AVG (Verweisungen, Bezeichnungen) | `verweis_beispiele`, `fassung_unabhaengig_vom_zeitpunkt`, `bezeichnung_beispiele`
+
 namespace AustrianLawLean.AVG.Schlussbestimmungen
 
 /-- § 80 AVG: Soweit in diesem Bundesgesetz auf Bestimmungen anderer Bundesgesetze verwiesen wird, sind diese in ihrer jeweils geltenden Fassung anzuwenden. Die Fassung `F` ist beliebig;

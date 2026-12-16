@@ -43,6 +43,8 @@ mit einer anderen Schwelle rechnet, bekommt andere Antworten (`schwelle_aendert_
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Rechtssatz als Beleg (RIS-Rechtssätze von OGH, VwGH, VfGH) | `gefestigt_grenze`, `gefestigt_antitone`, `belegt_antitone`, `schwelle_aendert_antwort`
+
 namespace AustrianLawLean.Grundlagen.Rechtssatz
 
 /-- Das Gericht, dessen Rechtssatz zitiert wird: OGH (RIS Justiz), VwGH, VfGH. -/

@@ -77,6 +77,8 @@ ist (Parameter `vorteil`), und welche Gruppen bei § 3a Abs 4 zählen (Lesart 4)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Abs 1 bis 3, § 3a Abs 4 und 5 WKGG | `aufnahme_monoton_exakt`, `frueh_grenze`, `stunden_monoton`, `kuerzung_hoechstens_dreissig_prozent`, `ab_sieben_keine_kuerzung`
+
 namespace AustrianLawLean.WrKGG.Gruppen
 
 open AustrianLawLean.Grundlagen

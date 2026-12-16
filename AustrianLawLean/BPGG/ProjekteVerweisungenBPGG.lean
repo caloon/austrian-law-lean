@@ -89,6 +89,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33c bis 36a BPGG | `foerderung_beispiele`, `kein_rechtsanspruch_mittel`, `zuschuss_beispiele`, `online_beispiele`, `weisung_beispiele`, `fassung_beispiele`
+
 namespace AustrianLawLean.BPGG.ProjekteVerweisungenBPGG
 
 open AustrianLawLean.Grundlagen (Datum)

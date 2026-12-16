@@ -136,6 +136,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (3 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 79, 81 bis 85 ZPO, OGH RS0036534, RS0036577 | `uebersendung_frist_samstag`, `kombiniere_kommutativ`, `abweisung_offen`, `missbrauch_wortlaut_und_rechtsprechung`, `verspaetet_bleibt_verspaetet`
+
 namespace AustrianLawLean.ZPO.SchriftsatzVerbesserung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

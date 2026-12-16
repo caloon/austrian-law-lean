@@ -106,6 +106,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 29 (0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29 bis 32 KBGG | `anzeige_grenzen`, `rueckforderung_tatbestaende`, `traeger_kannte_alles`
+
 namespace AustrianLawLean.KBGG.MitteilungBerichtigungRueckforderung
 
 open AustrianLawLean.Grundlagen

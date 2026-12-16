@@ -88,6 +88,8 @@ ganzen kleinsten Einheiten, Kosten in Cent, der verbrauchte Teil wird abgerundet
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 7 KryptowährungsVO, § 27a Abs 4 Z 3a EStG | `verkauf_erhaelt_kosten`, `verkauf_alles_verbraucht_alles`, `beispiel_durchschnitt`
+
 namespace AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 
 /-! ## § 2: Gleitender Durchschnittspreis -/

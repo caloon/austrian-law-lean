@@ -115,6 +115,8 @@ sein Unternehmen“ bezieht, ergibt sich nur aus dem Anteil in Prozent, den der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 19 UStG 1994, VwGH Ra 2026/13/0071, Ra 2023/15/0099 | `abzug_braucht_rechnung`, `kein_abzug_ohne_leistungsdatum`, `pkw_kein_abzug`, `reverse_charge_neutral`
+
 namespace AustrianLawLean.UStG.Vorsteuer
 
 open Rechnung

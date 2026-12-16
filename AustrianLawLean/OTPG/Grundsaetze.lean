@@ -52,6 +52,8 @@ belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 OTPG (freiwillig, unentgeltlich, Organhandel, Werbung) | `gewinn_immer_verboten`, `entschaedigung_nur_lebend_angemessen`, `ohne_gewinn_nicht_nichtig`
+
 namespace AustrianLawLean.OTPG.Grundsaetze
 
 /-- Eine Leistung an die Spenderin oder an Dritte im Zusammenhang mit der Spende. -/

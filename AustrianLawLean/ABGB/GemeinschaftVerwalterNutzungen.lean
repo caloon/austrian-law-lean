@@ -54,6 +54,8 @@ Die Rechtsstellung des Verwalters als Machthaber (§ 837 Satz 1; RS0013751), der
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 837, 838, 840 ABGB, OGH RS0114179 | `abrechnung_feststehend_hoechstens_moeglich`, `lesarten_837_weichen_ab_gdw`, `gleichstand_keine_aussage`, `weitere_zustimmung_aendert_nicht_zu_dagegen`
+
 namespace AustrianLawLean.ABGB.GemeinschaftVerwalterNutzungen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

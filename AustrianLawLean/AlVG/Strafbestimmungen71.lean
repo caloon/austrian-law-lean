@@ -56,6 +56,8 @@ Der VfGH wurde nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 71 bis 73 AlVG (Verwaltungsübertretungen, Strafrahmen, Aufwandsersatz), VwGH 95/08/0172, 95/08/0284 | `uebertretung_beispiele`, `subsidiaer_beispiele`, `uebertretung_monoton`, `strafrahmen_grenzen`, `aufwandsersatz_grenzen`, `abzug_beispiele`
+
 namespace AustrianLawLean.AlVG.Strafbestimmungen71
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

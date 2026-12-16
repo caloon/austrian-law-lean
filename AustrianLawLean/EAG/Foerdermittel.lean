@@ -103,6 +103,8 @@ rechnet nur die Pauschale selbst und die Deckelung der Summe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 72, 72a, 73 EAG und Förderpauschale-Verordnung 2025 (Befreiung, Deckelung, Pauschale, Rückvergütung) | `pauschale_unter_basis`, `pauschale_ab_2028_offen`, `deckel_hoechstens_75_euro`, `verteilung_summe`, `rueckverguetung_hoechstens_60_prozent`, `teiljahr_hoechstens_jahr`
+
 namespace AustrianLawLean.EAG.Foerdermittel
 
 open AustrianLawLean.Grundlagen

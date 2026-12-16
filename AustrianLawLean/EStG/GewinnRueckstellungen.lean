@@ -146,6 +146,8 @@ Kein Mutant überlebt. `ausmassAenderungZulaessig` hat keinen gültigen Mutanten
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 9, 14 EStG 1988 (Maßgeblichkeit, Rückstellungen, Abfertigung und Pension) | `massgeblich_beispiele`, `antrag_grenzfaelle`, `rueckstellung_beispiele`
+
 namespace AustrianLawLean.EStG.GewinnRueckstellungen
 
 open AustrianLawLean.Grundlagen

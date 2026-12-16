@@ -84,6 +84,8 @@ Definitionen ohne gültigen Mutanten: `ladung75`. Handmutanten, alle getötet: `
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 72 bis 77 VfGG (Anklagen nach Art 142 und 143 B-VG: Erhebung, Beilage, Anklageschrift, Voruntersuchung, Vorbereitungsfrist von zwei Wochen in zwei Lesarten, Ladung, Ausschluss der Öffentlichkeit) | `formpflichten_beispiele`, `anklageschrift_alle_drei`, `verlauf_beispiele`, `zurueckziehung_nach_schluss`, `vorbereitungsfrist_grenzen`, `vorbereitungsfrist_lesarten`, `anderer_grund_nie`
+
 namespace AustrianLawLean.VfGG.AnklageErhebungVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

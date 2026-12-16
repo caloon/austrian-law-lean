@@ -75,6 +75,8 @@ Kein Praxisfall: Die Rechtssätze zu §§ 6 und 7 nennen keine Zahlen, die eine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7 DHG (Sechsmonatsfrist, Aufrechnung und Widerspruch), mit § 902 und § 903 ABGB, OGH RS0034575, RS0055187, RS0055092 | `ausgang_grob_und_vorsatz_ohne_paragraph6`, `wortlaut_rechtzeitig_dann_mitFeiertag`, `erloschen_keine_aufrechnung`, `widerspruch_rechtzeitig_unzulaessig`, `erloschen_nie_zulaessig`, `urteil_oder_ende_nicht_beschraenkt`
+
 namespace AustrianLawLean.DHG.Fristen
 
 open AustrianLawLean.AVG.Fristen (Tag Datum Kalender plusMonate tagNr kalender2026)

@@ -127,6 +127,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 539–542, 770–773, 948–949 ABGB, § 166 StGB, OGH RS0134679, RS0133137, RS0012838, RS0014984, RS0079468, RS0079373, RS0018970 | `familiendiebstahl_166_keine_erbunwuerdigkeit_539`, `strafbefreiender_ruecktritt_verhindert_539`, `verzeihung_heilt_erbunwuerdigkeit_immer`, `verzeihung_enterbung_testierfaehig_vs_unfaehig`, `enkel_treten_bei_erbunwuerdigkeit_ein`
+
 namespace AustrianLawLean.ABGB.Erbunwuerdigkeit
 
 open StGB.AllgemeinerTeil StGB.Delikte ABGB.Erbrecht

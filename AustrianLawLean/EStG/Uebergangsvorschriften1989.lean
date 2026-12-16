@@ -130,6 +130,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112a (0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 112a bis 117 EStG 1988 (Übergangsvorschriften zu Bewertung, Abschreibung, Rücklagen, Sonderausgaben) | `ruecklage_beispiele`, `verrechne_summe`, `abfertigung_beispiele`, `minderung_lesarten`, `sonderausgaben117_beispiele`
+
 namespace AustrianLawLean.EStG.Uebergangsvorschriften1989
 
 open AustrianLawLean.Grundlagen (Datum)

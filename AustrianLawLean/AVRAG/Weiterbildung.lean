@@ -158,6 +158,8 @@ Teilzeitbeschäftigung entsprechenden Ausmaß im Kalenderjahr“, keine Rechtspr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 11a AVRAG (Bildungskarenz, Bildungsteilzeit), VwGH Ra 2022/08/0010, Ra 2021/08/0032 | `karenz_teilzeit_nicht_gleichzeitig`, `wechsel_karenz_zu_teilzeit`, `wechsel_teilzeit_zu_karenz`, `halbe_arbeitszeit_grenze`, `wirksam_erst_nach_zustellung`, `abfertigung_nicht_null`, `sonderzahlung_monoton`
+
 namespace AustrianLawLean.AVRAG.Weiterbildung
 
 /-- Länge der Rahmenfrist in Monaten: vier Jahre (§ 11 Abs 1 Satz 2, § 11a Abs 1 Satz 3). -/

@@ -71,6 +71,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1431"` (292 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1431–1433 ABGB, OGH RS0033558, RS0033569, RS0033612, RS0033661 | `sache_oder_lohn`, `bestehende_schuld_nicht_erfasst`, `sperren_1432`, `unfaehiger_zahler_ohne_sperre`
+
 namespace AustrianLawLean.ABGB.Nichtschuld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

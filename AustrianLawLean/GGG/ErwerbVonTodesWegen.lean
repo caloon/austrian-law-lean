@@ -95,6 +95,8 @@ Verbesserungsmangel), Rechtsmittel und Selbstberechnung nach § 26 Abs 4a, die G
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: GGG § 26a Abs 1 und 2, § 2 Z 4, Art VI Z 74 (Eintragungsgebühr beim Erbe, Zeitpunkt der Inanspruchnahme), VwGH Ra 2024/16/0006, Ra 2025/16/0085, Ra 2026/16/0026 | `vorstellung_erst_ab_mai_2022`, `kette_ueber_verlassenschaft`, `eingangs_immer`, `ermaessigung_nie_teurer`
+
 namespace AustrianLawLean.GGG.ErwerbVonTodesWegen
 
 open Grundlagen

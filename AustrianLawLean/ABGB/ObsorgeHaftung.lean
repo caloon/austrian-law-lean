@@ -42,6 +42,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Es fand sich keine Entscheidung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 227, 228 ABGB | `haftung_gdw`, `gehilfenhaftung_gdw`, `erlass_hoechstens_haerte`, `ganz_erlassen_nur_bei_voller_haerte`, `mehr_erlass_weniger_ersatz`
+
 namespace AustrianLawLean.ABGB.ObsorgeHaftung
 
 /-! ## § 227: Haftung für Verschulden -/

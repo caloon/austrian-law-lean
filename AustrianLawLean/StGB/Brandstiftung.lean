@@ -56,6 +56,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 169 StGB, OGH RS0094944, RS0094826, RS0105885, RS0094987, RS0090314, RS0133325, RS0094956, RS0094899 | `brand_abs1`, `brand_abs2`, `brand_folgen`
+
 namespace AustrianLawLean.StGB.Brandstiftung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

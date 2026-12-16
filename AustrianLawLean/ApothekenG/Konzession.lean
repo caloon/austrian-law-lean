@@ -59,6 +59,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10 ApoG (Konzession, Bedarfsprüfung: Hausapotheke, 500 m, 5 500 Personen, Ausnahmen) | `ohne_arzt_keine_konzession`, `hausapotheke_trotz_verhaeltnissen`, `ausnahme_ueberwindet_zahlen`, `fuenfhundert_meter_genuegen`, `fuenftausendfuenfhundert_genuegen`
+
 namespace AustrianLawLean.ApothekenG.Konzession
 
 /-- § 10 Abs 2 Z 2: Mindestentfernung zur nächsten bestehenden öffentlichen Apotheke, in Metern. -/

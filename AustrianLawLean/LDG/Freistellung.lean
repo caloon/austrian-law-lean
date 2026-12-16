@@ -96,6 +96,8 @@ VwGH Ra 2020/14/0006, 2008/18/0624, 2005/08/0195, 2002/05/0349; keine zu Pflegef
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 57, 58, 58c, 58d, 59 LDG (Sonderurlaub, Karenzurlaub, Pflegekarenz, Sabbatical, Pflegefreistellung) | `sonderurlaub_grenze`, `karenz_ende_beispiele`, `pflegekarenz_grenzen`, `meldung_grenze`, `sabbatical_grenzen`, `sabbatical_zulaessig_im_rahmen`, `pflegefreistellung_hoechstausmass`, `berufsschule_wie_lehrverpflichtung`, `kind_zwoelf_lesarten`, `begleitung_grenze`
+
 namespace AustrianLawLean.LDG.Freistellung
 
 open Grundlagen

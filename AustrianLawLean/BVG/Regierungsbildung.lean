@@ -70,6 +70,8 @@ Keine als Spannung geführt. Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 67, 67a, 70 bis 72 B-VG: Vorschlag und Gegenzeichnung, Ernennung, Vorstellung binnen sieben Tagen, Fortführung der Verwaltung, Angelobung | `formvoraussetzungen_faelle`, `zusammentritt_grenze`, `betrauung_faelle`, `angelobung_faelle`
+
 namespace AustrianLawLean.BVG.Regierungsbildung
 
 open AustrianLawLean.Grundlagen

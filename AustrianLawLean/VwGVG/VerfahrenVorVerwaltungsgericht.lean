@@ -90,6 +90,8 @@ der Aufrufer. Welche Paragraphen zum IV. Teil des AVG gehören, ist Eingabe (`im
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17–22 VwGVG (AVG-Anwendung, Parteien, Akteneinsicht, aufschiebende Wirkung) | `avg_fristen_anwendbar`, `unzulaessig_schlaegt_gesetz`, `vor_vorlage_wie_paragraf12`, `einsicht_monoton`, `zuerkennung_monoton_exakt`
+
 namespace AustrianLawLean.VwGVG.VerfahrenVorVerwaltungsgericht
 
 open AustrianLawLean.AVG.Fristen

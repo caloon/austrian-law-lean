@@ -81,6 +81,8 @@ Abgefragt: `ris.py judikatur "EStG 1988 §4 Abs3" --gericht Vwgh` (127 Treffer, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 3, § 10 Abs 1, § 41 Abs 1 Z 1 EStG | `grundfreibetrag_hoechstens`, `ust_durchlaufend_gleich_gewinn`, `veranlagung_grenze`
+
 namespace AustrianLawLean.EStG.Gewinnermittlung
 
 open AustrianLawLean.UGB

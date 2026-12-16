@@ -64,6 +64,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. Nr. 800/1993 (Art. 2 MRG) (Übergang, Stichtage) | `z1_z2_z3_z6_grenzen`, `z4_grenzen`, `z5_bis_z10_grenzen`
+
 namespace AustrianLawLean.MRG.Uebergang1993
 
 open AustrianLawLean.Grundlagen

@@ -288,6 +288,8 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 83 bis 88 StGB (Strafrahmen nach Enderfolg, Fassungen bis 2019 und ab 2020, § 61), OGH RS0092408, RS0092473, RS0092554, RS0092616, RS0132358, RS0090623, RS0092697 (Dauer der Gesundheitsschädigung, an sich schwer, lange Zeit, Beamtenqualifikation) | `alle_normen_erreichbar`, `stimmt_mit_delikte`, `todesfolge_nie_milder`, `absicht_hebt_mindestmass`, `alte_fassung_milder`, `z1_enger_als_72`, `abs2_schuetzt_nicht_vor_abs4`, `offen_bei_z2_ecke`
+
 namespace AustrianLawLean.StGB.Koerperverletzung
 
 open AllgemeinerTeil Delikte

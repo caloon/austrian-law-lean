@@ -120,6 +120,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 62 (11 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62, 64a, 64b, 65, 67, 68 ZPO, OGH RS0034825 (Ergänzung der Sicherheit, Verfahrenshilfe-Verlauf, Entziehung, Fristunterbrechung) | `frist68_beispiele`, `abs68_1_beispiele`, `ueberpruefung_wochenende`
+
 namespace AustrianLawLean.ZPO.Verfahrenshilfeverlauf62
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr tageImMonat)

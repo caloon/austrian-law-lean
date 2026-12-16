@@ -103,6 +103,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 bis §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 47 bis 51 VwGG (Anspruch auf Aufwandersatz, ersatzfähige Kosten, Pauschalen, Fahrtkosten, mehrere Mitbeteiligte, Teilaufhebung, Zurückweisung und Zurückziehung) | `anspruch_faelle`, `anspruch_art133_nur_revisionswerber_und_traeger`, `massgeblicherAusgang_faelle`, `ersatzfaehig_faelle`, `pauschaleBehoerdeZulaessig_grenzen`, `gleicheTeile_grenzen`
+
 namespace AustrianLawLean.VwGG.Aufwandersatz
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

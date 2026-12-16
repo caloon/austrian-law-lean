@@ -84,6 +84,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 261, 265, 272, 273, 274 Abs 4, 275 ABGB, OGH RS0135427, RS0132521, RS0132245, RS0134776 | `lesarten_gegenwaertig_weichen_ab_gdw`, `lesarten_beendigung_weichen_ab_gdw`, `haftung273_gdw`, `fassung_grenzen`, `vermutung_grenze`, `fassungen_weichen_ab`
+
 namespace AustrianLawLean.ABGB.ErwachsenenvertretungBestellung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -94,6 +94,8 @@ Einlangens nach § 33 Abs 3 AVG. Die Wertung „zulässig“ entscheidet der Auf
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12, 15, 16 VwGVG (Einbringung, Vorlageantrag, Beschwerdevorentscheidung) | `binnen_14_tagen_rechtzeitig`, `verspaetet_schlaegt_offen`, `erledigung_monoton_exakt`, `aufschiebende_wirkung_monoton_exakt`, `nachholfrist_hoechstens_drei_monate`
+
 namespace AustrianLawLean.VwGVG.Vorverfahren
 
 open AustrianLawLean.AVG.Fristen

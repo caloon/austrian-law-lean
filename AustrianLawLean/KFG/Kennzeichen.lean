@@ -219,6 +219,8 @@ Rechtsprechung); das Modell kennt die Liste nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 48a, 49, 132 Abs 30 KFG, § 26 KDV, VwGH Ro 2023/11/0016 | `ziffern_spannung`, `rechtsprechung_nie_milder`, `zuweisung_genau_ohne_mangel`, `antrag_nie_nach_ende`, `deckkennzeichen_novelle`
+
 namespace AustrianLawLean.KFG.Kennzeichen
 
 open AustrianLawLean.AVG.Fristen

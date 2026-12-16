@@ -57,6 +57,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §76" --gericht Vwgh --text` (die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 76, 77 FPG (Schubhaft, gelinderes Mittel, Altersgrenzen), VwGH Ra 2026/21/0026 | `unmuendig_nie_schubhaft`, `gelinderes_mittel_vor_schubhaft`, `ohne_ed_kein_gelinderes`, `meldeabstand_24`, `aufenthaltspflicht_72`
+
 namespace AustrianLawLean.FPG.Schubhaft
 
 open AustrianLawLean.AVG.Fristen

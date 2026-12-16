@@ -48,6 +48,8 @@ Abgefragt: `ris.py judikatur "PartG 2012 §5" --gericht Vwgh --text` (7 Treffer,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 4a, 5, 6, 7, 10 PartG (Meldungen, Rechenschaftsbericht, Fristen, Veröffentlichung) | `rechenschaftsberichtTermin`, `nachfrist_vor_veroeffentlichung`, `verlaengerung_begrenzt`, `schwellen_2026`
+
 namespace AustrianLawLean.PartG.Meldung
 
 open AustrianLawLean.Grundlagen

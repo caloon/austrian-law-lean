@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 554 bis 559 ABGB (Erbeinsetzung: einziger Erbe, mehrere Erben, bestimmte und unbestimmte Anteile), OGH RS0128893, RS0128894 | `einziger_erbe_alles`, `rest_an_gesetzliche`, `lesarten_556_weichen_ab`, `gleiche_teile`, `unbestimmte_erhalten_rest`, `mit_unbestimmten_kein_gesetzlicher_rest`, `unbestimmter_gleich_geringster`, `unbestimmter_hoechstens_jeder`, `bestimmte_sinken`, `summe_gleich_nenner`
+
 namespace AustrianLawLean.ABGB.ErbeinsetzungAnteile
 
 /-! ## Hilfen -/

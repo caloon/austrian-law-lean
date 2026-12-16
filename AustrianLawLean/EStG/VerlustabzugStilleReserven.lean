@@ -46,6 +46,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 117a (0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 117a, 118 EStG 1988 (Verlustabzug bei Sanierungsgewinn, stille Reserven) | `p117a_beispiele`, `p118_beispiele`
+
 namespace AustrianLawLean.EStG.VerlustabzugStilleReserven
 
 /-! ## § 117a: Verlustabzug und Verschiebung der steuerlichen Erfassung -/

@@ -103,6 +103,8 @@ Pauschbetrag bis 2020 auch ohne Ausgaben nach Z 2 bis 4 zustand, ist eine Lesart
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 18 Abs 1 Z 5 bis 7, Abs 2, Abs 3 Z 2 EStG | `viertel_mindestens_pauschbetrag`, `ab_60000_nur_pauschbetrag`, `viertel_antiton_einkuenfte`, `spenden_hoechstens_zehn_prozent`
+
 namespace AustrianLawLean.EStG.Sonderausgaben
 
 /-- § 18 Abs 2: Pauschbetrag 60 Euro in Cent. -/

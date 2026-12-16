@@ -122,6 +122,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 109 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 109 bis 112 EStG 1988 (Verrechnung, Mitteilungen, Weitergeltung des EStG 1972) | `aufteilung_summe`, `mitteilung_beispiele`, `kennung_frist_beispiele`, `weitergeltung_beispiele`
+
 namespace AustrianLawLean.EStG.VerrechnungMitteilungenWeitergeltung
 
 open AustrianLawLean.Grundlagen (Datum)

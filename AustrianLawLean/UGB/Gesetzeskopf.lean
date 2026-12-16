@@ -45,6 +45,8 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 UGB (Kopf: Stammfassung, Einführung in Österreich, jüngste Novelle) | `einfuehrung_nach_stammfassung`, `juengste_novelle_nach_einfuehrung`, `kopf_beispiel`
+
 namespace AustrianLawLean.UGB.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

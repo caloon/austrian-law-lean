@@ -76,6 +76,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 22 UStG 1994 | `grenze_sechshunderttausend`, `pauschale_zahllast_null`, `weitererVorsteuerabzug_null`, `zusaetzliche_steuer_summen`, `widerruf_grenze`
+
 namespace AustrianLawLean.UStG.LandForst
 
 open AustrianLawLean.Grundlagen

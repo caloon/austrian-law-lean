@@ -62,6 +62,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 1056 (38 Treffer): die er
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1056 bis 1060 ABGB, OGH RS0020010, RS0019994, RS0020118 | `mehrheit_gdw`, `wegen_preis_gdw`, `genau_haelfte_beidseitig`
+
 namespace AustrianLawLean.ABGB.KaufPreis
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

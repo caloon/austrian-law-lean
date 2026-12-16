@@ -149,6 +149,8 @@ im Einzelnen bemisst, ist nicht entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5 bis 8, 18, 22, 24, 26 bis 29 UVG, § 293 ASVG, OGH RS0042675, RS0076314 | `staffel_monoton_im_alter`, `vorschuss_le_hoechstbetrag`, `verteile27_vorrang_laufender`
+
 namespace AustrianLawLean.UVG.Hoehe
 
 open AustrianLawLean.UVG.Voraussetzungen

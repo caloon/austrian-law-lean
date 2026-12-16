@@ -61,6 +61,8 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62, 63 VwGG (anzuwendendes Recht, Bindung an die Rechtsansicht, Vollstreckung), VwGH Ra 2025/15/0008, Ra 2022/04/0026 | `bindung_monoton`, `bindung_feststehend_schlaegt_offen`, `bindung_vwgh_nur_rechtsprechung`, `keine_stattgabe_keine_pflicht`
+
 namespace AustrianLawLean.VwGG.VerfahrenVollstreckung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

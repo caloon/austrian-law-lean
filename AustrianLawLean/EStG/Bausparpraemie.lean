@@ -123,6 +123,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 108 EStG 1988 | `prozentsatz_grenzen`, `prozentsatz_monoton`, `rueckforderung_sechs_jahre`, `zwoelftel_beispiele`
+
 namespace AustrianLawLean.EStG.Bausparpraemie
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

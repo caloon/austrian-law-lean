@@ -103,6 +103,8 @@ Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 84 Mutanten, 82 gültig, 81 ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 128, 129 EStG 1988 (Mitteilung und Erklärung gegenüber dem Arbeitgeber) | `erklaerungsangaben_genau`, `familienbonus_vorlagen_grenzen`, `fbp_sperre_grenzen`
+
 namespace AustrianLawLean.EStG.Arbeitgebererklaerung
 
 open AustrianLawLean.Grundlagen

@@ -57,6 +57,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 1041 (248 Treffer), § 10
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1041 bis 1044 ABGB, OGH RS0020101, RS0108671 | `lesarten_vertrag_weichen_nur_ab`, `entschaedigungspflichtig_gdw`, `anteil_kreuzmultiplikation`
+
 namespace AustrianLawLean.ABGB.VerwendungAufopferung
 
 /-! ## Verwendung einer Sache zum Nutzen des Anderen (§ 1041 ABGB) -/

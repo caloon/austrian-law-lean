@@ -50,6 +50,8 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssatz und, wo genannt, Volltext):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 110, 111, 115f, 115g, 516 Abs 13 StPO: Sicherstellung von Sachen und Beschlagnahme von Datenträgern und Daten, Rechtslage bis und ab 1. 1. 2025 (Grenze 31. 12. 2024 / 1. 1. 2025), Bericht in 14 Tagen, Gefahr im Verzug | `rechtslage_grenze_beidseitig`, `kontrolle_alt_nur_staatsanwaltschaft`, `daten_ohne_bewilligung_nur_gefahr`, `daten_mangel_schlaegt_offen`, `einsicht_nur_z3`, `bericht_grenze_beidseitig`, `unzulaessig_verletzt`
+
 namespace AustrianLawLean.StPO.Sicherstellung
 
 open AustrianLawLean.Grundlagen (Datum)

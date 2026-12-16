@@ -67,6 +67,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 130 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 130, 131 StGB, OGH RS0108366, RS0092210, RS0092527, RS0131765, RS0132113, RS0086543, RS0133638, RS0113904 | `rahmen_grenzen`, `rahmen_deliktsart`, `beurteile130_ausgaenge`, `abs128_2_rahmen_offen`, `ohne_diebstahl_kein_tatbestand130`, `beurteile131_ausgaenge`
+
 namespace AustrianLawLean.StGB.Diebstahlsqualifikation
 
 open AustrianLawLean.Grundlagen.Wertung

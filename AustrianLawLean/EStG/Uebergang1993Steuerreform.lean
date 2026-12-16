@@ -73,6 +73,8 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 1 Z 63 bis 70 EStG 1988 (BGBl. Nr. 818/1993, Steuerreformgesetz 1993: Auflösung von Rückstellungen, Vorauszahlungen 1994, Kapitalertragsteuer, gleitender Übergang) | `z63_grenzen`, `plan_grenzen`, `z65_grenzen`, `z68_grenzen`, `z69_grenzen`, `z70_grenzen`
+
 namespace AustrianLawLean.EStG.Uebergang1993Steuerreform
 
 open AustrianLawLean.Grundlagen

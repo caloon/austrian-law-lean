@@ -52,6 +52,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 157 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 157, 158 UGB (Anmeldung des Erlöschens, Verwahrung der Bücher, Einsichtsrecht) | `erloeschen157_erloeschen_beispiele`, `anmeldekreise_verschieden`, `verwahrung_beispiele`, `erloeschen157_einsicht_beispiele`, `einsicht_nie_nein`, `andere_art_beispiele`
+
 namespace AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

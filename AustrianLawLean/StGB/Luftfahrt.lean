@@ -46,6 +46,8 @@ Keine belegten. Der Wortlaut „Ebenso ist zu bestrafen“ (§ 186 Abs 2) nennt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 185, 186 StGB (Luftpiraterie, Gefährdung der Sicherheit der Luftfahrt), OGH RS0095017, RS0095008, RS0095010, RS0095014, RS0089674 | `rahmen185_stufen`, `piraterie_merkmale`, `gefaehrdung_alternativen`, `subsidiaer_nicht_straflos`, `unrichtige_mitteilung_wissentlich`
+
 namespace AustrianLawLean.StGB.Luftfahrt
 
 open AustrianLawLean.Grundlagen.Wertung

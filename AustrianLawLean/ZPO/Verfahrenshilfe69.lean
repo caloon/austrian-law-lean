@@ -77,6 +77,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 69 (3 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 69, 70, 72 ZPO (Erschleichen, Einhebung beim Gegner, Verfahren) | `revisor_wochenende`, `rekursbeantwortung_verschoben`
+
 namespace AustrianLawLean.ZPO.Verfahrenshilfe69
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)

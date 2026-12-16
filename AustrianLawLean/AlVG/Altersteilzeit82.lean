@@ -89,6 +89,8 @@ Der Mutant `covidSchadetNicht` (`le` durch `lt`) wird durch das Beispiel mit gle
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 82 AlVG (Übergang Altersteilzeitgeld, Wochen- und Dauerstufen), VwGH 2007/08/0078, 2008/08/0120 | `abs1_beispiele`, `entgegen_beispiele`, `verlaengerung_beispiele`, `covid_beispiele`, `jahreszeitraum_beispiele`, `abs6_beispiele`
+
 namespace AustrianLawLean.AlVG.Altersteilzeit82
 
 open AustrianLawLean.Grundlagen (Datum)

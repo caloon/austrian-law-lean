@@ -96,6 +96,8 @@ Die Rechtssätze stützen `aufschiebendeWirkung_beispiele` (RS0049521, RS0049523
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 63 bis 67 AVG (Berufung, Berufungsvorentscheidung, Vorlageantrag, Entscheidung der Berufungsbehörde) | `anfechtung_beispiele`, `inhaltBerufung_beispiele`, `verzicht_beidseitig`
+
 namespace AustrianLawLean.AVG.Berufung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

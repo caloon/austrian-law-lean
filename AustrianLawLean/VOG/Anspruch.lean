@@ -120,6 +120,8 @@ nicht modelliert; das Modell rechnet mit dem angenommenen Sachverhalt. (3) Alter
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 VOG (Handlung mit mehr als sechs Monaten Strafdrohung, Staatsangehörigkeit, Tatort, Hinterbliebene), Anschluss an §§ 83, 84, 88 StGB, VwGH 2011/11/0102, 2012/11/0209 | `vorsaetzliche_kv_ist_vog_tat`, `fahrlaessige_kv_keine_vog_tat`, `erwerb_nach_tat_nur_inland`, `kinder_altersgrenzen`
+
 namespace AustrianLawLean.VOG.Anspruch
 
 open StGB.AllgemeinerTeil StGB.Delikte

@@ -131,6 +131,8 @@ ob eine Bestrafung aus spezial- oder generalpräventiven Gründen geboten ist, o
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 198 bis 205 StPO, OGH RS0126734, RS0124801 | `diversion_nie_bei_mehr_als_5_jahren`, `schwere_schuld_sperrt`, `einstellung_geht_vor`, `diversion_nur_wenn_alles_erfuellt`, `fortsetzung_nach_endgueltigem_ruecktritt`
+
 namespace AustrianLawLean.StPO.Diversion
 
 open StGB.AllgemeinerTeil

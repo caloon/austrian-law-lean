@@ -73,6 +73,8 @@ ist Wertung des Falles und hier schon als Betrag entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26d, 27a KSchG, § 1168 ABGB, OGH RS0118731, RS0118733, RS0133860 | `schriftform_gdw`, `abs5_aendert_nichts`, `teilbetrag_auch_mitteilungspflichtig`, `reugeld_wie_entgelt`, `ersatzgeschaeft_anspruch_entfaellt`
+
 namespace AustrianLawLean.KSchG.Werkleistungen
 
 open AustrianLawLean.KSchG.Ruecktritt

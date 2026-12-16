@@ -135,6 +135,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 87 (34 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 87 bis 93 ZPO, OGH RS0102241, RS0134844, RS0035634 | `vorschrift_monoton`, `rechtsmittel_wortlaut_und_rechtsprechung`, `edikt_wortlaut_und_rechtsprechung`, `partei_wortlaut_und_rechtsprechung`
+
 namespace AustrianLawLean.ZPO.ZustellungZivilprozess
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

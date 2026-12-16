@@ -84,6 +84,8 @@ Beträge enthält das Modul nicht. Ob die elektronische Übermittlung unzumutbar
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 84, 84a EStG 1988 (Lohnzettel und Lohnbescheinigung: Stichtage, Aussteller, Angaben) | `stichtage_beispiele`, `insolvenz_beispiele`, `quartal_beispiele`, `pflichtangaben_beispiele`
+
 namespace AustrianLawLean.EStG.Lohnzettel
 
 open AustrianLawLean.Grundlagen (Datum)

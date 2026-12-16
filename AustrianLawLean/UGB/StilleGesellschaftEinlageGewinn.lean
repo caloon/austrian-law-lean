@@ -73,6 +73,8 @@ Die Sätze `einseitig_gewinn_zweifel`, `einseitig_verlust_zweifel`, `einseitig_z
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 180 bis 183 UGB (stille Gesellschaft: Einlage, Gewinn- und Verlustbeteiligung, Auszahlung, Mitteilung) | `nachschuss_ohne_vereinbarung`, `nachschuss_vereinbart_offen`, `beide_unbestimmt_angemessen`, `gewinnausschluss_unwirksam`, `verlustausschluss_zulaessig`, `einseitig_gewinn_zweifel`
+
 namespace AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

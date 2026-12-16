@@ -63,6 +63,8 @@ geht ins Leere: § 45 Abs 1 ASVG hat heute keine Litera, die Höchstbeitragsgrun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 61 AKG, § 17 AKG, Verordnung BGBl. II Nr. 286/2008 (Umlage höchstens 0,5 Prozent bis zur Höchstbeitragsgrundlage, Einbehalt durch den Arbeitgeber, Vergütung), VwGH 2013/04/0100, Ra 2020/04/0089 | `umlage_hoechst`, `umlage_monoton`, `ueber_hbg_gleich`, `hoechst_2026`, `lehrling_frei`, `arbeitslos_frei`, `abzug_arbeitgeber`, `netto_plus_verguetung`
+
 namespace AustrianLawLean.AKG.Umlage
 
 open ASVG.Beitragsgrundlage

@@ -63,6 +63,8 @@ Die Prüfpflicht zu Weisungen und Bewährungshilfe (§ 53 Abs 3 Satz 2, § 54 Ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 53 bis 56 StGB (Widerruf, Verlängerung der Probezeit, nachträgliche Verurteilung, Fristen), OGH RS0091737 (Spannung: Nachfrist des § 56), RS0131451, RS0091706 | `tatzeit_davor_nicht`, `verlaengerung_53_grenzen`, `frist_56_grenze`, `lesarten_56_verschieden`
+
 namespace AustrianLawLean.StGB.Widerruf
 
 open AustrianLawLean.Grundlagen (Datum)

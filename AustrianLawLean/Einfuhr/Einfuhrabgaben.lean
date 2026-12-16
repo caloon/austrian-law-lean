@@ -33,6 +33,8 @@ Siehe die drei Module; zusätzlich die Mehrfachbesteuerung bei Verbrauchsteuern 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Zusammenspiel von Zoll, Einfuhrumsatzsteuer und Vorsteuerabzug (§ 5 Abs 4 Z 2, § 12 Abs 1 Z 2 UStG) | `pauschale_verteuert_mindestens`, `pauschale_normalsatz_360`, `netto_belastung_unternehmer`, `befreit_aber_zoll`, `eustTyp_in_gruppe`
+
 namespace AustrianLawLean.Einfuhr.Einfuhrabgaben
 
 open AustrianLawLean.Einfuhr.Zoll (Sendung Rechtslage zoll rundeProm)

@@ -67,6 +67,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 13 (0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 15, 16 UGB (Zuständigkeitsänderung, Publizität mit Frist von 15 Tagen in zwei Lesarten, unrichtige Eintragung), OGH RS0114556, RS0061858, RS0119012 | `verlegung_beispiele`, `publizitaet_beispiele`, `publizitaet_innerhalb_15_tage`, `kleene_beweis_offen`, `fristende_lesarten`, `unrichtig_beispiele`
+
 namespace AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 
 open AustrianLawLean.Grundlagen

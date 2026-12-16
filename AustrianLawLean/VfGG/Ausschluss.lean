@@ -76,6 +76,8 @@ Nicht geprüft, keine Aussage über Spannungen: Das RIS Justiz hat keinen Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 VfGG (Ausschluss und Ablehnung von Mitgliedern) | `keine_ablehnung`, `ausgeschlossen_ja_schlaegt_offen`, `abs5_beispiele`
+
 namespace AustrianLawLean.VfGG.Ausschluss
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

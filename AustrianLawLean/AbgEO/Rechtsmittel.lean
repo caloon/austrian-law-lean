@@ -112,6 +112,8 @@ nichts: Überweisung und Verfügungsverbot ergingen als eigene Bescheide und war
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 19, 52, 77 AbgEO (sieben Gründe der Aufschiebung, Bestand der Vollstreckungsakte, Ausschluss des Rechtsmittels, Vollzugsbeschwerde) | `aufschiebung_beispiele`, `z5_ohne_verzoegerung`, `z7_vor_vollzug`, `ohne_antrag_unzulaessig`, `bestand_beispiele`, `aufschiebung_grenze`, `rechtsmittel_beispiele`, `behelf_beispiele`
+
 namespace AustrianLawLean.AbgEO.Rechtsmittel
 
 open AustrianLawLean.AVG.Fristen

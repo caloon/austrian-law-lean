@@ -49,6 +49,8 @@ Welche Bäume sind geschützt, wie viele Ersatzbäume sind zu pflanzen, was kost
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Neubau, zwei geschützte Bäume und eine zu frühe Fällung (Wiener Baumschutzgesetz) | `fall_schutz`, `fall_ersatz`, `fall_abgabe`, `fall_fristen`, `fall_strafe`
+
 namespace AustrianLawLean.Faelle.Baumfaellung
 
 open WrBaumSchG

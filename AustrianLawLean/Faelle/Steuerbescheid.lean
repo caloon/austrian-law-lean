@@ -75,6 +75,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.9: Der Einkommensteuerbescheid kommt am Donnerstag (BAO, EStG § 41, VwGVG, ZustG) | `anna_beschwerdefrist`, `anna_postenlauf`, `anna_saeumnis`, `anna_antrag`, `finanzamt_wiederaufnahme`
+
 namespace AustrianLawLean.Faelle.Steuerbescheid
 
 open AustrianLawLean.AVG.Fristen

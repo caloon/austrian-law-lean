@@ -84,6 +84,8 @@ als Rechenregel).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 PRG, OGH RS0135289, RS0135290 | `rueckerstattung_abs2_voll`, `entschaedigung_ohne_pauschale`, `mindestfrist_abs3`
+
 namespace AustrianLawLean.PRG.Ruecktritt
 
 /-- Art des Rücktritts vor Reisebeginn. -/

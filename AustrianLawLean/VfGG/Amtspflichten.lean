@@ -94,6 +94,8 @@ Wortlaut selbst:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 8a, 9, 11 VfGG (Gelöbnis, Urlaub, Verschwiegenheit, Entbindung, Meldepflicht, Veröffentlichung) | `gelobtVorAntritt_grenzen`, `urlaub_wie_geloebnis`, `meldung_lesarten`, `dauer_grenzen`
+
 namespace AustrianLawLean.VfGG.Amtspflichten
 
 open AustrianLawLean.Grundlagen

@@ -164,6 +164,8 @@ Keine. Beide Entscheidungen oben füllen unbestimmte Begriffe des Gesetzes („D
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5 Abs 1 und 1a, 99 Abs 6 lit c StVO, §§ 7, 25, 26 FSG, KHVG-Regress, OGH RS0073173, RS0116747, VwGH Ra 2019/11/0061 (Präzisierungen: Vertrauensgrundsatz, Mindestentziehung ohne Verwaltungsübertretung; keine Spannungen) | `vertrauen_wortlaut_gegen_rspr`, `vertrauen_entlastet`, `verwaltungsstrafe_bei_gericht`, `entziehung_wortlaut_gegen_vwgh`, `entziehung_mindestens_drei_monate`, `regress_hoechstens_11000`
+
 namespace AustrianLawLean.StGB.Verkehrsunfall
 
 open FahrlaessigeToetung StVO.Alkohol FSG.Entziehung

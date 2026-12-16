@@ -102,6 +102,8 @@ Abs 1 lit a bis e. Die Bewertung nach dem Ersten Teil des BewG (Abs 5 Satz 3) is
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel`
+
 namespace AustrianLawLean.StiftEG.Eingangssteuer
 
 /-- Was einer Privatstiftung zugewendet wird, soweit es für die Stiftungseingangssteuer zählt

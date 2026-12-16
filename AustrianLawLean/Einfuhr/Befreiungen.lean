@@ -75,6 +75,8 @@ des § 25b im Einzelnen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 4 bis 6 UStG (Reisefreimengen, Kleinsendung 22 Euro bis 30.6.2021, Rückwaren, Sonderregelung § 25b), Art. 6 Abs 3 Anhang UStG | `kleinsendung_nie_nach_juni_2021`, `unter17_keine_mengenbefreiung`, `teilbefreit_hoechstens_schwelle`, `teilbefreit_summe`, `nichtgewerblich_alle_drei`, `binnenmarkt_braucht_befoerderungsnachweis`, `eust_mit_befreiung`, `rueckware_braucht_zollrecht`
+
 namespace AustrianLawLean.Einfuhr.Befreiungen
 
 open AustrianLawLean.Einfuhr.Zoll (monat)

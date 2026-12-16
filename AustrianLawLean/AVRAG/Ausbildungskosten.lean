@@ -110,6 +110,8 @@ die Ausbildung erfolgreich war, sind Parameter (Bool, RS0125435, RS0134745).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2d AVRAG, OGH RS0124682, RS0127499 | `rueckersatz_antiton`, `rueckersatz_hoechstens_kosten`, `nicht_aliquot_nichts`, `nach_bindung_nichts`, `ag_kuendigung_kein_rueckersatz`
+
 namespace AustrianLawLean.AVRAG.Ausbildungskosten
 
 /-- Wie das Arbeitsverhältnis endete, soweit § 2d Abs 3 Z 2 und Abs 4 darauf abstellen. -/

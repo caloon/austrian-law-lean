@@ -48,6 +48,8 @@ gibt es Rechtssätze, die hier nicht modelliert werden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10a WettbG (Pauschalgebühr 6 000 Euro, Fristbeginn) | `fristbeginn_nie_vor_einlangen`, `fristbeginn_monoton`, `ohne_vergebuehrung_kein_beginn`, `gebuehr_beispiele`
+
 namespace AustrianLawLean.WettbG.Anmeldegebuehr
 
 open AustrianLawLean.AVG.Fristen

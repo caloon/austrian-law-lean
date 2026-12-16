@@ -64,6 +64,8 @@ ist keine Aufzählung des ganzen Gesetzes. (2) „Abschnitte 5a bis 12“ steht 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 24e KBGG | `zwei_modelle_schliessen_sich_aus`, `ea_anwendung_beispiele`, `umstieg_nur_mit_ausnahme`, `ea_zaehlt_als_einkommen`
+
 namespace AustrianLawLean.KBGG.Leistungsarten
 
 open AustrianLawLean.KBGG.Kinderbetreuungsgeld (Modell)

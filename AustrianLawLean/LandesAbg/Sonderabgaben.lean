@@ -93,6 +93,8 @@ die Verringerung auf 25 % für Betriebsobjekte (Abs 7) und die Entfall-Fälle (A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Weitere Landes- und Gemeindeabgaben: ORF-Beitrag-Abgaben (Kärnten Musikschulförderbeitrag 30 vH, Steiermark Kultur- und Sportförderungsabgabe 4,70 Euro, Tirol Kulturförderungsabgabe 20 vH), Salzburger Landes-Rundfunkabgabe, Wiener Sportförderungsbeitrag (10 vH bis 28. 2. 2026, 12,5 vH ab 1. 3. 2026), Rahmen der Wiener Umweltabgabe, Kärntner Motorbootabgabe (Gesetz beider Fassungen und Verordnung LGBl. Nr. 93/2024 mit 1,64 und 2,49 Euro, Einnahmengrenze der Gewerbsmäßigkeit 5.000, geltend 6.540 und ab 2027 7.000 Euro), NÖ Seuchenvorsorgeabgabe (Gesetz, 2026 und ab 2027), Steiermärkische Kurabgabe (Rahmen und Befreiung) und Bauabgabe (Einheitssatz 11,40 und 13,04 Euro); Burgenland Windkraft-/PV-Abgabe nicht modelliert; VwGH Ra 2022/13/0106, 2007/17/0012, 2013/17/0137 | `orf_haushalt`, `ohne_beitrag_keine_abgabe`, `kaernten_wie_burgenland`, `stmk_je_beitrag`, `salzburg_rundfunk_gesetz`, `wien_sport_stand`, `wien_sport_bruttonutzen`, `wien_umwelt_rahmen`, `motorboot_drei_werte`, `motorboot_befreiung`, `motorboot_gewerbe_grenze`, `noe_seuche_stufen`, `noe_seuche_geltend_ab_2027`, `kurabgabe_befreiung`, `stmk_bau_einheitssatz`, `bau_einheitssatz_ausgewiesen`
+
 namespace AustrianLawLean.LandesAbg.Sonderabgaben
 
 open Wohnsitzabgaben (Land Fassung Stufe)

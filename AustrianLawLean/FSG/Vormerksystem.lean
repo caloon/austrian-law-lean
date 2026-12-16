@@ -82,6 +82,8 @@ Maßnahme angeordnet oder davon Abstand genommen wurde, ist ein Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30a, 30b FSG, § 7 Abs 3 Z 14 und 15 FSG | `fenster_verlaengert_sich`, `nachschulung_verdraengt_massnahme`, `fruehere_vormerkung_nie_milder`
+
 namespace AustrianLawLean.FSG.Vormerksystem
 
 /-- Folge eines neuen Vormerkdelikts. -/

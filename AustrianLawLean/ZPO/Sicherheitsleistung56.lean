@@ -124,6 +124,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (19 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56 bis 61 ZPO, OGH RS0036088, RS0036040, RS0143728 (Sicherheitsleistung, Kaution des ausländischen Klägers, Erlagsfrist) | `sicherheit_beispiele`, `folge60_beispiele`, `frist_ende_verschoben`
+
 namespace AustrianLawLean.ZPO.Sicherheitsleistung56
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)

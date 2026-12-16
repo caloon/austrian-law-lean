@@ -179,6 +179,8 @@ mit `Abs1 Z6`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 242, 245, 246, 258, 260 bis 274, 865 ABGB, OGH RS0143702, RS0143717 | `hoechstens_eine_art`, `gerichtlich_nur_ohne_andere_moeglichkeit`, `gesetzlich_endet_frueher`, `vertretung_schraenkt_nicht_ein`, `vorrang_der_vorsorge`
+
 namespace AustrianLawLean.ABGB.Erwachsenenschutz
 
 /-- Die vier Vertretungsarten: Vorsorgevollmacht (§§ 260 ff), gewählte (§§ 264 ff), gesetzliche

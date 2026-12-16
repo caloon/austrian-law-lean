@@ -88,6 +88,8 @@ Mitteilung eine Rechtfertigung nennt (`mitteilungMitRechtfertigung`); ob sie sti
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 45 SchUG (mit § 9 SchPflG) | `laenger_als_eine_woche_unterschied`, `schulpflichtige_nie_abgemeldet`
+
 namespace AustrianLawLean.SchUG.Fernbleiben
 
 open AustrianLawLean.SchPflG.Schulpflicht (Organ)

@@ -102,6 +102,8 @@ Zeiten nach Abs 7 (berufliche Tätigkeit) gezählt; Abs 6 (bis 24 Monate, wenn m
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 45, 46 NAG | `abwesenheit_nie_besser_dauer`, `anrechnung_hilft`, `daueraufenthalt_braucht_modul2`, `quotenplatz_nie_schlechter`, `quote_nur_wo_verlangt`
+
 namespace AustrianLawLean.NAG.DauerFamilie
 
 open Voraussetzungen

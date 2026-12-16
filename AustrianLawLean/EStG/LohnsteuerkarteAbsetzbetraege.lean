@@ -99,6 +99,8 @@ gültigen Mutanten: jede Änderung ergibt einen Typfehler, die Beispiele bleiben
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 57 bis 59 EStG 1988 (Absetzbeträge auf der Lohnsteuerkarte, bis 1993) | `ausgleich_gleicht_aus`, `partnerschaft_beispiele`
+
 namespace AustrianLawLean.EStG.LohnsteuerkarteAbsetzbetraege
 
 open AustrianLawLean.Grundlagen

@@ -107,6 +107,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49, 50, 51, 52, 53, 54, 55 AlVG | `verlust_beispiele`, `anzeige_beispiele`, `cent_beispiele`
+
 namespace AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 
 open AustrianLawLean.Grundlagen

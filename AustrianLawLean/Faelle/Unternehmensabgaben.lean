@@ -48,6 +48,8 @@ RIS, geltende Fassung am 7./8. Dezember 2026, CC BY 4.0. Der Wortlaut steht in d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Onlinewerbekonzern mit Banner und Magazin, Digitalsteuer und Werbeabgabe, erfundene Zahlen | `fall_banner`, `fall_magazin_digital`, `fall_magazin_werbeabgabe`, `fall_freigrenze`, `fall_schwelle_lesart`
+
 namespace AustrianLawLean.Faelle.Unternehmensabgaben
 
 open DigiStG.Steuer in

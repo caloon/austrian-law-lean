@@ -52,6 +52,8 @@ gezählt; „Ende der Bezugsdauer“ ist der Monat, in dem der Freibetrag zuletz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 16 Oö. SOHAG (Freibetrag, Schonvermögen) | `freibetrag_nie_ueber_grundsatz`, `freibetrag_gedeckelt`, `wiederholung_nach_36_monaten`
+
 namespace AustrianLawLean.SOHAG.Anrechnung
 
 open SHGG.Anrechnung

@@ -73,6 +73,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §186"` (3
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 186, 188, 189, 190 ABGB, OGH RS0129309, RS0142789, RS0118246, RS0130523, RS0133412 | `dritter_ohne_gefaehrdung_genuegt`, `lesarten188_weichen_nur_ab`, `grundlose_ablehnung_entzieht`, `einschraenkung_ohne_antrag_braucht_gefaehrdung`, `unterhalt_vor_kjht_bindend`
+
 namespace AustrianLawLean.ABGB.KontakteInformation
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

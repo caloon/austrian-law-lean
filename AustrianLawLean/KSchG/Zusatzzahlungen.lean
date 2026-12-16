@@ -51,6 +51,8 @@ Ausnahmen des § 5a Abs 2 zutreffen, ist ausgenommen, wenn mindestens eine davon
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6b, 6c KSchG (Hotline, Zusatzentgelte, Voreinstellung) | `entgelt_verboten_gdw`, `voreinstellung_keine_zustimmung`, `ausgenommen_nicht_geregelt`, `ausnahme_abs4_genau`, `nachtraeglich_wirksam`
+
 namespace AustrianLawLean.KSchG.Zusatzzahlungen
 
 open AustrianLawLean.KSchG.Informationspflichten

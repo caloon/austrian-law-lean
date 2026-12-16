@@ -65,6 +65,8 @@ Abgefragt: `ris.py judikatur "NISG §34" --gericht Vwgh` und `"NISG 2026 §34"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 34, 35 NISG 2026 (erheblicher Vorfall, Frühwarnung 24 Stunden, Meldung 72 Stunden, Vertrauensdienste, Fortschritts- und Abschlussbericht) | `fruehwarnung_genau_24_stunden`, `meldung_72_stunden`, `vertrauensdienst_meldung_24_stunden`, `meldung_nie_vor_fruehwarnung`, `abschluss_laufender_vorfall`, `abschluss_klemmregel`
+
 namespace AustrianLawLean.NISG.Meldung
 
 open AustrianLawLean.Grundlagen

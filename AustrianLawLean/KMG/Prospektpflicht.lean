@@ -89,6 +89,8 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_kleinanleger_nein`
+
 namespace AustrianLawLean.KMG.Prospektpflicht
 
 /-- Worauf sich das Angebot bezieht: auf Veranlagungen (1. Hauptstück KMG 2019) oder auf Wertpapiere (2. Hauptstück). -/

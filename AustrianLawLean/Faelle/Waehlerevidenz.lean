@@ -52,6 +52,8 @@ Jahr 2027 (für die Zehnjahresfrist gilt ein Wochenendkalender).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Mira, die Wählerevidenz und der Berichtigungsantrag (WEviG) | `mira_inland`, `y_inland_und_ausland`, `antrag_fristen`, `mira_ausland`, `pauschale_graz`
+
 namespace AustrianLawLean.Faelle.Waehlerevidenz
 
 open WEviG Eintragung Berichtigung Kosten

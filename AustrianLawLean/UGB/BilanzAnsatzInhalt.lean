@@ -110,6 +110,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 197 bis 200 UGB (Ansatz, Rechnungsabgrenzung, Rückstellungen, latente Steuern, Haftungsverhältnisse), OGH RS0133203, RS0133204 | `aktivierung_verboten`, `bilanzgruppen_gesondert`, `anlage_umlauf_gegenseitig`, `rap_beidseitig`, `disagio_tilgung`, `rueckstellung_pflicht`
+
 namespace AustrianLawLean.UGB.BilanzAnsatzInhalt
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

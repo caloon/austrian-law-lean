@@ -87,6 +87,8 @@ Nicht abgefragt: VwGH und VfGH; gerade zum Verfahren vor dem Verfassungsgerichts
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21 bis 26 VfGG (Verlegung, Anordnung und Kundmachung, Ausbleiben, Vertretung der Parteien, Verhandlungsbeginn, Fällung und Verkündung des Erkenntnisses) | `verlegungMoeglich_zustimmung_unerheblich`, `kundmachungErfuellt_faelle`, `vertretung_faelle`, `finanzprokuratur_satz2_faelle`, `bevollmaechtigter_faelle`, `berichtVollstaendig_faelle`, `verkuendungsweise_faelle`
+
 namespace AustrianLawLean.VfGG.MuendlicheVerhandlungVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

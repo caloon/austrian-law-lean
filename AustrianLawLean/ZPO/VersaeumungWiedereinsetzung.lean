@@ -161,6 +161,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 144 bis 150, 152 bis 154 ZPO, OGH RS0036149, RS0036692, RS0107387 | `ausschluss_beispiele`, `wiedereinsetzung_beispiele`, `frist_beispiele`, `aufhebung_lesarten_weichen_ab`, `rechtsmittel_lesarten_weichen_ab`, `kostenersatz_ausgang_unerheblich`
+
 namespace AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

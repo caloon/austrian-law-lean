@@ -121,6 +121,8 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate`
+
 namespace AustrianLawLean.GewO.Gewerbe
 
 /-! ## Gewerbsmäßigkeit (§ 1) -/

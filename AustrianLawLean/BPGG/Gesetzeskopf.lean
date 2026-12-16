@@ -51,6 +51,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 16 M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 BPGG (Kopf) | `jungsteNovelle_vor_anzeigedatum`, `kopf_beispiel`
+
 namespace AustrianLawLean.BPGG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

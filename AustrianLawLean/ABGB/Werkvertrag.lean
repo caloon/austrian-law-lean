@@ -65,6 +65,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1165–1167, 1169, 1171, 1172 ABGB, OGH RS0021657, RS0021671, RS0021602 | `werk_gehilfe_zulaessig_dienst_nicht`, `lesarten_1166_weichen_ab`, `pflichten1169_ohne_dienstleistungen`, `tod_besteller_erloschen_nie`
+
 namespace AustrianLawLean.ABGB.Werkvertrag
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

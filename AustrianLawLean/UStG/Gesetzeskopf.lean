@@ -44,6 +44,8 @@ ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 UStG 1994 | `titelzeile_hinkt_nach`, `stammfassung_vor_titelzeile`
+
 namespace AustrianLawLean.UStG.Gesetzeskopf
 
 /-- Kundmachung der Stammfassung („StF: BGBl. Nr. 663/1994“): Nummer 663 des Jahres 1994. -/

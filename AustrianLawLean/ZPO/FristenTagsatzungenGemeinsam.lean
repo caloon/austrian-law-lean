@@ -77,6 +77,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 140 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 140 bis 143 ZPO, OGH RS0036623 (Analogie) | `verweigerung_beispiele`, `haelften_summe`, `rechtmaessigkeit_unerheblich`, `anfechtbarkeit_grenzen`
+
 namespace AustrianLawLean.ZPO.FristenTagsatzungenGemeinsam
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

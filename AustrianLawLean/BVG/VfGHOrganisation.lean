@@ -83,6 +83,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 147, 148 B-VG: Zahl der Mitglieder und Ersatzmitglieder, Ernennungswege, Berufskreise, Wohnsitzquote, Unvereinbarkeit, Altersgrenze, Verlust des Amtes, Teilnahme- und Anhörungsrecht | `ernennbar`, `karenzHindernis`, `amtImJahrDerAltersgrenze`, `feststellungVerlust`
+
 namespace AustrianLawLean.BVG.VfGHOrganisation
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -48,6 +48,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): RS0111790 betrifft die Zählung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 215, 216, 217, 221 ABGB, OGH RS0111790 | `spareinlage_geeignet_gdw`, `wertpapier_z4_nur_mit_allen`, `umschichtung_gdw`, `umschichtung_feststehend_nein_schlaegt_offen`, `umschichtung_monoton`
+
 namespace AustrianLawLean.ABGB.MuendelgeldAnlage
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

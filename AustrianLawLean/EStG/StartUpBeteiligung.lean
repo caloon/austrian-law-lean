@@ -89,6 +89,8 @@ Nebenaussagen, die in Kommentaren stehen, aber nicht gerechnet werden: die Anpas
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 67a EStG 1988 (Start-Up-Mitarbeiterbeteiligung: Voraussetzungen, Zufluss, fester Satz 27,5 % auf 75 %) | `feststehend_schlaegt_offen`, `jede_voraussetzung_noetig`, `dreijahresfrist_grenze`, `tod_ohne_fristen`
+
 namespace AustrianLawLean.EStG.StartUpBeteiligung
 
 open AustrianLawLean.Grundlagen (Datum)

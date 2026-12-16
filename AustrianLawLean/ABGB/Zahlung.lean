@@ -107,6 +107,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1412" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1411–1416 ABGB, OGH RS0111140, RS0034703, RS0105482 | `lesarten_annahmezwang_weichen_nur_ab`, `lesarten_widmung_weichen_nur_ab`, `lesarten_teilzahlung_weichen_nur_ab`, `lesarten_anrechnung_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Zahlung
 
 /-! ## Erlöschen und Zahlung (§§ 1411, 1412 ABGB) -/

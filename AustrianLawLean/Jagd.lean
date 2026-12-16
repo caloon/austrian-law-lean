@@ -40,6 +40,8 @@ Burgenland, Kärnten, Salzburg, Steiermark, Tirol, Vorarlberg und Wien. Alles, w
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Länderauswahl NÖ und OÖ (Vergleich mit `Fischerei`) | `mindestalter_gleich`, `waffenverbot_sperrt_beide`, `gastkarte_vergleich`, `ganzjaehrig_geschont_vergleich`, `jagdkarte_nach_fischerkarte_ooe`
+
 namespace AustrianLawLean.Jagd
 
 open Grundlagen

@@ -92,6 +92,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6 bis 10 ZPO, OGH RS0037720 (Schlusssatz § 6a) | `frist_grenze`, `fruchtlose_frist_schlaegt_offen`, `bindende_entscheidung_verhindert`, `kurator_alle_voraussetzungen`, `kosten_veranlasser`
+
 namespace AustrianLawLean.ZPO.Prozessfaehigkeitsmangel
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

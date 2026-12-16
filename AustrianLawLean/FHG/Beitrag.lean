@@ -52,6 +52,8 @@ VfGH (0 Treffer) und Justiz (2 Treffer zu § 18 FHStG). Keine Entscheidung betri
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 2 und 4 FHG: Höchstbetrag des Studienbeitrags, Drittstaaten, Pauschalen | `grenze_hoechstbetrag`, `zulaessig_gdw_hoechstbetrag`, `pruefe_mono`
+
 namespace AustrianLawLean.FHG.Beitrag
 
 /-- Wer zahlt: nach § 4 Abs 2 und 3 FHG ordentliche oder außerordentliche Studierende. -/

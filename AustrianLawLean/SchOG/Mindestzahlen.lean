@@ -97,6 +97,8 @@ modelliert (`none`), weil § 8h Abs 3a und 3b in dieser Form erst seit 19. Febru
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8d, 8h, 43, 130e SchOG (Tagesbetreuung, Deutschförderung, Ethikgruppe, Zweidrittelmehrheiten) | `zweidrittel_grenze`, `verschraenkt_alle_bedingungen`, `tagesbetreuung_grenze`, `deutschfoerder_grenze`, `klasse_vier_mal`, `kurs_dauer_grenze`, `konzept_2026_laenger`, `konzept_130e_verlaengert`, `ethik_mindestens_zehn`, `ethik_grenze`
+
 namespace AustrianLawLean.SchOG.Mindestzahlen
 
 open AustrianLawLean.Grundlagen

@@ -60,6 +60,8 @@ Tage danach ohne Kalender offen, `pruefenKalender` entscheidet nach Art 5), die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Neubauwohnung vom Bauträger (BTVG) | `kaeuferin_ruecktritt`, `kaeuferin_verfrueht`, `kaeuferin_rueckforderung`, `kaeuferin_maengel`
+
 namespace AustrianLawLean.Faelle.Neubauwohnung
 
 open BTVG.Ratenplan

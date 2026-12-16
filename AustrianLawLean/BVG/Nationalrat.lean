@@ -85,6 +85,8 @@ Keine belegten: Zu Art 25 bis 29 liegt im Zwischenspeicher keine Rechtsprechung 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 24 bis 29 B-VG: Sitz, Wahlbehörden (Beisitzer), Gesetzgebungsperiode (fünf Jahre, offener Zusammentrittstag), Einberufung binnen 30 Tagen, Tagungen, Verlangen (Drittel, zwei Wochen), Auflösung (100 Tage), Selbstauflösung ohne Bundesrat | `bruchteile_grenzen`, `nach_zeitablauf`, `nach_aufloesung`, `verlangen_grenzen`, `neuwahl_grenze`, `selbstaufloesung_ohne_bundesrat`
+
 namespace AustrianLawLean.BVG.Nationalrat
 
 open AustrianLawLean.Grundlagen (Datum)

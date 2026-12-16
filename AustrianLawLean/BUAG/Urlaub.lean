@@ -70,6 +70,8 @@ Gelesen an der Quelle (RIS, `ris.py` mit `--datum`, BGBl-PDF, parlament.gv.at):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 4b, 6, 7 BUAG (Urlaubsausmaß, Anwartschaftswochen, Schichturlaub, Verbrauch und Verfall), OGH RS0124724 | `ausmass_hoechstens_vollausmass`, `ausmass_monoton`, `ausmass_volles_jahr`, `schichturlaub_je_acht_wochen`, `teilwochen_monoton`, `verbraucht_nie_verfallen`, `buag_laenger_als_urlg`
+
 namespace AustrianLawLean.BUAG.Urlaub
 
 open AustrianLawLean.AVG.Fristen (Datum tagNr)

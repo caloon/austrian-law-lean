@@ -66,6 +66,8 @@ ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH (zur Legitimation zur W
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 67 VfGG (Wahlanfechtung: anfechtbare Gegenstände, Quorum eines Zehntels der Landtags- und Gemeinderatsmitglieder, Wählergruppen, Wahlwerber, aufschiebende Wirkung, Wählerevidenzen) | `zehntel_grenzen`, `quorum_grenzen`, `berechtigung_waehlergruppe`, `aufschiebende_wirkung_beispiele`, `anfechtbar_beispiele`
+
 namespace AustrianLawLean.VfGG.WahlanfechtungVfGH
 
 open AustrianLawLean.Grundlagen.Wertung

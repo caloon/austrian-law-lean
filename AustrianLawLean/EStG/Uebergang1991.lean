@@ -58,6 +58,8 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 2 (BGBl. Nr. 28/1991 und Nr. 412/1991), Art. 1 (BGBl. Nr. 695/1991), Art. 6 (BGBl. Nr. 699/1991, Umgründungssteuergesetz) EStG 1988 | `bgbl28_412_grenzen`, `bgbl28_gleich_bgbl412`, `bgbl695_ziffer_grenzen`, `bgbl699_grenzen`
+
 namespace AustrianLawLean.EStG.Uebergang1991
 
 open AustrianLawLean.Grundlagen

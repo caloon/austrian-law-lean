@@ -106,6 +106,8 @@ angetreten ist; die Wiederholung einer davon ist keine weitere.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 1 und § 4 Abs 3 BRPG; keine Rechtsprechung zur Norm selbst (gesucht, Kopf) | `ausbildung_30_bis_35_monate`, `dienstpruefung_monoton`, `bhs_module_unter_drei_jahren_offen`, `vierte_ohne_zugang_nie`, `letzte_vor_neunzehn_nie`, `neunzehn_grenzen`
+
 namespace AustrianLawLean.BRPG.Zugang
 
 open AustrianLawLean.Grundlagen

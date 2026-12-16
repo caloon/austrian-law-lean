@@ -50,6 +50,8 @@ modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 144 BVergG 2018, VwGH Ro 2023/04/0039 | `zu_frueh_absolut_nichtig`, `ohne_mitteilung_nicht_per_se_nichtig`, `elektronisch_nie_spaeter`
+
 namespace AustrianLawLean.BVergG.Zuschlag
 
 /-- Wie die Mitteilung der Zuschlagsentscheidung übermittelt wurde (§ 144 Abs 1 Satz 3 und 4). -/

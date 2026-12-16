@@ -73,6 +73,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 241a bis 241h StGB (unbare Zahlungsmittel, Tätige Reue) | `beurteile`, `aufhebung`
+
 namespace AustrianLawLean.StGB.UnbareZahlungsmittel
 
 open AustrianLawLean.Grundlagen.Wertung

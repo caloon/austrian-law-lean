@@ -76,6 +76,8 @@ Beteiligte, nicht aber das Gemeinschaftsunternehmen, besteht dieses doch noch ni
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8 KartG, OGH RS0128934 | `konzern_kein_zusammenschluss`, `anteilserwerb_beispiele`, `tatbestaende_beispiele`, `medien_beispiele`
+
 namespace AustrianLawLean.KartG.Zusammenschluss
 
 /-- § 7 Abs 1 und 2 KartG: Die Tatbestände eines Zusammenschlusses. -/

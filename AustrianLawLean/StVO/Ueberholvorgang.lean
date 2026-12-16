@@ -75,6 +75,8 @@ Abgefragt mit `ris.py judikatur "StVO 1960 §15"` am 10. Dezember 2026: OGH (11 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 15 StVO (Überholen: Seite, Anzeige, Seitenabstand, Geschwindigkeit des Überholten), § 2 Abs 1 Z 29, OGH RS0073795, RS0074028, RS0074003, VwGH 89/18/0179, 97/03/0364, 83/03/0027, 87/03/0059, 86/18/0097, 2000/03/0032 | `links_abbieger_genau_bei_beiden`, `seite_beispiele`, `seitenabstand_grenzen`, `spannung_seitenabstand`, `abs5_grenze`, `fahrzeugreihen_grenze`, `warnzeichen_beispiele`
+
 namespace AustrianLawLean.StVO.Ueberholvorgang
 
 open AustrianLawLean.Grundlagen.Wertung

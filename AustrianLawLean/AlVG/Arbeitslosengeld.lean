@@ -121,6 +121,8 @@ ein Parameter (`Option`: kein Anspruch oder Betrag pro Tag).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 14, 18, 21 AlVG, VwGH Ra 2024/08/0124 | `jung_nie_schlechter`, `bezugsdauer_monoton`, `tagessatz_hoechstens_obergrenze`, `tagessatz_monoton`
+
 namespace AustrianLawLean.AlVG.Arbeitslosengeld
 
 open ASVG.Pflichtversicherung

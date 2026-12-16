@@ -56,6 +56,8 @@ Rückrechnung mitzählt, sagt die Rechtsprechung nicht (die Rückrechnung zählt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Hilfsmodul: zurückgerechnete und vorwärts gerechnete Fristen der Rechnungslegung (zwei Lesarten, § 902 ABGB) | `rueckrechnung_klemmgrenze`, `fruehesterTag_samstag`, `nichtFrueherAls_beidseitig`, `nichtFrueherAls_werktag`, `monateAbBeginn_beispiel`, `rechtzeitigBis_beispiel`
+
 namespace AustrianLawLean.UGB.RechnungslegungFristen
 
 open AustrianLawLean.Grundlagen (Datum)

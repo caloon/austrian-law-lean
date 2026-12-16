@@ -41,6 +41,8 @@ Abgefragt: `ris.py judikatur "RAO §54" --gericht Justiz --text` (1 Treffer) und
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 21 Abs 3 und § 54 RAO in der geltenden und der ab 1. Jänner 2028 kundgemachten Fassung (Mitteilung an die Versorgungseinrichtung, Entscheidungsstelle) | `neu_erweitert_alt`, `versorgungseinrichtung_nur_ab_2028`, `frist_gleich_in_beiden_fassungen`, `wechsel_am_1_jaenner_2028`
+
 namespace AustrianLawLean.RAO.Fassung2028
 
 open AustrianLawLean.Grundlagen

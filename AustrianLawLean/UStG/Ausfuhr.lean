@@ -105,6 +105,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 9 UStG 1994 | `inlaendische_zweigniederlassung_nie_auslaendisch`, `ohne_buchnachweis_keine_ausfuhr`, `bearbeitung_unerheblich`, `gepaeck_ausruestung_nie`, `ausruestung_nur_fuer_auslaendischen_unternehmer`
+
 namespace AustrianLawLean.UStG.Ausfuhr
 
 open AustrianLawLean.Grundlagen

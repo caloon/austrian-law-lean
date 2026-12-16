@@ -62,6 +62,8 @@ sind nicht modelliert und liefern die Werte, die der Aufrufer übergibt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono`
+
 namespace AustrianLawLean.KOVG.Minderung
 
 /-- § 9 Abs 1 KOVG, Lesart des Wortlauts: Eine Einschätzung ist eine durch zehn teilbare Stufe oder der Wert genau fünf

@@ -121,6 +121,8 @@ bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 14 EMRK (Verbot der Benachteiligung: offene Merkmalsliste, sonstiger Status als Wertung, Vergleichbarkeit, Rechtfertigung), VfGH G230/2021, E4248/2017, E2977/2021, EGMR (ethnische Herkunft) | `ohne_konventionsrecht_nichtBetroffen`, `erlaubt_nur_mit_rechtfertigung`, `sonstiger_status_wie_genannt`, `sexuelle_orientierung_wie_genannt`, `ethnische_herkunft_wie_rasse`, `ethnische_herkunft_erlaubt_streng`, `pruefe_bestimmt_bleibt`
+
 namespace AustrianLawLean.EMRK.Diskriminierung
 
 open Grundlagen.Wertung

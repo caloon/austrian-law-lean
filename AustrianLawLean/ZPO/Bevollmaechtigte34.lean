@@ -126,6 +126,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 34 (11 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 34 bis 39 ZPO, OGH RS0109541, RS0107742 (Bevollmächtigte: Wirkung der Handlungen, Erlöschen, Anzeige, Vollmachtsmangel; Fristbausteine nach § 125, § 126 ZPO) | `wirksamkeit_beispiele`, `lesarten_gehen_bei_protokoll_auseinander`
+
 namespace AustrianLawLean.ZPO.Bevollmaechtigte34
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)

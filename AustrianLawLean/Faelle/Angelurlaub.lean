@@ -60,6 +60,8 @@ Oö. Fischereigesetz 2020 § 13 (`LOO40021162`), § 14 (`LOO40021163`), § 15 (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.5: Angelurlaub mit Gastkarte und Kindern | `karl_noe`, `jonas_noe`, `hecht`, `oberoesterreich`
+
 namespace AustrianLawLean.Faelle.Angelurlaub
 
 open Grundlagen

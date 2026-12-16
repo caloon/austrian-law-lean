@@ -174,6 +174,8 @@ die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6 Abs 4 und 5, 8 bis 11, 13, 14 TNG 2011: Rücktrittsfrist, Informationsmängel, Ende an freien Tagen offen, Nebenverträge und Kredit | `beginnNach_faelle`, `Fristlage.lage_geordnet`, `Fristlage.frist_grenzen`, `mangel_verlaengert`, `frist_zwischen_14_tagen_und_jahr`, `spaeteres_nachholen_nie_frueher`, `kumulativ_zusatzmangel_verkuerzt`, `offen_nur_bei_beiden_maengeln`, `zusammentreffen_offen`, `sofort_grenze`, `erstreckung_vollstaendig`
+
 namespace AustrianLawLean.TNG.Ruecktritt
 
 open AustrianLawLean.Grundlagen

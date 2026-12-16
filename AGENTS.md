@@ -100,8 +100,9 @@ prüfbar und aussagekräftig** ist:
      zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
      `AustrianLawLean/Pruefungen/`. Gibt ein Modul einen Prüfbericht als Text aus (`#eval IO.println (bericht …)`), bekommt es
      eine Seite „Ausprobieren“ (Abschnitt 3a unten).
-   * Aktualisierung des Stands in `stand/` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
-     `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
+   * Aktualisierung des Stands in `stand/` (`normen`, `judikatur`, ggf. `abdeckung`), die Zeile `-- Modultabelle:` im
+     Modul (3d), danach `python3 tools/module_erzeugen.py` (erzeugt `AustrianLawLean.lean` und `site/module.md`, Quelle
+     der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
 3. **Archivierung erledigter Ringe in `plan-archiv/` (seit 11. 12. 2026):**
    * Sobald ein ganzer Ring oder ein abgeschlossener Themenblock vollständig erledigt ist (keine offenen
      `AP nn` mehr darin), wird er aus `PLAN.md` in eine eigene, überschaubare Datei unter `plan-archiv/`
@@ -239,6 +240,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
    python3 verify/test_merge_stand.py   # Merge-Treiber für stand/*.json (3d); läuft auch in verify/check_sources.sh
    python3 verify/test_stand_daten.py   # Laden/Speichern des Rechtsstands je Gesetz (tools/stand_daten.py, 3d); läuft auch in verify/check_sources.sh
+   python3 verify/test_module_erzeugen.py   # erzeugte AustrianLawLean.lean und site/module.md, Merge-Treiber, alte Branches (3d); läuft auch in verify/check_sources.sh
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
@@ -278,10 +280,25 @@ prüfbar und aussagekräftig** ist:
    * **Stand-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
      für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
      `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.
-   * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (Stand in `stand/`, Importe, Zeilen in `site/module.md`) zusätzlich als
-     `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
-     mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
-     geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
+   * **Importe und Modultabelle werden erzeugt (seit 16. 12. 2026):** `AustrianLawLean.lean` (alle Module, alphabetisch)
+     und `site/module.md` (Tabelle der Module, alphabetisch, Quelle der Seiten „Inhalt“) schreibt nur
+     `python3 tools/module_erzeugen.py`; beide sind eingecheckt, aber nie von Hand zu ändern. Die Zeile eines Moduls steht
+     im Modul, direkt unter dem Modulkopf: `-- Modultabelle: <Bestimmungen> | <Beispiele für Sätze>` (etwa
+     ``-- Modultabelle: §§ 366, 367, 380, 442 ABGB, vier Rechtssätze des OGH | `nemo_plus`, `vom_dieb` ``; den Link auf
+     die Datei setzt der Erzeuger). Eine Zeile anderer Form (mehrere Dateien, ein Verzeichnis, „(Fall 1.5)“) steht ganz als
+     `-- Modultabelle-Zeile: | [`…`](…) | … | … |`. Module ohne Zeile (Fragen, die meisten Fälle) stehen nicht in der
+     Tabelle. Der Fließtext unter der Tabelle steht in `site/module-text.md`. Das Gate prüft mit
+     `python3 tools/module_erzeugen.py --pruefen`, dass beide Dateien der erzeugten Fassung entsprechen; ein neues Modul ohne
+     erneutes Erzeugen ist also ein Fehler, wie früher ein fehlender Import. Übergabedateien (`uebergaben/`,
+     `--uebergabe-schreiben`) gibt es nicht mehr: Der Stand mergt je Eintrag, die erzeugten Dateien mergt der Treiber
+     `merge=erzeugt` (Importe als Menge, Tabellenzeilen je Modul); danach `python3 tools/module_erzeugen.py`.
+     **Branches von vor der Umstellung** (Tabelle von Hand, Import von Hand, Übergabedatei): nach `git merge`
+     `python3 tools/integrieren.py --nach-merge`. Es wendet die Änderungen des Branches an `site/module.md` (neue und
+     geänderte Zeilen, gegen die Merge-Basis) auf die Köpfe seiner Module an, seine Änderungen am Fließtext auf
+     `site/module-text.md`, nimmt Zeilen aus seinen Übergabedateien für Module ohne Zeile, entfernt `uebergaben/` und
+     erzeugt beide Dateien. Eine Zeile, die beide Seiten verschieden geändert haben, meldet es als Konflikt (im Kopf bleibt
+     die eigene). Ohne Merge (etwa ein alter Stand in einer Kopie): `python3 tools/module_erzeugen.py --uebernehmen <alte site/module.md>`
+     schreibt fehlende Zeilen in die Köpfe.
    * **Rechtsstand je Gesetz (`stand/`, seit 16. 12. 2026):** Statt eines `stand.json` liegt der Stand in `stand/`:
      `kopf.json` (Stichtag `stand`, `geprueft`, `offen`, …), je Gesetz `<Kurz>-<Gesetzesnummer>.json` mit `land` (bei
      Landesrecht; Gesetzesnummern der Länder sind nicht eindeutig), `gesetzesnummer` und den Listen `normen`, `judikatur`,
@@ -297,9 +314,10 @@ prüfbar und aussagekräftig** ist:
      Konflikt stehen Marker in der Datei: von Hand lösen, `python3 tools/stand_daten.py ordnen`, `git rm stand.json`,
      `git add stand`. **Nicht** `teilen`: Das schreibt `stand/` ganz aus dem `stand.json` des Zweigs neu und verliert
      alle Änderungen von main seit dem Abzweigen (nur für die einmalige Umstellung gedacht).
-   * **Merge-Treiber für `stand/*.json` (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon `tools/git_einrichten.sh`
-     aufrufen. Das gilt einmal für alle Worktrees. `--pruefen` zeigt, ob es eingerichtet ist; nach einer Änderung an
-     `tools/merge_stand.py` erneut aufrufen; eine fremde `merge.stand.driver`-Einstellung ersetzt es nur mit `--erzwingen`.
+   * **Merge-Treiber für `stand/*.json` und die erzeugten Dateien (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon
+     `tools/git_einrichten.sh` aufrufen. Das gilt einmal für alle Worktrees. `--pruefen` zeigt, ob es eingerichtet ist; nach
+     einer Änderung an `tools/merge_stand.py` oder `tools/module_erzeugen.py` erneut aufrufen; fremde
+     `merge.stand.driver`/`merge.erzeugt.driver`-Einstellungen ersetzt es nur mit `--erzwingen`.
      Danach mergt git jede Datei in `stand/` je Eintrag (`.gitattributes`: `stand/*.json merge=stand`). Schlüssel wie in `verify/test_ris.py`:
      (land, gesetzesnummer, art, nummer), bei mehrfach bezeichneten Artikeln mit Dokumentnummer; `judikatur` (norm,
      gericht), `abdeckung` (land, gesetzesnummer). Übernommen werden Änderungen nur einer Seite, neue Einträge beider Seiten
@@ -316,12 +334,15 @@ prüfbar und aussagekräftig** ist:
      (`python3 verify/test_ris.py`), dann `git add`.
      Ohne Einrichtung nimmt git den Textmerge: Konflikte, im schlimmsten Fall still vertauschte Felder.
      `--nach-merge` behält `stand/` aus dem Merge, wenn der Treiber nachweislich jede von beiden Seiten geänderte Datei gemergt hat (Spur
-     `merge_stand.json` im git-Verzeichnis) oder nur eine Seite sie geändert hat. Dann gehen auch Änderungen der
-     anderen Seite ohne Übergabe nicht verloren, etwa neue Hashes, und neu erzeugt werden nur `AustrianLawLean.lean` und
-     `site/module.md`. Bei einem Konflikt des Treibers bricht `--nach-merge` ohne Änderung ab. Nach einem Textmerge warnt
-     es und nimmt die alte Regel (HEAD plus Übergaben).
+     `merge_stand.json` im git-Verzeichnis) oder nur eine Seite sie geändert hat; neu erzeugt werden dann nur
+     `AustrianLawLean.lean` und `site/module.md`. Bei einem Konflikt des Treibers bricht `--nach-merge` ohne Änderung ab.
+     Nach einem Textmerge warnt es und wendet die Änderungen der anderen Seite je Eintrag auf die eigene Fassung an
+     (`tools/stand_daten.py nachmergen`).
      Der Treiber greift auch in Branches von vor seiner Einführung (`info/attributes` und eine Kopie im gemeinsamen
-     git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub. **Rebase und Cherry-pick:** Dort ist „eigen“ in Markern und
+     git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub. **Merge-Knopf auf GitHub:** Er kennt keinen der Treiber.
+     Textkonflikte in `AustrianLawLean.lean` und `site/module.md` löst man lokal: eine Seite nehmen
+     (`git checkout --theirs -- AustrianLawLean.lean site/module.md`), dann `python3 tools/module_erzeugen.py`, `git add`,
+     committen. **Rebase und Cherry-pick:** Dort ist „eigen“ in Markern und
      Meldungen der Zielzweig (beim Rebase eines Paket-Branches also main) und „andere“ der übertragene Commit.
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
      Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.
@@ -415,7 +436,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
-   (Stand in `stand/`, Importe, Tabelle der Module in `site/module.md`; für Pakete aus Zweigen die Übergabedateien in `uebergaben/`, 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
+   (Stand in `stand/`, Tabellenzeilen in die Modulköpfe, dann `AustrianLawLean.lean` und `site/module.md` erzeugt; 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
    (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und

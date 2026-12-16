@@ -46,6 +46,8 @@ Spruch: Ablehnung der Behandlung, Abtretung an den Verwaltungsgerichtshof; **kei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 32 (VfGH E3591/2025, 29. 9. 2026): Ablehnung der Behandlung einer Beschwerde gegen Pensionssicherungsbeiträge nach § 109 Abs 8 ÄrzteG 1998 und Satzung (höchstens 20 % der Versorgungsleistung); keine Sachentscheidung; Zahlen 20 %, 664 Tage; Ergebnis nach den Wertungen der Begründung: gerechtfertigt | `datum_und_wochentage`, `deckel`, `ergebnis_nach_e3591`, `ohne_wertungen_offen`
+
 namespace AustrianLawLean.Praxisfaelle.PensionssicherungsbeitragAerzte
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -46,6 +46,8 @@ lässt die Frage nach der Eintragung offen (Lesart nach dem Wortlaut). (4) Das R
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 LMSVG (Eintragung und Zulassung von Betrieben), § 90 Abs 4 Z 1 | `pflicht_stufen`, `verstoss_rahmen`
+
 namespace AustrianLawLean.LMSVG.Registrierung
 
 /-- Die Lage eines Betriebs. Keine Voreinstellung. -/

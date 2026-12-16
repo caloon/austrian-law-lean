@@ -75,6 +75,8 @@ welche Funktion „in Betracht kommt“, entscheidet das Heer (Parameter).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 19, 20 WG 2001, VwGH 2010/11/0198 | `wehrpflichtig_nur_maennliche_staatsbuerger`, `funktion_verlaengert`, `rest_monoton`
+
 namespace AustrianLawLean.WG.Wehrpflicht
 
 open Grundlagen

@@ -194,6 +194,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 509, 551, 752–755, 758, 781–785, 787–791 ABGB, OGH RS0133335, RS0133712, RS0133711, RS0135236, RS0012960, RS0143694, RS0133516, RS0133551 | `kind_schenkung_immer_unbefristet`, `gesetzlicher_erbe_bekommt_maximum_aus_erbteilung_und_pflichtteil`, `pflichtteilsverzicht_schuetzt_beschenkten_755`, `haftung_791_begrenzt_auf_ueberschuss`, `fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694`
+
 namespace AustrianLawLean.ABGB.Schenkungsanrechnung
 
 open ABGB.Erbrecht

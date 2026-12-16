@@ -97,6 +97,8 @@ abgeschlossen wurde (Parameter).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 6 EWG (Verbot fossiler Heizung im Neubau, Ausnahmen, Übergang) | `zentrale_oelheizung_nie_ausgenommen`, `waermepumpe_kein_verbotstatbestand`, `ausnahme_nur_fuer_drei_gruppen`, `antrag_nach_inkrafttreten_keine_ausnahme`
+
 namespace AustrianLawLean.EWG.Verbot
 
 open Grundlagen

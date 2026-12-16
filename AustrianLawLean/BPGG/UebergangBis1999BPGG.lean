@@ -110,6 +110,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. RS0131385 schränkt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 46, 47, 47a, 48 BPGG, Art. 2 BGBl. Nr. 131/1995 | `weitergewaehrung_beispiele`, `ausland_betrag_beispiele`, `ausland_verfahren_beispiele`, `hoehere_leistung`, `fassung1996_grenzen`, `altbetrag_beispiele`
+
 namespace AustrianLawLean.BPGG.UebergangBis1999BPGG
 
 open AustrianLawLean.Grundlagen (Datum)

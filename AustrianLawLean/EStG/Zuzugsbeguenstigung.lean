@@ -68,6 +68,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 103 EStG 1988 | `freibetrag_dreissig_prozent`, `zeitraum_grenzen`, `weitere_abzuege_ausgeschlossen`
+
 namespace AustrianLawLean.EStG.Zuzugsbeguenstigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

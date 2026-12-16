@@ -72,6 +72,8 @@ Keine belegten Spannungen: Zu Art 141 liegt im Zwischenspeicher keine Rechtsprec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 141 B-VG: Anfechtung von Wahlen, Antragsteller, Drittel- und Hälfte-Quoren, Wiederholungswahl binnen 100 Tagen, Mandatsverlust | `antragsberechtigt`, `wiederholungswahlFrist`, `mandatsverlust`
+
 namespace AustrianLawLean.BVG.VfGHWahlen
 
 open AustrianLawLean.Grundlagen (Datum)

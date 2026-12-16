@@ -147,6 +147,8 @@ nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20, 22, 23, 25, 26 MRG (Antrag, Hauptmietzinsabrechnung, Verwaltung, Hausbetreuung, Entgelt, Untermietzins), OGH RS0083814, RS0115603, RS0117864 | `beilagen_grenzfaelle`, `kategorieD_stufen`, `leerstand_grenzfaelle`, `abzug_grenzfaelle`, `verwaltung_monate_decken_jahr_nicht_ueber`, `befristet_nie_mehr`, `frist_befristet_spaeter`
+
 namespace AustrianLawLean.MRG.AbrechnungUntermietzins
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

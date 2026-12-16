@@ -60,6 +60,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 26a (3 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26a, 27 KBGG | `wahl_beispiele`, `aenderung_grenzen`, `mindestinhalt_grenzen`
+
 namespace AustrianLawLean.KBGG.WahlLeistungsart
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

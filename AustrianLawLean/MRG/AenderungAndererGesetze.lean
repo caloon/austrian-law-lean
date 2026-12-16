@@ -49,6 +49,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 56 (3 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 53 bis 56 MRG (Änderung anderer Gesetze, nur Anmerkungen), OGH RS0069536, RS0117356, RS0083455, RS0070700 | `fundstellen_werte`
+
 namespace AustrianLawLean.MRG.AenderungAndererGesetze
 
 /-- Die Gesetze, die die §§ 53 bis 56 MRG ändern. -/

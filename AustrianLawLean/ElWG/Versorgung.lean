@@ -103,6 +103,8 @@ Modell auch bei Abs 2 (der Wortlaut des Abs 3 nimmt davon nichts aus).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30, 31, 34 ElWG: Grundversorgung, Auffangversorgung, Abschaltung | `abschaltung_braucht_mahnverfahren`, `kein_abschalten_vor_wochenende`, `eigenkuendigung_keine_auffangversorgung`
+
 namespace AustrianLawLean.ElWG.Versorgung
 
 /-! ## Grundversorgung (§ 30) -/

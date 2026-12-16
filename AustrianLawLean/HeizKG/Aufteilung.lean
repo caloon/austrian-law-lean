@@ -115,6 +115,8 @@ zurückgeführt wird; eine Entscheidung dazu wurde nicht gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5, 6, 9, 10, 12, 13 HeizKG, OGH RS0125915 | `verbrauchsprozent_im_rahmen`, `trennungsprozent_im_rahmen`, `mehrheit_genuegt_nicht`, `aufteilung_summe_le`, `mehr_verbrauch_nie_billiger`, `trennung_erhaelt_summe`
+
 namespace AustrianLawLean.HeizKG.Aufteilung
 
 /-! ## Geltungsbereich (§ 3 Abs 1) -/

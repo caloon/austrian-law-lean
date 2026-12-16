@@ -109,6 +109,8 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 3a, 13, 13a, 13b Abs 1 Satz 1 und Abs 2, 14, 16 VfGG (Vertretung des Vorsitzenden, Verhinderung, Personalsenat, Mitarbeiter, Verlängerung nach VBG, Zuweisung) | `leitender_beispiele`, `stimmfuehrer_beispiele`, `verlaengerung_beispiele`
+
 namespace AustrianLawLean.VfGG.Leitung
 
 open AustrianLawLean.Grundlagen

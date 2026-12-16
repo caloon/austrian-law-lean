@@ -70,6 +70,8 @@ zitiert, ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56a, 56b VfGG (Antrag auf Feststellung des Vorliegens und der Erfüllung von Vereinbarungen nach Art 138a B-VG, Beteiligte, Begründung, Verhandlung, Ladung, Vertretung, Äußerung eine Woche vorher) | `gegenteil_involution`, `beteiligte_grenzen`, `begruendung_beispiele`, `vertreter_land`, `aeusserungRechtzeitig_grenzen`
+
 namespace AustrianLawLean.VfGG.VereinbarungsfeststellungVfGH
 
 open AustrianLawLean.Grundlagen

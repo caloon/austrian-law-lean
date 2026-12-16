@@ -72,6 +72,8 @@ Ganzzahldivision (nach unten) gerechnet; der Text nennt keine Rundung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 206 bis 209 UGB (Umlaufvermögen, Niederstwert, Wertaufholung, Festwert und Verbrauchsfolge) | `ansatz_umlauf`, `vertriebskosten_ausnahme`, `angaben_vertriebskosten`, `umlauf_abschreibungswert`, `zuschreibung_folgen`, `festwert_bedingungen`
+
 namespace AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 
 open AustrianLawLean.Grundlagen (Datum)

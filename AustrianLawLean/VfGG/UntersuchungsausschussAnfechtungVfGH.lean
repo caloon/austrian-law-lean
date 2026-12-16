@@ -141,6 +141,8 @@ geprüft. Nicht abgefragt: VwGH und VfGH (die Entscheidungen des VfGH zu Untersu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56c bis 56h VfGG (Anfechtungen und Anträge zu Untersuchungsausschüssen: Zweiwochenfristen mit Lesarten des Beginns, Pflichtinhalt, Anlagen, Parteien, Sollfrist von vier Wochen, Innehalten) | `lesarten_56c_ganz`, `lesarten_56f`, `rechtzeitig_beispiele`, `rechtzeitig_wochenende`, `inhaltFehlt_beispiele`, `vierWochenZiel_grenzen`, `handlung_beispiele`
+
 namespace AustrianLawLean.VfGG.UntersuchungsausschussAnfechtungVfGH
 
 open AustrianLawLean.Grundlagen.Wertung

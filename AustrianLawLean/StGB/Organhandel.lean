@@ -53,6 +53,8 @@ Keine belegt. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 110a, 110b, 110c StGB | `rahmen_grenzen`, `rahmen_deliktsart`, `beurteileEntnahme_ausgaenge`, `entschaedigung_kein_vorteil`, `spender_nie_strafbar`, `beurteileAnwerbung_ausgaenge`
+
 namespace AustrianLawLean.StGB.Organhandel
 
 open AustrianLawLean.Grundlagen.Wertung

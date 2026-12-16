@@ -75,6 +75,8 @@ Die Rechtssätze stützen `nichtMehrBerufbar_beispiele` (RS0080109: die Gründe 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 68 AVG (Abänderung und Behebung von Bescheiden, entschiedene Sache) | `nichtMehrBerufbar_beispiele`, `entschiedeneSache_beispiele`, `entschiedeneSache_feststehend`
+
 namespace AustrianLawLean.AVG.SonstigeAbaenderungBescheiden
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

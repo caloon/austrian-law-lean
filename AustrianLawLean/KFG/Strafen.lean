@@ -125,6 +125,8 @@ berechnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 134 Abs 1 bis 5 KFG (Rahmen 10 000 Euro, Rückfall, Handy-Organmandat), VStG § 50 | `schaerfste_nie_milder`, `organmandat_ueber_vstg_grenze`, `unfall_beispiele`, `strafe_bildgebend`
+
 namespace AustrianLawLean.KFG.Strafen
 
 open AustrianLawLean.VStG.Strafverfahren

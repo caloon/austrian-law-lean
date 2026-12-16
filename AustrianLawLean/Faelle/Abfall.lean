@@ -50,6 +50,8 @@ ALSAG § 6 (siehe `ALSAG.Beitrag`); VStG § 19 und `VStG.Strafverfahren.imStrafr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Baurestmassen-Aufbereitung, UVP-Kumulierung, Fristen, Abfallbeauftragter, Strafe, Altlastenbeitrag | `kumulierung_einzelfall`, `entscheidungsfristen`, `strafe_beauftragter`, `altlastenbeitrag`
+
 namespace AustrianLawLean.Faelle.Abfall
 
 open AustrianLawLean.Grundlagen

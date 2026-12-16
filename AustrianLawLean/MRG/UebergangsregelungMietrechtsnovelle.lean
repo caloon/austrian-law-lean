@@ -88,6 +88,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 49d (4 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49d, 49e, 49f, 49g, 49h, 49i MRG (Übergangsrecht 2001 bis 2023), OGH RS0125841, RS0120288 u. a. | `inkraft2002_tag`, `abs49d_grenzen`, `inkraft2006_tag`, `abs49e_grenzen`, `abs49f_grenzen`, `inkraft2015_tag`, `abs49g_grenzen`, `abs49h_i_grenzen`
+
 namespace AustrianLawLean.MRG.UebergangsregelungMietrechtsnovelle
 
 open AustrianLawLean.Grundlagen

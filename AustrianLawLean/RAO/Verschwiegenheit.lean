@@ -58,6 +58,8 @@ Abgefragt: `ris.py judikatur "RAO §9" --gericht Justiz --text` (10 Rechtssätze
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9 RAO, § 37 NO, § 80 WTBG 2017, § 157 StPO, § 321 ZPO (Aussageverweigerung der drei Berufe im Zivil-, Straf- und Abgabenverfahren, Entbindung, Umgehung) | `strafverfahren_unabhaengig_von_entbindung`, `zivil_notar_entbindung`, `zivil_anwalt_entbindung`, `zivil_anwalt_anvertraut_ohne_entbindung`, `zivil_notar_ohne_z4`
+
 namespace AustrianLawLean.RAO.Verschwiegenheit
 
 /-- Die drei Berufe, deren Verschwiegenheit hier nebeneinandergestellt wird. -/

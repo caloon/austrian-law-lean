@@ -45,6 +45,8 @@ Keine belegten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5d KBGG | `gleichzeitig_zulaessig_beispiele`, `kalendertage_bei_gleichzeitigem`
+
 namespace AustrianLawLean.KBGG.GleichzeitigerBezug
 
 open AustrianLawLean.KBGG.Kinderbetreuungsgeld (Bezug bezugGueltig kontoMaxMitPartner)

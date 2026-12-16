@@ -109,6 +109,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: Art. 90 (15 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 90, 90a, 91, 92, 93, 94 B-VG: mündliche und öffentliche Verhandlung mit gesetzlicher Ausnahme (Wertung), Anklageprozess, Zuordnung kriminalpolizeilicher Zwangsakte (OGH RS0128498), Geschworene und Schöffen (strikt über der Grenze), Unvereinbarkeit mit dem OGH und Fünfjahressperre für den Präsidenten, Bestandsgarantie des OGH, Amnestie nur durch Bundesgesetz, Trennung von Justiz und Verwaltung und die Zustimmung zum Instanzenzug an Gerichte | `verhandlung_beispiele`, `laien_grenzfaelle`, `politisch_immer_geschworene`, `oghMitglied_beispiele`, `sperre_beispiele`, `zustimmung_beispiele`, `trennung_beispiele`
+
 namespace AustrianLawLean.BVG.Justiz
 
 open AustrianLawLean.Grundlagen

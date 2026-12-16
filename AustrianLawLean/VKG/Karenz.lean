@@ -81,6 +81,8 @@ unmittelbar aufeinander (§ 3 Abs 1 Satz 3), und die Eltern wechseln einander ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 7 VKG (mit §§ 15, 15a MSchG) | `geteilt_hoechstens_24`, `allein_hoechstens_22`, `ueberlapp_hoechstens_23`, `teile_mindestens_zwei_monate`
+
 namespace AustrianLawLean.VKG.Karenz
 
 /-- Wer nimmt den Karenzteil? -/

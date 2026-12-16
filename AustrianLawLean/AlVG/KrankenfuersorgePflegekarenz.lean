@@ -77,6 +77,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 31, 32 AlVG | `feststehend_schlaegt_offen`, `abs3_gleiche_voraussetzungen`, `hoechstdauer_beispiele`
+
 namespace AustrianLawLean.AlVG.KrankenfuersorgePflegekarenz
 
 open AustrianLawLean.Grundlagen

@@ -164,6 +164,8 @@ aus derselben Sublit., Wegweiser). (5) Der Messbetrag nach dem Grundsteuergesetz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 30 BSVG (Sätze 2026 und ab 2027, Aufschub nach Abs 6 samt Gesetzesbeschluss vom 10. 12. 2026 und Materialien 592 d.B., 815 d.B. XXVIII. GP, Unfallversicherung, Zuschlag), VwGH Ra 2023/08/0141 | `saetze2026_summe`, `saetze2027_summe`, `eigenanteil_steigt`, `kind_haelfte`, `teile_summe_gerundet`, `aufschub2026_haelfte`, `aufschub2027_hoeher`, `aufschub2027_luecke`, `uv_beitrag`, `uv_option_mindest`, `zuschlag_dreifach`, `eigenleistung2026_grenzen`, `anhebung2027_allgemein`, `aufschub2026_haelfte_allgemein`, `aufschub2027_luecke_allgemein`, `entfall_materialien`, `beschluss_schliesst_luecke`
+
 namespace AustrianLawLean.BSVG.Beitrag
 
 open AustrianLawLean.ASVG

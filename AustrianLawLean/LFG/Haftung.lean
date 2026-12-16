@@ -137,6 +137,8 @@ Bundesverwaltungsgericht Entscheidungstexte, aber keine Rechtssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 148 bis 153, 155, 161 LFG (Halter, Drittschaden, Haftungshöchstbeträge, Verteilung auf Personen- und Sachschäden, Anzeige in drei Monaten, Mitverschulden), OGH RS0126658, RS0125651 | `staffel_monoton`, `kleine_drohne_unter_staffel`, `verteilung_summe`, `person_nutzt_freien_sachanteil`, `kuerzung_le`, `zwei_geschaedigte_summe_hoechstens`, `bundesheer_ohne_grenze`, `unbefugter_benutzer_haftet_statt_halter`, `mitverschulden_nie_ueber_schaden`, `anzeige_monatsende`
+
 namespace AustrianLawLean.LFG.Haftung
 
 open AustrianLawLean.Grundlagen (Datum)

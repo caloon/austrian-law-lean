@@ -103,6 +103,8 @@ GrEStG § 1 (`NOR40269926`), § 3 (`NOR40269927`), § 4 (`NOR40273537`), § 5 (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.4: Das Zinshaus in der Familien-GmbH (GrEStG, EStG, UStG, KStG, PSG, GmbHG) | `kauf_durch_gmbh`, `anteile_an_kinder`, `etappen_innerhalb_sieben_jahre`, `variante_stiftung_haus`
+
 namespace AustrianLawLean.Faelle.Zinshaus
 
 open GrEStG PSG

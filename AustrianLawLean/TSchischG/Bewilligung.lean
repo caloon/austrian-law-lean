@@ -71,6 +71,8 @@ Kein Rechtsprechungssatz in diesem Modul (13. 12. 2026).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 Abs 2, 3, 3a, 4, 6 Tiroler Schischulgesetz 1995 | `feststehender_mangel_schlaegt_offen`, `erteilung_ja_gdw_alle_ja`, `fortbildung_grenze_beidseitig`, `taetigkeit_grenze_beidseitig`, `allein_kein_buero_noetig`
+
 namespace AustrianLawLean.TSchischG.Bewilligung
 
 open AustrianLawLean.Grundlagen

@@ -42,6 +42,8 @@ Kraft trat, nennt der Hinweis selbst „strittig“; das Datum ist nur eine Doku
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 B-VG: Kopf des Gesetzes (Titel, Stammfassung BGBl. Nr. 1/1930, dokumentiertes Inkrafttreten, jüngste genannte Novelle) | `stammfassung_vor_inkrafttreten`, `juengste_novelle_nach_stammfassung`, `kopf_beispiel`
+
 namespace AustrianLawLean.BVG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

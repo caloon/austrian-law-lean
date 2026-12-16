@@ -54,6 +54,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 143 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 143, 144 UGB (Anmeldung der Auflösung und des Ausscheidens, Fortsetzung nach Insolvenzverfahren) | `anmeldekreis_beispiele`, `anmeldekreis_andere_insolvenzformen`, `eintragung_ohne_erben_beispiele`, `eintragung_ohne_erben_nie_nein`, `anmeldung_fortsetzung_konkurs_beispiele`, `konkurs_nur_ueber_144`
+
 namespace AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

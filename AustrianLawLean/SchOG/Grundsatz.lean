@@ -118,6 +118,8 @@ des § 1 Abs 2 (unmittelbar) und die gekennzeichneten; ein ungekennzeichneter Pa
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 131 Abs 1 lit a SchOG (Grundsatzbestimmungen, Art 14 B-VG) und die gekennzeichneten §§ 4 bis 51 | `gekennzeichnet_eigene_liste`, `lit_a_ungekennzeichnet`, `gekennzeichnet_nicht_in_lit_a`, `kennzeichnung_nicht_leer`
+
 namespace AustrianLawLean.SchOG.Grundsatz
 
 /-- Wie der RIS-Text einen Paragraphen kennzeichnet. -/

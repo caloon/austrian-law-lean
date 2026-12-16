@@ -68,6 +68,8 @@ Körperverletzung in `StGB.Delikte` (§§ 83, 84, 88 StGB), das Schmerzengeld in
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.13: §§ 1, 2, 6a, 8, 10, 12 VOG mit § 65 StPO, §§ 83, 84, 88 StGB, § 1325 ABGB | `nora_anspruch`, `nora_pauschale`, `nora_frist`, `nora_taeter_zahlt`, `nora_varianten`
+
 namespace AustrianLawLean.Faelle.Konzertueberfall
 
 open VOG VOG.Anspruch VOG.Leistungen

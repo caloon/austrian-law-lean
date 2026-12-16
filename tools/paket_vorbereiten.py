@@ -28,8 +28,9 @@ wird nie ein anderer Artikel gleicher Nummer genommen.
   Begründung). Das Skelett ist eine Hilfe, kein Zwang: Gruppierung, Namen und Modell bestimmt der Agent.
 * `namen.md`: geplante Modulnamen gegen vorhandene Module (Arbeitsverzeichnis, alle lokalen Branches, alle Worktrees).
 
-Die Übergabedatei schreibt der Agent am Ende selbst: `python3 tools/integrieren.py --uebergabe-schreiben
-uebergaben/<Gesetz>-<nr>.json` (aus dem Unterschied der gemeinsamen Dateien zur Basis).
+Eine Übergabedatei gibt es nicht mehr: Die Zeile der Modultabelle steht im Modul (`-- Modultabelle: … | …`, im Skelett
+mit `ZUORDNEN`, das `tools/module_erzeugen.py` ablehnt), `python3 tools/module_erzeugen.py` erzeugt danach
+`AustrianLawLean.lean` und `site/module.md`, der Stand liegt je Gesetz in `stand/` (`tools/integrieren.py --eintraege`).
 
 Ohne Netz läuft alles außer der Rechtsprechung (`--ohne-rechtsprechung`); der Gesetzestext kommt aus dem Zwischenspeicher
 (`python3 tools/saetze.py <NOR> --holen` holt ein fehlendes Dokument).
@@ -362,6 +363,8 @@ def main(argv: list[str]) -> int:
             kopf += [f"* @nicht-modelliert {s['schluessel'].split('/', 1)[1]}: ZUORDNEN ({s['bezeichnung']}: "
                      + f"„{anfang(s['text'])}“)" for s in p["stellen"]]
         kopf += ["", "Keine Rechtsauskunft. Siehe README.", "-/", "",
+                 f"-- Modultabelle: ZUORDNEN (Bestimmungen, etwa „§§ 1–3 {a.gesetz}, OGH RS…“) | ZUORDNEN (Beispiele für "
+                 "Sätze in Code-Schrift)", "",
                  f"namespace AustrianLawLean.{a.gesetz}.{name}", "", f"end AustrianLawLean.{a.gesetz}.{name}", ""]
         (aus / "module" / f"{name}.kopf.lean").write_text("\n".join(kopf), encoding="utf-8")
     (aus / "namen.md").write_text("\n".join(namen_md) + "\n", encoding="utf-8")

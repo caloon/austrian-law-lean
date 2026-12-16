@@ -82,6 +82,8 @@ Keine Stelle ausgelassen: Die Anlage ist als Tabelle `tabelle` erfasst.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Anl. 1 zu § 4 Abs 4 Z 2 lit b EStG 1988 (Vervielfacher für Unterstützungskassen) | `tabelle_luckenlos`, `lueckenlos_proben`, `beispiel_vervielfachung`
+
 namespace AustrianLawLean.EStG.Anlage1Unterstuetzung
 
 /-- Wer die laufende Unterstützung bezieht. -/

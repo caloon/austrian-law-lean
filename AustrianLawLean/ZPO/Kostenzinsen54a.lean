@@ -58,6 +58,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 54a (6 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 54a, 55 ZPO (Verzugszinsen auf Prozesskosten, Anfechtung der Kostenentscheidung) | `zinsen_grenzen`, `zinsbetrag_beispiele`
+
 namespace AustrianLawLean.ZPO.Kostenzinsen54a
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)

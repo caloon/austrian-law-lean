@@ -133,6 +133,8 @@ Wertung des Aufrufers (`unverzueglichFreigemacht`). (4) Abstände sind in Zentim
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23, 24 StVO, § 2 Abs 1 Z 26–28, § 8 Abs 4, VwGH 2009/02/0305, 88/02/0012, 2002/02/0308, 90/02/0038, 86/18/0251, 97/02/0488, 83/02/0474, OGH RS0075113 | `art_grenzen`, `parken_strenger_als_halten`, `ja_gewinnt`, `offen_nie_keinVerbot`, `schutzweg_grenze`, `einfahrt_beispiele`, `erlaubnis_aendert_nichts`, `fahrstreifen_grenze`, `gehsteig_beispiele`, `hineinragen_grenze`, `abs2_satz1_beispiele`, `arzt_beispiele`
+
 namespace AustrianLawLean.StVO.HaltenParken
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -66,6 +66,8 @@ ein Parameter. (3) Bei der Pauschale als einmaliger Leistung bedeutet „ab Mona
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 Abs 1 und 1a VOG, VwGH Ra 2024/11/0181 | `verspaetung_kostet_rueckwirkung`, `verspaeteter_antrag_pauschale_nicht_geregelt`, `minderjaehrige_pauschale_nach_strafverfahren`
+
 namespace AustrianLawLean.VOG.Antrag
 
 open Leistungen

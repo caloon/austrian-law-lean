@@ -73,6 +73,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 30 Mutanten, 27 gültig, 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 54 bis 58 UGB (Handlungsvollmacht: Umfang mit Wertung „gewöhnlich“, vier Ausnahmen, sonstige Beschränkungen, Ladenvollmacht, Zeichnung, Widerruf), OGH RS0019707, RS0126257 | `handlungsvollmacht_ermaechtigung_beispiele`, `schiedsvereinbarung_folgt_hauptgeschaeft`, `laden_spezialfall_von_p54`, `handlungsvollmacht_beschraenkung_beispiele`
+
 namespace AustrianLawLean.UGB.HandlungsvollmachtLaden
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

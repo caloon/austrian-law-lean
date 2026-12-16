@@ -124,6 +124,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 40a, 41, 42, 43, 43a AlVG | `beitragsgrundlage_ist_leistung`, `ausgleich_schliesst`, `krankengeld_beispiele`
+
 namespace AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 
 open AustrianLawLean.Grundlagen

@@ -82,6 +82,8 @@ Zusatz, an welchem Tag das Dokument behoben werden könnte). (3) Die Zustellungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 15, 16 ZustG (Ersatzzustellung, Ersatzempfänger), § 13, § 21, VwGH Ra 2025/22/0068 | `zulaessig_gdw`, `eigene_haende_nie`, `massstaebe_weichen_ab_gdw`, `rueckkehr_nie_frueher`
+
 namespace AustrianLawLean.ZustG.Ersatzzustellung
 
 open AustrianLawLean.AVG.Fristen

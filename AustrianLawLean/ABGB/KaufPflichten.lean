@@ -64,6 +64,8 @@ Keine Einträge. **Wortlautfragen, die das Modell offenlässt:**
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1061, 1063, 1063a, 1063b bis 1067 ABGB, OGH RS0020420, RS0019859, RS0024837 | `erfuellt_gdw`, `borgkauf_gdw`, `bestimmung_wie_wahlschuld`
+
 namespace AustrianLawLean.ABGB.KaufPflichten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

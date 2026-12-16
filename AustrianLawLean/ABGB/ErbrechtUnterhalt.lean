@@ -55,6 +55,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 747, 777 ABGB (Unterhalt des Ehegatten und des Pflichtteilsberechtigten gegen die Verlassenschaft), OGH RS0131314, RS0015444 | `anspruch747_hoechstens_verlassenschaft`, `anspruch747_anrechnung_mindert`, `anspruch747_grenze_verlassenschaft`, `lesarten_747_weichen_ab`, `anspruch777_gdw`
+
 namespace AustrianLawLean.ABGB.ErbrechtUnterhalt
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

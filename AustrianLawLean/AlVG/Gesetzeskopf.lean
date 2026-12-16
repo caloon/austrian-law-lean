@@ -47,6 +47,8 @@ kein Inkrafttretensdatum der Stammfassung, und wird nicht als Konstante geführt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 AlVG (Kopf: Stammfassung, Erfassungsstichtag) | `stammfassung_vor_erfassungsstichtag`, `kopf_beispiel`
+
 namespace AustrianLawLean.AlVG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

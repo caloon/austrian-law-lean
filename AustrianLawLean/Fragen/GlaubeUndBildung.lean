@@ -15,6 +15,8 @@ Wertungen in den Beispielen („Religion“, „frei“, „Beginn des Schuljahr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fünf Fragen: Muss ich mein Kind religiös erziehen? Darf ich es vom Religionsunterricht abmelden? Muss ich an einer kirchlichen Handlung teilnehmen? Darf der Staat mir eine Religion vorschreiben? Garantiert mir die Verfassung den Unterricht zu Hause? | `frage_religioes_erziehen`, `frage_abmeldung_religionsunterricht`, `frage_kirchliche_handlung`, `frage_staat_religion_vorschreiben`, `frage_hausunterricht_verfassung`
+
 namespace AustrianLawLean.Fragen.GlaubeUndBildung
 
 /-! ## Muss ich mein Kind religiös erziehen? -/

@@ -86,6 +86,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 492 (70 Treffer, die erst
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 492, 493, 495 bis 497 ABGB (Fußsteig, Viehtrieb, Fahrweg, Raum und Ersatzraum, Wasserschöpfen, Wasserleitung, Lesarten), OGH RS0011795, RS0011755, RS0011812 | `ausdruecklich_verbunden_492`, `ohne_bewilligung_nicht_ausgedehnt_493`, `lesarten_493_weichen_nur_ab`, `ersatzraum_gdw`, `lesarten_495_weichen_nur_ab`, `mass497_gdw`, `betretungsrecht_nach_rechtsprechung`, `verstaendigungspflicht_ausser_gefahr`
+
 namespace AustrianLawLean.ABGB.WegWasserServitutInhalt
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

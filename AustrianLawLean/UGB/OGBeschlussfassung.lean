@@ -55,6 +55,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 37 Mutanten, 36 gültig, 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 119 UGB (Gesellschafterbeschlüsse: Einstimmigkeit, Mehrheit nach Gewicht oder Köpfen, Enthaltungen in zwei Lesarten) | `einstimmig_beispiele`, `og_beschluss_mehrheit_beispiele`, `koepfe_beispiele`, `og_beschluss_beschluss_beispiele`
+
 namespace AustrianLawLean.UGB.OGBeschlussfassung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

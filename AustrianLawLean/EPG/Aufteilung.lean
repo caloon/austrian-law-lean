@@ -99,6 +99,8 @@ Geltendmachung in § 38 kann auch vor der Rechtskraft liegen (der Wortlaut nennt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25, 34, 37, 38 EPG (Aufteilung wie nach EheG, aber ohne Kindesbedarf bei der Wohnung; Verringerung mit Kalenderdaten; Ausgleichszahlung; Jahresfrist) | `tod_keine_aufteilung`, `epg_nicht_weiter_als_eheg`, `kindesbedarf_nur_im_eheg`, `verringerung_nach_zwei_jahren_nicht`, `monatsmodell_wie_kalenderdaten`, `nach_einem_jahr_erloschen`
+
 namespace AustrianLawLean.EPG.Aufteilung
 
 open Grundlagen

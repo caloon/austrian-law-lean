@@ -60,6 +60,8 @@ ABGB §§ 93 (`NOR40146690`), 93a (`NOR40146691`), 93b (`NOR40146692`), 93c (`NO
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.9: Berger heiratet Wieser-Hofer, und das Kind braucht einen Namen | `gemeinsam_doppelname`, `ben_haengt_an`, `emil_rueckkehr`
+
 namespace AustrianLawLean.Faelle.Namensrecht
 
 open ABGB.Name NAeG.Namensaenderung

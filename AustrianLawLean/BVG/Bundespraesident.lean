@@ -94,6 +94,8 @@ Keine als Spannung geführt. Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 61 bis 66 und 68 B-VG: Amtsvoraussetzungen, Gelöbnis, Verfolgung, Vertretung und Kollegium, Gnadenrecht, Übertragung des Ernennungsrechts, Anklage | `amtsvoraussetzungen_faelle`, `landtag_zustimmung_faelle`, `vertretung_faelle`, `kollegium_faelle`, `gnade_faelle`, `uebertragung_faelle`, `anklage_grenzen`
+
 namespace AustrianLawLean.BVG.Bundespraesident
 
 open AustrianLawLean.Grundlagen.Wertung

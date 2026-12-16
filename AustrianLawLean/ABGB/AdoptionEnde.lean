@@ -172,6 +172,8 @@ entschiedene Verfeinerungen mit Ergebnis `ja` bzw. `nein`): `widerrufbar_entschi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 200 bis 203 ABGB | `muendlich_widerrufbar_nur_fuenf_jahre`, `aufhebung_stellt_leibliche_her`, `aufhebung_nur_gegen_beide`, `ohne_grund_unzulaessig`
+
 namespace AustrianLawLean.ABGB.AdoptionEnde
 
 open AustrianLawLean.ABGB.AdoptionWirkung

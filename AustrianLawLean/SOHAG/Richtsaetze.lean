@@ -77,6 +77,8 @@ Ausnahme für 20 % je Person vor (siehe unten).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 7, 8 Oö. SOHAG (Richtsätze Oberösterreich) | `erwachsene_wie_grundsatz`, `kinder_summe_mono`, `je_kind_degressiv`
+
 namespace AustrianLawLean.SOHAG.Richtsaetze
 
 open SHGG.Hoechstsaetze

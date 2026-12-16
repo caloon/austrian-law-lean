@@ -52,6 +52,8 @@ Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 1 Z 27 bis 30 EStG 1988 (BGBl. Nr. 312/1992: Anwendung, Steuersatz 1993 und 1994, § 106, Kindervermerke) | `z27_grenzen`, `z28_grenzen`, `z29_grenzen`, `vermerk_grenzen`
+
 namespace AustrianLawLean.EStG.Uebergang1992
 
 open AustrianLawLean.Grundlagen

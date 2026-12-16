@@ -57,6 +57,8 @@ Keine als Spannung geführt: Wortlaut und gelesene Rechtssätze stehen hier nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1465, 1466, 1471, 1475, 1476, 1493 ABGB, OGH RS0034604, RS0034153 | `verdoppelung_gdw`, `kurze_abwesenheit_zaehlt_nicht`, `abwesenheit_verlaengert_grenzfall`, `dreissig_jahre_deckel_bindet`, `seltene_lesarten_weichen_ab_gdw`, `unredlicher_vorgaenger_neubeginn`, `verjaehrung_ohne_guten_glauben`
+
 namespace AustrianLawLean.ABGB.ErsitzungZeit
 
 /-! ## Bewegliche Sachen: drei Jahre, doppelt (§§ 1466, 1476) -/

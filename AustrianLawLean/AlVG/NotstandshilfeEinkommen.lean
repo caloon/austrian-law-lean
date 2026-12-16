@@ -102,6 +102,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 35, 36a, 36b, 36c, 37, 38 AlVG | `einkommen_beispiele`, `mitteilungsfrist_beispiele`, `fortbezug_beispiele`
+
 namespace AustrianLawLean.AlVG.NotstandshilfeEinkommen
 
 open AustrianLawLean.Grundlagen

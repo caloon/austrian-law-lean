@@ -94,6 +94,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38 (15 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38 bis 40 UGB (Unternehmensübergang, Erwerber- und Veräußererhaftung, Widerspruch, Erben), OGH RS0127524, RS0132820, RS0127526, RS0131687 | `uebernahme_beispiele`, `sicherheit_und_fortbestand`, `widerspruchsberechtigt_beispiele`, `widerspruch_fristgrenzen`, `widerspruch_ohne_hinweis`, `nach_widerspruch_veraeusserer`
+
 namespace AustrianLawLean.UGB.UnternehmensuebergangHaftung
 
 open AustrianLawLean.Grundlagen

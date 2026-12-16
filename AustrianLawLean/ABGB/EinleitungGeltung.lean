@@ -73,6 +73,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 5, 8 ABGB (Art. 49 B-VG zur Gegenüberstellung), OGH RS0008652, RS0118363, RS0008733, RS0008745, RS0008905 | `gesetz_gilt_unabhaengig_von_kenntnis`, `rechtsprechung_vorwerfbar_gdw_erkennbar`, `lesarten_kenntnis_weichen_ab_gdw`, `beginn_bestimmter_zeitpunkt_geht_vor`, `beginn_lesarten_weichen_ab`, `einmalig_altes_gdw`, `dauersachverhalt_ab_inkrafttreten`, `lesarten_zeit_weichen_ab_gdw`, `authentisch_ausschluss_nur_fuer_fruehere_handlungen`
+
 namespace AustrianLawLean.ABGB.EinleitungGeltung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

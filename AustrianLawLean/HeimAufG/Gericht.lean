@@ -64,6 +64,8 @@ Das Modell bleibt bei der Lesart; ein Beschluss, der die Jahresfrist ab der Verk
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12, 13, 15, 16, 19 HeimAufG (Antrag, Anhörung binnen sieben Tagen, Beschluss bis sechs Monate ab Verkündung, Rekurs, Fortdauer bis ein Jahr), OGH RS0132278, RS0132722, RS0123718 | `nur_die_vier_berechtigt`, `anhoerung_heim_nicht_frueher_als_ubg`, `anhoerung_nie_vor_ablauf`, `aufschub_nur_mit_beiden`, `beschluss_hoechstens_sechs_monate`, `leiter_rekurs_nur_mit_anmeldung`, `fortdauer_hoechstens_ein_jahr`, `mitteilung_vierzehn_tage_vor_ablauf`
+
 namespace AustrianLawLean.HeimAufG.Gericht
 
 open AustrianLawLean.AVG.Fristen (tagNr)

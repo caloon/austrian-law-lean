@@ -46,6 +46,8 @@ Keine Spannung zwischen dem Wortlaut und den gelesenen Rechtssätzen festgestell
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1014, 1015 ABGB, OGH RS0019610, RS0019505, RS0125786 | `aufwand_erfolgsunabhaengig`, `schaden_auch_ohne_verschulden`, `anspruch_nur_unentgeltlich_zufaellig`, `betrag_ist_hoechster`
+
 namespace AustrianLawLean.ABGB.GewaltgeberPflichten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

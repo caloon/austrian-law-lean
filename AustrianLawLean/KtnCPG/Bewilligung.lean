@@ -31,6 +31,8 @@ Die Pflichten der Bewilligung nach § 9 (Höchstzahl der Gäste, Waschanlagen, L
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 Abs 1, 10, 14 Abs 1, 15 Abs 1 K-CPG, VwGH 2011/06/0159 | `bewilligung_grenze`, `bewilligung_monoton`, `dauer_grenzen`, `dauer_hoechstens_sechs`, `strafe_grenze`
+
 namespace AustrianLawLean.KtnCPG.Bewilligung
 
 /-! ## Bewilligungspflicht (§ 1 Abs 1) -/

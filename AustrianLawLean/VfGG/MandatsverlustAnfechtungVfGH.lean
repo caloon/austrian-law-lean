@@ -81,6 +81,8 @@ Handmutanten, alle getötet: `parteistellungNachAbs2` mit falschem Beteiligten o
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 71, 71a VfGG (Antrag auf Mandatsverlust: Antragsrecht mit Drittel, Einbringer, Bindung an das Strafurteil; Anfechtung eines Mandatsverlust-Bescheides: Sechswochenfrist, Parteistellung, Aufschub, Stattgabe, Ladung) | `antragsrecht_allgemein`, `drittel_monoton`, `frist71a_beispiele`, `vertretungskoerper_partei_ohne_ladung`, `aufschub_beispiele`, `ohne_anfechtung_kein_aufschub`
+
 namespace AustrianLawLean.VfGG.MandatsverlustAnfechtungVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

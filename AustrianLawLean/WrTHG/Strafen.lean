@@ -59,6 +59,8 @@ Abs 1 VStG und wird nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Wiener Tierhaltegesetz | `mindest_nie_ueber_hoechst`, `hundefuehrschein_mindeststrafe`, `maulkorb_bissig_mindeststrafe_hoeher`, `organstrafverfuegung_nur_leichte`
+
 namespace AustrianLawLean.WrTHG.Strafen
 
 /-- Die modellierten Tatbestände. -/

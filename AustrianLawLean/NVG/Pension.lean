@@ -79,6 +79,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43 Abs 2, 52, 55, 56, 57 (zwei Fassungen), 58 NVG (Berufsunfähigkeitspension, Alterspension, Abschläge, Stichtag) | `regelalter_stichtag_1_9_2027`, `kuerzung_springt_mit_65`, `fassung2027_nie_mehr`, `ab_360_monaten_gleich`, `bu_pension_mindestens_mindestbetrag`, `zusatzpension_monoton`, `stichtag_ist_monatserster`
+
 namespace AustrianLawLean.NVG.Pension
 
 open AustrianLawLean.NVG.Beitrag

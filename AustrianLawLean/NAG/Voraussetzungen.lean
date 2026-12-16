@@ -129,6 +129,8 @@ Beziehungen zu anderen Staaten sind Bool-Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 NAG, § 293 ASVG (Richtsatz), VwGH Ra 2023/22/0151 | `art8_rettet_nur_heilbares`, `hoehere_aufwendungen_nie_besser`, `richtsatz_waechst_mit_haushalt`, `unterhalt_genau_am_richtsatz`
+
 namespace AustrianLawLean.NAG.Voraussetzungen
 
 /-- Die Erteilungshindernisse des § 11 Abs 1 NAG, Z 1 bis 6 (jeweils: liegt vor). -/

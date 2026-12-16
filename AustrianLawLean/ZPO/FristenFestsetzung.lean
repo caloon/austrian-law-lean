@@ -86,6 +86,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 123 (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 123, 124, 128, 129 ZPO, OGH RS0036607 (Fristverlängerung, Fristbeginn in zwei Lesarten) | `notfrist_nie`, `pruefe_beispiele`, `verlaengerung_arten`, `fristende_nach_antrag`, `abkuerzung_gericht_beispiele`, `lesarten_weichen_ab_gdw`
+
 namespace AustrianLawLean.ZPO.FristenFestsetzung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -166,6 +166,8 @@ Ein Mutant überlebt (letzter Lauf nach den Korrekturen): `let g4 := g3 + 230000
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 11, 12 EStG 1988 (Gewinnfreibetrag, Investitionsfreibetrag, stille Reserven) | `staffel_hoechstbetrag`, `staffel_hoechstens`, `staffel_monoton`
+
 namespace AustrianLawLean.EStG.Gewinnfreibetrag
 
 open AustrianLawLean.Grundlagen

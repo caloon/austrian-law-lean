@@ -73,6 +73,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 52 Mutanten, 40 gültig, 40 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 55, 56, 57, 58, 59 VwGVG | `termine_zeilenweise`, `termine_beispiele`, `ausserKraft_grenzen`, `abs6_beispiele`
+
 namespace AustrianLawLean.VwGVG.Schlussbestimmungen
 
 open AustrianLawLean.Grundlagen (Datum)

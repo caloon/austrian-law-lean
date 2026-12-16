@@ -47,6 +47,8 @@ Spruch: Die Wortfolge war gesetzwidrig. Das Modell kommt mit den Wertungen des V
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 27 (VfGH V2/2021, 24. 6. 2021): Begräbnis, höchstens 50 Personen, Art 9 und Art 8 EMRK: verletzt, unverhältnismäßig; Grenze 50 und 51, Geltungsdauer 26. 12. 2020 bis 4. 1. 2021 | `zahlen_der_entscheidung`, `geltung_grenzen`, `grenze_fuenfzig`, `ergebnis_religioeses_begraebnis`, `ergebnis_nichtreligioeses_begraebnis`, `gegenprobe`
+
 namespace AustrianLawLean.Praxisfaelle.BegraebnisFuenfzigPersonen
 
 open AustrianLawLean.Grundlagen (Datum)

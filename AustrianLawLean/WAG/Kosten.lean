@@ -46,6 +46,8 @@ Abgefragt: `ris.py judikatur "WAG 2018 §47"` beim OGH (`Justiz`); 0 Treffer, ke
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 60 WAG 2018 | `gesamtkosten_summe`, `drittzahlungen_aendern_gesamtkosten_nicht`, `gesamtkosten_ohne_hoechstens_mit`, `professionell_nur_beratung_und_verwaltung`, `erklaerung_nur_privatkunden`, `jahresfrist_klemmt`
+
 namespace AustrianLawLean.WAG.Kosten
 
 open Grundlagen

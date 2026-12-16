@@ -169,6 +169,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 146 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21g, 21h BPGG, OGH RS0142813, RS0143682 | `bonusBetrag_2025_2026`, `bonusNachJahren_beispiele`, `einkommensgrenze_jahre`, `anspruch21g_beispiele`
+
 namespace AustrianLawLean.BPGG.Angehoerigenbonus
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender fristEndeWochen kalender2026 tagNr)

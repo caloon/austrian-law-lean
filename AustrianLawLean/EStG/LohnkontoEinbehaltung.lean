@@ -126,6 +126,8 @@ Beträge in Cent. Die Umstände des Lohnkontos, die Ausnahmen des Abs 4a und der
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 76, 77, 78 EStG 1988 (Lohnkonto, Lohnzahlungszeitraum, Aufrollen, Kontrollsechstel, Einbehaltung der Lohnsteuer), OGH RS0123007 | `lohnkonto_beispiele`, `abs4_grenzen`, `aufrollung_beispiele`, `zeitpunkt_beispiele`
+
 namespace AustrianLawLean.EStG.LohnkontoEinbehaltung
 
 open AustrianLawLean.Grundlagen (Datum)

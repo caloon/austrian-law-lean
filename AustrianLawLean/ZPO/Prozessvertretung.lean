@@ -71,6 +71,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 28, 29 ZPO, OGH RS0035581 | `relative_anwaltspflicht_streitwertgrenze`, `strafe_erzwingt_bestellung`, `zulassung_laie_unter_grenze`, `unterbrechung_nur_wegen_strafe_ausgeschlossen`
+
 namespace AustrianLawLean.ZPO.Prozessvertretung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

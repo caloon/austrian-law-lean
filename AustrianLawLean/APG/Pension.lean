@@ -163,6 +163,8 @@ ein Monatsbetrag in Cent; die Grenze ist ein Parameter (§ 5 Abs 2 ASVG, im Mode
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4, § 16 Abs 6, § 38 Abs 2 APG, § 253 ASVG, OGH RS0129869 | `regelalter_frau_monoton`, `geboren_1965`, `korridor_nie_vor_62`, `korridor_tabelle`
+
 namespace AustrianLawLean.APG.Pension
 
 /-- Geschlecht der versicherten Person (maßgeblich für das Anfallsalter nach § 16 Abs 6 APG). -/

@@ -110,6 +110,8 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Kurzbezeichnungen „BO für Wien 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 60, 62, 62a BO für Wien (Gartenhaus, Pool, PV, Carport, Einfriedung vollständig) | `gartenhaus_randfaelle`, `gartenhaus_frei_monoton`, `pool_frei_nur_wenn`, `pv_bis_15kw_ausserhalb_schutzgebiet_frei`, `nie_anzeige_oder_mitteilung`
+
 namespace AustrianLawLean.WrBO
 
 open Grundlagen.Bauen

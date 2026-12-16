@@ -75,6 +75,8 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 98 Mutanten, 86 gültig, 8
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 106 bis 109 UGB (offene Gesellschaft: Anmeldung, Gestaltungsfreiheit, Beteiligung, Nachschüsse), OGH RS0111762, RS0022088 | `anmeldung_vollstaendig_beispiele`, `anmeldepflicht_auch_nach_aufloesung`, `og_anmeldung_beteiligung_beispiele`, `arbeitsgesellschafter_ohne_anteil_offen`, `og_anmeldung_nachschuss_beispiele`
+
 namespace AustrianLawLean.UGB.OGAnmeldungBeteiligung
 
 open AustrianLawLean.Grundlagen

@@ -71,6 +71,8 @@ umgesetzte Erhöhung bleibt in der Basis; der Basisindex bleibt unverändert, bi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62, 64, 66 LMSVG bis und ab 1. 1. 2027 (Valorisierung der Gebühren, Rundung, Bundestarif für Großbetriebe) | `rundung_stichtag_2027`, `schwelle_mehr_als_zwei_prozent`, `folgejahr_summiert`, `valorisierung_p62_erst_2027`, `bundestarif_schwelle`
+
 namespace AustrianLawLean.LMSVG.Valorisierung
 
 open AustrianLawLean.Grundlagen

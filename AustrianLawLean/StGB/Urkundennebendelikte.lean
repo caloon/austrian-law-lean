@@ -70,6 +70,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 227, 228, 229, 230, 231 StGB (Vorbereitung, unrichtige Beurkundung, Urkundenunterdrückung, Grenzzeichen, Ausweismissbrauch), OGH RS0095526, RS0095522, RS0095523, RS0095916, RS0090002, RS0095967, RS0130808, RS0132393 | `beispiele_227`, `beispiele_228`, `beispiele_229`, `beispiele_230`, `beispiele_231`
+
 namespace AustrianLawLean.StGB.Urkundennebendelikte
 
 open AustrianLawLean.Grundlagen.Wertung

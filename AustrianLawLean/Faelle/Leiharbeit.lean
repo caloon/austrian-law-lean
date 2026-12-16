@@ -69,6 +69,8 @@ AÜG § 3 (`NOR12103808`), § 4 (`NOR12103809`), § 6 (`NOR40029988`), § 10 (`N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.8: Lena, die Leiharbeiterin (AÜG, EFZG) | `lena_entgelt`, `lena_haftung`, `montage_kg`
+
 namespace AustrianLawLean.Faelle.Leiharbeit
 
 open AUeG EFZG

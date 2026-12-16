@@ -113,6 +113,8 @@ Modell behandelt sie als Ja/Nein für die ganze Veräußerung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 6, 12 EKBSG, VwGH Ro 2025/16/0009 | `beispiel_zwei_monate`, `satz_ez3`, `ez_luecke_2025`, `monatsweise_ge_jahr`, `absetzbetrag_hoechstens`, `beitrag_nach_absetz_le`, `ohne_ueberschuss_kein_beitrag`, `beitragsschuldner_ab_ueber_1mw`
+
 namespace AustrianLawLean.EKBSG.Beitrag
 
 open Energieabgaben.Gemeinsam

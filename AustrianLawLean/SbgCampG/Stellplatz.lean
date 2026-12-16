@@ -32,6 +32,8 @@ Die Ortsbeweglichkeit und das Bauverbot für bauliche Anlagen auf dem Stellplatz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5 Abs 2 Z 4, 7b Abs 3, 7c S.CampG | `mobil_grenze`, `mobil_zehn`, `zelt_flaeche_grenze`, `mobil_flaeche_grenze`, `bauart_genuegt`, `bauart_fehlt_eine`
+
 namespace AustrianLawLean.SbgCampG.Stellplatz
 
 /-! ## Kfz-Abstellplätze (§ 5 Abs 2 Z 4) -/

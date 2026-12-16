@@ -39,6 +39,8 @@ RIS, Fassung vom 13. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Heimarbeiterin näht Taschen (HeimarbG): Feiertagsentgelt, Urlaub, Wartezeit, Sonntag, Pflege, Auflösung | `nora_feiertagsentgelt`, `nora_entschaedigung`
+
 namespace AustrianLawLean.Faelle.Heimarbeit
 
 open HeimarbG.Entgelt HeimarbG.Urlaub HeimarbG.Pflichten

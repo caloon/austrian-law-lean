@@ -252,6 +252,8 @@ Klagebefugnis bereits wegen der Vorschrift oder wegen `ursprungInOesterreich = f
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 7a, 9, 14, 15, 16 UWG, OGH RS0037461, RS0121489, RS0079371, RS0121487, RS0078856, RS0079042, RS0079736, 4 Ob 163/89, SZ 50/86 (obiter) | `vki_nur_verbraucherfaelle`, `p14_regelt_p7_p9_nicht`, `darfKlagen_bestimmt_bleibt`, `darfKlagen_mitbewerber_offen`, `darfKlagen_offen_nie_ja`, `verbraucherersatz_nicht_z32`, `verbraucherersatz_faelle`, `verbraucherersatz_offen_beispiele`, `herabsetzung_unbewiesen_alles`, `schadenersatzRechtsprechung` (Schadenersatz: Verschuldenshaftung mit umgekehrter Beweislast; guter Glaube allein entlastet nicht, ausgewiesen in `guter_glaube_entlastet_nicht`; Inhalt des Entlastungsbeweises offen, keine Entscheidung des OGH gefunden), `herabsetzung_wortlaut_ne_rechtsprechung`, `vertraulich_unbewiesen_reicht_nicht`, `abmahnung_alle_drei`, `verbraucherersatz_wie_bisher`, `verbraucherersatzW_monoton_exakt_vollstaendig` (verbleibendes `Bool` mit Voreinstellung: Tatsachenparameter `UWG.Ansprueche.KlContext.ursprungInOesterreich` `true` = permissiv für ausländische Stellen)
+
 namespace AustrianLawLean.UWG.Ansprueche
 
 open Geschaeftspraktik

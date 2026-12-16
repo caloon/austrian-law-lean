@@ -76,6 +76,8 @@ Handmutant, getötet: `fristLaeuftNoch` mit abgelaufener Frist als laufend brich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 86a VfGG (Musterverfahren: Voraussetzung, Inhalt, Kundmachung, Schranke für Handlungen, Unterbrechung und Neubeginn der Beschwerdefrist) | `musterbeschluss_beispiele`, `wirksam_grenzen`, `schranke_beispiele`, `fristlauf_beispiele`, `neue_frist_voll`, `wirkungen_unterbrechen`
+
 namespace AustrianLawLean.VfGG.MusterverfahrenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

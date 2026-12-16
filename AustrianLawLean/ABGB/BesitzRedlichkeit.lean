@@ -60,6 +60,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 326, 327, 328, 337 ABGB, OGH RS0010189, RS0010184, RS0010185, RS0010298 | `kenntnis_macht_unredlich`, `nie_beides`, `weder_noch`, `lesarten_weichen_ab_gdw`, `gespalten_bei_ueberschreitung`, `lesarten_machthaber_weichen_ab`
+
 namespace AustrianLawLean.ABGB.BesitzRedlichkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

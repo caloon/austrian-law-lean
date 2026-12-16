@@ -50,6 +50,8 @@ Abfrage `ris.py judikatur "UrhG §78" --gericht Justiz` (152 Treffer, die ersten
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 78 UrhG, OGH RS0078128, RS0122148 | `verboten_gdw`, `lebender_angehoerige_egal`, `gestattung_beendet_schutz`, `zustimmung_kein_verbot`, `verbot_setzt_oeffentlichkeit_voraus`
+
 namespace AustrianLawLean.UrhG.Bildnis
 
 /-- Ein Bildnis und die Umstände seiner Verwendung. Die „berechtigten Interessen“ sind unbestimmte

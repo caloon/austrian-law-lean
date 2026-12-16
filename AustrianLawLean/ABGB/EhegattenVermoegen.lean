@@ -63,6 +63,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1237, 1246, 1247 ABGB, OGH RS0022300, RS0134709, RS0025629 | `ohne_uebereinkunft_getrennt`, `widerruf_lesarten`, `verjaehrung_dreissig`, `widerruflich_nur_ohne_ehe`
+
 namespace AustrianLawLean.ABGB.EhegattenVermoegen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

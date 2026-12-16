@@ -143,6 +143,8 @@ Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter and
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: KGG 1992 und Konsulargebührentarif (Tarifposten 1 bis 7 und 9, Befreiungen nach § 2, Zuschlag von 50 Prozent außerhalb der Dienstzeit), keine Rechtsprechung | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `zuschlag_exakt`, `asyl_visum_nicht_befreit`, `express_kind_nicht_geburtsbefreit`, `passgebuehr_wie_gebG`, `grundbetrag_durch_100_teilbar`
+
 namespace AustrianLawLean.KGG.Konsulargebuehren
 
 open AustrianLawLean.GebG.Reisedokumente

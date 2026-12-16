@@ -124,6 +124,8 @@ einen Tag, ändert sich das Fristende; der Samstag ist der empfindliche Punkt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 10 DMSG, §§ 398 bis 400 ABGB | `meldung_unabhaengig_von_schatz`, `teilung_unabhaengig_von_meldung`, `schutz_mindestens_fuenf_tage`, `metall_auf_geschuetztem_grund_verboten`
+
 namespace AustrianLawLean.DMSG.Bodenfunde
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.ABGB.Fund

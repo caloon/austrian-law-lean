@@ -92,6 +92,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 18 UStG 1994 | `z5z6_entfallen`, `grundstuecksumsaetze_halten_pflicht`, `durchschnittssatz_befreit`, `summe_je_satz_trennt`
+
 namespace AustrianLawLean.UStG.Aufzeichnung
 
 open AustrianLawLean.UStG.Steuersatz AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

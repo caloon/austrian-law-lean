@@ -23,6 +23,8 @@ den Modulen, die sie brauchen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: (lokale Schnittstelle, keine Norm) | `strenger_eq`, `strenger_obergrenze`, `uebersteigt_grenze_klein`, `uebersteigt_grenze_gross`
+
 namespace AustrianLawLean.StGB.Vermoegensrahmen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

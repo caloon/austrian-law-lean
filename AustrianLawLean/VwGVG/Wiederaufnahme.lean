@@ -77,6 +77,8 @@ Lauf mit `tools/mutiere.py` (`-j 4`): 27 Mutanten, 25 gültig, 25 getötet, 0 ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 32 VwGVG | `stattzugeben_beispiele`, `stattzugeben_mono`, `z2_braucht_alle_merkmale`, `antragFristgerecht_grenzen`
+
 namespace AustrianLawLean.VwGVG.Wiederaufnahme
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

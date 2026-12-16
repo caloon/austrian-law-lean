@@ -92,6 +92,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 810 bis 815 ABGB (Verwaltung, Gläubiger, Absonderung, Aufforderung der Verlassenschaftsgläubiger), OGH RS0122155, RS0133697, RS0013049, RS0013076 | `genehmigungNoetig810_tabelle`, `lesarten_weichen_ab_810`, `lesarten_weichen_ab_811`, `lesarten_weichen_ab_812`, `haftung812_tabelle`, `anspruch814_tabelle`, `ausfall815_grenze`
+
 namespace AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

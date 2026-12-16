@@ -64,6 +64,8 @@ dort einstimmig unter allen Wohnungseigentümern.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 HeizKG, § 24 Abs 1 MRG, § 32 Abs 3 WEG, OGH RS0108142 | `heizkg_geht_vor`, `ohne_heizkg_nie_heizkg`, `wegbeschluss_aendert_heizkg_nicht`
+
 namespace AustrianLawLean.HeizKG.Verhaeltnis
 
 open AustrianLawLean.HeizKG.Aufteilung

@@ -88,6 +88,8 @@ steht fest und ist nicht Teil des Modells.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1313a, 1315, 1319, 1319a, 1320 ABGB, OGH RS0105089, RS0030291 | `halter_ohne_beweis_haftet`, `wegehalter_leicht_haftet_nicht`, `leute_wie_halter`, `halter_entfaellt_nur_mit_beweis`
+
 namespace AustrianLawLean.ABGB.HaftungDritte
 
 open Schadenersatz

@@ -58,6 +58,8 @@ versiegelt wurden (Abs 2 Satz 1), prüft das Modell nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 36 LMSVG (Probenahme, Gegenprobe, Entschädigung), VwGH Ra 2019/10/0001, Ra 2017/10/0100 | `teilung_faelle`, `gegenprobe_fehlt`, `entschaedigung_grenze`
+
 namespace AustrianLawLean.LMSVG.Probenahme
 
 /-- Die Umstände der Probenahme. Keine Voreinstellung: Jede Angabe wird gemacht. -/

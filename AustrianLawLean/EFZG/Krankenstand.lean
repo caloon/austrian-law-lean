@@ -157,6 +157,8 @@ Lesart, entscheiden aber nicht ausdrücklich; Quellen im Abschnitt Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 5 EFZG | `volleWochen_staffel`, `anspruch_nimmt_nicht_zu`, `unfall_nie_weniger_unter_25`, `kuendigung_im_krankenstand_bleibt`
+
 namespace AustrianLawLean.EFZG.Krankenstand
 
 /-- Ursache der Arbeitsverhinderung: gewöhnliche Krankheit (§ 2 Abs 1) oder Arbeitsunfall und

@@ -142,6 +142,8 @@ das Erkenntnis G86/2026 wurde im Volltext gelesen, die übrigen nur im Rechtssat
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 5 und 7 StGG, Art 1 des 1. ZP EMRK (§ 0 mit Vorbehalt Österreichs): Unterscheidung formelle Enteignung, materielle Enteignung und Eigentumsbeschränkung als Wertung mit Offen-Ausgang (G202/2020); Verhältnismäßigkeit der Beschränkung aus Berücksichtigung und Zumutbarkeit der wirtschaftlichen Interessen (G86/2026, Kleene-`und`); Entschädigung nur bei Beschränkungen (`kannGeboten`, nie „geboten“; G202/2020), bei Enteignungen `nichtModelliert`; Prüfung über `StGG.Grundrechte.art5` | `einordnung_alle_ausgaenge`, `beschraenkung_iff_keine_enteignung`, `gemischte_lage_offen`, `unberuecksichtigt_unverhaeltnismaessig`, `verhaeltnismaessig_bestimmt_bleibt`, `entschaedigung_ausgaenge`, `entschaedigung_nur_bei_beschraenkung`, `ohne_grundlage_verletzt`, `ohne_wirtschaftliche_interessen_verletzt`, `covid_entschaedigung`
+
 namespace AustrianLawLean.StGG.Eigentum
 
 open Grundlagen.Wertung EMRK.Eingriff

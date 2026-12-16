@@ -64,6 +64,8 @@ Der VfGH wurde nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 66 AlVG (Einmalzahlungen 2020 bis 2022), VwGH Ro 2022/08/0010, Ra 2022/10/0094 | `zeitraum_tage`, `ausmass_beispiele`, `bezugstage_ohne_ruhen`, `wirkung_tabelle`, `abs4_nicht_anrechenbar_sozialhilfe_nicht_angeordnet`
+
 namespace AustrianLawLean.AlVG.Einmalzahlungen66
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -79,6 +79,8 @@ mit Zahlen und gefestigter Linie zur Drohnenstrafe wurde nicht gefunden; **kein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 169 LFG mit §§ 17, 24 VStG (Strafrahmen bis 22 000 Euro, Freiheitsstrafe nur bei Erschwerung, Verfall, Selbstanzeige, Auskunftsfrist) | `hoechstbetrag_immer_22000`, `erschwerung_aendert_geldrahmen_nicht`, `freiheitsstrafe_nur_bei_erschwerung`, `mindest_nie_ueber_hoechst`, `gericht_geht_vor`, `verfall_nur_bei_eigentum_oder_ueberlassung`, `meldung_schuetzt_nur_bei_einfacher_fahrlaessigkeit`, `auskunft_zwei_wochen`
+
 namespace AustrianLawLean.LFG.Strafen
 
 open AustrianLawLean.AVG.Fristen

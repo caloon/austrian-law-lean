@@ -84,6 +84,8 @@ dieselbe Entscheidung); `--gericht Vfgh`, `Justiz`, `Bvwg`: je 0 Treffer. Alle e
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 118 Abs 10 und 11 BAO (Verwaltungskostenbeitrag nach Umsatz in fünf Stufen, 500 Euro bei Zurückweisung oder Zurücknahme; Fassungen bis 2026 und ab 2027; UGB-Schwellen als Lesart), VwGH Ro 2024/15/0020 | `betrag_beispiele`, `an_der_schwelle_niedrigere_stufe`, `betrag_monoton`, `zusammen_nie_weniger`, `abs11_hoechstens_regulaer`, `maengel_aendern_nichts`, `fassungen_gleich`, `lesart_unterschied`
+
 namespace AustrianLawLean.BAO.Verwaltungskostenbeitrag
 
 open AustrianLawLean.Grundlagen

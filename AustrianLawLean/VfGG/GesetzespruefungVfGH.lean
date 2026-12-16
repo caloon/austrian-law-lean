@@ -127,6 +127,8 @@ beide nennen § 62a Abs 5 bzw. Abs 6 ausdrücklich, und dort steht ihr Wortlaut.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62 bis 65a VfGG (Gesetzesprüfung: dieselben Regeln mit Ladung der berufenen Regierung, Zustellung an Bundeskanzler oder Landeshauptmann, Höchstdauer 18 Monate, Kostenschuldner), OGH RS0130647, RS0131467, RS0131479, RS0131162, RS0131020, RS0130219 | `verlangt62_wie_verordnung`, `zuLaden63_beispiele`, `innehaltenGilt_beispiele`, `hoechstdauer64a_grenzen`, `schuldner65a_beispiele`, `folgenloserVerstoss_beispiele`
+
 namespace AustrianLawLean.VfGG.GesetzespruefungVfGH
 
 open AustrianLawLean.Grundlagen

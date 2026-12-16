@@ -65,6 +65,8 @@ Für § 21 Abs 3 und § 54 RAO ist eine Fassung ab 1. Jänner 2028 kundgemacht; 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Rechtsanwältin, Notar und Steuerberaterin (elf Teile mit Zahlen) | `haftpflicht_berta`, `notar_cornelius`, `strafe_dagmar`, `einspruch_dagmar`
+
 namespace AustrianLawLean.Faelle.Rechtsberufe
 
 /-! ## Rechtsanwältin Berta -/

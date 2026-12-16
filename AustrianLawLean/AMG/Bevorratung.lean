@@ -59,6 +59,8 @@ Abgefragt: `ris.py judikatur "AMG §94k" --gericht Vwgh` (0 Treffer, 9. Dezember
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 94k, 94l, § 95 Abs 23 AMG (Entschädigung für Bevorratung, befristet bis 31. Dezember 2027, zwei Fassungen, Antragsfrist, Deckel 5 Prozent, Euribor) | `keine_neuen_ansprueche_ab_2028`, `alte_ansprueche_bleiben`, `keine_ansprueche_vor_2024`, `fassungen_gleich_fuer_altansprueche`, `lager_gedeckelt`
+
 namespace AustrianLawLean.AMG.Bevorratung
 
 open AustrianLawLean.Grundlagen (Datum)

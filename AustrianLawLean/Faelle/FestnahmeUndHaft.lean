@@ -52,6 +52,8 @@ Judikatur: OGH RS0110492 (14-Tage-Frist ab Zustellung an den Verteidiger), RS003
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.22: Festnahme am Freitagabend, Übergabe an das Gericht, Untersuchungshaft, Grundrechtsbeschwerde, Genugtuung (fiktiver Fall; PersFrBVG, GRBG, StPO) | `festnahme_katalog`, `befehl_nicht_noetig`, `uebergabe_rechtzeitig`, `uebergabe_verspaetet`, `grenze_48`, `entscheidung_unter_96`, `rechte_verletzt`, `uhaft_zulaessig`, `beschwerde_frist`, `verspaetet_genugtuung`
+
 namespace AustrianLawLean.Faelle.FestnahmeUndHaft
 
 open AustrianLawLean.Grundlagen (Datum)

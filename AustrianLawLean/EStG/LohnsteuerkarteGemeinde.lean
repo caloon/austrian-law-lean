@@ -127,6 +127,8 @@ ungültige Kalendertage, für gültige Daten ist das Ergebnis gleich. Sätze ohn
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49 bis 56, 60, 61 EStG 1988 (Lohnsteuerkarte, nur Bezugszeitraum bis 1993) | `berichtigung_monoton`, `selbstvornahme_monoton`
+
 namespace AustrianLawLean.EStG.LohnsteuerkarteGemeinde
 
 open AustrianLawLean.Grundlagen

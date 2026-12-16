@@ -100,6 +100,8 @@ Lauf mit `python3 tools/mutiere.py` über dieses Modul (16. Dezember 2026): 41 M
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 25a bis 28 BPGG, OGH RS0083949, RS0134345, RS0109682 | `massnahmeMoeglich_beispiele`, `massnahmeMoeglich_ohne_hinweis`, `massnahmeZulaessig_beispiele`, `nachzahlung_beispiele`
+
 namespace AustrianLawLean.BPGG.BegutachtungBescheid
 
 open AustrianLawLean.AVG.Fristen (Datum Tag Kalender verschiebe maxVerschiebung plusMonate kalender2026 tagNr)

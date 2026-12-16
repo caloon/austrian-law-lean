@@ -53,6 +53,8 @@ Sätze `vermerk_hinter_liste` und `kopf_beispiel`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 VwGG (Kopf: Stammfassung, Vermerk „zuletzt geändert durch“ gegenüber der Fundstellenliste) | `vermerk_hinter_liste`, `kopf_beispiel`
+
 namespace AustrianLawLean.VwGG.Gesetzeskopf
 
 /-- Kundmachung der Stammfassung (§ 0, „StF: BGBl. Nr. 10/1985“): Nummer 10 des Jahres 1985. -/

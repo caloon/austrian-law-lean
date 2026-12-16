@@ -172,6 +172,8 @@ offen (siehe „Rechtsprechung“, Issue 32).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 143, 145, 153, 154, 157, 158, 161, 164, 165, 177, 178 AußStrG, OGH RS0135437 | `grenze_5000_euro`, `unbedingte_erbantrittserklaerung_nie_ueberlassung`, `verteilung_summe_hoechstens_masse`, `ausgang_alle_ausgaenge`
+
 namespace AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 
 open ABGB

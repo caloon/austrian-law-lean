@@ -81,6 +81,8 @@ Lieferung, Fertigstellung der Installation) ist Sache des Aufrufers.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Abs 1 Z 39 EStG, § 28 Abs 62, 63 UStG (Einspeisung bis 12 500 kWh, Nullsteuersatz für Photovoltaikmodule) | `ab_2026_nie_nullsatz`, `vor_2024_nie_nullsatz`, `verlaengerung_nur_mit_vertrag_vor_maerz_2025`, `antrag_schliesst_nullsatz_aus`, `einspeisung_voll_befreit`, `befreite_kwh_hoechstens_12500`
+
 namespace AustrianLawLean.EAG.Steuerfolgen
 
 open AustrianLawLean.Grundlagen

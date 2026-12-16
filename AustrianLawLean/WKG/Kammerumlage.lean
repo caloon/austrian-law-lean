@@ -105,6 +105,8 @@ bestimmt das Kalenderjahr (wie `FLAG.Dienstgeberbeitrag.beitrag`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 122 WKG (Umlage 1 mit Staffel und Erhebungsgrenze 150 000 Euro, Umlage 2 als Zuschlag zum Dienstgeberbeitrag, Höchstsätze), § 41 FLAG, VfGH G126/2016, VwGH Ra 2024/15/0044, Ro 2022/15/0008 | `staffel_nie_teurer`, `staffel_monoton`, `unter_schwelle_flach`, `unter_grenze_nichts`, `ueber_grenze_voll`, `teilung_summe`, `ku2_grundlage_wie_db`, `ku2_bis_2027_alter`, `ku2_ab_2028_ohne_alterausnahme`, `ku2_hoechst_land`, `ku2_hoechst_bund`, `ku2_beide_hoechst`
+
 namespace AustrianLawLean.WKG.Kammerumlage
 
 /-- Nenner der Hundertsätze: Hunderttausendstel (100 vH sind 100 000; 0,13 vH sind 130). -/

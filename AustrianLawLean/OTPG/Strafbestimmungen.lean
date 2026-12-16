@@ -88,6 +88,8 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "Organtransplantationsgesetz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 18 OTPG (Verwaltungsstrafen) | `hoechststrafe_hochstens`, `hochstufung_auf_abs2`, `widerspruch_missachtet`, `todesfeststellung_nicht_in_18`, `formfehler_nicht_in_18`, `ausEntnahme_entnahmeeinheit`, `ausLebendspende_wertung_offen`, `ausSpende_entschieden`, `ausSpende_bestimmt_bleibt`, `ausSpende_minderjaehrige_spenderin`, `ausSpende_verdeckte_verstoesse_offen`
+
 namespace AustrianLawLean.OTPG.Strafbestimmungen
 
 open Grundsaetze Verstorbene Lebendspende

@@ -64,6 +64,8 @@ RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktive Zahlen): Die Energierechnung eines Haushalts 2026 und 2027 (ElAbgG §§ 3, 4, 6, 7; ErdgasAbgG §§ 3, 4, 5, 7; EnAbgVergG § 2; UStG 1994 § 10) | `strom_2026`, `gas_2026`, `gesamt_2026`, `strom_2027`, `strom_ohne_skzg`, `keine_verguetung`, `schuldner_im_fall`, `gas_mehr_abgabe_als_strom`
+
 namespace AustrianLawLean.Faelle.Energierechnung
 
 open Energieabgaben.Gemeinsam

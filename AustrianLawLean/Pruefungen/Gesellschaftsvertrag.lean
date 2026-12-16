@@ -52,6 +52,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 6: Gesellschaftsvertrag einer GmbH, §§ 3, 4, 6, 6a, 10, 15, 20, 39, 76, 82 GmbHG | `muster_ist_tauglich`, `gegenbeispiel_formmangel`, `gegenbeispiel_zwingende_klauseln`, `klauseln_aendern_stufe1_nicht`
+
 namespace AustrianLawLean.Pruefungen.Gesellschaftsvertrag
 
 open GmbHG.Gruendung GmbHG.Gesellschafter

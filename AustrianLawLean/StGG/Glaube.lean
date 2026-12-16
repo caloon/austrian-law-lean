@@ -83,6 +83,8 @@ Kindern Religionsfrage gesetzliche Vertretung"`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 14 StGG: Doppelprüfung mit Art 9 EMRK (Schutzbereich nach älteren Rechtssätzen nur religiös: bei bloßer Weltanschauung offen, nicht „nein“), Satz 3 (Zwang zu kirchlichen Handlungen) mit dem Parameter „Gewalt eines Anderen“, Religionsmündigkeit als Schluss aus OGH RS0048112 | `weltanschauung_stgg_offen`, `weltanschauung_unterschied`, `ohne_grundlage_beide_verletzt`, `satz3_unzulaessig_iff`, `satz3_ohne_zwang`, `satz3_bestimmt_bleibt`, `satz3_kind_grenzen`
+
 namespace AustrianLawLean.StGG.Glaube
 
 open Grundlagen.Wertung EMRK.Eingriff EMRK.Religionsfreiheit RelKEG.Kindererziehung

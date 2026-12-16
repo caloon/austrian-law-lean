@@ -71,6 +71,8 @@ Einwilligung). Die Wertungen „Gefahr ernstlich“, „nötige Sorgfalt“ sind
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 48 ÄrzteG, § 110 StGB (Erste Hilfe, eigenmächtige Heilbehandlung), OGH RS0120300, RS0093203 | `einwilligung_kein_delikt`, `mangelnde_aufklaerung_ohne_gefahr_strafbar`, `gefahr_bestanden_straflos`, `vermeintliche_gefahr_mit_sorgfalt_strafbar`, `vermeintliche_gefahr_unvermeidbar_straflos`, `verfolgung_nur_auf_verlangen`, `notfall_beide_ohne_zustimmung`
+
 namespace AustrianLawLean.AerzteG.Heilbehandlung
 
 /-! ## Erste Hilfe (§ 48 ÄrzteG) -/

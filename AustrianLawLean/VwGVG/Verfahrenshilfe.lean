@@ -87,6 +87,8 @@ Tageszahlen (`AVG/Fristen.lean`). Die Voraussetzungen und Wirkungen der Verfahre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8a VwGVG (Verfahrenshilfe) | `bewilligung_monoton_exakt`, `saeumnis_antrag_gdw_erhebbar`, `frist_neu_wie_beschwerdefrist`, `neubeginn_nicht_vor_zustellung`
+
 namespace AustrianLawLean.VwGVG.Verfahrenshilfe
 
 open AustrianLawLean.AVG.Fristen

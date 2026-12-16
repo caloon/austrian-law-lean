@@ -204,6 +204,8 @@ beide Richtungen (ein Mutant `z12 := true` bräche ihn).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41, 42 EStG, VwGH Ro 2022/15/0024 | `pflicht_ohne_erklaerungspflicht`, `frist_monoton`, `antragslos_z2_ohne_mindestgutschrift`, `neuberechnung_hoechstens_fest`, `einschleifung_beispiel`, `z12_jeder_buchstabe_genuegt`, `kapital_bagatelle_grenze`, `folgen_grenzfaelle`, `beschraenkt_grenzfaelle`, `siebentel_beispiele`
+
 namespace AustrianLawLean.EStG.Veranlagung
 
 open Sonderzahlungen (Werte)

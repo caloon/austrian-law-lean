@@ -57,6 +57,8 @@ Fällen mit der Zahl der Zustimmenden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 SchOG (Dauer, Zustimmung, Anteil der Klassen) | `hoechstdauer_formel`, `dauer_grenze`, `schulversuch_zustimmung_beide`, `klassenanteil_grenze`, `hindernisse_beispiele`
+
 namespace AustrianLawLean.SchOG.Schulversuche
 
 open AustrianLawLean.SchOG.Mindestzahlen (zweiDrittel)

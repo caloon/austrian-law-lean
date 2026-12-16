@@ -115,6 +115,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 74 (8 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 74 bis 78 ZPO, OGH RS0134639, RS0119013, RS0126972 | `telefax_email_offen`, `dienstmail_grundsaetzlich_nicht`, `absehenVonWohnort_monoton`, `vorlageGenuegt_monoton`
+
 namespace AustrianLawLean.ZPO.SchriftsatzInhalt
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

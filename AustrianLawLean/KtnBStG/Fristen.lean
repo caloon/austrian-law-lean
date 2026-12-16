@@ -32,6 +32,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * Obsorge und Reihenfolge der Angehörigen (§ 14 Abs 2 bis 4): `KtnBStG/Angehoerige.lean`.
 -/
 
+-- Modultabelle: § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze`
+
 namespace AustrianLawLean.KtnBStG.Fristen
 
 /-- § 14 Abs 1 K-BStG: Die Bestattung ist frühestens nach 36 Stunden seit dem Eintritt des Todes zulässig. -/

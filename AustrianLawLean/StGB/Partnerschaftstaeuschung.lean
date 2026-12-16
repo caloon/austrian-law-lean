@@ -53,6 +53,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (kein Rechtssatz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 193a StGB (Täuschung über eine Partnerschaft, Verlangen des Verletzten), OGH  | `ohne_aufloesung_nicht_strafbar`, `ohne_verlangen_nicht_verfolgbar`, `mit_verlangen_wie_strafbar`
+
 namespace AustrianLawLean.StGB.Partnerschaftstaeuschung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -39,6 +39,8 @@ Novellen, Materialienverweise, CELEX-Nummern und der Hinweis auf die Aufwertungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 KBGG (Kopf: Stammfassung, jüngste Fundstelle) | `stammfassung_aelter_als_juengste_fundstelle`, `spaeteres_jahr_kleinere_nummer_ist_juenger`
+
 namespace AustrianLawLean.KBGG.Gesetzeskopf
 
 /-- Fundstelle im Bundesgesetzblatt I: Nummer und Jahr. -/

@@ -77,6 +77,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 104 bis 106 EStG 1988 | `achtzehn_grenzmonat`, `valorisiere_rundung`, `valorisierung_nach_fussnoten`
+
 namespace AustrianLawLean.EStG.Kinderzuschlag
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

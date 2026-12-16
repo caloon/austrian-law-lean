@@ -116,6 +116,8 @@ geregelt und deshalb Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 93 bis 93c, 155 bis 157 ABGB, § 7 EPG | `ohne_bestimmung_behalten`, `epg_wie_ehe_ohne_bestimmung`, `ehegattendoppelname_hoechstens_zwei_teile`, `kind_ohne_bestimmung_mutter`, `kind_neubestimmung_nur_mit_anlass`
+
 namespace AustrianLawLean.ABGB.Name
 
 /-- Ein Familienname als Liste seiner Teile (mehrere voneinander getrennte oder durch Bindestrich

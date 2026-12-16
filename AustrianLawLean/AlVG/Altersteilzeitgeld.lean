@@ -98,6 +98,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 28 AlVG | `bezugsende_beispiele`, `wochen_beispiele`, `rahmen_beispiele`, `verringert_beispiele`, `durchrechnung_beispiele`, `lohnausgleich_beispiele`
+
 namespace AustrianLawLean.AlVG.Altersteilzeitgeld
 
 open AustrianLawLean.Grundlagen

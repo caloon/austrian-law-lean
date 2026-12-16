@@ -118,6 +118,8 @@ nur für die Z 2, 3, 4 und 7 (§ 16 Abs 2, siehe `Grund.folge`), was Rechtssätz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13, 14, 16, 17 AbgEO (Einwendungen und ihr Weg, zwölf Einstellungsgründe mit Folge, Kosten-Grenze, Übermaß) | `einwendung_beispiele`, `bescheid_nie_im_verfahren`, `pfandrecht_bei_hemmung`, `folge_beispiele`, `folge_jede`, `kosten_grenze`, `einschraenkung_beispiele`, `uebermass_grenze`
+
 namespace AustrianLawLean.AbgEO.Einstellung
 
 /-- Ein Kalendertag als Zählung (wie `AVG.Fristen.Tag`: Tag 0 ist der 1. Jänner 2000). -/

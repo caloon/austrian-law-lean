@@ -159,6 +159,8 @@ abgefragt). „Gerechnet vom Zeitpunkt der Ausfolgung“ (§ 59 Abs 3) ist als �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 58, 59, 61, 62 NÖ Jagdgesetz 1974, VwGH Ra 2016/03/0022, Ra 2020/03/0167, 2013/03/0071 | `unter_sechzehn_nie`, `jugendliche_zustimmung`, `waffenverbot_entzieht_immer`, `mindestdauer_nie_ueber_hoechstdauer`, `gastkarte_nach_vierzehn_tagen_ungueltig`, `grundW_wie_bisher`, `grundW_monoton_exakt` (Erforderlichkeit der Verurteilung als Wertung), `gruendeW` (Gründe als Liste festgestellt und offen), `gruendeW_exakt` (Z 11 Satz 2 als Höchstdauer bis zur Tilgung, VwGH 2007/03/0178; `rechtskraeftigVerurteilt` ist Pflichtfeld)
+
 namespace AustrianLawLean.NOeJagdG.Jagdkarte
 
 open Grundlagen

@@ -74,6 +74,8 @@ Abgefragt: `ris.py judikatur "LFG §164" --gericht Justiz --text` (1 Rechtssatz)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24j Abs 3, § 24f Abs 4, §§ 164, 166 LFG (Versicherungspflicht, Mindestsummen, direktes Klagerecht), OGH RS0128799 | `registrierung_zieht_versicherung_nach`, `offen_ohne_registrierung_frei`, `mindestsumme_deckt_hoechstbetrag`, `bund_nicht_versicherungspflichtig`, `drohne_ohne_fluggast`, `versicherer_haftet_im_rahmen`, `deckung_reicht`
+
 namespace AustrianLawLean.LFG.Versicherung
 
 /-! ## § 24j Abs 3: Versicherungspflicht der Betreiber -/

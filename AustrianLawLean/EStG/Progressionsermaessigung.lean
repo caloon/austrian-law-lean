@@ -142,6 +142,8 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 36 bis 38 EStG 1988 | `schulderlass_grenzfaelle`, `verteilung_beispiele`, `abs5_grenzfaelle`, `patent_beispiele`
+
 namespace AustrianLawLean.EStG.Progressionsermaessigung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

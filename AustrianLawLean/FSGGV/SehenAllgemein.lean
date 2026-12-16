@@ -30,6 +30,8 @@ Was in `Sehen` nicht modelliert ist (§ 7 Abs 1, § 8 Abs 1, 6, 7, Ausnahmen des
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8 FSG-GV: Sätze für alle Eingaben zu `FSGGV/Sehen` (Monotonie von Visus und Gesichtsfeld, Gruppe 2 strenger, Wartefrist nach Einäugigkeit 182 bis 185 Tage) | `visus_monoton`, `gesichtsfeld_gruppe2_genuegt_gruppe1`, `einaeugigkeit_frueheste_tage`, `wartefrist_abgelaufen_gdw`, `korrekturGruppe2_ja_gdw`
+
 namespace AustrianLawLean.FSGGV.SehenAllgemein
 
 open AustrianLawLean.Grundlagen.Wertung

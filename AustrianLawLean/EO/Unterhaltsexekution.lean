@@ -75,6 +75,8 @@ abgerundet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 291b EO, OGH RS0128751, RS0125931 | `unterhaltsexekution_nie_weniger_pfaendbar`, `unterschied_plus_gewoehnlich`, `vorweg_laufender_unterhalt`, `verteilung_summe_hoechstens_unterschied`
+
 namespace AustrianLawLean.EO.Unterhaltsexekution
 
 open AustrianLawLean.EO.Existenzminimum

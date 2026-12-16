@@ -115,6 +115,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (für �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38 bis 43 BPGG (Überleitung 1993) | `beginn_ist_folgetag`, `stichtag_grenzen`, `verfahrensstand_grenzen`, `materielles_recht_grenzen`, `rechtskraft_am_stichtag_offen`, `verfahrensrecht_grenzen`
+
 namespace AustrianLawLean.BPGG.Uebergang1993BPGG
 
 open AustrianLawLean.Grundlagen (Datum)

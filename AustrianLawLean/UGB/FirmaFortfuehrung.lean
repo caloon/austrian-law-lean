@@ -59,6 +59,8 @@ GmbH als einzigen Komplementär); er ist im Modul `Firma` eingeordnet und hier n
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21 bis 24 UGB (Fortführung der Firma bei Namensänderung, Erwerb und Gesellschafterwechsel; keine Rechtsprechung gefunden) | `namensaenderung_beispiele`, `erwerb_beispiele`, `erwerb_lesarten_ohne_name`, `leeruebertragung_verboten`, `gesellschafterwechsel_beispiele`
+
 namespace AustrianLawLean.UGB.FirmaFortfuehrung
 
 /-- Ob die Fortführung der Firma zulässig ist. -/

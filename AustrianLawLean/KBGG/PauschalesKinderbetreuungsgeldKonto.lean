@@ -157,6 +157,8 @@ Krankenhaus und ähnliche Einzelheiten sind Eingaben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 2a, 3a, 4, 4a, 5c KBGG, OGH RS0143802, RS0132649, RS0135415, RS0132594, RS0119267 | `lesarten_verspaetung_elternteil`, `haushalt_grenzfaelle_91`, `voraussetzungen_je_mangel_nein`, `feststehend_schlaegt_offen`, `rueckwirkung_grenzfaelle`, `verlaengerung_gedeckelt_91`
+
 namespace AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

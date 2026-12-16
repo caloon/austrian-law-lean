@@ -79,6 +79,8 @@ Unterscheidung ohne diese Anknüpfung Art 5 verletzen kann, ist in den gelesenen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 5 des 7. ZP zur EMRK (Gleichberechtigung der Ehegatten, Kinderklausel), Anschluss an `EheG.Aufteilung` und `EheG.Ehefaehigkeit`, VfGH G227/92, G154/93 | `verstoss_nur_ohne_rechtfertigung`, `ausgleich_spiegel`, `ehefaehig_beide_gleich`, `pruefe_bestimmt_bleibt`
+
 namespace AustrianLawLean.EMRK.Ehegatten
 
 open Grundlagen.Wertung

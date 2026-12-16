@@ -91,6 +91,8 @@ in eigener Form bewiesen (`DSG.Grundrecht.interesseBesteht_exakt`, `IFG.Geheimha
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Schnittstelle für Ergebnisse mit Offen-Ausgang: `Verfeinerbar`, `Monoton`, `Exakt`, `Vollstaendig` (reine Logik, keine Norm; Exaktheit für read-once-Ausdrücke und zusammengesetzte Ausdrücke, Kleene ist nicht Supervaluation) | `offen_gdw`, `Exakt.zerlegt`, `flach_monoton_exakt`, `und_exakt`, `oder_exakt`, `nicht_exakt`, `einmalig_exakt`, `Exakt.ofBool_und_fest`, `kleene_nicht_supervaluation`, `tertium_nicht_exakt`, `gruendeFestOffen`, `gruendeFestOffen_exakt`
+
 namespace AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

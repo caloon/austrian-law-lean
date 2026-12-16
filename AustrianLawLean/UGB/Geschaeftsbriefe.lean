@@ -102,6 +102,8 @@ gelesen (**nicht abgefragt**: Höhe und Verfahren der Zwangsstrafe nach § 24 FB
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 UGB (Firma, Rechtsform, Sitz, Firmenbuchnummer und Firmenbuchgericht auf Geschäftsbriefen, Bestellscheinen und Webseiten; Zwangsstrafe nach Abs 5; keine Rechtsprechung gefunden) | `vollstaendig_gmbh`, `ohne_firmenbuchnummer`, `nicht_eingetragen_nicht_erfasst`, `kapital_nur_wenn_angegeben`, `bestellschein_nie_vordruck`, `vordruck_nur_geschaeftsbriefe`, `sonstige_kapital_offen`, `jede_angabe_genuegt`
+
 namespace AustrianLawLean.UGB.Geschaeftsbriefe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

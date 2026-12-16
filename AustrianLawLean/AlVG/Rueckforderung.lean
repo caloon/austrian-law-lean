@@ -92,6 +92,8 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25 AlVG | `folge_beispiele`, `begehren_beispiele`, `ausser_kraft_beispiele`, `massnahme_beispiele`, `zulaessig_beispiele`, `zurueck_beispiele`
+
 namespace AustrianLawLean.AlVG.Rueckforderung
 
 open AustrianLawLean.Grundlagen.Fristende

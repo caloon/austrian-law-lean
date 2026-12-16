@@ -90,6 +90,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.11: Betriebsübergang, Konkurrenzklausel und Ausbildungskosten in einer Werkstatt | `betriebsuebergang`, `daniel_klausel`, `sabine_geltendmachung`, `daniel_ausbildung`
+
 namespace AustrianLawLean.Faelle.Werkstattverkauf
 
 open AVRAG AngG.Arbeitsvertrag ASVG.Beitragsgrundlage

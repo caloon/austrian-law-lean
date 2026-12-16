@@ -88,6 +88,8 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17 bis 21 ZPO | `beitritt_durch_vortrag_in_tagsatzung`, `zuziehung_grenze`, `streitverkuendigung_vollstaendig`, `streitverkuendigung_ohne_lage_vor_beginn`
+
 namespace AustrianLawLean.ZPO.Nebenintervention
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

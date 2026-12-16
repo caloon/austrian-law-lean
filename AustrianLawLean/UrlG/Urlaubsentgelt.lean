@@ -70,6 +70,8 @@ Urlaubsentgelt sagt § 6 Abs 4 dazu nichts, für die Feiertagsentgelt-Regel steh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 UrlG, OGH RS0058728, RS0116309 | `fixum_unveraendert`, `regelmaessige_ueberstunden_zaehlen`, `leistungsentgelt_wie_efzg`, `leistungsentgelt_hoechstens_schranke`
+
 namespace AustrianLawLean.UrlG.Urlaubsentgelt
 
 open EFZG.Krankenstand

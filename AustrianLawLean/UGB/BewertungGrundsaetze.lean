@@ -72,6 +72,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 201 (1 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 201, 202 UGB (Bewertungsgrundsätze, Einlagen und Umgründungen), OGH RS0131828 | `bewertung_grundsaetze`, `einzelgrundsaetze`, `erkenntnis_beruecksichtigen`, `wertminderung_unabhaengig`, `schaetzung_ordnungsgemaess`, `abweichung_zulaessig`
+
 namespace AustrianLawLean.UGB.BewertungGrundsaetze
 
 open AustrianLawLean.Grundlagen (Datum)

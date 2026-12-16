@@ -84,6 +84,8 @@ Der VfGH wurde nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 67 bis 70 AlVG (Erstattung, Verpfändung, Pflichten gegenüber dem Gericht, Gebührenbefreiung) | `erstattung_beispiele`, `erstattung_nie_ueber_alg`, `verpfaendung_beispiele`, `verpfaendung_monoton`, `pflichten_tabelle`, `gericht_beispiele`
+
 namespace AustrianLawLean.AlVG.Sonderregeln67bis70
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

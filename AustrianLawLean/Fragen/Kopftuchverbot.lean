@@ -13,6 +13,8 @@ Es rechnet, was der Wortlaut des Gesetzes und die Rechtssätze des VfGH an Vorau
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fünf Fragen: Gilt das Kopftuchverbot schon, und für wen? Darf die Schule das Kopftuch verbieten (Wortlaut, Verfassungsmäßigkeit offen)? Wird das Mädchen bestraft? Darf der Arbeitgeber ein Kopftuch verbieten? Kann ich das Verbot vor dem VfGH bekämpfen? | `frage_gilt_das_verbot`, `frage_darf_die_schule_verbieten`, `frage_wird_das_maedchen_bestraft`, `frage_arbeitgeber`, `frage_individualantrag`
+
 namespace AustrianLawLean.Fragen.Kopftuchverbot
 
 /-! ## Gilt das Kopftuchverbot an der Schule schon, und für wen? -/

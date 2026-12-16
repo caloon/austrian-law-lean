@@ -91,6 +91,8 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §2“ (34 Treffer, 10 gelesen) und „FSG 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 6, 9 FSG-GV (Gruppen, Teile der Eignung, Körpergröße, Hörvermögen, Geübtheit), VwGH Ra 2021/11/0191 | `gesamt_erfuellt_nur_wenn_alle`, `gesamt_nicht_erfuellt_dominiert`, `groesse_grenzen`, `hoeren_grenzen`, `beobachtungsfahrt_grenzen`
+
 namespace AustrianLawLean.FSGGV.Eignung
 
 open AustrianLawLean.Grundlagen.Wertung

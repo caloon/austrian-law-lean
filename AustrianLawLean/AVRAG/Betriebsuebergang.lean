@@ -145,6 +145,8 @@ Wortlaut von § 5**).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 bis 6 AVRAG, OGH RS0082749, RS0126635, RS0112978 | `eintritt_ausser_konkurs`, `widerspruch_nur_bei_nichtuebernahme`, `kv_entgelt_nie_geschmaelert`, `veraeusserer_haftung_antitoner`
+
 namespace AustrianLawLean.AVRAG.Betriebsuebergang
 
 /-! ## Eintritt des Erwerbers (§ 3 Abs 1 und 2) -/

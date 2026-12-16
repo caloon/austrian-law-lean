@@ -140,6 +140,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 126a bis 128 B-VG: Zuständigkeitsstreit vor dem Verfassungsgerichtshof, Unternehmungen ab 50 vH, Gemeinden ab 10 000 Einwohnern, Prüfmaßstab, besondere Akte, Berichtsfrist 31. Dezember, Dreimonatsfrist, Wien, Landesrechnungshof | `schwelle_grenzen`, `pruefbar_ist_kontrollierbar`, `kette_lesarten_offen`, `gemeinde_zugang_grenzen`, `ersuchen_grenzen`, `bericht_frist_grenzen`, `mitteilung_frist_grenzen`, `lvg_ermaechtigung_grenzen`
+
 namespace AustrianLawLean.BVG.RechnungshofPruefung
 
 open AustrianLawLean.Grundlagen (Datum)

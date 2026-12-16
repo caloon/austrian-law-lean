@@ -82,6 +82,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 32 (1 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32 bis 37 UGB (juristische Personen, Anmelder, Zweigniederlassung, Ehepakte) | `genehmigungsvorbehalt_beispiele`, `paragraph15_nicht_anzuwenden`, `verlassenschaft_beispiele`, `anmeldung_juristische_person_beispiele`, `einzutragende_angaben_beispiele`, `paragraph34_aenderung_beispiele`
+
 namespace AustrianLawLean.UGB.FirmenbuchJuristischePersonenEhepakte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

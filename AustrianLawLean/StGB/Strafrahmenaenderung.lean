@@ -96,6 +96,8 @@ nicht; Standard ist `Lesart41.wortlaut`. Die Fassung des § 41 Abs 3 zur Zeit be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30, 39, 41, 41a StGB (einmalige Erhöhung, Rückfall, außerordentliche Strafmilderung, Zusammenarbeit), OGH RS0133600, RS0153186; Spannungen zu § 39 (RS0119279) und § 41 Abs 3 (RS0112916, RS0110755) | `nur_einmal`, `erhoehung_beispiele`, `rueckfall_grenzen`, `mindestmass41_stufen`, `lesarten41_weichen_ab`
+
 namespace AustrianLawLean.StGB.Strafrahmenaenderung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

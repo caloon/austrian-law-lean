@@ -102,6 +102,8 @@ Zusammenrechnung mit der Aufteilung der Stufen nach Grundstückswerten (VwGH Ro 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 6, 7 GrEStG | `stufentarif_nie_ueber_regeltarif`, `vorerwerbe_nie_guenstiger`, `familie_kauf_ist_unentgeltlich`, `familie_nie_teurer`
+
 namespace AustrianLawLean.GrEStG.Steuer
 
 open GGG.Eintragungsgebuehr (Verhaeltnis beguenstigt)

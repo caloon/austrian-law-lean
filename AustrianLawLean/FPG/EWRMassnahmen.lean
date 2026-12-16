@@ -57,6 +57,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §67" --gericht Vwgh --text` (die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 66, 67, 70 FPG (Ausweisung und Aufenthaltsverbot gegen EWR-Bürger, Durchsetzungsaufschub), VwGH Ra 2026/21/0098, Ra 2024/21/0143, Ra 2026/21/0045 | `zehn_jahre_braucht_nachhaltige`, `minderjaehrig_wie_zehn_jahre`, `arbeitssuche_nicht_ausweisbar`, `aufschub_ein_monat`, `sofortige_ausreise_kein_aufschub`
+
 namespace AustrianLawLean.FPG.EWRMassnahmen
 
 open AustrianLawLean.AVG.Fristen

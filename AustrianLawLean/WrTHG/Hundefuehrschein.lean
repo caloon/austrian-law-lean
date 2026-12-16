@@ -95,6 +95,8 @@ folgt im Modell aus Satz 1.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5a Wiener Tierhaltegesetz | `pflicht_nur_ab_sechs_monaten`, `wiederholung_fenster`, `halter_drei_versuche_verwahrer_zwei`, `maulkorb_junger_hund`, `maulkorbverstoss_folgen`, `alkohol_blut_und_atem_gleichwertig`
+
 namespace AustrianLawLean.WrTHG.Hundefuehrschein
 
 /-- § 5a Abs 1 bis 3: Der Hund ist hundeführscheinpflichtig, wenn er in der Verordnung nach Abs 2

@@ -89,6 +89,8 @@ der von ihm hiefür ausgelegten Beträge.“ (Strafsache, ohne Aussage zur Höhe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 6, 8, 10, 12 BSchEG 1957 | `kappung_summe_le`, `kappung_scharf`, `erstattung_eq_entschaedigung_plus_pauschale`, `beitragsgrundlage_deckel`
+
 namespace AustrianLawLean.BSchEG.Hoehe
 
 open Grundlagen (Datum)

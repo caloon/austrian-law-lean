@@ -95,6 +95,8 @@ Wortlaut der Verordnung und in der Anmerkung zu § 5 Abs 1; **für 2027 gibt es 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5, 9 BPGG, Verordnung BGBl. II Nr. 263/2025, OGH RS0109571 | `stufe_monoton`, `stufe_grenzen`, `ueber_180_ohne_merkmal_stufe_4`, `erhoehung_wirkt_frueher`
+
 namespace AustrianLawLean.BPGG.Pflegegeld
 
 /-- Pflegegeldstufe (§ 4 Abs 2 BPGG); `keine` heißt: Anspruch auf Pflegegeld besteht nicht. -/

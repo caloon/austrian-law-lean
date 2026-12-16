@@ -132,6 +132,8 @@ Gelesen und nicht übernommen: RS0036867 (der Rechtssatz besteht nur aus einer �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30 bis 32 VwGG (aufschiebende Wirkung, Vorverfahren beim Verwaltungsgericht, Vorlageantrag, Befangenheit und Ablehnung) | `zuerkennung`, `zustaendig_faelle`, `vorpruefung_faelle`, `wegVwG_direktvorlage`, `beantwortungsfristEnde_grenzen`, `vorlageantrag_grenzen`, `enthaltung_feststehend_schlaegt_offen`, `ablehnungBegruendet_grenzen`
+
 namespace AustrianLawLean.VwGG.AufschiebendeWirkung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

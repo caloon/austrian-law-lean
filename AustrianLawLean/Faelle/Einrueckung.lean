@@ -54,6 +54,8 @@ RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Einrücken mit eigener Wohnung, Bezüge, Bemessungsgrundlage, Wohnkostenbeihilfe und ein Tag zu spät beim Antrag (HGG 2001) | `lukas_antrag`, `lukas_wohnkostenbeihilfe`, `lukas_grenze_bemessungsgrundlage`
+
 namespace AustrianLawLean.Faelle.Einrueckung
 
 open Grundlagen

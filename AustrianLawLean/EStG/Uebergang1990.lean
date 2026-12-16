@@ -43,6 +43,8 @@ Nichts: jede Stelle des Artikels ist einer Definition zugeordnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 2 EStG 1988 (BGBl. Nr. 281/1990: Anwendung, Pensionskassenbeiträge, Vorauszahlungen) | `z1_grenzen`, `pensionskasse_grenzen`, `vorauszahlung_5a_grenzen`
+
 namespace AustrianLawLean.EStG.Uebergang1990
 
 open AustrianLawLean.Grundlagen

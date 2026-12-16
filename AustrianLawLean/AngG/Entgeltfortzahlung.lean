@@ -104,6 +104,8 @@ RS0111429). Wochen vor der Niederkunft sind negative Zahlen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9 AngG | `angleichung_krankheit`, `angg_widerspricht_efzg_nie`, `angg_sagt_mehr_als_efzg`, `mutterschutz_ende_nie_frueher`
+
 namespace AustrianLawLean.AngG.Entgeltfortzahlung
 
 open EFZG.Krankenstand

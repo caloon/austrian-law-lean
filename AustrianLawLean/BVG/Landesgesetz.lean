@@ -91,6 +91,8 @@ und die Tage seit dem Einlangen sind Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 96, 97, 98 B-VG: Verfolgung eines Landtagsabgeordneten und Einholung der Entscheidung (ein Drittel des Ausschusses, OGH RS0053508), Zustandekommen eines Landesgesetzes, Zustimmung der Bundesregierung bei Mitwirkung von Bundesorganen, vorläufige gesetzändernde Verordnungen mit sechs Schranken (feststehend schlägt offen), Zustimmung der Bundesregierung binnen acht Wochen (56 Tage, Zustimmung gilt danach als erteilt) | `landtag_zustimmung_faelle`, `einholung_grenzfaelle`, `landesgesetz_beispiele`, `notverordnung_beispiele`, `zustimmung_stand_beispiele`, `kundmachung_beispiele`
+
 namespace AustrianLawLean.BVG.Landesgesetz
 
 open AustrianLawLean.Grundlagen

@@ -64,6 +64,8 @@ Erwerbung nach § 432 (Urkundenform) selbst (nur Verweis auf `GBG`), Treuhandabw
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 425, 431, 432, 1053, 1054, 1055, 1062 ABGB | `stand_eigentuemer_gdw`, `liegenschaft_ohne_einverleibung`, `kein_eigentum_ohne_modus`
+
 namespace AustrianLawLean.ABGB.Kauf
 
 /-- Art der Sache: bei der Erwerbungsart kommt es darauf an (§ 425, § 431). -/

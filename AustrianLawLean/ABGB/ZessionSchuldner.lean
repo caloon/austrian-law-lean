@@ -57,6 +57,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1395" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1395, 1396, 1396a ABGB, OGH RS0032954, RS0032911 | `unbekannt_darf_zahlen`, `lesarten_bekanntmachung_weichen_nur_ab`, `verbot_verbindlich_gdw`, `abtretung_trotz_verbot_gdw`
+
 namespace AustrianLawLean.ABGB.ZessionSchuldner
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

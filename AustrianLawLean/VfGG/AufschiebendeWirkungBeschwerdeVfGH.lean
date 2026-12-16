@@ -68,6 +68,8 @@ den Gleichlauf mit § 67 Abs 3 bindet `zuerkennung_wie_wahlanfechtung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 85 VfGG (aufschiebende Wirkung der Beschwerde: Zuerkennung auf Antrag nach Wertungen, Begründung, Neuentscheidung, Wirkung, Präsident bei nicht versammeltem Gerichtshof), RRI0000040 | `zuerkennung_beispiele`, `ohne_antrag_keine_pflicht`, `zwingendes_interesse_schliesst_aus`, `begruendung_beispiele`
+
 namespace AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

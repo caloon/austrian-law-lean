@@ -55,6 +55,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Die gelesenen Rechts
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 139–143 ABGB, OGH RS0133568, RS0128912, RS0048402 | `pflicht139_gdw`, `vermutung141_zweifel`, `vertreter141_anerkenntnis_nein`, `mutter143_unabhaengig_von_eizelle`
+
 namespace AustrianLawLean.ABGB.AbstammungAllgemein
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

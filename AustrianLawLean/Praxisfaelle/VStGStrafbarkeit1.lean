@@ -81,6 +81,8 @@ ergeben; die Funktion `strafbarkeitsfristEndeKal` (VStG/Verjaehrung.lean) versch
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 1: VwGH Ra 2021/17/0092, Stammrechtssatz RS 1 (Hemmung § 31 Abs 2 Z 4 VStG), Fristende nach § 33 Abs 2 AVG; Modell wich ab, behoben | `fristende_wie_entschieden`, `erkenntnis_nicht_verjaehrt`, `ohne_verschiebung_verjaehrt`
+
 namespace AustrianLawLean.Praxisfaelle.VStGStrafbarkeit1
 
 open AustrianLawLean.AVG.Fristen

@@ -55,6 +55,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Stellplatz-, Spielplatz- und Baumausgleichsabgaben nach den Landesgesetzen (Wien, Niederösterreich, Salzburg, Vorarlberg mit Index, Tirol mit Erschließungskostenfaktor und angepassten Spielplatzbeträgen); Burgenland, Kärnten, Steiermark, Oberösterreich: nicht gefunden | `wien_stellplaetze`, `wien_einheitssatz`, `wien_ausgleich_monoton`, `wien_baum`, `wien_baum_monoton`, `noe_stellplatz`, `sbg_stellplatz`, `vbg_stellplatz`, `vbg_index`, `vbg_index_monoton`, `tirol_spielplatz`, `tirol_angepasst_nicht_niedriger`, `stellplatz_laender`, `laender_betrag`
+
 namespace AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
 
 open Kanal

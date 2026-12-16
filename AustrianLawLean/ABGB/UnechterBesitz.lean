@@ -52,6 +52,8 @@ und ob das Gestattete „aus Gefälligkeit, ohne sich einer fortdauernden Verbin
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 345 ABGB (unechter Besitz), § 346, § 1464 ABGB, OGH RS0010227 | `lesarten_weichen_ab_gdw`, `kumulativ_enger`, `alternativ_wie_1464`, `kumulativ_weicht_von_1464_ab`
+
 namespace AustrianLawLean.ABGB.UnechterBesitz
 
 /-! ## Der Erwerb des Besitzes und die zwei Lesarten -/

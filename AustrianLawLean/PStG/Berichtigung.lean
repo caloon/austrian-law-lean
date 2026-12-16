@@ -84,6 +84,8 @@ Abgefragt: `ris.py judikatur` zu „PStG 2013 §41“ (21 Treffer), „§42“ (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 39, 40 Abs 3, 41, 42 PStG 2013, VwGH Ra 2022/01/0044, Ro 2023/01/0005, Ro 2024/01/0006 | `korrektur_beispiele`, `antrag_dritter_unzulaessig`, `willenserklaerung_genuegt_nicht`, `aenderung_iff_bejahendes_gutachten`
+
 namespace AustrianLawLean.PStG.Berichtigung
 
 open AustrianLawLean.PStG.Zustaendigkeit (Gemeinde)

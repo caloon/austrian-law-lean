@@ -37,6 +37,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. I Nr. 19/1999 (Art. 2 MRG) (Übergang, Stichtage) | `frist_grenzen`
+
 namespace AustrianLawLean.MRG.Uebergang1999Nr19
 
 open AustrianLawLean.Grundlagen

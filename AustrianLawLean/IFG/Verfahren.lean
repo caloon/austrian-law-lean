@@ -143,6 +143,8 @@ ein Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 11, 12, 14 IFG, VwGH Ro 2026/09/0012, Ra 2026/09/0032 | `verlaengerung_mindestens_vier_wochen_mehr`, `verspaetete_mitteilung_wirkungslos`, `saeumnis_nach_zwei_monaten`, `privat_antrag_frist_beginnt_nach_fristende`, `alles_gebuehrenfrei`
+
 namespace AustrianLawLean.IFG.Verfahren
 
 open AustrianLawLean.AVG.Fristen

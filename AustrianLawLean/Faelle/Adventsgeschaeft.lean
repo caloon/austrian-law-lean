@@ -66,6 +66,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.11: Das Adventsgeschäft | `anita_feiertag`, `anita_kunde_bei_ende`, `anita_weihnachten`, `anita_wochenstunden`, `anita_automat`, `anita_strafe`
+
 namespace AustrianLawLean.Faelle.Adventsgeschaeft
 
 open OeZG.Geltung OeZG.Offenhaltezeiten

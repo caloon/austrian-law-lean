@@ -138,6 +138,8 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28, 31, 32, 33a, 34, 34a MRG (Dienstleistungen, Teilkündigung, Ersatzbeschaffung, Räumungsfrist, Scheinuntermieter), OGH RS0111512, RS0069161, RS0127143 | `teilkuendigung_ein_nein`, `miteigentum_grenzfaelle`, `anbot_grenzfaelle`, `fortsetzung_vermieter_grenze`, `uebersiedlung_nie_ueber_tatsaechlich`, `raeumungsfrist_grenzen`, `aufschiebung_faelle`
+
 namespace AustrianLawLean.MRG.TeilkuendigungRaeumung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

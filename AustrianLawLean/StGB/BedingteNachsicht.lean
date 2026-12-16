@@ -79,6 +79,8 @@ Prognose. Standard ist `Lesart44.praevention` (RS0119774). Die frühere Fassung 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43, 43a, 44, 49 StGB (bedingte und teilbedingte Nachsicht, Zusammentreffen, Probezeiten), OGH RS0109806, RS0132075; Spannung zu § 44 Abs 2 (RS0090512, RS0119774) | `nachsicht43_grenzen`, `geldstrafe_hoechstens_drei_viertel`, `form43a_beispiele`, `lesarten44_weichen_ab`, `probezeit_beispiele`
+
 namespace AustrianLawLean.StGB.BedingteNachsicht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

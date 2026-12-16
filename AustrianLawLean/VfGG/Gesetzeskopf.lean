@@ -46,6 +46,8 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen und Vermerke.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 VfGG (Kopf: Stammfassung, Vermerk „zuletzt geändert durch“ gegenüber der Fundstellenliste) | `vermerk_hinter_liste`, `kopf_beispiel`
+
 namespace AustrianLawLean.VfGG.Gesetzeskopf
 
 /-- Kundmachung der Stammfassung (§ 0, „StF: BGBl. Nr. 85/1953“): Nummer 85 des Jahres 1953. -/

@@ -59,6 +59,8 @@ Neu nicht modelliert: eine Obergrenze der Valorisierung über mehrere Jahre und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 62 Abs 2, § 64 Abs 4 und 6, § 66 Abs 2 LMSVG (Ergänzung zu `LMSVG/Valorisierung.lean`; Wortlaut dort) | `runde_grenzen`, `schwelle_prozent`, `valorisiere_idempotent`, `valorisiert_nie_niedriger`, `rundung_fassungen_hoechstens_fuenf_cent`, `regel_p62_nach_jahr`, `bundestarif_mono`
+
 namespace AustrianLawLean.LMSVG.ValorisierungAllaussagen
 
 open AustrianLawLean.Grundlagen

@@ -97,6 +97,8 @@ Abgefragt am 15. Dezember 2026 (RIS Justiz, `ris.py judikatur`, mit Text, erste 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 148a bis 148e B-VG: Aufgaben, Beschwerden, Mitteilungs- und Auskunftspflichten, Empfehlungen, Berichte, Menschenrechtsaufgaben | `bereichZustaendig`, `beschwerdeZulaessig`, `saeumnisbeschwerdeZulaessig`, `rechtsnatur_unabhaengig`
+
 namespace AustrianLawLean.BVG.Volksanwaltschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

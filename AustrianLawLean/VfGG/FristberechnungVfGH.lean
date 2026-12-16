@@ -78,6 +78,8 @@ Berechnung von Fristen nach § 35 VfGG und zur Frage, welche Fristregel dort gil
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 35 VfGG, §§ 125 und 126 ZPO (Fristberechnung vor dem VfGH: Wochen-, Monats- und Jahresfristen, Verschiebung auf einen Werktag, Postlauf; Lesarten zu „Bestimmungen dieses Gesetzes“ und zum Fristbeginn) | `wochenfristEnde_beispiele`, `wochenfristEnde_karfreitag`, `heiligerAbend_kein_freier_tag`, `jahresfristEnde_beispiele`, `folgetag_einen_tag_spaeter`, `lesarten_gehen_auseinander`, `postlauf_unerheblich`, `rechtzeitig_grenzen`
+
 namespace AustrianLawLean.VfGG.FristberechnungVfGH
 
 open AustrianLawLean.Grundlagen

@@ -99,6 +99,8 @@ das ist nicht modelliert. `frei` heißt deshalb nur: nach §§ 4 und 5 keine Gen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `abs1_traegt_gewerblich`, `versagen_ohne_abs1`
+
 namespace AustrianLawLean.NoeGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung

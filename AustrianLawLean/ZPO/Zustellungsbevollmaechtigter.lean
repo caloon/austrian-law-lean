@@ -175,6 +175,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 97 bis 100, 103, 106 ZPO, OGH RS0127044, RS0129144, RS0006072 | `hinweis_wortlaut_und_rechtsprechung`, `unionsrecht_wortlaut_und_rechtsprechung`, `gegner_wortlaut_und_rechtsprechung`, `klage_pflicht_und_wirksamkeit`
+
 namespace AustrianLawLean.ZPO.Zustellungsbevollmaechtigter
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

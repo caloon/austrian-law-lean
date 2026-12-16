@@ -55,6 +55,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. 4 §�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften zum Kindschaftsrechts-Änderungsgesetz im Abstammungsrecht 2004/2005 (BGBl. I Nr. 58/2004 Art. 4 §§ 3 bis 11; Fristen, Widerspruch, Anerkenntnis, Verfahren) | `erbrecht2005_grenzen`, `verlassenschaft_fruehere_einleitung`, `neuAnzuwenden_beispiele`, `abstammungsverhaeltnis_grenze`, `frist_neues_recht_grenze`, `fristbeginn_fruehestens_inkraft`
+
 namespace AustrianLawLean.ABGB.UebergangAbstammung2005
 
 open AustrianLawLean.Grundlagen

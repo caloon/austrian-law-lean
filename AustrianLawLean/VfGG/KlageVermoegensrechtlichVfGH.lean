@@ -68,6 +68,8 @@ Nicht abgefragt: VwGH und VfGH. Die Rechtsprechung des OGH zur Abgrenzung des Ar
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 37 bis 41 VfGG (Klage auf vermögensrechtliche Ansprüche nach Art 137 B-VG: beklagte Partei, Feststellungsklage, Gegenschrift und Fristen, Anberaumung, Kosten) | `klage_beklagter_wie_art137`, `feststellungsklage_faelle`, `zustellung_faelle`, `gegenschriftfrist_grenzen`, `verlaengerung_zustimmung_unerheblich`, `anberaumung_faelle`, `kostenersatz41_faelle`
+
 namespace AustrianLawLean.VfGG.KlageVermoegensrechtlichVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

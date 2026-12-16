@@ -105,6 +105,8 @@ Mitteilung gelesen (nicht ab der Kündigungserklärung); dazu keine Rechtsprechu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 14a, 14b, 16 KHVG (Kündigung zum Ablauf: strengere Lesart als Standard, bei Ablauf 1. April spätestens 28. Februar, mildere Lesart als Gegenlesart) | `ende_ist_monatserster`, `kuendigung_zu_spaet`, `kuendigung_zu_spaet_beide_lesarten`, `milde_unterschied`, `praemienerhoehung_kuendigung_frist`, `anpassung_frueher_als_ein_jahr_unwirksam`
+
 namespace AustrianLawLean.KHVG.Laufzeit
 
 open AVG.Fristen

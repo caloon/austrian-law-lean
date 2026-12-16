@@ -66,6 +66,8 @@ für den wichtigen Grund; ob sie widerlegbar sind, sagt der Wortlaut nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1192 bis 1194, 1198, 1200 ABGB | `einstimmig_iff`, `gleichstand_keine_mehrheit`, `entziehung_regelbeispiel_genuegt`, `kontrollrechte_unbeschraenkbar`, `leistung_verweigerbar_gdw`
+
 namespace AustrianLawLean.ABGB.GesbRBeschluss
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

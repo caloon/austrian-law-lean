@@ -50,6 +50,8 @@ Abgefragt (Issue #326, Stand 10. 12. 2026): OGD-API Justiz und VwGH mit Suchwort
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 17 PKG (Kündigung zum Bilanzstichtag, Übertragung, Abstimmung der Berechtigten, Verbleib), § 12a Abs 5, OGH RS0127722, RS0128271, RS0121810 | `kuendigung_grenze`, `einvernehmlich_grenze`, `uebertragung_grenze`, `uebertragung_binnen_sechs_monaten`, `mehrheit_grenze`, `zaehlweisen_gehen_auseinander`, `kuendigung_auslandseinrichtung`, `ausgeschiedene_erfasst`, `leistungsberechtigte_verbleiben`, `sicherheits_vrg_verbleibt`
+
 namespace AustrianLawLean.PKG.Kuendigung
 
 open Grundlagen

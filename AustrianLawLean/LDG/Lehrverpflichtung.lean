@@ -122,6 +122,8 @@ Issue #273, Stand 10. 12. 2026: Vwgh Volltext „Lehrer für einzelne Unterricht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43 bis 46 LDG (Jahresnorm, Rahmen, Einteilung, Herabsetzung; beide Fassungen von § 43 Abs 2a), VwGH Ro 2015/12/0002 | `jahresnorm_grenze`, `vorbereitung_exakt`, `rahmen_nicht_leer`, `rahmen_passt_in_jahresnorm`, `sonstige_mindestens_201`, `fassungen_grenzen`, `abs2a_fassungen`, `einteilung_fassungswechsel`, `herabsetzung44_grenzen`, `bildstellenleiter_keine_dauergrenze`, `herabsetzung45_grenzen`, `herabsetzung45_zulaessig_zwischen`, `ueber_zehn_jahre_dauernd`, `kind_antrag_grenze`, `kind_ende_vor_achtem`
+
 namespace AustrianLawLean.LDG.Lehrverpflichtung
 
 open Grundlagen

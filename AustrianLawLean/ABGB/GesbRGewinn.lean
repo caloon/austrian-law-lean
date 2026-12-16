@@ -54,6 +54,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1195, 1196 ABGB | `abrede_gewinn_gilt_im_zweifel_fuer_verlust`, `vorab_plus_rest`, `vorab_und_anteile_hoechstens_gewinn`, `auszahlung_beschluss_nein`, `ohne_einwilligung_verzinst`
+
 namespace AustrianLawLean.ABGB.GesbRGewinn
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -69,6 +69,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.10: § 121a BAO, § 49a FinStrG, § 30 EStG, § 7 GrEStG | `lena_anzeigepflichtig`, `nikolaus_anzeigepflichtig`, `nikolaus_strafe`, `haus_und_erbe_nicht_zu_melden`, `lena_verkauft`
+
 namespace AustrianLawLean.Faelle.HertasSchenkungen
 
 open AustrianLawLean.AVG.Fristen

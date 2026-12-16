@@ -90,6 +90,8 @@ Nachweis wird die rechtzeitige Vornahme der Untersuchungen als dort geprüft ang
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 24c KBGG, OGH RS0130213, RS0134872, RS0133739, RS0133136 | `lesarten_nachbringen`, `lesarten_hinderungsgrund`, `voller_anspruch_beispiele`, `abzug_stimmt_mit_altem_modul`
+
 namespace AustrianLawLean.KBGG.ElternKindPass
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -78,6 +78,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wortlaut in den importiert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.1: Nebenberuflich selbständig (GewO, UGB, UStG, EStG mit Tarif) | `lena_gewerbe`, `lena_kleinunternehmerin`, `lena_steuer`
+
 namespace AustrianLawLean.Faelle.Nebenberuflich
 
 open AustrianLawLean EStG GewO UGB UStG

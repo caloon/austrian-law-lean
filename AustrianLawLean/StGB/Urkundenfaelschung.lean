@@ -70,6 +70,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Zur Begutachtungspl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 223, 224, 224a, 225, 225a, 226 StGB (Urkunden-, Zeichen- und Datenfälschung, tätige Reue), OGH RS0112566, RS0095731, RS0095967, RS0130808, RS0134905, RS0121508, RS0130519, RS0095597 | `beispiele_urkunden`, `beispiele_zeichen_daten`, `reue_beispiele`, `reue_nach_gebrauch_nicht`
+
 namespace AustrianLawLean.StGB.Urkundenfaelschung
 
 open AustrianLawLean.Grundlagen.Wertung

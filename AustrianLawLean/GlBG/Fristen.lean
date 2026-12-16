@@ -70,6 +70,8 @@ Zu § 126 ZPO gibt es Rechtsprechung zu Verfahrensfristen; eine Entscheidung, di
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 29 GlBG (sechs Monate, ein und drei Jahre, 14 Tage; Fristende nach § 902 ABGB mit Wahl zwischen § 903 ABGB und § 126 ZPO; Hemmung und Mindestfrist; Schlichtung bei Behinderung), OGH RS0128508, RS0034343 | `fristen_je_anspruch`, `belaestigung_teil_zwei_ein_jahr`, `grenzen_ablehnung`, `grenzen_kuendigung`, `samstag_unterschied`, `hemmung_verlaengert`, `klagbar_ausgaenge`
+
 namespace AustrianLawLean.GlBG.Fristen
 
 open Grundlagen.Wertung

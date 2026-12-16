@@ -59,6 +59,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 252 bis 255 StGB (Verrat, Preisgabe, Ausspähung, Begriff), OGH RS0095681, RS0095682 | `p252_beispiele`, `nachteilsabsicht_bei_verfassungsgefaehrdend`, `irrtum_ohne_wirkung`
+
 namespace AustrianLawLean.StGB.Staatsgeheimnisse
 
 open AustrianLawLean.Grundlagen.Wertung

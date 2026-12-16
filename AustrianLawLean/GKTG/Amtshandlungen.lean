@@ -186,6 +186,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 bis 6, 12, 14 bis 22 GKTG, § 167 AußStrG, § 24 GGG, VfGH G 27/2014, OGH RS0110031, RS0135467 | `unternehmen_grenze`, `teilakt_nie_teurer_als_verfahren`, `differenzmethode_beide_richtungen`, `kleine_verlassenschaft`, `erhoehungUmHaelfte_monoton_exakt`
+
 namespace AustrianLawLean.GKTG.Amtshandlungen
 
 open Tarif

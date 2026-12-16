@@ -101,6 +101,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1020"` (47 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1020–1026 ABGB, OGH RS0031261, RS0019921, RS0107344, RS0089385, RS0019982, RS0108793 | `lesarten_widerruf_weichen_nur_ab`, `lesarten_tod_weichen_nur_ab`, `insolvenz_grenze`, `lesarten_dritter_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.VollmachtEnde
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

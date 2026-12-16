@@ -124,6 +124,8 @@ Lauf mit `tools/mutiere.py` am 15. Dezember 2026: 224 Mutanten, 206 gültig, 204
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 121, 122 EStG 1988 (Sondervorauszahlung, Investitionsfreibetrag, Übergang 1996 bis 1999) | `lesarten_tabelle`, `steuerschuld_grenzen`, `anpassung_tabelle`, `ifb_buchwert_unerheblich`
+
 namespace AustrianLawLean.EStG.UebergangVorauszahlung
 
 open AustrianLawLean.Grundlagen

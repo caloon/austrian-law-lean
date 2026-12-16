@@ -44,6 +44,8 @@ Nicht abgefragt: Das RIS führt keine Rechtsprechung zu dieser Übergangsbestimm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsbestimmungen aus BGBl. I Nr. 113/2003 (Art. 10 § 2 MRG) (Übergang, Stichtage) | `anhaengige_verfahren_grenzen`, `rechtsmittel_kostenersatz_grenzen`
+
 namespace AustrianLawLean.MRG.Uebergang2003
 
 open AustrianLawLean.Grundlagen

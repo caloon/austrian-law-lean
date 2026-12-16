@@ -82,6 +82,8 @@ Pfandbestellung (RS0116829) nur zu §§ 25c und 25d; bei § 25a und § 25b wurde
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 25a, 25b, 25c, 25d KSchG, OGH RS0113880, RS0115983, RS0113938, RS0123068, RS0116829 | `genuegt_gdw`, `lesarten_z1_weichen_nur_ohne_solidarhaftung_ab`, `unterlassen_kuerzt_um_zeitraum`, `ohne_erkennbarkeit_keine_befreiung`, `lesarten_zeit_weichen_nur_bei_spaeterem_missverhaeltnis_ab`, `lesarten_umstaende_weichen_nur_ohne_weitere_umstaende_ab`
+
 namespace AustrianLawLean.KSchG.Interzession
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

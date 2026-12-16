@@ -74,6 +74,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Wohnungsverkauf mit altem Energieausweis und Neubau mit Gasheizung (EAVG §§ 3, 4, 6, 8, 9; EWG §§ 2 bis 4) | `fassung_neu`, `ausweis_zu_alt`, `folge_offen`, `aushaendigung_versaeumt`, `kostenersatz_jonas`, `klausel_unwirksam`, `gasheizung_unzulaessig`, `fernwaerme_82_und_70`
+
 namespace AustrianLawLean.Faelle.Energieausweis
 
 open Grundlagen

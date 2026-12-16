@@ -149,6 +149,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung festgestellt (keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48g, 48h BPGG | `abs1_beispiele`, `abs2_beispiele`, `stichtag_2023_grenzen`, `gerichtlich_beispiele`, `abs7_beispiele`, `massnahmen_grenzen`
+
 namespace AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
 
 open AustrianLawLean.Grundlagen (Datum)

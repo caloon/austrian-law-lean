@@ -79,6 +79,8 @@ Letzter Lauf (`tools/mutiere.py`): 100 Mutanten, 100 gültig, 99 getötet, 1 üb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29, 30, 31 UStG 1994, OGH RS0133369, RS0114341, RS0114342 | `stichtag1997_beidseitig`, `abs7_beidseitig`, `fernmelde_beidseitig`, `ausgleich_grenzen`, `ausschluss_schlaegt_offen`
+
 namespace AustrianLawLean.UStG.Schlussbestimmungen
 
 open AustrianLawLean.Grundlagen

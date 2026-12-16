@@ -41,6 +41,8 @@ Nichts: Abs. 1 und Abs. 2 sind durch Definitionen und Sätze erfasst (soweit in 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 79 EStG 1988 (BGBl. I Nr. 135/2009: Inkrafttreten der Änderung des EStG 1988, Urteil vor Inkrafttreten) | `inkraftEStG_grenzen`, `urteilsregel_art27_stichtag`
+
 namespace AustrianLawLean.EStG.Uebergang2009
 
 open AustrianLawLean.Grundlagen (Datum)

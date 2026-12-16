@@ -70,6 +70,8 @@ EStG 1988 § 2 (`NOR40246516`), § 16 (`NOR40274823`), § 18 (`NOR40263359`), §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.6: Mias Arbeitnehmerveranlagung (§§ 16, 18, 33, 34, 41, 42, 67 EStG) | `mia_keine_pflicht`, `mia_pendeln`, `mia_sechstel`, `zahnersatz_ohne_wirkung`, `mia_ergebnis`
+
 namespace AustrianLawLean.Faelle.Arbeitnehmerveranlagung
 
 open EStG

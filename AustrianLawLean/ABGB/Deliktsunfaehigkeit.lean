@@ -56,6 +56,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1308–1310 ABGB, OGH RS0026937, RS0027351, RS0027354, RS0027307, RS0048948, RS0027339 | `anspruch1309_gdw`, `schuldlosigkeit_schlaegt_offen`, `anspruch1310_gdw`, `ersatz1310_nie_ueber_schaden`
+
 namespace AustrianLawLean.ABGB.Deliktsunfaehigkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

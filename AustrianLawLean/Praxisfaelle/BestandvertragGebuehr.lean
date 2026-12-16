@@ -40,6 +40,8 @@ Spruch: Der Revision wird Folge gegeben; die Beschwerde gegen die Abweisung der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 12: VwGH Ro 2025/16/0004, Ro 2025/16/0003 (§ 33 TP 5 Abs 3 GebG) | `gebuehr_wie_entschieden`, `gebuehr_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.BestandvertragGebuehr
 
 open AustrianLawLean.GebG.Mietvertrag

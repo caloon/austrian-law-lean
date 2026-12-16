@@ -171,6 +171,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 112 (8 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 112, 115 bis 119 ZPO, OGH RS0112829, RS0132838 | `direktuebersendung_wortlaut_und_rechtsprechung`, `glaubhaft_wortlaut_und_rechtsprechung`, `kurator_wortlaut_und_rechtsprechung`, `loeschfrist_beispiele`
+
 namespace AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

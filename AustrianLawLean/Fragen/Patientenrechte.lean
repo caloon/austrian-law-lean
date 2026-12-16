@@ -11,6 +11,8 @@ Beispielfragen an die Module von AP 134 (Ärztegesetz 1998, Krankenanstalten- un
 Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: 5 Fragen zu Krankengeschichte, Behandlung ohne Aufklärung, Anzeigepflicht, Wiener Kostenbeitrag, Infusion | `frage_kopie_krankengeschichte`, `frage_operation_ohne_aufklaerung`, `frage_kindesmisshandlung_anzeige`, `frage_wien_kostenbeitrag`, `frage_infusion_ohne_anordnung`
+
 namespace AustrianLawLean.Fragen.Patientenrechte
 
 /-! ## Patientenrechte: Krankengeschichte, Behandlung, Verschwiegenheit -/

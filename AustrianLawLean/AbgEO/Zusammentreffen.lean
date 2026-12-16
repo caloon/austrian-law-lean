@@ -69,6 +69,8 @@ Abgefragt: `ris.py judikatur "AbgEO §78" --gericht Vwgh --text` (neun Rechtssä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 78, 79, 85 AbgEO (Sicherung auf Grund eines Sicherstellungsauftrags, Verwertung bei Zusammentreffen mit Gericht und anderen Vollstreckungsbehörden) | `sicherung_beispiele`, `ueberweisung_nur_bei_gefaehrdung`, `verwertung_erst_nach_vollstreckbarkeit`, `keine_verwertung_vor_vollstreckbarkeit`, `verwertung_beispiele`, `gleicher_tag_offen`, `erste_ist_symmetrisch`
+
 namespace AustrianLawLean.AbgEO.Zusammentreffen
 
 open AustrianLawLean.AVG.Fristen

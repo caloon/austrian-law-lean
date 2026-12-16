@@ -89,6 +89,8 @@ Abgefragt am 16. Dezember 2026, Justiz (OGH) und VwGH, mit Text, erste 10 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 54 bis 57 VwGG (Wiederaufnahme, Klaglosstellung, Fristsetzungsantrag, Abrechnung des Aufwandersatzes; Kürzungen) | `wiederaufnahme_monoton`, `fristsetzung_monoton`, `fristsetzung_feststehend_schlaegt_offen`, `klaglosstellung_grenze`
+
 namespace AustrianLawLean.VwGG.AufwandersatzSonderfaelle
 
 open AustrianLawLean.Grundlagen

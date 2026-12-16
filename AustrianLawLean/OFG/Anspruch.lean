@@ -73,6 +73,8 @@ enthalten; lit e fragt die Kausalität `kausal` nicht eigens ab. Bei lit d steht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend`, `verfolgung_ohne_kampf`
+
 namespace AustrianLawLean.OFG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -144,6 +144,8 @@ nimmt für jede Überlassung den Inhaber.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Zweitwohnsitz-, Freizeitwohnsitz- und Leerstandsabgaben nach den Landesgesetzen von Kärnten (K-ZWAG bis 2026, K-ZWAG 2027 ab 1. 1. 2027), Salzburg, Steiermark, Tirol und Vorarlberg: Rahmen (Höchstbetrag nach Nutzfläche oder Geschoßfläche) mit Grundbetrag und geltendem Wert getrennt (Tiroler Verordnung LGBl. Nr. 85/2025, Salzburger Verordnungen 2025/2026 und ab 2027, Kärntner Höchstsatzverordnung), Schwelle der Leerstandstage (`none` statt „nein“, wo das Gesetz keine Wochenschwelle nennt), Schuldner bei Überlassung, Kärntner Abschläge; Burgenland, Niederösterreich, Oberösterreich und Wien: nicht gefunden (nicht „gibt es nicht“); VfGH V220/2025, V236/2025, V260/2022 | `tirol_staffel`, `tirol_geltend_beide_fassungen`, `tirol_leerstand_dreissig_prozent`, `tirol_leerstand_ohne_basismietwert`, `tirol_pruefung`, `stmk_linear`, `sbg_drei_stufen`, `sbg_neubau_2027_nicht_doppelt`, `vbg_hoechstbetrag`, `ktn_2026_und_2027`, `ktn_2027_hoeher`, `ktn_2027_neunzig_quadratmeter`, `nicht_gefunden`, `schwelle_ktn_2027`, `schuldner_ueberlassung`, `ktn_abschlag`, `wien_nichtGefunden_ausgewiesen`, `tirol_stufen`, `sbg_stufen`, `ktn_stufen`, `rahmen_monoton`, `innerhalb_bleibt_ausser_tirol`, `tirol_mindestbetrag_steigt`, `vbg_deckel_150`, `tirol_vo_faktor`, `sbg_vo_fuenf_prozent`, `sbg_neubau_rundung`, `ktn_vo_faktor`
+
 namespace AustrianLawLean.LandesAbg.Wohnsitzabgaben
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

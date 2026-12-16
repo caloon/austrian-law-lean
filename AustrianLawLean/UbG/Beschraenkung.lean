@@ -47,6 +47,8 @@ Verhältnismäßigkeit vor den Pflichten des Abs 3; die Reihenfolge ist keine Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33, § 2 Abs 3 Z 12 UbG (Beschränkung der Bewegungsfreiheit, Gerichtskontrolle), OGH RS0075790, RS0075954 | `unerlaesslichkeit_geht_vor`, `bereich_ohne_abs3_pflichten`, `raum_ohne_anordnung_nicht_zulaessig`, `raum_zulaessig_iff`, `gerichtskontrolle_nur_im_raum`
+
 namespace AustrianLawLean.UbG.Beschraenkung
 
 /-- Wie weit die Beschränkung der Bewegungsfreiheit reicht. -/
