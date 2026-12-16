@@ -1053,6 +1053,22 @@ class TestHashNachtragen(unittest.TestCase):
         self.assertEqual(len([a for a in ausgabe if a.startswith("GEÄNDERT")]), 1)
         self.assertIn("1 geändert", ausgabe[-1])
 
+    def test_pruefen_ueberspringt_gesetzeskopf_par_0(self):
+        self._nachtragen()
+        cfg = self._lade()
+        cfg["normen"].append({
+            "kurz": "G", "gesetzesnummer": "999", "art": "§", "nummer": "0",
+            "dokumentnummer": "NOR00000000", "hash": "sha256:" + "ab" * 32,
+            "hash_art": gf.HASH_ART, "hash_stand": self.DATUM, "dateien": ["a.lean"],
+        })
+        with open(self.pfad, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+        ausgabe: list[str] = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 0)
+        self.assertEqual([a for a in ausgabe if a.startswith("GEÄNDERT")], [])
+        self.assertTrue(any(a.startswith("ÜBERSPRUNGEN") and "G § 0" in a for a in ausgabe), ausgabe)
+        self.assertIn("0 geändert, 1 übersprungen (Gesetzeskopf)", ausgabe[-1])
+
 
 class TestHashGate(unittest.TestCase):
     H = "sha256:" + "ab" * 32

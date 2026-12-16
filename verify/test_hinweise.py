@@ -89,5 +89,30 @@ f_, h_ = hinweise.rechtssatz_angaben("* **RS0093532** (`ECLI:AT:OGH0002:1993:RS0
 pruefe(len(f_) == 2 and any("ECLI" in x for _, x in f_) and any("13 Os 1/92" in x for _, x in f_), f"falsche ECLI/GZ: {f_}")
 pruefe(len(h_) == 1 and "2019" in h_[0][1], f"Datum passt zu keiner GZ: {h_}")
 
+# Weitere RIS-Rechtssatz- und Entscheidungsnummern (RFE…, RG…, RGZ…, JJR…, 7-stellig ohne „RS“)
+rechtsprechung._INDEX["RFE0000065"] = {
+    "rs": ["RFE0000065"], "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Die Nachfristsetzung muss eindeutig erkennen lassen, dass der Rücktritt droht."},
+}
+rechtsprechung._INDEX["RGZ0000006"] = {
+    "rs": ["RGZ0000006"], "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Bei der Bemessung des Schmerzengeldes ist auf die Gesamtheit der Umstände abzustellen."},
+}
+rechtsprechung._INDEX["JJR0001234"] = {
+    "id": "JJR0001234", "rs": [], "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Ein Formmangel wird durch die tatsächliche Erfüllung der Hauptleistungspflicht geheilt."},
+}
+probe_weitere = (
+    "* **LG Feldkirch RFE0000065**: »Die Nachfristsetzung muss eindeutig erkennen lassen, dass der Rücktritt droht.«\n"
+    "* **LG Feldkirch RFE0000065**: »Die Nachfristsetzung ist völlig entbehrlich und nie erforderlich.«\n"
+    "* **OLG Graz RGZ0000006**: »Bei der Bemessung des Schmerzengeldes ist auf die Gesamtheit der Umstände abzustellen.«\n"
+    "* **OGH 0011273** (ohne RS-Präfix): »Der in § 443 Satz 2 aufgestellte Grundsatz gilt allgemein«\n"
+    "* **RIS JJR0001234**: »Ein Formmangel wird durch die tatsächliche Erfüllung der Hauptleistungspflicht geheilt.«\n"
+    "* **Betrag 1000000 Euro**: »Dieser Text hat keine Rechtssatznummer davor und bleibt nicht prüfbar.«\n"
+)
+r_w, g_w, n_w = hinweise.rechtssatz_zitate(probe_weitere)
+pruefe(g_w == 5 and n_w == 1, f"weitere Nummern Zählung: geprueft={g_w}, nicht={n_w}")
+pruefe(len(r_w) == 1 and "RFE0000065" in r_w[0][1], f"weitere Nummern Fehler: {r_w}")
+
 print("OK: hinweise" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

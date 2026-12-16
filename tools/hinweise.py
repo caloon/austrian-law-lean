@@ -185,7 +185,14 @@ def umkehrschluss_tautologie_name(src: str) -> list[tuple[int, str, str]]:
     return aus
 
 
-ID = re.compile(r"(ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]+|\bRS\d{7}\b)")
+# Rechtssatz- und Entscheidungsnummern im RIS: ECLI, RS/RFE/RG/RGZ/RW…-Rechtssatznummern,
+# Dokumentnummern (JJR/JJT/JWR/JWT/JFR/JFT…) sowie die 7-stellige RS-Form ohne „RS“ (0xxxxxx).
+ID = re.compile(
+    r"(ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]+|"
+    r"\bR[A-Z]{1,3}\d{6,8}\b|"
+    r"\bJ[A-Z]{2}\d{7,}\b|"
+    r"\b0\d{6}\b)"
+)
 
 
 def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
@@ -204,8 +211,10 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
             nicht += 1
             continue
         k = ids[-1]
-        rs = re.search(r"RS\d{7}", k)
-        e = idx.get(k) or (idx.get(rs.group(0)) if rs else None)
+        rs = re.search(r"R[A-Z]{1,3}\d{6,8}", k)
+        e = (idx.get(k)
+             or (idx.get(rs.group(0)) if rs else None)
+             or (idx.get("RS" + k) if re.fullmatch(r"0\d{6}", k) else None))
         if not e:
             nicht += 1
             continue
@@ -304,7 +313,7 @@ def main(argv: list[str]) -> int:
     for h in hinweise:
         print(h)
     print(f"hinweise: {len(fehler)} Fehler, {len(hinweise)} Hinweise; Rechtssatz-Zitate {zahl['geprueft']} geprüft, "
-          f"{zahl['nicht_pruefbar']} nicht prüfbar (kein Text im Zwischenspeicher oder keine RS-Nummer davor)")
+          f"{zahl['nicht_pruefbar']} nicht prüfbar (kein Text im Zwischenspeicher oder keine Rechtssatz-/Entscheidungsnummer davor)")
     return 1 if fehler else 0
 
 
