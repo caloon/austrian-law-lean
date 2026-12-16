@@ -77,7 +77,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 6 Abs 2 Z 1: „Abs. 1 Z 1 bis 5 sowie 7 bis 9“. Die Teilpension (Abs 1 Z 6a) liegt zwischen Z 6 und Z 7 und wird von keinem der beiden Bereiche erfasst; das Modell folgt dem Wortlaut (keine Krankenversicherung nach Abs 2 für Z 6a, `Anspruchsvoraussetzungen.versicherungen_tabelle`). Ob die Teilpension anderswo versichert ist, regelt das Modul nicht.
 * § 7 Abs 5 Z 2: „nur dann“: Das Modell liest es als notwendige Bedingung (ohne anderweitige Betreuung fehlt das Bereithalten; mit ihr gilt die allgemeine Regel), nicht als hinreichende (`Anspruchsvoraussetzungen.bereithalten_sonderfaelle`).
 * § 8 Abs 5: „bis zur Vollendung des 25. Lebensjahres“: Das Modell lässt die Pflicht mit dem vollendeten 25. Lebensjahr beginnen (`Anspruchsvoraussetzungen.untersuchungspflicht_alter`); ob am Geburtstag selbst schon, hängt von der Zählung des Lebensalters ab.
-* § 8 Abs 4: „längstens jedoch außer bei Vorliegen besonderer Gründe für drei Monate“: Der letzte Tag der Frist ist der Tag gleicher Zahl drei Monate nach Untersuchungsbeginn (Annahme).
+* § 8 Abs 4: „längstens jedoch außer bei Vorliegen besonderer Gründe für drei Monate“: Der letzte Tag der Frist ist der Tag vor dem Tag gleicher Zahl drei Monate nach Untersuchungsbeginn, wie bei den übrigen Fristen dieses Pakets (Annahme; die Lesart mit dem Tag gleicher Zahl selbst ist ebenso vertretbar; `Anspruchsvoraussetzungen.aussetzung_beispiele`).
 
 ## Befunde
 
@@ -92,7 +92,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 141 Mutanten, 114 gültig, 112 getötet, 2 überlebt, 27 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Die Tabelle der Versicherungen je Leistung ist ausgeschrieben und vollständig geprüft (tabelle_vollstaendig). Überlebende (2), beide gleichwertig: vertauschte Argumente von Kleene-Konjunktionen in verfuegbar und anspruch; die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar. Nicht mutiert: das Muster musterBereit (Beispieldaten).
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 141 Mutanten, 113 gültig, 111 getötet, 2 überlebt, 28 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Die Tabelle der Versicherungen je Leistung ist ausgeschrieben und vollständig geprüft (tabelle_vollstaendig). Überlebende (2), beide gleichwertig: vertauschte Argumente von Kleene-Konjunktionen in verfuegbar und anspruch. Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar. Nicht mutiert: das Muster musterBereit (Beispieldaten).
 
 ## Nicht modelliert
 
@@ -331,7 +331,7 @@ def keinGeldWegenWeigerung (angeordnet weigert : Bool) : Bool := angeordnet && w
     @key art2p8/abs4/satz1, art2p8/abs4/satz2 -/
 def voraussetzungenAusgesetzt (untersuchungsbeginn tag : Datum) (gutachtenVorliegt besondereGruende : Bool)
     (gutachtenKeineArbeitsfaehigkeit feststellungRehaAusstehend : Bool) : Bool :=
-  (!gutachtenVorliegt && (besondereGruende || Datum.le tag (Datum.plusMonate untersuchungsbeginn 3))) ||
+  (!gutachtenVorliegt && (besondereGruende || Datum.le tag (Datum.vortag (Datum.plusMonate untersuchungsbeginn 3)))) ||
     (gutachtenVorliegt && gutachtenKeineArbeitsfaehigkeit && feststellungRehaAusstehend)
 
 /-! ## Muster und Sätze -/
@@ -414,13 +414,13 @@ theorem untersuchungspflicht_alter :
     am Tag danach nicht mehr), bei besonderen Gründen bis zum Gutachten; nach einem Gutachten ohne Arbeitsfähigkeit bis zur
     Feststellung über die Rehabilitation. -/
 theorem aussetzung_beispiele :
-    voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 4, 10⟩ false false false false = true ∧
-    voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 4, 11⟩ false false false false = false ∧
+    voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 4, 9⟩ false false false false = true ∧
+    voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 4, 10⟩ false false false false = false ∧
     voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 6, 1⟩ false true false false = true ∧
     voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 6, 1⟩ true true true true = true ∧
     voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 6, 1⟩ true true true false = false ∧
     voraussetzungenAusgesetzt ⟨2025, 1, 10⟩ ⟨2025, 6, 1⟩ true false false true = false := by
-  decide
+  decide +kernel
 
 /-- Befund: Ohne Anordnung kann man sich nicht „weigern“; nur Anordnung und Weigerung zusammen nehmen den Anspruch. -/
 theorem weigerung_beispiele :

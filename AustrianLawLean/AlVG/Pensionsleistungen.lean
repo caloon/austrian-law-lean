@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AlVG.Ruhen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Pension und Arbeitslosengeld: Ausschluss, Vorschuss und Legalzession (Art. 2 §§ 22 und 23 AlVG)
@@ -61,6 +62,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 22 Abs 1 Satz 2 Z 5: „Fristablauf eines befristeten Arbeitsverhältnisses, wenn vor dem befristeten Arbeitsverhältnis kein unbefristetes Arbeitsverhältnis mit demselben Arbeitgeber bestand“: Das Modell zählt nur das unmittelbar davor liegende unbefristete Verhältnis (die Eingabe sagt, ob eines bestand).
 * § 23 Abs 1: „kann ... gewährt werden“ ist Ermessen; das Modell gibt nur die Möglichkeit als Wertung zurück (`Pensionsleistungen.vorschuss_moeglich_beispiele`).
 * § 23 Abs 5 Satz 2: „entsprechend zu vermindern“: Das Modell vermindert auf die zu erwartende Leistung, wenn sie niedriger ist (`Pensionsleistungen.hoehe_beispiele`).
+* § 23 Abs 5 Satz 3: Die 14-Tage-Frist für den Antrag ist eine Frist für eine Handlung der Partei; das Modell wendet § 33 Abs 2 AVG an (Fristende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember: nächster Werktag). Dass die Bestimmung für diese Frist gilt, ist eine Annahme, das AlVG sagt dazu nichts (`Pensionsleistungen.rueckwirkend_beispiele`).
+* § 23 Abs 7: Der festgelegte Prozentsatz (§ 42 Abs 1 und 5) liegt außerhalb dieses Pakets und ist Eingabe; eine Rundung nennt der Text nicht, das Ergebnis ist ein Bruch (`Pensionsleistungen.erstattung_beispiele`).
 * § 23 Abs 6: „in der Höhe der von der regionalen Geschäftsstelle gewährten Leistung, mit Ausnahme der Krankenversicherungsbeiträge“: Das Modell zieht die Krankenversicherungsbeiträge von der gewährten Leistung ab (`Pensionsleistungen.uebergang_beispiele`).
 
 ## Befunde
@@ -68,23 +71,25 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Ausschluss und Beendigungsarten der Korridorausnahme (`Pensionsleistungen.ausschluss_beispiele`, `Pensionsleistungen.beendigung_beispiele`, `Pensionsleistungen.korridor_beispiele`).**
 * **Vorläufige Leistung und Auslandsleistungen (`Pensionsleistungen.vorlaeufig_beispiele`, `Pensionsleistungen.ausland_beispiele`).**
 * **Arbeitslosigkeit und Arbeitsfähigkeit beim Vorschuss (`Pensionsleistungen.angenommen_beispiele`, `Pensionsleistungen.vermutung_beispiele`, `Pensionsleistungen.zuerkennung_beispiele`, `Pensionsleistungen.vorschuss_moeglich_beispiele`).**
-* **Ruhen, Höhe und Rückwirkung des Vorschusses (`Pensionsleistungen.ruht_beispiele`, `Pensionsleistungen.hoehe_beispiele`, `Pensionsleistungen.rueckwirkend_beispiele`).**
+* **Ruhen, Höhe und Rückwirkung des Vorschusses (`Pensionsleistungen.ruht_beispiele`, `Pensionsleistungen.hoehe_beispiele`, `Pensionsleistungen.rueckwirkend_beispiele`, `Pensionsleistungen.erstattung_beispiele`).**
 * **Legalzession (`Pensionsleistungen.uebergang_beispiele`, `Pensionsleistungen.uebergang_hoechstens`, `Pensionsleistungen.giltAlsLeistung_beispiele`).**
 
 **Annahmen:** (1) Beträge sind Cent; der Ausgleichszulagenrichtsatz ist Eingabe. (2) Das Jahr der Korridorausnahme beginnt an einem Tag, den der Aufrufer nennt. (3) Gutachten und Bestätigungen des Pensionsversicherungsträgers sind feststehende Eingaben. (4) Die Zuerkennung (Abs 3) hängt notwendig an der Wartezeit und beim Versicherungsfall der geminderten Arbeitsfähigkeit an einem Gutachten.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 73 Mutanten, 72 gültig, 71 getötet, 1 überlebt, 1 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Überlebender (1), gleichwertig: vertauschte Argumente einer Kleene-Disjunktion in beendigungBegruenstigt. Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 78 Mutanten, 76 gültig, 73 getötet, 3 überlebt, 2 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine außer fristendeAvg33 (siehe unten). Überlebende (3): vertauschte Argumente einer Kleene-Disjunktion in beendigungBegruenstigt (gleichwertig). Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar. Dazu die zwei Überlebenden in fristendeAvg33, gleichwertig: der Karfreitag-Schalter (false statt true) und die Wertung der Notifikation (ja statt offen) wirken nach Regel.frei in Grundlagen/Fristende.lean nur bei der Regel art5; avg33 zählt den Karfreitag immer als freien Tag. Gezielt von Hand mutiert (Regel abgb903 statt avg33, Regel art5 statt avg33): beide getötet (Karfreitag und 24. Dezember in den Beispielen).
 
 ## Nicht modelliert
 
-* @nicht-modelliert art2p23/abs7: Erstattung der Krankenversicherungsbeiträge durch die Träger: nach dem Prozentsatz des § 42 (anderes Paket), Rundung nicht genannt.
+Keine Stelle ist ausgenommen; alle Stellen sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.AlVG.Pensionsleistungen
+
+open AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -201,17 +206,29 @@ def vorschussHoehe (gebuehrend : Nat) (erwarteteLeistung : Option Nat) : Nat :=
   | none => gebuehrend
   | some e => min gebuehrend e
 
+/-- Das nach § 33 Abs 2 AVG verschobene Ende einer Frist: fällt der letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
+    endet die Frist am nächsten Werktag. -/
+def fristendeAvg33 (rechnerisch : Datum) : Datum :=
+  Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
 /-- Abs 5 Satz 3: Im Fall der Altersleistung wird der Vorschuss rückwirkend ab dem Stichtag gewährt, wenn der Antrag binnen 14 Tagen nach Ausstellung der
     Bestätigung gestellt wurde (der Ausstellungstag zählt nicht mit).
     @key art2p23/abs5/satz3 -/
 def rueckwirkendAbStichtag (bestaetigung antrag : Datum) : Bool :=
-  Datum.le antrag (Datum.plusTage bestaetigung 14)
+  Datum.le antrag (fristendeAvg33 (Datum.plusTage bestaetigung 14))
 
 /-- Abs 6: Der Anspruch auf die Leistung des Sozialversicherungsträgers geht für denselben Zeitraum in der Höhe der gewährten Leistung (ohne Krankenversicherungs-
     beiträge) auf den Bund über, sobald der Übergang geltend gemacht wird, aber nur bis zur Höhe der nachzuzahlenden Beträge (Legalzession).
     @key art2p23/abs6/satz1, art2p23/abs6/satz2, art2p22/abs2/satz3 -/
 def uebergang (geltendGemacht : Bool) (gewaehrt krankenversicherungsbeitraege nachzuzahlen : Nat) : Nat :=
   if geltendGemacht then min (gewaehrt - krankenversicherungsbeitraege) nachzuzahlen else 0
+
+/-- Abs 7: Die Träger der Krankenversicherung erstatten die aus der Arbeitslosenversicherung geleisteten Krankenversicherungsbeiträge mit dem festgelegten
+    Prozentsatz von den Beträgen, die die Pensionsversicherungsträger nach Abs 6 rückerstattet haben. Das Ergebnis ist ein Bruch (Zähler, Nenner), weil der Text
+    keine Rundung nennt; Beträge sind Cent und der Satz ein Prozentsatz.
+    @key art2p23/abs7 -/
+def erstattungKrankenversicherung (rueckerstattet satzProzent : Nat) : Nat × Nat :=
+  (rueckerstattet * satzProzent, 100)
 
 /-- Abs 8: Wird die Leistung nicht zuerkannt, gilt der Vorschuss als Arbeitslosengeld oder Notstandshilfe.
     @key art2p23/abs8 -/
@@ -303,13 +320,27 @@ theorem ruht_beispiele :
 theorem hoehe_beispiele :
     vorschussHoehe 3000 none = 3000 ∧ vorschussHoehe 3000 (some 2000) = 2000 ∧ vorschussHoehe 3000 (some 4000) = 3000 := by decide
 
-/-- Befund: Rückwirkend ab dem Stichtag, wenn der Antrag binnen 14 Tagen nach der Bestätigung gestellt wird (am 14. Tag noch, am 15. nicht). -/
+/-- Befund: Rückwirkend ab dem Stichtag, wenn der Antrag binnen 14 Tagen nach der Bestätigung gestellt wird. Fällt der 14. Tag auf einen Sonntag
+    (Bestätigung am 1. 3. 2026), gilt der Montag, 16. 3.; bei Bestätigung am Samstag, 19. 12. 2026, läuft die Frist wegen Wochenende und Feiertag (1. 1.)
+    bis Montag, 4. 1. 2027; fällt der 14. Tag auf den Karfreitag (Bestätigung am 20. 3. 2026, der 3. 4.), geht die Frist über Wochenende und Ostermontag bis Dienstag, 7. 4.; fällt er auf den 24. Dezember (Bestätigung am 10. 12. 2026), bis Montag, 28. 12.
+    Ein Werktag als 14. Tag bleibt unverschoben (Bestätigung am 20. 2. 2026: der 6. 3. ist noch fristgerecht, der 7. nicht). -/
 theorem rueckwirkend_beispiele :
-    rueckwirkendAbStichtag ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = true ∧
-    rueckwirkendAbStichtag ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ = false ∧
+    rueckwirkendAbStichtag ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ = true ∧
+    rueckwirkendAbStichtag ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ = false ∧
     rueckwirkendAbStichtag ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧
+    rueckwirkendAbStichtag ⟨2026, 12, 19⟩ ⟨2027, 1, 4⟩ = true ∧
+    rueckwirkendAbStichtag ⟨2026, 12, 19⟩ ⟨2027, 1, 5⟩ = false ∧
+    rueckwirkendAbStichtag ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = true ∧
+    rueckwirkendAbStichtag ⟨2026, 3, 20⟩ ⟨2026, 4, 8⟩ = false ∧
+    rueckwirkendAbStichtag ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = true ∧
+    rueckwirkendAbStichtag ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ = false ∧
     rueckwirkendAbStichtag ⟨2026, 2, 20⟩ ⟨2026, 3, 6⟩ = true ∧
     rueckwirkendAbStichtag ⟨2026, 2, 20⟩ ⟨2026, 3, 7⟩ = false := by decide +kernel
+
+/-- Befund: Die Erstattung ist der Prozentsatz der rückerstatteten Beträge, ohne Rundung als Bruch. -/
+theorem erstattung_beispiele :
+    erstattungKrankenversicherung 10000 7 = (70000, 100) ∧ erstattungKrankenversicherung 0 7 = (0, 100) ∧
+    erstattungKrankenversicherung 10000 0 = (0, 100) := by decide
 
 /-- Befund: Der Übergang: nur nach Geltendmachung, ohne Krankenversicherungsbeiträge, höchstens in Höhe der Nachzahlung. -/
 theorem uebergang_beispiele :

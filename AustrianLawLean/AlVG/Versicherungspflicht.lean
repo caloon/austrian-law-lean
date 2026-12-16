@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Arbeitslosenversicherung: Wer ist versichert? (Art. 1 §§ 1 bis 5 AlVG)
@@ -89,7 +90,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Norm „AlVG
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 1 Abs 2 lit a: „bis zum 1. Juli des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden“. Ob der 1. Juli selbst noch ausgenommen ist, sagt der Wortlaut nicht; das Modell liefert dort `offen` (`Versicherungspflicht.schulpflicht_juli_grenzfall`).
 * § 1 Abs 3: „überwiegend in versicherungsfreier Beschäftigung“. Das Gesetz nennt keine Messgröße (Zeit, Entgelt); das Modell nimmt die Messgröße als Eingabe und versteht „überwiegend“ als „mehr als“ (`Versicherungspflicht.mischung_gleichstand`).
-* § 3 Abs 3 Satz 1, Abs 5 und 6: Monatsfristen ab der Verständigung und nach dem Ende des Bindungszeitraums. Das Modell lässt sie mit dem Tag gleicher Zahl im Zielmonat enden (Klemmregel am Monatsende) und rechnet keine Feiertagsverschiebung. „Folgender Kalendermonat“ in Abs 5 Satz 4 bezieht das Modell auf den Antrag; der Satz nennt den Anknüpfungspunkt nicht.
+* § 3 Abs 3 Satz 1, Abs 5 und 6: Monatsfristen ab der Verständigung und nach dem Ende des Bindungszeitraums. Das Modell lässt sie mit dem Tag gleicher Zahl im Zielmonat enden (Klemmregel am Monatsende). Es sind Fristen für Erklärungen und Anträge der Person, also Handlungen der Partei; das Modell verschiebt ihr Ende nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember: nächster Werktag), ebenso die Drei-Monats-Grenze des Abs 3 Satz 3. Dass § 33 Abs 2 AVG für diese Erklärungen gegenüber dem Versicherungsträger gilt, ist eine Annahme; das GSVG und das B-KUVG sagen dazu in den gelesenen Bestimmungen nichts (nicht abgefragt, ob eine Sonderregel besteht). Nicht verschoben wird die Untergrenze (Ablauf des Bindungszeitraums, ein Anknüpfungstag und kein Fristende). „Folgender Kalendermonat“ in Abs 5 Satz 4 bezieht das Modell auf den Antrag; der Satz nennt den Anknüpfungspunkt nicht. (`Versicherungspflicht.eintrittsfrist_beispiele`, `Versicherungspflicht.einbeziehungsbeginn_beispiele`, `Versicherungspflicht.antragsfenster_beispiele`)
 * § 1 Abs 1 Schlussteil: Das Gesetz sagt „soweit“ sie krankenversichert sind; das Modell prüft das als Voraussetzung der Versicherung insgesamt.
 
 ## Befunde
@@ -101,11 +102,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Norm „AlVG
 * **Heimarbeit (`Versicherungspflicht.heimarbeit_sonstiges_immer_paragraf1`, `Versicherungspflicht.heimarbeit_beispiel`):** Die Verordnung geht nur zu den genannten Gegenständen vor.
 * **Fristen mit beidseitigen Grenzfällen (`Versicherungspflicht.eintrittsfrist_beispiele`, `Versicherungspflicht.einbeziehungsbeginn_beispiele`, `Versicherungspflicht.antragsfenster_beispiele`, `Versicherungspflicht.austritt_beispiele`, `Versicherungspflicht.beginn_nie_vor_2009`).**
 
-**Annahmen:** (1) Die Tatsachen zu den Ausnahmen (lit b, c, d, f, g) sind Eingaben; die Summenregel der Geringfügigkeit steht in `AlVG.Arbeitslosengeld`. (2) Die Messgröße für „überwiegend“ ist eine gemeinsame Einheit der beiden Anteile. (3) Zeiträume, um die sich die Fristen des § 3 Abs 5 und 6 erstrecken, kommen als Zahl der Tage in das Modell. (4) Daten sind gültige Kalendertage; Feiertags- und Wochenendregeln für Fristen gibt es hier nicht.
+**Annahmen:** (1) Die Tatsachen zu den Ausnahmen (lit b, c, d, f, g) sind Eingaben; die Summenregel der Geringfügigkeit steht in `AlVG.Arbeitslosengeld`. (2) Die Messgröße für „überwiegend“ ist eine gemeinsame Einheit der beiden Anteile. (3) Zeiträume, um die sich die Fristen des § 3 Abs 5 und 6 erstrecken, kommen als Zahl der Tage in das Modell. (4) Daten sind gültige Kalendertage; Fristen für Handlungen der Person (Abs 3, 5 und 6) enden nach § 33 Abs 2 AVG am nächsten Werktag, wenn ihr letzter Tag auf ein Wochenende oder einen Feiertag fällt.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 157 Mutanten, 141 gültig, 136 getötet, 5 überlebt, 16 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: naechsterMonatsletzter und austrittEnde; gezielt von Hand mutiert (Tag 28, Tag 1 statt des letzten Tages, erster statt letzter Tag, keine Verschiebung): alle getötet durch die Sätze zu den Monatsgrenzen. Überlebende (5), alle gleichwertig: ausnahmeSchulpflicht mit Tag 0 statt 1 (der 0. Juli ist kein gültiges Datum, für gültige Daten dieselbe Entscheidung); viermal vertauschte Argumente von spaeter (einbeziehungsbeginn zweimal, neuerlicheEinbeziehung, entsandtenBeginn): spaeter ist symmetrisch (Satz spaeter_comm). Nicht mutiert: das Muster musterDienstnehmer (Beispieldaten).
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 162 Mutanten, 142 gültig, 135 getötet, 7 überlebt, 20 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine außer fristendeAvg33 (siehe unten). Definitionen ohne gültigen Mutanten: naechsterMonatsletzter; gezielt von Hand mutiert (Tag 28, Tag 1 statt des letzten Tages, erster statt letzter Tag, keine Verschiebung): alle getötet durch die Sätze zu den Monatsgrenzen. Überlebende (7): ausnahmeSchulpflicht mit Tag 0 statt 1 (gleichwertig: der 0. Juli ist kein gültiges Datum, für gültige Daten dieselbe Entscheidung); viermal vertauschte Argumente von spaeter (einbeziehungsbeginn zweimal, neuerlicheEinbeziehung, entsandtenBeginn; gleichwertig: spaeter ist symmetrisch, Satz spaeter_comm); dazu die zwei Überlebenden in fristendeAvg33, gleichwertig: der Karfreitag-Schalter (false statt true) und die Wertung der Notifikation (ja statt offen) wirken nach Regel.frei in Grundlagen/Fristende.lean nur bei der Regel art5. Gezielt von Hand mutiert (Regel abgb903 statt avg33, Regel art5 statt avg33): beide getötet (Karfreitag und 24. Dezember in den Beispielen). Nicht mutiert: das Muster musterDienstnehmer (Beispieldaten).
 
 ## Nicht modelliert
 
@@ -126,6 +127,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.AlVG.Versicherungspflicht
+
+open AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -299,11 +302,17 @@ def naechsterMonatsletzter (d : Datum) : Datum :=
 def einbezogen (gsvgPensionspflicht gsvgAusnahmeNachParagraf5 ausnahmeNachLitE eintrittFristgerecht : Bool) : Bool :=
   (gsvgPensionspflicht || gsvgAusnahmeNachParagraf5) && !ausnahmeNachLitE && eintrittFristgerecht
 
+/-- Das nach § 33 Abs 2 AVG verschobene Ende einer Frist: fällt der letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
+    endet die Frist am nächsten Werktag. -/
+def fristendeAvg33 (rechnerisch : Datum) : Datum :=
+  Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
 /-- Abs 3 Satz 1: Der Eintritt ist innerhalb von sechs Monaten ab der Verständigung zu erklären. Der Tag, auf den die Frist
-    der Monate nach der Verständigung fällt (gleiche Tageszahl), gehört noch dazu (Annahme, siehe Spannungen).
+    der Monate nach der Verständigung fällt (gleiche Tageszahl), gehört noch dazu (Annahme, siehe Spannungen). Fällt er auf einen Samstag, Sonntag oder
+    Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG, Annahme, siehe Spannungen).
     @key art1p3/abs3/satz1, art1p3/abs3/satz2 -/
 def eintrittFristgerecht (verstaendigung mitteilung : Datum) : Bool :=
-  Datum.le mitteilung (Datum.plusMonate verstaendigung 6)
+  Datum.le mitteilung (fristendeAvg33 (Datum.plusMonate verstaendigung 6))
 
 /-- Abs 3 Satz 3 und 4: Beginn der Einbeziehung. Binnen drei Monaten ab der Verständigung mitgeteilt: ab Beginn der
     pflichtbegründenden Erwerbstätigkeit, frühestens 1. Jänner 2009; sonst ab Beginn des auf das Einlangen der Mitteilung
@@ -313,7 +322,7 @@ def eintrittFristgerecht (verstaendigung mitteilung : Datum) : Bool :=
 def einbeziehungsbeginn (verstaendigung mitteilung beginnErwerbstaetigkeit : Datum)
     (rueckwirkendFestgestellt : Option Datum) (laufendePflichtversicherung : Bool) : Option Datum :=
   let basis : Datum :=
-    if Datum.le mitteilung (Datum.plusMonate verstaendigung 3)
+    if Datum.le mitteilung (fristendeAvg33 (Datum.plusMonate verstaendigung 3))
     then spaeter beginnErwerbstaetigkeit ⟨2009, 1, 1⟩
     else naechsterMonatserster mitteilung
   match rueckwirkendFestgestellt with
@@ -334,7 +343,7 @@ def einbezogenAm (beginn : Datum) (austrittsEnde : Option Datum) (voraussetzunge
 def antragFristgerecht (ausgangstag : Datum) (vielfaches : Nat) (luecketage : Nat) (antrag : Datum) : Bool :=
   let ende := Datum.plusJahre ausgangstag (8 * vielfaches)
   1 ≤ vielfaches && Datum.le ende antrag &&
-    Datum.le antrag (Datum.plusTage (Datum.plusMonate ende 6) luecketage)
+    Datum.le antrag (fristendeAvg33 (Datum.plusTage (Datum.plusMonate ende 6) luecketage))
 
 /-- Abs 5 Satz 4: Die neuerliche Einbeziehung erfolgt ab dem Vorliegen der Voraussetzungen, frühestens mit Beginn des
     folgenden Kalendermonats (hier: nach dem Antrag, siehe Spannungen).
@@ -445,37 +454,46 @@ theorem heimarbeit_beispiel :
     heimarbeit (fun g => decide (g = .meldungen)) .beitraege = .paragraf1 := by
   decide
 
-/-- Beispiel (Abs 3 Satz 1, beidseitig; Klemmregel): Verständigung am 31. August: Frist bis 28. Februar des Folgejahres. -/
+/-- Beispiel (Abs 3 Satz 1, beidseitig; Klemmregel): Verständigung am 31. August: Frist bis 28. Februar des Folgejahres. Verständigung am 8. Juni 2024: das rechnerische Ende ist Sonntag, 8. Dezember 2024 (zugleich Feiertag); die Frist
+    läuft bis Montag, 9. Dezember. Endet sie am Karfreitag (Verständigung am 3. Oktober 2025, 3. April 2026), läuft sie über Wochenende und Ostermontag bis
+    Dienstag, 7. April; endet sie am 24. Dezember (Verständigung am 24. Juni 2025), läuft sie bis Montag, 29. Dezember. -/
 theorem eintrittsfrist_beispiele :
     eintrittFristgerecht ⟨2024, 1, 31⟩ ⟨2024, 7, 31⟩ = true ∧
     eintrittFristgerecht ⟨2024, 1, 31⟩ ⟨2024, 8, 1⟩ = false ∧
     eintrittFristgerecht ⟨2024, 8, 31⟩ ⟨2025, 2, 28⟩ = true ∧
-    eintrittFristgerecht ⟨2024, 8, 31⟩ ⟨2025, 3, 1⟩ = false := by
-  decide
+    eintrittFristgerecht ⟨2024, 8, 31⟩ ⟨2025, 3, 1⟩ = false ∧
+    eintrittFristgerecht ⟨2024, 6, 8⟩ ⟨2024, 12, 9⟩ = true ∧
+    eintrittFristgerecht ⟨2024, 6, 8⟩ ⟨2024, 12, 10⟩ = false ∧
+    eintrittFristgerecht ⟨2025, 6, 24⟩ ⟨2025, 12, 29⟩ = true ∧
+    eintrittFristgerecht ⟨2025, 6, 24⟩ ⟨2025, 12, 30⟩ = false ∧
+    eintrittFristgerecht ⟨2025, 10, 3⟩ ⟨2026, 4, 7⟩ = true ∧
+    eintrittFristgerecht ⟨2025, 10, 3⟩ ⟨2026, 4, 8⟩ = false := by
+  decide +kernel
 
 /-- Beispiel (Abs 3 Satz 3 und 4): binnen drei Monaten rückwirkend ab Beginn der Erwerbstätigkeit, nach drei Monaten ab dem
-    nächsten Monatsersten, nie vor dem 1. Jänner 2009; bei rückwirkender Pensionsversicherung ohne laufende
+    nächsten Monatsersten, nie vor dem 1. Jänner 2009 (Verständigung am 15. 3. 2024: das rechnerische Ende der drei Monate ist Samstag, 15. 6., die Frist läuft bis Montag, 17. 6.); bei rückwirkender Pensionsversicherung ohne laufende
     Pflichtversicherung keine Einbeziehung. -/
 theorem einbeziehungsbeginn_beispiele :
-    einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 6, 15⟩ ⟨2023, 5, 10⟩ none true = some ⟨2023, 5, 10⟩ ∧
-    einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 6, 16⟩ ⟨2023, 5, 10⟩ none true = some ⟨2024, 7, 1⟩ ∧
+    einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 6, 14⟩ ⟨2023, 5, 10⟩ none true = some ⟨2023, 5, 10⟩ ∧
+    einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 6, 17⟩ ⟨2023, 5, 10⟩ none true = some ⟨2023, 5, 10⟩ ∧
+    einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 6, 18⟩ ⟨2023, 5, 10⟩ none true = some ⟨2024, 7, 1⟩ ∧
     einbeziehungsbeginn ⟨2008, 3, 15⟩ ⟨2008, 4, 1⟩ ⟨2007, 5, 10⟩ none true = some ⟨2009, 1, 1⟩ ∧
     einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 4, 1⟩ ⟨2023, 5, 10⟩ (some ⟨2024, 9, 12⟩) true = some ⟨2024, 10, 1⟩ ∧
     einbeziehungsbeginn ⟨2024, 3, 15⟩ ⟨2024, 4, 1⟩ ⟨2023, 5, 10⟩ (some ⟨2024, 9, 12⟩) false = none := by
-  decide
+  decide +kernel
 
 /-- Beispiel (Abs 5 und 6): acht Jahre nach der Einbeziehung am 10. 3. 2020 beginnt das Antragsfenster am 10. 3. 2028 und
-    endet sechs Monate später (10. 9. 2028), verlängert um Zeiträume ohne Voraussetzungen. Vor Ablauf des Bindungszeitraums
+    endet sechs Monate später (10. 9. 2028, ein Sonntag, daher erst Montag, 11. 9.), verlängert um Zeiträume ohne Voraussetzungen. Vor Ablauf des Bindungszeitraums
     ist kein Antrag möglich; null Vielfache gibt es nicht. -/
 theorem antragsfenster_beispiele :
     antragFristgerecht ⟨2020, 3, 10⟩ 1 0 ⟨2028, 3, 10⟩ = true ∧
     antragFristgerecht ⟨2020, 3, 10⟩ 1 0 ⟨2028, 3, 9⟩ = false ∧
-    antragFristgerecht ⟨2020, 3, 10⟩ 1 0 ⟨2028, 9, 10⟩ = true ∧
-    antragFristgerecht ⟨2020, 3, 10⟩ 1 0 ⟨2028, 9, 11⟩ = false ∧
+    antragFristgerecht ⟨2020, 3, 10⟩ 1 0 ⟨2028, 9, 11⟩ = true ∧
+    antragFristgerecht ⟨2020, 3, 10⟩ 1 0 ⟨2028, 9, 12⟩ = false ∧
     antragFristgerecht ⟨2020, 3, 10⟩ 1 5 ⟨2028, 9, 15⟩ = true ∧
     antragFristgerecht ⟨2020, 3, 10⟩ 2 0 ⟨2036, 3, 10⟩ = true ∧
     antragFristgerecht ⟨2020, 3, 10⟩ 0 0 ⟨2020, 3, 10⟩ = false := by
-  decide
+  decide +kernel
 
 /-- Beispiel: Der Austritt endet mit dem Ende des folgenden Kalendermonats (auch über den Jahreswechsel und im
     Schaltjahr). -/

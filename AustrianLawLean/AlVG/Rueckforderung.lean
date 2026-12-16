@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Einstellung, Widerruf und Rückforderung des Arbeitslosengeldes (Art. 2 §§ 24 und 25 AlVG)
@@ -57,6 +58,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 24 Abs 2 Satz 5 und § 25 Abs 6 Satz 4: Die Frist verlängert sich, wenn die Nachweise nicht vor Ablauf von drei Jahren vorgelegt werden (können), „bis längstens drei Monate nach dem Vorliegen der Nachweise“. Wie weit die Verlängerung im Einzelnen reicht, sagt der Text nicht; das Modell lässt den Bereich zwischen dem Ende der drei Jahre und dem Ende der drei Monate offen (`Rueckforderung.zulaessig_beispiele`).
+* § 24 Abs 1 Satz 3 und 4: Das Begehren und die Vier-Wochen-Frist zur Bescheiderlassung sind Verfahrensfristen. Das Modell wendet § 33 Abs 2 AVG an (fällt das Fristende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am nächsten Werktag), weil das AlVG nichts Abweichendes bestimmt und § 24 Abs 1 von einem Bescheid im Verfahren der Behörde spricht (`Rueckforderung.begehren_beispiele`, `Rueckforderung.ausser_kraft_beispiele`). Dass § 33 Abs 2 AVG auch für diese Frist gilt, ist eine Annahme aus dem Zusammenhang, kein Rechtssatz.
+* Die Dreijahresfristen (§ 24 Abs 2 Satz 3 bis 5, § 25 Abs 6) sind Höchstfristen, nach deren Ablauf das Recht der Behörde erlischt, und keine Fristen für eine Handlung im Verfahren; sie bleiben unverschoben, weil im Text nichts auf eine Verschiebung hindeutet (Rechtsprechung dazu nicht abgefragt).
 * § 24 Abs 2 Satz 3: „nach Ablauf von drei Jahren nach dem jeweiligen Anspruchs- oder Leistungszeitraum“: Das Modell lässt die Frist am Tag gleichen Datums drei Jahre nach dem Ende des Zeitraums enden.
 * § 25 Abs 1 Satz 3: Das Modell nimmt an, dass „bei Einstellung, Herabsetzung, Widerruf oder Berichtigung“ (Satz 1) auch für Satz 2 bis 5 gilt (`Rueckforderung.ersatzpflicht_beispiele`).
 * § 25 Abs 2 Satz 2: „zumindest sechs Wochen“ und „für jede weitere Betretung ... acht Wochen“: Das Modell zählt die Betretungen seit dem Erwerb der letzten Anwartschaft (Eingabe).
@@ -70,11 +73,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Betretung, Sonderbeitrag und dritte Personen (`Rueckforderung.betretung_beispiele`, `Rueckforderung.sonderbeitrag_beispiele`, `Rueckforderung.dritte_beispiele`).**
 * **Aufrechnung höchstens bis zur Hälfte (`Rueckforderung.aufrechnung_beispiele`, `Rueckforderung.aufrechnung_haelfte`).**
 
-**Annahmen:** (1) Die Tatbestände des § 25 Abs 1 sind feststehende Tatsachen, mit Ausnahme der Wertung des Erkennenmüssens. (2) Die Vier-Wochen-Frist rechnet 28 Tage ab dem Tag nach der Zustellung. (3) Beträge sind Cent. (4) Die Zahl der Betretungen zählt seit dem Erwerb der letzten Anwartschaft.
+**Annahmen:** (1) Die Tatbestände des § 25 Abs 1 sind feststehende Tatsachen, mit Ausnahme der Wertung des Erkennenmüssens. (2) Die Vier-Wochen-Frist rechnet 28 Tage ab dem Tag nach der Zustellung und wird nach § 33 Abs 2 AVG verschoben; die Dreijahresfristen bleiben unverschoben. (3) Beträge sind Cent. (4) Die Zahl der Betretungen zählt seit dem Erwerb der letzten Anwartschaft.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 95 Mutanten, 90 gültig, 90 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 97 Mutanten, 89 gültig, 87 getötet, 2 überlebt, 8 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine außer fristendeAvg33 (siehe unten). Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet. Überlebende fristendeAvg33 (2), gleichwertig: der Karfreitag-Schalter (false statt true) und die Wertung der Notifikation (ja statt offen) wirken nach Regel.frei in Grundlagen/Fristende.lean nur bei der Regel art5; avg33 zählt den Karfreitag immer als freien Tag. Gezielt von Hand mutiert (Regel abgb903 statt avg33, Regel art5 statt avg33): beide getötet (Karfreitag und 24. Dezember in den Beispielen).
 
 ## Nicht modelliert
 
@@ -90,6 +93,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.AlVG.Rueckforderung
+
+open AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -112,10 +117,15 @@ inductive Folge where
 def folge (voraussetzungWeggefallen ausmassGeaendert : Bool) : Folge :=
   if voraussetzungWeggefallen then .einstellen else if ausmassGeaendert then .neuBemessen else .unveraendert
 
+/-- Das nach § 33 Abs 2 AVG verschobene Ende einer Frist: fällt der letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
+    endet die Frist am nächsten Werktag. Der Kalender kennt die gesetzlichen Feiertage nach dem Arbeitsruhegesetz; Wertung offen bei Unklarem. -/
+def fristendeAvg33 (rechnerisch : Datum) : Datum :=
+  Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
 /-- Abs 1 Satz 3: Binnen vier Wochen nach Zustellung der Mitteilung kann ein Bescheid begehrt werden (die Frist endet mit Ablauf des 28. Tages nach der Zustellung).
     @key art2p24/abs1/satz3 -/
 def begehrenFristgerecht (zustellung begehren : Datum) : Bool :=
-  Datum.le zustellung begehren && Datum.le begehren (Datum.plusTage zustellung 28)
+  Datum.le zustellung begehren && Datum.le begehren (fristendeAvg33 (Datum.plusTage zustellung 28))
 
 /-- Abs 1 Satz 4: Wird auf ein fristgerechtes Begehren nicht binnen vier Wochen nach Einlangen ein Bescheid erlassen, tritt die Einstellung oder Neubemessung
     rückwirkend außer Kraft (und die vorenthaltene Leistung ist nachzuzahlen). `bescheid` ist der Tag des Bescheids, falls erlassen; `stichtag` der Tag der
@@ -124,8 +134,8 @@ def begehrenFristgerecht (zustellung begehren : Datum) : Bool :=
 def ausserKraft (zustellung begehren : Datum) (bescheid : Option Datum) (stichtag : Datum) : Bool :=
   begehrenFristgerecht zustellung begehren &&
     match bescheid with
-    | some b => Datum.lt (Datum.plusTage begehren 28) b
-    | none => Datum.lt (Datum.plusTage begehren 28) stichtag
+    | some b => Datum.lt (fristendeAvg33 (Datum.plusTage begehren 28)) b
+    | none => Datum.lt (fristendeAvg33 (Datum.plusTage begehren 28)) stichtag
 
 /-- Die Maßnahme nach Abs 2 Satz 1 und 2. -/
 inductive Massnahme where
@@ -248,9 +258,19 @@ def hoechstensAufrechenbar (leistung : Nat) : Nat := leistung / 2
 theorem folge_beispiele :
     folge true false = .einstellen ∧ folge true true = .einstellen ∧ folge false true = .neuBemessen ∧ folge false false = .unveraendert := by decide
 
-/-- Befund: Das Begehren innerhalb von vier Wochen (28 Tage) nach Zustellung, der 28. Tag ist noch fristgerecht, der 29. nicht. -/
+/-- Befund: Das Begehren innerhalb von vier Wochen (28 Tage) nach Zustellung. Fällt der 28. Tag auf einen Sonntag (Zustellung 1. 3. 2026), endet die
+    Frist am Montag, dem 30. 3., und der 31. 3. ist zu spät. Zustellung am Samstag, dem 5. 12. 2026: der 28. Tag ist der Samstag 2. 1. 2027, die Frist läuft
+    wegen des Feiertags am 1. 1. und des Wochenendes bis Montag, 4. 1. 2027; der 5. 1. ist zu spät. Ein gewöhnlicher Werktag als Fristende bleibt unverschoben
+    (Zustellung 3. 3. 2026, der 28. Tag ist Dienstag, 31. 3.). Fällt der 28. Tag auf den Karfreitag (Zustellung 6. 3. 2026, der 3. 4.), geht die Frist über Wochenende und
+    Ostermontag bis Dienstag, 7. 4. Fällt er auf den 24. Dezember
+    (Zustellung 26. 11. 2026), geht die Frist über Weihnachten und das Wochenende bis Montag, 28. 12. -/
 theorem begehren_beispiele :
-    begehrenFristgerecht ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = true ∧ begehrenFristgerecht ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ = false ∧
+    begehrenFristgerecht ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ = true ∧ begehrenFristgerecht ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = false ∧
+    begehrenFristgerecht ⟨2026, 12, 5⟩ ⟨2027, 1, 4⟩ = true ∧ begehrenFristgerecht ⟨2026, 12, 5⟩ ⟨2027, 1, 5⟩ = false ∧
+    begehrenFristgerecht ⟨2026, 3, 3⟩ ⟨2026, 3, 31⟩ = true ∧ begehrenFristgerecht ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ = false ∧
+    begehrenFristgerecht ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = true ∧ begehrenFristgerecht ⟨2026, 3, 6⟩ ⟨2026, 4, 8⟩ = false ∧
+    begehrenFristgerecht ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = true ∧ begehrenFristgerecht ⟨2026, 11, 26⟩ ⟨2026, 12, 29⟩ = false ∧
+    begehrenFristgerecht ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = true ∧ begehrenFristgerecht ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = false ∧
     begehrenFristgerecht ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ begehrenFristgerecht ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = false := by decide +kernel
 
 /-- Befund: Ohne Bescheid binnen vier Wochen nach dem Begehren tritt die Einstellung rückwirkend außer Kraft; mit Bescheid am 28. Tag nicht. -/
@@ -259,7 +279,11 @@ theorem ausser_kraft_beispiele :
     ausserKraft ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ none ⟨2026, 4, 8⟩ = true ∧
     ausserKraft ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ (some ⟨2026, 4, 7⟩) ⟨2026, 6, 1⟩ = false ∧
     ausserKraft ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ (some ⟨2026, 4, 8⟩) ⟨2026, 6, 1⟩ = true ∧
-    ausserKraft ⟨2026, 3, 1⟩ ⟨2026, 4, 10⟩ none ⟨2026, 9, 1⟩ = false := by decide +kernel
+    ausserKraft ⟨2026, 3, 1⟩ ⟨2026, 4, 10⟩ none ⟨2026, 9, 1⟩ = false ∧
+    ausserKraft ⟨2026, 5, 20⟩ ⟨2026, 6, 2⟩ none ⟨2026, 6, 30⟩ = false ∧
+    ausserKraft ⟨2026, 5, 20⟩ ⟨2026, 6, 2⟩ none ⟨2026, 7, 1⟩ = true ∧
+    ausserKraft ⟨2026, 5, 20⟩ ⟨2026, 6, 2⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 9, 1⟩ = false ∧
+    ausserKraft ⟨2026, 5, 20⟩ ⟨2026, 6, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 9, 1⟩ = true := by decide +kernel
 
 /-- Befund: Widerruf bei fehlender Begründung, Berichtigung bei fehlerhafter Bemessung. -/
 theorem massnahme_beispiele :

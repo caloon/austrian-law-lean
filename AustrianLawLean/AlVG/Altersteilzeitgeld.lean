@@ -65,7 +65,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 27 Abs 2 Z 3 lit a: „bis zu 75 Prozent der Höchstbeitragsgrundlage“. Ob die Grenze den Oberwert, den Unterwert oder das Entgelt einschließlich Lohnausgleich begrenzt, sagt der Text nicht; das Modell nimmt Ober- und Unterwert als vom Aufrufer begrenzte Eingabe (`Altersteilzeitgeld.lohnausgleich_beispiele`).
-* § 27 Abs 2 Z 2: „auf 40 bis 60 vH verringert“: Das Modell bezieht die 40 bis 60 vH auf die bisherige Normalarbeitszeit (`Altersteilzeitgeld.verringert_beispiele`).
+* § 27 Abs 2 Z 2: „auf 40 bis 60 vH verringert“: Das Modell bezieht die 40 bis 60 vH auf die bisherige Normalarbeitszeit. Hat die bisherige Arbeitszeit die gesetzliche oder kollektivvertragliche Normalarbeitszeit überschritten, sagt der Text weder, dass sie ihr entsprach, noch dass sie sie unterschritt; das Modell gibt dann offen (`Altersteilzeitgeld.verringert_beispiele`).
+* § 27 Abs 5 Satz 1 und 2: Der Aufwand für den Lohnausgleich ist durch den Lohnausgleich „in der Höhe von 50 vH des Unterschiedsbetrages“ begrenzt; das Modell begrenzt das zusätzliche Entgelt auf diesen Betrag, die Dienstgeberbeiträge sind Eingabe (`Altersteilzeitgeld.aufwand_beispiele`).
 * § 27 Abs 3 Satz 1: „Durchrechnungszeitraumes von sechs Monaten“: Ein kürzerer Zeitraum ist offen, ein längerer nicht zulässig (`Altersteilzeitgeld.durchrechnung_beispiele`).
 * § 27 Abs 4 Satz 2: Der Beginn des Jahres der Ausnahme ist im Text nicht genannt; das Modell nimmt ihn als Eingabe (`Altersteilzeitgeld.lange_beispiele`).
 * § 27 Abs 5 Satz 8: „bis zum Höchstausmaß von drei Monaten“: Das Modell zählt drei Monate vor der Geltendmachung (`Altersteilzeitgeld.rueckwirkend_beispiele`).
@@ -74,6 +75,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 * **Dauer, Pensionsnähe, Wochen und Rahmenfrist (`Altersteilzeitgeld.bezugsende_beispiele`, `Altersteilzeitgeld.wochen_beispiele`, `Altersteilzeitgeld.rahmen_beispiele`).**
 * **Arbeitszeitverringerung, Durchrechnung und Lohnausgleich (`Altersteilzeitgeld.verringert_beispiele`, `Altersteilzeitgeld.durchrechnung_beispiele`, `Altersteilzeitgeld.lohnausgleich_beispiele`).**
+* **Anspruch des Arbeitgebers dem Grunde nach und Zeiten von Wiedereingliederungsgeld oder Kurzarbeit (`Altersteilzeitgeld.anspruch_beispiele`, `Altersteilzeitgeld.massgeblich_beispiele`).**
 * **Ausschluss und Ausnahme bei langer Versicherungsdauer (`Altersteilzeitgeld.ausschluss_beispiele`, `Altersteilzeitgeld.lange_beispiele`).**
 * **Aufwand, Abgeltung zu 80 vH, Anpassung und Rückwirkung (`Altersteilzeitgeld.aufwand_beispiele`, `Altersteilzeitgeld.anpassung_beispiele`, `Altersteilzeitgeld.rueckwirkend_beispiele`).**
 * **Einstellung, Ersatz und § 28 (`Altersteilzeitgeld.einstellung_beispiele`, `Altersteilzeitgeld.mehrarbeit_beispiele`).**
@@ -82,13 +84,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 141 Mutanten, 136 gültig, 136 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 151 Mutanten, 145 gültig, 145 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
-* @nicht-modelliert art2p27/abs1: Der Anspruch des Arbeitgebers dem Grunde nach ist die Summe der Voraussetzungen der Absätze 2 bis 4; als eigene Regel entfällt sie.
 * @nicht-modelliert art2p27/abs2/satz1/satz1: Anmerkung des RIS zum Außerkrafttreten eines Absatzes: keine Rechtsregel.
-* @nicht-modelliert art2p27/abs3/satz2: Zeiten von Wiedereingliederungsgeld und Kurzarbeit gelten als ohne Herabsetzung: die Zeiten kommen als Eingabe herein, eine eigene Rechenregel entsteht nicht.
 * @nicht-modelliert art2p27/abs5/satz4: Auszahlung in monatlichen Teilbeträgen gleicher Höhe unter Berücksichtigung der Sonderzahlungen: Zahlungsmodalität.
 * @nicht-modelliert art2p27/abs5/satz5: Jährliche kollektivvertragliche Lohnerhöhungen nach dem Tariflohnindex: der Index ist nicht Teil des Gesetzestextes.
 * @nicht-modelliert art2p27/abs6: Anzeigepflicht des Arbeitgebers bei maßgeblichen Änderungen: Pflicht ohne Rechenfolge.
@@ -128,11 +128,13 @@ def imRahmen (tag geltendmachung : Datum) (kinderbetreuungTage selbstaendigTage 
     Datum.le geltendmachung (Datum.plusTage (Datum.plusJahre tag 25) (kinderbetreuungTage + selbstaendigTage))
 
 /-- Abs 2 Z 2: Die Normalarbeitszeit entsprach im letzten Jahr der gesetzlichen oder kollektivvertraglichen Normalarbeitszeit oder unterschritt sie um höchstens 40 vH, und wurde auf
-    40 bis 60 vH der bisherigen verringert (Arbeitszeiten in derselben Einheit, etwa Minuten je Woche).
+    40 bis 60 vH der bisherigen verringert (Arbeitszeiten in derselben Einheit, etwa Minuten je Woche). Lag die bisherige Arbeitszeit über der gesetzlichen oder kollektivvertraglichen,
+    sagt der Text nichts: dann ist die Antwort offen (außer die Verringerung ist ohnehin nicht 40 bis 60 vH: nein).
     @key art2p27/abs2/z2 -/
-def arbeitszeitVerringert (bisher gesetzlichOderKV neu : Nat) : Bool :=
-  100 * bisher ≥ 60 * gesetzlichOderKV && bisher ≤ gesetzlichOderKV
-    && 100 * neu ≥ 40 * bisher && 100 * neu ≤ 60 * bisher
+def arbeitszeitVerringert (bisher gesetzlichOderKV neu : Nat) : Wertung :=
+  Wertung.und
+    (if gesetzlichOderKV < bisher then .offen else Wertung.ofBool (60 * gesetzlichOderKV ≤ 100 * bisher))
+    (Wertung.ofBool (40 * bisher ≤ 100 * neu && 100 * neu ≤ 60 * bisher))
 
 /-- Abs 3 Satz 1: Zulässig sind auch Vereinbarungen mit einem Durchrechnungszeitraum von sechs Monaten, in dem die Arbeitszeit mindestens 20 vH und höchstens 80 vH der bisherigen
     Normalarbeitszeit beträgt und die Schwankungen insgesamt ausgeglichen werden. Ein kürzerer Zeitraum ist offen, ein längerer nicht zulässig.
@@ -153,6 +155,20 @@ def lohnausgleichMindestens (oberwert unterwert : Nat) : Nat := (oberwert - unte
 def entgeltUndAbfertigungErfuellt (lohnausgleich oberwert unterwert : Nat) (beitraegeAufFruehereGrundlage abfertigungNachFruehererArbeitszeit : Bool) : Bool :=
   lohnausgleichMindestens oberwert unterwert ≤ lohnausgleich && beitraegeAufFruehereGrundlage && abfertigungNachFruehererArbeitszeit
 
+/-- Abs 3 Satz 2: Zeiträume, in denen Wiedereingliederungsgeld oder Kurzarbeitsunterstützung bezogen wurde, sind bei der Beurteilung der Voraussetzungen des Abs 2 Z 2 und 3 so zu
+    behandeln, als ob keine Herabsetzung der Arbeitszeit und keine Verminderung des Entgelts vorgelegen wären: für einen solchen Zeitraum zählt der unverminderte Wert (Arbeitszeit oder Entgelt),
+    sonst der tatsächliche.
+    @key art2p27/abs3/satz2 -/
+def massgeblicherWert (imBezugszeitraum : Bool) (tatsaechlich unvermindert : Nat) : Nat :=
+  if imBezugszeitraum then unvermindert else tatsaechlich
+
+/-- Abs 1: Der Anspruch des Arbeitgebers dem Grunde nach: er beschäftigt eine ältere Arbeitnehmerin oder einen älteren Arbeitnehmer (Pensionsnähe nach Abs 2 Satz 1, Wochen nach Z 1, nicht
+    ausgeschlossen nach Abs 4), die die Arbeitszeit verringern (Z 2) und denen er einen Lohnausgleich gewährt (Z 3 und 4). Die Wertung der Arbeitszeitverringerung bestimmt das Ergebnis, wenn alles
+    andere erfüllt ist.
+    @key art2p27/abs1 -/
+def anspruchDemGrunde (pensionsnah : Bool) (wochen : Nat) (arbeitszeit : Wertung) (entgeltUndAbfertigung ausgeschlossen : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool (pensionsnah && wochenErfuellt wochen && entgeltUndAbfertigung && !ausgeschlossen)) arbeitszeit
+
 /-- Abs 4 Satz 1: Kein Altersteilzeitgeld für Personen, die eine Alterspension, ein Sonderruhegeld oder einen Ruhegenuss beziehen oder die Anspruchsvoraussetzungen dafür erfüllen
     oder das Regelpensionsalter vollendet haben.
     @key art2p27/abs4/satz1 -/
@@ -167,9 +183,12 @@ def langeVersicherungAusnahme (beginn korridor tag : Datum) : Bool :=
 
 /-! ## § 27 Abs 5 bis 8: Höhe, Rückwirkung, Einstellung -/
 
-/-- Abs 5 Satz 2: Der Aufwand für den Lohnausgleich entspricht dem zusätzlichen Entgelt sowie den entsprechenden Dienstgeberbeiträgen (Cent).
-    @key art2p27/abs5/satz2 -/
-def lohnausgleichAufwand (zusaetzlichesEntgelt dienstgeberbeitraege : Nat) : Nat := zusaetzlichesEntgelt + dienstgeberbeitraege
+/-- Abs 5 Satz 1 und 2: Der Aufwand für den Lohnausgleich entspricht dem zusätzlichen Entgelt sowie den entsprechenden Dienstgeberbeiträgen (Cent). Abgegolten wird aber nur
+    der Lohnausgleich „in der Höhe von 50 vH des Unterschiedsbetrages zwischen dem Oberwert und dem Unterwert“: ein höherer Lohnausgleich erhöht den Aufwand nicht. Die Dienstgeberbeiträge
+    sind die zum angesetzten Entgelt gehörenden (Eingabe).
+    @key art2p27/abs5/satz1, art2p27/abs5/satz2 -/
+def lohnausgleichAufwand (zusaetzlichesEntgelt dienstgeberbeitraege oberwert unterwert : Nat) : Nat :=
+  min zusaetzlichesEntgelt (lohnausgleichMindestens oberwert unterwert) + dienstgeberbeitraege
 
 /-- Abs 5 Satz 3: Der zusätzliche Aufwand für die Sozialversicherungsbeiträge entspricht dem Unterschiedsbetrag zwischen den Beiträgen nach der Beitragsgrundlage vor der Herabsetzung und den
     Beiträgen nach dem aktuellen Entgelt einschließlich Lohnausgleich (Cent).
@@ -238,12 +257,13 @@ theorem rahmen_beispiele :
     imRahmen ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ 0 0 = false ∧ imRahmen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ 0 0 = true ∧
     imRahmen ⟨2001, 1, 1⟩ ⟨2026, 3, 1⟩ 29 29 = false ∧ imRahmen ⟨2001, 1, 1⟩ ⟨2026, 3, 1⟩ 29 30 = true := by decide +kernel
 
-/-- Befund: Die Verringerung auf 40 bis 60 vH mit beidseitigen Grenzfällen; die frühere Arbeitszeit mindestens 60 vH der Normalarbeitszeit (Wochenstunden mal zehn: 38,5 Stunden). -/
+/-- Befund: Die Verringerung auf 40 bis 60 vH mit beidseitigen Grenzfällen; die frühere Arbeitszeit mindestens 60 vH der Normalarbeitszeit (Wochenstunden mal zehn: 38,5 Stunden); liegt die bisherige Arbeitszeit darüber, ist es offen. -/
 theorem verringert_beispiele :
-    arbeitszeitVerringert 385 385 154 = true ∧ arbeitszeitVerringert 385 385 231 = true ∧
-    arbeitszeitVerringert 385 385 153 = false ∧ arbeitszeitVerringert 385 385 232 = false ∧
-    arbeitszeitVerringert 231 385 100 = true ∧ arbeitszeitVerringert 230 385 100 = false ∧
-    arbeitszeitVerringert 400 385 160 = false := by decide
+    arbeitszeitVerringert 385 385 154 = .ja ∧ arbeitszeitVerringert 385 385 231 = .ja ∧
+    arbeitszeitVerringert 385 385 153 = .nein ∧ arbeitszeitVerringert 385 385 232 = .nein ∧
+    arbeitszeitVerringert 231 385 100 = .ja ∧ arbeitszeitVerringert 230 385 100 = .nein ∧
+    arbeitszeitVerringert 400 385 160 = .offen ∧ arbeitszeitVerringert 400 385 100 = .nein ∧
+    arbeitszeitVerringert 386 385 155 = .offen := by decide
 
 /-- Befund: Durchrechnung über sechs Monate: zwischen 20 und 80 vH und ausgeglichen; kürzere Zeiträume offen, längere nicht. -/
 theorem durchrechnung_beispiele :
@@ -277,8 +297,20 @@ theorem lange_beispiele :
 
 /-- Befund: Der Aufwand: Lohnausgleich plus Dienstgeberbeiträge, Mehraufwand der Sozialversicherung nie negativ, davon 80 vH. -/
 theorem aufwand_beispiele :
-    lohnausgleichAufwand 1000 220 = 1220 ∧ sozialversicherungAufwand 1500 1200 = 300 ∧ sozialversicherungAufwand 1200 1500 = 0 ∧
+    lohnausgleichAufwand 1000 220 4000 2000 = 1220 ∧ lohnausgleichAufwand 1500 220 4000 2000 = 1220 ∧ lohnausgleichAufwand 900 220 4000 2000 = 1120 ∧
+    sozialversicherungAufwand 1500 1200 = 300 ∧ sozialversicherungAufwand 1200 1500 = 0 ∧
     abgeltung 1220 300 = (80 * 1520, 100) ∧ abgeltung 0 0 = (0, 100) := by decide
+
+/-- Befund (Abs 1): Der Anspruch dem Grunde nach braucht alle Voraussetzungen und keinen Ausschluss; die Wertung der Arbeitszeit schlägt durch, außer ein anderes Merkmal fehlt. -/
+theorem anspruch_beispiele :
+    anspruchDemGrunde true 884 .ja true false = .ja ∧ anspruchDemGrunde false 884 .ja true false = .nein ∧
+    anspruchDemGrunde true 883 .ja true false = .nein ∧ anspruchDemGrunde true 884 .nein true false = .nein ∧
+    anspruchDemGrunde true 884 .ja false false = .nein ∧ anspruchDemGrunde true 884 .ja true true = .nein ∧
+    anspruchDemGrunde true 884 .offen true false = .offen ∧ anspruchDemGrunde false 884 .offen true false = .nein := by decide
+
+/-- Befund (Abs 3 Satz 2): In Zeiten von Wiedereingliederungsgeld oder Kurzarbeit zählt der unverminderte Wert. -/
+theorem massgeblich_beispiele :
+    massgeblicherWert true 100 385 = 385 ∧ massgeblicherWert false 100 385 = 100 := by decide
 
 /-- Befund: Die Anpassung der Teilbeträge erst bei mehr als 20 Euro Unterschied, in beide Richtungen. -/
 theorem anpassung_beispiele :

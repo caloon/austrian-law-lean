@@ -66,6 +66,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Norm „AlVG
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 12 Abs 3 lit a und b: Nach Abs 3 gilt im Sinne der Abs 1 und 2 insbesondere nicht als arbeitslos, wer in einem Dienstverhältnis steht (lit a) oder selbständig erwerbstätig ist (lit b). Wörtlich genommen würde das den Abs 2 leer laufen lassen, denn die geringfügige Erwerbstätigkeit nach Abs 2 ist ein Dienstverhältnis oder eine selbständige Tätigkeit. Das Modell liest lit a und b als Ausschluss eines weiteren Dienstverhältnisses oder einer weiteren selbständigen Tätigkeit neben der von Abs 2 gedeckten geringfügigen; die Eingabe des Abs 2 macht dann arbeitslos, auch ohne dass die Voraussetzungen des Abs 1 vorliegen (`Arbeitslosigkeit.abs2_fall_beispiele`). Ob lit a und b darüber hinaus in Abs 2 etwas ausschließen, sagt der Text nicht.
 * § 12 Abs 2, 3 und 6 gegen RS0050701 (OGH 10ObS89/93, 15. 6. 1993): »Nur ein aus einer Beschäftigung resultierender, über der Geringfügigkeitsgrenze liegender Einkommensbezug schließt Arbeitslosigkeit aus, […]«. Der Rechtssatz stammt aus einer Fassung vor den heutigen Absätzen 2 und 6; der geltende Text schließt in Abs 3 lit a und b unabhängig von der Höhe aus und nimmt in Abs 2 bestimmte geringfügige Tätigkeiten aus. Das Modell folgt dem geltenden Wortlaut (`Arbeitslosigkeit.arbeitslos_beispiele`, `Arbeitslosigkeit.geringfuegig_vereinbar_grenzen`); ein neuerer Rechtssatz liegt im Zwischenspeicher nicht vor.
 * § 12 Abs 8 und 9: „Ebenso gilt als arbeitslos“, „Als arbeitslos gilt“: Das Modell stellt beide neben Abs 1 (positiver Tatbestand) und nicht unter die Ausschlüsse des Abs 3; Abs 3 lit e wird durch Abs 10 (Hausarrest mit Maßnahme) „weiters“ überwunden. Das Gesetz sagt das nicht ausdrücklich (`Arbeitslosigkeit.ausnahmen_beispiele`).
 * § 12 Abs 2 Z 2 und 3: „Unterbrechungen bis 62 Tage unbeachtlich“: Das Modell erwartet die Bezugstage bereits zusammengezählt; die Zählung steht nicht darin.
@@ -74,7 +75,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Norm „AlVG
 ## Befunde
 
 * **Jede Erwerbstätigkeit und jeder Ausschluss des Abs 3 zählt einzeln (`Arbeitslosigkeit.arbeitslos_beispiele`).**
-* **Die Ausnahmen kehren die Ausschlüsse nur im Rahmen ihrer Absätze um (`Arbeitslosigkeit.ausnahmen_beispiele`).**
+* **Die Ausnahmen kehren die Ausschlüsse nur im Rahmen ihrer Absätze um (`Arbeitslosigkeit.ausnahmen_beispiele`, `Arbeitslosigkeit.abs2_fall_beispiele`).**
 * **Die Schwellen des Abs 2 gelten mit dem Wert selbst (`Arbeitslosigkeit.geringfuegig_vereinbar_grenzen`).**
 * **Geringfügigkeit: Summe der Einkunftsarten, Aufrundung bei 3 vH und 11,1 vH (`Arbeitslosigkeit.geringfuegig_grenzen`, `Arbeitslosigkeit.geringfuegig_summe_deckt_einzeln`).**
 * **Ausbildung (`Arbeitslosigkeit.ausbildung_ausnahme_beispiele`).**
@@ -166,9 +167,9 @@ structure Fall where
   keineNeueErwerbstaetigkeit : Bool
   /-- Abs 2: Es gilt eine der Konstellationen des Abs 2 (Ergebnis von `geringfuegigVereinbar`). -/
   geringfuegigAlsArbeitslos : Bool
-  /-- Abs 3 lit a: steht in einem Dienstverhältnis. -/
+  /-- Abs 3 lit a: steht in einem Dienstverhältnis, das nicht die geringfügige Beschäftigung ist, die Abs 2 gerade als vereinbar mit der Arbeitslosigkeit ansieht. -/
   dienstverhaeltnis : Bool
-  /-- Abs 3 lit b: ist selbständig erwerbstätig. -/
+  /-- Abs 3 lit b: ist selbständig erwerbstätig, ausgenommen eine geringfügige selbständige Tätigkeit, die Abs 2 abdeckt. -/
   selbstaendig : Bool
   /-- Abs 3 lit c: bezieht Urlaubsentgelt nach dem BUAG in der Zeit, für die es gebührt. -/
   urlaubsentgeltBuag : Bool
@@ -240,6 +241,15 @@ theorem arbeitslos_beispiele :
     arbeitslos { musterArbeitslos with haft := true } = false ∧
     arbeitslos { musterArbeitslos with ausbildung := true } = false ∧
     arbeitslos { musterArbeitslos with lehrbeauftragter := true } = false := by
+  decide
+
+/-- Befund (Abs 2 und 3): Trifft einer der Fälle des Abs 2 zu, ist man arbeitslos, auch wenn die Voraussetzungen des Abs 1 nicht vorliegen (die geringfügige Beschäftigung ist ja noch
+    nicht beendet). Ein darüber hinausgehendes Dienstverhältnis oder eine weitere selbständige Tätigkeit schließt auch dann aus (Abs 3 lit a und b). -/
+theorem abs2_fall_beispiele :
+    arbeitslos { musterArbeitslos with erwerbstaetigkeitBeendet := false, geringfuegigAlsArbeitslos := true } = true ∧
+    arbeitslos { musterArbeitslos with erwerbstaetigkeitBeendet := false, geringfuegigAlsArbeitslos := false } = false ∧
+    arbeitslos { musterArbeitslos with erwerbstaetigkeitBeendet := false, geringfuegigAlsArbeitslos := true, dienstverhaeltnis := true } = false ∧
+    arbeitslos { musterArbeitslos with erwerbstaetigkeitBeendet := false, geringfuegigAlsArbeitslos := true, selbstaendig := true } = false := by
   decide
 
 /-- Befund (Abs 4, 7 bis 10): Die Ausnahmen kehren die Ausschlüsse um: Ausbildung mit Ausnahme, Karenz nach dem Wegfall des Kindes

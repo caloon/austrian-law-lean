@@ -30,25 +30,24 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 30 Abs 1 Satz 2: Der Text nennt die §§ 14a bis 14c und 14e AVRAG, nicht § 14d; ob die Auslassung Absicht ist, sagt er nicht. Das Modell lässt § 14d offen (`Pflegekarenzversicherung.ruhegenuss_beispiele`).
-* § 29 Abs 2 Satz 2: Der Text sagt nichts dazu, was gilt, wenn die Pflichtversicherung auch aus anderem Grund besteht; das Modell gibt dann `none` (`Pflegekarenzversicherung.grundlagen_beispiele`).
+* § 29 Abs 2 Satz 2: Der Text sagt nichts dazu, was gilt, wenn die Pflichtversicherung auch aus anderem Grund besteht; das Modell gibt dann `none` (`Pflegekarenzversicherung.grundlagen_beispiele`). Beiträge sind Bruchzahlen (Zähler, Nenner), weil der Text keine Rundung nennt; der Beitragssatz ist Eingabe (§ 30 Abs 2: der gesetzlich vorgesehene Satz liegt in anderen Gesetzen).
 
 ## Befunde
 
 * **Weiterversicherung und Beitragsgrundlagen (`Pflegekarenzversicherung.versichert_beispiele`, `Pflegekarenzversicherung.grundlagen_beispiele`).**
-* **Ruhegenussfähige Dienstzeit und Beitragsleistungen an Versorgungsträger (`Pflegekarenzversicherung.ruhegenuss_beispiele`, `Pflegekarenzversicherung.versorgung_beispiele`).**
+* **Ruhegenussfähige Dienstzeit und Beitragsleistungen an Versorgungsträger (`Pflegekarenzversicherung.ruhegenuss_beispiele`, `Pflegekarenzversicherung.versorgung_beispiele`).
+* **Der Bund trägt die Beiträge (`Pflegekarenzversicherung.bund_beispiele`).**
 
 **Annahmen:** (1) Die Beträge sind Cent und stammen aus § 293 Abs 1 lit a sublit bb und § 44 Abs 1 Z 18 ASVG. (2) Ob eine Maßnahme nach den §§ 14a bis 14e AVRAG oder einer gleichartigen Regelung vorliegt, ist feststehende Eingabe.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 26 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 4 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 38 Mutanten, 30 gültig, 30 getötet, 0 überlebt, 8 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
 * @nicht-modelliert art2p29/abs3: Zuständigkeit des Versicherungsträgers nach der Meldung des Dienstgebers: Verwaltungszuständigkeit ohne Rechenfolge.
-* @nicht-modelliert art2p29/abs4: Der Bund trägt die Beiträge, jährliche Abrechnung im Nachhinein: Kostentragung ohne Rechenregel.
 * @nicht-modelliert art2p29/abs5: Ermächtigung zu Vereinbarungen zur Durchführung: keine Rechtsregel.
-* @nicht-modelliert art2p30/abs2: Der Beitragssatz entspricht dem gesetzlichen Pensionsbeitrag: Verweis auf andere Gesetze, ohne Zahl im Text.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -93,6 +92,15 @@ def krankenversicherungUmfang (nurAufGrundAbs1 : Bool) : Option Umfang :=
 def beitragszeitErworben (nurAufGrundAbs1 : Bool) : Option Bool :=
   if nurAufGrundAbs1 then some true else none
 
+/-- Der Beitrag aus einer Beitragsgrundlage (Cent) und einem Beitragssatz in Prozent, als Bruch (Zähler, Nenner), weil der Text keine Rundung nennt. -/
+def beitrag (grundlage satzProzent : Nat) : Nat × Nat := (grundlage * satzProzent, 100)
+
+/-- Abs 4: Die nach Abs 2 zu berechnenden Beiträge (Pflichtversicherung nur auf Grund des Abs 1) trägt der Bund; die jährliche Abrechnung im Nachhinein
+    ist Verwaltung. Besteht die Versicherung auch aus anderem Grund, sagt der Text nichts (`none`).
+    @key art2p29/abs4 -/
+def bundTraegt (nurAufGrundAbs1 : Bool) (grundlage satzProzent : Nat) : Option (Nat × Nat) :=
+  if nurAufGrundAbs1 then some (beitrag grundlage satzProzent) else none
+
 /-! ## § 30: Dienstverhältnisse ohne Pensionsversicherung -/
 
 /-- Die Karenzarten der §§ 14a bis 14e AVRAG. -/
@@ -114,11 +122,12 @@ def ruhegenussfaehig : Avrag → Wertung
   | .p14d => .offen
   | .p14e => .ja
 
-/-- Abs 1 Satz 1: Für Personen im Dienstverhältnis, die auf Grund des Dienstverhältnisses nicht der Pensionsversicherung unterliegen, treten an die Stelle der Beiträge zur
-    Pensionsversicherung entsprechende Beitragsleistungen an die Rechtsträger der Versorgungsleistungen.
-    @key art2p30/abs1/satz1 -/
-def beitragsleistungAnVersorgungstraeger (dienstverhaeltnis nichtPensionsversichert : Bool) : Bool :=
-  dienstverhaeltnis && nichtPensionsversichert
+/-- Abs 1 Satz 1 und Abs 2: Für Personen im Dienstverhältnis, die auf Grund des Dienstverhältnisses nicht der Pensionsversicherung unterliegen, treten an die Stelle der
+    Beiträge zur Pensionsversicherung entsprechende Beitragsleistungen an die Rechtsträger der Versorgungsleistungen. Der Beitragssatz entspricht dem Prozentsatz des
+    jeweils gesetzlich vorgesehenen Beitrags zur Deckung des Pensionsaufwands oder eines gleichartigen Beitrags (Eingabe). Sonst `none`.
+    @key art2p30/abs1/satz1, art2p30/abs2 -/
+def beitragsleistungAnVersorgungstraeger (dienstverhaeltnis nichtPensionsversichert : Bool) (grundlage gesetzlicherSatzProzent : Nat) : Option (Nat × Nat) :=
+  if dienstverhaeltnis && nichtPensionsversichert then some (beitrag grundlage gesetzlicherSatzProzent) else none
 
 /-! ## Beispiele und Sätze -/
 
@@ -138,9 +147,15 @@ theorem ruhegenuss_beispiele :
     ruhegenussfaehig .p14a = .ja ∧ ruhegenussfaehig .p14b = .ja ∧ ruhegenussfaehig .p14c = .ja ∧
     ruhegenussfaehig .p14d = .offen ∧ ruhegenussfaehig .p14e = .ja := by decide
 
-/-- Befund: Beitragsleistungen an die Versorgungsträger nur bei Dienstverhältnis ohne Pensionsversicherung. -/
+/-- Befund: Beitragsleistungen an die Versorgungsträger nur bei Dienstverhältnis ohne Pensionsversicherung, mit dem gesetzlichen Satz auf die Grundlage. -/
 theorem versorgung_beispiele :
-    beitragsleistungAnVersorgungstraeger true true = true ∧ beitragsleistungAnVersorgungstraeger true false = false ∧
-    beitragsleistungAnVersorgungstraeger false true = false := by decide
+    beitragsleistungAnVersorgungstraeger true true 40000 22 = some (880000, 100) ∧
+    beitragsleistungAnVersorgungstraeger true false 40000 22 = none ∧
+    beitragsleistungAnVersorgungstraeger false true 40000 22 = none ∧
+    beitragsleistungAnVersorgungstraeger true true 40000 0 = some (0, 100) := by decide
+
+/-- Befund: Der Bund trägt den Beitrag nur bei Pflichtversicherung allein auf Grund des Abs 1. -/
+theorem bund_beispiele :
+    bundTraegt true 100000 7 = some (700000, 100) ∧ bundTraegt false 100000 7 = none ∧ bundTraegt true 0 7 = some (0, 100) := by decide
 
 end AustrianLawLean.AlVG.Pflegekarenzversicherung

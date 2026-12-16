@@ -67,8 +67,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 16 Abs 4 Satz 1: „beginnt der Ruhenszeitraum mit dem Ende des anspruchsbegründenden Beschäftigungsverhältnisses“. Das Modell lässt den Ruhenszeitraum am Tag nach dem letzten Tag beginnen (`Ruhen.ruhensbeginn_beispiele`); ob der Tag des Endes selbst schon zählt, sagt der Text nicht.
-* § 16 Abs 3 Satz 1: „bis zu drei Monate während eines Leistungsanspruches“. Das Modell prüft einen zusammenhängenden Zeitraum; ob mehrere nachgesehene Zeiträume eines Leistungsanspruchs zusammenzuzählen sind, ist nicht ausdrücklich gesagt und im Modell nicht abgebildet.
+* § 16 Abs 4 Satz 1: „beginnt der Ruhenszeitraum mit dem Ende des anspruchsbegründenden Beschäftigungsverhältnisses“. Ob der Tag des Endes selbst schon ruht oder erst der Tag danach, sagt der Text nicht. Das Modell legt sich nicht fest: es nennt den Tag des Endes und den Tag danach als Grenzen und lässt am Tag des Endes selbst offen (`Ruhen.ruhensbeginn_beispiele`).
+* § 16 Abs 3 Satz 1: „bis zu drei Monate während eines Leistungsanspruches“. Die Nachsicht ist je Leistungsanspruch auf drei Monate begrenzt, mehrere Nachsichten werden also zusammengezählt; das Modell nimmt die schon nachgesehenen Tage als Eingabe. Wie viele Tage drei Monate sind, hängt vom Beginn ab (89 bis 92 Tage); bei früheren Nachsichten bleibt der Bereich zwischen 89 und 92 Tagen offen, ohne frühere Nachsicht rechnet das Modell mit dem Kalenderende (`Ruhen.nachsicht_beispiele`). Die Anhörung des Regionalbeirats ist nicht modelliert.
 * § 16 Abs 2 Satz 1: Ob ein „strittiger“ Anspruch schon als bestehender gilt, sagt der Text nicht; das Modell setzt einen behaupteten Anspruch voraus (`Ruhen.vorschuss_beispiele`).
 * § 17 Abs 2: Ob der Samstag ein „Werktag“ ist, sagt der Text nicht; das Modell zählt Montag bis Freitag ohne Feiertage (`Ruhen.istWerktag`); wer den Samstag mitzählt, kommt in Z 1 zu einem anderen Antragstag.
 * § 17 Abs 3: „kann ... ermächtigen“ ist Ermessen. Das Modell gibt nur die Möglichkeit der Ermächtigung als Wertung zurück (`Ruhen.ermaechtigung_beispiele`), nicht die Zuerkennung.
@@ -78,7 +78,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Jeder der siebzehn Ruhensgründe lässt den Anspruch für sich allein ruhen (`Ruhen.gruende_einzeln`).**
 * **Ausnahmen bei Epidemiegesetz, Nachsicht und internationalem Vertrag (`Ruhen.ausnahmen`, `Ruhen.ein_grund_genuegt`).**
 * **Vorschuss und Übergang auf den Bund (`Ruhen.vorschuss_beispiele`, `Ruhen.uebergang_beispiele`, `Ruhen.uebergang_hoechstens`, `Ruhen.gleichstellung`).**
-* **Nachsicht bei Auslandsaufenthalt bis drei Monate (`Ruhen.nachsicht_beispiele`, `Ruhen.wuerdig_beispiele`).**
+* **Nachsicht bei Auslandsaufenthalt bis drei Monate (`Ruhen.nachsicht_beispiele`, `Ruhen.wuerdig_beispiele`); Neubemessung nach dem Übergang (`Ruhen.neubemessung_beispiele`).**
 * **Ruhensbeginn bei Urlaubsersatz und Urlaubsabfindung, Tagesteile (`Ruhen.ruhensbeginn_beispiele`, `Ruhen.tagesteile_beispiele`).**
 * **Anspruchsbeginn und Rückwirkung (`Ruhen.werktag_beispiele`, `Ruhen.rueckwirkung_z1`, `Ruhen.rueckwirkung_z2_z3`, `Ruhen.gebuehrt_ab_beispiele`, `Ruhen.gebuehrt_rueckwirkend_beispiele`, `Ruhen.ermaechtigung_beispiele`).**
 
@@ -86,12 +86,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 123 Mutanten, 113 gültig, 111 getötet, 2 überlebt, 10 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: ruht (kein Literal) und ruhensbeginnUrlaubsersatz; gezielt von Hand mutiert (all statt any, tail statt der ganzen Liste; Folgetag weggelassen, falscher Beginn): alle getötet. Überlebende (2), beide gleichwertig: vertauschte Argumente einer Kleene-Disjunktion (beruecksichtigungswuerdig) und einer Kleene-Konjunktion (ermaechtigungMoeglich). Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 156 Mutanten, 144 gültig, 141 getötet, 3 überlebt, 12 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: ruht (kein Literal) und ruhensbeginnUrlaubsersatz; gezielt von Hand mutiert (all statt any, tail statt der ganzen Liste; Tage von Ende und Folgetag vertauscht, beide gleich, Tag des Endes statt Folgetag, falscher Beginn; urlaubsersatzRuht mit kleiner-gleich statt kleiner): alle getötet. Überlebende (3), alle gleichwertig: vertauschte Argumente von Kleene-Verknüpfungen (beruecksichtigungswuerdig, auslandNachsicht, ermaechtigungMoeglich). Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar.
 
 ## Nicht modelliert
 
 * @nicht-modelliert art2p16/abs2/satz3: Das Recht auf gerichtliche Durchsetzung verbleibt beim Arbeitnehmer: Zuständigkeitsregel ohne Rechenfolge.
-* @nicht-modelliert art2p16/abs2/satz5: Neubemessung des Arbeitslosengeldes nach dem Übergang: der Text nennt keinen Rechenweg (die Höhe steht in § 20 ff.).
 * @nicht-modelliert art2p16/abs5: Verordnungsermächtigung zur Ruhensfrist von 14 Tagen für Wirtschaftszweige: keine Verordnung gelesen, daher keine Regel.
 
 Keine Rechtsauskunft. Siehe README.
@@ -259,14 +258,44 @@ def schuldner (insolvenzEntgeltBeantragt : Bool) : Schuldner :=
 def uebergangsBetrag (verstaendigt : Bool) (vorschuss faelligeKuendigungsentschaedigung : Nat) : Nat :=
   if verstaendigt then min vorschuss faelligeKuendigungsentschaedigung else 0
 
-/-- Abs 4 Satz 1: Ruhensbeginn bei einer Ersatzleistung für Urlaubsentgelt: der Tag nach dem Ende des anspruchsbegründenden
-    Beschäftigungsverhältnisses; besteht auch Anspruch auf Kündigungsentschädigung, der Tag nach dem Ende des Zeitraums, für den
-    sie gebührt.
+/-- Die Forderung, an deren Stelle der Vorschuss gewährt wurde (Abs 2 Satz 1 und Satz 6). -/
+inductive Forderung where
+  /-- Kündigungsentschädigung. -/
+  | kuendigungsentschaedigung
+  /-- Schadenersatz nach § 25 Abs 2 IO. -/
+  | schadenersatzIO
+  /-- Schadenersatz nach § 20d AO. -/
+  | schadenersatzAO
+  deriving DecidableEq, Repr
+
+/-- Abs 2 Satz 5 und 6: Der Ruhensgrund des Abs 1, auf den bei der Neubemessung Bedacht zu nehmen ist: lit k bei Kündigungsentschädigung, lit d bei
+    Schadenersatz nach der IO, lit e bei Schadenersatz nach der AO.
+    @key art2p16/abs2/satz5, art2p16/abs2/satz6 -/
+def bedachtnahmeGrund : Forderung → Ruhensgrund
+  | .kuendigungsentschaedigung => .kuendigungsentschaedigung
+  | .schadenersatzIO => .schadenersatzIO
+  | .schadenersatzAO => .schadenersatzAO
+
+/-- Abs 2 Satz 5 und 6: Findet der Übergang statt (der Arbeitgeber ist verständigt und es geht ein Betrag über), ist der Anspruch auf Arbeitslosengeld
+    unter Bedachtnahme auf den zugehörigen Ruhensgrund neu zu bemessen. Das Ergebnis nennt diesen Grund; sonst `none`. Wie neu bemessen wird, sagt der Text
+    nicht und bleibt außerhalb des Modells.
+    @key art2p16/abs2/satz5, art2p16/abs2/satz6 -/
+def neuBemessenUnterBedachtnahme (verstaendigt : Bool) (vorschuss faelligeForderung : Nat) (f : Forderung) : Option Ruhensgrund :=
+  if 0 < uebergangsBetrag verstaendigt vorschuss faelligeForderung then some (bedachtnahmeGrund f) else none
+
+/-- Abs 4 Satz 1: Der Ruhenszeitraum beginnt „mit dem Ende“ des anspruchsbegründenden Beschäftigungsverhältnisses, bei Anspruch auf Kündigungsentschädigung mit dem
+    Ende des Zeitraums, für den sie gebührt. Der Text sagt nicht, ob der Tag des Endes schon zählt. Das Ergebnis ist das Paar aus dem frühesten (der
+    Tag des Endes) und dem spätesten möglichen Beginn (der Tag danach); `urlaubsersatzRuht` wertet daraus.
     @key art2p16/abs4/satz1 -/
-def ruhensbeginnUrlaubsersatz (beschaeftigungsEnde : Datum) (kuendigungsentschaedigungEnde : Option Datum) : Datum :=
+def ruhensbeginnUrlaubsersatz (beschaeftigungsEnde : Datum) (kuendigungsentschaedigungEnde : Option Datum) : Datum × Datum :=
   match kuendigungsentschaedigungEnde with
-  | none => Datum.folgetag beschaeftigungsEnde
-  | some ende => Datum.folgetag ende
+  | none => (beschaeftigungsEnde, Datum.folgetag beschaeftigungsEnde)
+  | some ende => (ende, Datum.folgetag ende)
+
+/-- Ob der Anspruch an einem Tag wegen der Urlaubsersatzleistung ruht (nur vom Beginn nach Abs 4 Satz 1 an): vor dem frühesten Beginn nein, ab dem
+    späteren ja, dazwischen (am Tag des Endes selbst) offen. -/
+def urlaubsersatzRuht (beginn : Datum × Datum) (tag : Datum) : Wertung :=
+  if Datum.lt tag beginn.1 then .nein else if Datum.le beginn.2 tag then .ja else .offen
 
 /-- Abs 4 Satz 3: Wird eine Urlaubsabfindung nach dem BUAG gewährt, beginnt der Ruhenszeitraum mit dem achten Tag, der auf die
     Zahlbarstellung durch die Urlaubs- und Abfertigungskasse folgt.
@@ -286,13 +315,20 @@ def ganzeTage (zaehler nenner : Nat) : Option Nat :=
 def beruecksichtigungswuerdig (imInteresseBeendigung zwingendFamiliaer : Wertung) : Wertung :=
   Wertung.oder imInteresseBeendigung zwingendFamiliaer
 
-/-- Abs 3 Satz 1: Auf Antrag ist das Ruhen nach Abs 1 lit g bei berücksichtigungswürdigen Umständen bis zu drei Monate nachzusehen;
-    hier für einen Zeitraum von `von` bis `bis`, der den Zeitraum von drei Monaten ab `von` nicht übersteigt (mehrere Zeiträume eines
-    Leistungsanspruchs sind nicht zusammengezählt).
+/-- Abs 3 Satz 1: Auf Antrag ist das Ruhen nach Abs 1 lit g bei berücksichtigungswürdigen Umständen bis zu drei Monate während eines Leistungsanspruchs
+    nachzusehen. Gegenstand ist ein Zeitraum von `von` bis `bis`; `bisherNachgesehenTage` sind die Tage, für die in demselben Leistungsanspruch schon das Ruhen
+    nachgesehen wurde. Ohne frühere Nachsicht gilt die Grenze von drei Kalendermonaten ab `von`. Mit früherer Nachsicht ist die Gesamtzahl der Tage zu vergleichen:
+    drei Monate haben 89 bis 92 Tage, bis 89 Tage ist es sicher gedeckt, über 92 Tage sicher nicht, dazwischen ist es offen.
     @key art2p16/abs3/satz1 -/
-def auslandNachsicht (antrag : Bool) (wuerdig : Wertung) (von bis : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool antrag)
-    (Wertung.und wuerdig (Wertung.ofBool (Datum.le bis (Datum.vortag (Datum.plusMonate von 3)))))
+def nachsichtImRahmen (bisherNachgesehenTage : Nat) (von bis : Datum) : Wertung :=
+  if bisherNachgesehenTage = 0 then Wertung.ofBool (Datum.le bis (Datum.vortag (Datum.plusMonate von 3)))
+  else
+    let gesamt := bisherNachgesehenTage + (Datum.toTag bis + 1 - Datum.toTag von)
+    if gesamt ≤ 89 then .ja else if 92 < gesamt then .nein else .offen
+
+/-- Abs 3 Satz 1: Die Nachsicht setzt den Antrag, berücksichtigungswürdige Umstände und die Einhaltung der Grenze von drei Monaten je Leistungsanspruch voraus. -/
+def auslandNachsicht (antrag : Bool) (wuerdig : Wertung) (bisherNachgesehenTage : Nat) (von bis : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool antrag) (Wertung.und wuerdig (nachsichtImRahmen bisherNachgesehenTage von bis))
 
 /-! ## § 17: Beginn des Anspruchs -/
 
@@ -436,14 +472,23 @@ theorem uebergang_hoechstens (v : Bool) (vorschuss faellig : Nat) :
   unfold uebergangsBetrag
   split <;> omega
 
-/-- Befund: Die Nachsicht bei Auslandsaufenthalt (Abs 3): nur mit Antrag, nur bei Würdigkeit, nur bis zum Ende der drei Monate. -/
+/-- Befund: Die Nachsicht bei Auslandsaufenthalt (Abs 3): nur mit Antrag, nur bei Würdigkeit, nur bis zum Ende der drei Monate. Frühere Nachsichten im selben
+    Leistungsanspruch zählen mit: 30 frühere Tage und 59 neue sind sicher gedeckt (89), 60 neue sind offen (90), 63 neue sicher zu viel (93). -/
 theorem nachsicht_beispiele :
-    auslandNachsicht true .ja ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .ja ∧
-    auslandNachsicht true .ja ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = .nein ∧
-    auslandNachsicht false .ja ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .nein ∧
-    auslandNachsicht true .nein ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .nein ∧
-    auslandNachsicht true .offen ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .offen ∧
-    auslandNachsicht true .offen ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = .nein := by
+    auslandNachsicht true .ja 0 ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .ja ∧
+    auslandNachsicht true .ja 0 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = .nein ∧
+    auslandNachsicht false .ja 0 ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .nein ∧
+    auslandNachsicht true .nein 0 ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .nein ∧
+    auslandNachsicht true .offen 0 ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .offen ∧
+    auslandNachsicht true .offen 0 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = .nein ∧
+    auslandNachsicht true .ja 30 ⟨2026, 3, 1⟩ ⟨2026, 4, 28⟩ = .ja ∧
+    auslandNachsicht true .ja 30 ⟨2026, 3, 1⟩ ⟨2026, 4, 29⟩ = .offen ∧
+    auslandNachsicht true .ja 30 ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ = .offen ∧
+    auslandNachsicht true .ja 30 ⟨2026, 3, 1⟩ ⟨2026, 5, 2⟩ = .nein ∧
+    auslandNachsicht true .ja 92 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .nein ∧
+    auslandNachsicht true .ja 88 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
+    auslandNachsicht true .ja 89 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    auslandNachsicht true .nein 30 ⟨2026, 3, 1⟩ ⟨2026, 4, 28⟩ = .nein := by
   decide +kernel
 
 /-- Befund: Berücksichtigungswürdig ist, was eines der beiden Merkmale erfüllt; ein feststehendes Ja schlägt offen. -/
@@ -454,14 +499,32 @@ theorem wuerdig_beispiele :
     beruecksichtigungswuerdig .offen .ja = .ja := by
   decide
 
-/-- Befund: Ruhensbeginn bei Urlaubsersatz (Abs 4): der Tag nach dem Ende, mit Kündigungsentschädigung der Tag nach deren Ende; bei der
-    Urlaubsabfindung der achte Tag nach der Zahlbarstellung. -/
+/-- Befund: Ruhensbeginn bei Urlaubsersatz (Abs 4): frühestens am Tag des Endes, spätestens am Tag danach; mit Kündigungsentschädigung gilt deren Ende. Am Tag
+    des Endes selbst ist offen, ob der Anspruch ruht. Bei der Urlaubsabfindung beginnt der Ruhenszeitraum am achten Tag nach der Zahlbarstellung. -/
 theorem ruhensbeginn_beispiele :
-    ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ none = ⟨2026, 4, 1⟩ ∧
-    ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ (some ⟨2026, 5, 15⟩) = ⟨2026, 5, 16⟩ ∧
+    ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ none = (⟨2026, 3, 31⟩, ⟨2026, 4, 1⟩) ∧
+    ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ (some ⟨2026, 5, 15⟩) = (⟨2026, 5, 15⟩, ⟨2026, 5, 16⟩) ∧
+    urlaubsersatzRuht (ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ none) ⟨2026, 3, 30⟩ = .nein ∧
+    urlaubsersatzRuht (ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ none) ⟨2026, 3, 31⟩ = .offen ∧
+    urlaubsersatzRuht (ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ none) ⟨2026, 4, 1⟩ = .ja ∧
+    urlaubsersatzRuht (ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ (some ⟨2026, 5, 15⟩)) ⟨2026, 4, 1⟩ = .nein ∧
+    urlaubsersatzRuht (ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ (some ⟨2026, 5, 15⟩)) ⟨2026, 5, 15⟩ = .offen ∧
+    urlaubsersatzRuht (ruhensbeginnUrlaubsersatz ⟨2026, 3, 31⟩ (some ⟨2026, 5, 15⟩)) ⟨2026, 5, 16⟩ = .ja ∧
     ruhensbeginnUrlaubsabfindung ⟨2026, 3, 1⟩ = ⟨2026, 3, 9⟩ ∧
     ruhensbeginnUrlaubsabfindung ⟨2026, 3, 25⟩ = ⟨2026, 4, 2⟩ := by
   decide +kernel
+
+/-- Befund: Bei Neubemessung nach dem Übergang ist auf den Ruhensgrund der Forderung Bedacht zu nehmen: lit k, lit d oder lit e; ohne Übergang (nicht
+    verständigt oder nichts gehe über) gibt es keine Neubemessung. -/
+theorem neubemessung_beispiele :
+    neuBemessenUnterBedachtnahme true 1000 5000 .kuendigungsentschaedigung = some .kuendigungsentschaedigung ∧
+    neuBemessenUnterBedachtnahme true 1000 5000 .schadenersatzIO = some .schadenersatzIO ∧
+    neuBemessenUnterBedachtnahme true 1000 5000 .schadenersatzAO = some .schadenersatzAO ∧
+    neuBemessenUnterBedachtnahme false 1000 5000 .schadenersatzAO = none ∧
+    neuBemessenUnterBedachtnahme true 0 5000 .schadenersatzAO = none ∧
+    neuBemessenUnterBedachtnahme true 1 5000 .kuendigungsentschaedigung = some .kuendigungsentschaedigung ∧
+    neuBemessenUnterBedachtnahme true 1000 0 .kuendigungsentschaedigung = none := by
+  decide
 
 /-- Befund: Tagesteile bleiben außer Betracht (Abs 4 Satz 4). -/
 theorem tagesteile_beispiele :

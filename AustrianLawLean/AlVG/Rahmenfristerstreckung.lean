@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Verlängerung der Rahmenfrist und Fortbezug (Art. 2 §§ 15 und 19 AlVG)
@@ -61,9 +62,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 15 Abs 1 und 2: Beide Absätze sprechen von „höchstens fünf Jahre“. Ob jeder Absatz seine eigene Grenze hat oder beide zusammen fünf Jahre nicht übersteigen dürfen, sagt der Text nicht; das Modell bietet beide Lesarten (`Rahmenfristerstreckung.Lesart`, `Rahmenfristerstreckung.lesarten_unterscheiden_sich`, `Rahmenfristerstreckung.gemeinsam_hoechstens_je_absatz`).
-* § 15 Abs 1: „um Zeiträume, in denen“: von welchem Tag die fünf Jahre gerechnet werden, sagt der Text nicht; das Modell rechnet vom Beginn der Rahmenfrist (Eingabe `ab`).
+* § 15 Abs 1: „um Zeiträume, in denen“: von welchem Tag die fünf Jahre gerechnet werden, sagt der Text nicht; das Modell rechnet vom Beginn der Rahmenfrist (Eingabe ab).
+* § 15 Abs 5 und 8: Auch hier ist offen, ob die fünf Jahre je Absatz oder für beide zusammen gelten; das Modell wendet dieselbe Lesart wie bei Abs 1 und 2 an (`Rahmenfristerstreckung.abs58_lesarten`).
 * § 15 Abs 7: Welche Tage „anwartschaftsbegründend“ sind, hängt von der Berechnung der Anwartschaft ab; das Modell zieht eine Eingabe (`Rahmenfristerstreckung.ohneAnwartschaftszeiten`) ab.
-* § 19 Abs 1 lit a: „gerechnet vom Tag des letzten Bezuges“. Das Modell zählt den Tag des letzten Bezugs mit (letzter Tag der Frist ist der Tag vor dem fünften Jahrestag, `Rahmenfristerstreckung.fortbezugsfrist_beispiele`); die Gegenlesart (der Tag des Jahrestags selbst) ist ebenso vertretbar.
+* § 19 Abs 1 lit a: „gerechnet vom Tag des letzten Bezuges“. Das Modell zählt den Tag des letzten Bezugs mit (letzter Tag der Frist ist der Tag vor dem fünften Jahrestag, `Rahmenfristerstreckung.fortbezugsfrist_beispiele`); die Gegenlesart (der Tag des Jahrestags selbst) ist ebenso vertretbar. Das Ende wird nach § 33 Abs 2 AVG verschoben, weil die Geltendmachung eine Handlung der Partei ist; endet die Frist an einem Samstag, Sonntag oder Feiertag, gilt der nächste Werktag (letzter Bezug am 3. 1. 2022: rechnerisches Ende Samstag, 2. 1. 2027, rechtzeitig bis Montag, 4. 1. 2027). Dass die Bestimmung hier gilt, ist eine Annahme, das AlVG sagt dazu nichts. Die Rahmenfristen des § 15 laufen rückwärts von der Geltendmachung und die Fünf-Jahres-Grenzen sind Höchstgrenzen von Zeiträumen; sie werden nicht verschoben.
 
 ## Befunde
 
@@ -72,13 +74,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Selbständige Tätigkeit: unbegrenzt mit fünf Jahren pflichtversicherter Beschäftigung davor, sonst fünf Jahre (`Rahmenfristerstreckung.selbstaendig_mit_und_ohne_vorzeit`).**
 * **Zwei Lesarten der Fünf-Jahres-Grenze (`Rahmenfristerstreckung.lesarten_unterscheiden_sich`, `Rahmenfristerstreckung.gemeinsam_hoechstens_je_absatz`).**
 * **Abzug anwartschaftsbegründender Zeiten (`Rahmenfristerstreckung.abs7_beispiele`).**
-* **Fortbezug: fünf Jahre mit beidseitigen Grenzfällen, vier Ausschlüsse (`Rahmenfristerstreckung.fortbezugsfrist_beispiele`, `Rahmenfristerstreckung.fortbezug_ausschluesse`).**
+* **Fortbezug: fünf Jahre mit beidseitigen Grenzfällen, vier Ausschlüsse (`Rahmenfristerstreckung.fortbezugsfrist_beispiele`, `Rahmenfristerstreckung.fortbezug_ausschluesse`); Lesarten bei Abs 5 und 8 (`Rahmenfristerstreckung.abs58_lesarten`).**
 
 **Annahmen:** (1) Die Zeiträume der einzelnen Tatbestände sind als Tage je Absatz bereits berechnet (und frei von Doppelzählung); die einzelnen Ziffern des Abs 1 bis 4 sind nicht nachgerechnet. (2) Die Fünf-Jahres-Grenze rechnet ab Beginn der Rahmenfrist. (3) Die Verlängerung nach § 81 Abs 8 und 10 ist Eingabe (Tage).
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 32 Mutanten, 30 gültig, 30 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Nicht mutiert: das Muster musterZeiten (Beispieldaten).
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 36 Mutanten, 33 gültig, 31 getötet, 2 überlebt, 3 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine außer fristendeAvg33 (siehe unten). Überlebende fristendeAvg33 (2), gleichwertig: der Karfreitag-Schalter (false statt true) und die Wertung der Notifikation (ja statt offen) wirken nach Regel.frei in Grundlagen/Fristende.lean nur bei der Regel art5; avg33 zählt den Karfreitag immer als freien Tag. Gezielt von Hand mutiert (Regel abgb903 statt avg33, Regel art5 statt avg33): beide getötet (Karfreitag und 24. Dezember in den Beispielen). Nicht mutiert: das Muster musterZeiten (Beispieldaten).
 
 ## Nicht modelliert
 
@@ -88,6 +90,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.AlVG.Rahmenfristerstreckung
+
+open AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.Grundlagen
 
@@ -136,7 +140,7 @@ def fuenfJahreTage (ab : Datum) : Nat := Datum.toTag (Datum.plusJahre ab 5) - Da
 
 /-- Die Gesamtverlängerung der Rahmenfrist in Tagen. Abs 1 und 2: je höchstens fünf Jahre (oder gemeinsam, je nach `Lesart`); Abs 3 und 4:
     unbeschränkt („weiters“); Abs 5 und Abs 8: unbeschränkt, wenn davor mindestens fünf Jahre pflichtversicherte Beschäftigung liegen,
-    sonst höchstens fünf Jahre; Abs 9 und 10: unbeschränkt. `ab` ist der Tag, von dem die fünf Jahre gerechnet werden (Annahme: Beginn der
+    sonst höchstens fünf Jahre (je nach `Lesart` je Absatz oder gemeinsam); Abs 9 und 10: unbeschränkt. `ab` ist der Tag, von dem die fünf Jahre gerechnet werden (Annahme: Beginn der
     Rahmenfrist).
     @key art2p15/abs1/satz1, art2p15/abs1/z1, art2p15/abs1/z2, art2p15/abs1/z3, art2p15/abs1/z4, art2p15/abs1/z5, art2p15/abs1/z6, art2p15/abs1/z7, art2p15/abs1/z8, art2p15/abs1/z9, art2p15/abs1/z10, art2p15/abs1/z11, art2p15/abs1/z12, art2p15/abs1/z13, art2p15/abs2, art2p15/abs3, art2p15/abs4, art2p15/abs5, art2p15/abs8, art2p15/abs9, art2p15/abs10 -/
 def verlaengerung (l : Lesart) (ab : Datum) (z : Zeiten) : Nat :=
@@ -146,7 +150,9 @@ def verlaengerung (l : Lesart) (ab : Datum) (z : Zeiten) : Nat :=
     | .gemeinsam => min (z.inland + z.ausland) f
   let abs58 : Nat :=
     if z.fuenfJahreBeschaeftigungDavor then z.selbstaendig + z.auslandAbkommen
-    else min z.selbstaendig f + min z.auslandAbkommen f
+    else match l with
+      | .jeAbsatz => min z.selbstaendig f + min z.auslandAbkommen f
+      | .gemeinsam => min (z.selbstaendig + z.auslandAbkommen) f
   abs12 + z.krankheitInland + z.krankheitAusland + abs58 + z.oeffentlicheFunktion + z.ausland10
 
 /-! ## § 19: Fortbezug -/
@@ -157,13 +163,19 @@ def verlaengerung (l : Lesart) (ab : Datum) (z : Zeiten) : Nat :=
 def fortbezugsfristEnde (letzterBezug : Datum) (verlaengerungTage : Nat) : Datum :=
   Datum.plusTage (Datum.vortag (Datum.plusJahre letzterBezug 5)) verlaengerungTage
 
+/-- Das nach § 33 Abs 2 AVG verschobene Ende einer Frist: fällt der letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
+    endet die Frist am nächsten Werktag. -/
+def fristendeAvg33 (rechnerisch : Datum) : Datum :=
+  Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
 /-- § 19: Fortbezug des Arbeitslosengeldes für die restliche zulässige Bezugsdauer: innerhalb der Frist geltend gemacht (Abs 1 lit a),
     übrige Voraussetzungen außer der Anwartschaft erfüllt (lit b); nicht, wenn die Voraussetzungen einer neuen Anwartschaft erfüllt sind
-    (Abs 2); nicht nach Bezug von Karenzgeld, außer das Kind ist gestorben (Abs 3).
+    (Abs 2); nicht nach Bezug von Karenzgeld, außer das Kind ist gestorben (Abs 3). Die Frist ist eine Frist für die Geltendmachung (eine Handlung der
+    Partei) und wird nach § 33 Abs 2 AVG verschoben; `fortbezugsfristEnde` ist das rechnerische Ende.
     @key art2p19/abs1/satz1, art2p19/abs1/litb, art2p19/abs2, art2p19/abs3 -/
 def fortbezug (letzterBezug geltendmachung : Datum) (verlaengerungTage : Nat) (uebrigeVoraussetzungen neueAnwartschaft
     karenzgeldBezogen kindGestorben : Bool) : Bool :=
-  Datum.le geltendmachung (fortbezugsfristEnde letzterBezug verlaengerungTage) && uebrigeVoraussetzungen &&
+  Datum.le geltendmachung (fristendeAvg33 (fortbezugsfristEnde letzterBezug verlaengerungTage)) && uebrigeVoraussetzungen &&
     !neueAnwartschaft && (!karenzgeldBezogen || kindGestorben)
 
 /-! ## Sätze -/
@@ -211,7 +223,15 @@ theorem lesarten_unterscheiden_sich :
 theorem gemeinsam_hoechstens_je_absatz (ab : Datum) (z : Zeiten) :
     verlaengerung .gemeinsam ab z ≤ verlaengerung .jeAbsatz ab z := by
   simp only [verlaengerung]
-  omega
+  by_cases h : z.fuenfJahreBeschaeftigungDavor = true <;> simp only [h, ite_true, ite_false, Bool.false_eq_true] <;> omega
+
+/-- Befund (Lesarten bei Abs 5 und 8): Ohne fünf Jahre Beschäftigung davor sind selbständige Tätigkeit und Auslandszeiten nach Abkommen je Absatz bis zu zehn Jahre,
+    gemeinsam nur fünf. Mit den fünf Jahren davor sind beide Lesarten gleich unbegrenzt. -/
+theorem abs58_lesarten :
+    verlaengerung .jeAbsatz ⟨2025, 1, 1⟩ { musterZeiten with inland := 0, selbstaendig := 2000, auslandAbkommen := 2000 } = 3652 ∧
+    verlaengerung .gemeinsam ⟨2025, 1, 1⟩ { musterZeiten with inland := 0, selbstaendig := 2000, auslandAbkommen := 2000 } = 1826 ∧
+    verlaengerung .gemeinsam ⟨2025, 1, 1⟩ { musterZeiten with inland := 0, selbstaendig := 2000, auslandAbkommen := 2000, fuenfJahreBeschaeftigungDavor := true } = 4000 := by
+  decide +kernel
 
 /-- Befund (Abs 7): Schon anwartschaftsbegründende Tage werden abgezogen, ohne unter null zu fallen. -/
 theorem abs7_beispiele :
@@ -222,7 +242,14 @@ theorem abs7_beispiele :
 theorem fortbezugsfrist_beispiele :
     fortbezugsfristEnde ⟨2020, 3, 15⟩ 0 = ⟨2025, 3, 14⟩ ∧ fortbezugsfristEnde ⟨2020, 3, 15⟩ 10 = ⟨2025, 3, 24⟩ ∧
     fortbezug ⟨2020, 3, 15⟩ ⟨2025, 3, 14⟩ 0 true false false false = true ∧
-    fortbezug ⟨2020, 3, 15⟩ ⟨2025, 3, 15⟩ 0 true false false false = false := by
+    fortbezug ⟨2020, 3, 15⟩ ⟨2025, 3, 15⟩ 0 true false false false = false ∧
+    fortbezugsfristEnde ⟨2022, 1, 3⟩ 0 = ⟨2027, 1, 2⟩ ∧
+    fortbezug ⟨2022, 1, 3⟩ ⟨2027, 1, 4⟩ 0 true false false false = true ∧
+    fortbezug ⟨2022, 1, 3⟩ ⟨2027, 1, 5⟩ 0 true false false false = false ∧
+    fortbezug ⟨2021, 12, 25⟩ ⟨2026, 12, 28⟩ 0 true false false false = true ∧
+    fortbezug ⟨2021, 12, 25⟩ ⟨2026, 12, 29⟩ 0 true false false false = false ∧
+    fortbezug ⟨2022, 3, 27⟩ ⟨2027, 3, 30⟩ 0 true false false false = true ∧
+    fortbezug ⟨2022, 3, 27⟩ ⟨2027, 3, 31⟩ 0 true false false false = false := by
   decide +kernel
 
 /-- Befund (Abs 1 lit b, Abs 2, Abs 3): Ohne übrige Voraussetzungen, mit neuer Anwartschaft oder nach Karenzgeld (außer das Kind ist
