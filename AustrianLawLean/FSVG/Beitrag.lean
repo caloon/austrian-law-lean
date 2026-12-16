@@ -42,12 +42,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH, Abfragen `ris.py judikatur "FSVG §6"` und `"FSVG §8"` (jeweils Vwgh): 0 Treffer, also keine Entscheidung zu diesen
 Paragraphen. `"FSVG §7"` (Vwgh): ein Rechtssatz.
-* **VwGH 24. 4. 2014, 2013/08/0264** (ECLI:AT:VWGH:2014:2013080264.X01), Rechtssatz: „Die Bemessung der Beitragsgrundlagen auf
+* **VwGH 24. 4. 2014, 2013/08/0264** (ECLI:AT:VWGH:2014:2013080264.X01), Rechtssatz: »Die Bemessung der Beitragsgrundlagen auf
   Grund einer Pflichtversicherung nach § 2 Abs. 1 Z 1 GSVG (Gewerbeberechtigung für das technische Zeichnen) und der
   Beitragsgrundlagen auf Grund einer Pflichtversicherung nach § 2 Abs. 1 Z 3 FSVG (Mitgliedschaft in der Architekten- und
   Ingenieurkonsulentenkammer) hat grundsätzlich unabhängig voneinander zu erfolgen (Mehrfachversicherung), wobei allerdings in § 7
   FSVG eine dem Verhältnis der Einkünfte aus der Pflichtversicherung in der Pensionsversicherung nach § 2 FSVG zu den
-  Gesamteinkünften proportionale Deckelung der Beitragsgrundlage nach dem FSVG vorgesehen ist.“ Das stützt die Lesart in Annahme 3
+  Gesamteinkünften proportionale Deckelung der Beitragsgrundlage nach dem FSVG vorgesehen ist.« Das stützt die Lesart in Annahme 3
   (Verhältnis der Einkünfte, nicht der Beitragsgrundlagen); über Rundung sagt der Rechtssatz nichts.
 
 ## Spannungen
@@ -56,8 +56,10 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
 
 ## Befunde
 
-* **Ärzte tragen 20 Prozent selbst, gewerblich Selbständige 18,5 Prozent (`selbst_hoeher_als_gsvg`):** Beide Gesamtsätze sind 22,8
-  Prozent (`gesamt_gleich_gsvg`), aber § 8 FSVG gibt dem Bund nur 2,8 Prozent, § 27 Abs 2 GSVG 4,3 Prozent (`bund_niedriger_als_gsvg`).
+* **Pensionsversicherung nach FSVG: Die Pflichtversicherten tragen 20 statt 18,5 Prozent selbst (Modell, ohne Pflegefall nach
+  § 33 Abs 9 GSVG; `selbst_mindestens_gsvg`):** Das FSVG gilt nur für die Berufsgruppen des § 2 (Apotheker, Patentanwälte,
+  Ziviltechniker, Ärzte, Zahnärzte; siehe `FSVG.Pflichtversicherung`), nicht für andere freie Berufe. Beide Gesamtsätze sind 22,8
+  Prozent (`gesamt_gleich_gsvg`), aber § 8 FSVG gibt dem Bund nur 2,8 Prozent, § 27 Abs 2 GSVG 4,3 Prozent (`bund_nie_mehr_als_gsvg`).
   Auf die Höchstbeitragsgrundlage 2026 von 8 085 Euro im Monat zahlen die Pflichtversicherten nach dem FSVG 1 617 Euro, nach dem
   GSVG 1 495,72 Euro (`hbg2026_beispiel`).
 * **Zahlen die Teile mehr als das Ganze? Nie (`teile_nie_mehr_als_ganzes`):** Für die Zweiteilung (Versicherte und Bund, bis 2026 und ab 2027
@@ -68,7 +70,7 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
 * **Ab 2027 zahlen die Pflichtversicherten nach § 27 Abs 6 GSVG 11,01 Prozent, 8,99 Prozent kommen aus Mitteln der
   Pensionsversicherung (`abs6_2027_summe`):** zusammen weiter 20 Prozent. Nach dem GSVG sind es 10,18 und 8,32 Prozent (Prozentsätze
   des Wortlauts, nicht Gegenstand des Satzes); bewiesen ist nur, dass die Personen nach dem FSVG nie weniger zahlen
-  (`abs6_2027_hoeher_als_gsvg`, schwache Ungleichung; die Differenz von 0,83 Prozentpunkten ist hier nicht bewiesen).
+  (`abs6_2027_mindestens_gsvg`, schwache Ungleichung; die Differenz von 0,83 Prozentpunkten ist hier nicht bewiesen).
 * **Zusammentreffen mit gewerblicher Pflichtversicherung (`bglPv_hoechstens_hoechst`, `anteile_summe_hoechstens_hoechst`):** Die
   Beitragsgrundlage nach dem FSVG ist nie höher als die Höchstbeitragsgrundlage (wenn die Beitragsgrundlage der freiberuflichen
   Tätigkeit allein sie nicht übersteigt), und die zwei Anteile zusammen überschreiten sie nicht. Beispiel: Höchstbeitragsgrundlage 2026, Einkünfte 6 000 und 4 000 Euro im Monat: Anteil nach dem FSVG 4 851 Euro
@@ -100,7 +102,7 @@ nach dem Regelpensionsalter) sind Eingabe (`abs6`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 8 FSVG (beide Fassungen von § 8), VwGH 2013/08/0264 | `selbst_hoeher_als_gsvg`, `anteile_summe_hoechstens_hoechst`, `teile_nie_mehr_als_ganzes`
+-- Modultabelle: §§ 6, 7, 8 FSVG (beide Fassungen von § 8), VwGH 2013/08/0264 | `selbst_mindestens_gsvg`, `anteile_summe_hoechstens_hoechst`, `teile_nie_mehr_als_ganzes`
 
 namespace AustrianLawLean.FSVG.Beitrag
 
@@ -156,14 +158,14 @@ theorem gesamt_gleich_gsvg : pvGesamt = GSVG.Beitrag.pvGesamt := by decide
 
 /-- Befund: Die Pflichtversicherten zahlen nach dem FSVG nie weniger als nach dem GSVG: 20 % statt 18,5 % (für jede
     Beitragsgrundlage, ohne Pflegefall nach § 33 Abs 9 GSVG). -/
-theorem selbst_hoeher_als_gsvg (bgl : Nat) :
+theorem selbst_mindestens_gsvg (bgl : Nat) :
     GSVG.Beitrag.beitrag bgl GSVG.Beitrag.pvSelbst ≤ (teile2026 false bgl).versicherte := by
   simp only [teile2026, Bool.false_eq_true, ↓reduceIte, GSVG.Beitrag.pvSelbst, beitrag, GSVG.Beitrag.beitrag, pvVersicherte]
   simp only [ASVG.Beitragsgrundlage.beitrag]
   omega
 
 /-- Befund: Der Bund trägt nach dem FSVG nie mehr als nach dem GSVG: 2,8 % statt 4,3 % (für jede Beitragsgrundlage, ohne Pflegefall nach § 33 Abs 9 GSVG; mit Pflegefall trägt der Bund alles). -/
-theorem bund_niedriger_als_gsvg (bgl : Nat) :
+theorem bund_nie_mehr_als_gsvg (bgl : Nat) :
     (teile2026 false bgl).bund ≤ GSVG.Beitrag.beitrag bgl GSVG.Beitrag.pvBund := by
   simp only [teile2026, Bool.false_eq_true, ↓reduceIte, GSVG.Beitrag.pvBund, beitrag, GSVG.Beitrag.beitrag, pvBund]
   simp only [ASVG.Beitragsgrundlage.beitrag]
@@ -193,7 +195,7 @@ theorem hbg2026_beispiel :
     teile2026 false GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨161700, 0, 22638⟩ ∧
     (GSVG.Beitrag.pvPerson2026 false GSVG.Beitragsgrundlage.hbgMonat2026).selbst = 149572 := by decide
 
-/-- Beispiel zu `selbst_hoeher_als_gsvg` auf der Mindestbeitragsgrundlage 2026 (551,10 Euro): 110,22 gegenüber 101,95 Euro. -/
+/-- Beispiel zu `selbst_mindestens_gsvg` auf der Mindestbeitragsgrundlage 2026 (551,10 Euro): 110,22 gegenüber 101,95 Euro. -/
 example : (teile2026 false GSVG.Beitragsgrundlage.mindest2026).versicherte = 11022 ∧
     GSVG.Beitrag.beitrag GSVG.Beitragsgrundlage.mindest2026 GSVG.Beitrag.pvSelbst = 10195 := by decide
 
@@ -215,7 +217,7 @@ example : teile2027 false true GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨89015, 7
 
 /-- Befund: In den Fällen des § 27 Abs 6 GSVG zahlt die Person ab 2027 nach dem FSVG nie weniger als nach dem GSVG
     (11,01 % statt 10,18 %; ohne Pflegefall nach § 33 Abs 9 GSVG). -/
-theorem abs6_2027_hoeher_als_gsvg (bgl : Nat) :
+theorem abs6_2027_mindestens_gsvg (bgl : Nat) :
     (GSVG.Beitrag.pvPerson2027 true bgl).selbst ≤ (teile2027 false true bgl).versicherte := by
   simp only [teile2027, GSVG.Beitrag.pvPerson2027, GSVG.Beitrag.beitrag, beitrag, ASVG.Beitragsgrundlage.beitrag]
   simp

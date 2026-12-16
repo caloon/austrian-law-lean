@@ -43,21 +43,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "FSVG §2" --gericht Vwgh --text` (35 Treffer, die ersten zehn gesehen) und `--gericht Justiz`
+Abfrage `ris.py judikatur "FSVG §2" --gericht Vwgh --text` (35 Treffer; im Review alle 35 mit Text geladen, die Rechtssätze
+von Hand nur im Anfang durchgesehen, keiner davon widerspricht den Aussagen des Modells erkennbar; darunter die vier unten
+verwendeten) sowie `"FSVG §5"` (13 Treffer, daraus die zwei unter „Nicht modelliert“ genannten) und `--gericht Justiz`
 (1 Treffer, RS0058895, zum früheren ASVG-Verweis, hier nicht verwendet). Die Aussagen stehen im Wortlaut der Rechtssätze:
-* **VwGH 4. 5. 2017, Ro 2014/08/0060** (ECLI:AT:VWGH:2017:RO2014080060.J01), Rechtssatz: „§ 5 Z 2 FSVG bezieht sich zwar auf
+* **VwGH 4. 5. 2017, Ro 2014/08/0060** (ECLI:AT:VWGH:2017:RO2014080060.J01), Rechtssatz: »§ 5 Z 2 FSVG bezieht sich zwar auf
   die in § 2 Abs. 1 Z 1 und Z 2 sowie Abs. 2 FSVG angeführten Berufsgruppen, nicht jedoch auf Ziviltechniker im Sinn des § 2
   Abs. 1 Z 3 FSVG. Diese sind daher nicht gemäß § 5 Z 2 FSVG von der Pflichtversicherung in der Pensionsversicherung
-  ausgenommen.“ Das Modell folgt dem (`pv_ziviltechniker_oeffDienst_egal`); der Wortlaut von § 5 Z 2 sagt dasselbe, die
+  ausgenommen.« Das Modell folgt dem (`pv_ziviltechniker_oeffDienst_egal`); der Wortlaut von § 5 Z 2 sagt dasselbe, die
   Entscheidung schließt die Analogie aus (RS ECLI:AT:VWGH:2017:RO2014080060.J02).
-* **VwGH 13. 8. 2003, 2000/08/0140** (ECLI:AT:VWGH:2003:2000080140.X01), Rechtssatz: „Die Prämisse, dass § 5 Z. 2 FSVG auf den Bezug
+* **VwGH 13. 8. 2003, 2000/08/0140** (ECLI:AT:VWGH:2003:2000080140.X01), Rechtssatz: »Die Prämisse, dass § 5 Z. 2 FSVG auf den Bezug
   einer "Beamtenpension" abstelle, trifft nicht zu. Der Gesetzgeber ging vielmehr davon aus, dass es privatrechtliche
-  Dienstverhältnisse zu Gebietskörperschaften gibt, aus denen ein Anspruch auf einen Ruhe- und Versorgungsgenuss entsteht […].“ Das
+  Dienstverhältnisse zu Gebietskörperschaften gibt, aus denen ein Anspruch auf einen Ruhe- und Versorgungsgenuss entsteht […].« Das
   Modell verlangt deshalb für die Ausnahme nur das Dienstverhältnis mit Anwartschaft auf Ruhe- und Versorgungsgenuss
   (`oeffDienst`), nicht ein öffentlich-rechtliches.
-* **VwGH 2. 6. 2022, Ra 2022/08/0069** (ECLI:AT:VWGH:2022:RA2022080069.L01), Rechtssatz: „Auf Wohnsitzärzte wird in § 2 Abs. 2
+* **VwGH 2. 6. 2022, Ra 2022/08/0069** (ECLI:AT:VWGH:2022:RA2022080069.L01), Rechtssatz: »Auf Wohnsitzärzte wird in § 2 Abs. 2
   Z 1 FSVG explizit Bedacht genommen, indem sie aus der Pflichtversicherung nach dem FSVG ausgenommen werden, was den
-  Anwendungsbereich des Pflichtversicherungstatbestandes nach § 2 Abs. 1 Z 4 GSVG 1978 eröffnet.“ Das Modell sagt für den
+  Anwendungsbereich des Pflichtversicherungstatbestandes nach § 2 Abs. 1 Z 4 GSVG 1978 eröffnet.« Das Modell sagt für den
   Wohnsitzarzt nur, dass er nach dem FSVG nicht pflichtversichert ist (`wohnsitzarzt_nicht_fsvg`); die Pflicht nach dem GSVG ist nicht
   modelliert.
 * **VwGH 7. 10. 2015, Ro 2015/08/0021** (ECLI:AT:VWGH:2015:RO2015080021.J01), Stammrechtssatz: Wer mehreren Berufsgruppen
@@ -97,6 +99,13 @@ die erste nach der Reihenfolge der Ziffern; ob eine Ausnahme zutrifft, ändert d
 
 * Beginn und Ende der Pflichtversicherung (§ 6, siehe `FSVG.Beitrag`), Beitragsgrundlage und Beitrag (§§ 3, 7, 8, ebenda).
 * Das Zusammentreffen mit anderen Pflichtversicherungen (GSVG, ASVG), die Pflichtversicherung der Wohnsitzärzte nach dem GSVG.
+* Ob ein Dienstverhältnis zum öffentlichen Dienst eines anderen EU-Mitgliedstaats die Ausnahme nach § 5 Z 2 begründet (Eingabe
+  `oeffDienst`; VwGH 98/08/0059, ECLI:AT:VWGH:1998:1998080059.X01, Rechtssatz: »§ 5 Z 2 FSVG ist gemeinschaftskonform dahin
+  auszulegen, daß die darin vorgesehene Ausnahme von der Pflichtversicherung bei Vorliegen aller übrigen Voraussetzungen auch auf
+  Angehörige des öffentlichen Dienstes eines Mitgliedstaates der Europäischen Union anzuwenden ist […].«).
+* Was ein »Ruhegenuss« im Sinn des § 5 Z 2 ist: nur Pensionsleistungen auf Grund dienst- und pensionsrechtlicher Vorschriften mit Grund in
+  einem Dienstverhältnis zu den im Gesetz genannten Dienstgebern, nicht jede Pension (VwGH 7. 8. 2002, 99/08/0068,
+  ECLI:AT:VWGH:2002:1999080068.X02); das Modell nimmt das Feld `oeffDienst` als gegebene Tatsache.
 * § 33 Abs 4 FSVG (Ausnahme für Ziviltechniker mit Eigenpension nach dem Statut der Wohlfahrtseinrichtungen am 1. Jänner 2013) und
   die übrigen Übergangsbestimmungen (§§ 25, 33, Art. II der Novellen).
 * Die Krankenversicherung: § 2 begründet nach seinem Wortlaut keine Krankenversicherung, obwohl § 5a und § 6 von ihr sprechen; das
@@ -147,7 +156,10 @@ structure Lage where
   /-- § 5 Z 1: Nichtausübung der freiberuflichen Tätigkeit (Schließung der Ordination) wurde der Kammer angezeigt. -/
   ordinationGeschlossen : Bool
   /-- § 5 Z 2: Dienstverhältnis zu einer öffentlich-rechtlichen Körperschaft (oder deren Betrieben und so weiter) mit
-      Anwartschaft auf Ruhe- und Versorgungsgenuss oder Bezug eines Ruhegenusses. -/
+      Anwartschaft auf Ruhe- und Versorgungsgenuss oder Bezug eines Ruhegenusses
+      Das Dienstverhältnis kann auch eines zum öffentlichen Dienst eines anderen EU-Mitgliedstaats sein (VwGH 8. 9. 1998,
+      98/08/0059, ECLI:AT:VWGH:1998:1998080059.X01: die Ausnahme ist gemeinschaftskonform auch auf dessen Angehörige anzuwenden;
+      hier nicht gesondert modelliert, das Feld sagt nur, ob die Ausnahmevoraussetzung vorliegt). -/
   oeffDienst : Bool
   /-- § 5 Z 3, § 5b: Angehörige der Orden und Kongregationen der Katholischen Kirche oder der Anstalten der Evangelischen
       Diakonie. -/
@@ -342,7 +354,9 @@ example : ausnahmePv { musterAerztinLandesdienst with freiberuflich := .offen } 
     pv { musterAerztinLandesdienst with freiberuflich := .offen } = .nichtVersichert := by
   decide
 
-/-- Die Ausnahmen des § 5 im Einzelnen (jede Ziffer wird erreicht, Z 1 nur für Ärzte, Z 4 nur für Ziviltechniker). -/
+/-- Die Ausnahmen des § 5 im Einzelnen: die Ausnahme nach § 5 Z 1 (Schließung der Ordination) gibt es nur für Ärzte und Zahnärzte,
+    die nach § 5 Z 3 (Orden) für jede Gruppe, die nach § 5 Z 4 (Ruhen der Berufsbefugnis) nur für Ziviltechniker; die nach § 5 Z 2 zeigt
+    das Beispiel davor. -/
 example :
     ausnahmePv { musterAerztin with ordinationGeschlossen := true } = some .z1Ordination ∧
     ausnahmePv { musterApotheker with ordinationGeschlossen := true } = none ∧

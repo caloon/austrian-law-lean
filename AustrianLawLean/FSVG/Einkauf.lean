@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Freiberuflichen-
 10008423: § 20 (`NOR40210494`).
 
 Zitate:
-* **§ 20 Abs 1 Satz 1 und 4 (Ausschlussgründe Z 1 bis 3) bis 7 FSVG:** „Personen, die im Zeitpunkt des Inkrafttretens einer Verordnung nach § 2 Abs. 2 die
+* **§ 20 Abs 1 Satz 1 und 4 (Ausschlussgründe Z 1 bis 3) FSVG:** „Personen, die im Zeitpunkt des Inkrafttretens einer Verordnung nach § 2 Abs. 2 die
   Voraussetzungen für den Eintritt der Pflichtversicherung in der Pensionsversicherung erfüllen, können auf Antrag nach Maßgabe
   der Bestimmungen der Abs. 2 bis 13 für die nach dem 31. Dezember 1957 und vor dem Zeitpunkt ihrer Einbeziehung gelegenen Zeiten
   durch Entrichtung von Beiträgen für den eigenen Versicherungsverlauf wirksame Versicherungszeiten einkaufen.“ […] „Ausgeschlossen
@@ -57,7 +57,7 @@ Keine aus Rechtsprechung oder Materialien belegt.
 ## Befunde
 
 * **Der Grundbetrag des Einkaufs nach Abs 5 ist Monate mal Monatsbetrag, für Männer und Frauen verschieden
-  (`einkaufssumme_beispiel`, `frauen_billiger`):** 120 Monate ergeben für einen Mann 10 264,80 Euro, für eine Frau 7 185,60 Euro.
+  (`einkaufssumme_beispiel`, `frauen_nie_teurer`):** 120 Monate ergeben für einen Mann 10 264,80 Euro, für eine Frau 7 185,60 Euro.
   Das ist nicht der zu zahlende Betrag: Nach Abs 8 erhöhen sich Beiträge, die nach dem 31. Dezember 1979 entrichtet werden, in jedem
   Kalenderjahr um 8,5 v. H.; diese Erhöhung ist nicht modelliert (Annahme 2).
 * **Härtefall (`haerte_zulaessig_gdw`, ausgewiesen als Entfaltung; Grenzen beidseitig in `haerte_grenze`):** Der herabgesetzte Monatsbetrag ist genau dann zulässig, wenn er höchstens der Betrag nach
@@ -118,7 +118,7 @@ theorem einkaufssumme_beispiel :
     einkaufssumme .mann 120 = 1026480 ∧ einkaufssumme .frau 120 = 718560 := by decide
 
 /-- Befund: Für jede Monatszahl kostet der Einkauf eine Frau höchstens so viel wie einen Mann (Beträge nach Abs 5). -/
-theorem frauen_billiger (monate : Nat) : einkaufssumme .frau monate ≤ einkaufssumme .mann monate := by
+theorem frauen_nie_teurer (monate : Nat) : einkaufssumme .frau monate ≤ einkaufssumme .mann monate := by
   simp only [einkaufssumme, monatsbetrag]
   exact Nat.mul_le_mul_left _ (by decide)
 
@@ -217,6 +217,7 @@ theorem verzug_grenze : bewilligungErloschen 2 = false ∧ bewilligungErloschen 
     Einlangen an einem Monatsersten ist es der nächste. -/
 def neufeststellungAb (einlangen : Datum) : Datum := FSVG.Beitrag.folgemonatserster einlangen
 
+/-- Beispiele zu `neufeststellungAb`: Einlangen am Monatsersten, am Monatsletzten und im Dezember. -/
 theorem neufeststellung_beispiele :
     neufeststellungAb ⟨2027, 3, 1⟩ = ⟨2027, 4, 1⟩ ∧ neufeststellungAb ⟨2027, 3, 31⟩ = ⟨2027, 4, 1⟩ ∧
     neufeststellungAb ⟨2027, 12, 15⟩ = ⟨2028, 1, 1⟩ := by decide

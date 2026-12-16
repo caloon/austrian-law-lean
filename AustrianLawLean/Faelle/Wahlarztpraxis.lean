@@ -38,7 +38,7 @@ RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 5, 6, 8 FSVG | `aerztin_beginn`, `ziviltechniker_nicht_ausgenommen`
+-- Modultabelle: Fall: Wahlarztpraxis neben dem Landesdienst (FSVG) | `aerztin_landesdienst`, `ziviltechniker_nicht_ausgenommen`, `aerztin_beginn`, `aerztin_beitrag`
 
 namespace AustrianLawLean.Faelle.Wahlarztpraxis
 
@@ -56,8 +56,10 @@ def zt : Lage :=
   { gruppe := .ziviltechniker, kammermitglied := true, dentist := false, wohnsitzarzt := false, abs2a := false,
     alter := 41, ordinationGeschlossen := false, oeffDienst := true, orden := false, ruhenBerufsbefugnis := false }
 
+/-- Während des Landesdienstes ist die Ärztin in der Pensionsversicherung nicht, in der Unfallversicherung aber pflichtversichert. -/
 theorem aerztin_landesdienst : pv aerztin = .nichtVersichert ∧ uv aerztin = .pflichtversichert := by decide
 
+/-- Der Ziviltechniker im Landesdienst ist trotz Ruhegenussanwartschaft pensionsversichert; für ihn gibt es keine Ausnahme nach § 5. -/
 theorem ziviltechniker_nicht_ausgenommen : pv zt = .pflichtversichert ∧ ausnahmePv zt = none := by decide
 
 /-- Nach dem Ausscheiden aus dem Landesdienst am 15. Mai 2027 ist die Ärztin in der Pensionsversicherung pflichtversichert, und die
@@ -65,6 +67,8 @@ theorem ziviltechniker_nicht_ausgenommen : pv zt = .pflichtversichert ∧ ausnah
 theorem aerztin_beginn :
     pv { aerztin with oeffDienst := false } = .pflichtversichert ∧ beginnZ3 ⟨2027, 5, 15⟩ = ⟨2027, 6, 1⟩ := by decide
 
+/-- Auf 6 000 Euro (§ 8, ab 2027, ohne die Maßgabe nach § 27 Abs 6 GSVG): 1 200,00 Euro trägt die Ärztin, nichts die Pensionsversicherung,
+    168,00 Euro der Bund. -/
 theorem aerztin_beitrag : teile2027 false false 600000 = ⟨120000, 0, 16800⟩ := by decide
 
 end AustrianLawLean.Faelle.Wahlarztpraxis
