@@ -121,8 +121,9 @@ EOF
   tar --exclude=./.git --exclude=./.lake --exclude=./paket --exclude=./.ris-cache --exclude=./.richtlinien-cache --exclude=./.claude --exclude=./NegativeControls \
       -cf - . | tar -xf - -C "$K"
   W="AustrianLawLean/Grundlagen/Wertung.lean"
+  G="AustrianLawLean/GebG/Eingaben.lean"
   R="quellen/richtlinien/bmf-findok.json"
-  zurueck() { cp "$WURZEL/$W" "$K/$W"; cp "$WURZEL/$R" "$K/$R"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean" "$K/stand.json"
+  zurueck() { cp "$WURZEL/$W" "$K/$W"; cp "$WURZEL/$G" "$K/$G"; cp "$WURZEL/$R" "$K/$R"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean" "$K/stand.json"
               rm -rf "$K/stand"; cp -r "$WURZEL/stand" "$K/stand"; }
 
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
@@ -176,6 +177,10 @@ EOF2
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "kernlogik.py: neue Bool := true-Voreinstellung" "neue stille \`Bool := true/false\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
 
+  printf '\nstructure NegativeKontrolle where\n  flag : Option Bool := none\n' >> "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "kernlogik.py: neue Option Bool := none" "neue stille \`Option … := none\`-Voreinstellung" "$?" "$TMP/aus.txt"; zurueck
+
   printf '\n-- zitiert EStR 2000 Rz 9999\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "richtlinien_gate.py: Fundstelle ohne Register" "zitierte Richtlinienstelle EStR 2000 Rz 9999 fehlt in quellen/richtlinien/" "$?" "$TMP/aus.txt"; zurueck
@@ -187,6 +192,10 @@ EOF2
   printf '\ndef negativeStelle : Richtlinie.Stelle where\n  id := "bmf-findok/estr-2000/rz-6639"\n  richtlinie := "EStR 2000"\n  rz := "6639"\n  fassung := ⟨2026, 4, 21⟩\n  abgerufen := ⟨2020, 1, 1⟩\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "richtlinien_gate.py: Stelle weicht vom Register ab" "abgerufen ist '2020-01-01', das Register hat" "$?" "$TMP/aus.txt"; zurueck
+
+  sed -i 's/Die einfache Eingabengebühr beträgt 14,30 Euro/Die einfache Eingabengebühr beträgt 14,40 Euro/' "$K/$G"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "richtlinien_gate.py: verfälschtes Richtlinienzitat" "Richtlinienzitat weicht vom Register ab (GebR 2025 Rz 440)" "$?" "$TMP/aus.txt"; zurueck
 
   # 2c. Verweis ins Leere: Bau der Webseite wie in verify/check_links.sh, mit einem Namen in Code-Schrift, den es nicht gibt.
   timeout 300 tools/begrenzt.sh lake env lean --run verify/ApiIndex.lean > "$TMP/api-index.tsv" 2> "$TMP/aus.txt"

@@ -487,6 +487,7 @@ import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
+import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauRG.Bestellung
 import AustrianLawLean.BauRG.Erloeschen
 import AustrianLawLean.BauRG.Wert

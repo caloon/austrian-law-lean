@@ -27,6 +27,11 @@ import zitate  # noqa: E402
 BESTAND = ROOT / "verify" / "zitate_bestand.json"
 
 
+def _normen(nummern: set[str]) -> set[str]:
+    """Nur NOR-/L??-Nummern: fehlt deren Text, wird die Datei übersprungen (fehlende RS/ECLI/JJx-Texte nur vermerkt)."""
+    return {n for n in nummern if n.startswith(("NOR", "L"))}
+
+
 def zaehlen() -> tuple[dict[str, int], dict[str, str], int]:
     zitate.OFFLINE = True
     zahlen: dict[str, int] = {}
@@ -34,11 +39,11 @@ def zaehlen() -> tuple[dict[str, int], dict[str, str], int]:
     uebersprungen = 0
     for f in sorted((ROOT / "AustrianLawLean").rglob("*.lean")):
         rel = f.relative_to(ROOT).as_posix()
-        vorher = len(zitate.NICHT_PRUEFBAR)
+        vorher = len(_normen(zitate.NICHT_PRUEFBAR))
         puffer = io.StringIO()
         with contextlib.redirect_stdout(puffer):
             n = zitate.pruefen(Path(rel))
-        if len(zitate.NICHT_PRUEFBAR) > vorher:
+        if len(_normen(zitate.NICHT_PRUEFBAR)) > vorher:
             uebersprungen += 1
         if n:
             zahlen[rel] = n
