@@ -131,6 +131,8 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 EKPG, §§ 2 bis 16 EKPUV, OGH RS0130213, RS0133739 | `schwangere_fenster_getrennt`, `fuenf_plus_fuenf`, `geburt_vor_fenster_entscheidet`, `schwangereGenuegt_monoton`
+
 namespace AustrianLawLean.EKPG.Untersuchungsprogramm
 
 open AustrianLawLean.Grundlagen

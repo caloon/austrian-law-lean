@@ -37,6 +37,8 @@ daran selbst wahrnehmen?
 Die Namen sind erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Schwangerschaft spät bemerkt, Frühgeburt, Kinderbetreuungsgeld | `fall_voraussetzung`, `fall_abzug`
+
 namespace AustrianLawLean.Faelle.ElternKindPass
 
 open AustrianLawLean.Grundlagen

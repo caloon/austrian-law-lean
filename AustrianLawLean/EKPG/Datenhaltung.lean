@@ -99,6 +99,8 @@ gesondert abgefragt; das Modul trifft dazu keine Aussage über den ABGB-Begriff 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 5, 7, 9, 12, 13 EKPG | `kind_ekp_offen_bis_zur_fuenften`, `fonds_vollstaendig_nur_aerztlich_gruppe3`, `kind_nur_eekp_zwei_wege`, `feststellung_geht_vor`
+
 namespace AustrianLawLean.EKPG.Datenhaltung
 
 open AustrianLawLean.Grundlagen
