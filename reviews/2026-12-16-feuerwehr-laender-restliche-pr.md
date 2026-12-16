@@ -3,7 +3,7 @@ Gegenprüfung durch ein Claude-Modell (Gemini nicht verfügbar)
 # Review: Landes-Feuerwehrgesetze OÖ, Stmk, NÖ, Ktn, Vbg (zweite, unabhängige Prüfung)
 
 Geprüft: `AustrianLawLean/{OoeFwG,StmkFwG,NOeFwG,KtnFwG,VbgFwG}/Dienstpflicht.lean` und `AustrianLawLean/Fragen/FeuerwehrLaender.lean`
-gegen die Textabzüge in `fleet/state/ris-web/feuerwehr-laender-restliche/` (offline, kein RIS, kein Netz). Schwerpunkt: Lean-Aussagen,
+gegen Textabzüge aus dem RIS, abgerufen am 15. 12. 2026 (offline, kein Netz). Schwerpunkt: Lean-Aussagen,
 Leerheit, Prosa gegen Satz, Fundstellen, Grenzen, Lesarten. Verfassungsfragen und Vollständigkeit nicht geprüft. Es wurde nichts gebaut.
 
 ## Zusammenfassung

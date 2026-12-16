@@ -17,7 +17,7 @@
       "dateien": [
         "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
       ],
-      "notiz": "Überstellung in die Reserve auf Wunsch ab 55",
+      "notiz": "Überstellung in die Reserve auf Wunsch (Aufgabe des Kommandanten) ab 55",
       "land": "Kärnten"
     },
     {
@@ -32,7 +32,7 @@
       "dateien": [
         "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
       ],
-      "notiz": "Aufnahme 15 bis 60 (Lesart: 60 eingeschlossen)",
+      "notiz": "Aufnahme ab 15; Grenze 60 offen (Lesart, Modell entscheidet nicht)",
       "land": "Kärnten"
     },
     {

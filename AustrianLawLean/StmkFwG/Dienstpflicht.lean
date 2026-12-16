@@ -33,31 +33,34 @@ Das Modell folgt dem Wortlaut.
 ## Befunde
 
 * **Dienst ab 15 (`stmk_grenze_15`):** `stmkAktivDienst 14 = false`, `stmkAktivDienst 15 = true`.
-* **Ende mit 70 (`stmk_grenze_70`):** Im Alter 69 aktiv, im Alter 70 nicht mehr.
+* **Ende mit 70 (`stmk_grenze_70`):** Im Alter 69 ist die Altersgrenze des Endes der aktiven Mitgliedschaft noch nicht erreicht, im Alter 70 ist sie erreicht. Ob die Person Mitglied ist, sagt das nicht.
 -/
 
 -- Modultabelle: § 6 Abs 2 StFWG (aktiver Dienst ab 15, Ende der aktiven Mitgliedschaft mit 70) | `stmk_grenze_15`, `stmk_grenze_70`
 
 namespace AustrianLawLean.StmkFwG.Dienstpflicht
 
-/-- § 6 Abs 2 StFWG: Dienst als aktives Mitglied ab vollendetem 15. Lebensjahr (ganze Jahre). -/
+/-- § 6 Abs 2 StFWG: Altersvoraussetzung für Dienst als aktives Mitglied, das vollendete 15. Lebensjahr (ganze Jahre; nur die untere Grenze, `true` auch für ein hohes Alter). -/
 def stmkAktivDienst (alter : Nat) : Bool := decide (15 ≤ alter)
 
-/-- § 6 Abs 2 StFWG: aktive Mitgliedschaft endet jedenfalls mit Vollendung des 70. Lebensjahres (ganze Jahre). -/
-def stmkAktiv (alter : Nat) : Bool := decide (alter < 70)
+/-- § 6 Abs 2 StFWG: Das Ende der aktiven Mitgliedschaft mit Vollendung des 70. Lebensjahres ist noch nicht erreicht (ganze Jahre;
+nur die obere Grenze, `true` auch für Kinder: das sagt nichts darüber, ob die Person Mitglied ist). -/
+def stmkEndeNichtErreicht (alter : Nat) : Bool := decide (alter < 70)
 
+/-- Grenze beidseitig: mit 14 Jahren ist die Altersvoraussetzung für aktiven Dienst nicht erfüllt, mit 15 erfüllt (§ 6 Abs 2 StFWG). -/
 theorem stmk_grenze_15 : stmkAktivDienst 14 = false ∧ stmkAktivDienst 15 = true := by
   decide
 
-theorem stmk_grenze_70 : stmkAktiv 69 = true ∧ stmkAktiv 70 = false := by
+/-- Grenze beidseitig: mit 69 Jahren ist das Ende der aktiven Mitgliedschaft nicht erreicht, mit 70 erreicht (§ 6 Abs 2 StFWG). -/
+theorem stmk_grenze_70 : stmkEndeNichtErreicht 69 = true ∧ stmkEndeNichtErreicht 70 = false := by
   decide
 
 /-- Dienst nur im Altersfenster 15 bis 69 (beide Grenzen gelten zugleich). -/
-def stmkDienstImFenster (alter : Nat) : Bool := stmkAktivDienst alter && stmkAktiv alter
+def stmkDienstImFenster (alter : Nat) : Bool := stmkAktivDienst alter && stmkEndeNichtErreicht alter
 
 /-- Definitionsentfaltung (ausgewiesen): `stmkDienstImFenster` gilt genau für 15 ≤ a < 70. -/
 theorem stmkDienstImFenster_iff (a : Nat) : stmkDienstImFenster a = true ↔ 15 ≤ a ∧ a < 70 := by
-  unfold stmkDienstImFenster stmkAktivDienst stmkAktiv
+  unfold stmkDienstImFenster stmkAktivDienst stmkEndeNichtErreicht
   simp
 
 example : stmkDienstImFenster 15 = true := by decide

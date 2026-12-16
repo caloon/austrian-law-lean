@@ -1,5 +1,5 @@
 /-!
-# Oö. Feuerwehrgesetz 2015: Mitgliedschaft ab 16 und Übertritt in die Reserve
+# Oö. Feuerwehrgesetz 2015: Aufnahme ab 16 und Übertritt in die Reserve
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -20,8 +20,8 @@ vollendet.
 * **Vollendung im Kalenderjahr (Lesart):** „mit Ablauf des Jahres, in dem sie das 65. Lebensjahr vollenden“ wird so
   gelesen, dass die Reserve erst mit dem 1. Jänner des Folgejahres gilt. Das Modell rechnet nur mit Kalenderjahren;
   der Tag der Geburt geht nicht ein.
-* **Mitgliedschaft ab 16 (Anwendung):** Das Modell prüft nur das Alter, nicht die übrigen Voraussetzungen des § 23
-  (Eignung, Aufnahme durch die Feuerwehr).
+* **Aufnahme ab 16 (Anwendung):** Das Modell prüft nur das Alter, nicht die übrigen Voraussetzungen des § 23
+  (Eignung, Aufnahme durch die Feuerwehr). Die Funktion sagt nichts über ein Höchstalter der Aufnahme.
 
 ## Nicht modelliert
 
@@ -29,27 +29,30 @@ vollendet.
 * § 30 Abs 9 (Betriebsfeuerwehren, Übertritt in den Ruhestand): nicht modelliert. § 30 regelt nur Betriebsfeuerwehren;
   die allgemeine Regel des § 23 bleibt hier maßgeblich.
 * § 44 (Funktionäre, Ablauf des Jahres des 65. Lebensjahres): nicht modelliert.
+* § 23 Abs 6 (dauernder Verlust der gesundheitlichen Eignung: Überstellung in den Reservestand mit Bescheid): nicht modelliert;
+  eine Überstellung aus diesem Grund kann vor der Altersgrenze des Abs 5 liegen.
 
 ## Rechtsprechung
 
-Keine gefundene Entscheidung des VwGH oder LVwG OÖ legt § 23 Abs 5 aus. Die Suche im RIS (Suchwort „Feuerwehrgesetz“)
+Keine gefundene Entscheidung des VwGH oder LVwG OÖ legt § 23 Abs 5 aus. Die Suche im RIS (Suchwort ‚Feuerwehrgesetz‘)
 ergab keine Entscheidung zu dieser Altersgrenze. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
-* **Mitgliedschaft ab 16 (`ooe_grenze_16`):** `ooeMitglied 15 = false`, `ooeMitglied 16 = true`.
+* **Aufnahme ab 16 (`ooe_grenze_16`):** `ooeAufnahmeAlter 15 = false`, `ooeAufnahmeAlter 16 = true`.
 * **Reserve erst im Folgejahr, für jedes Geburtsjahr (`ooe_reserve_allgemein`):** Im Jahr `g + 65` ist die Reserve noch
   nicht erreicht, im Jahr `g + 66` ist sie erreicht; das gilt für jedes `g`. Das Beispiel `ooe_reserve_grenze` zeigt es
   für das Geburtsjahr 1960.
 * **Allgemein (`ooeReserve_iff`):** `ooeReserve g j = true ↔ g + 65 < j`.
 -/
 
--- Modultabelle: § 23 Abs 3 Z 3 und Abs 5 Oö. FWG 2015 (Mitgliedschaft ab 16, Reserve mit Ablauf des Jahres des 65. Lebensjahres) | `ooe_grenze_16`, `ooe_reserve_allgemein`, `ooe_reserve_grenze`
+-- Modultabelle: § 23 Abs 3 Z 3 und Abs 5 Oö. FWG 2015 (Aufnahme ab 16, Reserve mit Ablauf des Jahres des 65. Lebensjahres) | `ooe_grenze_16`, `ooe_reserve_allgemein`, `ooe_reserve_grenze`
 
 namespace AustrianLawLean.OoeFwG.Dienstpflicht
 
-/-- § 23 Abs 3 Z 3 Oö. FWG 2015: aktive Mitgliedschaft nur ab Vollendung des 16. Lebensjahres (Anwendung, nur das Alter; ganze Jahre). -/
-def ooeMitglied (alter : Nat) : Bool := decide (16 ≤ alter)
+/-- § 23 Abs 3 Z 3 Oö. FWG 2015: Altersvoraussetzung der Aufnahme als aktives Mitglied, die Vollendung des 16. Lebensjahres
+(Anwendung, nur das Alter und nur die untere Grenze; ganze Jahre). `true` heißt nicht, dass die Person Mitglied ist. -/
+def ooeAufnahmeAlter (alter : Nat) : Bool := decide (16 ≤ alter)
 
 /-- § 23 Abs 5 Oö. FWG 2015: Reserve ab 1. Jänner des Jahres nach dem Jahr, in dem das 65. Lebensjahr vollendet wird
 (Lesart: Kalenderjahre, Tag der Geburt geht nicht ein). -/
@@ -60,7 +63,8 @@ theorem ooeReserve_iff (g j : Nat) : ooeReserve g j = true ↔ g + 65 < j := by
   unfold ooeReserve
   simp
 
-theorem ooe_grenze_16 : ooeMitglied 15 = false ∧ ooeMitglied 16 = true := by
+/-- Grenze beidseitig: mit 15 Jahren ist die Altersvoraussetzung des § 23 Abs 3 Z 3 nicht erfüllt, mit 16 erfüllt. -/
+theorem ooe_grenze_16 : ooeAufnahmeAlter 15 = false ∧ ooeAufnahmeAlter 16 = true := by
   decide
 
 /-- Für jedes Geburtsjahr: im Jahr der Vollendung des 65. Lebensjahres noch nicht Reserve, im Folgejahr Reserve. -/
@@ -76,7 +80,7 @@ theorem ooe_reserve_allgemein (g : Nat) :
 theorem ooe_reserve_grenze : ooeReserve 1960 2025 = false ∧ ooeReserve 1960 2026 = true := by
   decide
 
-example : ooeMitglied 16 = true := by decide
+example : ooeAufnahmeAlter 16 = true := by decide
 example : ooeReserve 1960 2026 = true := by decide
 
 end AustrianLawLean.OoeFwG.Dienstpflicht

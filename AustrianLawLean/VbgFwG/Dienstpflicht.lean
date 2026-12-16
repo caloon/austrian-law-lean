@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Gesetz über das Feuerpolizeiwesen im Lande Vorarlberg (Feuerpolizeiordnung; Gesetzesnummer 20000264;
-Gesetz selbst, nicht ein „Feuerwehrgesetz“). Gesamtfassung abgerufen am 15. Dezember 2026, letzte Änderung LGBl. Nr. 43/2022.
+Gesetz selbst, nicht ein ‚Feuerwehrgesetz‘). Gesamtfassung abgerufen am 15. Dezember 2026, letzte Änderung LGBl. Nr. 43/2022.
 § 15 Abs 1 `LVB40003639` (gültig ab 1. Jänner 2014). § 15 steht im II. Hauptstück („Brandbekämpfung“), die Feuerwehr
 selbst im III. Hauptstück.
 
@@ -23,16 +23,21 @@ sagt deshalb nur, ob jemand zum Personenkreis des § 15 Abs 1 gehört.
 
 * **„Im Alter von 18 bis 60 Jahren“ (offen an der Grenze 60):** Das Alter 18 ist erfasst. Ob das Alter 60 erfasst ist,
   entscheidet das Modell nicht: „im Alter von 18 bis 60 Jahren“ legt nahe, dass ein Sechzigjähriger noch erfasst ist,
-  § 36 Abs 3 (nicht modelliert) umschreibt den Kreis der Männer für die Ortsfeuerwehr aber „vom vollendeten 18. bis zum
-  vollendeten 60. Lebensjahr“, was mit dem 60. Geburtstag enden kann (zwei Stellen derselben Norm). Für das Alter 60
-  liefert `vbgPersonenkreis` daher `.offen`.
+  § 36 Abs 3 (nicht modelliert) umschreibt den Kreis der Männer für die Ortsfeuerwehr aber
+  „vom vollendeten 18. bis zum vollendeten 60. Lebensjahr“, was mit dem 60. Geburtstag enden kann (zwei Stellen desselben
+  Gesetzes: § 15 Abs 1 und § 36 Abs 3; mit § 30 Abs 1 sind es drei). Für das Alter 60 liefert `vbgPersonenkreis` daher `.offen`.
 * **Männer (Wortlaut):** Die Verpflichtung nach § 15 Abs 1 trifft nach dem Wortlaut nur Männer (Umkehrschluss: Frauen sind nach dieser Stelle nicht verpflichtet; andere Normen sind nicht geprüft). Ob diese Unterscheidung mit dem
   Gleichheitsgebot vereinbar ist, ist eine Rechtsfrage, die das Modell nicht entscheidet; das Modell bildet den
   geltenden Wortlaut ab.
 
 ## Nicht modelliert
 
-* §§ 14, 16 und 30 bis 38 (Feuerwehr, Gliederung, Mitglieder, Einsatz, Kosten; die Feuerwehr selbst steht im III. Hauptstück):
+* § 30 Abs 1 (III. Hauptstück): Die Feuerwehr besteht aus den nach § 15 Abs 1 dienstpflichtigen Männern
+  „sowie aus den männlichen Jugendlichen im Alter von 16 bis 18 Jahren und den Frauen im Alter von 16 bis 60 Jahren“,
+  die in der Gemeinde ständig wohnhaft sind und sich beim Bürgermeister zum Dienst gemeldet haben. Frauen von 16 bis 60 und männliche Jugendliche von 16 bis 18 können sich
+  also freiwillig melden; das ist die dritte „60“-Stelle (wieder „bis 60 Jahren“, ohne „vollendet“), und dort gilt dieselbe offene
+  Frage bei 60. Nicht modelliert.
+* §§ 14, 16 und 31 bis 38 (Feuerwehr, Gliederung, Mitglieder, Einsatz, Kosten; die Feuerwehr selbst steht im III. Hauptstück):
   nicht modelliert.
 * § 16 Abs 1 (keine Dienstpflicht nach §§ 14 und 15 für Personen, die wegen körperlicher oder geistiger Gebrechen dazu
   nicht fähig sind, und für Personen im Heeres-, öffentlichen Sicherheits-, Gesundheits- oder Seelsorgedienst): nicht
@@ -47,7 +52,8 @@ folgt dem Wortlaut.
 ## Befunde
 
 * **Personenkreis nur Männer (`vbgPersonenkreis`):** Frauen gehören nach dem Wortlaut des § 15 Abs 1 nicht zum
-  Personenkreis, unabhängig vom Alter (`vbg_frau_nicht_verpflichtet`).
+  Personenkreis der Dienstpflicht, unabhängig vom Alter (`vbg_frau_nicht_verpflichtet`). Das heißt nicht, dass Frauen nicht in die
+  Feuerwehr dürfen: § 30 Abs 1 lässt sie von 16 bis 60 Jahren auf freiwillige Meldung zu (nicht modelliert).
 * **Grenzen beidseitig (`vbg_grenzen`):** Das Alter 17 und 61 sind nicht erfasst, 18 und 59 erfasst, 60 offen.
 -/
 

@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Kärntner Feuerwehrgesetz 2021: Aufnahme 15 bis 60, Ende der aktiven Mitgliedschaft mit 65, Reserve auf Wunsch ab 55
+# Kärntner Feuerwehrgesetz 2021: Aufnahme 15 bis 60, Ende der aktiven Mitgliedschaft mit 65, Überstellung in die Reserve auf Wunsch (Aufgabe des Kommandanten) ab 55
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -47,11 +47,13 @@ Das Modell folgt dem Wortlaut.
 
 * **Aufnahme-Fenster 15 bis 60 (`ktn_grenzen`):** `ktnAufnahme 14 = .nein`, `ktnAufnahme 15 = .ja`,
   `ktnAufnahme 59 = .ja`, `ktnAufnahme 60 = .offen`, `ktnAufnahme 61 = .nein`. Die obere Grenze ist offen (Lesarten oben).
-* **Reserve auf Wunsch ab 55 (`ktn_reserve_grenze`):** Das Alter 54 ist nicht erreicht, 55 erreicht.
-* **Ende der aktiven Mitgliedschaft (`ktn_aktiv_grenze`):** Im Jahr `g + 65` noch aktiv, im Jahr `g + 66` nicht mehr.
+* **Überstellung in die Reserve auf Wunsch ab 55 (`ktn_reserve_grenze`):** Die Altersvoraussetzung ist mit 54 nicht erfüllt, mit 55 erfüllt;
+  die Überstellung ist eine Aufgabe des Ortsfeuerwehrkommandanten, kein Anspruch.
+* **Ende der aktiven Mitgliedschaft (`ktn_aktiv_grenze`):** Im Jahr `g + 65` ist die Altersgrenze des Endes noch nicht erreicht, im Jahr `g + 66` ist sie erreicht.
+  Ob die Person Mitglied ist, sagt das nicht.
 -/
 
--- Modultabelle: §§ 6 Abs 3 Z 7, 8 Abs 1 Z 3, 9 Abs 1 K-FWG 2021 (Aufnahme 15 bis 60, Reserve auf Wunsch ab 55, Ende der aktiven Mitgliedschaft im Jahr des 65.) | `ktn_grenzen`, `ktn_reserve_grenze`, `ktn_aktiv_grenze`
+-- Modultabelle: §§ 6 Abs 3 Z 7, 8 Abs 1 Z 3, 9 Abs 1 K-FWG 2021 (Aufnahme 15 bis 60, Überstellung in die Reserve auf Wunsch als Aufgabe des Kommandanten ab 55, Ende der aktiven Mitgliedschaft im Jahr des 65.) | `ktn_grenzen`, `ktn_reserve_grenze`, `ktn_aktiv_grenze`
 
 namespace AustrianLawLean.KtnFwG.Dienstpflicht
 
@@ -69,9 +71,10 @@ def ktnAufnahme (alter : Nat) : Wertung :=
 /-- § 6 Abs 3 Z 7 K-FWG 2021 (Aufgabe des Ortsfeuerwehrkommandanten, kein Anspruch; `false` unter 55 ist ein Umkehrschluss, die Stelle regelt andere Wege nicht aus): Überstellung in die Reserve auf Wunsch eines Mitglieds ab vollendetem 55. Lebensjahr. -/
 def ktnReserveAufWunsch (alter : Nat) : Bool := decide (55 ≤ alter)
 
-/-- § 9 Abs 1 K-FWG 2021: aktive Mitgliedschaft bis zum Ablauf des Jahres, in dem das 65. Lebensjahr vollendet wird
-(Lesart: Kalenderjahre, `g` ist das Geburtsjahr). -/
-def ktnAktiv (geburtsjahr jahr : Nat) : Bool := decide (jahr ≤ geburtsjahr + 65)
+/-- § 9 Abs 1 K-FWG 2021: Das Ende der aktiven Mitgliedschaft mit dem Ablauf des Jahres, in dem das 65. Lebensjahr vollendet wird,
+ist im Jahr `jahr` noch nicht erreicht (Lesart: Kalenderjahre, `geburtsjahr` ist das Geburtsjahr; nur die obere Grenze, `true` auch
+für Jahre vor der Geburt: das sagt nichts darüber, ob die Person Mitglied ist). -/
+def ktnEndeNichtErreicht (geburtsjahr jahr : Nat) : Bool := decide (jahr ≤ geburtsjahr + 65)
 
 /-- Grenzen der Altersvoraussetzung beidseitig: 14 nein, 15 und 59 ja, 60 offen, 61 nein. -/
 theorem ktn_grenzen :
@@ -90,10 +93,12 @@ theorem ktnAufnahme_offen_gdw (a : Nat) : ktnAufnahme a = .offen ↔ a = 60 := b
       · simp [h3]
       · simp [h1, h2, h3]
 
+/-- Grenze beidseitig: mit 54 Jahren ist die Altersvoraussetzung des § 6 Abs 3 Z 7 nicht erfüllt, mit 55 erfüllt. -/
 theorem ktn_reserve_grenze : ktnReserveAufWunsch 54 = false ∧ ktnReserveAufWunsch 55 = true := by
   decide
 
-theorem ktn_aktiv_grenze : ktnAktiv 1960 2025 = true ∧ ktnAktiv 1960 2026 = false := by
+/-- Grenze beidseitig (Geburtsjahr 1960): im Jahr 2025 (`g + 65`) ist das Ende der aktiven Mitgliedschaft nicht erreicht, 2026 erreicht (§ 9 Abs 1). -/
+theorem ktn_aktiv_grenze : ktnEndeNichtErreicht 1960 2025 = true ∧ ktnEndeNichtErreicht 1960 2026 = false := by
   decide
 
 example : ktnAufnahme 30 = .ja := by decide
