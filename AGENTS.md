@@ -621,7 +621,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
    **Wortlaut:** § … „…“ (RIS-Nummer)
 
-   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl, Datum: „…“ (oder **Materialien:** … oder **Richtlinie:** EStR 2000 Rz … (Findok, Fassung ab …, abgerufen am …): „…“)
+   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl oder RS-Nummer, Datum: »…« (oder **Materialien:** ErläutRV … BlgNR … GP, Fundstelle: ‚…‘ oder **Richtlinie:** EStR 2000 Rz … (Findok, Fassung ab …, abgerufen am …): „…“)
 
    **Modell:** welcher Lesart das Modell folgt; Satz in Lean, der den Unterschied an einem Beispiel zeigt
    (etwa `wortlaut x ≠ rechtsprechung x`), wo möglich.
