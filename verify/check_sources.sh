@@ -36,6 +36,8 @@ for f in sorted(Path("AustrianLawLean").rglob("*.lean")):
         print(f"nicht in AustrianLawLean.lean importiert: {mod}")
         bad = True
     src = f.read_text(encoding="utf-8")
+    if f.parent.name == "Gruppen" and f.name.endswith("Daten.lean"):
+        continue   # erzeugte Instanzen einer Gruppe (tools/gruppen_formal.py): die Gruppe zählt im Stand, nicht jede Instanz
     for m in nor_re.finditer(src):
         gefunden_nors.add(m.group(0))
 
@@ -227,5 +229,13 @@ python3 verify/test_module_erzeugen.py || fail=1
 #     Parameter im Rumpf verwendet, `#eval` mit Wert); parameterlose Altfälle gibt es nicht mehr (ALT_BESTAND ist leer, darf nicht wachsen; sonst Ausgang 1).
 python3 verify/pruefungen_formular_gate.py || fail=1
 python3 verify/test_pruefungen_formular.py || fail=1
+# 17. Kleine Vorschriften formal (tools/gruppen_formal.py): die erzeugten Instanzen `AustrianLawLean/Gruppen/*Daten.lean` stimmen mit dem überein,
+#     was der Erzeuger offline aus dem Zwischenspeicher erzeugt. Ohne Zwischenspeicher (z. B. in der CI) nur die Offline-Tests.
+python3 verify/test_gruppen_formal.py || fail=1
+if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
+  python3 tools/gruppen_formal.py --pruefen > /dev/null || { python3 tools/gruppen_formal.py --pruefen; fail=1; }
+else
+  echo "gruppen_formal --pruefen übersprungen (kein Zwischenspeicher)"
+fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

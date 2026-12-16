@@ -136,6 +136,7 @@ class TestRisTools(unittest.TestCase):
         self.assertIn("stand", cfg)
         self.assertIn("normen", cfg)
         gesehen: dict[tuple, set[str]] = {}
+        ausser: dict[tuple, set] = {}
         nor_re = re.compile(r"^(NOR|L[A-Z]{2})[0-9]{5,}$")
         sys.path.insert(0, os.path.join(ROOT, "tools"))
         import saetze  # noqa: E402
@@ -148,8 +149,13 @@ class TestRisTools(unittest.TestCase):
                 gf_n = sum(1 for b, _ in saetze.gf_bloecke(n["gesetzesnummer"]) if b == saetze.norm_pid(n))
                 erlaubt = (not n.get("land") and n["art"].startswith("Art") and n["dokumentnummer"] not in gesehen[schluessel]
                            and (gf_n > 1 or saetze._gf(n["gesetzesnummer"]) is None))
+                # oder verschiedene historische Fassungen eines außer Kraft getretenen Gesetzes (Gruppen, AGENTS.md 3d): andere
+                # Dokumentnummer, jeder Eintrag mit eigenem ausser_kraft-Datum
+                erlaubt = erlaubt or (n["dokumentnummer"] not in gesehen[schluessel] and n.get("ausser_kraft")
+                                      and None not in ausser[schluessel] and n["ausser_kraft"] not in ausser[schluessel])
                 self.assertTrue(erlaubt, f"Doppelter Eintrag in stand.json: {schluessel}")
             gesehen.setdefault(schluessel, set()).add(n["dokumentnummer"])
+            ausser.setdefault(schluessel, set()).add(n.get("ausser_kraft"))
             for df in n.get("dateien", []):
                 voll = os.path.join(ROOT, df)
                 self.assertTrue(os.path.isfile(voll), f"Datei aus stand.json fehlt: {df}")
@@ -1052,6 +1058,34 @@ class TestHashNachtragen(unittest.TestCase):
         self.assertEqual([a for a in ausgabe if a.startswith("GEÄNDERT")][0].split(" (")[0], "GEÄNDERT: G § 2")
         self.assertEqual(len([a for a in ausgabe if a.startswith("GEÄNDERT")]), 1)
         self.assertIn("1 geändert", ausgabe[-1])
+
+    def _par0_eintragen(self):
+        self._nachtragen()
+        cfg = self._lade()
+        cfg["normen"].append({
+            "kurz": "G", "gesetzesnummer": "999", "art": "§", "nummer": "0",
+            "dokumentnummer": "NOR00000000", "hash": "sha256:" + "ab" * 32,
+            "hash_art": gf.HASH_ART, "hash_stand": self.DATUM, "dateien": ["a.lean"],
+        })
+        with open(self.pfad, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+
+    def test_pruefen_ueberspringt_gesetzeskopf_par_0(self):
+        self._par0_eintragen()
+        # die Gesamtfassung führt § 0 (Gesetzeskopf) ohne Normtext
+        self.html["999"] = _gf().replace("<body>", "<body>" + _teil("&#167; 0", '<p class="Abs"></p>'))
+        ausgabe: list[str] = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 0)
+        self.assertEqual([a for a in ausgabe if a.startswith("GEÄNDERT")], [])
+        self.assertTrue(any(a.startswith("ÜBERSPRUNGEN") and "G § 0" in a for a in ausgabe), ausgabe)
+        self.assertIn("0 geändert, 1 übersprungen (Gesetzeskopf)", ausgabe[-1])
+
+    def test_pruefen_meldet_par_0_wenn_er_in_der_gesamtfassung_fehlt(self):
+        # fehlt § 0 ganz, ist das kein Gesetzeskopf ohne Text, sondern eine verschwundene Norm
+        self._par0_eintragen()
+        ausgabe: list[str] = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 1)
+        self.assertTrue(any(a.startswith("GEÄNDERT") and "G § 0" in a for a in ausgabe), ausgabe)
 
 
 class TestHashGate(unittest.TestCase):

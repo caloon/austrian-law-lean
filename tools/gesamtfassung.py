@@ -667,12 +667,14 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
                  pause: float = 3.0, ausgabe=print) -> int:
     """Holt die Gesamtfassung neu (kein Zwischenspeicher) und meldet jede Norm, deren Text nicht mehr zum gespeicherten Hash
     passt (GEÄNDERT), mit einem Wortvergleich, wenn der alte Text noch im Zwischenspeicher liegt. Exit 1 bei Änderungen
-    (nur von Hand, nie im Gate)."""
+    (nur von Hand, nie im Gate). Ein „§ 0“ (Gesetzeskopf), den die Gesamtfassung nur ohne Normtext führt, wird
+    übersprungen (ÜBERSPRUNGEN); er wird nur über `ris.py stand` (Wechsel der NOR-Dokumentnummer) überwacht. Fehlt er in
+    der Gesamtfassung ganz, gilt er als GEÄNDERT."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
     cfg = stand_daten.laden(pfad)
-    geaendert = geprueft = 0
+    geaendert = geprueft = uebersprungen = 0
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
         mit = [n for n in eintraege if n.get("hash")]
         if not mit:
@@ -684,12 +686,17 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
             continue
         bestimmungen = zerlegen(roh)
         for n in mit:
-            geprueft += 1
             name = f"{n['kurz']} {n['art']} {n['nummer']}"
             if n.get("hash_art") != HASH_ART:
+                geprueft += 1
                 ausgabe(f"UNBEKANNTE HASH-ART {n.get('hash_art')!r}: {name}")
                 continue
             kand = bestimmungen_zu_norm(n["art"], n["nummer"], bestimmungen)
+            if n["nummer"] == "0" and kand and all(not norm_text(x) for x in kand):
+                uebersprungen += 1
+                ausgabe(f"ÜBERSPRUNGEN (Gesetzeskopf § 0 ohne Normtext in Gesamtfassung): {name} ({n['dokumentnummer']})")
+                continue
+            geprueft += 1
             if len(kand) > 1:   # gleiche Bezeichnung mehrmals: der gespeicherte Hash muss zu einer von ihnen passen
                 if n["hash"] not in {norm_hash(x) for x in kand}:
                     geaendert += 1
@@ -713,5 +720,6 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
                         ausgabe("    " + z)
                     continue
             ausgabe("    (alter Text nicht im Zwischenspeicher; neuer Text beginnt: " + norm_text(b)[:300] + ")")
-    ausgabe(f"Hash geprüft: {geprueft} Normen, {geaendert} geändert, {ris._ABFRAGEN} Abfragen")
+    zusatz = f", {uebersprungen} übersprungen (Gesetzeskopf)" if uebersprungen else ""
+    ausgabe(f"Hash geprüft: {geprueft} Normen, {geaendert} geändert{zusatz}, {ris._ABFRAGEN} Abfragen")
     return 1 if geaendert else 0

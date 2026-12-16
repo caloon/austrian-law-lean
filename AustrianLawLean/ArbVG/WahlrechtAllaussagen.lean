@@ -12,8 +12,8 @@ Fassung: wie `ArbVG.Wahlrecht` (RIS, geltende Fassung am 10. Dezember 2026; Arbe
 Aussagen für **alle** Eingaben:
 
 * **Aktives Wahlrecht (§ 52 Abs 1):** `aktiv_unter_sechzehn`, `aktiv_nicht_am_wahltag`, `aktiv_nicht_am_stichtag`, `aktiv_ab_sechzehn`.
-* **Unterstützungsunterschriften (§ 55 Abs 4 Satz 2, 4 und 5; Betriebe von 5 bis 100 Arbeitnehmern):** `unterschriften_doppelte_mitgliederzahl`, `unterschriften_mono`, `unterschriften_none_iff`;
-  `wahlvorschlag_iff` (gültig genau dann, wenn mindestens so viele Nicht-Wahlwerber unterschrieben haben, wie Mitglieder zu wählen sind, und alle
+* **Unterstützungsunterschriften (§ 55 Abs 4 ArbVG, § 20 Abs 2 BRWO 1974):** `unterschriften_doppelte_mitgliederzahl` (5 bis 100 Arbeitnehmer), `unterschriften_mono` (ab 5 Arbeitnehmern), `unterschriften_none_iff` (genau unter 5);
+  für Betriebe von 5 bis 100 Arbeitnehmern: `wahlvorschlag_iff` (gültig genau dann, wenn mindestens so viele Nicht-Wahlwerber unterschrieben haben, wie Mitglieder zu wählen sind, und alle
   Unterschriften zusammen die doppelte Mitgliederzahl erreichen), `wahlvorschlag_wahlwerber_allein`, `wahlvorschlag_wahlwerber_deckel`,
   `wahlvorschlag_mono`.
 * **Sechs Monate (§ 53 Abs 1 Z 2, Lesart des Moduls `ArbVG.Wahlrecht`; alle Sätze für gültige Daten ab dem Jahr 2000):** `sechsMonate_iff_tage` (Tageszahlen), `sechsMonate_mono_ausschreibung`,
@@ -29,8 +29,8 @@ nichts darüber, ob das Gesetz die Frist so zählt.
 
 ## Nicht modelliert
 
-* Alles, was in `ArbVG.Wahlrecht` unter »Nicht modelliert« steht (Unterschriftenzahl ab 101 Arbeitnehmern, Ersatzmitglieder, Wahlverfahren).
-* Sätze über Unterschriften ab 101 Arbeitnehmern: `unterschriftenNoetig` gibt dort `none`.
+* Alles, was in `ArbVG.Wahlrecht` unter »Nicht modelliert« steht (Ersatzmitglieder, Wahlverfahren).
+* Allaussagen zu `wahlvorschlagGueltig` ab 101 Arbeitnehmern (die Einzelgrenzen und `unterschriften_ab_51_gleich_vier_plus_mitglieder` stehen in `ArbVG.Wahlrecht`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -94,24 +94,22 @@ theorem unterschriften_doppelte_mitgliederzahl (n : Nat) (h1 : 5 ≤ n) (h2 : n 
     · rfl
     · omega
 
-/-- **Ausgewiesen (Bereich der Funktion, entfaltet die Definition):** `unterschriftenNoetig` hat genau dann keinen Wert, wenn unter fünf Arbeitnehmer (kein Betriebsrat) oder ab 101 Arbeitnehmern
-(nicht modelliert) vorliegen. -/
-theorem unterschriften_none_iff (n : Nat) : unterschriftenNoetig n = none ↔ n < 5 ∨ 101 ≤ n := by
+/-- **Ausgewiesen (Bereich der Funktion, entfaltet die Definition):** `unterschriftenNoetig` hat genau dann keinen Wert, wenn unter fünf Arbeitnehmer (kein Betriebsrat) vorliegen. -/
+theorem unterschriften_none_iff (n : Nat) : unterschriftenNoetig n = none ↔ n < 5 := by
   unfold unterschriftenNoetig
-  split
-  · simp; omega
-  · split
-    · simp; omega
-    · simp; omega
+  repeat' split
+  all_goals simp; omega
 
-/-- **Satz (Monotonie):** Mehr Arbeitnehmer (5 bis 100) verlangen nie weniger Unterschriften. -/
-theorem unterschriften_mono (n m u v : Nat) (h : n ≤ m) (h1 : 5 ≤ n) (h2 : m ≤ 100)
+/-- **Satz (Monotonie, für alle Betriebe ab 5 Arbeitnehmern):** Mehr Arbeitnehmer verlangen nie weniger Unterschriften. -/
+theorem unterschriften_mono (n m u v : Nat) (h : n ≤ m) (h1 : 5 ≤ n)
     (hu : unterschriftenNoetig n = some u) (hv : unterschriftenNoetig m = some v) : u ≤ v := by
-  rw [(unterschriften_doppelte_mitgliederzahl n h1 (by omega)).1] at hu
-  rw [(unterschriften_doppelte_mitgliederzahl m (by omega) h2).1] at hv
-  have := mitgliederzahl_mono h
-  cases hu; cases hv
-  omega
+  unfold unterschriftenNoetig at hu hv
+  have hm := mitgliederzahl_mono h
+  unfold mitgliederzahl at hu hv hm
+  repeat' split at hu <;> repeat' split at hv
+  all_goals cases hu
+  all_goals cases hv
+  all_goals omega
 
 /-- Beispiel zu `unterschriften_doppelte_mitgliederzahl`: 20 Arbeitnehmer wählen drei Mitglieder, nötig sind sechs Unterschriften; 100 Arbeitnehmer: vier
 Mitglieder, acht Unterschriften. -/

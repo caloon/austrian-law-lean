@@ -272,6 +272,9 @@ prüfbar und aussagekräftig** ist:
      In stand/ sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
      Dokumentnummer, wenn dessen Text einer der gleich bezeichneten Bestimmungen der Gesamtfassung gleicht. Früher fälschlich als ältere
      Fassung gefaltete Einträge trennt `python3 tools/integrieren.py [--trocken] --entfalten`.
+     Zitiert ein Modul dieselbe Bestimmung eines außer Kraft getretenen Gesetzes in mehreren historischen Fassungen (etwa § 26 UniStG
+     bis 31. 8. 2001 und bis 31. 12. 2003 in den Gruppen), steht jede Fassung als eigener Eintrag mit ihrer Dokumentnummer und ihrem
+     eigenen `ausser_kraft`-Datum in stand/; nur dann ist dieselbe Bezeichnung ohne Artikel mehrmals erlaubt.
    * **Tags im Doc-Kommentar** einer Definition oder eines Satzes: `@key 10001622/p466b/abs1/satz2` (die Stelle ist hier modelliert) oder
      `@nicht-modelliert 10001622/p466b/abs4: Begründung` (bewusst nicht, mit Grund). Steht im Modulkopf genau eine Gesetzesnummer, genügt die
      Kurzform `@key p466b/abs1/satz2`; Bereiche `satz1-3` sind erlaubt. Ein Schlüssel auf einer höheren Ebene deckt alle Stellen darunter.

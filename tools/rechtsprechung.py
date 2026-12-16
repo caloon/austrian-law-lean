@@ -146,6 +146,8 @@ def index() -> dict[str, dict]:
                         _INDEX[r] = e
                 if e.get("ecli"):
                     _INDEX[e["ecli"]] = e
+                if e.get("id"):
+                    _INDEX[e["id"]] = e
     return _INDEX
 
 

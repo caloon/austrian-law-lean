@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20006632",
+  "indizes": [
+    "31/01 Allgemeines Haushaltsrecht, Bundesbudget"
+  ],
+  "normen": [
+    {
+      "kurz": "BHG 2013",
+      "gesetzesnummer": "20006632",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40113938",
+      "hash": "sha256:aca294fa41f8c32160b6868101d48f5f18d8877c70ba4cf4c483124572418903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Rechnungsabschluesse.lean"
+      ]
+    }
+  ]
+}
