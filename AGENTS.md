@@ -242,6 +242,8 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
    python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
+   python3 verify/pruefungen_formular_gate.py   # `formularText` jeder Prüfungsseite (3a, #903) wird aus dem Lean-Wert erzeugt, Altfälle nur in ALT_BESTAND (darf nur schrumpfen); `… WURZEL` prüft einen anderen Baum nur lesend; läuft auch in verify/check_sources.sh
+   python3 verify/test_pruefungen_formular.py   # Tests des Gates (Umgehungen, Altbestand, Datei fehlt); läuft auch in verify/check_sources.sh
    verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
    verify/check_seitengroesse.sh   # baut die Webseite ebenso und misst jede Seite in web/dist (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst einen fertigen Bau
    verify/check_astro.sh   # bei Änderungen an der Webseite (braucht Node 24 und pnpm, läuft in lean.yml): Daten aus site/build.py, Bau mit Astro (web/dist, das wird veröffentlicht), Typprüfung und Schema der Daten (astro check), Test der Rechner gegen Lean (konzepte/astro-umstieg.md)
@@ -393,9 +395,21 @@ prüfbar und aussagekräftig** ist:
    Ausgabe mit dem eingecheckten Schnappschuss `verify/snapshots/pruefungen/<name>.txt` und bricht mit einem Unterschied ab. Ändert
    sich ein Bericht gewollt (neue Fassung, anderer Text, geänderte Beispiele), `verify/check_snapshots.sh --aktualisieren` aufrufen,
    den Unterschied ansehen und den Schnappschuss mitcommitten. Die Ausgabe muss deterministisch sein (keine Zeiten, keine absoluten
-   Pfade). Eine neue Prüfung mit Bericht: Eintrag in `site/pruefungen.json`, Textdatei, `--aktualisieren`. Der Text des Dokuments
-   (`formularText`) und der Lean-Wert sind von Hand abgeglichen; kein Satz hält fest, dass beide dasselbe sagen. Wer einen ändert, liest den
-   anderen nach (Tatsachen wie „nicht nachträglich genehmigt“ gehören in den Text, wenn der Wert sie setzt). In den Textdateien der Seiten
+   Pfade). Eine neue Prüfung mit Bericht: Eintrag in `site/pruefungen.json`, Textdatei, `--aktualisieren`. **Der Text des Dokuments wird aus dem Lean-Wert erzeugt (Issue #903, seit 16. 12. 2026):**
+   Neue Prüfungsseiten definieren `def formularText (titel : String) (e : Entwurf) : String` (oder mit nur dem Wert), das den Text
+   aus den Feldern des geprüften Werts baut, und rufen es in einer `#eval`-Zeile mit dem Wert auf (`#eval IO.println (formularText "…" beispielEntwurf)`).
+   Jedes Feld, das die Prüfung liest, kommt im Text als Satz vor (auch das Gegenteil, etwa „enthält keinen Hinweis …“), Fälle mit
+   mehreren Elementen nennen die Anzahl, und Unterscheidungen, die der Wert trifft, trifft der Text mit derselben Funktion (Beispiel:
+   `Vertretung.art` in `Pruefungen/Umlaufbeschluss.lean`, mit Satz `Vertretung.art_wirksam`). Parameterlose handgeschriebene
+   Strings (`def formularText : String := …`) gibt es nur noch bei den Altfällen in `ALT_BESTAND` von `verify/pruefungen_formular_gate.py`;
+   die Liste darf nur schrumpfen (wird ein Altfall umgestellt, bricht das Gate mit „Bestand kann gesenkt werden“ ab, bis der Eintrag
+   gestrichen ist). `python3 verify/pruefungen_formular_gate.py` prüft Form (Parameter, Ergebnistyp `String`, Parameter im Rumpf
+   verwendet, `#eval` mit Wert; Kommentare und Strings zählen nicht), nicht den Inhalt der Sätze; das tun Gegenbeispiele und Schnappschuss.
+   Blockiert das Gate gewollte Arbeit (etwa eine Seite, deren Text sich nicht aus einem Wert ableiten lässt), wird es **nicht** umgangen und
+   `ALT_BESTAND` nicht erweitert, sondern Harald vorgelegt. Zweige, die kein Bericht der Webseite braucht (Randfälle von `formularText`),
+   stehen als `#eval` hinter einer Zeile `-- NUR SCHNAPPSCHUSS` und beginnen ihre Ausgabe mit `ZUSATZ-SCHNAPPSCHUSS`: Der Schnappschuss
+   hält sie fest, die Webseite zeigt sie nicht (`site/build.py`). Wer den Text oder den Wert ändert, ändert beides zusammen und
+   erneuert den Schnappschuss mit Begründung. In den Textdateien der Seiten
    stehen Zahlen und Daten nur, wo ein Satz sie beweist (etwa `beispiel_entwurf_maengel`); was nur die Ausgabe zeigt, wird in der Prosa
    nicht wiederholt, damit sie nach einem `--aktualisieren` nicht veraltet.
    Jede Art von Mangel soll in mindestens einem Bericht der Seite vorkommen (sonst fängt der Schnappschuss ihren Text nicht).

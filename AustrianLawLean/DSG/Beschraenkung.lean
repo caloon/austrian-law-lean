@@ -76,8 +76,8 @@ structure Lage where
   lebenswichtig : Wertung := .offen
   /-- Abs 2 Satz 1: Der Eingriff geschieht „auf Grund von Gesetzen“. -/
   gesetz : Wertung := .offen
-  /-- Abs 2 Satz 1: Das Ziel des Gesetzes (Katalog des Art 8 Abs 2 EMRK); `none`: keines genannt. -/
-  ziel : Option Ziel := none
+  /-- Abs 2 Satz 1: Das Ziel des Gesetzes (Katalog des Art 8 Abs 2 EMRK); `none`: keines genannt (Pflichtfeld). -/
+  ziel : Option Ziel
   /-- Das Gesetz ist aus dem genannten Grund notwendig (Zielverfolgung). -/
   zielVerfolgt : Wertung := .offen
   /-- Abs 2 Satz 1: Die Beschränkung dient der Wahrung überwiegender berechtigter Interessen eines anderen. -/
@@ -799,7 +799,7 @@ example :
     beschraenkung { beispiel with zustimmung := .offen, lebenswichtig := .ja } = .keinEingriff ∧
     beschraenkung { beispiel with zustimmung := .offen, schutzwuerdigesInteresse := .nein } = .nichtBetroffen ∧
     beschraenkung { beispiel with zustimmung := .offen, schutzwuerdigesInteresse := .offen } = .offen .schutzbereich ∧
-    beschraenkung {} = .offen .schutzbereich := by decide
+    beschraenkung { ziel := none } = .offen .schutzbereich := by decide
 
 /-- Beispiel (Ziel): Ein Ziel außerhalb des Katalogs (Ansehen der Rechtsprechung steht nicht in Art 8 Abs 2) ergibt `keinLegitimesZiel`; kein Ziel genannt ebenso. -/
 example :

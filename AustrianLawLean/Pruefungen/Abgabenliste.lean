@@ -1,7 +1,7 @@
 import AustrianLawLean.Faelle.Abgabenjahr
 
 /-!
-# Prüfung: Die eigene Aufstellung der Abgaben eines Haushalts
+# Prüfung 12: Die eigene Aufstellung der Abgaben eines Haushalts
 
 Eine Aufstellung (Abgabe und Betrag in Cent, frei erfunden) wird gegen die Liste geprüft, die `Abgaben.Lebenslage.abgaben`
 für dieselbe Lebenslage liefert (Fassung der Normen: RIS, 7. Dezember 2026; die Normen stehen in den Modulen, die
@@ -137,5 +137,104 @@ theorem ueberzaehlig_nicht_in_liste (l : Lebenslage) (auf : List Eintrag) (n : N
     simpa using hc
   · obtain ⟨_, _, heq⟩ := List.mem_map.mp h
     cases heq
+
+/-! ## Prüfbericht als Text (Seite „Ausprobieren“) -/
+
+/-- Lesbare Bezeichnung jeder Abgabe der Lebenslage. -/
+def nameText : Name → String
+  | .lohnsteuerJahresrechnung => "Lohnsteuer (Jahresrechnung)"
+  | .umsatzsteuer => "Umsatzsteuer"
+  | .mineraloelsteuer => "Mineralölsteuer"
+  | .co2Bepreisung => "CO2-Bepreisung"
+  | .versicherungssteuer => "Versicherungssteuer"
+  | .motorbezogeneVersicherungssteuer => "Motorbezogene Versicherungssteuer"
+  | .nova => "Normverbrauchsabgabe (NoVA)"
+  | .grundsteuer => "Grundsteuer"
+  | .hundeabgabe => "Hundeabgabe"
+  | .wasserbezugsgebuehr => "Wasserbezugsgebühr"
+  | .abfallgebuehr => "Abfallgebühr"
+  | .orfBeitrag => "ORF-Beitrag"
+  | .ortstaxe => "Ortstaxe"
+  | .zoll => "Zoll"
+  | .einfuhrumsatzsteuer => "Einfuhrumsatzsteuer"
+  | .parkabgabe => "Parkabgabe"
+  | .vignette => "Vignette"
+  | .reisedokumentgebuehr => "Reisedokumentgebühr"
+  | .elektrizitaetsabgabe => "Elektrizitätsabgabe"
+  | .erdgasabgabe => "Erdgasabgabe"
+
+/-- Lesbarer Grund, warum ein Betrag im Modell nicht berechenbar ist. -/
+def grundText : Grund → String
+  | .eingabeFehlt => "Eingabe fehlt, nämlich Gemeindesatz, Einheitswert oder Verbrauch"
+  | .satzNichtGelesen => "Satz im RIS nicht gelesen oder nicht kundgemacht"
+  | .satzUnzulaessig => "Gemeindesatz außerhalb des gesetzlichen Rahmens"
+  | .keinLandesgesetzGefunden => "kein Landesgesetz gefunden"
+  | .landesgesetzRegeltNicht => "Landesgesetz regelt diesen Fall nicht, nur die FAG-Ermächtigung"
+  | .nichtFestgestellt => "Steuermessbetrag unter 15 Cent, nicht festgestellt"
+  | .modulOhneBetrag => "Modul nennt keinen Betrag"
+
+/-- Formatiert Cent als Euro-Betrag (z. B. `7267` → `"72,67 Euro"`). -/
+def centText (c : Nat) : String :=
+  let euro := c / 100
+  let rest := c % 100
+  let restStr := if rest < 10 then s!"0{rest}" else s!"{rest}"
+  s!"{euro},{restStr} Euro"
+
+/-- Erzeugt die Feldübersicht der Aufstellung direkt aus der Lean-Liste `List Eintrag`. -/
+def formularText (titel : String) (auf : List Eintrag) : String :=
+  let zeilen := auf.map fun e => s!"- {nameText e.name}: {centText e.betragCent}"
+  String.intercalate "\n" ([s!"ABGABENAUFSTELLUNG: {titel}", ""] ++ zeilen)
+
+/-- Text zu einem einzelnen Befund. -/
+private def befundBlock (nr : Nat) : Befund → String
+  | .fehlt n =>
+      s!"[{nr}] FEHLT — {nameText n}\n    Steht in der Liste des Modells für diese Lebenslage, fehlt aber in der Aufstellung."
+  | .ueberzaehlig n =>
+      s!"[{nr}] ÜBERZÄHLIG — {nameText n}\n    Steht in der Aufstellung, ist aber nach dem Modell für diese Lebenslage nicht einschlägig."
+  | .abweichend n auf mod =>
+      s!"[{nr}] ABWEICHEND — {nameText n}\n    Aufstellung: {centText auf}; Modell: {centText mod}."
+  | .doppelt n =>
+      s!"[{nr}] DOPPELT — {nameText n}\n    Mehrfach in der Aufstellung genannt (geprüft wird nur der erste Posten)."
+  | .nichtPruefbar n g =>
+      s!"[{nr}] NICHT PRÜFBAR (kein Fehler) — {nameText n}\n    Das Modell nennt keinen Betrag: {grundText g}."
+
+/-- Vollständiger Prüfbericht als Text. -/
+def bericht (titel : String) (l : Lebenslage) (auf : List Eintrag) : String :=
+  let bs := pruefe l auf
+  let fehler := bs.filter fun
+    | .nichtPruefbar _ _ => false
+    | _ => true
+  let offen := bs.length - fehler.length
+  let nichtPruefbar := if offen == 1 then "1 Posten nicht prüfbar" else s!"{offen} Posten nicht prüfbar"
+  let ergebnis :=
+    if fehler.isEmpty then s!"BESTANDEN im Modell (0 Abweichungen; {nichtPruefbar}, kein Beweis der Richtigkeit)"
+    else s!"NICHT BESTANDEN im Modell ({if fehler.length == 1 then "1 Befund" else s!"{fehler.length} Befunde"}; {nichtPruefbar})"
+  let kopf := [
+    s!"PRÜFBERICHT: {titel}",
+    s!"Posten in der Aufstellung: {auf.length}; Abgaben im Modell: {(abgaben l).length}.",
+    s!"Ergebnis: {ergebnis}."
+  ]
+  let bloecke := bs.zipIdx.map fun (b, i) => befundBlock (i + 1) b
+  String.intercalate "\n" (kopf ++ (if bloecke.isEmpty then [] else [""] ++ bloecke) ++
+    ["", "Keine Rechtsauskunft. Gilt nur im Rahmen des Modells (`Abgaben.Lebenslage`)."])
+
+/-- Beispiel-Aufstellung mit allen fünf Befundarten: Vignette fehlt, Hundeabgabe weicht ab (100 Euro)
+    und steht doppelt drin, Einfuhrumsatzsteuer ist überzählig, Grundsteuer/Abfallgebühr nicht prüfbar. -/
+def beispielAufstellung : List Eintrag :=
+  ((muster.filter fun e => e.name != .vignette).map fun e =>
+    if e.name == .hundeabgabe then ⟨.hundeabgabe, 10000⟩ else e) ++
+  [⟨.einfuhrumsatzsteuer, 2000⟩, ⟨.hundeabgabe, 7267⟩]
+
+theorem beispiel_alle_fuenf_befundarten :
+    .fehlt .vignette ∈ pruefe familie beispielAufstellung ∧
+    .abweichend .hundeabgabe 10000 7267 ∈ pruefe familie beispielAufstellung ∧
+    .ueberzaehlig .einfuhrumsatzsteuer ∈ pruefe familie beispielAufstellung ∧
+    .doppelt .hundeabgabe ∈ pruefe familie beispielAufstellung ∧
+    .nichtPruefbar .grundsteuer .eingabeFehlt ∈ pruefe familie beispielAufstellung := by
+  decide
+
+#eval IO.println (formularText "Haushalt 2026 (Aufstellung mit Fehlern)" beispielAufstellung)
+#eval IO.println (bericht "Aufstellung mit allen fünf Befundarten" familie beispielAufstellung)
+#eval IO.println (bericht "Muster-Aufstellung (Familie aus Faelle.Abgabenjahr)" familie muster)
 
 end AustrianLawLean.Pruefungen.Abgabenliste
