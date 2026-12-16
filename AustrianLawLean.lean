@@ -452,6 +452,14 @@ import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Verfahrenshilfe
+import AustrianLawLean.ZPO.Gesetzeskopf
+import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.ZPO.Prozessfaehigkeitsmangel
+import AustrianLawLean.ZPO.Streitgenossenschaft
+import AustrianLawLean.ZPO.Nebenintervention
+import AustrianLawLean.ZPO.Auktorbenennung
+import AustrianLawLean.ZPO.Prozessvertretung
+import AustrianLawLean.ZPO.Prozessvollmacht
 import AustrianLawLean.Faelle.UrlaubKreta
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.PRG.Begriff
