@@ -69,7 +69,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 262 (0 Tr
 ## Mutationstest
 
 `tools/mutiere.py` (71 Mutanten, 65 gültig, 6 ungültig; im ersten Lauf überlebten 8, mit `assoz_mutationstest` 6). Die 6 Überlebenden in `zugeordnet` sind gleichwertig: Sie betreffen nur den Wert null (`0 ≤ u`, `0 ≤ mehrwert`, `u < 1`, `mehrwert < 1`, `u ≤ 0`, `mehrwert ≤ 0`), für den `min` beziehungsweise `max` ebenfalls null ergibt.
-Sätze ohne brechenden Mutanten: `equity_h1`, `equity_h2`, `equity_monoton`, `equity_ausgaenge`, `equity_feststehend_schlaegt_offen`, `equity_aus_begriff` (Aussagen über Verfeinerung und Wertungsreihenfolge; bei einem Mutanten der Definition brechen die Beispielsätze). Definitionen ohne gültigen Mutanten (`equityMethode`, `restart`, `anteiligWeggelassenKorrekt`): Weitergaben oder Verknüpfungen schon bekannter Bausteine. Hand-Mutanten: `restart` mit `unterschiedsbetragArt u` statt des Rests bricht `assoz_rest_art`; `anteiligWeggelassenKorrekt` mit `anteilPromille + 1` bricht `assoz_anteilig_weggelassen`.
+Sätze ohne brechenden Mutanten: `equity_h1`, `equity_h2`, `equity_monoton`, `equity_ausgaenge`, `equity_feststehend_schlaegt_offen`, `equity_aus_begriff` (Aussagen über Verfeinerung und Wertungsreihenfolge; bei einem Mutanten der Definition brechen die Beispielsätze). Definitionen ohne gültigen Mutanten (`equityMethode`, `restart`, `anteiligWeggelassenKorrekt`): Weitergaben oder Verknüpfungen schon bekannter Bausteine. Hand-Mutanten (ausgeführt, je getötet): `restart` mit `unterschiedsbetragArt u` statt des Rests bricht `assoz_rest_art`; `anteiligWeggelassenKorrekt` mit `anteilPromille + 1` bricht `assoz_anteilig_weggelassen`.
 
 ## Nicht modelliert
 

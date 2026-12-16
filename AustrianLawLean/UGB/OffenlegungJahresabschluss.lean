@@ -70,9 +70,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 277 (18 T
 **Wortlautfragen und Rechtsprechung** (die Rechtssätze zu § 277 betreffen überwiegend die Zwangsstrafen nach § 283; sie sind oben eingeordnet):
 * § 277 Abs 1 Satz 1: „spätestens neun Monate nach dem Abschlussstichtag“ ist vorwärts mit der Klemmregel des § 902 ABGB (`Datum.plusMonate`) gerechnet; endet die Frist an einem freien Tag, ist offen, ob am nächsten Werktag noch rechtzeitig eingereicht werden kann (Art 5 EuFrÜb, `rechtzeitigBis`).
 * § 277 Abs 1 Z 2 bis 6 und Schlussteil Satz 1: Die Unterlagen nach Z 2, 5 und 6 sind nach Satz 1 binnen neun Monaten einzureichen; nur wenn zur Wahrung der Frist allein die Unterlagen nach Z 1, 3 und 4 eingereicht werden, sind sie unverzüglich nach Vorliegen nachzureichen. Ob die Z 3 und 4 für jede Gesellschaft gelten, sagt § 277 nicht (sie sind „gegebenenfalls“ zu erstellen).
-* § 277 Abs 1 Z 7: „die zeitgleich vorzulegen sind“: Der Zeitpunkt richtet sich nach der anderen Bestimmung; das Modell führt `Frist.zeitgleich`.
+* § 277 Abs 1 Z 7: „die zeitgleich vorzulegen sind“: Der Zeitpunkt richtet sich nach der anderen Bestimmung. Der Einleitungssatz („spätestens neun Monate nach dem Abschlussstichtag“) steht vor allen Z 1 bis 7; das Modell führt daher `Frist.binnenNeunMonatenUndZeitgleich`. Die engere Lesart, Z 7 nenne nur das „Wann“ und nehme die Neunmonatsfrist aus, ist möglich; sie würde `Frist.zeitgleich` ergeben (der Konstruktor bleibt für diese Lesart im Typ).
 * § 277 Abs 1 Schlussteil Satz 2: Für die Änderung bei nachträglicher Prüfung oder Feststellung nennt der Satz keine Frist (`Frist.keineFristAngabe`).
 * § 277 Abs 4 Z 2 bis 4: falls die Einordnung auf groß lautet, falls die Gesellschaft unter § 189a Z 1 lit. a … einzuordnen ist: Das Modell bildet das über die Größenklasse und zwei Bool-Merkmale des öffentlichen Interesses.
+* § 277 Abs 6 Satz 6: „Die Umsatzerlöse sind gleichzeitig mit der Einreichung bekannt zu geben.“ Der Satz hat keine ausdrückliche Bedingung, steht aber nach der Papiererleichterung (Satz 5). Bei Papierform ist die Pflicht `ja`; bei elektronischer Einreichung bleibt sie `offen` (Wortlaut unbedingt gegen engere Lesart nur bei Papier). Satz 5 nennt „den Jahresabschluss“: Papierform ist nur für die Unterlage Z 1 (Jahresabschluss und Lagebericht) zulässig, für alle anderen Unterlagen nicht; der gesondert nicht genannte Lagebericht wird mit dem Jahresabschluss gelesen.
 * § 277 Abs 6 Satz 5: „nicht 70 000 Euro“ überschreiten heißt bis einschließlich 70 000 Euro; die Umsatzerlöse der zwölf Monate sind Eingabe.
 * § 278 Abs 1 Satz 1: „kleine Gesellschaften mit beschränkter Haftung (§ 221 Abs. 1)“ schließt die Kleinstkapitalgesellschaften ein; ob die Kleinstgesellschaft Bilanz ohne Angaben nach § 242 Abs 1 erster Satz einreicht, ist als Pflicht der Bilanz allein gelesen.
 * § 278 Abs 1 Satz 2: „mit Buchstaben und römischen Zahlen versehenen Posten“: Das Modell unterscheidet die Gliederungsebene; die einzelnen Posten des § 224 sind Gegenstand eines anderen Pakets.
@@ -82,7 +83,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 277 (18 T
 * **Frist (`einreichungRechtzeitig`, `offenlegung_einreichung_grenzen`, `frist`, `offenlegung_frist_beispiele`, `fristwahrung`, `offenlegung_vorlaeufig`):** Neun Monate, beidseitig am Fristende und an den freien Tagen; ein vorläufiger Abschluss wahrt die Frist.
 * **Pflicht (`einreichungspflicht`, `offenlegung_pflicht_beispiele`, `verantwortlicher`, `offenlegung_konkurs`):** Nur die Löschung beendet die Pflicht; im Konkurs ist der Masseverwalter verantwortlich.
 * **Einheit, Erklärung, Form (`einheitZulaessig`, `offenlegung_einheit_monoton`, `offenlegung_einheit_grenzen`, `erklaerungsinhalt`, `offenlegung_erklaerung_beispiele`, `erklaerungRechtzeitig`, `erklaererGenuegt`, `offenlegung_erklaerer_beispiele`, `formZulaessig`, `umsatzBekanntzugeben`, `uebereinstimmungBestaetigen`, `datumsangabenPflicht`, `offenlegung_form_beispiele`):** Grenzen bei 1 000 Euro Einheit und bei 70 000 Euro Umsatz; die Erklärung nach Z 2 bis 4 hängt von Größenklasse und öffentlichem Interesse ab.
-* **Kleine Gesellschaft (`kleineEinzureichen`, `offenlegung_kleine_beispiele`, `postenMussEnthaltenSein`, `gesondertAnzugeben`, `offenlegung_posten_beispiele`):** Kleinstgesellschaften reichen nur die Bilanz ein; der Bestätigungsvermerk nur bei Prüfungspflicht (gesetzlicher Aufsichtsrat).
+* **Kleine Gesellschaft (`kleineEinzureichen`, `offenlegung_kleine_beispiele`, `postenMussEnthaltenSein`, `gesondertAnzugeben`, `offenlegung_posten_beispiele`):** Für mittelgroße und große Gesellschaften sagt § 278 nichts (`kleineEinzureichen` ist `none`: es gilt § 277 ohne die Maßgabe). Kleinstgesellschaften reichen nur die Bilanz ein; der Bestätigungsvermerk nur bei Prüfungspflicht (gesetzlicher Aufsichtsrat).
 
 **Annahmen:**
 * Tatsachen (Daten, Größenklasse, Umsatz, Aufsichtsrat, Löschung) sind Eingaben; „Wesentlichkeit“ und „unverzüglich“ sind `Wertung`. Beträge in Euro (Umsatz) und Anteile in Promille.
@@ -91,7 +92,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 277 (18 T
 
 ## Mutationstest
 
-`tools/mutiere.py` (81 Mutanten, 79 gültig, 2 ungültig, alle 79 gültigen getötet; im ersten Lauf überlebten 6, mit `offenlegung_mutationstest` keiner). Satz ohne brechenden Mutanten: `offenlegung_vorlaeufig` (Gleichheit, weil `fristwahrung` den Parameter für die Vorläufigkeit absichtlich nicht benutzt; ein Mutant, der ihn benutzt, bricht den Satz, aber kein Mutator erzeugt ihn). Hand-Mutant: `fristwahrung` mit `_vorlaeufigerJahresabschluss && …` bricht `offenlegung_vorlaeufig`.
+`tools/mutiere.py` (nach der Überarbeitung: 89 Mutanten, 87 gültig, 2 ungültig, alle 87 gültigen getötet; im ersten Lauf überlebten 6, mit `offenlegung_mutationstest` keiner). Satz ohne brechenden Mutanten: `offenlegung_vorlaeufig` (Gleichheit, weil `fristwahrung` den Parameter für die Vorläufigkeit absichtlich nicht benutzt; ein Mutant, der ihn benutzt, bricht den Satz, aber kein Mutator erzeugt ihn). Hand-Mutant (ausgeführt, getötet): `fristwahrung` mit `if _vorlaeufigerJahresabschluss then .nein else …` bricht `offenlegung_vorlaeufig`.
 
 ## Nicht modelliert
 
@@ -165,12 +166,14 @@ inductive Frist where
   | unverzueglichNachVorliegen
   /-- zeitgleich mit der Vorlage nach der anderen Bestimmung. -/
   | zeitgleich
+  /-- binnen neun Monaten (Einleitungssatz) und zugleich zeitgleich mit der Vorlage nach der anderen Bestimmung (Z 7). -/
+  | binnenNeunMonatenUndZeitgleich
   /-- Der Satz nennt keine Frist. -/
   | keineFristAngabe
   deriving DecidableEq, Repr
 
 /-- § 277 Abs 1 Z 1 bis 7 und Schlussteil: Z 1, 3 und 4 binnen neun Monaten; Z 2, 5 und 6 ebenfalls binnen neun Monaten, wenn aber zur Wahrung der Frist nur die Unterlagen nach Z 1, 3 und 4 eingereicht werden, nach Vorliegen
-    unverzüglich nachzureichen; Z 7 zeitgleich; die Änderung ist „auch“ einzureichen, eine Frist nennt der Satz nicht.
+    unverzüglich nachzureichen; Z 7 binnen neun Monaten (Einleitungssatz) und zeitgleich mit der Vorlage nach der anderen Bestimmung (die engere Lesart, Z 7 nenne nur das „Wann“, steht in den Spannungen); die Änderung ist „auch“ einzureichen, eine Frist nennt der Satz nicht.
     @key 10001702/p277/abs1/z1, 10001702/p277/abs1/z2, 10001702/p277/abs1/z3, 10001702/p277/abs1/z4, 10001702/p277/abs1/z5, 10001702/p277/abs1/z6, 10001702/p277/abs1/z7,
     @key 10001702/p277/abs1/s1/satz1, 10001702/p277/abs1/s1/satz2 -/
 def frist (nurZ134ZurFristwahrungEingereicht : Bool) : Unterlage → Frist
@@ -180,7 +183,7 @@ def frist (nurZ134ZurFristwahrungEingereicht : Bool) : Unterlage → Frist
   | .vermerke => if nurZ134ZurFristwahrungEingereicht then .unverzueglichNachVorliegen else .binnenNeunMonaten
   | .aufsichtsratsbericht => if nurZ134ZurFristwahrungEingereicht then .unverzueglichNachVorliegen else .binnenNeunMonaten
   | .ergebnisverwendungsbeschluss => if nurZ134ZurFristwahrungEingereicht then .unverzueglichNachVorliegen else .binnenNeunMonaten
-  | .berichteAusAnderenBestimmungen => .zeitgleich
+  | .berichteAusAnderenBestimmungen => .binnenNeunMonatenUndZeitgleich
   | .aenderung => .keineFristAngabe
 
 theorem offenlegung_frist_beispiele :
@@ -188,7 +191,7 @@ theorem offenlegung_frist_beispiele :
     frist true .corporateGovernanceBericht = .binnenNeunMonaten ∧ frist true .zahlungsbericht = .binnenNeunMonaten ∧
     frist true .vermerke = .unverzueglichNachVorliegen ∧ frist false .vermerke = .binnenNeunMonaten ∧
     frist true .aufsichtsratsbericht = .unverzueglichNachVorliegen ∧ frist true .ergebnisverwendungsbeschluss = .unverzueglichNachVorliegen ∧
-    frist false .ergebnisverwendungsbeschluss = .binnenNeunMonaten ∧ frist true .berichteAusAnderenBestimmungen = .zeitgleich ∧
+    frist false .ergebnisverwendungsbeschluss = .binnenNeunMonaten ∧ frist true .berichteAusAnderenBestimmungen = .binnenNeunMonatenUndZeitgleich ∧
     frist false .aenderung = .keineFristAngabe := by decide
 
 /-- Beidseitig am Fristende: Stichtag 31. 12. 2026, neun Monate: das rechnerische Ende ist der 30. 9. 2027 (Donnerstag, ein Werktag); der 1. 10. 2027 ist verspätet. Stichtag 30. 6. 2027: Ende am 30. 3. 2028 (Donnerstag).
@@ -303,15 +306,19 @@ inductive Form where
   deriving DecidableEq, Repr
 
 /-- § 277 Abs 6 Satz 1 und 5: Die Unterlagen sind elektronisch einzureichen (Satz 1); überschreiten die Umsatzerlöse in den zwölf Monaten vor dem Abschlussstichtag nicht 70 000 Euro, kann der Jahresabschluss auch in Papierform
-    eingereicht werden (Satz 5): bis einschließlich 70 000 Euro sind beide Formen zulässig, darüber nur die elektronische.
+    eingereicht werden (Satz 5): bis einschließlich 70 000 Euro ist die Papierform für den Jahresabschluss zulässig, für alle anderen Unterlagen und darüber nur die elektronische Form. Der Jahresabschluss ist hier mit der
+    Unterlage Z 1 (Jahresabschluss und Lagebericht) gelesen; der Satz nennt den Lagebericht nicht gesondert.
     @key 10001702/p277/abs6/satz1, 10001702/p277/abs6/satz5 -/
-def formZulaessig (umsatzerloeseEuro : Nat) : Form → Bool
+def formZulaessig (umsatzerloeseEuro : Nat) (unterlage : Unterlage) : Form → Bool
   | .elektronisch => true
-  | .papier => umsatzerloeseEuro ≤ 70000
+  | .papier => unterlage == Unterlage.jahresabschlussUndLagebericht && umsatzerloeseEuro ≤ 70000
 
-/-- § 277 Abs 6 Satz 6: Die Umsatzerlöse sind gleichzeitig mit der Einreichung bekannt zu geben (bei Einreichung in Papierform, auf die sich die Erleichterung stützt).
+/-- § 277 Abs 6 Satz 6: Die Umsatzerlöse sind gleichzeitig mit der Einreichung bekannt zu geben. Der Wortlaut nennt keine Bedingung; der Satz steht aber im Zusammenhang mit der Papiererleichterung (Satz 5).
+    Bei Papierform ist die Pflicht danach unstreitig (`ja`); bei elektronischer Einreichung hängt sie von der Lesart ab (Wortlaut: unbedingt, `ja`; engere Lesart: nur bei Papier, `nein`) und bleibt daher `offen`.
     @key 10001702/p277/abs6/satz6 -/
-def umsatzBekanntzugeben (form : Form) : Bool := form == Form.papier
+def umsatzBekanntzugeben (form : Form) : Wertung := match form with
+  | .papier => .ja
+  | .elektronisch => .offen
 
 /-- § 277 Abs 6 Satz 2: Wenn eine Unterlage nicht im Original eingereicht wird, hat der Einreicher zu bestätigen, dass die Einreichung mit dem Original übereinstimmt.
     @key 10001702/p277/abs6/satz2 -/
@@ -322,8 +329,10 @@ def uebereinstimmungBestaetigen (imOriginal : Bool) : Bool := !imOriginal
 def datumsangabenPflicht (pruefpflichtig : Bool) : Bool := pruefpflichtig
 
 theorem offenlegung_form_beispiele :
-    formZulaessig 70000 .papier = true ∧ formZulaessig 70001 .papier = false ∧ formZulaessig 70001 .elektronisch = true ∧ formZulaessig 0 .papier = true ∧
-    umsatzBekanntzugeben .papier = true ∧ umsatzBekanntzugeben .elektronisch = false ∧
+    formZulaessig 70000 .jahresabschlussUndLagebericht .papier = true ∧ formZulaessig 70001 .jahresabschlussUndLagebericht .papier = false ∧
+    formZulaessig 70001 .jahresabschlussUndLagebericht .elektronisch = true ∧ formZulaessig 0 .jahresabschlussUndLagebericht .papier = true ∧
+    formZulaessig 0 .aufsichtsratsbericht .papier = false ∧ formZulaessig 0 .vermerke .elektronisch = true ∧
+    umsatzBekanntzugeben .papier = .ja ∧ umsatzBekanntzugeben .elektronisch = .offen ∧
     uebereinstimmungBestaetigen false = true ∧ uebereinstimmungBestaetigen true = false ∧ datumsangabenPflicht true = true ∧ datumsangabenPflicht false = false := by decide
 
 /-! ## § 278: Offenlegung durch kleine Gesellschaften mit beschränkter Haftung -/
@@ -341,19 +350,23 @@ inductive KleineUnterlage where
   deriving DecidableEq, Repr
 
 /-- § 278 Abs 1 Satz 1 und 3: Kleine Gesellschaften mit beschränkter Haftung haben nur die Bilanz und den Anhang einzureichen, Kleinstkapitalgesellschaften nur die Bilanz ohne die Angaben nach § 242 Abs 1 erster Satz;
-    ist die Gesellschaft nach § 268 Abs 1 prüfungspflichtig, ist auch der Bestätigungsvermerk einzureichen. Prüfungspflichtig ist die kleine GmbH nur bei gesetzlichem Aufsichtsrat (`abschlussPruefungspflicht`).
+    ist die Gesellschaft nach § 268 Abs 1 prüfungspflichtig, ist auch der Bestätigungsvermerk einzureichen. Prüfungspflichtig ist die kleine GmbH nur bei gesetzlichem Aufsichtsrat (`abschlussPruefungspflicht`). Für mittelgroße und große Gesellschaften gilt § 278 nicht, das Ergebnis ist `none` (nicht geregelt: es gilt § 277 ohne die Maßgabe).
     @key 10001702/p278/abs1/satz1, 10001702/p278/abs1/satz3 -/
-def kleineEinzureichen (klasse : Klasse) (gesetzlicherAufsichtsrat : Bool) : KleineUnterlage → Bool
-  | .bilanz => true
-  | .anhang => klasse == Klasse.klein
-  | .angabenNach242Abs1Satz1 => klasse == Klasse.klein
-  | .bestaetigungsvermerk => abschlussPruefungspflicht true true false gesetzlicherAufsichtsrat klasse
+def kleineEinzureichen (klasse : Klasse) (gesetzlicherAufsichtsrat : Bool) (u : KleineUnterlage) : Option Bool :=
+  if klasse == Klasse.klein || klasse == Klasse.kleinst then
+    some (match u with
+      | .bilanz => true
+      | .anhang => klasse == Klasse.klein
+      | .angabenNach242Abs1Satz1 => klasse == Klasse.klein
+      | .bestaetigungsvermerk => abschlussPruefungspflicht true true false gesetzlicherAufsichtsrat klasse)
+  else none
 
 theorem offenlegung_kleine_beispiele :
-    kleineEinzureichen .klein false .bilanz = true ∧ kleineEinzureichen .klein false .anhang = true ∧ kleineEinzureichen .kleinst false .anhang = false ∧
-    kleineEinzureichen .kleinst false .angabenNach242Abs1Satz1 = false ∧ kleineEinzureichen .klein false .bestaetigungsvermerk = false ∧
-    kleineEinzureichen .klein true .bestaetigungsvermerk = true ∧ kleineEinzureichen .kleinst true .bestaetigungsvermerk = true ∧
-    kleineEinzureichen .kleinst false .bilanz = true := by decide
+    kleineEinzureichen .klein false .bilanz = some true ∧ kleineEinzureichen .klein false .anhang = some true ∧ kleineEinzureichen .kleinst false .anhang = some false ∧
+    kleineEinzureichen .kleinst false .angabenNach242Abs1Satz1 = some false ∧ kleineEinzureichen .klein false .bestaetigungsvermerk = some false ∧
+    kleineEinzureichen .klein true .bestaetigungsvermerk = some true ∧ kleineEinzureichen .kleinst true .bestaetigungsvermerk = some true ∧
+    kleineEinzureichen .kleinst false .bilanz = some true ∧
+    kleineEinzureichen .mittel false .bilanz = none ∧ kleineEinzureichen .gross true .bestaetigungsvermerk = none := by decide
 
 /-- Die Gliederungsebene eines Bilanzpostens (§ 224 Abs 2 und 3). -/
 inductive Ebene where

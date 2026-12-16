@@ -101,6 +101,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 271 (1 Tr
 
 ## Befunde
 
+* **Praktische Sicht (`pruefverbot`, `netzwerkPruefverbot`, `unabhaengigkeit_pruefverbot_monoton`, `unabhaengigkeit_pruefverbot_beispiele`, `unabhaengigkeit_netzwerk_pruefverbot_beispiele`):** Steht Ausschluss oder Befangenheit fest, darf der Prüfer nicht prüfen, auch wenn die andere Frage offen ist; `folge` allein bliebe dann `offen`, weil sie unterscheidet, welche Folge eintritt. Die Einnahmenanteile (`fuenfJahreMindestens`) prüfen die letzten fünf Einträge (älteste zuerst).
 * **Folge (`folge`, `unabhaengigkeit_folge_beispiele`, `unabhaengigkeit_folge_monoton`, `besorgnisBefangenheit`, `unabhaengigkeit_befangenheit_nur_anschein`):** Ausschluss geht vor Befangenheit; ist der Ausschluss offen, bleibt die Folge offen, auch wenn Befangenheit feststeht.
 * **Gründe des § 271 Abs 2 (`z1` bis `z7`, `ausgeschlossenEigen`, `unabhaengigkeit_gruende_beispiele`, `unabhaengigkeit_z2_grenzen`, `unabhaengigkeit_z7_grenzen`, `berufsgenosse`, `unabhaengigkeit_berufsgenosse_beispiele`, `gesellschaftBefangen`, `gesellschaftAusgeschlossen`, `unabhaengigkeit_gesellschaft_beispiele`, `anforderungenGelten`, `entgelt`, `unabhaengigkeit_entgelt_beispiele`):** Die Gründe sind je einzeln und beidseitig geprüft (199/200 Promille, 299/300, vier und fünf Jahre, 24-Monats-Grenze). Z 3 (fehlende Eintragung) gilt nicht für den Berufsgenossen.
 * **Fünffach groß und § 271a (`fuenffachGross`, `unabhaengigkeit_fuenffach_grenzen`, `a1z1` bis `a1z4`, `gruende271a`, `gruendeAnwendbar`, `unabhaengigkeit_271a_beispiele`, `berufsgenosse271a`, `gesellschaft271a`, `konzernpruefer271a`, `leistungenErlaubt`, `unabhaengigkeit_erlaubt_monoton`, `unabhaengigkeit_erlaubt_beispiele`, `ausnahmeVonBehoerde`, `unabhaengigkeit_ausnahme_beispiele`):** Grenzen 125 000 000 und 250 000 000 Euro; sieben Vermerke, Unterbrechung ab drei Geschäftsjahren; Ausnahme höchstens zwei Geschäftsjahre.
@@ -115,9 +116,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 271 (1 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (261 Mutanten, 254 gültig, 7 ungültig; im ersten Lauf überlebten 51, nach Ergänzung von `unabhaengigkeit_ausgangsfaelle` und `unabhaengigkeit_mutationstest` 15). Die 15 Überlebenden sind gleichwertige Mutanten: 14 vertauschen die Argumente einer Kleeneschen Verknüpfung (`Wertung.oder`, `Wertung.und`; sie sind kommutativ und assoziativ, daher ist der Wert gleich: `z1`, `gruendeOhneZ3`, `ausgeschlossenEigen`, `berufsgenosse`, `ausgeschlossen`, `gesellschaftBefangen`, `a1z2`, `gruende271a`, `berufsgenosse271a`, `konzernpruefer271a`, `ausnahmeVonBehoerde`). Der 15. ersetzt in `zeitraumErfasst` das `Datum.lt leistungstag zeitraumBeginn` durch `≤`; am Tag des Zeitraumbeginns ist schon der erste Teil der Verknüpfung wahr, der Mutant ist also gleichwertig.
-Sätze ohne brechenden Mutanten: `folge_h1`, `folge_h2`, `unabhaengigkeit_folge_monoton` (Monotonie- und Verfeinerungssätze; ein Mutant der Definition macht sie nicht falsch, er bricht höchstens die Beispiele) und `unabhaengigkeit_befangenheit_nur_anschein` (Gleichheit, weil `besorgnisBefangenheit` den Parameter `_tatsaechlichUnabhaengig` absichtlich nicht benutzt; Hand-Mutant: `besorgnisBefangenheit` mit `if tatsächlich then .nein else anschein` bricht den Satz, aber kein Mutator erzeugt ihn). Die zugehörigen Definitionen sind durch die Beispielsätze getötet.
-Definitionen ohne gültigen Mutanten (`besorgnisBefangenheit`, `z3`, `z5`, `z6`, `a1z3`): einfache Weitergabe eines einzigen Bool. Hand-Mutanten: `z3` mit `!g.eintragungFehlt`, `z5` mit `!g.verbundenMitZ4Person`, `z6` mit `!g.beschaeftigtAusgeschlossene`, `a1z3` mit `!g.mitwirkungInformationssysteme` kippen jeweils `unabhaengigkeit_gruende_beispiele` beziehungsweise `unabhaengigkeit_271a_beispiele`, die den Grund einzeln auf `.ja` setzen.
+`tools/mutiere.py` (nach der Überarbeitung: 268 Mutanten, 259 gültig, 9 ungültig, 241 getötet; im ersten Lauf überlebten 51, nach Ergänzung von `unabhaengigkeit_ausgangsfaelle` und `unabhaengigkeit_mutationstest` 15, jetzt 18). Die 18 Überlebenden sind gleichwertige Mutanten: 17 vertauschen die Argumente einer Kleeneschen Verknüpfung (`Wertung.oder`, `Wertung.und`; sie sind kommutativ und assoziativ, daher ist der Wert gleich: `z1`, `gruendeOhneZ3`, `ausgeschlossenEigen`, `berufsgenosse`, `ausgeschlossen`, `gesellschaftBefangen`, `a1z2`, `gruende271a`, `berufsgenosse271a`, `konzernpruefer271a`, `ausnahmeVonBehoerde`, `netzwerkPruefverbot`; dazu ersetzt ein Mutant `pruefverbot` durch `gesellschaftBefangen`, das dieselbe Verknüpfung `Wertung.oder` ist). Der letzte ersetzt in `zeitraumErfasst` das `Datum.lt leistungstag zeitraumBeginn` durch `≤`; am Tag des Zeitraumbeginns ist schon der erste Teil der Verknüpfung wahr, der Mutant ist also gleichwertig.
+Sätze ohne brechenden Mutanten: `folge_h1`, `folge_h2`, `unabhaengigkeit_folge_monoton` (Monotonie- und Verfeinerungssätze; ein Mutant der Definition macht sie nicht falsch, er bricht höchstens die Beispiele) und `unabhaengigkeit_befangenheit_nur_anschein` (Gleichheit, weil `besorgnisBefangenheit` den Parameter `_tatsaechlichUnabhaengig` absichtlich nicht benutzt; der Hand-Mutant unten bricht ihn). Die zugehörigen Definitionen sind durch die Beispielsätze getötet.
+Definitionen ohne gültigen Mutanten (`besorgnisBefangenheit`, `z3`, `z5`, `z6`, `a1z3`): einfache Weitergabe eines einzigen Bool. Hand-Mutanten, mit `lake env lean` auf Kopien der Datei ausgeführt und je getötet: `z3` mit `!g.eintragungFehlt` (bricht `unabhaengigkeit_gruende_beispiele`), `z5` mit `!g.verbundenMitZ4Person` und `z6` mit `!g.beschaeftigtAusgeschlossene` (brechen `unabhaengigkeit_gruende_beispiele`), `a1z3` mit `!g.mitwirkungInformationssysteme` (bricht `unabhaengigkeit_271a_beispiele`), `besorgnisBefangenheit` mit `if _tatsaechlichUnabhaengig then .nein else anscheinAbhaengigkeit` (bricht `unabhaengigkeit_befangenheit_nur_anschein`).
 
 ## Nicht modelliert
 
@@ -180,6 +181,18 @@ theorem unabhaengigkeit_folge_beispiele :
     folge .ja .ja = .ausgeschlossen ∧ folge .ja .nein = .ausgeschlossen ∧ folge .nein .ja = .befangen ∧ folge .nein .nein = .nichtGeregelt ∧
     folge .nein .offen = .offen ∧ folge .offen .ja = .offen ∧ folge .offen .nein = .offen ∧ folge .ja .offen = .ausgeschlossen := by decide
 
+/-- Praktische Sicht: Der Prüfer darf nach dieser Vorschrift nicht prüfen, wenn er ausgeschlossen oder befangen ist. Steht eines von beiden fest (`ja`), ist das Verbot `ja`, auch wenn das andere offen ist
+    (feststehend schlägt offen); sind beide `nein`, gibt es aus dieser Vorschrift kein Verbot (`nein`); sonst ist es `offen`. Anders als `folge` unterscheidet diese Sicht nicht, welche der beiden Folgen eintritt. -/
+def pruefverbot (ausgeschlossen befangen : Wertung) : Wertung := Wertung.oder ausgeschlossen befangen
+
+theorem unabhaengigkeit_pruefverbot_monoton : Monoton (fun t : Wertung × Wertung => pruefverbot t.1 t.2) := by
+  intro ⟨a, b⟩ ⟨a', b'⟩ ⟨ha, hb⟩
+  exact Wertung.oder_mono ha hb
+
+theorem unabhaengigkeit_pruefverbot_beispiele :
+    pruefverbot .ja .offen = .ja ∧ pruefverbot .offen .ja = .ja ∧ pruefverbot .offen .nein = .offen ∧ pruefverbot .nein .offen = .offen ∧
+    pruefverbot .nein .nein = .nein ∧ pruefverbot .offen .offen = .offen := by decide
+
 /-! ## § 271 Abs 1: Besorgnis der Befangenheit -/
 
 /-- § 271 Abs 1 und RS0130980: Befangenheit ist zu besorgen, wenn bei objektiver Betrachtung auch nur der Anschein einer Abhängigkeit besteht; auf die tatsächliche Unabhängigkeit kommt es nicht an. Das Ergebnis
@@ -187,6 +200,7 @@ theorem unabhaengigkeit_folge_beispiele :
     @key 10001702/p271/abs1 -/
 def besorgnisBefangenheit (anscheinAbhaengigkeit : Wertung) (_tatsaechlichUnabhaengig : Bool) : Wertung := anscheinAbhaengigkeit
 
+/-- Dokumentation der Lesart von RS0130980, kein Beweis über die Rechtslage: Die Funktion benutzt ihren zweiten Parameter nicht; der Satz hält das fest, damit eine spätere Änderung auffällt. -/
 theorem unabhaengigkeit_befangenheit_nur_anschein (w : Wertung) (a b : Bool) : besorgnisBefangenheit w a = besorgnisBefangenheit w b := rfl
 
 /-! ## § 271 Abs 2 und 3: Ausschlussgründe -/
@@ -225,10 +239,16 @@ structure Grund where
   verbundenMitZ4Person : Bool
   /-- Z 6: Er beschäftigt bei der Prüfung eine Person, die nach Z 1, 2, 4 oder 5 nicht Abschlussprüfer sein darf. -/
   beschaeftigtAusgeschlossene : Bool
-  /-- Z 7: Die Anteile der Einnahmen aus der Gesellschaft an den Gesamteinnahmen in den letzten fünf Jahren in Promille. -/
+  /-- Z 7: Die Anteile der Einnahmen aus der Gesellschaft an den Gesamteinnahmen in den letzten Jahren in Promille (älteste zuerst; geprüft werden die letzten fünf). -/
   einnahmenanteile : List Nat
   /-- Z 7: Dies ist auch im laufenden Geschäftsjahr zu erwarten (Wertung). -/
   einnahmenAuchLaufendErwartet : Wertung
+
+/-- „In den letzten fünf Jahren jeweils mindestens“ `grenze` Promille: Geprüft werden die letzten fünf Einträge der Liste (älteste zuerst, das jüngste Jahr zuletzt); ältere Einträge sind ohne Einfluss, und es
+    müssen fünf Jahre vorliegen (ein fehlendes Jahr genügt nicht). -/
+def fuenfJahreMindestens (grenze : Nat) (anteile : List Nat) : Bool :=
+  let letzte := anteile.reverse.take 5
+  letzte.length == 5 && letzte.all (fun x => grenze ≤ x)
 
 /-- Ein neutraler Fall ohne Ausschlussgrund. -/
 def neutral : Grund :=
@@ -277,7 +297,7 @@ def z6 (g : Grund) : Wertung := Wertung.ofBool g.beschaeftigtAusgeschlossene
     Alle fünf Jahre müssen erfasst und jeweils mindestens 300 Promille sein; ein fehlendes Jahr genügt nicht.
     @key 10001702/p271/abs2/z7 -/
 def z7 (g : Grund) : Wertung :=
-  Wertung.und (Wertung.ofBool (g.einnahmenanteile.length == 5 && g.einnahmenanteile.all (fun x => 300 ≤ x))) g.einnahmenAuchLaufendErwartet
+  Wertung.und (Wertung.ofBool (fuenfJahreMindestens 300 g.einnahmenanteile)) g.einnahmenAuchLaufendErwartet
 
 /-- Die Gründe, die auch für den Berufsgenossen (Abs 3) und für Netzwerk und Gesellschaft gelten: Z 1, 2, 4, 5, 6 und 7 (nicht Z 3). -/
 def gruendeOhneZ3 (g : Grund) : Wertung :=
@@ -319,6 +339,8 @@ theorem unabhaengigkeit_z7_grenzen :
     z7 { neutral with einnahmenanteile := [300, 300, 300, 300, 300], einnahmenAuchLaufendErwartet := .ja } = .ja ∧
     z7 { neutral with einnahmenanteile := [300, 300, 300, 300, 299], einnahmenAuchLaufendErwartet := .ja } = .nein ∧
     z7 { neutral with einnahmenanteile := [300, 300, 300, 300], einnahmenAuchLaufendErwartet := .ja } = .nein ∧
+    z7 { neutral with einnahmenanteile := [10, 300, 300, 300, 300, 300], einnahmenAuchLaufendErwartet := .ja } = .ja ∧
+    z7 { neutral with einnahmenanteile := [300, 300, 300, 300, 300, 299], einnahmenAuchLaufendErwartet := .ja } = .nein ∧
     z7 { neutral with einnahmenanteile := [300, 300, 300, 300, 300], einnahmenAuchLaufendErwartet := .nein } = .nein ∧
     z7 { neutral with einnahmenanteile := [300, 300, 300, 300, 300], einnahmenAuchLaufendErwartet := .offen } = .offen := by decide
 
@@ -357,10 +379,13 @@ inductive Pruefungsart where
   deriving DecidableEq, Repr
 
 /-- § 271 Abs 5: Die Anforderungen der Abs 1 bis 4 gelten auch für die Prüfung der Nachhaltigkeitsberichterstattung (mit Bezug auf den Zusicherungsvermerk statt des Bestätigungsvermerks) und für
-    Konzernabschlussprüfer: für alle drei Arten.
+    Konzernabschlussprüfer: für alle drei Arten. Die Funktion ist deshalb konstant `true`; sie ist Dokumentation der Zuordnung (Satz `unabhaengigkeit_anforderungen_alle_arten`: für jede Art), kein Rechenschritt.
     @key 10001702/p271/abs5 -/
 def anforderungenGelten : Pruefungsart → Bool
   | _ => true
+
+theorem unabhaengigkeit_anforderungen_alle_arten : ∀ a : Pruefungsart, anforderungenGelten a = true := by
+  intro a; cases a <;> rfl
 
 /-- § 271 Abs 6: Kein Entgelt für dennoch erbrachte Leistungen, wenn der Abschlussprüfer weiß, dass er ausgeschlossen oder befangen ist (Satz 1), wenn er seine Ausgeschlossenheit erkennen hätte müssen oder
     seine Befangenheit grob fahrlässig nicht erkannt hat (Satz 2). In den anderen Fällen sagt die Norm nichts (`none`).
@@ -396,7 +421,7 @@ theorem unabhaengigkeit_fuenffach_grenzen :
 
 /-- Die Tatsachen zu den Gründen des § 271a Abs 1. -/
 structure Grund271a where
-  /-- Z 1: Die Anteile der Einnahmen aus der Gesellschaft an den Gesamteinnahmen der letzten fünf Jahre in Promille. -/
+  /-- Z 1: Die Anteile der Einnahmen aus der Gesellschaft an den Gesamteinnahmen der letzten Jahre in Promille (älteste zuerst; geprüft werden die letzten fünf). -/
   einnahmenanteile : List Nat
   /-- Z 1: Dies ist auch im laufenden Geschäftsjahr zu erwarten (Wertung). -/
   einnahmenAuchLaufendErwartet : Wertung
@@ -421,7 +446,7 @@ def neutral271a : Grund271a :=
 /-- § 271a Abs 1 Z 1: In den letzten fünf Jahren jeweils mindestens 15 Prozent (150 Promille), wenn dies auch im laufenden Geschäftsjahr zu erwarten ist.
     @key 10001702/p271a/abs1/z1 -/
 def a1z1 (g : Grund271a) : Wertung :=
-  Wertung.und (Wertung.ofBool (g.einnahmenanteile.length == 5 && g.einnahmenanteile.all (fun x => 150 ≤ x))) g.einnahmenAuchLaufendErwartet
+  Wertung.und (Wertung.ofBool (fuenfJahreMindestens 150 g.einnahmenanteile)) g.einnahmenAuchLaufendErwartet
 
 /-- § 271a Abs 1 Z 2: Rechts- oder Steuerberatung über das Aufzeigen von Gestaltungsalternativen hinaus mit nicht nur unwesentlicher Auswirkung.
     @key 10001702/p271a/abs1/z2 -/
@@ -449,6 +474,7 @@ theorem unabhaengigkeit_271a_beispiele :
     a1z4 { neutral271a with vermerke := 7, unterbrechungGeschaeftsjahre := 2 } = .ja ∧ a1z4 { neutral271a with vermerke := 7, unterbrechungGeschaeftsjahre := 3 } = .nein ∧
     a1z1 { neutral271a with einnahmenanteile := [150, 150, 150, 150, 150], einnahmenAuchLaufendErwartet := .ja } = .ja ∧
     a1z1 { neutral271a with einnahmenanteile := [150, 150, 150, 150, 149], einnahmenAuchLaufendErwartet := .ja } = .nein ∧
+    a1z1 { neutral271a with einnahmenanteile := [0, 150, 150, 150, 150, 150], einnahmenAuchLaufendErwartet := .ja } = .ja ∧
     a1z2 { neutral271a with beratung := true, beratungUeberAufzeigenHinaus := .ja, beratungWesentlich := .ja } = .ja ∧
     a1z2 { neutral271a with beratung := true, beratungUeberAufzeigenHinaus := .nein, beratungWesentlich := .ja } = .nein ∧
     a1z2 { neutral271a with beratung := true, beratungUeberAufzeigenHinaus := .offen, beratungWesentlich := .ja } = .offen ∧
@@ -518,6 +544,14 @@ theorem unabhaengigkeit_netzwerk_beispiele :
     @key 10001702/p271b/abs2/satz1, 10001702/p271b/abs2/satz2 -/
 def netzwerkFolge (imNetzwerk befangenheitsgrund ausschlussgrund schutzmassnahmenWirksam : Wertung) : Folge :=
   folge (Wertung.und imNetzwerk ausschlussgrund) (Wertung.und imNetzwerk (Wertung.und befangenheitsgrund (Wertung.nicht schutzmassnahmenWirksam)))
+
+/-- Praktische Sicht im Netzwerk: Der Abschlussprüfer darf wegen des Netzwerkmitglieds nicht prüfen, wenn er ausgeschlossen oder befangen ist (feststehend schlägt offen). -/
+def netzwerkPruefverbot (imNetzwerk befangenheitsgrund ausschlussgrund schutzmassnahmenWirksam : Wertung) : Wertung :=
+  pruefverbot (Wertung.und imNetzwerk ausschlussgrund) (Wertung.und imNetzwerk (Wertung.und befangenheitsgrund (Wertung.nicht schutzmassnahmenWirksam)))
+
+theorem unabhaengigkeit_netzwerk_pruefverbot_beispiele :
+    netzwerkPruefverbot .ja .offen .ja .nein = .ja ∧ netzwerkPruefverbot .ja .ja .offen .nein = .ja ∧ netzwerkPruefverbot .ja .offen .nein .nein = .offen ∧
+    netzwerkPruefverbot .nein .ja .ja .nein = .nein ∧ netzwerkFolge .ja .offen .ja .nein = .ausgeschlossen := by decide
 
 /-- **Satz (Monotonie):** Die Folge im Netzwerk ist in allen vier Wertungen monoton. -/
 theorem unabhaengigkeit_netzwerk_monoton :

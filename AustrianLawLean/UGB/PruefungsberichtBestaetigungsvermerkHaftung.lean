@@ -124,7 +124,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 272 (0 Tr
 * **Rechte und Vorlage (`recht`, `pruefung_recht_beispiele`, `pruefung_recht_zeitpunkt`, `vorlageRechtzeitig`, `vorzulegen`, `pruefung_vorlage_beispiele`, `weitergabeErlaubt`, `pruefung_weitergabe_monoton`, `pruefung_weitergabe_beispiele`):** Prüfungsberichte sind nur vorzulegen, wenn eine Prüfung stattgefunden hat; die Weitergabe an den Konzernprüfer nur bei Mutter außerhalb von EU und EWR.
 * **Prüfungsbericht (`festzustellen`, `pruefung_bericht_beispiele`, `anfuehrenPflicht`, `pruefung_bericht_monoton`, `berichtspflichtUnverzueglich`, `negativfeststellungPflicht`, `vorzulegenAn`, `berichteZusammenfassen`, `pruefung_bericht_weiteres`):** Konzernfeststellungen nur beim Konzern; Berichtspflicht, sobald eine der drei Wertungen `ja` ist.
 * **Vermerke (`urteilZulaessig`, `vermerkPflicht`, `pruefung_vermerk_beispiele`, `pruefung_vermerk_monoton`, `sinngemaessAnzuwenden`, `alsAbschnittAufnehmen`, `vermerkeZusammenfassen`, `vermerkform`, `mindestzahlUnterzeichner`, `vermerkImPruefungsbericht`, `pruefung_vermerk_form`):** Das Urteil zum Lagebericht (Abs 5) und die Fortführungserklärung gibt es nur beim Bestätigungsvermerk.
-* **Haftung (`mehrfachGross`, `haftungsgrenzeEuro`, `grenzeJePruefung`, `grenzeBleibtBeiMehreren`, `pruefung_haftung_grenzen`, `haftetFuerSchaden`, `gesamtschuldner`, `haftungsvereinbarungWirksam`, `pruefung_haftung_grund`, `verschwiegenheit`, `zugangZuInformationen`):** Beträge 2, 4, 8 und 12 Millionen Euro an den Grenzen 125, 250 und 500 Millionen Euro; keine Grenze bei Vorsatz oder bei Kenntnis der Befangenheit.
+* **Grenze und Verschwiegenheit (`Grenze`, `Verpflichteter`, `Gegenueber`, `verschwiegenheit`):** „Keine Grenze“ ist der Konstruktor `Grenze.unbeschraenkt` (Aussage des Gesetzes), nicht `none`. Die Verschwiegenheit nennt, wer wem gegenüber verpflichtet ist; `none` heißt, dass die Sätze nichts sagen.
+* **Haftung (`mehrfachGross`, `haftungsgrenzeEuro`, `grenzeJePruefung`, `haftungsgrenzeGesamt`, `pruefung_grenze_unabhaengig_von_zahl`, `pruefung_haftung_grenzen`, `haftetFuerSchaden`, `gesamtschuldner`, `haftungsvereinbarungWirksam`, `pruefung_haftung_grund`, `verschwiegenheit`, `zugangZuInformationen`):** Beträge 2, 4, 8 und 12 Millionen Euro an den Grenzen 125, 250 und 500 Millionen Euro; keine Grenze bei Vorsatz oder bei Kenntnis der Befangenheit.
 * **Verjährung, Aufteilung, Dritthaftung (`anknuepfung`, `verjaehrt`, `pruefung_verjaehrung_beispiele`, `aufteilung`, `pruefung_aufteilung_summe`, `pruefung_aufteilung_beispiel`, `dritthaftung`, `pruefung_dritthaftung_beispiele`):** Die Aufteilung nach dem Prioritätsprinzip überschreitet den Höchstbetrag nie.
 * **Meinungsverschiedenheiten (`darfAntragStellen`, `gerichtAusschliesslichZustaendig`, `pruefung_276_beispiele`):** Antragsberechtigt sind Prüfer und gesetzliche Vertreter.
 
@@ -135,8 +136,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 272 (0 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (187 Mutanten, 176 gültig, 11 ungültig; im ersten Lauf überlebten 19, mit `pruefung_mutationstest` 1). Der Überlebende vertauscht in `berichtspflichtUnverzueglich` die Argumente einer Kleeneschen Verknüpfung; `Wertung.oder` ist kommutativ und assoziativ, der Mutant ist gleichwertig.
-Sätze ohne brechenden Mutanten: `pruefung_recht_zeitpunkt` (Gleichheit der Rechte vor und nach der Aufstellung; `recht` benutzt den Zeitparameter absichtlich nicht; Hand-Mutant: `recht` mit `if zeitpunkt then … else …` bricht den Satz) und `pruefung_vermerk_monoton` (Monotoniesatz).
+`tools/mutiere.py` (nach der Überarbeitung: 188 Mutanten, 179 gültig, 9 ungültig, 178 getötet; im ersten Lauf überlebten 19, mit `pruefung_mutationstest` 1). Der Überlebende vertauscht in `berichtspflichtUnverzueglich` die Argumente einer Kleeneschen Verknüpfung; `Wertung.oder` ist kommutativ und assoziativ, der Mutant ist gleichwertig.
+Sätze ohne brechenden Mutanten: `pruefung_recht_zeitpunkt` (Gleichheit der Rechte vor und nach der Aufstellung; `recht` benutzt den Zeitparameter absichtlich nicht; Hand-Mutant (ausgeführt, getötet): `recht` mit `if _vorAufstellung then some .nein else some .ja` bei den gesetzlichen Vertretern (Einsicht) bricht den Satz) `pruefung_vermerk_monoton` (Monotoniesatz) und `pruefung_grenze_unabhaengig_von_zahl` (Gleichheit, weil `haftungsgrenzeGesamt` die Zahlen absichtlich nicht benutzt; ein Mutant, der sie benutzt, bricht den Satz, kein Mutator erzeugt ihn).
 
 ## Nicht modelliert
 
@@ -445,15 +446,23 @@ theorem pruefung_vermerk_form :
 def mehrfachGross (faktor : Nat) (m : Merkmale) : Bool :=
   klasse m == Klasse.gross && (faktor * 25000000 < m.bilanzsumme || faktor * 50000000 < m.umsatz)
 
+/-- Die Haftungsgrenze: ein Höchstbetrag in Euro oder keine Grenze. „Keine Grenze“ ist eine Aussage des Gesetzes (Vorsatz, Satz 7), nicht das Fehlen einer Aussage; deshalb ein eigener Konstruktor statt `none`. -/
+inductive Grenze where
+  /-- Die Haftung ist mit diesem Betrag in Euro begrenzt. -/
+  | hoechstens (euro : Nat)
+  /-- Keine Grenze: Vorsatz oder Handeln in Kenntnis oder grob fahrlässiger Unkenntnis der Befangenheit oder Ausgeschlossenheit. -/
+  | unbeschraenkt
+  deriving DecidableEq, Repr
+
 /-- § 275 Abs 2 Satz 4 und 7: Die Haftungsgrenze bei Fahrlässigkeit in Euro: zwei Millionen bei einer kleinen oder mittelgroßen Gesellschaft, vier bei einer großen, acht bei fünffach großen, zwölf bei zehnfach großen. Bei
-    Vorsatz gilt keine Grenze (`none`); auch nicht für einen Abschlussprüfer, der in Kenntnis oder grob fahrlässiger Unkenntnis seiner Befangenheit oder Ausgeschlossenheit gehandelt hat (Satz 7).
+    Vorsatz gilt keine Grenze (`Grenze.unbeschraenkt`); auch nicht für einen Abschlussprüfer, der in Kenntnis oder grob fahrlässiger Unkenntnis seiner Befangenheit oder Ausgeschlossenheit gehandelt hat (Satz 7).
     @key 10001702/p275/abs2/satz4, 10001702/p275/abs2/satz7 -/
-def haftungsgrenzeEuro (m : Merkmale) (nurFahrlaessig : Bool) (inKenntnisOderGrobFahrlaessigerUnkenntnisDerBefangenheit : Bool) : Option Nat :=
-  if !nurFahrlaessig || inKenntnisOderGrobFahrlaessigerUnkenntnisDerBefangenheit then none
-  else if mehrfachGross 10 m then some 12000000
-  else if mehrfachGross 5 m then some 8000000
-  else if klasse m == Klasse.gross then some 4000000
-  else some 2000000
+def haftungsgrenzeEuro (m : Merkmale) (nurFahrlaessig : Bool) (inKenntnisOderGrobFahrlaessigerUnkenntnisDerBefangenheit : Bool) : Grenze :=
+  if !nurFahrlaessig || inKenntnisOderGrobFahrlaessigerUnkenntnisDerBefangenheit then .unbeschraenkt
+  else if mehrfachGross 10 m then .hoechstens 12000000
+  else if mehrfachGross 5 m then .hoechstens 8000000
+  else if klasse m == Klasse.gross then .hoechstens 4000000
+  else .hoechstens 2000000
 
 /-- Wofür die Grenze gilt. -/
 inductive Pruefung where
@@ -463,25 +472,31 @@ inductive Pruefung where
 
 /-- § 275 Abs 2 Satz 5: Für Pflichtverletzungen anlässlich der Prüfung der Nachhaltigkeitsberichterstattung gelten die Haftungsgrenzen noch einmal, also je Prüfung gesondert und mit denselben Beträgen.
     @key 10001702/p275/abs2/satz5 -/
-def grenzeJePruefung (_p : Pruefung) (m : Merkmale) (nurFahrlaessig befangen : Bool) : Option Nat := haftungsgrenzeEuro m nurFahrlaessig befangen
+def grenzeJePruefung (_p : Pruefung) (m : Merkmale) (nurFahrlaessig befangen : Bool) : Grenze := haftungsgrenzeEuro m nurFahrlaessig befangen
 
-/-- § 275 Abs 2 Satz 6: Die Beschränkungen gelten auch bei mehreren beteiligten Abschlussprüfern, mehreren ersatzpflichtigen Handlungen und ohne Rücksicht darauf, ob andere Beteiligte vorsätzlich gehandelt haben.
+/-- § 275 Abs 2 Satz 6: Die Beschränkungen gelten auch bei mehreren beteiligten Abschlussprüfern, mehreren ersatzpflichtigen Handlungen und ohne Rücksicht darauf, ob andere Beteiligte vorsätzlich gehandelt haben:
+    Die Grenze ist eine Gesamtgrenze und hängt nicht von diesen Zahlen ab (`pruefung_grenze_unabhaengig_von_zahl`). Die Zahlen sind Parameter, damit der Satz sie ausdrücklich ausschließt.
     @key 10001702/p275/abs2/satz6 -/
-def grenzeBleibtBeiMehreren (_anzahlPruefer _anzahlHandlungen : Nat) (_andereVorsaetzlich : Bool) : Bool := true
+def haftungsgrenzeGesamt (m : Merkmale) (nurFahrlaessig befangen : Bool) (_anzahlPruefer _anzahlHandlungen : Nat) (_andereVorsaetzlich : Bool) : Grenze :=
+  haftungsgrenzeEuro m nurFahrlaessig befangen
+
+/-- Die Gesamtgrenze ist von Zahl der Prüfer, Zahl der Handlungen und vorsätzlichem Handeln anderer unabhängig. -/
+theorem pruefung_grenze_unabhaengig_von_zahl (m : Merkmale) (f b : Bool) (p h p' h' : Nat) (v v' : Bool) :
+    haftungsgrenzeGesamt m f b p h v = haftungsgrenzeGesamt m f b p' h' v' := rfl
 
 theorem pruefung_haftung_grenzen :
-    haftungsgrenzeEuro { bilanzsumme := 1000000, umsatz := 1000000, arbeitnehmer := 5 } true false = some 2000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true false = some 4000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 125000000, umsatz := 60000000, arbeitnehmer := 300 } true false = some 4000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 125000001, umsatz := 60000000, arbeitnehmer := 300 } true false = some 8000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 250000001, arbeitnehmer := 300 } true false = some 8000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 250000000, umsatz := 60000000, arbeitnehmer := 300 } true false = some 8000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 250000001, umsatz := 60000000, arbeitnehmer := 300 } true false = some 12000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 500000001, arbeitnehmer := 300 } true false = some 12000000 ∧
-    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } false false = none ∧
-    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true true = none ∧
-    grenzeJePruefung .nachhaltigkeitsberichterstattung { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true false = some 4000000 ∧
-    grenzeBleibtBeiMehreren 3 2 true = true := by decide
+    haftungsgrenzeEuro { bilanzsumme := 1000000, umsatz := 1000000, arbeitnehmer := 5 } true false = .hoechstens 2000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true false = .hoechstens 4000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 125000000, umsatz := 60000000, arbeitnehmer := 300 } true false = .hoechstens 4000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 125000001, umsatz := 60000000, arbeitnehmer := 300 } true false = .hoechstens 8000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 250000001, arbeitnehmer := 300 } true false = .hoechstens 8000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 250000000, umsatz := 60000000, arbeitnehmer := 300 } true false = .hoechstens 8000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 250000001, umsatz := 60000000, arbeitnehmer := 300 } true false = .hoechstens 12000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 500000001, arbeitnehmer := 300 } true false = .hoechstens 12000000 ∧
+    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } false false = .unbeschraenkt ∧
+    haftungsgrenzeEuro { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true true = .unbeschraenkt ∧
+    grenzeJePruefung .nachhaltigkeitsberichterstattung { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true false = .hoechstens 4000000 ∧
+    haftungsgrenzeGesamt { bilanzsumme := 30000000, umsatz := 60000000, arbeitnehmer := 300 } true false 3 2 true = .hoechstens 4000000 := by decide
 
 /-- Die Haftung dem Grunde nach (§ 275 Abs 1 Satz 3 und Abs 2 Satz 2): Wer vorsätzlich oder fahrlässig seine Pflichten verletzt, ist der Gesellschaft und einem geschädigten verbundenen Unternehmen zum Ersatz des Schadens
     verpflichtet.
@@ -522,11 +537,35 @@ theorem pruefung_verjaehrung_beispiele :
     verjaehrt ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = .nein ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = .ja ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = .nein ∧
     verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 6⟩ = .nein ∧ verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 8⟩ = .offen ∧ verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 9⟩ = .ja := by decide +kernel
 
-/-- Die Verschwiegenheit (§ 275 Abs 1 Satz 1 und 2, Abs 3): Verschwiegenheitspflicht für Prüfer, Gehilfen und mitwirkende gesetzliche Vertreter einer Prüfungsgesellschaft (Satz 1); bei einer Prüfungsgesellschaft auch
-    gegenüber ihrem Aufsichtsrat und dessen Mitgliedern (Abs 3). Das Verwertungsverbot (Satz 2) gilt für unbefugte Verwertung.
+/-- Wer zur Verschwiegenheit verpflichtet sein kann (§ 275 Abs 1 Satz 1). -/
+inductive Verpflichteter where
+  | abschlusspruefer
+  | gehilfe
+  /-- ein bei der Prüfung mitwirkender gesetzlicher Vertreter einer Prüfungsgesellschaft. -/
+  | mitwirkenderGesetzlicherVertreter
+  /-- jede andere Person: § 275 Abs 1 Satz 1 sagt über sie nichts. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Gegenüber wem geschwiegen werden soll. -/
+inductive Gegenueber where
+  /-- gegenüber Dritten außerhalb des Prüfungsverhältnisses. -/
+  | dritte
+  /-- gegenüber dem Aufsichtsrat der Prüfungsgesellschaft und dessen Mitgliedern (Abs 3). -/
+  | aufsichtsratDerPruefungsgesellschaft
+  deriving DecidableEq, Repr
+
+/-- Die Verschwiegenheit (§ 275 Abs 1 Satz 1, Abs 3): Der Abschlussprüfer, seine Gehilfen und die mitwirkenden gesetzlichen Vertreter einer Prüfungsgesellschaft sind verpflichtet (Satz 1); bei einer Prüfungsgesellschaft als
+    Abschlussprüfer besteht die Pflicht auch gegenüber dem Aufsichtsrat der Prüfungsgesellschaft und dessen Mitgliedern (Abs 3). Gegenüber diesem Aufsichtsrat bei einem Einzelprüfer und für andere Personen sagen die Sätze nichts
+    (`none`). Das Verwertungsverbot (Satz 2) ist ein eigener Inhalt (unbefugte Verwertung) und nicht in dieser Funktion.
     @key 10001702/p275/abs1/satz1, 10001702/p275/abs1/satz2, 10001702/p275/abs3 -/
-def verschwiegenheit (verpflichteteVonSatz1 pruefungsgesellschaftAlsPruefer aufsichtsratDerPruefungsgesellschaft : Bool) : Bool :=
-  verpflichteteVonSatz1 || (pruefungsgesellschaftAlsPruefer && aufsichtsratDerPruefungsgesellschaft)
+def verschwiegenheit (person : Verpflichteter) (gegenueber : Gegenueber) (pruefungsgesellschaftAlsPruefer : Bool) : Option Bool :=
+  match person with
+  | .andere => none
+  | _ =>
+    match gegenueber with
+    | .dritte => some true
+    | .aufsichtsratDerPruefungsgesellschaft => if pruefungsgesellschaftAlsPruefer then some true else none
 
 /-- § 275 Abs 1 Satz 5 und 6: Der Abschlussprüfer hat dem nachfolgenden Abschlussprüfer auf schriftliches Verlangen Zugang zu den relevanten Informationen zu gewähren (Satz 5); dasselbe gilt im Verhältnis zwischen dem
     Abschlussprüfer und dem Prüfer der Nachhaltigkeitsberichterstattung (Satz 6). Ohne schriftliches Verlangen besteht die Pflicht nicht (`false`).
@@ -600,9 +639,12 @@ theorem pruefung_mutationstest :
     mehrfachGross 10 { bilanzsumme := 30000000, umsatz := 500000001, arbeitnehmer := 300 } = true ∧
     mehrfachGross 5 { bilanzsumme := 30000000, umsatz := 250000000, arbeitnehmer := 300 } = false ∧
     mehrfachGross 5 { bilanzsumme := 30000000, umsatz := 250000001, arbeitnehmer := 300 } = true ∧
-    verschwiegenheit true false false = true ∧ verschwiegenheit false false false = false ∧ verschwiegenheit false true false = false ∧
-    verschwiegenheit false false true = false ∧ verschwiegenheit false true true = true ∧ verschwiegenheit true true false = true ∧
-    verschwiegenheit true false true = true ∧ verschwiegenheit true true true = true ∧
+    verschwiegenheit .abschlusspruefer .dritte false = some true ∧ verschwiegenheit .gehilfe .dritte false = some true ∧
+    verschwiegenheit .mitwirkenderGesetzlicherVertreter .dritte true = some true ∧ verschwiegenheit .andere .dritte true = none ∧
+    verschwiegenheit .abschlusspruefer .aufsichtsratDerPruefungsgesellschaft true = some true ∧
+    verschwiegenheit .gehilfe .aufsichtsratDerPruefungsgesellschaft true = some true ∧
+    verschwiegenheit .abschlusspruefer .aufsichtsratDerPruefungsgesellschaft false = none ∧
+    verschwiegenheit .andere .aufsichtsratDerPruefungsgesellschaft true = none ∧
     zugangZuInformationen true true = true ∧ zugangZuInformationen true false = false ∧ zugangZuInformationen false true = false ∧
     zugangZuInformationen false false = false := by decide +kernel
 
