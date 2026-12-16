@@ -12,6 +12,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/BEinstG/TaxeAllaussagen.lean",
         "AustrianLawLean/Faelle/Behindertenquote.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 zitiert"
@@ -56,6 +57,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/BEinstG/TaxeAllaussagen.lean",
         "AustrianLawLean/Faelle/Behindertenquote.lean"
       ],
       "notiz": "Abs 2 und 3 zitiert"
@@ -71,6 +73,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/BEinstG/TaxeAllaussagen.lean",
         "AustrianLawLean/Faelle/Behindertenquote.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
@@ -85,7 +88,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean"
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/BEinstG/TaxeAllaussagen.lean"
       ]
     },
     {
@@ -200,6 +204,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/BEinstG/TaxeAllaussagen.lean",
         "AustrianLawLean/Faelle/Behindertenquote.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert; Beträge je Jahr aus den Anmerkungen des RIS (2024 bis 2026)"

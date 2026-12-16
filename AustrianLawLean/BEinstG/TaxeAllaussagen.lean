@@ -73,6 +73,8 @@ nach § 1 Abs 2); Jahre ab 2028.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4, 5, 9 BEinstG: Pflichtzahl und Stufen genau an 25, 100, 400; Taxe ohne beschäftigte behinderte Personen sinkt mit der Betriebsgröße nie; eine entlohnte begünstigte Einstellung erhöht die Taxe nie, auch über die Stufengrenze (Gegenbeispiel ohne Entlohnung) | `pflichtzahl_grenzen`, `stufe_gdw`, `taxe_ohne_behinderte_monoton`, `einstellung_ueber_stufengrenze`, `einstellung_nicht_entlohnt_erhoeht`
+
 namespace AustrianLawLean.BEinstG.TaxeAllaussagen
 
 open AustrianLawLean.BEinstG.Beschaeftigungspflicht
