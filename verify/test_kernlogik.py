@@ -83,6 +83,55 @@ class TestKernlogikOptionNone(unittest.TestCase):
             self.assertEqual(rc2, 0, out2)
             self.assertEqual(json.loads((basis / "verify" / "option_defaults.json").read_text(encoding="utf-8")), {})
 
+    def test_umgehungen_werden_erkannt(self) -> None:
+        """Zeilenumbruch vor `:=`, `.none`, `Option.none`, mehrzeilige Felder, Leerraum in Klammern."""
+        faelle = {
+            "umbruch": "  a : Option Bool\n    := none\n",
+            "punkt_none": "  a : Option Bool := .none\n",
+            "option_none": "  a : Option Bool := Option.none\n",
+            "klammer": "  a : Option (Bool) := none\n",
+            "klammer_leerraum": "  a : Option ( Bool ) :=   none\n",
+            "ziel_mehrzeilig": "  zielVorgabe : Option\n    Ziel := none\n",
+            "ziel_punkt_none": "  zielX : Option Nat :=\n    .none\n",
+        }
+        for name, zeile in faelle.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                basis = Path(tmp)
+                self._baue_repo(basis, f"structure Fall where\n{zeile}")
+                rc, out = self._rufe_main(basis, [])
+                self.assertEqual(rc, 1, out)
+                self.assertIn("neue stille `Option … := none`-Voreinstellung", out)
+
+    def test_anstieg_in_gelisteter_datei_ist_fehler(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            basis = Path(tmp)
+            self._baue_repo(
+                basis,
+                "structure Fall where\n  a : Option Bool := none\n  b : Option Bool := none\n",
+                opt_bestand={"AustrianLawLean/Test/Mod.lean": 1},
+            )
+            rc, out = self._rufe_main(basis, [])
+            self.assertEqual(rc, 1, out)
+            self.assertIn("2", out)
+            # --aktualisieren verweigert bei Fehlern und lässt den Bestand unverändert
+            rc2, _ = self._rufe_main(basis, ["--aktualisieren"])
+            self.assertEqual(rc2, 1)
+            self.assertEqual(
+                json.loads((basis / "verify" / "option_defaults.json").read_text(encoding="utf-8")),
+                {"AustrianLawLean/Test/Mod.lean": 1},
+            )
+
+    def test_gleicher_bestand_besteht(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            basis = Path(tmp)
+            self._baue_repo(
+                basis,
+                "structure Fall where\n  a : Option Bool := none\n",
+                opt_bestand={"AustrianLawLean/Test/Mod.lean": 1},
+            )
+            rc, out = self._rufe_main(basis, [])
+            self.assertEqual(rc, 0, out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -151,7 +151,10 @@ prüfbar und aussagekräftig** ist:
      * **Das Gate prüft das (Ratchet).** `verify/check_sources.sh` ruft `verify/kernlogik.py` auf: `: Wertung := .ja/.nein` und
        `: Wertung := true/false` in `structure`-Feldern und Funktionsparametern sind ein harter Fehler; `Bool := true/false` in
        `structure`-Feldern darf je Datei nicht über den Bestand in `verify/bool_defaults.json` steigen (eine neue Datei darf keinen
-       Treffer haben). Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
+       Treffer haben). Ebenso zählt der Ratchet `verify/option_defaults.json` `Option … := none` (auch `.none`, `Option.none`,
+       Umbruch vor `:=`) in `structure`-Feldern, aber **nur** `Option Bool` und Felder, deren Name „ziel“ enthält (derzeit 6 Felder);
+       die übrigen rund 190 Vorkommen (`Option Nat`, `Option Datum`, `Option Tag` u. a.) sind noch nicht gesichtet. Das ist eine
+       Teilumsetzung von #951 (Issue bleibt offen). `verify/test_kernlogik.py` testet das. Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
        schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
        Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
      * **Schnittstelle für Offen-Ausgänge (seit 11. 12. 2026, AP 209b und AP 203).** Neue Fach-Ergebnistypen mit offenem Ausgang
@@ -224,6 +227,7 @@ prüfbar und aussagekräftig** ist:
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    python3 verify/test_richtlinien.py
+   python3 verify/test_kernlogik.py   # Ratchets Bool-/Option-Voreinstellungen (läuft auch in verify/check_sources.sh)
    python3 verify/test_hoeflich.py
    python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren

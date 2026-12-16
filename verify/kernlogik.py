@@ -145,8 +145,10 @@ def zeile_von(code: str, pos: int) -> int:
 
 
 BOOL_DEFAULT = re.compile(r":\s*Bool\s*:=\s*(?:true|false)\b")
-OPTION_NONE = re.compile(r"(?P<feld>\w+)\s*:\s*Option\b[^\n:=]*:=\s*none\b")
-OPTION_BOOL_NONE = re.compile(r":\s*Option\s+\(?Bool\)?\s*:=\s*none\b")
+# Umbrüche und Leerraum vor/nach `:=` sowie `.none` und `Option.none` zählen mit (kein Umgehen per Schreibweise)
+NONE_WERT = r"(?:Option\s*\.\s*|\.\s*)?none\b"
+OPTION_NONE = re.compile(r"(?P<feld>\w+)\s*:\s*Option\b[^:=]*:=\s*" + NONE_WERT)
+OPTION_BOOL_NONE = re.compile(r":\s*Option\s+\(?\s*Bool\s*\)?\s*:=\s*" + NONE_WERT)
 WERTUNG_STILL = re.compile(
     r":\s*(?:[\w.]*\.)?Wertung\s*:=\s*(?:(?:\.|(?:[\w.]*\.)?Wertung\.)(?:ja|nein)\b|(?:true|false)\b)"
 )
