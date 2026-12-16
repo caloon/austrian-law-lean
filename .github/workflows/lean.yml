@@ -4,9 +4,11 @@ name: Lean build
 on:
   push:
     branches: [main]
+  # labeled: Setzen des Labels `negativkontrollen` startet den Lauf neu (DEVELOPMENT.md).
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
-  # Einmal am Tag voll auf main, auch an Tagen ohne Push (Negativkontrollen laufen lokal nur bei Prüfcode-Änderungen).
+  # Nachtlauf: einmal am Tag voll auf main, mit Negativkontrollen.
   schedule:
     - cron: '17 2 * * *'
 
@@ -17,6 +19,8 @@ concurrency:
 
 jobs:
   build:
+    # Andere Labels lösen keinen zweiten Lauf aus.
+    if: github.event.action != 'labeled' || github.event.label.name == 'negativkontrollen'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -63,6 +67,8 @@ jobs:
       - name: Seitengröße der Webseite prüfen (Bau mit Astro; Hinweis ab 100 KB, Fehler ab 1 MB)
         run: verify/check_seitengroesse.sh web/dist
       - name: Negativkontrollen prüfen (absichtlich falsche Aussagen in NegativeControls/ und gefälschte Eingaben müssen scheitern)
+        # Nur im Nachtlauf, bei manuellem Start und in PRs mit Label `negativkontrollen` (dauert etwa 9 Minuten).
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'negativkontrollen')
         env:
           BEGRENZT_MAX: 64G
         run: verify/check_negative.sh
