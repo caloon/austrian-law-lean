@@ -22,6 +22,6 @@ Für den Monat Juni 2009 gilt also in London ein Hundertsatz von 4.
 
 ## Was das Modell tut
 
-Der Erzeuger (`tools/gruppen_formal.py`, `kaufkraft_verschmolzen`) erkennt den Namen „London Rio de Janeiro“ als aus zwei
+Der Erzeuger (`tools/gruppen_formal.py`) erkennt den Namen „London Rio de Janeiro“ als aus zwei
 bekannten Orten zusammengesetzt und nimmt die Tabelle dieser Verordnung nicht auf (`zeilen := none`, Meldung „offen“), statt
 einen Wert zu raten.
