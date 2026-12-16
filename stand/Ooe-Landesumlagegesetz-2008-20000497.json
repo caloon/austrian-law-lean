@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000497",
+  "indizes": [
+    "40 Landeshaushalt, Finanzausgleich"
+  ],
   "normen": [
     {
       "kurz": "Oö. Landesumlagegesetz 2008",

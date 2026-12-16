@@ -9,5 +9,5 @@ interface Props { top: number }
 const { top } = Astro.props;
 const alle = (await getEntry('gesetzeAlle', 'alle'))!.data;
 ---
-<p>Das sind die {top} Gesetze mit den meisten erfassten Dokumenten. <a href={ziel('gesetze/alle.html')}><b>Alle {alle.zeilen.length} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>
+<p>Das sind die {top} Gesetze mit den meisten erfassten Dokumenten. <a href={ziel('gesetze/alle.html')}><b>Alle {alle.zeilen.length} Gesetze im Modell</b></a> stehen nach Sachgebieten geordnet auf eigenen Seiten.</p>
 <GesetzeTabelle zeilen={alle.zeilen.slice(0, top)} />

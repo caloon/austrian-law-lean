@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000591",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)"
+  ],
   "normen": [
     {
       "kurz": "WMG-VO 2020",

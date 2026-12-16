@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000345",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
   "normen": [
     {
       "kurz": "Verwaltungsabgabenverordnung",

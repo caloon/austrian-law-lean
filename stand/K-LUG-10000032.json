@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000032",
+  "indizes": [
+    "31 Landeshaushalt und Finanzausgleich"
+  ],
   "normen": [
     {
       "kurz": "K-LUG",

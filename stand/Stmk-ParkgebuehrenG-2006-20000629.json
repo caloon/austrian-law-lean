@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000629",
+  "indizes": [
+    "3706 Parkgebühr"
+  ],
   "normen": [
     {
       "kurz": "Stmk. ParkgebührenG 2006",

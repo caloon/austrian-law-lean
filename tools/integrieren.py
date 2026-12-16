@@ -135,6 +135,16 @@ def stand_mergen(paket: dict) -> None:
 FASSUNG_BEST = re.compile(r"(§|Art\.?(?:\s*\d+[a-z]*\s*§)?|Anl(?:age|\.)?)\s*(\d+[a-z]*)\s*\(`(NOR\d{8})`\)")
 
 
+def indizes_ergaenzen() -> None:
+    """Nach dem Anlegen von Einträgen: RIS-Indizes für neu angelegte Gesetze holen (`ris.indizes_ergaenzen`; ohne Netz nur
+    ein Hinweis). Nicht in `stand_mergen`/`eintraege` selbst, damit deren Tests offline bleiben."""
+    if TROCKEN:
+        return
+    sys.path.insert(0, str(ROOT / "tools"))
+    import ris  # noqa: E402
+    ris.indizes_ergaenzen(str(ROOT))
+
+
 def eintraege(module: list[str]) -> int:
     """Einträge im Stand (`stand/`) aus den „Fassung:“-Zeilen der Module (Bund): neue Bestimmungen anlegen, `dateien` ergänzen.
     Kurzname aus vorhandenen Einträgen derselben Gesetzesnummer. Danach `ris.py stand --hash-nachtragen --gesetz KURZ`."""
@@ -418,7 +428,10 @@ def nach_merge() -> int:
         subprocess.run(["git", "rm", "-r", "-q", "-f", "--ignore-unmatch", "uebergaben"], cwd=ROOT, capture_output=True)
         shutil.rmtree(ROOT / "uebergaben", ignore_errors=True)
         print("uebergaben/ entfernt (Übergabedateien gibt es nicht mehr)")
-    stand_daten.laden(ROOT)  # gültiges JSON
+    # Ein älterer Merge-Treiber (Branch von vor `indizes`, #1122) setzt neue Kopffelder ans Ende der Datei: Format wiederherstellen
+    geordnet = stand_daten.speichern(stand_daten.laden(ROOT), ROOT)   # laden: gültiges JSON
+    if geordnet:
+        print(f"stand/: {len(geordnet)} Datei(en) ins Format der Werkzeuge gebracht (Kopffelder zuerst): {', '.join(geordnet[:5])}")
     module_erzeugen.schreiben(ROOT)
     _git("add", "-A", STAND, *ERZEUGT, *([module_erzeugen.TEXT] if (ROOT / module_erzeugen.TEXT).exists() else []), *geschrieben)
     print(f"nach Merge: {stand_meldung}; {', '.join(ERZEUGT)} neu erzeugt und vorgemerkt"
@@ -450,11 +463,14 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--entfalten"]:
         return entfalten()
     if argv[:1] == ["--eintraege"]:
-        return eintraege(argv[1:])
+        rc = eintraege(argv[1:])
+        indizes_ergaenzen()
+        return rc
     roh = Path(argv[0]).read_text(encoding="utf-8")
     paket = json.loads(roh)
     dateien = sorted(set(re.findall(r"AustrianLawLean/[A-Za-z0-9_/]+\.lean", roh)) | set(argv[1:]))
     stand_mergen(paket)
+    indizes_ergaenzen()
     zeilen = readme(paket.get("readme", []))
     neu = importe(dateien)
     if not TROCKEN:

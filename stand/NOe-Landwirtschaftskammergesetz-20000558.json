@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000558",
+  "indizes": [
+    "60 Organisation der Landwirtschaft"
+  ],
   "normen": [
     {
       "kurz": "NÖ Landwirtschaftskammergesetz",

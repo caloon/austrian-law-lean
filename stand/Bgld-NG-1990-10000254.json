@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000254",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
   "normen": [
     {
       "kurz": "Bgld. NG 1990",

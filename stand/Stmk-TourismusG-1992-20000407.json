@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000407",
+  "indizes": [
+    "7400 Tourismus, Fremdenverkehr"
+  ],
   "normen": [
     {
       "kurz": "Stmk. TourismusG 1992",

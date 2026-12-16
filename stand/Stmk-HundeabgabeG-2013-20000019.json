@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000019",
+  "indizes": [
+    "3702 Hundeabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. HundeabgabeG 2013",

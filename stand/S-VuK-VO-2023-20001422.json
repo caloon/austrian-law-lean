@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001422",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
   "normen": [
     {
       "kurz": "S. VuK-VO 2023",

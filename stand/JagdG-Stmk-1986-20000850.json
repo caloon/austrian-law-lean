@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000850",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
   "normen": [
     {
       "kurz": "JagdG Stmk 1986",

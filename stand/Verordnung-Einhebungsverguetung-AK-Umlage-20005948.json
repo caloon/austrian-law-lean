@@ -1,5 +1,9 @@
 {
   "gesetzesnummer": "20005948",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz",
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
   "normen": [
     {
       "kurz": "Verordnung Einhebungsvergütung AK-Umlage",

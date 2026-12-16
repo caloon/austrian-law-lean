@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000564",
+  "indizes": [
+    "36 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "NÖ Landschaftsabgabeverordnung 2024",

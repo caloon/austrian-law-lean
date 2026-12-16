@@ -20,7 +20,7 @@ nach Thema in Gruppen, je Gruppe auf einer Seite mit einer Tabelle aller Einträ
 <p>Jede Gruppe hat eine <b>Regel</b> (meist ein Muster für den Kurztitel und der Typ, etwa „Verordnung“), und jeder Eintrag gehört höchstens
 einer Gruppe an (<a href="https://github.com/haraldschilly/austrian-law-lean/blob/main/site/gesetzesgruppen.json">site/gesetzesgruppen.json</a>,
 geprüft mit <code>verify/test_gesetzesgruppen.py</code>). Die Gruppen ändern nichts an den Zahlen der <a href={ziel('karte.html')}>Umfangskarte</a>;
-ein Gesetz, zu dem das Modell etwas enthält, bleibt immer auch einzeln in der <a href={ziel('gesetze/alle.html')}>Liste aller Gesetze</a>.</p>
+ein Gesetz, zu dem das Modell etwas enthält, bleibt immer auch einzeln in seinem Sachgebiet (<a href={ziel('gesetze/alle.html')}>Übersicht der Sachgebiete</a>).</p>
 <p class="kennzahl"><b>{gruppen.length} Gruppen</b> mit {zahl(n)} Einträgen und {zahl(dokumente)} Dokumenten im RIS.</p>
 <div class="table-wrap"><table class="gruppen sortierbar"><thead><tr><th data-filter="text">Gruppe</th><th data-art="zahl" data-filter="zahl" data-einheit="Einträge" aria-sort="descending">Einträge</th><th data-art="zahl" data-filter="zahl" data-einheit="Dokumente">Dokumente</th><th data-filter="wahl">Rechtskreis</th><th data-filter="wahl">Karte</th><th data-filter="text">Regel</th></tr></thead><tbody>{gruppen.map((g) =>
 <tr><td><a href={ziel(g.pfad)}>{g.name}</a></td><td class="zahl" data-wert={g.n}>{zahl(g.n)} {g.einheit[1]}</td><td class="zahl" data-wert={g.dokumente}>{zahl(g.dokumente)}</td><td>{g.kreise.join(', ')}</td><td>{g.karte ? 'ja' : 'nein'}</td><td>{g.regel}</td></tr>

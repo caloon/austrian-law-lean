@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000219",
+  "indizes": [
+    "3610 Fernsehschilling, Kulturschilling"
+  ],
   "normen": [
     {
       "kurz": "Tiroler KFAG 2006",

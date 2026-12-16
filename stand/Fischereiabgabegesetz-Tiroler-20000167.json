@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000167",
+  "indizes": [
+    "6550 Fischerei"
+  ],
   "normen": [
     {
       "kurz": "Fischereiabgabegesetz, Tiroler",

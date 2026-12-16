@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000024",
+  "indizes": [
+    "9480 Leichenbestattung"
+  ],
   "normen": [
     {
       "kurz": "StLBG",

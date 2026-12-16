@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000166",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
   "normen": [
     {
       "kurz": "Jagdabgabegesetz, Tiroler",

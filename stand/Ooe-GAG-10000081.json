@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000081",
+  "indizes": [
+    "43 Gemeindeabgaben"
+  ],
   "normen": [
     {
       "kurz": "Oö. GAG",

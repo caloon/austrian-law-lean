@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000248",
+  "indizes": [
+    "15 Fremdenverkehr"
+  ],
   "normen": [
     {
       "kurz": "Sbg. TourismusG 2003",

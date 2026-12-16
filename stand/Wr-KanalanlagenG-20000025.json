@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000025",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
   "normen": [
     {
       "kurz": "Wr. KanalanlagenG",

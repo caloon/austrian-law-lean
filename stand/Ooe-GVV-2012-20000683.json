@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000683",
+  "indizes": [
+    "44 Verwaltungsabgaben, Gebühren"
+  ],
   "normen": [
     {
       "kurz": "Oö. GVV 2012",

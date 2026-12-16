@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10000256",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. ALG",

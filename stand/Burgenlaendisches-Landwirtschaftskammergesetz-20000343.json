@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20000343",
+  "indizes": [
+    "6000 Landwirtschaftskammer"
+  ],
   "normen": [
     {
       "kurz": "Burgenländisches Landwirtschaftskammergesetz",

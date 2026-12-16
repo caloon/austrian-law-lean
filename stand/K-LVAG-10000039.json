@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000039",
+  "indizes": [
+    "37 Verwaltungsabgaben und Gebühren"
+  ],
   "normen": [
     {
       "kurz": "K-LVAG",

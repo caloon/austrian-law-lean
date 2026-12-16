@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000168",
+  "indizes": [
+    "64 Kanal und Abfall"
+  ],
   "normen": [
     {
       "kurz": "K-AWO",

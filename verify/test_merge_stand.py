@@ -131,6 +131,34 @@ class MergeStandTest(unittest.TestCase):
         self.assertEqual(list(n), ["kurz", "gesetzesnummer", "art", "nummer", "dokumentnummer", "hash", "hash_art",
                                    "hash_stand", "dateien", "notiz"])
 
+    def test_kopffeld_indizes_bleibt_vorn(self):
+        """Ein Merge, der `indizes` von der anderen Seite bringt, setzt es nicht hinter `abdeckung` (Issue #1122)."""
+        datei = {"gesetzesnummer": "10001622", "normen": BASIS["normen"], "judikatur": [], "abdeckung": []}
+        o, t = copy.deepcopy(datei), copy.deepcopy(datei)
+        o["normen"][0]["dateien"] = ["AustrianLawLean/ABGB/O.lean"]
+        t["indizes"] = ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]          # nur die andere Seite hat es
+        t["normen"][1]["dateien"] = ["AustrianLawLean/ABGB/T.lean"]
+        for eigen, andere in ((o, t), (t, o)):
+            erg, konflikte = mergen(datei, eigen, andere)
+            self.assertEqual(konflikte, [])
+            d = json.loads(erg)
+            self.assertEqual(list(d)[:3], ["gesetzesnummer", "indizes", "normen"])
+            self.assertEqual(d["indizes"], t["indizes"])
+            self.assertEqual(erg, merge_stand.formatieren(d))
+        # Landesrecht und beide Seiten mit indizes (eine ändert es): land, gesetzesnummer, indizes
+        lr = {"land": "Wien", "gesetzesnummer": "20000001", "indizes": ["10 Bau"], "normen": [], "judikatur": [], "abdeckung": []}
+        o, t = copy.deepcopy(lr), copy.deepcopy(lr)
+        t["indizes"] = ["10 Bau", "10/10 Baurecht"]
+        o["abdeckung"].append({"land": "Wien", "gesetzesnummer": "20000001"})
+        erg, konflikte = mergen(lr, o, t)
+        self.assertEqual(konflikte, [])
+        d = json.loads(erg)
+        self.assertEqual(list(d), ["land", "gesetzesnummer", "indizes", "normen", "judikatur", "abdeckung"])
+        self.assertEqual(d["indizes"], ["10 Bau", "10/10 Baurecht"])
+        # eine schon falsch (hinter abdeckung) stehende Seite wird beim Schreiben geradegerückt
+        falsch = json.dumps({**{k: v for k, v in lr.items() if k != "indizes"}, "indizes": lr["indizes"]}, indent=2, ensure_ascii=False) + "\n"
+        self.assertEqual(merge_stand.mergen(falsch, falsch, falsch), (text(lr), []))
+
     def test_beide_neu_gleiche_norm(self):
         o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
         o["normen"].append(norm("9", "NOR10000009", ["AustrianLawLean/ABGB/O.lean"]))

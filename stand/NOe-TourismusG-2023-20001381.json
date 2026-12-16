@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001381",
+  "indizes": [
+    "74 Fremdenverkehr"
+  ],
   "normen": [
     {
       "kurz": "NÖ TourismusG 2023",

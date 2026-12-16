@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000070",
+  "indizes": [
+    "43 Arbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "Kärntner Landarbeiterkammergesetz 1979",

@@ -1,6 +1,12 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000514",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/10 Abgaben, Gebühren, Beiträge",
+    "80 Wirtschafts- und Verkehrsrecht (W)",
+    "80/20 Gewerberechtliche und sonstige wirtschaftsrechtliche Vorschriften"
+  ],
   "normen": [
     {
       "kurz": "WWAG",

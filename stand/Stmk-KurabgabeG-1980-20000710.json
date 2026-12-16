@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000710",
+  "indizes": [
+    "3740 Kurabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. KurabgabeG 1980",

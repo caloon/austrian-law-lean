@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000411",
+  "indizes": [
+    "93 Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "Oö. BauO 1994",

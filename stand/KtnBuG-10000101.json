@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000101",
+  "indizes": [
+    "81 Regelung von Wirtschaftstätigkeiten"
+  ],
   "normen": [
     {
       "kurz": "KtnBuG",

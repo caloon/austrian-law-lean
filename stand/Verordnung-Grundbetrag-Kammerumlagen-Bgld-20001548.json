@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001548",
+  "indizes": [
+    "6000 Landwirtschaftskammer"
+  ],
   "normen": [
     {
       "kurz": "Verordnung Grundbetrag Kammerumlagen (Bgld)",

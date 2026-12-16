@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000139",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/10 Abgaben, Gebühren, Beiträge"
+  ],
   "normen": [
     {
       "kurz": "Wr. UAG",

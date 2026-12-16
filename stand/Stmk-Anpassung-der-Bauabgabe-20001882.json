@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001882",
+  "indizes": [
+    "8200 Bauordnung"
+  ],
   "normen": [
     {
       "kurz": "Stmk. Anpassung der Bauabgabe",

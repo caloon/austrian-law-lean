@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000669",
+  "indizes": [
+    "44 Verwaltungsabgaben, Gebühren"
+  ],
   "normen": [
     {
       "kurz": "Oö. LVV 2011",
