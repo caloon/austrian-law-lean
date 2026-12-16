@@ -200,3 +200,7 @@ Das Review (mit Belegen aus dem authentischen BGBl) hat Mängel an der ersten Fa
    September 2022 und Juni 2023 (über `site/gruppen-titel.json`); `site/umfang.svg` und Seitenzahlen nicht geprüft.
 4. **Gate:** Dauer der Sätze (32 s) gemessen auf dieser VM; bei Last kann sie darüber liegen.
 5. **`site/umfang.json`** (Stand 9. 12. 2026) bei Gelegenheit erneuern: Dann kommt Dezember 2026 (Nr. 365/2026) in die Gruppe, und Bereich, Zahlen und Kopf der Sätze müssen mit.
+
+## Gate (16. 12. 2026)
+
+Erster Lauf: alle Spalten 0 außer `zitate=1`, ausgelöst durch `ZustG/Zustellung.lean` (nicht Teil dieser Gruppe): Seit ihr Normtext im Zwischenspeicher liegt, prüft das Gate die Datei; sechs Rechtsprechungszitate standen in „…“. Sie stehen jetzt in »…« (AGENTS.md), eine Umschreibung ohne Anführungszeichen. Zweiter Lauf: alle 19 Spalten 0, FERTIG.
