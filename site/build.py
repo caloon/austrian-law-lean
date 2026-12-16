@@ -33,6 +33,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- FEHLER -->`: die mutmaßlichen Fehler im geltenden Gesetz (Übersicht nach Hauptthema, je Fund eine Unterseite
   unter `fehler/`; die Quelle ist je Fund eine Datei `site/fehler/<name>.md` mit Kopf aus Titel, Bestimmung, Art, Issue,
   Modul und Kurzfassung),
+* `<!-- RIS_ABWEICHUNGEN -->`: Stellen, an denen der Text im RIS vom authentischen Bundesgesetzblatt abweicht (je Fund eine
+  Unterseite unter `ris-abweichungen/`; Quelle je Fund `site/ris-abweichungen/<name>.md` mit Kopf aus Titel, Fundstelle, Art,
+  RIS, Modul und Kurzfassung),
 * `<!-- AUSPROBIEREN_BEISPIELE -->`: die Tabelle der Prüfungsseiten unter „Ausprobieren“ (je Seite `ausprobieren/<name>.html`:
   Liste in `site/pruefungen.json`, Gerüst `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`; die Eingabe liest
   der Bau aus der Lean-Datei, die Ausgabe aus dem Verzeichnis von `--ausprobieren`, erzeugt von `tools/pruefungen_ausgaben.sh`),
@@ -103,6 +106,7 @@ SEITEN = [
     ("site/befunde.md", "befunde.html"),
     ("site/spannungen.md", "spannungen.html"),
     ("site/fehler.md", "fehler.html"),
+    ("site/ris-abweichungen.md", "ris-abweichungen.html"),
     ("site/fragen.md", "fragen.html"),
     ("site/faelle.md", "faelle.html"),
     ("site/praxisfaelle.md", "praxisfaelle.html"),
@@ -151,6 +155,7 @@ MENUE = [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
         ("spannungen.html", "Spannungen", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
+        ("ris-abweichungen.html", "Abweichungen im RIS", "Wo der RIS-Text vom authentischen Bundesgesetzblatt abweicht."),
         ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
     ]),
     ("Lean", "Der Code und was er beweist.", [
@@ -185,7 +190,7 @@ VERWANDTE_SEITEN = [
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "ris-abweichungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html", "ueber.html")
 
@@ -432,6 +437,52 @@ def fehler_seiten() -> list[dict]:
               f"{f['text']}\n\n" + zurueck)
         eintraege.append({"sort_key": (thema, 0, modul, f["bestimmung"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"fehler/{f['name']}.html", "md": md,
+                          "quelle_datei": f["modul"]})
+    return sorted(eintraege, key=lambda x: x["sort_key"])
+
+
+RIS_ABWEICHUNG_ORDNER = ROOT / "site" / "ris-abweichungen"
+RIS_ABWEICHUNG_FELDER = ("titel", "fundstelle", "art", "ris", "modul", "kurz")
+
+
+def ris_abweichungen_laden() -> list[dict]:
+    """Liest `site/ris-abweichungen/*.md`: Kopf zwischen zwei Zeilen `---` mit `titel`, `fundstelle` (BGBl-Fundstelle der
+    authentischen Kundmachung), `art`, `ris` (Dokumentnummer oder Gesetzesnummer im RIS), `modul` (Lean-Datei, die den Fund
+    trägt) und `kurz`; danach der Text der Seite. Anders als `site/fehler/` ist hier der authentische Text richtig, nur der
+    RIS-Text weicht ab."""
+    funde = []
+    for datei in sorted(RIS_ABWEICHUNG_ORDNER.glob("*.md")):
+        text = datei.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n(.*)\Z", text, re.S)
+        if not m:
+            raise SystemExit(f"{datei.relative_to(ROOT)}: Kopf zwischen --- fehlt")
+        kopf = {}
+        for zeile in m.group(1).splitlines():
+            if zeile.strip():
+                schluessel, _, wert = zeile.partition(":")
+                kopf[schluessel.strip()] = wert.strip()
+        fehlt = [f for f in RIS_ABWEICHUNG_FELDER if not kopf.get(f)]
+        if fehlt or not (ROOT / kopf["modul"]).is_file():
+            raise SystemExit(f"{datei.relative_to(ROOT)}: Kopf unvollständig oder Modul nicht gefunden "
+                             f"(fehlt: {', '.join(fehlt) or kopf['modul']})")
+        funde.append({**kopf, "name": datei.stem, "text": m.group(2).strip()})
+    return funde
+
+
+def ris_abweichung_seiten() -> list[dict]:
+    """Eine Unterseite je Fund (`ris-abweichungen/<name>.html`), Einträge wie bei `fehler_seiten`."""
+    eintraege = []
+    for f in ris_abweichungen_laden():
+        zurueck = '<p class="quelle"><a href="../ris-abweichungen.html">← Alle Abweichungen</a></p>\n\n'
+        md = (zurueck + f"# {f['titel']}\n\n"
+              "*Inoffiziell, keine Rechtsauskunft. Maßgeblich ist das authentische Bundesgesetzblatt; diese Seite vergleicht "
+              "es mit dem Text im RIS.*\n\n"
+              f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
+              f"* **Im RIS:** {f['ris']}\n"
+              f"* **Modul:** [{f['modul']}]({f['modul']})\n\n"
+              f"{f['text']}\n\n" + zurueck)
+        eintraege.append({"sort_key": (modul_thema(f["modul"]), 0, f["fundstelle"]), "titel": f["titel"],
+                          "kurz": f["kurz"], "rel_url": f"ris-abweichungen/{f['name']}.html", "md": md,
                           "quelle_datei": f["modul"]})
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
@@ -2421,6 +2472,7 @@ def main() -> None:
                                           f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
+    ris_abweichung_liste = ris_abweichung_seiten()
     grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
     DATEN_GRUNDRECHTE.extend(grundrechte_daten(grundrechte_liste))
     sys.path.insert(0, str(ROOT / "tools"))
@@ -2490,6 +2542,9 @@ def main() -> None:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:
             text = text.replace("<!-- FEHLER -->", fehler_md(fehler_liste))
+        if "<!-- RIS_ABWEICHUNGEN -->" in text:
+            text = text.replace("<!-- RIS_ABWEICHUNGEN -->", uebersicht_karten(ris_abweichung_liste) if ris_abweichung_liste
+                                else "*Noch keine Einträge.*")
         if "<!-- RICHTLINIEN_GRUPPEN -->" in text:
             text = text.replace("<!-- RICHTLINIEN_GRUPPEN -->", richtlinien_gruppen_md)
         if "<!-- RICHTLINIEN " in text:
@@ -2534,6 +2589,7 @@ def main() -> None:
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
                               (fehler_liste, "fehler.html"),
+                              (ris_abweichung_liste, "ris-abweichungen.html"),
                               (grundrechte_liste, "grundrechte.html"),
                               (ausprobieren_liste, "ausprobieren.html"),
                               (befunde_liste, "befunde.html"),
