@@ -96,6 +96,10 @@ wurden im RIS selbst gelesen.
 * **Neu seit 2020, auch für Altfälle (`satz2_beginn_nicht_vor_18`, `satz2_altfall`):** Für diese Taten beginnt
   die 30-Jahres-Frist nicht vor dem 18. Geburtstag des Geschädigten (§ 1494 Abs 2 Satz 2); das gilt nach
   § 1503 Abs 14 auch für Ansprüche, die am 1. Jänner 2020 noch nicht verjährt waren.
+* **Unbekanntes Alter bei Vorsatzstraftat (`unbekannt_grenzen_beidseitig`):** Bei Vorsatzstraftat mit
+  anwendbarem § 1494 Abs 2 Satz 2 und unbekanntem Alter (`AlterBeiHandlung.unbekannt`) liegt das Ende der
+  langen Frist zwischen 30 Jahren ab der Handlung und 30 Jahren ab 18 Jahren nach der Handlung (jeweils mit
+  Ablaufhemmung): davor `.ja`, dazwischen `.offen`, danach `.nein`.
 * **Kenntnis nie vor dem Schaden (`kenntnis_nicht_vor_schadenseintritt`) und Erkundigung nie später
   (`erkundigung_nie_spaeter`):** Die Frist beginnt nicht vor dem Eintritt des Schadens (RS0083144); die
   Erkundigungsobliegenheit zieht den Zeitpunkt nur vor, nie nach hinten.
@@ -118,7 +122,7 @@ Ablaufhemmung nach Abs 3 und die Beginnhemmung nach Abs 2 Satz 1 und Abs 1 gibt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`
+-- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`, `unbekannt_grenzen_beidseitig`
 
 namespace AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 
@@ -148,6 +152,17 @@ def Wissen.zeitpunkt (w : Wissen) : Option Datum :=
   | none, some b => some b
   | none, none => none
 
+/-- Alter des Geschädigten im Zeitpunkt der Handlung (für § 1494 Abs 2 Satz 2 ABGB). -/
+inductive AlterBeiHandlung where
+  /-- Der Geschädigte war bei der Handlung bereits volljährig (oder ist keine natürliche Person). -/
+  | volljaehrig
+  /-- Der Geburtstag des Geschädigten ist bekannt. -/
+  | geborenAm (d : Datum)
+  /-- Das Alter bei der Handlung ist nicht bekannt (bei Vorsatzstraftat mit anwendbarem § 1494 Abs 2 Satz 2
+      liegt der Beginn der 30-Jahres-Frist zwischen der Handlung und höchstens 18 Jahren danach). -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
 /-- Sachverhalt einer Schadenersatzforderung für die Verjährung. -/
 structure Fall where
   /-- Tag der schadensverursachenden Handlung (Beginn der 30 Jahre, RS0034502). -/
@@ -163,10 +178,8 @@ structure Fall where
   /-- § 1489 Satz 2 zweiter Fall: Schaden aus einer nur vorsätzlich begehbaren Straftat mit mehr als
       einjähriger Freiheitsstrafe. -/
   vorsatzstraftat : Bool := false
-  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt. Pflichtfeld; `none`: nicht erheblich (kein Minderjähriger oder keine Vorsatzstraftat). Bei
-      `vorsatzstraftat = true` und `geburt = none` rechnet `langBeginn` ab der Handlung, als wäre der Geschädigte
-      bei der Handlung volljährig gewesen. -/
-  geburt : Option Datum
+  /-- Alter des Geschädigten im Zeitpunkt der Handlung (für § 1494 Abs 2 Satz 2, Pflichtfeld). -/
+  geburt : AlterBeiHandlung
   /-- Hindernis nach § 1494 Abs 3 (Ablaufhemmung: keines, dauert noch an, oder weggefallen am Datum `d`; Pflichtfeld). -/
   hindernis : Verjaehrung.Hindernis
   deriving DecidableEq, Repr
@@ -188,14 +201,19 @@ def kenntnis (f : Fall) : Option Datum :=
 
 /-! ## Die Fristen -/
 
-/-- Ende der kurzen Frist (§ 1489 Satz 1: drei Jahre ab Kenntnis, Fristende nach § 902 Abs 2, mit
-    Ablaufhemmung nach § 1494 Abs 3). `none`: Die kurze Frist läuft nicht (Schaden, Schädiger oder
-    Ursache nicht bekannt oder Satz 2 zweiter Fall) oder ein Hindernis nach § 1494 Abs 3 dauert an. -/
-def kurzEnde (f : Fall) : Option Tag :=
+/-- Ablaufhemmung nach § 1494 Abs 3 ABGB auf ein Grundfristende `g`: bei `keines` unverändert, bei
+    `weggefallen w` nie früher als zwei Jahre nach `w`, bei `dauertAn` unbestimmt (`none`). -/
+def mitAblaufhemmung (h : Verjaehrung.Hindernis) (g : Tag) : Option Tag :=
+  match h with
+  | .keines => some g
+  | .weggefallen w => some (max g (Verjaehrung.endeNach 2 w))
+  | .dauertAn => none
+
+/-- Grundfristende der kurzen Frist (§ 1489 Satz 1: drei Jahre ab Kenntnis, vor Ablaufhemmung). `none`:
+    Die kurze Frist läuft nicht (Schaden, Schädiger oder Ursache nicht bekannt oder Satz 2 zweiter Fall). -/
+def kurzGrundEnde (f : Fall) : Option Tag :=
   if f.vorsatzstraftat then none
-  else match kenntnis f with
-  | none => none
-  | some k => Verjaehrung.ende { frist := .schadenersatz, beginn := k, hindernis := f.hindernis }
+  else (kenntnis f).map (Verjaehrung.endeNach 3)
 
 /-- Übergangsrecht § 1503 Abs 14: § 1494 Abs 2 Satz 2 gilt für Schadenersatzansprüche, die am 1. Jänner
     2020 noch nicht verjährt waren, gerechnet nach der alten Frist (30 Jahre ab der Handlung). -/
@@ -203,41 +221,67 @@ def satz2Anwendbar (f : Fall) : Bool :=
   decide (tagNr 2020 1 1 ≤ Verjaehrung.endeNach 30 f.handlung)
 
 /-- Beginn der 30 Jahre: die Handlung (RS0034502); bei Vorsatzstraftat eines Minderjährigen nicht vor dem 18.
-    Geburtstag (§ 1494 Abs 2 Satz 2, mit Übergangsrecht § 1503 Abs 14). Bei `vorsatzstraftat = true` und
-    `geburt = none` gilt die Handlung als Beginn (der Geschädigte wird wie ein Volljähriger behandelt). -/
-def langBeginn (f : Fall) : Datum :=
+    Geburtstag (§ 1494 Abs 2 Satz 2, mit Übergangsrecht § 1503 Abs 14). Ist das Alter bei der Handlung
+    unbekannt (`AlterBeiHandlung.unbekannt`) und greift Satz 2, steht der genaue Beginn nicht fest (`none`;
+    er liegt zwischen `f.handlung` und `plusJahre f.handlung 18`). -/
+def langBeginn (f : Fall) : Option Datum :=
   match f.vorsatzstraftat, f.geburt with
-  | true, some g => if satz2Anwendbar f then spaeter f.handlung (plusJahre g 18) else f.handlung
-  | _, _ => f.handlung
+  | true, .geborenAm g => some (if satz2Anwendbar f then spaeter f.handlung (plusJahre g 18) else f.handlung)
+  | true, .unbekannt => if satz2Anwendbar f then none else some f.handlung
+  | _, _ => some f.handlung
 
-/-- Ende der langen Frist (§ 1489 Satz 2: dreißig Jahre), mit Ablaufhemmung nach § 1494 Abs 3
-    (`none` bei fortdauerndem Hindernis `Hindernis.dauertAn`). -/
+/-- Untere und obere Grenze des Grundfristendes (vor Ablaufhemmung nach § 1494 Abs 3). Steht der Beginn der
+    langen Frist fest, stimmen beide Grenzen überein; bei Vorsatzstraftat mit `AlterBeiHandlung.unbekannt`
+    und anwendbarem § 1494 Abs 2 Satz 2 liegt das Ende der langen Grundfrist zwischen 30 Jahren nach der
+    Handlung und 30 Jahren nach `plusJahre f.handlung 18`. -/
+def grundEnde (f : Fall) : Tag × Tag :=
+  let (langU, langO) :=
+    match langBeginn f with
+    | some b =>
+        let e := Verjaehrung.endeNach 30 b
+        (e, e)
+    | none =>
+        (Verjaehrung.endeNach 30 f.handlung,
+         Verjaehrung.endeNach 30 (plusJahre f.handlung 18))
+  match kurzGrundEnde f with
+  | some k => (min k langU, min k langO)
+  | none => (langU, langO)
+
+/-- Ende der kurzen Frist (§ 1489 Satz 1: drei Jahre ab Kenntnis, Fristende nach § 902 Abs 2, mit
+    Ablaufhemmung nach § 1494 Abs 3). `none`: Die kurze Frist läuft nicht oder ein Hindernis nach
+    § 1494 Abs 3 dauert an. -/
+def kurzEnde (f : Fall) : Option Tag :=
+  (kurzGrundEnde f).bind (mitAblaufhemmung f.hindernis)
+
+/-- Ende der langen Frist (§ 1489 Satz 2: dreißig Jahre), mit Ablaufhemmung nach § 1494 Abs 3. `none` bei
+    fortdauerndem Hindernis (`Hindernis.dauertAn`) oder bei Vorsatzstraftat mit unbekanntem Alter
+    (`AlterBeiHandlung.unbekannt`) und anwendbarem § 1494 Abs 2 Satz 2. -/
 def langEnde (f : Fall) : Option Tag :=
-  Verjaehrung.ende { frist := .dreissig, beginn := langBeginn f, hindernis := f.hindernis }
+  (langBeginn f).bind fun b => mitAblaufhemmung f.hindernis (Verjaehrung.endeNach 30 b)
 
 /-- Letzter Tag der Klagefrist: das frühere von kurzem und langem Ende, die kurze Frist nur, wenn sie läuft;
-    `none`, wenn ein Hindernis nach § 1494 Abs 3 fortdauert. -/
+    `none`, wenn ein Hindernis nach § 1494 Abs 3 fortdauert oder der Beginn der langen Frist wegen
+    `AlterBeiHandlung.unbekannt` nicht feststeht. -/
 def ende (f : Fall) : Option Tag :=
-  match kurzEnde f, langEnde f with
-  | some k, some l => some (min k l)
-  | none, some l => some l
-  | _, none => none
+  let (u, o) := grundEnde f
+  if u = o then mitAblaufhemmung f.hindernis u else none
 
 /-- Ob die Klage am Tag `klage` noch rechtzeitig ist (`Grundlagen.Wertung.Wertung`; Rechtsfolgen erst mit
-    Ablauf des letzten Tages, § 903 Satz 2). Steht das Fristende fest, ist das Ergebnis `.ja` oder `.nein`;
-    bei fortdauerndem Hindernis (`Hindernis.dauertAn`) innerhalb der Grundfrist `.ja`, danach `.offen`
-    (nie still `.nein`). Die Verschiebung nach § 903 Satz 3 steht in `ABGB.VerjaehrungHemmung`. -/
+    Ablauf des letzten Tages, § 903 Satz 2). Steht das Fristende fest, ist das Ergebnis `.ja` oder `.nein`.
+    Bei unbekanntem Alter in einer Vorsatzstraftat (§ 1494 Abs 2 Satz 2) ohne fortdauerndes Hindernis: bis
+    zur unteren Grenze (30 Jahre ab Handlung, mit Ablaufhemmung) `.ja`, bis zur oberen Grenze (30 Jahre ab
+    `handlung` + 18 Jahre, mit Ablaufhemmung) `.offen`, danach `.nein`. Bei fortdauerndem Hindernis
+    (`Hindernis.dauertAn`) bis zur unteren Grundfristgrenze `.ja`, danach `.offen` (nie `.nein`). Die
+    Verschiebung nach § 903 Satz 3 steht in `ABGB.VerjaehrungHemmung`. -/
 def rechtzeitig (f : Fall) (klage : Tag) : Grundlagen.Wertung.Wertung :=
-  match ende f with
-  | some e => Grundlagen.Wertung.Wertung.ofBool (decide (klage ≤ e))
-  | none =>
-      let grundLang := Verjaehrung.endeNach 30 (langBeginn f)
-      let grundEnde :=
-        if f.vorsatzstraftat then grundLang
-        else match kenntnis f with
-        | some k => min (Verjaehrung.endeNach 3 k) grundLang
-        | none => grundLang
-      if klage ≤ grundEnde then .ja else .offen
+  let (uGrund, oGrund) := grundEnde f
+  match mitAblaufhemmung f.hindernis uGrund, mitAblaufhemmung f.hindernis oGrund with
+  | some u, some o =>
+      if klage ≤ u then .ja
+      else if klage ≤ o then .offen
+      else .nein
+  | _, _ =>
+      if klage ≤ uGrund then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -275,42 +319,47 @@ theorem erkundigung_nie_spaeter (a : Datum) (b : Option Datum) :
 
 /-- Befund (§ 1489 Satz 2 zweiter Fall): Bei Schaden aus einer Vorsatzstraftat läuft keine kurze Frist. -/
 theorem vorsatzstraftat_ohne_kurze_frist (f : Fall) (h : f.vorsatzstraftat = true) : kurzEnde f = none := by
-  simp [kurzEnde, h]
+  simp [kurzEnde, kurzGrundEnde, h]
 
 /-- Befund (§ 1489 Satz 2, absolute Höchstfrist): Ohne Hemmung und ohne Vorsatzstraftat endet die Frist
     spätestens 30 Jahre nach der Handlung, egal wann Schaden eintritt oder bekannt wird. -/
 theorem ende_hoechstens_dreissig_jahre (f : Fall) (hw : f.hindernis = .keines)
     (hv : f.vorsatzstraftat = false) :
     ∃ e, ende f = some e ∧ e ≤ Verjaehrung.endeNach 30 f.handlung := by
-  have hl : langEnde f = some (Verjaehrung.endeNach 30 f.handlung) := by
-    simp [langEnde, langBeginn, hw, hv, Verjaehrung.ende, Verjaehrung.endeNachAnerkenntnis,
-      Verjaehrung.Frist.jahre]
-  unfold ende
-  rw [hl]
-  cases kurzEnde f with
-  | none => exact ⟨Verjaehrung.endeNach 30 f.handlung, rfl, Nat.le_refl _⟩
-  | some k => exact ⟨min k (Verjaehrung.endeNach 30 f.handlung), rfl, Nat.min_le_right _ _⟩
+  have hb : langBeginn f = some f.handlung := by simp [langBeginn, hv]
+  unfold ende grundEnde
+  rw [hb]
+  cases kurzGrundEnde f with
+  | none =>
+      exact ⟨Verjaehrung.endeNach 30 f.handlung, by simp [mitAblaufhemmung, hw], Nat.le_refl _⟩
+  | some k =>
+      exact ⟨min k (Verjaehrung.endeNach 30 f.handlung), by simp [mitAblaufhemmung, hw], Nat.min_le_right _ _⟩
 
 /-- Befund (§ 1494 Abs 3): Solange ein Hindernis andauert (`Hindernis.dauertAn`), steht das Ende nicht fest
     (`ende = none`) und `rechtzeitig` liefert nie `.nein`. -/
 theorem dauertAn_nie_nein (f : Fall) (klage : Tag) (hd : f.hindernis = .dauertAn) :
     ende f = none ∧ rechtzeitig f klage ≠ .nein := by
-  have hl : langEnde f = none := by simp [langEnde, Verjaehrung.ende, hd]
-  have he : ende f = none := by unfold ende; rw [hl]; cases kurzEnde f <;> rfl
-  refine ⟨he, ?_⟩
-  unfold rechtzeitig
-  rw [he]
-  dsimp only
-  repeat' split
-  all_goals simp
+  constructor
+  · unfold ende
+    simp [mitAblaufhemmung, hd]
+  · unfold rechtzeitig
+    simp [mitAblaufhemmung, hd]
+    split <;> simp
 
 /-- Befund (§ 1494 Abs 2 Satz 2): Bei Vorsatzstraftat und bekanntem Geburtstag beginnt die 30-Jahres-Frist
     nicht vor dem 18. Geburtstag, sofern das neue Recht anwendbar ist (§ 1503 Abs 14). -/
 theorem satz2_beginn_nicht_vor_18 (f : Fall) (g : Datum) (hv : f.vorsatzstraftat = true)
-    (hg : f.geburt = some g) (hs : satz2Anwendbar f = true) :
-    (plusJahre g 18).toTag ≤ (langBeginn f).toTag := by
-  simp only [langBeginn, hv, hg, hs, ite_true]
-  exact spaeter_ge_rechts _ _
+    (hg : f.geburt = .geborenAm g) (hs : satz2Anwendbar f = true) :
+    ∃ b, langBeginn f = some b ∧ (plusJahre g 18).toTag ≤ b.toTag := by
+  refine ⟨spaeter f.handlung (plusJahre g 18), ?_, spaeter_ge_rechts _ _⟩
+  simp [langBeginn, hv, hg, hs]
+
+/-- Befund (§ 1503 Abs 14): Ist § 1494 Abs 2 Satz 2 nicht anwendbar (Anspruch schon vor 1. Jänner 2020
+    verjährt), beginnt die 30-Jahres-Frist auch bei unbekanntem Alter mit der Handlung. -/
+theorem unbekannt_ohne_satz2_ab_handlung (f : Fall) (hv : f.vorsatzstraftat = true)
+    (hg : f.geburt = .unbekannt) (hs : satz2Anwendbar f = false) :
+    langBeginn f = some f.handlung := by
+  simp [langBeginn, hv, hg, hs]
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -321,7 +370,7 @@ def wasserschaden : Fall :=
     schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
-    geburt := none,
+    geburt := .volljaehrig,
     hindernis := .keines }
 
 /-- Nach der engen Lesart (nur Schaden und Schädiger) endete die Frist am 15. September 2026, nach der
@@ -352,23 +401,31 @@ theorem hoechstfrist_beispiel :
                       schaden := { tatsaechlich := some ⟨2045, 1, 10⟩ },
                       schaediger := { tatsaechlich := some ⟨2045, 1, 10⟩ },
                       ursache := { tatsaechlich := some ⟨2045, 1, 10⟩ },
-                      geburt := none, hindernis := .keines }
+                      geburt := .volljaehrig, hindernis := .keines }
     kurzEnde f = some (tagNr 2048 1 10) ∧ ende f = some (tagNr 2035 3 1) ∧
     rechtzeitig f (tagNr 2035 3 1) = .ja ∧ rechtzeitig f (tagNr 2035 3 2) = .nein := by
   decide
 
 /-- Beispiel zu `Hindernis.dauertAn` im Schadenersatz (§ 1494 Abs 3, beidseitig um das Ende der kurzen und
     der langen Grundfrist): Mit Kenntnis (3 Jahre) am 6. Dezember 2026 `.ja`, am 7. Dezember 2026 `.offen`;
-    ohne bekannte Ursache (30 Jahre ab Handlung 1. Juni 2022) am 1. Juni 2052 `.ja`, am 2. Juni 2052 `.offen`
-    (nie `.nein`). -/
+    ohne bekannte Ursache (30 Jahre ab Handlung 1. Juni 2022) am 1. Juni 2052 `.ja`, am 2. Juni 2052 `.offen`;
+    bei Vorsatzstraftat eines Minderjährigen (§ 1494 Abs 2 Satz 2, Grundfrist bis 1. Mai 2049) am 1. Mai 2049
+    `.ja`, am 2. Mai 2049 `.offen` (nie `.nein`). -/
 theorem dauertAn_beidseitig :
     let f : Fall := { wasserschaden with hindernis := .dauertAn }
     let fLang : Fall := { f with ursache := {} }
+    let fSatz2 : Fall := { handlung := ⟨2003, 3, 10⟩, schadenseintritt := ⟨2003, 3, 10⟩,
+                           vorsatzstraftat := true, geburt := .geborenAm ⟨2001, 5, 1⟩,
+                           hindernis := .dauertAn }
     ende f = none ∧
     rechtzeitig f (tagNr 2026 12 6) = .ja ∧
     rechtzeitig f (tagNr 2026 12 7) = .offen ∧
     rechtzeitig fLang (tagNr 2052 6 1) = .ja ∧
     rechtzeitig fLang (tagNr 2052 6 2) = .offen ∧
+    satz2Anwendbar fSatz2 = true ∧
+    ende fSatz2 = none ∧
+    rechtzeitig fSatz2 (tagNr 2049 5 1) = .ja ∧
+    rechtzeitig fSatz2 (tagNr 2049 5 2) = .offen ∧
     rechtzeitig wasserschaden (tagNr 2026 12 7) = .nein := by
   decide
 
@@ -378,10 +435,37 @@ theorem dauertAn_beidseitig :
     Beginn. -/
 theorem satz2_altfall :
     let f : Fall := { handlung := ⟨2003, 3, 10⟩, schadenseintritt := ⟨2003, 3, 10⟩, vorsatzstraftat := true,
-                      geburt := some ⟨2001, 5, 1⟩, hindernis := .keines }
+                      geburt := .geborenAm ⟨2001, 5, 1⟩, hindernis := .keines }
     satz2Anwendbar f = true ∧ langEnde f = some (tagNr 2049 5 1) ∧
     kurzEnde f = none ∧ ende f = some (tagNr 2049 5 1) ∧
     langEnde { f with vorsatzstraftat := false } = some (tagNr 2033 3 10) := by
+  decide
+
+/-- Beidseitige Grenzsätze zu `AlterBeiHandlung.unbekannt` bei Vorsatzstraftat (§ 1494 Abs 2 Satz 2):
+    Handlung am 10. März 2003. Ohne Ablaufhemmung: bis 10. März 2033 (30 Jahre) `.ja`, ab 11. März 2033 bis
+    10. März 2051 (30 Jahre ab 2021-03-10) `.offen`, ab 11. März 2051 `.nein`. Mit Ablaufhemmung (Wegfall
+    am 1. Juni 2035) verschiebt sich die untere Grenze auf 1. Juni 2037, die obere bleibt 10. März 2051. Bei
+    fortdauerndem Hindernis (`dauertAn`) bleibt es ab 11. März 2033 auch nach dem 10. März 2051 bei `.offen`.
+    Ohne Vorsatzstraftat steht das Fristende trotz unbekanntem Alter fest (10. März 2033). -/
+theorem unbekannt_grenzen_beidseitig :
+    let f : Fall := { handlung := ⟨2003, 3, 10⟩, schadenseintritt := ⟨2003, 3, 10⟩, vorsatzstraftat := true,
+                      geburt := .unbekannt, hindernis := .keines }
+    let fWeg : Fall := { f with hindernis := .weggefallen ⟨2035, 6, 1⟩ }
+    let fDauert : Fall := { f with hindernis := .dauertAn }
+    let fNormal : Fall := { f with vorsatzstraftat := false }
+    langBeginn f = none ∧ langEnde f = none ∧ ende f = none ∧
+    rechtzeitig f (tagNr 2033 3 10) = .ja ∧
+    rechtzeitig f (tagNr 2033 3 11) = .offen ∧
+    rechtzeitig f (tagNr 2051 3 10) = .offen ∧
+    rechtzeitig f (tagNr 2051 3 11) = .nein ∧
+    rechtzeitig fWeg (tagNr 2037 6 1) = .ja ∧
+    rechtzeitig fWeg (tagNr 2037 6 2) = .offen ∧
+    rechtzeitig fWeg (tagNr 2051 3 10) = .offen ∧
+    rechtzeitig fWeg (tagNr 2051 3 11) = .nein ∧
+    rechtzeitig fDauert (tagNr 2033 3 10) = .ja ∧
+    rechtzeitig fDauert (tagNr 2033 3 11) = .offen ∧
+    rechtzeitig fDauert (tagNr 2051 3 11) = .offen ∧
+    ende fNormal = some (tagNr 2033 3 10) := by
   decide
 
 end AustrianLawLean.ABGB.VerjaehrungSchadenersatz
