@@ -63,9 +63,9 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): §§ 
 
 ## Mutationstest
 
-`tools/mutiere.py`: 60 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten: keine. Die fünf Überlebenden sind gleichwertig oder nur durch die Schreibweise unterscheidbar:
-In der Bedingung von `gehemmteTage` ändert der Mutant mit sechs auf fünf Monate (Stand dieses Laufs) das Ergebnis nur, wo der Antrag mehr als fünf, aber höchstens sechs Monate vor dem Ausscheiden liegt (Test: `gehemmte_tage_beispiele`, Antrag 1. 1., Ausscheiden 15. 6. 2026, 16 Tage); dieser Fall ist seither als Satz angeschrieben. In `anklageRechtzeitig` bestimmen nur das früheste Ende (ohne Verschiebung, ohne Beschlusstag) und das späteste Ende (mit Verschiebung und mit Beschlusstag) das Ergebnis;
-vier Mutanten tauschen die Argumente oder ersetzen eine der beiden mittleren Lesarten, ohne eines der beiden Enden zu ändern, und sind gleichwertig. Handmutanten, alle getötet: `hemmungstage` ohne die Bedingung des Antrags innerhalb der Frist bricht `antrag_nach_fristablauf`, `anklageRechtzeitig` ohne Hemmung bricht `anklagefrist_mit_hemmung`.
+`tools/mutiere.py`: 60 Mutanten, 54 gültig, 50 getötet, 4 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten: keine. Die vier Überlebenden sind gleichwertig: In `anklageRechtzeitig` bestimmen nur das früheste Ende (ohne Verschiebung, ohne Beschlusstag) und das späteste Ende (mit Verschiebung und mit Beschlusstag) das Ergebnis;
+die Mutanten tauschen die Argumente oder ersetzen eine der beiden mittleren Lesarten, ohne eines der beiden Enden zu ändern. Der Mutant, der in der Bedingung von `gehemmteTage` fünf statt sechs Monate nimmt, wird vom Satz `gehemmte_tage_beispiele` getötet (Antrag 1. 1., Ausscheiden 15. 6. 2026, 16 Tage).
+Handmutanten, alle getötet: `hemmungstage` ohne die Bedingung des Antrags innerhalb der Frist bricht `antrag_nach_fristablauf`, `anklageRechtzeitig` ohne Hemmung bricht `anklagefrist_mit_hemmung`.
 
 ## Nicht modelliert
 
