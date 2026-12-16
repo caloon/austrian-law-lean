@@ -59,6 +59,8 @@ Rechtssatz. Ein Rechtssatz zur Zone wurde nicht gefunden. Alles Folgende stützt
 * **Bauordnung und Baurecht des Landes:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
 
+-- Modultabelle: §§ 2, 18, 40a Oö. StrG 1991, VwGH 99/05/0137 (Wortlaut) | `zone_grenze`, `zone_nach_innen`, `zustimmung_beeintraechtigt_nicht`, `anrainer_landesstrasse_ausserorts`
+
 namespace AustrianLawLean.OoeStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

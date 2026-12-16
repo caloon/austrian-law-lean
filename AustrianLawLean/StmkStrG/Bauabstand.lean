@@ -54,6 +54,8 @@ VwGH 2006/06/0230 betrifft die Straßengrenze, nennt aber § 24 nicht. Alles Fol
 * **Die Bauordnung der Steiermark:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
 
+-- Modultabelle: § 24 LStVG 1964 | `bauten_landes_15`, `schneezaun_frei`, `zone_nach_innen`
+
 namespace AustrianLawLean.StmkStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

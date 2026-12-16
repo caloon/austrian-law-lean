@@ -1,0 +1,33 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000250",
+  "indizes": [
+    "8500 Straßen"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40050623",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bauabstand.lean"
+      ],
+      "notiz": "nur Verweis (Freilandstraßen), Abkürzung im RIS-Abruf nicht ausgewiesen"
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LTI40050630",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 1 bis 4, 5 und 6 zitiert"
+    }
+  ]
+}

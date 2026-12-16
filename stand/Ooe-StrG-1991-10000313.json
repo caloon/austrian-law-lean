@@ -1,0 +1,55 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000313",
+  "indizes": [
+    "97 Straßenwesen, Verkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. StrG 1991",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000313",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40024687",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+      ],
+      "notiz": "Z 11 und Z 12 (Straßenrand, Anrainer)"
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000313",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40024696",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000313",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "LOO40008793",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+      ],
+      "notiz": "nur Abs 3 Z 3 (15 m), nur zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. StrG 1991 § 18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+      ]
+    }
+  ]
+}

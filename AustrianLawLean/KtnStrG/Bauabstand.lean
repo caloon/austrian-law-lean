@@ -61,6 +61,8 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 * **§ 49 Abs 2 bis 4 (Beseitigung, Schneeräumung):** nur der Wortlaut in der Übersicht.
 -/
 
+-- Modultabelle: §§ 47 bis 49 K-StrG 2017 | `abs1_grenze`, `abs2_mindest_vier`, `ausnahme_untergrenze`, `sonstige_ohne_untergrenze`, `zone_nach_innen`
+
 namespace AustrianLawLean.KtnStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

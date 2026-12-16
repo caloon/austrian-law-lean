@@ -61,6 +61,8 @@ stützt sich allein auf den Wortlaut.
 * **Abs 6 (Beseitigung) und Abs 7 (Einfriedung):** nur der Wortlaut; das Modell beschreibt die Folge nicht.
 -/
 
+-- Modultabelle: § 49 Tiroler Straßengesetz | `mindest_tabelle`, `zustimmung_untergrenze_gebaeude`, `einfriedung_landes_l_offen`, `bauland_nicht_modelliert`
+
 namespace AustrianLawLean.TirStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

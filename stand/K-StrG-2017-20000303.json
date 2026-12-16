@@ -1,0 +1,45 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000303",
+  "indizes": [
+    "85 Straßen- und Verkehrsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LKT40018195",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bauabstand.lean"
+      ],
+      "notiz": "nur Verweis (Baulinie im Ortsgebiet), nicht modelliert"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LKT40018194",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LKT40011382",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 1 (sechs Wochen)"
+    }
+  ]
+}
