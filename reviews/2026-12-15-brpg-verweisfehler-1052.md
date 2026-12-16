@@ -68,3 +68,12 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 4, Klasse 4: 1
 | Klasse 3, Nr. 3 („nicht der Auslegung“) | Nachsatz gestrichen; Rechtsprechung: „für diese Seite nicht abgefragt“. |
 | Klasse 3, Nr. 4 (zweite Stelle, widersprüchlich) | Satz ersetzt: Die Seite entscheidet über § 3 Abs 2 nichts. |
 | Klasse 4 (lit. b in Z 3) | `kurz` und Text nennen die heutige lit. b. |
+
+## Nachprüfung (16. 12. 2026)
+
+Die Seite wurde ein zweites Mal gegen die RIS-Seiten und gegen 752 der Beilagen XX. GP (parlament.gv.at, Volltext) gelesen. Zwei Stellen gingen über die Quellen hinaus und sind geändert:
+
+| Stelle | Was geschah |
+|---|---|
+| „Was das Modell tut“: Das Modell behandle die Wahl schriftlich oder mündlich | Falsch: `AustrianLawLean/BRPG/Pruefung.lean` nennt die Form der Teilprüfungen unter „Nicht modelliert“. Die Seite sagt jetzt, dass das Modell die Fremdsprache als § 3 Abs 1 Z 3 führt und die Wahl nicht abbildet. |
+| Materialien: „sie sagen nur: ‚Die Absätze 1, 2 und 4 …‘“ | Zu eng: „Zu § 4“ enthält danach noch Sätze zu Abs 2 Z 4 und Abs 3. Die Seite sagt jetzt, dass zu Abs 2 Z 3 nichts steht, und nennt die übrigen Sätze. Statt der Dokumentkennung steht die Adresse des Dokuments. |
