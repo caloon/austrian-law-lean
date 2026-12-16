@@ -1,5 +1,7 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
-# Vorarlberg, Feuerpolizeiordnung II. Hauptstück: Dienstpflicht der Männer von 18 bis 60
+# Vorarlberg, Feuerpolizeiordnung II. Hauptstück: Personenkreis der Dienstpflicht (Männer von 18 bis 60)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -12,15 +14,18 @@ selbst im III. Hauptstück.
 60 Jahren sind auch außerhalb des Brandfalles zur Dienstleistung in der Feuerwehr nach Maßgabe des bestehenden Bedarfes
 und der nachfolgenden Bestimmungen verpflichtet.“
 
-Modelliert wird nur die Altersgrenze der Dienstpflicht nach § 15 Abs 1. Der ständige Wohnsitz in der Gemeinde ist eine
-Tatsache (Parameter `staendigWohnhaft`).
+Modelliert werden nur die Merkmale des Personenkreises nach § 15 Abs 1 (Mann, ständig in der Gemeinde wohnhaft, Alter).
+Der ständige Wohnsitz in der Gemeinde ist eine Tatsache (Parameter `staendigWohnhaft`). Ob eine Person tatsächlich
+dienstpflichtig ist, hängt zusätzlich von den Befreiungen des § 16 Abs 1 ab, die das Modell nicht prüft; `vbgPersonenkreis`
+sagt deshalb nur, ob jemand zum Personenkreis des § 15 Abs 1 gehört.
 
 ## Lesarten
 
-* **„Im Alter von 18 bis 60 Jahren“ (Lesart):** Das Modell nimmt das Alter 18 und das Alter 60 als noch verpflichtet an
-  (`18 ≤ alter ≤ 60`), wie der Wortlaut „18 bis 60 Jahren“ nahelegt. Ob das Alter 60 eingeschlossen ist, ist offen:
-  § 36 Abs 3 spricht von „bis zum vollendeten 60. Lebensjahr“ und ist nicht modelliert und kann die Grenze 60 anders lesen (Spannung zwischen zwei Stellen derselben Norm). Die Grenze 60
-  ist deshalb ausgewiesen.
+* **„Im Alter von 18 bis 60 Jahren“ (offen an der Grenze 60):** Das Alter 18 ist erfasst. Ob das Alter 60 erfasst ist,
+  entscheidet das Modell nicht: „im Alter von 18 bis 60 Jahren“ legt nahe, dass ein Sechzigjähriger noch erfasst ist,
+  § 36 Abs 3 (nicht modelliert) umschreibt den Kreis der Männer für die Ortsfeuerwehr aber „vom vollendeten 18. bis zum
+  vollendeten 60. Lebensjahr“, was mit dem 60. Geburtstag enden kann (zwei Stellen derselben Norm). Für das Alter 60
+  liefert `vbgPersonenkreis` daher `.offen`.
 * **Männer (Wortlaut):** Die Verpflichtung nach § 15 Abs 1 trifft nach dem Wortlaut nur Männer (Umkehrschluss: Frauen sind nach dieser Stelle nicht verpflichtet; andere Normen sind nicht geprüft). Ob diese Unterscheidung mit dem
   Gleichheitsgebot vereinbar ist, ist eine Rechtsfrage, die das Modell nicht entscheidet; das Modell bildet den
   geltenden Wortlaut ab.
@@ -29,7 +34,9 @@ Tatsache (Parameter `staendigWohnhaft`).
 
 * §§ 14, 16 und 30 bis 38 (Feuerwehr, Gliederung, Mitglieder, Einsatz, Kosten; die Feuerwehr selbst steht im III. Hauptstück):
   nicht modelliert.
-* Ausnahmen von der Dienstpflicht nach dem Gesetz: nicht modelliert.
+* § 16 Abs 1 (keine Dienstpflicht nach §§ 14 und 15 für Personen, die wegen körperlicher oder geistiger Gebrechen dazu
+  nicht fähig sind, und für Personen im Heeres-, öffentlichen Sicherheits-, Gesundheits- oder Seelsorgedienst): nicht
+  modelliert. Ein `.ja` von `vbgPersonenkreis` heißt deshalb nicht, dass die Person dienstpflichtig ist.
 * Die Verordnung zur Feuerwehrmedaille und die Durchführungsverordnung: nicht gelesen.
 
 ## Rechtsprechung
@@ -39,30 +46,45 @@ folgt dem Wortlaut.
 
 ## Befunde
 
-* **Dienstpflicht nur für Männer im Alter 18 bis 60 (`vbgDienstpflicht`):** Frauen sind nach dem Wortlaut nicht
-  verpflichtet, unabhängig vom Alter (`vbg_frau_nicht_verpflichtet`).
-* **Grenzen beidseitig (`vbg_grenzen`):** Das Alter 17 und 61 sind nicht erfasst, 18 und 60 nach der Lesart oben.
+* **Personenkreis nur Männer (`vbgPersonenkreis`):** Frauen gehören nach dem Wortlaut des § 15 Abs 1 nicht zum
+  Personenkreis, unabhängig vom Alter (`vbg_frau_nicht_verpflichtet`).
+* **Grenzen beidseitig (`vbg_grenzen`):** Das Alter 17 und 61 sind nicht erfasst, 18 und 59 erfasst, 60 offen.
 -/
 
--- Modultabelle: § 15 Abs 1 Feuerpolizeiordnung Vorarlberg (Dienstpflicht der Männer 18 bis 60) | `vbg_grenzen`, `vbg_frau_nicht_verpflichtet`
+-- Modultabelle: § 15 Abs 1 Feuerpolizeiordnung Vorarlberg (Personenkreis der Dienstpflicht: Männer 18 bis 60) | `vbg_grenzen`, `vbg_frau_nicht_verpflichtet`
 
 namespace AustrianLawLean.VbgFwG.Dienstpflicht
 
-/-- § 15 Abs 1 Feuerpolizeiordnung: Männer, ständig in der Gemeinde wohnhaft, im Alter von 18 bis 60 Jahren
-(Lesart: 60 eingeschlossen, ganze Jahre; siehe Dateikopf). -/
-def vbgDienstpflicht (maennlich staendigWohnhaft : Bool) (alter : Nat) : Bool :=
-  maennlich && staendigWohnhaft && decide (18 ≤ alter) && decide (alter ≤ 60)
+open AustrianLawLean.Grundlagen.Wertung
 
+/-- § 15 Abs 1 Feuerpolizeiordnung, Alter „von 18 bis 60 Jahren“ (ganze Jahre): unter 18 `.nein`, 18 bis 59 `.ja`,
+60 `.offen` (siehe Dateikopf, § 36 Abs 3), ab 61 `.nein`. -/
+def vbgAlter (alter : Nat) : Wertung :=
+  if alter < 18 then .nein
+  else if alter < 60 then .ja
+  else if alter = 60 then .offen
+  else .nein
+
+/-- § 15 Abs 1 Feuerpolizeiordnung: gehört die Person zum Personenkreis der Dienstpflicht (Mann, ständig in der Gemeinde
+wohnhaft, Alter nach `vbgAlter`)? Die Befreiungen des § 16 Abs 1 sind nicht geprüft; `.ja` heißt nur, dass die Person
+zum Personenkreis des § 15 Abs 1 gehört, nicht, dass sie dienstpflichtig ist. -/
+def vbgPersonenkreis (maennlich staendigWohnhaft : Bool) (alter : Nat) : Wertung :=
+  Wertung.und (Wertung.ofBool (maennlich && staendigWohnhaft)) (vbgAlter alter)
+
+/-- Grenzen beidseitig für einen ständig in der Gemeinde wohnhaften Mann: 17 nein, 18 und 59 ja, 60 offen, 61 nein. -/
 theorem vbg_grenzen :
-    vbgDienstpflicht true true 17 = false ∧ vbgDienstpflicht true true 18 = true ∧
-    vbgDienstpflicht true true 60 = true ∧ vbgDienstpflicht true true 61 = false := by
+    vbgPersonenkreis true true 17 = .nein ∧ vbgPersonenkreis true true 18 = .ja ∧
+    vbgPersonenkreis true true 59 = .ja ∧ vbgPersonenkreis true true 60 = .offen ∧
+    vbgPersonenkreis true true 61 = .nein := by
   decide
 
-/-- Definitionsentfaltung (ausgewiesen): nach § 15 Abs 1 keine Pflicht ohne das Merkmal „Mann“. -/
-theorem vbg_frau_nicht_verpflichtet (alter : Nat) :
-    vbgDienstpflicht false true alter = false := by
-  simp [vbgDienstpflicht]
+/-- Für jedes Alter, auch das offene Alter 60: ohne das Merkmal „Mann“ nicht im Personenkreis des § 15 Abs 1 (das
+fehlende Merkmal steht fest und geht der offenen Altersgrenze vor). -/
+theorem vbg_frau_nicht_verpflichtet (wohnhaft : Bool) (alter : Nat) :
+    vbgPersonenkreis false wohnhaft alter = .nein := by
+  unfold vbgPersonenkreis
+  cases vbgAlter alter <;> rfl
 
-example : vbgDienstpflicht true true 40 = true := by decide
+example : vbgPersonenkreis true true 40 = .ja := by decide
 
 end AustrianLawLean.VbgFwG.Dienstpflicht

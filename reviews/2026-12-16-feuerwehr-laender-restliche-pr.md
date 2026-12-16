@@ -101,3 +101,17 @@ widerspricht sich leicht („bin aktives Mitglied“, Antwort „nein“). Vorsc
 | 5 (Vbg § 36 Abs 3) | Formulierung als Spannung innerhalb derselben Norm. |
 | 9 (Ktn Frage Alter 66) | Frage ohne Lebensalter, nur Geburtsjahr. |
 | 6, 7, 8 | Hinweise zur Kenntnis genommen, keine Änderung (6: Abs 5 berührt das Alter nicht, Modell richtig; 7: `ktnAktiv` nur ab Eintritt sinnvoll; 8: Grenzbeispiele üblich). |
+
+## Nachtrag der Schlussprüfung (16. 12. 2026)
+
+Beim Gegenlesen der Gesamtfassungen fielen zwei Punkte auf, die über die Funde oben hinausgehen:
+
+* **Grenze 60 in Kärnten und Vorarlberg.** Die Köpfe nannten die Grenze „offen“, die Funktionen gaben für das Alter 60 aber
+  `true` aus. Jetzt liefern `KtnFwG.Dienstpflicht.ktnAufnahme` und `VbgFwG.Dienstpflicht.vbgAlter` eine `Wertung`: 60 ist
+  `.offen`, darunter (ab 15 bzw. 18) `.ja`, sonst `.nein` (`ktn_grenzen`, `ktnAufnahme_offen_gdw`, `vbg_grenzen`). Die Fragen
+  fragen nur Alter abseits der Grenze (58, 45) und bleiben bei „Ja“.
+* **Vorarlberg § 16 Abs 1.** § 16 Abs 1 nimmt Personen mit Gebrechen und Personen im Heeres-, öffentlichen Sicherheits-,
+  Gesundheits- oder Seelsorgedienst von der Dienstpflicht nach §§ 14 und 15 aus. Die Funktion hieß „Dienstpflicht“, prüfte
+  diese Befreiungen aber nicht. Sie heißt jetzt `vbgPersonenkreis` (Personenkreis des § 15 Abs 1), § 16 Abs 1 steht unter
+  „Nicht modelliert“, und die Frage nennt die nicht geprüften Befreiungen. Der Satz `vbg_frau_nicht_verpflichtet` gilt jetzt
+  für jedes Alter und jeden Wohnsitz, auch beim offenen Alter 60 (feststehendes fehlendes Merkmal vor offener Grenze).

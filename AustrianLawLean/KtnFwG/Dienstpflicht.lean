@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Kärntner Feuerwehrgesetz 2021: Aufnahme 15 bis 60, Ende der aktiven Mitgliedschaft mit 65, Reserve auf Wunsch ab 55
 
@@ -20,9 +22,10 @@ Modelliert werden die Altersgrenzen der Aufnahme, das Ende der aktiven Mitglieds
 
 ## Lesarten
 
-* **„Das 60. Lebensjahr noch nicht überschritten“ (Lesart):** Das Modell liest es so, dass das Alter 60 noch zur
-  Aufnahme zählt (Alter `≤ 60`), das Alter 61 nicht. Der Wortlaut ließe auch „vor Vollendung des 60.“ zu; dann wäre
-  das Alter 60 ausgeschlossen. Die Grenze ist ausgewiesen und offen.
+* **„das 60. Lebensjahr noch nicht überschritten“ (offen):** Der Wortlaut trägt zwei Lesarten. Wer das 60. Lebensjahr
+  als Zeitraum bis zum 60. Geburtstag liest, schließt das Alter 60 aus (Ende vor Vollendung des 60. Lebensjahres); wer es als Lebensalter von 60 Jahren
+  liest, schließt es ein und erst das Alter 61 aus. Das Modell entscheidet das nicht: Für das Alter 60 liefert
+  `ktnAufnahme` die Wertung `.offen`, für 15 bis 59 `.ja`, sonst `.nein`.
 * **Ende der aktiven Mitgliedschaft (Lesart):** Wie in Oberösterreich rechnet das Modell mit Kalenderjahren: aktiv bis
   zum Ablauf des Jahres `g + 65`, nicht mehr im Jahr `g + 66`.
 * **Überstellung auf Wunsch (Anwendung):** Das Modell prüft nur das Alter 55; die übrige Voraussetzung (Bereitschaft
@@ -42,8 +45,8 @@ Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
-* **Aufnahme-Fenster 15 bis 60 (`ktn_grenzen`):** `ktnAufnahme 14 = false`, `ktnAufnahme 15 = true`,
-  `ktnAufnahme 60 = true`, `ktnAufnahme 61 = false`. Die obere Grenze hängt an der Lesart oben.
+* **Aufnahme-Fenster 15 bis 60 (`ktn_grenzen`):** `ktnAufnahme 14 = .nein`, `ktnAufnahme 15 = .ja`,
+  `ktnAufnahme 59 = .ja`, `ktnAufnahme 60 = .offen`, `ktnAufnahme 61 = .nein`. Die obere Grenze ist offen (Lesarten oben).
 * **Reserve auf Wunsch ab 55 (`ktn_reserve_grenze`):** Das Alter 54 ist nicht erreicht, 55 erreicht.
 * **Ende der aktiven Mitgliedschaft (`ktn_aktiv_grenze`):** Im Jahr `g + 65` noch aktiv, im Jahr `g + 66` nicht mehr.
 -/
@@ -52,8 +55,16 @@ Das Modell folgt dem Wortlaut.
 
 namespace AustrianLawLean.KtnFwG.Dienstpflicht
 
-/-- § 8 Abs 1 Z 3 K-FWG 2021 (Lesart: Alter 15 bis einschließlich 60, ganze Jahre). -/
-def ktnAufnahme (alter : Nat) : Bool := decide (15 ≤ alter) && decide (alter ≤ 60)
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- § 8 Abs 1 Z 3 K-FWG 2021, nur die Altersvoraussetzung der Aufnahme auf Probe (ganze Jahre): unter 15 `.nein`,
+15 bis 59 `.ja`, 60 `.offen` (ob „das 60. Lebensjahr noch nicht überschritten“ das Alter 60 einschließt, ist offen;
+siehe Dateikopf), ab 61 `.nein`. -/
+def ktnAufnahme (alter : Nat) : Wertung :=
+  if alter < 15 then .nein
+  else if alter < 60 then .ja
+  else if alter = 60 then .offen
+  else .nein
 
 /-- § 6 Abs 3 Z 7 K-FWG 2021 (Aufgabe des Ortsfeuerwehrkommandanten, kein Anspruch; `false` unter 55 ist ein Umkehrschluss, die Stelle regelt andere Wege nicht aus): Überstellung in die Reserve auf Wunsch eines Mitglieds ab vollendetem 55. Lebensjahr. -/
 def ktnReserveAufWunsch (alter : Nat) : Bool := decide (55 ≤ alter)
@@ -62,9 +73,22 @@ def ktnReserveAufWunsch (alter : Nat) : Bool := decide (55 ≤ alter)
 (Lesart: Kalenderjahre, `g` ist das Geburtsjahr). -/
 def ktnAktiv (geburtsjahr jahr : Nat) : Bool := decide (jahr ≤ geburtsjahr + 65)
 
+/-- Grenzen der Altersvoraussetzung beidseitig: 14 nein, 15 und 59 ja, 60 offen, 61 nein. -/
 theorem ktn_grenzen :
-    ktnAufnahme 14 = false ∧ ktnAufnahme 15 = true ∧ ktnAufnahme 60 = true ∧ ktnAufnahme 61 = false := by
+    ktnAufnahme 14 = .nein ∧ ktnAufnahme 15 = .ja ∧ ktnAufnahme 59 = .ja ∧ ktnAufnahme 60 = .offen ∧
+    ktnAufnahme 61 = .nein := by
   decide
+
+/-- Für jedes Alter: offen genau beim Alter 60; sonst ist die Altersvoraussetzung entschieden. -/
+theorem ktnAufnahme_offen_gdw (a : Nat) : ktnAufnahme a = .offen ↔ a = 60 := by
+  unfold ktnAufnahme
+  by_cases h1 : a < 15
+  · simp [h1]; omega
+  · by_cases h2 : a < 60
+    · simp [h1, h2]; omega
+    · by_cases h3 : a = 60
+      · simp [h3]
+      · simp [h1, h2, h3]
 
 theorem ktn_reserve_grenze : ktnReserveAufWunsch 54 = false ∧ ktnReserveAufWunsch 55 = true := by
   decide
@@ -72,7 +96,7 @@ theorem ktn_reserve_grenze : ktnReserveAufWunsch 54 = false ∧ ktnReserveAufWun
 theorem ktn_aktiv_grenze : ktnAktiv 1960 2025 = true ∧ ktnAktiv 1960 2026 = false := by
   decide
 
-example : ktnAufnahme 30 = true := by decide
+example : ktnAufnahme 30 = .ja := by decide
 example : ktnReserveAufWunsch 60 = true := by decide
 
 end AustrianLawLean.KtnFwG.Dienstpflicht
