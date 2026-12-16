@@ -11,7 +11,7 @@ Das Beispieldokument ist frei erfunden. Die Prüfung gilt **im Modell**, keine R
 
 ## 1. Die Eingabe
 
-### Das Dokument, wie die Parteien es lesen
+### {{formular_ueberschrift}}
 
 {{formular_text}}
 
