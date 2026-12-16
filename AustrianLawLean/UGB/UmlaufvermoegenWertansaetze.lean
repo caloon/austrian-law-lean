@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -66,7 +67,7 @@ Ganzzahldivision (nach unten) gerechnet; der Text nennt keine Rundung.
 
 ## Mutationstest
 
-`endbestandWert` hat keinen gültigen automatischen Mutanten; Handmutanten (FIFO und LIFO vertauscht, `reverse` weggelassen) bricht `fifo_lifo`. Der Mutant im Anfangswert der Summe in `gewogenerDurchschnitt` wird von `durchschnitt_einzeln` getötet. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
+`endbestandWert` hat keinen gültigen automatischen Mutanten; Handmutanten (FIFO und LIFO vertauscht, `reverse` weggelassen) bricht `fifo_lifo`. Der Mutant im Anfangswert der Summe in `gewogenerDurchschnitt` wird von `durchschnitt_einzeln` getötet. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -172,10 +173,13 @@ def festwertNachBestandsaufnahme (bisher neu : Nat) (wesentlicheAenderung : Wert
   | .nein => some bisher
   | .offen => if bisher = neu then some bisher else none
 
-/-- Abs 2 Satz 1: Ob gleichartige Gegenstände (oder annähernd gleichwertige bewegliche Vermögensgegenstände) zu einer Gruppe zusammengefasst werden können.
+/-- Abs 2 Satz 1: Ob Gegenstände zu einer Gruppe zusammengefasst und mit dem gewogenen Durchschnittswert angesetzt werden können: drei Gruppen, `ja` wenn eine feststeht, `nein` nur, wenn keine feststeht.
+    (1) gleichartige Gegenstände des Finanzanlage- oder des Vorratsvermögens, (2) Wertpapiere (Wertrechte), (3) andere gleichartige oder annähernd gleichwertige **bewegliche** Vermögensgegenstände;
+    „beweglich“ gehört nur zur dritten Gruppe.
     @key 10001702/p209/abs2/satz1 -/
-def gruppenbewertungZulaessig (gleichartigOderGleichwertig : Wertung) (beweglich : Bool) : Wertung :=
-  Wertung.und gleichartigOderGleichwertig (Wertung.ofBool beweglich)
+def gruppenbewertungZulaessig (gleichartig gleichwertig : Wertung) (finanzanlageOderVorrat wertpapier beweglich : Bool) : Wertung :=
+  Wertung.oder (Wertung.oder (Wertung.und gleichartig (Wertung.ofBool finanzanlageOderVorrat)) (Wertung.ofBool wertpapier))
+    (Wertung.und (Wertung.oder gleichartig gleichwertig) (Wertung.ofBool beweglich))
 
 /-- Abs 2 Satz 1: Der gewogene Durchschnittswert je Einheit aus Zugängen (Menge, Preis je Einheit), mit Ganzzahldivision (nach unten). -/
 def gewogenerDurchschnitt (zugaenge : List (Nat × Nat)) : Nat :=
@@ -211,7 +215,7 @@ def verbrauchsfolgeZulaessig (gleichartigeVorraete : Bool) (gob : Wertung) : Wer
 /-- § 206 Abs 1: Kosten minus Abschreibung. -/
 theorem ansatz_umlauf : ansatzUmlauf 1000 300 = 700 ∧ ansatzUmlauf 1000 0 = 1000 ∧ ansatzUmlauf 1000 1000 = 0 ∧ ansatzUmlauf 1000 2000 = 0 := by decide
 
-/-- Ein Auftrag von 1. 3. 2027 bis 28. 2. 2028 (genau zwölf Monate, Schaltjahr 2028) und die Fälle um die Grenze: 29. 2. 2028 ist noch zwölf Monate, 1. 3. 2028 mehr. -/
+/-- Ein Auftrag von 1. 3. 2027 bis 1. 3. 2028 dauert mehr als zwölf Monate (zwölf Monate enden am 29. 2. 2028, Schaltjahr); die Fälle um die Grenze: 29. 2. 2028 ist noch zwölf Monate, 2. 3. 2028 mehr. -/
 def beispielAuftrag : Auftrag where
   beginn := ⟨2027, 3, 1⟩
   ende := ⟨2028, 3, 1⟩
@@ -265,8 +269,15 @@ theorem festwert_anpassung :
 /-- § 209 Abs 2 Satz 1: Der gewogene Durchschnitt: 10 Stück zu 100 und 30 Stück zu 200 ergeben (1000 + 6000) / 40 = 175. -/
 theorem gruppenbewertung_durchschnitt :
     gewogenerDurchschnitt [(10, 100), (30, 200)] = 175 ∧ gewogenerDurchschnitt [(5, 100)] = 100 ∧
-    gruppenbewertungZulaessig .ja true = .ja ∧ gruppenbewertungZulaessig .ja false = .nein ∧ gruppenbewertungZulaessig .nein true = .nein ∧
-    gruppenbewertungZulaessig .offen true = .offen := by decide
+    -- Gruppe 1: gleichartige Finanzanlagen oder Vorräte, auch nicht beweglich (etwa Anteile)
+    gruppenbewertungZulaessig .ja .nein true false false = .ja ∧ gruppenbewertungZulaessig .nein .nein true false false = .nein ∧
+    gruppenbewertungZulaessig .offen .nein true false false = .offen ∧
+    -- Gruppe 2: Wertpapiere
+    gruppenbewertungZulaessig .nein .nein false true false = .ja ∧
+    -- Gruppe 3: gleichartig oder gleichwertig und beweglich; ohne „beweglich“ keine dritte Gruppe
+    gruppenbewertungZulaessig .nein .ja false false true = .ja ∧ gruppenbewertungZulaessig .ja .nein false false true = .ja ∧
+    gruppenbewertungZulaessig .nein .ja false false false = .nein ∧ gruppenbewertungZulaessig .ja .ja false false false = .nein ∧
+    gruppenbewertungZulaessig .nein .nein false false true = .nein ∧ gruppenbewertungZulaessig .nein .offen false false true = .offen := by decide
 
 /-- § 209 Abs 2 Satz 2: Bei 10 Stück zu 100 und 30 Stück zu 200 und einem Endbestand von 15 Stück: FIFO bewertet aus den letzten Zugängen (15 mal 200), LIFO aus den ersten (10 mal 100 und 5 mal 200). -/
 theorem fifo_lifo :
@@ -278,5 +289,13 @@ theorem fifo_lifo :
 
 /-- Der Durchschnitt ohne Mengenrabatt: eine Einheit zu 5 gibt 5 (nicht 6). -/
 theorem durchschnitt_einzeln : gewogenerDurchschnitt [(1, 5)] = 5 ∧ gewogenerDurchschnitt [(2, 5), (2, 7)] = 6 := by decide
+
+/-- `Zuschreibung` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Zuschreibung.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Zuschreibung := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Zuschreibung.offen
+
+/-- **Monotonie (§ 208):** Entscheidet man, ob die Gründe der Abschreibung nicht mehr bestehen, verfeinert sich die Zuschreibung. -/
+theorem zuschreibung_monoton (b k v : Nat) (g : Bool) : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w => zuschreibung b k v w g) := by
+  intro a a' h
+  cases a <;> cases a' <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, zuschreibung] <;> (repeat' split) <;> simp_all
 
 end AustrianLawLean.UGB.UmlaufvermoegenWertansaetze

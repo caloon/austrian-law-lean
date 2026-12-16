@@ -1,4 +1,9 @@
 import AustrianLawLean.UGB.RechnungslegungFristen
+import AustrianLawLean.UGB.OGAufloesung
+import AustrianLawLean.UGB.StilleGesellschaft
+import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Stille Gesellschaft: Kündigung, Auflösung, Auseinandersetzung, Insolvenz (§§ 184 bis 188 UGB)
@@ -40,7 +45,7 @@ Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur: Unter der Norm ist im RIS 
 * **OGH RS0131533** (`ECLI:AT:OGH0002:2017:RS0131533`, 6 Ob 91/17a, 29. 5. 2017), zu § 185 Abs 1: »Unter dem in § 185 Abs 1 UGB geregelten Fall, dass die Erreichung des Gesellschaftszwecks unmöglich wird, werden nur (seltene) Fälle verstanden, in denen etwa dem Unternehmen die zum Unternehmensbetrieb notwendigen öffentlich‑rechtlichen Bewilligungen entzogen oder das Unternehmen aufgrund eines Katastrophenereignisses zerstört wurde; andere Fälle wesentlicher Veränderungen, wie etwa gewichtige wirtschaftliche oder persönliche Änderungen in der Person des Unternehmensinhabers lösen nach herrschender Auffassung ebenso bloß ein außerordentliches Kündigungsrecht aus wie die nachhaltige Unrentabilität des Unternehmens. Durch den Tod des stillen Gesellschafters wird die Gesellschaft nicht aufgelöst.«
   Das Modell führt die Unmöglichkeit als Wertung `zweckUnmoeglich`; die Fälle des Rechtssatzes (Entzug der Bewilligung, Zerstörung) sind Beispiele für `ja`, die übrigen Veränderungen führen zu einem außerordentlichen Kündigungsrecht (§ 184 Abs 1 Satz 2, wichtiger Grund), nicht zur Auflösung.
 * **OGH RS0102971** (`ECLI:AT:OGH0002:1996:RS0102971`, 8 Ob 2124/96b u. a., 26. 9. 2017), zu § 187: »Dem am Erfolg und der Substanz einer Gesellschaft mit beschränkter Haftung & Co Kommanditgesellschaft beteiligten Kommanditisten und atypisch stillen Gesellschafter der insolventen Kommanditgesellschaft kommt auch im Konkurs der Komplementär-Gesellschaft mit beschränkter Haftung nicht die Stellung eines Konkursgläubigers zu.«
-  Das Modell führt diese Konstellation als eigene Stellung (`Stellung.atypischKommanditist`); alle anderen atypisch Stillen sind offen.
+  Das Modell leitet die Stellung aus § 179 ab (`StilleGesellschaft.konkursteilnahmeAlsGlaeubiger`, RS0075202: kein Konkursgläubigerrecht des atypisch Stillen); RS0102971 ist der Sonderfall des Kommanditisten und widerspricht dem nicht (`insolvenzstellung_vertraeglich`).
 * **Gestrichen:** OGH RS0124599 (zu § 184) und RS0124598 (zu § 185) betreffen die Überlassung von Urheberrechten an Zahlungs statt im Verlassenschaftsverfahren
   und tragen zu den Bestimmungen nichts bei (der RIS-Treffer entsteht über die Entscheidung 6 Ob 91/17a, die auch RS0131532 und RS0131533 enthält).
 
@@ -59,7 +64,7 @@ Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur: Unter der Norm ist im RIS 
 * § 184 Abs 1 Satz 2 sagt „kann … jederzeit kündigen“ bei wichtigem Grund; was gilt ohne wichtigen Grund, regelt der Verweis in Satz 1 (§§ 132 und 134), der in diesem Paket nicht modelliert ist. Das Modell antwortet bei fehlendem wichtigen Grund `nein` im Sinn von „kein Recht nach Satz 2“, nicht „keine Kündigung“.
 * § 185 Abs 2 Satz 1 spricht vom „Konkursverfahren“, § 187 und § 188 vom „Insolvenzverfahren“ und der „Insolvenzmasse“; das Modell behandelt sie als dasselbe Verfahren.
 * § 187 Abs 2: Der „Betrag, welcher zur Deckung seines Anteils am Verlust erforderlich ist“, ist nach dem Wortlaut nicht näher bestimmt; das Modell rechnet den Verlustanteil abzüglich der bereits geleisteten Einlage (**Lesart**, ohne Rechtsprechung).
-* § 188 Abs 1: „in dem letzten Jahr vor der Eröffnung“ ist eine rückgerechnete Frist; zwei Lesarten (`RechnungslegungFristen.fruehesterTag`), dazwischen `offen`.
+* § 188 Abs 1: „in dem letzten Jahr vor der Eröffnung“ ist eine rückgerechnete Frist; zwei Lesarten (`RechnungslegungFristen.fruehesterTag`), dazwischen `offen`; ob der Tag der Eröffnung selbst „vor der Eröffnung“ liegt, sagt der Text nicht (`vorDerEroeffnung`: `offen`).
 
 ## Befunde
 
@@ -75,18 +80,18 @@ Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur: Unter der Norm ist im RIS 
 ## Nicht modelliert
 
 * § 184 Abs 1 Satz 1 (Verweis auf §§ 132, 134 und § 339 EO): Die Kündigungsfristen und -termine der OG regeln §§ 132 und 134 (Kündigung der Gesellschaft); sie stehen im Paket zur offenen Gesellschaft und sind hier nicht wiederholt.
-* § 185 Abs 2 Satz 2 (sinngemäße Anwendung des § 136, Fürsorgepflicht beim Tod oder Konkurs eines Gesellschafters): Verweis auf eine Bestimmung der OG; die Rechtsfolge steht dort.
+* § 185 Abs 2 Satz 2 (sinngemäße Anwendung des § 136, Fürsorgepflicht beim Tod oder Konkurs eines Gesellschafters): Verweis auf § 136, der in diesem Repository nicht modelliert ist; die Rechtsfolge steht dort.
+* § 184 Abs 1 Satz 1, Kündigung nach § 339 Abs 1 EO: nicht modelliert; die Kündigung durch einen Gesellschafter rechnet `kuendigungStilleGesellschaft` (§§ 132, 134).
 * § 188 Abs 3 (Vorschriften der Insolvenzordnung über die Geltendmachung der Anfechtung und deren Wirkung): Verweis auf die Insolvenzordnung.
 * Die Einantwortung an mehrere Erben und das Entstehen mehrerer Gesellschaften (RS0131532).
 * Wie der Inhaber das „Guthaben“ des stillen Gesellschafters berechnet (§ 186 Abs 1): Das Gesetz nennt keine Rechnung; das Modell prüft nur die Art der Leistung.
 
-@nicht-modelliert 10001702/p184/abs1/satz1: Verweis auf §§ 132 und 134 (Kündigung der OG, anderes Paket) und § 339 EO; keine eigene Rechenregel.
-@nicht-modelliert 10001702/p185/abs2/satz2: Verweis auf § 136 (Fürsorgepflicht der OG, anderes Paket).
+@nicht-modelliert 10001702/p185/abs2/satz2: Verweis auf § 136 (Fürsorgepflicht beim Tod oder Konkurs eines Gesellschafters); § 136 UGB ist in diesem Repository nicht modelliert und hat keinen Text im Zwischenspeicher.
 @nicht-modelliert 10001702/p188/abs3: Verweis auf die Insolvenzordnung (Geltendmachung und Wirkung der Anfechtung).
 
 ## Mutationstest
 
-Dokumentationssätze für ignorierte Parameter: `kuendigung_befristung_unerheblich` und `anfechtung_aufloesung_unerheblich` (das Gesetz sagt, dass das Merkmal nichts ändert; `unterAufloesung` und `aufBestimmteZeit` bleiben ohne Wirkung); ein Mutant der Parameter ist daher gleichwertig. `kuendigung_wichtiger_grund` testet die Wertungsfälle. Der Mutant der Grenze `≤` zu `<` in `imLetztenJahr` wird von `anfechtung_tag_der_eroeffnung` getötet. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
+Dokumentationssätze für ignorierte Parameter: `kuendigung_befristung_unerheblich` und `anfechtung_aufloesung_unerheblich` (das Gesetz sagt, dass das Merkmal nichts ändert; `unterAufloesung` und `aufBestimmteZeit` bleiben ohne Wirkung); ein Mutant der Parameter ist daher gleichwertig. `kuendigung_wichtiger_grund` testet die Wertungsfälle. Der Mutant der Grenze `≤` zu `<` in `imLetztenJahr` wird von `anfechtung_tag_der_eroeffnung` getötet. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. In `einzahlungMasse` ist der Mutant, der den ersten Operanden von `min` ändert, gleichwertig: Er ist redundant, weil der Verlustanteil höchstens die Einlage ist (`einzahlung_ist_rest`). Die Grenze 0 in `anteilSchwebende` tötet `schwebende_ergebnis_null`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -96,6 +101,8 @@ namespace AustrianLawLean.UGB.StilleGesellschaftBeendigung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UGB.RechnungslegungFristen (fruehesterTag nichtFrueherAls)
+open AustrianLawLean.UGB.StilleGesellschaft (konkursteilnahmeAlsGlaeubiger atypischNachRechtssatz)
+open AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn (Konto Beteiligung gewinnAnteil verlustAnteil beispielOhneBestimmung)
 
 /-! ## § 184: Kündigung, Tod des stillen Gesellschafters -/
 
@@ -104,6 +111,13 @@ open AustrianLawLean.UGB.RechnungslegungFristen (fruehesterTag nichtFrueherAls)
     spielt keine Rolle („mag sie auch auf bestimmte Zeit eingegangen sein“).
     @key 10001702/p184/abs1/satz2 -/
 def fristloseKuendigungNachSatz2 (wichtigerGrund : Wertung) (_aufBestimmteZeit : Bool) : Wertung := wichtigerGrund
+
+/-- Abs 1 Satz 1: Auf die Kündigung der stillen Gesellschaft durch einen Gesellschafter finden §§ 132 und 134 entsprechende Anwendung: Ist sie für unbestimmte Zeit eingegangen
+    (oder nach § 134 gleichgestellt), kann die Kündigung nur für den Schluss eines Geschäftsjahrs erfolgen und muss mindestens sechs Monate davor stattfinden (`OGAufloesung.kuendigungZulaessig`).
+    Die Kündigung nach § 339 Abs 1 EO ist nicht modelliert.
+    @key 10001702/p184/abs1/satz1 -/
+def kuendigungStilleGesellschaft (d : OGAufloesung.Dauer) (istSchlussEinesGeschaeftsjahrs : Bool) (kuendigung schluss : Datum) : Wertung :=
+  OGAufloesung.kuendigungZulaessig d istSchlussEinesGeschaeftsjahrs kuendigung schluss
 
 /-- Eine Abrede über das Kündigungsrecht nach Satz 2. -/
 inductive Abrede where
@@ -167,9 +181,14 @@ def guthabenErfuellt : Leistung → Wertung
   | .sonstige => .offen
 
 /-- Abs 2: Der Anteil des stillen Gesellschafters am Ergebnis der schwebenden Geschäfte, in Tausendstel Cent (Ergebnis in Cent mal Anteil in Promille); ein
-    Verlust ist negativ.
+    Verlust ist negativ. Der Anteil ist der des § 181: bei Gewinn der Gewinnanteil, bei Verlust der Verlustanteil; ein vertraglich ausgeschlossener Verlust (`keinAnteil`) ergibt 0;
+    ist der Anteil nicht berechenbar (angemessen, unwirksamer Ausschluss, offen), `none`.
     @key 10001702/p186/abs2/satz1, 10001702/p186/abs2/satz2 -/
-def anteilSchwebende (ergebnis : Int) (promille : Nat) : Int := ergebnis * promille
+def anteilSchwebende (ergebnis : Int) (b : Beteiligung) : Option Int :=
+  match (if 0 ≤ ergebnis then gewinnAnteil b else verlustAnteil b) with
+  | .festgelegt promille => some (ergebnis * promille)
+  | .keinAnteil => some 0
+  | _ => none
 
 /-- Der Zeitpunkt, zu dem der stille Gesellschafter Rechenschaft, Auszahlung und Auskunft verlangt. -/
 inductive Zeitpunkt where
@@ -188,41 +207,26 @@ def rechenschaftVerlangbar : Zeitpunkt → Wertung
 
 /-! ## § 187: Konkurs des Inhabers -/
 
-/-- Die Einlage des stillen Gesellschafters bei Eröffnung des Verfahrens, in Cent. -/
-structure Einlage where
-  /-- Die vereinbarte Einlage. -/
-  vereinbart : Nat
-  /-- Der bis zur Eröffnung geleistete Teil. -/
-  geleistet : Nat
-  /-- Der auf ihn fallende Anteil am Verlust. -/
-  verlustanteil : Nat
-  deriving DecidableEq, Repr
-
-/-- Abs 1: Die Forderung als Insolvenzgläubiger: die geleistete Einlage, soweit sie den Verlustanteil übersteigt.
+/-- Abs 1: Der auf den stillen Gesellschafter fallende Anteil am Verlust: der bisher getragene Verlust nach § 182 Abs 2 Satz 1 (`Konto`), höchstens die Einlage.
     @key 10001702/p187/abs1 -/
-def forderungInsolvenz (e : Einlage) : Nat := e.geleistet - e.verlustanteil
+def verlustanteil (k : Konto) : Nat := min k.verlustGetragen k.einlage
+
+/-- Abs 1: Die Forderung als Insolvenzgläubiger wegen der Einlage: die geleistete Einlage, soweit sie den Verlustanteil übersteigt. Das Konto ist das des § 182 (`einlage` ist die vereinbarte Einlage).
+    @key 10001702/p187/abs1 -/
+def forderungInsolvenz (k : Konto) (geleistet : Nat) : Nat := geleistet - verlustanteil k
 
 /-- Abs 2: Der Betrag, der zur Deckung des Verlustanteils zur Masse einzuzahlen ist: der Verlustanteil, soweit ihn die geleistete Einlage nicht deckt, höchstens der noch nicht
     geleistete Teil (**Lesart**: „erforderlich“ ist der Verlustanteil abzüglich des Geleisteten).
     @key 10001702/p187/abs2 -/
-def einzahlungMasse (e : Einlage) : Nat := min (e.vereinbart - e.geleistet) (e.verlustanteil - e.geleistet)
+def einzahlungMasse (k : Konto) (geleistet : Nat) : Nat := min (k.einlage - geleistet) (verlustanteil k - geleistet)
 
-/-- Die Stellung des stillen Gesellschafters für die Frage des Abs 1 (RS0102971). -/
-inductive Stellung where
-  /-- Typisch stiller Gesellschafter. -/
-  | typisch
-  /-- Kommanditist und atypisch stiller Gesellschafter einer insolventen KG, am Erfolg und an der Substanz beteiligt (RS0102971, Konkurs der Komplementär-GmbH). -/
-  | atypischKommanditist
-  /-- Ein anderer atypisch stiller Gesellschafter: nicht entschieden. -/
-  | sonstigerAtypischer
-  deriving DecidableEq, Repr
-
-/-- Ob dem stillen Gesellschafter die Stellung eines Insolvenzgläubigers zukommt: der typisch stille ja (Abs 1), der atypische Kommanditist nicht (RS0102971), sonst offen.
+/-- Ob dem stillen Gesellschafter die Stellung eines Insolvenzgläubigers wegen der Einlage zukommt: der typisch Stille (`atypisch = .nein`) ja (Abs 1), der atypisch Stille nicht
+    (§ 179, RS0075202, `konkursteilnahmeAlsGlaeubiger`; RS0102971 betrifft den Kommanditisten und bestätigt es), sonst offen.
     @key 10001702/p187/abs1 -/
-def insolvenzglaeubigerStellung : Stellung → Wertung
-  | .typisch => .ja
-  | .atypischKommanditist => .nein
-  | .sonstigerAtypischer => .offen
+def insolvenzglaeubigerStellung (atypisch : Wertung) : Wertung :=
+  match atypisch with
+  | .nein => .ja
+  | w => konkursteilnahmeAlsGlaeubiger w
 
 /-! ## § 188: Anfechtung im Insolvenzverfahren -/
 
@@ -248,9 +252,13 @@ structure Rueckgewaehr where
   grundErstNachVereinbarung : Wertung
   deriving DecidableEq, Repr
 
+/-- Ob die Vereinbarung vor der Eröffnung getroffen wurde: davor `ja`, danach `nein`; am Tag der Eröffnung selbst `offen` („vor der Eröffnung“ sagt nicht, ob der Eröffnungstag mitzählt, § 902 Abs 1 ABGB). -/
+def vorDerEroeffnung (r : Rueckgewaehr) : Wertung :=
+  if r.vereinbarung.toTag < r.eroeffnung.toTag then .ja else if r.vereinbarung.toTag = r.eroeffnung.toTag then .offen else .nein
+
 /-- Ob die Vereinbarung in dem letzten Jahr vor der Eröffnung liegt: zwei Lesarten der Rückrechnung (`RechnungslegungFristen.fruehesterTag`), und die Vereinbarung nicht nach der Eröffnung. -/
 def imLetztenJahr (r : Rueckgewaehr) : Wertung :=
-  Wertung.und (Wertung.ofBool (r.vereinbarung.toTag ≤ r.eroeffnung.toTag)) (nichtFrueherAls (fruehesterTag r.eroeffnung 12) r.vereinbarung)
+  Wertung.und (vorDerEroeffnung r) (nichtFrueherAls (fruehesterTag r.eroeffnung 12) r.vereinbarung)
 
 /-- Ob die Rückgewähr oder der Erlass **nach § 188** anfechtbar ist: Rückgewähr oder Erlass, in dem letzten Jahr vor der Eröffnung vereinbart, und der Ausschluss des Abs 2
     greift nicht. `nein` heißt: nicht nach § 188 anfechtbar; andere Anfechtungstatbestände der Insolvenzordnung sind nicht Gegenstand.
@@ -277,6 +285,15 @@ theorem kuendigung_wichtiger_grund :
 theorem kuendigung_befristung_unerheblich (w : Wertung) :
     fristloseKuendigungNachSatz2 w true = fristloseKuendigungNachSatz2 w false := by
   simp [fristloseKuendigungNachSatz2]
+
+/-- § 184 Abs 1 Satz 1 mit §§ 132 und 134: Unbestimmte Zeit, Schluss des Geschäftsjahrs 31. 12. 2026 und Kündigung am 30. 6. 2026 (sechs Monate davor): nicht ausgeschlossen (`offen`, keine
+    hinreichende Bedingung); am 1. 7. 2026 zu spät (`nein`); kein Schluss eines Geschäftsjahrs: `nein`; Lebenszeit gleich unbestimmter Zeit (§ 134); für bestimmte Zeit sagt § 132 nichts. -/
+theorem kuendigung_stille_gesellschaft :
+    kuendigungStilleGesellschaft .unbestimmt true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
+    kuendigungStilleGesellschaft .unbestimmt true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
+    kuendigungStilleGesellschaft .unbestimmt false ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .nein ∧
+    kuendigungStilleGesellschaft .lebenszeit true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
+    kuendigungStilleGesellschaft (.bestimmt ⟨2030, 1, 1⟩) true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .offen := by decide +kernel
 
 /-- Satz 3: Ausschluss und Beschränkung sind nichtig, keine Abrede ist es nicht. -/
 theorem abrede_nichtig :
@@ -305,10 +322,19 @@ theorem konkurs_gesellschafter_grund :
 /-- § 186 Abs 1: Das Guthaben ist in Geld zu berichtigen; eine andere Leistung ist offen. -/
 theorem guthaben_in_geld : guthabenErfuellt .geld = .ja ∧ guthabenErfuellt .sonstige = .offen := by decide
 
-/-- § 186 Abs 2 Satz 2: Der stille Gesellschafter nimmt an Gewinn und Verlust der schwebenden Geschäfte teil: bei 10 000 Cent Gewinn und 300 Promille 3 000 000 Tausendstel Cent,
-    bei Verlust negativ. -/
+/-- Ein Vertrag ohne Bestimmung und ohne Ausschluss (§ 181), der Zweifel ist entschieden. -/
+def beispielBeteiligung : Beteiligung := beispielOhneBestimmung .nein
+
+/-- § 186 Abs 2 Satz 2: Der stille Gesellschafter nimmt an Gewinn und Verlust der schwebenden Geschäfte nach seinem Anteil (§ 181) teil: bei 10 000 Cent Gewinn und 300 Promille
+    3 000 000 Tausendstel Cent, bei Verlust negativ; ein ausgeschlossener Verlust ergibt 0, ein unbestimmter (angemessener) Anteil ist nicht berechenbar. -/
 theorem schwebende_geschaefte_beispiel :
-    anteilSchwebende 10000 300 = 3000000 ∧ anteilSchwebende (-10000) 300 = -3000000 ∧ anteilSchwebende 10000 0 = 0 := by decide
+    anteilSchwebende 10000 { beispielBeteiligung with gewinn := some 300, verlust := some 300 } = some 3000000 ∧
+    anteilSchwebende (-10000) { beispielBeteiligung with gewinn := some 300, verlust := some 300 } = some (-3000000) ∧
+    anteilSchwebende 10000 { beispielBeteiligung with gewinn := some 0, verlust := some 0 } = some 0 ∧
+    anteilSchwebende (-10000) { beispielBeteiligung with verlustAusgeschlossen := true } = some 0 ∧
+    anteilSchwebende 10000 beispielBeteiligung = none ∧ anteilSchwebende (-10000) beispielBeteiligung = none ∧
+    anteilSchwebende 10000 { beispielBeteiligung with gewinnAusgeschlossen := true } = none ∧
+    anteilSchwebende 10000 { beispielBeteiligung with gewinn := some 300, verlust := none, zweifel := .offen } = some 3000000 := by decide
 
 /-- § 186 Abs 3: Zum Schluss des Geschäftsjahrs kann er Rechenschaft verlangen, zu anderen Zeitpunkten ist es offen. -/
 theorem rechenschaft_zum_schluss :
@@ -316,20 +342,28 @@ theorem rechenschaft_zum_schluss :
 
 /-- § 187 Abs 1 und 2: Die geleistete Einlage deckt zuerst den Verlustanteil: Was darüber hinausgeht, ist die Forderung; was vom Verlustanteil
     nicht gedeckt ist, wird (bis zur Resteinlage) eingezahlt. -/
-theorem forderung_und_verlust_decken_geleistete_einlage (e : Einlage) :
-    forderungInsolvenz e + min e.geleistet e.verlustanteil = e.geleistet := by
+theorem forderung_und_verlust_decken_geleistete_einlage (k : Konto) (geleistet : Nat) :
+    forderungInsolvenz k geleistet + min geleistet (verlustanteil k) = geleistet := by
   simp only [forderungInsolvenz]; omega
 
-/-- § 187 Abs 2: Beispiele beidseitig: Einlage 1000, geleistet 400, Verlustanteil 700: einzuzahlen 300; Verlustanteil 300 (schon gedeckt): 0; Verlustanteil 2000: nur der Rest 600. -/
+/-- § 187 Abs 2: Beispiele beidseitig: Einlage 1000, geleistet 400, Verlustanteil 700: einzuzahlen 300; Verlustanteil 300 (schon gedeckt): 0; getragener Verlust 2000
+    (durch die Einlage auf 1000 begrenzt): nur der Rest 600. -/
 theorem einzahlung_deckt_verlust :
-    einzahlungMasse ⟨1000, 400, 700⟩ = 300 ∧ einzahlungMasse ⟨1000, 400, 300⟩ = 0 ∧
-    einzahlungMasse ⟨1000, 400, 2000⟩ = 600 ∧ einzahlungMasse ⟨1000, 1000, 2000⟩ = 0 ∧
-    forderungInsolvenz ⟨1000, 400, 300⟩ = 100 ∧ forderungInsolvenz ⟨1000, 400, 700⟩ = 0 := by decide
+    einzahlungMasse ⟨1000, 700⟩ 400 = 300 ∧ einzahlungMasse ⟨1000, 300⟩ 400 = 0 ∧
+    einzahlungMasse ⟨1000, 2000⟩ 400 = 600 ∧ einzahlungMasse ⟨1000, 2000⟩ 1000 = 0 ∧
+    forderungInsolvenz ⟨1000, 300⟩ 400 = 100 ∧ forderungInsolvenz ⟨1000, 700⟩ 400 = 0 ∧ verlustanteil ⟨1000, 2000⟩ = 1000 := by decide
 
-/-- RS0102971: Der typisch Stille ist Insolvenzgläubiger, der atypische Kommanditist nicht, andere atypische sind offen. -/
-theorem stellung_insolvenzglaeubiger :
-    insolvenzglaeubigerStellung .typisch = .ja ∧ insolvenzglaeubigerStellung .atypischKommanditist = .nein ∧
-    insolvenzglaeubigerStellung .sonstigerAtypischer = .offen := by decide
+/-- Der Verlustanteil des § 187 ist der des § 182: Nach einem Verlust von 300 bei einer Einlage von 1000 ist der Verlustanteil 300; ein Gewinn von 100 mindert ihn auf 200;
+    der Verlust über die Einlage hinaus wird nicht angerechnet (Verlust 1500: Anteil 1000). -/
+theorem verlustanteil_aus_paragraph_182 :
+    verlustanteil (Konto.nach ⟨1000, 0⟩ (.verlust 300)) = 300 ∧ verlustanteil (Konto.nach (Konto.nach ⟨1000, 0⟩ (.verlust 300)) (.gewinn 100)) = 200 ∧
+    verlustanteil (Konto.nach ⟨1000, 0⟩ (.verlust 1500)) = 1000 := by decide
+
+/-- § 187 Abs 1 mit § 179 (RS0075202) und RS0102971: Der typisch Stille ist Insolvenzgläubiger; der atypisch Stille (Beteiligung an den stillen Reserven und am Firmenwert) nicht,
+    wie es auch RS0102971 für den atypisch stillen Kommanditisten sagt; ist die Atypik offen, ist es auch die Stellung. -/
+theorem insolvenzstellung_vertraeglich :
+    insolvenzglaeubigerStellung .nein = .ja ∧ insolvenzglaeubigerStellung .ja = .nein ∧ insolvenzglaeubigerStellung .offen = .offen ∧
+    insolvenzglaeubigerStellung (atypischNachRechtssatz true true) = .nein ∧ insolvenzglaeubigerStellung (atypischNachRechtssatz true false) = .offen := by decide
 
 /-- Eine Rückgewähr der Einlage am 1. 3. 2027, Eröffnung am 15. 6. 2027, keine Umstände erst danach. -/
 def beispielRueckgewaehr : Rueckgewaehr :=
@@ -371,9 +405,19 @@ theorem anfechtung_berechtigte :
     anfechtungsberechtigt .masseverwalter = .ja ∧ anfechtungsberechtigt .sanierungsverwalter = .ja ∧
     anfechtungsberechtigt .sonstiger = .offen := by decide
 
-/-- § 188 Abs 1 Satz 1, Grenze: Eine Vereinbarung am Tag der Eröffnung liegt noch im letzten Jahr; am Tag danach nicht mehr (nach der Eröffnung). -/
+/-- § 188 Abs 1 Satz 1, Grenze: Eine Vereinbarung am Tag vor der Eröffnung liegt im letzten Jahr; am Tag der Eröffnung selbst ist offen, ob „vor der Eröffnung“ den Eröffnungstag einschließt; danach nicht mehr. -/
 theorem anfechtung_tag_der_eroeffnung :
-    anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 15⟩ } = .ja ∧
-    anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 16⟩ } = .nein := by decide +kernel
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 14⟩ } = .ja ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 15⟩ } = .offen ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 16⟩ } = .nein := by
+  decide +kernel
+
+/-- § 186 Abs 2 Satz 2, Grenze 0: Bei einem Ergebnis von genau 0 gilt der Gewinnanteil (nicht der Verlustanteil): ist nur der Gewinnanteil bestimmt und besteht kein Zweifel, ist der Anteil 0. -/
+theorem schwebende_ergebnis_null :
+    anteilSchwebende 0 { beispielBeteiligung with gewinn := some 300 } = some 0 ∧ anteilSchwebende (-1) { beispielBeteiligung with gewinn := some 300 } = none := by decide
+
+/-- § 187 Abs 2: Der einzuzahlende Betrag ist der Verlustanteil abzüglich des Geleisteten; die Grenze durch die noch nicht geleistete Einlage folgt schon daraus, dass der Verlustanteil höchstens die Einlage ist. -/
+theorem einzahlung_ist_rest (k : Konto) (geleistet : Nat) : einzahlungMasse k geleistet = verlustanteil k - geleistet := by
+  simp only [einzahlungMasse, verlustanteil]; omega
 
 end AustrianLawLean.UGB.StilleGesellschaftBeendigung

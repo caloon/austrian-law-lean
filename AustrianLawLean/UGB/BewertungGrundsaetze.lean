@@ -67,7 +67,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 201 (1 Tr
 
 ## Mutationstest
 
-`fortfuehrungAnzunehmen` (Negation einer Wertung) und `jahrDerBerücksichtigung` (der Parameter `_zahlungsjahr` ist ohne Wirkung; Dokumentationsdefinition nach Z 5) haben keinen gültigen Mutanten. Die Liste der Grundsätze in `bewertungOrdnungsgemaess` ist durch `jeder_grundsatz_zaehlt` festgelegt. In `firmenwertRest` ist der Mutant mit vertauschten Argumenten von `umgruendungsmehrwert` gleichwertig (`min` ist symmetrisch). Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
+`fortfuehrungAnzunehmen` (Negation einer Wertung) und `jahrDerBeruecksichtigung` (der Parameter `_zahlungsjahr` ist ohne Wirkung; Dokumentationsdefinition nach Z 5) haben keinen gültigen Mutanten. Die Liste der Grundsätze in `bewertungOrdnungsgemaess` ist durch `jeder_grundsatz_zaehlt` festgelegt. In `firmenwertRest` ist der Mutant mit vertauschten Argumenten von `umgruendungsmehrwert` gleichwertig (`min` ist symmetrisch). Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. `jahr_unabhaengig_von_zahlung` ist ein Dokumentationssatz für den ignorierten Parameter.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -133,7 +133,7 @@ def wertminderungBeruecksichtigen : Ergebnis → Bool
 
 /-- Z 5: Aufwendungen und Erträge gehören in das Jahr, dem sie wirtschaftlich zuzuordnen sind, unabhängig vom Zahlungsjahr.
     @key 10001702/p201/abs2/z5 -/
-def jahrDerBerücksichtigung (wirtschaftlichesJahr : Nat) (_zahlungsjahr : Nat) : Nat := wirtschaftlichesJahr
+def jahrDerBeruecksichtigung (wirtschaftlichesJahr : Nat) (_zahlungsjahr : Nat) : Nat := wirtschaftlichesJahr
 
 /-- Z 6: Die Eröffnungsbilanz stimmt mit der vorherigen Schlussbilanz überein.
     @key 10001702/p201/abs2/z6 -/
@@ -214,7 +214,10 @@ theorem bewertung_grundsaetze :
 theorem einzelgrundsaetze :
     methodeBeibehalten 1 1 = true ∧ methodeBeibehalten 1 2 = false ∧ fortfuehrungAnzunehmen .nein = .ja ∧ fortfuehrungAnzunehmen .ja = .nein ∧
     fortfuehrungAnzunehmen .offen = .offen ∧ einzeln 3 3 = true ∧ einzeln 3 1 = false ∧ gewinnAusweisbar true = true ∧ gewinnAusweisbar false = false ∧
-    bilanzidentisch 100 100 = true ∧ bilanzidentisch 100 101 = false ∧ jahrDerBerücksichtigung 2026 2027 = 2026 := by decide
+    bilanzidentisch 100 100 = true ∧ bilanzidentisch 100 101 = false ∧ jahrDerBeruecksichtigung 2026 2027 = 2026 := by decide
+
+/-- Z 5: Das Zahlungsjahr ändert das Jahr der Berücksichtigung nie (Dokumentationssatz zum unbenutzten Parameter). -/
+theorem jahr_unabhaengig_von_zahlung (w z : Nat) : jahrDerBeruecksichtigung w z = w := rfl
 
 /-- Z 4 lit b: Werterhellung: am Tag der Aufstellung noch `ja`, einen Tag später `offen`; kein Bestand zum Stichtag: `nein`. -/
 theorem erkenntnis_beruecksichtigen :

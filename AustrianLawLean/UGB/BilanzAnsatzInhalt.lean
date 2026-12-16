@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -95,6 +96,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 
 ## Nicht modelliert
 
+* Eine `W`-Sicht (nur die Wertung statt des Grundes) für die Ergebnistypen `Rueckstellung` und `Ansatz` (AGENTS.md): zurückgestellt; die Instanzen `Verfeinerbar` und die Sätze `rueckstellung_wesentlich_monoton` und `latente_steuern_monoton` sind vorhanden. Gleiches gilt für die übrigen Ergebnistypen mit `offen` des Pakets (`Anteil`, `Zeitwert`, `Vermoegensart`, `Abschreibung`, `Zuschreibung`): Instanz und je ein Monotoniesatz für die einzelne Wertung; `Exakt` ist nicht bewiesen.
+
 * Der Inhalt der Gliederung nach § 195 (Abs 1 „aufzugliedern“ ist die Gruppenliste `bilanzgruppen`), die Posten der Gewinn- und Verlustrechnung selbst, die Höhe der Rückstellung (§ 211) und der Verweis auf § 224 Abs 2 D.
 * Die Berechnung der Differenz zwischen unternehmensrechtlichem und steuerrechtlichem Wertansatz: Der Aufrufer liefert die Nettobelastung oder -entlastung.
 
@@ -102,7 +105,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 
 ## Mutationstest
 
-`latent_hoehe_ohne_abzinsung` und `haftung_rueckgriff_unerheblich` sind Dokumentationssätze für ignorierte Parameter (die Jahre und der gleichwertige Rückgriff ändern nichts); Mutanten dieser Parameter sind gleichwertig. Die Liste `bilanzgruppen` ist durch `bilanzgruppen_liste` festgelegt, die Beispielwerte `keineAusnahme` durch `keine_ausnahme_felder`; in `latenteSteuern` wird die Grenze von `latente_steuern_grenze` getötet (der Mutant `0 ≤` ist gleichwertig, weil die Nettobelastung 0 vorher abgefangen wird). `gesondertAusgewiesen` hat keinen gültigen Mutanten; als Handmutant gilt `all` zu `any`, den `bilanzgruppen_gesondert` bricht. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
+`latent_hoehe_ohne_abzinsung` und `haftung_rueckgriff_unerheblich` sind Dokumentationssätze für ignorierte Parameter (die Jahre und der gleichwertige Rückgriff ändern nichts); Mutanten dieser Parameter sind gleichwertig. Die Liste `bilanzgruppen` ist durch `bilanzgruppen_liste` festgelegt, die Beispielwerte `keineAusnahme` durch `keine_ausnahme_felder`; in `latenteSteuern` wird die Grenze von `latente_steuern_grenze` getötet (der Mutant `0 ≤` ist gleichwertig, weil die Nettobelastung 0 vorher abgefangen wird). `gesondertAusgewiesen` hat keinen gültigen Mutanten; als Handmutant gilt `all` zu `any`, den `bilanzgruppen_gesondert` bricht. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -258,7 +261,11 @@ def rueckstellung (f : Fall) : Rueckstellung :=
     | .offen => .offen
     | .ja =>
       match f.gobVerlangtBildung with
-      | .ja => .pflicht
+      | .ja =>
+        match f.wesentlich with
+        | .ja => .pflicht
+        | .nein => .wahlrecht
+        | .offen => .offen
       | .nein => .wahlrecht
       | .offen => .offen
   | _ =>
@@ -474,7 +481,11 @@ theorem rueckstellung_aufwand_gob :
     rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .ja } = .pflicht ∧
     rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .offen } = .offen ∧
     rueckstellung { beispielFall with art := .aufwand, wahrscheinlichOderSicher := .nein } = .nichtVorgesehen ∧
-    rueckstellung { beispielFall with art := .aufwand, wahrscheinlichOderSicher := .offen } = .offen := by decide
+    rueckstellung { beispielFall with art := .aufwand, wahrscheinlichOderSicher := .offen } = .offen ∧
+    -- Z 3 Satz 2 gilt für jede Pflicht: bei nicht wesentlichem Betrag besteht auch die Pflicht nach Z 2 Satz 2 nicht, bei offener Wesentlichkeit ist es offen
+    rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .ja, wesentlich := .nein } = .wahlrecht ∧
+    rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .ja, wesentlich := .offen } = .offen ∧
+    rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .nein, wesentlich := .offen } = .wahlrecht := by decide
 
 /-- RS0133203: Künftige Prozesskosten eines nicht anhängigen Verfahrens sind nicht vorgesehen, auch wenn sonst alles zutrifft. -/
 theorem rueckstellung_prozesskosten :
@@ -559,11 +570,11 @@ theorem guv_gesondert :
     guvGenuegt .nein [.jahresueberschussOderFehlbetrag, .bilanzgewinnOderVerlust] = .nein ∧
     guvGenuegt .offen [.jahresueberschussOderFehlbetrag, .bilanzgewinnOderVerlust] = .offen := by decide
 
-/-- § 197 Abs 1: Die Liste der gesondert auszuweisenden Gruppen ist festgelegt. -/
+/-- § 198 Abs 1: Die Liste der gesondert auszuweisenden Gruppen ist festgelegt. -/
 theorem bilanzgruppen_liste :
     bilanzgruppen = [.anlagevermoegen, .umlaufvermoegen, .eigenkapital, .rueckstellungen, .verbindlichkeiten, .rechnungsabgrenzungsposten] := by decide
 
-/-- § 198 Abs 10: Schon eine Nettobelastung von 1 ist passiv anzusetzen. -/
+/-- § 198 Abs 9: Schon eine Nettobelastung von 1 ist passiv anzusetzen. -/
 theorem latente_steuern_grenze : latenteSteuern 1 .ja .gross true false = .passivPflicht ∧ latenteSteuern (-1) .ja .gross true false = .aktivPflicht := by decide
 
 /-- Die Ausnahmelage `keineAusnahme` ist durch ihre Felder festgelegt. -/
@@ -571,5 +582,28 @@ theorem keine_ausnahme_felder :
     keineAusnahme.erstansatzGeschaeftswert = false ∧ keineAusnahme.keineUmgruendungOderUebernahme = false ∧ keineAusnahme.beeinflusstErgebnis = true ∧
     keineAusnahme.erstansatzVermoegenswertOderSchuld = false ∧ keineAusnahme.anteileVerbundene = false ∧ keineAusnahme.mutterKannSteuern = false ∧
     keineAusnahme.loestSichNichtAuf = .nein ∧ keineAusnahme.mindestbesteuerungsgesetz = false ∧ keineAusnahme.auslaendischesMindestbesteuerungsgesetz = false := by decide
+
+/-- `Vermoegensart` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Vermoegensart.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Vermoegensart := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Vermoegensart.offen
+/-- `Rueckstellung` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Rueckstellung.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Rueckstellung := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Rueckstellung.offen
+/-- `Ansatz` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Ansatz.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ansatz := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ansatz.offen
+
+/-- **Monotonie (Abs 2 und 4):** Entscheidet man die Bestimmung zum dauernden Dienst, verfeinert sich die Vermögensart. -/
+theorem vermoegensart_monoton : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton vermoegensart := by
+  intro a a' h
+  cases a <;> cases a' <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, vermoegensart]
+
+/-- **Monotonie (Abs 8 Z 3):** Entscheidet man die Wesentlichkeit, verfeinert sich die Rückstellungsfolge (die anderen Eingaben bleiben fest). -/
+theorem rueckstellung_wesentlich_monoton (f : Fall) : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w => rueckstellung { f with wesentlich := w }) := by
+  intro a a' h
+  rcases f with ⟨art, _, _, _, _, _⟩
+  cases art <;> cases a <;> cases a' <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, rueckstellung] <;> (repeat' split) <;> simp_all
+
+/-- **Monotonie (Abs 9):** Entscheidet man, ob sich die Differenzen abbauen, verfeinert sich der Ansatz latenter Steuern. -/
+theorem latente_steuern_monoton (n : Int) (k : Klasse) (g a : Bool) : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w => latenteSteuern n w k g a) := by
+  intro w w' h
+  cases w <;> cases w' <;> cases k <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, latenteSteuern] <;> split <;> simp_all
 
 end AustrianLawLean.UGB.BilanzAnsatzInhalt

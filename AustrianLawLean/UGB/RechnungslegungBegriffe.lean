@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.Rechnungslegung
 
@@ -43,7 +44,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 189a (1 T
 
 ## Spannungen
 
-* **Wortlautfrage zu Z 1 lit d:** „in einem Bundesgesetz unter Verweis auf diese Bestimmung als solche bezeichnet“: Welche Bundesgesetze das tun, sagt § 189a nicht; das Modell nimmt es als Tatsache (`gesetzlichBezeichnet`).
+* **Wortlautfrage zu Z 1 lit d:** „in einem Bundesgesetz unter Verweis auf diese Bestimmung als solche bezeichnet“: Welche Bundesgesetze das tun, sagt § 189a nicht; das Modell nimmt es als Tatsache (Feld „gesetzlich bezeichnet“ des Eingabetyps).
 * **Wortlautfrage zu Z 2 und Z 9:** Die Vermutung bei 20 % ist widerlegbar („wird vermutet“); das Modell lässt sie durch die Entscheidung der Wertung (`nein`) fallen. Wie die Quote nach § 244 Abs 4 und 5 berechnet wird, ist nicht modelliert; der Aufrufer liefert sie in Promille.
 * **Wortlautfrage zu Z 8:** „zwei oder mehrere Unternehmen innerhalb einer Gruppe“: Das Modell verlangt, dass beide zur Gruppe gehören (Mutter oder Tochter desselben Mutterunternehmens) und verschieden sind.
 
@@ -52,7 +53,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 189a (1 T
 * **Unternehmen von öffentlichem Interesse (`oeffentliches_interesse_lit_b_ausnahme`, `oeffentliches_interesse_lit_a`):** Z 1 lit a bis d; lit b nimmt die Kreditinstitute nach Art 2 Abs 5 der Richtlinie 2013/36/EU aus.
 * **Große Kapitalgesellschaft über Z 1 (`oeffentliches_interesse_gross`):** § 221 Abs 3 Satz 2 (in `Rechnungslegung`) behandelt ein Unternehmen von öffentlichem Interesse stets als große Kapitalgesellschaft; die Prüfung folgt aus `klasse`.
 * **Die 20-%-Schwelle beidseitig (`beteiligung_schwelle_20_prozent`, `assoziiert_schwelle`):** 199 Promille vermuten nichts, 200 vermuten; die Vermutung ist widerlegbar.
-* **Tochter nur durch Beherrschung (`tochter_nur_durch_beherrschung`):** nach RS0134442.
+* **Tochter nur durch Beherrschung (`tochter_nur_durch_beherrschung`):** aus dem Wortlaut „beherrscht“; RS0134442 betrifft das Zeichnungsverbot des § 51 Abs 2 AktG und wird nur als Analogie herangezogen.
 * **Wesentlichkeit (`wesentlich_summe_gleichartiger`, `wesentlich_einzeln`):** Mehrere unwesentliche gleichartige Posten können zusammen wesentlich sein (Z 10 Satz 3).
 * **Umsatzerlöse (`umsatzerloese_allgemein`, `umsatzerloese_versicherung_kreditinstitut`):** Abzug von Erlösschmälerungen und Steuern; für Versicherungsunternehmen und Kreditinstitute die dort genannten Posten.
 * **Zeitwert in Stufen (`zeitwert_stufen`):** Börsenkurs oder Marktpreis, abgeleiteter Wert, Bewertungsmodell; kein Marktpreis und kein Finanzinstrument: nicht geregelt.
@@ -73,7 +74,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 189a (1 T
 
 ## Mutationstest
 
-`oeffentliches_interesse_gross` ist ein Satz für alle Eingaben (Brücke zu `Rechnungslegung.klasse`) und bricht keinen Mutanten; er hängt an der Definition `oeffentlichesInteresse`, die durch `oeffentliches_interesse_lit_a` getestet ist. `umsatzerloese_versicherung_kreditinstitut` ist ein Beispielsatz zu den Rechenfällen der Definition, die Mutanten der Zahlen werden von den Sätzen zu Z 5 getötet. `grosseGruppe` ist die Negation einer Wertung: Ein gültiger Mutant (Weglassen der Negation) ist nur die Identität, die von `verbunden_und_grosse_gruppe` getötet wird.
+`oeffentliches_interesse_gross` ist ein Satz für alle Eingaben (Brücke zu `Rechnungslegung.klasse`) und bricht keinen Mutanten; er hängt an der Definition `oeffentlichesInteresse`, die durch `oeffentliches_interesse_lit_a` getestet ist. `umsatzerloese_versicherung_kreditinstitut` ist ein Beispielsatz zu den Rechenfällen der Definition, die Mutanten der Zahlen werden von den Sätzen zu Z 5 getötet. `grosseGruppe` ist die Negation einer Wertung: Ein gültiger Mutant (Weglassen der Negation) ist nur die Identität, die von `verbunden_und_grosse_gruppe` getötet wird. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -183,7 +184,7 @@ def umsatzerloese : UmsatzArt → Int
 def mutterunternehmen (beherrschungen : List Wertung) : Wertung :=
   beherrschungen.foldl Wertung.oder .nein
 
-/-- Z 7: Tochterunternehmen: wird von einem Mutterunternehmen unmittelbar oder mittelbar beherrscht; eine bloße Beteiligung genügt nicht (RS0134442).
+/-- Z 7: Tochterunternehmen: wird von einem Mutterunternehmen unmittelbar oder mittelbar beherrscht; eine bloße Beteiligung genügt nicht (Wortlaut „beherrscht“; Analogie zu RS0134442, das das Zeichnungsverbot des § 51 Abs 2 AktG betrifft).
     @key 10001702/p189a/z7 -/
 def tochterunternehmen (unmittelbarBeherrscht mittelbarBeherrscht : Wertung) : Wertung :=
   Wertung.oder unmittelbarBeherrscht mittelbarBeherrscht
@@ -278,7 +279,7 @@ theorem mutter_mindestens_eine :
     mutterunternehmen [.nein, .ja] = .ja ∧ mutterunternehmen [] = .nein ∧ mutterunternehmen [.nein, .offen] = .offen ∧
     mutterunternehmen [.offen, .ja] = .ja := by decide
 
-/-- Z 7 und RS0134442: Eine Tochter ist nur, wer beherrscht wird, unmittelbar oder mittelbar. -/
+/-- Z 7 (Wortlaut „beherrscht“, Analogie zu RS0134442): Eine Tochter ist nur, wer beherrscht wird, unmittelbar oder mittelbar. -/
 theorem tochter_nur_durch_beherrschung :
     tochterunternehmen .nein .nein = .nein ∧ tochterunternehmen .nein .ja = .ja ∧ tochterunternehmen .ja .nein = .ja ∧
     tochterunternehmen .offen .nein = .offen := by decide
@@ -308,5 +309,13 @@ theorem investment_und_beteiligungsgesellschaft :
 theorem unabhaengiger_erbringer :
     unabhaengigerErbringer true true = true ∧ unabhaengigerErbringer true false = false ∧
     unabhaengigerErbringer false true = false := by decide
+
+/-- `Zeitwert` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Zeitwert.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Zeitwert := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Zeitwert.offen
+
+/-- **Monotonie (Z 4):** Entscheidet man die Angemessenheit des Bewertungsmodells, verfeinert sich der Zeitwert. -/
+theorem zeitwert_modell_monoton : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w => zeitwert false true false false w) := by
+  intro a a' h
+  cases a <;> cases a' <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, zeitwert] <;> (repeat' split) <;> simp_all
 
 end AustrianLawLean.UGB.RechnungslegungBegriffe

@@ -1,4 +1,6 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UGB.OGGeschaeftsfuehrung
 
 /-!
 # Stille Gesellschaft: Einlage, Gewinn und Verlust, Kontrollrecht (§§ 180 bis 183 UGB)
@@ -58,15 +60,15 @@ Eingaben ohne Voreinstellung.
 ## Nicht modelliert
 
 * Die Höhe des „angemessenen“ Anteils (§ 181 Abs 1): unbestimmter Rechtsbegriff, das Modell nennt nur den Ausgang `Anteil.angemessen`.
-* Die Weiteren Rechte des § 118 (§ 183 Abs 2): § 118 steht nicht auf dem Stand dieses Pakets (OG, anderes Paket); das Modell nennt sie als
-  einen Wert (`Recht.weitereRechteNachParagraph118`) und verneint ihn.
+* Die „weiteren Rechte“ des § 118 (§ 183 Abs 2): Das Modell verneint jedes Kontrollrecht des § 118 (`OGGeschaeftsfuehrung.Kontrollrecht`) als Recht des stillen Gesellschafters
+  (`Recht.weitereRechteNachParagraph118`); welche davon „weitere“ gegenüber dem Prüfungsrecht des § 183 Abs 1 sind (die Einsicht steht beiden nahe), sagt der Text nicht.
 * Die Entscheidung des Gerichts nach § 183 Abs 3 (Ermessen, Verfahren).
 
 @nicht-modelliert 10001702/p182/abs1: Nur der zweite Teil (Auszahlung des Gewinns) ist modelliert; die Pflicht, am Schluss jedes Geschäftsjahrs zu berechnen, ist kein Rechenschritt (ein Zeitpunkt ohne Folge im Text).
 
 ## Mutationstest
 
-Die Sätze `einseitig_gewinn_zweifel`, `einseitig_verlust_zweifel`, `einseitig_zweifel_offen`, `eigene_bestimmung_geht_vor` sind für alle Beträge ausgesprochen (Variable `p`, `q`) und brechen deshalb keinen Mutanten der Zahlen; die Zweige der Fälle stehen in den Beispielsätzen. `anordnung_ohne_grund` ist durch `anordnung_befugnis` mitgetestet. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. `Konto.nach`: Der Mutant, der `gewinnDeckung` durch `verlustBeteiligung` ersetzt, wird von `konto_nach_gewinn_deckt_verlust` getötet.
+Die Sätze `einseitig_gewinn_zweifel`, `einseitig_verlust_zweifel`, `einseitig_zweifel_offen`, `eigene_bestimmung_geht_vor` sind für alle Beträge ausgesprochen (Variable `p`, `q`) und brechen deshalb keinen Mutanten der Zahlen; die Zweige der Fälle stehen in den Beispielsätzen. `anordnung_ohne_grund` ist durch `anordnung_befugnis` mitgetestet. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. `Konto.nach`: Der Mutant, der `gewinnDeckung` durch `verlustBeteiligung` ersetzt, wird von `konto_nach_gewinn_deckt_verlust` getötet. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -74,6 +76,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.UGB.OGGeschaeftsfuehrung (Kontrollrecht)
 
 /-! ## § 180: keine Pflicht zur Erhöhung der Einlage -/
 
@@ -297,7 +300,7 @@ inductive Recht where
   /-- Abs 1: Prüfung der Richtigkeit unter Einsicht der Bücher und Schriften. -/
   | buecherEinsichtZurPruefung
   /-- Abs 2: die „weiteren Rechte“ des von der Geschäftsführung ausgeschlossenen Gesellschafters nach § 118. -/
-  | weitereRechteNachParagraph118
+  | weitereRechteNachParagraph118 (r : Kontrollrecht)
   deriving DecidableEq, Repr
 
 /-- Abs 1: Der Gegenstand der Mitteilung hängt davon ab, ob nach dem Dritten Buch eine Pflicht zur Rechnungslegung besteht.
@@ -311,7 +314,7 @@ def stehtZu : Recht → Bool
   | .abschriftJahresabschluss => true
   | .abschriftAbrechnung => true
   | .buecherEinsichtZurPruefung => true
-  | .weitereRechteNachParagraph118 => false
+  | .weitereRechteNachParagraph118 _ => false
 
 /-- Abs 3: Ob das Gericht auf Antrag die Mitteilung eines Status oder die Vorlage der Bücher jederzeit anordnen kann. `ja` heißt: Die
     Befugnis besteht (Antrag und wichtiger Grund); ob das Gericht anordnet, bleibt sein Ermessen („kann“).
@@ -326,7 +329,8 @@ theorem mitteilung_je_nach_rechnungslegung :
 /-- Abs 1 und Abs 2: Die drei Rechte des Abs 1 stehen zu, die Rechte nach § 118 nicht. -/
 theorem kontrollrechte_ohne_paragraph118 :
     stehtZu .abschriftJahresabschluss = true ∧ stehtZu .abschriftAbrechnung = true ∧
-    stehtZu .buecherEinsichtZurPruefung = true ∧ stehtZu .weitereRechteNachParagraph118 = false := by decide
+    stehtZu .buecherEinsichtZurPruefung = true ∧ stehtZu (.weitereRechteNachParagraph118 .einsicht) = false ∧
+    (OGGeschaeftsfuehrung.kontrollrechte false).all (fun r => !stehtZu (.weitereRechteNachParagraph118 r)) = true := by decide
 
 /-- Abs 3: Ohne Antrag keine Befugnis des Gerichts, auch nicht bei wichtigem Grund. -/
 theorem anordnung_ohne_antrag (w : Wertung) : anordnungsBefugnis false w = .nein := by
@@ -342,5 +346,13 @@ theorem anordnung_befugnis :
 /-- § 182 Abs 2 Satz 2: Ein Gewinn mindert den früheren Verlust nur bis zu dessen Betrag, nicht bis zur Restlinie der Einlage: Einlage 100, getragener Verlust 90, Gewinn 50 ergibt 40 Verlust. -/
 theorem konto_nach_gewinn_deckt_verlust :
     (Konto.nach ⟨100, 90⟩ (.gewinn 50)).verlustGetragen = 40 ∧ (Konto.nach ⟨100, 90⟩ (.verlust 50)).verlustGetragen = 100 := by decide
+
+/-- `Anteil` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Anteil.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Anteil := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Anteil.offen
+
+/-- **Monotonie (§ 181 Abs 3):** Entscheidet man die Zweifelswertung, verfeinert sich der Anteil. -/
+theorem anteil_zweifel_monoton (p : Nat) : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun z => anteilAusBestimmung none (some p) z) := by
+  intro a a' h
+  cases a <;> cases a' <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, anteilAusBestimmung] <;> (repeat' split) <;> simp_all
 
 end AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn

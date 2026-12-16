@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -69,7 +70,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 203 (1 Tr
 
 ## Mutationstest
 
-`verwaltung_vertrieb_nie` ist ein Dokumentationssatz (Verwaltung und Vertrieb ändern die Herstellungskosten nicht; der Wert bleibt ohne Wirkung). Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
+`verwaltung_vertrieb_nie` ist ein Dokumentationssatz (Verwaltung und Vertrieb ändern die Herstellungskosten nicht; der Wert bleibt ohne Wirkung). Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -301,5 +302,13 @@ theorem ausserplanmaessig_folgen :
     ausserplanmaessig 1000 800 .nein true = .wahlrecht 200 ∧ ausserplanmaessig 1000 800 .nein false = .keine ∧
     ausserplanmaessig 1000 1000 .ja false = .keine ∧ ausserplanmaessig 1000 1200 .ja true = .keine ∧
     ausserplanmaessig 1000 999 .ja false = .pflicht 1 ∧ ausserplanmaessig 1000 800 .offen true = .offen := by decide
+
+/-- `Abschreibung` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `Abschreibung.offen` (Schnittstelle `Verfeinerbar`). -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Abschreibung := AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Abschreibung.offen
+
+/-- **Monotonie (§ 204 Abs 2):** Entscheidet man die voraussichtlich dauernde Wertminderung, verfeinert sich die Abschreibung. -/
+theorem ausserplanmaessig_monoton (b v : Nat) (f : Bool) : AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w => ausserplanmaessig b v w f) := by
+  intro a a' h
+  cases a <;> cases a' <;> simp_all [AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert, AustrianLawLean.Grundlagen.Wertung.Wertung.Verfeinert, ausserplanmaessig] <;> (repeat' split) <;> simp_all
 
 end AustrianLawLean.UGB.AnlagevermoegenWertansaetze

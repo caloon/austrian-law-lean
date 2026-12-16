@@ -37,13 +37,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 190 (2 Treffer), § 191 (0), § 192 (0). Nicht abgefragt: VwGH und VfGH.
 
 * **OGH RS0126674** (`ECLI:AT:OGH0002:2011:RS0126674`, 3 Ob 155/10f, 3 Ob 113/11f, 6. 7. 2011), zu § 190 Abs 5 (nach dem Wortlaut des Rechtssatzes: „§ 190 Abs 5 UGB“): »Die bloße Möglichkeit einer nachträglichen Veränderung eines Zessionsvermerks (Buchvermerks) in einer EDV‑Buchhaltung unter Löschung der ursprünglichen (historischen) Daten führt trotz der Buchführungsvorschrift des § 190 Abs 5 UGB nicht zur Unwirksamkeit der Sicherungszession. Erst eine tatsächlich durchgeführte Veränderung könnte die Wirksamkeit des Publizitätsakts, dies aber nur mit Wirkung ex nunc beseitigen.«
-  Der Satz wendet die Buchführungsvorschrift auf die Wirksamkeit einer Sicherungszession an; das Modell führt ihn als `zessionBuchvermerkWirksam`: die bloße Möglichkeit ist unerheblich, die tatsächliche Veränderung lässt die Wirksamkeit offen („könnte“).
+  Der Satz wendet die Buchführungsvorschrift auf die Wirksamkeit einer Sicherungszession an; das Modell führt ihn als `zessionUnwirksamWegenBuchvermerk`: die bloße Möglichkeit ist unerheblich, die tatsächliche Veränderung lässt die Wirksamkeit offen („könnte“).
 * **OGH RS0126675** (`ECLI:AT:OGH0002:2011:RS0126675`, 3 Ob 155/10f, 3 Ob 113/11f, 6. 7. 2011), ebenda: »Die Datierung der Setzung eines Buchvermerks auf demselben ist zwar zum Nachweis des Zeitpunkts des Rechtsübergangs zweckmäßig, aber kein Erfordernis für die Wirksamkeit der Sicherungszession (Abkehr von SZ 11/15).«
   Das Modell: die Datierung ist für die Wirksamkeit unerheblich (`zession_datierung_unerheblich`).
 
 ## Spannungen
 
-* **Wortlautfrage zu § 190 Abs 4 und § 190 Abs 5:** RS0126674 und RS0126675 nennen „§ 190 Abs 5 UGB“ als Buchführungsvorschrift für den Buchvermerk; der Wortlaut des Abs 5 regelt die elektronische Buchführung, das Verbot der Veränderung steht in Abs 4. Der Rechtssatz meint nach seinem Inhalt (Veränderung unter Löschung der ursprünglichen Daten) das Verbot des Abs 4; das Modell führt ihn bei Abs 4 und Abs 5 (`zessionBuchvermerkWirksam`).
+* **Wortlautfrage zu § 190 Abs 4 und § 190 Abs 5:** RS0126674 und RS0126675 nennen „§ 190 Abs 5 UGB“ als Buchführungsvorschrift für den Buchvermerk; der Wortlaut des Abs 5 regelt die elektronische Buchführung, das Verbot der Veränderung steht in Abs 4. Der Rechtssatz meint nach seinem Inhalt (Veränderung unter Löschung der ursprünglichen Daten) das Verbot des Abs 4; das Modell führt ihn bei Abs 4 und Abs 5 (`zessionUnwirksamWegenBuchvermerk`).
 * **Wortlautfrage zu § 192 Abs 3 Z 1:** „innerhalb der letzten drei Monate vor oder der ersten beiden Monate nach dem Schluß des Geschäftsjahrs“: Die Rückrechnung der drei Monate rechnet das Modell wie RS0116194 spiegelbildlich (Hilfsmodul `RechnungslegungFristen`); die zwei Monate danach als Frist, deren Ende auf einem freien Tag offen verschoben wird.
 * **Wortlautfrage zu § 192 Abs 1 und Abs 2:** Abs 1 sagt „im Regelfall“; Abs 2 nennt die Ausnahme nur für die Inventur zum Schluss eines Geschäftsjahrs. Für die Inventur zu Beginn des Unternehmens (§ 191 Abs 1) nennt der Text keine Ausnahme; das Modell antwortet dort mit dem Regelfall.
 
@@ -55,7 +55,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 190 (2 Tr
 * **Elektronische Buchführung (`elektronisch_bedingung`, `elektronisch_urschrift_entfaellt`):** Satz 2: Erstellt der Unternehmer die Unterlagen elektronisch, entfällt die urschriftgetreue Wiedergabe.
 * **Inventar zu Beginn und zum Schluss (`inventar_anlass`, `inventar_genuegt`):** § 191 Abs 1 und 2.
 * **Körperliche Bestandsaufnahme (`koerperlich_regelfall_und_ausnahme`):** § 192 Abs 1 und 2.
-* **Stichtag des besonderen Inventars (`inventurfenster_beidseitig`, `inventurfenster_schaltjahr`, `inventur_abs3_beide_ziffern`):** § 192 Abs 3 Z 1 und Z 2, beide Ziffern verlangt; Fenster beidseitig.
+* **Stichtag des besonderen Inventars (`inventurfenster_beidseitig`, `inventurfenster_februar`, `inventurfenster_monatsende`, `inventur_abs3_beide_ziffern`):** § 192 Abs 3 Z 1 und Z 2, beide Ziffern verlangt; Fenster beidseitig.
 * **Stichproben (`stichprobe_drei_bedingungen`):** § 192 Abs 4: Methode, Grundsätze ordnungsmäßiger Buchführung, gleicher Aussagewert.
 
 **Annahmen:** Die Wertungen zu den Grundsätzen ordnungsmäßiger Buchführung (GoB) und zu den „angemessenen“, „vollständigen“, „richtigen“ usw. Merkmalen sind Eingaben ohne Voreinstellung. Der Schluss des Geschäftsjahrs ist ein Datum.
@@ -66,7 +66,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 190 (2 Tr
 
 ## Mutationstest
 
-`zession_datierung_unerheblich` ist ein Dokumentationssatz (RS0126675: das Merkmal ändert nichts); die Parameter `veraenderungMoeglich` und `datiert` von `zessionBuchvermerkWirksam` sind ohne Wirkung (nach RS0126674 und RS0126675), die Mutanten, die sie verneinen, sind daher gleichwertig. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
+`zession_datierung_unerheblich` ist ein Dokumentationssatz (RS0126675: das Merkmal ändert nichts); die Parameter `veraenderungMoeglich` und `datiert` von `zessionUnwirksamWegenBuchvermerk` sind ohne Wirkung (nach RS0126674 und RS0126675), die Mutanten, die sie verneinen, sind daher gleichwertig. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,7 +75,7 @@ namespace AustrianLawLean.UGB.BuchfuehrungInventar
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.UGB.RechnungslegungFristen (fruehesterTag nichtFrueherAls monateAbBeginn rechtzeitigBis)
+open AustrianLawLean.UGB.RechnungslegungFristen (fruehesterTag nichtFrueherAls monateAbBeginn rechtzeitigBisZwischen)
 
 /-! ## § 190: Führung der Bücher -/
 
@@ -175,13 +175,14 @@ def elektronischBedingung (w : Wiedergabe) : Wertung :=
   Wertung.und w.vollstaendig <| Wertung.und w.geordnet <| Wertung.und w.inhaltsgleich
     (if w.elektronischErstellt then .ja else w.urschriftgetreu)
 
-/-- RS0126674, RS0126675: Ob der Buchvermerk über eine Sicherungszession wirksam ist: Die bloße Möglichkeit einer Veränderung und die fehlende Datierung ändern nichts (`ja`); eine tatsächlich
-    durchgeführte Veränderung könnte die Wirksamkeit mit Wirkung ex nunc beseitigen (`offen`).
+/-- RS0126674, RS0126675: Ob die Sicherungszession wegen des Buchvermerks (Buchführung nach § 190) unwirksam ist: Die bloße Möglichkeit einer Veränderung und die fehlende Datierung machen sie
+    nicht aus diesem Grund unwirksam (`nein`); eine tatsächlich durchgeführte Veränderung könnte die Wirksamkeit mit Wirkung ex nunc beseitigen (`offen`). Ob die Zession im Übrigen wirksam ist
+    (Zession, Vermerk überhaupt gesetzt), sagen die Rechtssätze nicht; `nein` heißt hier nicht „wirksam“.
     @key 10001702/p190/abs4/satz1, 10001702/p190/abs5/satz1 -/
-def zessionBuchvermerkWirksam (veraenderungMoeglich veraendertTatsaechlich datiert : Bool) : Wertung :=
+def zessionUnwirksamWegenBuchvermerk (veraenderungMoeglich veraendertTatsaechlich datiert : Bool) : Wertung :=
   match veraenderungMoeglich, veraendertTatsaechlich, datiert with
   | _, true, _ => .offen
-  | _, false, _ => .ja
+  | _, false, _ => .nein
 
 /-! ## § 191: Inventar -/
 
@@ -226,10 +227,11 @@ def koerperlicheAufnahmeErforderlich (schlussInventur : Bool) (verfahrenEntspric
   if schlussInventur then Wertung.nicht (Wertung.und verfahrenEntsprichtGob bestandGesichert) else .ja
 
 /-- Abs 3 Z 1: Ob der Tag des besonderen Inventars innerhalb der letzten drei Monate vor oder der ersten beiden Monate nach dem Schluss des Geschäftsjahrs liegt (Rückrechnung in zwei
-    Lesarten, Vorwärtsrechnung mit offener Verschiebung; `RechnungslegungFristen`).
+    Lesarten, Vorwärtsrechnung mit offener Verschiebung; `RechnungslegungFristen`). **Lesart der zwei Monate nach dem Schluss:** der gleiche Tag zwei Monate danach (Schluss 30. 6.: 30. 8.) oder das Ende des zweiten Kalendermonats danach (31. 8.); die Tage dazwischen sind `offen`. Die drei Monate davor: ab dem Tag, dessen drei Monate (Klemmregel) den Schluss erreichen (Schluss 31. 12.: 1. 10.), oder dem 30. 9. (gleiche Zahl); dazwischen `offen`.
     @key 10001702/p192/abs3/z1 -/
 def inventurFenster (schluss tag : Datum) : Wertung :=
-  Wertung.und (nichtFrueherAls (fruehesterTag schluss 3) tag) (rechtzeitigBis (schluss.plusMonate 2) tag)
+  Wertung.und (nichtFrueherAls (fruehesterTag schluss 3) tag)
+    (rechtzeitigBisZwischen (schluss.plusMonate 2) (monateAbBeginn (schluss.plusTage 1) 2) tag)
 
 /-- Abs 3: Ob Vermögensgegenstände im Inventar für den Schluss des Geschäftsjahrs nicht verzeichnet werden müssen: Beide Ziffern müssen erfüllt sein (Z 1: besonderes Inventar für einen Tag im
     Fenster; Z 2: Fortschreibungs- oder Rückrechnungsverfahren nach den Grundsätzen ordnungsmäßiger Buchführung sichert die ordnungsgemäße Bewertung).
@@ -289,14 +291,14 @@ theorem elektronisch_urschrift_entfaellt (w : Wertung) :
     elektronischBedingung { beispielWiedergabe with elektronischErstellt := true, urschriftgetreu := w } = .ja := by
   cases w <;> decide
 
-/-- RS0126674: Die bloße Möglichkeit der Veränderung ändert nichts, die tatsächliche Veränderung lässt die Wirksamkeit offen. -/
+/-- RS0126674: Die bloße Möglichkeit der Veränderung macht nicht unwirksam, die tatsächliche Veränderung lässt die Wirksamkeit offen. -/
 theorem zession_veraenderung :
-    zessionBuchvermerkWirksam true false true = .ja ∧ zessionBuchvermerkWirksam false false true = .ja ∧
-    zessionBuchvermerkWirksam true true true = .offen ∧ zessionBuchvermerkWirksam false true false = .offen := by decide
+    zessionUnwirksamWegenBuchvermerk true false true = .nein ∧ zessionUnwirksamWegenBuchvermerk false false true = .nein ∧
+    zessionUnwirksamWegenBuchvermerk true true true = .offen ∧ zessionUnwirksamWegenBuchvermerk false true false = .offen := by decide
 
 /-- RS0126675: Die Datierung ist für die Wirksamkeit kein Erfordernis. -/
 theorem zession_datierung_unerheblich (m t : Bool) :
-    zessionBuchvermerkWirksam m t true = zessionBuchvermerkWirksam m t false := by
+    zessionUnwirksamWegenBuchvermerk m t true = zessionUnwirksamWegenBuchvermerk m t false := by
   cases m <;> cases t <;> rfl
 
 /-- § 191: Zu Beginn und zum Schluss ist ein Inventar aufzustellen, sonst ist nichts geregelt. -/
@@ -314,18 +316,25 @@ theorem koerperlich_regelfall_und_ausnahme :
     koerperlicheAufnahmeErforderlich true .ja .nein = .ja ∧ koerperlicheAufnahmeErforderlich true .ja .offen = .offen ∧
     koerperlicheAufnahmeErforderlich false .ja .ja = .ja := by decide
 
-/-- § 192 Abs 3 Z 1: Das Fenster beidseitig für den Schluss am 31. 12. 2027: Vom 30. 9. 2027 (drei Monate zurück) bis 29. 2. 2028 (zwei Monate danach, im Schaltjahr);
-    einen Tag davor und einen Tag danach nicht. -/
+/-- § 192 Abs 3 Z 1: Das Fenster beidseitig für den Schluss am 31. 12. 2027: Vor dem 30. 9. 2027 `nein`; der 30. 9. ist `offen` (die drei Monate beginnen nach der Vorwärtsrechnung erst am 1. 10.);
+    vom 1. 10. 2027 an `ja` bis zum 29. 2. 2028 (zwei Monate danach, im Schaltjahr); der 1. 3. 2028 nicht mehr. -/
 theorem inventurfenster_beidseitig :
-    inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 9, 29⟩ = .nein ∧ inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 9, 30⟩ = .ja ∧
+    inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 9, 29⟩ = .nein ∧ inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 9, 30⟩ = .offen ∧
+    inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 10, 1⟩ = .ja ∧
     inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 12, 31⟩ = .ja ∧ inventurFenster ⟨2027, 12, 31⟩ ⟨2028, 2, 29⟩ = .ja ∧
     inventurFenster ⟨2027, 12, 31⟩ ⟨2028, 3, 1⟩ = .nein := by decide +kernel
 
-/-- Der Schaltjahrfall: Schluss am 31. 12. 2026: zwei Monate danach ist der 28. 2. 2027 (Sonntag; am 1. 3. 2027, Montag, noch offen, am 2. 3. 2027 nicht mehr);
+/-- Der Februarfall (kein Schaltjahr): Schluss am 31. 12. 2026: zwei Monate danach ist der 28. 2. 2027 (Sonntag; am 1. 3. 2027, Montag, noch offen, am 2. 3. 2027 nicht mehr);
     der 28. 2. selbst ist `ja`. -/
-theorem inventurfenster_schaltjahr :
+theorem inventurfenster_februar :
     inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧ inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
     inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
+
+/-- Der Schluss am Monatsende vor einem 31-Tage-Monat: Schluss 30. 6. 2027: Bis zum 30. 8. (gleiche Zahl) `ja`, der 31. 8. (Ende des zweiten Kalendermonats) `offen`, ab 1. 9. `nein`;
+    nach vorn: ab dem 30. 3. `ja`, der 29. 3. `nein`. -/
+theorem inventurfenster_monatsende :
+    inventurFenster ⟨2027, 6, 30⟩ ⟨2027, 8, 30⟩ = .ja ∧ inventurFenster ⟨2027, 6, 30⟩ ⟨2027, 8, 31⟩ = .offen ∧ inventurFenster ⟨2027, 6, 30⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    inventurFenster ⟨2027, 6, 30⟩ ⟨2027, 3, 30⟩ = .ja ∧ inventurFenster ⟨2027, 6, 30⟩ ⟨2027, 3, 29⟩ = .nein := by decide +kernel
 
 /-- § 192 Abs 3: Beide Ziffern sind erforderlich, und ohne besonderes Inventar entfällt das Verzeichnen nicht. -/
 theorem inventur_abs3_beide_ziffern :

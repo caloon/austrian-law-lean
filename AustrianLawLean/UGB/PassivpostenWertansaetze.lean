@@ -91,12 +91,15 @@ def finanzmathematischMoeglich (art : Art) (erheblicheBedenken : Wertung) : Wert
 
 /-! ## § 211 Abs 2: Abzinsung -/
 
-/-- Abs 2 Satz 1: Ob eine Rückstellung abzuzinsen ist: Restlaufzeit von mehr als einem Jahr (die Fälligkeit liegt nach dem entsprechenden Tag des Folgejahres). Für andere Arten sagt der Text nichts (`none`).
+/-- Abs 2 Satz 1: Ob eine Rückstellung (auch für Pensionen, Abfertigungen und Verwandtes, Abs 1 Satz 3 und 4) abzuzinsen ist: Restlaufzeit von mehr als einem Jahr (die Fälligkeit liegt nach dem entsprechenden Tag des Folgejahres). Für andere Arten sagt der Text nichts (`none`).
     @key 10001702/p211/abs2/satz1 -/
 def abzinsungErforderlich (art : Art) (stichtag faellig : Datum) : Option Bool :=
   match art with
   | .rueckstellung => some (decide ((stichtag.plusMonate 12).toTag < faellig.toTag))
-  | _ => none
+  | .pension => some (decide ((stichtag.plusMonate 12).toTag < faellig.toTag))
+  | .abfertigung => some (decide ((stichtag.plusMonate 12).toTag < faellig.toTag))
+  | .verbindlichkeit => none
+  | .rentenverpflichtung => none
 
 /-- Der Barwert eines Betrags nach `jahre` ganzen Jahren bei einem Zinssatz von `promille` Tausendsteln, mit Ganzzahldivision (nach unten). -/
 def barwert (betrag promille jahre : Nat) : Nat := betrag * 1000 ^ jahre / (1000 + promille) ^ jahre
@@ -124,7 +127,9 @@ theorem abzinsung_grenze :
     abzinsungErforderlich .rueckstellung ⟨2026, 12, 31⟩ ⟨2028, 1, 1⟩ = some true ∧
     abzinsungErforderlich .rueckstellung ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = some false ∧
     abzinsungErforderlich .rueckstellung ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = some true ∧
-    abzinsungErforderlich .verbindlichkeit ⟨2026, 12, 31⟩ ⟨2040, 1, 1⟩ = none := by decide +kernel
+    abzinsungErforderlich .pension ⟨2026, 12, 31⟩ ⟨2028, 1, 1⟩ = some true ∧ abzinsungErforderlich .pension ⟨2026, 12, 31⟩ ⟨2027, 12, 31⟩ = some false ∧
+    abzinsungErforderlich .abfertigung ⟨2026, 12, 31⟩ ⟨2028, 1, 1⟩ = some true ∧ abzinsungErforderlich .abfertigung ⟨2026, 12, 31⟩ ⟨2027, 12, 31⟩ = some false ∧
+    abzinsungErforderlich .verbindlichkeit ⟨2026, 12, 31⟩ ⟨2040, 1, 1⟩ = none ∧ abzinsungErforderlich .rentenverpflichtung ⟨2026, 12, 31⟩ ⟨2040, 1, 1⟩ = none := by decide +kernel
 
 /-- Der Barwert: 1000 in zwei Jahren bei 10 Prozent (100 Tausendstel) sind 826 (1000 * 1000000 / 1210000, nach unten); ohne Zins oder Laufzeit unverändert. -/
 theorem barwert_beispiel :
