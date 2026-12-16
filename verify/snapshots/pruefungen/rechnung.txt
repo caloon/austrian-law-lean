@@ -1,12 +1,13 @@
 RECHNUNG (erfundene Musterrechnung)
-Prüfstufe: volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG).
+Prüfstufe (§ 11 UStG): volle Rechnung (Abs 1 Z 3, Abs 1a).
 Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden vorhanden.
 Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
-Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, ausgewiesene Steuer 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, Steuer (für den Vorsteuerabzug) 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
 Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
-Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
+Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
 Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
 Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
@@ -177,40 +178,57 @@ B. UGB § 14 (Lesart: Rechnung als Geschäftsbrief an einen bestimmten Empfänge
 Keine Rechtsauskunft. Die Prüfung nennt fehlende Angaben; sie sagt nicht, wie ein Gericht oder das Finanzamt entscheidet.
 ZUSATZ-SCHNAPPSCHUSS: Kleinbetragsrechnung über 300 Euro
 RECHNUNG (Kleinbetragsrechnung über 300 Euro)
-Prüfstufe: Kleinbetragsrechnung (§ 11 Abs 6 UStG).
+Prüfstufe (§ 11 UStG): Kleinbetragsrechnung (Abs 6).
 Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden fehlt.
 Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift fehlen; UID des Empfängers fehlt.
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer fehlt; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
-Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 300,00 Euro, ausgewiesene Steuer 50,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 300,00 Euro, Steuer (für den Vorsteuerabzug) 50,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
 Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
-Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
+Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
 Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
 Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
-ZUSATZ-SCHNAPPSCHUSS: Reverse Charge ohne UID des Empfängers
-RECHNUNG (Reverse Charge ohne UID des Empfängers)
-Prüfstufe: volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG).
+ZUSATZ-SCHNAPPSCHUSS: Reverse Charge ohne UID des Empfängers, Offene Gesellschaft ohne natürliche Person als Vollhafter
+RECHNUNG (Reverse Charge ohne UID des Empfängers, Offene Gesellschaft ohne natürliche Person als Vollhafter)
+Prüfstufe (§ 11 UStG): volle Rechnung (Abs 1 Z 3, Abs 1a).
 Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden fehlt.
 Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
-Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 8000,00 Euro, ausgewiesene Steuer 1600,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 8000,00 Euro, Steuer (für den Vorsteuerabzug) 1600,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; kein gesonderter Steuerbetrag; Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden.
 Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (nein), Kleinunternehmer (nein), Reverse Charge (ja), Reverse Charge EU (nein).
-Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (nein).
+Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
+Unternehmer (§ 14 UGB): Offene Gesellschaft (OG), im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person (nein), Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend: bei dieser Rechtsform nicht erheblich.
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
 Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
 Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
 ZUSATZ-SCHNAPPSCHUSS: Offene Vordruck-Wertung, fehlende Firmenbuchnummer und Liquidation
 RECHNUNG (Offene Vordruck-Wertung, fehlende Firmenbuchnummer und Liquidation)
-Prüfstufe: volle Rechnung (§ 11 Abs 1 Z 3, Abs 1a UStG).
+Prüfstufe (§ 11 UStG): volle Rechnung (Abs 1 Z 3, Abs 1a).
 Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift fehlen; UID des Leistenden vorhanden.
 Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
 Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum fehlt.
 Leistung (§ 11 Abs 1 Z 3 lit c, d): Leistungsbeschreibung fehlt; Leistungsdatum vorhanden.
-Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, ausgewiesene Steuer 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, Steuer (für den Vorsteuerabzug) 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
 Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
-Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (ja), Vollhafter natürliche Person (ja), Name ≠ Firma (nein), ausländische Zweigniederlassung (nein), Einlagen ausstehend (ja).
+Vorsteuer (§ 12 UStG): Leistung im Inland (ja), Steuer nach dem UStG tatsächlich geschuldet (ja), Anteil der unternehmerischen Zwecke 100 %, überwiegend nicht abzugsfähige Ausgaben (nein), Fahrzeug: kein Pkw, Kombi oder Kraftrad, Istbesteuerung (nein), Zahlung geleistet (nein), Überrechnung nach § 215 Abs 4 BAO (nein), Vorjahresumsätze 0,00 Euro.
+Unternehmer (§ 14 UGB): GmbH, im Firmenbuch eingetragen (ja), in Liquidation (ja), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma: bei dieser Rechtsform nicht erheblich, ausländische Zweigniederlassung (nein), Einlagen ausstehend (ja).
 Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (offen), Kapitalangaben (ja).
 Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: fehlt, Firmenbuchgericht: genannt.
+Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.
+ZUSATZ-SCHNAPPSCHUSS: Einzelunternehmer mit abweichendem Namen, Pkw, Istbesteuerung, Teilabzug
+RECHNUNG (Einzelunternehmer mit abweichendem Namen, Pkw, Istbesteuerung, Teilabzug)
+Prüfstufe (§ 11 UStG): volle Rechnung (Abs 1 Z 3, Abs 1a).
+Aussteller (§ 11 Abs 1 Z 3 lit a, i): Name und Anschrift vorhanden; UID des Leistenden vorhanden.
+Empfänger (§ 11 Abs 1 Z 3 lit b): Name und Anschrift vorhanden; UID des Empfängers fehlt.
+Belegdaten (§ 11 Abs 1 Z 3 lit g, h): fortlaufende Nummer vorhanden; Ausstellungsdatum vorhanden.
+Leistung (§ 11 Abs 1 Z 3 lit c, d): Menge und Bezeichnung vorhanden; Leistungsdatum vorhanden.
+Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag 1200,00 Euro, Steuer (für den Vorsteuerabzug) 200,00 Euro; Entgelt ausgewiesen; Steuersatz ausgewiesen; Steuerbetrag gesondert ausgewiesen; kein Hinweis auf Steuerschuldnerschaft des Empfängers.
+Umstände: Leistender im Inland (ja), an Unternehmer (ja), Vorsteuerabzugsrecht des Leistenden (ja), Kleinunternehmer (nein), Reverse Charge (nein), Reverse Charge EU (nein).
+Vorsteuer (§ 12 UStG): Leistung im Inland (nein), Steuer nach dem UStG tatsächlich geschuldet (nein), Anteil der unternehmerischen Zwecke 60 %, überwiegend nicht abzugsfähige Ausgaben (ja), Fahrzeug: Pkw mit Ausnahme (Z 2 lit b), Istbesteuerung (ja), Zahlung geleistet (ja), Überrechnung nach § 215 Abs 4 BAO (ja), Vorjahresumsätze 2500000,00 Euro.
+Unternehmer (§ 14 UGB): Einzelunternehmer, im Firmenbuch eingetragen (ja), in Liquidation (nein), Vollhafter natürliche Person: bei dieser Rechtsform nicht erheblich, Name ≠ Firma (ja), ausländische Zweigniederlassung (nein), Einlagen ausstehend: bei dieser Rechtsform nicht erheblich.
+Schriftstück (§ 14 UGB): Geschäftsbrief, an bestimmten Empfänger (ja), Vordruck (nein), Kapitalangaben (nein).
+Firmenbuchangaben (§ 14 Abs 1 UGB): Firma: genannt, Rechtsform: genannt, Sitz: genannt, Firmenbuchnummer: genannt, Firmenbuchgericht: genannt.
 Sonderangaben (§ 14 Abs 1–3 UGB): Liquidationshinweis: keiner, Vollhafter-Angaben: keine, Name Einzelunternehmer: keiner, Kapital: keines, ausstehende Einlagen: keine, Zweigniederlassung Firma: keine, Zweigniederlassung FN: keine, Zweigniederlassung Gericht: keines.

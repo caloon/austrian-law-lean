@@ -501,14 +501,15 @@ def rechtswegArt (sc : Schlichtungsregelung) : RechtswegArt :=
   else if sc.echtesZpoSchiedsgericht then .echtesSchiedsgericht
   else .unzulaessigAusgeschlossen
 
-/-- Der Text sagt über den Rechtswegausschluss dasselbe wie `pruefeSchlichtung`:
-    `rechtswegArt sc = .unzulaessigAusgeschlossen` gilt genau dann, wenn `pruefeSchlichtung` den Mangel
-    `.rechtswegUnzulaessigAusgeschlossen` meldet. -/
+/-- **Abgleich mit dem Prüfer:** Der Text sagt über den Rechtswegausschluss dasselbe wie `pruefeSchlichtung`:
+    `rechtswegArt sc = .unzulaessigAusgeschlossen` gilt genau dann, wenn `pruefeSchlichtung sc` den Mangel
+    `.rechtswegUnzulaessigAusgeschlossen` meldet (für jede Schlichtungsregelung). -/
 theorem rechtswegArt_unzulaessig (sc : Schlichtungsregelung) :
-    (rechtswegArt sc == .unzulaessigAusgeschlossen) =
-      (sc.schliesstRechtswegAus && !sc.echtesZpoSchiedsgericht) := by
-  obtain ⟨_, _, a, b, _⟩ := sc
-  cases a <;> cases b <;> rfl
+    (pruefeSchlichtung sc).contains .rechtswegUnzulaessigAusgeschlossen =
+      (rechtswegArt sc == .unzulaessigAusgeschlossen) := by
+  obtain ⟨a, b, c, d, e⟩ := sc
+  unfold pruefeSchlichtung rechtswegArt wenn
+  cases a <;> cases b <;> cases c <;> cases d <;> by_cases h : 6 < e <;> simp [h]
 
 /-- Hilfsfunktion: Ja- oder Nein-Text. -/
 private def janein (b : Bool) (ja nein : String) : String := if b then ja else nein
@@ -612,5 +613,10 @@ def zusatzText (titel : String) (s : Statuten) : String :=
 #eval IO.println (zusatzText "Musterstatuten des WSDV (zulässig)" wsdvStatuten)
 #eval IO.println (zusatzText "Weitere Mängel (mit Aufsichtsorgan)" entwurfWeitere)
 #eval IO.println (zusatzText "Leerer Entwurf (alle elf Pflichtpunkte fehlen)" entwurfLeer)
+#eval IO.println (zusatzText "Obmann bestellt die Schlichter, echtes ZPO-Schiedsgericht, Wartefrist 1 Monat"
+  { entwurfObmann with
+      schlichtung := some
+        { art := .einseitigDurchObmann, beiderseitigesGehoer := true, schliesstRechtswegAus := true,
+          echtesZpoSchiedsgericht := true, wartefristMonate := 1 } })
 
 end AustrianLawLean.Pruefungen.Vereinsstatuten

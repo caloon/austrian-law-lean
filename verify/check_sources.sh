@@ -224,7 +224,7 @@ fi
 python3 tools/module_erzeugen.py --pruefen || fail=1
 python3 verify/test_module_erzeugen.py || fail=1
 # 16. Prüfungsseiten-Formular-Gate (#903, AGENTS.md 3a): `formularText` jeder Prüfungsseite wird aus dem Lean-Wert erzeugt (Funktion mit Wert-Parameter,
-#     Parameter im Rumpf verwendet, `#eval` mit Wert); parameterlose Altfälle nur in ALT_BESTAND, das nur schrumpfen darf (sonst Ausgang 1).
+#     Parameter im Rumpf verwendet, `#eval` mit Wert); parameterlose Altfälle gibt es nicht mehr (ALT_BESTAND ist leer, darf nicht wachsen; sonst Ausgang 1).
 python3 verify/pruefungen_formular_gate.py || fail=1
 python3 verify/test_pruefungen_formular.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"

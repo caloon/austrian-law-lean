@@ -1,14 +1,19 @@
 MIETVERTRAG (erfundenes Formular, Wien, am 1. März 2026)
 Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+Mietgegenstand (§ 1 MRG): Raummiete ja; Wohnung ja; im Betrieb eines Beherbergungs-, Garagierungs- oder ähnlichen Unternehmens vermietet nein (Abs 2 Z 1); sozialpädagogisch betreutes Wohnen nein (Z 1a); Dienstwohnung nein (Z 2); keine Befristung nach Abs 2 Z 3; Kategorie A oder B nein; berufsbedingte Zweitwohnung nein; Freizeit-Zweitwohnung nein (Z 4); gewöhnlicher Aufenthalt anderswo nein; 10 selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung nein (Abs 3); Baubewilligung des Gebäudes 1. Jänner 1890; öffentliche Mittel nein; entstanden im Gebäude selbst; Baubewilligung des Ausbaus 1. Jänner 1890; Wohnungseigentum nein; Wirtschaftspark nein (Abs 5).
 1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
 2. Hauptmietzins: 680,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+Ausstattung (§ 15a MRG): Nutzfläche 60 m²; brauchbar ja; Standardräume ja; Heizung ja; Warmwasser ja; Wasser im Inneren ja; Klosett im Inneren ja; Wasser und Klosett brauchbar ja.
+Freie Zinsvereinbarung (§ 16 Abs 1 MRG): nicht zu Wohnzwecken nein (Z 1); Neubau nach 1945 nein (Z 2); Denkmalschutz mit Eigenmitteln nein (Z 3); binnen sechs Monaten neu vermietet nein (Z 4); spätere schriftliche Vereinbarung nein (Z 5).
+Zu- und Abschläge je m² (§ 16 Abs 2 bis 4 MRG): sonstige Zuschläge 1,50 Euro; sonstige Abschläge 0,60 Euro; Lagezuschlag begehrt 3,00 Euro; Lageabstrich 0,00 Euro; Lage besser als durchschnittlich ja; Umstände schriftlich bekanntgegeben ja; Differenz der Grundkostenanteile 1000,00 Euro.
+Kategorie D (§ 16 Abs 5 MRG), Höchstbetrag je m²: unbrauchbar 1,12 Euro, brauchbar 2,23 Euro.
 3. Dauer: befristet auf 48 Monate (schriftlich); Kündigungsverzicht der Mieterin 24 Monate, Kündigungsfrist 3 Monate.
 4. Kündigung: Die Vermieterin kann den Vertrag jederzeit ohne Angabe von Gründen kündigen.
 5. Kaution: 2040,00 Euro, unverzinst.
 6. Wertsicherung: Der Zins erhöht sich mit dem Verbraucherpreisindex, er sinkt nie.
-7. Betriebskosten: 7 Posten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben, Reparaturrücklage.
+7. Betriebskosten: 7 Posten: Wasser, Rauchfangkehrung/Kanal/Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben, Reparaturrücklage.
 8. Erhaltung: Die Erhaltung der mitvermieteten Gastherme trägt die Mieterin.
-9. Ausmalen: Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen. (Wertung gröblich benachteiligend: ja).
+9. Ausmalen: Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen (Wertung gröblich benachteiligend: ja).
 10. Vertragserrichtung: Die Mieterin trägt die Kosten der Vertragserrichtung (480,00 Euro).
 11. Zinsminderung: Die Mieterin verzichtet auf Zinsminderung bei Unbrauchbarkeit.
 12. Ablöse: 1 Vereinbarung: Übernahmeablöse 4500,00 Euro (Gegenleistung 1800,00 Euro, Übersiedlungskosten 300,00 Euro, § 10-Ersatz 0,00 Euro).
@@ -219,31 +224,62 @@ Keine Rechtsauskunft. Die Wertungen (Transparenz, Gröblichkeit) sind Parameter 
 ZUSATZ-SCHNAPPSCHUSS: Mustervertrag (zulässig)
 MIETVERTRAG (Mustervertrag (zulässig), am 1. März 2026)
 Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+Mietgegenstand (§ 1 MRG): Raummiete ja; Wohnung ja; im Betrieb eines Beherbergungs-, Garagierungs- oder ähnlichen Unternehmens vermietet nein (Abs 2 Z 1); sozialpädagogisch betreutes Wohnen nein (Z 1a); Dienstwohnung nein (Z 2); keine Befristung nach Abs 2 Z 3; Kategorie A oder B nein; berufsbedingte Zweitwohnung nein; Freizeit-Zweitwohnung nein (Z 4); gewöhnlicher Aufenthalt anderswo nein; 10 selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung nein (Abs 3); Baubewilligung des Gebäudes 1. Jänner 1890; öffentliche Mittel nein; entstanden im Gebäude selbst; Baubewilligung des Ausbaus 1. Jänner 1890; Wohnungseigentum nein; Wirtschaftspark nein (Abs 5).
 1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
 2. Hauptmietzins: 475,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+Ausstattung (§ 15a MRG): Nutzfläche 60 m²; brauchbar ja; Standardräume ja; Heizung ja; Warmwasser ja; Wasser im Inneren ja; Klosett im Inneren ja; Wasser und Klosett brauchbar ja.
+Freie Zinsvereinbarung (§ 16 Abs 1 MRG): nicht zu Wohnzwecken nein (Z 1); Neubau nach 1945 nein (Z 2); Denkmalschutz mit Eigenmitteln nein (Z 3); binnen sechs Monaten neu vermietet nein (Z 4); spätere schriftliche Vereinbarung nein (Z 5).
+Zu- und Abschläge je m² (§ 16 Abs 2 bis 4 MRG): sonstige Zuschläge 1,50 Euro; sonstige Abschläge 0,60 Euro; Lagezuschlag begehrt 3,00 Euro; Lageabstrich 0,00 Euro; Lage besser als durchschnittlich ja; Umstände schriftlich bekanntgegeben ja; Differenz der Grundkostenanteile 1000,00 Euro.
+Kategorie D (§ 16 Abs 5 MRG), Höchstbetrag je m²: unbrauchbar 1,12 Euro, brauchbar 2,23 Euro.
 3. Dauer: befristet auf 60 Monate (schriftlich); Kündigungsverzicht der Mieterin 12 Monate, Kündigungsfrist 3 Monate.
 4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
 5. Kaution: 1425,00 Euro, fruchtbringend veranlagt mit Zinsen.
 6. Wertsicherung: Wertsicherung nach dem gesetzlichen Modell (§ 1 Abs 2 MieWeG).
-7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
+7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung/Kanal/Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
 8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
 9. Ausmalen: Haftung nur für übermäßige Abnutzung.
 10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.
 11. Zinsminderung: Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt.
 12. Ablöse: 1 Vereinbarung: Übernahmeablöse 1500,00 Euro (Gegenleistung 1500,00 Euro, Übersiedlungskosten 0,00 Euro, § 10-Ersatz 0,00 Euro).
 14. Transparenz: Formblattklauseln: Vertragsformblatt/AGB; Transparenz-Wertung (intransparent): nein.
+ZUSATZ-SCHNAPPSCHUSS: Einzelvertrag, starre Ausmalintervalle, Kündigungsgrundverzicht, Zweitwohnung
+MIETVERTRAG (Einzelvertrag, starre Ausmalintervalle, Kündigungsgrundverzicht, Zweitwohnung, am 1. März 2026)
+Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+Mietgegenstand (§ 1 MRG): Raummiete ja; Wohnung ja; im Betrieb eines Beherbergungs-, Garagierungs- oder ähnlichen Unternehmens vermietet nein (Abs 2 Z 1); sozialpädagogisch betreutes Wohnen nein (Z 1a); Dienstwohnung nein (Z 2); Befristung nach Abs 2 Z 3: 6 Monate; Kategorie A oder B ja; berufsbedingte Zweitwohnung nein; Freizeit-Zweitwohnung nein (Z 4); gewöhnlicher Aufenthalt anderswo nein; 10 selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung nein (Abs 3); Baubewilligung des Gebäudes 1. Jänner 1890; öffentliche Mittel nein; entstanden durch Zubau; Baubewilligung des Ausbaus 1. Jänner 1890; Wohnungseigentum nein; Wirtschaftspark ja (Abs 5).
+1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
+2. Hauptmietzins: 475,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+Ausstattung (§ 15a MRG): Nutzfläche 60 m²; brauchbar ja; Standardräume ja; Heizung ja; Warmwasser ja; Wasser im Inneren ja; Klosett im Inneren ja; Wasser und Klosett brauchbar ja.
+Freie Zinsvereinbarung (§ 16 Abs 1 MRG): nicht zu Wohnzwecken nein (Z 1); Neubau nach 1945 nein (Z 2); Denkmalschutz mit Eigenmitteln nein (Z 3); binnen sechs Monaten neu vermietet nein (Z 4); spätere schriftliche Vereinbarung nein (Z 5).
+Zu- und Abschläge je m² (§ 16 Abs 2 bis 4 MRG): sonstige Zuschläge 1,50 Euro; sonstige Abschläge 0,60 Euro; Lagezuschlag begehrt 3,00 Euro; Lageabstrich 0,00 Euro; Lage besser als durchschnittlich ja; Umstände schriftlich bekanntgegeben ja; Differenz der Grundkostenanteile 1000,00 Euro.
+Kategorie D (§ 16 Abs 5 MRG), Höchstbetrag je m²: unbrauchbar 1,12 Euro, brauchbar 2,23 Euro.
+3. Dauer: befristet auf 36 Monate (schriftlich); Kündigungsverzicht der Mieterin 1 Monat, Kündigungsfrist 1 Monat.
+4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
+5. Kaution: 1425,00 Euro, fruchtbringend veranlagt mit Zinsen.
+6. Wertsicherung: Wertsicherung nach dem gesetzlichen Modell (§ 1 Abs 2 MieWeG).
+7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung/Kanal/Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
+8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
+9. Ausmalen: Die Mieterin hat die Wände alle 1 Monat auszumalen (kein Formblatt).
+10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.
+11. Zinsminderung: Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt.
+12. Ablöse: 1 Vereinbarung: Entgelt für Kündigungsgrundverzicht 2000,00 Euro (bei Abschluss für Z 4/6: ja, Umstände nachgewiesen: nein, Monatsmietzins 475,00 Euro).
+14. Transparenz: Formblattklauseln: Einzelvertrag; Transparenz-Wertung (intransparent): nein.
 ZUSATZ-SCHNAPPSCHUSS: Unbefristet, ohne Kaution/Ablöse, offene Wertungen
 MIETVERTRAG (Unbefristet, ohne Kaution/Ablöse, offene Wertungen, am 15. Jänner 2026)
 Parteien: Vermieterin keine Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+Mietgegenstand (§ 1 MRG): Raummiete ja; Wohnung ja; im Betrieb eines Beherbergungs-, Garagierungs- oder ähnlichen Unternehmens vermietet nein (Abs 2 Z 1); sozialpädagogisch betreutes Wohnen nein (Z 1a); Dienstwohnung nein (Z 2); keine Befristung nach Abs 2 Z 3; Kategorie A oder B nein; berufsbedingte Zweitwohnung nein; Freizeit-Zweitwohnung nein (Z 4); gewöhnlicher Aufenthalt anderswo nein; 10 selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung nein (Abs 3); Baubewilligung des Gebäudes 1. Jänner 1890; öffentliche Mittel nein; entstanden im Gebäude selbst; Baubewilligung des Ausbaus 1. Jänner 1890; Wohnungseigentum nein; Wirtschaftspark nein (Abs 5).
 1. Mietgegenstand: Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890).
 2. Hauptmietzins: 475,00 Euro monatlich netto (60 m², Richtwert 6,67 Euro/m², Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins ausgewiesen: 634,20 Euro).
+Ausstattung (§ 15a MRG): Nutzfläche 60 m²; brauchbar ja; Standardräume ja; Heizung ja; Warmwasser ja; Wasser im Inneren ja; Klosett im Inneren ja; Wasser und Klosett brauchbar ja.
+Freie Zinsvereinbarung (§ 16 Abs 1 MRG): nicht zu Wohnzwecken nein (Z 1); Neubau nach 1945 nein (Z 2); Denkmalschutz mit Eigenmitteln nein (Z 3); binnen sechs Monaten neu vermietet nein (Z 4); spätere schriftliche Vereinbarung nein (Z 5).
+Zu- und Abschläge je m² (§ 16 Abs 2 bis 4 MRG): sonstige Zuschläge 1,50 Euro; sonstige Abschläge 0,60 Euro; Lagezuschlag begehrt 3,00 Euro; Lageabstrich 0,00 Euro; Lage besser als durchschnittlich ja; Umstände schriftlich bekanntgegeben ja; Differenz der Grundkostenanteile 1000,00 Euro.
+Kategorie D (§ 16 Abs 5 MRG), Höchstbetrag je m²: unbrauchbar 1,12 Euro, brauchbar 2,23 Euro.
 3. Dauer: unbefristet.
 4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
 5. Kaution: keine Kaution vereinbart.
 6. Wertsicherung: keine Wertsicherung vereinbart.
 7. Betriebskosten: keine Betriebskosten aufgelistet.
 8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
-9. Ausmalen: Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen. (Wertung gröblich benachteiligend: offen).
+9. Ausmalen: Die Mieterin hat bei Rückgabe die Wände pauschal auszumalen (Wertung gröblich benachteiligend: offen).
 10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.
 11. Zinsminderung: Das Recht auf Zinsminderung (§ 1096 ABGB) bleibt unberührt.
 12. Ablöse: Keine Ablösevereinbarung.
@@ -251,13 +287,18 @@ Parteien: Vermieterin keine Unternehmerin, Mieterin Verbraucherin. Anwendungsber
 ZUSATZ-SCHNAPPSCHUSS: Fehlende Pflichtangaben und offene Vermittlungsablöse
 MIETVERTRAG (Fehlende Pflichtangaben und offene Vermittlungsablöse, am 1. März 2026)
 Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin. Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG) (Wohnung).
+Mietgegenstand (§ 1 MRG): Raummiete ja; Wohnung ja; im Betrieb eines Beherbergungs-, Garagierungs- oder ähnlichen Unternehmens vermietet nein (Abs 2 Z 1); sozialpädagogisch betreutes Wohnen nein (Z 1a); Dienstwohnung nein (Z 2); keine Befristung nach Abs 2 Z 3; Kategorie A oder B nein; berufsbedingte Zweitwohnung nein; Freizeit-Zweitwohnung nein (Z 4); gewöhnlicher Aufenthalt anderswo nein; 10 selbständige Objekte im Gebäude (Z 5); gemeinnützige Bauvereinigung nein (Abs 3); Baubewilligung des Gebäudes 1. Jänner 1890; öffentliche Mittel nein; entstanden im Gebäude selbst; Baubewilligung des Ausbaus 1. Jänner 1890; Wohnungseigentum nein; Wirtschaftspark nein (Abs 5).
 1. Mietgegenstand: nicht angegeben.
 2. Hauptmietzins: nicht angegeben (60 m², ohne Richtwertangabe, Lagezuschlag 3,00 Euro/m² (schriftlich bekanntgegeben), unbefristeter Zins nicht ausgewiesen).
+Ausstattung (§ 15a MRG): Nutzfläche 60 m²; brauchbar ja; Standardräume ja; Heizung ja; Warmwasser ja; Wasser im Inneren ja; Klosett im Inneren ja; Wasser und Klosett brauchbar ja.
+Freie Zinsvereinbarung (§ 16 Abs 1 MRG): nicht zu Wohnzwecken nein (Z 1); Neubau nach 1945 nein (Z 2); Denkmalschutz mit Eigenmitteln nein (Z 3); binnen sechs Monaten neu vermietet nein (Z 4); spätere schriftliche Vereinbarung nein (Z 5).
+Zu- und Abschläge je m² (§ 16 Abs 2 bis 4 MRG): sonstige Zuschläge 1,50 Euro; sonstige Abschläge 0,60 Euro; Lagezuschlag begehrt 3,00 Euro; Lageabstrich 0,00 Euro; Lage besser als durchschnittlich ja; Umstände schriftlich bekanntgegeben ja; Differenz der Grundkostenanteile 1000,00 Euro.
+Kategorie D (§ 16 Abs 5 MRG), Höchstbetrag je m²: unbrauchbar 1,12 Euro, brauchbar 2,23 Euro.
 3. Dauer: nicht angegeben.
 4. Kündigung: Die Vermieterin kündigt nur aus wichtigen Gründen (§ 30 MRG).
 5. Kaution: 1425,00 Euro, fruchtbringend veranlagt mit Zinsen.
 6. Wertsicherung: Wertsicherung nach dem gesetzlichen Modell (§ 1 Abs 2 MieWeG).
-7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
+7. Betriebskosten: 6 Posten: Wasser, Rauchfangkehrung/Kanal/Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, öffentliche Abgaben.
 8. Erhaltung: Die Erhaltung einer mitvermieteten Therme trägt die Vermieterin (§ 3 Abs 2 Z 2a MRG).
 9. Ausmalen: Haftung nur für übermäßige Abnutzung.
 10. Vertragserrichtung: Die Mieterin trägt keine Kosten der Vertragserrichtung.

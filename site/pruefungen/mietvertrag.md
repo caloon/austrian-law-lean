@@ -18,7 +18,10 @@ Vertragstext wird direkt aus dem Lean-Wert erzeugt:
 <!-- ABSCHNITT lean_text -->
 Geprüft wird dieser Wert (`Vertrag`), und der Vertragstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das
 der Prüfer liest, kommt im Text vor, und der Satz `ausmalenStatus_offen` hält fest, dass Text und Prüfer die offene
-Gröblichkeitswertung der Ausmalpflicht gleich einordnen. Ob Klausel 14 intransparent ist, ist eine Wertung; sie steht
+Gröblichkeitswertung der Ausmalpflicht gleich einordnen. Der erzeugte Text zeigt nur Klauseln, zu denen der Wert ein Feld
+hat; die Nummern folgen dem ursprünglichen Formular mit fünfzehn Klauseln. Die Klauseln 13 und 15 (Abrechnung der
+Betriebskosten, Schriftform und Gerichtsstand) haben kein eigenes Feld, weil der Prüfer an ihnen nichts beanstandet; sie
+stehen daher nicht im Text. Ob Klausel 14 intransparent ist, ist eine Wertung; sie steht
 ausdrücklich im Feld `wertungen`. Der zulässige Mustervertrag zum Vergleich steht darunter.
 
 <!-- ABSCHNITT bericht_1 -->

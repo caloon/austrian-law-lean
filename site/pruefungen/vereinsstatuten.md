@@ -14,7 +14,7 @@ Die Gründer eines Schachvereins in München haben einen Entwurf für die Statut
 enthält mehrere Fehler, wie sie in der Praxis vorkommen:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird dieser Wert (`Statuten`), und der Entwurfstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das `pruefe` liest, kommt im Text vor, und der Satz `rechtswegArt_unzulaessig` hält fest, dass Text und Prüfer die Rechtswegklausel gleich einordnen. `beispielEntwurf`
+Geprüft wird dieser Wert (`Statuten`), und der Entwurfstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das `pruefe` liest, kommt im Text vor, und der Satz `rechtswegArt_unzulaessig` hält fest, dass der Text die Rechtswegklausel genau dann als unzulässig ausgeschlossen einordnet, wenn `pruefeSchlichtung` den entsprechenden Mangel meldet. `beispielEntwurf`
 ist `wsdvStatuten` mit den Fehlern aus dem Text; `entwurfObmann` hat nur einen Fehler; `entwurfWeitere` und `entwurfLeer` führen die übrigen Mängel vor. Wo ein Pflichtpunkt fehlt (`none`, hier § 10 Auflösung), meldet der Text dies ausdrücklich.
 
 <!-- ABSCHNITT bericht_1 -->

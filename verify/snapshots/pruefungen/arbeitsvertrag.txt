@@ -228,7 +228,7 @@ ZUSATZ-SCHNAPPSCHUSS: Mustervertrag Nordlicht Handels GmbH (zulässig)
 ARBEITSVERTRAG (Mustervertrag Nordlicht Handels GmbH (zulässig), am 2. Februar 2026)
 1. Parteien: Arbeitgeberin und Angestellte (minderjährig bei Abschluss: nein); Beginn 1. März 2026, unbefristet, 40 Wochenstunden.
 2. Probezeit: 1 Monat (beiderseits jederzeit lösbar).
-3. Kündigung: Arbeitgeberin 6 Wochen zum Monatsletzten, Arbeitnehmerin 1 Monate; keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung.
+3. Kündigung: Arbeitgeberin 6 Wochen zum Monatsletzten, Arbeitnehmerin 1 Monat; keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung.
 5. Konkurrenz: 12 Monate nach Ende des Arbeitsverhältnisses, im Geschäftszweig (ja), unbillige Erschwerung (nein), Konventionalstrafe 20000,00 Euro.
 6. Ausbildung: Kosten 6000,00 Euro, Bindung 36 Monate (schriftlich: ja, vor Ausbildung mit Höhe: ja, Ausbildungskosten: ja, minderjährig: nein, Zustimmung Vertreter: nein, aliquot: ja, besonderer Fall: nein, freigestellt: nein, fortgezahltes Entgelt 0,00 Euro).
 7. Entgelt: 5200,00 Euro brutto (3400,00 Euro netto) im Monat; kein Pauschalentgelt (kein All-in); Grundgehalt betragsmäßig ausgewiesen: 4400,00 Euro.
@@ -236,8 +236,8 @@ ARBEITSVERTRAG (Mustervertrag Nordlicht Handels GmbH (zulässig), am 2. Februar 
 10. Arbeitszeit: Normalarbeitszeit 8 h/Tag, 40 h/Woche (andere Verteilung: nein); Höchstgrenzen 10 h/Tag, 50 h/Woche, 48 h im Durchschnitt; Überstundenzuschlag 50 %; Ruhepause 30 min (Verkürzung § 11 Abs 5: nein); tägliche Ruhezeit 11 h (KV-Verkürzung § 12 Abs 2: nein); Wochenruhe 36 h.
 11. Verfall: 6 Monate (Prüferschwelle 3 Monate, sachlicher Grund: nein).
 Dienstzettel (§ 2 AVRAG): alle Pflichtangaben nach § 2 AVRAG vorhanden.
-ZUSATZ-SCHNAPPSCHUSS: Beispielvertrag, Abschluss am 28. Dezember 2015 (Beginn 4. Jänner 2016)
-ARBEITSVERTRAG (Beispielvertrag, Abschluss am 28. Dezember 2015 (Beginn 4. Jänner 2016), am 28. Dezember 2015)
+ZUSATZ-SCHNAPPSCHUSS: Beispielvertrag, alte Rechtslage (Beginn 4. Jänner 2016)
+ARBEITSVERTRAG (Beispielvertrag, alte Rechtslage (Beginn 4. Jänner 2016), am 28. Dezember 2015)
 1. Parteien: Arbeitgeberin und Angestellte (minderjährig bei Abschluss: nein); Beginn 4. Jänner 2016, unbefristet, 40 Wochenstunden.
 2. Probezeit: 3 Monate (beiderseits jederzeit lösbar).
 3. Kündigung: Arbeitgeberin 4 Wochen zum 15. oder Letzten eines Monats, Arbeitnehmerin 3 Monate; kündigt die Arbeitnehmerin, ist die Kündigung wirtschaftlich erschwert (Vertragsstrafe/Kautionsverfall).
@@ -252,7 +252,7 @@ ZUSATZ-SCHNAPPSCHUSS: Arbeiterin, Kettenbefristung, offene Konkurrenzklausel, oh
 ARBEITSVERTRAG (Arbeiterin, Kettenbefristung, offene Konkurrenzklausel, ohne Ausbildung/Probezeit/Verfall, am 2. Februar 2026)
 1. Parteien: Arbeitgeberin und Arbeiterin (minderjährig bei Abschluss: nein); Beginn 1. März 2026, befristet bis 28. Februar 2027 (3 Befristungen, besondere Gründe für Kette: nein), 40 Wochenstunden.
 2. Probezeit: keine Probezeit vereinbart.
-3. Kündigung: Arbeitgeberin 6 Wochen zum Monatsletzten, Arbeitnehmerin 1 Monate; keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung.
+3. Kündigung: Arbeitgeberin 6 Wochen zum Monatsletzten, Arbeitnehmerin 1 Monat; keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung.
 5. Konkurrenz: 12 Monate nach Ende des Arbeitsverhältnisses, im Geschäftszweig (ja), unbillige Erschwerung (offen), keine Konventionalstrafe (Prüfstatus: offen).
 6. Ausbildung: keine Ausbildungskostenrückersatzklausel vereinbart.
 7. Entgelt: 5200,00 Euro brutto (3400,00 Euro netto) im Monat; kein Pauschalentgelt (kein All-in); Grundgehalt betragsmäßig ausgewiesen: 4400,00 Euro.
@@ -260,3 +260,15 @@ ARBEITSVERTRAG (Arbeiterin, Kettenbefristung, offene Konkurrenzklausel, ohne Aus
 10. Arbeitszeit: Normalarbeitszeit 8 h/Tag, 40 h/Woche (andere Verteilung: nein); Höchstgrenzen 10 h/Tag, 50 h/Woche, 48 h im Durchschnitt; Überstundenzuschlag 50 %; Ruhepause 30 min (Verkürzung § 11 Abs 5: nein); tägliche Ruhezeit 11 h (KV-Verkürzung § 12 Abs 2: nein); Wochenruhe 36 h.
 11. Verfall: keine Verfallsklausel vereinbart (gesetzliche Verjährung gilt).
 Dienstzettel (§ 2 AVRAG): es fehlt 1 Pflichtangabe nach § 2 AVRAG: Z 4 (Ende der Befristung).
+ZUSATZ-SCHNAPPSCHUSS: Minderjährige, Kündigungstermin Quartalsende, Ausbildung mit Zustimmung der Vertreter
+ARBEITSVERTRAG (Minderjährige, Kündigungstermin Quartalsende, Ausbildung mit Zustimmung der Vertreter, am 2. Februar 2026)
+1. Parteien: Arbeitgeberin und Angestellte (minderjährig bei Abschluss: ja); Beginn 1. März 2026, unbefristet, 40 Wochenstunden.
+2. Probezeit: 1 Monat (beiderseits jederzeit lösbar).
+3. Kündigung: Arbeitgeberin 1 Woche zum Quartalsende, Arbeitnehmerin 1 Monat; keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung.
+5. Konkurrenz: keine Konkurrenzklausel vereinbart.
+6. Ausbildung: Kosten 6000,00 Euro, Bindung 1 Monat (schriftlich: ja, vor Ausbildung mit Höhe: ja, Ausbildungskosten: ja, minderjährig: ja, Zustimmung Vertreter: ja, aliquot: ja, besonderer Fall: nein, freigestellt: nein, fortgezahltes Entgelt 0,00 Euro).
+7. Entgelt: 5200,00 Euro brutto (3400,00 Euro netto) im Monat; kein Pauschalentgelt (kein All-in); Grundgehalt betragsmäßig ausgewiesen: 4400,00 Euro.
+8. Urlaub: 30 Werktage im Jahr; Verfallsklausel vor Verjährung: nein; Ablöse in Geld: nein.
+10. Arbeitszeit: Normalarbeitszeit 8 h/Tag, 40 h/Woche (andere Verteilung: nein); Höchstgrenzen 10 h/Tag, 50 h/Woche, 48 h im Durchschnitt; Überstundenzuschlag 50 %; Ruhepause 30 min (Verkürzung § 11 Abs 5: nein); tägliche Ruhezeit 11 h (KV-Verkürzung § 12 Abs 2: nein); Wochenruhe 36 h.
+11. Verfall: 6 Monate (Prüferschwelle 3 Monate, sachlicher Grund: nein).
+Dienstzettel (§ 2 AVRAG): alle Pflichtangaben nach § 2 AVRAG vorhanden.

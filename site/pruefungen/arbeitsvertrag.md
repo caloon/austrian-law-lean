@@ -18,7 +18,10 @@ wird direkt aus dem Lean-Wert erzeugt:
 <!-- ABSCHNITT lean_text -->
 Geprüft wird dieser Wert (`Vertrag`), und der Vertragstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das
 der Prüfer liest, kommt im Text vor, und der Satz `konkurrenzStatus_offen` hält fest, dass Text und Prüfer eine offene
-Konkurrenzklausel gleich einordnen. Daneben stehen der zulässige Mustervertrag und das Formular mit dem Abschlusstag 28. Dezember 2015: Die
+Konkurrenzklausel gleich einordnen. Der erzeugte Text zeigt nur Klauseln, zu denen der Wert ein Feld hat; die Nummern
+folgen dem ursprünglichen Formular mit vierzehn Klauseln. Die Klauseln 4, 9, 12, 13 und 14 (Aufgaben und Dienstort,
+Kollektivvertrag, Verschwiegenheit, Datenschutz, Schriftform und Gerichtsstand) haben kein eigenes Feld, weil der Prüfer an
+ihnen nichts beanstandet; sie stehen daher nicht im Text. Daneben stehen der zulässige Mustervertrag und das Formular mit dem Abschlusstag 28. Dezember 2015: Die
 Konkurrenzklausel und der Ausbildungskostenrückersatz gelten in der Fassung BGBl. I Nr. 152/2015 nur für Vereinbarungen ab
 dem 29. Dezember 2015.
 

@@ -26,7 +26,9 @@ Frist als Datum). Das Ergebnis ist als Text lesbar (`bericht`). Gebaut ist sie w
 ## Dokument (erfundenes Formular)
 
 Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine Angestellte zum 1. März 2026 an. Das
-Formular hat vierzehn Klauseln (`formularText`); fünfzehn Befunde ergeben sich aus acht der vierzehn Klauseln
+Formular hat neun Klauseln mit Feld im Wert (`formularText`; die Nummern 1 bis 3, 5 bis 8, 10 und 11 folgen dem
+ursprünglichen Formular mit vierzehn Klauseln, die harmlosen Klauseln 4, 9, 12, 13 und 14 haben kein Feld und stehen
+nicht im Text) und den Dienstzettel; fünfzehn Befunde ergeben sich aus acht der neun Klauseln
 und aus dem Dienstzettel (`beispiel_maengel`): eine Probezeit von drei Monaten, eine Kündigungsfrist der Arbeitgeberin von vier Wochen
 (gesetzlich sechs) und der Angestellten von drei Monaten mit einer Vertragsstrafe bei ihrer Kündigung, eine
 Konkurrenzklausel über zwei Jahre mit zwölf Nettomonatsentgelten Strafe, ein Ausbildungskostenrückersatz mit
@@ -1511,7 +1513,8 @@ def ausbildungFormular : Ausbildungskosten.Vereinbarung :=
     kosten := 600000, freigestellt := false, fortgezahltesEntgelt := 0 }
 
 /-- **Das Formular mit Mängeln:** Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine
-    Angestellte zum 1. März 2026 an; ein Formular mit vierzehn Klauseln, acht davon mangelhaft. -/
+    Angestellte zum 1. März 2026 an; ein Formular mit neun Klauseln mit Feld im Wert (Nummern 1 bis 3, 5 bis 8, 10 und 11;
+    die harmlosen Klauseln 4, 9, 12, 13 und 14 des ursprünglichen Formulars haben kein Feld), acht davon mangelhaft. -/
 def beispielVertrag : Vertrag :=
   { abschluss := ⟨2026, 2, 2⟩
     beginn := ⟨2026, 3, 1⟩
@@ -1534,6 +1537,15 @@ def beispielVertrag : Vertrag :=
     verfallMonate := some 2
     dienstzettel := dienstzettelFormular
     nummern := formularNummern }
+
+/-- Eine Monatszahl mit richtiger Einzahl oder Mehrzahl („1 Monat“, „24 Monate“). -/
+def monateText (n : Nat) : String := s!"{n} {if n == 1 then "Monat" else "Monate"}"
+
+/-- Eine Frist als Text für den Dokumenttext, mit richtiger Einzahl („1 Woche“, „1 Monat“); der Prüfbericht verwendet
+    `fristDauerText` unverändert. -/
+def fristDauerFormText : FristDauer → String
+  | .wochen n => s!"{n} {if n == 1 then "Woche" else "Wochen"}"
+  | .monate n => monateText n
 
 /-- Ein Datum mit ausgeschriebenem Monat (österreichisch „4. Jänner 2016“, „2. Februar 2026“). -/
 def datumTextLang (d : Datum) : String :=
@@ -1594,7 +1606,7 @@ def formularText (titel : String) (v : Vertrag) : String :=
   let probeText :=
     match v.probezeitMonate with
     | none => "keine Probezeit vereinbart."
-    | some m => s!"{m} {if m == 1 then "Monat" else "Monate"} (beiderseits jederzeit lösbar)."
+    | some m => s!"{monateText m} (beiderseits jederzeit lösbar)."
   let kuendErschw :=
     if v.erschwerungAnKuendigung then "kündigt die Arbeitnehmerin, ist die Kündigung wirtschaftlich erschwert (Vertragsstrafe/Kautionsverfall)."
     else "keine wirtschaftliche Erschwerung der Arbeitnehmerkündigung."
@@ -1606,12 +1618,12 @@ def formularText (titel : String) (v : Vertrag) : String :=
         let status := match konkurrenzStatus v with
           | .offen => " (Prüfstatus: offen)"
           | _ => ""
-        s!"{k.dauerMonate} Monate nach Ende des Arbeitsverhältnisses, im Geschäftszweig ({if k.imGeschaeftszweig then "ja" else "nein"}), unbillige Erschwerung ({wertungText k.unbilligeErschwerung}), {strafe}{status}."
+        s!"{monateText k.dauerMonate} nach Ende des Arbeitsverhältnisses, im Geschäftszweig ({if k.imGeschaeftszweig then "ja" else "nein"}), unbillige Erschwerung ({wertungText k.unbilligeErschwerung}), {strafe}{status}."
   let ausbText :=
     match v.ausbildung with
     | none => "keine Ausbildungskostenrückersatzklausel vereinbart."
     | some a =>
-        s!"Kosten {euro a.kosten}, Bindung {a.bindungMonate} Monate (schriftlich: {if a.schriftlich then "ja" else "nein"}, vor Ausbildung mit Höhe: {if a.vorAusbildungMitHoehe then "ja" else "nein"}, Ausbildungskosten: {if a.ausbildungskosten then "ja" else "nein"}, minderjährig: {if a.minderjaehrig then "ja" else "nein"}, Zustimmung Vertreter: {if a.zustimmungVertreter then "ja" else "nein"}, aliquot: {if a.aliquotVereinbart then "ja" else "nein"}, besonderer Fall: {if a.besondererFall then "ja" else "nein"}, freigestellt: {if a.freigestellt then "ja" else "nein"}, fortgezahltes Entgelt {euro a.fortgezahltesEntgelt})."
+        s!"Kosten {euro a.kosten}, Bindung {monateText a.bindungMonate} (schriftlich: {if a.schriftlich then "ja" else "nein"}, vor Ausbildung mit Höhe: {if a.vorAusbildungMitHoehe then "ja" else "nein"}, Ausbildungskosten: {if a.ausbildungskosten then "ja" else "nein"}, minderjährig: {if a.minderjaehrig then "ja" else "nein"}, Zustimmung Vertreter: {if a.zustimmungVertreter then "ja" else "nein"}, aliquot: {if a.aliquotVereinbart then "ja" else "nein"}, besonderer Fall: {if a.besondererFall then "ja" else "nein"}, freigestellt: {if a.freigestellt then "ja" else "nein"}, fortgezahltes Entgelt {euro a.fortgezahltesEntgelt})."
   let grundgehaltText :=
     match v.grundgehaltCent with
     | some g => s!"Grundgehalt betragsmäßig ausgewiesen: {euro g}"
@@ -1622,7 +1634,7 @@ def formularText (titel : String) (v : Vertrag) : String :=
     match v.verfallMonate with
     | none => "keine Verfallsklausel vereinbart (gesetzliche Verjährung gilt)."
     | some m =>
-        s!"{m} {if m == 1 then "Monat" else "Monate"} (Prüferschwelle {v.wertungen.verfallSchwelleMonate} Monate, sachlicher Grund: {if v.wertungen.verfallSachlich then "ja" else "nein"})."
+        s!"{monateText m} (Prüferschwelle {monateText v.wertungen.verfallSchwelleMonate}, sachlicher Grund: {if v.wertungen.verfallSachlich then "ja" else "nein"})."
   let dzFehlen := dienstzettelMaengel (dienstzettelP4 v)
   let dzText :=
     if dzFehlen.isEmpty then "alle Pflichtangaben nach § 2 AVRAG vorhanden."
@@ -1633,7 +1645,7 @@ def formularText (titel : String) (v : Vertrag) : String :=
     [s!"ARBEITSVERTRAG ({titel}, am {datumTextLang v.abschluss})",
      s!"1. Parteien: Arbeitgeberin und {artText} (minderjährig bei Abschluss: {if v.minderjaehrig then "ja" else "nein"}); Beginn {datumTextLang v.beginn}, {befrText}, {v.wochenstunden} Wochenstunden.",
      s!"2. Probezeit: {probeText}",
-     s!"3. Kündigung: Arbeitgeberin {fristDauerText v.agFrist} zum {terminText v.agTermin}, Arbeitnehmerin {fristDauerText v.anFrist}; {kuendErschw}",
+     s!"3. Kündigung: Arbeitgeberin {fristDauerFormText v.agFrist} zum {terminText v.agTermin}, Arbeitnehmerin {fristDauerFormText v.anFrist}; {kuendErschw}",
      s!"5. Konkurrenz: {konkText}",
      s!"6. Ausbildung: {ausbText}",
      s!"7. Entgelt: {euro v.entgeltCent} brutto ({euro v.nettoCent} netto) im Monat; {allInText}; {grundgehaltText}.",
@@ -1729,8 +1741,8 @@ theorem muster_ohne_befund :
     maengel musterVertrag = [] ∧ maengel { musterVertrag with art := .arbeiter } = [] := by
   decide
 
-/-- Der Beispielvertrag hat genau diese fünfzehn Mängel, aus acht der vierzehn Klauseln des Formulars und aus dem
-    Dienstzettel (der Dienstzettel ist keine Klausel des Formulars). -/
+/-- Der Beispielvertrag hat genau diese fünfzehn Mängel, aus acht der neun Klauseln des Formulars (mit Feld im Wert) und
+    aus dem Dienstzettel (der Dienstzettel ist keine Klausel des Formulars). -/
 theorem beispiel_maengel :
     maengel beispielVertrag =
       [.probezeitZuLang, .kuendigungsfristAG, .kuendigungsfristAN, .kuendigungErschwert, .konkurrenzUeberEinJahr,
@@ -1808,12 +1820,18 @@ theorem beispiel_befunde : (befunde beispielVertrag).map (·.mangel) = maengel b
 -- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
 -- die Zweige von `formularText` im Schnappschuss fest.
 #eval IO.println (zusatzText "Mustervertrag Nordlicht Handels GmbH (zulässig)" musterVertrag)
-#eval IO.println (zusatzText "Beispielvertrag, Abschluss am 28. Dezember 2015 (Beginn 4. Jänner 2016)" beispielAlt)
+#eval IO.println (zusatzText "Beispielvertrag, alte Rechtslage (Beginn 4. Jänner 2016)" beispielAlt)
 #eval IO.println (zusatzText "Arbeiterin, Kettenbefristung, offene Konkurrenzklausel, ohne Ausbildung/Probezeit/Verfall"
   { musterVertrag with
       art := .arbeiter, befristetBis := some ⟨2027, 2, 28⟩, anzahlBefristungen := 3,
       probezeitMonate := none,
       konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, unbilligeErschwerung := .offen },
       ausbildung := none, verfallMonate := none })
+#eval IO.println (zusatzText "Minderjährige, Kündigungstermin Quartalsende, Ausbildung mit Zustimmung der Vertreter"
+  { musterVertrag with
+      minderjaehrig := true, agTermin := .quartalsende, agFrist := .wochen 1, anFrist := .monate 1,
+      probezeitMonate := some 1, konkurrenz := none,
+      ausbildung := some { ausbildungFormular with
+        minderjaehrig := true, zustimmungVertreter := true, aliquotVereinbart := true, bindungMonate := 1 } })
 
 end AustrianLawLean.Pruefungen.Arbeitsvertragscheck
