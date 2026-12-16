@@ -15,13 +15,13 @@ open Energieabgaben.Gemeinsam
 open KohleAbgG.Abgabe
 open KohleAbgG.AbgabeAllaussagen
 
-/-- **Frage:** Ich liefere oder verbrauche als Abgabenschuldner (Lieferer, § 1 Abs 1 Z 1, oder verbrauchender Kohlehändler oder -erzeuger, Z 2; § 4) im Monat insgesamt nur 900 kg Kohle. Muss die Abgabe dafür entrichtet werden?
+/-- **Frage:** Ich liefere oder verbrauche als Abgabenschuldner nach § 4 (im Fall des § 1 Abs 1 Z 1 der Lieferer, im Fall der Z 2 derjenige, der die Kohle verbraucht) im Monat insgesamt nur 900 kg Kohle. Muss die Abgabe dafür entrichtet werden?
     **Antwort:** Nein, nach der Lesart je Kalendermonat (`KohleAbgG.Abgabe`, Annahme 4; offen, falls der Jahresausgleich ihn erfasst): 900 kg sind 45 Euro, und Beträge
-    unter 50 Euro sind nicht zu entrichten (§ 6 Abs 1 Satz 2 KohleAbgG). Ab 1 000 kg im Monat ist der volle Betrag zu entrichten. Maßgeblich ist die Menge des Schuldners insgesamt im Kalendermonat (§ 6 Abs 1: „die im Kalendermonat gelieferte oder verbrauchte Menge“), nicht die Menge, die ein einzelner Empfänger bekommt: Ein Haushalt mit 900 kg schuldet die Abgabe nicht, ein Lieferer, der an ihn und an andere im Monat 5 000 kg liefert, schon (270 Euro bei 5 400 kg). Ob der
+    unter 50 Euro sind nicht zu entrichten (§ 6 Abs 1 Satz 2 KohleAbgG). Ab 1 000 kg im Monat ist der volle Betrag zu entrichten. Maßgeblich ist die Menge des Schuldners insgesamt im Kalendermonat (§ 6 Abs 1: „die im Kalendermonat gelieferte oder verbrauchte Menge“), nicht die Menge, die ein einzelner Empfänger bekommt (der Empfänger einer Lieferung ist nicht Abgabenschuldner, § 4): Liefert ein Lieferer einem Haushalt 900 kg und anderen im selben Monat 5 000 kg, ist die Abgabe für alle 5 900 kg zu entrichten (295 Euro). Ob der
     Jahresausgleich (§ 6 Abs 2) den Betrag wieder erfasst, sagt der Wortlaut nicht (offen). -/
 theorem frage_neunhundert_kilo :
     inCentGerundet (abgabe 900) = 4500 ∧ zuEntrichten (inCentGerundet (abgabe 900)) = 0 ∧
-    zuEntrichten (inCentGerundet (abgabe 1000)) = 5000 := by
+    zuEntrichten (inCentGerundet (abgabe 1000)) = 5000 ∧ zuEntrichten (inCentGerundet (abgabe (900 + 5000))) = 29500 := by
   decide
 
 /-- **Frage:** Kommt es bei der Kohleabgabe wegen der Rundung auf Cent darauf an, wie die Menge auf Lieferungen verteilt ist?

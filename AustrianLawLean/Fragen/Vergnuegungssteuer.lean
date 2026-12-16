@@ -11,9 +11,9 @@ namespace AustrianLawLean.Fragen.Vergnuegungssteuer
 
 open GemeindeAbg.Vergnuegungssteuer GemeindeAbg.VergnuegungssteuerAllaussagen
 
-/-- **Frage:** Wir geben für eine Veranstaltung in Salzburg, für die die Freikartenregel gilt (§ 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2, nicht für alle; das Modell prüft das nicht), mehr Karten aus (20 statt 19). Kann dadurch weniger Karten in die Bemessung der Kartensteuer kommen?
+/-- **Frage:** Wir geben für eine Veranstaltung in Salzburg, für die die Freikartenregel gilt (§ 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2, nicht für alle; das Modell prüft das nicht), mehr Karten aus (20 statt 19). Können dadurch weniger Karten in die Bemessung der Kartensteuer kommen?
 **Antwort:** Ja. Im Modell (Salzburg § 9 Abs 2 Vergnügungssteuergesetz 1998: Freikarten bis zu bestimmten Hundertteilen der ausgegebenen Karten, sonstige höchstens 50 Stück) sind es bei 5 Berufs- und 1 sonstigen
-Freikarte 15 Karten bei 19 ausgegebenen und 14 bei 20, weil die Obergrenzen mit der Zahl der Karten steigen: Bei 19 Karten sind höchstens 4 Berufs-Freikarten außer Betracht, die fünfte wird besteuert, bei 20 Karten sind es 5. Beim Schritt auf eine Karte mehr beträgt der Rückgang höchstens eine Karte (für mehrere zusätzliche Karten folgt das durch Induktion, ist aber nicht bewiesen).
+Freikarte 15 Karten bei 19 ausgegebenen und 14 bei 20, weil beide Obergrenzen mit der Zahl der Karten steigen: Bei 19 Karten sind höchstens 4 Berufs-Freikarten (25 %) und keine sonstige (5 % von 19, abgerundet 0) außer Betracht, bei 20 Karten 5 und 1. Eine Karte mehr ausgegeben, zwei Karten mehr außer Betracht. Beim Schritt auf eine Karte mehr beträgt der Rückgang höchstens eine Karte (für mehrere zusätzliche Karten folgt das durch Induktion, ist aber nicht bewiesen).
 Annahme: Die Zahl der tatsächlich vergebenen Freikarten bleibt gleich. -/
 theorem frage_mehr_karten_weniger_bemessung :
     kartenInBemessung .salzburg 19 5 1 = some 15 ∧ kartenInBemessung .salzburg 20 5 1 = some 14 ∧

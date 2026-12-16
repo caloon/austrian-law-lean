@@ -89,7 +89,7 @@ theorem frage_salzburg_untergrenze :
 
 open TourismusAbg.Naechtigungsabgabe in
 /-- **Frage:** Zwei Erwachsene und ein achtjähriges Kind übernachten im Februar 2027 drei Nächte in einer Pension in Tirol (Annahme: kein Hauptwohnsitz in der Gemeinde, kein Befreiungsgrund). Zahlen sie insgesamt mehr als 15 Euro Aufenthaltsabgabe?
-    **Antwort:** Ja: 15,60 Euro. Das Kind ist befreit (Lesart des Modells: bis zum Ende des Kalenderjahres der Vollendung des 15. Lebensjahres), die zwei Erwachsenen zahlen je Nacht 2,60 Euro (Betrag im Gesetz, ohne Verordnung für das Gebiet des Tourismusverbandes; welche Verordnung gilt, wurde nicht gelesen; hebt die Verordnung des Verbands den Satz an, bis höchstens 5 Euro, ist der Betrag höher, die Antwort „mehr als 15 Euro“ bliebe wahr).
+    **Antwort:** Ja: 15,60 Euro. Das Kind ist befreit (Tirol: bis zum Ende des Kalenderjahres, in dem das 15. Lebensjahr vollendet wird), die zwei Erwachsenen zahlen je Nacht 2,60 Euro (Betrag im Gesetz, ohne Verordnung für das Gebiet des Tourismusverbandes; welche Verordnung gilt, wurde nicht gelesen; hebt eine Verordnung der Landesregierung für das Gebiet des Tourismusverbandes (§ 6 Abs 2) den Satz an, bis höchstens 5 Euro, ist der Betrag höher, die Antwort „mehr als 15 Euro“ bliebe wahr).
     Die Abgabe für drei Nächte ist das Dreifache der Abgabe für eine Nacht (`TourismusAbg.NaechtigungsabgabeAllaussagen.summe_linear_in_naechten`). -/
 theorem frage_tirol_familie :
     summe .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ 3

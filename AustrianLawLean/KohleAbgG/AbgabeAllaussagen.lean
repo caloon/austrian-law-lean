@@ -19,8 +19,8 @@ entrichteten Beträge von der tatsächlichen Jahresabgabenschuld auszugleichen.�
 * **Die Abgabe ist über Teilmengen additiv** (`abgabe_add`): Die Abgabe ist in der Menge additiv (Linearität in kg und Cent), die Rundung
   ändert dabei nichts; das ist eine Aussage über die Arithmetik, nicht über ein Zusammenrechnungsrecht (Bemessungsgrundlage ist die gelieferte oder verbrauchte Menge in kg, § 5 Abs 1; der Kalendermonat als Zeitraum ist § 6 Abs 1 Satz 1).
 * **Die Schwelle liegt bei 1 000 kg im Monat** (`zuEntrichten_abgabe_null_gdw`): Bei der **Lesart** der Bagatellgrenze je Kalendermonat (`Abgabe`,
-  Annahme 4) ist die Abgabe eines Monats genau dann nicht zu entrichten, wenn der Abgabenschuldner (Lieferer, § 1 Abs 1 Z 1, oder verbrauchender Kohlehändler oder -erzeuger, Z 2; § 4) im Kalendermonat insgesamt weniger als 1 000 kg geliefert oder verbraucht hat
-  (999 kg sind 49,95 Euro, 1 000 kg sind 50 Euro). Die Menge je Empfänger ist nicht maßgeblich: Ein Lieferer mit 900 kg an einen Haushalt und 5 000 kg an andere schuldet für alle 5 900 kg.
+  Annahme 4) ist die Abgabe eines Monats genau dann nicht zu entrichten, wenn der Abgabenschuldner nach § 4 (im Fall des § 1 Abs 1 Z 1 der Lieferer, im Fall der Z 2 derjenige, der die Kohle verbraucht) im Kalendermonat insgesamt weniger als 1 000 kg geliefert oder verbraucht hat
+  (999 kg sind 49,95 Euro, 1 000 kg sind 50 Euro). Die Menge je Empfänger ist nicht maßgeblich: Ein Lieferer mit 900 kg an einen Haushalt und 5 000 kg an andere im selben Monat schuldet für alle 5 900 kg (295 Euro).
 * **Die Grenze fordert nie mehr als die Abgabe und lässt je Monat höchstens 4 999 Cent entfallen (Kohle: 4 995)** (`zuEntrichten_le`, `zuEntrichten_monoton`, `Abgabe.zuEntrichten_null_oder_voll`): Der entrichtete Betrag
   ist nie größer als die Abgabe und wächst mit ihr; für beliebige Cent-Beträge fallen höchstens 4 999 Cent aus (`ausfall_hoechstens`), bei der Kohleabgabe
   höchstens 4 995 Cent (`ausfall_kohle_hoechstens`; die Abgabe ist ein Vielfaches von 5 Cent, die Schranke gilt bei 999 kg scharf).
