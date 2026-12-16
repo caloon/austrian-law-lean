@@ -389,10 +389,13 @@ import AustrianLawLean.ApothekenG.Konzession
 import AustrianLawLean.APSG.Fristen
 import AustrianLawLean.APSG.Kuendigungsschutz
 import AustrianLawLean.ArbVG.Betriebsrat
+import AustrianLawLean.ArbVG.BetriebsratAllaussagen
 import AustrianLawLean.ArbVG.Betriebsratsschutz
+import AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
+import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.Wahlrecht
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
@@ -529,6 +532,7 @@ import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
+import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
 import AustrianLawLean.BKUVG.Angehoerige
@@ -1025,6 +1029,7 @@ import AustrianLawLean.Faelle.Zivildienst
 import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
+import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
@@ -1108,8 +1113,10 @@ import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
+import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
+import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
@@ -1191,6 +1198,7 @@ import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
+import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -1203,6 +1211,7 @@ import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.Landesabgaben1
@@ -1233,6 +1242,7 @@ import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
 import AustrianLawLean.Fragen.ParteienMeldung
@@ -1529,6 +1539,7 @@ import AustrianLawLean.KflG.Konzession
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
+import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KHVG.Direktanspruch
@@ -1728,6 +1739,7 @@ import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
+import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NVG.Beitrag
@@ -1754,6 +1766,7 @@ import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
 import AustrianLawLean.OTPG.Verstorbene
 import AustrianLawLean.PakStG.Steuer
+import AustrianLawLean.PakStG.SteuerAllaussagen
 import AustrianLawLean.PakStG.Verfahren
 import AustrianLawLean.PartG.Foerderung
 import AustrianLawLean.PartG.Meldung

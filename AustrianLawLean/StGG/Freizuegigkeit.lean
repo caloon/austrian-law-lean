@@ -172,8 +172,8 @@ structure Fall where
   eingriff : Bool
   /-- Gilt die Einschränkung nur für bestimmte Gebiete (Tatsache; Art 2 Abs 4)? -/
   gebietsbezogen : Bool
-  /-- Das Ziel nach Art 2 Abs 3 oder 4, auf das sich die Maßnahme stützt (`none`: keines genannt). -/
-  ziel : Option Art2Ziel := none
+  /-- Das Ziel nach Art 2 Abs 3 oder 4, auf das sich die Maßnahme stützt (`none`: keines genannt; Pflichtfeld). -/
+  ziel : Option Art2Ziel
   /-- Ist die Bewegung, der Aufenthalt, der Wohnsitz oder die Ausreise überhaupt betroffen? -/
   schutzbereich : Wertung := .offen
   /-- Hält sich die Person rechtmäßig im Hoheitsgebiet auf (Art 2 Abs 1 des 4. ZP)? -/

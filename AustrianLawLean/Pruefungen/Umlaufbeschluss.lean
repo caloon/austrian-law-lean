@@ -447,16 +447,127 @@ theorem beispiel_uebrige_maengel :
       .anfechtbar [.stimmrechtMissachtet, .keineUebersendung, .tagDesAnschlagsFehlt] := by
   decide
 
-/-- Der Umlaufbeschluss als Text, wie ihn die Wohnungseigentümer lesen. -/
-def formularText : String :=
+/-- Ein Tag mit ausgeschriebenem Monat, österreichisch „10. Februar 2027“ (der Bericht oben schreibt dagegen
+    „10. 2. 2027“, `tagText`). Eine ungültige Monatsnummer bleibt eine Zahl. -/
+def tagTextLang (t : Tag) : String :=
+  let monate := ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+    "November", "Dezember"]
+  let monat := if 1 ≤ t.monat then (monate[t.monat - 1]?).getD (toString t.monat) else toString t.monat
+  s!"{t.tag}. {monat} {t.jahr}"
+
+/-- Die Art einer Vertretung, so wie `Vertretung.wirksam` (§ 24 Abs 2 Satz 2) sie unterscheidet; der Text des
+    Dokuments leitet sich daraus ab. -/
+inductive VertretungsArt where
+  /-- schriftliche Vollmacht, höchstens drei Jahre alt -/
+  | vollmacht
+  /-- Vorsorgevollmacht oder Erwachsenenvertretung -/
+  | vorsorge
+  /-- Vollmacht zu alt, aber vom Eigentümer nachträglich genehmigt -/
+  | zuAltGenehmigt
+  /-- Vollmacht zu alt und nicht nachträglich genehmigt -/
+  | zuAltNichtGenehmigt
+  /-- ohne schriftliche Vollmacht, aber nachträglich genehmigt -/
+  | ohneGenehmigt
+  /-- ohne schriftliche Vollmacht und nicht nachträglich genehmigt -/
+  | ohneNichtGenehmigt
+  deriving DecidableEq, Repr
+
+/-- Die Art in der Reihenfolge, in der `Vertretung.wirksam` prüft: erst die Vollmacht allein (dieselbe Funktion
+    `vertretungWirksam` mit den übrigen Gründen auf `false`), dann Vorsorgevollmacht oder Erwachsenenvertretung, dann die
+    nachträgliche Genehmigung. -/
+def Vertretung.art (v : Vertretung) : VertretungsArt :=
+  if vertretungWirksam v.schriftlicheVollmacht v.vollmachtAlterMonate false false then .vollmacht
+  else if v.vorsorgeOderErwachsenenvertretung then .vorsorge
+  else if v.schriftlicheVollmacht then (if v.nachtraeglichGenehmigt then .zuAltGenehmigt else .zuAltNichtGenehmigt)
+  else if v.nachtraeglichGenehmigt then .ohneGenehmigt else .ohneNichtGenehmigt
+
+/-- Ob eine Vertretung dieser Art nach § 24 Abs 2 Satz 2 wirksam ist. -/
+def VertretungsArt.wirksam : VertretungsArt → Bool
+  | .vollmacht | .vorsorge | .zuAltGenehmigt | .ohneGenehmigt => true
+  | .zuAltNichtGenehmigt | .ohneNichtGenehmigt => false
+
+/-- Der Text sagt über jede Vertretung dasselbe wie `Vertretung.wirksam`: Die Art ist genau dann wirksam, wenn die
+    Vertretung es ist. -/
+theorem Vertretung.art_wirksam (v : Vertretung) : v.art.wirksam = v.wirksam := by
+  obtain ⟨a, n, b, c⟩ := v
+  by_cases h : n ≤ 36 <;> cases a <;> cases b <;> cases c <;>
+    simp [Vertretung.art, Vertretung.wirksam, VertretungsArt.wirksam, vertretungWirksam, h]
+
+/-- Alle Arten, in der Reihenfolge des Textes. -/
+def VertretungsArt.alle : List VertretungsArt :=
+  [.vollmacht, .vorsorge, .zuAltGenehmigt, .zuAltNichtGenehmigt, .ohneGenehmigt, .ohneNichtGenehmigt]
+
+/-- Jede Vertretung hat eine Art in `VertretungsArt.alle`; im Text fällt also keine Vertretung weg. -/
+theorem Vertretung.art_mem_alle (v : Vertretung) : v.art ∈ VertretungsArt.alle := by
+  cases h : v.art <;> simp [VertretungsArt.alle]
+
+/-- Die Beschreibung einer Vertretung dieser Art, wie sie hinter „abgegeben“ im Text steht. -/
+def VertretungsArt.text : VertretungsArt → String
+  | .vollmacht => "mit schriftlicher Vollmacht abgegeben"
+  | .vorsorge => "mit Vorsorgevollmacht oder Erwachsenenvertretung abgegeben"
+  | .zuAltGenehmigt => "mit einer mehr als drei Jahre alten schriftlichen Vollmacht abgegeben und vom Eigentümer nachträglich genehmigt"
+  | .zuAltNichtGenehmigt => "mit einer mehr als drei Jahre alten schriftlichen Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt"
+  | .ohneGenehmigt => "ohne schriftliche Vollmacht abgegeben und vom Eigentümer nachträglich genehmigt"
+  | .ohneNichtGenehmigt => "ohne schriftliche Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt"
+
+/-- Ein Satz über alle Vertretungen einer Art (Einzahl bei einer, sonst Mehrzahl mit Anzahl); leer, wenn es keine gibt. -/
+def vertretungsSatz (vs : List Vertretung) (a : VertretungsArt) : String :=
+  match (vs.filter fun v => v.art == a).length with
+  | 0 => ""
+  | 1 => s!" Eine Stimme wurde durch eine Vertreterin {a.text}."
+  | n => s!" {n} Stimmen wurden durch Vertreterinnen {a.text}."
+
+/-- Ja-Satz oder Nein-Satz je nach Feld. -/
+def janein (b : Bool) (ja nein : String) : String := if b then ja else nein
+
+/-- Der Umlaufbeschluss als Text, erzeugt direkt aus den Feldern des geprüften `UmlaufEntwurf`
+    (kein Auseinanderlaufen zwischen Dokumenttext und Lean-Wert, Issue #903). Jedes Feld, das `pruefe` liest,
+    kommt als Satz vor; die Vertretungen werden nach ihrer Art (`Vertretung.art`, gleich wirksam wie
+    `Vertretung.wirksam`) und mit ihrer Anzahl genannt. -/
+def formularText (e : UmlaufEntwurf) : String :=
+  let vorschlagText :=
+    janein e.informationMehrheitsregeln
+      " Der Vorschlag enthält die Information über die gesetzlichen Regelungen über die Stimmenmehrheit."
+      " Der Vorschlag enthält keine Information über die gesetzlichen Regelungen über die Stimmenmehrheit." ++
+    janein e.hinweisSchweigenVerhindertNicht
+      " Der Vorschlag enthält den Hinweis, dass auch ein mehrheitliches Unterbleiben der Stimmabgabe eine wirksame Beschlussfassung nicht jedenfalls verhindert."
+      " Der Vorschlag enthält keinen Hinweis, dass auch ein mehrheitliches Unterbleiben der Stimmabgabe eine wirksame Beschlussfassung nicht jedenfalls verhindert."
+  let uebrigeText := if e.ja + e.nein < e.gesamt then ", die übrigen nicht geantwortet" else ""
+  let vText := String.join (VertretungsArt.alle.map (vertretungsSatz e.vertretungen))
+  let abstimmungText :=
+    janein e.alleHabenGelegenheit
+      " Allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben."
+      " Nicht allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben." ++
+    janein e.stimmrechtBeachtet
+      " Ein Stimmrechtsausschluss in eigener Sache (§ 24 Abs 3 WEG) wurde beachtet."
+      " Ein Stimmrechtsausschluss in eigener Sache (§ 24 Abs 3 WEG) wurde missachtet."
+  let anschlagText :=
+    match e.anschlag with
+    | some a => s!"Der Beschluss wurde am {tagTextLang a} im Haus angeschlagen"
+    | none => "Der Beschluss wurde nicht im Haus angeschlagen"
+  let uebersandtText :=
+    janein e.uebersandt "und allen Eigentümern übersandt." "und nicht allen Eigentümern übersandt."
+  let bekanntmachungText :=
+    janein e.hinweisAnschlagMassgeblich
+      " Der Beschluss enthält den Hinweis, dass der Anschlag für den Beginn der Anfechtungsfrist maßgeblich ist."
+      " Der Beschluss enthält keinen Hinweis, dass der Anschlag für den Beginn der Anfechtungsfrist maßgeblich ist." ++
+    janein e.tagDesAnschlagsGenannt " Er nennt den Tag des Anschlags." " Er nennt den Tag des Anschlags nicht."
+  let fristText :=
+    match e.fristendeGenannt with
+    | some f => s!"Der Beschluss kann bis {tagTextLang f} angefochten werden."
+    | none => "Ein Ende der Anfechtungsfrist ist nicht genannt."
   String.intercalate "\n"
     ["UMLAUFBESCHLUSS (erfundener Entwurf der Eigentümergemeinschaft Mustergasse 12, 1010 Wien)",
-     "1. Vorschlag: Der Rücklagenbeitrag wird auf 1,15 Euro je Quadratmeter Nutzfläche und Monat erhöht. Bitte ankreuzen: Ja / Nein.",
-     "2. Abstimmung: Von 1000 Anteilen haben 300 mit Ja und 100 mit Nein gestimmt, die übrigen nicht geantwortet. Eine Stimme wurde durch eine Vertreterin ohne schriftliche Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt.",
-     "3. Anschlag: Der Beschluss wurde am 10. Februar 2027 im Haus angeschlagen und allen Eigentümern übersandt.",
-     "4. Anfechtung: Der Beschluss kann bis 11. März 2027 angefochten werden."]
+     s!"1. Vorschlag: Der Rücklagenbeitrag wird auf 1,15 Euro je Quadratmeter Nutzfläche und Monat erhöht. Bitte ankreuzen: Ja / Nein.{vorschlagText}",
+     s!"2. Abstimmung: Von {e.gesamt} Anteilen haben {e.ja} mit Ja und {e.nein} mit Nein gestimmt{uebrigeText}.{vText}{abstimmungText}",
+     s!"3. Anschlag: {anschlagText} {uebersandtText}{bekanntmachungText}",
+     s!"4. Anfechtung: {fristText}"]
 
-#eval IO.println formularText
+/-- Ein Dokumenttext mit Überschrift für die Ausgabe, die nur der Schnappschuss prüft (nicht die Webseite). -/
+def zusatzText (titel : String) (e : UmlaufEntwurf) : String :=
+  s!"ZUSATZ-SCHNAPPSCHUSS: {titel}\n{formularText e}"
+
+#eval IO.println (formularText beispielEntwurf)
 #eval IO.println (bericht "Umlaufbeschluss mit Mängeln (beispielEntwurf)" beispielEntwurf)
 #eval IO.println (bericht "Muster-Umlaufbeschluss (musterUmlaufbeschluss, ordnungsgemäß)" musterUmlaufbeschluss)
 #eval IO.println (bericht "Einem Eigentümer wurde die Gelegenheit nicht gegeben"
@@ -465,5 +576,23 @@ def formularText : String :=
   { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none })
 #eval IO.println (bericht "Die übrigen Mängel: Stimmrecht, Übersendung und Tag des Anschlags"
   { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false, tagDesAnschlagsGenannt := false })
+
+-- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
+-- die Zweige von `formularText` im Schnappschuss fest.
+#eval IO.println (zusatzText "Muster-Umlaufbeschluss (ordnungsgemäß, zwei Vertretungen mit Vollmacht)" musterUmlaufbeschluss)
+#eval IO.println (zusatzText "Vertretungen aller Arten, alte Vollmacht"
+  { musterUmlaufbeschluss with
+      vertretungen :=
+        [{}, { vollmachtAlterMonate := 48 }, { vollmachtAlterMonate := 48, nachtraeglichGenehmigt := true },
+         { vollmachtAlterMonate := 48, nachtraeglichGenehmigt := true },
+         { schriftlicheVollmacht := false, vorsorgeOderErwachsenenvertretung := true },
+         { schriftlicheVollmacht := false, nachtraeglichGenehmigt := true },
+         { schriftlicheVollmacht := false }] })
+#eval IO.println (zusatzText "Alle Anteile abgegeben, jeder Hinweis fehlt, Gelegenheit und Stimmrecht verletzt, ohne Anschlag"
+  { musterUmlaufbeschluss with
+      ja := 700, nein := 300, vertretungen := [{ vollmachtAlterMonate := 40 }],
+      alleHabenGelegenheit := false, informationMehrheitsregeln := false, hinweisSchweigenVerhindertNicht := false,
+      stimmrechtBeachtet := false, anschlag := none, uebersandt := false, hinweisAnschlagMassgeblich := false,
+      tagDesAnschlagsGenannt := false, fristendeGenannt := none })
 
 end AustrianLawLean.Pruefungen.Umlaufbeschluss
