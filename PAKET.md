@@ -42,6 +42,8 @@ die Fragen.
      Für die Kernbestimmung jeder Datei (die, an der die Befunde hängen) einmal `ris.py judikatur`
      beim zuständigen Gericht abfragen (Steuer, Sozialversicherung, Verwaltung: `Vwgh`; Zivilrecht:
      `Justiz`). „Keine Rechtsprechung“ nur nach dieser Abfrage, mit Angabe, was abgefragt wurde.
+     Was nicht abgefragt ist (anderes Gericht, Treffer jenseits der ersten zehn), heißt „nicht abgefragt“, nie „keine“; null
+     Treffer heißen nur, dass unter dieser Abfrage nichts verzeichnet ist.
    * `## Befunde`: was die Formalisierung zeigt (mit Satznamen in Backticks).
    * `## Nicht modelliert`: ehrliche Liste.
    * Letzte Zeile des Kopfs: `Keine Rechtsauskunft. Siehe README.`
@@ -204,6 +206,11 @@ die Fragen.
   Bedingungen (etwa „nur mit Dreiviertelmehrheit im Vertrag“) gehören hinein.
 * **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab;
   oft hat der VwGH oder OGH die Frage schon entschieden.
+* **Lesart im Code entschieden.** Wo der Text oder die Rechtsprechung offen ist, gibt das Modell `.offen` oder
+  „nicht geregelt“, oder die Lesart wird eine Eingabe (Voreinstellung `.offen`); nie still eine Seite wählen
+  (AGENTS.md 3.2, „Offene Lesarten nicht im Code entscheiden“).
+* **Frist von Hand gerechnet.** Fristenden nur über `Grundlagen/Fristende.lean` und die vorhandenen Bausteine mit
+  Kalender; ein Beispiel mit Fristende auf einem Feiertag (etwa 8. Dezember) gehört dazu.
 * **Selbst hochgerechnete Beträge.** Einen valorisierten Betrag (Grenze mal Aufwertungszahl) nicht
   ableiten, sondern in der Kundmachung des Jahres suchen; fehlt er dort, ist die Aufwertung vielleicht
   ausgesetzt (AP 17: Geringfügigkeitsgrenze 2026). Gesetzesnummern nie aus dem Gedächtnis, sondern mit
@@ -214,6 +221,7 @@ Aus den Reviews der Steuer- und Abgabenmodule (Ring 11) kamen sechs Fehlerklasse
 
 * **Rundung.** Jeden Betrag für sich runden und dann abziehen ist nicht dasselbe wie die Differenz runden.
   Die Norm, die rundet, steht beim Rundungsschritt; die Richtung eines halben Cents prüfst du an einem Beispiel.
+  Sagt das Gesetz nichts zur Richtung, ist die gewählte Richtung eine gekennzeichnete Lesart (NoVA: Abrunden gegen § 204 BAO).
 * **Voreinstellung `true`.** Ein Feld mit Voreinstellung darf nie aus „nicht angegeben“ eine Befreiung, Erlaubnis
   oder Zulässigkeit machen. Im Zweifel keine Voreinstellung oder die strengere.
 * **„Nicht gefunden“ ist nicht „gibt es nicht“.** Ergibt die Suche im RIS keinen Satz, keine Verordnung oder
@@ -227,6 +235,48 @@ Aus den Reviews der Steuer- und Abgabenmodule (Ring 11) kamen sechs Fehlerklasse
   darf nicht auf frühere Stichtage durchschlagen.
 * **Sätze, die nur eine Definition entfalten** (`rfl`, oder sie folgen unmittelbar aus einer `def`), heißen im
   Docstring *ausgewiesen*, damit niemand sie für einen Befund über das Recht hält.
+  Sie stehen nicht als Schlüsselsatz in der Modultabelle und nicht im Befund.
+
+Aus den Reviews der Pakete vom 14. bis 16. Dezember 2026 (ABGB, StGB, ZPO, UGB, AVG, B-VG, EStG, AlVG, KBGG, BPGG, MRG,
+KSchG) kamen weitere Fehlerklassen, die in vielen Paketen wiederkehrten. Die Regeln dazu stehen in `AGENTS.md`, Abschnitt 3.2;
+hier die Liste zum Durchsehen vor dem Abgeben:
+
+* **Umkehrschluss.** Sagt der Text nichts, ist das Ergebnis `none`, `.offen` oder „nicht geregelt“, nie `false` oder `.nein`
+  (auch nicht die Ersatzzahl 0 für „nicht angegeben“). Ein Rechtssatz mit hinreichendem Grund ist kein Umkehrschluss.
+* **Bedingungswörter falsch gelesen.** „nur … wenn“ ist notwendig (erfüllt heißt noch nicht „ja“), „kann“ und „insbesondere“
+  sind keine Pflicht, „höchstens“ ist eine Grenze und keine feste Dauer, ein Verbot erlaubt nicht das Gegenteil.
+* **Bezug und Quantor.** Worauf bezieht sich „ein Viertel seiner Mitglieder“, „je Kind“, „wenn und soweit“? Bezugsgrößen
+  (Mitgliederzahl, Zahl der Kinder) sind Eingaben, nie feste Zahlen; ist der Bezug unklar, ist es eine offene Lesart.
+* **Voraussetzung oder Deckel vergessen.** Jede Voraussetzung der Stelle ist Eingabe oder ausgewiesene Annahme; das Ergebnis trägt
+  Deckel, Mindestbetrag und Ausnahme derselben Stelle. Eine Verweisnorm („gilt entsprechend“) übernimmt die Voraussetzungen
+  der Zielnorm. Eine Wertung je Merkmal, keine Sammelwertung.
+* **Scheinparameter.** Ein Parameter ohne Wirkung (`let _ := p`), eine Konstante oder Identität sind kein Modell; „unerheblich“
+  beweist ein Satz `f … true = f … false`. Ein Satz, der nur aus anderen folgt, braucht trotzdem seinen eigenen Beweis.
+* **Einheit zu grob.** Alter, Dauer und Abstände in Tagen oder Monaten, nicht in ganzen Jahren; sonst fehlt der Grenzfall
+  (16 Jahre 11 Monate).
+* **Fristrahmen und Fristbeginn.** Welches Verfahrensrecht verschiebt das Fristende (AVG, ZPO, ASVG, ABGB)? Rückwärts-, Höchst- und
+  Verjährungsfristen nicht still verschieben; maßgeblicher Tag nach dem Text (Zahlungstermin, nicht Vertragstag); „verlängert
+  sich“ verkürzt nie; die Zählweise (Jahrestag, Monatsende) ist eine Annahme.
+* **`@nicht-modelliert` trägt nicht.** Eine Rechenregel mit Zahlen, Frist oder Ausnahme ist modellierbar; `@key` nur an einer Stelle,
+  die der Code abbildet, und für jeden Satz der Stelle.
+* **Rechtssatz passt nicht auf die Fassung.** Er erging zu einer früheren Gliederung, nennt einen Absatz, den es nicht mehr gibt,
+  stammt von einem Gericht zweiter Instanz (`RW…`, `RL…`, `RG…`) oder ist ein Leitsatz; was darüber hinausgeht, ist **Analogie**.
+* **Materialien nicht gelesen.** Zitate und Inhaltsangaben aus ErläutRV oder Ausschussbericht nur nach dem Volltext, mit BlgNR,
+  Gesetzgebungsperiode und „Zu § …“; sonst „Materialien nicht gelesen“. „Die Materialien sagen nichts“ braucht den Volltext.
+* **Zitatform.** „…“ nur für Normwortlaut, »…« für wörtliche Rechtsprechung hinter RS-Nummer oder ECLI, ‚…‘ für alles andere
+  (Materialien, Überschriften, eigene Wörter).
+* **Name sagt mehr als der Beweis.** `…_gdw` für eine Implikation, „nie“ ohne Allquantor, „zulässig“ bei teilweise geprüften
+  Voraussetzungen, `rueckwirkung` für ein `ja`, das „keine Rückwirkung“ heißt. Ebenso Befundtitel und Fragen („immer“, „auch wenn“)
+  über einem einzelnen Zahlenbeispiel; dort steht „im Modell“ oder „zum Beispiel“, oder der Allsatz wird bewiesen.
+* **Neue Eingabe nicht verbunden.** Eine neue Eingabe oder Ausnahme muss in jede Funktion, jeden Satz und jede Frage ankommen, die davon
+  abhängen. Je Ausnahme drei Sätze: sie greift, sie greift nicht außerhalb ihres Gegenstands (Halten, nicht Parken), und
+  `offen` bleibt `offen`. Ein Satz, der ohne die Ausnahme „verboten“ behauptet, bekommt die Voraussetzung, das Ergebnis bleibt.
+* **Lesart oder Annahme als Gesetz ausgegeben.** Wo das Ergebnis zuerst gelesen wird (Docstring, Befund, Frage), steht die Lesart
+  dabei, nicht erst weiter unten, und eine Lesart heißt nicht „Wortlautlesart“, wenn der Text offen ist.
+* **Parameter in Code-Schrift in Prosa.** In Spannungs-, Befund- und Rechtsprechungstexten Parameter und Felder als Text schreiben
+  oder mit dem vollen Namen der Deklaration; sonst wertet der Links-Check sie als API-Namen.
+* **Mutationstest ohne Beleg.** Jeder Überlebende des Mutationstests (`tools/mutiere.py`) ist erklärt (gleichwertig,
+  gewollt wirkungslos mit Satz) oder durch einen Satz getötet; das Ergebnis steht im Modul, nicht nur in einer Datei außerhalb des Repos.
 
 ## Abschlussbericht an den Hauptagenten
 
