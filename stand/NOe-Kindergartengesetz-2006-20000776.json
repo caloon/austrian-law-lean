@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000776",
+  "indizes": [
+    "50 Schulen, Schülerheime und Kindergärten"
+  ],
   "normen": [
     {
       "kurz": "NÖ Kindergartengesetz 2006",

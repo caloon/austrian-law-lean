@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000365",
+  "indizes": [
+    "8240 Abfall, Müll"
+  ],
   "normen": [
     {
       "kurz": "Bgld. AWG 1993",

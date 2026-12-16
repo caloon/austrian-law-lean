@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000049",
+  "indizes": [
+    "10/30 Wohnbauförderung, Wohnungswesen"
+  ],
   "normen": [
     {
       "kurz": "WWFSG",

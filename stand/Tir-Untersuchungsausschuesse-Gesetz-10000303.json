@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000303",
+  "indizes": [
+    "0001 LVerfassung"
+  ],
   "normen": [
     {
       "kurz": "Tir. Untersuchungsausschüsse-Gesetz",

@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001005",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. BauPolG 1997",

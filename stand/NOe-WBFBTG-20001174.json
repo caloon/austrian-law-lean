@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001174",
+  "indizes": [
+    "83 Wohnbauförderung"
+  ],
   "normen": [
     {
       "kurz": "NÖ WBFBTG",

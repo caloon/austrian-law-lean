@@ -20,6 +20,11 @@ Stand-Abgleich mit stand.json (gesamt oder gezielt für einzelne Normen / Gerich
     python3 tools/ris.py stand --norm "ABGB § 367"
     python3 tools/ris.py stand --gericht Vwgh
 
+RIS-Indizes je Gesetz in stand/ (Kopffeld `indizes`, für die Sachgebiete der Webseite; Issue #1122):
+    python3 tools/ris.py indizes                # zeigt nur, was fehlt und was das RIS liefert
+    python3 tools/ris.py indizes --speichern    # trägt fehlende Indizes im Kopf der Gesetzesdateien nach (höchstens 1 Abfrage/s)
+    (neu angelegte Gesetze holen ihre Indizes bei `stand --hash-nachtragen` und `tools/integrieren.py` gleich mit)
+
 Neue Bundesgesetze und Novellen im BGBl (Arbeitspaket-Vorschläge):
     python3 tools/ris.py aenderungen --tage 30
     python3 tools/ris.py aenderungen --seit 2026-10-01 --teil alle --pakete
@@ -518,6 +523,96 @@ def hinweis_neubelegung(norm: dict, neu: dict) -> str | None:
     return None
 
 
+def indizes_aus_doc(doc: dict) -> list[str]:
+    """Extrahiert die RIS-Indizes (Feld `Indizes` in BrKons/LrKons) eines Dokuments ohne Duplikate."""
+    _, kons = meta(doc)
+    erg: list[str] = []
+    for x in liste(kons.get("Indizes")):
+        if isinstance(x, str):
+            s = re.sub(r"\s+", " ", x).strip()
+            if s and s not in erg:
+                erg.append(s)
+    return erg
+
+
+def indizes_abfragen(gesetzesnummer: str, land: str | None = None) -> list[str]:
+    """Fragt die RIS-Indizes eines Gesetzes mit genau einer API-Abfrage ab."""
+    ep, base = konsolidiert(land)
+    _, docs = abfrage(ep, {**base, "Gesetzesnummer": gesetzesnummer, "DokumenteProSeite": "Ten"})
+    passende = [d for d in docs if im_land(d, land)]
+    for d in passende:
+        idx = indizes_aus_doc(d)
+        if idx:
+            return idx
+    return []
+
+
+def indizes_befehl(pfad: str | None, speichern: bool, alle: bool = False, pause: float = 1.0) -> int:
+    """Fragt fehlende RIS-Indizes je Gesetz in `stand/` höflich ab und legt sie optional im Dateikopf ab.
+    Die Pause zwischen zwei Abfragen ist mindestens `hoeflich.STANDARD_PAUSE` (1 s); gesammelte Ergebnisse werden auch bei
+    Abbruch (Strg-C, `SystemExit`, Fehler) gespeichert."""
+    global _ABFRAGEN, PAUSE_SEKUNDEN
+    _ABFRAGEN = 0
+    _CLIENT.abfragen = 0
+    alte_pause = PAUSE_SEKUNDEN
+    PAUSE_SEKUNDEN = max(pause, hoeflich.STANDARD_PAUSE)
+    updates: dict[tuple, list[str]] = {}
+    try:
+        vorhanden = stand_daten.indizes(pfad)
+        ziele = sorted(
+            (g for g, v in vorhanden.items() if alle or v is None),
+            key=lambda g: (g[0] or "", g[1]),
+        )
+        if not ziele:
+            print("Alle Gesetze in stand/ haben bereits Indizes (mit --alle neu abfragen).")
+            return 0
+        print(f"Frage RIS-Indizes für {len(ziele)} Gesetze ab (Pause {PAUSE_SEKUNDEN:.1f} s)...", flush=True)
+        leer = 0
+        fehler = 0
+        for i, (land, nr) in enumerate(ziele, 1):
+            try:
+                idx = indizes_abfragen(nr, land)
+            except Exception as exc:
+                print(f"FEHLER {land or 'Bund'} {nr}: {exc}", file=sys.stderr, flush=True)
+                fehler += 1
+                continue
+            updates[(land, nr)] = idx
+            if not idx:
+                leer += 1
+                print(f"  [ohne Index] {land or 'Bund'} {nr}", flush=True)
+            if speichern and len(updates) >= 50:
+                stand_daten.setze_indizes(updates, pfad)
+                updates.clear()
+            if i % 25 == 0 or i == len(ziele):
+                print(f"  {i}/{len(ziele)} abgefragt ({_ABFRAGEN} RIS-Abfragen, {leer} ohne Index, {fehler} Fehler)", flush=True)
+        print(f"Fertig: {len(ziele) - fehler} Gesetze verarbeitet, {leer} ohne Index, {fehler} Fehler ({_ABFRAGEN} RIS-Abfragen).")
+        return 1 if fehler else 0
+    finally:
+        # auch bei Abbruch nichts verlieren: noch nicht gespeicherte Ergebnisse jetzt schreiben
+        if speichern and updates:
+            stand_daten.setze_indizes(updates, pfad)
+            print(f"{len(updates)} noch offene Ergebnisse gespeichert.", file=sys.stderr, flush=True)
+        PAUSE_SEKUNDEN = alte_pause
+
+
+def indizes_ergaenzen(pfad: str | None = None) -> bool:
+    """Holt die RIS-Indizes für alle Gesetze in `stand/`, deren Kopf noch keine hat (neu angelegte Gesetze), mit je einer
+    Abfrage und speichert sie. Ohne Netz oder bei RIS-Fehlern bricht das nichts ab: Es bleibt ein Hinweis, und das Gesetz
+    steht auf der Webseite unter „Ohne Zuordnung“, bis `python3 tools/ris.py indizes --speichern` läuft.
+    Gibt `True` zurück, wenn danach bei keinem Gesetz `indizes` fehlt."""
+    try:
+        if not any(v is None for v in stand_daten.indizes(pfad).values()):
+            return True
+        indizes_befehl(pfad, True)
+    except (Exception, SystemExit) as exc:   # kein Netz, RIS-Fehler, Abfragegrenze: Hinweis statt Abbruch
+        print(f"HINWEIS: RIS-Indizes konnten nicht geholt werden ({exc}).", file=sys.stderr)
+    fehlt = [g for g, v in stand_daten.indizes(pfad).items() if v is None]
+    if fehlt:
+        print(f"HINWEIS: {len(fehlt)} Gesetz(e) in stand/ ohne `indizes`; später `python3 tools/ris.py indizes --speichern` "
+              "(bis dahin steht das Gesetz auf der Webseite unter „Ohne Zuordnung“).", file=sys.stderr)
+    return not fehlt
+
+
 def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
     global _ABFRAGEN
     _ABFRAGEN = 0
@@ -700,7 +795,16 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
             # gesichtete Rechtsprechung vor dem neuen Stand wird nicht mehr gebraucht
             for j in cfg["judikatur"]:
                 j["gesichtet"] = [s for s in j.get("gesichtet", []) if s.split("@")[1] >= cfg["stand"]]
-        stand_daten.speichern(cfg, pfad)
+        neue_koepfe: dict[tuple, dict] = {}
+        vorh_indizes = stand_daten.indizes(pfad)
+        for key, docs in gesetz_cache.items():
+            if vorh_indizes.get(key) is None and docs:
+                for d in docs:
+                    idx = indizes_aus_doc(d)
+                    if idx:
+                        neue_koepfe[key] = {"indizes": idx}
+                        break
+        stand_daten.speichern(cfg, pfad, koepfe=neue_koepfe or None)
         print(f"Gespeichert in {pfad or 'stand/'}" + (f", Stand jetzt {cfg['stand']}." if not offen else "."))
     return 0
 
@@ -948,6 +1052,18 @@ def main(argv: list[str]) -> int:
         a = p.parse_args(argv[1:])
         return aenderungen(a.datei, a.seit, a.tage, a.teil, a.pakete, a.als_json)
 
+    if argv[:1] == ["indizes"]:
+        p = argparse.ArgumentParser(
+            prog="ris.py indizes",
+            description="Fragt RIS-Indizes je Gesetz in stand/ höflich ab und trägt sie im Dateikopf nach",
+        )
+        p.add_argument("--datei", default=None, help="Stand-Verzeichnis oder Repo-Wurzel (Standard: dieses Repo)")
+        p.add_argument("--speichern", action="store_true", help="Indizes in stand/*.json schreiben")
+        p.add_argument("--alle", action="store_true", help="alle Gesetze neu abfragen (sonst nur fehlende)")
+        p.add_argument("--pause", type=float, default=1.0, help="Sekunden zwischen zwei Abfragen (Standard 1.0)")
+        a = p.parse_args(argv[1:])
+        return indizes_befehl(a.datei, a.speichern, alle=a.alle, pause=a.pause)
+
     if argv[:1] == ["stand"]:
         p = argparse.ArgumentParser(
             prog="ris.py stand",
@@ -984,7 +1100,10 @@ def main(argv: list[str]) -> int:
             import gesamtfassung
             fn = gesamtfassung.hash_nachtragen if a.hash_nachtragen else gesamtfassung.hash_pruefen
             r = fn(a.datei, a.gesetz, a.datum, a.max_abfragen, a.pause)
-            return (1 if r["fehler"] else 0) if a.hash_nachtragen else r
+            if a.hash_nachtragen:
+                indizes_ergaenzen(a.datei)   # neu angelegte Gesetze bekommen ihre RIS-Indizes gleich mit (eine Abfrage je Gesetz)
+                return 1 if r["fehler"] else 0
+            return r
         if a.gesetz or a.datum:
             p.error("--gesetz und --datum gehören zu --hash-nachtragen oder --hash-pruefen")
         return stand(a.datei, a.speichern, normen=a.norm, gerichte=a.gericht)

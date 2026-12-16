@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000370",
+  "indizes": [
+    "90 Raumordnung"
+  ],
   "normen": [
     {
       "kurz": "Oö. ROG 1994",

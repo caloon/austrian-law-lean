@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001537",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
   "normen": [
     {
       "kurz": "Burgenländische Jagdkartenabgabenverordnung 2026",

@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000236",
+  "indizes": [
+    "9020 Landarbeitsordnung"
+  ],
   "normen": [
     {
       "kurz": "Tir. LAO 2000",

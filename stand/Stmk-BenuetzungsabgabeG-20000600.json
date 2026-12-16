@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000600",
+  "indizes": [
+    "3700 Benützungsabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. BenützungsabgabeG",

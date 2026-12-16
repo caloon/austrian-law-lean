@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001272",
+  "indizes": [
+    "3703 Lustbarkeitsabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk BA-VLT-ZuschlagsG",

@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000079",
+  "indizes": [
+    "3703 Lustbarkeitsabgabe, Vergnügungssteuer"
+  ],
   "normen": [
     {
       "kurz": "Bgld. LAG 1969",

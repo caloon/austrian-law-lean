@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000466",
+  "indizes": [
+    "60 Natur- und Landschaftsschutz"
+  ],
   "normen": [
     {
       "kurz": "Vbg. NatSchG",

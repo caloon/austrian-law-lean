@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001000",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. BauTG 2015",

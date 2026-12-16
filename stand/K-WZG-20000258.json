@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000258",
+  "indizes": [
+    "35 Landesabgaben"
+  ],
   "normen": [
     {
       "kurz": "K-WZG",

@@ -32,7 +32,7 @@ const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(
 <h1 id={anker(g.name)}>{g.name}</h1>
 <p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
 <p>{g.beschreibung}</p>
-<p class="kennzahl"><b>{wort(g.n)}</b> mit zusammen {zahl(g.dokumente)} Dokumenten im RIS (geltende Fassung, Stand {datum(g.stand)}){g.im_modell > 0 ? <>, davon {zahl(g.im_modell)} im Modell (sie stehen auch einzeln in der <a href={ziel('gesetze/alle.html')}>Liste aller Gesetze</a>)</> : <>, davon im Modell: 0</>}.</p>
+<p class="kennzahl"><b>{wort(g.n)}</b> mit zusammen {zahl(g.dokumente)} Dokumenten im RIS (geltende Fassung, Stand {datum(g.stand)}){g.im_modell > 0 ? <>, davon {zahl(g.im_modell)} im Modell (sie stehen auch einzeln in ihrem Sachgebiet, siehe die <a href={ziel('gesetze/alle.html')}>Übersicht der Sachgebiete</a>)</> : <>, davon im Modell: 0</>}.</p>
 <p><b>Regel der Gruppe:</b> {g.regel} Jeder Eintrag gehört höchstens einer Gruppe an (<a href="https://github.com/haraldschilly/austrian-law-lean/blob/main/site/gesetzesgruppen.json">site/gesetzesgruppen.json</a>). Die Zahlen auf der <a href={ziel('karte.html')}>Umfangskarte</a> ändern sich durch die Gruppe nicht.</p>
 {g.rechtsgrundlagen.length > 0 && <><p><b>Rechtsgrundlagen</b> (eigene Einträge, nicht Teil der Gruppe):</p>
 <ul>{g.rechtsgrundlagen.map((r) => <li><a class="ris" href={r.href}>{r.titel}</a></li>)}</ul></>}

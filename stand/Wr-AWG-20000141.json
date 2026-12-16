@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000141",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/20 Vorschriften betreffend Kommunalversorgungseinrichtungen"
+  ],
   "normen": [
     {
       "kurz": "Wr. AWG",

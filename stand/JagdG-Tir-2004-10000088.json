@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "10000088",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
   "normen": [
     {
       "kurz": "JagdG Tir 2004",

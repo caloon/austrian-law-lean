@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20001317",
+  "indizes": [
+    "20 Sicherheitsrecht"
+  ],
   "normen": [
     {
       "kurz": "Oö. HundehalteG 2024",

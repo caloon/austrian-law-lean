@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000069",
+  "indizes": [
+    "8000 Raumordnung"
+  ],
   "normen": [
     {
       "kurz": "StROG",

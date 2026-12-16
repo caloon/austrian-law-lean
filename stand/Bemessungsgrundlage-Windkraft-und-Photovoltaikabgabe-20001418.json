@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001418",
+  "indizes": [
+    "8000 Raumordnung"
+  ],
   "normen": [
     {
       "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",

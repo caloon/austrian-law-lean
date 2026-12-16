@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001036",
+  "indizes": [
+    "90 Landarbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ LAO",

@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000567",
+  "indizes": [
+    "72 Jagd und Fischerei"
+  ],
   "normen": [
     {
       "kurz": "JagdG Vlbg 1988",

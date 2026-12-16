@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001782",
+  "indizes": [
+    "3620 Kultur- und Sportförderungsabgabe"
+  ],
   "normen": [
     {
       "kurz": "StKSAG",

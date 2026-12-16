@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000080",
+  "indizes": [
+    "78 Landwirtschaftskammer"
+  ],
   "normen": [
     {
       "kurz": "Oö. Landwirtschaftskammergesetz 1967",

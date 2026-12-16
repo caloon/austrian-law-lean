@@ -1,5 +1,10 @@
 {
   "gesetzesnummer": "10004804",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht",
+    "32/02 Steuern vom Einkommen und Ertrag",
+    "32/04 Steuern vom Umsatz"
+  ],
   "normen": [
     {
       "kurz": "LVO",

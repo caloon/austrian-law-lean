@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000081",
+  "indizes": [
+    "3200 LUmlage"
+  ],
   "normen": [
     {
       "kurz": "Landesumlage, Einhebung, Gesetz",

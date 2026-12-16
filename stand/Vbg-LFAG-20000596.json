@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000596",
+  "indizes": [
+    "76 Land- und Forstarbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "Vbg. LFAG",

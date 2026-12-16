@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20001394",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
   "normen": [
     {
       "kurz": "Bgld. Landschaftsschutzabgabe-Neufestsetzung",

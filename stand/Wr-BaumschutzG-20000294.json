@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000294",
+  "indizes": [
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
   "normen": [
     {
       "kurz": "Wr. BaumschutzG",

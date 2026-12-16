@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000046",
+  "indizes": [
+    "3703 Lustbarkeitsabgabe"
+  ],
   "normen": [
     {
       "kurz": "Stmk. LAG 2003",
