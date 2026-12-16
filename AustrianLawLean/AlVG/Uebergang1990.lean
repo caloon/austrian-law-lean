@@ -1,0 +1,211 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AVG.Fristen
+
+/-!
+# Übergangsbestimmungen aus BGBl. Nr. 408/1990 (Art. 24 AlVG)
+
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, AlVG (Gesetzesnummer `10008407`): Art. 24 (`NOR12161615`).
+
+Zitate:
+* **Art. 24 AlVG (BGBl. Nr. 408/1990):**
+  * Art 24 Abs 1 Satz 1: „Die Art. I bis VIII und die Art. XI bis XXII treten mit 1. Juli 1990 in Kraft, soweit Abs. 3 nichts anderes bestimmt.“
+  * Art 24 Abs 3 Satz 1: „Ansprüche nach diesem Bundesgesetz haben nur Eltern, Adoptiv- oder Pflegeeltern, wenn das Kind nach dem 30. Juni 1990 geboren wurde.“
+  * Art 24 Abs 3 Satz 2: „Die Meldefristen für die Inanspruchnahme von Karenzurlauben oder von zu vereinbarenden Teilzeitbeschäftigungen verlängern sich nach Geburten, die zwischen dem 1. Juli 1990 und der Kundmachung dieses Bundesgesetzes erfolgen, um vier Wochen nach der Kundmachung dieses Bundesgesetzes.“
+  * Art 24 Abs 3 Satz 3: „Ansprüche von Eltern, Adoptiv- oder Pflegeeltern, deren Kind vor dem 1. Juli 1990 geboren wurde, richten sich nach den gesetzlichen Bestimmungen, die unmittelbar vor ihrer Änderung durch dieses Bundesgesetz gegolten haben.“
+  * Art 24 Abs 5 Satz 1: „Abs. 3 gilt nicht für die Anwendung“
+  * Art 24 Abs 5 Z 1: „des § 22 Abs. 4 des Gehaltsgesetzes 1956 auf Karenzurlaube nach § 75 a BDG 1979 und“
+  * Art 24 Abs 5 Z 2: „der §§ 76 und 81 der Bundesforste-Dienstordnung 1986 auf Karenzurlaube nach § 56 a der Bundesforste-Dienstordnung 1986.“
+  * Art 24 Abs 6 Satz 1: „Abs. 3 gilt für die Anwendung“
+  * Art 24 Abs 6 Z 1: „der §§ 35, 55 und 65 a des Vertragsbedienstetengesetzes 1948 nur hinsichtlich der Anspruchsfälle des § 35 Abs. 3 Z 3 und 4 des Vertragsbedienstetengesetzes 1948 und“
+  * Art 24 Abs 6 Z 2: „der §§ 67 und 95 c der Bundesforste-Dienstordnung 1986 nur hinsichtlich der Anspruchsfälle des § 67 Abs. 3 Z 3 und 4 der Bundesforste-Dienstordnung 1986.“
+  * Art 24 Abs 11: „Mit der Vollziehung des Art. XXI ist der Bundesminister für Arbeit und Soziales betraut.“
+  * Art 24 Abs 12: „Art. XXI Abs. 1 in der Fassung des Bundesgesetzes BGBl. Nr. 201/1996 tritt mit 1. Juli 1996 in Kraft.“
+  * Art 24 Abs 13: „Art. XXI tritt mit Ablauf des 31. Dezember 1997 außer Kraft.“
+  * Art 24 Abs 14: „Für die bis 31. Dezember 1997 eingebrachten Anträge ist Art. XXI in der Fassung der Bundesgesetze BGBl. Nr. 408/1990 und 201/1996 mit der Maßgabe weiterhin anzuwenden, daß Anträge auf Beihilfen spätestens innerhalb von fünf Monaten nach der erfolgten Wiedereinstellung bei der nach dem Standort des Betriebes zuständigen regionalen Geschäftsstelle des Arbeitsmarktservice einzubringen sind.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort „BGBl. Nr. 408/1990“ im Volltext, abgerufen am 16. Dezember 2026: je 0 Treffer (das heißt nur: so nicht auffindbar; die Übergangsbestimmung steht im RIS nicht unter einem eigenen Paragrafen des AlVG). Der VfGH wurde nicht abgefragt.
+
+## Spannungen
+
+**Keine Spannung zwischen Rechtssätzen** (es gibt keine Rechtssätze). Wortlautfragen ohne Rechtssatz (nicht entschieden):
+* **Verlängerung der Meldefrist (Abs 3 Satz 2):** Die Meldefristen „verlängern sich … um vier Wochen nach der Kundmachung“. Gemeint sein kann, dass die Frist vier Wochen nach der Kundmachung endet (`bisVierWochenNachKundmachung`), oder dass sich die bisherige Frist um vier Wochen verlängert (`umVierWochen`). Das Modell führt beide Lesarten (`Lesart`) und entscheidet nicht.
+* **Antragsfrist von fünf Monaten (Abs 14):** Ob die Frist des Abs 14 nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben wird und ob der Postlauf eingerechnet wird, sagt der Text nicht. Das Modell wendet die Verschiebung an (Antrag an die regionale Geschäftsstelle im Verwaltungsverfahren) und rechnet ohne Postlaufeinrechnung (maßgeblich ist das Einlangen); `antrag_beispiele` zeigt den Unterschied zu einem Fristende ohne Verschiebung.
+* **Mehrfach vergebener Schlüssel:** In der Fundstelle des RIS steht die Anmerkung zu den Abs 7 bis 10 unter derselben Satzbezeichnung wie die Absatznummer 6 (`art24/abs6/satz1`); das Modell behandelt sie als Anmerkung.
+
+## Befunde
+
+* **Kinder nach dem Stichtag (`anspruch_beispiele`):** Ansprüche nach diesem Bundesgesetz hat nur, wer ein nach dem 30. Juni 1990 geborenes Kind hat; für davor geborene Kinder gilt das bisherige Recht (`fassung_beispiele`).
+* **Meldefristen (`meldefrist_beispiele`):** Bei Geburten zwischen dem 1. Juli 1990 und der Kundmachung verlängert sich die Frist, beide Lesarten, beidseitig.
+* **Dienstrecht (`abs3_beispiele`):** Abs 3 gilt nicht für die in Abs 5 genannten Normen, für die in Abs 6 genannten nur bei Anspruchsfällen nach Z 3 und 4.
+* **Art. XXI (`artXXI_beispiele`, `antrag_beispiele`):** In Kraft ab 1. Juli 1996 (Abs 1 idF 1996), außer Kraft mit Ablauf des 31. Dezember 1997; für bis dahin eingebrachte Anträge weiter anzuwenden.
+
+**Annahmen:** (1) Die Regeln haben heute keine laufenden Anwendungsfälle mehr; sie werden als Stichtagsregeln abgebildet. (2) Die Eltern-, Adoptiv- oder Pflegeeltern-Eigenschaft ist Eingabe. (3) „Kundmachung“ ist ein Tag als Eingabe; sein Datum steht nicht in diesem Text.
+
+## Mutationstest
+
+`tools/mutiere.py`, 92 Mutanten, 89 gültig, 89 getötet, 0 überlebt, 3 ungültig (vor der Ergänzung von `inkraft_beispiele` und den Monatsende-Grenzfällen in `vier_wochen_beispiele` waren es 6 Überlebende, darunter die Definition `inkraft` ohne Killer). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer.
+
+## Nicht modelliert
+
+* @nicht-modelliert art24/abs1/satz2: Anmerkung des RIS (Abs 2 betrifft das Landarbeitsgesetz 1984), kein Normtext des AlVG.
+* @nicht-modelliert art24/abs3/satz4: Anmerkung des RIS (Abs 4 Inkrafttretensbestimmung), kein Normtext.
+* @nicht-modelliert art24/abs6/satz1: Anmerkung des RIS (Abs 7 bis 10 betreffen das ASVG, das Betriebshilfegesetz, Inkrafttreten und Vollziehung), kein Normtext des AlVG.
+* @nicht-modelliert art24/abs11: Vollzugsklausel (Betrauung des Bundesministers für Arbeit und Soziales für Art. XXI); keine prüfbare Voraussetzung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.AlVG.Uebergang1990
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.AVG.Fristen (Kalender kalender2026 tagNr Tag fristEndeMonate)
+
+/-- Der erste Tag, ab dem die Art. I bis VIII und XI bis XXII gelten: 1. Juli 1990.
+    @key art24/abs1/satz1 -/
+def inkraft : Datum := ⟨1990, 7, 1⟩
+
+/-- **Satz (Beispiele, beidseitig):** Das Inkrafttreten ist der 1. Juli 1990; am 30. 6. 1990 noch nicht, am 1. 7. 1990 schon. -/
+theorem inkraft_beispiele : Datum.le inkraft ⟨1990, 6, 30⟩ = false ∧ Datum.le inkraft ⟨1990, 7, 1⟩ = true := by
+  decide
+
+/-- Abs 3 Satz 1 AlVG: Ansprüche nach diesem Bundesgesetz haben nur Eltern, Adoptiv- oder Pflegeeltern, wenn das Kind nach dem 30. Juni 1990 geboren wurde (`elternteil`: die Eigenschaft liegt vor).
+    @key art24/abs3/satz1 -/
+def anspruchBerechtigt (elternteil : Bool) (geburt : Datum) : Bool := elternteil && Datum.le ⟨1990, 7, 1⟩ geburt
+
+/-- Die anzuwendende Fassung. -/
+inductive Fassung where
+  /-- Die durch dieses Bundesgesetz geänderte Fassung. -/
+  | neu
+  /-- Die unmittelbar vor der Änderung geltende Fassung. -/
+  | alt
+  deriving DecidableEq, Repr
+
+/-- Abs 3 Satz 3 AlVG: Ansprüche von Eltern, deren Kind vor dem 1. Juli 1990 geboren wurde, richten sich nach den unmittelbar vor der Änderung geltenden Bestimmungen.
+    @key art24/abs3/satz3 -/
+def fassung (geburt : Datum) : Fassung := if Datum.lt geburt ⟨1990, 7, 1⟩ then .alt else .neu
+
+/-- **Satz (Beispiele, beidseitig):** Geburt am 30. 6. 1990: kein Anspruch nach dem Gesetz, alte Fassung; am 1. 7. 1990: Anspruch, neue Fassung; ohne die Elterneigenschaft kein Anspruch. -/
+theorem anspruch_beispiele :
+    anspruchBerechtigt true ⟨1990, 6, 30⟩ = false ∧ anspruchBerechtigt true ⟨1990, 7, 1⟩ = true ∧ anspruchBerechtigt false ⟨1990, 7, 1⟩ = false := by
+  decide
+
+/-- **Satz (Beispiele, beidseitig):** Fassung nach dem Geburtsdatum des Kindes. -/
+theorem fassung_beispiele : fassung ⟨1990, 6, 30⟩ = .alt ∧ fassung ⟨1990, 7, 1⟩ = .neu := by
+  decide
+
+/-- 28 Tage (vier Wochen) nach dem Tag; die Rechnung bleibt im Kalender vor dem Jahr 2000 (die Tageszählung `toTag` beginnt erst im Jahr 2000). -/
+def plusVierWochen (x : Datum) : Datum :=
+  let n := Datum.tageImMonat x.jahr x.monat
+  if x.tag + 28 ≤ n then ⟨x.jahr, x.monat, x.tag + 28⟩
+  else if x.monat == 12 then ⟨x.jahr + 1, 1, x.tag + 28 - n⟩
+  else ⟨x.jahr, x.monat + 1, x.tag + 28 - n⟩
+
+/-- Wie die Verlängerung der Meldefrist in Abs 3 Satz 2 zu lesen ist (ungeklärt, siehe Spannungen). -/
+inductive Lesart where
+  /-- Die Frist endet vier Wochen nach der Kundmachung. -/
+  | bisVierWochenNachKundmachung
+  /-- Die bisherige Frist verlängert sich um vier Wochen. -/
+  | umVierWochen
+  deriving DecidableEq, Repr
+
+/-- Abs 3 Satz 2 AlVG: Die Meldefristen für Karenzurlaube oder Teilzeitbeschäftigungen verlängern sich nach Geburten, die zwischen dem 1. Juli 1990 und der Kundmachung erfolgen, um vier Wochen nach
+    der Kundmachung. Das Ergebnis ist das Ende der Meldefrist als Datum; `none`: Satz 2 sagt nichts (Geburt vor dem 1. Juli 1990 oder nach der Kundmachung).
+    @key art24/abs3/satz2 -/
+def verlaengerteMeldefristEnde (l : Lesart) (geburt kundmachung ursprungEnde : Datum) : Option Datum :=
+  if Datum.le ⟨1990, 7, 1⟩ geburt && Datum.le geburt kundmachung then
+    match l with
+    | .bisVierWochenNachKundmachung => some (plusVierWochen kundmachung)
+    | .umVierWochen => some (plusVierWochen ursprungEnde)
+  else none
+
+/-- **Satz (vier Wochen, auch über Monats- und Jahreswechsel):** 1. 9. 1990 plus 28 Tage ist der 29. 9.; 5. 12. 1990 plus 28 Tage der 2. 1. 1991. -/
+theorem vier_wochen_beispiele :
+    plusVierWochen ⟨1990, 9, 1⟩ = ⟨1990, 9, 29⟩ ∧ plusVierWochen ⟨1990, 9, 15⟩ = ⟨1990, 10, 13⟩ ∧ plusVierWochen ⟨1990, 12, 5⟩ = ⟨1991, 1, 2⟩ ∧
+    plusVierWochen ⟨1990, 2, 1⟩ = ⟨1990, 3, 1⟩ ∧ plusVierWochen ⟨1990, 9, 2⟩ = ⟨1990, 9, 30⟩ ∧ plusVierWochen ⟨1990, 9, 3⟩ = ⟨1990, 10, 1⟩ := by
+  decide
+
+/-- **Satz (Beispiele, beidseitig):** Geburt am 30. 6. 1990 keine Aussage, am 1. 7. 1990 verlängert; Geburt am Tag der Kundmachung (1. 9. 1990) verlängert, am Tag danach nicht; Lesart A: 29. 9. 1990;
+    Lesart B: alter Ablauf 15. 9. 1990 plus 28 Tage: 13. 10. 1990. -/
+theorem meldefrist_beispiele :
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 6, 30⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = none ∧
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 9, 29⟩ ∧
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 9, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 9, 29⟩ ∧
+    verlaengerteMeldefristEnde .bisVierWochenNachKundmachung ⟨1990, 9, 2⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = none ∧
+    verlaengerteMeldefristEnde .umVierWochen ⟨1990, 7, 1⟩ ⟨1990, 9, 1⟩ ⟨1990, 9, 15⟩ = some ⟨1990, 10, 13⟩ := by
+  decide
+
+/-- Die Normen, auf die sich Abs 5 und Abs 6 beziehen. -/
+inductive Norm where
+  /-- § 22 Abs 4 Gehaltsgesetz 1956 auf Karenzurlaube nach § 75a BDG 1979 (Abs 5 Z 1). -/
+  | gehaltsgesetz22Abs4
+  /-- §§ 76 und 81 Bundesforste-Dienstordnung 1986 auf Karenzurlaube nach § 56a (Abs 5 Z 2). -/
+  | bundesforste76und81
+  /-- §§ 35, 55 und 65a Vertragsbedienstetengesetz 1948 (Abs 6 Z 1). -/
+  | vertragsbedienstetengesetz
+  /-- §§ 67 und 95c Bundesforste-Dienstordnung 1986 (Abs 6 Z 2). -/
+  | bundesforste67und95c
+  /-- Jede andere Norm: Abs 5 und 6 sagen dazu nichts. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Abs 5 und Abs 6 AlVG: Abs 3 (Stichtag der Geburt 1. Juli 1990) gilt nicht für die Anwendung der Normen des Abs 5; er gilt für die Normen des Abs 6 nur hinsichtlich der Anspruchsfälle der
+    Z 3 und 4 (`anspruchsfallZ3Z4`). `some true`: Abs 3 gilt; `some false`: gilt nicht; `none`: Abs 5 und 6 sagen nichts.
+    @key art24/abs5/satz1
+    @key art24/abs5/z1
+    @key art24/abs5/z2
+    @key art24/abs6/z1
+    @key art24/abs6/z2 -/
+def abs3Gilt (n : Norm) (anspruchsfallZ3Z4 : Bool) : Option Bool :=
+  match n with
+  | .gehaltsgesetz22Abs4 => some false
+  | .bundesforste76und81 => some false
+  | .vertragsbedienstetengesetz => some anspruchsfallZ3Z4
+  | .bundesforste67und95c => some anspruchsfallZ3Z4
+  | .andere => none
+
+/-- **Satz (Beispiele, alle Fälle):** Abs 5: Abs 3 gilt nicht; Abs 6: nur bei Anspruchsfällen nach Z 3 und 4; andere Normen: keine Aussage. -/
+theorem abs3_beispiele :
+    abs3Gilt .gehaltsgesetz22Abs4 true = some false ∧ abs3Gilt .bundesforste76und81 true = some false ∧
+    abs3Gilt .vertragsbedienstetengesetz true = some true ∧ abs3Gilt .vertragsbedienstetengesetz false = some false ∧
+    abs3Gilt .bundesforste67und95c true = some true ∧ abs3Gilt .bundesforste67und95c false = some false ∧ abs3Gilt .andere true = none := by
+  decide
+
+/-- Der Tag, ab dem Art. XXI Abs 1 in der Fassung BGBl. Nr. 201/1996 gilt: 1. Juli 1996.
+    @key art24/abs12 -/
+def artXXIInkraft : Datum := ⟨1996, 7, 1⟩
+
+/-- Art. XXI tritt mit Ablauf des 31. Dezember 1997 außer Kraft: der letzte Tag der Geltung.
+    @key art24/abs13 -/
+def artXXILetzterTag : Datum := ⟨1997, 12, 31⟩
+
+/-- Gilt Art. XXI am Tag? Hier ab dem Tag des Abs 12 bis zum letzten Tag des Abs 13 (die frühere Stammfassung des Art. XXI ist nicht modelliert). -/
+def artXXIGilt (tag : Datum) : Bool := Datum.le artXXIInkraft tag && Datum.le tag artXXILetzterTag
+
+/-- Abs 14 Satz 1 AlVG: Für die bis 31. Dezember 1997 eingebrachten Anträge ist Art. XXI weiterhin anzuwenden (`einbringung`: der Tag der Einbringung).
+    @key art24/abs14 -/
+def artXXIWeiterAnzuwenden (einbringung : Datum) : Bool := Datum.le einbringung artXXILetzterTag
+
+/-- Abs 14 AlVG: Anträge auf Beihilfen sind spätestens innerhalb von fünf Monaten nach der erfolgten Wiedereinstellung bei der regionalen Geschäftsstelle einzubringen: das Ende der Frist,
+    verschoben nach § 33 Abs 2 AVG (Annahme, siehe Spannungen). -/
+def antragFristEnde (k : Kalender) (wiedereinstellung : Datum) : Tag := fristEndeMonate k wiedereinstellung 5
+
+/-- **Satz (Beispiele, beidseitig):** Art. XXI gilt am 30. 6. 1996 nicht, am 1. 7. 1996 ja, am 31. 12. 1997 ja, am 1. 1. 1998 nicht; Anträge, die am 31. 12. 1997 eingebracht werden, sind erfasst, am
+    1. 1. 1998 eingebrachte nicht. -/
+theorem artXXI_beispiele :
+    artXXIGilt ⟨1996, 6, 30⟩ = false ∧ artXXIGilt ⟨1996, 7, 1⟩ = true ∧ artXXIGilt ⟨1997, 12, 31⟩ = true ∧ artXXIGilt ⟨1998, 1, 1⟩ = false ∧
+    artXXIWeiterAnzuwenden ⟨1997, 12, 31⟩ = true ∧ artXXIWeiterAnzuwenden ⟨1998, 1, 1⟩ = false := by
+  decide
+
+/-- **Satz (Antragsfrist, beidseitig, mit und ohne Verschiebung):** Wiedereinstellung am 15. 1. 2026 (Mittwoch): fünf Monate enden am 15. 6. 2026 (Montag), keine Verschiebung. Wiedereinstellung am
+    1. 11. 2025: das Ende fällt auf den 1. 4. 2026, einen Mittwoch. Wiedereinstellung am 3. 12. 2025: Ende am 3. 5. 2026, einem Sonntag, verschoben auf Montag, 4. 5. 2026. -/
+theorem antrag_beispiele :
+    antragFristEnde kalender2026 ⟨2026, 1, 15⟩ = tagNr 2026 6 15 ∧ antragFristEnde kalender2026 ⟨2025, 11, 1⟩ = tagNr 2026 4 1 ∧
+    antragFristEnde kalender2026 ⟨2025, 12, 3⟩ = tagNr 2026 5 4 := by
+  decide +kernel
+
+end AustrianLawLean.AlVG.Uebergang1990

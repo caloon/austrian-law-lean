@@ -1,0 +1,377 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AlVG.Inkrafttreten79
+
+/-!
+# Übergangsbestimmungen zum Altersteilzeitgeld (§ 82 AlVG)
+
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (Gesetzesnummer `10008407`): Art. 7 § 82 (`NOR40280228`).
+
+Zitate:
+* **Art. 7 § 82 AlVG:**
+  * Art 7 § 82 Abs 1: „Einem Arbeitgeber, der auf Grund einer Altersteilzeitvereinbarung, die nach dem 31. März 2003 und vor dem 1. Jänner 2004 wirksam geworden ist, Anspruch auf Altersteilzeitgeld gemäß § 27 in der Fassung des Bundesgesetzes BGBl. I Nr. 92/2000 hat, gebührt Altersteilzeitgeld für Personen, die auf Grund der Erhöhung des für einen Anspruch auf Alterspension erforderlichen Mindestalters nicht mit dem Ende der ursprünglichen Altersteilzeitvereinbarung in Pension gehen können, bei Verlängerung der Altersteilzeitvereinbarung und Erfüllung der übrigen Voraussetzungen nach der bisherigen Rechtslage längstens bis zum Ablauf des Kalendermonates nach Erreichung des frühestmöglichen Pensionsanfallsalters.“
+  * Art 7 § 82 Abs 2 Satz 1: „Liegen die Anspruchsvoraussetzungen für eine Leistung aus der gesetzlichen Pensionsversicherung aus dem Versicherungsfall des Alters nur auf Grund des § 607 Abs. 12 und 14 ASVG, des § 298 Abs. 12 und 13a GSVG oder des § 287 Abs. 12 und 13a BSVG vor und wird eine derartige Leistung aber nicht bezogen, so steht § 27 Abs. 3 dem Anspruch auf Altersteilzeitgeld auf Grund einer Altersteilzeitvereinbarung, die vor dem 1. Jänner 2005 wirksam geworden ist, nicht entgegen.“
+  * Art 7 § 82 Abs 2 Satz 2: „Bei später wirksam gewordenen Altersteilzeitvereinbarungen gilt das nur dann, wenn das Ende der Laufzeit der Altersteilzeitvereinbarung auf Grund des zum Zeitpunkt des Abschlusses der Vereinbarung bestehenden voraussichtlichen frühestmöglichen Pensionsstichtages festgelegt wurde.“
+  * Art 7 § 82 Abs 3: „Liegen die Anspruchsvoraussetzungen für eine Leistung aus der gesetzlichen Pensionsversicherung aus dem Versicherungsfall des Alters auf Grund des § 4 Abs. 2 oder 3 APG vor und wird eine derartige Korridorpension oder Schwerarbeitspension aber nicht bezogen, so steht § 27 Abs. 3 dem Anspruch auf Altersteilzeitgeld nicht entgegen, wenn das Ende der Laufzeit der Altersteilzeitvereinbarung auf Grund des zum Zeitpunkt des Abschlusses der Vereinbarung bestehenden voraussichtlichen frühestmöglichen Pensionsstichtages festgelegt wurde.“
+  * Art 7 § 82 Abs 4 Satz 1: „Altersteilzeitvereinbarungen, die eine kontinuierliche Arbeitszeitverkürzung vorsehen, vor dem 1. Jänner 2013 wirksam geworden sind und kürzer als fünf Jahre dauern, können auf bis zu fünf Jahre verlängert werden.“
+  * Art 7 § 82 Abs 4 Satz 2: „Außerdem können Altersteilzeitvereinbarungen bis zum frühestmöglichen Pensionsantritt verlängert werden, wenn der Pensionsstichtag für die frühestmögliche Inanspruchnahme einer Pensionsleistung auf Grund von Änderungen im Pensionsrecht auf einen späteren Zeitpunkt fällt.“
+  * Art 7 § 82 Abs 4 Satz 3: „Für die Verlängerungszeit gelten im Übrigen die zuvor geltenden Regelungen weiter.“
+  * Art 7 § 82 Abs 5 Satz 1: „Unterbrechungen des Dienstverhältnisses wie auch eine Reduzierung oder Anhebung der verkürzten Normalarbeitszeit von Beschäftigten, die sich in Altersteilzeit befinden, zwischen dem 15. März 2020 bis längstens 31. März 2022 als Folge von Maßnahmen zur Verhinderung der Verbreitung von COVID-19 (BGBl. I Nr. 12/2020) schaden der vereinbarten Altersteilzeit (Teilpension) der §§ 27, 27a nicht, wenn das Dienstverhältnis danach entsprechend der wiederauflebenden Altersteilzeitvereinbarung fortgesetzt wird.“
+  * Art 7 § 82 Abs 5 Satz 2: „Die Einstellung einer Ersatzarbeitskraft ist im genannten Zeitraum nicht verpflichtend.“
+  * Art 7 § 82 Abs 5 Satz 3: „Abweichungen in diesem Zeitraum führen zu keiner Änderung des ursprünglich gewählten Altersteilzeitmodells.“
+  * Art 7 § 82 Abs 5 Satz 4: „Entgegenstehende Bestimmungen der §§ 27, 27a und 28 bleiben außer Betracht.“
+  * Art 7 § 82 Abs 5 Satz 5: „Bei Neuanträgen auf Altersteilzeitgeld bleiben Unterbrechungen oder Reduzierungen der Normalarbeitszeit infolge der COVID-19-Maßnahmen im oben genannten Zeitraum unberücksichtigt; der in § 27 Abs. 2 Z 2 und 3 bestimmte Jahreszeitraum (oder kürzer bei Beschäftigung in einem neuen Betrieb) verlängert sich um den Zeitraum der unterbrochenen oder reduzierten Normalarbeitszeit.“
+  * Art 7 § 82 Abs 5 Satz 6: „Das Höchstausmaß der Altersteilzeit erhöht sich dadurch nicht.“
+  * Art 7 § 82 Abs 6 Satz 1: „Altersteilzeitvereinbarungen, bei denen sich durch BGBl. I Nr. 11/2023 ein früheres gesetzliches Pensionsantrittsalter ergibt, können in der ursprünglich vereinbarten, vom Arbeitsmarktservice bewilligten Form fortgeführt oder früher beendet werden, wenn sie vor Inkrafttreten des BGBl. I Nr. 11/2023 bewilligt worden sind.“
+  * Art 7 § 82 Abs 6 Satz 2: „Altersteilzeitvereinbarungen mit weiblichen Versicherten, für die bis spätestens Ende 2023 ein Antrag auf Altersteilzeitgeld gestellt wird, können einen Zeitraum von höchstens sechs Monaten umfassen, der nach Vollendung des Regelpensionsalters liegt.“
+  * Art 7 § 82 Abs 6 Satz 3: „Entgegenstehende Bestimmungen des § 27 sind für diese Altersteilzeitvereinbarungen unbeachtlich, sofern die höchstmögliche Bezugsdauer von fünf Jahren nicht überschritten und keine der in § 27 Abs. 3 genannten Versicherungsleistungen bezogen wird.“
+  * Art 7 § 82 Abs 7 Satz 1: „§ 27 in der Fassung des Bundesgesetzes BGBl. I Nr. 30/2018 ist für Personen, die Altersteilzeit auf Basis einer Blockzeitvereinbarung leisten, weiterhin anwendbar, wobei sich abweichend von § 27 Abs. 4 der abzugeltende Anteil der Aufwendungen wie folgt verringert: Bei Blockzeitvereinbarungen, deren Laufzeit 2024 beginnt, auf 42,5 vH, sofern der Antrag nach dem 12. September 2023 bei der zuständigen regionalen Geschäftsstelle eingelangt ist, bei Blockzeitvereinbarungen, deren Laufzeit 2025 beginnt, auf 35,0 vH, bei Blockzeitvereinbarungen, deren Laufzeit 2026 beginnt, auf 27,5 vH, bei Blockzeitvereinbarungen, deren Laufzeit 2027 beginnt, auf 20,0 vH und bei Blockzeitvereinbarungen, deren Laufzeit 2028 beginnt, auf 10,0 vH. Für Blockzeitvereinbarungen, deren Laufzeit ab dem 1. Jänner 2029 beginnt, gebührt keine Aufwandsabgeltung.“
+  * Art 7 § 82 Abs 7 Satz 2: „Besteht der Anspruch auf Altersteilzeitgeld erst nach Beginn der Laufzeit der Blockzeitvereinbarung, so richtet sich der Aufwandsersatz nach dem Jahr des Anspruchsbeginns.“
+  * Art 7 § 82 Abs 7 Satz 3: „Die Berechnung des Ober- und Unterwertes für den Lohnausgleich einschließlich Sozialversicherungsbeiträge erfolgt gemäß § 27 Abs. 2 Z 3 und Abs. 5 Satz 1 und 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 118/2023.“
+  * Art 7 § 82 Abs 7 Satz 4: „§ 27 Abs. 2 Z 3 lit. a und Abs. 5 erster Satz in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, ist auf Blockzeitvereinbarungen anzuwenden, deren Laufzeit nach dem 31. Oktober 2026 beginnt.“
+  * Art 7 § 82 Abs 7 Satz 5: „Besteht der Anspruch auf Altersteilzeitgeld erst nach Beginn der Laufzeit, so richtet sich die Berechnung des Lohnausgleiches nach dem Zeitpunkt des Anspruchsbeginns.“
+  * Art 7 § 82 Abs 8 Satz 1: „Abweichend von § 27 Abs. 2 Einleitungsteil in der Fassung des Bundesgesetzes BGBl. I Nr. 47/2025 gebührt für Personen, die ihr Regelpensionsalter nach spätestens fünf Jahren vollenden, Altersteilzeitgeld für Altersteilzeitvereinbarungen, deren Laufzeit“
+  * Art 7 § 82 Abs 8 Z 1: „nach Ablauf des 31. Dezember 2025 beginnt, für längstens viereinhalb Jahre;“
+  * Art 7 § 82 Abs 8 Z 2: „nach Ablauf des 31. Dezember 2026 beginnt, für längstens vier Jahre;“
+  * Art 7 § 82 Abs 8 Z 3: „nach Ablauf des 31. Dezember 2027 und vor dem 1. Jänner 2029 beginnt, für längstens dreieinhalb Jahre.“
+  * Art 7 § 82 Abs 8 Schlussteil Satz 1: „Abweichend von § 27 Abs. 2 Z 1 in der Fassung des Bundesgesetzes BGBl. I Nr. 47/2025 beträgt das Ausmaß der innerhalb der Rahmenfrist erforderlichen arbeitslosenversicherungspflichten Beschäftigungszeiten für Altersteilzeitvereinbarungen, deren Laufzeit nach dem 31. Dezember 2025 beginnt, 788 Wochen; nach dem 31. März 2026 beginnt, 796 Wochen; nach dem 30. Juni 2026 beginnt, 804 Wochen; nach dem 30. September 2026 beginnt, 812 Wochen; nach dem 31. Dezember 2026 beginnt, 820 Wochen; nach dem 31. März 2027 beginnt, 828 Wochen; nach dem 30. Juni 2027 beginnt, 836 Wochen; nach dem 30. September 2027 beginnt, 844 Wochen; nach dem 31. Dezember 2027 beginnt, 852 Wochen; nach dem 31. März 2028 beginnt, 860 Wochen; nach dem 30. Juni 2028 beginnt, 868 Wochen; nach dem 30. September 2028 beginnt, 876 Wochen; nach dem 31. Dezember 2028 beginnt, 884 Wochen.“
+  * Art 7 § 82 Abs 8 Schlussteil Satz 2: „§ 27 Abs. 4 in der Fassung des Bundesgesetzes BGBl. I Nr. 47/2025 ist mit der Maßgabe anzuwenden, dass die bloße Erfüllung der Anspruchsvoraussetzungen für eine der genannten Leistungen dem Bezug von Altersteilzeitgeld für den jeweils in Z 1 bis 3 genannten Zeitraum nicht schadet.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+RIS Justiz, Abfrage „AlVG §82“, mit Text, erste zehn Treffer, abgerufen am 16. Dezember 2026: 0 Treffer. VwGH, Abfrage „AlVG 1977 §82“: 2 Treffer, beide gelesen:
+* VwGH 2008/08/0120 (ECLI:AT:VWGH:2011:2008080120.X01): Altersteilzeitvereinbarungen sind »an sich abänderbar«; Abänderungen können nach § 27 Abs 8 zur Einstellung, Neubemessung, zum Widerruf oder zur Berichtigung samt Rückersatz führen. Das Modell prüft die Verlängerung nach Abs 4 nur als Voraussetzung (`verlaengerungsHoechstdauer`) und modelliert die Folgen späterer Abänderungen nicht.
+* VwGH 2007/08/0078 (ECLI:AT:VWGH:2007:2007080078.X02): Die Übergangsregelung des § 82 Abs 1 »setzt einen Anspruch auf Altersteilzeitgeld nach § 27 in der Fassung des BGBl. I Nr. 92/2000 voraus«, dessen Vorliegen nach § 79 Abs 73 zu beurteilen ist. Das Modell führt diesen Anspruch als Eingabe (`anspruchNachAltemRecht`); für § 79 Abs 73 siehe `AustrianLawLean.AlVG.Inkrafttreten79.atzAltesRechtErhalten`.
+Der VfGH wurde nicht abgefragt.
+
+## Spannungen
+
+**Keine Spannung zwischen Rechtssätzen festgestellt.** Wortlautfragen ohne eigenen Rechtssatz (nicht entschieden):
+* **Kalendermonat nach Erreichung (Abs 1):** Der Satz lässt den Altersteilzeitgeldanspruch »längstens bis zum Ablauf des Kalendermonates nach Erreichung des frühestmöglichen Pensionsanfallsalters« laufen. Gemeint sein kann das Ende des Monats, in dem das Alter erreicht wird, oder das Ende des Folgemonats. Das Modell führt beide Lesarten (`Lesart`) und entscheidet nicht.
+* **Überschneidende Ziffern (Abs 8 Z 1 bis 3):** Z 1 gilt für Laufzeiten »nach Ablauf des 31. Dezember 2025«, Z 2 »nach Ablauf des 31. Dezember 2026«, Z 3 »nach Ablauf des 31. Dezember 2027 und vor dem 1. Jänner 2029«. Wörtlich treffen für eine Laufzeit 2028 alle drei zu. Das Modell nimmt die jeweils spätere (spezielle) Ziffer; für Laufzeiten ab 1. Jänner 2029 nennt Z 3 eine Obergrenze, während Z 1 und Z 2 keine haben: Das Modell trifft dazu keine Aussage (`none`).
+* **Blockzeit und Anspruchsbeginn (Abs 7 Satz 4 und 5):** Satz 4 knüpft die Neufassung des § 27 an die Laufzeit nach dem 31. Oktober 2026; Satz 5 knüpft die Berechnung des Lohnausgleichs an den Anspruchsbeginn, wenn der Anspruch erst nach Laufzeitbeginn besteht. Ob Satz 5 die Laufzeitgrenze des Satzes 4 verschiebt, sagt der Text nicht; das Modell lässt diesen Fall `offen` (wie bei § 79 Abs 194).
+* **Zweck der Fristen in Abs 1 und 2:** Die Daten (31. März 2003, 1. Jänner 2004, 1. Jänner 2005) knüpfen an das Wirksamwerden der Vereinbarung an, nicht an den Antrag; das Modell nimmt den Tag des Wirksamwerdens als Eingabe.
+* **„Ende 2023“ (Abs 6 Satz 2):** Das Modell nimmt den 31. Dezember 2023 als letzten Tag, an dem der Antrag gestellt werden kann.
+
+## Befunde
+
+* **Verlängerung (`abs1_beispiele`, `verlaengerung_beispiele`):** Abs 1 gilt für Vereinbarungen, die nach dem 31. März 2003 und vor dem 1. Jänner 2004 wirksam wurden; Abs 4 Satz 1 für kontinuierliche Vereinbarungen vor dem 1. Jänner 2013 mit weniger als fünf Jahren Dauer.
+* **Pensionsleistungen (`entgegen_beispiele`):** Abs 2 und 3 lassen § 27 Abs 3 nicht entgegenstehen, wenn die Leistung nur auf Grund der Übergangsrechte vorliegt und nicht bezogen wird (und bei späteren Vereinbarungen die Laufzeit nach dem frühestmöglichen Stichtag festgelegt wurde).
+* **COVID-19 (`covid_beispiele`):** Zeitraum 15. März 2020 bis 31. März 2022, beidseitig; die Verlängerung des Jahreszeitraums (`jahreszeitraum_beispiele`).
+* **Frauen und Pensionsalter (`abs6_beispiele`):** Antrag bis Ende 2023 und höchstens sechs Monate nach dem Regelpensionsalter.
+* **Blockzeit (`aufwandsersatz_beispiele`, `aufwandsersatz_stufen`):** Der Anteil sinkt von 42,5 vH (2024) über 35,0, 27,5 und 20,0 auf 10,0 vH (2028); ab 2029 nichts.
+* **Dauer und Wochen (`dauer_beispiele`, `wochen_beispiele`, `wochen_grenzen`, `wochen_stufen`):** 4,5, 4 und 3,5 Jahre je nach Laufzeitbeginn; 788 bis 884 Wochen in Stufen zu 8 Wochen je Quartal.
+
+**Annahmen:** (1) Alle Tatsachen (Wirksamwerden, Antrag, Laufzeitbeginn, Bezug) sind Eingabe; „als Folge von Maßnahmen“ (Abs 5) ist eine Wertung ohne Voreinstellung. (2) Prozentsätze stehen in Promille (42,5 vH = 425), Dauern in Monaten. (3) Der Stichtag „Inkrafttreten des BGBl. I Nr. 11/2023“ in Abs 6 Satz 1 ist der 1. Jänner 2023 (§ 79 Abs 180). (4) Die Fassung des § 82 Abs 5 gilt mit den Daten des Textes; die Befristungen früherer Fassungen in § 79 sind in `AustrianLawLean.AlVG.Inkrafttreten79` erfasst.
+
+## Mutationstest
+
+`tools/mutiere.py`, 364 Mutanten, 343 gültig, 315 getötet, 28 überlebt, 21 ungültig (nach Ergänzung der Sätze `monatsletzter_beispiele`, `wochenTabelle_zeilenweise` und weiterer Beispiele; vorher 78 Überlebende). Keine Sätze ohne brechenden Mutanten, keine Definition ohne Killer. Handmutant (getötet) für `hoechstausmassMonate` (ohne gültigen Mutanten): `hoechst + 1` bricht `jahreszeitraum_beispiele`. Die 28 Überlebenden sind äquivalent:
+* 21 Mutanten setzen in einem Datumsliteral einen Tag oder Monat außerhalb des Kalenders (zum Beispiel `d 2003 3 32`, `d 2028 13 31`, `d 2005 0 1`, `d 2004 1 0`, `covidEnde = d 2022 3 32`): Zwischen dem gültigen Tag und dem mutierten Wert liegt kein gültiges Datum, die Vergleiche (`Datum.lt`, `Datum.le`) liefern für alle gültigen Eingaben dasselbe Ergebnis.
+* 3 Mutanten ändern den Tag im Datum `⟨jahr, monat, 1⟩` in `monatsletzter` und `abs1LetzterTag`: Das Monatsende hängt nur vom Monat ab, nicht vom Tag.
+* `massgeblichesJahr` (`lt` durch `le`) und `aufwandsersatzPromille` (Argumente von `massgeblichesJahr` vertauscht): Es ist das Jahr des späteren der beiden Tage; bei gleichem Tag ist das Jahr gleich.
+* `aufwandsersatzPromille` (`2029 ≤ j` durch `2028 ≤ j`): Die Jahre 2024 bis 2028 sind in den Zweigen davor erfasst, der Zweig wird nie mit 2028 erreicht.
+* `neueBerechnungBlockzeit` (Bedingung `neuesRechtBlockzeit` durch `imCovidZeitraum`): Der erste Zweig wiederholt nur den Fall `ja` von `neueBerechnung194`; er bleibt für die Lesbarkeit entlang Abs 7 Satz 4 und 5 stehen.
+Der Mutant `covidSchadetNicht` (`le` durch `lt`) wird durch das Beispiel mit gleichem Anfangs- und Endtag getötet.
+
+## Nicht modelliert
+
+* @nicht-modelliert art7p82/abs4/satz3: Verweisung, dass im Übrigen die zuvor geltenden Regelungen weitergelten; keine eigene Rechenregel, die Regeln stehen in § 27.
+* @nicht-modelliert art7p82/abs5/satz4: Vorrangklausel (entgegenstehende Bestimmungen der §§ 27, 27a und 28 bleiben außer Betracht); die Wirkung ist in den Regeln zu Satz 1 bis 3 und 5 enthalten, eigene Rechenregel gibt es nicht.
+* @nicht-modelliert art7p82/abs7/satz3: Verweisung auf die Berechnung von Ober- und Unterwert des Lohnausgleichs nach § 27 Abs 2 Z 3 und Abs 5; die Rechenregel steht dort, nicht in § 82.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.AlVG.Altersteilzeit82
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.AlVG.Inkrafttreten79 (d)
+
+/-! ## Abs 1: Verlängerung der Vereinbarung wegen höheren Pensionsalters -/
+
+/-- Wann endet der Anspruch nach Abs 1 („Ablauf des Kalendermonates nach Erreichung“)? Die Lesart ist ungeklärt (siehe Spannungen). -/
+inductive Lesart where
+  /-- Ende des Kalendermonats, in dem das frühestmögliche Pensionsanfallsalter erreicht wird. -/
+  | erreichungsmonat
+  /-- Ende des auf die Erreichung folgenden Kalendermonats. -/
+  | folgemonat
+  deriving DecidableEq, Repr
+
+/-- Der letzte Tag des Kalendermonats, in dem `tag` liegt. -/
+def monatsletzter (tag : Datum) : Datum := Datum.vortag (Datum.plusMonate ⟨tag.jahr, tag.monat, 1⟩ 1)
+
+/-- Abs 1 AlVG: Altersteilzeitgeld gebührt bei Verlängerung längstens bis zum Ablauf des Kalendermonates nach Erreichung des frühestmöglichen Pensionsanfallsalters (der Tag, an dem das Alter erreicht
+    wird, ist `erreicht`). Das Ergebnis ist der letzte Tag des Anspruchs nach der gewählten Lesart.
+    @key art7p82/abs1 -/
+def abs1LetzterTag (l : Lesart) (erreicht : Datum) : Datum :=
+  match l with
+  | .erreichungsmonat => monatsletzter erreicht
+  | .folgemonat => monatsletzter (Datum.plusMonate ⟨erreicht.jahr, erreicht.monat, 1⟩ 1)
+
+/-- **Satz (Beispiele, Monatsende):** Der 10. 2. 2028 (Schaltjahr) hat den 29. 2. als Monatsletzten, der 1. 2. 2027 den 28. 2.; der 31. 12. 2026 und der 1. 1. 2026 enden am 31. 12. 2026 beziehungsweise 31. 1. 2026. -/
+theorem monatsletzter_beispiele :
+    monatsletzter (d 2028 2 10) = d 2028 2 29 ∧ monatsletzter (d 2027 2 1) = d 2027 2 28 ∧ monatsletzter (d 2026 12 31) = d 2026 12 31 ∧
+    monatsletzter (d 2026 1 1) = d 2026 1 31 ∧ monatsletzter (d 2026 4 30) = d 2026 4 30 := by
+  decide
+
+/-- Abs 1: Die Vereinbarung wurde nach dem 31. März 2003 und vor dem 1. Jänner 2004 wirksam, der Arbeitgeber hat Anspruch nach § 27 in der Fassung BGBl. I Nr. 92/2000
+    (`anspruchNachAltemRecht`), die Person kann wegen des höheren Mindestalters nicht mit dem Ende in Pension gehen (`nichtInPension`) und die übrigen Voraussetzungen sind erfüllt. -/
+def abs1Anwendbar (wirksam : Datum) (anspruchNachAltemRecht nichtInPension uebrigeErfuellt : Bool) : Bool :=
+  Datum.lt (d 2003 3 31) wirksam && Datum.lt wirksam (d 2004 1 1) && anspruchNachAltemRecht && nichtInPension && uebrigeErfuellt
+
+/-- **Satz (Beispiele, beidseitig):** Wirksam am 31. 3. 2003 nicht, am 1. 4. 2003 ja; am 31. 12. 2003 ja, am 1. 1. 2004 nicht; Lesarten für das Erreichen am 15. 6. 2026 (30. 6. und 31. 7. 2026), am 31. 12. 2026 (31. 12. 2026 und 31. 1. 2027). -/
+theorem abs1_beispiele :
+    abs1Anwendbar (d 2003 3 31) true true true = false ∧ abs1Anwendbar (d 2003 4 1) true true true = true ∧
+    abs1Anwendbar (d 2003 12 31) true true true = true ∧ abs1Anwendbar (d 2004 1 1) true true true = false ∧
+    abs1Anwendbar (d 2003 6 1) false true true = false ∧
+    abs1LetzterTag .erreichungsmonat (d 2026 6 15) = d 2026 6 30 ∧ abs1LetzterTag .folgemonat (d 2026 6 15) = d 2026 7 31 ∧
+    abs1LetzterTag .erreichungsmonat (d 2026 12 31) = d 2026 12 31 ∧ abs1LetzterTag .folgemonat (d 2026 12 31) = d 2027 1 31 := by
+  decide
+
+/-! ## Abs 2 und 3: § 27 Abs 3 steht dem Anspruch nicht entgegen -/
+
+/-- Abs 2 AlVG: Liegen die Anspruchsvoraussetzungen für eine Pensionsleistung nur auf Grund der genannten Übergangsrechte vor (`nurUebergangsrecht`) und wird sie nicht bezogen, steht § 27 Abs 3
+    dem Anspruch nicht entgegen: bei einer Vereinbarung, die vor dem 1. Jänner 2005 wirksam wurde (Satz 1); bei später wirksamen nur, wenn das Ende der Laufzeit nach dem zum Abschluss bestehenden
+    voraussichtlichen frühestmöglichen Pensionsstichtag festgelegt wurde (`laufzeitNachStichtag`, Satz 2). `none`: Abs 2 sagt nichts.
+    @key art7p82/abs2/satz1
+    @key art7p82/abs2/satz2 -/
+def abs2NichtEntgegen (nurUebergangsrecht bezogen : Bool) (wirksam : Datum) (laufzeitNachStichtag : Bool) : Option Bool :=
+  if nurUebergangsrecht && !bezogen && (Datum.lt wirksam (d 2005 1 1) || laufzeitNachStichtag) then some true else none
+
+/-- Abs 3 AlVG: Liegen die Voraussetzungen für eine Korridor- oder Schwerarbeitspension nach § 4 Abs 2 oder 3 APG vor, wird sie nicht bezogen und wurde das Ende der Laufzeit nach dem zum Abschluss
+    bestehenden voraussichtlichen frühestmöglichen Pensionsstichtag festgelegt, steht § 27 Abs 3 dem Anspruch nicht entgegen; sonst sagt Abs 3 nichts (`none`).
+    @key art7p82/abs3 -/
+def abs3NichtEntgegen (korridorOderSchwerarbeit bezogen laufzeitNachStichtag : Bool) : Option Bool :=
+  if korridorOderSchwerarbeit && !bezogen && laufzeitNachStichtag then some true else none
+
+/-- **Satz (Beispiele, beidseitig):** Abs 2: wirksam am 31. 12. 2004 genügt; am 1. 1. 2005 nur mit Laufzeit nach dem Stichtag; bei Bezug oder ohne die Übergangsrechte nichts. Abs 3: alle drei Voraussetzungen nötig. -/
+theorem entgegen_beispiele :
+    abs2NichtEntgegen true false (d 2004 12 31) false = some true ∧ abs2NichtEntgegen true false (d 2005 1 1) false = none ∧
+    abs2NichtEntgegen true false (d 2005 1 1) true = some true ∧ abs2NichtEntgegen true true (d 2004 1 1) true = none ∧
+    abs2NichtEntgegen false false (d 2004 1 1) true = none ∧
+    abs3NichtEntgegen true false true = some true ∧ abs3NichtEntgegen true false false = none ∧ abs3NichtEntgegen true true true = none ∧
+    abs3NichtEntgegen false false true = none := by
+  decide
+
+/-! ## Abs 4: Verlängerung kontinuierlicher Vereinbarungen -/
+
+/-- Abs 4 Satz 1 AlVG: Kontinuierliche Vereinbarungen, die vor dem 1. Jänner 2013 wirksam geworden sind und kürzer als fünf Jahre dauern (Dauer in Monaten unter 60), können auf bis zu fünf Jahre
+    (60 Monate) verlängert werden; `none`: Satz 1 sagt nichts. Satz 2: Bis zum frühestmöglichen Pensionsantritt kann verlängert werden, wenn sich der Pensionsstichtag auf Grund von Änderungen im
+    Pensionsrecht nach hinten verschiebt (`spaeterStichtag`).
+    @key art7p82/abs4/satz1
+    @key art7p82/abs4/satz2 -/
+def verlaengerungsHoechstdauer (kontinuierlich : Bool) (wirksam : Datum) (dauerMonate : Nat) (spaeterStichtag : Bool) : Option (Option Nat) :=
+  if kontinuierlich && Datum.lt wirksam (d 2013 1 1) && dauerMonate < 60 then some (some 60)
+  else if spaeterStichtag then some none
+  else none
+
+/-- **Satz (Beispiele, beidseitig):** 59 Monate, wirksam am 31. 12. 2012: bis 60 Monate; 60 Monate oder wirksam ab 1. 1. 2013: Satz 1 nicht (Satz 2 nur bei späterem Stichtag; `some none` heißt bis zum frühestmöglichen
+    Pensionsantritt). -/
+theorem verlaengerung_beispiele :
+    verlaengerungsHoechstdauer true (d 2012 12 31) 59 false = some (some 60) ∧ verlaengerungsHoechstdauer true (d 2012 12 31) 60 false = none ∧
+    verlaengerungsHoechstdauer true (d 2013 1 1) 59 false = none ∧ verlaengerungsHoechstdauer true (d 2013 1 1) 59 true = some none ∧
+    verlaengerungsHoechstdauer false (d 2012 12 31) 59 false = none := by
+  decide
+
+/-! ## Abs 5: Maßnahmen gegen die Verbreitung von COVID-19 -/
+
+/-- Der erste Tag des Zeitraums nach Abs 5 (15. März 2020). -/
+def covidBeginn : Datum := d 2020 3 15
+
+/-- Der letzte Tag des Zeitraums nach Abs 5 (31. März 2022). -/
+def covidEnde : Datum := d 2022 3 31
+
+/-- Liegt der Tag im Zeitraum des Abs 5? -/
+def imCovidZeitraum (tag : Datum) : Bool := Datum.le covidBeginn tag && Datum.le tag covidEnde
+
+/-- Abs 5 Satz 1 AlVG: Unterbrechungen des Dienstverhältnisses und Änderungen der verkürzten Normalarbeitszeit zwischen dem 15. März 2020 und längstens dem 31. März 2022 schaden der Altersteilzeit
+    nicht, wenn sie die Folge von Maßnahmen zur Verhinderung der Verbreitung von COVID-19 sind (`folgeVonMassnahmen`, Wertung) und das Dienstverhältnis danach entsprechend fortgesetzt wird. `ja`:
+    schadet nicht; `nein`: Abs 5 greift nicht ein; `offen`: von der Wertung abhängig.
+    @key art7p82/abs5/satz1 -/
+def covidSchadetNicht (von bis : Datum) (folgeVonMassnahmen : Wertung) (fortgesetzt : Bool) : Wertung :=
+  if imCovidZeitraum von && imCovidZeitraum bis && Datum.le von bis && fortgesetzt then folgeVonMassnahmen else .nein
+
+/-- Abs 5 Satz 2 und 3: Im Zeitraum ist die Einstellung einer Ersatzarbeitskraft nicht verpflichtend (Satz 2), und Abweichungen führen zu keiner Änderung des Altersteilzeitmodells (Satz 3); außerhalb
+    des Zeitraums sagt Abs 5 nichts (`none`).
+    @key art7p82/abs5/satz2
+    @key art7p82/abs5/satz3 -/
+def ersatzarbeitskraftPflicht (tag : Datum) : Option Bool := if imCovidZeitraum tag then some false else none
+
+/-- Abs 5 Satz 5 und 6: Der Jahreszeitraum nach § 27 Abs 2 Z 2 und 3 verlängert sich um den Zeitraum der unterbrochenen oder reduzierten Normalarbeitszeit (in Tagen). Das Höchstausmaß der Altersteilzeit
+    erhöht sich dadurch nicht.
+    @key art7p82/abs5/satz5
+    @key art7p82/abs5/satz6 -/
+def verlaengerterJahreszeitraumTage (basis unterbrochen : Nat) : Nat := basis + unterbrochen
+
+/-- Das Höchstausmaß der Altersteilzeit in Monaten nach Abs 5 Satz 6: unverändert. -/
+def hoechstausmassMonate (hoechst : Nat) : Nat := hoechst
+
+/-- **Satz (Beispiele, beidseitig):** Zeitraum: 14. 3. 2020 nicht, 15. 3. 2020 ja; 31. 3. 2022 ja, 1. 4. 2022 nicht; die Wertung bleibt, wenn alle Bedingungen erfüllt sind (`ja`, `offen`), sonst `nein`. -/
+theorem covid_beispiele :
+    imCovidZeitraum (d 2020 3 14) = false ∧ imCovidZeitraum (d 2020 3 15) = true ∧ imCovidZeitraum (d 2022 3 31) = true ∧ imCovidZeitraum (d 2022 4 1) = false ∧
+    covidSchadetNicht (d 2020 4 1) (d 2020 6 30) .ja true = .ja ∧ covidSchadetNicht (d 2020 4 1) (d 2020 6 30) .offen true = .offen ∧
+    covidSchadetNicht (d 2020 4 1) (d 2020 6 30) .ja false = .nein ∧ covidSchadetNicht (d 2020 3 1) (d 2020 6 30) .ja true = .nein ∧
+    covidSchadetNicht (d 2022 3 1) (d 2022 4 1) .ja true = .nein ∧ covidSchadetNicht (d 2020 4 1) (d 2020 4 1) .ja true = .ja ∧
+    ersatzarbeitskraftPflicht (d 2021 1 1) = some false ∧ ersatzarbeitskraftPflicht (d 2022 4 1) = none := by
+  decide
+
+/-- **Satz (Jahreszeitraum und Höchstausmaß):** 365 Tage plus 61 Tage Unterbrechung sind 426 Tage; das Höchstausmaß bleibt bei 60 Monaten. -/
+theorem jahreszeitraum_beispiele : verlaengerterJahreszeitraumTage 365 61 = 426 ∧ hoechstausmassMonate 60 = 60 := by
+  decide
+
+/-! ## Abs 6: Pensionsantrittsalter und Frauen -/
+
+/-- Abs 6 Satz 1 AlVG: Vereinbarungen, bei denen sich durch BGBl. I Nr. 11/2023 ein früheres Pensionsantrittsalter ergibt, können wie bewilligt fortgeführt oder früher beendet werden, wenn sie vor dem
+    Inkrafttreten (1. Jänner 2023, Annahme 3) bewilligt wurden.
+    @key art7p82/abs6/satz1 -/
+def abs6Satz1 (bewilligt : Datum) (fruehereresPensionsalter : Bool) : Bool := fruehereresPensionsalter && Datum.lt bewilligt (d 2023 1 1)
+
+/-- Abs 6 Satz 2 AlVG: Vereinbarungen mit weiblichen Versicherten, für die bis spätestens Ende 2023 ein Antrag gestellt wird, können einen Zeitraum von höchstens sechs Monaten nach Vollendung des
+    Regelpensionsalters umfassen.
+    @key art7p82/abs6/satz2 -/
+def abs6Satz2 (weiblich : Bool) (antrag : Datum) (monateNachRegelpensionsalter : Nat) : Bool :=
+  weiblich && Datum.le antrag (d 2023 12 31) && monateNachRegelpensionsalter ≤ 6
+
+/-- Abs 6 Satz 3 AlVG: Entgegenstehende Bestimmungen des § 27 sind für diese Vereinbarungen unbeachtlich, sofern die höchstmögliche Bezugsdauer von fünf Jahren (60 Monate) nicht überschritten
+    wird und keine der in § 27 Abs 3 genannten Versicherungsleistungen bezogen wird.
+    @key art7p82/abs6/satz3 -/
+def abs6Satz3 (bezugsdauerMonate : Nat) (versicherungsleistungBezogen : Bool) : Bool := bezugsdauerMonate ≤ 60 && !versicherungsleistungBezogen
+
+/-- **Satz (Beispiele, beidseitig):** Satz 1: bewilligt am 31. 12. 2022 ja, am 1. 1. 2023 nein. Satz 2: Antrag am 31. 12. 2023 ja, am 1. 1. 2024 nein; 6 Monate ja, 7 nein; nur für Frauen. Satz 3: 60 Monate ja, 61 nein. -/
+theorem abs6_beispiele :
+    abs6Satz1 (d 2022 12 31) true = true ∧ abs6Satz1 (d 2023 1 1) true = false ∧
+    abs6Satz2 true (d 2023 12 31) 6 = true ∧ abs6Satz2 true (d 2024 1 1) 6 = false ∧ abs6Satz2 true (d 2023 12 31) 7 = false ∧ abs6Satz2 false (d 2023 12 31) 6 = false ∧
+    abs6Satz3 60 false = true ∧ abs6Satz3 61 false = false ∧ abs6Satz3 60 true = false := by
+  decide
+
+/-! ## Abs 7: Blockzeitvereinbarungen -/
+
+/-- Das Jahr, nach dem sich der Aufwandsersatz bei Blockzeitvereinbarungen richtet: das Jahr des Laufzeitbeginns, bei später beginnendem Anspruch das Jahr des Anspruchsbeginns (Satz 2). -/
+def massgeblichesJahr (laufzeitBeginn anspruchsBeginn : Datum) : Nat :=
+  if Datum.lt laufzeitBeginn anspruchsBeginn then anspruchsBeginn.jahr else laufzeitBeginn.jahr
+
+/-- Abs 7 Satz 1 und 2 AlVG: Der abzugeltende Anteil der Aufwendungen bei Blockzeitvereinbarungen in Promille (42,5 vH = 425): Laufzeit 2024 425 (nur wenn der Antrag nach dem 12. September 2023 bei der
+    regionalen Geschäftsstelle eingelangt ist), 2025 350, 2026 275, 2027 200, 2028 100; ab 1. Jänner 2029 keine Aufwandsabgeltung (0). `none`: Abs 7 nennt für den Fall nichts (keine Blockzeit,
+    Jahr vor 2024, Laufzeit 2024 mit früherem Antrag).
+    @key art7p82/abs7/satz1
+    @key art7p82/abs7/satz2 -/
+def aufwandsersatzPromille (blockzeit : Bool) (laufzeitBeginn anspruchsBeginn antragEingelangt : Datum) : Option Nat :=
+  if !blockzeit then none
+  else
+    match massgeblichesJahr laufzeitBeginn anspruchsBeginn with
+    | 2024 => if Datum.lt (d 2023 9 12) antragEingelangt then some 425 else none
+    | 2025 => some 350
+    | 2026 => some 275
+    | 2027 => some 200
+    | 2028 => some 100
+    | j => if 2029 ≤ j then some 0 else none
+
+/-- **Satz (Beispiele, beidseitig):** 2024 mit Antrag am 12. 9. 2023 keine Aussage, am 13. 9. 2023 425; Laufzeit am 31. 12. 2023 keine Aussage, am 1. 1. 2024 425; 31. 12. 2028 100, 1. 1. 2029 null; Anspruch
+    erst im Folgejahr zählt das Jahr des Anspruchs; ohne Blockzeit nichts. -/
+theorem aufwandsersatz_beispiele :
+    aufwandsersatzPromille true (d 2024 3 1) (d 2024 3 1) (d 2023 9 12) = none ∧ aufwandsersatzPromille true (d 2024 3 1) (d 2024 3 1) (d 2023 9 13) = some 425 ∧
+    aufwandsersatzPromille true (d 2023 12 31) (d 2023 12 31) (d 2023 9 13) = none ∧ aufwandsersatzPromille true (d 2024 1 1) (d 2024 1 1) (d 2023 9 13) = some 425 ∧
+    aufwandsersatzPromille true (d 2025 7 1) (d 2025 7 1) (d 2025 1 1) = some 350 ∧ aufwandsersatzPromille true (d 2027 7 1) (d 2027 7 1) (d 2027 1 1) = some 200 ∧
+    aufwandsersatzPromille true (d 2028 12 31) (d 2028 12 31) (d 2028 1 1) = some 100 ∧ aufwandsersatzPromille true (d 2029 1 1) (d 2029 1 1) (d 2028 1 1) = some 0 ∧
+    aufwandsersatzPromille true (d 2025 11 1) (d 2026 2 1) (d 2025 1 1) = some 275 ∧ aufwandsersatzPromille false (d 2025 11 1) (d 2025 11 1) (d 2025 1 1) = none := by
+  decide
+
+/-- **Satz (Stufen):** Die Sätze 2025 bis 2028 (Laufzeit am 1. Jänner des Jahres) fallen streng. -/
+theorem aufwandsersatz_stufen :
+    (aufwandsersatzPromille true (d 2025 1 1) (d 2025 1 1) (d 2023 9 13)).bind (fun a =>
+      (aufwandsersatzPromille true (d 2026 1 1) (d 2026 1 1) (d 2023 9 13)).bind (fun b =>
+        (aufwandsersatzPromille true (d 2027 1 1) (d 2027 1 1) (d 2023 9 13)).bind (fun c =>
+          (aufwandsersatzPromille true (d 2028 1 1) (d 2028 1 1) (d 2023 9 13)).map (fun e => decide (a > b ∧ b > c ∧ c > e))))) = some true := by
+  decide
+
+/-- Abs 7 Satz 4 AlVG: Die Neufassung von § 27 Abs 2 Z 3 lit a und Abs 5 erster Satz ist auf Blockzeitvereinbarungen anzuwenden, deren Laufzeit nach dem 31. Oktober 2026 beginnt.
+    @key art7p82/abs7/satz4 -/
+def neuesRechtBlockzeit (laufzeitBeginn : Datum) : Bool := Datum.lt (d 2026 10 31) laufzeitBeginn
+
+/-- Abs 7 Satz 5 AlVG: Besteht der Anspruch erst nach Beginn der Laufzeit, richtet sich die Berechnung des Lohnausgleiches nach dem Zeitpunkt des Anspruchsbeginns; dieselbe offene Frage wie bei
+    § 79 Abs 194 (`AustrianLawLean.AlVG.Inkrafttreten79.neueBerechnung194`).
+    @key art7p82/abs7/satz5 -/
+def neueBerechnungBlockzeit (laufzeitBeginn anspruchsBeginn : Datum) : Wertung :=
+  if neuesRechtBlockzeit laufzeitBeginn then .ja
+  else AustrianLawLean.AlVG.Inkrafttreten79.neueBerechnung194 laufzeitBeginn anspruchsBeginn
+
+/-- **Satz (Beispiele, beidseitig):** Laufzeit am 31. 10. 2026 nicht, am 1. 11. 2026 ja; bei späterem Anspruchsbeginn ab 1. 11. 2026 bleibt es offen. -/
+theorem blockzeit_beispiele :
+    neuesRechtBlockzeit (d 2026 10 31) = false ∧ neuesRechtBlockzeit (d 2026 11 1) = true ∧
+    neueBerechnungBlockzeit (d 2026 10 1) (d 2026 10 15) = .nein ∧ neueBerechnungBlockzeit (d 2026 10 1) (d 2026 11 1) = .offen ∧
+    neueBerechnungBlockzeit (d 2026 11 1) (d 2026 11 1) = .ja := by
+  decide
+
+/-! ## Abs 8: Regelpensionsalter in fünf Jahren -/
+
+/-- Abs 8 Satz 1 Z 1 bis 3 AlVG: Für Personen, die ihr Regelpensionsalter nach spätestens fünf Jahren vollenden, gebührt Altersteilzeitgeld für Vereinbarungen, deren Laufzeit nach Ablauf des 31. Dezember 2025
+    beginnt, für längstens viereinhalb Jahre (9 Halbjahre), nach Ablauf des 31. Dezember 2026 für vier Jahre (8) und nach Ablauf des 31. Dezember 2027 und vor dem 1. Jänner 2029 für dreieinhalb Jahre (7).
+    Das Ergebnis zählt in Halbjahren. `none`: Abs 8 trifft keine Aussage (Laufzeit bis 31. 12. 2025, ab 1. 1. 2029 oder Regelpensionsalter später als in fünf Jahren).
+    @key art7p82/abs8/satz1
+    @key art7p82/abs8/z1
+    @key art7p82/abs8/z2
+    @key art7p82/abs8/z3 -/
+def hoechstdauerHalbjahre (regelpensionsalterBinnenFuenfJahren : Bool) (laufzeitBeginn : Datum) : Option Nat :=
+  if !regelpensionsalterBinnenFuenfJahren then none
+  else if Datum.lt (d 2028 12 31) laufzeitBeginn then none
+  else if Datum.lt (d 2027 12 31) laufzeitBeginn then some 7
+  else if Datum.lt (d 2026 12 31) laufzeitBeginn then some 8
+  else if Datum.lt (d 2025 12 31) laufzeitBeginn then some 9
+  else none
+
+/-- **Satz (Beispiele, beidseitig an jeder Grenze):** 31. 12. 2025 keine Aussage, 1. 1. 2026 4,5 Jahre; 31. 12. 2026 4,5, 1. 1. 2027 4 Jahre; 31. 12. 2027 4, 1. 1. 2028 3,5 Jahre; 31. 12. 2028 3,5, 1. 1. 2029 keine Aussage;
+    bei späterem Regelpensionsalter keine Aussage. -/
+theorem dauer_beispiele :
+    hoechstdauerHalbjahre true (d 2025 12 31) = none ∧ hoechstdauerHalbjahre true (d 2026 1 1) = some 9 ∧
+    hoechstdauerHalbjahre true (d 2026 12 31) = some 9 ∧ hoechstdauerHalbjahre true (d 2027 1 1) = some 8 ∧
+    hoechstdauerHalbjahre true (d 2027 12 31) = some 8 ∧ hoechstdauerHalbjahre true (d 2028 1 1) = some 7 ∧
+    hoechstdauerHalbjahre true (d 2028 12 31) = some 7 ∧ hoechstdauerHalbjahre true (d 2029 1 1) = none ∧
+    hoechstdauerHalbjahre false (d 2026 6 1) = none := by
+  decide
+
+/-- Die Tabelle des Abs 8 (Schlussteil, Satz 1): Laufzeit nach Ablauf des Tages: erforderliche Wochen. -/
+def wochenTabelle : List (Datum × Nat) :=
+  [ (d 2025 12 31, 788), (d 2026 3 31, 796), (d 2026 6 30, 804), (d 2026 9 30, 812), (d 2026 12 31, 820), (d 2027 3 31, 828), (d 2027 6 30, 836),
+    (d 2027 9 30, 844), (d 2027 12 31, 852), (d 2028 3 31, 860), (d 2028 6 30, 868), (d 2028 9 30, 876), (d 2028 12 31, 884) ]
+
+/-- Abs 8 Schlussteil Satz 1 AlVG: Das Ausmaß der innerhalb der Rahmenfrist erforderlichen arbeitslosenversicherungspflichtigen Beschäftigungszeiten beträgt für Vereinbarungen, deren Laufzeit nach dem
+    31. Dezember 2025 beginnt, 788 Wochen, und steigt je Quartal um 8 Wochen bis 884 Wochen für Laufzeiten nach dem 31. Dezember 2028. Es gilt die letzte Zeile, deren Tag vor dem Laufzeitbeginn liegt;
+    `none`: Laufzeit bis 31. 12. 2025, keine Aussage.
+    @key art7p82/abs8/s1/satz1 -/
+def wochenErforderlich (laufzeitBeginn : Datum) : Option Nat :=
+  ((wochenTabelle.filter (fun z => Datum.lt z.1 laufzeitBeginn)).getLast?).map (fun z => z.2)
+
+/-- Abs 8 Schlussteil Satz 2 AlVG: § 27 Abs 4 ist mit der Maßgabe anzuwenden, dass die bloße Erfüllung der Anspruchsvoraussetzungen für eine der genannten Leistungen dem Bezug von Altersteilzeitgeld für den
+    jeweils in Z 1 bis 3 genannten Zeitraum nicht schadet (nur Erfüllung, kein Bezug); sonst sagt Satz 2 nichts (`none`).
+    @key art7p82/abs8/s1/satz2 -/
+def erfuellungSchadetNicht (bezug nurErfuellung : Bool) : Option Bool := if !bezug && nurErfuellung then some true else none
+
+/-- **Satz (Beispiele, beidseitig):** 31. 12. 2025 keine Aussage, 1. 1. 2026 788 Wochen; 31. 3. 2026 788, 1. 4. 2026 796; 31. 12. 2028 876, 1. 1. 2029 884; weit danach weiter 884. Satz 2: nur Erfüllung ohne Bezug. -/
+theorem wochen_beispiele :
+    wochenErforderlich (d 2025 12 31) = none ∧ wochenErforderlich (d 2026 1 1) = some 788 ∧ wochenErforderlich (d 2026 3 31) = some 788 ∧ wochenErforderlich (d 2026 4 1) = some 796 ∧
+    wochenErforderlich (d 2028 12 31) = some 876 ∧ wochenErforderlich (d 2029 1 1) = some 884 ∧ wochenErforderlich (d 2035 6 1) = some 884 ∧
+    erfuellungSchadetNicht false true = some true ∧ erfuellungSchadetNicht true true = none ∧ erfuellungSchadetNicht false false = none := by
+  decide
+
+/-- **Satz (Tabelle Zeile für Zeile, Datum als JJJJMMTT):** Jede Zeile führt genau Tag und Wochenzahl des Textes. -/
+theorem wochenTabelle_zeilenweise :
+    wochenTabelle.map (fun z => (z.1.jahr * 10000 + z.1.monat * 100 + z.1.tag, z.2)) =
+      [ (20251231, 788), (20260331, 796), (20260630, 804), (20260930, 812), (20261231, 820), (20270331, 828), (20270630, 836),
+        (20270930, 844), (20271231, 852), (20280331, 860), (20280630, 868), (20280930, 876), (20281231, 884) ] := by
+  decide
+
+/-- **Satz (Grenzen für jede Zeile):** Am Folgetag jeder Tabellenzeile gilt der Wert der Zeile, am Tag selbst nicht. -/
+theorem wochen_grenzen :
+    wochenTabelle.all (fun z => wochenErforderlich (Datum.folgetag z.1) == some z.2 && wochenErforderlich z.1 != some z.2) = true := by
+  decide +kernel
+
+/-- **Satz (Stufen zu 8 Wochen):** Jede Zeile liegt genau 8 Wochen über der vorigen. -/
+theorem wochen_stufen :
+    ((wochenTabelle.map (·.2)).zip ((wochenTabelle.map (·.2)).drop 1)).all (fun p => p.2 == p.1 + 8) = true := by
+  decide
+
+end AustrianLawLean.AlVG.Altersteilzeit82
