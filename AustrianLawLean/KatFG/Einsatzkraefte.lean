@@ -49,6 +49,8 @@ des Landes an den Dienstgeber.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Z 3 lit b KatFG 1996 | `zuschuss_append`, `grenze_acht_stunden`, `oeffentlicher_dienstgeber_kein_zuschuss`
+
 namespace AustrianLawLean.KatFG.Einsatzkraefte
 
 /-- Die Art des Einsatzes nach § 3 Z 3 lit b: Großschadensereignis, Bergrettungseinsatz oder ein anderer Einsatz. -/

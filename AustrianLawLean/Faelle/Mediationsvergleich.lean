@@ -42,6 +42,8 @@ Die Frage, ob der Streit um einen Werklohn dem Verjährungsrecht des ABGB unterl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 22 ZivMediatG, § 902 ABGB | `fall_klage_rechtzeitig`, `fall_nicht_eingetragen`
+
 namespace AustrianLawLean.Faelle.Mediationsvergleich
 
 open AustrianLawLean.ZivMediatG

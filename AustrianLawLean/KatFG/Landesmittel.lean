@@ -58,6 +58,8 @@ Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 Z 1, 5, 5a, 5b KatFG 1996 | `sockel_summe`, `gekuerzt_summe_le`, `uebertragene_strasse_nie_z1`, `ruecklage_summe`
+
 namespace AustrianLawLean.KatFG.Landesmittel
 
 open AustrianLawLean.Grundlagen (Datum)

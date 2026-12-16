@@ -111,6 +111,8 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §8"` (6 Treffer) und `"Jour
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 11, 12 JournG, OGH RS0063062, RS0063036 | `halbe_5_bis_10`, `halbe_alle_fuenf`, `folge_genau_eines`, `schiedsspruch_bindet`
+
 namespace AustrianLawLean.JournG.Veraeusserung
 
 open AustrianLawLean.Grundlagen

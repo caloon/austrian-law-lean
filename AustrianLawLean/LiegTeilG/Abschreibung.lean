@@ -82,6 +82,8 @@ zugeschriebene Trennstücke); ob die Werte nach dem Verkehrswert oder anders zu 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Abs 3 bis 5, § 3 LiegTeilG (lastenfreie Abschreibung geringwertiger Trennstücke: 2 000 Euro, 5 % der Fläche, fünf Jahre) | `abs3_grenze`, `flaeche_grenze`, `zulaessig_ja_abs3_ja`, `zustimmung_macht_unbelastet`, `unbelastet_summe_unbeschraenkt`, `belastet_summe_begrenzt`
+
 namespace AustrianLawLean.LiegTeilG.Abschreibung
 
 open AustrianLawLean.Grundlagen

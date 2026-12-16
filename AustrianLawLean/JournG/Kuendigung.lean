@@ -96,6 +96,8 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 10, 14 JournG, OGH RS0063083, RS0112496 | `kuendigungsfrist_grenzen`, `kuendigungsfrist_monoton`, `urlaub_grenze_zehn_jahre`, `konkurs_keine_auflassung`
+
 namespace AustrianLawLean.JournG.Kuendigung
 
 open AustrianLawLean.Grundlagen

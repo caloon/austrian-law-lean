@@ -98,6 +98,8 @@ durch dieses Gesetz besonders geschützt“. Das stützt § 32 Z 1 (`unbefugteBe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15 bis 18, 31, 32 ZivMediatG | `nach_mediation_grenzen`, `aufbewahrung_grenze`, `verfolgbar_braucht_verlangen`, `ohne_strafdrohung`
+
 namespace AustrianLawLean.ZivMediatG.Pflichten
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung

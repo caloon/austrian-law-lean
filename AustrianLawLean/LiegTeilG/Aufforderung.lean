@@ -127,6 +127,8 @@ Regel für die Postaufgabe gerichtlicher Eingaben wurde nicht geprüft (offener 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 bis 7, 9, 14, 20 LiegTeilG, OGH RS0121708, RS0122077, RS0127270 | `einspruch_grenze`, `einspruch_vor_ende_hemmt`, `rs0122077_einer_genuegt`, `anmerkung_laenge`, `verjaehrung_nach_rechtskraft`, `verjaehrung_drei_jahre_dominiert`
+
 namespace AustrianLawLean.LiegTeilG.Aufforderung
 
 open AustrianLawLean.Grundlagen

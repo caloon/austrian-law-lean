@@ -80,6 +80,8 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 19, 20, 22 JournG, OGH RS0121566 | `orf_nie`, `ende_nicht_vor_fristende`, `hinterlegung_grenze`
+
 namespace AustrianLawLean.JournG.FreieMitarbeiter
 
 open AustrianLawLean.Grundlagen

@@ -205,12 +205,14 @@
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean"
-      ]
+      ],
+      "notiz": "Abs 1 zitiert"
     },
     {
       "kurz": "ABGB",

@@ -74,6 +74,8 @@ die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fa
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 22, § 17 Abs 1 ZivMediatG, VwGH 2006/06/0220 | `fristende_verschiebung`, `fristende_nie_frueher`, `nicht_eingetragen_keine_hemmung`
+
 namespace AustrianLawLean.ZivMediatG.Hemmung
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung

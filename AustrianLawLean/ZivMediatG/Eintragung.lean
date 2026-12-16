@@ -131,6 +131,8 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 13, 14, 19, 20 ZivMediatG, VwGH 2006/06/0220, Ra 2020/03/0048 | `alter_grenze`, `haftpflicht_grenzen`, `tatsache_fehlt_dann_nein`, `unter_fuenfzig_streichung_ja`, `fenster_vor_ende`
+
 namespace AustrianLawLean.ZivMediatG.Eintragung
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung

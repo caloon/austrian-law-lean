@@ -80,6 +80,8 @@ Abfragen `ris.py judikatur "KatFG 1996" --gericht Vwgh --text` (5 Treffer, alle 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Z 1 bis 4 KatFG 1996, VwGH 2006/17/0381 | `anteile_summe`, `teile_summe_grenzen`, `zuschuss_grenze_scharf`, `anerkennung_monoton`
+
 namespace AustrianLawLean.KatFG.Verteilung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

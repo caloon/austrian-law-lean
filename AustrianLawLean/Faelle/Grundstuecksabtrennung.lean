@@ -35,6 +35,8 @@ Die Wertermittlung, der Plan und die Beurkundung, die Zustellung und der Einspru
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Der Streifen am Gartenzaun (§ 13 LiegTeilG) | `fall_unzulaessig`, `fall_zustimmung`, `fall_nach_fuenf_jahren`
+
 namespace AustrianLawLean.Faelle.Grundstuecksabtrennung
 
 open AustrianLawLean.LiegTeilG.Abschreibung
