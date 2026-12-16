@@ -2146,6 +2146,7 @@ import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
 import AustrianLawLean.UGB.EigenkapitalGuV
+import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2155,6 +2156,7 @@ import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.Gesetzeskopf
 import AustrianLawLean.UGB.Gewinnausschuettung
+import AustrianLawLean.UGB.GremiumUmsetzung
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
 import AustrianLawLean.UGB.Jahresabschluss
@@ -2170,6 +2172,7 @@ import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
+import AustrianLawLean.UGB.OffenlegungKleineMittelgrosse
 import AustrianLawLean.UGB.OGAnmeldungBeteiligung
 import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.UGB.OGBeschlussfassung
@@ -2189,11 +2192,16 @@ import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
+import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 import AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
+import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
 import AustrianLawLean.UGB.UnternehmensuebergangHaftung
 import AustrianLawLean.UGB.Unternehmer
+import AustrianLawLean.UGB.Warenkauf
+import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
+import AustrianLawLean.UGB.Zurueckbehaltungsrecht
 import AustrianLawLean.UIG.Begriff
 import AustrianLawLean.UIG.Schranken
 import AustrianLawLean.UIG.Verfahren
