@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000264",
+  "indizes": [
+    "25 Hilfs- und Rettungswesen"
+  ],
   "normen": [
     {
       "kurz": "VbgFwG",
@@ -8,6 +11,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "LVB40003639",
+      "hash": "sha256:629c9d7809bdaf4dd6b4899d8c86de5d0f8449116569fbbc3089ad93b2938e60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
       ],

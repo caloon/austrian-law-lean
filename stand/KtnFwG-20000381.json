@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000381",
+  "indizes": [
+    "66 Feuerpolizei, Feuerwehr, Katastrophenhilfe"
+  ],
   "normen": [
     {
       "kurz": "KtnFwG",
@@ -8,6 +11,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LKT40020510",
+      "hash": "sha256:f998395ee5187492c7898983d88a4fad657b80c1679a03a4382ecbe0ed717a22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
       ],
@@ -20,6 +26,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LKT40015519",
+      "hash": "sha256:e322567707e8d6a84dca989389d15c5376d381ce5d0a97087cb1a657b0fb63dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
       ],
@@ -32,6 +41,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LKT40015520",
+      "hash": "sha256:a7c09004c92d36bee6418015ba93227d7eb0ddccb52d6460e231a100335eb885",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
       ],
