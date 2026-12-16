@@ -50,6 +50,8 @@ Bewilligung; `none` zählt als größter Wert) und keine Aussage eines Gesetzes.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Schwimmbecken und Carport in allen neun Bauordnungen (Querschnitte, kein neuer Gesetzestext) | `schwimmbecken_kleiner_nie_strenger`, `carport_kleiner_nie_strenger`, `abstandsflaechen_voraussetzung_pool_carport`
+
 namespace AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 
 open Grundlagen Grundlagen.Bauen
