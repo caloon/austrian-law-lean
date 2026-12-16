@@ -88,7 +88,9 @@ const allgemein = defineCollection({
     rechtsstand: z.string(),
     menue: z.array(z.object({
       titel: z.string(),
-      eintraege: z.array(z.object({ ziel: z.string(), name: z.string() })),
+      // `unter`: optionales Untermenü (dritte Ebene), im Kopf seitlich aufklappend
+      eintraege: z.array(z.object({ ziel: z.string(), name: z.string(),
+                                    unter: z.array(z.object({ ziel: z.string(), name: z.string() })).optional() })),
     })),
   }),
 });

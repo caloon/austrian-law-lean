@@ -4,6 +4,7 @@
   {
    "id": "notare",
    "name": "Notarstellen-Verordnungen",
+   "menuename": "Notarstellen",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Verordnungen des Justizministeriums, die eine Notarstelle errichten, verlegen oder auflassen, die Notarstellen eines Sprengels festlegen oder das Verfahren bei der Bewerbung und Besetzung regeln. Jede ist für sich sehr kurz (meist ein Paragraph und das Kopfdokument).",
    "regel": {"titel": "Notarstelle", "typ": ["V"], "kreis": ["Bund"]},
@@ -14,6 +15,7 @@
   {
    "id": "gemeindewappen-noe",
    "name": "Gemeindewappen und Gemeindefarben in Niederösterreich",
+   "menuename": "Gemeindewappen NÖ",
    "einheit": ["Kundmachung", "Kundmachungen"],
    "beschreibung": "Kundmachungen über die Verleihung eines Wappens und die Festlegung der Farben einer niederösterreichischen Gemeinde. Jede nennt eine Gemeinde im Titel.",
    "regel": {"titel": "^Wappen Gemeindefarben ", "kreis": ["Niederösterreich"]},
@@ -26,6 +28,7 @@
   {
    "id": "vfgh-kundmachungen",
    "name": "Kundmachungen von Entscheidungen des VfGH",
+   "menuename": "VfGH-Kundmachungen",
    "einheit": ["Kundmachung", "Kundmachungen"],
    "beschreibung": "Kundmachungen, mit denen eine Aufhebung, ein Ausspruch der Verfassungs- oder Gesetzwidrigkeit oder eine Kompetenzfeststellung des Verfassungsgerichtshofs verlautbart wird. Sie regeln nichts Neues, sondern machen eine Entscheidung bekannt.",
    "regel": {"titel": "^(VfGH|Kompetenzfeststellung durch den VfGH)", "typ": ["K", "k"]},
@@ -36,6 +39,7 @@
   {
    "id": "kaufkraftausgleichszulagen",
    "name": "Hundertsätze der Kaufkraftausgleichszulagen",
+   "menuename": "Kaufkraftausgleichszulagen",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Monatliche Verordnungen, die die Hundertsätze für die Kaufkraftausgleichszulagen von im Ausland verwendeten Bundesbediensteten festsetzen, je Monat eine.",
    "regel": {"titel": "^Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen", "typ": ["V"], "kreis": ["Bund"]},
@@ -46,6 +50,7 @@
   {
    "id": "strassenverlauf",
    "name": "Bestimmungen des Straßenverlaufs",
+   "menuename": "Straßenverlauf",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Verordnungen, die den Verlauf einer Bundesstraße (Autobahn, Schnellstraße) oder einer Landesstraße in einem bestimmten Abschnitt festlegen.",
    "regel": {"titel": "^Bestimmung des Straßenverlaufes", "typ": ["V"]},
@@ -56,6 +61,7 @@
   {
    "id": "scheidemuenzen",
    "name": "Ausgabe von Scheidemünzen (Schilling)",
+   "menuename": "Scheidemünzen",
    "einheit": ["Bundesgesetz", "Bundesgesetze"],
    "beschreibung": "Bundesgesetze über die Ausgabe einzelner Scheidemünzen in Schilling, meist Gedenkmünzen. Das Scheidemünzengesetz 1988 selbst gehört nicht dazu.",
    "regel": {"titel": "^Ausgabe von Scheidemünzen", "typ": ["BG"], "kreis": ["Bund"]},
@@ -66,6 +72,7 @@
   {
    "id": "akademische-grade",
    "name": "Akademische Grade von Universitätslehrgängen",
+   "menuename": "Akademische Grade",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Verordnungen, die für einen bestimmten Universitätslehrgang oder Lehrgang den zu verleihenden akademischen Grad (etwa „Master of Science“) festlegen.",
    "regel": {"titel": "^Akademischer Grad", "typ": ["V"], "kreis": ["Bund"]},
@@ -76,6 +83,7 @@
   {
    "id": "adr-kundmachungen",
    "name": "Kundmachungen zum ADR",
+   "menuename": "ADR-Kundmachungen",
    "einheit": ["Kundmachung", "Kundmachungen"],
    "beschreibung": "Kundmachungen zum Übereinkommen über die internationale Beförderung gefährlicher Güter auf der Straße (ADR), vor allem Sondervereinbarungen und ihr Widerruf. Das ADR selbst (ein Staatsvertrag) gehört nicht dazu.",
    "regel": {"titel": "^ADR", "typ": ["K"], "kreis": ["Bund"]},
@@ -86,6 +94,7 @@
   {
    "id": "section-control",
    "name": "Section-Control-Messstrecken",
+   "menuename": "Section Control",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Verordnungen, die eine Messstrecke für die abschnittsbezogene Geschwindigkeitsüberwachung (Section Control) auf einer Autobahn oder Schnellstraße festlegen.",
    "regel": {"titel": "^Section Control-Messstreckenverordnung", "typ": ["V"], "kreis": ["Bund"]},
@@ -96,6 +105,7 @@
   {
    "id": "embleme",
    "name": "Schutz von Namen und Emblemen internationaler Organisationen",
+   "menuename": "Namen und Embleme",
    "einheit": ["Kundmachung", "Kundmachungen"],
    "beschreibung": "Kundmachungen, mit denen Name, Abkürzung und Emblem einer internationalen Organisation oder eines Übereinkommens mitgeteilt werden.",
    "regel": {"titel": "^Name, Abkürzung", "typ": ["K"], "kreis": ["Bund"]},
@@ -106,6 +116,7 @@
   {
    "id": "bundesrechnungsabschluesse",
    "name": "Genehmigungen des Bundesrechnungsabschlusses",
+   "menuename": "Bundesrechnungsabschlüsse",
    "einheit": ["Bundesgesetz", "Bundesgesetze"],
    "beschreibung": "Bundesgesetze, mit denen der Nationalrat den Bundesrechnungsabschluss eines Jahres genehmigt, je Jahr eines.",
    "regel": {"titel": "^Genehmigung des Bundesrechnungsabschlusses", "typ": ["BG"], "kreis": ["Bund"]},
