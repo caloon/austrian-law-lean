@@ -17,6 +17,7 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/MindeststandardsAllaussagen.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Verordnung Mindestsicherung in Wien (WMG-VO 2026); Abs 1, 5, 12, 13 zitiert"
