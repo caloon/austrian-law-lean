@@ -325,6 +325,21 @@ prüfbar und aussagekräftig** ist:
      `text`, `laden_rev`); `speichern` legt jeden Eintrag in die Datei seines Gesetzes und schreibt nur geänderte Dateien.
      `python3 tools/stand_daten.py pruefen` (auch in `verify/check_sources.sh`) prüft Format und Zuordnung, `ordnen`
      verschiebt falsch abgelegte Einträge, `zusammen` gibt den ganzen Stand als ein JSON aus.
+     **Kopffeld `indizes` (seit 16. 12. 2026, Issue #1122):** Der Kopf jeder Gesetzesdatei steht immer in der Reihenfolge `land`
+     (nur Landesrecht), `gesetzesnummer`, `indizes`, danach `normen`, `judikatur`, `abdeckung` (`stand_daten.formatieren` und der
+     Merge-Treiber setzen das, auch wenn ein Merge es verschoben hat; `pruefen` meldet eine andere Reihenfolge als „nicht im
+     Format“, `ordnen` und `integrieren.py --nach-merge` richten sie, etwa nach einem Merge mit dem älteren Treiber eines Branches). `indizes` ist die Liste der RIS-Indizes des Gesetzes, wörtlich aus dem RIS
+     (`"20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"`, bei Bundesrecht `1x`–`9x`, bei Landesrecht die eigene Systematik
+     des Landes); `[]` heißt „im RIS ohne Index“. Die Webseite (`gesetze/alle.html`, `gesetze/sachgebiet/<id>.html`) ordnet
+     Bundesgesetze danach in die neun Sachgebiete des Bundesrechts-Index ein; Namen von Sachgebieten und Gruppen stehen in
+     `tools/ris_systematik.json` (aus dem „Index des Bundesrechts“ des RIS, mit URL und Abrufdatum; nie von Hand geraten,
+     unbekannte Gruppen heißen „Gruppe XX“), Landesrecht und Bundesnormen ohne Index stehen je Bundesland bzw. unter „Ohne
+     Zuordnung“. **Ablauf:** Neue Gesetze legen `tools/integrieren.py` (Paket, `--eintraege`) und `tools/ris.py stand
+     --hash-nachtragen` an; beide holen die Indizes aller Gesetze ohne das Feld gleich mit (eine RIS-Abfrage je Gesetz, höflich
+     mit 1 s Pause). Ohne Netz bleibt es bei einem Hinweis, und `stand_daten.py pruefen` ist trotzdem grün: Ein fehlendes Feld ist
+     nur ein Hinweis („N Gesetz(e) ohne `indizes`“), ein ungültiger Wert (keine Liste nicht-leerer Zeichenketten) ein Fehler. Nachholen:
+     `python3 tools/ris.py indizes [--speichern] [--alle] [--pause S]` (fragt je Gesetz ohne Feld einmal ab, ohne `--speichern`
+     nur Anzeige; Pause mindestens 1 s; Zwischenstände werden auch bei Abbruch gespeichert).
      **Zweige von vor der Umstellung** (noch mit `stand.json`): Der Merge endet mit einem Konflikt auf `stand.json`
      (bei uns gelöscht, im Zweig geändert; mergt man main in den alten Zweig, umgekehrt). `python3 tools/integrieren.py --nach-merge` (oder, nur für den alten
      Zweig in main, `python3 tools/stand_daten.py nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des

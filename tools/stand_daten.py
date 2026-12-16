@@ -55,9 +55,19 @@ JUDIKATUR_ALIAS = {
 }
 
 
+def kopf_zuerst(daten):
+    """Bei einer Gesetzesdatei (Objekt mit `gesetzesnummer`) stehen die Kopffelder immer vorn, in fester Reihenfolge
+    `land`, `gesetzesnummer`, `indizes`; danach der Rest in seiner Reihenfolge. Sonst (kopf.json, Listen) unverändert.
+    Auch der Merge-Treiber (`tools/merge_stand.py`) schreibt so; ein Merge kann `indizes` sonst hinter `abdeckung` setzen."""
+    if not (isinstance(daten, dict) and "gesetzesnummer" in daten):
+        return daten
+    kopf = {k: daten[k] for k in KOPFFELDER_DATEI if k in daten}
+    return {**kopf, **{k: v for k, v in daten.items() if k not in kopf}}
+
+
 def formatieren(daten) -> str:
     """Format aller Stand-Dateien (wie früher stand.json); der Merge-Treiber schreibt genauso."""
-    return json.dumps(daten, indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(kopf_zuerst(daten), indent=2, ensure_ascii=False) + "\n"
 
 
 def _ascii(text: str) -> str:
@@ -284,15 +294,7 @@ def setze_indizes(updates: dict[tuple, list[str]], pfad: Path | str | None = Non
         g = _gesetz(d)
         if g not in updates:
             continue
-        neu_obj: dict = {}
-        if d.get("land"):
-            neu_obj["land"] = d["land"]
-        neu_obj["gesetzesnummer"] = d["gesetzesnummer"]
-        neu_obj["indizes"] = list(updates[g])
-        for k, v in d.items():
-            if k not in ("land", "gesetzesnummer", "indizes"):
-                neu_obj[k] = v
-        neu = formatieren(neu_obj)
+        neu = formatieren({**d, "indizes": list(updates[g])})   # `formatieren` setzt den Kopf in die feste Reihenfolge
         if f.read_text(encoding="utf-8") != neu:
             f.write_text(neu, encoding="utf-8")
             geaendert.append(f.name)
@@ -404,9 +406,29 @@ def nachmergen(basis_rev: str, zweig_rev: str, wurzel: Path | str | None = None,
 
 # --- Prüfung (Gate) ------------------------------------------------------------------------------------------------------
 
-def pruefen(wurzel: Path | str | None = None, *, indizes_pflicht: bool = False) -> list[str]:
-    """Fehler: altes stand.json noch da, Datei nicht im Format, Eintrag in der falschen Datei, Kopf fehlt.
-    Mit `indizes_pflicht=True` (Gate): jede Gesetzesdatei braucht `indizes` (Liste von RIS-Indizes oder `[]` für „ohne Index“)."""
+def ohne_indizes(wurzel: Path | str | None = None) -> list[str]:
+    """Dateien in `stand/`, deren Kopf noch kein Feld `indizes` hat (nur ein Hinweis, kein Fehler: die Webseite ordnet
+    das Gesetz dann unter „Ohne Zuordnung“ ein; nachtragen mit `python3 tools/ris.py indizes --speichern`)."""
+    p, einzeln = _verzeichnis(wurzel)
+    if einzeln or not p.is_dir():
+        return []
+    erg = []
+    for f in sorted(p.glob("*.json")):
+        if f.name in (KOPF, ALLGEMEIN):
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and d.get("gesetzesnummer") and "indizes" not in d:
+            erg.append(f.name)
+    return erg
+
+
+def pruefen(wurzel: Path | str | None = None) -> list[str]:
+    """Fehler: altes stand.json noch da, Datei nicht im Format, Eintrag in der falschen Datei, Kopf fehlt, `indizes` mit
+    ungültigem Wert (Liste nicht-leerer Zeichenketten, `[]` heißt „ohne Index“). Ein fehlendes Feld `indizes` ist kein
+    Fehler (siehe `ohne_indizes`)."""
     w = Path(wurzel) if wurzel is not None else ROOT
     fehler = []
     if (w / "stand.json").exists():
@@ -437,8 +459,6 @@ def pruefen(wurzel: Path | str | None = None, *, indizes_pflicht: bool = False) 
             elif "indizes" in d:
                 if not isinstance(d["indizes"], list) or not all(isinstance(x, str) and x.strip() for x in d["indizes"]):
                     fehler.append(f"{VERZEICHNIS}/{f.name}: indizes muss eine Liste nicht-leerer Zeichenketten sein (oder [] für ohne Index)")
-            elif indizes_pflicht:
-                fehler.append(f"{VERZEICHNIS}/{f.name}: indizes fehlt (mit `python3 tools/ris.py indizes --speichern` ergänzen oder [] für ohne Index)")
         if not re.fullmatch(r"[A-Za-z0-9-]+\.json", f.name):
             fehler.append(f"{VERZEICHNIS}/{f.name}: Dateiname nur aus Buchstaben, Ziffern und - (keine Umlaute)")
         roh[f.name] = d
@@ -494,7 +514,6 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--zweig", default="MERGE_HEAD", help="nachmergen: der gemergte Zweig (Standard: MERGE_HEAD)")
     ap.add_argument("--basis", help="nachmergen: Basis (Standard: git merge-base HEAD ZWEIG)")
     ap.add_argument("--wurzel", default=str(ROOT), help="Repo-Wurzel (Standard: dieses Repo)")
-    ap.add_argument("--ohne-indizes", action="store_true", help="pruefen: fehlende `indizes` im Kopf nicht als Fehler melden")
     a = ap.parse_args(argv)
     w = Path(a.wurzel)
     if a.befehl == "teilen":
@@ -522,9 +541,13 @@ def main(argv: list[str]) -> int:
     if a.befehl == "zusammen":
         sys.stdout.write(formatieren(laden(Path(a.aus) if a.aus else w)))
         return 0
-    fehler = pruefen(w, indizes_pflicht=not a.ohne_indizes)
+    fehler = pruefen(w)
     for f in fehler:
         print("FEHLER:", f)
+    fehlt = ohne_indizes(w)
+    if fehlt:
+        print(f"HINWEIS: {len(fehlt)} Gesetz(e) ohne `indizes` im Kopf ({', '.join(fehlt[:5])}{', …' if len(fehlt) > 5 else ''}); "
+              "die Webseite ordnet sie unter „Ohne Zuordnung“ ein. Nachtragen: python3 tools/ris.py indizes --speichern")
     if not fehler:
         print(f"OK: {VERZEICHNIS}/ ({len(dateien(w))} Dateien)")
     return 1 if fehler else 0

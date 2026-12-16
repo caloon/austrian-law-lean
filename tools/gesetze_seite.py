@@ -562,86 +562,56 @@ def _nachfahren(k: Knoten) -> list[Knoten]:
 
 # --- Übersicht: alle Gesetze im Modell und Sachgebiete (RIS-Index, Issue #1122) ---------------------------
 
-# Neun amtliche Sachgebiete der Bundesrechts-Systematik (erste Ziffer des RIS-Index) plus „Ohne Zuordnung“
-# für Landesrecht (die neun Bundesländer haben jeweils eigene, inkompatible Index-Systematiken) und Bundesnormen ohne 1x–9x-Index.
-SACHGEBIETE: tuple[tuple[str, str, str], ...] = (
-    ("1", "verfassung", "Verfassung und Staat"),
-    ("2", "justiz", "Justiz, Zivil- und Strafrecht"),
-    ("3", "finanzen", "Finanzen und Steuern"),
-    ("4", "sicherheit", "Sicherheit und Verwaltung"),
-    ("5", "wirtschaft", "Wirtschaft und Energie"),
-    ("6", "arbeit-soziales", "Arbeit, Soziales, öffentlicher Dienst"),
-    ("7", "bildung-kultur", "Bildung, Wissenschaft, Kultur"),
-    ("8", "gesundheit-umwelt", "Gesundheit, Umwelt, Landwirtschaft"),
-    ("9", "verkehr-bauen", "Verkehr, Technik, Bauen"),
-)
+# Sachgebiete (erste Ziffer des RIS-Index) und zweistellige Hauptgruppen der Bundesrechts-Systematik: Wortlaut aus dem
+# „Index des Bundesrechts“ des RIS (`tools/ris_systematik.json`, dort mit URL und Abrufdatum). Nichts davon ist geraten;
+# das RIS schreibt die Bezeichnungen in Großbuchstaben, die Anzeige setzt sie nur in die übliche Schreibung um (siehe
+# `anzeige_name`; `verify/test_gesetze.py` prüft, dass dabei kein Wort geändert wird). Die Seitennamen (`id`) sind unsere.
+# Landesrecht hat je Bundesland eine eigene Systematik und steht je Bundesland auf einer eigenen Seite („Landesrecht Wien“),
+# Bundesnormen ohne 1x–9x-Index (auch neu angelegte, deren `indizes` noch fehlt) unter „Ohne Zuordnung“.
+SYSTEMATIK: dict = json.loads((Path(__file__).resolve().parent / "ris_systematik.json").read_text(encoding="utf-8"))
+SYSTEMATIK_QUELLE = SYSTEMATIK["quelle"]
+SYSTEMATIK_ABRUF = SYSTEMATIK["abgerufen"]
+SYSTEMATIK_DATEN = {"quelle": SYSTEMATIK_QUELLE,
+                    "abgerufen": ". ".join(str(int(t)) for t in reversed(SYSTEMATIK_ABRUF.split("-")))}   # „16. 12. 2026“
+_KLEIN = {"und", "oder", "gemäß", "für"}                             # Bindewörter und Verhältniswörter
+_ADJEKTIV = {"allgemein", "allgemeine", "internationale", "soziale", "außerstreitiges", "sonstiges", "forstwirtschaftliche"}  # außer am Anfang klein
+# Das RIS setzt in Großbuchstaben „SS“ für „ß“; die Anzeige schreibt die Wörter mit ß (SS = ß gilt nur hier, `.upper()` kehrt es um)
+_ESZETT = {"strassenverkehrsrecht": "straßenverkehrsrecht", "strassenbau": "straßenbau", "aussenhandel": "außenhandel",
+           "ausserstreitiges": "außerstreitiges"}
+_ANZEIGE_AUSNAHME = {"17": "Vereinbarungen gemäß Art. 15a B-VG"}   # steht im RIS schon gemischt („15a“)
+SACHGEBIET_IDS = (("1", "verfassung"), ("2", "justiz"), ("3", "finanzen"), ("4", "sicherheit"), ("5", "wirtschaft"),
+                  ("6", "arbeit-soziales"), ("7", "bildung-kultur"), ("8", "gesundheit-umwelt"), ("9", "verkehr-bauen"))
+
+
+def anzeige_name(code: str, amtlich: str) -> str:
+    """RIS-Bezeichnung (Großbuchstaben) in die übliche Schreibung: Satzanfang groß, Hauptwörter groß, Bindewörter und
+    Eigenschaftswörter nach dem Anfang klein („ZIVILPROZESS, AUSSERSTREITIGES VERFAHREN“ → „Zivilprozess, außerstreitiges Verfahren“)."""
+    if code in _ANZEIGE_AUSNAHME:
+        return _ANZEIGE_AUSNAHME[code]
+    worte = []
+    for i, w in enumerate(amtlich.split()):
+        wort, satzzeichen = re.fullmatch(r"(.*?)([,;]*)", w).groups()   # „STRASSENBAU,“ → „straßenbau“ + „,“
+        k = _ESZETT.get(wort.lower(), wort.lower())
+        worte.append((k.capitalize() if i == 0 or not (k in _KLEIN or k in _ADJEKTIV) else k) + satzzeichen)
+    return " ".join(worte)
+
+
+SACHGEBIETE: tuple[tuple[str, str, str], ...] = tuple(
+    (z, sid, anzeige_name(z, SYSTEMATIK["sachgebiete"][z])) for z, sid in SACHGEBIET_IDS)
 SACHGEBIET_BY_ZIFFER = {z: (sid, name) for z, sid, name in SACHGEBIETE}
 OHNE_ZUORDNUNG_ID = "ohne-zuordnung"
-OHNE_ZUORDNUNG_NAME = "Ohne Zuordnung (Landesrecht u. a.)"
+OHNE_ZUORDNUNG_NAME = "Ohne Zuordnung (Bundesnormen ohne Index)"
+LANDESRECHT_PRAEFIX = "landesrecht-"   # eine Seite je Bundesland (`landesrecht-wien`), damit keine Seite zu groß wird (#1122)
 
-# Zweistellige Gruppen der Bundesrechts-Systematik (zweite Ebene je Sachgebiet).
-# Unbekannte zweistellige Codes fallen auf den RIS-Text (ohne `/YY`) bzw. „Gruppe XX“ zurück.
-GRUPPEN_NAMEN: dict[str, str] = {
-    "10": "Verfassungsrecht",
-    "12": "Internationale Angelegenheiten",
-    "14": "Gerichtsorganisation",
-    "16": "Medien, Rundfunk, Plattformregulierung",
-    "17": "Vereinbarungen gem. Art. 15a B-VG",
-    "18": "Kundmachungswesen",
-    "19": "Menschenrechte, Staatsverträge, Fristen",
-    "20": "Privatrecht",
-    "21": "Handels- und Gesellschaftsrecht",
-    "22": "Zivilprozess und Außerstreitverfahren",
-    "23": "Insolvenz- und Exekutionsrecht",
-    "24": "Strafrecht",
-    "25": "Strafprozess und Strafvollzug",
-    "26": "Wettbewerbs-, Marken- und Urheberrecht",
-    "27": "Rechtspflege und Berufe",
-    "30": "Finanzverfassung und Finanzausgleich",
-    "31": "Budget- und Haushaltsrecht",
-    "32": "Steuerrecht",
-    "33": "Bewertungsrecht",
-    "34": "Monopole",
-    "35": "Zollrecht",
-    "36": "Wirtschaftstreuhänder",
-    "37": "Geld-, Währungs- und Kreditrecht",
-    "38": "Punzierung",
-    "39": "Internationale Finanzabkommen",
-    "40": "Verwaltungsverfahren",
-    "41": "Innere Angelegenheiten und Sicherheit",
-    "43": "Wehrrecht",
-    "44": "Zivildienst",
-    "50": "Gewerberecht",
-    "55": "Wirtschaftslenkung",
-    "57": "Versicherungsrecht",
-    "58": "Energierecht",
-    "60": "Arbeitsrecht",
-    "61": "Familienlastenausgleich",
-    "62": "Arbeitsmarktverwaltung",
-    "63": "Allgemeines Dienst- und Besoldungsrecht",
-    "64": "Öffentlicher Dienst der Länder und Gemeinden",
-    "65": "Pensionsrecht",
-    "66": "Sozialversicherung",
-    "67": "Versorgungsrecht",
-    "68": "Behinderteneinstellung und sonstiges Sozialrecht",
-    "70": "Schulwesen",
-    "72": "Hochschulwesen und Studienförderung",
-    "73": "Ausbildungspflicht",
-    "74": "Kirchen und Religionsgemeinschaften",
-    "77": "Kunst und Kultur",
-    "80": "Land- und Forstwirtschaft",
-    "81": "Wasserrecht",
-    "82": "Gesundheitsrecht",
-    "83": "Natur-, Umwelt- und Klimaschutz",
-    "86": "Veterinärrecht",
-    "90": "Straßenverkehrs- und Kraftfahrrecht",
-    "91": "Telekommunikation und Post",
-    "92": "Luft- und Weltraumfahrt",
-    "93": "Eisenbahn und Fahrgastrechte",
-    "96": "Straßenbau",
-    "97": "Öffentliches Auftragswesen",
-    "98": "Wohnungsbau und Wohnungsgemeinnützigkeit",
-}
+
+def landesrecht_id(land: str) -> str:
+    return LANDESRECHT_PRAEFIX + slug(land)
+# Zweistellige Hauptgruppen („20“ → „Privatrecht allgemein“); ein unbekannter Code fällt auf „Gruppe XX“ zurück, nie auf Geratenes
+GRUPPEN_NAMEN: dict[str, str] = {c: anzeige_name(c, n) for c, n in SYSTEMATIK["gruppen"].items() if n != "FREI"}   # „FREI“ = nicht vergeben
+
+
+def gruppe_name(code: str) -> str:
+    return GRUPPEN_NAMEN.get(code) or f"Gruppe {code}"
 
 
 def sachgebiet_zuordnen(kreis: str, indizes: list[str] | None) -> tuple[str, str, str, str]:
@@ -657,12 +627,17 @@ def sachgebiet_zuordnen(kreis: str, indizes: list[str] | None) -> tuple[str, str
         for idx in liste_idx:
             m = re.match(r"^([1-9])(\d)(?:/\d{2})?\s+(.+)$", idx)
             if m:
-                ziffer, zweit, rest = m.group(1), m.group(2), m.group(3).strip()
+                ziffer, zweit = m.group(1), m.group(2)
                 sid, _ = SACHGEBIET_BY_ZIFFER[ziffer]
                 gcode = ziffer + zweit
-                gname = GRUPPEN_NAMEN.get(gcode) or (rest if "/" not in idx.split()[0] else f"Gruppe {gcode}")
-                return sid, gcode, gname, idx
+                return sid, gcode, gruppe_name(gcode), idx
     return OHNE_ZUORDNUNG_ID, kreis, kreis, erster
+
+
+def systematik_satz() -> str:
+    """Herkunft der Bezeichnungen (Markdown-Seiten; `web/src/pages/gesetze/` schreibt denselben Satz)."""
+    return (f'Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href="{e(SYSTEMATIK_QUELLE)}">Index des Bundesrechts</a> '
+            f'des RIS (abgerufen am {SYSTEMATIK_DATEN["abgerufen"]}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.')
 
 
 def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict],
@@ -718,15 +693,22 @@ def _zeile_daten(z: dict) -> dict:
 def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
     """Gruppiert alle Gesetze in die neun Bundes-Sachgebiete (`1x`–`9x`) plus `ohne-zuordnung`.
 
+    Landesrecht steht je Bundesland auf einer eigenen Seite `landesrecht-<land>`, Bundesnormen ohne 1x–9x-Index unter `ohne-zuordnung`.
     Ergebnis: `(seiten_md, sachgebiete_daten)` für Markdown-Tests und Astro (`.daten/sachgebiete/<id>.json`).
     """
     nach_sg: dict[str, list[dict]] = {}
+    laender: set[str] = set()
     for z in zeilen:
-        nach_sg.setdefault(z["sachgebiet"], []).append(z)
+        sid = z["sachgebiet"]
+        if sid == OHNE_ZUORDNUNG_ID and z["kreis"] != "Bund":   # Landesrecht: eine Seite je Bundesland
+            sid = landesrecht_id(z["kreis"])
+            laender.add(z["kreis"])
+        nach_sg.setdefault(sid, []).append(z)
 
     reihenfolge: list[tuple[str, str, str]] = [
         (sid, f"{z}x", name) for z, sid, name in SACHGEBIETE
-    ] + [(OHNE_ZUORDNUNG_ID, "–", OHNE_ZUORDNUNG_NAME)]
+    ] + [(landesrecht_id(land), "–", f"Landesrecht {land}") for land in sorted(laender)
+         ] + [(OHNE_ZUORDNUNG_ID, "–", OHNE_ZUORDNUNG_NAME)]
 
     seiten_md: list[dict] = []
     daten_liste: list[dict] = []
@@ -744,7 +726,8 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
             gz = nach_grp[(gcode, gname)]
             gx = sum(z["x"] for z in gz)
             gn = sum(z["gesamt"] for z in gz)
-            ueberschrift = gname if sid == OHNE_ZUORDNUNG_ID else f"{gcode} {gname}"
+            ueberschrift = (f"{gcode} {gname}" if code.endswith("x")
+                            else "Gesetze und Verordnungen" if gname in LAND_KREIS else "Bundesnormen ohne Index")
             gruppen_daten.append({
                 "code": gcode,
                 "name": gname,
@@ -770,6 +753,7 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
             "anzahl": len(sg_zeilen),
             "x": sg_x,
             "n": sg_n,
+            "systematik": SYSTEMATIK_DATEN,
             "gruppen": gruppen_daten,
         })
         seiten_md.append({
@@ -780,7 +764,8 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
                 '<p class="quelle"><a href="gesetze.html">← Gesetze</a> · '
                 '<a href="gesetze/alle.html">Alle Sachgebiete</a></p>\n\n'
                 f"# {e(name)}\n\n"
-                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Dokumenten im Modell ({prozent(sg_x, sg_n)}).\n\n"
+                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Dokumenten im Modell ({prozent(sg_x, sg_n)}). "
+                f"{systematik_satz()}\n\n"
                 + "\n\n".join(abschnitte_md) + "\n"
             ),
         })
@@ -884,9 +869,9 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
     seiten.append({"rel_url": "gesetze/alle.html", "titel": "Alle Gesetze im Modell", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
                    f"{len(zeilen)} Gesetze, nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik "
-                   "geordnet (Landesrecht mit eigener Systematik steht unter „Ohne Zuordnung“). "
+                   "geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, „Landesrecht Wien“ usw.). "
                    f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-                   "(wie auf der [Karte](karte.html)).\n\n"
+                   "(wie auf der [Karte](karte.html)). " + systematik_satz() + "\n\n"
                    + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n"
                    + gruppen_html(gruppen) + "\n"})
     seiten += sg_seiten
@@ -897,6 +882,7 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
     alle_daten = {
         "ausserhalb": ausserhalb,
         "gruppen": gruppen,
+        "systematik": SYSTEMATIK_DATEN,
         "sachgebiete": [
             {"id": sg["id"], "pfad": sg["pfad"], "code": sg["code"], "name": sg["name"],
              "anzahl": sg["anzahl"], "x": sg["x"], "n": sg["n"]}

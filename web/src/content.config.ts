@@ -78,6 +78,7 @@ const gesetzeAlle = defineCollection({
     // Gruppen kleiner Gesetze (tools/gesetzesgruppen.py, `uebersicht`): je Gruppe eine Zeile mit Link auf ihre Seite
     gruppen: z.array(z.object({ id: z.string(), name: z.string(), href: z.string(), n: z.number().int().positive(),
                                 einheit: z.string(), dokumente: z.number().int().positive() })),
+    systematik: z.object({ quelle: z.string().url(), abgerufen: z.string() }),   // Herkunft der Bezeichnungen: Index des Bundesrechts im RIS
     sachgebiete: z.array(z.object({
       id: z.string(), pfad: z.string().regex(/^gesetze\/sachgebiet\/[a-z0-9-]+\.html$/),
       code: z.string(), name: z.string(), anzahl: z.number().int().positive(), ...anteil,
@@ -86,7 +87,7 @@ const gesetzeAlle = defineCollection({
   }),
 });
 
-// Seiten gesetze/sachgebiet/<id>.html (tools/gesetze_seite.py): je Sachgebiet der Bundesrechts-Systematik (1x–9x) plus ohne-zuordnung.
+// Seiten gesetze/sachgebiet/<id>.html (tools/gesetze_seite.py): je Sachgebiet der Bundesrechts-Systematik (1x–9x) plus je Bundesland `landesrecht-<land>` und `ohne-zuordnung`.
 const sachgebiete = defineCollection({
   loader: glob({ pattern: '*.json', base: '.daten/sachgebiete' }),
   schema: z.object({
@@ -96,6 +97,7 @@ const sachgebiete = defineCollection({
     name: z.string(),
     anzahl: z.number().int().positive(),
     ...anteil,
+    systematik: z.object({ quelle: z.string().url(), abgerufen: z.string() }),
     gruppen: z.array(z.object({
       code: z.string(),
       name: z.string(),

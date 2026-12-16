@@ -1154,5 +1154,78 @@ class TestGleichBezeichnet(unittest.TestCase):
         self.assertEqual(ris.indizes_aus_doc(leer), [])
 
 
+class TestIndizesBefehl(unittest.TestCase):
+    """`ris.py indizes`: höfliche Mindestpause, Speichern auch bei Abbruch, Ergänzen neuer Gesetze ohne Netz (Issue #1122)."""
+
+    def setUp(self):
+        import shutil
+        import stand_daten
+        self.stand_daten = stand_daten
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        norm = lambda kurz, nr, nor: {"kurz": kurz, "gesetzesnummer": nr, "art": "§", "nummer": "1", "dokumentnummer": nor,
+                                       "dateien": ["A.lean"]}
+        stand_daten.speichern({"stand": "2026-12-01", "normen": [norm("ABGB", "10001622", "NOR1"),
+                                                                 norm("ZZZ", "20009999", "NOR2")]}, self.tmp + "/stand")
+        self.pfad = self.tmp + "/stand"
+
+    def _lauf(self, abfrage, **kw):
+        with mock.patch.object(ris, "indizes_abfragen", abfrage), contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            return ris.indizes_befehl(self.pfad, True, **kw)
+
+    def test_mindestpause_eine_sekunde(self):
+        gesehen = []
+        alt = ris.PAUSE_SEKUNDEN
+
+        def abfrage(nr, land=None):
+            gesehen.append(ris.PAUSE_SEKUNDEN)
+            return ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]
+        self.assertEqual(self._lauf(abfrage, pause=0.1), 0)
+        self.assertEqual(gesehen, [ris.hoeflich.STANDARD_PAUSE] * 2)
+        self.assertGreaterEqual(min(gesehen), 1.0)
+        self.assertEqual(ris.PAUSE_SEKUNDEN, alt)   # danach wieder der alte Wert
+        self.assertEqual(self.stand_daten.ohne_indizes(self.tmp), [])
+        self._lauf(abfrage, pause=2.5, alle=True)
+        self.assertEqual(gesehen[-1], 2.5)           # eine längere Pause bleibt, wie angegeben
+
+    def test_abbruch_speichert_gesammeltes(self):
+        def abfrage(nr, land=None):
+            if nr == "20009999":
+                raise SystemExit("RIS-Fehler: Abbruch")   # wie `ris.abfrage`; Strg-C (KeyboardInterrupt) verhält sich gleich
+            return ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]
+        with self.assertRaises(SystemExit):
+            self._lauf(abfrage)
+        self.assertEqual(self.stand_daten.indizes(self.pfad)[(None, "10001622")], ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"])
+        self.assertIsNone(self.stand_daten.indizes(self.pfad)[(None, "20009999")])   # noch offen, nicht verloren gegangen
+        self.assertEqual(ris.PAUSE_SEKUNDEN, ris.hoeflich.STANDARD_PAUSE)
+
+        def strg_c(nr, land=None):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self._lauf(strg_c)
+        self.assertEqual(self.stand_daten.ohne_indizes(self.tmp), ["ZZZ-20009999.json"])
+
+    def test_ergaenzen_ohne_netz_nur_hinweis(self):
+        err = io.StringIO()
+        with mock.patch.object(ris, "indizes_abfragen", side_effect=OSError("kein Netz")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            self.assertFalse(ris.indizes_ergaenzen(self.pfad))   # kein Abbruch, kein Traceback
+        self.assertIn("ohne `indizes`", err.getvalue())
+        self.assertEqual(len(self.stand_daten.ohne_indizes(self.tmp)), 2)
+        with mock.patch.object(ris, "indizes_befehl", side_effect=SystemExit("RIS-Fehler")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertFalse(ris.indizes_ergaenzen(self.pfad))
+        # mit Netz: nur die Gesetze ohne Feld werden abgefragt
+        self.stand_daten.setze_indizes({(None, "10001622"): ["20/01 ABGB"]}, self.pfad)
+        aufrufe = []
+        with mock.patch.object(ris, "indizes_abfragen", lambda nr, land=None: aufrufe.append(nr) or []), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertTrue(ris.indizes_ergaenzen(self.pfad))
+            self.assertTrue(ris.indizes_ergaenzen(self.pfad))   # nichts mehr offen: keine Abfrage
+        self.assertEqual(aufrufe, ["20009999"])
+        self.assertEqual(self.stand_daten.indizes(self.pfad)[(None, "20009999")], [])   # [] = „ohne Index“
+
+
 if __name__ == "__main__":
     unittest.main()
