@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.ZPO.FristenFestsetzung
 
 /-!
 # Zustellung im Ausland: Rückschein, Ersatzmittel auf Antrag, Unionsrecht (§ 121 ZPO)
@@ -35,7 +36,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 121 (14 T
 
 **Rechtsprechung:** OGH RS0036474: »Liegen die Voraussetzungen für eine Zustellung mittels internationalen Rückscheines im Sinne des § 121 Abs 1 ZPO nicht vor, wäre also gemäß § 11 Abs 1 ZustellG im Rechtshilfeweg zuzustellen gewesen, ist eine dennoch mit internationalem Rückschein vorgenommene Zustellung gesetzwidrig und (bis zur allfälligen Heilung des Zustellungmangels) unwirksam.«
 
-**Modell:** Der Wortlaut sagt nichts über die Wirksamkeit; `wirksamkeit` folgt dem Rechtssatz (`wirksamkeit_grenzfaelle`: ohne Zulassung unwirksam, mit tatsächlichem Zukommen geheilt, nach OGH RS0036481).
+**Modell:** Der Wortlaut sagt nichts über die Wirksamkeit; `wirksamkeit` folgt dem Rechtssatz (`wirksamkeit_grenzfaelle`: ohne Zulassung unwirksam, mit tatsächlichem Zukommen geheilt, nach OGH RS0036481). Dass eine zugelassene und erfolgte Zustellung wirksam ist, ist eine Lesart des Modells, kein Rechtssatz; ohne tatsächliches Zukommen ist `Wirksamkeit.nichtGeregelt`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 121 Abs 2 Satz 1: „angemessene Zeit“ ist ein unbestimmter Begriff (Wertung `angemesseneZeitAbgelaufen`); „je nach Lage der Sache“ lässt die Wahl zwischen öffentlicher Bekanntmachung und Kuratorbestellung offen, das Modell prüft beide Mittel gleich (`antragsrecht`).
@@ -44,20 +45,20 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 121 (14 T
 
 ## Befunde
 
-* **Rückschein-Zulassung (`post_rueckschein_grenzfaelle`, `privilegierter_empfaenger_ausgeschlossen`, `ohne_verordnung_nie_zugelassen`):** Die Zustellung durch die Post mit Rückschein setzt für nicht privilegierte Empfänger eine Verordnung für den Staat und die genannte Eigenschaft des Staates voraus; privilegierte Empfänger sind ausgeschlossen, ohne Verordnung ist Abs 1 nicht erfüllt.
-* **Wirksamkeit (`wirksamkeit_grenzfaelle`, `sprachmangel_unwirksam`, `sprache_offen_beispiele`):** Nach den Rechtssätzen ist die Zustellung ohne Zulassung bis zur Heilung unwirksam und ein Schriftstück, das der Empfänger sprachlich nicht verstehen muss, unwirksam zugestellt.
-* **Antragsrecht (`satz1_grenzfaelle`, `satz2_grenzfaelle`, `inland_nicht_geregelt`, `kurator_anschrift_unbekannt`, `kurator_bekannte_anschrift_vergeblich`):** Die betreibende Partei kann bei ausbleibender Bestätigung binnen angemessener Zeit, bei vergeblichem Versuch oder aussichtslosem Ersuchen öffentliche Bekanntmachung oder Kuratorbestellung beantragen; fehlt die Voraussetzung, sagt Abs 2 nichts.
+* **Rückschein-Zulassung (`post_rueckschein_grenzfaelle`, `privilegierter_empfaenger_ausgeschlossen`, `ohne_verordnung_nie_zugelassen`):** Die Zustellung durch die Post mit Rückschein setzt für nicht privilegierte Empfänger eine Verordnung für den Staat und die genannte Eigenschaft des Staates voraus; privilegierte Empfänger sind ausgeschlossen, ohne Verordnung oder ohne diese Eigenschaft ist die Zulassung ausgeschlossen.
+* **Wirksamkeit (`wirksamkeit_grenzfaelle`, `wirksamkeit_monoton`, `sprachmangel_unwirksam`, `sprache_offen_beispiele`):** Nach den Rechtssätzen ist die Zustellung ohne Zulassung bis zur Heilung unwirksam und ein Schriftstück, das der Empfänger sprachlich nicht verstehen muss, unwirksam zugestellt.
+* **Antragsrecht (`satz1_grenzfaelle`, `satz2_grenzfaelle`, `inland_nicht_geregelt`, `kurator_anschrift_unbekannt`, `kurator_bekannte_anschrift_vergeblich`):** Die betreibende Partei kann bei ausbleibender Bestätigung binnen angemessener Zeit, bei vergeblichem Versuch oder aussichtslosem Ersuchen öffentliche Bekanntmachung oder Kuratorbestellung beantragen; fehlt die Voraussetzung, ist das Antragsrecht ausgeschlossen (für Personen im Inland regelt Abs 2 nichts).
 * **Unionsrecht (`eu_verordnung_beispiele`):** Die Verordnung (EU) 2020/1784 bleibt unberührt; ihr Anwendungsbereich bestimmt sich nach ihr selbst.
 
 **Annahmen:**
 * Alle Tatsachen sind Eingaben; Beispieleingaben (`musterPost`, `musterLage`) sind keine Voreinstellungen.
-* Dass die Rechtssätze zur Wirksamkeit auch für die Fälle gelten, in denen die Zulassung durch Verordnung fehlt (`nichtGeregelt`), ist eine Lesart des Rechtssatzes RS0036474 (der Rechtssatz beginnt mit der Bedingung, die Voraussetzungen der Zustellung mit Rückschein lägen nicht vor).
+* Dass die Rechtssätze zur Wirksamkeit auch für die Fälle gelten, in denen die Zulassung durch Verordnung fehlt (`ausgeschlossen`), ist eine Lesart des Rechtssatzes RS0036474 (der Rechtssatz beginnt mit der Bedingung, die Voraussetzungen der Zustellung mit Rückschein lägen nicht vor).
 * Bei einem Sprachmangel nimmt das Modell keine Heilung durch tatsächliches Zukommen an (RS0110261 nennt keine).
 * `Ausgang` wie in `Prozessfaehigkeit`.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 21 Mutanten, 19 gültig, 19 getötet, 0 überlebt, 2 ungültig. Sätze ohne brechenden Mutanten: `privilegierter_empfaenger_ausgeschlossen` (der Handmutant `.ausgeschlossen` → `.nichtGeregelt` in `postRueckscheinZugelassen` bricht ihn und `post_rueckschein_grenzfaelle`) und `eu_verordnung_beispiele`. Definitionen ohne gültigen Mutanten des Werkzeugs: `euVerordnungUnberuehrt`; von Hand mutiert (`Wertung.nicht` entfernt), gebrochen von `eu_verordnung_beispiele`.
+`tools/mutiere.py`: 24 Mutanten, 21 gültig, 21 getötet, 0 überlebt, 3 ungültig. Sätze ohne brechenden Mutanten: `privilegierter_empfaenger_ausgeschlossen` (der Handmutant `.ausgeschlossen` → `.nichtGeregelt` in `postRueckscheinZugelassen` bricht ihn und `post_rueckschein_grenzfaelle`) und `eu_verordnung_beispiele`. Definitionen ohne gültigen Mutanten des Werkzeugs: `euVerordnungUnberuehrt`; von Hand mutiert (`Wertung.nicht` entfernt), gebrochen von `eu_verordnung_beispiele`.
 
 ## Nicht modelliert
 
@@ -73,6 +74,7 @@ namespace AustrianLawLean.ZPO.Auslandszustellung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 
 /-! ## Zustellung durch die Post mit Rückschein (§ 121 Abs 1) -/
 
@@ -91,13 +93,13 @@ structure Postzustellung where
     * @key p121/abs1
     Die Norm ermächtigt nur („kann“) den Bundesminister für Justiz zur Verordnung für Staaten, in denen die Zustellung nach § 11 Abs 1
     ZustG nicht möglich oder mit Schwierigkeiten verbunden ist, und nicht für die in § 11 Abs 2 und 3 ZustG aufgezählten Empfänger
-    (`ausgeschlossen`; so auch OGH RS0117668 für die Berufung auf diplomatische Immunität). Ohne Verordnung für den Staat sagt Abs 1
-    nichts (`nichtGeregelt`, kein Umkehrschluss). Mit Verordnung hängt es davon ab, ob der Staat zu denjenigen gehört, die die Norm
-    nennt: `ja` ist `besteht`, `nein` ist `nichtGeregelt`, `offen` ist `offen`. -/
+    (`ausgeschlossen`; so auch OGH RS0117668 für die Berufung auf diplomatische Immunität). Die Zulassung geschieht nur durch Verordnung („kann ... durch Verordnung ...
+    zulassen, in denen“): ohne Verordnung für den Staat und ohne die genannte Eigenschaft des Staates ist sie nicht gegeben (`ausgeschlossen`, wie bei jeder
+    „kann ... wenn“-Befugnis, `FristenFestsetzung.befugnis`); sind beide erfüllt, besteht die Befugnis (`ja`: `besteht`), `offen` bleibt `offen`. -/
 def postRueckscheinZugelassen (z : Postzustellung) : Ausgang :=
   if z.privilegierterEmpfaenger then .ausgeschlossen
-  else if !z.verordnungLaesstStaatZu then .nichtGeregelt
-  else Ausgang.ausWertung z.zustellungNachZustG11Schwierig
+  else if !z.verordnungLaesstStaatZu then .ausgeschlossen
+  else befugnis z.zustellungNachZustG11Schwierig
 
 /-- Wirksamkeit einer Zustellung durch die Post im Ausland. -/
 inductive Wirksamkeit where
@@ -109,10 +111,16 @@ inductive Wirksamkeit where
   | unwirksam
   /-- Es hängt von einer offenen Wertung ab. -/
   | offen
+  /-- Die Rechtssätze regeln den Fall nicht (kein Umkehrschluss). -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
+
+instance : Verfeinerbar Wirksamkeit := Verfeinerbar.flach Wirksamkeit.offen
 
 /-- Die Wirksamkeit einer Zustellung durch die Post mit Rückschein. Der Gesetzestext regelt sie nicht; die Regeln stammen aus den
     Rechtssätzen:
+    * Ist die Zustellung zugelassen und ist sie erfolgt (tatsächliches Zukommen, Rückschein), ist sie wirksam (Lesart des Modells: die Rechtssätze belegen nur
+      die Unwirksamkeit ohne Zulassung); ohne tatsächliches Zukommen ist nichts geregelt (`nichtGeregelt`).
     * Fehlt die Zulassung, ist die Zustellung gesetzwidrig und bis zur Heilung unwirksam (OGH RS0036474), der Mangel wird nach § 7
       ZustG durch tatsächliches Zukommen geheilt (OGH RS0036481).
     * Ein verfahrenseinleitendes Schriftstück, das der Empfänger sprachlich nicht verstehen muss (nicht in seiner Sprache, nicht
@@ -123,7 +131,7 @@ def wirksamkeit (z : Postzustellung) (verfahrenseinleitendOhneVerstaendlichkeit 
     (tatsaechlichZugekommen : Bool) : Wirksamkeit :=
   let grundlage : Wirksamkeit :=
     match postRueckscheinZugelassen z with
-    | .besteht => .wirksam
+    | .besteht => if tatsaechlichZugekommen then .wirksam else .nichtGeregelt
     | .offen => .offen
     | .ausgeschlossen | .nichtGeregelt => if tatsaechlichZugekommen then .geheilt else .unwirksam
   match verfahrenseinleitendOhneVerstaendlichkeit with
@@ -163,25 +171,25 @@ inductive Mittel where
     * @key p121/abs2/satz1
     * @key p121/abs2/satz2 -/
 def voraussetzungAbs2 (l : Lage) : Wertung :=
-  if !l.imAusland then .nein
-  else Wertung.oder
+  Wertung.oder
     (if l.bestaetigungEingelangt then .nein else l.angemesseneZeitAbgelaufen)
     (if l.vergeblichVersucht then .ja else l.ersuchenAussichtslos)
 
 /-- Kann die betreibende Partei das Mittel beantragen? Unter der Voraussetzung des Abs 2 ordnet der Text das Antragsrecht an
     (`besteht`); „je nach Lage der Sache“ steht die Wahl zwischen den beiden Mitteln beim Gericht und der Partei (nicht modelliert, beide
-    Mittel sind gleich geregelt). Fehlt die Voraussetzung, sagt Abs 2 nichts (`nichtGeregelt`, kein Umkehrschluss).
+    Mittel sind gleich geregelt). Fehlt die Voraussetzung, ist das Antragsrecht ausgeschlossen (wie bei jeder „kann ... wenn“-Befugnis, `FristenFestsetzung.befugnis`); für eine Person im Inland regelt Abs 2 nichts (`nichtGeregelt`).
     Zur Kuratorbestellung: Dass die richtige Anschrift dem Gericht bekannt war, ist unerheblich, es genügt, dass die Zustellung unter ihr
     nicht möglich war (OGH RS0049435); ist die Abgabestelle im Ausland im Zeitpunkt der Bestellung unbekannt, kommt eine Kuratorbestellung
     nach Abs 2 nicht in Betracht (Rechtssatz des LG Eisenstadt, RES0000002; kein Rechtssatz des OGH): dann `ausgeschlossen`.
     * @key p121/abs2/satz1
     * @key p121/abs2/satz2 -/
 def antragsrecht (m : Mittel) (l : Lage) : Ausgang :=
-  match m with
+  if !l.imAusland then .nichtGeregelt
+  else match m with
   | .kurator =>
     if !l.anschriftBekannt && voraussetzungAbs2 l != .nein then .ausgeschlossen
-    else Ausgang.ausWertung (voraussetzungAbs2 l)
-  | .oeffentlicheBekanntmachung => Ausgang.ausWertung (voraussetzungAbs2 l)
+    else befugnis (voraussetzungAbs2 l)
+  | .oeffentlicheBekanntmachung => befugnis (voraussetzungAbs2 l)
 
 /-! ## Unionsrecht (§ 121 Abs 3) -/
 
@@ -203,10 +211,18 @@ def musterPost : Postzustellung :=
 theorem post_rueckschein_grenzfaelle :
     postRueckscheinZugelassen musterPost = .besteht ∧
     postRueckscheinZugelassen { musterPost with privilegierterEmpfaenger := true } = .ausgeschlossen ∧
-    postRueckscheinZugelassen { musterPost with verordnungLaesstStaatZu := false } = .nichtGeregelt ∧
-    postRueckscheinZugelassen { musterPost with zustellungNachZustG11Schwierig := .nein } = .nichtGeregelt ∧
+    postRueckscheinZugelassen { musterPost with verordnungLaesstStaatZu := false } = .ausgeschlossen ∧
+    postRueckscheinZugelassen { musterPost with zustellungNachZustG11Schwierig := .nein } = .ausgeschlossen ∧
     postRueckscheinZugelassen { musterPost with zustellungNachZustG11Schwierig := .offen } = .offen := by
   decide
+
+/-- Monotonie von `wirksamkeit` in der Wertung zur Verständlichkeit (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem wirksamkeit_monoton (z : Postzustellung) (b : Bool) :
+    Monoton (fun w : Wertung => wirksamkeit z w b) := by
+  intro w w' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  rcases z with ⟨p, v, n⟩
+  cases p <;> cases v <;> cases n <;> cases b <;> cases w <;> cases w' <;> revert h <;> decide
 
 /-- Der privilegierte Empfänger schlägt jede Verordnung und jede Wertung (feststehend schlägt offen). -/
 theorem privilegierter_empfaenger_ausgeschlossen (z : Postzustellung) (h : z.privilegierterEmpfaenger = true) :
@@ -219,9 +235,9 @@ theorem ohne_verordnung_nie_zugelassen (z : Postzustellung) (h : z.verordnungLae
   unfold postRueckscheinZugelassen
   cases hp : z.privilegierterEmpfaenger <;> simp [h]
 
-/-- Wirksamkeit: Zugelassene Zustellung ist wirksam, unzulässige ohne Zukommen unwirksam, mit Zukommen geheilt (RS0036474, RS0036481). -/
+/-- Wirksamkeit: Zugelassene und erfolgte Zustellung ist wirksam, zugelassene ohne Zukommen nicht geregelt, unzulässige ohne Zukommen unwirksam, mit Zukommen geheilt (RS0036474, RS0036481). -/
 theorem wirksamkeit_grenzfaelle :
-    wirksamkeit musterPost .nein false = .wirksam ∧
+    wirksamkeit musterPost .nein true = .wirksam ∧ wirksamkeit musterPost .nein false = .nichtGeregelt ∧
     wirksamkeit { musterPost with verordnungLaesstStaatZu := false } .nein false = .unwirksam ∧
     wirksamkeit { musterPost with verordnungLaesstStaatZu := false } .nein true = .geheilt ∧
     wirksamkeit { musterPost with zustellungNachZustG11Schwierig := .offen } .nein false = .offen := by
@@ -250,9 +266,9 @@ def musterLage : Lage :=
 theorem satz1_grenzfaelle :
     antragsrecht .oeffentlicheBekanntmachung musterLage = .besteht ∧
     antragsrecht .kurator musterLage = .besteht ∧
-    antragsrecht .oeffentlicheBekanntmachung { musterLage with angemesseneZeitAbgelaufen := .nein } = .nichtGeregelt ∧
+    antragsrecht .oeffentlicheBekanntmachung { musterLage with angemesseneZeitAbgelaufen := .nein } = .ausgeschlossen ∧
     antragsrecht .oeffentlicheBekanntmachung { musterLage with angemesseneZeitAbgelaufen := .offen } = .offen ∧
-    antragsrecht .oeffentlicheBekanntmachung { musterLage with bestaetigungEingelangt := true } = .nichtGeregelt := by
+    antragsrecht .oeffentlicheBekanntmachung { musterLage with bestaetigungEingelangt := true } = .ausgeschlossen := by
   decide
 
 /-- Abs 2 Satz 2: Auch ohne abgelaufene Zeit besteht das Antragsrecht bei vergeblichem Versuch oder aussichtslosem Ersuchen. -/
@@ -268,14 +284,15 @@ theorem satz2_grenzfaelle :
 /-- Voraussetzung nur für Personen im Ausland (Abs 2 Satz 1). -/
 theorem inland_nicht_geregelt (m : Mittel) (l : Lage) (h : l.imAusland = false) :
     antragsrecht m l = .nichtGeregelt := by
-  cases m <;> simp [antragsrecht, voraussetzungAbs2, h, Ausgang.ausWertung]
+  cases m <;> simp [antragsrecht, h]
 
 /-- Kuratorbestellung: Ist die Anschrift im Ausland unbekannt, ist das Antragsrecht ausgeschlossen, solange die Voraussetzung des Abs 2 nicht
     feststehend fehlt; die öffentliche Bekanntmachung bleibt davon unberührt. -/
 theorem kurator_anschrift_unbekannt :
     antragsrecht .kurator { musterLage with anschriftBekannt := false } = .ausgeschlossen ∧
     antragsrecht .oeffentlicheBekanntmachung { musterLage with anschriftBekannt := false } = .besteht ∧
-    antragsrecht .kurator { musterLage with anschriftBekannt := false, angemesseneZeitAbgelaufen := .nein } = .nichtGeregelt := by
+    antragsrecht .kurator { musterLage with anschriftBekannt := false, angemesseneZeitAbgelaufen := .nein } = .ausgeschlossen ∧
+    antragsrecht .kurator { musterLage with anschriftBekannt := false, angemesseneZeitAbgelaufen := .offen } = .ausgeschlossen := by
   decide
 
 /-- Dass die richtige Anschrift dem Gericht bekannt war, ist unerheblich; entscheidend ist, dass die Zustellung dort nicht möglich war

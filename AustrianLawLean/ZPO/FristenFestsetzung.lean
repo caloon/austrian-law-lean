@@ -75,7 +75,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 123 (1 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 34 Mutanten, 28 gültig, 27 getötet, 1 überlebt, 6 ungültig. Der Überlebende vertauscht in `richterlichesFristende` die Summanden `beginn` und `tage`; die Addition ist kommutativ, der Mutant gleichwertig. Sätze ohne brechenden Mutanten: `verlaengerung_arten`, `fristende_nach_antrag`; Handmutanten (Zweig oder Ergebnis geändert) brechen sie (`notfrist_nie`, `pruefe_beispiele`, `verlaengerung_arten`, `abkuerzung_gericht_beispiele`, `fristende_nach_antrag`). Definitionen ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von einem Satz des Moduls gebrochen: `befugnis`, `gerichtlicheVerlaengerung`, `wirksamesFristende`, `endtagBestimmt`.
+`tools/mutiere.py`: 35 Mutanten, 28 gültig, 27 getötet, 1 überlebt, 7 ungültig. Der Überlebende vertauscht in `richterlichesFristende` die Argumente `beginn` und `tage` von `gerichtlicheFristEnde`; die Addition ist kommutativ, der Mutant gleichwertig. Sätze ohne brechenden Mutanten: `verlaengerung_arten`, `fristende_nach_antrag` (Handmutanten brechen sie: `notfrist_nie`, `pruefe_beispiele`, `verlaengerung_arten`, `abkuerzung_gericht_beispiele`, `fristende_nach_antrag`) und `pruefeVerlaengerung_monoton` (allgemeiner Monotoniesatz). Definitionen ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von einem Satz des Moduls gebrochen: `befugnis`, `gerichtlicheVerlaengerung`, `wirksamesFristende`, `endtagBestimmt`.
 
 ## Nicht modelliert
 
@@ -287,11 +287,11 @@ def abkuerzungDurchVereinbarung (urkundlichNachgewiesen : Bool) : Ausgang :=
 /-- Kann das Gericht die Frist auf Antrag nur einer Partei abkürzen? Es kann, wenn Umstände glaubhaft gemacht werden, die eine Abkürzung zur
     Abwendung drohender erheblicher Nachtheile gebieten, und zugleich der Partei die Vornahme während der abgekürzten Frist ohne Schwierigkeit
     möglich ist; fehlt eine der beiden Voraussetzungen, ist die Befugnis ausgeschlossen. Nach der Rechtsprechung setzt die Möglichkeit der Verkürzung
-    ein Verfahren voraus, an dem bereits beide Parteien beteiligt sind (OGH RS0121447: nicht bei der Aufkündigung vor ihrer Zustellung);
-    fehlt das, ist sie ausgeschlossen.
+    ein Verfahren voraus, an dem bereits beide Parteien beteiligt sind (OGH RS0121447, dort für die Aufkündigung vor ihrer Zustellung; die Verallgemeinerung auf jedes
+    Verfahren ohne beide Parteien ist eine Analogie des Modells); fehlt das, regelt das Modell die Abkürzung nicht (`nichtGeregelt`).
     * @key p129/abs2 -/
 def abkuerzungDurchGericht (beideParteienBeteiligt : Bool) (umstaendeGlaubhaft vornahmeOhneSchwierigkeit : Wertung) : Ausgang :=
-  if !beideParteienBeteiligt then .ausgeschlossen
+  if !beideParteienBeteiligt then .nichtGeregelt
   else befugnis (Wertung.und umstaendeGlaubhaft vornahmeOhneSchwierigkeit)
 
 /-! ## Sätze -/
@@ -402,7 +402,17 @@ theorem abkuerzung_gericht_beispiele :
     abkuerzungDurchGericht true .nein .ja = .ausgeschlossen ∧
     abkuerzungDurchGericht true .ja .offen = .offen ∧
     abkuerzungDurchGericht true .offen .nein = .ausgeschlossen ∧
-    abkuerzungDurchGericht false .ja .ja = .ausgeschlossen := by
+    abkuerzungDurchGericht false .ja .ja = .nichtGeregelt := by
   decide
+
+/-- Monotonie von `pruefeVerlaengerung` im Hinderungsgrund (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem pruefeVerlaengerung_monoton (a : Verlaengerungsantrag) :
+    Monoton (fun w : Wertung => pruefeVerlaengerung { a with hinderungsgrund := w }) := by
+  intro z z' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  have e1 : ∀ w, antragRechtzeitig { a with hinderungsgrund := w } = antragRechtzeitig a := fun _ => rfl
+  unfold pruefeVerlaengerung
+  simp only [e1]
+  cases gerichtlicheVerlaengerung a.frist <;> cases antragRechtzeitig a <;> cases z <;> cases z' <;> revert h <;> simp [befugnis]
 
 end AustrianLawLean.ZPO.FristenFestsetzung

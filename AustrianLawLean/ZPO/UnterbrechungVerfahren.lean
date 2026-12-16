@@ -54,7 +54,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 155 (31 T
 
 **Rechtsprechung:** OGH RS0116063: »In den in § 76 Abs 1 ASGG angeführten Rechtsstreitigkeiten wird das Verfahren durch den Tod des Klägers in jeder Lage des Verfahrens auch dann unterbrochen, wenn der Verstorbene durch einen Rechtsanwalt oder eine andere mit Prozessvollmacht ausgestattete Person vertreten war.«
 
-**Modell:** `unterbrechungBeiTodWortlaut` folgt dem Wortlaut (vertreten: ausgeschlossen, unvertreten: `offen`); `unterbrechungBeiTod` ergänzt den Fall des Rechtssatzes (`besteht`); die Lesarten weichen genau in diesen Rechtsstreitigkeiten ab (`tod_lesarten_weichen_ab`).
+**Modell:** `unterbrechungBeiTodWortlaut` folgt dem Wortlaut (vertreten: ausgeschlossen, unvertreten: `Ausgang.nichtGeregelt`); `unterbrechungBeiTod` ergänzt den Fall des Rechtssatzes (`besteht`); die Lesarten weichen genau in diesen Rechtsstreitigkeiten ab (`tod_lesarten_weichen_ab`).
 
 ### Beschluss analog § 157 bei strittiger Teil-Gesamtrechtsnachfolge
 **Art:** Analogie
@@ -66,9 +66,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 155 (31 T
 **Modell:** `beschlussBeiTeilGesamtrechtsnachfolge` gibt bei strittiger Betroffenheit `besteht`, sonst `Ausgang.nichtGeregelt` (`entscheidung_beispiele`); der Wortlaut für den unmittelbaren Fall steht in `entscheidungNachVerhandlung`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 155 Abs 2 Satz 1 „oder wenn der Gegner früher die Bestellung eines Curators beantragt“: Nimmt dann ein Rechtsnachfolger auf, bevor der Kurator aufnimmt, sagt der Text nicht, ob die Unterbrechung endet; das Modell lässt das `offen` (`dauer_beispiele`).
+* § 155 Abs 2 Satz 1 „oder wenn der Gegner früher die Bestellung eines Curators beantragt“: Nimmt dann ein Rechtsnachfolger auf, bevor der Kurator aufnimmt, sagt der Text nicht, ob die Unterbrechung endet; das Modell lässt das `Ausgang.nichtGeregelt` (`dauer_beispiele`).
 * § 155 Abs 1 und § 158 Abs 1 „vertreten“: Ob die Vertretung im maßgebenden Zeitpunkt noch besteht, ist Eingabe (`Vertretung`). Nach Rechtssätzen des OGH erlischt die Vertretungsbefugnis eines Armenanwalts ohne Prozessvollmacht mit dem Tod der Partei (RS0036229) und wirkt die Vollmacht über den Tod nicht beim Verfahrenshelfer (RS0128700); im Anwaltsprozess bleibt die Beendigung des Vollmachtsverhältnisses bis zur Bestellung eines anderen Rechtsanwalts wirkungslos (RS0118746). Das Modell nimmt das Ergebnis als Eingabe.
-* § 155 Abs 1 „Tod einer Partei“: Nach RS0036806 gilt die Bestimmung auch für den Untergang einer juristischen Person; das Modell nimmt es als Eingabe `unterbrochen`.
+* § 155 Abs 1 „Tod einer Partei“: Nach RS0036806 gilt die Bestimmung auch für den Untergang einer juristischen Person; das Modell nimmt es als Eingabe „unterbrochen“.
 * § 155 Abs 2 Satz 1 und Satz 2 sowie § 157 Satz 1 und Satz 2 und § 158 Abs 1: Der RIS-Text ist mitten im Verweis geteilt („(§.“ / „811 a. b. G. B.), …“); das ist ein Zerlegungsfehler der Aufbereitung, kein Rechtssatz. Das Modell fasst die Teile zusammen.
 * § 156 Abs 1 „genügender Bescheinigung“: unbestimmter Begriff, Wertung des Gerichts (Eingabe von `aufnahmeBeschluss`).
 * § 157 Satz 2 „nach Lage der Sache“: Wertung (Eingabe von `fortsetzungSelbeTagsatzung`).
@@ -83,7 +83,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 155 (31 T
 
 **Annahmen:**
 * Alle Tatsachen sind Eingaben; „vertreten“ ist der Befund im maßgebenden Zeitpunkt.
-* „nur dann“ (§ 155 Abs 1, § 158 Abs 1) ist eine notwendige, keine hinreichende Bedingung: unvertreten gibt `offen`, vertreten `ausgeschlossen`.
+* „nur dann“ (§ 155 Abs 1, § 158 Abs 1) ist eine notwendige, keine hinreichende Bedingung: unvertreten gibt `Ausgang.nichtGeregelt`, vertreten `ausgeschlossen`.
 * `Ausgang` wie in `Prozessfaehigkeit`; die Befugnis „nach Lage der Sache“ (§ 157 Satz 2) wie in `FristenFestsetzung.befugnis`.
 
 ## Mutationstest
@@ -120,10 +120,10 @@ def Vertretung.vertreten (v : Vertretung) : Bool := v.rechtsanwalt || v.personMi
 
 /-- Wird das Verfahren durch den Tod einer Partei unterbrochen, nach dem Wortlaut? Nur dann, wenn die verstorbene Partei weder durch einen Rechtsanwalt noch
     durch eine andere mit Prozessvollmacht ausgestattete Person vertreten war: war sie vertreten, ist es ausgeschlossen; war sie es nicht, bleibt die Unterbrechung
-    `offen`, denn „nur dann“ ist keine hinreichende Bedingung (Abs 2 setzt die Unterbrechung voraus, ordnet sie aber nicht an).
+    `nichtGeregelt`, denn „nur dann“ ist keine hinreichende Bedingung (Abs 2 setzt die Unterbrechung voraus, ordnet sie aber nicht an).
     * @key p155/abs1 -/
 def unterbrechungBeiTodWortlaut (v : Vertretung) : Ausgang :=
-  if v.vertreten then .ausgeschlossen else .offen
+  if v.vertreten then .ausgeschlossen else .nichtGeregelt
 
 /-- Wird das Verfahren durch den Tod einer Partei unterbrochen, nach der Rechtsprechung? In den in § 76 Abs 1 ASGG angeführten Rechtsstreitigkeiten wird es
     durch den Tod des Klägers in jeder Lage unterbrochen, auch wenn der Verstorbene vertreten war (OGH RS0116063: `besteht`); sonst gilt der Wortlaut.
@@ -143,7 +143,7 @@ inductive Aufnahme where
 
 /-- Dauert die Unterbrechung noch an? `besteht`: ja; `ausgeschlossen`: sie hat mit der Aufnahme geendet. Sie dauert bis zur Aufnahme durch die Rechtsnachfolger, oder wenn der
     Gegner früher die Bestellung eines Kurators beantragt hat, bis zur Aufnahme durch den Kurator. Nimmt in diesem Fall ein Rechtsnachfolger auf, sagt der Wortlaut nicht, ob die
-    Unterbrechung endet (`offen`); wer sonst aufnimmt, ist nicht geregelt. Ist das Verfahren nicht unterbrochen, regelt Abs 2 nichts.
+    Unterbrechung endet (`nichtGeregelt`); wer sonst aufnimmt, ist nicht geregelt. Ist das Verfahren nicht unterbrochen, regelt Abs 2 nichts.
     * @key p155/abs2/satz1
     * @key p155/abs2/satz2 -/
 def unterbrechungDauert (unterbrochen kuratorFruehBeantragt : Bool) (a : Aufnahme) : Ausgang :=
@@ -153,7 +153,7 @@ def unterbrechungDauert (unterbrochen kuratorFruehBeantragt : Bool) (a : Aufnahm
     | false, .durchRechtsnachfolger => .ausgeschlossen
     | false, .durchKurator => .nichtGeregelt
     | true, .durchKurator => .ausgeschlossen
-    | true, .durchRechtsnachfolger => .offen
+    | true, .durchRechtsnachfolger => .nichtGeregelt
 
 /-- Kann der Gegner die Ladung der Rechtsnachfolger beantragen? Bei dem Gericht, bei dem die Rechtssache zur Zeit des Todes anhängig war (`besteht`); sonst sagt Abs 3 nichts.
     * @key p155/abs3/satz1 -/
@@ -221,16 +221,16 @@ inductive Veraenderung where
   deriving DecidableEq, Repr
 
 /-- Wird das Verfahren unterbrochen? Nur dann, wenn die betroffene Partei weder durch einen Rechtsanwalt noch durch eine andere mit Prozessvollmacht ausgestattete Person vertreten ist:
-    ist sie vertreten, ausgeschlossen; sonst `offen`. Beim Tod oder Wegfall der Befugnis des gesetzlichen Vertreters nur, wenn die Partei nicht prozessfähig geworden ist (sonst nichts geregelt); andere
+    ist sie vertreten, ausgeschlossen; sonst `nichtGeregelt` (der Text schweigt). Beim Tod oder Wegfall der Befugnis des gesetzlichen Vertreters nur, wenn die Partei nicht prozessfähig geworden ist (sonst nichts geregelt); andere
     Veränderungen regelt Abs 1 nicht.
     * @key p158/abs1 -/
 def unterbrechungBeiVeraenderung (e : Veraenderung) (parteiProzessfaehigGeworden : Bool) (v : Vertretung) : Ausgang :=
   match e with
   | .andere => .nichtGeregelt
-  | .prozessfaehigkeitVerloren => if v.vertreten then .ausgeschlossen else .offen
+  | .prozessfaehigkeitVerloren => if v.vertreten then .ausgeschlossen else .nichtGeregelt
   | .vertreterGestorben | .vertretungsbefugnisAufgehoert =>
     if parteiProzessfaehigGeworden then .nichtGeregelt
-    else if v.vertreten then .ausgeschlossen else .offen
+    else if v.vertreten then .ausgeschlossen else .nichtGeregelt
 
 /-- Dauert die Unterbrechung noch an? Bis der gesetzliche Vertreter oder der neue gesetzliche Vertreter seine Bestellung dem Gegner anzeigt und das Verfahren aufnimmt: beides ist nötig (`ausgeschlossen`, sie hat geendet);
     sonst dauert sie (`besteht`); ohne Unterbrechung regelt Abs 2 nichts.
@@ -246,15 +246,15 @@ def ladungDesVertretersBeantragbar (antragstellerIstGegner : Bool) : Ausgang :=
 
 /-! ## Sätze -/
 
-/-- § 155 Abs 1: Vertreten: ausgeschlossen; unvertreten: offen. In Sozialrechtssachen nach § 76 ASGG unterbricht der Tod des Klägers auch bei Vertretung. -/
+/-- § 155 Abs 1: Vertreten: ausgeschlossen; unvertreten: nichts geregelt. In Sozialrechtssachen nach § 76 ASGG unterbricht der Tod des Klägers auch bei Vertretung. -/
 theorem tod_beispiele :
     unterbrechungBeiTodWortlaut ⟨true, false⟩ = .ausgeschlossen ∧ unterbrechungBeiTodWortlaut ⟨false, true⟩ = .ausgeschlossen ∧
-    unterbrechungBeiTodWortlaut ⟨true, true⟩ = .ausgeschlossen ∧ unterbrechungBeiTodWortlaut ⟨false, false⟩ = .offen ∧
+    unterbrechungBeiTodWortlaut ⟨true, true⟩ = .ausgeschlossen ∧ unterbrechungBeiTodWortlaut ⟨false, false⟩ = .nichtGeregelt ∧
     unterbrechungBeiTod ⟨true, false⟩ true = .besteht ∧ unterbrechungBeiTod ⟨true, false⟩ false = .ausgeschlossen ∧
-    unterbrechungBeiTod ⟨false, false⟩ false = .offen := by
+    unterbrechungBeiTod ⟨false, false⟩ false = .nichtGeregelt := by
   decide
 
-/-- Wortlaut und Rechtsprechung weichen genau bei den Rechtsstreitigkeiten nach § 76 Abs 1 ASGG ab (vertreten: `besteht` statt `ausgeschlossen`, unvertreten: `besteht` statt `offen`). -/
+/-- Wortlaut und Rechtsprechung weichen genau bei den Rechtsstreitigkeiten nach § 76 Abs 1 ASGG ab (vertreten: `besteht` statt `ausgeschlossen`, unvertreten: `besteht` statt `nichtGeregelt`). -/
 theorem tod_lesarten_weichen_ab (v : Vertretung) (b : Bool) :
     unterbrechungBeiTod v b ≠ unterbrechungBeiTodWortlaut v ↔ b = true := by
   cases v with
@@ -264,7 +264,7 @@ theorem tod_lesarten_weichen_ab (v : Vertretung) (b : Bool) :
 theorem dauer_beispiele :
     unterbrechungDauert true false .keine = .besteht ∧ unterbrechungDauert true false .durchRechtsnachfolger = .ausgeschlossen ∧
     unterbrechungDauert true false .durchKurator = .nichtGeregelt ∧
-    unterbrechungDauert true true .durchKurator = .ausgeschlossen ∧ unterbrechungDauert true true .durchRechtsnachfolger = .offen ∧
+    unterbrechungDauert true true .durchKurator = .ausgeschlossen ∧ unterbrechungDauert true true .durchRechtsnachfolger = .nichtGeregelt ∧
     unterbrechungDauert true true .keine = .besteht ∧
     unterbrechungDauert false true .durchKurator = .nichtGeregelt ∧ unterbrechungDauert false false .keine = .nichtGeregelt := by
   decide
@@ -299,14 +299,14 @@ theorem entscheidung_beispiele :
 
 /-- § 158 Abs 1: Unterbrechung nur ohne Vertretung; beim Vertreterwechsel nur, wenn die Partei nicht prozessfähig geworden ist. -/
 theorem veraenderung_beispiele :
-    unterbrechungBeiVeraenderung .prozessfaehigkeitVerloren false ⟨false, false⟩ = .offen ∧
+    unterbrechungBeiVeraenderung .prozessfaehigkeitVerloren false ⟨false, false⟩ = .nichtGeregelt ∧
     unterbrechungBeiVeraenderung .prozessfaehigkeitVerloren false ⟨true, false⟩ = .ausgeschlossen ∧
     unterbrechungBeiVeraenderung .prozessfaehigkeitVerloren false ⟨false, true⟩ = .ausgeschlossen ∧
-    unterbrechungBeiVeraenderung .prozessfaehigkeitVerloren true ⟨false, false⟩ = .offen ∧
-    unterbrechungBeiVeraenderung .vertreterGestorben false ⟨false, false⟩ = .offen ∧
+    unterbrechungBeiVeraenderung .prozessfaehigkeitVerloren true ⟨false, false⟩ = .nichtGeregelt ∧
+    unterbrechungBeiVeraenderung .vertreterGestorben false ⟨false, false⟩ = .nichtGeregelt ∧
     unterbrechungBeiVeraenderung .vertreterGestorben false ⟨true, false⟩ = .ausgeschlossen ∧
     unterbrechungBeiVeraenderung .vertreterGestorben true ⟨false, false⟩ = .nichtGeregelt ∧
-    unterbrechungBeiVeraenderung .vertretungsbefugnisAufgehoert false ⟨false, false⟩ = .offen ∧
+    unterbrechungBeiVeraenderung .vertretungsbefugnisAufgehoert false ⟨false, false⟩ = .nichtGeregelt ∧
     unterbrechungBeiVeraenderung .vertretungsbefugnisAufgehoert false ⟨false, true⟩ = .ausgeschlossen ∧
     unterbrechungBeiVeraenderung .vertretungsbefugnisAufgehoert true ⟨false, false⟩ = .nichtGeregelt ∧
     unterbrechungBeiVeraenderung .andere false ⟨false, false⟩ = .nichtGeregelt := by

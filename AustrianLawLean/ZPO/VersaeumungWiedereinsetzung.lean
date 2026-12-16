@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.FristenTagsatzungenGemeinsam
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Versäumung und Wiedereinsetzung in den vorigen Stand (§§ 144 bis 150, 152 bis 154 ZPO)
@@ -100,15 +101,6 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 
 **Modell:** `ausschlussVonDerHandlung` unterscheidet nach `Vornahme`; die mangelhafte oder unzweckmäßige Vornahme gibt `Ausgang.ausgeschlossen` (`ausschluss_beispiele`).
 
-### Verspätete Klagebeantwortung vor dem Antrag auf Versäumungsurteil
-**Art:** Gerichte
-
-**Wortlaut:** § 145 Abs 2 ZPO: „Im letzteren Falle kann die versäumte Processhandlung, wenn für dieselbe eine Frist bestimmt war, bis zu dem Tage, an welchem der Antrag bei Gericht gestellt wurde“ nachgeholt werden (`NOR12020278`); „im letzteren Falle“ meint die Fälle, in denen der Eintritt der Folgen von einem Antrag abhängt (Abs 1 Satz 2).
-
-**Rechtsprechung:** OGH RS0036211: »Die im § 145 Abs 2 ZPO vorgesehene Begünstigung der säumigen Partei gilt auch für den Fall des § 399 ZPO.« Dagegen sagt ein Rechtssatz des OLG Wien (RW0000694, `ECLI:AT:OLG0009:1998:RW0000694`): die Säumnisfolgen träten bei nicht rechtzeitiger Erstattung der Klagebeantwortung kraft Gesetzes ein und könnten durch eine noch vor dem Antrag auf Erlassung des Versäumungsurteils verspätet überreichte Klagebeantwortung nicht beseitigt werden.
-
-**Modell:** `nachholungMoeglich` folgt dem Wortlaut und nimmt die Antragsabhängigkeit (`Eintritt`) als Eingabe; ob der Fall der Klagebeantwortung (§ 399) antragsabhängig ist, entscheidet das Modell nicht (`nachholung_grenzen`). Der Widerspruch der beiden Rechtssätze bleibt damit sichtbar und ungelöst.
-
 ### Aufhebung auch des das Verfahren beendenden Beschlusses
 **Art:** Ergänzung
 
@@ -125,14 +117,17 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 
 **Rechtsprechung:** OGH RS0107387: »Der Rechtsmittelausschluss des § 153 ZPO gilt nicht, wenn die Wiedereinsetzung ohne gesetzliche Grundlage bewilligt wurde.« RS0081564: »Gegen eine unzulässigerweise bewilligte Wiedereinsetzung in den vorigen Stand (hier: Versäumung der Frist für den Widerruf eines gerichtlichen Vergleiches) ist ein Rekurs zulässig.« RS0036604: »Gegen die Abweisung eines Wiedereinsetzungsantrages durch das Berufungsgericht ist ein Rekurs zulässig.« RS0112476: »Der Rechtsmittelausschluss des § 153 ZPO gilt auch für die Beurteilung der Rechtzeitigkeit des Wiedereinsetzungsantrags.«
 
-**Modell:** `rechtsmittelWortlaut` gibt für die Bewilligung `ausgeschlossen`, sonst `Ausgang.nichtGeregelt`; `rechtsmittelRechtsprechung` lässt das Rechtsmittel bei Bewilligung ohne gesetzliche Grundlage und bei Abweisung durch das Berufungsgericht zu, nicht bei bloßer Verspätung (`rechtsmittel_lesarten_weichen_ab`). Die verfassungsrechtliche Unbedenklichkeit des Ausschlusses (RS0102361) ändert daran nichts.
+**Modell:** `rechtsmittelWortlaut` gibt für jede Bewilligung `ausgeschlossen` (auch ohne gesetzliche Grundlage und bei Verspätung), für die Abweisung `Ausgang.nichtGeregelt`; `rechtsmittelRechtsprechung` lässt das Rechtsmittel bei Bewilligung ohne gesetzliche Grundlage und bei Abweisung durch das Berufungsgericht zu, nicht bei bloßer Verspätung (`rechtsmittel_lesarten_weichen_ab`). Die verfassungsrechtliche Unbedenklichkeit des Ausschlusses (RS0102361) ändert daran nichts.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 148 Abs 2 Satz 2 „Diese Frist beginnt mit dem Tage, an welchem das Hindernis ... weggefallen ist“: Ob der Tag des Wegfalls mitzählt, sagt der Text nicht; ein Rechtssatz zur Zählweise wurde nicht gefunden. `wiedereinsetzungsfristEnde` rechnet beide Lesarten (13 und 14 Tage nach dem Wegfall, jeweils nach § 126 Abs 2 verschoben) und gibt dazwischen `Ende.offen` (`frist_lesarten`, `rechtzeitig_grenzen`).
+* § 148 Abs 2 Satz 2 „Diese Frist beginnt mit dem Tage, an welchem das Hindernis ... weggefallen ist“: Nach § 125 Abs 1 zählt der Tag des Ereignisses nicht mit; `wiedereinsetzungsfristEnde` rechnet 14 Tage nach dem Wegfall, nach § 126 Abs 2 verschoben (`frist_beispiele`, `rechtzeitig_grenzen`). Zählte der Wegfalltag mit, endete die Frist einen Tag früher; ein Rechtssatz dazu ist nicht belegt (abgefragt waren nur die ersten 10 von 19 Treffern zu § 148), das Modell rechnet diese Lesart nicht.
+* § 148 Abs 2 Satz 1 „sofern das Gesetz nichts anderes bestimmt“: Eingabe von `antragRechtzeitig` (dann `Ausgang.nichtGeregelt`).
+* § 148 Abs 1 und 3: Ein beim unzuständigen Gericht eingebrachter, noch nicht weitergesandter Antrag ist zurückzuweisen (RS0036569, `zurueckweisungWegenUnzustaendigkeit`), er ist nicht „offenbar verspätet“ (`antragRechtzeitig` gibt `offen`, solange er weitergesandt werden kann).
+* § 145 Abs 2 und die Klagebeantwortung: RS0036211 (OGH) sagt, § 145 Abs 2 gelte auch für den Fall des § 399 ZPO, wo die Folgen nur auf Antrag eintreten; RW0000694 (OLG Wien, `ECLI:AT:OLG0009:1998:RW0000694`) betrifft die nicht rechtzeitige Klagebeantwortung, bei der die Folgen kraft Gesetzes eintreten. Das sind verschiedene Fälle (`Eintritt.nurAufAntrag` gegen `Eintritt.vonSelbst`), keine Spannung; `nachholungMoeglich` nimmt den Eintritt als Eingabe (`nachholung_grenzen`).
 * § 148 Abs 2 Satz 2: Wann das Hindernis weggefallen ist, ist eine Tatsachen- und Wertungsfrage: Nach RS0036621 ist es nach den tatsächlichen Verhältnissen zu beurteilen, bei einem Irrtum beginnt die Frist mit dessen möglicher Aufklärung (RS0036742, RS0036608); der Wegfalltag ist Eingabe.
-* § 148 Abs 3 „Offenbar verspätet“: unbestimmter Begriff; das Modell liest ihn als in beiden Lesarten verspätet (`verspaetet_beispiele`).
-* § 146 Abs 1 Satz 2 „nur um einen minderen Grad des Versehens“: Zu einem höheren Grad sagt der Satz nichts; das Modell gibt `Wertung.offen`, keinen Umkehrschluss (`verschulden_beispiele`, `wiedereinsetzung_beispiele`). Ob ein Ereignis „unvorhergesehenes oder unabwendbares“ ist, ist eine Wertung (Eingabe `ereignis`); auch Irrtümer können Ereignisse sein (RW0001102, OLG Wien).
-* § 146 Abs 1 Satz 1 „soweit das Gesetz nichts anderes bestimmt“: Eingabe `gesetzBestimmtAnderes`.
+* § 148 Abs 3 „Offenbar verspätet“: unbestimmter Begriff; das Modell liest ihn als nach `antragRechtzeitig` verspätet (`verspaetet_beispiele`).
+* § 146 Abs 1 Satz 2 „nur um einen minderen Grad des Versehens“: Zu einem höheren Grad sagt der Satz nichts; das Modell gibt `Wertung.offen`, keinen Umkehrschluss (`verschulden_beispiele`, `wiedereinsetzung_beispiele`). Ob ein Ereignis „unvorhergesehenes oder unabwendbares“ ist, ist eine Wertung (Eingabe `Wiedereinsetzungsantrag.ereignis`); auch Irrtümer können Ereignisse sein (RW0001102, OLG Wien).
+* § 146 Abs 1 Satz 1 „soweit das Gesetz nichts anderes bestimmt“: Eingabe `Wiedereinsetzungsantrag.gesetzBestimmtAnderes`.
 * § 149 Abs 2 „wenn es eine solche für erforderlich hält“: Wertung des Gerichts (Eingabe von `entscheidungsform`); sind Bescheinigungsmittel aufzunehmen, ist verhandeln, nach einem Rechtssatz des OLG Wien (RW0000260), zwingend.
 * § 152 Abs 1 Satz 2 „erheblichen Nachtheil“ und „voraussichtlich zu bewilligenden“: unbestimmte Begriffe, Wertungen (`abs_152_beispiele`).
 * § 145 Abs 2, § 147 Abs 1 und Abs 3: Die Sätze sind im RIS mitten im Verweis „im Sinne des §.“ / „145, Absatz 2“ geteilt (Satzzerlegung); das ist ein Zerlegungsfehler der Aufbereitung, kein Rechtssatz. Das Modell fasst die Teile zusammen.
@@ -142,7 +137,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 
 * **Versäumung (`ausschluss_beispiele`, `androhung_beispiele`, `nachholung_grenzen`):** Die Versäumung schließt von der Handlung aus, nicht jedoch die mangelhafte Vornahme; eine Androhung ist nur in besonders bezeichneten Fällen nötig; die Folgen treten von selbst oder nur auf Antrag ein, im letzteren Fall kann die Handlung bei einer Frist bis zum Tag der Antragstellung, bei einer Tagsatzung bis zum Schluss der Verhandlung nachgeholt werden.
 * **Voraussetzungen (`wiedereinsetzung_beispiele`, `verschulden_beispiele`, `reihenfolge_beispiele`, `abs_147_beispiele`):** Bei unvorhergesehenem oder unabwendbarem Ereignis, Verhinderung und Ausschlussfolge ist die Wiedereinsetzung zu bewilligen, auch bei minderem Versehen; sie scheidet aus, wenn der Antrag auf bereits für unzureichend befundene Umstände gestützt ist, wenn eine Verlängerung oder Erstreckung möglich gewesen wäre oder die Handlung selbst noch nachholbar war. Beim Zusammentreffen mit einem Rechtsmittel ist zuerst über dieses zu entscheiden (RS0036501, RS0007046).
-* **Antrag (`einlangen_beispiele`, `frist_lesarten`, `rechtzeitig_grenzen`, `verspaetet_beispiele`, `erledigung_beispiele`, `entscheidungsform_beispiele`):** Es zählt das Einlangen beim richtigen Gericht (RS0036569); die Frist von vierzehn Tagen ist unverlängerbar; fehlt jedes Bescheinigungsanbot, ist abzuweisen (RS0121965), fehlt nur die Nachholung, ergeht ein Verbesserungsauftrag (RS0036638); das Rechtsmittel muss nicht wiederholt werden, wenn es schon als verspätet zurückgewiesen wurde (RS0036635).
+* **Antrag (`einlangen_beispiele`, `frist_beispiele`, `frist_ist_tagesfrist`, `rechtzeitig_grenzen`, `verspaetet_beispiele`, `erledigung_beispiele`, `entscheidungsform_beispiele`):** Es zählt das Einlangen beim richtigen Gericht (RS0036569); die Frist von vierzehn Tagen ist unverlängerbar; fehlt jedes Bescheinigungsanbot, ist abzuweisen (RS0121965), fehlt nur die Nachholung, ergeht ein Verbesserungsauftrag (RS0036638); das Rechtsmittel muss nicht wiederholt werden, wenn es schon als verspätet zurückgewiesen wurde (RS0036635).
 * **Wirkung (`aufhebung_beispiele`, `wirkung_beispiele`):** Die Bewilligung lässt die Berufung als rechtzeitig überreicht gelten (RS0036706); bei versäumter Tagsatzung kann verbunden und sogleich verhandelt werden.
 * **Fortgang, Rechtsmittel, Kosten (`abs_152_beispiele`, `rechtsmittel_beispiele`, `kostenersatz_beispiele`, `kostenersatz_ausgang_unerheblich`):** Der Antrag hemmt nicht; Unterbrechung nur auf Antrag und unter beiden Voraussetzungen; der Werber trägt die Kosten ohne Rücksicht auf den Ausgang.
 
@@ -154,11 +149,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 81 Mutanten, 77 gültig, 73 getötet, 4 überlebt, 4 ungültig. Die Überlebenden vertauschen die Argumente von `Wertung.und` in `wiedereinsetzungPflicht` und `unterbrechungMoeglich` (kommutativ, gleichwertig) und setzen in `wiedereinsetzungsfristEnde` den Karfreitag-Parameter von `Regel.zpo126.verschiebe` auf `true` (ohne Wirkung, `zpo126_karfreitag_unabhaengig`; zwei Mutanten). Sätze ohne brechenden Mutanten: `ausschluss_beispiele`, `aufhebung_beispiele`, `aufhebung_lesarten_weichen_ab`, `rechtsmittel_beispiele`, `rechtsmittel_lesarten_weichen_ab` (die Handmutanten der unten genannten Definitionen brechen sie) und `kostenersatz_ausgang_unerheblich` (Dokumentationssatz: `rfl` aus einem ignorierten Parameter). Definitionen ohne gültigen Mutanten des Werkzeugs, von Hand mutiert (ein Ergebnis geändert) und von einem Satz des Moduls gebrochen: `ausschlussVonDerHandlung`, `offenbarVerspaetet` (`verspaetet_beispiele`), `aufhebungWortlaut`, `aufhebung`, `rechtsmittelWortlaut`, `rechtsmittelRechtsprechung`.
+`tools/mutiere.py`: 77 Mutanten, 72 gültig, 70 getötet, 2 überlebt, 5 ungültig. Die Überlebenden vertauschen die Argumente von `Wertung.und` in `wiedereinsetzungPflicht` und `unterbrechungMoeglich` (kommutativ, gleichwertig). Sätze ohne brechenden Mutanten: `ausschluss_beispiele`, `aufhebung_beispiele`, `aufhebung_lesarten_weichen_ab`, `rechtsmittel_beispiele`, `rechtsmittel_lesarten_weichen_ab`, `abs2_schlaegt_alles` (die Handmutanten der unten genannten Definitionen brechen sie; für `abs2_schlaegt_alles` der Mutant, der die Rangfolge von Abs 2 und `gesetzBestimmtAnderes` vertauscht), `entscheidungsform_monoton` (allgemeiner Monotoniesatz) und `kostenersatz_ausgang_unerheblich` (Dokumentationssatz: `rfl` aus einem ignorierten Parameter). Definitionen ohne gültigen Mutanten des Werkzeugs, von Hand mutiert (ein Ergebnis geändert) und von einem Satz des Moduls gebrochen: `ausschlussVonDerHandlung`, `zurueckweisungWegenUnzustaendigkeit` (`einlangen_beispiele`), `offenbarVerspaetet` (`verspaetet_beispiele`), `aufhebungWortlaut`, `aufhebung`, `rechtsmittelWortlaut`, `rechtsmittelRechtsprechung`.
 
 ## Nicht modelliert
 
 * Die Bemessung der Kosten im Einzelnen (Kostenseparation, Kosten der Gegenäußerung nach § 41 ZPO, RW0000582, RW0000639, RWE0000014) und das Kostenrecht der §§ 40 ff.
+* § 150 Abs 1 Satz 1 „tritt der Rechtsstreit in die Lage zurück“: nur für die Berufungsfrist (`rechtsmittelGiltAlsRechtzeitig`, RS0036706) abgebildet, die Rückversetzung im Übrigen nicht.
+* § 149 Abs 1 Satz 1 „alle ... begründenden Umstände anzuführen“: nur das Bescheinigungsanbot ist abgebildet (`erledigungBeiMangel`).
 * Das Rechtsmittelverfahren und die Zuständigkeit im Einzelnen (etwa Erstgericht für Rechtsmittelfristen, RS0007129).
 
 Keine Rechtsauskunft. Siehe README.
@@ -172,6 +169,7 @@ open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 
 /-! ## Die Folgen der Versäumung (§§ 144, 145) -/
 
@@ -271,8 +269,8 @@ structure Wiedereinsetzungsantrag where
   verschulden : Verschulden
   /-- Das Gesetz bestimmt für diesen Fall etwas anderes („soweit das Gesetz nichts anderes bestimmt“). -/
   gesetzBestimmtAnderes : Bool
-  /-- Der Antrag ist auf Umstände gestützt, die das Gericht bereits für unzureichend befunden hat, um die Verlängerung der Frist oder die Erstreckung der Tagsatzung zu bewilligen (Abs 2). -/
-  gestuetztAufBereitsUnzureichendeUmstaende : Bool
+  /-- Der Antrag ist ausschließlich auf Umstände gestützt (stützt er sich nur teilweise darauf, schließt Abs 2 nur diese Umstände aus, nicht den Antrag; Eingabe ist das Ergebnis dieser Wertung), die das Gericht bereits für unzureichend befunden hat, um die Verlängerung der Frist oder die Erstreckung der Tagsatzung zu bewilligen (Abs 2). -/
+  ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt : Bool
   deriving DecidableEq, Repr
 
 /-- Ist die Wiedereinsetzung zu bewilligen? Pflicht (`besteht`), wenn die Partei durch ein unvorhergesehenes oder unabwendbares Ereignis verhindert war und die
@@ -282,7 +280,7 @@ structure Wiedereinsetzungsantrag where
     * @key p146/abs1/satz2
     * @key p146/abs2 -/
 def wiedereinsetzungPflicht (a : Wiedereinsetzungsantrag) : Ausgang :=
-  if a.gestuetztAufBereitsUnzureichendeUmstaende then .ausgeschlossen
+  if a.ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt then .ausgeschlossen
   else if a.gesetzBestimmtAnderes || !a.verhindert || !a.ausschlussAlsFolge then .nichtGeregelt
   else match Wertung.und a.ereignis (verschuldenHindertNicht a.verschulden) with
     | .ja => .besteht
@@ -324,40 +322,62 @@ def bewilligungAusgeschlossen (haetteVerlaengernKoennen hindernisWegfallNachholb
 
 /-! ## Der Antrag: Gericht, Frist, Inhalt, Entscheidung (§§ 148, 149) -/
 
-/-- Wann langt der Antrag beim richtigen Gericht ein? Wird er bei dem Gericht angebracht, bei dem die versäumte Prozesshandlung vorzunehmen war, am Tag der
-    Einbringung; sonst nur, wenn das unzuständige Gericht ihn weitersendet, am Tag des Einlangens beim richtigen Gericht (OGH RS0036569); `none`: Er ist zurückzuweisen.
-    * @key p148/abs1 -/
-def einlangenBeimRichtigenGericht (beimRichtigenGerichtAngebracht : Bool) (eingebrachtAm : Tag) (weitergesandtUndEingelangtAm : Option Tag) : Option Tag :=
-  if beimRichtigenGerichtAngebracht then some eingebrachtAm else weitergesandtUndEingelangtAm
+/-- Das Einlangen des Antrags beim richtigen Gericht. -/
+inductive Einlangen where
+  /-- Eingelangt am Tag. -/
+  | am (t : Tag)
+  /-- Noch nicht beim richtigen Gericht eingelangt. -/
+  | nochNichtBeimRichtigenGericht
+  deriving DecidableEq, Repr
 
-/-- Das Ende der Frist von vierzehn Tagen für den Antrag (Abs 2), die mit dem Tage beginnt, an dem das Hindernis weggefallen ist. Zwei Lesarten: Rechnet man den Tag des
-    Wegfalls nicht mit (§ 125 Abs 1), endet sie 14 Tage nach dem Wegfall; beginnt sie, wie der Wortlaut sagt, „mit dem Tage“ des Wegfalls und zählt dieser mit, 13 Tage
-    danach. Jeweils nach § 126 Abs 2 verschoben (`Regel.zpo126`); die Lesarten unterscheiden sich, wo die Verschiebung sie nicht zusammenführt (`Ende.offen`).
+/-- Wann langt der Antrag beim richtigen Gericht ein? Wird er bei dem Gericht angebracht, bei dem die versäumte Prozesshandlung vorzunehmen war, am Tag der
+    Einbringung; sonst nur, wenn das unzuständige Gericht ihn weitersendet, am Tag des Einlangens beim richtigen Gericht (OGH RS0036569); solange er nicht
+    weitergesandt ist, ist er noch nicht beim richtigen Gericht eingelangt.
+    * @key p148/abs1 -/
+def einlangenBeimRichtigenGericht (beimRichtigenGerichtAngebracht : Bool) (eingebrachtAm : Tag) (weitergesandtUndEingelangtAm : Option Tag) : Einlangen :=
+  if beimRichtigenGerichtAngebracht then .am eingebrachtAm
+  else match weitergesandtUndEingelangtAm with
+    | some t => .am t
+    | none => .nochNichtBeimRichtigenGericht
+
+/-- Ist der Antrag zurückzuweisen, weil er beim funktionell nicht zuständigen Gericht eingebracht und noch nicht weitergesandt wurde? Ja (`besteht`, OGH RS0036569:
+    eine amtswegige Überweisung findet nicht statt); sonst sagt Abs 1 dazu nichts.
+    * @key p148/abs1 -/
+def zurueckweisungWegenUnzustaendigkeit : Einlangen → Ausgang
+  | .nochNichtBeimRichtigenGericht => .besteht
+  | .am _ => .nichtGeregelt
+
+/-- Das Ende der Frist von vierzehn Tagen für den Antrag (Abs 2), die mit dem Tage beginnt, an dem das Hindernis weggefallen ist: Der Tag des Wegfalls zählt nach
+    § 125 Abs 1 nicht mit, das Ende liegt 14 Tage danach, nach § 126 Abs 2 verschoben (`Bevollmaechtigte34.tagesfristEnde`, `Regel.zpo126`). Ob der Wegfalltag mitzählt
+    (dann 13 Tage), ist nur eine Wortlautfrage, ein Rechtssatz dazu ist nicht belegt; das Modell rechnet sie nicht.
     * @key p148/abs2/satz1
     * @key p148/abs2/satz2 -/
-def wiedereinsetzungsfristEnde (k : Fristkalender) (wegfall : Tag) : Ende :=
-  Ende.aus (Regel.zpo126.verschiebe k false (wegfall + 13)) (Regel.zpo126.verschiebe k false (wegfall + 14))
+def wiedereinsetzungsfristEnde (k : Fristkalender) (wegfall : Tag) : Tag :=
+  tagesfristEnde k wegfall 14
 
 /-- Die Frist kann nicht verlängert werden: Ein Verlängerungsantrag ist ausgeschlossen (`ausgeschlossen`), sonst regelt Satz 2 nichts.
     * @key p148/abs2/satz2 -/
 def fristVerlaengerung (verlaengerungBeantragt : Bool) : Ausgang :=
   if verlaengerungBeantragt then .ausgeschlossen else .nichtGeregelt
 
-/-- Ist der Antrag rechtzeitig? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, dazwischen `offen`; ohne Einlangen beim richtigen Gericht `nein`.
+/-- Ist der Antrag rechtzeitig? Bestimmt das Gesetz etwas anderes („sofern das Gesetz nichts anderes bestimmt“), regelt Abs 2 die Frist nicht (`nichtGeregelt`). Sonst
+    `besteht` (rechtzeitig), wenn er bis zum Fristende beim richtigen Gericht einlangt, `ausgeschlossen` danach; ist er noch nicht beim richtigen Gericht eingelangt, ist
+    es `offen` (er kann noch rechtzeitig weitergesandt werden).
     * @key p148/abs2/satz1 -/
-def antragRechtzeitig (k : Fristkalender) (wegfall : Tag) (einlangen : Option Tag) : Wertung :=
-  match einlangen with
-  | none => .nein
-  | some t => (wiedereinsetzungsfristEnde k wegfall).rechtzeitig t
+def antragRechtzeitig (k : Fristkalender) (wegfall : Tag) (gesetzBestimmtAndereFrist : Bool) (e : Einlangen) : Ausgang :=
+  if gesetzBestimmtAndereFrist then .nichtGeregelt
+  else match e with
+    | .nochNichtBeimRichtigenGericht => .offen
+    | .am t => if t ≤ wiedereinsetzungsfristEnde k wegfall then .besteht else .ausgeschlossen
 
-/-- Ist der Antrag als offenbar verspätet ohne weiteres Verfahren zurückzuweisen? Das Modell nimmt „offenbar“ als: in beiden Lesarten verspätet (`nein`: `besteht`);
-    ist es von der Lesart abhängig (`offen`), bleibt es offen; rechtzeitig: Abs 3 regelt nichts.
+/-- Ist der Antrag als offenbar verspätet ohne weiteres Verfahren zurückzuweisen? Das Modell nimmt „offenbar“ als: nach dem Ergebnis von `antragRechtzeitig` verspätet
+    (`ausgeschlossen`: `besteht`); rechtzeitig oder nichts geregelt: Abs 3 regelt nichts; noch nicht beim richtigen Gericht (`offen`): bleibt offen.
     * @key p148/abs3 -/
-def offenbarVerspaetet (rechtzeitig : Wertung) : Ausgang :=
-  match rechtzeitig with
-  | .nein => .besteht
+def offenbarVerspaetet : Ausgang → Ausgang
+  | .ausgeschlossen => .besteht
+  | .besteht => .nichtGeregelt
   | .offen => .offen
-  | .ja => .nichtGeregelt
+  | .nichtGeregelt => .nichtGeregelt
 
 /-- Wie ein Mangel des Antrags zu erledigen ist. -/
 inductive Erledigung where
@@ -406,6 +426,12 @@ def entscheidungsform (haeltVerhandlungFuerErforderlich : Wertung) (bescheinigun
     | .ja => .beschlussNachVerhandlung
     | .nein => .beschlussOhneVerhandlung
     | .offen => .offen
+
+/-- Monotonie von `entscheidungsform` in der Wertung (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem entscheidungsform_monoton (b : Bool) : Monoton (fun w : Wertung => entscheidungsform w b) := by
+  intro z z' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  rcases h with h | h <;> subst h <;> cases b <;> (try cases z') <;> simp [entscheidungsform]
 
 /-! ## Wirkung der Bewilligung (§ 150) -/
 
@@ -495,11 +521,11 @@ inductive Wiedereinsetzungsentscheidung where
   | abweisungDurchBerufungsgericht
   deriving DecidableEq, Repr
 
-/-- Ist ein Rechtsmittel zulässig? Gegen die Bewilligung nicht (`ausgeschlossen`, Wortlaut); der Wortlaut sagt zu anderen Entscheidungen nichts (`nichtGeregelt`).
+/-- Ist ein Rechtsmittel zulässig? Gegen jede Bewilligung nicht (`ausgeschlossen`, Wortlaut, auch ohne gesetzliche Grundlage); der Wortlaut sagt zur Abweisung nichts (`nichtGeregelt`).
     * @key p153/t1 -/
 def rechtsmittelWortlaut : Wiedereinsetzungsentscheidung → Ausgang
   | .bewilligung => .ausgeschlossen
-  | .bewilligungOhneGesetzlicheGrundlage => .nichtGeregelt
+  | .bewilligungOhneGesetzlicheGrundlage => .ausgeschlossen
   | .bewilligungTrotzVerspaetung => .ausgeschlossen
   | .abweisungDurchBerufungsgericht => .nichtGeregelt
 
@@ -546,7 +572,7 @@ theorem nachholung_grenzen :
 /-- Beispiel für § 146: alle Voraussetzungen erfüllt, kein Verschulden. -/
 def musterAntrag : Wiedereinsetzungsantrag :=
   { verhindert := true, ausschlussAlsFolge := true, ereignis := .ja, verschulden := .keines,
-    gesetzBestimmtAnderes := false, gestuetztAufBereitsUnzureichendeUmstaende := false }
+    gesetzBestimmtAnderes := false, ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt := false }
 
 /-- § 146: Jede Voraussetzung wirkt; minderer Grad des Versehens hindert nicht; höherer Grad: offen; Abs 2 schlägt alles. -/
 theorem wiedereinsetzung_beispiele :
@@ -558,8 +584,14 @@ theorem wiedereinsetzung_beispiele :
     wiedereinsetzungPflicht { musterAntrag with verhindert := false } = .nichtGeregelt ∧
     wiedereinsetzungPflicht { musterAntrag with ausschlussAlsFolge := false } = .nichtGeregelt ∧
     wiedereinsetzungPflicht { musterAntrag with gesetzBestimmtAnderes := true } = .nichtGeregelt ∧
-    wiedereinsetzungPflicht { musterAntrag with gestuetztAufBereitsUnzureichendeUmstaende := true } = .ausgeschlossen ∧
-    wiedereinsetzungPflicht { musterAntrag with gestuetztAufBereitsUnzureichendeUmstaende := true, ereignis := .offen } = .ausgeschlossen := by
+    wiedereinsetzungPflicht { musterAntrag with ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt := true } = .ausgeschlossen ∧
+    wiedereinsetzungPflicht { musterAntrag with ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt := true, ereignis := .offen } = .ausgeschlossen := by
+  decide
+
+/-- Rangfolge: Ist der Antrag ausschließlich auf bereits für unzureichend befundene Umstände gestützt, schlägt Abs 2 sowohl `gesetzBestimmtAnderes` als auch jede erfüllte Voraussetzung. -/
+theorem abs2_schlaegt_alles :
+    wiedereinsetzungPflicht { musterAntrag with ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt := true, gesetzBestimmtAnderes := true } = .ausgeschlossen ∧
+    wiedereinsetzungPflicht { musterAntrag with ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt := true, verhindert := false } = .ausgeschlossen := by
   decide
 
 /-- Verschulden: nur der höhere Grad lässt es offen. -/
@@ -580,34 +612,39 @@ theorem abs_147_beispiele :
     bewilligungAusgeschlossen false false = .nichtGeregelt := by
   decide
 
-/-- § 148 Abs 1 (RS0036569): Beim unzuständigen Gericht zählt nur das Einlangen beim richtigen. -/
+/-- § 148 Abs 1 (RS0036569): Beim unzuständigen Gericht zählt nur das Einlangen beim richtigen; bis dahin ist der Antrag zurückzuweisen. -/
 theorem einlangen_beispiele :
-    einlangenBeimRichtigenGericht true 100 none = some 100 ∧ einlangenBeimRichtigenGericht true 100 (some 105) = some 100 ∧
-    einlangenBeimRichtigenGericht false 100 (some 105) = some 105 ∧ einlangenBeimRichtigenGericht false 100 none = none := by
+    einlangenBeimRichtigenGericht true 100 none = .am 100 ∧ einlangenBeimRichtigenGericht true 100 (some 105) = .am 100 ∧
+    einlangenBeimRichtigenGericht false 100 (some 105) = .am 105 ∧
+    einlangenBeimRichtigenGericht false 100 none = .nochNichtBeimRichtigenGericht ∧
+    zurueckweisungWegenUnzustaendigkeit .nochNichtBeimRichtigenGericht = .besteht ∧ zurueckweisungWegenUnzustaendigkeit (.am 100) = .nichtGeregelt := by
   decide
 
-/-- § 148 Abs 2: Hindernis weggefallen am Montag, 7. 12. 2026. Lesart ohne Wegfalltag: 14 Tage, Montag, 21. 12. 2026; Lesart mit Wegfalltag: 13 Tage, Sonntag, 20. 12. 2026, nach § 126 Abs 2 Montag,
-    21. 12. 2026: beide Lesarten führen hier zum selben Ende. Fällt der Wegfall auf Sonntag, 6. 12. 2026, ist 13 Tage danach der Samstag, 19. 12. (verschoben auf Montag, 21. 12.), 14 Tage danach der Sonntag, 20. 12.
-    (ebenfalls Montag, 21. 12.): wieder gleich. Am Dienstag, 8. 12. 2026: 13 Tage danach Montag, 21. 12., 14 Tage danach Dienstag, 22. 12.: die Lesarten weichen ab (`Ende.offen`). -/
-theorem frist_lesarten :
-    wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 7) = .am (tagNr 2026 12 21) ∧
-    wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 6) = .am (tagNr 2026 12 21) ∧
-    wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 8) = .offen (tagNr 2026 12 21) (tagNr 2026 12 22) := by
+/-- § 148 Abs 2: Hindernis weggefallen am Montag, 7. 12. 2026: 14 Tage danach Montag, 21. 12. 2026. Sonntag, 6. 12. 2026: 14 Tage danach Sonntag, 20. 12., verschoben auf Montag,
+    21. 12. Dienstag, 8. 12. 2026: Dienstag, 22. 12. 2026. -/
+theorem frist_beispiele :
+    wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 7) = tagNr 2026 12 21 ∧
+    wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 6) = tagNr 2026 12 21 ∧
+    wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 8) = tagNr 2026 12 22 := by
   decide +kernel
 
-/-- Grenzfälle der Rechtzeitigkeit am Beispiel des 8. 12. 2026 als Wegfall: bis 21. 12. in beiden Lesarten rechtzeitig, am 22. 12. nur in einer (`offen`), danach in keiner;
-    ohne Einlangen beim richtigen Gericht nie. -/
+/-- Der Baustein ist der gemeinsame: die Frist ist `tagesfristEnde` mit 14 Tagen (§ 125 Abs 1, § 126 Abs 2). -/
+theorem frist_ist_tagesfrist (k : Fristkalender) (w : Tag) : wiedereinsetzungsfristEnde k w = tagesfristEnde k w 14 := rfl
+
+/-- Grenzfälle der Rechtzeitigkeit am Beispiel des 8. 12. 2026 als Wegfall (Ende 22. 12.): bis dahin rechtzeitig, danach nicht; ohne Einlangen beim richtigen Gericht offen;
+    bestimmt das Gesetz etwas anderes, regelt Abs 2 nichts. -/
 theorem rechtzeitig_grenzen :
-    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (some (tagNr 2026 12 21)) = .ja ∧
-    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (some (tagNr 2026 12 22)) = .offen ∧
-    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (some (tagNr 2026 12 23)) = .nein ∧
-    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) none = .nein := by
+    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) false (.am (tagNr 2026 12 22)) = .besteht ∧
+    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) false (.am (tagNr 2026 12 23)) = .ausgeschlossen ∧
+    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) false .nochNichtBeimRichtigenGericht = .offen ∧
+    antragRechtzeitig (argKalender .offen) (tagNr 2026 12 8) true (.am (tagNr 2026 12 23)) = .nichtGeregelt := by
   decide +kernel
 
-/-- § 148 Abs 2 Satz 2: Keine Verlängerung. § 148 Abs 3: offenbar verspätet nur, wenn in beiden Lesarten verspätet. -/
+/-- § 148 Abs 2 Satz 2: Keine Verlängerung. § 148 Abs 3: offenbar verspätet nur bei Verspätung; beim falschen Gericht ohne Weitersendung nicht. -/
 theorem verspaetet_beispiele :
     fristVerlaengerung true = .ausgeschlossen ∧ fristVerlaengerung false = .nichtGeregelt ∧
-    offenbarVerspaetet .nein = .besteht ∧ offenbarVerspaetet .offen = .offen ∧ offenbarVerspaetet .ja = .nichtGeregelt := by
+    offenbarVerspaetet .ausgeschlossen = .besteht ∧ offenbarVerspaetet .offen = .offen ∧ offenbarVerspaetet .besteht = .nichtGeregelt ∧
+    offenbarVerspaetet .nichtGeregelt = .nichtGeregelt := by
   decide
 
 /-- § 149 Abs 1: Erledigung bei Mängeln. -/
@@ -661,7 +698,7 @@ theorem abs_152_beispiele :
 /-- § 153: Wortlaut und Rechtsprechung weichen genau bei der Bewilligung ohne gesetzliche Grundlage und bei der Abweisung durch das Berufungsgericht ab. -/
 theorem rechtsmittel_beispiele :
     rechtsmittelWortlaut .bewilligung = .ausgeschlossen ∧ rechtsmittelRechtsprechung .bewilligung = .ausgeschlossen ∧
-    rechtsmittelWortlaut .bewilligungOhneGesetzlicheGrundlage = .nichtGeregelt ∧
+    rechtsmittelWortlaut .bewilligungOhneGesetzlicheGrundlage = .ausgeschlossen ∧
     rechtsmittelRechtsprechung .bewilligungOhneGesetzlicheGrundlage = .besteht ∧
     rechtsmittelWortlaut .bewilligungTrotzVerspaetung = .ausgeschlossen ∧
     rechtsmittelRechtsprechung .bewilligungTrotzVerspaetung = .ausgeschlossen ∧

@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Tagsatzungen: Anberaumung, Ladung, Ort, Videotagsatzung und Versäumung (§§ 130 bis 133 ZPO)
@@ -61,12 +62,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 130 (8 Tr
 
 **Rechtsprechung:** OGH RS0036639: »Gegen die Versagung der Anordnung einer Tagsatzung ist grundsätzlich ein Rekurs zulässig.« Ebenso OGH RS0036633: »Wenn die Anordnung einer Tagsatzung die notwendige Folge eines weitergehenden Beschlußinhaltes ist (zB Verwerfung der Einrede der Unzuständigkeit, der Streitanhängigkeit oder der entschiedenen Streitsache), unterliegt ein solcher Beschluß der Anfechtung.«
 
-**Modell:** Der Wortlaut regelt nur Anberaumung und Ladung; `abgesondertesRechtsmittelWortlaut` gibt für die Versagung und den weitergehenden Beschluss `nichtGeregelt`, `abgesondertesRechtsmittel` folgt der Rechtsprechung (`besteht`); `rechtsmittel_lesarten_weichen_ab` zeigt, dass sie genau dort abweichen.
+**Modell:** Der Wortlaut regelt nur Anberaumung und Ladung; `abgesondertesRechtsmittelWortlaut` gibt für die Versagung und den weitergehenden Beschluss `Ausgang.nichtGeregelt`, `abgesondertesRechtsmittel` folgt der Rechtsprechung (`besteht`); `rechtsmittel_lesarten_weichen_ab` zeigt, dass sie genau dort abweichen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 132a Abs 1 Satz 2 „… nicht eine Partei innerhalb einer vom Gericht festgesetzten angemessenen Frist dem angekündigten Vorgehen widerspricht oder die ausdrückliche Zustimmung der Parteien dazu vorliegt“: Der Satzbau lässt zwei Lesarten zu (die Lesart, dass weder Widerspruch noch Zustimmung vorliegen darf, ergäbe keinen Sinn); das Modell liest: kein Widerspruch, oder Zustimmung (`videotagsatzungMoeglich`). Ob ein verspäteter Widerspruch zählt, sagt der Text nicht ausdrücklich; das Modell lässt ihn nicht zählen („innerhalb einer … Frist“).
 * § 132a Abs 2 Satz 1 „spätestens bis zum Ablauf des auf die mündliche Verhandlung folgenden Tages“: Ob das ein bloßer Kalendertag ist oder eine Frist, deren Ende § 126 Abs 2 auf den nächsten Werktag verschiebt, sagt der Text nicht; `kostenverzeichnisEnde` führt beide Lesarten, `Ende.offen` liegt dazwischen. Eine Entscheidung dazu wurde nicht gefunden (zu § 132a keine Rechtssätze).
-* § 133 Abs 2 „ist versäumt, wenn“: Das Modell liest die Aufzählung als Fälle, in denen die Versäumung feststeht (`besteht`); liegt keiner vor, sagt § 133 nichts (`nichtGeregelt`), das ist kein „nicht versäumt“.
+* § 133 Abs 2 „ist versäumt, wenn“: Das Modell liest die Aufzählung als Fälle, in denen die Versäumung feststeht (`besteht`); liegt keiner vor, sagt § 133 nichts (`Ausgang.nichtGeregelt`), das ist kein „nicht versäumt“.
 * § 133 Abs 2 „ungeachtet richterlicher Aufforderung nicht verhandelt“: Dass die Aufforderung im Falle des Einschreitens eines Rechtsanwaltes in Form eines bloßen Befragens erfolgen kann (OGH RS0036668), steht im Rechtssatz; das Modell setzt die Aufforderung als Tatsache.
 * § 131 Abs 2: Die Belehrung ist nur der ersten Ladung beizugeben (OGH RS0036686); eine neuerliche Belehrung nach Vollmachtskündigung ist nicht nötig. Der Verstoß begründet keine Nichtigkeit (OGH RS0036694, RS0036689).
 
@@ -75,8 +76,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 130 (8 Tr
 * **Anberaumung (`anberaumung_beispiele`, `festsetzung_beispiele`, `rechtsmittel_beispiele`, `rechtsmittel_lesarten_weichen_ab`):** Regel ist der Antrag einer Partei; Ort, Tag und Stunde setzt das Gericht fest; Anberaumung und Ladung sind nicht abgesondert anfechtbar, die Versagung der Anberaumung nach der Rechtsprechung schon.
 * **Ladung (`ladung_beispiele`, `ladung_inhalt_beispiele`, `ladungsmangel_keine_nichtigkeit`, `besondere_ladung_beispiele`):** Die Weise der Ladung hängt davon ab, ob die Tagsatzung auf Antrag oder von Amts wegen anberaumt wird; die erste Ladung im Anwaltsprocess braucht Aufforderung und Belehrung, ihr Fehlen macht aber nicht nichtig; bei mündlicher Verkündung wird nur geladen, wer nicht anwesend war.
 * **Ort und Teilnahme (`ort_beispiele`, `waffe_beispiele`):** Im Gerichtshaus; anderer Ort bei leichterer Durchführung oder geringerem Kostenaufwand; bewaffnete Personen nur bei Dienstpflicht oder Gestattung.
-* **Videotagsatzung (`video_beispiele`, `parteien_recht_beispiele`, `kostenverzeichnis_beispiele`, `frist54_beispiele`, `vergleich_beispiele`, `praetorisch_wie_gerichtlich`):** Das Gericht kann sie bei Tunlichkeit, vorhandener Technik und fehlendem rechtzeitigen Widerspruch (oder Zustimmung) durchführen; die Parteien können nur anregen; für den Vergleich gelten zusätzliche Erfordernisse.
-* **Versäumung (`begonnen_beispiele`, `versaeumt_beispiele`, `erschienen_aber_nicht_verhandelt`):** Die Tagsatzung beginnt mit dem Aufruf; versäumt hat, wer nicht erscheint, nicht verhandelt, sich entfernt oder ohne Rechtsanwalt bei anwaltspflichtiger Handlung erscheint.
+* **Videotagsatzung (`video_beispiele`, `parteien_recht_beispiele`, `kostenverzeichnis_beispiele`, `kostenverzeichnisEnde_ist_baustein`, `vergleich_beispiele`, `praetorisch_wie_gerichtlich`):** Das Gericht kann sie bei Tunlichkeit, vorhandener Technik und fehlendem rechtzeitigen Widerspruch (oder Zustimmung) durchführen; die Parteien können nur anregen; für den Vergleich gelten zusätzliche Erfordernisse.
+* **Versäumung (`versaeumt_beispiele`, `erschienen_aber_nicht_verhandelt`):** Versäumt hat, wer nicht erscheint, nicht verhandelt, sich entfernt oder ohne Rechtsanwalt bei anwaltspflichtiger Handlung erscheint.
 
 **Annahmen:**
 * Alle Tatsachen sind Eingaben; Beispieleingaben (`musterVideo`, `musterErscheinen`) sind keine Voreinstellungen.
@@ -85,10 +86,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 130 (8 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py`: 59 Mutanten, 55 gültig, 54 getötet, 1 überlebt, 4 ungültig. Der Überlebende ändert in `kostenverzeichnisEnde` den Karfreitag-Parameter von `Regel.zpo126.verschiebe` von `false` auf `true`; der Parameter ist ohne Wirkung (`zpo126_karfreitag_unabhaengig` in `Prozessfaehigkeitsmangel`), der Mutant ist gleichwertig. Sätze ohne brechenden Mutanten: `rechtsmittel_beispiele`, `rechtsmittel_lesarten_weichen_ab`, `parteien_recht_beispiele`, `frist54_beispiele` (die Handmutanten der unten genannten Definitionen brechen sie) und `praetorisch_wie_gerichtlich` (Dokumentationssatz: `rfl` aus einem ignorierten Parameter). Definitionen ohne gültigen Mutanten des Werkzeugs, von Hand mutiert und von einem Satz des Moduls gebrochen: `abgesondertesRechtsmittel`, `abgesondertesRechtsmittelWortlaut`, `parteienRecht`, `frist54Beginn`.
+`tools/mutiere.py`: 56 Mutanten, 52 gültig, 52 getötet, 0 überlebt, 4 ungültig. Sätze ohne brechenden Mutanten: `rechtsmittel_beispiele`, `rechtsmittel_lesarten_weichen_ab`, `parteien_recht_beispiele` (die Handmutanten der unten genannten Definitionen brechen sie), `vergleichErfordernisse_monoton` (allgemeiner Monotoniesatz) und `praetorisch_wie_gerichtlich` (Dokumentationssatz: `rfl` aus einem ignorierten Parameter). Definitionen ohne gültigen Mutanten des Werkzeugs, von Hand mutiert und von einem Satz des Moduls gebrochen: `abgesondertesRechtsmittel`, `abgesondertesRechtsmittelWortlaut`, `parteienRecht`.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p132a/abs2/satz2: Der Satz bestimmt nur den Beginn der Frist des § 54 Abs 1a (Zustellung des Kostenverzeichnisses durch das Gericht an den Gegner); die Frist selbst steht nicht in diesem Paket, ein Beginn ohne Frist wäre als Funktion die Identität auf der Zustellung ohne Gehalt.
+* @nicht-modelliert p133/abs1: Begriffsbestimmung (Tagsatzung beginnt mit dem Aufruf der Sache); der Aufruf ist Tatsache und Eingabe von § 133 Abs 2, eine eigene Funktion wäre die Identität ohne Gehalt.
 * Die Bestimmung von Ort, Tag und Stunde im Einzelnen (Ermessen), der Inhalt der Rubrik und die Zustellung der Ladung (ZustG).
 * Die Rechtsfolgen der Versäumung (Versäumungsurteil, Ruhen; §§ 396 ff, 170) und der Verweis des § 132a Abs 3 Satz 2 auf § 209 Abs 3 zweiter und dritter Satz (Vergleichsprotokoll, Paket 6).
 * Die Länge der Frist des § 54 Abs 1a (Paket 2) und die Kostenentscheidung selbst.
@@ -104,6 +107,7 @@ open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEndeOffen)
 
 /-! ## Anberaumung und Rechtsmittel (§ 130) -/
 
@@ -212,11 +216,12 @@ def besondereLadung (parteiAnwesend vertreterAnwesend bevollmaechtigterAnwesend 
 
 /-- Wo findet die Tagsatzung statt? Im Gerichtshaus, sofern das Gesetz nichts anderes bestimmt (Abs 1); ein anderer Ort ist bei einer Tagsatzung
     zur mündlichen Verhandlung möglich, wenn die Verhandlung dort leichter durchgeführt oder ein größerer Kostenaufwand vermieden werden kann
-    (Abs 2; unbestimmte Begriffe, Wertungen; fehlt beides, ist die Befugnis ausgeschlossen).
+    (Abs 2; unbestimmte Begriffe, Wertungen; fehlt beides, ist die Befugnis ausgeschlossen). Bestimmt das Gesetz einen anderen Ort („sofern das Gesetz nichts anderes bestimmt“),
+    regeln Abs 1 und 2 nichts (`nichtGeregelt`).
     * @key p132/abs1
     * @key p132/abs2 -/
-def ortAusserhalbMoeglich (muendlicheVerhandlung : Bool) (leichterDurchfuehrbar kostenaufwandVermeidbar : Wertung) : Ausgang :=
-  if !muendlicheVerhandlung then .nichtGeregelt
+def ortAusserhalbMoeglich (gesetzBestimmtAnderenOrt muendlicheVerhandlung : Bool) (leichterDurchfuehrbar kostenaufwandVermeidbar : Wertung) : Ausgang :=
+  if gesetzBestimmtAnderenOrt || !muendlicheVerhandlung then .nichtGeregelt
   else befugnis (Wertung.oder leichterDurchfuehrbar kostenaufwandVermeidbar)
 
 /-- Darf die Person mit einer Waffe teilnehmen? An Tagsatzungen dürfen nur unbewaffnete Personen teilnehmen (Abs 3 Satz 1: bewaffnet:
@@ -280,7 +285,7 @@ def parteienRecht : Parteihandlung → Ausgang
     rückt (`Regel.zpo126`); sie fallen nur zusammen, wenn der folgende Tag ein Werktag ist (`Ende.aus` führt beide, `Ende.offen` dazwischen).
     * @key p132a/abs2/satz1 -/
 def kostenverzeichnisEnde (k : Fristkalender) (verhandlung : Tag) : Ende :=
-  Ende.aus (verhandlung + 1) (Regel.zpo126.verschiebe k false (verhandlung + 1))
+  tagesfristEndeOffen k verhandlung 1
 
 /-- Gilt das Kostenverzeichnis als rechtzeitig vorgelegt? `ja`: sicher in beiden Lesarten, `offen` dazwischen, `nein`: in keiner Lesart. Die
     Fiktion gilt nur für den Fall, dass die Verhandlung in der Tagsatzung nach Abs 1 geschlossen wird; sonst regelt Abs 2 nichts
@@ -289,10 +294,6 @@ def kostenverzeichnisEnde (k : Fristkalender) (verhandlung : Tag) : Ende :=
 def kostenverzeichnisRechtzeitig (k : Fristkalender) (verhandlungGeschlossen : Bool) (verhandlung uebermittelt : Tag) :
     Option Wertung :=
   if verhandlungGeschlossen then some ((kostenverzeichnisEnde k verhandlung).rechtzeitig uebermittelt) else none
-
-/-- Die Frist des § 54 Abs 1a beginnt mit der Zustellung des Kostenverzeichnisses durch das Gericht an den Gegner; vorher nicht (`none`).
-    * @key p132a/abs2/satz2 -/
-def frist54Beginn (zustellungDurchGerichtAnGegner : Option Tag) : Option Tag := zustellungDurchGerichtAnGegner
 
 /-- Wie wird der Text des Vergleichs in der Tagsatzung zugänglich gemacht? -/
 inductive Vergleichstext where
@@ -338,6 +339,13 @@ def vergleichErfordernisse (_art : Vergleichsart) (text : Vergleichstext) (wille
   | .nein => .nichtErfuellt
   | .offen => .offen
 
+/-- Monotonie von `vergleichErfordernisse` in der Wertung (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem vergleichErfordernisse_monoton (a : Vergleichsart) (t : Vergleichstext) :
+    Monoton (fun w : Wertung => vergleichErfordernisse a t w) := by
+  intro z z' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  cases z <;> cases z' <;> cases t <;> cases a <;> revert h <;> decide
+
 /-! ## Beginn und Versäumung (§ 133) -/
 
 /-- Das Verhalten einer Partei zur Tagsatzung. -/
@@ -353,10 +361,6 @@ structure Erscheinen where
   /-- Die Partei erscheint ohne Rechtsanwalt. -/
   ohneRechtsanwalt : Bool
   deriving DecidableEq, Repr
-
-/-- Der Beginn der Tagsatzung ist der Aufruf der Sache: ab dem Aufruf hat der Tag der Tagsatzung begonnen.
-    * @key p133/abs1 -/
-def tagsatzungBegonnen (sacheAufgerufen : Bool) : Bool := sacheAufgerufen
 
 /-- Ist die Tagsatzung von der Partei versäumt? Ja (`besteht`), wenn sie nicht zur anberaumten Zeit erscheint, trotz Aufforderung nicht verhandelt oder
     sich nach dem Aufruf entfernt (Abs 2), oder wenn sie bei anwaltspflichtigen Prozesshandlungen ohne Rechtsanwalt erscheint (Abs 3: „gilt auch“); liegt
@@ -422,9 +426,9 @@ theorem besondere_ladung_beispiele :
 
 /-- § 132 Abs 2: Befugnis nur bei einer Tagsatzung zur mündlichen Verhandlung und mindestens einem der beiden Gründe; offen bleibt offen. -/
 theorem ort_beispiele :
-    ortAusserhalbMoeglich true .ja .nein = .besteht ∧ ortAusserhalbMoeglich true .nein .ja = .besteht ∧
-    ortAusserhalbMoeglich true .nein .nein = .ausgeschlossen ∧ ortAusserhalbMoeglich true .offen .nein = .offen ∧
-    ortAusserhalbMoeglich true .offen .ja = .besteht ∧ ortAusserhalbMoeglich false .ja .ja = .nichtGeregelt := by
+    ortAusserhalbMoeglich false true .ja .nein = .besteht ∧ ortAusserhalbMoeglich false true .nein .ja = .besteht ∧
+    ortAusserhalbMoeglich false true .nein .nein = .ausgeschlossen ∧ ortAusserhalbMoeglich false true .offen .nein = .offen ∧
+    ortAusserhalbMoeglich false true .offen .ja = .besteht ∧ ortAusserhalbMoeglich false false .ja .ja = .nichtGeregelt ∧ ortAusserhalbMoeglich true true .ja .ja = .nichtGeregelt := by
   decide
 
 /-- § 132 Abs 3: Unbewaffnete Personen regelt Satz 1 nicht, bewaffnete sind ausgeschlossen, außer sie sind dienstlich verpflichtet oder gestattet. -/
@@ -467,8 +471,8 @@ theorem kostenverzeichnis_beispiele :
     kostenverzeichnisRechtzeitig (argKalender .offen) false (tagNr 2026 12 11) (tagNr 2026 12 11) = none := by
   decide +kernel
 
-/-- Dokumentationssatz (Beginn ist die Zustellung selbst): § 132a Abs 2 Satz 2: Die Frist beginnt erst mit der Zustellung an den Gegner. -/
-theorem frist54_beispiele : frist54Beginn none = none ∧ frist54Beginn (some 5) = some 5 := by decide
+/-- Das Ende ist der gemeinsame Baustein: Tag der Verhandlung plus ein Tag, ohne und mit Verschiebung (`Bevollmaechtigte34.tagesfristEndeOffen`). -/
+theorem kostenverzeichnisEnde_ist_baustein (k : Fristkalender) (v : Tag) : kostenverzeichnisEnde k v = tagesfristEndeOffen k v 1 := rfl
 
 /-- § 132a Abs 3: Die Erfordernisse für den Vergleich. -/
 theorem vergleich_beispiele :
@@ -484,9 +488,6 @@ theorem vergleich_beispiele :
 /-- Dokumentationssatz (`rfl` aus dem ignorierten Parameter): Abs 3 Satz 3 („Gleiches gilt“): Die Art des Vergleichs ändert an den Erfordernissen nichts. -/
 theorem praetorisch_wie_gerichtlich (t : Vergleichstext) (w : Wertung) :
     vergleichErfordernisse .praetorisch t w = vergleichErfordernisse .gerichtlich t w := rfl
-
-/-- Dokumentationssatz (`tagsatzungBegonnen` ist die Identität): § 133 Abs 1: Die Tagsatzung beginnt mit dem Aufruf. -/
-theorem begonnen_beispiele : tagsatzungBegonnen true = true ∧ tagsatzungBegonnen false = false := by decide
 
 /-- Beispiel für § 133: erschienen, verhandelt, nicht entfernt, kein Anwaltszwang. -/
 def musterErscheinen : Erscheinen :=

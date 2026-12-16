@@ -47,7 +47,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 140 (0 Tr
 **Modell:** Der Wortlaut nennt nur die Abkürzung einer Frist; `rechtsmittelGegenVerweigerungWortlaut` gibt für die Vorverlegung `Ausgang.nichtGeregelt`, `rechtsmittelGegenVerweigerung` folgt der Rechtsprechung (`verweigerung_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 141 Satz 1 „die erste Verlängerung einer Frist und die erste Erstreckung einer Tagsatzung“: Das Gesetz regelt dort die Unanfechtbarkeit der bewilligten ersten Verlängerung und Erstreckung unter einer Dauergrenze; zur Abweisung eines Verlängerungsantrags sagt es nichts. Nach RS0123032 gilt: »die Abweisung von Fristverlängerungsanträgen im Allgemeinen für anfechtbar erklärt« (dort mit einer Ausnahme aus § 291 Abs 2); das Modell regelt die Abweisung nicht (`Ausgang.nichtGeregelt`). Der Rekurs gegen einen Erstreckungsbeschluss auf unbestimmte Zeit ist zulässig (RS0036615), die Abweisung des Erstreckungsantrags der Berufungsverhandlung anfechtbar (RS0036523).
+* § 141 Satz 1 „die erste Verlängerung einer Frist und die erste Erstreckung einer Tagsatzung“: Das Gesetz regelt dort die Unanfechtbarkeit der bewilligten ersten Verlängerung und Erstreckung unter einer Dauergrenze; zur Abweisung eines Verlängerungsantrags sagt es nichts. Nach RS0123032 gilt: »die Abweisung von Fristverlängerungsanträgen im Allgemeinen für anfechtbar erklärt« (dort mit einer Ausnahme aus § 291 Abs 2); das Modell bildet die Abweisung nicht ab (`anfechtbarkeitVerlaengerung` und `anfechtbarkeitErstreckung` kennen nur die Bewilligung; siehe „Nicht modelliert“). Der Rekurs gegen einen Erstreckungsbeschluss auf unbestimmte Zeit ist zulässig (RS0036615), die Abweisung des Erstreckungsantrags der Berufungsverhandlung anfechtbar (RS0036523); beides ist ebenfalls nicht modelliert.
 * § 141 Satz 1 „die Dauer der ursprünglichen Frist“ und „die Dauer von vier Wochen“: Das Modell vergleicht die bewilligte Dauer in Tagen mit der ursprünglichen Dauer bzw. mit 28 Tagen (grenzfälle beidseitig: `anfechtbarkeit_grenzen`); wie die Dauer einer Erstreckung zu rechnen ist (Abstand der Tagsatzungstage), sagt der Text nicht.
 * § 142 Abs 1 Satz 2 „Die Wiedererstattung dieser Kosten kann auch dann nicht begehrt werden“: Das Modell liest es als Ausschluss der Wiedererstattung durch den Verlängerungsantragsteller als später Obsiegenden.
 * § 142 Abs 3 „die Hälfte“: Wie ein ungerader Cent verteilt wird, sagt der Text nicht; das Modell lässt ihn unverteilt (`haelften_summe`).
@@ -70,6 +70,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 140 (0 Tr
 
 ## Nicht modelliert
 
+* Die Anfechtbarkeit der Abweisung eines Verlängerungs- oder Erstreckungsantrags (§ 141 Satz 1 betrifft nur die Bewilligung; RS0123032, RS0036523) und die Erstreckung auf unbestimmte Zeit (RS0036615).
 * Der Betrag der Kosten im Einzelnen („in dem vom Gerichte festzustellenden Betrage“, § 142 Abs 1 Satz 1) und das Kostenrecht der §§ 40 ff.
 * Das Rechtsmittelverfahren gegen die Entscheidungen und die Zusammensetzung des Senats.
 

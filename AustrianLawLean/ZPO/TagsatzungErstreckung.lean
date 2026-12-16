@@ -95,7 +95,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 134 (12 T
 
 ## Mutationstest
 
-`tools/mutiere.py`: 45 Mutanten, 42 gültig, 39 getötet, 3 überlebt, 3 ungültig. Die drei Überlebenden vertauschen die Argumente der kommutativen Verknüpfungen (`erstreckungsgrund` zweimal, `hindernisParallelverhandlung`); sie sind gleichwertig. Sätze ohne brechenden Mutanten: `begruendung_beispiele`, `antragszeitpunkt_beispiele`, `bekanntgabe_zweck_unerheblich` (Dokumentationssatz: ignorierter Parameter `_zweck`). Definitionen ohne gültigen Mutanten des Werkzeugs, von Hand mutiert und von einem Satz des Moduls gebrochen: `rechtfertigungPflicht`, `ausspruchBegruendung`, `antragszeitpunktMoeglich` (und `bekanntgabe`).
+`tools/mutiere.py`: 45 Mutanten, 42 gültig, 39 getötet, 3 überlebt, 3 ungültig. Die drei Überlebenden vertauschen die Argumente der kommutativen Verknüpfungen (`erstreckungsgrund` zweimal, `hindernisParallelverhandlung`); sie sind gleichwertig. Sätze ohne brechenden Mutanten: `begruendung_beispiele`, `antragszeitpunkt_beispiele`, `erstreckungMoeglich_monoton`, `bekanntgabe_monoton` (allgemeine Monotoniesätze) und `bekanntgabe_zweck_unerheblich` (Dokumentationssatz: ignorierter Parameter `zweck`). Definitionen ohne gültigen Mutanten des Werkzeugs, von Hand mutiert und von einem Satz des Moduls gebrochen: `rechtfertigungPflicht`, `ausspruchBegruendung`, `antragszeitpunktMoeglich` (und `bekanntgabe`).
 
 ## Nicht modelliert
 
@@ -143,12 +143,12 @@ def erstreckungsgrund (l : Erstreckungslage) : Wertung :=
     (Wertung.oder l.beweisaufnahmeNotwendig l.verhandlungNichtAbschliessbar)
 
 /-- Kann die Tagsatzung erstreckt werden? Nur durch richterliche Entscheidung (Satz 1: sonst `ausgeschlossen`), und die Erstreckung kann auf Antrag
-    oder von Amts wegen stattfinden, wenn einer der Gründe der Z 1 bis 4 gegeben ist (Satz 2: Befugnis; fehlt jeder Grund, ist sie ausgeschlossen).
+    oder von Amts wegen stattfinden, wenn einer der Gründe der Z 1 bis 4 gegeben ist (Satz 2: Befugnis; fehlt jeder Grund, regelt Satz 2 nichts, `nichtGeregelt`: andere Bestimmungen können die Erstreckung anordnen, etwa § 139).
     * @key p134/t1/satz1
     * @key p134/t1/satz2 -/
 def erstreckungMoeglich (l : Erstreckungslage) : Ausgang :=
   if !l.durchRichterlicheEntscheidung then .ausgeschlossen
-  else befugnis (erstreckungsgrund l)
+  else Ausgang.ausWertung (erstreckungsgrund l)
 
 /-- Das Hindernis des Z 1 aus der Parallelverhandlung des Rechtsanwalts: Sie rechtfertigt die Verlegung nicht, außer es ist behauptet und glaubhaft gemacht,
     dass die Rechtssache so kompliziert und umfänglich ist, dass eine kurzfristige Substitution nach allgemeiner Erfahrung ausgeschlossen erscheint
@@ -156,6 +156,14 @@ def erstreckungMoeglich (l : Erstreckungslage) : Ausgang :=
     * @key p134/z1 -/
 def hindernisParallelverhandlung (behauptetUndGlaubhaftGemacht : Bool) (substitutionAusgeschlossen : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool behauptetUndGlaubhaftGemacht) substitutionAusgeschlossen
+
+/-- Monotonie von `erstreckungMoeglich` im Hindernis der Parteien (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem erstreckungMoeglich_monoton (l : Erstreckungslage) :
+    Monoton (fun w : Wertung => erstreckungMoeglich { l with hindernisDerParteien := w }) := by
+  intro z z' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  obtain ⟨d, a, b, c, e⟩ := l
+  cases d <;> cases a <;> cases b <;> cases c <;> cases e <;> cases z <;> cases z' <;> revert h <;> decide
 
 /-! ## Der Antrag (§§ 135, 136) -/
 
@@ -266,6 +274,12 @@ def bekanntgabe (_zweck : Zweck) (thunlichSofortMuendlich : Wertung) : Bekanntga
   | .nein => .rubrik
   | .offen => .offen
 
+/-- Monotonie von `bekanntgabe` in der Wertung (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem bekanntgabe_monoton (zweck : Zweck) : Monoton (fun w : Wertung => bekanntgabe zweck w) := by
+  intro z z' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  cases zweck <;> cases z <;> cases z' <;> revert h <;> decide
+
 /-- Was an der späteren Tagsatzung geschieht. -/
 inductive Fortsetzung where
   /-- Die wesentlichen Ergebnisse der früheren mündlichen Verhandlung sind auf Grund des Verhandlungsprotokolls und der Processacten mündlich vorzuführen
@@ -307,13 +321,13 @@ def musterLage : Erstreckungslage :=
   { durchRichterlicheEntscheidung := true, hindernisDerParteien := .ja, hindernisDesGerichts := .nein,
     beweisaufnahmeNotwendig := .nein, verhandlungNichtAbschliessbar := .nein }
 
-/-- § 134: Jede Z wirkt allein; ohne richterliche Entscheidung ist die Erstreckung ausgeschlossen; fehlt jeder Grund, ist die Befugnis ausgeschlossen. -/
+/-- § 134: Jede Z wirkt allein; ohne richterliche Entscheidung ist die Erstreckung ausgeschlossen; fehlt jeder Grund, regelt Satz 2 nichts. -/
 theorem erstreckung_beispiele :
     erstreckungMoeglich musterLage = .besteht ∧
     erstreckungMoeglich { musterLage with hindernisDerParteien := .nein, hindernisDesGerichts := .ja } = .besteht ∧
     erstreckungMoeglich { musterLage with hindernisDerParteien := .nein, beweisaufnahmeNotwendig := .ja } = .besteht ∧
     erstreckungMoeglich { musterLage with hindernisDerParteien := .nein, verhandlungNichtAbschliessbar := .ja } = .besteht ∧
-    erstreckungMoeglich { musterLage with hindernisDerParteien := .nein } = .ausgeschlossen ∧
+    erstreckungMoeglich { musterLage with hindernisDerParteien := .nein } = .nichtGeregelt ∧
     erstreckungMoeglich { musterLage with hindernisDerParteien := .offen } = .offen ∧
     erstreckungMoeglich { musterLage with hindernisDerParteien := .offen, hindernisDesGerichts := .ja } = .besteht ∧
     erstreckungMoeglich { musterLage with durchRichterlicheEntscheidung := false } = .ausgeschlossen ∧
@@ -324,6 +338,14 @@ theorem erstreckung_beispiele :
 theorem parallelverhandlung_beispiele :
     hindernisParallelverhandlung true .ja = .ja ∧ hindernisParallelverhandlung true .nein = .nein ∧
     hindernisParallelverhandlung false .ja = .nein ∧ hindernisParallelverhandlung true .offen = .offen := by
+  decide
+
+/-- Die Parallelverhandlung schlägt auf den Erstreckungsgrund Z 1 durch: Als Hindernis der Parteien eingesetzt, rechtfertigt sie die Erstreckung nicht, außer die Substitution ist
+    ausgeschlossen und das ist behauptet und glaubhaft gemacht. -/
+theorem parallelverhandlung_bindet_erstreckung :
+    erstreckungMoeglich { musterLage with hindernisDerParteien := hindernisParallelverhandlung false .ja } = .nichtGeregelt ∧
+    erstreckungMoeglich { musterLage with hindernisDerParteien := hindernisParallelverhandlung true .ja } = .besteht ∧
+    erstreckungMoeglich { musterLage with hindernisDerParteien := hindernisParallelverhandlung true .offen } = .offen := by
   decide
 
 /-- Parallelverhandlung ohne Glaubhaftmachung begründet nie eine Erstreckung. -/
