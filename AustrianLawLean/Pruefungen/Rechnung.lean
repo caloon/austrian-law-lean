@@ -89,6 +89,10 @@ Empfänger kann sie nicht abziehen. Das ist im Modul `UStG.Rechnung` nur als Rec
 
 ## Geprüftes Musterdokument (Rechnung der Donaustahl Werkzeuge GmbH, frei erfunden)
 
+Der Wert (`Rechnung`) erfasst nur, ob eine Angabe vorhanden ist (Name, Anschrift, Bezeichnung, Datum), nicht ihren
+Inhalt; der erzeugte Dokumenttext (`formularText`) nennt deshalb keine Namen, Anschriften oder Produkte. Gedacht ist
+das folgende Dokument:
+
 Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026, an die Alpenbau Hoch- und Tiefbau GmbH, Salzburg.
 * **Leistender:** Donaustahl Werkzeuge GmbH, Stahlstraße 1, 4020 Linz, UID ATU12345678 (frei erfunden).
 * **Firmenbuch (§ 14 UGB):** Sitz Linz, FN 123456 a, Landesgericht Linz (frei erfunden).
@@ -718,18 +722,110 @@ theorem gegenbeispiel_nur_ustg :
 
 /-! ## Formular und Berichte der Webseite -/
 
-/-- Die Musterrechnung als Text, wie ihn der Empfänger liest. -/
-def formularText : String :=
-  String.intercalate "\n"
-    ["RECHNUNG (erfundene Musterrechnung)",
-     "Donaustahl Werkzeuge GmbH, Stahlstraße 1, 4020 Linz, UID ATU12345678",
-     "Sitz: Linz. Firmenbuchnummer FN 123456 a, Landesgericht Linz als Firmenbuchgericht.",
-     "An: Alpenbau Hoch- und Tiefbau GmbH, Salzburg",
-     "Rechnung Nr. 2026-0417, Linz, 4. Dezember 2026",
-     "Geliefert am 28. November 2026: 20 Stück Bohrgestelle Typ B",
-     "Entgelt 1000,00 Euro, Umsatzsteuer 20 % = 200,00 Euro, Gesamtbetrag 1200,00 Euro"]
+/-- Hilfsfunktion: Wertung als Text (`ja`, `nein`, `offen`). -/
+def wertungText : Grundlagen.Wertung.Wertung → String
+  | .ja => "ja"
+  | .nein => "nein"
+  | .offen => "offen"
 
-#eval IO.println formularText
+/-- Die Rechtsform nach § 14 UGB als Text. -/
+def rechtsformText : UGB.Geschaeftsbriefe.Rechtsform → String
+  | .einzelunternehmer => "Einzelunternehmer"
+  | .offeneGesellschaft => "Offene Gesellschaft (OG)"
+  | .kommanditgesellschaft => "Kommanditgesellschaft (KG)"
+  | .gmbh => "GmbH"
+  | .aktiengesellschaft => "AG"
+  | .sonstige => "sonstige Rechtsform"
+
+/-- Die Schriftstückart nach § 14 UGB als Text. -/
+def schriftstueckArtText : UGB.Geschaeftsbriefe.Art → String
+  | .geschaeftsbrief => "Geschäftsbrief"
+  | .bestellschein => "Bestellschein"
+  | .webseite => "Webseite"
+
+/-- Die Prüfstufe der Rechnung im Text, abgeleitet mit derselben Funktion `kleinbetrag` wie in `ustgTeil`. -/
+def stufenText (u : Umstaende) (r : Rechnung) : String :=
+  if kleinbetrag u r then "Kleinbetragsrechnung (Abs 6)" else "volle Rechnung (Abs 1 Z 3, Abs 1a)"
+
+/-- **Abgleich mit dem Prüfer:** Die Prüfstufenzeile des Berichts (zweite Zeile von `ustgTeil`) nennt für jeden Bezug
+    genau die Stufe, die `stufenText` im Dokumenttext nennt, und „Kleinbetragsrechnung“ steht genau dann in beiden,
+    wenn `kleinbetrag` gilt. -/
+theorem stufenText_kleinbetrag (b : Bezug) :
+    (ustgTeil b)[1]? = some s!"   Prüfstufe: {stufenText b.umstaende b.rechnung}." ∧
+    (stufenText b.umstaende b.rechnung == "Kleinbetragsrechnung (Abs 6)") = kleinbetrag b.umstaende b.rechnung := by
+  unfold ustgTeil stufenText
+  cases kleinbetrag b.umstaende b.rechnung <;> simp
+
+/-- Ein Fahrzeug im Zusammenhang mit dem Bezug in Worten (§ 12 Abs 2 Z 2 lit b, Z 2a UStG). -/
+def fahrzeugText : UStG.Vorsteuer.Fahrzeug → String
+  | .keines => "kein Pkw, Kombi oder Kraftrad"
+  | .pkw => "Pkw, Kombi oder Kraftrad"
+  | .pkwAusnahme => "Pkw mit Ausnahme (Z 2 lit b)"
+  | .nullEmission => "Pkw ohne CO2-Ausstoß (Z 2a)"
+
+/-- Die Rechtsform ist OG oder KG (nur dort sind die Vollhafter-Angaben erheblich, `UGB.Geschaeftsbriefe.fehlend`). -/
+private def istPersonengesellschaft (r : UGB.Geschaeftsbriefe.Rechtsform) : Bool :=
+  r == .offeneGesellschaft || r == .kommanditgesellschaft
+
+/-- Hilfsfunktion: vorhanden oder fehlt. -/
+private def vorh (b : Bool) (ja nein : String) : String := if b then ja else nein
+
+/-- Die Rechnung als Text, erzeugt direkt aus `Bezug` (Umstände, UStG-Rechnungsangaben, Steuer) und `UgbDaten`
+    (Unternehmer, Schriftstück samt Wertungen, § 14-UGB-Angaben; Issue #903). Jedes Feld, das `ustgTeil` oder
+    `ugbTeil` liest, kommt im Text vor. -/
+def formularText (titel : String) (b : Bezug) (d : UgbDaten) : String :=
+  let r := b.rechnung
+  let u := b.umstaende
+  let un := d.unternehmer
+  let sc := d.schriftstueck
+  let ag := d.angaben
+  let ugbPflicht :=
+    String.intercalate ", "
+      [vorh ag.firma "Firma: genannt" "Firma: fehlt",
+       vorh ag.rechtsform "Rechtsform: genannt" "Rechtsform: fehlt",
+       vorh ag.sitz "Sitz: genannt" "Sitz: fehlt",
+       vorh ag.firmenbuchnummer "Firmenbuchnummer: genannt" "Firmenbuchnummer: fehlt",
+       vorh ag.firmenbuchgericht "Firmenbuchgericht: genannt" "Firmenbuchgericht: fehlt"]
+  let ugbZusatz :=
+    String.intercalate ", "
+      [vorh ag.liquidationshinweis "Liquidationshinweis: vorhanden" "Liquidationshinweis: keiner",
+       vorh ag.vollhafter "Vollhafter-Angaben: vorhanden" "Vollhafter-Angaben: keine",
+       vorh ag.name "Name Einzelunternehmer: genannt" "Name Einzelunternehmer: keiner",
+       vorh ag.kapital "Kapital: genannt" "Kapital: keines",
+       vorh ag.ausstehendeEinlagen "ausstehende Einlagen: genannt" "ausstehende Einlagen: keine",
+       vorh ag.zweigFirma "Zweigniederlassung Firma: genannt" "Zweigniederlassung Firma: keine",
+       vorh ag.zweigFirmenbuchnummer "Zweigniederlassung FN: genannt" "Zweigniederlassung FN: keine",
+       vorh ag.zweigFirmenbuchgericht "Zweigniederlassung Gericht: genannt" "Zweigniederlassung Gericht: keines"]
+  let nichtErheblich := "bei dieser Rechtsform nicht erheblich"
+  let vollhafterText :=
+    if istPersonengesellschaft un.rechtsform then s!"Vollhafter natürliche Person ({vorh un.vollhafterNatuerlichePerson "ja" "nein"})"
+    else s!"Vollhafter natürliche Person: {nichtErheblich}"
+  let nameText :=
+    if un.rechtsform == .einzelunternehmer then s!"Name ≠ Firma ({vorh un.nameUnterscheidetSichVonFirma "ja" "nein"})"
+    else s!"Name ≠ Firma: {nichtErheblich}"
+  let einlagenText :=
+    if un.rechtsform == .gmbh || un.rechtsform == .aktiengesellschaft then s!"Einlagen ausstehend ({vorh un.einlagenAusstehend "ja" "nein"})"
+    else s!"Einlagen ausstehend: {nichtErheblich}"
+  String.intercalate "\n"
+    [s!"RECHNUNG ({titel})",
+     s!"Prüfstufe (§ 11 UStG): {stufenText u r}.",
+     s!"Aussteller (§ 11 Abs 1 Z 3 lit a, i): {vorh r.leistender "Name und Anschrift vorhanden" "Name und Anschrift fehlen"}; {vorh r.uidLeistender "UID des Leistenden vorhanden" "UID des Leistenden fehlt"}.",
+     s!"Empfänger (§ 11 Abs 1 Z 3 lit b): {vorh r.empfaenger "Name und Anschrift vorhanden" "Name und Anschrift fehlen"}; {vorh r.uidEmpfaenger "UID des Empfängers vorhanden" "UID des Empfängers fehlt"}.",
+     s!"Belegdaten (§ 11 Abs 1 Z 3 lit g, h): {vorh r.nummer "fortlaufende Nummer vorhanden" "fortlaufende Nummer fehlt"}; {vorh r.ausstellungsdatum "Ausstellungsdatum vorhanden" "Ausstellungsdatum fehlt"}.",
+     s!"Leistung (§ 11 Abs 1 Z 3 lit c, d): {vorh r.leistungsbeschreibung "Menge und Bezeichnung vorhanden" "Leistungsbeschreibung fehlt"}; {vorh r.leistungsdatum "Leistungsdatum vorhanden" "Leistungsdatum fehlt"}.",
+     s!"Beträge (§ 11 Abs 1 Z 3 lit e, f): Gesamtbetrag {euro r.gesamtbetrag}, Steuer (für den Vorsteuerabzug) {euro b.steuer}; {vorh r.entgelt "Entgelt ausgewiesen" "Entgelt fehlt"}; {vorh r.steuersatz "Steuersatz ausgewiesen" "Steuersatz fehlt"}; {vorh r.steuerbetrag "Steuerbetrag gesondert ausgewiesen" "kein gesonderter Steuerbetrag"}; {vorh r.hinweisSteuerschuldnerschaft "Hinweis auf Steuerschuldnerschaft des Empfängers vorhanden" "kein Hinweis auf Steuerschuldnerschaft des Empfängers"}.",
+     s!"Umstände: Leistender im Inland ({vorh u.leistenderInland "ja" "nein"}), an Unternehmer ({vorh u.anUnternehmer "ja" "nein"}), Vorsteuerabzugsrecht des Leistenden ({vorh u.vorsteuerabzugsrecht "ja" "nein"}), Kleinunternehmer ({vorh u.kleinunternehmer "ja" "nein"}), Reverse Charge ({vorh u.reverseCharge "ja" "nein"}), Reverse Charge EU ({vorh u.reverseChargeEu "ja" "nein"}).",
+     s!"Vorsteuer (§ 12 UStG): Leistung im Inland ({vorh b.imInland "ja" "nein"}), Steuer nach dem UStG tatsächlich geschuldet ({vorh b.steuerTatsaechlichGeschuldet "ja" "nein"}), Anteil der unternehmerischen Zwecke {b.unternehmerAnteil} %, überwiegend nicht abzugsfähige Ausgaben ({vorh b.ausgabenNichtAbzugsfaehig "ja" "nein"}), Fahrzeug: {fahrzeugText b.fahrzeug}, Istbesteuerung ({vorh b.istbesteuerer "ja" "nein"}), Zahlung geleistet ({vorh b.gezahlt "ja" "nein"}), Überrechnung nach § 215 Abs 4 BAO ({vorh b.ueberrechnung "ja" "nein"}), Vorjahresumsätze {euro b.vorjahresumsatz}.",
+     s!"Unternehmer (§ 14 UGB): {rechtsformText un.rechtsform}, im Firmenbuch eingetragen ({vorh un.eingetragen "ja" "nein"}), in Liquidation ({vorh un.inLiquidation "ja" "nein"}), {vollhafterText}, {nameText}, ausländische Zweigniederlassung ({vorh un.zweigniederlassungAuslaendisch "ja" "nein"}), {einlagenText}.",
+     s!"Schriftstück (§ 14 UGB): {schriftstueckArtText sc.art}, an bestimmten Empfänger ({wertungText sc.anBestimmtenEmpfaenger}), Vordruck ({wertungText sc.vordruck}), Kapitalangaben ({vorh sc.kapitalAngegeben "ja" "nein"}).",
+     s!"Firmenbuchangaben (§ 14 Abs 1 UGB): {ugbPflicht}.",
+     s!"Sonderangaben (§ 14 Abs 1–3 UGB): {ugbZusatz}."]
+
+/-- Ein Dokumenttext mit Überschrift für die Ausgabe, die nur der Schnappschuss prüft (nicht die Webseite). -/
+def zusatzText (titel : String) (b : Bezug) (d : UgbDaten) : String :=
+  s!"ZUSATZ-SCHNAPPSCHUSS: {titel}\n{formularText titel b d}"
+
+#eval IO.println (formularText "erfundene Musterrechnung" (bezug umstaende muster) musterUgb)
 #eval IO.println ("PRÜFBERICHT: Die Checkliste: alle Pflichtangaben auf einen Blick\n\n" ++ checklisteText)
 #eval IO.println (bericht "Die Musterrechnung" (bezug umstaende muster) musterUgb)
 #eval IO.println (bericht "Ohne Leistenden, Leistungsbeschreibung und Ausstellungsdatum"
@@ -740,5 +836,25 @@ def formularText : String :=
 #eval IO.println (bericht "Kleinbetragsrechnung über 300 Euro" (bezug umstaende klein 5000) musterUgb)
 #eval IO.println (bericht "Reverse Charge: UID des Empfängers fehlt"
   (bezug reverseUmstaende { reverseRechnung with uidEmpfaenger := false } 160000) musterUgb)
+
+-- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
+-- die Zweige von `formularText` im Schnappschuss fest.
+#eval IO.println (zusatzText "Kleinbetragsrechnung über 300 Euro" (bezug umstaende klein 5000) musterUgb)
+#eval IO.println (zusatzText "Reverse Charge ohne UID des Empfängers, Offene Gesellschaft ohne natürliche Person als Vollhafter"
+  (bezug reverseUmstaende { reverseRechnung with uidEmpfaenger := false } 160000)
+  { musterUgb with
+      unternehmer := { musterUnternehmer with rechtsform := .offeneGesellschaft, vollhafterNatuerlichePerson := false } })
+#eval IO.println (zusatzText "Offene Vordruck-Wertung, fehlende Firmenbuchnummer und Liquidation"
+  (bezug umstaende { muster with leistender := false, leistungsbeschreibung := false, ausstellungsdatum := false })
+  { unternehmer := { musterUnternehmer with inLiquidation := true, einlagenAusstehend := true }
+    schriftstueck := { musterSchriftstueck with vordruck := .offen, kapitalAngegeben := true }
+    angaben := { musterAngaben with firmenbuchnummer := false } })
+#eval IO.println (zusatzText "Einzelunternehmer mit abweichendem Namen, Pkw, Istbesteuerung, Teilabzug"
+  { bezug umstaende muster with
+      imInland := false, steuerTatsaechlichGeschuldet := false, unternehmerAnteil := 60,
+      ausgabenNichtAbzugsfaehig := true, fahrzeug := .pkwAusnahme, istbesteuerer := true, gezahlt := true,
+      ueberrechnung := true, vorjahresumsatz := 250000000 }
+  { musterUgb with
+      unternehmer := { musterUnternehmer with rechtsform := .einzelunternehmer, nameUnterscheidetSichVonFirma := true } })
 
 end AustrianLawLean.Pruefungen.Rechnung

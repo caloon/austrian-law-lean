@@ -13,14 +13,17 @@ sich im Modell nichts. Jeder Bericht zeigt deshalb zwei Teile, A für das UStG u
 Grenze der Prüfung: Die Kleinbetragsregel schließt nach dem Wortlaut des Abs 6 letzter Satz die vereinfachte Rechnung aus, wenn nach Abs 1 eine Verpflichtung zur Rechnungsausstellung für im übrigen Gemeinschaftsgebiet ausgeführte Lieferungen und sonstige Leistungen besteht. Das Modell bildet davon nur Leistungen mit Steuerschuld des Empfängers ab (Lesart); die im Modul `UStG.Rechnung` zitierte Richtlinie des BMF nennt weitere Fälle. Die Berichte gelten daher für Rechnungen im Inland.
 
 <!-- ABSCHNITT formular_text -->
-Die Donaustahl Werkzeuge GmbH (erfunden) stellt der Alpenbau Hoch- und Tiefbau GmbH eine Rechnung über Bohrgestelle aus, mit den
-Angaben des Firmenbuchs:
+Die Donaustahl Werkzeuge GmbH (erfunden) stellt der Alpenbau Hoch- und Tiefbau GmbH eine Rechnung aus, mit den
+Angaben des Firmenbuchs. Der Text unten wird aus dem Lean-Wert erzeugt und sagt deshalb nur, welche Angaben vorhanden sind
+(etwa „Name und Anschrift vorhanden“), nicht, wie Name, Anschrift oder Ware lauten:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird nicht der Text, sondern dieser Wert: `Umstaende` sagt, unter welchen Umständen die Rechnung ausgestellt wird, `Rechnung`
-sagt für jede Pflichtangabe nur, ob sie vorhanden ist, und die Firmenbuchangaben stehen in den Werten für § 14 UGB. Die
-Übersetzung vom Text in den Wert ist von Hand gemacht und gehört zum Modell; ob die Angabe inhaltlich genügt (etwa ob die
-Anschrift stimmt), prüft das Modell nicht.
+Geprüft wird dieser Wert: `Umstaende` sagt, unter welchen Umständen die Rechnung ausgestellt wird, `Rechnung`
+erfasst für jede Pflichtangabe nur, ob sie vorhanden ist (nicht ihren Inhalt: Name und Anschrift, die Bezeichnung der
+Ware und die Daten stehen im Wert nicht), und die Firmenbuchangaben stehen in den Werten für § 14 UGB. Der Rechnungstext
+oben entsteht direkt aus diesen Werten über `formularText`; der Satz `stufenText_kleinbetrag` hält fest, dass die
+Prüfstufenzeile des Berichts und der Text für jede Rechnung dieselbe Stufe nennen. Ob eine vorhandene Angabe inhaltlich
+genügt (etwa ob die Anschrift stimmt), prüft das Modell nicht.
 
 <!-- ABSCHNITT bericht_1 -->
 Die Checkliste ist kein Text von Hand, sondern wird aus der Liste `checkliste` in der Lean-Datei erzeugt. Jede der 14 Zeilen ist
