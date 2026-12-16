@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.Windkraftabgabe
 open LandesAbg.Windkraft LandesAbg.WindkraftAllaussagen
 
 /-- **Frage:** Zahlt eine ältere Windkraftanlage (schon vor LGBl. Nr. 42/2022 genehmigt und fertiggestellt) je Megawatt jemals mehr als eine neue Anlage?
-    **Antwort:** Nein, im Modell nicht: Im selben Jahr der Entrichtung zahlt sie nie mehr, und ab dem fünften Jahr der Abgabenpflicht genau gleich viel (Verordnung § 2 Abs 2 und 3, Staffel von 800 bis 3 000 Euro vor der Erhöhung).
+    **Antwort:** Nein, im Modell nicht: Im selben Kalenderjahr (Jahre, für die das Modell einen Betrag hat: 2025, bei Windkraft auch 2023 und 2024) zahlt sie nie mehr, und ab dem fünften Jahr der Abgabenpflicht genau gleich viel (Verordnung § 2 Abs 2 und 3, Staffel von 800 bis 3 000 Euro vor der Erhöhung).
     Beispiel 2025 (Lesarten: Abrunden nach Abs 6 auf den Betrag je Megawatt, Erhöhung auch auf die Staffelbeträge): zweites Jahr 1 844,23 Euro, achtes Jahr 4 098,30 Euro je Megawatt, die Neuanlage 4 098,30 Euro. -/
 theorem frage_altanlage_nie_mehr :
     (∀ (a : Anlage) (j : Nat), 1 ≤ j → ∀ jahr x y, centJeMW a (.bestand j) jahr = .cent x → centJeMW a .neu jahr = .cent y → x ≤ y) ∧
@@ -23,8 +23,8 @@ theorem frage_altanlage_nie_mehr :
    fun a j jahr h => bestand_ab_fuenf_gleich_neu a j jahr h, by decide⟩
 
 /-- **Frage:** Gibt es für eine Neuanlage 2026 schon einen Betrag je Megawatt, etwa weil die Abgabe „gleich bleibt“?
-    **Antwort:** Nein, im Modell nicht: Einen Betrag kennt das Modell nur für 2025 (Windkraft und Photovoltaik) sowie für Windkraft 2023 und 2024. Für jedes andere Jahr ist es eine Lücke:
-    Die jährliche marktpreisabhängige Erhöhung (§ 22e Abs 6) für 2026 ist im RIS nicht gelesen, und „unverändert“ wäre eine Annahme.
+    **Antwort:** Das Modell nennt keinen Betrag (Lücke). Die Verordnung setzt 3 000 Euro je Megawatt Windkraft (Photovoltaik 1 400 Euro) fest, die Erhöhung nach § 22e Abs 6 für 2026 steht im RIS nicht; „unverändert“ wäre eine Annahme.
+    Einen Betrag kennt das Modell nur für 2025 (Windkraft und Photovoltaik) sowie für Windkraft 2023 und 2024, jedes andere Jahr ist eine Lücke (das Modell hat keinen Wert).
     Beispiel: Windkraft 2025 4 098,30 Euro je Megawatt, 2026 kein Wert. -/
 theorem frage_betrag_2026 :
     (∀ (a : Anlage) (jahr : Nat), (∃ c, centJeMW a .neu jahr = .cent c) ↔ (jahr = 2025 ∨ (a = .wind ∧ (jahr = 2023 ∨ jahr = 2024)))) ∧

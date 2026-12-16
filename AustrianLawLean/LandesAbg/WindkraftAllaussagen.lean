@@ -21,10 +21,10 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `LandesAbg/Windkr
 * **Lesart zu Abs 5 (Höchstbetrag):** Jeder gelesene Betrag je Megawatt einer Neuanlage liegt **über** dem Höchstbetrag des Abs 5 (3 000 und 1 400 Euro; `neu_ueber_hoechstbetrag`; das Modell liest den Höchstbetrag als Grenze der Grundabgabe, nicht der erhöhten Beträge; Issue #122, offen).
 * **Wo das Modell einen Wert hat:** Für eine Neuanlage gibt es einen Betrag genau für 2025 (beide Anlagenarten) und für Windkraft zusätzlich 2023 und 2024 (`betrag_gelesen_gdw`); alle anderen Jahre sind eine Lücke, nicht ein Betrag.
 * **Jahresabgabe:** Für ganze Megawatt (Leistung in kW ein Vielfaches von 1 000) ist sie genau das Vielfache des Betrags je Megawatt (`jahresabgabe_ganze_megawatt`); jedes weitere ganze Megawatt kostet genau einen Betrag je Megawatt mehr (`jahresabgabe_je_megawatt`);
-  sie weicht von der exakten Rechnung um weniger als einen Cent ab (`jahresabgabe_abgerundet`) und ist für die Altanlage nie höher als für die Neuanlage derselben Leistung (`jahresabgabe_bestand_le_neu`).
+  sie liegt weniger als einen Cent unter dem Produkt aus Leistung und (bereits abgerundetem) Betrag je Megawatt (`jahresabgabe_abgerundet`; Lesart der Doppelrundung: erst der Betrag je Megawatt, dann der Jahresbetrag, Annahme 1 von `Windkraft`) und ist für die Altanlage nie höher als für die Neuanlage derselben Leistung (`jahresabgabe_bestand_le_neu`).
 * **Teilung 2025:** Für jede ganze Zahl von Megawatt erhält die Gemeinde genau 1 500 Euro (Windkraft) oder 700 Euro (Photovoltaik) je Megawatt und das Land den Rest (`verteilung_2025_ganze_megawatt`); das Land bekommt dann für jede **Neuanlage** ab einem Megawatt mehr als die Gemeinde (`land_mehr_als_gemeinde`; Lesart: die Gemeindebeträge des Abs 2 gelten ohne weitere Verordnung; Altanlagen haben eigene Gemeindestufen und sind nicht modelliert).
 * **Erste Fälligkeit (Abs 4, Lesart: Ende des dritten Folgemonats):** Für jeden Fertigstellungsmonat 1 bis 12 liegt sie genau drei Monate danach und im Monat 1 bis 12 (`erstfaelligkeit_drei_monate`), wandert nie nach vorn, wenn die Fertigstellung später liegt (`erstfaelligkeit_monoton`), und fällt genau bei Fertigstellung ab Oktober ins Folgejahr (`erstfaelligkeit_folgejahr_gdw`).
-* **Schuldner (Abs 3):** Der frühere Inhaber ist genau dann Schuldner, wenn ein Wechsel eingetreten und nicht angezeigt ist (`schuldner_frueherer_gdw`); sonst entscheidet allein, ob eine Genehmigung nach dem Bgld. ElWG 2006 erforderlich ist (`schuldner_sonst`). Die Aussage ist für alle Eingaben (`Bool`) erschöpfend, mit `decide` geprüft.
+* **Schuldner (Abs 3):** Im Modell (ein Schuldner) ist der frühere Inhaber genau dann Schuldner, wenn ein Wechsel eingetreten und nicht angezeigt ist (`schuldner_frueherer_gdw`); sonst entscheidet allein, ob eine Genehmigung nach dem Bgld. ElWG 2006 erforderlich ist (`schuldner_sonst`). Die Aussage ist für alle Eingaben (`Bool`) erschöpfend, mit `decide` geprüft. Ob daneben der neue Inhaber haftet, sagt Abs 3 nicht (offen).
 
 ## Rechtsprechung
 
@@ -45,7 +45,7 @@ Keine. Abfragen und Ergebnis stehen im Kopf von `LandesAbg/Windkraft.lean` („R
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Allaussagen zu `LandesAbg/Windkraft` (§ 22e Bgld. RPG 2019, Verordnung zur Bemessungsgrundlage): Staffel der Altanlagen (monoton, scharf am fünften Jahr), Rundung der erhöhten Beträge, Jahresabgabe je Megawatt, Teilung zwischen Gemeinde und Land 2025, erste Fälligkeit, Schuldner; keine Rechtsprechung | `staffel_monoton`, `staffel_scharf`, `bestand_ab_fuenf_gleich_neu`, `bestand_nie_mehr_als_neu`, `bestand_vor_fuenf_weniger`, `betrag_abgerundet`, `neu_ueber_hoechstbetrag`, `betrag_gelesen_gdw`, `jahresabgabe_ganze_megawatt`, `jahresabgabe_je_megawatt`, `jahresabgabe_bestand_le_neu`, `verteilung_2025_ganze_megawatt`, `land_mehr_als_gemeinde`, `erstfaelligkeit_drei_monate`, `erstfaelligkeit_folgejahr_gdw`, `schuldner_frueherer_gdw`
+-- Modultabelle: Allaussagen zu `LandesAbg/Windkraft` (§ 22e Bgld. RPG 2019, Verordnung zur Bemessungsgrundlage): Staffel der Altanlagen (monoton, scharf am fünften Jahr), Rundung der erhöhten Beträge, Jahresabgabe je Megawatt, Teilung zwischen Gemeinde und Land 2025, erste Fälligkeit, Schuldner; keine Rechtsprechung | `staffel_monoton`, `staffel_scharf`, `bestand_ab_fuenf_gleich_neu`, `bestand_nie_mehr_als_neu`, `bestand_vor_fuenf_weniger`, `betrag_abgerundet`, `betrag_nicht_unter_vor_erhoehung`, `neu_ueber_hoechstbetrag`, `betrag_gelesen_gdw`, `jahresabgabe_ganze_megawatt`, `jahresabgabe_je_megawatt`, `jahresabgabe_abgerundet`, `jahresabgabe_bestand_le_neu`, `verteilung_2025_ganze_megawatt`, `land_mehr_als_gemeinde`, `erstfaelligkeit_drei_monate`, `erstfaelligkeit_monoton`, `erstfaelligkeit_folgejahr_gdw`, `schuldner_frueherer_gdw`, `schuldner_sonst`
 
 namespace AustrianLawLean.LandesAbg.WindkraftAllaussagen
 
@@ -258,7 +258,7 @@ theorem jahresabgabe_je_megawatt (a : Anlage) (g : Genehmigung) (jahr c kw x : N
 /-- Beispiel zu `jahresabgabe_je_megawatt`: 2 000 kW Photovoltaik 2025 kosten 3 825,08 Euro, 3 000 kW um 1 912,54 Euro mehr. -/
 example : jahresabgabe .photovoltaik .neu 2025 2000 = .cent 382508 ∧ jahresabgabe .photovoltaik .neu 2025 3000 = .cent (382508 + 191254) := by decide
 
-/-- **Allgemein:** Die Jahresabgabe ist die abgerundete exakte Rechnung: `1000 * Abgabe ≤ Leistung in kW mal Betrag je MW < 1000 * (Abgabe + 1)`, also weniger als einen Cent darunter, nie darüber. -/
+/-- **Allgemein:** Die Jahresabgabe liegt weniger als einen Cent unter dem Produkt aus Leistung und (bereits abgerundetem) Betrag je Megawatt, nie darüber: `1000 * Abgabe ≤ Leistung in kW mal Betrag je MW < 1000 * (Abgabe + 1)`. Lesart der Doppelrundung: erst der Betrag je Megawatt, dann der Jahresbetrag auf ganze Cent abgerundet (Annahme 1 von `Windkraft`). -/
 theorem jahresabgabe_abgerundet (a : Anlage) (g : Genehmigung) (jahr kw x : Nat) (h : jahresabgabe a g jahr kw = .cent x) :
     ∃ c, centJeMW a g jahr = .cent c ∧ 1000 * x ≤ kw * c ∧ kw * c < 1000 * (x + 1) := by
   unfold jahresabgabe at h
@@ -342,7 +342,7 @@ example : erstfaelligkeit 2025 9 = (2025, 12) ∧ erstfaelligkeit 2025 10 = (202
 
 /-! ## Schuldner (§ 22e Abs 3) -/
 
-/-- **Allgemein (erschöpfend über `Bool`):** Der frühere Inhaber ist genau dann Schuldner, wenn ein Inhaberwechsel eingetreten und nicht angezeigt ist. -/
+/-- **Allgemein (erschöpfend über `Bool`):** Im Modell (ein Schuldner) ist der frühere Inhaber genau dann Schuldner, wenn ein Inhaberwechsel eingetreten und nicht angezeigt ist. Ob daneben der neue Inhaber haftet, sagt Abs 3 nicht (offen). -/
 theorem schuldner_frueherer_gdw (genehmigung wechsel angezeigt : Bool) :
     schuldner genehmigung wechsel angezeigt = .fruehererInhaber ↔ (wechsel = true ∧ angezeigt = false) := by
   cases genehmigung <;> cases wechsel <;> cases angezeigt <;> decide
