@@ -133,6 +133,19 @@ theorem ohne_antwort_zaun_pv (h s : Nat) (m : Bool) (l : Lage) (p : Photovoltaik
   · simp [verfahren, SbgBauPolG.verfahren, ha, hs]
   · simp [verfahren, VbgBauG.verfahren, ha, hab]
 
+/-- Beispiel zu `ohne_antwort_zaun_pv` (Hausgarten): Ein 2,01 m hoher Zaun hat in Tirol und im Burgenland keine Antwort, ein
+    2 m hoher dort schon (Anzeige, Mitteilung); eine 1 m hohe Mauer in Kärnten keine; eine frei im Garten stehende 5-kW-Anlage in
+    Salzburg und Vorarlberg keine. Für diese Paare sagt `einfriedung_niedriger_nie_strenger` nur „kleiner ist nicht strenger als `none`“. -/
+example :
+    verfahren .tirol (.einfriedung 201 30 false) Lage.hausgarten = none ∧
+    verfahren .tirol (.einfriedung 200 30 false) Lage.hausgarten = some .anzeige ∧
+    verfahren .burgenland (.einfriedung 201 30 false) Lage.hausgarten = none ∧
+    verfahren .burgenland (.einfriedung 200 30 false) Lage.hausgarten = some .mitteilung ∧
+    verfahren .kaernten (.einfriedung 100 30 true) Lage.hausgarten = none ∧
+    verfahren .salzburg (.photovoltaik ⟨kilowatt 5, false, 100, false⟩) Lage.hausgarten = none ∧
+    verfahren .vorarlberg (.photovoltaik ⟨kilowatt 5, false, 100, false⟩) Lage.hausgarten = none := by
+  decide
+
 /-- Beispiel zu `einfriedung_niedriger_nie_strenger`: Gegenüber dem 1,20-m-Zaun von `Bauordnung.zaun120` (Sockel 30 cm,
     Leichtbauweise) ist ein 1-m-Zaun mit 20 cm Sockel in allen neun Ländern nicht strenger behandelt. -/
 example (land : Bundesland) :
