@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -43,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Treffer), § 98 (5 Treffer), § 99 (3 Treffer), § 100 (2 Treffer), § 103 (15 Treffer), § 106 (36 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 97, OGH **RI0100087** (`ECLI:AT:OLG0819:2022:RI0100087`, 4R212/21i; 2022-02-15): »Die Frage, ob zwischen Ehegatten eine wirksame Einigung über die nacheheliche Aufteilung einer Liegenschaft vorliegt, ist jedenfalls im streitigen Rechtsweg mittels Feststellungsklage zu klären, gleichgültig, ob es sich um eine Vereinbarung nach § 97 Abs 1 oder § 97 Abs 5 EheG handelt.« Betrifft § 97 EheG, nicht § 97 ZPO: nicht modelliert.
+* § 97, OLG **RI0100087** (`ECLI:AT:OLG0819:2022:RI0100087`, 4R212/21i; 2022-02-15): »Die Frage, ob zwischen Ehegatten eine wirksame Einigung über die nacheheliche Aufteilung einer Liegenschaft vorliegt, ist jedenfalls im streitigen Rechtsweg mittels Feststellungsklage zu klären, gleichgültig, ob es sich um eine Vereinbarung nach § 97 Abs 1 oder § 97 Abs 5 EheG handelt.« Betrifft § 97 EheG, nicht § 97 ZPO: nicht modelliert.
 * § 97, OGH **RS0036290** (`ECLI:AT:OGH0002:1986:RS0036290`, 3Ob65/86; 5Ob108/90; 5Ob2144/96x; 5Ob191/13v; 2013-11-06): »Die Bestellung des Zustellungsbevollmächtigten für die Partei erfolgt nur im Fall des § 97 Abs 1 ZPO, wenn eine Prozeßhandlung durch oder gegen mehrere Personen vorzunehmen ist, die mit der Befolgung des Auftrages, einen gemeinschaftlichen Vertreter oder (freiwillig bestellten) Zustellungsbevollmächtigten namhaft zu machen, säumig sind.« Die Bestellung durch das Gericht setzt säumige mehrere Personen voraus: siehe Spannung zur gerichtlichen Bestellung (`gerichtlicheBestellungNachRechtsprechung`).
 * § 97, OGH **RS0113766** (`ECLI:AT:OGH0002:2000:RS0113766`, 5Ob145/00k; 5Ob60/01m; 2001-06-12): »In einem Verfahren nach §§ 18 ff MRG ist die Bestellung eines gemeinschaftlichen Zustellbevollmächtigten nach § 37 Abs 3 Z 6 zweiter Satz MRG iVm § 97 ZPO unter den dort bezeichneten Voraussetzungen zulässig. Die Antragsgegner in einem Verfahren nach § 18 MRG, die namentlich in der Mieterliste aufgeführten Personen, sind Parteien, deren Interessen in dem gegen sie vom Vermieter geführten Verfahren einander nicht offenbar widerstreiten. Voraussetzung für die Wirksamkeit der Bestellung eines solchen Zustellbevollmächtigten ist, dass die Parteien namentlich zur Bestellung eines Zustellbevollmächtigten ergebnislos aufgefordert wurden ( so schon 5 Ob 2144/96x; 5 Ob 108/90). Für die Wirksamkeit der Bestellung ist aber zunächst eine Zustellung auf andere Weise, nämlich gemäß § 37 Abs 3 Z 5 MRG, also die Zustellung durch Hausanschlag gemäß § 37 Abs 3 Z 4 MRG und die individuelle Zustellung an einen dieser Hauptmieter gemäß § 37 Abs 3 Z 5 MRG erforderlich.« Besonderheit des Verfahrens nach dem MRG: nicht modelliert.
 * § 97, OGH **RS0102170** (`ECLI:AT:OGH0002:1996:RS0102170`, 5Ob2144/96x; 5Ob145/00k; 2000-06-15): »Der in § 37 Abs 3 Z 6 zweiter Satz MRG für die Bestellung eines gemeinsamen Zustellbevollmächtigten normierten Voraussetzung, die von dieser Passivvertretung betroffenen Parteien "namentlich bestimmt" zu bezeichnen, kann auch dadurch entsprochen werden, daß dem nach Maßgabe des § 37 Abs 3 Z 5 MRG zugestellten Aufforderungsschreiben eine Mieterliste (die namentliche Auflistung der Mieter des verfahrensgegenständlichen Hauses) angeschlossen wird. Der Fall, ob sich aus dem Ersuchen des nunmehrigen Rechtsmittelwerbers, ihm trotz Bestellung eines Zustellbevollmächtigten die künftig ergehenden Ladungen, Entscheidungen etc persönlich zukommen zu lassen, die Notwendigkeit einer individuellen Zustellung an ihn ergibt, ist im Gesetz nicht ausdrücklich geregelt; die Grundsätze der Analogie gebieten es jedoch.« Besonderheit des Verfahrens nach dem MRG (namentliche Bestimmung): nicht modelliert.
@@ -61,7 +62,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 * § 99, OGH **RS0102710** (`ECLI:AT:OGH0002:1996:RS0102710`, ZPO § 99; 1996-09-19): »Informationen zu § 99 ZPO IdF Art II Z 4 BGBl 1982/201« Nur Gesetzesinformation ohne Aussage: nicht modelliert.
 * § 99, OGH **RS0036295** (`ECLI:AT:OGH0002:1981:RS0036295`, 6Ob761/80; 7Ob714/86 (7Ob715/86); 1986-12-11): »Die Jahresfrist nach § 12 Abs 3 MG ist eine von amtswegen (also auch im Fall des § 399 ZPO beim Fehlen einer diesbezüglichen Einwendung) wahrzunehmende Ausschlußfrist.« Betrifft die Jahresfrist nach dem Mietengesetz: nicht modelliert.
 * § 99, OGH **RS0036292** (`ECLI:AT:OGH0002:1986:RS0036292`, 3Ob65/86; 1986-07-30): »Die Vorschrift des § 99 ZPO 1.Fall, wonach der für eine einzelne Person bestellte Zustellungsbevollmächtigte dieser die für sie bestimmten, ihm zugestellten Schriftstücke jeweils ohne Aufschub zu übersenden hat, ist insoweit irreführend, als für eine einzelne Person - anders nach § 97 Abs 2 ZPO für mehrere Personen - der Zustellungsbevollmächtigte nicht vom Gericht bestellt werden kann. Es handelt sich vielmehr um den von der Partei bevollmächtigten und namhaft gemachten Vertreter.« Für eine einzelne Person kann das Gericht keinen Zustellungsbevollmächtigten bestellen: siehe Spannung zur gerichtlichen Bestellung (`gerichtlicheBestellungNachRechtsprechung`).
-* § 100, OGH **RW0000551** (`ECLI:AT:OLG0009:2000:RW0000551`, 7RA331/00y; 2000-11-21): »Gemäß §§ 187 bis 191 ZPO sind die erlassenen Anordnungen, soweit sie nicht eine Unterbrechung des Verfahrens verfügen, durch ein Rechtsmittel nicht anfechtbar. Ein Rekurs steht demnach gegen solche Beschlüsse nur zu, wenn eben eine Unterbrechung angeordnet worden ist (RZ1988/39 u.a.), oder wenn eine Unterbrechung verweigert worden ist, obwohl diese, anders als nach §190 ZPO zwingend vorgesehen ist (z.B. im Amtshaftungsverfahren oder wegen Gesetzes- bzw. Verordnungsprüfung vor dem Verfassungsgerichtshof). Allein wegen des Rekursausschlusses gemäß §192 Abs.2 ZPO erweist sich der Wiedereinsetzungsantrag als von Anfang an als nicht zielführend, weshalb allerdings - ohne auf die Frage des Beginnes des Laufes der Wiedereinsetzungsfrist eingehen zu müssen - der Wiedereinsetzungsantrag ab- und nicht zurückzuweisen war. Zur Frage der Beseitigung früher geschaffener österreichischer Unterhaltstitel bei Wegfall der inländischen Gerichtsbarkeit (Geltendmachung durch Oppositionsklage, jedoch kein Unterbrechungsgrund).« Betrifft die Anfechtbarkeit von Anordnungen nach den §§ 187 bis 191 ZPO (Unterbrechung): nicht modelliert.
+* § 100, OLG **RW0000551** (`ECLI:AT:OLG0009:2000:RW0000551`, 7RA331/00y; 2000-11-21): »Gemäß §§ 187 bis 191 ZPO sind die erlassenen Anordnungen, soweit sie nicht eine Unterbrechung des Verfahrens verfügen, durch ein Rechtsmittel nicht anfechtbar. Ein Rekurs steht demnach gegen solche Beschlüsse nur zu, wenn eben eine Unterbrechung angeordnet worden ist (RZ1988/39 u.a.), oder wenn eine Unterbrechung verweigert worden ist, obwohl diese, anders als nach §190 ZPO zwingend vorgesehen ist (z.B. im Amtshaftungsverfahren oder wegen Gesetzes- bzw. Verordnungsprüfung vor dem Verfassungsgerichtshof). Allein wegen des Rekursausschlusses gemäß §192 Abs.2 ZPO erweist sich der Wiedereinsetzungsantrag als von Anfang an als nicht zielführend, weshalb allerdings - ohne auf die Frage des Beginnes des Laufes der Wiedereinsetzungsfrist eingehen zu müssen - der Wiedereinsetzungsantrag ab- und nicht zurückzuweisen war. Zur Frage der Beseitigung früher geschaffener österreichischer Unterhaltstitel bei Wegfall der inländischen Gerichtsbarkeit (Geltendmachung durch Oppositionsklage, jedoch kein Unterbrechungsgrund).« Betrifft die Anfechtbarkeit von Anordnungen nach den §§ 187 bis 191 ZPO (Unterbrechung): nicht modelliert.
 * § 100, OGH **RS0000687** (`ECLI:AT:OGH0002:1955:RS0000687`, 4Ob10/55; 2Ob148/55; 1955-03-09): »Der 8. Dezember 1954 war kein gesetzlicher Feiertag.« Betrifft einen Feiertagskalender von 1954: nicht modelliert (der Kalender des Moduls gilt für 2026).
 * § 103, OGH **RS0036428** (`ECLI:AT:OGH0002:1961:RS0036428`, 3Ob418/61; 3Ob29/65 (3Ob30/65); 3Ob33/65; 3Ob130/65; 5Ob326/71; 3Ob124/72; 3Ob98/73; 3Ob190/73; 3Ob94/76; 3Ob184/76; 3Ob45/78; 3Ob10/81; 3Ob43/82; 3Ob92/92; 3Ob8/96; 3Ob266/99k; 3Ob282/02w; 3Ob171/03y; 8Ob109/13g; 2013-11-29): »Der Gemeinschuldner hat bei kridamäßiger Versteigerung ein Rekursrecht und ist als verpflichtete Partei anzusehen.« Betrifft die Stellung des Gemeinschuldners bei der Versteigerung: nicht modelliert.
 * § 103, OGH **RS0036422** (`ECLI:AT:OGH0002:1972:RS0036422`, 8Ob119/72; 2Ob118/10g; 2010-09-15): »Die zufolge der Abwesenheit des Rechtsanwaltes und seiner Kanzleiangestellten an die dem Postzustellorgan persönlich bekannte, in den Kanzleiräumen tätige Aufräumefrau vorgenommene Zustellung, die von der Aufräumefrau unter Verwendung der Kanzleistampiglie des Rechtsanwaltes bestätigt wurde, ist wirksam zustande gekommen.« Wirksamkeit einer Ersatzzustellung im Einzelfall: nicht modelliert.
@@ -79,7 +80,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 * § 106, OGH **RS0114434** (`ECLI:AT:OGH0002:1998:RS0114434`, 8ObA184/98m; 8Ob106/03a; 6Ob40/17a; 2017-03-29): »Die Nichtanführung der vertretungsbefugten Personen einer juristischen Person, die als solche den Bescheidadressaten darstellt, stellt keinen die Rechtsunwirksamkeit der erfolgten Hinterlegung bewirkenden Zustellmangel dar (VwGH 25. 9. 1990, Zl 90/04/0073; iglS 17. 6. 1992, Zl 92/02/0068 ua). Nach der Rechtsprechung des VwGH (VwSlg 13.568/A; iglS 24. 11. 1993, Zl 93/01/0950; 19. 1. 1995, Zl 94/09/0248 ua), der sich der erkennende Senat anschließt, hat die Verweigerung der Ausfolgung der hinterlegten Sendung keinen Einfluß auf die bereits vorher eingetretene Rechtswirksamkeit der Zustellung. Die Rechtswirksamkeit der Zustellung ist nicht davon abhängig, ob und wann eine gemäß § 17 Abs 3 dritter Satz ZustellG rechtswirksam hinterlegte Sendung vom Empfänger behoben wird und ob hiebei Hindernisse auftreten. Die bereits eingetretene Zustellwirkung kann nicht dadurch in Wegfall gebracht werden, daß der Empfänger der Sendung mit dem Zustellorgan vereinbart, letzterer möge die Sendung beheben und in den für die Abgabestelle bestimmten Briefkasten einwerfen.« Hinterlegung bei juristischen Personen im Verwaltungsverfahren: nicht modelliert.
 * § 106, OGH **RS0130978** (`ECLI:AT:OGH0002:2016:RS0130978`, 2Ob158/16y; 2016-09-29): »Die mit dem Formular zur EuZVO vorgenommenen Zustellbestätigung ist wie der Rückschein bei Inlandszustellungen eine öffentliche Urkunde. Bis zum Beweis des Gegenteils ist daher von der Richtigkeit des beurkundeten Sachverhalts auszugehen.« Beweiskraft der Zustellbestätigung nach der EuZVO (Beweisfrage): nicht modelliert.
 * § 106, OGH **RS0130976** (`ECLI:AT:OGH0002:2016:RS0130976`, 2Ob158/16y; 2016-09-29): »Für die Frage, ob und unter welchen Voraussetzungen wirksam an einem anderen Ort als der im Zustellersuchen angeführten Adresse des Empfängers zugestellt werden kann, ist das Recht des Zustellstaates maßgebend.« Bestätigt Abs 2 Satz 1 für die Frage des Zustellorts: nicht eigens modelliert.
-* § 106, OGH **RW0000508** (`ECLI:AT:OLG0009:2011:RW0000508`, 1R102/11v; 2011-04-27): »Ein Auftrag zur Klagebeantwortung setzt voraus, dass dem Beklagten auch die Klage wirksam zugestellt worden ist, zumal die Klage nur bei deren Kenntnis durch den Beklagten "beantwortet" werden kann. Die Zustellung einer Klage ohne Zustellnachweis ist unwirksam. Die Wirksamkeit bzw die Heilung der Zustellung ist im Rekursverfahren von Amts wegen zu überprüfen, sodass die Verwertung der im Rekurs vorgelegten Urkunden bzw die Berücksichtigung neuen Vorbringens nicht gegen das Neuerungsverbot verstößt.« Eine Klage ohne Zustellnachweis ist unwirksam zugestellt: siehe Spannung zur Zustellung der Klage (`klagezustellungWirksam`).
+* § 106, OLG **RW0000508** (`ECLI:AT:OLG0009:2011:RW0000508`, 1R102/11v; 2011-04-27): »Ein Auftrag zur Klagebeantwortung setzt voraus, dass dem Beklagten auch die Klage wirksam zugestellt worden ist, zumal die Klage nur bei deren Kenntnis durch den Beklagten "beantwortet" werden kann. Die Zustellung einer Klage ohne Zustellnachweis ist unwirksam. Die Wirksamkeit bzw die Heilung der Zustellung ist im Rekursverfahren von Amts wegen zu überprüfen, sodass die Verwertung der im Rekurs vorgelegten Urkunden bzw die Berücksichtigung neuen Vorbringens nicht gegen das Neuerungsverbot verstößt.« Eine Klage ohne Zustellnachweis ist unwirksam zugestellt: siehe Spannung zur Zustellung der Klage (`klagezustellungWirksam`).
 * § 106, OGH **RS0036528** (`ECLI:AT:OGH0002:1931:RS0036528`, 4Ob57/31; 5Ob228/63; 5Ob105/66; 1Ob307/66; 4Ob91/02i; 3Ob149/08w; 2008-10-03): »Wenn ein Kaufmann an zwei aufeinanderfolgenden Tagen aus geschäftlichen Gründen vom Geschäft fernbleibt, ohne Versorge zu treffen, dass er von wichtigen Vorkommnissen unterrichtet werde, so kann die Zustellung von Klagen nach § 106 Abs 2 ZPO erfolgen.« Ersatzzustellung der Klage bei Abwesenheit eines Kaufmanns (Einzelfall): nicht modelliert.
 * § 106, OGH **RS0036492** (`ECLI:AT:OGH0002:1953:RS0036492`, 5Os904/53 (5Os905/53); 5Os1022/56; 8Os421/60 (8Os422/60 - 8Os424/60); 7Os107/60 (7Os108/60); 8Os143/61 (8Os144/61); 10Os85/62 (10Os86/62 - 10Os88/62); 4Os766/37 (4Os767/37); 11Os189/63 (11Os190/63 - 11Os192/63); 10Os389/62; 5Ob55/63; 10Os98/64; 11Os208/66; 10Os125/67; 11Os143/68 (11Os144/68, 11Os145/68); 12Os200/68 (12Os201/68, 12Os202/68); 11Os57/70 (11Os58/70); 10Os81/70 (10Os82/70 - 10Os84/70); 3Ob80/70; 12Os143/70; 13Os10/73; 13Os129/73 (13Os130/73); 12Os159/73 (12Os160/73, 12Os161/73); 12Os177/73 (12Os178/73, 12Os179/73); 10Os72/74; 13Os165/74; 13Os89/76; 3Ob14/78; 1Ob564/79; 12Os28/79; 10Os30/80 (10Os31/80); 5Ob543/83; 11Os188/83 (11Os189/83); 11Os135/84 (11Os136/84, 11Os137/84); 14Os44/03; 14Os89/03; 12Os129/06x; 2007-06-28): »Die Zustellung der Beschuldigtenladung durch Hinterlegung ist auch für das Abwesenheitsverfahren (§§ 427, 459) hinreichend. Sie setzt jedoch voraus, dass der Beschuldigte die Möglichkeit hatte, von den Aufforderungen nach §§ 104, 106 ZPO zu erfahren und sie zu befolgen.« Betrifft Strafsachen: nicht modelliert.
 * § 106, OGH **RS0036527** (`ECLI:AT:OGH0002:1954:RS0036527`, 3Ob390/54; 8Ob198/66; 7Ob77/69; 1Ob255/72; 1Ob148/74; 1Ob6/01s; 2001-12-18): »Nichtigkeitsklage gegen Versäumungsurteil infolge falscher Ersatzzustellung der Klage zulässig; das Spr 29 neu erklärt die Nichtigkeitsklage nur bei fehlerhafter Entscheidungszustellung für unzulässig.« Nichtigkeitsklage gegen ein Versäumungsurteil bei falscher Ersatzzustellung: nicht modelliert.
@@ -133,9 +134,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 97 Abs 3 Satz 1 und Satz 2 ordnen beide eine Pflicht des Gerichts an (die Anordnung zu treffen, wenn Vereinfachung zu erwarten ist; sie zu unterlassen, wenn ein rechtliches Interesse an getrennter Vertretung erkennbar ist oder glaubhaft gemacht wird). Der Wortlaut sagt nicht, welche Pflicht gilt, wenn beide Voraussetzungen vorliegen; `anordnungNachAbs3` ergibt dann `offen`.
-* § 97 Abs 1 und Abs 2 verwenden „kann“ und „hat“, ohne zu sagen, dass sonst nichts gilt; das Modell zieht keinen Umkehrschluss (`auftragGemeinschaftlich`, `bestellungDesGerichts`).
-* § 98 Abs 1 Satz 1 sagt, der Auftrag „kann“ erteilt werden, mit mindestens vierzehntägiger Frist; ob ein Auftrag mit kürzerer Frist wirkungslos ist, sagt der Text nicht (`auftragWortlaut`: `Ausgang.nichtGeregelt`).
-* § 98 Abs 1 Satz 1 sagt nicht, ob § 126 ZPO (Fristende an Samstag, Sonntag oder Feiertag) auch für die vom Gericht bestimmte Frist gilt; das Modell wendet `Regel.zpo126` an (siehe Annahmen).
+* § 97 Abs 1 und Abs 2 verwenden „kann“ und „hat“, ohne zu sagen, dass sonst nichts gilt; das Modell zieht keinen Umkehrschluss (`Zustellungsbevollmaechtigter.auftragGemeinschaftlich`, `Zustellungsbevollmaechtigter.bestellungDesGerichts`).
+* § 97 Abs 4 sagt, § 9 Abs 5 ZustG gelte nicht: Ein gemeinsames Anbringen mehrerer Parteien macht keinen von ihnen zum gemeinsamen Zustellungsbevollmächtigten (`Zustellungsbevollmaechtigter.gemeinsamesAnbringenBevollmaechtigt`: `Ausgang.ausgeschlossen`); folglich haben mehrere Personen auch nach einem gemeinsamen Anbringen keinen gemeinschaftlichen Zustellungsbevollmächtigten im Sinn von Abs 1 (`Zustellungsbevollmaechtigter.gemeinsames_anbringen_und_auftrag`).
+* § 97 Abs 5 Satz 2 sagt, § 9 Abs 2 ZustG gelte nicht: Für die Wirksamkeit der Zustellungsvollmacht kommt es nur auf die Abgabestelle im Inland an, nicht auf den Wohnsitz oder Sitz des Bevollmächtigten (`Zustellungsbevollmaechtigter.vollmachtWirksam`).
+* § 98 Abs 1 Satz 1 sagt, der Auftrag „kann“ erteilt werden, mit mindestens vierzehntägiger Frist; das Modell liest „mindestens“ als Untergrenze: Ein Auftrag mit kürzerer Frist ist nicht vorgesehen (`Zustellungsbevollmaechtigter.auftragWortlaut`: `Ausgang.ausgeschlossen`, Lesart); ob ein solcher Auftrag wirkungslos wäre, sagt der Text nicht.
+* § 126 Abs 1 nennt richterliche Fristen ausdrücklich; die vom Gericht nach § 98 Abs 1 Satz 1 bestimmte Frist fällt darunter, das Modell verschiebt ihr Ende nach § 126 Abs 2 (`Bevollmaechtigte34.tagesfristEnde`, siehe Annahmen).
 * § 98 Abs 1 Satz 3 lässt das Schriftstück „14 Tage nach Aufgabe zur Post“ als zugestellt gelten; das Modell rechnet den Tag der Aufgabe plus 14 Tage und verschiebt nicht (`zustellfiktionTag`; es ist ein Zustellzeitpunkt, kein Fristende).
 * § 100 Abs 1 Satz 1 nimmt Zustellungen „durch die Post“ aus; Abs 3 erstreckt „die vorstehenden Bestimmungen“ auf die Nachtzeit. Das Modell nimmt die Post auch für die Nachtzeit aus (`erlaubnisErforderlich`); was Nachtzeit ist, sagt die Bestimmung nicht (Eingabe).
 * § 100 Abs 1 Satz 2 sagt, die Erlaubnis sei „nur“ bei Dringlichkeit zu erteilen; bei Dringlichkeit sagt der Text nicht, dass sie zu erteilen ist (`erlaubnisZuErteilen`: `Ausgang.nichtGeregelt`).
@@ -147,8 +150,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 ## Befunde
 
 * **Gemeinschaftlicher Zustellungsbevollmächtigter (`auftrag_beispiele`, `anordnung_beispiele`, `anordnung_monoton_vereinfachung`, `anordnung_monoton_interesse`, `bestellung_beispiele`):** Das Gericht kann mehreren Personen ohne gemeinschaftlichen Vertreter auftragen, einen Zustellungsbevollmächtigten namhaft zu machen; befolgen sie das nicht, hat es einen zu bestellen, wenn dadurch Vereinfachung zu erwarten ist, und zu unterlassen, wenn ein rechtliches Interesse an getrennter Vertretung besteht; treffen beide Voraussetzungen zusammen, ist das Ergebnis `offen`.
+* **Gemeinsames Anbringen (`gemeinsames_anbringen_und_auftrag`):** Ein gemeinsames Anbringen macht niemanden zum gemeinsamen Zustellungsbevollmächtigten; der Auftrag nach Abs 1 bleibt möglich.
 * **Abgabestelle im Inland (`vollmacht_beispiele`, `zustellungsbevollmaechtigter_beispiele`):** Wer keine Abgabestelle im Inland hat, kann nicht wirksam bevollmächtigt werden; das gilt auch für den Zustellungsbevollmächtigten nach § 98.
-* **Auftrag bei fehlender Abgabestelle (`auftragswortlaut_beispiele`, `frist_beispiele`, `befolgung_beispiele`):** Ein Auftrag kann Parteien oder Bevollmächtigten ohne Abgabestelle im Inland mit mindestens vierzehntägiger Frist ab Zustellung des Auftrags erteilt werden; das Ende der Frist wird nach `Regel.zpo126` verschoben.
+* **Auftrag bei fehlender Abgabestelle (`auftragswortlaut_beispiele`, `frist_beispiele`, `befolgung_beispiele`):** Ein Auftrag kann Parteien oder Bevollmächtigten ohne Abgabestelle im Inland mit mindestens vierzehntägiger Frist ab Zustellung des Auftrags erteilt werden; das Ende der Frist wird nach § 126 Abs 2 verschoben (`Bevollmaechtigte34.tagesfristEnde`); ein Auftrag mit kürzerer Frist ist nicht vorgesehen (`Ausgang.ausgeschlossen`).
 * **Zustellfiktion (`fiktion_beispiele`, `fiktionstag_beispiele`, `hinweis_wortlaut_und_rechtsprechung`, `unionsrecht_wortlaut_und_rechtsprechung`):** Wird dem Auftrag nicht fristgerecht nachgekommen und ist nicht abgeholfen, gilt das Schriftstück 14 Tage nach Aufgabe zur Post als zugestellt; ohne Hinweis im Auftrag und im Anwendungsbereich der EuZVO tritt nach der Rechtsprechung keine Zustellwirkung ein.
 * **Pflichten des Bevollmächtigten (`uebersendung_beispiele`, `einsicht_beispiele`):** Der für eine einzelne Person bestellte Bevollmächtigte übersendet ohne Aufschub; der gemeinschaftliche gewährt Einsicht und ermöglicht Abschriften, wenn nichts anderes vereinbart ist.
 * **Zustellung an Ruhetagen (`ruhetag_beispiele`, `erlaubnis_beispiele`, `erlaubnisgrund_beispiele`, `erlaubnisvermerk_beispiele`, `erlaubnisrechtsmittel_beispiele`):** An Samstagen, Sonntagen und gesetzlichen Feiertagen und zur Nachtzeit darf außer durch die Post nur mit Erlaubnis zugestellt werden; sie ist nur bei Dringlichkeit zu erteilen, auf dem Schriftstück ersichtlich zu machen und nicht anfechtbar.
@@ -156,16 +160,15 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 * **Zustellung der Klage (`klage_beispiele`, `klage_pflicht_und_wirksamkeit`, `ersatzempfaenger_beispiele`, `ausland_beispiele`):** Klagen sind mit Zustellnachweis zuzustellen, auch an einen Ersatzempfänger; im Ausland genügt das Recht des Zustellstaates, außer es wäre mit Art 6 EMRK unvereinbar.
 * **Monotonie:** `anordnung_monoton_vereinfachung`, `anordnung_monoton_interesse`, `erlaubnisgrund_monoton`, `zustellfiktion_monoton`, `auslandszustellung_monoton` (Schnittstelle `Grundlagen.WertungSchnittstelle`).
 
-**Annahmen:** Alle Tatsachen sind Pflichtfelder, die Wertungen ohne Voreinstellung. Die Fristen werden wie bei den anderen Modulen dieses Titels mit `Regel.zpo126` verschoben, auch die vom Gericht bestimmte Frist des Auftrags (der Wortlaut sagt es nicht). Die gesetzlichen Feiertage des § 100 sind die Feiertage des ARG (`ARG.Feiertage`). Die Nachtzeit ist Eingabe.
+**Annahmen:** Alle Tatsachen sind Pflichtfelder, die Wertungen ohne Voreinstellung. Die Fristen werden wie bei den anderen Modulen dieses Titels mit `Bevollmaechtigte34.tagesfristEnde` (Paket 2) verschoben, auch die vom Gericht bestimmte Frist des Auftrags (§ 126 Abs 1 nennt richterliche Fristen ausdrücklich); die Rechtzeitigkeit prüft `Zustellungsbevollmaechtigter.fristgerechtBefolgt` mit `VerfahrenshilfeFristlauf.rechtzeitig`. Die Ruhetage (`Zustellungsbevollmaechtigter.ruhetag`) bestimmen mit der Nachtzeit, ob eine Erlaubnis erforderlich ist (`Zustellungsbevollmaechtigter.erlaubnisErforderlich`). Die gesetzlichen Feiertage des § 100 sind die Feiertage des ARG (`ARG.Feiertage`). Die Nachtzeit ist Eingabe.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 87 Mutanten, 79 gültig, 77 getötet, 2 überlebt, 8 ungültig; `musterLage` ist ein Beispielwert und wird nicht mutiert. Sätze ohne brechenden Mutanten (8 von 32: `anordnung_beispiele`, `anordnung_monoton_vereinfachung`, `anordnung_monoton_interesse`, `zustellfiktion_monoton`, `uebersendung_beispiele`, `erlaubnisgrund_beispiele`, `erlaubnisgrund_monoton`, `auslandszustellung_monoton`); Definitionen ohne Killer: keine. Die Überlebenden sind gleichwertig: `befolgungsfristEnde` setzt `true` statt `false` als zweites Argument von `Regel.zpo126.verschiebe` (das Argument `karfreitagFrei` wirkt bei dieser Regel nicht); `fristgerechtBefolgt` vertauscht die Argumente von `befolgungsfristEnde` (sie gehen nur als Summe ein). Der Mutant `4 ≤ wtNr t` in `ruhetag` wird von `ruhetag_beispiele` (Freitag, 11. 12. 2026) getötet. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `anordnungNachAbs3` (bricht `anordnung_beispiele`), `uebersendungspflicht` (bricht `uebersendung_beispiele`), `erlaubnisZuErteilen` (bricht `erlaubnisgrund_beispiele`). Die Monotoniesätze und `uebersendung_beispiele` sind von Hand gebrochen: `anordnungNachAbs3` (Auffangzweig `offen` auf `nichtGeregelt`) bricht `anordnung_monoton_vereinfachung` und `anordnung_monoton_interesse`, `zustellfiktionNachRechtsprechung` (Zweig `offen` auf `besteht`) bricht `zustellfiktion_monoton`, `erlaubnisZuErteilen` (Zweig `offen` auf `besteht`) bricht `erlaubnisgrund_monoton`, `auslandszustellungGenuegt` (Zweig `offen` auf `besteht`) bricht `auslandszustellung_monoton`.
+`tools/mutiere.py`: 86 Mutanten, 78 gültig, 77 getötet, 1 überlebt, 8 ungültig; `musterLage` ist ein Beispielwert und wird nicht mutiert. Sätze ohne brechenden Mutanten (9 von 33: `anordnung_beispiele`, `anordnung_monoton_vereinfachung`, `anordnung_monoton_interesse`, `frist_beispiele`, `zustellfiktion_monoton`, `uebersendung_beispiele`, `erlaubnisgrund_beispiele`, `erlaubnisgrund_monoton`, `auslandszustellung_monoton`); Definitionen ohne Killer: `befolgungsfristEnde` (nur der gleichwertige Mutant). Der Überlebende vertauscht in `befolgungsfristEnde` die Argumente von `Bevollmaechtigte34.tagesfristEnde` (gleichwertig: die Argumente von `Bevollmaechtigte34.tagesfristEnde` gehen nur als Summe `ereignis + tage` ein (Addition kommutativ)). Der Mutant `4 ≤ wtNr t` in `ruhetag` wird von `ruhetag_beispiele` (Freitag, 11. 12. 2026) getötet. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `anordnungNachAbs3` (bricht `anordnung_beispiele`), `uebersendungspflicht` (bricht `uebersendung_beispiele`), `erlaubnisZuErteilen` (bricht `erlaubnisgrund_beispiele`), `befolgungsfristEnde` (`fristTage + 1`, bricht `frist_beispiele`). Von Hand gebrochen sind auch: `gemeinsamesAnbringenBevollmaechtigt` (bricht `gemeinsames_anbringen_und_auftrag`), `vollmachtWirksam` (bricht `vollmacht_beispiele` und `zustellungsbevollmaechtigter_beispiele`), `auftragWortlaut` (Frist unter 14 Tagen `nichtGeregelt`, bricht `auftragswortlaut_beispiele`), `erlaubnisErforderlich` (ohne den Ruhetag oder ohne die Nachtzeit, bricht `erlaubnis_beispiele`). Die Monotoniesätze und `uebersendung_beispiele` sind von Hand gebrochen: `anordnungNachAbs3` (Auffangzweig `offen` auf `nichtGeregelt`) bricht `anordnung_monoton_vereinfachung` und `anordnung_monoton_interesse`, `zustellfiktionNachRechtsprechung` (Zweig `offen` auf `besteht`) bricht `zustellfiktion_monoton`, `erlaubnisZuErteilen` (Zweig `offen` auf `besteht`) bricht `erlaubnisgrund_monoton`, `auslandszustellungGenuegt` (Zweig `offen` auf `besteht`) bricht `auslandszustellung_monoton`.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p97/abs4: Die Bestimmung schließt nur die Anwendung einer Regel des Zustellgesetzes (§ 9 Abs 5 ZustG) aus; diese Regel ist hier nicht modelliert, der Ausschluss hat daher keinen eigenen Gehalt.
-* @nicht-modelliert p97/abs5/satz2: Die Bestimmung schließt nur die Anwendung einer Regel des Zustellgesetzes (§ 9 Abs 2 ZustG) aus; diese Regel ist hier nicht modelliert, der Ausschluss hat daher keinen eigenen Gehalt.
+* Die Regeln des Zustellgesetzes zum Zustellungsbevollmächtigten (§ 9 Abs 2 und 5 ZustG) sind im ZustG-Modul nicht modelliert (nur § 9 Abs 3 Satz 1, `ZustG.Empfaenger`); die ZPO-Aussagen der Abs 4 und Abs 5 Satz 2 stehen hier selbst (`Zustellungsbevollmaechtigter.gemeinsamesAnbringenBevollmaechtigt`, `Zustellungsbevollmaechtigter.vollmachtWirksam`).
 * Die Sonderregeln des MRG und des WEG zum gemeinsamen Zustellbevollmächtigten (RS0113766, RS0102170, RS0036284), die Abgrenzung zu § 95 ZPO (RS0036378), die Beschwer des zu Unrecht Bestellten (RS0036289) und die Zustellung beim streitgenössischen Nebenintervenienten (RS0035541).
 * Die Einzelfälle der Ersatzzustellung (RS0036422, RS0036367, RS0036414, RS0036407, RS0036338, RS0036398, RS0036528), die Hinterlegung (RS0036574, RS0114434), die Beweiskraft der Zustellbestätigung (RS0130978), die Rolle der Empfangsstelle (RS0130977) und die Nichtigkeitsklage (RS0036527).
 
@@ -188,6 +191,12 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
     @key p97/abs1 -/
 def auftragGemeinschaftlich (mehrerePersonen keinGemeinsamerVertreter : Bool) : Ausgang :=
   if mehrerePersonen && keinGemeinsamerVertreter then .besteht else .nichtGeregelt
+
+/-- Macht ein gemeinsames Anbringen mehrerer Parteien eine von ihnen zum gemeinsamen Zustellungsbevollmächtigten? Nein (`ausgeschlossen`): § 9 Abs 5 ZustG
+    gilt nicht. Ohne gemeinsames Anbringen sagt Abs 4 nichts.
+    @key p97/abs4 -/
+def gemeinsamesAnbringenBevollmaechtigt (gemeinsamesAnbringen : Bool) : Ausgang :=
+  if gemeinsamesAnbringen then .ausgeschlossen else .nichtGeregelt
 
 /-- Welche Anordnung trifft das Gericht? Zu treffen (`besteht`), wenn Vereinfachung oder Beschleunigung zu erwarten ist und kein rechtliches Interesse
     an getrennter Vertretung besteht; zu unterlassen (`ausgeschlossen`), wenn ein solches Interesse erkennbar ist oder glaubhaft gemacht wird und keine
@@ -230,10 +239,18 @@ def gerichtlicheBestellungNachRechtsprechung (b : Bestellung) (auftragErteilt au
   | .fuerEinzelne => .ausgeschlossen
 
 /-- Kann dem Zustellungsbevollmächtigten wirksam Vollmacht erteilt werden? Hat der Vollmachtgeber keine Abgabestelle im Inland, nicht (`ausgeschlossen`);
-    sonst sagt die Bestimmung nichts.
-    @key p97/abs5/satz1 -/
+    sonst sagt die Bestimmung nichts. Allein die Abgabestelle im Inland ist maßgeblich: § 9 Abs 2 ZustG (Anforderungen an Wohnsitz oder Sitz des
+    Bevollmächtigten) gilt nicht (Abs 5 Satz 2).
+    @key p97/abs5/satz1
+    @key p97/abs5/satz2 -/
 def vollmachtWirksam (abgabestelleImInland : Bool) : Ausgang :=
   if abgabestelleImInland then .nichtGeregelt else .ausgeschlossen
+
+/-- Ein gemeinsames Anbringen schafft keinen gemeinschaftlichen Zustellungsbevollmächtigten: Mehrere Personen, die gemeinsam angebracht haben und sonst keinen
+    gemeinschaftlichen Vertreter oder Zustellungsbevollmächtigten haben, können nach Abs 1 aufgefordert werden. -/
+theorem gemeinsames_anbringen_und_auftrag :
+    gemeinsamesAnbringenBevollmaechtigt true = .ausgeschlossen ∧ gemeinsamesAnbringenBevollmaechtigt false = .nichtGeregelt ∧
+    auftragGemeinschaftlich true true = .besteht := by decide
 
 theorem auftrag_beispiele :
     auftragGemeinschaftlich true true = .besteht ∧ auftragGemeinschaftlich true false = .nichtGeregelt ∧
@@ -275,10 +292,11 @@ theorem vollmacht_beispiele :
 def zustellungsbevollmaechtigterNach98 (abgabestelleImInland : Bool) : Ausgang := vollmachtWirksam abgabestelleImInland
 
 /-- Kann das Gericht den Auftrag nach § 98 erteilen, nach dem Wortlaut? Wenn die Partei oder der Bevollmächtigte keine Abgabestelle im Inland hat und die
-    Frist mindestens vierzehn Tage beträgt (`besteht`); sonst sagt die Bestimmung nichts (`nichtGeregelt`).
+    Frist mindestens vierzehn Tage beträgt (`besteht`); bei kürzerer Frist ist der Auftrag nach dem Wortlaut („mindestens vierzehntägig“) nicht vorgesehen
+    (`ausgeschlossen`, Lesart); hat der Adressat eine Abgabestelle im Inland, sagt die Bestimmung nichts (`nichtGeregelt`).
     @key p98/abs1/satz1 -/
 def auftragWortlaut (abgabestelleImInland : Bool) (fristTage : Nat) : Ausgang :=
-  if !abgabestelleImInland && 14 ≤ fristTage then .besteht else .nichtGeregelt
+  if abgabestelleImInland then .nichtGeregelt else if 14 ≤ fristTage then .besteht else .ausgeschlossen
 
 /-- Kann das Gericht den Auftrag erteilen, nach OGH RS0129145? Im Anwendungsbereich des Unionsrechts nicht (`ausgeschlossen`); ist dessen Anwendbarkeit
     offen, ist es das Ergebnis auch, wenn nach dem Wortlaut etwas bestünde.
@@ -290,15 +308,15 @@ def auftragNachRechtsprechung (abgabestelleImInland : Bool) (fristTage : Nat) (u
   | a, _ => a
 
 /-- Das Ende der Frist zur Namhaftmachung: Zustellung des Auftrags plus die bestimmten Tage, bei Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag der
-    nächste andere Tag (`Regel.zpo126`, Annahme, siehe „Spannungen“).
+    nächste andere Tag (`Bevollmaechtigte34.tagesfristEnde`). § 126 Abs 1 nennt richterliche Fristen ausdrücklich; die vom Gericht bestimmte Frist fällt darunter.
     @key p98/abs1/satz1 (Frist) -/
-def befolgungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (fristTage : Nat) : Tag :=
-  Regel.zpo126.verschiebe k false (zustellungDesAuftrags + fristTage)
+abbrev befolgungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (fristTage : Nat) : Tag :=
+  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k zustellungDesAuftrags fristTage
 
 /-- Wurde dem Auftrag fristgerecht nachgekommen? Wenn der Zustellungsbevollmächtigte spätestens am Fristende namhaft gemacht wurde.
     @key p98/abs1/satz2 (fristgerecht) -/
 def fristgerechtBefolgt (k : Fristkalender) (zustellungDesAuftrags : Tag) (fristTage : Nat) (namhaftGemachtAm : Tag) : Bool :=
-  decide (namhaftGemachtAm ≤ befolgungsfristEnde k zustellungDesAuftrags fristTage)
+  AustrianLawLean.ZPO.VerfahrenshilfeFristlauf.rechtzeitig k zustellungDesAuftrags fristTage namhaftGemachtAm
 
 /-- Die Lage nach dem Auftrag. Alle Tatsachen sind Pflichtfelder. -/
 structure Lage98 where
@@ -346,13 +364,13 @@ theorem zustellungsbevollmaechtigter_beispiele :
     zustellungsbevollmaechtigterNach98 false = .ausgeschlossen ∧ zustellungsbevollmaechtigterNach98 true = .nichtGeregelt := by decide
 
 theorem auftragswortlaut_beispiele :
-    auftragWortlaut false 14 = .besteht ∧ auftragWortlaut false 13 = .nichtGeregelt ∧
+    auftragWortlaut false 14 = .besteht ∧ auftragWortlaut false 13 = .ausgeschlossen ∧
     auftragWortlaut true 14 = .nichtGeregelt ∧ auftragWortlaut false 30 = .besteht := by decide
 
 theorem unionsrecht_auftrag_beispiele :
     auftragNachRechtsprechung false 14 .ja = .ausgeschlossen ∧ auftragNachRechtsprechung false 14 .nein = .besteht ∧
     auftragNachRechtsprechung false 14 .offen = .offen ∧ auftragNachRechtsprechung true 14 .ja = .nichtGeregelt ∧
-    auftragNachRechtsprechung false 13 .ja = .nichtGeregelt := by decide
+    auftragNachRechtsprechung false 13 .ja = .ausgeschlossen := by decide
 
 /-- Beispiele: Zustellung am Montag, 7. 12. 2026 mit 14 Tagen endet am Montag, 21. 12.; mit 15 Tagen am Dienstag, 22. 12. Zustellung am Dienstag, 8. 12. (Feiertag) mit
     14 Tagen endet am Dienstag, 22. 12. Zustellung am Samstag, 12. 12. mit 14 Tagen ergibt Samstag, 26. 12. (Feiertag), das Ende ist Montag, 28. 12. -/
@@ -428,13 +446,13 @@ def ruhetag (t : Tag) : Bool :=
 
 /-- Ist für die Zustellung die Erlaubnis des Gerichts erforderlich? An einem Ruhetag oder zur Nachtzeit, sofern die Zustellung nicht durch die Post vollzogen wird.
     @key p100/abs3 -/
-def erlaubnisErforderlich (ruhetagOderNachtzeit : Bool) (durchPost : Bool) : Bool := ruhetagOderNachtzeit && !durchPost
+def erlaubnisErforderlich (t : Tag) (nachtzeit durchPost : Bool) : Bool := (ruhetag t || nachtzeit) && !durchPost
 
 /-- Ist die Zustellung ohne Erlaubnis ausgeschlossen? Wenn die Erlaubnis erforderlich ist und fehlt (`ausgeschlossen`); mit Erlaubnis sagt die Bestimmung
     nichts weiter (kein Umkehrschluss aus „nur“).
     @key p100/abs1/satz1 -/
-def zustellungOhneErlaubnis (ruhetagOderNachtzeit durchPost erlaubnis : Bool) : Ausgang :=
-  if erlaubnisErforderlich ruhetagOderNachtzeit durchPost && !erlaubnis then .ausgeschlossen else .nichtGeregelt
+def zustellungOhneErlaubnis (t : Tag) (nachtzeit durchPost erlaubnis : Bool) : Ausgang :=
+  if erlaubnisErforderlich t nachtzeit durchPost && !erlaubnis then .ausgeschlossen else .nichtGeregelt
 
 /-- Ist die Erlaubnis zu erteilen? Nur bei Dringlichkeit; ohne Dringlichkeit nicht (`ausgeschlossen`), mit ihr sagt Satz 2 nichts (`nichtGeregelt`), bei offener
     Dringlichkeit ist es `offen`.
@@ -463,9 +481,16 @@ theorem ruhetag_beispiele :
   decide +kernel
 
 theorem erlaubnis_beispiele :
-    erlaubnisErforderlich true false = true ∧ erlaubnisErforderlich true true = false ∧ erlaubnisErforderlich false false = false ∧
-    zustellungOhneErlaubnis true false false = .ausgeschlossen ∧ zustellungOhneErlaubnis true false true = .nichtGeregelt ∧
-    zustellungOhneErlaubnis true true false = .nichtGeregelt ∧ zustellungOhneErlaubnis false false false = .nichtGeregelt := by decide
+    -- Samstag, 12. 12. 2026 (Ruhetag); Montag, 7. 12. 2026 (Werktag)
+    erlaubnisErforderlich (tagNr 2026 12 12) false false = true ∧ erlaubnisErforderlich (tagNr 2026 12 12) false true = false ∧
+    erlaubnisErforderlich (tagNr 2026 12 7) false false = false ∧ erlaubnisErforderlich (tagNr 2026 12 7) true false = true ∧
+    erlaubnisErforderlich (tagNr 2026 12 7) true true = false ∧
+    zustellungOhneErlaubnis (tagNr 2026 12 12) false false false = .ausgeschlossen ∧
+    zustellungOhneErlaubnis (tagNr 2026 12 12) false false true = .nichtGeregelt ∧
+    zustellungOhneErlaubnis (tagNr 2026 12 12) false true false = .nichtGeregelt ∧
+    zustellungOhneErlaubnis (tagNr 2026 12 7) false false false = .nichtGeregelt ∧
+    zustellungOhneErlaubnis (tagNr 2026 12 7) true false false = .ausgeschlossen := by
+  decide +kernel
 
 theorem erlaubnisgrund_beispiele :
     erlaubnisZuErteilen .nein = .ausgeschlossen ∧ erlaubnisZuErteilen .ja = .nichtGeregelt ∧ erlaubnisZuErteilen .offen = .offen := by decide

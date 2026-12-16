@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Psychosoziale Prozessbegleitung im Zivilprozess (§ 73b ZPO)
@@ -32,21 +33,21 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73b (0 Tr
 * § 73b Abs 1 Satz 1 lässt die Prozessbegleitung „soweit“ erforderlich gelten (Teilumfang); das Modell kennt nur das Ganze oder nichts (`prozessbegleitungImZivilprozess`).
 * § 73b Abs 1 Satz 2 weist die Beurteilung der Opferschutzeinrichtung zu und sagt nicht, dass das Gericht sie nicht beurteilen darf (`beurteilungDurch`: `nichtGeregelt`).
 * § 73b Abs 2 Satz 4 gilt „soweit“ dem Gegner Kosten auferlegt oder von ihm in einem Vergleich übernommen wurden; ein Teilersatz nach Quote ist nicht modelliert.
-* § 73b Abs 2 Satz 5: „vier Wochen“ rechnet das Modell als 28 Tage mit Verschiebung nach `Regel.zpo126`; der Wortlaut sagt nicht ausdrücklich, ob § 126 Abs 2 auch für Fristen des Gerichts gilt.
+* § 73b Abs 2 Satz 5: „vier Wochen“ rechnet das Modell als 28 Tage mit Verschiebung nach `Regel.zpo126` (Baustein `Bevollmaechtigte34.tagesfristEnde`). § 126 Abs 1 nennt richterliche Fristen ausdrücklich; die Frist des § 73b Abs 2 Satz 5 ist allerdings eine an das Gericht gerichtete Ordnungsfrist, die Anwendung des § 126 Abs 2 auf sie ist eine Lesart (Annahme). Ist der Beschluss erst nach dem Fristende gefasst, ist offen, ob der Revisor noch die Beschlussfassung zu beantragen hat: nach dem Wortlaut (nicht innerhalb von vier Wochen gefasst) ja, nach dem Zweck ist ein Antrag gegenstandslos (`revisorMussBeantragen`: `Ausgang.offen`).
 
 ## Befunde
 
 * **Geltung im Zivilprozess (`zivilprozess_beispiele`, `fehlende_voraussetzung_nicht_offen`):** Die Prozessbegleitung gilt, wenn sie im Strafverfahren gewährt wurde, das Opfer es verlangt, der Gegner der Beschuldigte des Strafverfahrens ist, der sachliche Zusammenhang besteht und die Erforderlichkeit festgestellt ist. Fehlt eine feststehende Tatsache, ist das Ergebnis `nichtGeregelt`, auch wenn eine Wertung offen ist.
 * **Höchstbetrag (`hoechstbetrag_beispiele`, `gewaehrt_hoechstens_hoechstbetrag`):** 1 000 Euro, mit Verfahrenshilfe 1 400 Euro (in Cent 100 000 und 140 000); der gewährte Betrag ist der kleinere von Bedarf und Höchstbetrag.
 * **Teilnahme und Verständigung (`teilnahme_beispiele`):** Auf Wunsch darf der Prozessbegleiter zu Verhandlungen und Vernehmungen mit; das Gericht hat ihn von diesen Terminen zu verständigen.
-* **Ersatz und Frist (`ersatz_beispiele`, `frist_vier_wochen`, `revisor_beispiele`):** Der Gegner ist zum Ersatz zu verpflichten, wenn ihm die Kosten auferlegt wurden oder er sie in einem Vergleich übernommen hat; wird der Beschluss nicht binnen vier Wochen ab Rechtskraft gefasst, hat der Revisor die Beschlussfassung zu beantragen (Grenzfälle am Fristende und einen Tag danach).
+* **Ersatz und Frist (`ersatz_beispiele`, `frist_vier_wochen`, `revisor_beispiele`):** Der Gegner ist zum Ersatz zu verpflichten, wenn ihm die Kosten auferlegt wurden oder er sie in einem Vergleich übernommen hat; wird der Beschluss nicht binnen vier Wochen ab Rechtskraft gefasst, hat der Revisor die Beschlussfassung zu beantragen (Grenzfälle am Fristende und einen Tag danach; ein nach dem Fristende gefasster Beschluss lässt es `offen`).
 * **Monotonie:** `prozessbegleitungImZivilprozess_monoton` (Schnittstelle `Grundlagen.WertungSchnittstelle`).
 
 **Annahmen:** Die Beträge sind in Cent; der Bedarf an Prozessbegleitung ist Eingabe. Der sachliche Zusammenhang und die Erforderlichkeit sind Wertungen ohne Voreinstellung (die Opferschutzeinrichtung beurteilt sie, Satz 2). Zu § 73b wurde keine Rechtsprechung gefunden (0 Treffer, Justiz).
 
 ## Mutationstest
 
-`tools/mutiere.py`: 40 Mutanten, 37 gültig, 36 getötet, 1 überlebt, 3 ungültig. Sätze ohne brechenden Mutanten: keine (0 von 11); Definitionen ohne Killer: keine. Der Überlebende setzt in `beschlussfristEnde` `true` statt `false` als zweites Argument von `Regel.zpo126.verschiebe`; das Argument `karfreitagFrei` wirkt bei dieser Regel nicht (der Karfreitag steht im Wortlaut), der Mutant ist gleichwertig. Der Mutant `rechtskraft + 27` wird von `frist_vier_wochen` (Rechtskraft am Dienstag, 15. 12. 2026) getötet. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig auf `nichtGeregelt`) und von einem Satz des Moduls gebrochen: `beurteilungDurch` (bricht `beurteilung_zeugen_beispiele`), `verstaendigungPflicht` (bricht `teilnahme_beispiele`).
+`tools/mutiere.py`: 40 Mutanten, 36 gültig, 35 getötet, 1 überlebt, 4 ungültig. Sätze ohne brechenden Mutanten: keine (0 von 11); Definitionen ohne Killer: keine. Der Überlebende vertauscht in `beschlussfristEnde` die Argumente von `Bevollmaechtigte34.tagesfristEnde` (gleichwertig: die Argumente von `Bevollmaechtigte34.tagesfristEnde` gehen nur als Summe `ereignis + tage` ein (Addition kommutativ)). Von Hand mutiert und gebrochen: `beschlussfristEnde` (29 statt 28 Tage) bricht `frist_vier_wochen` und `revisor_beispiele`; `revisorMussBeantragen` (Beschluss nach dem Fristende gefasst: `besteht` statt `offen`) bricht `revisor_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig auf `nichtGeregelt`) und von einem Satz des Moduls gebrochen: `beurteilungDurch` (bricht `beurteilung_zeugen_beispiele`), `verstaendigungPflicht` (bricht `teilnahme_beispiele`).
 
 ## Nicht modelliert
 
@@ -200,16 +201,17 @@ def ersatzPflichtDesGegners (rechtskraeftigEntschieden kostenAuferlegt imVerglei
 /-- Das Ende der Vier-Wochen-Frist des Gerichts: Rechtskraft plus 28 Tage, bei Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag der nächste
     andere Tag (`Regel.zpo126`, Annahme, siehe „Spannungen“).
     @key p73b/abs2/satz5 (Frist) -/
-def beschlussfristEnde (k : Fristkalender) (rechtskraft : Tag) : Tag :=
-  Regel.zpo126.verschiebe k false (rechtskraft + 28)
+abbrev beschlussfristEnde (k : Fristkalender) (rechtskraft : Tag) : Tag :=
+  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k rechtskraft 28
 
 /-- Hat der Revisor die Beschlussfassung zu beantragen? Wenn der Beschluss nicht innerhalb von vier Wochen nach der Rechtskraft gefasst wurde, also
     nicht gefasst ist und die Frist (am Tag `heute`) abgelaufen ist; ein am Fristende gefasster Beschluss ist rechtzeitig. Vor dem Fristende oder bei
-    gefasstem Beschluss ist nichts geregelt.
+    gefasstem Beschluss ist nichts geregelt. Ist der Beschluss erst nach dem Fristende gefasst, ist `offen`, ob noch ein Antrag zu stellen ist (Wortlaut: ja;
+    Zweck: der Antrag ist gegenstandslos).
     @key p73b/abs2/satz5 -/
 def revisorMussBeantragen (k : Fristkalender) (rechtskraft heute : Tag) (beschlussGefasst : Option Tag) : Ausgang :=
   match beschlussGefasst with
-  | some t => if t ≤ beschlussfristEnde k rechtskraft then .nichtGeregelt else .besteht
+  | some t => if t ≤ beschlussfristEnde k rechtskraft then .nichtGeregelt else .offen
   | none => if beschlussfristEnde k rechtskraft < heute then .besteht else .nichtGeregelt
 
 /-- Steht dem Revisor der Rekurs gegen einen Beschluss nach § 73b zu? Ja (`besteht`) für einen Beschluss nach dieser Bestimmung; für andere
@@ -239,7 +241,7 @@ theorem revisor_beispiele :
     revisorMussBeantragen (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 4) none = .nichtGeregelt ∧
     revisorMussBeantragen (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 5) none = .besteht ∧
     revisorMussBeantragen (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 20) (some (tagNr 2027 1 4)) = .nichtGeregelt ∧
-    revisorMussBeantragen (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 20) (some (tagNr 2027 1 5)) = .besteht := by
+    revisorMussBeantragen (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 20) (some (tagNr 2027 1 5)) = .offen := by
   decide +kernel
 
 theorem rekurs_beispiele :

@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Verfahrenshilfe und Fristlauf (§ 73 ZPO)
@@ -26,8 +27,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73 (46 Tr
 * § 73, OGH **RS0036250** (`ECLI:AT:OGH0002:1990:RS0036250`, 7Ob515/90; 5Ob249/02g; 10Ob59/08m; 1Ob9/21m; 2021-01-28): »§ 73 Abs 2 ZPO zählt jene Fälle, in denen eine Frist durch den Antrag auf Bewilligung der Verfahrenshilfe einschließlich der Beigebung eines Rechtsanwaltes unterbrochen wird, keineswegs erschöpfend auf.« Die Aufzählung des Abs 2 ist nicht erschöpfend; das Modell zieht aus der Aufzählung keinen Umkehrschluss (`Frist.andere` ist `nichtGeregelt`).
 * § 73, OGH **RS0124261** (`ECLI:AT:OGH0002:2008:RS0124261`, 10Ob59/08m; 2008-09-23): »Eine sinngemäße Anwendung des § 73 Abs 2 ZPO ist für alle denkbaren Wiedereinsetzungsfälle geboten.« Sinngemäße Anwendung bei Wiedereinsetzung: nicht modelliert.
 * § 73, OGH **RS0123690** (`ECLI:AT:OGH0002:2008:RS0123690`, 1Ob97/08h; 2008-06-10): »Auch bei einer allenfalls missverständlichen Formulierung im Bestellungsbeschluss gilt die Bestellung eines Verfahrenshilfeanwalts grundsätzlich für das gesamte weitere Verfahren. Ein weiterer Verfahrenshilfeantrag führt zu keiner Fristunterbrechung, selbst wenn das Erstgericht die Verfahrenshilfe neuerlich bewilligt und ein anderer Verfahrenshelfer bestellt wird.« Modelliert in `weitererAntragNachBestellung` (Rechtsprechung); der Wortlaut des Abs 3 nennt nur den Antrag nach rechtskräftiger Versagung, siehe Spannungen.
-* § 73, OGH **RW0000380** (`ECLI:AT:OLG0009:2007:RW0000380`, 16R70/07t; 2007-05-03): »Im Fall einer Umbestellung des Verfahrenshelfers wirkt die Zustellung des Umbestellungsbescheides durch die Rechtsanwaltskammer an den neu bestellten Verfahrenshelfer fristauslösend, eine Zustellung durch das Gericht ist nicht erforderlich. Ebensowenig ist eine neuerliche Zustellung der fristauslösenden Gerichtsentscheidung an den neu bestellten Verfahrenshelfer vorzunehmen.« Umbestellung des Verfahrenshelfers: nicht modelliert (Wortlautfrage).
-* § 73, OGH **RW0000353** (`ECLI:AT:OLG0009:2006:RW0000353`, 8Rs96/06f; 2006-08-23): »Die Bestimmung des § 73 Abs 2 ZPO ist sinngemäß auch auf die Klagefrist des § 67 Abs 2 ASGG anzuwenden.« Klagefrist des § 67 Abs 2 ASGG: nicht modelliert.
+* § 73, OLG **RW0000380** (`ECLI:AT:OLG0009:2007:RW0000380`, 16R70/07t; 2007-05-03): »Im Fall einer Umbestellung des Verfahrenshelfers wirkt die Zustellung des Umbestellungsbescheides durch die Rechtsanwaltskammer an den neu bestellten Verfahrenshelfer fristauslösend, eine Zustellung durch das Gericht ist nicht erforderlich. Ebensowenig ist eine neuerliche Zustellung der fristauslösenden Gerichtsentscheidung an den neu bestellten Verfahrenshelfer vorzunehmen.« Umbestellung des Verfahrenshelfers: nicht modelliert (Wortlautfrage).
+* § 73, OLG **RW0000353** (`ECLI:AT:OLG0009:2006:RW0000353`, 8Rs96/06f; 2006-08-23): »Die Bestimmung des § 73 Abs 2 ZPO ist sinngemäß auch auf die Klagefrist des § 67 Abs 2 ASGG anzuwenden.« Klagefrist des § 67 Abs 2 ASGG: nicht modelliert.
 
 ## Spannungen
 
@@ -57,17 +58,17 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73 (46 Tr
 ## Befunde
 
 * **Der Antrag berechtigt zu nichts (`berechtigt_beispiele`):** Weder Einlassung noch Fortsetzung der Verhandlung darf verweigert, noch dürfen Fristerstreckung oder Verlegung begehrt werden; für ein anderes Begehren oder einen Antrag außerhalb des Titels sagt § 73 Abs 1 nichts.
-* **Fristbeginn (`fristbeginn_beispiele`, `fristbeginn_nie_vor_ereignis`):** Bei Antrag vor Ablauf der Frist beginnt sie frühestens mit der Zustellung des Bestellungsbescheids oder der Rechtskraft des Versagungsbeschlusses; solange nichts entschieden ist, steht der Beginn nicht fest. Das Fristende folgt `Regel.zpo126` (`frist_ende_montag`, `frist_ende_sonntag`, `rechtzeitig_grenzen`).
-* **Nur der erste Antrag unterbricht (`neuerlich_beispiele`, `frueherer_antrag_nicht_offen`):** Feststehend schlägt offen: Gab es schon einen Antrag, ist die Unterbrechung ausgeschlossen, auch wenn die Zulässigkeit offen ist.
-* **Monotonie:** `unterbrechungNachRechtsprechung_monoton` (Schnittstelle `Grundlagen.WertungSchnittstelle`).
+* **Fristbeginn (`fristbeginn_beispiele`, `fristbeginn_nie_vor_ereignis`):** Bei Antrag vor Ablauf der Frist beginnt sie frühestens mit der Zustellung des Bestellungsbescheids oder der Rechtskraft des Versagungsbeschlusses; solange nichts entschieden ist, steht der Beginn nicht fest. Das Fristende folgt § 126 Abs 2 (`Bevollmaechtigte34.tagesfristEnde`, `frist_ende_montag`, `frist_ende_sonntag`, `rechtzeitig_grenzen`).
+* **Nur der erste Antrag unterbricht (`neuerlich_beispiele`, `frueherer_antrag_nicht_offen`):** Hat ein früherer Antrag die Frist unterbrochen, ist die Unterbrechung ausgeschlossen, auch wenn die Zulässigkeit offen ist (feststehend schlägt offen). Ob ein früherer Antrag, der nicht unterbrochen hat (etwa weil er unzulässig war), den Anspruch auf Unterbrechung verbraucht, ist offen: Die Lesart „erster gestellter Antrag“ und die Lesart „erster wirksamer Antrag“ gehen auseinander; das Modell gibt dann `Ausgang.offen`, außer die Unterbrechung ist ohnehin ausgeschlossen.
+* **Monotonie:** `unterbrechungNachRechtsprechung_monoton`, `unterbrechungNachRechtsprechung_monoton_frueher` (Schnittstelle `Grundlagen.WertungSchnittstelle`).
 
 **Annahmen:**
 * Die Länge der Frist (Klagebeantwortung, Einspruch, Einwendungen, Widerspruch) ist Eingabe in Tagen; sie steht in anderen Vorschriften. Die Frist läuft ab dem Ereignis, der Ereignistag zählt nicht mit (wie `Auktorbenennung.erklaerungsfristEnde`).
-* Das Ende der Frist rechnet `Regel.zpo126` (§ 126 Abs 2 ZPO); der Karfreitag-Parameter ist dort ohne Einfluss.
+* Das Ende der Frist rechnet `Bevollmaechtigte34.tagesfristEnde` (Paket 2, § 126 Abs 2 ZPO; `Regel.zpo126`, der Karfreitag-Parameter ist dort ohne Einfluss). Der Beginn nach § 85 Abs 2 Satz 3 („beginnt … mit“) steht als `Fristbeginn.mit` neben dem „frühestens“ des § 73 Abs 2 (`Fristbeginn.alsBeginnMit`).
 
 ## Mutationstest
 
-`tools/mutiere.py`: 29 Mutanten, 22 gültig, 20 getötet, 2 überlebt, 7 ungültig. Sätze ohne brechenden Mutanten (2 von 13: `fristbeginn_nie_vor_ereignis`, `unterbrechungNachRechtsprechung_monoton`); Definitionen ohne Killer: keine. Die Überlebenden: `fristEnde` mit `true` statt `false` als zweitem Argument von `Regel.zpo126.verschiebe` (das Argument `karfreitagFrei` wirkt bei dieser Regel nicht, der Karfreitag steht im Wortlaut, `Grundlagen.Fristende`) und `rechtzeitig` mit vertauschten Argumenten von `fristEnde` (sie gehen nur als Summe `ereignis + tage` ein); beide Mutanten sind gleichwertig. Die beiden Sätze ohne brechenden Mutanten sind allgemeine Aussagen, die kein Mutant des Werkzeugs verletzt; von Hand mutiert und gebrochen: `fristbeginnWortlaut` (`t + 1` im Zweig `bestellt`) bricht `fristbeginn_nie_vor_ereignis` (und `fristbeginn_beispiele`), `unterbrechungNachRechtsprechung` (Zweig `offen` auf `besteht`) bricht `unterbrechungNachRechtsprechung_monoton` (und `unterbrechung_beispiele`).
+`tools/mutiere.py`: 35 Mutanten, 26 gültig, 25 getötet, 1 überlebt, 9 ungültig. Sätze ohne brechenden Mutanten (3 von 15): `frist_ende_montag` und `frist_ende_sonntag` prüfen den Baustein `Bevollmaechtigte34.tagesfristEnde` aus Paket 2, den kein Mutant dieses Moduls verändert; `unterbrechungNachRechtsprechung_monoton_frueher` ist von Hand gebrochen (siehe unten). Definitionen ohne Killer: keine. Der Überlebende vertauscht in `rechtzeitig` die Argumente von `Bevollmaechtigte34.tagesfristEnde` (gleichwertig: die Argumente von `Bevollmaechtigte34.tagesfristEnde` gehen nur als Summe `ereignis + tage` ein (Addition kommutativ)). Von Hand mutiert und gebrochen: `fristbeginnWortlaut` (`t + 1` im Zweig `bestellt`) bricht `fristbeginn_beispiele` und `fristbeginn_nie_vor_ereignis`; `fristbeginnNachEntscheidung` (Antrag nicht geprüft) bricht `fristbeginn_beispiele`; `Fristbeginn.alsBeginnMit` (keine Umwandlung in `mit`) bricht `beginn_mit_beispiele`; `unterbrechungNachRechtsprechung` (Zweig „früherer Antrag unbekannt“ auf `besteht`) bricht `unterbrechung_beispiele`, `unterbrechungNachRechtsprechung_monoton` und `unterbrechungNachRechtsprechung_monoton_frueher`, und (früherer Antrag `ja` auf `offen`) bricht `frueherer_antrag_nicht_offen` und `unterbrechungNachRechtsprechung_monoton_frueher`.
 
 ## Nicht modelliert
 
@@ -144,13 +145,24 @@ inductive Entscheidung where
 
 /-- Der Beginn der Frist. -/
 inductive Fristbeginn where
-  /-- Die Frist beginnt frühestens an diesem Tag (mit dem Ereignis; Neubeginn). -/
+  /-- Die Frist beginnt frühestens an diesem Tag (mit dem Ereignis; Neubeginn; so § 73 Abs 2 Satz 1: „beginnt … frühestens“). -/
   | fruehestensAn (tag : Tag)
+  /-- Die Frist beginnt mit diesem Tag (so § 85 Abs 2 Satz 3: „beginnt diese Frist mit“). -/
+  | mit (tag : Tag)
   /-- Der Beginn hängt von der noch ausstehenden Entscheidung ab. -/
   | nochNichtBestimmt
   /-- § 73 Abs 2 regelt den Fall nicht (kein Umkehrschluss). -/
   | nichtGeregelt
   deriving DecidableEq, Repr
+
+/-- Der Beginn nach der Entscheidung über die Beigebung, unabhängig von der Art der Frist: ohne Antrag vor Fristablauf nicht geregelt, sonst frühestens
+    mit der Zustellung des Bestellungsbescheides beziehungsweise der Rechtskraft des Versagungsbeschlusses; solange nichts entschieden ist, steht er nicht fest. -/
+def fristbeginnNachEntscheidung (antragVorFristablauf : Bool) (e : Entscheidung) : Fristbeginn :=
+  if !antragVorFristablauf then .nichtGeregelt
+  else match e with
+    | .ausstehend => .nochNichtBestimmt
+    | .bestellt t => .fruehestensAn t
+    | .versagt t => .fruehestensAn t
 
 /-- Wann beginnt die Frist nach dem Wortlaut von § 73 Abs 2 Satz 1? Nur wenn die Partei den Antrag vor Ablauf der Frist gestellt hat und es
     sich um eine der genannten Fristen handelt: frühestens mit der Zustellung des Bestellungsbescheides beziehungsweise der Rechtskraft des
@@ -158,11 +170,7 @@ inductive Fristbeginn where
     ist nicht geregelt.
     @key p73/abs2/satz1 -/
 def fristbeginnWortlaut (f : Frist) (antragVorFristablauf : Bool) (e : Entscheidung) : Fristbeginn :=
-  if f = .andere || !antragVorFristablauf then .nichtGeregelt
-  else match e with
-    | .ausstehend => .nochNichtBestimmt
-    | .bestellt t => .fruehestensAn t
-    | .versagt t => .fruehestensAn t
+  if f = .andere then .nichtGeregelt else fristbeginnNachEntscheidung antragVorFristablauf e
 
 /-- Wer stellt den Bestellungsbescheid zu? Das Gericht (§ 73 Abs 2 Satz 2); für eine andere Stelle sagt der Satz nichts (`nichtGeregelt`, kein
     Umkehrschluss).
@@ -170,15 +178,17 @@ def fristbeginnWortlaut (f : Frist) (antragVorFristablauf : Bool) (e : Entscheid
 def zustellungDesBescheids (durchGericht : Bool) : Ausgang :=
   if durchGericht then .besteht else .nichtGeregelt
 
-/-- Das Ende der Frist: Ereignis plus `tage` Tage, bei Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag der nächste andere Tag
-    (`Regel.zpo126`). Der Tag des Ereignisses zählt nicht mit.
+/-- Ist eine Handlung am Tag `eingang` noch rechtzeitig, wenn die Frist am Tag `ereignis` begann und `tage` Tage dauert? Das Ende rechnet der Baustein
+    `Bevollmaechtigte34.tagesfristEnde` (Ereignis plus `tage` Tage, der Ereignistag zählt nicht mit; bei Ende an einem Samstag, Sonntag, Feiertag oder
+    Karfreitag der nächste andere Tag, `Regel.zpo126`). Diese Prüfung verwenden auch die anderen Module dieses Pakets.
     @key p73/abs2/satz1 (Fristende) -/
-def fristEnde (k : Fristkalender) (ereignis : Tag) (tage : Nat) : Tag :=
-  Regel.zpo126.verschiebe k false (ereignis + tage)
-
-/-- Ist eine Handlung am Tag `eingang` noch rechtzeitig, wenn die Frist am Tag `ereignis` begann? -/
 def rechtzeitig (k : Fristkalender) (ereignis : Tag) (tage : Nat) (eingang : Tag) : Bool :=
-  decide (eingang ≤ fristEnde k ereignis tage)
+  decide (eingang ≤ AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k ereignis tage)
+
+/-- Die Frist beginnt nach § 85 Abs 2 Satz 3 mit dem Ereignis (nicht „frühestens“): aus `fruehestensAn` wird `mit`; die übrigen Ausgänge bleiben. -/
+def Fristbeginn.alsBeginnMit : Fristbeginn → Fristbeginn
+  | .fruehestensAn t => .mit t
+  | b => b
 
 theorem fristbeginn_beispiele :
     fristbeginnWortlaut .klagebeantwortung true (.bestellt (tagNr 2026 12 7)) = .fruehestensAn (tagNr 2026 12 7) ∧
@@ -195,19 +205,22 @@ theorem fristbeginn_nie_vor_ereignis (f : Frist) (v : Bool) (e : Entscheidung) (
   unfold fristbeginnWortlaut at h
   split at h
   · cases h
-  · cases e <;> simp_all
+  · unfold fristbeginnNachEntscheidung at h
+    split at h
+    · cases h
+    · cases e <;> simp_all
 
 theorem zustellung_bescheid_beispiele :
     zustellungDesBescheids true = .besteht ∧ zustellungDesBescheids false = .nichtGeregelt := by decide
 
 /-- Beispiel: Bescheid am Montag, 7. 12. 2026 zugestellt, Frist 28 Tage: Ende Montag, 4. 1. 2027. -/
 theorem frist_ende_montag :
-    fristEnde (argKalender .offen) (tagNr 2026 12 7) 28 = tagNr 2027 1 4 := by
+    AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde (argKalender .offen) (tagNr 2026 12 7) 28 = tagNr 2027 1 4 := by
   decide +kernel
 
 /-- Beispiel: Rechtskraft am Sonntag, 6. 12. 2026: 28 Tage später ist Sonntag, 3. 1. 2027; das Ende rückt auf Montag, 4. 1. 2027. -/
 theorem frist_ende_sonntag :
-    fristEnde (argKalender .offen) (tagNr 2026 12 6) 28 = tagNr 2027 1 4 := by
+    AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde (argKalender .offen) (tagNr 2026 12 6) 28 = tagNr 2027 1 4 := by
   decide +kernel
 
 /-- Grenzfälle der Rechtzeitigkeit: am Fristende noch, einen Tag danach nicht mehr. -/
@@ -233,47 +246,68 @@ def weitererAntragNachBestellung (nachBestellung : Bool) : Ausgang :=
 
 /-- Unterbricht ein Antrag die Frist nach der Rechtsprechung? Nur für die genannten Fristen und einen Antrag vor Ablauf der Frist; nur der
     erste Antrag derselben Frist (OGH RS0130674, § 73 Abs 3), ein unzulässiger unterbricht nicht (OGH RS0123515). Ob der Antrag zulässig
-    ist, ist eine Wertung (Eingabe).
+    ist, ist eine Wertung (Eingabe). Gab es einen früheren Antrag derselben Frist, der unterbrochen hat, ist die Unterbrechung ausgeschlossen. Hat
+    der frühere Antrag nicht unterbrochen (etwa weil er unzulässig war) oder ist das offen, sagt keiner der Rechtssätze, ob „der erste“ der
+    zuerst gestellte oder der erste wirksame Antrag ist: Nach der ersten Lesart ist die Unterbrechung ausgeschlossen, nach der zweiten gilt die
+    Zulässigkeit des späteren Antrags; stimmen beide überein (ausgeschlossen), steht es fest, sonst `offen`.
     @key p73/abs2/satz1 (Rechtsprechung) -/
-def unterbrechungNachRechtsprechung (f : Frist) (antragVorFristablauf frueherAntragDerselbenFrist : Bool) (zulaessig : Wertung) : Ausgang :=
+def unterbrechungNachRechtsprechung (f : Frist) (antragVorFristablauf frueherAntragGestellt : Bool)
+    (frueherAntragHatUnterbrochen zulaessig : Wertung) : Ausgang :=
   if f = .andere || !antragVorFristablauf then .nichtGeregelt
-  else if frueherAntragDerselbenFrist then .ausgeschlossen
-  else match zulaessig with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+  else
+    let ohneFrueheren : Ausgang := match zulaessig with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
+    if !frueherAntragGestellt then ohneFrueheren
+    else match frueherAntragHatUnterbrochen with
+      | .ja => .ausgeschlossen
+      | _ => if ohneFrueheren = .ausgeschlossen then .ausgeschlossen else .offen
 
 theorem neuerlich_beispiele :
     neuerlicherAntrag true true = .ausgeschlossen ∧ neuerlicherAntrag false true = .nichtGeregelt ∧
     neuerlicherAntrag true false = .nichtGeregelt ∧ neuerlicherAntrag false false = .nichtGeregelt := by decide
 
 theorem unterbrechung_beispiele :
-    unterbrechungNachRechtsprechung .klagebeantwortung true false .ja = .besteht ∧
-    unterbrechungNachRechtsprechung .klagebeantwortung true false .nein = .ausgeschlossen ∧
-    unterbrechungNachRechtsprechung .klagebeantwortung true false .offen = .offen ∧
-    unterbrechungNachRechtsprechung .klagebeantwortung true true .ja = .ausgeschlossen ∧
-    unterbrechungNachRechtsprechung .andere true false .ja = .nichtGeregelt ∧
-    unterbrechungNachRechtsprechung .klagebeantwortung false false .ja = .nichtGeregelt := by decide
+    unterbrechungNachRechtsprechung .klagebeantwortung true false .nein .ja = .besteht ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung true false .nein .nein = .ausgeschlossen ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung true false .nein .offen = .offen ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung true true .ja .ja = .ausgeschlossen ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung true true .nein .ja = .offen ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung true true .nein .nein = .ausgeschlossen ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung true true .offen .ja = .offen ∧
+    unterbrechungNachRechtsprechung .andere true false .nein .ja = .nichtGeregelt ∧
+    unterbrechungNachRechtsprechung .klagebeantwortung false false .nein .ja = .nichtGeregelt := by decide
 
-/-- Feststehend schlägt offen: Gab es schon einen Antrag derselben Frist, ist die Unterbrechung ausgeschlossen, auch wenn die Zulässigkeit
-    offen ist. -/
+/-- Feststehend schlägt offen: Gab es schon einen Antrag derselben Frist, der unterbrochen hat, ist die Unterbrechung ausgeschlossen, auch wenn die
+    Zulässigkeit offen ist. -/
 theorem frueherer_antrag_nicht_offen (f : Frist) (hf : f ≠ .andere) (z : Wertung) :
-    unterbrechungNachRechtsprechung f true true z = .ausgeschlossen := by
+    unterbrechungNachRechtsprechung f true true .ja z = .ausgeschlossen := by
   cases f <;> simp_all [unterbrechungNachRechtsprechung]
 
 /-- Beispiel zur Spannung: Bei einem unzulässigen Antrag unterbricht der Wortlaut (er unterscheidet nicht) und die Rechtsprechung nicht. -/
 theorem unzulaessig_wortlaut_und_rechtsprechung :
     fristbeginnWortlaut .klagebeantwortung true (.bestellt (tagNr 2026 12 7)) = .fruehestensAn (tagNr 2026 12 7) ∧
-    unterbrechungNachRechtsprechung .klagebeantwortung true false .nein = .ausgeschlossen := by decide
+    unterbrechungNachRechtsprechung .klagebeantwortung true false .nein .nein = .ausgeschlossen := by decide
 
 /-- Beispiel zur Spannung: Nach der Bestellung sagt der Wortlaut des Abs 3 nichts, die Rechtsprechung verneint die Unterbrechung. -/
 theorem nach_bestellung_wortlaut_und_rechtsprechung :
     neuerlicherAntrag false true = .nichtGeregelt ∧ weitererAntragNachBestellung true = .ausgeschlossen := by decide
 
-theorem unterbrechungNachRechtsprechung_monoton (f : Frist) (a b : Bool) :
-    Monoton (fun w : Wertung => unterbrechungNachRechtsprechung f a b w) := by
+theorem unterbrechungNachRechtsprechung_monoton (f : Frist) (a b : Bool) (u : Wertung) :
+    Monoton (fun w : Wertung => unterbrechungNachRechtsprechung f a b u w) := by
   intro x y h
-  cases f <;> cases a <;> cases b <;> cases x <;> cases y <;>
+  cases f <;> cases a <;> cases b <;> cases u <;> cases x <;> cases y <;>
     simp_all [Verfeinerbar.Verfeinert, Wertung.Verfeinert, unterbrechungNachRechtsprechung]
+
+theorem unterbrechungNachRechtsprechung_monoton_frueher (f : Frist) (a b : Bool) (z : Wertung) :
+    Monoton (fun w : Wertung => unterbrechungNachRechtsprechung f a b w z) := by
+  intro x y h
+  cases f <;> cases a <;> cases b <;> cases z <;> cases x <;> cases y <;>
+    simp_all [Verfeinerbar.Verfeinert, Wertung.Verfeinert, unterbrechungNachRechtsprechung]
+
+theorem beginn_mit_beispiele :
+    (Fristbeginn.fruehestensAn 5).alsBeginnMit = .mit 5 ∧ Fristbeginn.nochNichtBestimmt.alsBeginnMit = .nochNichtBestimmt ∧
+    Fristbeginn.nichtGeregelt.alsBeginnMit = .nichtGeregelt := by decide
 
 end AustrianLawLean.ZPO.VerfahrenshilfeFristlauf

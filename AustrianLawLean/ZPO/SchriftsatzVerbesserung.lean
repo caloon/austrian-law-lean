@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.SchriftsatzInhalt
 import AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -55,10 +56,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (3 Tre
 * § 81, OGH **RS0005329** (`ECLI:AT:OGH0002:1976:RS0005329`, 4Ob355/76; 1976-07-29): »Im Provisorialverfahren muß der Schriftsatz, mit dem Urkunden vorgelegt werden, dem Gegner nicht zugestellt werden. Vorgelegte Urkunden müssen auch nicht mit den Parteien erörtert werden.« Provisorialverfahren (einstweilige Verfügung): nicht modelliert.
 * § 82, OGH **RS0121004** (`ECLI:AT:OGH0002:2006:RS0121004`, 3Ob142/06p; 1Ob80/18y; 2Ob117/25g; 2025-09-18): »Der Normzweck des §82 ZPO ist die Gewährleistung der Information des Prozessgegners, nicht dagegen die Sicherung der Beweisführung gegenüber dem Gericht (so schon 4Ob44/05g). Die Nichtbefolgung eines Auftrags gemäß §82ZPO ist im Prozess mit keiner unmittelbaren Sanktion verknüpft.« Normzweck von § 82 ZPO (Information des Gegners) und fehlende unmittelbare Sanktion: nicht modelliert.
 * § 82, OGH **RS0036534** (`ECLI:AT:OGH0002:1991:RS0036534`, 5Ob131/91; 5Ob130/91; 5Ob122/91; 4Ob44/05g; 1Ob80/18y; 2Ob117/25g; 2025-09-18): »Die Abweisung eines Antrages nach § 82 Abs 1 ZPO ist mit (abgesondertem) Rekurs anfechtbar.« Die Abweisung eines Antrags nach § 82 Abs 1 ist mit abgesondertem Rekurs anfechtbar; modelliert in `rechtsmittelNachRS0036534`, siehe Spannungen.
-* § 82, OGH **RW0000912** (`ECLI:AT:OLG0009:2018:RW0000912`, 129R63/18k; 2018-07-16): »§82 ZPO ist analog auf Augenscheinsgegenstände anzuwenden, auf welche eine Prozesspartei in einem Schriftsatz Bezug genommen hat, wenn sich die Augenscheinsgegenstände (wie hier: Lichtbilder) zur Vorlage bei Gericht eignen.« Analoge Anwendung auf Augenscheinsgegenstände: nicht modelliert.
+* § 82, OLG **RW0000912** (`ECLI:AT:OLG0009:2018:RW0000912`, 129R63/18k; 2018-07-16): »§82 ZPO ist analog auf Augenscheinsgegenstände anzuwenden, auf welche eine Prozesspartei in einem Schriftsatz Bezug genommen hat, wenn sich die Augenscheinsgegenstände (wie hier: Lichtbilder) zur Vorlage bei Gericht eignen.« Analoge Anwendung auf Augenscheinsgegenstände: nicht modelliert.
 * § 82, OGH **RS0036577** (`ECLI:AT:OGH0002:1925:RS0036577`, 1Ob953/25; 1Ob80/18y; 2018-05-29): »Gegen den über einen Antrag nach § 82 Abs 1 ZPO ergehenden Beschluß findet ein Rechtsmittel nicht statt.« Gegen den Beschluss über einen Antrag nach § 82 Abs 1 findet ein Rechtsmittel nicht statt; modelliert in `rechtsmittelNachRS0036577`, siehe Spannungen.
 * § 82, OGH **RS0121003** (`ECLI:AT:OGH0002:2006:RS0121003`, 3Ob142/06p; 3Ob143/06k; 2006-07-26): »Ein Beschluss, mit dem der Streitrichter einem Antrag auf Urkundenvorlage gemäß §82 ZPO stattgab, ist kein Exekutionstitel nach § 1 Z1 EO.« Der Vorlagebeschluss ist kein Exekutionstitel: nicht modelliert.
-* § 82, OGH **RW0000030** (`ECLI:AT:OLG0009:1995:RW0000030`, 4R141/95; 1995-08-18): »Der Beschluss des Gerichtes, mit dem der Partei eine weitergehende Vorlage von Urkunden, als derjenigen, auf die sie sich ausdrücklich berufen hat, aufgetragen wird, ist grundsätzlich anfechtbar.« Beschluss über weitergehende Vorlage von Urkunden grundsätzlich anfechtbar: nicht modelliert (nur Ergänzung zur Spannung zu § 82).
+* § 82, OLG **RW0000030** (`ECLI:AT:OLG0009:1995:RW0000030`, 4R141/95; 1995-08-18): »Der Beschluss des Gerichtes, mit dem der Partei eine weitergehende Vorlage von Urkunden, als derjenigen, auf die sie sich ausdrücklich berufen hat, aufgetragen wird, ist grundsätzlich anfechtbar.« Beschluss über weitergehende Vorlage von Urkunden grundsätzlich anfechtbar: nicht modelliert (nur Ergänzung zur Spannung zu § 82).
 * § 84, OGH **RS0036324** (`ECLI:AT:OGH0002:1959:RS0036324`, 1Ob292/59 (1Ob305/59); 1Ob229/62 (1Ob245/62); 8Ob67/66; 1Ob206/66 (1Ob265/66); 6Ob326/68; 1Ob57/71; 5Ob112/73; 5Ob91/73; 6Ob157/73; 4Ob65/73; 5Ob140/73; 1Ob170/73; 1Ob169/73; 1Ob61/74 (1Ob62/74; 1Ob63/74); 4Ob31/74 (4Ob47/74); 8Ob188/74; 1Ob197/74; 5Ob109/75; 1Ob185/75; 7Ob150/75; 2Ob507/76; 3Ob79/76; 1Ob1/78 (1Ob2/78); 1Ob712/80; 1Ob707/82; 6Ob590/83; 2Ob502/85; 8Ob637/88; 7Ob669/88; 9ObA50/89; 10ObS82/91; 4Ob529/91 (4Ob1550/91); 6Ob645/91; 4Ob508/94; 3Ob213/99s; 9ObA255/99m; 7Ob291/00w; 9ObA294/00a; 3Ob28/02t; 3Ob69/02x; 3Ob183/02m; 1Ob6/03v; 1Ob117/03t; 3Ob253/03g; 7Ob120/04k; 8Ob136/05s; 2Ob8/06z; 8Ob136/08w; 7Ob49/10x; 5Ob145/09y; 8ObS8/10z; 4Ob44/12t; 10ObS91/12y; 2Ob138/12a; 9ObA35/13g (9ObA36/13d); 4Ob77/14y; 9ObA113/14d; 3Ob52/15s; 9ObA44/15h; 8ObA10/15a; 1Ob179/15b; 5Ob205/15f; 3Ob164/15m; 10ObS20/16p; 10ObS66/16b; 9Ob22/16z; 10Ob66/16b; 6Ob195/16v; 6Ob1/17s; 3Ob18/17v; 4Ob233/16t; 7Ob93/17b; 8Ob69/17f; 6Ob221/17v; 7Ob64/18i; 9Ob39/18b; 7Ob112/18y; 8Ob169/18p; 8Ob56/19x; 1Ob140/19y; 2Ob39/20d; 7Ob13/21v; 3Ob146/21y; 10ObS48/22i; 10ObS54/22x; 5Ob146/22i; 9ObA132/22k; 2Ob67/23a; 1Ob63/23f; 3Ob67/23h; 8Ob72/23f; 17Ob4/24y; 7Ob132/24y; 10ObS16/26i; 2Ob11/26w; 10ObS12/26a; 16Ok4/26p; 8Ob45/26i; 9Ob44/26z; 6Ob161/25g; 10ObS89/26z; 2026-10-19): »Das Vergreifen in der Entscheidungsform beeinflusst weder die Zulässigkeit noch die Behandlung des Rechtsmittels. Haben die Untergerichte mit konformen Urteilen (statt getrennt nach Urteil und Beschluss) die Klage zum Teil abgewiesen, zum anderen Teil aber zurückgewiesen, und übersteigt der sachlich beschiedene Teil des Klagsanspruchs nicht die Revisionsgrenze, so ist ein weiterer Rechtszug jedenfalls ausgeschlossen.« Vergreifen in der Entscheidungsform: für § 84 ohne Rechenschritt, nicht modelliert.
 * § 84, OGH **RS0036258** (`ECLI:AT:OGH0002:1973:RS0036258`, 5Ob91/73; 7Ob182/73; 4Ob552/75; 3Ob73/75; 6Ob72/75 (6Ob73/75); 2Ob206/75; 3Ob83/75 (3Ob164/75); 5Ob195/75; 1Ob210/75 (1Ob211/75); 7Ob255/75 (7Ob256/75); 1Ob620/76; 6Ob517/77; 7Ob532/77 (7Ob533/77); 2Ob267/77 (2Ob268/77); 3Ob127/78; 1Ob710/78; 8Ob192/78; 2Ob222/78; 6Ob581/79; 1Ob660/79; 2Ob149/80; 6Ob811/81; 8Ob529/81; 7Ob808/81; 5Ob652/82; 2Ob168/82; 1Ob756/82; 2Ob262/82; 1Ob584/83; 2Ob603/82 (2Ob604/82); 1Ob41/87; 3Ob1557/92 (3Ob1558/92; 3Ob1582/92; 3Ob1583/92); 1Ob117/03t; 9Ob36/04s; 7Ob120/04d; 9Ob47/05k; 7Ob277/05v; 4Ob50/06s; 4Ob5/07z; 16Ok5/07; 8Ob33/08y; 9Ob45/08w; 2Ob140/08i; 3Ob33/09p; 6Ob19/09a; 6Ob227/09i; 6Ob61/09b; 7Ob49/10x; 5Ob195/10b; 3Ob177/10s; 5Ob94/11a; 1Ob9/11x; 5Ob28/12x; 1Ob63/12i; 7Ob145/12t; 4Ob9/13x; 5Ob156/13x; 2Ob173/12y; 2Ob142/13s; 1Ob198/13v; 2Ob53/13b; 4Ob88/14s; 3Ob73/14b; 2Ob8/14m; 1Ob151/14h; 2Ob143/14i; 5Ob109/14m; 6Ob211/14v; 10ObS65/15d; 8Ob107/15s; 4Ob161/15b; 1Ob28/16y; 6Ob63/16g; 6Ob158/16b; 9Ob12/17f; 4Ob9/18d; 6Ob77/18v (6Ob78/18s); 7Ob81/18i; 7Ob112/18y; 9Ob73/18b; 4Ob188/19d; 2Ob151/19y; 9Ob75/19y; 2Ob90/20d; 6Ob71/20i (6Ob189/20t); 4Ob22/21w; 2Ob153/21w; 4Ob162/21h; 8Ob87/22k; 4Ob186/21p; 1Ob46/23f; 5Ob121/23i; 4Ob125/23w; 6Ob218/23m; 8Ob29/24h; 5Ob86/24v; 2Ob162/24y; 10Ob9/25h; 7Ob61/25h; 4Ob187/24i; 4Ob90/25a; 1Ob90/25d; 3Ob138/25b; 1Ob161/25w; 5Ob147/25s; 1Ob74/26b; 7Ob101/26t; 5Ob72/26p; 2026-10-01): »Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise.« Unrichtige Benennung eines Rechtsmittels unerheblich; entspricht § 84 Abs 2 Satz 3 (`benennungUnerheblich`), kein eigener Satz.
 * § 84, OGH **RS0036385** (`ECLI:AT:OGH0002:1965:RS0036385`, 3Ob54/65; 8Ob313/65; 8Ob72/66; 8Ob132/66; 5Ob226/70; 5Ob147/71; 7Ob207/71; 8Ob145/74; 6Ob678/83; 3Ob167/83; 5Ob587/85; 3Ob74/87; 4Ob574/87; 6Ob547/88; 3Ob1019/88; 8Ob527/89; 3Ob571/90; 3Ob562/91 (3Ob563/91); 3Ob110/91 (3Ob111/91; 3Ob112/91); 7Ob503/92; 7Ob502/92; 5Ob1586/92 (5Ob1587/92); 7Ob623/92; 8Ob1672/92; 8Ob1524/93; 7Ob1549/94; 8Ob528/94; 8Ob527/94; 1Ob589/95; 5Ob427/97y; 10ObS376/98m; 2Ob204/01s; 7Ob198/01w; 1Ob196/04m; 10Ob66/05m; 3Ob304/05k; 3Ob185/06m; 6Ob67/07g; 1Ob94/09v; 3Ob185/09s; 8Ob104/09s; 1Ob211/09z; 9ObA118/09g; 8Ob35/10w; 1Ob167/10f; 3Ob11/11f; 8Ob36/11v; 1Ob78/11v; 1Ob50/11a; 8Ob49/11f; 3Ob137/11k; 1Ob197/11v; 8Ob90/11k; 1Ob28/12t; 2Ob201/15w; 8Nc36/16k; 7Ob50/17d; 1Ob193/17i; 5Ob129/18h; 3Ob26/19y (3Ob36/19v); 3Ob14/20k (3Ob15/20g); 6Ob181/20s; 5Ob51/21t; 10ObS126/23m; 1Ob96/25m; 8Ob97/25k; 3Ob135/26p; 2026-09-29): »Wenn der Rechtsmittelwerber trotz wiederholt gegebener Rechtsbelehrungen die Formvorschrift des § 467 Z 5 ZPO absichtlich verletzt (um Rechtsanwaltskosten zu sparen), dann steht in klarer und eindeutiger Weise fest, dass die Vorschriften der §§ 84, 85 ZPO nur missbraucht werden sollen. Das mangelhafte Rechtsmittel ist ohne Gewährung einer Frist gemäß § 85 Abs 2 ZPO zurückzuweisen.« Absichtlicher Formfehler: die Verbesserung ist zu verweigern; modelliert in `verbesserungAnzuordnenNachRechtsprechung`, siehe Spannungen.
@@ -104,10 +105,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (3 Tre
 * § 82 Abs 1 Satz 1 verlangt die Übersendung von Abschriften, „wenn die Herstellung von Abschriften nicht zumutbar ist“, sonst in Urschrift zu hinterlegen; ob die Herstellung zumutbar ist, ist eine Wertung (`erfuellung`: `offen`).
 * § 82 Abs 2 Satz 1 nennt „erweislich dringend“; das ist eine Wertung (`abkuerzungMoeglich`).
 * § 83 Abs 2 Satz 2 und 3 verweisen auf „§. 82, Absatz 2“; das Modell liest das als Verweis auf § 82 Abs 2 (die Zählung der Sätze trennt den Verweis, `Beschluss.rueckgabe`: `rechtsmittelWortlaut` ist `ausgeschlossen`). Ob mit der Verweisung auch die Abkürzung der Frist gemeint ist, sagt der Wortlaut nicht.
-* § 84 Abs 2a sagt, das Gericht habe die Unterschrift „nur dann“ von Amts wegen zu prüfen, wenn es Bedenken hat; das Modell gibt ohne Bedenken `nichtGeregelt` (kein Umkehrschluss aus „nur dann“).
-* § 84 Abs 2 Satz 1 nennt „insbesondere“ die §§ 75 und 77; die Mängel aus § 76 und § 78 sind nicht genannt und bleiben `nichtGeregelt` (die Aufzählung ist nicht abschließend).
-* § 85 Abs 2 Satz 1 verlangt eine „neuerliche Frist“, nennt aber keine Länge; sie ist Eingabe. Das Ende rechnet das Modell nach `Regel.zpo126`.
-* § 85 Abs 1 sagt, die Partei „kann“ vorgeladen oder ihr kann der Auftrag erteilt werden; das Modell zieht daraus keinen Umkehrschluss (`vorladungOderAuftrag`).
+* § 84 Abs 2a sagt, das Gericht habe die Unterschrift „nur dann“ von Amts wegen zu prüfen, wenn es Bedenken hat; das Modell gibt ohne Bedenken `Ausgang.ausgeschlossen` (`SchriftsatzVerbesserung.unterschriftPruefenVonAmtsWegen`): „nur dann“ nennt die Bedingung abschließend, mit Bedenken `Ausgang.besteht`.
+* § 84 Abs 2 Satz 2 nennt „insbesondere“ die §§ 75 und 77; die Mängel aus § 75 und § 77 (`Mangel.urkundenvorlageUngenuegend`) sind Formgebrechen (`Ausgang.besteht`), die aus § 76 und § 78 sind nicht genannt und bleiben `Ausgang.nichtGeregelt` (die Aufzählung ist nicht abschließend; bei § 78 Abs 3 ist offen, ob die Unzulässigkeit ein verbesserungsfähiger Mangel ist).
+* § 85 Abs 2 Satz 1 verlangt eine „neuerliche Frist“, nennt aber keine Länge; sie ist Eingabe. Das Ende rechnet das Modell mit `Bevollmaechtigte34.tagesfristEnde` (§ 126 Abs 2).
+* § 85 Abs 1 sagt, die Partei „kann“ vorgeladen oder ihr kann der Auftrag erteilt werden; das Modell zieht daraus keinen Umkehrschluss (`SchriftsatzVerbesserung.vorladungOderAuftrag`); ist das Formgebrechen selbst offen, bleibt der Ausgang offen (ebenso `SchriftsatzVerbesserung.verbesserungAnzuordnenWortlaut`).
+* § 85 Abs 2 Satz 3 sagt „beginnt diese Frist mit“; das Modell führt den Beginn als `Fristbeginn.mit` (nicht „frühestens“ wie § 73 Abs 2) und rechnet ihn über `VerfahrenshilfeFristlauf.fristbeginnNachEntscheidung`.
+* § 82 Abs 1 Satz 2 und § 85 Abs 2 Satz 1: Tagesfristen rechnet das Modell mit `Bevollmaechtigte34.tagesfristEnde` aus Paket 2. § 126 Abs 2 gilt für gesetzliche und richterliche Fristen; die vereinbarte Frist des § 83 Abs 2 (`SchriftsatzVerbesserung.rueckgabefristEnde`) bleibt unverschoben (`SchriftsatzVerbesserung.rueckgabe_vereinbarte_frist_unverschoben`).
 
 ## Befunde
 
@@ -123,7 +126,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (3 Tre
 
 ## Mutationstest
 
-`tools/mutiere.py`: 109 Mutanten, 101 gültig, 94 getötet, 7 überlebt, 8 ungültig. Sätze ohne brechenden Mutanten (2 von 22: `erfuellung_monoton`, `formgebrechen_beispiele`); Definitionen ohne Killer: keine. Die sieben Überlebenden sind gleichwertig: `uebersendungsfristEnde`, `einsichtsfristEnde`, `rueckgabefristEnde` und `neueFristEnde` setzen `true` statt `false` als zweites Argument von `Regel.zpo126.verschiebe` (das Argument `karfreitagFrei` wirkt bei dieser Regel nicht); `einsichtRechtzeitig` ersetzt `einsichtsfristEnde` durch `uebersendungsfristEnde` (beide sind dieselbe Rechnung, drei Tage mit `Regel.zpo126`); `rechtsmittelGegen` vertauscht die Argumente von `kombiniere` (`kombiniere_kommutativ` zeigt die Kommutativität); `neuerlicherAntragImVerbesserungsverfahren` vertauscht die Argumente einer Und-Verknüpfung. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `mangelProtokollarisch` (`[]`, bricht `protokoll_beispiele`), `rechtsmittelWortlaut` und `rechtsmittelNachRS0036577` (brechen `rechtsmittel_beispiele`), `rechtsmittelNachRS0036534` und `kombiniere` (brechen `abweisung_offen`), `sofortVollstreckbar` (bricht `rueckgabe_beispiele`), `istFormgebrechen` (bricht `formgebrechen_beispiele`). `erfuellung` mit dem Zweig `offen` auf `abschriftenUebersenden` bricht `erfuellung_monoton` (und `erfuellung_beispiele`).
+`tools/mutiere.py`: 105 Mutanten, 95 gültig, 89 getötet, 6 überlebt, 10 ungültig. Sätze ohne brechenden Mutanten (4 von 25: `erfuellung_monoton`, `kombiniere_kommutativ`, `formgebrechen_beispiele`, `neue_frist_ende_beispiele`); Definitionen ohne Killer: `neueFristEnde` (nur der gleichwertige Mutant). Die sechs Überlebenden sind gleichwertig: `uebersendungsfristEnde`, `einsichtsfristEnde`, `rueckgabefristEnde` und `neueFristEnde` vertauschen die Argumente von `Bevollmaechtigte34.tagesfristEnde` (sie gehen nur als Summe `ereignis + tage` ein, Addition kommutativ); `rechtsmittelGegen` vertauscht die Argumente von `kombiniere` (`kombiniere_kommutativ` zeigt die Kommutativität); `neuerlicherAntragImVerbesserungsverfahren` vertauscht die Argumente einer Und-Verknüpfung. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `mangelProtokollarisch` (`[]`, bricht `protokoll_beispiele`), `rechtsmittelWortlaut` und `rechtsmittelNachRS0036577` (brechen `rechtsmittel_beispiele`), `rechtsmittelNachRS0036534` und `kombiniere` (brechen `abweisung_offen`), `sofortVollstreckbar` (bricht `rueckgabe_beispiele`), `istFormgebrechen` (§ 77 auf `nichtGeregelt`, bricht `formgebrechen_beispiele`), `vorladungOderAuftrag` (Zweig `offen` auf `nichtGeregelt`, bricht `vorladung_beispiele`). Von Hand gebrochen sind auch: `verbesserungAnzuordnenWortlaut` (Zweig `offen` auf `nichtGeregelt`, bricht `verbesserung_beispiele`), `unterschriftPruefenVonAmtsWegen` (ohne Bedenken `nichtGeregelt`, bricht `verbesserung_beispiele`), der Mutant des Reviews `rueckgabefristEnde` (vereinbarte Frist verschoben, bricht `rueckgabe_vereinbarte_frist_unverschoben`), `verbesserungsfristBeginn` (ohne `Fristbeginn.alsBeginnMit`, bricht `verbesserungsfrist_beginn_beispiele`), `einsichtRechtzeitig` (vier statt drei Tage, bricht `einsicht_frist_grenzen`), `neueFristEnde` (`tage + 1`, bricht `neue_frist_ende_beispiele`), `erfuellung` (Zweig `offen` auf `abschriftenUebersenden`, bricht `erfuellung_monoton` und `erfuellung_beispiele`).
 
 ## Nicht modelliert
 
@@ -222,14 +225,17 @@ def pflichtZurUebersendung (bezugGenommen inHaenden gegnerVerlangt : Bool) : Aus
 /-- Das Ende der Dreitagesfrist zur Übersendung beziehungsweise Hinterlegung: drei Tage nach dem Verlangen, bei Ende an einem Samstag, Sonntag,
     Feiertag oder Karfreitag der nächste andere Tag (`Regel.zpo126`).
     @key p82/abs1/satz1 (Frist) -/
-def uebersendungsfristEnde (k : Fristkalender) (verlangtAm : Tag) : Tag := Regel.zpo126.verschiebe k false (verlangtAm + 3)
+abbrev uebersendungsfristEnde (k : Fristkalender) (verlangtAm : Tag) : Tag :=
+  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k verlangtAm 3
 
 /-- Das Ende der Dreitagesfrist zur Einsicht: drei Tage nach der empfangenen Benachrichtigung, mit derselben Verschiebung.
     @key p82/abs1/satz2 -/
-def einsichtsfristEnde (k : Fristkalender) (benachrichtigtAm : Tag) : Tag := Regel.zpo126.verschiebe k false (benachrichtigtAm + 3)
+abbrev einsichtsfristEnde (k : Fristkalender) (benachrichtigtAm : Tag) : Tag :=
+  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k benachrichtigtAm 3
 
-/-- Ist die Einsicht am Tag `tag` noch rechtzeitig? -/
-def einsichtRechtzeitig (k : Fristkalender) (benachrichtigtAm tag : Tag) : Bool := decide (tag ≤ einsichtsfristEnde k benachrichtigtAm)
+/-- Ist die Einsicht am Tag `tag` noch rechtzeitig? Wie die übrigen Tagesfristen (`VerfahrenshilfeFristlauf.rechtzeitig`). -/
+def einsichtRechtzeitig (k : Fristkalender) (benachrichtigtAm tag : Tag) : Bool :=
+  AustrianLawLean.ZPO.VerfahrenshilfeFristlauf.rechtzeitig k benachrichtigtAm 3 tag
 
 theorem erfuellung_beispiele :
     erfuellung .ja false = .abschriftenUebersenden ∧ erfuellung .nein false = .urschriftenHinterlegen ∧ erfuellung .offen false = .offen ∧
@@ -242,6 +248,12 @@ theorem erfuellung_beispiele :
 theorem uebersendung_frist_samstag :
     uebersendungsfristEnde (argKalender .offen) (tagNr 2026 12 2) = tagNr 2026 12 7 ∧
     uebersendungsfristEnde (argKalender .offen) (tagNr 2026 12 1) = tagNr 2026 12 4 := by
+  decide +kernel
+
+/-- Das Ende der Einsichtsfrist: Benachrichtigung am Dienstag, 1. 12. 2026: Freitag, 4. 12. 2026; am Mittwoch, 2. 12. 2026: drittes Ende Samstag, daher Montag, 7. 12. 2026. -/
+theorem einsichtsfrist_ende_beispiele :
+    einsichtsfristEnde (argKalender .offen) (tagNr 2026 12 1) = tagNr 2026 12 4 ∧
+    einsichtsfristEnde (argKalender .offen) (tagNr 2026 12 2) = tagNr 2026 12 7 := by
   decide +kernel
 
 /-- Grenzfälle: Die Benachrichtigung am 1. 12. 2026 lässt Einsicht bis Freitag, 4. 12. 2026 zu, am 5. 12. 2026 nicht mehr. -/
@@ -335,12 +347,14 @@ def sofortVollstreckbar (b : Beschluss) : Ausgang :=
 def handUebergabeFrei (beideRechtsanwaelte empfangsbescheinigung : Bool) : Ausgang :=
   if beideRechtsanwaelte && empfangsbescheinigung then .besteht else .nichtGeregelt
 
-/-- Das Ende der Frist zur Rückgabe: die vereinbarte Frist (als Tag), mangels Vereinbarung drei Tage nach dem Empfang (`Regel.zpo126`).
+/-- Das Ende der Frist zur Rückgabe: mangels Vereinbarung drei Tage nach dem Empfang (`Bevollmaechtigte34.tagesfristEnde`); die vereinbarte Frist
+    (als Tag) übernimmt das Modell unverschoben: § 126 Abs 2 gilt für gesetzliche und richterliche Fristen, nicht für vereinbarte
+    (`rueckgabe_vereinbarte_frist_unverschoben`).
     @key p83/abs2/satz1 (Frist) -/
 def rueckgabefristEnde (k : Fristkalender) (vereinbart : Option Tag) (empfang : Tag) : Tag :=
   match vereinbart with
   | some t => t
-  | none => Regel.zpo126.verschiebe k false (empfang + 3)
+  | none => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k empfang 3
 
 /-- Ist der Rechtsanwalt zur unverzüglichen Rückgabe zu verhalten? Wenn er die Urkunde nicht binnen der Frist zurückgegeben hat (am Tag `heute` ist das
     Ende überschritten), auf Antrag und nach vorgängiger mündlicher oder schriftlicher Einvernehmung. Fehlt eine Voraussetzung, sagt Satz 1 nichts.
@@ -364,10 +378,17 @@ theorem rueckgabe_frist_beispiele :
     rueckgabeZuVerhalten (argKalender .offen) none (tagNr 2026 12 1) (tagNr 2026 12 5) false true false = .nichtGeregelt := by
   decide +kernel
 
+/-- Die vereinbarte Frist bleibt auch an einem Samstag (12. 12. 2026) unverschoben, die gesetzliche Dreitagesfrist rückt vom Samstag auf den Montag
+    (Empfang am Mittwoch, 9. 12. 2026: drittes Ende Samstag, 12. 12. 2026, daher Montag, 14. 12. 2026). -/
+theorem rueckgabe_vereinbarte_frist_unverschoben :
+    rueckgabefristEnde (argKalender .offen) (some (tagNr 2026 12 12)) (tagNr 2026 12 9) = tagNr 2026 12 12 ∧
+    rueckgabefristEnde (argKalender .offen) none (tagNr 2026 12 9) = tagNr 2026 12 14 := by
+  decide +kernel
+
 /-! ## Formgebrechen und Verbesserung (§ 84) -/
 
 /-- Ist der Mangel ein Formgebrechen im Sinn von § 84 Abs 2? Die Mängel nach § 75 ja (`besteht`, „insbesondere“); die Mängel nach § 76 und § 78 sind nicht
-    genannt (`nichtGeregelt`: die Aufzählung ist nicht abschließend); die Urkundenvorlage nach § 77 ist hier kein Mangel (`vorlageGenuegt`).
+    genannt (`nichtGeregelt`: die Aufzählung ist nicht abschließend); die mangelhafte Urkundenvorlage nach § 77 ist als `Mangel.urkundenvorlageUngenuegend` ein Formgebrechen („insbesondere“ nennt § 84 Abs 2 Satz 2 auch § 77).
     @key p84/abs2/satz1-2 -/
 def istFormgebrechen (m : Mangel) : Ausgang :=
   match m with
@@ -375,13 +396,18 @@ def istFormgebrechen (m : Mangel) : Ausgang :=
   | .beilagenNichtBezeichnet => .besteht
   | .unterschriftFehlt => .besteht
   | .unterschriftNichtVomAnwalt => .besteht
+  | .urkundenvorlageUngenuegend => .besteht
   | _ => .nichtGeregelt
 
 /-- Hat das Gericht die Beseitigung nach dem Wortlaut von § 84 Abs 1 Satz 1 von Amts wegen anzuordnen? Bei einem Formgebrechen, das die geschäftliche
     Behandlung zu hindern geeignet ist (Wertung); „soweit in diesem Gesetze nichts anderes angeordnet ist“ ist Eingabe.
     @key p84/abs1/satz1 -/
 def verbesserungAnzuordnenWortlaut (formgebrechen : Ausgang) (hindertBehandlung : Wertung) (gesetzAnderes : Bool) : Ausgang :=
-  if gesetzAnderes || formgebrechen ≠ .besteht then .nichtGeregelt else Ausgang.ausWertung hindertBehandlung
+  if gesetzAnderes then .nichtGeregelt
+  else match formgebrechen with
+    | .besteht => Ausgang.ausWertung hindertBehandlung
+    | .offen => .offen
+    | _ => .nichtGeregelt
 
 /-- Nach der Rechtsprechung (OGH RS0036447, RS0036385) nicht, wenn die Verbesserung missbräuchlich erschlichen werden soll: bei feststehendem Missbrauch
     `ausgeschlossen`, bei offenem `offen`, sonst wie der Wortlaut. -/
@@ -403,11 +429,11 @@ def verbesserungsbeschlussAnfechtbar (beschlussNachAbs1 : Bool) : Ausgang :=
 def benennungUnerheblich (begehrenDeutlichErkennbar : Bool) : Ausgang :=
   if begehrenDeutlichErkennbar then .besteht else .nichtGeregelt
 
-/-- Hat das Gericht die Unterschrift (§ 75 Z 3) von Amts wegen zu prüfen? Wenn es Bedenken hat (`besteht`); ohne Bedenken sagt § 84 Abs 2a nichts
-    (`nichtGeregelt`, kein Umkehrschluss aus „nur dann“).
+/-- Hat das Gericht die Unterschrift (§ 75 Z 3) von Amts wegen zu prüfen? Nur dann, wenn es Bedenken hat: mit Bedenken `besteht`, ohne Bedenken
+    `ausgeschlossen` („nur dann“ schließt die Prüfung ohne Bedenken aus).
     @key p84/abs2a -/
 def unterschriftPruefenVonAmtsWegen (bedenken : Bool) : Ausgang :=
-  if bedenken then .besteht else .nichtGeregelt
+  if bedenken then .besteht else .ausgeschlossen
 
 /-- Ist auch bei fehlenden Erklärungen oder fehlendem Vorbringen nach Abs 1 vorzugehen? Wenn bei der Überreichung des Schriftsatzes eine Frist einzuhalten
     war und für die Prozesshandlung vorgeschriebenes Vorbringen fehlt.
@@ -444,15 +470,16 @@ theorem formgebrechen_beispiele :
     istFormgebrechen .bezeichnungFehlt = .besteht ∧ istFormgebrechen .beilagenNichtBezeichnet = .besteht ∧
     istFormgebrechen .unterschriftFehlt = .besteht ∧ istFormgebrechen .unterschriftNichtVomAnwalt = .besteht ∧
     istFormgebrechen .sachverhaltNichtDargestellt = .nichtGeregelt ∧ istFormgebrechen .beweismittelNichtBezeichnet = .nichtGeregelt ∧
-    istFormgebrechen .antraegeFehlen = .nichtGeregelt ∧ istFormgebrechen .nurRechtsausfuehrungen = .nichtGeregelt := by decide
+    istFormgebrechen .urkundenvorlageUngenuegend = .besteht ∧ istFormgebrechen .antraegeFehlen = .nichtGeregelt ∧ istFormgebrechen .nurRechtsausfuehrungen = .nichtGeregelt := by decide
 
 theorem verbesserung_beispiele :
     verbesserungAnzuordnenWortlaut .besteht .ja false = .besteht ∧ verbesserungAnzuordnenWortlaut .besteht .nein false = .nichtGeregelt ∧
     verbesserungAnzuordnenWortlaut .besteht .offen false = .offen ∧ verbesserungAnzuordnenWortlaut .besteht .ja true = .nichtGeregelt ∧
     verbesserungAnzuordnenWortlaut .nichtGeregelt .ja false = .nichtGeregelt ∧
+    verbesserungAnzuordnenWortlaut .offen .ja false = .offen ∧ verbesserungAnzuordnenWortlaut .ausgeschlossen .ja false = .nichtGeregelt ∧
     verbesserungsbeschlussAnfechtbar true = .ausgeschlossen ∧ verbesserungsbeschlussAnfechtbar false = .nichtGeregelt ∧
     benennungUnerheblich true = .besteht ∧ benennungUnerheblich false = .nichtGeregelt ∧
-    unterschriftPruefenVonAmtsWegen true = .besteht ∧ unterschriftPruefenVonAmtsWegen false = .nichtGeregelt ∧
+    unterschriftPruefenVonAmtsWegen true = .besteht ∧ unterschriftPruefenVonAmtsWegen false = .ausgeschlossen ∧
     verbesserungBeiFehlendemVorbringen true true = .besteht ∧ verbesserungBeiFehlendemVorbringen false true = .nichtGeregelt ∧
     verbesserungBeiFehlendemVorbringen true false = .nichtGeregelt ∧
     aenderungZulaessig true = .ausgeschlossen ∧ aenderungZulaessig false = .nichtGeregelt ∧
@@ -480,15 +507,19 @@ theorem verbesserungAnzuordnenNachRechtsprechung_monoton (f : Ausgang) (g : Bool
 /-! ## Die Frist zur Verbesserung (§ 85) -/
 
 /-- Kann die Partei zur Beseitigung der Formgebrechen vorgeladen oder ihr der Auftrag zur Behebung der gleichzeitig zu bezeichnenden Formgebrechen
-    erteilt werden? „Kann“ schafft eine Befugnis (`besteht`) für ein Formgebrechen; ohne Formgebrechen sagt Abs 1 nichts.
+    erteilt werden? „Kann“ schafft eine Befugnis (`besteht`) für ein Formgebrechen; ob eines vorliegt, kann offen sein (`offen`), ohne Formgebrechen sagt Abs 1 nichts.
     @key p85/abs1 -/
 def vorladungOderAuftrag (formgebrechen : Ausgang) : Ausgang :=
-  if formgebrechen = .besteht then .besteht else .nichtGeregelt
+  match formgebrechen with
+  | .besteht => .besteht
+  | .offen => .offen
+  | _ => .nichtGeregelt
 
 /-- Das Ende der neuerlichen Frist: Zustellung des Auftrags plus die gesetzte Länge in Tagen, bei Ende an einem Samstag, Sonntag, Feiertag oder
     Karfreitag der nächste andere Tag (`Regel.zpo126`). Die Länge setzt das Gericht.
     @key p85/abs2/satz1 (Frist) -/
-def neueFristEnde (k : Fristkalender) (auftragZugestellt : Tag) (tage : Nat) : Tag := Regel.zpo126.verschiebe k false (auftragZugestellt + tage)
+abbrev neueFristEnde (k : Fristkalender) (auftragZugestellt : Tag) (tage : Nat) : Tag :=
+  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k auftragZugestellt tage
 
 /-- Gilt der verbesserte Schriftsatz als am Tag seines ersten Einlangens überreicht? Wenn die Verbesserung innerhalb der neuerlichen Frist erfolgt
     (`some` Tag des ersten Einlangens); sonst sagt Satz 1 nichts (`none`).
@@ -515,11 +546,7 @@ def verlaengerungZulaessig (fristNachSatz1Gesetzt : Bool) : Ausgang :=
     solange nichts entschieden ist, steht er nicht fest. Hat sie keinen Antrag gestellt, sagt Satz 3 nichts (`nichtGeregelt`).
     @key p85/abs2/satz3 -/
 def verbesserungsfristBeginn (antragInnerhalbDerFrist : Bool) (e : Entscheidung) : Fristbeginn :=
-  if !antragInnerhalbDerFrist then .nichtGeregelt
-  else match e with
-    | .ausstehend => .nochNichtBestimmt
-    | .bestellt t => .fruehestensAn t
-    | .versagt t => .fruehestensAn t
+  (AustrianLawLean.ZPO.VerfahrenshilfeFristlauf.fristbeginnNachEntscheidung antragInnerhalbDerFrist e).alsBeginnMit
 
 /-- Zustellung des Bescheides durch das Gericht (Satz 3, zweiter Halbsatz).
     @key p85/abs2/satz3 (Zustellung) -/
@@ -538,7 +565,7 @@ def abgesondertesRechtsmittel (beschlussNachAbs1Oder2 : Bool) : Ausgang :=
 
 theorem vorladung_beispiele :
     vorladungOderAuftrag .besteht = .besteht ∧ vorladungOderAuftrag .nichtGeregelt = .nichtGeregelt ∧
-    vorladungOderAuftrag .offen = .nichtGeregelt ∧ vorladungOderAuftrag .ausgeschlossen = .nichtGeregelt ∧
+    vorladungOderAuftrag .offen = .offen ∧ vorladungOderAuftrag .ausgeschlossen = .nichtGeregelt ∧
     verlaengerungZulaessig true = .ausgeschlossen ∧ verlaengerungZulaessig false = .nichtGeregelt ∧
     bescheidDurchGericht true = .besteht ∧ bescheidDurchGericht false = .nichtGeregelt ∧
     abgesondertesRechtsmittel true = .ausgeschlossen ∧ abgesondertesRechtsmittel false = .nichtGeregelt ∧
@@ -546,8 +573,8 @@ theorem vorladung_beispiele :
     neuerlicherAntragImVerbesserungsverfahren false true = .nichtGeregelt := by decide
 
 theorem verbesserungsfrist_beginn_beispiele :
-    verbesserungsfristBeginn true (.bestellt (tagNr 2026 12 7)) = .fruehestensAn (tagNr 2026 12 7) ∧
-    verbesserungsfristBeginn true (.versagt (tagNr 2026 12 9)) = .fruehestensAn (tagNr 2026 12 9) ∧
+    verbesserungsfristBeginn true (.bestellt (tagNr 2026 12 7)) = .mit (tagNr 2026 12 7) ∧
+    verbesserungsfristBeginn true (.versagt (tagNr 2026 12 9)) = .mit (tagNr 2026 12 9) ∧
     verbesserungsfristBeginn true .ausstehend = .nochNichtBestimmt ∧
     verbesserungsfristBeginn false (.bestellt (tagNr 2026 12 7)) = .nichtGeregelt := by decide
 
