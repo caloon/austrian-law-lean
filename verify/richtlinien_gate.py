@@ -26,6 +26,11 @@ Prüfungen (alle offline):
    `abgerufen`, siehe `Grundlagen/Richtlinie.lean`): Register-Id muss existieren, Richtlinie, Randzahl,
    Fassung (`fassung.gilt_ab`) und Abrufdatum müssen mit dem Registereintrag übereinstimmen, und die
    Lean-Datei muss in `dateien` des Eintrags stehen.
+6. Richtlinienzitate in Lean-Dateien (Issue #1044): Steht hinter einer Fundstelle `<Kürzel> Rz <Nr>`
+   ein wörtliches Zitat in „…“ (über 25 Zeichen, außerhalb von Klammer-Metadaten und vor einer anderen
+   Quelle wie `Verhältnis zum modellierten Gesetz`, `§`, `NOR…` oder `VwGH`), muss es nach Normalisierung
+   (Auslassungen mit `[…]`/`…` erlaubt) in `wortlaut` oder `wortlaut_ausschnitte` des Registereintrags
+   vorkommen.
 """
 
 from __future__ import annotations
@@ -35,8 +40,14 @@ import datetime
 import json
 import re
 import sys
+import unicodedata
 import urllib.parse
 from pathlib import Path
+
+_TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+import zitate  # noqa: E402
 
 BEKANNTE_KUERZEL = frozenset({
     "EStR 2000",
@@ -440,6 +451,224 @@ def pruefe_stellen(root: Path) -> tuple[list[str], int]:
     return fehler, anzahl
 
 
+_BARE_RZ_RE = re.compile(rf"(?<![A-Za-z0-9ÄÖÜäöüß])Rz\.?\s*({_RZ_LISTE_RE})")
+_ZITAT_RE = re.compile(r"„(.+?)“", re.S)
+_AUSLASSUNG_RE = re.compile(r"\[…\]|\[\.\.\.\]|…|\.\.\.")
+_ANDERE_QUELLE_RE = re.compile(
+    r"Verhältnis zum modellierten Gesetz|"
+    r"\b(?:NOR|L[A-Z]{2})[0-9]{5,}\b|"
+    r"(?:§|Art\.?)\s*\d+|"
+    r"\b(?:VwGH|Vwgh|OGH|VfGH|BFG|RIS-Judikatur)\b"
+)
+_ABSCHNITTSGRENZE_PREFIXE = (
+    "#",
+    "def ",
+    "theorem ",
+    "structure ",
+    "inductive ",
+    "abbrev ",
+    "instance ",
+    "namespace ",
+    "section ",
+    "end ",
+)
+
+
+def _lade_register_texte(root: Path) -> dict[tuple[str, str], list[str]]:
+    """Liefert `(richtlinie.lower(), rz.lower()) -> [wortlaut / wortlaut_ausschnitte]` aus dem Register."""
+    texte: dict[tuple[str, str], list[str]] = {}
+    quellen_dir = root / "quellen" / "richtlinien"
+    if not quellen_dir.is_dir():
+        return texte
+    for reg_pfad in sorted(quellen_dir.glob("*.json")):
+        if reg_pfad.name == "gruppen.json":
+            continue
+        try:
+            eintraege = json.loads(reg_pfad.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(eintraege, list):
+            continue
+        for e in eintraege:
+            if not isinstance(e, dict):
+                continue
+            rl = e.get("richtlinie")
+            stelle = e.get("stelle")
+            rz = stelle.get("rz") if isinstance(stelle, dict) else None
+            if not isinstance(rl, str) or not rl.strip() or not isinstance(rz, str) or not rz.strip():
+                continue
+            teile: list[str] = []
+            wortlaut = e.get("wortlaut")
+            if isinstance(wortlaut, str) and wortlaut.strip():
+                teile.append(wortlaut)
+            ausschnitte = e.get("wortlaut_ausschnitte")
+            if isinstance(ausschnitte, list):
+                for a in ausschnitte:
+                    if isinstance(a, str) and a.strip():
+                        teile.append(a)
+            if teile:
+                texte.setdefault((rl.strip().lower(), rz.strip().lower()), []).extend(teile)
+    return texte
+
+
+def _norm_zitat(text: str) -> str:
+    """Normalisiert Zitat- und Registertext symmetrisch (NFC, weiches Trennzeichen, `zitate.norm`)."""
+    return zitate.norm(unicodedata.normalize("NFC", text.replace("\u00ad", "")))
+
+
+def _teile_abschnitte(src: str) -> list[tuple[int, str]]:
+    """Zerlegt einen Quelltext in Absätze / Aufzählungspunkte samt 1-basierter Startzeile."""
+    abschnitte: list[tuple[int, str]] = []
+    aktuell: list[str] = []
+    start_zeile = 1
+    for idx, zeile in enumerate(src.splitlines(keepends=True), 1):
+        stripped = zeile.lstrip()
+        if not stripped:
+            if aktuell:
+                abschnitte.append((start_zeile, "".join(aktuell)))
+                aktuell = []
+        elif stripped.startswith(("* ", "- ", "#")) and aktuell:
+            abschnitte.append((start_zeile, "".join(aktuell)))
+            aktuell = [zeile]
+            start_zeile = idx
+        else:
+            if not aktuell:
+                start_zeile = idx
+            aktuell.append(zeile)
+    if aktuell:
+        abschnitte.append((start_zeile, "".join(aktuell)))
+    return abschnitte
+
+
+def _klammer_spannen(text: str) -> list[tuple[int, int]]:
+    """Liefert Top-Level-`(...)`-Bereiche im Text (z. B. Klammer-Metadaten zwischen Fundstelle und Zitat)."""
+    spannen: list[tuple[int, int]] = []
+    tiefe = 0
+    start = -1
+    for i, ch in enumerate(text):
+        if ch == "(":
+            if tiefe == 0:
+                start = i
+            tiefe += 1
+        elif ch == ")":
+            if tiefe > 0:
+                tiefe -= 1
+                if tiefe == 0 and start >= 0:
+                    spannen.append((start, i + 1))
+                    start = -1
+    return spannen
+
+
+def _in_spanne(pos: int, spannen: list[tuple[int, int]]) -> bool:
+    return any(a <= pos < b for a, b in spannen)
+
+
+def pruefe_zitate(root: Path, kuerzel: set[str]) -> tuple[list[str], int]:
+    """Prüft wörtliche Richtlinienzitate in `AustrianLawLean/**/*.lean` gegen `quellen/richtlinien/*.json`."""
+    fehler: list[str] = []
+    anzahl = 0
+    lean_dir = root / "AustrianLawLean"
+    if not lean_dir.is_dir() or not kuerzel:
+        return fehler, anzahl
+
+    register_texte = _lade_register_texte(root)
+    if not register_texte:
+        return fehler, anzahl
+
+    pat_vor, pat_rueck, kanon = _baue_fundstellen_muster(kuerzel)
+
+    for lean_pfad in sorted(lean_dir.rglob("*.lean")):
+        rel = lean_pfad.relative_to(root).as_posix()
+        src = lean_pfad.read_text(encoding="utf-8")
+        aktuelle_rl: str | None = None
+
+        for start_zeile, abschnitt in _teile_abschnitte(src):
+            if abschnitt.lstrip().startswith(_ABSCHNITTSGRENZE_PREFIXE):
+                aktuelle_rl = None
+
+            zitate_treffer = [(m.start(), m.end(), m.group(1)) for m in _ZITAT_RE.finditer(abschnitt)]
+            zitat_spannen = [(a, b) for a, b, _ in zitate_treffer]
+            klammer_spannen = _klammer_spannen(abschnitt)
+
+            treffer: list[tuple[int, int, str, list[str]]] = []
+            for m in pat_vor.finditer(abschnitt):
+                if _in_spanne(m.start(), zitat_spannen):
+                    continue
+                rl = kanon[m.group(1)]
+                rzs = [rz.lower() for rz in re.findall(r"\d+[a-z]*", m.group(2))]
+                treffer.append((m.start(), m.end(), rl, rzs))
+            for m in pat_rueck.finditer(abschnitt):
+                if _in_spanne(m.start(), zitat_spannen):
+                    continue
+                rl = kanon[m.group(2)]
+                rzs = [rz.lower() for rz in re.findall(r"\d+[a-z]*", m.group(1))]
+                treffer.append((m.start(), m.end(), rl, rzs))
+
+            if treffer:
+                treffer.sort()
+                aktuelle_rl = treffer[-1][2]
+            elif aktuelle_rl:
+                for m in _BARE_RZ_RE.finditer(abschnitt):
+                    if _in_spanne(m.start(), zitat_spannen) or _in_spanne(m.start(), klammer_spannen):
+                        continue
+                    rzs = [rz.lower() for rz in re.findall(r"\d+[a-z]*", m.group(1))]
+                    if any((aktuelle_rl.lower(), rz) in register_texte for rz in rzs):
+                        treffer.append((m.start(), m.end(), aktuelle_rl, rzs))
+                treffer.sort()
+
+            if not treffer:
+                continue
+
+            treffer_bereiche = [(t[0], t[1]) for t in treffer]
+            for m in _BARE_RZ_RE.finditer(abschnitt):
+                if _in_spanne(m.start(), zitat_spannen) or _in_spanne(m.start(), klammer_spannen):
+                    continue
+                if _in_spanne(m.start(), treffer_bereiche):
+                    continue
+                rzs = [rz.lower() for rz in re.findall(r"\d+[a-z]*", m.group(1))]
+                for kand_rl in reversed([t[2] for t in treffer if t[1] <= m.start()]):
+                    if any((kand_rl.lower(), rz) in register_texte for rz in rzs):
+                        treffer.append((m.start(), m.end(), kand_rl, rzs))
+                        break
+            treffer.sort()
+
+            grenzen = [
+                m.start()
+                for m in _ANDERE_QUELLE_RE.finditer(abschnitt)
+                if not _in_spanne(m.start(), zitat_spannen) and not _in_spanne(m.start(), klammer_spannen)
+            ]
+
+            for qs, _qe, qroh in zitate_treffer:
+                if _in_spanne(qs, klammer_spannen):
+                    continue
+                vorher = [t for t in treffer if t[1] <= qs]
+                if not vorher:
+                    continue
+                _h_start, h_end, rl, rzs = vorher[-1]
+                if any(h_end <= g < qs for g in grenzen):
+                    continue
+                q = re.sub(r"\s*(--|///|/--|-/)\s*", " ", qroh).strip()
+                if len(q) <= 25:
+                    continue
+                reg_teile: list[str] = []
+                for rz in rzs:
+                    reg_teile.extend(register_texte.get((rl.lower(), rz), []))
+                if not reg_teile:
+                    continue
+                anzahl += 1
+                alles = _norm_zitat(" || ".join(reg_teile))
+                stuecke = [x for x in _AUSLASSUNG_RE.split(q) if len(x.strip()) > 5] or [q]
+                schlecht = [x for x in stuecke if _norm_zitat(x).strip(" .,;") not in alles]
+                if schlecht:
+                    zeile = start_zeile + abschnitt[:qs].count("\n")
+                    rz_label = ", ".join(rzs)
+                    fehler.append(
+                        f"{rel}:{zeile}: Richtlinienzitat weicht vom Register ab ({rl} Rz {rz_label}): {q[:160]!r}"
+                    )
+
+    return fehler, anzahl
+
+
 def lies_bestand(pfad: Path) -> dict[str, int]:
     if not pfad.is_file():
         return {}
@@ -469,6 +698,8 @@ def pruefe_projekt(
     fehler, warnungen, registriert, kuerzel, eintrag_anzahl = _pruefe_register(root, stichtag)
     stellen_fehler, stellen_anzahl = pruefe_stellen(root)
     fehler.extend(stellen_fehler)
+    zitat_fehler, zitat_anzahl = pruefe_zitate(root, kuerzel)
+    fehler.extend(zitat_fehler)
 
     lean_dir = root / "AustrianLawLean"
     ungeregistriert: dict[str, list[tuple[str, str]]] = {}
@@ -559,6 +790,7 @@ def pruefe_projekt(
     ausgabe.extend(warnungen)
     ausgabe.append(
         f"Richtlinien: {eintrag_anzahl} Registereinträge, {stellen_anzahl} Stellen in Lean, "
+        f"{zitat_anzahl} Richtlinienzitate, "
         f"{sum(zaehler.values())} ungeregistrierte Fundstellen in {len(zaehler)} Dateien "
         f"(Bestand {sum(bestand.values())}), {len(fehler)} Fehler, {len(warnungen)} Warnungen"
     )
