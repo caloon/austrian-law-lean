@@ -59,7 +59,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 24 Abs 2 Satz 5 und § 25 Abs 6 Satz 4: Die Frist verlängert sich, wenn die Nachweise nicht vor Ablauf von drei Jahren vorgelegt werden (können), „bis längstens drei Monate nach dem Vorliegen der Nachweise“. Wie weit die Verlängerung im Einzelnen reicht, sagt der Text nicht; das Modell lässt den Bereich zwischen dem Ende der drei Jahre und dem Ende der drei Monate offen (`Rueckforderung.zulaessig_beispiele`).
 * § 24 Abs 1 Satz 3 und 4: Das Begehren und die Vier-Wochen-Frist zur Bescheiderlassung sind Verfahrensfristen. Das Modell wendet § 33 Abs 2 AVG an (fällt das Fristende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am nächsten Werktag), weil das AlVG nichts Abweichendes bestimmt und § 24 Abs 1 von einem Bescheid im Verfahren der Behörde spricht (`Rueckforderung.begehren_beispiele`, `Rueckforderung.ausser_kraft_beispiele`). Dass § 33 Abs 2 AVG auch für diese Frist gilt, ist eine Annahme aus dem Zusammenhang, kein Rechtssatz.
-* Die Dreijahresfristen (§ 24 Abs 2 Satz 3 bis 5, § 25 Abs 6) sind Höchstfristen, nach deren Ablauf das Recht der Behörde erlischt, und keine Fristen für eine Handlung im Verfahren; sie bleiben unverschoben, weil im Text nichts auf eine Verschiebung hindeutet (Rechtsprechung dazu nicht abgefragt).
+* § 24 Abs 2 Satz 3 bis 5 und § 25 Abs 6: Die Dreijahresfristen und die Dreimonatsfrist nach dem Vorliegen der Nachweise sind Fristen, vor deren Ablauf die Behörde handeln muss. Ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), sagt der Text nicht, und Rechtsprechung dazu ist nicht abgefragt. Das Modell rechnet beide Lesarten: bis zum rechnerischen Ende ist die Maßnahme zulässig, am Tag des verschobenen Endes und davor offen, danach nicht mehr (`Rueckforderung.zulaessig_beispiele`, `Rueckforderung.zurueck_beispiele`).
 * § 24 Abs 2 Satz 3: „nach Ablauf von drei Jahren nach dem jeweiligen Anspruchs- oder Leistungszeitraum“: Das Modell lässt die Frist am Tag gleichen Datums drei Jahre nach dem Ende des Zeitraums enden.
 * § 25 Abs 1 Satz 3: Das Modell nimmt an, dass „bei Einstellung, Herabsetzung, Widerruf oder Berichtigung“ (Satz 1) auch für Satz 2 bis 5 gilt (`Rueckforderung.ersatzpflicht_beispiele`).
 * § 25 Abs 2 Satz 2: „zumindest sechs Wochen“ und „für jede weitere Betretung ... acht Wochen“: Das Modell zählt die Betretungen seit dem Erwerb der letzten Anwartschaft (Eingabe).
@@ -73,11 +73,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Betretung, Sonderbeitrag und dritte Personen (`Rueckforderung.betretung_beispiele`, `Rueckforderung.sonderbeitrag_beispiele`, `Rueckforderung.dritte_beispiele`).**
 * **Aufrechnung höchstens bis zur Hälfte (`Rueckforderung.aufrechnung_beispiele`, `Rueckforderung.aufrechnung_haelfte`).**
 
-**Annahmen:** (1) Die Tatbestände des § 25 Abs 1 sind feststehende Tatsachen, mit Ausnahme der Wertung des Erkennenmüssens. (2) Die Vier-Wochen-Frist rechnet 28 Tage ab dem Tag nach der Zustellung und wird nach § 33 Abs 2 AVG verschoben; die Dreijahresfristen bleiben unverschoben. (3) Beträge sind Cent. (4) Die Zahl der Betretungen zählt seit dem Erwerb der letzten Anwartschaft.
+**Annahmen:** (1) Die Tatbestände des § 25 Abs 1 sind feststehende Tatsachen, mit Ausnahme der Wertung des Erkennenmüssens. (2) Die Vier-Wochen-Frist rechnet 28 Tage ab dem Tag nach der Zustellung und wird nach § 33 Abs 2 AVG verschoben; bei den Dreijahresfristen ist die Verschiebung offen. (3) Beträge sind Cent. (4) Die Zahl der Betretungen zählt seit dem Erwerb der letzten Anwartschaft.
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 97 Mutanten, 89 gültig, 87 getötet, 2 überlebt, 8 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine außer fristendeAvg33 (siehe unten). Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet. Überlebende fristendeAvg33 (2), gleichwertig: der Karfreitag-Schalter (false statt true) und die Wertung der Notifikation (ja statt offen) wirken nach Regel.frei in Grundlagen/Fristende.lean nur bei der Regel art5; avg33 zählt den Karfreitag immer als freien Tag. Gezielt von Hand mutiert (Regel abgb903 statt avg33, Regel art5 statt avg33): beide getötet (Karfreitag und 24. Dezember in den Beispielen).
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 90 Mutanten, 83 gültig, 83 getötet, 0 überlebt, 7 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Definitionen ohne gültigen Mutanten: sonderbeitragsGrundlage; gezielt von Hand mutiert (Anspruchslohn statt Kollektivvertragslohn, null statt Anspruchslohn): beide getötet.
 
 ## Nicht modelliert
 
@@ -116,11 +116,6 @@ inductive Folge where
     @key art2p24/abs1/satz1 -/
 def folge (voraussetzungWeggefallen ausmassGeaendert : Bool) : Folge :=
   if voraussetzungWeggefallen then .einstellen else if ausmassGeaendert then .neuBemessen else .unveraendert
-
-/-- Das nach § 33 Abs 2 AVG verschobene Ende einer Frist: fällt der letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
-    endet die Frist am nächsten Werktag. Der Kalender kennt die gesetzlichen Feiertage nach dem Arbeitsruhegesetz; Wertung offen bei Unklarem. -/
-def fristendeAvg33 (rechnerisch : Datum) : Datum :=
-  Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
 
 /-- Abs 1 Satz 3: Binnen vier Wochen nach Zustellung der Mitteilung kann ein Bescheid begehrt werden (die Frist endet mit Ablauf des 28. Tages nach der Zustellung).
     @key art2p24/abs1/satz3 -/
@@ -164,25 +159,24 @@ inductive Nachweise where
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 2 Satz 3 und 5, § 25 Abs 6 Satz 1 und 4: Ob eine Maßnahme für einen Leistungszeitraum, der am Tag `ende` endet, am Tag `tag` noch zulässig ist.
-    Drei Jahre nach dem Zeitraum (bis zum Ablauf des Tages gleichen Datums) ist sie zulässig. Danach nur, wenn die Nachweise nicht vor Ablauf der drei
+    Drei Jahre nach dem Zeitraum (bis zum Ablauf des Tages gleichen Datums) ist sie zulässig; endet die Frist an einem freien Tag, ist offen, ob sie auf den nächsten Werktag rückt (Lesart mit und ohne Verschiebung, siehe Spannungen). Danach nur, wenn die Nachweise nicht vor Ablauf der drei
     Jahre vorgelegt wurden (und können), und dann bis längstens drei Monate nach dem Vorliegen; wie weit die Verlängerung im Einzelnen reicht,
     sagt der Text nicht: zwischen dem Ende der drei Jahre und dem Ende der drei Monate ist es offen.
     @key art2p24/abs2/satz3, art2p24/abs2/satz5, art2p25/abs6/satz1, art2p25/abs6/satz4 -/
 def zulaessig (ende : Datum) (nachweise : Nachweise) (tag : Datum) : Wertung :=
-  if Datum.le tag (Datum.plusJahre ende 3) then .ja
-  else
-    match nachweise with
+  Wertung.oder (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre ende 3) tag)
+    (match nachweise with
     | .rechtzeitig => .nein
     | .spaeter vorliegen =>
       if Datum.le vorliegen (Datum.plusJahre ende 3) then .nein
-      else if Datum.le tag (Datum.plusMonate vorliegen 3) then .offen else .nein
-    | .ausstehend => .offen
+      else Wertung.und .offen (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vorliegen 3) tag)
+    | .ausstehend => .offen)
 
 /-- § 24 Abs 2 Satz 4, § 25 Abs 6 Satz 2 und 3: Auf Antrag (der Berichtigung, der Nachzahlung) oder bei Verfügung der Nachzahlung ist ein Tag nur zulässig, wenn er
-    zum Zeitpunkt des Antrags (der Verfügung) nicht länger als drei Jahre zurückliegt.
+    zum Zeitpunkt des Antrags (der Verfügung) nicht länger als drei Jahre zurückliegt (bei Ende an einem freien Tag offen, ob die Frist verschoben wird).
     @key art2p24/abs2/satz4, art2p25/abs6/satz2, art2p25/abs6/satz3 -/
-def nichtLaengerAlsDreiJahreZurueck (tag zeitpunkt : Datum) : Bool :=
-  Datum.le zeitpunkt (Datum.plusJahre tag 3)
+def nichtLaengerAlsDreiJahreZurueck (tag zeitpunkt : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre tag 3) zeitpunkt
 
 /-! ## § 25: Rückforderung -/
 
@@ -290,25 +284,37 @@ theorem massnahme_beispiele :
     massnahme false true = .widerruf ∧ massnahme false false = .widerruf ∧ massnahme true false = .berichtigung ∧ massnahme true true = .keine := by decide
 
 /-- Befund: Die Frist von drei Jahren nach dem Leistungszeitraum: der letzte Tag ist der Tag gleichen Datums; danach nur bei später vorliegenden Nachweisen, offen bis
-    drei Monate nach dem Vorliegen, danach nicht mehr. -/
+    drei Monate nach dem Vorliegen, danach nicht mehr. Endet die Frist an einem freien Tag (Leistungszeitraum bis 31. 5. 2023: Sonntag, 31. 5. 2026), ist der Folgetag offen
+    (mit oder ohne Verschiebung auf Montag, 1. 6.), der übernächste nicht mehr zulässig. Ebenso beim Ende der drei Monate nach dem Vorliegen (Vorliegen am 15. 8. 2026,
+    Sonntag, 15. 11.: offen bis 16. 11., ab 17. 11. nein). -/
 theorem zulaessig_beispiele :
+    zulaessig ⟨2023, 5, 29⟩ .rechtzeitig ⟨2026, 5, 29⟩ = .ja ∧
+    zulaessig ⟨2023, 5, 29⟩ .rechtzeitig ⟨2026, 5, 30⟩ = .nein ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 8, 12⟩) ⟨2026, 5, 29⟩ = .ja ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 8, 12⟩) ⟨2026, 5, 30⟩ = .offen ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 8, 12⟩) ⟨2026, 11, 12⟩ = .offen ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 8, 12⟩) ⟨2026, 11, 13⟩ = .nein ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 5, 20⟩) ⟨2026, 5, 30⟩ = .nein ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 5, 29⟩) ⟨2026, 5, 30⟩ = .nein ∧
+    zulaessig ⟨2023, 5, 29⟩ (.spaeter ⟨2026, 5, 30⟩) ⟨2026, 5, 31⟩ = .offen ∧
+    zulaessig ⟨2023, 5, 29⟩ .ausstehend ⟨2026, 5, 29⟩ = .ja ∧
+    zulaessig ⟨2023, 5, 29⟩ .ausstehend ⟨2026, 5, 30⟩ = .offen ∧
     zulaessig ⟨2023, 5, 31⟩ .rechtzeitig ⟨2026, 5, 31⟩ = .ja ∧
-    zulaessig ⟨2023, 5, 31⟩ .rechtzeitig ⟨2026, 6, 1⟩ = .nein ∧
-    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 8, 15⟩) ⟨2026, 5, 31⟩ = .ja ∧
-    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 8, 15⟩) ⟨2026, 6, 1⟩ = .offen ∧
+    zulaessig ⟨2023, 5, 31⟩ .rechtzeitig ⟨2026, 6, 1⟩ = .offen ∧
+    zulaessig ⟨2023, 5, 31⟩ .rechtzeitig ⟨2026, 6, 2⟩ = .nein ∧
     zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 8, 15⟩) ⟨2026, 11, 15⟩ = .offen ∧
-    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 8, 15⟩) ⟨2026, 11, 16⟩ = .nein ∧
-    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 5, 20⟩) ⟨2026, 6, 1⟩ = .nein ∧
-    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 5, 31⟩) ⟨2026, 6, 1⟩ = .nein ∧
-    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 6, 1⟩) ⟨2026, 6, 2⟩ = .offen ∧
-    zulaessig ⟨2023, 5, 31⟩ .ausstehend ⟨2026, 5, 31⟩ = .ja ∧
-    zulaessig ⟨2023, 5, 31⟩ .ausstehend ⟨2026, 6, 1⟩ = .offen := by decide +kernel
+    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 8, 15⟩) ⟨2026, 11, 16⟩ = .offen ∧
+    zulaessig ⟨2023, 5, 31⟩ (.spaeter ⟨2026, 8, 15⟩) ⟨2026, 11, 17⟩ = .nein := by decide +kernel
 
-/-- Befund: Auf Antrag oder Verfügung höchstens drei Jahre zurück (am Tag gleichen Datums noch, einen Tag später nicht mehr). -/
+/-- Befund: Auf Antrag oder Verfügung höchstens drei Jahre zurück (am Tag gleichen Datums noch, einen Tag später nicht mehr); fällt der Tag gleichen Datums auf einen freien
+    Tag, ist der Folgetag offen. -/
 theorem zurueck_beispiele :
-    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 5, 31⟩ = true ∧
-    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 6, 1⟩ = false ∧
-    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2024, 1, 1⟩ = true := by decide +kernel
+    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 29⟩ ⟨2026, 5, 29⟩ = .ja ∧
+    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 29⟩ ⟨2026, 5, 30⟩ = .nein ∧
+    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 29⟩ ⟨2024, 1, 1⟩ = .ja ∧
+    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 5, 31⟩ = .ja ∧
+    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 6, 1⟩ = .offen ∧
+    nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 6, 2⟩ = .nein := by decide +kernel
 
 /-- Befund: Die Ersatzpflicht: nur bei getroffener Maßnahme und einem Tatbestand; die Wertung „erkennen mußte“ darf offen bleiben, solange ein anderer Tatbestand
     feststeht. -/

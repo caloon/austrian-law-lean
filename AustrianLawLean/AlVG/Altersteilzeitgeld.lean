@@ -75,7 +75,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 * **Dauer, Pensionsnähe, Wochen und Rahmenfrist (`Altersteilzeitgeld.bezugsende_beispiele`, `Altersteilzeitgeld.wochen_beispiele`, `Altersteilzeitgeld.rahmen_beispiele`).**
 * **Arbeitszeitverringerung, Durchrechnung und Lohnausgleich (`Altersteilzeitgeld.verringert_beispiele`, `Altersteilzeitgeld.durchrechnung_beispiele`, `Altersteilzeitgeld.lohnausgleich_beispiele`).**
-* **Anspruch des Arbeitgebers dem Grunde nach und Zeiten von Wiedereingliederungsgeld oder Kurzarbeit (`Altersteilzeitgeld.anspruch_beispiele`, `Altersteilzeitgeld.massgeblich_beispiele`).**
+* **Anspruch des Arbeitgebers dem Grunde nach und Zeiten von Wiedereingliederungsgeld oder Kurzarbeit (`Altersteilzeitgeld.anspruch_beispiele`, `Altersteilzeitgeld.massgeblich_beispiele`, `Altersteilzeitgeld.anspruch_und_abgeltung`).**
 * **Ausschluss und Ausnahme bei langer Versicherungsdauer (`Altersteilzeitgeld.ausschluss_beispiele`, `Altersteilzeitgeld.lange_beispiele`).**
 * **Aufwand, Abgeltung zu 80 vH, Anpassung und Rückwirkung (`Altersteilzeitgeld.aufwand_beispiele`, `Altersteilzeitgeld.anpassung_beispiele`, `Altersteilzeitgeld.rueckwirkend_beispiele`).**
 * **Einstellung, Ersatz und § 28 (`Altersteilzeitgeld.einstellung_beispiele`, `Altersteilzeitgeld.mehrarbeit_beispiele`).**
@@ -84,7 +84,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 151 Mutanten, 145 gültig, 145 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
+Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 155 Mutanten, 149 gültig, 149 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -162,12 +162,20 @@ def entgeltUndAbfertigungErfuellt (lohnausgleich oberwert unterwert : Nat) (beit
 def massgeblicherWert (imBezugszeitraum : Bool) (tatsaechlich unvermindert : Nat) : Nat :=
   if imBezugszeitraum then unvermindert else tatsaechlich
 
-/-- Abs 1: Der Anspruch des Arbeitgebers dem Grunde nach: er beschäftigt eine ältere Arbeitnehmerin oder einen älteren Arbeitnehmer (Pensionsnähe nach Abs 2 Satz 1, Wochen nach Z 1, nicht
-    ausgeschlossen nach Abs 4), die die Arbeitszeit verringern (Z 2) und denen er einen Lohnausgleich gewährt (Z 3 und 4). Die Wertung der Arbeitszeitverringerung bestimmt das Ergebnis, wenn alles
-    andere erfüllt ist.
+/-- Abs 1: Der Anspruch des Arbeitgebers dem Grunde nach: er beschäftigt eine ältere Arbeitnehmerin oder einen älteren Arbeitnehmer (Pensionsnähe nach Abs 2 Satz 1 mit `beginn` und dem Tag
+    der Pensionsvoraussetzung, Wochen nach Z 1, nicht ausgeschlossen nach Abs 4), die die Arbeitszeit verringern (Z 2) und denen er einen Lohnausgleich gewährt (Z 3 und 4). In Zeiträumen mit
+    Wiedereingliederungsgeld oder Kurzarbeit (`imBezugszeitraum`) zählen die bisherige Arbeitszeit (Z 2) und der Oberwert (Z 3) unvermindert (Abs 3 Satz 2, `massgeblicherWert`). Die Wertung
+    der Arbeitszeitverringerung bestimmt das Ergebnis, wenn alles andere erfüllt ist. Die Höhe der Abgeltung ist eine eigene Frage (Abs 5, `lohnausgleichAufwand`, `abgeltung`).
     @key art2p27/abs1 -/
-def anspruchDemGrunde (pensionsnah : Bool) (wochen : Nat) (arbeitszeit : Wertung) (entgeltUndAbfertigung ausgeschlossen : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool (pensionsnah && wochenErfuellt wochen && entgeltUndAbfertigung && !ausgeschlossen)) arbeitszeit
+def anspruchDemGrunde (beginn pensionsvoraussetzung : Datum) (wochen : Nat) (imBezugszeitraum : Bool)
+    (bisherTatsaechlich bisherUnvermindert gesetzlichOderKV neu : Nat)
+    (lohnausgleich oberwertTatsaechlich oberwertUnvermindert unterwert : Nat)
+    (beitraegeAufFruehereGrundlage abfertigungNachFruehererArbeitszeit ausgeschlossen : Bool) : Wertung :=
+  Wertung.und
+    (Wertung.ofBool (pensionsnaehe beginn pensionsvoraussetzung && wochenErfuellt wochen &&
+      entgeltUndAbfertigungErfuellt lohnausgleich (massgeblicherWert imBezugszeitraum oberwertTatsaechlich oberwertUnvermindert) unterwert
+        beitraegeAufFruehereGrundlage abfertigungNachFruehererArbeitszeit && !ausgeschlossen))
+    (arbeitszeitVerringert (massgeblicherWert imBezugszeitraum bisherTatsaechlich bisherUnvermindert) gesetzlichOderKV neu)
 
 /-- Abs 4 Satz 1: Kein Altersteilzeitgeld für Personen, die eine Alterspension, ein Sonderruhegeld oder einen Ruhegenuss beziehen oder die Anspruchsvoraussetzungen dafür erfüllen
     oder das Regelpensionsalter vollendet haben.
@@ -301,16 +309,36 @@ theorem aufwand_beispiele :
     sozialversicherungAufwand 1500 1200 = 300 ∧ sozialversicherungAufwand 1200 1500 = 0 ∧
     abgeltung 1220 300 = (80 * 1520, 100) ∧ abgeltung 0 0 = (0, 100) := by decide
 
-/-- Befund (Abs 1): Der Anspruch dem Grunde nach braucht alle Voraussetzungen und keinen Ausschluss; die Wertung der Arbeitszeit schlägt durch, außer ein anderes Merkmal fehlt. -/
+/-- Befund (Abs 1): Der Anspruch dem Grunde nach braucht alle Voraussetzungen und keinen Ausschluss; die Wertung der Arbeitszeit schlägt durch, außer ein anderes Merkmal fehlt. Das Muster:
+    Beginn 1. 3. 2026, Pensionsvoraussetzung 1. 3. 2028, 884 Wochen, bisherige Arbeitszeit gleich der Normalarbeitszeit (385), verringert auf 154, Lohnausgleich 1000 bei Oberwert 4000 und
+    Unterwert 2000, Beiträge und Abfertigung nach der früheren Arbeitszeit, nicht ausgeschlossen. -/
 theorem anspruch_beispiele :
-    anspruchDemGrunde true 884 .ja true false = .ja ∧ anspruchDemGrunde false 884 .ja true false = .nein ∧
-    anspruchDemGrunde true 883 .ja true false = .nein ∧ anspruchDemGrunde true 884 .nein true false = .nein ∧
-    anspruchDemGrunde true 884 .ja false false = .nein ∧ anspruchDemGrunde true 884 .ja true true = .nein ∧
-    anspruchDemGrunde true 884 .offen true false = .offen ∧ anspruchDemGrunde false 884 .offen true false = .nein := by decide
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 1000 4000 4000 2000 true true false = .ja ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ 884 false 385 385 385 154 1000 4000 4000 2000 true true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 883 false 385 385 385 154 1000 4000 4000 2000 true true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 153 1000 4000 4000 2000 true true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 999 4000 4000 2000 true true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 1000 4000 4000 2000 false true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 1000 4000 4000 2000 true false false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 1000 4000 4000 2000 true true true = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 400 400 385 160 1000 4000 4000 2000 true true false = .offen ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ 884 false 400 400 385 160 1000 4000 4000 2000 true true false = .nein := by decide +kernel
 
-/-- Befund (Abs 3 Satz 2): In Zeiten von Wiedereingliederungsgeld oder Kurzarbeit zählt der unverminderte Wert. -/
+/-- Befund (Abs 3 Satz 2 mit Abs 2 Z 2 und 3): In Zeiten von Wiedereingliederungsgeld oder Kurzarbeit zählen die bisherige Arbeitszeit und der Oberwert unvermindert. Die bisherige Arbeitszeit
+    100 statt 385 würde die Z 2 verfehlen (unter 60 vH der Normalarbeitszeit), zählt im Bezugszeitraum aber mit 385; der tatsächliche Oberwert 3000 statt 4000 senkt den verlangten
+    Lohnausgleich von 1000 auf 500, im Bezugszeitraum gilt der Oberwert 4000. -/
 theorem massgeblich_beispiele :
-    massgeblicherWert true 100 385 = 385 ∧ massgeblicherWert false 100 385 = 100 := by decide
+    massgeblicherWert true 100 385 = 385 ∧ massgeblicherWert false 100 385 = 100 ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 true 100 385 385 154 1000 4000 4000 2000 true true false = .ja ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 100 385 385 154 1000 4000 4000 2000 true true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 true 385 385 385 154 600 3000 4000 2000 true true false = .nein ∧
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 600 3000 4000 2000 true true false = .ja := by decide +kernel
+
+/-- Befund (Abs 1 mit Abs 5): Der Anspruch dem Grunde nach und die Höhe der Abgeltung gehören zusammen: im Muster mit Lohnausgleich 1000 (Unterschied 4000 zu 2000, die Hälfte 1000) und
+    Dienstgeberbeiträgen 220 beträgt der Aufwand 1220; ein höherer Lohnausgleich 1500 erhöht ihn nicht. -/
+theorem anspruch_und_abgeltung :
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 884 false 385 385 385 154 1500 4000 4000 2000 true true false = .ja ∧
+    abgeltung (lohnausgleichAufwand 1500 220 4000 2000) 300 = (80 * 1520, 100) := by decide +kernel
 
 /-- Befund: Die Anpassung der Teilbeträge erst bei mehr als 20 Euro Unterschied, in beide Richtungen. -/
 theorem anpassung_beispiele :
