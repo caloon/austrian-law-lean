@@ -61,7 +61,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 168 (44 T
 **Wortlautfragen:**
 
 * **Zerlegung der §§ 168 und 169:** Das RIS teilt § 169 Sätze 2 und 3 bei dem Verweis „§.“ (168); der Verweis auf die „dreimonatige Frist“ gehört zum Satz 2.
-* **Beginn der Dreimonatsfrist (§ 168 Satz 3):** „seit der Anzeige“ – das Modell rechnet mit `Datum.plusMonate 3` ohne Verschiebung nach § 126 (`mindestdauerEnde`), weil nichts „vorzunehmen“ ist; das Ende der Sperre ist der Tag danach (`sperrfristEnde`).
+* **Ob § 126 Abs 2 auf die Dreimonatsfrist des § 168 Satz 3 anzuwenden ist:** § 126 Abs 2 sagt allgemein „das Ende einer Frist“, die Dreimonatsfrist ist aber eine Sperre, bis zu deren Ende nichts vorzunehmen ist. Das Modell wendet § 126 Abs 2 an (`mindestdauerEnde`, `sperrfristEnde`) und führt die Gegenlesart ohne Verschiebung als `mindestdauerRechnerisch` (`mindestdauer_lesarten_weichen_ab`); einen Beleg in Rechtsprechung oder Lehre hat die Abfrage nicht ergeben.
 
 ## Befunde
 
@@ -79,11 +79,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 168 (44 T
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach dem Modellieren): 35 Mutanten, 35 gültig, 35 getötet, 0 überlebt, 0 ungültig. Ohne brechenden Mutanten sind `ruhen_unabhaengig_vom_nebenintervenienten` und `ruhen_dauer_unabhaengig_von_ruecknahme`: Sie beweisen die Unerheblichkeit eines Parameters (`ruhenWirksam` ohne Nebenintervenienten, `ruhenDauert` mit `_antragZurueckgenommen`), die Mutanten des Werkzeugs lassen diese Parameter unberührt; die Werte sichern `ruhen_wirksam_grenzen` und `ruhen_dauer_grenzen`.
+`tools/mutiere.py` (Lauf nach dem Modellieren): 38 Mutanten, 36 gültig, 35 getötet, 1 überlebt, 2 ungültig. Der Überlebende setzt in `mindestdauerEnde` den Karfreitag-Schalter von `Regel.zpo126.verschiebe` auf `true`; bei `Regel.zpo126` hat er keine Wirkung (`Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende`), der Mutant ist gleichwertig. Ohne brechenden Mutanten sind `mindestdauer_nie_frueher` (Eigenschaft, die auch die meisten Mutanten behalten), `ruhen_unabhaengig_vom_nebenintervenienten` und `ruhen_dauer_unabhaengig_von_ruecknahme`: Sie beweisen die Unerheblichkeit eines Parameters (`ruhenWirksam` ohne Nebenintervenienten, `ruhenDauert` mit `_antragZurueckgenommen`), die Mutanten des Werkzeugs lassen diese Parameter unberührt; die Werte sichern `ruhen_wirksam_grenzen` und `ruhen_dauer_grenzen`.
 
 ## Nicht modelliert
 
-
+* Keine; alle Stellen des Moduls sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,24 +127,29 @@ def fristLaeuftWaehrendRuhen (ruht notfrist : Bool) : Ausgang :=
 def ladungMoeglichWaehrendRuhen (ruht : Bool) : Ausgang :=
   AustrianLawLean.ZPO.UnterbrechungWirkung163.ladungMoeglich ruht
 
-/-- Der letzte Tag der Mindestdauer des Ruhens: drei Monate seit der Anzeige der Vereinbarung (§ 125 Abs 2 ZPO: der Tag gleicher Zahl im dritten Monat, fehlt er, der letzte Tag dieses Monats,
-    `Datum.plusMonate`). Es ist eine Sperrfrist, bis zu deren Ende nichts vorzunehmen ist: Die Verschiebung nach § 126 Abs 2 gilt hier nicht (sie gilt nur für Fristen, bis zu deren Ende
-    etwas vorzunehmen ist).
-    * @key p168/t1/satz3 -/
-def mindestdauerEnde (anzeige : Datum) : Tag := (anzeige.plusMonate 3).toTag
+/-- Das rechnerische Ende der Mindestdauer des Ruhens: drei Monate seit der Anzeige der Vereinbarung (§ 125 Abs 2 ZPO: der Tag gleicher Zahl im dritten Monat, fehlt er, der letzte Tag dieses Monats,
+    `Datum.plusMonate`), ohne Verschiebung nach § 126 Abs 2. Das ist die Gegenlesart: Die Dreimonatsfrist ist eine Sperrfrist, bis zu deren Ende nichts vorzunehmen ist (kein Beleg in Rechtsprechung
+    oder Lehre in der Abfrage; siehe `mindestdauerEnde`). -/
+def mindestdauerRechnerisch (anzeige : Datum) : Tag := (anzeige.plusMonate 3).toTag
 
-/-- Kann das Verfahren aufgenommen werden? Vor Ablauf von drei Monaten seit der Anzeige nicht (`ausgeschlossen`, auch am letzten Tag der Mindestdauer); danach regelt Satz 3 nichts (`nichtGeregelt`).
+/-- Der letzte Tag der Mindestdauer des Ruhens nach dem Wortlaut: § 126 Abs 2 sagt allgemein „das Ende einer Frist“; fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, ist der
+    nächste andere Tag der letzte (`Regel.zpo126`, Baustein `Bevollmaechtigte34.tagesfristEnde`-Art). Die Gegenlesart ohne Verschiebung ist `mindestdauerRechnerisch`.
     * @key p168/t1/satz3 -/
-def aufnahmeNachMindestdauer (anzeige : Datum) (tag : Tag) : Ausgang :=
-  if tag ≤ mindestdauerEnde anzeige then .ausgeschlossen else .nichtGeregelt
+def mindestdauerEnde (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (anzeige : Datum) : Tag :=
+  AustrianLawLean.Grundlagen.Fristende.Regel.zpo126.verschiebe k false (mindestdauerRechnerisch anzeige)
+
+/-- Kann das Verfahren aufgenommen werden? Vor Ablauf von drei Monaten seit der Anzeige nicht (`ausgeschlossen`, auch am letzten Tag der Mindestdauer nach § 126 Abs 2); danach regelt Satz 3 nichts (`nichtGeregelt`).
+    * @key p168/t1/satz3 -/
+def aufnahmeNachMindestdauer (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (anzeige : Datum) (tag : Tag) : Ausgang :=
+  if tag ≤ mindestdauerEnde k anzeige then .ausgeschlossen else .nichtGeregelt
 
 /-! ## Dauer des Ruhens (§ 169) -/
 
 /-- Das Ende der Sperre: die dreimonatige Frist oder die vereinbarte Zeit, je nachdem, was später endet. -/
-def sperrfristEnde (anzeige : Datum) (vereinbarteZeitEndetAm : Option Tag) : Tag :=
+def sperrfristEnde (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (anzeige : Datum) (vereinbarteZeitEndetAm : Option Tag) : Tag :=
   match vereinbarteZeitEndetAm with
-  | none => mindestdauerEnde anzeige
-  | some t => max (mindestdauerEnde anzeige) t
+  | none => mindestdauerEnde k anzeige
+  | some t => max (mindestdauerEnde k anzeige) t
 
 /-- Dauert das Ruhen fort? Es dauert, bis eine Partei die Anberaumung einer Tagsatzung (oder, wenn das Verfahren während einer Frist eingestellt wurde, die neuerliche Bestimmung einer Frist)
     beantragt: Antrag nach der Sperrfrist beendet es (`ausgeschlossen`), ohne Antrag oder bei verfrühtem Antrag dauert es (`besteht`; der verfrühte Antrag ist zurückzuweisen, siehe
@@ -255,19 +260,33 @@ theorem ruhen_wie_unterbrechung (u : Bool) :
     fristLaeuftWaehrendRuhen u false = AustrianLawLean.ZPO.UnterbrechungWirkung163.fristLaeuftWeiter u := by
   cases u <;> rfl
 
-/-- Satz 3: Drei Monate seit der Anzeige am 10. 3. 2026 enden mit dem 10. 6. 2026; am 10. 6. ist die Aufnahme noch ausgeschlossen, am 11. 6. nicht mehr. Anzeige am 30. 11. 2026: Der 30. 2. fehlt, die Frist endet am
-    28. 2. 2027 (Klemmregel). -/
+/-- Satz 3: Drei Monate seit der Anzeige am 10. 3. 2026 enden mit dem 10. 6. 2026 (Mittwoch); am 10. 6. ist die Aufnahme noch ausgeschlossen, am 11. 6. nicht mehr. Anzeige am 30. 11. 2026: Der 30. 2. fehlt, das
+    rechnerische Ende ist der 28. 2. 2027 (Klemmregel), ein Sonntag; nach § 126 Abs 2 endet die Frist am Montag, 1. 3. 2027, nach der Gegenlesart am 28. 2. -/
 theorem mindestdauer_beispiele :
-    mindestdauerEnde ⟨2026, 3, 10⟩ = tagNr 2026 6 10 ∧
-    aufnahmeNachMindestdauer ⟨2026, 3, 10⟩ (tagNr 2026 6 10) = .ausgeschlossen ∧ aufnahmeNachMindestdauer ⟨2026, 3, 10⟩ (tagNr 2026 6 11) = .nichtGeregelt ∧
-    aufnahmeNachMindestdauer ⟨2026, 3, 10⟩ (tagNr 2026 6 9) = .ausgeschlossen ∧
-    mindestdauerEnde ⟨2026, 11, 30⟩ = tagNr 2027 2 28 := by
+    mindestdauerEnde AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ = tagNr 2026 6 10 ∧
+    aufnahmeNachMindestdauer AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ (tagNr 2026 6 10) = .ausgeschlossen ∧
+    aufnahmeNachMindestdauer AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ (tagNr 2026 6 11) = .nichtGeregelt ∧
+    aufnahmeNachMindestdauer AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ (tagNr 2026 6 9) = .ausgeschlossen ∧
+    mindestdauerRechnerisch ⟨2026, 11, 30⟩ = tagNr 2027 2 28 ∧
+    mindestdauerEnde AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 30⟩ = tagNr 2027 3 1 := by
   decide +kernel
+
+/-- Die beiden Lesarten der Dreimonatsfrist gehen auseinander, wenn das rechnerische Ende auf einen Sonntag fällt: Am Montag, 1. 3. 2027, ist die Aufnahme nach § 126 Abs 2 noch ausgeschlossen, nach der Gegenlesart nicht mehr. -/
+theorem mindestdauer_lesarten_weichen_ab :
+    aufnahmeNachMindestdauer AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 11, 30⟩ (tagNr 2027 3 1) = .ausgeschlossen ∧
+    (if tagNr 2027 3 1 ≤ mindestdauerRechnerisch ⟨2026, 11, 30⟩ then Ausgang.ausgeschlossen else Ausgang.nichtGeregelt) = .nichtGeregelt := by
+  decide +kernel
+
+/-- Das Ende nach § 126 Abs 2 ist nie früher als das rechnerische Ende. -/
+theorem mindestdauer_nie_frueher (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (a : Datum) :
+    mindestdauerRechnerisch a ≤ mindestdauerEnde k a :=
+  Bevollmaechtigte34.tagesfristEnde_nie_frueher k (mindestdauerRechnerisch a) 0
 
 /-- Die Sperre endet mit dem späteren der beiden Zeitpunkte. -/
 theorem sperrfrist_beispiele :
-    sperrfristEnde ⟨2026, 3, 10⟩ none = tagNr 2026 6 10 ∧ sperrfristEnde ⟨2026, 3, 10⟩ (some (tagNr 2026 5 1)) = tagNr 2026 6 10 ∧
-    sperrfristEnde ⟨2026, 3, 10⟩ (some (tagNr 2026 9 1)) = tagNr 2026 9 1 := by
+    sperrfristEnde AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ none = tagNr 2026 6 10 ∧
+    sperrfristEnde AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ (some (tagNr 2026 5 1)) = tagNr 2026 6 10 ∧
+    sperrfristEnde AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 10⟩ (some (tagNr 2026 9 1)) = tagNr 2026 9 1 := by
   decide +kernel
 
 /-- § 169 Satz 1: Ein Antrag nach der Sperrfrist beendet das Ruhen, einer an ihrem letzten Tag nicht. Die Rücknahme ändert nichts. -/

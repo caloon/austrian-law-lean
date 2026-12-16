@@ -67,7 +67,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 187 (29 T
 
 **Rechtsprechung:** OGH RS0037003: »Ein Rekurs ist nur gegen die Entscheidung zulässig, womit ein Verfahren unterbrochen wird. Gegen einen die Unterbrechung abändernden Beschluss findet kein weiterer Rechtszug statt.«; OGH RS0037020: »Die Verweigerung der Unterbrechung ist nur in jenen Fällen anfechtbar, in denen das Gericht über die Vorfrage nicht selbst entscheiden darf, sondern das Verfahren bis zur Entscheidung einer anderer Behörde unterbrechen muss. Liegt ein solcher Ausnahmefall nicht vor, ist eine Anfechtung der Ablehnung der Unterbrechung ausgeschlossen, in welcher Form immer die Ablehnung ausgesprochen wurde.«; OGH RS0037034: »Die Vorschrift des § 192 Abs 2 ZPO, wonach die Abweisung eines Unterbrechungsantrages durch ein Rechtsmittel nicht angefochten werden kann, ist lediglich in jenen Fällen unanwendbar, in welchen das Gesetz eine Unterbrechung zwingend vorschreibt (hier § 9 KrntHöfeG).«
 
-**Modell:** `rechtsmittelWortlaut` folgt dem Wortlaut (nur die Anordnung ohne Unterbrechung ist ausgeschlossen, im Übrigen `nichtGeregelt`); `rechtsmittel` folgt der Rechtsprechung (`rechtsmittel_lesarten_weichen_ab`).
+**Modell:** `rechtsmittelWortlaut` folgt dem Wortlaut (Anordnungen ohne Unterbrechung und die Ablehnung der Unterbrechung sind ausgeschlossen, die Anordnung der Unterbrechung `nichtGeregelt`); `rechtsmittel` folgt der Rechtsprechung. Die Lesarten gehen nur bei der Anordnung der Unterbrechung und bei der Ablehnung einer gesetzlich zwingenden Unterbrechung auseinander (`rechtsmittel_lesarten_weichen_ab`).
 
 **Wortlautfragen:**
 
@@ -90,11 +90,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 187 (29 T
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach dem Modellieren): 27 Mutanten, 27 gültig, 27 getötet, 0 überlebt, 0 ungültig. Ohne brechenden Mutanten sind `einzelrichtersache_unerheblich`, `verbindbar_monoton`, `unterbrechungVorfrage_monoton`, `unterbrechungStrafverdacht_monoton` und `rechtsmittel_lesarten_weichen_ab`; Die `*_monoton`-Sätze und die Sätze „unabhängig von …“ beweisen Eigenschaften (Monotonie, Unerheblichkeit eines Parameters), die auch die Mutanten des Werkzeugs meist behalten; sie sichern die Schnittstelle, nicht die Werte, und die Werte sichern die `*_beispiele`-Sätze. Für `verbindbarMitEinzelrichtersache`, `getrenntVerhandeln` und `rechtsmittelWortlaut` sind Handmutanten getötet (konstantes `.besteht` bricht `einzelrichtersache_unerheblich`, `.anderes` auf `ausgeschlossen` bricht `trennung_beispiele`, `verfuegtUnterbrechung` auf `ausgeschlossen` bricht `aufhebung_beispiele`).
+`tools/mutiere.py` (Lauf nach dem Modellieren): 27 Mutanten, 27 gültig, 27 getötet, 0 überlebt, 0 ungültig. Ohne brechenden Mutanten sind `einzelrichtersache_unerheblich`, `verbindbar_monoton`, `unterbrechungVorfrage_monoton` und `unterbrechungStrafverdacht_monoton`; Die `*_monoton`-Sätze und die Sätze „unabhängig von …“ beweisen Eigenschaften (Monotonie, Unerheblichkeit eines Parameters), die auch die Mutanten des Werkzeugs meist behalten; sie sichern die Schnittstelle, nicht die Werte, und die Werte sichern die `*_beispiele`-Sätze. Für `verbindbarMitEinzelrichtersache`, `getrenntVerhandeln` und `rechtsmittelWortlaut` sind Handmutanten getötet (konstantes `.besteht` bricht `einzelrichtersache_unerheblich`, `.anderes` auf `ausgeschlossen` bricht `trennung_beispiele`, `verfuegtUnterbrechung` auf `ausgeschlossen` bricht `aufhebung_beispiele`).
 
 ## Nicht modelliert
 
-
+* Keine; alle Stellen des Moduls sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -197,10 +197,10 @@ def unterbrechungAufAntrag (f : Fall190) (antrag : Bool) : Ausgang :=
   | .anderer => .nichtGeregelt
   | _ => if antrag then .besteht else .ausgeschlossen
 
-/-- Ist das Verfahren nach der rechtskräftigen Erledigung aufzunehmen? Ja (`besteht`), auf Antrag oder von Amts wegen, sobald das andere Verfahren rechtskräftig erledigt ist; vorher nicht (`ausgeschlossen`).
+/-- Ist das Verfahren nach der rechtskräftigen Erledigung aufzunehmen? Ja (`besteht`), auf Antrag oder von Amts wegen, sobald das andere Verfahren rechtskräftig erledigt ist; vorher regelt Abs 3 nichts (`nichtGeregelt`; der Senat kann die Unterbrechung nach § 192 Abs 1 auch früher aufheben, siehe `aufhebbar`).
     * @key p190/abs3 -/
 def aufnahmeNachErledigung (rechtskraeftigErledigt : Bool) : Ausgang :=
-  if rechtskraeftigErledigt then .besteht else .ausgeschlossen
+  if rechtskraeftigErledigt then .besteht else .nichtGeregelt
 
 /-- Die Lage für die Unterbrechung wegen Strafverdachts. -/
 structure Lage191 where
@@ -221,10 +221,10 @@ def unterbrechungStrafverdacht (l : Lage191) : Ausgang :=
 def unterbrechungBeiBeispiel (verdachtGruende : Bool) (l : Lage191) : Ausgang :=
   if verdachtGruende then unterbrechungStrafverdacht { l with verdachtBesteht := true } else unterbrechungStrafverdacht l
 
-/-- Nach rechtskräftiger Erledigung des Strafverfahrens ist das Verfahren aufzunehmen: `besteht`, vorher `ausgeschlossen`.
+/-- Nach rechtskräftiger Erledigung des Strafverfahrens ist das Verfahren aufzunehmen: `besteht`; vorher regelt Abs 3 nichts (`nichtGeregelt`; Aufhebung der Unterbrechung nach § 192 Abs 1 bleibt möglich).
     * @key p191/abs3 -/
 def aufnahmeNachStrafverfahren (rechtskraeftigErledigt : Bool) : Ausgang :=
-  if rechtskraeftigErledigt then .besteht else .ausgeschlossen
+  if rechtskraeftigErledigt then .besteht else .nichtGeregelt
 
 /-! ## Aufhebung und Rechtsmittel (§ 192) -/
 
@@ -244,15 +244,15 @@ inductive Anordnung where
   | ablehnungDerUnterbrechung
   deriving DecidableEq, Repr
 
-/-- Kann die Anordnung durch ein Rechtsmittel angefochten werden, nach dem Wortlaut? Soweit sie nicht eine Unterbrechung verfügt, nein (`ausgeschlossen`); für die Anordnung der Unterbrechung und für die Ablehnung der Unterbrechung sagt der Wortlaut
-    nichts (`nichtGeregelt`; kein Umkehrschluss auf „ja“).
+/-- Kann die Anordnung durch ein Rechtsmittel angefochten werden, nach dem Wortlaut? Soweit sie nicht eine Unterbrechung verfügt, nein (`ausgeschlossen`); die Ablehnung der Unterbrechung ist keine Anordnung, die eine Unterbrechung verfügt, und daher ebenfalls ausgeschlossen (so auch die Rechtsprechung, die
+    nur den Fall zwingender Unterbrechung ausnimmt, OGH RS0037034); für die Anordnung der Unterbrechung sagt der Wortlaut nichts (`nichtGeregelt`; kein Umkehrschluss auf „ja“).
     * @key p192/abs2/satz1
     * @key p192/abs2/satz2 -/
 def rechtsmittelWortlaut (a : Anordnung) : Ausgang :=
   match a with
   | .ohneUnterbrechung => .ausgeschlossen
   | .verfuegtUnterbrechung => .nichtGeregelt
-  | .ablehnungDerUnterbrechung => .nichtGeregelt
+  | .ablehnungDerUnterbrechung => .ausgeschlossen
 
 /-- Kann die Anordnung durch ein Rechtsmittel angefochten werden, nach der Rechtsprechung? Der Rekurs ist gegen die Entscheidung zulässig, womit unterbrochen wird (OGH RS0037003: `besteht`); die Ablehnung der Unterbrechung
     ist nur anfechtbar, wenn das Gesetz die Unterbrechung zwingend vorschreibt, das Gericht über die Vorfrage also nicht selbst entscheiden darf (OGH RS0037020, RS0037034); sonst ist sie unanfechtbar (`ausgeschlossen`). Die übrigen
@@ -294,9 +294,9 @@ theorem unterbrechung_beispiele :
     unterbrechungVorfrage ⟨.ja, false⟩ = .ausgeschlossen ∧
     unterbrechungAufAntrag .zulaessigkeitNebenintervention true = .besteht ∧ unterbrechungAufAntrag .zulaessigkeitNebenintervention false = .ausgeschlossen ∧
     unterbrechungAufAntrag .gemeinschaftlichBeklagtWegenDritten true = .besteht ∧ unterbrechungAufAntrag .anderer true = .nichtGeregelt ∧
-    aufnahmeNachErledigung true = .besteht ∧ aufnahmeNachErledigung false = .ausgeschlossen ∧
+    aufnahmeNachErledigung true = .besteht ∧ aufnahmeNachErledigung false = .nichtGeregelt ∧
     unterbrechungStrafverdacht ⟨true, .ja⟩ = .besteht ∧ unterbrechungStrafverdacht ⟨true, .nein⟩ = .ausgeschlossen ∧ unterbrechungStrafverdacht ⟨true, .offen⟩ = .offen ∧
-    unterbrechungStrafverdacht ⟨false, .ja⟩ = .ausgeschlossen ∧ aufnahmeNachStrafverfahren true = .besteht ∧ aufnahmeNachStrafverfahren false = .ausgeschlossen := by
+    unterbrechungStrafverdacht ⟨false, .ja⟩ = .ausgeschlossen ∧ aufnahmeNachStrafverfahren true = .besteht ∧ aufnahmeNachStrafverfahren false = .nichtGeregelt := by
   decide
 
 theorem unterbrechungVorfrage_monoton (b : Bool) : Monoton (fun w : Wertung => unterbrechungVorfrage ⟨w, b⟩) := by
@@ -315,14 +315,14 @@ theorem beispiel_ersetzt_wertung_nicht (w : Wertung) :
 
 theorem aufhebung_beispiele :
     aufhebbar false false = .besteht ∧ aufhebbar true false = .ausgeschlossen ∧ aufhebbar false true = .ausgeschlossen ∧ aufhebbar true true = .ausgeschlossen ∧
-    rechtsmittelWortlaut .ohneUnterbrechung = .ausgeschlossen ∧ rechtsmittelWortlaut .verfuegtUnterbrechung = .nichtGeregelt ∧ rechtsmittelWortlaut .ablehnungDerUnterbrechung = .nichtGeregelt ∧
+    rechtsmittelWortlaut .ohneUnterbrechung = .ausgeschlossen ∧ rechtsmittelWortlaut .verfuegtUnterbrechung = .nichtGeregelt ∧ rechtsmittelWortlaut .ablehnungDerUnterbrechung = .ausgeschlossen ∧
     rechtsmittel .ohneUnterbrechung false = .ausgeschlossen ∧ rechtsmittel .verfuegtUnterbrechung false = .besteht ∧ rechtsmittel .ablehnungDerUnterbrechung false = .ausgeschlossen ∧
     rechtsmittel .ablehnungDerUnterbrechung true = .besteht := by
   decide
 
-/-- Wortlaut und Rechtsprechung gehen auseinander, sobald die Anordnung die Unterbrechung verfügt oder ablehnt: der Wortlaut schweigt, die Rechtsprechung gibt dort (nur bei zwingender Unterbrechung) ein Rechtsmittel oder nicht. -/
+/-- Wortlaut und Rechtsprechung gehen auseinander bei der Anordnung der Unterbrechung (der Wortlaut schweigt, die Rechtsprechung gibt den Rekurs) und bei der Ablehnung nur, wenn das Gesetz die Unterbrechung zwingend vorschreibt (OGH RS0037020, RS0037034). -/
 theorem rechtsmittel_lesarten_weichen_ab (a : Anordnung) (z : Bool) :
-    rechtsmittel a z ≠ rechtsmittelWortlaut a ↔ a ≠ .ohneUnterbrechung := by
+    rechtsmittel a z ≠ rechtsmittelWortlaut a ↔ (a = .verfuegtUnterbrechung ∨ (a = .ablehnungDerUnterbrechung ∧ z = true)) := by
   cases a <;> cases z <;> simp [rechtsmittel, rechtsmittelWortlaut]
 
 end AustrianLawLean.ZPO.Verbindung187

@@ -60,7 +60,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 163 (40 T
 
 **Rechtsprechung:** OGH RS0135529: »Parteihandlungen, die lediglich auf Feststellung, Aufrechterhaltung oder Beendigung der Unterbrechung abzielen, sind auch während des Stillstands zulässig.«
 
-**Modell:** `handlungWirkungWortlaut` lässt jede Handlung der anderen Partei gegenüber wirkungslos sein, `handlungWirkung` nimmt Handlungen aus, die nur auf Feststellung, Aufrechterhaltung oder Beendigung der Unterbrechung zielen (`handlung_lesarten_weichen_ab`).
+**Modell:** `handlungWirkungWortlaut` lässt jede Handlung der anderen Partei gegenüber wirkungslos sein, `handlungWirkung` nimmt Handlungen aus, die nur auf Feststellung, Aufrechterhaltung oder Beendigung der Unterbrechung zielen, und führt sie als `Wirkung.zulaessig`; der Rechtssatz spricht nur von Zulässigkeit, nicht von der Wirkung gegenüber der anderen Partei (`handlung_lesarten_weichen_ab`).
 
 ### Das Gericht für den Aufnahmeantrag: das der Unterbrechung nach dem Wortlaut, nach der Aktenvorlage das Rechtsmittelgericht
 **Art:** Höchstgericht
@@ -96,7 +96,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 163 (40 T
 
 ## Nicht modelliert
 
-
+* Keine; alle Stellen des Moduls sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -142,8 +142,8 @@ def fristendeNachAufnahme (k : Fristkalender) (aufnahme : Tag) (tage : Nat) (_be
 inductive Wirkung where
   /-- Die Handlung ist der anderen Partei gegenüber ohne rechtliche Wirkung. -/
   | ohneRechtlicheWirkung
-  /-- Die Handlung ist wirksam (Ausnahme der Rechtsprechung). -/
-  | wirksam
+  /-- Die Handlung ist auch während der Unterbrechung zulässig (Ausnahme der Rechtsprechung); ob sie der anderen Partei gegenüber Wirkung hat, sagt der Rechtssatz nicht. -/
+  | zulaessig
   /-- Die Norm sagt dazu nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -163,13 +163,13 @@ def handlungWirkungWortlaut (unterbrochen : Bool) (ziel : Handlungsziel) : Wirku
   if unterbrochen && decide (ziel = .streitsache) then .ohneRechtlicheWirkung else .nichtGeregelt
 
 /-- Wirkung einer Prozesshandlung während der Unterbrechung nach der Rechtsprechung: Handlungen, die lediglich auf Feststellung, Aufrechterhaltung oder Beendigung der Unterbrechung abzielen,
-    sind auch während des Stillstands zulässig und wirksam (OGH RS0135529); das gilt für den Antrag auf Aufnahme nach § 164.
+    sind auch während des Stillstands zulässig (OGH RS0135529: `Wirkung.zulaessig`); ob sie der anderen Partei gegenüber wirken, sagt der Rechtssatz nicht.
     * @key p163/abs2 -/
 def handlungWirkung (unterbrochen : Bool) (ziel : Handlungsziel) : Wirkung :=
   if !unterbrochen then .nichtGeregelt
   else match ziel with
     | .streitsache => .ohneRechtlicheWirkung
-    | .nurUnterbrechung => .wirksam
+    | .nurUnterbrechung => .zulaessig
 
 /-- Darf das Gericht während der Unterbrechung handeln? Nach der Rechtsprechung (OGH RS0036996) sind Gerichtshandlungen, die nicht bloß dem durch die Unterbrechung geschaffenen Zustand
     Rechnung tragen, unzulässig (`ausgeschlossen`), insbesondere Urteile, die nicht schon vor der Unterbrechung bindend gefällt wurden oder dem Abs 3 unterstehen; zulässig sind sie in
@@ -370,7 +370,7 @@ theorem fristende_nie_frueher (k : Fristkalender) (a : Tag) (t v : Nat) : a + t 
 theorem handlung_beispiele :
     handlungWirkungWortlaut true .streitsache = .ohneRechtlicheWirkung ∧ handlungWirkungWortlaut true .nurUnterbrechung = .nichtGeregelt ∧
     handlungWirkungWortlaut false .streitsache = .nichtGeregelt ∧
-    handlungWirkung true .streitsache = .ohneRechtlicheWirkung ∧ handlungWirkung true .nurUnterbrechung = .wirksam ∧
+    handlungWirkung true .streitsache = .ohneRechtlicheWirkung ∧ handlungWirkung true .nurUnterbrechung = .zulaessig ∧
     handlungWirkung false .nurUnterbrechung = .nichtGeregelt := by
   decide
 

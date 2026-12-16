@@ -35,7 +35,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 171 (5 Tr
 * § 171, OGH **RS0132070** (`ECLI:AT:OGH0002:2018:RS0132070`, 6Ob82/18d; 2018-05-24): »Das Gericht kann Tonaufnahmen im Rahmen der Sitzungspolizei ausdrücklich untersagen. Unabhängig von einer derartigen Anordnung sind jedoch Tonaufnahmen von Gerichtsverhandlungen unzulässig, sofern nicht ausnahmsweise alle Beteiligten sich damit zumindest schlüssig für einverstanden erklärt haben. Zur Vermeidung von Missverständnissen und von zivil- wie disziplinärer Verantwortlichkeit ist die Einholung einer ausdrücklichen Zustimmung aller Beteiligten zweckmäßig.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171.tonaufnahmeZulaessig`.
 * § 171, OGH **RS0036675** (`ECLI:AT:OGH0002:1989:RS0036675`, 9ObA120/89; 1989-05-10): »Es liegt kein ungerechtfertigter Ausschluß der Öffentlichkeit im Sinne des § 477 Abs 1 Z 7 ZPO vor, wenn das erkennende Gericht in einer Zivilrechtssache über den Zeitpunkt der üblichen - aus Sicherheitsgründen verfügten - Nachtsperre des Haustors eines Gerichtsgebäudes hinaus (mit bereits anwesenden Zuhörern) weiterverhandelt und dadurch, die Teilnahme weiterer Zuhörer bei der Verhandlung nicht mehr möglich ist.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171.ausschlussUngerechtfertigt`.
 * § 171, OGH **RS0036688** (`ECLI:AT:OGH0002:1989:RS0036688`, 9ObA120/89; 1989-05-10): »Obwohl die Öffentlichkeit der Verhandlung im allgemeinen nur dann hergestellt ist, wenn jedermann, der an ihr teilnehmen will, ohne Hindernis Zutritt hat, sind nach allgemeiner Auffassung auch Einschränkungen in bezug auf die Platzverhältnisse am Verhandlungsort, die, wenn der Richter in seinem Arbeitszimmer verhandeln muß, einschneidend sein können, durchaus zulässig.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171.ausschlussUngerechtfertigt`.
-* § 172, OGH **RS0133553** (`ECLI:AT:OGH0002:2021:RS0133553`, 2Ob173/20k; 2021-02-25): »Erwächst der Beschluss auf Ausschließung der Öffentlichkeit infolge Rechtsmittelverzichts in Rechtskraft, ist dem Berufungsgericht die amtswegige Wahrnehmung des Nichtigkeitsgrundes des § 477 Abs 1 Z 7 ZPO verwehrt.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171.abgesondertesRechtsmittelGegenAusschluss`.
+* § 172, OGH **RS0133553** (`ECLI:AT:OGH0002:2021:RS0133553`, 2Ob173/20k; 2021-02-25): »Erwächst der Beschluss auf Ausschließung der Öffentlichkeit infolge Rechtsmittelverzichts in Rechtskraft, ist dem Berufungsgericht die amtswegige Wahrnehmung des Nichtigkeitsgrundes des § 477 Abs 1 Z 7 ZPO verwehrt.« Einordnung: Nach Rechtsmittelverzicht ist die Nichtigkeit nicht mehr von Amts wegen wahrzunehmen; berücksichtigt in `AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171.nichtigkeitAmtswegigWahrnehmbar`.
 
 ## Spannungen
 
@@ -60,11 +60,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 171 (5 Tr
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach dem Modellieren): 29 Mutanten, 29 gültig, 28 getötet, 1 überlebt, 0 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.oder` in `ausschlussGeboten`; `oder` ist symmetrisch, der Mutant ist gleichwertig. Ohne brechenden Mutanten sind `zutrittVerweigerbar_monoton`, `ausschlussUngerechtfertigt_monoton`, `ausschlussAufAntrag_monoton`, `hindernis_beispiele`, `zutritt_trotz_ausschluss_beispiele` und `einvernehmung_beispiele`; Die `*_monoton`-Sätze und die Sätze „unabhängig von …“ beweisen Eigenschaften (Monotonie, Unerheblichkeit eines Parameters), die auch die Mutanten des Werkzeugs meist behalten; sie sichern die Schnittstelle, nicht die Werte, und die Werte sichern die `*_beispiele`-Sätze. Für `ausschlussUngerechtfertigt`, `zutrittTrotzAusschluss`, `oeffentlichkeitErforderlich` und `einvernehmungNichtOeffentlich` sind Handmutanten getötet (`.keines` auf `ausgeschlossen` bricht `hindernis_beispiele`, `.nachAbs1` auf `ausgeschlossen` bricht `zutritt_trotz_ausschluss_beispiele`, die beiden Arten-Mutanten brechen `einvernehmung_beispiele`).
+`tools/mutiere.py` (Lauf nach dem Modellieren): 30 Mutanten, 29 gültig, 28 getötet, 1 überlebt, 1 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.oder` in `ausschlussGeboten`; `oder` ist symmetrisch, der Mutant ist gleichwertig. Ohne brechenden Mutanten sind `zutrittVerweigerbar_monoton`, `ausschlussUngerechtfertigt_monoton`, `ausschlussAufAntrag_monoton`, `hindernis_beispiele`, `zutritt_trotz_ausschluss_beispiele` und `einvernehmung_beispiele`; Die `*_monoton`-Sätze und die Sätze „unabhängig von …“ beweisen Eigenschaften (Monotonie, Unerheblichkeit eines Parameters), die auch die Mutanten des Werkzeugs meist behalten; sie sichern die Schnittstelle, nicht die Werte, und die Werte sichern die `*_beispiele`-Sätze. Für `ausschlussUngerechtfertigt`, `zutrittTrotzAusschluss`, `oeffentlichkeitErforderlich` und `einvernehmungNichtOeffentlich` sind Handmutanten getötet (`.keines` auf `ausgeschlossen` bricht `hindernis_beispiele`, `.nachAbs1` auf `ausgeschlossen` bricht `zutritt_trotz_ausschluss_beispiele`, die beiden Arten-Mutanten brechen `einvernehmung_beispiele`).
 
 ## Nicht modelliert
 
-
+* Keine; alle Stellen des Moduls sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,7 +118,10 @@ def ausschlussUngerechtfertigt (h : Zutrittshindernis) (sonstigesHindernisGerech
   match h with
   | .keines => .nichtGeregelt
   | .platzverhaeltnisse | .nachtsperreAusSicherheitsgruenden => .ausgeschlossen
-  | .sonstiges => Ausgang.ausWertung (Wertung.nicht sonstigesHindernisGerechtfertigt)
+  | .sonstiges => match sonstigesHindernisGerechtfertigt with
+    | .ja => .ausgeschlossen
+    | .nein => .besteht
+    | .offen => .offen
 
 /-- Sind Tonaufnahmen von Gerichtsverhandlungen zulässig? Wenn das Gericht sie im Rahmen der Sitzungspolizei ausdrücklich untersagt hat: nein (`ausgeschlossen`); sonst sind sie unzulässig, sofern
     nicht alle Beteiligten sich zumindest schlüssig einverstanden erklärt haben (OGH RS0132070: `ausgeschlossen`); sind alle einverstanden und ist nichts untersagt, sagt der Rechtssatz nichts (`nichtGeregelt`).
@@ -168,7 +171,7 @@ def ausschlussbeschlussOeffentlichZuVerkuenden (istBeschlussUeberAusschliessung 
   if istBeschlussUeberAusschliessung then .besteht else .nichtGeregelt
 
 /-- Ist ein abgesondertes Rechtsmittel gegen den Beschluss zulässig? Nein (`ausgeschlossen`); sonst regelt Satz 2 nichts. Erwächst der Beschluss infolge Rechtsmittelverzichts in Rechtskraft, ist dem Berufungsgericht
-    die amtswegige Wahrnehmung des Nichtigkeitsgrundes verwehrt (OGH RS0133553, `nichtigkeitAmtswegigWahrnehmbar`).
+    die amtswegige Wahrnehmung des Nichtigkeitsgrundes verwehrt (siehe `nichtigkeitAmtswegigWahrnehmbar`).
     * @key p173/abs2/satz2 -/
 def abgesondertesRechtsmittelGegenAusschluss (istBeschlussUeberAusschliessung : Bool) : Ausgang :=
   if istBeschlussUeberAusschliessung then .ausgeschlossen else .nichtGeregelt
@@ -270,14 +273,14 @@ theorem zutrittVerweigerbar_monoton (n : Nat) : Monoton (zutrittVerweigerbar n) 
 
 theorem hindernis_beispiele :
     ausschlussUngerechtfertigt .platzverhaeltnisse .nein = .ausgeschlossen ∧ ausschlussUngerechtfertigt .nachtsperreAusSicherheitsgruenden .nein = .ausgeschlossen ∧
-    ausschlussUngerechtfertigt .sonstiges .nein = .besteht ∧ ausschlussUngerechtfertigt .sonstiges .ja = .nichtGeregelt ∧ ausschlussUngerechtfertigt .sonstiges .offen = .offen ∧
+    ausschlussUngerechtfertigt .sonstiges .nein = .besteht ∧ ausschlussUngerechtfertigt .sonstiges .ja = .ausgeschlossen ∧ ausschlussUngerechtfertigt .sonstiges .offen = .offen ∧
     ausschlussUngerechtfertigt .keines .nein = .nichtGeregelt := by
   decide
 
 theorem ausschlussUngerechtfertigt_monoton (h : Zutrittshindernis) : Monoton (ausschlussUngerechtfertigt h) := by
   intro x y hxy
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
-  rcases hxy with hxy | hxy <;> subst hxy <;> cases h <;> simp [ausschlussUngerechtfertigt, Ausgang.ausWertung, AustrianLawLean.Grundlagen.Wertung.Wertung.nicht]
+  rcases hxy with hxy | hxy <;> subst hxy <;> cases h <;> simp [ausschlussUngerechtfertigt]
 
 theorem tonaufnahme_beispiele :
     tonaufnahmeZulaessig true true = .ausgeschlossen ∧ tonaufnahmeZulaessig true false = .ausgeschlossen ∧ tonaufnahmeZulaessig false false = .ausgeschlossen ∧

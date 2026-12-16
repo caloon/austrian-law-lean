@@ -38,7 +38,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 160 (18 T
 
 **Wortlautfragen:**
 
-* **Wann ein Rechtsanwalt „unfähig wird, die Vertretung der Partei fortzuführen“ (§ 160 Abs 1):** Der Wortlaut nennt keine Gründe; nach OGH RS0036533 unterbricht eine Erkrankung nie, nur das Erlöschen oder die Einstellung der Rechtsanwaltschaft. Das Modell führt die Ereignisse als `Anwaltsereignis` und lässt andere Ereignisse `nichtGeregelt`; die Rechtsprechung ist dort übernommen, wo ein Rechtssatz sie ausspricht.
+* **Wann ein Rechtsanwalt „unfähig wird, die Vertretung der Partei fortzuführen“ (§ 160 Abs 1):** Der Wortlaut nennt keine Gründe; nach OGH RS0036533 unterbricht eine Erkrankung nie, nur das Erlöschen oder die Einstellung der Rechtsanwaltschaft. Das Modell führt die Ereignisse als `Anwaltsereignis` und behandelt andere Ereignisse wie die Erkrankung als keine Unfähigkeit (`ausgeschlossen`), weil der Rechtssatz „nur“ Erlöschen oder Einstellung nennt.
 * **Zerlegung des § 160 Abs 2 Sätze 4 und 5:** Das RIS teilt den Verweis „§ 37, Absatz 2“ mitten im Satz; beide Teile gehören zusammen (sinngemäße Anwendung des § 37 Abs 2 auf nach Fristablauf überreichte Schriftsätze, `schriftsatzNachFristZuBehandeln37`).
 * **„Wegfall des Hindernisses“ (§ 161 Abs 2):** Wer den Wegfall feststellt, sagt das Gesetz nicht; das Modell nimmt die Aufnahme als Antragsrecht beider Parteien (`aufnahmeNachWegfallDesHindernisses`).
 
@@ -62,7 +62,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 160 (18 T
 
 ## Nicht modelliert
 
-
+* Keine; alle Stellen des Moduls sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -96,15 +96,15 @@ inductive Anwaltsereignis where
 /-- Wird das Verfahren durch den Tod oder die Unfähigkeit des Rechtsanwalts unterbrochen? Nur insoweit, als die Vertretung durch Rechtsanwälte
     geboten ist (Anwaltsprozess): sonst gibt § 160 Abs 1 keine Unterbrechung (`ausgeschlossen`). Tod, Erlöschen der Rechtsanwaltschaft und
     Einstellung der Ausübung unterbrechen (`besteht`), auch wenn ein Stellvertreter bestellt wird (OGH RS0035720; der Parameter ist unerheblich,
-    siehe `unterbrechung_unabhaengig_vom_stellvertreter`); eine Erkrankung unterbricht nie (OGH RS0036533: `ausgeschlossen`); andere Ereignisse regelt
-    der Wortlaut nicht (`nichtGeregelt`).
+    siehe `unterbrechung_unabhaengig_vom_stellvertreter`); eine Erkrankung unterbricht nie (OGH RS0036533: `ausgeschlossen`); andere Ereignisse sind keine Unfähigkeit
+    (OGH RS0036533: „nur“ ein Rechtsanwalt, dessen Rechtsanwaltschaft erloschen oder dessen Ausübung eingestellt ist, `ausgeschlossen`).
     * @key p160/abs1 -/
 def unterbrechungBeiAnwaltswechsel (e : Anwaltsereignis) (anwaltspflicht : Bool) (_stellvertreterBestellt : Bool) : Ausgang :=
   if !anwaltspflicht then .ausgeschlossen
   else match e with
     | .gestorben | .rechtsanwaltschaftErloschen | .ausuebungEingestellt => .besteht
     | .erkrankt => .ausgeschlossen
-    | .andere => .nichtGeregelt
+    | .andere => .ausgeschlossen
 
 /-- Dauert die Unterbrechung noch an? Bis ein anderer Rechtsanwalt bestellt ist und dieser seine Bestellung unter gleichzeitiger Aufnahme des
     Verfahrens dem Gegner angezeigt hat: beides ist nötig (`ausgeschlossen`, sie hat geendet), sonst dauert sie (`besteht`); ohne Unterbrechung regelt
@@ -232,7 +232,7 @@ def aufnahmeDurchPartei (unterbrochen istPartei : Bool) : Ausgang :=
 theorem anwaltswechsel_beispiele :
     unterbrechungBeiAnwaltswechsel .gestorben true false = .besteht ∧ unterbrechungBeiAnwaltswechsel .rechtsanwaltschaftErloschen true false = .besteht ∧
     unterbrechungBeiAnwaltswechsel .ausuebungEingestellt true false = .besteht ∧ unterbrechungBeiAnwaltswechsel .erkrankt true false = .ausgeschlossen ∧
-    unterbrechungBeiAnwaltswechsel .andere true false = .nichtGeregelt ∧ unterbrechungBeiAnwaltswechsel .gestorben false false = .ausgeschlossen := by
+    unterbrechungBeiAnwaltswechsel .andere true false = .ausgeschlossen ∧ unterbrechungBeiAnwaltswechsel .gestorben false false = .ausgeschlossen := by
   decide
 
 /-- Ein mittlerweiliger Stellvertreter ändert an der Unterbrechung nichts (OGH RS0035720). -/

@@ -64,11 +64,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 176 (13 T
 
 ## Mutationstest
 
-`tools/mutiere.py` (Lauf nach dem Modellieren): 32 Mutanten, 30 gültig, 29 getötet, 1 überlebt, 2 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `prozessfoerderungVerletzt`; `und` ist symmetrisch, der Mutant ist gleichwertig. Ohne brechenden Mutanten sind `nurWenn_beispiele`, `nurWenn_monoton`, `vorlesenGeboten_monoton`, `klientenauftrag_entlastet_nicht` und `vorbringenSteht_monoton`; Die `*_monoton`-Sätze und die Sätze „unabhängig von …“ beweisen Eigenschaften (Monotonie, Unerheblichkeit eines Parameters), die auch die Mutanten des Werkzeugs meist behalten; sie sichern die Schnittstelle, nicht die Werte, und die Werte sichern die `*_beispiele`-Sätze. Für `nurWenn` und `vorbringenSteht` sind Handmutanten getötet: `.nein` auf `nichtGeregelt` bricht `nurWenn_beispiele`, `Wertung.nicht` vor dem Argument von `vorbringenSteht` bricht `wahrheit_beispiele`.
+`tools/mutiere.py` (Lauf nach dem Modellieren): 32 Mutanten, 30 gültig, 29 getötet, 1 überlebt, 2 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `prozessfoerderungVerletzt`; `und` ist symmetrisch, der Mutant ist gleichwertig. Ohne brechenden Mutanten sind `nurWenn_beispiele`, `nurWenn_monoton`, `vorlesenBeschraenkt_monoton`, `klientenauftrag_entlastet_nicht` und `vorbringenSteht_monoton`; Die `*_monoton`-Sätze und die Sätze „unabhängig von …“ beweisen Eigenschaften (Monotonie, Unerheblichkeit eines Parameters), die auch die Mutanten des Werkzeugs meist behalten; sie sichern die Schnittstelle, nicht die Werte, und die Werte sichern die `*_beispiele`-Sätze. Für `nurWenn` und `vorbringenSteht` sind Handmutanten getötet: `.nein` auf `nichtGeregelt` bricht `nurWenn_beispiele`, `Wertung.nicht` vor dem Argument von `vorbringenSteht` bricht `wahrheit_beispiele`.
 
 ## Nicht modelliert
 
-
+* Keine; alle Stellen des Moduls sind einer Definition oder einem Satz zugeordnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -158,10 +158,10 @@ def ablesenZulaessig (stattMuendlichenVorbringens : Bool) : Ausgang :=
 def wohnortInVortraegen (geheimhaltungsinteresseDargetan : Wertung) (wohnortGesondertBekannt : Bool) : Ausgang :=
   AustrianLawLean.ZPO.SchriftsatzInhalt.absehenVonZeugenWohnort geheimhaltungsinteresseDargetan wohnortGesondertBekannt
 
-/-- Sind Schriftstücke, auf die in den Vorträgen Bezug genommen wird, vorzulesen? Nur insoweit, als sie dem Gericht oder dem Gegner noch nicht bekannt sind oder es auf den wörtlichen Inhalt ankommt (Wertung):
+/-- Ist das Vorlesen von Schriftstücken, auf die in den Vorträgen Bezug genommen wird, beschränkt? Es ist nur insoweit vorzulesen, als sie dem Gericht oder dem Gegner noch nicht bekannt sind oder es auf den wörtlichen Inhalt ankommt (Wertung):
     fehlt jede dieser Voraussetzungen, ist das Vorlesen `ausgeschlossen`; ist eine erfüllt, gibt „nur insoweit“ für sich keine Pflicht (`nichtGeregelt`); steht die Voraussetzung fest (unbekannt), schlägt sie die offene Wertung.
     * @key p177/abs2 -/
-def vorlesenGeboten (demGerichtUnbekannt demGegnerUnbekannt : Bool) (woertlicherInhaltKommtAn : Wertung) : Ausgang :=
+def vorlesenBeschraenkt (demGerichtUnbekannt demGegnerUnbekannt : Bool) (woertlicherInhaltKommtAn : Wertung) : Ausgang :=
   if demGerichtUnbekannt || demGegnerUnbekannt then .nichtGeregelt else nurWenn woertlicherInhaltKommtAn
 
 /-! ## Prozessförderungspflicht (§ 178) -/
@@ -234,17 +234,17 @@ theorem verhandlung_beispiele :
 theorem vortraege_beispiele :
     parteienZuHoeren true = .besteht ∧ parteienZuHoeren false = .nichtGeregelt ∧
     ablesenZulaessig true = .ausgeschlossen ∧ ablesenZulaessig false = .nichtGeregelt ∧
-    vorlesenGeboten true false .nein = .nichtGeregelt ∧ vorlesenGeboten false true .nein = .nichtGeregelt ∧ vorlesenGeboten false false .nein = .ausgeschlossen ∧
-    vorlesenGeboten false false .ja = .nichtGeregelt ∧ vorlesenGeboten false false .offen = .offen ∧ vorlesenGeboten true false .offen = .nichtGeregelt := by
+    vorlesenBeschraenkt true false .nein = .nichtGeregelt ∧ vorlesenBeschraenkt false true .nein = .nichtGeregelt ∧ vorlesenBeschraenkt false false .nein = .ausgeschlossen ∧
+    vorlesenBeschraenkt false false .ja = .nichtGeregelt ∧ vorlesenBeschraenkt false false .offen = .offen ∧ vorlesenBeschraenkt true false .offen = .nichtGeregelt := by
   decide
 
 theorem wohnort_wie_schriftsatz (w : Wertung) (b : Bool) :
     wohnortInVortraegen w b = AustrianLawLean.ZPO.SchriftsatzInhalt.absehenVonZeugenWohnort w b := rfl
 
-theorem vorlesenGeboten_monoton (a b : Bool) : Monoton (vorlesenGeboten a b) := by
+theorem vorlesenBeschraenkt_monoton (a b : Bool) : Monoton (vorlesenBeschraenkt a b) := by
   intro x y h
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
-  rcases h with h | h <;> subst h <;> cases a <;> cases b <;> simp [vorlesenGeboten, nurWenn]
+  rcases h with h | h <;> subst h <;> cases a <;> cases b <;> simp [vorlesenBeschraenkt, nurWenn]
 
 /-- § 178 Abs 1: wissentlich Unrichtiges verstößt; ein Klientenauftrag entlastet nicht. -/
 theorem wahrheit_beispiele :
