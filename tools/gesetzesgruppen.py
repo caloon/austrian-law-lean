@@ -167,6 +167,16 @@ class Orte:
         n, gkz, x, y = kandidaten[0]
         return {"gemeinde": n, "land": self.ziffer[gkz[0]], "x": x, "y": y}, ""
 
+    def ergaenzen(self, praefix: str) -> str | None:
+        """Der volle Name zu einem abgeschnittenen Ort („Wien-Simm“ → „Wien-Simmering“), wenn genau eine Gemeinde (oder ein
+        Wiener Bezirk) so beginnt und das Bruchstück lang genug ist (mindestens vier Buchstaben, bei Wien nach dem Strich drei);
+        sonst None. Nur für Titel, die der Datensatz nach `TITEL_MAX` Zeichen abschneidet."""
+        kern = praefix[5:] if praefix.startswith("Wien-") else praefix
+        if len(kern.strip()) < (3 if praefix.startswith("Wien-") else 4):
+            return None
+        treffer = [n for n in self.geo["gemeinden"] if n.startswith(praefix)]
+        return treffer[0] if len(treffer) == 1 else None
+
 
 # --- Daten der Seiten -----------------------------------------------------------------------------------------------------
 
@@ -240,7 +250,12 @@ def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], 
                 nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None, "grund": "nennt keinen Ort (Verfahren oder Sprengel)"})
             for k, name in enumerate(namen):
                 if gekuerzt and k == len(namen) - 1:
-                    gefunden, grund = None, "Titel im Datensatz nach 100 Zeichen abgeschnitten, Ort unvollständig"
+                    voll = orte.ergaenzen(name) if orte else None
+                    if voll is None:
+                        gefunden, grund = None, "Titel im Datensatz nach 100 Zeichen abgeschnitten, Ort unvollständig"
+                    else:  # eindeutig ergänzt; der Titel bleibt gekürzt, der Ort steht mit vollem Namen in der Tabelle
+                        name = voll
+                        gefunden, grund = orte.suchen(name)
                 else:
                     gefunden, grund = orte.suchen(name) if orte else (None, "keine Geodaten")
                 z["orte"].append({"name": name, **(gefunden or {"gemeinde": None, "land": None, "x": None, "y": None})})

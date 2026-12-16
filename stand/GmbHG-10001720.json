@@ -303,6 +303,19 @@
       "dateien": [
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40275547",
+      "hash": "sha256:0da35fdcee1b7d67dd39eb98a698f7e796d6501c4588c6b0a912b3828c0afc37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Gruendung.lean"
+      ]
     }
   ],
   "judikatur": [

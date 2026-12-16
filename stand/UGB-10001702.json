@@ -2139,6 +2139,461 @@
       "dateien": [
         "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40275560",
+      "hash": "sha256:d53acd3c9c922151dd3b14a6e2727d2a3b0a368d990d3c07a83d54ce83ad8322",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussGliederung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "223",
+      "dokumentnummer": "NOR40275561",
+      "hash": "sha256:14da52a6a7c5dc861ab85fb1ac63460fb371ffba6279dc59dafc54d9c02dc60a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussGliederung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "224",
+      "dokumentnummer": "NOR40181521",
+      "hash": "sha256:1fb3b79d4c91457a739a9d04a73f6f0f684440fb9ed14fc2ad6e9657b7e62451",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussGliederung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40167654",
+      "hash": "sha256:bb9036409ab98070c910950f7029aed9f490466df798951d500c06b6f76649fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussGliederung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40167655",
+      "hash": "sha256:6138ae9fdde6cd7467643f52f70bac4f324d99f64c687bb286cfd725c81c56a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussGliederung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40167656",
+      "hash": "sha256:268ff06e59db9411edc6c5b1990f468474e4451b4529c2c9fb12131681328141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussGliederung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40181522",
+      "hash": "sha256:a0682c191ea63c44ca1190e3865b1dfddb3a0e03747ad4bdd3cd0fc1e572f823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/EigenkapitalGuV.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40167658",
+      "hash": "sha256:0b7ce0c852cae01cb484b6d17bb5959fbd2cfc7659bbb1a3e30665d2f9d08100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/EigenkapitalGuV.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40167659",
+      "hash": "sha256:fd9cc4b51a8f59f1a5d083a13131a24776888d2c77517eabc947930c2bff92a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/EigenkapitalGuV.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "234",
+      "dokumentnummer": "NOR40167661",
+      "hash": "sha256:ba5d4e361c77b309263bca6c56a777eef5a4a4f0f76d6b68ba2b4ee9e2f065c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/EigenkapitalGuV.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR40178733",
+      "hash": "sha256:5f7a344d5ef0b878d94f765695631ea75963755296f53bdcafd7d22fc7311fd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/EigenkapitalGuV.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "236",
+      "dokumentnummer": "NOR40167663",
+      "hash": "sha256:d29e1bbfd50fdc8de04c18f5b48148208c450e02376fa6b11742a93edeb421b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "237",
+      "dokumentnummer": "NOR40167664",
+      "hash": "sha256:de1495b23888b2cf314a7ce226defcdb3d727948994df52b10e28c5cfbbdf532",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR40258760",
+      "hash": "sha256:dbcd38226e8149df870c764165bcd5d5bbd46a0e2644c18118a7a8ed8240fc13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR40167666",
+      "hash": "sha256:8207d7d1a891b72168b6c5cc2a1f7815295ecda7ff672270967eb296e7125ac1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR40167667",
+      "hash": "sha256:b9af4989c5676ba238c6046ea948160574f9c6a9e21e005267d28eddd9ff4034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR40167668",
+      "hash": "sha256:63be46e4a945f500eb307a8614ddd5dfbe684250114f9f0be9555c0e82853e4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "242",
+      "dokumentnummer": "NOR40216777",
+      "hash": "sha256:23eebe3f51b0ed82e73d8f400a059e90f8f2446b24108ec627bd8feee2ff48e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/AnhangAngaben.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40275562",
+      "hash": "sha256:6114aab26a1aaf786811eb437c288f8621694d9684e709ed4721ee778866074e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/LageberichtPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "243a",
+      "dokumentnummer": "NOR40195731",
+      "hash": "sha256:f6c83262befabe29f0352d4a991f1b6553456614b6f4ea9663ffa54c8e47e677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/LageberichtPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "243b",
+      "dokumentnummer": "NOR40275543",
+      "hash": "sha256:a8431feac7365bc9afb7c59bc0e907de68561091b75714eeead9e333f7472a5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/LageberichtPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "243ba",
+      "dokumentnummer": "NOR40275586",
+      "hash": "sha256:ec391af4b64e59ac37ec677b682f6d48f121148fbb65e5e624ce9c611509a69c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/LageberichtPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "243c",
+      "dokumentnummer": "NOR40276907",
+      "hash": "sha256:1a115d6de09660a73daaf2238a0f176cd1230cb1d908aca343f032c8c958e16b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/LageberichtPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "243d",
+      "dokumentnummer": "NOR40248503",
+      "hash": "sha256:8fad8bf0d739f13ea1fa6e7fd88b2938619ad329b3308fff1cade2168b53ba80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/LageberichtPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40275564",
+      "hash": "sha256:6569b5461e4853a804bd2ba9a000391ae410fb931dbf4d917355fcce37801584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40275565",
+      "hash": "sha256:780eecfc7e5e8128e9a902c9e9c86b834679aba4b2568e78d2db1fec014b194d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "245a",
+      "dokumentnummer": "NOR40275566",
+      "hash": "sha256:79261afff2cd75d38ddcba4e72f34dbe00499ce21e1fa99a09c0fbc082fdee7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR40167681",
+      "hash": "sha256:dafceedf1c9f6a7d9560aba7ccb50e081b9132740c4930f3b6347df9cadea568",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR40061607",
+      "hash": "sha256:a99fbbf8dc9f5993a68e06d587e09ef48d04179be45f0b1bd37413c8047f8b56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40167682",
+      "hash": "sha256:623b1f301adbed3b45a30e1f0bc1f12caa00052a36b84c24fad0e9385534a86d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussPflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40167683",
+      "hash": "sha256:7e486fc210960695d37f2f3de25ceba3686de2e3a99a5db9042727d014115c90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40275567",
+      "hash": "sha256:e0c38a58962a10c61c646d687930b008d729927a811aea95b275d605b4eb29e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40167685",
+      "hash": "sha256:49784f0e182cb527bad55e3d093fb0e6b99210cf815e660e95796ef26ccb1701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR40181526",
+      "hash": "sha256:bd329ca13dc72843a0c0eadd77b60d8f21b86e76974794bc584c02448964ef58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussInhalt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40181527",
+      "hash": "sha256:24f77c7f75c353b8da1d16424ce9bce48c3ccd65931e4b925b7f946acd23aa85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/UGB/KonzernabschlussInhalt.lean"
+      ]
     }
   ],
   "judikatur": [
