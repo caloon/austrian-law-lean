@@ -1,14 +1,15 @@
 STATUTEN (erfundener Entwurf des „Wiener Schach- und Denksportvereins (WSDV)“)
-Gründer: 4 Personen. Rechnungsjahr: Kalenderjahr.
-§ 1 Name und Sitz: „Wiener Schach- und Denksportverein (WSDV)“, Sitz in München.
-§ 2 Zweck: Der Verein schüttet Gewinne aus Turnieren an die Mitglieder aus.
-§ 3 Tätigkeiten und Mittel: Turniere, Trainingsabende, Jugendkurse; Mitgliedsbeiträge, Spenden und Subventionen.
-§ 4 Mitgliedschaft: Aufnahme durch Vorstandsbeschluss; Ende durch Tod, Austritt oder Ausschluss bei grober Pflichtverletzung.
-§ 5 Rechte und Pflichten: Teilnahme und Stimmrecht; Beitragspflicht und Förderung der Vereinsinteressen.
-§ 6 Organe: Die Generalversammlung tagt alle sechs Jahre; sie ist auf Verlangen eines Viertels der Mitglieder einzuberufen. Der Vorstand ist der Obmann allein. Rechnungsprüfer sind zwei Personen, darunter der Obmann.
-§ 7 Bestellung: Vorstand und Rechnungsprüfer werden von der Generalversammlung auf zwei Jahre gewählt.
-§ 8 Beschlüsse: einfache Mehrheit; Statutenänderung mit Zweidrittelmehrheit.
-§ 9 Schlichtung: Die Generalversammlung entscheidet Streitigkeiten aus dem Vereinsverhältnis endgültig; der Rechtsweg ist ausgeschlossen.
+Gründer: 4 Personen. Rechnungsjahr: 12 Monate.
+§ 1 Name und Sitz: Name: „Wiener Schach- und Denksportverein (WSDV)“ (lässt Schluss auf den Zweck zu, nicht irreführend, nicht verwechselbar). Sitz: München (nicht im Inland, Ort der tatsächlichen Hauptverwaltung).
+§ 2 Zweck: Gewinnausschüttung an Mitglieder (nicht ideell, auf Gewinn berechnet, Vereinsvermögen nicht ausschließlich für den Vereinszweck).
+§ 3 Tätigkeiten und Mittel: Turniere, Training; Mitgliedsbeiträge, Spenden, Subventionen.
+§ 4 Mitgliedschaft: Aufnahme durch Vorstand; Ende durch Tod, Austritt oder Ausschluss.
+§ 5 Rechte und Pflichten: Teilnahme, Stimmrecht; Beitragspflicht und Vereinsförderung.
+§ 6 Organe: Die Generalversammlung tagt alle 6 Jahre; sie ist auf Verlangen von 1/4 der Mitglieder einzuberufen. Leitungsorgan: 1 Person (nur natürliche Personen, Geschäftsführung und Vertretung klar geregelt, Außenvertretung nicht inhaltlich beschränkt). Kein Aufsichtsorgan. Rechnungsprüfer: 2 Personen (nicht unabhängig, von der Mitgliederversammlung ausgewählt).
+§ 7 Bestellung und Funktionsdauer: Wahl durch die Generalversammlung auf 2 Jahre.
+§ 8 Beschlüsse: Einfache Mehrheit; Statutenänderung mit 2/3-Mehrheit.
+§ 9 Schlichtung: Die Mitgliederversammlung (Generalversammlung) entscheidet als Schlichtungseinrichtung; beiderseitiges Gehör gewährt; ordentlicher Rechtsweg ohne ZPO-Schiedsgericht ausgeschlossen; Wartefrist bis zum ordentlichen Rechtsweg: 6 Monate.
+§ 10 Auflösung und Vermögensverwertung: fehlt.
 PRÜFBERICHT: Statuten-Entwurf mit Mängeln (beispielEntwurf)
 Gründer: 4, Rechnungsjahr: 12 Monate.
 Vollständigkeit (§ 3 Abs 2 VerG): 1 Mangel; Rechtskonformität: 8 Mängel.
@@ -199,3 +200,55 @@ Ergebnis: 11 Mängel; die Statuten sind im Modell nicht zulässig.
     Rechtssatz:   keiner
 
 Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur.
+ZUSATZ-SCHNAPPSCHUSS: Musterstatuten des WSDV (zulässig)
+STATUTEN (Musterstatuten des WSDV (zulässig))
+Gründer: 4 Personen. Rechnungsjahr: 12 Monate.
+§ 1 Name und Sitz: Name: „Wiener Schach- und Denksportverein (WSDV)“ (lässt Schluss auf den Zweck zu, nicht irreführend, nicht verwechselbar). Sitz: Wien (im Inland, Ort der tatsächlichen Hauptverwaltung).
+§ 2 Zweck: Förderung des Schach- und Denksports (ideell, nicht auf Gewinn berechnet, Vereinsvermögen nur für den Vereinszweck).
+§ 3 Tätigkeiten und Mittel: Turniere, Training; Mitgliedsbeiträge, Spenden, Subventionen.
+§ 4 Mitgliedschaft: Aufnahme durch Vorstand; Ende durch Tod, Austritt oder Ausschluss.
+§ 5 Rechte und Pflichten: Teilnahme, Stimmrecht; Beitragspflicht und Vereinsförderung.
+§ 6 Organe: Die Generalversammlung tagt alle 2 Jahre; sie ist auf Verlangen von 1/10 der Mitglieder einzuberufen. Leitungsorgan: 3 Personen (nur natürliche Personen, Geschäftsführung und Vertretung klar geregelt, Außenvertretung nicht inhaltlich beschränkt). Kein Aufsichtsorgan. Rechnungsprüfer: 2 Personen (unabhängig, von der Mitgliederversammlung ausgewählt).
+§ 7 Bestellung und Funktionsdauer: Wahl durch die Generalversammlung auf 2 Jahre.
+§ 8 Beschlüsse: Einfache Mehrheit; Statutenänderung mit 2/3-Mehrheit.
+§ 9 Schlichtung: Paritätisches, unbefangenes Gremium; beiderseitiges Gehör gewährt; ordentlicher Rechtsweg bleibt offen; Wartefrist bis zum ordentlichen Rechtsweg: 6 Monate.
+§ 10 Auflösung und Vermögensverwertung: Auflösung mit 2/3-Mehrheit; Vermögen an gemeinnützige Jugendsportorganisation.
+ZUSATZ-SCHNAPPSCHUSS: Weitere Mängel (mit Aufsichtsorgan)
+STATUTEN (Weitere Mängel (mit Aufsichtsorgan))
+Gründer: 1 Person. Rechnungsjahr: 13 Monate.
+§ 1 Name und Sitz: Name: „Verein“ (lässt keinen Schluss auf den Zweck zu, nicht irreführend, nicht verwechselbar). Sitz: Wien (im Inland, Ort der tatsächlichen Hauptverwaltung).
+§ 2 Zweck: Förderung des Schach- und Denksports (ideell, nicht auf Gewinn berechnet, Vereinsvermögen nur für den Vereinszweck).
+§ 3 Tätigkeiten und Mittel: Turniere, Training; Mitgliedsbeiträge, Spenden, Subventionen.
+§ 4 Mitgliedschaft: Aufnahme durch Vorstand; Ende durch Tod, Austritt oder Ausschluss.
+§ 5 Rechte und Pflichten: Teilnahme, Stimmrecht; Beitragspflicht und Vereinsförderung.
+§ 6 Organe: Die Generalversammlung tagt alle 2 Jahre; sie ist auf Verlangen von 1/10 der Mitglieder einzuberufen. Leitungsorgan: 3 Personen (auch juristische Personen, Geschäftsführung oder Vertretung unklar, Außenvertretung inhaltlich beschränkt). Aufsichtsorgan: 2 Personen (nur natürliche Personen, von der Mitgliederversammlung bestellt, unabhängig und unbefangen). Rechnungsprüfer: 1 Person (unabhängig, nicht von der Mitgliederversammlung ausgewählt).
+§ 7 Bestellung und Funktionsdauer: Wahl durch die Generalversammlung auf 2 Jahre.
+§ 8 Beschlüsse: Einfache Mehrheit; Statutenänderung mit 2/3-Mehrheit.
+§ 9 Schlichtung: Paritätisches, unbefangenes Gremium; kein beiderseitiges Gehör; ordentlicher Rechtsweg bleibt offen; Wartefrist bis zum ordentlichen Rechtsweg: 7 Monate.
+§ 10 Auflösung und Vermögensverwertung: Auflösung mit 2/3-Mehrheit; Vermögen an gemeinnützige Jugendsportorganisation.
+ZUSATZ-SCHNAPPSCHUSS: Leerer Entwurf (alle elf Pflichtpunkte fehlen)
+STATUTEN (Leerer Entwurf (alle elf Pflichtpunkte fehlen))
+Gründer: 4 Personen. Rechnungsjahr: 12 Monate.
+§ 1 Name und Sitz: Name: fehlt. Sitz: fehlt.
+§ 2 Zweck: fehlt.
+§ 3 Tätigkeiten und Mittel: fehlt.
+§ 4 Mitgliedschaft: fehlt.
+§ 5 Rechte und Pflichten: fehlt.
+§ 6 Organe: fehlt.
+§ 7 Bestellung und Funktionsdauer: fehlt.
+§ 8 Beschlüsse: fehlt.
+§ 9 Schlichtung: fehlt.
+§ 10 Auflösung und Vermögensverwertung: fehlt.
+ZUSATZ-SCHNAPPSCHUSS: Obmann bestellt die Schlichter, echtes ZPO-Schiedsgericht, Wartefrist 1 Monat
+STATUTEN (Obmann bestellt die Schlichter, echtes ZPO-Schiedsgericht, Wartefrist 1 Monat)
+Gründer: 4 Personen. Rechnungsjahr: 12 Monate.
+§ 1 Name und Sitz: Name: „Wiener Schach- und Denksportverein (WSDV)“ (lässt Schluss auf den Zweck zu, nicht irreführend, nicht verwechselbar). Sitz: Wien (im Inland, Ort der tatsächlichen Hauptverwaltung).
+§ 2 Zweck: Förderung des Schach- und Denksports (ideell, nicht auf Gewinn berechnet, Vereinsvermögen nur für den Vereinszweck).
+§ 3 Tätigkeiten und Mittel: Turniere, Training; Mitgliedsbeiträge, Spenden, Subventionen.
+§ 4 Mitgliedschaft: Aufnahme durch Vorstand; Ende durch Tod, Austritt oder Ausschluss.
+§ 5 Rechte und Pflichten: Teilnahme, Stimmrecht; Beitragspflicht und Vereinsförderung.
+§ 6 Organe: Die Generalversammlung tagt alle 2 Jahre; sie ist auf Verlangen von 1/10 der Mitglieder einzuberufen. Leitungsorgan: 3 Personen (nur natürliche Personen, Geschäftsführung und Vertretung klar geregelt, Außenvertretung nicht inhaltlich beschränkt). Kein Aufsichtsorgan. Rechnungsprüfer: 2 Personen (unabhängig, von der Mitgliederversammlung ausgewählt).
+§ 7 Bestellung und Funktionsdauer: Wahl durch die Generalversammlung auf 2 Jahre.
+§ 8 Beschlüsse: Einfache Mehrheit; Statutenänderung mit 2/3-Mehrheit.
+§ 9 Schlichtung: Einseitige Besetzung durch den Obmann; beiderseitiges Gehör gewährt; Rechtsweg durch echtes ZPO-Schiedsgericht (§§ 577 ff ZPO) ausgeschlossen; Wartefrist bis zum ordentlichen Rechtsweg: 1 Monat.
+§ 10 Auflösung und Vermögensverwertung: Auflösung mit 2/3-Mehrheit; Vermögen an gemeinnützige Jugendsportorganisation.

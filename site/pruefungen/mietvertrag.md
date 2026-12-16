@@ -12,13 +12,16 @@ KSchG (Wertsicherung, Klauselkontrolle) und das ABGB (etwa § 1096) samt den im 
 technische Bericht beschreibt den Prüfer in Abschnitt 5.
 
 <!-- ABSCHNITT formular_text -->
-Eine Hausverwaltung GmbH vermietet am 1. März 2026 einer Verbraucherin eine Wohnung in einem Wiener Gründerzeithaus. Das
-Formular hat fünfzehn Klauseln:
+Eine Hausverwaltung GmbH vermietet am 1. März 2026 einer Verbraucherin eine Wohnung in einem Wiener Gründerzeithaus. Der
+Vertragstext wird direkt aus dem Lean-Wert erzeugt:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird nicht der Text, sondern dieser Wert. Die Übersetzung vom Formular in den Wert ist von Hand gemacht und gehört
-zum Modell: Jedes Feld entspricht einer Klausel oder einer Tatsache zum Mietgegenstand. Die Klauseln 13 und 15 haben kein
-eigenes Feld, weil der Prüfer an ihnen nichts beanstandet. Ob Klausel 14 intransparent ist, ist eine Wertung; sie steht
+Geprüft wird dieser Wert (`Vertrag`), und der Vertragstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das
+der Prüfer liest, kommt im Text vor, und der Satz `ausmalenStatus_offen` hält fest, dass Text und Prüfer die offene
+Gröblichkeitswertung der Ausmalpflicht gleich einordnen. Der erzeugte Text zeigt nur Klauseln, zu denen der Wert ein Feld
+hat; die Nummern folgen dem ursprünglichen Formular mit fünfzehn Klauseln. Die Klauseln 13 und 15 (Abrechnung der
+Betriebskosten, Schriftform und Gerichtsstand) haben kein eigenes Feld, weil der Prüfer an ihnen nichts beanstandet; sie
+stehen daher nicht im Text. Ob Klausel 14 intransparent ist, ist eine Wertung; sie steht
 ausdrücklich im Feld `wertungen`. Der zulässige Mustervertrag zum Vergleich steht darunter.
 
 <!-- ABSCHNITT bericht_1 -->

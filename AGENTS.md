@@ -239,7 +239,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
    python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
-   python3 verify/pruefungen_formular_gate.py   # `formularText` jeder Prüfungsseite (3a, #903) wird aus dem Lean-Wert erzeugt, Altfälle nur in ALT_BESTAND (darf nur schrumpfen); `… WURZEL` prüft einen anderen Baum nur lesend; läuft auch in verify/check_sources.sh
+   python3 verify/pruefungen_formular_gate.py   # `formularText` jeder Prüfungsseite (3a, #903) wird aus dem Lean-Wert erzeugt, `ALT_BESTAND` (Altfälle) ist leer und darf nicht wachsen; `… WURZEL` prüft einen anderen Baum nur lesend; läuft auch in verify/check_sources.sh
    python3 verify/test_pruefungen_formular.py   # Tests des Gates (Umgehungen, Altbestand, Datei fehlt); läuft auch in verify/check_sources.sh
    verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
    verify/check_seitengroesse.sh   # baut die Webseite ebenso und misst jede Seite in web/dist (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst einen fertigen Bau
@@ -398,9 +398,8 @@ prüfbar und aussagekräftig** ist:
    Jedes Feld, das die Prüfung liest, kommt im Text als Satz vor (auch das Gegenteil, etwa „enthält keinen Hinweis …“), Fälle mit
    mehreren Elementen nennen die Anzahl, und Unterscheidungen, die der Wert trifft, trifft der Text mit derselben Funktion (Beispiel:
    `Vertretung.art` in `Pruefungen/Umlaufbeschluss.lean`, mit Satz `Vertretung.art_wirksam`). Parameterlose handgeschriebene
-   Strings (`def formularText : String := …`) gibt es nur noch bei den Altfällen in `ALT_BESTAND` von `verify/pruefungen_formular_gate.py`;
-   die Liste darf nur schrumpfen (wird ein Altfall umgestellt, bricht das Gate mit „Bestand kann gesenkt werden“ ab, bis der Eintrag
-   gestrichen ist). `python3 verify/pruefungen_formular_gate.py` prüft Form (Parameter, Ergebnistyp `String`, Parameter im Rumpf
+   Strings (`def formularText : String := …`) sind nicht mehr zulässig: `ALT_BESTAND` in `verify/pruefungen_formular_gate.py` ist seit
+   16. 12. 2026 leer (alle Altfälle sind umgestellt, #903) und darf nicht wachsen. `python3 verify/pruefungen_formular_gate.py` prüft Form (Parameter, Ergebnistyp `String`, Parameter im Rumpf
    verwendet, `#eval` mit Wert; Kommentare und Strings zählen nicht), nicht den Inhalt der Sätze; das tun Gegenbeispiele und Schnappschuss.
    Blockiert das Gate gewollte Arbeit (etwa eine Seite, deren Text sich nicht aus einem Wert ableiten lässt), wird es **nicht** umgangen und
    `ALT_BESTAND` nicht erweitert, sondern Harald vorgelegt. Zweige, die kein Bericht der Webseite braucht (Randfälle von `formularText`),

@@ -14,10 +14,8 @@ Die Gründer eines Schachvereins in München haben einen Entwurf für die Statut
 enthält mehrere Fehler, wie sie in der Praxis vorkommen:
 
 <!-- ABSCHNITT lean_text -->
-Geprüft wird nicht der Text, sondern dieser Wert. Die Übersetzung vom Text in den Wert ist von Hand gemacht und gehört
-zum Modell; dass beide dasselbe sagen, hält kein Satz fest, die Ausgabe zeigt es. Die Statuten sind ein ausgefülltes Formular (`Statuten`). `beispielEntwurf`
-ist `wsdvStatuten` mit den Fehlern aus dem Text; `entwurfObmann` hat nur einen Fehler; `entwurfWeitere` und `entwurfLeer` haben keinen Text und führen die übrigen Mängel vor. Der erfundene Text oben lässt den
-Paragraphen zur Auflösung weg, im Wert ist das Feld `none`.
+Geprüft wird dieser Wert (`Statuten`), und der Entwurfstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das `pruefe` liest, kommt im Text vor, und der Satz `rechtswegArt_unzulaessig` hält fest, dass der Text die Rechtswegklausel genau dann als unzulässig ausgeschlossen einordnet, wenn `pruefeSchlichtung` den entsprechenden Mangel meldet. `beispielEntwurf`
+ist `wsdvStatuten` mit den Fehlern aus dem Text; `entwurfObmann` hat nur einen Fehler; `entwurfWeitere` und `entwurfLeer` führen die übrigen Mängel vor. Wo ein Pflichtpunkt fehlt (`none`, hier § 10 Auflösung), meldet der Text dies ausdrücklich.
 
 <!-- ABSCHNITT bericht_1 -->
 Neun Mängel, einer davon bei der Vollständigkeit (die Auflösung fehlt), acht bei der Rechtskonformität. Bei zwei Mängeln
