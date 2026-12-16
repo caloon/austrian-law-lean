@@ -20,13 +20,12 @@ entrichteten Beträge von der tatsächlichen Jahresabgabenschuld auszugleichen.�
   ändert dabei nichts; das ist eine Aussage über die Arithmetik, nicht über ein Zusammenrechnungsrecht (Bemessungsgrundlage ist die gelieferte oder verbrauchte Menge in kg, § 5 Abs 1; der Kalendermonat als Zeitraum ist § 6 Abs 1 Satz 1).
 * **Die Schwelle liegt bei 1 000 kg im Monat** (`zuEntrichten_abgabe_null_gdw`): Bei der **Lesart** der Bagatellgrenze je Kalendermonat (`Abgabe`,
   Annahme 4) ist die Abgabe eines Monats genau dann nicht zu entrichten, wenn der Abgabenschuldner nach § 4 (im Fall des § 1 Abs 1 Z 1 der Lieferer, im Fall der Z 2 derjenige, der die Kohle verbraucht) im Kalendermonat insgesamt weniger als 1 000 kg geliefert oder verbraucht hat
-  (999 kg sind 49,95 Euro, 1 000 kg sind 50 Euro). Die Menge je Empfänger ist nicht maßgeblich: Ein Lieferer mit 900 kg an einen Haushalt und 5 000 kg an andere im selben Monat schuldet für alle 5 900 kg (295 Euro).
+  (999 kg sind 49,95 Euro, 1 000 kg sind 50 Euro). Die Menge je Empfänger ist nicht maßgeblich: Ein Lieferer mit 900 kg an einen Haushalt und 5 000 kg an andere Abnehmer (nicht an Kohlehändler zur Weiterlieferung, § 1 Abs 1 Z 1) im selben Monat schuldet für alle 5 900 kg (295 Euro). Die Haftung des inländischen Empfängers bei einem ausländischen Lieferer (§ 4 Abs 2) bleibt davon unberührt.
 * **Die Grenze fordert nie mehr als die Abgabe und lässt je Monat höchstens 4 999 Cent entfallen (Kohle: 4 995)** (`zuEntrichten_le`, `zuEntrichten_monoton`, `Abgabe.zuEntrichten_null_oder_voll`): Der entrichtete Betrag
   ist nie größer als die Abgabe und wächst mit ihr; für beliebige Cent-Beträge fallen höchstens 4 999 Cent aus (`ausfall_hoechstens`), bei der Kohleabgabe
   höchstens 4 995 Cent (`ausfall_kohle_hoechstens`; die Abgabe ist ein Vielfaches von 5 Cent, die Schranke gilt bei 999 kg scharf).
-* **Rechnerisch hilft Aufteilen auf Monate dem Schuldner** (`zuEntrichten_superadditiv`): Unter der Lesart je Kalendermonat ohne Jahresausgleich wird bei
-  getrennten Beträgen in der Summe nie mehr entrichtet als bei einem zusammengefassten Betrag (Aussage über Cent-Beträge; ob § 6 Abs 2 den Rest im
-  Jahresausgleich wieder erfasst, sagt der Wortlaut nicht, offen, `Abgabe`).
+* **Unter der Lesart je Kalendermonat ohne Jahresausgleich entrichtet die Aufteilung nie mehr als die Zusammenfassung** (`zuEntrichten_superadditiv`): Bei
+  getrennten Beträgen wird in der Summe nie mehr entrichtet als bei einem zusammengefassten Betrag (Aussage über Cent-Beträge); ob § 6 Abs 2 den Rest erfasst, ist offen (`Abgabe`).
 * **Ausfall im Jahr:** Unter derselben Lesart ohne Jahresausgleich fallen bei höchstens zwölf Monatsmengen höchstens 12 × 4 995 Cent aus
   (`ausfall_jahr_hoechstens`, 599,40 Euro); zwölf Monate zu je 999 kg (11 988 kg) erreichen das, ohne dass je etwas zu entrichten ist
   (`kg_ohne_zahlung_jahr`). Folge der Lesart, keine Aussage über die Rechtslage.

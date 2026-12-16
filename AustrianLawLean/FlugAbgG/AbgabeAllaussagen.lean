@@ -126,7 +126,7 @@ example : fassungFuer (datum 2020 9 1) (some (datum 2020 8 31)) = .bis2020 ∧ f
 /-- Die Zahl der Personen, die nicht befreit sind. -/
 def zahlende (ps : List Person) : Nat := (ps.filter (fun p => !personBefreit p)).length
 
-/-- Die Zahl der zahlenden Personen ist höchstens die Zahl aller Personen an Bord. -/
+/-- Die Zahl der zahlenden Personen ist höchstens die Zahl aller Personen an Bord. (Entfaltung von `zahlende`, Definitionssatz, ausgewiesen.) -/
 theorem zahlende_le (ps : List Person) : zahlende ps ≤ ps.length := List.length_filter_le _ _
 
 /-- (Definitionssatz, ausgewiesen.) Ist der Abflug nicht abgabepflichtig (kein inländischer Flughafen, kein Mineralöl oder eine Befreiung nach § 3 Z 3, 4, 6, 7, 8), ist die Abgabe 0, für jede Fassung ab 2018. -/
@@ -181,7 +181,7 @@ example : rang (fassungFuer (datum 2020 8 31) none) ≤ rang (fassungFuer (datum
     altes_rechtsgeschaeft_haelt_alt _ _ (by decide) (by decide)⟩
 
 /-- Beispiele zu `abgabe_neu_grenzen`, `abgabe_nicht_pflichtig_null` und `zahlende_le` an `personenBeispiel`: Der Linienflug über 1 000 km liegt zwischen 12 und
-30 Euro je zahlendem Passagier; derselbe Flug mit einem Luftfahrzeug von höchstens 2 000 kg Abfluggewicht ist befreit (§ 3 Z 7) und kostet nach der Staffel 0;
+30 Euro je zahlendem Passagier; ein Linienflug über 300 km mit einem Luftfahrzeug von höchstens 2 000 kg Abfluggewicht ist befreit (§ 3 Z 7) und kostet auch nach der Staffel bis 31. August 2020 (Kurzstrecke) 0;
 es zahlen nie mehr Personen, als an Bord sind. -/
 example : (∃ x, abgabe .ab2020 .lang 1000000 linienflug personenBeispiel = some x ∧ 1200 * zahlende personenBeispiel ≤ x ∧
       x ≤ 3000 * zahlende personenBeispiel) ∧

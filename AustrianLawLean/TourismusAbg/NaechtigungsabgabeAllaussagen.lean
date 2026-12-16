@@ -27,9 +27,9 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
   unter der Lesart des Moduls `Naechtigungsabgabe`, keine Aussage der Gesetze).
 * **Sätze je Fassung:** kein Satz der Tabelle sinkt mit späterer Fassung (`satz_monoton_in_fassung`), und ein einmal vorhandener Satz bleibt (`satz_bleibt`); Eigenschaften der gelesenen Tabelle.
 * **Rahmen der Festsetzung:** Wo das Gesetz den Betrag nennt, ist er ohne Verordnung der Abgabe (`fester_ohne_verordnung`); wo nur ein Höchstbetrag steht, bleibt ohne Festsetzung nur
-  `satzUnzulaessig` (`hoechstsatz_braucht_festsetzung`). Genaue Rahmen für alle Beträge, **für die gelesenen Fassungen der Tabelle `satz`** (nicht für frühere Rechtslagen): Tirol 2,60 bis 5 Euro (`tirol_rahmen`), Vorarlberg bis 3,80 Euro (`vorarlberg_rahmen`),
-  Salzburg 20 vH bis 100 vH des Höchstbetrags mit der Stichtagsgrenze 1. 10. 2026 (`salzburg_rahmen_c`, `salzburg_rahmen_ab`).
-* **Wien:** nie ein Betrag je Nacht (`wien_nie_betrag_je_nacht`); die Ortstaxe wächst mit der Fassung (`wienOrtstaxe_monoton_fassung`), ist nie über 8 vH des Entgelts
+  `satzUnzulaessig` (`hoechstsatz_braucht_festsetzung`). Genaue Rahmen für alle Beträge, **für die gelesenen Fassungen der Tabelle `satz`** (nicht für frühere Rechtslagen): Tirol 2,60 bis 5 Euro (`tirol_rahmen`), Vorarlberg bis 3,80 Euro der gelesenen Fassung (`vorarlberg_rahmen`; wertgesichert, der Höchstbetrag 2026/27 ist vermutlich höher),
+  Salzburg 20 vH bis 100 vH des Höchstbetrags mit der Stichtagsgrenze 1. 10. 2026, für Monate ab Mai 2025 (`salzburg_rahmen_c`, `salzburg_rahmen_ab`).
+* **Wien:** nie ein Betrag je Nacht (`wien_nie_betrag_je_nacht`, Definitionssatz); die Ortstaxe wächst mit der Fassung (`wienOrtstaxe_monoton_fassung`), ist nie über 8 vH des Entgelts
   (`wienOrtstaxe_hoechstens_entgelt`); die Erhöhung am 1. 7. 2027 ist `e * 3 / 100` oder einen Cent mehr, beide Enden erreicht (`wienOrtstaxe_erhoehung`); die Aufteilung des Entgelts verschiebt die Summe um höchstens einen Cent
   (`wienOrtstaxe_teilen`, Rundung ohne Wortlaut: Lesart).
 * **Befreiungsgründe:** Hauptwohnsitz geht vor (`hauptwohnsitz_geht_vor`), ein Grund außerhalb der Liste des Landes ist wirkungslos (`grund_ausserhalb_der_liste_wirkungslos`), einer aus der Liste befreit
@@ -47,7 +47,7 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
 * Die Untergrenze 2,60 Euro im Tiroler Rahmen (`tirol_rahmen`) ist eine Lesart (§ 6 Abs 2 nennt nur das Höchstmaß fünf Euro für die Verordnung); Staffelungen nach Jahreszeit oder Gebiet sind nicht modelliert. Der Vorarlberger Höchstbetrag 3,80 Euro ist der Ausgangswert 2015, der sich nach dem Lebenshaltungskostenindex ändert (Verlautbarung nicht gefunden).
 * Die Salzburger Rahmen rechnen mit den Höchstbeträgen im Gesetz (Fassung ab 1. 10. 2024, Mobilitätsbeitrag ab 1. 5. 2025); das Verhältnis zur Verordnung LGBl. Nr. 83/2023 (1,95 und 2,65 Euro) ist ungeklärt (siehe `## Spannungen` in `Naechtigungsabgabe.lean`). Nach jener Lesart wären die Untergrenzen niedriger.
 * `summe_linear_in_naechten` folgt aus der Rechenweise von `summe` (ein Tag, eine Fassung für alle Nächte), nicht allein aus „je Nächtigung“. `unterVollendetem_gdw` folgt der Regel des Moduls `Lebensalter` (§ 903 Satz 1 ABGB); die dort vermerkte Gegenmeinung (Ablaufregel) gäbe am Geburtstag ein anderes Ergebnis.
-* **Definitionssätze (ausgewiesen):** `fester_ohne_verordnung`, `hoechstsatz_braucht_festsetzung`, `hauptwohnsitz_geht_vor`, `grund_ausserhalb_der_liste_wirkungslos`, `grund_aus_der_liste_befreit`, `wehrdienst_nur_noe_ooe`, `kaerntenPauschale_stufen` und `stmkPauschale_geltend_nie_unter_gesetz` entfalten im Kern die Definitionen; sie sind Absicherung der Tabelle, keine Aussagen über das Gesetz.
+* **Definitionssätze (ausgewiesen):** `fester_ohne_verordnung`, `hoechstsatz_braucht_festsetzung`, `hauptwohnsitz_geht_vor`, `grund_ausserhalb_der_liste_wirkungslos`, `grund_aus_der_liste_befreit`, `wehrdienst_nur_noe_ooe`, `kaerntenPauschale_stufen`, `stmkPauschale_geltend_nie_unter_gesetz`, `wien_nie_betrag_je_nacht` und `bisEnde_gdw` entfalten im Kern die Definitionen; sie sind Absicherung der Tabelle, keine Aussagen über das Gesetz.
 * Die Befreiungsgründe werden behauptet, nicht geprüft; die Sätze sagen nur, wie die Tabelle sie behandelt.
 * Nicht gezeigt: dass die Verordnungs- und Gemeindesätze (Eingaben) den Höchstsätzen genügen (sie sind Parameter), die Verordnungen der Landesregierung, die Fälligkeit und Haftung.
 
@@ -62,7 +62,7 @@ modellierte Fragen). Kein Satz dieses Moduls ist ein Rechtsprechungssatz.
   besteht für Gäste, die ihr `n`-tes Lebensjahr im Laufe des Jahres der Nächtigung vollenden (`noch_nicht_vollendet_strenger_beispiel`). Für zwei Länder mit derselben Zahl 15 (Niederösterreich und Tirol) folgt: wer in Niederösterreich befreit ist,
   ist es in Tirol auch (`noe_befreit_dann_tirol`, in der Lesart des Moduls `Naechtigungsabgabe`).
 * **Die Wiener Ortstaxe steigt am 1. 7. 2027 um `e * 3 / 100` Cent oder einen Cent mehr** (`wienOrtstaxe_erhoehung`), bei 300 Euro Entgelt um 9 Euro.
-* **Die Salzburger Untergrenze der Gemeindesätze steigt mit dem Höchstbetrag am 1. 10. 2026 von 60 auf 70 Cent** (Ortsklasse C) bzw. von 80 auf 100 Cent (Ortsklassen B und A, `salzburg_rahmen_c`, `salzburg_rahmen_ab`); der Mobilitätsbeitrag
+* **Die Salzburger Untergrenze der Gemeindesätze steigt mit dem Höchstbetrag am 1. 10. 2026 von 60 auf 70 Cent** (Ortsklasse C) bzw. von 80 auf 100 Cent (Ortsklassen B und A, `salzburg_rahmen_c`, `salzburg_rahmen_ab`), nach den Höchstbeträgen im Gesetz; das Verhältnis zur Verordnung LGBl. Nr. 83/2023 ist ungeklärt. Der Mobilitätsbeitrag
   steigt am 1. 5. 2027 von 50 auf 110 Cent.
 
 ## Nicht modelliert
@@ -95,7 +95,7 @@ theorem bisEnde_mono {n m : Nat} (h : n ≤ m) (geb tag : Datum)
   simp only [altersBefreit, decide_eq_true_eq] at hb ⊢
   omega
 
-/-- Die Befreiung ‚bis zum Ende des Kalenderjahres, in dem das N. Lebensjahr vollendet wird‘ gilt genau dann, wenn das Jahr der Nächtigung nicht nach dem Geburtsjahr plus `n` liegt (Tirol § 4 Abs 1 lit f, Oberösterreich, Kärnten § 3 Abs 1 Z 3; das Modell setzt das Wortlaut-Wort ‚vollenden‘ so um, Lesart). -/
+/-- Die Befreiung ‚bis zum Ende des Kalenderjahres, in dem das N. Lebensjahr vollendet wird‘ gilt genau dann, wenn das Jahr der Nächtigung nicht nach dem Geburtsjahr plus `n` liegt (Tirol § 4 Abs 1 lit f, Oberösterreich, Kärnten § 3 Abs 1 Z 3; das Modell setzt das Wortlaut-Wort ‚vollenden‘ so um, Lesart). (Definitionssatz, ausgewiesen.) -/
 theorem bisEnde_gdw (n : Nat) (geb tag : Datum) :
     altersBefreit (.bisEndeKalenderjahr n) geb tag = true ↔ tag.jahr ≤ geb.jahr + n := by
   simp [altersBefreit]
@@ -171,22 +171,22 @@ theorem tirol_rahmen (m : Monat) (e : Nat) :
       if 260 ≤ e ∧ e ≤ 500 then .betrag e 0 else .satzUnzulaessig := by
   simp [betragOhneBefreiung, satz, Satz.massgeblich]
 
-/-- Vorarlberg § 16 Abs 3: Die Gästetaxe ist ‚mit höchstens 3,80 Euro je Nächtigung festzusetzen‘; das Gesetz nennt keine Untergrenze, das Modell lässt jeden Betrag bis 3,80 Euro zu (der Höchstbetrag ändert sich nach dem Lebenshaltungskostenindex, die Verlautbarung wurde nicht gefunden, siehe Modul `Naechtigungsabgabe`). -/
+/-- Vorarlberg § 16 Abs 3: „Die Gästetaxe ist mit höchstens 3,80 Euro je Nächtigung festzusetzen.“ Das Gesetz nennt keine Untergrenze, das Modell lässt jeden Betrag bis 3,80 Euro zu. Der Satz beweist nur die Tabelle der gelesenen Fassung; wegen der Wertsicherung nach § 16 Abs 3 ist der Höchstbetrag 2026/27 vermutlich höher (die Verlautbarung wurde nicht gefunden, siehe Modul `Naechtigungsabgabe`). -/
 theorem vorarlberg_rahmen (m : Monat) (e : Nat) :
     betragOhneBefreiung .vorarlberg m .beherbergung .gesetz (some e) =
       if e ≤ 380 then .betrag e 0 else .satzUnzulaessig := by
   simp [betragOhneBefreiung, satz, Satz.massgeblich]
 
-/-- Salzburg § 5 Abs 2 Z 1: Der Satz in Gemeinden ohne Tourismusverband oder mit Ortsklasse C liegt zwischen 20 vH des Höchstbetrags und dem Höchstbetrag, beide Grenzen eingeschlossen (ab 1. 10. 2024 bis 30. 9. 2026 60 bis 300 Cent, ab 1. 10. 2026 70 bis 350 Cent), und der Mobilitätsbeitrag kommt dazu (50 Cent, ab 1. 5. 2027 110 Cent). Gilt für die gelesene Tabelle (Fassung ab 1. 10. 2024, Mobilitätsbeitrag laut Gesetz erst ab 1. 5. 2025); für frühere Monate ist `satz` nicht belegt, der Satz sagt dort nichts über die damalige Rechtslage. -/
-theorem salzburg_rahmen_c (m : Monat) (e : Nat) :
+/-- Salzburg § 5 Abs 2 Z 1: Der Satz in Gemeinden ohne Tourismusverband oder mit Ortsklasse C liegt zwischen 20 vH des Höchstbetrags und dem Höchstbetrag, beide Grenzen eingeschlossen (ab 1. 10. 2024 bis 30. 9. 2026 60 bis 300 Cent, ab 1. 10. 2026 70 bis 350 Cent), und der Mobilitätsbeitrag kommt dazu (50 Cent, ab 1. 5. 2027 110 Cent). Gilt nur ab Mai 2025 (Hypothese `202505 ≤ m`): Das Gesetz kennt den Mobilitätsbeitrag erst ab 1. 5. 2025, `satz` rechnet ihn aber auch für frühere Monate mit 50 Cent; für frühere Monate ist die Tabelle nicht belegt, der Satz sagt dort nichts über die damalige Rechtslage. -/
+theorem salzburg_rahmen_c (m : Monat) (_h : 202505 ≤ m) (e : Nat) :
     betragOhneBefreiung .salzburg m .beherbergung .gesetz (some e) =
       if (if m < 202610 then 60 else 70) ≤ e ∧ e ≤ (if m < 202610 then 300 else 350)
       then .betrag e (if m < 202705 then 50 else 110) else .satzUnzulaessig := by
   unfold betragOhneBefreiung satz Satz.massgeblich
   by_cases h1 : m < 202610 <;> by_cases h2 : m < 202705 <;> simp [h1, h2] <;> omega
 
-/-- Salzburg § 5 Abs 2 Z 2: wie `salzburg_rahmen_c` für Ortsklasse B oder A (ab 1. 10. 2024 bis 30. 9. 2026 80 bis 400 Cent, ab 1. 10. 2026 100 bis 500 Cent; gelesene Fassungen, wie dort). -/
-theorem salzburg_rahmen_ab (m : Monat) (e : Nat) :
+/-- Salzburg § 5 Abs 2 Z 2: wie `salzburg_rahmen_c` für Ortsklasse B oder A (ab 1. 10. 2024 bis 30. 9. 2026 80 bis 400 Cent, ab 1. 10. 2026 100 bis 500 Cent; gelesene Fassungen und Hypothese `202505 ≤ m` wie dort). -/
+theorem salzburg_rahmen_ab (m : Monat) (_h : 202505 ≤ m) (e : Nat) :
     betragOhneBefreiung .salzburg m .hoehereOrtsklasse .gesetz (some e) =
       if (if m < 202610 then 80 else 100) ≤ e ∧ e ≤ (if m < 202610 then 400 else 500)
       then .betrag e (if m < 202705 then 50 else 110) else .satzUnzulaessig := by
@@ -195,7 +195,7 @@ theorem salzburg_rahmen_ab (m : Monat) (e : Nat) :
 
 /-! ## Wiener Ortstaxe -/
 
-/-- In Wien gibt es keinen Betrag je Nächtigung: Für jeden Gast ergibt `jeNachtPerson` entweder eine Befreiung oder `keinSatz` (nie einen Betrag; die Ortstaxe rechnet `wienOrtstaxe`). -/
+/-- In Wien gibt es keinen Betrag je Nächtigung: Für jeden Gast ergibt `jeNachtPerson` entweder eine Befreiung oder `keinSatz` (nie einen Betrag; die Ortstaxe rechnet `wienOrtstaxe`). (Definitionssatz, ausgewiesen.) -/
 theorem wien_nie_betrag_je_nacht (m : Monat) (k : Kategorie) (q : Quelle) (e : Option Nat) (tag : Datum) (g : Gast) :
     (∃ w, jeNachtPerson .wien m k q e tag g = .befreit w) ∨ jeNachtPerson .wien m k q e tag g = .keinSatz := by
   unfold jeNachtPerson
@@ -231,7 +231,7 @@ theorem wienOrtstaxe_erhoehung (e : Nat) :
   simp
   omega
 
-/-- Wird das Entgelt auf zwei Rechnungen aufgeteilt und jede für sich abgerundet, ist die Summe der Ortstaxen nie höher und höchstens einen Cent niedriger als die Taxe auf die Gesamtsumme (§ 12: Bemessungsgrundlage ist das Entgelt ‚für den Aufenthalt‘; das Modell rechnet je Aufenthalt, Lesart). -/
+/-- Rundung je Teilbetrag: Wird jeder von zwei Teilbeträgen des Entgelts für sich abgerundet, ist die Summe der Ortstaxen nie höher und höchstens einen Cent niedriger als die Taxe auf die Gesamtsumme. Das ist ein Satz über die Rundung der Lesart des Moduls, kein Satz über eine Aufteilung auf Rechnungen: Das Gesetz rechnet je Aufenthalt (§ 14, Bemessungsgrundlage nach § 12), nicht je Rechnung. -/
 theorem wienOrtstaxe_teilen (m : Monat) (a b : Nat) :
     wienOrtstaxe m a + wienOrtstaxe m b ≤ wienOrtstaxe m (a + b) ∧
     wienOrtstaxe m (a + b) ≤ wienOrtstaxe m a + wienOrtstaxe m b + 1 := by
@@ -268,7 +268,7 @@ theorem wehrdienst_nur_noe_ooe (l : Land) :
 
 /-! ## Pauschale -/
 
-/-- § 4 Abs 2 K-AAG: Die vier Pauschalbeträge gelten genau für bis zu 30, bis zu 60, bis zu 90 und mehr als 90 Quadratmeter (beide Seiten jeder Grenze, für jede Fläche). (Definitionssatz, ausgewiesen.) -/
+/-- § 4 Abs 2 K-AAG: Die vier Pauschalbeträge gelten genau für bis zu 30, bis zu 60, bis zu 90 und mehr als 90 Quadratmeter (beide Seiten jeder Grenze, für jede Fläche). Annahme: Die Beträge sind die Grundbeträge des Gesetzes; die Aufwertung nach dem Verbraucherpreisindex (§ 4 Abs 4 K-AAG, erstmals im ersten Quartal 2028 anzuwenden) ist nicht gerechnet. (Definitionssatz, ausgewiesen.) -/
 theorem kaerntenPauschale_stufen (qm : Nat) :
     (kaerntenPauschale qm = 27000 ↔ qm ≤ 30) ∧ (kaerntenPauschale qm = 54000 ↔ 30 < qm ∧ qm ≤ 60) ∧
     (kaerntenPauschale qm = 81000 ↔ 60 < qm ∧ qm ≤ 90) ∧ (kaerntenPauschale qm = 108000 ↔ 90 < qm) := by
@@ -468,7 +468,7 @@ theorem vorarlberg_rahmen_beispiel :
     betragOhneBefreiung .vorarlberg 202702 .beherbergung .gesetz (some 381) = .satzUnzulaessig := by
   simp only [vorarlberg_rahmen]; decide
 
-/-- Beispiel zu `salzburg_rahmen_c` und `salzburg_rahmen_ab` an der Stichtagsgrenze 1. 10. 2026: 65 Cent waren im September 2026 (Untergrenze 60) zulässig, im Oktober (Untergrenze 70) nicht; Ortsklasse B: Untergrenze 80, ab Oktober 100 Cent. -/
+/-- Beispiel zu `salzburg_rahmen_c` und `salzburg_rahmen_ab` (Monate ab Mai 2025, direkt ausgerechnet) an der Stichtagsgrenze 1. 10. 2026: 65 Cent waren im September 2026 (Untergrenze 60) zulässig, im Oktober (Untergrenze 70) nicht; Ortsklasse B: Untergrenze 80, ab Oktober 100 Cent. -/
 theorem salzburg_rahmen_beispiel :
     betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 65) = .betrag 65 50 ∧
     betragOhneBefreiung .salzburg 202610 .beherbergung .gesetz (some 65) = .satzUnzulaessig ∧
@@ -478,7 +478,7 @@ theorem salzburg_rahmen_beispiel :
     betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 300) = .betrag 300 50 ∧
     betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 301) = .satzUnzulaessig ∧
     betragOhneBefreiung .salzburg 202705 .beherbergung .gesetz (some 70) = .betrag 70 110 := by
-  simp only [salzburg_rahmen_c, salzburg_rahmen_ab]; decide
+  decide
 
 /-- Beispiel zu `wien_nie_betrag_je_nacht`: Ein achtjähriges Kind in Wien im Februar 2027 ist weder befreit noch hat es einen Satz je Nacht. -/
 example : jeNachtPerson .wien 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ ⟨⟨2018, 9, 1⟩, false, none⟩ = .keinSatz := by

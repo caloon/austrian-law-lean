@@ -28,12 +28,12 @@ Alle Befunde gelten für die Funktionen des Moduls `Vergnuegungssteuer` (Annahme
 * **Die Rundung auf 10 Cent ist die Rundung auf das nächste Vielfache von 10** (`runde10_gesetz`): ab 5 Cent Rest auf, darunter ab; der Betrag ändert sich um höchstens 5 Cent nach oben und 4 Cent nach unten
   (`runde10_abstand`, beide Grenzen erreicht, `runde10_grenzen`), und das Ergebnis ist bei erneuter Rundung stabil (`runde10_idempotent`, `runde10_mono`). Die Salzburger Kartensteuer ist deshalb stets durch
   10 teilbar und weicht von der auf ganze Cent abgerundeten Abgabe um höchstens fünf Cent nach oben ab (`sbg_kartenabgabe_vielfaches`, `sbg_kartenabgabe_abstand`).
-* **Salzburg, Freikarten: Mehr ausgegebene Karten können weniger Karten in der Bemessung ergeben** (`sbg_karten_nicht_monoton`): Wegen der Obergrenzen in Hundertteilen wächst die Zahl der freien Karten mit der Zahl der
+* **Salzburg, Freikarten: Beim Schritt um genau eine ausgegebene Karte kann die Zahl der Karten in der Bemessung sinken** (`sbg_karten_nicht_monoton`): Wegen der Obergrenzen in Hundertteilen wächst die Zahl der freien Karten mit der Zahl der
   ausgegebenen. Bei 5 Berufs- und einer sonstigen Freikarte sind es bei 19 ausgegebenen Karten 15 in der Bemessung, bei 20 nur 14. Der Rückgang beträgt beim Schritt auf eine ausgegebene Karte mehr höchstens eine Karte
-  (`sbg_karten_fast_monoton`; für mehrere zusätzliche Karten folgt das durch Induktion, ist aber nicht bewiesen). Der Rückgang entsteht, weil beim Schritt von 19 auf 20 Karten beide Obergrenzen zugleich um eine Karte steigen: 25 % von 4 auf 5 (bei 19 Karten wird die fünfte Berufs-Freikarte mitgezählt, bei 20 nicht mehr) und 5 % von 0 auf 1 (die sonstige Freikarte ebenso). Eine Karte mehr ausgegeben, zwei Karten mehr außer Betracht; steigt nur eine Obergrenze, bleibt die Zahl gleich. **Annahmen:** die Zahl der tatsächlich vergebenen Freikarten ist Eingabe und bleibt gleich; im Gesetz sind sie nur nach oben beschränkt. Die beiden Obergrenzen (25 % für Berufs- und öffentliche-Aufgaben-Freikarten, § 9 Abs 2 Z 1, und 5 % bzw. 50 Stück für sonstige) werden wie im Basismodul getrennt gerechnet; ihre Summe von 30 % (Grundlage der „sieben Zehntel“) ist eine Lesart. § 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2 (nicht alle); das Modell prüft das nicht.
+  (`sbg_karten_fast_monoton`); ab zwei zusätzlichen Karten gibt es keinen Rückgang mehr (`sbg_karten_ab_zwei_mehr_nie_weniger`, mit `a + 2 ≤ a'`: die Obergrenzen steigen nur um eine Karte je vier bzw. je zwanzig zusätzliche Karten). Der Rückgang entsteht, weil beim Schritt von 19 auf 20 Karten beide Obergrenzen zugleich um eine Karte steigen: 25 % von 4 auf 5 (bei 19 Karten wird die fünfte Berufs-Freikarte mitgezählt, bei 20 nicht mehr) und 5 % von 0 auf 1 (die sonstige Freikarte ebenso). Eine Karte mehr ausgegeben, zwei Karten mehr außer Betracht; steigt nur eine Obergrenze, bleibt die Zahl gleich. **Annahmen:** die Zahl der tatsächlich vergebenen Freikarten ist Eingabe und bleibt gleich; im Gesetz sind sie nur nach oben beschränkt. Die beiden Obergrenzen (25 % für Berufs- und öffentliche-Aufgaben-Freikarten, § 9 Abs 2 Z 1, und 5 % bzw. 50 Stück für sonstige) werden wie im Basismodul getrennt gerechnet; ihre Summe von 30 % (Grundlage der „sieben Zehntel“) ist eine Lesart. § 9 Abs 2 gilt nur für bestimmte Veranstaltungen nach § 2 Abs 2 (nicht alle); das Modell prüft das nicht.
 * **Salzburg, Freikarten, Schranken für alle Eingaben:** Mindestens sieben Zehntel der ausgegebenen Karten bleiben in der Bemessung (`sbg_karten_mindestens_sieben_zehntel`); je mehr Freikarten, desto weniger
   Karten in der Bemessung (`sbg_karten_antiton`); ohne Freikarten alle (`sbg_karten_ohne_frei`); die sonstigen Freikarten verringern die Zahl höchstens um 50 (`sbg_sonstige_hoechstens_50`).
-* **Kartenpreis: Grundlage und Abgabe zusammen liegen höchstens zwei Cent unter dem Kartenpreis, nie darüber** (`kartenpreis_abstand`, für jeden Hundertsatz unter 100 und jeden Preis). Bewiesen für Kärnten (Bemessung ohne Abgabe, `abgabeAusKartenpreis`; die Rechnung ist für die anderen Länder ohne Abgabe dieselbe, hier nicht gesondert bewiesen); es ist die Lesart des Moduls, dass die Abgabe im Kartenpreis enthalten ist.
+* **Kartenpreis: Grundlage und Abgabe zusammen liegen höchstens zwei Cent unter dem Kartenpreis, nie darüber** (`kartenpreis_abstand`, für jeden Hundertsatz unter 100 und jeden Preis); bei den Höchstsätzen 25 und 10 Hundertteilen (Teiler von 100) fehlt höchstens ein Cent (`kartenpreis_abstand_25`, `kartenpreis_abstand_10`; bei 15 Hundertteilen können es zwei sein, die Schranke gilt also nicht für jeden Satz unter 25). Bewiesen für Kärnten (Bemessung ohne Abgabe, `abgabeAusKartenpreis`; die Rechnung ist für die anderen Länder ohne Abgabe dieselbe, hier nicht gesondert bewiesen); es ist die Lesart des Moduls, dass die Abgabe im Kartenpreis enthalten ist.
 * **Flächenabgabe:** Die Zahl der angefangenen Zehner liegt für jede Fläche zwischen `m2 / 10` und `m2 / 10 + 1` und deckt die Fläche (`zehner_angefangen`); die Abgabe wächst mit der Fläche (`flaechenabgabe_monoton`), im Freien ist sie nie
   höher als sonst (`flaechenabgabe_freien_nie_mehr`), und in Salzburg überschreitet sie die auf 10 Cent gerundete Rechnung mit dem Höchstsatz nie (`flaechenabgabe_sbg_hoechstens`). Wie das Modul `Vergnuegungssteuer` rundet
   das Modell die Hälfte im Freien ab (Lesart, das Gesetz regelt die Rundung nicht).
@@ -45,7 +45,7 @@ Wie in `GemeindeAbg.Vergnuegungssteuer`. Insbesondere keine Aussage über die Fr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Vergnügungssteuer der Gemeinden: Allaussagen zur Rundung auf 10 Cent (Salzburg § 7 Abs 4), zu Freikarten (Salzburg § 9 Abs 2: mehr ausgegebene Karten können weniger Karten in der Bemessung ergeben), zum Kartenpreis und zur Flächenabgabe | `runde10_gesetz`, `runde10_abstand`, `sbg_karten_nicht_monoton`, `sbg_karten_fast_monoton`, `sbg_karten_mindestens_sieben_zehntel`, `kartenpreis_abstand`, `flaechenabgabe_monoton`, `flaechenabgabe_sbg_hoechstens`
+-- Modultabelle: Vergnügungssteuer der Gemeinden: Allaussagen zur Rundung auf 10 Cent (Salzburg § 7 Abs 4), zu Freikarten (Salzburg § 9 Abs 2: beim Schritt um eine ausgegebene Karte kann die Zahl der Karten in der Bemessung sinken), zum Kartenpreis und zur Flächenabgabe | `runde10_gesetz`, `runde10_abstand`, `sbg_karten_nicht_monoton`, `sbg_karten_fast_monoton`, `sbg_karten_mindestens_sieben_zehntel`, `kartenpreis_abstand`, `flaechenabgabe_monoton`, `flaechenabgabe_sbg_hoechstens`
 
 namespace AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen
 
@@ -148,6 +148,18 @@ theorem sbg_karten_fast_monoton (a b c x y : Nat)
   simp only [Option.some.injEq] at hx hy
   omega
 
+/-- Ab zwei zusätzlichen ausgegebenen Karten gibt es keinen Rückgang mehr: Bei `a + 2 ≤ a'` ausgegebenen Karten kommen nie weniger Karten in die Bemessung als bei `a` (bei gleichen Freikarten; die Obergrenzen steigen nur um eine Karte je vier bzw. zwanzig zusätzliche Karten). -/
+theorem sbg_karten_ab_zwei_mehr_nie_weniger (a a' b c x y : Nat) (h : a + 2 ≤ a')
+    (hx : kartenInBemessung .salzburg a b c = some x) (hy : kartenInBemessung .salzburg a' b c = some y) :
+    x ≤ y := by
+  rw [sbg_karten_formel] at hx hy
+  simp only [Option.some.injEq] at hx hy
+  omega
+
+/-- Beispiel zu `sbg_karten_ab_zwei_mehr_nie_weniger` an der Stelle des Rückgangs: Bei 5 Berufs- und 1 sonstigen Freikarte sind es bei 19 Karten 15, bei 21 Karten ebenfalls 15 (nicht weniger), nur bei 20 Karten 14 (Schritt um eine Karte). -/
+example : kartenInBemessung .salzburg 19 5 1 = some 15 ∧ kartenInBemessung .salzburg 21 5 1 = some 15 ∧
+    kartenInBemessung .salzburg 20 5 1 = some 14 := by decide
+
 /-! ## Kartenpreis und Grundlage -/
 
 /-- Grundlage und Abgabe zusammen (Länder mit Bemessung ohne Abgabe, hier Kärnten) liegen für jeden Kartenpreis und jeden Hundertsatz unter 100 höchstens zwei Cent unter dem Preis, nie darüber.
@@ -168,6 +180,41 @@ theorem kartenpreis_abstand (p s : Nat) (hs : s < 100) :
   rw [Nat.mul_comm s g] at hd
   omega
 
+/-- Bei 25 Hundertteilen (Höchstsatz, Teiler von 100) fehlen Grundlage und Abgabe zusammen höchstens einen Cent zum Kartenpreis, nie ist die Summe höher (Kärnten, für jeden Preis). Das gilt nicht für jeden Satz unter 25: bei 15 Hundertteilen und 0,08 Euro sind es zwei Cent (Grundlage 6, Abgabe 0; Beispiel unten). -/
+theorem kartenpreis_abstand_25 (p : Nat) :
+    grundlageAusKartenpreis .kaernten p 25 + abgabeAusKartenpreis .kaernten p 25 ≤ p ∧
+    p ≤ grundlageAusKartenpreis .kaernten p 25 + abgabeAusKartenpreis .kaernten p 25 + 1 := by
+  simp only [abgabeAusKartenpreis, grundlageAusKartenpreis, bemessung, kartenabgabe]
+  have hd := Nat.div_add_mod (p * 100) (100 + 25)
+  have hr := Nat.mod_lt (p * 100) (show 0 < 100 + 25 by omega)
+  generalize p * 100 / (100 + 25) = g at hd ⊢
+  generalize p * 100 % (100 + 25) = r at hd hr
+  have hd2 := Nat.div_add_mod (g * 25) 100
+  have hr2 := Nat.mod_lt (g * 25) (show 0 < 100 by omega)
+  generalize g * 25 / 100 = a at hd2 ⊢
+  generalize g * 25 % 100 = r2 at hd2 hr2
+  omega
+
+/-- Wie `kartenpreis_abstand_25` bei 10 Hundertteilen (Höchstsatz bei Filmvorführungen, Teiler von 100): höchstens ein Cent fehlt, nie ist die Summe höher. -/
+theorem kartenpreis_abstand_10 (p : Nat) :
+    grundlageAusKartenpreis .kaernten p 10 + abgabeAusKartenpreis .kaernten p 10 ≤ p ∧
+    p ≤ grundlageAusKartenpreis .kaernten p 10 + abgabeAusKartenpreis .kaernten p 10 + 1 := by
+  simp only [abgabeAusKartenpreis, grundlageAusKartenpreis, bemessung, kartenabgabe]
+  have hd := Nat.div_add_mod (p * 100) (100 + 10)
+  have hr := Nat.mod_lt (p * 100) (show 0 < 100 + 10 by omega)
+  generalize p * 100 / (100 + 10) = g at hd ⊢
+  generalize p * 100 % (100 + 10) = r at hd hr
+  have hd2 := Nat.div_add_mod (g * 10) 100
+  have hr2 := Nat.mod_lt (g * 10) (show 0 < 100 by omega)
+  generalize g * 10 / 100 = a at hd2 ⊢
+  generalize g * 10 % 100 = r2 at hd2 hr2
+  omega
+
+/-- Beispiel zu `kartenpreis_abstand_25` und `kartenpreis_abstand_10`: Preis 0,35 Euro, 25 und 10 Hundertteile: höchstens ein Cent fehlt (28 + 7 = 35, 31 + 3 = 34); bei 15 Hundertteilen und 0,08 Euro fehlen dagegen zwei Cent (Grundlage 6, Abgabe 0). -/
+example : grundlageAusKartenpreis .kaernten 35 25 + abgabeAusKartenpreis .kaernten 35 25 = 35 ∧
+    grundlageAusKartenpreis .kaernten 35 10 + abgabeAusKartenpreis .kaernten 35 10 + 1 = 35 ∧
+    grundlageAusKartenpreis .kaernten 8 15 + abgabeAusKartenpreis .kaernten 8 15 + 2 = 8 := by decide
+
 /-- Beispiel: Preis 0,35 Euro, 3 Hundertteile: Grundlage 33, Abgabe 0, zwei Cent unter dem Preis; Preis 9,01 Euro, 25 Hundertteile: 720 + 180 = 900, ein Cent darunter. -/
 example : grundlageAusKartenpreis .kaernten 35 3 + abgabeAusKartenpreis .kaernten 35 3 + 2 = 35 ∧
     grundlageAusKartenpreis .kaernten 901 25 + abgabeAusKartenpreis .kaernten 901 25 + 1 = 901 := by
@@ -175,7 +222,7 @@ example : grundlageAusKartenpreis .kaernten 35 3 + abgabeAusKartenpreis .kaernte
 
 /-! ## Flächenabgabe (Burgenland § 10, Salzburg § 18) -/
 
-/-- „Je angefangene 10 m²“: Die Zahl der angefangenen Zehner ist `m2 / 10` und höchstens um eins größer; sie deckt die Fläche und überschreitet sie um weniger als 10 m². (Entfaltung von `zehner`, Definitionssatz, ausgewiesen.) -/
+/-- „für je angefangene 10 m2“: Die Zahl der angefangenen Zehner ist `m2 / 10` und höchstens um eins größer; sie deckt die Fläche und überschreitet sie um weniger als 10 m². (Entfaltung von `zehner`, Definitionssatz, ausgewiesen.) -/
 theorem zehner_angefangen (m2 : Nat) :
     m2 ≤ zehner m2 * 10 ∧ zehner m2 * 10 < m2 + 10 ∧ m2 / 10 ≤ zehner m2 ∧ zehner m2 ≤ m2 / 10 + 1 := by
   unfold zehner

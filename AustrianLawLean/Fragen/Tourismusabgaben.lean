@@ -83,7 +83,7 @@ theorem frage_salzburg_untergrenze :
     betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 60) = .satzUnzulaessig ∧
     betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 70) = .betrag 70 50 ∧
     betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 60) = .betrag 60 50 := by
-  simp only [TourismusAbg.NaechtigungsabgabeAllaussagen.salzburg_rahmen_c]; decide
+  decide
 
 /-! ## Eine Familie in Tirol -/
 
