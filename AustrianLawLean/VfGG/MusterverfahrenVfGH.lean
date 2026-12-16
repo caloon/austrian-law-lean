@@ -44,6 +44,8 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 86
 * § 86a Abs 3 Satz 1: „Mit Ablauf des Tages der Kundmachung … treten … Wirkungen ein“: Das Modell lässt die Wirkung am Tag nach der Kundmachung beginnen (am Tag der Kundmachung selbst noch nicht) und am Tag der Kundmachung des Erkenntnisses enden (an diesem Tag noch wirksam, am Tag danach nicht mehr).
 * § 86a Abs 3 Z 1 lit b unterscheidet „beginnt nicht zu laufen“ (die Beschwerdefrist beginnt erst nach der Kundmachung) und „eine laufende Beschwerdefrist wird unterbrochen“. § 86a Abs 4 Satz 2 lässt nur „eine unterbrochene Beschwerdefrist“ neu laufen. Für eine Frist, die nicht zu laufen begonnen hat, sagt der Text nicht, wann sie beginnt (`Fristlauf.offen`).
 * § 86a Abs 4 Satz 2: „neu zu laufen“ rechnet das Modell als volle neue Frist ab dem Tag der Kundmachung der Rechtssätze (nach § 125 Abs 2 ZPO am gleich benannten Wochentag, ein freies Ende nach § 126 Abs 2 ZPO). Ob die schon verstrichene Zeit angerechnet wird, sagt der Text nicht; „neu“ spricht dagegen.
+  „Mit Ablauf des Tages“ der Kundmachung lässt zwei Lesarten zu: Beginn mit dem Tag der Kundmachung selbst oder erst mit dem Tag danach (wie `FristberechnungVfGH.Beginn`); dazu die Lesart mit und ohne Verschiebung nach § 126 Abs 2 ZPO. Das Modell führt das früheste und das späteste Ende.
+* § 86a Abs 3 Z 1 lit b und Abs 4 Satz 2 sprechen von „laufender“ und „unterbrochener“ Beschwerdefrist. Eine Frist, die bei der Kundmachung des Beschlusses schon abgelaufen war, wird nach dem Wortlaut nicht unterbrochen und läuft nicht neu; endet sie mit dem Tag der Kundmachung selbst, sagt der Text nicht, ob sie noch läuft (`offen`).
 * § 86a Abs 3 Z 2 betrifft „in allen beim Verfassungsgerichtshof anhängigen Verfahren gemäß Abs. 1, die im Beschluss gemäß Abs. 1 nicht genannt sind“; für im Beschluss genannte, vom Gerichtshof behandelte Beschwerden sagt der Absatz nichts.
 * § 86a Abs 1 Satz 1 sagt „kann … aussprechen“: Ob der Gerichtshof den Beschluss fasst, steht in seinem Ermessen; das Modell sagt nur, ob die Voraussetzung vorliegt (`verfahrensbeschlussMoeglich`).
 
@@ -53,16 +55,19 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 86
 * **Inhalt (`beschlussInhalt`):** die anzuwendenden Rechtsvorschriften, die Rechtsfragen und die Angabe, welche Beschwerden der Gerichtshof behandeln wird; fehlt eines, ist der Beschluss mangelhaft.
 * **Kundmachung (`kundmachungspflichtiger`):** Bundeskanzler beziehungsweise Landeshauptmann, wenn die Rechtsvorschriften zumindest auch Gesetze oder Staatsverträge sind; sonst die oberste Behörde.
 * **Wirkung (`wirksam`, `handlungsschranke`):** vom Tag nach der Kundmachung bis zum Tag der Kundmachung der Rechtssätze einschließlich.
-* **Beschwerdefrist (`fristlauf`):** laufende wird unterbrochen, noch nicht begonnene beginnt nicht; nach der Kundmachung der Rechtssätze läuft die unterbrochene Frist neu (volle Frist ab diesem Tag).
+* **Beschwerdefrist (`fristlauf`):** nur eine laufende Frist wird unterbrochen; eine schon vor der Kundmachung des Beschlusses abgelaufene bleibt abgelaufen (`abgelaufen`), endet sie mit dem Tag der Kundmachung selbst, ist es `offen`; noch nicht begonnene beginnt nicht;
+  nach der Kundmachung der Rechtssätze läuft die unterbrochene Frist neu (volle Frist; das Ende steht je nach Lesart zu „mit Ablauf des Tages“ und zur Verschiebung zwischen einem frühesten und einem spätesten Tag, `neueFristEnden`).
 
 **Annahmen:**
 
 * Zeiten sind ganze Tage; der Tag der Zustellung ist der Beginn der Beschwerdefrist (§ 82 Abs 1 Satz 2 VfGG); `fristlauf` setzt voraus, dass `heute` nicht vor der Zustellung liegt (sonst `nochNichtZugestellt`).
-* Die Beschwerdefrist (`beschwerdefristWochen`) liefert der Aufrufer (sechs Wochen nach § 82 Abs 1 VfGG).
+* Die Länge der Beschwerdefrist in Wochen liefert der Aufrufer (sechs Wochen nach § 82 Abs 1 VfGG).
 
 ## Mutationstest
 
-`tools/mutiere.py`: 47 Mutanten, 43 gültig, 41 getötet, 2 überlebt, 4 ungültig. Sätze ohne brechenden Mutanten: keine. Die zwei Überlebenden tauschen die Argumente von `Wertung.oder` (in `verfahrensbeschlussMoeglich` und `handlungsschranke`): kommutativ, gleichwertig.
+`tools/mutiere.py`: 72 Mutanten, 62 gültig, 58 getötet, 4 überlebt, 10 ungültig. Sätze ohne brechenden Mutanten: keine. Die vier Überlebenden sind gleichwertig: zwei tauschen die Argumente von `Wertung.oder` (`verfahrensbeschlussMoeglich`, `handlungsschranke`, kommutativ);
+zwei ersetzen in `neueFristEnden` ein `min` durch ein `max` (beziehungsweise umgekehrt) an einer Stelle, an der das Ergebnis dasselbe bleibt, weil das früheste Ende immer das ohne Verschiebung mit dem Ereignistag, das späteste das mit Verschiebung und dem Folgetag ist.
+Handmutant, getötet: `fristLaeuftNoch` mit abgelaufener Frist als laufend bricht `abgelaufene_frist_bleibt_abgelaufen`.
 
 ## Nicht modelliert
 
@@ -74,9 +79,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VfGG.MusterverfahrenVfGH
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
 open AustrianLawLean.AVG.Fristen (Tag)
-open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Pflichtlage wochenfristEnde)
+open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Pflichtlage)
 
 /-! ## Der Beschluss (Abs 1 und 2) -/
 
@@ -184,27 +189,51 @@ inductive Fristlauf where
   | beginntNichtZuLaufen
   /-- Die laufende Frist ist unterbrochen. -/
   | unterbrochen
-  /-- Die unterbrochene Frist läuft neu und endet am angegebenen Ende. -/
-  | neuLaufend (ende : Ende)
-  /-- Der Text sagt nichts (nicht begonnene Frist nach Ende der Wirkungen). -/
+  /-- Die Frist war schon vor der Kundmachung des Beschlusses abgelaufen: Es läuft nichts, was unterbrochen werden könnte; die abgelaufene Frist bleibt abgelaufen. -/
+  | abgelaufen
+  /-- Die unterbrochene Frist läuft neu; das Ende liegt je nach Lesart zwischen dem frühesten und dem spätesten angegebenen Tag (Lesarten zu „mit Ablauf des Tages“ und zur Verschiebung). -/
+  | neuLaufend (fruehestesEnde spaetestesEnde : Tag)
+  /-- Der Text sagt nichts oder die Lesarten gehen auseinander (nicht begonnene Frist nach Ende der Wirkungen; Frist, die mit Ablauf des Tages der Kundmachung endet). -/
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 86a Abs 3 Z 1 lit b und Abs 4 Satz 2:** Mit Ablauf des Tages der Kundmachung beginnt die Beschwerdefrist nicht zu laufen; eine laufende wird unterbrochen. Mit Ablauf des Tages der Kundmachung der Rechtssätze des Erkenntnisses beginnt eine unterbrochene Beschwerdefrist neu zu laufen
-(volle Frist von `wochen` Wochen ab diesem Tag, nach § 35 VfGG, § 125 Abs 2 und § 126 Abs 2 ZPO) und enden die Wirkungen. Eine nicht begonnene Frist nennt der Text dort nicht (`offen`).
+/-- Lief die Beschwerdefrist bei der Kundmachung des Beschlusses (Ablauf des Tages `beschlussKundmachung`) noch? `ja`, wenn das Ende der Frist nach diesem Tag liegt; `nein`, wenn es davor liegt; endet sie mit diesem Tag, ist es `offen`, weil der Text nicht sagt, ob die
+Unterbrechung noch eine Frist trifft, die mit demselben Ablauf endet. Das Ende wird in beiden Lesarten der Verschiebung (§ 126 Abs 2 ZPO) geprüft; gehen sie auseinander, ist es `offen`. -/
+def fristLaeuftNoch (k : Fristkalender) (wochen : Nat) (zustellung beschlussKundmachung : Tag) : Wertung :=
+  let w (ende : Tag) : Wertung := if beschlussKundmachung < ende then .ja else if ende < beschlussKundmachung then .nein else .offen
+  AustrianLawLean.VfGG.GrundbausteineVfGH.lesartenVereint
+    (w (AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde AustrianLawLean.VfGG.FristberechnungVfGH.hauptlesart k zustellung wochen))
+    (w (AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde ⟨.keine, .ereignistag⟩ k zustellung wochen))
+
+/-- Das früheste und das späteste Ende der neu laufenden Frist von `wochen` Wochen nach der Kundmachung der Rechtssätze am Tag `kundmachung`: Der Text sagt „mit Ablauf des Tages“; die Frist beginnt mit dem Tag der Kundmachung selbst oder mit dem Tag danach
+(`FristberechnungVfGH.Beginn`), das Ende wird nach § 126 Abs 2 ZPO verschoben oder nicht (`FristberechnungVfGH.Verschiebung`). -/
+def neueFristEnden (k : Fristkalender) (wochen : Nat) (kundmachung : Tag) : Tag × Tag :=
+  let l (v : AustrianLawLean.VfGG.FristberechnungVfGH.Verschiebung) (b : AustrianLawLean.VfGG.FristberechnungVfGH.Beginn) : Tag :=
+    AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde ⟨v, b⟩ k kundmachung wochen
+  (min (min (l .zpo126 .ereignistag) (l .keine .ereignistag)) (min (l .zpo126 .folgetag) (l .keine .folgetag)),
+   max (max (l .zpo126 .ereignistag) (l .keine .ereignistag)) (max (l .zpo126 .folgetag) (l .keine .folgetag)))
+
+/-- **§ 86a Abs 3 Z 1 lit b und Abs 4 Satz 2:** Mit Ablauf des Tages der Kundmachung beginnt die Beschwerdefrist nicht zu laufen; eine laufende wird unterbrochen. Eine schon abgelaufene Beschwerdefrist wird nicht unterbrochen: Sie bleibt abgelaufen (`abgelaufen`);
+endet sie mit dem Tag der Kundmachung, ist es `offen` (`fristLaeuftNoch`). Mit Ablauf des Tages der Kundmachung der Rechtssätze des Erkenntnisses beginnt eine unterbrochene Beschwerdefrist neu zu laufen
+(volle Frist von `wochen` Wochen, in den Lesarten zu „mit Ablauf des Tages“ und zur Verschiebung nach § 35 VfGG, § 125 Abs 2 und § 126 Abs 2 ZPO: `neueFristEnden`) und enden die Wirkungen. Eine nicht begonnene Frist nennt der Text dort nicht (`offen`).
 @key p86a/abs3/z1/litb
 @key p86a/abs4/satz2 -/
 def fristlauf (k : Fristkalender) (betroffen : Bool) (wochen : Nat) (zustellung beschlussKundmachung : Tag) (erkenntnisKundmachung : Option Tag) (heute : Tag) : Fristlauf :=
   if heute < zustellung then .nochNichtZugestellt
   else if !betroffen then .laeuftNormal
   else if heute ≤ beschlussKundmachung then .laeuftNormal
+  else if zustellung ≤ beschlussKundmachung then
+    match fristLaeuftNoch k wochen zustellung beschlussKundmachung with
+    | .nein => .abgelaufen
+    | .offen => .offen
+    | .ja =>
+      match erkenntnisKundmachung with
+      | some e => if e < heute then .neuLaufend (neueFristEnden k wochen e).1 (neueFristEnden k wochen e).2 else .unterbrochen
+      | none => .unterbrochen
   else
-    let vorher := decide (zustellung ≤ beschlussKundmachung)
     match erkenntnisKundmachung with
-    | some e =>
-      if e < heute then (if vorher then .neuLaufend (wochenfristEnde k e wochen) else .offen)
-      else (if vorher then .unterbrochen else .beginntNichtZuLaufen)
-    | none => if vorher then .unterbrochen else .beginntNichtZuLaufen
+    | some e => if e < heute then .offen else .beginntNichtZuLaufen
+    | none => .beginntNichtZuLaufen
 
 /-- **§ 86a Abs 4 Satz 1:** In seinem Erkenntnis fasst der Verfassungsgerichtshof seine Rechtsanschauung in einem oder mehreren Rechtssätzen zusammen, die nach Maßgabe des Abs 2 unverzüglich kundzumachen sind.
 @key p86a/abs4/satz1 -/
@@ -248,35 +277,64 @@ theorem schranke_beispiele :
     handlungsschranke .verfassungsgerichtshofNichtGenannt true .nein .offen .ja = .offen ∧
     handlungsschranke .verwaltungsgerichtBetroffen true .offen .ja .ja = .erlaubt := by decide
 
-/-- **Fristlauf** (sechs Wochen; Kundmachung des Beschlusses Tag 100, der Rechtssätze Tag 200): Zustellung vor der Kundmachung (Tag 90): bis zur Kundmachung normal, danach unterbrochen, nach der Kundmachung der Rechtssätze neu laufend;
-Zustellung nach der Kundmachung (Tag 120): beginnt nicht, nach Ende der Wirkungen offen; nicht betroffen: normal. -/
+/-- **Fristlauf** (sechs Wochen; Kundmachung des Beschlusses Montag, 1. 6. 2026, der Rechtssätze Dienstag, 1. 9. 2026): Zustellung am 30. 5. 2026 (die Frist läuft noch): bis zur Kundmachung normal, danach unterbrochen, nach der Kundmachung der Rechtssätze neu laufend
+(Ende zwischen Dienstag, 13. 10. und Mittwoch, 14. 10. 2026); Zustellung nach der Kundmachung (21. 6.): beginnt nicht, nach Ende der Wirkungen offen; nicht betroffen: normal. -/
 theorem fristlauf_beispiele :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
     let t := AustrianLawLean.AVG.Fristen.tagNr
     let b : Tag := t 2026 6 1
     let e : Tag := t 2026 9 1
-    fristlauf k true 6 (b - 10) b (some e) (b - 5) = .laeuftNormal ∧
-    fristlauf k true 6 (b - 10) b (some e) b = .laeuftNormal ∧
-    fristlauf k true 6 (b - 10) b (some e) (b + 1) = .unterbrochen ∧
-    fristlauf k true 6 (b - 10) b (some e) e = .unterbrochen ∧
-    fristlauf k true 6 (b - 10) b (some e) (e + 1) = .neuLaufend (wochenfristEnde k e 6) ∧
+    let z : Tag := t 2026 5 30
+    fristlauf k true 6 z b (some e) (b - 1) = .laeuftNormal ∧
+    fristlauf k true 6 z b (some e) b = .laeuftNormal ∧
+    fristlauf k true 6 z b (some e) (b + 1) = .unterbrochen ∧
+    fristlauf k true 6 z b (some e) e = .unterbrochen ∧
+    fristlauf k true 6 z b (some e) (e + 1) = .neuLaufend (t 2026 10 13) (t 2026 10 14) ∧
     fristlauf k true 6 b b (some e) (b + 1) = .unterbrochen ∧
     fristlauf k true 6 (b + 20) b (some e) (b + 30) = .beginntNichtZuLaufen ∧
     fristlauf k true 6 (b + 20) b (some e) (e + 1) = .offen ∧
-    fristlauf k true 6 (b - 10) b none (b + 500) = .unterbrochen ∧
-    fristlauf k false 6 (b - 10) b (some e) (b + 1) = .laeuftNormal ∧
+    fristlauf k true 6 (b + 20) b none (b + 30) = .beginntNichtZuLaufen ∧
+    fristlauf k true 6 z b none (b + 500) = .unterbrochen ∧
+    fristlauf k false 6 z b (some e) (b + 1) = .laeuftNormal ∧
     fristlauf k true 6 (b + 20) b (some e) (b + 10) = .nochNichtZugestellt := by decide
 
-/-- Die neue Frist: Kundmachung der Rechtssätze am Dienstag, 1. 9. 2026: sechs Wochen enden am Dienstag, 13. 10. 2026; sie ist eine volle neue Frist und nicht um die schon verstrichene Zeit verkürzt. -/
+/-- **Abgelaufene Frist (Prüfung der Zweitlesung):** Zustellung am 1. 1. 2026, sechs Wochen (Ende 12. 2. 2026), Kundmachung des Beschlusses am 1. 6. 2026, der Rechtssätze am 1. 9. 2026: Die Frist war lange vorher abgelaufen, sie wird nicht unterbrochen
+und läuft nicht neu (`abgelaufen`), weder während der Wirkungen (10. 6.) noch danach (2. 9.). -/
+theorem abgelaufene_frist_bleibt_abgelaufen :
+    let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
+    let t := AustrianLawLean.AVG.Fristen.tagNr
+    fristlauf k true 6 (t 2026 1 1) (t 2026 6 1) (some (t 2026 9 1)) (t 2026 6 10) = .abgelaufen ∧
+    fristlauf k true 6 (t 2026 1 1) (t 2026 6 1) (some (t 2026 9 1)) (t 2026 9 2) = .abgelaufen ∧
+    fristlauf k true 6 (t 2026 1 1) (t 2026 6 1) none (t 2026 6 10) = .abgelaufen := by decide
+
+/-- **Grenze zwischen laufender und abgelaufener Frist:** Kundmachung des Beschlusses am Montag, 1. 6. 2026. Zustellung am Dienstag, 21. 4.: Das Ende ist Mittwoch, 2. 6., die Frist läuft noch (`ja`, unterbrochen);
+Zustellung am Montag, 20. 4.: Das Ende ist der 1. 6., der Tag der Kundmachung selbst (`offen`); Zustellung am Sonntag, 19. 4.: Das Ende wäre Sonntag, 31. 5., verschoben Montag, 1. 6. (die Lesarten gehen auseinander: `offen`);
+Zustellung am Samstag, 18. 4.: Ende Samstag, 30. 5., verschoben Montag, 1. 6. (`offen`); Zustellung am Freitag, 17. 4.: Ende Freitag, 29. 5. (`nein`, abgelaufen). -/
+theorem frist_grenze_zur_kundmachung :
+    let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
+    let t := AustrianLawLean.AVG.Fristen.tagNr
+    fristLaeuftNoch k 6 (t 2026 4 21) (t 2026 6 1) = .ja ∧ fristLaeuftNoch k 6 (t 2026 4 20) (t 2026 6 1) = .offen ∧
+    fristLaeuftNoch k 6 (t 2026 4 19) (t 2026 6 1) = .offen ∧ fristLaeuftNoch k 6 (t 2026 4 18) (t 2026 6 1) = .offen ∧
+    fristLaeuftNoch k 6 (t 2026 4 17) (t 2026 6 1) = .nein ∧
+    fristlauf k true 6 (t 2026 4 21) (t 2026 6 1) none (t 2026 6 2) = .unterbrochen ∧
+    fristlauf k true 6 (t 2026 4 20) (t 2026 6 1) none (t 2026 6 2) = .offen ∧
+    fristlauf k true 6 (t 2026 4 17) (t 2026 6 1) none (t 2026 6 2) = .abgelaufen := by decide
+
+/-- Die neue Frist: Kundmachung der Rechtssätze am Dienstag, 1. 9. 2026: sechs Wochen enden am Dienstag, 13. 10. 2026 (Beginn mit dem Tag der Kundmachung) oder am Mittwoch, 14. 10. 2026 (Beginn mit dem Tag danach); sie ist eine volle neue Frist und nicht um die schon verstrichene Zeit verkürzt.
+Kundmachung am Freitag, 4. 9. 2026: früheste Ende Freitag, 16. 10., spätestes nach dem Folgetag (Samstag, 17. 10.) Montag, 19. 10. Fällt ein Ende auf einen freien Tag (Kundmachung am Samstag, 5. 9. 2026, Ende rechnerisch Samstag, 17. 10.), reicht der Bereich bis zum Verschiebungstag (Montag, 19. 10.; das Ende nach dem Folgetag, Sonntag, 18. 10., rückt auf denselben Montag). -/
 theorem neue_frist_voll :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
     let t := AustrianLawLean.AVG.Fristen.tagNr
-    fristlauf k true 6 (t 2026 5 1) (t 2026 6 1) (some (t 2026 9 1)) (t 2026 9 2) = .neuLaufend (.am (t 2026 10 13)) := by decide
+    neueFristEnden k 6 (t 2026 9 1) = (t 2026 10 13, t 2026 10 14) ∧
+    neueFristEnden k 6 (t 2026 9 5) = (t 2026 10 17, t 2026 10 19) ∧
+    neueFristEnden k 6 (t 2026 9 4) = (t 2026 10 16, t 2026 10 19) ∧
+    fristlauf k true 6 (t 2026 5 30) (t 2026 6 1) (some (t 2026 9 1)) (t 2026 9 2) = .neuLaufend (t 2026 10 13) (t 2026 10 14) := by decide
 
-/-- Während die Wirkungen bestehen, läuft keine betroffene Beschwerdefrist normal (außer sie ist noch nicht zugestellt). -/
+/-- Während die Wirkungen bestehen, läuft keine betroffene Beschwerdefrist normal und keine neu (außer sie ist noch nicht zugestellt): Sie ist unterbrochen, beginnt nicht zu laufen, war schon abgelaufen oder es ist offen. -/
 theorem wirkungen_unterbrechen (k : Fristkalender) (w : Nat) (z b heute : Nat) (e : Option Nat)
     (hz : z ≤ heute) (hw : wirksam b e heute = true) :
-    fristlauf k true w z b e heute = .unterbrochen ∨ fristlauf k true w z b e heute = .beginntNichtZuLaufen := by
+    fristlauf k true w z b e heute = .unterbrochen ∨ fristlauf k true w z b e heute = .beginntNichtZuLaufen ∨
+    fristlauf k true w z b e heute = .abgelaufen ∨ fristlauf k true w z b e heute = .offen := by
   have h2 : ¬ heute < z := Nat.not_lt.mpr hz
   cases e with
   | none =>
@@ -284,13 +342,19 @@ theorem wirkungen_unterbrechen (k : Fristkalender) (w : Nat) (z b heute : Nat) (
     have h3 : ¬ heute ≤ b := Nat.not_le.mpr hw
     unfold fristlauf
     simp [h2, h3]
-    omega
+    by_cases hzb : z ≤ b
+    · simp only [hzb, ite_true]
+      split <;> simp
+    · simp [hzb]
   | some x =>
     simp [wirksam] at hw
     have h3 : ¬ heute ≤ b := Nat.not_le.mpr hw.1
     have h4 : ¬ x < heute := Nat.not_lt.mpr hw.2
     unfold fristlauf
     simp [h2, h3, h4]
-    omega
+    by_cases hzb : z ≤ b
+    · simp only [hzb, ite_true]
+      split <;> simp
+    · simp [hzb]
 
 end AustrianLawLean.VfGG.MusterverfahrenVfGH

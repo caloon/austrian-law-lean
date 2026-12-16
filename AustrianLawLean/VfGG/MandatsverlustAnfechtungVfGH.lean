@@ -45,7 +45,7 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 71
 
 **Wortlautfragen:**
 
-* § 71 Abs 1 Satz 1 nennt „ein Drittel der Mitglieder“. Das Modell liest es als „mindestens ein Drittel“ (`3 * anzahl ≥ gesamt`); bei neun Mitgliedern genügen drei, bei zehn sind vier nötig. Ob gerundet wird, sagt der Text nicht.
+* § 71 Abs 1 Satz 1 nennt „ein Drittel der Mitglieder“. Das Modell liest es als „mindestens ein Drittel“ (dreimal die Zahl der Antragsteller mindestens die Gesamtzahl); bei neun Mitgliedern genügen drei, bei zehn sind vier nötig. Ob gerundet wird, sagt der Text nicht.
 * § 71 Abs 1 Satz 2 sagt „Dies gilt entsprechend“ für die Gemeinderäte und die in den Wahlordnungen bestimmten Organe. Ob dort auch der Vorsitzende oder ein Drittel der Mitglieder antragsberechtigt sind, sagt der Text nicht (`Antragsrecht.offen`).
 * § 71 Abs 1 Satz 3 nennt für den Fall, dass der Beschluss einen Vorsitzenden selbst betrifft, den Stellvertreter; fehlt ein Stellvertreter, sagt der Text nichts.
 * § 71 Abs 2 bindet an das „rechtskräftige Strafurteil“; ist die Verurteilung nicht rechtskräftig, sagt der Satz nichts (`nichtGeregelt`), nicht: keine Bindung.
@@ -57,7 +57,7 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 71
 * **Antragsrecht (`antragsrecht`):** Der Beschluss des Vertretungskörpers genügt; der Vorsitzende oder ein Drittel der Mitglieder nur, wenn die Rechtsvorschriften des Körpers das vorsehen. Für andere Gegenstände begründet Abs 1 kein Antragsrecht.
 * **Einbringer (`einbringer`):** der Vorsitzende, bei eigener Betroffenheit der Stellvertreter.
 * **Bindung (`bindungStrafurteil`):** nur bei Verlust der Wählbarkeit infolge strafgerichtlicher Verurteilung und rechtskräftigem Urteil.
-* **Frist des § 71a (`anfechtungRechtzeitig`):** sechs Wochen ab Zustellung (ein Ende auf einem Samstag rückt auf den Montag); bei Aufgabe zur Post zählt der Tag der Aufgabe.
+* **Frist des § 71a (`anfechtungRechtzeitig`):** sechs Wochen ab Zustellung (ein Ende auf einem Samstag rückt nach der Hauptlesart auf den Montag; zwischen Samstag und Montag `offen`); bei Aufgabe zur Post zählt der Tag der Aufgabe.
 * **Aufschiebende Wirkung (`aufschub`):** Die rechtzeitige Anfechtung hat aufschiebende Wirkung, die verspätete nach dem Text keine ausdrückliche; ist die Rechtzeitigkeit offen, ist es auch der Aufschub.
 * **Stattgabe (`stattgabeAnfechtung`):** Pflicht zur Aufhebung, wenn die behauptete Rechtswidrigkeit stattgefunden hat.
 
@@ -68,7 +68,7 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 71
 
 ## Mutationstest
 
-`tools/mutiere.py`: 43 Mutanten, 34 gültig, 34 getötet, 0 überlebt, 9 ungültig. Sätze ohne brechenden Mutanten: `vertretungskoerper_partei_ohne_ladung` (nur die Verbindung zweier schon einzeln geprüfter Aussagen; die Definitionen `parteistellungNachAbs2` und `ladung71a` haben für das Werkzeug keinen gültigen Mutanten).
+`tools/mutiere.py`: 46 Mutanten, 37 gültig, 37 getötet, 0 überlebt, 9 ungültig. Sätze ohne brechenden Mutanten: `vertretungskoerper_partei_ohne_ladung` (nur die Verbindung zweier schon einzeln geprüfter Aussagen; die Definitionen `parteistellungNachAbs2` und `ladung71a` haben für das Werkzeug keinen gültigen Mutanten).
 Handmutanten, alle getötet: `parteistellungNachAbs2` mit falschem Beteiligten oder ohne Parteistellung des Vertretungskörpers bricht `partei_ladung_stattgabe` und `vertretungskoerper_partei_ohne_ladung`; `ladung71a` ohne Ladung der Behörde bricht `partei_ladung_stattgabe`, mit Ladung des Vertretungskörpers bricht es beide Sätze.
 
 ## Nicht modelliert
@@ -76,7 +76,7 @@ Handmutanten, alle getötet: `parteistellungNachAbs2` mit falschem Beteiligten o
 * @nicht-modelliert p71/abs3/satz1: Verweisvorschrift („Auf das Verfahren finden die Bestimmungen über Wahlanfechtungen sinngemäß Anwendung“) ohne eigene Zahl, Frist oder Ausnahme; die Rechenregeln stehen in `AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH`, was „sinngemäß“ im Einzelnen bedeutet, sagt der Text nicht.
 * @nicht-modelliert p71/abs4: Verweisvorschrift auf die Abs 1 bis 3 für Anträge nach §§ 9 und 10 des Unvereinbarkeits- und Transparenz-Gesetzes; das Antragsrecht dort regelt dieses Gesetz, nicht das VfGG, und es steht nicht im Zwischenspeicher dieses Pakets.
 * @nicht-modelliert p71/abs6: Verweisvorschrift auf die Abs 1 bis 3 für Anträge auf Amtsverlust nach Art 141 Abs 1 lit d, e und f B-VG ohne eigene Rechenregel.
-* @nicht-modelliert p71a/abs5/satz1: Verweisvorschrift auf §§ 82 Abs 2 bis 3b, 83, 84 Abs 1, 86 und 88 VfGG (sinngemäß); die dort geregelten Rechenregeln stehen in anderen Paketen, was „sinngemäß“ umfasst, sagt der Text nicht.
+* @nicht-modelliert p71a/abs5/satz1: Verweisvorschrift auf §§ 82 Abs 2 bis 3b, 83, 84 Abs 1, 86 und 88 VfGG (sinngemäß); die dort geregelten Rechenregeln stehen für § 82 Abs 2 bis 3b in `AustrianLawLean.BVG.Beschwerde` und für §§ 83, 84 Abs 1, 86 und 88 in `AustrianLawLean.VfGG.BeschwerdeVerfahrenVfGH`; was „sinngemäß“ umfasst, sagt der Text nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,7 +86,7 @@ namespace AustrianLawLean.VfGG.MandatsverlustAnfechtungVfGH
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
 open AustrianLawLean.AVG.Fristen (Tag)
-open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Pflichtlage Ladung Einbringung wochenfristEnde fristgerecht Stattgabe)
+open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Pflichtlage Ladung Einbringung fristgerechtLesarten Stattgabe)
 
 /-! ## Antrag auf Mandatsverlust (§ 71) -/
 
@@ -124,7 +124,7 @@ inductive Antragsrecht where
 
 /-- **§ 71 Abs 1 Satz 1 und 2:** Die allgemeinen Vertretungskörper oder, sofern die Rechtsvorschriften des Körpers es vorsehen, der Vorsitzende oder ein Drittel der Mitglieder können beim Verfassungsgerichtshof den Antrag auf Mandatsverlust stellen;
 das gilt entsprechend für die Gemeinderäte gegenüber den Mitgliedern des Gemeindevorstandes und für die in den Wahlordnungen bestimmten Organe gegenüber den satzungsgebenden Organen. Für Vorsitzende und Drittel im Fall des Satzes 2 sagt der Text nichts (`offen`).
-Ein Drittel: `3 * anzahl ≥ gesamt`.
+Ein Drittel: Dreimal die Zahl der Antragsteller ist mindestens die Gesamtzahl; ein Körper ohne Mitglieder (`gesamt = 0`) hat kein Drittel, das den Antrag stellen könnte.
 @key p71/abs1/satz1
 @key p71/abs1/satz2 -/
 def antragsrecht (g : Antragsgegenstand) (a : Antragsteller) (vorsitzVorgesehen drittelVorgesehen : Bool) : Antragsrecht :=
@@ -134,7 +134,7 @@ def antragsrecht (g : Antragsgegenstand) (a : Antragsteller) (vorsitzVorgesehen 
     match a with
     | .beschlussDesKoerpers => .berechtigt
     | .vorsitzender => if vorsitzVorgesehen then .berechtigt else .nichtBegruendet
-    | .mitglieder n gesamt => if drittelVorgesehen && gesamt ≤ 3 * n then .berechtigt else .nichtBegruendet
+    | .mitglieder n gesamt => if drittelVorgesehen && 0 < gesamt && gesamt ≤ 3 * n then .berechtigt else .nichtBegruendet
   | .funktionImGemeindevorstand | .mandatImSatzungsgebendenOrgan =>
     match a with
     | .beschlussDesKoerpers => .berechtigt
@@ -170,10 +170,10 @@ def unterzeichnung (stellerIstVorsitzender unterzeichnetVomVorsitzenden : Bool) 
 
 /-! ## Anfechtung eines Mandatsverlust-Bescheides (§ 71a) -/
 
-/-- **§ 71a Abs 1:** Die Anfechtung ist binnen sechs Wochen nach der Zustellung einzubringen; eine nach Wochen bestimmte Frist, deren Ende nach § 35 VfGG, § 125 Abs 2 und § 126 Abs 2 ZPO verschoben wird.
+/-- **§ 71a Abs 1:** Die Anfechtung ist binnen sechs Wochen nach der Zustellung einzubringen; eine nach Wochen bestimmte Frist, deren Ende nach § 35 VfGG, § 125 Abs 2 und § 126 Abs 2 ZPO verschoben wird (Hauptlesart); die Gegenlesart ohne Verschiebung führt `fristgerechtLesarten` mit, zwischen rechnerischem und verschobenem Ende ist die Einbringung `offen`.
 @key p71a/abs1 -/
 def anfechtungRechtzeitig (k : Fristkalender) (zustellung : Tag) (b : Einbringung) : Wertung :=
-  fristgerecht (wochenfristEnde k zustellung 6) b
+  fristgerechtLesarten k zustellung 6 b
 
 /-- Wer an dem Verfahren beteiligt ist. -/
 inductive Beteiligter where
@@ -253,10 +253,10 @@ theorem antragsrecht_satz2 :
     antragsrecht .andere .beschlussDesKoerpers true true = .nichtBegruendet := by decide
 
 /-- Ein Drittel ist eine Untergrenze: Ab der Schwelle (3 von 9) berechtigt jede höhere Zahl bis zur Gesamtzahl. -/
-theorem drittel_monoton (n m gesamt : Nat) (h : gesamt ≤ 3 * n) (hnm : n ≤ m) :
+theorem drittel_monoton (n m gesamt : Nat) (h0 : 0 < gesamt) (h : gesamt ≤ 3 * n) (hnm : n ≤ m) :
     antragsrecht .mandatImAllgemeinenVertretungskoerper (.mitglieder m gesamt) false true = .berechtigt := by
   have : gesamt ≤ 3 * m := by omega
-  simp [antragsrecht, this]
+  simp [antragsrecht, this, h0]
 
 /-- **Einbringer, Bindung, Ladung, Unterzeichnung:** alle Fälle. -/
 theorem abs_beispiele :
@@ -268,13 +268,15 @@ theorem abs_beispiele :
     unterzeichnung true true = .erfuellt ∧ unterzeichnung true false = .verletzt := by decide
 
 /-- **Frist des § 71a:** Zustellung am Mittwoch, 4. 11. 2026: sechs Wochen enden am Mittwoch, 16. 12. 2026 (`ja`), der Tag danach ist `nein`; Zustellung am Samstag, 7. 11. 2026: Ende rechnerisch Samstag, 19. 12. 2026,
-verschoben auf Montag, 21. 12. 2026. Bei Aufgabe zur Post am letzten Tag rechtzeitig. -/
+nach der Hauptlesart verschoben auf Montag, 21. 12. 2026: bis Samstag `ja`, Sonntag und Montag `offen`, Dienstag `nein`. Bei Aufgabe zur Post am letzten Tag rechtzeitig. -/
 theorem frist71a_beispiele :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
     let t := AustrianLawLean.AVG.Fristen.tagNr
     anfechtungRechtzeitig k (t 2026 11 4) ⟨false, 0, t 2026 12 16⟩ = .ja ∧
     anfechtungRechtzeitig k (t 2026 11 4) ⟨false, 0, t 2026 12 17⟩ = .nein ∧
-    anfechtungRechtzeitig k (t 2026 11 7) ⟨false, 0, t 2026 12 21⟩ = .ja ∧
+    anfechtungRechtzeitig k (t 2026 11 7) ⟨false, 0, t 2026 12 19⟩ = .ja ∧
+    anfechtungRechtzeitig k (t 2026 11 7) ⟨false, 0, t 2026 12 20⟩ = .offen ∧
+    anfechtungRechtzeitig k (t 2026 11 7) ⟨false, 0, t 2026 12 21⟩ = .offen ∧
     anfechtungRechtzeitig k (t 2026 11 7) ⟨false, 0, t 2026 12 22⟩ = .nein ∧
     anfechtungRechtzeitig k (t 2026 11 4) ⟨true, t 2026 12 16, t 2026 12 19⟩ = .ja := by decide
 
@@ -283,6 +285,13 @@ theorem sechs_wochen_nicht_vier :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
     let t := AustrianLawLean.AVG.Fristen.tagNr
     anfechtungRechtzeitig k (t 2026 11 4) ⟨false, 0, t 2026 12 10⟩ = .ja := by decide
+
+/-- **Randfall ohne Mitglieder:** Ein Körper ohne Mitglieder hat kein Drittel, das den Antrag stellen könnte; mit Mitgliedern genügt ein Drittel (genau ein Drittel ja, knapp darunter nicht), und ohne vorgesehenes Drittelrecht nie. -/
+theorem drittel_beispiele :
+    antragsrecht .mandatImAllgemeinenVertretungskoerper (.mitglieder 0 0) false true = .nichtBegruendet ∧
+    antragsrecht .mandatImAllgemeinenVertretungskoerper (.mitglieder 4 12) false true = .berechtigt ∧
+    antragsrecht .mandatImAllgemeinenVertretungskoerper (.mitglieder 3 12) false true = .nichtBegruendet ∧
+    antragsrecht .mandatImAllgemeinenVertretungskoerper (.mitglieder 4 12) false false = .nichtBegruendet := by decide
 
 /-- **Parteistellung, Ladung und Stattgabe:** alle Fälle. -/
 theorem partei_ladung_stattgabe :

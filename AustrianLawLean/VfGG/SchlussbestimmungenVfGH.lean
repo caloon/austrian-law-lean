@@ -36,11 +36,11 @@ Art. 15: nicht abgefragt (Übergangsbestimmung aus BGBl. Nr. 334/1993; das RIS f
 
 **Wortlautfragen:**
 
-* § 94a kennt nur Frauen und Männer: Satz 1 bezieht die männliche Form „auf Frauen und Männer in gleicher Weise“, Satz 2 verlangt für bestimmte Personen „die jeweils geschlechtsspezifische Form“. Für Personen mit anderem oder ohne Geschlechtseintrag sagt der Text nichts (`Form.nichtGeregelt`, `offen`).
-* § 96 verweist auf „Bestimmungen anderer Bundesgesetze“ in ihrer jeweils geltenden Fassung; für Verweise auf Landesgesetze, Verordnungen oder Unionsrecht sagt der Text nichts (`Fassung.nichtGeregelt`).
+* § 94a kennt nur Frauen und Männer: Satz 1 bezieht die männliche Form „auf Frauen und Männer in gleicher Weise“, Satz 2 verlangt für bestimmte Personen „die jeweils geschlechtsspezifische Form“. Für Personen mit anderem oder ohne Geschlechtseintrag sagt der Text nichts (Form `nichtGeregelt`, Geltung `offen`).
+* § 96 verweist auf „Bestimmungen anderer Bundesgesetze“ in ihrer jeweils geltenden Fassung; für Verweise auf Landesgesetze, Verordnungen oder Unionsrecht sagt der Text nichts (`massgeblicherZeitpunkt` liefert `none`).
 * Art 15 Satz 1 verlangt, das „sonstige Einkommen“ des überlebenden Ehegatten zu berücksichtigen, ohne Anrechnungsgrenze oder Prozentsatz. Satz 2 beschränkt das Ausmaß auf das, was „für Ansprüche oder Anwartschaften aus der Altersversorgung zugrunde zu legen ist“. Das Modell liest das als den Teil des Einkommens, der die Grundlage solcher Ansprüche bildet (`anrechenbaresEinkommen`);
   eine andere Lesart wäre die Höhe der Ansprüche selbst. Welches Ruhe- oder Versorgungssystem gemeint ist (etwa das nach § 5f VfGG für Hinterbliebene von Mitgliedern des Verfassungsgerichtshofes), nennt der Artikel nicht; das Modell rechnet nur die Anrechnung.
-* Art 15 Satz 2 spricht von der „Erhöhung von Versorgungsbezügen auf eine Mindestversorgungsleistung“; wie diese Mindestversorgung berechnet wird, sagt der Text nicht (Eingabe `erhoehungAufMindestversorgung`).
+* Art 15 Satz 2 spricht von der „Erhöhung von Versorgungsbezügen auf eine Mindestversorgungsleistung“; wie diese Mindestversorgung berechnet wird, sagt der Text nicht (das Modell nimmt die Angabe, ob es sich um eine solche Erhöhung handelt, vom Aufrufer).
 
 ## Befunde
 
@@ -168,11 +168,9 @@ theorem verweisung_beispiele :
     massgeblicherZeitpunkt .bundesgesetz ⟨2026, 12, 16⟩ = some ⟨2026, 12, 16⟩ ∧ massgeblicherZeitpunkt .bundesgesetz ⟨2027, 1, 1⟩ = some ⟨2027, 1, 1⟩ ∧
     massgeblicherZeitpunkt .andere ⟨2026, 12, 16⟩ = none := by decide
 
-/-- Die Fassung der Verweisung folgt dem Tag der Anwendung: Wer später anwendet, wendet die spätere Fassung an. -/
-theorem verweisung_dynamisch (a b : Datum) (h : a ≠ b) : massgeblicherZeitpunkt .bundesgesetz a ≠ massgeblicherZeitpunkt .bundesgesetz b := by
-  intro h'
-  apply h
-  simpa [massgeblicherZeitpunkt] using h'
+/-- Die Fassung der Verweisung folgt dem Tag der Anwendung für jeden Tag (ein fester Stichtag wäre ein anderes Ergebnis), und für andere Verweisziele sagt der Text für keinen Tag etwas. -/
+theorem verweisung_dynamisch (a : Datum) :
+    massgeblicherZeitpunkt .bundesgesetz a = some a ∧ massgeblicherZeitpunkt .andere a = none := ⟨rfl, rfl⟩
 
 /-- **Einkommen** (Cent): bei Erhöhung auf die Mindestversorgung das ganze Einkommen (auch über der Grundlage); sonst der kleinere Betrag; Grenzen: Grundlage gleich, knapp darunter und darüber, null. -/
 theorem einkommen_beispiele :

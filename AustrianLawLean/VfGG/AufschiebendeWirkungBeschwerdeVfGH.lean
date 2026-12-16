@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
+import AustrianLawLean.VfGG.WahlanfechtungVfGH
 
 /-!
 # Aufschiebende Wirkung der Beschwerde nach Art 144 B-VG (§ 85 VfGG)
@@ -7,7 +8,7 @@ import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 @@EIN
 Das Modul erfasst die aufschiebende Wirkung: Die Beschwerde hat sie nicht (Abs 1); sie ist auf Antrag zuzuerkennen, wenn nicht zwingende öffentliche Interessen entgegenstehen und mit dem Vollzug für den Beschwerdeführer ein unverhältnismäßiger Nachteil
 verbunden wäre (Abs 2 Satz 1), die Begründung nur, wenn Interessen anderer Parteien berührt werden (Satz 2), die Neuentscheidung bei wesentlicher Änderung (Satz 3), die Zustellung und die Wirkung der Zuerkennung (Abs 3) und die Zuständigkeit des Präsidenten,
-wenn der Gerichtshof nicht versammelt ist (Abs 4). Die Wahlanfechtung verweist in § 67 Abs 3 VfGG auf Teile dieser Regel (anderes Paket). Die Bausteine stammen aus `AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH`.
+wenn der Gerichtshof nicht versammelt ist (Abs 4). Die Wahlanfechtung verweist in § 67 Abs 3 VfGG auf Teile dieser Regel (`AustrianLawLean.VfGG.WahlanfechtungVfGH`); die Voraussetzungen von Abs 2 Satz 1 stimmen mit dem dortigen `aufschiebendeWirkungZuzuerkennen` überein (`zuerkennung_wie_wahlanfechtung`). Die Bausteine stammen aus `AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH`.
 @@EIN@@
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, VfGG (Gesetzesnummer `10000245`): § 85 (`NOR40153308`).
@@ -53,10 +54,12 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 85
 **Annahmen:**
 
 * Die Wertungen liefert der Aufrufer; die Antragstellung ist eine Tatsache.
+* **Gleichlauf mit § 67 Abs 3:** Die Bedingung (kein zwingendes öffentliches Interesse, unverhältnismäßiger Nachteil) ist dieselbe wie in `AustrianLawLean.VfGG.WahlanfechtungVfGH` (sinngemäße Anwendung); in den Fällen mit Antrag sind die Ausgänge gleich (Pflicht/`ja`, nicht/`nein`, `offen`). Ohne Antrag gehen sie auseinander: Die Wahlanfechtung führt „nicht zuzuerkennen“ (`nein`) als Wertung, § 85 Abs 2 Satz 1 sagt dazu nichts (`Zuerkennung.nichtGeregelt`): Hier gibt der Text für die Beschwerde keine Pflicht, regelt den Fall aber nicht ausdrücklich. Die beiden Ergebnistypen unterscheiden sich deshalb gewollt.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 28 Mutanten, 23 gültig, 22 getötet, 1 überlebt, 5 ungültig. Sätze ohne brechenden Mutanten: keine. Der Überlebende tauscht die Argumente von `Wertung.und` in `zuerkennung` (kommutativ, gleichwertig). Die Voreinstellung `offen` der beiden Wertungen bindet `voreinstellung_offen`.
+`tools/mutiere.py`: 28 Mutanten, 23 gültig, 22 getötet, 1 überlebt, 5 ungültig. Sätze ohne brechenden Mutanten: keine. Der Überlebende tauscht die Argumente von `Wertung.und` in `zuerkennung` (kommutativ, gleichwertig). Die Voreinstellung `offen` der beiden Wertungen bindet `voreinstellung_offen`;
+den Gleichlauf mit § 67 Abs 3 bindet `zuerkennung_wie_wahlanfechtung`.
 
 ## Nicht modelliert
 
@@ -159,6 +162,14 @@ theorem zuerkennung_beispiele :
 
 /-- Die Voreinstellung der beiden Wertungen ist `offen`: Wer sie nicht angibt, erhält bei gestelltem Antrag `offen`, nie eine Pflicht und nie ein feststehendes Nein. -/
 theorem voreinstellung_offen : zuerkennung true = .offen := rfl
+
+/-- **Gleichlauf mit § 67 Abs 3 Satz 1:** Bei gestelltem Antrag ist die Zuerkennung nach § 85 Abs 2 Satz 1 genau dann Pflicht, wenn die sinngemäße Anwendung in der Wahlanfechtung `ja` liefert, nicht geregelt genau dann bei `nein`, offen genau dann bei `offen`.
+Die Wahlanfechtung gründet hier auf einen Bescheid (zweites Argument `true`). -/
+theorem zuerkennung_wie_wahlanfechtung (z n : Wertung) :
+    (zuerkennung true z n = .pflicht ↔ AustrianLawLean.VfGG.WahlanfechtungVfGH.aufschiebendeWirkungZuzuerkennen true true z n = .ja) ∧
+    (zuerkennung true z n = .nichtGeregelt ↔ AustrianLawLean.VfGG.WahlanfechtungVfGH.aufschiebendeWirkungZuzuerkennen true true z n = .nein) ∧
+    (zuerkennung true z n = .offen ↔ AustrianLawLean.VfGG.WahlanfechtungVfGH.aufschiebendeWirkungZuzuerkennen true true z n = .offen) := by
+  cases z <;> cases n <;> decide
 
 /-- Ohne Antrag besteht die Pflicht zur Zuerkennung nie, gleich welche Wertungen vorliegen. -/
 theorem ohne_antrag_keine_pflicht (z n : Wertung) : zuerkennung false z n = .nichtGeregelt := by

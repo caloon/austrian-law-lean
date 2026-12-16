@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.VfGG.FristberechnungVfGH
+import AustrianLawLean.VfGG.GrundbausteineVfGH
 
 /-!
 # Wahlanfechtung vor dem Verfassungsgerichtshof: Frist, Verfahren und Erkenntnis (§§ 68, 69, 70 VfGG)
@@ -9,11 +11,11 @@ Das Modul erfasst, was nach der Einbringung einer Wahlanfechtung (§ 67 VfGG, an
 Sperre für Angelegenheiten des eigenen Wirkungsbereiches der Gemeinde (Satz 2), die Beilagenpflicht für Urkunden (Satz 3), den Auftrag zur Aktenvorlage und die freiwillige Gegenschrift der
 höchsten Wahlbehörde (§ 68 Abs 2), die Ladungen zur mündlichen Verhandlung (§ 69), die Stattgabe (§ 70 Abs 1) mit dem Umfang der Aufhebung, die besonderen Aussprüche bei Wählbarkeitsmängeln (Abs 2, 3),
 die Bindung der Wahlbehörden (Abs 4) und die Zustellung mit dem Zeitpunkt, ab dem die betroffenen Personen den Beratungen fernbleiben müssen (Abs 5). Das Modul stellt auch die kleinen Bausteine bereit, die die übrigen
-Module dieses Pakets teilen (`Regelung`, `Pflichtlage`, `Ladung`, `Sperre`, `Einbringung`, `wochenfristEnde`).
+Module dieses Pakets teilen (`Regelung`, `Pflichtlage`, `Ladung`, `Sperre`, `Einbringung`, `wochenfristEnde`). Die Fristrechnung stimmt mit `FristberechnungVfGH` und `GrundbausteineVfGH` überein (`bruecke_fristberechnung`).
 
 **Fristen.** § 35 Abs 2 VfGG sagt, dass die Bestimmungen dieses Gesetzes auch für die Berechnung von Fristen gelten und die Tage des Postlaufs nicht eingerechnet werden; nach § 35 Abs 1 VfGG gilt die ZPO sinngemäß, soweit das
 VfGG nichts anderes bestimmt. Das Modell rechnet daher eine nach Wochen bestimmte Frist nach § 125 Abs 2 ZPO (der Tag der Zustellung oder des Ereignisses zählt nicht, die Frist endet mit dem gleich benannten Wochentag) und
-verschiebt ein Ende auf einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO (`Regel.zpo126`); der Postlauf zählt nicht (`Einbringung.massgeblich`: bei Aufgabe zur Post der Tag der Aufgabe).
+verschiebt ein Ende auf einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO (`Regel.zpo126`, Hauptlesart; die Gegenlesart ohne Verschiebung führt `fristgerechtLesarten` mit, das Ergebnis dazwischen ist `offen`); der Postlauf zählt nicht (`Einbringung.massgeblich`: bei Aufgabe zur Post der Tag der Aufgabe).
 Rückwärts berechnete Fristen und Höchstfristen, die ein Gericht einhalten soll, verschiebt das Modell nicht (Begründung bei den betroffenen Definitionen).
 @@EIN@@
 
@@ -57,22 +59,22 @@ VwGH und VfGH: nicht abgefragt. Eine Rechtsprechung zur Verschiebung des Fristen
 
 * § 68 Abs 1 Satz 1 beginnt mit „Soweit das in Betracht kommende Gesetz (im Folgenden Wahlordnung genannt) nicht anderes bestimmt“. Welche Wahlordnung abweicht und wie, kennt das Modell nicht: Bestimmt sie anderes, ist die Rechtzeitigkeit `offen` (`Wahlfrist.nachWahlordnung`), nicht „verspätet“.
 * Das Modell verschiebt das Fristende nach § 126 Abs 2 ZPO über § 35 Abs 1 VfGG. Österreich hat zu Art 5 EuFrÜb erklärt, dass dessen Verschiebungsregel für Fristen in Angelegenheiten der Wahlen zu den allgemeinen Vertretungskörpern und den gesetzlichen beruflichen Interessenvertretungen
-  nicht gilt (siehe `AustrianLawLean.Grundlagen.Fristende`). Ob die ZPO-Regel bei Wahlanfechtungen dennoch greift, sagt § 68 nicht; Rechtsprechung des VfGH dazu wurde nicht abgefragt. Das Modell rechnet mit der ZPO-Regel, weil § 35 VfGG sie anordnet und die Erklärung nur Art 5 EuFrÜb betrifft.
+  nicht gilt (siehe `AustrianLawLean.Grundlagen.Fristende`). Ob die ZPO-Regel bei Wahlanfechtungen dennoch greift, sagt § 68 nicht; Rechtsprechung des VfGH dazu wurde nicht abgefragt. Das Modell führt deshalb beide Lesarten (mit und ohne Verschiebung, `fristgerechtLesarten`): Hauptlesart ist die ZPO-Regel, weil § 35 VfGG sie anordnet und die Erklärung nur Art 5 EuFrÜb betrifft; fällt das rechnerische Ende auf einen freien Tag, ist die Einbringung zwischen rechnerischem und verschobenem Ende `offen`.
 * § 68 Abs 1 Satz 1 nennt den Fristbeginn „nach Beendigung des Wahlverfahrens“; was als Beendigung gilt, sagt der Satz nicht (der Aufrufer liefert den Tag).
 * § 68 Abs 2 Satz 2: Die Gegenschrift ist „spätestens bei Vorlage der Wahlakten“ zu erstatten. Was für eine spätere Gegenschrift gilt, steht dort nicht (`gegenschriftZulaessig` liefert `offen`).
 * § 70 Abs 1 Satz 1 sagt „hat … stattzugeben, wenn“. Das Modell liest das als hinreichende Bedingung der Pflicht zur Stattgabe; fehlt eine Voraussetzung, bleibt das Ergebnis `nichtGeregelt`, nicht „Abweisung“ (`stattgabe`).
 * § 70 Abs 3 Satz 2 (Richtigstellung der Verlautbarung bei angemeldeten Parteilisten) steht im Absatz über die aberkannte Wählbarkeit; ob er auch für Abs 1 und 2 gilt, sagt der Text nicht. Das Modell knüpft die Pflicht nur an die Parteilisten (`richtigstellung`).
 * § 70 Abs 5 Satz 3 beginnt mit „jedoch“ und regelt den Verlust des Mandates erst mit der Übernahme durch die Wiederholungswahl-Gewählten. Ob dadurch auch die Pflicht zum Fernbleiben nach Satz 2 entfällt, sagt der Text nicht: Das Modell führt sie als Wertung
-  `pflichtAuchBeiWiederholung` mit der Voreinstellung offen (`fernbleiben`).
+  mit der Voreinstellung offen (`fernbleiben`).
 * § 69 Abs 1 Satz 2 stellt der Wahlbehörde die Entsendung eines Vertreters „frei“; geladen wird sie nach dem Wortlaut nicht (`Ladung.freigestellt`).
 
 ## Befunde
 
-* **Wahlanfechtungsfrist (`wahlanfechtungRechtzeitig`):** vier Wochen ab Beendigung des Wahlverfahrens, bei Gründung auf einen Bescheid, eine Entscheidung oder ein Erkenntnis ab dessen Zustellung; ein Ende auf einem Samstag rückt auf den Montag (am letzten Tag bis Montag ist die Anfechtung rechtzeitig, am Dienstag nicht mehr);
+* **Wahlanfechtungsfrist (`wahlanfechtungRechtzeitig`):** vier Wochen ab Beendigung des Wahlverfahrens, bei Gründung auf einen Bescheid, eine Entscheidung oder ein Erkenntnis ab dessen Zustellung; ein Ende auf einem Samstag rückt nach der Hauptlesart auf den Montag (bis Samstag ist die Anfechtung nach beiden Lesarten rechtzeitig, Sonntag und Montag sind `offen`, am Dienstag ist sie nicht mehr rechtzeitig);
   die Aufgabe zur Post am letzten Tag wahrt die Frist, auch wenn die Anfechtung erst danach einlangt.
 * **Gemeinde:** Im eigenen Wirkungsbereich ist die Wahlanfechtung vor Erschöpfung des Instanzenzuges gesperrt (`einbringbar`); danach sagt Satz 2 nichts mehr (`nichtGeregelt`).
 * **Ladungen (`ladung`):** Zu laden sind die Wählergruppen, die sich beworben haben, oder sonst anfechtungsberechtigte Parteien, und die vom behaupteten Wählbarkeitsmangel betroffene Person; die höchste Wahlbehörde darf einen Vertreter entsenden. Die anfechtende Partei ist hier ausgenommen (geladen wird sie nach § 19 Abs 1 VfGG).
-* **Stattgabe (`stattgabe`):** Pflicht, wenn die Rechtswidrigkeit erwiesen ist und auf das Wahlergebnis Einfluss hatte; ein offener Einfluss ergibt `offen`. Fehlt der Nachweis, steht fest, dass diese Pflicht nicht besteht.
+* **Stattgabe (`stattgabe`):** Pflicht, wenn die Rechtswidrigkeit erwiesen ist und auf das Wahlergebnis Einfluss hatte; beides sind Wertungen, ist eine davon offen und die andere nicht verneint, ergibt das `offen`. Steht eine Voraussetzung als fehlend fest, steht fest, dass diese Pflicht nicht besteht.
 * **Aufhebung (`aufhebungsausspruch`):** das ganze Wahlverfahren oder genau bezeichnete Teile; ohne beides ist das Erkenntnis mangelhaft.
 * **Wählbarkeit (`pflichtausspruch`):** Wer nicht wählbar und gewählt erklärt wurde, dessen Wahl ist für nichtig zu erklären; bei zu Unrecht aberkannter Wählbarkeit ist auszusprechen, ob die Wahl anderer Personen nichtig geworden ist.
 * **Fernbleiben und Mandat (`fernbleiben`, `mandatNachWiederholung`):** ab dem Tag nach der Zustellung des Erkenntnisses (am Tag der Zustellung selbst noch nicht); bei notwendiger Wiederholungswahl für allgemeine Vertretungskörper, Europäisches Parlament oder satzungsgebende Organe verliert das Mitglied das Mandat erst bei Übernahme durch die Wiederholungswahl-Gewählten.
@@ -81,12 +83,14 @@ VwGH und VfGH: nicht abgefragt. Eine Rechtsprechung zur Verschiebung des Fristen
 
 * Zeiten sind ganze Tage; ein Wahlverfahren endet an dem Tag, den der Aufrufer nennt.
 * Die Postlaufregel des § 35 Abs 2 VfGG wird so gelesen, dass bei Aufgabe zur Post der Tag der Aufgabe maßgeblich ist (Tage des Postlaufs zählen nicht).
+* **Verschiebung des Fristendes (Annahme):** Dass ein Fristende auf einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, ist Hauptlesart, nicht Gewissheit; der Text des § 68 sagt es nicht, Rechtsprechung des VfGH dazu ist nicht abgefragt. Die Gegenlesart (keine Verschiebung) wird in allen Fristmodulen dieses Pakets mitgeführt (§§ 68, 71a, 80, 86a, 87 Abs 3, 89), Ergebnis dazwischen `offen`.
 * Der Kalender der Feiertage und die Notifikation des Karfreitags kommen vom Aufrufer; für die Regel des § 126 Abs 2 ZPO ist der Karfreitag ohnehin frei, die Wertung zur Notifikation ändert das Ergebnis nicht (`wochenfristEnde_nie_offen`).
 
 ## Mutationstest
 
-`tools/mutiere.py`: 100 Mutanten, 82 gültig, 82 getötet, 0 überlebt, 18 ungültig. Sätze ohne brechenden Mutanten: keine. Definitionen ohne gültigen Mutanten (das Werkzeug erreicht sie nicht): `fristgerecht` und `fristbeginn`. Sie wurden mit Handmutanten geprüft, alle getötet:
-`fristgerecht` mit `b.einlangen` statt `b.massgeblich` bricht `postlauf_beispiele`, mit `b.aufgabe` bricht es `postlauf_beispiele` (Einbringung auf anderem Weg); `fristbeginn` mit vertauschten Armen bricht `wahlfrist_beispiele`. Der Satz `wahlbehoerde_immer_freigestellt` bricht, wenn die Wahlbehörde anders eingeordnet wird.
+`tools/mutiere.py`: 116 Mutanten, 96 gültig, 95 getötet, 1 überlebt, 20 ungültig. Sätze ohne brechenden Mutanten: keine. Der Überlebende vertauscht die Argumente von `Wertung.und` in `stattgabe` (kommutativ, gleichwertig).
+Definitionen ohne gültigen Mutanten (das Werkzeug erreicht sie nicht): `fristgerecht` und `fristbeginn`. Handmutanten, alle getötet: `fristgerecht` mit dem Einlangen oder der Aufgabe statt des maßgeblichen Tages bricht `postlauf_beispiele`; `fristbeginn` mit vertauschten Armen bricht `wahlfrist_beispiele`;
+`fristgerechtLesarten` ohne die Lesart mit Verschiebung bricht `wahlanfechtung_grenzen`. Der Satz `wahlbehoerde_immer_freigestellt` bricht, wenn die Wahlbehörde anders eingeordnet wird.
 
 ## Nicht modelliert
 
@@ -162,6 +166,23 @@ def wochenfristEnde (k : Fristkalender) (beginn : Tag) (wochen : Nat) : Ende :=
 def fristgerecht (e : Ende) (b : Einbringung) : Wertung :=
   e.rechtzeitig b.massgeblich
 
+/-- Die Einbringung in der Form der Fristberechnung des Pakets 3 (`FristberechnungVfGH.Einbringung`): bei Aufgabe zur Post mit Übergabe und Einlangen, sonst mit dem Tag des Einlangens. -/
+def Einbringung.zuFrist (e : Einbringung) : AustrianLawLean.VfGG.FristberechnungVfGH.Einbringung :=
+  if e.postweg then .post e.aufgabe e.einlangen else .einlangen e.einlangen
+
+/-- **Fristende in beiden Lesarten der Verschiebung (§ 35 Abs 1 VfGG, § 126 Abs 2 ZPO):** Der Text des VfGG sagt nicht ausdrücklich, dass ein Fristende auf einem freien Tag verschoben wird; § 35 Abs 1 VfGG ordnet die sinngemäße Geltung der ZPO an.
+`ja` und `nein` stehen nur fest, wenn die Lesart ohne Verschiebung (Ende am rechnerischen Tag) und die Lesart mit Verschiebung gleich ausgehen; liegt die Einbringung zwischen dem rechnerischen und dem verschobenen Ende, ist das Ergebnis `offen`.
+Fällt das rechnerische Ende nicht auf einen freien Tag, fallen beide Lesarten zusammen. -/
+def fristgerechtLesarten (k : Fristkalender) (beginn : Tag) (wochen : Nat) (b : Einbringung) : Wertung :=
+  AustrianLawLean.VfGG.GrundbausteineVfGH.lesartenVereint (fristgerecht (wochenfristEnde k beginn wochen) b)
+    (Wertung.ofBool (decide (b.massgeblich ≤ beginn + 7 * wochen)))
+
+/-- **Frist „mit Ablauf des Tages“ in beiden Lesarten des Beginns:** Beginnt die Frist mit dem Ablauf des Ereignistages, zählt entweder der Ereignistag (Hauptlesart nach § 125 Abs 1 ZPO) oder erst der Tag danach als Beginn
+(wie `FristberechnungVfGH.Beginn.ereignistag` und `folgetag`). Beide Lesarten werden je mit beiden Lesarten der Verschiebung geführt (`fristgerechtLesarten`); stimmen sie nicht überein, ist das Ergebnis `offen`. -/
+def fristgerechtAblauf (k : Fristkalender) (ereignis : Tag) (wochen : Nat) (b : Einbringung) : Wertung :=
+  AustrianLawLean.VfGG.GrundbausteineVfGH.lesartenVereint (fristgerechtLesarten k ereignis wochen b)
+    (fristgerechtLesarten k (ereignis + 1) wochen b)
+
 /-! ## Die Anfechtungsfrist (§ 68 Abs 1 Satz 1) -/
 
 /-- Worauf die Wahlanfechtung gegründet wird (bestimmt den Fristbeginn). -/
@@ -193,12 +214,13 @@ def wahlfrist (k : Fristkalender) (g : Anfechtungsgrund) (beendigung zustellung 
   if wahlordnungBestimmtAnderes then .nachWahlordnung
   else .ende (wochenfristEnde k (fristbeginn g beendigung zustellung) 4)
 
-/-- Ob die Wahlanfechtung rechtzeitig eingebracht ist: bis zum Ende der Frist `ja`, danach `nein`; bestimmt die Wahlordnung anderes, `offen`. -/
+/-- Ob die Wahlanfechtung rechtzeitig eingebracht ist: bis zum Ende der Frist `ja`, danach `nein`; fällt das Ende auf einen freien Tag, ist die Einbringung zwischen rechnerischem und verschobenem Ende `offen`
+(`fristgerechtLesarten`); bestimmt die Wahlordnung anderes, `offen`. -/
 def wahlanfechtungRechtzeitig (k : Fristkalender) (g : Anfechtungsgrund) (beendigung zustellung : Tag) (wahlordnungBestimmtAnderes : Bool)
     (b : Einbringung) : Wertung :=
   match wahlfrist k g beendigung zustellung wahlordnungBestimmtAnderes with
   | .nachWahlordnung => .offen
-  | .ende e => fristgerecht e b
+  | .ende _ => fristgerechtLesarten k (fristbeginn g beendigung zustellung) 4 b
 
 /-! ## Gemeinde, Urkunden, Aktenvorlage und Gegenschrift (§ 68 Abs 1 Satz 2 und 3, Abs 2) -/
 
@@ -273,15 +295,13 @@ inductive Stattgabe where
   deriving DecidableEq, Repr
 
 /-- **§ 70 Abs 1 Satz 1:** Der Verfassungsgerichtshof hat der Wahlanfechtung stattzugeben, wenn die behauptete Rechtswidrigkeit des Wahlverfahrens erwiesen wurde und auf das Wahlergebnis von Einfluss war.
-Der Einfluss ist eine Wertung (`einfluss`); fehlt der Nachweis, steht fest, dass die Pflicht nicht besteht (feststehend schlägt offen).
+Dass die Rechtswidrigkeit erwiesen ist, und der Einfluss sind Wertungen des Gerichtshofes; steht eine der beiden Voraussetzungen als fehlend fest, steht fest, dass die Pflicht nicht besteht (feststehend schlägt offen).
 @key p70/abs1/satz1 -/
-def stattgabe (erwiesen : Bool) (einfluss : Wertung) : Stattgabe :=
-  if !erwiesen then .nichtGeregelt
-  else
-    match einfluss with
-    | .ja => .pflicht
-    | .nein => .nichtGeregelt
-    | .offen => .offen
+def stattgabe (erwiesen einfluss : Wertung) : Stattgabe :=
+  match Wertung.und erwiesen einfluss with
+  | .ja => .pflicht
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-- **§ 70 Abs 1 Satz 2:** Im stattgebenden Erkenntnis hebt der Verfassungsgerichtshof entweder das ganze Wahlverfahren oder genau bezeichnete Teile auf. Ohne beides ist die Pflicht verletzt.
 @key p70/abs1/satz2 -/
@@ -421,7 +441,8 @@ theorem wahlfrist_beispiele :
     wahlfrist k .bescheidOderErkenntnis 0 (t 2026 11 4) false = .ende (.am (t 2026 12 2)) ∧
     wahlfrist k .bescheidOderErkenntnis 0 (t 2026 11 4) true = .nachWahlordnung := by decide
 
-/-- **Grenzfälle der Rechtzeitigkeit** (beidseitig): am letzten Tag `ja`, am Tag danach `nein`; Samstag als rechnerisches Ende rückt auf Montag (Freitag, Samstag, Sonntag, Montag `ja`, Dienstag `nein`);
+/-- **Grenzfälle der Rechtzeitigkeit** (beidseitig): am letzten Tag `ja`, am Tag danach `nein`; Samstag als rechnerisches Ende rückt nach § 126 Abs 2 ZPO auf Montag: Freitag und Samstag sind nach beiden Lesarten `ja`,
+Sonntag und Montag nur nach der Lesart mit Verschiebung (`offen`), Dienstag `nein`;
 bestimmt die Wahlordnung anderes, ist die Frage offen. -/
 theorem wahlanfechtung_grenzen :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
@@ -429,10 +450,23 @@ theorem wahlanfechtung_grenzen :
     let b (x : Tag) : Einbringung := ⟨false, 0, x⟩
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 4) 0 false (b (t 2026 12 2)) = .ja ∧
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 4) 0 false (b (t 2026 12 3)) = .nein ∧
-    wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 7) 0 false (b (t 2026 12 7)) = .ja ∧
+    wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 7) 0 false (b (t 2026 12 5)) = .ja ∧
+    wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 7) 0 false (b (t 2026 12 6)) = .offen ∧
+    wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 7) 0 false (b (t 2026 12 7)) = .offen ∧
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 7) 0 false (b (t 2026 12 8)) = .nein ∧
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 7) 0 false (b (t 2026 12 4)) = .ja ∧
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 4) 0 true (b (t 2026 12 3)) = .offen := by decide
+
+/-- **„Mit Ablauf des Tages“ (beide Lesarten des Beginns):** Zeitpunkt der Kenntnis oder Beendigung am Mittwoch, 4. 11. 2026, vier Wochen: Ereignistag als Beginn ergibt Ende am 2. 12., der Tag danach als Beginn das Ende am 3. 12.:
+bis 2. 12. `ja`, am 3. 12. `offen`, danach `nein`. Beginnt die Frist am Samstag, 7. 11. 2026, enden die Lesarten am 5. 12. (Samstag), 6. 12. (Sonntag, verschoben) und 7. 12. (Montag): bis 5. 12. `ja`, am 6. und 7. 12. `offen`, ab 8. 12. `nein`. -/
+theorem ablauf_lesarten :
+    let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
+    let t := AustrianLawLean.AVG.Fristen.tagNr
+    let b (x : Tag) : Einbringung := ⟨false, 0, x⟩
+    fristgerechtAblauf k (t 2026 11 4) 4 (b (t 2026 12 2)) = .ja ∧ fristgerechtAblauf k (t 2026 11 4) 4 (b (t 2026 12 3)) = .offen ∧
+    fristgerechtAblauf k (t 2026 11 4) 4 (b (t 2026 12 4)) = .nein ∧
+    fristgerechtAblauf k (t 2026 11 7) 4 (b (t 2026 12 5)) = .ja ∧ fristgerechtAblauf k (t 2026 11 7) 4 (b (t 2026 12 6)) = .offen ∧
+    fristgerechtAblauf k (t 2026 11 7) 4 (b (t 2026 12 7)) = .offen ∧ fristgerechtAblauf k (t 2026 11 7) 4 (b (t 2026 12 8)) = .nein := by decide
 
 /-- **Postlauf (§ 35 Abs 2 VfGG):** Am letzten Tag zur Post gegeben, später eingelangt: rechtzeitig; am Tag danach aufgegeben: nicht. Auf anderem Weg zählt das Einlangen. -/
 theorem postlauf_beispiele :
@@ -441,6 +475,24 @@ theorem postlauf_beispiele :
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 4) 0 false ⟨true, t 2026 12 2, t 2026 12 5⟩ = .ja ∧
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 4) 0 false ⟨true, t 2026 12 3, t 2026 12 4⟩ = .nein ∧
     wahlanfechtungRechtzeitig k .wahlverfahren (t 2026 11 4) 0 false ⟨false, t 2026 12 2, t 2026 12 3⟩ = .nein := by decide
+
+/-- **Brücke zu Paket 3:** Das Ende nach `wochenfristEnde` ist das der Hauptlesart von `FristberechnungVfGH.wochenfristEnde` und das von `GrundbausteineVfGH.wochenfristEnde`; die Lesart ohne Verschiebung ist das rechnerische Ende, der
+Maßgebliche Tag der Einbringung stimmt mit `FristberechnungVfGH.massgeblicherTag` überein. -/
+theorem bruecke_fristberechnung (k : Fristkalender) (beginn : Tag) (wochen : Nat) (e : Einbringung) :
+    wochenfristEnde k beginn wochen =
+      .am (AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde AustrianLawLean.VfGG.FristberechnungVfGH.hauptlesart k beginn wochen) ∧
+    AustrianLawLean.VfGG.GrundbausteineVfGH.wochenfristEnde k beginn wochen =
+      AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde AustrianLawLean.VfGG.FristberechnungVfGH.hauptlesart k beginn wochen ∧
+    beginn + 7 * wochen =
+      AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde ⟨.keine, .ereignistag⟩ k beginn wochen ∧
+    AustrianLawLean.VfGG.FristberechnungVfGH.massgeblicherTag e.zuFrist = e.massgeblich := by
+  have h : Regel.zpo126.verschiebe k false (beginn + 7 * wochen) = Regel.zpo126.verschiebe k true (beginn + 7 * wochen) := rfl
+  refine ⟨?_, rfl, rfl, ?_⟩
+  · unfold wochenfristEnde Regel.ende AustrianLawLean.VfGG.FristberechnungVfGH.wochenfristEnde AustrianLawLean.VfGG.FristberechnungVfGH.verschiebeEnde
+      AustrianLawLean.VfGG.FristberechnungVfGH.hauptlesart AustrianLawLean.VfGG.FristberechnungVfGH.beginnTag
+    split <;> simp [Ende.aus, h]
+  · unfold Einbringung.zuFrist Einbringung.massgeblich
+    split <;> rfl
 
 /-- Die Frist nach § 126 Abs 2 ZPO hängt nie von der offenen Notifikation des Karfreitags ab: Das Ende steht immer fest (`Ende.am`). -/
 theorem wochenfristEnde_nie_offen (k : Fristkalender) (beginn : Tag) (wochen : Nat) :
@@ -491,11 +543,16 @@ theorem wahlbehoerde_immer_freigestellt (b : Bool) : ladung .hoechsteWahlbehoerd
 
 /-- **Stattgabe:** Pflicht nur bei erwiesener Rechtswidrigkeit mit Einfluss; ohne Nachweis steht fest, dass sie nicht besteht, auch bei offenem Einfluss. -/
 theorem stattgabe_beispiele :
-    stattgabe true .ja = .pflicht ∧ stattgabe true .nein = .nichtGeregelt ∧ stattgabe true .offen = .offen ∧
-    stattgabe false .ja = .nichtGeregelt ∧ stattgabe false .offen = .nichtGeregelt := by decide
+    stattgabe .ja .ja = .pflicht ∧ stattgabe .ja .nein = .nichtGeregelt ∧ stattgabe .ja .offen = .offen ∧
+    stattgabe .nein .ja = .nichtGeregelt ∧ stattgabe .nein .offen = .nichtGeregelt ∧
+    stattgabe .offen .ja = .offen ∧ stattgabe .offen .nein = .nichtGeregelt ∧ stattgabe .offen .offen = .offen := by decide
 
-/-- Fehlt der Nachweis der Rechtswidrigkeit, ist das Ergebnis nie `offen`: feststehend schlägt offen. -/
-theorem ohne_nachweis_nicht_offen (w : Wertung) : stattgabe false w = .nichtGeregelt := by
+/-- Steht fest, dass die Rechtswidrigkeit nicht erwiesen ist, ist das Ergebnis nie `offen`: feststehend schlägt offen. -/
+theorem ohne_nachweis_nicht_offen (w : Wertung) : stattgabe .nein w = .nichtGeregelt := by
+  cases w <;> rfl
+
+/-- Steht fest, dass der Einfluss auf das Wahlergebnis fehlt, besteht die Pflicht nicht, auch wenn die Rechtswidrigkeit noch offen ist. -/
+theorem ohne_einfluss_nicht_offen (w : Wertung) : stattgabe w .nein = .nichtGeregelt := by
   cases w <;> rfl
 
 /-- **Aufhebung:** ganzes Verfahren oder genau bezeichnete Teile genügen; ohne beides verletzt. -/

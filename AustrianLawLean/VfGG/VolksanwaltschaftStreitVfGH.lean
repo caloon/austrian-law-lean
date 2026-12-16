@@ -9,7 +9,7 @@ import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 @@EIN
 Das Modul erfasst den Abschnitt N des VfGG: Antragsrecht (§ 89 Abs 1) und Antragsfrist von vier Wochen mit ihrem je nach Seite verschiedenen Beginn (Abs 2), die Mitteilung des Antrags an die Gegenseite (Abs 3), den Aufschub der Amtshandlung der Volksanwaltschaft (§ 90),
 die Parteien (§ 91), die Soll-Frist von sechs Monaten für das Erkenntnis und die Zustellung (§ 92) und die sinngemäße Anwendung auf Meinungsverschiedenheiten der Volksanwaltschaft mit einer Landesregierung und eines Landesvolksanwalts mit der Landesregierung (§ 93 Z 1 und 2).
-Die Bausteine (`Regelung`, `Einbringung`, `wochenfristEnde`) stammen aus `AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH`.
+Die Bausteine (`Regelung`, `Einbringung`, `fristgerechtAblauf`) stammen aus `AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH`.
 @@EIN@@
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, VfGG (Gesetzesnummer `10000245`): § 89 (`NOR40201333`), § 90 (`NOR40045962`), § 91 (`NOR40045963`), § 92 (`NOR40045964`), § 93 (`NOR40095773`).
@@ -43,11 +43,12 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): §§ 
 
 **Wortlautfragen:**
 
-* § 89 Abs 1 nennt als Streitparteien die Bundesregierung „oder“ einen Bundesminister einerseits und die Volksanwaltschaft andererseits, als Antragsteller aber nur „die Bundesregierung oder die Volksanwaltschaft“. Ein Bundesminister allein ist danach nicht antragsberechtigt (`Antragsrecht.nichtBegruendet`).
+* § 89 Abs 1 nennt als Streitparteien die Bundesregierung „oder“ einen Bundesminister einerseits und die Volksanwaltschaft andererseits, als Antragsteller aber nur „die Bundesregierung oder die Volksanwaltschaft“. Ein Bundesminister allein ist danach nicht antragsberechtigt (Antragsrecht `nichtBegruendet`).
   § 91 nennt als Parteien nur die Bundesregierung und die Volksanwaltschaft.
 * § 93 ordnet an: „Die vorstehenden Bestimmungen sind sinngemäß anzuwenden“ auf die Landesfälle. Das Modell liest sinngemäß: Landesregierung wie Bundesregierung, Landesvolksanwalt wie Volksanwaltschaft; ob die Mitglieder der Landesregierung antrags- oder parteifähig sind, sagt der Text nicht (`offen`).
 * § 89 Abs 2 Satz 2 nennt für die Volksanwaltschaft zwei Anlässe für den Fristbeginn („oder“): Kenntnis der endgültigen ablehnenden Stellungnahme der Bundesregierung oder Behinderung am Vollzug der strittigen Amtshandlung. Treffen beide zu, sagt der Text nicht, welcher gilt; das Modell nimmt den früheren (`fristbeginn`).
-* § 89 Abs 2 Satz 2: Die Frist beginnt „mit Ablauf des Tages“ der Kenntnis; das Modell rechnet den Kenntnistag als Ereignistag nach § 125 Abs 1 ZPO (er zählt nicht mit) und die vier Wochen als nach Wochen bestimmte Frist (Ende am gleich benannten Wochentag, ein freies Ende nach § 126 Abs 2 ZPO über § 35 VfGG).
+* § 89 Abs 2 Satz 2: Die Frist beginnt „mit Ablauf des Tages“ der Kenntnis; das Modell führt zwei Lesarten: den Kenntnistag als Ereignistag nach § 125 Abs 1 ZPO (er zählt nicht mit) oder als Beginntag der Frist (wie `FristberechnungVfGH.Beginn`); die vier Wochen sind nach Wochen bestimmt (Ende am gleich benannten Wochentag), ein freies Ende wird nach § 126 Abs 2 ZPO über § 35 VfGG verschoben
+  oder nicht. Wo die Lesarten auseinandergehen, ist die Rechtzeitigkeit `offen`.
   Vor Eintritt des Anlasses beginnt die Frist nicht; für einen früheren Antrag sagt der Text nichts (`fristbeginn` liefert `none`, `antragRechtzeitig` dann `offen`).
 * § 90: Der Aufschub dauert „bis zur Entscheidung“; was nach der Entscheidung gilt, sagt der Satz nicht (`Aufschub.nichtGeregelt`).
 * § 92 sagt „tunlichst binnen sechs Monaten“: eine Soll-Frist ohne Rechtsfolge. Das Modell prüft nur, ob die Entscheidung innerhalb von sechs Kalendermonaten nach dem Einlangen liegt, und verschiebt das Ende nicht (die Frist ist kein Fristende, bis zu dem eine Partei eine Handlung vornehmen muss; ob § 126 ZPO auf sie anzuwenden wäre, sagt der Text nicht).
@@ -55,10 +56,10 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): §§ 
 ## Befunde
 
 * **Antragsrecht (`antragsrecht`):** Bundesregierung und Volksanwaltschaft; im Landesfall (§ 93) Landesregierung und Volksanwaltschaft beziehungsweise Landesvolksanwalt.
-* **Frist (`antragRechtzeitig`):** vier Wochen; für die Regierung ab Kenntnis der Inanspruchnahme der Zuständigkeit entgegen dem Einspruch, für die Volksanwaltschaft ab Kenntnis der ablehnenden Stellungnahme oder der Behinderung; ein Ende auf einem Samstag rückt auf den Montag; bei Aufgabe zur Post zählt der Tag der Aufgabe.
+* **Frist (`antragRechtzeitig`):** vier Wochen; für die Regierung ab Kenntnis der Inanspruchnahme der Zuständigkeit entgegen dem Einspruch, für die Volksanwaltschaft ab Kenntnis der ablehnenden Stellungnahme oder der Behinderung; ein Ende auf einem Samstag rückt nach der Hauptlesart auf den Montag; zwischen den Lesarten (Kenntnistag als Ereignistag oder als Beginn, mit und ohne Verschiebung) ist das Ergebnis `offen`; bei Aufgabe zur Post zählt der Tag der Aufgabe.
 * **Mitteilung (`mitteilungsempfaenger`):** Die antragstellende Bundesregierung teilt der Volksanwaltschaft mit und umgekehrt.
 * **Aufschub (`aufschubDerAmtshandlung`):** ab Anrufung bis zur Entscheidung.
-* **Parteien (`parteistellung`):** Bundesregierung und Volksanwaltschaft; ihnen ist das Erkenntnis zuzustellen (`zuzustellenAn`).
+* **Parteien (`parteistellung`):** Bundesregierung und Volksanwaltschaft; ihnen ist das Erkenntnis zuzustellen (`zuzustellenAn`); ist die Parteistellung offen (§ 93: Mitglieder der Landesregierung), ist auch die Zustellung `offen`.
 * **Soll-Frist (`sollfristEnde`):** sechs Monate ab Einlangen; Monatsende wird abgeschnitten (31. 8. plus sechs Monate ist der 28. 2.).
 
 **Annahmen:**
@@ -67,8 +68,9 @@ Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): §§ 
 
 ## Mutationstest
 
-`tools/mutiere.py`: 57 Mutanten, 43 gültig, 42 getötet, 1 überlebt, 14 ungültig. Sätze ohne brechenden Mutanten: keine. Der Überlebende vertauscht in `antragRechtzeitig` die Anlässe `kenntnisStellungnahme` und `behinderung` beim Aufruf von `fristbeginn`, das für die Volksanwaltschaft das Minimum bildet (symmetrisch): gleichwertig.
-Definitionen ohne gültigen Mutanten: `innerhalbSollfrist`; Handmutant mit `Datum.lt` statt `Datum.le` bricht `sollfrist_beispiele` (getötet).
+`tools/mutiere.py`: 62 Mutanten, 48 gültig, 47 getötet, 1 überlebt, 14 ungültig. Der Überlebende vertauscht in `antragRechtzeitig` die Anlässe `kenntnisStellungnahme` und `behinderung` beim Aufruf von `fristbeginn`, das für die Volksanwaltschaft das Minimum bildet (symmetrisch): gleichwertig.
+Sätze ohne brechenden Mutanten: `zustellung_offen_wenn_partei_offen`; Definitionen ohne gültigen Mutanten: `innerhalbSollfrist`. Handmutanten, alle getötet: `zuzustellenAn` mit `nichtGeregelt` statt `offen` bricht `partei_zustellung_beispiele` und `zustellung_offen_wenn_partei_offen`;
+`innerhalbSollfrist` mit `Datum.lt` statt `Datum.le` bricht `sollfrist_beispiele`; `antragRechtzeitig` mit nur einer Lesart des Beginns bricht `volksanwaltschaft_antragsfrist_beispiele`.
 
 ## Nicht modelliert
 
@@ -83,7 +85,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
 open AustrianLawLean.AVG.Fristen (Tag)
-open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Einbringung wochenfristEnde fristgerecht)
+open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Einbringung fristgerechtAblauf)
 
 /-! ## Streitfälle, Antragsrecht und Parteien (§ 89 Abs 1, § 91, § 93) -/
 
@@ -153,12 +155,25 @@ def antragsrecht (s : Streitfall) (a : Antragsteller) : Antragsrecht :=
   | .anderer => .nichtBegruendet
 
 /-- **§ 91:** Parteien des Verfahrens sind die Bundesregierung und die Volksanwaltschaft (abschließend gelesen: andere nicht); sinngemäß in den Landesfällen wie das Antragsrecht.
+Die Tabelle ist unabhängig vom Antragsrecht angeschrieben (§ 91 und § 89 Abs 1 sind getrennte Stellen); dass beide übereinstimmen, zeigt der Satz `parteistellung_gleich_antragsrecht`.
 @key p91/t1 -/
 def parteistellung (s : Streitfall) (a : Antragsteller) : Wertung :=
-  match antragsrecht s a with
-  | .berechtigt => .ja
-  | .nichtBegruendet => .nein
-  | .offen => .offen
+  match s with
+  | .volksanwaltschaftGegenBund =>
+    match a with
+    | .bundesregierung | .volksanwaltschaft => .ja
+    | _ => .nein
+  | .volksanwaltschaftGegenLandesregierung =>
+    match a with
+    | .landesregierung | .volksanwaltschaft => .ja
+    | .mitgliedLandesregierung => .offen
+    | _ => .nein
+  | .landesvolksanwaltGegenLandesregierung =>
+    match a with
+    | .landesregierung | .landesvolksanwalt => .ja
+    | .mitgliedLandesregierung => .offen
+    | _ => .nein
+  | .anderer => .nein
 
 /-! ## Antragsfrist und Mitteilung (§ 89 Abs 2 und 3) -/
 
@@ -194,12 +209,13 @@ def fristbeginn (a : Antragsteller) (kenntnisInanspruchnahme kenntnisStellungnah
     | none, some y => some y
     | none, none => none
 
-/-- **§ 89 Abs 2 Satz 1:** Der Antrag ist binnen der Frist von vier Wochen zu stellen (nach Wochen bestimmt, § 35 VfGG, § 125 Abs 2 und § 126 Abs 2 ZPO). Beginnt die Frist (noch) nicht, sagt der Text nichts (`offen`).
+/-- **§ 89 Abs 2 Satz 1:** Der Antrag ist binnen der Frist von vier Wochen zu stellen (nach Wochen bestimmt, § 35 VfGG, § 125 Abs 2 und § 126 Abs 2 ZPO). Die Frist beginnt „mit Ablauf des Tages“ der Kenntnis: Der Kenntnistag zählt als Ereignistag oder als Beginn (zwei Lesarten),
+und das Ende wird nach § 126 Abs 2 ZPO verschoben oder nicht (`fristgerechtAblauf`); gehen die Lesarten auseinander, ist es `offen`. Beginnt die Frist (noch) nicht, sagt der Text nichts (`offen`).
 @key p89/abs2/satz1 -/
 def antragRechtzeitig (k : Fristkalender) (a : Antragsteller) (kenntnisInanspruchnahme kenntnisStellungnahme behinderung : Option Tag) (b : Einbringung) : Wertung :=
   match fristbeginn a kenntnisInanspruchnahme kenntnisStellungnahme behinderung with
   | none => .offen
-  | some beginn => fristgerecht (wochenfristEnde k beginn 4) b
+  | some beginn => fristgerechtAblauf k beginn 4 b
 
 /-- **§ 89 Abs 3:** Die antragstellende Bundesregierung hat den Antrag sofort der Volksanwaltschaft mitzuteilen, die antragstellende Volksanwaltschaft der Bundesregierung. Für andere Antragsteller sagt der Absatz nichts (`none`).
 @key p89/abs3 -/
@@ -231,10 +247,23 @@ def sollfristEnde (einlangen : Datum) : Datum := einlangen.plusMonate 6
 /-- Ob die Entscheidung innerhalb der Soll-Frist liegt (am Ende der Soll-Frist noch). -/
 def innerhalbSollfrist (einlangen entscheidung : Datum) : Bool := entscheidung.le (sollfristEnde einlangen)
 
+/-- Ob das Erkenntnis zuzustellen ist: ja, nichts geregelt (keine Partei) oder offen (die Parteistellung ist offen, § 93). -/
+inductive Zustellpflicht where
+  /-- Die Zustellung ist angeordnet. -/
+  | besteht
+  /-- Der Satz sagt dazu nichts. -/
+  | nichtGeregelt
+  /-- Es hängt von der offenen Parteistellung ab. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- **§ 92 (Zustellung):** Das Erkenntnis ist sowohl der Bundesregierung als auch der Volksanwaltschaft zuzustellen: den Parteien; wer keine Partei ist, nennt der Satz nicht.
 @key p92/t1 -/
-def zuzustellenAn (s : Streitfall) (a : Antragsteller) : Regelung :=
-  if parteistellung s a = .ja then .besteht else .nichtGeregelt
+def zuzustellenAn (s : Streitfall) (a : Antragsteller) : Zustellpflicht :=
+  match parteistellung s a with
+  | .ja => .besteht
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-! ## Sätze -/
 
@@ -253,15 +282,21 @@ theorem partei_zustellung_beispiele :
     parteistellung .volksanwaltschaftGegenBund .bundesregierung = .ja ∧ parteistellung .volksanwaltschaftGegenBund .bundesminister = .nein ∧
     parteistellung .volksanwaltschaftGegenLandesregierung .mitgliedLandesregierung = .offen ∧ parteistellung .anderer .volksanwaltschaft = .nein ∧
     zuzustellenAn .volksanwaltschaftGegenBund .bundesregierung = .besteht ∧ zuzustellenAn .volksanwaltschaftGegenBund .volksanwaltschaft = .besteht ∧
-    zuzustellenAn .volksanwaltschaftGegenBund .bundesminister = .nichtGeregelt ∧ zuzustellenAn .volksanwaltschaftGegenLandesregierung .mitgliedLandesregierung = .nichtGeregelt ∧
+    zuzustellenAn .volksanwaltschaftGegenBund .bundesminister = .nichtGeregelt ∧ zuzustellenAn .volksanwaltschaftGegenLandesregierung .mitgliedLandesregierung = .offen ∧
     zuzustellenAn .landesvolksanwaltGegenLandesregierung .landesvolksanwalt = .besteht := by decide
 
-/-- Jede Partei ist antragsberechtigt oder offen: Wer nach dem Text keine Antragsbefugnis hat, ist auch keine Partei. -/
-theorem partei_nur_wenn_antragsrecht (s : Streitfall) (a : Antragsteller) :
-    parteistellung s a = .ja → antragsrecht s a = .berechtigt := by
-  intro h
-  unfold parteistellung at h
-  split at h <;> simp_all
+/-- Die beiden getrennt angeschriebenen Tabellen (§ 89 Abs 1 mit § 93 und § 91) stimmen in jedem Fall überein: Partei ist, wer antragsberechtigt ist; keine Partei, wer es nicht ist; offen ist beides zugleich. Das ist eine Lesart des Textes (§ 91 nennt die Parteien,
+§ 89 die Antragsteller), keine ausdrückliche Anordnung. -/
+theorem parteistellung_gleich_antragsrecht (s : Streitfall) (a : Antragsteller) :
+    (parteistellung s a = .ja ↔ antragsrecht s a = .berechtigt) ∧ (parteistellung s a = .nein ↔ antragsrecht s a = .nichtBegruendet) ∧
+    (parteistellung s a = .offen ↔ antragsrecht s a = .offen) := by
+  cases s <;> cases a <;> decide
+
+/-- Wo die Parteistellung offen ist, ist auch die Zustellung offen: Die offene Parteistellung wird nicht zu „nicht geregelt“. -/
+theorem zustellung_offen_wenn_partei_offen (s : Streitfall) (a : Antragsteller) (h : parteistellung s a = .offen) :
+    zuzustellenAn s a = .offen := by
+  unfold zuzustellenAn
+  simp [h]
 
 /-- **Fristbeginn:** Regierungsseite aus der Kenntnis der Inanspruchnahme; Volksanwaltschaft aus dem früheren der beiden Anlässe; Bundesminister keiner; ohne Anlass keiner. -/
 theorem fristbeginn_beispiele :
@@ -272,17 +307,19 @@ theorem fristbeginn_beispiele :
     fristbeginn .volksanwaltschaft (some 9) none none = none ∧ fristbeginn .bundesminister (some 5) (some 1) (some 2) = none ∧
     fristbeginn .mitgliedLandesregierung (some 5) (some 1) (some 2) = none := by decide
 
-/-- **Antragsfrist** (Beispielkalender): Kenntnis der Bundesregierung am Mittwoch, 4. 11. 2026: die vier Wochen enden am Mittwoch, 2. 12. 2026 (`ja`), danach `nein`; Kenntnis am Samstag, 7. 11. 2026: Ende rechnerisch Samstag, 5. 12., verschoben auf Montag, 7. 12. 2026;
-Volksanwaltschaft ab dem früheren Anlass; bei Aufgabe zur Post zählt die Aufgabe; ohne Anlass offen. -/
+/-- **Antragsfrist** (Beispielkalender): Kenntnis der Bundesregierung am Mittwoch, 4. 11. 2026: die vier Wochen enden am Mittwoch, 2. 12. 2026 (`ja`), beginnt die Frist erst am Tag nach der Kenntnis, am 3. 12. (`offen` am 3. 12., danach `nein`); Kenntnis am Samstag, 7. 11. 2026: Ende rechnerisch Samstag, 5. 12.,
+verschoben auf Montag, 7. 12. 2026 (`ja` bis 5. 12., `offen` bis 7. 12., danach `nein`); Volksanwaltschaft ab dem früheren Anlass; bei Aufgabe zur Post zählt die Aufgabe; ohne Anlass offen. -/
 theorem volksanwaltschaft_antragsfrist_beispiele :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
     let t := AustrianLawLean.AVG.Fristen.tagNr
     antragRechtzeitig k .bundesregierung (some (t 2026 11 4)) none none ⟨false, 0, t 2026 12 2⟩ = .ja ∧
-    antragRechtzeitig k .bundesregierung (some (t 2026 11 4)) none none ⟨false, 0, t 2026 12 3⟩ = .nein ∧
-    antragRechtzeitig k .bundesregierung (some (t 2026 11 7)) none none ⟨false, 0, t 2026 12 7⟩ = .ja ∧
+    antragRechtzeitig k .bundesregierung (some (t 2026 11 4)) none none ⟨false, 0, t 2026 12 3⟩ = .offen ∧
+    antragRechtzeitig k .bundesregierung (some (t 2026 11 4)) none none ⟨false, 0, t 2026 12 4⟩ = .nein ∧
+    antragRechtzeitig k .bundesregierung (some (t 2026 11 7)) none none ⟨false, 0, t 2026 12 5⟩ = .ja ∧
+    antragRechtzeitig k .bundesregierung (some (t 2026 11 7)) none none ⟨false, 0, t 2026 12 7⟩ = .offen ∧
     antragRechtzeitig k .bundesregierung (some (t 2026 11 7)) none none ⟨false, 0, t 2026 12 8⟩ = .nein ∧
     antragRechtzeitig k .volksanwaltschaft none (some (t 2026 11 10)) (some (t 2026 11 4)) ⟨false, 0, t 2026 12 2⟩ = .ja ∧
-    antragRechtzeitig k .volksanwaltschaft none (some (t 2026 11 10)) (some (t 2026 11 4)) ⟨false, 0, t 2026 12 3⟩ = .nein ∧
+    antragRechtzeitig k .volksanwaltschaft none (some (t 2026 11 10)) (some (t 2026 11 4)) ⟨false, 0, t 2026 12 3⟩ = .offen ∧
     antragRechtzeitig k .bundesregierung (some (t 2026 11 4)) none none ⟨true, t 2026 12 2, t 2026 12 5⟩ = .ja ∧
     antragRechtzeitig k .bundesregierung none none none ⟨false, 0, t 2026 12 2⟩ = .offen ∧
     antragRechtzeitig k .bundesminister (some (t 2026 11 4)) none none ⟨false, 0, t 2026 12 2⟩ = .offen := by decide

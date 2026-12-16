@@ -60,7 +60,7 @@ Erwerbsbetätigung, nicht vom Erkenntnis des Verfassungsgerichtshofes über eine
 
 * § 87 Abs 3 ist im RIS-Text in sich nicht glatt gebaut („wenn dieser Antrag innerhalb von zwei Wochen nach Zustellung der Entscheidung des Verfassungsgerichtshofes gestellt wird, der Referent, auszusprechen“ nach „der Verfassungsgerichtshof,“). Das Modell liest den Absatz so:
   Ein bis zur Entscheidung gestellter Antrag wird vom Verfassungsgerichtshof (mit der Entscheidung) erledigt, ein innerhalb von zwei Wochen nach der Zustellung gestellter vom Referenten. Für einen Antrag, der nach der Entscheidung, aber vor der Zustellung gestellt wird,
-  sagt der Text nichts (`Abtretungsausspruch.offen`). Der Tag der Zustellung zählt für die Frist nicht (§ 125 Abs 1 ZPO über § 35 VfGG); ein Ende auf einem freien Tag rückt nach § 126 Abs 2 ZPO.
+  sagt der Text nichts (`Abtretungsausspruch.offen`). Der Tag der Zustellung zählt für die Frist nicht (§ 125 Abs 1 ZPO über § 35 VfGG); ein Ende auf einem freien Tag rückt nach § 126 Abs 2 ZPO (Hauptlesart); zwischen dem rechnerischen und dem verschobenen Ende ist es `offen`.
 * § 86 verlangt, dass der Nachweis „vor Schluss der Verhandlung“ erbracht wird; am selben Tag ist die Reihenfolge nicht erkennbar (`offen`). Ob die Klaglosstellung „erscheint“, ist eine Wertung des Gerichtshofes.
 * § 88 Satz 2 regelt das Zurückziehen vor der mündlichen Verhandlung ohne Klaglosstellung „sinngemäß“; das Modell führt es als eigenen Ausgang und sagt nicht, wer die Kosten trägt (der Satz nennt es nicht ausdrücklich; sinngemäß wohl der Beschwerdeführer, Lehrmeinung, nicht belegt).
 * § 88a Abs 2 schließt die Beschwerde gegen bestimmte Beschlüsse aus; für andere Beschlüsse verweist Abs 1 nur „sinngemäß“ auf die für Erkenntnisse geltenden Bestimmungen. Was ein „verfahrensleitender“ Beschluss ist (Abs 3), sagt der Text nicht (der Aufrufer ordnet ein).
@@ -85,7 +85,7 @@ Erwerbsbetätigung, nicht vom Erkenntnis des Verfassungsgerichtshofes über eine
 
 ## Mutationstest
 
-`tools/mutiere.py`: 74 Mutanten, 65 gültig, 63 getötet, 2 überlebt, 9 ungültig. Sätze ohne brechenden Mutanten: keine. Die zwei Überlebenden tauschen die Argumente von `Wertung.und` (`klaglosstellung`) und `Wertung.oder` (`ausspruch`); beide Verknüpfungen sind vertauschbar (kommutativ), die Mutanten sind gleichwertig.
+`tools/mutiere.py`: 74 Mutanten, 63 gültig, 61 getötet, 2 überlebt, 11 ungültig. Sätze ohne brechenden Mutanten: keine. Die zwei Überlebenden tauschen die Argumente von `Wertung.und` (`klaglosstellung`) und `Wertung.oder` (`ausspruch`); beide Verknüpfungen sind vertauschbar (kommutativ), die Mutanten sind gleichwertig.
 
 ## Nicht modelliert
 
@@ -101,7 +101,7 @@ namespace AustrianLawLean.VfGG.BeschwerdeVerfahrenVfGH
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende)
 open AustrianLawLean.AVG.Fristen (Tag)
-open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Ladung Einbringung wochenfristEnde)
+open AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH (Regelung Ladung Einbringung fristgerechtLesarten)
 
 /-! ## Akteneinsicht, Verhandlung und Ladung (§ 83 Abs 3, § 84) -/
 
@@ -186,7 +186,7 @@ inductive Abtretungsausspruch where
   deriving DecidableEq, Repr
 
 /-- **§ 87 Abs 3:** Lehnt der Verfassungsgerichtshof die Behandlung einer Beschwerde ab oder weist er sie ab, ist auszusprechen, dass sie gemäß Art 144 Abs 3 B-VG dem Verwaltungsgerichtshof abgetreten wird, wenn ein darauf abzielender Antrag bis dahin gestellt wurde (Ausspruch
-des Gerichtshofes) oder innerhalb von zwei Wochen nach Zustellung der Entscheidung gestellt wird (Ausspruch des Referenten). Die Zweiwochenfrist ist nach Wochen bestimmt (ZPO § 125 Abs 2, § 126 Abs 2 über § 35 VfGG); beim Postweg zählt der Tag der Aufgabe.
+des Gerichtshofes) oder innerhalb von zwei Wochen nach Zustellung der Entscheidung gestellt wird (Ausspruch des Referenten). Die Zweiwochenfrist ist nach Wochen bestimmt (ZPO § 125 Abs 2, § 126 Abs 2 über § 35 VfGG: Hauptlesart mit Verschiebung eines freien Fristendes, Gegenlesart ohne; zwischen den Lesarten `offen`); beim Postweg zählt der Tag der Aufgabe.
 @key p87/abs3 -/
 def abtretung (k : Fristkalender) (abgelehntOderAbgewiesen : Bool) (antrag : Option Einbringung) (entscheidung zustellung : Tag) : Abtretungsausspruch :=
   if !abgelehntOderAbgewiesen then .keiner
@@ -196,8 +196,11 @@ def abtretung (k : Fristkalender) (abgelehntOderAbgewiesen : Bool) (antrag : Opt
     | some b =>
       if b.massgeblich ≤ entscheidung then .durchGerichtshof
       else if b.massgeblich < zustellung then .offen
-      else if (wochenfristEnde k zustellung 2).rechtzeitig b.massgeblich = .ja then .durchReferent
-      else .keiner
+      else
+        match fristgerechtLesarten k zustellung 2 b with
+        | .ja => .durchReferent
+        | .nein => .keiner
+        | .offen => .offen
 
 /-! ## Kosten (§ 88) und Beschlüsse der Verwaltungsgerichte (§ 88a) -/
 
@@ -336,12 +339,14 @@ theorem abtretung_beispiele :
     abtretung k true none (t 2026 11 2) (t 2026 11 4) = .keiner ∧
     abtretung k false (a (t 2026 11 5)) (t 2026 11 2) (t 2026 11 4) = .keiner := by decide
 
-/-- **Abtretung bei freiem Fristende:** Zustellung am Mittwoch, 11. 11. 2026: die zwei Wochen enden Mittwoch, 25. 11. 2026; Zustellung am Samstag, 7. 11. 2026: Ende Samstag, 21. 11. 2026, verschoben auf Montag, 23. 11. 2026. -/
+/-- **Abtretung bei freiem Fristende:** Zustellung am Mittwoch, 11. 11. 2026: die zwei Wochen enden Mittwoch, 25. 11. 2026; Zustellung am Samstag, 7. 11. 2026: Ende Samstag, 21. 11. 2026, nach der Hauptlesart verschoben auf Montag, 23. 11. 2026: bis Samstag durch den Referenten, Sonntag und Montag `offen`, Dienstag nicht mehr. -/
 theorem abtretung_verschiebung :
     let k := AustrianLawLean.Grundlagen.Fristende.argKalender .offen
     let t := AustrianLawLean.AVG.Fristen.tagNr
     let a (x : Tag) : Option Einbringung := some ⟨false, 0, x⟩
-    abtretung k true (a (t 2026 11 23)) (t 2026 11 2) (t 2026 11 7) = .durchReferent ∧
+    abtretung k true (a (t 2026 11 21)) (t 2026 11 2) (t 2026 11 7) = .durchReferent ∧
+    abtretung k true (a (t 2026 11 22)) (t 2026 11 2) (t 2026 11 7) = .offen ∧
+    abtretung k true (a (t 2026 11 23)) (t 2026 11 2) (t 2026 11 7) = .offen ∧
     abtretung k true (a (t 2026 11 24)) (t 2026 11 2) (t 2026 11 7) = .keiner ∧
     abtretung k true (a (t 2026 11 25)) (t 2026 11 2) (t 2026 11 11) = .durchReferent ∧
     abtretung k true (a (t 2026 11 26)) (t 2026 11 2) (t 2026 11 11) = .keiner := by decide
