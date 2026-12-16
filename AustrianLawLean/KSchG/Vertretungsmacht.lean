@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage am 14. 12. 2026: `ris.py judikatur "KSchG §10"` (Justiz, 22 Treffer, die ersten 10 mit Text gelesen).
 * **§ 10 Abs 1, OGH RS0019707** (`ECLI:AT:OGH0002:1974:RS0019707`, 3 Ob 55/74 u. a.; zuletzt 4 Ob 92/22s, 22. 11. 2022): »Der Bevollmächtigte ist zu allen Handlungen ermächtigt, welche nach dem Geschäftsgebrauch oder nach den Umständen des Falles in den Bereich des aufgetragenen Geschäftes gehören oder anders ausgedrückt, welche die
-  Vornahme eines derartigen Geschäftes gewöhnlich mit sich bringt, wobei das ‚gewöhnliche‘ nicht zu eng aufgefasst werden darf.« Das Modell führt „gewöhnlich“ als Wertung.
+  Vornahme eines derartigen Geschäftes gewöhnlich mit sich bringt, wobei das "gewöhnliche" nicht zu eng aufgefasst werden darf.« Das Modell führt „gewöhnlich“ als Wertung.
 * **§ 10 Abs 1, OGH RS0065571** (`ECLI:AT:OGH0002:1982:RS0065571`, 6 Ob 847/81 u. a.; 6 Ob 70/12f, 22. 6. 2012): Mit der Umschreibung wollte der Gesetzgeber »ungefähr das sagen, was nach den Bestimmungen der §§ 1029 ABGB und 54 ff HGB nachgiebiges Recht ist, wobei auf die objektive Erforderlichkeit abgestellt ist und nicht auf eine
   dahinter zurückbleibende Übung« (Auslegung des Begriffs, nicht modelliert).
 * **§ 10 Abs 3, OGH RS0121954** (`ECLI:AT:OGH0002:2007:RS0121954`, 4 Ob 221/06p u. a.; zuletzt 7 Ob 176/24v, 15. 4. 2026): »§ 10 Abs 3 KSchG soll verhindern, dass der Unternehmer dem Verbraucher mündliche Zusagen macht, deren Gültigkeit er nachträglich unter Berufung auf eine Klausel in seinen Allgemeinen Geschäftsbedingungen in Abrede stellt.«
