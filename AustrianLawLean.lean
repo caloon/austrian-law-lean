@@ -1021,6 +1021,15 @@ import AustrianLawLean.VfGG.Enthebung
 import AustrianLawLean.VfGG.Ausschluss
 import AustrianLawLean.VfGG.Schriftsaetze
 import AustrianLawLean.VfGG.Entscheidungsform
+import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
+import AustrianLawLean.VfGG.MandatsverlustAnfechtungVfGH
+import AustrianLawLean.VfGG.AnklageErhebungVfGH
+import AustrianLawLean.VfGG.AnklageVerhandlungVfGH
+import AustrianLawLean.VfGG.BeschwerdeVerfahrenVfGH
+import AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH
+import AustrianLawLean.VfGG.MusterverfahrenVfGH
+import AustrianLawLean.VfGG.VolksanwaltschaftStreitVfGH
+import AustrianLawLean.VfGG.SchlussbestimmungenVfGH
 import AustrianLawLean.VwGG.Eingabengebuehr
 import AustrianLawLean.VwGG.AufschiebendeWirkung
 import AustrianLawLean.VwGG.Aufwandersatz
