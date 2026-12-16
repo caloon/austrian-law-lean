@@ -29,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Windkraft.lean"
+        "AustrianLawLean/LandesAbg/Windkraft.lean",
+        "AustrianLawLean/LandesAbg/WindkraftAllaussagen.lean"
       ],
       "land": "Burgenland",
       "historisch": [
@@ -48,7 +49,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Windkraft.lean"
+        "AustrianLawLean/LandesAbg/Windkraft.lean",
+        "AustrianLawLean/LandesAbg/WindkraftAllaussagen.lean"
       ],
       "land": "Burgenland"
     }
