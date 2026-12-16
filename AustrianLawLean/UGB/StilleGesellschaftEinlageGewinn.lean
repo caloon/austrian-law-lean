@@ -60,8 +60,8 @@ Eingaben ohne Voreinstellung.
 ## Nicht modelliert
 
 * Die Höhe des „angemessenen“ Anteils (§ 181 Abs 1): unbestimmter Rechtsbegriff, das Modell nennt nur den Ausgang `Anteil.angemessen`.
-* Die „weiteren Rechte“ des § 118 (§ 183 Abs 2): Das Modell verneint jedes Kontrollrecht des § 118 (`OGGeschaeftsfuehrung.Kontrollrecht`) als Recht des stillen Gesellschafters
-  (`Recht.weitereRechteNachParagraph118`); welche davon „weitere“ gegenüber dem Prüfungsrecht des § 183 Abs 1 sind (die Einsicht steht beiden nahe), sagt der Text nicht.
+* Die „weiteren Rechte“ des § 118 (§ 183 Abs 2): Das Modell verneint die persönliche Unterrichtung (`Recht.weitereRechteNachParagraph118 .unterrichtung`) und lässt Einsicht und Abschluss offen
+  (`OGGeschaeftsfuehrung.Kontrollrecht`); welche davon „weitere“ gegenüber dem Prüfungsrecht des § 183 Abs 1 sind (die Einsicht steht beiden nahe), sagt der Text nicht.
 * Die Entscheidung des Gerichts nach § 183 Abs 3 (Ermessen, Verfahren).
 
 @nicht-modelliert 10001702/p182/abs1: Nur der zweite Teil (Auszahlung des Gewinns) ist modelliert; die Pflicht, am Schluss jedes Geschäftsjahrs zu berechnen, ist kein Rechenschritt (ein Zeitpunkt ohne Folge im Text).
@@ -310,11 +310,12 @@ def mitteilungsGegenstand (pflichtZurRechnungslegung : Bool) : Recht :=
 
 /-- Abs 1 und Abs 2: Welche Rechte dem stillen Gesellschafter zustehen.
     @key 10001702/p183/abs1, 10001702/p183/abs2 -/
-def stehtZu : Recht → Bool
-  | .abschriftJahresabschluss => true
-  | .abschriftAbrechnung => true
-  | .buecherEinsichtZurPruefung => true
-  | .weitereRechteNachParagraph118 _ => false
+def stehtZu : Recht → Wertung
+  | .abschriftJahresabschluss => .ja
+  | .abschriftAbrechnung => .ja
+  | .buecherEinsichtZurPruefung => .ja
+  | .weitereRechteNachParagraph118 .unterrichtung => .nein
+  | .weitereRechteNachParagraph118 _ => .offen
 
 /-- Abs 3: Ob das Gericht auf Antrag die Mitteilung eines Status oder die Vorlage der Bücher jederzeit anordnen kann. `ja` heißt: Die
     Befugnis besteht (Antrag und wichtiger Grund); ob das Gericht anordnet, bleibt sein Ermessen („kann“).
@@ -326,11 +327,13 @@ def anordnungsBefugnis (antrag : Bool) (wichtigerGrund : Wertung) : Wertung :=
 theorem mitteilung_je_nach_rechnungslegung :
     mitteilungsGegenstand true = .abschriftJahresabschluss ∧ mitteilungsGegenstand false = .abschriftAbrechnung := by decide
 
-/-- Abs 1 und Abs 2: Die drei Rechte des Abs 1 stehen zu, die Rechte nach § 118 nicht. -/
+/-- Abs 1 und Abs 2: Die drei Rechte des Abs 1 stehen zu. Die persönliche Unterrichtung nach § 118 steht nicht zu (sie geht über Abs 1 hinaus); bei Einsicht und Abschluss sagt der Text nicht,
+    ob sie über Abs 1 hinausgehen (`offen`), die Einsicht in Abs 1 steht ohnehin zu. -/
 theorem kontrollrechte_ohne_paragraph118 :
-    stehtZu .abschriftJahresabschluss = true ∧ stehtZu .abschriftAbrechnung = true ∧
-    stehtZu .buecherEinsichtZurPruefung = true ∧ stehtZu (.weitereRechteNachParagraph118 .einsicht) = false ∧
-    (OGGeschaeftsfuehrung.kontrollrechte false).all (fun r => !stehtZu (.weitereRechteNachParagraph118 r)) = true := by decide
+    stehtZu .abschriftJahresabschluss = .ja ∧ stehtZu .abschriftAbrechnung = .ja ∧
+    stehtZu .buecherEinsichtZurPruefung = .ja ∧ stehtZu (.weitereRechteNachParagraph118 .unterrichtung) = .nein ∧
+    stehtZu (.weitereRechteNachParagraph118 .einsicht) = .offen ∧ stehtZu (.weitereRechteNachParagraph118 .abschlussAnfertigenOderFordern) = .offen ∧
+    (OGGeschaeftsfuehrung.kontrollrechte false).all (fun r => stehtZu (.weitereRechteNachParagraph118 r) != .ja) = true := by decide
 
 /-- Abs 3: Ohne Antrag keine Befugnis des Gerichts, auch nicht bei wichtigem Grund. -/
 theorem anordnung_ohne_antrag (w : Wertung) : anordnungsBefugnis false w = .nein := by

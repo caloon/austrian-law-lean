@@ -71,7 +71,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 
 **Rechtsprechung:** nicht abgefragt (keine Entscheidung zu Z 2 gelesen; die Treffer RS0133203 und RS0133204 betreffen Z 1).
 
-**Modell:** Wahlrecht, wenn die Grundsätze ordnungsmäßiger Buchführung die Bildung nicht verlangen; Pflicht, wenn sie es tun; bei offener Wertung `offen` (`rueckstellung_aufwand_gob`).
+**Modell:** Wahlrecht, wenn die Grundsätze ordnungsmäßiger Buchführung die Bildung nicht verlangen; Pflicht, wenn sie es tun; bei offener Wertung `offen`, außer bei nicht wesentlichem Betrag: dann bleibt das Wahlrecht (`rueckstellung_aufwand_gob`).
 
 **Weitere Wortlautfragen:**
 * § 198 Abs 8 Z 3 Satz 2: „soweit es sich um nicht wesentliche Beträge handelt“ entfällt die Pflicht; ob dann das Wahlrecht verbleibt oder die Bildung verboten ist, sagt der Text nicht; Satz 1 verbietet nur andere als die gesetzlich vorgesehenen. Das Modell lässt das Wahlrecht (`rueckstellung_unwesentlich_wahlrecht`).
@@ -260,14 +260,12 @@ def rueckstellung (f : Fall) : Rueckstellung :=
     | .nein => .nichtVorgesehen
     | .offen => .offen
     | .ja =>
-      match f.gobVerlangtBildung with
-      | .ja =>
-        match f.wesentlich with
-        | .ja => .pflicht
-        | .nein => .wahlrecht
-        | .offen => .offen
-      | .nein => .wahlrecht
-      | .offen => .offen
+      match f.wesentlich, f.gobVerlangtBildung with
+      | .nein, _ => .wahlrecht
+      | .ja, .ja => .pflicht
+      | .ja, .nein => .wahlrecht
+      | _, .nein => .wahlrecht
+      | _, _ => .offen
   | _ =>
     match tatbestand with
     | .nein => .nichtVorgesehen
@@ -485,7 +483,9 @@ theorem rueckstellung_aufwand_gob :
     -- Z 3 Satz 2 gilt für jede Pflicht: bei nicht wesentlichem Betrag besteht auch die Pflicht nach Z 2 Satz 2 nicht, bei offener Wesentlichkeit ist es offen
     rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .ja, wesentlich := .nein } = .wahlrecht ∧
     rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .ja, wesentlich := .offen } = .offen ∧
-    rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .nein, wesentlich := .offen } = .wahlrecht := by decide
+    rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .nein, wesentlich := .offen } = .wahlrecht ∧
+    -- nicht wesentlich: die Pflicht entfällt in jedem Fall, das Wahlrecht nach Satz 1 bleibt, auch wenn die GoB offen sind
+    rueckstellung { beispielFall with art := .aufwand, gobVerlangtBildung := .offen, wesentlich := .nein } = .wahlrecht := by decide
 
 /-- RS0133203: Künftige Prozesskosten eines nicht anhängigen Verfahrens sind nicht vorgesehen, auch wenn sonst alles zutrifft. -/
 theorem rueckstellung_prozesskosten :

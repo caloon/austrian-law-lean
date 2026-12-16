@@ -72,7 +72,8 @@ def spaetesterTagSuche (monate : Nat) : Nat → Datum → Nat → Nat
   | 0, _, t => t
   | n + 1, e, t => if Datum.le (Datum.plusMonate (Datum.ofTag t) monate) e then t else spaetesterTagSuche monate n e (t - 1)
 
-/-- Der späteste Tag, der mindestens `monate` Monate vor dem Ereignis `e` liegt (als Tageszahl). -/
+/-- Der späteste Tag, der mindestens `monate` Monate vor dem Ereignis `e` liegt (als Tageszahl). Dies ist die Brücke zu `OGAufloesung` (`spaetesterTag_wie_og`); die Aufrufer in diesem Paket verwenden
+    `fruehesterTag`, `nichtFrueherAls` und `rechtzeitigBis(Zwischen)`, nicht diese Funktion. Sie steht hier, damit die Gleichheit mit der Regel des Pakets 2 bewiesen ist (Paket 2 bleibt unverändert). -/
 def spaetesterTag (e : Datum) (monate : Nat) : Nat := spaetesterTagSuche monate (31 * monate + 62) e e.toTag
 
 /-- Derselbe Satz wie in `OGAufloesung`, für sechs Monate: Die Rückrechnung ist dieselbe Regel (gleiche Klemmgrenze). -/

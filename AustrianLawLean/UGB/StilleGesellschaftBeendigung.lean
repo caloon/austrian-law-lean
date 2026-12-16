@@ -182,7 +182,8 @@ def guthabenErfuellt : Leistung → Wertung
 
 /-- Abs 2: Der Anteil des stillen Gesellschafters am Ergebnis der schwebenden Geschäfte, in Tausendstel Cent (Ergebnis in Cent mal Anteil in Promille); ein
     Verlust ist negativ. Der Anteil ist der des § 181: bei Gewinn der Gewinnanteil, bei Verlust der Verlustanteil; ein vertraglich ausgeschlossener Verlust (`keinAnteil`) ergibt 0;
-    ist der Anteil nicht berechenbar (angemessen, unwirksamer Ausschluss, offen), `none`.
+    ist der Anteil nicht berechenbar, `none`. `none` steht gemeinsam für drei verschiedene Fälle: Der Anteil ist „angemessen“ (unbestimmt, § 181 Abs 1), der Ausschluss ist unwirksam, oder die Frage ist offen;
+    die Fälle sind in `schwebende_geschaefte_beispiel` getrennt belegt.
     @key 10001702/p186/abs2/satz1, 10001702/p186/abs2/satz2 -/
 def anteilSchwebende (ergebnis : Int) (b : Beteiligung) : Option Int :=
   match (if 0 ≤ ergebnis then gewinnAnteil b else verlustAnteil b) with
