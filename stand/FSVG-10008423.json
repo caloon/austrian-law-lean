@@ -75,11 +75,14 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "NOR40060190",
-      "bekannt": [
-        "NOR40280819"
-      ],
+      "hash": "sha256:f5dbf43146abdf6bd24708330a4c60b5086e3593214852eaedb4dfbc7eccde15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/FSVG/Beitrag.lean"
+      ],
+      "bekannt": [
+        "NOR40280819"
       ]
     },
     {
