@@ -152,6 +152,8 @@ Arbeitslosenversicherungsbeitrags des Dienstnehmers, kein Nettolohn. (10) Die S�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 2a, 11 Abs 6 AMPFG (Sätze, Staffel bis 2026, Übergang ab 2027, Sprungstellen der Staffel allgemein, Selbständige mit Wahl nach § 3 AlVG), VwGH Ra 2023/08/0148, Ro 2022/08/0014 | `satz_summe`, `beispiel_3000`, `hoechst2026`, `staffel_monoton`, `uebergang_bestehend_stufen`, `uebergang_hoeher_als_2026`, `uebergang_nie_sinkend`, `nicht_genannt_normal`, `selbstaendig_wahl`, `selbstaendig_staffel`, `sprung_weniger_uebrig`, `beitragDn_monoton`, `falle_eins_2026`, `keine_sprungstelle_spaet`, `selbstaendig_ab_2027_voll`, `selbstaendig_viertel`
+
 namespace AustrianLawLean.AMPFG.Arbeitslosenversicherung
 
 open AustrianLawLean.ASVG

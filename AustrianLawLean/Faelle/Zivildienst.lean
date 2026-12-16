@@ -68,6 +68,8 @@ WG 2001 § 10 (`NOR40218180`), § 17 (`NOR40155277`), § 18 (`NOR40155278`), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.9: WG 2001, ZDG, APSG, ArbVG § 105 | `jonas_stellung`, `jonas_erklaerung`, `jonas_aufschub`, `jonas_arbeitsplatz`
+
 namespace AustrianLawLean.Faelle.Zivildienst
 
 open Grundlagen

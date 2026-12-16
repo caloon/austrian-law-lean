@@ -49,6 +49,8 @@ die das Modell nicht nachbildet (die Kosten sind eine Eingabe).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 SchOG, VwGH 95/10/0080 (Schulgeldfreiheit, zulässige Beiträge) | `betreuungsteil_unterschied`, `sonstige_gebuehr_nie`, `beitraege_beispiele`, `beitrag_hoehe_grenze`
+
 namespace AustrianLawLean.SchOG.Schulgeld
 
 /-- Arten von Entgelt, die von Schülern verlangt werden könnten. -/

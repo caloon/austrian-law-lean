@@ -63,6 +63,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1438"` (279 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1438–1439 ABGB, OGH RS0021065, RS0033973, RS0034059, RS0033824 | `aufheben_hoechstens_eine_seite`, `aufheben_differenz`, `aufheben_symmetrisch`, `aufheben_bis_auf_cent`
+
 namespace AustrianLawLean.ABGB.Aufrechnung
 
 /-! ## Wirkung der Aufrechnung (§ 1438 ABGB) -/

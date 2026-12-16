@@ -54,6 +54,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §934"` (97 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 934, 935 ABGB, OGH RS0018871, RS0018773, RS0122377 | `verkuerzt_gdw`, `ersatz_haelt_aufrecht`, `jede_ausnahme_schliesst_aus`, `lesarten_versteigerung_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.VerkuerzungUeberHaelfte
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -123,6 +123,8 @@ tritt nur ohne wirksame Zustimmung ein, wenn mindestens eine zuvor offene objekt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7 VGG (objektive Eigenschaften, Zustimmung zur Abweichung, Aktualisierungspflicht; § 6 in zwei Fassungen) | `zustimmung_braucht_alle_merkmale`, `objektive_abweichung_ohne_zustimmung`, `warenmitdigitalem_mindestens_zwei_jahre`, `ohne_information_haftet_unternehmer`, `erfuelltW_bestimmt_bleibt`, `befund_aktualisierungsmangel_nicht_verdeckt`
+
 namespace AustrianLawLean.VGG.Mangel
 
 /-- Zustimmung des Verbrauchers zu einer Abweichung (§ 6 Abs 1 Satz 2, § 7 Abs 1 Satz 2 VGG). -/

@@ -1,0 +1,20 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000655",
+  "normen": [
+    {
+      "kurz": "Stmk. WasserleitungsbeitragsG",
+      "gesetzesnummer": "20000655",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40020571",
+      "hash": "sha256:10c26111d36256460fde60f5ad4cf68972aafcf2ea6605b1d5843ddb2de246ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

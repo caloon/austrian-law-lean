@@ -35,6 +35,8 @@ deshalb hier und nicht unter `Faelle/`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall zu §§ 1, 4, 12, 14, 18, 19, 29 AStG | `fall_ergebnis`
+
 namespace AustrianLawLean.AStG.Beispielfall
 
 open AustrianLawLean.AStG

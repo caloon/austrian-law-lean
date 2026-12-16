@@ -46,6 +46,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung, die sich aus den gelesenen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 933a ABGB, OGH RS0122651, RS0126731, RS0122652 | `schadenersatz_bei_verschulden`, `lesarten_aufwand_weichen_nur_ab`, `geldersatz_unmoeglich`, `beweislast_nach_zehn_jahren`
+
 namespace AustrianLawLean.ABGB.MangelSchadenersatz
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

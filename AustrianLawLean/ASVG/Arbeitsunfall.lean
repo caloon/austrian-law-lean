@@ -174,6 +174,8 @@ Schüler und Studierende (§ 175 Abs 4 und 5).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 175, 176, 177 ASVG, OGH RS0084229, RS0084838, RS0084858, RS0124749, RS0085020, RS0133633 | `arbeitsunfall_gdw`, `privates_wegstueck_ungeschuetzt`, `kinderWeg_ohne_aufsicht`, `verbotswidrig_egal`
+
 namespace AustrianLawLean.ASVG.Arbeitsunfall
 
 /-! ## Arbeitsunfall (§ 175 Abs 1, 1a, 1b) -/

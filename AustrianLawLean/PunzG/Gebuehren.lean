@@ -79,6 +79,8 @@ führt das RIS die Norm), `--gericht Vfgh` und `--gericht Justiz` (je 0 Treffer)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Abs 1 und 3 PunzG 2000 und § 1 Punzierungsgebührenverordnung (Kostenersatz für Feingehaltsprüfung, kein Kostenersatz bei Anzeige eines Konsumentengegenstands als Lesart; §§ 2 bis 5 der Verordnung verwaist, nicht modelliert), VwGH 2013/16/0099 | `kostenersatz_beispiele`, `kostenersatz_betraege`, `beide_metalle_billiger`, `gekraetz_teurer_als_scheidgut`, `baeder_wie_gekraetz`, `rhodium_gekraetz_nicht_im_tarif`, `ausfolgbar_kein_kostenersatz`
+
 namespace AustrianLawLean.PunzG.Gebuehren
 
 /-- Die Metalle der Tarifzeilen. -/

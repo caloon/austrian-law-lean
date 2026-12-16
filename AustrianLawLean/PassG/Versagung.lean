@@ -175,6 +175,8 @@ abgelaufene Pässe seien „nicht mehr“ zu entziehen (L09). Ob stattdessen der
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10a, 14, 15, 19 PassG, VwGH Ra 2025/01/0055, Ra 2021/01/0026, Ro 2022/01/0010, Ra 2026/01/0124 | `ohne_prognose_kein_z3_bis_z5`, `z3_lit_a_genau_drei_jahre`, `fingerabdruck_allein_kein_grund`, `personalausweis_nie_weiter_als_reisepass`, `abs1_nach_fuenf_jahren_nicht_mehr`, `abs3_nach_fuenf_jahren_nicht_mehr`, `versagungsgrundW_wie_bisher`, `versagenMitAusnahmeW_monoton_exakt`, `versagungsgrundW_feststehend_schlaegt_offen` (Erforderlichkeit der Versagung und Tragfähigkeit der Prognose als Wertungen), `gruendeW` (Gründe als Liste festgestellt und offen), `gruendeW_exakt`
+
 namespace AustrianLawLean.PassG.Versagung
 
 open Grundlagen

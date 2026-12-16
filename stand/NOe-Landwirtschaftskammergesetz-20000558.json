@@ -1,0 +1,21 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000558",
+  "normen": [
+    {
+      "kurz": "NÖ Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000558",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40032071",
+      "hash": "sha256:b28ac7110635e5c29c7ce192e9b1f9c36dac180170a621169101c71c52cbe877",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Kammerumlagen, Grundbetrag 23,62 Euro, ab 1 Hektar"
+    }
+  ]
+}

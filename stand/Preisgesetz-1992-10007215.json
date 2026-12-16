@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "10007215",
+  "normen": [
+    {
+      "kurz": "Preisgesetz 1992",
+      "gesetzesnummer": "10007215",
+      "art": "Art. 2 §",
+      "nummer": "5aa",
+      "dokumentnummer": "NOR40276771",
+      "hash": "sha256:2d25a5f802594ac75507347e149c2d8b81933c0d0c45d77c884c5a34711870b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Voraussetzung der Verordnungen nach § 64 MinStG; § 5aa tritt mit 30. 12. 2026 außer Kraft (§ 20 Abs 1), also einen Tag vor § 64 MinStG; im Kopf von MinStG.Steuersaetze als Lesart vermerkt",
+      "befristet": "2026-12-30"
+    },
+    {
+      "kurz": "Preisgesetz 1992",
+      "gesetzesnummer": "10007215",
+      "art": "Art. 2 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR40276770",
+      "hash": "sha256:ea58edbd2af8ed733493b93efcc74844acd0b3e77724e4a8af9aa05b732c3ee0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Schlussbestimmungen; Abs 1: § 5aa (BGBl. I Nr. 13/2026) tritt mit 30. 12. 2026 außer Kraft, im Kopf als nicht modelliert vermerkt"
+    }
+  ]
+}

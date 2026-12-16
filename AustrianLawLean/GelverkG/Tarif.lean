@@ -102,6 +102,8 @@ Die Wiener Verordnung liegt im RIS unter Gemeinderecht (nicht im Landesrecht, de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 GelverkG (Ausnahmen vom Tarif, Pauschale über dem Zeittarif, Preisband, geteilte Fahrt, Preisnachlässe, Mindesttarif Omnibus-Mietwagen); keine Tariftabelle | `pauschale_muss_ueber_zeittarif_liegen`, `ausnahme_geht_vor`, `ohne_mindestentgelt_gilt_grundentgelt_plus_zuschlaege`, `mindesttarif_gdw_hoechstens_25_prozent_unter_hoechsttarif`
+
 namespace AustrianLawLean.GelverkG.Tarif
 
 /-! ## Wann gilt ein verbindlicher Tarif (Abs 1, 1a, 1b)? -/

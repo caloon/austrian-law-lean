@@ -124,6 +124,8 @@ Anonymverfügung stehen in der Anlage zu W-ANOP (im RIS nur als PDF); sie sind P
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 Abs 1a, 2, 4, 5, 5a Parkometergesetz 2006 (Wien), W-ANOP § 1, VwGH Ra 2014/17/0032 | `organ_nicht_fuer_auskunft`, `organ_unter_hoechststrafe`, `rundeAuf5_wie_gesetz`, `sperre_nur_mit_beiden`
+
 namespace AustrianLawLean.WrParkG.Parkometer
 
 open AustrianLawLean.VStG

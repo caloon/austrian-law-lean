@@ -89,6 +89,8 @@ Unterlassung der Registrierung „gemäß § 81 und § 82“ (nicht modelliert; 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 82, 83 EAG (Stückelung, Gültigkeit zwölf Monate, Registrierung, Kleinsterzeugung) | `stueckelung_summe`, `gueltigkeit_endet_nicht_wieder`, `verfallen_nie_gueltig`, `grenze_kleinsterzeugung_800w`, `messgeraet_100kw`
+
 namespace AustrianLawLean.EAG.Herkunftsnachweis
 
 open AustrianLawLean.Grundlagen

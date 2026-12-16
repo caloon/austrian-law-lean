@@ -87,6 +87,8 @@ Vermittlung, Notwendigkeit, Gefährdung inländischer Arbeitnehmer) bleiben Tats
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 16, 16a AÜG, OGH RS0114999 | `ewr_nicht_anwendbar`, `ins_inland_nur_mit_bewilligung`, `bewilligung_ausgeschlossen_bei_verstoss`, `pruefeBewilligung_wie_bisher`, `pruefeBewilligung_exakt` (erhebliche Verletzung als Wertung, Ausgang `ausschlussOffen`), `erteilbarW` (Sicht ohne Grund)
+
 namespace AustrianLawLean.AUeG.Grenzueberschreitend
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

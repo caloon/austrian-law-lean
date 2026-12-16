@@ -95,6 +95,8 @@ Berechnungsangabe getrennt von den beiden Voraussetzungen, nennen aber keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 PRG | `zu_spaet_unzulaessig`, `ohne_vertragsklausel_unzulaessig`, `schwelle_8_prozent`
+
 namespace AustrianLawLean.PRG.Preis
 
 /-- Grund der Preiserhöhung nach § 8 Abs 2 Z 2 PRG. -/

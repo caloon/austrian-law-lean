@@ -69,6 +69,8 @@ GSpG §§ 1 bis 4 (`NOR40161340`, `NOR40217893`, `NOR12050525`, `NOR40217894`), 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.12: Automaten im Wirtshaus, Kartenturnier, Pokerabend (GSpG, StGB § 168, WrJSchG § 9) | `automaten_und_strafen`, `turnier_und_zweites_turnier`, `lena`, `pokerabend`
+
 namespace AustrianLawLean.Faelle.Wirtshausautomat
 
 open GSpG GSpG.Begriffe

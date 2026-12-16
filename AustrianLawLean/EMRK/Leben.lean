@@ -61,6 +61,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 2 EMRK (Tötung nur bei absoluter Erforderlichkeit zu einem der Zwecke des Abs 2), 6. und 13. ZP und Art 85 B-VG (Todesstrafe: in Österreich nie zulässig), VfGH B1452/03, B711/94 | `gedeckt_iff`, `mangel_schlaegt_offen`, `offen_nie_gedeckt`, `oesterreich_nie`, `zp6_kriegszeit_laesst_zu`, `zp6_frieden_verboten`, `zp6_offen_nie_erlaubt`
+
 namespace AustrianLawLean.EMRK.Leben
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

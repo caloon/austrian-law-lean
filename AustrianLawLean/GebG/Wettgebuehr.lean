@@ -98,6 +98,8 @@ nur bemessen; die Entstehung der Gebührenschuld bei Urkunden (§ 16 Abs 1) und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33 TP 17 GebG 1957 (Wettgebühr 5 vH, Hoffnungskauf, Leibrente), §§ 9, 16, 28, 37 GebG, § 6 UStG, § 204 BAO, VwGH Ro 2019/16/0017, Ro 2022/16/0002, Ro 2018/17/0005, Ro 2024/16/0022 | `satz_nie_gesenkt`, `sportwette_beispiel`, `teilnahme_vom_inland_genuegt`, `hoeherer_einsatz`, `runden_summe_nicht_teile`, `wettkunde_zahlt_nie`, `keine_kumulierung`, `faelligkeit_wette`, `abrechnung_ab_2028`, `leibrente_mindestens_sachen`, `gebuehr_monoton_einsatz`, `wettgebuehr_nie_neben_gluecksspielabgabe`
+
 namespace AustrianLawLean.GebG.Wettgebuehr
 
 open AustrianLawLean.GSpG.Begriffe

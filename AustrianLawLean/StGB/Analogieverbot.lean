@@ -87,6 +87,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 1 StGB, Art 7 Abs 1 MRK, OGH RS0008831, RS0107583, RS0088691, RS0088977, RS0088796, RS0088780, VwGH Ra 2024/01/0068 | `analogie_nicht_strafbegruendend`, `analogiefall_nie_strafbar`, `zugunsten_schwelle`, `entlastung_ohne_beleg_wirkungslos`
+
 namespace AustrianLawLean.StGB.Analogieverbot
 
 open AustrianLawLean.ABGB.Auslegung

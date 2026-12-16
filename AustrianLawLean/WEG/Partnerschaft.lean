@@ -118,6 +118,8 @@ nicht zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 14 WEG 2002 | `anteil_ohne_vereinbarung`, `verzicht_feilbietung`, `uebernahmspreis_hoechstens_haelfte`, `erlass_kostet_nichts`, `partner_stimmen_nur_gemeinsam`
+
 namespace AustrianLawLean.WEG.Partnerschaft
 
 /-! ## Begründung, Verfügung, Stimmrecht (§ 13) -/

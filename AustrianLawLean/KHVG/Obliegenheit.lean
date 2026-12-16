@@ -120,6 +120,8 @@ Summe auf 22 000 Euro (§ 7 Abs 1: „je“ und „insgesamt“). (5) Die Aliquo
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 7, 11 KHVG, VersVG § 6, OGH RS0119238, RS0121823, RS0114799, RS0114800 | `regress_hoechstens_22000`, `ein_verstoss_hoechstens_11000`, `sonstige_obliegenheit_nie_leistungsfrei`, `fsg14_abs8_genuegt_nicht`, `unverschuldet_kein_regress`, `pruefe_gedeckelt`
+
 namespace AustrianLawLean.KHVG.Obliegenheit
 
 open AVG.Fristen

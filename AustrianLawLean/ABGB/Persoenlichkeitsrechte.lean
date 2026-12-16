@@ -72,6 +72,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 17a, 18, 19, 20, 43 ABGB, OGH RS0009027, RS0009019, RS0009048, RS0005350 | `vermutung17_bewiesen_nein`, `einwilligung_kern_braucht_traeger`, `andenkenKlage_zehn_jahre`, `lesarten19_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Persoenlichkeitsrechte
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

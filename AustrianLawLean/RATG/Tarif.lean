@@ -52,6 +52,8 @@ Abgefragt außerdem: Norm „RATG“ beim OGH (347 Treffer, erste Seite gelesen)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 Z 1 und Z 1a RATG (Streitwert 800 € und 40 €), § 26a Abs 8 RATG (Zeitgrenzen), VfGH G129/2026 ua | `bewertung`, `novelle_aendert_genau_z1a`, `vfgh_g129_2026_eigentumsfreiheitsklage`, `fassung112_grenzen`
+
 namespace AustrianLawLean.RATG.Tarif
 
 open AustrianLawLean.Grundlagen

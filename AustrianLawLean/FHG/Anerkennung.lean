@@ -64,6 +64,8 @@ beide zu § 18 FHStG, siehe `FHG/Pruefungen.lean`). Keine Entscheidung betrifft 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 FHG, § 78 UG: Anerkennung bis 60, 60 und insgesamt 90 ECTS | `hoechstausmass_summe`, `gesamt_hoechstens_90`, `postsekundaer_zaehlt_nicht`, `pflicht_monoton`
+
 namespace AustrianLawLean.FHG.Anerkennung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -143,6 +143,8 @@ die Rechtsprechung beschreibt nur Zeiträume bis 2013 (2014 in Ro 2020/15/0020).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4 EnAbgVergG, VwGH Ro 2016/15/0041, Ro 2015/15/0021, Ro 2020/15/0020, Ro 2023/15/0013, EuGH C-585/17 | `verguetung_le_abgaben`, `verguetung_monoton`, `kleine_abgaben_keine_verguetung`, `verguetung_wortlaut_le_andere`, `lesarten_unterscheiden_sich`, `kleiner_betrieb_nichts`, `spannung_beihilfevorbehalt`, `dienstleister_ab_2011_ohne_anspruch`, `frist_laenger_als_gemeinsam`, `voraus_fuenffach`
+
 namespace AustrianLawLean.EnAbgVergG.Verguetung
 
 open Energieabgaben.Gemeinsam

@@ -81,6 +81,8 @@ Ist die Nettoschuld nicht positiv, ist die Dauer nicht über 15 Jahre.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 22, 23, 24 URG, OGH RS0120442 | `quote_monoton`, `haftung_gedeckelt`, `gesamtvertretung_nur_ablehnende`, `bericht_im_fenster`
+
 namespace AustrianLawLean.URG.Reorganisation
 
 /-- Zahlen aus dem Jahresabschluss für die Kennzahlen nach §§ 23 und 24 URG. Beträge in Cent. -/

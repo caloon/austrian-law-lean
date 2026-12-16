@@ -114,6 +114,8 @@ gesetzliche Grundlage, Zielverfolgung und Verhältnismäßigkeit sind `Wertung` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 6 Abs 1 (Erwerbsfreiheit) und Art 18 StGG (Berufswahl): Erwerbsantritt und Ausübung (enger Spielraum beim Antritt), Zweck (Gesundheit, Sicherheit, Konsumentenschutz `ja`, bloßer Konkurrenzschutz `nein`; G49/2013), Ausschluss aus fremden Gründen nur bei Gebot öffentlicher Interessen (G79/87); Art 6 Abs 2 (tote Hand) nur Wortlaut | `legitimes_ziel_genuegt_nicht`, `blosser_konkurrenzschutz_verletzt`, `ausschluss_ohne_gebot_verletzt`, `ausschluss_gebot_offen`, `spielraum_nach_art`, `nichtstaatsbuerger_art6_nicht_betroffen`
+
 namespace AustrianLawLean.StGG.Erwerbsfreiheit
 
 open Grundlagen.Wertung EMRK.Eingriff

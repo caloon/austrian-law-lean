@@ -193,6 +193,8 @@ fest, und nach Fristende (`ende v < heute`) ergibt ein offenes `klageWirkt` `kla
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `schadenersatz_klagefrist_ist_frist`, `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
+
 namespace AustrianLawLean.ABGB.Verjaehrung
 
 open AustrianLawLean.AVG.Fristen

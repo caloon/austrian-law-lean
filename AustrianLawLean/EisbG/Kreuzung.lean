@@ -152,6 +152,8 @@ Satzes 2 knüpft nicht an das Fehlen eines Einvernehmens an; ob eine Vereinbarun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 49 EisbG; §§ 3, 32, 35, 37, 38, 39 EisbKrV; VwGH Ra 2024/03/0114, Ro 2025/03/0007, Ra 2024/03/0069, Ra 2024/03/0126, Ra 2024/03/0085, Ro 2021/03/0016, Ra 2021/03/0091, Ra 2020/03/0079 (Kostentragung bei Umgestaltung und Sicherung, Durchführungs- und Antragsfrist, Sicherungsart je Lage (Sichtraum, Lichtzeichen, Schranken, Bewachung)) | `kosten_summe`, `abtragung_traegt_eisenbahn`, `materialbahn_sicherung_allein`, `beibehaltung_keine_kostenteilung`, `durchfuehrungsfrist_grenze`, `antrag_frist_grenze`, `sichtraum_grenze`, `lichtzeichen_grenze`, `schranken_grenze`, `schranken_ab_141`, `bewachung_grenze`, `schrankenart_grenze`
+
 namespace AustrianLawLean.EisbG.Kreuzung
 
 open Grundlagen

@@ -118,6 +118,8 @@ innerhalb eines Jahres und die Zinseszinsen sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17 bis 19 WWFSG (Eigenmittelersatzdarlehen) | `berechnungsgrundlage_fallend`, `faelligkeit_feststehend_schlaegt_offen`, `rueckzahlung_grenze`
+
 namespace AustrianLawLean.WWFSG.Eigenmittelersatz
 
 open AustrianLawLean.Grundlagen (Datum)

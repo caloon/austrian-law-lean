@@ -1,0 +1,21 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000979",
+  "normen": [
+    {
+      "kurz": "Oö. Wohnbauförderungsbeitragsgesetz",
+      "gesetzesnummer": "20000979",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40019013",
+      "hash": "sha256:9e64a261d98ddcb4381209969f8b86a58f372562211bd562858f5d3232722fba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Tarif 0,5 Prozent"
+    }
+  ]
+}

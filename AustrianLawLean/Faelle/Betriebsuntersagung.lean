@@ -81,6 +81,8 @@ AHG §§ 1, 2, 3, 6, 8 und 9 (`NOR40148282`, `NOR40148283`, `NOR40148284`, `NOR4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.11: AHG §§ 1, 2, 3, 6, 8, 9, VwGVG § 7 | `variante_a_versaeumte_beschwerde`, `variante_c_erkenntnis`, `variante_d_organ_und_regress`
+
 namespace AustrianLawLean.Faelle.Betriebsuntersagung
 
 open AustrianLawLean.AHG.Haftung

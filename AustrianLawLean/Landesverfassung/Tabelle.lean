@@ -53,6 +53,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Bausteine der Tabellen über alle neun Länder (`Land`, `Zelle` mit Fundstelle, Dokumentnummer und Geltungsbeginn; `none` heißt nicht im Verfassungstext geregelt) | `alleLaender_vollstaendig`, `alleLaender_laenge`, `Zelle.nicht_geregelt_iff`
+
 namespace AustrianLawLean.Landesverfassung.Tabelle
 
 open Grundlagen

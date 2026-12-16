@@ -59,6 +59,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Spitalsaufenthalt in Wien (Aufnahme, Notfall, Kostenbeitrag, Pflege, Verschwiegenheit, Krankengeschichte) | `aufnahme_unabweisbar`, `operation_straflos`, `operation_ohne_gefahr`, `kostenbeitrag_acht_tage`, `kostenbeitrag_ausgeschoepft`, `infusion_anordnung`, `arbeitgeber_diagnose`, `kopien`, `spital_frist`, `vernichtung_niedergelassen`
+
 namespace AustrianLawLean.Faelle.Behandlung
 
 open AerzteG KAKuG

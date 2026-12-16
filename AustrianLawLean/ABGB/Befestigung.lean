@@ -63,6 +63,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1342"` (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1342–1345, 1347 ABGB, OGH RS0032011, RS0032130 | `uebernahme_ist_umaenderung`, `beitritt_ohne_bedingung_mitschuldner`, `buerge_subsidiaer_akzessorisch`, `deutung_exakt`
+
 namespace AustrianLawLean.ABGB.Befestigung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

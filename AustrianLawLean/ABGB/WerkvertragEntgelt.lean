@@ -88,6 +88,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1168 Abs 2, 1168a, 1170–1170b ABGB, OGH RS0021906, RS0022124, RS0021821, RS0021954, RS0028222, RS0133404, RS0131658 | `aufhebung_1168_abs2`, `lesarten_1170_weichen_ab`, `lesarten_1170a_weichen_ab`, `nie_ueber_zwei_fuenftel`, `lesarten_dreimonatsvertrag_weichen_ab`
+
 namespace AustrianLawLean.ABGB.WerkvertragEntgelt
 
 open AustrianLawLean.Grundlagen (Datum)

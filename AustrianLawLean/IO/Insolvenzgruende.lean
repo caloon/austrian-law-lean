@@ -101,6 +101,8 @@ Eröffnungsgrunds. (3) Geldbeträge in Cent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 66, 67, 69 IO, OGH RS0064528, RS0064962 | `zahlungsunfaehig_unabhaengig_von_abs3`, `ueberschuldet_braucht_negative_prognose`, `rangruecktritt_hilft`, `frist_sechzig_tage`, `katastrophe_verlaengert`, `sanierung_verlaengert_frist_nicht`
+
 namespace AustrianLawLean.IO.Insolvenzgruende
 
 /-! ## Zahlungsunfähigkeit (§ 66) -/

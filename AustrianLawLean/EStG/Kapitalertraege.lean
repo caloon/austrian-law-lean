@@ -99,6 +99,8 @@ Beteiligung in Hundertstelprozent (10 000 sind 100 %).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 27a, 93, 94, 95, 97 EStG 1988 | `dividende_gmbh_27_5`, `beispiel_ausschuettung`, `regelbesteuerung_bei_kleinem_einkommen`, `mutter_ohne_abzug`
+
 namespace AustrianLawLean.EStG.Kapitalertraege
 
 /-- Art des Kapitalertrags einer natürlichen Person (Ausschnitt). -/

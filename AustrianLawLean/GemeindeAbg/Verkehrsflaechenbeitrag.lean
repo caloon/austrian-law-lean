@@ -53,6 +53,8 @@ Abgefragt (8. 12. 2026): beim VwGH `ris.py judikatur "BauO OÖ 1994 §19"`, `"§
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Oö. Verkehrsflächenbeitrag, §§ 19 bis 21 Oö. BauO 1994 und Oö. Einheitssatz-Verordnung 2011: anrechenbare Breite 3 m mal Frontlänge (Seite des flächengleichen Quadrats mit Deckel 40 bis 120 m) mal Einheitssatz (81 Euro ab 1. 5. 2022, 95 Euro ab 1. 5. 2023, ab 1. 5. 2027 nicht gelesen), Entfall und Ermäßigung um 60 %, mehrere Verkehrsflächen, Teilvorschreibung und Anrechnung; VwGH-Rechtssätze zu Kleinbetrieben, Dachausbau und Gehsteig | `einheitssatz_stufen`, `einheitssatz_2027_mai`, `einheitssatz_gemeinde`, `front_deckel`, `front_wohnen_ohne_deckel`, `front_hoechstens_seite`, `beitrag_efh`, `ermaessigung_vierzig`, `entfall_vor_ermaessigung`, `ermaessigung_nur_einmal`, `ergebnis_alle_ausgaenge`, `beitragRoh_monoton`, `waehle2_gleich`, `waehle2_niedrigster`, `teil_und_anrechnung`
+
 namespace AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 
 open Aufschliessung (seitenlaengeCm)

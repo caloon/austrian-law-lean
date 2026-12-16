@@ -83,6 +83,8 @@ verstrichen ist, ist Wertung. (4) Die Verständigung nach § 7d Abs 3 und die Ve
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7a, 7b, 7c, 7d KSchG (Leistungsfrist, Gefahrenübergang, Rücktritt bei Verzug, digitale Leistungen) | `grenze_30_tage_beidseitig`, `lesarten_weichen_nur_ohne_vorschlag_ab`, `lesarten_7c_weichen_vor_faelligkeit_ab`, `digital_grenze_nachfrist`, `abweichung_erst_nach_verstaendigung`
+
 namespace AustrianLawLean.KSchG.Verzug
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

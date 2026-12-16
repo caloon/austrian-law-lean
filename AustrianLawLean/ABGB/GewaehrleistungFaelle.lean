@@ -73,6 +73,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §923"` (76 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 923, 928, 929, 930, 931 ABGB, OGH RS0018510, RS0018523, RS0018584, RS0018558 | `jeder_fall_genuegt`, `lesarten_schulden_weichen_nur_ab`, `lesarten_verzicht_weichen_nur_ab`, `entschaedigung_hoechstens_schaden`
+
 namespace AustrianLawLean.ABGB.GewaehrleistungFaelle
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

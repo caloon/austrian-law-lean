@@ -69,6 +69,8 @@ Abfrage `ris.py judikatur "ECG §5" --gericht Justiz` (2 Treffer):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5 ECG, OGH RS0118401, RS0129253 | `geschuldet_ohne_sonderlage`, `sonderlage_nie_weniger_geschuldet`, `nur_email_genuegt_nicht`, `preisauszeichnung_gdw`
+
 namespace AustrianLawLean.ECG.Informationspflichten
 
 /-- Die Angaben nach § 5 Abs 1 ECG. -/

@@ -120,6 +120,8 @@ Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/201
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 16a, 18, 19, 21d, 24, 25 Wiener Wettengesetz, VwGH Ro 2022/02/0003, Ra 2022/02/0141 | `livewette_zulaessig_gdw`, `ausnahmeGilt_monoton`, `einzelbetrag_loest_aus`, `summe_unter_schwelle`
+
 namespace AustrianLawLean.WrWettG.Spielerschutz
 
 open AustrianLawLean.Grundlagen

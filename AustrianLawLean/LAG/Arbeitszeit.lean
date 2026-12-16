@@ -114,6 +114,8 @@ Abgefragt beim VwGH: `ris.py judikatur "LAG 2021" --gericht Vwgh` (7 Treffer am 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 153, 155, 159, 160 LAG (Normalarbeitszeit, Überstunden, Höchstgrenzen), Rechtsnatur des LAG (Art 11 und 12 B-VG, § 430 LAG, OGH RS0133121) | `grenzen_regel`, `ueberstunden_ist_maximum`, `keine_ueberstunden_in_den_grenzen`, `hoechstgrenzen_grenzen`, `regel_verstoss_hat_ursache`
+
 namespace AustrianLawLean.LAG.Arbeitszeit
 
 /-- Eine Arbeitswoche: Arbeitsstunden je Tag, Montag bis Sonntag (§ 153 Abs 1 LAG). -/

@@ -103,6 +103,8 @@ dem Verhältnis „Abzug oder kein Abzug“; Teilverwendungen (anteiliger Abzug)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1 Z 16, § 6 Abs 2, § 10 Abs 2 Z 3, § 12 Abs 3 und 10 UStG, VwGH Ra 2019/13/0090 | `wohnung_mit_vorsteuerabzug`, `option_nur_mit_vorsteuerberechtigtem_mieter`, `option_nie_schlechter_bei_vorsteuer`, `berichtigung_hoechstens_ein_zwanzigstel`
+
 namespace AustrianLawLean.UStG.Vermietung
 
 open Steuersatz (Satz)

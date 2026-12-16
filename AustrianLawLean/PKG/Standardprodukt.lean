@@ -53,6 +53,8 @@ Materialien (Issue #323, teilweise): Die Erläuterungen zur Regierungsvorlage 59
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12b, 19c PKG und § 17 Abs 4 BMSVG, nur Fassung ab 1. 1. 2028 (Standardprodukt zur Übertragung von Vorsorgeansprüchen) | `vor_2028_nicht_in_kraft`, `pflicht_ab_2028`, `anspruch_uebertragung_stichtag`, `beendigung_2027_verfuegung_2028`, `anspruchUebertragungW_offen_gdw`, `anspruchUebertragungW_monoton_exakt`, `standard_vollstaendig`, `abweichungen_beispiele`, `hinterbliebene_grenze`, `sollwert_spuev_zulaessig`, `verrentung_ueber_grenze`, `information_vollstaendig`, `anspruchUebertragungW_offen_eq_sichtBool`
+
 namespace AustrianLawLean.PKG.Standardprodukt
 
 open Grundlagen

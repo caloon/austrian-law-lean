@@ -119,6 +119,8 @@ Berechnung ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 12, 15, 17, 26, 29 GlBG | `anfechtungsfrist_14_tage`, `fristen_unabhaengig_vom_grund`, `kurze_frist_bleibt_kurz`, `mindestRestfrist_nie_laenger`
+
 namespace AustrianLawLean.GlBG.Beendigung
 
 /-- Verbotsgründe: die Gründe des § 3 (Geschlecht) und des § 17 (ethnische Zugehörigkeit, Religion

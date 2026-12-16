@@ -48,6 +48,8 @@ Abgefragt: `ris.py judikatur "VersStG 1953 §6" --gericht Vwgh`. Zur motorbezoge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1 Z 1, Abs 3, 10, § 4 Abs 3 Z 6 und 7, § 12 Abs 3 Z 36 VersStG 1953 (Krafträder in zwei Fassungen, Fassung nach Vertragsabschluss, Fassungsvergleich, Sprung nach der Ausnahme) | `fassung_nach_abschluss`, `krad_elektro_neu_deckel`, `krad_elektro_neu_deckel_genau`, `krad_elektro_neu_mindestens`, `elektro_vertragstag`, `krad_fassungsvergleich`, `krad_elektro_ausnahme_sprung`, `krad_zuschlag`
+
 namespace AustrianLawLean.VersStG.Kraftraeder
 
 open Grundlagen

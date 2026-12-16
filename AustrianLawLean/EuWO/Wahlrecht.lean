@@ -104,6 +104,8 @@ EuWO; keine Rechtsprechung zu diesen Bestimmungen gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 23a B-VG, §§ 10, 29 EuWO, §§ 2 bis 5 EuWEG | `vierzehn_nie_bindend`, `par4_gleich_par2`, `unionsbuerger_europawahl_nicht_nationalrat`, `wahlalter_grenze`
+
 namespace AustrianLawLean.EuWO.Wahlrecht
 
 open Grundlagen Grundlagen.Datum

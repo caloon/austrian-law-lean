@@ -48,6 +48,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 321k StGB (Verbrechen der Aggression), Strafrahmen 10 bis 20 und 5 bis 10 Jahre, Angriffshandlung als Eingabe | `beurteile321k`, `unvereinbar_genuegt`
+
 namespace AustrianLawLean.StGB.VerbrechenAggression
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -12,6 +12,8 @@ getrennt (`Grundlagen.Richtlinie.Beurteilung`). Wo das Gesetz schweigt oder die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: zwei Fragen zu Raten bei Überführung ins Ausland (EStR 2000, Findok; Auslegungsbehelf, bindet Gerichte nicht) | `frage_raten_an_verbundenen`, `frage_raten_innerhalb_betrieb`
+
 namespace AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 
 /-! ## Wegzug des Betriebs: Raten nach § 6 Z 6 lit c EStG -/

@@ -44,6 +44,8 @@ RIS, 11. Dezember 2026, CC BY 4.0. Wortlaut und Rechtsprechung stehen in den Mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.18 (erfunden, ohne Aktenzahl): Heirat mit siebzehn, Familienleben, Kontakt zum Kind, Moral als Ziel nach Art 8 Abs 2 EMRK, nicht nach Art 7 BVG Kinderrechte, Ohrfeige; sechs Varianten | `haupt_ehe`, `familienleben`, `art8_ehe_verweigert`, `kontakt_ausgaenge`, `moral_variante_e`, `ohrfeige`
+
 namespace AustrianLawLean.Faelle.HeiratMitSiebzehn
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

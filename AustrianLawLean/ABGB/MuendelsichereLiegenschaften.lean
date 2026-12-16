@@ -76,6 +76,8 @@ Inländereigenschaft über das Feld hinaus sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 219 Abs 1 ABGB (Fassung seit 2013), § 230d ABGB bis 30. 6. 2001, § 218 ABGB, Kindschaftsrechts-Änderungsgesetz 2001 (RV 296 BlgNR 21. GP) | `lesarten_weichen_ab_gdw`, `kumulativ_enger`, `kumulativ_wie_fassung_bis_2001`, `alternativ_widerspricht_218`, `kumulativ_vertraeglich_mit_218`
+
 namespace AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 
 /-! ## Die Liegenschaft und die zwei Lesarten -/

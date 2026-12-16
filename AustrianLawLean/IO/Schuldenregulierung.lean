@@ -105,6 +105,8 @@ RS0128751 und RS0125930 (siehe `EO/Unterhaltsexekution.lean` und unten).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 181, 182, 193 bis 196, 147 IO, OGH RS0125930, RS0126627, RS0130880 | `zahlungsplan_zulaessig`, `annahme_braucht_beide_mehrheiten`, `weg_abschoepfung_nur_bei_ablehnung`
+
 namespace AustrianLawLean.IO.Schuldenregulierung
 
 /-- Höchste Zahlungsfrist des Zahlungsplans in Jahren (§ 194 Abs 1 Satz 2). -/

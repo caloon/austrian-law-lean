@@ -76,6 +76,8 @@ Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10 bis 13 FSG (Ergänzung zu `FSG/Pruefung.lean`; Rechtsprechung dort) | `frist_18_monate_laenge`, `zulassungPraxis_nach_frist`, `wiederholung_gdw`, `wiederholung_wochentag`, `taeuschung_laenge`, `vorlaeufig_tage`, `feststellungsantrag_tage`
+
 namespace AustrianLawLean.FSG.PruefungAllaussagen
 
 open AustrianLawLean.Grundlagen.Wertung

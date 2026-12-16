@@ -77,6 +77,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 4: Arbeitsvertrag & Dienstzettel (AngG, ABGB § 1159, UrlG, AZG, AVRAG 2024 & OGH) | `muster_arbeitsvertrag_zulaessig`, `gegenbeispiel_avrag_2024_und_grundgehalt_verweis`, `gegenbeispiel_kuendigungsfalle`, `gegenbeispiel_arbeitszeit_und_kv_ruhezeit`, `gegenbeispiel_freier_dienstnehmer_2026`, `grundgehalt_verweis_macht_dienstzettel_immer_unvollstaendig`
+
 namespace AustrianLawLean.Pruefungen.Arbeitsvertrag
 
 open AngG.Arbeitsvertrag

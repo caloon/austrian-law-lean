@@ -1,0 +1,145 @@
+{
+  "gesetzesnummer": "20004723",
+  "normen": [
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40211860",
+      "hash": "sha256:2459517f50fd19d9d4bed7bd6b12846f4efbbd1abc44d6f63b99faa66afef4d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40205085",
+      "hash": "sha256:9a9fc00216b9bc1f26c4db2405a0bf656da177ccccae5d1bc6b3081b5ed8d447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40077276",
+      "hash": "sha256:3cbfa80524092fcf6516954400a6fe492e980266c217d6ab09fd1ea44dca38e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40205086",
+      "hash": "sha256:c9d8b8bc5fe9520c529fae17729f843445d3944310077933c6eb74cf1b5308fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40211861",
+      "hash": "sha256:96cd6e007da80c4e3228c5822381a45c7e9e0245cb6eeba24b7cfdd36e866eb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40211862",
+      "hash": "sha256:bf342bd38f7af0ea1c05780dfd5cecce0ee7f88d32cddb89adbfc91a271667c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40211863",
+      "hash": "sha256:d02fcb23af5f4d16333afeeac43a73664398fa5b7ccc369fc2e0b2f9b71b98d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40211864",
+      "hash": "sha256:a99ebfb17ac68eac344a9d0a512c6c9b0b38a7880abd98f9ba01ac7b26a6fd32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40077282",
+      "hash": "sha256:2fa576952dc8a38dc700e6c344dd3d5436ff0ffd2ff5c5757c3352d26daba992",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40077283",
+      "hash": "sha256:ba167357dfc99d22bf5068cf006e95fd0fba6cefbf1248d50f6bc5e18ce73ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PatVG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    }
+  ]
+}

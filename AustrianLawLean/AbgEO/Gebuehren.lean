@@ -127,6 +127,8 @@ an das die Rechtssätze ebenfalls anknüpfen (Issue #374, teilweise).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 51 AbgEO (Pfändungs-, Bargeld- und Versteigerungsgebühr mit Mindestmaß 10 Euro, Gebührenanspruch bei Einstellung, Spannung zu VwGH 96/15/0044 und 92/15/0176, Verwendung des Erlöses) | `pfaendung_beispiele`, `gebuehren_mindestmass`, `versteigerung_beispiele`, `bargeld_beispiele`, `nie_unter_mindestmass`, `versteigerung_nie_unter_pfaendung`, `pfaendungsgebuehr_monoton`, `gebuehren_aufgehoben_gdw_alle_akte`
+
 namespace AustrianLawLean.AbgEO.Gebuehren
 
 open AustrianLawLean.AbgEO.Einstellung

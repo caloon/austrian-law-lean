@@ -133,6 +133,7 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   nur im Wortlaut). Abgefragt (Stand 9. 12. 2026): OGD-Volltextsuche Justiz mit „27f KSchG“, „Heimbewohner Abwesenheit“,
   „Heimvertrag Abwesenheit Tage“, „Heimträger erspart Abwesenheit“; Treffer nur diese vier Entscheidungen
   (RS0121719, RS0124338 und der Rechtssatz zu 3 Ob 268/09x).
+* **§ 27g Abs 1 KSchG** (Stand 15. 12. 2026): `ris.py judikatur "KSchG §27g"` Justiz: 0 Treffer; Volltextsuche „Heimvertrag Kaution“: nur allgemeine Rechtssätze zur Klauselkontrolle (§ 879 Abs 3 ABGB, § 6 KSchG), keiner zur Höhe der Kaution. Die Fassung ist seit dem Inkrafttreten (`--datum 2004-07-01`) unverändert. Materialien zur Höhe (Lesart bei Sozialhilfe, Befund 15 von Offenes Recht): ErläutRV 202 BlgNR XXII. GP, zu § 27g: »Die Höhe der Kaution soll jedoch im Interesse der Heimbewohner beschränkt werden, sie darf den Betrag von 400 Euro nicht übersteigen.«; Justizausschussbericht 377 BlgNR XXII. GP (`https://www.parlament.gv.at/dokument/XXII/I/377/fname_014419.pdf`), zu Z 3: »Bei solchen Bewohnern soll die Obergrenze mit dem Betrag von 300 Euro limitiert werden.« (volle Stelle bei den Befunden).
 * **ErläutRV 202 BlgNR XXII. GP** (Heimvertragsgesetz, `https://www.parlament.gv.at/dokument/XXII/I/202/fname_007567.pdf`,
   zu § 27f KSchG, Nr 2): „Zur Preisminderung soll es nach dem zweiten Satz des § 27f KSchG auch dann kommen,
   wenn der Heimbewohner länger als drei Tage abwesend ist. […] Die Entgeltminderung wird in einem solchen Fall
@@ -167,9 +168,22 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   Nur wenn der Heimvertrag vollständig und schriftlich ist und das Entgelt gedeckt oder von der
   Sozialhilfe getragen wird, entfällt die gerichtliche Genehmigung nach § 27d Abs 6; sonst bleibt es bei
   den allgemeinen Regeln (`richtetSichNachAllgemeinenRegeln`, nicht „genehmigungspflichtig“).
-* **Die Kaution bei Sozialhilfe hat eine Obergrenze (`kaution_sozialhilfe_nie_hoeher`):** 300 Euro, im
-  Modell wörtlich (kein zusätzlicher Deckel durch das Monatsentgelt; bei Entgelten ab 300 Euro ist die
-  Sozialhilfegrenze nie höher als die allgemeine Grenze).
+* **Die Kaution bei Sozialhilfe hat eine Obergrenze (`kaution_sozialhilfe_nie_hoeher`):** 300 Euro; bei Entgelten ab 300 Euro
+  ist die Sozialhilfegrenze nie höher als die allgemeine Grenze. **Zwei Lesarten (Befund 15 von Offenes Recht, im Wortlaut
+  offen):** § 27g Abs 1 Satz 1 sagt, die Kaution dürfe „das Entgelt für einen Monat, bei einem Heimbewohner, bei dem das Entgelt
+  ganz oder teilweise vom Träger der Sozialhilfe geleistet wird, aber den Betrag von 300 Euro nicht übersteigen“. **Lesart A**
+  (`monatsentgeltUndGrenze`): Das Monatsentgelt bleibt Obergrenze, bei Sozialhilfe gilt zusätzlich höchstens 300 Euro (das
+  Kleinere von beiden). **Lesart B** (`nurGrenze`): Bei Sozialhilfe gilt allein 300 Euro. Sie unterscheiden sich genau dann, wenn
+  Sozialhilfe geleistet wird und das Monatsentgelt unter 300 Euro liegt (`lesarten_kaution_weichen_ab_gdw`): bei 200 Euro
+  Entgelt wären 250 Euro Kaution nach B zulässig, nach A nicht (`lesarten_kaution_beispiel`). **Belege:** Eine Entscheidung gibt es nicht (RIS
+  Justiz, „KSchG §27g“: 0 Treffer; VwGH und VfGH nicht abgefragt). Die Materialien stützen B etwas besser, entscheiden aber den Fall nicht: Die Regierungsvorlage
+  (ErläutRV 202 BlgNR XXII. GP) wollte eine einheitliche Grenze (»darf den Betrag von 400 Euro nicht übersteigen«); der
+  Justizausschussbericht (AB 377 BlgNR XXII. GP, zu Z 3, § 27g Abs 1 KSchG) ersetzt sie für Selbstzahler durch »den Betrag […], den die
+  Parteien als monatliches Entgelt vereinbart haben«, und sagt zu Sozialhilfeempfängern: »Bei solchen Bewohnern soll die Obergrenze
+  mit dem Betrag von 300 Euro limitiert werden. Das entspricht etwa den derzeit in Salzburg vom Sozialhilfeträger geleisteten
+  Kautionen.« Das nennt 300 Euro als die Obergrenze (Lesart B), äußert sich aber nicht zum Entgelt unter 300 Euro. Das Modell
+  rechnet mit B als Voreinstellung (`kautionHoechst`, `kautionHoechst_ist_nurGrenze`); die Gegenlesart ist `kautionHoechstL`
+  und kein Befund über das Gesetz.
 
 **Annahmen:** (1) Zeitpunkte sind Monats- bzw. Tagesnummern; die Fristberechnung nach Monatsenden ist
 vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner werden mit
@@ -214,6 +228,8 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 27b, 27d bis 27i KSchG, OGH RS0130860, RS0130861, RS0124338, RS0121719 | `z4_braucht_ermahnung_und_zwei_monate`, `genehmigung_entfaellt_nur_bei_gedecktem_entgelt`, `sprung_bei_vier_tagen`, `erstattung_le_voraus`, `grundLiegtVorW_exakt`, `abhilfe_zumutbarkeit_beispiele`
 
 namespace AustrianLawLean.KSchG.Heimvertrag
 
@@ -365,9 +381,63 @@ def maengelMinderung (entgeltCent schwerePermille dauerTage periodeTage : Nat) :
 def kautionHoechst (sozialhilfe : Bool) (monatsentgeltCent : Nat) : Nat :=
   if sozialhilfe then 30000 else monatsentgeltCent
 
-/-- § 27g Abs 1: Die verlangte Kaution ist zulässig. -/
+/-- Lesart zu § 27g Abs 1 Satz 1 bei Entgelt (auch teilweise) vom Träger der Sozialhilfe: Tritt der Betrag von 300 Euro an die Stelle des Monatsentgelts oder kommt er hinzu? Das Gesetz sagt es nicht, keine Entscheidung. -/
+inductive LesartKaution where
+  /-- A: Das Monatsentgelt bleibt Obergrenze; bei Sozialhilfe gilt zusätzlich höchstens 300 Euro (das Kleinere von beiden). -/
+  | monatsentgeltUndGrenze
+  /-- B: Bei Sozialhilfe gilt allein 300 Euro. -/
+  | nurGrenze
+  deriving DecidableEq, Repr
+
+/-- § 27g Abs 1 Satz 1 nach Lesart `l`: Höchstbetrag der Kaution in Cent. Ohne Sozialhilfe ein Monatsentgelt in beiden Lesarten. -/
+def kautionHoechstL (l : LesartKaution) (sozialhilfe : Bool) (monatsentgeltCent : Nat) : Nat :=
+  if sozialhilfe then
+    match l with
+    | .monatsentgeltUndGrenze => min monatsentgeltCent 30000
+    | .nurGrenze => 30000
+  else monatsentgeltCent
+
+/-- Die Voreinstellung `kautionHoechst` ist Lesart B (`nurGrenze`). -/
+theorem kautionHoechst_ist_nurGrenze (sh : Bool) (e : Nat) : kautionHoechst sh e = kautionHoechstL .nurGrenze sh e := by
+  simp [kautionHoechst, kautionHoechstL]
+
+/-- **Befund (Lesarten zu § 27g Abs 1):** Die Lesarten weichen genau dann ab, wenn Sozialhilfe geleistet wird und das Monatsentgelt unter 300 Euro liegt; dann ist A kleiner. -/
+theorem lesarten_kaution_weichen_ab_gdw (sh : Bool) (e : Nat) :
+    kautionHoechstL .monatsentgeltUndGrenze sh e ≠ kautionHoechstL .nurGrenze sh e ↔ sh = true ∧ e < 30000 := by
+  cases sh <;> simp [kautionHoechstL] <;> omega
+
+/-- Die Lesart A ist nie höher als B. -/
+theorem kaution_a_le_b (sh : Bool) (e : Nat) :
+    kautionHoechstL .monatsentgeltUndGrenze sh e ≤ kautionHoechstL .nurGrenze sh e := by
+  cases sh <;> simp [kautionHoechstL] <;> omega
+
+/-- Beispiel (Grenzen, beide Lesarten): Bei Sozialhilfe und 200 Euro Monatsentgelt sind 250 Euro Kaution nach B zulässig, nach A nicht; bei 299,99 Euro Entgelt weichen sie noch ab (29 999 gegen 30 000 Cent), bei genau 300 Euro und darüber sind sie gleich; ohne Sozialhilfe ist 250 Euro bei 200 Euro Entgelt in beiden Lesarten unzulässig. -/
+theorem lesarten_kaution_beispiel :
+    kautionHoechstL .monatsentgeltUndGrenze true 20000 = 20000 ∧ kautionHoechstL .nurGrenze true 20000 = 30000 ∧
+    kautionHoechstL .monatsentgeltUndGrenze true 29999 = 29999 ∧ kautionHoechstL .nurGrenze true 29999 = 30000 ∧
+    kautionHoechstL .monatsentgeltUndGrenze true 30000 = 30000 ∧ kautionHoechstL .nurGrenze true 30000 = 30000 ∧
+    kautionHoechstL .monatsentgeltUndGrenze true 300000 = 30000 ∧ kautionHoechstL .nurGrenze true 300000 = 30000 ∧
+    kautionHoechstL .monatsentgeltUndGrenze false 20000 = 20000 ∧ kautionHoechstL .nurGrenze false 20000 = 20000 := by
+  decide
+
+/-- § 27g Abs 1: Die verlangte Kaution ist zulässig. **Achtung, Lesart:** Das Ergebnis rechnet mit `kautionHoechst`, also mit Lesart B (`nurGrenze`); bei Sozialhilfe und einem Monatsentgelt unter 300 Euro hängt es an dieser Lesart (siehe `kautionZulaessigL`). -/
 def kautionZulaessig (sozialhilfe : Bool) (monatsentgeltCent kautionCent : Nat) : Bool :=
   decide (kautionCent ≤ kautionHoechst sozialhilfe monatsentgeltCent)
+
+/-- § 27g Abs 1 nach Lesart `l`: Die verlangte Kaution ist zulässig. -/
+def kautionZulaessigL (l : LesartKaution) (sozialhilfe : Bool) (monatsentgeltCent kautionCent : Nat) : Bool :=
+  decide (kautionCent ≤ kautionHoechstL l sozialhilfe monatsentgeltCent)
+
+/-- `kautionZulaessig` ist Lesart B. -/
+theorem kautionZulaessig_ist_nurGrenze (sh : Bool) (e k : Nat) : kautionZulaessig sh e k = kautionZulaessigL .nurGrenze sh e k := by
+  simp [kautionZulaessig, kautionZulaessigL, kautionHoechst_ist_nurGrenze]
+
+/-- Beispiel (Grenzen, beide Lesarten): Bei Sozialhilfe und 200 Euro Monatsentgelt ist eine Kaution von 200 Euro in beiden Lesarten zulässig, von 200,01 Euro nur nach B (bis 300 Euro), von 300,01 Euro in keiner. -/
+theorem kautionZulaessigL_beispiel :
+    kautionZulaessigL .monatsentgeltUndGrenze true 20000 20000 = true ∧ kautionZulaessigL .nurGrenze true 20000 20000 = true ∧
+    kautionZulaessigL .monatsentgeltUndGrenze true 20000 20001 = false ∧ kautionZulaessigL .nurGrenze true 20000 20001 = true ∧
+    kautionZulaessigL .nurGrenze true 20000 30000 = true ∧ kautionZulaessigL .nurGrenze true 20000 30001 = false := by
+  decide
 
 /-! ## Beendigung (§§ 27h, 27i) -/
 

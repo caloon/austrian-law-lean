@@ -47,6 +47,8 @@ Abgeordneten stets ein Weg (Lesart); ob der Nationalrat ihn beschließt, regelt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 91, 92, 93, 97a GOG-NR (Ergänzung zu `GOGNR/Anfragen.lean`; keine Rechtsprechung) | `beantwortung_letzter_tag`, `debatte_letzter_tag`, `weg_klub_gdw`, `begruendung_fenster_gdw`, `redezeit_drei_zehner`, `aktuelle_stunde_weniger_feiertage`
+
 namespace AustrianLawLean.GOGNR.Anfragen
 
 open Grundlagen

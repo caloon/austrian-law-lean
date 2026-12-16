@@ -99,6 +99,8 @@ vorgebrachten Gründe überwiegen, sind Parameter (Ermessen und Sachverständige
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5 DMSG, VwGH Ra 2025/09/0024 | `baurecht_ersetzt_denkmal_nicht`, `denkmal_ersetzt_baurecht_nicht`, `zerstoerung_strenger`, `bewilligung_hoechstens_60_monate`, `bewilligbarW_wie_bisher`, `bewilligbarW_zerstoerung_monoton_exakt` (wirtschaftliche Unzumutbarkeit als Wertung)
+
 namespace AustrianLawLean.DMSG.Veraenderung
 
 open Unterschutzstellung Grundlagen Grundlagen.Bauen

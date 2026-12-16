@@ -11,6 +11,8 @@ Beispielfragen an die Module von AP 166 (Lebensmittelsicherheits- und Verbrauche
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: LMSVG: sieben Fragen (Werbung mit „ohne Konservierungsstoffe“, Mindeststrafe bei Altfall, Strafverfügung nach einem Jahr, Gegenprobe, Entschädigung ab 150 Euro, Valorisierung bei genau zwei Prozent, Rundung ab 2027) | `frage_ohne_konservierungsstoffe`, `frage_mindeststrafe_alttat`, `frage_strafverfuegung_nach_einem_jahr`, `frage_gegenprobe_fehlt`, `frage_entschaedigung_150_euro`, `frage_valorisierung_zwei_prozent`, `frage_valorisierung_rundung_2027`
+
 namespace AustrianLawLean.Fragen.Lebensmittel
 
 open AustrianLawLean.Grundlagen

@@ -10,6 +10,8 @@ Beispielfragen an die Module von AP 138 (Dienstnehmerhaftpflichtgesetz, Bauarbei
 Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: 5 Fragen zu Mäßigung, Rückgriff ohne Einverständnis, Sechsmonatsfrist, Aufrechnung mit dem Lohn, Bauarbeiter-Abfertigung | `frage_maschine_beschaedigt`, `frage_freiwillig_gezahlt`, `frage_frist_sechs_monate`, `frage_aufrechnung_lohn`, `frage_bauarbeiter_abfertigung`
+
 namespace AustrianLawLean.Fragen.Dienstnehmerhaftung
 
 open AustrianLawLean.DHG.Haftung in

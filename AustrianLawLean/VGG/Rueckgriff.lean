@@ -65,6 +65,8 @@ Rechtsprechungssätze im Modell.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 933b ABGB (Rückgriff des Unternehmers gegen den Vormann: Anspruch, Aufwandsersatz, Verjährung, Ausschluss) | `aufwand_nur_nach_aufforderung`, `aufwand_erhoeht_anspruch`, `verjaehrung_hoechstens_fuenf_jahre`, `verjaehrung_hoechstens_drei_monate`, `agb_nie_verbindlich`
+
 namespace AustrianLawLean.VGG.Rueckgriff
 
 open AustrianLawLean.Grundlagen

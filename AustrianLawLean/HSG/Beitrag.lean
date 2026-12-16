@@ -132,6 +132,8 @@ Anpassung) und neun, in denen beide »nicht erfasst« sagen. Eine Ja-Nein-Sicht 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 38 HSG 2014 (mit Abs 3: Anpassung und Aufrunden, zwei Lesarten) | `valorisiert_nie_kleiner`, `oeh_unabhaengig`, `aufHalbeEuro_hoechstens`, `kette_nie_unter_ausgangswert`, `ausgangswert_monoton`, `ausgangswert_trifft_veroeffentlicht`, `kette_weicht_ab`, `beitragLesarten`, `beitragLesarten_einig_gdw`
+
 namespace AustrianLawLean.HSG.Beitrag
 
 /-- § 38 Abs 2: Grundbetrag pro Semester in Cent (18,00 Euro, Ausgangswert Juni 2014). -/

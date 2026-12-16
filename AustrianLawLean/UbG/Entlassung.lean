@@ -43,6 +43,8 @@ Entscheidung“ ist ein Parameter nötig (Wertung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 32 UbG (Aufhebung bei Wegfall, Fernbleiben, 24 Stunden) | `wegfall_hebt_auf`, `fernbleiben_24_stunden`, `grenze_24_stunden_behandlung`, `behandlung_nicht_monoton`, `fernbleiben_nur_ohne_verlangen`, `laenger_als_24_stunden_hebt_auf`
+
 namespace AustrianLawLean.UbG.Entlassung
 
 open AustrianLawLean.AVG.Fristen (tagNr)

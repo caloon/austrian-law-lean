@@ -12,6 +12,8 @@ Anmeldung, Untersagung, Ausschankzeit und Dauer). Die Antworten gelten im Modell
 im Kopf der Module (Fassung der RIS-Seiten vom 14. Dezember 2026). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fragen zu fünf Buschenschankgesetzen | zehn Fragen
+
 namespace AustrianLawLean.Fragen.Buschenschank
 
 /-! ## Wien -/

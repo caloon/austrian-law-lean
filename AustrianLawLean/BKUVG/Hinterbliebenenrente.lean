@@ -57,6 +57,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 111, 112, 115, 116 B-KUVG (Bestattungskosten, Witwen(Witwer)rente, Waisenrente, Höchstausmaß) | `witwenrente_zwanzig_oder_vierzig`, `witwe_fuenf_jahre_frueher`, `erhoehung_braucht_drei_monate`, `abfertigung_35_fache`, `wiederaufleben_nach_30_monaten`, `waisenrente_einfach_doppelt`, `kuerzung_nie_mehr`, `kuerzung_innerhalb_hoechstausmass`, `bestattung_teilersatz`
+
 namespace AustrianLawLean.BKUVG.Hinterbliebenenrente
 
 open AustrianLawLean.Grundlagen

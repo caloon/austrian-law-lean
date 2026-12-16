@@ -91,6 +91,8 @@ gemeint ist. Das ist eine Lesart, keine gesicherte Rechtslage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 6, 8 KohleAbgG | `satz_konstant`, `steuergegenstand_positionen`, `heizen_ohne_befreiung`, `weg_der_befreiung`, `bagatelle_monat`, `verbrauch_nur_durch_haendler_erzeuger`, `lieferung_an_haushalt`, `abgabe_monoton`, `zuEntrichten_null_oder_voll`
+
 namespace AustrianLawLean.KohleAbgG.Abgabe
 
 open Energieabgaben.Gemeinsam

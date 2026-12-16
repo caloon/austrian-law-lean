@@ -13,6 +13,8 @@ Die Antworten gelten im Modell (siehe Dateikopf der Module); sie beginnen mit Ja
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Sechs Fragen: Grünland-Widmung (Beschränkung, offen), Straße und Entschädigung (Enteignung, Entschädigung nicht modelliert), Beruf verbieten (Art 6 und 18), Pensionssicherungsbeitrag im Wohlfahrtsfonds (E3591/2025, nur Ablehnung der Behandlung), überall wohnen (Art 4 StGG, Art 6, 4. ZP Art 2), Ausländer und Grundstück (nur Frage, Landesrecht) | `frage_gruenland`, `frage_strasse`, `frage_beruf_verbieten`, `frage_wohlfahrtsfonds`, `frage_wohnsitz`, `frage_auslaender_grundstueck`
+
 namespace AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
 
 /-! ## Darf die Gemeinde mein Bauland in Grünland umwidmen? -/

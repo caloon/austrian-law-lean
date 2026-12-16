@@ -59,6 +59,8 @@ Forstgesetz 1975 § 13 (`NOR40029310`), § 17 (`NOR40029313`), § 18 (`NOR400894
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Pumpe am Bach, Bewilligung und Wiederverleihung, Kahlhieb, Wiederbewaldung, Rodung, Pilze, Zelten, Lagerplatz an der Donau | `lena_bewilligung`, `paul_pumpe`, `lena_kahlhieb`, `lena_wiederbewaldung`, `lena_rodung`, `wald_besucher`, `lena_lagerplatz`
+
 namespace AustrianLawLean.Faelle.WasserWald
 
 open AustrianLawLean.Grundlagen

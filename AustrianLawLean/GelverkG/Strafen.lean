@@ -69,6 +69,8 @@ Strafrahmen. Zu den Beträgen, Mindeststrafen und zum Verfall wurde kein Rechtss
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 15a GelverkG (Strafrahmen in Cent, Mindeststrafen, Verfall, Ausland, Geschäftsführer, vorläufige Sicherheit) | `mindeststrafe_hoechstens_hoechststrafe`, `hoechste_mindeststrafe`, `wiederholung_hebt_untergrenze`, `verfall_nur_bei_tarifverstoss`
+
 namespace AustrianLawLean.GelverkG.Strafen
 
 /-- Die Tatbestände des § 15 GelverkG, soweit sie sich im Strafrahmen unterscheiden. -/

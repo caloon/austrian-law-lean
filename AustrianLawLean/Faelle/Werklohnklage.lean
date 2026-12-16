@@ -85,6 +85,8 @@ JN §§ 49 (`NOR40229287`), 54 (`NOR12020833`), 65 (`NOR12020844`), 66 (`NOR1202
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.4: Die Werklohnklage der Tischlerin (JN, ZPO, GGG) | `tina_zustaendigkeit`, `tina_anwalt`, `kosten_netto`, `karl_verfahrenshilfe`
+
 namespace AustrianLawLean.Faelle.Werklohnklage
 
 open JN.Zustaendigkeit ZPO.Verfahrensgang ZPO.Kosten ZPO.Verfahrenshilfe GGG.Pauschalgebuehr

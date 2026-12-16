@@ -41,6 +41,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger`
+
 namespace AustrianLawLean.WrJSchG
 
 open Grundlagen

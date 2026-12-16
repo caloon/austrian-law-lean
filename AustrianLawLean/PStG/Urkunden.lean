@@ -54,6 +54,8 @@ OGH: kein Treffer zu § 52 und § 54.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 54 PStG 2013 | `schutzinteresse_schliesst_aus`, `inkognito_wahlkind_grenze`, `aufhebung_lesarten_unterscheiden_sich`, `kurzfassung_ohne_eltern`
+
 namespace AustrianLawLean.PStG.Urkunden
 
 open AustrianLawLean.Grundlagen

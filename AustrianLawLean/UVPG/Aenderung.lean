@@ -35,6 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3a UVP-G 2000, VwGH Ro 2025/03/0023 | `ausweitung_100_prozent`, `spalte3_keine_100_prozent_regel`, `fuenf_jahre_summe`, `unter_viertel_keine_pflicht`, `antrag_ersetzt_einzelfall`
+
 namespace AustrianLawLean.UVPG.Aenderung
 
 /-- Die Spalte des Anhangs 1, in der das Vorhaben angeführt ist (Spalte 1: UVP; Spalte 2 und 3: vereinfachtes Verfahren). Spalte 3 ist von Spalte 2 getrennt, weil § 3a Abs 1 Z 1 (100 % des Schwellenwerts) nur „Spalte 1 oder 2“ nennt. -/

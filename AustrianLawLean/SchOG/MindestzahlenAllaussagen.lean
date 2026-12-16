@@ -52,6 +52,8 @@ gültige Daten wie den 31. April, siehe `AustrianLawLean.Grundlagen.Datum`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8d, 8h, 43, 130e SchOG: Mindestzahlen, Zweidrittelgrenze und Konzeptfrist für alle Eingaben | `zweiDrittel_scharf`, `tagesbetreuung_gdw`, `konzeptRechtzeitig_ab_2027_gdw`, `konzept_130e_verlaengert_allgemein`, `ethikGruppe_nichtErreichbar_gdw`, `ethikGruppe_stufen`
+
 namespace AustrianLawLean.SchOG.MindestzahlenAllaussagen
 
 open AustrianLawLean.Grundlagen

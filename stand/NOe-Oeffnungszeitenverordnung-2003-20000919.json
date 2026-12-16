@@ -1,0 +1,22 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000919",
+  "normen": [
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40009150",
+      "hash": "sha256:926d768f572016248118bcd0b97417d008eca7baa5b1e15bab157fba823d8fea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "Abs 1 (ab 5 Uhr Montag bis Freitag) und Abs 6 (Einrechnung) zitiert (Issue #51)"
+    }
+  ]
+}

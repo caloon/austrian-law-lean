@@ -1,0 +1,21 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000080",
+  "normen": [
+    {
+      "kurz": "Oö. Landwirtschaftskammergesetz 1967",
+      "gesetzesnummer": "10000080",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40014317",
+      "hash": "sha256:cb405c0921701849fcb7f16effb36f7afeceff977614b311c987dce7444b63df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Kammerumlage, Grundbetrag 14,50 Euro, Hebesatz höchstens 750 Prozent"
+    }
+  ]
+}

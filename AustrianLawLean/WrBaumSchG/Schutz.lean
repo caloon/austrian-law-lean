@@ -81,6 +81,8 @@ den Wortlaut; was unten als „Lesart“ steht, ist durch keine Entscheidung ged
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3 Wiener Baumschutzgesetz | `schutz_grenze`, `zu_klein_nie_offen`, `umfang_monoton`, `geschuetzt_monoton`
+
 namespace AustrianLawLean.WrBaumSchG.Schutz
 
 open Grundlagen.Wertung Grundlagen.WertungSchnittstelle

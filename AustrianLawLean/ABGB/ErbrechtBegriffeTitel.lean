@@ -74,6 +74,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 531 bis 535 ABGB (Erbrecht: Begriff, Erbteil, Titel, Erbeinsetzung), OGH RS0114350, RS0012246, RS0012245, RS0014968 | `gehoert_nicht_hoechstpersoenlich_immer`, `hoechstpersoenlich_wortlaut_nie`, `lesarten_531_weichen_ab`, `erbteil_umfang_gdw`, `erbrechtstitel_gdw`, `vergeben_plus_rest`, `nebeneinander_gdw`, `erbteil_ist_erbschaft`, `sache_wortlaut_vermaechtnis`, `lesarten_535_weichen_ab`
+
 namespace AustrianLawLean.ABGB.ErbrechtBegriffeTitel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

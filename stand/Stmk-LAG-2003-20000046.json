@@ -1,0 +1,49 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000046",
+  "normen": [
+    {
+      "kurz": "Stmk. LAG 2003",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40000626",
+      "hash": "sha256:cfe119e85fbd461b5a61ed37cbdeee15c5b7b5c614be9bd0261f7a472288e40b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. LAG 2003",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40019478",
+      "hash": "sha256:b3cb485ad0b3c529ca71000563e31938735744fb89d9b99325f394451db0e65d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. LAG 2003",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40019480",
+      "hash": "sha256:13b6ee9d2545c82c2ef533e95450fa2bf69accb5a8139d5956f395f9a4878e98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Höchstausmaß, Pauschalbetrag 440 und 300 Euro (Abs 4)"
+    }
+  ]
+}

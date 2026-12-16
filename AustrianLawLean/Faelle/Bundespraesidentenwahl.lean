@@ -57,6 +57,8 @@ Losentscheids, der Ausgang der Anfechtung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (ohne Nummer): Wahlvorschläge, Los, Stichwahl und Anfechtung (fiktiv) | `c_rechtzeitig_verbessert`, `d_nicht_eingebracht`, `erster_wahlgang`, `termine`, `zweiter_wahlgang_und_anfechtung`
+
 namespace AustrianLawLean.Faelle.Bundespraesidentenwahl
 
 open BPraesWG Wahlvorschlag Ergebnis

@@ -55,6 +55,8 @@ abgerundet. (3) Ob eine Steuer nach dem Stiftungseingangssteuergesetz anfällt, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 Abs 2 GrEStG (Stiftungseingangssteueräquivalent) | `stiftung_zwischen_3_5_und_7_prozent`, `widmung_zinshaus`
+
 namespace AustrianLawLean.PSG.Grunderwerb
 
 open GrEStG.Steuer

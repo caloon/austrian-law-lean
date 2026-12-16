@@ -118,6 +118,8 @@ ein Parameter. (4) Die Verjährungsfrist gegen den Versicherten wird als Tagesnu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 59 KFG, §§ 24, 26, 27, 29 KHVG, OGH RS0121052, RS0130396, RS0134597 | `leistungsfreiheit_aendert_nichts`, `zahlung_hoechstens_summe_und_schaden`, `schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`, `regress_hoechstens_deckel`, `verjaehrung_hoechstens_zehn_jahre`
+
 namespace AustrianLawLean.KHVG.Direktanspruch
 
 open AVG.Fristen

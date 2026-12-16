@@ -76,6 +76,8 @@ Monatsfrist wird aus der Tageszahl zurückgerechnet (`Grundlagen.Datum.ofTag`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 108, 109, 110 BAO, VwGH Ra 2016/13/0039, Ro 2024/16/0009 | `bao_wie_avg`, `verschiebe_mono`, `postenlauf_nie_nachteilig`, `ohne_einlangen_nie_rechtzeitig`, `gesetzlich_nur_mit_ausdruecklicher_regel`
+
 namespace AustrianLawLean.BAO.Fristen
 
 open AustrianLawLean.AVG.Fristen

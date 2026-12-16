@@ -55,6 +55,8 @@ Einzelnen), ob das Unterrichtsjahr volle zehn Monate hat (§ 9 Abs 5, § 11 Abs 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (ohne Nummer): Internat und Antrag im Jänner, Höhe nach beiden Lesarten des § 12 Abs 1 (SchBG) | `fall_hoehe`, `fall_hoehe_jeVoll`, `fall_jaenner`, `fall_neunte_schulstufe`
+
 namespace AustrianLawLean.Faelle.Schulbeihilfe
 
 open AustrianLawLean.SchBG

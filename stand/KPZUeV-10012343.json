@@ -1,0 +1,61 @@
+{
+  "gesetzesnummer": "10012343",
+  "normen": [
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097866",
+      "hash": "sha256:52eb1e4e7a8b8e6b87738f5caf5c98e1abcf2ddab6a92a31dc0a8a9b9882f94e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40097867",
+      "hash": "sha256:d01575a335acc860cfe1bffc745fe567617dff60902b34d89efb11f1be507233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40097868",
+      "hash": "sha256:84610ba51fe1363991b469a0ccd0a63d322ec16c44a4ad94ff7a9388172ef62b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12154703",
+      "hash": "sha256:f7ebb75f5cdd97ed63a06cbaac0f84d22c41c74597eefd4e290cdbda93947592",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "gesetzesnummer": "10000533",
+  "normen": [
+    {
+      "kurz": "BVG Rassendiskriminierung",
+      "gesetzesnummer": "10000533",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000535",
+      "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert; BGBl. Nr. 390/1973"
+    },
+    {
+      "kurz": "BVG Rassendiskriminierung",
+      "gesetzesnummer": "10000533",
+      "art": "Art",
+      "nummer": "I",
+      "dokumentnummer": "NOR12007758",
+      "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean",
+        "AustrianLawLean/Fragen/Gleichheit.lean"
+      ]
+    },
+    {
+      "kurz": "BVG Rassendiskriminierung",
+      "gesetzesnummer": "10000533",
+      "art": "Art",
+      "nummer": "II",
+      "dokumentnummer": "NOR12007759",
+      "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean"
+      ],
+      "notiz": "Habsburg-Gesetz und Art 60 Abs 3 B-VG bleiben unberührt; nicht modelliert"
+    },
+    {
+      "kurz": "BVG Rassendiskriminierung",
+      "gesetzesnummer": "10000533",
+      "art": "Art",
+      "nummer": "III",
+      "dokumentnummer": "NOR12007760",
+      "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean"
+      ],
+      "notiz": "Vollziehung; nicht modelliert"
+    }
+  ]
+}

@@ -67,6 +67,8 @@ Zu § 1458 fand die Abfrage keinen Treffer; zu § 1461 nur RS0034209.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1458, 1460–1463, 1477 ABGB, OGH RS0034095, RS0034106, RS0034083 | `personenrecht_nie_ersitzbar`, `eigentliche_braucht_titel`, `unredlichkeit_schliesst_aus`, `innehabungstitel_nie_titel`, `lange_lesarten_weichen_bei_innehabung_ab`, `spaetere_unredlichkeit_trennt_lesarten`, `waehrend_der_zeit_enger`
+
 namespace AustrianLawLean.ABGB.ErsitzungVoraussetzungen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

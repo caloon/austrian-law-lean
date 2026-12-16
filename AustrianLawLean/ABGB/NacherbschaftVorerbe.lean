@@ -65,6 +65,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 608 bis 613 ABGB | `zeitgenosse_grenze`, `beweglich_zwei_grade`, `voll_nur_mit_zustimmung_oder_zweck`, `ueberrest_nie_strenger`
+
 namespace AustrianLawLean.ABGB.NacherbschaftVorerbe
 
 open AustrianLawLean.ABGB.ErsatzerbschaftRegeln

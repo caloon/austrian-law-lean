@@ -69,6 +69,8 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Gartenhaus in allen neun Bauordnungen (Querschnitte, kein neuer Gesetzestext) | `kleiner_nie_strenger`, `kleiner_bleibt_modelliert`, `abstandsflaechen_voraussetzung`
+
 namespace AustrianLawLean.Bauordnung.GartenhausMonoton
 
 open Grundlagen Grundlagen.Bauen

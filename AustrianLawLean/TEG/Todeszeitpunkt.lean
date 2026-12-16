@@ -137,6 +137,8 @@ Alle Befunde gelten für die Vermutung des § 9 Abs 1, solange sie nicht widerle
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9 bis 11 TEG, §§ 536, 538 ABGB, OGH RS0075748, RS0132994, RS0075752, RS0087603, RS0037876 (Spannung) | `litA_vor_todeserklaerung`, `litA_lesarten_verschieden`, `litA_sprung_am_achtzigsten`, `todestag_monoton`, `konkurrenz_offen`, `nie_beide_erben`, `erbe_stirbt_vorher_kein_erbrecht`
+
 namespace AustrianLawLean.TEG.Todeszeitpunkt
 
 open AustrianLawLean.Grundlagen

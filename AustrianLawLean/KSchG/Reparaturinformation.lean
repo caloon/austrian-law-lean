@@ -71,6 +71,8 @@ Tag der Gültigkeitsdauer; der Wortlaut nennt die Gültigkeitsdauer für beides.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5d, 9d KSchG (Reparaturinformation, Formular, Dauer des Angebots) | `dauer_mindestens_30`, `lesarten_einen_tag_auseinander`, `annahme_grenzen_beidseitig`, `nur_erforderliche_diagnose`, `hersteller_immer_informationspflichtig`
+
 namespace AustrianLawLean.KSchG.Reparaturinformation
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

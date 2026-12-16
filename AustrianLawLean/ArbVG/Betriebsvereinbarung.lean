@@ -149,6 +149,8 @@ ob das gegen eine Verschiebung nach § 33 Abs 2 AVG spricht, ist offen. Ob eine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29 bis 32, 96, 96a, 97, 169 ArbVG | `kuendigung_drei_monate_grenzen`, `kuendigung_erzwingbar_nicht_moeglich`, `nachwirkung_fakultativ_kuendigung`, `zustimmungsbedarf_offen_nie_nein`, `schwellen_97_abs3`
+
 namespace AustrianLawLean.ArbVG.Betriebsvereinbarung
 
 open AustrianLawLean.Grundlagen

@@ -51,6 +51,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 259, 260 StGB (Beitrag zu militärischen Taten, Wehrmittelsabotage) | `p259_beispiele`, `p260_beispiele`, `subsidiaer_beispiele`
+
 namespace AustrianLawLean.StGB.Bundesheer
 
 open AustrianLawLean.Grundlagen.Wertung

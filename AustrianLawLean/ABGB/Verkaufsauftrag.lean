@@ -68,6 +68,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1086 bis 1089 ABGB, OGH RS0020248, RS0020262, RS0003681 | `rueckforderung_gesperrt_bis_ende`, `lage1086_am_letzten_tag`, `kaufgeld_nach_ablauf`, `ergebnis_mehrerloes`, `ergebnis_mindererloes`
+
 namespace AustrianLawLean.ABGB.Verkaufsauftrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

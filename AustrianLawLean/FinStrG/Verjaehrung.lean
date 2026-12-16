@@ -85,6 +85,8 @@ ab). Die Sperrwirkung des Abs 3 prüft das Modell nicht, sondern nimmt das Ende 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 31 FinStrG, § 207 BAO, VwGH 2000/14/0001, 2007/15/0165, Ra 2025/13/0112 | `strafe_kann_vor_abgabe_verjaehren`, `beginn_nie_vor_festsetzungsverjaehrung`, `abs5_nie_ueber_zehn_jahre`, `folgetat_nie_kuerzer`
+
 namespace AustrianLawLean.FinStrG.Verjaehrung
 
 open AustrianLawLean.AVG.Fristen (Datum plusJahre tagNr)

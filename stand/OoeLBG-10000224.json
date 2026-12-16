@@ -1,0 +1,21 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000224",
+  "normen": [
+    {
+      "kurz": "OoeLBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40024874",
+      "hash": "sha256:9bac9b6813371c60c2fd2a1b1967568ceb85d729d1383e07181d7c84aac9b32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    }
+  ]
+}

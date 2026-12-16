@@ -59,6 +59,8 @@ Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder. Zu Issue #139 (Lesart 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Oö. NSchG 2001 §§ 9, 10, 56, Tiroler NSchG 2005 § 7, Salzburger NSchG 1999 § 24 (Gewässerschutzbereiche und Strafrahmen als Tabelle) | `tabelle_nur_drei_laender`, `ooe_see_grenzen`, `ooe_versiegelung_grenzen`, `ufer_strenger`, `strafrahmen_beispiele`
+
 namespace AustrianLawLean.Naturschutz.Tabelle
 
 open AustrianLawLean.Grundlagen

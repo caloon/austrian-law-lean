@@ -43,6 +43,8 @@ RIS, 11. Dezember 2026, CC BY 4.0. Wortlaut und Rechtsprechung stehen in `StGG/E
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.21 (erfunden, ohne Aktenzahl): Widmung und Eigentum: Umwidmung als Beschränkung, Interessenabwägung (Lesart nach V41/2013), Straßenstreifen als Enteignung, Sonderopfer und Entschädigung, fehlendes Gesetz; Raumordnungsrecht der Länder nicht modelliert | `haupt_beschraenkung`, `haupt_offen`, `variante_a_gerechtfertigt`, `variante_b_ohne_abwaegung`, `variante_c_enteignung`, `variante_d_sonderopfer`, `variante_e_ohne_gesetz`
+
 namespace AustrianLawLean.Faelle.WidmungUndEigentum
 
 open AustrianLawLean.StGG.Eigentum

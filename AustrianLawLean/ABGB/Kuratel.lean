@@ -57,6 +57,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 277, 278 ABGB, OGH RS0058177, RS0107600, RS0006257 | `abs1_gdw`, `lesarten_gefaehrdung_weichen_ab`, `rechtsprechung_braucht_formelle`, `zweiter_fall_je_person`, `abs3_gdw`
+
 namespace AustrianLawLean.ABGB.Kuratel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -101,6 +101,8 @@ und ob eine Verfassungsbestimmung Länderzuständigkeiten einschränkt, ist Rech
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 31, 41 bis 49 B-VG: Initiative, Beschluss im Nationalrat, Volksabstimmung, Beurkundung, Kundmachung | `bundesrat_kann_einfaches_gesetz_nicht_verhindern`, `bundesrat_kann_laenderverfassung_verhindern`, `verfassung_strenger`, `gesamtaenderung_braucht_volksabstimmung`
+
 namespace AustrianLawLean.BVG.Gesetzgebung
 
 open Verfassungsgesetz (mitglieder)

@@ -40,6 +40,8 @@ Abgefragt am 14. Dezember 2026: VwGH-Suche nach „Buschenschank“ (101 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen`
+
 namespace AustrianLawLean.StmkBuG
 
 /-- Eine Uhrzeit als Minuten seit Mitternacht; 24 Uhr ist 1440. -/

@@ -54,6 +54,8 @@ RIS, Fassung vom 11. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Die Ferienwoche am See (fiktiv; TNG 2011: Rücktritt nach nachgereichtem Formblatt, Tauschbörse, Kredit, Anzahlung) | `anwendbar`, `frist`, `nebenvertraege`, `anzahlung`
+
 namespace AustrianLawLean.Faelle.Timesharing
 
 open AustrianLawLean.Grundlagen

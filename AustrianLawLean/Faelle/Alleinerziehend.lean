@@ -65,6 +65,8 @@ Art. 1 §§ 1 bis 3 (`LWI40017914`, `LWI40017915`, `LWI40017916`); Wiener Wohnbe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.7: Selma allein mit Kind in Wien (Mindestsicherung, Mietbeihilfe, Wohnbeihilfe, Oberösterreich) | `selma_mindestsicherung`, `selma_mietbeihilfe`, `tamara_wohnbeihilfe`, `aylin_ausgeschlossen`
+
 namespace AustrianLawLean.Faelle.Alleinerziehend
 
 open WMG.Mindeststandards WMG.Anrechnung WMG.Mietbeihilfe WWBG.Wohnbeihilfe

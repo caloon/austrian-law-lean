@@ -77,6 +77,8 @@ Abgefragt: `ris.py judikatur "UGB §377" --gericht Justiz` (16 Treffer, 10 geles
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 377 UGB, OGH RS0122080, RS0127766 | `spaeter_nie_besser`, `verbraucherkauf_keine_ruegepflicht`, `folge_wie_bisher`, `folge_exakt` (Vorsatz oder grobe Fahrlässigkeit als Wertung, Ausgang `ruegeOffen`), `anspruecheBestehenW` (Sicht ohne Grund), `anspruecheBestehenW_exakt`
+
 namespace AustrianLawLean.UGB.Maengelruege
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

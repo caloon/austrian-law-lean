@@ -154,6 +154,8 @@ lässt das offen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 125 ASVG, § 44 Abs 2, § 45 Abs 1, OGH RS0134938, RS0135219 (Spannung: Sonderzahlungen), Satzung ÖGK § 21 Abs 2 | `ueber_hoechstgrundlage_gleich`, `tagessatz_le_60_prozent_hbg`, `hoechstes_krankengeld_2026`, `rechtsprechung_le_wortlaut`, `wortlaut_ne_rechtsprechung`, `zuschlag_gedeckelt`
+
 namespace AustrianLawLean.ASVG.BemessungKrankengeld
 
 open AustrianLawLean.ASVG

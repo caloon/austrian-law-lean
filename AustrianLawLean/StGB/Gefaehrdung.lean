@@ -64,6 +64,8 @@ Konkurrenzen (RS0134838, RS0092496), Notwehr im Raufhandel (RS0088726), die Erse
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 82, 89, 90, 91, 91a StGB (Aussetzung, Gefährdung der körperlichen Sicherheit, Einwilligung, Raufhandel, tätlicher Angriff) | `aussetzung_tun_oder_garant`, `sterilisation_grenze_25`, `organentnahme_grenze_18`, `raufhandel_hoeherer_rahmen`, `einwilligung_monoton`
+
 namespace AustrianLawLean.StGB.Gefaehrdung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

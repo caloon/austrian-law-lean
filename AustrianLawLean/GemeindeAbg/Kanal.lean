@@ -72,6 +72,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Kanalanschlussbeiträge und Kanalgebühren der Gemeinden nach den Landesgesetzen von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark, Vorarlberg und Wien (Höchstsatz je Bemessungseinheit oder Einheitssatz, Deckel der Summe, doppeltes Jahreserfordernis der Gebühr nach § 17 Abs 3 Z 4 FAG 2024, Gemeinde-Sätze als Eingaben; NÖ Benützungsgebühr aus der Geschoßfläche, Wiener Einheitssatz nur nachrangig zur bundesgesetzlichen Ermächtigung ohne Grenze im Modell); Tirol: kein Landesgesetz mit Abgabenregelung gefunden; VwGH Ra 2021/13/0022, Ra 2021/13/0021, Ra 2024/13/0013, Ra 2024/13/0098 | `bgld_grenze`, `ktn_deckel`, `noe_grenze`, `noe_unbebaut_deckel`, `stmk_grenze`, `vbg_grenze`, `vbg_gemeinsame_ara_hoeher`, `wien_einheitssatz`, `schluessel_offen_und_nicht_gefunden`, `summe_deckel_bgld_ooe_sbg`, `noe_pauschal`, `noe_beitrag_monoton`, `gebuehr_doppeltes_erfordernis`, `gebuehr_keine_regel_oo_tirol`, `ktn_benuetzungsanteil`, `noe_gebuehr_grenze`, `noe_einheitssatz_monoton`, `sechs_laender_zulaessig`
+
 namespace AustrianLawLean.GemeindeAbg.Kanal
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

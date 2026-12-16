@@ -6,23 +6,35 @@ type Stimme = 'j' | 'n' | '';
 interface Wohnung { anteil: number; stimme: Stimme; top: number; knopf: HTMLButtonElement }
 
 export function einrichten(um: HTMLElement): void {
-  // je Stockwerk drei Wohnungen mit zusammen 240 Anteilen: So ist die Breite (und die Fläche) jeder Wohnung ihr Anteil
-  const haus: [number, Stimme, number, Stimme, number, Stimme][] = [[130, 'j', 70, '', 40, 'j'], [85, '', 95, 'j', 60, 'n'],
-    [120, 'n', 45, '', 75, ''], [65, '', 105, 'j', 70, ''], [90, 'j', 30, '', 120, ''], [55, '', 100, 'j', 85, ''], [110, '', 80, 'j', 50, 'n']];
+  // Ein Zinshaus mit vier Stockwerken zu je fünf Wohnungen (von unten: Top 1 bis 20) und einer 21. Wohnung unter dem Dach (Top 21).
+  // Die Breite eines Fensters ist der Anteil der Wohnung; die 21 Anteile ergeben zusammen G = 1680.
+  const stockwerke: [number, Stimme][][] = [
+    [[130, 'j'], [70, ''], [40, 'j'], [85, ''], [95, 'j']], [[60, 'n'], [120, 'n'], [45, ''], [75, ''], [65, '']],
+    [[105, 'j'], [70, ''], [90, 'j'], [120, ''], [55, '']], [[100, 'j'], [85, ''], [110, ''], [80, 'j'], [50, 'n']]];
+  const dachwohnung: [number, Stimme] = [30, ''];
   const wohnungen: Wohnung[] = [], G = 1680;
   const worte = { j: 'Ja', n: 'Nein', '': 'Enthaltung' }, weiter: Record<Stimme, Stimme> = { j: 'n', n: '', '': 'j' };
   const klasse = { j: 'ja', n: 'nein', '': '' };
-  haus.forEach((stock, i) => {
-    const reihe = document.createElement('div');
-    for (let k = 0; k < 6; k += 2) {
-      const b = document.createElement('button');
-      const w: Wohnung = { anteil: stock[k] as number, stimme: stock[k + 1] as Stimme, top: (6 - i) * 3 + k / 2 + 1, knopf: b };
-      b.type = 'button'; b.style.flexGrow = String(w.anteil);
-      b.addEventListener('click', () => { w.stimme = weiter[w.stimme]; rechnen(); });
-      wohnungen.push(w); reihe.append(b);
-    }
-    um.querySelector('.haus')!.append(reihe);
-  });
+  const haus = um.querySelector('.haus')!;
+  const fenster = ([anteil, stimme]: [number, Stimme], top: number, reihe: HTMLElement) => {
+    const b = document.createElement('button');
+    const w: Wohnung = { anteil, stimme, top, knopf: b };
+    b.type = 'button'; b.style.flexGrow = String(anteil); b.style.setProperty('--a', String(anteil));
+    b.addEventListener('click', () => { w.stimme = weiter[w.stimme]; rechnen(); });
+    wohnungen.push(w); reihe.append(b);
+  };
+  // von oben nach unten: Dach mit der Dachwohnung, dann Stockwerk 4 bis 1; im Erdgeschoss steht der Eingang zwischen den Wohnungen
+  const dach = document.createElement('div'); dach.className = 'dach';
+  const gaube = document.createElement('div'); gaube.className = 'gaube'; dach.append(gaube);
+  fenster(dachwohnung, 21, gaube); haus.append(dach);
+  for (let i = stockwerke.length - 1; i >= 0; i--) {
+    const reihe = document.createElement('div'); reihe.className = i ? 'stock' : 'stock erdgeschoss';
+    stockwerke[i]!.forEach((wohnung, k) => {
+      if (!i && k === 2) { const tuer = document.createElement('span'); tuer.className = 'tuer'; reihe.append(tuer); }
+      fenster(wohnung, i * 5 + k + 1, reihe);
+    });
+    haus.append(reihe);
+  }
   const P = (teil: number, r: number) =>
     [100 - r * Math.cos(Math.PI * teil), 100 - r * Math.sin(Math.PI * teil)].map((x) => x.toFixed(2)).join(' ');
   const strich = (teil: number, r1: number, r2: number, art: string) => `<path class="${art}" d="M${P(teil, r1)}L${P(teil, r2)}"/>`;

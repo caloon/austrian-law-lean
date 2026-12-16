@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20012989",
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2026 (BGBl. II Nr. 226/2025)",
+      "gesetzesnummer": "20012989",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272341",
+      "hash": "sha256:26ce4fc96197920b17be23c8c9b3e96df2cca23e6ea6a96dd5c4574b5668b1c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2026; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2026"
+    }
+  ]
+}

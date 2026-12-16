@@ -116,6 +116,8 @@ der Ausschließung“ im ordentlichen Rechtsweg, ohne eine Frist zu nennen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 10 VerG 2002, § 1210 ABGB: nichtige und anfechtbare Vereinsbeschlüsse (Jahresfrist tagesgenau), Vereinsversammlung nach dem VersG, Ausschluss eines Mitglieds (OGH) | `nichtig_ohne_frist`, `anfechtungsfrist_grenze`, `anfechtungsfrist_schalttag`, `rechtsschutzinteresse_ohne_recht`, `vereinsversammlung_nur_mitglieder_nie_anzeigepflichtig`, `ausschluss_ohne_wichtigen_grund`, `ausschluss_offen_ist_nicht_rechtmaessig`, `rechtsweg_ausschluss`
+
 namespace AustrianLawLean.VerG.Mitgliedschaft
 
 open Grundlagen.Wertung AVG.Fristen

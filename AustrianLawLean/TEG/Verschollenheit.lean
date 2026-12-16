@@ -174,6 +174,8 @@ Jahr früher (`sperre25_erster_jaenner`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 8 TEG, OGH RS0075682, RS0075700, RS0123934, RS0075717, RS0075691 (Spannung) | `pruefe_monoton_exakt`, `pruefe_spaeter_zulaessig`, `frist3_grenze_achtzigster_geburtstag`, `sperre25_wirkt_nur_bei_jungen`, `vorrang_krieg_verzoegert`
+
 namespace AustrianLawLean.TEG.Verschollenheit
 
 open AustrianLawLean.Grundlagen

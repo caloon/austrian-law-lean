@@ -94,6 +94,8 @@ nicht eingearbeitet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 6, 9, 10 AZG, OGH RS0051431, RS0052428 | `ueberstunden_ist_maximum`, `wahlrecht_nur_oberhalb`, `wahlrecht_wie_angg_ein_tag`, `wochen_bis_48_genuegen`, `zeitausgleich_laenger_als_ueberstunde`
+
 namespace AustrianLawLean.AZG.Arbeitszeit
 
 open AngG.Arbeitsvertrag

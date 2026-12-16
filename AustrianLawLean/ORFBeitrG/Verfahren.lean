@@ -77,6 +77,8 @@ Rundung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 12, 17, 18 ORFBeitrG | `zahlweisen_ergeben_jahr`, `nachholen_schuetzt`, `saeumniszuschlag_hoechstens_zehntel`
+
 namespace AustrianLawLean.ORFBeitrG.Verfahren
 
 open Beitragspflicht

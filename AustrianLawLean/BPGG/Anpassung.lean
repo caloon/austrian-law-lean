@@ -85,6 +85,8 @@ des § 5 Abs 1 sind der Ausgangspunkt der ersten Anpassung zum 1. Jänner 2020 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 Abs 2, § 18 Abs 4 BPGG, Anpassungsfaktoren 2020 bis 2027 | `regel_trifft_verordnungen`, `einmal_runden_anders`, `treppe_jahre`, `betraege2027_nach_regel`
+
 namespace AustrianLawLean.BPGG.Anpassung
 
 open Pflegegeld

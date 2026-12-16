@@ -74,6 +74,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 514 bis 517 ABGB (Fruchtgenuss: notwendige Bauten, Zinsen, Zurücknahme, Ersatz), OGH RS0015323, RS0011920 | `zinsen_gdw`, `wahlrecht_gdw`, `genau_eines_bei_notwendig`, `zinsen_und_wahlrecht_nie_beides`, `keine_baupflicht_ohne_grund`, `fruchtniesser_nachrangig`, `fruchtniesser_je_lage`, `zinsen_ohne_verbesserung`, `zinsen_volle_verbesserung`, `zinsen_hoechstens_voll`, `ohne_entschaedigung_keine_pflicht`
+
 namespace AustrianLawLean.ABGB.FruchtniessungBauten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

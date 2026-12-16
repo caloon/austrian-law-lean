@@ -41,6 +41,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 184 (5 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 184 StGB (Kurpfuscherei; Spannung OGH und OLG zur medizinischen Rationalität), OGH RS0095000, RS0094970, OLG RG0000047 | `beurteile_faelle`, `lesarten_weichen_ab_gdw`, `geistheilung`, `vergehen_grenzen`
+
 namespace AustrianLawLean.StGB.Kurpfuscherei
 
 open AustrianLawLean.Grundlagen.Wertung

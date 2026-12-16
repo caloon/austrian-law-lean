@@ -41,6 +41,8 @@ Spruch: Die außerordentliche Revision der Vermieterin wird zurückgewiesen, wei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 9: OGH 1 Ob 156/15w, RS0070232, RS0070229, RS0070240 (§ 30 Abs 2 Z 1 MRG) | `ohne_mahnung_wie_entschieden`, `mit_mahnung_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.KuendigungMahnung
 
 open AustrianLawLean.MRG.Kuendigung

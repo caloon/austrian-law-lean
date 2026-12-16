@@ -67,6 +67,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1459, 1473, 1481, 1482, 1484, 1485 ABGB (§§ 1472, 1480 zitiert), OGH RS0034145, RS0133971 | `personenrecht_unverjaehrbar`, `untersagungsbesitz_beginnt_mit_fuegung`, `beschraenkung_braucht_untersagungsrecht`, `selten_verjaehrt_gdw`, `gesetzliche_frist_geht_vor`, `frist_40_nur_ohne_kuerzere_gesetzliche`, `lesarten_beguenstigte_weichen_nur_bei_gmbh_ab`, `beguenstigt_traeger`
+
 namespace AustrianLawLean.ABGB.VerjaehrungAusnahmen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

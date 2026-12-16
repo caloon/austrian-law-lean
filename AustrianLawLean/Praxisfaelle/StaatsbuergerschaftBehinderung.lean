@@ -41,6 +41,8 @@ Spruch: Der Beschwerdeführer ist im Recht gemäß Art 7 Abs 1 Satz 3 B-VG, nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 17: VfGH E151/2026 (Nachweise nach § 10a StbG bei Behinderung, Art 7 Abs 1 Satz 3 B-VG) | `lvwg_weist_ab`, `verbot_art7_satz3`, `ausnahme_offen_nach_vfgh`
+
 namespace AustrianLawLean.Praxisfaelle.StaatsbuergerschaftBehinderung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -129,6 +129,8 @@ eine Lesart des Modells.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 10, 11, 12, 13 ESAEG, OGH RS0134239 | `gedeckt_le_grenze`, `zwei_institute_nie_weniger`, `aufrechnung_ohne_information_wirkungslos`, `gemeinschaftskonto_gleiche_teile`, `zeitlich_begrenzt_nie_ueber_500000`, `erstattung_le_grenze`
+
 namespace AustrianLawLean.ESAEG.Deckung
 
 open Grundlagen

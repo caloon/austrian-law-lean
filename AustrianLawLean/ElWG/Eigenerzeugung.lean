@@ -165,6 +165,8 @@ und „kleine und mittlere Unternehmen“ sind Parameter (`Mitglied`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 65, 66, 68, 70, 76, 77 ElWG, § 79 EAG: Energiegemeinschaften, PV, Kleinsterzeugung | `eeg_ohne_grossunternehmen`, `ansteuerbarkeit_spaeter_fuer_kleine`, `pflicht_genau_3680`
+
 namespace AustrianLawLean.ElWG.Eigenerzeugung
 
 open AustrianLawLean.Grundlagen.Bauen

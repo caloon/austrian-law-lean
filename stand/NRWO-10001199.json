@@ -1,0 +1,161 @@
+{
+  "gesetzesnummer": "10001199",
+  "normen": [
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40166613",
+      "hash": "sha256:b32dd726eb9b751a0fd7bf6c8c09a0a470a9462fe2c08456ab3077e6cae27b18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean",
+        "AustrianLawLean/BVG/Verfassungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40245532",
+      "hash": "sha256:0a043b63c3a18083fc6bd8e31c5bb37109b36ba6038fe5f0d1f088ec3cc106a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlrecht.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40250866",
+      "hash": "sha256:bfb0943101b81bc3aabf0aeae52ccb03432b38dd8e4bda3e2c282b4612ed9440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12013994",
+      "hash": "sha256:bb4448ce42162b193c54fe9f1e40ac42eb926c5214b73fb7d3c46bedc75a62f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40177088",
+      "hash": "sha256:27d56be35d4dbeb7cf7e5d83d0e291f4d6ee60199bb6b8360b59ba52a41db2de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12013998",
+      "hash": "sha256:44e73ebcbc90b64ceea7fdcff69bdd283bd2ec311e7a0a6bf770f86a3f0596ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40250868",
+      "hash": "sha256:28912a8fd15a98bb90880887cfb20882d461d6348ae59690a2a2ddd2f531511c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40254279",
+      "hash": "sha256:500ff9074f2ca469073c73359c1c5b3fd9e6aa11aebde50c2e3ffe79d6e310b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40137000",
+      "hash": "sha256:508a311b7000a6576108884630feec81258e221b2e9dcdc5cbf5ab65523146b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40250836",
+      "hash": "sha256:ee23bcb614a4385abcecaa2df0a8316506704865256e93c029fcdd288b63f73a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (sinngemäß nach § 7 Abs 1 BPräsWG)"
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "NRWO §100",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §123",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "WI11/2022 (§ 123 NRWO über § 24 Abs 1 BPräsWG; Postlauf und Wochenende)"
+    }
+  ]
+}

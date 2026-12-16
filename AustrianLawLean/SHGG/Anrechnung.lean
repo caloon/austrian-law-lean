@@ -78,6 +78,8 @@ Entscheidung dazu fand die Abfrage nicht. (3) Der Freibetrag bei Erwerbsaufnahme
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 7 SH-GG (Anrechnung, Schonvermögen 600 %, Erwerbsfreibetrag) | `schonvermoegen_freibetrag`, `leistung_antiton`, `befristung_hoechstens_zwoelf`
+
 namespace AustrianLawLean.SHGG.Anrechnung
 
 /-- § 7 Abs 8 Z 3 SHG-G: Schonvermögen, 600 % des Basiswerts (Netto-Ausgleichszulagenrichtsatz für

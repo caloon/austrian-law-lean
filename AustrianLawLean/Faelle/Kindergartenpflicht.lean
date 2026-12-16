@@ -64,6 +64,8 @@ Art. 13 (`NOR40247079`); Schulpflichtgesetz 1985 § 2 (`NOR40197105`), § 24 (`N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.14: Drei Kinder, ein Stichtag, das Pflichtjahr im Kindergarten (NÖ KG 2006, Art. 15a B-VG, SchPflG) | `pflichtjahre_der_drei`, `strafe_lena_und_ben`, `lena_beitrag`
+
 namespace AustrianLawLean.Faelle.Kindergartenpflicht
 
 open AustrianLawLean.Grundlagen NOeKGG NOeKGG.Pflichtjahr NOeKGG.Besuch NOeKGG.Strafe NOeKGG.Anschluss

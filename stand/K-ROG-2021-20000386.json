@@ -1,0 +1,49 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000386",
+  "normen": [
+    {
+      "kurz": "K-ROG 2021",
+      "gesetzesnummer": "20000386",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40015821",
+      "hash": "sha256:5073e32eec76895a7d184766785517b837e4095ea8c07d3dcca1952e7554813b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ROG 2021",
+      "gesetzesnummer": "20000386",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40015837",
+      "hash": "sha256:69f5e8454269ab2043427a63af223cce6a822164f719f9728d104a559e69c4be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Abs 4: Einlösung nach vier Jahren"
+    },
+    {
+      "kurz": "K-ROG 2021",
+      "gesetzesnummer": "20000386",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40015843",
+      "hash": "sha256:18dcc187024f4989071477e171d0597f4d67305baee29efffdf2ece4d7bb815e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

@@ -92,6 +92,8 @@ Rechenbeispiele, keine Rechtsauskunft über die aktuellen Sätze der Gerichte.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 94, 231 ABGB, OGH RS0057284, RS0047424, RS0047447, RS0047565 | `kindesunterhalt_monoton`, `eigene_einkuenfte_mindern`, `anrechnung_hoechstens_eigeneinkommen`, `lehrling_nicht_null`, `ehegattenunterhalt_sinkt_mit_eigenem_einkommen`
+
 namespace AustrianLawLean.ABGB.Unterhalt
 
 /-- Die Parameter der Prozentsatzmethode (Lehre und Praxis der Rechtsprechung): Prozente der

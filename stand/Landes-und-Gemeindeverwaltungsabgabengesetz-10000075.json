@@ -1,0 +1,35 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000075",
+  "normen": [
+    {
+      "kurz": "Landes- und Gemeindeverwaltungsabgabengesetz",
+      "gesetzesnummer": "10000075",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40022449",
+      "hash": "sha256:46404fd7430b3b4d8a5ee9c592dcd65737518351af58ed0719a7e11cdac85e3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landes- und Gemeindeverwaltungsabgabengesetz",
+      "gesetzesnummer": "10000075",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029784",
+      "hash": "sha256:97a16e3bb0ffc0d473566ee4eb0330a9147d4ff7ec5888745f766d098eafc488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

@@ -126,6 +126,8 @@ Nein-Stimmen. (3) Das Größenmerkmal des § 221 Abs 1 UGB (zwei von drei Schwel
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4, 24, 27, 33, 76 GenG, § 1 GenRevG, OGH RS0134481 | `nie_mehr_als_hoechstbetrag`, `ausschluss_nur_einlage`, `zweidrittel_strenger_als_einfach`, `ab_vierzig_arbeitnehmern_jaehrliche_revision`
+
 namespace AustrianLawLean.GenG.Genossenschaft
 
 /-- § 1 Abs 1: Eine Genossenschaft ist eine Personenvereinigung mit Rechtspersönlichkeit von nicht

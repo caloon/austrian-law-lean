@@ -1,0 +1,20 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001124",
+  "normen": [
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LBG40023464",
+      "hash": "sha256:bf17d02e21c2add857ebad674bbacaffb476476e4c0ca8cd2c02df8c9eb02a8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

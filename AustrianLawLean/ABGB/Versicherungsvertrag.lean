@@ -46,6 +46,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1288–1292 ABGB (§§ 2, 33 VersVG zitiert), OGH RS0110936 | `entsteht_gdw`, `gueltig_gdw`, `frist_an_verschiedenen_orten_grenze`, `summe_gebuehrt_gdw`, `lesarten_unterlassen_weichen_nur_bei_entfallener_pflicht`
+
 namespace AustrianLawLean.ABGB.Versicherungsvertrag
 
 /-! ## Entstehen des Versicherungsvertrages (§ 1288 ABGB) -/

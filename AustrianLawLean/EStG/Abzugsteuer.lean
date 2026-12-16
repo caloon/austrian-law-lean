@@ -138,6 +138,8 @@ nach dem Gesetz das ganze Einkommen des Jahres, nicht die einzelne Einkunft, und
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 98 bis 102 EStG 1988, § 24 Abs 2 und 2a KStG (Abzugsteuer bei beschränkter Steuerpflicht: Satz 20 und 27,5 Prozent, Staffel und Körperschaftssatz in den Fällen des Nettoabzugs, Nettoabzug, Haftung, Veranlagung, Abgeltung ab 2028), VwGH Ra 2020/13/0089, Ra 2024/15/0034, Ra 2020/15/0055 | `netto_staffel_monoton`, `netto_staffel_teilt`, `koerperschaft_netto_ab_2024`, `gewinnanteile_zwanzig`, `z67_koerperschaft_wahl`, `uebernommen_nie_weniger`, `ohne_mitteilung_brutto`, `netto_nie_mehr_als_brutto`, `z2_z7_pflicht`, `antrag_nur_bei`, `abgeltung_vor_2028`, `abgeltung_ab_2028`
+
 namespace AustrianLawLean.EStG.Abzugsteuer
 
 open AustrianLawLean.KStG.Koerperschaftsteuer

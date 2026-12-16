@@ -65,6 +65,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18`
+
 namespace AustrianLawLean.WrJSchG
 
 /-- § 3 Z 1: junge Menschen sind unter 18 (Alter in vollendeten Lebensjahren). -/

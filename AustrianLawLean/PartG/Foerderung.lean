@@ -56,6 +56,8 @@ Zur Rechenregel des PartFörG wurde keine Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 5 PartFörG 2012, § 3 PartG (Parteienförderung des Bundes, Europawahl, Kleinparteien, Aussetzung der Valorisierung 2026 bis 2028) | `summe_auszahlungen_le`, `kleinpartei_schwelle`, `europa_auszahlung_le`, `satz_stopp`, `stopp_fassungen_vergleich`
+
 namespace AustrianLawLean.PartG.Foerderung
 
 open AustrianLawLean.Grundlagen

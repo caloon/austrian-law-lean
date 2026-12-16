@@ -72,6 +72,8 @@ Die Erbteilung (RS0012311, RS0012312: Erbteilungsübereinkommen, Erbteilungsklag
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 820, 821, 823, 824 ABGB, OGH RS0012315, RS0000693 | `unbedingte_mehrere_ungeteilte_hand`, `lesarten_820_weichen_ab_gdw`, `innenanteil_nie_mehr_als_schuld`, `teilbar_anteilig`, `gesamthaftung_hoechstens_wert`, `besseres_oder_gleiches_recht_klagbar`, `volle_berechtigung_ganze_erbschaft`, `dritter_redlicher_erwerber_niemandem`
+
 namespace AustrianLawLean.ABGB.ErbenHaftungErbschaftsklage
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

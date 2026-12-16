@@ -59,6 +59,8 @@ Keine belegt. Der Wortlaut des § 104a Abs 5 verlangt keine unlauteren Mittel ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 104, 104a, 104b StGB, OGH RS0129806, RS0133772, RS0129807, RS0131008, RS0129805, RS0092957, RS0116655, RS0091146 | `rahmen_grenzen`, `rahmen_verbrechen`, `beurteile104_ausgaenge`, `ohne_vorsatz_kein_tatbestand104`, `beurteile104a_ausgaenge`, `minderjaehrig_ohne_mittel`
+
 namespace AustrianLawLean.StGB.Menschenhandel
 
 open AustrianLawLean.Grundlagen.Wertung

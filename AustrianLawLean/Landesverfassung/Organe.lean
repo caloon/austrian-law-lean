@@ -107,6 +107,8 @@ gelesen. (2) Vorarlberg: Die Zahl ist nach dem Wortlaut sieben, aber der Landtag
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 101 Abs 3, Art 108 B-VG (nur verwiesen); Landtag und Landesregierung in den neun Landesverfassungen (Zahl der Mitglieder, Rahmen, Wahlmodus: Verhältniswahlrecht oder Wahlgänge), VfGH WI-15/91 | `regierung_min_le_max`, `wien_hat_den_groessten_landtag`, `proporz_nur_wien_noe_ooe`, `regierung_kleiner_als_landtag`, `groessenurteil_drei_ausgaenge`
+
 namespace AustrianLawLean.Landesverfassung.Organe
 
 open Grundlagen

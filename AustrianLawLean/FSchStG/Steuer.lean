@@ -91,6 +91,8 @@ Abfragen `ris.py judikatur "FSchStG" --gericht Vwgh --text` (2 Treffer, beide ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 7 FSchStG 1952 (8 vH vom Versicherungsentgelt, Pauschalanteile ab 2027, Weiterverrechnung bis 4 vH, Erstattung, Toleranz 1 und 5 Prozent; Fassungen bis 2026 und ab 2027), VwGH 97/17/0311 | `steuer_beispiele`, `pauschal_beispiele`, `satz_beide_fassungen`, `pauschal_nur_ab2027`, `erstattung_beispiele`, `steuer_nach_erstattung`, `saeumnis_ab2027_grosszuegiger`, `weiterverrechnung_hoechstens_haelfte`
+
 namespace AustrianLawLean.FSchStG.Steuer
 
 open AustrianLawLean.Grundlagen

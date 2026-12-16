@@ -44,6 +44,8 @@ RIS, 11. Dezember 2026, CC BY 4.0. Wortlaut und Rechtsprechung stehen in den Mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.19 (erfunden, ohne Aktenzahl): Abmeldung vom Religionsunterricht im Streit der Eltern, der 14. Geburtstag, Religionsmündigkeit, Zwang zu einer kirchlichen Handlung | `haupt_ohne_zustimmung`, `variante_zustimmung`, `variante_geschieden`, `variante_geburtstag`, `variante_religionsmuendig`, `kind_grenzen`, `variante_zwang`, `anerkannt_offen`
+
 namespace AustrianLawLean.Faelle.AbmeldungReligionsunterricht
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -181,6 +181,8 @@ des Zuwachses an; der Aufrufer gibt in `Vorhaben.pvNeu` den maßgeblichen Wert a
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 9 bis 16 EAG (Förderfähigkeit, Marktprämie je kWh, Rückvergütung bei großen Anlagen, Referenzwerte, negative Preise, Förderende) | `pv_bis_10kwp_nicht`, `biogas_ueber_250kw_nie`, `grosse_anlage_band`, `auszahlung_mono_aw`, `klein_nie_rueckverguetung`, `ausgesetzteStunden_le`, `schwelle_1mw`
+
 namespace AustrianLawLean.EAG.Marktpraemie
 
 open AustrianLawLean.Grundlagen

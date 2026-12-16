@@ -63,6 +63,8 @@ nicht weiter bestimmt (die Begriffe stehen in § 2 Abs 1 StVO).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9 Abs 2 StVO (Schutzweg, Radfahrerüberfahrt), VwGH Ra 2022/02/0142, 1048/63, 1114/78, 334/73, 92/02/0334, OGH RS0073449 | `pflicht_beispiele`, `verzicht_nur_unmissverstaendlich`, `ausloeser_beispiele`, `geschwindigkeit_grenze`, `kein_ausloeser_kein_anhalten`
+
 namespace AustrianLawLean.StVO.Schutzweg
 
 open AustrianLawLean.Grundlagen.Wertung

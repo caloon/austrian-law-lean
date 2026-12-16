@@ -76,6 +76,8 @@ Unternehmen und Kalendermonat).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460`
+
 namespace AustrianLawLean.KommStG.Kommunalsteuer
 
 open GmbHG.GesellschafterGeschaeftsfuehrer

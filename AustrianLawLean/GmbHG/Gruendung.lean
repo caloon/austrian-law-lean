@@ -88,6 +88,8 @@ ausdefiniert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 6, 6a, 9a, 10 GmbHG | `viertel_und_fuenftausend`, `vereinfacht_nur_fuer_einzelperson`, `zwei_gruenderinnen_notariatsakt`
+
 namespace AustrianLawLean.GmbHG.Gruendung
 
 /-- § 6 Abs 1 GmbHG: Mindeststammkapital, 10 000 Euro in Cent. -/

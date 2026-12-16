@@ -72,6 +72,8 @@ Tag danach. (2) Ob eine Eintragung „wesentlich“ oder ein Umstand „erheblic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 51 ÄrzteG (Kopie, Aufbewahrung, Beweislast), OGH RS0026236, RS0108525 | `erste_kopie_unentgeltlich`, `weitere_kopie_kostenersatz`, `unentgeltlich_frueher_auch`, `vernichtung_erst_nach_fristende`, `umkehr_braucht_alle_drei`, `luecke_in_erheblichem_umstand_kehrt_um`
+
 namespace AustrianLawLean.AerzteG.Dokumentation
 
 open Grundlagen

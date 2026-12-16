@@ -1,0 +1,34 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000948",
+  "normen": [
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40020308",
+      "hash": "sha256:65e1c5baf1971f0be05dc13e2dbb3ad8bc0f8bfbc5ff72ba6aecf3f573978907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40014106",
+      "hash": "sha256:753ae8cb70cd4d34e8615406acf05e77dc802cd88612126e2533df4036a0dd1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
+      ]
+    }
+  ]
+}

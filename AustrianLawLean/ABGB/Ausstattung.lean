@@ -72,6 +72,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1220–1223 ABGB, OGH RS0022278, RS0022296 | `hinlaenglich_grenze`, `pflicht_besteht_nur_wenn`, `genehmigung_lesarten`, `ehe_beendet_lesarten`
+
 namespace AustrianLawLean.ABGB.Ausstattung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

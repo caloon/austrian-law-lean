@@ -220,6 +220,8 @@ materieller Form nach § 2 Eingangssatz), `Gegenstand.bundeskompetenz` (Gesetzge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1–3 UIG, Art 22a B-VG, §§ 1, 13 IFG, VwGH Ra 2022/07/0216, Ra 2019/07/0021, Ro 2017/07/0026, 99/04/0042, Ra 2019/04/0120, Ra 2022/04/0089, Ra 2023/10/0032, Ro 2017/07/0004, Ro 2023/02/0016, Ro 2024/02/0003 | `ohne_bundeskompetenz_nicht_uig`, `boersennotiert_unter_uig_trotz_ifg_ausnahme`, `fuenfzig_prozent_ifg_vs_uig`, `kapitalmehrheit_grenze`, `existenz_vs_inhalt_genehmigung`, `beteiligungskette_ifg_vs_uig`, `beteiligungskette_durchgerechnet_grenze`, `informationspflichtig_bestimmt_bleibt`
+
 namespace AustrianLawLean.UIG.Begriff
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

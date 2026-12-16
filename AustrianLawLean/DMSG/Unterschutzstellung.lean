@@ -103,6 +103,8 @@ Annahme für alle Befunde: Bedeutung (§ 1 Abs 1), Beitrag zum Kulturgutbestand 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 2a, 3 DMSG, VwGH Ra 2023/09/0125 | `privat_ohne_bescheid_ungeschuetzt`, `bescheid_geht_vor`, `wirtschaftlichkeit_unbeachtlich`
+
 namespace AustrianLawLean.DMSG.Unterschutzstellung
 
 /-- Ergebnis der Einordnung nach §§ 1 bis 3. `nichtGeschuetzt` heißt: derzeit nicht unter Schutz; es ist

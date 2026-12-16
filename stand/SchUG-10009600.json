@@ -1,0 +1,244 @@
+{
+  "gesetzesnummer": "10009600",
+  "normen": [
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40275506",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean"
+      ],
+      "bekannt": [
+        "NOR40281988"
+      ],
+      "notiz": "NOR40281988 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 1 (zulässige Hilfsmittel bekanntgeben) und Abs 4 (mitgeführte Hilfsmittel beenden die Leistungsfeststellung) ergänzt, nicht modelliert; zitierter Abs 2 wörtlich gleich."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40244994",
+      "hash": "sha256:07bde1368db6a28920f560bb87030afb353ba86705392c20b0b9d38b7e2511af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40247612",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ],
+      "bekannt": [
+        "NOR40281989"
+      ],
+      "notiz": "NOR40281989 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 2 (bei lehrgangsmäßigen Berufsschulen eine Woche statt zwei Wochen Verständigung) geändert, nicht modelliert; zitierter Abs 6 wörtlich gleich."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40275507",
+      "hash": "sha256:33750a71152167a2dcf678dc9a7bd0a5be850ecc6c9cf0d95188eb4cb5ef76b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40281990",
+      "hash": "sha256:b8d10c7172f2ed2932d7439fae9a812dbc4bb108af1de128c630b28932cff1fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean"
+      ],
+      "notiz": "geltend seit 3. Dezember 2026 (BGBl. I Nr. 105/2026, § 82 Abs 31 Z 1): Abs 1a Satz 2 „zwei Pflichtgegenständen“ statt „einem Pflichtgegenstand“ (Wiederholungsprüfung in der letzten Stufe von Schulen mit abschließender Prüfung), nicht modelliert; zitierte Abs 1, Abs 1a Satz 1 und Abs 1d unverändert."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40275512",
+      "hash": "sha256:5939135cfd116160bad6a6635d6949afe8de998b040a7751644d93a6a0dab268",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40245004",
+      "hash": "sha256:84e3992aae9f241ff3c5c20403f5efe3de3a2e81211bc27555c726cadc102647",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Aufsteigen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40245011",
+      "dateien": [
+        "AustrianLawLean/SchUG/Fernbleiben.lean",
+        "AustrianLawLean/Aenderungen.lean"
+      ],
+      "bekannt": [
+        "NOR40282000"
+      ],
+      "notiz": "NOR40282000 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 5 Satz 1 geändert (freiwilliges zehntes oder elftes Schuljahr an einer allgemeinbildenden Pflichtschule dazu, Mitteilung nur mit Angabe einer Rechtfertigung); im Modell als Fassung.ab2027, abgemeldetFassung, abgemeldetAm (Änderungstest 19). Abs 1 bis 4, 6, 7 wörtlich gleich, keine Übergangsbestimmung."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40264633",
+      "hash": "sha256:0e508b70b95ae4cfbcbc556eb95f9da904bbbcd39b960b6a4c0b28eeaad89f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40256599",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ],
+      "bekannt": [
+        "NOR40282002"
+      ],
+      "notiz": "NOR40282002 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 7a („erster Instanz“ zweimal und „wegen vorgetäuschter Leistungen“ entfallen), nicht modelliert; zitierte Absätze wörtlich gleich."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40282004",
+      "hash": "sha256:1d83a461282d77fc642048480f9a23110b88381afab4a5aa69ea7dfe1ec24d08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
+        "AustrianLawLean/SchUG/Fernbleiben.lean",
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "Abs 29 Z 1 (§ 43a samt Überschrift, „der ab Beginn des Schuljahres 2026/27 anzuwenden ist“ (Zusatz durch BGBl. I Nr. 76/2026), und § 80b sowie § 44 Abs 5 bis 9, § 47 Abs 2, §§ 48, 49, § 58 Abs 2, § 61 Abs 2 Z 1 und 2, § 73 Abs 3a treten mit 1. September 2026 in Kraft; modelliert nur § 43a und § 80b, SchUG/Kopftuchverbot.lean) und Abs 31 (Inkrafttreten der Änderungen durch BGBl. I Nr. 105/2026: Z 1 mit Ablauf des Tages der Kundmachung, Z 3 mit 1. September 2027, u. a. § 45 Abs 5)"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40136221",
+      "hash": "sha256:268559ebd34d7fa5172e4715efc6f9fff03695e48d201d7b08b012e65d947055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean"
+      ],
+      "notiz": "nur Abs 1 (Geltungsbereich: öffentliche Schulen und Schulen mit Öffentlichkeitsrecht)"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40273735",
+      "hash": "sha256:37e73c3ebc48c0b456c040d267c1883d1accf090db8f13f70480977af62b5e95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean"
+      ],
+      "notiz": "Kopftuchverbot für Schülerinnen bis zur Vollendung des 14. Lebensjahrs (Abs 1 bis 4 vollständig), BGBl. I Nr. 117/2025, in Kraft 1. 9. 2026, anzuwenden ab Beginn des Schuljahres 2026/27; Verfassungsmäßigkeit offen, der VfGH hat sie nicht geprüft (G76/2026 ua: Zurückweisung); der frühere § 43a (BGBl. I Nr. 54/2019) wurde mit G4/2020 aufgehoben (andere Fassung)"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40273727",
+      "hash": "sha256:8a432f126f750d54485dbd1398aaabad3582581b75923415f8f1eab86bff592e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "nur Abs 1, Begriffsbestimmung „dislozierter Unterricht“ (Unterricht außerhalb einer für schulische Zwecke gewidmeten Liegenschaft); Abs 5 bis 9 (BGBl. I Nr. 117/2025) nicht modelliert"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "80b",
+      "dokumentnummer": "NOR40273736",
+      "hash": "sha256:25f11cf0440c17f99dfce244b946eddb18fb6d7d8510396c4ab793671e502135",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean"
+      ],
+      "notiz": "Strafbestimmungen: Abs 1 (150 € bis 800 €, Ersatzfreiheitsstrafe bis zu zwei Wochen), Abs 2 Z 3 und Z 4 (Erziehungsberechtigte); Z 1 und Z 2 (§ 44) nicht modelliert; in Kraft 1. 9. 2026"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SchUG 1986 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    }
+  ]
+}

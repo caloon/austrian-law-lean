@@ -101,6 +101,8 @@ modelliert. Beträge in Cent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 8, 10 NÖ Hundehaltegesetz | `listenhund_braucht_beides`, `maulkorb_und_leine_genuegen`, `verfall_nur_bei_hoechststrafe_10000`, `listenhund_verstoss_hoeher_bestraft`
+
 namespace AustrianLawLean.NOeHHG.Fuehren
 
 /-- § 4 Abs 8: Mindestversicherungssumme in Cent (725 000 Euro) pro Hund. -/

@@ -158,6 +158,8 @@ nach Wegfall der Gefahr“ sind ganze Monate; mit dem dritten Monat ist das Nott
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 577 bis 580, 583, 584, 587 bis 591 ABGB, OGH RS0132171, RS0012464, RS0133647 | `erster_gueltig_iff`, `dritter_zeuge_unfaehig_macht_ungueltig`, `zeugen_auf_losem_blatt_ungueltig`, `nottestament_verfaellt_nach_drei_monaten`, `formgueltig_reicht_nicht_fuer_minderjaehrige`
+
 namespace AustrianLawLean.ABGB.TestamentForm
 
 open Geschaeftsfaehigkeit

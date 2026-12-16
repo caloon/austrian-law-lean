@@ -80,6 +80,8 @@ prüft Weisungen eines Fluglotsen, nicht die Organe des öffentlichen Sicherheit
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24j Abs 1, 2, 2a, 10, 24m, 171, 173 LFG (UAS-Gebiete, U-Space, Modellflugplätze, Sicherheitszonen, Verbot durch Sicherheitsorgane) | `gebiet_je_zweck`, `keine_gebiete_vor_oktober_2026`, `modellflugplatz_nur_mit_genehmigung`, `uspace_informationsdienst`, `sicherheitszone_beispiele`, `militaer_nur_im_reservierten_luftraum`, `ein_regelbeispiel_genuegt`
+
 namespace AustrianLawLean.LFG.Gebiete
 
 open AustrianLawLean.Grundlagen (Datum)

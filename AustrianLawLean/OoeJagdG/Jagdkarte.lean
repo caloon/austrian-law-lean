@@ -131,6 +131,8 @@ Analogie). „Vier Wochen“ sind 28 Tage mit Ausstellungstag als Tag 0 (Lesart)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30 bis 33, 35 Oö. Jagdgesetz 2024 | `unter_sechzehn_nie`, `waffenverbot_verweigert_immer`, `sonstige_verurteilung_nur_bei_zweifel`, `strafregister_sperrt_trotz_abs5`, `minderjaehrig_nur_begleitet`
+
 namespace AustrianLawLean.OoeJagdG.Jagdkarte
 
 open Grundlagen

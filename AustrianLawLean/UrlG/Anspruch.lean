@@ -129,6 +129,8 @@ Bruchteile von Urlaubstagen gerundet werden, regelt § 2 nicht und ist nicht mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 bis 5 UrlG, OGH RS0134421, RS0077520, RS0077515 | `ausmass_nur_30_oder_36`, `anrechnung_hoechstens_84_ohne_hochschule`, `drei_teile_nie`, `verjaehrt_nach_para4`, `karenz_verlaengert_die_frist`
+
 namespace AustrianLawLean.UrlG.Anspruch
 
 open AngG.Arbeitsvertrag

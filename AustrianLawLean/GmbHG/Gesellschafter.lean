@@ -103,6 +103,8 @@ zustande.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 34, 35, 36, 39, 50, 76, 82 GmbHG, OGH RS0060256, RS0115336 | `schriftlich_strenger`, `sperre_ist_nichtannahme`, `dreiviertel_sperrminoritaet`, `abtretung_nur_mit_notariatsakt`
+
 namespace AustrianLawLean.GmbHG.Gesellschafter
 
 open Gruendung

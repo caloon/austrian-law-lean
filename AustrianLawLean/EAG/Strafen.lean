@@ -56,6 +56,8 @@ gelesen (außer § 82, siehe `Herkunftsnachweis`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 98 EAG (Verwaltungsstrafen, Mahnung vor Registrierungsstrafe) | `hoechststrafe_hoechstens_75000_euro`, `registrierung_ohne_mahnung_straflos`, `strengere_strafe_geht_vor`
+
 namespace AustrianLawLean.EAG.Strafen
 
 /-- Die Pflichtverletzungen, die § 98 mit Strafe bedroht. -/

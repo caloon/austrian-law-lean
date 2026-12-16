@@ -1,0 +1,101 @@
+{
+  "gesetzesnummer": "10010907",
+  "normen": [
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279770",
+      "hash": "sha256:af29dec1e81fd843e854e143af804f2db776e04742c3d336bb715543dd22d3b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Jugendliche.lean"
+      ],
+      "notiz": "nur Z 1e zitiert"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR40279792",
+      "hash": "sha256:53b92d636f5f73801fae20893b5877dccb55c9fd5ef637161373df026c52252d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Jugendliche.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279784",
+      "hash": "sha256:ce44e53918f1e390f6c31e1dd3905e6efd1001d1ddb1feef0dd6b1e96e8461d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40279785",
+      "hash": "sha256:fabd44ebe361b2598664217e568ae810ff8472e2194b74f3738a136f3e545186",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40279786",
+      "hash": "sha256:983ab27ea0471352a2ee8e7351e3705f9f4dc578a7afe349b50061b45d301177",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40279787",
+      "hash": "sha256:4e1a984b078471b1dfb05498c3587089b9367d34b9d50d27c982944b9251fbbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean",
+        "AustrianLawLean/TNRSG/Jugendliche.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1 Z 7, Abs 5, Abs 6 zitiert; Anm. 1: Novellenanweisung zu Abs 3 nicht eingearbeitet"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TNRSG 1995 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ]
+    }
+  ]
+}

@@ -55,6 +55,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht`
+
 namespace AustrianLawLean.Altersgrenzen
 
 /-- Ausgewählte Rechtsstellungen und Altersstufen des österreichischen Bundesrechts. -/

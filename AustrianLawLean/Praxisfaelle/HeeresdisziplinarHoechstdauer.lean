@@ -42,6 +42,8 @@ den elf Anlassfällen (Anhaltung bis 24 Stunden) halten beide Regeln (`anlassfae
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 19: VfGH G155/91 (Höchstdauer der Disziplinarhaft nach dem Heeresdisziplinargesetz, Art 4 Abs 5 PersFrBVG), Gegenprobe mit der neuen Regel | `hdg_regel_zu_weit`, `anlassfaelle_halten_beide`, `neue_regel_wie_abs5`
+
 namespace AustrianLawLean.Praxisfaelle.HeeresdisziplinarHoechstdauer
 
 open AustrianLawLean.PersFrBVG.Festnahme

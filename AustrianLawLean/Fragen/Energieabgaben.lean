@@ -10,6 +10,8 @@ Beispielfragen an die Module `ElAbgG.Abgabe`, `ErdgasAbgG.Abgabe`, `KohleAbgG.Ab
 gelten im Modell (siehe Dateikopf der Module); Stand: geltende Fassung vom 7. Dezember 2026. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: ElAbgG, ErdgasAbgG, KohleAbgG, EnAbgVergG: fünf Fragen (Strom und Gas im Haushalt, Eigenerzeugung, Kohle je Tonne, Vergütung im Hotel) | `frage_strom_haushalt`, `frage_gas_haushalt`, `frage_eigenerzeugung`, `frage_kohle_tonne`, `frage_hotel_verguetung`
+
 namespace AustrianLawLean.Fragen.Energieabgaben
 
 open Energieabgaben.Gemeinsam

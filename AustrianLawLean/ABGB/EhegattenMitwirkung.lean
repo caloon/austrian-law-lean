@@ -56,6 +56,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 98–100 ABGB, OGH RS0009590, RS0009585, RS0120262, RS0009621 | `anspruch98_ohne_gewinn_nein`, `lesarten98_weichen_nur_ab`, `verwertbar99_hoechstens_anspruch`, `abgeltung100_dienstverhaeltnis`
+
 namespace AustrianLawLean.ABGB.EhegattenMitwirkung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

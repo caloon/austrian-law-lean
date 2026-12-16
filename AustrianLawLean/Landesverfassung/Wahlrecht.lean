@@ -85,6 +85,8 @@ sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 95 Abs 2, Art 26 B-VG; Wahlalter (16 und 18) und Wahlperiode in den Landesverfassungen (Kärnten, Niederösterreich und Wien: nicht im Verfassungstext) | `aktiv_ist_16_wo_geregelt`, `passiv_ist_18_wo_geregelt`, `tabelle_erfuellt_art_95`, `nationalrat_dann_landtag`, `nur_ooe_sechs_jahre`, `urteil_drei_ausgaenge`
+
 namespace AustrianLawLean.Landesverfassung.Wahlrecht
 
 open Grundlagen

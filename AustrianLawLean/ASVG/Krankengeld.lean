@@ -124,6 +124,8 @@ modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 138, 139, 141, 143 ASVG, OGH RS0083975, RS0106773 | `efzg_voll_ruht_ganz`, `efzg_halb_ruht_haelfte`, `krankengeld_antiton_in_fortzahlung`, `krankengeld_nach_ende_der_fortzahlung`
+
 namespace AustrianLawLean.ASVG.Krankengeld
 
 open EFZG.Krankenstand (Anspruch Krankenstand anspruchInWoche)

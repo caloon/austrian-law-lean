@@ -63,6 +63,8 @@ Wie in `StVO/HaltenParken.lean`; die Grenzen messen alle den Abstand des nächst
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23, 24 StVO, § 2 Abs 1 Z 26–28 (Ergänzung zu `StVO/HaltenParken.lean`; keine eigene Rechtsprechung) | `art_halten_gdw`, `kreuzung_gdw`, `schutzweg_ohne_licht`, `haltestelle_betrieb`, `gegenverkehr_gdw`, `fuss_ja_gdw`, `gehsteig_gewicht`
+
 namespace AustrianLawLean.StVO.HaltenParken
 
 open AustrianLawLean.Grundlagen.Wertung

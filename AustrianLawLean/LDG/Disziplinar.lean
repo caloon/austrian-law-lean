@@ -90,6 +90,8 @@ Abgefragt: `ris.py judikatur "LDG 1984 §72" --gericht Vwgh --text` (27 Treffer,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 70, 72, 123 Abs 99 LDG (Strafrahmen, Monatsbezug, Verjährung, Übergang 2025), VwGH Ra 2024/09/0028, Ra 2025/09/0091 | `geldleistung_neu_wie_bdg`, `strafrahmen_grenzen`, `luecke_nur_in_alter_fassung`, `monatsbezug_fassungen`, `ab_2025_wie_bdg`, `verjaehrung_gate`, `verjaehrung_beispiele`
+
 namespace AustrianLawLean.LDG.Disziplinar
 
 open Grundlagen

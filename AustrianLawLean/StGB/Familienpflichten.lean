@@ -63,6 +63,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 198, 199, 200 StGB (Lesarten von Abs 3, Zahlung, Rahmen), OGH RS0095108, RS0091317, RS0106661, RS0153186, RS0128941, RS0091802, RS0127231 | `beispiele198`, `zahlung198`, `lesarten_unterscheiden_sich`, `lesarten_gleich_ohne_qualifikation`
+
 namespace AustrianLawLean.StGB.Familienpflichten
 
 open AustrianLawLean.Grundlagen.Wertung

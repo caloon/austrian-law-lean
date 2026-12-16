@@ -73,6 +73,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10–13 ABGB, OGH RS0008920, RS0008923, RS0110582, RS0109027 | `gewohnheit_verweis_genuegt`, `gegenteiliger_gerichtsgebrauch_nein`, `geregelter_bereich_nein`, `lesarten_gewohnheit_weichen_ab_gdw`, `wortlaut_bindet_nie`, `euGH_bindet`, `fallrecht_bindet_gdw_nicht_besser`, `lesarten_bindung_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.EinleitungRechtsquellen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

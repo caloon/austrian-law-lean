@@ -52,6 +52,8 @@ Abgefragt: `python3 tools/ris.py judikatur "KSchG §9" --gericht Justiz --text` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 VGG, § 9 KSchG (zwingendes Recht; Zeitpunkt der Vereinbarung), OGH RS0122042, RS0134610 | `vgg_strenger_als_kschg`, `nach_verstaendigung_wirksam`, `ohne_nachteil_wirksam`, `warenkauf_vor_verstaendigung_unwirksam`
+
 namespace AustrianLawLean.VGG.Zwingend
 
 open Geltungsbereich (Anwendung)

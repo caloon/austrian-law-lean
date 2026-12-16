@@ -150,6 +150,8 @@ Wertungen (`liegtVor_mono`, `liegtVor_bestimmt_bleibt`, `wichtigerGrund_mono`,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30, 33 MRG (Kündigungsgründe, Verfahren), OGH RS0042773, RS0107946 | `eigenbedarf_z8_erst_nach_zehn_jahren`, `miteigentuemer_unter_haelfte_kein_eigenbedarf`, `zahlung_hebt_zinsrueckstandskuendigung_auf`, `nur_angefuehrte_gruende_tragen`, `liegtVor_bestimmt_bleibt`, `wichtigerGrund_bestimmt_bleibt`, `ausgang_bestimmt_bleibt` (verbleibende Tatsachen-Voreinstellungen: `MRG.Kuendigung.Eigenbedarf.mindestensHaelfteEigentum` `true`, `MRG.Kuendigung.Eigenbedarf.person` `.vermieterSelbst` und `MRG.Kuendigung.Eigenbedarf.jahreSeitErwerbUnterLebenden` `none` = permissiv für Vermieter; `MRG.Kuendigung.Eigenbedarf.eigentumswohnungNachBegruendung`, `MRG.Kuendigung.Eigenbedarf.ersatzWirdBeschafft`, `MRG.Kuendigung.Lage.mahnungNachFaelligkeit`, `MRG.Kuendigung.Lage.ganzWeitergegeben`, `MRG.Kuendigung.Lage.mieterVerstorben` `false` sowie `MRG.Kuendigung.Lage.weitere` `[]` = streng gegen Vermieter; `MRG.Kuendigung.Lage.abwesendKurUnterrichtBeruf` `false` = streng gegen Mieter)
+
 namespace AustrianLawLean.MRG.Kuendigung
 
 /-- Die 16 Kündigungsgründe des § 30 Abs 2 MRG (Z 1 bis 16). -/

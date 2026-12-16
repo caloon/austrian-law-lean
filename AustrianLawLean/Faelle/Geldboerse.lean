@@ -96,6 +96,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.13: §§ 388 bis 395 und §§ 1486, 1497, 1501, 1502 ABGB | `finderlohn_boerse`, `eigentum_boerse`, `ingo_verjaehrt`, `variante_f`, `variante_j`
+
 namespace AustrianLawLean.Faelle.Geldboerse
 
 open ABGB.Fund ABGB.Verjaehrung AVG.Fristen

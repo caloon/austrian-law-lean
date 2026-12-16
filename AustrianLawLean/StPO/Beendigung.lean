@@ -123,6 +123,8 @@ Z 2 bis 7, Abs 4 Z 2, 3) und die Zuständigkeit des Bezirksgerichts (§ 30) sind
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 31, 190, 191, 284, 294, 463, 466, 467, 489 StPO, OGH RS0124922, RS0099992 | `diversion_nur_ohne_einstellung`, `einstellung192_vor_diversion`, `geringfuegig_nie_ueber_3_jahren`, `berufung_frist_gleich`, `nichtigkeitsbeschwerde_nur_kollegialgericht`, `ausfuehrungsfrist_mindestens_28_tage`
+
 namespace AustrianLawLean.StPO.Beendigung
 
 open StGB.AllgemeinerTeil Diversion

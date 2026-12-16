@@ -1,0 +1,76 @@
+{
+  "gesetzesnummer": "10000465",
+  "normen": [
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016884",
+      "hash": "sha256:39e6bb00ad21ef6645452566a758e5bc0e57866a09f4b36e44f2e62fe834692c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Verbot der Freiheitsentziehung wegen Vertragsschuld"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000467",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Gesetzesübersicht; Verfassungsbestimmung"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016887",
+      "hash": "sha256:65024f65d9fbcd51416392353365c11e6ab878597994ab006f4d129e7732c751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "Verbot der Kollektivausweisung"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016885",
+      "hash": "sha256:c09af0347481e43666ae2c9fabff8262de56d7295a6bcbc1a4a39e99e32c679e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Freizügigkeit, Abs 1 bis 4; ordre public als eigenes Ziel; Abs 4 nur für Rechte nach Abs 1"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016886",
+      "hash": "sha256:46dc3ea3323430ef290e11c56d59f36b07ef5aca6f8749e68b06cb747e847ecd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Verbot der Ausweisung eigener Staatsangehöriger, Einreiserecht; Vorbehalt Österreichs nur zu Art 3 (§ 0)"
+    }
+  ]
+}

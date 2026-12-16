@@ -43,6 +43,8 @@ Abgefragt (10. 12. 2026): `ris.py judikatur "BBezG §12"` und `"BBezG §13"` bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13, 15 BBezG (Pensionsversicherungsbeitrag nach Geburtsjahr, Anrechnungsbetrag des Bundes, Pensionskassenbeitrag) | `satz_beispiele`, `satz_monoton`, `satz_grenzen`, `beitrag_beispiele`, `anrechnung_aelter_hoeher`, `beitrag_hoechstens_grundlage`, `kuerzung_gleich_beitrag`
+
 namespace AustrianLawLean.BezugeG.Pensionsbeitrag
 
 open Pyramide (rundeZehn)

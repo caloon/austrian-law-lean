@@ -95,6 +95,8 @@ Einordnung `ausnahmeOffen`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 PRG (erheblicher Anteil und wesentliches Merkmal als Wertung, Einordnung mit Offen-Ausgang `ausnahmeOffen`) | `pauschalreise_braucht_zwei_arten`, `pauschalreise_nicht_verbunden`, `vermutung_erheblich_ab_25`, `einordnung_wie_bisher`, `einordnung_monoton`, `einordnung_exakt`, `einordnung_offen_beispiele`
+
 namespace AustrianLawLean.PRG.Begriff
 
 /-- Art der Reiseleistung (§ 2 Abs 1 Z 1 bis 4 PRG). -/

@@ -66,6 +66,8 @@ RS0075752.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Verschollen auf der Skitour (TEG, § 536 ABGB, EheG) | `fall_zulaessigkeit`, `fall_todestag_haengt_an_wertung`, `fall_auftauchen`, `fall_ehen`
+
 namespace AustrianLawLean.Faelle.Verschollen
 
 open AustrianLawLean.Grundlagen

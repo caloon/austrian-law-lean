@@ -58,6 +58,8 @@ begehrten 35.000 Euro tatsächlich zugesprochen wurde (das Modell liefert den An
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 8: OGH 2 Ob 166/20f, RS0133335 (unbefristete Hinzurechnung, Fehlbetrag nach § 789 ABGB) | `enkel_wie_entschieden`, `enkel_gegenstueck`
+
 namespace AustrianLawLean.Praxisfaelle.PflichtteilSchenkung1
 
 open AustrianLawLean.ABGB.Schenkungsanrechnung

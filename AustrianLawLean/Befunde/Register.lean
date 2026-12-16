@@ -19,13 +19,15 @@ import AustrianLawLean.ABGB.MuendelsichereLiegenschaften
 import AustrianLawLean.ABGB.UnechterBesitz
 import AustrianLawLean.ABGB.Uferbefestigung
 import AustrianLawLean.ABGB.ErsitzungDreissigJahre
+import AustrianLawLean.ABGB.BessererKaeufer
+import AustrianLawLean.KSchG.Heimvertrag
 
 /-!
 # Register der Befunde: bestehende Befunde der Bibliothek als Aussagen einer Befundart
 
 Dieses Modul ist wie die Dateien unter `Fragen/` eine Anwendung: Es importiert Module, ändert keines und definiert keine Rechtsregel. Zu jedem Eintrag steht ein Satz in der Form der
 jeweiligen Art aus `Grundlagen.Befund`, **bewiesen aus den Sätzen des Moduls, das den Befund trägt** (nicht neu gerechnet, wo das Modul schon einen Satz hat), und ein `Befund.Eintrag`
-(Art, Titel, Normen mit Dokumentnummer, Modul, Name des belegenden Satzes, Meldung von Offenes Recht). Die Liste `register` hat einundzwanzig Einträge. Dass ein Eintrag „formal belegt“ ist, heißt wörtlich:
+(Art, Titel, Normen mit Dokumentnummer, Modul, Name des belegenden Satzes, Meldung von Offenes Recht). Die Liste `register` hat dreiundzwanzig Einträge. Dass ein Eintrag „formal belegt“ ist, heißt wörtlich:
 `belegte` enthält ihn zusammen mit dem Beweis seiner Aussage (`Grundlagen.Befund.BelegterEintrag`, `register_belegt`).
 
 Dieses Modul zitiert keine Norm im Wortlaut; die Wortlaute stehen in den Köpfen der genannten Module (jeweils mit Dokumentnummer, hier in den Einträgen). Rechtsprechung: siehe dort.
@@ -53,13 +55,15 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 | Mehrdeutigkeit | ABGB § 345: Eindringen, heimliches Einschleichen, Verwandeln | `befund_abgb345` | `ABGB.UnechterBesitz.lesarten_weichen_ab_gdw` | Befund 11 |
 | Mehrdeutigkeit | ABGB § 413: „Überhaupt“ und die Uferbefestigung (entschieden) | `befund_abgb413` | `ABGB.Uferbefestigung.lesarten_weichen_ab_gdw` | Befund 12 |
 | Mehrdeutigkeit | ABGB § 1468: „und“ und „oder wenn“ der dreißigjährigen Ersitzung | `befund_abgb1468` | `ABGB.ErsitzungDreissigJahre.lesarten_weichen_ab_gdw` | Befund 13 |
+| Mehrdeutigkeit | ABGB § 1084 Satz 2: „bey dem Kaufe auf die Probe angenommene Zeitraum“ seit der Neufassung des § 1082 | `befund_abgb1084` | `ABGB.BessererKaeufer.lesarten_zeit_weichen_ab_gdw` | Befund 14 |
+| Mehrdeutigkeit | KSchG § 27g Abs 1: Kaution bei Sozialhilfe, 300 Euro anstelle oder zusätzlich zum Monatsentgelt | `befund_kschg27g` | `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw` | Befund 15 |
 | Widerspruch (zwischen Kollisionsregeln, je für sich angewandt) | Kollisionsregeln (lex posterior, lex specialis, lex superior) | `befund_kollisionsregeln` | `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` | nein |
 | Toter Verweis (teilweise) | EPG § 19 Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3 | `befund_epg_verweis` | `EPG.Begruendung.fassung_nach_begruendung` | nein |
 | Schwellenfehler | WerbeAbgG: Freigrenze 10 000 Euro, Sprung bei der Abgabe | `befund_werbeabgabe` | `WerbeAbgG.Abgabe.sprung_an_der_grenze` | nein |
 | Lücke | WTBG § 127 Abs 3: genau 25 000 Euro | `befund_wtbg_luecke` | `WTBG.Disziplinar.ersatz_luecke_25000` | nein |
 | Leerlauf | BezG § 26 Abs 3 Z 2: Untergrenze 48 %, ohne Kürzung nie wirksam | `befund_bezg_untergrenze` | `BezugeG.Ruhebezug.untergrenze_ohne_wirkung` | nein |
 
-„Offenes Recht: Befund 1 bis 13“ sind die dreizehn Befunde, die die Plattform bis 14. 12. 2026 unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/13`); alle dreizehn sind Mehrdeutigkeiten. Die ersten acht: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
+„Offenes Recht: Befund 1 bis 15“ sind die fünfzehn Befunde, die die Plattform bis 14. 12. 2026 unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1 bis `…/15`); alle fünfzehn sind Mehrdeutigkeiten. Die ersten acht: drei zur Kalenderrechnung (eine Frist in § 3 KSchG, zwei Zustellzeitpunkte in
 § 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: „eine Zustellfiktion, keine Frist“), fünf weitere (§ 13 ZustG: wer Empfänger ist; § 19 Abs 3 StGB: Rundung; § 73 Abs 3 AVG: Einlangenstag; § 33 Abs 2 StGB: Reichweite von „vorsätzliche“; § 25 ZustG: Tag der Zustellung).
 Die Zuordnung ist nachgesehen (Befund 1 bis 3 über die öffentliche API am 10. 12. 2026, Befund 4 bis 8 anhand der Rohdaten vom 14. 12. 2026). Bei Befund 3 nimmt Offenes Recht als zweite Lesart § 903 ABGB, nicht § 33 AVG; im Ergebnis ist das hier die Lesart `sonntagFeiertag`
 (siehe `ZustG.Uebersendung`), deshalb belegt `befund_zustg10` beide Abweichungen.
@@ -68,13 +72,15 @@ Unser Befund zu § 26 ZustG steht seit 5. 12. 2026 im Modul (Issue 5), der zu §
 Zu Befund 9 bis 13 (`StGB.Bewaehrungshilfe`, `ABGB.MuendelsichereLiegenschaften`, `ABGB.UnechterBesitz`, `ABGB.Uferbefestigung`, `ABGB.ErsitzungDreissigJahre`) gilt dasselbe: eigene Prüfung am Gesetzestext, an der Rechtsprechung und an den Materialien.
 Befund 9 (OGH 11 Os 154/17g) und Befund 12 (OGH 1 Ob 31/79 mit § 41 Abs 3 WRG) sind durch Rechtsprechung geklärt: Der Eintrag belegt die Lesartendifferenz, die Entscheidung steht im Modul. Bei Befund 10 spricht die Vorgängerfassung (bis 30. 6. 2001 „und“)
 für die kumulative Lesart, bei 11 und 13 ist eine Lesart besser gestützt, aber ohne Entscheidung zur Satzstruktur.
+Zu Befund 14 und 15 (`ABGB.BessererKaeufer`, `KSchG.Heimvertrag`) gilt dasselbe, beide sind im Wortlaut offen und ohne Entscheidung: Bei Befund 14 sagen die Materialien zum HaRÄG nichts zu § 1084 (der Verweis wurde nicht angepasst, die Vermutung läuft nach Lesart B leer);
+bei Befund 15 stützen die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) Lesart B etwas besser, äußern sich aber nicht zum Entgelt unter 300 Euro. Die Lesarten unterscheiden sich in beiden Fällen nur in einem engen Bereich.
 
 ## Befunde
 
-* **Sechzehn von einundzwanzig Einträgen sind Mehrdeutigkeiten** (`register_arten`): sieben betreffen Fristen, Stichtage, Werktage und Zustelltage, eine die Reihenfolge zweier Rechenschritte (BezG), eine die Rundung (StGB § 19), eine die Reichweite eines Beiworts (StGB § 33),
-  eine die Person des Adressaten (ZustG § 13) und fünf die Bedeutung von „oder“, „und“ und der Aufzählung (StGB § 50, ABGB § 219, § 345, § 413, § 1468). Alle dreizehn Meldungen von Offenes Recht sind Mehrdeutigkeiten.
+* **Achtzehn von dreiundzwanzig Einträgen sind Mehrdeutigkeiten** (`register_arten`): sieben betreffen Fristen, Stichtage, Werktage und Zustelltage, eine die Reihenfolge zweier Rechenschritte (BezG), eine die Rundung (StGB § 19), eine die Reichweite eines Beiworts (StGB § 33),
+  eine die Person des Adressaten (ZustG § 13), fünf die Bedeutung von „oder“, „und“ und der Aufzählung (StGB § 50, ABGB § 219, § 345, § 413, § 1468), eine den Zeitraum einer Vermutung nach geänderter Verweisung (ABGB § 1084) und eine, ob ein Betrag an die Stelle einer Grenze tritt oder zu ihr hinzukommt (KSchG § 27g). Alle fünfzehn Meldungen von Offenes Recht sind Mehrdeutigkeiten.
 * **Die Sätze der Register stützen sich auf Sätze der Module** (`register_belegt`): Es gibt keinen Eintrag ohne Beweis, weil `BelegterEintrag` den Beweis als Feld trägt.
-* **Dreizehn Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`).
+* **Fünfzehn Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`).
 * **Zu Redundanz und Zirkelverweis gibt es keinen Eintrag:** Im Lesestand fand sich kein Modulsatz in dieser Form (`VoBG.Eintragung.laender_alternative_ueberfluessig` ist eine Redundanz nur unter Annahmen über die Zahlen, kein Satz
   über das geltende Recht). Das heißt nicht, dass es keinen Befund dieser Art gibt.
 
@@ -87,6 +93,8 @@ für die kumulative Lesart, bei 11 und 13 ist eine Lesart besser gestützt, aber
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: Register: einundzwanzig Befunde der Bibliothek als Aussagen einer Befundart, mit Beweis aus den Modulsätzen | `register`, `register_belegt`, `register_arten`, `befund_vignette`, `befund_kschg3`, `befund_zustg26`, `befund_zustg10`, `befund_kollisionsregeln`, `befund_epg_verweis`, `befund_werbeabgabe`, `befund_zustg13`, `befund_stgb19`, `befund_avg73`, `befund_stgb33`, `befund_zustg25`, `befund_stgb50`, `befund_abgb219`, `befund_abgb345`, `befund_abgb413`, `befund_abgb1468`
 
 namespace AustrianLawLean.Befunde.Register
 
@@ -245,6 +253,20 @@ theorem befund_abgb1468 :
     Mehrdeutigkeit (fun s : ABGB.ErsitzungDreissigJahre.Lage => ABGB.ErsitzungDreissigJahre.frist .zweiAlternativen s)
       (fun s => ABGB.ErsitzungDreissigJahre.frist .buecherImmer s) :=
   ⟨⟨true, false, false⟩, by decide⟩
+
+/-- Befund (Mehrdeutigkeit, § 1084 Satz 2 ABGB; Offenes Recht Befund 14): Ohne ausdrückliche Zeitbestimmung und bei einer vom Verkäufer nach § 1082 gesetzten Frist (hier bis 14. März 2027) gilt nach der Lesart „gesetzte Frist“ diese Frist als Zeit,
+    nach der Lesart „Leerlauf“ ergibt sich aus § 1084 keine Zeit. *Ausgewiesen:* folgt aus `ABGB.BessererKaeufer.lesarten_zeit_weichen_ab_gdw`; eine Entscheidung fand sich nicht, die Materialien zum HaRÄG nennen § 1084 nicht. -/
+theorem befund_abgb1084 :
+    Mehrdeutigkeit (fun f : Option AustrianLawLean.Grundlagen.Datum => ABGB.BessererKaeufer.zeitende1084L .gesetzteFrist none f)
+      (fun f => ABGB.BessererKaeufer.zeitende1084L .leerlauf none f) :=
+  ⟨some ⟨2027, 3, 14⟩, by decide⟩
+
+/-- Befund (Mehrdeutigkeit, § 27g Abs 1 Satz 1 KSchG; Offenes Recht Befund 15): Bei Sozialhilfe und einem Monatsentgelt von 200 Euro ist die Höchstgrenze der Kaution nach der Lesart „Monatsentgelt und 300 Euro“ 200 Euro, nach der Lesart „nur 300 Euro“ 300 Euro.
+    *Ausgewiesen:* folgt aus `KSchG.Heimvertrag.lesarten_kaution_weichen_ab_gdw`; eine Entscheidung fand sich nicht, die Materialien (Justizausschussbericht 377 BlgNR XXII. GP) stützen „nur 300 Euro“ etwas besser, ohne den Fall zu nennen. -/
+theorem befund_kschg27g :
+    Mehrdeutigkeit (fun e : Nat => KSchG.Heimvertrag.kautionHoechstL .monatsentgeltUndGrenze true e)
+      (fun e => KSchG.Heimvertrag.kautionHoechstL .nurGrenze true e) :=
+  ⟨20000, by decide⟩
 
 /-! ## Widerspruch: zwei Kollisionsregeln -/
 
@@ -425,6 +447,12 @@ def belegte : List BelegterEintrag :=
     ⟨{ art := .mehrdeutigkeit, titel := "ABGB § 1468: „und“ und „oder wenn“, ob die dreißigjährige Frist bei ordentlichen Büchern immer einen Eintrag auf den Namen ausschließt",
        normen := ["ABGB § 1468 (NOR12019214)", "ABGB § 1470 (NOR12019216)"], modul := "ABGB.ErsitzungDreissigJahre",
        satz := "AustrianLawLean.Befunde.Register.befund_abgb1468", offenesRecht := some "https://offenesrecht.at/#/code/befund/13" }, _, befund_abgb1468⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "ABGB § 1084 Satz 2: „bey dem Kaufe auf die Probe angenommene Zeitraum“, seit § 1082 keine gesetzliche Probezeit mehr nennt (gesetzte Frist oder Leerlauf)",
+       normen := ["ABGB § 1084 (NOR12018813)", "ABGB § 1082 (NOR40070128)", "ABGB § 1082 bis 31. 12. 2006 (NOR12018811)"], modul := "ABGB.BessererKaeufer",
+       satz := "AustrianLawLean.Befunde.Register.befund_abgb1084", offenesRecht := some "https://offenesrecht.at/#/code/befund/14" }, _, befund_abgb1084⟩,
+    ⟨{ art := .mehrdeutigkeit, titel := "KSchG § 27g Abs 1: Kaution bei Sozialhilfe, 300 Euro an Stelle des Monatsentgelts oder zusätzlich zu ihm",
+       normen := ["KSchG § 27g (NOR40050347)"], modul := "KSchG.Heimvertrag",
+       satz := "AustrianLawLean.Befunde.Register.befund_kschg27g", offenesRecht := some "https://offenesrecht.at/#/code/befund/15" }, _, befund_kschg27g⟩,
     ⟨{ art := .widerspruch, titel := "Kollisionsregeln, je für sich angewandt: lex posterior gegen lex specialis, lex superior gegen lex posterior (Widerspruch zwischen Metaregeln, nicht zwischen Normen)",
        normen := ["ABGB § 9 (NOR12017699)", "B-VG Art 44 (NOR40045767)"], modul := "Grundlagen.Stufenbau",
        satz := "AustrianLawLean.Befunde.Register.befund_kollisionsregeln", offenesRecht := none }, _, befund_kollisionsregeln⟩,
@@ -447,12 +475,12 @@ def register : List Eintrag := belegte.map (·.eintrag)
 /-- **Satz:** Jeder Eintrag des Registers ist belegt: Seine Aussage ist bewiesen. Das ist wörtlich das, was „formal belegt“ bei Offenes Recht heißt, hier mit dem Beweis als Feld des Eintrags. (*Ausgewiesen:* Entfaltung von `BelegterEintrag`.) -/
 theorem register_belegt : ∀ b ∈ belegte, b.aussage := fun b _ => b.beleg
 
-/-- Das Register hat einundzwanzig Einträge. -/
-theorem register_laenge : register.length = 21 := by decide
+/-- Das Register hat dreiundzwanzig Einträge. -/
+theorem register_laenge : register.length = 23 := by decide
 
-/-- Die Arten im Register: sechzehn Mehrdeutigkeiten, je ein Widerspruch, toter Verweis, Schwellenfehler, eine Lücke und ein Leerlauf; Redundanz und Zirkelverweis kommen nicht vor. -/
+/-- Die Arten im Register: achtzehn Mehrdeutigkeiten, je ein Widerspruch, toter Verweis, Schwellenfehler, eine Lücke und ein Leerlauf; Redundanz und Zirkelverweis kommen nicht vor. -/
 theorem register_arten :
-    (register.filter (·.art == .mehrdeutigkeit)).length = 16 ∧
+    (register.filter (·.art == .mehrdeutigkeit)).length = 18 ∧
     (register.filter (·.art == .widerspruch)).length = 1 ∧
     (register.filter (·.art == .toterVerweis)).length = 1 ∧
     (register.filter (·.art == .schwellenfehler)).length = 1 ∧
@@ -462,10 +490,18 @@ theorem register_arten :
     (register.filter (·.art == .zirkelverweis)).length = 0 := by
   decide
 
-/-- Dreizehn Einträge hat Offenes Recht unabhängig gemeldet (Befunde 1 bis 8 vom 10. 12. 2026, Befunde 9 bis 13 danach); alle dreizehn sind Mehrdeutigkeiten. -/
+/-- Fünfzehn Einträge hat Offenes Recht unabhängig gemeldet (Befunde 1 bis 8 vom 10. 12. 2026, Befunde 9 bis 15 danach); alle fünfzehn sind Mehrdeutigkeiten. -/
 theorem register_offenes_recht :
-    (register.filter (·.offenesRecht.isSome)).length = 13 ∧
+    (register.filter (·.offenesRecht.isSome)).length = 15 ∧
     (register.filter (·.offenesRecht.isSome)).all (·.art == .mehrdeutigkeit) = true := by
+  decide
+
+/-- Die Einträge zu Befund 14 und 15 von Offenes Recht nennen genau die Normen, auf die sich ihre Module stützen (bei Befund 14 auch die Fassung von § 1082 bis 2006, deren Wortlaut die Lesart A und B erst erklärt). -/
+theorem register_normen_befund_14_15 :
+    (register.filter (·.offenesRecht == some "https://offenesrecht.at/#/code/befund/14")).map (·.normen) =
+      [["ABGB § 1084 (NOR12018813)", "ABGB § 1082 (NOR40070128)", "ABGB § 1082 bis 31. 12. 2006 (NOR12018811)"]] ∧
+    (register.filter (·.offenesRecht == some "https://offenesrecht.at/#/code/befund/15")).map (·.normen) =
+      [["KSchG § 27g (NOR40050347)"]] := by
   decide
 
 /-- Jeder Eintrag nennt mindestens eine Norm (mit Dokumentnummer) und hat einen Satznamen. -/

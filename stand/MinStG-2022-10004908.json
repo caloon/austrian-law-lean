@@ -1,0 +1,216 @@
+{
+  "gesetzesnummer": "10004908",
+  "normen": [
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40218401",
+      "hash": "sha256:2ee9596b90ba62ca014d790086917d2ba45b4ad7cf8ea8d37a65f3749d2edd02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 (Nachversteuerung)"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40219014",
+      "hash": "sha256:6cda3822b4270c91f8c171d372f5e1bf4935ba4a5e4d3890c42e80fc6f727eb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 Z 3, Abs 3, 3a, 6"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240627",
+      "hash": "sha256:e84637cb33b40ab4e46f6bd6fdf84c3f0540376d92a68181714046145c86799e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40240630",
+      "hash": "sha256:d8707e70652e8cb5c53a38862512bbb80ee050ee4223556d7f5459ae40370b6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240631",
+      "hash": "sha256:bc05e73cf8bf4367753f9719915a0ad6da0889ca95aeb4106407e7449eed45f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2, 5, 7, 10, Abs 3"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40240632",
+      "hash": "sha256:588ffb3c4f7eb67d2afb99df6c3ec5102da3908166440b7efb632f8cbb630af2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 bis 6"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40240649",
+      "hash": "sha256:96c7aded1c76a9178384c82b49d77180a85f016e4e5f66b68381c85ba790dffa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40262616",
+      "hash": "sha256:ce55316519290a77db93bbe3b98e4e2a94b469d1766a7c289381d8131e046214",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "nur erwähnt (Kennzeichnung von Gasöl)"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40262617",
+      "hash": "sha256:81de0ea062aca2c09bc215ef99888eb8623d84f2f74980070544f8a5f8a33a76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40262620",
+      "hash": "sha256:948bccc6bc1fb7dc12e0f0650ce9fb39be894ea3403a079191356116e9e64b94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Agrardiesel.lean"
+      ],
+      "notiz": "Temporäre Agrardieselvergütung, nur 2023 bis 2025"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40280880",
+      "hash": "sha256:4cc6038ada985c9026ec05715dc173ea0d097c8d20cbb991b53d6e64ad53537b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Abs 11 und 12"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40280882",
+      "hash": "sha256:2b73abcb8ae3c534b3dc49fc14f0ae78b94b4277a80d3df6b08d7c070e53f76c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Fassung vom 1.12.2026 bis 31.12.2026; § 64 tritt mit Ablauf des 31.12.2026 außer Kraft (§ 63 Abs 11); Abgleich 9. 12. 2026: Befristung bekannt, Modell hat die Monatssätze bis Dezember 2026 und den Grundsatz ab 1. 1. 2027",
+      "historisch": [
+        "NOR40280881"
+      ],
+      "befristet": "2026-12-31"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ]
+    }
+  ]
+}

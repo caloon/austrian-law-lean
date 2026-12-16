@@ -33,6 +33,8 @@ weil das Verfahren vor der Bundesministerin ein Verfahren nach dem AVG ist. Eine
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 Abs 1, 4 AWG 2002 (Anzeige, Sechswochenfrist, Fiktion) | `fristende_nie_frueher`, `parteiengehoer_verlaengert`, `fiktion_nur_ohne_falsche_beurteilung`
+
 namespace AustrianLawLean.AWG.Ausstufung
 
 open AustrianLawLean.AVG.Fristen

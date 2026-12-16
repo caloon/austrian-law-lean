@@ -1,0 +1,76 @@
+{
+  "gesetzesnummer": "10010767",
+  "normen": [
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40270611",
+      "hash": "sha256:b1fdec19490cada52adf814d03eccc1c8237704d72a755862e1e6bcd51849ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Abfall.lean",
+        "AustrianLawLean/UVPG/Abfallanlagen.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1, 2, 4, 6, 7: UVP-Pflicht, Kumulierung, Einzelfallprüfung, Feststellung"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40209015",
+      "hash": "sha256:eb536d03d003e95a81ba5e6ad3bd1218e87613bf74616dc2c26625fd7919f1fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UVPG/Aenderung.lean"
+      ],
+      "notiz": "Änderungen: 100 %, 50 %, 25 %, fünf Jahre"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40251321",
+      "hash": "sha256:0bac9921553c2f3cdc8b9ca1f5e74be2d7b47359a6e7ab6075d9bd175abbee3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Abfall.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ],
+      "notiz": "Entscheidungsfristen neun und sechs Monate, Verkürzung um drei Monate"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40251322",
+      "hash": "sha256:51dad3ac47668469ad28c491069cbcecb170558ceaba24a409c6bc848090bb13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Auflage mindestens sechs Wochen), nicht modelliert"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40251356",
+      "dateien": [
+        "AustrianLawLean/Faelle/Abfall.lean",
+        "AustrianLawLean/UVPG/Abfallanlagen.lean"
+      ],
+      "notiz": "Anhang 1 Z 1 bis 3 (Abfallwirtschaft) als Rechenregel"
+    }
+  ]
+}

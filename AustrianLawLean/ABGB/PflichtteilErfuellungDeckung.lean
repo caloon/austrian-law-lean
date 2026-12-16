@@ -58,6 +58,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 761 bis 764, 780 ABGB (Erfüllung und Deckung des Pflichtteils, Geldpflichtteil, Pflichtteilsschuldner), OGH RS0133677, RS0012848 | `geldpflichtteil_grenze`, `deckung_plus_forderung`, `forderungsart763_tabelle`, `belastung_mindert`, `beitraege_summe_hoechstens`, `ausgenommene_tragen_nichts`
+
 namespace AustrianLawLean.ABGB.PflichtteilErfuellungDeckung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

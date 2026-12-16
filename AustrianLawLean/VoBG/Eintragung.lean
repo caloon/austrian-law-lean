@@ -123,8 +123,13 @@ VfGH (abgefragt: `ris.py judikatur "B-VG Art41"`, `"VolksbegehrenG 2018 §7"`, `
 (Art 41 Abs 2 Satz 2); das Feld `staatsbuergerAmStichtag` aus `NRWO.Wahlrecht` trägt hier den Wert am
 letzten Tag. (2) „Jahr der Eintragung“ in der Wählerevidenz ist das Jahr des Stichtags; die Wählerevidenz
 erfasst nach § 2 Abs 1 und § 3 Abs 1 WEviG Personen, die vor dem 1. Jänner dieses Jahres 14 (im Inland)
-bzw. 15 Jahre alt waren oder im Jahr 15 werden, beides gleichbedeutend mit „Geburtsjahr höchstens Jahr
-minus 15“. (3) Jede Eintragung wird dem Land der Wählerevidenz zugerechnet; das Gesetz sagt nicht, welches
+bzw. 15 Jahre alt waren oder im Jahr 15 werden; das Modell setzt dafür vereinfacht Geburtsjahr höchstens Jahr
+minus 15 an. **Unterschied zu `WEviG/Eintragung.lean`:** Das ist die enge Lesart von „vor dem 1. Jänner … vollendet“
+(`WEviG.Eintragung.vierzehnVorJahresbeginnEng`). Dort gilt als Voreinstellung die weite Lesart (Vollendung mit Ablauf
+des Tages vor dem Geburtstag), nach der auch die am 1. Jänner des Jahres `J - 14` Geborenen im Jahr `J` erfasst sind;
+hier nicht (`am_neujahr_geborene_enge_lesart`). Auf die Stimmberechtigung wirkt der Unterschied nicht, solange der
+letzte Tag des Eintragungszeitraums vor dem 1. Jänner des Jahres `J + 2` liegt, denn dann ist die Person noch keine
+16 Jahre alt (§ 21 Abs 1 NRWO); die Lesart ist im RIS nicht entschieden. (3) Jede Eintragung wird dem Land der Wählerevidenz zugerechnet; das Gesetz sagt nicht, welches
 Land bei einem Wohnsitzwechsel im Inland zählt (Art 41 Abs 2: „Stimmberechtigten dreier Länder“), das Modell
 nimmt es als gegeben (Feld `land`). (4) „Verlängert sich entsprechend“ (§ 6 Abs 3) wird als Länge acht Tage
 plus Zahl der gesetzlichen Feiertage im Zeitraum gelesen; eine Rechtsprechung dazu wurde bei der Abfrage nicht
@@ -148,6 +153,8 @@ Stimmberechtigten je Land sind Parameter.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: Art 41 Abs 2 B-VG, §§ 6 bis 9, 13, 14, 17 VoBG 2018, §§ 2, 3 WEviG, VfGH WIII1/2019, WIII1/2026 | `stimmberechtigt_iff`, `geburtstag_letzter_tag`, `vorliegt_mono`, `laender_alternative_ueberfluessig`, `rueckerstattung_fuenffach`
 
 namespace AustrianLawLean.VoBG.Eintragung
 
@@ -184,6 +191,14 @@ structure Einwohner where
 def inWaehlerevidenz (stichtag : Datum) (e : Einwohner) : Bool :=
   e.staatsbuerger && !e.ausgeschlossen && (e.hauptwohnsitzImInland || e.auslandsAntrag) &&
     decide (e.geburt.jahr + 15 ≤ stichtag.jahr)
+
+/-- Die enge Lesart (Annahme 2): Wer am 1. Jänner 2012 geboren ist, steht bei einem Stichtag im Jahr 2026 hier noch
+    nicht in der Wählerevidenz, wer am 31. Dezember 2011 geboren ist, schon. Nach der weiten Lesart von
+    `WEviG.Eintragung.vierzehnVorJahresbeginn` wäre auch die am 1. Jänner 2012 Geborene schon erfasst. -/
+theorem am_neujahr_geborene_enge_lesart :
+    inWaehlerevidenz ⟨2026, 3, 1⟩ { nummer := 1, land := 0, staatsbuerger := true, geburt := ⟨2012, 1, 1⟩ } = false ∧
+    inWaehlerevidenz ⟨2026, 3, 1⟩ { nummer := 2, land := 0, staatsbuerger := true, geburt := ⟨2011, 12, 31⟩ } = true := by
+  decide
 
 /-- Das Wahlrecht zum Nationalrat nach `NRWO.Wahlrecht` mit den Daten am letzten Tag des
     Eintragungszeitraums (Art 41 Abs 2 Satz 2 B-VG). -/

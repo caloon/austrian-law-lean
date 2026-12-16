@@ -78,6 +78,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 302, 303, 310, 311, 313 StGB (Amtsmissbrauch, fahrlässige Verletzung, Geheimnisverrat, falsche Beurkundung, Schärfung), OGH RS0052590, RS0054107, RS0090968, RS0091345, RS0095527, RS0095536, RS0095844, RS0095967, RS0096141, RS0096220, RS0096258, RS0096260, RS0096270, RS0096281, RS0096374, RS0096380, RS0096388, RS0096420, RS0096646, RS0096721, RS0096828, RS0108964, RS0111831, RS0112621, RS0114880, RS0121981, RS0125293, RS0125294, RS0126993, RS0129855, RS0130808, RS0130985, RS0131652, RS0132029, RS0132829, RS0133109, RS0133110, RS0133513, RS0133514, RS0133924, RS0142744, RS0142747 | `schaden_grenze`, `zusammenrechnung_hebt`, `feststehend_vor_offen`, `bedingter_vorsatz_nach_anderer_norm`, `abs3_beispiele`, `irrtum_ohne_wirkung_beispiele`, `schaerfung_grenze`, `schaerfung_hoechstens_zwanzig`
+
 namespace AustrianLawLean.StGB.Amtsmissbrauch
 
 open AustrianLawLean.Grundlagen.Wertung

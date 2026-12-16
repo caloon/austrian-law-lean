@@ -2,16 +2,22 @@ name: Webseite
 
 # Baut die API-Dokumentation mit doc-gen4, die Deklarationskarte mit LeanViz und die Webseite und veröffentlicht alles auf
 # GitHub Pages (Settings > Pages > Source: GitHub Actions). Übernommen aus math-convex-analysis.
-# Webseite (seit U5, konzepte/astro-umstieg.md): site/build.py liefert die Daten (web/.daten) und lokalisiert die API-Dokumentation,
-# Astro baut daraus web/dist; vor dem Veröffentlichen vergleicht die Gleichstand-Prüfung beide Bauten.
+# Webseite (konzepte/astro-umstieg.md): site/build.py liefert die Daten (web/.daten) und legt die lokalisierte API-Dokumentation
+# und die Deklarationskarte nach web/.daten/statisch; Astro baut daraus web/dist (mit docs/ und leanviz/). Vor dem Veröffentlichen
+# prüfen verify/check_links.sh (jedes Linkziel, auch die Anker in docs/) und verify/check_seitengroesse.sh den Bau.
 
 on:
   push:
     branches: [main]
+  schedule:
+    # Auch neue Ansagen, Abgaben und abgelaufene Reservierungen ohne Push erkennen.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -20,7 +26,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  vergleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      neu: ${{ steps.stand.outputs.neu }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          persist-credentials: false
+      - id: stand
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          neu=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            neu=$(python3 tools/beitraege.py --vergleich)
+          fi
+          echo "neu=$neu" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: vergleich
+    if: needs.vergleich.outputs.neu == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -99,7 +131,19 @@ jobs:
           cp leanviz/LICENSE leanviz/site/LICENSE
           du -sh leanviz/site
           echo "LEANVIZ_SITE=$RUNNER_TEMP/leanviz/site" >> "$GITHUB_ENV"
-      - name: Webseite bauen
+      - name: Aufgaben und Hall of Fame vor dem Seitenbau aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANLASS: ${{ github.event_name }}
+        run: |
+          # Beim Zeitplan geht es nur um diese Daten: ein Fehler der GitHub-API lässt den Lauf scheitern. Sonst (Push,
+          # Handstart) blockiert er die Veröffentlichung nicht; es bleibt der eingecheckte Stand von site/mitarbeit.json.
+          if ! python3 tools/beitraege.py --aktualisieren; then
+            if [ "$ANLASS" = schedule ]; then exit 1; fi
+            git checkout -- site/mitarbeit.json
+            echo "::warning::Aufgaben und Hall of Fame nicht aktualisiert (GitHub-API); eingecheckter Stand bleibt"
+          fi
+      - name: Daten der Webseite (API-Index, Ausprobieren, API-Dokumentation, Deklarationskarte)
         env:
           # für tools/pruefungen_ausgaben.sh: ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher);
           # eine kleine Grenze lässt Lean keine Threads anlegen
@@ -110,9 +154,9 @@ jobs:
           # Seiten unter „Ausprobieren“: echte Ausgabe der Prüfer (Liste: site/pruefungen.json; lokal derselbe Aufruf)
           tools/pruefungen_ausgaben.sh "$RUNNER_TEMP/ausprobieren"
           tools/mathjax_holen.sh "$RUNNER_TEMP/mathjax"
-          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --mathjax "$RUNNER_TEMP/mathjax" --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
-            --ausprobieren "$RUNNER_TEMP/ausprobieren" --daten web/.daten
-          du -sh _site
+          python3 site/build.py --daten web/.daten --api-docs docbuild/.lake/build/doc --mathjax "$RUNNER_TEMP/mathjax" \
+            --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" --ausprobieren "$RUNNER_TEMP/ausprobieren"
+          du -sh web/.daten
       - name: Node für den Bau mit Astro (Version aus web/.nvmrc)
         uses: actions/setup-node@v4
         with:
@@ -127,11 +171,9 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm pruefen
           pnpm bau
-      - name: API-Dokumentation und Deklarationskarte dazulegen
-        run: |
-          mv _site/docs web/dist/docs
-          mv _site/leanviz web/dist/leanviz
-          du -sh web/dist
+          du -sh dist
+      - name: Links prüfen (jedes Ziel auf der Seite, auch Anker in der API-Dokumentation)
+        run: verify/check_links.sh web/dist
       - name: Seitengröße prüfen (Hinweis ab 100 KB, Fehler ab 1 MB)
         run: verify/check_seitengroesse.sh web/dist
       - uses: actions/upload-pages-artifact@v3

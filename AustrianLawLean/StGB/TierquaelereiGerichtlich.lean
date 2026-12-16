@@ -52,6 +52,8 @@ Gelesen und gestrichen: RS0110046 (betrifft die Ehre und nicht § 222).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 222 StGB (Tierquälerei, gerichtlich), OGH RS0096659, RS0095779, RS0095749, RS0095763, RS0096660, RS0096658, RS0096656, RS0096657 | `beispiele_abs1`, `beispiele_abs2`, `beispiele_abs3`
+
 namespace AustrianLawLean.StGB.TierquaelereiGerichtlich
 
 open AustrianLawLean.Grundlagen.Wertung

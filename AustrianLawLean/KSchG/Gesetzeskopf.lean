@@ -43,6 +43,8 @@ Kopfdokument); die einzelnen Inkrafttretensbestimmungen (§ 41 ff.) sind nicht T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 KSchG (Kopf: Stammfassung, Erfassungsstichtag) | `stammfassung_vor_erfassungsstichtag`, `stichtag_nach_stammfassung_nicht_gleich`
+
 namespace AustrianLawLean.KSchG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

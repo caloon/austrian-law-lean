@@ -1,0 +1,147 @@
+{
+  "gesetzesnummer": "10005603",
+  "normen": [
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40249159",
+      "hash": "sha256:45891e6dd9240311e168f15ba327f77ca178dc5ebd4ee3476afba00fc1612db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean",
+        "AustrianLawLean/ZDG/Dauer.lean",
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ],
+      "notiz": "Abs 1 bis 5; künftige Fassung (datum 2028-01-01) unverändert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263248",
+      "hash": "sha256:256ef473a5704f2cf46101998a1953760f9fa8398d731a105a96d8037593095a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ],
+      "notiz": "Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40211678",
+      "hash": "sha256:4d8783fa45c37e55ddc44f9fe306620fc7ca0441c728f954a4d1d9ce66db398d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263249",
+      "hash": "sha256:dc283e9e0b91044759974f0854cfeeb89b6625172cdd152eca3b1edeb900e75a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR12064605",
+        "NOR12065686",
+        "NOR40122076"
+      ],
+      "dateien": [
+        "AustrianLawLean/ZDG/Dauer.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; Vorfassungen NOR12064605 (Fassung 1. 1. 1996) und NOR12065686 (Fassung 1. 1. 1997) und NOR40122076 (Fassung 1. 11. 2010) zum Abs 2 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40249161",
+      "hash": "sha256:cc0867e8f363148403e45bbcd32aee1a4d409d73407377707aac6bf4ed2622fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 2 Z 1 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40021220",
+      "hash": "sha256:e341b7bfe7c986db00489824bfe3e4d85622080ed654b32bd0cb4d3019464c54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40176866",
+      "hash": "sha256:20808cdfdccf92e1cf99a8382c296e456b867b5255dd5e4bf0fa3b051f77a867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "notiz": "Verfassungsbestimmung; Abs 1 Z 1 und Abs 2 modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §12c",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §12c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean"
+      ],
+      "notiz": "0 Treffer (11.12.2026)"
+    }
+  ]
+}

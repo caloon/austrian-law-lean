@@ -137,6 +137,8 @@ Einstufung nach Anhang III der Richtlinie wird als Parameter übernommen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 134 Abs 1 bis 8, § 135 Abs 51 KFG | `mindeststrafe_monoton`, `sofortkassa_ueber_vstg_grenze`, `sicherheit_novelle`, `sicherheit_beendet_alles`
+
 namespace AustrianLawLean.KFG.Strafrahmen
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.KFG.Strafen AustrianLawLean.VStG

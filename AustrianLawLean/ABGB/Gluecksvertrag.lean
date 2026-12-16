@@ -61,6 +61,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1267–1269 ABGB, OGH RS0020414, RS0018825, RS0018925, RS0022358 | `vertragsart_beispiele`, `verkuerzung_lesarten`, `laesio_grenze`, `sonstiger_offen`
+
 namespace AustrianLawLean.ABGB.Gluecksvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

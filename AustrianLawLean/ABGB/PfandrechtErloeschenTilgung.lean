@@ -79,6 +79,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 467 (11 Treffer), § 469 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 467 bis 470, 469a ABGB (Erlöschen des Pfandrechts, Rückstellung, Tilgung, Übertragung, Verzicht, Zuweisung an den Eigentümer), OGH RS0010363, RS0015189, RS0110765 | `zerstoerung_erloescht`, `lesarten_467_weichen_nur_ab`, `hypothek_erloescht_gdw`, `uebertragung469_grenze`, `verfuegung_braucht_vorbehalt_und_anmerkung`, `zuweisung_ist_minimum`
+
 namespace AustrianLawLean.ABGB.PfandrechtErloeschenTilgung
 
 open AustrianLawLean.ABGB.Pfandrecht (Pfandart)

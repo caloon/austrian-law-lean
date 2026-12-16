@@ -47,6 +47,8 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen im Volltext, so
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 2 und 4 DSG (Abs 5 aufgehoben): Beschränkung des Datenschutzgrundrechts, gelindestes Mittel, Zustimmung, Brücke zu `EMRK/Eingriff` | `abs4_wie_abs2`, `gesetz_nein_verletzt`, `gelindestes_nein_verletzt`, `zustimmung_keine_beschraenkung`, `offene_zustimmung_offen`, `beschraenkung_bestimmt_bleibt`, `beschraenkung_exakt`, `ohne_interesse_nicht_betroffen`, `beschraenkung_monoton`, `Lage.istBeschraenkung_exakt`
+
 namespace AustrianLawLean.DSG.Beschraenkung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

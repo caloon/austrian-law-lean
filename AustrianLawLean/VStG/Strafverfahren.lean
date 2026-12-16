@@ -128,6 +128,8 @@ Abfrage: `ris.py judikatur "VwGVG §7" --gericht Vwgh` und `ris.py judikatur "Zu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 47, 49, 49a, 50 VStG | `rechtsbehelf_nach_verfahrensart`, `straferkenntnis_nie_hoeher`, `anonymverfuegung_beispiele`, `abgekuerzte_verfahren_weniger_gruende`
+
 namespace AustrianLawLean.VStG.Strafverfahren
 
 open AustrianLawLean.AVG.Fristen

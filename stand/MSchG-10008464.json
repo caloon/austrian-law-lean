@@ -1,0 +1,141 @@
+{
+  "gesetzesnummer": "10008464",
+  "normen": [
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40262510",
+      "hash": "sha256:e4784b1b4d691c91041efd904cdabebe7ea1b768a3375a001124773ef9d26b5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40057689",
+      "hash": "sha256:a08ceeeccd1b9f1392dbb858fac3ff77e0d210f6d51256d27c9ac9b4158052c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40178133",
+      "hash": "sha256:44a7ad12c26a9ae48cf9544d76de2c5a9dfbc0362f3c283e5e76ca185424273d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean",
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40255811",
+      "hash": "sha256:927e9c5aec27c8f9f21b39d8bf06fe71825fbc0ec2a4f6dd0af595bd9e0e15da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/VKG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40255812",
+      "hash": "sha256:727edca297e9dbd00b0cbe5373ffcea43fbd5970f68747dee131fcf36fd29f85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15h",
+      "dokumentnummer": "NOR40255815",
+      "hash": "sha256:f593a640d46d57e3249d57dbdc14ae55e5e13c77ba05daa6230aa843045a471c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15i",
+      "dokumentnummer": "NOR40255816",
+      "hash": "sha256:fd39bb11bf048846377df1288dcb7a8f4631354bb1bfdf7c8801cbfc9cfa11b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15j",
+      "dokumentnummer": "NOR40178140",
+      "hash": "sha256:719f89357b0ea63886efb3744739713bb7ca082ead331b131c653b9a39bf8419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40178134",
+      "hash": "sha256:cc1af65299fa9594dc210c15bfde4f8acd2bd619dd57c8dd512da1c00b4ad49b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    }
+  ]
+}

@@ -139,6 +139,8 @@ Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5, 7, 18b, 19a ASVG, VwGH Ra 2024/08/0124 | `grenze_genau`, `mehrere_jobs_zusammen`, `lehrling_nie_geringfuegig`, `geringfuegig_antitoton`
+
 namespace AustrianLawLean.ASVG.Pflichtversicherung
 
 open BPGG.Pflegegeld

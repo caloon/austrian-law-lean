@@ -57,6 +57,8 @@ Art 23a B-VG; §§ 2, 10, 29, 30, 31, 34, 77, 80, 84 EuWO; §§ 2, 5 EuWEG; § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Europawahl 2029 (fiktiv), EuWO, EuWEG | `liste_2`, `vorzugsstimmen_liste_4`, `anfechtungen`
+
 namespace AustrianLawLean.Faelle.Europawahl
 
 open AustrianLawLean.Grundlagen

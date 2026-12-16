@@ -128,6 +128,8 @@ lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 14, 15b, 15c BDG (Ruhestand mit 65, Dienstunfähigkeit, Schwerarbeits- und Korridorpension), VwGH Ra 2023/12/0042, 2010/12/0091, 2011/12/0007 | `folgetag_vortag`, `vollendungstag_vollendet`, `aufschub_zulaessig`, `aufschub_hoechstens_fuenf_jahre`, `folgetag_monatsletzter_tag`, `erster_im_monat_geht_frueher`, `ruhestand_beginnt_am_monatsersten`, `dienstunfaehig_nur_ohne_gleichwertigen_arbeitsplatz`, `kein_ruhestand_bei_suspendierung`, `erklaerung_wirksam_nie_vor_drei_monaten`, `summe_begrenzt`, `korridor_erforderliche_monate_untergrenze`, `korridor_zwei_jahre_vor_65`
+
 namespace AustrianLawLean.BDG.Ruhestand
 
 open Grundlagen

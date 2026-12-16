@@ -214,6 +214,8 @@ Einkünfte ausnimmt (`einkuenfteNachSchuelerAufgabe`), gibt im Beispiel ein ande
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 1a, 2, 3, 9, 11, 11a, 14 SchBG; VwGH 98/10/0380 (Spannung zu § 3 Abs 6); Materialien 2411 d.B. XXIV. GP (Altersgrenze höchstens 40) | `schulstufe_grenzen`, `altersgrenze_hoechstens_vierzig`, `vwgh_ehegatte_muss_selbst_aufgeben`, `z3_faengt_auf`, `anspruchsberechtigt_ausgaenge`, `grund_einzelwerte`, `grund_monoton_exakt`, `ausserBetracht_monoton_exakt`, `beduerftigNachRechnung`
+
 namespace AustrianLawLean.SchBG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung

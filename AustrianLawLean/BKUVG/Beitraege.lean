@@ -65,6 +65,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20, 21, 22 B-KUVG (Beitragsgrundlage, Höchstbeitragsgrundlage 2026, Beitragssätze, Aufteilung, Sonderzahlungen, Selbstversicherung) | `hoechstgrundlage_2026`, `anteile_summe_gleich_gesamtsatz`, `gerundete_teile_nahe_gesamt`, `waise_dienstgeber_traegt_alles`, `beitrag_monoton`, `sonderzahlung_gedeckelt`, `selbstversicherung_2026_nachgerechnet`
+
 namespace AustrianLawLean.BKUVG.Beitraege
 
 /-- Kaufmännisch gerundete Division `z / n` auf eine ganze Zahl (halbe nach oben); `n > 0`. -/

@@ -118,6 +118,8 @@ dem Kurztitel „NÖ FischG 2001“): jeweils 0 Treffer. Keine Rechtsprechung zi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 11, 14, 15, 16 NÖ Fischereigesetz 2001, ABGB § 21 | `karte_ohne_lizenz_genuegt_nicht`, `unmuendige_brauchen_dokumente_lizenz_und_aufsicht`, `gastkarte_30_tage`, `anteile_hoechstens_ganz`
+
 namespace AustrianLawLean.NOeFischG.Fischerkarte
 
 open Grundlagen

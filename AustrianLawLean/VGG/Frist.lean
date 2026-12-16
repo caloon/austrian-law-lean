@@ -113,6 +113,8 @@ Zu § 10 und § 28 VGG kein Rechtssatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 11, 28, 29 VGG, § 924 ABGB (Gewährleistungsfrist in zwei Fassungen, Verlängerung nach Verbesserung, Vermutung, Verjährung), OGH RS0124354 | `verbesserung_verlaengert_einmalig`, `alter_vertrag_keine_verlaengerung`, `verlaengerung_nie_kuerzer`, `vermutung_vgg_laenger_als_abgb`, `gebrauchtwagen_verkuerzung_nur_nach_einem_jahr`, `verjaehrung_nach_frist`, `einrede_nach_anzeige`
+
 namespace AustrianLawLean.VGG.Frist
 
 open AustrianLawLean.Grundlagen

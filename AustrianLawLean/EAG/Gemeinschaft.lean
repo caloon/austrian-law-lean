@@ -81,6 +81,8 @@ Mitgliedern oder Gesellschaftern verbrauchten oder ihnen zugeordneten Menge (Abs
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 79, 80 EAG (Erneuerbare-Energie-Gemeinschaft: Mitglieder, Rechtsform, Gewinnzweck; förderfähige Menge) | `pruefe_zulaessig_iff`, `grossunternehmen_nie_zulaessig`, `pruefe_zulaessig_istEEG`, `foerdermenge_hoechstens_haelfte`, `beispiel_foerdermenge`
+
 namespace AustrianLawLean.EAG.Gemeinschaft
 
 open AustrianLawLean.ElWG.Eigenerzeugung

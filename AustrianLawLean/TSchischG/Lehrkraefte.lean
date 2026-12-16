@@ -85,6 +85,8 @@ diesem Modul.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9, §§ 18 bis 32b, § 39 Tiroler Schischulgesetz 1995 | `anwaerter_nur_auf_pisten_und_loipen`, `tour_nur_fuehrer`, `ohne_fortbildung_nie`, `zu_jung_nie_zugelassen`, `diplom_alter_genuegt_fuer_landes`, `wochen_gegen_monate`
+
 namespace AustrianLawLean.TSchischG.Lehrkraefte
 
 open AustrianLawLean.Grundlagen

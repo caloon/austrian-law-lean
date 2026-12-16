@@ -78,6 +78,8 @@ bedroht“ ist eine Angabe des Aufrufers (`Konkurrenz`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9 EAVG in beiden Fassungen (Verwaltungsstrafe bis 1 450 Euro, Makler, Verkäufer) | `hoechstgeldstrafe_beide_fassungen`, `verkaeufer_nie_entschuldigt`, `entschuldigung_verlangt_alle_drei`, `gerichtlich_strafbar_beide_fassungen`
+
 namespace AustrianLawLean.EAVG.Strafe
 
 open Grundlagen

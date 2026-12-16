@@ -77,6 +77,8 @@ Beschlüsse der Fachorganisation können weniger vorsehen). (5) Die Tage der Mit
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 123 WKG (Grundumlage, Teiljahr, juristische Personen, Deckel), VwGH 2009/04/0170, Ra 2020/04/0107 | `entfaellt_31_tage`, `halb_bei_halbjahr`, `ganz_ueber_halbjahr`, `jur_doppelt`, `erstjahr_befreit`, `ueber_6500_nur_mit_deckel`, `variabel_lohn_deckel`
+
 namespace AustrianLawLean.WKG.Grundumlage
 
 /-- Nenner der Hundertsätze: Hunderttausendstel (wie `WKG.Kammerumlage.NENNER`). -/

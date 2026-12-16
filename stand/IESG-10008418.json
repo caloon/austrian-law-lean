@@ -1,0 +1,29 @@
+{
+  "gesetzesnummer": "10008418",
+  "normen": [
+    {
+      "kurz": "IESG",
+      "gesetzesnummer": "10008418",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40248364",
+      "dateien": [
+        "AustrianLawLean/IESG/Zuschlag.lean"
+      ],
+      "bekannt": [
+        "NOR40280192"
+      ],
+      "notiz": "Zuschlag; bis 31.12.2026"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "IESG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IESG/Zuschlag.lean"
+      ]
+    }
+  ]
+}

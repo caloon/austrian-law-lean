@@ -332,6 +332,8 @@ Bewusst als `Bool` verbleiben reine Sachverhalts- und Verfahrensfragen: die Tats
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 Abs 2, 5 Abs 3, 6, 7 UIG, § 1 DSG, RL 2003/4/EG, EuGH C-619/19, VwGH 2006/07/0083, 2010/03/0035, Ra 2018/07/0346, Ra 2019/05/0078, Ra 2020/07/0065, Ra 2022/04/0089, Ra 2022/10/0063, Ra 2022/10/0104, Ra 2022/10/0193, Ro 2023/02/0016, Ra 2023/03/0110, Ra 2023/05/0036, BVwG W127 2304305-1 | `kerndaten_verdraengen_abs2`, `abs1_gilt_auch_fuer_kerndaten`, `ansehensminderung_kein_geheimnis`, `geschaeftsgeheimnis_anhoerung_grenze`, `aussonderung_erzwingt_teilmitteilung_abs2`, `schwaerzung_allein_keine_teilmitteilungspflicht`, `kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen`, `emissionen_mit_personenbezug_spannung_rl_dsg`, `verfahrensabschluss_allein_kein_tatbestandsausschluss`, `pruefeSchranken_bestimmt_bleibt`, `pruefeMitAussonderung_bestimmt_bleibt`
+
 namespace AustrianLawLean.UIG.Schranken
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -86,6 +86,8 @@ mit Baugrundstücken und den Erwerb durch ausländische Staatsangehörige regelt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5 Bgld. GVG 2007 | `ergebnis`, `versagen_wenn_keine_voraussetzung`, `untersagen_geht_vor`
+
 namespace AustrianLawLean.BglGVG.Genehmigung
 
 open AustrianLawLean.Grundlagen.Wertung

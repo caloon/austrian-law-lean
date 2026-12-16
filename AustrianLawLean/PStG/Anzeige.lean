@@ -114,6 +114,8 @@ Zu einer Frist des PStG selbst gibt es keine Entscheidung (jeweils 0 Treffer zu 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 28, 36 Abs 6, 71 PStG 2013 | `geburtsanzeige_grenze`, `todesanzeige_freitag`, `strafrahmen_grenze`, `sanktion_hoechstens_218_euro`
+
 namespace AustrianLawLean.PStG.Anzeige
 
 open AustrianLawLean.AVG.Fristen

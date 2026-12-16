@@ -72,6 +72,8 @@ EStG § 33 Abs 3a (Familienbonus Plus, in `EStG.Absetzbetraege`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.1: MSchG, VKG, KBGG, FLAG, Familienbonus Plus (§ 33 Abs 3a EStG) | `anna_kuendigung`, `karenzteilung`, `kontomodell`, `variante_einkommensabhaengig`, `familienbonus_lena`
+
 namespace AustrianLawLean.Faelle.EinKindKommt
 
 open MSchG.Mutterschutz VKG.Karenz KBGG.Kinderbetreuungsgeld FLAG.Familienbeihilfe

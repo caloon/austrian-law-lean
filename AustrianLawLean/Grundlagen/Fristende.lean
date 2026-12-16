@@ -176,6 +176,8 @@ Geschäftsstunden) ist nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fristende an einem freien Tag: Art 5 EuFrÜb, § 903 Satz 3 ABGB, § 33 Abs 2 AVG, § 126 ZPO in einer Regel; Karfreitag als offene Wertung | `ende_abgb903_le_art5`, `ende_art5_le_avg33`, `ende_mono`, `verschiebe_idempotent`, `ende_monoton`, `ende_exakt`, `rechtzeitig_monoton`, `rechtzeitig_exakt`, `ende_beispiele_dezember_2026`, `karfreitag_ende_beispiele`, `samstag_regeln_unterscheiden`
+
 namespace AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.AVG.Fristen (Tag wtNr maxVerschiebung tagNr)
@@ -306,6 +308,32 @@ def kalender2026Mit (w : Wertung) : Fristkalender := { toKalender := AVG.Fristen
     des Karfreitags. Der Karfreitag und der 24. Dezember stehen nicht in einer Liste; `art5` kennt den Karfreitag über `istKarfreitag`. -/
 def argKalender (w : Wertung := .offen) : Fristkalender :=
   { feiertagPraedikat := fun t => ARG.Feiertage.istFeiertag (Datum.ofTag t), karfreitagNotifiziert := w }
+
+/-! ## Fristende nach Kalendertagen: Bausteine für die Fachmodule -/
+
+/-- Das nach § 33 Abs 2 AVG verschobene Ende einer Frist, die ein Fachmodul als Datum rechnet: fällt der rechnerische letzte Tag auf einen Samstag,
+    Sonntag, Feiertag (ARG), Karfreitag oder 24. Dezember, endet die Frist am nächsten Werktag. Die Regel `avg33` kennt den Karfreitag immer als freien Tag;
+    die Wertung zur Notifikation spielt dort keine Rolle. Für Verfahrensfristen im Verwaltungsverfahren. -/
+def fristendeAvg33 (rechnerisch : Datum) : Datum :=
+  Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
+/-- Das Fristende, wenn offen ist, ob § 33 Abs 2 AVG (Verfahrensfrist) oder Art 5 EuFrÜb (materiellrechtliche Frist, VwGH 95/18/0786) gilt: der frühere
+    Tag ist das Ende nach der strengeren der beiden Regeln, der spätere das nach der großzügigeren. Die Regeln gehen am 24. Dezember (nur `avg33` rückt)
+    und am Karfreitag (unter `art5` offen) auseinander. -/
+def endeAvgOderArt5 (rechnerisch : Datum) : Ende :=
+  let a := Regel.avg33.ende (argKalender .offen) rechnerisch.toTag
+  let b := Regel.art5.ende (argKalender .offen) rechnerisch.toTag
+  Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
+
+/-- Ob eine Handlung am Tag `tag` noch rechtzeitig ist, wenn die Frist am rechnerischen Tag endet und offen ist, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt:
+    `ja` nach beiden Regeln, `nein` nach beiden, sonst `offen`. -/
+def rechtzeitigAvgOderArt5 (rechnerisch tag : Datum) : Wertung :=
+  (endeAvgOderArt5 rechnerisch).rechtzeitig tag.toTag
+
+/-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn offen ist, ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG)
+    oder nicht (Lesart ohne Verschiebung, etwa bei einer Höchstfrist der Behörde): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+def rechtzeitigMitOderOhneVerschiebung (rechnerisch tag : Datum) : Wertung :=
+  (Ende.aus rechnerisch.toTag (fristendeAvg33 rechnerisch).toTag).rechtzeitig tag.toTag
 
 /-! ## Sätze: Verschieben -/
 
@@ -1133,5 +1161,22 @@ theorem rechtzeitig_beispiele :
     (Regel.zivilrecht.ende kalender2026 (tagNr 2026 12 5)).rechtzeitig (tagNr 2026 12 8) = .nein ∧
     (Regel.abgb903.ende kalender2026 (tagNr 2026 12 5)).rechtzeitig (tagNr 2026 12 8) = .nein := by
   decide
+
+/-- **Bausteine für Fachmodule (Dezember 2026, Karfreitag 2026):** Das Ende am Samstag, 5. 12. 2026, rückt unter § 33 Abs 2 AVG auf Montag, 7. 12.; am Donnerstag,
+    24. 12. 2026, rückt es nur unter `avg33` (auf Montag, 28. 12.). Entsprechend ist eine Handlung am 24. 12. `ja`, am 25. bis 28. 12. `offen`, am 29. 12. `nein`, wenn
+    offen ist, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt; am Samstag, 5. 12., ist sie bis zum 7. 12. `ja` (beide Regeln rücken). Der Karfreitag (3. 4. 2026) rückt unter
+    `avg33` auf den 7. 4., unter `art5` ist er offen (3. oder 7. 4.): am 3. 4. `ja`, am 4. bis 7. 4. `offen`, am 8. 4. `nein`. Mit oder ohne Verschiebung: am 5. 12. `ja`, am 6. und
+    7. 12. `offen`, am 8. 12. `nein`. -/
+theorem bausteine_beispiele :
+    fristendeAvg33 ⟨2026, 12, 5⟩ = ⟨2026, 12, 7⟩ ∧ fristendeAvg33 ⟨2026, 12, 24⟩ = ⟨2026, 12, 28⟩ ∧ fristendeAvg33 ⟨2026, 12, 4⟩ = ⟨2026, 12, 4⟩ ∧
+    rechtzeitigAvgOderArt5 ⟨2026, 12, 24⟩ ⟨2026, 12, 24⟩ = .ja ∧ rechtzeitigAvgOderArt5 ⟨2026, 12, 24⟩ ⟨2026, 12, 25⟩ = .offen ∧
+    rechtzeitigAvgOderArt5 ⟨2026, 12, 24⟩ ⟨2026, 12, 28⟩ = .offen ∧ rechtzeitigAvgOderArt5 ⟨2026, 12, 24⟩ ⟨2026, 12, 29⟩ = .nein ∧
+    rechtzeitigAvgOderArt5 ⟨2026, 12, 5⟩ ⟨2026, 12, 7⟩ = .ja ∧ rechtzeitigAvgOderArt5 ⟨2026, 12, 5⟩ ⟨2026, 12, 8⟩ = .nein ∧
+    rechtzeitigAvgOderArt5 ⟨2026, 4, 3⟩ ⟨2026, 4, 3⟩ = .ja ∧ rechtzeitigAvgOderArt5 ⟨2026, 4, 3⟩ ⟨2026, 4, 4⟩ = .offen ∧
+    rechtzeitigAvgOderArt5 ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = .offen ∧ rechtzeitigAvgOderArt5 ⟨2026, 4, 3⟩ ⟨2026, 4, 8⟩ = .nein ∧
+    rechtzeitigMitOderOhneVerschiebung ⟨2026, 12, 5⟩ ⟨2026, 12, 5⟩ = .ja ∧ rechtzeitigMitOderOhneVerschiebung ⟨2026, 12, 5⟩ ⟨2026, 12, 6⟩ = .offen ∧
+    rechtzeitigMitOderOhneVerschiebung ⟨2026, 12, 5⟩ ⟨2026, 12, 7⟩ = .offen ∧ rechtzeitigMitOderOhneVerschiebung ⟨2026, 12, 5⟩ ⟨2026, 12, 8⟩ = .nein ∧
+    rechtzeitigMitOderOhneVerschiebung ⟨2026, 12, 4⟩ ⟨2026, 12, 4⟩ = .ja ∧ rechtzeitigMitOderOhneVerschiebung ⟨2026, 12, 4⟩ ⟨2026, 12, 5⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Grundlagen.Fristende

@@ -88,6 +88,8 @@ Tag danach außer Kraft (Lesart). Der Aufschub der Kundenverständigung (Abs 4 S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 17 FM-GwG, § 41 BWG, VwGH Ro 2016/01/0013 | `meldepflicht_nur_bei_verdachtsgrund`, `sparbuch_identifiziert_keine_sperre`, `sparbuch_schwelle_inklusive`, `unterlassen_wenn_moeglich`
+
 namespace AustrianLawLean.FMGwG.Meldung
 
 open Grundlagen

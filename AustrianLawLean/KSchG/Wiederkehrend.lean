@@ -71,6 +71,8 @@ Text gelesen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 15 KSchG, OGH RS0114187, RS0115412, RS0065670 | `wirksam_zum_ist_termin`, `wirksam_nie_vor_fristablauf`, `spaetere_kuendigung_nie_frueher`
+
 namespace AustrianLawLean.KSchG.Wiederkehrend
 
 /-- Vertrag über wiederkehrende Leistungen nach Abs 1. Dauer in Monaten (`none`: unbestimmte Zeit). -/

@@ -142,6 +142,8 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25, 29, 30 WEG 2002, OGH RS0108769, RS0112201, RS0130029, RS0121904 | `monatsfrist_ab_anschlag`, `frist_verlaengert_sich`, `aufhebung_beispiele`, `einberufung_verlangen`, `ladung_zwei_wochen`, `hoechstens_haelfte_nie_mehrheit`, `ruecklage_geht_vor_entschaedigung`, `zwei_fristen_zwei_wege`
+
 namespace AustrianLawLean.WEG.Minderheit
 
 open Frist

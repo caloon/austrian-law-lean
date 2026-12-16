@@ -1,0 +1,64 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000180",
+  "normen": [
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12002025",
+      "hash": "sha256:e6c8cd9eb8a448a6d1333df7739e428fd79a80dc02732b3e7bdfd2cbe065f8e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40016257",
+      "hash": "sha256:67ac67910dbd1139d97011f56dc271b2c36ac35d7ced3c8b32dd1ab8811cf52b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40024865",
+      "hash": "sha256:d3ccf8d3a6dc4cba3b4860d8a8a5e6cf8110568f2b06c6d9552ab1ed943a8f67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40024866",
+      "hash": "sha256:2f6915ad10f20b00a5072e8b08020a70cc7317dba673143f6303a2ff3874b30f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

@@ -110,6 +110,8 @@ Zuordnung (wer Kläger, wer Berechtigter ist) ist nicht modelliert, `Schuldlage`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20 bis 23 EPG (Anspruchsarten nach Schuldlage, Betrag in Cent mit Billigkeitsgrenze, Erlöschen und Tod, Rente und Vergangenheit) | `abs4_neben_schuld`, `betrag_hoechstens_fehlbetrag`, `betrag_monoton_in_einkuenften`, `befreit_bei_vermoegensstamm`, `nach_tod_verpflichteter`, `summe_bis_tod`, `rueckwirkend_frueherer_tag`
+
 namespace AustrianLawLean.EPG.Unterhalt
 
 open Grundlagen

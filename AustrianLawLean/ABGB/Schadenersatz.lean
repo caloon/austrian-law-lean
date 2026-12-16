@@ -124,6 +124,8 @@ Schmerzengeld und die Verschuldensteilung (Ermessen des Gerichts).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1293 bis 1298, 1304, 1325, 1489 ABGB, OGH RS0027129, RS0034951 | `ersatzpflichtig_gdw`, `zweifel_bei_vertrag`, `mitverschulden_summe`, `ersatz_monoton_im_anteil`, `schmerzengeld_nur_auf_verlangen`, `spaetere_kenntnis_nie_frueher_verjaehrt`
+
 namespace AustrianLawLean.ABGB.Schadenersatz
 
 /-! ## Verschulden (§§ 1294, 1297) -/

@@ -1,0 +1,20 @@
+{
+  "gesetzesnummer": "20013316",
+  "normen": [
+    {
+      "kurz": "Schülerbeihilfen-ValorisierungsV 2026",
+      "gesetzesnummer": "20013316",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281165",
+      "hash": "sha256:1d6d62b6d272d1c34888fb59ed0020441b69674d5c3b1cfd8b2f6378b805c012",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Besondere.lean"
+      ],
+      "notiz": "Beträge ab 1. 9. 2026 (BGBl. II Nr. 305/2026)"
+    }
+  ]
+}

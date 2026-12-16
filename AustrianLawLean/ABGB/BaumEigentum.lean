@@ -39,6 +39,8 @@ Die Rechte des Nachbarn an eindringenden Wurzeln und überhängenden Ästen und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 421 ABGB, OGH RS0010641, RS0038629 | `wurzeln_ohne_einfluss`, `stamm_auf_einem_grund`, `grenzbaum_gemein`, `ohne_stamm_nicht_bestimmt`
+
 namespace AustrianLawLean.ABGB.BaumEigentum
 
 /-- Wem gehört der Baum nach § 421? -/

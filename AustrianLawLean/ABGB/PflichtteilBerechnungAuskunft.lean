@@ -69,6 +69,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 778, 779, 786, 792 ABGB (Ermittlung und Berechnung des Pflichtteils, Auskunftsanspruch, Haftung des Geschenknehmers nach zwei Jahren), OGH RS0153209, RS0133432, RS0133354, RS0133355 | `abzugsfaehig779_tabelle`, `letztwillige_last_aendert_nichts`, `lebzeitige_last_mindert`, `ueberschuldung_null`, `lesarten_weichen_ab`, `haftungsausschlussGrenze792`
+
 namespace AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
 
 open AustrianLawLean.Grundlagen (Datum)

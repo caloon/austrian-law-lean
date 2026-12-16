@@ -51,6 +51,8 @@ Die NOR-Nummern stehen in den Dateiköpfen von `DHG.Haftung`, `DHG.Rueckgriff`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Baggerfahrer, beschädigter Zaun, Abfertigung aus der Kasse (Geltung, Mäßigung, Rückgriff, Frist, Gericht, Urlaubsentgelt, Abfertigung) | `geltung_buag`, `bagger_schaden`, `zaun_rueckgriff`, `bagger_frist`, `gericht_arbeitgeber`, `gericht_kasse`, `urlaub_emil`, `abfertigung_emil`
+
 namespace AustrianLawLean.Faelle.Dienstnehmerhaftung
 
 open AustrianLawLean

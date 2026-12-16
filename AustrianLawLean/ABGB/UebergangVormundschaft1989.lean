@@ -48,6 +48,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften von 1989 (BGBl. Nr. 162/1989 Art. VI §§ 3 bis 9: Amtsvormundschaft, Vaterschaftsanerkenntnis, Mitvormundschaft, Pflegevertrag, Erziehungsmaßnahme) | `abs1_abs2_getrennt_gerechnet`, `bestellte_amtsvormundschaft_gilt_als`, `jwg_sachwalterschaft_fortfuehren`, `vaterschaft1989_grenze`, `vaterschaft_ausnahme_nicht_bisherig`, `klagen1989_grenze`
+
 namespace AustrianLawLean.ABGB.UebergangVormundschaft1989
 
 open AustrianLawLean.Grundlagen

@@ -74,6 +74,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 194, 195, 196 StGB (Verletzung der Unterhaltspflicht, Entziehung, Ermächtigung, Strafausschluss), OGH RS0095066, RS0095033, RS0047738, RS0095038, RS0095080, RS0095076, RS0095068, RS0089463 | `entscheide_feststehend`, `beispiele195`, `ausschluesse195`, `ermaechtigung_ab_14`
+
 namespace AustrianLawLean.StGB.Kindesentziehung
 
 open AustrianLawLean.Grundlagen.Wertung

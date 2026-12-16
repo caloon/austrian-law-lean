@@ -84,6 +84,8 @@ Werten ist das Ergebnis das der früheren Fassung mit `Bool`-Parametern (verglic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 2, 5, 6, 12, 13 StGG: Gleichheit und Freiheitsrechte mit Gesetzesvorbehalt | `art12_gilt_nur_fuer_staatsbuerger`, `staatsbuerger_rechte`, `ohne_gesetz_nie_gerechtfertigt`, `gleichheit_haengt_an_sachlichkeit`
+
 namespace AustrianLawLean.StGG.Grundrechte
 
 open EMRK.Eingriff Grundlagen.Wertung

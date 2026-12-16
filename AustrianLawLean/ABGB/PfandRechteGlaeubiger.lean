@@ -84,6 +84,8 @@ Die Umwandlung des Pfandes (RS0011419), die Simultanpfandgläubiger und ihr Rüc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 457, 458, 459, 466 ABGB, OGH RS0123736, RS0011436, RS0113350, RS0011439, RS0003648 | `lesarten_457_weichen_ab_gdw`, `ersatzpfand_gdw`, `lesarten_458_weichen_ab_gdw`, `lesarten_459_weichen_ab_gdw`, `lesarten_466_weichen_ab_gdw`, `pfandklage_kein_minus`
+
 namespace AustrianLawLean.ABGB.PfandRechteGlaeubiger
 
 /-! ## § 457: Umfang des Pfandrechts -/

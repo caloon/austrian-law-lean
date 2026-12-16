@@ -84,6 +84,8 @@ Zur Fristberechnung steht im NISG nichts; für Fristen nach Monaten und Wochen s
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29, 33, 51 NISG 2026 (Registrierungsfrist, Änderungen, Selbstdeklaration, Nachweis, Inkrafttreten am 1. Oktober 2026) | `inkrafttreten_ist_1_10_2026`, `registrierung_bestand`, `registrierung_spaeter`, `aenderung_name_zwei_wochen`, `nachweis_wesentlich_operativ`, `registrierung_pruefung`
+
 namespace AustrianLawLean.NISG.Registrierung
 
 open AustrianLawLean.Grundlagen

@@ -40,6 +40,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 14 StGB (BGBl. I Nr. 40/2009: Inkrafttreten Art. II, V Z 1 bis 15, XIII, Rückwirkung Art. V Z 8) | `inkraft_grenzen`, `z8_grenzen`, `erloschen_schlaegt_offen`, `angeordnet_nur_wenn_nicht_erloschen`
+
 namespace AustrianLawLean.StGB.Uebergang2009Nr40
 
 open AustrianLawLean.Grundlagen (Datum)

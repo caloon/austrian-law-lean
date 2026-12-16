@@ -1,0 +1,150 @@
+{
+  "gesetzesnummer": "10008273",
+  "normen": [
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218026",
+      "hash": "sha256:d32382244200d3738493cdc8caa8ab789192f2fef9b276b5b440b52ad200ceb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert, Abs 8 und 9 nicht modelliert"
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40170135",
+      "hash": "sha256:148a0b7f730df5542cbcbb738657e63cf2b8d8f715ec5d1ed4d26902610ddbaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Leistungen.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ]
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40149735",
+      "hash": "sha256:0ca0c517e392493f35fb52d4953e584c0443797dc0e62440b2b54ad0a09ff4d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Leistungen.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ]
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40218027",
+      "hash": "sha256:af40d3d9b5552c41b67c206d3c8c85023a1c9638684e4719341f6cb72ce00f3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Ausschluss.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ]
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40218028",
+      "hash": "sha256:2b954a6912749399884d4cd86f070aaaeb6e9e08b0c37af97029f0ce2e35d96c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Antrag.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ],
+      "notiz": "Abs 1 und 1a"
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40149746",
+      "hash": "sha256:11d0d7a68e0c1d40f1ee3eac0a71c3fceb516b7b4693bef8269da9a933cd8623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Leistungen.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ],
+      "notiz": "Satz 1"
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40278485",
+      "hash": "sha256:e92faf6c7f6480115df867a821d02d6457e0b7cfcdd6464afbbe7fe46218b061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VOG/Leistungen.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ],
+      "notiz": "nur Abs 13 Satz 2 zitiert (Übergangsrecht zu § 6a)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VOG 1972 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VOG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VOG 1972 §6a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VOG/Leistungen.lean",
+        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VOG 1972 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VOG/Ausschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VOG 1972 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VOG/Antrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VOG 1972 §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VOG/Anspruch.lean"
+      ]
+    }
+  ]
+}

@@ -29,6 +29,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 EheG (Fassung seit 1. August 2025), § 21 Abs 2 ABGB | `minderjaehrig_nie_ehefaehig`, `ehefaehig_iff`
+
 namespace AustrianLawLean.EheG.Ehefaehigkeit
 
 open ABGB.Geschaeftsfaehigkeit

@@ -90,6 +90,8 @@ erfolgte, entscheidet `EStG.Krypto.altbestand` (Jahr und Monat).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 93, 95 EStG, § 124b Z 384 lit d | `ohne_angaben_pauschal`, `abzug_pflicht_ab_2024`, `gutschrift_hoechstens_27_5`
+
 namespace AustrianLawLean.EStG.KryptoAbzug
 
 /-- Art der Einkünfte für die Frage, ob inländische Einkünfte vorliegen (§ 93 Abs 2 Z 3). -/

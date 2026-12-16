@@ -58,6 +58,8 @@ Z 19). Beides bleibt außerhalb des Modells (siehe `VStG/`). Für Z 5 siehe `ASc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 130 ASchG (Rahmen) | `wiederholung_nie_milder`, `arbeitnehmer_milder`, `unter_mindeststrafe_unzulaessig`
+
 namespace AustrianLawLean.ASchG.Strafbestimmungen
 
 /-- Wer begeht die Verwaltungsübertretung. -/

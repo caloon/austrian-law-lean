@@ -69,6 +69,8 @@ Eingabe, siehe `## Nicht modelliert` in `VStG/Verjaehrung.lean`; hier setzt ihn 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 4: VwGH Ro 2019/04/0020, Stammrechtssatz Ra 2018/04/0134 RS 5 (Unterlassungsdelikt, § 31 Abs 1 VStG) | `rechtzeitig_wie_entschieden`, `gegenstueck_beginn_mit_erfuellungsfrist`
+
 namespace AustrianLawLean.Praxisfaelle.VStGVerfolgung1
 
 open AustrianLawLean.AVG.Fristen

@@ -46,6 +46,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Der Forstarbeiter in der Dienstwohnung (fiktiv; Kündigung, Freizeit, Räumung, Abfertigung: Mitarbeitervorsorge, Variante alt, Urlaubsersatz) | `jonas_kuendigung`, `jonas_wohnung`, `jonas_abfertigung`, `variante_abfertigung_alt`, `jonas_urlaub`, `variante_selbstkuendigung`
+
 namespace AustrianLawLean.Faelle.LandarbeitsG
 
 open AustrianLawLean.Grundlagen

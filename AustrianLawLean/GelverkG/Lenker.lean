@@ -73,6 +73,8 @@ Weiterbildung nicht hinreichend nachweisen kann.“ Das Modell übernimmt das in
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14a, 14c, 18b bis 18e GelverkG (Fahrerqualifizierungsnachweis, Weiterbildung, Wochenarbeitszeit, Ruhepausen, Nachtarbeit des selbstständigen Kraftfahrers) | `mitfuehrpflicht_beispiele`, `qualitaetssicherung_allein_kein_widerruf`, `jede_woche_bis_48_stunden_zulaessig`, `ruhepause_beispiele`, `nachtarbeit_hoechstens_nachtzeit`
+
 namespace AustrianLawLean.GelverkG.Lenker
 
 open AustrianLawLean.Grundlagen

@@ -169,6 +169,8 @@ Standort, verkehrs- und betriebssicherer Zustand) sind Parameter der Aufrufer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 37, 43, 44, 59 KFG, VwGH Ra 2015/11/0105 | `zulassung_genau_ohne_maengel`, `ausnahme_beispiele`, `abmeldung_beispiele`, `mehr_gruende_nie_milder`, `kennzeichen_beispiele`
+
 namespace AustrianLawLean.KFG.Zulassung
 
 open AustrianLawLean.AVG.Fristen

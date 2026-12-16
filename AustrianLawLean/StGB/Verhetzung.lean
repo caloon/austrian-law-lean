@@ -55,6 +55,8 @@ Die Strafrahmen sind Daten mit beidseitigen Grenzen (`Strafrahmen`, Abs 3 mit Un
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 283 Abs 1 bis 4 StGB (Verhetzung): geschlossener Merkmalskatalog, drei Varianten, Richtwerte 10 und 30 (nie `nein` unter dem Richtwert), Strafrahmen Abs 1 bis 4 mit Mindeststrafe bei Abs 3 | `katalog_geschlossen`, `unter_richtwert_nie_nein`, `richtwert_nie_nein`, `rahmen_grenzen`, `abs3_mindeststrafe`, `keinTatbestand_nur_bei_nein`, `offen_bleibt_offen`, `anderes_merkmal_kein_tatbestand`, `ohne_hassweckung_kein_tatbestand`, `ohne_absicht_kein_tatbestand_z2`
+
 namespace AustrianLawLean.StGB.Verhetzung
 
 open AustrianLawLean.Grundlagen.Wertung

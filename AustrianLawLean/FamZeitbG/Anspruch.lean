@@ -346,6 +346,8 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h | `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
+
 namespace AustrianLawLean.FamZeitbG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung

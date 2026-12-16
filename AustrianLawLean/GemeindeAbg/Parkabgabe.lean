@@ -66,6 +66,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Parkabgaben der Gemeinden nach den Landesgesetzen (Kurzparkzonenabgabe ohne Höchstgrenze im Wortlaut, Parkgebühr außerhalb von Kurzparkzonen mit Höchstsätzen in Kärnten, Niederösterreich, Salzburg, Steiermark, Tirol, Vorarlberg mit Stichtag 1. 1. 2026), Befreiungen nach § 17 Abs 3 Z 5 FAG 2024, Kennzeichnung des Ausweises; VwGH Ra 2023/16/0108 | `kurzparkzone_ohne_grenze`, `ktn_hoechstsatz`, `aussen_hoechstsaetze`, `aussen_nicht_geregelt`, `vbg_stichtag_2026`, `sbg_tagespauschale`, `ooe_bund_im_rahmen`, `ooe_befreiung_abweichung`, `ungekennzeichnet_zahlt`, `einheiten_beispiele`, `beispiel_steiermark`
+
 namespace AustrianLawLean.GemeindeAbg.Parkabgabe
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

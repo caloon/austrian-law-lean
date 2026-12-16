@@ -121,6 +121,8 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 245, 262, 264 BAO, VwGH Ra 2024/13/0082, Ra 2021/15/0068 | `bao_frist_nie_kuerzer_als_vwgvg`, `monat_mind_vier_wochen`, `hemmung_nie_verkuerzt`, `antrag_allein_genuegt_nicht`, `fristbeginn_ohne_begruendung`
+
 namespace AustrianLawLean.BAO.Beschwerde
 
 open AustrianLawLean.AVG.Fristen

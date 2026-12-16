@@ -56,6 +56,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Einige Rechtssätze
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 218, 219 StGB (sexuelle Belästigung, Subsidiarität, Ermächtigung, Ankündigung), OGH RS0095733, RS0134495, RS0132459, RS0128606, RS0095341, RS0091902, RS0095648, RS0095660 | `subsidiaritaet`, `ermaechtigung_218`, `beispiele_219`
+
 namespace AustrianLawLean.StGB.SexuelleBelaestigung
 
 open AustrianLawLean.Grundlagen.Wertung

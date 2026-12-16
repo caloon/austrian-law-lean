@@ -45,6 +45,8 @@ Keine Spannung im Sinn von AGENTS.md (Wortlaut und Rechtsprechung stehen nicht b
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 715, 716 ABGB, OGH RS0113001, RS0015349 | `datierung_geht_vor`, `nicht_beigesetzt_hindert_nicht`, `formloser_vorbehalt_unwirksam`
+
 namespace AustrianLawLean.ABGB.EinschraenkungMehrereVerfuegungen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

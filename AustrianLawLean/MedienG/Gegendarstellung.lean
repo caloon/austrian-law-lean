@@ -211,6 +211,8 @@ Satz 3 ABGB und mit Art 5 rechtzeitig (`sonntag_annahme_entscheidet`). Für eine
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10, 11, 13 MedienG, §§ 902, 903 ABGB, OGH 13 Os 127/95, RS0017537, RS0017541, OLG Wien 19 Bs 472/97 | `fristEnde_nicht_vorher`, `frist_ende_beispiele`, `fristEnde_eq_plusMonate`, `ogh_13_os_127_95`, `frist_monatsende_grenze`, `sonntag_annahme_entscheidet`, `meinung_kein_anspruch`, `ausschluss_nie_anspruch`, `anspruch_gdw`, `termin_beispiele`, `termin_mit_vorlauf_nie_spaeter`
+
 namespace AustrianLawLean.MedienG.Gegendarstellung
 
 open AustrianLawLean.Grundlagen

@@ -1,0 +1,224 @@
+{
+  "gesetzesnummer": "20009251",
+  "normen": [
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40239154",
+      "hash": "sha256:b876fbcabb1b32a27ba7c3ead4ac8ac60258232e67e82416a2e8a4fcdf8cb855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ],
+      "notiz": "Begriffe: Einlage, erstattungsfähige und gedeckte Einlage (100 000 Euro je Einleger und Institut); keine künftige Fassung kundgemacht"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40174303",
+      "hash": "sha256:b235caeec2a45ba4aef05df4a580a8267e1d476ad6ac82b19ffba309048753ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Sicherungsfall und Feststellung (Arbeitstage)"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40174304",
+      "hash": "sha256:6953481727925a52e6681f075d016f0232920e6d9991a650e49a29f833f23cc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Sicherungsfall: Antragsfrist und Erlöschen des Anspruchs"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40189910",
+      "hash": "sha256:22d80fe8c9e35ca075948afc8d655ec3084eb84eeff4e5049f0861ca16d973fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean",
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Ausgeschlossene Einlagen (Z 1 bis 11), Identifizierung zwölf Monate nachholbar"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40189911",
+      "hash": "sha256:038ca0ed08b0c421f1190d55a16fe0b34f4fc55af389088449b03044f8566772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ],
+      "notiz": "Gemeinschaftskonto (gleiche Teile), Gesellschafterkonten, Aufrechnung nach Information"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40174307",
+      "hash": "sha256:ea26c143c5ff83c0735b84eb701fdd840a5cb1d7c95a73d33ac6f7f50ad29bc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ],
+      "notiz": "Zeitlich begrenzt gedeckte Einlagen bis 500 000 Euro, zwölf Monate"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40174308",
+      "hash": "sha256:fa2461bdd1ad9d91639ba950721505e005bdd0336bcbd40fc12339265a3ae807",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean",
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Erstattung: sieben Arbeitstage, Zinsen, Antrag nur für § 12"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40189912",
+      "hash": "sha256:7a51f62d8bf1d6f7bd6fd066d4b41f07a327b4bae2375453d2b4df283bbc6ece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Aufschubgründe Z 1 bis 7 und Aussetzung bei Strafverfahren oder Geldwäschemeldestelle"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40249834",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Ab 1.1.2028 neue Fassung (NOR40280870, BGBl. I Nr. 88/2026, § 61 Abs 9); Modul rechnet beide (Fassung.stand2026 / ab2028)",
+      "bekannt": [
+        "NOR40280870"
+      ]
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40195176",
+      "hash": "sha256:eaf550343f63115abc10203d7a0213d03fd38e3ac8d4380d005a63e1132ba1af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Entschädigung höchstens 20 000 Euro, Auszahlung drei Monate, Anmeldung ein Jahr; keine künftige Fassung"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40195183",
+      "hash": "sha256:7b278234a097d453d1adfa9b29c123ed967726776d0ca3c8cb449c096d49f70d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "90 vH für Nichtnatürliche, Ausschlüsse"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40195179",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Ab 1.1.2028 neue Fassung (NOR40280872): Abs 2 (Vorsorgekassengeschäft) entfällt; Modul rechnet beide",
+      "bekannt": [
+        "NOR40280872"
+      ]
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40281422",
+      "hash": "sha256:3a398f89a06aeb3ecb00fbd0402001363a82d4795317dfb933273ae40364e796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Abs 9: Inkrafttreten der Änderung zum 1.1.2028 (BGBl. I Nr. 88/2026)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean",
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ]
+    }
+  ]
+}

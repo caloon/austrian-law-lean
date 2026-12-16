@@ -10,17 +10,21 @@ Zitate:
 * **§ 1084 ABGB:** „Ist das Kaufstück übergeben worden, so ist der Kaufvertrag abgeschlossen; er wird aber durch den Eintritt der Bedingung wieder aufgelöset. Bey dem Mangel einer ausdrücklichen Zeitbestimmung wird der bey dem Kaufe auf die Probe angenommene Zeitraum vermuthet.“
 * **§ 1085 ABGB:** „Ob der neue Käufer besser sey, beurtheilet der Verkäufer. Er kann den zweyten Käufer, wenn der erste auch noch mehr zahlen wollte, vorziehen. Bey der Auflösung des Vertrages heben sich die Nutzungen der Sache und des Geldes gegen einander auf. In Rücksicht der Verbesserungen oder Verschlimmerungen wird der Käufer gleich einem redlichen Besitzer behandelt.“
 
+* **§ 1082 ABGB** (seit 1. Jänner 2007, BGBl. I Nr. 120/2005, `NOR40070128`): „Ist bei einem Kauf auf Probe keine Probezeit vereinbart worden, so kann der Verkäufer dem Käufer eine angemessene Frist als Probezeit setzen.“
+* **§ 1082 ABGB** (bis 31. Dezember 2006, `NOR12018811`, am RIS mit `--datum 2006-12-31` gelesen): „Ist die Probezeit durch Verabredung nicht bestimmt worden, so wird sie bey beweglichen Sachen auf drey Tage, bey unbeweglichen aber auf ein Jahr angenommen.“
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text --anzahl 10`, `"ABGB §1084"` und `"ABGB §1085"`: je 0 Treffer. Zu diesen Paragraphen steht im RIS (Justiz) kein Rechtssatz, der sie als Norm nennt; es gibt daher nichts zu zitieren. Nicht abgefragt: VwGH und VfGH, und Entscheidungen, die den Vorbehalt eines besseren Käufers ohne Normangabe behandeln (Volltextsuche nicht versucht).
+Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text --anzahl 10`, `"ABGB §1084"` und `"ABGB §1085"`: je 0 Treffer. Zu diesen Paragraphen steht im RIS (Justiz) kein Rechtssatz, der sie als Norm nennt; es gibt daher nichts zu zitieren. Volltextsuche am 15. 12. 2026 (Justiz): „besserer Käufer“ 0 Treffer, „besseren Käufer“ 2 Treffer (RS0081747 zur Vaterschaft, RS0018312 zur Gewährleistung, beide ohne Bezug), „§ 1084 ABGB“ 3 Treffer ohne Bezug (Grundbuch, Revisionsrekurs, Anfechtung); „ABGB §1082“ 2 Treffer (RS0018183, RS0024833, beide zur Zeit vor 2007 bzw. zum Handelsrecht, nicht zu § 1084). Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 
 **Wortlautfragen** (nicht als Spannung geführt, es gibt keine Rechtsprechung):
 * **Welcher Eintritt „der Bedingung“?** § 1083 lässt die Wirklichkeit des Vertrages „bis zum Eintritte der Bedingung“ aufgeschoben sein, § 1084 lässt den übergebenen Vertrag „durch den Eintritt der Bedingung“ wieder aufgelöst werden. Die Bedingung des Vorbehalts ist, dass sich binnen der Zeit ein besserer Käufer meldet und der Verkäufer ihn vorzieht. Liest man „Eintritt“ in beiden Paragraphen gleich, wird der nicht übergebene Vertrag mit dem Vorziehen wirksam (Lesart eintrittIstVorziehen). Liest man § 1083 dahin, dass der Aufschub erst mit dem Ablauf der Zeit ohne Vorziehen endet, wird er dann wirksam und entfällt mit dem Vorziehen (Lesart eintrittIstAusbleiben). Das Modell führt beide Lesarten (`lesarten_aufschub_weichen_nur_ab`) und entscheidet nicht; sie unterscheiden sich nur beim nicht übergebenen Kaufstück und entschiedener Bedingung. Rechtsprechung dazu gibt es im RIS nicht.
-* **Wann steht die Bedingung fest?** § 1083 nennt eine „bestimmte Zeit“, binnen der sich ein besserer Käufer meldet; § 1084 Satz 2 vermutet ohne ausdrückliche Zeitbestimmung den Zeitraum des Kaufs auf Probe. Das Modell nimmt das Ende dieser Zeit als Eingabe (`zeitende1084`) und die Probezeit als Eingabe aus `ABGB.KaufAufProbe`.
+* **Wann steht die Bedingung fest?** § 1083 nennt eine „bestimmte Zeit“, binnen der sich ein besserer Käufer meldet; § 1084 Satz 2 vermutet ohne ausdrückliche Zeitbestimmung den Zeitraum des Kaufs auf Probe. Das Modell nimmt das Ende dieser Zeit als Eingabe (`zeitende1084`) und die Probezeit als Eingabe (nach Lesart A die vom Verkäufer gesetzte Frist, siehe `ABGB.KaufAufProbe`); welche Probezeit es seit 2007 überhaupt gibt, ist die folgende Frage.
+* **Welcher „bey dem Kaufe auf die Probe angenommene Zeitraum“ gilt, seit § 1082 keine gesetzliche Probezeit mehr nennt?** (Befund 14 von Offenes Recht, im Wortlaut offen.) Bis 31. 12. 2006 sagte § 1082, die Probezeit „wird“ bei beweglichen Sachen auf drei Tage, bei unbeweglichen auf ein Jahr „angenommen“; § 1084 Satz 2 verweist mit „angenommene Zeitraum“ erkennbar darauf. Seit 1. 1. 2007 sagt § 1082 nur, dass der Verkäufer eine angemessene Frist als Probezeit setzen „kann“; § 1084 wurde nicht geändert. **Lesart A** (`gesetzteFrist`): Gilt die Frist, die der Verkäufer entsprechend § 1082 setzt (als angemessen vorausgesetzt). **Lesart B** (`leerlauf`): Es gibt keinen angenommenen Zeitraum mehr, die Vermutung läuft leer, aus § 1084 ergibt sich ohne ausdrückliche Zeitbestimmung keine Frist. Beide lassen eine ausdrückliche Zeitbestimmung vorgehen und unterscheiden sich nur, wenn keine ausdrücklich bestimmt ist und der Verkäufer eine Frist gesetzt hat (`lesarten_zeit_weichen_ab_gdw`). **Belege:** Die Erläuterungen zur Regierungsvorlage des HaRÄG (ErläutRV 1058 BlgNR XXII. GP, Materialien, zu Z 11, § 1082 ABGB) sagen nur: »Mit dieser Regelung soll Art. 8 Nr. 18 EVHGB übernommen werden« und die »flexible Frist« in das ABGB zu verlagern; § 1084 kommt in den Materialien nicht vor (Volltextsuche im PDF nach „1084“ und „1083“: kein Treffer). Der Justizausschussbericht (1078 BlgNR XXII. GP) enthält zu den Paragraphen nichts. Eine Entscheidung gibt es nicht (siehe oben). Der Gesetzgeber hat also weder die Verweisung angepasst noch gesagt, was sie jetzt bedeutet. Das Modell entscheidet nicht; `zeitende1084` rechnet mit der Eingabe der Probezeit und entspricht damit Lesart A (`zeitende1084_ist_lesart_a`); die Eingabe ist hier die vom Verkäufer gesetzte Frist. Ob auch eine vereinbarte Probezeit (§ 1080 ff, `ABGB.KaufAufProbe`) ein „angenommener Zeitraum“ ist, regelt der Wortlaut nicht und ist eine weitere offene Frage. **Dritte Lesart, nicht geführt:** Gilt ohne Fristsetzung eine objektiv angemessene Zeit (Wertung des § 1082)? Sie ließe sich nur als Wertung ohne Tatsachengrundlage rechnen; das Modell führt A und B und sagt, dass auch diese Lesart denkbar ist.
 * **Befugnis, keine Pflicht:** § 1083 gibt dem Verkäufer die Befugnis, den besseren Käufer „vorzuziehen“. Das Modell lässt die Bedingung nur eintreten, wenn der Verkäufer den neuen Käufer wirklich vorzieht (Eingabe), nicht schon mit der Meldung.
 * **Verhältnis der Gebote:** § 1085 Satz 2 erlaubt dem Verkäufer, den zweiten Käufer auch dann vorzuziehen, wenn der erste noch mehr zahlen wollte; das Modell lässt die Entscheidung allein vom Urteil des Verkäufers abhängen (`vorzug_unabhaengig_vom_mehrgebot`).
 * **Meldung nach der Zeit:** § 1083 nennt nur die Meldung „binnen“ der bestimmten Zeit. Eine spätere Meldung lässt das Modell die Bedingung nicht eintreten lassen (Annahme 3).
@@ -33,6 +37,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text
 * **§ 1085 Satz 1 und 2: Ob der neue Käufer besser ist, beurteilt der Verkäufer; er kann den zweiten Käufer auch vorziehen, wenn der erste mehr zahlen wollte (`bedingung_eingetreten_gdw`, `vorzug_unabhaengig_vom_mehrgebot`, `meldung_zu_spaet_kein_eintritt`).**
 * **§ 1085 Satz 3: Bei der Auflösung heben sich die Nutzungen der Sache und des Geldes gegeneinander auf: Der Käufer behält die Nutzungen der Sache, der Verkäufer die des Geldes, keine Zahlung dafür (`nutzungen_heben_sich_auf`, `rueckabwicklung_beispiel`).**
 * **Lesarten zu § 1083 (Wortlautfrage):** `lesarten_aufschub_weichen_nur_ab`.
+* **Lesarten zu § 1084 Satz 2 (Wortlautfrage, Befund 14 von Offenes Recht):** Ohne ausdrückliche Zeitbestimmung gilt nach Lesart A die vom Verkäufer gesetzte Frist, nach Lesart B keine; sie weichen genau dann ab, wenn keine ausdrückliche Zeit bestimmt ist und eine Frist gesetzt wurde (`lesarten_zeit_weichen_ab_gdw`, Grenzen beidseitig in `lesarten_zeit_beispiel`). Wo keine Zeit bestimmbar ist, bleibt der Stand der Bedingung offen (`bedingungsstandL`, `ohne_zeit_offen`).
 
 **Annahmen:** (1) Ob der Verkäufer den neuen Käufer für besser hält und ob er ihn vorzieht, sind Tatsachen und Eingaben; der Verkäufer entscheidet (§ 1085 Satz 1), das Modell prüft kein objektives „besser“. (2) Der Vorbehalt wurde verabredet; die Zeit ist ein gültiger Kalendertag und Eingabe. Der letzte Tag der bestimmten Zeit gehört noch zur Zeit. (3) Eine Meldung nach dem letzten Tag der bestimmten Zeit lässt die Bedingung nicht eintreten. (4) Beträge sind ganze Cent. (5) „Auflösung des Vertrages“ in § 1085 Satz 3 ist die Auflösung nach § 1084 durch den Eintritt der Bedingung.
 
@@ -44,6 +49,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1083 bis 1085 ABGB | `vorzug_unabhaengig_vom_mehrgebot`, `zeitende_ausdruecklich`, `zeitende_vermutet`, `bedingung_eingetreten_gdw`, `meldung_zu_spaet_kein_eintritt`
 
 namespace AustrianLawLean.ABGB.BessererKaeufer
 
@@ -79,6 +86,49 @@ theorem zeitende_ausdruecklich (d p : Datum) : zeitende1084 (some d) p = d := rf
 /-- **Befund (§ 1084 Satz 2):** Ohne ausdrückliche Zeitbestimmung gilt die Probezeit. -/
 theorem zeitende_vermutet (p : Datum) : zeitende1084 none p = p := rfl
 
+/-! ## Der vermutete Zeitraum seit 2007 (§ 1084 Satz 2, § 1082): zwei Lesarten -/
+
+/-- Lesart zu § 1084 Satz 2: Was ist der „bey dem Kaufe auf die Probe angenommene Zeitraum“, seit § 1082 keine gesetzliche Probezeit mehr nennt? Das Gesetz sagt es nicht; keine Entscheidung (siehe Spannungen). -/
+inductive Lesart1084 where
+  /-- A: Es gilt die Frist, die der Verkäufer entsprechend § 1082 als Probezeit setzt (als angemessen vorausgesetzt). -/
+  | gesetzteFrist
+  /-- B: Es gibt keinen angenommenen Zeitraum mehr; die Vermutung läuft leer. -/
+  | leerlauf
+  deriving DecidableEq, Repr
+
+/-- § 1084 Satz 2 nach Lesart `l`: letzter Tag der bestimmten Zeit, falls bestimmbar. `ausdruecklich`: die ausdrücklich bestimmte Zeit; `gesetzteFristEnde`: Ende der vom Verkäufer nach § 1082 gesetzten Frist (angemessen vorausgesetzt), falls er eine gesetzt hat. `none`: Aus § 1084 ergibt sich keine Zeit. Eine ausdrückliche Zeitbestimmung geht in beiden Lesarten vor. -/
+def zeitende1084L (l : Lesart1084) (ausdruecklich gesetzteFristEnde : Option Datum) : Option Datum :=
+  match ausdruecklich with
+  | some d => some d
+  | none =>
+    match l with
+    | .gesetzteFrist => gesetzteFristEnde
+    | .leerlauf => none
+
+/-- **Befund (§ 1084 Satz 2):** Eine ausdrückliche Zeitbestimmung geht in beiden Lesarten vor. -/
+theorem zeitende_L_ausdruecklich (l : Lesart1084) (d : Datum) (f : Option Datum) :
+    zeitende1084L l (some d) f = some d := by
+  cases l <;> rfl
+
+/-- **Befund (Lesarten zu § 1084 Satz 2):** Die Lesarten weichen genau dann ab, wenn keine ausdrückliche Zeit bestimmt ist und der Verkäufer eine Frist gesetzt hat. -/
+theorem lesarten_zeit_weichen_ab_gdw (a f : Option Datum) :
+    zeitende1084L .gesetzteFrist a f ≠ zeitende1084L .leerlauf a f ↔ a = none ∧ f ≠ none := by
+  cases a <;> cases f <;> simp [zeitende1084L]
+
+/-- Die bisherige Funktion `zeitende1084` ist Lesart A: Sie nimmt die Probezeit als gegeben. -/
+theorem zeitende1084_ist_lesart_a (a : Option Datum) (p : Datum) :
+    some (zeitende1084 a p) = zeitende1084L .gesetzteFrist a (some p) := by
+  cases a <;> rfl
+
+/-- Beispiel (Nicht-Leerheit, Grenzen): Ohne ausdrückliche Zeit und mit gesetzter Frist bis 14. 3. 2027 ergibt A den 14. 3. 2027, B nichts; mit ausdrücklicher Zeit bis 31. 3. 2027 beide den 31. 3.; ohne ausdrückliche Zeit und ohne gesetzte Frist beide nichts. -/
+theorem lesarten_zeit_beispiel :
+    zeitende1084L .gesetzteFrist none (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 14⟩ ∧
+    zeitende1084L .leerlauf none (some ⟨2027, 3, 14⟩) = none ∧
+    zeitende1084L .gesetzteFrist (some ⟨2027, 3, 31⟩) (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 31⟩ ∧
+    zeitende1084L .leerlauf (some ⟨2027, 3, 31⟩) (some ⟨2027, 3, 14⟩) = some ⟨2027, 3, 31⟩ ∧
+    zeitende1084L .gesetzteFrist none none = none ∧ zeitende1084L .leerlauf none none = none := by
+  decide
+
 /-- §§ 1083, 1085: Stand der Bedingung. `ende`: letzter Tag der bestimmten Zeit; `stichtag`: Tag der Betrachtung; `meldungAm`: Tag, an dem sich ein neuer Käufer gemeldet hat; `vorgezogen`: Der Verkäufer zieht ihn vor (Ergebnis von vorzieht1085). Eingetreten ist die Bedingung, wenn sich binnen der Zeit ein Käufer meldet und der Verkäufer ihn vorzieht (Annahmen 1 bis 3). -/
 def bedingungsstand (ende stichtag : Datum) (meldungAm : Option Datum) (vorgezogen : Bool) : Bedingungsstand :=
   match meldungAm with
@@ -105,6 +155,28 @@ theorem ausstehend_bis_letzter_tag :
     bedingungsstand ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ (some ⟨2027, 3, 10⟩) false = .ausstehend ∧
     bedingungsstand ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 10⟩) false = .ausgefallen ∧
     bedingungsstand ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 10⟩) true = .eingetreten := by
+  decide +kernel
+
+/-- §§ 1083, 1084 Satz 2, 1085 nach Lesart `l` der Zeit: Stand der Bedingung, wenn die Zeit aus `zeitende1084L` hervorgeht; `none`, wenn keine Zeit bestimmbar ist (dann ist offen, ob die Bedingung aussteht oder ausgefallen ist; das Modell entscheidet nicht). Die übrigen Eingaben wie bei `bedingungsstand`. -/
+def bedingungsstandL (l : Lesart1084) (ausdruecklich gesetzteFristEnde : Option Datum) (stichtag : Datum)
+    (meldungAm : Option Datum) (vorgezogen : Bool) : Option Bedingungsstand :=
+  (zeitende1084L l ausdruecklich gesetzteFristEnde).map fun ende => bedingungsstand ende stichtag meldungAm vorgezogen
+
+/-- **Befund (§ 1084 Satz 2):** Der Stand der Bedingung bleibt genau dann offen (`none`), wenn keine Zeit bestimmbar ist (keine ausdrückliche, und nach Lesart B oder ohne gesetzte Frist auch keine vermutete). -/
+theorem ohne_zeit_offen (l : Lesart1084) (a f : Option Datum) (s : Datum) (m : Option Datum) (v : Bool) :
+    bedingungsstandL l a f s m v = none ↔ zeitende1084L l a f = none := by
+  simp [bedingungsstandL]
+
+/-- Beispiel (Grenzen, beide Lesarten): Ohne ausdrückliche Zeit und mit gesetzter Frist bis 14. 3. 2027 steht die Bedingung am 14. 3. nach Lesart A aus, am 15. 3. ist sie ausgefallen; nach Lesart B ist sie an beiden Tagen offen; mit Meldung am 14. 3. und Vorziehen ist sie nach A eingetreten, ohne Vorziehen oder bei Meldung am 15. 3. nicht. -/
+theorem lesarten_zeit_stand_beispiel :
+    bedingungsstandL .gesetzteFrist none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 14⟩ none false = some .ausstehend ∧
+    bedingungsstandL .gesetzteFrist none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 15⟩ none false = some .ausgefallen ∧
+    bedingungsstandL .leerlauf none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 14⟩ none false = none ∧
+    bedingungsstandL .leerlauf none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 15⟩ none false = none ∧
+    bedingungsstandL .gesetzteFrist none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 15⟩ (some ⟨2027, 3, 14⟩) true = some .eingetreten ∧
+    bedingungsstandL .gesetzteFrist none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 15⟩ (some ⟨2027, 3, 14⟩) false = some .ausgefallen ∧
+    bedingungsstandL .gesetzteFrist none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 15⟩ (some ⟨2027, 3, 15⟩) true = some .ausgefallen ∧
+    bedingungsstandL .leerlauf none (some ⟨2027, 3, 14⟩) ⟨2027, 3, 15⟩ (some ⟨2027, 3, 14⟩) true = none := by
   decide +kernel
 
 /-! ## Wirkung auf den Vertrag (§§ 1083, 1084) -/

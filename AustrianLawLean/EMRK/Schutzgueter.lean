@@ -74,6 +74,8 @@ Alle vier Güter sind `Wertung` mit der Voreinstellung `offen`. Ein feststehende
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 8 Abs 1 EMRK als Katalog der vier Schutzgüter (Privatleben, Familienleben, Wohnung, Briefverkehr) als Wertungen mit `offen`, Brücke zur Eingriffsschablone (`EMRK/Eingriff.lean`) und zum Hausrecht, Lebensform → Schutzgut nur nach gelesenen Rechtssätzen (VfGH G16/2013 ua, G230/2021, B1405/10) | `schutzbereich_ja_iff`, `schutzbereich_nein_iff`, `leer_ist_offen`, `unentschieden_gibt_offen`, `nichtBetroffen_nur_wenn_alle_nein`, `lebensgemeinschaft_familienleben`, `wohnung_und_hausrecht`
+
 namespace AustrianLawLean.EMRK.Schutzgueter
 
 open Grundlagen.Wertung

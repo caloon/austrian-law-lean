@@ -67,6 +67,8 @@ gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 49b B-VG, §§ 1, 2 VBefrG, VfGH WIII2/2013 | `findet_statt_braucht_beschluss`, `wahl_nie_gegenstand`, `gleichstand_keine_mehrheit`
+
 namespace AustrianLawLean.VBefrG.Volksbefragung
 
 open AVG.Fristen (Tag Kalender)

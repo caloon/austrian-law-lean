@@ -111,6 +111,8 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung; am 12. Dezember 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25, 34 Abs 7 NEHG 2022, § 4a NEHG-Entlastungsmaßnahmenverordnung | `mehrbelastung_staffel`, `mehrbelastung_2026_offen`, `entlastung_nur_betriebsinhaber`, `mehrbelastung_rechnung`, `kuerzung_nie_mehr`, `gesamt_nie_ueber_obergrenze`, `summe_gekuerzt_hoechstens_grenze`, `rundungsrest_unter_einem_cent_je_antrag`, `mehr_beantragt_weniger`, `gekuerzt_monoton_eigener_antrag`, `mehrbelastung_2023_angepasst`
+
 namespace AustrianLawLean.NEHG.Entlastung
 
 /-! ## Mehrbelastung je Liter (§ 25 Abs 3) -/

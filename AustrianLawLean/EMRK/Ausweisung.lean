@@ -65,6 +65,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Abschiebungsverbot (Refoulement nach Art 2 und 3 EMRK und den Protokollen, Brücke zu § 50 FPG ohne Umdeutung von Offen), 4. ZP Art 4 (Kollektivausweisung), 7. ZP Art 1 (Garantien bei Ausweisung), VfGH E300/2022, B711/94, EGMR RS0125331 (Čonka), RS0129577/RS0129578 (Hirsi Jamaa) | `verboten_iff`, `keinHindernis_iff`, `gefahr_ja_schlaegt_offen`, `bruecke_fpg`, `offen_gefahr_nie_zulaessig`, `unzulaessig50_nein_iff`, `verboten_sperrt`, `gewahrt7_iff`, `entscheidung_mangel_schlaegt_offen`
+
 namespace AustrianLawLean.EMRK.Ausweisung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

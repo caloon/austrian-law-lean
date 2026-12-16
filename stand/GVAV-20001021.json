@@ -1,0 +1,17 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001021",
+  "normen": [
+    {
+      "kurz": "GVAV",
+      "gesetzesnummer": "20001021",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052544",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

@@ -35,6 +35,8 @@ sind Verstöße gegen die Pflichten des AWG (siehe `AWG.Strafen`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 2, 2a AWG 2002 (Abfallhierarchie, Abweichung nur mit Gesamtbetrachtung) | `rang_injektiv`, `vermeidung_immer_befolgt`, `abweichung_ohne_gesamtbetrachtung_unzulaessig`, `alle_ausgaenge`
+
 namespace AustrianLawLean.AWG.Hierarchie
 
 /-- Die fünf Stufen der Abfallhierarchie (§ 1 Abs 2 AWG, in dieser Reihenfolge von der besten zur schwächsten). -/

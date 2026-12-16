@@ -71,6 +71,8 @@ Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 10a, 11, 13 Abs 3a GelverkG (Ausflugsfahrten, Platzvergabe, Bezeichnung, Mietfahrzeuge, Grenzverkehr, Assistenzhunde) | `platzvergabe_nur_mit_reisebuero`, `meldepflichtig_nur_grosse_klassen`, `kabotage_braucht_genehmigung`, `assistenzhund_immer_befoerdern`
+
 namespace AustrianLawLean.GelverkG.Ausuebung
 
 open AustrianLawLean.GelverkG.Konzession

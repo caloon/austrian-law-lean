@@ -109,6 +109,8 @@ Aufschubgründe zugleich sind nicht modelliert (ein Grund oder keiner).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 10, 13, 14 ESAEG | `ohne_grund_sieben_arbeitstage`, `aussetzung_hat_vorrang`, `drei_monate_nur_z4_z6`, `antrag_nur_bei_paragraph12`, `verhindert_nie_verspaetet`
+
 namespace AustrianLawLean.ESAEG.Erstattung
 
 open Grundlagen

@@ -49,6 +49,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Es fand sich keine Entscheidung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 213, 225, 225a, 226 ABGB | `ohne_genehmigung_unwirksam`, `gefahr_im_verzug_wirksam`, `ohne_zeugnis_gericht`, `endet225a_gdw`, `antragsfrist_grenze`, `lesarten226_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.ObsorgeAndere
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

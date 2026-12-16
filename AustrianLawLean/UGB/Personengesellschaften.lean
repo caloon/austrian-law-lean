@@ -128,6 +128,8 @@ zur Kommanditistenhaftung großteils unter der Vorgängernorm läuft, `"HGB §17
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 105, 123, 125, 128, 160, 161, 164, 170 bis 173, 176 UGB, OGH RS0061943, RS0061999 | `kommanditist_nie_mehr_als_haftsumme`, `einlage_befreit`, `rueckzahlung_laesst_haftung_wiederaufleben`, `nach_eintragung_nie_mehr_als_vor`
+
 namespace AustrianLawLean.UGB.Personengesellschaften
 
 /-- Art der Beteiligung an einer OG oder KG. -/

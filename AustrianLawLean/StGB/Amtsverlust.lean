@@ -52,6 +52,8 @@ Keine dokumentierte Abweichung zu § 27 selbst; zur bedingten Nachsicht des Amts
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 StGB (Amtsverlust, Ende anderer Rechtsfolgen nach fünf Jahren), OGH RS0090527, RS0090525, RS0090521 | `amtsverlust_grenzen`, `fahrlaessig_kein_amtsverlust`, `rechtsfolge_ende`
+
 namespace AustrianLawLean.StGB.Amtsverlust
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -92,6 +92,8 @@ in Cent, Quoten in Promille, die Quote wird beim Abzug abgerundet, der Schaden d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 25 Abs 3 Z 2, § 36 Abs 2 GmbHG, OGH RS0131905, RS0131906, RS0059751 | `zahlung_in_der_frist`, `wortlaut_impliziert_rechtsprechung`, `schaden_le_zahlung`, `einberufung_monoton`
+
 namespace AustrianLawLean.IO.InsolvenzGmbH
 
 open AustrianLawLean.URG.Reorganisation

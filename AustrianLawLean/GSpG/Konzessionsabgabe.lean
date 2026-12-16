@@ -54,6 +54,8 @@ ausdrücklich auf § 17 übertragen (Anwendung).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 17 GSpG (Konzessionsabgabe: Lotto in zwei Stufen, elektronische Lotterien), § 57 Abs 2 GSpG | `elektronische_lotterie_gleiche_last`, `lotto_500_millionen`, `lotto_monoton`, `lotto_zwischen`, `lotto_stufe_grenze`, `lotterie_gesamtlast_wortlaut`, `faelligkeit_konzessionsabgabe`
+
 namespace AustrianLawLean.GSpG.Konzessionsabgabe
 
 open AustrianLawLean.GSpG.Gluecksspielabgabe

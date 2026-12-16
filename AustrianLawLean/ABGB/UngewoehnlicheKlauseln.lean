@@ -41,6 +41,8 @@ Abfrage am 14. 12. 2026: `ris.py judikatur "ABGB §864a"` (Justiz, 80 Treffer, d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 864a ABGB, OGH RS0014659, RS0014646, RS0014627 | `nichtBestandteil_gdw`, `hinweis_rettet`, `lesarten_nachteil_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.UngewoehnlicheKlauseln
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -64,6 +64,8 @@ zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30, 48 Oö. Fischereigesetz 2020 | `entnahme_erlaubt_genau_dann`, `ohne_legitimation_strenger_als_vergessen`, `verfall_nur_bei_schwerem`
+
 namespace AustrianLawLean.OoeFischG.Schonzeit
 
 /-- Ein gefangenes Wassertier. `inSchonzeit`: Fang in der festgesetzten Schonzeit; `laengeMm`,

@@ -75,6 +75,8 @@ Keine. Der Wortlaut von Art 66 Satz 1 und der Rechtssatz des VfGH, er sage im We
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 63, 66 und 67 St. Germain: Gleichheit ohne Unterschied der Rasse, Sprache oder Religion (Schablone `gleichheit_pruefe`, nur Staatsangehörige, B65/74), Schutz der Einwohner, Religionsübung mit Schranke, freier Sprachgebrauch, Sprache vor Gericht (Satz 4), gleiche Behandlung der Minderheiten | `pruefeSatz1_alle_ausgaenge`, `merkmal_nicht_genannt_nicht_gerechtfertigt`, `fremder_nicht_betroffen`, `personenkreis_verschieden`, `pruefeSatz1_bestimmt_bleibt`, `behoerdenverkehr_nicht_satz3`, `minderheit_offen_nie_ungleich`
+
 namespace AustrianLawLean.StVStGermain.Gleichheit
 
 open Grundlagen.Wertung

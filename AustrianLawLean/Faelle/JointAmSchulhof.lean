@@ -79,6 +79,8 @@ SMG § 11 (`NOR12141020`), § 13 (`NOR40244887`), § 27 (`NOR40180743`), § 28 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.9: §§ 27, 35 SMG, § 4 JGG, §§ 2b, 12 TNRSG, Wiener Jugendschutz | `jan_cannabis`, `jan_ruecktritt`, `jan_schulhof`, `max_haendler`
+
 namespace AustrianLawLean.Faelle.JointAmSchulhof
 
 open SMG TNRSG Grundlagen

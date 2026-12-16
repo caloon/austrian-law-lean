@@ -124,6 +124,8 @@ Gemeinde und Jahr; ob Kommunalsteuer entrichtet werden musste, ergibt sich aus `
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 6, 7, 8 ORFBeitrG, § 31 Abs 19 ORF-G, VwGH Ra 2025/15/0009, Ra 2025/15/0014 | `einmal_je_adresse`, `betriebsstaette_verdraengt_privatpflicht`, `fassungen_unterschiedlich`, `deckel_100`, `staffelung_monoton`
+
 namespace AustrianLawLean.ORFBeitrG.Beitragspflicht
 
 /-! ## Höhe -/

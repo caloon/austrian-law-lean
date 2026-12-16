@@ -259,6 +259,8 @@ die Höhe der zurückbehaltenen Summe sind nicht modelliert. Der Unterschied am 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4 Abs 4, 7 Abs 4, 9 Abs 4, 10, 14 BTVG, OGH RS0129938, RS0134756, RS0129152, RS0132450 | `rest_zwei_prozent`, `b_nie_mehr_als_a`, `zusatzsicherheit_deckt_vorsprung`, `konform_b_dann_konform_a`, `vor_baubeginn_feststehender_mangel`, `rechtsprechung_faellig_heisst_nicht_zahlen`
+
 namespace AustrianLawLean.BTVG.Ratenplan
 
 open Grundlagen.Wertung (Wertung)

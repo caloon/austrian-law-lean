@@ -31,7 +31,8 @@ NOR_LINK = re.compile(r'href="https://www\.ris\.bka\.gv\.at/Dokumente/Bundesnorm
 
 
 def stand_laden() -> dict:
-    return json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    import stand_daten
+    return stand_daten.laden(ROOT)
 
 
 def kopie_mit(aenderung) -> Path:
@@ -39,7 +40,8 @@ def kopie_mit(aenderung) -> Path:
     wurzel = Path(tempfile.mkdtemp(prefix="gesetze-test-"))
     (wurzel / "site").mkdir()
     shutil.copytree(ROOT / "site" / "gesetze", wurzel / "site" / "gesetze")
-    shutil.copy(ROOT / "stand.json", wurzel / "stand.json")
+    import stand_daten   # der ganze Stand als eine Datei: so lässt er sich im Test leicht verfälschen
+    (wurzel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
     shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze/alle.html
     aenderung(wurzel)
@@ -147,7 +149,7 @@ class TestSeiten(unittest.TestCase):
         cls.stand = stand_laden()
 
     def seiten_von(self, kurz: str) -> list[dict]:
-        return [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{kurz.lower()}/")]
+        return [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{gs.gesetz_seitenname(kurz)}/")]
 
     def test_zahlen_wie_stand_json(self) -> None:
         """Unabhängig nachgezählt: erfasst = Norm in stand.json mit Hash und Modulen, deren Dokumentnummer in der Liste steht."""
@@ -170,7 +172,7 @@ class TestSeiten(unittest.TestCase):
                 auf_seiten += NOR_LINK.findall(s["md"])
             self.assertEqual(sorted(auf_seiten), sorted(e["nor"] for e in daten["eintraege"]),
                              f"{z['kurz']}: Tabellen und Datei stimmen nicht überein")
-            haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{z['kurz'].lower()}.html")
+            haupt = next(s for s in self.seiten if s["rel_url"] == f"gesetze/{gs.gesetz_seitenname(z['kurz'])}.html")
             gezeigt = set(auf_seiten) | set(NOR_LINK.findall(haupt["md"]))
             nors = {e["nor"] for e in daten["eintraege"]}
             for n in self.stand["normen"]:

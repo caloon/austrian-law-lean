@@ -1,0 +1,49 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000252",
+  "normen": [
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40053222",
+      "hash": "sha256:775f7b339e410c770a30a9f2550ccc0aee8b70ba9eed4763f8cbca35a530c1e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40053223",
+      "hash": "sha256:6602d7254e2f33afceb948ac2a3ca37f8c7a1e2d81f3657696d2910511d1530e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler NSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40021023",
+      "hash": "sha256:a42144bb1d2134c3d54ae9e23206c9e28fecc87590c14736e82c4ba69a86f812",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "Fassung seit 20.4.2005: Gewässerschutz, 5 m Uferstreifen, 500 m bei Seen über 2 000 m²",
+      "land": "Tirol"
+    }
+  ]
+}

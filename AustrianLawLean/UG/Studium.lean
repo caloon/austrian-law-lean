@@ -100,6 +100,8 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 54, 59a, 61, 66, 68 UG | `erlischt_monoton`, `beurlaubung_verschiebt_nicht`, `anerkennung_ausserhalb_zaehlt_nicht`, `mindeststudienleistung_loescht`
+
 namespace AustrianLawLean.UG.Studium
 
 /-! ## Datum und Semesterart -/

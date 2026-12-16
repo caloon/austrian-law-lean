@@ -73,6 +73,8 @@ ABGB §§ 21, 177 (siehe `ABGB/Geschaeftsfaehigkeit.lean`, `ABGB/Obsorge.lean`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.7: Die Pässe für die Kreta-Reise (PassG, GebG, StbG § 27, Obsorge) | `jonas_personalausweis`, `lena_antrag`, `georg`, `gesamtkosten`
+
 namespace AustrianLawLean.Faelle.Reisepaesse
 
 open PassG.Versagung PassG.Ausstellung GebG.Reisedokumente

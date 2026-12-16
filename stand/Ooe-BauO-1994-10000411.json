@@ -1,0 +1,136 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000411",
+  "normen": [
+    {
+      "kurz": "Oö. BauO 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40027091",
+      "hash": "sha256:b641a7135b030c8ccf1793f4b361f6a595d401ab1dcbc1ab774984d390b18d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OoeBauO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1 Z 1"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40025038",
+      "hash": "sha256:0a041bd676b0b1987ec19b2d0fe6ed8abd3e83e36f3aa55ead8b26a6972a7062",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OoeBauO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1 Z 6, 9, 9b, 14"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40025040",
+      "hash": "sha256:ac9b8ef1d2ef09a6a677dfcf75a63ff691d4ba1506821658b3880fe7d5a87eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OoeBauO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Z 4, 7, 11, 15"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40007171",
+      "hash": "sha256:b4066f59942ac79f470a69f8e1fa0f73718b42fbedd7b09c95f7bd9fde34a604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40027090",
+      "hash": "sha256:1083f155bc1a00c2033929e17c2bf0b4034f7ccac4890445179f5377f0a2172a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Fassung ab 1. 9. 2026 (LGBl. Nr. 62/2026, nur redaktionell)"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40013664",
+      "hash": "sha256:b857171b7ac6dd1dca9adda6d54c40594c4c78a482782532cd27aac55dd6d698",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40022377",
+      "hash": "sha256:8e5591a7add330a0d78dfdb36d76c99d2b00de97bdd7f08c39f865e23f5c6f0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "nur Abs 2 Z 5 zitiert (Verweis des § 21 Abs 1 Z 1)"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40022394",
+      "hash": "sha256:3add53455d3095701d582eea633399016a3d22c6bf98cac5f124a9e684a89c51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. BauO 1994 §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ]
+    }
+  ]
+}

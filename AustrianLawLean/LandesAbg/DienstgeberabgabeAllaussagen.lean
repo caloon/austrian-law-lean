@@ -56,6 +56,8 @@ Die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungss�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5, 7 Abs 1 Wr. DGAG (Ergänzung zu `LandesAbg/Dienstgeberabgabe.lean`; Rechtsprechung dort) | `abgabe_antiton_alter`, `abgabe_ab_55_null`, `abgabe_monoton_arbeitszeit`, `abgabe_bis_600_null`, `abgabeBetrieb_append`, `angefangeneWochen_kleinste`, `rueckerstattung_entgelt_gdw`, `einkommensGrenze_rundung`, `rueckerstattung_monoton`
+
 namespace AustrianLawLean.LandesAbg.DienstgeberabgabeAllaussagen
 
 open Dienstgeberabgabe

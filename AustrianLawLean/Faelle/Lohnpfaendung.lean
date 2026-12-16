@@ -81,6 +81,8 @@ EO § 290a (`NOR40234147`), § 290b (`NOR40041590`), § 291 (`NOR40041591`), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.2: EO §§ 290b, 291a, 291b, IO §§ 194, 199 ff, 283 Abs 9 | `jonas_bank`, `jonas_sonderzahlung`, `jonas_lena`, `jonas_zahlungsplan`, `jonas_abschoepfung`, `jonas_altfall_tilgungsplan`
+
 namespace AustrianLawLean.Faelle.Lohnpfaendung
 
 open EO.Existenzminimum EO.Unterhaltsexekution

@@ -78,6 +78,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 961 (30 Treffer), § 964 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 961 bis 967 ABGB, OGH RS0130447, RS0019022 | `lesarten_beweis_weichen_nur_bei_ungeklaert`, `lesarten_tag_weichen_nur_am_letzten_tag`, `zufall_haftet_gdw`
+
 namespace AustrianLawLean.ABGB.VerwahrungHaftung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

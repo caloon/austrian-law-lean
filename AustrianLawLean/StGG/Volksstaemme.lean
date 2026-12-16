@@ -64,6 +64,8 @@ Dagegen VfGH B161/58 (12. 3. 1959): „Es kann dahingestellt bleiben, ob Art. 19
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 19 StGG (Gleichberechtigung der Volksstämme): Lesarten der Fortgeltung (VfGH B160/52 und B251/61 „derogiert“, B161/58 „dahingestellt“, RIS „Geltung fraglich“), nie anwendbar `ja`; Spannung Höchstgericht | `keine_lesart_ja`, `nie_ableitbar`, `derogiert_ableitung_nein`, `rechtsprechung_strenger`
+
 namespace AustrianLawLean.StGG.Volksstaemme
 
 open Grundlagen.Wertung

@@ -60,6 +60,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1326, 1327, 1329 ABGB, OGH RS0031071, RS0031084, RS0031128, RS0031203, RS0031273, RS0030461 | `anspruch1326_gdw`, `ersatz1327_gdw`, `nicht_berechtigte_tragen_nichts_bei`, `arrest_braucht_vorsatz`, `lesarten_vorsatz_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.VerunstaltungTodFreiheit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -42,6 +42,8 @@ RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Die Bestellung aus dem Drittland (T-Shirt für 5 Euro und Uhr für 149 und 150,01 Euro, Pauschalzoll, Einfuhrumsatzsteuer, Paketsteuer, Reisefreimenge einer Flugreisenden; erfundene Zahlen) | `lena_tshirt`, `lena_uhr`, `lena_grenze`, `lena_paketsteuer`, `mia_freimenge`, `lena_unternehmerin`
+
 namespace AustrianLawLean.Faelle.Drittlandbestellung
 
 open AustrianLawLean.Einfuhr

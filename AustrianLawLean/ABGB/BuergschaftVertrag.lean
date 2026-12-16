@@ -88,6 +88,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1346"` (162 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1346, 1348–1354 ABGB, OGH RS0032169, RS0118519, RS0126113, RS0032164 | `lesarten_urkunde_beispiel`, `ohne_schriftform_nichtig`, `haftung_hoechstens`, `teilzahlung_zuerst_nicht_verbuergt`
+
 namespace AustrianLawLean.ABGB.BuergschaftVertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

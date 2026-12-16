@@ -134,6 +134,8 @@ Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 13, 33, 34, 49 FinStrG, OGH RS0126994, RS0086719, VwGH Ra 2025/16/0044, Ra 2025/13/0112 | `abs2_nur_wissentlich`, `abs2_nie_grob_fahrlaessig`, `fahrlaessig_nie_versuch`, `fuenf_tage_grenze`
+
 namespace AustrianLawLean.FinStrG.Tatbestand
 
 open AustrianLawLean.AVG.Fristen (Tag)

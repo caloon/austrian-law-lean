@@ -1,5 +1,5 @@
 // Zahlen, Anteile und Anker wie in Python (tools/gesetze_seite.py, tools/umfang_karte.py, Python-Markdown), damit beide Bauten
-// denselben Text erzeugen (verify/gleichstand.py). Python rundet bei genau x,5 auf die gerade Zahl, JavaScript nach oben.
+// denselben Text erzeugen (Daten aus Python, Text aus Astro). Python rundet bei genau x,5 auf die gerade Zahl, JavaScript nach oben.
 
 /** Rundet wie Pythons `round(x)`: bei genau ,5 zur geraden Zahl. */
 export function rundeGerade(x: number): number {

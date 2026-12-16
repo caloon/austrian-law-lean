@@ -71,6 +71,8 @@ Rundung der Steuer im Einzelnen, § 11 Abs 5 und § 20 UStG nicht modelliert). S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 UStG 1994 | `vorrang_niedrigster`, `steuer_monoton`, `steuer_satz_monoton`, `netto_plus_steuer_brutto`
+
 namespace AustrianLawLean.UStG.Steuersatz
 
 /-- Die Steuersätze des § 10. -/

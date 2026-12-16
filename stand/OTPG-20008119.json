@@ -1,0 +1,107 @@
+{
+  "gesetzesnummer": "20008119",
+  "normen": [
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40277942",
+      "hash": "sha256:1408dd3427cc70943f3d0b0dfae4acc733e4e77b706e96ae0e9b811d1dbe3bfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Grundsaetze.lean",
+        "AustrianLawLean/OTPG/Lebendspende.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40144654",
+      "hash": "sha256:ebc8961cf0926c75369e683694254c3a0e6a7607f1f35672a2e721fe424836e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40203870",
+      "hash": "sha256:44fa9ec47f772eb43dd54f31015bd903f704f04961defed6135f27feb92a8f06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40203871",
+      "hash": "sha256:83450ac67b50dde33a2928d1ad1c6b54726544df06842438d187712ab4f637a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40144657",
+      "hash": "sha256:0c43a855a18462ea804db8abf2bc79c9b9e8396a5234664adf7cdffffa1915cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Lebendspende.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ],
+      "notiz": "Abs 1, 3 bis 5 zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40144658",
+      "hash": "sha256:4cef72b7c6d37a903e19bf16b5bdb64523503a608080314652ab6e5e79fa79be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Lebendspende.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40277947",
+      "hash": "sha256:c12d5636e560c8f4082ae0971979bde3fc53d58386ab873737fd184c9881ebe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OTPG/Strafbestimmungen.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    }
+  ]
+}

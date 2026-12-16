@@ -103,6 +103,8 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 99 Abs 1–1b StVO, §§ 4 Abs 7, 14 Abs 8, 20 Abs 4, 26 Abs 1, 2, 2a, 5, 37a FSG | `blutwert_ist_doppelter_atemluftwert`, `rad_und_auto_bei_0_6_promille`, `hoeherer_wert_nie_mildere_stufe`, `probezeit_0_3_promille`, `wiederholung_nie_kuerzer`
+
 namespace AustrianLawLean.StVO.Alkohol
 
 open FSG.Entziehung

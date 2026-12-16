@@ -36,6 +36,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 10 IG-L, VwGH Ro 2014/07/0096 | `berichte_pm10`, `statuserhebung_beispiele`, `unterbleiben_alle_vier`, `massnahmenfrist_30_september`
+
 namespace AustrianLawLean.IGL.Verfahren
 
 open AustrianLawLean.Grundlagen

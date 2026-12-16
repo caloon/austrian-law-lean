@@ -60,6 +60,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §908"` (40 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 908, 909, 910, 911 ABGB, OGH RS0017729, RS0017711, RS0017705 | `lesarten_angeld_weichen_nur_ab`, `empfaenger_behaelt`, `ruecktritt_gegen_reugeld`, `teilerfuellung_schliesst_ruecktritt_aus`
+
 namespace AustrianLawLean.ABGB.AngeldReugeld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

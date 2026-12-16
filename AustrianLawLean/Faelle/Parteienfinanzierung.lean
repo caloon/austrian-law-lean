@@ -48,6 +48,8 @@ und `PartG.Sanktionen`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Bürgerliste Altenberg 2026 (Spende über der Spendergrenze, Bar- und anonyme Spende, Wahlwerbung überschritten, verspäteter Bericht, Kürzung der Förderung; PartG §§ 4, 5, 6, 10, 12) | `spende_ueber_spendergrenze`, `rueckerstattung_frist`, `bar_und_anonym`, `wahlwerbung_ueberschritten`, `geldbusse_wahlwerbung`, `bericht_verspaetet`, `kuerzung_30_tage`
+
 namespace AustrianLawLean.Faelle.Parteienfinanzierung
 
 open AustrianLawLean.Grundlagen

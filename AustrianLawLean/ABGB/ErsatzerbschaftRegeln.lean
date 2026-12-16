@@ -54,6 +54,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 604, 605, 606, 607 ABGB | `erster_erlangende_erhaelt`, `uebergang_ausser_bei_personenbezug`, `anteile_nach_verhaeltnis_summe`, `verteilung607_summe_hoechstens`
+
 namespace AustrianLawLean.ABGB.ErsatzerbschaftRegeln
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

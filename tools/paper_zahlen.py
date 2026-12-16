@@ -120,7 +120,9 @@ def zaehlen_basis(rev: str) -> tuple[dict[str, str], str, int]:
             spannungen += 1
     verz = {f.split("/")[1] for f in lean if f.count("/") >= 2}
     gesetze = verz - KEINE_GESETZE
-    stand = json.loads(git("show", f"{rev}:stand.json"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stand_daten
+    stand = stand_daten.laden_rev(rev)
     normen = stand["normen"]
     vorschriften = {n.get("gesetzesnummer") or n.get("kurz") for n in normen}
     def anzahl(prefix: str) -> int:

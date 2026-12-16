@@ -125,6 +125,8 @@ zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 9 BWAG, § 55 BewG (Bodenwertabgabe auf unbebaute Grundstücke; kein VwGH-Rechtssatz) | `unter_grenze_befreit`, `betrag_ueber_grenze`, `betrag_monoton`, `ueberschuss_nie_mehr`, `bebauung_hebt_auf`
+
 namespace AustrianLawLean.BWAG.Abgabe
 
 /-- Grenze in Cent: 14 600 Euro (§ 3 Abs 2 Z 1, § 4 Abs 2). -/

@@ -101,6 +101,8 @@ Rechtssätze betreffen Nebenfragen und sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32, 52, 54, 54a StVG und Verordnung BGBl. II Nr. 340/2025 (Stundensätze, Therapiezeiten, Vollzugskostenbeitrag 75 vH, Hausgeld und Rücklage, Valorisierung) | `satz_monoton`, `abrechnung_summe`, `behalt_hoechstens_ein_viertel`, `hausgeld_ruecklage_je_zur_haelfte`, `verordnung_hoeher_als_gesetz`, `verordnung_erforderlich_mono`
+
 namespace AustrianLawLean.StVG.Arbeitsverguetung
 
 open AustrianLawLean.StVG.Strafzeit

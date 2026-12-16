@@ -125,6 +125,8 @@ enthält keine Übergangsbestimmung („tritt mit 1. Jänner 2027 in Kraft“, n
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 6 Abs 9 NoVAG, VwGH Ro 2024/15/0031 | `elektro_nie_steuerpflichtig`, `verguetung_unter_einem_fuenftel`, `nova_nicht_in_ust`
+
 namespace AustrianLawLean.NoVAG.Abgabe
 
 open AustrianLawLean.NoVAG.Tarif

@@ -1,0 +1,53 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001418",
+  "normen": [
+    {
+      "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028607",
+      "hash": "sha256:ddb3237a2c71a9cdfef29e6f8c6c9741756ad2d887725b7d1d88366e37f65873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40029567",
+      "hash": "sha256:51926e2006e38e87d1e512c6b66958fbc65f41f658aa2c9242a8f2344bc3c372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40025743",
+        "LBG40028610"
+      ],
+      "notiz": "Fassungen LGBl. Nr. 76/2025 und 58/2026; Altfassungen mit Photovoltaik je Hektar (bis 19. 12. 2024) zum Vergleich"
+    },
+    {
+      "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029568",
+      "hash": "sha256:4df844bc3827157a0fd27c872e2948803e500b7f14a52fd73b40656b54615560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

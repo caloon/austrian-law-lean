@@ -68,6 +68,8 @@ Der Rücktritt nach § 21 Abs 1 setzt voraus, dass das Angebot prospektpflichtig
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 6, 7, 8, 21, 22 KMG 2019 (zwei Fassungen: bis 31.12.2026 und ab 1.1.2027), OGH RS0108625, RS0108626, RS0108627 | `stand2026_keine_frist`, `ab2027_hat_frist`, `erstemission_doppelte_frist`, `nachtrag_frist_kuerzer`, `kontrollor_haftet_nur_bis_2026`, `ersatz_le_schaden`, `ruecktritt_nur_verbraucher_ohne_prospekt`
+
 namespace AustrianLawLean.KMG.Prospektverfahren
 
 open Grundlagen

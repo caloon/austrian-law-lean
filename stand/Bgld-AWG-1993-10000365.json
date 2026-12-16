@@ -1,0 +1,34 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000365",
+  "normen": [
+    {
+      "kurz": "Bgld. AWG 1993",
+      "gesetzesnummer": "10000365",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LBG40000616",
+      "hash": "sha256:bdd01edc23bdc9ada0669d8e48a6b69e68638b460f23433f5ac25b3e8b450a03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. AWG 1993",
+      "gesetzesnummer": "10000365",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40020635",
+      "hash": "sha256:8fda7ef772941b4b4a7ec18f79de0415a78d0f7ce150e7b4a7ffe42402525f11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

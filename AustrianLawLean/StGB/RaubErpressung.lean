@@ -78,6 +78,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 143, 144, 145 StGB, OGH RS0093928, RS0081899, RS0093914, RS0094191, RS0094036, RS0128224, RS0090945, RS0131845 | `schwererRaub_immer_verbrechen`, `rahmen143_folge_monoton`, `schwererRaub_ohne_qualifikation`, `schwererRaub_waffe`
+
 namespace AustrianLawLean.StGB.RaubErpressung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -70,6 +70,8 @@ schwer passt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 19 VbVG (mit §§ 198 bis 203 StPO) | `schwere_schuld_sperrt_nur_natuerliche`, `geldbetrag_enger_als_natuerliche_person`, `ruecktritt_nur_wenn_alles_erfuellt`
+
 namespace AustrianLawLean.VbVG.Ruecktritt
 
 open StGB.AllgemeinerTeil

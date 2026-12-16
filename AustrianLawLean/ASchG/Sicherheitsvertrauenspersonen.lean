@@ -110,6 +110,8 @@ derselben Zahl behandelt (Abs 2 Z 1 spricht vom Betrieb, Abs 4 Z 1 von der Arbei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10, § 130 Abs 1 Z 12 ASchG, VwGH 2005/02/0198 | `pflicht_iff`, `luecke_11_bis_50`, `einwand_bei_genau_einem_drittel`
+
 namespace AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 
 /-- Betrieb oder Arbeitsstätte. -/

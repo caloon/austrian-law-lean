@@ -63,6 +63,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43, 55 Abs 1a, 63 Abs 4, 85 B-KUVG (Verfall, Nachwirkung, Behandlungsbeitrag, Krankengeld) | `kostenerstattung_laenger_als_sachleistung`, `zulaessig_iff`, `verspaetet_nie_weniger`, `tagesgrundlage_siebentel_sechstel`, `tagesgrundlage_monoton`
+
 namespace AustrianLawLean.BKUVG.Leistungen
 
 open AustrianLawLean.Grundlagen

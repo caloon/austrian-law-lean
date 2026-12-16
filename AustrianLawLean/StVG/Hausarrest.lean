@@ -93,6 +93,8 @@ Der Kostenbetrag steht nur im Wortlaut der Verordnung: 22 Euro je angefangenem K
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 156b, 156c, 156d StVG und §§ 3, 5 der Hausarrest-Verordnung (Voraussetzungen, 24 und 12 Monate, Kostenersatz 22 Euro je angefangenem Kalendertag, Widerruf bei Verzug), OLG Wien RW0000956 | `bewilligung_hoechstens_24_monate`, `liste_hoechstens_12_monate`, `sexualliste_nie_vor_46`, `ohne_unterkunft_nie_bewilligt`, `kostenersatz_hoechstens`
+
 namespace AustrianLawLean.StVG.Hausarrest
 
 open AustrianLawLean.AVG.Fristen

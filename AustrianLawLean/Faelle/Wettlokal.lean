@@ -46,6 +46,8 @@ RIS, geltende Fassung am 13. Dezember 2026. Der Wortlaut steht in den importiert
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.24: Ein Wettlokal-Netz in Wien: Bankgarantie, Bewilligung, Zuverlässigkeit und Kundschaft (§§ 6, 11, 12, 19, 21d, 25 Wiener Wettengesetz) | `bankgarantie_reicht_nicht`, `geschaeftsfuehrer_unzuverlaessig`, `kunden`
+
 namespace AustrianLawLean.Faelle.Wettlokal
 
 open WrWettG.Bewilligung

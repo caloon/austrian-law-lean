@@ -112,6 +112,8 @@ Abgefragt (Issue #272, Stand 10. 12. 2026): VwGH-Volltextsuche (OGD-API) „daue
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13c, 14, 17, 121j LDG (Versetzung wegen Dienstunfähigkeit, Korridorpension, Austritt, Wiederaufnahme), VwGH Ra 2016/12/0079 | `dauernd_grenze`, `kein_ruhestand_bei_suspendierung`, `versetzung_wirksam_monatsletzter`, `korridor_wie_bdg`, `korridor_ldg_grenzen`, `korridor_nie_vor_suspendierungsende`, `widerruf_grenzen`, `austritt_nie_vor_abgabemonat`, `wiederaufnahme_alter_grenze`
+
 namespace AustrianLawLean.LDG.Ruhestand
 
 open Grundlagen

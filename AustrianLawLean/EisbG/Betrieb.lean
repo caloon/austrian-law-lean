@@ -113,6 +113,8 @@ für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19a, 19c, 21, 21b, 40, 42, 43 EisbG; VwGH Ro 2024/03/0005, Ra 2025/03/0012 (Prüfung alle fünf Jahre, Betriebsleiter mit Stellvertreter, Freistellung nach Unfällen, Verzeichnis der Prüfpersonen, Bauverbot bis 12 m) | `pruefstand_grenze`, `sicherheitsmanagement_nie_ueberfaellig`, `betriebsleiter_mit_stellvertreter`, `freistellung_regel`, `verzeichnis_grenze`, `pruefen_grenze`, `bauverbot_grenze`, `ausnahme_aendert_nichts_ausserhalb`
+
 namespace AustrianLawLean.EisbG.Betrieb
 
 open EisbG.Genehmigung (Bahnart oeffentlich)

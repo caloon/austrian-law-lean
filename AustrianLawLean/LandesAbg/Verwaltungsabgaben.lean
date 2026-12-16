@@ -99,6 +99,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Landes- und Gemeindeverwaltungsabgaben der neun Länder: Höchstbetrag im Einzelfall (Grundbetrag des Gesetzes und geltender Wert getrennt: Kärnten 872 und 1.567 Euro, Niederösterreich 1.000 und 1.417 Euro, Salzburg ohne Höchstbetrag), zwei allgemeine Tarifposten je Ebene und Land (Wien, Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark mit Kundmachungen 2026, Tirol, Vorarlberg), Befreiung bei Geburt (fünf Reichweiten), Zusammentreffen mehrerer Ansätze (Burgenland höchster Satz, Salzburg nebeneinander); VfGH V77/86 | `hoechstbetrag_grund_und_geltend`, `ktn_posten_ueber_grundbetrag`, `noe_ab_2027_nicht_gelesen`, `stmk_drei_werte`, `sbg_kein_hoechstbetrag`, `bgld_zwei_tarife`, `ein_tarif`, `tarifposten_im_rahmen`, `geburt_reichweiten`, `geburt_frist`, `geburt_nicht_gefunden`, `bgld_hoechster_satz`, `sbg_nebeneinander`
+
 namespace AustrianLawLean.LandesAbg.Verwaltungsabgaben
 
 open Wohnsitzabgaben (Land Fassung Stufe)

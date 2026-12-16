@@ -137,6 +137,8 @@ Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 WaffG, VwGH Ra 2023/01/0038, Ro 2023/01/0009 | `waffenverbot_ueberdauert_betretungsverbot_ohne_antrag`, `betretungsverbot_nie_laenger_als_waffenverbot`, `befristet_hoechstens_vier_wochen_ab_aussprache`, `annahmen_der_befunde_noetig`
+
 namespace AustrianLawLean.WaffG.Vorlaeufig
 
 open AVG.Fristen

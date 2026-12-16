@@ -60,6 +60,8 @@ RIS, geltende Fassung am 3. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla`
+
 namespace AustrianLawLean.Faelle.EBike
 
 open ABGB.Eigentum ABGB.Geschaeftsfaehigkeit

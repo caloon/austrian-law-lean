@@ -60,6 +60,8 @@ EStG 1988 § 3 (`NOR40275479`); UStG 1994 § 28 (`NOR40279898`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Energiegemeinschaft „Sonnenstrom Hinterbach“ (EAG §§ 11, 72a, 79, 80, 83, 98; EStG § 3 Z 39; UStG § 28 Abs 62) | `gemeinschaft_zulaessig`, `moebelhandel_nicht`, `foerdermenge_2026`, `praemie_mai_juli`, `herkunftsnachweis_gueltig`, `berger_zahlt`, `weber_steuer`, `ohne_mahnung_keine_strafe`
+
 namespace AustrianLawLean.Faelle.Energiegemeinschaften
 
 open Grundlagen

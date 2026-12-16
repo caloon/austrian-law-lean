@@ -45,6 +45,8 @@ Abgefragt: `ris.py judikatur "RAO §16" --gericht Justiz --text` (17 Treffer, di
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16 RAO, § 879 Abs 2 Z 2 ABGB (Honorarvereinbarung, Quota litis, Ansichlösen, Obergrenze und Vergütung des bestellten Rechtsanwalts, Antragsfrist 31. März) | `frei_nur_ohne_verbot`, `anspruch_quota_litis_tarif`, `verguetung_monoton`, `antrag_am_31_maerz_rechtzeitig`
+
 namespace AustrianLawLean.RAO.Honorar
 
 open AustrianLawLean.Grundlagen

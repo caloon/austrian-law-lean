@@ -106,6 +106,8 @@ ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei L
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 90 LMSVG (Strafrahmen der Verwaltungsstrafen bis und ab 1. 1. 2022, Mindeststrafe, Ersatzfreiheitsstrafe), VStG § 1 Abs 2, VwGH Ra 2018/10/0085, Ra 2019/11/0017, Ra 2021/03/0328 (verstärkter Senat) | `beispiel_beschwerde`, `rahmen_stichtag_2022`, `mindeststrafe_dreifach`, `grenzen_beidseitig`, `abs5_abs6_unveraendert`, `ersatzfreiheitsstrafe_abs6`, `gericht_verdraengt`, `neuesRecht_immer_guenstiger`, `beispiel_alttat`
+
 namespace AustrianLawLean.LMSVG.Strafrahmen
 
 open AustrianLawLean.Grundlagen

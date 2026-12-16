@@ -1,0 +1,64 @@
+{
+  "gesetzesnummer": "10007962",
+  "normen": [
+    {
+      "kurz": "WKG",
+      "gesetzesnummer": "10007962",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40193339",
+      "hash": "sha256:bbc9b43fd47a1f5843a04af4516466bf44cbed9257e461e391ed89712a640ccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WKG/Kammerumlage.lean",
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "historisch": [
+        "NOR40152463"
+      ],
+      "notiz": "Umlage 1 und 2, Abs 8 und 9 (Landes- und Bundeskammer), Höchstsätze, Staffel; Fassung ab 2027 und 2028 gleichlautend"
+    },
+    {
+      "kurz": "WKG",
+      "gesetzesnummer": "10007962",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40193340",
+      "hash": "sha256:d9817600b4c7328475378615a50d1e55498913388ed2f3408d5173a0c65b290e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WKG/Grundumlage.lean"
+      ],
+      "notiz": "Grundumlage; Fassung ab 2027 und 2028 gleichlautend"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WKG §122",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKG/Kammerumlage.lean",
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKG §122",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WKG/Kammerumlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKG §123",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKG/Grundumlage.lean"
+      ]
+    }
+  ]
+}

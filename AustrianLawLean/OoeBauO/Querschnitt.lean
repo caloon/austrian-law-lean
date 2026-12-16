@@ -79,6 +79,8 @@ nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle`
+
 namespace AustrianLawLean.OoeBauO
 
 open Grundlagen.Bauen

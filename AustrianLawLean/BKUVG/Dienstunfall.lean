@@ -47,6 +47,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 90 B-KUVG (Dienstunfall, Homeoffice, eigenwirtschaftliche Unterbrechung) | `verbotswidrig_aendert_nichts`, `wohnung_handlungstendenz`, `arztweg_ohne_bekanntgabe`, `eigenwirtschaftlich_ohne_geringfuegigkeit_offen`
+
 namespace AustrianLawLean.BKUVG.Dienstunfall
 
 /-- Auf welchem Tatbestand des § 90 ein Dienstunfall beruht. -/

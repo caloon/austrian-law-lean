@@ -48,6 +48,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §154"` (1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 154, 154a ABGB, OGH RS0124234 | `antrag_grenze`, `widerspruch_gdw`, `entscheidungsunfaehig_ohne_ausnahme`, `lesarten_weichen_nur_ab`, `unwirksam_gdw`
+
 namespace AustrianLawLean.ABGB.AnerkenntnisUnwirksam
 
 open AustrianLawLean.Grundlagen

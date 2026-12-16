@@ -76,6 +76,8 @@ NAG §§ 51, 53, 55; VwGVG § 7 und AVG §§ 32, 33 (Fristenrechnung, Lesart); d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Rückkehrentscheidung, Ausreisefrist, Einreiseverbot, Schubhaft samt Überprüfung, Aufenthaltsverbot gegen EWR-Bürgerin, unmündiges Kind (15 Fragen) | `aufenthalt_a`, `beschwerde_a`, `ausreisefrist_a`, `schubhaft_a`, `dauer_a`, `kontrolle_a`, `aufenthaltsverbot_b`, `schubhaft_kind`
+
 namespace AustrianLawLean.Faelle.Fremdenrecht
 
 open AustrianLawLean.AVG.Fristen (tagNr)

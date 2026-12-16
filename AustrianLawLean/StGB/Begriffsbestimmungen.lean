@@ -80,6 +80,8 @@ Ebenso nicht: die Tilgung ausländischer Verurteilungen (RS0091411), der Begriff
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 68 bis 71, 73, 74 StGB (Fristberechnung, öffentlich, gewerbsmäßig, gleiche schädliche Neigung, ausländische Verurteilungen, Begriffsbestimmungen), OGH RS0092126, RS0091902, RS0122198 | `ereignistag_nicht_mitgezaehlt`, `z3_drei_taten_binnen_jahresfrist`, `neigung_monoton`, `lesarten_lit_d_verschieden`, `drohung_adressat_unerheblich`
+
 namespace AustrianLawLean.StGB.Begriffsbestimmungen
 
 open AustrianLawLean.Grundlagen (Datum)

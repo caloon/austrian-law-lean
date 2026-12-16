@@ -101,13 +101,14 @@ die Fragen.
    nächsten freien Nummer `M` darin; im Text auf andere Fälle ebenso verweisen („siehe Fall 6.3“).
    **Keine Namen echter Privatpersonen** (AGENTS.md 4.12), auch nicht aus Quellen: Rollen (Mieterin,
    Dienstgeber) oder Person A, Person B bzw. Kläger 1, Kläger 2.
-6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten).
+6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten). Gemeint ist in dieser Datei immer diese Paketdatei für den
+   Hauptagenten; das frühere Verzeichnis `uebergaben/` für Pakete in eigenen Branches gibt es nicht mehr.
 
 ## Regeln für paralleles Arbeiten
 
 * Lege nur **neue** Dateien an: deine Module, deine Fragen-Datei, deinen Fall bzw. deine Prüfung,
-  deine Übergabedatei. Ändere **keine** bestehende Datei: nicht `AustrianLawLean.lean`,
-  `AustrianLawLean/Fragen.lean`, `stand.json`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
+  deine Übergabedatei. Ändere **keine** bestehende Datei: nicht `AustrianLawLean.lean` und `site/module.md` (beide
+  erzeugt), nicht `AustrianLawLean/Fragen.lean`, `stand/`, `README.md`, `PLAN.md`, `AGENTS.md`, `site/`,
   `tools/`, und keine Module anderer Pakete. Brauchst du dort eine Änderung, beschreibe sie in der
   Übergabedatei unter `hinweise`. Bestehende Module importieren darfst du.
 * Keine git-Befehle, die etwas verändern (kein `commit`, `add`, `stash`, `checkout`, `reset`).
@@ -145,7 +146,7 @@ die Fragen.
   (`verify/check_sources.sh` verlangt den Registereintrag; `tools/zitate.py` prüft Zitate auch gegen
   das Register).
 
-## Übergabedatei `paket/AP<nn>.json`
+## Übergabedatei `paket/AP<nn>.json` (Paketdatei, nicht `uebergaben/`)
 
 ```json
 {
@@ -158,9 +159,6 @@ die Fragen.
   "judikatur": [
     {"norm": "GBG 1955 §32", "gericht": "Justiz", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
   ],
-  "readme": [
-    "| [`GBG/Eintragung.lean`](AustrianLawLean/GBG/Eintragung.lean) | §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` |"
-  ],
   "befund": "**Kurzer Titel.** Ein bis zwei Sätze für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
   "commit": "Commit-Nachricht auf Deutsch: erste Zeile ≤ 72 Zeichen, Leerzeile, dann was formalisiert ist und welche Befunde.",
   "offen": "Was vom Paket offen bleibt (für PLAN.md).",
@@ -170,15 +168,18 @@ die Fragen.
 
 * `normen`: **jede** Dokumentnummer, die in deinen Dateien vorkommt, genau ein Eintrag. `kurz` ist
   die Abkürzung aus dem RIS (Feld `Abkuerzung`, z. B. „GBG“; steht schon ein Eintrag desselben
-  Gesetzes in `stand.json`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
+  Gesetzes in `stand/`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
   zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“), `"bekannt"` (Liste der
   Dokumentnummern schon kundgemachter künftiger Fassungen) und `"historisch"` (Liste der
   Dokumentnummern älterer Fassungen, die du zum Vergleich zitierst). Eine Norm steht nur einmal in
   `normen`, mit der geltenden Fassung als `dokumentnummer`.
 * `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
   `Vfgh`).
-* `readme`: eine Tabellenzeile pro neuem Modul, Fall oder Prüfung für die Tabelle der Module in
-  `site/module.md` (Fragen-Dateien brauchen keine). Die README selbst enthält keine Modulliste mehr.
+* Die Zeile für die Tabelle der Module (`site/module.md`) steht nicht in der Übergabedatei, sondern in deinem Modul,
+  direkt unter dem Modulkopf: ``-- Modultabelle: §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` `` (Spalte
+  „Bestimmungen“, ` | `, Spalte „Beispiele für Sätze“), eine je Modul, Fall oder Prüfung (Fragen-Dateien brauchen
+  keine). `AustrianLawLean.lean` und `site/module.md` erzeugt der Hauptagent daraus (`tools/module_erzeugen.py`).
+  Ein altes Feld `readme` übernimmt `tools/integrieren.py` noch in die Köpfe.
 
 ## Lean-Hinweise
 

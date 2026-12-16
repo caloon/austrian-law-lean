@@ -1,0 +1,48 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000297",
+  "normen": [
+    {
+      "kurz": "Bgld. KPZGG",
+      "gesetzesnummer": "10000297",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40007187",
+      "hash": "sha256:05fd97c688f9326805f94709de91715dcf8b9d03b6a7361601921af84489d3e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KPZGG",
+      "gesetzesnummer": "10000297",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40007188",
+      "hash": "sha256:39032f53e364eda55fedabc5411f0032998c8ea1cf731bc4132c4f5bebbd5287",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KPZGG",
+      "gesetzesnummer": "10000297",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40012804",
+      "hash": "sha256:e4b88c73e22e72d35f0b45412f9a2660dd9632cb6a036a05e792589d9a717811",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

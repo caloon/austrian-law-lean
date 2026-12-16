@@ -79,6 +79,8 @@ ganzzahlig abgerundet. Das Entgelt für den letzten Monat ist ein Parameter (§ 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23, 23a AngG | `monatsentgelte_monoton`, `gleichlauf_ausschlussgruende`, `faellig_plus_rest`, `mutterschaft_hoechstens_drei`
+
 namespace AustrianLawLean.AngG.AbfertigungAlt
 
 open BMSVG.Abfertigung (Beendigung)

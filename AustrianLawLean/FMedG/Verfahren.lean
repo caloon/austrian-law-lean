@@ -40,8 +40,8 @@ Modell.
   Beratung durch einen Notar, die Zustimmung aber nur dann in Form eines Notariatsakts, wenn Samen oder Eizellen einer dritten
   Person verwendet werden (§ 8 Abs 1 Satz 2 nennt nur Lebensgefährten und Keimzellen Dritter). Praktisch betrifft das
   eingetragene Partner verschiedenen Geschlechts: Die Erläuterungen zur Regierungsvorlage (445 BlgNR 25. GP, zu § 8) gehen
-  noch davon aus, die Zustimmung bedürfe „bei eingetragenen Partnern stets der Form eines Notariatsakts, weil immer der
-  Samen einer dritten Person verwendet wird“. Lebensgefährten brauchen beides
+  noch davon aus, die Zustimmung bedürfe bei eingetragenen Partnern stets der Form eines Notariatsakts, weil immer der
+  Samen einer dritten Person verwendet werde (Umschreibung). Lebensgefährten brauchen beides
   immer, Ehegatten beides nur mit Keimzellen Dritter (`form_und_notar_ehe_lebensgemeinschaft`).
 * **Zwei Frauen brauchen stets den Notariatsakt** (`zwei_frauen_notariatsakt`): Weil zwei Frauen den Samen einer dritten
   Person verwenden müssen, verlangt § 8 Abs 1 Satz 2 bei ihnen den Notariatsakt, auch in eingetragener Partnerschaft (der Satz setzt `keimzellenDritter`
@@ -74,6 +74,8 @@ Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 7, 8 FMedG | `ep_notar_ohne_notariatsakt`, `zwei_frauen_notariatsakt`, `beratung_frist_grenze`, `zustimmung_zwei_jahre_grenze`, `zustimmung_schalttag`, `aeltere_zustimmung_zaehlt`
 
 namespace AustrianLawLean.FMedG.Verfahren
 

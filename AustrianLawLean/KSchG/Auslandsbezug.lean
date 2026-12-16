@@ -41,6 +41,8 @@ Z 1 und Z 2. (4) Abs 2 wird auf Verbraucherverträge bezogen (Abs 2 spricht von 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13a KSchG (Rechtswahl, zwingende Anwendung) | `unbeachtlich_nur_wenn_alles`, `fehlende_voraussetzung_nichts_geregelt`, `nicht_geregelt_ist_nicht_beachtlich`, `zwingend_gdw`, `andere_norm_nicht_geregelt`
+
 namespace AustrianLawLean.KSchG.Auslandsbezug
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

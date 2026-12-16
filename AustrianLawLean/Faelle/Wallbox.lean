@@ -79,6 +79,8 @@ WEG 2002 § 16 (`NOR40263403`, in Kraft seit 1. September 2024), § 24 (`NOR4024
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.3: Wallbox in der Tiefgarage (§§ 16, 24, 29, 32 WEG 2002) | `ohne_widerspruch`, `widerspruch_nachbar`, `wesentliche_beeintraechtigung`, `gemeinsame_ladeanlage`
+
 namespace AustrianLawLean.Faelle.Wallbox
 
 open WEG.Aenderung

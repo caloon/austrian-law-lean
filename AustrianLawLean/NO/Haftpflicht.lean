@@ -37,6 +37,8 @@ Abgefragt: `ris.py judikatur "NO §30" --gericht Justiz --text`: 0 Treffer. Kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 30 NO (Mindestsumme 400 000 Euro, Suspension bei fehlender Versicherung) | `genuegt_iff`, `ohne_aufforderung_keine_suspension`, `gleich_wie_einzelanwalt`, `kleiner_als_anwaltsgesellschaft`
+
 namespace AustrianLawLean.NO.Haftpflicht
 
 /-- § 30 Abs 3 NO: Mindestversicherungssumme je Versicherungsfall in Cent (400 000 Euro). -/

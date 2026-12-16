@@ -120,6 +120,8 @@ aus dem alleinigen Grund der nationalen Herkunft ebenso eine Rechtfertigung durc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 7 Abs 1 B-VG (Satz 1 bis 3), BVG gegen rassische Diskriminierung Art I (geschlossene Merkmalsliste, Personenkreis, Offen-Ausgang, Anschluss an `StGG.Grundrechte.gleichheit_pruefe`), VfGH G230/2021, E1909/2025 | `satz1_wie_art2_stgg`, `erlaubt_nur_mit_rechtfertigung`, `ohne_merkmal_nicht_erlaubt`, `behinderung_gilt_fuer_jedermann`, `bvg_alleiniger_grund_verboten`, `bvg_abs2_ausnahme`, `pruefe_bestimmt_bleibt`
+
 namespace AustrianLawLean.BVG.Gleichheit
 
 open Grundlagen.Wertung

@@ -71,6 +71,8 @@ Wiener Tierhaltegesetz § 2 (`LWI40007197`), § 5 (`LWI40016667`), § 5a (`LWI40
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.7: TSchG §§ 5, 13, 24a, 38; NÖ Hundehaltegesetz; Wiener Tierhaltegesetz; HAG; ABGB § 1320 | `clemens_bund`, `clemens_noe`, `rocco_auffaellig`, `clemens_haftung`, `clemens_wien`, `clemens_stachelhalsband`
+
 namespace AustrianLawLean.Faelle.RottweilerImOrtsbereich
 
 open TSchG NOeHHG WrTHG HAG ABGB.HaftungDritte

@@ -93,6 +93,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1440"` (78 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1440–1443 ABGB, OGH RS0116433, RS0103256, RS0033918, RS0018102 | `satz1_noetig`, `herkunft_genannt`, `herkunft_sonst`, `lesarten_1440_weichen_ab_bei_gegenanspruechen`
+
 namespace AustrianLawLean.ABGB.AufrechnungGrenzen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

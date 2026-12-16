@@ -84,6 +84,8 @@ ist ein unbestimmter Rechtsbegriff und Eingabe. (4) Der Stichtag der Zulassung i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 37 Abs 3, § 8c SchOG (Gymnasium für Berufstätige, Studienberechtigungsprüfung) | `berufstaetige_grenze`, `berufstaetige_zu_jung`, `berufstaetige_beruf_oder_ausbildung`, `zulassung_grenze`, `zulassung_vorbildung`, `pruefungsgebiete_summe`, `pruefungsgebiete_grenze`, `anerkennung_grenze`
+
 namespace AustrianLawLean.SchOG.Erwachsene
 
 open AustrianLawLean.Grundlagen

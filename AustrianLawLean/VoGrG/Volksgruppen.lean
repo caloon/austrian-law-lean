@@ -66,6 +66,8 @@ Keine. Die Neufassung 2026 ersetzt die alte; eine Rechtsprechung dazu gibt es (g
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Volksgruppengesetz §§ 1, 2, 4, 9, 9a in alter und neuer Fassung (Stichtag 30. 7. 2026, BGBl. I Nr. 71/2026): Katalog der sechs autochthonen Volksgruppen, keine Nachweispflicht, Beiräte, Hälfte der Mitglieder, Förderung („zu gewähren“ gegenüber „können“), Volksgruppenbericht | `fassung_grenze`, `roma_nach_fassung`, `andere_neu_nie_ja`, `nachweispflicht_nein`, `haelfte_ungerade_offen`, `zuGewaehren_nicht_anspruch`, `reisekosten_nach_fassung`, `berichtsnorm_nach_stichtag`
+
 namespace AustrianLawLean.VoGrG.Volksgruppen
 
 open Grundlagen

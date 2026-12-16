@@ -1,0 +1,20 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001013",
+  "normen": [
+    {
+      "kurz": "Tir. Spielplatz-Ausgleichsabgabe-Anpassung",
+      "gesetzesnummer": "20001013",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052186",
+      "hash": "sha256:988d21cbbbf96052641242d6886bbb7a4f3f652379cff6b458e9a1a5a3af87de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

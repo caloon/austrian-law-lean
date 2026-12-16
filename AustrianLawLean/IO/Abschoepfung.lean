@@ -135,6 +135,8 @@ Erwerbsobliegenheit sind Tatfragen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 199 bis 203, 210, 211, 213, 283 Abs 9 IO, OGH RS0135278 | `laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan`, `abschoepfung_sperre_laenger_als_zahlungsplan_sperre`, `ohne_glaeubigerantrag_keine_abweisung`, `verteilung_summe_hoechstens_betrag`, `verteilung_vorrang`, `verbraucher_nach_stichtag_nur_abschoepfungsplan`, `einstellung_z1_ohne_verschulden`
+
 namespace AustrianLawLean.IO.Abschoepfung
 
 open AustrianLawLean.IO.Schuldenregulierung

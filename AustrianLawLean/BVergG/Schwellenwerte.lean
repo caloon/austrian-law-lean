@@ -193,6 +193,8 @@ gibt der Aufrufer vor.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12 bis 15 BVergG 2018 (Lose, kumulierter Wert, Kleinlosregel), VwGH Ra 2021/04/0127 | `oberschwelle_monoton`, `schwellen_2026_unter_2024`, `kumuliert_unter_alle_unter`, `kumuliert_ober_alle_ober`, `kleinlos_unter`, `los_ober_dann_kumuliert_ober`
+
 namespace AustrianLawLean.BVergG.Schwellenwerte
 
 /-- Die Leistungsart des Auftrags (§§ 5 bis 8 BVergG 2018; die Abgrenzung nach § 8 gibt der Aufrufer

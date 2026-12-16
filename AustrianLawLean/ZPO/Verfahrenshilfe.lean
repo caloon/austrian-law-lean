@@ -99,6 +99,8 @@ das Modell erfindet ihn nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 63, 64, 66, 71 ZPO, OGH RS0117144 (Analogie) | `befreit_formel`, `mehr_mittel_weniger_befreiung`, `aussichtslos_nie_bewilligt`, `nachzahlung_reihenfolge`
+
 namespace AustrianLawLean.ZPO.Verfahrenshilfe
 
 open AustrianLawLean.ZPO.Verfahrensgang

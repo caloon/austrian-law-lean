@@ -107,6 +107,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.9: UrlG, AZG, ARG | `nora_urlaub`, `nora_ersatzleistung`, `nora_woche`, `nora_ruhe`, `nora_feiertag`
+
 namespace AustrianLawLean.Faelle.UrlaubUeberstunden
 
 open AngG.Arbeitsvertrag AVG.Fristen

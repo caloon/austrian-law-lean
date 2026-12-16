@@ -67,6 +67,8 @@ Alle Abwägungen sind `Wertung` mit der Voreinstellung `offen` (`wohlEntgegen`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 2 bis 6 BVG über die Rechte von Kindern: Kontakt zu beiden Elternteilen mit Ausnahme (Brücke zu § 187 ABGB), Kinderarbeit und Ende der Schulpflicht (Brücke zum KJBG), Beteiligung (VfGH E1993/2014), Gewaltverbot und Schutzrecht, Kind mit Behinderung (Brücke zu `BVG/Gleichheit.lean`) | `einschraenkung_traegt_ausnahme`, `kinderarbeit_ohne_ausnahme_verboten`, `ausnahme_ist_nur_offen`, `kjbg_5a_ist_nur_offen`, `kein_widerspruch_gegen_zwingendes`, `koerperliche_bestrafung_verboten`, `gleichbehandlung_unabhaengig_von_staatsbuergerschaft`
+
 namespace AustrianLawLean.BVG.KinderrechteAnspruch
 
 open Grundlagen.Wertung

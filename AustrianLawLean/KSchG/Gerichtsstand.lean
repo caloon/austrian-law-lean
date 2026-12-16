@@ -60,6 +60,8 @@ gelesen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 KSchG mit §§ 88, 104 JN, OGH RS0039759 | `nur_heimatorte`, `heimatgericht_bleibt`, `wien_klausel_gegen_graz`
+
 namespace AustrianLawLean.KSchG.Gerichtsstand
 
 open JN.Zustaendigkeit

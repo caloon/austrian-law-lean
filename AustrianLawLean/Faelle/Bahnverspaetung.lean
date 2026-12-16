@@ -88,6 +88,8 @@ ABGB § 902 (`NOR12018626`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Verspätete Regionalbahn, Jahreskarte gegen Fünfmonatskarte, Taxikosten bei eingeschränkter Mobilität und apf-Schlichtung (§§ 1–10, 15, 19, 20, 33 Abs 6 EisbBFG; §§ 22a, 78a, 78b EisbG; §§ 1, 2, 5, 6, 8a PFAG; §§ 1, 4, 6, 14, 18 AStG; § 902 ABGB) | `teil1_geltung_und_kostendeckel`, `teil2_zeitkarte_rundung_und_frist`, `teil3_reservierung_und_kontrolle`, `teil4_schlichtung_und_sck`
+
 namespace AustrianLawLean.Faelle.Bahnverspaetung
 
 open AustrianLawLean.AVG.Fristen

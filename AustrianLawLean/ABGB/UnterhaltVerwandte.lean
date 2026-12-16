@@ -52,6 +52,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Es fand sich keine Entscheidung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 232 bis 235 ABGB, OGH RS0130801, RS0047527 | `grosseltern_nur_subsidiaer`, `erben_hoechstens_verlassenschaft`, `lesarten233_ordnung`, `anteile_hoechstens_gesamt`, `verjaehrt235_grenze`
+
 namespace AustrianLawLean.ABGB.UnterhaltVerwandte
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung AustrianLawLean.Grundlagen

@@ -71,6 +71,8 @@ SchUG § 18 (`NOR40275506`), § 19 (`NOR40244994`), § 20 (`NOR40247612`), § 22
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.1: Zwei Fünfer im Juni (SchUG, SchPflG, APflG) | `teil2_herbst`, `teil3_widerspruch`, `teil4_vorjahr`, `teil6_pflichten`
+
 namespace AustrianLawLean.Faelle.ZweiFuenfer
 
 open AustrianLawLean.Grundlagen

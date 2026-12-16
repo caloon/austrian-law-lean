@@ -107,6 +107,8 @@ Entscheidung zu §§ 6, 8, 12, 14 oder 18 AStG 2015.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 8, 12, 14, 18 AStG (keine Rechtsprechung im RIS) | `mitteilung_rechtzeitig_gdw`, `ergebnislage_offen_gdw`, `einreichfrist_ein_jahr_nie_abgelehnt`
+
 namespace AustrianLawLean.AStG.Verfahren
 
 open AustrianLawLean.Grundlagen

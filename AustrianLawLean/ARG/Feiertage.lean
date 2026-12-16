@@ -85,6 +85,8 @@ RS0058728).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 9 ARG, OGH RS0133338, RS0101803 | `dreizehn_feiertage`, `karfreitag_kein_feiertag`, `feiertagsarbeit_doppelt`, `feiertagsentgelt_sonntag`
+
 namespace AustrianLawLean.ARG.Feiertage
 
 open AVG.Fristen EFZG.Krankenstand

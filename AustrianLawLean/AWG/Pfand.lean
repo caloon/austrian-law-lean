@@ -38,6 +38,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §14c" --gericht Vwgh --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14c AWG 2002, §§ 4, 5 PfandV (Einwegpfand 25 Cent) | `pfand_linear`, `rueckgabe_gleich_einhebung`, `pfand_grenzen`, `uebergang_2025`
+
 namespace AustrianLawLean.AWG.Pfand
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)

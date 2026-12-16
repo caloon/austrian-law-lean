@@ -1,0 +1,403 @@
+{
+  "gesetzesnummer": "20001917",
+  "normen": [
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40029812",
+      "hash": "sha256:11915a1999443c9ac50259371425992477625372f66647d6fd13c9cd6c87d8a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40029814",
+      "hash": "sha256:37d2a9d8f5231ecdc796ce88ef3be4c123338b7539940dd6563632675ae73a8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40029815",
+      "hash": "sha256:db841cf22464110408c640d11fd1675a6b48a71e728b173c9665c0d008c61fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40134922",
+      "hash": "sha256:40d5c39ea30e3c2d2b0a482398180a92ae90f605ecc03ee0eff59d7fc7a7ec5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40029817",
+      "hash": "sha256:a124a7af8efc4c7f4252f9ac8234121644d12205e7fb3e159446b764b9cf0dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40029819",
+      "hash": "sha256:d0d8274eb3b46d875b4fa76d5de1df0c03f2d33ac9b9af87b0b6542e7764fdbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40029832",
+      "hash": "sha256:ee78f3ba994eec0fe8cde75ccf342a25430eaa1e716b6ffe418fc3028ef7ba63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40029813",
+      "hash": "sha256:7001d58f450bf185e50f87212ca5b0825759cfe4278811f960531d52913c7595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40154777",
+      "hash": "sha256:2bd1e41c285f89b655fc3aaecb3ca9829d2ef343b4b8ceaec76921c9817c8724",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40154778",
+      "hash": "sha256:fae85243f22c5cc2c65565922ad8d519844b77a33285f27ee7eeb28994da7f71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40029834",
+      "hash": "sha256:918857603252ab7dfad6243d001c40d77300f308f6fd5f64b5f118a0dd2c0973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40134925",
+      "hash": "sha256:a1dc7722f62adcec7fe1dbe892375b0a0944fe1afe3a0cbb70160fa04f463ae1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40029838",
+      "hash": "sha256:d3d7aad67d56cab1a2007d3edca288927a0b47cafcfd06e8c9ec0cc9900db063",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40029839",
+      "hash": "sha256:66069bf880f85014b1c5a5ac93c453121f79defca5fcdf24edec001be9875854",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40029840",
+      "hash": "sha256:698863de283adfefd034866f2eec6656b89ddbd67a34b121a018bc04e297aee8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40029818",
+      "hash": "sha256:6c0c9cf1bcef31d57e754a7cdca408ae7acf9ec2f0a7caa4923de541c43e4f8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "nichtige und anfechtbare Vereinsbeschlüsse (Jahresfrist)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40029821",
+      "hash": "sha256:7770802c774154c9551a1ffe288c2f5564e77490b3b76e2c148821a6bd6f01ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "Vereinsversammlungen, Zugang"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40029825",
+      "hash": "sha256:d9e3417fcda0adad10d5be8e6e13edaa1ee352b1896b3f46bb5922b50f114a73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Statutenänderungen; Meldung binnen vier Wochen"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40202722",
+      "hash": "sha256:f4122b9871516061eafe7b0ae783c20b820b8a6c69bf16d17d9afb373f3aa10b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Strafbestimmung (Höchstbeträge in Cent als Rechenregel)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239112",
+      "hash": "sha256:ef978d2e4456a150adbbd3398009be9cda3c7bed2713178c3aa3802581bcc608",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Errichtungsanzeige"
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "VerG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "VerG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "VerG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH Ra 2017/01/0105 (JWR_2017010105_20180227L02) und Ra 2020/01/0370 (JWR_2020010370_20201109L01): behördliche Auflösung und Erklärung nach Errichtungsanzeige, wörtlich nach dem Rechtssatz"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH 2003/01/0611 (JWR_2003010611_20040120X01): kein Rechtsanspruch auf Untersagung der Gründung eines anderen Vereins; Ra 2017/01/0105"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH Ra 2017/01/0105 (JWR_2017010105_20180227L02): behördliche Auflösung nur mit den Voraussetzungen des Art 11 Abs 2 EMRK"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "OGH RS0121262, RS0123632 (nichtig/anfechtbar), RS0134422, RS0039040 (Rechtsschutzinteresse), RS0122426; RS0134378 nur unter „Nicht modelliert“ erwähnt"
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "modelliert: Abs 1 und 2 (Verein, Mindestgründer, ideeller Zweck)",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Abs 2 (alle 11 Pflichtpunkte der Statuten)",
+        "§ 4": "modelliert",
+        "§ 5": "modelliert: Abs 1 bis 5 (ohne Arbeitnehmerbeteiligung > 300 AN)",
+        "§ 6": "modelliert: Abs 3 (Unbeschränkbarkeit der Außenvertretung)",
+        "§ 7": "offen",
+        "§ 8": "modelliert",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 19a": "offen",
+        "§ 20": "offen",
+        "§ 21": "modelliert: Abs 1 Satz 4 (Rechnungsjahr höchstens 12 Monate)",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 30": "offen",
+        "§ 30a": "offen",
+        "§ 31": "offen",
+        "§ 32": "offen",
+        "§ 33": "offen",
+        "§ 34": "offen"
+      }
+    }
+  ]
+}

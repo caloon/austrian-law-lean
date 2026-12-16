@@ -1,0 +1,95 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000556",
+  "normen": [
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40003768",
+      "hash": "sha256:57b9e3b70de712a3aa92b4353c05dde6311573f19f5e2771e79b73a7ba08cecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40037051",
+      "hash": "sha256:516c6f092bf75840380707da4a29cb3830405db24ce97d81794f2f98988218de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40037054",
+      "hash": "sha256:b863cc1aa30f7c9b5909c0a84e7f1d142c3c540eaeac91274cdb1943c3b58694",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "offen",
+        "§ 8a": "offen",
+        "§ 8b": "offen",
+        "§ 8c": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "modelliert",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "modelliert",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "modelliert",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 30": "offen",
+        "§ 31": "offen"
+      }
+    }
+  ]
+}
