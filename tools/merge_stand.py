@@ -23,9 +23,9 @@ Wie gemergt wird:
 * **Echter Konflikt** (dasselbe Feld auf beiden Seiten verschieden geändert, etwa `hash` oder `dokumentnummer`, oder
   gelöscht gegen geändert): Meldung mit Eintrag und beiden Werten, Konfliktmarker an der Stelle in der Datei, Exit 1.
   Git zeigt `stand.json` dann als Konflikt; von Hand lösen (beide Werte gegen das RIS prüfen), dann `git add`.
-* Reihenfolge der Einträge: die eigene Fassung, außer nur die andere Seite hat bestehende Einträge umgeordnet (dann
-  deren). Neue Einträge der anderen Seite stehen hinter ihrem Vorgänger aus deren Fassung (nach neuen Einträgen der
-  ersten Seite an derselben Stelle). Felder: Reihenfolge der eigenen Fassung, neue Felder hinter ihrem Vorgänger. Ausgabe wie die Werkzeuge schreiben
+* Reihenfolge der Einträge wie beim Textmerge, aber über die Schlüssel (`git merge-file --union` auf einer Zeile je
+  Schlüssel): Einfügungen und Umordnungen beider Seiten bleiben erhalten, an derselben Stelle erst die eigenen, dann die
+  anderen. Felder in der Reihenfolge der eigenen Fassung, neue Felder der anderen Seite hinter ihrem Vorgänger. Ausgabe wie die Werkzeuge schreiben
   (`json.dumps(…, indent=2, ensure_ascii=False)` und Zeilenende), ein Merge ohne Änderung ist bytegleich.
 * Ist eine der drei Fassungen kein gültiges JSON (etwa mit Konfliktmarkern) oder ist ein Schlüssel innerhalb einer
   Fassung doppelt, fällt der Treiber mit Meldung auf `git merge-file` (Textmerge mit Markern) zurück.
@@ -182,17 +182,10 @@ class Merge:
                        f"({x.get('dokumentnummer')})]"
             return f"{feld}[{' '.join(str(v) for v in k if v)}]"
 
-        # Reihenfolge: die eigene Fassung; hat nur die andere Seite bestehende Einträge umgeordnet, deren Reihenfolge
-        def umgeordnet(X: dict) -> bool:
-            return [k for k in X if k in B] != [k for k in B if k in X]
-        eigen_zuerst = not (umgeordnet(T) and not umgeordnet(O))
-        P, S = (O, T) if eigen_zuerst else (T, O)
-
-        def zusammen(k, pv, sv, bv):
-            """Wert aus Haupt- (P) und Nebenseite (S), Konflikte immer als eigen/andere."""
-            ov, tv = (pv, sv) if eigen_zuerst else (sv, pv)
+        def zusammen(k):
+            bv, ov, tv = B.get(k, FEHLT), O.get(k, FEHLT), T.get(k, FEHLT)
             if tv is FEHLT and bv is not FEHLT:          # auf der anderen Seite gelöscht
-                return None if ov == bv else self.konflikt(
+                return None if ov is FEHLT or ov == bv else self.konflikt(
                     name(k, ov) + " (eigen geändert, andere Seite gelöscht)", ov, FEHLT, bv)
             if ov is FEHLT and bv is not FEHLT:          # auf der eigenen Seite gelöscht
                 return None if tv == bv else self.konflikt(
@@ -203,19 +196,12 @@ class Merge:
                 return ov
             return self.wert(bv, ov, tv, name(k, ov))
 
-        erg: list[tuple[tuple, object]] = []
-        for k, pv in P.items():
-            w = zusammen(k, pv, S.get(k, FEHLT), B.get(k, FEHLT))
+        werte = {}
+        for k in list(O) + [k for k in T if k not in O]:
+            w = zusammen(k)
             if w is not None:
-                erg.append((k, w))
-        sreihe = list(S)
-        for k, sv in S.items():
-            if k in P:
-                continue
-            w = zusammen(k, FEHLT, sv, B.get(k, FEHLT))
-            if w is not None:
-                _einfuegen(erg, sreihe, k, (k, w), lambda e: e[0], neu_eigen=lambda kk: kk not in B)
-        return [v for _, v in erg]
+                werte[k] = w
+        return [werte[k] for k in _reihenfolge(list(B), list(O), list(T), werte)]
 
     def datei(self, b: dict, o: dict, t: dict) -> dict:
         b2, o2, t2 = dict(b), dict(o), dict(t)
@@ -255,6 +241,39 @@ def _einfuegen(erg: list, andere_reihe: list, k, eintrag, schl, neu_eigen) -> No
     while stelle < len(erg) and neu_eigen(schl(erg[stelle])) and schl(erg[stelle]) not in andere:
         stelle += 1
     erg.insert(stelle, eintrag)
+
+
+def _reihenfolge(b: list, o: list, t: list, werte: dict) -> list:
+    """Reihenfolge der Einträge wie beim Textmerge, aber über die Schlüssel (ein Schlüssel je Zeile, `git merge-file
+    --union`): Umordnungen und Einfügungen beider Seiten bleiben erhalten; fügen beide an derselben Stelle ein, kommen erst
+    die eigenen, dann die anderen. Schlüssel, die dabei verloren gehen (Konflikt gelöscht gegen geändert), stehen hinter
+    ihrem Vorgänger in ihrer Fassung."""
+    import tempfile
+    zeile = {k: json.dumps(list(k), ensure_ascii=False) for k in werte}
+    zeile.update({k: json.dumps(list(k), ensure_ascii=False) for k in b if k not in zeile})
+    zu_k = {z: k for k, z in zeile.items()}
+    with tempfile.TemporaryDirectory(prefix="merge-stand-") as d:
+        pfade = []
+        for name, liste in (("eigen", o), ("basis", b), ("andere", t)):
+            p = Path(d) / name
+            p.write_text("".join(zeile[k] + "\n" for k in liste), encoding="utf-8")
+            pfade.append(str(p))
+        r = subprocess.run(["git", "merge-file", "-p", "--union", *pfade], capture_output=True, text=True, encoding="utf-8")
+        if r.returncode < 0 or r.returncode > 127:
+            raise ValueError(f"git merge-file für die Reihenfolge: {r.stderr.strip()}")
+    folge, gesehen = [], set()
+    for z in r.stdout.splitlines():
+        k = zu_k.get(z)
+        if k in werte and k not in gesehen:
+            folge.append(k)
+            gesehen.add(k)
+    for quelle in (o, t):                                # verloren gegangene Schlüssel
+        for i, k in enumerate(quelle):
+            if k in werte and k not in gesehen:
+                vor = next((x for x in reversed(quelle[:i]) if x in gesehen), None)
+                folge.insert(folge.index(vor) + 1 if vor is not None else 0, k)
+                gesehen.add(k)
+    return folge
 
 
 def formatieren(daten) -> str:
