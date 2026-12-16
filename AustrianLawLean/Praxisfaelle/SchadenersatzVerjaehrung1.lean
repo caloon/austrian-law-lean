@@ -82,7 +82,8 @@ def spaetestens2019 : Wissen := { beiErkundigung := some ⟨2019, 12, 31⟩ }
 /-- Der Sachverhalt: Generalplanervertrag 9. 2. 2010, Probleme ab 2013, Kenntnis bei Erkundigung spätestens 31. 12. 2019. -/
 def tueren : Fall :=
   { handlung := ⟨2010, 2, 9⟩, schadenseintritt := ⟨2013, 1, 1⟩,
-    schaden := spaetestens2019, schaediger := spaetestens2019, ursache := spaetestens2019 }
+    schaden := spaetestens2019, schaediger := spaetestens2019, ursache := spaetestens2019,
+    geburt := none }
 
 /-- Tag der Klage: 8. 2. 2024. -/
 def klagetag : Tag := tagNr 2024 2 8

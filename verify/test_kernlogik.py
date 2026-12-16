@@ -48,17 +48,21 @@ class TestKernlogikOptionNone(unittest.TestCase):
                 "structure Fall where\n"
                 "  -- Kommentar: flag : Option Bool := none\n"
                 "  zustellung : Option Datum := none\n"
-                "  ausnahme : Option Grund := none\n",
+                "  ausnahme : Option Grund := none\n"
+                "  massnahmeBeginn : Option Datum := none\n",
             )
             rc, out = self._rufe_main(basis, [])
             self.assertEqual(rc, 0, out)
             self.assertIn("0 Risiko-Option-none-Felder", out)
-            self.assertIn("gesamt 2 in 1 Dateien", out)
+            self.assertIn("gesamt 3 in 1 Dateien", out)
 
-    def test_option_bool_none_und_ziel_none_abgelehnt(self) -> None:
+    def test_option_bool_none_und_risikofelder_none_abgelehnt(self) -> None:
         for zeile in (
             "  flag : Option Bool := none\n",
             "  genanntesZiel : Option Ziel := none\n",
+            "  geburt : Option Datum := none\n",
+            "  begehrt : Option Nat := none\n",
+            "  beginnGegenGesellschaft : Option Datum := none\n",
         ):
             with tempfile.TemporaryDirectory() as tmp:
                 basis = Path(tmp)

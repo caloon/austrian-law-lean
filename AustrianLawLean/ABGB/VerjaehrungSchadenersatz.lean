@@ -163,8 +163,8 @@ structure Fall where
   /-- § 1489 Satz 2 zweiter Fall: Schaden aus einer nur vorsätzlich begehbaren Straftat mit mehr als
       einjähriger Freiheitsstrafe. -/
   vorsatzstraftat : Bool := false
-  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt. -/
-  geburt : Option Datum := none
+  /-- Geburtstag des Geschädigten (für § 1494 Abs 2 Satz 2), falls bekannt (`none`, wenn nicht erheblich oder nicht angegeben). -/
+  geburt : Option Datum
   /-- Wegfall eines Hindernisses nach § 1494 (Ablaufhemmung, Abs 3), falls ein solches bestand. -/
   hindernisWegfall : Option Datum := none
   deriving DecidableEq, Repr
@@ -287,7 +287,8 @@ def wasserschaden : Fall :=
   { handlung := ⟨2022, 6, 1⟩, schadenseintritt := ⟨2023, 9, 1⟩,
     schaden := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
-    ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ } }
+    ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ },
+    geburt := none }
 
 /-- Nach der engen Lesart (nur Schaden und Schädiger) endete die Frist am 15. September 2026, nach der
     Rechtsprechung (Ursache, RS0034951) am 6. Dezember 2026. -/
@@ -316,7 +317,8 @@ theorem hoechstfrist_beispiel :
     let f : Fall := { handlung := ⟨2005, 3, 1⟩, schadenseintritt := ⟨2045, 1, 10⟩,
                       schaden := { tatsaechlich := some ⟨2045, 1, 10⟩ },
                       schaediger := { tatsaechlich := some ⟨2045, 1, 10⟩ },
-                      ursache := { tatsaechlich := some ⟨2045, 1, 10⟩ } }
+                      ursache := { tatsaechlich := some ⟨2045, 1, 10⟩ },
+                      geburt := none }
     kurzEnde f = some (tagNr 2048 1 10) ∧ ende f = tagNr 2035 3 1 ∧
     rechtzeitig f (tagNr 2035 3 1) = true ∧ rechtzeitig f (tagNr 2035 3 2) = false := by
   decide

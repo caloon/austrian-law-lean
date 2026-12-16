@@ -17,8 +17,10 @@ auch verschachtelt, sowie Zeichenketten), damit Docstrings wie „früher `Bool 
 
  Regel 4 (RATCHET, Fehler bei Anstieg): Stille Tatsachen-Defaults `: Bool := true` / `: Bool := false` in `structure`-
    Feldern (`verify/bool_defaults.json`) sowie riskante `Option … := none`-Voreinstellungen in `structure`-Feldern
-   (`verify/option_defaults.json`, Issue #951): `: Option Bool := none` (versteckte dreiwertige Wahrheitswerte) und
-   `*ziel* : Option … := none` (Grundrechts-/Eingriffsziele, bei denen `none` still „kein Ziel genannt“ auslöst, #950).
+   (`verify/option_defaults.json`, Issue #951, Sichtung `reviews/2026-12-16-option-none-sichtung.md`):
+   `: Option Bool := none` (versteckte dreiwertige Wahrheitswerte) sowie Pflicht-Tatsachenfelder nach den als riskant
+   gesichteten Mustern `*ziel*`, `*geburt*`, `*begehrt*`, `*beginnGegen*` (`: Option … := none`), bei denen `none`
+   still ein bestimmtes Ergebnis statt `offen` auslöst (#950, #951).
    Gezählt wird je Datei. Fehler, wenn eine Datei MEHR Treffer hat als gelistet oder wenn eine nicht gelistete Datei
    einen Treffer hat. Sinkt ein Zähler, meldet das Gate (ohne Fehler) „Bestand kann gesenkt werden“;
    `python3 verify/kernlogik.py --aktualisieren` schreibt die Listen dann neu (nur Senken, nie Erhöhen).
@@ -48,8 +50,9 @@ HILFE = (
     "ausdrückliche `muster`-/`beispiel`-Definition (AGENTS.md 3.2, Issues #618, #605, #637, #744)."
 )
 OPTION_HILFE = (
-    "`Option Bool := none` (statt `Wertung := .offen` oder Pflichtfeld `Bool`) und `*ziel* : Option … := none` "
-    "(still fehlendes Ziel, #950) gehören als Pflichtfeld oder `Wertung := .offen` modelliert (Issue #951)."
+    "`Option Bool := none` (statt `Wertung := .offen` oder Pflichtfeld `Bool`) sowie riskante Pflicht-Tatsachenfelder "
+    "(`*ziel*`, `*geburt*`, `*begehrt*`, `*beginnGegen*` mit `: Option … := none`, #950, #951) gehören als Pflichtfeld "
+    "oder `Wertung := .offen` modelliert."
 )
 
 # --- Kommentare und Zeichenketten entfernen (Zeilenzahl und Spalten bleiben erhalten) -------------------------------
@@ -149,6 +152,7 @@ BOOL_DEFAULT = re.compile(r":\s*Bool\s*:=\s*(?:true|false)\b")
 NONE_WERT = r"(?:Option\s*\.\s*|\.\s*)?none\b"
 OPTION_NONE = re.compile(r"(?P<feld>\w+)\s*:\s*Option\b[^:=]*:=\s*" + NONE_WERT)
 OPTION_BOOL_NONE = re.compile(r":\s*Option\s+\(?\s*Bool\s*\)?\s*:=\s*" + NONE_WERT)
+OPTION_RISIKO_FELD = re.compile(r"ziel|geburt|begehrt|beginngegen", re.I)
 WERTUNG_STILL = re.compile(
     r":\s*(?:[\w.]*\.)?Wertung\s*:=\s*(?:(?:\.|(?:[\w.]*\.)?Wertung\.)(?:ja|nein)\b|(?:true|false)\b)"
 )
@@ -214,7 +218,7 @@ def pruefe_datei(pfad: Path):
         if not in_structure[z]:
             continue
         option_alle += 1
-        if OPTION_BOOL_NONE.search(m.group(0)) or "ziel" in m.group("feld").lower():
+        if OPTION_BOOL_NONE.search(m.group(0)) or OPTION_RISIKO_FELD.search(m.group("feld")):
             option_risiko.append(z + 1)
 
     # Klammertiefe an jeder Position (nur Binder-Klammern zählen: ( [ { ⟨ und ihre Gegenstücke)
@@ -342,7 +346,7 @@ def main(argv: list[str]) -> int:
     )
     o_fehler, opt_senkbar = _pruefe_ratchet(
         opt_zaehler, opt_zeilen_je_datei, opt_bestand, OPTION_BESTAND,
-        "`Option … := none`-Voreinstellung(en) (Option Bool oder *ziel*)", OPTION_HILFE
+        "`Option … := none`-Voreinstellung(en) (Option Bool oder Risikofeld)", OPTION_HILFE
     )
     fehler.extend(b_fehler)
     fehler.extend(o_fehler)

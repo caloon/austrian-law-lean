@@ -23,7 +23,7 @@ theorem frage_vorschuss_titel :
       { titelAlterMonate := some 12, schuldnerZahltNichtGanz := true, exekutionBeantragt := true }
       = .gewaehrbar [.titel] ∧
     vorschuss .titel { hoechst := hoechstbetrag2026, alterMonate := 48, beantragt := 40000,
-                       titelbetrag := 40000, gesetzlich := 40000 } = 40000 := by
+                       titelbetrag := 40000, gesetzlich := 40000, begehrt := none } = 40000 := by
   decide
 
 open UVG.Voraussetzungen UVG.Hoehe in
@@ -33,7 +33,7 @@ open UVG.Voraussetzungen UVG.Hoehe in
     Euro bleiben eine Forderung gegen den Vater. -/
 theorem frage_vorschuss_hoechstbetrag :
     vorschuss .titel { hoechst := hoechstbetrag2026, alterMonate := 100, beantragt := 90000,
-                       titelbetrag := 90000, gesetzlich := 90000 } = 85516 ∧
+                       titelbetrag := 90000, gesetzlich := 90000, begehrt := none } = 85516 ∧
     85516 < 90000 := by
   decide
 
@@ -47,7 +47,7 @@ theorem frage_haftvorschuss :
     pruefe { minderjaehrig := true, aufenthaltInland := true, staat := .oesterreichisch }
       { haftMonate := 8, haftHindertZahlung := true } = .gewaehrbar [.haft] ∧
     vorschuss .haft { hoechst := hoechstbetrag2026, alterMonate := 7 * 12 + 3, beantragt := 0,
-                      titelbetrag := 0, gesetzlich := 0 } = 42800 := by
+                      titelbetrag := 0, gesetzlich := 0, begehrt := none } = 42800 := by
   decide
 
 open UVG.Voraussetzungen in
