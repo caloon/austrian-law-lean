@@ -357,14 +357,18 @@ theorem hoechstfrist_beispiel :
     rechtzeitig f (tagNr 2035 3 1) = .ja ∧ rechtzeitig f (tagNr 2035 3 2) = .nein := by
   decide
 
-/-- Beispiel zu `Hindernis.dauertAn` im Schadenersatz (§ 1494 Abs 3, beidseitig um das Ende der Grundfrist):
-    Am 6. Dezember 2026 läuft die Grundfrist noch (`.ja`), am 7. Dezember 2026 steht das Ende wegen des
-    fortdauernden Hindernisses nicht fest (`ende = none`, `rechtzeitig = .offen`, nie `.nein`). -/
+/-- Beispiel zu `Hindernis.dauertAn` im Schadenersatz (§ 1494 Abs 3, beidseitig um das Ende der kurzen und
+    der langen Grundfrist): Mit Kenntnis (3 Jahre) am 6. Dezember 2026 `.ja`, am 7. Dezember 2026 `.offen`;
+    ohne bekannte Ursache (30 Jahre ab Handlung 1. Juni 2022) am 1. Juni 2052 `.ja`, am 2. Juni 2052 `.offen`
+    (nie `.nein`). -/
 theorem dauertAn_beidseitig :
     let f : Fall := { wasserschaden with hindernis := .dauertAn }
+    let fLang : Fall := { f with ursache := {} }
     ende f = none ∧
     rechtzeitig f (tagNr 2026 12 6) = .ja ∧
     rechtzeitig f (tagNr 2026 12 7) = .offen ∧
+    rechtzeitig fLang (tagNr 2052 6 1) = .ja ∧
+    rechtzeitig fLang (tagNr 2052 6 2) = .offen ∧
     rechtzeitig wasserschaden (tagNr 2026 12 7) = .nein := by
   decide
 
