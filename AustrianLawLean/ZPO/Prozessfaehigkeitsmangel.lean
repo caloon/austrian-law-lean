@@ -82,7 +82,7 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 ## Mutationstest
 
-`tools/mutiere.py`: 53 Mutanten, 41 gültig, 40 getötet, 1 überlebt, 12 ungültig. Sätze ohne brechenden Mutanten (5 von 36: `zulassung_beispiele`, `anfechtung_beispiele`, `kuratorBestellen_monoton`, `erhebungen_beispiele`, `kosten_nicht_veranlasser_nicht_offen`). Der eine Überlebende (`gerichtlicheFristEnde`) setzt den Karfreitag-Parameter von `Regel.zpo126.verschiebe` auf `true`; `Regel.zpo126` hängt nach dem Wortlaut von § 126 Abs 2 ZPO davon nicht ab, der Mutant ist gleichwertig. Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `zulassungBefugt`, `abgesondertAnfechtbar`, `erhebungenBefugt`.
+`tools/mutiere.py`: 53 Mutanten, 41 gültig, 40 getötet, 1 überlebt, 12 ungültig. Sätze ohne brechenden Mutanten (6 von 37: `zpo126_karfreitag_unabhaengig`, `zulassung_beispiele`, `anfechtung_beispiele`, `kuratorBestellen_monoton`, `erhebungen_beispiele`, `kosten_nicht_veranlasser_nicht_offen`). `zpo126_karfreitag_unabhaengig` hält fest, dass der Karfreitag-Parameter von `Regel.zpo126.verschiebe` ohne Einfluss ist; der Überlebende, der ihn auf `true` setzt, ist gleichwertig (der Satz selbst bricht keinen Mutanten, weil er nur diese Gleichwertigkeit ausdrückt). Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `zulassungBefugt`, `abgesondertAnfechtbar`, `erhebungenBefugt`.
 
 ## Nicht modelliert
 
@@ -109,6 +109,11 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
     @key p6/abs2/satz1 (Frist) -/
 def gerichtlicheFristEnde (k : Fristkalender) (zustellung : Tag) (tage : Nat) : Tag :=
   Regel.zpo126.verschiebe k false (zustellung + tage)
+
+/-- Der Karfreitag-Parameter von `verschiebe` ist für `Regel.zpo126` ohne Einfluss (`Regel.frei`, Fall `zpo126`, liest ihn nicht): § 126 Abs 2 ZPO
+    nennt den Karfreitag ausdrücklich. Das Fristende hängt deshalb nicht von der Wertung zur Karfreitag-Notifikation ab. -/
+theorem zpo126_karfreitag_unabhaengig (k : Fristkalender) (b : Bool) (t : Tag) :
+    Regel.zpo126.verschiebe k b t = Regel.zpo126.verschiebe k false t := rfl
 
 /-- Beispiel: Vierzehn Tage ab Zustellung am Sonntag, 13. 12. 2026, ergäben Sonntag, den 27. 12. 2026; die Frist endet am Montag, 28. 12. 2026. -/
 theorem frist_sonntag_wird_montag :

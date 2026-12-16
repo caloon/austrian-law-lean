@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je Paragraph die ersten zehn Treffer gelesen; nicht abgefragt: die übrigen Treffer, VwGH und VfGH. Treffer: § 22 (6), § 23 (3), § 24 (0), § 25 (4).
-* **§ 22, OGH RS0035595** (`ECLI:AT:OGH0002:1971:RS0035595`): »Ein Fall des § 22 ZPO (Auktorenbenennung) liegt nur dann vor, wenn der Beklagte als Besitzer einer Sache oder eines dinglichen Rechtes belangt wird, diesen Besitz auch zugesteht, zugleich aber behauptet, nicht im eigenen, sondern im Namen eines Dritten zu besitzen und sich deshalb von dem Prozess befreien will.« Ein Fall des § 22 liegt nur vor, wenn der Beklagte als Besitzer belangt wird, den Besitz zugesteht und behauptet, im Namen eines Dritten zu besitzen; das Modell hält dies als Eingabe von `aufforderungsPflicht`.
+* **§ 22, OGH RS0035595** (`ECLI:AT:OGH0002:1971:RS0035595`): »Ein Fall des § 22 ZPO (Auktorenbenennung) liegt nur dann vor, wenn der Beklagte als Besitzer einer Sache oder eines dinglichen Rechtes belangt wird, diesen Besitz auch zugesteht, zugleich aber behauptet, nicht im eigenen, sondern im Namen eines Dritten zu besitzen und sich deshalb von dem Prozess befreien will.« Ein Fall des § 22 liegt nur vor, wenn der Beklagte als Besitzer belangt wird, den Besitz zugesteht und im Namen eines Dritten zu besitzen behauptet. `BeklagterLage` hat die drei Eingaben ‚als Besitzer geklagt‘, ‚will sich nicht einlassen‘ und ‚behauptet Besitz im Namen eines Dritten‘; ein eigenes Feld für das Zugestehen des Besitzes gibt es nicht (es steckt in der Behauptung, im Namen eines Dritten zu besitzen, und ist nicht eigens geprüft).
 * **§ 22, OGH RS0109372** (`ECLI:AT:OGH0002:1998:RS0109372`): »Im Verfahren nach den §§ 22 ff ZPO genügt die Behauptung, im Namen des Dritten zu besitzen, Beweise sind nicht erforderlich, auch nicht anzubieten.« Es genügt die Behauptung, im Namen eines Dritten zu besitzen, ohne Beweise.
 * **§ 22, OGH RS0134330** (`ECLI:AT:OGH0002:2023:RS0134330`): »Die Sachentscheidung zwischen dem Kläger und dem namhaft gemachten Auktor im fortgesetzten Prozess begründet unmittelbare Rechtskraftwirkung gegen den bisherigen Beklagten und ist auch gegen diesen vollstreckbar, wenn er im Besitz der Sache geblieben war.« Zur Wirkung der Sachentscheidung mit dem Auktor; das Modell rechnet keine Rechtskraft.
 * **§ 23, OGH RS0015018** (`ECLI:AT:OGH0002:1953:RS0015018`): »Keine Entbindung eines Beklagten von der Klage, wenn Feststellung des Nichtbestandes der Dienstbarkeit gegen denjenigen, der sie sich im eigenen Namen anmaßt, begehrt wird.« Keine Entbindung bei einer Feststellungsklage gegen denjenigen, der sich die Dienstbarkeit im eigenen Namen anmaßt; das Modell hält die Voraussetzungen von § 23 Abs 2 als Eingaben.
@@ -41,25 +41,25 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 22 Abs 2 Satz 1 sagt, die Erklärung sei „binnen vier Wochen“ abzugeben, setzt aber nicht fest, wann die Frist beginnt. Das Modell führt zwei Lesarten (`Fristbeginn`): ab Zustellung der Aufforderung oder ab Einlangen der Aufforderung beim Gericht. Die Ergebnisse stehen in `lesarten_weichen_ab`; wo sie abweichen, ist `erklaerungRechtzeitig` offen, wo beide übereinstimmen, steht das Ergebnis fest (`gleichzeitig_steht_fest`).
+* § 22 Abs 1 verlangt, dass der Auktor sich „binnen vier Wochen“ erklärt, nennt aber kein Ereignis, von dem die Frist läuft. Das Modell lässt sie ab der Zustellung der Aufforderung laufen (Annahme, siehe `erklaerungsfristEnde`); eine zweite Lesart (ab Zustellung der Klage) hat keinen Beleg und ist nicht modelliert, Rechtsprechung dazu wurde nicht gefunden. Was nach Ablauf der Frist mit einem verspäteten Schriftsatz gilt, sagt § 24 Abs 1 nicht (`schriftsatzAusgeblieben`: `offen`).
 * § 23 Abs 1 und Abs 2: Wann der Beklagte „entbunden“ werden muss, ist eine Frage von Antrag, Zustimmung des Klägers und Eintritt des Dritten (`entbindungPflicht`); fehlt eine Voraussetzung, ist das Ergebnis nicht geregelt.
 * § 23: Das Wort „insoweit“ (teilweise Entbindung) ist nicht modelliert.
 * § 24 Abs 1 und 2: Die Befreiung durch Befriedigung (`befreiungDurchBefriedigung`) ist von der Reaktion des Klägers abhängig.
 
 ## Befunde
 
-* **Aufforderung (`aufforderung_beispiele`, `aufforderung_schriftsatz_beispiele`):** Die Aufforderung ist nur wirksam, wenn der Beklagte als Besitzer belangt wird, Besitz zugesteht und behauptet, im Namen eines Dritten zu besitzen.
-* **Frist (`frist_aufforderung_montag`, `frist_sonntag_rueckt`, `lesarten_weichen_ab`, `rechtzeitigkeit_grenzen`, `gleichzeitig_steht_fest`):** 28 Tage nach `Regel.zpo126` (§ 126 Abs 2 ZPO), beide Lesarten. Das Fristende ist keine Rückwärts- oder Höchstfrist.
+* **Aufforderung (`aufforderung_beispiele`, `aufforderung_schriftsatz_beispiele`):** Die Pflicht zur Aufforderung (`aufforderungsPflicht`) besteht, wenn der Beklagte als Besitzer geklagt wird, sich nicht einlassen will und im Namen eines Dritten zu besitzen behauptet; fehlt eine der drei Eingaben, ist sie nicht geregelt. Die Wirksamkeit der Aufforderung (Zustellung eines Schriftsatzes mit der nötigen Mitteilung) steht in `aufforderungWirksam`.
+* **Frist (`frist_aufforderung_montag`, `frist_sonntag_rueckt`, `frist_28_tage_werktag`, `rechtzeitigkeit_grenzen`, `zpo126_karfreitag_unabhaengig`):** 28 Tage nach `Regel.zpo126` (§ 126 Abs 2 ZPO) ab der Zustellung der Aufforderung (Annahme). Das Fristende ist keine Rückwärts- oder Höchstfrist.
 * **Eintritt und Entbindung (`eintritt_beispiele`, `eintritt_ohne_zustimmung_nicht_offen`, `entbindung_beispiele`, `entbindung_zeitgrenze`):** Der Eintritt des Dritten bedarf der Zustimmung des Klägers; ohne sie ist das Ergebnis nicht offen.
-* **Befriedigung und Schriftsatz (`befreiung_beispiele`, `ausgeblieben_beispiele`, `zustellung_beispiele`).**
+* **Befriedigung und Schriftsatz (`befreiung_beispiele`, `ausgeblieben_beispiele`, `zustellung_beispiele`):** Ohne Eingang gilt der Schriftsatz nach Fristablauf als ausgeblieben; ein verspätet eingelangter lässt § 24 Abs 1 offen (`ausgeblieben_beispiele` prüft beide Zweige von `schriftsatzAusgeblieben`, auch den Eingang nach dem Fristende).
 
 **Annahmen:**
-* Die Frist von vier Wochen wird als 28 Tage gerechnet; das Fristende folgt `Regel.zpo126`.
+* Die Frist von vier Wochen wird als 28 Tage gerechnet und läuft ab der Zustellung der Aufforderung (der Wortlaut nennt kein Ereignis); das Fristende folgt `Regel.zpo126`.
 * Die Beispiele mit Daten werden mit `decide +kernel` bewiesen.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 42 Mutanten, 42 gültig, 40 getötet, 2 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (1 von 15: `zustellung_beispiele`). Zwei Überlebende: `eintrittAnStelleDesBeklagten` vertauscht die Argumente von `Wertung.oder` (gleichwertig), `erklaerungsfristEnde` setzt den Karfreitag-Parameter von `Regel.zpo126.verschiebe` auf `true` (ohne Einfluss, siehe oben). Der Mutant `beginn + 27` überlebte zuerst und wird seitdem von `frist_28_tage_werktag` gebrochen.  Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `vorsitzenderVerfuegtZustellung`.
+`tools/mutiere.py`: 34 Mutanten, 33 gültig, 31 getötet, 2 überlebt, 1 ungültig (mit der Lesart `zustellungKlage` ist ein Teil der Mutanten entfallen). Sätze ohne brechenden Mutanten (2 von 14: `zpo126_karfreitag_unabhaengig`, `zustellung_beispiele`). Überlebende: `eintrittAnStelleDesBeklagten` vertauscht die Argumente von `Wertung.oder` (gleichwertig); `erklaerungsfristEnde` setzt den Karfreitag-Parameter auf `true`. `zpo126_karfreitag_unabhaengig` hält fest, dass der Karfreitag-Parameter von `Regel.zpo126.verschiebe` ohne Einfluss ist; der Überlebende, der ihn auf `true` setzt, ist gleichwertig (der Satz selbst bricht keinen Mutanten, weil er nur diese Gleichwertigkeit ausdrückt). Den Mutanten `beginn + 27` bricht `frist_28_tage_werktag`; den Zweig `some t` von `schriftsatzAusgeblieben` (Eingang nach dem Fristende, Ergebnis `offen`) prüft `ausgeblieben_beispiele`, zuvor überlebte dort der Mutant `== .ja` zu `!= .nein`. Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `vorsitzenderVerfuegtZustellung`.
 
 ## Nicht modelliert
 
@@ -94,30 +94,26 @@ structure BeklagterLage where
 def aufforderungsPflicht (l : BeklagterLage) : Ausgang :=
   if l.alsBesitzerGeklagt && l.willSichNichtEinlassen && l.behauptetBesitzImNamenEinesDritten then .besteht else .nichtGeregelt
 
-/-- Von wann an läuft die Frist von vier Wochen, in der sich der Auktor zu erklären hat? § 22 Abs 1 sagt nur: „aufzufordern, sich … binnen
-    vier Wochen mit Schriftsatz zu erklären“, aber nicht, ab welchem Ereignis. Zwei Lesarten: ab Zustellung der Aufforderung (Abs 2:
-    Zustellung eines Schriftsatzes an den Auktor) oder ab Zustellung der Klage an den Beklagten („sogleich nach Zustellung der Klage“). -/
-inductive Fristbeginn where
-  | zustellungAufforderung
-  | zustellungKlage
-  deriving DecidableEq, Repr
-
-/-- Das Ende der Erklärungsfrist: Tag des Ereignisses plus vier Wochen (28 Tage nach § 125 Abs 2 ZPO, Ablauf des Tages gleicher Benennung),
-    fällt es auf einen Samstag, Sonntag, Feiertag oder Karfreitag, der nächste Tag, der keiner davon ist (§ 126 Abs 2 ZPO,
-    `Regel.zpo126`).
+/-- Das Ende der Erklärungsfrist: Tag der Zustellung der Aufforderung plus vier Wochen (28 Tage nach § 125 Abs 2 ZPO, Ablauf des Tages
+    gleicher Benennung), fällt es auf einen Samstag, Sonntag, Feiertag oder Karfreitag, der nächste Tag, der keiner davon ist (§ 126 Abs 2 ZPO,
+    `Regel.zpo126`). § 22 Abs 1 nennt kein Ereignis, von dem die vier Wochen laufen. Das Modell lässt sie ab der Zustellung der Aufforderung
+    an den Auktor laufen (Abs 2: Die Aufforderung erfolgt durch Zustellung eines Schriftsatzes; die Frist ist dem Auktor in der Aufforderung zu
+    setzen). Das ist eine Annahme, keine belegte Lesart: Rechtsprechung dazu wurde nicht gefunden (§ 22: 6 Treffer, alle gelesen). Eine Lesart
+    „ab Zustellung der Klage“ stützt sich nur auf „sogleich nach Zustellung der Klage“, das den Zeitpunkt der Aufforderung regelt, und ist deshalb
+    nicht modelliert.
     @key p22/abs1 (Frist) -/
-def erklaerungsfristEnde (b : Fristbeginn) (k : Fristkalender) (klageZugestellt aufforderungZugestellt : Tag) : Tag :=
-  let beginn := match b with
-    | .zustellungAufforderung => aufforderungZugestellt
-    | .zustellungKlage => klageZugestellt
-  Regel.zpo126.verschiebe k false (beginn + 28)
+def erklaerungsfristEnde (k : Fristkalender) (aufforderungZugestellt : Tag) : Tag :=
+  Regel.zpo126.verschiebe k false (aufforderungZugestellt + 28)
 
-/-- Ist die Erklärung des Auktors am Tag `eingang` noch rechtzeitig? `ja`, wenn sie es in beiden Lesarten ist, `nein`, wenn in keiner,
-    sonst `offen`. -/
-def erklaerungRechtzeitig (k : Fristkalender) (klageZugestellt aufforderungZugestellt eingang : Tag) : Wertung :=
-  let a := decide (eingang ≤ erklaerungsfristEnde .zustellungAufforderung k klageZugestellt aufforderungZugestellt)
-  let b := decide (eingang ≤ erklaerungsfristEnde .zustellungKlage k klageZugestellt aufforderungZugestellt)
-  if a == b then Wertung.ofBool a else .offen
+/-- Der Karfreitag-Parameter von `verschiebe` ist für `Regel.zpo126` ohne Einfluss, weil § 126 Abs 2 ZPO den Karfreitag ausdrücklich nennt
+    (`Regel.frei`, Fall `zpo126`, liest ihn nicht). Das Fristende hängt deshalb nicht von der Wertung zur Karfreitag-Notifikation ab. -/
+theorem zpo126_karfreitag_unabhaengig (k : Fristkalender) (b : Bool) (t : Tag) :
+    Regel.zpo126.verschiebe k b t = Regel.zpo126.verschiebe k false t := by
+  rfl
+
+/-- Ist die Erklärung des Auktors am Tag `eingang` noch rechtzeitig (nicht nach dem Fristende)? -/
+def erklaerungRechtzeitig (k : Fristkalender) (aufforderungZugestellt eingang : Tag) : Bool :=
+  decide (eingang ≤ erklaerungsfristEnde k aufforderungZugestellt)
 
 /-- Die Aufforderung erfolgt durch Zustellung eines Schriftsatzes, der die zur Begründung erforderliche Mitteilung über den eingeleiteten
     Rechtsstreit enthält.
@@ -141,39 +137,24 @@ theorem aufforderung_schriftsatz_beispiele :
 
 /-- Beispiel: Zustellung der Aufforderung am Montag, 7. 12. 2026: 28 Tage später ist Montag, 4. 1. 2027 (Werktag). -/
 theorem frist_aufforderung_montag :
-    erklaerungsfristEnde .zustellungAufforderung (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 7) = tagNr 2027 1 4 := by
+    erklaerungsfristEnde (argKalender .offen) (tagNr 2026 12 7) = tagNr 2027 1 4 := by
   decide +kernel
 
-/-- Beispiel: Zustellung am Sonntag, 6. 12. 2026 (gleiche Lesart): 28 Tage später ist Sonntag, 3. 1. 2027; das Ende rückt auf Montag, 4. 1. 2027. -/
+/-- Beispiel: Zustellung am Sonntag, 6. 12. 2026: 28 Tage später ist Sonntag, 3. 1. 2027; das Ende rückt auf Montag, 4. 1. 2027. -/
 theorem frist_sonntag_rueckt :
-    erklaerungsfristEnde .zustellungKlage (argKalender .offen) (tagNr 2026 12 6) (tagNr 2026 12 6) = tagNr 2027 1 4 := by
+    erklaerungsfristEnde (argKalender .offen) (tagNr 2026 12 6) = tagNr 2027 1 4 := by
   decide +kernel
 
 /-- Beispiel: Zustellung der Aufforderung am Dienstag, 1. 12. 2026: Das Fristende ist genau 28 Tage später, Dienstag, 29. 12. 2026 (Werktag,
     nicht der Tag davor). -/
 theorem frist_28_tage_werktag :
-    erklaerungsfristEnde .zustellungAufforderung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 1) = tagNr 2026 12 29 := by
+    erklaerungsfristEnde (argKalender .offen) (tagNr 2026 12 1) = tagNr 2026 12 29 := by
   decide +kernel
 
-/-- Die Lesarten gehen auseinander, wenn die Aufforderung später als die Klage zugestellt wird: Klage am 7. 12., Aufforderung am
-    14. 12. 2026 (Montage): Frist bis 4. 1. 2027 nach der Klage, bis 11. 1. 2027 nach der Aufforderung. -/
-theorem lesarten_weichen_ab :
-    erklaerungsfristEnde .zustellungKlage (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) = tagNr 2027 1 4 ∧
-    erklaerungsfristEnde .zustellungAufforderung (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) = tagNr 2027 1 11 := by
-  decide +kernel
-
-/-- Beidseitige Grenzfälle der Rechtzeitigkeit: bis zum 4. 1. 2027 rechtzeitig, bis 11. 1. 2027 offen, danach nicht rechtzeitig. -/
+/-- Grenzfälle der Rechtzeitigkeit bei Zustellung am 7. 12. 2026: am Fristende (4. 1. 2027) noch, einen Tag danach nicht mehr. -/
 theorem rechtzeitigkeit_grenzen :
-    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 4) = .ja ∧
-    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 5) = .offen ∧
-    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 11) = .offen ∧
-    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 12) = .nein := by
-  decide +kernel
-
-/-- Gleichzeitige Zustellung: Beide Lesarten stimmen überein, die Rechtzeitigkeit steht fest. -/
-theorem gleichzeitig_steht_fest :
-    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 7) (tagNr 2027 1 4) = .ja ∧
-    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 7) (tagNr 2027 1 5) = .nein := by
+    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 4) = true ∧
+    erklaerungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 5) = false := by
   decide +kernel
 
 /-! ## Eintritt des Auktors und Entbindung des Beklagten (§ 23) -/
@@ -245,14 +226,14 @@ def befreiungDurchBefriedigung (aufforderungGehoerig : Bool) (r : Reaktion) : Au
     | .ohneErklaerung => .besteht
     | .erkennt => .nichtGeregelt
 
-/-- Ist der Schriftsatz des Auktors ausgeblieben (Reaktion `keinSchriftsatz`)? Ohne Eingang: ausgeblieben, wenn die Frist in beiden Lesarten
-    abgelaufen ist, nicht, wenn sie in keiner abgelaufen ist, sonst offen. Mit Eingang: rechtzeitig eingelangt heißt nicht ausgeblieben; zu
-    spät eingelangt lässt § 24 Abs 1 offen.
+/-- Ist der Schriftsatz des Auktors ausgeblieben (Reaktion `keinSchriftsatz`)? Ohne Eingang: ausgeblieben (`ja`), wenn die Frist am Tag `heute`
+    abgelaufen ist, sonst nicht (`nein`). Mit Eingang: rechtzeitig eingelangt heißt nicht ausgeblieben (`nein`); zu spät eingelangt lässt
+    § 24 Abs 1 offen (`offen`: der Wortlaut sagt nicht, ob ein verspäteter Schriftsatz „erstattet“ ist).
     @key p24/abs1 (Fristablauf) -/
-def schriftsatzAusgeblieben (k : Fristkalender) (klageZugestellt aufforderungZugestellt heute : Tag) (eingang : Option Tag) : Wertung :=
+def schriftsatzAusgeblieben (k : Fristkalender) (aufforderungZugestellt heute : Tag) (eingang : Option Tag) : Wertung :=
   match eingang with
-  | none => Wertung.nicht (erklaerungRechtzeitig k klageZugestellt aufforderungZugestellt heute)
-  | some t => if erklaerungRechtzeitig k klageZugestellt aufforderungZugestellt t == .ja then .nein else .offen
+  | none => Wertung.ofBool (!erklaerungRechtzeitig k aufforderungZugestellt heute)
+  | some t => if erklaerungRechtzeitig k aufforderungZugestellt t then .nein else .offen
 
 theorem befreiung_beispiele :
     befreiungDurchBefriedigung true .keinSchriftsatz = .besteht ∧ befreiungDurchBefriedigung true .bestreitet = .besteht ∧
@@ -260,11 +241,11 @@ theorem befreiung_beispiele :
     befreiungDurchBefriedigung false .bestreitet = .nichtGeregelt := by decide
 
 theorem ausgeblieben_beispiele :
-    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 4) none = .nein ∧
-    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 5) none = .offen ∧
-    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 12) none = .ja ∧
-    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 12) (some (tagNr 2027 1 4)) = .nein ∧
-    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 14) (tagNr 2027 1 20) (some (tagNr 2027 1 12)) = .offen := by
+    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 4) none = .nein ∧
+    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 5) none = .ja ∧
+    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 12) (some (tagNr 2027 1 4)) = .nein ∧
+    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 20) (some (tagNr 2027 1 5)) = .offen ∧
+    schriftsatzAusgeblieben (argKalender .offen) (tagNr 2026 12 7) (tagNr 2027 1 20) (some (tagNr 2027 1 12)) = .offen := by
   decide +kernel
 
 /-! ## Zustellung der Schriftsätze (§ 25) -/

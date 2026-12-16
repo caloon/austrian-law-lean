@@ -80,7 +80,7 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 * **Ehesachen (`ehesache_beschraenkt_prozessfaehig`, `keine_ehesache_kein_sonderfall`, `nicht_beschraenkt_kein_sonderfall`):** Beschränkt geschäftsfähige Minderjährige sind in Ehesachen prozessfähig, außerhalb von Ehesachen und ohne die Beschränkung gilt die Regel des Abs 1. Das Zusammentreffen mit der Vertretung ist offen (`ehesache_und_vertretung_offen`).
 * **Mehrere gesetzliche Vertreter (`mehrere_im_zweifel_der_erste`, `ein_vertreter_allein`, `kein_vertreter_nichts_geregelt`, `mehrere_ohne_zweifel_nicht_geregelt`, `mehrere_zweifel_offen_offen`):** Ein Vertreter ist allein berechtigt; bei mehreren im Zweifel der, der die erste Handlung setzt, der andere ist dann ausgeschlossen. Ohne Zweifel sagt § 1 nichts.
 * **Ausländer (`auslaender_wortlaut_beispiele`, `auslaender_inland_nein_nicht_offen`, `auslaender_heimatrecht_faehig`, `wortlaut_folgt_guenstigkeit`, `nur_heimatrecht_wortlaut_und_rechtsprechung`):** Der Wortlaut ordnet nur den Fall an, dass dem Ausländer die Prozessfähigkeit nach dem Heimatrecht fehlt und nach inländischem Recht zukommt. Fehlt sie nach inländischem Recht, ist das Ergebnis nicht offen (feststehend schlägt offen).
-* **Nachweis (`nachweis_erste_handlung_urkundlich`, `nachweis_spaetere_handlung_nicht_geregelt`, `nachweis_offenkundig_entfaellt`, `einzelermaechtigung_urkundlich`, `einzelermaechtigung_offenkundig_offen`, `einzelermaechtigung_nicht_erforderlich`):** Bei der ersten Prozesshandlung ist urkundlich nachzuweisen, außer bei Offenkundigkeit; für spätere Handlungen ordnet Abs 1 nichts an. Die einzelne besondere Ermächtigung ist bei der Handlung nachzuweisen, ob bei Offenkundigkeit auch, ist offen.
+* **Nachweis (`nachweis_erste_handlung_urkundlich`, `nachweis_spaetere_handlung_nicht_geregelt`, `nachweis_offenkundig_entfaellt`, `nachweis_nur_eines_offenkundig`, `einzelermaechtigung_urkundlich`, `einzelermaechtigung_offenkundig_offen`, `einzelermaechtigung_nicht_erforderlich`):** Bei der ersten Prozesshandlung ist urkundlich nachzuweisen; der Nachweis entfällt nur, wenn Vertretungsbefugnis und Ermächtigung beide offenkundig sind (zwei getrennte Wertungen, `offen` bleibt `offen`); für spätere Handlungen ordnet Abs 1 nichts an, auch bei Offenkundigkeit nicht. Die einzelne besondere Ermächtigung ist bei der Handlung nachzuweisen, ob bei Offenkundigkeit auch, ist offen.
 * **Vertreter wie Parteien (`vertreter_wie_partei`, `vertreter_unterschied_nicht_geregelt`):** § 5 gilt, soweit das Gesetz nicht unterscheidet; wo es unterscheidet, sagt § 5 nichts.
 * **Monotonie:** `alleinVertretungsberechtigt_monoton`, `auslaenderWortlaut_monoton` und `ausWertung_monoton` (Schnittstelle `Grundlagen.WertungSchnittstelle`): Wird eine offene Wertung entschieden, ändert sich ein entschiedener Ausgang nicht.
 
@@ -91,7 +91,7 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 ## Mutationstest
 
-`tools/mutiere.py`: 42 Mutanten, 37 gültig, 35 getötet, 2 überlebt, 5 ungültig. Sätze ohne brechenden Mutanten (4 von 33: `ausWertung_monoton`, `muendiger_im_eigenen_gegenstand_ohne_vertreter`, `beispiel_geschaeftsfaehigkeit`, `mehrere_zweifel_offen_offen`). Die zwei Überlebenden vertauschen die Argumente von `Wertung.und` (`auslaenderWortlaut`) und `Wertung.oder` (`auslaenderGuenstigkeit`) und sind gleichwertig.  Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `vertreterMitwirkungNoetig`.
+`tools/mutiere.py`: 44 Mutanten, 38 gültig, 35 getötet, 3 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten (4 von 34: `ausWertung_monoton`, `muendiger_im_eigenen_gegenstand_ohne_vertreter`, `beispiel_geschaeftsfaehigkeit`, `mehrere_zweifel_offen_offen`). Die drei Überlebenden vertauschen die Argumente von `Wertung.und` (`auslaenderWortlaut`, `nachweisBefugnis`) und `Wertung.oder` (`auslaenderGuenstigkeit`); beide sind kommutativ (`Grundlagen.Wertung`), die Mutanten sind gleichwertig. Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `vertreterMitwirkungNoetig`.
 
 ## Nicht modelliert
 
@@ -352,12 +352,17 @@ inductive Nachweis where
 /-- Nachweis der Vertretungsbefugnis und der im einzelnen Fall etwa nötigen besonderen Ermächtigung zur Prozessführung durch
     den gesetzlichen Vertreter einer prozessunfähigen Partei.
     @key p4/abs1
-    Bei der ersten Prozesshandlung vor Gericht urkundlich nachzuweisen, soweit nicht beides bereits bei Gericht
-    offenkundig ist. Für spätere Handlungen ordnet Abs 1 keinen Nachweis an. -/
-def nachweisBefugnis (ersteProzesshandlung offenkundigBeiGericht : Bool) : Nachweis :=
-  if offenkundigBeiGericht then .entfaellt
-  else if ersteProzesshandlung then .urkundlich
-  else .nichtGeregelt
+    Bei der ersten Prozesshandlung vor Gericht urkundlich nachzuweisen, „soweit nicht beides“ (Vertretungsbefugnis und
+    nötige besondere Ermächtigung) bei Gericht offenkundig ist. Beide Offenkundigkeiten sind getrennte Wertungen; der Nachweis
+    entfällt nur, wenn beide feststehen (`ja`), ist urkundlich zu führen, wenn eine feststehend nicht offenkundig ist (`nein`;
+    „soweit“ lässt den Nachweis des anderen Teils bestehen, das Modell trennt die Teile nicht), und bleibt sonst `offen`. Für
+    spätere Handlungen ordnet Abs 1 keinen Nachweis an (`nichtGeregelt`, unabhängig von der Offenkundigkeit). -/
+def nachweisBefugnis (ersteProzesshandlung : Bool) (befugnisOffenkundig ermaechtigungOffenkundig : Wertung) : Nachweis :=
+  if !ersteProzesshandlung then .nichtGeregelt
+  else match Wertung.und befugnisOffenkundig ermaechtigungOffenkundig with
+    | .ja => .entfaellt
+    | .nein => .urkundlich
+    | .offen => .offen
 
 /-- Nachweis der zu einer einzelnen Prozesshandlung erforderlichen besonderen Ermächtigung.
     @key p4/abs2
@@ -373,12 +378,19 @@ def nachweisEinzelermaechtigung (ermaechtigungErforderlich offenkundigBeiGericht
     @key p4/abs1 -/
 def vertreterGeeignet (vertreter : Lage) : Wertung := prozessfaehig vertreter
 
-theorem nachweis_erste_handlung_urkundlich : nachweisBefugnis true false = .urkundlich := by decide
+theorem nachweis_erste_handlung_urkundlich : nachweisBefugnis true .nein .nein = .urkundlich := by decide
 
-theorem nachweis_spaetere_handlung_nicht_geregelt : nachweisBefugnis false false = .nichtGeregelt := by decide
+theorem nachweis_spaetere_handlung_nicht_geregelt (b e : Wertung) : nachweisBefugnis false b e = .nichtGeregelt := by
+  cases b <;> cases e <;> rfl
 
-theorem nachweis_offenkundig_entfaellt (b : Bool) : nachweisBefugnis b true = .entfaellt := by
-  cases b <;> rfl
+/-- Der Nachweis entfällt nur bei der ersten Handlung und wenn beides offenkundig ist. -/
+theorem nachweis_offenkundig_entfaellt : nachweisBefugnis true .ja .ja = .entfaellt := by decide
+
+/-- Ist nur eines von beiden offenkundig, bleibt der Nachweis (des anderen) urkundlich zu führen; ist eines unentschieden, bleibt es `offen`. -/
+theorem nachweis_nur_eines_offenkundig :
+    nachweisBefugnis true .ja .nein = .urkundlich ∧ nachweisBefugnis true .nein .ja = .urkundlich ∧
+    nachweisBefugnis true .ja .offen = .offen ∧ nachweisBefugnis true .offen .ja = .offen ∧
+    nachweisBefugnis true .offen .nein = .urkundlich := by decide
 
 theorem einzelermaechtigung_urkundlich : nachweisEinzelermaechtigung true false = .urkundlich := by decide
 

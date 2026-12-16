@@ -47,18 +47,18 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 11 Schlussteil: Die Worte ‚sofern jeder einzelne Anspruch zur Zuständigkeit des Gerichts gehört‘ stehen nach Ziffer 2. Ob sie nur für Ziffer 2 oder auch für die Ziffern 1 und 2 gelten, sagt der Wortlaut nicht. Das Modell führt beide Lesarten (`Lesart.nurZ2`, `Lesart.beideZiffern`) und hält ihren Unterschied fest (`lesarten_unterscheiden_sich_bei_z1_ohne_zustaendigkeit`); ohne Wahl der Lesart ist das Ergebnis `offen`, wo sie auseinandergehen (`streitgenossenschaftOhneLesart`).
+* § 11 Schlussteil: Das RIS führt „und zugleich die Zuständigkeit des Gerichtes hinsichtlich jedes einzelnen Beklagten begründet ist“ als eigenen Schlussteil nach Z 1 und Z 2. Das Modell bezieht ihn nur auf Z 2, weil er syntaktisch den Satz der Z 2 abschließt und weil RS0035450 für Z 1 nur den einheitlichen rechtserzeugenden Tatbestand verlangt. Eine zweite Lesart (Zuständigkeit auch für Z 1) hat weder im Wortlaut noch in der Rechtsprechung einen Beleg und ist deshalb nicht modelliert (`z1_ohne_zustaendigkeit`); Rechtsprechung zu dieser Frage wurde in den gelesenen Treffern nicht gefunden, andere Treffer sind nicht abgefragt.
 * § 11 und § 12 sind „kann“-Regeln (`Verbindung`): Aus der Zulässigkeit folgt keine Pflicht und aus der Unzulässigkeit der Verbindung nichts für andere Rechtsfolgen.
-* § 14 verlangt, dass ‚die Entscheidung gegen alle nur einheitlich ergehen kann‘ (Satz 1); ob dies der Fall ist, ist eine Wertung (`einheitlicheStreitpartei`).
-* § 15 Abs 1 und § 16 Satz 1: „Hauptintervention“ ist nur bei der Erhebung der Klage durch den Dritten gegen beide Parteien möglich; ob der Dritte die Sache oder das Recht „in Anspruch nimmt“, ist eine Wertung (`hauptintervention`).
+* § 14 Satz 1 nennt die einheitliche Streitpartei, wenn sich die Wirkung des Urteils (kraft Beschaffenheit des Rechtsverhältnisses oder kraft Gesetzes) auf sämtliche Streitgenossen erstreckt. Dass die Entscheidung gegen alle nur einheitlich ergehen kann, steht nicht im Wortlaut, sondern in RS0035496 und RS0035473 und ist dort als Auslegung des Begriffs formuliert; ob die Voraussetzungen vorliegen, ist eine Wertung (`einheitlicheStreitpartei`).
+* § 16: Ob der Dritte die Sache oder das Recht, worüber der Streit anhängig ist, für sich „in Anspruch nimmt“, ist eine Wertung (`hauptintervention`); das Modell nimmt nach rechtskräftiger Entscheidung `nichtGeregelt` an (Eingabe `rechtskraeftigEntschieden`).
 
 ## Befunde
 
-* **Voraussetzungen (`z1_rechtsgemeinschaft_genuegt`, `z1_gleicher_grund_genuegt`, `z1_solidarisch_genuegt`, `z2_braucht_zustaendigkeit`, `nichts_erfuellt_nichts_geregelt`, `anderes_gesetz_geht_vor`):** Jeder der drei Fälle der Ziffer 1 genügt, Ziffer 2 verlangt Gleichartigkeit der Grundlagen; erfüllt nichts, regelt § 11 nichts (kein Umkehrschluss).
-* **Bürge (`buerge_beispiele`):** Der Bürge und der Hauptschuldner können gemeinsam belangt werden, wenn der Bürge nur für die Hauptschuld haftet und eine Streitgenossenschaft nach § 11 sonst nicht besteht; die Bedingungen stehen in `buergeUndHauptschuldner`.
-* **Einheitliche Streitpartei (`einheitlich_beispiele`, `nicht_alle_nicht_einheitlich`):** Wirkung auf andere (`wirkung_beispiele`, `wirkungAufAnderen_monoton`).
+* **Voraussetzungen (`z1_rechtsgemeinschaft_genuegt`, `z1_gleicher_grund_genuegt`, `z1_solidarisch_genuegt`, `z2_braucht_zustaendigkeit`, `z1_ohne_zustaendigkeit`, `nichts_erfuellt_nichts_geregelt`, `anderes_gesetz_geht_vor`):** Jeder der drei Fälle der Ziffer 1 genügt für sich (ohne Zuständigkeit, `z1_ohne_zustaendigkeit`); Ziffer 2 verlangt gleichartige Ansprüche und zugleich die Zuständigkeit hinsichtlich jedes Beklagten; erfüllt nichts, regelt § 11 nichts (kein Umkehrschluss).
+* **Bürge (`buerge_beispiele`):** `buergeUndHauptschuldner` hat nur die eine Eingabe, ob die Beschaffenheit der eingegangenen Bürgschaft der gemeinsamen Klage im Wege steht (Wertung): Steht sie nicht im Wege, ist die gemeinsame Klage zulässig; steht sie im Wege, regelt § 12 nichts; offen bleibt offen. Weitere Bedingungen sind nicht modelliert.
+* **Einheitliche Streitpartei (`einheitlich_beispiele`, `nicht_alle_nicht_einheitlich`):** Bei einer einheitlichen Streitpartei erstreckt sich die Wirkung der Handlungen der tätigen auf die säumigen Streitgenossen; sind beide tätig, sagt § 14 nichts (`wirkung_beispiele`: `nichtGeregelt`, nicht `offen`); ohne einheitliche Streitpartei keine Wirkung (`wirkungAufAnderen_monoton`).
 * **Betreibung und Ladung (`betreibung_beispiele`, `ladung_beispiele`, `ladung_unabhaengig_von_frueherem_versaeumnis`):** Jeder Streitgenosse betreibt das Verfahren selbständig; zu jeder Tagsatzung sind alle zu laden, auch bei früherem Versäumnis.
-* **Hauptintervention (`hauptintervention_grenze`):** Das Ergebnis hängt von der Wertung ab und ist nach rechtskräftiger Entscheidung nicht geregelt.
+* **Hauptintervention (`hauptintervention_grenze`, § 16):** Das Ergebnis hängt von der Wertung ab und ist nach rechtskräftiger Entscheidung nicht geregelt (`hauptintervention`, Eingabe `rechtskraeftigEntschieden`).
 * **Monotonie:** `streitgenossenschaft_monoton` und `wirkungAufAnderen_monoton`.
 
 **Annahmen:**
@@ -67,7 +67,7 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 ## Mutationstest
 
-`tools/mutiere.py`: 31 Mutanten, 30 gültig, 25 getötet, 5 überlebt, 1 ungültig. Sätze ohne brechenden Mutanten (4 von 19: `nichts_erfuellt_nichts_geregelt`, `streitgenossenschaft_monoton`, `buerge_beispiele`, `ladung_unabhaengig_von_frueherem_versaeumnis`). Die fünf Überlebenden (`z1`, zweimal `voraussetzungen`, `einheitlicheStreitpartei` und `streitgenossenschaftOhneLesart`) sind gleichwertig: vier ordnen Argumente von `Wertung.oder` und `Wertung.und` um, einer nimmt im Zweig mit gleichen Lesarten die andere der beiden gleichen Werte.  Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `buergeUndHauptschuldner`.
+`tools/mutiere.py`: 22 Mutanten, 20 gültig, 17 getötet, 3 überlebt, 2 ungültig (die Lesart-Definitionen sind entfallen). Sätze ohne brechenden Mutanten (5 von 17: `nichts_erfuellt_nichts_geregelt`, `streitgenossenschaft_monoton`, `buerge_beispiele`, `wirkungAufAnderen_monoton`, `ladung_unabhaengig_von_frueherem_versaeumnis`). Die drei Überlebenden (`z1`, `voraussetzungen`, `einheitlicheStreitpartei`) ordnen Argumente von `Wertung.oder` und `Wertung.und` um und sind gleichwertig. Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `buergeUndHauptschuldner`.
 
 ## Nicht modelliert
 
@@ -84,16 +84,6 @@ open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Wer gemeinschaftlich klagen oder geklagt werden kann (§ 11) -/
-
-/-- Die Lesarten des Schlussteils von § 11: „und zugleich die Zuständigkeit des Gerichtes hinsichtlich jedes einzelnen Beklagten
-    begründet ist“. Das RIS führt ihn als eigenen Schlussteil nach Z 1 und Z 2. Syntaktisch schließt er den Satz der Z 2 ab
-    (`nurZ2`); gelesen als Schlussteil der ganzen Aufzählung, gilt die Zuständigkeitsvoraussetzung für beide Ziffern (`beideZiffern`). -/
-inductive Lesart where
-  /-- Die Zuständigkeitsvoraussetzung gehört nur zu Z 2. -/
-  | nurZ2
-  /-- Die Zuständigkeitsvoraussetzung gilt für Z 1 und Z 2. -/
-  | beideZiffern
-  deriving DecidableEq, Repr
 
 /-- Die Voraussetzungen einer Streitgenossenschaft nach § 11 (Wertungen, wo Rechtsbegriffe entscheiden). -/
 structure Verbindung where
@@ -116,81 +106,67 @@ structure Verbindung where
 def z1 (v : Verbindung) : Wertung :=
   Wertung.oder v.rechtsgemeinschaft (Wertung.oder v.gleicherTatsaechlicherGrund v.solidarisch)
 
-/-- Die Wertung, ob die Voraussetzungen einer Streitgenossenschaft nach der Lesart `l` erfüllt sind.
+/-- Die Wertung, ob die Voraussetzungen einer Streitgenossenschaft nach § 11 erfüllt sind. Der Schlussteil („und zugleich die Zuständigkeit des
+    Gerichtes hinsichtlich jedes einzelnen Beklagten begründet ist“) setzt den Satz der Z 2 fort und gilt hier nur für sie; für eine
+    Ausdehnung auf Z 1 gibt es weder im Wortlaut noch in der Rechtsprechung einen Anhaltspunkt (RS0035450: Z 1 verlangt nur den
+    einheitlichen rechtserzeugenden Tatbestand).
     * @key p11/z1
     Rechtsgemeinschaft, derselbe tatsächliche Grund oder Solidarität.
     * @key p11/z2
     Gleichartige Ansprüche aus im wesentlichen gleichartigem Grund, zugleich ist die Zuständigkeit hinsichtlich jedes
       Beklagten begründet.
     * @key p11/s1
-    Die Zuständigkeitsvoraussetzung nach der Lesart (`nurZ2`: nur Z 2; `beideZiffern`: beide Ziffern). -/
-def voraussetzungen (l : Lesart) (v : Verbindung) : Wertung :=
-  match l with
-  | .nurZ2 => Wertung.oder (z1 v) (Wertung.und v.gleichartigeAnsprueche v.zustaendigkeitJedesBeklagten)
-  | .beideZiffern => Wertung.und (Wertung.oder (z1 v) v.gleichartigeAnsprueche) v.zustaendigkeitJedesBeklagten
+    Die Zuständigkeitsvoraussetzung des Schlussteils gehört zu Z 2. -/
+def voraussetzungen (v : Verbindung) : Wertung :=
+  Wertung.oder (z1 v) (Wertung.und v.gleichartigeAnsprueche v.zustaendigkeitJedesBeklagten)
 
 /-- Können mehrere Personen gemeinschaftlich klagen oder geklagt werden (Streitgenossen)?
     @key p11/t1/satz1
     „Können“ ist eine Zulassung; liegen die Voraussetzungen nicht vor, sagt § 11 nichts (`nichtGeregelt`, kein
     Umkehrschluss auf ein Verbot). In den Fällen anderer Gesetze regelt § 11 nichts. -/
-def streitgenossenschaft (l : Lesart) (v : Verbindung) : Ausgang :=
-  if v.anderesGesetzRegelt then .nichtGeregelt else Ausgang.ausWertung (voraussetzungen l v)
-
-/-- Bei unklarer Lesart des Schlussteils: Stimmen beide Lesarten überein, steht der Ausgang fest, sonst ist er offen. -/
-def streitgenossenschaftOhneLesart (v : Verbindung) : Ausgang :=
-  if streitgenossenschaft .nurZ2 v = streitgenossenschaft .beideZiffern v then streitgenossenschaft .nurZ2 v else .offen
+def streitgenossenschaft (v : Verbindung) : Ausgang :=
+  if v.anderesGesetzRegelt then .nichtGeregelt else Ausgang.ausWertung (voraussetzungen v)
 
 /-- Muster: alle Voraussetzungen verneint, ohne Vorrang anderer Gesetze. -/
 def musterVerbindung : Verbindung :=
   { anderesGesetzRegelt := false, rechtsgemeinschaft := .nein, gleicherTatsaechlicherGrund := .nein, solidarisch := .nein,
     gleichartigeAnsprueche := .nein, zustaendigkeitJedesBeklagten := .nein }
 
-theorem z1_rechtsgemeinschaft_genuegt (l : Lesart) :
-    streitgenossenschaft l { musterVerbindung with rechtsgemeinschaft := .ja, zustaendigkeitJedesBeklagten := .ja } = .besteht := by
-  cases l <;> decide
+theorem z1_rechtsgemeinschaft_genuegt :
+    streitgenossenschaft { musterVerbindung with rechtsgemeinschaft := .ja, zustaendigkeitJedesBeklagten := .ja } = .besteht := by
+  decide
 
 theorem z1_gleicher_grund_genuegt :
-    streitgenossenschaft .nurZ2 { musterVerbindung with gleicherTatsaechlicherGrund := .ja } = .besteht := by decide
+    streitgenossenschaft { musterVerbindung with gleicherTatsaechlicherGrund := .ja } = .besteht := by decide
 
 theorem z1_solidarisch_genuegt :
-    streitgenossenschaft .nurZ2 { musterVerbindung with solidarisch := .ja } = .besteht := by decide
+    streitgenossenschaft { musterVerbindung with solidarisch := .ja } = .besteht := by decide
 
 theorem z2_braucht_zustaendigkeit :
-    streitgenossenschaft .nurZ2 { musterVerbindung with gleichartigeAnsprueche := .ja } = .nichtGeregelt ∧
-    streitgenossenschaft .nurZ2 { musterVerbindung with gleichartigeAnsprueche := .ja, zustaendigkeitJedesBeklagten := .ja } = .besteht := by
+    streitgenossenschaft { musterVerbindung with gleichartigeAnsprueche := .ja } = .nichtGeregelt ∧
+    streitgenossenschaft { musterVerbindung with gleichartigeAnsprueche := .ja, zustaendigkeitJedesBeklagten := .ja } = .besteht := by
   decide
 
-theorem nichts_erfuellt_nichts_geregelt (l : Lesart) : streitgenossenschaft l musterVerbindung = .nichtGeregelt := by
-  cases l <;> decide
+theorem nichts_erfuellt_nichts_geregelt : streitgenossenschaft musterVerbindung = .nichtGeregelt := by decide
 
-theorem anderes_gesetz_geht_vor (l : Lesart) (v : Verbindung) (h : v.anderesGesetzRegelt = true) :
-    streitgenossenschaft l v = .nichtGeregelt := by
+theorem anderes_gesetz_geht_vor (v : Verbindung) (h : v.anderesGesetzRegelt = true) :
+    streitgenossenschaft v = .nichtGeregelt := by
   simp [streitgenossenschaft, h]
 
-/-- Der Unterschied der Lesarten: Materielle Streitgenossen ohne begründete Zuständigkeit. -/
-theorem lesarten_unterscheiden_sich_bei_z1_ohne_zustaendigkeit :
-    streitgenossenschaft .nurZ2 { musterVerbindung with rechtsgemeinschaft := .ja } = .besteht ∧
-    streitgenossenschaft .beideZiffern { musterVerbindung with rechtsgemeinschaft := .ja } = .nichtGeregelt ∧
-    streitgenossenschaftOhneLesart { musterVerbindung with rechtsgemeinschaft := .ja } = .offen := by decide
-
-/-- Die Lesarten gehen nur auseinander, wenn Z 1 oder Z 2 vorliegt und die Zuständigkeit nicht feststeht (Beispiele für beide
-    Seiten): Sind Z 1 und Z 2 verneint, stimmen sie überein. -/
-theorem lesarten_gleich_ohne_ziffern (zust : Wertung) :
-    streitgenossenschaftOhneLesart { musterVerbindung with zustaendigkeitJedesBeklagten := zust } = .nichtGeregelt := by
-  cases zust <;> decide
-
-theorem lesarten_gleich_mit_zustaendigkeit :
-    streitgenossenschaftOhneLesart { musterVerbindung with rechtsgemeinschaft := .ja, zustaendigkeitJedesBeklagten := .ja } = .besteht := by
-  decide
+/-- Z 1 braucht keine Zuständigkeit des Schlussteils: Materielle Streitgenossen ohne begründete Zuständigkeit sind zulässig (nicht
+    `nichtGeregelt` und nicht `offen`), auch bei offener Zuständigkeit. -/
+theorem z1_ohne_zustaendigkeit (z : Wertung) :
+    streitgenossenschaft { musterVerbindung with rechtsgemeinschaft := .ja, zustaendigkeitJedesBeklagten := z } = .besteht := by
+  cases z <;> decide
 
 /-- Monotonie von `streitgenossenschaft` in der Wertung der Rechtsgemeinschaft (Schnittstelle). -/
-theorem streitgenossenschaft_monoton (l : Lesart) (v : Verbindung) :
-    Monoton (fun w : Wertung => streitgenossenschaft l { v with rechtsgemeinschaft := w }) := by
+theorem streitgenossenschaft_monoton (v : Verbindung) :
+    Monoton (fun w : Wertung => streitgenossenschaft { v with rechtsgemeinschaft := w }) := by
   intro w w' h
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
   rcases h with h | h
   · subst h
-    cases l <;> cases hb : v.anderesGesetzRegelt <;> rcases w' <;> rcases v.gleicherTatsaechlicherGrund <;> rcases v.solidarisch <;>
+    cases hb : v.anderesGesetzRegelt <;> rcases w' <;> rcases v.gleicherTatsaechlicherGrund <;> rcases v.solidarisch <;>
       rcases v.gleichartigeAnsprueche <;> rcases v.zustaendigkeitJedesBeklagten <;>
       simp [streitgenossenschaft, voraussetzungen, z1, Ausgang.ausWertung, Wertung.oder, Wertung.und]
   · subst h; simp
@@ -219,14 +195,16 @@ def einheitlicheStreitpartei (kraftBeschaffenheit kraftGesetz : Wertung) (erstre
 /-- Erstreckt sich die Wirkung der Prozesshandlungen eines Streitgenossen auf den anderen?
     * @key p13/t1
     Bei Streitgenossen, die keine einheitliche Streitpartei bilden, gereichen die Handlungen oder Unterlassungen des
-      einen dem anderen weder zum Vorteil noch zum Nachteil (`nein`).
+      einen dem anderen weder zum Vorteil noch zum Nachteil.
     * @key p14/t1/satz2
     Bei einer einheitlichen Streitpartei erstreckt sich die Wirkung der Prozesshandlungen der tätigen auch auf die
-      säumigen Streitgenossen (`ja`). Sind beide tätig, sagt § 14 nichts über die Wirkung: `offen` (nicht „nein“). -/
-def wirkungAufAnderen (einheitlich : Wertung) (andererSaeumig : Bool) : Wertung :=
+      säumigen Streitgenossen (`besteht`). Sind beide tätig, sagt § 14 nichts über die Wirkung: `nichtGeregelt` (weder
+      `ausgeschlossen` noch `offen`: keine Wertung ist unentschieden, das Gesetz schweigt). Keine einheitliche Streitpartei:
+      keine Wirkung zum Vorteil oder Nachteil (`ausgeschlossen`). -/
+def wirkungAufAnderen (einheitlich : Wertung) (andererSaeumig : Bool) : Ausgang :=
   match einheitlich with
-  | .nein => .nein
-  | .ja => if andererSaeumig then .ja else .offen
+  | .nein => .ausgeschlossen
+  | .ja => if andererSaeumig then .besteht else .nichtGeregelt
   | .offen => .offen
 
 theorem einheitlich_beispiele :
@@ -240,8 +218,8 @@ theorem nicht_alle_nicht_einheitlich (a b : Wertung) : einheitlicheStreitpartei 
   cases a <;> cases b <;> rfl
 
 theorem wirkung_beispiele :
-    wirkungAufAnderen .nein true = .nein ∧ wirkungAufAnderen .nein false = .nein ∧
-    wirkungAufAnderen .ja true = .ja ∧ wirkungAufAnderen .ja false = .offen ∧
+    wirkungAufAnderen .nein true = .ausgeschlossen ∧ wirkungAufAnderen .nein false = .ausgeschlossen ∧
+    wirkungAufAnderen .ja true = .besteht ∧ wirkungAufAnderen .ja false = .nichtGeregelt ∧
     wirkungAufAnderen .offen true = .offen ∧ wirkungAufAnderen .offen false = .offen := by decide
 
 /-- Monotonie von `wirkungAufAnderen` (Schnittstelle). -/

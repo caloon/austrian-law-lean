@@ -34,26 +34,26 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 * **§ 28, OGH RS0112282** (`ECLI:AT:OGH0002:1999:RS0112282`): »Ein Rechtsanwalt, der seine Befugnis zur Ausübung der Rechtsanwaltschaft erst während der Dauer eines Prozesses, den er in eigener Sache führt, einbüßt, verliert das Recht zur Selbstvertretung nur dann, wenn er aufgrund einer Disziplinarstrafe von der Rechtsanwaltsliste gestrichen wird.« Ein Rechtsanwalt, der seine Befugnis während des Prozesses einbüßt, verliert das Recht zur Selbstvertretung nur bei Streichung aus der Liste wegen einer Disziplinarstrafe; das ist die Eingabe `Strafe` von `eigenvertretung`.
 * **§ 28, OGH RS0132799** (`ECLI:AT:OGH0002:2019:RS0132799`): »Universitätsprofessoren einer österreichischen rechtswissenschaftlichen Fakultät, die für eines der judiziellen Fächer der Richteramtsprüfung (Bürgerliches Recht, Arbeits- und Sozialrecht, Unternehmensrecht, Zivilverfahrensrecht, Strafrecht) ernannt sind, sind von der Anwaltspflicht befreit.« Auch Universitätsprofessoren der Rechtswissenschaft sind von der Anwaltspflicht befreit; das Modell kennt die Gruppe nicht (siehe Nicht modelliert).
 * **§ 29, OGH RS0035733** (`ECLI:AT:OGH0002:1992:RS0035733`): »Die im § 27 Abs 3 und im § 29 Abs 2 ZPO vorgesehene Ausnahme von der (absoluten und relativen) Anwaltspflicht erstreckt sich auf alle Erklärungen der Parteien, die für das Zustandekommen des Vergleiches von Bedeutung sind.« Die Ausnahme für den Vergleich erstreckt sich auf alle Erklärungen der Parteien; das Modell: `relative_anwaltspflicht_vergleich`.
-* **§ 29, OGH RS0035581** (`ECLI:AT:OGH0002:1993:RS0035581`): »Die Bestimmung des § 29 Abs 1 ZPO, daß soweit eine Vertretung durch Rechtsanwälte nicht geboten ist - jede eigenberechtigte Person zum Bevollmächtigten bestellt werden kann, schließt die Vertretung durch eine juristische Person, also auch durch einen Verein aus.« Auch ein Verein als juristische Person kann nicht Bevollmächtigter sein (siehe Spannungen).
+* **§ 29, OGH RS0035581** (`ECLI:AT:OGH0002:1993:RS0035581`): »Die Bestimmung des § 29 Abs 1 ZPO, daß soweit eine Vertretung durch Rechtsanwälte nicht geboten ist - jede eigenberechtigte Person zum Bevollmächtigten bestellt werden kann, schließt die Vertretung durch eine juristische Person, also auch durch einen Verein aus.« Auch ein Verein als juristische Person kann nicht Bevollmächtigter sein (zum früheren Wortlaut „eigenberechtigte Person“; siehe Wortlautfragen unter Spannungen); das Modell: `juristische_person_offen`.
 * **§ 29, OGH RS0035632** (`ECLI:AT:OGH0002:1984:RS0035632`): »Nur österreichische Rechtsanwälte sind (bei Anwaltszwang) als Bevollmächtigte zuzulassen.« Nur österreichische Rechtsanwälte sind bei Anwaltszwang als Bevollmächtigte zuzulassen.
 * **§ 29, OGH RS0046182** (`ECLI:AT:OGH0002:1990:RS0046182`): »Findet nach § 55 Abs 4 JN (jetzt § 55 Abs 5 JN) eine Zusammenrechnung nicht statt, so gilt dies auch für den Bereich der relativen Anwaltspflicht. Es kommt also auf die Einzelstreitwerte an.« Bei der relativen Anwaltspflicht werden die Streitwerte nicht zusammengerechnet; das Modell nimmt den Einzelstreitwert als Eingabe (`Sache`).
-* **§ 29, OGH RS0035846** (`ECLI:AT:OGH0002:1963:RS0035846`): »Über die Frage der Einschreiterbefugnis nach § 29 Abs 2 ZPO hat das Gericht, bei dem der Bevollmächtigte einschreitet, nach pflichtgemäßen Ermessen und abschließend zu befinden. Gegen die Zulassung gibt es kein Rechtsmittel.« Das Gericht befindet über die Einschreiterbefugnis nach pflichtgemäßem Ermessen und abschließend, ohne Rechtsmittel; das Modell hält dies als `rechtsmittelGegenVerweigerung`.
+* **§ 29, OGH RS0035846** (`ECLI:AT:OGH0002:1963:RS0035846`): »Über die Frage der Einschreiterbefugnis nach § 29 Abs 2 ZPO hat das Gericht, bei dem der Bevollmächtigte einschreitet, nach pflichtgemäßen Ermessen und abschließend zu befinden. Gegen die Zulassung gibt es kein Rechtsmittel.« Der Rechtssatz zählt noch nach früherem Stand („§ 29 Abs 2 ZPO“); im heutigen § 29 verweist Abs 2 auf § 27 Abs 3, die Zulassung des Bevollmächtigten und das fehlende Rechtsmittel stehen in Abs 3 (Satz 1 und 2). Der Rechtssatz spricht von der „Zulassung“, Abs 3 Satz 2 von der „Verweigerung der Zulassung“; das Modell bezieht ihn aus dem Sinn auf `rechtsmittelGegenVerweigerung` (kein abgesondertes Rechtsmittel) und nimmt das Ermessen nicht auf (`winkelschreiberZulassung` kennt nur den dem Richter bekannten Winkelschreiber). Die Übertragung auf die heutige Zählung ist eine Auslegung.
 * **gelesen, nicht verwertet** (§§ 26, 28, 29): RL0000259 (Kostenersatz des emeritierten Rechtsanwalts), RS0127987 (Sachwalter, der Rechtsanwalt ist, braucht keine Prozessvollmacht), RS0035571 (nur natürliche Personen als Prozessbevollmächtigte), RS0119361 (im Ausland erteilte Vollmacht richtet sich nach inländischem Recht).
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 29 Abs 1 nennt jede Person, die „volljährig und geschäftsfähig ist“ und unter keiner wirksamen Erwachsenenvertretung steht. OGH RS0035581 schließt (zum früheren Wortlaut „eigenberechtigte Person“) die Vertretung durch eine juristische Person, auch einen Verein, aus. Das Modell bildet nur die natürliche Person ab (`Bevollmaechtigter`); die juristische Person als Bevollmächtigte ist nicht modelliert.
+* § 29 Abs 1 nennt jede Person, die „volljährig und geschäftsfähig ist“ und unter keiner wirksamen Erwachsenenvertretung steht. OGH RS0035581 schließt zum früheren Wortlaut („eigenberechtigte Person“) die Vertretung durch eine juristische Person, auch einen Verein, aus. Ob das für den heutigen Wortlaut gilt, hat der OGH in den gelesenen Treffern nicht gesagt. Das Modell hat dafür die Eingabe `natuerlichePerson`: Ist sie `false`, bleibt das Ergebnis `offen` (`juristische_person_offen`); der Wortlaut allein gäbe `nichtGeregelt`, die Rechtsprechung `ausgeschlossen`.
 * § 26 Abs 1 und Abs 2: Wo keine Anwaltspflicht besteht, können Parteien selbst handeln oder sich vertreten lassen; § 26 regelt nicht, was bei Anwaltspflicht gilt (`prozesshandlungMoeglich`).
-* § 28 Abs 1 und Abs 2: Ob die Selbstvertretung bei Strafe zulässig bleibt, hängt von der Strafe und der weiteren Anwaltspflicht ab (`eigenvertretung`); eine Unterbrechung des Verfahrens tritt nicht ein (`keine_unterbrechung`).
+* § 28 Abs 1 und Abs 2: Ob die Selbstvertretung bei Strafe zulässig bleibt, hängt von der Strafe und der weiteren Anwaltspflicht ab (`eigenvertretung`); das Verfahren wird deshalb (wegen der Strafe) nicht unterbrochen (`unterbrechung_nur_wegen_strafe_ausgeschlossen`).
 * § 29 Abs 2 und Abs 3: Ob die Zulassung eines Bevollmächtigten ohne Rechtsanwaltseigenschaft „zulässig“ ist, entscheidet das Gericht; das Modell lässt die Rechtsmittelfrage (`rechtsmittelGegenVerweigerung`) getrennt.
 
 ## Befunde
 
 * **Prozesshandlungen (`prozesshandlung_beispiele`, `begleitung_unabhaengig_von_anwaltspflicht`, `begleitung_beispiele`):** Neben dem Anwalt kann die Partei handeln und ihn begleiten.
-* **Eigenvertretung (`eigenvertretung_beispiele`, `strafe_erzwingt_bestellung`, `strafe_ohne_anwaltspflicht`, `andere_person_nicht_geregelt`, `selbstvertretung_in_jeder_instanz`, `keine_unterbrechung`):** Der Rechtsanwalt in eigener Sache darf sich selbst vertreten; nach Strafe ist ein Anwalt zu bestellen, wenn Anwaltspflicht besteht.
+* **Eigenvertretung (`eigenvertretung_beispiele`, `strafe_erzwingt_bestellung`, `strafe_ohne_anwaltspflicht`, `andere_person_nicht_geregelt`, `selbstvertretung_in_jeder_instanz`, `unterbrechung_nur_wegen_strafe_ausgeschlossen`):** Der Rechtsanwalt in eigener Sache darf sich selbst vertreten; nach Strafe ist ein Anwalt zu bestellen, wenn Anwaltspflicht besteht.
 * **Relative Anwaltspflicht (`relative_anwaltspflicht_streitwertgrenze`, `relative_anwaltspflicht_ortsgrenze`, `relative_anwaltspflicht_ehesache`, `relative_anwaltspflicht_vergleich`):** Bei Landesgerichten, Streitwert über der Grenze, außer bei Vergleich und Ehesache.
-* **Zulassung (`zulassung_laie_ausgeschlossen`, `zulassung_rechtsanwalt`, `zulassung_laie_unter_grenze`, `zulassung_laie_ohne_zweiten_anwalt`, `zulassung_minderjaehrig_nicht_geregelt`, `zulassung_ungeschaeftsfaehig_nicht_geregelt`, `zulassung_mit_erwachsenenvertretung_nicht_geregelt`, `zulassung_bei_absoluter_anwaltspflicht`):** Ohne Anwaltspflicht kann jede Person Bevollmächtigter sein, bei Minderjährigen ist nichts geregelt.
+* **Zulassung (`zulassung_laie_ausgeschlossen`, `zulassung_rechtsanwalt`, `zulassung_laie_unter_grenze`, `zulassung_laie_ohne_zweiten_anwalt`, `zulassung_minderjaehrig_nicht_geregelt`, `zulassung_ungeschaeftsfaehig_nicht_geregelt`, `zulassung_mit_erwachsenenvertretung_nicht_geregelt`, `zulassung_bei_absoluter_anwaltspflicht`, `juristische_person_offen`):** Ohne Anwaltspflicht kann jede volljährige, geschäftsfähige natürliche Person ohne Erwachsenenvertretung Bevollmächtigter sein (`juristische_person_offen`: bei juristischen Personen `offen`), bei Minderjährigen ist nichts geregelt.
 * **Winkelschreiber (`winkelschreiber_beispiele`).**
 
 **Annahmen:**
@@ -62,11 +62,11 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 ## Mutationstest
 
-`tools/mutiere.py`: 40 Mutanten, 32 gültig, 32 getötet, 0 überlebt, 8 ungültig. Sätze ohne brechenden Mutanten (2 von 22: `begleitung_unabhaengig_von_anwaltspflicht`, `zulassung_bei_absoluter_anwaltspflicht`). Es gibt keinen Überlebenden.  Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Die Beispieleingaben `musterLaie`, `musterSache`, `musterVergleich` werden bewusst nicht mutiert.
+`tools/mutiere.py`: 44 Mutanten, 34 gültig, 34 getötet, 0 überlebt, 10 ungültig. Sätze ohne brechenden Mutanten (2 von 23: `begleitung_unabhaengig_von_anwaltspflicht`, `zulassung_bei_absoluter_anwaltspflicht`). Es gibt keinen Überlebenden. Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Die Beispieleingaben `musterLaie`, `musterSache`, `musterVergleich` werden bewusst nicht mutiert.
 
 ## Nicht modelliert
 
-* Die Vertretung durch Universitätsprofessoren und andere von der Anwaltspflicht befreite Personen, die juristische Person als Bevollmächtigte, die Ablehnung der Vertretung beider Parteien.
+* Die Vertretung durch Universitätsprofessoren und andere von der Anwaltspflicht befreite Personen, die Ablehnung der Vertretung beider Parteien.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -162,9 +162,11 @@ def eigenvertretung (g : Gruppe) (strafeImProzess : Strafe) (anwaltspflichtImWei
     | .andere => .selbstZulaessig
     | _ => if anwaltspflichtImWeiterenVerfahren then .rechtsanwaltZuBestellen else .selbstZulaessig
 
-/-- Das Verfahren wird wegen der Disziplinarstrafe nicht unterbrochen.
+/-- Wird das Verfahren unterbrochen? § 28 Abs 2 Satz 2 schließt die Unterbrechung nur „deshalb“ aus, das heißt wegen der Verhängung der
+    Disziplinarstrafe (`ausgeschlossen`). Aus einem anderen Grund sagt der Satz nichts (`nichtGeregelt`).
     @key p28/abs2/satz2 -/
-def verfahrenUnterbrochen (_s : Strafe) : Bool := false
+def unterbrechungWegenStrafe (wegenDerStrafe : Bool) : Ausgang :=
+  if wegenDerStrafe then .ausgeschlossen else .nichtGeregelt
 
 theorem eigenvertretung_beispiele :
     eigenvertretung .rechtsanwalt .andere true = .selbstZulaessig ∧ eigenvertretung .notar .andere true = .selbstZulaessig ∧
@@ -190,12 +192,15 @@ theorem selbstvertretung_in_jeder_instanz (g : Gruppe) (h : g ≠ .andere) (a : 
     eigenvertretung g .andere a = .selbstZulaessig := by
   cases g <;> simp_all [eigenvertretung]
 
-theorem keine_unterbrechung (s : Strafe) : verfahrenUnterbrochen s = false := rfl
+theorem unterbrechung_nur_wegen_strafe_ausgeschlossen :
+    unterbrechungWegenStrafe true = .ausgeschlossen ∧ unterbrechungWegenStrafe false = .nichtGeregelt := by decide
 
 /-! ## Bevollmächtigte ohne Anwaltspflicht, relative Anwaltspflicht (§ 29 Abs 1 und 2) -/
 
 /-- Der Bevollmächtigte, der nicht notwendig Rechtsanwalt ist. -/
 structure Bevollmaechtigter where
+  /-- Die Person ist ein Mensch (keine juristische Person, kein Verein). -/
+  natuerlichePerson : Bool
   /-- Die Person ist volljährig. -/
   volljaehrig : Bool
   /-- Sie ist geschäftsfähig. -/
@@ -232,18 +237,22 @@ def relativeAnwaltspflicht (s : Sache) : Bool :=
 
 /-- Kann die Person zum Bevollmächtigten bestellt werden?
     @key p29/abs1
-    Soweit eine Vertretung durch Rechtsanwälte nicht geboten ist, jede volljährige, geschäftsfähige Person ohne
+    Soweit eine Vertretung durch Rechtsanwälte nicht geboten ist, jede volljährige, geschäftsfähige natürliche Person ohne
     Erwachsenenvertretung; bei relativer Anwaltspflicht nur Rechtsanwälte (`ausgeschlossen` für andere). Ist die Vertretung durch Rechtsanwälte
-    geboten, regelt Abs 1 die Bestellung nicht, ebenso nicht für Personen, die die Eigenschaften nicht erfüllen. -/
+    geboten, regelt Abs 1 die Bestellung nicht, ebenso nicht für Personen, die die Eigenschaften nicht erfüllen. Eine juristische Person
+    (auch ein Verein) ist `offen`: Der Wortlaut („jede Person, die volljährig und geschäftsfähig ist“) gewährt sie nicht (dann `nichtGeregelt`),
+    der OGH hat sie zum früheren Wortlaut („eigenberechtigte Person“) ausgeschlossen (RS0035581: `ausgeschlossen`); ob die Rechtsprechung
+    auf den neuen Wortlaut übertragbar ist, ist nicht entschieden (Übertragung wäre eine Analogie). -/
 def bevollmaechtigterZulaessig (s : Sache) (b : Bevollmaechtigter) : Ausgang :=
   if absoluteAnwaltspflicht s.ebene s.handlung then .nichtGeregelt
+  else if !b.natuerlichePerson then .offen
   else if !(b.volljaehrig && b.geschaeftsfaehig && b.ohneErwachsenenvertretung) then .nichtGeregelt
   else if relativeAnwaltspflicht s && !b.istRechtsanwalt then .ausgeschlossen
   else .besteht
 
 /-- Muster: ein Bevollmächtigter ohne Rechtsanwaltseigenschaft mit allen Eigenschaften. -/
 def musterLaie : Bevollmaechtigter :=
-  { volljaehrig := true, geschaeftsfaehig := true, ohneErwachsenenvertretung := true, istRechtsanwalt := false }
+  { natuerlichePerson := true, volljaehrig := true, geschaeftsfaehig := true, ohneErwachsenenvertretung := true, istRechtsanwalt := false }
 
 /-- Muster: eine Sache vor dem Bezirksgericht, in der die Anwaltspflicht nicht absolut besteht (wertunabhängige Sache), mit zwei
     Rechtsanwälten am Ort. -/
@@ -294,6 +303,14 @@ theorem zulassung_ungeschaeftsfaehig_nicht_geregelt :
 theorem zulassung_mit_erwachsenenvertretung_nicht_geregelt :
     bevollmaechtigterZulaessig (musterSache 500000 false) { musterLaie with ohneErwachsenenvertretung := false } = .nichtGeregelt := by
   decide
+
+/-- Eine juristische Person (Verein) als Bevollmächtigter: Wortlaut und Rechtsprechung (RS0035581, zum früheren Wortlaut) gehen auseinander,
+    das Ergebnis bleibt `offen`; ein Rechtsanwalt unter den Eigenschaften ändert daran nichts, bei absoluter Anwaltspflicht regelt Abs 1 nichts. -/
+theorem juristische_person_offen :
+    bevollmaechtigterZulaessig (musterSache 500000 false) { musterLaie with natuerlichePerson := false } = .offen ∧
+    bevollmaechtigterZulaessig (musterSache 600000 false) { musterLaie with natuerlichePerson := false } = .offen ∧
+    bevollmaechtigterZulaessig { musterSache 600000 false with ebene := .hoehereGerichte } { musterLaie with natuerlichePerson := false } =
+      .nichtGeregelt := by decide
 
 /-- Bei absoluter Anwaltspflicht (Landesgericht) regelt § 29 Abs 1 nichts. -/
 theorem zulassung_bei_absoluter_anwaltspflicht :

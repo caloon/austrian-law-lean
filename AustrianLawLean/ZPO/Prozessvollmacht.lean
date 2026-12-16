@@ -63,19 +63,19 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 **Rechtsprechung:** OGH RS0035621: Nur der inhaltlichen, nicht auch der zeitlichen Beschränkung steht § 32 ZPO entgegen.
 
-**Modell:** `beschraenkungWirktGegenueber` bildet den Wortlaut ab; die zeitliche Begrenzung der Vollmacht (§ 36) ist nicht modelliert.
+**Modell:** `beschraenkungWirktGegenueber` bildet den Wortlaut des gesetzlichen Umfangs ab; für `anderes` (auch eine zeitliche Begrenzung) liefert es `nichtGeregelt`, nicht `ausgeschlossen`. Die zeitliche Begrenzung der Vollmacht selbst (§ 36) ist nicht modelliert.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 31 Abs 3 „im Zwangsvollstreckungsverfahren“: Das Modell liest die Wendung so, dass sie alle drei Verfahrensarten deckt (`kanzleibeamterVertritt`, ein Bool-Parameter für das Zwangsvollstreckungsverfahren).
-* § 30 Abs 1 Satz 2 und Abs 2 bis 3: Wer die Vollmacht beglaubigen lassen darf, steht im Ermessen des Gerichts (`beglaubigungAnordnenBefugt`); das Rechtsmittel dagegen regelt `beglaubigungsanordnungRechtsmittel`.
+* § 30 Abs 1 Satz 2: Ob das Gericht eine Beglaubigung der Unterschrift anordnen darf („kann“: Befugnis), hängt bei einer Privaturkunde von Bedenken gegen die Echtheit ab (Wertung, `beglaubigungAnordnenBefugt`); das Rechtsmittel gegen die Anordnung regelt `beglaubigungsanordnungRechtsmittel`.
 * § 33 Abs 1 und 2: Die Wahl des maßgeblichen Rechts (`massgeblichesRecht`) hängt von der Vollmachtsart ab; sonst nichts geregelt.
 
 ## Befunde
 
 * **Nachweis (`nachweis_erste_handlung`, `nachweis_spaetere_handlung`, `nachweis_protokoll_vor_bezirksgericht`, `beglaubigung_beispiele`):** Bei der ersten Handlung ist die Vollmacht nachzuweisen, beim Rechtsanwalt genügt die Berufung.
-* **Ermächtigung kraft Gesetzes (`ermaechtigung_beispiele`, `uebertragung_beispiele`):** Die Prozessvollmacht ermächtigt zu allen Prozesshandlungen und zur Übertragung der Vertretung.
+* **Ermächtigung kraft Gesetzes (`ermaechtigung_beispiele`, `uebertragung_beispiele`):** Die Prozessvollmacht eines Rechtsanwalts ermächtigt kraft Gesetzes zu den in § 31 Abs 1 Z 1 bis 4 genannten Befugnissen (`ermaechtigung_beispiele`); die Übertragung auf einen anderen Rechtsanwalt für einzelne Akte oder Abschnitte ist eine eigene Befugnis nach Abs 2 (`uebertragung_beispiele`).
 * **Kanzleibeamter (`kanzleibeamter_beispiele`, `kanzleibeamter_voraussetzungen`):** Der Kanzleibeamte darf in den Fällen des § 31 Abs 3 vertreten.
-* **Beschränkung (`beschraenkung_beispiele`, `nur_z2_z3_beschraenkbar`):** Nur Beschränkungen in den Fällen der Ziffern 2 und 3 wirken gegenüber dem Gegner.
+* **Beschränkung (`beschraenkung_beispiele`, `nur_z2_z3_beschraenkbar`):** Eine Beschränkung des gesetzlichen Umfangs wirkt dem Gegner gegenüber nur insoweit, als sie Z 2 oder 3 betrifft und besonders bekannt gegeben wurde (notwendige Bedingung: sonst `ausgeschlossen`, sonst `nichtAusgeschlossen`, für Befugnisse über den gesetzlichen Umfang hinaus `nichtGeregelt`).
 * **Erteilung (`erteilbar_beispiele`, `erteilbar_art_unerheblich`, `massgeblich_beispiele`).
 
 **Annahmen:**
@@ -84,7 +84,7 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 ## Mutationstest
 
-`tools/mutiere.py`: 48 Mutanten, 41 gültig, 41 getötet, 0 überlebt, 7 ungültig. Sätze ohne brechenden Mutanten (2 von 14: `ermaechtigung_beispiele`, `erteilbar_art_unerheblich`). Es gibt keinen Überlebenden; die vier ersten Überlebenden in `inZ2OderZ3` bricht seit der Ergänzung der Satz `z2_z3_befugnisse`.  Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Von Hand mutiert und gebrochen wurde `ermaechtigtKraftGesetzes` (`anderes` zu `besteht`).
+`tools/mutiere.py`: 53 Mutanten, 44 gültig, 44 getötet, 0 überlebt, 9 ungültig. Sätze ohne brechenden Mutanten (2 von 14: `ermaechtigung_beispiele`, `erteilbar_art_unerheblich`). Es gibt keinen Überlebenden; die vier ersten Überlebenden in `inZ2OderZ3` bricht seit der Ergänzung der Satz `z2_z3_befugnisse`. Die Sätze ohne brechenden Mutanten sind Beispielsätze zu Definitionen, deren Mutanten andere Sätze desselben Moduls brechen, und allgemeine Monotonie- und Aussagesätze, die kein Mutant des Werkzeugs verletzt; weitere Prüfung ist nicht erfolgt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `ermaechtigtKraftGesetzes`.
 
 ## Nicht modelliert
 
@@ -205,8 +205,9 @@ inductive Befugnis where
   deriving DecidableEq, Repr
 
 /-- Ermächtigt die einem Rechtsanwalt erteilte Prozessvollmacht kraft Gesetzes zu der Befugnis? Für die in Z 1 bis 4 genannten (`besteht`);
-    für andere sagt Abs 1 nichts (kein Umkehrschluss: sie können ausdrücklich eingeräumt sein). Die Aufzählung bindet Gericht und Gegner
-    (OGH RS0035893, RS0035915: Beschränkung im Außenverhältnis nur im Rahmen des § 32).
+    für andere sagt Abs 1 nichts (kein Umkehrschluss: sie können ausdrücklich eingeräumt sein). Zu RS0035893 (eine ordnungsgemäße Vollmacht berechtigt zu allen Vertretungshandlungen
+    unabhängig vom Innenverhältnis) und RS0035915 (Beschränkung der Formalvollmacht im Außenverhältnis nur im Rahmen des § 32): Die Rechtssätze sagen
+    nicht, dass die Aufzählung Gericht und Gegner „bindet“; das Modell stützt sich nicht auf diese Übertragung (sie wäre eine Analogie).
     * @key p31/abs1/satz1
     * @key p31/abs1/z1/satz1-2
     * @key p31/abs1/z2
@@ -304,23 +305,39 @@ theorem kanzleibeamter_voraussetzungen :
 
 /-! ## Beschränkung der Vollmacht (§ 32) -/
 
-/-- Wirkt eine Beschränkung des gesetzlichen Umfangs der Prozessvollmacht dem Gegner gegenüber? Nur insoweit, als sie die in § 31 Abs 1 Z 2 und 3
-    bezeichneten Befugnisse betrifft und dem Gegner besonders bekannt gegeben wurde, auch wenn sie in der Urkunde ausgedrückt ist („nur
-    insoweit“: in allen anderen Fällen wirkt sie nicht).
+/-- Das Ergebnis zu § 32: Eine Beschränkung des gesetzlichen Umfangs der Vollmacht wirkt dem Gegner gegenüber nicht (`ausgeschlossen`), sie ist
+    nicht ausgeschlossen (`nichtAusgeschlossen`: die Bedingungen von § 32 sind erfüllt, mehr sagt „nur insoweit“ nicht), oder § 32 sagt nichts
+    dazu (`nichtGeregelt`). -/
+inductive BeschraenkungWirkung where
+  | ausgeschlossen
+  | nichtAusgeschlossen
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- Wirkt eine Beschränkung des gesetzlichen Umfangs der Prozessvollmacht dem Gegner gegenüber? „Nur insoweit“, als sie die in § 31 Abs 1
+    Z 2 und 3 bezeichneten Befugnisse betrifft und dem Gegner besonders bekannt gegeben wurde, auch wenn sie in der Urkunde ausgedrückt ist: Das
+    ist eine notwendige Bedingung. Betrifft sie Z 1 oder Z 4, oder fehlt die besondere Bekanntgabe, wirkt sie nicht (`ausgeschlossen`); sonst ist
+    sie nicht ausgeschlossen (`nichtAusgeschlossen`), ohne dass § 32 die Wirkung anordnet. Für Befugnisse über den gesetzlichen Umfang hinaus
+    (`anderes`) sagt § 32 nichts (`nichtGeregelt`; zeitliche Beschränkung: siehe Spannungen, RS0035621).
     * @key p32/t1/satz1
     * @key p32/t1/satz2 -/
-def beschraenkungWirktGegenueber (b : Befugnis) (besondersBekanntGegeben : Bool) : Bool :=
-  inZ2OderZ3 b && besondersBekanntGegeben
+def beschraenkungWirktGegenueber (b : Befugnis) (besondersBekanntGegeben : Bool) : BeschraenkungWirkung :=
+  match b with
+  | .anderes => .nichtGeregelt
+  | _ => if inZ2OderZ3 b && besondersBekanntGegeben then .nichtAusgeschlossen else .ausgeschlossen
 
 theorem beschraenkung_beispiele :
-    beschraenkungWirktGegenueber .vergleich true = true ∧ beschraenkungWirktGegenueber .vergleich false = false ∧
-    beschraenkungWirktGegenueber .exekutionEinleiten true = true ∧ beschraenkungWirktGegenueber .klageUndProzesshandlungen true = false ∧
-    beschraenkungWirktGegenueber .kostenEmpfangen true = false ∧ beschraenkungWirktGegenueber .anderes true = false := by decide
+    beschraenkungWirktGegenueber .vergleich true = .nichtAusgeschlossen ∧ beschraenkungWirktGegenueber .vergleich false = .ausgeschlossen ∧
+    beschraenkungWirktGegenueber .exekutionEinleiten true = .nichtAusgeschlossen ∧
+    beschraenkungWirktGegenueber .klageUndProzesshandlungen true = .ausgeschlossen ∧
+    beschraenkungWirktGegenueber .kostenEmpfangen true = .ausgeschlossen ∧
+    beschraenkungWirktGegenueber .anderes true = .nichtGeregelt ∧ beschraenkungWirktGegenueber .anderes false = .nichtGeregelt := by decide
 
 /-- Z 2 und Z 3 sind genau die sechs Befugnisse Vergleich, Anerkenntnis, Verzicht, Exekution einleiten, Exekutionshandlungen und
     Sicherungsverfahren. Die Befugnisse der Z 1 und Z 4 sind nicht beschränkbar. -/
-theorem nur_z2_z3_beschraenkbar (b : Befugnis) (h : inZ2OderZ3 b = false) (k : Bool) : beschraenkungWirktGegenueber b k = false := by
-  simp [beschraenkungWirktGegenueber, h]
+theorem nur_z2_z3_beschraenkbar (b : Befugnis) (h : inZ2OderZ3 b = false) (hb : b ≠ .anderes) (k : Bool) :
+    beschraenkungWirktGegenueber b k = .ausgeschlossen := by
+  cases b <;> simp_all [beschraenkungWirktGegenueber]
 
 /-! ## Vollmacht an Personen, die nicht Rechtsanwälte sind (§ 33) -/
 
