@@ -61,7 +61,7 @@ theorem frage_kuendigung_nach_verkauf :
 
 open JournG.FreieMitarbeiter in
 /-- **Frage:** Ich schreibe frei für das Magazin einer Zeitung, regelmäßig, nicht nebenbei, ohne eigene Firma. Bin ich ständige
-    freie Mitarbeiterin im Sinn des Journalistengesetzes? **Antwort:** Ja, wenn alle Wertungen so ausfallen: kein Arbeitsverhältnis, Gestaltung ständig,
+    freie Mitarbeiterin im Sinn des Journalistengesetzes? **Antwort:** Offen. Die Tatsachen der Frage allein entscheiden es nicht; ja, wenn alle Wertungen so ausfallen: kein Arbeitsverhältnis, Gestaltung ständig,
     keine Nebenbeschäftigung, im Wesentlichen persönlich, keine unternehmerische Struktur und wirtschaftliche Abhängigkeit vom
     Medium (RS0121566, im Modell als zusätzliche Voraussetzung gelesen). Für den Österreichischen Rundfunk gilt das nie. -/
 theorem frage_freie_mitarbeiterin :

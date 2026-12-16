@@ -83,7 +83,7 @@ und § 14 null Treffer). Die Rechtssätze wurden im Wortlaut der Abfrage gelesen
   rechtzeitig, am 31. verspätet. Fällt er auf einen Samstag, Sonntag oder Feiertag, verlängert Art 5 des Europäischen Übereinkommens über
   die Berechnung von Fristen (Lesart, `Grundlagen/Fristende.lean`) die Frist auf den nächsten Werktag (`einspruch_samstag`); der Karfreitag
   kann dabei offen sein (`einspruch_karfreitag`).
-* **Die Postlaufzeit hilft nicht (§ 6 Abs 2 Satz 2):** Das Modell rechnet nur mit dem Tag, an dem der Einspruch bei Gericht einlangt (§ 7 Abs 1),
+* **Die Postlaufzeit hilft im Modell nicht (§ 6 Abs 2 Satz 2, Lesart, der Wortlaut ist zweideutig):** Das Modell rechnet nur mit dem Tag, an dem der Einspruch bei Gericht einlangt (§ 7 Abs 1),
   nicht mit dem Tag der Postaufgabe (Lesart: „die Tage des Postenlaufes nicht abgerechnet“ heißt, dass der Absender das Risiko trägt).
   Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Modell hat dafür keine Eingabe, ein verspäteter Einspruch ist
   nach § 7 Abs 2 zurückzuweisen (`einspruch_verspaetet_zurueckzuweisen`).
@@ -166,7 +166,7 @@ def einspruchsfristTage : Nat := 30
 def rechnerischesEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung einspruchsfristTage
 
 /-- **Wirkung des Einspruchs** am Tag `erhoben` (Tag des Einlangens bei Gericht, § 7 Abs 1; die Postlaufzeit wird nicht abgerechnet, § 6 Abs 2
-    Satz 2): `ja`: rechtzeitig, der Einspruch hemmt die Abschreibung (§ 9 Abs 1); `nein`: verspätet, er ist von Amts wegen zurückzuweisen
+    Satz 2): `ja`: rechtzeitig (beim Einspruch gegen die Aufforderung nach § 4 hemmt er dann die Abschreibung, § 9 Abs 1; beim Einspruch nach § 14 und § 20 ist die Abschreibung schon bewilligt, dort gibt es nichts zu hemmen); `nein`: verspätet, er ist von Amts wegen zurückzuweisen
     (§ 7 Abs 2); `offen`: hängt davon ab, ob der Karfreitag nach Art 5 des Fristenübereinkommens noch ein freier Tag ist (Wertung `karfreitag`).
     Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest. -/
 def einspruchHemmt (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=

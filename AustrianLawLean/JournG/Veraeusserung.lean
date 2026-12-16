@@ -83,8 +83,9 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §8"` (6 Treffer) und `"Jour
 
 ## Befunde
 
-* **Die Entschädigung wächst nur an den Fünfjahresgrenzen** (`halbe_5_bis_10`, `halbe_unter_5`, `halbe_alle_fuenf`): Unter fünf
-  Jahren ein Jahresentgelt, danach 1,5 bis einschließlich genau zehn Jahre, bei zehn Jahren und einem Tag 2 (`halbe_grenzen`).
+* **Die Entschädigung steigt je fünf weitere Jahre um ein halbes Jahresentgelt** (`halbe_5_bis_10`, `halbe_unter_5`, `halbe_alle_fuenf`): Unter fünf
+  Jahren ein Jahresentgelt, danach 1,5 bis einschließlich genau zehn Jahre, bei zehn Jahren und einem Tag 2 (`halbe_grenzen`); ab zehn Jahren
+  bewiesen ist „je fünf Jahre mehr genau ein halbes mehr“ (`halbe_alle_fuenf`) und die Monotonie, nicht ein Satz „konstant zwischen den Grenzen“.
 * **Sie ist nie kleiner als ein Jahresentgelt und mit der Dauer nicht fallend** (`halbe_mindestens_zwei`, `halbe_monoton`,
   jeweils für alle Dauern).
 * **Die Frist des Abs 1 endet nach einem Monat mit Klemmregel** (`erklaerung_grenze`): Bei Veräußerung am 31. Jänner 2026 ist der
@@ -111,7 +112,7 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §8"` (6 Treffer) und `"Jour
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 11, 12 JournG, OGH RS0063062, RS0063036 | `halbe_5_bis_10`, `halbe_alle_fuenf`, `folge_genau_eines`, `schiedsspruch_bindet`
+-- Modultabelle: §§ 8, 9, 11, 12 JournG, OGH RS0063062, RS0063036 | `halbe_5_bis_10`, `halbe_alle_fuenf`, `folge_anspruch_gdw`, `schiedsspruch_bindet`
 
 namespace AustrianLawLean.JournG.Veraeusserung
 

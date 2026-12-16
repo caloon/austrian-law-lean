@@ -58,7 +58,7 @@ theorem frage_landesstrassen_burgenland :
 
 open KatFG.Landesmittel in
 /-- **Frage:** Wien hat keinen Sockelbetrag. Zahlt der Fonds dann auch bei kleinen Schäden an übertragenen Landesstraßen?
-    **Antwort:** Ja, nach § 5a Abs 3 KatFG hat Wien 0,0 vH Sockelanteil; jeder Euro Ausgaben ist Bemessungsgrundlage, der Fonds ersetzt davon 50 vH, wenn der Schaden ab 1. Jänner 2005 entstanden und die Straße seit 1. April
+    **Antwort:** Ja, was die Höhe betrifft, wenn der Schaden „außergewöhnlich“ ist (§ 5a Abs 1; ob ein kleiner Schaden außergewöhnlich ist, ist eine Wertung, die das Modell nicht trifft): Nach § 5a Abs 3 KatFG hat Wien 0,0 vH Sockelanteil; jeder Euro Ausgaben ist Bemessungsgrundlage, der Fonds ersetzt davon 50 vH, wenn der Schaden ab 1. Jänner 2005 entstanden und die Straße seit 1. April
     2002 übertragen ist. Bei Ausgaben von 1 000 Euro sind das 500 Euro, sofern die Mittel von 10 Millionen Euro reichen. -/
 theorem frage_wien_ohne_sockel :
     ersatz .wien 100000 = 50000 := by decide
