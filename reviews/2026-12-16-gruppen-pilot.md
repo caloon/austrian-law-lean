@@ -89,6 +89,16 @@ AG: Gradart MAS → Mastergrad; Inkrafttreten verschoben; Fundstelle doppelt. Da
 * `bash verify/check_sources.sh`: bis auf die **Hash-Kennzahl** grün (siehe unten).
 * Nicht gelaufen: Gate, `--schnell`-Gate, Vollbau, `tools/mutiere.py`, Seitenbau.
 
+## Entscheidungen und Gate (Hauptagent, 16. 12. 2026)
+
+* Harald: Hash-Obergrenze auf 273 (die fünf Normen der aufgehobenen Gesetze haben keine Gesamtfassung); `gruppen_formal.py --pruefen`
+  läuft in `check_sources.sh` (Schritt 17, nur mit `.ris-cache`), die erzeugten `Gruppen/*Daten.lean` sind von der Fassungsprüfung ausgenommen.
+* Erstes Gate rot nur in `ris` (`test_stand_json_konsistent`: § 26 UniStG zweimal). Harald: enge Ausnahme für historische Fassungen
+  derselben Bestimmung (verschiedene Dokumentnummer, je eigenes `ausser_kraft`), Regel in AGENTS.md 3d.
+* Volles Gate danach grün: build=0 src=0 ax=0 ris=0 richtlinien=0 verweise=0 hoeflich=0 snap=0 links=0 kern=0 size=0 dot=0 neg=0 golden=0
+  karte=0 stellen=0 hinweise=0 zitate=0 werkzeuge=0.
+* Die Fehlerkandidaten der akademischen Grade werden vor einer Fehlerseite gegen die damals geltende Fassung geprüft.
+
 ## Zur Entscheidung des Hauptagenten
 
 1. **Hash-Ratchet:** `verify/hash_gate.py` meldet 273 Normen ohne Hash bei höchstens 268 erlaubten. Die fünf neuen Normen ohne Hash sind UniStG § 26 (zwei Fassungen), § 78, § 79a
