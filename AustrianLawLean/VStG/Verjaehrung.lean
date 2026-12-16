@@ -124,6 +124,8 @@ nach Abs 2 und 3 wird als Zahl von Tagen eingegeben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 31, 32 VStG, VwGH Ro 2022/02/0026 | `jahr_und_drei_jahre`, `spaetere_handlung_ohne_wirkung`, `fristende_samstag`, `strafbarkeit_verschiebung`, `hemmung_tage_entscheiden`, `anonymverfuegung_unterbricht_nicht`
+
 namespace AustrianLawLean.VStG.Verjaehrung
 
 open AustrianLawLean.AVG.Fristen

@@ -79,6 +79,8 @@ je Monat, Geldstrafe in Tagessätzen; verhängt eine Verurteilung Freiheits- und
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 TilgG 1972 mit § 13 GewO und § 8 WaffG, VwGH Ra 2021/21/0071, Ra 2020/04/0083 | `getilgt_schliesst_nicht_aus`, `gewerbeausschluss_endet_nach_fuenf_jahren`, `getilgt_ohne_waffenrechtliche_wirkung`
+
 namespace AustrianLawLean.TilgG.Anschluss
 
 open Tilgungsfrist

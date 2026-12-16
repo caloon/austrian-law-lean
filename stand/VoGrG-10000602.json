@@ -1,0 +1,247 @@
+{
+  "gesetzesnummer": "10000602",
+  "indizes": [
+    "10/10 Grundrechte, Datenschutz, Auskunftspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40129751",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "Gesetzesübersicht, Hinweis auf Art 7 StV Wien und Abschnitt V St. Germain (Art 62 bis 69)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279990",
+      "hash": "sha256:06ed383a4d7eb804b92e573ecfc84deabdeae24ad23bc482386c22c58c4b858a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026 (BGBl. I Nr. 71/2026): Katalog der sechs autochthonen Volksgruppen (Verfassungsbestimmung)",
+      "historisch": [
+        "NOR12008764"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279991",
+      "hash": "sha256:c0353836e67c4253c5dcfc95bac26bbebbdbbd85f045b422a0d5eadcca8afb36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026: Verordnung setzt die Zahl der Beiratsmitglieder für die Volksgruppen nach § 1 Abs 1 fest",
+      "historisch": [
+        "NOR40129752"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279992",
+      "hash": "sha256:9ddd0ba327d4e490e9aee1ea6793c8fd7413c7aa760cba4ce031394e555e421f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026 (Abs 4: Reisekosten nach RGV 1955)",
+      "historisch": [
+        "NOR40150416"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279993",
+      "hash": "sha256:1f96a3e43bc99288b125bebc5503b3a678e4ebd40f297529e7e0e17401ecb1d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026 (Abs 7 aufgehoben)",
+      "historisch": [
+        "NOR12008772"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40279996",
+      "hash": "sha256:32062a74696adf0b5c3da16dac0efed82e4630f66efee6622877ace4ae89c3f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neu ab 30. 7. 2026: Volksgruppenbericht"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40129755",
+      "hash": "sha256:97c5355260e5aa9a3822853f3323b2ea9d8aa25b8df7959db82ef88111615e6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "topographische Bezeichnungen; Abs 1 bis 3 Verfassungsbestimmung; Anlage 1 nicht nachgebildet"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40129756",
+      "hash": "sha256:d18325c9c4e4c4c9a57e3467b1b51e892f8c8e6817887a34ca18fa9c4e3e7520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Amtssprache kroatisch, slowenisch, ungarisch; Abs 1 Verfassungsbestimmung; Anlage 2 nicht nachgebildet"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12008777",
+      "hash": "sha256:6947d55ea4b047689625facdc779d73d2134846931159b6cd75fa6b755add2c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "nur Wortlaut zitiert (Übersetzung von Anbringen)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40129757",
+      "hash": "sha256:94629f3d9642f5be1a519ddd93d89c70a44048067e252b518fecaedfcd1bf340",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Bekanntgabe, Verhandlung in beiden Sprachen, Dolmetscher (Abs 1 bis 3 modelliert; Abs 4 und 5 nur zitiert)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12008779",
+      "hash": "sha256:c47b348190c7bdc7f44c202a192ed54ce8a8a6f8efe521b38413ff83b284e46f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Ausfertigung in beiden Sprachen; VfGH B610/12 (nicht erlassen)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40129758",
+      "hash": "sha256:590a5ea3eeccfee30ec353324bfea5b7bb760764bd37466bcd263d7be4046c04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Abs 1 (rechtliches Gehör) modelliert; Abs 2 und 3 nur zitiert"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40129760",
+      "hash": "sha256:ff2df852f6b743ba2467ffb453f4c639a14d0609d18d26b89db1c0285d84bef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "nur zitiert (Anpassung der Anlagen bei Gebietsänderungen, Verfassungsbestimmung)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40279994",
+      "hash": "sha256:26eb65a3b6c6d94940cd2f6d4b6a9a88c08cb324cf3ec061f579b8c5882a0a36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Amtssprache.lean",
+        "AustrianLawLean/VoGrG/Topographie.lean",
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "Inkrafttreten: Abs 6 bis 12 für die Fassungen BGBl. I Nr. 46/2011 und Nr. 71/2026 (Stichtag 30. 7. 2026)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40130397",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "Gebietsteile (Verfassungsbestimmung); Anfang des Wortlauts, Listen nicht nachgebildet"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40130398",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Behörden und Dienststellen (Verfassungsbestimmung), gültig bis 31. 12. 2026; Listen nicht nachgebildet",
+      "bekannt": [
+        "NOR40279995"
+      ]
+    }
+  ]
+}

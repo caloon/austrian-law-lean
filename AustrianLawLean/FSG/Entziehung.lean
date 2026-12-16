@@ -78,6 +78,8 @@ Rechtssatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 26 FSG (fixe Dauer und Mindestdauer), VwGH Ra 2025/11/0054, Ra 2025/11/0097 | `nie_unter_gesetzlicher_dauer`, `gesetzliche_dauer_unabhaengig_von_prognose`, `mindestdauer_nur_durch_prognose_verlaengert`
+
 namespace AustrianLawLean.FSG.Entziehung
 
 /-- Gesetzliche Entziehungsdauer in Monaten nach § 26 FSG. -/

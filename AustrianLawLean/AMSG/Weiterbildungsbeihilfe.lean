@@ -101,6 +101,8 @@ landesgesetzliche Regelungen“ sind nicht modelliert (Parameter `bildungsfreist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 37e AMSG (Weiterbildungsbeihilfe, Kann-Leistung) | `kurs_zu_klein_nie_moeglich`, `karenz_hoehe_in_grenzen`, `karenz_hoehe_monoton`, `anteile_summe`
+
 namespace AustrianLawLean.AMSG.Weiterbildungsbeihilfe
 
 open AVRAG.Weiterbildung

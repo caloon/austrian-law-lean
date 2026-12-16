@@ -1,0 +1,46 @@
+{
+  "gesetzesnummer": "20001703",
+  "indizes": [
+    "20/13 Sonstiges Privatrecht Allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "ECG",
+      "gesetzesnummer": "20001703",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40258259",
+      "hash": "sha256:1dc5498a182bdb269d62ca3320591362e205def4633787d2ced22967b1ff4f82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ECG/Informationspflichten.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "ECG",
+      "gesetzesnummer": "20001703",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40025801",
+      "hash": "sha256:22717b2507999a3ef7b73e7cbc32966ac50fad69489759dd8c97c4992948f8d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ECG/Informationspflichten.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ECG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ECG/Informationspflichten.lean"
+      ]
+    }
+  ]
+}

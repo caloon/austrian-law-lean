@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000775",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "Verwaltungsabgabengesetz 2019, Tiroler",
+      "gesetzesnummer": "20000775",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40042255",
+      "hash": "sha256:ba3951dc57a811c4798280f7b61edd663f2f7f062680b35b5412c9624e446bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

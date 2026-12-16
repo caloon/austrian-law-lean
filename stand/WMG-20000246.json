@@ -1,0 +1,183 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000246",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40012397",
+      "hash": "sha256:8b47ee0a60574fc4d1a0b12f69462d66b69d9119fa31b88b4e254cd21bda0264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/WMG/Gesamtleistung.lean",
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/MindeststandardsAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017903",
+      "hash": "sha256:c4401b9676dab1095fb2b419c9daf8a4507de9da91b5ed36bc0299e2381b278a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/MindeststandardsAllaussagen.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Sozialhilfe.lean"
+      ],
+      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018); Abs 2 Z 1 lit a in allen Fassungen 1.2.2018 bis 31.12.2025 gleichlautend (Issue #173)",
+      "historisch": [
+        "LWI40004560",
+        "LWI40012415",
+        "LWI40012854",
+        "LWI40013897",
+        "LWI40014774",
+        "LWI40016392",
+        "LWI40016850"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40017912",
+      "hash": "sha256:fd75694a10cd6751764cb8aee866958163bc95f4ad6db8c133bf51adf9a9fe14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/WMG/Gesamtleistung.lean",
+        "AustrianLawLean/WMG/Mietbeihilfe.lean"
+      ],
+      "historisch": [
+        "LWI40004561",
+        "LWI40012416",
+        "LWI40016851"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40017624",
+      "hash": "sha256:4ae64d747b12b35f63668bbef6b91b09bce0925ae66299de011ca79bb88a6f15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 6 Z 1 zitiert"
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40012418",
+      "hash": "sha256:7e2b7ec10a8cf85fd60d33934a48095b4749577fe3d078e4ed57c7e598993d73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017904",
+      "hash": "sha256:8806860a54c435e1e5d00fb53d7c58e8171b44ec3d31d2512c5d62b31413cc1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 3 Z 4 und 5 zitiert"
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40017902",
+      "hash": "sha256:2258dcacf000b17f845700eb56a4832e5b9a44566d6db17c752a13d7f8425738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "historisch": [
+        "LWI40012414",
+        "LWI40016849"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+      ],
+      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025; Fassung LWI40012414 (1.2.2018 bis 30.4.2020) für die Wohngemeinschaft ebenso (Issue #173)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WMG §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean"
+      ],
+      "notiz": "124 Treffer, die ersten zehn Rechtssätze betreffen Grundversorgung und Einzelfälle, nicht ausgewertet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §7",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "143 Treffer, die ersten zehn Entscheidungstexte ohne Rechtssatz, nicht ausgewertet; zur Wohngemeinschaft kein Rechtssatz gefunden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WMG/Gesamtleistung.lean"
+      ],
+      "notiz": "0 Treffer; MSG Wr 2010 §9 (Vwgh) 2 Rechtssätze ohne Bezug; Suchwort Mietbeihilfe (Vwgh) 28 Treffer, erste zehn zum Wr SHG 1973 und zur Wohnbauförderung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §9",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Gesamtleistung.lean"
+      ],
+      "notiz": "82 Treffer; WMG §9 Abs2 8 Treffer (2015 bis 2018); Suchworte mit dem Satz des § 9 Abs 2: 9 Treffer; ausgewertet VGW-141/002/11919/2015 (frühere Fassung) und VGW-141/086/2746/2026 (heutige Fassung, verschlagwortet unter MSG Wr 2010 §21)"
+    }
+  ]
+}

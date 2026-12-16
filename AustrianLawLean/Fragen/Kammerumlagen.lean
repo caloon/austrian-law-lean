@@ -10,6 +10,8 @@ Beispielfragen an die Module von AP 122 (Wirtschaftskammer, Arbeiterkammer, Land
 erfunden oder als gesetzliche Höchstsätze angenommen), Stand 7.12.2026. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Kammerumlagen (Umlage 1, Umlage 2, AK-Umlage, Grundumlage, Landwirtschaftskammer) | `frage_kleinbetrieb`, `frage_aelterer_mitarbeiter`, `frage_ak_umlage`, `frage_grundumlage_erstjahr`, `frage_landwirtschaftskammer_hektar`
+
 namespace AustrianLawLean.Fragen.Kammerumlagen
 
 /-! ## Kleiner Betrieb und die Kammerumlage 1 -/

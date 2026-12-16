@@ -1,0 +1,23 @@
+{
+  "gesetzesnummer": "20005948",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz",
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "Verordnung Einhebungsvergütung AK-Umlage",
+      "gesetzesnummer": "20005948",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40101273",
+      "hash": "sha256:4ba0d1096de84c383c07773d0a82cd3638e7667b32cd9e1efebdc9ea6d02b415",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ],
+      "notiz": "BGBl. II Nr. 286/2008, Vergütung 1,5 Prozent"
+    }
+  ]
+}

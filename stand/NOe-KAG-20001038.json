@@ -1,0 +1,24 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001038",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ KAG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001038",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40011537",
+      "hash": "sha256:aea4da76bf347f2ebb26aaed7945a8c876ebe1c99606ec3d4af109d2aba4f994",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme von Patienten (Ausführungsgesetz, Issue #128)."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000229",
+  "indizes": [
+    "0001 Landesverfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "LST40003764",
+      "hash": "sha256:206cc4b68591096f5f936a0c78c78f19cd1df2ba538df4ac3d489583debeacd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen; Wahlalter und Wahlperiode (geltend seit 20. 10. 2010)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "69",
+      "dokumentnummer": "LST40003821",
+      "hash": "sha256:3a808db756433c01e7c88ccb535dbc439d9faf52a6e8151e570f3266f1709d92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 20. 10. 2010)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "70",
+      "dokumentnummer": "LST40003822",
+      "hash": "sha256:f8898e3630fd1cb56edfff79a79e0de3536e221a0574ced7182e8b6bfed31d24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 3. 2011)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "72",
+      "dokumentnummer": "LST40017342",
+      "hash": "sha256:83273d73595023a456316d899901453dadee8b01d52f4cc75affdf203f5438d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "74",
+      "dokumentnummer": "LST40017343",
+      "hash": "sha256:edd3e771fc24e75cfd2e50baad352e348a5cc2aa7b6ee2270a6105a3a83f0aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "LST40020242",
+      "hash": "sha256:899c62bcef223bba47455346ab2c31c1260416e8c0a338d73869f1a3cd9f7756",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 19. 8. 2016)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "24",
+      "dokumentnummer": "LST40020247",
+      "hash": "sha256:07954a640b3687036809cf3cb7d9fa33d57be0f7accfab85a962d830a0c1e26f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Untersuchungsausschuss (geltend seit 19. 8. 2016)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "36",
+      "dokumentnummer": "LST40022044",
+      "hash": "sha256:d501233a670e640836a68e974567e42af5d8b6336006ab81a77f2952d2298197",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 23. 12. 2017)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "37",
+      "dokumentnummer": "LST40022045",
+      "hash": "sha256:a75fa629566ecddec7c0753370d28c9258c7e4b440aa9b398b890d0a360b593c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 23. 12. 2017)"
+    }
+  ]
+}

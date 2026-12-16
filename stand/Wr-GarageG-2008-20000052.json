@@ -1,0 +1,66 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000052",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LWI40016501",
+      "hash": "sha256:3c1fb5e0741457bdc5cba1e8f79e5bab5c332d25e8132f7b75d7f91415e9637b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LWI40016502",
+      "hash": "sha256:ef32626ac3ae5f798c79691fcc2548d1d94187278c280d70150e6eddf63d8aa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LWI40016505",
+      "hash": "sha256:0bb94864c109ff89d5dcb69e43559ddce797d7898553d7833283a22ed8a0ce73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "LWI40016507",
+      "hash": "sha256:d622368de771b96964290b093d442c83650121c95ea29b8322d3aaf369907bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

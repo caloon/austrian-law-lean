@@ -1,0 +1,145 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000208",
+  "indizes": [
+    "01 Landesverfassungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LKT12003978",
+      "hash": "sha256:bad19023f41a207658fa0b0c08e6f00889970b6764c729b0d848dd667d6d8f50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 1997)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "LKT12003979",
+      "hash": "sha256:c1f3a7ba412b74943924e3e5ebfa3b0064e378a0ddcf95d99f92f4655d4f580e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 1997)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "LKT40007630",
+      "hash": "sha256:45f1ddf36167910eee8010a5862f880dc6d6b9a0d1dedf543b0b7e52da7ea24c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 14. 8. 2012)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "LKT40011466",
+      "hash": "sha256:b42c3fafcaefaa095759c7fcefb36ee853f8afce86275f95918d15fa8323a9e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen; Wahlalter und Wahlperiode (geltend seit 30. 6. 2017)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "31",
+      "dokumentnummer": "LKT40011475",
+      "hash": "sha256:a6a2c764aa3e44e722ad59f0e8f852e468f618f11c523f6a76ea85aafee0e6ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 30. 6. 2017)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "43",
+      "dokumentnummer": "LKT40011479",
+      "hash": "sha256:2632b57ec256a36a32af927773f07e3811acf401ab596fd887685b389dd7a7a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 30. 6. 2017)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "49",
+      "dokumentnummer": "LKT40011483",
+      "hash": "sha256:dd5a63fe536abf2f0b64ac46fbf6553581eef8568615cadacde39a9177bf83a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 4. 2018)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "46",
+      "dokumentnummer": "LKT40016063",
+      "hash": "sha256:d09f82efb7e713ef47ff1bedff909dd5bf1ca55b143642f9c68aeddc5603a052",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2022)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "69",
+      "dokumentnummer": "LKT40019465",
+      "hash": "sha256:acfb800b1a06c9136b380864703e145009bc6d45ae4a0164c60e3d9a3955efd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Untersuchungsausschuss (geltend seit 8. 3. 2024)"
+    }
+  ]
+}

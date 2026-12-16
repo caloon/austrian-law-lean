@@ -73,6 +73,8 @@ OTPG § 4 (`NOR40277942`), § 5 (`NOR40144654`), § 6 (`NOR40203870`), § 7 (`NO
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.11: OTPG §§ 4 bis 9, 18, PatVG, ABGB §§ 21, 902, 903 | `jonas_am_5_und_6_dezember`, `clara`, `josef`, `mia`
+
 namespace AustrianLawLean.Faelle.Spenderniere
 
 open Grundlagen OTPG

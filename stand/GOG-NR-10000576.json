@@ -1,0 +1,478 @@
+{
+  "gesetzesnummer": "10000576",
+  "indizes": [
+    "10/03 Nationalrat, Bundesrat"
+  ],
+  "normen": [
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12017123",
+      "hash": "sha256:893a704d83fb0b88d2e98ff23d7b69bcaad23382fb210784fafb109c437b7fda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ],
+      "historisch": [
+        "NOR12008323"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40166714",
+      "hash": "sha256:c3f557944f4b16769f07907311c83ecb011c4b6758897921e97f6177456c8a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean",
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ],
+      "historisch": [
+        "NOR12008324"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40166723",
+      "hash": "sha256:56ab6fe6a47c0bc2474fa7fdfd528cd04c3c93d7a607bf9ba63c8a73775c9021",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Nationalrat.lean",
+        "AustrianLawLean/GOGNR/Fristen.lean",
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40170791",
+      "hash": "sha256:341c20b379d55c0607def56556143b8115e0db39b3edfaa67ad083ba6138c3ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40166727",
+      "hash": "sha256:c3e8e8fc3582c1ad575bd3d72e55634372784ab5ccc1afb084c61a7b93dae7b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12015923",
+      "hash": "sha256:09b24e5f73e34bbe207f145a2b49bc48e349522d7e0fe23ce520d9d5ab409841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12015924",
+      "hash": "sha256:fd94778fdef692b05d6cb091d5259b058ae0405f542e5a075d23545e88b5acdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean",
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean",
+        "AustrianLawLean/GOGNR/SitzungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12008339",
+      "hash": "sha256:247491045ff8aab8022ec08557b18bba0797dc0f1e2bad5e3acc88d77e4d4389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12011656",
+      "hash": "sha256:08b67690bb6cdafa31ec1b9a51d984a4b10c6808b8bdcef88b8b68d21528494b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12017126",
+      "hash": "sha256:dff6f0c6000e3f590047834c98a86a53c1fd00f48090a72596ad35e1caa1757a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40166730",
+      "hash": "sha256:9adf939128f46e9f9fc1054dfbae37e43960494adf09ddb4b4446d9d1fa5b823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12017127",
+      "hash": "sha256:838bdd63621a7a6f5b7440deeae6132bdcc35220e410d27cef7c5cd09050fe8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12012477",
+      "hash": "sha256:11595c210b8bad41c589d3ff448f28fedceba29f08a6a33e23dd062018da6561",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12011659",
+      "hash": "sha256:1dec9853b82c8e41f425816d71b626cd4b973e8fd5abc7c7cf3489b172fc542a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40166735",
+      "hash": "sha256:31902fee58bf6c5b30fdde05138ba72802091d550388c00b38292d59e42480d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12011663",
+      "hash": "sha256:46c7ce635d69ea1073a8dbf2c51cd44557ccd1b262644ae751ba4d09b5d4c6cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12008362",
+      "hash": "sha256:dada179307b967aa9d96d41c3170858a42b2f01b331c1d025c03cace404cb7ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12008363",
+      "hash": "sha256:5d70fefc69af8a5c131cf0c7fb0b151f8ca716500a90abc875fd93e4d83dc2f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40166736",
+      "hash": "sha256:ade81166cc1f27f93d6b87be7d59123fd4e4f0206b611667a267e3fa77fe5c68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Nationalrat.lean",
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12015940",
+      "hash": "sha256:fac4d61ed13beaabb8c7577f25d03d8f25eb807275d1b1dec0277e71845ac816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Nationalrat.lean",
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12015941",
+      "hash": "sha256:0af166b26b8dba2c8be7518d833139cb90dc575cb320e97cdb93ef0ebf0fd396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "97a",
+      "dokumentnummer": "NOR12014663",
+      "hash": "sha256:b622938403b94f1706dfead5da4d0fa28fcb99f8efe3bbe29a22fb736e1eba1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12008376",
+      "hash": "sha256:59816480d9d88b1d81d4c1fd5808aa13222a2efe73151b7aff00b1b1e4e8ba8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40166739",
+      "hash": "sha256:0e1ca6bd624113baa4abfae6e88708756b30c37bdec10412edeae9795c4a7523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12008378",
+      "hash": "sha256:072fe085fbbc616a446504c621f4cc9c944c16ed2bc0a127da439c607e846cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40223641",
+      "hash": "sha256:7b6f1bd5fab6cb080a18e22989398e62b872d3fbed12e7745eac861a3f13bc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ],
+      "historisch": [
+        "NOR40264996",
+        "NOR12009345",
+        "NOR12015944"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §82",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §91",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §93",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §97a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §69",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §74",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §101",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §102",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §103",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    }
+  ]
+}

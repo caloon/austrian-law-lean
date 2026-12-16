@@ -76,6 +76,8 @@ gesundheitsschädlich ist, ist Parameter (siehe `LMSVG/Verbote.lean`). (5) § 84
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 81 bis 87 LMSVG (gerichtliche Strafbestimmungen, Einziehung, Urteilsveröffentlichung, Haftung des Unternehmers) | `strafdrohung_stufen`, `fahrlaessig_ansteckung_grundrahmen`, `fleisch_fahrlaessig_nur_geld`, `fahrlaessig_nicht_strenger`, `urteilsveroeffentlichung_zwingend`, `haftung_nachrangig`, `strengere_tat_nebenfolgen`, `einziehung_regelfall`
+
 namespace AustrianLawLean.LMSVG.Gerichtlich
 
 /-- Die gerichtlich strafbaren Handlungen. -/

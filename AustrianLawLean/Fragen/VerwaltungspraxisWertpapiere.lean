@@ -12,6 +12,8 @@ getrennt (`Grundlagen.Richtlinie.Beurteilung`). Wo das Gesetz schweigt oder die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: zwei Fragen zum Teilverkauf aus Alt- und Neubestand (EStR 2000, Findok; Auslegungsbehelf, bindet Gerichte nicht) | `frage_teilverkauf_ohne_zuordnung`, `frage_teilverkauf_dokumentiert`
+
 namespace AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 
 /-! ## Wertpapiere: Teilverkauf aus Alt- und Neubestand -/

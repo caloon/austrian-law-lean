@@ -92,6 +92,8 @@ zum „maschinellen Abbau von mineralischen Rohstoffen“ (Lesart); die Menge is
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Naturschutz- und Landschaftsabgaben (Abbau von Bodenmaterial) von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Tirol und Vorarlberg: Satz je Menge in Hundertstel Cent, Grundbetrag des Gesetzes und geltender Wert getrennt (NÖ Verordnung 0,246 und 0,067 Euro, ab 2027 0,262 und 0,071 Euro nach LGBl. Nr. 62/2026, Kärntner Verordnung LGBl. Nr. 74/2025, Oö. Kundmachungen 2026 und 2027, Salzburger und Tiroler Verordnungen, Burgenland Neufestsetzung), Bagatellgrenzen, Gemeindeanteile; Tirol 2027 und Vorarlberg verlautbarter Wert nicht gelesen; Steiermark und Wien nicht gefunden; VwGH Ra 2023/13/0005, 2011/17/0259, 2001/17/0146 | `bgld_grund_und_geltend`, `noe_geltend_hoeher`, `ooe_drei_werte`, `sbg_grund_und_geltend`, `tirol_2027_nicht_gelesen`, `tirol_vorhaben_2026`, `vbg_steine_halb`, `ktn_grundbetrag_und_geltend`, `stmk_wien_nicht_gefunden`, `bagatellgrenzen`, `kaernten_bagatelle`, `gemeindeanteile`, `betrag_ausgewiesen`
+
 namespace AustrianLawLean.LandesAbg.Naturabgaben
 
 open Wohnsitzabgaben (Land Fassung Stufe)

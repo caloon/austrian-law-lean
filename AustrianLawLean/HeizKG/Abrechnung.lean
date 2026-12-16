@@ -115,6 +115,8 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 17, 19 bis 24 HeizKG, OGH RS0111294, RS0111295 | `massgebliche_abrechnung_hoechstens_frist`, `wechselanteile_summe_le`, `verwalter_nie_adressat`, `rechtzeitige_einwendung_verhindert`, `berichtigung_ohne_abweichung`
+
 namespace AustrianLawLean.HeizKG.Abrechnung
 
 open AustrianLawLean.WEG.Frist

@@ -102,6 +102,8 @@ am Modell ändert sich nichts:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 9 BFA-VG (Schutz des Privat- und Familienlebens: Ausspruch, Folge, Sperre), VwGH Ra 2022/17/0201, Ra 2026/20/0426, Ra 2023/17/0076 | `ausspruch_nie_offen`, `dringend_geboten_zulaessig`, `dauerhaft_fuehrt_zu_titel`, `unter_fuenf_jahren_keine_sperre`, `acht_jahre_ohne_abs53_gesperrt`, `emrk_anschluss`
+
 namespace AustrianLawLean.BFAVG.Privatleben
 
 /-- Ausspruch nach § 9 Abs 1 und 3 BFA-VG über die Zulässigkeit einer aufenthaltsbeendenden Maßnahme. `keinEingriff` heißt nur, dass § 9 nicht zu prüfen ist; es ist keine Aussage,

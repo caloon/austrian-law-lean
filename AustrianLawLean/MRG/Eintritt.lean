@@ -143,6 +143,8 @@ Wertung, liefern sie `offen`, nie `ja` oder `nein` (`istLebensgefaehrte_mono`,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 14 MRG (Abtretung, Eintritt nach dem Tod), OGH RS0069664, RS0107188, RS0069534, RS0069759 | `lebensgefaehrte_eintritt_nicht_abtretung`, `seniorenwohnung_absteigende_ausgeschlossen`, `eintritt_braucht_wohnbeduerfnis_und_haushalt`, `offenes_wohnbeduerfnis_nie_eintritt`, `istLebensgefaehrte_bestimmt_bleibt`, `eintrittsberechtigt_bestimmt_bleibt`, `trittEin_bestimmt_bleibt` (verbleibende `Bool`-Voreinstellungen: `MRG.Eintritt.Person.gemeinsamerHaushalt` `true` = permissiv für Abtretung und Eintritt; `MRG.Eintritt.Person.verzichtetBinnen14Tagen` `false` = permissiv für den Eintritt; `MRG.Eintritt.Person.gemeinsamBezogen`, `MRG.Eintritt.Person.seitVerehelichung`, `MRG.Eintritt.Person.seitGeburt` `false` = streng gegen die Person; `MRG.Eintritt.Wohnung.seniorenwohnung`, `MRG.Eintritt.Wohnung.grundversorgungVereinbart`, `MRG.Eintritt.Wohnung.hauptmieterBeiAbschlussMindestens60` `false` = streng gegen den Ausschluss absteigender Verwandter)
+
 namespace AustrianLawLean.MRG.Eintritt
 
 /-- Verhältnis einer Person zum (bisherigen) Hauptmieter. -/

@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000912",
+  "indizes": [
+    "5500 Naturschutz, Baumschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. BaumschutzG 1989",
+      "gesetzesnummer": "20000912",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LST40027989",
+      "hash": "sha256:85b85d74ee13a564992c831f5d4ac7e1adcac10918f468746b9062ed8ec1a275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

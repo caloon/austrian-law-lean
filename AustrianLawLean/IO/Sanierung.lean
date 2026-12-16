@@ -123,6 +123,8 @@ Parameter `stimmberechtigt`, ebenso die Anwesenheit bei der Tagsatzung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 141, 143, 147, 148, 167, 169, 170 IO, OGH RS0134010 | `beispiele_angebot`, `flucht_juristische_person_enger`, `angehoerige_zustimmung_aendert_nichts`, `eigenverwaltung_strenger`, `eigenverwaltung_90_tage`, `entziehung_monoton`
+
 namespace AustrianLawLean.IO.Sanierung
 
 open AustrianLawLean.IO.Insolvenzgruende

@@ -1,0 +1,20 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000530",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-ZwaHV",
+      "gesetzesnummer": "20000530",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT40017634",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

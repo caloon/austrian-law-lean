@@ -50,6 +50,8 @@ Das Modell gewährt die Ermäßigung nur, wenn das andere Fahrzeug nicht schwere
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 2, § 2 Abs 2 und 3, § 6 Abs 3 KfzStG 1992, § 204 BAO (Wechselkennzeichen mit Anrechnung, überzählige Anhänger, Huckepack, Fälligkeit, Rundung) | `wechsel_hoechstens_einzeln`, `anhaenger_ueberzaehlige_nie_mehr`, `huckepack_hoechstens_jahressteuer`, `faelligkeit_15`, `rundung_summe_nicht_einzeln`, `krad_versst_kfzst_verhaeltnis`
+
 namespace AustrianLawLean.KfzStG.Berechnung
 
 open Steuersatz

@@ -69,6 +69,8 @@ Tarifs als Eventualantrag gelesen; das ist eine Auslegung eines Antrags im Einze
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 22, 31, 47 KflG (Betriebs-, Beförderungs- und Tarifpflicht, Betriebsführung, Förderung durch Dritte, Strafrahmen) | `strafbarNachAbs1_beispiele`, `unternehmer_erhaelt_regelpreis`, `kraftfahrer_wie_gelverkg`, `ohne_berechtigung_mindeststrafe`
+
 namespace AustrianLawLean.KflG.Betrieb
 
 /-! ## Pflichten des Berechtigungsinhabers (§ 20 Abs 1) -/

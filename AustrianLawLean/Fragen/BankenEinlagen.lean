@@ -12,6 +12,8 @@ Die Antworten gelten im Modell (siehe Dateikopf der Module). Alle Beträge, Date
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Einlagensicherung, Sparbuch, Bankgeheimnis, Sorgfaltspflichten | `frage_einlagensicherung_130000`, `frage_auszahlungsfrist`, `frage_sparbuch_losungswort`, `frage_bankgeheimnis`, `frage_sparbuch_einzahlung`
+
 namespace AustrianLawLean.Fragen.BankenEinlagen
 
 open Grundlagen

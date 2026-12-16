@@ -30,6 +30,11 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 
 ## 2. Wie neue Arbeitspakete (Milestones) definiert werden
 
+Für freiwillige Beiträge zu freigegebenen Issues beschreibt [protocol.txt](protocol.txt) die Auswahl
+und Reservierung im vereinbarten Aufgabenbudget. Vor der internen Vergabe eines solchen Issues
+mit `python3 tools/aufgaben.py --issue NUMMER` prüfen, ob schon jemand daran arbeitet oder ein
+Ergebnis eingereicht hat. Freigabe und Abnahme stehen in [CONTRIBUTING.md](CONTRIBUTING.md#freiwillige-aufgaben).
+
 **Was steht als Nächstes an? Nachsehen, in dieser Reihenfolge:**
 
 1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
@@ -71,7 +76,7 @@ Arbeitspakete entstehen aus **zwei Quellen**, die vor jedem neuen Zyklus geprüf
    * **`[NEU]` / `[NOVELLE]`** (neue Gesetze oder Novellen unmodellierter Materien) → wird nach
      Ring-Priorität bewertet und bei hoher Alltagsrelevanz in `PLAN.md` eingereiht.
 3. Jedes **Aktualisierungs-Arbeitspaket** umfasst zwingend:
-   * RIS-Text der neuen Fassung abrufen, Änderungen in das Lean-Modell einpflegen, `stand.json`
+   * RIS-Text der neuen Fassung abrufen, Änderungen in das Lean-Modell einpflegen, den Stand in `stand/`
      aktualisieren (`dokumentnummer` / `bekannt` / `notiz`).
    * **Änderungstest** in `AustrianLawLean/Aenderungen.lean` (Vorher/Nachher- oder Grenzfall-Satz),
      damit die Gesetzesänderung dauerhaft von CI und Lean-Kernel abgesichert ist.
@@ -95,8 +100,9 @@ prüfbar und aussagekräftig** ist:
      zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
      `AustrianLawLean/Pruefungen/`. Gibt ein Modul einen Prüfbericht als Text aus (`#eval IO.println (bericht …)`), bekommt es
      eine Seite „Ausprobieren“ (Abschnitt 3a unten).
-   * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
-     `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
+   * Aktualisierung des Stands in `stand/` (`normen`, `judikatur`, ggf. `abdeckung`), die Zeile `-- Modultabelle:` im
+     Modul (3d), danach `python3 tools/module_erzeugen.py` (erzeugt `AustrianLawLean.lean` und `site/module.md`, Quelle
+     der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
 3. **Archivierung erledigter Ringe in `plan-archiv/` (seit 11. 12. 2026):**
    * Sobald ein ganzer Ring oder ein abgeschlossener Themenblock vollständig erledigt ist (keine offenen
      `AP nn` mehr darin), wird er aus `PLAN.md` in eine eigene, überschaubare Datei unter `plan-archiv/`
@@ -114,6 +120,7 @@ prüfbar und aussagekräftig** ist:
    * Landesrecht: `python3 tools/ris.py "<Titel>" § <Nr> --land <Bundesland>`.
    * Ganzes Gesetz: `python3 tools/ris.py gesetz "<Titel>" [--land <Land>]`.
    * Rechtsprechung: `python3 tools/ris.py judikatur "<Norm>" [--gericht Justiz|Vwgh|Vfgh|Lvwg] --text`.
+   * EU-Recht (Verordnungen, Richtlinien): `python3 tools/cellar.py <CELEX> --art <Nr>` (z. B. `32021R0782 --art 19`; `--volltext`, `--json`, `--sprache`). Ruft CELLAR höflich ab (1 s Pause), legt das Roh-HTML in `.ris-cache/cellar/` ab und gibt SHA-256 (`eu-text-v1`) von Gesamttext und Artikel aus; Zitate aus EU-Recht werden so geprüft.
    * **Sparsam abfragen** (1–2 Aufrufe pro Norm, keine Massenabrufe; OGD-FAQ des RIS beachten).
 2. **Modellierungsregeln in Lean 4:**
    * Reiner **Lean-4-Core ohne Mathlib** (`lean-toolchain` beachten; `autoImplicit = false`,
@@ -145,7 +152,10 @@ prüfbar und aussagekräftig** ist:
      * **Das Gate prüft das (Ratchet).** `verify/check_sources.sh` ruft `verify/kernlogik.py` auf: `: Wertung := .ja/.nein` und
        `: Wertung := true/false` in `structure`-Feldern und Funktionsparametern sind ein harter Fehler; `Bool := true/false` in
        `structure`-Feldern darf je Datei nicht über den Bestand in `verify/bool_defaults.json` steigen (eine neue Datei darf keinen
-       Treffer haben). Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
+       Treffer haben). Ebenso zählt der Ratchet `verify/option_defaults.json` `Option … := none` (auch `.none`, `Option.none`,
+       Umbruch vor `:=`) in `structure`-Feldern, aber **nur** `Option Bool` und Felder, deren Name „ziel“ enthält (derzeit 6 Felder);
+       die übrigen rund 190 Vorkommen (`Option Nat`, `Option Datum`, `Option Tag` u. a.) sind noch nicht gesichtet. Das ist eine
+       Teilumsetzung von #951 (Issue bleibt offen). `verify/test_kernlogik.py` testet das. Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
        schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
        Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
      * **Schnittstelle für Offen-Ausgänge (seit 11. 12. 2026, AP 209b und AP 203).** Neue Fach-Ergebnistypen mit offenem Ausgang
@@ -183,7 +193,9 @@ prüfbar und aussagekräftig** ist:
      Register (`quellen/richtlinien/<gruppe>.json`) eingetragen; `verify/check_sources.sh` prüft
      Register, Pflichtfelder, Zukunftsdaten, Alter (Warnung ab 180 Tagen) und den Ratchet
      `verify/richtlinien_bestand.json` offline, und `tools/zitate.py` gleicht Zitate auch gegen das
-     Register ab. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
+     Register ab. Wörtliche Zitate in „…“ hinter einer Fundstelle prüft `verify/richtlinien_gate.py` gegen
+     den Registerwortlaut; übersprungene Zitate (Klammern, Normverweis im Text, zu kurz, ohne Wortlaut)
+     zählt die Schlusszeile je Grund. Änderungen prüft `python3 tools/richtlinien.py pruefen` sparsam (höchstens einmal pro
      Sitzung, nie im Gate oder CI; Hash und Wortlaut werden nur nach bewusster Prüfung mit
      `--uebernehmen <id>` überschrieben).
    * **Bekannte Lean-4-Kniffe in diesem Repo:**
@@ -195,6 +207,13 @@ prüfbar und aussagekräftig** ist:
        `tools/begrenzt.sh lake env lean -M 2048 paket/tmp-…/Test.lean`. Kein `decide`/`decide +kernel`
        über große Fallzahlen (z. B. alle Tage von 400 Jahren) und kein `omega` mit vielen Divisionen;
        solche Aussagen mit kleinen Fällen, `#eval` in einer Testdatei oder einem echten Beweis zeigen.
+       **Fallback ohne `systemd-run --user`** (GitHub-Runner, `CI=true` gilt genauso): `begrenzt.sh` setzt
+       `ulimit -v` auf `max(4 · BEGRENZT_MAX, 32G)`. Das ist virtueller Speicher, kein echter Verbrauch; Lean
+       reserviert viel Adressraum, eine engere Grenze verhindert das Anlegen von Threads (Issue #902). Die
+       Untergrenze 32G bleibt bewusst auch bei `BEGRENZT_MAX=5G` (Entscheidung Harald, 16. 12. 2026); der
+       eigentliche Schutz ist dort `-M 3072` aus `lakefile.toml`. Schlägt `ulimit -v` fehl (Exit 3) oder ist
+       `BEGRENZT_MAX` ungültig (Exit 2), läuft der Befehl nicht. Die Workflows setzen `BEGRENZT_MAX: 64G`
+       (256G virtuell), weil 32G auf dem Runner ungetestet sind.
      * Kein `set`-Tactic im Lean-Core (`let` verwenden; bei `omega` ggf. `dsimp only` oder
        `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
      * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
@@ -218,12 +237,14 @@ prüfbar und aussagekräftig** ist:
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    python3 verify/test_richtlinien.py
+   python3 verify/test_kernlogik.py   # Ratchets Bool-/Option-Voreinstellungen (läuft auch in verify/check_sources.sh)
    python3 verify/test_hoeflich.py
-   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand.json, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
+   python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
+   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
-   verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
-   verify/check_seitengroesse.sh   # baut die Webseite mit site/build.py und misst jede Seite (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst den Bau mit Astro (so in CI)
-   verify/check_astro.sh   # bei Änderungen an der Webseite (braucht Node 24 und pnpm, läuft in lean.yml): Daten aus site/build.py, Bau mit Astro (web/dist, das wird veröffentlicht), Test der Rechner gegen Lean, Gleichstand mit dem Bau von site/build.py; gewollte Abweichungen nur mit Grund in `ERWARTET` von verify/gleichstand.py (konzepte/astro-umstieg.md)
+   verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
+   verify/check_seitengroesse.sh   # baut die Webseite ebenso und misst jede Seite in web/dist (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst einen fertigen Bau
+   verify/check_astro.sh   # bei Änderungen an der Webseite (braucht Node 24 und pnpm, läuft in lean.yml): Daten aus site/build.py, Bau mit Astro (web/dist, das wird veröffentlicht), Typprüfung und Schema der Daten (astro check), Test der Rechner gegen Lean (konzepte/astro-umstieg.md)
    tools/dot_export.sh --pruefen   # site/dot/*.dot gegen die Ausgabe von Lean; nach gewollter Änderung: tools/dot_export.sh (SVG braucht Graphviz)
    verify/check_negative.sh   # Negativkontrollen (#915): absichtlich falsche Aussagen unter NegativeControls/ und gefälschte Eingaben für die Prüfungen müssen scheitern; neue überlebende Mutanten aus Reviews als `NegativeControls/NCnn_….lean` mit `-- ERWARTET:`-Zeile ergänzen; etwa eine Minute, ändert keine Projektdatei
    verify/check_golden.sh   # Vergleichsrechnungen (#914): Lean-Tabellen (`verify/golden/*.lean`, per `lake env lean --run`) gegen UNABHÄNGIGE Python-Rechnungen (`verify/golden/*_ref.py`, aus dem Gesetzestext, nie aus dem Lean-Code übersetzt): Datum/Fristen/Fristende (`DatumJahre`), Valorisierung PartG (`GeldPartG`), AMPFG-Beiträge (`GeldAMPFG`); exakt gleich, sonst Ausgang 1 (erst die Norm im RIS lesen, dann entscheiden); belegte Lesarten nur in `verify/golden/ausnahmen.tsv` (Schlüssel mit Modulkürzel); etwa 15 Sekunden, ändert keine Projektdatei
@@ -232,6 +253,9 @@ prüfbar und aussagekräftig** ist:
    python3 tools/hinweise.py --nur-fehler   # Modulverweise ins Leere, Rechtssatz-Zitate gegen den Zwischenspeicher, offene Gerüst-Marken (3d)
    python3 verify/zitate_gate.py   # Wortlaut-Zitate aller Module offline gegen den Zwischenspeicher; neue Dateien ohne Fehlzitat, Bestand darf nur schrumpfen
    python3 verify/test_stellen.py; python3 verify/test_hinweise.py; python3 verify/test_integrieren.py; python3 verify/test_mutiere.py; python3 verify/test_verweisgraph.py
+   python3 verify/test_merge_stand.py   # Merge-Treiber für stand/*.json (3d); läuft auch in verify/check_sources.sh
+   python3 verify/test_stand_daten.py   # Laden/Speichern des Rechtsstands je Gesetz (tools/stand_daten.py, 3d); läuft auch in verify/check_sources.sh
+   python3 verify/test_module_erzeugen.py   # erzeugte AustrianLawLean.lean und site/module.md, Merge-Treiber, alte Branches (3d); läuft auch in verify/check_sources.sh
    ```
    **3d. Werkzeuge für Gesetzespakete (seit 15. 12. 2026):**
    * **Stellen-Schlüssel.** Jede Stelle eines Gesetzes hat einen Schlüssel im Schema von offenesrecht.at:
@@ -243,10 +267,10 @@ prüfbar und aussagekräftig** ist:
      `art101`). Gibt es eine Bezeichnung im Gesetz mehrmals (Übergangsbestimmungen verschiedener Änderungsgesetze, etwa ABGB „Art. 10“ aus
      BGBl. Nr. 566/1983 und Nr. 136/1983), trägt der Schlüssel die Dokumentnummer: `10001622/art10@NOR12160107/z3/abs1` (offenesrecht.at
      hängt beim zweiten die letzten vier Ziffern an: `art10_0107`). Kanonisch ist `@NOR…` genau dann, wenn die Bezeichnung mehrdeutig ist
-     (die Gesamtfassung hat sie mehrmals oder stand.json kennt mehrere Dokumentnummern); ein mehrdeutiger Schlüssel ohne `@NOR…` ist ein
+     (die Gesamtfassung hat sie mehrmals oder stand/ kennt mehrere Dokumentnummern); ein mehrdeutiger Schlüssel ohne `@NOR…` ist ein
      Fehler. Der Text kommt immer aus dem Dokument dieser Dokumentnummer, nie aus einem anderen Artikel gleicher Nummer
      (`python3 tools/saetze.py ABGB art10@NOR12160107`). Alte Änderungsgesetze zählen in solchen Artikeln Ziffern: `z3/abs1/satz2`.
-     In stand.json sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
+     In stand/ sind sie eigene Einträge (kein `historisch`); `ris.py stand --hash-nachtragen` hasht sie über das Dokument ihrer
      Dokumentnummer, wenn dessen Text einer der gleich bezeichneten Bestimmungen der Gesamtfassung gleicht. Früher fälschlich als ältere
      Fassung gefaltete Einträge trennt `python3 tools/integrieren.py [--trocken] --entfalten`.
    * **Tags im Doc-Kommentar** einer Definition oder eines Satzes: `@key 10001622/p466b/abs1/satz2` (die Stelle ist hier modelliert) oder
@@ -268,13 +292,91 @@ prüfbar und aussagekräftig** ist:
      endet mit Exit 1. Übergangsbestimmungen aus Änderungsgesetzen werden je Gesetz zu `Uebergang<Jahr>` gruppiert; ihre Rechtsprechung
      steht als „nicht abgefragt“ mit Grund (das RIS führt sie nicht unter „ABGB Art. 10“; 0 Treffer hieße dort nichts). „§ 0“ (Titel mit
      Novellenliste, nicht hashbar) wird nicht angeboten. Kopf-Zitate stehen je Stelle (ohne „(Anm.: …)“), so dass `tools/zitate.py` sie findet.
-   * **stand.json-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
+   * **Stand-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
      für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
      `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.
-   * **Übergabedateien:** Ein Paket legt seine gemeinsamen Änderungen (stand.json, Importe, Zeilen in `site/module.md`) zusätzlich als
-     `uebergaben/<Gesetz>-<Nr>.json` ab (`python3 tools/integrieren.py --uebergabe-schreiben uebergaben/ABGB-25.json`). Beim Zusammenführen
-     mehrerer Pakete löst `python3 tools/integrieren.py --nach-merge` die Konflikte in diesen drei Dateien: eigene Fassung plus alle
-     geänderten Übergabedateien des anderen Zweigs (nach einem konfliktfreien Merge danach `git commit --amend --no-edit`).
+   * **Importe und Modultabelle werden erzeugt (seit 16. 12. 2026):** `AustrianLawLean.lean` (alle Module, alphabetisch)
+     und `site/module.md` (Tabelle der Module, alphabetisch, Quelle der Seiten „Inhalt“) schreibt nur
+     `python3 tools/module_erzeugen.py`; beide sind eingecheckt, aber nie von Hand zu ändern. Die Zeile eines Moduls steht
+     im Modul, direkt unter dem Modulkopf: `-- Modultabelle: <Bestimmungen> | <Beispiele für Sätze>` (etwa
+     ``-- Modultabelle: §§ 366, 367, 380, 442 ABGB, vier Rechtssätze des OGH | `nemo_plus`, `vom_dieb` ``; den Link auf
+     die Datei setzt der Erzeuger). Eine Zeile anderer Form (mehrere Dateien, ein Verzeichnis, „(Fall 1.5)“) steht ganz als
+     `-- Modultabelle-Zeile: | [`…`](…) | … | … |`. Module ohne Zeile (Fragen, die meisten Fälle) stehen nicht in der
+     Tabelle. Der Fließtext unter der Tabelle steht in `site/module-text.md`. Das Gate prüft mit
+     `python3 tools/module_erzeugen.py --pruefen`, dass beide Dateien der erzeugten Fassung entsprechen; ein neues Modul ohne
+     erneutes Erzeugen ist also ein Fehler, wie früher ein fehlender Import. Übergabedateien (`uebergaben/`,
+     `--uebergabe-schreiben`) gibt es nicht mehr: Der Stand mergt je Eintrag, die erzeugten Dateien mergt der Treiber
+     `merge=erzeugt` (Importe als Menge, Tabellenzeilen je Modul); danach `python3 tools/module_erzeugen.py`.
+     **Branches von vor der Umstellung** (Tabelle von Hand, Import von Hand, Übergabedatei): nach `git merge`
+     `python3 tools/integrieren.py --nach-merge`, in beiden Richtungen (alter Branch in main oder, wie im PR-Verfahren,
+     `git merge origin/main` im alten Branch), auch wenn der Merge ohne Konflikt durchging: Sonst gehen Zeilen von Modulen
+     ohne `-- Modultabelle` beim Erzeugen still verloren. Der Treiber `merge=erzeugt` endet deshalb mit Konflikt, wenn eine
+     Seite die Tabelle noch von Hand pflegt. `--nach-merge` wendet die Änderungen des Branches an `site/module.md` (neue und
+     geänderte Zeilen, gegen die Merge-Basis) auf die Köpfe seiner Module an, seine Änderungen am Fließtext auf
+     `site/module-text.md`, nimmt Zeilen aus seinen Übergabedateien für Module ohne Zeile, entfernt `uebergaben/` und
+     erzeugt beide Dateien. Eine Zeile, die beide Seiten verschieden geändert haben, meldet es als Konflikt (im Kopf bleibt
+     die der neuen Seite). Ohne Merge (etwa ein alter Stand in einer Kopie): `python3 tools/module_erzeugen.py --uebernehmen <alte site/module.md>`
+     schreibt fehlende Zeilen in die Köpfe.
+   * **Rechtsstand je Gesetz (`stand/`, seit 16. 12. 2026):** Statt eines `stand.json` liegt der Stand in `stand/`:
+     `kopf.json` (Stichtag `stand`, `geprueft`, `offen`, …), je Gesetz `<Kurz>-<Gesetzesnummer>.json` mit `land` (bei
+     Landesrecht; Gesetzesnummern der Länder sind nicht eindeutig), `gesetzesnummer` und den Listen `normen`, `judikatur`,
+     `abdeckung` dieses Gesetzes; Rechtsprechung ohne eindeutiges Gesetz steht in `judikatur-allgemein.json`. Die Einträge
+     haben dieselbe Form wie früher. Werkzeuge lesen und schreiben nur über `tools/stand_daten.py` (`laden`, `speichern`,
+     `text`, `laden_rev`); `speichern` legt jeden Eintrag in die Datei seines Gesetzes und schreibt nur geänderte Dateien.
+     `python3 tools/stand_daten.py pruefen` (auch in `verify/check_sources.sh`) prüft Format und Zuordnung, `ordnen`
+     verschiebt falsch abgelegte Einträge, `zusammen` gibt den ganzen Stand als ein JSON aus.
+     **Kopffeld `indizes` (seit 16. 12. 2026, Issue #1122):** Der Kopf jeder Gesetzesdatei steht immer in der Reihenfolge `land`
+     (nur Landesrecht), `gesetzesnummer`, `indizes`, danach `normen`, `judikatur`, `abdeckung` (`stand_daten.formatieren` und der
+     Merge-Treiber setzen das, auch wenn ein Merge es verschoben hat; `pruefen` meldet eine andere Reihenfolge als „nicht im
+     Format“, `ordnen` und `integrieren.py --nach-merge` richten sie, etwa nach einem Merge mit dem älteren Treiber eines Branches). `indizes` ist die Liste der RIS-Indizes des Gesetzes, wörtlich aus dem RIS
+     (`"20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"`, bei Bundesrecht `1x`–`9x`, bei Landesrecht die eigene Systematik
+     des Landes); `[]` heißt „im RIS ohne Index“. Die Webseite (`gesetze/alle.html`, `gesetze/sachgebiet/<id>.html`) ordnet
+     Bundesgesetze danach in die neun Sachgebiete des Bundesrechts-Index ein; Namen von Sachgebieten und Gruppen stehen in
+     `tools/ris_systematik.json` (aus dem „Index des Bundesrechts“ des RIS, mit URL und Abrufdatum; nie von Hand geraten,
+     unbekannte Gruppen heißen „Gruppe XX“), Landesrecht und Bundesnormen ohne Index stehen je Bundesland bzw. unter „Ohne
+     Zuordnung“. **Ablauf:** Neue Gesetze legen `tools/integrieren.py` (Paket, `--eintraege`) und `tools/ris.py stand
+     --hash-nachtragen` an; beide holen die Indizes aller Gesetze ohne das Feld gleich mit (eine RIS-Abfrage je Gesetz, höflich
+     mit 1 s Pause). Ohne Netz bleibt es bei einem Hinweis, und `stand_daten.py pruefen` ist trotzdem grün: Ein fehlendes Feld ist
+     nur ein Hinweis („N Gesetz(e) ohne `indizes`“), ein ungültiger Wert (keine Liste nicht-leerer Zeichenketten) ein Fehler. Nachholen:
+     `python3 tools/ris.py indizes [--speichern] [--alle] [--pause S]` (fragt je Gesetz ohne Feld einmal ab, ohne `--speichern`
+     nur Anzeige; Pause mindestens 1 s; Zwischenstände werden auch bei Abbruch gespeichert).
+     **Zweige von vor der Umstellung** (noch mit `stand.json`): Der Merge endet mit einem Konflikt auf `stand.json`
+     (bei uns gelöscht, im Zweig geändert; mergt man main in den alten Zweig, umgekehrt). `python3 tools/integrieren.py --nach-merge` (oder, nur für den alten
+     Zweig in main, `python3 tools/stand_daten.py nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
+     Merge-Treibers auf `stand/` an und entfernt `stand.json`; was main seither geändert hat, bleibt. Bei einem echten
+     Konflikt stehen Marker in der Datei: von Hand lösen, `python3 tools/stand_daten.py ordnen`, `git rm stand.json`,
+     `git add stand`. **Nicht** `teilen`: Das schreibt `stand/` ganz aus dem `stand.json` des Zweigs neu und verliert
+     alle Änderungen von main seit dem Abzweigen (nur für die einmalige Umstellung gedacht).
+   * **Merge-Treiber für `stand/*.json` und die erzeugten Dateien (seit 16. 12. 2026):** Vor dem ersten Merge in einem Klon
+     `tools/git_einrichten.sh` aufrufen. Das gilt einmal für alle Worktrees. `--pruefen` zeigt, ob es eingerichtet ist; nach
+     einer Änderung an `tools/merge_stand.py` oder `tools/module_erzeugen.py` erneut aufrufen; fremde
+     `merge.stand.driver`/`merge.erzeugt.driver`-Einstellungen ersetzt es nur mit `--erzwingen`.
+     Danach mergt git jede Datei in `stand/` je Eintrag (`.gitattributes`: `stand/*.json merge=stand`). Schlüssel wie in `verify/test_ris.py`:
+     (land, gesetzesnummer, art, nummer), bei mehrfach bezeichneten Artikeln mit Dokumentnummer; `judikatur` (norm,
+     gericht), `abdeckung` (land, gesetzesnummer). Übernommen werden Änderungen nur einer Seite, neue Einträge beider Seiten
+     und Löschungen; eine geänderte `art`/`nummer` bei gleicher Dokumentnummer gilt als derselbe Eintrag. Ändern beide Seiten
+     denselben Eintrag, führt der Treiber **nur diese Felder** ohne Rückfrage zusammen:
+     - Listen (`dateien`, `historisch`, `bekannt`, `gesichtet`, `offen`) als Mengen;
+     - `bestimmungen` (in `abdeckung`) je Schlüssel;
+     - `stand` und `geprueft` im Kopf mit dem späteren Datum;
+     - `hash`, `hash_art` und `hash_stand` nur gemeinsam von einer Seite (bei gleichem `hash` der spätere `hash_stand`).
+     Alles andere, was beide Seiten verschieden ändern, ist ein **echter Konflikt**, ebenso gelöscht gegen geändert. Dann
+     gibt es eine Meldung mit Eintrag und allen drei Werten, Marker in der Datei, und git zeigt die Datei in `stand/` als Konflikt:
+     beide Werte gegen das RIS prüfen, von Hand lösen, `git add stand/<Datei>`. Kann der Treiber nicht je Eintrag mergen (kein
+     gültiges JSON, doppelter Schlüssel), fällt er auf den Textmerge zurück, endet aber immer mit Konflikt: Ergebnis prüfen
+     (`python3 verify/test_ris.py`), dann `git add`.
+     Ohne Einrichtung nimmt git den Textmerge: Konflikte, im schlimmsten Fall still vertauschte Felder.
+     `--nach-merge` behält `stand/` aus dem Merge, wenn der Treiber nachweislich jede von beiden Seiten geänderte Datei gemergt hat (Spur
+     `merge_stand.json` im git-Verzeichnis) oder nur eine Seite sie geändert hat; neu erzeugt werden dann nur
+     `AustrianLawLean.lean` und `site/module.md`. Bei einem Konflikt des Treibers bricht `--nach-merge` ohne Änderung ab.
+     Nach einem Textmerge warnt es und wendet die Änderungen der anderen Seite je Eintrag auf die eigene Fassung an
+     (`tools/stand_daten.py nachmergen`).
+     Der Treiber greift auch in Branches von vor seiner Einführung (`info/attributes` und eine Kopie im gemeinsamen
+     git-Verzeichnis), nicht aber beim Merge-Knopf auf GitHub. **Merge-Knopf auf GitHub:** Er kennt keinen der Treiber.
+     Textkonflikte in `AustrianLawLean.lean` und `site/module.md` löst man lokal: eine Seite nehmen
+     (`git checkout --theirs -- AustrianLawLean.lean site/module.md`), dann `python3 tools/module_erzeugen.py`, `git add`,
+     committen. **Rebase und Cherry-pick:** Dort ist „eigen“ in Markern und
+     Meldungen der Zielzweig (beim Rebase eines Paket-Branches also main) und „andere“ der übertragene Commit.
    * **`tools/mutiere.py <Modul.lean> …`** ist der gemeinsame Mutationstest für Pakete und Reviews: feste Mutationsarten (Zahl ±1, Vergleich,
      Verknüpfung, Negation, Wertung, Konstruktor, Option, Zweige, Datum ±1 Tag/Jahr, Argumente tauschen, Funktion gleicher Signatur bzw.
      `Datum.lt`/`le` tauschen, Listenelement weglassen) in Definitionen. Musterfälle und Beispieldaten (`muster*`, `beispiel*`) werden
@@ -302,10 +404,10 @@ prüfbar und aussagekräftig** ist:
    „Fehler“ mit `site/fehler/*.md`, Prüfungsseiten unter „Ausprobieren“, Grundrechte je Katalog). **Listen und Tabellen** werden nicht nach
    Länge zerlegt (eine lange Liste ist besser zu finden als Teile); getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz,
    Thema), z. B. `gesetze/alle.html`, `spannungen.html`, die Modultabellen unter `inhalt/`. Inhalt wird **nie** weggelassen, nur damit eine
-   Seite klein bleibt. `verify/check_seitengroesse.sh` baut die Webseite (wie `verify/check_links.sh`) und misst jede HTML-Datei (ohne
-   `docs/` und `leanviz/`; in `lean.yml` und `docs.yml` den Bau mit Astro, `web/dist`): ab 100 KB ein **Hinweis**, ein **Fehler** erst ab 1 MB
-   (Sicherheitsnetz gegen Ausreißer wie versehentlich eingebettete Daten; `karte.html` aus `site/build.py` hat die Daten der Karte
-   eingebettet, `EIGENE_GRENZE` in `verify/check_seitengroesse.py`; mit Astro lädt sie die Daten nach). Die frühere Ratsche (Ausnahmeliste `verify/seitengroesse.json`, große Seiten durften nur schrumpfen)
+   Seite klein bleibt. `verify/check_seitengroesse.sh` baut die Webseite mit Astro (wie `verify/check_links.sh`) und misst jede HTML-Datei
+   in `web/dist` (ohne `docs/` und `leanviz/`; so auch in `lean.yml` und `docs.yml`): ab 100 KB ein **Hinweis**, ein **Fehler** erst ab 1 MB
+   (Sicherheitsnetz gegen Ausreißer wie versehentlich eingebettete Daten; eigene Grenzen nur mit Grund in `EIGENE_GRENZE` von
+   `verify/check_seitengroesse.py`, derzeit keine: `karte.html` lädt ihre Daten nach). Die frühere Ratsche (Ausnahmeliste `verify/seitengroesse.json`, große Seiten durften nur schrumpfen)
    ist abgeschafft. **Gewollt groß:** `pruefungen/mietvertragscheck.html` und `pruefungen/arbeitsvertragscheck.html` (volle Beispiele, #922).
    **Plan-Seite:** `plan.html` ist seit 14. 12. 2026 eine kurze Übersicht aus `site/plan.md` (Ziel, Stand, Schwerpunkte, Verweis auf den
    Issue-Tracker), ohne Namen und ohne Sitzungsprotokoll; die ausführliche Arbeitsdatei `PLAN.md` bleibt im Repository, steht aber nicht auf
@@ -314,10 +416,12 @@ prüfbar und aussagekräftig** ist:
    **3c. Aufbau und Gestaltung der Webseite (seit 14. 12. 2026, Haralds Vorgaben):**
    * **Menü:** `MENUE` in `site/build.py` ist die einzige Quelle für das Menü im Kopf und die Übersicht der Startseite. Jede Hauptseite steht
      dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
+     Ein Eintrag kann als vierten Teil ein Untermenü (dritte Ebene) tragen; es klappt im Kopf seitlich auf, mobil per Knopf, und fehlt auf der
+     Startseite. „Kleine Vorschriften“ bezieht seines aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), nicht von Hand.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
-   * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `web/src/scripts/tabelle.ts` (im alten Bau `site/seite.js`;
-     als Komponente `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
+   * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `web/src/scripts/tabelle.ts` (als Komponente
+     `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
      mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
      `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/alle.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
@@ -367,7 +471,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
-   (stand.json, Importe, Tabelle der Module in `site/module.md`; für Pakete aus Zweigen die Übergabedateien in `uebergaben/`, 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
+   (Stand in `stand/`, Tabellenzeilen in die Modulköpfe, dann `AustrianLawLean.lean` und `site/module.md` erzeugt; 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
    (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und
@@ -460,7 +564,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 11a. **Karte „Wie weit ist das Projekt?“** (seit 9. 12. 2026): `site/umfang.json` ist die Zählung der geltenden RIS-Dokumente je
    Gesetz (`python3 tools/ris_umfang.py zaehlen`, rund 2700 Abfragen, 15 bis 30 Minuten, dann `aggregieren`; nur gelegentlich
    erneuern, etwa zu jedem Release). Die Zeichnung (`site/umfang.svg` für das README, die interaktive Seite
-   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand.json`; nach größeren Ergänzungen
+   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand/`; nach größeren Ergänzungen
    `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
 11. **Papers** (seit 6. 12. 2026). Zwei Arten, LaTeX (KOMA `scrartcl`, Libertinus); der technische Bericht erscheint seit
    11. 12. 2026 **nur auf Englisch** (Haralds Vorgabe: internationales Publikum, die deutsche Fassung ist entfallen;
@@ -493,7 +597,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    buchstabiert (Person A, Person B; Kläger 1, Kläger 2), auch wenn ein Name in einer Quelle steht. In
    Praxisfällen auch keine erfundenen Namen, damit niemand sie für die echten Parteien hält. Erfundene
    Namen in den ausgedachten Fällen (`Faelle/`) sind keine Privatpersonen. Ebenso wenig Behörden, Gerichte,
-   Gesetzgeber und Autoren zitierter Literatur.
+   Gesetzgeber und Autoren zitierter Literatur. Auch öffentliche GitHub-Konten von Beitragenden (Hall of Fame,
+   Aufgabenliste, Berichte, Korrekturen) fallen nicht unter diese Regel; sie betrifft Beteiligte von Gerichts- und
+   Verwaltungsverfahren.
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
@@ -539,9 +645,10 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
 * 2026-12-04 (AP 20): RIS-HTML (von `tools/zitate.py` gelesen) und API-Text (`tools/ris.py`) weichen
   manchmal ab, etwa in WiEReG § 2 „natürliche“ gegenüber „natürlichen Personen“. `zitate.py` sollte
   beide Fassungen versuchen oder den API-Text verwenden.
-* 2026-12-04: `tools/zitate.py` prüft bisher nur Normtexte (NOR…, L??…). Zitate aus Urteilen und
-  Rechtssätzen (RS…, ECLI) ergeben Fehlalarme. Diese Dokumente sollten ebenfalls geholt und
-  zwischengespeichert werden.
+* 2026-12-04 (Stand 16. 12. 2026): `tools/zitate.py` prüft „…“ gegen Normtexte (NOR…, L??…), Richtlinienregister
+  und im Zwischenspeicher gespeicherte Rechtssatz-/Entscheidungstexte (RS…, ECLI, JJx_…); die Rechtsprechungstexte
+  zählen nur zusätzlich zu einem Normtext in derselben Datei. Fehlt ein genannter Text im Zwischenspeicher, ist die
+  Datei nicht prüfbar (übersprungen und gezählt). Die Form »…« (Rechtsprechung) prüft weiter `tools/hinweise.py`.
 * 2026-12-04: Beim ersten Lauf über die vorhandenen Dateien wurde ein Zitat in
   `FSG/Mindestalter.lean` (§ 19 Abs 1 FSG) nicht im RIS-Text gefunden. Wahrscheinlich ist es eine
   ältere Fassung; das ist zu prüfen.

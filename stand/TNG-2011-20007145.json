@@ -1,0 +1,232 @@
+{
+  "gesetzesnummer": "20007145",
+  "indizes": [
+    "20/06 Konsumentenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126614",
+      "hash": "sha256:9e611ade340041f8797c4d6c1f307a918e78869fbbcd4641a7dd5aeee6c053e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126615",
+      "hash": "sha256:6fa981052a46dc2700aa1b8730217671c9f021ea9fa8cc0b7fb3edf8a8b73308",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 5 gekürzt, Abs 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40182075",
+      "hash": "sha256:e7d3d73a2c487576214e2a9e3af0cee48a1c568dcfb88151ec4273bcac0afebe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126621",
+      "hash": "sha256:bb559fc13f8d704a2a2101c4337117ed91775e9c42c602fbd6421a05d0a7f6d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40126622",
+      "hash": "sha256:cac40f2b9be6f343dd40c95206a428fbde81dad358da543bed788869fc4df1b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40126623",
+      "hash": "sha256:3316950f3e8906e8fea84eb641764aab0c045bcd42710e3bc12a510c446535b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40126624",
+      "hash": "sha256:926c01236ea8aa8e69b75c7eaa31fb0c3c9a682a07ec5344c2ccbace68a0b3f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40126625",
+      "hash": "sha256:80f7191d7816958ddefbdcd4fc8e77c2ae8f8fadbc14cdb1378afe0465daa408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40126626",
+      "hash": "sha256:a5f4c7b8f9bdfa165ad186aa9a9bc1ddf576773f074010c2c814eb52e5947a99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40126627",
+      "hash": "sha256:7fbea28926754f1ffbc93ab97da3d6554cd4a9ce11fcaea9aa7da7f6be2f939e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40126628",
+      "hash": "sha256:ce33ee6cceac5b0b7cde89f40f443b31a6a9bd8916b42b8276df00235761b5b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40126629",
+      "hash": "sha256:f42f259527c22268e39255b5c7a0346f00feaa0f4a3cf2b0b3be37d894daaad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40126631",
+      "hash": "sha256:deddac721fdaf026d414e1f3042a2c59becbd236c38b7c388c0f5ad3cf9aa465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40182076",
+      "hash": "sha256:3cc741f0aa93257080b5f509f99b35fd5f05ba270bcec202b61c7a7c492f5716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40126634",
+      "hash": "sha256:58202b79626ad1d8e61de2a637f01cf5689780dcfe6951e29f18e1c84975dc3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ],
+      "notiz": "gekürzt"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TNG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ],
+      "notiz": "RS0115410 (6Ob104/01i), RS0111258 (8Ob286/98m)"
+    }
+  ]
+}

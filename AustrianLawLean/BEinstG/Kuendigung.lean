@@ -182,6 +182,8 @@ entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 BEinstG (Zustimmung des Behindertenausschusses, Wartezeit von vier Jahren), OGH RS0052626, RS0129631 | `ohne_zustimmung_nie_wirksam`, `schutz_monoton_in_dauer`, `nach_vier_jahren_geschuetzt`, `gesetzliche_frist_nie_unter_vier_wochen`
+
 namespace AustrianLawLean.BEinstG.Kuendigung
 
 open AngG.Arbeitsvertrag

@@ -78,6 +78,8 @@ Parameter der Lage (`aufgehoben`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 76, 77 UG, § 66 Abs 4, § 68 Abs 1 Z 3 UG | `grundregel_vier_antritte`, `letzte_pruefung_ein_antritt_mehr`, `antritte_nur_an_derselben_universitaet`, `kommission_nach_zahl`
+
 namespace AustrianLawLean.UG.Pruefungen
 
 /-! ## Zulässige Antritte -/

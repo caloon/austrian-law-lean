@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001130",
+  "indizes": [
+    "20 Förderungs- und Fondswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Festsetzung der Höhe des Wohnbauförderungsbeitrags",
+      "gesetzesnummer": "20001130",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40020354",
+      "hash": "sha256:42ae29867e186b90aa1c8e78904895a8a98412282363db4c9339e202b66be550",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Tarif 0,5 Prozent"
+    }
+  ]
+}

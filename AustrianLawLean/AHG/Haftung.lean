@@ -234,6 +234,8 @@ Ergebnis an einer offenen Wertung, liefert `pruefe` den eigenen Offen-Ausgang `r
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 6, 8, 9 AHG, OGH RS0108081, RS0026901, RS0043435, RS0027565, RS0052920, RS0114221, RS0111778, RS0134228, RS0022989, RS0124590, RS0049948 | `rettungspflicht_verletzt`, `ergreifen_nie_schlechter`, `organ_nie_klagbar`, `regress_nur_ab_grob`, `rechtskraft_haelt_verjaehrung_offen`, `rettungspflichtBefreit_bestimmt_bleibt`, `vermeidbar_bestimmt_bleibt`, `AHG.Haftung.pruefe_bestimmt_bleibt`, `rettungspflicht_offen_nie_haftet_oder_verletzt` (verbleibende `Bool`-Voreinstellungen: `AHG.Haftung.Sachverhalt.ausHoechstgerichtlichemErkenntnis` `false` = permissiv für den Geschädigten; `AHG.Haftung.Verjaehrung.zehnJahre` `false` = zehnjährige Frist nicht angenommen)
+
 namespace AustrianLawLean.AHG.Haftung
 
 open AustrianLawLean.ABGB.Schadenersatz

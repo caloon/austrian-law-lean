@@ -1,0 +1,84 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000167",
+  "indizes": [
+    "93 Grundstücksordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40004061",
+      "hash": "sha256:59c575f147a3fcf32f06f5a404a4cd20a9e2657d44d4b48593f238fb4ccb8a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "lit a (Geltungsbereich)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40004066",
+      "hash": "sha256:6f41f92bce193ea1f2ae6acca0df4896bc53a6b7d82a2a4b68a8ca565f6d6ecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Auszug, nicht ausgewertet)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015102",
+      "hash": "sha256:46d836a2cd6f468f704b1569b14f70746a223886b1a55b65baf6afdb23132d69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 lit a bis d, Abs 2 lit a, b, c, j (Auszug), Abs 3"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40007466",
+      "hash": "sha256:f1e8fa4357880a28d39a35ea5fda9503ba820f2354a1175f23005f78a36ca1ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 lit a, b, c, k (Auszug)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40016619",
+      "hash": "sha256:cb077f5ec5380ba1d68371fec0a68710e19dde717a09149e1a3689b0209ce776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Begriff, nur erwähnt; Grundstücksbegriff als Eingabe)"
+    }
+  ]
+}

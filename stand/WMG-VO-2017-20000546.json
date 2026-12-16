@@ -1,0 +1,35 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000546",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG-VO 2017",
+      "land": "Wien",
+      "gesetzesnummer": "20000546",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40011861",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2017 (Abs 1 bis 4); Verordnung Bedarfsorientierte Mindestsicherung in Wien (WMG-VO 2017), LGBl. Nr. 32/2017",
+      "ausser_kraft": "2017-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2017",
+      "land": "Wien",
+      "gesetzesnummer": "20000546",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40011867",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf der Verordnung: Kundmachung 10.10.2017, in Kraft 1.1.2017"
+    }
+  ]
+}

@@ -70,6 +70,8 @@ ORF-G § 31 Abs 19 (`NOR40277103`); Bgld. KFBG 2024 §§ 1 bis 3 (`LBG40026007`,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.6: Die WG in Eisenstadt und der ORF-Beitrag (MeldeG, ORFBeitrG, Bgld. KFBG) | `wg_zahlt_einmal`, `wg_befreit`, `wg_wohnaufwand`, `walter_betrieb`
+
 namespace AustrianLawLean.Faelle.OrfBeitragWG
 
 open MeldeG.Meldepflicht ORFBeitrG BgldKFBG Rundfunkabgabe Grundlagen

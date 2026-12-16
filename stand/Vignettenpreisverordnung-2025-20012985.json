@@ -1,0 +1,78 @@
+{
+  "gesetzesnummer": "20012985",
+  "indizes": [
+    "96/02 Sonstiges Straßenbau"
+  ],
+  "normen": [
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272304",
+      "hash": "sha256:9495cb991d4e442ea6eed6dc2ed33ecee265f3ac005dcc3b7866d545f9646817",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40272305",
+      "hash": "sha256:27177099450325d7069d90b1d8b3112bb55a28b1bc3f2c3a9de2cf43c47155f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40272306",
+      "hash": "sha256:dd033b5989e187dedcbef73231143203daaf779c769576cf9af1e811712da3c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40272307",
+      "hash": "sha256:692bcb4d8774f7e04a71d5553c67f453c4bbfb93a9ed5316226238e731fdcfc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40272309",
+      "hash": "sha256:c62b22bfea178a43525afa39a5434e7f772dfff0710a1bcb0618ff428ae4f6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ],
+      "notiz": "Abs 1 bis 3: Formel „ab dem 1. Dezember 2025 … berechtigen“, Inkrafttreten, Außerkrafttreten der Verordnung 2024"
+    }
+  ]
+}

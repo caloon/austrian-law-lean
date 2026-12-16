@@ -1,0 +1,52 @@
+{
+  "gesetzesnummer": "10008554",
+  "indizes": [
+    "60/01 Arbeitsvertragsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40220757",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Grundsatzbestimmung, Fassung 23.10.2019 bis 31.12.2019; nur Abs 17 Z 2 zitiert (Übergang Abfertigung alt, Issue #174); LAG 1984 durch LAG 2021 abgelöst",
+      "ausser_kraft": "2019-12-31"
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40212567",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 16.1.2019 bis 31.12.2019; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, Normgeschichte zu § 111 Abs 3 LAG 2021, Issue #175)",
+      "ausser_kraft": "2019-12-31"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LAG 1984 §34 Abs 2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ],
+      "notiz": "RS0066136 (OGH 4Ob36/81): Entgelt bis zur ordnungsgemäßen Kündigung als pauschalierter Schadenersatz; Vorgänger von § 110 LAG 2021; § 107 und § 109: 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 1984 §31 Abs 1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "RS0028953 (OGH 9ObA309/89): Lehrzeit bei Abfertigung zu berücksichtigen; Vorgängerrecht, nicht modelliert; § 111: 0 Treffer"
+    }
+  ]
+}

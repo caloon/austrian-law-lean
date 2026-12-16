@@ -26,6 +26,8 @@ Verteidigungsrechte), Art 1 des 7. ZP (Rechte vor der Ausweisung) und andere. Si
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Katalog von Garantien als Kleene-Prüfung (`Pruefung`: gewahrt, verletzt, offen; ein feststehender Mangel schlägt Offen; Offen ist nie gewahrt), Hilfsmodul für Art 6, Art 13 und die Protokolle | `mangel_none_iff`, `gewahrt_iff`, `leer_gewahrt`, `mangel_geht_vor_offen`, `offen_nie_gewahrt`
+
 namespace AustrianLawLean.EMRK.Garantien
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -1,0 +1,20 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000345",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Verwaltungsabgabenverordnung",
+      "gesetzesnummer": "20000345",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045404",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

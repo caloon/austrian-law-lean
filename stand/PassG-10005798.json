@@ -1,0 +1,209 @@
+{
+  "gesetzesnummer": "10005798",
+  "indizes": [
+    "41/02 Staatsbürgerschaft, Pass- und Melderecht, Fremdenrecht, Asylrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40076252",
+      "hash": "sha256:63a5a3b9f6ee0705cbe2224979803221c5f154a71f674b749e62169d9e6a9a99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40104174",
+      "hash": "sha256:efc5e4037f811a3367f6487af2b016b8e7a06276c118e8e261fb8ba66f45a3d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 3 zitiert"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40076269",
+      "hash": "sha256:e74f205a83b9faf0538a5d34859e6b7a9aac12e75bcc29d86d8928fc21429989",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40105904",
+      "hash": "sha256:465f18b3705dc5ca50dc358f5ce2d64d6a33aaf67662ef70cc8afcbe83f1daa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40076273",
+      "hash": "sha256:786976a57c6440ea9564105434ba388437be3d78d7235c023bd930ea2eb3ff99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40104177",
+      "hash": "sha256:2f1ec72b2cfa6da69d28134479e35f01c555e19ec0b91f901e6fcae20f1e6bea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40076275",
+      "hash": "sha256:16ed3e73c4c06e9a05e2aa98dcd148afb4f55b3d9abcb9388da73ca0571b1d1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40235253",
+      "hash": "sha256:218378faa7919bfbadc0d862611fa0dc3500a04e0b63fec55735b3563c8af202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40140383",
+      "hash": "sha256:9e6b7b8b65493aa6a52d95af57ee84b8578d413914a8b569dbae43176307a734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40202664",
+      "hash": "sha256:190c5398a22b5862f9f776266d9129bc6028656c527650ac5ac2f50d120a77d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3, Abs 2"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40202665",
+      "hash": "sha256:8f41d49230a81bdc7dc06896128b99a968b5aaee628ba81abb85f75f6307272b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40235254",
+      "hash": "sha256:cdbbec8c83b6ff48073b16df3db5874b8e866f07fc47eb5afea75d49042da222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PassG §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2026010124_20261105L07@2026-12-09",
+        "JWR_2026010124_20261105L08@2026-12-09"
+      ],
+      "norm": "PassG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PassG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Reisedokumente.lean"
+      ]
+    }
+  ]
+}

@@ -159,6 +159,8 @@ der Gesellschafterbestand vor dem 1. Juli 2025 ist nach § 18 Abs 2w unbeachtlic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 3 bis 5, § 4 Abs 3 und 4, § 7 Abs 1 Z 2 lit c, § 9 Z 3 GrEStG (Share Deal, 75 Prozent seit 1. 7. 2025), VwGH Ra 2021/16/0082, Ro 2022/16/0023 | `schwelle_gesenkt`, `achtzig_prozent_loest_aus`, `stueckweise_innerhalb_sieben_jahre`, `kette_multipliziert`, `familienausnahme_nie_teurer`
+
 namespace AustrianLawLean.GrEStG.Anteile
 
 /-! ## Schwellen und Fristen -/

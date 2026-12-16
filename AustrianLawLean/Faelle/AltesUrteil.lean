@@ -67,6 +67,8 @@ Tilgungsgesetz 1972 §§ 1 (`NOR40270719`), 2 (`NOR12029049`), 3 (`NOR40270720`)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.11: Tilgung, Auskunft, Gewerbe | `anton_einzeln_und_gemeinsam`, `variante_31_tage`, `anton_gewerbe`, `anton_auskunft`
+
 namespace AustrianLawLean.Faelle.AltesUrteil
 
 open TilgG Tilgungsfrist Auskunft

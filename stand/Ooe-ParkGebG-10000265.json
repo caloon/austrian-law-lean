@@ -1,0 +1,61 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000265",
+  "indizes": [
+    "43 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. ParkGebG",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40018968",
+      "hash": "sha256:0869eb080ab51e0919e33eb499c27f63262e1ff4a9d6eae5161b4e64bbf201f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ParkGebG",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40018970",
+      "hash": "sha256:c2337310caf6ed3c3cd63cf8c44bc136d51a016ceca30646c9ea50e40c98e7d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ParkGebG",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40025115",
+      "hash": "sha256:43b2d562f12f0274265869b850dd15589902d36eb13cbd35297a3aa90223ea00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. ParkGebG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ]
+    }
+  ]
+}

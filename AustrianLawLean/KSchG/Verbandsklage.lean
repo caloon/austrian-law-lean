@@ -121,6 +121,8 @@ war, prüft `klageberechtigt`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28, 28a, 29, 30 KSchG (Unterlassungsanspruch, Wegfall der Gefahr, Ausfolgung der Bedingungen, Katalog, Klageberechtigung), OGH RS0111637, RS0128187, RS0124304, RS0037660, RS0121943, RS0131383, RS0127686 | `nicht_vollstaendig_besteht_fort`, `ersatzklauseln_nicht_sinngleich`, `ohne_abmahnung_nie_entfallen`, `praxis_unerheblich`, `ausfolgefrist_grenzfall`, `ausserhalb_katalog_nein`, `ohne_nachweis_nie_ja`
+
 namespace AustrianLawLean.KSchG.Verbandsklage
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

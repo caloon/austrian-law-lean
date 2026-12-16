@@ -1,17 +1,35 @@
 ---
-// gesetze/alle.html: alle Gesetze im Modell, sortier- und filterbar (site/seite.js, AGENTS.md 3c).
+// gesetze/alle.html: Übersicht der Gesetze nach amtlichen Sachgebieten (RIS-Index, Issue #1122) und Gruppen kleiner Gesetze.
 import { getEntry } from 'astro:content';
 import Seite from '../../layouts/Seite.astro';
-import GesetzeTabelle from '../../components/GesetzeTabelle.astro';
-import { anker } from '../../lib/zahlen';
+import { anker, eineStelle, farbe, prozent, zahl } from '../../lib/zahlen';
 import { ziel } from '../../lib/ziel';
 
 const alle = (await getEntry('gesetzeAlle', 'alle'))!.data;
 const titel = 'Alle Gesetze im Modell';
+const anteil = (x: number, n: number) => (n ? x / n : 0);
+const gesamtX = alle.sachgebiete.reduce((s, sg) => s + sg.x, 0);
+const gesamtN = alle.sachgebiete.reduce((s, sg) => s + sg.n, 0);
 ---
 <Seite titel={titel} aktuell="gesetze.html">
 <p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a></p>
 <h1 id={anker(titel)}>{titel}</h1>
-<p>{alle.zeilen.length} Gesetze, nach der Zahl der erfassten Dokumente geordnet. Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. Nicht mitgezählt sind {alle.ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften (wie auf der <a href={ziel('karte.html')}>Karte</a>).</p>
-<GesetzeTabelle zeilen={alle.zeilen} sortierbar />
+<p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
+<p>{zahl(alle.zeilen.length)} Gesetze ({zahl(gesamtX)} von {zahl(gesamtN)} Dokumenten erfasst, {prozent(gesamtX, gesamtN)}), nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik geordnet. Jede Bundesnorm trägt im RIS einen Index (erste Ziffer 1x–9x, zweistellige Gruppe als zweite Ebene). Die neun Bundesländer führen jeweils eigene Index-Systematiken, die sich nicht 1:1 auf die Bundessystematik abbilden lassen; Landesrecht steht daher ohne Raten je Bundesland auf einer eigenen Seite („Landesrecht Wien“ usw. in der Tabelle unten); Bundesnormen ohne Index stehen unter „Ohne Zuordnung“. Nicht mitgezählt sind {alle.ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften (wie auf der <a href={ziel('karte.html')}>Karte</a>). Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href={alle.systematik.quelle}>Index des Bundesrechts</a> des RIS (abgerufen am {alle.systematik.abgerufen}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.</p>
+
+<h2 id="sachgebiete">Sachgebiete (RIS-Index)</h2>
+<div class="table-wrap"><table class="gesetze"><thead><tr><th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th></tr></thead><tbody>{alle.sachgebiete.map((sg) => {
+  const a = anteil(sg.x, sg.n);
+  return <tr>
+    <td><a href={ziel(sg.pfad)}>{sg.name}</a></td>
+    <td>{sg.code}</td>
+    <td class="zahl" data-wert={sg.anzahl}>{zahl(sg.anzahl)}</td>
+    <td class="zahl" data-wert={sg.x}>{zahl(sg.x)} von {zahl(sg.n)}</td>
+    <td class="zahl anteil" data-wert={(100 * a).toFixed(3)} style={a ? `--a:${eineStelle(100 * a)}%;--f:${farbe(a)}` : undefined}>{prozent(sg.x, sg.n)}</td>
+  </tr>;
+})}</tbody></table></div>
+
+<h2 id="gruppen-kleiner-gesetze">Gruppen kleiner Gesetze und Verordnungen</h2>
+<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer eigenen Seite (<a href={ziel('gesetze/gruppen.html')}>alle Gruppen</a>); ist eines davon im Modell, steht es auch im jeweiligen Sachgebiet:</p>
+<ul class="gruppen-liste">{alle.gruppen.map((g) => <li><a href={ziel(g.href)}>{g.name}</a>: {zahl(g.n)} {g.einheit}, {zahl(g.dokumente)} Dokumente</li>)}</ul>
 </Seite>

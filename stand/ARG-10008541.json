@@ -1,0 +1,113 @@
+{
+  "gesetzesnummer": "10008541",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40090346",
+      "hash": "sha256:11a62e13f38792f99e2c6be5254ae10914c002b704e24c81ded29d062b615513",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12099991",
+      "hash": "sha256:49a6a3fe11391bfa546e3c31248e0ca2de68bb454d25fa2adc1c53a94b70e69c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12099993",
+      "hash": "sha256:5bde1928efa9e414d44031fed9e4a1e156388986cc8c2d2cda30b8934e7c166d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40213419",
+      "hash": "sha256:c059fb92053bb93b790c42feea0403fcd084c83a3d25344da350ee572fb308f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40243257",
+      "hash": "sha256:84586f555a9bea15c90933647fe0a32c81352b68567ec9bc240cad9ebcbe2a3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40243262",
+      "hash": "sha256:1bf47356279ffce9eab3a426c9f2a054551660648f4dbbb8706b8816ee781dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "nur Abs 1 (Auszug) zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ARG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ARG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ARG/Feiertage.lean"
+      ]
+    }
+  ]
+}

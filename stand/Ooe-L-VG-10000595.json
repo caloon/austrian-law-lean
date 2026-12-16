@@ -1,0 +1,145 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000595",
+  "indizes": [
+    "00 Landesverfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "18",
+      "dokumentnummer": "LOO12008784",
+      "hash": "sha256:01bfafe6b7b01cb03a23b050b99e53b79e8a50f077d12d9273926815e4a6dc2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "20",
+      "dokumentnummer": "LOO12008786",
+      "hash": "sha256:ac9478b1999d24f1b117b4c08f10fbaddf1112cca81201069b72af990c3f5ce1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "21",
+      "dokumentnummer": "LOO12008787",
+      "hash": "sha256:b58594f09a76fe9d0137df19cde2351a43b0616131821a668797ae3551041f69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "43",
+      "dokumentnummer": "LOO12008810",
+      "hash": "sha256:c844c57feda57a57f096f065e2378bcaa15102bc69c8df25a9ba479c9829d0c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "35a",
+      "dokumentnummer": "LOO12009767",
+      "hash": "sha256:70b753a87a70549357c0319339377263f6593eb42fad39f46749c223c16f54b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Untersuchungsausschuss (geltend seit 1. 1. 2000)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "60",
+      "dokumentnummer": "LOO40013489",
+      "hash": "sha256:c5419ff4bf38c1b0fd91905aa0e98c843d3380d7c4f258f1edc192f5fd623a39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 16. 2. 2013)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "42",
+      "dokumentnummer": "LOO40013495",
+      "hash": "sha256:bba169220542755f8af6af7f2a7dad3d2de9115db239b7b396ea2e0d10181a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LOO40013592",
+      "hash": "sha256:3e3fa9f6e3d60687555ab23435a188f7a0c2ada47d2e353e452fff410b78b15e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 30. 3. 2013)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "59",
+      "dokumentnummer": "LOO40016970",
+      "hash": "sha256:6964e3347a5be8abc46ee32f4f9bf8d636981e28e604640d4b68571924f136ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 23. 10. 2015) – Art 59 Abs 3 (Initiative 2 %) und Abs 5, 6 (Befragung ab 4 %)"
+    }
+  ]
+}

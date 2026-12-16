@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000032",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Salzburger Landwirtschaftskammergesetz 2000",
+      "gesetzesnummer": "20000032",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40028412",
+      "hash": "sha256:63e363efa54e03c3b05d353c0b20d6351774069712eef800413d9c00b8022e4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Kammerumlage, Grundbetrag und Hebesatz ohne gesetzliche Zahl"
+    }
+  ]
+}

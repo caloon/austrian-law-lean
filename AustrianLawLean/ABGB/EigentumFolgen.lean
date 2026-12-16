@@ -54,6 +54,8 @@ Der tatsächliche Besitz nach der Verbücherung (RWZ0000236) und der Besitzerwer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 441, 443, 444 ABGB, OGH RS0110726, RS0016618, RS0011273 | `angemerkte_last_geht_ueber`, `nicht_angemerkte_last_keine_aussage`, `persoenlicher_anspruch_geht_nie_ueber`, `lesarten_444_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.EigentumFolgen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

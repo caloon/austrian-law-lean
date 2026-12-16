@@ -1,0 +1,298 @@
+{
+  "gesetzesnummer": "20002090",
+  "indizes": [
+    "96/02 Sonstiges Straßenbau"
+  ],
+  "normen": [
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40033297",
+      "hash": "sha256:f6419038dcf54f6ebe89a2e937019f065b443f8a15c9ae676a4f2e8b851c9b16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40180763",
+      "hash": "sha256:6cde07135b57496a00bae6e6cdadf9f9cfde8f72215ce2a62039dbdfdb0fbb1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40256514",
+      "hash": "sha256:17a74bc9f6eb6b1bbc9f1958dfde17df18bb4ae533cd530d1bee4ec4e3c52e93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40272737",
+      "hash": "sha256:e60ca3371c4ec8e24df530fbdb5ce1856744903b997639939af5874f25f58753",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40256520",
+      "hash": "sha256:00b3a619b27a4afc6aaf6c7bc2f3ba6d00ab9b7ebecfcf27fdb711462aff82d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40272738",
+      "hash": "sha256:62a4f8f3a939e4177c5cf1891193a4a7286e88148d7fb66152911d9c74e9e1aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40272739",
+      "hash": "sha256:9a8860b4e46cab64a64cb8be0739b5664cab91c63223eb87048153f6a51df09b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40272740",
+      "hash": "sha256:25f1c83fc14d395d7977c51004ccb988b031d9dcb51e97779d2bbb73e38ae02f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40272742",
+      "hash": "sha256:0bdf64331e06f24ce46e84b6ae96e024b08c04a81739252f83aa63695b4a86aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "Abfrage mit Datum 2027-01-01: dieselbe Fassung"
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40256531",
+      "hash": "sha256:1b61e5c2432d1880e07e2895f735f55c3e00a8a33cc873d9059d3ded1019d35a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40152055",
+      "hash": "sha256:117ba43da0e6778af75cb34dd7fb8d8fa44039eb4840921f9f59cdb87d7281bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautprellerei.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40033318",
+      "hash": "sha256:822dc234ca663db3027954f92d5a53c412c3111d0f6b68c5bf6da152d8c3b3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40256533",
+      "hash": "sha256:46efc37e1f4c3c14700aca18cfde9ff3e2cc440849bbe78b1adcba882da8a7a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/Mautprellerei.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40033298",
+      "hash": "sha256:497692d828386dda51887150a839c30f3f30b708d6da62ffa8dcd5e20fec483e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40033299",
+      "hash": "sha256:194d0cb90c40eb76b24ecb3410850a747bf82fb0cf71ce56716db6d729895c8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40272741",
+      "hash": "sha256:8e5e2d08de5ef03878afa7650e88e310d40ce9b10da85532873aa2bb6d066319",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ],
+      "notiz": "Mautordnung"
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40272746",
+      "hash": "sha256:6d3193bad36a7edfbb0a16c0380929e6b576603564a5a7689c4c5f1f03453902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautprellerei.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    }
+  ]
+}

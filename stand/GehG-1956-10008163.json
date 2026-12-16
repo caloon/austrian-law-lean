@@ -1,0 +1,201 @@
+{
+  "gesetzesnummer": "10008163",
+  "indizes": [
+    "63/02 Gehaltsgesetz 1956"
+  ],
+  "normen": [
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40172388",
+      "hash": "sha256:0de54809e0866a52ed463fb9bd192807339d2971f76087442261d6b7628baf66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean",
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 1 bis 4: Monatsbezug, Sonderzahlung, Referenzbetrag"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40213828",
+      "hash": "sha256:fa3e30484a2cba63c98219b292975261a2b5c89a6a2af683c8233a1cb672d0e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ],
+      "notiz": "Kinderzuschuss"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40145383",
+      "hash": "sha256:426b22643dc8cf38e5a01a65950812309ee40e16402e2d917c9812a155b41dea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Anfall und Wirksamkeit, Auszahlung"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40266953",
+      "hash": "sha256:55805d430e2b8ef1f86e7189d9f4c3b1b82237419371fb59090bc11b07e3744e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Auszahlung, Teilbeschäftigung, Rundung"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40206466",
+      "hash": "sha256:1687f2d101dad69abb12ac8075ad1b3f1d871919dd437a54153366e136743204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Vorrückung (Abs 1 und 2)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40172392",
+      "hash": "sha256:19790063377a8fc3147554579c4ca019c7a6ad5305322fad863ee626c1cd3960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean"
+      ],
+      "notiz": "Hemmung der Vorrückung"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40265630",
+      "hash": "sha256:aaafa077aac88d6398cd277c8a89898e7ec5c2590874958f1a251926e7b94f99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean"
+      ],
+      "notiz": "Besoldungsdienstalter, Anrechnung von Vordienstzeiten"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "12e",
+      "dokumentnummer": "NOR40274313",
+      "hash": "sha256:3a1cedbfc74f25ebba096dc091f369aa1f20ec3e064c3ce32aedda00f38cd306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ],
+      "notiz": "in Kraft seit 1. Jänner 2026"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40103624",
+      "hash": "sha256:3a05bd8f2c6d6fe7d2226b7eb2e03e4e8eeb03855dc683102dd88668b8c3dcf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ],
+      "notiz": "Ersatz zu Unrecht empfangener Leistungen"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40274359",
+      "hash": "sha256:c9493f96f9f4aebae3f022133c40a17ea40e41929ada8144a5709dc58a64ee85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Gehaltsansätze Allgemeiner Verwaltungsdienst, Fassung seit 1. Juli 2026"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40274360",
+      "hash": "sha256:c45a86ea8a8c62ece01b2c08d7cae5d8cbda9540c5463210df434b85cb7d1d01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Dienstalterszulage, Fassung seit 1. Juli 2026"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JWR_2023120095_20261022L03@2026-12-09",
+        "JWR_2026120034_20261117L01@2026-12-09",
+        "JWR_2026120034_20261117L02@2026-12-09"
+      ],
+      "norm": "GehG 1956 §13a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2023120095_20261022L06@2026-12-09"
+      ],
+      "norm": "GehG 1956 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GehG 1956 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean"
+      ]
+    }
+  ]
+}

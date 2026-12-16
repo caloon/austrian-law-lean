@@ -1,0 +1,66 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000697",
+  "indizes": [
+    "35 Landesabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40018501",
+      "hash": "sha256:4ec21f199c0911c1adfb411515ce4502d08298fb62541b9a150d946a02a012f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40018502",
+      "hash": "sha256:1dd9a6090a5281dbe49d2adbae33e566f6acbfe1297e49880bb2f30969956c58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40018503",
+      "hash": "sha256:9f2181c926d1c1459843ce20f7e92a4b1cd63777323d87a05576977be3d4aec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40018504",
+      "hash": "sha256:6c65bda5f2f1e428c3b83d426880c1bcbf46e55a77ae0ea1a04cc7903bb7707f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

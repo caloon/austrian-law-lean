@@ -1,0 +1,39 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000024",
+  "indizes": [
+    "9480 Leichenbestattung"
+  ],
+  "normen": [
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40035726",
+      "hash": "sha256:c707fc297e9674e640295b73ab766bfbc7d9d3b3c0066ccc53f21390ebc57b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40000218",
+      "hash": "sha256:1d1d322f4e63a312fa24c36938a2fe727b9ecfa76933b62bbb909470a70fe52a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Angehoerige.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    }
+  ]
+}

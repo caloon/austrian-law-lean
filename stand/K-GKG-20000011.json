@@ -1,0 +1,91 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000011",
+  "indizes": [
+    "64 Kanal und Abfall"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40000131",
+      "hash": "sha256:42177314683f434250f9a396d7c1e4823ce64bb32d32289d5ee2f3bdc6b1bef6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "LKT40019826",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40019833",
+      "hash": "sha256:afbb7b636702e4b9b9a8c1e9b9389074af6fecac0cff64b8adf6f124cd14b224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40019834",
+      "hash": "sha256:fd9d0842b35508c3f5098368f4af353a1fdac2cfcbab8d8b9d75362737078549",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40019836",
+      "hash": "sha256:d60a51025cb143cf5e6bdb3877b03cde55762a1a1b74f07cc2c00b5d6444f6b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40019838",
+      "hash": "sha256:3a664ee7fe15cd06767195ce3c48a845beee390441098f0d0b71b4797927d0a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

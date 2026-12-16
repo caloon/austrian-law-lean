@@ -57,6 +57,8 @@ kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 9, 10, 21a BUAG und Zuschlagsverordnung §§ 1, 2 (Zuschlag, Anwartschaft, Urlaubsentgelt, Urlaubsersatzleistung, Abfindung) | `runde_le`, `fuenf_tage_wie_eine_woche`, `zuschlag_monoton_stundenlohn`, `anwartschaft_hoechstens_zuschlaege`, `urlaubsentgelt_hoechstens_anwartschaft`, `urlaubsentgelt_monoton`, `ersatztage_hoechstens_offen`, `verfallende_ohne_antrag`, `neues_arbeitsverhaeltnis_kuerzt`, `abfindung_sechs_monate`
+
 namespace AustrianLawLean.BUAG.Urlaubsentgelt
 
 /-- Kaufmännisch gerundete Division `zaehler / nenner` (halbe Einheiten werden aufgerundet), für Cent. -/

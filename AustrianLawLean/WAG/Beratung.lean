@@ -42,6 +42,8 @@ Die Angemessenheit selbst (Beurteilung nach den Kenntnissen und Erfahrungen des 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56, 57, 58 WAG 2018 | `beratung_immer_geeignetheit`, `komplexes_instrument_angemessenheit`, `ausnahme_alle_voraussetzungen`, `angemessenheit_warnung`, `umschichtung_analyse`
+
 namespace AustrianLawLean.WAG.Beratung
 
 open AustrianLawLean.WAG.Kundeneinstufung (Einstufung istProfessionell)

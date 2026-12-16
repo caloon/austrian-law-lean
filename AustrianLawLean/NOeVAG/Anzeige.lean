@@ -87,6 +87,8 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 12, 14 NÖ Veranstaltungsgesetz | `zustaendigkeit`, `gemeinde_frist_grenze`, `ueber_3000_nicht_gemeinde`
+
 namespace AustrianLawLean.NOeVAG.Anzeige
 
 /-- Zuständige Stelle für die Anmeldung (§ 4 Abs 1). -/

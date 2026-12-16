@@ -84,6 +84,8 @@ ein Arbeitsunfall oder eine Berufskrankheit vorliegt, ist Eingabe (siehe `ASVG/A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 333 ASVG, OGH RS0085236, RS0031306, RS0085140 | `personenschaden_nur_bei_vorsatz`, `sachschaden_bleibt`, `verkehrsmittel_begrenzt_ohne_vorsatz`
+
 namespace AustrianLawLean.ASVG.Dienstgeberhaftung
 
 open ABGB.Schadenersatz

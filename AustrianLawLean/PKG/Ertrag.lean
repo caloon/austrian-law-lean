@@ -48,6 +48,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §2"` beim OGH (0 Treffer) und b
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 12a, 24 PKG (Zusage, Mindestertragsgarantie, Sicherheits-VRG, Sollwert der Schwankungsrückstellung), VwGH 2009/17/0024 | `kapitalgarantie_unzulaessig`, `garantie_ausschluss_braucht_vereinbarung`, `fehlbetrag_grenze`, `durchrechnung_vergleichswert`, `zuschuss_grenze`, `wechsel_sicherheits_grenze_55`, `termin_sicherheits_grenze`, `rueckwechsel_beispiele`, `sollwert_grenzen`
+
 namespace AustrianLawLean.PKG.Ertrag
 
 open Grundlagen

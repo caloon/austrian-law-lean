@@ -92,6 +92,8 @@ Schüler mit sonderpädagogischem Förderbedarf (zweiter Satz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 21c, 40 Abs 1 und 4, 55 Abs 1 SchOG, VwGH 93/10/0071, 2011/10/0173 | `ohne_grund_keine_ablehnung`, `kein_sprengel_allein_kein_grund`, `ueberfuellung_nur_ohne_sprengel`, `sprengelangehoerig_nie_abzulehnen`, `ablehnung_beispiele`, `mittelschule_ohne_pruefung`, `mittelschule_beispiele`, `ahs_grenze_gut_befriedigend`, `befriedigend_ohne_konferenz`, `befriedigend_mit_konferenz`, `genuegend_auch_mit_konferenz`, `sonderpaed_ohne_8a_normal`, `ohne_abschluss_pruefung`, `ahs_herkunft_unterschied`, `bms_aufnahme_grenze`
+
 namespace AustrianLawLean.SchOG.Zugang
 
 open AustrianLawLean.SchUG.Aufsteigen (Note)

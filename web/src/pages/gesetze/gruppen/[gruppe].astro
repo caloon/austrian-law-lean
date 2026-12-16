@@ -1,0 +1,57 @@
+---
+// Seite je Gruppe kleiner Gesetze (tools/gesetzesgruppen.py, Regeln in site/gesetzesgruppen.json): Beschreibung, Regel, bei
+// räumlichem Bezug die Karte, was sich keinem Ort zuordnen ließ, bei einem Muster in den Titeln eine Grafik (Raster, Leiste oder
+// Balken) und die ganze Liste als sortier- und filterbare Tabelle.
+// Die Liste wird nicht nach Länge geteilt (AGENTS.md 3b).
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Seite from '../../../layouts/Seite.astro';
+import GruppenKarte from '../../../components/GruppenKarte.astro';
+import GruppenGrafik from '../../../components/GruppenGrafik.astro';
+import { anker, zahl } from '../../../lib/zahlen';
+import { ziel } from '../../../lib/ziel';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('gruppen')).map(({ id, data }) => ({ params: { gruppe: id }, props: { g: data } }))
+) satisfies GetStaticPaths;
+
+const { g } = Astro.props;
+const [eine, viele] = g.einheit;
+const wort = (n: number) => `${zahl(n)} ${n === 1 ? eine : viele}`;
+const mitOrt = g.art !== null;
+const notare = g.art === 'notare';
+const strassen = g.art === 'strassen';
+const mehrereKreise = g.kreise.length > 1;
+const mehrereTypen = new Set(g.zeilen.map((z) => z.typ)).size > 1;  // sonst steht der Typ in der Regel
+const ortText = (o: { name: string | null; gemeinde: string | null }) =>
+  o.gemeinde && o.name !== o.gemeinde ? `${o.name} (Gemeinde ${o.gemeinde})` : (o.name ?? '–');
+const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(t)}. ${Number(m)}. ${j}`; };
+---
+<Seite titel={g.name} aktuell="gesetze/gruppen.html" seite={g.pfad}>
+<p class="quelle"><a href={ziel('gesetze/gruppen.html')}>← Alle Gruppen</a> · <a href={ziel('gesetze/alle.html')}>Alle Gesetze im Modell</a></p>
+<h1 id={anker(g.name)}>{g.name}</h1>
+<p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
+<p>{g.beschreibung}</p>
+<p class="kennzahl"><b>{wort(g.n)}</b> mit zusammen {zahl(g.dokumente)} Dokumenten im RIS (geltende Fassung, Stand {datum(g.stand)}){g.im_modell > 0 ? <>, davon {zahl(g.im_modell)} im Modell (sie stehen auch einzeln in ihrem Sachgebiet, siehe die <a href={ziel('gesetze/alle.html')}>Übersicht der Sachgebiete</a>)</> : <>, davon im Modell: 0</>}.</p>
+<p><b>Regel der Gruppe:</b> {g.regel} Jeder Eintrag gehört höchstens einer Gruppe an (<a href="https://github.com/haraldschilly/austrian-law-lean/blob/main/site/gesetzesgruppen.json">site/gesetzesgruppen.json</a>). Die Zahlen auf der <a href={ziel('karte.html')}>Umfangskarte</a> ändern sich durch die Gruppe nicht.</p>
+{g.rechtsgrundlagen.length > 0 && <><p><b>Rechtsgrundlagen</b> (eigene Einträge, nicht Teil der Gruppe):</p>
+<ul>{g.rechtsgrundlagen.map((r) => <li><a class="ris" href={r.href}>{r.titel}</a></li>)}</ul></>}
+{g.karte && <>
+<h2 id="karte">Karte</h2>
+<p class="karte-hinweis"><b>Was die Karte zeigt:</b> {strassen ? <>Sie zählt die Gemeinden, die der Titel einer Verordnung nennt („im Bereich der Gemeinden …“): je Bundesland die {viele}, die eine Gemeinde in diesem Land nennen, und je Gemeinde einen Punkt. Eine Verordnung zählt in jedem Land, dessen Gemeinde sie nennt. Die Karte zeigt <b>nicht den Verlauf der Straßen</b>, nur die genannten Gemeinden, und sagt nicht, ob die Verordnung heute gilt. Wiener Bezirke gibt es hier nicht; „Stadt Wien“ ist der Punkt „Wien“. </> : <>Sie zählt, was {notare ? 'diese Verordnungen errichten, verlegen oder auflassen' : 'diese Einträge nennen'}: je Bundesland die {viele}, die {notare ? 'einen Amtssitz' : 'eine Gemeinde'} in diesem Land im Titel nennen, und je Ort einen Punkt. {notare ? <>Sie ist <b>kein Verzeichnis der heute besetzten Notarstellen</b>: Spätere Aufhebungen, Verlegungen und Besetzungen sind nicht ausgewertet, und aufgehobene Verordnungen fehlen in der geltenden Fassung des RIS. </> : <>Sie zeigt nicht, welche {viele} heute noch gelten oder angewendet werden. </>}</>}Orte stammen nur aus dem Titel; was sich keiner Gemeinde eindeutig zuordnen ließ, steht unter <a href="#nicht-zugeordnet">nicht zugeordnet</a>.{notare ? ' Wiener Bezirke sind auf der Karte ein Punkt „Wien“; die Tabelle nennt den Bezirk.' : ''}</p>
+<GruppenKarte karte={g.karte} einheit={g.einheit} wasOrt={notare ? 'Amtssitz' : 'Gemeinde'} />
+<h2 id="nicht-zugeordnet">Nicht zugeordnet</h2>
+{g.nicht_zugeordnet.length === 0 ? <p>Alle Orte ließen sich einer Gemeinde zuordnen.</p> : <>
+<p>{g.nicht_zugeordnet.length} Fälle: Hier wurde nicht geraten. Sie fehlen auf der Karte, stehen aber in der Tabelle.</p>
+<ul>{g.nicht_zugeordnet.map((n) => <li><a class="ris" href={g.zeilen[n.zeile]!.href}>{g.zeilen[n.zeile]!.titel}</a>{n.ort && <> – Ort „{n.ort}“</>}: {n.grund}</li>)}</ul></>}
+</>}
+{g.grafik && <>
+<h2 id="grafik">{g.grafik.titel}</h2>
+<GruppenGrafik grafik={g.grafik} einheit={g.einheit} zeilen={g.zeilen} />
+</>}
+<h2 id="liste">Alle {wort(g.n)}</h2>
+<p>Nach Titel geordnet; ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. Jeder Titel führt zur geltenden Fassung im RIS.{g.zeilen.some((z) => z.gekuerzt) && ' Titel mit „…“ sind im Datensatz nach 100 Zeichen abgeschnitten.'}</p>
+<div class="table-wrap"><table class="gruppe sortierbar"><thead><tr><th data-filter="text">Titel</th>{g.spalte_art && <th data-filter="wahl">{g.spalte_art}</th>}{mitOrt && <th data-filter="text">{notare ? 'Ort' : 'Gemeinde'}</th><th data-filter="wahl">Bundesland</th>}{mehrereKreise && <th data-filter="wahl">Rechtskreis</th>}{mehrereTypen && <th data-filter="wahl">Typ</th>}<th data-art="zahl" data-filter="zahl" data-einheit="Dokumente">Dokumente</th>{g.im_modell > 0 && <th data-filter="wahl">Im Modell</th>}</tr></thead><tbody>{g.zeilen.map((z, i) =>
+<tr id={`z${i}`}><td><a class="ris" href={z.href}>{z.titel}{z.gekuerzt && ' …'}</a></td>{g.spalte_art && <td>{z.art}</td>}{mitOrt && <><td>{z.orte.length ? z.orte.map((o, k) => <>{k > 0 && ', '}{ortText(o)}</>) : '–'}</td><td>{[...new Set(z.orte.map((o) => o.land ?? 'nicht zugeordnet'))].join(', ') || 'nicht zugeordnet'}</td></>}{mehrereKreise && <td>{z.kreis}</td>}{mehrereTypen && <td>{z.typ}</td>}<td class="zahl" data-wert={z.dokumente}>{z.dokumente}</td>{g.im_modell > 0 && <td>{z.modell ? 'ja' : 'nein'}</td>}</tr>
+)}</tbody></table></div>
+</Seite>

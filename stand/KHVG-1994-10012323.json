@@ -1,0 +1,227 @@
+{
+  "gesetzesnummer": "10012323",
+  "indizes": [
+    "90/03 Sonstiges Straßenverkehrsrecht, Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12154630",
+      "hash": "sha256:f55682e8eb286472a525c3117d036e43ac5bf85f591bc1120246e3f4dafbbd5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12154631",
+      "hash": "sha256:e1aac32d3274018651db6e8c2ece672f531a7735a17ddc42ca48fb5b021957e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40030063",
+      "hash": "sha256:0938395c7c245a422761927513e2b57f31dad26b70bfb81b63386469a25a8436",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40256446",
+      "hash": "sha256:7ac77911d7b9093e07e9f99c5a06f702d7286570e001af9e22b25a1e03376cac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Versicherungssumme.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12154635",
+      "hash": "sha256:6d09c5fcca01cc076aa147ee31ce5b914626988cb9efc76474ff91da797e7bb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Versicherungssumme.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12154636",
+      "hash": "sha256:909c70a7ddb260d2efcf2284d2d6b9aca44652a86098b26caccccecb41e5f742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12154638",
+      "hash": "sha256:e49ae36f0d9708720bf96ea2189487b9a307b0f514b00f81d87dd2e3a627738f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40055764",
+      "hash": "sha256:551f34a466b5607021b1c5bdea63d5ce4cc61ce6310474ed0db8577cd532bf0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40088462",
+      "hash": "sha256:6eff38b1d265c43d9ba0e6ba7a26bd31f0c65e6a2c5c8aee63620603f4bb7a5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40256447",
+      "hash": "sha256:19823a584e4bd8066a63fef1a9bbea88554a2514452d161fc1514dc6f3ab6ad9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12156063",
+      "hash": "sha256:f42fc4e669783c1007d2b16f0c362202f50e60ae6bcd9e9102edff09ceb3d507",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12154650",
+      "hash": "sha256:6b708308a1aabbf421e2cba9bf0d70a6fade915f7ceb434ee6698255e3084f11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12154651",
+      "hash": "sha256:5407639fd5d32696311247bed4deb80ac34443ac0f11afefd0c779597db3773f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12154653",
+      "hash": "sha256:1bc73a3991981ab8173b83ff29fc9ebf18f945f452017e39d9abfafd3acd7213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KHVG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KHVG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/KHVG/Versicherungssumme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KHVG §14a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean"
+      ]
+    }
+  ]
+}

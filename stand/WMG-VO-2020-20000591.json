@@ -1,0 +1,37 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000591",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG-VO 2020",
+      "land": "Wien",
+      "gesetzesnummer": "20000591",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016040",
+      "historisch": [
+        "LWI40013784"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2020; heutige Fassung (ab 22.4.2023) mit aufgehobenem Abs 3; Wortlaut des Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40013784)",
+      "ausser_kraft": "2020-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2020",
+      "land": "Wien",
+      "gesetzesnummer": "20000591",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40013789",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 67/2019, Kundmachung 18.12.2019, in Kraft 1.1.2020"
+    }
+  ]
+}

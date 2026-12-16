@@ -93,6 +93,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25`
+
 namespace AustrianLawLean.Aenderungen
 
 /-! ## EheG § 1 (ab 1. August 2025, BGBl. I Nr. 35/2025)

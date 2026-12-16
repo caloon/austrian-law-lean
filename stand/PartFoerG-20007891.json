@@ -1,0 +1,78 @@
+{
+  "gesetzesnummer": "20007891",
+  "indizes": [
+    "10/12 Politische Parteien, Interessenvertretung"
+  ],
+  "normen": [
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40140622",
+      "hash": "sha256:90cfd8f823f8b76ce54f3608a20971292470566dee53a2bca4bbca759fcb9be7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Fördermittel des Bundes: Grundbetrag, Stimmenverteilung, Kleinparteien"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40140623",
+      "hash": "sha256:4536e988de1f2101e77505fbe9901d9c9da841de7074f87989732106fd97daa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Fördermittel für die Wahl zum Europäischen Parlament"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40140624",
+      "hash": "sha256:e8a358684de587ac822559af3cf56878f908efed114286393871d7f098c68794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Begehren, Fristen, erste Berücksichtigung"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40279755",
+      "hash": "sha256:78bbb34eefcd22d404cb58ef7adf787566c326588c1beedb5993abdfc61fb0b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Valorisierung; Aussetzung 2026 bis 2028",
+      "historisch": [
+        "NOR40269629"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PartFörG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "kein Treffer"
+    }
+  ]
+}

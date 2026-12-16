@@ -60,6 +60,8 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §3"`, `"GlBG §17"`, `"GlBG 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5, 5a, 17, 19, 20 GlBG (unmittelbare und mittelbare Diskriminierung: geschlossene Merkmalsliste je Teil, Bereiche Z 1 bis 7, Ausnahmen, Offen-Ausgang), OGH RS0124661, RS0131195, RS0127102 | `ziffern_vollstaendig`, `verboten_voraussetzungen`, `offene_stufe_bleibt_offen`, `religioese_kleidung_unmittelbar`, `kopftuch_offen`, `alle_ausgaenge`
+
 namespace AustrianLawLean.GlBG.Tatbestaende
 
 open Grundlagen.Wertung

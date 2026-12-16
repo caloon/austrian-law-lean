@@ -1,0 +1,181 @@
+{
+  "gesetzesnummer": "10004531",
+  "indizes": [
+    "32/06 Verkehrsteuern"
+  ],
+  "normen": [
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40269926",
+      "hash": "sha256:c74ce087713dca2763cf7f18798a7e87476a234ec7efc9693d74a085352c04ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 und 2 zitiert",
+      "historisch": [
+        "NOR40205216"
+      ]
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40269927",
+      "hash": "sha256:710e5be947f23fa6ed5b29a81249530a56a85420f7cf2205cab62437b43c7c8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 lit a zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40273537",
+      "hash": "sha256:4e86fd0fc50a6b4e4e8c3bd8e4071b4c562b41ed43a897fba76fed43a20bc75f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 3 Z 1 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12049301",
+      "hash": "sha256:09953a89f1e3e57ddb9e1739b324e08fa84e8c58fe2c97eec54cf183a8c1abea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40269929",
+      "hash": "sha256:bf20a07b23d97962e541a2c095a886bf07bb2f4f180846d1efe1b0c29121d8a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 2 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40273540",
+      "hash": "sha256:03134e9026b6495e7f86a54eb4777419220787e9ccfbf9fe2a3e8af85f413d31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean",
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/PSG/Grunderwerb.lean",
+        "AustrianLawLean/StiftEG/Fassungen.lean",
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
+      ],
+      "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert; Fassung vom 1. 5. 2013 (NOR40133322): Abs 1 Z 1 und 3, Abs 2",
+      "historisch": [
+        "NOR40133322"
+      ]
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40273543",
+      "hash": "sha256:86e6469a5236a5009cfbf262026f9381e63ddaf9bcd3568733b54626f5b7c45a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Z 3"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40273550",
+      "hash": "sha256:defcd4f6d684589c75cebc5a7b6b244ed1e18f5eabc8921ea52fb83652275668",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 2w (Inkrafttreten und Übergang)"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12049298",
+      "hash": "sha256:a0663b9e689774e1e555303d61c1d33af3815b14b65f2174e416c816b0381715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ],
+      "notiz": "Abs 2 Z 1 zitiert (Gleichstellung von Baurechten mit Grundstücken)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GrEStG 1987 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GrEStG 1987 §1 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Anteile.lean"
+      ]
+    }
+  ]
+}

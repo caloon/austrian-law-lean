@@ -1,0 +1,39 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000911",
+  "indizes": [
+    "8200 Bauordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40055071",
+      "hash": "sha256:743df8ee883d86098b4a66eae9b85812791d1eb60ba01951504ddd7060620206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1 lit a; Abs 2 lit b, h; Abs 3 lit c, f"
+    },
+    {
+      "kurz": "TBO 2022",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40055075",
+      "hash": "sha256:1e929cbcedb86c942f23fed4343aaadfa680c812f342f7fd350ef58a64a94590",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

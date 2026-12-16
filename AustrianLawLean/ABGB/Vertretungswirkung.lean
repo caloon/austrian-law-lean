@@ -60,6 +60,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1016"` (104 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1016–1019 ABGB, OGH RS0019586, RS0019576, RS0025176 | `verbunden_nur_bei_genehmigung_oder_vorteil`, `lesarten_missbrauch_weichen_nur_ab`, `verbindlich_unabhaengig_von_faehigkeit`, `ersatz1019_gedeckelt`
+
 namespace AustrianLawLean.ABGB.Vertretungswirkung
 
 /-! ## Überschreitung der Vollmacht und Genehmigung (§ 1016) -/

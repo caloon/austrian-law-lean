@@ -63,6 +63,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1117–1121 ABGB, OGH RS0025958, RS0020879 | `ruecktritt_bei_uebergabemangel`, `gesundheit_trotz_verzicht`, `lesarten_1119_weichen_nur_bei_vereinbarter_raeumung`, `erwerber_gebunden`
+
 namespace AustrianLawLean.ABGB.BestandAufhebung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

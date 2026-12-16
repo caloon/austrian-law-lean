@@ -1,0 +1,251 @@
+{
+  "gesetzesnummer": "10004877",
+  "indizes": [
+    "32/05 Verbrauchsteuern"
+  ],
+  "normen": [
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273468",
+      "hash": "sha256:4ab0975374f93a0bdc3c917e4865eb32b4faa663ea7e9871493472e6854b18e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuergegenstand (Abs 1)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40273469",
+      "hash": "sha256:cb8e279cfa6869daa8ec801413ff2d93c9e3c1003262ee406ab3cb91ca0d778f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Begriff Tabakwaren und tabakverwandte Produkte"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40273470",
+      "hash": "sha256:fb1dc6ae1f5cb5ddb7428658be1a5a18fbd427f8060a63a479262341d73bcc22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Zigaretten, Zigarren, Rauchtabak; Abs 6 Erzeugnisse ohne Tabak"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40273490",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean",
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Steuersätze, Mindeststeuer, Durchschnittspreise; Fassung bis 31.1.2027 (ab 1.2.2027 NOR40273492, unterscheidet sich nur durch Abs 6a und 7 lit d: Durchschnittspreis der Nikotinbeutel)",
+      "bekannt": [
+        "NOR40273492"
+      ]
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40273472",
+      "hash": "sha256:8c93f6f529df2392ea521f994e489c2b57d0393ef210691b9f87ec9afa971790",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean",
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Kleinverkaufspreis (Bemessungsgrundlage)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40273493",
+      "hash": "sha256:ad8ec20f637be11d6921fe450c87e8ce82faffa520a1a9e4e4532179fc66ffb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerbefreiungen"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40273494",
+      "hash": "sha256:c44fb18f28018792b6ac7eb75cc97db6c8c4674507b92a1744518cb206312907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererstattung oder Steuervergütung, Antragsfrist"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40273475",
+      "hash": "sha256:335bab9734e24cd012f923248a34030e61ecbab633f86cf96924a1a2bcda344e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Tabakwarenverwendungsbetriebe (Bewilligung der Befreiung)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40273476",
+      "hash": "sha256:6c9406f913bd972b4a6f049535dce9b7bb76a2d5070c0bbb81e836b379944e94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuld: Tatbestände und Zeitpunkte"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40273477",
+      "hash": "sha256:5b0b8ae358cde74f6c60656cf9957e078185c788162b68516262977c14600135",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40273478",
+      "hash": "sha256:1b417ea21ce4e800057f958cb092bc3a482a4dff9a38eccddac3e2f73f4ed7bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Verpackungszwang (nur zitiert, nicht modelliert)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40273480",
+      "hash": "sha256:02f6d42aa82bc3ad373c401b7a79d441ad4fd9876ab5f31ad841f3fed0d276e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steueraussetzung (nur Verweis in § 9 Abs 1 Z 1 und § 6)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40218587",
+      "hash": "sha256:0be1eee38cfe512cdc3c195f63d948fd263452c73ac7c840409bea9f38297796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Herstellungsbetriebe (nur Verweis in § 9 Abs 1 Z 2)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40273486",
+      "hash": "sha256:7e50eb24dfbd2505f824eae1d56fc3bdfb0d047d440807bda9bea22ec5936d74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Inkrafttreten und Anwendung (Abs 10)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ]
+    }
+  ]
+}

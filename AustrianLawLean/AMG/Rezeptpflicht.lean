@@ -70,6 +70,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4, 6, 7 RezeptPG (Gültigkeit zwölf Monate, erste Abgabe einen Monat, fünf Wiederholungen, Apothekenvorbehalt, Strafe bis 3 600 Euro) | `ohne_form_nie_zulaessig`, `abgelaufen_nie_zulaessig`, `wiederholung_hoechstens_fuenf`, `erste_abgabe_nach_einem_monat_verspaetet`, `strafe_hoechstens`
+
 namespace AustrianLawLean.AMG.Rezeptpflicht
 
 open AustrianLawLean.Grundlagen (Datum)

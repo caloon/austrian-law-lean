@@ -1,0 +1,55 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000046",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. Rundfunkabgabegesetz",
+      "gesetzesnummer": "20000046",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40001037",
+      "hash": "sha256:9755a8365ef9302060febc272d2c1343d1bad334ce7ca061dbeeff2c0ee682a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/Rundfunkabgabe.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
+    },
+    {
+      "kurz": "Sbg. Rundfunkabgabegesetz",
+      "gesetzesnummer": "20000046",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40015637",
+      "hash": "sha256:19373ef264c5c0ccf7d288c31464767b1554174728bf580b599a96e29478582d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/Rundfunkabgabe.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
+    },
+    {
+      "kurz": "Sbg. RundfunkabgabeG",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40006408",
+      "hash": "sha256:b4ee2b12ac476eb2148a3a046c744cae874c340efe5211c04664defc74884f9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

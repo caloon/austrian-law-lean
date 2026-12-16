@@ -1,0 +1,32 @@
+{
+  "gesetzesnummer": "20007389",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "InvFG 2011",
+      "gesetzesnummer": "20007389",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40263477",
+      "hash": "sha256:38ce71f4970741767ec6c91e786db27e62386fdc1dd98fc590bde60341c0f0ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/InvFG/Ausschuettungsgleich.lean",
+        "AustrianLawLean/Faelle/Wertpapierdepot.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "InvFG 2011 §186",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/InvFG/Ausschuettungsgleich.lean"
+      ]
+    }
+  ]
+}

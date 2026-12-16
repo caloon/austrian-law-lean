@@ -107,6 +107,8 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §20" --gericht Justiz` und `"VG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 19, 20, 22, 24, 27 VGG (digitale Leistungen: Frist, Beweislast, Behelfe mit und ohne Zahlung, Minderung und Erstattung bei Abo, Änderung des Dienstes) | `unbezahlt_aufloesung_auch_bei_geringfuegigem_mangel`, `abo_unternehmer_beweislast`, `download_nach_einem_jahr_verbraucher`, `umgebung_nimmt_beweislast`, `minderung_fortlaufend_monate`, `aufloesungsfrist_mindestens_30_tage`
+
 namespace AustrianLawLean.VGG.Digital
 
 open Mangel (Bereitstellung)

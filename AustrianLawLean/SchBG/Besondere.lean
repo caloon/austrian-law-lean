@@ -65,6 +65,8 @@ Berechnung nach Wochen (Abs 2), Teilbeträge bei der Reifeprüfung in Teilen (Ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 SchBG (besondere Schulbeihilfe für Berufstätige) | `gesamt_formel`, `ams_ueber_der_haelfte`, `nie_weniger_als_ams`, `monatsbetrag_bestandteile`
+
 namespace AustrianLawLean.SchBG.Besondere
 
 /-- § 10 Abs 1a: Beträge in Euro (monatlich). -/

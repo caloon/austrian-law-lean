@@ -117,6 +117,8 @@ Alkohols (ml A) als Eingabe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4, 55, 58, 65, 70, 95 AlkStG 2022 (Regelsatz bis 2026 und ab 1.1.2027, Abfindung, Kleinbrenner, Hausbrand, Befreiungen) | `regelsatz_stieg_um_30_prozent`, `flasche_spirituose_40_prozent`, `abfindung_ueber_200l_keine`, `abfindung_hoechstens_regelsatz`, `hausbrand_lesarten`, `aromen_pralinen_nicht_bei_abfindung`, `wein_ueber_22_alkohol`
+
 namespace AustrianLawLean.AlkStG.Steuer
 
 /-! ## Steuergegenstand (§ 1) -/

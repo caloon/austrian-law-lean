@@ -91,6 +91,8 @@ Kündigungsschutzgesetze) bleiben offen (siehe `ArbVG.Kuendigungsanfechtung`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 105, 106, 107, 169 ArbVG | `kuendigungAusgesprochen_grenzen`, `anfechtungsfrist_nach_widerspruch`, `anfechtungsfrist_verschiebung`, `rechtzeitigAm_grenzen`, `beratungsfrist_entlassung`
+
 namespace AustrianLawLean.ArbVG.Kuendigungsverfahren
 
 open AustrianLawLean.Grundlagen

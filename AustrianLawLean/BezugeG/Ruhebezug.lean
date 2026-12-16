@@ -51,6 +51,8 @@ Nicht verwertet: VwGH 98/12/0153 (Rücknahme der Optionserklärung nach § 49f A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25, 26, 27, 49e, 49f, 49g Bezügegesetz 1972, VfGH B489/07 und B21/01, VwGH 2010/12/0170 (Ruhebezug als Altfall: Stichtag 31. 7. 1997, Ausmaß 60 bis 100%, Untergrenze 48%, vorzeitiger Ruhebezug mit Kürzung, Option) | `stichtag_1987`, `prozent_beispiele`, `prozent_monoton`, `ruhebezug_hoechstens_bemessungsgrundlage`, `untergrenze_ohne_wirkung`, `kuerzung_hoechstens`, `lesarten_gehen_auseinander`, `option_stetig`
+
 namespace AustrianLawLean.BezugeG.Ruhebezug
 
 open Grundlagen

@@ -72,6 +72,8 @@ betrifft; ob ein Gebäude „durchgreifend“ erneuert wird, ist eine Wertung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5 EAVG (erfasste Geschäfte, sieben Ausnahmen, Verlängerung erst ab 2026) | `verlaengerung_erst_seit_2026`, `schenkung_nie_erfasst`, `ausnahme_schliesst_pflichten_aus`, `keine_ausnahme_pflichten_gelten`
+
 namespace AustrianLawLean.EAVG.Anwendung
 
 open Grundlagen

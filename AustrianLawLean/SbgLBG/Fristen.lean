@@ -65,6 +65,8 @@ betrifft eine Enteignung nach § 27, nicht § 19 oder § 20. Die Regel des § 19
   die Entfernung von Implantaten (§ 20 Abs 1 und 2 Satz 2 und 3), die Beisetzung der Urne (§ 21).
 -/
 
+-- Modultabelle: §§ 6 Abs 1, 19 Abs 3 und 4, 20 Abs 2 Sbg. LBG 1986: Totenbeschau, Erdbestattung in der Regel, Kühlraum | `inRegel_iff`, `erdbestattungW_ausserhalb`, `kuehlraum_verlaengert`
+
 namespace AustrianLawLean.SbgLBG.Fristen
 
 open AustrianLawLean.Grundlagen.Wertung

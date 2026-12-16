@@ -39,6 +39,8 @@ wurde keine Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 Z 4, 4, 12 PartG (Höchstbetrag der Wahlwerbung, Staffel der Geldbuße) | `rahmen_null`, `staffel_mono`, `rahmen_le_doppelt`, `angerechnet_freibetrag`
+
 namespace AustrianLawLean.PartG.Wahlwerbung
 
 open AustrianLawLean.PartG.Valorisierung

@@ -1,0 +1,109 @@
+{
+  "gesetzesnummer": "10000005",
+  "indizes": [
+    "10/10 Grundrechte, Datenschutz, Auskunftspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12000045",
+      "hash": "sha256:8f35f43b05f5019e1ca4ad373adac2a7ae6c2d88a2148b81681eaf4dd4402b7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Hausdurchsuchung in der Regel nur kraft begründeten richterlichen Befehls; Zustellung binnen 24 Stunden"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12000046",
+      "hash": "sha256:3b7fbada3e0b9ce3091135f91801452ae094b9f98c77184bdbe78cb37f0a49e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Gefahr im Verzug und eigene Macht der Sicherheitsorgane; schriftliche Ermächtigung; Bescheinigung binnen 24 Stunden"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12000047",
+      "hash": "sha256:808c5dabf6ed3752246146814c8aa501b2ca72ef11de60bf56ed0cc9e11f3560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "polizeiliche und finanzielle Aufsicht nur in den gesetzlich bestimmten Fällen"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12007813",
+      "hash": "sha256:58734533600581897549170cc5a30af1f15b897b7d16544c91bdefc7e3003d79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Strafe; nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12000049",
+      "hash": "sha256:b36d29899ac5a3eec705c7d2d084761be6d52894df3b35a96df3efc4c90ad486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Vornahme nach den Vorschriften der Strafprozessordnung"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12000048",
+      "hash": "sha256:e3c44095813d64cde14728ac4eda0dbe2bec7b8ab96855fdcedd0a0f334c857b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Bestätigung bei erfolgloser Hausdurchsuchung; keine Frist, nicht modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HausrG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "VfGH G72/2019, B619/12 (siehe StGG Art9)"
+    }
+  ]
+}

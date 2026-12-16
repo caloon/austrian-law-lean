@@ -27,6 +27,8 @@ Keine: `PartG.Meldung` nennt als einzige Entscheidung VwGH Ro 2023/03/0029 (ECLI
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 4a, 5, 6, 10 PartG (Fristen für jedes Berichtsjahr: Nachfrist, Veröffentlichung, Spendenmeldung, Aufbewahrung) | `frist_nachfrist_form`, `nachfrist_vor_veroeffentlichung_allgemein`, `vierter_monat_zu_spaet`, `termin_monoton`, `spendenmeldungFrist_allgemein`, `berufsvertretung_vor_wahlwerbungsbericht`
+
 namespace AustrianLawLean.PartG.MeldungFristen
 
 open AustrianLawLean.Grundlagen

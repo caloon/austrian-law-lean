@@ -55,6 +55,8 @@ Falles. „Politische Behörde“ ist heute die Wasserrechtsbehörde; die Entspr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 413 ABGB (Anlagen am Ufer), § 41 Abs 3 WRG 1959, OGH 1 Ob 31/79, 1 Ob 13/84, RS0011056, RS0011051, RS0011054 | `lesarten_weichen_ab_gdw`, `nur_aehnliche_enger`, `rechtsprechung_wie_wrg41abs3`, `schiffbar_nicht_erfasst`
+
 namespace AustrianLawLean.ABGB.Uferbefestigung
 
 /-! ## Maßnahme, Strecke und die zwei Lesarten -/

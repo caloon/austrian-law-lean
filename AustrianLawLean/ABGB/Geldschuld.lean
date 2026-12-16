@@ -45,6 +45,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §907a"` (3 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 907a, 907b ABGB, OGH RS0061064, RS0130821, RS0131048 | `rechtzeitig_gdw`, `erhoehung_gdw`, `inland_zulaessig`, `verzoegert_wahl_hoechstens_max`
+
 namespace AustrianLawLean.ABGB.Geldschuld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

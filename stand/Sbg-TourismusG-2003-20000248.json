@@ -1,0 +1,81 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000248",
+  "indizes": [
+    "15 Fremdenverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40019621",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032036"
+      ],
+      "notiz": "ab 1. 1. 2027 Ausnahme bei Unterschreiten des Schwellenwerts"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40027726",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032037"
+      ]
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40019105",
+      "hash": "sha256:ad78484029df0e205a6076699b8b88b8cc4c07cecb35708a78b21400cf033f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40025925",
+      "hash": "sha256:988cea9ebe89076fe38216a3001e072a0ed45a256b6f4d2d044826188a29430d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40019118",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032041"
+      ],
+      "notiz": "Promillesätze, Mindestbetrag; ab 1. 1. 2027 Schwellenwert 50 Euro"
+    }
+  ]
+}

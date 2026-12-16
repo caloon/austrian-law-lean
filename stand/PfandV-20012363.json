@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "20012363",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "PfandV",
+      "gesetzesnummer": "20012363",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40255776",
+      "hash": "sha256:cf28eaec2eed2ee83716b30ebfe29db48fc4c2cefa120ecf0ba5b7fec0562c92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Pfand.lean"
+      ],
+      "notiz": "Pfandpflicht, Pfandhöhe 25 Cent, Übergang 2025"
+    },
+    {
+      "kurz": "PfandV",
+      "gesetzesnummer": "20012363",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40255777",
+      "hash": "sha256:f281d81f8d31bc2e75a93b2dd29c37b7d3daca1c635f1af949a1c14791b16d20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Pfand.lean"
+      ],
+      "notiz": "Rückgabe, Auszahlung; Abs 4 Gastgewerbe"
+    }
+  ]
+}

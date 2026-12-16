@@ -46,6 +46,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1114–1116a ABGB, OGH RS0020812 | `erneuert_bedungen`, `ablehnung_wirkt_nur_ohne_bedungene_aufkuendigung`, `lesarten_vierzehn_tage_weichen_nur_ab`, `wohnungsmiete_tod_mieter_loesbar`
+
 namespace AustrianLawLean.ABGB.BestandErneuerung
 
 /-! ## Stillschweigende Erneuerung (§§ 1114, 1115) -/

@@ -72,6 +72,8 @@ Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages“; das g
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 20a, 21, 22a HeimarbG | `urlaub_grenzen`, `zwei_halbjahre_ein_jahr`, `teilung_mehr_als_zwei_teile`, `verjaehrung_tage`
+
 namespace AustrianLawLean.HeimarbG.Urlaub
 
 open AustrianLawLean.Grundlagen

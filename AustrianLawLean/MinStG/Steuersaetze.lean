@@ -143,6 +143,8 @@ wurde, ist Eingabe (`preisgesetzVerordnung`); die Verordnungen der Monate gelten
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 63 Abs 11, 64 MinStG 2022, Treibstoffpreisabfederungsverordnungen April bis Dezember 2026 (BGBl. II Nr. 81, 110, 129, 159, 229, 262, 289, 316, 334/2026), § 5aa Preisgesetz 1992, VwGH 2000/17/0187 | `benzin_gasoel_saetze`, `beguenstigt_nie_teurer`, `abfederung_nie_hoeher`, `oktober_november_hoechstbetrag`, `ab_2027_grundsatz`, `jaenner_2027_teurer`, `stichtag_ist_steuerschuld`, `steuerCent_monoton`
+
 namespace AustrianLawLean.MinStG.Steuersaetze
 
 /-- Die Einheit, auf die sich ein Satz bezieht: Liter (bei +15 °C, § 3 Abs 4) oder Kilogramm. -/

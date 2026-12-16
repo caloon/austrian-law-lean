@@ -1,0 +1,66 @@
+{
+  "gesetzesnummer": "10000265",
+  "indizes": [
+    "19/01 Staatsverträge von St. Germain und Wien"
+  ],
+  "normen": [
+    {
+      "kurz": "StV Wien",
+      "gesetzesnummer": "10000265",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12005177",
+      "hash": "sha256:486a1e3d29e9abb5c7e4a6dba6ad95a04d8f2d553ec66feeaee1d1a63b2bd81b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean",
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "Z 1 bis 5; Z 2, 3, 4 Verfassungsbestimmung nach RIS (BVG BGBl. Nr. 59/1964 Art II Z 3), von der Rechtsprechung für Z 2 und Z 3 bestätigt (G233/89, G55/87, G213/01); Modell StVWien/Minderheitenrechte, VoGrG/Topographie; V124/10, G213/01, V91/99, G55/87, G2/00, G233/89"
+    },
+    {
+      "kurz": "StV Wien",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30002357",
+      "dateien": [
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung des Vertrags und der Änderung BGBl. Nr. 59/1964 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JFR_09889775_10V00124_01@2026-12-11",
+        "JFR_09878989_12B00610_01@2026-12-11",
+        "JFR_09919382_08V00310_01@2026-12-11",
+        "JFR_09919388_07B01085_01@2026-12-11",
+        "JFR_09928788_06B01489_01@2026-12-11",
+        "JFR_09979373_01B01230_2_01@2026-12-11",
+        "JFR_09999691_00G00002_01@2026-12-11",
+        "JFR_10108785_89G00233_01@2026-12-11",
+        "JFR_10128788_87G00055_01@2026-12-11",
+        "JFR_10188995_79WI0009_01@2026-12-11",
+        "JFR_09988787_01G00213_01@2026-12-11",
+        "JFR_09998996_99V00091_01@2026-12-11",
+        "JFR_09888994_11V00104_01@2026-12-11",
+        "JFR_09879699_11B00867_01@2026-12-11",
+        "JFR_09988787_99B02075_01@2026-12-11"
+      ],
+      "norm": "StV Wien Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean",
+        "AustrianLawLean/VoGrG/Topographie.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean",
+        "AustrianLawLean/Praxisfaelle/OrtstafelEberndorf.lean",
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean"
+      ],
+      "notiz": "37 Treffer, Liste gelesen; Rechtssätze gelesen (15): V124/10 (auch Volltext), G213/01 (VfSlg 16404/2001; 10-%-Marke „ist noch“ erfasst), V91/99 (Eberndorf 10,4 % Gemeinde), B2075/99, V104/11 (Zurückweisung), B867/11 (Art 7 Z 4, Rundfunk), B610/12, V310/08, B1085/07, B1489/06, B1230/01, G2/00, G233/89, G55/87 (auch Volltext teilweise), WI-9/79; übrige Treffer nicht gelesen"
+    }
+  ]
+}

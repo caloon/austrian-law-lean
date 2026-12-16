@@ -1,0 +1,38 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000113",
+  "indizes": [
+    "44 Verwaltungsabgaben, Gebühren"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. Verwaltungsabgabengesetz 1974",
+      "gesetzesnummer": "10000113",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40011601",
+      "hash": "sha256:fab08e326151aa2af40666d5e09e3036347354b932aa4d82f2cfa7160fce6b55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Verwaltungsabgabengesetz 1974",
+      "gesetzesnummer": "10000113",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40021239",
+      "hash": "sha256:9f8efcfbff600693d1d3ac9c073b72b2ce04692a62d758bcfc780369155f7aee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

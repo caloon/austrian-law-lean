@@ -1,0 +1,25 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000046",
+  "indizes": [
+    "41 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40017354",
+      "hash": "sha256:712b6a00f05c66be5619a9c1d95fb993dec23f5b6db79fa26a340ba7e791bf8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Fristen.lean",
+        "AustrianLawLean/KtnBStG/Angehoerige.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    }
+  ]
+}

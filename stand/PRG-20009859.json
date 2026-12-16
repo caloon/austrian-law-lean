@@ -1,0 +1,100 @@
+{
+  "gesetzesnummer": "20009859",
+  "indizes": [
+    "20/06 Konsumentenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "PRG",
+      "gesetzesnummer": "20009859",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40192807",
+      "hash": "sha256:e1a858f3c6dc6467f3597986ac469f8c7822f06c8d524980086b351f7c8e537c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PRG/Begriff.lean",
+        "AustrianLawLean/PRG/Ruecktritt.lean",
+        "AustrianLawLean/PRG/Gewaehrleistung.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 und 12 zitiert; Abs 12 für Rücktritt und Gewährleistung"
+    },
+    {
+      "kurz": "PRG",
+      "gesetzesnummer": "20009859",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40192813",
+      "hash": "sha256:745ae4ae566d22be47f5b498d2e13fced146eebb36f50f1639b3c167190ba65e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PRG/Preis.lean",
+        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+      ]
+    },
+    {
+      "kurz": "PRG",
+      "gesetzesnummer": "20009859",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40192815",
+      "hash": "sha256:5aab2a9782ce80e359c98a9278d94da9b9420ae9644994a265599c17b923ca5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PRG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+      ]
+    },
+    {
+      "kurz": "PRG",
+      "gesetzesnummer": "20009859",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40192816",
+      "hash": "sha256:9cfc0a671caf1c255d91706731f90cefed4cc2ffe1573658080e076ef7b9abc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PRG/Gewaehrleistung.lean",
+        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+      ],
+      "notiz": "Abs 1 bis 4, 6 bis 8 zitiert"
+    },
+    {
+      "kurz": "PRG",
+      "gesetzesnummer": "20009859",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40192817",
+      "hash": "sha256:b58b06ab5220ff6bad1577af997cc95fba6525a77d72cc7252ac94c24ba713cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PRG/Gewaehrleistung.lean",
+        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+      ],
+      "notiz": "Abs 1 bis 4 Satz 2 und 6 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PRG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PRG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PRG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PRG/Gewaehrleistung.lean"
+      ]
+    }
+  ]
+}

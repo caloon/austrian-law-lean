@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "10001008",
+  "indizes": [
+    "10/06 Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "VBefrG",
+      "gesetzesnummer": "10001008",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40137027",
+      "hash": "sha256:c8937b770cf3da0861beff3341a07dd008edfec4e946a34fabd9700c4dfec79f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBefrG/Volksbefragung.lean"
+      ],
+      "notiz": "nur genannt"
+    },
+    {
+      "kurz": "VBefrG",
+      "gesetzesnummer": "10001008",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40137028",
+      "hash": "sha256:ca53e158289d6744ef7e84dbdaab67b3b84134f0bb21e9ab15195a77b9242be1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBefrG/Volksbefragung.lean"
+      ]
+    }
+  ]
+}

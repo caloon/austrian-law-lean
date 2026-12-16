@@ -46,6 +46,8 @@ wo die Frage überhaupt eine Rolle spielt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Abs 1 Satz 4 KSchG: „zwölf Monate und 14 Tage“, die beiden Reihenfolgen für jeden Fristbeginn ab 2000 | `abweichung_iff`, `tage_monate_allgemein`, `tage_spaeter_bei_schaltjahr_im_folgejahr`, `tage_frueher_bei_schaltjahr_im_beginnjahr`, `abweichung_hoechstens_ein_tag`
+
 namespace AustrianLawLean.KSchG.Reihenfolge
 
 open AustrianLawLean.Grundlagen

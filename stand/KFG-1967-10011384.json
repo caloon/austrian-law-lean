@@ -1,0 +1,415 @@
+{
+  "gesetzesnummer": "10011384",
+  "indizes": [
+    "90/02 Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40279590",
+      "bekannt": [
+        "NOR40279608"
+      ],
+      "notiz": "NOR40279608 (ab 2027-05-19, BGBl. I Nr. 79/2026): neuer Takt 4-2-2-2-1 für Z 3 und Fenster nur noch vier Monate vorher; bereits in KFG/Begutachtung.lean (Fassung.ab19Mai2027) und Aenderungen.lean modelliert.",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40279604",
+      "bekannt": [
+        "NOR40279611"
+      ],
+      "notiz": "Nur Abs 37 in der Fassung ab 2027-05-19 (NOR40279611, Übergang zu § 57a Abs 3) ist zitiert und in KFG/Begutachtung.lean modelliert.",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ],
+      "historisch": [
+        "NOR40279611"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40279606",
+      "hash": "sha256:0194363c9b848f8945dc50f42ddf30db8fe0a46a5837e022c6b79d6623767c50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Nur Abs 51 Z 2 (Inkrafttreten § 57a Abs 3 am 19. Mai 2027) ist zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Strafrahmen.lean",
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40277036",
+      "hash": "sha256:a9a3388478546accb1459b159d82cc5c0f5fac30050f39cf7e2319970804a7a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean",
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40279585",
+      "hash": "sha256:4bcb78afe9832d80ca117be52d6087353e218ba2deeda27ba9934ae7d56ef873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean"
+      ],
+      "notiz": "Abs 1, 2 (gekürzt) und 2a zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40277026",
+      "hash": "sha256:45e95115819e12d804bf527c10b055969f850f3665a57ae84f23972a6e3b1150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, 3 und 4 zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40273762",
+      "hash": "sha256:4f377809245ea0e3419f3d12e13c5ba94e333e463fa2f37c4f4d45f459942983",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ],
+      "notiz": "Abs 1, 2, 3, 3a zitiert (gekürzt)"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40279609",
+      "hash": "sha256:cd9076596094a3c53ae8fac0c52703ce0de330eb218b89a8fe1c559aa4daebab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 3 fünfter Satz (als Verweis in § 134 Abs 3c)"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40253991",
+      "hash": "sha256:ba7c57a1b4ecc42372009f662dd742e1e8d6983649ccab2ccda4cc483752573d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
+        "AustrianLawLean/Faelle/Unfallflucht.lean",
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/KFG/Mietfahrzeug.lean",
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2 lit e, 3, Abs 2 und 9 zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40251915",
+      "hash": "sha256:5cdbf78bf6a975fd710bad92770d597b5952db7a2ade9348d463d81b46658eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 und Abs 7 (Stichworte, als Verweis in § 134 Abs 3d)"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40279612",
+      "hash": "sha256:881d89d5d133aa8e559b60ceaaab49daca3e7a159af32671d6a6d292727c48c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/KFG/Strafen.lean",
+        "AustrianLawLean/KFG/Strafrahmen.lean"
+      ],
+      "notiz": "Abs 1 bis 5 (gekürzt)",
+      "historisch": [
+        "NOR40269383"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40251887",
+      "hash": "sha256:7897062def741057c86dffe459a3ed96d2c33526363f72e744c44565a6f79351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ],
+      "notiz": "nur Begriffsbestimmung zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40279586",
+      "hash": "sha256:51e841725748b39961e8472ee146d23d393f19c7a1267bbbace16521e2bb22a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "Fassung ab 30. Juli 2026 (BGBl I Nr 79/2026)",
+      "historisch": [
+        "NOR40251936"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40277022",
+      "hash": "sha256:19daa2900f0a40c1bea8575f343192de22141c9a11b0004760a6045b2057eb2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40277023",
+      "hash": "sha256:0b6590f03b88dc0b5224bf906812e0a0c2265a21aeebf0243cdc6610c18f7aca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40279588",
+      "hash": "sha256:681653575e5bb31e4425b6a3afb183770c3cfff5dc98286b3b170f5b9ac19aa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "Fassung ab 30. Juli 2026 mit neuen Deckkennzeichen-Regeln",
+      "historisch": [
+        "NOR40263451"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40277029",
+      "hash": "sha256:b9e2afac911da9e6768c89b799a1a0fa744f432102f2aa9de15efd4a118aa3b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "seit 24. April 2026 nur Ressortbezeichnung geändert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40277030",
+      "hash": "sha256:2c98a3d7042a11d7feff3d42707e897381402df3e00588c3bd38d605a86aa675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "103a",
+      "dokumentnummer": "NOR40034359",
+      "hash": "sha256:35e825623e6449ef4fdb51cf77d2853b05a4c74cf8b43120cbe9f50a0cab841e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Mietfahrzeug.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12157774",
+      "hash": "sha256:fb34bf9f15e3e0a31de65413b6b43dc7556ecc7906ac188c1a433dc28b40eee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Mietfahrzeug.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Mietfahrzeug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §48a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §40b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §57a Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    }
+  ]
+}

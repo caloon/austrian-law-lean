@@ -86,6 +86,8 @@ Ergebnis ist `Ehre.Ergebnis` mit eigenem Offen-Ausgang; Strafrahmen sind Daten (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 111, 112, 114, 115, 117 StGB (üble Nachrede, Beleidigung, Wahrheitsbeweis, Entrüstung, Verfolgung) als Kleene-Prüfung mit Offen-Ausgang; Strafrahmen als Rechenregel mit beidseitigen Grenzen; Zählregel „vor mehreren Leuten“ (ab drei Dritten); Spannung Tatsachenbehauptung und Werturteil | `rahmen_grenzen`, `abs2_schwerer`, `keinTatbestand_nur_bei_nein`, `nichtStrafbar_nur_bei_grund`, `wahrheit_schlaegt_offen`, `gutglaube_nur_abs1`, `gutglaube_breit_offen`, `beweis_ausgeschlossen`, `ohne_berufung_keine_wirkung`, `vorMehreren_grenze`, `strenger_bedroht_nicht_strafbar_nach_115`, `entruestung_offen_nie_strafbar`, `verfolgung_gruppe_ermaechtigung`
+
 namespace AustrianLawLean.StGB.Ehre
 
 open AustrianLawLean.Grundlagen.Wertung

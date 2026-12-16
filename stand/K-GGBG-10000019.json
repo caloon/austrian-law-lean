@@ -1,0 +1,89 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000019",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000051",
+      "hash": "sha256:3319e32e76b50da081bd20820b7464e298a264d7ca2d0f2d7147f5968d4606f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40009269",
+      "hash": "sha256:61bcde946e89e48205339686852f16046f888806ec4cdb72900c6fbc8b5d4687",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40005896",
+      "hash": "sha256:7e9fdb9e8d4f4597066ccb5247366b29f442b6eff83e887297052984290683f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40005898",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Inkrafttretensbestimmung"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-GGBG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-GGBG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-GGBG",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ]
+    }
+  ]
+}

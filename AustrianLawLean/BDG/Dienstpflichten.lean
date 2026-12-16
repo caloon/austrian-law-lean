@@ -113,6 +113,8 @@ weitergegeben werden“: Datenschutz, andere Verschwiegenheitspflichten und Info
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43, 44, 46, 47, 56 BDG (Interessenkonflikt, Weisung, Geheimhaltung, Befangenheit, Nebenbeschäftigung), VwGH Ra 2020/12/0044, Ra 2017/12/0123 | `ablehnen_nur_bei_unzustaendig_oder_strafgesetz`, `sonst_rechtswidrig_nie_ablehnen`, `weisung_nach_bedenken`, `beendigung_aendert_nichts`, `hinweisgebung_nie_geheim`, `befangen_selbst_bei_gefahr_ohne_vertretung`, `nebenbeschaeftigung_unzulaessig_je_tatbestand`, `unzulaessig_geht_vor`, `genehmigung_nur_bei_erwerbsmaessiger`, `organ_immer_meldepflichtig`
+
 namespace AustrianLawLean.BDG.Dienstpflichten
 
 /-! ## Interessenkonflikte (§ 43 Abs 2 BDG) -/

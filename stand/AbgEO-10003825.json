@@ -1,0 +1,657 @@
+{
+  "gesetzesnummer": "10003825",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218043",
+      "hash": "sha256:3fff406792a9eff346565cf36a288e94fbd11a89f62634b531efe7d0bd812e5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218044",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40218045",
+      "hash": "sha256:2bb376f9a515504708b711ee02fcc5a725eec89cf5005497a8e4ef1eff8469be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218046",
+      "hash": "sha256:9ea7d5b0a1494b6a497debcebcee816009e3e8eb4391a39765d3756d068bc77c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40246270",
+      "hash": "sha256:199ed5f8c434794277198077c84ffc05536b340df3414485d3e3415864ac745b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40124333",
+      "hash": "sha256:3891f9a7c9cf9a7f91389939efdeb403635275fd1f7708aa81521c6c14ec5e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ],
+      "notiz": "Altfassung NOR12042245 (Stand 1. 1. 2009, ohne Samstage und Uhrzeiten) in AbgEO/Vollzug.lean zur Herkunft der Neufassung durch BGBl. I Nr. 111/2010 zitiert (Issue #377).",
+      "historisch": [
+        "NOR12042245"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40246258",
+      "hash": "sha256:569423f01cb1951db5540752586484a06c57fd67fe6539f8ed5529f853a43d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40246259",
+      "hash": "sha256:435558ee598b12e71b50b5d376a122f4a43372f1925013e6f9864c8cc345c6a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40246260",
+      "hash": "sha256:5e981b0419bc808c1d15ff781af40748d77a5b276b2e0e53e72ea33bbddeabfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40246262",
+      "hash": "sha256:1be1ef66eae8f70a5343a1ee2cf22df39c97bdfce00604269688ce8b1b409be5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean",
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "historisch": [
+        "NOR12051701",
+        "NOR40218055"
+      ],
+      "notiz": "Altfassungen in AbgEO/Einstellung.lean und AbgEO/Sachen.lean zur Einordnung der Rechtssätze zitiert: NOR40218055 (Fassung bis 19. 7. 2022, Z 2 gleich Sachen entzogen, heute Z 3; Einstellung unter Aufhebung aller Vollstreckungsakte, Issue #386) und NOR12051701 (Stand 1. 6. 2010, gleicher Wortlaut von Z 2)."
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40246263",
+      "hash": "sha256:ddda99e0d742765faedb999f3b500f8f007468ec6216501314485f49c8c6234b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40246264",
+      "hash": "sha256:466851d5530bd9c03ee24e78713b9cbaeb7a8d80a3c4fa5d15ab220c86545c0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40246265",
+      "hash": "sha256:92763fa62509e2995f284ddbdd28fa2a2c6d72b33c2b77781a2eb18b41ff4194",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40246266",
+      "hash": "sha256:0aa20e255d37c9e514a24feaa4ac52a1d3dd1489fe545602d2ed0e5fb9dd5611",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40218062"
+      ],
+      "notiz": "Altfassung NOR40218062 (Stand 1. 1. 2022, Abs 6 betraf die Herabsetzung der Abgabenschuld) in AbgEO/Gebuehren.lean zur Einordnung des Rechtssatzes VwGH 96/15/0044 zitiert."
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40218063",
+      "hash": "sha256:e3be30a3c992d37527b69f3192fecdb3f734d048e54c2a5e3e648971c7dded15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40072312",
+      "hash": "sha256:c33c0b1c81f8a1b21110120dfd9deb9b68e39a7dffd33a520617b27474e789fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40218066",
+      "hash": "sha256:116f02a332b9b471e26f07f341f6cbdbc48de4a78eb9d506758a2f287dfe57d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40218071",
+      "hash": "sha256:1164c2981f4c0e5ad1747d45ee2152219f38b3770f22d92c40b25d2ef63d9389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12042277",
+      "hash": "sha256:114f588759999d057acf053b5570c11d23f83fac4c7940a0b3d0a04e904f6367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40145167",
+      "hash": "sha256:a915f9d1d05cb2f3a767103179b3caf2c11f4b6c1463f551e6d940c3712603f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40218077",
+      "hash": "sha256:8857f8e9995eb81a3ded05f6a2e20295e69dbb0f4220395c54b1892c14cfa17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40218080",
+      "hash": "sha256:2f36626c268d635c49cab12ca5589bde883587ac20f9385a0b7f508f5f892cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40218081",
+      "hash": "sha256:ced2601b1c363c56cd7ec6fd82c760eff651a7296c09b49f4309cdb79b277e8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40218083",
+      "hash": "sha256:d96aadf0ba91b8e83d60358d70fb07ce19bf1dcf7f83d46f678eb553920bc7b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40246267",
+      "hash": "sha256:b0d642ba64a7db1cd9f9a146a4f37d8212c6461a66d17458d11c68ad1dea40ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40218085",
+      "hash": "sha256:7eca5ec0fef1ee910f0b9e50bcd1ca1fe5f3d6522adca56e268b6d856143dc0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40218086",
+      "hash": "sha256:880e1db804bb26dca98e7a9f19f432bab0c8928095f012ce2e7a5af34600497b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40218087",
+      "hash": "sha256:c27302b872a441c822a32e57a18d15a881549fb50899d85ef9af503cbc5fb3f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40218089",
+      "hash": "sha256:678f4a7fc914785ece6b0cf9039465145f34b636de727a83ae74180103ab36c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40072316",
+      "hash": "sha256:363b43dc6f818b1db0eb6813787da7b0313db4e76d2b287f10402a2f65d380ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40218091",
+      "hash": "sha256:08f97919c682bb97e428a2a162231802d6f84fa076642c81a147963b1dd47471",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40218092",
+      "hash": "sha256:5f733097557ecf1f8c67a07c9c19f083ae10d8917c13a80ce3ff47f77b52043d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40218093",
+      "hash": "sha256:0882858f73674c8d2ce7dc8f1d076d97c76e6c5bda4bbf2d572df871489ef410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40218096",
+      "hash": "sha256:9c50c356def76eae1eb88fad8c890332fffd3e3963ff39fa43b01d85e647d6e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40218097",
+      "hash": "sha256:89aecc33ca70d9336a1e7bd81811df82c625242c099a897ccf1f6d8919826f39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40218098",
+      "hash": "sha256:d159667bd757ec49b10e5a60189a04027927271ab3f92ba0d383ae702bdfb773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40246269",
+      "hash": "sha256:25a269521119cc9e952435866026ae4c8674531b3fdf23e994a6b152e4a1f2dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §6a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §85",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "norm": "AbgEO §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "gesichtet": []
+    }
+  ]
+}

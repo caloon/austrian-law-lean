@@ -99,6 +99,8 @@ und Abs 4 und 5 (Ausgleichsmaßnahmen), das Verfahren der Anerkennung und die Ve
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3c, 4 Abs 4, 13, 14 WKGG, VwGH Ra 2022/10/0174 (RS) | `inklusion_monoton_exakt`, `inklusion_grenzen`, `elternabend_monoton`, `z1_unabhaengig_vom_entscheidungszeitpunkt`
+
 namespace AustrianLawLean.WrKGG.Betrieb
 
 open AustrianLawLean.Grundlagen

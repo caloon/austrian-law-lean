@@ -1,0 +1,24 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000941",
+  "indizes": [
+    "90 Landarbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Landarbeiterkammergesetz",
+      "gesetzesnummer": "20000941",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40009378",
+      "hash": "sha256:05b8753ca15ab1e27c62ee8b0c34d6da2b0bbde9903feb8031c5490e329c6d2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Kammerbeiträge, Höchstsatz 1 Prozent"
+    }
+  ]
+}

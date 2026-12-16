@@ -34,6 +34,8 @@ Abgefragt: `ris.py judikatur "VAG 2016 §193"` und `"VAG 2016 §194"` beim OGH (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 193, 194 VAG 2016 | `komposit_summe`, `mindestkapital_ge_untergrenze`, `mindestkapital_ge_errechnet`, `komposit_getrennt`, `bedeckung_genau`
+
 namespace AustrianLawLean.VAG.Mindestkapital
 
 /-- Die Art des Unternehmens nach § 193 Abs 2. -/

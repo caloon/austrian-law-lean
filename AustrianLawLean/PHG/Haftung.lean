@@ -163,6 +163,8 @@ ist im Gesetz nicht geregelt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 9, 11 bis 15 PHG, OGH RS0111170, RS0114120, RS0107605, RS0126150, RS0135248 | `phg_ohne_verschulden`, `haendler_haftet_gdw`, `abgb_fuellt_luecke`, `klagbar_hoechstens_zehn_jahre`
+
 namespace AustrianLawLean.PHG.Haftung
 
 /-! ## Haftende (§§ 1, 3, 6, 7 Abs 1) -/

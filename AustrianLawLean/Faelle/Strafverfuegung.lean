@@ -61,6 +61,8 @@ RIS, geltende Fassung am 4. Dezember 2026. Der Wortlaut steht in den importierte
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.4: Strafverfügung nach der Verkehrskontrolle (§ 47, 49 VStG, § 17 ZustG, § 7 VwGVG) | `mara_einspruchsfrist`, `mara_verjaehrung`, `mara_beschwerde`
+
 namespace AustrianLawLean.Faelle.Strafverfuegung
 
 open AVG.Fristen ZustG.Zustellung VwGVG VStG

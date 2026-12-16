@@ -85,6 +85,8 @@ Vereinbarung für die Kindergartenjahre 2022/23 bis 2026/27.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 5, 6, 13 Vereinbarung Art. 15a B-VG Elementarpädagogik (BGBl. I Nr. 148/2022), SchPflG § 2, § 24 | `vereinbarung_letztes_jahr_vor_schule`, `noe_wie_vereinbarung`, `uebergang_zur_schulpflicht`, `hoechststrafe_ueber_schulpflicht`
+
 namespace AustrianLawLean.NOeKGG.Anschluss
 
 open AustrianLawLean.Grundlagen Pflichtjahr Besuch Strafe

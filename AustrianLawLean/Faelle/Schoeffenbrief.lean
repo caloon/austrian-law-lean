@@ -60,6 +60,8 @@ bis 9, 12, 13 Abs 2 bis 6), die Reihenfolge in der Dienstliste und die Gebühren
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Der Brief aus dem Gemeindeamt (GSchG): Auslosung, Befreiung allein Erziehender, Altersgrenze, Frist des Verwaltungsgerichts, Fortsetzung über fünf Tage | `fall_pflegerin`, `fall_bankangestellter`, `fall_frist`, `fall_verhandlung`
+
 namespace AustrianLawLean.Faelle.Schoeffenbrief
 
 open AustrianLawLean.GSchG

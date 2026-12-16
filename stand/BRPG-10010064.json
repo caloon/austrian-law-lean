@@ -1,0 +1,137 @@
+{
+  "gesetzesnummer": "10010064",
+  "indizes": [
+    "70/06 Schulunterricht"
+  ],
+  "normen": [
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40275529",
+      "hash": "sha256:ccf68f88a636875d217853f32946f730f96fce52f62c387ad651d259ccc19742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 15 und Satz 1 modelliert; Abs 2 und 3 nicht"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192069",
+      "hash": "sha256:f26f8cf5f3b36672b8f8aec75c7f2e84e48555fec8c47f19c2215c6e7b584312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "Abs 1 und 2 modelliert (Entfall nach VfGH V 11/2018), Abs 3 nicht"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40192070",
+      "hash": "sha256:3c22e3257cce9f03eff16e84fb50daefb5e172eb8303cbacc60249aba8b4ba4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
+      ],
+      "notiz": "nur Abs 3 und 3a modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40197022",
+      "hash": "sha256:ab62448767136b55d0d3bb5c5ee59f8a91730967350c4965d14e581ab3d15464",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "nur Abs 1a modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40192072",
+      "hash": "sha256:6e790441969f8a8a67740674841240782494fc86f5832fe805b0879d2d79f7cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
+      ],
+      "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40275531",
+      "hash": "sha256:4f027435e2f1f5fe10dc4b5ff0fd37e56dbc16f35919b6a8d394a41f14436e80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "Abs 1, 2, 2a und 4 modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40192074",
+      "hash": "sha256:48d72ed69429490d1142b4b81421408ac7597626e34effad09e0b86b9ca77726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "Gesamtbeurteilung"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BRPG",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean"
+      ]
+    }
+  ]
+}

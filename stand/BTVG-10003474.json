@@ -1,0 +1,150 @@
+{
+  "gesetzesnummer": "10003474",
+  "indizes": [
+    "20/05 Wohn- und Mietrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097176",
+      "hash": "sha256:17fee78ff4c49ac26c15673cf503f6e454cc93c5d8c44ce80445c41b47f133fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12039316",
+      "hash": "sha256:2e77655dd59d7588ac902dd8d2cf192f5143b17973c767b0ad6513a594d694f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40097178",
+      "hash": "sha256:1e9ba1fca68c418123a891a70e096f8e0d5ed288932d872452ac607a43b5326d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40097180",
+      "hash": "sha256:90dbc6d5a52690e8a2846053892d7d4c3428eb69b1d2ffad606aaaaddac13b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40097184",
+      "hash": "sha256:2e2f438e744b49abb0b7b6c92da3b0cf8a3244e188a69c2659f8be00a2444205",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40119940",
+      "hash": "sha256:d1011d560b2adc2ea56125557118e4f45392727973c78edb66ad42e3b0f83573",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40097190",
+      "hash": "sha256:824c9bc59b870afb07f2b4b6966b2b78ba2d7786b7dd32ac94e2c3c5f8029cdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40097196",
+      "hash": "sha256:1ac5c8066b56e85e6c906ec291ec97a798272ffe7098a0359b81ab32cdbbbb5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BTVG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean"
+      ]
+    }
+  ]
+}

@@ -66,6 +66,8 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 Abs 2, 7, 9 BauRG, § 1374 ABGB, OGH RS0129004 | `entschaedigung_viertel`, `kein_titel_unter_zwei_jahren`, `titel_gdw`, `lesartStreng_impl_lax`
+
 namespace AustrianLawLean.BauRG.Erloeschen
 
 open AustrianLawLean.Grundlagen

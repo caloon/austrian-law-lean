@@ -1,0 +1,138 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001381",
+  "indizes": [
+    "74 Fremdenverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40083506",
+      "hash": "sha256:176ec92513d186d338c8e298f66fa4b64f6babd905f3fcb1c76a967c137bf8b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40067469",
+      "hash": "sha256:488010ea45b775c0f5d4b021335edc0fe3242fac491dea6d2433fbae442cb026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40081634",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich",
+      "bekannt": [
+        "LNO40087789"
+      ],
+      "notiz": "Beträge 2026 und ab 1. 1. 2027; Erhöhung mit Kundmachung"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40067471",
+      "hash": "sha256:8f23745f5340527a0cad55afa68231dec2f83132e2f57ba1193bc76c7faca945",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40067472",
+      "hash": "sha256:26732c89d50a7bf93061f4499f54ca2236a26fa491322fbc045478f0c6b68e1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40067474",
+      "hash": "sha256:a6de0be5dbbfb599a152a823045b2e03ca603f7f6879fa6df2947f92c8492f1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40067475",
+      "hash": "sha256:699274d2448d79e0a46e9838f70d99ebdbcac85c63a5afa3b9769c119e998ced",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40083521",
+      "hash": "sha256:f894a206e9a00acb5da9f0bfbe0afeb409f09e2925a1586568eed53ff57876bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abschaffung des Interessentenbeitrags"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40083522",
+      "hash": "sha256:26935e7a38fa41fad66cfd45c8a14b33309292318a470e0ccae949e5131fd65c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Inkrafttreten, Außerkrafttreten des Gesetzes 2010"
+    }
+  ]
+}

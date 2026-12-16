@@ -44,6 +44,8 @@ Abgefragt: `ris.py judikatur "BörseG 2018 §141"`, `"§154"`, `"§155"` und `"�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 141, 142, 154, 155, 156 BörseG 2018, VwGH Ro 2022/02/0013, Ro 2022/02/0026 | `niedrigste_le_hoechste`, `lesarten_niedrigerer_hoechstens_hoeherer`, `hoeherAusdruecklich_ohne_lesart`, `rahmen_luecke_z6bis8`, `umsatzGrenze_gleichwertig`
+
 namespace AustrianLawLean.BoerseG.Strafen
 
 /-- Die Verstöße, für die das Modell den Strafrahmen nennt. -/

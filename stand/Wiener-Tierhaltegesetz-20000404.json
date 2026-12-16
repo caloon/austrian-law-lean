@@ -1,0 +1,100 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000404",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/20 Veterinärrecht, Tierhaltung, Tierzuchtförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wiener Tierhaltegesetz",
+      "gesetzesnummer": "20000404",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40007197",
+      "hash": "sha256:768f98b747915bc98548e9dd74038fe20e66e23517a623e2e674e352072b7d35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/WrTHG/Leinenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Tierhaltegesetz",
+      "gesetzesnummer": "20000404",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016667",
+      "hash": "sha256:89d653f67564476188d7fba4eff966a055ebab5007a455f906837b95c2d9d7a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/WrTHG/Leinenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Tierhaltegesetz",
+      "gesetzesnummer": "20000404",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LWI40016668",
+      "hash": "sha256:283857dac3eb47da5d72f67d07dc6ba4129934f972feaa27d0bdebf7d4477fd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/WrTHG/Hundefuehrschein.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Tierhaltegesetz",
+      "gesetzesnummer": "20000404",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40012525",
+      "hash": "sha256:fc4e7520c5729a9835ac91c5626c4f28cb6f89b983d7b4cbe676642ecdfa8589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/WrTHG/Leinenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Tierhaltegesetz",
+      "gesetzesnummer": "20000404",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40016672",
+      "hash": "sha256:46f1f7dbbad6ecdd4ff67053bd10b6db304152cac84c1f9bdacce426fba80fb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/WrTHG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Tierhaltegesetz",
+      "gesetzesnummer": "20000404",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40015515",
+      "hash": "sha256:776426a091789d0828f2f8cfff885b00ec3efd75a77ed844c34ccad5f551778b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/WrTHG/Leinenpflicht.lean"
+      ]
+    }
+  ]
+}

@@ -63,6 +63,8 @@ Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG im Einzeln
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fristrechnung nach ZPO §§ 125, 126, sinngemäß angeordnet durch § 23 AußStrG, und nächster Werktag, für UbG und HeimAufG | `fristende_nie_frueher`, `fristende_tage_mono`, `naechsterWerktag_gt`, `fristende_beispiele`
+
 namespace AustrianLawLean.UbG.Fristen
 
 open AustrianLawLean.AVG.Fristen

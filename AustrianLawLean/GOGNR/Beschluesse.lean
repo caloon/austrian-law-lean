@@ -48,6 +48,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §82" --gericht Vfgh` und `"G
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 82, 48, 64, 41 GOG-NR (Anwesenheit und Mehrheiten im Nationalrat und in den Ausschüssen; Anschluss an Art 31 und 44 B-VG; zwei Lesarten des § 41 Abs 9) | `einfach_wie_bvg`, `verfassung_wie_bvg`, `zweidrittel_grenze`, `haelfte_gleich_mehr_als_haelfte`, `stimmengleichheit_verneint`, `jede_art_erreichbar`, `lesarten_gleich_ohne_enthaltung`
+
 namespace AustrianLawLean.GOGNR.Beschluesse
 
 open BVG

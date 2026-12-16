@@ -1,0 +1,275 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000183",
+  "indizes": [
+    "7050 Schischule"
+  ],
+  "normen": [
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40029379",
+      "hash": "sha256:d6124abeca99ffceb7c9ca1738304e67901575cf863081aee6cce58ab231a49a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40053632",
+      "hash": "sha256:2ef8f92e60f12521350cb0985cb2c4ccf5e104a3aa047498f93f16669da5b6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40029381",
+      "hash": "sha256:5163aa32de50bfb80deac2322c99925b67f3da636b4310890670ffe1c2b7229a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LTI40043251",
+      "hash": "sha256:64d6fb4973ebd54624b77e592f81d454d8431c03f513c8df0a8be0290d278125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40029388",
+      "hash": "sha256:bab877d6d4bee200dacd10f03a7cdea27e289e64bd8c41f833c95ad3933bfd95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40035718",
+      "hash": "sha256:55eb042abd5c983527c8588eb2b663b1e43471e651c4619030b8bb4630290f01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LTI40029392",
+      "hash": "sha256:40e192286b6eff61f0673eba0999e746dffb419d7a3d87bf79f26f8c55dd4a07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40041911",
+      "hash": "sha256:3ece8cc5d4bf65fead27feed8ce70558177941108d04f33e70ccc59b852e335b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40029394",
+      "hash": "sha256:b1ed9afbcdd466535ea28ece13f31edd1d3c5402e0c752df6437fdbab62778ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40029396",
+      "hash": "sha256:c8e0aec5a09e397f4253ae75a13c08e6f20a11214200bb93d4935f6039816a63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40029398",
+      "hash": "sha256:6d2322d54e298bdd538e9ad8b9938dbf358fea4a8531b914e3fd54d1dac2d806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40029400",
+      "hash": "sha256:7945bf02cb45b32276140b3fe5bd74b60934d59b09e88b75b703ef1c89efcde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40029402",
+      "hash": "sha256:d1e9841e62302c59ee3e4f3e37d5b68b15ae642423382a302e8d303a9075744f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40029404",
+      "hash": "sha256:327d3038240cafaa3e051f4f00a7ab5f223ca55aa4db36b261f88fa9f662ac07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40029406",
+      "hash": "sha256:3be5ec54bd9ff9243fdc9c4ff9d17ad088e12c04b3b71343359d70f705f8213b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40029408",
+      "hash": "sha256:2b8661135e9bf1b8b828b5cef43c0dead1a956738b0af2d34108d47fe718a7f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "LTI40029410",
+      "hash": "sha256:b820677fae8a64ac714733cd643ba4971e5e314510e532f5b0d3726e03f0a8b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40029417",
+      "hash": "sha256:5f19940bf2080ea22629403888d1b0d6b343e85e3a126172011e0dc025e1ed95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40049729",
+      "hash": "sha256:062e6f9b0cbe29e9404ba85621a40fcb4e2c08473f7eb11020b0640595027780",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

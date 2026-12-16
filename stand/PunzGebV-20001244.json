@@ -1,0 +1,78 @@
+{
+  "gesetzesnummer": "20001244",
+  "indizes": [
+    "38 Punzierung"
+  ],
+  "normen": [
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40026893",
+      "hash": "sha256:8de1e24df5d2bf299ed7b78181a305ec96ea9d3e1521c71be27e2ffa8a4b29b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Tarif der Feingehaltsüberprüfung in Euro (gilt seit 1. 1. 2002)"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40026895",
+      "hash": "sha256:aae9a4a7f315f7250bfcad6136429f5906399acdfc84bc3dd1348668566be86f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Verordnungsparagraph beruht auf § 13 Abs 2 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40026897",
+      "hash": "sha256:b8c067a113fa3a3791fee812b46af5ffe75a0d5b28e64474598a895857e48f72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "beruht auf § 20 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40017549",
+      "hash": "sha256:7ea0b1b6ad4b106aa7c775d2e094061e44f10d52c36c672ace9209fc9fe15f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "beruht auf § 20 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40051852",
+      "hash": "sha256:7f1021370e90de08cf811b173788af4a2c97655762d61b661577829a5c706855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "beruht auf § 20 PunzG (aufgehoben), nicht modelliert"
+    }
+  ]
+}

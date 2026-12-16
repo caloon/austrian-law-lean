@@ -1,0 +1,39 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000641",
+  "indizes": [
+    "21 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GSpAutG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000641",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40011206",
+      "hash": "sha256:342bb06f772f190599720392e59ea4bee2974538b1a2b2d331c1c1e861110196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Landeszuschlag 150 %"
+    },
+    {
+      "kurz": "Oö. GSpAutG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000641",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40024212",
+      "hash": "sha256:5efde3c1a73aa481e2e38406671b91ee084f04191d8bf1fc2bdde6411e4fa6aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 60 zu 40"
+    }
+  ]
+}

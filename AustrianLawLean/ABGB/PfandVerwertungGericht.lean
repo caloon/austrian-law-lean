@@ -76,6 +76,8 @@ Das gerichtliche Verfahren der Feilbietung und der Zwangsversteigerung (§ 461 S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 461 bis 465 ABGB, OGH RS0025129, RS0011447, RS0011450, RS0011445 | `feilbietung_gdw`, `lesarten_461_weichen_ab_gdw`, `lesarten_462_weichen_ab_gdw`, `lesarten_464_weichen_ab_gdw`, `erloes_und_schuld_ausgeglichen`
+
 namespace AustrianLawLean.ABGB.PfandVerwertungGericht
 
 /-! ## § 461: Gerichtliche Feilbietung -/

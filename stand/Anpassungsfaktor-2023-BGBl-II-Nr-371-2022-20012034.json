@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20012034",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2023 (BGBl. II Nr. 371/2022)",
+      "gesetzesnummer": "20012034",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247433",
+      "hash": "sha256:4dc83d84349ad486edd7f8a0d9b893217ecbd61f0a300c1ef9d80a7316bbb749",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2023; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2023"
+    }
+  ]
+}

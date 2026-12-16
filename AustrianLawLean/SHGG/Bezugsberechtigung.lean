@@ -64,6 +64,8 @@ Asylberechtigte noch subsidiär Schutzberechtigte, Asylwerber oder Ausreisepflic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter`
+
 namespace AustrianLawLean.SHGG.Bezugsberechtigung
 
 /-- Rechtlicher Status der Person, die Sozialhilfe beantragt (§ 4 Abs 1 und 2 SHG-G). -/

@@ -93,6 +93,8 @@ nicht, ob die Novelle die Rechtslage geändert hat.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 15, 17, 18, 21 FHG, OGH RS0132735, RS0132736: Fristen, Wiederholungen, Studienjahr | `antrittMoeglich_iff`, `lage_satzung_mono`, `wortlaut_ne_rs`, `jahrWiederholungMitRS_monoton`
+
 namespace AustrianLawLean.FHG.Pruefungen
 
 open AustrianLawLean.Grundlagen (Datum)

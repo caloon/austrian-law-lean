@@ -1,0 +1,68 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000910",
+  "indizes": [
+    "8000 Raumordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40051972",
+      "hash": "sha256:6e22bbc410b80f0cae855efa9f8627fcdb17c8e3df9c2316d9039353779f6049",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LTI40051981",
+      "hash": "sha256:6ffcbed46d67c2e55a547df817d90f245eaa582f23d90d933426ff837ca505fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Abs 2, 5: Vorbehaltszweck und Einlösung"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LTI40051983",
+      "hash": "sha256:3cf4c861c9d60c7a4b4a7b5fe4cd5208050c24f1e8c2410f0999f5e90d803498",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40055134",
+      "hash": "sha256:3cd0a7f65878762cb7eef1bb501c5fd88ee58741df4c8849874f45567b8a426f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

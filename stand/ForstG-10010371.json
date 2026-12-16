@@ -1,0 +1,193 @@
+{
+  "gesetzesnummer": "10010371",
+  "indizes": [
+    "80/02 Forstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40256546",
+      "hash": "sha256:5d68e40f3ed223e2cac02a12686934b954b45282ae41c38e9abca76c5358d979",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wald.lean",
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
+      ],
+      "notiz": "Fassung seit 17.11.2023: Waldbegriff, Mindestgröße 1 000 m² und 10 m Breite, Ausnahmen"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40054054",
+      "hash": "sha256:ecdcae99b457e1c3bb3f0986dbcfd1410c1b9bade84d7db4c1b174c35138e37f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wald.lean",
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
+      ],
+      "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40029310",
+      "hash": "sha256:b0e21c745117e6e47f00a083017e5fb9ed45683544dbf2667fa19b8316cba833",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/WasserWald.lean",
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean",
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.6.2002: Wiederbewaldung (fünftes Kalenderjahr, Verlängerung um zwei bzw. fünf Jahre)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40172729",
+      "hash": "sha256:52005090687d6514097027752cf5d9829974b1aeae00c1a72d5c3d6d2527b2ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+      ],
+      "notiz": "Fassung seit 14.8.2015: Waldverwüstung, Abfall im Wald"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40029313",
+      "hash": "sha256:5f4bf52ed53916bd5fa55eb6db7d3c085cfc47684902df8e9d6cdab3430226de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodung.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.6.2002: Rodungsverbot und Bewilligung (Abs 2, 3, 6)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40089488",
+      "hash": "sha256:bbdf2c590424eedd0d25f61665014cb8addcaba294840f0822cdea608490a315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodung.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.8.2007: Ersatzleistung, Sicherheitsleistung, Erlöschen der Rodungsbewilligung"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12132163",
+      "hash": "sha256:74cf5763731190f71fbead4dbf4360a88e792bf7d3e96c23ccdd5249c7028fb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Betreten.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.1.1988: Betreten des Waldes zu Erholungszwecken, Zustimmung für Zelten und andere Nutzungen"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40029325",
+      "hash": "sha256:f409679909bf8810fd077172f9cfd495d6966cfe1da8a31f064401d89c8cd8d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Betreten.lean"
+      ],
+      "notiz": "Fassung seit 1.6.2002: Sperren des Waldes (befristet, dauernd, Eigengebrauch)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12132213",
+      "hash": "sha256:b9dd368282745ae4466ac1f43cb5b57bf7535b9b869d8ebe92254a4cddcc1ea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean",
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
+      ],
+      "notiz": "Fassung seit 1.1.1976: Kahlhiebe, Großkahlhieb (50 m, 600 m, 2 ha)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40256566",
+      "hash": "sha256:314bbfcd5a107108c371d8a7f0264b7f1ba6bb42fc2a9526d83456e671fbc2c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ForstG/Strafen.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean",
+        "AustrianLawLean/ForstG/Betreten.lean"
+      ],
+      "notiz": "Fassung seit 17.11.2023: Strafen Abs 1 (7 270 / 3 630 / 360 Euro), Abs 3 (150 / 730 / 3 630 Euro), Pilze über 2 kg pro Tag"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ForstG §1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wald.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2025100059_20261006L01@2026-12-09",
+        "JWR_2025100059_20261006L03@2026-12-09",
+        "JWR_2025100059_20261006L04@2026-12-09",
+        "JWR_2025100059_20261006L05@2026-12-09",
+        "JWR_2025100059_20261006L06@2026-12-09"
+      ],
+      "norm": "ForstG §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
+      ]
+    }
+  ]
+}

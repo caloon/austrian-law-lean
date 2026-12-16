@@ -118,6 +118,8 @@ angewandt, auch auf die Verlegung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 91, 92, 98, 99, 101, 108, 109, 169 ArbVG | `beratungSpaetestensAm_grenzen`, `rechtswirksamNach101_faelle`, `dauernd_grenzen_13_wochen`, `betriebsvereinbarung109_grenzen`, `pflichten109_faelle`
+
 namespace AustrianLawLean.ArbVG.Mitwirkung
 
 open AustrianLawLean.Grundlagen

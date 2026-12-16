@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20010833",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Verordnung zur Umsetzung des DiStG 2020",
+      "gesetzesnummer": "20010833",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40219536",
+      "hash": "sha256:c8172586c1d15b21d37173c1660f8c73b9d02934b28b906a6a6fe1ed8db4478a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Fiskalvertreter), BGBl. II Nr. 378/2019"
+    }
+  ]
+}

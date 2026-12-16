@@ -1,0 +1,69 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000615",
+  "indizes": [
+    "6800 Ausländergrunderwerb, Grundverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40008787",
+      "hash": "sha256:4ab29a8b3710a904536f1c1567f558e2359cebbcbb7d8f76df13669a3ec4d40d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 (Ziel)"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40007697",
+      "hash": "sha256:8b4d8728c3114b921c9e5451d92af348d000b6c1d6e594138e570be88ba628b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 4, Abs 2, Abs 3 Z 1, 2, 4, 5"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40016162",
+      "hash": "sha256:958fff6196b95b4a5b458d431df17679ecdf85a8c317536373008dc3dba0ec5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2, 3, 5 bis 10 (Auszug), Abs 2"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40007696",
+      "hash": "sha256:e772a361225fe2210fcbf15baefe8dda4dacefa6fa2e5d906c7eddcbc8d796f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Genehmigung.lean"
+      ],
+      "notiz": "§ 3 (Gleichstellung, nur erwähnt; nicht ausgewertet)"
+    }
+  ]
+}

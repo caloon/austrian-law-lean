@@ -68,6 +68,8 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §n"` für die §§ 30, 31, 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30 bis 34 GlBG (Gleichbehandlung bei Gütern und Dienstleistungen einschließlich Wohnraum: Geltungsbereich je Merkmal, unmittelbare und mittelbare Diskriminierung, Ausnahmen für ein Geschlecht und positive Maßnahmen, „nur Inländer“ als Lesart; Offen-Ausgang), Landesgericht und Landesverwaltungsgerichte (nicht bindend) | `bereiche_je_merkmal`, `guetter_verboten_voraussetzungen`, `inlaender_inserat_ausgaenge`, `guetter_alle_ausgaenge`, `guetter_offene_stufe_bleibt_offen`, `nein_geht_vor_offen`
+
 namespace AustrianLawLean.GlBG.Guetter
 
 open Grundlagen.Wertung

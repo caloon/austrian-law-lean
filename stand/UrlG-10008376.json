@@ -1,0 +1,181 @@
+{
+  "gesetzesnummer": "10008376",
+  "indizes": [
+    "60/01 Arbeitsvertragsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40144614",
+      "hash": "sha256:fd0c0f02deade2c000b5fe042a8f665639d16336303a19f5fe96443afa78f061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40137145",
+      "hash": "sha256:cc038731d71f78fead46f0b6480a1403388b1de9131831e6f09f2bc6cbb400bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/BUAG/Urlaub.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12097974",
+      "hash": "sha256:d32d921677bf5ebeb9c711bc51bc257e7c8c999196f3d6b74bbef262c3282271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12097976",
+      "hash": "sha256:468aa260c00449bbf9f8300025f0d6bbf51b9f888188977c78cba9f2de00fc64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12097982",
+      "hash": "sha256:bc72863842855827c358e0a60d44c5753298020a48e71470e743e1cb4bc00d54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40028855",
+      "hash": "sha256:1b80245a11581c16bd1c9015d1cbfe2d3282ce97827b36055019fd9130eed3bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12097975",
+      "hash": "sha256:fea35b0fce986d23e5f5a921b4bb79e15a3e6d62eb962b91196b6169eaf91999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Urlaubsentgelt.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40247600",
+      "hash": "sha256:6d97fb663afa365a6e6bf9df0eccfe740af697b45a43eaa6e8c769ce648e549a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Ersatzleistung.lean"
+      ],
+      "historisch": [
+        "NOR40031557"
+      ],
+      "notiz": "historisch: Fassung bis 31.10.2022 (Abs 2) zum Vergleich in UrlG/Ersatzleistung.lean"
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "UrlG §4 Abs5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/LAG/UrlaubKarenz.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "UrlG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrlG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrlG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrlG/Urlaubsentgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrlG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrlG/Ersatzleistung.lean"
+      ]
+    }
+  ]
+}

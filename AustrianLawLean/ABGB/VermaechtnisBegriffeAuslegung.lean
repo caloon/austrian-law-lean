@@ -46,6 +46,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 681, 682, 683 ABGB, OGH RS0012550, RS0009306 | `fremde_kinder_nur_soehne_toechter`, `naechste_gdw`, `naechste_nie_leer`, `gleiche_teile_summe_hoechstens`
+
 namespace AustrianLawLean.ABGB.VermaechtnisBegriffeAuslegung
 
 /-! ## § 681: Kinder -/

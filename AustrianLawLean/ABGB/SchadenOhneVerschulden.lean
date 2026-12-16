@@ -85,6 +85,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1305–1307, 1311, 1312 ABGB, OGH RS0027159, RS0027146, RS0022832, RS0022840, RS0132587, RS0085160 | `entlastet1305_gdw`, `regel1306_nie_pflicht`, `notstand_gdw`, `haftet1311_gdw`, `ersatz1312_grenzen`
+
 namespace AustrianLawLean.ABGB.SchadenOhneVerschulden
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

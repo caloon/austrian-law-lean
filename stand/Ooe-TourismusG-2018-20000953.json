@@ -1,0 +1,165 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000953",
+  "indizes": [
+    "83 Tourismus"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40018496",
+      "hash": "sha256:8989e6570cbaac02582b382c2ed62fae0a3f565dd0f52e4c56de028432729045",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40018497",
+      "hash": "sha256:8b8238c43124e885acfa8105ec08977c1324bf05f82b463489dbaf5a8125626f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO40019288",
+      "hash": "sha256:9ee9db4d411a017124c64e9fbfa2136555c0774c891c77be1c91e83951ac9b5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "mehrere Beitragsgruppen, Abs 3"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LOO40018501",
+      "hash": "sha256:022903b3a390b6f1d386f742af5764cd064910e1864d20b4c96f060683b343f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO40024543",
+      "hash": "sha256:2ca4c4b729633a0db288ed19cab7544bf0c702f58772f03f5e9f4da84ff2885c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Prozentsätze, Höchstbemessungsgrundlage, Mindestbeiträge"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40024546",
+      "hash": "sha256:0a3cf8a25f611b7727d250634e6995f4840a96284a5807e5c9f3bc7a06ae3a0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LOO40024547",
+      "hash": "sha256:5b9e470075d9d020619bef572600d0b017c699a72311bece92bb0bd10c85d4d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LOO40018509",
+      "hash": "sha256:06d067c8599d4aaddb3a6132f6f87afdf806a0bcf1d2e3a067fe2355d42c1b89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LOO40024548",
+      "hash": "sha256:597b30afb2ae52571634a2a387e21af62f15f86196822f889ad2b9cea0b89d9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40024549",
+      "hash": "sha256:f00486359f8e0df509512b73289120a442df5c8bb7493504ac1589c682c7c81f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LOO40018512",
+      "hash": "sha256:61b58270a9ac877d5c7774204a55ed5f66ff0a90c231fb18e5ef383f38d5b7b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "gesetzesnummer": "20001898",
+  "indizes": [
+    "26/01 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277145",
+      "hash": "sha256:5e537ff5ca35d5e202858bddfdaf3aba0fd432e00444dac801803a17f107ee47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ],
+      "notiz": "BWB, Zuständigkeiten; Fassung seit 24. 4. 2026"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40277151",
+      "hash": "sha256:52dd16904cb9a2ad01dafbae724c94226f16dba4a86a06a9cf4476001c840422",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WettbG/Anmeldegebuehr.lean",
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Anmeldegebühr, Fristbeginn; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40236076"
+      ]
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40258001",
+      "hash": "sha256:e596c285e5150f6e82103c04a5dede9af64e358584c89757414b184ede69999e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ],
+      "notiz": "Ermittlungsbefugnisse, Geldstrafen"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40277152",
+      "hash": "sha256:efa9b95990f1613be2542c95ac171d451ecc0c12be4c9f9414ef98fb145a2500",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ],
+      "notiz": "Kronzeugenregelung (Bonusantrag); Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40146392",
+      "hash": "sha256:3f3d371af737c823336f0c146143833521484676738377e08f59aac26bc293d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ],
+      "notiz": "Hausdurchsuchung, Auskunft"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WettbG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §10a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Anmeldegebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §11a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §11b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    }
+  ]
+}

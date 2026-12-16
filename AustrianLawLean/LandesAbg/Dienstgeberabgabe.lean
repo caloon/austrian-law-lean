@@ -57,6 +57,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Wiener Dienstgeberabgabe (U-Bahn-Steuer): 2 Euro je Dienstnehmer und angefangene Woche bei Beschäftigungsort in Wien, Befreiungen nach § 3 (Gebietskörperschaften, über 55 Jahre, Lehrlinge, bis zehn Wochenstunden, Hausbesorger und weitere), Rückerstattung bei Kleinstentgelt nach § 7 (Zuschläge nach Lesart zusammengerechnet); VfGH G35/92 (Rückerstattungsweg); kein Rechtssatz mit Zahlen | `abgabe_52_wochen`, `nicht_in_wien`, `alter_grenze`, `wochenstunden_grenze`, `weitere_befreiungen`, `gebietskoerperschaft`, `betrieb_beispiel`, `rueckerstattung_lesart`, `rueckerstattung_beispiele`
+
 namespace AustrianLawLean.LandesAbg.Dienstgeberabgabe
 
 /-- Die Abgabe je Dienstnehmer und angefangene Woche in Cent (§ 5: 2 Euro). -/

@@ -57,6 +57,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1358"` (125 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1358, 1359, 1361, 1362 ABGB | `regress_gleiche_teile`, `regress_summe_hoechstens_gezahlt`, `ohne_zahlung_kein_regress`, `entschaedigung_nach_verschulden`
+
 namespace AustrianLawLean.ABGB.BuergschaftRueckgriff
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

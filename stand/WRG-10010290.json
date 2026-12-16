@@ -1,0 +1,209 @@
+{
+  "gesetzesnummer": "10010290",
+  "indizes": [
+    "81/01 Wasserrechtsgesetz 1959"
+  ],
+  "normen": [
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12141085",
+      "hash": "sha256:280e13bdeebb6ed48695dd061eb41919694a08f559a9575901780810525d7940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Gemeingebrauch an öffentlichen Gewässern (Abs 1), private Gewässer (Abs 2)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12141150",
+      "hash": "sha256:bf8a95f3f83279da52113dd9df5b03a404ce932540330d15044516fdc61fba38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Bewilligungspflicht für Benutzung öffentlicher und privater Tagwässer"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12141151",
+      "hash": "sha256:6af27c35fbbba30e6e63e8db3275e78ef3aca28356ec511b1451d94401070136",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Grundwasser, Handpumpe, artesische Brunnen"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40044082",
+      "hash": "sha256:ec0dc3bd71b76a3008ced9fca7a519ad620d6262ca2c05168ac3dfb32f6bed94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean"
+      ],
+      "notiz": "Fassung seit 22.12.2003: bestehende Rechte, Gemeingebrauch ausgenommen"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40208951",
+      "hash": "sha256:8cb357b6e1dea7429b36317de7b48693af57e3bf3853b435e3c700e851c5fb54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 23.11.2018: Befristung (25 bzw. 90 Jahre), Antrag auf Wiederverleihung (fünf Jahre bis sechs Monate vor Ablauf)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12141094",
+      "hash": "sha256:8e4c668138108fc69073fcfe54ac5300b8e1b291563d970ec09c4db154347299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Erlöschen bei Unterbrechung über drei Jahre (lit g), Wiederaufnahmefrist mindestens ein Jahr; Altfassung NOR12130564 (Stand 1. 1. 1991, Abs 2 wortgleich) im Kopf von WRG/Bewilligung.lean zitiert (Issue #137).",
+      "historisch": [
+        "NOR12130564"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40127546",
+      "hash": "sha256:ca4bfb3417157b3bc875d7c9485b4f1ea98438133c7adfc69dfb403c86f22909",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 31.3.2011: Düngung 175 bzw. 210 kg Stickstoff je Hektar und Jahr (Abs 2 lit f)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40127550",
+      "hash": "sha256:a2c9e8c8ac24444a0d532fd45f5982fd60f7362dcedb2a42fbcdc218cb388fc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 31.3.2011: Bauten an Ufern und im Hochwasserabflussgebiet (30jährliches Hochwasser, 3 m lichte Höhe)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40067040",
+      "hash": "sha256:7b3edb1a235053e839b014086677313c701d87321488dd1cd251c586eea9f17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 11.8.2005: Entwässerung (3 ha, 20 l/s, 10 Prozent)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12141176",
+      "hash": "sha256:1b7834f20aae368cead33a9bc8fb1af3ed05103ca75a7d63d57968e6e32e9bc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean",
+        "AustrianLawLean/ABGB/Uferbefestigung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Schutz- und Regulierungswasserbauten"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40191823",
+      "hash": "sha256:72dd833ec2068b099f3e5bc91a2fa9b8c11baf86f6d30fea3789135d551d146e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WRG/Strafen.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 26.4.2017: Strafrahmen 3 630 / 14 530 / 36 340 Euro, Verjährung (Abs 7)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WRG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean",
+        "AustrianLawLean/WRG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean",
+        "AustrianLawLean/WRG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §137",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Strafen.lean"
+      ]
+    }
+  ]
+}

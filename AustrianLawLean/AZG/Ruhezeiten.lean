@@ -80,6 +80,8 @@ Mindestwerte. Dass die Ruhezeit nur ganze Stunden zählt, ist Vereinfachung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12 AZG, OGH RS0118915, RS0051930 | `regelungen_erweitern_nur`, `pause_unter_15_nie`, `ruhezeit_nie_unter_8`, `ruhezeit_monoton`
+
 namespace AustrianLawLean.AZG.Ruhezeiten
 
 /-- Summe einer Liste natürlicher Zahlen. -/

@@ -152,6 +152,8 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 19, 21 TNG 2011 (Timesharing): Anwendungsbereich, TNG 1997/2011; OGH RS0107389, RS0115410, RS0110645, RS0110644 (Bindung ohne Ausstieg) | `fassung_grenze`, `dauer_grenze`, `spaeteres_ende_bleibt_erfasst`, `tausch_vermittlung_ohne_dauer`, `veraeusserbar_kein_wichtiger_grund`, `dauer_allein_nie_uebermaessig`, `bindung_grenzen`
+
 namespace AustrianLawLean.TNG.Begriffe
 
 open AustrianLawLean.Grundlagen

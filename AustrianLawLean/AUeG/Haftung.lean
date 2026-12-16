@@ -61,6 +61,8 @@ Beiträge von den Sozialversicherungsbeiträgen gerechnet (höchstens bis null);
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 AÜG, OGH RS0120833 | `haftung_hoechstens_hauptschuld`, `haftung_entfaellt_bei_voller_iesg_deckung`, `haftung_sinkt_mit_iesg`
+
 namespace AustrianLawLean.AUeG.Haftung
 
 /-- Die Beträge (in Cent), um die es geht. -/

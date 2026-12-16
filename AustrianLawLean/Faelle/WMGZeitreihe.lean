@@ -49,6 +49,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht im impo
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Derselbe Haushalt in der Wiener Mindestsicherung 2019 und 2026 (Paar mit Kind; Wohngemeinschaft 2025 und 2026) | `haushalt_leistung`, `leistung_waechst_staerker`, `wohngemeinschaft_2025_2026`
+
 namespace AustrianLawLean.Faelle.WMGZeitreihe
 
 open WMG.Mindeststandards WMG.Zeitreihe

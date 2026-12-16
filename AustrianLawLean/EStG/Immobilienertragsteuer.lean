@@ -86,6 +86,8 @@ einer geerbten Wohnung (Zurechnung der Zeit des Erblassers, altes und neues Rech
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30, 30a EStG | `befreiung_unabhaengig_vom_erloes`, `fuenf_von_zehn_genuegt`, `steuer_hoechstens_dreissig_prozent_des_erloeses`
+
 namespace AustrianLawLean.EStG.Immobilienertragsteuer
 
 /-- Wie die Einkünfte zu ermitteln sind. -/

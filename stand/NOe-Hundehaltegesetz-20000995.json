@@ -1,0 +1,129 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000995",
+  "indizes": [
+    "40 Bundespolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40010354",
+      "hash": "sha256:95bcc021ccf93c14117e1d32775aa9659ff64a39b9bbb7ce9187520e01b53659",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Gefaehrlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40062822",
+      "hash": "sha256:8defb131a86542464fa59411a04c8c96421580112d5cb210f66f6da0e07379db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Gefaehrlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40062823",
+      "hash": "sha256:f48f660b48c9707fa00f5cc66585f1ddc259e8186819d7af0ff333ad070a5028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Fuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40062824",
+      "hash": "sha256:7f27fd40371c5e541f8b638dc7be141b00586ad6f7bb5daabe0b8d883576dfcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Gefaehrlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40062825",
+      "hash": "sha256:9a28c23457b536da0b55c1cdec1cfcff017a3b2e2d1df4d55cabad48e8a17fe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Gefaehrlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40062826",
+      "hash": "sha256:5c48c747e64352937d102c45a6513b905288e91b51ad6408100862ecef1a3d3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Gefaehrlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40043939",
+      "hash": "sha256:dc0bb2224661389fa597667be0ec220a53a4613937d6f43757e8217713a4a41e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Fuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Hundehaltegesetz",
+      "gesetzesnummer": "20000995",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40062832",
+      "hash": "sha256:97548c65e70ece7c2b13add58fada1bf5627e277c228ad71f426c72046f61711",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/NOeHHG/Fuehren.lean"
+      ]
+    }
+  ]
+}

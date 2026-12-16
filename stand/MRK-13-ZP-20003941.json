@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20003941",
+  "indizes": [
+    "19/05 Menschenrechte"
+  ],
+  "normen": [
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062432",
+      "hash": "sha256:532381ac9daba6e9291d3173f1657e3694206ec9ef465a6208bd11c0b13bcccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Abschaffung der Todesstrafe"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40062433",
+      "hash": "sha256:1f3b0b3b7621cba9ec7491070e37a19dc29e482c50a729a2bc179c0e9e005d88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verbot des Abweichens"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40256924",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verfassungsbestimmung"
+    }
+  ]
+}

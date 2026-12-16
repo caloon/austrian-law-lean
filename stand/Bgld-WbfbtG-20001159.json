@@ -1,0 +1,24 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001159",
+  "indizes": [
+    "8300 Wohnbauförderung, Wohnhaussanierung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. WbfbtG",
+      "gesetzesnummer": "20001159",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40019740",
+      "hash": "sha256:318a09309a4da0f741d62073262cdb3a3abe02b464645c2f4f5192a31c42dadf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Tarif 0,5 Prozent"
+    }
+  ]
+}

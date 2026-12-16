@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "10003860",
+  "indizes": [
+    "33 Bewertungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BewG 1955",
+      "gesetzesnummer": "10003860",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12042689",
+      "hash": "sha256:a8a4d44da9d919f6a06194ac21071b58f1ae2fb4466bdbebf4c977a0602250ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BWAG/Abgabe.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "BewG 1955",
+      "gesetzesnummer": "10003860",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12042634",
+      "hash": "sha256:b2b3d6a9462e50ebdfb1fe6df43d441ad43ce286693498d97cacbe713a3f42ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Vermoegen/Belastung.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
+      ],
+      "notiz": "nur Abs 2 Satzteil zitiert (Vermögensteuer)"
+    }
+  ]
+}

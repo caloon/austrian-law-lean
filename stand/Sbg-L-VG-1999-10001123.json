@@ -1,0 +1,174 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001123",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "LSB12014064",
+      "hash": "sha256:2b3894e30e47d1934e3aefe791a3dde6d4dcd678a362a4b42baeab132693a104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "LSB12014065",
+      "hash": "sha256:d1e68d74b1fb86efef9eca8ee123fa188aa2851e15fbc722d0252b5e3674d971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LSB12014067",
+      "hash": "sha256:8d5262e4e57bc0b9b0e7c1fdac9112242d324c426b8bc03a060ad4646c49ccaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "21",
+      "dokumentnummer": "LSB12014072",
+      "hash": "sha256:01680192b6af7cd1b544f4f00e970bb8be682d2f0c204dd514a62318767ba51e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "29",
+      "dokumentnummer": "LSB12014080",
+      "hash": "sha256:c462502fdb45960a451bb1e3e93869f578d022fbc9083e3ad2d6d2ad2749ed8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "22",
+      "dokumentnummer": "LSB40014699",
+      "hash": "sha256:f7423355f567356c0b6e8f00fe174107e4444cad26625894c8034ba1f9c39bf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 3. 2013)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "LSB40018519",
+      "hash": "sha256:96dff0c554679fcb8c50f2b0f206f8983258ffc19908c813a553c44c97e224a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 8. 4. 2016)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LSB40019530",
+      "hash": "sha256:7567410a74c6b8d335e07abc0343f9680389de30e5be5ab4a638938ee45c6196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 15. 6. 2017)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "LSB40026410",
+      "hash": "sha256:b9e4d83f03c2cfb267ade4315b595076281a8ae2873c30ddc650d41b34819882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 12. 2022)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "28",
+      "dokumentnummer": "LSB40029494",
+      "hash": "sha256:2d272e86c402c92afe0c2a90ceb1ef14d01be2a2523328cc02506304bfc14ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Untersuchungsausschuss (geltend seit 1. 9. 2025)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "LSB40029495",
+      "hash": "sha256:cc918e008e99c8be596827358000bda18f2b5c9b8f3b40862101e036524b027a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 9. 2025)"
+    }
+  ]
+}

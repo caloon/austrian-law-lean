@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20006885",
+  "indizes": [
+    "25/02 Strafvollzug"
+  ],
+  "normen": [
+    {
+      "kurz": "Vollzug von Strafen und der Untersuchungshaft durch elektronisch überwachten Hausarrest",
+      "gesetzesnummer": "20006885",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40121496",
+      "hash": "sha256:aae542a1afa24cc5484900cf01da75e1551927264c0965da199d9df549c32081",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 279/2010, § 3 Z 3 (Beschäftigung)"
+    },
+    {
+      "kurz": "Vollzug von Strafen und der Untersuchungshaft durch elektronisch überwachten Hausarrest",
+      "gesetzesnummer": "20006885",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40121498",
+      "hash": "sha256:0821e3e05395ae38ca1056f2dcb5d3ea65e9d5aff5bf78a956870c13e19e5253",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 279/2010, § 5 Abs 1 (22 Euro je angefangenem Kalendertag)"
+    }
+  ]
+}

@@ -82,6 +82,8 @@ bei den Gründen der Z 2 (Lesart; für die übrigen Gründe ergibt sich dasselbe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 1, 2, 5 Abs 2, Art 8 Abs 3 PersFrBVG (Schablone „Entzug der persönlichen Freiheit“: geschlossener Katalog der sieben Ziffern, zehn aufgelöste Gründe, Verbot der Freiheitsentziehung wegen Vertragsschuld, Voraussetzungen, gesetzliche Weise, Verhältnismäßigkeit, gelindere Mittel; Offen-Ausgang; ein Grund allein macht nie rechtmäßig), VfGH G53/2022, G187/2023, G164/2020 | `katalog_geschlossen`, `kein_grund_verboten`, `mangel_geht_vor_offen`, `grund_allein_nie_zulaessig`, `vertragsschuld_verboten`, `pruefe_bestimmt_bleibt`, `alle_gruende_erreichen_zulaessig`
+
 namespace AustrianLawLean.PersFrBVG.Katalog
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

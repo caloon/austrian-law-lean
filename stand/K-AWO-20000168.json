@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000168",
+  "indizes": [
+    "64 Kanal und Abfall"
+  ],
+  "normen": [
+    {
+      "kurz": "K-AWO",
+      "gesetzesnummer": "20000168",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40004153",
+      "hash": "sha256:0df0035390051b60a64c1adace0325ca5b1da67d6780477aefd142bbf4f4b359",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AWO",
+      "gesetzesnummer": "20000168",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LKT40015052",
+      "hash": "sha256:e1f30b3ac05e197932ffa647b4954e12a7d3163e9ac945f9b145b420d6cbf745",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

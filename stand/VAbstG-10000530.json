@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "10000530",
+  "indizes": [
+    "10/06 Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "VAbstG",
+      "gesetzesnummer": "10000530",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12014491",
+      "hash": "sha256:de8f4cd74523c2ff78944890675bbf75e1fc36df259ff315360227d704648048",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VAbstG/Volksabstimmung.lean"
+      ]
+    },
+    {
+      "kurz": "VAbstG",
+      "gesetzesnummer": "10000530",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40137023",
+      "hash": "sha256:a3c6585749292e26c101ea3018775d739174cc6bc6299bf72cd3353f6afdc113",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VAbstG/Volksabstimmung.lean",
+        "AustrianLawLean/Faelle/Volksbegehren.lean"
+      ]
+    }
+  ]
+}

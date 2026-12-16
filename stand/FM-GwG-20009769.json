@@ -1,0 +1,147 @@
+{
+  "gesetzesnummer": "20009769",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40266448",
+      "hash": "sha256:aa7c9a69a6ac6c122ef9d92c2c0e884ebbf332827c744cbdbd9acb46613e7ae4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Anlässe für Sorgfaltspflichten (15 000 Euro, Geldtransfer über 1 000 Euro)"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40266456",
+      "hash": "sha256:f7b33005773b6f9e3ef4940b4ad5626f02197b132124dc1c5eb590606a5de706",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Identifizierung natürlicher Personen, Verfahren Abs 2 und 4"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216650",
+      "hash": "sha256:41b4d00f7509b324cea896dd21bac3a4d7716704ed29fd26556efd149f409ea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Zeitpunkt der Identifizierung"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40266449",
+      "hash": "sha256:61521878eeec53e171394010cfa58de9ad8815ffaad8f4ea004fb0624638f037",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Risikobasierter Ansatz, vereinfachte Sorgfaltspflichten"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40216651",
+      "hash": "sha256:11529871fca43b5f1775eb220c6e8123780f62d122815315b7b234f1dc8cd9b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Verstärkte Sorgfaltspflichten"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40230839",
+      "hash": "sha256:3594d9e85c5d1db055c6efc9cbf74327b20eb7c9eb486bf6c045c75f33aef0cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Aufbewahrung zehn Jahre"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234457",
+      "hash": "sha256:7c4fb1685db1fce14360755459a735f35408c64bbb5ab373f345dd88222a3873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean",
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ],
+      "notiz": "Meldepflicht (Abs 1), Auskunft (Abs 2), Sparauszahlung mit Sperre von sieben Kalendertagen (Abs 3)"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40189678",
+      "hash": "sha256:a5ca1d96490293356ff8d1755199d763f50aa3004f54970c31b292d584e09788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ],
+      "notiz": "Abwicklung der Transaktion, Anordnung der Geldwäschemeldestelle (sechs Monate)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FM-GwG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FM-GwG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FM-GwG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ]
+    }
+  ]
+}

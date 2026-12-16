@@ -1,0 +1,144 @@
+{
+  "gesetzesnummer": "20010295",
+  "indizes": [
+    "97 Öffentliches Auftragswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40206713",
+      "hash": "sha256:7a6073639443973724473f5eb5ed0aa1ba2a643b0d99ea6891ad0afecf8e207e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 1 und 3 und Anmerkungen zitiert (Kundmachung BGBl. II Nr. 214/2026)"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40206714",
+      "hash": "sha256:e19c3e278eeeabc80ff021f4355968746fc108f33028d591f19e04cbc998f79a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 1, 2 und 5 zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40206715",
+      "hash": "sha256:edd62ae80497485d656b4cd7ab1dd62b403e0a6ae68812a98f21bab86f12036f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 3 und 4 (Lose bei Bauaufträgen) sinngemäß wiedergegeben"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40276039",
+      "hash": "sha256:c6d76b548c85c137559a9badcbd4ae0d2e08c21b092035bf4526eabff65b78f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 3 bis 5 (Lose bei Lieferaufträgen) zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40276048",
+      "hash": "sha256:aee31c20049aa16478b2359220b1e577be4f1a3a4a3521abc6c8538b88030c69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Direktvergabe.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "ab 1.3.2026 (BGBl. I Nr. 8/2026); Abs 2 bis 5 zitiert",
+      "historisch": [
+        "NOR40206747"
+      ]
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40276049",
+      "hash": "sha256:439213859cfd1f3966f14d67cf73fd2fe242bd28a8e8f577c802bae74a40ac45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Direktvergabe.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "ab 1.3.2026; Abs 2, 3 und 5 zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40276077",
+      "hash": "sha256:c818244a79cf9d4e8a29407af3dcf51367b219d6ab3ef57b89fe500d8991d435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVergG/Zuschlag.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BVergG 2018 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2023040060_20261106L01@2026-12-09"
+      ],
+      "norm": "BVergG 2018 §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVergG/Direktvergabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVergG 2018 §144",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVergG/Zuschlag.lean"
+      ]
+    }
+  ]
+}

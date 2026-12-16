@@ -246,6 +246,8 @@ der Hälfte auseinandergehen; welche das Unionsrecht verlangt, ist nicht entschi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 1 Z 1, 2 KSchG, §§ 343, 344 UGB, ErwGr 17 RL 2011/83/EU, EuGH C-464/01, OGH 7 Ob 94/14w, RS0065326, RS0115515 | `inklusion_kette`, `monoton_beruflicher_anteil`, `abwaerts_privat`, `zweifel_gegensaetzlich`
+
 namespace AustrianLawLean.KSchG.GemischterZweck
 
 open Geltungsbereich

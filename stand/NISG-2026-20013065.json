@@ -1,0 +1,246 @@
+{
+  "gesetzesnummer": "20013065",
+  "indizes": [
+    "41/01 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273885",
+      "hash": "sha256:abc013c94ee2579159703c50f6a62970d50660414d8f9c23a388d00a8a4ccd7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Wesentliche und wichtige Einrichtungen (Abs 1, 2, 6)"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40273886",
+      "hash": "sha256:66fc2d0ab788b7aaa56443d7d6088841ec0737649b46736cdbdf1a5013674c39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Größenklassen: groß ab 250 Mitarbeitern oder Umsatz über 50 und Bilanzsumme über 43 Mio Euro, mittel ab 50 oder über 10 und 10 Mio Euro"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40273887",
+      "hash": "sha256:1b6c3c1a1d40f943f1b468a1df9060698c1ed7488ee52f54a39708011c970c04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Einstufung durch Bescheid (Abs 1, 2); der Grund nach Abs 3 ist Parameter"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40273889",
+      "hash": "sha256:5f4576a779d11b33b611512e97606b3a17eb350135a106483a27f9508702b617",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Territorialität (Abs 1, 2); nur Abs 1 und 2 modelliert"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40273890",
+      "hash": "sha256:9f98e8969af81be925020136fb25fe23bf87f868de01904c7a7a0a3274aa6ed0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Registrierung.lean"
+      ],
+      "notiz": "Registrierung binnen drei Monaten ab Inkrafttreten, Änderungen binnen zwei Wochen oder drei Monaten; Fristende als Lesart"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40273894",
+      "hash": "sha256:4a654422d1f633eaf448b83a756d2caeacb504e5bf25acb31a39fa3a41ca6f8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Registrierung.lean"
+      ],
+      "notiz": "Selbstdeklaration zwölf Monate, Nachweis zwei Monate oder zwei Jahre, Prüfplan einen Monat im Voraus"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40273895",
+      "hash": "sha256:52deaa2c0a90b7a776dfdb3962ad911e7188e8be8c782335bcb48a6076e0a4cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Meldung.lean"
+      ],
+      "notiz": "Meldepflichten: Frühwarnung 24 Stunden, Meldung 72 Stunden (24 bei Vertrauensdiensten), Abschluss- und Fortschrittsbericht"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40273896",
+      "hash": "sha256:60bcdfb1be7e34f2a65164399cb64c9efc51b41ccd93c036dd947640b0f24e3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Meldung.lean"
+      ],
+      "notiz": "Erheblicher Cybersicherheitsvorfall (Abs 1; die Kriterien des Abs 2 sind Wertung des Aufrufers)"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40273899",
+      "hash": "sha256:35a09d654d4aea9de90ed8cb3a8756dbf1844b3c75669cfe281266cdf9f5fce3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Aufsicht.lean"
+      ],
+      "notiz": "Aufsichtsmaßnahmen bei wesentlichen Einrichtungen (Abs 1) und anlassbezogen bei wichtigen (Abs 2)"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40273900",
+      "hash": "sha256:fcf3be5bc79cac86b4c8309b97aa6fd5578fc9fe795b4d28cdd77c97542d48bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Aufsicht.lean"
+      ],
+      "notiz": "Durchsetzungsmaßnahmen: Aufforderung, Bescheid, Überwachungsbeauftragter, Untersagung der Leitung; Abs 7 als Liste der schweren Verstöße"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40273902",
+      "hash": "sha256:03a86afa3abe76026e7c32043be89118721d05251dadf947be1d5496039275d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Aufsicht.lean"
+      ],
+      "notiz": "Beschwerdegericht: Bundesverwaltungsgericht oder Verwaltungsgerichte der Länder"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40273905",
+      "hash": "sha256:0a7301b1b9133c82930305a98ef15efe346213e27776c6a1e393e432126f4dc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Verhängung durch die Bezirksverwaltungsbehörde, Strafbarkeit juristischer Personen, Sperre durch DSGVO-Geldbuße (Abs 7), Jahresbericht bis 31. März"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40273906",
+      "hash": "sha256:bcc367562a3e079e21fbf6b9ebedd1f03f79d5d2b323a68de4683e0e6b170eba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Höchststrafen: wesentlich 10 Mio Euro oder 2 %, wichtig 7 Mio Euro oder 1,4 %, sonst 50 000 Euro, bei Wiederholung 100 000 Euro"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40273907",
+      "hash": "sha256:41729ebc70c4e44315f1e4d23c99e3c0105ae158112d5821bdba7537a64f1ea8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Stellen der öffentlichen Verwaltung: Feststellungsbescheid statt Strafe (Abs 2, Verfassungsbestimmung); Abs 1 und Veröffentlichung nicht modelliert"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40273912",
+      "hash": "sha256:973edca1f1b6a72fe72dd8e209d4cd8673d906c51422975fbfd87f058189d15a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NISG/Registrierung.lean"
+      ],
+      "notiz": "Inkrafttreten 1. Oktober 2026 (nach neun Monaten mit dem nächstfolgenden Monatsersten); Abs 1 und 4 bis 9 nicht modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NISG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean",
+        "AustrianLawLean/NISG/Registrierung.lean",
+        "AustrianLawLean/NISG/Meldung.lean",
+        "AustrianLawLean/NISG/Aufsicht.lean",
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Abfragen \"NISG\", \"NISG §34\", \"NISG 2026 §34\": je 0 Treffer (das Gesetz gilt seit 1. Oktober 2026); Keine Rechtsprechung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NISG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean",
+        "AustrianLawLean/NISG/Registrierung.lean",
+        "AustrianLawLean/NISG/Meldung.lean",
+        "AustrianLawLean/NISG/Aufsicht.lean",
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Abfragen \"NISG\", \"NISG §34\", \"NISG 2026 §34\": je 0 Treffer (das Gesetz gilt seit 1. Oktober 2026); Keine Rechtsprechung"
+    }
+  ]
+}

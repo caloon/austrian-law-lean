@@ -131,6 +131,8 @@ UWG § 1 (`NOR40279746`), § 1a (`NOR40279747`), § 2 (`NOR40279748`), Anhang (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.6: UWG, MSchG und BVergG 2018 an einem Beispiel | `eva_marke`, `leo_gratis_kaffee`, `leo_hygiene`, `linz_vergabe`, `linz_stillhalten`
+
 namespace AustrianLawLean.Faelle.Sonnenbrot
 
 open UWG UWG.Geschaeftspraktik UWG.Ansprueche MarkSchG BVergG

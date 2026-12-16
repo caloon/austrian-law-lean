@@ -148,6 +148,8 @@ ausgerechnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 27a, 27b, 31 EStG, § 124b Z 384 | `krypto_tausch_keine_realisierung`, `altbestand_nach_einem_jahr_steuerfrei`, `krypto_verlust_nicht_gegen_sparzinsen`, `airdrop_voll_steuerpflichtig`
+
 namespace AustrianLawLean.EStG.Krypto
 
 open Kapitalertraege

@@ -116,6 +116,8 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 252 bis 257 ABGB | `patientenverfuegung_geht_vor`, `ablehnung_braucht_gericht`, `notfall_keine_zustimmung`, `wohnort_dauerhaft_vorher_gericht`, `Behandlung.mitVerfuegung`, `mitVerfuegung_wie_feststehend`, `mitVerfuegung_offen_unterbleibt_nicht` (offene Wirksamkeit der Patientenverfügung als »Hinweise« im Sinn des § 253 Abs 4 ABGB)
+
 namespace AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
 
 open ABGB.Erwachsenenschutz (Bereich)

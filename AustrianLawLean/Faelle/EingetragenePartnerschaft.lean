@@ -82,6 +82,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Lena und Mira, von der Begründung über die Auflösung wegen Verschuldens bis zur Aufteilung (sieben Fragen mit Zahlen) | `begruendung`, `klagefrist`, `einordnung_und_urteil`, `unterhalt`, `wohnung`, `ausgleich`, `aufteilungsfrist`
+
 namespace AustrianLawLean.Faelle.EingetragenePartnerschaft
 
 open EPG

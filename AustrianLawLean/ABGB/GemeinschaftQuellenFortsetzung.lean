@@ -57,6 +57,8 @@ Die Bestimmung der Rechte und Pflichten nach der Quelle der Gemeinschaft im Einz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 826, 827, 831, 832 ABGB, OGH RS0013355 | `ohne_vereinbarung_gilt_nicht`, `bei_widerspruch_beweist_der_ansprecher`, `bindung_schliesst_austritt_aus`, `lesarten_832_weichen_ab_gdw`, `immerwaehrend_nie_verbindlich`
+
 namespace AustrianLawLean.ABGB.GemeinschaftQuellenFortsetzung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -46,6 +46,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text: § 466d (0 Treffer), § 466e (0 Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 466d, 466e ABGB (Redlichkeit des Pfanderwerbers, Einziehung bei Inhaber- und Orderpapieren) | `redlichkeit466d_gdw`, `offener_guter_glaube_offen`, `einziehung_nur_inhaber_order`, `einziehung_vor_faelligkeit_gdw`, `keine_folge_ohne_vorfaelligkeit`
+
 namespace AustrianLawLean.ABGB.PfandErwerberRedlichkeitWertpapier
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

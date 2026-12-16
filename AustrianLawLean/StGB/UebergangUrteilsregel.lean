@@ -24,6 +24,8 @@ Tag des Inkrafttretens oder später fällt nicht unter den ersten Satz, die Rege
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Baustein: gleich lautende Übergangsregel der Anmerkungsartikel (Urteil erster Instanz vor dem Inkrafttreten, Aufhebung, §§ 1 und 61 StGB), OGH RS0112939, RS0088953 | `stichtag`, `aufgehoben_genannt`, `aufgehoben_ungenannt`, `erneuerung_unterscheidet`
+
 namespace AustrianLawLean.StGB.UebergangUrteilsregel
 
 open AustrianLawLean.Grundlagen (Datum)

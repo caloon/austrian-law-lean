@@ -8,6 +8,8 @@ Beispielfragen an die Module von AP 125 (Nächtigungsabgaben der neun Länder, T
 Die Antworten gelten im Modell (siehe Dateikopf der Module; die Altersgrenzen „bis zum vollendeten N. Lebensjahr“ sind Lesarten, die Beträge sind Grundbeträge im Gesetz, geltende Werte nach Verordnung oder Kundmachung wurden nur teilweise gefunden), Stand 7.12.2026, Fassung ab 1.1.2027. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Tourismusabgaben (Jugendlicher in Kärnten und Tirol, Wiener Ortstaxe für Kinder, Satz im Gebiet eines Tiroler Tourismusverbandes, Interessentenbeitrag in Niederösterreich, Mindestbetrag der Kärntner Tourismusabgabe) | `frage_jugendlicher`, `frage_wien_kind`, `frage_tirol_satz`, `frage_noe_interessentenbeitrag`, `frage_kaernten_mindestens`
+
 namespace AustrianLawLean.Fragen.Tourismusabgaben
 
 /-! ## Ein Jugendlicher auf Urlaub -/

@@ -117,6 +117,8 @@ Monate nach dem Ende.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 14, 17, 46 BMSVG | `selbstkuendigung_keine_verfuegung`, `unter_36_monaten_keine_verfuegung`, `beitrag_monoton`, `system_nach_beginn`
+
 namespace AustrianLawLean.BMSVG.Abfertigung
 
 /-- Welches Abfertigungssystem für ein Arbeitsverhältnis gilt. -/

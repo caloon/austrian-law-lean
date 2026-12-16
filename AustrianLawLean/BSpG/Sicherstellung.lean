@@ -79,6 +79,8 @@ einzelnen Bausparer nur mittelbar.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 Abs 2 und 4, § 10 BSpG | `beleihung_grenze`, `ersatz_rest_nach_deckel`, `entnahme_grenze`
+
 namespace AustrianLawLean.BSpG.Sicherstellung
 
 /-! ## § 10 Abs 1: Beleihungsgrenze -/

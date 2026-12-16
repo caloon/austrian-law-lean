@@ -75,6 +75,8 @@ verteilt werden (das Gesetz sagt es nicht). Der Zusammenhang von `finanzkraft` (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Landesumlage (§ 7 FAG 2024, Landesgesetze), Oö. Bezirksumlage § 3, Aufteilung nach Finanzkraft (Ergänzung zu `LandesAbg/Umlagen.lean`; Rechtsprechung dort, dazu VfGH A5/01 im Kopf) | `satz_im_rahmen_jedes_jahr`, `umlage_ohne_festbetrag_im_rahmen`, `ooe_rundung_nicht_monoton`, `kaernten_satz_nicht_fallend`, `bezirksumlage_ohne_verordnung_hoechstens_viertel`, `anteile_summe_hoechstens`
+
 namespace AustrianLawLean.LandesAbg.Umlagen
 
 open Wohnsitzabgaben (Land)

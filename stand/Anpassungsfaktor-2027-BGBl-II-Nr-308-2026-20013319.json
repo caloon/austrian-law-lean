@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20013319",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2027 (BGBl. II Nr. 308/2026)",
+      "gesetzesnummer": "20013319",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281407",
+      "hash": "sha256:f1a15718e6b98ac665bf5629319735c7c495597c7a1b3339dee6b402b1c5b3b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2027; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2027"
+    }
+  ]
+}

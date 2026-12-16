@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000878",
+  "indizes": [
+    "6930 Wasserversorgung, Beobachtungs-, Schutz- und Schongebiete"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. GWLG 1971",
+      "gesetzesnummer": "20000878",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40032760",
+      "hash": "sha256:3b920834ad529d99d4e6b8c2b710c61b822f995fc99d73edc15b036cc26b1440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

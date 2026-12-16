@@ -44,6 +44,8 @@ Abgefragt: `ris.py judikatur "Unv-Transparenz-G §2"`, `"… §3"` und `"… §6
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 6, 7 Unvereinbarkeits- und Transparenz-Gesetz (Einkommensmeldung, Kategorien, Fristen, Auftragsverbot) | `kategorie_mono`, `kategorie_grenzen`, `kategorie_luecke_cent`, `auftragsverbot_beispiele`
+
 namespace AustrianLawLean.PartG.Unvereinbarkeit
 
 open AustrianLawLean.Grundlagen

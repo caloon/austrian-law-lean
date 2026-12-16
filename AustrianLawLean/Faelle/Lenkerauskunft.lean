@@ -68,6 +68,8 @@ KFG § 103 (`NOR40253991`), § 134 (`NOR40279612`), § 43 (`NOR40277026`), § 44
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.15: Das Radarfoto, die Mutter und die Lenkerauskunft (§§ 103, 134, 43, 44 KFG, StVO § 99) | `huber_lenkerauskunft`, `huber_wiederholung`, `huber_wiedereinsetzung`, `huber_verkauf`
+
 namespace AustrianLawLean.Faelle.Lenkerauskunft
 
 open AustrianLawLean.KFG.Lenkerauskunft AustrianLawLean.AVG.Fristen

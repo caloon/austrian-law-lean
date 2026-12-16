@@ -1,0 +1,287 @@
+{
+  "gesetzesnummer": "10008251",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12096137",
+      "hash": "sha256:11004e87945f2e5dd68f3aaa7d6d9717bc02e4ac291badd32825b9567fbd8db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12096138",
+      "hash": "sha256:016097e730924696051f3449c0c7ccda85fe7d92aa225465927bce0cc739f4a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ],
+      "notiz": "nur Z 1 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40124809",
+      "hash": "sha256:66f0558ee08f4f27987b84f590d51544f8f997a0c69b3717c5e24a444484e880",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40124800",
+      "hash": "sha256:3b3abf18c2c409d6c92d9680262f47570eb03c1e90d4643af56142280c6694c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40157318",
+      "hash": "sha256:99fa3b2c45003813ac91e029ecc1c64bfa63e9cd46c93209176143a68f5996a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40124806",
+      "hash": "sha256:baa825499b7eddb1b60842b8ab3833546a1eeff0592148466675ecb5973cc42f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12096153",
+      "hash": "sha256:0334596e3f95086e6f02f26b00d657d2eb8236066bf8fdbc4a78d35da9430846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12096149",
+      "hash": "sha256:dc5d54ce127af9a5dea33e0a5eaef76a40be8c5b387d7d3f93a1574ba1d537df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12096156",
+      "hash": "sha256:c2f23cf3ff961f6718a73a53b22214bcf8bfab84161557660d83bc90f6d009cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12096157",
+      "hash": "sha256:1c935aa023081657b0f0c1cc67085aa4d4c1ce07374f2fb6b67c989fa3d38d0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12096158",
+      "hash": "sha256:afcee106ecb69f293e959ba8793d5b23672469ca967023aefcf9a7b23bd5cc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "nur genannt"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12096159",
+      "hash": "sha256:13ef3f709ade1a2b2a7b999effcc935d98617a47d8af0da653fc420513a27a16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "nur genannt"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12096160",
+      "hash": "sha256:bbf262e8398b907f078136f3b29af86a282e42ed79105c875b512c0bd1beca64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12096161",
+      "hash": "sha256:9f07505bf98ce47cfe0b51f271a893921a201dfdff13c5bb8d3c91238ef277ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12096162",
+      "hash": "sha256:db04e4ee98509bf707fe282582531fdecd1c3c0e4125cf0f52418b464d50bbb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ],
+      "notiz": "Abs 2 bis 4 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HbG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Beendigung.lean"
+      ]
+    }
+  ]
+}

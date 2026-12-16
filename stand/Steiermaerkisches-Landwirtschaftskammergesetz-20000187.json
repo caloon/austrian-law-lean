@@ -1,0 +1,24 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000187",
+  "indizes": [
+    "6000 Landwirtschaftskammer"
+  ],
+  "normen": [
+    {
+      "kurz": "Steiermärkisches Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000187",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40013512",
+      "hash": "sha256:cce851edbe7bb8da23097c12179a17e159b6660051050354b3efc87b3f524474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Kammerumlage, höchstens 3 Prozent des Einheitswertes, ab 1 Hektar"
+    }
+  ]
+}

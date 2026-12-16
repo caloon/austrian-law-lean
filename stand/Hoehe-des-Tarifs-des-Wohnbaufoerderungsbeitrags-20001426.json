@@ -1,0 +1,24 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001426",
+  "indizes": [
+    "8300 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Höhe des Tarifs des Wohnbauförderungsbeitrags",
+      "gesetzesnummer": "20001426",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40022557",
+      "hash": "sha256:4917bfaae0c7cd3366cb6bbeb9491b38286c84b1fd6c8b6a7eb5e30189c3ccb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Tarif 0,5 Prozent"
+    }
+  ]
+}

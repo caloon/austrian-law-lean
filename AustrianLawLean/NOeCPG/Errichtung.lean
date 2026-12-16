@@ -31,6 +31,8 @@ Die Verkehrserschließung nach § 5 Abs 1 und Abs 2, die Zu- und Abfahrt, die St
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 Abs 1, 5 Abs 3, 7 Abs 2, 11 Abs 2 NÖ CPG | `anzeigeRechtzeitig`, `kfzGenuegt`, `mobilheimStromGenuegt`, `strafeImRahmen`
+
 namespace AustrianLawLean.NOeCPG.Errichtung
 
 /-! ## Anzeige (§ 3 Abs 1) -/

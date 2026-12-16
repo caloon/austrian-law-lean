@@ -1,0 +1,33 @@
+{
+  "gesetzesnummer": "20013082",
+  "indizes": [
+    "25/02 Strafvollzug"
+  ],
+  "normen": [
+    {
+      "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
+      "gesetzesnummer": "20013082",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274976",
+      "hash": "sha256:9c81a5bc40c613058ff8732c95142b0cc4bbdffba05279461e7fe9c5d65486b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 340/2025, in Kraft seit 1.1.2026: 8,15 bis 12,22 Euro; nur als Wortlaut zitiert, das Modell rechnet mit § 52 Abs 1 StVG"
+    },
+    {
+      "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
+      "gesetzesnummer": "20013082",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40274978",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Promulgationsklausel (Grundlage § 52 Abs 1 und 2 StVG idF BGBl. I Nr. 31/2025), nur zitiert (Issue #164)"
+    }
+  ]
+}

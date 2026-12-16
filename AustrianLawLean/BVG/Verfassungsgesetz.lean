@@ -29,6 +29,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 44 Abs 1 B-VG, § 1 NRWO 1992 | `sperrminoritaet`, Beispiele 62 : 30 und 61 : 31
+
 namespace AustrianLawLean.BVG.Verfassungsgesetz
 
 /-- § 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern“ (importiert aus `NRWO`). -/

@@ -64,6 +64,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 269 bis 273 StGB (Widerstand gegen die Staatsgewalt, tätlicher Angriff, Verstrickungsbruch, Siegelbruch, Bekanntmachung, tätige Reue); Abs 4 nur für Abs 1; Verdrängung durch § 84 Abs 2 Z 4 | `widerstand_abs4`, `angriff_verdraengt_durch_84`, `verstrickung_reue`, `siegel_reue`
+
 namespace AustrianLawLean.StGB.Staatsgewalt
 
 open AustrianLawLean.Grundlagen.Wertung

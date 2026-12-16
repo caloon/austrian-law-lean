@@ -1,0 +1,64 @@
+{
+  "gesetzesnummer": "10003166",
+  "indizes": [
+    "20/05 Wohn- und Mietrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "RichtWG",
+      "gesetzesnummer": "10003166",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40022132",
+      "hash": "sha256:2afc75e81cdbd78c36823a6e6dbf9b956dafc7ef1b83b325f34356d7396798ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "RichtWG",
+      "gesetzesnummer": "10003166",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12037194",
+      "hash": "sha256:c385e9d3e4fd748875c102146a06c24ac6b6c6ee45243b4ec6e10a3a976ea714",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "RichtWG",
+      "gesetzesnummer": "10003166",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40273703",
+      "hash": "sha256:5b3921d3460fea09a20b72eafa97832896cd1ae1851191c7edc0e27daa4d4952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ],
+      "notiz": "Richtwerte ab 1.4.2024 und Valorisierung 1.4.2026 nur auf der Website der Statistik Österreich, nicht im RIS"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RichtWG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean"
+      ]
+    }
+  ]
+}

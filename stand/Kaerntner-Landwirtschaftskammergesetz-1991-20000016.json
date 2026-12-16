@@ -1,0 +1,24 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000016",
+  "indizes": [
+    "71 Landwirtschaftskammer"
+  ],
+  "normen": [
+    {
+      "kurz": "Kärntner Landwirtschaftskammergesetz 1991",
+      "gesetzesnummer": "20000016",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT40018533",
+      "hash": "sha256:38f018104d7410be2cc5d7e1683cf6e42b74f1f54bafab67c7f4df1ac93bfb94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Kammerumlage, Grundbetrag 49,00 Euro, Hebesatz höchstens 1200 Prozent"
+    }
+  ]
+}

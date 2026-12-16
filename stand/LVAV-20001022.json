@@ -1,0 +1,20 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001022",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "LVAV",
+      "gesetzesnummer": "20001022",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052549",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

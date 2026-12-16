@@ -1,0 +1,106 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000697",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/30 Wohnbauförderung, Wohnungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017897",
+      "hash": "sha256:32d99f72184d2746f4fba0c440c653750e7706c728a0d323c1269d5baf50e7b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Wiener Wohnbeihilfegesetz; Abs 4 Satz 1 und Abs 5 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017898",
+      "hash": "sha256:517e935f46c57fc27dc2ef4c235146c801992243c3ec757c3f95087716b489f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40017471",
+      "hash": "sha256:ecf243200f57d66b772e8a08cb39f20f20f04d0f55eac49163092b4aaf598027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur im Fall genannt, Abs 1 im Modell als Voraussetzung"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40017472",
+      "hash": "sha256:13df2dd2f009a07cb4a6f9331e1ea74a5d9fc903998b043e12e6e974a6b630b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1 und 4 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40017899",
+      "hash": "sha256:69321298b54805a97ebd2e1cff4fe29a4b75b32dcdcb22af70b3caf68a5cf279",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 7 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017474",
+      "hash": "sha256:25beffb864bfe5a3a642b6ce36410497d0193609f54b771c4a1d5f2d83a0b2a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 zitiert"
+    }
+  ]
+}

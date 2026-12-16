@@ -278,6 +278,8 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 11: strukturierter Arbeitsvertrag (Angestellter oder Arbeiter, Abschlusstag, Klauseln mit Zahlen) mit Befunden samt Norm in der Fassung des Abschlusstags, OGH-Rechtssatz, Rechtsfolge und Frist; §§ 19, 20, 36, 37 AngG, §§ 1158, 1159, 1486 ABGB, §§ 2, 2c, 2d, 2g, 19 AVRAG, §§ 2, 4, 7 UrlG, §§ 3, 9 bis 12 AZG, OGH RS0028444, RS0028854, RS0028265, RS0028327, RS0029953, RS0124682, RS0077517, RS0134421, RS0016688, RS0027889 u. a. | `abwaerts_p4_klauseln`, `abwaerts_p4_zulaessig`, `abwaerts_konkurrenz`, `abwaerts_ausbildung`, `ersetze_monoton`, `stichtag_konkurrenz_entgelt`, `stichtag_ausbildung_bindung`, `stichtag_allin`, `norm_total`, `beispiel_maengel`, `muster_ohne_befund`
+
 namespace AustrianLawLean.Pruefungen.Arbeitsvertragscheck
 
 open Grundlagen AngG.Arbeitsvertrag AVRAG

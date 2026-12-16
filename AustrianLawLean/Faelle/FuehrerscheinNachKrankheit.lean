@@ -65,6 +65,8 @@ RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.21: Führerschein nach Krankheit (fiktiv): FSG, FSG-GV, StVO § 4, KFG § 103 | `befristung_und_kontrollen`, `weiterlenken_fall`, `gutachten_aus_eignung`, `verlaengerung_erteilbar`, `variante_gruppe2`
+
 namespace AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung

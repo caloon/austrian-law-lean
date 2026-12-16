@@ -1,0 +1,26 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000130",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/10 Abgaben, Gebühren, Beiträge"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr GlücksspielautomatenabgabeG",
+      "land": "Wien",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40011485",
+      "hash": "sha256:a3426cec754496623107be6eea46beadc6721455ad4bac77fb4e54fa8c9b2a06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "1 400 Euro je Apparat ohne Bewilligung und Kalendermonat"
+    }
+  ]
+}

@@ -85,6 +85,8 @@ zitiert. Die Anwendung der zivilrechtlichen Altersregel (Lebensjahr vollendet mi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig`
+
 namespace AustrianLawLean.OoeFischG.Legitimation
 
 open Grundlagen

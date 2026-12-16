@@ -1,0 +1,242 @@
+{
+  "gesetzesnummer": "10008872",
+  "indizes": [
+    "60/01 Arbeitsvertragsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260833",
+      "hash": "sha256:ed5b45f60b39e510a449f65aaff138340a1a913d32c7a01af571cc4303b1f567",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40142985"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2c",
+      "dokumentnummer": "NOR40177160",
+      "hash": "sha256:c2bbd30246b08e47f4a08e0f8d61946a5739e858f3c49f9a189cc4e568cd944e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40075982"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2d",
+      "dokumentnummer": "NOR40177161",
+      "hash": "sha256:1e088df7e3c57d06bb52b411e270f104d0712fd16a525fe7a4fc475141a87a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Ausbildungskosten.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40075983"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2e",
+      "dokumentnummer": "NOR40177163",
+      "hash": "sha256:b9a478345e1de4fa507ffeb10ec483798a1d2ea21c60437c575b61b2c452aebd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "nur zitiert (Mäßigungsrecht), nicht modelliert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40118123",
+      "hash": "sha256:f757ccd79e8307f9a243bd97f91b27dc44d62de55b509da4ffb5cd56a9163015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert, Abs 6 nicht modelliert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12107362",
+      "hash": "sha256:c816b1e14f9e647308c667eaa66ec4d0133fb0da2735083109b05d32f224f14b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40062845",
+      "hash": "sha256:8f1ef3fbf51d67dde05f532e72d586768c16fa16f5272fbfcd9b0661412086dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert und modelliert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40033069",
+      "hash": "sha256:ea8de048abcba1fbc752289769a44b341838c794482dc668d87633d6d8ddd6bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40272333",
+      "hash": "sha256:cbaf18f6c3cbc88176992d4231cf258e9c3798aab3bd0a1f33d3d7c9ecf5ab4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean",
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40272334",
+      "hash": "sha256:687f714e69047768f27052aa729b7ca6d6f733d84305037401af5222d05c2a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean",
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2g",
+      "dokumentnummer": "NOR40177165",
+      "hash": "sha256:8dc079477f7986cd028376d43feb562081a0c62e36c0af0aab60612adfa1074d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "Pauschalentgelt, ab 1.1.2016"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40279649",
+      "hash": "sha256:203acab289bfa2bbd62e78fa14b10bf941f2cda128d0068fd695a26dae773bb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "Inkrafttreten Abs 1 Z 32, 34, 57 (Stichtage)"
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "AVRAG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §2d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Ausbildungskosten.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean"
+      ],
+      "notiz": "ein Treffer (RS0102122, § 3 AVRAG), nicht einschlägig"
+    }
+  ]
+}

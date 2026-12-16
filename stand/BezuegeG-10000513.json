@@ -1,0 +1,183 @@
+{
+  "gesetzesnummer": "10000513",
+  "indizes": [
+    "10/05 Bezüge, Unvereinbarkeit"
+  ],
+  "normen": [
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12015573",
+      "hash": "sha256:07d6e8cbd0f4e98b700bf071715b90f0fa1bf22f64000d75b3a0934f380ec311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40042214",
+      "hash": "sha256:cfa08718edea893af190555327c6d4f0c2a394750e0f742c426eb7de0bb81fd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40058631",
+      "hash": "sha256:126860323e9c151bb00cffe97285ccf6f5bc70a1cd77c61e9153b14345e80336",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40058632",
+      "hash": "sha256:9579800782f5f9f4dd7c743c017cd1650a3a5acb88efa61aea4366dd0a366c18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "49e",
+      "dokumentnummer": "NOR40106520",
+      "hash": "sha256:3b8d2f478af3ea60909454b4580e9462c822d7327f32d8accd1318fe834cfa7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "49f",
+      "dokumentnummer": "NOR12016240",
+      "hash": "sha256:2477c1cfe8682d3f8920e4e5bce30feb9f201208af96ef28d4769b802cfad3d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "49g",
+      "dokumentnummer": "NOR40058645",
+      "hash": "sha256:869bf2f976dabf598018772f684bf2a422cad259e2225fb7852a85ed48f2df42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §24",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §25",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §49e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §49e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    }
+  ]
+}

@@ -157,6 +157,8 @@ Der gewichtete Durchschnittspreis (Abs 4 bis 7) ist die zuletzt kundgemachte Ein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 bis 5, 43 TabStG 2022 (Sätze je Zeitraum, Mindeststeuer, Kleinverkaufspreis), BMF-Kundmachung Nr. 13/2026, VwGH Ra 2025/16/0092, Ro 2024/16/0006, Ro 2024/16/0008 | `mindeststeuer_kundmachung_2026`, `zigarette_je1000_ist_maximum`, `zigarette_2027_nie_billiger`, `mindeststeuer_greift_bis_kvp_3010`, `packung_8_50_februar_2027`, `laenge_faktor_monoton`, `feinschnitt_gleichstand_100g`, `eliquid_nikotinbeutel_saetze`, `festbetraege_sinken_nie`
+
 namespace AustrianLawLean.TabStG.Steuer
 
 /-- Die Warenarten mit eigenem Satz in § 4 Abs 1: Zigaretten (Z 1), Zigarren und Zigarillos (Z 2), Feinschnitt (Z 3), anderer

@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gesetze_gliederung as gg  # noqa: E402
+import gesetzesgruppen  # noqa: E402
 from umfang_karte import farbe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -277,7 +278,7 @@ def zeile_html(d: dict, norm: dict | None) -> str:
 
 
 def gruppenzeile(k: Knoten, kurz: str, anzahl: int, erfasst: int) -> str:
-    # `data-tiefe`: Rang in der Gliederung, damit `site/seite.js` beim Filtern leere Einheiten ausblendet
+    # `data-tiefe`: Rang in der Gliederung, damit `web/src/scripts/tabelle.ts` beim Filtern leere Einheiten ausblendet
     return (f'<tr id="g{k.nr}" class="gruppe" data-tiefe="{len(k.pfad())}"><th colspan="4">{e(k.name)} '
             f'<span class="zahl">({zahl(erfasst)} von {zahl(anzahl)})</span></th></tr>')
 
@@ -399,12 +400,18 @@ def erfasst_ist_d(d: dict, stand_map: dict[str, dict]) -> bool:
     return n is not None and erfasst_ist(n)
 
 
+def gesetz_seitenname(kurz: str) -> str:
+    """Name der Seite eines Gesetzes unter `gesetze/`: Kurzname klein, Leerzeichen als Bindestrich („EStG 1988“ →
+    „estg-1988“)."""
+    return "-".join(kurz.lower().split())
+
+
 # --- Seite je Gesetz -----------------------------------------------------------------------------------
 
 
 def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
-    """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, md, tiefe}, Zahlen für Karte und Tabelle)."""
-    kurz, slg = g["kurz"], g["kurz"].lower()
+    """Erzeugt die Seiten eines Gesetzes. Ergebnis: (Seiten als {rel_url, titel, md, tiefe}, Zahlen für Karte und Tabelle)."""
+    kurz, slg = g["kurz"], gesetz_seitenname(g["kurz"])
     eintraege = daten["eintraege"]
     normen = [n for n in stand["normen"] if n["gesetzesnummer"] == g["gesetzesnummer"] and not n.get("land")]
     stand_map, ausserhalb = zuordnen(eintraege, normen)
@@ -428,7 +435,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
               f'<p class="gz">{balken(x_s, n_s)} {zaehlung(x_s, n_s)}. Fassung vom {e(daten["stand"])}; '
               f'<a href="gesetze/{slg}.html">Gliederung und Anteile</a>.</p>\n\n'
               + tabelle_html(s, stand_map) + "\n")
-        out.append({"rel_url": s.rel_url, "md": md, "tiefe": 2})
+        out.append({"rel_url": s.rel_url, "titel": titel, "md": md, "tiefe": 2})
         einheiten.append({"pfad": s.rel_url, "titel": titel, "x": x_s, "n": n_s, "reihen": tabelle_daten(s, stand_map)})
     # Gliederungsseite: Seitenknoten und, soweit Platz ist, die Untereinheiten darin (Sprung zur Zeile in der Tabelle)
     seite_von: dict[int, list[Seite]] = {}
@@ -531,7 +538,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict) -> tuple[list[dict], dict]:
             for n in ausserhalb)
         md.append('<div class="table-wrap"><table class="gesetze"><thead><tr><th>§ / Art.</th><th>Hinweis</th>'
                   f"<th>Lean-Module</th></tr></thead><tbody>{reihen}</tbody></table></div>\n")
-    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "md": "\n".join(md), "tiefe": 1})
+    out.insert(0, {"rel_url": f"gesetze/{slg}.html", "titel": f"{kurz}: {g['titel']}", "md": "\n".join(md), "tiefe": 1})
     # Dieselbe Seite und ihre Einheiten als Daten für den Bau mit Astro (web/src/pages/gesetze/, konzepte/astro-umstieg.md U3)
     daten_astro = {"id": slg, "pfad": f"gesetze/{slg}.html", "kurz": kurz, "titel": g["titel"],
                    "gesetzesnummer": g["gesetzesnummer"], "fassung": daten["stand"], "x": erfasst, "n": gesamt,
@@ -553,11 +560,89 @@ def _nachfahren(k: Knoten) -> list[Knoten]:
     return aus
 
 
-# --- Übersicht: alle Gesetze im Modell --------------------------------------------------------------------
+# --- Übersicht: alle Gesetze im Modell und Sachgebiete (RIS-Index, Issue #1122) ---------------------------
+
+# Sachgebiete (erste Ziffer des RIS-Index) und zweistellige Hauptgruppen der Bundesrechts-Systematik: Wortlaut aus dem
+# „Index des Bundesrechts“ des RIS (`tools/ris_systematik.json`, dort mit URL und Abrufdatum). Nichts davon ist geraten;
+# das RIS schreibt die Bezeichnungen in Großbuchstaben, die Anzeige setzt sie nur in die übliche Schreibung um (siehe
+# `anzeige_name`; `verify/test_gesetze.py` prüft, dass dabei kein Wort geändert wird). Die Seitennamen (`id`) sind unsere.
+# Landesrecht hat je Bundesland eine eigene Systematik und steht je Bundesland auf einer eigenen Seite („Landesrecht Wien“),
+# Bundesnormen ohne 1x–9x-Index (auch neu angelegte, deren `indizes` noch fehlt) unter „Ohne Zuordnung“.
+SYSTEMATIK: dict = json.loads((Path(__file__).resolve().parent / "ris_systematik.json").read_text(encoding="utf-8"))
+SYSTEMATIK_QUELLE = SYSTEMATIK["quelle"]
+SYSTEMATIK_ABRUF = SYSTEMATIK["abgerufen"]
+SYSTEMATIK_DATEN = {"quelle": SYSTEMATIK_QUELLE,
+                    "abgerufen": ". ".join(str(int(t)) for t in reversed(SYSTEMATIK_ABRUF.split("-")))}   # „16. 12. 2026“
+_KLEIN = {"und", "oder", "gemäß", "für"}                             # Bindewörter und Verhältniswörter
+_ADJEKTIV = {"allgemein", "allgemeine", "internationale", "soziale", "außerstreitiges", "sonstiges", "forstwirtschaftliche"}  # außer am Anfang klein
+# Das RIS setzt in Großbuchstaben „SS“ für „ß“; die Anzeige schreibt die Wörter mit ß (SS = ß gilt nur hier, `.upper()` kehrt es um)
+_ESZETT = {"strassenverkehrsrecht": "straßenverkehrsrecht", "strassenbau": "straßenbau", "aussenhandel": "außenhandel",
+           "ausserstreitiges": "außerstreitiges"}
+_ANZEIGE_AUSNAHME = {"17": "Vereinbarungen gemäß Art. 15a B-VG"}   # steht im RIS schon gemischt („15a“)
+SACHGEBIET_IDS = (("1", "verfassung"), ("2", "justiz"), ("3", "finanzen"), ("4", "sicherheit"), ("5", "wirtschaft"),
+                  ("6", "arbeit-soziales"), ("7", "bildung-kultur"), ("8", "gesundheit-umwelt"), ("9", "verkehr-bauen"))
 
 
-def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict]) -> tuple[list[dict], int]:
-    """Alle Gesetze, aus denen `stand.json` etwas führt, mit der Zahl der Dokumente im RIS (`site/umfang.json`).
+def anzeige_name(code: str, amtlich: str) -> str:
+    """RIS-Bezeichnung (Großbuchstaben) in die übliche Schreibung: Satzanfang groß, Hauptwörter groß, Bindewörter und
+    Eigenschaftswörter nach dem Anfang klein („ZIVILPROZESS, AUSSERSTREITIGES VERFAHREN“ → „Zivilprozess, außerstreitiges Verfahren“)."""
+    if code in _ANZEIGE_AUSNAHME:
+        return _ANZEIGE_AUSNAHME[code]
+    worte = []
+    for i, w in enumerate(amtlich.split()):
+        wort, satzzeichen = re.fullmatch(r"(.*?)([,;]*)", w).groups()   # „STRASSENBAU,“ → „straßenbau“ + „,“
+        k = _ESZETT.get(wort.lower(), wort.lower())
+        worte.append((k.capitalize() if i == 0 or not (k in _KLEIN or k in _ADJEKTIV) else k) + satzzeichen)
+    return " ".join(worte)
+
+
+SACHGEBIETE: tuple[tuple[str, str, str], ...] = tuple(
+    (z, sid, anzeige_name(z, SYSTEMATIK["sachgebiete"][z])) for z, sid in SACHGEBIET_IDS)
+SACHGEBIET_BY_ZIFFER = {z: (sid, name) for z, sid, name in SACHGEBIETE}
+OHNE_ZUORDNUNG_ID = "ohne-zuordnung"
+OHNE_ZUORDNUNG_NAME = "Ohne Zuordnung (Bundesnormen ohne Index)"
+LANDESRECHT_PRAEFIX = "landesrecht-"   # eine Seite je Bundesland (`landesrecht-wien`), damit keine Seite zu groß wird (#1122)
+
+
+def landesrecht_id(land: str) -> str:
+    return LANDESRECHT_PRAEFIX + slug(land)
+# Zweistellige Hauptgruppen („20“ → „Privatrecht allgemein“); ein unbekannter Code fällt auf „Gruppe XX“ zurück, nie auf Geratenes
+GRUPPEN_NAMEN: dict[str, str] = {c: anzeige_name(c, n) for c, n in SYSTEMATIK["gruppen"].items() if n != "FREI"}   # „FREI“ = nicht vergeben
+
+
+def gruppe_name(code: str) -> str:
+    return GRUPPEN_NAMEN.get(code) or f"Gruppe {code}"
+
+
+def sachgebiet_zuordnen(kreis: str, indizes: list[str] | None) -> tuple[str, str, str, str]:
+    """Ordnet ein Gesetz einem Sachgebiet zu: `(sachgebiet_id, gruppe_code, gruppe_name, ris_index)`.
+
+    Bundesrecht folgt amtlich der Bundesrechts-Systematik (`1x`–`9x`, zweistellige Gruppe als zweite Ebene).
+    Landesrecht verwendet je Bundesland eine eigene Systematik und wird nicht geraten, sondern unter
+    `ohne-zuordnung` nach Bundesland gruppiert.
+    """
+    liste_idx = [x.strip() for x in (indizes or []) if isinstance(x, str) and x.strip()]
+    erster = liste_idx[0] if liste_idx else "ohne Index"
+    if kreis == "Bund":
+        for idx in liste_idx:
+            m = re.match(r"^([1-9])(\d)(?:/\d{2})?\s+(.+)$", idx)
+            if m:
+                ziffer, zweit = m.group(1), m.group(2)
+                sid, _ = SACHGEBIET_BY_ZIFFER[ziffer]
+                gcode = ziffer + zweit
+                return sid, gcode, gruppe_name(gcode), idx
+    return OHNE_ZUORDNUNG_ID, kreis, kreis, erster
+
+
+def systematik_satz() -> str:
+    """Herkunft der Bezeichnungen (Markdown-Seiten; `web/src/pages/gesetze/` schreibt denselben Satz)."""
+    return (f'Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href="{e(SYSTEMATIK_QUELLE)}">Index des Bundesrechts</a> '
+            f'des RIS (abgerufen am {SYSTEMATIK_DATEN["abgerufen"]}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.')
+
+
+def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict],
+                 indizes_map: dict[tuple, list[str] | None] | None = None) -> tuple[list[dict], int]:
+    """Alle Gesetze, aus denen `stand/` etwas führt, mit der Zahl der Dokumente im RIS (`site/umfang.json`).
     Ergebnis: (Zeilen, Zahl der Normen ohne Gesetz in der geltenden Fassung des RIS)."""
     im_ris = {(g["kreis"], g["gesetzesnummer"]): g for g in umfang["gesetze"]}
     nach_gesetz: dict[tuple[str, str], dict] = {}
@@ -571,6 +656,7 @@ def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict]) -> tuple[li
         if erfasst_ist(n):
             z["nors"].add(n["dokumentnummer"])
     zeilen = []
+    idx_map = indizes_map or {}
     for (kreis, nr), z in nach_gesetz.items():
         r = im_ris[(kreis, nr)]
         gesamt = r["dokumente"]
@@ -578,10 +664,130 @@ def alle_gesetze(stand: dict, umfang: dict, detail: dict[str, dict]) -> tuple[li
         d = detail.get(nr) if kreis == "Bund" else None
         if d:
             x, gesamt = d["erfasst"], d["gesamt"]
+        land_key = None if kreis == "Bund" else kreis
+        ris_indizes = idx_map.get((land_key, nr)) or []
+        sg_id, grp_code, grp_name, ris_idx = sachgebiet_zuordnen(kreis, ris_indizes)
         zeilen.append({"kreis": kreis, "nr": nr, "kurz": z["kurz"], "titel": r["titel"], "gesamt": gesamt, "x": x,
-                       "detail": d["rel_url"] if d else None})
+                       "detail": d["rel_url"] if d else None,
+                       "sachgebiet": sg_id, "gruppe_code": grp_code, "gruppe_name": grp_name, "index": ris_idx})
     zeilen.sort(key=lambda z: (-z["x"], -(z["x"] / z["gesamt"] if z["gesamt"] else 0), z["kurz"]))
     return zeilen, ausserhalb
+
+
+def _zeile_daten(z: dict) -> dict:
+    return {
+        "kurz": z["kurz"],
+        "titel": z["titel"][:90],
+        "kreis": z["kreis"],
+        "x": z["x"],
+        "n": z["gesamt"],
+        "href": z["detail"] or RIS_GESETZ.format(
+            kreis="Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], ""),
+            nr=z["nr"],
+        ),
+        "ris": not z["detail"],
+        "index": z["index"],
+    }
+
+
+def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Gruppiert alle Gesetze in die neun Bundes-Sachgebiete (`1x`–`9x`) plus `ohne-zuordnung`.
+
+    Landesrecht steht je Bundesland auf einer eigenen Seite `landesrecht-<land>`, Bundesnormen ohne 1x–9x-Index unter `ohne-zuordnung`.
+    Ergebnis: `(seiten_md, sachgebiete_daten)` für Markdown-Tests und Astro (`.daten/sachgebiete/<id>.json`).
+    """
+    nach_sg: dict[str, list[dict]] = {}
+    laender: set[str] = set()
+    for z in zeilen:
+        sid = z["sachgebiet"]
+        if sid == OHNE_ZUORDNUNG_ID and z["kreis"] != "Bund":   # Landesrecht: eine Seite je Bundesland
+            sid = landesrecht_id(z["kreis"])
+            laender.add(z["kreis"])
+        nach_sg.setdefault(sid, []).append(z)
+
+    reihenfolge: list[tuple[str, str, str]] = [
+        (sid, f"{z}x", name) for z, sid, name in SACHGEBIETE
+    ] + [(landesrecht_id(land), "–", f"Landesrecht {land}") for land in sorted(laender)
+         ] + [(OHNE_ZUORDNUNG_ID, "–", OHNE_ZUORDNUNG_NAME)]
+
+    seiten_md: list[dict] = []
+    daten_liste: list[dict] = []
+    for sid, code, name in reihenfolge:
+        sg_zeilen = nach_sg.get(sid, [])
+        if not sg_zeilen:
+            continue
+        nach_grp: dict[tuple[str, str], list[dict]] = {}
+        for z in sg_zeilen:
+            nach_grp.setdefault((z["gruppe_code"], z["gruppe_name"]), []).append(z)
+        grp_keys = sorted(nach_grp, key=lambda kv: kv[0])
+        gruppen_daten = []
+        abschnitte_md = []
+        for gcode, gname in grp_keys:
+            gz = nach_grp[(gcode, gname)]
+            gx = sum(z["x"] for z in gz)
+            gn = sum(z["gesamt"] for z in gz)
+            ueberschrift = (f"{gcode} {gname}" if code.endswith("x")
+                            else "Gesetze und Verordnungen" if gname in LAND_KREIS else "Bundesnormen ohne Index")
+            gruppen_daten.append({
+                "code": gcode,
+                "name": gname,
+                "titel": ueberschrift,
+                "anzahl": len(gz),
+                "x": gx,
+                "n": gn,
+                "zeilen": [_zeile_daten(z) for z in gz],
+            })
+            abschnitte_md.append(
+                f"## {e(ueberschrift)}\n\n"
+                f"{len(gz)} Gesetze, {zahl(gx)} von {zahl(gn)} Dokumenten erfasst ({prozent(gx, gn)}).\n\n"
+                + tabelle_rahmen([tabellenzeile(z) for z in gz], sortierbar=True)
+            )
+        sg_x = sum(z["x"] for z in sg_zeilen)
+        sg_n = sum(z["gesamt"] for z in sg_zeilen)
+        pfad = f"gesetze/sachgebiet/{sid}.html"
+        daten_liste.append({
+            "id": sid,
+            "pfad": pfad,
+            "code": code,
+            "name": name,
+            "anzahl": len(sg_zeilen),
+            "x": sg_x,
+            "n": sg_n,
+            "systematik": SYSTEMATIK_DATEN,
+            "gruppen": gruppen_daten,
+        })
+        seiten_md.append({
+            "rel_url": pfad,
+            "titel": f"Gesetze: {name}",
+            "tiefe": 2,
+            "md": (
+                '<p class="quelle"><a href="gesetze.html">← Gesetze</a> · '
+                '<a href="gesetze/alle.html">Alle Sachgebiete</a></p>\n\n'
+                f"# {e(name)}\n\n"
+                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Dokumenten im Modell ({prozent(sg_x, sg_n)}). "
+                f"{systematik_satz()}\n\n"
+                + "\n\n".join(abschnitte_md) + "\n"
+            ),
+        })
+    return seiten_md, daten_liste
+
+
+def sachgebiete_uebersicht_html(sachgebiete_daten: list[dict]) -> str:
+    """Übersichtstabelle der Sachgebiete für `gesetze/alle.html` (Markdown-Fassung für Tests)."""
+    reihen = []
+    for sg in sachgebiete_daten:
+        anteil = sg["x"] / sg["n"] if sg["n"] else 0
+        stil = f' style="--a:{100 * anteil:.1f}%;--f:{farbe(anteil)}"' if anteil else ""
+        reihen.append(
+            f'<tr><td><a href="{e(sg["pfad"])}">{e(sg["name"])}</a></td>'
+            f'<td>{e(sg["code"])}</td>'
+            f'<td class="zahl" data-wert="{sg["anzahl"]}">{zahl(sg["anzahl"])}</td>'
+            f'<td class="zahl" data-wert="{sg["x"]}">{zahl(sg["x"])} von {zahl(sg["n"])}</td>'
+            f'<td class="zahl anteil" data-wert="{100 * anteil:.3f}"{stil}>{prozent(sg["x"], sg["n"])}</td></tr>'
+        )
+    return ('<div class="table-wrap"><table class="gesetze"><thead><tr>'
+            '<th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th>'
+            '</tr></thead><tbody>' + "".join(reihen) + "</tbody></table></div>")
 
 
 def tabellenzeile(z: dict) -> str:
@@ -593,14 +799,14 @@ def tabellenzeile(z: dict) -> str:
     else:
         k = "Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], "")
         name = f'<a class="ris" href="{RIS_GESETZ.format(kreis=k, nr=z["nr"])}">{e(z["kurz"])}</a>'
-    # `data-wert`: wonach `site/seite.js` die Zahlenspalten ordnet und filtert (Anteil in Prozent)
+    # `data-wert`: wonach `web/src/scripts/tabelle.ts` die Zahlenspalten ordnet und filtert (Anteil in Prozent)
     return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}</td><td>{e(z['kreis'])}</td>"
             f'<td class="zahl" data-wert="{z["x"]}">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
             f'<td class="zahl anteil" data-wert="{100 * anteil:.3f}"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
 
 
 def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
-    """Mit `sortierbar` ordnet ein Klick auf den Spaltenkopf um, ein Trichter daneben filtert (`site/seite.js`).
+    """Mit `sortierbar` ordnet ein Klick auf den Spaltenkopf um, ein Trichter daneben filtert (`web/src/scripts/tabelle.ts`).
     `data-art="zahl"` ordnet nach `data-wert`, zuerst absteigend; `data-filter` wählt die Art des Filters (Text,
     Auswahl der vorkommenden Werte, Zahl von–bis). Die Reihenfolge aus dem Bau (nach „Im Modell“) gilt als geordnet."""
     if not sortierbar:
@@ -625,6 +831,15 @@ def karten_html(detail: list[dict], hervorgehoben: set[str]) -> str:
     return '<div class="entry">' + "".join(karten) + "</div>"
 
 
+def gruppen_html(gruppen: list[dict]) -> str:
+    """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze/alle.html` (dasselbe baut `web/src/pages/gesetze/alle.astro`)."""
+    punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
+                     f'{zahl(g["dokumente"])} Dokumente</li>' for g in gruppen)
+    return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in dieser Liste, sondern je Gruppe auf einer '
+            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>); ist eines davon im Modell, steht es auch hier:</p>'
+            f'<ul class="gruppen-liste">{punkte}</ul>')
+
+
 TOP = 40  # (auch in der Überschrift in site/gesetze.md) so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle.html`
 
 
@@ -632,7 +847,8 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
     """Ergebnis: (Karten, Tabelle für `gesetze.md`, weitere Seiten, Zahlen). Fehlt etwas, bricht `ValueError` ab."""
     verz = root / "site" / "gesetze"
     liste = gg.gesetze_liste(verz / "liste.json")
-    stand = json.loads((root / "stand.json").read_text(encoding="utf-8"))
+    import stand_daten
+    stand = stand_daten.laden(root)
     umfang = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))
     seiten: list[dict] = []
     detail: list[dict] = []
@@ -643,29 +859,42 @@ def baue(root: Path = ROOT) -> tuple[str, str, list[dict], dict]:
         s, z = gesetz_seiten(g, stand, gg.laden(g["kurz"], verz))
         seiten += s
         detail.append(z)
-    zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail})
-    # Die ganze Liste auf einer Seite (Haralds Vorgabe; Listen werden nicht nach Länge zerlegt, AGENTS.md 3b)
-    seiten.append({"rel_url": "gesetze/alle.html", "tiefe": 1, "md":
+    zeilen, ausserhalb = alle_gesetze(stand, umfang, {d["gesetzesnummer"]: d for d in detail}, stand_daten.indizes(root))
+    # Gruppen gleichartiger kleiner Gesetze (site/gesetzesgruppen.json): je Gruppe eine Zeile mit Link auf ihre Seite; ihre
+    # Mitglieder ohne Lean-Modul stehen nicht mehr einzeln in der Liste (AGENTS.md 3b)
+    gruppen, gruppiert = gesetzesgruppen.uebersicht(root)
+    zeilen = [z for z in zeilen if (z["kreis"], z["nr"]) not in gruppiert]
+    sg_seiten, sachgebiete_daten = sachgebiete_bauen(zeilen)
+    # Übersicht der Sachgebiete auf gesetze/alle.html, Details je Sachgebiet auf gesetze/sachgebiet/<id>.html (Issue #1122)
+    seiten.append({"rel_url": "gesetze/alle.html", "titel": "Alle Gesetze im Modell", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
-                   f"{len(zeilen)} Gesetze, nach der Zahl der erfassten Dokumente geordnet. "
-                   "Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. "
-                   "Gesetze mit Detailseite sind verlinkt, die übrigen führen ins RIS. "
+                   f"{len(zeilen)} Gesetze, nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik "
+                   "geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, „Landesrecht Wien“ usw.). "
                    f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-                   "(wie auf der [Karte](karte.html)).\n\n"
-                   + tabelle_rahmen([tabellenzeile(z) for z in zeilen], sortierbar=True) + "\n"})
+                   "(wie auf der [Karte](karte.html)). " + systematik_satz() + "\n\n"
+                   + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n"
+                   + gruppen_html(gruppen) + "\n"})
+    seiten += sg_seiten
     hervor = {g["kurz"] for g in liste if g.get("hervorgehoben")}
     tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
     weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
-              f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen auf einer eigenen Seite.</p>')
-    alle_daten = {"ausserhalb": ausserhalb, "zeilen": [
-        {"kurz": z["kurz"], "titel": z["titel"][:90], "kreis": z["kreis"], "x": z["x"], "n": z["gesamt"],
-         "href": z["detail"] or RIS_GESETZ.format(kreis="Bundesnormen" if z["kreis"] == "Bund" else LAND_KREIS.get(z["kreis"], ""),
-                                                  nr=z["nr"]),
-         "ris": not z["detail"]} for z in zeilen]}
+              f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen nach Sachgebieten geordnet auf eigenen Seiten.</p>')
+    alle_daten = {
+        "ausserhalb": ausserhalb,
+        "gruppen": gruppen,
+        "systematik": SYSTEMATIK_DATEN,
+        "sachgebiete": [
+            {"id": sg["id"], "pfad": sg["pfad"], "code": sg["code"], "name": sg["name"],
+             "anzahl": sg["anzahl"], "x": sg["x"], "n": sg["n"]}
+            for sg in sachgebiete_daten
+        ],
+        "zeilen": [_zeile_daten(z) for z in zeilen],
+    }
     # Karten der hervorgehobenen Gesetze als Daten für den Bau mit Astro (`web/src/components/GesetzeKarten.astro`)
     karten_daten = [{"href": d["rel_url"], "kurz": d["kurz"], "titel": d["titel"], "x": d["erfasst"], "n": d["gesamt"]}
                     for d in detail if d["kurz"] in hervor]
-    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb, "alle_daten": alle_daten, "karten_daten": karten_daten}
+    zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb, "alle_daten": alle_daten,
+              "sachgebiete_daten": sachgebiete_daten, "karten_daten": karten_daten}
     return karten_html(detail, hervor), weiter + tabelle, seiten, zahlen
 
 

@@ -83,6 +83,8 @@ Gesetz regelt es nicht).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5 DiStG 2020 (Onlinewerbeleister mit zwei Schwellen, Steuergegenstand, Bemessung nach Vorleistungen, 5 %, Vorrang der Werbeabgabe), Lesart zum Vorleistungsabzug bei der Schwelle | `schwellen_beide`, `unter_schwelle_keine_steuer`, `nie_beide`, `vorleistung_senkt_steuer`, `steuer_monoton_entgelt`, `schwelle_brutto_anders`, `schwelle_netto`
+
 namespace AustrianLawLean.DigiStG.Steuer
 
 open AustrianLawLean.WerbeAbgG.Abgabe

@@ -93,6 +93,8 @@ und 3) ist ein Parameter (`andereKontrolle`). Die Meldefrist rechnet mit 28 Tage
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5 WiEReG | `grenze_25_prozent`, `vier_mal_25_niemand`, `direkt_monoton`
+
 namespace AustrianLawLean.WiEReG.Eigentuemer
 
 /-- Ein Gesellschafter der Gesellschaft: eine natürliche Person oder ein Rechtsträger. -/

@@ -1,0 +1,100 @@
+{
+  "gesetzesnummer": "10010351",
+  "indizes": [
+    "82/04 Apotheken, Arzneimittel"
+  ],
+  "normen": [
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264004",
+      "hash": "sha256:c6f5cb9dcdd996a87956d03e059ca7793bc79c514cf9b07acc8516a9df0f4efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "Rezeptpflicht; Abs 5 Apothekenvorbehalt"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40258991",
+      "hash": "sha256:38f3642aac031190542db731925681d58a1bc5ac42ccc7c626083f0de37c62f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "Inhalt des Rezepts: nur als Parameter (formgerecht) und in Nicht modelliert"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40258992",
+      "hash": "sha256:80a2f5c08354a9b8ecead7548d13147abccb9f7021cfe10ffca377b513cef930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Gültigkeit zwölf Monate, erste Abgabe einen Monat, fünf Wiederholungen, Wiederholungsverbot, Notfallabgabe (Lesart: Jahrestag)"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40256732",
+      "hash": "sha256:29a497867c595e38f6649ce85869c25b8a03d561077babc2f6b172a43d093c32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 3 600 Euro, Verfall"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40256734",
+      "hash": "sha256:6f2d3a8ce56953f945e09d434e2c57582ea12e1ef0117f0f90f101893f96b63f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "Suchtgift: Gesetz nicht anwendbar"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RezeptPG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RezeptPG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "0 Treffer"
+    }
+  ]
+}

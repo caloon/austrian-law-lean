@@ -1,0 +1,192 @@
+{
+  "gesetzesnummer": "10000950",
+  "indizes": [
+    "10/10 Grundrechte, Datenschutz, Auskunftspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12012284",
+      "hash": "sha256:ec105cbbd7fcc9f3642c54738155f06f3bc251078626c1937182b3f78f34b08c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12012285",
+      "hash": "sha256:d8d13e6b95a56b084c54e31a12d10618cdacf0633bf55c58f4cb0529075feb11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Katalog der Freiheitsentziehungsgründe (Abs 1 Z 1 bis 7), Abs 2 Vertragsschuld"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12012286",
+      "hash": "sha256:cc9f94ad217c17479e18630c7a979827011b4af3f707e455a9e876e6969de494",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Freiheitsstrafe durch Verwaltungsbehörden: sechs Wochen, drei Monate bei unabhängiger Behörde"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12012287",
+      "hash": "sha256:670494804d8775249041846500f901247485516c60904322582eb39ac974cd9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert; Fristen 24 Stunden, 48 Stunden, 24 Stunden"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12012289",
+      "hash": "sha256:363e8945dd5d588c4cebe6e564367b25ab5a311f35fda2159622593e426fcc3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12012291",
+      "hash": "sha256:17909b833ae6ea5d7b79633177ef341b389bd4aac913e1d289babf82c7ed92eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Wochenfrist der gerichtlichen Überprüfung, Abs 2 angemessene Abstände"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12012292",
+      "hash": "sha256:b1822dc012e49c697174b67a1d367bca2bed988f2ddb586db77734080bf2fe5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Genugtuung, ohne Verschulden"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40093298",
+      "hash": "sha256:ac525d4e951d117dca289e01fff66ce3ffb7f7b212e1e0edca3498970cfe1da8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Nur Abs 3 (EMRK bleibt unberührt) in Kraft zitiert; Abs 1, 2, 4 als nicht mehr geltend festgestellt"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean"
+      ],
+      "notiz": "VfGH G53/2022, G164/2020, G187/2023: Rechtssätze zu Art 1 und 2 (Notwendigkeit, Verhältnismäßigkeit, bedingt obligatorische Festnahme); nur wörtlich übernommen, was im Volltext steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean",
+        "AustrianLawLean/Praxisfaelle/HeeresdisziplinarHoechstdauer.lean"
+      ],
+      "notiz": "VfGH G155/91 (Heeresdisziplinarrecht, Höchstdauer, Praxisfall 19), B260/96 (Abs 5: höchstens 24 Stunden), B46/94 (Abs 6, Dolmetscher), G187/2023; E3843/2019 und E4257/2024 gesichtet, nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean",
+        "AustrianLawLean/Praxisfaelle/SchubhaftWochenfrist.lean"
+      ],
+      "notiz": "VfGH E4272/2019 (Wochenfrist, Tag des Zugehens, Praxisfall 20) und G164/2020"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean"
+      ],
+      "notiz": "VfGH G235/2015: aus Art 5 Abs 5 EMRK kein Anspruch bei zunächst gesetzmäßiger, nachträglich als ungerechtfertigt erkannter Untersuchungshaft"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Zu Art 7 selbst 0 Treffer; RS0037896, RS0050017, RS0022442, RS0027498 betreffen Art 5 Abs 5 EMRK (Analogie, siehe Spannungen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "OGH RS0112353: Wochenfrist nur für die erstmalige Überprüfung, später angemessene Abstände"
+    }
+  ]
+}

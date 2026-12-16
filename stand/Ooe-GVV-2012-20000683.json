@@ -1,0 +1,20 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000683",
+  "indizes": [
+    "44 Verwaltungsabgaben, Gebühren"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GVV 2012",
+      "gesetzesnummer": "20000683",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LOO40024988",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

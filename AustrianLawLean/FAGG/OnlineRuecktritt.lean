@@ -76,6 +76,8 @@ werden nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13a Abs. 1, 4–6 und § 20 Abs. 5 FAGG | `bestaetigung_aendert_rechtzeitigkeit_nicht`, `rechtzeitig_trotz_bestaetigungsmaengel`, `fehlende_tatsachen_bleiben_offen`
+
 namespace AustrianLawLean.FAGG.OnlineRuecktritt
 
 open Grundlagen.Wertung (Wertung)

@@ -1,0 +1,81 @@
+{
+  "gesetzesnummer": "20013188",
+  "indizes": [
+    "20/06 Konsumentenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40278371",
+      "hash": "sha256:394c164cf710160a4eb304d247f8a0ab1fadcc6348c9f7d23cec595b30360066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40278374",
+      "hash": "sha256:81bd6c279cc48976e163d49591f2782fbe21dcc331b7df7c2733aad6ad76a1dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40278375",
+      "hash": "sha256:955d5003ecc56b2c2cee7551cc33d0956937efac8be5c605f36b3a8db10da954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VKrG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    }
+  ]
+}

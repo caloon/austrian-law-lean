@@ -77,6 +77,8 @@ Behinderung (Z 5) zählen im Modell zum Höchstsatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono`
+
 namespace AustrianLawLean.SHGG.Hoechstsaetze
 
 /-- Anteil in Promille des Basiswerts, abgerundet auf ganze Cent. -/

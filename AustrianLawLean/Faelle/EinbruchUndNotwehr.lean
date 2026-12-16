@@ -45,6 +45,8 @@ RS0090216).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.1: Kellereinbruch, Notwehr und der 15-jährige Komplize (StGB & JGG) | `felix_keller_vs_wohnung`, `anna_asthenischer_exzess`, `anna_sthenischer_exzess_notwehr_greift_nicht`, `felix_ruecktritt_freiwillig_vs_entdeckt`
+
 namespace AustrianLawLean.Faelle.EinbruchUndNotwehr
 
 open StGB.AllgemeinerTeil StGB.Delikte JGG.Strafmuendigkeit

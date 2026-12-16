@@ -97,6 +97,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 304 bis 309 StGB (Korruptionsdelikte, drei Strafrahmenstaffeln), OGH RS0082091, RS0089430, RS0094680, RS0095954, RS0095972, RS0096009, RS0096036, RS0096099, RS0096116, RS0096125, RS0096130, RS0096152, RS0096174, RS0106271, RS0106576, RS0118043, RS0120155, RS0128607, RS0129093, RS0130815, RS0130816, RS0131549, RS0132511, RS0132513, RS0132760, RS0132761, RS0133424, RS0133490, RS0133669, RS0134840, RS0135460, RS0135461 | `staffel_grenzen_pflichtwidrig`, `staffel_grenzen_pflichtgemaess`, `staffel_grenzen_intervention`, `gesamtwert_hebt`, `ergebnis_beispiele`, `kandidat_fordern_ohne_stellung`, `bedingungen_beispiele`, `ungebuehrlich_beispiele`, `fordern_ohne_ungebuehrlichkeit`, `geringfuegig_nicht_strafbar`
+
 namespace AustrianLawLean.StGB.Korruption
 
 open AustrianLawLean.Grundlagen.Wertung

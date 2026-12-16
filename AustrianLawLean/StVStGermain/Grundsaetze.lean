@@ -88,6 +88,8 @@ zeigt den Unterschied an einem Beispiel. Die Frage, ob eine solche Änderung vö
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Staatsvertrag von St. Germain, Abschnitt V: Art 62 (Vorrang vor Gesetz, Verordnung, amtlicher Handlung; späteres Verfassungsgesetz B39/48), Art 64 und 65 (nur Tatbestand; Art 65 mit B112/47 und B164/48 belegt), Art 69 (RIS: unanwendbar, Modell offen); Verfassungsrang für Art 62 bis 69 nach Art 149 Abs 1 B-VG, Fortgeltung nur mit gelesenem Rechtssatz (`rechtsfolgeHerleitbar`); Fassung 2002 | `rang_alle_ja`, `rang_grenzen`, `belegt_nie_nein`, `art64_69_nicht_belegt`, `art69_offen_trotz_anmerkung`, `spaeteres_verfassungsgesetz_kein_verstoss`, `art64_tatbestand_ohne_rechtsfolge`, `fassung_grenze`
+
 namespace AustrianLawLean.StVStGermain.Grundsaetze
 
 open AustrianLawLean.Grundlagen

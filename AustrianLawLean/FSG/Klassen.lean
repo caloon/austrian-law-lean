@@ -85,7 +85,7 @@ Zum Klassenumfang selbst (Hubraum, Leistung, Masse) wurde im RIS keine VwGH-Rech
 * **Wer ohne Lenkberechtigung fahren darf** (`ohne_lenkberechtigung_grenze`): Fahrzeuge bis 10 km/h Bauartgeschwindigkeit, wenn der Lenker mindestens 16 Jahre alt ist (§ 1 Abs 5).
 * **Allgemeine Sätze für alle Fahrzeuge und Besitzstände** (Lesart des Wortlauts, unter der Annahme gegebener Fahrzeugmerkmale): Jeder Kraftwagen fällt in mindestens eine der Klassen B, C1, C, D1, D
   (`kraftwagen_hat_klasse`); `inB` (ohne die Erweiterung des Abs 1a, die `klasseBMitAbs1a` getrennt prüft und die in `inB`, `inKlasse` und `deckt` nicht eingebaut ist) schließt C1, C und D aus, C1 liegt in C (`kraftwagen_klassen_getrennt`); jedes Motorrad der Klasse A1 oder A2 und jedes A1-Dreirad fällt in A, ein A1-Motorrad
-  auch in A2, außer es ist von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet (`kraftraeder_geschachtelt`; dass der Besitz von A2 ein solches Motorrad dennoch über die Klasse A1 deckt, zeigt nur das Beispiel zu diesem Satz, es ist nicht allgemein bewiesen). Mehr
+  auch in A2, außer es ist von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet (`kraftraeder_geschachtelt`; dass der Besitz von A2 ein solches Motorrad dennoch über die Klasse A1 deckt, beweist für jedes Fahrzeug `FSG.KlassenAllaussagen.a2_abgeleitet_nur_ueber_a1`). Mehr
   Besitz deckt nie weniger (`deckt_mono`, mit dem Hilfssatz `berechtigt_mono`). Abs 1a reicht nie über 4250 kg und verlangt oberhalb von 3500 kg alle fünf Voraussetzungen und 24 Monate (`abs1a_allgemein`); mehr Besitzmonate und weniger Masse verschlechtern die Deckung nie (`abs1a_mono`).
   Zu den Definitionen `a1MitB` und `ohneLenkberechtigungErlaubt` (§ 2 Abs 1 Z 5 lit c, § 1 Abs 5) gibt es nur Entfaltungen als Eigenschaften des Modells (Monotonie, jede Voraussetzung notwendig, unter 16 Jahren nie: `a1_mit_b_allgemein`, `a1_mit_b_ohne_voraussetzung`, `ohne_lenkberechtigung_allgemein`, `ohne_lenkberechtigung_unter_16`); sie sind keine eigene Aussage des Gesetzes.
 * **Die A1-Berechtigung mit Klasse B** (§ 2 Abs 1 Z 5 lit c) braucht alle vier Voraussetzungen zugleich; die Fünfjahresgrenze zählt in Monaten (`a1_mit_b_grenzen`: 60 Monate genügen, 59 nicht).
@@ -103,6 +103,8 @@ Zum Klassenumfang selbst (Hubraum, Leistung, Masse) wurde im RIS keine VwGH-Rech
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1 Abs 3 und 5, 2 FSG (Klassen, Umfang, Zugehörigkeit nach Leistung, Hubraum, Plätzen, Masse), VwGH 99/03/0001 | `a1_grenzen`, `a2_grenzen`, `b_grenzen`, `abs1a_grenzen`, `abs2_grenzen`, `ce_de_nur_mit_d`, `umfasst_mindestalter_monoton`
 
 namespace AustrianLawLean.FSG.Klassen
 

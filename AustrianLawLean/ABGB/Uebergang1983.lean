@@ -50,6 +50,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften von 1983 (BGBl. Nr. 566/1983 Art. X: Legitimation; BGBl. Nr. 136/1983 Art. X: Entmündigung und Sachwalter) | `legitimation1984_grenze`, `verfahren1984_grenze`, `gebuehren1984_grenze`, `bisherig_nur_vor_inkrafttreten`, `stellung_voll_entmuendigt`, `stellung_beschraenkt_entmuendigt`
+
 namespace AustrianLawLean.ABGB.Uebergang1983
 
 open AustrianLawLean.Grundlagen

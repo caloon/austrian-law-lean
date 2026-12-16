@@ -1,0 +1,62 @@
+{
+  "gesetzesnummer": "20009604",
+  "indizes": [
+    "73 Ausbildungspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "APflG",
+      "gesetzesnummer": "20009604",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40185550",
+      "hash": "sha256:c06f8c44f597175e86af32084cf63a4b70440b60b6001100a9a792ef574ed1cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APflG/Ausbildungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "APflG",
+      "gesetzesnummer": "20009604",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40262640",
+      "hash": "sha256:7b159b97e2ce103b26135bfdea45ca73b974e743681e4f55f712b1bf80bfd4d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APflG/Ausbildungspflicht.lean",
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean"
+      ]
+    },
+    {
+      "kurz": "APflG",
+      "gesetzesnummer": "20009604",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40259129",
+      "hash": "sha256:94a968b626a04d95e5e1f6bee452e020404f5c1ea8eea383d3af08f4f2025ee8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APflG/Ausbildungspflicht.lean",
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean"
+      ]
+    },
+    {
+      "kurz": "APflG",
+      "gesetzesnummer": "20009604",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40210608",
+      "hash": "sha256:2f47c5dbd6576cffc897ed14449840df421341b4b8813bd3d5cbd253109ebdea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APflG/Ausbildungspflicht.lean"
+      ]
+    }
+  ]
+}

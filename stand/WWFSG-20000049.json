@@ -1,0 +1,102 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000049",
+  "indizes": [
+    "10/30 Wohnbauförderung, Wohnungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017738",
+      "hash": "sha256:2587d89f9f0f32fa8f28482db222021f10ae47eeb5654b38dc613a8e289b085d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz; Z 12 (Jungfamilie) zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017123",
+      "hash": "sha256:5b4280983ff2c5bf9d6afaad77d2c8309c9dc21e577665ba147c646a1b75d56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean",
+        "AustrianLawLean/Faelle/GefoerderteMietwohnung.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5, 6 zitiert; Abs 4 entfallen"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40017125",
+      "hash": "sha256:ff5a95d954235d637b29288f5ed8e4714ecde87da4e1f39f3368fcab6ac1b23b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 1a, 3, 4, 5 Satz 2 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017126",
+      "hash": "sha256:0771985b013752a28abd6519c27ccba1396ced079e223201095ee5bd70d1d081",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 3 Satz 1, 4 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40017127",
+      "hash": "sha256:13d47b4a686b74ee8cb1ca2dc6969a73a4463cf2cf21493d5b991e7094973b32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LWI40016733",
+      "hash": "sha256:2b64daa236fd7b84b084f1013d376aae196d44711514f6c1c63537e240ec9e29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
+    }
+  ]
+}

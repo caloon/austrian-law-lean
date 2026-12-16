@@ -1,0 +1,139 @@
+{
+  "gesetzesnummer": "20007136",
+  "indizes": [
+    "10/10 Grundrechte, Datenschutz, Auskunftspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40126413",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean"
+      ],
+      "notiz": "Titel und Eingang (BGBl. I Nr. 4/2011), nicht modelliert"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126405",
+      "hash": "sha256:e43e1fbfac90d026deda5624a174e02121e1ef6a17fbc6ed871ff8f6dcc27b38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Wohl des Kindes als vorrangige Erwägung; VfGH G18/2014: kein absoluter Vorrang"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126406",
+      "hash": "sha256:77c5bd3a9222d9a64689dbaa2e0cb3937fd61555726776c72ee7988ce7e38c2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Kontakt zu beiden Elternteilen, es sei denn, dies steht dem Wohl entgegen"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR40126407",
+      "hash": "sha256:b683361a92c3eab835c692dbae3264a6eb335c32c5704c7272d23c457e3359c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Kinderarbeit verboten; Mindestalter nicht unter Ende der Schulpflicht, begrenzte gesetzliche Ausnahmen"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR40126408",
+      "hash": "sha256:bc099cede84c51767736350efe0b59937a81cb81dc6f9eda607bbb78e499aa41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Beteiligung; VfGH E1993/2014: kein Widerspruchsrecht gegen zwingendes, konformes Recht"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR40126409",
+      "hash": "sha256:04a65f35db294a4a1b91a13fd8e6b00b6835d8416a7fc1db2ec89dfdf70ec669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Gewaltfreie Erziehung; Verbote und Schutzrecht vor Ausbeutung"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40126410",
+      "hash": "sha256:f753f50ed1897d26a044b41cddacfd7737620e586d3cea886d0b7f81f783669a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Kind mit Behinderung; Gleichbehandlung (Art 7 Abs 1 B-VG), geprüft mit BVG/Gleichheit.lean"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40126411",
+      "hash": "sha256:70926de83631302da140e438ec04663ff85a82fd5c415fde6f78452665b1c7b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean"
+      ],
+      "notiz": "Schranke für Art 1, 2, 4 und 6, Zielkatalog ohne „Moral“"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126412",
+      "hash": "sha256:797400c0313f9d5117118dce373523d898045197c4858dd6b73adeddc767e556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean"
+      ],
+      "notiz": "Vollziehung (Bundesregierung), nicht modelliert"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000355",
+  "indizes": [
+    "80 Wirtschafts- und Verkehrsrecht (W)",
+    "80/20 Gewerberechtliche und sonstige wirtschaftsrechtliche Vorschriften"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40014671",
+      "hash": "sha256:e5833f18731207cf89b65db25e2d46c8f133b4e9379d7498734bbc11a2739696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Kosten des Verbandes aus der Ortstaxe"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40011548",
+      "hash": "sha256:b9f6a68f55f7b50913c88fdafbaa30b925dcd5a22cf68454f1a8e22ec2e8052c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017988",
+      "hash": "sha256:3eed146b888d07b71698629db6ef8bca0b03231247a304dfa0a3679a4fe50520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40014672",
+      "hash": "sha256:6e8a5332caaf15819b1ec2c98e82aaa3dbd53eeb51923a43a54b862d972b60be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017989",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien",
+      "bekannt": [
+        "LWI40017990"
+      ],
+      "notiz": "Satz 5 vH, ab 1. 7. 2027 8 vH"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40014673",
+      "hash": "sha256:93120a7fae4a1776d1a9a532baf1e49a42a8c377d040f940998cac3d3c4c55b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Wr. TourismusförderungsG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ]
+    }
+  ]
+}

@@ -69,6 +69,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1099 bis 1103 ABGB, OGH RS0018019, RS0020745, RS0020767 | `miete_keine_last_beim_mieter`, `pausch_alle_ausser_hypothek`, `anschlag_nur_abgezogene`, `zahlungsweise_grenze_zwoelf_monate`, `raummiete_monatlich`
+
 namespace AustrianLawLean.ABGB.BestandZins
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

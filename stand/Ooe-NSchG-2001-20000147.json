@@ -1,0 +1,61 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000147",
+  "indizes": [
+    "60 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40027014",
+      "hash": "sha256:984f625ca1041260cb4a0e4eb3bb058b28d56897529b5f79d7a18e5c4a062f37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "Fassung seit 31.7.2026: Seeuferschutzbereich 500 m, Versiegelung über 5 m²",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40027015",
+      "hash": "sha256:86efc9986e82d535aae968947447d96a5a98881d683b1137ec82145133da0e6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 31.7.2026: Fließgewässeruferschutzbereich (Donau, Inn, Salzach 200 m, sonst 50 m)",
+      "land": "Oberösterreich",
+      "historisch": [
+        "LOO40002248",
+        "LOO40015160",
+        "LOO40019958"
+      ]
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LOO40027026",
+      "hash": "sha256:02bff6463798f50df37dee97607478a8d222a9cdd29775af38c450742ee10c9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 31.7.2026: Strafen 2 000 Euro, 600 bis 10 000 Euro, 1 000 bis 35 000 Euro",
+      "land": "Oberösterreich"
+    }
+  ]
+}

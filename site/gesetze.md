@@ -5,7 +5,11 @@
 Diese Seite zeigt, **welche Paragraphen eines Gesetzes das Projekt erfasst hat**, und zwar Paragraph für Paragraph. Oben
 stehen die Gesetze, die das Projekt besonders breit abdecken will, mit Anteil im Modell; ein Klick führt zur Gliederung
 des Gesetzes mit Anteilsbalken und von dort zu den Tabellen aller Paragraphen mit Überschrift, Status und Lean-Modul.
-Darunter stehen die 40 Gesetze mit den meisten erfassten Dokumenten und der Link zur Liste aller Gesetze im Modell.
+Darunter stehen die 40 Gesetze mit den meisten erfassten Dokumenten und der Link zur [Übersicht aller Gesetze im Modell nach Sachgebieten](gesetze/alle.html).
+
+Sehr viele kleine Vorschriften derselben Art (etwa rund 240 Verordnungen, die je eine Notarstelle errichten) stehen gesammelt auf
+eigenen Seiten: [Gruppen kleiner Gesetze und Verordnungen](gesetze/gruppen.html), je Gruppe eine Tabelle, bei räumlichem Bezug mit
+Österreich-Karte ([Notarstellen](gesetze/gruppen/notare.html), [Gemeindewappen in Niederösterreich](gesetze/gruppen/gemeindewappen-noe.html)).
 
 <!-- GESETZE_KARTEN -->
 

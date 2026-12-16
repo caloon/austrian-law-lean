@@ -1,0 +1,48 @@
+{
+  "gesetzesnummer": "10003415",
+  "indizes": [
+    "20/06 Konsumentenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12038518",
+      "hash": "sha256:da3d3dc85c1ae9e5895887865d65a18c432f2528010332795b9465ebf109ef25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Provision.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12038519",
+      "hash": "sha256:46eef8a45c02b6ff0fc0a6737e53c1d3ffa56cf655135acad6a97e6b084172ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Provision.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40251274",
+      "hash": "sha256:739db084529fe1bd85aca6d021a14b11724f7161030de88f68cd2b7f45c51b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Provision.lean"
+      ],
+      "notiz": "Abs 1 bis 3 und 6 zitiert"
+    }
+  ]
+}

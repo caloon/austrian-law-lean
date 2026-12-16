@@ -64,6 +64,8 @@ ab dem 1. Jänner 2000 (`AVG.Fristen.tagNr`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 7 UbG (Voraussetzungen, Unterbringung auf Verlangen, Dauer), OGH RS0075921, RS0075908, RS0075933 | `pruefe_erfuellt_iff`, `ohne_krankheit_nie_unterbringung`, `andere_behandlung_geht_vor`, `nicht_entscheidungsfaehig_nie_zulaessig`, `aufVerlangen_zulaessig_iff`, `widerruf_beendet`, `dauer_hoechstens_zehn_wochen`, `sechs_wochen_ohne_erneutes_verlangen`, `erneutes_verlangen_verlaengert_nur`
+
 namespace AustrianLawLean.UbG.Voraussetzungen
 
 open AustrianLawLean.AVG.Fristen (tagNr)

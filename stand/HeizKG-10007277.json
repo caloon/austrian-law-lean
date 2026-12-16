@@ -1,0 +1,262 @@
+{
+  "gesetzesnummer": "10007277",
+  "indizes": [
+    "58/03 Sicherung der Energieversorgung"
+  ],
+  "normen": [
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40234262",
+      "hash": "sha256:6483be77c8abd9c5aae16081e2c1d666b51e3c8b4b02a2dbe061cfe8fea1eb65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40234263",
+      "hash": "sha256:13e1e59db166dd2551828fd88f285264f30ec136a7be6262db35c18341ce9e18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40234264",
+      "hash": "sha256:1342ec1d0787861ab57eeacc2243218a44ca21bff330e74099cd83bae9416b13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ],
+      "notiz": "Abs 1, 2 und 4 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40234265",
+      "hash": "sha256:1f59287b06c1ada67ec1b2110fa3bb7cb3dc4cc0aeeba887fefe5025d65789d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40234268",
+      "hash": "sha256:3e7f78153b52afd1b9a6f8960ccaf13802eeff483d3633f4554e94fbe59c17d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40234269",
+      "hash": "sha256:064aa107b1daa38dca79e91215591c260be490cda6c0aff19583912c5f26638f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40234271",
+      "hash": "sha256:2dd373b0e442e6a62047cc54bb65296fd1a8b1b0b06abb4349b5c34d2e314ae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40234272",
+      "hash": "sha256:4bfbe4ca27103070e4e55d129341a11905f127c0d8fadd94a9cd4ead5e96f4e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234275",
+      "hash": "sha256:42c155421d3e6e06687bc90ee96fbc8f02e58c67a8d1210d1ca4661de7b31cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40234276",
+      "hash": "sha256:a0b602526cf134f4fe75c8e14c994e6c0c96898fcd1ee9a523285ab4b7a45c72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40234278",
+      "hash": "sha256:47b6455388dd2c78d2696ec22e0e04710d125b5df93bbfb62151ff2e76862674",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40234279",
+      "hash": "sha256:6f9d1a4d2bdf646ad238e5289cc64e1bd0f3fd6b97599a00633eefbc3b761f5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40234280",
+      "hash": "sha256:76806acad6c46b549358790d7a734d849e44e1b53ae299970981abb16681edc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "Abs 3 bis 6 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40234281",
+      "hash": "sha256:e07cd2d0f48308f399cda72bcd85b7212ad52e68481864cf985a11cbc01a5140",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40234282",
+      "hash": "sha256:687ba65547f7884ced3131154551e95ea0431583a6034bae47995e0a68354f0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40234283",
+      "hash": "sha256:1feabb891cdd77a47875e9b811ea7978d53506ea7ee4e742fb4d2e4523ef4da6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §3 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §17 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean"
+      ]
+    }
+  ]
+}

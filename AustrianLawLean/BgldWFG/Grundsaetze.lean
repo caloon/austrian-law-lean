@@ -58,6 +58,8 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Lvw
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze`
+
 namespace AustrianLawLean.BgldWFG.Grundsaetze
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

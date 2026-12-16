@@ -132,6 +132,8 @@ Obergrenze, der Mindestbeitrag gilt aber ohnehin). Die drei Jahresergebnisse der
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 6, 9 StabAbgG (Bemessung, Tarif 2025 bis 2029 und ab 2030, Begrenzung, Mindestbeitrag, Sonderzahlung 2025 bis 2029, Fassung ab 1. 1. 2027), VwGH Ro 2025/13/0009, Ro 2023/13/0016, Ro 2024/13/0019, VfGH G64/2025 | `unter_300_mio_nichts`, `staffel_monoton`, `beide_grenzen_zusammen`, `verlust_nur_mindestbeitrag`, `fassung_2030_nie_teurer`, `fonds_nicht_abziehbar`, `sonderzahlung_ohne_begrenzung`, `sonderzahlung_laeuft_aus`
+
 namespace AustrianLawLean.StabAbgG.Abgabe
 
 /-- § 204 Abs 1 und 2 BAO: kaufmännische Rundung eines Bruchs `z / n` auf ganze Einheiten: `(2 z + n) / (2 n)`. -/

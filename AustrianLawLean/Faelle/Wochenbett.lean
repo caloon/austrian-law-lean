@@ -92,6 +92,8 @@ ASVG §§ 120 (`NOR40264344`), 162 (`NOR40262585`), 163 (`NOR40262586`), 165 (`N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.13: Kaiserschnitt, Wochengeld und der Chef, der nichts wusste (§§ 3, 5, 10, 12 MSchG, §§ 162, 165, 166 ASVG) | `marlene_fristen`, `marlene_wochengeld`, `marlene_variante_frueher`, `marlene_kuendigung`, `nina_wochengeld`, `nina_entlassung`
+
 namespace AustrianLawLean.Faelle.Wochenbett
 
 open AustrianLawLean.MSchG

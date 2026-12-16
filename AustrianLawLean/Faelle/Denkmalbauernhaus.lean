@@ -79,6 +79,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.9: DMSG §§ 1 bis 5, 8 bis 10, 37, ABGB §§ 398 bis 400 | `fenstertausch`, `gartenhaus_und_bauordnung`, `muenzen_meldung_und_schutz`, `sepp`
+
 namespace AustrianLawLean.Faelle.Denkmalbauernhaus
 
 open DMSG DMSG.Unterschutzstellung DMSG.Veraenderung DMSG.Bodenfunde DMSG.Strafen AVG.Fristen

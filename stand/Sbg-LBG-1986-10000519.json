@@ -1,0 +1,55 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000519",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12005867",
+      "hash": "sha256:137be9753aa8329658ea82e238baf11773e1a79feef697eba65b37bd745944ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Totenbeschau nicht vor drei Stunden nach dem vermutlichen Eintritt des Todes (gültig ab 1. 10. 1986)"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB12005880",
+      "hash": "sha256:36fb1fc8ce247023ebf2c757f7bb7d4be74cec7d828b6e1da12957bbc6c617b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean"
+      ],
+      "notiz": "Abs 3 und 4: Erdbestattung in der Regel 48 bis 96 Stunden, Kühlraum bis zehn Tage (gültig ab 1. 4. 1989)"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40020418",
+      "hash": "sha256:c4197c6f63cee9fcb5542d2994d0ea92c6a50e7865ca3d2a28b3aa0d82a1a8fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Fristen.lean"
+      ],
+      "notiz": "Abs 2: Feuerbestattung, § 19 Abs 3 bis 5 sinngemäß (gültig ab 1. 1. 2018)"
+    }
+  ]
+}

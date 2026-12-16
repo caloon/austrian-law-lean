@@ -61,6 +61,8 @@ die Sätze ab 1. 1. 2025 (kein Enddatum im Wortlaut, Fassung ab 2027 im RIS glei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Altlastensanierungsbeitrag, §§ 3 bis 9 ALSAG: Sätze je angefangene Tonne Rohgewicht nach Tätigkeit und Deponieklasse (Stufen 2008, 2012, 2025; 2026 und 2027 gleich), Beförderung ins Ausland wie das Ablagern im Inland, Beitrag mit Lesart je Gesamtmenge und strengerer Lesart je Lieferung, Fälligkeit, Schuldner (Veranlasser, Hersteller, Anlageninhaber); VwGH-Rechtssätze zu Veranlasser, Beförderung, Bemessung und Deponieklasse | `satz_stufen`, `satz_vor_2025`, `satz_2026_2027_gleich`, `satz_ab_2025_vorhanden`, `befoerdern_wie_vorgang`, `ausserhalb_deponie_teurer`, `deponieklassen_geordnet`, `rohgewicht_beispiel`, `beitrag_beispiel`, `beitrag_monoton`, `tonnen_summe`, `aufrunden_je_lieferung_mindestens`, `lieferungen_beispiel`, `faelligkeit_beispiel`, `schuldner_beispiele`, `schuldner_hersteller_vorrang`, `schuldner_mangel_bekannt`
+
 namespace AustrianLawLean.ALSAG.Beitrag
 
 /-- Die Deponieklasse nach § 6 Abs 4 (Eingabe, nach der Deponieverordnung 2008 zuzuordnen). -/

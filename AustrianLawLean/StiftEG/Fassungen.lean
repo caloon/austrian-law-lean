@@ -88,6 +88,8 @@ Entstehen der Stiftung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell`
+
 namespace AustrianLawLean.StiftEG.Fassungen
 
 open Grundlagen

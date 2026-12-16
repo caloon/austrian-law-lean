@@ -78,6 +78,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 652, 654, 656 bis 661 ABGB, OGH RS0012607, RS0012612 | `gericht_nur_bei_dritten_und_nehmer`, `lesarten_658_weichen_nur_ab`, `lesarten_geld_weichen_nur_ab`, `unentgeltlich_hebt_auf`
+
 namespace AustrianLawLean.ABGB.VermaechtnisGattungWahl
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

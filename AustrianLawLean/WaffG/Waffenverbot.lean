@@ -106,6 +106,8 @@ Abfrage: `ris.py judikatur "WaffG §12" --gericht Vwgh` (die ersten zehn Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 WaffG, VwGH Ra 2025/03/0101, Ra 2023/03/0094 | `getilgt_nur_ab_18_monaten`, `z2_nur_im_naheraum`, `sonstiges_nicht_jedenfalls`, `verfall_nur_ohne_ausnahme`, `entschaedigung_ein_jahr`
+
 namespace AustrianLawLean.WaffG.Waffenverbot
 
 open AVG.Fristen

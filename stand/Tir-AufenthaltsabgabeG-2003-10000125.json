@@ -1,0 +1,107 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000125",
+  "indizes": [
+    "3730 Aufenthaltsabgabe, Nächtigungstaxe, Ortstaxe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40030196",
+      "hash": "sha256:9df6ab17df1760be71ac74590ec5fd08903c0a0a17878c689da5fa65735fd0ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40051515",
+      "hash": "sha256:d2b72fc7ace3411368574aa461d7ba3b38c32c22369796681dc7531f944f4bda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40030198",
+      "hash": "sha256:098a468920e6e6efa05367e67a8e2e8f32a125d4b54d118fb1d761cb898eb425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051516",
+      "hash": "sha256:460e0cde9b84b49ed3c7032a443003948a0dc73b75d9d506f2e72315f0bdf083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40030200",
+      "hash": "sha256:2068df505805c7461047cc555671cabf4767eac260a09633ab6f067b1fdaf81d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40051517",
+      "hash": "sha256:391ffdbd7bb38611065146ea6b4b8353930e546c7cb18a35df18676401b28f31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40042971",
+      "hash": "sha256:7b6fb0b03eeae153197517963360408f58faf47c3988afdfd78d66130f8d9d38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

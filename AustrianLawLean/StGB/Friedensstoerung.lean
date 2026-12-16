@@ -70,6 +70,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 274, 275, 279, 280, 282, 284, 285 StGB (Zusammenrottung, Landzwang, bewaffnete Verbindung, Kampfmittel, Aufforderung zu mit Strafe bedrohten Handlungen, Versammlungsstörung); Rahmen nach Folgen; Schwelle von einem Jahr | `zusammenrottung_bedingung_der_strafbarkeit`, `landzwang_rahmen_nach_folgen`, `aufforderung_gutheissung_schwelle`, `versammlungsstoerung_arten`
+
 namespace AustrianLawLean.StGB.Friedensstoerung
 
 open AustrianLawLean.Grundlagen.Wertung

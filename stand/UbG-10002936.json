@@ -1,0 +1,253 @@
+{
+  "gesetzesnummer": "10002936",
+  "indizes": [
+    "20/03 Erwachsenenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40245841",
+      "hash": "sha256:c2be0f1b4f66870e30cc82d108a51fb52aea46b81f3584c6855ec42c9ccb8513",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Beschraenkung.lean"
+      ],
+      "notiz": "nur Abs 3 Z 12 (Bereich, Räume) zitiert"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40245842",
+      "hash": "sha256:4060abd7eae1104eb06297ea510ccfcb22b9fc3ab02385153a8620419cc6cf82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Unterbringung.lean"
+      ],
+      "notiz": "Voraussetzungen der Unterbringung; OGH RS0075921, RS0075908, RS0075933"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40245843",
+      "hash": "sha256:c960a8403ac1802f89991253c0e12aa792f45de06114da49f2c970fe7178598d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean"
+      ],
+      "notiz": "Unterbringung auf Verlangen"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245845",
+      "hash": "sha256:f6eb560cfee023cd3b22accf13f7ba289ab969047153016c8100b697a78e8183",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean"
+      ],
+      "notiz": "Dauer der Unterbringung auf Verlangen (sechs, höchstens zehn Wochen)"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40245846",
+      "hash": "sha256:87566ed13b8fe60ec765ebb309aae6fdf102d4c4cfe677e1de699fbd03e8bc81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme: ärztliches Zeugnis"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40245848",
+      "hash": "sha256:2c6f80ec179299dcf8932ff3b764b1c8e8165eef5246e038b0888af4c4127056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Aufnahme.lean"
+      ],
+      "notiz": "Abs 3: zweite Untersuchung spätestens am Vormittag des auf das Verlangen folgenden Werktags"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40245852",
+      "hash": "sha256:ee1f6b99cc9779d31b5e8a626d39458a393c28fd8e5cc85f845cd3c0ce8bd151",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Aufnahme.lean"
+      ],
+      "notiz": "Vertretung durch den Verein"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40254146",
+      "hash": "sha256:6d2bfd2f42ac32ae4e82f918f2e24ad9abda35a1a111c89844afe19f567593cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "Abs 1: Anhörung binnen vier Tagen ab Kenntnis; OGH RS0131695"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40245857",
+      "hash": "sha256:8121d1e5e6c91280c58bc5a02b50e1cf6ff77a8cf2b3aa54f775e3257701f6a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "erste Entscheidung, Verhandlung binnen 14 Tagen"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40245862",
+      "hash": "sha256:ab3e9a63122bde687318da3e05ebba30e3f9563c6383109e650b914839b47c79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "Beschluss, Frist höchstens drei Monate ab Beginn"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40245864",
+      "hash": "sha256:1a7796a9bced7e5ca7b50a4942ccb9fadd761256e4a1372dfb5ebb23e0676c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "Rekurs und Rekursbeantwortung"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40245866",
+      "hash": "sha256:cb501fdda20a097be9c690bd3ac840999dd3deb3a165941bc826225d0d220916",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Fortdauer.lean"
+      ],
+      "notiz": "weitere Unterbringung, Höchstfristen, Gutachten"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40245868",
+      "hash": "sha256:0b9c8d0ad415ec765cc98157937d4475a4631740c89495f1f70bdaf048b5b629",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Entlassung.lean"
+      ],
+      "notiz": "Aufhebung der Unterbringung, Fernbleiben, 24 Stunden"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40245870",
+      "hash": "sha256:b25b6571aa6a079522071d058ff26e8f6ddf987bedd248468785aa945b004f76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Beschraenkung.lean"
+      ],
+      "notiz": "Beschränkungen der Bewegungsfreiheit"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40245850",
+      "hash": "sha256:5c33c954359c87bc8a42abbe70d7d51918cceaba8a09a88691fecd31212e57e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Fristen.lean"
+      ],
+      "notiz": "Abs 2: Außerstreitgesetz anzuwenden (Fristen, Review 9. 12. 2026)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "UbG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Fortdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Beschraenkung.lean"
+      ]
+    }
+  ]
+}

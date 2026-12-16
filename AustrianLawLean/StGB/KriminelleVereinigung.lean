@@ -64,6 +64,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 277, 278, 278a StGB (kriminelle Vereinigung und Organisation, Komplott); Katalog beidseitig, Vereinigung ab drei Personen, kumulative Merkmale der Organisation | `komplott_katalog_beidseitig`, `vereinigung_mehr_als_zwei`, `ruecktritt_fuehrend_strenger`, `organisation_kumulativ`
+
 namespace AustrianLawLean.StGB.KriminelleVereinigung
 
 open AustrianLawLean.Grundlagen.Wertung

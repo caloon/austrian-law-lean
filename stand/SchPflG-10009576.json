@@ -1,0 +1,142 @@
+{
+  "gesetzesnummer": "10009576",
+  "indizes": [
+    "70/05 Schulpflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12121399",
+      "hash": "sha256:47a8417bf9fb8f14311d79447507ed33f7dd70e8564c053be780119fe69d04aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APflG/Ausbildungspflicht.lean",
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40197105",
+      "hash": "sha256:bdf53141aa14375cc23b1dc14e0132cca8c2391a71a24f2b7cf61aa09b242aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12121401",
+      "hash": "sha256:30eba701dd67380421155ee04c9f41bac76daae8c4e0c6ebbd62e5011546d948",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40212186",
+      "hash": "sha256:c62c4b86b1ec35fcc2e7f6fd5b338ddf83da59f4bfd0164254adaa344c6bac70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40197109",
+      "hash": "sha256:a14bbd937761df6cccb55d6b9267d640726f313ef5a7ca59fdb1e9353d488104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean",
+        "AustrianLawLean/SchUG/Fernbleiben.lean",
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40252108",
+      "hash": "sha256:d8ac3c3b5408e6200e598f51cf8bd2d09ea21b4c695b05560f59a6b1e84a9755",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273740",
+      "hash": "sha256:57e5190b249d63935925561fced270c2d87905e5e74e5e296c6bd5349b3ae958",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ],
+      "notiz": "Ab 1. September 2026 Strafrahmen 150 bis 800 Euro; Altfassung NOR40264651 (bis 31. August 2026, 110 bis 440 Euro) als Vergleich in SchPflG/Schulpflicht.lean zitiert. Ältere Fassungen NOR40203801 (1. 9. 2018 bis 31. 8. 2026) und NOR40163134 (bis 31. 8. 2018, Anzeige erst nach erfolgloser Durchführung der Maßnahmen nach § 25 Abs 2 bis 6) zur Normgeschichte zitiert (Issue #94).",
+      "historisch": [
+        "NOR40163134",
+        "NOR40203801",
+        "NOR40264651"
+      ]
+    },
+    {
+      "kurz": "SchPflG",
+      "gesetzesnummer": "10009576",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40203802",
+      "hash": "sha256:cb71e30ff24fdb4ca803d0d212317ccde6882a3f93ae5a4c18179cb6fd914e8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ],
+      "notiz": "nur Abs 2 sinngemäß genannt"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SchPflG 1985 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchPflG 1985 §24",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    }
+  ]
+}

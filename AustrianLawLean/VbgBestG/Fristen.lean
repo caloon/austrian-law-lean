@@ -71,6 +71,8 @@ genannt, nicht als Rechtssatz.
   nicht.
 -/
 
+-- Modultabelle: §§ 7 Abs 1, 22 Abs 1 Vbg. BestG: Totenbeschau, Bestattungspflicht 72 Stunden und zehn Tage, Genehmigung | `bestattung_grenze_mit_kuehlung`, `klaerung_offen_offen`
+
 namespace AustrianLawLean.VbgBestG.Fristen
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -55,6 +55,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 372 bis 375 ABGB (Vermutung des besseren Titels, weichen, Publiciana, Schutz), OGH RS0106815, RS0011017 | `ohne_titel_keine_vermutung`, `jeder_weichengrund_genuegt`, `entgelt_beidseitig_kein_grund`, `vermutung_und_vorrang_schliessen_sich_aus`, `lesarten_weichen_ab_gdw`, `schutz375_gdw`
+
 namespace AustrianLawLean.ABGB.EigentumsklageTitel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

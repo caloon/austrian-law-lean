@@ -199,6 +199,8 @@ Gebiet das Gegenteil; ob sie damit vom Gesetz gedeckt ist, hat kein Gericht ents
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 bis 6, 8 bis 11 ÖZG, § 27 ARG; keine Rechtsprechung | `ohne_verordnung_ruhetage_geschlossen`, `verordnung_nie_strenger`, `hoechstmass_mindestens_72`, `gesamtOk_mit_verordnung`, `voller_rahmen_ueberschreitet`, `bedienung_nach_ende`
+
 namespace AustrianLawLean.OeZG.Offenhaltezeiten
 
 open AVG.Fristen ARG.Feiertage Geltung

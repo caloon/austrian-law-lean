@@ -1,0 +1,22 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000236",
+  "indizes": [
+    "9020 Landarbeitsordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. LAO 2000",
+      "land": "Tirol",
+      "gesetzesnummer": "20000236",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "LTI40042448",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: nur die dreizehn Feiertage, kein sonstiger Feiertag; Fassung bis 31.12.2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

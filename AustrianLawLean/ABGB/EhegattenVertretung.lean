@@ -54,6 +54,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 96, 97 ABGB, OGH RS0009520, RS0025112, RS0015115, RS0113119 | `vertretung96_gdw`, `lesarten_einkuenfte_weichen_nur_ab`, `beideHaften_gdw`, `wohnungsschutz97_gdw`
+
 namespace AustrianLawLean.ABGB.EhegattenVertretung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

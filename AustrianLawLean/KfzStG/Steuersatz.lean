@@ -105,6 +105,8 @@ KfzStG nicht, denn dort entsteht die Steuer nicht aus einem Versicherungsvertrag
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5, § 11 Abs 1 Z 15 KfzStG 1992 (Pkw, übrige Kraftfahrzeuge bis 3,5 t, Krafträder in zwei Fassungen, schwere Kraftfahrzeuge, Tagessätze) | `pkw_alt_zehn_prozent_mehr`, `pkw_elektro_wie_versst`, `krad_elektro_2027_deckel`, `schwer_sprung_12`, `schwer_monoton`, `schwer_deckel_erreicht`, `tagesanteil_voller_monat`
+
 namespace AustrianLawLean.KfzStG.Steuersatz
 
 open VersStG.Motorbezogen

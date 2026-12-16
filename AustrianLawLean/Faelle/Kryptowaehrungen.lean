@@ -61,6 +61,8 @@ EStG 1988 § 27 (`NOR40278425`), § 27a (`NOR40263362`), § 27b (`NOR40254900`),
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.8: Lenas Bitcoin und der Stichtag 1. März 2021 | `lena_alt_steuerfrei`, `lena_neu_steuerpflichtig`, `lena_ohne_angaben`
+
 namespace AustrianLawLean.Faelle.Kryptowaehrungen
 
 open EStG Krypto KryptoAbzug KryptowaehrungsVO.Anschaffungskosten

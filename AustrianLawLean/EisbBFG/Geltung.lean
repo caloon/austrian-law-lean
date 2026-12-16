@@ -233,6 +233,8 @@ Die Stichtage 7. und 8. Juni 2030 folgen dem Wortlaut („tritt mit Ablauf des 7
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 6, 10, 33 Abs 6 EisbBFG; Art. 2, 10, 12, 17, 18, 20 VO (EU) 2021/782 im Wortlaut (Verkehrsarten, Stadtverkehrs-Ausnahme mit § 9-Erstattung, Durchgangsfahrkarten & 75-%-Kombinationshaftung, 65-€/100-€-Kostendeckel vs. PRM-Lesarten, 3-Nächte-Hoteldeckel, 100-Min.-Selbstvornahme, Echtzeitdaten-Auslaufdatum 7. Juni 2030) | `stadtverkehr_ausnahmen`, `durchgangsfahrkarte_vorort_vs_regional`, `art12_kombination_75_prozent_beispiel`, `vorort_regional_kostendeckel`, `taxi_deckel_grenze`, `hotel_deckel_grenze`, `prm_ohne_kostendeckel`, `prm_nie_schlechter_als_nicht_prm`, `prm_alternativpflicht_lesarten_divergenz`, `art20_hotel_drei_naechte_grenze`, `art18_selbstvornahme_100min_grenze`, `echtzeit_ausnahme_ablauf_grenze`
+
 namespace AustrianLawLean.EisbBFG.Geltung
 
 open AustrianLawLean.AVG.Fristen

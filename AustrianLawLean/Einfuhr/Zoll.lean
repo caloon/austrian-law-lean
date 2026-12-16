@@ -95,6 +95,8 @@ Privatpersonen und Reisefreimengen nach Unionsrecht ist nicht modelliert (die Be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2 Abs 4, 4, 5, 63, 86, 87, 108 ZollR-DG, § 204 BAO; Unionsrecht als Parameter (Pauschalzoll 3 Euro je Ware ab 1.7.2026, Verordnung (EU) 2026/382, Annahme) | `fuenf_euro_gegen_149_euro`, `grenze_150`, `ab_juli_2026_nie_zollfrei`, `pauschale_unabhaengig_vom_wert`, `ueber_grenze_unveraendert`, `keine_pauschale_ohne_post`, `wert_fuer_grenze_beispiel`, `rundeProm_abweichung`, `abgabenerhoehung_grenze`, `annahme_nur_ohne_ermittlung`
+
 namespace AustrianLawLean.Einfuhr.Zoll
 
 open AustrianLawLean.Grundlagen.Abgabenarten

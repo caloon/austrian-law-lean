@@ -46,6 +46,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 674, 675, 676 ABGB, OGH RS0038304, RS0038297, RS0038318 | `moebel_nur_gebrauch`, `betriebssache_im_zweifel_nicht`, `inhalt_nicht_darin_nie_erfasst`
+
 namespace AustrianLawLean.ABGB.VermaechtnisMoebelBehaeltnis
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

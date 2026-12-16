@@ -1,0 +1,91 @@
+{
+  "gesetzesnummer": "10008431",
+  "indizes": [
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264412",
+      "hash": "sha256:7dd9a28144b517567f1788ab527ed455510378a1c5b880b113386c183f839383",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Pflichtversicherung der Betriebsführer; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40225019",
+      "hash": "sha256:a0389b5d9edcdbf73baf82e0cdae231f1ed7433fb360e282c214cf21eaaf4504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Beitragsgrundlage; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40219099",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ],
+      "bekannt": [
+        "NOR40280824"
+      ],
+      "notiz": "Beitragssätze; bis 31.12.2026"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40217519",
+      "hash": "sha256:80bfd35de16f494cd9b19412ae421d4592c66368f494cc08bc9d28c2a70dd6a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ],
+      "notiz": "Unfallversicherungsbeitrag und Zuschlag (in beiden Zeiträumen gleich)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BSVG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSVG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSVG §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean",
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ]
+    }
+  ]
+}

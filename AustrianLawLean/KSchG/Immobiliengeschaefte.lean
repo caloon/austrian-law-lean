@@ -126,6 +126,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, die ein Ausein
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 30a, 30b, 30c, 31 KSchG (Rücktritt bei Besichtigung am selben Tag, Übersicht des Immobilienmaklers, Höchstdauer der Alleinvermittlung, Schriftform), OGH RS0124951, RS0116951, RS0111058, RS0131958, RS0129488, RS0130739 | `tagesBezug_selber_tag`, `nach_erloeschen_kein_ruecktritt`, `frist_grenzfaelle`, `unterfertigung_unerheblich`, `verspaetet_folge_ja`, `dauer_grenzfaelle`, `ohne_schriftform_unwirksam`, `nachteil_unwirksam`
+
 namespace AustrianLawLean.KSchG.Immobiliengeschaefte
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

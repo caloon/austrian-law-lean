@@ -1,0 +1,39 @@
+{
+  "gesetzesnummer": "20013336",
+  "indizes": [
+    "32/05 Verbrauchsteuern"
+  ],
+  "normen": [
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
+      "gesetzesnummer": "20013336",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40282072",
+      "hash": "sha256:956cc145ba2311cc96d892756100a5a7780a682498370c46a13c27bf93840904",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 334/2026; Verordnung für Dezember 2026, tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 3), Modell nimmt Dezember 2026 und ab Jänner 2027 den Grundsatz",
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
+      "gesetzesnummer": "20013336",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40282073",
+      "hash": "sha256:9593a7281aedd6830cddf1f8b42e7ae8295dd134d9c8e2e927377d27f34a11d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Schlussbestimmung: gilt weiter für Steuerschuld vor dem 1.1.2027; Verordnung für Dezember 2026, tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 3), Modell nimmt Dezember 2026 und ab Jänner 2027 den Grundsatz",
+      "befristet": "2026-12-31"
+    }
+  ]
+}

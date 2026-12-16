@@ -62,6 +62,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text: § 471 (81 Treffer): die ersten zehn 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 471 ABGB (Zurückbehaltungsrecht, Sicherheit, Zug um Zug, Lesarten zum Aufwand), OGH RS0011487 | `besteht_wortlaut_gdw`, `wortlaut_schweigt_kaufpreis_und_andere`, `nicht_von_amts_wegen`, `zug_um_zug_gdw`, `buergschaft_wendet_nicht_ab`, `lesarten_471_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.ZurueckbehaltungsrechtZugUmZug
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

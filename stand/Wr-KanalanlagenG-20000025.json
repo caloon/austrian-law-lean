@@ -1,0 +1,24 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000025",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. KanalanlagenG",
+      "gesetzesnummer": "20000025",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40018005",
+      "hash": "sha256:243ca30258991e72f3ef5b99262e56ca91df4e534f9e80f85337b15b002dc9f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

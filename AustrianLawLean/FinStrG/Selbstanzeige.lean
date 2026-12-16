@@ -113,6 +113,8 @@ Aufteilung auf Taten).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 29, § 14 Abs 3 FinStrG, OGH RS0106202, RS0086250, RS0086251, VwGH Ro 2022/16/0020, Ro 2025/13/0044 | `straffrei_setzt_alles_voraus`, `erhoehung_monoton`, `sprung_bei_33000`, `pruefung_nie_straffrei_ohne_beginn`
+
 namespace AustrianLawLean.FinStrG.Selbstanzeige
 
 open AustrianLawLean.AVG.Fristen (Tag Datum tagNr)

@@ -43,6 +43,8 @@ Die VwGH-Treffer zu „Jagdabgabe“ (176) wurden nicht durchgesehen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6a K-JAG, § 4 Abs 2 Oö. Jagdabgabegesetz, § 8 Stmk. Jagdabgabegesetz, § 5 Tiroler Fischereiabgabegesetz, § 50 Abs 3 Sbg. Fischereigesetz 2002 (Ergänzung zu `LandesAbg/JagdFischerei.lean`; Wortlaut und Rechtsprechung VfGH G36/11, G212/98 dort) | `ktnJagdwert_eq_pachtzins_iff`, `ktn_abgabe_untergrenze`, `ooeMassgeblich_abweichung`, `ooe_abgabe_abweichung`, `stmkErtrag_jaegerschaft_rundung`, `tirolFischereiabgabe_teilen`
+
 namespace AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
 
 open AustrianLawLean.LandesAbg.JagdFischerei

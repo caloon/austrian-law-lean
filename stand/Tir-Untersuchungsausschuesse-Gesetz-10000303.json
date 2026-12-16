@@ -1,0 +1,27 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000303",
+  "indizes": [
+    "0001 LVerfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. Untersuchungsausschüsse-Gesetz",
+      "gesetzesnummer": "10000303",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055421",
+      "hash": "sha256:449861f1c4acb536b93da3cfe3fcb0e781cfc4f50f5bf1b3cea5d4a3de33a838",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Antrag mit zehn Unterschriften, Beschluss mit Zustimmung von mindestens zehn Abgeordneten (Lesart Art 23 Abs 8; geltend seit 1. 9. 2026)",
+      "historisch": [
+        "LTI12006384"
+      ]
+    }
+  ]
+}

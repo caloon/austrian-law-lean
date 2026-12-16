@@ -141,6 +141,8 @@ wurden hier nicht gelesen (nicht abrufbar). Das Modell bleibt bei der Lesart ohn
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 21, 22, 26 ZustG, VwGH Ra 2026/19/0315 | `hinterlegung_beginnt_am_ersten_tag`, `hinterlegung_ohne_verstaendigung_wirkungslos`, `rueckkehr_nie_frueher`, `ohne_nachweis_wochentage`
+
 namespace AustrianLawLean.ZustG.Zustellung
 
 open AustrianLawLean.AVG.Fristen

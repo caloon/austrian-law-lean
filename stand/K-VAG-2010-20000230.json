@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000230",
+  "indizes": [
+    "28 Veranstaltungswesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40011783",
+      "hash": "sha256:45e94d384a5bb2895816658bf642a6df23ded1c8a0fdf355cb351407a5b6217a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40011790",
+      "hash": "sha256:0b387cda74e6558fa38c3c582a19d8d5dfc4cad0700e0b7e9b97830b8306f9c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40012733",
+      "hash": "sha256:e69b2f9b13c1435e203e99d52052b449c7c9bd09462f7972e61f478346d3714e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40020973",
+      "hash": "sha256:0dacd76a21f45ef83379c1c079eb606b1004faf1f0025379395f7d4b665ce5cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    }
+  ]
+}

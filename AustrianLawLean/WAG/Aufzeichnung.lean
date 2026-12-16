@@ -41,6 +41,8 @@ Abgefragt: `ris.py judikatur "WAG 2018 §33"` und `"WAG 2018 §40"` beim OGH (`J
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 40 WAG 2018 | `aufbewahrung_zwischen_fuenf_und_sieben`, `verordnung_ueber_sieben`, `telefon_ohne_information_verboten`, `konzern_grenze_genau_20_vH`
+
 namespace AustrianLawLean.WAG.Aufzeichnung
 
 open Grundlagen

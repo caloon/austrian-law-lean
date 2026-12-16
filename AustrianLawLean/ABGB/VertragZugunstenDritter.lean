@@ -49,6 +49,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §881"` (188 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 881, 882 ABGB, OGH RS0017137, RS0023679, RS0017142 | `zweifelsregel`, `zurueckweisung_geht_vor`, `gutsabtretung_uebergabe`, `einwendungen_gegen_dritten`
+
 namespace AustrianLawLean.ABGB.VertragZugunstenDritter
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

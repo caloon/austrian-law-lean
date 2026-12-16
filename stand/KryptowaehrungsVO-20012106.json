@@ -1,0 +1,107 @@
+{
+  "gesetzesnummer": "20012106",
+  "indizes": [
+    "32/02 Steuern vom Einkommen und Ertrag"
+  ],
+  "normen": [
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40248953",
+      "hash": "sha256:81ac9e26fe718ab786e9dda368ab2e50a1a75e66c1a1469b49ffef0adea2deb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40248954",
+      "hash": "sha256:42b590343d70f8e8cccb5e3f96dfc027443262aa56e13b97ed199fcba9baa147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40248955",
+      "hash": "sha256:3411bd03d40ae87a9b79eb86ea0ae903a41eaf17cd60a144d3fb019ec8bcf0c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40248956",
+      "hash": "sha256:27ef48b56630ecc38bc4e2361ffc9dff82c8b6f6a3187f9be035ee2edaaf277f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40248957",
+      "hash": "sha256:a9c03dacb812722367d3657a0accf046d9373e72410fee2f6350517ff54f23d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40248958",
+      "hash": "sha256:9a3c7aa0d0f5f8152d10846500ab5a5fbf25dd4353ac2d77fa398d6331e8505f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40248959",
+      "hash": "sha256:5ee009b85ba16240c011f67f0bd64f03b18cd448aa2683028ccf88e78deee167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
+    }
+  ]
+}

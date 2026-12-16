@@ -76,6 +76,8 @@ nichtnegative ganze Zahlen in derselben Einheit; geringere Bedarfswerte gelten a
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 8 EAVG (Folge der Nichtvorlage, Abweichung der Kennzahlen, Kostenersatz, Abreden) | `keine_vorlage_abs_1`, `am_selben_tag_offen`, `veralteter_ausweis_offen`, `kostenersatz_hoechstens_angemessen`, `erweiterung_nie_unwirksam`
+
 namespace AustrianLawLean.EAVG.Rechtsfolge
 
 open Grundlagen

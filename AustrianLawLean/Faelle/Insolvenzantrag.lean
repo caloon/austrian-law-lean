@@ -88,6 +88,8 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.5: Wann muss die Geschäftsführerin zum Gericht? (§§ 66, 69, 141, 147, 148, 169 IO; URG; EKEG; § 25, § 36 GmbHG) | `kennzahlen_und_versammlung`, `darlehen`, `rueckzahlung_an_nora`, `antragsfrist`, `zahlung_an_lieferanten`, `abstimmung_mit_ben`
+
 namespace AustrianLawLean.Faelle.Insolvenzantrag
 
 open AustrianLawLean.URG AustrianLawLean.EKEG AustrianLawLean.IO

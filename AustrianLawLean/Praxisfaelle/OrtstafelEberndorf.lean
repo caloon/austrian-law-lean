@@ -51,6 +51,8 @@ das Modell rechnet keinen Mindestzeitraum aus und nimmt die Wertung vom Gericht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 33 (VfGH V124/10 ua, 25. 2. 2011): zweisprachige Ortsbezeichnung Eberndorf nach Art 7 Z 3 Satz 2 StV Wien; Volkszählungsanteile 1961 bis 2001 (10-Prozent-Marke), Aufhebungsfrist bis 30. 9. 2011 (217 Tage) | `wochentage`, `frist`, `eberndorf_zahlen`, `eberndorf_grenze`, `ergebnis_nach_v124`, `gegenprobe`
+
 namespace AustrianLawLean.Praxisfaelle.OrtstafelEberndorf
 
 open AustrianLawLean.Grundlagen (Datum)

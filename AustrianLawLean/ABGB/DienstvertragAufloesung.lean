@@ -82,6 +82,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1160–1162d ABGB, OGH RS0028274, RS0031799, RS0116864, RS0021719, RS0029680, RS0021731 | `mindestdauer_ist_kleinste_ausreichende`, `anspruch_stimmt_mit_angg`, `lesarten_1162_weichen_nur_bei_verspaetung`, `lesarten_1162c_weichen_ab`, `lesarten_fristbeginn`
+
 namespace AustrianLawLean.ABGB.DienstvertragAufloesung
 
 open AustrianLawLean.Grundlagen (Datum)

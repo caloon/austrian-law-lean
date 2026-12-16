@@ -1,0 +1,326 @@
+{
+  "gesetzesnummer": "10005770",
+  "indizes": [
+    "40/01 Verwaltungsverfahrensgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40034169",
+      "hash": "sha256:faa9d85c24b2ed25370cb262b3e607d9376f6568de289bd0f59a563fcabd1f62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40147706",
+      "hash": "sha256:dda78ae629da7385c47903e7476ce768a42c031485543a15891b56e8cca0a9d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40205633",
+      "hash": "sha256:a8d9bd036124039ad384c362ce07efea466e3585ce370463394a4ded8e2a7877",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/VStG/Verjaehrung.lean",
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40205634",
+      "hash": "sha256:3da217be0be2f7c798f1217ae4690e9b0b5ef5f2cfcfce4202aa674886e1eb67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VStG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40280808",
+      "hash": "sha256:f4d3019af5af4d1206cc2093769a93c531a21bcddf306acdf4680af9690eaac9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40205647",
+      "hash": "sha256:3a060fbcf001facecf84b43ec152d0fde2d0884dbb3fafa7bee2e79049e524f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40280810",
+      "hash": "sha256:6815de9066c2699d076ec1b56d66e50a272bc623e4d6db34f799a89599edc8a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40280811",
+      "hash": "sha256:9c08763ecc96bdbc782dcea8fe4c756b4ec6d25710da1d6bb699343ccf8c07c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40205627",
+      "hash": "sha256:b9d14f6cfa51166f00f840519c22c4fed7ffa8798e96ae0cddcdd924e54f051e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "historisch": [
+        "NOR12063087"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40280807",
+      "hash": "sha256:47a2560d62d9427782243c514da8489598c5472001678241497b87fc46a53676",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/LFG/Strafen.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "notiz": "nur als Begründung der Annahme zitiert (AVG gilt im Verwaltungsstrafverfahren)"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12063099",
+      "hash": "sha256:f4962b1d635294a67ee31bdb745cc26e99e2e9987e41bf428988b9579d762794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFG/Strafen.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "notiz": "nur Abs 1 (Verfall) zitiert"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12063098",
+      "hash": "sha256:0c219cc057877a813c1ab2c952545921308812bd0b43db8f40a6e6e935c9749a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ],
+      "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40147707",
+      "hash": "sha256:bfc385fc0a05999696ea678841f3bd038e71ce5fd76941106c75f3d9d88c9a23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAVG/Strafe.lean",
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40147705",
+      "hash": "sha256:627946fac48a9489446e63d883a604d26f459e50b36fdd0450974eb55209c5bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ],
+      "historisch": [
+        "NOR12063083"
+      ],
+      "notiz": "Altfassung NOR12063083 (Fassung 1. 6. 2012, „zur Zeit der Fällung des Bescheides in erster Instanz“) in LMSVG/Strafrahmen.lean als Vorher-Vergleich zitiert."
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40095483",
+      "hash": "sha256:8da5ecdf838f8a90292b1b63e05f0249f89d708baed00a83f0b3881729f3f65d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40205631",
+      "hash": "sha256:27c930cd4982e9372a92866712a5d7e34c0e29cc783fad6d1eab8a1b95fc20a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40205632",
+      "hash": "sha256:2e75cbe5c601d95279a42164e44d536123865bf6b1908b9f6f42e4de4d96e8d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Zusammentreffen mehrerer strafbarer Handlungen"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VStG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VStG/Verjaehrung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §31 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/VStGStrafbarkeit1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §31 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/VStGVerfolgung1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §5 Abs1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §1 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
+    }
+  ]
+}

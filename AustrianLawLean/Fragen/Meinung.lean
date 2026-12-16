@@ -12,6 +12,8 @@ import AustrianLawLean.UWG.Geschaeftsgeheimnis
 Beispielfragen an die Module von AP 194 (Lauf A): `StGG/Meinung.lean`, `StGG/Schranken.lean`, `StGB/Ehre.lean`, `StGB/Verhetzung.lean`, `ABGB/Ehre.lean`, `AngG/Entlassung.lean`, `UWG/Geschaeftsgeheimnis.lean`, `EMRK/Missbrauch.lean`. Die Antworten gelten im Modell (siehe Dateikopf der Module); wo das Modell offen lässt, beginnt die Antwort mit „Offen“. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Sieben Beispielfragen (Chef kritisieren, üble Nachrede im Netz, Beschimpfung, Verhetzung, beleidigendes Kunstwerk, Zensur, Geschäftsgeheimnis aufdecken) | `frage_chef_kritisieren`, `frage_ueble_nachrede_im_netz`, `frage_beschimpfung_zwei_zuhoerer`, `frage_verhetzung`, `frage_kunst_beleidigt`, `frage_zensur`, `frage_geschaeftsgeheimnis_aufdecken`
+
 namespace AustrianLawLean.Fragen.Meinung
 
 /-! ## Den Chef öffentlich kritisieren -/

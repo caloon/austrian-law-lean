@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10000785",
+  "indizes": [
+    "16/02 Rundfunk"
+  ],
+  "normen": [
+    {
+      "kurz": "ORF-G",
+      "gesetzesnummer": "10000785",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40277103",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40279759"
+      ],
+      "notiz": "nur Abs 19 Z 2 zitiert; ab 1.1.2027 NOR40279759 (Abs 19 Z 1: 780 statt 710 Mio. Euro, Z 2 unverändert 15,3 Euro)"
+    }
+  ]
+}

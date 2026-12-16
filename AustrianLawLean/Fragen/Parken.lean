@@ -10,6 +10,8 @@ Beispielfragen an die Module `StVO.HaltenParken` (§§ 23, 24 StVO), `StVO.Kurzp
 (zum Beispiel, ob eine Einfahrt äußerlich erkennbar ist) sind Parameter des Sachverhalts. Die Gebühr in einer gebührenpflichtigen Zone regelt das Landesrecht (zum Beispiel `WrParkG.Parkometer`). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Parken, Halten und Schutzweg (Einfahrt, Kurzparkzone ohne Parkschein, Halten auf dem Schutzweg, Gehsteig, Anhalten am Schutzweg) | `frage_einfahrt`, `frage_kurzparkzone_ohne_parkschein`, `frage_halten_schutzweg`, `frage_gehsteig`, `frage_schutzweg_anhalten`
+
 namespace AustrianLawLean.Fragen.Parken
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung in

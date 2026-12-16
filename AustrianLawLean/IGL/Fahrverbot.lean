@@ -46,6 +46,8 @@ Keine Entscheidung eines Höchstgerichts zur Schwelle des § 16 Abs 1 für Stick
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 16 IG-L, VwGH 2007/07/0076, Ra 2025/11/0105 | `zusatzmassnahmen_pm10`, `ohne_prognose_keine_pflicht`, `ausnahme16_enger`, `werkverkehr_z4`, `ausnahme_ende_beispiele`
+
 namespace AustrianLawLean.IGL.Fahrverbot
 
 open AustrianLawLean.Grundlagen

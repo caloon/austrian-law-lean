@@ -127,6 +127,8 @@ Absätzen keine Anmelde- oder Zahlungsfrist; das Modell liefert dafür `none`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 8 bis 10, 19, 20, 54, 63 AlkStG 2022 (Steuerentstehung, Schuldner, Fristen, Erstattung) | `zerstoerung_keine_steuerschuld`, `jeder_tatbestand_hat_schuldner`, `getraenkeherstellung_ein_prozent`, `faelligkeit_zwei_monate_spaeter`, `fristen`, `erstattung_nicht_bei_abfindung`
+
 namespace AustrianLawLean.AlkStG.Steuerschuld
 
 /-- Die Tatbestände der Steuerentstehung, § 8 Abs 1 Z 1 bis 11. -/

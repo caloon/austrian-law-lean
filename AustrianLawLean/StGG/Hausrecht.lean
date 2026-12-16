@@ -63,6 +63,8 @@ Gelesen am 11. 12. 2026 im RIS:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 9 StGG, §§ 1 bis 6 HausrG: Hausdurchsuchung nur mit begründetem richterlichen Befehl oder in den gesetzlichen Ausnahmen (Gefahr im Verzug, eigene Macht), 24-Stunden-Zustellung beidseitig, Geschäftsräume als `offen`, Brücke zu Art 8 EMRK | `offen_nie_zulaessig`, `ohne_ausnahme_fehlt`, `gefahr_nur_strafgerichtspflege`, `begruendeter_befehl_traegt`, `unbegruendeter_befehl_traegt_nicht`, `geschaeftsraum_offen`, `zustellfrist_beidseitig`
+
 namespace AustrianLawLean.StGG.Hausrecht
 
 open AustrianLawLean.Grundlagen (Datum)

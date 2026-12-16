@@ -1,0 +1,499 @@
+{
+  "gesetzesnummer": "10004679",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254337",
+      "hash": "sha256:2d295dceed6324b50dd905243ba8a8b01ac8a4b67374f54f7c5fcc529112c0ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12055741",
+      "hash": "sha256:5c5dfc3a24b5703169e408314877ea1e3b6316f8d5f78ff593a4871e448fa139",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40205137",
+      "hash": "sha256:fa341e49baa5a8a1e66c594bba3d8a05dbbb7e9d92d0a4624bfb801dabab8b15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40043773",
+      "hash": "sha256:fb6fc30b4aaf638838ba06f28b42f4d98d52a4a4139fbae4c5bb47d5e1a26806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40254338",
+      "hash": "sha256:039c1516f2c3c54b689fc33043f744e86e7ea156cfe220250781a8bfc4041058",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40218440",
+      "hash": "sha256:2f138f59614ab2bb5b5381e36d1788b78a6378b625e53b34eacf7f6f50c79f70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean",
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254339",
+      "hash": "sha256:7c85e7e3a753c58665e28c1324862850bedf319b067ee063b55c4296176ff8e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40013745",
+      "hash": "sha256:45a12e947ee54668b5da32f70c159c9f1e32262362d970b6e0b1ab761dd8f2ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40241741",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ],
+      "bekannt": [
+        "NOR40279852"
+      ],
+      "notiz": "Abs 1 Z 3 letzter Teilstrich: bis 31.12.2027 25/24/23 Prozent nach Stichtag, ab 1.1.2028 (NOR40279852, BGBl. I Nr. 62/2026) 23 Prozent und 24 Prozent über 1 000 000 Euro; beide Fassungen modelliert"
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254340",
+      "hash": "sha256:03257c6959c213dd91f41d6f9d50e4e221aa46fab311cac855d822d93b308421",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40254341",
+      "hash": "sha256:824f6e13263b16aaa4bf4c3f4b3426956e65308717b729e30ed7df712c3dfb49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40072168",
+      "hash": "sha256:2cfc838e8352cce50d7342028151c0bf5361ff842d34ea18d105867946dd20ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40218442",
+      "hash": "sha256:b2c0e94140525afc474d6314ade1b64d32919c0850ad2b3c000391a71dfac141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40254343",
+      "hash": "sha256:135a581176f941172840643a376280a10cf780ac0a99b12f80c3269b8a8ea7e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40254344",
+      "hash": "sha256:08e2035a055c2aec519fc8a0bab6668e4ff0489ed3a8cf92845f991644122117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40218444",
+      "hash": "sha256:4d1b7c427cb521e0cfc51b680e8abefbe802af918695d26371fc0f5c94e26449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40218445",
+      "hash": "sha256:afedbe4681dad381e0d61d72f70c382cde79d6d1702ae91a1480c97a5e13f774",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40072175",
+      "hash": "sha256:ba1e30303e28ef37d1faa9d73cc2ba9f891633519ff26aa7af8ee4630be12bca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40254345",
+      "hash": "sha256:38a84cda8370512ae9c16ebcb5d3b616a4fb10a6a7a4478aea536a31d05241e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40118920",
+      "hash": "sha256:32b3a718750018d2bfdd05c9b18f78c535f869c9e02d92c34bf4362d2c695a18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40178816",
+      "hash": "sha256:3762e3aa7f2a39f2bb5db08532700218e03d4e7440baedbfeebda352daf33b40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40254346",
+      "hash": "sha256:0aeae2c3551624e7eb9eb38d915030d89acd55e1cd3d3553a1c0a9d20aae4ec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40254349",
+      "hash": "sha256:28ed4060503563bf0d2f59cce8bda37f2abac83c1338cee5a7a58383a1fd80fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40254350",
+      "hash": "sha256:2be647dcc08750740cff47bea1028a21520083cc31744ca0a373ab127a1c8d5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40143794",
+      "hash": "sha256:82128978d587f838c39acc84a2a3174a10b4b706d7001928735ac862cca075bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12055780",
+      "hash": "sha256:ef49027aa4339fd686ddc26473b850e54052190014cc9284989396648d88b8ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40254351",
+      "hash": "sha256:1bbbfea36880ea87227d5e3da6e7cca5526cc065cf259e6f19fe6d7b72d70c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40133319",
+      "hash": "sha256:dfd33888fa1de18e08af41547d93279d78d0c91587287ae73bd3ebeba5f51587",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279853",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ],
+      "notiz": "3. Teil Z 42: Anwendung der neuen Fassung des § 9 Abs 1 Z 3 auf Stichtage nach dem 31.12.2027"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "gesetzesnummer": "20003047",
+  "indizes": [
+    "22/03 Außerstreitverfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40173146",
+      "hash": "sha256:a4a423c465ff2f420f3ade264288f413ff6dbabc135fc6e0a531cdcde3682ab5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40173147",
+      "hash": "sha256:067e56ced1f8ae4ba77b0211b7c571a7543625cd12929b6193bbfe9fe2bf341a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40173153",
+      "hash": "sha256:15653ce01c26eed5912eaec51eff977ea887f0439e705f026be9e7d4a175ed36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40214097",
+      "hash": "sha256:ed19efc159a36ffedd8e3a48655b94a80227b954cf300489bbd9280bf63014ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40204947",
+      "hash": "sha256:b0584e6e51ca8fa54b88971c65d129f1017fa360c668561fa4af8ed03aa61531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40173157",
+      "hash": "sha256:a861dfeb9580808b520e8b291e33d6ca4dfb0a7bf7c7bf9fb0ea95c6c52f3e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40046789",
+      "hash": "sha256:5d15d6675cf0ba8f4ebc6d69683de116ee21013a226128189e50af737e5fd893",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40046792",
+      "hash": "sha256:18782d3071cc2b7103ef18bb4996d698c66f67ee931d84e6ca9ad6f2b48e4d1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40173168",
+      "hash": "sha256:92f3171bfb62ea43ded8e30278b866033d2976b213bd26c6c4f70d64c60c1409",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40046805",
+      "hash": "sha256:375a570e2228eb64b77ba346ebbe1c7b36a4e5c2b35836219508313b1cb219cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40263294",
+      "hash": "sha256:099ad842249cde1738e57c514e0a7be2159670f3d9bfd454142e19eb41d06802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40124990",
+      "hash": "sha256:8911faaccea6bffc1f6a9698956691fe02c72deb233b56d9e0a891f684a63a16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UbG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Fristen der ZPO sinngemäß, ausgenommen § 222; Abs 2: Notfristen"
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40204948",
+      "hash": "sha256:faf5b0d607832e98174fdbe93f572309737d4110caeccc050c36eae50ae0dd8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AußStrG §153",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    }
+  ]
+}

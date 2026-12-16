@@ -1,0 +1,36 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000576",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG-VO 2019",
+      "land": "Wien",
+      "gesetzesnummer": "20000576",
+      "art": "§",
+      "nummer": "Art. 1",
+      "dokumentnummer": "LWI40013291",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2019 (Abs 1 bis 12; Verordnung ohne Paragraphenzählung)",
+      "ausser_kraft": "2019-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2019",
+      "land": "Wien",
+      "gesetzesnummer": "20000576",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40013293",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 5/2019, Kundmachung 5.2.2019, in Kraft 1.1.2019"
+    }
+  ]
+}

@@ -148,6 +148,8 @@ das Modell zuerst und gibt dann gegebenenfalls ihre Unwirksamkeit aus.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2c, § 2e AVRAG, §§ 36, 37 AngG, ASVG § 45, OGH RS0029953 | `pruefe_gleich_fuer_beide_grundlagen`, `wirksam_nur_wenn_alle_huerden`, `entgelt_an_der_grenze_unwirksam`, `mehr_entgelt_bleibt_wirksam`, `strafe_hoechstens_sechsfach`
+
 namespace AustrianLawLean.AVRAG.Konkurrenzklausel
 
 /-- Welches Gesetz die Klausel regelt: Angestellte §§ 36, 37 AngG, sonstige Arbeitnehmer § 2c

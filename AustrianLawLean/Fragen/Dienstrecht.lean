@@ -10,6 +10,8 @@ Beispielfragen an die Module von AP 132 (Beamten-Dienstrechtsgesetz 1979, Bundes
 Gemeindebedienstete). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fünf Fragen zum Dienstrecht der Bundesbeamten (Nebenbeschäftigung, Weisung, Versetzung im provisorischen Dienstverhältnis, Urlaub ab dem 43. Geburtstag, Verjährung der Disziplinarverfügung) | `frage_nachhilfe_melden`, `frage_weisung_ablehnen`, `frage_provisorisch_versetzung`, `frage_urlaub_43`, `frage_disziplinarverfuegung_sechs_monate`
+
 namespace AustrianLawLean.Fragen.Dienstrecht
 
 /-! ## Dienstrecht: Nebenbeschäftigung und Weisung -/

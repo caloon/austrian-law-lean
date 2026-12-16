@@ -52,6 +52,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 108 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 108 StGB, OGH RS0093030, RS0093208, RS0093165, RS0093218, RS0093293, RS0090540, RS0093326, RS0093035 | `rahmen_grenzen`, `rahmen_vergehen`, `beurteile_ausgaenge`, `ohne_absicht_kein_tatbestand`, `hoheitsrecht_kein_tatbestand`, `offen_bleibt_offen`
+
 namespace AustrianLawLean.StGB.Taeuschung
 
 open AustrianLawLean.Grundlagen.Wertung

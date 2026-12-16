@@ -226,6 +226,8 @@ gilt; der Wortlaut lässt auch eine engere Lesart zu. Dazu wurde keine Rechtspre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 5, 13, 14, 19 VersG, VfGH B2229/94, B30/65, B1359/11, VwGH Ro 2024/01/0001 | `frist_auf_die_minute`, `nur_veranstalter_strafbar`, `spontan_bleibt_offen`, `nur_anzeigemangel_spannung`, `paragraph19_strafrahmen`
+
 namespace AustrianLawLean.VersG.Anzeige
 
 open Begriff

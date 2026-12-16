@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000974",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. IBG 2015",
+      "gesetzesnummer": "20000974",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40017578",
+      "hash": "sha256:6ef3bb6a8af97e66d52d435c46b2a240db5a9e36942b97d3e26ce2b7336a55d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

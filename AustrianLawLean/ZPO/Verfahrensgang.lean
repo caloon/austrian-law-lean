@@ -169,6 +169,8 @@ der letzten Woche; der Beginntag zählt nach Abs 1 nicht mit). § 126 Abs 2 und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 125, 126, 222, 244, 248, 464, 501, 502 ZPO, OGH RS0111425 | `anwaltspflicht_grenze`, `anwaltspflicht_monoton`, `vergleich_hoeheres_gericht_anwalt`, `mahnverfahren_grenze`, `berufungsfrist_mit_beigabe`, `bagatelle_nur_nichtigkeit_und_recht`
+
 namespace AustrianLawLean.ZPO.Verfahrensgang
 
 open AustrianLawLean.JN.Zustaendigkeit

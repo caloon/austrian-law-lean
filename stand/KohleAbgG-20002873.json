@@ -1,0 +1,116 @@
+{
+  "gesetzesnummer": "20002873",
+  "indizes": [
+    "32/05 Verbrauchsteuern"
+  ],
+  "normen": [
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40043726",
+      "hash": "sha256:fd352bd1cf2a401c919f7f92c8abb1e8592d323c7589725e7204d404e1f8bc38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand (Positionen 2701 bis 2704, 2713, 2714)"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40054350",
+      "hash": "sha256:ce534b7a5240cabb2545bc8f8db96c090b9b32cd13583b13e3c9a8a5ee2dd34f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuerschuldner (Händler, Erzeuger, Verbraucher)"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40043728",
+      "hash": "sha256:02d4be65cac03e997169a3e4adeea272a870b903a15695378f73092cf3642869",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Befreiungen"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40043729",
+      "hash": "sha256:a1fad7a35d91cc7813b3509c4740f8a14adbebb03db6e3da241fe9acfcc2a77c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abgabensatz 0,05 Euro je kg"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40043730",
+      "hash": "sha256:4b14ccc137b82f4925917b5a885a07d88aea38dc72177695acb250db536b90e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Entstehen der Abgabenschuld"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258757",
+      "hash": "sha256:94a8d470478d76b9d1c27034d6a263e7edb117c09b6b39d2454910a1a8267450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Entrichtung, Bagatelle unter 50 Euro"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40258758",
+      "hash": "sha256:9791164a05a6887539d2b4f37095d41afb9712c88f8016e4448d7903032ae1de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "In-Kraft-Treten"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KohleAbgG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ]
+    }
+  ]
+}

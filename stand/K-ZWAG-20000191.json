@@ -1,0 +1,131 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000191",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40004687",
+      "hash": "sha256:7ab53fdb672ecfd76a5a21a53e2638f6ceb33860f549937f04addbdda4f62761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40004688",
+      "hash": "sha256:5aa87598d52286ac688fa37459f8d8788bc66a526ad07cbc188443a45f50b885",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40004689",
+      "hash": "sha256:2b3eb5dee0157de4afd2bc05f8e4bd3d9a69e3937fa5164cc2610cde89c17299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40004692",
+      "hash": "sha256:708d64e0fae219e16d9c4d92d0946187b83869a7e34975d91cf325177c5c8469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40004693",
+      "hash": "sha256:4f9ff80ec658548f7b68932a864508fefc7d1b3327a7b5e6bd7999e493d64e9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40004694",
+      "hash": "sha256:971f5ac73fad95c904b52663a73515f9868bcf81966dbdcc402cf00e256b4ef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009630",
+      "hash": "sha256:722e8fc28a7367116e142511b20b29dddfa8061ab565b28e89f217e1e2c5c118",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-ZWAG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ]
+    }
+  ]
+}

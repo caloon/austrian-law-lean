@@ -1,0 +1,89 @@
+{
+  "gesetzesnummer": "10008799",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "BVG Altersgrenzen",
+      "gesetzesnummer": "10008799",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11008950",
+      "dateien": [
+        "AustrianLawLean/BVG/Altersgrenzen.lean"
+      ],
+      "notiz": "BGBl. Nr. 832/1992"
+    },
+    {
+      "kurz": "BVG Altersgrenzen",
+      "gesetzesnummer": "10008799",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12106192",
+      "hash": "sha256:24bdd84c142086510affd0cf3c36f8c64911278020701c55bd4a050d490c52da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Altersgrenzen.lean",
+        "AustrianLawLean/Fragen/Gleichheit.lean"
+      ]
+    },
+    {
+      "kurz": "BVG Altersgrenzen",
+      "gesetzesnummer": "10008799",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12106193",
+      "hash": "sha256:20a9a890c6f31b8fbe9e0a0c6a475242d88c2de760b9aa539d8675f406a8e37a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Altersgrenzen.lean"
+      ],
+      "notiz": "vorzeitige Alterspension bis 2028; nicht modelliert"
+    },
+    {
+      "kurz": "BVG Altersgrenzen",
+      "gesetzesnummer": "10008799",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12106194",
+      "hash": "sha256:314bc18361d8e33585fe49227eb46aee2ec4b46c724fccd1c02fea7a6e146e39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Altersgrenzen.lean",
+        "AustrianLawLean/Fragen/Gleichheit.lean"
+      ]
+    },
+    {
+      "kurz": "BVG Altersgrenzen",
+      "gesetzesnummer": "10008799",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12106195",
+      "hash": "sha256:9997205fd5808fdb01e7346cd2a0f5e9c6fbddf7c1d261426786b8bcf7816cef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Altersgrenzen.lean"
+      ],
+      "notiz": "Inkrafttreten 1. 1. 1993; §§ 1 und 3 außer Kraft mit Ablauf 31. 12. 2033"
+    },
+    {
+      "kurz": "BVG Altersgrenzen",
+      "gesetzesnummer": "10008799",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12106196",
+      "hash": "sha256:797400c0313f9d5117118dce373523d898045197c4858dd6b73adeddc767e556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Altersgrenzen.lean"
+      ],
+      "notiz": "Vollziehung; nicht modelliert"
+    }
+  ]
+}

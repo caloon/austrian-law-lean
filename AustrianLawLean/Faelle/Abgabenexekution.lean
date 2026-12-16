@@ -60,6 +60,8 @@ BAO § 227 (`NOR40246311`, ab 1. Jänner 2027 `NOR40274686`, Abs 2 unverändert)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Mahnung, Gehaltspfändung mit Rang und Drittschuldner-Fristen, Versteigerung mit Gebühren und Erlös, Rechtsschutz | `mahnung_im_fall`, `lohn_im_fall`, `rang_im_fall`, `drittschuldner_im_fall`, `versteigerung_im_fall`, `rechtsschutz_im_fall`
+
 namespace AustrianLawLean.Faelle.Abgabenexekution
 
 open AustrianLawLean.AVG.Fristen (kalender2026 tagNr)

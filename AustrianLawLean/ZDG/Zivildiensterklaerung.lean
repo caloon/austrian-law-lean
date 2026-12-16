@@ -106,6 +106,8 @@ Tag.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 5, 5a ZDG, VwGH 2013/11/0099, 2010/03/0106 | `ruhen_beginnt_zwei_tage_vor_zustellung`, `verlegung_beendet_ruhen_nicht`, `mangel_keine_zivildienstpflicht`
+
 namespace AustrianLawLean.ZDG.Zivildiensterklaerung
 
 open Grundlagen

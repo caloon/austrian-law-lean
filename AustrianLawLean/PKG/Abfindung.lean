@@ -45,6 +45,8 @@ Abgefragt (Issue #326, Stand 10. 12. 2026): OGD-API Justiz und VwGH mit „Pensi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 2 und 2a PKG (Abfindung kleiner Pensionen; beide Fassungen, Eigenbeiträge ab 2028), § 51 Abs 47 | `ohne_kundmachung_keine_betragsgrenze`, `wiederverehelichung_ohne_grenze`, `grenze_2028_ganz`, `grenze_2028_halb`, `grenze_formel_grundbetrag`, `eigenbeitraege_ohne_wirkung`, `fassung2028_gegen_2026`, `schrittwert_beispiele`
+
 namespace AustrianLawLean.PKG.Abfindung
 
 /-- Die zwei Fassungen von § 1 Abs 2 und 2a PKG. -/

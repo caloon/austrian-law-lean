@@ -65,6 +65,8 @@ Zur Rundung des Prozentsatzes in § 15 Abs 2 wurde keine Entscheidung gefunden (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 15, 17, 18, 21 PG 1965 (Witwen-, Witwer- und Waisenversorgung, Abfindung), VwGH 92/12/0024, 2011/12/0156 | `zehn_jahre_ehe_genuegt`, `kein_anspruch_ohne_ruhegenuss`, `versorgungBeginn_ist_monatserster`, `witwensatz_in_grenzen`, `gleiches_einkommen_40_prozent`, `witwensatz_mono`, `vollwaise_nie_weniger`, `wiederaufleben_nie_vor_fuenf_jahren`
+
 namespace AustrianLawLean.PG1965.Hinterbliebene
 
 open Grundlagen

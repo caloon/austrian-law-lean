@@ -1,0 +1,430 @@
+{
+  "gesetzesnummer": "10012723",
+  "indizes": [
+    "90/02 Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40188561",
+      "hash": "sha256:d0a099f698216d0d09133d2d4078e5f468d6897711a0e9ece75f8a8c7beae07a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40277409",
+      "hash": "sha256:73e58e0bad7d69ea97d2de9e51124d8e94881d085f8e5ef61d04320b8a5d491a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40277410",
+      "hash": "sha256:e9b5ada675c9616667a46f7a127f0104c72103a4f83975d9629ed662de046bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40277333",
+      "hash": "sha256:a1af3c417a8c50921de8b70512666f3097bea1f2297af8e5e135469f8c182a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40236370",
+      "hash": "sha256:6fc0ef1cae3e088ccaa66e186d78e826b18e7fb16088b265dee83dc167dae25b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Entziehung.lean",
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ],
+      "historisch": [
+        "NOR40030439"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40277402",
+      "hash": "sha256:d10161d998f355a2e399e8b1a91c2af31831301e0e849868ede440c4346300ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40277412",
+      "hash": "sha256:0fd16e4da1ba97a3f46389407f93d7b2743c20bee1a19909a3d45c400edf846c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Entziehung.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40277414",
+      "hash": "sha256:484d1c9c10d26c2d963f582fc8cdfa13fd74e1b058a463291095e1a3302e52ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40277351",
+      "hash": "sha256:e48626fad269f08a68eb8d92566ca755534894af2ecf1ee4f5a1c657656b8101",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40108946",
+      "hash": "sha256:e136761a9d2095b0457a05fd081d97733a4469f01232c8992c6d41a5a3b29847",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40063414",
+      "hash": "sha256:397ca0f82e7f8a69e14474d3eab266ce7b161f71c504b58fa57f6b6179992c29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean"
+      ],
+      "notiz": "Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40277397",
+      "hash": "sha256:3fc5a3947bc41d0a0d044199651e1990ca5da97bb49bfa743bb77d802d1a5652",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Klassen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277331",
+      "hash": "sha256:0c94a1e22980eb2631565933861af146e4726f13aa5a3cf18f583bb499f449e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Klassen.lean",
+        "AustrianLawLean/FSG/KlassenAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40277332",
+      "hash": "sha256:05c69d14db3bc0f182c9b488e69199cc6ea3ad70b55b08bab78d279907fbf5be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40216159",
+      "hash": "sha256:873f0e46f2f43a211781bb85604fa39980c60823b80bf857030afe505de60e72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277336",
+      "hash": "sha256:a5d2cea8f20073cee0a76bf1ca6ca2aeed63d9fd852df3619de68152305e6ef7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40129849",
+      "hash": "sha256:3a363433eca534afec55e32298402d0c8f48fb0ae3ea1914bd1e1bb518b32d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40172239",
+      "hash": "sha256:08d5c95af6d0fe96fdf2eaa62555eea8ba17ed103b322e40d5944d141e059c60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40277401",
+      "hash": "sha256:235999124d611052a3a36fc2dc760aaa1cd136dc97a84ed32e57c4c49c70775e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40277338",
+      "hash": "sha256:7ebf5d1c80f256c5e7f025495b11ae782d6e83e007aa2e830a7c4c1ef3753cdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40277339",
+      "hash": "sha256:dfdefe0cdc1f6ef13f38aba472f08f70697d4e08f48e2dfd134316d26ba046e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "FSG 1997 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Entziehung.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGB/Verkehrsunfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §26 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/EntziehungMindestdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Klassen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean",
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §3 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §8 Abs5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    }
+  ]
+}

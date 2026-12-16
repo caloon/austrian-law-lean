@@ -1,0 +1,134 @@
+{
+  "gesetzesnummer": "10004827",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263584",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ],
+      "notiz": "Katalog der Bankgeschäfte; ab 1.1.2028 Z 21 (Vorsorgekassengeschäft) aufgehoben (NOR40280866)",
+      "bekannt": [
+        "NOR40280866"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40281342",
+      "hash": "sha256:fe555919263af02058a5d6c6448d97e26e0af1ace7b3092ac5a23e3abc231fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ],
+      "notiz": "Konzession, Antragspflicht ab 30 Milliarden Euro (Abs 1a)"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40189823",
+      "hash": "sha256:5ff20f39d269ea39e8f1ee19f177fc61b9931097cfbd04fcb8464fbe16ec1da9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ],
+      "notiz": "Spareinlage, Sparurkunde, Losungswort, Verlustmeldung (vier Wochen); keine künftige Fassung"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40189824",
+      "hash": "sha256:b19abcc0b3ae2f8b211c0d61989481645e5852d7026f2c884328929f69f8adf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ],
+      "notiz": "Auszahlung gegen Vorlage, Z 1 bis 3, Zinsen 30/360, Vorschusszinsen; keine künftige Fassung"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40278467",
+      "hash": "sha256:7558a9ca3d1331d9bc5900177e418a57743eb057c53e6d64228766c4c364a708",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeheimnis.lean"
+      ],
+      "notiz": "Bankgeheimnis und Ausnahmen; keine künftige Fassung"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40189826",
+      "hash": "sha256:a4b7defb9b0af9d83be7943b40cc9daa7cc180f768783f5b200d3293bf5ad7c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ],
+      "notiz": "Auskunftsverlangen der Staatsanwaltschaft, Bankarbeitstag"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BWG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeheimnis.lean"
+      ]
+    }
+  ]
+}

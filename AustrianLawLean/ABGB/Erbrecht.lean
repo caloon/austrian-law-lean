@@ -129,6 +129,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 730–741, 744–746, 748, 750, 756–760, 776 ABGB, OGH RS0134927, RS0134583, RS0133874, RS0142811, RS0134105 | `stamm_summe_gleich_anteil`, `gesetzliche_erbfolge_summe_eins`, `ehegatte_neben_einem_elternteil_fuenf_sechstel`, `halbgeschwister_beispiel`, `pflichtteile_summe_hoechstens_halb`, `verzicht_vs_enterbung_760`
+
 namespace AustrianLawLean.ABGB.Erbrecht
 
 /-! ## Exakte Bruchrechnung (`Quote`) für Erb- und Pflichtteilsquoten -/

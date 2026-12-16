@@ -1,0 +1,75 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000040",
+  "indizes": [
+    "83 Fremdenverkehr (Fremdenverkehrsabgaben)"
+  ],
+  "normen": [
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40015697",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+      ],
+      "hash": "sha256:c57b5526a27d54e6454bebe9b3b44b4754f45a855d6307001a758b28f91eccd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40006656",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+      ],
+      "hash": "sha256:026083f409c700b14f51e76628694a9b7933f80089e24bfd5c9964e9c44f53ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40014865",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+      ],
+      "hash": "sha256:a9af2c4edeb9bc7d1f735459124c04166e9aa5c64bcf9f749af71c8e6c9c2368",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40014866",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+      ],
+      "hash": "sha256:911326a734a4c10aae6452d4f92c9081386337b3eafdc497241db5965ae28e65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-CPG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

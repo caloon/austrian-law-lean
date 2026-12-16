@@ -1,0 +1,80 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000475",
+  "indizes": [
+    "3715 Anliegerbeitrag, Kanalabgabe, Umweltabgabe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40046824",
+      "hash": "sha256:85f911c531944c1ab3668d4f107354d7bf3eedba7a8ba74689e3e056e1c4eae7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40046827",
+      "hash": "sha256:b872dbc996782d2d51dfb1fadd82ab785c910161d633414502c143bbbbea07e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40050260",
+      "hash": "sha256:08b75f7b2d74e6ed7dae0f87649d8650d1d6d8a126338ca4b71a7f342d172ea1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40050261",
+      "hash": "sha256:49a6b9ee7379089446135a2515a2ec8c713631b8c618978cf55e6010d32fa908",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean",
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40050263",
+      "hash": "sha256:5ea59c654bad7546f4d87eb8b7e23f4e71a6aa8e74706bf494363b503a069596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

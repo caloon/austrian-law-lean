@@ -125,6 +125,8 @@ wird nach § 204 Abs 2 BAO kaufmännisch auf Cent gerundet. Der Mindeststeuer-Um
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 6, 46 bis 48, 50, 76, 77 MinBestG (Umsatzgrenze, Effektivsteuersatz, Ergänzungssteuerbetrag, Substanzfreibetrag mit Tabelle, De-minimis, Fälligkeit); Verweisfehler in § 47 Abs 2; Lesart zur Reihenfolge in § 47 Abs 4 | `ab_15_keine_ergaenzung`, `null_wenn_frei`, `freibetrag_senkt_betrag`, `verzicht_nie_guenstiger`, `betrag_reihenfolge`, `prozente_sinken`, `zwei_von_vier`
+
 namespace AustrianLawLean.MinBestG.Ergaenzungssteuer
 
 /-- § 204 Abs 1 und 2 BAO: kaufmännische Rundung eines Bruchs `z / n` auf ganze Einheiten: `(2 z + n) / (2 n)`. -/

@@ -68,6 +68,8 @@ besteuert; ein Teil nach Abs 10 (`tarifBasis`) wird dem Tarif unterworfen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 2, § 39 Abs 3 EStG (Rechenkette der Arbeitnehmerveranlagung) | `einkommen_hoechstens_einkuenfte`, `mehr_belastung_nie_mehr_tarifsteuer`, `rundung_unter_einem_euro`
+
 namespace AustrianLawLean.EStG.Lohnsteuer
 
 open Absetzbetraege (Betraege)

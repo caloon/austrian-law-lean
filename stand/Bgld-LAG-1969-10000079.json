@@ -1,0 +1,121 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000079",
+  "indizes": [
+    "3703 Lustbarkeitsabgabe, Vergnügungssteuer"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12001378",
+      "hash": "sha256:a5e773e76566e777deafd88293f54141a2676299a1708e6638e8fc59b3cedf3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG12001379",
+      "hash": "sha256:411b4e87aa3a7ccdf109ba3f4539c1867d4e633e1aeaa51353e5d8e2929ac35e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12001381",
+      "hash": "sha256:c34126037fe76c29f3ae44298b12798fed8a8fcc0d017d104f4801c5bd79cc61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG12001383",
+      "hash": "sha256:8c36183f772da4e15e8bebc446ee2beaa48c5328d91fdcb9c5338fdff8d20114",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG12001384",
+      "hash": "sha256:dcb8d6ee605a5407fffd912bac296c2ed7f59c254b8c3c0a039b8cf8b819d4d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12001385",
+      "hash": "sha256:afcb662fabdf493c4f1d76e5435ef1a84c7277fb4c2b110dfbc72f534f284be2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40002102",
+      "hash": "sha256:0411b10604c42b80870029e83604b9beb1e6957b8dc1514bb6fa35d9cb99302e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40021002",
+      "hash": "sha256:b27de8c439f726534fbcfdcec6a71062f29e65a1d77523918c217ab5c47302c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

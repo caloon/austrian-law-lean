@@ -60,6 +60,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §182"` (2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 182 bis 185 ABGB, OGH RS0120370, RS0127991, RS0118141, RS0116924, RS0048712 | `beschraenkung_gdw`, `erloschen_ab_18`, `ohne_besorgung_keine_pflegeeltern`, `uebertragung_ja_gdw`, `kind_ab_10_anzuhoeren`
+
 namespace AustrianLawLean.ABGB.ObsorgePflegeeltern
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

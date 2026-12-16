@@ -1,0 +1,275 @@
+{
+  "gesetzesnummer": "20012537",
+  "indizes": [
+    "10/10 Grundrechte, Datenschutz, Auskunftspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260535",
+      "hash": "sha256:3e987ebdd55f3fb45de7af75d367137f5a70171501ba3d27a33f57f678c2bab5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/UIG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260536",
+      "hash": "sha256:6e6bfd2a11096979d2b6a221e06fdcb705dee9d22f359a4ad5e881e8129efea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260556",
+      "hash": "sha256:98c5c872dd9c65270329347c99eb372ad4a1ffb772437bf626f5a3913606e7eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 zitiert, Abs 2 (Informationsregister) nicht modelliert; künftige Fassung (--datum 2027-06-01) unverändert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40260540",
+      "hash": "sha256:94d8c4305e44cf92e6c6af2143d064b6bb360506f5aa27e26644d4e22f5e84d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 Z 5 lit a und b nicht im Wortlaut zitiert (gekürzt)"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40260541",
+      "hash": "sha256:c09c23ac2a10fac2b60553a38d1f89b94ad69ba19b6f4c11a17527e0284fde53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 4 nicht zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40260542",
+      "hash": "sha256:548575cc0a24b59393236c5a281a99b904bbfa8209566d9df5d3357992251a73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/UIG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40260543",
+      "hash": "sha256:24c21bd7f4a2cf0e3f2eaad90fb6a4760a2f0b9c1fb9902a511748fc62535b48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40260544",
+      "hash": "sha256:3b4fe9987501f648929d3ae35b7f93c3ad113bae8498118124644e6e255c7f31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40260545",
+      "hash": "sha256:f52fc49620e9d35435f68c7b0966d5d15d57bc661b3c962dd621f996181aefc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40260546",
+      "hash": "sha256:caa4d766ecb7f9141d7e0b0eee08f29b04e7521f5f324d93d0406f494a187884",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40260547",
+      "hash": "sha256:0fa12fea09811bb7ac45e337b7403eccb1f88ad6ea3702a5e1c1a67347ccefb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/UIG/Begriff.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40260548",
+      "hash": "sha256:6bb61c5fb8cf64c1210088d9d9990add6bb159825372a082c6bf7ad3c8ea1d3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1, 2 Satz 1, 5, 8 zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40260550",
+      "hash": "sha256:47f71b3a92d48987f92a1669011bd575ea6de3e70086ba76f9a551d5ab16f0fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40260554",
+      "hash": "sha256:5f532e6429686dbdd5017a8e4ded2fe2d3179c9addbb153ff1e6de07c57de36c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JWR_2026090010_20261012J04@2026-12-09"
+      ],
+      "norm": "IFG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Zugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2026090007_20261109F01@2026-12-09",
+        "JWR_2026090007_20261109F02@2026-12-09",
+        "JWR_2026090007_20261109F03@2026-12-09",
+        "JWR_2026090007_20261109F06@2026-12-09"
+      ],
+      "norm": "IFG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/IFG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IFG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean"
+      ]
+    },
+    {
+      "norm": "IFG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "JWR_2026090019_20260910L05@2026-12-10",
+        "JWR_2026090036_20260910L03@2026-12-10",
+        "JWR_2026090007_20260910J01@2026-12-10"
+      ]
+    }
+  ]
+}

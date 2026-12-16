@@ -51,6 +51,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §151"` (3
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 151, 152, 152a, 153 ABGB, OGH RS0142696, RS0130937, RS0128912 | `frist_zwei_jahre_grenze`, `hemmung_verlaengert_frist`, `anderer_mann_schliesst_aus`, `nach_30_jahren_nur_kind`, `zustimmung_schliesst_antrag_aus`
+
 namespace AustrianLawLean.ABGB.AbstammungNichtabstammung
 
 open AustrianLawLean.Grundlagen

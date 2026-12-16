@@ -59,6 +59,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §898"` (7 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 898, 899, 900, 901 ABGB, OGH RS0012728, RS0012714, RS0012741 | `ungueltig_gdw`, `fahrlaessig_keine_fiktion`, `aufschiebend_geht_ueber`, `lesarten_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Bedingung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

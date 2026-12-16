@@ -154,6 +154,8 @@ und `hatVerbotsrecht` (Verletzung) ist Issue #601 vollständig erledigt. Regel d
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 4, 19, 33a, 34, 58 MSchG 1970, OGH RS0123518 | `verkehrsgeltung_heilt_nur_z3_z4_z5`, `spaetere_eintragung_kuerzerer_schutz`, `spaetere_eintragung_ein_monat_weniger`, `zusaetzliche_benutzung_nie_schlechter`, `verwirkung_fuenf_jahre`, `registrierung_bestimmt_bleibt`, `registrierung_ausschlussgrund_offen_nur_ausgeschlossen`, `registrierung_verkehr_offen_nie_durchsetzung` (verbleibendes Tatsachen-`Bool` mit Voreinstellung: `MarkSchG.Schutz.Benutzung.nachKenntnisVorbereitet` `false` = permissiv für Markeninhaber), `eintragbarW` (Sicht ohne Grund), `eintragbarW_exakt`
+
 namespace AustrianLawLean.MarkSchG.Schutz
 
 /-- Ergebnis der Prüfung, ob ein Zeichen eingetragen werden kann (§ 1, § 4). „Nicht eintragbar“ ist ein

@@ -59,6 +59,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §919"` (35 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 919, 920, 921 ABGB, OGH RS0018381, RS0018293, RS0016362, RS0018239 | `ohne_anzeige_verloren`, `lesarten_weichen_nur_ab`, `teilweise_ruecktritt_nur_bei_keinem_interesse`, `kein_ueberersatz`
+
 namespace AustrianLawLean.ABGB.RuecktrittVereitelung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -1,0 +1,37 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000046",
+  "indizes": [
+    "40 Landeshaushalt, Finanzausgleich"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. BUG 1960",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40022455",
+      "hash": "sha256:c4430df841339c70c0839dfedfee437ca92d7d8922a4f1363cdb68eafc5007fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BUG 1960",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40022456",
+      "hash": "sha256:bcd2aa07f128ea06c94d55b4aa3d418135dd98f785a802578228aaa0e046bed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

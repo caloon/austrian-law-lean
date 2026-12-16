@@ -136,6 +136,8 @@ Zinsrechnung mit 365 Tagen steht nicht im Wortlaut des § 212 und ist eine Verei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 210, 212, 217 BAO, VwGH Ra 2025/13/0022, Ra 2025/13/0016 | `rechtzeitig_nie_sz`, `festgesetzt_ist_zwei_prozent`, `unter_2500_euro_nie_sz`, `sz_hoechstens_vier_prozent`, `faelligkeit_ge_28_tage`, `erster_wie_bisher`, `erster_exakt` (kein grobes Verschulden als Wertung, Ausgang `grobesVerschuldenOffen`), `zuschlagFestgesetztW` (Sicht ohne Grund), `zuschlagFestgesetztW_exakt`
+
 namespace AustrianLawLean.BAO.Saeumnis
 
 open AustrianLawLean.AVG.Fristen

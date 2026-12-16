@@ -101,6 +101,8 @@ das heißt nur „nicht gefunden“.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Gesetz über die religiöse Kindererziehung 1985, §§ 1 bis 7: Einigung der Eltern, Zustimmung des anderen Elternteils bei bestehender Ehe, Anhörung ab 10, Umerziehungsschutz ab 12, Religionsmündigkeit ab 14 (Lesart „ab Geburtstag“), kein Ausgang „muss erziehen“ | `religionsmuendigAm_iff`, `grenzen_beidseitig`, `grenzen_nach_datum`, `religionsmuendig_impliziert_schutz`, `keine_pflicht`, `religionsmuendig_entscheidet`, `widerruf_loest`, `zustimmung_beispiele`, `ehe_ohne_zustimmung_nie_erlaubt`, `mitnahme_beispiele`
+
 namespace AustrianLawLean.RelKEG.Kindererziehung
 
 open AustrianLawLean.Grundlagen Grundlagen.Wertung

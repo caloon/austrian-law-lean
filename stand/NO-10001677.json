@@ -1,0 +1,205 @@
+{
+  "gesetzesnummer": "10001677",
+  "indizes": [
+    "27/02 Notare"
+  ],
+  "normen": [
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40244390",
+      "hash": "sha256:bd7e9e1ab112f11fce1c0aee8a06fd96ea42b6cdfaf0c969c8a7a9cc40a623ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "Voraussetzungen der Ernennung zum Notar, Praxis, Höchstalter"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263733",
+      "hash": "sha256:1731d2376a7262dc790999fe81c5ecc4f7d9bf806c5cd92f9a6c5a9c2c230e39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "Unvereinbarkeit des Notaramts mit anderen Tätigkeiten"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40015658",
+      "hash": "sha256:fd5cbd2384d61ebe8b7ff965b2f0a5a59bbdec94d8c8a74e69025c2edda47e4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "Verordnung über Notarstellen und Verordnungslage"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40021902",
+      "hash": "sha256:35fb21a9b2ec8f0a2bf6573144e8c212aba6c2d4e3ff03aab971ef68108a2ffe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Haftpflicht.lean"
+      ],
+      "notiz": "Berufshaftpflichtversicherung der Notare: Mindestsumme 400 000 Euro, Suspension"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40263739",
+      "hash": "sha256:3fc9d3713e598f5938c37175e07bd14912a174df98d542a40fe15663b3185859",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Verschwiegenheit des Notars"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40263742",
+      "hash": "sha256:f1c58eab0c590a8bbabbdd507e82a2c46d714c91533190278fa169f5cb72ba0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "Beiziehung von Aktszeugen"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40015706",
+      "hash": "sha256:916e4dcfbf0e2ef79d31c7bf7ac7a1a6b7d01b4ea3f9ec98d7848199ca5b456f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "Eignung und Ausschluss der Aktszeugen"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40280249",
+      "hash": "sha256:f7963e0d94d9490404fbe819b3c4a71515c93f4f4e4839c603c02158261088aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "Beglaubigung von Unterschriften und der Echtheit der Schrift"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40015834",
+      "hash": "sha256:72ab2237328654a168855e04c6e61253a304f6452d5ef95845a4c82ca31cdb22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Standespflichtverletzung, Absehen von Strafe (Abs 3)"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40021904",
+      "hash": "sha256:e33c234fec34e51290a0de24156b76a09cb2439e544683ee34e44cd0885ebe9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Disziplinarvergehen und Ordnungswidrigkeit (3 600 Euro, Wiederholung)"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40263761",
+      "hash": "sha256:dd514a4be494ef0b475a6fc2af0b781fd5da150bbdfbaa95269879dbe9434faf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Disziplinarstrafen (Geldbuße bis 50 000 und 1 000 000 Euro, Suspension bis ein Jahr), Ordnungsstrafen bis 10 000 Euro"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40154379",
+      "hash": "sha256:aec3f19787f252a85e7f7d7805eb768ff4fe61363c237b599270ddc89c7ed481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Verjährung der Verfolgung (ein, fünf, zehn Jahre; kumulative Lesart), Hemmung"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NO §§ 56, 57, 79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "RS0029461, RS0040482, RS0056621, RS0070947 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NO §§ 6, 7, 9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "RS0026334, RS0071112, RS0142785 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NO §§ 155, 156",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "RS0070901, RS0070930, RS0070928 wörtlich zitiert (Schaden im Sinn des § 156 Abs 1 Z 2 ist Vermögensschaden); NO § 160: 1 Treffer ohne Bedeutung für das Modell"
+    }
+  ]
+}

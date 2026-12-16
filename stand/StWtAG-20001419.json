@@ -1,0 +1,27 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001419",
+  "indizes": [
+    "3703 Lustbarkeitsabgabe"
+  ],
+  "normen": [
+    {
+      "kurz": "StWtAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001419",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40036623",
+      "hash": "sha256:0d22a774f5fc00e69b971adfba17357a272e17e600eba42357b0c7b78b4bc0a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "350 Euro je Wettterminal und Kalendermonat ab 1.9.2026",
+      "historisch": [
+        "LST40022248"
+      ]
+    }
+  ]
+}

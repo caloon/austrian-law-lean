@@ -116,6 +116,8 @@ endet am Vortag desselben Tags im zwölften Monat nach Beginn.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 5, 12, 13 APSG, OGH RS0108163, RS0030364 | `ohne_zustimmung_unwirksam`, `nach_schutzende_ausserhalb`, `kurzer_dienst_halbe_dauer`
+
 namespace AustrianLawLean.APSG.Kuendigungsschutz
 
 open Grundlagen

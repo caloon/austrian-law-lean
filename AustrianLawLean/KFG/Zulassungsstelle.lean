@@ -106,6 +106,8 @@ Fristenregel nach § 32 Abs 2 AVG; eine Entscheidung dazu wurde nicht gefunden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 40, 40a, 40b KFG, VwGH 2005/06/0387 | `miete_eu_standort`, `zugelassen_erst_mit_beidem`, `ermaechtigung_braucht_beides`
+
 namespace AustrianLawLean.KFG.Zulassungsstelle
 
 open AustrianLawLean.AVG.Fristen

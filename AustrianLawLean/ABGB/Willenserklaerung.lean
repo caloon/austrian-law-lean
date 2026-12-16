@@ -55,6 +55,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §863"` (1075 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 863, 864, 869 ABGB, OGH RS0014150, RS0014022, RS0013978 | `ausdruecklich_genuegt`, `entsprechen_gdw`, `unbestellt_keine_annahme`, `lesarten_abweichung_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Willenserklaerung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

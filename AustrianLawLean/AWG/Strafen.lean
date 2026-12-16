@@ -40,6 +40,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §79" --gericht Vwgh --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 79 AWG 2002 (Strafrahmen in Cent, Mehrweg-Staffel, Subsidiarität) | `hoechststrafe_geordnet`, `gewerbsmaessig_hoeher`, `mehrweg_staffel_monoton`, `beurteilung_beispiele`
+
 namespace AustrianLawLean.AWG.Strafen
 
 /-- Die Absatzgruppen des § 79 AWG (Strafdrohung). -/

@@ -1,0 +1,1451 @@
+{
+  "gesetzesnummer": "10002531",
+  "indizes": [
+    "20/05 Wohn- und Mietrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40105099",
+      "hash": "sha256:5cf195b5ff5626f0daef993e158de0e718501327cf03add65e1f2e98c8eea584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Miete.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Anwendungsbereich.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40167127",
+      "hash": "sha256:e7dfdc3e38781f96cd5a51b060246053ed469d9dc01eb6c2df3707d1ddd4a4c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "NOR40118719",
+      "hash": "sha256:29bc4501189103309ac95b1c9696ae19ccdfa5e5f71f9bc5f4da690b2aa5d1f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40008322",
+      "hash": "sha256:acd7c0cd0739bbecfb8cdbfb3d068bdabb9e6efaa9e6946ec51f382129dd1e92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Mietshaus.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/GrStG/Steuer.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40273695",
+      "hash": "sha256:698cdb9a8f8337112a9551c9844e7682088694bd6a21f63d035691e07af67d11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR40105102"
+      ],
+      "notiz": "Altfassung NOR40105102 (bis 2025-12-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40026135",
+      "hash": "sha256:d4f137776d94e27329b01c6f56db1812eb9c753997bf84156614d33d6168c5a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Kuendigung.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40080533",
+      "hash": "sha256:00efec88c3060356e2397a0ff3b931a210dd8f66d8f784837b903e73d16504e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40080536",
+      "hash": "sha256:5f67affaf48f2b344f7b877735f0e73f3ef6954e6afe13dc2e9d20fb72ccb5da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40268862",
+      "hash": "sha256:d27ec85e931342277a433b6d2edf9ca747353e64460214b60adec49016a9df93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40273694",
+      "hash": "sha256:89eb7e79445837061358f2760da0faf15327ac3693ee1abaad150a5f7d7a5425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
+      ],
+      "notiz": "geltend seit 1.1.2026 (5. MILG)"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40021888",
+      "hash": "sha256:269e31f81bcf6fb39c0ae021e3bd1c841fe8536277af70efcd0bb75926b8fbfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Abloese.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40105103",
+      "hash": "sha256:b9f77eaaf7f36429a7dc65e74ce26bb7e034443022f3580699970e3048e4abc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12040719",
+      "hash": "sha256:0f21a789d832e65873b0d0413462ffb25133d6df2fcf6f7cdb5732bff28898f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49k",
+      "dokumentnummer": "NOR40273697",
+      "hash": "sha256:38b1fb6b426096b6e26a2ccb8c34c6ee0634348ec3371d90aebfc3d6e9758f30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ],
+      "notiz": "Abs 4: § 29 nF gilt für Verträge nach dem 31.12.2025; Wortlaut zitiert (WGG/Mietrecht.lean: sinngemäß, Issue #62)"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40273693",
+      "hash": "sha256:9af81cff64e36a669160f3aab90a0f80ef441c43953d57b8634f7a7a80eeb4ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/HauptUntermiete.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12037205",
+      "hash": "sha256:7b6758c3218d7b43d8b0f6b0ac2e864df1349a2bffe07aef35dec8bb7e1fe2da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/HauptUntermiete.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12037206",
+      "hash": "sha256:2ef9efa3ae4c8e4bc66637916420a6bfbd3456517c534daad177d1c3adb01dc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/HauptUntermiete.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40080529",
+      "hash": "sha256:a360dc69fde94f7dd61e6ebd439cce2b070df8db2c611c287bab1001e153ae5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/HauptUntermiete.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12032498",
+      "hash": "sha256:06ec3ba1f69181097d6ace16e6b3d2800f37ab9cf5500c843ace9d4c471d84fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/HauptUntermiete.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40167128",
+      "hash": "sha256:b2945db28b8aca63138fd5a540de81dde75d9b490ee866e1fffc2837bf5a98e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/HauptUntermiete.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12032509",
+      "hash": "sha256:f3359ff2a00a36f013112b494bbd8979119b63e649bafbd4d802c356188c86c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbrechnungUntermietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40105101",
+      "hash": "sha256:9266563b73f5983cc06c0c326ee282881ba4b5883a8178637a615ea78a5413ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbrechnungUntermietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12037218",
+      "hash": "sha256:8ba4a8e24b994ede0d25bac05bf92adb05848b9208724c258c4151eeb68ca2ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbrechnungUntermietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40008323",
+      "hash": "sha256:47f3556f56ca0f99a87bf6af3b689ad4804d8bed4bcf6c7720c76029611dcb07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbrechnungUntermietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12032515",
+      "hash": "sha256:338b1b175d749b2c779eff19afebb0bfb0581828934dd6f8ac1104dd06ddafab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbrechnungUntermietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40008324",
+      "hash": "sha256:92ba365d860dbbffb14642225b53ff63fc6916807ab0e84a5acec86b847af7bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbrechnungUntermietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40047047",
+      "hash": "sha256:544de52e0d895cee2688c39c46e24a41279eee6658ebfda3ef4187d5751ecc38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/ExekutionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12032532",
+      "hash": "sha256:ed5fe25763e1204cf21658f1f291ee6f21547764155d21457eaa4f31f56688ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/ExekutionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "NOR40047048",
+      "hash": "sha256:f0c95a7d330278df75518f5275415eb941e5539885e74b1df2eb0457677c1474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/ExekutionPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR12037214",
+      "hash": "sha256:a9a6c46ad0b06963c52a2c2a210646ee37a70c77e891b26886b3cf93641bdb73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Hauptmietzinserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40008317",
+      "hash": "sha256:7d1b1eea4b7eaf5fd9c61a19329d319612bc36b9f4f90ee8ca062dfc4bd93756",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Hauptmietzinserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40021886",
+      "hash": "sha256:de6959de135b06f5bfd80d23ae962261df32e3714b665930679e5ae333b7744d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Hauptmietzinserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR12032551",
+      "hash": "sha256:65e2b6ab242649e61472336198214ca71afe4cb182f594b79fc7eb5c75402fb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Hauptmietzinserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR12032552",
+      "hash": "sha256:46d57c08fbc94a546007b3d73b4b3643816a9b833efb23d4e4969e3e33fd5024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Hauptmietzinserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR12037216",
+      "hash": "sha256:1d198d757e6dfdd17e7ca852579180b3e775f8d15deefb95e9dcd3cf20f0e2b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Hauptmietzinserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12032518",
+      "hash": "sha256:accae373ee1ec24d9f5b5576bffd2414eebb2e3225e90e9b434f973006661805",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/TeilkuendigungRaeumung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12032521",
+      "hash": "sha256:3dc000e4691ec43c35e4b82dfca27f102f641110e7e886a64a12ff6a93f0c7c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/TeilkuendigungRaeumung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12032522",
+      "hash": "sha256:a27b0b8bb6935a0b388a39d56dc84c528dba568163e50852efec1c79a24df074",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/TeilkuendigungRaeumung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR12040720",
+      "hash": "sha256:1be0ade1c913d2d5970efe5920f6f8017579926894b7d17d6c299838d610c1cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/TeilkuendigungRaeumung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40008330",
+      "hash": "sha256:384819627b3a8f4d20952329a6458a6895305339a0471fa2e7d18cc4ea8ed773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/TeilkuendigungRaeumung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "34a",
+      "dokumentnummer": "NOR12032627",
+      "hash": "sha256:0cc9c7bf598e99cbb737dcf90048bd2305b61afc18d82eb176f90bd0f581810a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/TeilkuendigungRaeumung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40026132",
+      "hash": "sha256:03d9d12e9e6f72bffe260d99918da913cd4dda5e89c00e01f6730b6aeb11d2af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/VeraenderungErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40080532",
+      "hash": "sha256:943c5a834144838a85fc82f51cd7928649e4145c48e6eb8ee067f9aaa2ede5be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/VeraenderungErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12032561",
+      "hash": "sha256:0f7ac273769d53daf865bf2674c8a43bc2d5fce73b6987dfe43632951ed5596a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/VeraenderungErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40080535",
+      "hash": "sha256:ebd51f0dbf0f236c8bb62c05f6b4bd618eb82318a1c6d96c7aba4d2068ce3ccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/VeraenderungErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12032503",
+      "hash": "sha256:24be895ea1c0e3b3918e382dd701fdc7b81e220af6bb8aa47fc129f3eaa65cc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/VeraenderungErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40148630",
+      "hash": "sha256:127529a81f68278472ea3b5c24cdf8655fbe04a327eefee1c745ed80f299d13e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/VeraenderungErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12032525",
+      "hash": "sha256:513649a6e4e102ae88700957a90a7238d1baf6b0400f33c75188fb1892d08022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12032526",
+      "hash": "sha256:0adc3efe954e8ac37cdcbfa40d6548a07c0dd19813b462b44a69c8fb02b32729",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40273696",
+      "hash": "sha256:dd7f1fcd7df1e064016ca1d8190d8df71615a30fa82dbbfb9dd36e903ffdbde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12040722",
+      "hash": "sha256:ed34fd3f5bcc31336c80fa0023f1a164d368c9ce307704ab1e1b01950ea21a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40047046",
+      "hash": "sha256:935f205ec2a0c9eeccfe010ef5cd1627db1f702ea7953175995b8c3aace147c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12040790",
+      "hash": "sha256:b9ad97b9a0e4d1bf1f55e6928ef1dddb2ee82252f8c3d1705b12040ef0ddde50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11002554",
+      "hash": "sha256:3c8f0ebb870f9b09a7b73aafba112e56c00f0d111fc264446085af6baa03fec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11002554 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12032548",
+      "hash": "sha256:5c0ef1d8c1437f9ddeb1e395afd3cdb9f149431b11cab51ce5f0cfb1a03f938d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Ausserkrafttreten.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12039919",
+      "hash": "sha256:e1b4d44acb0f08036ff0acab20f5ae9bca78a5ab598d0cb327451ebf5ebf0317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Vollziehung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160246",
+      "hash": "sha256:7eb648b6a43b99969ed7c0120f55b0e62e2f0fa0623d974f693bdb64098bbde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1985.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art. 5 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160247",
+      "hash": "sha256:eccdd0d7402c0cadcf338c684458393079a86f05778b896ea878ff00c17888d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1989.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR12160245",
+      "hash": "sha256:a98ed9d5f2486a0ca7bf7e8222243b2be0a655719115ed5f33f1a27e727499d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1991.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160290",
+      "hash": "sha256:f5cd01cf6d66adec70a5d0bc9eb9e669d1b45ea04d77341e1b70fa8ffe90203d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1993.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160360",
+      "hash": "sha256:d61a315fce47ba71c0265cbfb776a111ad77c3499b9c2a31412db039f86dac66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1997.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160375",
+      "hash": "sha256:5fa874448620adfbf469bf73b5985dd90b3911275a9597239e48c0a66fef3772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1999Nr19.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR12160372",
+      "hash": "sha256:24c01f7f2023350bb33b8a7bf7af79558c8208237cb4649524aedebfd926bbc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang1999Nr147.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047069",
+      "hash": "sha256:20dc8c3b19c080d8635554bd4b96f02ad8d4a1937f82eed0b3f78fcebb183ce8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang2003.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40148631",
+      "hash": "sha256:4d76902bc5ef6df875b7a9482fdde783a8c7ccf735a0c7862c5a17f65f210fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang2013.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "Art. 3 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40231925",
+      "hash": "sha256:8c77ca48281a720862ebea2e7bb80fc83d27ab5ebb4283b41b7297b0bd2fd9f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/Uebergang2021.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12032533",
+      "hash": "sha256:c71596e601fb7f42d5d83ea69c4de2df23185ea541f3954b2afffe592125b2af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40080543",
+      "hash": "sha256:af45b9e4dd9690e92839e79fec3859b37bea25350ff04ce40d437656826cab4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40080544",
+      "hash": "sha256:b3950addd64cf348a4ab1a60e0c0cae3f85b826b7e7fa6993b28b0c334fda6d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40080545",
+      "hash": "sha256:b4d638be676ec7c0dbcbe27dd36925a43752bc7788aac846098d6b8cf215fc0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46b",
+      "dokumentnummer": "NOR40021896",
+      "hash": "sha256:9fa3bf1ae69dacdaf61d8edf31905a0cf1e92e57be265ad035a78860a7f60fff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "46c",
+      "dokumentnummer": "NOR12037229",
+      "hash": "sha256:83a7723859ec44ca4045370d32775b28387ce9cf4182ae68ed7323bb5ae08cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR12032537",
+      "hash": "sha256:a2cdb1d5dde0968ba875ae090cb6c581eabdb8c0007f277fbea4df27c6752cfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12032538",
+      "hash": "sha256:57909a2bba8397b9611470702967f291595fbbb688ecd02907eed5ecc5eb260b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40008335",
+      "hash": "sha256:2b7e5776bb96c8bd3fc20032d35a8babe36cc8e8e4811412cf76f59d3cafa7a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR12037230",
+      "hash": "sha256:91011a555bc0e91546127c44ed6ea636c7fdccfa1226c6c09770f31c740885f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49b",
+      "dokumentnummer": "NOR40048042",
+      "hash": "sha256:b11b9b8c302609302b034e50d90c06add49daa61275c9a385d0f186596223cb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49c",
+      "dokumentnummer": "NOR40008336",
+      "hash": "sha256:2919558f77cf0df80df09744c943c9bb10d6c3014aca8a9e705b97aeb15de59f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/BetriebskostenUmstellungVerteilungsschluessel.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49d",
+      "dokumentnummer": "NOR40026138",
+      "hash": "sha256:e6f4055ec35085ade3b98be6c0d1da99d07964803ed899516b959407b591b2af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49e",
+      "dokumentnummer": "NOR40080546",
+      "hash": "sha256:2e6293841eea19753613cedfb63098c0ee07aeb3631d5cb15e76321c9f9fcf8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49f",
+      "dokumentnummer": "NOR40105105",
+      "hash": "sha256:cfb5cccb8b91581b57a49f3cead17277398c416dc150cd1947410eabd5e54e16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49g",
+      "dokumentnummer": "NOR40167130",
+      "hash": "sha256:98f0bcda809df85c6e03649fb101c20d57b0c71d2471baba1e03fcb67e544992",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49h",
+      "dokumentnummer": "NOR40204984",
+      "hash": "sha256:fdf738401a4710c24f475fdc042fbdaa5413d434f8ea4edda6a556f56540453e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49i",
+      "dokumentnummer": "NOR40258240",
+      "hash": "sha256:9e01825b0e9202802316570ca2bfe191538a9f656f7336b2f2d4d9b4009e5968",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtsnovelle.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49j",
+      "dokumentnummer": "NOR40268864",
+      "hash": "sha256:797786a3659fb48b7396b9365bc272dd3935dcadc767b816bf7118c169346468",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12032540",
+      "hash": "sha256:3e795a10063eb484052c44df4522af7e1919b02f203e66fda6475a810275ddc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12032541",
+      "hash": "sha256:626da50352918f1261d8a0a893ca5994fcfb1798010f9efd77ef2dd3d19463da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR12032542",
+      "hash": "sha256:4ca84ff0cabae8f5a69457181f84e2bd5085890aeb24ddf8841e231c6c3ae05c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "NOR12037231",
+      "hash": "sha256:792a01cb98ed823c7f5d6da53bc882663cdbb0d9057188298de77e90a1c5dbda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/UebergangsregelungMietrechtlichenInflationslinderungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12032543",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:91e1074876dc250625216f4f18f900fc3eba7090f569b9b35cc1f815ae49cbff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032543 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12032544",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:d494314d4ad6090fbb6147566a88a92b470ae01eb8092c8fd64457645cf7e796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032544 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12032545",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:907b9b663a988e694fa856f4f07f3efd4671d0149db19654df72edf798924b48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032545 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12032546",
+      "dateien": [
+        "AustrianLawLean/MRG/AenderungAndererGesetze.lean"
+      ],
+      "hash": "sha256:97cec32c5e5e91ec0aa10f0ec6b8e58e74c6879f650707ec7e4a5dccdefecf4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Im RIS nur Überschrift und Anmerkung (Änderung eines anderen Gesetzes); Hash von Hand über den Text des Einzeldokuments NOR12032546 (norm-text-v1), weil `--hash-nachtragen` das Dokument nicht findet"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12032547",
+      "hash": "sha256:a3a0d6f3ba246f5181ca91b9706f9b8e8239c6a47cfb9bd1c49857a3f3aa811a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/MRG/AbgabenrechtlicheVorschriften.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "MRG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "MRG §3 Abs2 Z2a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "MRG §16b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Praxisfaelle/MietzinsPraeklusion.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §16 Abs8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Abloese.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §30 Abs2 Z1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/KuendigungMahnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §29 Abs1 Z3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/MietzinsPraeklusion.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §16 Abs7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §27 Abs1 Z1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §27 Abs3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §29 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    }
+  ]
+}

@@ -75,6 +75,8 @@ Rechtssätze mit Zahlen (etwa RS0054730 und RS0054738, Schilling) gibt es, aber 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5 DHG (Geltungsbereich, Mäßigung oder Erlass, entschuldbare Fehlleistung, Abdingbarkeit), OGH RS0054783, RS0054752, RS0054726, RS0054575, RS0032716 | `entschuldbar_keine_haftung`, `organ_nie_dhg`, `ausserhalb_sagt_nichts`, `untergrenze_monoton`, `obergrenze_le_anspruch`, `anspruch_le_schaden`, `zuerkannt_nie_ueber_anspruch`, `erlass_nur_bei_minderem_grad`, `nur_kollektivvertrag_beschraenkt`
+
 namespace AustrianLawLean.DHG.Haftung
 
 open AustrianLawLean.ABGB.Schadenersatz (Anteil ersatz mitverschulden_summe)

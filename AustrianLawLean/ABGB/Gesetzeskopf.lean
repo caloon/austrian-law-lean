@@ -36,6 +36,8 @@ Keine. Das Kopfdokument enthält nur Titel, Fundstellen, Inhaltsverzeichnis und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 ABGB (Kopf des Gesetzes, JGS Nr. 946/1811) | `inkrafttreten_nach_kundmachungsjahr`, `kundmachungsjahr_nicht_nach_beginn`, `aenderungen_geordnet`, `kopf_beispiel`
+
 namespace AustrianLawLean.ABGB.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

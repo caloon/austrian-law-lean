@@ -1,0 +1,20 @@
+{
+  "gesetzesnummer": "20004547",
+  "indizes": [
+    "97 Öffentliches Auftragswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BVergG 2006",
+      "gesetzesnummer": "20004547",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40092256",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean"
+      ],
+      "ausser_kraft": "2018-08-20",
+      "notiz": "Vorgängerbestimmung von BVergG 2018 § 13 (aufgehoben durch BGBl. I Nr. 65/2018); Abs 4 zitiert (Issue #30)"
+    }
+  ]
+}

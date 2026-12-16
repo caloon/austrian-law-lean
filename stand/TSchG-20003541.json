@@ -1,0 +1,97 @@
+{
+  "gesetzesnummer": "20003541",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TSchG",
+      "gesetzesnummer": "20003541",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263353",
+      "hash": "sha256:e21622b4ba9c02ce5ed3d768e8960267ea3855238ce490d542f35301fa574c2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/TSchG/Tierquaelerei.lean"
+      ]
+    },
+    {
+      "kurz": "TSchG",
+      "gesetzesnummer": "20003541",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40245985",
+      "hash": "sha256:cedd239103e1eba8700419112a9c824ad02ed1cc17721fbd34ab1a7d895c4ec8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/TSchG/Hundehaltung.lean"
+      ]
+    },
+    {
+      "kurz": "TSchG",
+      "gesetzesnummer": "20003541",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40263309",
+      "hash": "sha256:9c13d7243197140524236a174cd604fb454d8b949f0fc00b55f49025ece2bab5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/TSchG/Hundehaltung.lean"
+      ]
+    },
+    {
+      "kurz": "TSchG",
+      "gesetzesnummer": "20003541",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40263317",
+      "hash": "sha256:adc0f5b4869ab472afefbe7c6b034c0019c1edc57bb9831a6e63333e8ff32113",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/TSchG/Hundehaltung.lean"
+      ]
+    },
+    {
+      "kurz": "TSchG",
+      "gesetzesnummer": "20003541",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40263338",
+      "hash": "sha256:56f7b8aa560c3339c021c507936d89f84f8f363e7a703ce063c5c77e8be3d928",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
+        "AustrianLawLean/TSchG/Hundehaltung.lean",
+        "AustrianLawLean/TSchG/Tierquaelerei.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TSchG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TSchG/Tierquaelerei.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TSchG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TSchG/Tierquaelerei.lean"
+      ]
+    }
+  ]
+}

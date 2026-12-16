@@ -1,0 +1,135 @@
+{
+  "gesetzesnummer": "10005028",
+  "indizes": [
+    "32/05 Verbrauchsteuern"
+  ],
+  "normen": [
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254822",
+      "hash": "sha256:022d4b897fc99b903fa1387f914578ecb40ac936dc96af06ba98d0a7fce96a06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254823",
+      "hash": "sha256:47e0c2fdf522e11cad0d1e2d1d2a76cc041ac2543a106f210ca98a6d3396b69f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40254824",
+      "hash": "sha256:40792baf2d5fcc2186cdf2c3528ef4bcdfa613d93895ebf6c190bd9b9ba70169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Befreiungen; Biogas und Wasserstoff nur mit Kundmachung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40254825",
+      "hash": "sha256:4ca5f483ea6abff381eef0653d001e4214b709071b94fefc5b688bf57988d8f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Abgabensatz 0,066 Euro je m3 (0,01196 in 2022 bis 2024)"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40218273",
+      "hash": "sha256:ab4a9fe3408bb350d104ce5294ab286d24ec71acc3c690f6cba01efa8533b818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Vergütung bei Stromerzeugung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258751",
+      "hash": "sha256:cec9295cfb6c57b5f4b2fac733c3b943d480e1a4066f55ea31a64c736f05a331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+      ],
+      "notiz": "Entstehen, Fälligkeit, Antrag auf Vergütung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40043844",
+      "hash": "sha256:78dc7c9c0e6a04595fc254005227bae3d3e94c1ee5b98d6f526100601b54b077",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Erhebung, Selbstberechnung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40258752",
+      "hash": "sha256:aa5154e72619c6374a0afbc97a0ac30fd194a771ae261bd1d57e0857e9f30311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ],
+      "notiz": "In-Kraft-Treten; Vorbehalt Beihilfe (Abs 5, 8)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ErdgasAbgG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ]
+    }
+  ]
+}

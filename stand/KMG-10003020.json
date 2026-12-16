@@ -1,0 +1,32 @@
+{
+  "gesetzesnummer": "10003020",
+  "indizes": [
+    "21/06 Wertpapierrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "10003020",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204657",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "KMG (alt, BGBl. Nr. 625/1991), Fassung 21. 7. 2018 bis 20. 7. 2019; Vorgängerrecht, nur zitiert (Issue #144)",
+      "ausser_kraft": "2019-07-20"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "10003020",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40204658",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "KMG (alt, BGBl. Nr. 625/1991), Fassung 21. 7. 2018 bis 20. 7. 2019 (Abs 8a vereinfachter Prospekt); Vorgängerrecht, nur zitiert (Issue #144)",
+      "ausser_kraft": "2019-07-20"
+    }
+  ]
+}

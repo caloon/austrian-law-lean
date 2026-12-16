@@ -69,6 +69,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 505 (0 Treffer), § 506 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 505 bis 508 ABGB (Gebrauchsrecht: angemessener Nutzen, Bedürfnis zur Zeit der Bewilligung, Substanz, Übertragung, Lasten und Kosten, Lesarten), OGH RS0015256, RS0004303, RS0011777 | `nutzen505_angemessen_gdw`, `kein_anspruch_auf_mehr`, `exekution_nach_rechtsprechung`, `lesarten_507_weichen_nur_ab`, `benuetzung_ohne_stoerung_eigentuemer`, `berechtigter_nur_ueberschuss`, `lesarten_508_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.GebrauchsrechtNutzenLasten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -64,6 +64,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 414 bis 416 ABGB (Verarbeitung, Vereinigung, Vermengung, Ausbesserung), OGH RS0011060, RS0112653, RS0108396 | `kein_anspruch_allein`, `lesarten414_weichen_ab_gdw`, `trennbar_rueckgabe`, `wahl_beim_opfer`, `ohne_verschulden_hoeherer_wert`, `gleichstand_nicht_geregelt`, `lesarten416_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.Verarbeitung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

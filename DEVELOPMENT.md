@@ -28,7 +28,7 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 
 **Beiträge brauchen ein Review.** Jeder Beitrag, auch von einem Agenten, wird vor dem Mergen an den Quellen geprüft (CONTRIBUTING.md). Reviews stehen im Verzeichnis `reviews/`.
 
-**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen gebaut: `site/build.py` liefert die Daten, Astro (`web/`) baut die Seiten (seit dem Umschalten, U5; siehe unten); die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
+**Webseite aus dem Repository.** Die Seite wird aus Markdown und den Lean-Modulen gebaut: `site/build.py` liefert die Daten, Astro (`web/`) baut die Seiten (seit U5; den alten Bau mit HTML aus Python gibt es seit U6 nicht mehr, siehe unten); die API-Dokumentation kommt aus doc-gen4 (`docbuild/`). Richtwert für eine Textseite sind rund 100 KB; der Größenwächter gibt darüber nur einen Hinweis und schlägt erst ab 1 MB an (AGENTS.md 3b). Die frühere Ratsche „große Seiten dürfen nur schrumpfen“ ist seit 15. 12. 2026 abgeschafft (Harald): Sie führte dazu, dass Inhalt weggelassen wurde.
 
 ## Lean-Modulsystem (`module`-Header): nicht verwendet
 
@@ -55,11 +55,14 @@ Die verbindlichen Arbeitsregeln für Agenten stehen in [AGENTS.md](AGENTS.md), d
 **Entscheidung (15. 12. 2026, Harald):** Die Webseite wird auf Astro umgestellt, statisch gebaut, mit einer pnpm-Umgebung für
 JavaScript und TypeScript. Python liefert die Daten (JSON mit Schema), Astro baut daraus die Seiten und bündelt Skripte und Daten mit
 Lazy Loading. URLs, „nichts von fremden Servern“ und „ohne JavaScript lesbar“ bleiben. Bisher brauchte der Bau der Seite nur
-Python; künftig braucht, wer an der Seite arbeitet, auch Node und pnpm. Die Lean-Arbeit und ihr Gate kommen ohne aus.
+Python; jetzt braucht der Bau der Seite auch Node und pnpm. Die Lean-Prüfungen kommen ohne aus; die Prüfungen der Webseite
+(Links, Seitengröße) messen den Bau mit Astro und brauchen Node 24 und pnpm, auch im Gate.
 
 **Stand:** Konzept in [konzepte/astro-umstieg.md](konzepte/astro-umstieg.md) (Architektur, Schritte U0 bis U6, Gate, Entscheidungen).
-Seit dem Umschalten (U5) veröffentlicht `docs.yml` den Bau mit Astro (`web/dist`, dazu `docs/` und `leanviz/`); `site/build.py` liefert
-die Daten und baut zum Vergleich weiter die alte Fassung (Gleichstand-Prüfung vor dem Veröffentlichen, bis der HTML-Teil von `build.py` wegfällt).
+Seit dem Umschalten (U5) veröffentlicht `docs.yml` den Bau mit Astro (`web/dist`, darin `docs/` und `leanviz/`). Seit U6 schreibt
+`site/build.py` kein HTML-Gerüst mehr: Es liefert nur die Daten (`web/.daten`), legt die lokalisierte API-Dokumentation und die
+Deklarationskarte nach `web/.daten/statisch` (Astro übernimmt sie nach `web/dist`) und prüft die Namen im Text gegen die API.
+Der alte Bau (`seite()`, `site/seite.js`, die Gleichstand-Prüfung) ist entfernt; Fehler der Astro-Seite werden dort behoben.
 
 **Werkzeuge (seit U1):** Node 24 (`web/.nvmrc`), pnpm über Corepack (Version im Feld `packageManager` von `web/package.json`),
 Astro 7, TypeScript 6 (TypeScript 7 passt noch nicht zu `@astrojs/check`), keine UI-Bibliothek. Versionen exakt, `web/pnpm-lock.yaml`
@@ -67,16 +70,18 @@ eingecheckt, neue Versionen erst nach sieben Tagen (`minimumReleaseAge` in `web/
 (keine Bildbearbeitung). Telemetrie von Astro ist aus (`ASTRO_TELEMETRY_DISABLED=1`). Lokal:
 
 ```sh
-python3 site/build.py /tmp/alt --daten web/.daten   # Daten (und zum Vergleich der alte Bau)
-cd web && pnpm install && pnpm bau && pnpm vorschau  # Bau nach web/dist, Vorschau unter http://localhost:4321/austrian-law-lean/
-verify/check_astro.sh                                # alles zusammen samt Typprüfung und Gleichstand
+verify/bau_webseite.sh                  # API-Index, Daten (site/build.py --daten web/.daten) und Bau mit Astro nach web/dist
+cd web && pnpm vorschau                 # Vorschau unter http://localhost:4321/austrian-law-lean/
+verify/check_astro.sh                   # Bau samt Typprüfung (astro check) und Test der Rechner
+verify/check_links.sh web/dist          # jedes Linkziel der gebauten Seite (Seiten, Anker, Ziele in der API)
+verify/check_seitengroesse.sh web/dist  # Größe jeder Seite (AGENTS.md 3b)
 ```
 
 ## Seiten: Listen und Tabellen nicht nach Länge zerlegen
 
 **Entscheidung (15. 12. 2026, Harald):** Listen und Tabellen (zum Beispiel die Modultabellen unter `inhalt/`, `gesetze/alle.html`, `spannungen.html`) werden nicht nach Länge in Teile zerlegt. Getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz, Thema). Der Größenwächter gibt für sie keinen Hinweis (`OHNE_HINWEIS` in `verify/check_seitengroesse.py`, AGENTS.md 3b).
 
-**Offen:** Eine bessere Einteilung der Liste aller Gesetze (kleine, gleichartige Gesetze zu Gruppenseiten bündeln, bei räumlichem Bezug mit Österreich-Karte). Noch nicht umgesetzt.
+**Gruppen kleiner Gesetze (seit 15. 12. 2026):** Gleichartige kleine Gesetze und Verordnungen (etwa die rund 240 Notarstellen-Verordnungen) stehen je Gruppe auf einer Seite `gesetze/gruppen/<id>.html` mit einer Tabelle aller Einträge, bei räumlichem Bezug mit Österreich-Karte; Übersicht `gesetze/gruppen.html`. Die Gruppen und ihre Regeln (Titelmuster, Typ, Rechtskreis oder Liste) stehen in `site/gesetzesgruppen.json`; `tools/gesetzesgruppen.py` ordnet jeden Eintrag aus `site/umfang.json` höchstens einer Gruppe zu (getestet in `verify/test_gesetzesgruppen.py`). Auf der Übersicht `gesetze/alle.html` steht je Gruppe eine Zeile; ein Gesetz mit Lean-Modulen bleibt immer auch einzeln in seinem Sachgebiet (`gesetze/sachgebiet/<id>.html`). Summen in `site/umfang.json` und die Umfangskarte ändern sich nicht. Geodaten der Karten: Statistik Austria (CC BY 4.0), vereinfacht mit `tools/gruppen_geo.py` nach `site/gruppen-geo.json`. Eine neue Gruppe braucht nur einen Eintrag in `site/gesetzesgruppen.json`; was sich keinem Ort eindeutig zuordnen lässt, steht auf der Seite unter „nicht zugeordnet“.
 
 ## Satzabdeckung als Prüfung, Hinweise und gemeinsamer Mutationstest
 

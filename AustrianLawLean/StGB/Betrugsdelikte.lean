@@ -86,6 +86,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Der Rechtssatz zur 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 148, 148a, 149, 150, 151, 152 StGB, OGH RS0092444, RS0130850, RS0090687, RS0094708, RS0090968, RS0120530, RS0094263, RS0094395 | `gewerbsmaessigerBetrug_grenze`, `gewerbsmaessigerBetrug_gewerbsmaessigkeit`, `datenverarbeitung_stufen`, `datenverarbeitung_unmittelbarkeit`
+
 namespace AustrianLawLean.StGB.Betrugsdelikte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

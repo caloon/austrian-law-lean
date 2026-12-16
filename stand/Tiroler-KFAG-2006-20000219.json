@@ -1,0 +1,66 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000219",
+  "indizes": [
+    "3610 Fernsehschilling, Kulturschilling"
+  ],
+  "normen": [
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40050253",
+      "hash": "sha256:d8367a306b7d6e8925851a796de2182a5c37a27e6bea0b856fde607b88d8db83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40054346",
+      "hash": "sha256:87047aaf6d056e2d715e9e6f6f2d50b01a9f03f7af7f7b1040f5902977a558cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40054347",
+      "hash": "sha256:ceaffaa6814aece3001b9e1b2f668b773c95d28c81eb910824cd6c040661e9fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40054348",
+      "hash": "sha256:0a8cfe3ebc8303ba6c98a2afd5baf8e6a4ebb4fbb4dc10dab0dcceb96aff7db0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

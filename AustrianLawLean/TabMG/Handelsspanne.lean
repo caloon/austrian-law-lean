@@ -83,6 +83,8 @@ Rundung bleibt; ein Betrag in Sechsteln ist durch 6 zu teilen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 38 TabMG 1996, § 10 UStG 1994, VwGH Ro 2019/04/0231 | `spanne_mindestens_abs7`, `mindestspanne_steigt`, `steuer_uebersteigt_preis`, `netto_negativ_bei_billigpreis`, `spanne_nie_negativ`, `spanne_monoton_kvp`, `mindestspanne_bindet_fach`, `steuererhoehung_senkt_spanne`
+
 namespace AustrianLawLean.TabMG.Handelsspanne
 
 open AustrianLawLean.TabStG.Steuer

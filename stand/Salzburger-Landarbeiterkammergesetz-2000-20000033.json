@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000033",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Salzburger Landarbeiterkammergesetz 2000",
+      "gesetzesnummer": "20000033",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40015693",
+      "hash": "sha256:577f66acab12b291fbbc5f72b6734339278bc3c029e6f28ea9b73a428e3731a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Kammerumlage, Höchstsatz 1 Prozent"
+    }
+  ]
+}

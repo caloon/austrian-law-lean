@@ -1,0 +1,93 @@
+{
+  "gesetzesnummer": "10004569",
+  "indizes": [
+    "32/02 Steuern vom Einkommen und Ertrag"
+  ],
+  "normen": [
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254333",
+      "hash": "sha256:9b5b1e2edb3a0e6ca4bf999162607e5500c6c1f4bd5ea9bce8569dbc21b8b548",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254334",
+      "hash": "sha256:5bf73b6926f6f765435173c004eae3214d1920e2822b98f849febb0b6d36b7b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40269396",
+      "bekannt": [
+        "NOR40279875"
+      ],
+      "notiz": "NOR40279875 (ab Wirtschaftsjahren nach 31.12.2027, BGBl. I Nr. 62/2026): Abs 1 Satz 2, 24 % für Einkommensteile über 1 000 000 Euro; in KStG/Koerperschaftsteuer.lean (satzObere, steuerJahr) modelliert (Änderungstest 16, Inkrafttreten § 26c Z 102 lit a NOR40279878).",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40269397",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ],
+      "notiz": "NOR40279876 (ab 2028-01-01, BGBl. I Nr. 62/2026, § 26c Z 102 lit a und c NOR40279878): neuer Abs 2a (Steuerabzug gilt unter Bedingung nicht als abgegolten) und Abs 7 Z 1 Abzugsteuer 7,75 % statt 7,5 %; Abs 4 (im Modell) wörtlich gleich, Modell unverändert. Davor: nur Abs 4 zitiert.",
+      "bekannt": [
+        "NOR40279876"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "NOR40279878",
+      "hash": "sha256:5b48c5ea3692c7eb51f1d9bc0710c1e7efb3c2c1e4906fb2c5e05763feb7311b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ],
+      "notiz": "nur Z 102 lit a und c (Inkrafttreten § 22 Abs 1, § 24 Abs 2a und Abs 7 Z 1 am 1. Jänner 2028, BGBl. I Nr. 62/2026), Fassung ab 1. Jänner 2028"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KStG 1988 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    }
+  ]
+}

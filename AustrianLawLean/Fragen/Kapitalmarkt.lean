@@ -10,6 +10,8 @@ import AustrianLawLean.VAG.Grossrisiken
 Beispielfragen an die Module von AP 142 (KMG 2019, WAG 2018, BörseG 2018, VAG 2016). Die Antworten gelten im Modell (siehe Dateikopf der Module); Zahlen und Personen sind angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: fünf Fragen zu Prospektpflicht, Prospektfrist, Zertifikat ohne Beratung, Beteiligungsmeldung, Großrisiko | `frage_prospekt_zwei_millionen`, `frage_prospekt_frist`, `frage_zertifikat_ohne_beratung`, `frage_beteiligung_fuenf_prozent`, `frage_grossrisiko`
+
 namespace AustrianLawLean.Fragen.Kapitalmarkt
 
 set_option maxRecDepth 8192 in

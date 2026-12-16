@@ -1,0 +1,66 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000184",
+  "indizes": [
+    "3702 Hundeabgabe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40005285",
+      "hash": "sha256:565c52943f6fea90ff627a3be36d7535fdc47a92e40258ae1da570125183be44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40005287",
+      "hash": "sha256:7d72834ef9ce3610e78acb0d01cb2f75b77121d79e2527a7ee01d5235bb34284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40051381",
+      "hash": "sha256:b71b2fca212c8792f7da784bd1aaf84d88f71f81f58dd93e62de766c4b34a3db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "nur Wach- und Berufshunde"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40051382",
+      "hash": "sha256:8c27828a12c597613ce5b8cb95d75b4d8296561cefd399d965dca5d278621b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

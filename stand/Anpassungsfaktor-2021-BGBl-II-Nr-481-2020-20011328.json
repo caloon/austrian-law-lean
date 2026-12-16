@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20011328",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2021 (BGBl. II Nr. 481/2020)",
+      "gesetzesnummer": "20011328",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40227364",
+      "hash": "sha256:9aff057edf30a21ebc12bd2dd1c9f3e3381aeae4a46481c861151be06cedcbdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2021; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2021"
+    }
+  ]
+}

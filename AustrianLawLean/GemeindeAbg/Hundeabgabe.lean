@@ -75,6 +75,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Hundeabgabe der Gemeinden nach den Landesgesetzen von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Steiermark und Tirol (Rahmen je Art des Hundes, Nutzhunde, Mindest- statt Höchstsätze in Niederösterreich, Ermäßigung und Erhöhung in der Steiermark, Befreiungsgründe, Erwerbsjahr); Salzburg und Vorarlberg: kein Landesgesetz gefunden; Wien: HAG; VwGH 2008/17/0092, 2006/17/0137, Ra 2025/13/0051 | `bgld_rahmen`, `ktn_gewoehnlich_unbegrenzt`, `ktn_nutz_grenze`, `noe_mindestsaetze`, `stmk_weitere_hunde`, `stmk_ermaessigung_erhoehung`, `tirol_gewoehnlich_nicht_geregelt`, `ooe_rahmen`, `bgld_erwerbsjahr`, `erwerbsjahr_stichtage`, `sechs_laender_zulaessig`
+
 namespace AustrianLawLean.GemeindeAbg.Hundeabgabe
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/

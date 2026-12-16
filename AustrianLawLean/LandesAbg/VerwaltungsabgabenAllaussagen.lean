@@ -62,6 +62,8 @@ kein Rechtssatz zu den Landes-Verwaltungsabgabengesetzen). Die Sätze dieses Mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Allaussagen zu `LandesAbg/Verwaltungsabgaben.lean`: Burgenland höchster Satz und Salzburg Summe für jede Liste von Ansätzen, Befreiung bei Geburt für jedes Land, jede Ebene, jeden Gegenstand und jede Monatszahl (Grenze 24/25 Monate scharf, Verleihung nie befreit, Befreiung nur in fünf Ländern) | `bgldHoechsterSatz_null_oder_ansatz`, `bgldHoechsterSatz_cons_le`, `sbgNebeneinander_cons`, `geburt_grenze_scharf`, `geburt_befreit_monoton`, `verleihung_nie_befreit`, `geburt_befreit_nur_fuenf_laender`, `geburt_nicht_gefunden_genau_vier_laender`
+
 namespace AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 
 open Wohnsitzabgaben (Land Fassung Stufe)

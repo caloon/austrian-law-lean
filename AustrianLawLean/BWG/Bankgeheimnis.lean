@@ -74,6 +74,8 @@ nicht, sie sind im Feld `massgabeErfuellt` Angaben des Aufrufers. „Ausnahme“
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 38 BWG, OGH RS0013538, RS0102509, RS0134594, RS0130973 | `kunde_nie_geheimnis`, `geheimnis_gilt_nur_ohne_ausnahme`, `zustimmung_formlos_unwirksam`, `ska_nur_bei_fernkommunikation`, `mitinhaber_einwand_egal`
+
 namespace AustrianLawLean.BWG.Bankgeheimnis
 
 /-- Wer fragt? -/

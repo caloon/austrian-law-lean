@@ -1,0 +1,64 @@
+{
+  "gesetzesnummer": "10004219",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Abgabe von Zuwendungen",
+      "gesetzesnummer": "10004219",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11004255",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert; BGBl. Nr. 391/1975"
+    },
+    {
+      "kurz": "Abgabe von Zuwendungen",
+      "gesetzesnummer": "10004219",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40141488",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 1 und 2: Tatbestand, 15 vH, Abfuhr, ausschließliche Bundesabgabe",
+      "hash": "sha256:cf96f77b8032ef31a06b924d6f0d9465a2dda4bf9143375bf5f2e6fac4d41ee6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Abgabe von Zuwendungen",
+      "gesetzesnummer": "10004219",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40141489",
+      "hash": "sha256:4cdaa30ea7741998c2c976b5cba68b19870ac618de27ea5f4c18b19a9f5701c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Abgabe von Zuwendungen",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Abgabe von Zuwendungen",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ]
+    }
+  ]
+}

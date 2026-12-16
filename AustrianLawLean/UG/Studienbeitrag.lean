@@ -96,6 +96,8 @@ ist.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 62, 91, 92 UG | `innerhalb_toleranz_nichts`, `beihilfe_erlaesst_beitrag`, `drittstaat_immer`, `erlass_betrifft_oeh_nicht`
+
 namespace AustrianLawLean.UG.Studienbeitrag
 
 /-- Gruppen von Studierenden nach § 91. -/

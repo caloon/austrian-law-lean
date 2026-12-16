@@ -98,6 +98,8 @@ seit sechs Monaten erfüllt, am 14. Juli noch nicht (Annahme; § 169 ArbVG verwe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 53, 55, 61, 62 ArbVG | `aktivWahlberechtigt_grenzen`, `wahlbar_sechs_monate`, `wahlbar_sechs_monate_klemmregel`, `unterschriften_grenzen`, `funktionsunfaehigkeitsIndiz_nie_nein`
+
 namespace AustrianLawLean.ArbVG.Wahlrecht
 
 open AustrianLawLean.Grundlagen

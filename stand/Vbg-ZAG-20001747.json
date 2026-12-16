@@ -1,0 +1,107 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001747",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40043709",
+      "hash": "sha256:2e7ed61310b484a6f220ae689e2ebce689cbe1484a74789646abac3b82747419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40043711",
+      "hash": "sha256:9e68abe330822d82b466bd5acef9ef4f6964bcac7d736aca5d5221ab65dd5701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40043712",
+      "hash": "sha256:ae07f025a2d1f3b0dacbe49b369f864fdc32affdb2551c2afdac1feadc82826f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40043714",
+      "hash": "sha256:ea20dc6c0d417fa14c467e2fd28077096ebf21140448c07f5f2f9d7b4fd7f9d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40043984",
+      "hash": "sha256:113f242525807e5da7b8268652943beb681e9df7a6a40849cff0138ed132aec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40043985",
+      "hash": "sha256:fea77438d4a1a484dd28c47518920a47a4acf436bbe5c769a7d5b3f4c835f9c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40043986",
+      "hash": "sha256:e63280be6a281ea0bff80409667c50ffa23b51ad1a05f6a405785abd15d0a6cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

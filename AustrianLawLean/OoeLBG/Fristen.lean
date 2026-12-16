@@ -44,6 +44,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
   `StmkLBG/Angehoerige.lean` und `KtnBStG/Angehoerige.lean`). Ebenso nicht die Bestattungsart (§ 17).
 -/
 
+-- Modultabelle: § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`
+
 namespace AustrianLawLean.OoeLBG.Fristen
 
 /-- § 15 Abs 1 OoeLBG im Regelfall: mindestens 48 Stunden nach dem Tod, und vor Ablauf von 96 Stunden

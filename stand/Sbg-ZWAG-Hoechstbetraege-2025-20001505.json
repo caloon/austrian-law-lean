@@ -1,0 +1,41 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001505",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. ZWAG-Höchstbeträge 2025",
+      "gesetzesnummer": "20001505",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028685",
+      "hash": "sha256:9eab68b0b70a3d1b647f5bf58a4bc50b0c486161d21dfeba8ecf8b252fa08201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg",
+      "befristet": "2026-12-31",
+      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027."
+    },
+    {
+      "kurz": "Sbg. ZWAG-Höchstbeträge 2025",
+      "gesetzesnummer": "20001505",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40028686",
+      "hash": "sha256:c1c34417c535e48357268fbd2eedb1431647a2987baf64a343c5e61c320e4771",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg",
+      "befristet": "2026-12-31",
+      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027."
+    }
+  ]
+}

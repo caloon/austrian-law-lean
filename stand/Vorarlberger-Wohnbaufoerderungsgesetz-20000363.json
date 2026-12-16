@@ -1,0 +1,24 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000363",
+  "indizes": [
+    "43 Volkswohnungswesen, Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40033348",
+      "hash": "sha256:9dfcbe4b20c9820bd7413157c9f00cbcf6a54a67cc8bfbd43a819e1f4d9626c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Tarif 0,5 Prozent (7. Abschnitt); Fassung ab 15.2.2018"
+    }
+  ]
+}

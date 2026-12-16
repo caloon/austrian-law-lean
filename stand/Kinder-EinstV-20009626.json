@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "20009626",
+  "indizes": [
+    "66/03 Sonstiges Sozialversicherung"
+  ],
+  "normen": [
+    {
+      "kurz": "Kinder-EinstV",
+      "gesetzesnummer": "20009626",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186511",
+      "hash": "sha256:bba36d3125b32311764b7f146f2aeb834b5593d04572c61b45439c27fe2aaca4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "Kinder-EinstV",
+      "gesetzesnummer": "20009626",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40186518",
+      "hash": "sha256:e6f59c18c1a23e01ad284160ad995f879a668b0192f45494c6c94a6d175ffb72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Erschwerniszuschlag für Kinder (50/75 Stunden)"
+    }
+  ]
+}

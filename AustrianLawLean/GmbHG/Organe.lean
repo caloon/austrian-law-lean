@@ -75,6 +75,8 @@ konkrete Straftat zum Katalog des § 15 Abs 1a gehört, ist ein Parameter. Ob ei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 18, 20, 25 GmbHG | `gesamtvertretung_ist_standard`, `beschraenkung_nur_innen`, `ausschuettung_nie_sorgfaltsgemaess`
+
 namespace AustrianLawLean.GmbHG.Organe
 
 /-- Eine Person, die als Geschäftsführer bestellt werden soll (§ 15 Abs 1 und 1a). -/

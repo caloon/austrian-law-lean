@@ -115,6 +115,8 @@ Volltexte der Entscheidungen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 6, 8, 11, 12 Wiener Wettengesetz, VwGH Ro 2023/02/0004, Ra 2020/02/0227 | `feststehend_schlaegt_offen`, `grundgarantie_gleichmaessig`, `dauer_schranken`, `lesart_a_impliziert_b`
+
 namespace AustrianLawLean.WrWettG.Bewilligung
 
 open AustrianLawLean.Grundlagen

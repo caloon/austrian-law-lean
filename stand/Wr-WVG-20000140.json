@@ -1,0 +1,38 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000140",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/20 Vorschriften betreffend Kommunalversorgungseinrichtungen"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. WVG",
+      "gesetzesnummer": "20000140",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40015098",
+      "hash": "sha256:9d67237aa42d8a9e69c481f3129ca41308b1be14c36ba8a4b49b9cdb9868dbd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. WVG",
+      "gesetzesnummer": "20000140",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40018008",
+      "hash": "sha256:2343be95985980af8f5b8229216c50620d976dd7e6d76a829292a6815f95aaca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

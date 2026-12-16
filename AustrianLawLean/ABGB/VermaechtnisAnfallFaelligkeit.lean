@@ -70,6 +70,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 684 bis 688 ABGB, OGH RS0012606, RS0012630, RS0109864, RS0125594 | `sache_in_verlassenschaft_ab_faelligkeit`, `jahresfrist_grenzfaelle`, `lesarten_686_weichen_ab_gdw`, `anzahl_zeitraeume_gdw`
+
 namespace AustrianLawLean.ABGB.VermaechtnisAnfallFaelligkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

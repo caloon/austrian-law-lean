@@ -1,0 +1,80 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000353",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40004896",
+      "hash": "sha256:51ad09ba76f8b76859679872ef5de2aaa565d4041b27ca660ce93431dc451204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40045418",
+      "hash": "sha256:15ca877483447357c5c65832f5014ddafac424a817995bb4662460a0403a1c7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "seit 1. 1. 2026 1 bis 2,70 Euro je Stunde; davor 0,70 bis 2 Euro (RIS-Fassungen bis 11. 12. 2025); § 9 der Novelle LGBl. Nr. 79/2025 setzt für die Tage bis 31. 12. 2025 0,90 bis 2,50 Euro"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40045420",
+      "hash": "sha256:7ff80e8460853f67e45e0acc24914171167252cb8e5631c8f6237ad049872e94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LVB40045421",
+      "hash": "sha256:bfaa5665030c9a54e09a1fc998c816aeb12332f1fc0f8584a843d71cd74e93af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40045424",
+      "hash": "sha256:3ccfc6c474e01fbf59beddbacc8f85630a427d8ff327f0c29fe4950124c83547",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

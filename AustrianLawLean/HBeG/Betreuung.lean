@@ -110,6 +110,8 @@ oder dem Landesgesetz. (2) Der Zeitraum von 24 Stunden wird als Kalendertag mode
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5 HBeG, § 160 GewO | `zweiWochen_iff`, `pflegevoraussetzung_monoton`, `woche_hbeg_ok_azg_verstoss`, `tag_nie_ueber_11_stunden`
+
 namespace AustrianLawLean.HBeG.Betreuung
 
 open AZG.Arbeitszeit (summe)

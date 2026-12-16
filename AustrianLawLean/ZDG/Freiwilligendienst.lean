@@ -193,6 +193,8 @@ sieben Monaten (vier gegen zwei Monate Zivildienst).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12c ZDG; BVwG W122 2229237-1, W221 2237796-1, W208 2249200-1, W213 2194699-1, W213 2232298-1, W208 2251847-1 | `zehn_monate_grenze`, `wirkt_offen_gdw`, `jeder_monat_ueber_zwei`, `sprung_bei_zehn_monaten`, `krankheit_lesarten`, `anrechnung_lesarten`, `weniger_als_zehn_nie`
+
 namespace AustrianLawLean.ZDG.Freiwilligendienst
 
 open Grundlagen Grundlagen.Datum Grundlagen.Wertung FreiwG.Dienste

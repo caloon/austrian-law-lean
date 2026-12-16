@@ -1,0 +1,44 @@
+{
+  "gesetzesnummer": "20012553",
+  "indizes": [
+    "27/02 Notare"
+  ],
+  "normen": [
+    {
+      "kurz": "GKTG-Zuschlag 2010",
+      "gesetzesnummer": "20012553",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260874",
+      "hash": "sha256:a8528d3c0a23cf72bcfdfb5d5eeb016471ea75e096e01a0f141cccc0b4868478",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2010",
+      "gesetzesnummer": "20012553",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260875",
+      "hash": "sha256:75ee0dc70488ab6118fd5f3e246457d680262832364cebeae12f6ca69e428531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2010",
+      "gesetzesnummer": "20012553",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260876",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    }
+  ]
+}

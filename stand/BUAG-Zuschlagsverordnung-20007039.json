@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "20007039",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40199384",
+      "hash": "sha256:74ff10a2f497b415d4e00288be2182bf1bb2afd487fb21001991c6112a214b1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Faktor 11,85, 11,55 bei 39 Stunden, 11,4 unter 39 Stunden"
+    },
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40123583",
+      "hash": "sha256:84d6bc2846057d55af9ce946d740d0b1e2184e2d18ef53e6b679e22b5e48f807",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Anwartschaft 649,35 und 779,22 je 1000"
+    }
+  ]
+}

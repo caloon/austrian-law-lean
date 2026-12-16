@@ -70,6 +70,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 614 bis 617 ABGB, OGH RS0012568, RS0127623, RS0127624 | `freieste_minimal`, `lesarten_615_weichen_nur_ab`, `ungueltig616_im_zweifel`, `erlischt617_im_zweifel`
+
 namespace AustrianLawLean.ABGB.NacherbschaftAuslegungErloeschen
 
 open AustrianLawLean.ABGB.ErsatzerbschaftRegeln

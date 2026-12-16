@@ -61,6 +61,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (es gibt keine Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 168f, 168g StGB | `stufe_grenzen`, `stufe_vereinigung`, `betrug168f_abs1_abs2`, `betrug168f_stufen`
+
 namespace AustrianLawLean.StGB.EuFinanzInteressen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

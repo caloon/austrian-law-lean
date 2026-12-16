@@ -1,0 +1,24 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001174",
+  "indizes": [
+    "83 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ WBFBTG",
+      "gesetzesnummer": "20001174",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40026145",
+      "hash": "sha256:f6c0be0f325f520cf121c2b8d172e0b8c86a10d152a691811c73cdf26c86cf68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Tarif 0,5 Prozent"
+    }
+  ]
+}

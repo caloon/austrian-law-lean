@@ -53,6 +53,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung. Einige Rechtssätze
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 208, 208a StGB (sittliche Gefährdung, Altersabstand, Anbahnung, tätige Reue), OGH RS0132177, RS0095371, RS0095353, RS0095341, RS0095130, RS0095333, RS0095335, RS0095369 | `altersabstand_208`, `beispiele_208_abs3`, `beispiele_208a`
+
 namespace AustrianLawLean.StGB.SittlicheGefaehrdung
 
 open AustrianLawLean.Grundlagen.Wertung

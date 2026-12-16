@@ -36,6 +36,8 @@ Rechtsprechung zu diesen Bestimmungen im RIS gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 101, 102, 103 GOG-NR (Ruf zur Sache, Wortentzug erst nach dem dritten Ruf, Ordnungsruf, Wortmeldesperre, nachträglicher Ordnungsruf; Ordnungsgelder und § 7a BBezG als Nicht modelliert) | `wortentzug_erst_nach_dem_dritten_ruf`, `massnahmen_ordnungsverletzung`, `immer_eine_massnahme`, `nachtraeglich_grenzen`
+
 namespace AustrianLawLean.GOGNR.Ordnungsruf
 
 /-! ## Maßnahmen -/

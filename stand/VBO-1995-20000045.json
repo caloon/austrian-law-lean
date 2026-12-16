@@ -1,0 +1,25 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000045",
+  "indizes": [
+    "20 Dienstrecht (D)",
+    "20/10 Dienst-, Besoldungs- und Pensionsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "VBO 1995",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LWI40000984",
+      "hash": "sha256:5db1e42ad9694635ac7e7f6b48f4c99b2b4ef0aa2ca73f45d5d28c5ddcc30e4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Wochenfrist endet mit Ablauf eines Samstags (Parallelnorm zu § 33 VBG, Issue #125)"
+    }
+  ]
+}

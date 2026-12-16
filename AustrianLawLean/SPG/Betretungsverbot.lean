@@ -143,6 +143,8 @@ einschließlich dem Endtag.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 38a, § 25 Abs 4 SPG, VwGH Ro 2024/01/0008, Ro 2023/01/0009 | `ende_hoechstens_vier_wochen`, `verspaetete_information_zaehlt_nicht`, `ende_gleicher_wochentag`, `samstag_endet_samstag`, `keine_ausnahme_fuer_die_wohnung`, `beratung_ladung_nur_bei_fehlendem_kontakt_oder_teilnahme`
+
 namespace AustrianLawLean.SPG.Betretungsverbot
 
 open AVG.Fristen

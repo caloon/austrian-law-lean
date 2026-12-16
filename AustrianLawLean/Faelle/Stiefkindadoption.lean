@@ -73,6 +73,8 @@ RIS, Fassung vom 5. Dezember 2026. Der Wortlaut steht in den importierten Module
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.12: §§ 191 bis 203 ABGB, Erbfolge und Name | `peter_verweigert`, `variante_zu_jung`, `jonas_erbt_beide_seiten`, `erwachsenenadoption`
+
 namespace AustrianLawLean.Faelle.Stiefkindadoption
 
 open AustrianLawLean.Grundlagen

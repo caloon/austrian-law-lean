@@ -20,6 +20,11 @@ Stand-Abgleich mit stand.json (gesamt oder gezielt für einzelne Normen / Gerich
     python3 tools/ris.py stand --norm "ABGB § 367"
     python3 tools/ris.py stand --gericht Vwgh
 
+RIS-Indizes je Gesetz in stand/ (Kopffeld `indizes`, für die Sachgebiete der Webseite; Issue #1122):
+    python3 tools/ris.py indizes                # zeigt nur, was fehlt und was das RIS liefert
+    python3 tools/ris.py indizes --speichern    # trägt fehlende Indizes im Kopf der Gesetzesdateien nach (höchstens 1 Abfrage/s)
+    (neu angelegte Gesetze holen ihre Indizes bei `stand --hash-nachtragen` und `tools/integrieren.py` gleich mit)
+
 Neue Bundesgesetze und Novellen im BGBl (Arbeitspaket-Vorschläge):
     python3 tools/ris.py aenderungen --tage 30
     python3 tools/ris.py aenderungen --seit 2026-10-01 --teil alle --pakete
@@ -44,6 +49,7 @@ _TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 import hoeflich  # noqa: E402
+import stand_daten  # noqa: E402
 
 API = "https://data.bka.gv.at/ris/api/v2.6"
 USER_AGENT = hoeflich.USER_AGENT
@@ -502,15 +508,119 @@ def judikatur_meldung(jd: dict, gericht: str | None = None) -> str:
     return ", ".join(x for x in (kopf, datum, ecli) if x)
 
 
-def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
+def hinweis_neubelegung(norm: dict, neu: dict) -> str | None:
+    """Ein Datum nach der dokumentierten Aufhebung ist ein Hinweis, kein Beweis für einen anderen Inhalt.
+
+    `ausser_kraft` ist der letzte Geltungstag der modellierten Fassung (JJJJ-MM-TT, wie `ab` aus dem RIS); erst eine
+    Fassung, die danach beginnt, kann eine Neubelegung der Nummer sein. Der Hinweis zählt nicht als offen, wird aber
+    am Ende des Laufs gezählt, damit eine falsch gesetzte `ausser_kraft` keine echte Änderung still verdeckt."""
+    ende, beginn = norm.get("ausser_kraft"), neu.get("ab")
+    # `bekannt` kann eine heute modellierte Neubelegung enthalten (z. B. ABGB § 184): dann gilt die Neubelegung als
+    # schon gesichtet, und deren nächste Änderung muss weiterhin als offen gemeldet werden.
+    if ende and beginn and beginn > ende and not norm.get("bekannt"):
+        return (f'[INFO] Mögliche Neubelegung nach Außerkrafttreten am {ende}: '
+                f'{neu["nor"]} ab {beginn} ({neu["kundmachung"]})')
+    return None
+
+
+def indizes_aus_doc(doc: dict) -> list[str]:
+    """Extrahiert die RIS-Indizes (Feld `Indizes` in BrKons/LrKons) eines Dokuments ohne Duplikate."""
+    _, kons = meta(doc)
+    erg: list[str] = []
+    for x in liste(kons.get("Indizes")):
+        if isinstance(x, str):
+            s = re.sub(r"\s+", " ", x).strip()
+            if s and s not in erg:
+                erg.append(s)
+    return erg
+
+
+def indizes_abfragen(gesetzesnummer: str, land: str | None = None) -> list[str]:
+    """Fragt die RIS-Indizes eines Gesetzes mit genau einer API-Abfrage ab."""
+    ep, base = konsolidiert(land)
+    _, docs = abfrage(ep, {**base, "Gesetzesnummer": gesetzesnummer, "DokumenteProSeite": "Ten"})
+    passende = [d for d in docs if im_land(d, land)]
+    for d in passende:
+        idx = indizes_aus_doc(d)
+        if idx:
+            return idx
+    return []
+
+
+def indizes_befehl(pfad: str | None, speichern: bool, alle: bool = False, pause: float = 1.0) -> int:
+    """Fragt fehlende RIS-Indizes je Gesetz in `stand/` höflich ab und legt sie optional im Dateikopf ab.
+    Die Pause zwischen zwei Abfragen ist mindestens `hoeflich.STANDARD_PAUSE` (1 s); gesammelte Ergebnisse werden auch bei
+    Abbruch (Strg-C, `SystemExit`, Fehler) gespeichert."""
+    global _ABFRAGEN, PAUSE_SEKUNDEN
+    _ABFRAGEN = 0
+    _CLIENT.abfragen = 0
+    alte_pause = PAUSE_SEKUNDEN
+    PAUSE_SEKUNDEN = max(pause, hoeflich.STANDARD_PAUSE)
+    updates: dict[tuple, list[str]] = {}
+    try:
+        vorhanden = stand_daten.indizes(pfad)
+        ziele = sorted(
+            (g for g, v in vorhanden.items() if alle or v is None),
+            key=lambda g: (g[0] or "", g[1]),
+        )
+        if not ziele:
+            print("Alle Gesetze in stand/ haben bereits Indizes (mit --alle neu abfragen).")
+            return 0
+        print(f"Frage RIS-Indizes für {len(ziele)} Gesetze ab (Pause {PAUSE_SEKUNDEN:.1f} s)...", flush=True)
+        leer = 0
+        fehler = 0
+        for i, (land, nr) in enumerate(ziele, 1):
+            try:
+                idx = indizes_abfragen(nr, land)
+            except Exception as exc:
+                print(f"FEHLER {land or 'Bund'} {nr}: {exc}", file=sys.stderr, flush=True)
+                fehler += 1
+                continue
+            updates[(land, nr)] = idx
+            if not idx:
+                leer += 1
+                print(f"  [ohne Index] {land or 'Bund'} {nr}", flush=True)
+            if speichern and len(updates) >= 50:
+                stand_daten.setze_indizes(updates, pfad)
+                updates.clear()
+            if i % 25 == 0 or i == len(ziele):
+                print(f"  {i}/{len(ziele)} abgefragt ({_ABFRAGEN} RIS-Abfragen, {leer} ohne Index, {fehler} Fehler)", flush=True)
+        print(f"Fertig: {len(ziele) - fehler} Gesetze verarbeitet, {leer} ohne Index, {fehler} Fehler ({_ABFRAGEN} RIS-Abfragen).")
+        return 1 if fehler else 0
+    finally:
+        # auch bei Abbruch nichts verlieren: noch nicht gespeicherte Ergebnisse jetzt schreiben
+        if speichern and updates:
+            stand_daten.setze_indizes(updates, pfad)
+            print(f"{len(updates)} noch offene Ergebnisse gespeichert.", file=sys.stderr, flush=True)
+        PAUSE_SEKUNDEN = alte_pause
+
+
+def indizes_ergaenzen(pfad: str | None = None) -> bool:
+    """Holt die RIS-Indizes für alle Gesetze in `stand/`, deren Kopf noch keine hat (neu angelegte Gesetze), mit je einer
+    Abfrage und speichert sie. Ohne Netz oder bei RIS-Fehlern bricht das nichts ab: Es bleibt ein Hinweis, und das Gesetz
+    steht auf der Webseite unter „Ohne Zuordnung“, bis `python3 tools/ris.py indizes --speichern` läuft.
+    Gibt `True` zurück, wenn danach bei keinem Gesetz `indizes` fehlt."""
+    try:
+        if not any(v is None for v in stand_daten.indizes(pfad).values()):
+            return True
+        indizes_befehl(pfad, True)
+    except (Exception, SystemExit) as exc:   # kein Netz, RIS-Fehler, Abfragegrenze: Hinweis statt Abbruch
+        print(f"HINWEIS: RIS-Indizes konnten nicht geholt werden ({exc}).", file=sys.stderr)
+    fehlt = [g for g, v in stand_daten.indizes(pfad).items() if v is None]
+    if fehlt:
+        print(f"HINWEIS: {len(fehlt)} Gesetz(e) in stand/ ohne `indizes`; später `python3 tools/ris.py indizes --speichern` "
+              "(bis dahin steht das Gesetz auf der Webseite unter „Ohne Zuordnung“).", file=sys.stderr)
+    return not fehlt
+
+
+def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
     global _ABFRAGEN
     _ABFRAGEN = 0
     _CLIENT.abfragen = 0
     gefiltert = bool(normen or gerichte)
     if speichern and gefiltert:
         raise SystemExit("--speichern kann nicht mit --norm oder --gericht kombiniert werden")
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = stand_daten.laden(pfad)
 
     alle_gruppiert = gruppierte_gesetze(cfg)
 
@@ -563,6 +673,7 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
     heute = datetime.date.today()
     seit = cfg["stand"]
     offen: list[dict] = []
+    neubelegungen = 0  # Hinweise auf mögliche Neubelegung (zählen nicht als offen, werden aber gemeldet)
 
     # Gesetze mit >= 3 Normen oder Abdeckung einmal pro Gesetz laden und lokal abgleichen
     ziel_cfg = {"normen": ziel_normen, "abdeckung": ziel_abdeckung}
@@ -577,9 +688,11 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
         name = f'{n["kurz"]} {n["art"]} {n["nummer"]}'
         bekannt = {n["dokumentnummer"], *n.get("bekannt", [])}
         meldungen = []
+        hinweise = []
+        ausser_kraft = n.get("ausser_kraft")
         land = n.get("land")
         key = (land, n["gesetzesnummer"])
-        # `gilt_ab` in stand.json: die Norm ist kundgemacht, gilt aber erst ab diesem Tag (Jahreswechsel-Verordnungen);
+        # `gilt_ab` im Stand: die Norm ist kundgemacht, gilt aber erst ab diesem Tag (Jahreswechsel-Verordnungen);
         # bis dahin wird ihre Fassung an diesem Tag abgefragt statt „gilt heute nicht mehr“ zu melden.
         pruef_tag = max(heute.isoformat(), n.get("gilt_ab", ""))
         if key in gesetz_cache and pruef_tag == heute.isoformat():
@@ -590,11 +703,15 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
                 gesetz_cache[key] = geltende_bestimmungen(n["gesetzesnummer"], heute.isoformat(), land)
                 f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land, bekannt)
         if f_ is None:
-            # `ausser_kraft` in stand.json: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
-            if not (n.get("ausser_kraft") and n["ausser_kraft"] < heute.isoformat()):
+            # `ausser_kraft` im Stand: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
+            if not (ausser_kraft and ausser_kraft < heute.isoformat()):
                 meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
         elif f_["nor"] not in bekannt:
-            meldungen.append(f'neue geltende Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
+            if hinweis := hinweis_neubelegung(n, f_):
+                hinweise.append(hinweis)
+                f_ = None  # Nicht den Fassungsverlauf einer möglichen Neubelegung verfolgen.
+            else:
+                meldungen.append(f'neue geltende Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
         # Angekündigte Fassungen: der Kette der Außerkrafttretensdaten folgen (höchstens fünf Schritte).
         # Das RIS verwendet „9000-01-01“ (oder „9999-12-31“) als Platzhalter für unbefristete Normen.
         for _ in range(5):
@@ -604,11 +721,18 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
             tag = (datetime.date.fromisoformat(bis) + datetime.timedelta(days=1)).isoformat()
             f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag, land, bekannt)
             if f_ is None:
-                if bis != n.get("befristet"):
+                if bis not in (n.get("befristet"), ausser_kraft):
                     meldungen.append(f"tritt mit Ablauf des {bis} außer Kraft, keine Folgefassung")
             elif f_["nor"] not in bekannt:
+                if hinweis := hinweis_neubelegung(n, f_):
+                    hinweise.append(hinweis)
+                    break
                 meldungen.append(f'angekündigte Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
-        print(f"  {'OFFEN' if meldungen else 'ok   '} {name} ({n['dokumentnummer']})")
+        status = "OFFEN" if meldungen else "INFO " if hinweise else "ok   "
+        print(f"  {status} {name} ({n['dokumentnummer']})")
+        neubelegungen += len(hinweise)
+        for hinweis in hinweise:
+            print(f"        {hinweis}")
         for m in meldungen:
             print(f"        {m}")
             offen.append({"was": "norm", "norm": name, "meldung": m, "dateien": n.get("dateien", [])})
@@ -660,6 +784,9 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
         offen += neu
 
     print(f"\n{len(offen)} offen. ({_ABFRAGEN} RIS-Abfragen)")
+    if neubelegungen:
+        print(f"{neubelegungen} Hinweise auf mögliche Neubelegung (zählen nicht als offen): von Hand prüfen, "
+              "ob `ausser_kraft` stimmt und die neue Fassung wirklich einen anderen Inhalt hat.")
     if speichern:
         cfg["geprueft"] = heute.isoformat()
         cfg["offen"] = offen
@@ -668,10 +795,17 @@ def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte:
             # gesichtete Rechtsprechung vor dem neuen Stand wird nicht mehr gebraucht
             for j in cfg["judikatur"]:
                 j["gesichtet"] = [s for s in j.get("gesichtet", []) if s.split("@")[1] >= cfg["stand"]]
-        with open(pfad, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        print(f"Gespeichert in {pfad}" + (f", Stand jetzt {cfg['stand']}." if not offen else "."))
+        neue_koepfe: dict[tuple, dict] = {}
+        vorh_indizes = stand_daten.indizes(pfad)
+        for key, docs in gesetz_cache.items():
+            if vorh_indizes.get(key) is None and docs:
+                for d in docs:
+                    idx = indizes_aus_doc(d)
+                    if idx:
+                        neue_koepfe[key] = {"indizes": idx}
+                        break
+        stand_daten.speichern(cfg, pfad, koepfe=neue_koepfe or None)
+        print(f"Gespeichert in {pfad or 'stand/'}" + (f", Stand jetzt {cfg['stand']}." if not offen else "."))
     return 0
 
 
@@ -842,9 +976,8 @@ def klassifiziere_bgbl(docs: list[dict], cfg: dict, teil: str = "1") -> list[dic
     return ergebnis
 
 
-def aenderungen(pfad: str, seit: str | None, tage: int | None, teil: str, pakete: bool, als_json: bool) -> int:
-    with open(pfad, encoding="utf-8") as f:
-        cfg = json.load(f)
+def aenderungen(pfad: str | None, seit: str | None, tage: int | None, teil: str, pakete: bool, als_json: bool) -> int:
+    cfg = stand_daten.laden(pfad)
     heute = datetime.date.today()
     if seit:
         von = seit
@@ -908,7 +1041,8 @@ def main(argv: list[str]) -> int:
             prog="ris.py aenderungen",
             description="Sucht im BGBl (BgblAuth) nach neuen Gesetzen und Novellen für Arbeitspakete",
         )
-        p.add_argument("--datei", default="stand.json")
+        p.add_argument("--datei", default=None,
+                       help="Stand: Repo-Wurzel, Verzeichnis stand/ oder eine einzelne JSON-Datei (Standard: stand/ dieses Repos)")
         p.add_argument("--seit", help="Kundmachungsdatum ab (JJJJ-MM-TT; Standard: stand aus stand.json)")
         p.add_argument("--tage", type=int, help="statt --seit: letzte N Tage ab heute")
         p.add_argument("--teil", choices=["1", "2", "3", "alle"], default="1",
@@ -918,13 +1052,26 @@ def main(argv: list[str]) -> int:
         a = p.parse_args(argv[1:])
         return aenderungen(a.datei, a.seit, a.tage, a.teil, a.pakete, a.als_json)
 
+    if argv[:1] == ["indizes"]:
+        p = argparse.ArgumentParser(
+            prog="ris.py indizes",
+            description="Fragt RIS-Indizes je Gesetz in stand/ höflich ab und trägt sie im Dateikopf nach",
+        )
+        p.add_argument("--datei", default=None, help="Stand-Verzeichnis oder Repo-Wurzel (Standard: dieses Repo)")
+        p.add_argument("--speichern", action="store_true", help="Indizes in stand/*.json schreiben")
+        p.add_argument("--alle", action="store_true", help="alle Gesetze neu abfragen (sonst nur fehlende)")
+        p.add_argument("--pause", type=float, default=1.0, help="Sekunden zwischen zwei Abfragen (Standard 1.0)")
+        a = p.parse_args(argv[1:])
+        return indizes_befehl(a.datei, a.speichern, alle=a.alle, pause=a.pause)
+
     if argv[:1] == ["stand"]:
         p = argparse.ArgumentParser(
             prog="ris.py stand",
             description="Gleicht stand.json mit dem RIS ab: neue Fassungen, neue Rechtsprechung",
             epilog="Beispiele: ris.py stand --norm 'ABGB § 367', ris.py stand --gericht Vwgh",
         )
-        p.add_argument("--datei", default="stand.json")
+        p.add_argument("--datei", default=None,
+                       help="Stand: Repo-Wurzel, Verzeichnis stand/ oder eine einzelne JSON-Datei (Standard: stand/ dieses Repos)")
         p.add_argument("--speichern", action="store_true",
                        help="Ergebnis in die Datei schreiben; ist nichts offen, rückt der Stand auf heute vor (nicht mit --norm/--gericht)")
         p.add_argument("--norm", action="append", metavar="NORM",
@@ -953,7 +1100,10 @@ def main(argv: list[str]) -> int:
             import gesamtfassung
             fn = gesamtfassung.hash_nachtragen if a.hash_nachtragen else gesamtfassung.hash_pruefen
             r = fn(a.datei, a.gesetz, a.datum, a.max_abfragen, a.pause)
-            return (1 if r["fehler"] else 0) if a.hash_nachtragen else r
+            if a.hash_nachtragen:
+                indizes_ergaenzen(a.datei)   # neu angelegte Gesetze bekommen ihre RIS-Indizes gleich mit (eine Abfrage je Gesetz)
+                return 1 if r["fehler"] else 0
+            return r
         if a.gesetz or a.datum:
             p.error("--gesetz und --datum gehören zu --hash-nachtragen oder --hash-pruefen")
         return stand(a.datei, a.speichern, normen=a.norm, gerichte=a.gericht)

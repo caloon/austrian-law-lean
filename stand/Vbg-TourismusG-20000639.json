@@ -1,0 +1,221 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000639",
+  "indizes": [
+    "84 Tourismus"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40008925",
+      "hash": "sha256:8eafd5306ed4ba2090dca17a567209aedf0f0e4ce90f56d9c19c7a8ef3e037e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Ermächtigung zur Einhebung des Tourismusbeitrags"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40043720",
+      "hash": "sha256:4d279a1a571f75cc929a2f4fe89db897b5475fbd5880c17049cd2f22bb511184",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40008927",
+      "hash": "sha256:d95079801e7eeee8781a5b462aafa9c41b0bcbfb5ced9e2fa338a67892a21203",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Bemessungsgrundlage und Hebesatz"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40008928",
+      "hash": "sha256:3195cb9d01acdeec7075f3354b3c601a76c915d24d562efb71dcc6364e119566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abgabegruppen und Ortsklassen"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40043721",
+      "hash": "sha256:07faf82035ffa7b4093645119f2bd28cade48db6baa7bbde4de50bbc5bd0979d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40008936",
+      "hash": "sha256:063ea8fa3c7de3d7cca08193960b4292efa0bced16c99e3205bf5498c3a77146",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Hebesatz und Obergrenze des Gesamtaufkommens"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40043722",
+      "hash": "sha256:18d12276c4c03a36bd3f8c0fb466a15e9bb0feb0edce8f2b1a7b8cb28abde4ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abs 4: Entrichtung unter 30 Euro"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40033105",
+      "hash": "sha256:1669d8f587b3d410e029a91508f2f5b8a2f99d6797820153eb0d5dc738623791",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40041482",
+      "hash": "sha256:53f8a6eb27bf75dfbb4269f6f9d48068330a42701220462fdcce8a8a085c24e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40043988",
+      "hash": "sha256:73806ce29b1db4380a5bc4d09e7cec48b7a5d568caf2df5d206238794112be3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40033106",
+      "hash": "sha256:9945f94ae8208f52b77cfbb88364e8503c2fce3ef27c9892415025c1e422d88c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Gästetaxe, Höchstbetrag 3,80 Euro mit Index, Abs 3"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LVB40041483",
+      "hash": "sha256:828581c63967d8225d5e7f2dbb94dafd3ece9aa69ddde4b71915e4a119fc2c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40033107",
+      "hash": "sha256:8c949236b992de26bcb21d1036cf93032544c89d732e35b0695fb1a343d66a93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40043989",
+      "hash": "sha256:2537297c8b2fb3d3111fb4230652cb1aeb3c9851c716fce3d2b14e57e05a7dd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vbg. TourismusG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ]
+    }
+  ]
+}

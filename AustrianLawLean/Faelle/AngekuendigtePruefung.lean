@@ -91,6 +91,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.10: Die Betriebsprüfung ist angekündigt (FinStrG §§ 8, 29, 31, 33, 49, 53, 28a) | `karl_tatbestand`, `karl_zustaendigkeit`, `karl_selbstanzeige`, `karl_verband`
+
 namespace AustrianLawLean.Faelle.AngekuendigtePruefung
 
 open AustrianLawLean.AVG.Fristen (tagNr)

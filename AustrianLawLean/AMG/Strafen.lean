@@ -52,6 +52,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 83, 84 AMG (Verwaltungsstrafrahmen 7 500 und 25 000 Euro, Wiederholung, Verfall, Subsidiarität) | `wiederholung_nie_weniger`, `schwere_tatbestaende`, `verfall_nur_nach_84`
+
 namespace AustrianLawLean.AMG.Strafen
 
 /-- Einige Tatbestände des § 83 und des § 84 Abs 1 AMG (Auswahl, siehe Dateikopf). -/

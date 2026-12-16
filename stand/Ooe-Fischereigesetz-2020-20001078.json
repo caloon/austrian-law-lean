@@ -1,0 +1,114 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001078",
+  "indizes": [
+    "72 Jagd, Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40021162",
+      "hash": "sha256:9330b78f36d1aabee63572111806b262d94858a0f198f13b3e78e5c8b14c61a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Legitimation.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40021163",
+      "hash": "sha256:22f310ab6fbe661cd454ea46c38790dda2b11e1b680382e55bb0503a5acaeaf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Legitimation.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40025089",
+      "hash": "sha256:301fc357cfd985d8da24074377ab45ae57c49c5ae04f177214f0d28c38bcd93d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Legitimation.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40021165",
+      "hash": "sha256:662af616b4717bd79af5bb10e958c8a4248b8e8baa312e72f4bf82c952781317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Legitimation.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40021169",
+      "hash": "sha256:d4eb4dc70e5a27030774e0cd7c86af1b55f9efee1bd734fe0cafd5c8cb049464",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Legitimation.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40025092",
+      "hash": "sha256:2948ebab4bf659f3165e476b899f4600824716b44247873b59c7ebfdef6c0ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Schonzeit.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Fischereigesetz 2020",
+      "gesetzesnummer": "20001078",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LOO40025096",
+      "hash": "sha256:997fbc327e0b79e38383f8a03dc2349a323f2e5d8c8d1422e4c5ce14ba650e31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFischG/Schonzeit.lean",
+        "AustrianLawLean/Faelle/Angelurlaub.lean"
+      ]
+    }
+  ]
+}

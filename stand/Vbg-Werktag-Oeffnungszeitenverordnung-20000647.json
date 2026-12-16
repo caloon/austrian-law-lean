@@ -1,0 +1,39 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000647",
+  "indizes": [
+    "85 Gewerbe"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40008987",
+      "hash": "sha256:2ec8818c064c99460f22b947a1f129776f36b8b8190b2af4cbbbf084e0495de9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 2 (Bäckereien ab 5.30 Uhr) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40008988",
+      "hash": "sha256:36d54fb445e35bbf242231e8d4e1f4b6b956fea82890f210a02a01b23cae1223",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 2 (Bäckereien Samstag ab 5.30 Uhr) zitiert (Issue #51)"
+    }
+  ]
+}

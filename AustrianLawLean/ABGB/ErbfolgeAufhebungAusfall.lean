@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 725 bis 728 ABGB (Aufhebung von Verfügungen bei Eheende und Abstammung, Ausfall von Berufenen, gesetzlicher Teil), OGH RS0132603, RS0134832 | `abs1_grenze_errichtung`, `abs1_grenze_lebzeiten`, `abs1_lesarten_weichen_ab`, `ausfall726_gdw`, `gesetzlicher_teil_grenze`
+
 namespace AustrianLawLean.ABGB.ErbfolgeAufhebungAusfall
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

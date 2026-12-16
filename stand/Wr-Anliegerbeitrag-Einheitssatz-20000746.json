@@ -1,0 +1,23 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000746",
+  "indizes": [
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. Anliegerbeitrag-Einheitssatz",
+      "gesetzesnummer": "20000746",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40018070",
+      "hash": "sha256:873e47011671a99b0d464e69f96ede68a7681ad2589f7b900929bce54c62dfb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

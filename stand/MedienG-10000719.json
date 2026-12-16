@@ -1,0 +1,204 @@
+{
+  "gesetzesnummer": "10000719",
+  "indizes": [
+    "16/01 Medien, Presseförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40104327",
+      "hash": "sha256:7f82a7227dd5279c481cbde101d4482c630ab73dd21cf8e10f7abcd2145e7368",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40229339",
+      "hash": "sha256:bdb5beba2b4f898365c8143023e8275d9ceaef25e45391bbb67bcdd7a9cbd1d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40229344",
+      "hash": "sha256:aa46bb92418134693d638aea30ec780206924d8ba21645de29c04234851ffa57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40229346",
+      "hash": "sha256:93e45f7e28857409cb7d097d807e2c030b2ecd8a5de701eceba43d373c0d0d59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40229347",
+      "hash": "sha256:b645b04c794b526bc628f6f2c170cb18e23149ba2ed6d35d83916ff31e9b645d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40229348",
+      "hash": "sha256:781e725591365e7465901e560a09de367e43771adabfd7d5901dad70bd4b3dd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40258273",
+      "hash": "sha256:bdf5cefc8a5af4c6ab4f24c3257943d7bda17ea7bff60992d91378f7c3a9fd1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40064969",
+      "hash": "sha256:6c4a2c427b74baac948ac4662f2947693013984c5f7054f78f5bf93dd2ff3df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40134353",
+      "hash": "sha256:eea775f5fd115345a3505e1ac3dc88877b2eab15ccbc8619fa1daf323e51236c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40277087",
+      "hash": "sha256:b1e4f9e44b047df1ffee04d26583c1962952eec22a5a153c9da980c4c51c16c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MedienG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ],
+      "notiz": "Fristende § 11 Abs 1 Z 10 (Issue #18): keine Entscheidung zum Fristende bei fehlendem Tag gefunden; OLG Wien 19 Bs 472/97 nennt beiläufig einen Sonntag als letzten Tag"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §8a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ],
+      "notiz": "OGH 13 Os 127/95 (RS0074823): Fristberechnung im MedienG, Fristende 28. 2. 1994 bei Erscheinen 31. 8. 1993"
+    }
+  ]
+}

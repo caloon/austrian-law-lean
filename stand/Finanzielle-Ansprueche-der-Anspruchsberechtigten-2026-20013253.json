@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20013253",
+  "indizes": [
+    "43/02 Leistungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Finanzielle Ansprüche der Anspruchsberechtigten 2026",
+      "gesetzesnummer": "20013253",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40280188",
+      "hash": "sha256:cc0504dea9f10f715ad6751e8b7a750e4f2594557b2e3e241ede7b8cf8bac84f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "notiz": "Beträge ab 1. 7. 2026 (BGBl. II Nr. 220/2026); Vorgängerin BGBl. II Nr. 84/2025 (nur als BGBl. im RIS) im Modul als feststellung2025"
+    },
+    {
+      "kurz": "Finanzielle Ansprüche der Anspruchsberechtigten 2026",
+      "gesetzesnummer": "20013253",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280189",
+      "hash": "sha256:e569591b2fcf9f8b06694a27b3a6fb6e17984bf07f175284a5a02e77d4026daf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ]
+    }
+  ]
+}

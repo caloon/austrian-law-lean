@@ -1,0 +1,49 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000082",
+  "indizes": [
+    "42 Landesabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. Jagdabgabegesetz",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40001942",
+      "hash": "sha256:aedf7ee52615987fc2128f4c9dc31925071ceb7771005afe01f603f7ecdc9ece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Jagdabgabegesetz",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40001943",
+      "hash": "sha256:ffb6d5588c23cb10d03f5e91cce5155dddd64e523023f10d272ed5b214e06f9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. Jagdabgabegesetz §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ]
+    }
+  ]
+}

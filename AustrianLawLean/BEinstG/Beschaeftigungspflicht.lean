@@ -159,13 +159,15 @@ nicht abgezogen, wohl aber auf die Pflichtzahl angerechnet (§ 5 Abs 1 mit § 2 
   Parameter (`entlohnt`); die Prüfung des Entgelts selbst nicht.
 * Ausgleichstaxen für 2028 und später: noch nicht kundgemacht, sie werden nie hochgerechnet; für 2024
   und 2025 nur die Beträge aus den Anmerkungen von § 9 Abs 2; für 2027 steht der Betrag in der
-  Verordnung BGBl. II Nr. 360/2026, noch nicht in den Anmerkungen von § 9 Abs 2 im RIS.
+  Verordnung BGBl. II Nr. 360/2026 und (Stand 16. 12. 2026) auch in den Anmerkungen von § 9 Abs 2 im RIS.
 * Die Höhe der Prämie nach § 9a: Das Gesetz nennt eine Prämie „in Höhe der nach § 9 Abs. 2 1. Satz festgesetzten
   Ausgleichstaxe“, ohne den Zeitraum zu sagen; das Modell gibt nur den monatlichen Betrag der ersten
   Stufe an.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1 bis 5, 7, 9, 9a BEinstG, Ausgleichstaxe 2024 bis 2027 (VO BGBl. II Nr. 280/2025 und Nr. 360/2026), OGH RS0125135, VwGH Ra 2018/11/0219 | `pflicht_erst_ab_25`, `einstellung_senkt_taxe_nie`, `erfuellt_keine_taxe`, `stufen_steigen`
 
 namespace AustrianLawLean.BEinstG.Beschaeftigungspflicht
 

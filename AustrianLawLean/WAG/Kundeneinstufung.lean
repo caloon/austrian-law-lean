@@ -47,6 +47,8 @@ Geschäfte von erheblichem Umfang und die berufliche Position im Finanzsektor si
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 66, 67 WAG 2018, § 1 KMG 2019 | `gross_zwei_von_drei`, `hoeheres_schutzniveau_geht_vor`, `antrag_braucht_zwei_kriterien`, `portfolio_genau_500000`
+
 namespace AustrianLawLean.WAG.Kundeneinstufung
 
 /-- Eins, wenn die Bedingung gilt, sonst null (zum Zählen der erfüllten Kriterien). -/

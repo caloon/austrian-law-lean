@@ -97,6 +97,8 @@ Modell steht 0 für „mindestens ein Tag“).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 16, 21, 23, 33 Abs 5, 34 Abs 3, 39 Abs 3, 49 Abs 2, 51 Abs 2 FinStrG, OGH RS0086282 | `wertbetrag_monoton`, `gericht_nie_unter_zehntel`, `freiheitsstrafe_organ`, `zusammentreffen_nie_unter_einzelnem`
+
 namespace AustrianLawLean.FinStrG.Strafrahmen
 
 open Tatbestand (Schuldform)

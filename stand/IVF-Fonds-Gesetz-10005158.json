@@ -1,0 +1,93 @@
+{
+  "gesetzesnummer": "10005158",
+  "indizes": [
+    "31/05 Förderungen, Zuschüsse, Fonds"
+  ],
+  "normen": [
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12057329",
+      "hash": "sha256:5d713c416044adf0c7f6558f6e57011f9954aeaa7dd0704cb61df79711663be1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ]
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40168411",
+      "hash": "sha256:5be25a10e60a146bcc71210261d439aa3e1a641f3f9eddb4c7335efca8064e56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40168412",
+      "hash": "sha256:ffb9c6f902c9b27e159ec7dbb8c202054bbd87592bb7cca0ca4339cc80256d60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40235176",
+      "hash": "sha256:dbdb3709263baff78da91a1114931ca83a7796eb1948fa51f3733358415d227c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "historisch": [
+        "NOR12057332",
+        "NOR40051549"
+      ],
+      "notiz": "Fassungen vom 18. 11. 2003 (NOR12057332) und 1. 6. 2004 (NOR40051549) zum Vergleich mit OGH RS0102743"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40115351",
+      "hash": "sha256:ab7cb7cca27803cf2cfc7825a805a46b15fbead4a39850857497b2c2beb6f0cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "IVF-Fonds-Gesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ]
+    }
+  ]
+}

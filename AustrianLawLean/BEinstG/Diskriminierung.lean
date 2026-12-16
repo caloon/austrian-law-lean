@@ -148,6 +148,8 @@ bei Kündigung binnen einem Monat) ist nicht modelliert; die Bestätigung kommt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 7b, 7e, 7f, 7i, 7k, 7p BEinstG, OGH RS0126582, RS0130640 | `weg_wie_glbg`, `geschuetzte_kuendigung_kein_7f`, `klage_nie_ohne_schlichtung`, `schlichtung_verkuerzt_nie`, `restfrist_kuendigung_kuerzer_als_glbg`
+
 namespace AustrianLawLean.BEinstG.Diskriminierung
 
 open GlBG.Beendigung (Frist Beendigung Rechtsbehelf)

@@ -56,6 +56,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 537, 543 ABGB (Erbeserben, Erbfähigkeit), OGH RS0014960 | `uebergang_gdw`, `vorrang_vor_anwachsung_immer`, `vorrang_vor_ersatzerbe_nach_antritt`, `lesarten_537_weichen_ab`, `beachtlich_gdw`, `spaetere_erbfaehigkeit_unbeachtlich`, `verlust_nur_nach_erbanfall`, `verlust_folgt_tatbestand`
+
 namespace AustrianLawLean.ABGB.ErbeserbenErbfaehigkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

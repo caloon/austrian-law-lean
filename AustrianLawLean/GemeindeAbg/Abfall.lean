@@ -59,6 +59,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Abfallgebühren der Gemeinden (Deckel des Aufkommens mit Faktor 2 nur in einem Teil der Länder, Kärntner Entsorgungsanteil und Leerstand, Salzburger Befreite und 70-vH-Grenze der Bereitstellungsgebühren, Burgenländer Verbandsbeiträge höchstens kostendeckend, NÖ Tonnen und Säcke, Wiener fiktive Abgabe nachrangig zur bundesgesetzlichen Ermächtigung); VwGH 2004/07/0110, 95/17/0425 | `faktor_nicht_ueberall`, `aufkommen_monoton`, `erfordernis_netto`, `ktn_entsorgungsanteil`, `ktn_unbewohnt`, `sbg_befreite`, `sbg_bereitstellung`, `noe_behandlungsanteil`, `wien_fiktiv`, `wien_abgabe_monoton`, `sechs_laender_zulaessig`
+
 namespace AustrianLawLean.GemeindeAbg.Abfall
 
 open Kanal

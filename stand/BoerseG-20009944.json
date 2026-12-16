@@ -1,0 +1,174 @@
+{
+  "gesetzesnummer": "20009944",
+  "indizes": [
+    "21/05 Börse"
+  ],
+  "normen": [
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40195652",
+      "hash": "sha256:b287b9ce7d7b1d07d19e7825271585bd31550fbecedcaccb77dbeaa88943d3bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Meldepflicht bei Stimmrechtsschwellen 4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 75 und 90 vH; Frist zwei Handelstage (Lesart: Arbeitstage Montag bis Freitag)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40195653",
+      "hash": "sha256:ac5b455909a69f70a95167c92310c739c8c6bc003a2f951ad94dae01032c0ee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Gleichgestellte Instrumente: Stimmrechte delta-angepasst bei Barausgleich; Erwerbs- und Veräußerungspositionen nicht verrechnet"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40195654",
+      "hash": "sha256:d5f77064446e5a0af7c848d04f233047b7d9d57367c332a168175caeb6bee5ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Zusammenrechnung von Aktien und Instrumenten für die Schwelle"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40195657",
+      "hash": "sha256:da126ac128c8ecef41b504e0fdfab5853ccb68e13c907ec8dca713c966d4cd54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Eigene Aktien: Meldepflicht des Emittenten bei 5 vH und 10 vH"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40195659",
+      "hash": "sha256:b681ca892322755c8b6942e18fa2b48e2a1d68e5e4b9c18ee55482658bf2b757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Ruhen der Stimmrechte in Höhe der Differenz; wieder ausübbar nach sechs Monaten ab Erfüllung; Ausnahme unter 15 vH und 3 vH"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40195663",
+      "hash": "sha256:c7cabf2a21f965b49599826c0bada517f6d8832387a8a40cdf33859022578885",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Geldstrafe bis 2 Mio Euro oder Zweifaches des Nutzens, \"je nachdem welcher Betrag höher ist\" (einzige ausdrückliche Höher-Regel)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40195664",
+      "hash": "sha256:184f373e3eba923c33523fb4849f1e20e05cecb3ed60cdc48c64fbadd848ccc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Juristische Personen für § 141: zehn Millionen Euro oder 5 vH des Gesamtnettoumsatzes oder Zweifaches des Nutzens (Abs 3, Lesart)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40195676",
+      "hash": "sha256:3e30f84a72a7973b0a6dd2030bdf2379d4f91eb937dd75462e9a135d99b18178",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Marktmissbrauch: bis 5 Mio Euro oder Dreifaches des Nutzens (Abs 1)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40276893",
+      "hash": "sha256:0300343c2347337db42cf282d3bbf8b386d85c6e4db6ac1e0942b816a8d93df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Verstöße nach Art 16 bis 20 MAR: 60 000, 1 Mio und 500 000 Euro (Abs 1); Anhebung oder Senkung des Schwellenwerts Art 19 Abs 8 MAR auf 50 000 oder 10 000 Euro (Abs 3)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40276894",
+      "hash": "sha256:83e490400c39ef7c03da7062438df4358a7ce964246274f7557134948d2dc01a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Juristische Personen: 15 vH des Gesamtumsatzes, 15 Mio Euro oder Dreifaches des Nutzens (Abs 3 Z 1); nennt Art 21a MAR nicht (Lücke)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BörseG §130",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BörseG §141",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BörseG §154",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ]
+    }
+  ]
+}

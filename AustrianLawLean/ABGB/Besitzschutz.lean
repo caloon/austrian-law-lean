@@ -74,6 +74,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 339 bis 344, 347, 348 ABGB, OGH RS0010300, RS0010318, RS0009026, RS0009032, RS0009031, LG Wien RWZ0000230 | `nur_tatsaechlicher_besitz`, `bauverbot_gdw`, `fortsetzung_bei_sicherheit`, `sicherstellung_braucht_alles`, `lesarten_344_weichen_ab_gdw`, `lesarten_339_weichen_ab`
+
 namespace AustrianLawLean.ABGB.Besitzschutz
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

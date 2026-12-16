@@ -81,6 +81,8 @@ Gewissensfreiheit, ist hier nicht ausgewertet: Das Modell wendet das Schema auf 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 9 EMRK mit dem geschlossenen Zielkatalog des Abs 2 (öffentliche Sicherheit, öffentliche Ordnung, Gesundheit, Moral, Rechte und Freiheiten anderer) als eigener Zieltyp, Schutzbereich „Religion oder Weltanschauung“ als Wertungen mit `offen`, negative Religionsfreiheit nach VfGH B1168/2012 | `art9_ziele`, `jedes_ziel_zulaessig`, `schutzbereich_offen_ergebnis_offen`, `offen_nie_gerechtfertigt`, `ohne_grundlage_verletzt_art9`, `kein_ziel_verletzt`
+
 namespace AustrianLawLean.EMRK.Religionsfreiheit
 
 open Grundlagen.Wertung EMRK.Eingriff

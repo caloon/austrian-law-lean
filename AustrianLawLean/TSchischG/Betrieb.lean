@@ -62,6 +62,8 @@ zu § 5 und § 57 (siehe `TSchischG.Vorbehalt`), keiner zu § 8 oder § 11 (13. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8 Abs 1 und 4, § 11 Abs 2, § 11a Tiroler Schischulgesetz 1995 | `betriebszeit_tage_beispiele`, `gruppe_ueber_fuenfzehn_nie`, `gruppe_kleiner_bleibt_zulaessig`, `ruhen_mitten_in_saison_unzulaessig`, `fortbetrieb_deckt_laufende_saison`, `fortbetrieb_deckt_naechste_saison`
+
 namespace AustrianLawLean.TSchischG.Betrieb
 
 open AustrianLawLean.Grundlagen

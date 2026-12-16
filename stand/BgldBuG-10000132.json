@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000132",
+  "indizes": [
+    "7045 Buschenschank"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldBuG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000132",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020593",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:b35164378beee0c06e5c23ca5c3c428661cb22897efe6bef6e84e4f0a5d75065",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "BgldBuG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000132",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020595",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:5ce0b04e99007e7d7cf1bff8b7d13245d140335986e47468a6cd878f42fcfde3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "BgldBuG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000132",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG12002295",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:75da6e77fef552cc388214a0d327184b8a5f963f1dd0ce7ee0c788ea68966867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    }
+  ]
+}

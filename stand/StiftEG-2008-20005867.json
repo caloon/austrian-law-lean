@@ -1,0 +1,100 @@
+{
+  "gesetzesnummer": "20005867",
+  "indizes": [
+    "32/03 Steuern vom Vermögen"
+  ],
+  "normen": [
+    {
+      "kurz": "StiftEG 2008",
+      "gesetzesnummer": "20005867",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40195859",
+      "hash": "sha256:821c9a864c46dbc5581ec244c6450e20533a3724468b8b849ab8b9928e9c80ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/StiftEG/Eingangssteuer.lean",
+        "AustrianLawLean/StiftEG/Fassungen.lean"
+      ],
+      "notiz": "Abs 1, 2, 3 Satz 1, 5 Satz 1, 6",
+      "historisch": [
+        "NOR40099503"
+      ]
+    },
+    {
+      "kurz": "StiftEG 2008",
+      "gesetzesnummer": "20005867",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40269910",
+      "hash": "sha256:18caa4708ce272eb1d031317aa33fd78f575dc126abaf699ced514710feab0ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/StiftEG/Eingangssteuer.lean",
+        "AustrianLawLean/StiftEG/Fassungen.lean"
+      ],
+      "notiz": "Abs 1 (Fassung ab 1. 1. 2026); Abs 2 aufgehoben",
+      "historisch": [
+        "NOR40099504",
+        "NOR40105886",
+        "NOR40133328",
+        "NOR40148819",
+        "NOR40217982"
+      ]
+    },
+    {
+      "kurz": "StiftEG 2008",
+      "gesetzesnummer": "20005867",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40133329",
+      "hash": "sha256:75ddca4d5399b23f83f5fc5ecce62adac036b138c2d746a019ae397535242ec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "StiftEG 2008",
+      "gesetzesnummer": "20005867",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40269911",
+      "hash": "sha256:24884e1e33dd1946eecfc4797105da4bdf87efcbb81db2b4985b36ecee56f96e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StiftEG/Eingangssteuer.lean",
+        "AustrianLawLean/StiftEG/Fassungen.lean"
+      ],
+      "notiz": "nur Z 1 und 2 zitiert; Z 10 (Fassung 2026) erwähnt",
+      "historisch": [
+        "NOR40099507"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StiftEG 2008 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StiftEG 2008 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StiftEG/Fassungen.lean"
+      ]
+    }
+  ]
+}

@@ -53,6 +53,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt: Die gelesenen Rechts
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 148–150 ABGB, OGH RS0132348, RS0131464, RS0122992 | `zeitraum148_grenzen`, `feststellungMoeglich148_gdw`, `pflicht149_gdw`, `wirkung150_gdw`
+
 namespace AustrianLawLean.ABGB.VaterschaftFeststellung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

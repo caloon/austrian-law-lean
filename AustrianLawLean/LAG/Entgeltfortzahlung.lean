@@ -92,6 +92,8 @@ modelliert).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 23 bis 26, 28 LAG (Entgeltfortzahlung bei Krankheit, Unfall, persönlicher Verhinderung) | `anspruch_nimmt_nicht_zu`, `volleWochenKrankheit_monoton`, `halb_hoechstens_ein_cent_unter_haelfte`, `beendigung_ausgaenge`, `katalog_ist_nicht_abschliessend`
+
 namespace AustrianLawLean.LAG.Entgeltfortzahlung
 
 open EFZG.Krankenstand (Ursache Krankenstand Anspruch Beendigung Fortzahlung)

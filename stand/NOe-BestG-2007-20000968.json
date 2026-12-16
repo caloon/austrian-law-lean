@@ -1,0 +1,40 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000968",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40014719",
+      "hash": "sha256:52eea38f1ff2d038554e6bbb540de191eb37c7118909ad2c4ed59f7ec0d08b49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Totenbeschau binnen 24 Stunden nach Erhalt der Todesfallanzeige (gültig ab 7. 7. 2015)"
+    },
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40014724",
+      "hash": "sha256:572bfeff2f65254e2b78c3bc984267c610d040ee02bdb6d6542848c8a650aaec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean"
+      ],
+      "notiz": "Abs 1 und 2: Bestattungsfrist vier bzw. zehn Tage nach Todesbescheinigung, Aufschub über zehn Tage (gültig ab 7. 7. 2015)"
+    }
+  ]
+}

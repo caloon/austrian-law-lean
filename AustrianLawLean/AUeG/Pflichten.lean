@@ -87,6 +87,8 @@ Abfrage `ris.py judikatur "AÜG §6" --gericht Justiz` am 4. Dezember 2026 (6 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 12 AÜG, OGH RS0119354 | `ueberlasser_beendet_nur_bei_wissen_und_aufforderung`, `z9_nur_bei_auswaertsarbeit`, `ende_mitteilung_nur_ab_drei_monaten`
+
 namespace AustrianLawLean.AUeG.Pflichten
 
 /-- Wer in welcher Rolle Arbeitgeber ist. -/

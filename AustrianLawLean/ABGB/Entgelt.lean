@@ -46,6 +46,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §917"` (13 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 917, 917a, 938 ABGB, OGH RS0018072, RS0038155, RS0018052 | `unterlassung_wie_handlung`, `ueber_hoechst_gekappt`, `unter_mindest_aufgefuellt`, `lesarten_schenkung_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Entgelt
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

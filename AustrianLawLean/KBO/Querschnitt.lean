@@ -58,6 +58,8 @@ Treffer unter diesen Kurzbezeichnungen. Es wird keine Rechtsprechung übernommen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7 K-BO 1996 | `gartenhaus_randfaelle`, `zweiter_carport_bewilligung`, `nie_frei`, `einfriedung_sockel_ueber_50`
+
 namespace AustrianLawLean.KBO
 
 open Grundlagen.Bauen

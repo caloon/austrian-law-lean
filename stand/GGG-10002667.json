@@ -1,0 +1,182 @@
+{
+  "gesetzesnummer": "10002667",
+  "indizes": [
+    "27/03 Gerichts- und Justizverwaltungsgebühren"
+  ],
+  "normen": [
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40232522",
+      "hash": "sha256:f76ccad5ff1f11fd741f58cc87e63d5995869adc2c93f0002355942b3efc201b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 26; Abs 1, 3 Z 1 und 5 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40243698",
+      "hash": "sha256:b8e11987af74722f9009bf51561818a19b028be35005ffc693886b8d1bd18609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
+      ],
+      "notiz": "Art 1 § 26a; nur Abs 1 Z 1 zitiert",
+      "historisch": [
+        "NOR40214122"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40280379",
+      "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31; NOR40280380 ab 2034-01-01 (BGBl. Nr. 501/1984 idF BGBl. I Nr. 62/2026): nur Anmerkung 5 zur Tarifpost 1 (Abwehr von Störungen durch Kraftfahrzeuge, 70 Euro) entfällt, sonst im Satzvergleich unverändert; die Anmerkung 5 ist im Modell nicht modelliert, Modell unverändert",
+      "bekannt": [
+        "NOR40280380"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279819",
+      "dateien": [
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean",
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 2; nur Z 1 lit a zitiert",
+      "historisch": [
+        "NOR40237152"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40279822",
+      "hash": "sha256:7b14fa358e1e2b1b92ecea972d3e0c2d28ee325ef7c7e2ae31b9586b45791026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 18; Abs 1 und Abs 2 Z 2 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40177049",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 6; Abs 2 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40279824",
+      "hash": "sha256:a274c60e5789ed26a9990be3e39a2b73ed137b8c4fed617071a489034698a3fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 31a; Abs 2 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40279825",
+      "hash": "sha256:2be658ecace80558701e30d1ca26c95e8219c5f71d31d08c5cdfbd3f92571f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
+      ],
+      "notiz": "Z 74 zitiert (Übergangsrecht ZVN 2022)"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40173177",
+      "hash": "sha256:f8f48c0736078d8cb5b521c28ae0d1069898142cf071e4c5830738b4f9d9c781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GGG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GGG §26a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GGG §24 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ],
+      "notiz": "RS0135467 (OGH 2 Ob 67/25d, 3. 6. 2025): analoge Anwendung des § 24 Abs 2 GGG auf den Regress von Gerichtskommissionsgebühren"
+    },
+    {
+      "gesichtet": [
+        "JWR_2019160163_20191009L02@2026-12-14"
+      ],
+      "norm": "GGG 1984 §26 Abs3 Z2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ],
+      "notiz": "1 Treffer: VwGH 9. 10. 2019, Ra 2019/16/0163 (ECLI:AT:VWGH:2019:RA2019160163.L03; Bewertung des Bauzinses nach § 15 Abs 1 BewG 1955 mit dem 18-fachen statt § 17 BauRG)"
+    }
+  ]
+}

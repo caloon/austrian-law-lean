@@ -51,6 +51,8 @@ in der Praxis stimmt aber nur mit `zweiAlternativen` überein. Die Frage ist dah
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1468 ABGB (dreißigjährige Ersitzung), § 1470, § 1472 ABGB, OGH 8 Ob 645/93, RS0045838, RS0009874 | `lesarten_weichen_ab_gdw`, `buecherImmer_enger`, `zweiAlternativen_wie_1470`, `buecherImmer_weicht_von_1470_ab`
+
 namespace AustrianLawLean.ABGB.ErsitzungDreissigJahre
 
 /-! ## Die Lage und die zwei Lesarten -/

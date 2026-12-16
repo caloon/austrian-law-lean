@@ -37,6 +37,8 @@ Abfrage am 15. 12. 2026, Justiz, `ris.py judikatur "ABGB §1173" --text --anzahl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1173 ABGB | `ohne_bestimmung_eine_auflage`, `weitere_auflage_grenze`, `ohne_schadloshaltung_unzulaessig`
+
 namespace AustrianLawLean.ABGB.Verlagsvertrag
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "20010012",
+  "indizes": [
+    "98/03 Wohnbaufinanzierung"
+  ],
+  "normen": [
+    {
+      "kurz": "WFBG 2018",
+      "gesetzesnummer": "20010012",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40198320",
+      "hash": "sha256:297f807c6751bb9e86711e2f2a322d80701c74255625fb784f2d3a038839e237",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "notiz": "Abgabepflichtige; ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "WFBG 2018",
+      "gesetzesnummer": "20010012",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218260",
+      "hash": "sha256:f57d29f11a25ee8cce9d7f6adf60a0cdf8d60f5004cc750d1851a5c633c9eae1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "notiz": "Bemessungsgrundlage und Tarifvorbehalt; ab 2027 gleichlautend"
+    }
+  ]
+}

@@ -61,6 +61,8 @@ typischen Kosten einer Familie.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: die Abgaben einer Wiener Mieterfamilie mit Pkw, Hund und Urlaub im Jahr 2026 (berechenbare Posten 6.690,01 Euro, je nach Lesart 5.642,71 bis 6.690,01 Euro) und im Jahr 2027 (Lohnsteuer, Elektrizitätsabgabe, Mineralölsteuer, Vignette ohne Preis); erfundene Zahlen | `summe_bekannt_2026`, `lesarten_familie`, `luecken_familie`, `abgaben_2026_2027`, `lohnsteuer_2026_2027`
+
 namespace AustrianLawLean.Faelle.Abgabenjahr
 
 open AustrianLawLean.Abgaben.Lebenslage AustrianLawLean.Grundlagen AustrianLawLean

@@ -80,6 +80,8 @@ Die übrigen Rechtssätze zu §§ 126, 145 und 153 betreffen Amtshaftung, die le
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 126, 144, 145, 153, 154 StVG (gelockerter Vollzug, Freigang, Ausgänge im Monat, Entlassungsvollzug, Entlassungsvorbereitung, Entzug), OGH RS0104353 | `lebenslang_nie_gelockert`, `freigang_ohne_zustimmung_nie`, `ausgaenge_im_monat_bis_vier`, `massgebend_nie_nach_strafende`, `entzug_wegen_ablehnung_unzulaessig`
+
 namespace AustrianLawLean.StVG.Vollzugsformen
 
 open AustrianLawLean.AVG.Fristen

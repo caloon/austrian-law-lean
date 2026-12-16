@@ -1,0 +1,23 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000429",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. LAO 1990",
+      "land": "Wien",
+      "gesetzesnummer": "20000429",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LWI40007710",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 1: Feiertage nach dem Feiertagsruhegesetz 1957, kein sonstiger Landesfeiertag; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

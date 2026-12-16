@@ -1,0 +1,167 @@
+{
+  "gesetzesnummer": "10011040",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12141020",
+      "hash": "sha256:c559a55fe9b230cf283801e6708c1a532cdf2ef09835af574a848f81280440e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Gesundheit.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40203911",
+      "hash": "sha256:2b8bfa11b87be4e9b2f7fb4f82ca5b4462eb0c918e20e21bf47d861cd7c5be55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Gesundheit.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40244887",
+      "hash": "sha256:f32afc3643b3ebd26d6983132834e5734ae2288d5364f413761d96c9d0938cf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Gesundheit.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 bis 3, Abs 2a, Abs 2b zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40180743",
+      "hash": "sha256:2dab09a6668f43fc26003e43190ed8b3e8c9d0484f9e361ed0183a134ca07a05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40176833",
+      "hash": "sha256:2d3cc814af68a6e4c54d5df638b4a99858aab349c8a49ad7c72360bbc40cb2ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40093185",
+      "hash": "sha256:a0e965c5146af0c9dde6fa350764d9260b28c7f7868ac9b0246d117a297dfa6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "28b",
+      "dokumentnummer": "NOR40176834",
+      "hash": "sha256:4ce5eeedcf6bcab2d7fb54bb0b78adb82e04867b15b9c550987033d8add34b1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40180744",
+      "hash": "sha256:13068f6fab10a0fac62f31e35d944763609cea3c79a8f608caa1b79ca1187c3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1, 2, 3 Z 2, 4, 6, 8 Satz 4 und 5 zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40093196",
+      "hash": "sha256:f3f91053d5a74574acea86eb1c6642144afd1dbeb05e4261c32de752a5160d66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40173757",
+      "hash": "sha256:a403bc90886c859d69d8ea2669f70ddf99596bd46277741e43616f2835c0e3bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SMG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SMG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean"
+      ]
+    }
+  ]
+}

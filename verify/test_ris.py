@@ -130,9 +130,8 @@ class TestRisTools(unittest.TestCase):
         self.assertEqual(alle[3]["betrifft"], ["EStG 1988"])
 
     def test_stand_json_konsistent(self):
-        pfad = os.path.join(ROOT, "stand.json")
-        with open(pfad, encoding="utf-8") as f:
-            cfg = json.load(f)
+        import stand_daten
+        cfg = stand_daten.laden(ROOT)
 
         self.assertIn("stand", cfg)
         self.assertIn("normen", cfg)
@@ -400,6 +399,66 @@ class TestRisTools(unittest.TestCase):
             tmp.close()
         self.addCleanup(lambda p=tmp.name: os.path.exists(p) and os.unlink(p))
         return tmp.name
+
+    def _pruefe_stand_neubelegung(self, norm: dict, *fassungen,
+                                 speichern: bool = False) -> tuple[str, list]:
+        pfad = self._stand_datei({
+            "stand": "2026-06-01", "normen": [norm], "judikatur": [], "offen": [],
+        })
+        ausgabe = io.StringIO()
+        with mock.patch.object(ris, "fassung", side_effect=fassungen), \
+                contextlib.redirect_stdout(ausgabe):
+            args = ["stand", "--datei", pfad]
+            if speichern:
+                args.append("--speichern")
+            self.assertEqual(ris.main(args), 0)
+        with open(pfad, encoding="utf-8") as f:
+            return ausgabe.getvalue(), json.load(f)["offen"]
+
+    def test_stand_nummer_nach_aufhebung_nur_hinweis(self):
+        norm = _norm("ABGB", "§", "184", gesetzesnummer="10001622",
+                     dokumentnummer="NOR12017905", ausser_kraft="2013-01-31")
+        neu = {"nor": "NOR40146796", "ab": "2013-02-01", "bis": "9999-01-01",
+               "kundmachung": "BGBl. I Nr. 15/2013"}
+        ausgabe, offen = self._pruefe_stand_neubelegung(norm, neu, speichern=True)
+        self.assertIn("[INFO] Mögliche Neubelegung", ausgabe)
+        self.assertIn("NOR40146796 ab 2013-02-01", ausgabe)
+        self.assertIn("0 offen.", ausgabe)
+        self.assertEqual(offen, [])
+
+    def test_stand_nummer_neubelegung_bei_angekuendigter_fassung(self):
+        norm = _norm("G", "§", "1", ausser_kraft="2090-01-01")
+        alt = {"nor": norm["dokumentnummer"], "ab": "2000-01-01", "bis": "2090-01-01",
+               "kundmachung": ""}
+        neu = {"nor": "NOR40000002", "ab": "2090-01-02", "bis": "9999-01-01",
+               "kundmachung": ""}
+        ausgabe, _ = self._pruefe_stand_neubelegung(norm, alt, neu)
+        self.assertIn("[INFO] Mögliche Neubelegung", ausgabe)
+        self.assertNotIn("angekündigte Fassung", ausgabe)
+        self.assertIn("0 offen.", ausgabe)
+
+    def test_stand_gewoehnliche_fassung_bleibt_offen(self):
+        neu = {"nor": "NOR40000003", "ab": "2024-01-01", "bis": "9999-01-01",
+               "kundmachung": ""}
+        for zusatz, beginn in (({}, "2024-01-01"),
+                               ({"ausser_kraft": "2024-01-01"}, "2024-01-01"),
+                               ({"ausser_kraft": "2024-01-01"}, None),
+                               ({"ausser_kraft": "2013-01-31", "bekannt": ["NOR40146796"]},
+                                "2024-01-01")):
+            with self.subTest(zusatz=zusatz, beginn=beginn):
+                norm = _norm("G", "§", "1", **zusatz)
+                ausgabe, offen = self._pruefe_stand_neubelegung(
+                    norm, {**neu, "ab": beginn}, speichern=True)
+                self.assertIn("neue geltende Fassung", ausgabe)
+                self.assertNotIn("Mögliche Neubelegung", ausgabe)
+                self.assertEqual(len(offen), 1)
+
+    def test_stand_bekannte_aufhebung_ohne_nachfolger(self):
+        norm = _norm("G", "§", "1", ausser_kraft="2090-01-01")
+        alt = {"nor": norm["dokumentnummer"], "ab": "2000-01-01", "bis": "2090-01-01",
+               "kundmachung": ""}
+        ausgabe, _ = self._pruefe_stand_neubelegung(norm, alt, None)
+        self.assertIn("0 offen.", ausgabe)
 
     def test_stand_norm_filter_und_multi_gz_ecli(self):
         pfad = self._stand_datei(self._beispiel_stand_cfg())
@@ -1013,8 +1072,8 @@ class TestHashGate(unittest.TestCase):
         self.assertIn("gehören zusammen", fehler[0])
 
     def test_stand_json_im_repo_besteht_das_gate(self):
-        with open(os.path.join(ROOT, "stand.json"), encoding="utf-8") as f:
-            normen = json.load(f)["normen"]
+        import stand_daten
+        normen = stand_daten.laden(ROOT)["normen"]
         fehler, ohne = hash_gate.pruefe(normen, "9999-12-31")
         self.assertEqual(fehler, [])
         with open(hash_gate.BESTAND, encoding="utf-8") as f:
@@ -1085,6 +1144,87 @@ class TestGleichBezeichnet(unittest.TestCase):
         self.assertIs(ris._bevorzugt(tr, {"NOR10000002"}), tr[1])
         self.assertIs(ris._bevorzugt(tr, None), tr[0])
         self.assertIs(ris._bevorzugt(tr, {"NOR99"}), tr[0])
+
+    def test_indizes_aus_doc(self):
+        bund = {"Data": {"Metadaten": {"Bundesrecht": {"BrKons": {"Indizes": {"item": "20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"}}}}}}
+        self.assertEqual(ris.indizes_aus_doc(bund), ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"])
+        wien = {"Data": {"Metadaten": {"Landesrecht": {"LrKons": {"Indizes": {"item": ["10 Bau", "10/10 Baurecht", "10 Bau"]}}}}}}
+        self.assertEqual(ris.indizes_aus_doc(wien), ["10 Bau", "10/10 Baurecht"])
+        leer = {"Data": {"Metadaten": {"Bundesrecht": {"BrKons": {}}}}}
+        self.assertEqual(ris.indizes_aus_doc(leer), [])
+
+
+class TestIndizesBefehl(unittest.TestCase):
+    """`ris.py indizes`: höfliche Mindestpause, Speichern auch bei Abbruch, Ergänzen neuer Gesetze ohne Netz (Issue #1122)."""
+
+    def setUp(self):
+        import shutil
+        import stand_daten
+        self.stand_daten = stand_daten
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        norm = lambda kurz, nr, nor: {"kurz": kurz, "gesetzesnummer": nr, "art": "§", "nummer": "1", "dokumentnummer": nor,
+                                       "dateien": ["A.lean"]}
+        stand_daten.speichern({"stand": "2026-12-01", "normen": [norm("ABGB", "10001622", "NOR1"),
+                                                                 norm("ZZZ", "20009999", "NOR2")]}, self.tmp + "/stand")
+        self.pfad = self.tmp + "/stand"
+
+    def _lauf(self, abfrage, **kw):
+        with mock.patch.object(ris, "indizes_abfragen", abfrage), contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            return ris.indizes_befehl(self.pfad, True, **kw)
+
+    def test_mindestpause_eine_sekunde(self):
+        gesehen = []
+        alt = ris.PAUSE_SEKUNDEN
+
+        def abfrage(nr, land=None):
+            gesehen.append(ris.PAUSE_SEKUNDEN)
+            return ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]
+        self.assertEqual(self._lauf(abfrage, pause=0.1), 0)
+        self.assertEqual(gesehen, [ris.hoeflich.STANDARD_PAUSE] * 2)
+        self.assertGreaterEqual(min(gesehen), 1.0)
+        self.assertEqual(ris.PAUSE_SEKUNDEN, alt)   # danach wieder der alte Wert
+        self.assertEqual(self.stand_daten.ohne_indizes(self.tmp), [])
+        self._lauf(abfrage, pause=2.5, alle=True)
+        self.assertEqual(gesehen[-1], 2.5)           # eine längere Pause bleibt, wie angegeben
+
+    def test_abbruch_speichert_gesammeltes(self):
+        def abfrage(nr, land=None):
+            if nr == "20009999":
+                raise SystemExit("RIS-Fehler: Abbruch")   # wie `ris.abfrage`; Strg-C (KeyboardInterrupt) verhält sich gleich
+            return ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"]
+        with self.assertRaises(SystemExit):
+            self._lauf(abfrage)
+        self.assertEqual(self.stand_daten.indizes(self.pfad)[(None, "10001622")], ["20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"])
+        self.assertIsNone(self.stand_daten.indizes(self.pfad)[(None, "20009999")])   # noch offen, nicht verloren gegangen
+        self.assertEqual(ris.PAUSE_SEKUNDEN, ris.hoeflich.STANDARD_PAUSE)
+
+        def strg_c(nr, land=None):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self._lauf(strg_c)
+        self.assertEqual(self.stand_daten.ohne_indizes(self.tmp), ["ZZZ-20009999.json"])
+
+    def test_ergaenzen_ohne_netz_nur_hinweis(self):
+        err = io.StringIO()
+        with mock.patch.object(ris, "indizes_abfragen", side_effect=OSError("kein Netz")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            self.assertFalse(ris.indizes_ergaenzen(self.pfad))   # kein Abbruch, kein Traceback
+        self.assertIn("ohne `indizes`", err.getvalue())
+        self.assertEqual(len(self.stand_daten.ohne_indizes(self.tmp)), 2)
+        with mock.patch.object(ris, "indizes_befehl", side_effect=SystemExit("RIS-Fehler")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertFalse(ris.indizes_ergaenzen(self.pfad))
+        # mit Netz: nur die Gesetze ohne Feld werden abgefragt
+        self.stand_daten.setze_indizes({(None, "10001622"): ["20/01 ABGB"]}, self.pfad)
+        aufrufe = []
+        with mock.patch.object(ris, "indizes_abfragen", lambda nr, land=None: aufrufe.append(nr) or []), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertTrue(ris.indizes_ergaenzen(self.pfad))
+            self.assertTrue(ris.indizes_ergaenzen(self.pfad))   # nichts mehr offen: keine Abfrage
+        self.assertEqual(aufrufe, ["20009999"])
+        self.assertEqual(self.stand_daten.indizes(self.pfad)[(None, "20009999")], [])   # [] = „ohne Index“
 
 
 if __name__ == "__main__":

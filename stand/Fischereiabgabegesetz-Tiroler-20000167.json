@@ -1,0 +1,38 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000167",
+  "indizes": [
+    "6550 Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Fischereiabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40004819",
+      "hash": "sha256:e1a74b37bd7602711c368936cd1d3567462629eceac29cd01a5f09fd67b94321",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Fischereiabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40035575",
+      "hash": "sha256:823e71c1eacd57d5d3d9db16699e596cc07f9bff3b12aaac577842be1162d5cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001447",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. NAG-Betragsverordnung",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40027625",
+      "hash": "sha256:495ae0b177f0a55780c249295a94ca3ce0a29567d3ca0c2e1eb44f492594efe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Höchstbeträge 1,95 und 2,65 Euro; Verhältnis zum Gesetz ungeklärt"
+    }
+  ]
+}

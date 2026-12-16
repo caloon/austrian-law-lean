@@ -1,0 +1,334 @@
+{
+  "gesetzesnummer": "20010533",
+  "indizes": [
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40210736",
+      "hash": "sha256:9923d5b9ec6054547f4f3c253bc1d85f2945774381cf7bf0db5f2642672abb30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Mindestbeitrag 297,43 Euro, Zuschlag 29,73 Euro je vollem Prozentpunkt über 10 %, Anpassung (Betrag von 2020, Faktoren Parameter)",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40210737",
+      "hash": "sha256:79a8bdda6f7ae395edbef7a98ebeff5c23eb95f2c85745815734fe85ab58a5b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Abs 2: Fremdleistung, Minderung der Beitragsgrundlage 75 % (Unternehmen nach § 5 Abs 3)",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40210738",
+      "hash": "sha256:d45f86a68bf49c4ef5e128003958d7b3f356aca576a4b0b6f6ac397d169e27e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Solidaritätsbeitrag höchstens 2,3 %, nicht unter den Mindestbetrag der Berufsunfähigkeitspension",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40210749",
+      "hash": "sha256:3f2ec5870a5dd945492961994541787658dc14769e3e8704247c67f7e1ca2990",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Anpassungsfaktor (nur Faktor auf drei Dezimalen als Parameter; Faktoren selbst nicht im RIS)",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40210751",
+      "hash": "sha256:c308a8a88020fd6f6800c638ba8aec6eebfc25fc9185c126268f9fcb774adb45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Anpassung fester Beträge: Vervielfachung des Vorjahresbetrags, Rundung auf Cent",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40210769",
+      "hash": "sha256:d7d4098ff87f545af0e746febf7d8e8ce77a4d8d1478f5e08e494c0250b8d802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Stichtag: der Monatserste (Abs 2)",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40210778",
+      "hash": "sha256:45be04b52dcbe218ba6613502c231bd2cd744cf5e98168c9b788685aa3de4b9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Berufsunfähigkeitspension: Grundbetrag 1 028,74 Euro, Steigerungsbetrag 3,11 Euro, höchstens 540 Monate, Zusatzpension 16 % mit Stufen, Dienstunfall, Mindestbetrag 2 955,17 Euro",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40239100",
+      "hash": "sha256:ca10a9df81fdb5e716055f59e8c4faebc9cdec45eab378d857b2716b8945a190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Alterspension: Regelpensionsalter 70 für Stichtage nach dem 1. September 2027; Lücke am 1. September 2027; Staffel davor nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40210782",
+      "hash": "sha256:bd340c275dfe8aeddd5145e37e73478f3d59194d1168be5d741dc2e8ca41125d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Vorzeitige Alterspension ab 65",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40210783",
+      "bekannt": [
+        "NOR40278439"
+      ],
+      "notiz": "Alterspension, Ausmaß: Fassung bis 31. Dezember 2026 (BU-Pension samt Mindestbetrag, mit Abschlägen)",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40210784",
+      "hash": "sha256:16771140afc8bbbff3d7d0897d04ba0e04790eb53299915197e46fcd1e1ca035",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Pensionsabschläge 0,40 % je Monat, höchstens 24,00 %, bei Berufsunfähigkeitspension unter 65 höchstens 14,40 %",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40278440",
+      "hash": "sha256:7fbace82e635880e3277726272cb450005c6e28470da5fa4547b303a5628a432",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Schlussbestimmung zu BGBl. I Nr. 50/2026: § 57 Abs 1 und 2 neu ab 1. Jänner 2027 (nur Inkrafttreten, keine Übergangsregel)",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40210786",
+      "hash": "sha256:b19f78690db07ea56571a24749e6b0357c981f9b7905d7851fb57c212f3029b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Nur zitiert (Witwen(Witwer)pension: § 62 Abs 1 Z 1 verweist auf § 60 Abs 1 Z 1); Anspruchsvoraussetzungen nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40210788",
+      "hash": "sha256:846cf63dcbd8a79d0967a7b23363872ee1670959dcea1b95d1a86d809e887773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Witwen(Witwer)pension 60 %/50 %, Dienstunfall +360 Monate, Höchstausmaß 80 %, Mindestbetrag 2 045,87 Euro, Abs 6 Voraussetzungen",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40210790",
+      "hash": "sha256:9f12ec9b84a9f3d3aa9bb2fc63eaf64b065002ad864c910aabce808c6e4f06d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Nur zitiert (Kinder im Sinne des § 64 Abs 2 für §§ 67 und 68); Kindeseigenschaft nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40239101",
+      "hash": "sha256:1c4c11da44d379a50ea829b19a73d021d7d36f3f40b77def13721944bec12c6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Waisenpension 15 % einfach, 30 % doppelt verwaist, Mindestbeträge 795,75 und 1 591,22 Euro",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40210793",
+      "hash": "sha256:9a21d9df3b14b5828b0d210e0411a38f6ff42576ab3b20339a87b4988b861b5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Bestattungskostenbeitrag: Neunfaches beziehungsweise Viereinhalbfaches des Grundbetrags, bis zur Höhe der Kosten, Rest an Witwe, Kinder, Anstalt",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40210794",
+      "hash": "sha256:f3285b01d1c62902702cd2c3750d7e4bff10763aa8b69acce7f7153e51ead95e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "notiz": "Kinderzuschuss 10 % der Pension, mindestens 431,86 Euro",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NVG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "12 Treffer, alle zum NVG 1972 (RIS „NVG 1972 §10“), nicht zum NVG 2020; nicht verwendet. Justiz 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "2 Treffer (85/08/0126), beide zum NVG 1972; nicht verwendet. Justiz 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 23)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 23)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 55, 56, 57, 58)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 55, 56, 57, 58)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 65, 67, 68)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 65, 67, 68)"
+    }
+  ]
+}

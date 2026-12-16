@@ -1,0 +1,61 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000656",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. ParkGebG",
+      "gesetzesnummer": "10000656",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40006950",
+      "hash": "sha256:95cb5beaee92fd86f55318656dc9f01215f2e13a970ade702716b5bed10f1118",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ParkGebG",
+      "gesetzesnummer": "10000656",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40006951",
+      "hash": "sha256:d5d5e1143bb87a74373c972f97e16b970f8c17b80ae3e7629a8ed8d618e6a1da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ParkGebG",
+      "gesetzesnummer": "10000656",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40025911",
+      "hash": "sha256:1bc25bc3297971d8ecce15e8ca405f2e5fb1e93a1f28b2ff51bfb29bddded6fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Sbg. ParkGebG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ]
+    }
+  ]
+}

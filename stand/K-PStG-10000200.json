@@ -1,0 +1,52 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000200",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-PStG",
+      "gesetzesnummer": "10000200",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40009848",
+      "hash": "sha256:71c9a5e4669021af77367718f11242ff81525fb2355dd584bf5788b14325c5dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-PStG",
+      "gesetzesnummer": "10000200",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009851",
+      "hash": "sha256:179ccb2fc0b7b09e1326e4421329b44c265ca9d497460305aa28e19fa01e78a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "0,90 Euro je halbe Stunde gilt für die Parkgebühr außerhalb von Kurzparkzonen"
+    },
+    {
+      "kurz": "K-PStG",
+      "gesetzesnummer": "10000200",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40020055",
+      "hash": "sha256:3126ab436b9eae2103c739143fe27509ed79c005ddcbf842a615b7b4c5a2edef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

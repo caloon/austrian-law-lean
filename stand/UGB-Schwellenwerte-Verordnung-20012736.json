@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20012736",
+  "indizes": [
+    "21/01 Handelsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "UGB-Schwellenwerte-Verordnung",
+      "gesetzesnummer": "20012736",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40266328",
+      "hash": "sha256:95a15bd11ad50ad085072d8723f8a7a0192a3167ad27f4b9e69c9696f6fb318e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
+      ],
+      "notiz": "BGBl. II Nr. 318/2024, nur § 1"
+    }
+  ]
+}

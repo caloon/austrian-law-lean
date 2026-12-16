@@ -48,6 +48,8 @@ Abgefragt (8. 12. 2026): beim VwGH die Volltextsuche nach dem Anliegerleistungsg
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Salzburger Anliegerleistungen, Anliegerleistungsgesetz §§ 1 bis 15 (Ergänzung zu GemeindeAbg/Aufschliessung): Hauptkanal mit Längenausdehnung des Bauplatzes (Staffel 1.200, 2.000, 3.600 m²), Zuschlag nach Höhe oder Geschossen, 60 v.H. bei Schmutzwasserkanal, landwirtschaftliche Ausnahme, nur Stadt Salzburg (§ 15 Abs 1); Beleuchtung und Gehsteig über sbgAnliegerbeitrag; VwGH-Rechtssätze zu Gehsteig, Bauplatz, Grünland | `laenge_beispiele`, `laenge_ueber_2000_monoton`, `zuschlag_stufen`, `hauptkanal_stadt_salzburg`, `kanal_nur_stadt_salzburg`, `kein_bauplatz`, `kanal_ohne_niederschlag`, `vorlaeufig_landwirtschaft`, `nachtrag_beispiel`, `hauptkanal_preis_monoton`, `gehsteig_anteile`, `einseitig_hoechstens_haelfte`
+
 namespace AustrianLawLean.GemeindeAbg.Anliegerleistungen
 
 open Aufschliessung (isqrt sbgAnliegerbeitrag)

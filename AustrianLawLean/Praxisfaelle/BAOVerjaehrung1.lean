@@ -68,6 +68,8 @@ Vorinstanzen nicht verjährt. Das Modell kommt zum selben Ergebnis (`festsetzung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 2: VwGH Ra 2026/15/0023, Rechtssatz L02 (Registereinsicht als Verlängerungshandlung, § 209 Abs 1 BAO) | `bescheid_wie_entschieden`, `gegenstueck_ohne_amtshandlung_2023`
+
 namespace AustrianLawLean.Praxisfaelle.BAOVerjaehrung1
 
 open AustrianLawLean.AVG.Fristen

@@ -1,0 +1,176 @@
+{
+  "gesetzesnummer": "20009242",
+  "indizes": [
+    "22/03 Außerstreitverfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40173782",
+      "hash": "sha256:345515975b798a0a1b5ff431fd586a38b93af27a3ae016ede3cb58880de5a6f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Anwendungsbereich.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40173783",
+      "hash": "sha256:0959c05e62816848a92b776c8c0381fa40cba00213afadb94f1c3640634f8316",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40173785",
+      "hash": "sha256:b232f855183c23c6e729e77ef19452d5cc9460aa1c5ecd008f4e613607763a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Anwendungsbereich.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40173787",
+      "hash": "sha256:b8cd351aa4371eaacbf51ce23c152c863124c3b3a91940631d524da8a1172730",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40173795",
+      "hash": "sha256:42ae27acd7efd8ff3c411f1a2bf54f566b6b8a4f684d6102d2d6bf62cf299d6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40173797",
+      "hash": "sha256:80ab9676886c6b26bc63ff4e4c48732b3399fd610ca07c69373abc26cf3b206a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40173799",
+      "hash": "sha256:e04fa7e4bb1e3b33cb1976712204488bf5971a040fecb96175f9f40d7a9897ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40173800",
+      "hash": "sha256:3f72f7b7688c105f338307c2e12990954787523dffb5c0aeb50b64cee1a69a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40202322",
+      "hash": "sha256:d264dd3206df2ab103bc1e2a023f24f8086ba484d4c469801b4b73c2fafeb593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40173793",
+      "hash": "sha256:017602a68e9948fe4a49853a80a3e177166d0ceaa4835c42f05348c65968165b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40173810",
+      "hash": "sha256:09b3d9947d02e340e740c9a2b43c8866a6c21dd685842a1429fccac19c06cf42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40202323",
+      "hash": "sha256:d5aff1d96171ec765cef3b05752c09b984e4c3d6dc02bc5ab493f19edfbaeaf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean",
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    }
+  ]
+}

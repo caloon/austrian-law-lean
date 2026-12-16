@@ -1,0 +1,247 @@
+{
+  "gesetzesnummer": "10003845",
+  "indizes": [
+    "32/03 Steuern vom Vermögen"
+  ],
+  "normen": [
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12042533",
+      "hash": "sha256:a9b06af7b65b43ee3f5a1f8dc7a56f94a58c6567cb096e2a8a159c8f1857326d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40100995",
+      "hash": "sha256:a758eafb7163ad207bc0a12455a99328ebaf99c6053a3538334b7f657c82e8a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ],
+      "notiz": "Z 1 bis 5, 8 bis 10 in Auswahl"
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR12042535",
+      "hash": "sha256:87056a8cd7df221269b4d683c9c0fee358fb662a5a74b84c96ee925247852c2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40118950",
+      "hash": "sha256:e6b73429bffa9e32db401a1f2747aa8ba6c8d5935f4fa2cbf48d0db4655b6e7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40118951",
+      "hash": "sha256:1562907ed12becde655996d92f4885f77688667cb28465d7ae29c86e97a159f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12042538",
+      "hash": "sha256:c1eb37378c1288279e75cc6821737a6c89697ff90d87d9e2d401f2051d62298c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12042541",
+      "hash": "sha256:e2e13b995230d9f37a7f716678f2e88cc308bdc40737a3fd90fb07d2798f03db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12042542",
+      "hash": "sha256:e126036c4b970bd1cf517a85beef0a711e04ecd789e2bd7912f3dc4151908992",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40019018",
+      "hash": "sha256:f3f5b88bedf184a9b4fbb3e8e63d32946b8720f9275ab1620f910e6fbf940620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean",
+        "AustrianLawLean/GrStG/Befreiung.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40019021",
+      "hash": "sha256:c5d2ad960cd6f7e5e7ccc38c99d062f1aa188f7e4ccce02ce0bb8a562100333c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12048895",
+      "hash": "sha256:db2108cb904f0c583128cca5a2f2ebae68564cbd0b799940fb5859afaab24a01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ],
+      "notiz": "nur Abs 3 lit b zitiert"
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40263134",
+      "hash": "sha256:20dafed77f9d90345df7f18d8d3ded80ceeefb4e64b215a4e75c983afb269a79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12042556",
+      "hash": "sha256:f1a99826b9c596e387e3cd81eddd7d12954bf1375ef25b63ea00188151b2955c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40019022",
+      "hash": "sha256:522724c53713fdb4ef4644668386ddff6f15048490828b07387a28d88132a915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12042559",
+      "hash": "sha256:f26100dcf79880709fbc0eae4bd4ade23ca846759b1ccce01a439cb6fb6a0b01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean"
+      ]
+    },
+    {
+      "kurz": "GrStG 1955",
+      "gesetzesnummer": "10003845",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12042560",
+      "hash": "sha256:1702cda3edf9221c1f7d1f25c7849fc714a938f19684784a2d6c326c1ddbd62f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean",
+        "AustrianLawLean/Faelle/Mietshaus.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GrStG 1955 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GrStG/Befreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GrStG 1955 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GrStG/Steuer.lean"
+      ]
+    }
+  ]
+}

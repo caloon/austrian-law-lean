@@ -1,0 +1,87 @@
+{
+  "gesetzesnummer": "20013024",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz",
+    "66/02 Andere Sozialversicherungsgesetze",
+    "66/03 Sonstiges Sozialversicherung"
+  ],
+  "normen": [
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 1",
+      "dokumentnummer": "NOR40272988",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Verordnung, gültig bis 31.12.2026; Aufwertungszahl 1,073 und Höchstbeitragsgrundlage 231 Euro; die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "3 § 1",
+      "dokumentnummer": "NOR40273001",
+      "dateien": [
+        "AustrianLawLean/BPGG/Pflegegeld.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ],
+      "notiz": "Verordnung, gültig bis 31.12.2026; Pflegegeldbeträge 2026; die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 2",
+      "dokumentnummer": "NOR40272989",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ],
+      "notiz": "Verordnung, gültig bis 31.12.2026; feste Beträge § 2 Z 35 bis 41 (§§ 181, 181b ASVG); die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 3",
+      "dokumentnummer": "NOR40272990",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Beträge nach dem GSVG 2026; Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 5",
+      "dokumentnummer": "NOR40272992",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Hundertsätze zur Ermittlung des Versicherungswerts 2026 (BSVG); Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 6",
+      "dokumentnummer": "NOR40272993",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "feste Beträge des BSVG 2026; Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
+      "befristet": "2026-12-31"
+    }
+  ]
+}

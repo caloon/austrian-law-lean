@@ -1,0 +1,931 @@
+{
+  "gesetzesnummer": "10008147",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40242654",
+      "hash": "sha256:07daf4c56fd49e287e55decbb8a4247afdbf1245c54d8c65ad3157d4d711bbfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+      ],
+      "notiz": "Abs 1 Z 1 und Abs 2 Satz 1"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40270819",
+      "hash": "sha256:bc2b24dafcc65fa6ead4832988d1d1e3388d3419d9454c149f11c411a7d03d32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 mit Anm. 1 (Wert der vollen freien Station) zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "293",
+      "dokumentnummer": "NOR40270820",
+      "hash": "sha256:827dc224dca5859177eaf21ce5f2417b8a8b804f3ce20dadba064620554ad0cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/NAG/Voraussetzungen.lean",
+        "AustrianLawLean/StbG/Lebensunterhalt.lean",
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "zitiert: § 293 Abs 1 lit a sublit bb, Abs 1 lit c (Halbwaisen, für § 6 UVG) und Abs 2 (Richtsatz) samt Anmerkung zum Richtsatz 2026",
+      "historisch": [
+        "NOR40190821",
+        "NOR40216121",
+        "NOR40248135"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40269463",
+      "hash": "sha256:09974071b594db29ac44ade6261377c2e51555ef1e90247f7e96d12334798d1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Abs 1: Einbehalt für die Krankenversicherung der Pensionisten, 5,1 Prozent bis 31.5.2025, 6 Prozent seit 1.6.2025",
+      "historisch": [
+        "NOR40216116"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40264322",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ],
+      "bekannt": [
+        "NOR40281281"
+      ],
+      "notiz": "NOR40281281 (ab 2027-04-01, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller von Zeitungen) durch VfGH aufgehoben; die sonstigen Ausnahmen sind im Modell ein Parameter, Abs 2 und 3 wörtlich gleich."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40276428",
+      "hash": "sha256:9785c0190ccff0dc904d2168d684cd12cd4d523732a89991eb9d53028108967c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40250330",
+      "hash": "sha256:f1d2484866b1c62150374062506392b15bc8668f23fa33505a4f4e7b20945d76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40088140",
+      "hash": "sha256:a94dfd005122f6ebeac4d23146205552d5b9915fdc321ce1a9a131c2248f00aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40272322",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+        "AustrianLawLean/Aenderungen.lean"
+      ],
+      "bekannt": [
+        "NOR40279631"
+      ],
+      "notiz": "NOR40279631 (ab 2027-01-01, BGBl. I Nr. 62/2026): nur Abs 1 Z 13 lit b geändert (Notstandshilfe: 92 % und nach einem Jahr 69 % des Wertes nach lit a); Abs 1 Satz 1, Z 1 und Abs 2 (im Modell) wörtlich gleich, Arbeitslose sind nicht modelliert."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12113450",
+      "hash": "sha256:0582e6cca9e9bc64683c604b009a85f1a8cbc7d65f135e74ff5fe9dc775ea79f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40264389",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+      ],
+      "bekannt": [
+        "NOR40279632"
+      ],
+      "notiz": "NOR40279632 (ab 2027-01-01, BGBl. I Nr. 62/2026): § 49 Abs 3 Z 31 ohne Telearbeitspauschale; Abs 1 und 2 (im Modell) wörtlich gleich, Abs 3 nicht modelliert."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40264337",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
+        "AustrianLawLean/Aenderungen.lean"
+      ],
+      "bekannt": [
+        "NOR40280816"
+      ],
+      "notiz": "NOR40280816 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 828 Abs 1 NOR40280818): Abs 7 neu gefasst (Pensionsversicherung zahlt den Beitragsteil der versicherten Person bei aufgeschobener Pension oder Erwerbstätigkeit neben der Pension ab Regelpensionsalter), im Modell als pvTragung2027; Abs 1 und 3 wörtlich gleich."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40248131",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ],
+      "bekannt": [
+        "NOR40279633"
+      ],
+      "notiz": "NOR40279633 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 824 Abs 2 NOR40279637): Abs 3 neu: Höchstbeitragsgrundlage 2027 = 231 Euro mal Aufwertungszahl 2027 plus 5 Euro (2028: plus 1,67 Euro); die Aufwertungszahl 2027 ist am 7.12.2026 nicht kundgemacht, das Modell hat nur die Formel (hbg2027Euro)."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR40043193",
+      "hash": "sha256:ddc4fce27409b06a8a27900747b342ac101c424dda8d84288033981c49a6edae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APG/Pension.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "810",
+      "dokumentnummer": "NOR40269758",
+      "hash": "sha256:1a1089dd373ccc26e3013872741dcbccd15ef8e03cff7cd4ade8917957f9871f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Abs 3 zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "824",
+      "dokumentnummer": "NOR40279637",
+      "hash": "sha256:4816dfb32390652a83da34924d8eba16ed74c6b82c4819aa28bd6e2d924c7026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/Aenderungen.lean"
+      ],
+      "notiz": "Abs 2a zitiert; Abs 2 (Inkrafttreten von § 44 Abs 1 Z 13 lit b, § 49 Abs 3 Z 31, § 108 Abs 3 mit 2027-01-01) zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40276435",
+      "hash": "sha256:c8fc17f76d4e29256aa3f43719aaec6d4ef27a0503a162d6bc844a0e783f5212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40276436",
+      "hash": "sha256:f1edf6de37940f6c328c91fda77970d01e3de758d2831b4a38761e372412313f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40188781",
+      "hash": "sha256:b46d9f5f3ff699d9462b4482316ae49a49b3887b5616ea15480d5bfc21398cc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40206228",
+      "hash": "sha256:2fe8fd11c46ccfcf1db06ee73acbc19add77ddeea361dcbefd3bf58b56383202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40211065",
+      "hash": "sha256:bf09a5631891c7c2a3e82c065c1e23d2d429428ba9dc4e56e14be38c3920d0f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kostenerstattung.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40269464",
+      "hash": "sha256:e9a3cde9f8c23def6f09d8f2649bfd211b56966ce7cc3aef14615e73f149c0ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean",
+        "AustrianLawLean/Fragen/Krankenversicherung.lean"
+      ],
+      "notiz": "Betrag 2026: § 809 Abs 3 (keine Vervielfachung), 7,55 Euro; andere Jahre Parameter"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "809",
+      "dokumentnummer": "NOR40269470",
+      "hash": "sha256:cb20067352a3b20eb302dadef3c1e6c909bb6b34ab3382a9e56c6edd71bee64e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ],
+      "notiz": "Abs 3: Rezeptgebühr 2026 nicht zu vervielfachen"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40264390",
+      "hash": "sha256:e1800affc54ae416ebad88b566c214e9caff9e8df5f78c533a380273ae884011",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40264349",
+      "hash": "sha256:94bf9e9c95251a9c793d50aa76f9b616d4c0c16336cacc03fa2cfeb8fd99aae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40260727",
+      "hash": "sha256:bfe32880a5562fc161d183b9b67a244b0c0888cc7ac8b54bc5c068089d132365",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40190891",
+      "hash": "sha256:fd5a04e056a6da6a4006bb3360bf4acdeb05747d2f81fbbfdf6aa0e91a18bb25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40121022",
+      "hash": "sha256:602186400923d303c82d315050c6d86fe647ba08eff39282ee8874f57a3182af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR12093698",
+      "hash": "sha256:f2f1f8aa2891fca61966b88b191dff7ec7b01b46d050e85faa939d4b9e5dbe01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "333",
+      "dokumentnummer": "NOR12093871",
+      "hash": "sha256:150f8c2f413b617c8c4855f76c39fa9c8d493c9d0d6026fd334471c29f7585e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Dienstgeberhaftung.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40190884",
+      "hash": "sha256:c4cf858f6469daf161af44e4fb9176ff219fe3f09af760349b30ebebd3cbf481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ],
+      "notiz": "Abs 1, 1a, 1b, 3 zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "108f",
+      "dokumentnummer": "NOR40190813",
+      "hash": "sha256:24b259cd8e57b34e514b7bf0a65a8341293a423da5576b153d694559ac9fb54f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "nur als Verweis des § 179 Abs 5 und § 181"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "814",
+      "dokumentnummer": "NOR40275023",
+      "hash": "sha256:23392a688d01339496e8026f04938d04eb541bee18d93bf2dd701489d5c10ffa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 zitiert: Sonderregel der Pensionserhöhung 2026"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40034247",
+      "hash": "sha256:fa90b6274a141ad0e759bdd5e780d78b19ae073a95dfda6fb1499a14c92a572b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR12093667",
+      "hash": "sha256:9cde4608eb620ccc494bc07029ec9b1b6947884fb41092c26a67059d459b08bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Abs 1 (Auszug) und Abs 2"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40188790",
+      "hash": "sha256:f90c410bbbbc241d111a3419cbd5c0b0a8e855a9b1fb3c418aaad6a589bfdf31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Abs 1, 2 (Auszug), 5 zitiert; Abs 6 nur in den Beträgen"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "181b",
+      "dokumentnummer": "NOR40188791",
+      "hash": "sha256:dc1ac045a72a08243d64c9ff5afb8769871d8a3e7e331260951478686a1c9e0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR12093671",
+      "hash": "sha256:4b8d1f5da5bfed87851e2102764fecce9985f252ad117d05fe2a3bd4c30c1125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Satz 1"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40264344",
+      "hash": "sha256:27681279d836f2acc0814d49196f34bf96b44b7d0a2ae4fdd178320497b7e275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Z 3 Satz 1"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40262585",
+      "hash": "sha256:792ff24a3b4693a9640a41debba5a5557fc103983d91b3f53f67173f9f932524",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert; Beträge: BGBl. II Nr. 263/2025 Art 1 § 2 Z 34"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40262586",
+      "hash": "sha256:6cb02778defe622875c3dbb98c4abe049d011a72da6c92cab5fe33f0ea8fc7e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 3 Satz 1"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40190890",
+      "hash": "sha256:7c6f88c8f56012dad8d65b73ae93b372feb9c92751a8685a47802672609e428c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40154278",
+      "hash": "sha256:ab2c6cf61f719a91dc062253f7348754348f1e9dc997372720bc20a408f32bc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 1 Z 2 bis 4"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "828",
+      "dokumentnummer": "NOR40280818",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/Aenderungen.lean"
+      ],
+      "notiz": "Abs 1 zitiert (Inkrafttreten § 51 Abs 7 ab 2027-01-01, BGBl. I Nr. 88/2026)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40276429",
+      "hash": "sha256:ae6545fe95887a5a8b6919183cec8d0ea0b60c134d7fee10b3a2b6ff44fec0c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Z 3 lit a: Teilversicherung der selbständig Erwerbstätigen in der Unfallversicherung; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40264339",
+      "hash": "sha256:0a993ab81df260e64703521a272f8dab10b5c715e2f6f8c52b803df036cfdc3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Z 1: Monatsbetrag der selbständig Erwerbstätigen; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "108a",
+      "dokumentnummer": "NOR40114513",
+      "hash": "sha256:ad33fc9d9d0b243f970f61b6ada5c686de5e656ecf8bcf655b9446dfe5c2250e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Aufwertungszahlen (Anmerkung 1)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40211072",
+      "hash": "sha256:141a5f2fff161823d9a651b999413150c8847d13497d4443aa47947bb1bfb131",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Grundsatzbestimmung, Aufnahmepflicht der Krankenanstalten (Z 1); zitiert zu Issue #128 (ErläutRV 546 BlgNR XVII. GP)."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40174282",
+      "hash": "sha256:7994630bfcc1c636267b23106d772b6ec54b484fcdb2d4a742e56bbfbd9402ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Sonderzahlungen bis zum 60fachen der Höchstbeitragsgrundlage, Issue #365)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR12093783",
+      "hash": "sha256:985a2d5e19aef5d5fcbac684977f821d8bf0ccf41953a3678c3318c7f00015d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "nur als Parallelnorm zitiert (Waisenpension, Bezugsgröße; Issue #326, Analogie)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ASVG §4 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §5 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §49 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §138",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §139",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §143",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §131",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kostenerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §136",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rezeptgebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §175",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §203",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §333",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Dienstgeberhaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §125",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §125",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §179",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §179",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §178",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §181b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §162",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §182",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §145",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ]
+    }
+  ]
+}

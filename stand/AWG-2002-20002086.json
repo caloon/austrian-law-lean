@@ -1,0 +1,169 @@
+{
+  "gesetzesnummer": "20002086",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40239295",
+      "hash": "sha256:2390cda2be11684f1b79958cbe7f3c28a9ff8b33fc6de1f3bcc3b8a76fdb012b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Hierarchie.lean"
+      ],
+      "notiz": "Abs 2 und 2a: Abfallhierarchie und Abweichung"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40239296",
+      "hash": "sha256:76bbf93485af6e4ea6399ccfcfb9cb737bf721f4f41281f2488ce196a2ee814b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ],
+      "notiz": "Abs 1 bis 3a: Abfallbegriff, Neuware, Nebenprodukt"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40239299",
+      "hash": "sha256:cc97dfa1a2644f5f027a62f825aa24ab58fe89be179c3d87ed61bb6c327266bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ],
+      "notiz": "Abs 1 und 1a: Ende der Abfalleigenschaft, Aufbewahrung"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40239301",
+      "hash": "sha256:d6ef61f05e1bebed6364dd72dc58cf09292444549d38299e1aae1e8ca680f46c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Ausstufung.lean"
+      ],
+      "notiz": "Abs 1 und 4: Ausstufungsanzeige, Sechswochenfrist, Fiktion"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40126483",
+      "hash": "sha256:4f3157e4141f8c8fa32ba9f6f9ba82ff66278b0946542a50cab851c02cd2ef84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Abfall.lean"
+      ],
+      "notiz": "Abfallwirtschaftskonzept: Schwelle 20 Arbeitnehmer, Fristen"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239307",
+      "hash": "sha256:d165030f628866a84ec0ab43870c669775b55131f285fe0bf54c0fa4397fbfa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Abfall.lean"
+      ],
+      "notiz": "Abfallbeauftragter: Schwelle 100 Arbeitnehmer"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "13q",
+      "dokumentnummer": "NOR40239386",
+      "hash": "sha256:470d37f12b7d134ef722eb29210c2af1e531ae5b7e4c5e029c53635fd5753a7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Mehrweg.lean"
+      ],
+      "notiz": "Auszeichnung von Einweg- und Mehrweggetränkeverpackungen (unter 400 m²)"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40263164",
+      "hash": "sha256:b03fbee0a1ca6b293f2d208817669463abb700bff9264d42fd14f9ab6c042ab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Mehrweg.lean"
+      ],
+      "notiz": "Mehrwegquoten und Verkaufsstellen über 400 m²"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40263185",
+      "hash": "sha256:f0c4c058657d7cfc89ab23738ca5ae96fed976b5288ee546b6fd9441b8211ae1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Pfand.lean"
+      ],
+      "notiz": "Pfand auf Einweggetränkeverpackungen"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40253087",
+      "hash": "sha256:939b24ef4a90dc559adf4a920407628f3eb004837a5f62bd8d3cd4f31d8ef4a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AWG/Strafen.lean",
+        "AustrianLawLean/Faelle/Abfall.lean"
+      ],
+      "notiz": "Verwaltungsstrafen: Rahmen Abs 1 bis 7, Mehrweg-Staffel"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AWG 2002 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AWG 2002 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ]
+    }
+  ]
+}

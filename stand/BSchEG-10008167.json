@@ -1,0 +1,152 @@
+{
+  "gesetzesnummer": "10008167",
+  "indizes": [
+    "60/01 Arbeitsvertragsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279684",
+      "hash": "sha256:d2093e32c211dc4a97550639e646e174b6bf20068973a4fde48843e6a71e3fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 1, 4, 5, 6 Satz 1"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263567",
+      "hash": "sha256:2a3c72d1a21daa8762e690fb1c6574b3ac8df16b434386d2a0831706867e2d5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40185940",
+      "hash": "sha256:ec49624d1a5f6e2b400a0e669139d664ccf8395ee45a3a61674a45984e5e0ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279685",
+      "hash": "sha256:e4a95da9d36ceb4cfde0d7f875f046bd33e952a6e915fe097473b19f7d0899fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40163642",
+      "hash": "sha256:ffe10236f7e9afb837bd3ee91a1d102dfd75ec3cfa1bbc9f42ff88f06df79cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 2 und 4"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40163643",
+      "hash": "sha256:955ce721b013f3950a985b540079c378340ca91c91b750baa89eea1f0d0c9326",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40053760",
+      "hash": "sha256:c88d13c7de0b78b6a617d1d463f5a9153ffe8c62f7d5efd1f44ed82057bf279e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40163644",
+      "hash": "sha256:689cd4ec3bac0e96522b3d462c95eb4c24fcb252c5cbb71df492d4710e0952a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Schlechtwetter.lean",
+        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279686",
+      "hash": "sha256:80660f1ac00d027db71f70ee9f00557e9f178f2f3d91f81106a8fd2eefd496a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean"
+      ],
+      "notiz": "Abs 2 und 6"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Anspruch.lean",
+        "AustrianLawLean/BSchEG/Hoehe.lean"
+      ]
+    }
+  ]
+}

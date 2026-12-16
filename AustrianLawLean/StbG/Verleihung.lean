@@ -174,6 +174,8 @@ Sprachnachweis nach § 7 Abs 2 Z 2 IntG (Niveau nach dem IntG, hier nicht zitier
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 10a, 11, 11a, 12, 15 StbG, VwGH Ro 2025/01/0003 | `anwesenheit_mindestens_vier_fuenftel`, `kuerzesteFrist_le`, `verleihung_setzt_alles_voraus`
+
 namespace AustrianLawLean.StbG.Verleihung
 
 /-! ## Wege zur Verleihung und ihre Aufenthaltsfristen -/

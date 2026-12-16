@@ -54,6 +54,8 @@ Abgefragt: `ris.py judikatur "PartG 2012 §12" --gericht Vwgh` (zwei Treffer, be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10a, 12, 12a, 12b, 15a PartG (Geldbußen, Verwaltungsstrafen, Verfall, Kürzung der Förderung, Fassung am 1. 1. 2023) | `spende_rahmen_wohlgeformt`, `meldeverstoss_keine_iff`, `kuerzung_le`, `luecke_am_1_1_2023`
+
 namespace AustrianLawLean.PartG.Sanktionen
 
 open AustrianLawLean.Grundlagen

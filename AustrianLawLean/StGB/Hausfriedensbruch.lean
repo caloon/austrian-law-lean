@@ -56,6 +56,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 109 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 109 StGB, OGH RS0109115, RS0093034, RS0105917, RS0105915, RS0093029, RS0093038, RS0105918, RS0090673 | `rahmen_grenzen`, `rahmen_deliktsart`, `beurteile_ausgaenge`, `abs3_schliesst_abs1_aus`, `ohne_vorsatz_kein_tatbestand`, `offen_bleibt_offen`
+
 namespace AustrianLawLean.StGB.Hausfriedensbruch
 
 open AustrianLawLean.Grundlagen.Wertung

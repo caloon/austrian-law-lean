@@ -47,6 +47,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Brauereikauf (Alpenbräu AG, Tälerbräu GmbH), Zusammenschluss, Anmeldepflicht, Prüfungsfrist, Durchführungsverbot, Geldbuße | `erwerb_zusammenschluss`, `alpenbraeu_vermutung`, `anmeldung_pflicht`, `anmeldung_kleineres_ziel`, `pruefungsfrist_fall`, `durchfuehrung_fall`, `geldbusse_fall`, `pruefung_fall`
+
 namespace AustrianLawLean.Faelle.Kartellrecht
 
 open KartG

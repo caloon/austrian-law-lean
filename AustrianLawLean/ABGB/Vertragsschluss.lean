@@ -59,6 +59,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, jeweils die ersten zehn Rechtssätze m
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 859, 861, 862, 862a ABGB, OGH RS0014082 | `lesarten_ruecknahme_weichen_nur_ab`, `annahme_beispiele`
+
 namespace AustrianLawLean.ABGB.Vertragsschluss
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

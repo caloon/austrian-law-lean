@@ -50,6 +50,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 285 (28 Treffer), § 287 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 285–290 ABGB, OGH RS0009728, RS0009737, RS0009750, RS0009785, RS0009799, RS0009807, RS0106812, RS0111847, RS0123733, RS0135238 | `istSache285_gdw`, `sachvorschriftAnwendbar285a_gdw`, `gemeingebrauch287_gdw`, `verfuegung287_mit_aufhebung_offen`, `ersitzung287_gdw`
+
 namespace AustrianLawLean.ABGB.SachenBegriff
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

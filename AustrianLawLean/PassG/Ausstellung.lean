@@ -137,6 +137,8 @@ Erziehung. (3) Die Fristen des § 17 laufen ohne Verschiebung auf einen Werktag 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 7, 8, 11, 12, 16, 17, 19 PassG, PassG-DV § 5 | `fremde_staatsangehoerigkeit_kein_pass`, `widerspruch_ohne_obsorge_keine_genehmigung`, `gueltigkeit_hoechstens_zehn_jahre`, `frist_ende_marz`, `pruefe_wie_bisher`, `pruefe_exakt` (Ausgang `versagungsgrundOffen`)
+
 namespace AustrianLawLean.PassG.Ausstellung
 
 open PassG.Versagung ABGB.Obsorge ABGB.Geschaeftsfaehigkeit

@@ -1,0 +1,24 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000762",
+  "indizes": [
+    "8300 Wohnbauförderung, Wohnhaussanierung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tiroler Wohnbauförderungsbeitragsgesetz",
+      "gesetzesnummer": "20000762",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40042083",
+      "hash": "sha256:cb69d7922a1ff480b2d757b8f5987880ec3dc568ba0be9c60c1f0bba73fcfa01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Tarif 0,5 Prozent"
+    }
+  ]
+}

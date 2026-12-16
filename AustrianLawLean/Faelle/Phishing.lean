@@ -71,6 +71,8 @@ StGB § 146 (`NOR12029690`), § 147 (`NOR40239799`); ABGB § 1304 (Teilung, `ABG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.11: Der Link in der SMS und die 4 800 Euro (ZaDiG 2018 §§ 58, 63 bis 68, StGB § 146) | `lena_erstattung`, `lena_grob`, `lena_leicht`, `lena_nach_anzeige`
+
 namespace AustrianLawLean.Faelle.Phishing
 
 open ZaDiG.NichtAutorisiert StGB

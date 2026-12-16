@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000254",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "75a",
+      "dokumentnummer": "LBG40023016",
+      "hash": "sha256:c08f58b4a540c7ec398b6534d372ff032b948cb9b3022d9ff7bd80d0388e0681",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "75b",
+      "dokumentnummer": "LBG40023017",
+      "hash": "sha256:69dcbc0e1a8df0abeb786b6f5d4f9095b03b3d3f83436d1701a6ba0b94bfdf12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "75c",
+      "dokumentnummer": "LBG40023018",
+      "hash": "sha256:c8402f218c865cbbce9dfbd39b4aae6e0ead3ee5dc2b6837d538876a103bf0a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

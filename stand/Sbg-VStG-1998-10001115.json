@@ -1,0 +1,151 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001115",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12013863",
+      "hash": "sha256:3dd8b980942434956edfec3f3dbb55db4ee8017b638d9950e91b1ab97b7330a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12013864",
+      "hash": "sha256:7695573c60086af2cb49484122c62d5ed669144459bfd2122364fb7b1e8890c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12013866",
+      "hash": "sha256:50dfea8cd3101179011e25a3861967d627fafde23137879dd2d95b67f981bc82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB12013871",
+      "hash": "sha256:2b9a6a95f9f3cd7a24d8afa864d8b9653b54dc2a6d31fc3f906cd54d6b650c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Höchstausmaß vom Preis unter Einschluss der Abgabe; Freikarten"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB12013872",
+      "hash": "sha256:2ae4b208be269758de93fefe920f13149f79b4145a91eb6b9fd14c37013d2914",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Preis und Entgelt unter Einschluss der Abgabe"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB12013877",
+      "hash": "sha256:f2cb09b30825d5909bd99bbdddd13fa99430fc66f18bbb90bc647894306128ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB12013878",
+      "hash": "sha256:c9f59b27a890ebd7b570175c9d6565e413c22e7a1ade90d67e241a53ecdf29a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40002318",
+      "hash": "sha256:013573d4141211af1ea8615cf9fd42c3277eae78796f39d02d09a1308fce65f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40030597",
+      "hash": "sha256:2942d9215416288a8a59a3014efb36a65c3707bff6ac832f741ff37751c2eba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40030599",
+      "hash": "sha256:99ece3d0665a0dd1626d563aca7731a6da1297e9cc910bfbb219f7547482e7aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

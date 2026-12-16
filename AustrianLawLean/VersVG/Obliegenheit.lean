@@ -121,6 +121,8 @@ bestimmt der Aufrufer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 61 VersVG, OGH RS0079993, RS0086335 | `unverschuldet_nie_leistungsfrei`, `nach_leicht_nie_leistungsfrei`, `ohne_urkunde_keine_folge`, `meldung_nur_bei_vorsatz`, `anteilsleistung_monoton`
+
 namespace AustrianLawLean.VersVG.Obliegenheit
 
 open AVG.Fristen

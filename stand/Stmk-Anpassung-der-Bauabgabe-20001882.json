@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001882",
+  "indizes": [
+    "8200 Bauordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. Anpassung der Bauabgabe",
+      "gesetzesnummer": "20001882",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40034248",
+      "hash": "sha256:5d2aa395c8df5c8721a8abd34e6341845a34f9ddd7d9bca70157c088b6c1b1c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

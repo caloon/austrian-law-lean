@@ -80,6 +80,8 @@ Lesart des Modells (siehe `PassG/Ausstellung.lean`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 14 Tarifpost 9 GebG 1957 | `express_nie_billiger`, `kinderpass_billiger`, `personalausweis_stichtag_antrag`, `verteilung_summe`, `versagung_keine_schuld`
+
 namespace AustrianLawLean.GebG.Reisedokumente
 
 open Grundlagen

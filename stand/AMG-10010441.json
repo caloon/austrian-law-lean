@@ -1,0 +1,330 @@
+{
+  "gesetzesnummer": "10010441",
+  "indizes": [
+    "82/04 Apotheken, Arzneimittel"
+  ],
+  "normen": [
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40256794",
+      "hash": "sha256:f9354176f5fe9e0c53ac0b71a83b173e717b8c6aa2151945daad3b892325182b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Zulassungspflicht, Gründe, Apothekenherstellung (Abs 2, Abs 12); keine zweite Fassung bis 1. 6. 2028"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40256803",
+      "hash": "sha256:23a61bab6122fea9d9203ea41fc2e89726c55b5890a10140bdf87c8d7896d1dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Registrierte homöopathische Arzneispezialitäten dürfen abgegeben werden (Abs 2); keine zweite Fassung bis 1. 6. 2028"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40071219",
+      "hash": "sha256:8dd3db24a7dc3f577086169a7856697d112da404193878097b32549563728a90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Registrierte traditionelle pflanzliche Arzneispezialitäten dürfen abgegeben werden (Abs 1); keine zweite Fassung bis 1. 6. 2028"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "10c",
+      "dokumentnummer": "NOR40153261",
+      "hash": "sha256:60e64738bbd548fde1979fcd09a19558024f03600207bd44eb31dac3673242bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Parallelimport: Genehmigung (Abs 1), Meldung bei zentraler Zulassung (Abs 4), Anzeige (Abs 5)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40256809",
+      "hash": "sha256:3f8028ec6264a78bdfa29d9a5906d3dc268e2b9594a21c7b45973527b26538a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Entscheidungsfrist sieben Monate, Parallelimport 45 Tage (Lesart zur Fristrechnung)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40256813",
+      "hash": "sha256:00ff0684ebb72fbb9b5ca85c67b3b54e137bea5199822fbabe518766bfe82116",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Gültigkeit fünf Jahre, Verlängerungsantrag neun Monate vor Ablauf (Lesart: Jahrestag, Rückrechnung)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40256815",
+      "hash": "sha256:652de7b791979dafc5b6bae9d34fe0828fc17a19016987abc4636ea4cfa88ec7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Erlöschen mangels Inverkehrbringen (Lesart zu registrierten homöopathischen Arzneispezialitäten)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "NOR40256824",
+      "hash": "sha256:47da29f6eb6aa4c1ff7b904101f3c19cfc06b2921c79e87e828c129f95614c60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Werbung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Werbung nur für Arzneispezialitäten mit Status"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40071254",
+      "hash": "sha256:37c4f1860b2f2886f8cf65f7a65a9164e01e6b1dc9125c8683fda26fc7855f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Werbung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Werbeverbote an Laien (rezeptpflichtig, Name, homöopathisch), Impfkampagne"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40259212",
+      "hash": "sha256:9cfe2b5592e81b1386ad7ba25938215f1dbf3fd2ab1fc7bf3308c03e46079e04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "Abgabe durch Hersteller, Depositeure und Großhändler (Abs 1 Z 1 bis 4)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40256829",
+      "hash": "sha256:26ef624a795fa18af4baf3e5581a4ecabfd4df60eaa7f8716ef1c3c02dbac44c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "Abgabe an Verbraucher: Apotheken, Drogisten, Selbstbedienung, Fernabsatz (Abs 8, 9)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40256830",
+      "hash": "sha256:dc9d63a873fb12e414a4b8e1911b76206ef3b9804259912acc5b5dfa1f86a284",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "Anzeige des Fernabsatzes durch öffentliche Apotheken"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40256854",
+      "hash": "sha256:e69e4166ac1285a3f670df3bded1385c106d55770c849ccbaa6f28169b725b3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Strafen.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 7 500 Euro, Wiederholung 14 000 Euro (Auswahl der Tatbestände)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40259699",
+      "hash": "sha256:5ab544e0675881598a743b8b8424572aea7ef4c5933d1b8f452bc5493c07936d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Strafen.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 25 000 Euro, Wiederholung 50 000 Euro, Verfall (Auswahl der Tatbestände)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94k",
+      "dokumentnummer": "NOR40259210",
+      "hash": "sha256:08586a8ebd979a03ebce811d1cccde14a27fe9ba3805059f5a3202e9c7d3744c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Entschädigung für Bevorratung von Arzneispezialitäten; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer; weiter anwendbar auf bis dahin entstandene Ansprüche",
+      "befristet": "2027-12-31"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94l",
+      "dokumentnummer": "NOR40259211",
+      "hash": "sha256:349e4a46cc2ff470076269aa84a16c3cff2116439aab0f8c1d960bd0a1230fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Entschädigung für Bevorratung von Wirkstoffen; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer",
+      "befristet": "2027-12-31"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40271157",
+      "hash": "sha256:5009a5daf3d386bc88e7c04abe4116e445d8ee0bd8dcb87f8b03210b35f19de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "nur Abs 23: Inkrafttreten und Außerkrafttreten der §§ 94k und 94l mit 31. 12. 2027, Weiteranwendung auf bis dahin entstandene Ansprüche"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AMG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "2 Treffer; VwGH 2008/04/0104 (ECLI:AT:VWGH:2011:2008040104.X02) zur zentralen Zulassung wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §10c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "2 Treffer, keine zur Fristrechnung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "9 Treffer, alle zur früheren Fassung (Versagungsgründe), nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Werbung.lean"
+      ],
+      "notiz": "1 Treffer, nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "5 Treffer zur Abgrenzungsverordnung 1995; VwGH 99/10/0127 als Beispiel genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Strafen.lean"
+      ],
+      "notiz": "28 Treffer, 10 gesichtet, keiner mit Zahlen zum Rahmen verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §94k",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean"
+      ],
+      "notiz": "0 Treffer"
+    }
+  ]
+}

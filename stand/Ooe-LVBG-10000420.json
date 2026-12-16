@@ -1,0 +1,24 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000420",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40015981",
+      "hash": "sha256:0dce418f9917c9f49205b3b6a0125a33ae6068fca636811b88437e43929ec171",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 1: Wortlaut wie § 33 VBG (Issue #125)"
+    }
+  ]
+}

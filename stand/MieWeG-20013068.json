@@ -1,0 +1,58 @@
+{
+  "gesetzesnummer": "20013068",
+  "indizes": [
+    "20/05 Wohn- und Mietrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "MieWeG",
+      "gesetzesnummer": "20013068",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274266",
+      "hash": "sha256:b1f1911c6441326b264c7b14c24eb13edfd9ac51b98b4506fc3b5d22a4ae9a86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Miete.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
+      ],
+      "notiz": "Mieten-Wertsicherungsgesetz, BGBl. I Nr. 114/2025, in Kraft seit 1.1.2026"
+    },
+    {
+      "kurz": "MieWeG",
+      "gesetzesnummer": "20013068",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274267",
+      "hash": "sha256:2b1eb23e97e3b31e7c97366bcad46361d5d1141e19bc36e2f6f5e81fa91a1ca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MieWeG",
+      "gesetzesnummer": "20013068",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40274269",
+      "hash": "sha256:eb1c037e0d2eb107e6ef6bdd685dc1ce4f8832be15d4acfe88f97532936f7414",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
+      ]
+    }
+  ]
+}

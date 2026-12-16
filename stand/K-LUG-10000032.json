@@ -1,0 +1,53 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000032",
+  "indizes": [
+    "31 Landeshaushalt und Finanzausgleich"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LUG",
+      "gesetzesnummer": "10000032",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000120",
+      "hash": "sha256:38ba728db89e3f7dc485899d0e2a3ef0054b7a33b7fce4a35739e64a64b033ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LUG",
+      "gesetzesnummer": "10000032",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12000121",
+      "hash": "sha256:d928f9c3a2976eaa9a45ce16322c365fafc854e9d3c4e0696f8cc344a8302856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LUG",
+      "gesetzesnummer": "10000032",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020081",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Kärnten",
+      "befristet": "2028-12-31",
+      "notiz": "§ 1 Abs 3 (Verminderung 2025 bis 2028) tritt mit Ablauf des 31. 12. 2028 außer Kraft; ab 1. 1. 2029 LKT40020083 nur Abs 1 und 2 (7,0 vH); im Modell landesumlageSatz kaernten 2029 = 700 (RIS-Text abgeglichen).",
+      "bekannt": [
+        "LKT40020083"
+      ]
+    }
+  ]
+}

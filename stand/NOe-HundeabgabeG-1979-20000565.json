@@ -1,0 +1,89 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000565",
+  "indizes": [
+    "37 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40004076",
+      "hash": "sha256:f1b128b715a92c046d504736d8ee54eaa150b427c9887bc820f62688676b22ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40004077",
+      "hash": "sha256:a71253bf7b979ab0b8346f23d76514b523e6beee2a29068c8f35af175bb1594d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40004078",
+      "hash": "sha256:34117a52106d737410ba5a1e03456f390dddfb092e5af0c76951cbfed5938dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004079",
+      "hash": "sha256:7b651df17fc7b9ea4bde377b757ae186c98852a93e623eae396a6cf9502a604f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40004080",
+      "hash": "sha256:9c2430e42598c7782a25b95cf9963b5a8c3be45a966942a24010cedb9a24aaa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ HundeabgabeG 1979 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ]
+    }
+  ]
+}

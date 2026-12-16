@@ -46,6 +46,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
   `StmkLBG/Angehoerige.lean`), Obduktion und Anatomie (§§ 12 ff., 17 Abs 2).
 -/
 
+-- Modultabelle: § 23 StLBG (Steiermark), § 902 ABGB | `rechtzeitig_plusTage`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie`
+
 namespace AustrianLawLean.StmkLBG.Fristen
 
 open AustrianLawLean.Grundlagen

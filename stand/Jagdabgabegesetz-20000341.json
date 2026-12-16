@@ -1,0 +1,38 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000341",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Jagdabgabegesetz",
+      "gesetzesnummer": "20000341",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40004798",
+      "hash": "sha256:e5be1a15aee2539d9a64a0878339433cb00ffe874e31e33db0a25f26f42f167d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Jagdabgabegesetz",
+      "gesetzesnummer": "20000341",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40004799",
+      "hash": "sha256:6316eb887130e49da6a55ef59e39804368d64c566a53703fc7ed308095513675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

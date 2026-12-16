@@ -94,6 +94,8 @@ bei Befund 15 stützen die Materialien (Justizausschussbericht 377 BlgNR XXII. G
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Register: einundzwanzig Befunde der Bibliothek als Aussagen einer Befundart, mit Beweis aus den Modulsätzen | `register`, `register_belegt`, `register_arten`, `befund_vignette`, `befund_kschg3`, `befund_zustg26`, `befund_zustg10`, `befund_kollisionsregeln`, `befund_epg_verweis`, `befund_werbeabgabe`, `befund_zustg13`, `befund_stgb19`, `befund_avg73`, `befund_stgb33`, `befund_zustg25`, `befund_stgb50`, `befund_abgb219`, `befund_abgb345`, `befund_abgb413`, `befund_abgb1468`
+
 namespace AustrianLawLean.Befunde.Register
 
 open AustrianLawLean.Grundlagen.Befund

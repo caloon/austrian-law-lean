@@ -1,0 +1,143 @@
+{
+  "gesetzesnummer": "10001697",
+  "indizes": [
+    "22/01 Jurisdiktionsnorm"
+  ],
+  "normen": [
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40229287",
+      "hash": "sha256:9d5d880b6c6c8e2a8ddab8521b35c85ae18c0c24585c11c8ae607385513e679f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 und 2 (Auszug) zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12020829",
+      "hash": "sha256:d1cf0911c3b24ef3be15577673dcfda5a3555ebfbedf39a844d6de88e9b40a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12020833",
+      "hash": "sha256:5e9dd224128493a20c376601640aceddfc43fb5c7b0af3d14c91a5286d2f68ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12020844",
+      "hash": "sha256:e178db1e5135333a57d4b08512bcae0f9ca3fcc8184cb475895d2f3de9524559",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12020845",
+      "hash": "sha256:93890ed5bd69230bf51fd75ca8ca8390187b909ba76cefc61ec820871f1b8acf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12020863",
+      "hash": "sha256:64bb25b1f8ad1a11e38502cf024ae1a583141150ef9b0e184e838a315b5dcdeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40070368",
+      "hash": "sha256:8eb5cefb1d1d21190a4b551dafff62297321aee5978fc3559a3f77fab4d83d29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR12039784",
+      "hash": "sha256:316e6a67b0e41077fd389603c63d2de512ee70c74bfff893bf587ff26c9f3a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (Auszug) zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "JN §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JN §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ]
+    }
+  ]
+}

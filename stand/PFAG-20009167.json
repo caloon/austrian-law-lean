@@ -1,0 +1,78 @@
+{
+  "gesetzesnummer": "20009167",
+  "indizes": [
+    "93/02 Passagier- und Fahrgastrechte"
+  ],
+  "normen": [
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263460",
+      "hash": "sha256:4272370962de3a6fbc572aa7cf90524c89aae2b14dab236688244d4f91e18301",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40263461",
+      "hash": "sha256:466d20ffd966d0a3809556a899be288f9a1294fa240fc343fb277460f015546f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263457",
+      "hash": "sha256:95bfd3256321204bfe010cb4ee61f6b2fcc2e798b521c94ef78e87719815ace4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263458",
+      "hash": "sha256:ff9f152811ce1c503107b7c93cd87392347dc2aa2b091dbfab8802497e732d92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40263464",
+      "hash": "sha256:8b92857bc23df6aa0efebc4f6fb97e3fc063622cf13f30952bcbd9b89d2e1571",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    }
+  ]
+}

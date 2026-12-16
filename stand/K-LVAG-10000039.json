@@ -1,0 +1,24 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000039",
+  "indizes": [
+    "37 Verwaltungsabgaben und Gebühren"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LVAG",
+      "gesetzesnummer": "10000039",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40016143",
+      "hash": "sha256:bf80a149d2e44ee4b341736249ec6ad368e03dcc0d810ac81ac922f3da3e2d95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

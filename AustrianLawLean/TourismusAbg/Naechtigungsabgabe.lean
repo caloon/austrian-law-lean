@@ -99,6 +99,8 @@ wo die Gemeinde oder der Tourismusverband festsetzt (Salzburg, Vorarlberg), nenn
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Nächtigungsabgaben der neun Länder als Funktion `Land → Abgabe` (Bgld. TourismusG 2021 §§ 20, 21; K-AAG; NÖ TourismusG 2023 §§ 13 bis 20; Oö. TourismusG 2018 §§ 47 bis 52; Sbg. NAG; StNAG samt Verordnung LGBl. Nr. 75/2026; Tir. AufenthaltsabgabeG 2003; Vbg. TourismusG §§ 13 bis 18; Wr. TourismusförderungsG §§ 11 bis 15): Satz je Nächtigung und Person mit Fassungen 2026 und ab 2027, Grundbetrag im Gesetz und geltender Wert getrennt, Höchstsätze der Gemeinden als Eingabe, Altersgrenzen als Lesart, Befreiungsgründe, Schuldner, Haftung, Meldepflicht; VwGH Ro 2025/13/0005, Ro 2024/13/0021 | `tirol_satz`, `noe_kundmachung_gleich_gesetz`, `ooe_kundmachung`, `stmk_verordnung_ueber_gesetz`, `salzburg_verordnung_unter_gesetz`, `wien_satz_stichtag`, `wien_beispiel`, `jugendlicher_unterschied`, `wien_keine_altersbefreiung`, `kaernten_geltend_gleich_gesetz`, `tirol_verordnung_rahmen`, `salzburg_gemeindesatz`
+
 namespace AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 
 open AustrianLawLean.Grundlagen

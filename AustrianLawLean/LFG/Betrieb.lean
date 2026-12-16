@@ -82,6 +82,8 @@ Rechtsprechung zu den Klassen 1 und 2, zum Alter des Betreibers oder zum Einflug
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24f, 24g, 24j Abs 6 und 7, 24k, 24l LFG (Einordnung der Drohne nach Sicht und Unionsrecht, Bewilligung der Klasse 1, Einflug, Mindestalter 18, Persönlichkeitsrechte bei Aufnahmen) | `unionsrecht_vor_klassen`, `sicht_entscheidet`, `bewilligung_nur_bei_beidem`, `kein_widerruf_nur_wenn_alles_stimmt`, `einflug_oesterreichisch`, `alter_monoton`, `betrieb_entbindet_nicht`
+
 namespace AustrianLawLean.LFG.Betrieb
 
 /-! ## § 24f Abs 1, § 24g Abs 1: Klassen -/

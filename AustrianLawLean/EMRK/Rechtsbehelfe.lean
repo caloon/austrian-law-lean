@@ -58,6 +58,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 13 EMRK (wirksame Beschwerde), 7. ZP Art 2 (Nachprüfung in Strafsachen) und Art 3 (Entschädigung bei Fehlurteilen), VfGH G235/2015, G1743/2023 | `beschwerde_gewahrt_iff`, `beschwerde_mangel_schlaegt_offen`, `nachpruefung_verletzt_iff`, `nachpruefung_offen_nie_gewahrt`, `anspruch_iff`, `haft_nach_freispruch_kein_anspruch`
+
 namespace AustrianLawLean.EMRK.Rechtsbehelfe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

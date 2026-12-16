@@ -12,6 +12,8 @@ VO (EU) 2021/782. Die Antworten gelten im Modell (siehe Dateikopf der Module); B
 Beispielwerte. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: EisbBFG / EisbG / PFAG / AStG / VO (EU) 2021/782: sechs Fragen (Taxideckel vs. PRM, Erstattung unter 4 € bei Zugausfall, Fünf- vs. Sechsmonatskarte, apf-Direktbeschwerde, Streik vs. Naturkatastrophe nach Art. 19, Verjährungshemmung & 90-Tage-/1-Jahres-Frist) | `frage_taxi_deckel_prm`, `frage_erstattung_unter_vier_euro_und_reservierung`, `frage_fuenfmonatskarte_unaufgefordert`, `frage_apf_direktbeschwerde`, `frage_art19_streik_vs_unwetter`, `frage_pfag_verjaehrungshemmung_und_90_tage`
+
 namespace AustrianLawLean.Fragen.Fahrgastrechte
 
 /-! ## Vorort- und Regionalverkehr: Durchgangsfahrkarte und Taxideckel -/

@@ -1,0 +1,102 @@
+{
+  "gesetzesnummer": "20010649",
+  "indizes": [
+    "67 Versorgungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40214601",
+      "hash": "sha256:dfe50265112cff3dd60f39b47e79297b8d6b7cfaa2fe779e64120634f27ae15d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean"
+      ],
+      "notiz": "nur Abs 5 Satz 2 zitiert"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40214602",
+      "hash": "sha256:163c2c7ca0a9e4ae6d0c985f7783998c7c92060a7371e10128524c13bc25ca72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SHGG/Anrechnung.lean"
+      ],
+      "notiz": "Abs 3 und Abs 6 Satz 2 zitiert"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40214603",
+      "hash": "sha256:585609850566bc05e71bdb985a5010b3e0e47e70424d63541cc2d41ff64f691d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SHGG/Bezugsberechtigung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40269821",
+      "hash": "sha256:1aa309c2623b4db9ee4da698aa11f05e9b2c1468c91c28909d36dbba0fb58748",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
+        "AustrianLawLean/SHGG/Hoechstsaetze.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Abs 2 Z 3 laut Anmerkung durch VfGH aufgehoben (BGBl. I Nr. 108/2019)",
+      "historisch": [
+        "NOR40214604",
+        "NOR40219804",
+        "NOR40244678",
+        "NOR40260607"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40269822",
+      "hash": "sha256:cfb7abbe3931cd3d794bde37b37005488f3401790432c94ce5c4570df78d8b0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SHGG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 Satz 1, 6 und 8 zitiert"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40269823",
+      "hash": "sha256:2d40c99e95463034f9c559c1c90d3124f01f7b5da6ee8b8851b86922a08d7f0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Abs 2 (Inkrafttreten 1.6.2019, sieben Monate für Ausführungsgesetze)"
+    }
+  ]
+}

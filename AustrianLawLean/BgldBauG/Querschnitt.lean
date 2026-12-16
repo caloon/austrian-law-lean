@@ -57,6 +57,8 @@ wurde nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 17 Bgld. BauG 1997 | `gartenhaus_randfaelle`, `ueber_schwelle_none`, `mitteilungsfrist_tage`
+
 namespace AustrianLawLean.BgldBauG
 
 open Grundlagen.Bauen

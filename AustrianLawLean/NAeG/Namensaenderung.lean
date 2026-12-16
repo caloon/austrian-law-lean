@@ -143,6 +143,8 @@ Gesetzeswortlaut. (4) „Innerhalb der letzten zehn Jahre“ heißt im Modell we
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 3 NÄG, VwGH Ra 2024/01/0412, Ra 2025/01/0042 | `kindeswohl_versagt_immer`, `ohne_hindernis_bewilligt`, `sperre_nicht_bei_frueherem_namen`, `mehrere_namen_ausnahme`, `entscheide_wie_bisher`, `entscheide_exakt` (besonders gewichtige Gründe als Wertung, Ausgang `gewichtigeGruendeOffen`), `bewilligtW` (Sicht ohne Grund)
+
 namespace AustrianLawLean.NAeG.Namensaenderung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Baut die Webseite des Projekts.
+"""Liefert die Daten der Webseite für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md).
 
-Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen, je Befund eine Unterseite
+Dieses Skript schreibt kein HTML-Gerüst: Es liest Markdown, Lean-Module und JSON-Quellen, löst Platzhalter, Links und Namen
+der API auf und schreibt je Seite einen Datensatz (Titel, Menüpunkt, HTML-Fragment oder Daten für eine eigene Route) nach
+`web/.daten`; Astro baut daraus die Seiten (`web/dist`). Dazu legt es unter `web/.daten/statisch` ab, was Astro unverändert
+übernimmt: Stil, `modus.js`, Bilder, Schriften, Diagramme, auf Wunsch die lokalisierte API-Dokumentation (`docs/`) und die
+Deklarationskarte (`leanviz/`).
+
+Seiten:`site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen, je Befund eine Unterseite
 unter `befunde/`), `site/spannungen.md`
 (Wortlaut und Rechtsprechung), `site/fragen.md` (Fragen an
 das Gesetz), `site/faelle.md` (Fälle), `site/praxisfaelle.md` (Praxisfälle: entschiedene Fälle, im Modell
@@ -10,6 +16,8 @@ Rechtsgrundlage, Tabelle je Gruppe) und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
+* `<!-- BEITRAEGE -->`: angenommene Pull Requests je GitHub-Konto aus `site/mitarbeit.json`,
+* `<!-- AUFGABEN -->`: freigegebene Issues und Ansagen aus demselben Stand,
 * `<!-- INHALT -->`: die Tabelle der Module aus `site/module.md`,
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
@@ -51,18 +59,21 @@ Mit `--api-docs` wird zusätzlich geprüft, dass die Anker in der erzeugten doc-
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
 der Seite, andere relative Links zeigen auf das Repository auf GitHub.
 
-Aufruf: python3 site/build.py AUSGABE [--api-docs DOC_DIR] [--leanviz DIR] [--daten web/.daten]
+Aufruf:
 
-Mit `--daten` schreibt der Bau zusätzlich jede Seite (Pfad, Titel, Menüpunkt, HTML-Fragment) und das Menü als JSON für den
-Bau mit Astro unter `web/` (konzepte/astro-umstieg.md); `verify/check_astro.sh` vergleicht beide Ausgaben.
+    python3 site/build.py --daten web/.daten [--api-index TSV] [--ausprobieren DIR] [--api-docs DOC_DIR [--mathjax DIR]] [--leanviz DIR]
+    python3 site/build.py --check-only [--api-index TSV] [--ausprobieren DIR]   # nur prüfen, nichts schreiben
 
-`DOC_DIR` ist die Ausgabe von doc-gen4 (`docbuild/.lake/build/doc`), sie landet unter `AUSGABE/docs`.
-`DIR` ist eine LeanViz-Seite (https://github.com/keithadler/leanviz, deren `site/` mit dem Bündel in
-`data/`), sie landet unter `AUSGABE/leanviz`. Braucht das Paket `markdown` (`pip install markdown`).
+`verify/bau_webseite.sh` ruft beides in der richtigen Reihenfolge auf (Daten, dann `pnpm bau` in `web/`).
+`DOC_DIR` ist die Ausgabe von doc-gen4 (`docbuild/.lake/build/doc`), sie landet lokalisiert (`docs_lokal`) unter
+`DATEN/statisch/docs` und damit unter `web/dist/docs`. `DIR` bei `--leanviz` ist eine LeanViz-Seite
+(https://github.com/keithadler/leanviz, deren `site/` mit dem Bündel in `data/`), sie landet unter `web/dist/leanviz`.
+Das Verzeichnis von `--daten` wird bei jedem Lauf neu angelegt. Braucht die Pakete `markdown` und `pygments`.
 Übernommen und angepasst aus math-convex-analysis.
 """
 
 import argparse
+import functools
 import datetime
 import html
 import json
@@ -100,13 +111,22 @@ SEITEN = [
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
     ("site/plan.md", "plan.html"),
+    ("site/mitmachen.md", "mitmachen.html"),
+    ("site/hall-of-fame.md", "hall-of-fame.html"),
     ("site/verwandte.md", "verwandte.html"),
     ("site/ueber.md", "ueber.html"),
     ("site/impressum.md", "impressum.html"),
 ]
 # Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
-# Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite).
+# Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
+# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name); es klappt im Kopf seitlich auf und fehlt auf der Startseite.
 # Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz.
+def gruppen_untermenue() -> list[tuple[str, str]]:
+    """Untermenü „Kleine Vorschriften“: je Gruppe aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), dann „Alle Gruppen“."""
+    gruppen = json.loads((ROOT / "site" / "gesetzesgruppen.json").read_text(encoding="utf-8"))["gruppen"]
+    return [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen] + [("gesetze/gruppen.html", "Alle Gruppen")]
+
+
 MENUE = [
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
         ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
@@ -121,6 +141,8 @@ MENUE = [
         ("grundrechte.html", "Grundrechte", "StGG, EMRK, B-VG und Datenschutz, mit Prüfschablonen und Lücken."),
         ("steuern.html", "Steuern und Abgaben", "Jede Steuer, Abgabe und Gebühr mit Gesetz und Paragraph."),
         ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
+        ("gesetze/gruppen.html", "Kleine Vorschriften", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
+         gruppen_untermenue()),
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
     ]),
     ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
@@ -135,6 +157,8 @@ MENUE = [
         ("leanviz/", "Deklarationskarte", "Was jeder Satz verwendet und wo er verwendet wird."),
     ]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
+        ("mitmachen.html", "Mitmachen", "Eine Aufgabe auswählen und den Auftrag für den eigenen KI-Agenten kopieren."),
+        ("hall-of-fame.html", "Hall of Fame", "Wer zum Projekt beiträgt und welche Arbeiten übernommen wurden."),
         ("ueber.html", "Über das Projekt", "Idee, Arbeitsweise, Papers und Lizenz. With a summary in English."),
         ("plan.html", "Plan", "Ziel, Stand und woran gerade gearbeitet wird."),
         ("verwandte.html", "Verwandte Projekte", "Vergleich mit Catala, L4, Offenes Recht und anderen."),
@@ -170,6 +194,8 @@ def link(href: str, basis: str = "") -> str:
         return href
     pfad, _, anker = href.partition("#")
     anker = f"#{anker}" if anker else ""
+    if pfad in ("protocol.txt", "auftrag.js", "mitarbeit.json"):
+        return basis + pfad
     if re.fullmatch(r"(?:dot/[a-z0-9-]+\.(?:dot|svg)|umfang\.svg)", pfad):  # Ausgaben von tools/dot_export.sh / umfang.svg
         return basis + pfad
     if pfad in ("dot.md", "dot.html"):
@@ -264,7 +290,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
 THEMA_GESETZ = {
     1: "EheG EPG KBGG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
-       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG "
+       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG DLSG "
        "WrKGG WrJSchG BgldJSchG KOVG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG",
     3: "MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG WKlG NOeCPG KtnCPG SbgCampG",
@@ -276,7 +302,7 @@ THEMA_GESETZ = {
        "WKG AKG LWKammer WerbeAbgG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG FSchStG TourismusAbg GemeindeAbg AbgEO",
     6: "AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG",
-    7: "BVG EMRK StGG DSG DSGVO NRWO BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
+    7: "BVG EMRK StGG DSG DSGVO NRWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
 }
@@ -320,7 +346,7 @@ def themen_karten_md(eintraege: list[dict], einheit: tuple[str, str]) -> str:
         if drin:
             kopf = name if nr == 10**6 else f"{nr}. {name}"
             anzahl = f"{len(drin)} {einheit[0] if len(drin) == 1 else einheit[1]}"
-            teile.append(f"## {kopf}\n\n{anzahl}.\n\n{uebersicht_karten_html(drin)}\n")
+            teile.append(f"## {kopf}\n\n{anzahl}.\n\n{uebersicht_karten(drin)}\n")
     return "\n".join(teile)
 
 
@@ -449,13 +475,11 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
             kurz = kurz[:140].rsplit(" ", 1)[0].rstrip(",") + " …"
         zurueck = '<p class="quelle"><a href="../inhalt.html">← Alles, was erfasst ist</a></p>\n\n'
         kopf_md = zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
-        tabelle_md = "\n".join(kopf + reihen)
-        md = kopf_md + tabelle_md + "\n\n" + zurueck
-        # Für den Bau mit Astro: dieselbe Seite mit einer Marke statt der Tabelle, die Tabelle als Daten (`einschub_teile`)
-        md_einschub = kopf_md + '<div data-einschub="0"></div>\n\n' + zurueck
+        # Die Seite mit einer Marke statt der Tabelle, die Tabelle als Daten (`einschub_teile`)
+        md = kopf_md + '<div data-einschub="0"></div>\n\n' + zurueck
         seiten.append({"sort_key": (thema, teil - 1, gesetz), "titel": titel, "kurz": kurz,
                        "rel_url": f"inhalt/{slug}.html", "md": md,
-                       "md_einschub": md_einschub, "einschuebe": [md_tabelle_daten(tabelle_md, "")],
+                       "einschuebe": [md_tabelle_daten("\n".join(kopf + reihen), "")],
                        "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
     if rest:
@@ -464,12 +488,409 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
 
 
 # --- Befunde: Quelle site/befunde.md, je Befund eine Unterseite ------------------------------------
+#
+# Eine Unterseite zeigt den Text des Befunds und dazu, was sich aus dem Repository ergibt: die Deklarationen, die der Text in
+# Code-Schrift nennt (über den API-Index aufgelöst), ihren Lean-Code mit Link auf Doku und Quelltext, die Module dieser
+# Deklarationen, die betroffenen Normen (aus `stand.json`: die Normen des Moduls, die der Text nennt), den Wortlaut aus dem Kopf
+# des Moduls, den Eintrag im Register der Befunde (`Befunde/Register.lean`) und die Meldung bei Offenes Recht. Erfunden wird
+# nichts: Was sich nicht zuordnen lässt, fehlt auf der Seite.
+
+BEFUND_WAS = ("Ein **Befund** hält fest, was beim Übersetzen eines Gesetzes in Lean sichtbar wurde und beim bloßen Lesen leicht "
+              "untergeht: ein Stichtag, eine Rundung, ein Grenzfall, eine Lücke, ein Wortlaut mit zwei Lesarten oder ein mutmaßlicher "
+              "Fehler. Belegt ist er durch Sätze, die Lean geprüft hat; er gilt im Modell und unter dessen Annahmen. "
+              "[Alle Befunde und wie sie entstehen](befunde.html)")
+BEFUND_DEKL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
+                         r"(theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([^\s:({\[]+)")
+BEFUND_ART = {"theorem": "Satz", "lemma": "Satz", "def": "Definition", "abbrev": "Definition", "structure": "Struktur",
+              "inductive": "Typ", "instance": "Instanz", "class": "Klasse"}
+BEFUND_MAX_ZEILEN = 30   # längere Definitionen zeigt die Seite nur mit ihrer Signatur
 
 
-def befunde_seiten(text: str) -> tuple[str, list[dict]]:
+@functools.cache
+def lean_zeilen(datei: str) -> list[str]:
+    pfad = ROOT / datei
+    return pfad.read_text(encoding="utf-8").splitlines() if pfad.is_file() else []
+
+
+def modul_datei(modul: str) -> str:
+    """`AustrianLawLean.GebG.Mietvertrag` → `AustrianLawLean/GebG/Mietvertrag.lean`."""
+    return modul.replace(".", "/") + ".lean"
+
+
+@functools.cache
+def modul_kopf(datei: str) -> str:
+    """Der Dateikopf (`/-! … -/` am Anfang) einer Lean-Datei als Text."""
+    m = re.search(r"/-!(.*?)-/", "\n".join(lean_zeilen(datei)), re.S)
+    return m.group(1) if m else ""
+
+
+def modul_titel(datei: str) -> str:
+    m = re.search(r"^#\s+(.+)$", modul_kopf(datei), re.M)
+    return m.group(1).strip() if m else ""
+
+
+def bis_zuweisung(code: str) -> str:
+    """Die Aussage eines Satzes ohne Beweis: alles vor dem ersten `:=` außerhalb von Klammern, das nicht zu einem `let` gehört."""
+    tiefe, offene_let, i = 0, 0, 0
+    while i < len(code):
+        c = code[i]
+        if c in "([{⟨":
+            tiefe += 1
+        elif c in ")]}⟩":
+            tiefe -= 1
+        elif tiefe == 0 and re.match(r"\blet\b", code[i:]) and (i == 0 or not (code[i - 1].isalnum() or code[i - 1] == "_")):
+            offene_let += 1
+        elif tiefe == 0 and code.startswith(":=", i):
+            if offene_let:
+                offene_let -= 1
+            else:
+                return code[:i].rstrip() + " := …"
+        i += 1
+    return code
+
+
+def deklaration_finden(voll: str, modul: str) -> dict | None:
+    """Sucht die Deklaration `voll` (voller Name) in der Datei ihres Moduls: Zeilen (ab 1), Art, Code mit Docstring. Satz: nur
+    die Aussage; Definition, Struktur, Typ: ganz, wenn kurz, sonst nur die Signatur. `None`, wenn sie nicht in einer eigenen
+    Zeile steht (Konstruktor, Feld, erzeugte Deklaration)."""
+    datei = modul_datei(modul)
+    zeilen = lean_zeilen(datei)
+    teile = voll.split(".")
+    for k in range(len(teile) - 1, 0, -1):
+        kurz = ".".join(teile[-k:])
+        start = next((i for i, z in enumerate(zeilen) if (m := BEFUND_DEKL.match(z)) and m.group(2) == kurz), None)
+        if start is not None:
+            break
+    else:
+        return None
+    art = BEFUND_DEKL.match(zeilen[start]).group(1)
+    ende = start + 1
+    while ende < len(zeilen) and zeilen[ende].strip():
+        ende += 1
+    anfang = start
+    if start > 0 and zeilen[start - 1].rstrip().endswith("-/"):
+        j = start - 1
+        while j > 0 and not zeilen[j].lstrip().startswith("/--"):
+            j -= 1
+        if zeilen[j].lstrip().startswith("/--"):
+            anfang = j
+    doc, code = "\n".join(zeilen[anfang:start]), "\n".join(zeilen[start:ende])
+    if art in ("theorem", "lemma", "instance"):
+        code = bis_zuweisung(code)
+    elif ende - start > BEFUND_MAX_ZEILEN:
+        kopf = bis_zuweisung(code) if art in ("def", "abbrev") else "\n".join(zeilen[start:start + 1])
+        code = kopf if kopf.endswith("…") else kopf + "\n  -- … (gekürzt, ganzer Text im Quelltext)"
+    return {"voll": voll, "modul": modul, "datei": datei, "art": art, "von": anfang + 1, "bis": ende,
+            "code": (doc + "\n" if doc else "") + code}
+
+
+def lesart_typen(datei: str, code: str) -> list[str]:
+    """Typen im Modul, deren Name „Lesart“ enthält und die der Code verwendet (die Lesarten eines Befunds)."""
+    namen = []
+    for z in lean_zeilen(datei):
+        m = re.match(r"inductive\s+([A-Za-z0-9_]*Lesart[A-Za-z0-9_]*)", z)
+        if m and re.search(rf"\b{re.escape(m.group(1))}\b", code):
+            namen.append(m.group(1))
+    return namen
+
+
+def stand_gesamt() -> dict:
+    """Der Rechtsstand als ein Objekt (`stand/`, `tools/stand_daten.py`); jedes Mal frisch geladen."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import stand_daten
+    return stand_daten.laden(ROOT)
+
+
+@functools.cache
+def stand_normen() -> list[dict]:
+    return stand_gesamt()["normen"]
+
+
+ZITAT_NR = re.compile(r"(§§?|Art\.?)\s*(\d+[a-z]?)((?:\s*(?:,|und|bis|–|-)\s*\d+[a-z]?\b)*)"
+                      r"(?:\s+(?:Tarifpost|TP)\s+\d+)?(?:\s+Abs\.?\s*(\d+[a-z]?))?")
+
+
+def zitierte_stellen(text: str) -> dict[tuple[str, str], set[str]]:
+    """Die im Text genannten Stellen: (Art, Nummer) → genannte Absätze (`§ 33 Tarifpost 5 Abs 4` → {("§", "33"): {"4"}})."""
+    stellen: dict[tuple[str, str], set[str]] = {}
+    for m in ZITAT_NR.finditer(text):
+        art = "Art" if m.group(1).startswith("Art") else "§"
+        nummern = [m.group(2)] + re.findall(r"\d+[a-z]?", m.group(3) or "")
+        for i, nr in enumerate(nummern):
+            absaetze = stellen.setdefault((art, nr), set())
+            if i == 0 and m.group(4):
+                absaetze.add(m.group(4))
+    return stellen
+
+
+def norm_name(n: dict) -> str:
+    if n.get("anzeige"):
+        return n["anzeige"]
+    art = "Art." if n.get("art", "§").startswith("Art") else "§"
+    return f"{n['kurz']} {art} {n['nummer']}"
+
+
+def befund_normen(dateien: list[str], text: str) -> tuple[list[dict], bool]:
+    """Die Normen aus `stand.json`, die eine der Dateien zitiert und die der Text nennt (Paragraph oder Artikel; nennt der Text
+    ein Gesetzeskürzel, nur die Normen dieses Gesetzes). Nennt der Text keine davon, alle Normen der Dateien; der zweite Wert
+    sagt, ob die Auswahl aus dem Text stammt."""
+    stellen = zitierte_stellen(text)
+    alle = [n for n in stand_normen() if any(d in n.get("dateien", []) for d in dateien) and n.get("dokumentnummer")]
+    genannt = [n for n in alle if ("Art" if n.get("art", "§").startswith("Art") else "§", n["nummer"]) in stellen]
+    mit_kuerzel = [n for n in genannt if re.search(rf"(?<![\w-]){re.escape(n['kurz'].split()[0])}(?![\w-])", text)]
+    if mit_kuerzel:
+        genannt = mit_kuerzel
+    gesehen, aus = set(), []
+    for n in genannt or alle:
+        if n["dokumentnummer"] not in gesehen:
+            gesehen.add(n["dokumentnummer"])
+            aus.append(n)
+    return aus, bool(genannt)
+
+
+def kopf_zitate(datei: str) -> list[dict]:
+    """Die Wortlaut-Zitate im Kopf eines Moduls: Listenpunkte und Absätze mit „…“, deren Anfang eine Stelle nennt
+    (`**§ 27g Abs 1 KSchG:** „…“`, `**Abs 4:** „…“`, `§ 33 Abs 1: „…“`). Nennt der Anfang keinen Paragraphen, gilt der des
+    vorigen Zitats oder, wenn der Titel des Moduls genau einen nennt, dieser."""
+    kopf = modul_kopf(datei)
+    vor_abschnitten = re.split(r"^## ", kopf, maxsplit=1, flags=re.M)[0]
+    bloecke = re.split(r"\n\s*\n|\n(?=\* )", vor_abschnitten)
+    titel_stellen = zitierte_stellen(modul_titel(datei))
+    vorig = set(titel_stellen) if len(titel_stellen) == 1 else set()
+    aus = []
+    for b in bloecke:
+        b = re.sub(r"\s*\n\s*", " ", b.strip()).removeprefix("* ").strip()
+        if "„" not in b:
+            continue
+        m = re.match(r"(\*\*[^*]+\*\*|(?:§|Art\.?|Abs\.?)[^„:]{0,80}:)", b)
+        if not m:
+            continue
+        marke = m.group(1)
+        if not re.search(r"§|\bArt\b|\bAbs\b", marke) or re.search(r"\bRz\b", marke):
+            continue  # nur Gesetzesstellen; Richtlinien (`GebR 2025 Rz 1346`) und Rechtsprechung sind kein Wortlaut des Gesetzes
+        stellen = zitierte_stellen(marke)
+        if stellen:
+            vorig = set(stellen)
+        absaetze = set(re.findall(r"Abs\.?\s*(\d+[a-z]?)", marke))
+        aus.append({"text": b, "stellen": set(stellen) or set(vorig), "absaetze": absaetze})
+    return aus
+
+
+def befund_wortlaut(dateien: list[str], normen: list[dict], text: str) -> list[tuple[str, str]]:
+    """Die Zitate aus den Köpfen der Module zu den Normen, die der Text nennt; nennt der Text einen Absatz, nur Zitate dieses
+    Absatzes (und solche ohne Absatz). Ergebnis: (Datei, Zitat als Markdown)."""
+    stellen = zitierte_stellen(text)
+    gesucht = {("Art" if n.get("art", "§").startswith("Art") else "§", n["nummer"]) for n in normen} & set(stellen)
+    aus = []
+    for d in dateien:
+        for z in kopf_zitate(d):
+            treffer = z["stellen"] & gesucht
+            if not treffer:
+                continue
+            absaetze = set().union(*(stellen[s] for s in treffer))
+            if absaetze and z["absaetze"] and not (absaetze & z["absaetze"]):
+                continue
+            aus.append((d, z["text"]))
+    return aus
+
+
+@functools.cache
+def register_eintraege() -> list[dict]:
+    """Das Register der Befunde aus `AustrianLawLean/Befunde/Register.lean`: die Einträge der Liste `belegte` (Art, Titel, Normen,
+    Modul, Satz, Offenes Recht) und aus der Tabelle im Kopf der Satz des Moduls, auf den sich der Registersatz stützt."""
+    quelle = "\n".join(lean_zeilen("AustrianLawLean/Befunde/Register.lean"))
+    stuetze, arten = {}, {}
+    for m in re.finditer(r"^\| ([^|]+?) \|[^|]*\| `(befund_\w+)` \| `([^`]+)` \|", quelle, re.M):
+        arten[m.group(2)] = m.group(1).strip()
+        stuetze[m.group(2)] = "AustrianLawLean." + m.group(3)
+    eintraege = []
+    for m in re.finditer(r'\{ art := \.(\w+), titel := "([^"]*)",\s*normen := \[([^\]]*)\], modul := "([^"]*)",\s*'
+                         r'satz := "([^"]*)", offenesRecht := (none|some "([^"]*)") \}', quelle):
+        satz = m.group(5)
+        kurz = satz.rsplit(".", 1)[-1]
+        eintraege.append({"art": arten.get(kurz, m.group(1)), "titel": m.group(2),
+                          "normen": re.findall(r'"([^"]*)"', m.group(3)), "modul": m.group(4), "satz": satz,
+                          "stuetze": stuetze.get(kurz), "offenes_recht": m.group(7)})
+    return eintraege
+
+
+def inhalt_seite(datei: str, modul_seiten: dict[str, str]) -> str | None:
+    """Die Seite unter „Inhalt“ mit der Tabelle der Module zum Gesetz einer Lean-Datei (`site/module.md`)."""
+    return modul_seiten.get(datei.removeprefix("AustrianLawLean/"))
+
+
+def api_link_html(voll: str, text: str) -> str:
+    """Link auf die Doku einer Deklaration (Pfad ab der Wurzel der Webseite; `link` setzt die Basis davor)."""
+    modul = API.modul[voll] if API is not None and voll in API.modul else voll.rsplit(".", 1)[0]
+    return (f'<a class="apiref" href="docs/{modul.replace(".", "/")}.html#{html.escape(voll, quote=True)}">'
+            f"<code>{html.escape(text)}</code></a>")
+
+
+def quelltext_url(datei: str, von: int | None = None, bis: int | None = None) -> str:
+    zeilen = f"#L{von}-L{bis}" if von else ""
+    return f"{REPO}/blob/main/{datei}{zeilen}"
+
+
+def befund_bausteine(titel: str, koerper: str, rel_url: str, thema: str, modul_seiten: dict[str, str],
+                     nor_seiten: dict[str, str]) -> dict:
+    """Die Abschnitte einer Befund-Unterseite unter dem Text (Markdown mit HTML) und die Normen für die Karte. Ohne API-Index
+    (`--api-index`) bleiben nur die Abschnitte, die ohne Auflösung der Namen auskommen."""
+    _, body = md_zu_html(f"**{titel}.** {koerper}", basis="../", seite=rel_url)
+    dekl: list[str] = []
+    module: list[str] = []
+    for m in re.finditer(r'href="\.\./docs/(AustrianLawLean/[A-Za-z0-9_/]+)\.html(?:#([^"]+))?"', body):
+        modul = m.group(1).replace("/", ".")
+        voll = html.unescape(m.group(2) or "")
+        if voll.startswith("AustrianLawLean.") and voll not in dekl:
+            dekl.append(voll)
+        if modul not in module:
+            module.append(modul)
+    offenes_recht = list(dict.fromkeys(re.findall(r"https://offenesrecht\.at/#/code/befund/\d+", koerper)))
+    register = [r for r in register_eintraege()
+                if r["satz"] in dekl or (r["stuetze"] and r["stuetze"] in dekl) or r["offenes_recht"] in offenes_recht]
+    if 0 < len(register) <= 3:  # Registersatz (Form der Befundart, Lesarten) und Modulsatz, auf den er sich stützt
+        for r in register:
+            for n in (r["satz"], r["stuetze"]):
+                if n and n not in dekl and API is not None and n in API.modul:
+                    dekl.append(n)
+                    if API.modul[n] not in module:
+                        module.append(API.modul[n])
+    for r in register:
+        modul = "AustrianLawLean." + r["modul"]
+        if (ROOT / modul_datei(modul)).is_file() and modul not in module:
+            module.append(modul)
+        if r["offenes_recht"] and r["offenes_recht"] not in offenes_recht:
+            offenes_recht.append(r["offenes_recht"])
+    dateien = [modul_datei(m) for m in module if (ROOT / modul_datei(m)).is_file()]
+    norm_dateien = [d for d in dateien if not d.startswith(("AustrianLawLean/Befunde/", "AustrianLawLean/Grundlagen/"))]
+    teile: list[str] = []
+
+    # Normen und Wortlaut
+    normen, aus_text = befund_normen(norm_dateien, koerper)
+    if register:  # die Normen der Registereinträge (mit Dokumentnummer) gehören dazu, auch wenn der Text sie nicht nennt
+        nach_nr = {n["dokumentnummer"]: n for n in stand_normen() if n.get("dokumentnummer")}
+        if not aus_text:
+            normen, aus_text = [], True
+        for r in register:
+            for s in r["normen"]:
+                m = re.search(r"\((NOR\d{8})\)", s)
+                if m and m.group(1) not in {n["dokumentnummer"] for n in normen}:
+                    normen.append(nach_nr.get(m.group(1))
+                                  or {"dokumentnummer": m.group(1), "dateien": [], "anzeige": s[:m.start()].strip()})
+    if normen and (aus_text or len(normen) <= 10):
+        zeilen = []
+        for n in normen:
+            nr = n["dokumentnummer"]
+            ziele = [f"Wortlaut im RIS: `{nr}`"]
+            if nr in nor_seiten:
+                ziele.append(f"[Gesetz im Projekt]({nor_seiten[nr]})")
+            else:
+                seite_modul = next((inhalt_seite(d, modul_seiten) for d in n.get("dateien", [])
+                                    if d in norm_dateien and inhalt_seite(d, modul_seiten)), None)
+                if seite_modul:
+                    ziele.append(f"[Module zum Gesetz]({seite_modul})")
+            notiz = f" ({n['notiz']})" if n.get("notiz") and len(n["notiz"]) <= 120 else ""
+            zeilen.append(f"- **{norm_name(n)}**{notiz}: " + " · ".join(ziele))
+        vorspann = ("Die Bestimmungen, die der Text nennt und das Modul zitiert"
+                    if aus_text else "Der Text nennt keine Bestimmung einzeln; das Modul zitiert diese")
+        teile.append(f"## Betroffene Normen\n\n{vorspann} (Fassung und Dokumentnummer aus `stand.json`):\n\n" + "\n".join(zeilen))
+    elif normen:
+        seiten_modul = sorted({s for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
+        verweis = " und ".join(f"[Module zum Gesetz]({s})" for s in seiten_modul[:2])
+        teile.append(f"## Betroffene Normen\n\nDer Text nennt keine Bestimmung einzeln; das Modul zitiert {len(normen)} Bestimmungen"
+                     + (f" ({verweis})." if verweis else "."))
+    wortlaut = befund_wortlaut(norm_dateien, [n for n in normen if "nummer" in n] if aus_text else [], koerper)
+    if wortlaut:
+        bloecke = []
+        for d in dict.fromkeys(d for d, _ in wortlaut):
+            zitate = '<div class="befund-wortlaut" markdown="1">\n\n' + "\n\n".join("> " + z for dd, z in wortlaut if dd == d) + "\n\n</div>"
+            name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
+            bloecke.append(f"<!--api-modul:{d.removesuffix('.lean')}-->\n\n{zitate}\n\n"
+                           f'<p class="quelle">Zitiert im Kopf von <a href="{d}">{html.escape(name)}</a> '
+                           f'(<a href="{quelltext_url(d)}">Quelltext</a>); Quelle: RIS, CC BY 4.0.</p>')
+        teile.append("## Wortlaut\n\n" + "\n\n".join(bloecke))
+
+    # Lean-Code
+    funde = []
+    for voll in dekl:
+        if API is None or voll not in API.modul:
+            continue
+        f = deklaration_finden(voll, API.modul[voll])
+        if f:
+            funde.append(f)
+    for modul in module:  # Typen der Lesarten, die der Code verwendet, vorneweg
+        datei = modul_datei(modul)
+        code = "\n".join(f["code"] for f in funde if f["datei"] == datei)
+        for name in reversed(lesart_typen(datei, code) if code else []):
+            voll = next((k for k in (API.kandidaten(name) if API else []) if API.modul[k] == modul), None)
+            if voll and not any(f["voll"] == voll for f in funde) and (f := deklaration_finden(voll, modul)):
+                funde.insert(0, f)
+    if funde:
+        bloecke = []
+        for f in funde:
+            kurz = f["voll"].removeprefix(f["modul"] + ".")
+            titel = (f'{BEFUND_ART.get(f["art"], f["art"])} {api_link_html(f["voll"], kurz)} '
+                     f'<span class="quelle">in {html.escape(f["modul"].removeprefix("AustrianLawLean."))} · '
+                     f'<a href="{quelltext_url(f["datei"], f["von"], f["bis"])}">Quelltext, Zeile {f["von"]}</a></span>')
+            bloecke.append(f'<div class="befund-lean"><!--api-modul:{f["datei"].removesuffix(".lean")}-->'
+                           f'<p class="satz-titel">{titel}</p>{lean_html(f["code"])}</div>')
+        saetze = sum(1 for f in funde if f["art"] in ("theorem", "lemma"))
+        erklaerung = ("Die Deklarationen, die der Text nennt, mit Docstring; bei Sätzen steht nur die Aussage, der Beweis "
+                      "(„…“) steht im Quelltext. Ein Klick auf einen Namen führt in die Doku.")
+        teile.append(f"## In Lean\n\n{erklaerung}\n\n" + "\n\n".join(bloecke))
+    else:
+        saetze = 0
+
+    # Herkunft und Stand
+    punkte = []
+    for d in dateien:
+        name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
+        titel = modul_titel(d)
+        fassung = re.search(r"[Gg]eltende Fassung am (\d{1,2}\. \w+ \d{4})", modul_kopf(d))
+        punkte.append(f"- **Belegt im Modul** [{name}]({d})" + (f": {titel}" if titel else "")
+                      + f" ([Quelltext]({quelltext_url(d)})"
+                      + (f", [Module zum Gesetz]({inhalt_seite(d, modul_seiten)})" if inhalt_seite(d, modul_seiten) else "") + ")" + (f"; Rechtsstand: geltende Fassung am {fassung.group(1)}" if fassung else ""))
+    for u in offenes_recht:
+        punkte.append(f"- **Auch gemeldet bei Offenes Recht:** [Befund {u.rsplit('/', 1)[-1]}]({u}) "
+                      "([über die Plattform](verwandte/offenes-recht.html))")
+    for r in register:
+        geklaert = re.search(r"\((geklärt durch [^)]*)\)", r["titel"])
+        satz = r["satz"].rsplit(".", 1)[-1]
+        stuetze = (f", gestützt auf {api_link_html(r['stuetze'], r['stuetze'].removeprefix('AustrianLawLean.'))}"
+                   if r["stuetze"] and API is not None and r["stuetze"] in API.modul else "")
+        normen_r = ", ".join(r["normen"])
+        punkte.append(f"- **Register der Befunde:** {html.escape(r['art'])}, „{html.escape(r['titel'])}“ ({normen_r}); "
+                      f"Satz {api_link_html(r['satz'], satz) if API is not None and r['satz'] in API.modul else f'`{satz}`'}{stuetze}"
+                      + (f". *{geklaert.group(1).capitalize()}.*" if geklaert else ""))
+    if saetze:
+        punkte.append(f"- **Stand:** {saetze} {'Satz' if saetze == 1 else 'Sätze'} im Modell bewiesen, vom Lean-Kernel geprüft "
+                      "(ohne `sorry` und eigene Axiome)")
+    elif funde:
+        punkte.append("- **Stand:** Der Text nennt Definitionen, aber keinen eigenen Satz; das Ergebnis folgt aus der Rechnung des Modells")
+    if thema.startswith("Neu"):
+        punkte.append("- **Thema:** noch nicht eingeordnet")
+    if punkte:
+        teile.append("## Herkunft und Stand\n\n" + "\n".join(punkte))
+    karte = ", ".join(dict.fromkeys(norm_name(n) for n in normen[:3])) if aus_text else ""
+    return {"md": "\n\n".join(teile), "karte": karte}
+
+
+def nor_seiten_aus(gesetze_liste: list[dict]) -> dict[str, str]:
+    """Dokumentnummer → Seite des Gesetzes im Projekt (Tabellenseiten aus `tools/gesetze_seite.py`)."""
+    aus: dict[str, str] = {}
+    for s in gesetze_liste:
+        if s.get("tiefe") == 2:
+            for nr in re.findall(r"/(NOR\d{8})/", s["md"]):
+                aus.setdefault(nr, s["rel_url"])
+    return aus
+
+
+def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
+                   nor_seiten: dict[str, str] | None = None) -> tuple[str, list[dict]]:
     """Zerlegt `site/befunde.md`: Jeder Listenpunkt „- **Titel.** Text“ unter einer Überschrift „## …“ wird
     eine Unterseite `befunde/<slug>.html`; die Übersicht behält Einleitung und Überschriften und zeigt je
-    Abschnitt Karten. Leere Abschnitte (etwa „Neu, noch nicht eingeordnet“) entfallen."""
+    Abschnitt Karten. Leere Abschnitte (etwa „Neu, noch nicht eingeordnet“) entfallen. Unter dem Text jeder Unterseite stehen
+    Normen, Wortlaut, Lean-Code, Herkunft und Stand (`befund_bausteine`)."""
     m = re.search(r"^## ", text, re.M)
     einleitung, rest = (text[:m.start()], text[m.start():]) if m else (text, "")
     uebersicht, seiten, vergeben = [einleitung.rstrip() + "\n"], [], set()
@@ -490,19 +911,24 @@ def befunde_seiten(text: str) -> tuple[str, list[dict]]:
             while slug in vergeben:
                 slug += "-2"
             vergeben.add(slug)
+            rel_url = f"befunde/{slug}.html"
+            b = befund_bausteine(titel, koerper, rel_url, thema, modul_seiten or {}, nor_seiten or {})
             zurueck = '<p class="quelle"><a href="../befunde.html">← Alle Befunde</a></p>\n\n'
-            md = (zurueck + f"# {titel}\n\n*Thema: {thema}*\n\n{koerper}\n\n"
-                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei.\n\n" + zurueck)
+            md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
+                  f"{koerper}\n\n{b['md']}\n\n"
+                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei. Keine Rechtsauskunft.\n\n" + zurueck)
             klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", koerper))
             klar = re.sub(r"\s+", " ", klar).strip()
-            kurz = klar if len(klar) <= 140 else klar[:140].rsplit(" ", 1)[0] + " …"
-            e = {"sort_key": (nr, len(karten), titel), "titel": titel, "kurz": kurz,
-                 "rel_url": f"befunde/{slug}.html", "md": md}
+            grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
+            kurz = klar if len(klar) <= grenze else klar[:grenze].rsplit(" ", 1)[0] + " …"
+            if b["karte"]:
+                kurz = f"{b['karte']} · {kurz}"
+            e = {"sort_key": (nr, len(karten), titel), "titel": titel, "kurz": kurz, "rel_url": rel_url, "md": md}
             karten.append(e)
             seiten.append(e)
         if karten:
             anzahl = f"{len(karten)} Befund" + ("e" if len(karten) != 1 else "")
-            uebersicht.append(f"{kopf}\n\n{anzahl}.\n\n{uebersicht_karten_html(karten)}\n")
+            uebersicht.append(f"{kopf}\n\n{anzahl}.\n\n{uebersicht_karten(karten)}\n")
     return "\n".join(uebersicht), seiten
 
 
@@ -795,7 +1221,7 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
     return "".join(aus)
 
 
-# Markdown-Tabellen, die sortier- und filterbar werden (`site/seite.js`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
+# Markdown-Tabellen, die sortier- und filterbar werden (`web/src/scripts/tabelle.ts`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
 SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
                            ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text")}
 
@@ -833,8 +1259,8 @@ def md_tabelle_daten(md: str, klasse: str = "") -> dict:
 
 
 def md_tabelle_einschub(md: str) -> str:
-    """Markdown-Tabelle eines Platzhalters: im zweiten Durchgang für Astro als Einschub (`md_tabelle_daten`), sonst unverändert."""
-    return einschub(md_tabelle_daten(md), md) if EINSCHUEBE is not None else md
+    """Markdown-Tabelle eines Platzhalters als Einschub (`md_tabelle_daten`)."""
+    return einschub(md_tabelle_daten(md))
 
 
 def fragment_aufloesen(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
@@ -1033,12 +1459,12 @@ FRAGEN_GRUPPE = {
     "Rechtsanwaltstarif": 7,  # AustrianLawLean/Fragen/Rechtsanwaltstarif.lean
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean
     # AustrianLawLean/Fragen/<Datei>.lean
-    "Staatsbuergerschaft": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Studentenheim": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3,
+    "Staatsbuergerschaft": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Studentenheim": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Waehlerevidenz": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3,
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2,
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "Berufsreifepruefung": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Umweltinformation": 7,
-    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
-    "Pflichten": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
+    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
+    "Pflichten": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "Kriegsopfer": 2, "Heimopfer": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
 }
@@ -1101,29 +1527,24 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
-# Während des zweiten Durchgangs einer Seite für Astro (`--daten`) sammelt diese Liste die Einschübe: Erzeuger von Tabellen und
-# Karten schreiben dann eine Marke statt HTML (`einschub`), `einschub_teile` setzt die Seite daraus zusammen.
+# Während eine Seite entsteht, sammelt diese Liste ihre Einschübe: Erzeuger von Tabellen, Karten und Blöcken aus Daten schreiben
+# eine Marke in den Text (`einschub`), `einschub_teile` setzt die Seite daraus zusammen (Teile für `web/src/pages/[...pfad].astro`).
 EINSCHUEBE: list[dict] | None = None
 
 
-def einschub(daten: dict, html_alt: str) -> str:
-    """Im zweiten Durchgang für Astro eine Marke statt `html_alt` und `daten` (`{"tabelle": …}` oder `{"karten": …}`) gemerkt."""
+def einschub(daten: dict) -> str:
+    """Merkt `daten` (`{"tabelle": …}`, `{"karten": …}` oder ein Block) als Einschub der Seite, die gerade entsteht, und gibt die
+    Marke zurück. Außerhalb einer Seite (dort wird nur die Liste der Unterseiten gebraucht) wird nichts gemerkt."""
     if EINSCHUEBE is None:
-        return html_alt
+        return ""
     EINSCHUEBE.append(daten)
     return f'\n<div data-einschub="{len(EINSCHUEBE) - 1}"></div>\n'
 
 
-def uebersicht_karten_html(eintraege: list[dict]) -> str:
-    karten = [
-        f'<a href="{html.escape(e["rel_url"])}">'
-        f'<b>{html.escape(e.get("karte_titel", e["titel"]))}</b>'
-        f'<span>{html.escape(e["kurz"])}</span></a>'
-        for e in eintraege
-    ]
-    daten = {"karten": {"eintraege": [{"href": e["rel_url"], "titel": e.get("karte_titel", e["titel"]), "kurz": e["kurz"]}
-                                      for e in eintraege]}}
-    return einschub(daten, f'<div class="entry">{"".join(karten)}</div>')
+def uebersicht_karten(eintraege: list[dict]) -> str:
+    """Übersichtskarten (`web/src/components/Karten.astro`) zu Unterseiten."""
+    return einschub({"karten": {"eintraege": [{"href": e["rel_url"], "titel": e.get("karte_titel", e["titel"]), "kurz": e["kurz"]}
+                                              for e in eintraege]}})
 
 
 def kursiv(text: str) -> str:
@@ -1176,9 +1597,7 @@ def steuern_kennzahl(zeilen: list[dict]) -> str:
     land = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN)
     bund = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN and z["land"] == "Bundesweit")
     daten = {"steuernKennzahl": {"alle": alle, "abgeschafft": abgeschafft, "land": land, "bund": bund, "modelliert": modelliert}}
-    return einschub(daten, f'<p class="kennzahl"><b>{alle - abgeschafft} geltende Steuern, Abgaben und Gebühren</b>, dazu '
-                    f"{abgeschafft} abgeschaffte. {land} davon sind Landes- und Gemeindeabgaben ({bund} aus Bundesgesetzen, die "
-                    f"übrigen aus den neun Ländern, je Land einzeln gezählt). Im Modell: {modelliert} von {alle}.</p>")
+    return einschub(daten)
 
 
 def steuern_uebersicht(zeilen: list[dict]) -> str:
@@ -1254,7 +1673,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
                 modell += f'<br><span class="satzname">Definition oder Satz: <code>{e(z["satzname"])}</code></span>'
         else:
             modell = '<span class="leer">nicht modelliert</span>'
-        im_modell = "modelliert" if z["module"] else "nicht modelliert"   # Auswahlfilter der Spalte (site/seite.js)
+        im_modell = "modelliert" if z["module"] else "nicht modelliert"   # Auswahlfilter der Spalte (web/src/scripts/tabelle.ts)
         auch = ""
         belege = ""
         if z.get("volksmund"):
@@ -1275,7 +1694,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
     return (STEUERN_KOPF + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
 
 
-# Kopf der Steuertabellen: sortier- und filterbar (site/seite.js, AGENTS.md 3c); dasselbe in web/src/pages/steuern/[gruppe].astro
+# Kopf der Steuertabellen: sortier- und filterbar (web/src/scripts/tabelle.ts, AGENTS.md 3c); dasselbe in web/src/pages/steuern/[gruppe].astro
 STEUERN_KOPF = ('<table class="steuern sortierbar"><thead><tr><th data-filter="text">Name</th><th data-filter="text">Rechtsgrundlage</th>'
                 '<th data-filter="text">Satz oder Betrag</th><th data-filter="text">Erhebung und Ertrag</th>'
                 '<th data-filter="wahl">Im Modell</th></tr></thead><tbody>')
@@ -1334,38 +1753,10 @@ def steuern_daten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict
     return seiten
 
 
-def steuern_seiten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict]:
-    """Je Steuergruppe eine eigene Unterseite unter `steuern/<slug>.html`."""
-    e = html.escape
-    seiten: list[dict] = []
-    for gruppe in STEUER_GRUPPEN:
-        drin = [z for z in zeilen if z["gruppe"] == gruppe]
-        if not drin:
-            continue
-        modelliert = sum(1 for z in drin if z["module"])
-        teile = [
-            f"# {e(gruppe)}\n",
-            "[← Alle Steuern und Abgaben](steuern.md)\n",
-            f"**{len(drin)} Einträge**, davon **{modelliert} im Modell**. Stand der Beträge: 7. Dezember 2026 "
-            f"(inoffiziell, keine Rechtsauskunft).\n",
-        ]
-        if gruppe in STEUER_LAND_GRUPPEN:
-            for land in STEUER_LAENDER:
-                im_land = [z for z in drin if z["land"] == land]
-                if im_land:
-                    kopf = "Bundesweit, Bundesgesetze" if land == "Bundesweit" else land
-                    teile.append(f'\n<h2 id="{slugify(land)}">{e(kopf)}</h2>\n\n{len(im_land)} Einträge.\n')
-                    teile.append(steuern_tabelle(im_land, modul_seiten))
-        else:
-            teile.append(steuern_tabelle(drin, modul_seiten))
-        seiten.append({"rel_url": f"steuern/{slugify(gruppe)}.html", "md": "\n".join(teile)})
-    return seiten
-
-
 # --- Gerüst ----------------------------------------------------------------------------------------
 
 
-def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[str, str, str]]]]:
+def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple]]]:
     """`MENUE` ohne die Seiten, die in diesem Bau fehlen (API-Dokumentation, Deklarationskarte)."""
     def da(ziel: str) -> bool:
         return (hat_docs or not ziel.startswith("docs/")) and (hat_leanviz or not ziel.startswith("leanviz/"))
@@ -1374,7 +1765,10 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[
 
 def menue_pruefen() -> None:
     """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
-    ziele = [z for _, _, eintraege in MENUE for z, _, _ in eintraege]
+    ziele = [e[0] for _, _, eintraege in MENUE for e in eintraege]
+    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, _ in (e[3] if len(e) > 3 else [])]
+    for z in {z for z in unter if unter.count(z) > 1}:
+        raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
         if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
@@ -1384,7 +1778,7 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     """Die Übersicht der Startseite: je Gruppe des Menüs ein Abschnitt mit ihren Seiten."""
     return '<div class="wege">' + "".join(
         f'<section><h2>{g}</h2><p>{satz}</p><ul>'
-        + "".join(f'<li><a href="{z}">{n}</a> <span>{kurz}</span></li>' for z, n, kurz in eintraege)
+        + "".join(f'<li><a href="{z}">{n}</a> <span>{kurz}</span></li>' for z, n, kurz, *_ in eintraege)
         + "</ul></section>" for g, satz, eintraege in menue(hat_docs, hat_leanviz)) + "</div>"
 
 
@@ -1394,7 +1788,7 @@ SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:th
 
 
 def kennzahlen() -> str:
-    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
@@ -1409,7 +1803,7 @@ def kennzahlen() -> str:
 
 
 def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))["stand"])
+    stand = datetime.date.fromisoformat(stand_gesamt()["stand"])
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
     return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
@@ -1437,7 +1831,7 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
         defs += len(def_re.findall(t))
         if re.search(r"^import\s+\S*Grundlagen\.WertungSchnittstelle\b", t, re.M):
             schnittstelle_module += 1
-    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
     judikatur = stand.get("judikatur", [])
@@ -1467,10 +1861,8 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
     return "\n".join(zeilen)
 
 
-# Suchverzeichnis (`suche.json`): [Titel, Pfad, Menüname] je erzeugter Seite, in der Reihenfolge des Baus.
-SUCHE: list[list[str]] = []
-# Mit `--daten`: jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md, Schritt U1). `art` sagt,
-# wer die Seite in Astro baut: "text" mit dem HTML-Fragment aus Python, sonst eine eigene Route aus eigenen Daten (U3).
+# Jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md). `art` sagt, wer die Seite in Astro baut:
+# "text" mit dem HTML-Fragment aus Python (`body`) oder mit Einschüben (`teile`), sonst eine eigene Route aus eigenen Daten (U3).
 DATEN_SEITEN: list[dict] = []
 DATEN_GESETZE: dict = {}   # aus tools/gesetze_seite.py: je Gesetz die Seite mit ihren Einheiten, dazu die Liste aller Gesetze
 DATEN_STEUERN: list[dict] = []   # je Steuergruppe eine Seite (steuern_daten)
@@ -1478,39 +1870,13 @@ DATEN_GRUNDRECHTE: list[dict] = []   # je Katalog eine Seite (grundrechte_daten)
 DATEN_UMFANG: dict = {}   # Daten der Umfangskarte (karte.html), als statische Datei nachgeladen (tools/umfang_karte.py, karte_daten)
 
 
-def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
-          basis: str = "", pfad: str = "", art: str = "text") -> str:
-    """Das Gerüst jeder Seite. `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst (Standard: `aktuell`)."""
-    nav = []
-    bereich = ""
-    for gruppe, _, eintraege in menue(hat_docs, hat_leanviz):
-        links = []
-        for z, n, _ in eintraege:
-            hier = z == aktuell
-            if hier:
-                bereich = n
-            ziel = z if z.startswith("https:") else basis + z
-            links.append(f'<a href="{ziel}"{" class=hier" if hier else ""}>{n}</a>')
-        nav.append(f'<details name="m"><summary>{gruppe}</summary><div>{"".join(links)}</div></details>')
-    SUCHE.append([titel, pfad or aktuell, bereich])
+def eintragen(titel: str, aktuell: str, pfad: str = "", art: str = "text", body: str | None = None,
+              teile: list[dict] | None = None) -> None:
+    """Trägt eine Seite ins Register ein (`seiten.json`). `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst
+    (Standard: `aktuell`); `bereich` ist der Name der Hauptseite im Menü (für die Suche)."""
+    bereich = next((n for _, _, eintraege in MENUE for z, n, *_ in eintraege if z == aktuell), "")
     DATEN_SEITEN.append({"pfad": pfad or aktuell, "titel": titel, "aktuell": aktuell, "bereich": bereich, "art": art,
-                         **({"body": body} if art == "text" else {})})
-    kopf = TITEL if titel == TITEL else f"{titel} · {TITEL}"
-    start = " class=start" if aktuell == "index.html" else ""
-    return (f'<!doctype html><html lang="de"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{html.escape(kopf)}</title><link rel="icon" href="{basis}favicon.svg">'
-            f'<link rel="stylesheet" href="{basis}style.css"><script src="{basis}modus.js"></script>'
-            f'<script src="{basis}seite.js" data-basis="{basis}" defer></script></head>'
-            f'<body{start}><a class="sprung" href="#text">Zum Inhalt</a>'
-            f'<header><a class="brand" href="{basis}index.html">{TITEL}</a>'
-            f'<nav id="menue" popover aria-label="Menü">{"".join(nav)}</nav>'
-            f'<button class="menue-knopf" popovertarget="menue">Menü</button></header>'
-            f'<div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft. '
-            f'<a href="{basis}index.html#haftungsausschluss">Haftungsausschluss</a></div>\n<main id="text">\n{body}\n</main>\n'
-            f'<footer>Rechtsstand {rechtsstand()}. Gesetzestexte: RIS, CC BY 4.0. Code: '
-            f'<a href="{REPO}">GitHub</a>, Apache-2.0. '
-            f'<a href="{basis}impressum.html">Impressum und Datenschutz</a></footer>\n</body></html>\n')
+                         **({"teile": teile} if teile is not None else {"body": body} if art == "text" else {})})
 
 
 # --- API-Dokumentation ohne fremde Server ------------------------------------------------------------
@@ -1729,11 +2095,10 @@ def ausprobieren_tabelle(seiten: list[dict]) -> str:
 
 
 def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]
-                       ) -> tuple[dict[str, Callable[[], str]], dict[str, str], list[dict]]:
-    """Die drei Blöcke der Übersicht „Grundrechte“ (als Erzeuger, die im zweiten Durchgang für Astro Einschübe setzen, und einmal
-    erzeugt als Text) und je Katalog eine Unterseite `grundrechte/<id>.html`
-    (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`). Links auf Fragen, Fälle und Praxisfälle zeigen auf
-    die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es nicht gibt, bricht den Bau ab."""
+                       ) -> tuple[dict[str, Callable[[], str]], list[dict]]:
+    """Die drei Blöcke der Übersicht „Grundrechte“ (als Erzeuger, die Einschübe setzen) und je Katalog eine Unterseite
+    `grundrechte/<id>.html` (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`). Links auf Fragen, Fälle und
+    Praxisfälle zeigen auf die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es nicht gibt, bricht den Bau ab."""
     sys.path.insert(0, str(ROOT / "tools"))
     import grundrechte_karte as gk
     ziele = {"fragen": {}, "faelle": {}, "praxisfaelle": {}}
@@ -1762,20 +2127,35 @@ def grundrechte_seiten(fragen: list[dict], faelle: list[dict], praxisfaelle: lis
         "ZAEHLUNG": lambda: gk.seite_zaehlung(urls, einschub=einschub),
         "SCHABLONEN": lambda: gk.seite_schablonen(urls, einschub=einschub),
         "KATALOGE": lambda: gk.seite_kataloge(urls, einschub=einschub)}
-    bloecke = {name: f() for name, f in erzeuger.items()}
+    global EINSCHUEBE
+    bloecke = []  # Text und Einschübe der Blöcke, nur für die Prüfung der Links
+    for f in erzeuger.values():
+        EINSCHUEBE = []
+        bloecke += [f(), EINSCHUEBE]
+    EINSCHUEBE = None
     unterseiten = gk.katalog_seiten(urls)
     vorhanden = {e["rel_url"] for liste in (fragen, faelle, praxisfaelle) for e in liste}
-    for quelle, text in [("grundrechte.md", t) for t in bloecke.values()] + [(u["rel_url"], u["md"]) for u in unterseiten]:
-        for h in re.findall(r'href="((?:fragen|faelle|praxisfaelle)/[^"#]+)', text):
-            if h not in vorhanden:
-                API_FEHLER.append(f"{quelle}: Link auf eine Seite, die es nicht gibt: {h}")
+    for quelle, daten in [("grundrechte.md", bloecke)] + [(u["rel_url"], u["daten"]) for u in unterseiten]:
+        for h in verweise(daten):
+            if re.match(r"(?:fragen|faelle|praxisfaelle)/", h) and h.split("#")[0] not in vorhanden:
+                API_FEHLER.append(f"{quelle}: Link auf eine Seite, die es nicht gibt: {h.split('#')[0]}")
     ziele = {u["rel_url"] for u in unterseiten}
-    for text in bloecke.values():  # Verweise der Übersicht auf Einträge: die Unterseite muss es geben
-        for h in re.findall(r'href="(grundrechte/[^"#]+)', text):
-            if h not in ziele:
-                API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
-    return erzeuger, bloecke, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "md": u["md"],
-                      "quelle_datei": "", "daten": u["daten"]} for n, u in enumerate(unterseiten)]
+    for h in verweise(bloecke):  # Verweise der Übersicht auf Einträge: die Unterseite muss es geben
+        if h.startswith("grundrechte/") and h.split("#")[0] not in ziele:
+            API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h.split('#')[0]}")
+    return erzeuger, [{"sort_key": (n,), "titel": u["titel"], "kurz": u["kurz"], "rel_url": u["rel_url"], "quelle_datei": "",
+                       "daten": u["daten"]} for n, u in enumerate(unterseiten)]
+
+
+def verweise(daten: object) -> list[str]:
+    """Alle Linkziele in Text und Daten: `href="…"` in HTML-Teilen und Werte von Schlüsseln `href`."""
+    if isinstance(daten, str):
+        return [html.unescape(h) for h in re.findall(r'href="([^"]*)"', daten)]
+    if isinstance(daten, dict):
+        return [h for k, v in daten.items() for h in ([v] if k == "href" and isinstance(v, str) else verweise(v))]
+    if isinstance(daten, list):
+        return [h for x in daten for h in verweise(x)]
+    return []
 
 
 def zeilen_aufloesen(zeilen: list[dict], basis: str, seite: str) -> list[dict]:
@@ -1795,10 +2175,11 @@ def zeilen_aufloesen(zeilen: list[dict], basis: str, seite: str) -> list[dict]:
 EINSCHUB_MARKE = re.compile(r'<div data-einschub="(\d+)"></div>')
 
 
-def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite: str) -> list[dict]:
-    """Eine Textseite mit Einschüben für Astro: der Text (Markdown mit Marken `<div data-einschub="N"></div>` statt der
-    Tabellen und Karten) in HTML-Teilen, dazwischen je Einschub die Daten für `Tabelle.astro` oder `Karten.astro`."""
-    _, body = md_zu_html(md, toc=toc, basis=basis, seite=seite)
+def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite: str,
+                   eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> tuple[str, list[dict]]:
+    """Eine Textseite für Astro: Titel und der Text (Markdown mit Marken `<div data-einschub="N"></div>` statt der Tabellen,
+    Karten und Blöcke) in HTML-Teilen, dazwischen je Einschub die Daten für `Tabelle.astro`, `Karten.astro` usw."""
+    titel, body = md_zu_html(md, toc=toc, basis=basis, seite=seite, eigenes_modul=eigenes_modul, importe=importe)
     teile, pos = [], 0
     for m in EINSCHUB_MARKE.finditer(body):
         e = einschuebe[int(m.group(1))]
@@ -1809,7 +2190,7 @@ def einschub_teile(md: str, einschuebe: list[dict], toc: bool, basis: str, seite
         pos = m.end()
     if len(teile) != 2 * len(einschuebe):
         raise SystemExit(f"FEHLER (Daten für Astro): {seite}: {len(teile) // 2} von {len(einschuebe)} Einschüben im HTML gefunden")
-    return teile + [{"html": body[pos:]}]
+    return titel, teile + [{"html": body[pos:]}]
 
 
 def grundrechte_daten(liste: list[dict]) -> list[dict]:
@@ -1827,23 +2208,22 @@ def grundrechte_daten(liste: list[dict]) -> list[dict]:
     return aus
 
 
-def umfang_karte_block(astro: bool = False) -> str:
+def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
-    (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`. Mit `astro` (zweiter Durchgang für Astro)
-    ein Einschub für `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen), danach die Rangliste."""
+    (`tools/ris_umfang.py`) und `stand.json`, Daten der Karte aus `tools/umfang_karte.py`: ein Einschub für
+    `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen), danach die Rangliste."""
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
+    import gesetze_seite
     import umfang_karte
     umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
-    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    stand = stand_gesamt()
     liste = json.loads((ROOT / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
-    seiten = {g["gesetzesnummer"]: f"gesetze/{g['kurz'].lower()}.html" for g in liste
+    seiten = {g["gesetzesnummer"]: f"gesetze/{gesetze_seite.gesetz_seitenname(g['kurz'])}.html" for g in liste
               if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
-    if not astro:
-        return umfang_karte.interaktiv(umfang, stand, seiten)
     DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
-    return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}}, "")
+    return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}})
 
 
 
@@ -1897,14 +2277,18 @@ def dot_platzhalter(text: str) -> str:
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
-def statisch_kopieren(ziel: Path, astro: bool = False) -> None:
-    """Dateien, die unverändert auf die Seite kommen (Stil, Skripte, Bilder, Schriften, Rechtsstand). Für Astro (`astro`) ohne
-    `seite.js`: Dort bündelt Vite die Module aus `web/src/scripts/` (Schritt U4)."""
+def statisch_kopieren(ziel: Path) -> None:
+    """Dateien, die Astro unverändert übernimmt (`publicDir`: Stil, `modus.js`, Bilder, Schriften, Rechtsstand). Die Skripte
+    der Seiten bündelt Vite aus `web/src/scripts/`."""
     ziel.mkdir(parents=True, exist_ok=True)
-    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js") + (() if astro else ("seite.js",)):
+    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "auftrag.js", "mitarbeit.json"):
         shutil.copy(ROOT / "site" / datei, ziel / datei)
     shutil.copytree(ROOT / "site" / "schriften", ziel / "schriften", dirs_exist_ok=True)
-    shutil.copy(ROOT / "stand.json", ziel / "stand.json")
+    # der Rechtsstand als eine Datei zum Herunterladen, wie vor der Aufteilung nach Gesetzen
+    sys.path.insert(0, str(ROOT / "tools"))
+    import stand_daten
+    (ziel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
+    shutil.copy(ROOT / "protocol.txt", ziel / "protocol.txt")
     if (ROOT / "site" / "umfang.svg").exists():
         shutil.copy(ROOT / "site" / "umfang.svg", ziel / "umfang.svg")
     if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
@@ -1924,14 +2308,12 @@ def statisch_kopieren(ziel: Path, astro: bool = False) -> None:
 def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     """Daten für den Bau mit Astro (`web/`): Seiten und Menü als JSON. Das Schema steht in `web/src/content.config.ts`."""
     ziel.mkdir(parents=True, exist_ok=True)
-    gruppen = [{"titel": g, "eintraege": [{"ziel": z, "name": n} for z, n, _ in eintraege]}
+    gruppen = [{"titel": g, "eintraege": [{"ziel": e[0], "name": e[1],
+                                                         **({"unter": [{"ziel": z, "name": n} for z, n in e[3]]} if len(e) > 3 else {})}
+                                                        for e in eintraege]}
                for g, _, eintraege in menue(hat_docs, hat_leanviz)]
     allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen}
     (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")
-    pfade = [s["pfad"] for s in DATEN_SEITEN]
-    doppelt = sorted({x for x in pfade if pfade.count(x) > 1})
-    if doppelt:
-        raise SystemExit(f"FEHLER: Seiten doppelt erzeugt: {doppelt}")
     seiten = [{"id": s["pfad"], "nr": nr, **s} for nr, s in enumerate(DATEN_SEITEN)]  # nr: Reihenfolge des Baus (Suche)
     (ziel / "seiten.json").write_text(json.dumps(seiten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ziel / "gesetze").mkdir(exist_ok=True)
@@ -1948,49 +2330,67 @@ def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
                                                              encoding="utf-8")
     (ziel / "gesetze-alle.json").write_text(json.dumps(DATEN_GESETZE["alle"], ensure_ascii=False, separators=(",", ":")),
                                             encoding="utf-8")
+    (ziel / "sachgebiete").mkdir(exist_ok=True)
+    for sg in DATEN_GESETZE.get("sachgebiete", []):
+        (ziel / "sachgebiete" / f"{sg['id']}.json").write_text(
+            json.dumps(sg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+    sys.path.insert(0, str(ROOT / "tools"))
+    import gesetzesgruppen  # Seiten der Gruppen kleiner Gesetze (gesetze/gruppen/<id>.html): eigenes Werkzeug, nur Daten
+    try:
+        gesetzesgruppen.daten_schreiben(ziel, ROOT)
+    except ValueError as exc:
+        raise SystemExit(f"FEHLER (Gesetzesgruppen): {exc}") from exc
+
+
+def daten_leeren(ziel: Path) -> None:
+    """Legt das Verzeichnis der Daten neu an. Gelöscht wird nur, was nach einem früheren Lauf aussieht (leer oder mit
+    `allgemein.json`), damit ein Tippfehler im Aufruf kein fremdes Verzeichnis leert."""
+    if ziel.exists():
+        if not ziel.is_dir() or (any(ziel.iterdir()) and not (ziel / "allgemein.json").is_file()):
+            raise SystemExit(f"FEHLER: {ziel} ist kein Verzeichnis der Daten (allgemein.json fehlt); nichts gelöscht")
+        shutil.rmtree(ziel)
+    ziel.mkdir(parents=True)
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("ausgabe", type=Path, nargs="?")
-    p.add_argument("--api-docs", type=Path, default=None)
+    p.add_argument("--daten", type=Path, default=None,
+                   help="Verzeichnis für die Daten des Baus mit Astro (web/.daten); wird neu angelegt")
+    p.add_argument("--check-only", action="store_true",
+                   help="Prüft Links und API-Verweise ohne Syntaxhervorhebung und ohne Dateien zu schreiben")
+    p.add_argument("--api-docs", type=Path, default=None,
+                   help="Ausgabe von doc-gen4; prüft die Anker der API-Verweise darin und legt sie lokalisiert nach DATEN/statisch/docs")
     p.add_argument("--mathjax", type=Path, default=None,
                    help="Verzeichnis aus tools/mathjax_holen.sh; die API-Dokumentation lädt MathJax dann von der eigenen Seite")
-    p.add_argument("--leanviz", type=Path, default=None)
+    p.add_argument("--leanviz", type=Path, default=None, help="LeanViz-Seite; landet unter DATEN/statisch/leanviz")
     p.add_argument("--ausprobieren", type=Path, default=None,
                    help="Verzeichnis mit den Ausgaben von `lake env lean` für die Seiten unter „Ausprobieren“ "
                         "(<name>.txt je Seite aus site/pruefungen.json; erzeugt von tools/pruefungen_ausgaben.sh)")
     p.add_argument("--api-index", type=Path, default=None,
                    help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
-    p.add_argument("--daten", type=Path, default=None,
-                   help="schreibt zusätzlich die Daten für den Bau mit Astro in dieses Verzeichnis (web/.daten, konzepte/astro-umstieg.md)")
-    p.add_argument("--check-only", action="store_true",
-                   help="Prüft Links und API-Verweise ohne Syntaxhervorhebung und ohne Ausgabedateien zu schreiben")
     a = p.parse_args()
-    if not a.check_only and a.ausgabe is None:
-        p.error("AUSGABE erforderlich (außer mit --check-only)")
-    if a.daten is not None and a.check_only:
-        p.error("--daten geht nicht mit --check-only")
+    if a.check_only == (a.daten is not None):
+        p.error("genau eines von --daten und --check-only angeben")
+    if a.check_only and (a.leanviz is not None or a.mathjax is not None):
+        p.error("--leanviz und --mathjax nur mit --daten")
     global API, API_AUSNAHMEN, CHECK_ONLY, EINSCHUEBE
     CHECK_ONLY = a.check_only
     if a.api_index is not None:
         API = ApiIndex(a.api_index, a.api_docs)
         API_AUSNAHMEN = api_ausnahmen_laden()
     menue_pruefen()
-    aus: Path | None = a.ausgabe
     hat_docs = a.api_docs is not None
     hat_leanviz = a.leanviz is not None
-    if not CHECK_ONLY:
-        assert aus is not None
-        aus.mkdir(parents=True, exist_ok=True)
+    if a.daten is not None:
+        daten_leeren(a.daten)
+        statisch = a.daten / "statisch"
+        statisch_kopieren(statisch)
         if hat_docs:
-            shutil.copytree(a.api_docs, aus / "docs", dirs_exist_ok=True)
-            docs_lokal(aus / "docs", a.mathjax)
+            shutil.copytree(a.api_docs, statisch / "docs")
+            docs_lokal(statisch / "docs", a.mathjax)
         if hat_leanviz:
-            shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
-        statisch_kopieren(aus)
-        if a.daten is not None:
-            statisch_kopieren(a.daten / "statisch", astro=True)
+            shutil.copytree(a.leanviz, statisch / "leanviz")
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -2010,9 +2410,8 @@ def main() -> None:
                                           f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
-    grundrechte_bloecke, grundrechte_alt, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
-    if a.daten is not None:
-        DATEN_GRUNDRECHTE.extend(grundrechte_daten(grundrechte_liste))
+    grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
+    DATEN_GRUNDRECHTE.extend(grundrechte_daten(grundrechte_liste))
     sys.path.insert(0, str(ROOT / "tools"))
     import richtlinien_seite
     try:
@@ -2023,32 +2422,36 @@ def main() -> None:
         raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
     import gesetze_seite
     try:
-        gesetze_karten, gesetze_tabelle, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT)
-        DATEN_GESETZE.update(gesetze=[d["daten"] for d in gesetze_zahlen["detail"]], alle=gesetze_zahlen["alle_daten"])
+        _, _, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT)
+        DATEN_GESETZE.update(
+            gesetze=[d["daten"] for d in gesetze_zahlen["detail"]],
+            alle=gesetze_zahlen["alle_daten"],
+            sachgebiete=gesetze_zahlen["sachgebiete_daten"],
+        )
     except ValueError as exc:
         raise SystemExit(f"FEHLER (Gesetze): {exc}") from exc
-    inhalt_text, inhalt_liste = inhalt_seiten()
+    inhalt_liste = inhalt_seiten()[1]
     for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
     pruefungen.sort(key=lambda e: e["sort_key"])
-    befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
-    steuer_liste = steuern_seiten(steuer_zeilen, modul_seiten)
-    if a.daten is not None:
-        DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
+    nor_seiten = nor_seiten_aus(gesetze_liste)
+    befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"),
+                                   modul_seiten, nor_seiten)[1]
+    DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
 
     def seite_text(quelle: str) -> str:
-        """Der Markdown-Text einer Hauptseite mit allen Platzhaltern gefüllt. Im zweiten Durchgang für Astro (`EINSCHUEBE`)
-        werden Übersichten mit Karten neu erzeugt, damit sie Marken statt HTML setzen."""
-        zweiter = EINSCHUEBE is not None
+        """Der Markdown-Text einer Hauptseite mit allen Platzhaltern gefüllt; Übersichten, Tabellen und Karten setzen dabei
+        Einschübe (`einschub`)."""
         if quelle == "site/befunde.md":
-            text = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))[0] if zweiter else befunde_text
+            text = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"), modul_seiten,
+                                  nor_seiten)[0]
         else:
             text = (ROOT / quelle).read_text(encoding="utf-8")
-        # Übersichten nur erzeugen, wo ihr Platzhalter steht (im zweiten Durchgang setzt jede erzeugte Übersicht Einschübe)
+        # Übersichten nur erzeugen, wo ihr Platzhalter steht (jede erzeugte Übersicht setzt Einschübe)
         if "<!-- INHALT -->" in text:
-            text = text.replace("<!-- INHALT -->", inhalt_seiten()[0] if zweiter else inhalt_text)
+            text = text.replace("<!-- INHALT -->", inhalt_seiten()[0])
         for marke, liste, einheit in (("PRUEFUNGEN", pruefungen, ("Prüfung", "Prüfungen")),
                                       ("FRAGEN", fragen, ("Fragenseite", "Fragenseiten")),
                                       ("FAELLE", faelle, ("Fall", "Fälle")),
@@ -2058,22 +2461,20 @@ def main() -> None:
         if "<!-- DOT:" in text or "<!-- LEAN:" in text:
             text = dot_platzhalter(text)
         platzhalter = {
-            "GESETZE_KARTEN": lambda: einschub({"gesetzeKarten": {"eintraege": gesetze_zahlen["karten_daten"]}}, gesetze_karten),
-            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}, gesetze_tabelle),
+            "GESETZE_KARTEN": lambda: einschub({"gesetzeKarten": {"eintraege": gesetze_zahlen["karten_daten"]}}),
+            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}),
             "STEUERN_KENNZAHL": lambda: steuern_kennzahl(steuer_zeilen),
             "STEUERN_UEBERSICHT": lambda: steuern_uebersicht(steuer_zeilen),
             "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
-            **{f"GRUNDRECHTE_{name}": (block if zweiter else lambda b=grundrechte_alt[name]: b)
-               for name, block in grundrechte_bloecke.items()},
+            "UMFANG_KARTE": umfang_karte_block,
+            **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }
-        for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (Einschübe im zweiten Durchgang)
+        for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (jeder setzt Einschübe)
             if f"<!-- {name} -->" in text:
                 text = text.replace(f"<!-- {name} -->", erzeugen())
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
-        if zweiter and "<!-- UMFANG_KARTE -->" in text:  # sonst erst nach Markdown (`nach_md`)
-            text = text.replace("<!-- UMFANG_KARTE -->", umfang_karte_block(astro=True))
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:
@@ -2083,41 +2484,41 @@ def main() -> None:
         if "<!-- RICHTLINIEN " in text:
             try:
                 text = richtlinien_seite.ersetze_richtlinien_platzhalter(
-                    text, richtlinien_gruppen_map, richtlinien_register, quelle_name=quelle
+                    text, richtlinien_gruppen_map, richtlinien_register, einschub=einschub, quelle_name=quelle
                 )
             except ValueError as exc:
                 raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
         return text
 
+    import beitraege
+    mitarbeit = beitraege.stand_lesen()
+
     def nach_md(body: str) -> str:
-        """Platzhalter, die erst im HTML ersetzt werden (Startseite, Karte)."""
+        """Platzhalter, die erst im HTML ersetzt werden (Startseite)."""
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         if "<!-- ABSTIMMUNG -->" in body:  # Beispiele der Startseite; der Code kommt aus den Lean-Dateien
             beispiel = (ROOT / "site" / "abstimmung.html").read_text(encoding="utf-8")
             beispiel = re.sub(r"<!-- LEAN (\S+) -->",
                               lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
             body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
-        if "<!-- UMFANG_KARTE -->" in body:
-            body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
+        if "<!-- BEITRAEGE -->" in body:
+            body = body.replace("<!-- BEITRAEGE -->", beitraege.uebersicht(mitarbeit))
+        if "<!-- AUFGABEN -->" in body:
+            body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body
 
     for quelle, ausgabe in SEITEN:
+        EINSCHUEBE = []
         text = seite_text(quelle)
-        toc = ausgabe in MIT_INHALTSVERZEICHNIS
-        titel, body = md_zu_html(text, toc=toc, seite=ausgabe)
-        if not CHECK_ONLY:
-            assert aus is not None
-            (aus / ausgabe).write_text(seite(titel, nach_md(body), ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
-            if a.daten is not None:  # zweiter Durchgang: Übersichten als Einschübe aus Daten (konzepte/astro-umstieg.md)
-                EINSCHUEBE = []
-                text_einschub = seite_text(quelle)
-                einschuebe, EINSCHUEBE = EINSCHUEBE, None
-                if einschuebe:
-                    teile = einschub_teile(text_einschub, einschuebe, toc, "", ausgabe)
-                    DATEN_SEITEN[-1].pop("body")
-                    DATEN_SEITEN[-1]["teile"] = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
+        einschuebe, EINSCHUEBE = EINSCHUEBE, None
+        titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
+        teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
+        if einschuebe:
+            eintragen(titel, ausgabe, teile=teile)
+        else:
+            eintragen(titel, ausgabe, body=teile[0]["html"])
 
-    # Eigene Unterseiten pro Fall und pro Prüfung
+    # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
@@ -2126,52 +2527,38 @@ def main() -> None:
                               (ausprobieren_liste, "ausprobieren.html"),
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html"),
-                              (steuer_liste, "steuern.html"),
+                              ([{"titel": s["gruppe"], "rel_url": s["pfad"]} for s in DATEN_STEUERN], "steuern.html"),
                               (richtlinien_liste, "richtlinien.html")):
         for e in sammlung:
-            titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"],
-                                     eigenes_modul=modul_aus_datei(e.get("quelle_datei", "")),
-                                     importe=frozenset(importe_aus_datei(e.get("quelle_datei", ""))))
-            if not CHECK_ONLY:
-                assert aus is not None
-                ziel = aus / e["rel_url"]
-                ziel.parent.mkdir(parents=True, exist_ok=True)
-                art = {"steuern.html": "steuern", "grundrechte.html": "grundrechte"}.get(aktuell, "text")
-                ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../", pfad=e["rel_url"], art=art),
-                                encoding="utf-8")
-                if a.daten is not None and e.get("einschuebe"):  # Text mit Tabellen aus Daten (konzepte/astro-umstieg.md)
-                    DATEN_SEITEN[-1].pop("body")
-                    DATEN_SEITEN[-1]["teile"] = einschub_teile(e["md_einschub"], e["einschuebe"], True, "../", e["rel_url"])
+            if aktuell in ("steuern.html", "grundrechte.html"):
+                eintragen(e["titel"], aktuell, pfad=e["rel_url"], art=aktuell.removesuffix(".html"))
+                continue
+            modul = modul_aus_datei(e.get("quelle_datei", ""))
+            importe = frozenset(importe_aus_datei(e.get("quelle_datei", "")))
+            if e.get("einschuebe"):  # Text mit Tabellen aus Daten (Marken im Markdown)
+                titel, teile = einschub_teile(e["md"], e["einschuebe"], True, "../", e["rel_url"], modul, importe)
+                eintragen(titel, aktuell, pfad=e["rel_url"], teile=teile)
+            else:
+                titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"], eigenes_modul=modul, importe=importe)
+                eintragen(titel, aktuell, pfad=e["rel_url"], body=body)
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:
-        basis = "../" * e["tiefe"]
-        titel, body = md_zu_html(e["md"], toc=False, basis=basis, seite=e["rel_url"])
-        if not CHECK_ONLY:
-            assert aus is not None
-            ziel = aus / e["rel_url"]
-            ziel.parent.mkdir(parents=True, exist_ok=True)
-            art = "gesetze-alle" if e["rel_url"] == "gesetze/alle.html" else f"gesetz-{e['tiefe']}"
-            ziel.write_text(seite(titel, body, "gesetze.html", hat_docs, hat_leanviz, basis=basis, pfad=e["rel_url"], art=art),
-                            encoding="utf-8")
+        if e["rel_url"] == "gesetze/alle.html":
+            art = "gesetze-alle"
+        elif e["rel_url"].startswith("gesetze/sachgebiet/"):
+            art = "gesetze-sachgebiet"
+        else:
+            art = f"gesetz-{e['tiefe']}"
+        eintragen(e["titel"], "gesetze.html", pfad=e["rel_url"], art=art)
 
-    # Unterseiten unter Diagramme (DIAGRAMM_SEITEN: Abläufe aus site/dot.md, Stufenbau aus site/stufenbau.md)
+    # Unterseiten unter Diagramme (DIAGRAMM_SEITEN) und Verwandte Projekte (VERWANDTE_SEITEN)
     for quelle, ausgabe in DIAGRAMM_SEITEN:
-        unter_text = dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8"))
-        u_titel, u_body = md_zu_html(unter_text, toc=True, basis="../", seite=ausgabe)
-        if not CHECK_ONLY:
-            assert aus is not None
-            ziel = aus / ausgabe
-            ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
-    # Unterseiten unter Verwandte Projekte (VERWANDTE_SEITEN)
+        titel, body = md_zu_html(dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8")), toc=True, basis="../", seite=ausgabe)
+        eintragen(titel, "diagramme.html", pfad=ausgabe, body=body)
     for quelle, ausgabe in VERWANDTE_SEITEN:
-        v_titel, v_body = md_zu_html((ROOT / quelle).read_text(encoding="utf-8"), toc=True, basis="../", seite=ausgabe)
-        if not CHECK_ONLY:
-            assert aus is not None
-            ziel = aus / ausgabe
-            ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(seite(v_titel, v_body, "verwandte.html", hat_docs, hat_leanviz, basis="../", pfad=ausgabe), encoding="utf-8")
+        titel, body = md_zu_html((ROOT / quelle).read_text(encoding="utf-8"), toc=True, basis="../", seite=ausgabe)
+        eintragen(titel, "verwandte.html", pfad=ausgabe, body=body)
     # Einzelne Leserseiten ohne Eintrag in der Kopfnavigation
     for quelle, ausgabe, aktuell in LESER_SEITEN:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
@@ -2182,15 +2569,15 @@ def main() -> None:
                 "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->",
                 was_lean_beweist_zahlen(praxisfaelle, spannung_liste, fehler_liste),
             )
-        l_titel, l_body = md_zu_html(l_text, toc=True, seite=ausgabe)
-        if not CHECK_ONLY:
-            assert aus is not None
-            (aus / ausgabe).write_text(seite(l_titel, l_body, aktuell, hat_docs, hat_leanviz), encoding="utf-8")
-    if not CHECK_ONLY:
-        assert aus is not None
-        (aus / "suche.json").write_text(json.dumps(SUCHE, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        if a.daten is not None:
-            daten_schreiben(a.daten, hat_docs, hat_leanviz)
+        titel, body = md_zu_html(l_text, toc=True, seite=ausgabe)
+        eintragen(titel, aktuell, body=body)
+
+    pfade = [s["pfad"] for s in DATEN_SEITEN]
+    doppelt = sorted({x for x in pfade if pfade.count(x) > 1})
+    if doppelt:
+        raise SystemExit(f"FEHLER: Seiten doppelt erzeugt: {doppelt}")
+    if a.daten is not None:
+        daten_schreiben(a.daten, hat_docs, hat_leanviz)
 
     if API_FEHLER:
         print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)

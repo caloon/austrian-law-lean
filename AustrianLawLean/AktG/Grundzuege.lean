@@ -124,6 +124,8 @@ abgegeben. (3) Ja-Stimmen und Ja-Kapital sind getrennte Parameter, weil das Stim
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 7, 8, 28a, 34, 49, 70, 75, 84, 86, 90, 105, 121, 146 AktG, OGH RS0022293, RS0049459 | `mindestkapital_einzahlung`, `satzungsaenderung_strenger_als_einfach`, `aktionaer_nie_mehr_als_ausgabebetrag`
+
 namespace AustrianLawLean.AktG.Grundzuege
 
 /-- Mindestnennbetrag des Grundkapitals in Cent (§ 7: 70 000 Euro). -/

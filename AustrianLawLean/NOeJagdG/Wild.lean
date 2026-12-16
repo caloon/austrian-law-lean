@@ -67,6 +67,8 @@ nichts abgefragt, die Schonzeiten selbst stehen in der Verordnung (hier Paramete
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 73, 101, 102 NÖ Jagdgesetz 1974 | `ohne_schusszeit_immer_geschont`, `wildschaden_ohne_verschulden`, `wildschaden_strenger_als_tierhalter`
+
 namespace AustrianLawLean.NOeJagdG.Wild
 
 /-- Schusszeit einer Wildart nach der Verordnung (§ 73 Abs 1): festgesetzt (dann sagt der Parameter, ob der Tag in der

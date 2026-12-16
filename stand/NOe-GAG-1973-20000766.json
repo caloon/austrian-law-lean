@@ -1,0 +1,52 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000766",
+  "indizes": [
+    "37 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ GAG 1973",
+      "gesetzesnummer": "20000766",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40013361",
+      "hash": "sha256:78eb1f0285a1bd642043f657b85de6d76863ce81c9f95c29197db4d49010a117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GAG 1973",
+      "gesetzesnummer": "20000766",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40013370",
+      "hash": "sha256:82b25bcba03f2764f3697760f0c338d3ecf52979838fee1641ea1f765dfd64ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Satz der Gemeinde höchstens Höchstsatz (Abs 4)"
+    },
+    {
+      "kurz": "NÖ GAG 1973",
+      "gesetzesnummer": "20000766",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40013371",
+      "hash": "sha256:d7e1872c8d80f75f769f3a2669947bfa1cd7c6e39fc51c922b9e6dc03161b483",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

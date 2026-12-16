@@ -1,0 +1,106 @@
+{
+  "gesetzesnummer": "20002949",
+  "indizes": [
+    "21/07 Sonstiges Handels- und Wertpapierrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40045357",
+      "hash": "sha256:a3f9de463e149e9cb9f9e1d6153bd4446ffb34de1e662b75cb93c15eaa50cd15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40118815",
+      "hash": "sha256:1addf7d2f02c706ea3b2621d57b5c523d180705115ce460bbf25ff032b6359aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40045359",
+      "hash": "sha256:458f8faabe9bcc5b82c9485dd81ccceb2b230ac888cfa43629847e75ec718133",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40045360",
+      "hash": "sha256:31d65407ca4693518a431f0926ebe6f50f56d8018a056f1a2ea55bcf8f780f26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40045361",
+      "hash": "sha256:947e9aa231d5636f5b564b174144668a6222109959506ebfe4b539e98fda917f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40120153",
+      "hash": "sha256:36b33042ff85fd83d677b4f3f0c1d2c69d95ee3f8dacd278fc53b49df911b708",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ],
+      "historisch": [
+        "NOR40045370"
+      ],
+      "notiz": "Stammfassung NOR40045370 (Zwangsausgleich und Ausgleich statt Sanierungsplan) zum Vergleich zitiert, weil die Erläuterungen (124 BlgNR XXII. GP) zu ihr geschrieben sind."
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EKEG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean"
+      ]
+    }
+  ]
+}

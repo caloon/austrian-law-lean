@@ -70,6 +70,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3 B-KUVG (Pflichtversicherung in Kranken- und Unfallversicherung, Ausnahmen, Geringfügigkeit) | `kv_pflichtversichert_iff`, `ruhegenuss_nicht_unfallversichert`, `geringfuegig_nur_krankenversicherung_ausgenommen`, `kurzarbeit_nicht_geringfuegig`, `unfallausnahmen_ohne_beitragsgrundlage`
+
 namespace AustrianLawLean.BKUVG.Pflichtversicherung
 
 /-- Die modellierten Gruppen der Pflichtversicherten (§ 1 Abs 1). -/

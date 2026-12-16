@@ -58,6 +58,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1444"` (203 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1444–1446 ABGB, OGH RS0034122, RS0014090, RS0014190, RS0014213 | `nicht_berechtigt_nie`, `untaetigkeit_nie`, `stillschweigend_nur_mit_umstaenden`, `verzicht_ausdruecklich_wortlaut`
+
 namespace AustrianLawLean.ABGB.ErloeschenVereinigung
 
 /-! ## § 1444 ABGB: Entsagung -/

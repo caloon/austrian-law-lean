@@ -1,0 +1,25 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000445",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/40 Landwirtschaftliches Organisations-, Ausbildungs- und Arbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wiener Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000445",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40015064",
+      "hash": "sha256:98e66d889b4d0bcb5fa73893482ff9ffaa8d563422c5a2c426fcc558088676d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Beiträge der Kammerzugehörigen, Grundbetrag höchstens 145,34 Euro"
+    }
+  ]
+}

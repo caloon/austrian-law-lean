@@ -1,0 +1,20 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001422",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "S. VuK-VO 2023",
+      "gesetzesnummer": "20001422",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030656",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

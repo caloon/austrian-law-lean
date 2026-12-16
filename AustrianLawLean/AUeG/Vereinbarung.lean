@@ -109,6 +109,8 @@ zehn gesehen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 AÜG, OGH RS0051721, RS0029094 | `mehr_angaben_weniger_maengel`, `grundgehalt_nie_durch_verweis`, `z8_verboten_nur_ohne_sachlichen_grund`, `keine_folgepflicht_bei_verweigerung`
+
 namespace AustrianLawLean.AUeG.Vereinbarung
 
 /-- Umstände, von denen abhängt, welche Pflichtangaben nach § 11 Abs 1 AÜG erforderlich sind. -/

@@ -118,6 +118,8 @@ bindet kein Gericht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Z 6 EStG (Überführung ins Ausland, Raten über fünf bzw. zwei Jahre, Fälligstellung), § 98 Abs 1 Z 3, VwGH 2005/15/0076; EStR 2000 Rz 2518b (Richtlinie, Findok; Raten nach lit c: nach Gesetz / nach Richtlinie) | `raten_summe`, `raten_gleichmaessig`, `raten_nur_eu_auf_antrag`, `schuld_monoton`, `rz_2518b_deckt_verbundenen`, `rz_2518b_deckt_oder_offen`
+
 namespace AustrianLawLean.EStG.WegzugBetrieb
 
 open Grundlagen

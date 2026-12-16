@@ -111,6 +111,8 @@ Zu § 69 (Rang) wurde keine Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 65, 68, 69, 70, 71 AbgEO (Pfändung mit Zustellung des Zahlungsverbots, Rang und Verteilung nach Verhältnis, Erstreckung bei Unterbrechung, Fristen und Haftung des Drittschuldners, Überweisung) | `verfuegungsverbot_allein_genuegt_nicht`, `vorrang_beispiele`, `gleicher_tag_verhaeltnis`, `zuteilung_le_betrag`, `spaeter_nichts_vor_voller_deckung`, `erstreckung_beispiele`, `unterbrechung_grenze`, `anderer_drittschuldner_erlischt`
+
 namespace AustrianLawLean.AbgEO.Forderungen
 
 open AustrianLawLean.AVG.Fristen

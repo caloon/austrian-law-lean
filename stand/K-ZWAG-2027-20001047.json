@@ -1,0 +1,126 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20001047",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40021111",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40021112",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40021113",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40021114",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40021115",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40021116",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40021117",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40021118",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40021122",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
+    }
+  ]
+}

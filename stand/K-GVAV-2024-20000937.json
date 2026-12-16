@@ -1,0 +1,20 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000937",
+  "indizes": [
+    "37 Verwaltungsabgaben und Gebühren"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GVAV 2024",
+      "gesetzesnummer": "20000937",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019585",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

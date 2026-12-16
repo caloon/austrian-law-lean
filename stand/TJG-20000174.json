@@ -1,0 +1,124 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000174",
+  "indizes": [
+    "4600 Jugendförderung, Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40054368",
+      "hash": "sha256:1df96c507892f8598e775de88c7c357feae1bd134e87793434da86e5a1179de2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40042152",
+      "hash": "sha256:b00bb75f4a7433cd3557c516eb11c2e3301f9b91ea0bb12f162c08bacd5cf8be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40054373",
+      "hash": "sha256:5e8bf4ff54e391ad073c6c424543120902e87faad70d7bfd97ea59f21a3bacda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LTI40054374",
+      "hash": "sha256:19670eb8d152a44fb1db3b9129b7afffd0cbf710902b6c1d6c31582893c23c35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "LTI40054375",
+      "hash": "sha256:bbfab18863c9ed08bfa9a11e458b8516897b8efb92db3ed43210783e662cfcba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 2a": "offen",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 10a": "offen",
+        "§ 11": "modelliert",
+        "§ 12": "offen",
+        "§ 13": "modelliert",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "modelliert: ohne alkoholische Zubereitungen",
+        "§ 18a": "modelliert",
+        "§ 18b": "modelliert",
+        "§ 18c": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 21a": "offen",
+        "§ 22": "offen",
+        "§ 22a": "offen",
+        "§ 22b": "offen",
+        "§ 22c": "offen",
+        "§ 23": "offen"
+      }
+    }
+  ]
+}

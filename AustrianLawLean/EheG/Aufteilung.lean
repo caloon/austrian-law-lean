@@ -85,6 +85,8 @@ Mit Kalenderdaten rechnet `EPG.Aufteilung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 81, 82, 83, 91, 95 EheG | `geschenkte_sache_nicht_aufteilbar`, `geerbte_wohnung_mit_ausnahme_aufteilbar`, `geerbter_hausrat_mit_bedarf_aufteilbar`, `ausgleich_erhaelt_masse`, `aufteilung_nach_einem_jahr_erloschen`
+
 namespace AustrianLawLean.EheG.Aufteilung
 
 /-- Art des Vermögensgegenstandes nach § 81 EheG. -/

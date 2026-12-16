@@ -1,0 +1,45 @@
+{
+  "gesetzesnummer": "20012046",
+  "indizes": [
+    "31/05 Förderungen, Zuschüsse, Fonds"
+  ],
+  "normen": [
+    {
+      "kurz": "SKZG",
+      "gesetzesnummer": "20012046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40250760",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Voraussetzungen des Zuschusses (Profile H0, HA, HF, natürliche Person); Abgleich 9. 12. 2026: ganzes SKZG mit Ablauf des 31. 12. 2025 außer Kraft, Modul kennt es (Fassung vom 1. 12. 2025)",
+      "ausser_kraft": "2025-12-31"
+    },
+    {
+      "kurz": "SKZG",
+      "gesetzesnummer": "20012046",
+      "art": "Anlage",
+      "nummer": "Anlage I",
+      "dokumentnummer": "NOR40250766",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Haushaltsprofile; Abgleich 9. 12. 2026: ganzes SKZG mit Ablauf des 31. 12. 2025 außer Kraft, Modul kennt es (Fassung vom 1. 12. 2025)",
+      "ausser_kraft": "2025-12-31"
+    },
+    {
+      "kurz": "SKZG",
+      "gesetzesnummer": "20012046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40259270",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2025; Verweis in § 7 Abs 11 ElAbgG bleibt statisch gelesen; Abgleich 9. 12. 2026: ganzes SKZG mit Ablauf des 31. 12. 2025 außer Kraft, Modul kennt es (Fassung vom 1. 12. 2025)",
+      "befristet": "2025-12-31",
+      "ausser_kraft": "2025-12-31"
+    }
+  ]
+}

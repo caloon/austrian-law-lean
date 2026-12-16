@@ -72,6 +72,8 @@ Keine zusätzlichen. Das Verhältnis zu Art 7 Z 3 StV Wien (Maßstab der Verfass
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Volksgruppengesetz §§ 13 bis 17: Amtssprache kroatisch, slowenisch, ungarisch (nicht genannte Sprachen: nur „nicht geregelt“), drei Grundlagen für die Sprache vor Gericht (Art 66 Satz 4 St. Germain, Art 7 Z 3 StV Wien, § 13), Dolmetscher, Zustellung nur auf Deutsch (B610/12), Verletzung des rechtlichen Gehörs | `paragraph13_nur_drei_sprachen`, `anlage2_offen_nie_gewaehrleistet`, `rang_abs_nicht_nein`, `stufen_ja_wenn_eine_ja`, `stufen_nein_nur_wenn_alle_nein`, `dolmetscher_wenn_organ_nicht_maechtig`, `zustellung_alle_ausgaenge`
+
 namespace AustrianLawLean.VoGrG.Amtssprache
 
 open Grundlagen.Wertung

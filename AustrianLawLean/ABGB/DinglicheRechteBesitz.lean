@@ -86,6 +86,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 309 (33 Treffer), § 312 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 307–316 ABGB, OGH RS0009728, RS0009762, RS0009792, RS0010094, RS0010095, RS0010096, RS0010097, RS0010098, RS0010101, RS0010104, RS0010110, RS0010123, RS0010124, RS0010125, RS0010126, RS0010140, RS0010145, RS0028346, RS0034276, RS0106315, RS0108666, RS0116524, RS0126487 | `lesarten308_weichen_ab_gdw`, `stellung309_gdw`, `kannSelbstErwerben310_unter_sieben`, `genuegt312_unbeweglich`, `lesarten313_weichen_ab_gdw`, `umfang315_hoechstens_vorhanden`, `rechtmaessig316_gdw`
+
 namespace AustrianLawLean.ABGB.DinglicheRechteBesitz
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

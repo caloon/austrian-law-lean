@@ -49,6 +49,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz und mit Text: `ris.py judikatur "ABGB �
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1080 bis 1082 ABGB, OGH RS0020023, RS0020264, RS0024833 | `im_zweifel_aufschiebend`, `genehmigung_rechtzeitig_bindend`, `genehmigung_zu_spaet_ohne_uebergabe`, `ablehnung_in_frist_entfaellt`, `schwebend_bis_ablauf`
+
 namespace AustrianLawLean.ABGB.KaufAufProbe
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

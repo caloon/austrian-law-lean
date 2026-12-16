@@ -91,6 +91,8 @@ ein Tag; der Zeitpunkt (Uhrzeit) und der Nachweis der Übergabe sind nicht model
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 ZustG (Zustellung durch Übersendung), § 26, § 35 ZustG, § 32, § 33 AVG, VwGH 2006/15/0207, OGH RS0124260 | `zulaessig_gdw`, `ohne_avg33_gdw`, `ohne_sonntagFeiertag_gdw`, `nie_frueher`, `lesarten_weichen_ab_sonntag`, `lesarten_grenzen`
+
 namespace AustrianLawLean.ZustG.Uebersendung
 
 open AustrianLawLean.AVG.Fristen

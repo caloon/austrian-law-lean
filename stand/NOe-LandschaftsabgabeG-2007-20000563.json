@@ -1,0 +1,79 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000563",
+  "indizes": [
+    "36 Landesabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004058",
+      "hash": "sha256:e93fd82cf314156219cfe7d508cda0df4d2cb5116fdbc322178cd70de5e600f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40004060",
+      "hash": "sha256:5ac334250ac35881be34415a5556a3d6011147b6244c5c56f0c2587f8e34d787",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40004061",
+      "hash": "sha256:0464a0b51665fd02c24165168c3b0437573fce247baa31688f614cda20530126",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004062",
+      "hash": "sha256:85fe5515db654a6c11ad3adcb3aeb1d5d6f4a045736d8a51e75e917ee4cd4cc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40004063",
+      "hash": "sha256:75b97a5d0acf128cbf7bf02a87e956a6ab84fbd5981a3331ea13a36e7c76c71e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

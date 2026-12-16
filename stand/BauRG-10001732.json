@@ -1,0 +1,208 @@
+{
+  "gesetzesnummer": "10001732",
+  "indizes": [
+    "20/13 Sonstiges Privatrecht Allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12035382",
+      "hash": "sha256:a783a79021b7dce15471ae77d5bdca1732098dbbbaabbba72133227154b55569",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12035380",
+      "hash": "sha256:e92450b182d8a4250b75a162d1ed0a303f84c84a32f49dd111ed296941c6579a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12035383",
+      "hash": "sha256:7d093059dba6a69561458118a045b4b1b841122a6a17f710a2e0061bc6c9a78b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean",
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12035384",
+      "hash": "sha256:6e5334a9ede72cf51b89ccd5de94c5e4640282c55e54552550311f5e3b90d976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12023178",
+      "hash": "sha256:2485f6175b04d2ece70b0e301ffe15a254a8696556c266af7579a82b298db5b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12035386",
+      "hash": "sha256:dab28ff53d1a989c07ac79a15f5cacef4f97cf4a2cf614129b4c9f31af620de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40138422",
+      "hash": "sha256:69216690c65fdc34f3ecb3a96253cceef37e24fef389285d68e1a7162b6600c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12023206",
+      "hash": "sha256:c06986fbee13506fe71e926e45edcad2f6d57d8bedfa012f1854daaedc75e96d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12023186",
+      "hash": "sha256:4a7a36b44ae7ae98afdd024bebde4d6be755e829ff691e138608320283f8064b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12023187",
+      "hash": "sha256:843e2b46be9591c72df29ea2eef729c67d3be44153db659bd448d0b082f3ffde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12023188",
+      "hash": "sha256:3df117076aa5ad7e2521e69ef0adae15abe1bdded7211c743598047587ea428c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160263",
+      "hash": "sha256:faf78a2635c6824a09d3311cc17c5d139c5d885eddb81b7cf50152302e3e89ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BauRG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean",
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    }
+  ]
+}

@@ -80,6 +80,8 @@ als 20060101).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5, 6, 15 Wiener Tierhaltegesetz | `maulkorb_und_leine_genuegen`, `bissiger_hund_leine_genuegt_nicht`, `hundezone_nimmt_abs3_und_4_nicht_aus`, `jagdhund_abs_4_bleibt`, `versicherung_pflicht`
+
 namespace AustrianLawLean.WrTHG.Leinenpflicht
 
 /-- Der Ort (§ 5 Abs 1 bis 4 und § 6 Abs 1). -/

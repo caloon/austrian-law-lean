@@ -1,0 +1,72 @@
+{
+  "gesetzesnummer": "20009898",
+  "indizes": [
+    "67 Versorgungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40250784",
+      "hash": "sha256:2aae54346eed16fe4e19e49327f7cfcfb59ce4f2046f6f129cb2facc0aaeb0f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260610",
+      "hash": "sha256:fafb71a5353ab099090e5634b619cfd78fbd721225da84c7e8e748f1bd3bf7dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204774",
+      "hash": "sha256:3b51f78ac965b214ed9109599535bde3b417f34a46b35f5150f9b3215428a3ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40206248",
+      "hash": "sha256:da573c6e4b61f0b568e2a249ac477595c4ee83a6eb76ec2d187a48f8ec357567",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean",
+        "AustrianLawLean/HOG/Rente.lean"
+      ],
+      "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HOG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    }
+  ]
+}

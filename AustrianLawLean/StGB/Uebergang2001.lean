@@ -45,6 +45,8 @@ Keine Spannung zwischen Wortlaut und gelesener Rechtsprechung festgestellt; zu A
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 12 StGB (BGBl. I Nr. 130/2001: Urteil vor Inkrafttreten, §§ 53 und 54 bei bedingter Entlassung, zwei Lesarten), OGH RS0112939, RS0088953 | `urteilsregel_stichtag`, `paragraphen53und54_stichtag`, `lesarten_weichen_ab_am_inkrafttretenstag`, `lesarten_gleich_ausser_am_tag`
+
 namespace AustrianLawLean.StGB.Uebergang2001
 
 open AustrianLawLean.Grundlagen (Datum)

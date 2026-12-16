@@ -1,0 +1,307 @@
+{
+  "gesetzesnummer": "10007055",
+  "indizes": [
+    "57/03 Betriebliche und private Altersvorsorge"
+  ],
+  "normen": [
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40163776",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ],
+      "bekannt": [
+        "NOR40280841"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40080973",
+      "hash": "sha256:7562de6aa0376729d143bb18e0cc4c32ec16dcef7e366c83879d9f181bc699d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40275760",
+      "hash": "sha256:004dc9468d38292429bdfa25213782b4571fd8f0594e3e68eb1ccd0ba512153e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Berechtigte.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40209128",
+      "dateien": [
+        "AustrianLawLean/PKG/Gemeinschaft.lean"
+      ],
+      "bekannt": [
+        "NOR40280842"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40243409",
+      "hash": "sha256:4daa0f12b64166fe27c04e14587bdefe3dc3e777a7100c59f810004f4fbff6cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean",
+        "AustrianLawLean/PKG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40280845",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "gilt_ab": "2028-01-01"
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12076912",
+      "hash": "sha256:cbeb4a6f5f00941f6476b8bb052b66f50fc5f7e605e5d36b1875f327419dfd5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40139479",
+      "hash": "sha256:3196ef86db3ad62228dda4b06a7b2627b47d1c9fb8f0d8dd8db7ba65901015f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40209131",
+      "hash": "sha256:6883d4433b0af46572f5103c6f7983571773ba4f58b3124e90000a6596a2a7fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Kosten.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40209132",
+      "hash": "sha256:90026c09bececb1c349819da23d4650d71642ad89d37f8c89c041784791b4266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Kuendigung.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40243410",
+      "hash": "sha256:8028dec50dddb851f1ea6dc43a475827b2638dfe73f33dd002dbfe18274afe07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40195292",
+      "hash": "sha256:7fde2d09b47b55b129a8eb9db872091a068340f5121a43e3ff7f2cd746d239c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR40280846",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "gilt_ab": "2028-01-01"
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40139488",
+      "hash": "sha256:53717f99898488f07227172e2dd3d5ff1e2644b2e70ebb9d1f7b981bfa2a232a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40155838",
+      "hash": "sha256:69862553db9404cdc2c9595464a25c9c99d070aa81201fb8071570b4e39ea46a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Berechtigte.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40139494",
+      "hash": "sha256:8f399f048ebaf000ef0b7ed161540d9c8ef7df5f987f3e750d1f774f7fe14ae4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Berechtigte.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40280844",
+      "hash": "sha256:b39247d4731b26524de53e2d1e97ade1b0aaa2eb741b92fc8acfc7dad1766a5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean",
+        "AustrianLawLean/PKG/Gemeinschaft.lean",
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40243407",
+      "hash": "sha256:d7aa0ea11ae1a4fe38c2ecb32dc6abfb7491df833630ca5f5a169b27a5c2ad6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ],
+      "notiz": "nur Abs 2a zitiert (Eigenmittel für die Pensionsgarantie der Sicherheits-VRG, Issue #325)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PKG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean",
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PKG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean"
+      ]
+    }
+  ]
+}

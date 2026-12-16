@@ -45,6 +45,8 @@ NÖ Gemeindewasserleitungsgesetz 1978 §§ 6, 9, 10, NÖ Abfallwirtschaftsgesetz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Einfamilienhaus in Niederösterreich mit Aufschließungsbeitrag, Kanaleinmündungsabgabe, Wasseranschlussabgabe und Stellplatz-Ausgleichsabgabe (einmalig) sowie Kanal-, Wasser- und Abfallgebühr (laufend); erfundene Zahlen | `fall_aufschliessung`, `fall_kanalabgabe`, `fall_wasserabgabe`, `fall_stellplatz`, `fall_einmalig`, `fall_kanalgebuehr`, `fall_wassergebuehr`, `fall_abfall`, `fall_laufend`
+
 namespace AustrianLawLean.Faelle.Gemeindeabgaben2
 
 open GemeindeAbg

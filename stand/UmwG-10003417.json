@@ -1,0 +1,59 @@
+{
+  "gesetzesnummer": "10003417",
+  "indizes": [
+    "21/01 Handelsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40070271",
+      "hash": "sha256:60d51fa3220812f19426646629814776cc6a00a8c157ea1e6f90235539e8f347",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254320",
+      "hash": "sha256:94762acf13629df4d9e4602a301f584be5a2f83a70642c00766b70cb9f2f1939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40070274",
+      "hash": "sha256:d0c44c9655f11b926e75c7e8ebb5e938012dfca7066249508391ce6f3c4dea2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "UmwG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    }
+  ]
+}

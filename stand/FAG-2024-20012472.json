@@ -1,0 +1,129 @@
+{
+  "gesetzesnummer": "20012472",
+  "indizes": [
+    "30/02 Finanzausgleich"
+  ],
+  "normen": [
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40258537",
+      "hash": "sha256:d6d3f257cf128c2a0b9d832cd010ce07034f5f110e4bb15dbca0d5ed5ed7adec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Z 1 bis 3 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40279937",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 Auszug und Abs 2 Satz 2; Fassung bis 31.12.2027, ab 1.1.2028 NOR40279943 (Abgeltungsbetrag nach § 39 Abs 2 lit b FLAG, für das Modul ohne Belang); FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "bekannt": [
+        "NOR40279943"
+      ],
+      "befristet": "2028-12-31"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40258543",
+      "hash": "sha256:a2d4ebdc48569c9560996d011bb23d841937577591daa88168a3c0a62c356411",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean",
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40261443",
+      "hash": "sha256:34ee43b9ea2374c88b595fb8611df15dd35a78b3ac1a1ca5e9e847f556c2a5d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean",
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40258545",
+      "hash": "sha256:41717f1c9083bf7d726d7a8b4ba85b5a96c62337f828fb85a8a4bd3b93aafd44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und Abs 3 Z 1 bis 5 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40258535",
+      "hash": "sha256:534f1ae179fdc7cfe482b7ef7fe2bbced7e785750758b855c4e5481496c3e5d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "befristet": "2028-12-31",
+      "notiz": "FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40258562",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean",
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "notiz": "Außerkrafttreten des FAG 2024 mit Ablauf des 31. 12. 2028 (Abs 1 Z 1); ab 1. 1. 2029 gilt nur noch Abs 2 (vorläufige Weitergeltung, NOR40258563); im Kopf von Grundlagen.Abgabenarten und LandesAbg.Umlagen als nicht modelliert vermerkt",
+      "bekannt": [
+        "NOR40258563"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FAG 1997 §15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ]
+    }
+  ]
+}

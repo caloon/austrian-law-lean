@@ -1,0 +1,439 @@
+{
+  "gesetzesnummer": "10002135",
+  "indizes": [
+    "25/02 Strafvollzug"
+  ],
+  "normen": [
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40281182",
+      "hash": "sha256:f0bb94f39cf8cdc03f6005538ec8d1a4bb8d4611e6dd62ce6c9e17379edcc54c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Anordnung des Vollzugs, Strafantritt und Aufschub (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40114277",
+      "hash": "sha256:c5d1c9c68c7b3c6dc1be68fb18df857182ee59782f2b15401299b83c2b6226cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Aufschub bei gemeinnützigen Leistungen"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40093801",
+      "hash": "sha256:88f796d4a04777fe837e71ed102a3e77727849d3bd0bc25e37a83686abd01801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Vollzugskostenbeitrag, Abs 2 bis 4 zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40278453",
+      "hash": "sha256:4965ade79e9da728bc18ea36f9b25f7104fe12584a88f2b8ded769986e830c0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Höhe der Arbeitsvergütung, Fassung seit 1.7.2026 (7,79 bis 11,68 Euro); Verordnung BGBl. II Nr. 340/2025 nennt für 2026 höhere Beträge, offen",
+      "historisch": [
+        "NOR40203097"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40243571",
+      "hash": "sha256:e3e867cc9d873cabefb45fc5bea2b3f90c72798772648d923e9d509df1aac448",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Hausgeld und Rücklage; Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40124610",
+      "hash": "sha256:bc3710e1a7c092587693c1149c4aafcceb8d0d530d35ff588773202adb8827b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Verwendung von Hausgeld und Rücklage; nur Abs 2 (Informationspflicht) modelliert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12037123",
+      "hash": "sha256:ab0d8689c9660210da664554b8fa8116fd2415c06503ed80b64a13c8db5d5302",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 als Verweisungsziel des § 99a"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40281218",
+      "hash": "sha256:05b84d3c455b2a51d0bec582767ae7d53714cd12fa29ea07186d406b0f574d55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Unterbrechung der Freiheitsstrafe (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "NOR40281219",
+      "hash": "sha256:2efa82a13fe119c8f97a7d815254a12080cea0ba82e18fb885034e0e8a580758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ],
+      "notiz": "Ausgang (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40281233",
+      "hash": "sha256:3f03d01f8b5b6e309b1ea912296e834e71cbf0811b219b0633c95afaed4f6952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Gelockerter Vollzug (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "133a",
+      "dokumentnummer": "NOR40281235",
+      "hash": "sha256:bed06af680ecf82baf38f216bae227a972da472a5a1ea1c77a39e8ecbfaf9b18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Vorläufiges Absehen vom Strafvollzug bei Aufenthaltsverbot (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40269740",
+      "hash": "sha256:a13c59c3d406897e0546080745e18041e02d6d447ac4dd9597b976dfa7d7e032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Entlassungsvollzug, Beginn"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40269741",
+      "hash": "sha256:1ee1d81005eeea1c5dd6218a51106cbecf0379f2d289210d097596892ab1172d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Entlassungsvollzug, maßgebliche Entlassung"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40145183",
+      "hash": "sha256:f8c8e2fa00836c619e7c2869fad78db740a74339ac6c1a9a3dae5cfb83a05a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ],
+      "notiz": "Ausgang im Entlassungsvollzug"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40269742",
+      "hash": "sha256:4dbf6d07e1061de91e2809f45a50c06383e89281d77ebcf8787d304eccd91d9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Zeitpunkt der Entlassung"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40124611",
+      "hash": "sha256:6ca5353f1381c58bbf03bb0a8f155e4825fad03aa2484ee7ef61279cf2023982",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Entlassungshilfe; nur Abs 3 (Zuschuss bei geringen Beträgen) zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40250228",
+      "hash": "sha256:0a0a4661587af2a3e485da78ce065a2953fe71241c85b236d3f5e237a0b5ffd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Entscheidung über die bedingte Entlassung (von Amts wegen, Wirksamkeit)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40281239",
+      "hash": "sha256:fe9683020c0109d53a09b61ef53961036a58ece2bb86bf6a97aea976dede492b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Vollzug von Strafen bis 18 Monate, allgemeine Vorschrift (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40281240",
+      "hash": "sha256:4066fc9b5acbe2b52a94cb372c423e1fc7ba67a1de06a5edd5509f33698ca812",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Besonderheiten: Entlassungsvorbereitung bei Strafen über drei Monate (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40269745",
+      "hash": "sha256:626f0f0ade74eec013f616340a483835166ab2a822d4bd8332559df979c433a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Entlassung; nur Abs 3 (Zuschuss für Strafen über drei Monate) zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156a",
+      "dokumentnummer": "NOR12037158",
+      "hash": "sha256:b2aa2a8b848db5797464405c33029c45c57dc838b2d0c902daf737075dbc63ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Anrechnung der Vorhaft im Vollzug"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156b",
+      "dokumentnummer": "NOR40281241",
+      "hash": "sha256:04f01f90c82c184483d737fdbca302d84f2e0c25a9b07d7f13270ecb20a1a4ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Elektronisch überwachter Hausarrest, Kostenersatz (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156c",
+      "dokumentnummer": "NOR40269747",
+      "hash": "sha256:e383c522a95768c9df9a34e3d8dd0b693c647b7ec116df562d9e28ae2eb420d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Voraussetzungen und Widerruf des Hausarrests"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156d",
+      "dokumentnummer": "NOR40269748",
+      "hash": "sha256:6c67f989b73445b36c766ea1fd05fa62c82e84afdcd5cfc1879b069f048dc06d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ],
+      "notiz": "Entscheidung über den Hausarrest; nur Abs 2 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StVG §148",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §133a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §126",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §144",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §99",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §147",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §156c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §156b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ]
+    }
+  ]
+}

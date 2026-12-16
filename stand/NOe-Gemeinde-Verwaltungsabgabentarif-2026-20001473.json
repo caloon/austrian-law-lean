@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001473",
+  "indizes": [
+    "38 Verwaltungsabgaben und Gebühren"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Gemeinde-Verwaltungsabgabentarif 2026",
+      "gesetzesnummer": "20001473",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40083566",
+      "hash": "sha256:0459a96a6d93566a0c761d609a532dc315b01b25ab0442bd02e2d0aab39eef47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

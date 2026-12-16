@@ -1,0 +1,116 @@
+{
+  "gesetzesnummer": "20007050",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40124206",
+      "hash": "sha256:b6cdea3211b1d1f00ad902e10ba6364eca7405d1b572abfda2d3cbcaf1fbbf55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40190064",
+      "hash": "sha256:26e5e7d7c276c71f899e528dacfc0833cb299f58524116b74f63c9217332d166",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "Bemessungsgrundlage"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40268870",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "bekannt": [
+        "NOR40279858"
+      ],
+      "notiz": "Tarif; Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40268871",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "bekannt": [
+        "NOR40279859"
+      ],
+      "notiz": "Begrenzung (Zumutbarkeitsgrenze, Belastungsobergrenze, Mindestbeitrag); Fassung bis 31. 12. 2029"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268872",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "bekannt": [
+        "NOR40279860"
+      ],
+      "notiz": "Sonderzahlung; Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40162351",
+      "hash": "sha256:f942c3cc466951a8e7034a15314895d6e5f03f7b3fd7a50c116c6672341f94b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 2 und 3: Entstehen und unterjährige Abgabepflicht"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279861",
+      "hash": "sha256:d72932ad52a0f8291ddd5a7fde8d2c0532c932a8f925a0b6b15f57eb688fa600",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "nur Abs 12 zitiert (Inkrafttreten der Fassungen ab 2027 und 2030)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StabAbgG 2011 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ]
+    }
+  ]
+}

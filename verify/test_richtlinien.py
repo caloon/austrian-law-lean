@@ -968,6 +968,192 @@ class TestRichtlinienGateOffline(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertTrue(any("Zweite.lean steht nicht in 'dateien'" in z for z in zeilen), zeilen)
 
+    def test_gate_zitate_positiv_mehrfach_klammer_auslassung_und_gesetz(self) -> None:
+        """Issue #1044: Gültige Richtlinienzitate (inkl. Mehrfachzitat, Klammer-Metadaten, Auslassung,
+        Sammelzitat, Folge-Rz und Gesetzeszitat nach 'Verhältnis zum modellierten Gesetz') bestehen."""
+        wortlaut_100 = (
+            "Die einfache Eingabengebühr beträgt 14,30 Euro. "
+            "Für jede weitere Ausfertigung gilt der einfache Satz ohne Zuschlag."
+        )
+        eintraege = [
+            {
+                "id": "bmf-findok/estr-2000/rz-100",
+                "gruppe": "bmf-findok",
+                "art": "richtlinie",
+                "richtlinie": "EStR 2000",
+                "titel": "Einkommensteuerrichtlinien 2000",
+                "stelle": {"rz": "100", "kapitel": "1.1 Beispiel"},
+                "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+                "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+                "abgerufen": "2026-12-13",
+                "hash": findok.berechne_hash(wortlaut_100),
+                "hash_art": "rz-text-v1",
+                "wortlaut": wortlaut_100,
+                "status": "gilt",
+                "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+            },
+            {
+                "id": "bmf-findok/estr-2000/rz-101",
+                "gruppe": "bmf-findok",
+                "art": "richtlinie",
+                "richtlinie": "EStR 2000",
+                "titel": "Einkommensteuerrichtlinien 2000",
+                "stelle": {"rz": "101", "kapitel": "1.1 Beispiel"},
+                "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+                "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_101",
+                "abgerufen": "2026-12-13",
+                "hash": findok.berechne_hash("Ausschnitt"),
+                "hash_art": "rz-text-v1",
+                "wortlaut_ausschnitte": [
+                    "Bei elektronischer Einbringung gelten die besonderen Regeln der Finanzverwaltung."
+                ],
+                "status": "gilt",
+                "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+            },
+        ]
+        lean_text = (
+            "/-!\n"
+            "**Verwaltungspraxis (Richtlinie, kein Gesetz):** **EStR 2000 Rz 100** "
+            "(BMF-Findok, „Wartungserlass 2025“, abgerufen am 13. 12. 2026): "
+            "„Die einfache Eingabengebühr beträgt 14,30 Euro.“ Und: "
+            "„Für jede weitere Ausfertigung […] ohne Zuschlag.“ "
+            "Verhältnis zum modellierten Gesetz (§ 14 GebG): weicht ab von „Die Gebühr beträgt 21 Euro je Eingabe“.\n"
+            "* **Rz 101:** „Bei elektronischer Einbringung gelten die besonderen Regeln der Finanzverwaltung.“\n"
+            "* **EStR 2000 Rz 100 und 101:** „Bei elektronischer Einbringung gelten die besonderen Regeln der Finanzverwaltung.“\n"
+            "-/\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=eintraege, lean_text=lean_text)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 0, "\n".join(zeilen))
+            self.assertTrue(any("4 Richtlinienzitate" in z for z in zeilen), zeilen)
+
+    def test_gate_zitate_negativ_verfaelschtes_zitat_und_zweitzitat(self) -> None:
+        """Issue #1044: Ein verfälschtes Richtlinienzitat (auch als Zweitzitat oder nach Auslassung) scheitert."""
+        wortlaut = (
+            "Die einfache Eingabengebühr beträgt 14,30 Euro. "
+            "Für jede weitere Ausfertigung gilt der einfache Satz."
+        )
+        eintraege = [
+            {
+                "id": "bmf-findok/estr-2000/rz-100",
+                "gruppe": "bmf-findok",
+                "art": "richtlinie",
+                "richtlinie": "EStR 2000",
+                "titel": "Einkommensteuerrichtlinien 2000",
+                "stelle": {"rz": "100", "kapitel": "1.1 Beispiel"},
+                "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+                "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+                "abgerufen": "2026-12-13",
+                "hash": findok.berechne_hash(wortlaut),
+                "hash_art": "rz-text-v1",
+                "wortlaut": wortlaut,
+                "status": "gilt",
+                "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+            }
+        ]
+        # 1. Verfälschte Zahl im ersten Zitat
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(
+                Path(tmp),
+                eintraege=eintraege,
+                lean_text="/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr beträgt 14,40 Euro.“\n-/\n",
+            )
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("Richtlinienzitat weicht vom Register ab (EStR 2000 Rz 100)" in z for z in zeilen), zeilen)
+
+        # 2. Verfälschtes Zweitzitat nach "Und:"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(
+                Path(tmp),
+                eintraege=eintraege,
+                lean_text=(
+                    "/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr beträgt 14,30 Euro.“ "
+                    "Und: „Für jede weitere Ausfertigung gilt der doppelte Satz.“\n-/\n"
+                ),
+            )
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("Richtlinienzitat weicht vom Register ab (EStR 2000 Rz 100)" in z for z in zeilen), zeilen)
+
+        # 3. Verfälschtes Bruchstück nach Auslassung […]
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(
+                Path(tmp),
+                eintraege=eintraege,
+                lean_text="/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr […] 14,40 Euro.“\n-/\n",
+            )
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("Richtlinienzitat weicht vom Register ab" in z for z in zeilen), zeilen)
+
+    def _zitat_eintrag(self, wortlaut: str | None = "Die einfache Eingabengebühr beträgt 14,30 Euro je Eingabe.") -> dict:
+        e = {
+            "id": "bmf-findok/estr-2000/rz-100",
+            "gruppe": "bmf-findok",
+            "art": "richtlinie",
+            "richtlinie": "EStR 2000",
+            "titel": "Einkommensteuerrichtlinien 2000",
+            "stelle": {"rz": "100", "kapitel": "1.1 Beispiel"},
+            "fassung": {"nr": 24, "gilt_ab": "2026-04-21"},
+            "url": "https://findok.bmf.gv.at/findok?segmentId=seg-100#RZ_100",
+            "abgerufen": "2026-12-13",
+            "hash": findok.berechne_hash(wortlaut or "x"),
+            "hash_art": "rz-text-v1",
+            "status": "gilt",
+            "dateien": ["AustrianLawLean/EStG/Probe.lean"],
+        }
+        if wortlaut is not None:
+            e["wortlaut"] = wortlaut
+        else:
+            e["wortlaut_ausschnitte"] = [" "]
+        return e
+
+    def test_gate_zitate_uebersprungene_werden_gezaehlt(self) -> None:
+        """AGENTS.md 3.3: Nicht geprüfte Zitate stehen je Grund in der Schlusszeile (keine stille Ausnahme)."""
+        lean_text = (
+            "/-!\n"
+            "* **EStR 2000 Rz 100:** siehe § 27 EStG: „Die einfache Eingabengebühr beträgt 99 Euro je Eingabe.“\n\n"
+            "* **EStR 2000 Rz 100** (Stand „Die einfache Eingabengebühr beträgt 99 Euro je Eingabe.“)\n\n"
+            "* **EStR 2000 Rz 100:** „Kurz.“\n"
+            "-/\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag()], lean_text=lean_text)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 0, "\n".join(zeilen))
+            schluss = zeilen[-1]
+            self.assertIn("0 Richtlinienzitate geprüft", schluss)
+            self.assertIn("1 Normverweis/Gericht im Text", schluss)
+            self.assertIn("1 in Klammern", schluss)
+            self.assertIn("1 zu kurz", schluss)
+            self.assertIn("0 Register ohne Wortlaut", schluss)
+
+    def test_gate_zitate_register_ohne_wortlaut_wird_gezaehlt(self) -> None:
+        lean_text = "/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr beträgt 14,30 Euro je Eingabe.“\n-/\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag(None)], lean_text=lean_text)
+            _rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertIn("nicht geprüft", zeilen[-1])
+
+    def test_gate_zitate_einschub_mit_normverweis_wird_herausgenommen(self) -> None:
+        """Ein Einschub `(§ 27 EStG)` im Zitat überspringt nicht das ganze Zitat: der Rest wird geprüft."""
+        gut = (
+            "/-!\n* **EStR 2000 Rz 100:** „Die einfache Eingabengebühr (§ 27 EStG) beträgt 14,30 Euro je Eingabe.“\n-/\n"
+        )
+        schlecht = gut.replace("14,30", "14,40")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag()], lean_text=gut)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 0, "\n".join(zeilen))
+            self.assertIn("1 Richtlinienzitate geprüft", zeilen[-1])
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._baue_mini_repo(Path(tmp), eintraege=[self._zitat_eintrag()], lean_text=schlecht)
+            rc, zeilen, _ = richtlinien_gate.pruefe_projekt(repo, heute=datetime.date(2026, 12, 13))
+            self.assertEqual(rc, 1)
+            self.assertTrue(any("weicht vom Register ab" in z for z in zeilen), zeilen)
+
     def test_finde_fundstellen_erweiterte_muster(self) -> None:
         kuerzel = set(richtlinien_gate.BEKANNTE_KUERZEL)
         text = (
@@ -1188,7 +1374,9 @@ class TestRichtlinienWebseite(unittest.TestCase):
         self.assertIn("105 Stellen aus 13 Richtlinien", uebersicht_md)
         self.assertIn("2026-12-14", uebersicht_md)
 
-        nach_url = {s["rel_url"]: s["md"] for s in unterseiten}
+        # Text der Seite und die Zellen ihrer Tabellen (die Stellentabelle geht als Einschub an Astro)
+        nach_url = {s["rel_url"]: s["md"] + "".join(z for e in s.get("einschuebe", []) for zeile in e["tabelle"]["zeilen"]
+                                                    for z in zeile["zellen"]) for s in unterseiten}
         self.assertEqual(
             sorted(nach_url),
             [
@@ -1213,8 +1401,11 @@ class TestRichtlinienWebseite(unittest.TestCase):
         bmf_md = nach_url["richtlinien/bmf.html"]
         self.assertNotIn("<!-- RICHTLINIEN", bmf_md)
         self.assertNotIn("9efa8c73abb6", bmf_md)
-        self.assertNotIn("<th>Hash</th>", bmf_md)
-        self.assertNotIn("<th>Status</th>", bmf_md)
+        bmf = next(s for s in unterseiten if s["rel_url"] == "richtlinien/bmf.html")
+        self.assertIn('<div data-einschub="0"></div>', bmf["md"])
+        spalten = [s["titel"] for s in bmf["einschuebe"][0]["tabelle"]["spalten"]]
+        self.assertNotIn("Hash", spalten)
+        self.assertNotIn("Status", spalten)
         self.assertNotIn("seit Abruf nicht erneut geprüft", bmf_md)
         self.assertIn("(überholt)</span>", bmf_md)
         self.assertNotIn(">aktuell<", bmf_md)

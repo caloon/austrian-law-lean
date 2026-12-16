@@ -1,0 +1,367 @@
+{
+  "gesetzesnummer": "20004241",
+  "indizes": [
+    "41/02 Staatsbürgerschaft, Pass- und Melderecht, Fremdenrecht, Asylrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40141263",
+      "hash": "sha256:3f1aedbcb7275ab8e8dcd5ec42a5360b18b821390c285977d87b5b5b0accfa4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Fassung seit 1.1.2014 (BGBl. I 87/2012), seither nicht geändert: EWR-Bürger und Schweizer: Anzeige und Aufenthalt über drei Monate"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40278231",
+      "hash": "sha256:2edcb3cfa38a457a325f31ef64f83814203d4eb93449f9309a273a59f1fe0ea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean",
+        "AustrianLawLean/FPG/Strafen.lean"
+      ],
+      "notiz": "Rechtmäßiger Aufenthalt; Abs 1 Z 1 bis 4"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40278239",
+      "hash": "sha256:6a72c43df3619c4b0334bc4cd2149d395c62dc6161ba69797ed412209f992073",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ],
+      "notiz": "Abschiebung, Abs 1 (Anlassfälle)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40278240",
+      "hash": "sha256:ae8fbe40685ffe95fc13459eb9cde48c562c5a2639b912aa3c99ee8ecb26cc94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean",
+        "AustrianLawLean/FPG/Aufenthalt.lean",
+        "AustrianLawLean/FPG/Strafen.lean"
+      ],
+      "notiz": "Duldung, Karte für Geduldete (Abs 1, 3, 5)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40278241",
+      "hash": "sha256:8d25346cceb09b9a0d0b0d098024eeb5f39026c142acf4625635ecc07c1a19e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ],
+      "notiz": "Verbot der Abschiebung in einen Staat (Zielstaat)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40278242",
+      "hash": "sha256:3f13fb7aedde32271ad45f0fa4e4d81ea58843f016733320ce9b9788449337f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean",
+        "AustrianLawLean/FPG/Ausreisefrist.lean"
+      ],
+      "notiz": "Rückkehrentscheidung, Abs 1 bis 5 und Abs 8 (Durchsetzbarkeit)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40278244",
+      "hash": "sha256:6fa3be817732e4ae0ebf424856515d5253877310e6ead4a4ef7fe2f48991e7e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ],
+      "notiz": "Einreiseverbot, Abs 1 bis 4"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40278245",
+      "hash": "sha256:d63d6943347d500feb2617ec0a68daf150f26ca1f0abb38595d9d90cf008d463",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Ausreisefrist.lean"
+      ],
+      "notiz": "Frist für die freiwillige Ausreise"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40278248",
+      "hash": "sha256:c15d86f850575ab98d21c0d1d0ed4b1ba8509d37611453283ac973fe46fb2a7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean",
+        "AustrianLawLean/FPG/Ausreisefrist.lean"
+      ],
+      "notiz": "Abs 1, 2, 4: Zulässigkeit, Wirkung"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40278249",
+      "hash": "sha256:cf40176a6337863dd9f2b1c0fa0be3f22aedbaf8ab3c59a6c6e0e1775c02ee8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean",
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ],
+      "notiz": "Aufhebung, Verkürzung, Gegenstandslosigkeit (Abs 1 bis 3)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40278250",
+      "hash": "sha256:30b1410d594176d64a5f598ffaa596a51b61be276bca3f256cfc50aeef45429c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ],
+      "notiz": "Anordnung zur Außerlandesbringung (nur die Dauer von 18 Monaten, Abs 4)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40141265",
+      "hash": "sha256:7ffccf3db2efc7e389bd7caa13f6244bb0073fa715446cb7bf26d4584712bde2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ],
+      "notiz": "Ausweisung von EWR-Bürgern; Fassung seit 1.1.2014 (BGBl. I 87/2012), seither nicht geändert"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40278251",
+      "hash": "sha256:0e13625f3e8cad3d23825bcd1eeb2d21afba74912f1e2d271ff338c15c2e250c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ],
+      "notiz": "Aufenthaltsverbot gegen EWR-Bürger"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40278253",
+      "hash": "sha256:3e40f37262829e19d3e9567ab5ac143ac6a7507776b637e34e86800824715e6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ],
+      "notiz": "Durchsetzbarkeit, Durchsetzungsaufschub"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40278254",
+      "hash": "sha256:2a6f45013279cb4390c98277f5224f4341d1d404399bb82f67924f3b8213af60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Schubhaft.lean"
+      ],
+      "notiz": "Schubhaft: Voraussetzungen und Altersgrenzen"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40278255",
+      "hash": "sha256:d396aaf5b0a0758ecf50511eb5fe48593917e3c3bab6b26cb6a79c5043a666b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Schubhaft.lean",
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Gelinderes Mittel; Abs 4 Unterkunft"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40278258",
+      "hash": "sha256:c3c51f88a330441e233ff8bdb70e430aff3aff55f39c3bc0a7728be6a8905f39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Dauer der Schubhaft"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40278259",
+      "hash": "sha256:4ef9f31ed61bf85c19cc6633011df21e4605fc7cf4e1940971e335610764742f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Sonderbestimmungen für Minderjährige, Freilassung"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40278272",
+      "hash": "sha256:3d782b0601c2d45510e63f7e1d5d2ea7af16b2c13cc02ad4a8730d640c9ff54d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FPG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmungen (Abs 1 bis 1c, 5, 7 bis 9; Abs 11 nicht modelliert)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FPG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §46a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2024220050_20261116L01@2026-12-10",
+        "JWR_2024220050_20261116L02@2026-12-10",
+        "JWR_2024220050_20261116L03@2026-12-10",
+        "JWR_2024220067_20261104L01@2026-12-10"
+      ],
+      "norm": "FPG §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2024220050_20261116L02@2026-12-10"
+      ],
+      "norm": "FPG §53",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §60",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §67",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §76",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Schubhaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §80",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §120",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Strafen.lean"
+      ]
+    }
+  ]
+}

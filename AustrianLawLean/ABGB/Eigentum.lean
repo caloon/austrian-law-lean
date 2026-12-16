@@ -45,6 +45,8 @@ Enteignung (Art 5 StGG), Besitz und Inhaberschaft als eigene Begriffe, Schadener
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 366, 367, 380, 442 ABGB, vier Rechtssätze des OGH | `nemo_plus`, `vom_dieb`, `gutglaeubig_braucht_titel`, `nachmann_wissen_schadet_nicht`
+
 namespace AustrianLawLean.ABGB.Eigentum
 
 variable {Person Sache : Type} [DecidableEq Person] [DecidableEq Sache]

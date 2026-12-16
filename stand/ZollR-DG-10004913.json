@@ -1,0 +1,139 @@
+{
+  "gesetzesnummer": "10004913",
+  "indizes": [
+    "35/02 Zollgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40178619",
+      "hash": "sha256:c3d17acd1a40c690fe6572cde8370ca48f95bb6f8c1aabc29cc83ccff563e8c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Abs 2: Zollrecht"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40178620",
+      "hash": "sha256:576248652176ec4d8a329f6305064ff1c9800ee09f19d561b2b2b41e9bda87a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 4: Wertgrenzen nach Rechnungspreis"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218122",
+      "hash": "sha256:b05fdf966da528f12f814962ce5b0fd228b1928c003ce2f23b7077d6d9774a89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 2 Z 2: Bemessungsgrundlage"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12053809",
+      "hash": "sha256:1605d153ee075a4e0a50b55045984409c7ac3c4b4f0af2eb0bb4e3b95a27ceea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Geltendmachung von Begünstigungen"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40246189",
+      "hash": "sha256:00b10806ef1ec63a25d66098238164a9065abce4957f651ff497cb9b263f1c26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
+      ],
+      "notiz": "Einfuhrumsatzsteuer: Unterbleiben der nachträglichen Erfassung bei vollem Vorsteuerabzug"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40178665",
+      "hash": "sha256:a15057d9fefe75bf750bc41bc89d90c23096db8baa5aa2da5d0c35b63350799f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Fälligkeit"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40178683",
+      "hash": "sha256:3d61256dd0f7153f0d7fad78e3d616ee1e6a302369ce5a73b8f0c0d371b383d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 1: außertarifliche Befreiungen"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40218152",
+      "hash": "sha256:b9f6c790c1f74f3886ac8d950050256c1deaaf57f13cb19da05c5cee6c16ee85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 1: Feststellung der Einfuhrabgabenfreiheit"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40178690",
+      "hash": "sha256:4ad31ee56cbafb508c717434dae0851bc5150013d8090428582372067c054358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Abs 2: Abgabenerhöhung bis 1 000 Euro"
+    }
+  ]
+}

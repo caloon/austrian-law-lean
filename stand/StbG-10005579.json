@@ -1,0 +1,150 @@
+{
+  "gesetzesnummer": "10005579",
+  "indizes": [
+    "41/02 Staatsbürgerschaft, Pass- und Melderecht, Fremdenrecht, Asylrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40278073",
+      "hash": "sha256:6e36642d7517ab4b68aff88afa17da72f17d3f4d2497d9b21d5c36912c1f114b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean",
+        "AustrianLawLean/StbG/Lebensunterhalt.lean",
+        "AustrianLawLean/StbG/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40193317",
+      "hash": "sha256:e6de5d1876e0ca76454d5b68ff806da154b1a7b92653a898d3ee03ee676eb8c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40112630",
+      "hash": "sha256:f05d5f6aa1fe0899e874dd638803c5626d71a815288af807126c525ba8cdc14c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40278074",
+      "hash": "sha256:a8f5200d2feef0db09c8a00bcafa012c7a48978b63a427bac1f22b2c8e8118c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Bleiberecht.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/StbG/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40205575",
+      "hash": "sha256:8710c56397d4010503ea3b2a621827b359f32642dea01bc69794e7cd50fb832f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40278075",
+      "hash": "sha256:9d2320b626b5ac0124f87ae9fc212a2d44e6d076add588eb438bb38903fe8499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40205578",
+      "hash": "sha256:0f5d523dfe49b7c8a207498773b5dfa626b1388afe2747e217ed0517569e6107",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JWR_2025010014_20261105L01@2026-12-09",
+        "JWR_2025010014_20261105L02@2026-12-09",
+        "JWR_2025010014_20261105L03@2026-12-09",
+        "JWR_2025010014_20261105L04@2026-12-09",
+        "JWR_2025010294_20261027L02@2026-12-09"
+      ],
+      "norm": "StbG 1985 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StbG 1985 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StbG 1985 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StbG §10a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/StaatsbuergerschaftBehinderung.lean"
+      ]
+    }
+  ]
+}

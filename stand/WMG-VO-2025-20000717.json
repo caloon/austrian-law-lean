@@ -1,0 +1,36 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000717",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG-VO 2025",
+      "land": "Wien",
+      "gesetzesnummer": "20000717",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40017212",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2025",
+      "ausser_kraft": "2025-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2025",
+      "land": "Wien",
+      "gesetzesnummer": "20000717",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40017218",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 56/2024, Kundmachung 24.12.2024, in Kraft 1.1.2025"
+    }
+  ]
+}

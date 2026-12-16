@@ -100,6 +100,8 @@ AVG §§ 32, 33 (`NOR12063019`, `NOR40254631`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Emissionsdaten des Versorgers, UIG gegen IFG (§§ 1–9a, 16 UIG, § 16 IFG) | `teil1_vorrang_und_adressaten`, `teil2_kerndaten_und_schranken`, `teil3_fristen_und_kosten`, `teil4_rechtsschutz`, `teil5_vertiefung`
+
 namespace AustrianLawLean.Faelle.UmweltinformationVergleich
 
 open AustrianLawLean.AVG.Fristen

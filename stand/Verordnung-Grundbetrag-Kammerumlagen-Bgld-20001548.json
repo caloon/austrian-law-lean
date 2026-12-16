@@ -1,0 +1,39 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001548",
+  "indizes": [
+    "6000 Landwirtschaftskammer"
+  ],
+  "normen": [
+    {
+      "kurz": "Verordnung Grundbetrag Kammerumlagen (Bgld)",
+      "gesetzesnummer": "20001548",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028894",
+      "hash": "sha256:8c7ffdfa65879421d35e81c92eab7108552f387e828b394ea0df7801569eae36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "LGBl. Nr. 100/2025: Grundbetrag 40,16 Euro"
+    },
+    {
+      "kurz": "Verordnung Grundbetrag Kammerumlagen (Bgld)",
+      "gesetzesnummer": "20001548",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028895",
+      "hash": "sha256:c9dc6b01416d5a52f1d2cbdfa7e27f0228c67003cb3c2d7752eb7c8fe14bac88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Inkrafttreten 1. Jänner 2026"
+    }
+  ]
+}

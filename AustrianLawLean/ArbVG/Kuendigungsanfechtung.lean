@@ -181,6 +181,8 @@ Verständigung vom Ausspruch (`verstaendigung`) informiert; der Normalfall ist T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 105, 107 ArbVG | `zustimmung_schliesst_sozialwidrigkeit_aus`, `motiv_unabhaengig_vom_betriebsrat`, `wartezeit_sechs_monate`, `frist_mit_widerspruch_laenger`, `sozialwidrigW_exakt`, `ausgang_exakt`, `unwirksamW` (Sicht ohne Grund), `unwirksamW_exakt`
+
 namespace AustrianLawLean.ArbVG.Kuendigungsanfechtung
 
 /-- Verpönte Motive nach § 105 Abs 3 Z 1 lit a bis j. -/

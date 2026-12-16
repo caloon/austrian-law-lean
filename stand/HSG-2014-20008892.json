@@ -1,0 +1,43 @@
+{
+  "gesetzesnummer": "20008892",
+  "indizes": [
+    "72/14 Hochschülerschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "HSG 2014",
+      "gesetzesnummer": "20008892",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40256629",
+      "hash": "sha256:77dcbee5d8c5c5af55498d9af1cc5429cfbd8b4d5c30cc3aa1e1e7c74a1a4d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/HSG/Beitrag.lean"
+      ],
+      "historisch": [
+        "NOR40163340"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HSG 2014 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HSG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HSG 2014 §67",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/HSG/Beitrag.lean"
+      ]
+    }
+  ]
+}

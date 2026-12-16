@@ -94,6 +94,8 @@ das Modell von Belang:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 3a, 148, 156a StVG, § 38 StGB (Strafzeit, Strafende, Anrechnung der Vorhaft, Entlassungstag, Antritts- und Einvernehmensfristen, gemeinnützige Leistungen), OGH RS0087340, RS0058930, RS0087254 | `endeTag_erreicht`, `mehr_vorhaft_nie_spaeter`, `entlassungstag_nie_nach_dem_ende`, `gemeinnuetzig_ab_neun_monaten_nie`, `hoechstWochen_mono`
+
 namespace AustrianLawLean.StVG.Strafzeit
 
 open AustrianLawLean.AVG.Fristen

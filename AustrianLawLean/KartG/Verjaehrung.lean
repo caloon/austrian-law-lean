@@ -66,6 +66,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33 KartG, OGH RS0130390 | `nie_ueber_zehn_jahre`, `verjaehrungsEnde_monoton`, `unterbrechung_beispiele`, `hemmung_beispiele`
+
 namespace AustrianLawLean.KartG.Verjaehrung
 
 open AustrianLawLean.AVG.Fristen

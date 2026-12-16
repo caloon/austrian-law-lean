@@ -42,6 +42,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * Totgeburten und Leichenteile (Abs 3), Verteilung der Bestattungspflicht (Abs 4), Gemeinde als Auffangstelle (Abs 5).
 -/
 
+-- Modultabelle: § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`
+
 namespace AustrianLawLean.BgldLBG.Fristen
 
 /-- § 19 Abs 1 BgldLBG im Regelfall: 24 bis einschließlich 192 Stunden (acht Tage, Lesart) nach der Totenbeschau. -/

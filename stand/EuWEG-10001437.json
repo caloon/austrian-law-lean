@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10001437",
+  "indizes": [
+    "10/04 Wahlen"
+  ],
+  "normen": [
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40251010",
+      "hash": "sha256:b1333549b8d5c7aadca931e2073a759dcc720bd094697f48355b2b9511f0e46c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40129432",
+      "hash": "sha256:898b0c854f0bb3264d9e4303336b3d8dd0cbc069b3412cecfc1d53c3022d2ea7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40251011",
+      "hash": "sha256:b6aaeb3ba3b542ed2b4dee05b27744f1d792b69291314c8c2c006449fa7edeb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40152908",
+      "hash": "sha256:d48a087616871d3e2deec651f17c3199e5f66a3490c5503be8725457a21b6f02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

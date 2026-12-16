@@ -98,6 +98,8 @@ beides stimmt mit der Subtraktion überein). (4) Das Modell gilt für Handlungen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 6a, 12 VOG, VwGH 2011/11/0102, Ro 2014/11/0017 | `pauschale_stufen`, `pauschale_nur_bei_schwerer_kv`, `dauerfolgen_mindestens_8000`, `bund_und_taeter_hoechstens_pauschale`
+
 namespace AustrianLawLean.VOG.Leistungen
 
 open StGB.Delikte Anspruch

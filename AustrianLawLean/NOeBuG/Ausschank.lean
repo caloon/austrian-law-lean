@@ -39,6 +39,8 @@ und Baubewilligungen). Keine Entscheidung legt Ausschankzeit, Dauer oder Fristen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze`
+
 namespace AustrianLawLean.NOeBuG
 
 /-- Eine Uhrzeit als Minuten seit Mitternacht; 24 Uhr ist 1440. -/

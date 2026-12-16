@@ -104,6 +104,8 @@ Abgefragt: `ris.py judikatur "WEG §5"` und `"WEG §9"` (Justiz), Kernbestimmung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 5, 9 WEG 2002, OGH RS0114510, RS0153199, RS0129132 | `mindestanteil_noetig`, `zwei_halbe_sind_ein_mindestanteil`, `begruendung_alle_objekte`, `abstellplatz_nach_drei_jahren_frei`, `drei_prozent_grenze`, `zusammenlegung_summe_gleich`
+
 namespace AustrianLawLean.WEG.Begruendung
 
 /-! ## Mindestanteil (§ 2 Abs 9, § 5 Abs 1) -/

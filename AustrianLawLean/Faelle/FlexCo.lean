@@ -77,6 +77,8 @@ GmbHG § 3 (`NOR12038606`), § 4 (`NOR40208405`), § 6 (`NOR40258368`), § 6a (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.2: Zwei Freundinnen gründen eine FlexCo | `gruendung`, `ida_unternehmenswert_anteil`, `beschluss_vertragsaenderung`, `variante_vier_mal_25`
+
 namespace AustrianLawLean.Faelle.FlexCo
 
 open GmbHG.Gruendung GmbHG.Gesellschafter FlexKapGG.Anteile WiEReG.Eigentuemer

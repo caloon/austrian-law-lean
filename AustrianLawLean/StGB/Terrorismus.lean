@@ -63,6 +63,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 278b bis 278g und 282a StGB (terroristische Vereinigung, Straftaten, Finanzierung, Ausbildung, Reise, Aufforderung); angehobenes Höchstmaß mit Deckel 240 Monate, Ausnahme nach Abs 3 | `hoechstmass_angehoben`, `abs3_ausnahme`, `finanzierung_varianten`, `deckel_nicht_strenger`
+
 namespace AustrianLawLean.StGB.Terrorismus
 
 open AustrianLawLean.Grundlagen.Wertung

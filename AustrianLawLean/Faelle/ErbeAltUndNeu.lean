@@ -73,6 +73,8 @@ für § 1), BAO § 204; StiftEG §§ 1, 2, 5 (`NOR40099504`, `NOR40105886`, `NOR
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.14: Der Onkel, die Mutter und der Großvater (Erbschaftssteuer bis 2008, Stiftung, Eintragung, Verkauf der geerbten Wohnung) | `onkel_erbschaftssteuer`, `onkel_stichtag`, `pflichtteil_stichtag`, `stiftung_zeitreihe`, `mutter_eintragung`, `mutter_vorstellung`, `wohnung_verkauf`
+
 namespace AustrianLawLean.Faelle.ErbeAltUndNeu
 
 open Grundlagen

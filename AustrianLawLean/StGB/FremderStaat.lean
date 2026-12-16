@@ -54,6 +54,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 316 bis 320 StGB (Störung der Beziehungen zum Ausland, Neutralitätsgefährdung), OGH RS0065874, RS0065890, RS0096421, RS0096423, RS0109464, RS0109465, RS0109466, RS0109809, RS0109811, RS0109812 | `reue_ohne_tatbestand`, `mitgliedschaft_nur_bei_einrichtung`, `ohne_ermaechtigung_nicht_verfolgbar`, `ausnahme_hebt_auf`, `ohne_inland_kein_tatbestand`
+
 namespace AustrianLawLean.StGB.FremderStaat
 
 open AustrianLawLean.Grundlagen.Wertung

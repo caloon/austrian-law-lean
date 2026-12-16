@@ -1,0 +1,138 @@
+{
+  "gesetzesnummer": "10009571",
+  "indizes": [
+    "74/03 Sonstiges Kirchen, Religionsgemeinschaften"
+  ],
+  "normen": [
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11009762",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Titel (Bundesgesetz über die religiöse Kindererziehung 1985), nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12121507",
+      "hash": "sha256:33eee67a0d2c418052ad68249989a938d1ec1ef4bd3c06ed14e2910f5f835820",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "freie Einigung der Eltern, widerruflich, durch den Tod eines Ehegatten gelöst"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12121494",
+      "hash": "sha256:f1dd6670d4c1c88565c5137e1c5e4970bbab9754846d0191cf896a6f4842ea71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Abs 1 ABGB-Regeln, Abs 2 Zustimmung des anderen Elternteils bei bestehender Ehe (auch zur Abmeldung vom Religionsunterricht), Abs 3 Anhörung ab dem 10. Jahr; Gericht nicht modelliert"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12121495",
+      "hash": "sha256:89778e89e07d0b85062de94728bc86f5566a48f6273b6a37d3bf22d8649ac949",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Vormund oder Sachwalter neben den Eltern: Vorrang des Elternteils, Genehmigung des Gerichts, Anhörung ab 10"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12121496",
+      "hash": "sha256:ba72647c90be250e7c42228d00e908ff32852d3e6f5732c41aa103a83424cd6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Verträge über die religiöse Erziehung ohne bürgerliche Wirkung"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12121497",
+      "hash": "sha256:08b111b2fc082fe557ee86c370854a51a37611bc5c0b0cd9056a9ea6b337d7cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Religionsmündigkeit ab dem vollendeten 14. Lebensjahr, Umerziehungsschutz ab 12; Lesart „ab Geburtstag“"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12121498",
+      "hash": "sha256:d5dc397e0d7be261eed473b3ab9502cb1d036992b80fb4d341136586ca7e6ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "entsprechende Anwendung auf nicht bekenntnismäßige Weltanschauungen"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12121499",
+      "hash": "sha256:743a4c95a3a112a213455977528907d0d7cadb6ce9f093f77b4b5a783c61564b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Zuständigkeit des Vormundschaftsgerichts; nur zitiert, nicht modelliert (Wortlaut verweist noch auf §§ 176, 177 ABGB)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RelKEG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "OGH RS0048112 (über Suchworte gefunden, nicht unter den 10 Treffern), RS0048000 (zu § 5), RS0133346, RS0133347 (zu § 3 Abs 2), RS0048788 (zu § 2 Abs 2); weitere Rechtssätze (RS0056534, RS0086427, RS0087623, RS0072430, RS0072435, RS0048457) nur in der Normenzeile gesehen, nicht gelesen; 10 Treffer"
+    }
+  ]
+}

@@ -123,6 +123,8 @@ weil RS0052174 anders ausging (zur Altfassung) und nicht geklärt ist, ob sie no
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5 BSchEG 1957, OGH RS0058741, RS0052182, RS0052174 | `anspruchW_monoton`, `pruefe_anspruch_ja`, `verbleib_grenze`, `vorrang_allgemeiner_ausfall`
+
 namespace AustrianLawLean.BSchEG.Anspruch
 
 open Grundlagen (Datum)

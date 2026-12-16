@@ -1,0 +1,113 @@
+{
+  "gesetzesnummer": "20003831",
+  "indizes": [
+    "66/03 Sonstiges Sozialversicherung"
+  ],
+  "normen": [
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269794",
+      "hash": "sha256:3639c4f40730ca47f63e6c382cb0d7ff78f74703a70cd1b4f0529de37521b782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR40264435"
+      ],
+      "notiz": "Fassung vom 31.12.2025 (NOR40264435) für die Fortgeltung nach § 38 Abs 3 und 4 APG zitiert.",
+      "dateien": [
+        "AustrianLawLean/APG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40274909",
+      "hash": "sha256:8e0664796ef6a192392a7be5bb71e00699bda3023cabc91d2228749b32844c6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APG/Pension.lean"
+      ],
+      "notiz": "Abs 6 zitiert"
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40270638",
+      "hash": "sha256:141e7a3521b745f205cb9fba8268193a1915652d9c6a4d6945caa5c41fbcba6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APG/Pensionskonto.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40071308",
+      "hash": "sha256:e0fa8f76cfc2e8b465176ddcaee081094224f753a9041962241058e858908731",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APG/Pensionskonto.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40060236",
+      "hash": "sha256:2378f7d1bf98ee8dbaa6ba7d72b6dc629023fd5c8cf05cdbbb37826caaeb14bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APG/Pensionskonto.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean"
+      ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40269795",
+      "hash": "sha256:1ab2287d070b183008cbc283a341ef40e7165fac4ed78fe4cb105d07da2f96ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/APG/Pension.lean"
+      ],
+      "notiz": "Abs 2 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "APG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/APG/Pension.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "APG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/APG/Pensionskonto.lean"
+      ]
+    }
+  ]
+}

@@ -77,6 +77,8 @@ gelesen, die übrigen nicht. Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 211, 212, 213, 214 StGB (Blutschande, Missbrauch eines Autoritätsverhältnisses, Kuppelei), OGH RS0048416, RS0095106, RS0095148, RS0129858, RS0095172, RS0095144, RS0091123, RS0095185 | `beispiele_211`, `beispiele_212`, `ausnuetzung_egal_bei_verwandten`, `beispiele_214`
+
 namespace AustrianLawLean.StGB.Autoritaetsverhaeltnis
 
 open AustrianLawLean.Grundlagen.Wertung

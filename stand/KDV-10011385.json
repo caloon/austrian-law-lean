@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10011385",
+  "indizes": [
+    "90/02 Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KDV",
+      "gesetzesnummer": "10011385",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40267383",
+      "hash": "sha256:7cd0177d078d99a1733c384a4c87cfead0f08d9821d62a9f30aec6348256f38c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ],
+      "notiz": "Abs 6 Z 3 bis 5 und Abs 8"
+    }
+  ]
+}

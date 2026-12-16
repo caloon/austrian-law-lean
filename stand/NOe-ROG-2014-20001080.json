@@ -1,0 +1,68 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001080",
+  "indizes": [
+    "80 Raumordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40012632",
+      "hash": "sha256:64e553799f5857bce9186ff46e7e7809fa2fe01f97b8ad6dd78f715ef677c0c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 2, 4: Erwerbsfrist fünf Jahre, Löschung auf Antrag"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40053678",
+      "hash": "sha256:9831546ca79b31d2c98c8e9c362367d481504d43c15f87590824e46b6fcce932",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40070656",
+      "hash": "sha256:685784953e84b90110e6f0aa29ad59b6774dec127cd59a9d1c88ddd05ac84cc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 1, 2: Befristung, Folgewidmung, Verlängerung um höchstens drei Jahre"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40083247",
+      "hash": "sha256:70ceb6dce949127d1a7dae3fd43a261e97a9095e102d74d54104ad7d22c96a48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

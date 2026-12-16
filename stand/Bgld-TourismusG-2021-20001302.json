@@ -1,0 +1,95 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001302",
+  "indizes": [
+    "7400 Fremdenverkehr, Tourismus"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40029013",
+      "hash": "sha256:142f14eff82ab33695d641dfdc2ef86bb6be6331e28e6364abdf1866c984af44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40029030",
+      "hash": "sha256:8d4b502b644c25761decb736d65239d4ed70f8054f07a4f9af2c8d8afac73ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40029031",
+      "hash": "sha256:e9566925e6f17f0440d7a7c00e1957bb60630e82b6a988e800599dbf45c96872",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Ferienwohnungen"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40029032",
+      "hash": "sha256:5cb7a8f60f816834ccf65463fb7652ffe28618cf492e79abc729c3a813b74057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029033",
+      "hash": "sha256:d39cb6f4f5b9306f0a52cf8c56c70a2c1d6a7e619f9541d820fffe78a8188cf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40029034",
+      "hash": "sha256:b1a92c0f009ba7ce5e09e0b8745389154512546d336d50bab611cb618a168a3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Promillesätze, Ortsklassen, Höchstbeträge, Grenze 20 Euro"
+    }
+  ]
+}

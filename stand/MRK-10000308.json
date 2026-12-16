@@ -1,0 +1,268 @@
+{
+  "gesetzesnummer": "10000308",
+  "indizes": [
+    "19/05 Menschenrechte"
+  ],
+  "normen": [
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR12016939",
+      "hash": "sha256:14f94d80389a655c22f9826c093b26fee0becbe5e633c1f6e1984b5e67482dc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/EingriffAblauf.lean",
+        "AustrianLawLean/EMRK/Schutzgueter.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ]
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR12016941",
+      "hash": "sha256:8ddf5b1f673baef1c330f0a451a3b7678a3b54c3652aedea43a91524a6ce7da6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/EingriffAblauf.lean",
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ]
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12016942",
+      "hash": "sha256:3893b3713280f5dd22a3ee9cf7be378e580532e647a9db5ac66c1eac15293b6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/EingriffAblauf.lean",
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/StGG/Art12.lean"
+      ]
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12016938",
+      "hash": "sha256:95d25afa7b5f2bac866c20485e424b2107723bab62299fdba0778d2fabc86956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "NOR12016945",
+      "hash": "sha256:0cb6dd073acdd6b3ebd35ec0f73064f2c848a9f3a70ac8b55538d822393fa5da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean",
+        "AustrianLawLean/EMRK/Diskriminierung.lean",
+        "AustrianLawLean/GlBG/Verfassung.lean"
+      ]
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40233921",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Diskriminierung.lean",
+        "AustrianLawLean/EMRK/FairesVerfahren.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/EMRK/Leben.lean",
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean",
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "Rang: Verfassungsbestimmung (BVG BGBl. Nr. 59/1964)"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12016936",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Abs 1 bis 5; Recht auf Freiheit und Sicherheit"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016933",
+      "hash": "sha256:144e361464fb5d929bc5a905681610b2108f5d0d2a7c9eaf89c4b14525388d42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Recht auf Leben"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016934",
+      "hash": "sha256:bbe4181ad05a0c9afd312a91188308ee32691c0b817b8e63b7a243648c9c22af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Verbot der Folter"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016935",
+      "hash": "sha256:552a66adc0b9f60fa9163576aad9d472db4f3645aa23b6ca2ea4171c79ff32bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "Verbot der Sklaverei und der Zwangsarbeit"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12016937",
+      "dateien": [
+        "AustrianLawLean/EMRK/FairesVerfahren.lean"
+      ],
+      "notiz": "Recht auf ein faires Verfahren"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR12016944",
+      "hash": "sha256:79e94e108d3415e114d3b9d994e630e44b581dbd16dd319c0e20e76e1cdaa886",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Recht auf wirksame Beschwerde"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR12016946",
+      "hash": "sha256:1a7589a23458d11631ddef43eafa788a30cff6ff0bb59ec9da613578320e673e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "Abs 2: nicht außer Kraft zu setzende Rechte"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "17",
+      "dokumentnummer": "NOR12016948",
+      "hash": "sha256:c6ba6bdddc5db7f4967a2ab86d81127ce6d882b6af92cc260be97daa80f49e0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Missbrauch.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Verbot des Missbrauchs der Rechte"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR12016947",
+      "hash": "sha256:c23359fc33ac9200d1e275c8a312cee6b1dfa7a166de28496714ce8b7423f9e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean"
+      ],
+      "notiz": "Beschränkungen der politischen Tätigkeit von Ausländern; nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR12016943",
+      "hash": "sha256:02858ffa1daef82196ec24d81348df95ae1c305157677c54fdde4bb72d4296af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "Recht auf Eheschließung; Anschluss an EheG und EPG über das heiratsfähige Alter"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR12016940",
+      "hash": "sha256:a703c830ee84f655e8d385a8b21142c2b643ecb0d1362050878d9a0f52081a53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Praxisfaelle/BegraebnisFuenfzigPersonen.lean"
+      ],
+      "notiz": "Gedanken-, Gewissens- und Religionsfreiheit; eigener Zielkatalog (Art9Ziel), Schablone aus EMRK/Eingriff.lean"
+    }
+  ]
+}

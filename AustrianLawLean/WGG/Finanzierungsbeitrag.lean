@@ -110,6 +110,8 @@ Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 17a WGG, OGH RS0134344, RS0116682, RS0116683 | `rueckzahlung_mono`, `rueckzahlung_le`, `nachfolger_hoechstens`, `vor1955_kein_anspruch`
+
 namespace AustrianLawLean.WGG.Finanzierungsbeitrag
 
 /-- § 17 Abs 5: Benützungsbewilligung vor dem 1. Jänner 1955 (Kalenderjahr der Erteilung höchstens

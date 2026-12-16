@@ -59,6 +59,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1486a, 1487a, 1491, 1492 ABGB, OGH RS0009618, RS0133859, RS0133185, RS0034591, RS0016824 | `ende_1486a_unabhaengig_vom_tag`, `verjaehrt_1486a_grenze`, `ende_hoechstens_dreissig_jahre`, `ohne_kenntnis_nur_lang`, `pflichtteil_beginn_fruehestens_ein_jahr`, `lesarten_gleich_ohne_spaetes_recht`, `unverschuldet_aendert_nichts`, `veranlasst_offen`
+
 namespace AustrianLawLean.ABGB.VerjaehrungKurzeFristen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

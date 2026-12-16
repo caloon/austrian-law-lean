@@ -1,0 +1,83 @@
+{
+  "gesetzesnummer": "10004829",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40137551",
+      "hash": "sha256:d80546d59d5d0410a92c25f1a001d063772746b974cb77a8c6aefee1af59e70f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40239137",
+      "hash": "sha256:0b3b2bb5417927428602015847a7ce4e955d93d0db616614e827a80d43dbb7bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSpG/Zinsen.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40020804",
+      "hash": "sha256:d3cb8c053fda8b581fb2c53c9366c5db16f043d5e39cdf686b4ad5f799636543",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSpG/Zinsen.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40137553",
+      "hash": "sha256:5ea7de94ec34f0a598b20460b32b50c8f68cb6248682fabf480e8e830842bcdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40068129",
+      "hash": "sha256:487120632777cbf2298ef1151675c24cd387ff18a75f7390e1cc1376afe9d2bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BSpG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BSpG/Begriffe.lean"
+      ]
+    }
+  ]
+}

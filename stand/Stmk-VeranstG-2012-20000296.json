@@ -1,0 +1,79 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000296",
+  "indizes": [
+    "7070 Veranstaltung, Theater"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40013095",
+      "hash": "sha256:a7064098a5ea2849d7079f510ded79a37e0c2425a00eac96640f81fc429fe748",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40004493",
+      "hash": "sha256:dd551f4f78ebcfab9f0053f33925130aa54900eecf30e83fc2bb8a6578d48111",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40013085",
+      "hash": "sha256:1fb45a753433032808f4ef410b6e47290cde6ed2946c9d5936b5ac84c772abe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40013086",
+      "hash": "sha256:25816126cf9fee45a37aefb322d0a2bff8dae4c22a3d5ac1b13f635371a75bb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40013093",
+      "hash": "sha256:8c6e75221a5571d77d506a9db0c40e73ae4d4ab6d87fe9a21b47c7352501aa09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    }
+  ]
+}

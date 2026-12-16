@@ -1,0 +1,66 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000407",
+  "indizes": [
+    "7400 Tourismus, Fremdenverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40034480",
+      "hash": "sha256:54059c79e3cbf9fc2e079a0106ecaf336c477c83f8ecf2665ebeaceea18292f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40016686",
+      "hash": "sha256:469d6e030dbaa650e72eafb13d633e39e15386fbc3aa48533a3712afe04f61b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40006644",
+      "hash": "sha256:0bd7b92c53a0050fcdda6869003361186f02c9f4666a4cfca14b52f476ef49b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40027844",
+      "hash": "sha256:9c4b80ce586b98c89a3e180ddd8a747dbed0cf6b15c9799bcf32cf2d8ead85de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Interessentenbeitragstabelle, Index"
+    }
+  ]
+}

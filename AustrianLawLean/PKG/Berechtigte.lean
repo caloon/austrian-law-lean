@@ -35,6 +35,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §5"`, `"PKG §27"` und `"PKG §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 27 Abs 5, 29 Abs 1 PKG (Anwartschafts- und Leistungsberechtigte, Einladung zur Hauptversammlung, Wahlrecht, Nachschuss in Raten) | `hinterbliebene_geladen_nicht_wahlberechtigt`, `juristische_person_nie_berechtigt`, `rate_deckt_luecke`, `rate_minimal`, `rate_grenze`, `nachschuss_beispiele`
+
 namespace AustrianLawLean.PKG.Berechtigte
 
 /-- Eine Pension, die eine Pensionskasse bereits zu erbringen hat (§ 5 Z 2): Eigenpension (lit a) oder

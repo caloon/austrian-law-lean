@@ -1,0 +1,39 @@
+{
+  "gesetzesnummer": "20001211",
+  "indizes": [
+    "38 Punzierung"
+  ],
+  "normen": [
+    {
+      "kurz": "PunzG 2000",
+      "gesetzesnummer": "20001211",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40269848",
+      "hash": "sha256:d431bb9ffd043dc8779c55e09654078056013e081945a4b6734c2d6544029173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Abs 1 und 3: Kostenersatz für Feingehaltsprüfung als Bundesverwaltungsabgabe; keine künftige Fassung kundgemacht",
+      "historisch": [
+        "NOR40218989"
+      ]
+    },
+    {
+      "kurz": "PunzG 2000",
+      "gesetzesnummer": "20001211",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40269853",
+      "hash": "sha256:8f01ec3bf580317cddd8c285017765775e70fd3505e8c0f7837282bbd0b6712e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Abs 7: § 13 Abs 2 und § 20 entfallen seit 1. 1. 2020"
+    }
+  ]
+}

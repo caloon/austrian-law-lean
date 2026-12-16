@@ -115,6 +115,8 @@ Eine Entscheidung, die den heutigen Satz auslegt, wurde nicht gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 25 GSpG (Abs 1 bis 5) | `unter18_nie_zutritt`, `falsche_angaben_keine_haftung`, `drittstaat_keine_haftung`
+
 namespace AustrianLawLean.GSpG.Spielbank
 
 /-- Der Besucher einer Spielbank. -/

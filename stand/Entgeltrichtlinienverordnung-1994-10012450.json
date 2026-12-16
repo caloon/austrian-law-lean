@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10012450",
+  "indizes": [
+    "98/04 Wohnungsgemeinnützigkeit"
+  ],
+  "normen": [
+    {
+      "kurz": "Entgeltrichtlinienverordnung 1994",
+      "gesetzesnummer": "10012450",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40194232",
+      "hash": "sha256:edaccb6e3872742511865c0e298799301a03db9ed3ca82144c519d895556f76d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ],
+      "notiz": "Satz 1 zitiert; Veröffentlichung des Revisionsverbands (kein Betrag im RIS)"
+    }
+  ]
+}

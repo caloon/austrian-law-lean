@@ -89,6 +89,8 @@ des Vorsteuerabzugs (§ 12 Abs 10 bis 12). Die Steuerbefreiungen der Einfuhr ste
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 5, 10, 12, 26 UStG, §§ 62, 63 ZollR-DG, VwGH Ro 2022/15/0002, Ra 2022/16/0010 (Einfuhr, Bemessung, Schuldner, Zuständigkeit vor und nach dem 1.1.2027, Fälligkeit, Vorsteuerabzug) | `zoll_erhoeht_einfuhrumsatzsteuer`, `einfuhrumsatzsteuer_gegen_abgerundet`, `einfuhr_nur_inland`, `spediteur_nicht_schuldner`, `fassung_2027_mit_sperre`, `bescheid_hoechstens_zwei_jahre`, `nacherhebung_unterbleibt`, `abzug_voll_neutral`, `pkw_kein_abzug`
+
 namespace AustrianLawLean.Einfuhr.Einfuhrumsatzsteuer
 
 open AustrianLawLean.Einfuhr.Zoll (rundeProm)

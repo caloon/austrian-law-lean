@@ -128,6 +128,8 @@ entspricht, nicht aufnehmen; der Wortlaut sagt es nicht ausdrücklich (keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5a, 22, 24 KAKuG (Aufnahme, Entlassung, Wartezeit), OGH RS0119263 | `unabweisbar_wird_aufgenommen`, `platzmangel_sonderklasse_ohne_mehrkosten`, `behoerdlich_eingewiesen_nie_vorzeitig`, `wartezeit_28_tage_noch_nicht`, `laenger_warten_bleibt_vorgeschrieben`
+
 namespace AustrianLawLean.KAKuG.Aufnahme
 
 /-! ## Aufnahme (§ 22) -/

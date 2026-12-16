@@ -65,6 +65,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §939"` bis `"
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 939 bis 946 ABGB, OGH RS0018878, RS0015372 | `kuenftig_haelfte`, `muendlich_ohne_uebergabe`, `klagerecht943_beispiele`
+
 namespace AustrianLawLean.ABGB.Schenkung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

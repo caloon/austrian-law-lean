@@ -1,0 +1,118 @@
+{
+  "gesetzesnummer": "10003917",
+  "indizes": [
+    "32/03 Steuern vom Vermögen"
+  ],
+  "normen": [
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12043569",
+      "hash": "sha256:f9c05d93fb98dd0f7ceba864e4fda7e369630568c22ec402f97249458926894d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12043570",
+      "hash": "sha256:61d0ff351bd851c6dd14fedc31c0a379b37242215b910004f928e1564d3e012f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40137508",
+      "hash": "sha256:7c778b32163d77142c9b7c4aa5bbd5b1140b186d2aed4c8e06361f403c9f23d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ],
+      "notiz": "Satz 600 vH seit 1. 1. 2013, Fassung ab 1. 4. 2012"
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12043572",
+      "hash": "sha256:517cd26b7394623f93861fb94497b3ce1f6521c295207af880eda0567f75a060",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR12043573",
+      "hash": "sha256:c90eb8aea7380bbce2a69702825ebe42bb7d76ccefb6bfc519412421b5801662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR12043575",
+      "hash": "sha256:1cf9e78fcb516561f4b71608d4bac2a654e414b652e94074b282edfa5cf0bb3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR12043576",
+      "hash": "sha256:33ee64118569549117fafe56c39c63d9ddd14e526552e16a72993278f3918275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AbglufBG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbglufBG Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    }
+  ]
+}

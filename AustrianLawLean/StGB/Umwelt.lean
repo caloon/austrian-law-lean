@@ -84,6 +84,8 @@ Keine belegten. Der Wortlaut „Hat die Tat eine der im § 169 Abs. 3 genannten 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 180–183b StGB (Umweltdelikte: Beeinträchtigung, Lärm, Abfälle, Anlagen, Tier- und Pflanzenbestand, Lebensräume; § 183a Irrtum, § 183b tätige Reue; Grenze 50 000 Euro; Lesart zu „die Tat“), OGH RS0128999, RS0129135, RS0132045 | `rahmen_grenzen`, `stufen180`, `folgenBezug_lesarten`, `grenze_50000_in_180`, `schuld_fall`, `reue_faelle`, `abfaelle_faelle`
+
 namespace AustrianLawLean.StGB.Umwelt
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -1,0 +1,182 @@
+{
+  "gesetzesnummer": "10009824",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40244259",
+      "hash": "sha256:18a1d824d01d1007c19bdc12274f1e057c15d1c119c443085a49ad2a8401ddfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40113349",
+      "hash": "sha256:9254abe9cc86ca364304b201b6cf504985faed41097e878469643b9af1f9ff98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40244263",
+      "hash": "sha256:265b041d38fab8a1565f850777a614c885bc93c41c95ce39f0fd4c9fe1d3ddbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40244264",
+      "hash": "sha256:bb49d1de3282185bf4a6cb9cf7fda252643a7871f9b29bb51382ff634037e47a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40244266",
+      "hash": "sha256:cf389528b670c590b4a694ac44f655a37ddf53adba226b5a30d5d29d9c20ab77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40244267",
+      "hash": "sha256:e5612fa4ff5e7069e5519c7c325d433ec021f6b27c1cbd04a7dfdc724092840a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40244271",
+      "hash": "sha256:fac3dd79936f319172ad8609913f438251d87bf22f55030eeefc570f9b31a579",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40247564",
+      "hash": "sha256:5a68e98d26e8e159d71dc817a2e8f0ce7d7d3e8d1ba5756036b35f3da2693bdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40244273",
+      "hash": "sha256:0d03f31e6d9d2f15a6a90ebd9f166d77e42e4a20a643eed981a45ecce49e21af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40244308",
+      "hash": "sha256:ed971724bd910f88a56a3f398db28bdb1fe3a3a2b81bfb1fe1c5f4c52c17475f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40244309",
+      "hash": "sha256:9733e98e79b7f5c4792aba8a9963394fb92f96bf4c9c3255a52799b8ec4da03b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40244283",
+      "hash": "sha256:1c800d37136bee1245d614461cbe1bfdd69e141219582958d3b379b58bfd0144",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StudFG 1992 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    }
+  ]
+}

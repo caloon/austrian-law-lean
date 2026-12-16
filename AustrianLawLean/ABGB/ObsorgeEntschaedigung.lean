@@ -48,6 +48,8 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Es fand sich keine Entscheidung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 229, 230 ABGB | `satz_grenzen`, `zuschlag_grenze`, `teil_hoechstens_zehntel`, `entschaedigung_hoechstens_frei`, `entgelt_rechtsvertretung_verfahrenshilfe`, `anspruch230_hoechstens_frei`
+
 namespace AustrianLawLean.ABGB.ObsorgeEntschaedigung
 
 /-! ## § 229: Jährliche Entschädigung -/

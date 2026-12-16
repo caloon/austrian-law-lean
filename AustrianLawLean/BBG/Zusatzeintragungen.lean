@@ -155,6 +155,8 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 4, § 3 Verordnung BGBl. II Nr. 495/2013, §§ 43 Abs 1a, 48 BBG, VwGH Ra 2016/11/0018, Ra 2017/11/0008 | `kinderregel_drei_lesarten`, `fahrpreis_luecke_genau`, `fahrpreis_luecke_umkehr`, `aufzaehlung_demonstrativ`, `parkausweis_oder_abliefern`
+
 namespace AustrianLawLean.BBG.Zusatzeintragungen
 
 open AustrianLawLean.Grundlagen.Wertung

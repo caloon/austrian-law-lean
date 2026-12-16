@@ -1,0 +1,37 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000081",
+  "indizes": [
+    "43 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GAG",
+      "gesetzesnummer": "10000081",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO12000847",
+      "hash": "sha256:6f7920ded93671f900ae8866545060a03f2cf556640f70d2c42434c4f795f293",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. GAG",
+      "gesetzesnummer": "10000081",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO12000848",
+      "hash": "sha256:b4a4f23d36488659826cad49840f43dbe80765a8017ef9d450ed78040bc854bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

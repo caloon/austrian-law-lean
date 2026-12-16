@@ -84,6 +84,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §2" --gericht Justiz --text` (sechs Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2 KartG, OGH RS0120914, RS0120921, RS0106875 | `bagatell_grenzen`, `bagatell_horizontal_weniger_teilnehmer`, `kernbeschraenkung_nie_bagatell`, `bagatell_geht_vor`, `nichtig_nur_vereinbarung_beschluss`, `verboten_vereinbarung_nichtig`, `freistellung_braucht_alle`
+
 namespace AustrianLawLean.KartG.Kartellverbot
 
 /-- § 2 Abs 2 Z 1 KartG: Stehen die beteiligten Unternehmer zueinander im Wettbewerb (horizontal) oder nicht (vertikal)? -/

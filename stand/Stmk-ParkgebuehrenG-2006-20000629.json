@@ -1,0 +1,52 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000629",
+  "indizes": [
+    "3706 Parkgebühr"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. ParkgebührenG 2006",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40020580",
+      "hash": "sha256:f979023b40d59d310c4566fc410b27a7fa18764526e437c04a4807065f2a2839",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. ParkgebührenG 2006",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40030975",
+      "hash": "sha256:92de84413f91c638356ef843324a71011ed6832cce8ae68e1b9c33765a277c02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "1,60 Euro je halbe Stunde nur für gebührenpflichtige Parkplätze außerhalb von Kurzparkzonen"
+    },
+    {
+      "kurz": "Stmk. ParkgebührenG 2006",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40030977",
+      "hash": "sha256:f6eeaa8206a1e9d51e4e95997c858fd502ae65bbfc7897fea79257caa1964baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

@@ -66,6 +66,8 @@ G352/2021 (Sicherstellung von Datenträgern), B1031/11 und G223/2016 (Schutz von
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.17 (erfunden, ohne Aktenzahl): Hausdurchsuchung mit Handy, StPO, HausrG, Art 8 EMRK, Sicherstellung des Handys, Überwachung von Nachrichten, DSG; sechs Varianten | `haupt_stpo`, `haupt_hausrecht`, `haupt_art8`, `bestaetigung_grenze`, `handy_haupt`, `handy_ohne_bewilligung`, `handy_variante_d`, `nachrichten`, `datenschutz`
+
 namespace AustrianLawLean.Faelle.HausdurchsuchungMitHandy
 
 open AustrianLawLean.Grundlagen (Datum)

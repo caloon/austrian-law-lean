@@ -1,0 +1,91 @@
+{
+  "gesetzesnummer": "10000970",
+  "indizes": [
+    "19/05 Menschenrechte"
+  ],
+  "normen": [
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000973",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/EMRK/Ehegatten.lean",
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Verfassungsbestimmung; Erklärungen Österreichs betreffen Art 2 bis 4, nicht Art 5"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12016969",
+      "hash": "sha256:fd22701dc656c1d5244da640c6fab3e0c9c8532c8d7b0c64f7522c22962a04df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ehegatten.lean"
+      ]
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016965",
+      "hash": "sha256:e810e0246403aa79acc5fe8381066f3530fbaa5472d16652c502cdaf65617b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "Verfahrensrechtliche Garantien bei Ausweisung"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016966",
+      "hash": "sha256:9e85bebf93aa734322099d3c002992feb6b3a0835de5e55f6a136798a6a9ce4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Rechtsmittel in Strafsachen"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016967",
+      "hash": "sha256:31f71f31deaa3e894321fb8dc0c9ca8cfecd7b986c0e03dd87c681c8519dd244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Entschädigung bei Fehlurteilen"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016968",
+      "hash": "sha256:0d42e2a186fbefa6ffba35ffe523e6eccb51bc1731f7b22273344808a5e591de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Verbot der Doppelbestrafung"
+    }
+  ]
+}

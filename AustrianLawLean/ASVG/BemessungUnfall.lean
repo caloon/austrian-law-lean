@@ -239,6 +239,8 @@ und 4 ebenfalls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 178 bis 182, 205 ASVG, Kundmachung BGBl. II Nr. 263/2025, OGH RS0084400, RS0110072, RS0110094 | `festbetraege_2026_aus_2025`, `bemessung_le_hoechst`, `kappung_reihenfolge`, `abs2_hat_vorrang`, `unter_sechs_wochen_vergleichsperson`, `schueler_monoton`
+
 namespace AustrianLawLean.ASVG.BemessungUnfall
 
 open AustrianLawLean.ASVG

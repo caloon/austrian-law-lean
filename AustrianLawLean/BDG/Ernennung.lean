@@ -115,6 +115,8 @@ Das ist eine Lesart ohne Rechtsprechungsfund.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 10, 11 BDG (Ernennungserfordernisse, Kündigung in der Probezeit, Definitivstellung), VwGH Ra 2023/12/0088 | `unter_18_nie_ernennbar`, `arbeitsmarktzugang_genuegt_nur_ohne_42a`, `beweislast_nur_ab_nebenbeschaeftigung`, `staffel_mono`, `kuendigungsende_ist_monatsletzter`, `kuendigungsende_nicht_vor_fristablauf`, `kuendigungsfrist_staffel`, `kuendigungsfrist_monoton`, `beispiel_kuendigung_probezeit`, `beispiel_kuendigung_nach_probezeit`, `kuendigung_ohne_grund_nur_in_probezeit`, `anlass_macht_unzulaessig`, `definitiv_ohne_antrag_nie`, `definitiv_nach_sechs_jahren`, `disziplinarverfahren_hemmt`
+
 namespace AustrianLawLean.BDG.Ernennung
 
 open Grundlagen

@@ -147,6 +147,8 @@ kaufmännisch. Diese Regel gilt für den selbstberechneten Abgabenbetrag (die Su
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 7 ElAbgG, §§ 4, 14 SKZG samt Anlage I, VwGH 2013/15/0168 | `skzg_nie_teurer`, `jaenner_2027_fuenfzehnfach`, `satz_ab_2027`, `satz_2022_2024`, `satz_2025`, `eigenerzeugung_freigrenze`, `erneuerbar_ohne_grenze`, `weg_der_befreiung`, `bagatelle_freigrenze`, `abgabe_monoton`, `eigenverbrauch_steuerbar`, `lieferung_an_haushalt`, `bahnstrom_saetze`
+
 namespace AustrianLawLean.ElAbgG.Abgabe
 
 open Energieabgaben.Gemeinsam

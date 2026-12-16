@@ -1,0 +1,96 @@
+{
+  "gesetzesnummer": "20010780",
+  "indizes": [
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218640",
+      "hash": "sha256:81d1d50f26197b6a26ed8caa7a5a3c1a3d20ce165948ca3b68a2ee25f838c71b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Steuergegenstand, Onlinewerbeleistung"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218641",
+      "hash": "sha256:953e01693e2df3cd18e9e1a68ca915e2340e5b5b6ff8b78ca61d2023d02c76b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Onlinewerbeleister, Schwellen 750 Mio. Euro und 25 Mio. Euro"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40218642",
+      "hash": "sha256:401d210b4704826c1947a6b870de50724bc3b47bea79a1d9a087dc3832ba0eea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Bemessungsgrundlage und Satz 5 %"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218643",
+      "hash": "sha256:02ae40d9832df7774c79dbeaaccff98b533ef7dcc0137f2c3a5a52c444684c11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; Entstehen und Schuldner nicht modelliert"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40224234",
+      "hash": "sha256:d196578897221d817733f21450931b393b6f91c23601d811435fd2629447b5d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert; Fälligkeit nicht modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "DiStG 2020 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DiStG 2020 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ]
+    }
+  ]
+}

@@ -101,6 +101,8 @@ der Anzeige bei Verdacht gegen Angehörige, steht in § 7 Abs 3 GuKG).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 6, 7, 63, 92 GuKG (Dokumentation, Verschwiegenheit, Anzeige, Fortbildung, Pflegeassistenz) | `aufbewahrung_wie_aerztegesetz`, `angestellt_keine_frist_in_para5`, `kopie_wie_aerztegesetz`, `entbindung_wirkt_in_beiden_gesetzen`, `anzeige_pflege_ohne_spuren`, `ausnahmeAbs5_mono`, `anzeige_entfaellt_iff`, `aerzte_ausnahme_gilt_auch_pflege`, `fortbildung_59_stunden_nicht`, `pflegeassistenz_theorie_spanne`, `pflegefachassistenz_theorie_spanne`
+
 namespace AustrianLawLean.GuKG.Pflichten
 
 open AerzteG

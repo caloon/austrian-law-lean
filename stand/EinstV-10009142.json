@@ -1,0 +1,50 @@
+{
+  "gesetzesnummer": "10009142",
+  "indizes": [
+    "66/03 Sonstiges Sozialversicherung"
+  ],
+  "normen": [
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40248558",
+      "hash": "sha256:96f28e7248a5fd6209591d017e725442a32f8081c6c21bc1da887de986b4f857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 5 und 6 zitiert (Erschwerniszuschlag 50/75/45 Stunden)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40103104",
+      "hash": "sha256:4e1175c1dc16956aa1f257d0e79cfb2f71440fc4ccc51d5ed6e7b75902718ce9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 2 und 3 zitiert (Hilfsverrichtungen, je zehn Stunden)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40253941",
+      "hash": "sha256:0419f3b71d8c7adaa513c740a81a83d5c6f0c9ea7caeedf74b330cf7225b20c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 5 zitiert (§ 1 Abs 6 idF BGBl. II Nr. 426/2022 ab 1. 1. 2023)"
+    }
+  ]
+}

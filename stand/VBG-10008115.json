@@ -1,0 +1,140 @@
+{
+  "gesetzesnummer": "10008115",
+  "indizes": [
+    "63/03 Vertragsbedienstetengesetz 1948"
+  ],
+  "normen": [
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40172464",
+      "hash": "sha256:7ac5fbda44da6be0f2e3a3b864d9bfc8668b9a33c4ad24f08167f4ea9c5d30d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Abs 1 und 2: Einstufung, Vorrückung"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40133907",
+      "hash": "sha256:93761d1765899a12e42970d7cc0e1ef159d6e6942998f5346de768f1cbc91c4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Abs 1: Teilentgelt"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40145409",
+      "hash": "sha256:126ac6bc88eb8a1bb532bb0b26441d0822774b5f5391e5711b90caaa50d35518",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "notiz": "Entgeltfortzahlung bei Dienstverhinderung, Ende nach einem Jahr"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40249705",
+      "hash": "sha256:b89bc5b2c0008d932731d7f5de0a33b6a96fd358675bbef3f832116c3ae554e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "notiz": "Kündigung durch den Dienstgeber"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12108372",
+      "hash": "sha256:07b85621a9c710ac609d6978aaf50d9d710c1e87f091affd4e36fb2b218edda4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "notiz": "Kündigungsfristen"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40274556",
+      "hash": "sha256:497694a787b9db4c790742f9dc4a4f0a698a6ce6dfa8ebb23097d6ad8f523c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Monatsentgelt Entlohnungsschema v, Fassung seit 1. Juli 2026"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40172501",
+      "hash": "sha256:d8841170e772660da3552af4ce1eccedf4298af1d8a12dcc7e8d339a65add855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "besonderer Vorbildungsausgleich v1"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VBG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000929",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. LAO 1995",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000929",
+      "art": "§",
+      "nummer": "74a",
+      "dokumentnummer": "LSB40022632",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: nur die dreizehn Feiertage, kein sonstiger Feiertag; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

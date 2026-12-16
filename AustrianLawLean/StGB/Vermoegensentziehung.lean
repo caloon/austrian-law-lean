@@ -83,6 +83,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 132 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 132, 133, 134, 135 StGB, OGH RS0093851, RS0093845, RS0093492, RS0093781, RS0094038, RS0094117, RS0093896, RS0094283 | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile132_ausgaenge`, `beurteile133_ausgaenge`, `ausschluss_nur_mit_fonds_und_willen`
+
 namespace AustrianLawLean.StGB.Vermoegensentziehung
 
 open AustrianLawLean.Grundlagen.Wertung

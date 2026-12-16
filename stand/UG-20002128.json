@@ -1,0 +1,164 @@
+{
+  "gesetzesnummer": "20002128",
+  "indizes": [
+    "72/01 Hochschulorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40261555",
+      "hash": "sha256:9b0388261c08c7730750197adc3673211f037af2d93810151853fb3b4fd5ec00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40261561",
+      "hash": "sha256:faa99e8dece53e1a551cb25284b9817e3651cd9f4d2e357901509e61d705263f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40232349",
+      "hash": "sha256:0895debf5cdca5f07240e99d7f901e1f210f0cd423c3d198ff8e9da079548d84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40269710",
+      "hash": "sha256:c9681d50a0a29182b3bbf6e3a9349b5a3bf6962a967ec1b8d09062bbc9e651c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40261568",
+      "hash": "sha256:17694e531aa58c75b11e08ec21a4a1140dfca40d1b47b1dc11fda9fd73930704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40261569",
+      "hash": "sha256:54cf3587aafea095e0be53c2c22102e582ba7b5afbaa3c2b257616cf51c188ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40237382",
+      "hash": "sha256:836d02af8030c258015d1086c56252f976837fbc91a5113b7584cb29a2f4849c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40232368",
+      "hash": "sha256:cae8b07817c3605ef99de41c788b6eecc78b28efb058a26b2e50e29523c5b594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40269698",
+      "hash": "sha256:f6ce356c651dd4cd31a5dcf76395e726c831150ef0d96bdb49562a92b77097c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40269699",
+      "hash": "sha256:8f24a4eac4125cb871ffdb320a37b5e17046b6fef811055d70efb781e7f696cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40269711",
+      "hash": "sha256:2e3418194fc8103bcb3448ef46af0e4d2d2bd74c61ea52a4c497c7b261faf422",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/FHG/Anerkennung.lean"
+      ],
+      "notiz": "Abs 1 Z 2 zitiert (Verweis aus § 12 Abs 3 FHG)"
+    }
+  ]
+}

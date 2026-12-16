@@ -88,6 +88,8 @@ Gewinnkapital, das nach der Rechnung negativ wäre, gilt im Modell als nicht vor
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7 bis 9 UmgrStG (Umwandlung; besonderer Steuersatz auf stille Reserven in zwei Fassungen: bis 31.12.2027 und ab 1.1.2028), VwGH | `betrieb_und_koerperschaft`, `eingeschraenkt_nie_anwendbar`, `fassung2028_gleich_bis_grenze`, `fassung2028_hoeher_darueber`, `fassung2028_hoeher_ueber_grenze`, `fassung2028_wie_koest`, `verteilung_summe`, `mehr_einlagen_weniger_gewinnkapital`
+
 namespace AustrianLawLean.UmgrStG.Umwandlung
 
 open AustrianLawLean.Grundlagen

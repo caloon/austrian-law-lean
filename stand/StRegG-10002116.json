@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "10002116",
+  "indizes": [
+    "25/04 Sonstiges Strafprozess, Strafvollzug"
+  ],
+  "normen": [
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217827",
+      "hash": "sha256:d45fb2c941f691f7dfb16da9579493858bf62cb433c8bbe24c268d6f52817937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TilgG/Auskunft.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40270701",
+      "hash": "sha256:9dab2c6af38887275591a4c4e7fe76829d59c79957b1434129c1e2f99631d618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TilgG/Auskunft.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    }
+  ]
+}

@@ -99,6 +99,8 @@ Bundesfinanzgerichts sind über `ris.py` nicht abfragbar.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 1 lit a und l FLAG | `litL_weiter_als_besondere_form`, `kein_loch_bis_24`
+
 namespace AustrianLawLean.FLAG.Freiwilligendienst
 
 open FreiwG.Dienste

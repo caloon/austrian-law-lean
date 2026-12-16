@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001438",
+  "indizes": [
+    "3610 Kulturförderungsabgabe, Rundfunkabgabe"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. KFBG 2024",
+      "gesetzesnummer": "20001438",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40026007",
+      "hash": "sha256:b81133d5c722d6852496a7ef24a04292516f8437d56672a72728745c5b0c2a32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KFBG 2024",
+      "gesetzesnummer": "20001438",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026008",
+      "hash": "sha256:1f2ec5f73504f3f4b91bae1b9ff989100025926373f191f8aa49f6a598774ffe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KFBG 2024",
+      "gesetzesnummer": "20001438",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029592",
+      "hash": "sha256:519c88ad6424570c39b3ebd10cb0aefb0137cd01c42575306dc3353d0b27a7c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

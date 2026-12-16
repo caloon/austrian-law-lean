@@ -54,6 +54,8 @@ Abgefragt: `ris.py judikatur "LAG"` (Justiz): keine Entscheidung zu § 105 LAG 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 105 LAG (Ersatzleistung für Urlaub; Erben nur mit Unterhaltspflicht) | `laufendes_jahr_wie_urlg`, `vorjahre_grenzen`, `erben_nur_unterhaltsberechtigte`
+
 namespace AustrianLawLean.LAG.Urlaubsersatz
 
 open AustrianLawLean.Grundlagen

@@ -79,6 +79,8 @@ Wertung (Parameter).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 9, 10 KAKuG (Krankengeschichte, Aufbewahrung, Geheimhaltung) | `aufklaerung_ist_pflichtinhalt`, `normale_krankengeschichte_30`, `kuerzere_frist_nie_unter_zehn`, `untergrenze_wie_aerztegesetz`, `aerztegesetz_ausnahme_wirkt_im_spital`
+
 namespace AustrianLawLean.KAKuG.Krankengeschichte
 
 /-! ## Pflichtinhalt und Aufbewahrung (§ 10) -/

@@ -274,6 +274,8 @@ gegenüber dem Staat ist (die umgekehrte Wirkung zu Lasten des Einzelnen ist aus
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 288, 6 (EUV), 263, 267 AEUV, Art 51, 31 GRC, Art 99 DSGVO, Art 28 RL 2011/83, Art 7 RL 2003/88, EuGH Rs 26/62, 6/64, 11/70, 106/77, 148/78, 14/83, 152/84, C-106/89, C-188/89, C-91/92, C-397/01, C-684/16, OGH 8 ObA 23/23z | `richtlinie_unmittelbar_iff`, `richtlinie_privater_nie_unmittelbar`, `richtlinie_privater_nie_entgegen`, `verordnung_kann_verdraengen`, `anwendbar_richtlinie_privater`, `charta_verdraengt_richtlinie_nicht`
+
 namespace AustrianLawLean.Grundlagen.Unionsrecht
 
 open AustrianLawLean.Grundlagen (Datum)

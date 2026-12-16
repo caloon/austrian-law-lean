@@ -1,0 +1,89 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000185",
+  "indizes": [
+    "3706 Kurzparkzonenabgabe, Parkabgabe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40017427",
+      "hash": "sha256:46be7c39c8f4520544367d09d282a64f144159bd688503a0a193555b2b6a0188",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40036228",
+      "hash": "sha256:3a0e2120258ae6d93cd5bbf6a0900688b415810180a32934c2ac5c8b6d9178a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40036229",
+      "hash": "sha256:10d6af6b1db52583b815341f55647d16f000059a9b2f1fdf574b8bcc87adf49a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40036230",
+      "hash": "sha256:4d9afbade852b40484fcb7daef47304361adb165b54a8a482803a4c057f7505d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40036231",
+      "hash": "sha256:1dce6fcf5a7c98288c69cb7fd91968a732c3040ba597150848da58d88b8139c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Tir. ParkabgabeG 2006 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ]
+    }
+  ]
+}

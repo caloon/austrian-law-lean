@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000937",
+  "indizes": [
+    "8240 Abfall, Müll"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. AWG 2004",
+      "gesetzesnummer": "20000937",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40032762",
+      "hash": "sha256:ac605794b82568438277f92ab5d1fc6c4a7a879cef39e91896bc0b45d4a3905d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

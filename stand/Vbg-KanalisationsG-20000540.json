@@ -1,0 +1,66 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000540",
+  "indizes": [
+    "64 Kanalisation"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40006964",
+      "hash": "sha256:95919a35f5e8abaa61abe007a1ed97441405b4301ae3928c099e47cae8c3f396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40028090",
+      "hash": "sha256:cce418b2664034807cfc2863febc83b849665ac327b794695029648415ca7971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40044076",
+      "hash": "sha256:4484e292b0d78fdbb6cb2ba89ebad51fc3ca271fc7f6ed46f0ff6ea829aa4713",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40045536",
+      "hash": "sha256:d5770bbabf6a187bf8177c7db108cfb32e027d8c918135024b3524bc295a2039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

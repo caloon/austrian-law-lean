@@ -1,0 +1,39 @@
+{
+  "gesetzesnummer": "10009217",
+  "indizes": [
+    "70/07 Schule und Kirche"
+  ],
+  "normen": [
+    {
+      "kurz": "RUG",
+      "gesetzesnummer": "10009217",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40138480",
+      "hash": "sha256:3ba1b2d06b213dc965840314ff05c7c8c3e53240eb54c94784607d2b7459dd3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Religionsunterricht als Pflichtgegenstand, Abmeldung durch Eltern bis zur Vollendung des 14. Lebensjahres, danach durch den Schüler; Freigegenstand an Berufsschulen (Abs 3)"
+    },
+    {
+      "kurz": "RUG",
+      "gesetzesnummer": "10009217",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12118062",
+      "hash": "sha256:eb5916e4a4c8b90793a7f4b8cb6c3f054f0009635327f31e14af243d4c0f3e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
+      ],
+      "notiz": "Religionsunterricht von der Kirche besorgt, geleitet und beaufsichtigt (Abs 1 Satz 1); nur zitiert"
+    }
+  ]
+}

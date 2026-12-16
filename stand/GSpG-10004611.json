@@ -1,0 +1,333 @@
+{
+  "gesetzesnummer": "10004611",
+  "indizes": [
+    "34 Monopole"
+  ],
+  "normen": [
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40161340",
+      "hash": "sha256:3e6cdd794c2e1ab1cd8336b6e59479a917a375a6f30c77f42ec7b49cbd617f07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40217893",
+      "hash": "sha256:2e2704a2a1c8aceeeba38ae8151aab88865d5fdb1c4a92623bc6073c5338762c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ],
+      "notiz": "Abs 1, 2 und 4 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12050525",
+      "hash": "sha256:f53a2934e84b7d2e73210e5f67d7e553a76a6db9900028b68f040b6c21cde00d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40217894",
+      "hash": "sha256:da605d092a26955705995021026e62f933abafc6a3fb69db52ad8e1d2b445397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40250726",
+      "hash": "sha256:1ba69db069373709173b165e9017a2c09420c4a89055cd96c5a205bcc57da15b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbank.lean"
+      ],
+      "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40217913",
+      "hash": "sha256:a48c3fe69a09306a1afe2340b040b9ea752acbf3cc72c742987e1d2dd937802a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ],
+      "notiz": "Abs 1 (Z 1, 2, 6, 7, 9), Abs 2, 3, 4 Satz 2 und 5 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40124347",
+      "hash": "sha256:98a2380446a3036d5461b371b7fbd1d85348431d9ec54dd93c9fe54e29bb15f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40149195",
+      "hash": "sha256:33fbdd089d8c6d8f0423a4a590f38deb3c04394f09d7c4572210ac094944b149",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40269942",
+      "hash": "sha256:656b020e91e1f810846a92b1084b58825449f397dcaeb52e73f5b150acd92f5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Abgabenschuld.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GSpG/Konzessionsabgabe.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean",
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ],
+      "historisch": [
+        "NOR40217920",
+        "NOR40269944"
+      ],
+      "notiz": "Fassung ab 1.1.2026 (Abs 1 17,5 vH, Abs 2 45 vH, Abs 3 30 vH, Abs 4 11 vH, Abs 6 Befreiungen, Abs 7 Verwaltungskostenbeitrag); Altfassungen für die Entstehung der Abgabenschuld davor (§ 60 Abs 47)"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40217921",
+      "hash": "sha256:48cd0e348457eb34409b68f18494f004c610194957c7bf319c170c769bc905ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Abgabenschuld.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (12 vH, 5 vH gemeinnützig, Gewinnspiele 5 vH mit Bagatelle von 500 Euro)"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40217922",
+      "hash": "sha256:0e3b3fb77c074fcfa907fe88c65cf5b0b5fa8a325859d7098db8f203969030b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Abgabenschuld.lean"
+      ],
+      "notiz": "Schuldner, Haftung (Abs 4), Vermittler (Abs 5), Fälligkeit am 20. des Folgemonats"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40279918",
+      "hash": "sha256:fc902464d64095e80f60cad27af954864d303459150020f6791537d816cad889",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ],
+      "notiz": "Abs 47: Fassung nach dem Zeitpunkt der Entstehung der Abgabenschuld"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40269941",
+      "hash": "sha256:25b48d77b31afd1f8d3c348c33439539cdf94e1a80db52c5cdebe504ecda7fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Abgabenschuld.lean",
+        "AustrianLawLean/GSpG/Konzessionsabgabe.lean"
+      ],
+      "historisch": [
+        "NOR40248331"
+      ],
+      "notiz": "Konzessionsabgabe (Lotto 18,5 und 27,5 vH, elektronische Lotterien 45 vH) ab 1.7.2025"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40217904",
+      "hash": "sha256:f97dc0f71082412381d9bd221eb804618c1634ef2fa1603153e3dd9f9f418506",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ],
+      "notiz": "Spielbankabgabe (30 vH der Jahresbruttospieleinnahmen je Betrieb, Abzug Sonderjetons oder Besuchsbetrag)"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40248334",
+      "hash": "sha256:eb6a5674d7cf88a92fecb3a0b447797c78272b4f691fbec52333fc04e35b0acd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ],
+      "notiz": "Fälligkeit der Spielbankabgabe (15. des zweitfolgenden Monats)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GSpG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbank.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbank.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §52 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GSpG/Konzessionsabgabe.lean",
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Abgabenschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ]
+    }
+  ]
+}

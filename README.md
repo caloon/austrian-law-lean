@@ -60,7 +60,7 @@ modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung ange
 
 | Ebene | Behauptet | Ausdrücklich nicht behauptet |
 | --- | --- | --- |
-| **Quelle & Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder tagesaktuelle Geltung ohne erneuten RIS-Abgleich. |
+| **Quelle & Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand/`](stand/) (eine Datei je Gesetz). | Authentische BGBl.-/LGBl.-Fassung oder tagesaktuelle Geltung ohne erneuten RIS-Abgleich. |
 | **Wortlaut & Übersetzung** | Gesetzeszitate (über 25 Zeichen, mit NOR-Nummer) sind mit `tools/zitate.py` gegen das RIS prüfbar und werden bei jedem Arbeitspaket geprüft; jedes Normmodul nennt `## Nicht modelliert`. | Fehlerfreie juristische Übersetzung des Wortlauts in Lean-Code; Abweichungen und Korrekturen stehen in [`CORRECTIONS.md`](CORRECTIONS.md) und [`reviews/`](reviews/). |
 | **Beweise (Lean-Kernel)** | Jeder Satz ist vom Lean-Kernel geprüft: kein `sorry`, kein eigenes `axiom`, kein `native_decide`, nur die drei Standardaxiome. | Dass eine bewiesene Eigenschaft über das echte Recht gilt — ein Beweis gilt immer nur *im Modell*. |
 | **Wertungen & Ermessen** | Dreiwertige `Grundlagen.Wertung` (`ja`, `nein`, `offen`) mit `Monoton`/`Exakt` über `Grundlagen.WertungSchnittstelle`; neue Module ohne stille `Bool`-Defaults. | Dass das Modell Abwägungen trifft; ein Teil der Altbestands-Module wird erst schrittweise umgestellt (Kernlogik-Audit, AP 209). |
@@ -94,7 +94,8 @@ Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen geg
 - [Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html), [Fälle](https://dev.harald.schil.ly/austrian-law-lean/faelle.html) und [Prüfungen](https://dev.harald.schil.ly/austrian-law-lean/pruefungen.html) von Dokumenten
 - [Plan](https://dev.harald.schil.ly/austrian-law-lean/plan.html), [API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4), [Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz)
 
-Die Quelle der Modultabelle ist [`site/module.md`](site/module.md). Jede Lean-Datei beginnt mit dem zitierten
+Die Modultabelle [`site/module.md`](site/module.md) erzeugt `python3 tools/module_erzeugen.py` aus der Zeile
+`-- Modultabelle:` jedes Moduls (dazu `AustrianLawLean.lean` mit allen Importen). Jede Lean-Datei beginnt mit dem zitierten
 Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 
 ## Papers
@@ -124,10 +125,10 @@ Nur Lean-Core, ohne Mathlib. Die Lean-Version steht in [`lean-toolchain`](lean-t
 lake build AustrianLawLean --wfail   # jede Warnung, auch `sorry`, lässt den Build scheitern
 verify/check_sources.sh              # jede Datei importiert, kein Umgehen des Kernels
 lake env lean verify/Axioms.lean     # nur die drei Standardaxiome propext, Classical.choice, Quot.sound
-python3 verify/test_ris.py           # Offline-Tests für tools/ris.py und stand.json
+python3 verify/test_ris.py           # Offline-Tests für tools/ris.py und den Rechtsstand in stand/
 ```
 
-Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle vier bei jedem Push aus.
+Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle vier bei jedem Push auf `main` und in jedem Pull Request aus.
 Kein `sorry`, kein `axiom`, kein `native_decide`.
 
 ## Gesetzestexte aus dem RIS holen
@@ -151,7 +152,7 @@ python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
 python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh
 ```
 
-Ist das Modell noch aktuell? [`stand.json`](stand.json) hält fest, welche Fassungen wir zitieren und bis wann
+Ist das Modell noch aktuell? [`stand/`](stand/) hält je Gesetz fest, welche Fassungen wir zitieren und bis wann
 alles aufgearbeitet ist. `python3 tools/ris.py stand` meldet neue und schon angekündigte Fassungen sowie neue
 Rechtsprechung, und `python3 tools/ris.py aenderungen --tage 30 --pakete` sucht im Bundesgesetzblatt (`BgblAuth`)
 nach neuen Bundesgesetzen und Novellen für künftige Arbeitspakete (Ablauf in [PLAN.md](PLAN.md) und
@@ -164,6 +165,22 @@ Bitte sparsam abfragen; größere Abrufe ersucht das RIS vorab per E-Mail zu mel
 Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wir bitten, steht in
 [CONTRIBUTING.md](CONTRIBUTING.md). Wer einen eigenen KI-Agenten mithelfen lässt, gibt ihm
 [MITMACHEN.md](MITMACHEN.md) als Einstieg.
+
+Wer Branches lokal mergt, richtet einmal je Klon die Merge-Treiber für die Dateien in [`stand/`](stand/) und die
+erzeugten Dateien `AustrianLawLean.lean` und `site/module.md` ein:
+
+```sh
+tools/git_einrichten.sh             # git merge mergt stand/*.json dann je Eintrag (tools/merge_stand.py), nicht je Zeile,
+                                    # und die erzeugten Dateien je Import und Modul (danach python3 tools/module_erzeugen.py)
+tools/git_einrichten.sh --pruefen   # ist er eingerichtet?
+```
+
+Ohne Einrichtung nimmt git den Textmerge. Der gibt Konflikte und hat schon einmal still Felder
+benachbarter Einträge vertauscht. Ändern beide Seiten dasselbe Feld eines Eintrags verschieden, meldet der Treiber den Konflikt
+mit Eintrag und allen drei Werten und setzt Marker in die Datei; das löst man von Hand. Beim Rebase ist „eigen“ der
+Zielzweig. Der Merge-Knopf auf GitHub kennt die Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den
+Branch mergt. Textkonflikte in `AustrianLawLean.lean` und `site/module.md`: eine Seite nehmen
+(`git checkout --theirs -- AustrianLawLean.lean site/module.md`), dann `python3 tools/module_erzeugen.py`, `git add`, committen.
 
 ## Quellen und Lizenzen
 
@@ -201,6 +218,9 @@ Law as Code in Österreich:
 
 ## Verwandte Projekte (international)
 
+- [Lean Law Map](https://lszoszk.github.io/lean-law-map/): Weltkarte der Projekte, die Recht in Lean schreiben, mit Stand
+  und Prüfung des Lean-Baus je Eintrag (am 16. 12. 2026 über 300 Einträge aus 69 Ländern, in 139 läuft ein Lean-Bau in
+  GitHub Actions; dieses Projekt ist dort eingetragen)
 - [Catala](https://github.com/catalalang/catala): Programmiersprache für Gesetze, u. a. im französischen Steuer- und Sozialrecht
 - [lexifina/global-law, `lean-proofs`](https://github.com/lexifina/global-law/tree/main/lean-proofs): Lean-4-Modell für
   Gesetzesänderungen über die Zeit, mit Beweisen zu toten Verweisen
@@ -231,3 +251,17 @@ Vergleich mit diesem Projekt und was wir daraus mitnehmen: [Verwandte Projekte](
 
 Hinweise auf Fehler im Modell sind sehr willkommen, gerne als Issue. Besonders gesucht: Stellen, an denen die
 Vereinfachung das Gesetz verfälscht.
+
+Im [Schnellstart](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html) kannst du einen Auftrag zusammenstellen
+oder aus der [Aufgabenliste](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html#aufgabenliste) auswählen.
+Die [Hall of Fame](https://dev.harald.schil.ly/austrian-law-lean/hall-of-fame.html) zeigt angenommene Pull Requests.
+
+Mit dem eigenen KI-Zugang kannst du eine [freigegebene Aufgabe](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready+no%3Aassignee)
+übernehmen. Das [Protokoll für freiwillige Mitarbeit](protocol.txt) erklärt die Reservierung und Abgabe.
+Ein möglicher Auftrag an deinen Agenten lautet
+
+> Lies https://raw.githubusercontent.com/haraldschilly/austrian-law-lean/main/protocol.txt
+> und erkläre mir das Vorgehen. Bearbeite nach meinem Okay höchstens zwei kleine Rechercheaufgaben
+> nacheinander. Zeig mir jeden öffentlichen Schritt vorher und warte jeweils auf meine Zustimmung.
+
+Wie du [eine Aufgabe vorschlägst](CONTRIBUTING.md#freiwillige-aufgaben), steht im Leitfaden für Beiträge.

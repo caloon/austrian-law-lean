@@ -1,0 +1,69 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000201",
+  "indizes": [
+    "95 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BO 1996",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40015646",
+      "hash": "sha256:8f874a80c301cca6f6afa9cc8245c0560fd2ddb318164318a4a71bcf673ec9d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "lit a"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40020954",
+      "hash": "sha256:95b344f84746a892933c89c1172bb0716af1f533628926f94994174e85413137",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KBO/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1 lit a Z 1, 3, 6, 17, 20; Abs 4"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40019707",
+      "hash": "sha256:2a9b9478c1e308bf822d8836a9517004efc476d72b08d3fcb85697530c115f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40019708",
+      "hash": "sha256:84bf4108d7d8a6be836d7a092d79bf7a83a10f0806b19f1118ee9c0abe70e69f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

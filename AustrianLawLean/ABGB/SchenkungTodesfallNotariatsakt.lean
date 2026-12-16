@@ -59,6 +59,8 @@ Abfrage am 15. 12. 2026, Justiz, `ris.py judikatur "ABGB §603" --text --anzahl 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 603 ABGB, OGH RS0012517, RS0103394, RS0134367 | `vertrag_bei_notariatsakt_ohne_vorbehalt`, `lesarten_603_weichen_nur_ab`, `eigentum_nur_mit_uebergabe`, `erbRAeGAnwendbar_grenze`
+
 namespace AustrianLawLean.ABGB.SchenkungTodesfallNotariatsakt
 
 /-- Wie die Schenkung behandelt wird. -/

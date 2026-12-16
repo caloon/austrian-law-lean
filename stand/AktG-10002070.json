@@ -1,0 +1,242 @@
+{
+  "gesetzesnummer": "10002070",
+  "indizes": [
+    "21/02 Aktienrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109134",
+      "hash": "sha256:3cf837441e93c03b5924097890f403d49c2ad1a5cdd62678132ad42d55dc3e25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12040509",
+      "hash": "sha256:c6c779eec9895d746fe52e9e32c28a1092c1f66f6df8f792588d399b35b82615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40130125",
+      "hash": "sha256:5c179206dcd3dd696270705b3edaa289f793f46844b9508eb505a6a40f85330c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR12040517",
+      "hash": "sha256:ca230c0b76636d208515569ee43477725e01d485f00d0b960e84ebb8107e3a6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40130132",
+      "hash": "sha256:86b0760f96a1417024959a2e098f5eb5bc22a08c76cd4669bc7cf29502d7bc2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40109179",
+      "hash": "sha256:cff5f5c48d1466fab2fb13f82c4588edf824389d82a0639788ca44cbb1348a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40109204",
+      "hash": "sha256:653ce710fabad108af1a308e756b547fb067c2792525d29959ecf2c80caf7034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40258375",
+      "hash": "sha256:e18bd37b24a75b1734084c9be7bec9c34430aa6e86df7243d2efacd6db9b374d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40173818",
+      "hash": "sha256:f71aa7b2ea406928b7a05ebca7ebcc5df11f33ae7183df0803289a67c61c6dc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40277158",
+      "hash": "sha256:37b5e0c9cb7f718b43cb8483f82f24ac98344b0116ba4e516f9deaa73a1b8626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40167752",
+      "hash": "sha256:17e5dbee2f2d8c9ca163aad24cf94b163979e547294a051ef231ddb8a4460a74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40130140",
+      "hash": "sha256:05ae9f0e8c3dec6cd3e87a4e9b48bbaced28668e5e2d30c1459e4773cc2ac6fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40109258",
+      "hash": "sha256:faf848e49207cc5f2f9e097cd410532b906da9f663f57275c754f36630a23169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40109267",
+      "hash": "sha256:9adcac1e444adbe3a4df3a9c8ac0e6cf8459e7aa2c3ba2f54d2205ac8ca08326",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR40070163",
+      "hash": "sha256:12b49fd26c18238b30f6a06adfa36d3e6e6ad89bce08b7c1658fa71bad911b47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR40109366",
+      "hash": "sha256:ee14ae56c07ad226031c42b2995a854630fecab9b8a60ecfefc902d13f984091",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AktG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AktG §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AktG §220",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    }
+  ]
+}

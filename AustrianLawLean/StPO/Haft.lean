@@ -144,6 +144,8 @@ Parameter mit Voreinstellung `false` (Haftgründe, `gelindereMittelGenuegen`, `a
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 170, 173, 174, 175 StPO, OGH RS0134434, RS0131863, RS0061196 | `uhaft_zulaessig_iff`, `uhaft_unzulaessig_bleibt`, `uhaft_zulaessig_bleibt`, `geordnete_verhaeltnisse_keine_fluchtgefahr`, `haftfrist_waechst`, `haftfrist_nach_anklage_unbegrenzt`
+
 namespace AustrianLawLean.StPO.Haft
 
 open StGB.AllgemeinerTeil Diversion

@@ -90,6 +90,8 @@ Schablone (Analogie), keine Aussage des VfGH.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 12 StGG und Art 11 EMRK zusammen: Kernbereich, Zuständigkeit des VwGH, Doppelprüfung (Staatsbürger, Drittstaatsangehörige), Brücke zu `EMRK/Eingriff` für Untersagung, Auflösung, Erklärung und Vereinsauflösung | `vwgh_kernbereich_nein`, `vwgh_nie_ja`, `drittstaat_art12_nie_betroffen`, `emrk_unabhaengig_von_staatsbuergerschaft`, `erklaerung_ohne_grund_verletzt`, `erklaerung_geboten_gerechtfertigt`, `aufloesung_ohne_notwendigkeit_verletzt`, `aufloesung_offener_grund_nie_gerechtfertigt`
+
 namespace AustrianLawLean.StGG.Art12
 
 open Grundlagen.Wertung EMRK.Eingriff Grundrechte VersG.Untersagung VerG.Gruendung

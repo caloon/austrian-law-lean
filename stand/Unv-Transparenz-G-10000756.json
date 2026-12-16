@@ -1,0 +1,75 @@
+{
+  "gesetzesnummer": "10000756",
+  "indizes": [
+    "10/05 Bezüge, Unvereinbarkeit"
+  ],
+  "normen": [
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40196829",
+      "hash": "sha256:87b1da8203fe4f96f48eb8b141192faf3ef3f5e5689ab8e5cefa9c8b8ddc6049",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Einkommensmeldung, Kategorien"
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12010552",
+      "hash": "sha256:abce491b3f27e8a84baa2fa93b8c5052ffa3a03145406bac6098b4df7a0eb7a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Meldefristen, Einstellen der Tätigkeit"
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40231908",
+      "hash": "sha256:f3a15177da5c47973ea3ae3b25610645bef4dd9bfd74c4aa9264d2c1384b11e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Kategorien der Einkünfte (ganze Euro)"
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40231909",
+      "hash": "sha256:7dcb15124bf523959d89bf8863ea23d4c5026a2a504936d795f09b7a2b322192",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Beschlussfrist, Auftragsverbot"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Unv-Transparenz-G §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "kein Treffer (Vfgh und Vwgh; ebenso § 3 und § 6)"
+    }
+  ]
+}

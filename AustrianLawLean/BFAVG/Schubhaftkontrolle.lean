@@ -40,6 +40,8 @@ Richtungen“; das ist eine Aussage über den Umfang der Prüfung, nicht über F
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 22a BFA-VG (Überprüfung der Schubhaft durch das Bundesverwaltungsgericht: Termine, Aktenvorlage) | `entscheidung_nie_frueher`, `termine_abstand_vier_wochen`, `vorlage_eine_woche_vor_termin`
+
 namespace AustrianLawLean.BFAVG.Schubhaftkontrolle
 
 open AustrianLawLean.AVG.Fristen

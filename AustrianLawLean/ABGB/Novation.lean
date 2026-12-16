@@ -64,6 +64,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1375"` (176 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1375–1378 ABGB, OGH RS0032417, RS0032303, RS0032445, RS0032456 | `lesarten_novation_beispiel`, `alte_lebt_wieder_auf`, `nebenrechte_erloeschen_mit_alter_verbindlichkeit`, `zinsenlauf_endet_im_zweifel`
+
 namespace AustrianLawLean.ABGB.Novation
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

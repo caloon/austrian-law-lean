@@ -58,6 +58,8 @@ Kleingartengesetz 1996 § 2 (`LWI40016492`), § 8 (`LWI40016493`), § 12 (`LWI40
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Das Kleingartenwohnhaus auf 180 m², Viertel der Gartenfläche, Balkon, Terrasse gegen das Drittel, Einwendung des Nachbarn (Wiener Kleingartengesetz 1996) | `wunsch_zu_gross`, `variante_passt`, `terrasse`, `verfahren`
+
 namespace AustrianLawLean.Faelle.Kleingarten
 
 open AustrianLawLean.WKlG.Bebauung

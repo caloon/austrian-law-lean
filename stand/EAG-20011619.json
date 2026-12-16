@@ -1,0 +1,495 @@
+{
+  "gesetzesnummer": "20011619",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40242346",
+      "hash": "sha256:2019770c967d689df42551183237c18f3c69dfc409dfad89a0ed15f3150347f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean",
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert (über § 66 Abs 1 ElWG)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40242352",
+      "hash": "sha256:8d06154d2de780ff6771fa76ceacc6d40d82af523ac69fb63d8ab5c43e67d570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean",
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "Begriffsbestimmungen (Gemeinschaft, Herkunftsnachweis, Marktprämie-Begriffe)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40236661",
+      "hash": "sha256:09034a294be1d62fa9c0d0711ff8b10922dce17de586f6bd69971b90f1a726c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Marktprämie: Grundsätzliches"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40249496",
+      "hash": "sha256:8b2213e63e62a93eb52c6340c59a0161393450e2908d4720c6709e013e671d77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Allgemeine Förderungsvoraussetzungen (Technologien, Grenzen)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40249497",
+      "hash": "sha256:59366dc94405fd589c395c06e3d3cbd1c048772e7fd76765ef3adde9efe09907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Berechnung der Marktprämie, Rückvergütung bei großen Anlagen (Abs 6 Lesart)",
+      "historisch": [
+        "NOR40242315"
+      ]
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40242316",
+      "hash": "sha256:f1143358c0b5932e9b84c9ae46588c5c96768ed07632d74c86a3b670371b8721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Referenzmarktpreis"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40236665",
+      "hash": "sha256:f1f7ec8f169805fe7643c69606615d724480c0ddf8fb8d7bf07b2fb88035ef94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Referenzmarktwert"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40242317",
+      "hash": "sha256:d02dfa341897a6799c40c28840827889a0d6a508b57af5755076810bb89513b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Auszahlung der Marktprämie"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40236667",
+      "hash": "sha256:20d8fed60b8995a12cc0b28726b830ff3f8fc1fe8a6703e3ea2454d1d1cad474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Aussetzung bei negativen Preisen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40236668",
+      "hash": "sha256:99f681081df297b4a9850e5a27ea8748b792e827d1111db672c147850aea9899",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Beginn, Dauer und Beendigung der Förderung"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40242320",
+      "hash": "sha256:bd40639c9cd6ae37dff6ae9fa75a25541f6a1cface3de1e4e9db01c08ab9d8a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Sicherheitsleistung"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40236679",
+      "hash": "sha256:d6c03ccf36a662e79dbce8d9386242bfaa5de7152f6e4b8a4d518d1182d0bad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Erlöschen von Zuschlägen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40236680",
+      "hash": "sha256:08383a818c467ce18ed292e9e18c2db81d8cd15057f4f205bef9f34a5dea9ca7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Pönalen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40247593",
+      "hash": "sha256:736b2a8cd77574fe2ca20d90650ff328b15b3dd752f9f103db521ced45c96f14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Frist zur Inbetriebnahme von Photovoltaikanlagen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40259284",
+      "hash": "sha256:cb9dc95e57086c36e9c9ca703d157a2d303442f4bf6707cc8a6a2a9f4be9aa4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "Investitionszuschüsse für Photovoltaikanlagen und Stromspeicher; in Kraft seit 2024-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40259306",
+      "hash": "sha256:7fbec4bc8b11019a0e4da5b9779b39c99b3439023a05dcdf47088cf2361c2f68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Kostenbefreiung für einkommensschwache Haushalte; in Kraft seit 2026-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "NOR40259307",
+      "hash": "sha256:cf0d29c8f4c274bbd8d98ea6b5e0cc9488540f42aaafc8482e896aaf79fe97f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Kostendeckelung für Haushalte (75 Euro), Verteilung (Abs 4 Lesart); in Kraft seit 2026-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40259295",
+      "hash": "sha256:908205ae4053b970eef9927583b8a432df3919d2363ba00a26c7bf3d4af62bdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Erneuerbaren-Förderpauschale (Berechnungsbasis, Teiljahr, Rückvergütung); in Kraft seit 2024-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40236734",
+      "hash": "sha256:11510bd4b08cad09727ebfcc5bbc78c921c22823eca1a5dd6eb507c9a29638c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Förderungen für Gemeinschaften (Hälfte der erzeugten Menge)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40249534",
+      "hash": "sha256:91f861e0a82eba0d9a75d3ffcd127bcefbb09adefe95e801d6080402448806d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Eigenversorgung, Registrierung, Grenze 0,8 kW"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40236737",
+      "hash": "sha256:737808698a2bbeaa70f34a061c10af1865fee283c0b2e5617d6b8fda6ec9aa35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Herkunftsnachweise: Stückelung, Gültigkeit zwölf Monate"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40236752",
+      "hash": "sha256:939c725bb0153f72ccdb1cebdf7764eb058d128e3ee465ae7ecf4f8b853d1b77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Strafbestimmungen"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §73",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §73",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §83",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §82)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §83",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §82)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §56",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    }
+  ]
+}

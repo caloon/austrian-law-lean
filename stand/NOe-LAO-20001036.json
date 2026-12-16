@@ -1,0 +1,48 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001036",
+  "indizes": [
+    "90 Landarbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LNO40011445",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Art. VIII Übergangsbestimmungen zur 19. Novelle, Fassung 1.1.2015 bis 30.6.2021 (aufgehoben durch LGBl. Nr. 51/2021); Abs 2 als Beispiel eines Ausführungsgesetzes zitiert (Stichtag 1.1.2003, Issue #174)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40041369",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 9.5.2019 bis 30.6.2021; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, „3 % des Jahresentgeltes“, Issue #175)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "60a",
+      "dokumentnummer": "LNO40041777",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: 15. November (Landespatron); Fassung 9.5.2019 bis 30.6.2021; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

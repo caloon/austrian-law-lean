@@ -79,6 +79,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall Familie Reiter: Zeugnis, Anzeige, Vornamen, Berichtigung, Auskunft | `zeugnis`, `geburt`, `todesanzeige`, `berichtigung`
+
 namespace AustrianLawLean.Faelle.Personenstand
 
 open AustrianLawLean.PStG

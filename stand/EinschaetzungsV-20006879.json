@@ -1,0 +1,61 @@
+{
+  "gesetzesnummer": "20006879",
+  "indizes": [
+    "68/01 Behinderteneinstellung"
+  ],
+  "normen": [
+    {
+      "kurz": "EinschätzungsV",
+      "gesetzesnummer": "20006879",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40121289",
+      "hash": "sha256:e8c9e9467d0b600836444fe96d868eb171abe61a428040e49a19810e7c1b20b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "EinschätzungsV",
+      "gesetzesnummer": "20006879",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40121290",
+      "hash": "sha256:6fa0eb04bad01a846e73c8e1a0c3036b67303d79a07b6db5a15357e58b138869",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "EinschätzungsV",
+      "gesetzesnummer": "20006879",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40121291",
+      "hash": "sha256:44c7c39a4dd698c933749d08a34d9db2d00f260375c3ab6a3945c087be63a0eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1, 2 und 4 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EinschätzungsV 2010 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean"
+      ]
+    }
+  ]
+}

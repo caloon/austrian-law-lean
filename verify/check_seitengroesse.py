@@ -13,8 +13,8 @@ nützte, weil Inhalt weggelassen wurde, nur damit eine Seite nicht wächst):
 * Listen ohne Hinweis (`OHNE_HINWEIS`, `OHNE_HINWEIS_VORSATZ`): gewollt auf einer Seite, sie werden nicht nach Länge zerlegt
   (DEVELOPMENT.md, Abschnitt „Listen und Tabellen“). Die harte Grenze gilt auch für sie.
 
-AUSGABE ist das Verzeichnis, in das `site/build.py` die Seiten schreibt; `docs/` (doc-gen4) und `leanviz/` zählen nicht, sie
-erzeugt nicht der Seitenbau. `verify/check_seitengroesse.sh` baut die Seiten und ruft dieses Skript auf.
+AUSGABE ist die gebaute Webseite (`web/dist`, Bau mit Astro); `docs/` (doc-gen4) und `leanviz/` zählen nicht, sie erzeugt
+nicht der Seitenbau. `verify/check_seitengroesse.sh` baut die Seite (`verify/bau_webseite.sh`) und ruft dieses Skript auf.
 """
 from __future__ import annotations
 
@@ -23,13 +23,17 @@ from pathlib import Path
 
 HINWEIS = 100 * 1024     # 102 400 Byte: ab hier ein Hinweis
 HART = 1024 * 1024       # 1 MB: ab hier ein Fehler
-EIGENE_GRENZE = {
-    "karte.html": 4_000_000,  # Umfangskarte mit eingebetteten Daten aller Gesetze, wächst mit jedem Gesetz (Haralds Entscheidung 14. 12. 2026; damals 1,75 MB)
+EIGENE_GRENZE: dict[str, int] = {
+    # Bis zum Bau mit Astro stand hier karte.html (4 MB, eingebettete Daten aller Gesetze; Haralds Entscheidung 14. 12. 2026).
+    # Seit U4 lädt die Karte ihre Daten als eigene Datei (umfang-karte.json) nach, die Seite selbst ist klein: die Ausnahme
+    # ist mit U6 entfallen, für karte.html gilt die harte Grenze wie für jede Seite.
 }
 UEBERSPRINGEN = ("docs", "leanviz")
-OHNE_HINWEIS = ("gesetze/alle.html", "spannungen.html", "karte.html",
+OHNE_HINWEIS = ("spannungen.html", "karte.html",
                 "pruefungen/arbeitsvertragscheck.html", "pruefungen/mietvertragscheck.html")  # Listen und gewollt volle Beispiele (#922)
-OHNE_HINWEIS_VORSATZ = ("inhalt/", "steuern/")  # Modultabellen je Gesetz und Thema, Tabellen der Abgaben je Gruppe
+# Modultabellen je Gesetz und Thema, Tabellen der Abgaben je Gruppe, je Gruppe kleiner Gesetze eine Tabelle aller Einträge
+# (gesetze/gruppen/, tools/gesetzesgruppen.py; geteilt nach Thema, nie nach Länge), Sachgebiete (gesetze/sachgebiet/, #1122)
+OHNE_HINWEIS_VORSATZ = ("inhalt/", "steuern/", "gesetze/gruppen/", "gesetze/sachgebiet/")
 
 
 def messen(ausgabe: Path) -> dict[str, int]:
@@ -48,7 +52,7 @@ def main(argv: list[str]) -> int:
         return 2
     ausgabe = Path(argv[0])
     if not ausgabe.is_dir():
-        print(f"FEHLER: {ausgabe} ist kein Verzeichnis (zuerst site/build.py ausführen)")
+        print(f"FEHLER: {ausgabe} ist kein Verzeichnis (zuerst verify/bau_webseite.sh ausführen)")
         return 2
     groessen = messen(ausgabe)
     if not groessen:

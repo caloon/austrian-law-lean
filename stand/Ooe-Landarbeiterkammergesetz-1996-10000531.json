@@ -1,0 +1,24 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000531",
+  "indizes": [
+    "77 Land- und Forstarbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. Landarbeiterkammergesetz 1996",
+      "gesetzesnummer": "10000531",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LOO40015626",
+      "hash": "sha256:0c6f86cd26eb1bc501e29bd16d97bbaaba7fd585c1b10238d10456d595c973f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Kammerumlage, Höchstsatz 1 Prozent"
+    }
+  ]
+}

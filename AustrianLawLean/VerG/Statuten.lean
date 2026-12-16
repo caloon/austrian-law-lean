@@ -119,6 +119,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5, 6, 8, 21 VerG 2002, OGH RS0134379, RS0094154, RS0121457, RS0122426 | `zulaessig_iff`, `ein_personen_vorstand_nie_zulaessig`, `mv_als_schlichtung_nie_zulaessig`, `obmann_schlichtung_nie_zulaessig`, `rechtsweg_nach_sechs_monaten`
+
 namespace AustrianLawLean.VerG.Statuten
 
 /-- Die elf gesetzlichen Pflichtpunkte des § 3 Abs 2 VerG 2002. -/

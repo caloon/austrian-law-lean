@@ -1,0 +1,114 @@
+{
+  "gesetzesnummer": "10010169",
+  "indizes": [
+    "82/04 Apotheken, Arzneimittel"
+  ],
+  "normen": [
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40260751",
+      "hash": "sha256:9c689d8712aa589c9a2bdd424fc228a3f0c1de4dc57a81182b4a4a661a627b98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Konzession.lean"
+      ],
+      "notiz": "Konzessionserfordernis (Abs 1)"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40260752",
+      "hash": "sha256:68811c3bf207a5dd71d6123ce0817699aec9d26cbd57d4e56198c52174a2fcec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Konzession.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Bedarfsprüfung: Hausapotheke, 500 m, 5 500 Personen, 4 Straßenkilometer, Ausnahmen Abs 6, 6a"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40260755",
+      "hash": "sha256:2d65ce876ad312abc0876f379d1846406cffe9b4e40b9daefc73d5f3dc9050d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Betriebspflicht, Anzeige der Stilllegung zwei Monate vorher (Lesart: Rückrechnung)"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40180740",
+      "hash": "sha256:c1a1a81a00a6fed9a73ee0cf90cba115bc7611df7a6561885b9ecde30e981989",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean"
+      ],
+      "notiz": "Funktion ärztlicher Hausapotheken; nur Abs 3 (sechs Straßenkilometer) als Parameter"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40180741",
+      "hash": "sha256:82ee7df8f1190aba3c3e7a1baba7a8c59afdd23041ab2adbef47c8e000a0e6d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Hausapothekenbewilligung: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung drei Jahre nach Rechtskraft",
+      "historisch": [
+        "NOR40076137"
+      ]
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40076139",
+      "hash": "sha256:e761a9f070209bb91a5bad4d2df54166b3abfedd813cdb7309cd468a6c014c0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Befugnis: Verabreichung, Ort mit Apotheke, Umkreis von vier Straßenkilometern"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40260775",
+      "hash": "sha256:b78b86a62dce436e93b8f73282e48b125082edf5a914a309d826d4887d560247",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Strafbestimmungen: 10 000, 5 000, 3 500 Euro, jeweils doppelt im Wiederholungsfall"
+    }
+  ]
+}

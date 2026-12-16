@@ -1,0 +1,79 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000042",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000231",
+      "hash": "sha256:68f4354ec41bae03b92f3cfce317c07d4cd8355f2f0fd74464d72f0411a19c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000232",
+      "hash": "sha256:82019bac592288f496bd2c7045b5ee36ab9a3c305bb11ce00a38fefe6d17e3dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT12000235",
+      "hash": "sha256:8680a3e18f9226744ce32428b84b2b9b8e3d562df19f4c7690d6049a51b19c6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12000236",
+      "hash": "sha256:0a34f8e5bd0e38aa799832db052bd86f116d0b19db94af41e317939b0588e5f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40020049",
+      "hash": "sha256:1e819a188158339110b81e9cfb6774c7a98e8a24dc1f938d7273bcefb962a2f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

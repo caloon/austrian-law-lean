@@ -86,6 +86,8 @@ Erklärung des § 18 Abs 4 und die Abtretung nach § 17 Abs 5 Satz 2 haben diese
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 69, § 17 Abs 5, § 18 Abs 4 WWFSG (Finanzierungsbeitrag, Rückzahlung) | `rueckzahlung_fallend`, `rueckzahlung_untergrenze`, `aufteilen_summe`
+
 namespace AustrianLawLean.WWFSG.Finanzierungsbeitrag
 
 open AustrianLawLean.Grundlagen (Datum)

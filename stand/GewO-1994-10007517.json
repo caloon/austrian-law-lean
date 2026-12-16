@@ -1,0 +1,134 @@
+{
+  "gesetzesnummer": "10007517",
+  "indizes": [
+    "50/01 Gewerbeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40204188",
+      "hash": "sha256:13aae24e4e807b397bf9088e83ee10d3cd872a192800ac0573658ee341dc04fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40281307",
+      "hash": "sha256:4803b87054f90a4ed7a441ed8bab975dc04f7680f901f1fe98cb0acebe7053f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1, 2, 7, 8, 12 zitiert"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40194266",
+      "hash": "sha256:16350acc7666f704ee6a1ba654fd53ca7c11bf8988132286a29d01e86567683f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40263411",
+      "hash": "sha256:722d1d13f8cbc69e5a74d983c9cbaf57bacce6aad2178881dc4095d03441da10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40058312",
+      "hash": "sha256:832cde65f0b1a27065823a489b9f6e0c63e1426d27b9f22e27bd6b87704d5bd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40194282",
+      "hash": "sha256:004f0c2dde3fc9b561140658554f45000226bd6cf79e145bb13d916156698877",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "339",
+      "dokumentnummer": "NOR40263417",
+      "hash": "sha256:3369ffbef4e246efe183d67e715e3e45069b45fce96a79691f3508251db48fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40172630",
+      "hash": "sha256:c0e349714a5342a922f5410a88509d119e69bbde80c96c7af29f7fd3124583f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean"
+      ]
+    }
+  ]
+}

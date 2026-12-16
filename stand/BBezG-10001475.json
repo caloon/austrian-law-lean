@@ -1,0 +1,300 @@
+{
+  "gesetzesnummer": "10001475",
+  "indizes": [
+    "10/05 Bezüge, Unvereinbarkeit"
+  ],
+  "normen": [
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40106521",
+      "hash": "sha256:511ebfdbeea4e310925794c7a5ce629780d2b27ff903cf4b80214b6b24d4bcf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40024574",
+      "hash": "sha256:78b41a801338b9b523524d0eef3eff591ea5716abd31cad676678be60b6b8b65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40106522",
+      "hash": "sha256:9b34dd7e4f3a10c18d35a005946633af7cc8fcfc4c30b57fb455379ec0ec9b7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016211",
+      "hash": "sha256:ab63c2dabb357dbc13c9c01cb3185ab7d0e16572160fb636afa53eedb7bd452c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12016212",
+      "hash": "sha256:cb04f974434322827763ec0f1fda633682c19dd4dd0a243dd7ae79b4a0d7ea3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40166616",
+      "hash": "sha256:85dddb39f16c76cda3312a252eb87bed0e62075450a538bce97376c483001bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40024575",
+      "hash": "sha256:7ba3c400b7480a722826db2a19b33de55d04b24804d6446914ae3cbc9c68c11f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40166621",
+      "hash": "sha256:1266adbf94bfbaccb6e751df4ea9b87552035cc41466c254386d55a71e4b2e33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40060209",
+      "hash": "sha256:705a334a556d03a3f7b3207eda363e5e0eb1e6b985281666061b2581325d7263",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40143383",
+      "hash": "sha256:1331d509df7af7050b632d2da5e41c4f3ec1897c4840304acbc48dffebae6ed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40166618",
+      "hash": "sha256:c605ad519f9a1186200da5e6d341003ef533a63cc57a556ec8dfebfbd338d1d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40279075",
+      "hash": "sha256:647700ef217a49082441bd06305d7c1aae120db05ca4804fdece19537b44a664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BBezG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    }
+  ]
+}

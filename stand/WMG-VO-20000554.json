@@ -1,0 +1,48 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000554",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40012357",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "LGBl. Nr. 4/2018, ab 1.2.2018, erste Verordnung in der Gliederung der Abs 1 bis 13; Abs 1 bis 12",
+      "ausser_kraft": "2018-12-31"
+    },
+    {
+      "kurz": "WMG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "Art. 2",
+      "dokumentnummer": "LWI40012361",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Inkrafttreten 1. Februar 2018, Sachverhalte nach dem 31. Jänner 2018",
+      "ausser_kraft": "2018-12-31"
+    },
+    {
+      "kurz": "WMG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40012358",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: Kundmachung 6.2.2018, in Kraft 1.2.2018"
+    }
+  ]
+}

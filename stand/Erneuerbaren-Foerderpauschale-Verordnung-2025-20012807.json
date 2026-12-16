@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20012807",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Erneuerbaren-Förderpauschale-Verordnung 2025",
+      "gesetzesnummer": "20012807",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40267586",
+      "hash": "sha256:2b3f0c91258650292604b0b1bbd6b2690d020a33be2f107cf26def79c41a5d2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "BGBl. II Nr. 416/2024, Pauschalen je Netzebene für 2025 bis 2027"
+    }
+  ]
+}

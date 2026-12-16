@@ -51,6 +51,8 @@ Abgefragt: `ris.py judikatur "UmgrStG §44"` und `"UmgrStG §39"` (Vwgh, Volltex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 39, 43, 44 UmgrStG (Umgründungsplan, Anzeige binnen der Umgründungsfrist, Missbrauch), VwGH Ro 2024/13/0020, 2002/14/0074 | `plan_nur_rechtzeitig`, `anzeige_ergebnis_fristende`, `missbrauch_versagt_alles`
+
 namespace AustrianLawLean.UmgrStG.Allgemein
 
 open AustrianLawLean.Grundlagen

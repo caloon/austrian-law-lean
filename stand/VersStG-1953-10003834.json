@@ -1,0 +1,220 @@
+{
+  "gesetzesnummer": "10003834",
+  "indizes": [
+    "32/06 Verkehrsteuern"
+  ],
+  "normen": [
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40268815",
+      "dateien": [
+        "AustrianLawLean/Faelle/Autokauf.lean",
+        "AustrianLawLean/VersStG/Gegenstand.lean",
+        "AustrianLawLean/VersStG/Kraftraeder.lean",
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
+      ],
+      "notiz": "nur Abs 3 Z 4 bis 9 zitiert; ab 1. Jänner 2028 neue Fassung",
+      "bekannt": [
+        "NOR40280862"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268817",
+      "dateien": [
+        "AustrianLawLean/Faelle/Autokauf.lean",
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Kraftraeder.lean",
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3, Abs 3 bis 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
+      "bekannt": [
+        "NOR40273612"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40105889",
+      "hash": "sha256:4627d5567a419c68f8a6c5187e29a0bb9748f85eefc7b0a9db0a139729b6e4d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ],
+      "notiz": "Steuergegenstand (Abs 1 und 2 Z 1 bis 4)"
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40124256",
+      "hash": "sha256:3ac9313de37576c86f52885599b37850121ce8b9cb8ac64afa107a00d3d73639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ],
+      "notiz": "Versicherungsentgelt: Feuerschutzsteuer, Sonderleistung, Gewinnanteil (Abs 1 und 2)"
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268816",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Steuersatz.lean"
+      ],
+      "notiz": "Steuerberechnung und Sätze (Abs 1, 2, 5, 6, 7); ab 1. Jänner 2028 NOR40280863 (zusätzlicher Satz in Abs 6 über den Einmalerlag)",
+      "bekannt": [
+        "NOR40280863"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254578",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner und Haftung (Abs 1 bis 3); ab 1. Jänner 2027 NOR40273613 (Fiskalvertreter, Neufassung; Inkrafttreten verschiebbar bis 1.1.2028, § 12 Abs 3 Z 36)",
+      "bekannt": [
+        "NOR40273613"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40218888",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererhebung, Fälligkeit, Sondervorauszahlung (Abs 1, 1a, 3); ab 1. Jänner 2027 NOR40280864 (elektronische Anmeldung, 5-Prozent-Grenze, Jahreserklärung; Inkrafttreten verschiebbar)",
+      "bekannt": [
+        "NOR40280864"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40007753",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ],
+      "notiz": "Erstattung der Steuer (Abs 1 bis 3); ab 1. Jänner 2027 NOR40273615 (Abs 1 nur sprachlich)",
+      "bekannt": [
+        "NOR40273615"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280865",
+      "hash": "sha256:838fd22d0a1a81099c0629c079ccc702688043316799ae08a062041c554e12a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VersStG/Kraftraeder.lean"
+      ],
+      "notiz": "nur Abs 3 Z 36 (Übergang: § 6 Abs 1 Z 1 lit a ab 1.1.2027 für nach dem 31.12.2026 abgeschlossene Versicherungsverhältnisse)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Kraftraeder.lean",
+        "AustrianLawLean/VersStG/Motorbezogen.lean",
+        "AustrianLawLean/VersStG/Steuersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean",
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §6 Abs4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
+      ]
+    }
+  ]
+}

@@ -70,6 +70,8 @@ RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.14: Die Tankfüllung im Dezember und im Jänner (MinStG 2022 §§ 3, 7, 21, 22, 64; NEHG 2022 §§ 3, 10, 19, 25; UStG 1994 § 4) | `sonja_dezember`, `jonas_benzin`, `schuldner_im_fall`, `sonja_jaenner`, `ohne_verordnung`, `zeitpunkt_im_fall`, `michael_landwirt`
+
 namespace AustrianLawLean.Faelle.Tankfuellung
 
 open MinStG.Steuersaetze MinStG.Steuerschuld NEHG.Literpreis

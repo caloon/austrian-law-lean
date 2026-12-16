@@ -52,6 +52,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 113 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 113, 116 StGB, OGH RS0130181, RS0130182, RS0114460, RS0093330, RS0093322, RS0093310, RS0093435, RS0053184 | `rahmen_grenzen`, `rahmen113_vergehen`, `beurteile113_ausgaenge`, `unwahr_kein_tatbestand113`, `bloss_erwaehnt_kein_tatbestand113`, `beurteile116_ausgaenge`
+
 namespace AustrianLawLean.StGB.EhreErgaenzung
 
 open AustrianLawLean.Grundlagen.Wertung

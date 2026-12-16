@@ -61,6 +61,8 @@ ZPO §§ 125 und 126 (Fristenrechnung; sinngemäß nach § 23 Abs 1 AußStrG, de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Zwei Wege zum Gericht, in der psychiatrischen Abteilung (UbG) und im Pflegeheim (HeimAufG) | `voraussetzungen_erfuellt`, `behinderung_nur_im_heim`, `anhoerung_und_verhandlung`, `hoechstdauer_ubg`, `rekurs_person_a`, `fortdauer_ubg`, `heim_beurteilung`, `heim_dokument`, `heim_gericht`, `heim_fortdauer`
+
 namespace AustrianLawLean.Faelle.Unterbringung
 
 open AustrianLawLean.AVG.Fristen (tagNr)

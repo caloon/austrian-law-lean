@@ -1,0 +1,51 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000567",
+  "indizes": [
+    "72 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40007394",
+      "hash": "sha256:0dafaf522a681e3b3d92928d61980b7e0b1f82ffa469c01ed354a4564f169b0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40041909",
+      "hash": "sha256:74605c92cd218fbf55fe2b74516bf18beaf496f3fbbb6dd57c3118158078893e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40042188",
+      "hash": "sha256:6cecc36c6fa825a7e0881994c83bdac342a59a542003d257d2f547c2a5b055e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
+      ]
+    }
+  ]
+}

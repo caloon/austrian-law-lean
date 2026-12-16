@@ -61,6 +61,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §914"` (715 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 914, 915 ABGB, OGH RS0014005, RS0017741, RS0017781 | `einigkeit_gilt_wille`, `ohne_einigkeit_objektiv`, `zweiseitig_nachrangig`, `lesarten_zweifel_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Vertragsauslegung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

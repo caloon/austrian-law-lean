@@ -71,6 +71,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13, 14 StGB (Einheitstäter, eigene Schuld, persönliche Merkmale), OGH RS0089483, RS0134414, RS0132289; Spannung zur Gewerbsmäßigkeit (RS0089772, RS0083584) | `gleicher_rahmen_jede_form`, `werkzeug_schuldlos_bestimmer_strafbar`, `exzess_nicht_zugerechnet`, `schuldmerkmal_nur_traeger`, `gewerbsmaessigkeit_lesarten_weichen_ab`
+
 namespace AustrianLawLean.StGB.Beteiligung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

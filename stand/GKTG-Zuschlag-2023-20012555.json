@@ -1,0 +1,45 @@
+{
+  "gesetzesnummer": "20012555",
+  "indizes": [
+    "27/02 Notare"
+  ],
+  "normen": [
+    {
+      "kurz": "GKTG-Zuschlag 2023",
+      "gesetzesnummer": "20012555",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260882",
+      "hash": "sha256:2e28483d3e910d2e32e47f4ba78662604b13b5b350a9ea048104b6879e2e1a5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2023",
+      "gesetzesnummer": "20012555",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260883",
+      "hash": "sha256:0081a7b31f175b40325e28dda8391976c6c2e70fbe68c5694ceae492171c399a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2023",
+      "gesetzesnummer": "20012555",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260884",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ],
+      "notiz": "Anlage im RIS nur als PDF (Dokumente/Bundesnormen/NOR40260884/II_133_2023_Anlage.pdf); Beträge aus den Anmerkungen zu §§ 13, 14 GKTG, gegen die PDF-Anlage geprüft"
+    }
+  ]
+}

@@ -92,6 +92,8 @@ Justiz:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 24, 25, 27 MedienG, OGH RS0067533, RS0067510 | `impressum_ohne_offenlegung`, `website_kein_impressum_nach_24`, `kleine_website_weniger_angaben`, `erleichterung_nur_website_und_wiederkehrend`, `strafe_hoechstens`
+
 namespace AustrianLawLean.MedienG.Impressum
 
 /-- Art des Mediums nach § 1 Abs 1 Z 3, 5 und 5a MedienG (stark vereinfacht). -/

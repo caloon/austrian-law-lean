@@ -151,6 +151,8 @@ ist (Betrag der Mautordnung, vollständige und richtige Identifikationsnummer), 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20, 21, 23, 32 BStMG 2002, VwGH Ra 2019/06/0174, Ra 2025/06/0122, Ra 2026/06/0105 | `zahlung_in_frist_straflos`, `verspaetete_zahlung_strafbar`, `unwirksame_aufforderung_zahlung_im_verfahren`, `ersatzmaut_unter_mindeststrafe`, `haftung_nur_abs2`
+
 namespace AustrianLawLean.BStMG.Mautprellerei
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.BStMG.Vignette AustrianLawLean.VStG

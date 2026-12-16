@@ -66,6 +66,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1336" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1336 ABGB, OGH RS0017471, RS0016558, RS0032103, RS0029839, RS0032138, RS0016913 | `geschuldet_gdw`, `lesarten_strafe_verschulden_weichen_nur_ab`, `maessigung_gdw`, `betrag_nie_ueber_strafe`, `gesamt_ist_max_bei_mehrschaden`
+
 namespace AustrianLawLean.ABGB.Konventionalstrafe
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -1,0 +1,122 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000133",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/10 Abgaben, Gebühren, Beiträge"
+  ],
+  "normen": [
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002541",
+      "hash": "sha256:64487d3ac43e814c2a72265211e46ed80eb3568c2ad575be541d30dd3f86707f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40002542",
+      "hash": "sha256:8929ef630c09ca1da740af19574145d9b7d58ea605fecddf28e30b7df580138a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40002544",
+      "hash": "sha256:4040d0bbc43f44963e48c77696a2dc10f000cd995b286d8a1d1fa4bf2fcf5ad4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40002545",
+      "hash": "sha256:440e340f3bc33cd8640e41d04997d8d03bb851e5168ad867925e4b21bbf16707",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40002548",
+      "hash": "sha256:c0a6bc80ee9fbe8e6d3871bd666aa0e8160b2b82633d7396e95faa784165270c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40015633",
+      "hash": "sha256:a8908f6e1794e36aa865936de7fc702989175f9f61d57456c375c45cbda5bdc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40015634",
+      "hash": "sha256:0117958a008d59afd359cad2795b7f8c085a8e3b7bbf3277f2c42cdab3355fe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40015635",
+      "hash": "sha256:d6a2dad81c005dc67cc043e60cb35062bc1956a2bf1f38c9e19ab891bf84240e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

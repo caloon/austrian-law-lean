@@ -50,6 +50,8 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 Z 5 und 5b, 6 PartG (Annahmeverbote, Gesamt- und Spendergrenze, Rückerstattung) | `pruefe`, `abwicklung_verbot_vor_grenze`, `verbot_einzelfall_nicht_summe`, `spendergrenze_mono`, `erstes_antreten`
+
 namespace AustrianLawLean.PartG.Spenden
 
 open AustrianLawLean.Grundlagen

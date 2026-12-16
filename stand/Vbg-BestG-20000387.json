@@ -1,0 +1,40 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000387",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. BestG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40005454",
+      "hash": "sha256:80bf2c8c7ec3f6a275a58f81b758d6dadcaa804648d93265c3d978f64a518f84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Totenbeschau spätestens 12 Stunden nach Kenntnis des Todfalles (gültig ab 20. 9. 2013)"
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40033028",
+      "hash": "sha256:57a090d4c2d3af4ed9c123d45e147bdde783bc85d8b8ccff4c88a131e75518b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean"
+      ],
+      "notiz": "Abs 1: Bestattung spätestens 72 Stunden, mit Kühlung zehn Tage; Genehmigung; keine Genehmigung bei offener Klärung (gültig ab 1. 1. 2018)"
+    }
+  ]
+}

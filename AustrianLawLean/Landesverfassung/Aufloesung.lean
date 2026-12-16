@@ -124,6 +124,8 @@ sind ebenfalls Eingabewerte; die Wartefrist „am n-ten Tag“ wird als Einbring
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 99 Abs 2, Art 100 Abs 2 B-VG; Auflösung des Landtages in den neun Landesverfassungen (Beschlussquorum, Wartefrist, Ausschreibungs- und Wahlfrist, Fristenurteil) | `aufloesung_ooe_braucht_art_99`, `lvg_dann_tirol_und_burgenland`, `bp_aufloesung_drei_wochen`, `selbstaufloesung_ohne_frist`, `besonderes_quorum_nur_drei`, `ausschreibung_frueher_bleibt_gewahrt`, `wahltagurteil_vier_ausgaenge`
+
 namespace AustrianLawLean.Landesverfassung.Aufloesung
 
 open Grundlagen

@@ -1,0 +1,86 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000070",
+  "indizes": [
+    "8200 Bauordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. BauG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40035774",
+      "hash": "sha256:8d4ec3d814949fc04f0fdcfc8a354e5441dff7e6e77312944e323eaedb3582a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StmkBauG/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Z 1, 5"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40035775",
+      "hash": "sha256:062495a60f186479145be0d964648066e1807283c0401bfbd9c15878cad5104a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StmkBauG/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Z 2 lit c, d, g, k, l"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LST40035841",
+      "hash": "sha256:09d16df6e8333c3dadd43725f856096574cf4974ef8cbb172b0b4ee9d1964855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/StmkBauG/Querschnitt.lean",
+        "AustrianLawLean/Bauordnung.lean"
+      ],
+      "notiz": "Abs 1 Z 2 lit b, d, g, n, o; Abs 3, 4"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40031259",
+      "hash": "sha256:72ab8aeff4c32a39cfc9895cbe31a2f5989e910ece5ba553115c8ad641383ec3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40001048",
+      "hash": "sha256:96ff3dae80f5cd651fb81ec4b0b6e460c701f743a0fd5a5c33c8a08ad9f0b242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001126",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. AWG 1998",
+      "gesetzesnummer": "10001126",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40020663",
+      "hash": "sha256:4b9eeba3db45be209d1d856e861bc5286113a30af33fd974e2866545ae0614bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. AWG 1998",
+      "gesetzesnummer": "10001126",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40020664",
+      "hash": "sha256:3024e63684eb7b521cfc71a56870bad68d3754e925129e23cd25b262071ccef1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

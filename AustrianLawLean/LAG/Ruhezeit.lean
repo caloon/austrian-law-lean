@@ -120,6 +120,8 @@ gebührt (Lesart nach dem Wortlaut; zu § 166 LAG 2021 gibt es keine Entscheidun
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 161 bis 163 LAG (Nachtruhe, Ruhepause, Wochenend- und Feiertagsruhe) | `nachtruhe_verkuerzung_ausgleich`, `nachtruhe_ausgleich_summe`, `ruhepause_ohne_teilung_gdw`, `wochenendruhe_grenzen`, `schicht_ok_gdw`, `schicht_grenzen`, `istFeiertagImLand_ohne_zusatz`, `feiertage_wie_arg`
+
 namespace AustrianLawLean.LAG.Ruhezeit
 
 open AustrianLawLean.Grundlagen

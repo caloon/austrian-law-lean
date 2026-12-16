@@ -1,0 +1,24 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000070",
+  "indizes": [
+    "43 Arbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Kärntner Landarbeiterkammergesetz 1979",
+      "gesetzesnummer": "10000070",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40009393",
+      "hash": "sha256:0559805ad155254972af9850035c6cbda12efe00553232f18be86a470942d9bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Kammerumlage, 0,75 Prozent, mit Zustimmung der Landesregierung bis 1,5 Prozent"
+    }
+  ]
+}

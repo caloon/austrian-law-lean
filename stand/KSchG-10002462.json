@@ -1,0 +1,1342 @@
+{
+  "gesetzesnummer": "10002462",
+  "indizes": [
+    "20/06 Konsumentenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40274264",
+      "hash": "sha256:2657ea0d9cc29774849f96de569291de1e07b13a0f6b0e0573e316f629b72476",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/KSchG/Klauseln.lean",
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40237225",
+      "hash": "sha256:7585ea5882397d078db595441deea4b7b7ab10724ce3f638e9ed640a9c62d082",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Zwingend.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12041200",
+      "hash": "sha256:924578f5bb10bdf1c2ced668fb50fc8c134682ad3f2a300fdb1d335ff51501fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/KSchG/GemischterZweck.lean",
+        "AustrianLawLean/Literatur/Huber2018/Argument.lean",
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12031484",
+      "hash": "sha256:df688051501fddf1c6944acde5ca625deb4ae076fdb5397d162cb0a3358eb948",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/KSchG/Wiederkehrend.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204682",
+      "hash": "sha256:5c4454ffcf8ad7cb2f6eb0b465a53544ce53171f01b5a7bb16a2a009c46b6cb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/KSchG/Reihenfolge.lean",
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
+        "AustrianLawLean/KSchG/RuecktrittAblauf.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40204683",
+      "hash": "sha256:4c69a2bc809abfd5e01db9de583b074a1479e2dfce66b4b466b9640bef087ab3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12031487",
+      "hash": "sha256:20193c90e397eff353f67071c9b4f4bc6fbc059743f470897ead8271319583bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40148651",
+      "hash": "sha256:f9ffa9f46132f16c4c9daa2cdb75adab734bb7ac77dd27d51f3e7e9930834212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12039869",
+      "hash": "sha256:a9d412b9a97411a22f3267962b39dfc75b5b88dc89a0fff3bd287d0a7c841c97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gerichtsstand.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12031497",
+      "hash": "sha256:76a3aa4a8ff1b469332c1a00d2ede6f10bbaed528bfe7bf41ea54db82e6e41e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Wiederkehrend.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR40050342",
+      "hash": "sha256:06c72c2f03799f971271fddc7493cd7ef25ae25f43e97e6b2a46765f0b4ef31b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27d",
+      "dokumentnummer": "NOR40204975",
+      "hash": "sha256:a915130e64eb2d63ccb7f37da85f01463ee931e2526da5b7028de37471931379",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27e",
+      "dokumentnummer": "NOR40050345",
+      "hash": "sha256:895bd828093ec3542cc398d0750671aad9a77959ef5c45b0823bef95fc9dee6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27f",
+      "dokumentnummer": "NOR40050346",
+      "hash": "sha256:b268c312bbacbc7d1f4e957fcad1822fdfd08d0af1bea275233a64ef532f2537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27g",
+      "dokumentnummer": "NOR40050347",
+      "hash": "sha256:09c54a991738863d694bef35fe4d89adac5af74f11378fa313148af460c2ddf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean",
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Fragen/Befunde.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27h",
+      "dokumentnummer": "NOR40050348",
+      "hash": "sha256:3c0daa98fcf7fb91439d22f57f9a313de8e3663ab275f6633ed216feca8fbefe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27i",
+      "dokumentnummer": "NOR40050349",
+      "hash": "sha256:dfe26a0c7861ee7e7bdf119eb9a0a87f2a7cc9fa7867e1bc04af11063b1372e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Satz 2 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40237226",
+      "hash": "sha256:5a9a501e2cc7084df179f8cdf3491c98e02dac46509fba2ee98ffb6ff1c3242b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean"
+      ],
+      "notiz": "Vertragliche Garantien"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "NOR40279534",
+      "hash": "sha256:a2a7e727a7a4fc235de11e87018537301c42c73371778ea86e2ffc7137e94775",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Reparaturverpflichtung des Herstellers; ab 2026-10-01; im PLAN als „Garantie“ genannt, es ist die Reparaturpflicht"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9c",
+      "dokumentnummer": "NOR40279535",
+      "hash": "sha256:c0a56b615da9ba78ad0963b5b95a3089dbf46b5ae0e8d17d47a47f6cf21006de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean"
+      ],
+      "notiz": "Reparaturverpflichtung des Bevollmächtigten, Importeurs und Vertreibers; ab 2026-10-01"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40280301",
+      "hash": "sha256:4ae9b4919313edd35f0131847573f0f53e9931fbe07fc221fdc3655856be8389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean"
+      ],
+      "notiz": "Abs 45: §§ 9b bis 9d ab 2026-10-01"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11002485",
+      "hash": "sha256:c7535a5812c0bcba42774fe2eb75e3eab12aa7a5b3a6718e1ca516728a8a61d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR11002485 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12039268",
+      "hash": "sha256:346481e1b5b1ba0fb5ca430b776f299e2416bce2c8fdad0c465d8adab1970d11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40279527",
+      "hash": "sha256:df894dddba4991a5b99d954c465739141fac8e084229e3a860fff2c09fb180f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Informationspflichten.lean"
+      ],
+      "bekannt": [
+        "NOR12041201"
+      ],
+      "notiz": "NOR12041201 ist die Vorfassung „Vertragsabschlüsse im Fernabsatz“ (Fassung vom 2014-01-01, im Modul als Vorfassung zitiert)"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40162134",
+      "hash": "sha256:c1825a5ba1832a206893718f8837b708ada2b6752a7157e2af7f4e60a6f8e0f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gewinnzusagen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40162146",
+      "hash": "sha256:45ef7a3c05309b6f888422a785914e34e0172eac13ece678a9805e5df1fa4083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gewinnzusagen.lean"
+      ],
+      "bekannt": [
+        "NOR12041203",
+        "NOR12041210"
+      ],
+      "notiz": "NOR12041203 (alt § 5c, Informationen im Fernabsatz) und NOR12041210 (alt § 5j, wortgleich mit dem heutigen § 5c) sind Vorfassungen, im Modul als solche zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "5d",
+      "dokumentnummer": "NOR40279532",
+      "hash": "sha256:3e36193a717bc64cb151b0bb27e06e25f3386ff0c91911b6c261d764ca50aec0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Reparaturinformation.lean"
+      ],
+      "bekannt": [
+        "NOR12041204",
+        "NOR40279537"
+      ],
+      "notiz": "NOR12041204 (alt § 5d, Bestätigung im Fernabsatz) ist eine Vorfassung; NOR40279537 ist Anhang I (Muster des Formulars) des Gesetzes, nicht modelliert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "NOR40162140",
+      "hash": "sha256:8aae547d301804bb5e994e67efb6920911b4117781100917a00e8150c9a33741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Zusatzzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "6c",
+      "dokumentnummer": "NOR40162141",
+      "hash": "sha256:95c28b36cb3fcacf56c2b00e78a01a5803214538ea8c9c2ba866dca3dbae482e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Zusatzzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12039270",
+      "hash": "sha256:818ee7019445d2b0b20d6a439e65692ad4f0db56aa47a23669693a79f3a4ece1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Angeld.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40162142",
+      "hash": "sha256:ab73003cee398da44431ff8c25779731d09f7e31b058ceed1855d89085aa8854",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verzug.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40162143",
+      "hash": "sha256:d0bfd1b7f599d06625b0ffa3758d7d12e373dddf7d884cdafcd3c1fd8c7a6332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verzug.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "7c",
+      "dokumentnummer": "NOR40237231",
+      "hash": "sha256:c6822247192f45780d602400cdabc11367aa81ebeec3d2f529855cb3fdc67059",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verzug.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "7d",
+      "dokumentnummer": "NOR40237232",
+      "hash": "sha256:f465d06469ced41694fc9af719da5edb8f68621951da2c316088039252abeed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verzug.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40237224",
+      "hash": "sha256:0a8081b6578aec16bb820a7e1b7b6c90d5f5b81751c3838f199565fc85b03189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verbesserungsort.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9d",
+      "dokumentnummer": "NOR40279536",
+      "hash": "sha256:e612dcab61e26a5d27c32b7d0c5435ca0e35c9e70d650f0421a113e76bec33c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Reparaturinformation.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12031492",
+      "hash": "sha256:1f9876cc283df2a31912acd02cc5689aa36aca5bf81ae86b962674977d952e56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Vertretungsmacht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12031493",
+      "hash": "sha256:8f71bb9496b3b744eec6a4dc2fa29802fe6ffb9107f3d68737e1eb307dd6157d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Sicherungsverbote.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12031494",
+      "hash": "sha256:a75ac8eeb5c30ac70460a41d1415319c34e292b4996e4451e805394ffc474d58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Sicherungsverbote.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40279529",
+      "hash": "sha256:62e18d28a2bf3449d4d79a6dc75669f173648ca8331aaed5987d467497097e1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Auslandsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR12039275",
+      "hash": "sha256:db9fcdc7afa6136fe177a7af8ff482bf04cd109bbde9bdb26a2e685c94e467e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "NOR12039276",
+      "hash": "sha256:ca444e6d8662a7415e22223efcbaa45e8f748e92f78298fe806ba6bda2cc0dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "25c",
+      "dokumentnummer": "NOR12039277",
+      "hash": "sha256:781b221b372dd645a2a465a65b89af9312cab5c25d0298c267d5b7a25451a198",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "25d",
+      "dokumentnummer": "NOR12039278",
+      "hash": "sha256:a00b31a37919092ab30498414c4f28c1284526ace9823b0849b570399edc3dab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "26d",
+      "dokumentnummer": "NOR40162136",
+      "hash": "sha256:7b584d7cf71319a5443c25c03ee0e5b4c57da6195e8f25312812746720a1cdd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Werkleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12031509",
+      "hash": "sha256:0ba4130bb327585165513a7276741ad14e344d5a85b63993f5e3c445de89fb88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR12039281",
+      "hash": "sha256:a203f1b78ceecf6c8b6c3a5bb4c719d8de4342a228debfb0af77a868bb38b6cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Werkleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27c",
+      "dokumentnummer": "NOR40050343",
+      "hash": "sha256:cf05e4b5929137d8c6597ca0a55ce6ff0170029fed26a2d05340120dfc4706a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KSchG/Informationspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40045313",
+      "hash": "sha256:feb3d40d5b5624b860f7928cdf0ac420686d6a600df37f158b010f3b3090bd99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verbandsklage.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40279533",
+      "hash": "sha256:6aa9c9924876083ced6b9aaa3db74e6ff05a9b8fd2f45b4c083f686ea25df99a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verbandsklage.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40263850",
+      "hash": "sha256:6a94efca8f3ed0c44ac73c73aea017f27f09c165d9f272cf2d13582c5ccae218",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verbandsklage.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12039284",
+      "hash": "sha256:5798031dc36cd5c40c7f47a014c948b301c8111c42ba3d979ec1f08b3e67fcea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verbandsklage.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40162138",
+      "hash": "sha256:02adb5b34d0080cbd41fc569cdb5c7e4587172cff575331b5b760ccfd32ad674",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Immobiliengeschaefte.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40045314",
+      "hash": "sha256:e7c01bff1017c989fc323627bc6ec63194e726b3f0094bbe72ca4ad767eb500e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Immobiliengeschaefte.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR12038561",
+      "hash": "sha256:7b7058e689b5d7ae6d3c94976601c25dd5296426e0bafce229c39c31908cfb3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Immobiliengeschaefte.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12039285",
+      "hash": "sha256:d6c633a3ddc5e3a0d70026681dd95d3957ed394b140a630d008bb504a21f6ff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Immobiliengeschaefte.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40245467",
+      "hash": "sha256:1534a2e6a7a8c148238ed260d0d489b36e8ca8a636025adfbf666ffe03cd92d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40245469",
+      "hash": "sha256:5f7ffe1638b994dfd65ff3902193f6200d9270e15ccc2af8e000b5adee3119e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12031519",
+      "hash": "sha256:5cb3bb3c2005ef1da3498540acc6b70a3e42fc24bde8ca2f4503f0a534956770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12031520",
+      "hash": "sha256:03032f25b57b092af01d886c8f31271cf10b06a043e5464e6369125308fa3bed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12031521",
+      "hash": "sha256:bc1c11bb873bec26c39297cdd5eca39a0f53214bebb3f702badcc33fb0956278",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12031522",
+      "hash": "sha256:afb5a65643b9434ee4e6ecb9a77ecc1d58eb81c86a77d6d952c3eb5f72521084",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40050352",
+      "hash": "sha256:ea28666927daa5e6f6f3fa82c15f5c06c7157e23baf52cfa247583ee1c4cdc65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160237",
+      "hash": "sha256:5593ef02614a6e8b47aa986bb4a8d4fb0367103ff2a504cf54b0026f4ce0bd64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art. 4 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160238",
+      "hash": "sha256:807c24899a1c220b0b26e22d06e947e0218f93cbbdccbe8cc6911102b6847627",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160359",
+      "hash": "sha256:e0243a003e541dbca1494174ceeecce965370b2dcc7f709cddd4680e20f89a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40090166",
+      "hash": "sha256:7ee9c153aa89f12a39d5d2afb5f77691673092a05c280a54176594c3fd4096a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40107633",
+      "hash": "sha256:a888a6faa41bdb861aeff071005d4c2258e66c0f29d5fcfccc493b689b949f6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40123861",
+      "hash": "sha256:4f0a304072703878cc99eaa2a4f75c9d94487eb1a7db5d1ab363528ad222ba21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40130698",
+      "hash": "sha256:a38c4c45276d7ccf71158b1fc5ad4dc506b324da69abbb95429720616073ba78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12161817",
+      "hash": "sha256:047adc96fb53edc6b916b495a01442c664fed940335e0df5714de78d61c05462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40018143",
+      "hash": "sha256:ded8a389e6b82af2445353234e6d4779240e98f85add7635e856779ce681265c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40148652",
+      "hash": "sha256:4d76902bc5ef6df875b7a9482fdde783a8c7ccf735a0c7862c5a17f65f210fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40237233",
+      "hash": "sha256:d809fa40b62d5f067a0c58fbf02731d0bcf4526ae59dac48ab8814b72576fe31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40245470",
+      "hash": "sha256:ba3d3121c240add3532aee41163779464d5fdf46f16fac923be3f617fd6556b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279538",
+      "hash": "sha256:65fc86a436983a761155c76ee3ad54bd782be891bf2286293a131f3a190c8d1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40279531",
+      "hash": "sha256:182082026eecd5fa5cde135e752209c33ba8ebe24297af0aa1fd2fd3b26b5246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40162303",
+      "hash": "sha256:03afe38a88842720b6419c4cabe963d26284a953d495b835d71eb2895ba2389e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art. 5 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40164065",
+      "hash": "sha256:e52c0f822707c5b5c6d27fbecc4aa81d052d90ada60521032b341bf79c62af43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40079155",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279537",
+      "dateien": [
+        "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "KSchG §6 Abs2 Z4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "KSchG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Zwingend.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/KSchG/GemischterZweck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
+        "AustrianLawLean/KSchG/RuecktrittAblauf.lean",
+        "AustrianLawLean/Praxisfaelle/KschgRuecktritt1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/KSchG/Klauseln.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gerichtsstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Wiederkehrend.lean",
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §27i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §27f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean"
+      ],
+      "notiz": "Entscheidungstext OGH 3 Ob 180/08d (Abwesenheit, Lesart B) zusätzlich gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §9a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Informationspflichten.lean"
+      ],
+      "notiz": "Treffer betreffen überwiegend die Vorfassung (Fernabsatz, vor 2014); im Modul so vermerkt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §5b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gewinnzusagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §5c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Gewinnzusagen.lean"
+      ],
+      "notiz": "Treffer betreffen teilweise § 5j alt (NOR12041210), wortgleich mit dem heutigen § 5c"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §5d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Reparaturinformation.lean"
+      ],
+      "notiz": "Treffer betreffen überwiegend die Vorfassung (Fernabsatz, vor 2014); im Modul so vermerkt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §6b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Zusatzzahlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Angeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Verbesserungsort.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Vertretungsmacht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Sicherungsverbote.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Sicherungsverbote.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §25b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §25c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §25d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Interzession.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Ruecktrittsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §27a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Werkleistungen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000709",
+  "indizes": [
+    "7010 Ladenschluss, Öffnungszeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. Öffnungszeitenverordnung 2008",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000709",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40010247",
+      "hash": "sha256:00bb90860cb72d557ad52ad278c60a001b519d2acbc4596cabfa1bee26941781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 1 (Bäckereien werktags ab 5.30 Uhr) zitiert (Issue #51)"
+    }
+  ]
+}

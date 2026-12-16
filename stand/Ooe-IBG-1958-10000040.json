@@ -1,0 +1,24 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000040",
+  "indizes": [
+    "43 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. IBG 1958",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO12000393",
+      "hash": "sha256:93ef55a8dd635d23aeb5c9f532c24f6a06dc6a7b67a1ee3cd36049c90cf95c3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

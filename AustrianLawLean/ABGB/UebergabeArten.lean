@@ -78,6 +78,8 @@ Die Übergabe von Liegenschaften (§§ 431 ff, `ABGB.Kauf` und `GBG.Eintragung`)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 423, 424, 426 bis 430 ABGB, OGH RS0011202, RS0011215, RS0110222, RS0011107, RS0011109 | `mittelbar_gdw`, `lesarten_428_weichen_ab_gdw`, `lesarten_430_weichen_ab_gdw`, `frueher_uebergeben_gebuehrt`, `ohne_uebergabe_gebuehrt_nicht`
+
 namespace AustrianLawLean.ABGB.UebergabeArten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

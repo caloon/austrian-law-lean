@@ -1,0 +1,24 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000643",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "LGVAG 1968",
+      "gesetzesnummer": "20000643",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40036614",
+      "hash": "sha256:555e33d82ee299fb2fc157d0e6141e63f1837b7864daf8df003781b5c191c9ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/LandesAbg/VerwaltungsabgabenAllaussagen.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

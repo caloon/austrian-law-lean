@@ -98,6 +98,8 @@ das ist eine Eingabe (`Werbeleistung.druckwerk`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4 WerbeAbgG 2000 (Steuergegenstand, Bemessung nur nach dem Entgelt für die Veröffentlichung, 5 %, Grenze von 10 000 Euro als Lesart Freigrenze), VwGH 2005/17/0053, 2010/17/0104, 2013/17/0093, 2003/17/0090, 2013/17/0076 | `unentgeltlich_nicht_steuerbar`, `herstellung_aendert_nichts`, `steuerbar_nur_wenn`, `unter_freigrenze_nichts`, `sprung_an_der_grenze`, `abgabeJahr_monoton`, `ab_freigrenze_mindestens_500`, `abs2a_nur_bei_flaechen`
+
 namespace AustrianLawLean.WerbeAbgG.Abgabe
 
 /-- § 204 Abs 1 und 2 BAO: Ein Bruch `z / n` auf ganze Einheiten kaufmännisch gerundet (unter 0,5 ab-, ab 0,5

@@ -121,6 +121,8 @@ bezogen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 8 ErdgasAbgG, BGBl. II Nr. 440/2019 | `satz_ab_2025`, `satz_2022_2024`, `haushalt_voller_satz`, `wasserstoff_ohne_kundmachung`, `heizen_weder_befreit_noch_verguetet`, `stromerzeugung_vergutet`, `ohne_nachweis_keine_verguetung`, `abgabe_monoton`, `lieferung_an_haushalt`, `eigenverbrauch_steuerbar`
+
 namespace AustrianLawLean.ErdgasAbgG.Abgabe
 
 open Energieabgaben.Gemeinsam

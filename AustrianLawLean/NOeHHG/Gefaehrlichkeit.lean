@@ -94,6 +94,8 @@ die Gemeinde untersagt, ist Ermessen („kann“); das Modell sagt nur, ob ein G
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 5, 6, 7 NÖ Hundehaltegesetz | `rottweiler_vermutet`, `gutachten_widerlegt_zweifel`, `auffaelligkeit_schwer_gebissen`, `anzahl_grenzen`, `junge_hunde_zaehlen_nicht`, `untersagung_nur_bei_verstoss`
+
 namespace AustrianLawLean.NOeHHG.Gefaehrlichkeit
 
 /-- Die Rassen des § 2 Abs 2 und alle anderen. -/

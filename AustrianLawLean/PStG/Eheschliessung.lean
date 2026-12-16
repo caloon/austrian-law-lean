@@ -100,6 +100,8 @@ Treffer, die Rechtssätze im Wortlaut:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 16, 17, 18, 21, 23, 24 PStG 2013, VwGH Ra 2018/01/0264 | `zeugnis_grenze`, `lesarten_unterscheiden_sich`, `verhandlung_beispiele`, `zeugen_grenze`
+
 namespace AustrianLawLean.PStG.Eheschliessung
 
 open AustrianLawLean.Grundlagen

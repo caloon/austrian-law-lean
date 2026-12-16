@@ -1,0 +1,144 @@
+{
+  "gesetzesnummer": "10009618",
+  "indizes": [
+    "72/16 Sonstiges Wissenschaft, Hochschulen"
+  ],
+  "normen": [
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40212076",
+      "hash": "sha256:1a464d224aa47da4b00230f33d99ef896b6beadd6b1b86017343c2795947fe5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean",
+        "AustrianLawLean/StudHG/Verlaengerung.lean"
+      ],
+      "notiz": "Abs 1 bis 6 in Vertrag, Abs 6 bis 8 in Verlaengerung zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40212094",
+      "hash": "sha256:0bc370862769dba988dc33aca3a8d834f08ac1dabf2e0d6c289aa9641b13e8bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und 2 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40212083",
+      "hash": "sha256:d5bbbf04892497bc77e05d96e4c8ffb0c14fca319889b76d5d89743a8fdb1007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean"
+      ],
+      "notiz": "Abs 1 (Z 2 bis 4, 6), Abs 2 Satz 1, Abs 3, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40212077",
+      "hash": "sha256:26de73f0d1d13a966f0acd3d3cf222e6e867b7aff9be91749c0479bf26eadc19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 1 Z 2 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40212078",
+      "hash": "sha256:94be51d216f0e42fb922f1a51b4d35616ff49646700100562855b4742339438f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40212079",
+      "hash": "sha256:f8bc7c0cf8aa461e0ff273715d30c18dcf50908ab11e3bde2aa00826f457b905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40212085",
+      "hash": "sha256:c33c152551070283434d3bdb4fd2089b64693a375017955989bf806b8fdf7337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40212086",
+      "hash": "sha256:6e4526c208e40a55a057a7ae8f3ed971b1d33e27973680384d3b4528dc08cd54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 3 und 4 zitiert"
+    },
+    {
+      "kurz": "StudHG",
+      "gesetzesnummer": "10009618",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40212088",
+      "hash": "sha256:5c06aff8cca106feee2cd6515d9b50ed260470ee2426e8949934147ca9ba487c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StudHG/Heimbetrieb.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StudHG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StudHG/Vertrag.lean"
+      ]
+    }
+  ]
+}

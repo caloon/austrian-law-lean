@@ -55,6 +55,8 @@ keine Prognose für die geltende Fassung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 28 (VfGH G4/2020, 11. 12. 2020): früherer § 43a SchUG (Volksschule, 10. Lebensjahr), nach den Wertungen des VfGH: zulässig, nicht vereinbar mit dem Neutralitätsgebot, Art 9 EMRK verletzt, Gleichheitssatz verletzt; Zahlen 10 Jahre, 440 €, vier Schultage, Kosten 3.640,80 €; keine Aussage zum geltenden § 43a | `entscheidung_freitag`, `zahlen_der_fruehen_regelung`, `kosten_nachgerechnet`, `ergebnis_nach_g4`, `gegenprobe`
+
 namespace AustrianLawLean.Praxisfaelle.KopftuchverbotVolksschule
 
 open AustrianLawLean.Grundlagen (Datum)

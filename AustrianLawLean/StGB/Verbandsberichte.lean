@@ -79,6 +79,8 @@ Keine. Keine Rechtsprechung zu diesen Paragraphen gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 163a bis 163d StGB | `verband_erfasst`, `darstellung_rahmen`, `sonderbericht_abs2`, `taetigeReue_bericht`
+
 namespace AustrianLawLean.StGB.Verbandsberichte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

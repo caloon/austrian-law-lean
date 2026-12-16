@@ -44,6 +44,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 45, 46 ABGB, OGH RS0009359, RS0009360, RS0009361, RS0009366 | `verloebnis_keine_verbindlichkeit`, `gegruendete_ursache_schliesst_aus`, `ersatz46_hoechstens_bewiesen`, `anspruch46_gdw`
+
 namespace AustrianLawLean.ABGB.Verloebnis
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

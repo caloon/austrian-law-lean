@@ -151,6 +151,8 @@ nach dem 1. Jänner 2000 (`Grundlagen/Datum`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5, 10, 15 MSchG tagesgenau, § 902 ABGB, OGH RS0106549, RS0106550, RS0070615 | `verbot_normal_113`, `verbot_besonders_zwischen`, `freistellung_keine_verlaengerung`, `besondere_geburt_verkuerzt`, `grenztag_stimmt`
+
 namespace AustrianLawLean.MSchG.Schutzfristen
 
 open AustrianLawLean.Grundlagen
