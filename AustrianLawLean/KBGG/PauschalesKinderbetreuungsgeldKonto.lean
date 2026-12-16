@@ -133,6 +133,13 @@ Nicht übernommen, weil sie keine hier modellierte Regel betreffen: RS0008765 (A
   Modell prüft jeden Zeitraum für sich (strenger).
 * **Anrechnung (`verlaengerung_anrechnung`):** Die Bezugstage des verhinderten Elternteils werden von den Verlängerungstagen
   abgezogen (so gelesen: Anrechnung auf den Verlängerungszeitraum).
+* **Zum Mutationstest:** (a) Vertauscht man die Argumente einer Kleene-Verknüpfung `Wertung.und` (in `voraussetzungen` zweimal, in
+  `getrenntLebenderAntrag`), ändert sich nichts, weil `und` kommutativ ist (`wertung_und_kommutativ`); diese Mutanten sind
+  äquivalent und überleben zu Recht; der Satz `wertung_und_kommutativ` selbst hat keinen brechenden Mutanten, weil er eine
+  Eigenschaft der Verknüpfung festhält und keine Definition dieses Moduls mutierbar ist. (b) `rueckwirkungsanker_beispiele` hat keinen brechenden Mutanten, weil `rueckwirkungsAnker`
+  nur zwei Zweige hat, deren Vertauschung oder Angleichung das Beispiel selbst bricht und für die das Werkzeug keine
+  typgültige Änderung erzeugt; das Beispiel prüft beide Zweige mit verschiedenen Werten und ist von Hand geprüft (Vertauschen
+  und Angleichen der Zweige bricht den Satz).
 
 **Annahmen:** (1) Tage sind Kalendertage (§ 2 Abs 8), als `Nat` gezählt; Tagesnummern sind Tage ab demselben Bezugstag. (2) „Im
 Vorhinein“ (§ 2 Abs 5 Satz 3, § 4a Abs 2 Satz 3) heißt: Bekanntgabe an einem früheren Tag als der Beginn. (3) § 2 Abs 6 Satz 5
@@ -839,14 +846,18 @@ def unterhaltVoraussetzung (antragGestellt : Bool) (tatsaechlicherUnterhaltCent 
 /-- § 5c Abs 2 Satz 1 und 4: Verlängerung für den alleinstehenden Elternteil bei Unterhaltsantrag ohne oder mit geringem Unterhalt,
     wenn das Einkommen im monatlichen Durchschnitt in den letzten 121 Tagen und in den 91 Verlängerungstagen die Grenze nicht
     übersteigt; der Einkommensnachweis der 121 Tage liegt bei Antrag vor, für die Verlängerungstage genügt Glaubhaftmachung.
-    Verlängerung um 91 Tage.
+    Verlängerung um 91 Tage. Die Einkommen sind Monatsdurchschnitte in Cent (Summe des Einkommens nach `Einkommen.summe`, durch
+    die Zahl der Monate geteilt), keine Summen über 121 oder 91 Tage; der Durchschnitt wird nicht hier gebildet.
+    `alleinstehend` ist Eingabe: der Elternteil ist alleinstehend nach § 11 Abs 1 (Familienstand und § 13); das Modul `Beihilfe`
+    ordnet die Gruppe ein (`Beihilfe.gruppe`), hier wird die Einordnung nicht wiederholt.
     @key p5c/abs2/satz1
     @key p5c/abs2/satz4 -/
-def verlaengerungAlleinstehendTage (z : Zaehlweise) (unterhaltsberechtigte : Nat) (unterhaltOk : Bool)
-    (einkommen121Cent einkommenVerlaengerungCent : Nat) (nachweis121 glaubhaftVerlaengerung : Bool) : Nat :=
-  if unterhaltOk && nachweis121 && glaubhaftVerlaengerung &&
-      decide (einkommen121Cent ≤ einkommensgrenzeCent z unterhaltsberechtigte) &&
-      decide (einkommenVerlaengerungCent ≤ einkommensgrenzeCent z unterhaltsberechtigte) then
+def verlaengerungAlleinstehendTage (alleinstehend : Bool) (z : Zaehlweise) (unterhaltsberechtigte : Nat) (unterhaltOk : Bool)
+    (einkommen121MonatsschnittCent einkommenVerlaengerungMonatsschnittCent : Nat)
+    (nachweis121 glaubhaftVerlaengerung : Bool) : Nat :=
+  if alleinstehend && unterhaltOk && nachweis121 && glaubhaftVerlaengerung &&
+      decide (einkommen121MonatsschnittCent ≤ einkommensgrenzeCent z unterhaltsberechtigte) &&
+      decide (einkommenVerlaengerungMonatsschnittCent ≤ einkommensgrenzeCent z unterhaltsberechtigte) then
     verlaengerungHoechstTage
   else 0
 
@@ -855,20 +866,28 @@ theorem alleinstehend_grenzfaelle :
     unterhaltVoraussetzung true 0 none = true ∧ unterhaltVoraussetzung true 5000 none = false ∧
     unterhaltVoraussetzung true 5000 (some 10000) = true ∧ unterhaltVoraussetzung true 5000 (some 10001) = false ∧
     unterhaltVoraussetzung false 0 none = false ∧
-    verlaengerungAlleinstehendTage .elternteilZaehltMit 1 true 140000 140000 true true = 91 ∧
-    verlaengerungAlleinstehendTage .elternteilZaehltMit 1 true 140001 140000 true true = 0 ∧
-    verlaengerungAlleinstehendTage .elternteilZaehltMit 1 true 140000 140001 true true = 0 ∧
-    verlaengerungAlleinstehendTage .elternteilZaehltMit 1 false 100 100 true true = 0 ∧
-    verlaengerungAlleinstehendTage .elternteilZaehltMit 1 true 100 100 false true = 0 ∧
-    verlaengerungAlleinstehendTage .elternteilZaehltMit 1 true 100 100 true false = 0 := by decide
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 1 true 140000 140000 true true = 91 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 1 true 140001 140000 true true = 0 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 1 true 140000 140001 true true = 0 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 1 false 100 100 true true = 0 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 1 true 100 100 false true = 0 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 1 true 100 100 true false = 0 ∧
+    verlaengerungAlleinstehendTage false .elternteilZaehltMit 1 true 100 100 true true = 0 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltMit 3 true 200000 200000 true true = 91 ∧
+    verlaengerungAlleinstehendTage true .elternteilZaehltNichtMit 3 true 200000 200000 true true = 0 := by decide
 
 /-- Befund: Die Summe zählt alle sieben Bestandteile. -/
 theorem einkommen_summe_beispiel :
     Einkommen.summe ⟨1, 10, 100, 1000, 10000, 100000, 1000000⟩ = 1111111 := by decide
 
-/-- Befund: Die Grenze steigt mit der Zahl der Personen nie an, solange nur zwei Personen im Haushalt leben. -/
-theorem grenze_bei_wenigen_personen (z : Zaehlweise) :
-    einkommensgrenzeCent z 0 = 140000 := by
-  cases z <;> decide
+/-- Befund: Bei höchstens einem Unterhaltsberechtigten (zusammen mit dem Elternteil höchstens zwei Personen) bleibt die Grenze bei
+    1 400 Euro, gleich wie gezählt wird; erst ab der dritten Person steigt sie. -/
+theorem grenze_bei_wenigen_personen (z : Zaehlweise) (n : Nat) (h : n ≤ 1) : einkommensgrenzeCent z n = 140000 := by
+  have : n = 0 ∨ n = 1 := by omega
+  rcases this with rfl | rfl <;> cases z <;> decide
+
+/-- Befund: Die Kleene-Verknüpfung `und` ist kommutativ; Vertauschen der Argumente ändert das Ergebnis nie. -/
+theorem wertung_und_kommutativ (a b : Wertung) : Wertung.und a b = Wertung.und b a := by
+  cases a <;> cases b <;> rfl
 
 end AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto

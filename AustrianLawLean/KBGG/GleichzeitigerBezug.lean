@@ -85,8 +85,8 @@ def planGueltig (d : Nat) (b : Bezug) (anlassErstmaligerWechsel : Bool) (uebersc
 
 /-- Befund: In einem gültigen Plan liegt die Zahl der Kalendertage höchstens bei der Höchstdauer mit Partner, abzüglich der
     Überschneidung. -/
-theorem kalendertage_bei_gleichzeitigem (d : Nat) (b : Bezug) (a : Bool) (u : Nat) (h : planGueltig d b a u = true) :
-    kalendertage b u + u ≤ kontoMaxMitPartner d ∨ b.e1 + b.e2 < u := by
+theorem kalendertage_bei_gleichzeitigem (d : Nat) (b : Bezug) (a : Bool) (u : Nat) (h : planGueltig d b a u = true)
+    (_hu : u ≤ b.e1 + b.e2) : kalendertage b u + u ≤ kontoMaxMitPartner d := by
   have h2 : bezugGueltig d b = true := by
     unfold planGueltig at h
     simp only [Bool.and_eq_true] at h

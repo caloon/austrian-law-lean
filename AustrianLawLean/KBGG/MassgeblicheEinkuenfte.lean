@@ -99,6 +99,11 @@ RS0128672 (§ 31 Abs 2 KBGG, Rückforderung).
   Jahren ab Bezugsbeginn gilt 18 000 Euro, vorher ist der Wert noch nicht bestimmbar (`none`).
 * **Änderung des Bescheids (`bescheid_aenderung_beachtlich`):** wirkt nur, wenn sie ausdrücklich bis zum Ende des Bezugs verlangt wird
   oder eine Prüfung von Amts wegen ergibt, dass kein überwiegendes Verschulden der Behörde vorliegt.
+* **Zum Mutationstest:** (a) Das Vertauschen der Argumente von `Wertung.und` in `bescheidAenderungBeachtlich` ändert nichts, weil die
+  Kleene-Verknüpfung kommutativ ist (`AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.wertung_und_kommutativ`); der
+  Mutant ist äquivalent. (b) `anspruchsmonate_beispiele` hat keinen brechenden Mutanten, weil für `anspruchsmonate` und
+  `summeAngesetztCent` das Werkzeug keine typgültige Änderung erzeugt; von Hand geprüft: Zählen aller Monate, Verneinen des Filters
+  und `max` statt Summe brechen die Sätze `anspruchsmonate_beispiele`, `gesamtbetrag_beispiele` und `summe_angesetzt_beispiel`.
 
 **Annahmen:** (1) Beträge in Cent; Zuschläge und Anteile werden ganzzahlig (abgerundet) gerechnet, die Reihenfolge Zuschlag,
 dann Umrechnung auf das Jahr; das Gesetz gibt die Rundung nicht vor. (2) Die Zuordnung der Einkünfte zum Anspruchszeitraum nach § 19
@@ -221,6 +226,8 @@ structure AndereEinkuenfte where
   betragImAnspruchszeitraumCent : Nat
   /-- Die Einkünfte stammen aus Betätigungen, die Grundlage für Pflichtbeiträge in der gesetzlichen Sozialversicherung sind. -/
   sozialversicherungspflichtig : Bool
+  /-- Davon während der Dauer eines Verzichts erzielt, in Cent (§ 8 Abs 2); wird von beiden Beträgen abgezogen. -/
+  waehrendVerzichtCent : Nat
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1 Z 2 Satz 3: Der Nachweis ist fristgerecht, wenn er bis zum Ablauf des zweiten auf das Kalenderjahr folgenden
@@ -252,20 +259,24 @@ theorem lesarten_zuordnungsnachweis :
     Betrag des Kalenderjahres (Satz 1). `none`: Der Nachweis verlangt Anspruchsmonate, es gibt keine.
     @key p8/abs1/z2/satz1
     @key p8/abs1/z2/satz2
+    Einkünfte während eines Verzichts bleiben auch hier außer Ansatz (§ 8 Abs 2, `waehrendVerzichtCent`).
     @key p8/abs1/z2/satz4 -/
 def andereEinkuenfteMassgeblich (e : AndereEinkuenfte) (nachweisBeachtlich : Bool) (monate : Nat) : Option Nat :=
   let zuschlag : Nat → Nat := fun x => if e.sozialversicherungspflichtig then x * 130 / 100 else x
-  if nachweisBeachtlich then jahresbetrag (zuschlag e.betragImAnspruchszeitraumCent) monate
-  else some (zuschlag e.betragKalenderjahrCent)
+  if nachweisBeachtlich then jahresbetrag (zuschlag (e.betragImAnspruchszeitraumCent - e.waehrendVerzichtCent)) monate
+  else some (zuschlag (e.betragKalenderjahrCent - e.waehrendVerzichtCent))
 
 /-- Befund: Mit Zuschlag, mit und ohne Nachweis. -/
 theorem andere_einkuenfte_beispiele :
-    andereEinkuenfteMassgeblich ⟨1200000, 300000, true⟩ false 3 = some 1560000 ∧
-    andereEinkuenfteMassgeblich ⟨1200000, 300000, false⟩ false 3 = some 1200000 ∧
-    andereEinkuenfteMassgeblich ⟨1200000, 300000, false⟩ true 3 = some 1200000 ∧
-    andereEinkuenfteMassgeblich ⟨1200000, 300000, true⟩ true 3 = some 1560000 ∧
-    andereEinkuenfteMassgeblich ⟨1200000, 300000, true⟩ true 0 = none ∧
-    andereEinkuenfteMassgeblich ⟨1200000, 100000, false⟩ true 6 = some 200000 := by decide
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, true, 0⟩ false 3 = some 1560000 ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, false, 0⟩ false 3 = some 1200000 ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, false, 0⟩ true 3 = some 1200000 ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, true, 0⟩ true 3 = some 1560000 ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, true, 0⟩ true 0 = none ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 100000, false, 0⟩ true 6 = some 200000 ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, false, 200000⟩ false 3 = some 1000000 ∧
+    andereEinkuenfteMassgeblich ⟨1200000, 300000, true, 100000⟩ true 3 = some 1040000 ∧
+    andereEinkuenfteMassgeblich ⟨100000, 0, false, 300000⟩ false 3 = some 0 := by decide
 
 /-- § 8 Abs 1 Satz 2: Gesamtbetrag der maßgeblichen Einkünfte in Cent: nichtselbständige Posten, umgerechnet auf das Jahr
     (Z 1), plus andere Einkünfte (Z 2). `none`, wenn ein Jahresbetrag verlangt wird, aber kein Anspruchsmonat besteht.
@@ -279,9 +290,9 @@ def gesamtbetragCent (ps : List Posten) (ganzerMonatMitAnspruch : List Bool) (an
 
 /-- Befund: Zwei Anspruchsmonate mit 1 000 Euro nichtselbständig ergeben 1 300 Euro mal sechs; ohne Anspruchsmonat kein Gesamtbetrag. -/
 theorem gesamtbetrag_beispiele :
-    gesamtbetragCent [⟨.nichtselbstaendig, 100000, false⟩] [true, true] ⟨0, 0, false⟩ false = some 780000 ∧
-    gesamtbetragCent [⟨.nichtselbstaendig, 100000, false⟩] [true, true] ⟨200000, 0, false⟩ false = some 980000 ∧
-    gesamtbetragCent [⟨.nichtselbstaendig, 100000, false⟩] [] ⟨0, 0, false⟩ false = none := by decide
+    gesamtbetragCent [⟨.nichtselbstaendig, 100000, false⟩] [true, true] ⟨0, 0, false, 0⟩ false = some 780000 ∧
+    gesamtbetragCent [⟨.nichtselbstaendig, 100000, false⟩] [true, true] ⟨200000, 0, false, 0⟩ false = some 980000 ∧
+    gesamtbetragCent [⟨.nichtselbstaendig, 100000, false⟩] [] ⟨0, 0, false, 0⟩ false = none := by decide
 
 /-! ## Einschleifregelung (§ 8a) -/
 
@@ -321,7 +332,10 @@ def beihilfeGrenzePartnerCent : Nat := 1800000
 /-- Ist ein Betrag höchstens 15 % über der Grenze? -/
 def hoechstens15ProzentUeber (betragCent grenzeCent : Nat) : Bool := decide (betragCent * 100 ≤ grenzeCent * 115)
 
-/-- § 8a Abs 2: Beihilfe nach Einschleifung in Cent (was behalten werden darf): Werden beide Grenzbeträge jeweils um nicht mehr als
+/-- § 8a Abs 2: Beihilfe nach Einschleifung in Cent (was behalten werden darf). Das ist die nachträgliche Kürzung nach der
+    Jahresberechnung der Einkünfte; die Prüfung der Voraussetzungen beim Antrag, die bei mehr als 8 600 Euro eigenen Einkünften
+    den Anspruch verneint (§ 9 Abs 3), ist `Beihilfe.beihilfe`. Beide beantworten verschiedene Fragen und sind nicht verbunden:
+    der Text sagt nicht, auf welche Einkünfte § 9 Abs 3 beim Antrag abstellt, bevor das Jahr abgerechnet ist. Werden beide Grenzbeträge jeweils um nicht mehr als
     15 % überstiegen, verringert sich die Beihilfe um die Summe der übersteigenden Beträge (nicht unter 0), bei mehr als 15 % bei
     auch nur einer Grenze ist die gesamte Beihilfe zurückzuzahlen (also 0 behalten).
     @key p8a/abs2/satz1
@@ -403,8 +417,8 @@ def bescheidGesamtbetragCent (ps : List Posten) (andere : AndereEinkuenfte) : Na
 /-- Befund: 2 000 Euro nichtselbständig mit sonstigem Bezug von 500 Euro und andere Einkünfte 1 000 Euro (Pflichtbeiträge):
     2 600 Euro plus 1 300 Euro; daraus 60 Prozent. -/
 theorem bescheid_gesamtbetrag_beispiel :
-    bescheidGesamtbetragCent [⟨.nichtselbstaendig, 200000, false⟩, ⟨.sonstigerBezug, 50000, false⟩] ⟨100000, 0, true⟩ = 390000 ∧
-    individuellerGrenzbetragCent (some (bescheidGesamtbetragCent [⟨.nichtselbstaendig, 200000, false⟩] ⟨100000, 0, false⟩)) 0 =
+    bescheidGesamtbetragCent [⟨.nichtselbstaendig, 200000, false⟩, ⟨.sonstigerBezug, 50000, false⟩] ⟨100000, 0, true, 0⟩ = 390000 ∧
+    individuellerGrenzbetragCent (some (bescheidGesamtbetragCent [⟨.nichtselbstaendig, 200000, false⟩] ⟨100000, 0, false, 0⟩)) 0 =
       some 216000 := by decide
 
 /-- § 8b Abs 2 Satz 1: Spätere Abänderungen und Aufhebungen des Einkommensteuerbescheids wirken sich nur aus, wenn dies bis zum Ende

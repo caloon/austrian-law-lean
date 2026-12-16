@@ -63,7 +63,14 @@ zu § 31 Abs 2 zweiter Satz, Rückforderung), RS0111442 (Kinderzuschüsse zu Pen
 
 ## Spannungen
 
-Keine belegten.
+### Das Beihilfefenster beginnt mit dem im Antrag bezeichneten Bezugsbeginn, obwohl der Wortlaut „ab erstmaliger Antragstellung“ sagt
+**Art:** Einschränkung
+
+**Wortlaut:** § 14 Satz 1 KBGG (NOR40182286): „Die Beihilfe gebührt längstens für 365 Tage ab erstmaliger Antragstellung und nur solange Anspruch auf pauschales Kinderbetreuungsgeld besteht.“
+
+**Rechtsprechung:** OGH 10ObS81/25x, 16. 9. 2025 (ECLI:AT:OGH0002:2025:RS0135509): »Die Beihilfe zum Kinderbetreuungsgeld gebührt nach § 14 Abs 1 Satz 1 KBGG längstens für 365 Tage ab dem im (erstmaligen) Antrag bezeichneten Bezugsbeginn, sofern die weiteren Voraussetzungen, insbesondere das zeitgleiche Bestehen eines Anspruchs auf pauschales Kinderbetreuungsgeld, erfüllt sind.«
+
+**Modell:** `beihilfeTage` folgt dem Höchstgericht: Das Fenster beginnt mit dem im Erstantrag bezeichneten Bezugsbeginn (erster Eintrag der Liste), nicht mit dem Tag der Antragstellung. Der Wortlaut allein ließe das Fenster am Tag der Antragstellung beginnen; das Modell bildet diese Lesart nicht ab.
 
 ## Befunde
 
@@ -74,7 +81,14 @@ Keine belegten.
 * **Gruppen (`gruppe_beispiele`):** Alleinstehend sind ledige, geschiedene und verwitwete Elternteile ohne gemeinsame Meldeadresse mit dem
   anderen Elternteil und ohne Lebensgemeinschaft mit einer anderen Person (§ 13); verheiratete gelten als alleinstehend, wenn der
   getrenntlebende Ehegatte erwiesenermaßen nicht für den Unterhalt sorgt. Ist das nicht entschieden, bleibt die Gruppe offen
-  (`none`), und das Ergebnis ist nur dann offen, wenn die Gruppe das Ergebnis ändert (`beihilfe_gruppe_offen`).
+  (`none`). Das Ergebnis ist nur dann offen, wenn genau eine der beiden möglichen Gruppen den Anspruch ergäbe; scheitern beide
+  (Freigrenze überschritten und Erklärungen fehlen), steht der Ausschluss fest (`beihilfe_gruppe_offen`).
+* **Zeitpunkte (`beihilfe` gegen `beihilfeNachEinschleifung`):** `beihilfe` ist die Prüfung der Voraussetzungen des § 9 mit den
+  Gesamtbeträgen der Einkünfte, die der Antragsprüfung vorliegen; wer 8 600 Euro übersteigt, ist nach § 9 Abs 3 ausgeschlossen. Die
+  Einschleifung nach § 8a Abs 2 (`AustrianLawLean.KBGG.MassgeblicheEinkuenfte.beihilfeNachEinschleifung`) ist die nachträgliche
+  Kürzung nach der Jahresberechnung der Einkünfte und lässt bis 115 Prozent der Grenze eine gekürzte Beihilfe stehen. Beide Funktionen
+  beantworten verschiedene Fragen (Anspruch beim Antrag, Höhe nach der Jahresabrechnung); das Modell verbindet sie nicht, weil der
+  Text nicht sagt, ob § 9 Abs 3 beim Antrag auf die Einkünfte des laufenden oder des maßgeblichen Jahres abstellt.
 * **Feststehend schlägt offen (`feststehend_schlaegt_offen_beihilfe`):** Fehlender Kontoanspruch, eigene Einkünfte über 8 600 Euro
   und die Verlängerungszeit nach § 5c schließen die Beihilfe aus, bevor die offene Gruppenfrage zählt.
 * **Dauer (`beihilfe_tage_beispiele`, `beihilfe_hoechstbetrag`):** höchstens 365 Tage ab dem im Erstantrag bezeichneten Bezugsbeginn;
@@ -87,7 +101,11 @@ Keine belegten.
 „angenommen oder in Pflege genommen haben“, nennt den Zeitpunkt aber nicht), und „das dritte Lebensjahr noch nicht vollendet“ heißt
 weniger als 36 Monate. (2) Die Einkünfte sind die Gesamtbeträge nach § 8, fertig berechnet in Cent. (3) Die Tage der Beihilfe sind
 Kalendertage nach dem Bezugsbeginn laut Antrag. (4) Die Erklärungen und die Urkunde des § 11 Abs 2 sind als Tatsachen (`Bool`)
-geführt; ob die Erklärung inhaltlich richtig ist, prüft das Modell nicht.
+geführt; ob die Erklärung inhaltlich richtig ist, prüft das Modell nicht. (5) § 11 Abs 1 Satz 2 und § 13 Abs 2 zusammen: Der Text lässt
+offen, ob eine verheiratete, getrennt lebende Mutter, deren Ehegatte erwiesenermaßen nicht sorgt, auch dann alleinstehend ist, wenn
+sie in nichtehelicher Lebensgemeinschaft mit einer anderen Person lebt (§ 13 Abs 2 nennt den Familienstand nicht) oder mit dem anderen
+Elternteil an derselben Adresse gemeldet ist. Das Modell lässt die Gruppe dann offen (`none`; `alleinstehend` oder `nichtAlleinstehend`),
+statt eine Lesart zu wählen.
 
 ## Nicht modelliert
 
@@ -199,7 +217,8 @@ structure Familienlage where
     erwiesenermaßen nicht für den Unterhalt (dann alleinstehend nach § 11 Abs 1 Satz 2); ledige, geschiedene und verwitwete sind
     nicht alleinstehend (§ 13), wenn sie an derselben Adresse wie der andere Elternteil angemeldet oder anzumelden sind oder in
     Lebensgemeinschaft mit einer anderen Person leben, sonst alleinstehend (§ 11 Abs 1 Satz 1). `none`: Der Unterhalt des
-    Ehegatten ist nicht entschieden.
+    Ehegatten ist nicht entschieden, oder ein erwiesenermaßen nicht sorgender Ehegatte trifft mit einer Lebensgemeinschaft oder
+    gemeinsamen Meldeadresse nach § 13 zusammen (beide Lesarten möglich, siehe Annahme 5 im Kopf).
     @key p11/abs1/satz1
     @key p11/abs1/satz2
     @key p13/abs1
@@ -209,7 +228,8 @@ def gruppe (l : Familienlage) : Option Gruppe :=
   | .verheiratet =>
     if l.getrenntLebend then
       match l.ehegatteSorgtErwiesenermassenNicht with
-      | .ja => some .alleinstehend
+      | .ja =>
+        if l.gleicheMeldeadresseWieAndererElternteil || l.lebensgemeinschaftMitAndererPerson then none else some .alleinstehend
       | .nein => some .verheiratet
       | .offen => none
     else some .verheiratet
@@ -225,6 +245,8 @@ theorem gruppe_beispiele :
     gruppe ⟨.verheiratet, true, .ja, false, false⟩ = some .alleinstehend ∧
     gruppe ⟨.verheiratet, true, .nein, false, false⟩ = some .verheiratet ∧
     gruppe ⟨.verheiratet, true, .offen, false, false⟩ = none ∧
+    gruppe ⟨.verheiratet, true, .ja, false, true⟩ = none ∧
+    gruppe ⟨.verheiratet, true, .ja, true, false⟩ = none ∧
     gruppe ⟨.verheiratet, false, .offen, false, false⟩ = some .verheiratet ∧
     gruppe ⟨.ledig, false, .nein, true, true⟩ = some .nichtAlleinstehend := by decide
 
@@ -293,7 +315,8 @@ def drittesLebensjahrMonate : Nat := 36
 def erklaerungenVollstaendig (l : Beihilfelage) : Bool :=
   (l.urkundeAndererElternteil || l.erklaerungAndererElternteil) && l.erklaerungNichtParagraph13
 
-/-- § 9 Abs 1 bis 3, §§ 11 bis 13: Prüfung der Beihilfe. Feststehende Ausschlüsse (kein Konto, Verlängerungszeit, Alter des
+/-- § 9 Abs 1 bis 3, §§ 11 bis 13: Prüfung der Voraussetzungen beim Antrag (die nachträgliche Kürzung nach § 8a Abs 2 steht in
+    `MassgeblicheEinkuenfte.beihilfeNachEinschleifung`, siehe Befund Zeitpunkte). Feststehende Ausschlüsse (kein Konto, Verlängerungszeit, Alter des
     Adoptiv- oder Pflegekindes, eigene Einkünfte) schlagen die offene Gruppenfrage.
     @key p9/abs1/satz1
     @key p9/abs1/z1
@@ -317,7 +340,9 @@ def beihilfe (l : Beihilfelage) : Ergebnis :=
     | some .verheiratet | some .nichtAlleinstehend =>
       if beihilfeGrenzePartnerCent < l.partnerEinkuenfteCent then .partnerEinkuenfteZuHoch else .anspruch
     | none =>
-      if beihilfeGrenzePartnerCent < l.partnerEinkuenfteCent || !erklaerungenVollstaendig l then .gruppeOffen else .anspruch
+      -- Beide möglichen Gruppen scheitern: das Ergebnis steht fest. Genau eine scheitert: offen.
+      if beihilfeGrenzePartnerCent < l.partnerEinkuenfteCent && !erklaerungenVollstaendig l then .partnerEinkuenfteZuHoch
+      else if beihilfeGrenzePartnerCent < l.partnerEinkuenfteCent || !erklaerungenVollstaendig l then .gruppeOffen else .anspruch
 
 /-- Muster: eine alleinstehende Mutter im Konto mit allen Voraussetzungen und Erklärungen. -/
 def musterAlleinstehend : Beihilfelage :=
@@ -364,9 +389,12 @@ theorem beihilfe_nur_zum_konto (l : Beihilfelage) (h : l.modell = .einkommensabh
   simp [beihilfe, h]
 
 /-- Befund: Die Gruppe ist offen, wenn der Unterhalt des getrenntlebenden Ehegatten nicht entschieden ist; dann entscheidet sie
-    das Ergebnis nur, wenn sich die Gruppen unterscheiden. -/
+    das Ergebnis nur, wenn genau eine der Gruppen den Anspruch ergäbe. Scheitern beide (Freigrenze überschritten und Erklärungen
+    fehlen), steht der Ausschluss fest. -/
 theorem beihilfe_gruppe_offen :
-    beihilfe { musterGruppeOffen with partnerEinkuenfteCent := 1800001 } = .gruppeOffen ∧
+    beihilfe { musterGruppeOffen with partnerEinkuenfteCent := 1800001 } = .partnerEinkuenfteZuHoch ∧
+    beihilfe { musterGruppeOffen with partnerEinkuenfteCent := 1800000 } = .gruppeOffen ∧
+    beihilfe { musterGruppeOffen with partnerEinkuenfteCent := 1800001, urkundeAndererElternteil := true, erklaerungNichtParagraph13 := true } = .gruppeOffen ∧
     beihilfe musterGruppeOffen = .gruppeOffen ∧
     beihilfe { musterGruppeOffen with urkundeAndererElternteil := true, erklaerungNichtParagraph13 := true } = .anspruch ∧
     beihilfe { musterGruppeOffen with erklaerungAndererElternteil := true, erklaerungNichtParagraph13 := true } = .anspruch ∧

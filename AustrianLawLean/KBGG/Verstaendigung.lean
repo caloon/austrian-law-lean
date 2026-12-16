@@ -37,8 +37,12 @@ Keine belegten.
   alleinstehenden Elternteilen und ohne Gewährung sagt § 15 nichts (`none`, nicht „keine Verständigung“).
 * **Verständigung des anderen Elternteils (`verstaendigung16_beispiele`):** Nur bei alleinstehenden Elternteilen; ob der andere
   Elternteil „zur Rückzahlung gemäß § 18 verpflichtet“ ist, ist eine Eingabe (Wertung), weil das RIS für § 18 keine geltende
-  Fassung liefert (`ris.py "KBGG" § 18`: „Nichts gefunden“, abgefragt am 16. Dezember 2026). § 16 und § 17 verweisen auf § 18;
-  ob dieser Verweis ins Leere geht, ist hier nicht weiter geprüft (kein Eintrag unter `site/fehler`, kein Issue).
+  Fassung liefert (`ris.py "KBGG" § 18`: „Nichts gefunden“, abgefragt am 16. Dezember 2026). § 16 und § 17 verweisen auf § 18,
+  der in der geltenden Fassung nicht mehr besteht. Das ist kein Fehler des Gesetzes: § 49 Abs 23 (Fassung vom 16. Dezember 2026)
+  lässt die Abschnitte 3 und 4 in der Fassung BGBl. I Nr. 24/2009 nur für Geburten bis 31. Dezember 2009 weiter gelten und regelt
+  Abgaben nach der früheren Fassung des § 18 für diese Fälle. Für Geburten ab 2010 (geltender Abschnitt 3) gibt es keinen nach § 18
+  Rückzahlungspflichtigen; § 16 läuft für sie leer, die Eingabe `rueckzahlungspflichtig` ist dann `nein`. Kein Eintrag unter
+  `site/fehler`, kein Issue.
 * **Wortlaut „Zuschuss“:** § 16 spricht noch vom „Zuschusses zum Kinderbetreuungsgeld“ (Genitiv), die Bestimmungen des Abschnitts heißen
   inzwischen „Beihilfe“ (§ 9 ff). Das Modell liest beides als die Beihilfe.
 

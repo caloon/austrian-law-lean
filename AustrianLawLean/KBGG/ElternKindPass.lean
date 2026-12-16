@@ -76,6 +76,8 @@ geltenden Fassung (Abs 4 über den elektronischen Nachweis) so nicht mehr steht.
   Krankenversicherungsträger meldet Gegenteiliges.
 * **Abzug (`abzug_stimmt_mit_altem_modul`):** Bei vollem Anspruch kein Abzug, sonst 1 300 Euro je Elternteil nach dem älteren Modul;
   bleibt der Anspruch offen, gibt es keinen Abzugsbetrag (`none`).
+* **Zum Mutationstest:** In `vollerAnspruch` ist der Disjunkt `abs2Erfuellt` redundant (`abs2_impliziert_nachbringen`: wer Abs 2 erfüllt,
+  erfüllt auch das Nachbringen nach Abs 3 Z 2 in beiden Auslegungen); der Mutant, der ihn ersetzt, ist äquivalent und überlebt zu Recht.
 
 **Annahmen:** (1) „Bis zur Vollendung des 14. Lebensmonates“ ist als Alter in vollendeten Lebensmonaten höchstens 14 gelesen, ebenso 15 und
 18. (2) `untersuchung2bis5AlterMonate` ist das Alter bei der letzten der Untersuchungen zwei bis fünf. (3) Für den elektronischen
