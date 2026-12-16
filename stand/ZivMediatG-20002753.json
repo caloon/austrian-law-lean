@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20002753",
+  "indizes": [
+    "22/04 Sonstiges Zivilprozess, Außerstreitiges Verfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40041427",
+      "hash": "sha256:986c229bf12d726399ad42756a28954ebba9174049ecdd0531b1fd7bd81de63a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/AStG/Verjaehrungshemmung.lean"
+      ]
+    }
+  ]
+}
