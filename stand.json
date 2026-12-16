@@ -7412,20 +7412,6 @@
       "kurz": "KBGG",
       "gesetzesnummer": "20001474",
       "art": "§",
-      "nummer": "51",
-      "dokumentnummer": "NOR40280964",
-      "dateien": [
-        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
-      ],
-      "notiz": "nur Abs 1 zitiert (Valorisierung 2026 bis 2028 ausgesetzt); NOR40280965 (ab 2028-03-04): Abs 3 (Vertriebene, Mittelpunkt der Lebensinteressen) außer Kraft getreten; im Modell nicht verwendet",
-      "bekannt": [
-        "NOR40280965"
-      ]
-    },
-    {
-      "kurz": "KBGG",
-      "gesetzesnummer": "20001474",
-      "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40280960",
       "dateien": [
@@ -7776,6 +7762,346 @@
         "AustrianLawLean/KBGG/Gesetzeskopf.lean"
       ],
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR30001602 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40280964",
+      "dateien": [
+        "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean",
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Valorisierung 2026 bis 2028 ausgesetzt); NOR40280965 (ab 2028-03-04): Abs 3 (Vertriebene, Mittelpunkt der Lebensinteressen) außer Kraft getreten; im Modell nicht verwendet",
+      "bekannt": [
+        "NOR40280965"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40182294",
+      "hash": "sha256:7f13df8b2e965112a281f2359d5cd39be218dbc0958d6f72e79fd16bd18f095f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/WahlLeistungsart.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40182295",
+      "hash": "sha256:bcfc6d089678483e78c03a085a4a4c00ff170e3b28175abfad2f74239fcde3d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/WahlLeistungsart.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40210509",
+      "hash": "sha256:d8fa043a8405fefc976416410bc90a6992c64362d9094f13dfb8b2c0a7f845f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/KrankenversicherungZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40021480",
+      "hash": "sha256:293f76fa61250cbf058cfc395bcbb0c110d2ad47ac4373a5fc273f0b03a829dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40021481",
+      "hash": "sha256:d2a52de25ae169ce53467e8ea6b78aea53440b68bdc0a0b84cf6e3872602e993",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40255891",
+      "hash": "sha256:a9638fdd91832fb9501fe1f620c0cff75cb54d2921844e9c3790e6bcf0ef36f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40213397",
+      "hash": "sha256:6e6b140005ed98fd3d571b3e3203cb7b18fade6a42c1b1ac361ac6396ac7ad1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40247576",
+      "hash": "sha256:3a1085f87b850f5e5aea0999456e321217bc85e9277f3b3716ffedaea8e0b1a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/AuszahlungLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40021485",
+      "hash": "sha256:24423e2f7addebda0a9dd47e643cf6fca0f5635fc7ce5595259e717a4ccde444",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/AuszahlungLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40210512",
+      "hash": "sha256:df95e614a28b9828984177efab1da90192eebcd16a7dfa6c4a0fd8de159eb925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldDatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40210513",
+      "hash": "sha256:29741266a366e363529ba36a5c49c7a480912498b4d36e5b4bf4a72607d8a526",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldDatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40210514",
+      "hash": "sha256:bf2a1b1b867d6db4608233f1b38a21457c0a2c20110d98ca1ef1196f6171be9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldDatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "NOR40210515",
+      "hash": "sha256:7068b30bf5a8e1252b0280dcbb7ff29f571ffc65919e0878ed53522e57d940b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldDatenbank.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40210516",
+      "hash": "sha256:83b9594cd3dd82ba619f2c4ca1d00ad2e9720f5aa786bbdea8785eac33442214",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/FinanzierungAufwandsersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40210517",
+      "hash": "sha256:444e63de8766839a44650a1958bcc05fe936a7c60a309ea738e5f374b3d60f9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/FinanzierungAufwandsersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40021492",
+      "hash": "sha256:790de48c94adc20e5e2c4f6e6a3235449edf8c663a8ef2574b4c18939a10b0e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/RechtshilfeBefreiungenVerwaltungsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40182302",
+      "hash": "sha256:3d51297cf2b6360a9db74eb419df30d482a84e8ae7640cc2aeba1715d25f01a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/RechtshilfeBefreiungenVerwaltungsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40182303",
+      "hash": "sha256:a638ac25e1c9fdad9a8782da740d6c21915831160cfe7b532047b34a1a9c73bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/RechtshilfeBefreiungenVerwaltungsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40021495",
+      "hash": "sha256:d82abfcdb144943a5b76a01a09a4860e7742a21d5fa44259631eeb618be84c33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/RechtshilfeBefreiungenVerwaltungsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40134791",
+      "hash": "sha256:578586c2a657be8d710f9e7038fe1855c06d2840bed95d97b7bf7cdf34a2cc59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/RechtshilfeBefreiungenVerwaltungsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40021497",
+      "hash": "sha256:26cce53ea5b78d5b3d014e5b3cfc82e930d45d1e4b64d17dc7d0875ad811e763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/RechtshilfeBefreiungenVerwaltungsstrafe.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40021498",
+      "hash": "sha256:123ba1f17577ee674d33685d95ba11ba3a6bdb2e4f603fbefd4f2dcace25ceb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40182304",
+      "hash": "sha256:8e6b45f2184b6af2d9260994e3592e66cf76ff0329791dabdab9dd0078c0dd67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40226652",
+      "hash": "sha256:7a52a5d96e0a7f2bf93f7a94d3889e216d996834fccf432eaa0002173fdcccd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40279733",
+      "hash": "sha256:abda6aa2c037f561a33caa944944bc5e280cec286ceae9050e9239b76e431664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean"
+      ]
     },
     {
       "kurz": "FLAG 1967",
