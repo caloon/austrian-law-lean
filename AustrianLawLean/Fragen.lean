@@ -689,18 +689,31 @@ theorem stgb_prothese_unwissenheits_paradoxon :
 
 /-- **Frage:** Ich habe im Webshop das Rücktrittsformular geöffnet, aber nicht abgeschickt.
     Habe ich dadurch online den Rücktritt erklärt?
-    **Antwort:** Nein. Bloßes Öffnen genügt nicht (§ 13a Abs. 4 und 6 FAGG).
-    Andere Erklärungswege sind hier nicht geprüft. -/
-theorem fagg_formular_nur_geoeffnet :
-    FAGG.OnlineRuecktritt.onlineRechtzeitig .nichtAbgegeben none = .nein :=
-  FAGG.OnlineRuecktritt.bloss_geoeffnet_ist_nicht_abgegeben
+    **Antwort:** Nein, für jeden Vertrag und jedes Fristende: Bloßes Öffnen genügt nicht
+    (§ 13a Abs. 4 und 6 FAGG). Andere Erklärungswege sind hier nicht geprüft. -/
+theorem fagg_formular_nur_geoeffnet (v : FAGG.OnlineRuecktritt.Vertrag) (fristende : Option Nat) :
+    FAGG.OnlineRuecktritt.rechtzeitigImFall v .nichtAbgegeben fristende = .nein :=
+  (FAGG.OnlineRuecktritt.nicht_vor_fristende_nie_rechtzeitig v 0 0 (Nat.le_refl 0)).2 fristende
 
-/-- **Frage:** Die Online-Erklärung wurde vor dem feststehenden Fristende abgegeben.
-    Wird sie verspätet, wenn der Shop erst danach ihren Eingang bestätigt?
-    **Antwort:** Nein. Maßgeblich ist die Abgabe (§ 13a Abs. 6 FAGG); die Pflicht zur
-    unverzüglichen Bestätigung nach Abs. 5 bleibt davon getrennt. -/
+/-- **Frage:** Ein Vertrag wurde am 1. Oktober 2026 online geschlossen; die Online-Erklärung wurde
+    vor dem feststehenden Fristende abgegeben (Zeitpunkt 59, Fristende 60). Wird sie verspätet,
+    wenn der Shop erst danach ihren Eingang bestätigt, mit welcher Bestätigung auch immer?
+    **Antwort:** Nein. Für jede Eingangsbestätigung bleibt die Abgabe rechtzeitig (§ 13a Abs. 6 FAGG);
+    die Pflicht zur unverzüglichen Bestätigung nach Abs. 5 bleibt davon getrennt und wird eigens
+    geprüft (hier mit feststehend nicht unverzüglicher Bestätigung: Abs. 5 `.nein`). -/
 theorem fagg_rechtzeitig_trotz_spaeter_bestaetigung :
-    FAGG.OnlineRuecktritt.onlineRechtzeitig (.abgegeben (some 59)) (some 60) = .ja := by decide
+    (∀ (versandt : Option Bool) (b : FAGG.OnlineRuecktritt.Bestaetigung),
+      (FAGG.OnlineRuecktritt.pruefe ⟨some ⟨2026, 10, 1⟩, some true, some true⟩
+        (.abgegeben (some 59)) (some 60) versandt b).rechtzeitig = .ja) ∧
+    FAGG.OnlineRuecktritt.pruefe ⟨some ⟨2026, 10, 1⟩, some true, some true⟩
+      (.abgegeben (some 59)) (some 60) (some true) ⟨some true, some true, some true, .nein⟩
+      = ⟨.ja, .nein⟩ :=
+  ⟨fun versandt b =>
+    (FAGG.OnlineRuecktritt.bestaetigung_aendert_rechtzeitigkeit_nicht
+      ⟨some ⟨2026, 10, 1⟩, some true, some true⟩ (.abgegeben (some 59)) (some 60)
+      versandt (some true) b ⟨some true, some true, some true, .ja⟩).trans (by decide),
+   FAGG.OnlineRuecktritt.rechtzeitig_trotz_bestaetigungsmaengel _ _ _ _ _ (by decide) (by decide)
+     (by decide)⟩
 
 /-- **Frage:** Ein Online-Shop hat mich bei der Bestellung nicht über mein Rücktrittsrecht
     (§ 4 Abs 1 Z 8 FAGG) belehrt, wohl aber über die Rücksendekosten (§ 4 Abs 1 Z 9). Wie lange
