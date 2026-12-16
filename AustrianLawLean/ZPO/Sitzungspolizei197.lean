@@ -55,15 +55,17 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * **Wer ist „Beteiligter“ und wer „Partei“ (§ 198 Abs 2 und 3):** Abs 3 nennt ausdrücklich die Partei; die Hinweispflicht auf das Versäumungsurteil trifft nach dem Wortlaut nur sie. Das Modell verlangt den Hinweis nur bei der Partei (`Entfernungslage.istPartei`); bei anderen Beteiligten (Zeugen, Vertreter) verlangt es ihn nicht.
 * **Verhältnis von Abs 1 zu Abs 2 in § 199:** Die Ordnungsstrafe nach Abs 1 verlangt „gröbere Ungebür“, die Haft nach Abs 2 die Widersetzung gegen Anordnungen; ob beide nebeneinander verhängt werden dürfen, sagt der Wortlaut nicht. Das Modell prüft jede Sanktion für sich.
 * **Satz 2 des § 200 Abs 2 („den schuldtragenden Bevollmächtigten“):** Die Kostenfolge knüpft an den Fall des Satzes 1 (Wortentziehung mit Erstreckung); das Modell liest sie so, nicht als allgemeine Kostenfolge jeder vereitelten Tagsatzung.
+* **Die Form der Entscheidung und der Einzelrichter (§ 199 Abs 1, § 200 Abs 1 und 2, § 201 Abs 2, § 203):** Der Text nennt für die Ordnungsstrafe „Beschluss des Senates“ (§ 199 Abs 1), für Verweis und Geldstrafe „vom Senate“ (§ 200 Abs 1), für die Wortentziehung „Beschluss des Senates“ (§ 200 Abs 2 Satz 1) und für die Entfernung vor Gerichtshöfen „Beschluss des Senates“ (§ 201 Abs 2). Der Einzelrichter hat nach § 203 die Befugnisse „des Senates“. Das Modell liest die Eingabe „durch Beschluss“ (bei der Entfernung „durch Senatsbeschluss“) beim Einzelrichter als dessen Beschluss; ob § 201 Abs 2 den Einzelrichter eines Gerichtshofs überhaupt betrifft, sagt der Text nicht. Dass § 200 Abs 1 „vom Senate“ ohne das Wort „Beschluss“ sagt, behandelt das Modell wie die übrigen Fälle (der Senat entscheidet durch Beschluss); die Annahme ist nicht aus dem Wortlaut belegt.
+* **Wer ist „Träger“ in § 203:** Der Satz nennt den Einzelrichter, „vor welchem die mündliche Verhandlung stattfindet“, und „dem ersuchten oder beauftragten Richter bei den vor ihnen stattfindenden Verhandlungen und Beweisaufnahmen, sowie bei Vornahme von Amtshandlungen außerhalb einer mündlichen Verhandlung“. Ob der Plural „ihnen“ und der „sowie“-Teil auch den Einzelrichter erfassen, sagt der Text nicht; das Modell gibt nur die Verhandlung vor dem Einzelrichter sicher (`besteht`) und lässt Beweisaufnahme und Amtshandlung außerhalb einer Verhandlung beim Einzelrichter offen (`traeger`); eine enge Lesart (`nichtGeregelt`) wählt es nicht.
 * **Teilung von § 200 Abs 1 durch „§.“:** Der RIS-Text teilt den Absatz an den Abkürzungen in drei Sätze („Störung der Verhandlung (§.“, „198) oder einer Ungebür oder Beleidigung (§.“, „199) schuldig …“); das Modell liest ihn als einen Satz.
 
 ## Befunde
 
 * **Ordnungsgewalt (`ordnungspflicht_beispiele`, `ermahnung_monoton`):** Bei Verhandlungen vor Gerichtshöfen sorgt der Vorsitzende für Ordnung; die Ermahnung und die nötigen Verfügungen sind seine Befugnis bei unangemessenem Betragen, das eine Wertung ist.
 * **Entfernung (`entfernung_beispiele`, `entfernung_ohne_ermahnung_nie`, `entfernung_partei_ohne_hinweis_nie`, `gerichtshof_nur_senat`, `entfernungBefugt_monoton`):** Die Entfernung verlangt vorherige Ermahnung; bei Beteiligten zusätzlich Androhung und Erinnerung, bei der Partei den Hinweis auf das Versäumungsurteil, vor Gerichtshöfen den Beschluss des Senates (§ 201 Abs 2). Fehlt eine dieser Voraussetzungen feststehend, ist die Entfernung ausgeschlossen, auch wenn die Störung offen ist.
-* **Strafen (`ordnungsstrafe_beispiele`, `ordnungsstrafe_grenze`, `haft_beispiele`, `haft_grenze`):** Die Ordnungsstrafe nach § 199 Abs 1 reicht bis 2 000 Euro (Grenzfälle 200 000 und 200 001 Cent) und braucht den Beschluss des Senates; die Haft bis drei Tage (3 und 4 Tage).
+* **Strafen (`ordnungsstrafe_beispiele`, `ordnungsstrafe_grenze`, `haft_beispiele`, `haft_grenze`):** Die Ordnungsstrafe nach § 199 Abs 1 reicht bis 2 000 Euro (Grenzfälle 200 000 und 200 001 Cent) und braucht den Beschluss des Senates (beim Einzelrichter dessen Beschluss, § 203); die Haft bis drei Tage (3 und 4 Tage).
 * **Bevollmächtigte (`geldstrafe_bevollmaechtigter_beispiele`, `rechtsanwalt_notar_keine_geldstrafe`, `wortentziehung_beispiele`, `erstreckung_beispiele`, `kosten_beispiele`, `disziplinarbehoerde_beispiele`):** Verweis oder Geldstrafe bis 2 000 Euro bei Störung oder Ungebühr; über einen Rechtsanwalt oder Notar nie eine Geldstrafe, sein Verhalten ist der Disziplinarbehörde bekanntzugeben; nach Wortentziehung ist die Tagsatzung von Amts wegen zu erstrecken, wenn der neue Bevollmächtigte nicht sogleich bestellt werden kann; die Kosten trägt der schuldtragende Bevollmächtigte.
-* **Vollstreckbarkeit und Träger (`vollstreckbar_beispiele`, `traeger_beispiele`, `traeger_einzelrichter_nur_vor_ihm`):** Die Beschlüsse sind sofort vollstreckbar; die Befugnisse stehen dem Einzelrichter nur in der Verhandlung vor ihm, dem beauftragten oder ersuchten Richter in den Verhandlungen, Beweisaufnahmen und Amtshandlungen außerhalb einer mündlichen Verhandlung vor ihnen zu.
+* **Vollstreckbarkeit und Träger (`vollstreckbar_beispiele`, `traeger_beispiele`, `traeger_einzelrichter_verhandlung`):** Die Beschlüsse sind sofort vollstreckbar; die Befugnisse stehen dem Einzelrichter in der Verhandlung vor ihm sicher, dem beauftragten oder ersuchten Richter in den Verhandlungen, Beweisaufnahmen und Amtshandlungen außerhalb einer mündlichen Verhandlung vor ihnen zu; beim Einzelrichter bleiben Beweisaufnahme und Amtshandlung außerhalb einer Verhandlung offen (siehe Spannungen).
 
 **Annahmen:**
 
@@ -73,7 +75,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 ## Mutationstest
 
-`tools/mutiere.py`: 52 Mutanten, 52 gültig, 52 getötet, 0 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (5 von 21): `ermahnung_monoton`, `entfernungBefugt_monoton` (allgemeine Monotoniesätze), `wortentziehung_beispiele`, `traeger_beispiele`, `traeger_einzelrichter_nur_vor_ihm` (Handmutanten brechen die drei letzten und `ermahnung_monoton`, siehe unten). Definitionen ohne Killer: keine. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von Sätzen des Moduls gebrochen: `ermahnungBefugt` (`ermahnung_monoton`, `ordnungspflicht_beispiele`), `verweisBevollmaechtigter` (`geldstrafe_bevollmaechtigter_beispiele`), `wortentziehung` (`wortentziehung_beispiele`), `traeger` (`traeger_beispiele`, `traeger_einzelrichter_nur_vor_ihm`).
+`tools/mutiere.py`: 52 Mutanten, 52 gültig, 52 getötet, 0 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (5 von 21): `ermahnung_monoton`, `entfernungBefugt_monoton` (allgemeine Monotoniesätze), `wortentziehung_beispiele`, `traeger_beispiele`, `traeger_einzelrichter_verhandlung` (Handmutanten brechen die drei letzten und `ermahnung_monoton`, siehe unten). Definitionen ohne Killer: keine. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von Sätzen des Moduls gebrochen: `ermahnungBefugt` (`ermahnung_monoton`, `ordnungspflicht_beispiele`), `verweisBevollmaechtigter` (`geldstrafe_bevollmaechtigter_beispiele`), `wortentziehung` (`wortentziehung_beispiele`), `traeger` (`traeger_beispiele`, `traeger_einzelrichter_verhandlung`).
+
+**Nachtrag nach dem Review:** `ordnungsstrafe`, `geldstrafeBevollmaechtigter`, `verweisBevollmaechtigter`, `wortentziehung` (jetzt mit dem Parameter für den Beschluss) und `traeger` neu mutiert: 15 Mutanten, 14 gültig, 14 getötet, 0 überlebt. `traeger` hat keinen gültigen Werkzeugmutanten; der Handmutant `.einzelrichter, _ => .offen` zu `.nichtGeregelt` bricht `traeger_beispiele` und `traeger_einzelrichter_verhandlung`.
 
 ## Nicht modelliert
 
@@ -140,7 +144,7 @@ structure Entfernungslage where
   aufVersaeumungsurteilHingewiesen : Bool
   /-- Die Verhandlung findet vor einem Gerichtshof statt. -/
   vorGerichtshof : Bool
-  /-- Die Entfernung wird durch Beschluss des Senates verhängt. -/
+  /-- Die Entfernung wird durch Beschluss des Senates verhängt (beim Einzelrichter nach § 203: durch dessen Beschluss, siehe Spannungen). -/
   durchSenatsbeschluss : Bool
 
 /-- Die feststehenden Voraussetzungen der Entfernung (Tatsachen): vorherige Ermahnung (Abs 2 Satz 1); bei einer beteiligten Person Androhung und Erinnerung an die Rechtsfolgen (Abs 2 Satz 2), bei der Partei der Hinweis auf das Versäumungsurteil (Abs 3),
@@ -168,11 +172,12 @@ def wieFreiwilligEntfernt (entfernt antragGestellt : Bool) : Ausgang :=
 /-! ## Ordnungsstrafe und Haft (§ 199) -/
 
 /-- Kann eine Ordnungsstrafe in dieser Höhe auferlegt werden? Befugnis (`besteht`), wenn sich die Person bei der Verhandlung einer gröberen Ungebühr, insbesondere einer Beleidigung, schuldig macht (Wertung), der Betrag nicht über 2 000 Euro liegt
-    (`Strafen220.ordnungsstrafeHoechstbetragCent`) und der Senat durch Beschluss entscheidet; sonst ausgeschlossen (der Betrag über dem Höchstbetrag und der fehlende Beschluss feststehend vor der offenen Ungebühr).
+    (`Strafen220.ordnungsstrafeHoechstbetragCent`) und `durchBeschluss` gilt: Die Strafe wird „durch Beschluss des Senates“ auferlegt, beim Einzelrichter (§ 203) durch dessen Beschluss (`durchBeschluss`, siehe Spannungen);
+    sonst ausgeschlossen (der Betrag über dem Höchstbetrag und der fehlende Beschluss feststehend vor der offenen Ungebühr).
     Der Vorbehalt der strafgerichtlichen oder disziplinaren Verfolgung beschränkt die Strafe nicht (`nichtGeregelt` zur Verfolgung selbst).
     * @key p199/abs1 -/
-def ordnungsstrafe (betragCent : Nat) (durchSenatsbeschluss : Bool) (groeberUngebuehr : Wertung) : Ausgang :=
-  if betragCent > ordnungsstrafeHoechstbetragCent || !durchSenatsbeschluss then .ausgeschlossen else befugnis groeberUngebuehr
+def ordnungsstrafe (betragCent : Nat) (durchBeschluss : Bool) (groeberUngebuehr : Wertung) : Ausgang :=
+  if betragCent > ordnungsstrafeHoechstbetragCent || !durchBeschluss then .ausgeschlossen else befugnis groeberUngebuehr
 
 /-- Kann Haft in dieser Dauer verhängt werden? Befugnis (`besteht`) gegen den, der sich den zur Erhaltung der Ordnung und Ruhe getroffenen Anordnungen widersetzt, bis zu drei Tagen; darüber nein (`ausgeschlossen`); ohne Widersetzung gibt Abs 2 keine Grundlage (`nichtGeregelt`).
     * @key p199/abs2 -/
@@ -181,22 +186,24 @@ def haft (widersetztSich : Bool) (tage : Nat) : Ausgang :=
 
 /-! ## Prozessbevollmächtigte (§ 200) -/
 
-/-- Kann der Prozessbevollmächtigte mit einem Verweis belegt werden? Befugnis (`besteht`), wenn er sich einer Störung der Verhandlung (§ 198) oder einer Ungebühr oder Beleidigung (§ 199) schuldig macht (Wertung); der Senat entscheidet.
+/-- Kann der Prozessbevollmächtigte mit einem Verweis belegt werden? Befugnis (`besteht`), wenn er sich einer Störung der Verhandlung (§ 198) oder einer Ungebühr oder Beleidigung (§ 199) schuldig macht (Wertung); „vom Senate“, beim Einzelrichter (§ 203) von ihm (`durchBeschluss`, siehe Spannungen): fehlt das, ausgeschlossen, auch bei offener Wertung.
     * @key p200/abs1/satz1
     * @key p200/abs1/satz2
     * @key p200/abs1/satz3 -/
-def verweisBevollmaechtigter (stoerungOderUngebuehr : Wertung) : Ausgang := befugnis stoerungOderUngebuehr
+def verweisBevollmaechtigter (durchBeschluss : Bool) (stoerungOderUngebuehr : Wertung) : Ausgang :=
+  if !durchBeschluss then .ausgeschlossen else befugnis stoerungOderUngebuehr
 
 /-- Kann über den Prozessbevollmächtigten eine Geldstrafe in dieser Höhe verhängt werden? Befugnis (`besteht`) bei Störung, Ungebühr oder Beleidigung (Wertung) bis 2 000 Euro; nie über einen Rechtsanwalt oder Notar (Abs 3 Satz 1);
-    darüber nein (`ausgeschlossen`); feststehende Ausschlüsse gehen der offenen Wertung vor.
+    darüber nein (`ausgeschlossen`); ebenso, wenn sie nicht „vom Senate“ (beim Einzelrichter nach § 203 von ihm) verhängt wird (`durchBeschluss`); feststehende Ausschlüsse gehen der offenen Wertung vor.
     * @key p200/abs1/satz3
     * @key p200/abs3/satz1 -/
-def geldstrafeBevollmaechtigter (rechtsanwaltOderNotar : Bool) (betragCent : Nat) (stoerungOderUngebuehr : Wertung) : Ausgang :=
-  if rechtsanwaltOderNotar || betragCent > ordnungsstrafeHoechstbetragCent then .ausgeschlossen else befugnis stoerungOderUngebuehr
+def geldstrafeBevollmaechtigter (rechtsanwaltOderNotar : Bool) (betragCent : Nat) (durchBeschluss : Bool) (stoerungOderUngebuehr : Wertung) : Ausgang :=
+  if rechtsanwaltOderNotar || betragCent > ordnungsstrafeHoechstbetragCent || !durchBeschluss then .ausgeschlossen else befugnis stoerungOderUngebuehr
 
-/-- Kann dem Bevollmächtigten das Wort entzogen und die Partei aufgefordert werden, einen anderen zu bestellen? Befugnis (`besteht`), wenn er sein ungehöriges Benehmen fortsetzt oder sich den Anordnungen widersetzt (Wertung), durch Beschluss des Senates.
+/-- Kann dem Bevollmächtigten das Wort entzogen und die Partei aufgefordert werden, einen anderen zu bestellen? Befugnis (`besteht`), wenn er sein ungehöriges Benehmen fortsetzt oder sich den Anordnungen widersetzt (Wertung), „durch Beschluss des Senates“, beim Einzelrichter (§ 203) durch dessen Beschluss (`durchBeschluss`, siehe Spannungen); ohne den Beschluss ausgeschlossen, auch bei offener Wertung.
     * @key p200/abs2/satz1 -/
-def wortentziehung (fortsetzungOderWiderstand : Wertung) : Ausgang := befugnis fortsetzungOderWiderstand
+def wortentziehung (durchBeschluss : Bool) (fortsetzungOderWiderstand : Wertung) : Ausgang :=
+  if !durchBeschluss then .ausgeschlossen else befugnis fortsetzungOderWiderstand
 
 /-- Ist die Tagsatzung von Amts wegen zu erstrecken? Ja (`besteht`), wenn dem Bevollmächtigten das Wort entzogen und die Partei zur Bestellung eines anderen aufgefordert wurde und die Bestellung nicht sogleich geschehen kann; sonst regelt der Halbsatz nichts (`nichtGeregelt`).
     * @key p200/abs2/satz1 -/
@@ -239,11 +246,13 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- Stehen dem Träger die Befugnisse des Titels zu? Dem Vorsitzenden oder Senat nach den §§ 197 bis 201 selbst (§ 203 regelt das nicht, `nichtGeregelt`); dem Einzelrichter ja (`besteht`) in der Verhandlung vor ihm; dem beauftragten oder ersuchten Richter ja (`besteht`) bei den vor ihnen
-    stattfindenden Verhandlungen und Beweisaufnahmen sowie bei Amtshandlungen außerhalb einer mündlichen Verhandlung; sonst regelt § 203 nichts (`nichtGeregelt`).
+    stattfindenden Verhandlungen und Beweisaufnahmen sowie bei Amtshandlungen außerhalb einer mündlichen Verhandlung.
+    Beim Einzelrichter ist offen (`offen`), ob die Beweisaufnahme und die Amtshandlung außerhalb einer mündlichen Verhandlung miterfasst sind: Der Wortlaut („und dem ersuchten oder beauftragten Richter bei den vor ihnen stattfindenden …, sowie bei Vornahme von Amtshandlungen …“) lässt beide Lesarten zu (siehe Spannungen).
     * @key p203/t1 -/
 def traeger (t : Traeger) (a : Anlass) : Ausgang :=
   match t, a with
   | .einzelrichter, .verhandlung => .besteht
+  | .einzelrichter, _ => .offen
   | .beauftragterRichter, _ => .besteht
   | .ersuchterRichter, _ => .besteht
   | _, _ => .nichtGeregelt
@@ -317,7 +326,7 @@ theorem entfernung_abs4_beispiele :
 theorem ordnungsstrafe_beispiele :
     ordnungsstrafe 100000 true .ja = .besteht ∧ ordnungsstrafe 100000 true .nein = .ausgeschlossen ∧
     ordnungsstrafe 100000 true .offen = .offen ∧ ordnungsstrafe 100000 false .ja = .ausgeschlossen ∧
-    ordnungsstrafe 100000 false .offen = .ausgeschlossen := by
+    ordnungsstrafe 100000 false .offen = .ausgeschlossen ∧ ordnungsstrafe 100000 false .nein = .ausgeschlossen := by
   decide
 
 /-- Grenzfälle der Ordnungsstrafe: 200 000 Cent (2 000 Euro) sind zulässig, 200 001 nicht, auch bei feststehender Ungebühr und Senatsbeschluss. -/
@@ -335,18 +344,21 @@ theorem haft_grenze : haft true 3 = .besteht ∧ haft true 4 = .ausgeschlossen :
   decide
 
 theorem geldstrafe_bevollmaechtigter_beispiele :
-    verweisBevollmaechtigter .ja = .besteht ∧ verweisBevollmaechtigter .nein = .ausgeschlossen ∧ verweisBevollmaechtigter .offen = .offen ∧
-    geldstrafeBevollmaechtigter false 200000 .ja = .besteht ∧ geldstrafeBevollmaechtigter false 200001 .ja = .ausgeschlossen ∧
-    geldstrafeBevollmaechtigter false 100000 .offen = .offen ∧ geldstrafeBevollmaechtigter false 100000 .nein = .ausgeschlossen := by
+    verweisBevollmaechtigter true .ja = .besteht ∧ verweisBevollmaechtigter true .nein = .ausgeschlossen ∧ verweisBevollmaechtigter true .offen = .offen ∧
+    verweisBevollmaechtigter false .ja = .ausgeschlossen ∧ verweisBevollmaechtigter false .offen = .ausgeschlossen ∧
+    geldstrafeBevollmaechtigter false 200000 true .ja = .besteht ∧ geldstrafeBevollmaechtigter false 200001 true .ja = .ausgeschlossen ∧
+    geldstrafeBevollmaechtigter false 100000 true .offen = .offen ∧ geldstrafeBevollmaechtigter false 100000 true .nein = .ausgeschlossen ∧
+    geldstrafeBevollmaechtigter false 100000 false .ja = .ausgeschlossen ∧ geldstrafeBevollmaechtigter false 100000 false .offen = .ausgeschlossen := by
   decide
 
 /-- Über einen Rechtsanwalt oder Notar darf keine Geldstrafe verhängt werden, was Betrag und Wertung auch ergeben. -/
-theorem rechtsanwalt_notar_keine_geldstrafe (b : Nat) (w : Wertung) :
-    geldstrafeBevollmaechtigter true b w = .ausgeschlossen := by
+theorem rechtsanwalt_notar_keine_geldstrafe (b : Nat) (d : Bool) (w : Wertung) :
+    geldstrafeBevollmaechtigter true b d w = .ausgeschlossen := by
   simp [geldstrafeBevollmaechtigter]
 
 theorem wortentziehung_beispiele :
-    wortentziehung .ja = .besteht ∧ wortentziehung .nein = .ausgeschlossen ∧ wortentziehung .offen = .offen := by
+    wortentziehung true .ja = .besteht ∧ wortentziehung true .nein = .ausgeschlossen ∧ wortentziehung true .offen = .offen ∧
+    wortentziehung false .ja = .ausgeschlossen ∧ wortentziehung false .offen = .ausgeschlossen := by
   decide
 
 theorem erstreckung_beispiele :
@@ -369,14 +381,16 @@ theorem vollstreckbar_beispiele :
   decide
 
 theorem traeger_beispiele :
-    traeger .einzelrichter .verhandlung = .besteht ∧ traeger .einzelrichter .beweisaufnahme = .nichtGeregelt ∧
+    traeger .einzelrichter .verhandlung = .besteht ∧ traeger .einzelrichter .beweisaufnahme = .offen ∧
+    traeger .einzelrichter .amtshandlungAusserhalb = .offen ∧
     traeger .beauftragterRichter .verhandlung = .besteht ∧ traeger .beauftragterRichter .beweisaufnahme = .besteht ∧
     traeger .beauftragterRichter .amtshandlungAusserhalb = .besteht ∧ traeger .ersuchterRichter .amtshandlungAusserhalb = .besteht ∧
     traeger .vorsitzenderOderSenat .verhandlung = .nichtGeregelt := by
   decide
 
-/-- Der Einzelrichter hat die Befugnisse nur in der Verhandlung vor ihm. -/
-theorem traeger_einzelrichter_nur_vor_ihm (a : Anlass) : traeger .einzelrichter a = .besteht ↔ a = .verhandlung := by
+/-- Der Einzelrichter hat die Befugnisse in der Verhandlung vor ihm sicher; bei den beiden anderen Anlässen lässt der Wortlaut beide Lesarten zu, das Modell lässt sie offen (nicht `besteht`, nicht `ausgeschlossen`). -/
+theorem traeger_einzelrichter_verhandlung (a : Anlass) :
+    (traeger .einzelrichter a = .besteht ↔ a = .verhandlung) ∧ (traeger .einzelrichter a = .offen ↔ a ≠ .verhandlung) := by
   cases a <;> decide
 
 end AustrianLawLean.ZPO.Sitzungspolizei197

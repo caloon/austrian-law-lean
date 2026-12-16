@@ -32,16 +32,16 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlautfragen:**
 
-* **„Soweit nicht … überwiegende berechtigte Interessen … entgegenstehen“ (Abs 2 Satz 1):** Beide Interessen sind Wertungen; das Modell führt sie in einer Eingabe `entgegenstehendeInteressen` (Wertung). Ob die Abwägung auch ohne Zustimmung beider Parteien gilt, sagt Satz 2 mit „überdies“ nur mittelbar; das Modell wendet sie auch dort an (`einsichtDritte`).
-* **„Beide Parteien“ (Abs 2 Satz 1):** Bei mehr als zwei Parteien (Streitgenossenschaft) sagt der Wortlaut nicht, ob alle zustimmen müssen; das Modell führt die Eingabe `zustimmungBeiderParteien` als Tatsache.
+* **„Soweit nicht … überwiegende berechtigte Interessen … entgegenstehen“ (Abs 2 Satz 1):** Beide Interessen sind Wertungen; das Modell führt sie in einer Eingabe entgegenstehende Interessen (Wertung). Ob die Abwägung auch ohne Zustimmung beider Parteien gilt, sagt Satz 2 mit „überdies“ nur mittelbar; das Modell wendet sie auch dort an (`einsichtDritte`).
+* **„Beide Parteien“ (Abs 2 Satz 1):** Bei mehr als zwei Parteien (Streitgenossenschaft) sagt der Wortlaut nicht, ob alle zustimmen müssen; das Modell führt die Eingabe „Zustimmung beider Parteien“ als Tatsache.
 * **„Nur insoweit“ (Abs 2 Satz 2):** Das Modell liest es als notwendige Voraussetzung des rechtlichen Interesses (`befugnis`: ohne glaubhaftes Interesse ausgeschlossen); Rechtssatz RS0079198 nennt die Kriterien des Interesses.
-* **Verhältnis der Ausnahmen zu den Sondergesetzen (Abs 1):** Die Ausnahmen sind nach OGH RS0110043 taxativ, soweit nicht Sondergesetze bestehen; das Modell führt die Eingabe `sondergesetzlicheBeschraenkung` (Tatsache).
+* **Verhältnis der Ausnahmen zu den Sondergesetzen (Abs 1):** Die Ausnahmen sind nach OGH RS0110043 taxativ, soweit nicht Sondergesetze bestehen; das Modell führt die Eingabe sondergesetzliche Beschränkung (Tatsache).
 
 ## Befunde
 
 * **Bezugnahme und Abschrift (`bezugnahme_beispiele`, `abschrift_beispiele`):** Die Bezugnahme auf zugestellte Schriftstücke ist stets möglich; das Abschriftrecht gegen den Gegner besteht, wenn die Schriftstücke verloren sind und sich kein Exemplar bei Gericht befindet.
 * **Einsicht der Parteien (`einsicht_beispiele`, `einsicht_sondergesetz_nie`):** Die Parteien können jedes Aktenstück einsehen, ausgenommen die vier Gruppen des Abs 1; ein Sondergesetz kann es weiter beschränken (OGH RS0110043).
-* **Einsicht Dritter (`dritte_beispiele`, `dritte_ohne_interesse_nie`, `dritte_monoton`, `interesse_beispiele`):** Mit Zustimmung beider Parteien, soweit keine überwiegenden Interessen entgegenstehen; ohne Zustimmung außerdem nur bei glaubhaftem rechtlichem Interesse; ein reines Informationsbedürfnis genügt nicht (OGH RS0079198).
+* **Einsicht Dritter (`dritte_beispiele`, `dritte_ohne_interesse_nie`, `dritte_monoton_interessen`, `dritte_monoton_interesse`, `interesse_beispiele`):** Mit Zustimmung beider Parteien, soweit keine überwiegenden Interessen entgegenstehen; ohne Zustimmung außerdem nur bei glaubhaftem rechtlichem Interesse; ein reines Informationsbedürfnis genügt nicht (OGH RS0079198).
 * **Wissenschaft und Statistik (`wissenschaft_beispiele`):** Bewilligung nur auf Ersuchen des Leiters einer anerkannten Einrichtung zur nicht personenbezogenen Auswertung; die Daten dürfen nicht für andere Zwecke verwendet werden.
 * **Rechtsmittel (`beschluss_beispiele`):** Der Beschluss über die Akteneinsicht ist abgesondert anfechtbar (OGH RS0134738).
 

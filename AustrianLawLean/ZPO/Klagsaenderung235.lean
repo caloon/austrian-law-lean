@@ -50,12 +50,12 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * **„kann … zulassen“ (Abs 3) und die Rechtsprechung:** Der Text räumt dem Gericht ein Ermessen ein (Befugnis); der OGH verlangt, Klagsänderungen „tunlichst“ zuzulassen, und nennt Fälle, in denen sie zuzulassen ist (RS0039441, RS0039518). Das Modell gibt die Befugnis aus dem Text (`aenderungOhneEinwilligungZulaessig`) und die Pflicht aus dem Rechtssatz getrennt wieder (`aenderungZuzulassen`) und entscheidet nicht, wie weit das Ermessen reicht.
 * **Änderung des Klagegrundes (Abs 4):** Der Text nennt die Änderung der „thatsächlichen Angaben“ ausdrücklich erlaubt, solange der Klagegrund unverändert bleibt; nach OGH RS0037551 ist Klagegrund aber selbst das tatsächliche Vorbringen. Wo die Ergänzung der Angaben endet und die Änderung des Klagegrundes beginnt, ist eine Wertung (`klagegrundGeaendert` nimmt sie als Eingabe).
 * **Einwilligung bei fehlender Zuständigkeit (Abs 2 Satz 1):** Nach dem Wortlaut ist die Änderung mit Einwilligung auch zulässig, wenn die Zuständigkeit durch Vereinbarung begründet werden könnte oder nach § 104 Abs 3 JN geheilt wird; ob der Beklagte, der verhandelt (Satz 2), auch dann „einwilligt“, ist Auslegung; das Modell folgt dem Wortlaut (`einwilligungAngenommen`).
-* **„in einer jeden Zweifel ausschließenden Weise“ (Abs 5 Satz 1):** Das Zweifelskriterium ist eine Wertung, die das Modell als Eingabe nimmt (`erkennbarOhneZweifel`, OGH RS0039378).
-* **„im Laufe des Processes streitig geworden“ (§ 236 Abs 1):** Ob ein Rechtsverhältnis erst durch das Vorbringen im Prozess streitig wurde, sagt der Text nicht näher; das Modell nimmt es als Tatsache (`imProzessStreitigGeworden`).
+* **„in einer jeden Zweifel ausschließenden Weise“ (Abs 5 Satz 1):** Das Zweifelskriterium ist eine Wertung, die das Modell als Eingabe nimmt („erkennbar ohne Zweifel“, OGH RS0039378).
+* **„im Laufe des Processes streitig geworden“ (§ 236 Abs 1):** Ob ein Rechtsverhältnis erst durch das Vorbringen im Prozess streitig wurde, sagt der Text nicht näher; das Modell nimmt es als Tatsache (Eingabe: im Prozess streitig geworden).
 
 ## Befunde
 
-* **Änderung vor und nach der Streitanhängigkeit (`vor_streitanhaengigkeit_beispiele`, `mit_einwilligung_beispiele`, `einwilligung_beispiele`, `ohne_einwilligung_beispiele`, `ohne_einwilligung_monoton`, `zuzulassen_beispiele`, `zuzulassen_monoton`, `erschwerung_beispiele`):** Vor der Streitanhängigkeit ist die Änderung stets erlaubt, wenn die Zuständigkeit bleibt; danach braucht es die Einwilligung des Gegners (auch durch Einlassung) oder die Zulassung durch das Gericht; Kosten allein sind keine Erschwerung.
+* **Änderung vor und nach der Streitanhängigkeit (`vor_streitanhaengigkeit_beispiele`, `mit_einwilligung_beispiele`, `einwilligung_beispiele`, `ohne_einwilligung_beispiele`, `ohne_einwilligung_monoton`, `zuzulassen_beispiele`, `zuzulassen_monoton`, `zuzulassen_monoton_befugnis`, `erschwerung_beispiele`):** Vor der Streitanhängigkeit ist die Änderung stets erlaubt, wenn die Zuständigkeit bleibt; danach braucht es die Einwilligung des Gegners (auch durch Einlassung) oder die Zulassung durch das Gericht (ist die Befugnis nach Abs 3 offen, bleibt die Zulassung offen, solange die Klarstellung nicht ausgeschlossen ist); Kosten allein sind keine Erschwerung.
 * **Was eine Änderung ist (`klagsaenderung_beispiele`, `klagsaenderung_monoton`, `klagegrund_beispiele`, `rechtliche_beurteilung_unerheblich`, `paragraph179_beispiele`):** Ergänzung der Angaben und Beweise, Beschränkung und Wechsel von Gegenstand oder Interesse sind keine Änderung, solange der Klagegrund bleibt; die Erweiterung ist es immer; die rechtliche Beurteilung gehört nicht zum Klagegrund.
 * **Parteibezeichnung (`parteibezeichnung_beispiele`, `parteibezeichnung_monoton`, `berichtigung_antrag_unerheblich`, `erbe_beispiele`):** Die Richtigstellung ist keine Änderung der Klage oder der Partei, wenn die Person zweifelsfrei erkennbar ist; sie erfolgt in jeder Lage des Verfahrens auf Antrag oder von Amts wegen; mit der Einantwortung wechselt der Erbe von Amts wegen ein.
 * **Zwischenantrag (`zwischenantrag_beispiele`, `zwischenantrag_monoton_praejudiz`, `zwischenantrag_monoton_wirkung`, `zwischenantrag_unabhaengig_vom_beklagten`, `besonderes_interesse_unerheblich`, `ausland_ohne_abs2`, `entscheidung_beispiele`, `rekurs_beispiele`):** Der Kläger kann ohne Zustimmung des Beklagten bis zum Schluss der Verhandlung beantragen, ein streitig gewordenes präjudizielles Rechtsverhältnis festzustellen, wenn die Feststellung über den Prozess hinauswirkt; nicht bei besonderem Verfahren oder entgegenstehender sachlicher Zuständigkeit, wohl aber bei der Anerkennung ausländischer Akte.
@@ -68,6 +68,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Mutationstest
 
 `tools/mutiere.py`: 45 Mutanten, 45 gültig, 45 getötet, 0 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (10 von 25): `ohne_einwilligung_monoton`, `zuzulassen_monoton`, `klagsaenderung_monoton`, `parteibezeichnung_monoton` (allgemeine Monotoniesätze), `rechtliche_beurteilung_unerheblich`, `berichtigung_antrag_unerheblich`, `zwischenantrag_unabhaengig_vom_beklagten`, `besonderes_interesse_unerheblich` (Aussagesätze über ignorierte Parameter, `rfl`), `klagegrund_beispiele` und `parteibezeichnung_beispiele` (Handmutanten brechen sie; `parteibezeichnung_monoton` bricht ein Handmutant ebenfalls). Definitionen ohne Killer: keine. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von Sätzen des Moduls gebrochen: `klagegrundGeaendert` (`klagegrund_beispiele`), `parteibezeichnungRichtigstellen` (`parteibezeichnung_beispiele`, `parteibezeichnung_monoton`), `berichtigungVorzunehmen` (`parteibezeichnung_beispiele`).
+
+**Nachtrag nach dem Review:** `aenderungZuzulassen` hat keinen gültigen Werkzeugmutanten; zwei Handmutanten (Zweig der offenen Befugnis: `.offen` zu `.nichtGeregelt`; `nichtGeregelt` zu `.offen`) brechen `zuzulassen_beispiele` und `zuzulassen_monoton_befugnis`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,10 +126,18 @@ def giltAlsErschwerung : Erschwerungsgrund → Wertung
 def aenderungOhneEinwilligungZulaessig (zustaendigkeitUeberschritten : Bool) (erschwerungZuBesorgen : Wertung) : Ausgang :=
   if zustaendigkeitUeberschritten then .ausgeschlossen else befugnis (Wertung.nicht erschwerungZuBesorgen)
 
-/-- Ist die Änderung zuzulassen? Besteht die Befugnis nach Abs 3, so ist die Klagsänderung nach der Rechtsprechung zuzulassen, wenn sie es ermöglicht, das streitige Rechtsverhältnis mit den einfachsten Mitteln, unter Vermeidung eines weiteren Prozesses, klarzustellen (Wertung `ermoeglichtKlarstellung`; OGH RS0039518); ohne Befugnis regelt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Ist die Änderung zuzulassen? Besteht die Befugnis nach Abs 3, so ist die Klagsänderung nach der Rechtsprechung zuzulassen, wenn sie es ermöglicht, das streitige Rechtsverhältnis mit den einfachsten Mitteln, unter Vermeidung eines weiteren Prozesses, klarzustellen (Wertung `ermoeglichtKlarstellung`; OGH RS0039518): ja `besteht`, offen `offen`, nein `nichtGeregelt` (der Rechtssatz sagt dann nichts).
+    Ist die Befugnis selbst noch offen, bleibt es offen, solange die Klarstellung nicht feststeht (ja oder offen: `offen`); steht fest, dass die Klarstellung fehlt, regelt der Rechtssatz nichts (`nichtGeregelt`), welche Befugnis auch immer besteht.
+    Ohne Befugnis (`ausgeschlossen` oder `nichtGeregelt`) regelt der Rechtssatz nichts (`nichtGeregelt`). Monoton in beiden Argumenten (`zuzulassen_monoton`, `zuzulassen_monoton_befugnis`).
     * @key p235/abs3 -/
 def aenderungZuzulassen (befugnisNachAbs3 : Ausgang) (ermoeglichtKlarstellung : Wertung) : Ausgang :=
-  if befugnisNachAbs3 = .besteht then Ausgang.ausWertung ermoeglichtKlarstellung else .nichtGeregelt
+  match befugnisNachAbs3 with
+  | .besteht => Ausgang.ausWertung ermoeglichtKlarstellung
+  | .offen => match ermoeglichtKlarstellung with
+    | .nein => .nichtGeregelt
+    | _ => .offen
+  | .ausgeschlossen => .nichtGeregelt
+  | .nichtGeregelt => .nichtGeregelt
 
 /-! ## Was keine Änderung ist (§ 235 Abs 4) -/
 
@@ -246,7 +256,8 @@ theorem ohne_einwilligung_monoton (z : Bool) : Monoton (fun w => aenderungOhneEi
 
 theorem zuzulassen_beispiele :
     aenderungZuzulassen .besteht .ja = .besteht ∧ aenderungZuzulassen .besteht .nein = .nichtGeregelt ∧ aenderungZuzulassen .besteht .offen = .offen ∧
-    aenderungZuzulassen .ausgeschlossen .ja = .nichtGeregelt ∧ aenderungZuzulassen .offen .ja = .nichtGeregelt := by
+    aenderungZuzulassen .ausgeschlossen .ja = .nichtGeregelt ∧ aenderungZuzulassen .nichtGeregelt .ja = .nichtGeregelt ∧
+    aenderungZuzulassen .offen .ja = .offen ∧ aenderungZuzulassen .offen .offen = .offen ∧ aenderungZuzulassen .offen .nein = .nichtGeregelt := by
   decide
 
 theorem zuzulassen_monoton (e : Ausgang) : Monoton (fun w => aenderungZuzulassen e w) := by
@@ -254,6 +265,13 @@ theorem zuzulassen_monoton (e : Ausgang) : Monoton (fun w => aenderungZuzulassen
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
   rcases h with h | h <;> subst h <;> (try cases y) <;> cases e <;>
     simp [aenderungZuzulassen, Ausgang.ausWertung]
+
+/-- Auch im ersten Argument ist die Funktion monoton: Wird die offene Befugnis nach Abs 3 entschieden, ändert sich kein entschiedener Ausgang (zuvor ergab die offene Befugnis `nichtGeregelt`, das Offen verschwand). -/
+theorem zuzulassen_monoton_befugnis (w : Wertung) : Monoton (fun e : Ausgang => aenderungZuzulassen e w) := by
+  intro x y h
+  have h : x = Ausgang.offen ∨ x = y := h
+  show _ = Ausgang.offen ∨ _ = _
+  rcases h with h | h <;> subst h <;> cases w <;> (try cases x) <;> (try cases y) <;> simp [aenderungZuzulassen, Ausgang.ausWertung]
 
 theorem klagsaenderung_beispiele :
     istKlagsaenderung .angabenOderBeweise .nein = .nein ∧ istKlagsaenderung .beschraenkung .nein = .nein ∧

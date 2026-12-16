@@ -65,7 +65,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 ## Befunde
 
-* **Pflicht und Zahl (`pflicht_beispiele`, `anzahl_protokolle_beispiele`, `urteilsvermerk_beispiele`):** Jede mündliche Verhandlung hat ein Protokoll, bei mehreren Tagsatzungen eines je Tagsatzung; beim Urteilsvermerk-Versäumungsurteil ersetzt dieser das Protokoll, und der Kläger kann Widerspruch einlegen.
+* **Pflicht und Zahl (`pflicht_beispiele`, `anzahl_protokolle_beispiele`):** Jede mündliche Verhandlung hat ein Protokoll, bei mehreren Tagsatzungen eines je Tagsatzung; beim Urteilsvermerk-Versäumungsurteil ersetzt dieser das Protokoll, und der Kläger kann Widerspruch einlegen.
 * **Zustellung (`ausfertigung_beispiele`):** Die Ausfertigung ist den Parteien von Amts wegen zuzustellen, ausgenommen bei Entfall der Übertragung nach § 209 Abs 5.
 * **Mindestinhalt (`mindestinhalt_beispiele`, `mindestinhalt_gdw`, `schriftfuehrer_nur_wenn_zugezogen`, `oeffentlichkeit_nur_vor_erkennendem_gericht`):** Fehlende Angaben werden einzeln ausgewiesen; die Namen von Schriftführer und Dolmetscher nur, wenn sie zugezogen werden, die Angabe der Öffentlichkeit nur bei Verhandlung vor dem erkennenden Gericht.
 * **Darstellung (`aufzunehmen_beispiele`, `abweichung_beispiele`, `anlage_beispiele`):** Erklärungen und Anträge nur, soweit sie erheblich sind (Wertung); Vorbringen, Erörterung, Beweisaufnahmen und verkündete Entscheidungen jedenfalls; bei vorliegenden Schriftsätzen die erheblichen Abweichungen; bei Anlagen nur die Tatsache.

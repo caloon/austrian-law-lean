@@ -74,8 +74,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * **„in die Klage auch auf die erforderlichen Angaben“ (Abs 2 Satz 1):** Der RIS-Text enthält ein „auch auf“ vor „die erforderlichen Angaben“, das den Satz sprachlich bricht; das Modell liest ihn als Pflicht zur Angabe des Streitwerts (`wertangabeErforderlich`).
 * **„Vorsitzende des Senates“ (§ 230 Abs 1 Satz 1):** Ob die Bestimmung auch dem Einzelrichter den Auftrag erlaubt, sagt der Text nicht; das Modell regelt nur den Auftrag nach dem Wortlaut (`beantwortungsAuftrag`).
 * **„Nicht anfechtbar“ (§ 230 Abs 1 Satz 3) und die Rechtsprechung:** Der Wortlaut schließt jedes Rechtsmittel gegen den Beschluss aus; OGH RS0039200 und RS0039183 schließen es für den Beklagten bei der Einleitung nach Zurückweisung aus. Das Modell behandelt beide Beschlüsse gleich (`rechtsmittelGegenBeschluss`).
-* **Die Verfügung „im Sinne des § 6“ (§ 230 Abs 2):** Welche Verfügung der Senat dabei treffen kann, regelt § 6 (nicht im Paket); das Modell nennt sie nicht.
-* **Der absolute Rechtsmittelausschluss (§ 230a Satz 2) und OGH RS0039091:** Der Text schließt jedes Rechtsmittel gegen den Überweisungsbeschluss aus (außer Kosten); der OGH lässt es zu, wenn der Beschluss dem Zweck des Ausschlusses derart widerspricht, dass er nicht mehr erfüllt wird. Das Modell bildet beide Lesarten mit der Wertung `zweckVereitelt` ab (`rechtsmittelGegenUeberweisung`), ohne zu entscheiden, wann sie vorliegt.
+* **Die Alternativen des § 230 Abs 2:** Der Senat kann die Beantwortung auftragen, eine Verfügung im Sinne des § 6 erlassen, die Klage zur Verbesserung zurückstellen oder sie zurückweisen. Welche Verfügung nach § 6 möglich ist, regelt § 6 (nicht im Paket); das Modell nennt sie nicht. OGH RS0079246 sagt nur, die Zurückweisung a limine „kann nur dann“ bei fehlenden Prozessvoraussetzungen oder Prozesshindernissen erfolgen; sie ist damit möglich, nicht zwingend (`erledigungNachVorpruefung`: `zurueckweisungMoeglich`). Zwingend ist nach dem Rechtssatz nur das Urteil über die Begründetheit.
+* **Der absolute Rechtsmittelausschluss (§ 230a Satz 2) und OGH RS0039091:** Der Text schließt jedes Rechtsmittel gegen den Überweisungsbeschluss aus (außer Kosten); der OGH lässt es zu, wenn der Beschluss dem Zweck des Ausschlusses derart widerspricht, dass er nicht mehr erfüllt wird. Das Modell bildet beide Lesarten mit der Wertung „Zweck vereitelt“ ab (`rechtsmittelGegenUeberweisung`), ohne zu entscheiden, wann sie vorliegt.
 * **Streitanhängigkeit als Prozesshindernis von Amts wegen (§ 230 Abs 3) und der Beginn der Streitanhängigkeit:** Die Vorprüfung (§ 230 Abs 2) liegt vor der Zustellung der Klage, mit der die Streitanhängigkeit beginnt (§ 232 Abs 1); wie die amtswegige Wahrnehmung davor zu denken ist, sagt der Text nicht.
 * **Der zeitgleiche Ansatz in der Rechtsprechung RS0039046:** Der Rechtssatz nennt § 229 als Grundlage einer Verfügung über die Zurückweisung vorbereitender Schriftsätze; der heutige § 229 regelt Beweisanträge in der Klage. Das Modell übernimmt den Rechtssatz nicht; ob der Verweis auf einer älteren Fassung beruht, ist nicht geprüft.
 
@@ -85,9 +85,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * **Last und Nachholung (`behauptungslast_beispiele`, `nachtragbar_beispiele`):** Die anspruchsbegründenden Tatsachen behauptet der Kläger, alle anspruchshindernden, -vernichtenden und -hemmenden der Beklagte (OGH RS0106638); im Revisionsverfahren lässt sich eine Unterlassung nicht nachholen (OGH RS0037612).
 * **Anspruchshäufung (`klagenhaeufung_beispiele`, `verbindung_beispiele`):** Mehrere Ansprüche gegen denselben Beklagten in einer Klage nur bei Zuständigkeit und gleicher Verfahrensart; bei Verbindung nach Abs 2 entscheidet der höhere Betrag oder der Senat.
 * **Feststellungsklage (`feststellung_beispiele`, `feststellung_monoton`):** Rechtsverhältnisse, Rechte und einzelne Folgen sowie die Echtheit oder Unechtheit einer Urkunde sind feststellbar, bloße Tatsachen und rechtliche Qualifikationen nicht; das rechtliche Interesse ist eine Wertung.
-* **Beweisanträge in der Klage (`antrag_beispiele`, `stattgabe_beispiele`):** Anträge nach Z 1 bis 3 sind stellbar, wenn die Gegenstände genau bezeichnet oder die Zeugen namhaft gemacht sind; dem Antrag nach Z 2 ist nur stattzugeben, wenn sich die Partei die Stücke nicht selbst verschaffen kann oder die Ausfolgung ungerechtfertigt verweigert wurde.
+* **Beweisanträge in der Klage (`antrag_beispiele`, `antrag_monoton_z1`, `antrag_monoton_z2`, `stattgabe_beispiele`):** Anträge nach Z 1 bis 3 sind stellbar, wenn die Gegenstände genau bezeichnet oder die Zeugen namhaft gemacht sind und das Merkmal der Ziffer vorliegt (Besitz des Beklagten, Verwahrung bei Behörde oder Notar, Bewahrheitung von Behauptungen der Klage); fehlt das Merkmal, regelt Abs 1 nichts, und ob die Beweisführung die Stücke nötig scheinen lässt, ist eine Wertung; dem Antrag nach Z 2 ist nur stattzugeben, wenn sich die Partei die Stücke nicht selbst verschaffen kann oder die Ausfolgung ungerechtfertigt verweigert wurde.
 * **Auftrag und Frist (`auftrag_beispiele`, `beantwortungsfrist_beispiele`, `beantwortungsfrist_wochenende`):** Die Beantwortung trägt der Vorsitzende auf, wenn kein Zahlungsbefehl zu erlassen ist; die Frist beträgt vier Wochen (28 Tage nach `gerichtlicheFristEnde`).
-* **Vorprüfung (`senat_einholen_beispiele`, `erledigung_beispiele`, `von_amts_wegen_beispiele`, `heilung_nur_inlandsgerichtsbarkeit`):** Bei einem der genannten Mängel ist die Senatsentscheidung einzuholen; fehlende Prozessvoraussetzungen führen zum Beschluss, mangelnde Sachlegitimation und Schlüssigkeit zum Urteil; die Hindernisse des Abs 3 sind von Amts wegen zu berücksichtigen, die Inlandsgerichtsbarkeit nur, wenn sie nicht geheilt ist.
+* **Vorprüfung (`senat_einholen_beispiele`, `erledigung_beispiele`, `von_amts_wegen_beispiele`, `heilung_nur_inlandsgerichtsbarkeit`):** Bei einem der genannten Mängel ist die Senatsentscheidung einzuholen; bei fehlenden Prozessvoraussetzungen oder Prozesshindernissen ist die Zurückweisung mit Beschluss möglich (neben Beantwortungsauftrag, Verfügung nach § 6 und Verbesserung), bei mangelnder Sachlegitimation und Schlüssigkeit ist mit Urteil zu entscheiden; die Hindernisse des Abs 3 sind von Amts wegen zu berücksichtigen, die Inlandsgerichtsbarkeit nur, wenn sie nicht geheilt ist.
 * **Überweisung (`ueberweisung_beispiele`, `ueberweisung_monoton`, `ueberweisungsfrist_beispiele`, `rechtsmittel_ueberweisung_beispiele`, `rechtsmittel_ueberweisung_monoton`, `anhaengigkeit_beispiele`, `unzustaendigkeit_beispiele`, `einrede_grund_unerheblich`):** Die Überweisung ist bei rechtzeitigem Antrag binnen 14 Tagen ohne frühere Gelegenheit zu verfügen, wenn das andere Gericht nicht offenbar unzuständig ist; kein Rechtsmittel (außer Kosten); die Gerichtsanhängigkeit bleibt; das Zielgericht kann den Mangel nur auf rechtzeitige Einrede wahrnehmen, gleich auf welchen Grund sie gestützt ist (OGH RS0039113).
 
 **Annahmen:**
@@ -99,6 +99,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Mutationstest
 
 `tools/mutiere.py`: 84 Mutanten, 83 gültig, 81 getötet, 2 überlebt, 1 ungültig. Sätze ohne brechenden Mutanten (5 von 29): `nachtragbar_beispiele` (Handmutanten von `anspruchsbegruendendeTatsachenNachtragbar` brechen ihn), `feststellung_monoton`, `rechtsmittel_ueberweisung_monoton` (allgemeine Monotoniesätze), `heilung_nur_inlandsgerichtsbarkeit`, `einrede_grund_unerheblich` (Aussagesätze über ignorierte Parameter). Die zwei Überlebenden vertauschen in `beantwortungsfristEnde` und `ueberweisungsantragFristende` die Argumente `zustellung` und `tage` von `gerichtlicheFristEnde`; die Addition ist kommutativ, die Mutanten sind gleichwertig. Der Mutant `14` zu `13` in `ueberweisungsantragFristende` überlebte zunächst (Montag und Sonntag ergeben beide den 28. 12.); `ueberweisungsfrist_beispiele` enthält jetzt einen Dienstag. Definitionen ohne Killer: keine. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von Sätzen des Moduls gebrochen: `anspruchsbegruendendeTatsachenNachtragbar` (`nachtragbar_beispiele`), `rechtsmittelGegenBeschluss` (`auftrag_beispiele`).
+
+**Nachtrag nach dem Review:** `antragInDerKlage` (jetzt mit `Antragsfall`), `erledigungNachVorpruefung` (`Erledigung` neu gefasst) und `ueberweisungPflicht` neu mutiert (`--def`, 19 Mutanten, 18 gültig, 18 getötet, 0 überlebt, 1 ungültig); `antrag_monoton_z1` und `antrag_monoton_z2` sind allgemeine Monotoniesätze ohne brechenden Mutanten. Der Handmutant `zustellung ≤ antrag` zu `zustellung < antrag` in `ueberweisungPflicht` bricht jetzt `ueberweisung_beispiele` (Beispiel mit Antrag am Tag der Zustellung).
 
 ## Nicht modelliert
 
@@ -274,16 +276,34 @@ inductive Antragsart where
   | zeugen
   deriving DecidableEq, Repr
 
-/-- Kann der Antrag schon in der Klage gestellt werden? Ja (`besteht`), wenn die Gegenstände genau bezeichnet sind (Z 1 und Z 2) beziehungsweise die Zeugen namhaft gemacht sind (Z 3), sonst nicht (`ausgeschlossen`).
+/-- Der Antrag nach Abs 1 mit den Merkmalen seiner Ziffer. Jede Ziffer hat eigene Merkmale:
+    Z 1 verlangt genau bezeichnete, im Besitze des Beklagten befindliche Stücke, die dem Kläger zu einer Beweisführung nötig scheinen;
+    Z 2 genau bezeichnete, bei einer öffentlichen Behörde oder einem Notar verwahrte Stücke, die für eine Beweisführung voraussichtlich nötig sind;
+    Z 3 namhaft gemachte Zeugen zur Bewahrheitung tatsächlicher Behauptungen in der Klage. -/
+inductive Antragsfall where
+  /-- Z 1: `genauBezeichnet`, `imBesitzDesBeklagten` und `beweisfuehrungNoetigScheinend` (Wertung: dem Kläger nötig scheinend). -/
+  | beimBeklagten (genauBezeichnet imBesitzDesBeklagten : Bool) (beweisfuehrungNoetigScheinend : Wertung)
+  /-- Z 2: `genauBezeichnet`, `verwahrtBeiBehoerdeOderNotar` und `voraussichtlichNoetig` (Wertung). -/
+  | beiBehoerdeOderNotar (genauBezeichnet verwahrtBeiBehoerdeOderNotar : Bool) (voraussichtlichNoetig : Wertung)
+  /-- Z 3: `namhaftGemacht` und `zurBewahrheitungBehauptungenDerKlage`. -/
+  | zeugen (namhaftGemacht zurBewahrheitungBehauptungenDerKlage : Bool)
+  deriving DecidableEq, Repr
+
+/-- Kann der Antrag schon in der Klage gestellt werden? Die Stücke sind genau zu bezeichnen (Z 1, Z 2) beziehungsweise die Zeugen namhaft zu machen (Z 3); fehlt das, ist der Antrag so nicht gestellt (`ausgeschlossen`).
+    Fehlt das Merkmal der Ziffer (Besitz des Beklagten, Verwahrung bei Behörde oder Notar, Bewahrheitung von Behauptungen der Klage), ist es ein anderer Antrag und Abs 1 sagt dazu nichts (`nichtGeregelt`; kein Umkehrschluss).
+    Sind die Merkmale erfüllt, hängt es bei Z 1 und Z 2 von der Wertung ab, ob die Beweisführung die Stücke nötig scheinen lässt beziehungsweise voraussichtlich nötig macht (`befugnis`: ja `besteht`, nein `ausgeschlossen`, offen `offen`); bei Z 3 `besteht` es.
+    Feststehende Mängel schlagen die offene Wertung.
     * @key p229/abs1/satz1
     * @key p229/abs1/z1
     * @key p229/abs1/z2
     * @key p229/abs1/z3 -/
-def antragInDerKlage (art : Antragsart) (gegenstandBezeichnetOderZeugeNamhaft : Bool) : Ausgang :=
-  match art with
-  | .beimBeklagten => if gegenstandBezeichnetOderZeugeNamhaft then .besteht else .ausgeschlossen
-  | .beiBehoerdeOderNotar => if gegenstandBezeichnetOderZeugeNamhaft then .besteht else .ausgeschlossen
-  | .zeugen => if gegenstandBezeichnetOderZeugeNamhaft then .besteht else .ausgeschlossen
+def antragInDerKlage : Antragsfall → Ausgang
+  | .beimBeklagten genau besitz noetig =>
+    if !genau then .ausgeschlossen else if !besitz then .nichtGeregelt else befugnis noetig
+  | .beiBehoerdeOderNotar genau verwahrt noetig =>
+    if !genau then .ausgeschlossen else if !verwahrt then .nichtGeregelt else befugnis noetig
+  | .zeugen namhaft bewahrheitung =>
+    if !namhaft then .ausgeschlossen else if !bewahrheitung then .nichtGeregelt else .besteht
 
 /-- Ist dem Antrag stattzugeben? Dem Antrag nach Z 2 nur, wenn sich die Partei die Stücke ohne Mitwirkung des Gerichts nicht verschaffen kann oder die Ausfolgung ungerechtfertigt verweigert wurde (sonst `ausgeschlossen`); für Z 1 und Z 3 regelt Abs 2 nichts (`nichtGeregelt`).
     * @key p229/abs2/satz1 -/
@@ -350,21 +370,23 @@ inductive Klagefehler where
   | unschluessig
   deriving DecidableEq, Repr
 
-/-- Die Form der Erledigung. -/
+/-- Die Form der Erledigung nach der Vorprüfung. -/
 inductive Erledigung where
-  /-- Zurückweisung der Klage mit Beschluss. -/
-  | zurueckweisungMitBeschluss
-  /-- Abweisung der Klage mit Urteil. -/
-  | abweisungMitUrteil
+  /-- Die Zurückweisung der Klage mit Beschluss ist möglich. Sie ist nicht zwingend: Nach § 230 Abs 2 kann der Senat auch die Beantwortung auftragen, eine Verfügung im Sinne des § 6 erlassen oder die Klage zur Verbesserung zurückstellen. -/
+  | zurueckweisungMoeglich
+  /-- Eine Zurückweisung der Klage a limine kommt nicht in Betracht; über die Begründetheit ist mit Urteil zu entscheiden. -/
+  | entscheidungMitUrteil
   deriving DecidableEq, Repr
 
-/-- Wie ist die Klage nach dem Fehler zu erledigen? Fehlende Prozessvoraussetzungen und Prozesshindernisse führen zur Zurückweisung mit Beschluss (a limine nach der Vorprüfung); fehlende Sachlegitimation und Unschlüssigkeit sind keine Frage der Zulässigkeit, sondern der Begründetheit: Abweisung mit Urteil (OGH RS0079246).
+/-- Wie kann die Klage nach dem Fehler erledigt werden? Die Zurückweisung a limine mit Beschluss nach der Vorprüfung „kann nur dann erfolgen“, wenn nicht alle Prozessvoraussetzungen gegeben sind oder Prozesshindernisse vorliegen (OGH RS0079246): Dann ist sie möglich (`zurueckweisungMoeglich`), aber nicht zwingend,
+    denn § 230 Abs 2 nennt als Alternativen den Auftrag zur Beantwortung, die Verfügung im Sinne des § 6 und die Zurückstellung zur Verbesserung; welche davon der Senat wählt, entscheidet der Rechtssatz nicht.
+    Fehlende Sachlegitimation und Unschlüssigkeit betreffen die Begründetheit: Darüber „ist hingegen mit Urteil zu entscheiden“ (`entscheidungMitUrteil`; die Einordnung von Sachlegitimation und Schlüssigkeit als Frage der Begründetheit ist die Lesart des Modells), eine Zurückweisung mit Beschluss scheidet aus (OGH RS0079246).
     * @key p230/abs2 -/
 def erledigungNachVorpruefung : Klagefehler → Erledigung
-  | .prozessvoraussetzungFehlt => .zurueckweisungMitBeschluss
-  | .prozesshindernis => .zurueckweisungMitBeschluss
-  | .sachlegitimationFehlt => .abweisungMitUrteil
-  | .unschluessig => .abweisungMitUrteil
+  | .prozessvoraussetzungFehlt => .zurueckweisungMoeglich
+  | .prozesshindernis => .zurueckweisungMoeglich
+  | .sachlegitimationFehlt => .entscheidungMitUrteil
+  | .unschluessig => .entscheidungMitUrteil
 
 /-- Die Hindernisse des Abs 3. -/
 inductive Hindernis where
@@ -492,9 +514,25 @@ theorem feststellung_monoton (g : Feststellungsgegenstand) : Monoton (fun w => f
     simp [feststellungsklage, feststellungsfaehig, befugnis]
 
 theorem antrag_beispiele :
-    antragInDerKlage .beimBeklagten true = .besteht ∧ antragInDerKlage .beimBeklagten false = .ausgeschlossen ∧
-    antragInDerKlage .beiBehoerdeOderNotar true = .besteht ∧ antragInDerKlage .zeugen true = .besteht ∧ antragInDerKlage .zeugen false = .ausgeschlossen := by
+    antragInDerKlage (.beimBeklagten true true .ja) = .besteht ∧ antragInDerKlage (.beimBeklagten false true .ja) = .ausgeschlossen ∧
+    antragInDerKlage (.beimBeklagten true false .ja) = .nichtGeregelt ∧ antragInDerKlage (.beimBeklagten true true .nein) = .ausgeschlossen ∧
+    antragInDerKlage (.beimBeklagten true true .offen) = .offen ∧ antragInDerKlage (.beimBeklagten false false .offen) = .ausgeschlossen ∧
+    antragInDerKlage (.beiBehoerdeOderNotar true true .ja) = .besteht ∧ antragInDerKlage (.beiBehoerdeOderNotar false true .ja) = .ausgeschlossen ∧
+    antragInDerKlage (.beiBehoerdeOderNotar true false .ja) = .nichtGeregelt ∧ antragInDerKlage (.beiBehoerdeOderNotar true true .nein) = .ausgeschlossen ∧
+    antragInDerKlage (.beiBehoerdeOderNotar true true .offen) = .offen ∧
+    antragInDerKlage (.zeugen true true) = .besteht ∧ antragInDerKlage (.zeugen false true) = .ausgeschlossen ∧
+    antragInDerKlage (.zeugen true false) = .nichtGeregelt ∧ antragInDerKlage (.zeugen false false) = .ausgeschlossen := by
   decide
+
+theorem antrag_monoton_z1 (g b : Bool) : Monoton (fun w => antragInDerKlage (.beimBeklagten g b w)) := by
+  intro x y h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  rcases h with h | h <;> subst h <;> cases g <;> cases b <;> (try cases y) <;> simp [antragInDerKlage, befugnis]
+
+theorem antrag_monoton_z2 (g b : Bool) : Monoton (fun w => antragInDerKlage (.beiBehoerdeOderNotar g b w)) := by
+  intro x y h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  rcases h with h | h <;> subst h <;> cases g <;> cases b <;> (try cases y) <;> simp [antragInDerKlage, befugnis]
 
 theorem stattgabe_beispiele :
     antragStattzugeben .beiBehoerdeOderNotar false false = .besteht ∧ antragStattzugeben .beiBehoerdeOderNotar true true = .besteht ∧
@@ -526,8 +564,8 @@ theorem senat_einholen_beispiele :
   decide
 
 theorem erledigung_beispiele :
-    erledigungNachVorpruefung .prozessvoraussetzungFehlt = .zurueckweisungMitBeschluss ∧ erledigungNachVorpruefung .prozesshindernis = .zurueckweisungMitBeschluss ∧
-    erledigungNachVorpruefung .sachlegitimationFehlt = .abweisungMitUrteil ∧ erledigungNachVorpruefung .unschluessig = .abweisungMitUrteil := by
+    erledigungNachVorpruefung .prozessvoraussetzungFehlt = .zurueckweisungMoeglich ∧ erledigungNachVorpruefung .prozesshindernis = .zurueckweisungMoeglich ∧
+    erledigungNachVorpruefung .sachlegitimationFehlt = .entscheidungMitUrteil ∧ erledigungNachVorpruefung .unschluessig = .entscheidungMitUrteil := by
   decide
 
 theorem von_amts_wegen_beispiele :
@@ -550,7 +588,8 @@ theorem ueberweisung_beispiele :
     ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 20) false false .nein = .nichtGeregelt ∧
     ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 29) true false .nein = .nichtGeregelt ∧
     ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 28) true false .nein = .besteht ∧
-    ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 13) true false .nein = .nichtGeregelt := by
+    ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 13) true false .nein = .nichtGeregelt ∧
+    ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 14) true false .nein = .besteht := by
   decide +kernel
 
 theorem ueberweisung_monoton (k : Fristkalender) (z a : Tag) (u g : Bool) :

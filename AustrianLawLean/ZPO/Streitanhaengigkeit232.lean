@@ -26,7 +26,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * § 232, OGH **RS0039482** (`ECLI:AT:OGH0002:1978:RS0039482`, 7Ob23/78; 4Ob527/78; 3Ob9/81; 4Ob374/83 (4Ob375/83); 2022-03-29): »Das Prozeßhindernis der Streitanhängigkeit beginnt mit der Zustellung der Klage an den Beklagten und endet erst mit der (rechtskräftigen) Beendigung des Rechtsstreites, mag diese durch Sachurteil, Zurückweisung der Klage oder aus einem anderen formellen Grund erfolgen.« Einordnung: Beginn mit der Zustellung der Klage, Ende erst mit der rechtskräftigen Beendigung des Rechtsstreits; modelliert in `streitanhaengigkeit`.
 * § 230, OGH **RS0132837** (`ECLI:AT:OGH0002:2019:RS0132837`, 18OCg6/19k; 2019-09-23): »Streitanhängigkeit tritt erst mit der durch die vom Gericht nach Abschluss des Vorprüfungsverfahrens verfügten Zustellung der Klage ein.« Einordnung: Die Streitanhängigkeit tritt erst mit der nach der Vorprüfung verfügten Zustellung der Klage ein; modelliert in `streitanhaengigkeit` (Eingabe `zugestellt`).
 * § 232, OGH **RS0050070** (`ECLI:AT:OGH0002:1995:RS0050070`, 4Ob532/95; 8Ob86/97y; 4Ob163/21f; 2022-03-29): »Die Wirkungen der Streitanhängigkeit treten in allen Fällen der Klageänderung nach Klagezustellung jedenfalls mit dem Vortrag in der mündlichen Verhandlung ein.« Einordnung: Bei Klageänderung nach Klagezustellung treten die Wirkungen jedenfalls mit dem Vortrag in der mündlichen Verhandlung ein; modelliert in `neuerAnspruchStreitanhaengig` (`schriftsatz_unerheblich`).
-* § 232, OGH **RS0005087** (`ECLI:AT:OGH0002:1957:RS0005087`, 7Ob146/57; 2Ob100/24f; 2024-06-25): »Wird während eines Feststellungsprozesses das Klagebegehren in der mündlichen Streitverhandlung auch auf Leistung ausgedeht, diese Ausdehnung vom Prozeßrichter aber nicht zugelassen, weil das Leistungsbegehren neben dem Feststellungsbegehren nicht zulässig sei, dann wird hiedurch die gemäß § 232 Abs 2 ZPO begründete Streitanhängigkeit des Leistungsbegehrens nicht beendet, solange der Zurückweisungsbeschluß nicht rechtskräftig geworden ist. Bis zu diesem Zeitpunkt ist zur Bewilligung einer einstweiligen Verfügung der Prozeßrichter zuständig.« Einordnung: Die Streitanhängigkeit des Leistungsbegehrens nach § 232 Abs 2 endet nicht schon mit der Nichtzulassung der Ausdehnung, solange der Zurückweisungsbeschluss nicht rechtskräftig ist; berücksichtigt in `streitanhaengigkeit` (Eingabe `rechtskraeftigBeendet`).
+* § 232, OGH **RS0005087** (`ECLI:AT:OGH0002:1957:RS0005087`, 7Ob146/57; 2Ob100/24f; 2024-06-25): »Wird während eines Feststellungsprozesses das Klagebegehren in der mündlichen Streitverhandlung auch auf Leistung ausgedeht, diese Ausdehnung vom Prozeßrichter aber nicht zugelassen, weil das Leistungsbegehren neben dem Feststellungsbegehren nicht zulässig sei, dann wird hiedurch die gemäß § 232 Abs 2 ZPO begründete Streitanhängigkeit des Leistungsbegehrens nicht beendet, solange der Zurückweisungsbeschluß nicht rechtskräftig geworden ist. Bis zu diesem Zeitpunkt ist zur Bewilligung einer einstweiligen Verfügung der Prozeßrichter zuständig.« Einordnung: Die Streitanhängigkeit des Leistungsbegehrens nach § 232 Abs 2 endet nicht schon mit der Nichtzulassung der Ausdehnung, solange der Zurückweisungsbeschluss nicht rechtskräftig ist; berücksichtigt in `streitanhaengigkeit` (Eingabe „rechtskräftig beendet“).
 * § 232, OGH **RS0123716** (`ECLI:AT:OGH0002:2008:RS0123716`, 8Ob18/08t; 9Ob50/21z; 3Ob71/26a; 2026-06-23): »Die Frage, ob und wann Rechtshängigkeit im Ausland eingetreten ist, ist grundsätzlich nach der ausländischen lex fori zu beantworten. Das gilt uneingeschränkt jedenfalls dann, wenn die nach der ausländischen lex fori (hier: Serbien) bereits mit Einbringung Rechtshängigkeit bewirkende Klage auch zeitlich vor der inländischen Klage eingebracht wurde.« Einordnung: Ob und wann Rechtshängigkeit im Ausland eingetreten ist, richtet sich grundsätzlich nach der ausländischen lex fori; modelliert in `erstesVerfahrenZaehlt`.
 * § 233, OGH **RS0120264** (`ECLI:AT:OGH0002:2005:RS0120264`, 8Ob82/05z; 8Ob18/08t; 6Ob96/11b; 8Ob116/11h; 2026-06-23): »Außerhalb des Anwendungsbereiches eigenständiger Regeln der internationalen Rechtshängigkeit (zB Art 19 EuGVVO II)- sind im inländischen Zivilprozess die Regeln über die Rechtshängigkeit (Streitanhängigkeit) im Hinblick auf das ausländische Verfahren dann anzuwenden, wenn das zu erwartende ausländische Urteil im Inland anerkennungsfähig wäre. Ein anhängiges ausländisches Verfahren stellt daher nur dann ein Prozesshindernis dar, wenn die ausländische Entscheidung in Österreich anerkannt und vollstreckt werden kann. (Hier: Aufteilungsverfahren nach §§ 81ff EheG).« Einordnung: Ein ausländisches Verfahren ist Prozesshindernis nur, wenn das zu erwartende Urteil im Inland anerkennungsfähig wäre; modelliert in `erstesVerfahrenZaehlt`.
 * § 233, OGH **RS0039347** (`ECLI:AT:OGH0002:1975:RS0039347`, 1Ob217/75; 8Ob565/76; 4Ob334/79; 3Ob85/79; 2026-05-20): »Der gleiche Streitgegenstand liegt nur vor, wenn der in der neuen Klage geltend gemachte prozessuale Anspruch sowohl hinsichtlich des Begehrens als auch des rechtserzeugenden Sachverhaltes, also des Klagsgrundes, ident ist mit jenem des Vorprozesses.« Einordnung: Gleicher Streitgegenstand nur bei Identität von Begehren und rechtserzeugendem Sachverhalt; modelliert in `anspruchIdentisch`.
@@ -54,7 +54,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 **Wortlautfragen:**
 
 * **Der Tag der Veräußerung (§ 234 Satz 1):** Ob eine Veräußerung am Tag der Zustellung der Klage vor oder nach der Streitanhängigkeit liegt, sagt der Text nicht; das Modell lässt es offen (`veraeusserungNachStreitanhaengigkeit`: `Wertung.offen`).
-* **Der Tag der Beendigung (§ 232 und OGH RS0039482):** Die Streitanhängigkeit »endet erst mit der (rechtskräftigen) Beendigung des Rechtsstreites«; ob der Tag der Rechtskraft selbst noch dazu zählt, sagen weder Text noch Rechtssatz; das Modell fragt nur, ob sie beendet ist (`rechtskraeftigBeendet`).
+* **Der Tag der Beendigung (§ 232 und OGH RS0039482):** Die Streitanhängigkeit »endet erst mit der (rechtskräftigen) Beendigung des Rechtsstreites«; ob der Tag der Rechtskraft selbst noch dazu zählt, sagen weder Text noch Rechtssatz; das Modell fragt nur, ob sie rechtskräftig beendet ist (Eingabe von `streitanhaengigkeit`).
 * **Zustellung der Klage und Einbringung (§ 232 Abs 1 Satz 1 und 2):** Für die Streitanhängigkeit zählt die Zustellung, für die Wahrung und Unterbrechung von Fristen genügt die Überreichung bei Gericht; beides gilt nebeneinander (`streitanhaengigkeit` und `fristwahrungDurchUeberreichung`).
 * **„Rechtshängigkeit“ im Ausland (§ 233):** Der Text nennt nur die inländische Streitanhängigkeit; das ausländische Verfahren beachten die Gerichte nach OGH RS0120264 nur bei Anerkennungsfähigkeit (Wertung, `erstesVerfahrenZaehlt`). Für Regelungen nach der EuGVVO II (Art 19) gilt das Modell nicht.
 * **Gegenteiliges Begehren (§ 233 Abs 1 Satz 2):** Der Text nennt Klagen „wegen des nämlichen Anspruches“; OGH RS0109015 und RS0123717 erfassen auch das begriffliche Gegenteil und gegenteilige Parteirollen. Das Modell zählt diese als identisch (`anspruchIdentisch`), ohne zu entscheiden, wo die Grenze liegt.
@@ -69,11 +69,15 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 **Annahmen:**
 
 * Kodierung „Norm schweigt“ wie in `VerhandlungsSchluss193`: `Ausgang.nichtGeregelt`; „kann nur, wenn“ ist eine notwendige Bedingung, „hat die Wirkung“ ist hinreichend (`Ausgang.ausWertung`).
+* „Nicht berechtigt, ohne Zustimmung“ (§ 234 Satz 2, `eintrittErwerber`) ist wie „darf erst, wenn“ eine notwendige Bedingung: Ohne Zustimmung ausgeschlossen, mit Zustimmung nicht geregelt (nicht `besteht`).
+* In `rechtskraftWirktAufNachfolger` ist die Bedingung, dass die Rechtsnachfolge nach der Streitanhängigkeit eintritt, ein Zusatz des Modells: Sie steht weder in OGH RS0111150 noch in RS0111151 (dort nur: kein Anspruchswechsel), ist aber nach § 234 (Veräußerung während des Prozesses) plausibel; ohne sie regelt das Modell nichts (`nichtGeregelt`).
 * Tage sind `Tag = Nat` (`AVG.Fristen`); die Fristberechnung selbst kommt aus dem Modul zur Klage.
 
 ## Mutationstest
 
 `tools/mutiere.py`: 54 Mutanten, 54 gültig, 54 getötet, 0 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (9 von 24): `zurueckweisung_monoton`, `auslandsverfahren_monoton`, `veraeusserung_wertung_monoton` (allgemeine Monotoniesätze), `schriftsatz_unerheblich`, `zurueckweisung_ohne_antrag`, `inland_ohne_anerkennung`, `veraeusserung_art_unerheblich` (Aussagesätze über ignorierte Parameter, `rfl`), `massgebender_tag` und `verfahrensart_beispiele` (Handmutanten brechen sie). Zunächst überlebte die Negation in `veraeusserungErfasst`; `veraeusserung_erfasst_beispiele` bindet sie jetzt. Definitionen ohne Killer: keine. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert und von Sätzen des Moduls gebrochen: `massgebenderTagLiegenschaft` (`massgebender_tag`), `prozessLaeuftUnveraendert` (`veraeusserung_beispiele`), `paragraph234Anwendbar` (`verfahrensart_beispiele`).
+
+**Nachtrag nach dem Review:** `eintrittErwerber` (jetzt `nichtGeregelt` bei Zustimmung) und `rechtskraftWirktAufNachfolger` neu mutiert: 6 Mutanten, 6 gültig, 6 getötet, 0 überlebt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -172,10 +176,11 @@ def veraeusserungErfasst (_entgeltlich _freiwillig uebertragung : Bool) : Bool :
     * @key p234/t1/satz1 -/
 def prozessLaeuftUnveraendert (nachStreitanhaengigkeit : Wertung) : Ausgang := Ausgang.ausWertung nachStreitanhaengigkeit
 
-/-- Ist der Erwerber berechtigt, als Hauptpartei in den Prozess einzutreten? Nur mit Zustimmung des Gegners (`besteht`), sonst nicht (`ausgeschlossen`).
+/-- Ist der Erwerber berechtigt, als Hauptpartei in den Prozess einzutreten? Der Text sagt „nicht berechtigt, ohne Zustimmung des Gegners“, nennt also nur eine notwendige Bedingung: Ohne Zustimmung ist er nicht berechtigt (`ausgeschlossen`);
+    mit Zustimmung sagt der Satz nicht, dass er berechtigt ist, und regelt Weiteres nicht (`nichtGeregelt`, nicht `besteht`).
     * @key p234/t1/satz2 -/
 def eintrittErwerber (zustimmungGegner : Bool) : Ausgang :=
-  if zustimmungGegner then .besteht else .ausgeschlossen
+  if zustimmungGegner then .nichtGeregelt else .ausgeschlossen
 
 /-- Die Entscheidungsgrundlagen, für die der maßgebende Zeitpunkt verschieden ist. -/
 inductive Entscheidungsgrundlage where
@@ -199,7 +204,8 @@ def massgebenderZeitpunkt : Entscheidungsgrundlage → Zeitpunktart
   | .passivlegitimation => .streitanhaengigkeit
   | .sonstige => .verhandlungsschluss
 
-/-- Wirkt die Rechtskraft für und gegen den Einzelrechtsnachfolger? Ja (`besteht`), wenn die Rechtsnachfolge nach der Streitanhängigkeit eintritt und den Anspruch nicht ändert (OGH RS0111150, RS0111151); sonst regelt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Wirkt die Rechtskraft für und gegen den Einzelrechtsnachfolger? Ja (`besteht`), wenn die Rechtsnachfolge den Anspruch nicht ändert (OGH RS0111150: die Erstreckung ist „eine Funktion des Rechtsübergangs an sich“; RS0111151: Voraussetzung ist, dass die Rechtsnachfolge nicht zugleich eine Anspruchsänderung bewirkte).
+    Die Bedingung, dass die Rechtsnachfolge nach der Streitanhängigkeit eintritt, steht in keinem der beiden Rechtssätze; sie ist ein **Zusatz des Modells**, weil § 234 die Veräußerung während des Prozesses regelt (siehe Annahmen). Sonst regelt der Rechtssatz nichts (`nichtGeregelt`).
     * @key p234/t1/satz1 -/
 def rechtskraftWirktAufNachfolger (rechtsnachfolgeNachStreitanhaengigkeit anspruchBleibtIdentisch : Bool) : Ausgang :=
   if rechtsnachfolgeNachStreitanhaengigkeit && anspruchBleibtIdentisch then .besteht else .nichtGeregelt
@@ -318,7 +324,7 @@ theorem veraeusserung_erfasst_beispiele :
 theorem veraeusserung_art_unerheblich (e f e' f' u : Bool) : veraeusserungErfasst e f u = veraeusserungErfasst e' f' u := rfl
 
 theorem erwerber_beispiele :
-    eintrittErwerber true = .besteht ∧ eintrittErwerber false = .ausgeschlossen := by
+    eintrittErwerber true = .nichtGeregelt ∧ eintrittErwerber false = .ausgeschlossen := by
   decide
 
 theorem zeitpunkt_beispiele :

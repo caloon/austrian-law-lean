@@ -59,7 +59,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlautfragen:**
 
-* **„Ein Monat“ in Abs 3 (Löschung des Tonträgers):** Der Wortlaut berechnet den Monat „seit Ablauf der Frist“; wie der Monat gerechnet wird (Beginn am Tag nach dem Fristende, Ende am entsprechenden Tag), sagt § 210 nicht. Das Modell führt die Eingabe `einMonatVerstrichen` und rechnet den Monat nicht.
+* **„Ein Monat“ in Abs 3 (Löschung des Tonträgers):** Der Wortlaut berechnet den Monat „seit Ablauf der Frist“; wie der Monat gerechnet wird (Beginn am Tag nach dem Fristende, Ende am entsprechenden Tag), sagt § 210 nicht. Das Modell führt die Eingabe „ein Monat verstrichen“ und rechnet den Monat nicht.
 * **„Ab Zustellung“ (Abs 2 Satz 1):** Der Tag der Zustellung zählt nicht mit; das Fristende folgt der Rechnung für gerichtliche Fristen (`widerspruchFristende`, § 125 und § 126 Abs 2); ob die Frist des Abs 2 eine gesetzliche Frist im Sinn des § 123 ist, nimmt das Modell an.
 * **Vollen Beweis und Gegenbeweis (§ 211 Abs 1):** Der Wortlaut sagt „vollen Beweis“, soweit nicht Widerspruch vorliegt; der Rechtssatz RS0037315 lässt auch bei unterlassenem Widerspruch den Gegenbeweis zu. Das Modell hält beides fest (`beweiskraft`, `gegenbeweisZulaessig`), ohne zu behaupten, dass „voller Beweis“ den Gegenbeweis ausschließt.
 * **Tonträger und Kurzschrift (Abs 3):** Satz 2 dehnt die Löschungsregel „sinngemäß“ auf das Kurzschriftprotokoll aus; das Modell gibt für beide dieselbe Antwort (`loeschungZulaessig`).
@@ -67,8 +67,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Befunde
 
 * **Hinweis und Berichtigung (`hinweis_beispiele`, `berichtigung_beispiele`, `vorlegen_beispiele`):** Die Partei hat spätestens am Ende der Tagsatzung auf Unrichtigkeiten hinzuweisen; die Vorlage des Protokolls ist auf Antrag geboten; die Richtigstellung hat zu geschehen, wenn sie dem Gericht notwendig scheint (Wertung); gegen den Willen einer Partei entscheidet das Gericht durch Beschluss.
-* **Widerspruch (`widerspruch_beispiele`, `frist_beispiele`, `frist_grenze`, `form_beispiele`, `anordnung_beispiele`):** Der Widerspruch gegen die Übertragung ist bis zum Ablauf von drei Tagen ab Zustellung möglich (Grenzfälle: letzter Tag, ein Tag danach, Verschiebung über das Wochenende); mündlich nur, wenn die Partei nicht durch einen Rechtsanwalt vertreten ist; der Anwalt kann zum schriftlichen Widerspruch angehalten werden.
-* **Löschung und Berichtigung (`loeschung_beispiele`, `loeschung_nie_waehrend_widerspruch`, `offenbar_beispiele`, `rechtsmittel_beispiele`):** Der Tonträger darf bis zum Ablauf eines Monats nach der Widerspruchsfrist, bei erhobenem Widerspruch bis zur Rechtskraft der Entscheidung nicht gelöscht werden; offenbare Unrichtigkeiten kann das Gericht jederzeit berichtigen; gegen Beschlüsse über die Protokollierung gibt es kein abgesondertes Rechtsmittel.
+* **Widerspruch (`frist_beispiele`, `frist_grenze`, `form_beispiele`, `anordnung_beispiele`):** Der Widerspruch gegen die Übertragung ist bis zum Ablauf von drei Tagen ab Zustellung möglich (Grenzfälle: letzter Tag, ein Tag danach, Verschiebung über das Wochenende); mündlich nur, wenn die Partei nicht durch einen Rechtsanwalt vertreten ist; der Anwalt kann zum schriftlichen Widerspruch angehalten werden.
+* **Löschung und Berichtigung (`loeschung_beispiele`, `loeschung_nie_waehrend_widerspruch`, `offenbar_beispiele`, `rechtsmittel_beispiele`):** Der Tonträger darf vor Ablauf eines Monats nach der Widerspruchsfrist, bei erhobenem Widerspruch vor der Rechtskraft der Entscheidung nicht gelöscht werden („darf erst gelöscht werden, wenn“: notwendige Bedingung); sind sie erfüllt, regelt Abs 3 die Löschung nicht weiter (`nichtGeregelt`); offenbare Unrichtigkeiten kann das Gericht jederzeit berichtigen; gegen Beschlüsse über die Protokollierung gibt es kein abgesondertes Rechtsmittel.
 * **Beweiskraft (`beweiskraft_beispiele`, `foermlichkeiten_beispiele`, `richterwechsel_beispiele`, `gegenbeweis_beispiele`):** Das ordnungsgemäß errichtete Protokoll liefert vollen Beweis, soweit nicht Widerspruch vorliegt; Förmlichkeiten werden nur durch das Protokoll bewiesen; ein Richterwechsel ändert nichts.
 * **Außerhalb der Verhandlung, Beachtung (`ausserhalb_beispiele`, `beachtung_beispiele`):** Die Regeln gelten auch für außerhalb einer Verhandlung aufgenommene Protokolle; der Inhalt der Protokolle samt Anlagen ist von Amts wegen zu beachten, wenn sie dem erkennenden Gericht vorliegen.
 
@@ -81,6 +81,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Mutationstest
 
 `tools/mutiere.py`: 48 Mutanten, 47 gültig, 46 getötet, 1 überlebt, 1 ungültig. Sätze ohne brechenden Mutanten (2 von 18): `richtigstellung_monoton` (allgemeiner Monotoniesatz) und `offenbar_beispiele` (ein Handmutant von `offenbareUnrichtigkeitBerichtigen` bricht ihn). Der Überlebende vertauscht in `widerspruchFristende` die Argumente `zustellung` und `tage` von `gerichtlicheFristEnde`; die Addition ist kommutativ, der Mutant gleichwertig. Definitionen ohne Killer: keine. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (der Wert wird durch `Wertung.offen` ersetzt) und von Sätzen des Moduls gebrochen: `richtigstellung` (`berichtigung_beispiele`), `offenbareUnrichtigkeitBerichtigen` (`offenbar_beispiele`).
+
+**Nachtrag nach dem Review:** `loeschungZulaessig` (jetzt `nichtGeregelt` bei erfüllter Bedingung) neu mutiert: 4 Mutanten, 4 gültig, 4 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -165,12 +167,13 @@ def uebertragungAendern (widerspruchErhoben : Bool) : Ausgang :=
 
 /-! ## Löschung, Berichtigung, Rechtsmittel (§ 210 Abs 3 bis 5) -/
 
-/-- Darf die Aufnahme auf dem Tonträger (oder das Kurzschriftprotokoll) gelöscht werden? Ohne Widerspruch erst, wenn seit Ablauf der Widerspruchsfrist ein Monat verstrichen ist; bei erhobenem Widerspruch erst mit Rechtskraft der Entscheidung darüber (`besteht` = Löschung zulässig, sonst `ausgeschlossen`).
+/-- Darf die Aufnahme auf dem Tonträger (oder das Kurzschriftprotokoll) gelöscht werden? Der Text sagt „darf erst gelöscht werden, wenn“, nennt also nur eine notwendige Bedingung: Ohne Widerspruch erst, wenn seit Ablauf der Widerspruchsfrist ein Monat verstrichen ist; bei erhobenem Widerspruch erst mit Rechtskraft der Entscheidung darüber.
+    Fehlt die Bedingung, ist die Löschung nicht zulässig (`ausgeschlossen`); ist sie erfüllt, sagt Abs 3 nicht, dass die Löschung zulässig ist oder zu geschehen hat (`nichtGeregelt`, nicht `besteht`).
     * @key p210/abs3/satz1
     * @key p210/abs3/satz2 -/
 def loeschungZulaessig (einMonatVerstrichen widerspruchErhoben entscheidungRechtskraeftig : Bool) : Ausgang :=
-  if widerspruchErhoben then (if entscheidungRechtskraeftig then .besteht else .ausgeschlossen)
-  else if einMonatVerstrichen then .besteht else .ausgeschlossen
+  if widerspruchErhoben then (if entscheidungRechtskraeftig then .nichtGeregelt else .ausgeschlossen)
+  else if einMonatVerstrichen then .nichtGeregelt else .ausgeschlossen
 
 /-- Kann das Gericht offenbare Unrichtigkeiten der Aufnahme oder der Übertragung berichtigen? Ja (`besteht`) jederzeit, auch nachträglich, wenn sie offenbar sind (Wertung); bei offener Wertung offen; ist die Unrichtigkeit feststehend nicht offenbar, regelt Abs 4 nichts (`nichtGeregelt`).
     * @key p210/abs4 -/
@@ -280,9 +283,9 @@ theorem form_beispiele :
   decide
 
 theorem loeschung_beispiele :
-    loeschungZulaessig false false false = .ausgeschlossen ∧ loeschungZulaessig true false false = .besteht ∧
-    loeschungZulaessig true true false = .ausgeschlossen ∧ loeschungZulaessig false true true = .besteht ∧
-    loeschungZulaessig true true true = .besteht := by
+    loeschungZulaessig false false false = .ausgeschlossen ∧ loeschungZulaessig true false false = .nichtGeregelt ∧
+    loeschungZulaessig true true false = .ausgeschlossen ∧ loeschungZulaessig false true true = .nichtGeregelt ∧
+    loeschungZulaessig true true true = .nichtGeregelt := by
   decide
 
 /-- Bei erhobenem Widerspruch darf nie gelöscht werden, solange die Entscheidung nicht rechtskräftig ist, auch wenn ein Monat verstrichen ist. -/

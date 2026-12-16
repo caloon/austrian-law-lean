@@ -32,13 +32,14 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 220 (28 T
 **Wortlautfragen:**
 
 * **Höchstbeträge nur für den Einzelfall:** § 220 Abs 1 begrenzt „eine Ordnungsstrafe“ und „eine Mutwillensstrafe“; ob mehrere Strafen im selben Verfahren zusammenzurechnen sind, sagt der Wortlaut nicht (`ordnungsstrafeZulaessig` prüft die einzelne Strafe).
+* **Rekurs gegen Androhung und Verhängung (`rekursGegenStrafe`):** Die Rechtssätze sind enger als die Funktion: RS0037438 betrifft die Androhung „im Zusammenhang mit der aufgetragenen Vorlage von Beweismitteln“, RS0036270 die Verhängung durch das Berufungs- oder Rekursgericht, RS0036369 das Bagatellverfahren. Dass jede bloße Androhung unanfechtbar und jede Verhängung durch Rekurs anfechtbar ist, ist eine Verallgemeinerung (Analogie) des Modells, kein Rechtssatzwortlaut; § 220 selbst regelt den Rekurs nicht.
 * **Die Verweisung auf Abs 3 in der Anmerkung (Abs 2 Satz 2):** Der RIS-Text führt die Aufhebung von Abs 3 als Satz 2 von Abs 2; sie ist keine Rechtsvorschrift, sondern Hinweis (`@nicht-modelliert`).
 
 ## Befunde
 
 * **Höchstbeträge (`betraege_grenzen`, `ordnungsstrafe_gdw`):** Die Ordnungsstrafe bis 2 000 Euro (200 000 Cent) und die Mutwillensstrafe bis 4 000 Euro (400 000 Cent) sind zulässig, je einen Cent mehr nicht; die Mutwillensstrafe darf das Doppelte.
 * **Zufluss und Vollzug (`zufluss_vollzug_beispiele`):** Geldstrafen nach diesem Gesetz fließen dem Bund zu, Strafverfügungen sind von Amts wegen zu vollziehen.
-* **Rechtsprechung (`rechtsprechung_beispiele`, `rekurs_unabhaengig_vom_anlassantrag`):** Der Rekurs gegen die Verhängung ist zulässig, gegen die bloße Androhung nicht; Kostenersatz gibt es im Rechtsmittelverfahren nicht; gnadenweiser Erlass nur durch das Zivilgericht; Ordnungsstrafen gegen Vertreter außerhalb der Verhandlung sind unzulässig.
+* **Rechtsprechung (`rechtsprechung_beispiele`, `rekurs_unabhaengig_vom_anlassantrag`):** Der Rekurs gegen die Verhängung ist zulässig, gegen die bloße Androhung nicht (nach den Rechtssätzen für die Verhängung durch das Rechtsmittelgericht, im Bagatellverfahren und für die Androhung bei der Vorlage von Beweismitteln; darüber hinaus Analogie, siehe Spannungen); Kostenersatz gibt es im Rechtsmittelverfahren nicht; gnadenweiser Erlass nur durch das Zivilgericht; Ordnungsstrafen gegen Vertreter außerhalb der Verhandlung sind unzulässig.
 
 **Annahmen:**
 
@@ -114,7 +115,8 @@ def kostenersatz : Strafverfahren → Ausgang
   | .erstinstanzMutwillensstrafe => .ausgeschlossen
   | .erstinstanzOrdnungsstrafe => .nichtGeregelt
 
-/-- Ist der Rekurs gegen die Ordnungsstrafe zulässig? Gegen die bloße Androhung nein (`ausgeschlossen`; OGH RS0037438), gegen die Verhängung ja (`besteht`; OGH RS0036270, RS0036369), und zwar ohne Rücksicht auf eine Wertgrenze (§ 528) und ohne Rücksicht darauf, ob der Anlassantrag der Kognition des OGH unterliegt (RS0119127).
+/-- Ist der Rekurs gegen die Ordnungsstrafe zulässig? Gegen die bloße Androhung nein (`ausgeschlossen`), gegen die Verhängung ja (`besteht`), und zwar ohne Rücksicht auf eine Wertgrenze (§ 528) und ohne Rücksicht darauf, ob der Anlassantrag der Kognition des OGH unterliegt (RS0119127).
+    Der Wortlaut der Rechtssätze reicht weniger weit: RS0037438 nennt die bloße Androhung „im Zusammenhang mit der aufgetragenen Vorlage von Beweismitteln“, RS0036270 die Verhängung durch das Berufungs- oder Rekursgericht (ohne Wertgrenze), RS0036369 die im Bagatellverfahren verhängte Strafe. Die allgemeine Fassung (jede Androhung, jede Verhängung) ist eine **Analogie** (Verallgemeinerung) des Modells, siehe Spannungen.
     * @key p220/abs1 -/
 def rekursGegenStrafe (verhaengt nurAngedroht : Bool) : Ausgang :=
   if nurAngedroht then .ausgeschlossen
