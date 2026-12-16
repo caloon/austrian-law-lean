@@ -58,7 +58,7 @@ Lokal, vor dem Commit, Basis `fd1d210b`.
 | Gate | Exit |
 |---|---|
 | `lake build AustrianLawLean --wfail` | 0 |
-| `bash verify/check_sources.sh` | **2** (siehe unten) |
+| `bash verify/check_sources.sh` | 0 (erster Lauf 2, siehe unten) |
 | `lake env lean verify/Axioms.lean` | 0 |
 | `python3 verify/kernlogik.py` | 0 |
 | `python3 verify/zitate_gate.py` | 0 |
@@ -71,7 +71,6 @@ Lokal, vor dem Commit, Basis `fd1d210b`.
 | `verify/check_links.sh` | 0 |
 | `verify/check_seitengroesse.sh` | 0 |
 
-* `check_sources.sh` bricht bei Schritt 17 ab, dem bekannten Fehler: Dem lokalen Zwischenspeicher fehlen Texte der Gesetzesgruppen, `gruppen_formal.py --pruefen`
-  endet mit 2, und `set -e` beendet das Skript, bevor es diesen Fall überspringt. Die Schritte davor liefen ohne Fehler durch. Das Skript ist hier nicht geändert. PR #1144
-  ändert es entgegen der Annahme im Auftrag ebenfalls nicht; der Fehler besteht auf `main` weiter.
+* `check_sources.sh` brach im ersten Lauf bei Schritt 17 mit Exit 2 ab (bekannter Fehler bei unvollständigem Zwischenspeicher). Behoben auf `main` mit PR #1144
+  (Commit `1f322b67`); nach dem Merge von `origin/main` wiederholt: Exit 0.
 * `stellen.py` (nicht verlangt) meldet im lokalen Zwischenspeicher fehlende RIS-Texte anderer Module, keinen zu den hier geänderten.
