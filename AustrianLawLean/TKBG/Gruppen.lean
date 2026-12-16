@@ -17,7 +17,7 @@ Tiroler Teilhabegesetz gewährt werden. […]“
 
 ## Rechtsprechung
 
-Abgefragt am 16.12.2026 (Reader, Suchworte „Kinderbildungs- und Kinderbetreuungsgesetz“, LVwG und VwGH): kein Rechtssatz zu § 10 gefunden. Eine Entscheidung wegen überschrittener Kinderhöchstzahl (LVwG Tirol, Geschäftszahl LVwG-2024/32/2621-3, 09.12.2024) liegt als Entscheidungstext vor; ihr Spruch ist nicht ausgewertet, sie ist keine Quelle für den Wortlaut.
+Abgefragt am 16.12.2026 (Reader, Suchworte „Kinderbildungs- und Kinderbetreuungsgesetz“, LVwG und VwGH): kein Rechtssatz zu § 10 gefunden. Ein Straferkenntnis wegen überschrittener Kinderhöchstzahl (§ 48 Abs 1 lit b Z 1) war Gegenstand von LVwG Tirol, LVwG-2024/32/2621-3, 09.12.2024 (ECLI:AT:LVWGTI:2024:LVwG.2024.32.2621.3); das Gericht hob es auf, weil der Bestrafte nicht für den Erhalter nach außen vertretungsbefugt war (§ 9 Abs 1 VStG). Zur Auslegung von § 10 Abs 1 sagt die Entscheidung nichts.
 
 ## Lesart
 
@@ -27,7 +27,7 @@ ausdrücklich ersetzt. Ist das richtig, ist eine Krippengruppe mit höchstens se
 zulässig (siehe `krippe_ausnahme_unter_untergrenze`). Ob der Gesetzgeber die Untergrenze mit senken wollte, sagt
 der Wortlaut nicht; das Modell folgt dem Wortlaut und markiert die Lesart.
 
-Auch der Bezug von „ohne den Einsatz von Stützstunden“ ist eine Lesart: Das Modell bezieht es nur auf die Ausnahme „höchstens zehn“ (zwei Kinder unter eineinhalb Jahren), nicht auf die Ausnahme „höchstens sechs“.
+Auch der Bezug von „ohne den Einsatz von Stützstunden“ ist eine Lesart: Das Modell bezieht es nur auf die Ausnahme „höchstens zehn“ (zwei Kinder unter eineinhalb Jahren), nicht auf die Ausnahme „höchstens sechs“. Der Satzbau lässt das offen: Der erste „wenn“-Satz hat kein eigenes Verb und teilt „zu betreuen sind“ mit dem zweiten; nimmt er auch „ohne den Einsatz von Stützstunden“ mit, gälte die Grenze 6 ebenfalls nur ohne Stützstunden (mit Stützstunden wäre die Grenze dann 12 statt 6). Eine Entscheidung dazu ist nicht gefunden.
 
 Die Reihenfolge der beiden Ausnahmen (zuerst sechs, dann zehn) ist ebenfalls eine Lesart: Trifft beides zu, gilt die
 strengere Grenze 6 (`krippeObergrenze`).

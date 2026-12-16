@@ -42,13 +42,13 @@ Abgefragt am 16.12.2026 (Reader): kein Rechtssatz zu §§ 26, 40 gefunden. Entsc
 
 ## Nicht modelliert
 
-* § 26 Abs 2 Satz 2 (Unbenützbarkeit des Gebäudes, § 8 Abs 8 Schulzeitgesetz 1985) und Abs 3 (Informationspflicht der Gemeinde bis Dezember).
+* § 26 Abs 2 Satz 2 (Besuchspflicht während des Kindergartenjahres, ausgenommen Unbenützbarkeit des Gebäudes und Gründe nach § 8 Abs 8 Schulzeitgesetz 1985) und Abs 3 (Informationspflicht der Gemeinde bis Dezember).
 * § 26 Abs 4 bis 6: Ausnahmen von der Besuchspflicht auf Anzeige (medizinische Gründe, vorzeitige Schule,
   Praxiskindergarten, sonstige Betreuung, häusliche Erziehung), Fristen und Genehmigungsfiktion.
 * § 26 Abs 7: Fernbleiben bei gerechtfertigter Verhinderung; Abs 8: Festlegung der Besuchszeiten durch den Erhalter.
 * § 40 Abs 1 Satz 2: Entgelte für Betreuung außerhalb der besuchspflichtigen Zeiten und außerhalb des Kindergartenjahres
   sind zulässig; die Höhe der Entgelte ist nicht geregelt.
-* § 40 Abs 1 Satz 2 auch Entgelte nach § 39 Abs 3; § 26 Abs 2 Satz 2 (Besuchspflicht gilt während des Kindergartenjahres).
+* § 40 Abs 1 Satz 2, letzter Teil: Entgelte nach § 39 Abs 3 sind zulässig.
 * § 40 Abs 2: Pauschalersatz des Landes an den Erhalter.
 
 Keine Rechtsauskunft. Siehe README.

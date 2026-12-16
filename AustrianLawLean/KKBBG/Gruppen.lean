@@ -37,8 +37,9 @@ Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wort
 
 ## Befunde
 
-* **Die Obergrenze steigt von Kindergartenjahr zu Kindergartenjahr nie (`kindergarten_staffel_fallend`); die
-  Tabelle gibt von 2026/27 (24) bis 2030/31 (20) je Jahr eine Stufe weniger, das ist für beide Fassungen (bis 2026 und ab 2027) aus der Tabelle abgelesen, nicht als Satz bewiesen.
+* **Die Obergrenze steigt von Kindergartenjahr zu Kindergartenjahr nie** (`kindergarten_staffel_fallend`, für alle
+  Jahre). Von 2026/27 (24) bis 2030/31 (20) sinkt sie um vier (Beispiel unter dem Satz); dass die Staffel in beiden
+  Fassungen (bis 2026 und ab 2027) gleich ist, ist aus dem Wortlaut abgelesen, nicht als Satz bewiesen.
 * **Dieselbe Gruppe ist in zwei Jahren verschieden zulässig.** Eine Gruppe mit 22 Kindern ist im Kindergartenjahr 2028/29
   zulässig, im Kindergartenjahr 2029/30 nicht mehr (`zweiundzwanzig_nur_bis_2028`).
 * **Kleinkinder sind gesondert begrenzt.** In einer alterserweiterten Gruppe nach lit c dürfen höchstens sieben Kinder sein, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; das ist eine zweite Grenze neben der Gesamtzahl 20 (`kleinkind_grenzen`).

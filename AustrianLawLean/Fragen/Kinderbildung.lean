@@ -24,11 +24,13 @@ theorem frage_tirol_kindergarten_21 : grundregelZulaessig .kindergarten 21 = fal
 open AustrianLawLean.TKBG.Gruppen in
 /-- **Frage:** Darf eine Kinderkrippengruppe in Tirol mit sechs Kindern geführt werden, wenn drei Kinder unter neun
     Monaten sind?
-    **Antwort:** Nein, nach der Wortlaut-Lesart des § 10 Abs 1 lit a: Die Ausnahme senkt die Obergrenze auf 6, die
-    Untergrenze 8 bleibt aber bestehen. Die Gegenlesart („abweichend davon“ betrifft die ganze Spanne) würde Ja sagen;
-    siehe Kopf des Moduls `TKBG/Gruppen`. Eine Genehmigung nach § 10 Abs 7 (Kleinkinderkrippengruppe mit fünf bis sieben Kindern) ist nicht modelliert. -/
+    **Antwort:** Offen. Die Obergrenze 6 der Ausnahme in § 10 Abs 1 lit a ist eingehalten. Bleibt die Untergrenze
+    „mindestens acht“ stehen (Lesart des Moduls), ist die Gruppe zu klein, und die Ausnahme auf sechs könnte nie greifen;
+    ersetzt „abweichend davon“ die ganze Spanne (Gegenlesart), ist sie zulässig. Der Wortlaut entscheidet das nicht,
+    eine Entscheidung ist nicht gefunden (siehe Kopf des Moduls `TKBG/Gruppen`). Eine Genehmigung nach § 10 Abs 7
+    (Kleinkinderkrippengruppe mit fünf bis sieben Kindern) ist nicht modelliert. -/
 theorem frage_tirol_krippe_sechs_kinder :
-    decide (6 ≤ krippeObergrenze 3 3 false ∧ untergrenze .krippe ≤ 6) = false := by
+    6 ≤ krippeObergrenze 3 3 false ∧ ¬ (untergrenze .krippe ≤ 6) := by
   decide
 
 /-! ## Tirol: Besuchspflicht und Entgelt -/
@@ -72,9 +74,18 @@ open AustrianLawLean.KKBBG.Besuchspflicht in
 /-- **Frage:** Folgt aus § 21 Abs 5 K-KBBG, dass der Kindergartenbesuch bis 20 Stunden in der Woche auch außerhalb des
     verpflichtenden Kindergartenjahres beitragsfrei ist?
     **Antwort:** Nein, § 21 Abs 5 gilt nur im Rahmen des verpflichtenden Kindergartenjahres. Ob außerhalb ein Beitrag
-    erhoben werden darf, regelt diese Bestimmung nicht (das Modell sagt dazu nichts); `false` heißt hier nur nicht nach
-    § 21 Abs 5 beitragsfrei. -/
-theorem frage_kaernten_beitrag_ausserhalb : elternbeitragFrei false 20 = false := by
+    erhoben werden darf, regelt diese Bestimmung nicht (das Modell sagt dazu nichts); `0` heißt hier nur: keine Stunde
+    ist nach § 21 Abs 5 beitragsfrei. -/
+theorem frage_kaernten_beitrag_ausserhalb : beitragsfreieStunden false 20 = 0 := by
+  decide
+
+open AustrianLawLean.KKBBG.Besuchspflicht in
+/-- **Frage:** Verliert ein Kind in Kärnten im verpflichtenden Kindergartenjahr die Beitragsfreiheit, wenn es 25 statt
+    20 Stunden in der Woche im Kindergarten ist?
+    **Antwort:** Nein, nach der Lesart des Moduls (siehe Kopf von `KKBBG/Besuchspflicht`): 20 Wochenstunden bleiben
+    nach § 21 Abs 5 beitragsfrei; nur für die fünf Stunden darüber schließt die Bestimmung einen Elternbeitrag nicht
+    aus. Entgelte für Mahlzeiten, Spezialangebote, Ferienbetreuung und Material schließt Abs 5 Satz 2 ohnehin nicht aus. -/
+theorem frage_kaernten_beitrag_25_stunden : beitragsfreieStunden true 25 = 20 := by
   decide
 
 /-! ## Vorarlberg: Besuchspflicht und Entgelt -/

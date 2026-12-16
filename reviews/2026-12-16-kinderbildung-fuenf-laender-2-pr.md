@@ -34,3 +34,15 @@ Elf Antworten stimmen mit dem Modell überein. Abweichung bei der Krippengruppe 
 | Satz `krippe_ausnahme_unter_untergrenze` ist Arithmetik über die Konstante 8 | bleibt; im Docstring als Folgerung aus der Lesart gekennzeichnet, kein Befund |
 | `elternbeitragFrei`, `entgeltfreiImAusmass` mit `Bool` statt Offen-Ausgang | nicht geändert: Docstrings und Fragen sagen, dass `false` nur „nicht nach dieser Bestimmung“ heißt; als offener Punkt im PR-Text |
 | `kleinkindZulaessig` ohne `u3 ≤ n` | nicht geändert (Eingabe mit u3 > n ist unsinnig, kein falsches Ergebnis für sinnvolle Eingaben) |
+
+## Abschlussprüfung (dritter Durchgang, Claude)
+
+Gelesen: alle sechs Module und die Fragen gegen die Normtexte im Zwischenspeicher (LKT40020077, LKT40017880, LKT40015033, LTI40047727, LTI40051531, LTI40047749, LVB40043028, LVB40043029, LVB40043024) und gegen den Entscheidungstext LVwG-2024/32/2621-3.
+
+| Fund | Klasse | Erledigung |
+|---|---|---|
+| K-KBBG § 21 Abs 5: `elternbeitragFrei true 21 = false` las „bis zu einem Ausmaß von 20 Stunden“ als Bedingung; ein Kind mit 21 Stunden hätte danach die Beitragsfreiheit ganz verloren | 2 | ersetzt durch `beitragsfreieStunden` (im Pflichtjahr die besuchten Stunden, höchstens 20; als Lesart ausgewiesen); neue Sätze `beitragsfrei_hoechstens_zwanzig` (für alle Stundenzahlen) und `pflichtumfang_beitragsfrei` (wer den Umfang nach § 23 Abs 1 erfüllt, hat genau 20 beitragsfreie Stunden); neue Frage `frage_kaernten_beitrag_25_stunden`. Eine blinde Neuberechnung nur aus dem Gesetzestext kommt zum selben Ergebnis. Mutationstest des Moduls: 15 von 15 Mutanten getötet |
+| Frage Tirol Krippe mit sechs Kindern antwortete „Nein“ nach einer Lesart, unter der die Ausnahme „höchstens sechs“ nie greifen kann | 2 | Antwort „Offen“; der Satz zeigt beide Teile (Obergrenze 6 eingehalten, Untergrenze 8 nicht) |
+| TKBG § 10: Bezug von „ohne den Einsatz von Stützstunden“ | 3 | Kopf nennt jetzt den Satzbau (beide „wenn“-Sätze teilen „zu betreuen sind“), der die Gegenlesart stützt; Modell unverändert, Lesart ausgewiesen |
+| LVwG Tirol LVwG-2024/32/2621-3 als „nicht ausgewertet“ beschrieben | 3 | gelesen: Behebung, weil der Bestrafte nicht für den Erhalter vertretungsbefugt war (§ 9 Abs 1 VStG); zu § 10 Abs 1 nichts; mit ECLI im Kopf |
+| KKBBG/Gruppen Befund ohne schließendes `**`, TKBG/Besuchspflicht doppelter Eintrag unter „Nicht modelliert“ | 4 | behoben |

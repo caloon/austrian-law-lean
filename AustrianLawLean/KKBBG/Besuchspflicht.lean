@@ -32,8 +32,13 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
 * **Umfang als Mindestmaß.** § 23 Abs 1 sagt „für insgesamt 20 Stunden“. Das Modell liest es wie bei Tirol und
   Vorarlberg als Mindestmaß (`umfangErfuellt`): 20 Stunden an mindestens vier Tagen. Das ist eine Lesart.
 * **Kein Elternbeitrag nur im Pflichtjahr.** § 21 Abs 5 gilt für den Besuch „im Rahmen des verpflichtenden
-  Kindergartenjahres“ und nur bis 20 Stunden. Die Beitragsfreiheit (`elternbeitragFrei`) ist deshalb an den Pflichtjahr-
-  Tatbestand gebunden; die Höhe eines Beitrags außerhalb davon ist nicht geregelt.
+  Kindergartenjahres“. Die Beitragsfreiheit (`beitragsfreieStunden`) ist deshalb an den Pflichtjahr-Tatbestand
+  gebunden; außerhalb davon sagt § 21 Abs 5 nichts, die Höhe eines Beitrags ist dort nicht geregelt.
+* **20 Stunden als Umfang der Freiheit, nicht als Bedingung.** „bis zu einem Ausmaß von 20 Stunden pro Woche“ liest das
+  Modell als Obergrenze der beitragsfreien Stunden: Besucht ein Kind im Pflichtjahr mehr als 20 Stunden, bleiben 20
+  Stunden beitragsfrei; nur für die Stunden darüber schließt Abs 5 einen Beitrag nicht aus. Die Gegenlesart (wer mehr als
+  20 Stunden besucht, verliert die Freiheit ganz) folgt nicht; eine Entscheidung dazu ist nicht gefunden (Abfrage oben).
+  Das ist eine Lesart.
 * **Tatsachen.** Hauptwohnsitz in Kärnten, das Kindergartenjahr vor Schulpflicht und eine Ausnahme nach § 21 Abs 2
   sind Tatsachen. Die Ausnahmen des § 21 Abs 2 gelten kraft Gesetzes, auf Antrag stellt sie die Landesregierung nach Abs 3 durch Bescheid fest; das Modell übernimmt die
   Feststellung als Tatsache und prüft den Bescheid nicht.
@@ -44,7 +49,10 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
   an ein Lebensalter; das Modell hat deshalb kein Altersfeld, sondern die drei Tatsachen Hauptwohnsitz, Pflichtjahr und
   Ausnahme (`pflichtig`). Fehlt eine Voraussetzung oder liegt eine Ausnahme vor, ist das Kind nicht pflichtig; bewiesen
   ist das für drei Einzelfälle (`pflicht_nur_ohne_ausnahme`).
-* **Beitragsfreiheit und Pflicht sind nicht dasselbe.** Die Beitragsfreiheit reicht nur bis 20 Stunden, die Pflicht verlangt 20 Stunden (Lesart Mindestmaß, siehe oben); beide Grenzen sind an der Schwelle geprüft (`umfang_grenze`, `beitrag_grenze`).
+* **Wer die Pflicht erfüllt, hat 20 beitragsfreie Stunden.** Die Pflicht verlangt mindestens 20 Stunden (Lesart
+  Mindestmaß, siehe oben), beitragsfrei sind im Pflichtjahr höchstens 20; für jedes Kind, das den Umfang erfüllt, sind
+  es genau 20 (`pflichtumfang_beitragsfrei`). Beide Grenzen sind an der Schwelle geprüft (`umfang_grenze`,
+  `beitrag_grenze`), die Obergrenze für jede Stundenzahl (`beitragsfrei_hoechstens_zwanzig`).
 
 ## Nicht modelliert
 
@@ -59,7 +67,7 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 23 K-KBBG (Kärnten): Besuchspflicht im Jahr vor der Schulpflicht, Umfang, Beitragsfreiheit bis 20 Stunden | `pflichtig`, `umfang_grenze`, `beitrag_grenze`
+-- Modultabelle: §§ 21, 23 K-KBBG (Kärnten): Besuchspflicht im Jahr vor der Schulpflicht, Umfang, 20 beitragsfreie Stunden im Pflichtjahr | `pflichtig`, `beitrag_grenze`, `pflichtumfang_beitragsfrei`
 
 namespace AustrianLawLean.KKBBG.Besuchspflicht
 
@@ -83,9 +91,12 @@ vier Tagen. -/
 def umfangErfuellt (stundenProWoche tage : Nat) : Bool :=
   decide (20 ≤ stundenProWoche ∧ 4 ≤ tage)
 
-/-- § 21 Abs 5: kein Elternbeitrag, wenn der Besuch im Pflichtjahr liegt und höchstens 20 Stunden pro Woche umfasst. -/
-def elternbeitragFrei (imPflichtjahr : Bool) (stundenProWoche : Nat) : Bool :=
-  imPflichtjahr && decide (stundenProWoche ≤ 20)
+/-- § 21 Abs 5 Satz 1: Zahl der Wochenstunden, für die kein Elternbeitrag eingehoben werden darf. Im verpflichtenden
+Kindergartenjahr sind es die besuchten Stunden, höchstens aber 20 („bis zu einem Ausmaß von 20 Stunden pro Woche“;
+Lesart, siehe Kopf). Außerhalb des Pflichtjahres gilt Abs 5 nicht: `0` heißt nur, dass keine Stunde nach dieser
+Bestimmung beitragsfrei ist, nicht, dass ein Beitrag zulässig ist. -/
+def beitragsfreieStunden (imPflichtjahr : Bool) (stundenProWoche : Nat) : Nat :=
+  if imPflichtjahr then min stundenProWoche 20 else 0
 
 /-! ## Grenzen (beidseitig) -/
 
@@ -94,11 +105,34 @@ theorem umfang_grenze :
     umfangErfuellt 20 4 = true ∧ umfangErfuellt 19 4 = false ∧ umfangErfuellt 20 3 = false := by
   decide
 
-/-- § 21 Abs 5: Beitragsfreiheit bis 20 Stunden im Pflichtjahr. Bei 21 Stunden oder außerhalb des Pflichtjahres gilt die Beitragsfreiheit nicht; ob dort ein Beitrag erhoben werden darf, ist nicht geregelt. -/
+/-- § 21 Abs 5: Grenze 20 im Pflichtjahr. 20 besuchte Stunden sind ganz beitragsfrei; bei 21 Stunden sind es 20, die
+21. Stunde nicht nach dieser Bestimmung. Außerhalb des Pflichtjahres gilt Abs 5 nicht (ob dort ein Beitrag erhoben
+werden darf, regelt er nicht). -/
 theorem beitrag_grenze :
-    elternbeitragFrei true 20 = true ∧ elternbeitragFrei true 21 = false ∧
-      elternbeitragFrei false 10 = false := by
+    beitragsfreieStunden true 20 = 20 ∧ beitragsfreieStunden true 21 = 20 ∧
+      beitragsfreieStunden false 10 = 0 := by
   decide
+
+/-- § 21 Abs 5: Für jede Stundenzahl sind im Pflichtjahr höchstens 20 Stunden beitragsfrei, und bis 20 Stunden ist jede
+besuchte Stunde beitragsfrei. -/
+theorem beitragsfrei_hoechstens_zwanzig (s : Nat) :
+    beitragsfreieStunden true s ≤ 20 ∧ (s ≤ 20 → beitragsfreieStunden true s = s) := by
+  unfold beitragsfreieStunden
+  simp only [ite_true]
+  omega
+
+/-- §§ 21 Abs 5 und 23 Abs 1 zusammen (Lesart Mindestmaß, siehe Kopf): Für jedes Kind im Pflichtjahr, dessen Besuch den
+Umfang des § 23 Abs 1 erfüllt, sind genau 20 Wochenstunden beitragsfrei, gleich wie viele Stunden es darüber hinaus
+besucht. Beispiel: 25 Stunden an fünf Tagen. -/
+theorem pflichtumfang_beitragsfrei (s t : Nat) (h : umfangErfuellt s t = true) :
+    beitragsfreieStunden true s = 20 := by
+  unfold umfangErfuellt at h
+  unfold beitragsfreieStunden
+  simp only [decide_eq_true_eq] at h
+  simp only [ite_true]
+  omega
+
+example : umfangErfuellt 25 5 = true ∧ beitragsfreieStunden true 25 = 20 := by decide
 
 /-! ## Besuchsverpflichtung nach § 21 Abs 1 -/
 
