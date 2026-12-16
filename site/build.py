@@ -118,8 +118,15 @@ SEITEN = [
     ("site/impressum.md", "impressum.html"),
 ]
 # Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
-# Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite).
+# Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
+# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name); es klappt im Kopf seitlich auf und fehlt auf der Startseite.
 # Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz.
+def gruppen_untermenue() -> list[tuple[str, str]]:
+    """Untermenü „Kleine Vorschriften“: je Gruppe aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), dann „Alle Gruppen“."""
+    gruppen = json.loads((ROOT / "site" / "gesetzesgruppen.json").read_text(encoding="utf-8"))["gruppen"]
+    return [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen] + [("gesetze/gruppen.html", "Alle Gruppen")]
+
+
 MENUE = [
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
         ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
@@ -134,6 +141,8 @@ MENUE = [
         ("grundrechte.html", "Grundrechte", "StGG, EMRK, B-VG und Datenschutz, mit Prüfschablonen und Lücken."),
         ("steuern.html", "Steuern und Abgaben", "Jede Steuer, Abgabe und Gebühr mit Gesetz und Paragraph."),
         ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
+        ("gesetze/gruppen.html", "Kleine Vorschriften", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
+         gruppen_untermenue()),
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
     ]),
     ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
@@ -1747,7 +1756,7 @@ def steuern_daten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict
 # --- Gerüst ----------------------------------------------------------------------------------------
 
 
-def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[str, str, str]]]]:
+def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple]]]:
     """`MENUE` ohne die Seiten, die in diesem Bau fehlen (API-Dokumentation, Deklarationskarte)."""
     def da(ziel: str) -> bool:
         return (hat_docs or not ziel.startswith("docs/")) and (hat_leanviz or not ziel.startswith("leanviz/"))
@@ -1756,7 +1765,10 @@ def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[
 
 def menue_pruefen() -> None:
     """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
-    ziele = [z for _, _, eintraege in MENUE for z, _, _ in eintraege]
+    ziele = [e[0] for _, _, eintraege in MENUE for e in eintraege]
+    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, _ in (e[3] if len(e) > 3 else [])]
+    for z in {z for z in unter if unter.count(z) > 1}:
+        raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
         if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
@@ -1766,7 +1778,7 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     """Die Übersicht der Startseite: je Gruppe des Menüs ein Abschnitt mit ihren Seiten."""
     return '<div class="wege">' + "".join(
         f'<section><h2>{g}</h2><p>{satz}</p><ul>'
-        + "".join(f'<li><a href="{z}">{n}</a> <span>{kurz}</span></li>' for z, n, kurz in eintraege)
+        + "".join(f'<li><a href="{z}">{n}</a> <span>{kurz}</span></li>' for z, n, kurz, *_ in eintraege)
         + "</ul></section>" for g, satz, eintraege in menue(hat_docs, hat_leanviz)) + "</div>"
 
 
@@ -1862,7 +1874,7 @@ def eintragen(titel: str, aktuell: str, pfad: str = "", art: str = "text", body:
               teile: list[dict] | None = None) -> None:
     """Trägt eine Seite ins Register ein (`seiten.json`). `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst
     (Standard: `aktuell`); `bereich` ist der Name der Hauptseite im Menü (für die Suche)."""
-    bereich = next((n for _, _, eintraege in MENUE for z, n, _ in eintraege if z == aktuell), "")
+    bereich = next((n for _, _, eintraege in MENUE for z, n, *_ in eintraege if z == aktuell), "")
     DATEN_SEITEN.append({"pfad": pfad or aktuell, "titel": titel, "aktuell": aktuell, "bereich": bereich, "art": art,
                          **({"teile": teile} if teile is not None else {"body": body} if art == "text" else {})})
 
@@ -2296,7 +2308,9 @@ def statisch_kopieren(ziel: Path) -> None:
 def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
     """Daten für den Bau mit Astro (`web/`): Seiten und Menü als JSON. Das Schema steht in `web/src/content.config.ts`."""
     ziel.mkdir(parents=True, exist_ok=True)
-    gruppen = [{"titel": g, "eintraege": [{"ziel": z, "name": n} for z, n, _ in eintraege]}
+    gruppen = [{"titel": g, "eintraege": [{"ziel": e[0], "name": e[1],
+                                                         **({"unter": [{"ziel": z, "name": n} for z, n in e[3]]} if len(e) > 3 else {})}
+                                                        for e in eintraege]}
                for g, _, eintraege in menue(hat_docs, hat_leanviz)]
     allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen}
     (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")

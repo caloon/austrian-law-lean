@@ -10,7 +10,7 @@ const titel = 'Gruppen kleiner Gesetze und Verordnungen';
 const n = gruppen.reduce((s, g) => s + g.n, 0);
 const dokumente = gruppen.reduce((s, g) => s + g.dokumente, 0);
 ---
-<Seite titel={titel} aktuell="gesetze.html">
+<Seite titel={titel} aktuell="gesetze/gruppen.html">
 <p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a> · <a href={ziel('gesetze/alle.html')}>Alle Gesetze im Modell</a></p>
 <h1 id={anker(titel)}>{titel}</h1>
 <p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
