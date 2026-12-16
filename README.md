@@ -174,8 +174,9 @@ tools/git_einrichten.sh --pruefen   # ist er eingerichtet?
 
 Ohne Einrichtung nimmt git den Textmerge. Der gibt Konflikte in der 3,7 MB großen Datei und hat schon einmal still Felder
 benachbarter Einträge vertauscht. Ändern beide Seiten dasselbe Feld eines Eintrags verschieden, meldet der Treiber den Konflikt
-mit Eintrag und beiden Werten und setzt Marker in die Datei; das löst man von Hand. Der Merge-Knopf auf GitHub kennt den
-Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den Branch mergt.
+mit Eintrag und allen drei Werten und setzt Marker in die Datei; das löst man von Hand. Beim Rebase ist „eigen“ der
+Zielzweig. Der Merge-Knopf auf GitHub kennt den Treiber nicht: Konflikte dort lokal lösen, indem man `main` in den
+Branch mergt.
 
 ## Quellen und Lizenzen
 

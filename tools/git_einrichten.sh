@@ -4,6 +4,7 @@
 #
 #   tools/git_einrichten.sh            # einrichten (wiederholbar; nach Änderungen an tools/merge_stand.py erneut aufrufen)
 #   tools/git_einrichten.sh --pruefen  # Exit 0, wenn eingerichtet, sonst 1
+#   tools/git_einrichten.sh --erzwingen  # eine andere, schon vorhandene merge.stand.driver-Einstellung ersetzen
 #
 # Was eingerichtet wird:
 #   * merge.stand.driver: ruft tools/merge_stand.py des Arbeitsverzeichnisses auf; fehlt es dort (ein Branch von vor
@@ -16,12 +17,16 @@ set -eu
 cd "$(git rev-parse --show-toplevel)"
 gemeinsam=$(cd "$(git rev-parse --git-common-dir)" && pwd)
 ATTR="stand.json merge=stand"
+# shellcheck disable=SC2016  # $f und $@ wertet erst die Shell von git aus
+TREIBER='sh -c '\''f=tools/merge_stand.py; [ -f "$f" ] || f="$(git rev-parse --git-common-dir)/merge_stand.py"; exec python3 "$f" "$@"'\'' merge_stand %O %A %B %P'
 
 if [ "${1:-}" = "--pruefen" ]; then
   ok=0
   [ -n "$(git config --get merge.stand.driver || true)" ] || { echo "fehlt: git config merge.stand.driver"; ok=1; }
   [ "$(git check-attr merge -- stand.json | sed 's/.*: //')" = "stand" ] || { echo "fehlt: Attribut merge=stand für stand.json"; ok=1; }
   [ -f "$gemeinsam/merge_stand.py" ] || { echo "fehlt: $gemeinsam/merge_stand.py"; ok=1; }
+  v=$(git config --get merge.stand.driver || true)
+  [ -z "$v" ] || [ "$v" = "$TREIBER" ] || echo "Hinweis: merge.stand.driver weicht von der Einstellung dieses Skripts ab: $v"
   if [ -f "$gemeinsam/merge_stand.py" ] && [ -f tools/merge_stand.py ] && ! cmp -s tools/merge_stand.py "$gemeinsam/merge_stand.py"; then
     echo "Hinweis: $gemeinsam/merge_stand.py ist älter als tools/merge_stand.py (tools/git_einrichten.sh erneut aufrufen)"
   fi
@@ -29,11 +34,21 @@ if [ "${1:-}" = "--pruefen" ]; then
   exit $ok
 fi
 
+vorher=$(git config --get merge.stand.driver || true)
+if [ -n "$vorher" ] && [ "$vorher" != "$TREIBER" ] && [ "${1:-}" != "--erzwingen" ]; then
+  echo "merge.stand.driver ist schon anders eingerichtet:" >&2
+  echo "  $vorher" >&2
+  echo "Nichts geändert. Ersetzen mit: tools/git_einrichten.sh --erzwingen" >&2
+  exit 1
+fi
 git config merge.stand.name "Dreiwegemerge von stand.json je Eintrag (tools/merge_stand.py)"
-# shellcheck disable=SC2016  # $f und $@ wertet erst die Shell von git aus
-git config merge.stand.driver \
-  'sh -c '\''f=tools/merge_stand.py; [ -f "$f" ] || f="$(git rev-parse --git-common-dir)/merge_stand.py"; exec python3 "$f" "$@"'\'' merge_stand %O %A %B %P'
+git config merge.stand.driver "$TREIBER"
 cp tools/merge_stand.py "$gemeinsam/merge_stand.py"
 mkdir -p "$gemeinsam/info"
-grep -qxF "$ATTR" "$gemeinsam/info/attributes" 2>/dev/null || echo "$ATTR" >> "$gemeinsam/info/attributes"
+attr="$gemeinsam/info/attributes"
+if ! grep -qxF "$ATTR" "$attr" 2>/dev/null; then
+  # endet die Datei ohne Zeilenumbruch, erst einen anhängen (sonst klebt die Zeile an der letzten und greift nicht)
+  if [ -s "$attr" ] && [ -n "$(tail -c1 "$attr")" ]; then echo >> "$attr"; fi
+  echo "$ATTR" >> "$attr"
+fi
 echo "Merge-Treiber für stand.json eingerichtet (merge.stand.driver, $gemeinsam/info/attributes, $gemeinsam/merge_stand.py)"

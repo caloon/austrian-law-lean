@@ -5,7 +5,9 @@ Geprüft wird: disjunkte neue Einträge beider Seiten, beidseitig verschieden ge
 Markern, Exit 1), Löschung gegen Änderung, feldweises Zusammenführen (`dateien`, `hash_stand`), mehrfach bezeichnete
 Artikel (Schlüssel mit Dokumentnummer), Byte-Gleichheit bei einem Merge ohne Änderung am echten stand.json, und ein
 echter `git merge` in einem Wegwerf-Repo nach `tools/git_einrichten.sh`, auch in einem Branch ohne `.gitattributes` und ohne
-Treiber im Arbeitsverzeichnis (alter Paket-Branch). Aufruf: `python3 verify/test_merge_stand.py` (wenige Sekunden).
+Treiber im Arbeitsverzeichnis (alter Paket-Branch). Dazu: hash/hash_art/hash_stand als Einheit, Umbenennung gegen
+`dateien`, mehrere Konflikte, Rückfall auf den Textmerge (immer Exit 1), Einrichtung bei fremdem Treiber und bei
+`info/attributes` ohne Zeilenumbruch. Aufruf: `python3 verify/test_merge_stand.py` (wenige Sekunden).
 """
 
 from __future__ import annotations
@@ -172,15 +174,109 @@ class MergeStandTest(unittest.TestCase):
         self.assertEqual(merge_stand.mergen(roh, roh, geaendert), (geaendert, []))
         self.assertEqual(merge_stand.mergen(roh, geaendert, roh), (geaendert, []))
 
-    def test_ungueltiges_json_faellt_auf_textmerge(self):
+    def treiber(self, b: str, o: str, t: str) -> tuple[subprocess.CompletedProcess, str]:
+        """Ruft den Treiber wie git auf (Dateien %O %A %B, Pfad); gibt Ergebnis und neuen Inhalt von %A zurück."""
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
-            (p / "o").write_text(text(BASIS), encoding="utf-8")
-            (p / "a").write_text("<<<<<<< kaputt\n", encoding="utf-8")
-            (p / "b").write_text(text(BASIS), encoding="utf-8")
-            r = subprocess.run([sys.executable, str(ROOT / "tools" / "merge_stand.py"), *(str(p / x) for x in "oab"), "stand.json"],
-                               capture_output=True, text=True)
-            self.assertIn("Textmerge", r.stderr)
+            for x, inhalt in zip("oab", (b, o, t)):
+                (p / x).write_text(inhalt, encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "merge_stand.py"), *(str(p / x) for x in "oab"),
+                                "stand.json"], capture_output=True, text=True, cwd=d)
+            return r, (p / "a").read_text(encoding="utf-8")
+
+    def test_hash_als_einheit(self):
+        """hash, hash_art, hash_stand kommen gemeinsam von einer Seite, nie gemischt."""
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"][0].update(hash="sha256:" + "a" * 64, hash_stand="2026-12-14")   # eigen: neuer Hash
+        t["normen"][0]["dateien"].append("AustrianLawLean/ABGB/T.lean")               # andere: nur dateien
+        d = json.loads(mergen(BASIS, o, t)[0])["normen"][0]
+        self.assertEqual((d["hash"], d["hash_stand"]), ("sha256:" + "a" * 64, "2026-12-14"))
+        # derselbe Hash, verschiedene Prüftage: der spätere
+        t["normen"][0].update(hash="sha256:" + "a" * 64, hash_stand="2026-12-16")
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(konflikte, [])
+        self.assertEqual(json.loads(erg)["normen"][0]["hash_stand"], "2026-12-16")
+        # Fall aus dem Review: eigen neuer Hash (14.), andere nur neu geprüft (16., alter Hash) → Konflikt, kein Mischen
+        t = copy.deepcopy(BASIS)
+        t["normen"][0]["hash_stand"] = "2026-12-16"
+        erg, konflikte = mergen(BASIS, o, t)
+        self.assertIn("(NOR10000001)].hash (hash/hash_art/hash_stand nur gemeinsam)", konflikte[0].pfad)
+        self.assertEqual(len(konflikte), 2)   # hash und hash_stand, beide markiert
+        self.assertEqual([k.nr for k in konflikte], [1, 2])
+        self.assertEqual(erg.count("<<<<<<< eigen"), 2)
+        # andere Seite ändert hash_art und hash gemeinsam, eigen nur hash_stand derselben alten Fassung → Konflikt
+        o2, t2 = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o2["normen"][0]["hash_stand"] = "2026-12-20"
+        t2["normen"][0].update(hash="sha256:" + "b" * 64, hash_art="norm-text-v2", hash_stand="2026-12-15")
+        self.assertTrue(mergen(BASIS, o2, t2)[1])
+
+    def test_umbenennung_gegen_dateien(self):
+        """Eine Seite ändert die Nummer (gleiche Dokumentnummer), die andere `dateien`: ein Eintrag, kein Konflikt."""
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        o["normen"][1]["nummer"] = "2a"
+        t["normen"][1]["dateien"].append("AustrianLawLean/ABGB/T.lean")
+        for x, y in ((o, t), (t, o)):
+            erg, konflikte = mergen(BASIS, x, y)
+            self.assertEqual(konflikte, [])
+            n = [e for e in json.loads(erg)["normen"] if e["dokumentnummer"] == "NOR10000002"]
+            self.assertEqual(len(n), 1)
+            self.assertEqual((n[0]["nummer"], n[0]["dateien"]),
+                             ("2a", ["AustrianLawLean/ABGB/A.lean", "AustrianLawLean/ABGB/T.lean"]))
+        # beide benennen verschieden um: Konflikt bei `nummer`
+        t["normen"][1]["nummer"] = "2b"
+        _, konflikte = mergen(BASIS, o, t)
+        self.assertEqual(len(konflikte), 1)
+        self.assertIn(".nummer", konflikte[0].pfad)
+
+    def test_mehrere_konflikte_nummeriert(self):
+        o, t = copy.deepcopy(BASIS), copy.deepcopy(BASIS)
+        for i, (x, y) in enumerate((("1", "2"), ("3", "4"), ("5", "6"))):
+            o["normen"][i]["notiz"], t["normen"][i]["notiz"] = x, y
+        r, inhalt = self.treiber(text(BASIS), text(o), text(t))
+        self.assertEqual(r.returncode, 1)
+        for nr in (1, 2, 3):
+            self.assertIn(f"KONFLIKT {nr}: normen[ABGB § {nr} ", r.stderr)
+        self.assertEqual(inhalt.count("<<<<<<< eigen"), 3)
+        self.assertEqual(inhalt.count(">>>>>>> andere"), 3)
+
+    def test_ungueltiges_json_rueckfall_exit_1(self):
+        # Marker in einer Eingabe (früherer Textmerge): Rückfall, Exit 1, Marker des Textmerges in %A
+        o = copy.deepcopy(BASIS)
+        o["normen"][0]["notiz"] = "eigen"
+        t = copy.deepcopy(BASIS)
+        t["normen"][0]["notiz"] = "andere"
+        kaputt = text(o).replace('"hinweis"', '<<<<<<< alt\n"hinweis"', 1)
+        r, inhalt = self.treiber(text(BASIS), kaputt, text(t))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("kein gültiges JSON", r.stderr)
+        self.assertIn("<<<<<<< eigen", inhalt)
+        # ungültiges JSON, Textmerge geht ohne Marker auf: trotzdem Exit 1 mit Meldung
+        kaputt_b = text(BASIS).replace('"stand"', '"stand" "kaputt"', 1)
+        o2 = kaputt_b.replace('"hinweis": "Abgleich mit dem RIS"', '"hinweis": "eigen"')
+        r, inhalt = self.treiber(kaputt_b, o2, kaputt_b)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ohne Marker auf, ist aber ungeprüft", r.stderr)
+        self.assertEqual(inhalt, o2)
+
+    def test_doppelter_schluessel_rueckfall_exit_1(self):
+        """Gleiche Dokumentnummer zweimal in einer Fassung: Textmerge ohne Marker, aber Exit 1 (nie still)."""
+        o = copy.deepcopy(BASIS)
+        o["normen"].insert(0, copy.deepcopy(o["normen"][0]))
+        t = copy.deepcopy(BASIS)
+        t["normen"][2]["notiz"] = "andere"
+        r, inhalt = self.treiber(text(BASIS), text(o), text(t))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("doppelt", r.stderr)
+        self.assertNotIn("<<<<<<<", inhalt)
+        self.assertIn('"notiz": "andere"', inhalt)
+
+    def test_eintrag_kein_objekt_kein_traceback(self):
+        o = copy.deepcopy(BASIS)
+        o["normen"].append("x")
+        r, _ = self.treiber(text(BASIS), text(o), text(BASIS).replace("2026-12-09", "2026-12-10", 1))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("kein Objekt", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
 
 
 def sh(cwd: Path, *args: str, ok: bool = True) -> subprocess.CompletedProcess:
@@ -237,6 +333,22 @@ class GitMergeTest(unittest.TestCase):
         d = json.loads((r / "stand.json").read_text(encoding="utf-8"))
         self.assertEqual([n["nummer"] for n in d["normen"]], ["1", "2", "3", "10", "11"])
 
+    def test_einrichten_zeilenumbruch_und_fremder_treiber(self):
+        r = self.repo
+        attr = r / ".git" / "info" / "attributes"
+        attr.parent.mkdir(parents=True, exist_ok=True)
+        attr.write_text("*.bin binary", encoding="utf-8")            # ohne Zeilenumbruch am Ende
+        sh(r, "sh", "tools/git_einrichten.sh")
+        self.assertEqual(attr.read_text(encoding="utf-8"), "*.bin binary\nstand.json merge=stand\n")
+        self.assertEqual(sh(r, "git", "check-attr", "merge", "--", "stand.json").stdout.strip(), "stand.json: merge: stand")
+        sh(r, "git", "config", "merge.stand.driver", "mein-treiber %O %A %B")
+        e = sh(r, "sh", "tools/git_einrichten.sh", ok=False)
+        self.assertEqual(e.returncode, 1)
+        self.assertIn("--erzwingen", e.stderr)
+        self.assertEqual(sh(r, "git", "config", "merge.stand.driver").stdout.strip(), "mein-treiber %O %A %B")
+        sh(r, "sh", "tools/git_einrichten.sh", "--erzwingen")
+        self.assertIn("merge_stand.py", sh(r, "git", "config", "merge.stand.driver").stdout)
+
     def test_alter_branch_und_konflikt(self):
         r = self.repo
         sh(r, "sh", "tools/git_einrichten.sh")
@@ -253,7 +365,7 @@ class GitMergeTest(unittest.TestCase):
         self.aendern("k2", "main", lambda d: d["normen"][0].update(hash="sha256:" + "2" * 64))
         m = sh(r, "git", "merge", "--no-edit", "k1", ok=False)
         self.assertNotEqual(m.returncode, 0)
-        self.assertIn("KONFLIKT normen[ABGB § 1 (NOR10000001)].hash", m.stdout + m.stderr)
+        self.assertIn("KONFLIKT 1: normen[ABGB § 1 (NOR10000001)].hash", m.stdout + m.stderr)
         self.assertEqual(sh(r, "git", "diff", "--name-only", "--diff-filter=U").stdout.split(), ["stand.json"])
 
 

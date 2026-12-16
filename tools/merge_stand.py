@@ -17,18 +17,32 @@ Wie gemergt wird:
   ABGB „Art. 10“), kommt die `dokumentnummer` zum Schlüssel dazu. `judikatur`: (norm, gericht). `abdeckung`:
   (land, gesetzesnummer).
 * Je Schlüssel: nur auf einer Seite geändert → diese Änderung; neu auf einer Seite → neu; auf einer Seite gelöscht und
-  auf der anderen unverändert → gelöscht. Auf beiden Seiten geändert → feldweise weiter: Listen wie `dateien`,
-  `historisch`, `bekannt`, `gesichtet` als Mengen (Zugänge beider Seiten, Abgänge beider Seiten), Objekte wie
-  `bestimmungen` je Schlüssel, die Datumsfelder `stand`, `geprueft` und `hash_stand` das spätere Datum.
-* **Echter Konflikt** (dasselbe Feld auf beiden Seiten verschieden geändert, etwa `hash` oder `dokumentnummer`, oder
-  gelöscht gegen geändert): Meldung mit Eintrag und beiden Werten, Konfliktmarker an der Stelle in der Datei, Exit 1.
-  Git zeigt `stand.json` dann als Konflikt; von Hand lösen (beide Werte gegen das RIS prüfen), dann `git add`.
-* Reihenfolge der Einträge wie beim Textmerge, aber über die Schlüssel (`git merge-file --union` auf einer Zeile je
-  Schlüssel): Einfügungen und Umordnungen beider Seiten bleiben erhalten, an derselben Stelle erst die eigenen, dann die
-  anderen. Felder in der Reihenfolge der eigenen Fassung, neue Felder der anderen Seite hinter ihrem Vorgänger. Ausgabe wie die Werkzeuge schreiben
-  (`json.dumps(…, indent=2, ensure_ascii=False)` und Zeilenende), ein Merge ohne Änderung ist bytegleich.
-* Ist eine der drei Fassungen kein gültiges JSON (etwa mit Konfliktmarkern) oder ist ein Schlüssel innerhalb einer
-  Fassung doppelt, fällt der Treiber mit Meldung auf `git merge-file` (Textmerge mit Markern) zurück.
+  auf der anderen unverändert → gelöscht. Hat eine Seite `art`/`nummer` einer Norm geändert (gleiche Dokumentnummer), gilt
+  das als derselbe Eintrag, nicht als Löschung plus neuer Eintrag.
+* Auf beiden Seiten geändert → feldweise. Ohne Rückfrage zusammengeführt werden nur:
+  - Listen (`dateien`, `historisch`, `bekannt`, `gesichtet`, `offen`) als Mengen: Zugänge und Abgänge beider Seiten;
+  - Objekte (`bestimmungen` in `abdeckung`) je Schlüssel nach denselben Regeln;
+  - die Kopfdaten `stand` und `geprueft`: das spätere Datum;
+  - `hash`, `hash_art`, `hash_stand` als Einheit: Sie kommen gemeinsam von der Seite, die sie geändert hat. Haben beide
+    Seiten denselben `hash`, gilt die Seite mit dem späteren `hash_stand`.
+* **Echter Konflikt**, alles andere: dasselbe Feld auf beiden Seiten verschieden (etwa `dokumentnummer`, `notiz`, zwei
+  verschiedene `hash`) oder gelöscht gegen geändert. Dann Meldung mit Eintrag und allen drei Werten, Konfliktmarker an der
+  Stelle in der Datei, Exit 1. Git zeigt `stand.json` als Konflikt; von Hand lösen (beide Werte gegen das RIS prüfen),
+  dann `git add`.
+* Reihenfolge der Einträge wie beim Textmerge, aber über die Schlüssel (`git merge-file --union`, ein Schlüssel je
+  Zeile): Einfügungen und Umordnungen beider Seiten bleiben erhalten, an derselben Stelle erst „eigen“, dann „andere“.
+  Felder in der Reihenfolge der eigenen Fassung; neue Felder der anderen Seite stehen hinter ihrem Vorgänger.
+* Ausgabe wie die Werkzeuge schreiben (`json.dumps(…, indent=2, ensure_ascii=False)` und Zeilenende); ein Merge ohne
+  Änderung ist bytegleich.
+* Geht der Merge je Eintrag nicht (eine Fassung ist kein gültiges JSON, etwa mit Konfliktmarkern; ein Schlüssel ist in
+  einer Fassung doppelt; ein unerwarteter Fehler), fällt der Treiber auf `git merge-file` zurück und endet **immer** mit
+  Exit 1, auch wenn der Textmerge ohne Marker aufgeht: Git zeigt die Datei als Konflikt, und erst ein Mensch prüft das
+  Ergebnis (`python3 verify/test_ris.py`) und ruft `git add` auf. Geht auch das nicht, bleibt die eigene Fassung unverändert.
+* „eigen“ und „andere“: Beim Merge ist „eigen“ der ausgecheckte Branch. Bei `git rebase` und `git cherry-pick` ist
+  „eigen“ der Zielzweig (worauf übertragen wird) und „andere“ der übertragene Commit, genau umgekehrt zum Gefühl beim
+  Rebase eines Paket-Branches auf main.
+* Für `tools/integrieren.py --nach-merge` hinterlässt der Treiber eine Spur im git-Verzeichnis (`merge_stand.json`:
+  welche Fassungen er gemergt hat). Daran erkennt `--nach-merge`, dass `stand.json` wirklich vom Treiber stammt.
 
 Auch ohne git aufrufbar, etwa zum Nachmergen von Hand:
     python3 tools/merge_stand.py basis.json eigen.json andere.json   # Ergebnis in eigen.json
@@ -41,7 +55,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-DATUMSFELDER = {"stand", "geprueft", "hash_stand"}
+DATUMSFELDER = {"stand", "geprueft"}
+# Felder, die nur gemeinsam stimmen: der Hash, sein Verfahren und der Tag der Prüfung
+GRUPPEN = (("hash", "hash_art", "hash_stand"),)
 LISTEN = ("normen", "judikatur", "abdeckung")
 
 
@@ -112,9 +128,34 @@ class Merge:
             return max(o, t)
         return self.konflikt(pfad, o, t, b)
 
+    def gruppen(self, b: dict, o: dict, t: dict, pfad: str) -> dict:
+        """Entscheidet Felder, die nur gemeinsam stimmen (`GRUPPEN`), als Einheit; FEHLT heißt: Feld weglassen."""
+        fest: dict = {}
+        for gruppe in GRUPPEN:
+            if not any(g in d for d in (b, o, t) for g in gruppe):
+                continue
+            bg, og, tg = (tuple(d.get(g, FEHLT) for g in gruppe) for d in (b, o, t))
+            if og == tg or tg == bg:
+                wahl = og
+            elif og == bg:
+                wahl = tg
+            elif og[0] == tg[0]:   # derselbe Hash, nur Verfahren oder Prüftag verschieden: die später geprüfte Seite
+                wahl = max(og, tg, key=lambda g: g[-1] if isinstance(g[-1], str) else "")
+            else:
+                zusammen = "/".join(gruppe)
+                wahl = tuple(ov if ov == tv else self.konflikt(f"{pfad}.{g} ({zusammen} nur gemeinsam)", ov, tv, bv)
+                             for g, bv, ov, tv in zip(gruppe, bg, og, tg))
+            fest.update(zip(gruppe, wahl))
+        return fest
+
     def objekt(self, b: dict, o: dict, t: dict, pfad: str) -> dict:
+        fest = self.gruppen(b, o, t, pfad)
         erg: list[tuple[str, object]] = []
         for k, ov in o.items():
+            if k in fest:
+                if fest[k] is not FEHLT:
+                    erg.append((k, fest[k]))
+                continue
             bv, tv = b.get(k, FEHLT), t.get(k, FEHLT)
             if tv is FEHLT and bv is not FEHLT:          # auf der anderen Seite entfernt
                 if ov == bv:
@@ -125,7 +166,11 @@ class Merge:
         neu = [(k, tv) for k, tv in t.items() if k not in o]
         for k, tv in neu:
             bv = b.get(k, FEHLT)
-            if bv is not FEHLT:                          # auf der eigenen Seite entfernt
+            if k in fest:
+                if fest[k] is FEHLT:
+                    continue
+                tv = fest[k]
+            elif bv is not FEHLT:                          # auf der eigenen Seite entfernt
                 if tv == bv:
                     continue
                 tv = self.konflikt(f"{pfad}.{k}", FEHLT, tv, bv)
@@ -155,6 +200,8 @@ class Merge:
             for liste in (b, o, t):
                 gesehen: set = set()
                 for x in liste:
+                    if not isinstance(x, dict):
+                        raise SchluesselFehler(f"{feld}: Eintrag ist kein Objekt: {str(x)[:80]}")
                     k = grund(x)
                     if k in gesehen:
                         mehrfach.add(k)
@@ -167,6 +214,8 @@ class Merge:
         def index(liste: list, name: str) -> dict:
             d: dict = {}
             for x in liste:
+                if not isinstance(x, dict):
+                    raise SchluesselFehler(f"{feld}: Eintrag in der Fassung „{name}“ ist kein Objekt: {str(x)[:80]}")
                 k = schl(x)
                 if k in d:
                     raise SchluesselFehler(f"{feld}: Schlüssel {k} in der Fassung „{name}“ doppelt")
@@ -174,6 +223,8 @@ class Merge:
             return d
 
         B, O, T = index(b, "Basis"), index(o, "eigen"), index(t, "andere")
+        if feld == "normen":
+            O, T = _umbenannt(B, O, T), _umbenannt(B, T, O)
 
         def name(k: tuple, x: dict) -> str:
             if feld == "normen":
@@ -201,6 +252,13 @@ class Merge:
             w = zusammen(k)
             if w is not None:
                 werte[k] = w
+        doppelt, gesehen = set(), set()
+        for w in werte.values():
+            if isinstance(w, dict):
+                k = grund(w) + ((w.get("dokumentnummer"),) if feld == "normen" else ())
+                (doppelt if k in gesehen else gesehen).add(k)
+        if doppelt:
+            raise SchluesselFehler(f"{feld}: das Ergebnis hätte doppelte Einträge {sorted(map(str, doppelt))[:3]}")
         return [werte[k] for k in _reihenfolge(list(B), list(O), list(T), werte)]
 
     def datei(self, b: dict, o: dict, t: dict) -> dict:
@@ -222,6 +280,25 @@ class Merge:
         for k, v in kopf.items():
             erg.setdefault(k, v)
         return erg
+
+
+def _umbenannt(B: dict, X: dict, Y: dict) -> dict:
+    """Hat Seite X eine Norm umbenannt (Eintrag der Basis fehlt, ein neuer mit derselben Dokumentnummer ist da, den die
+    andere Seite Y nicht hat), wird der neue Eintrag unter dem alten Schlüssel geführt: dann ist es eine Änderung von
+    `art`/`nummer`, die sich mit Änderungen der anderen Seite (etwa `dateien`) mergen lässt, statt „gelöscht gegen
+    geändert“ plus einem zweiten Eintrag."""
+    neu: dict = {}
+    for k, x in X.items():
+        if k not in B and k not in Y:
+            neu.setdefault(x.get("dokumentnummer"), []).append(k)
+    umbenennen = {}
+    for k, x in B.items():
+        kand = neu.get(x.get("dokumentnummer"), [])
+        if k not in X and len(kand) == 1 and kand[0] not in umbenennen:
+            umbenennen[kand[0]] = k
+    if not umbenennen:
+        return X
+    return {umbenennen.get(k, k): v for k, v in X.items()}
 
 
 def _einfuegen(erg: list, andere_reihe: list, k, eintrag, schl, neu_eigen) -> None:
@@ -318,7 +395,8 @@ def mit_markern(daten) -> str:
 
 
 def mergen(basis: str, eigen: str, andere: str) -> tuple[str, list[Konflikt]]:
-    """Dreiwegemerge der Texte dreier Fassungen von stand.json. Wirft ValueError/SchluesselFehler, wenn nicht möglich."""
+    """Dreiwegemerge der Texte dreier Fassungen von stand.json. Wirft json.JSONDecodeError (kein JSON), SchluesselFehler
+    (Schlüssel doppelt, Eintrag kein Objekt) oder einen anderen Fehler, wenn es nicht je Eintrag geht."""
     m = Merge()
     erg = m.datei(json.loads(basis) if basis.strip() else {}, json.loads(eigen), json.loads(andere))
     if m.konflikte:
@@ -333,26 +411,72 @@ def _zeige(w) -> str:
     return s if len(s) <= 300 else s[:300] + " …"
 
 
+def _blob(text: str) -> str:
+    """git-Objektname eines Dateiinhalts (wie `git hash-object`)."""
+    import hashlib
+    daten = text.encode("utf-8")
+    return hashlib.sha1(b"blob %d\0" % len(daten) + daten).hexdigest()
+
+
+def _spur(texte: list[str], ergebnis: str, konflikte: int, name: str) -> None:
+    """Spur für `tools/integrieren.py --nach-merge`: welche Fassungen der Treiber gemergt hat (im git-Verzeichnis des
+    Worktrees). Ohne git still nichts."""
+    try:
+        r = subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True)
+        if r.returncode != 0:
+            return
+        Path(r.stdout.strip(), "merge_stand.json").write_text(json.dumps(
+            {"pfad": name, "basis": _blob(texte[0]), "eigen": _blob(texte[1]), "andere": _blob(texte[2]),
+             "ergebnis": _blob(ergebnis), "konflikte": konflikte}, ensure_ascii=False) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _rueckfall(name: str, grund: str, o_pfad: Path, a_pfad: Path, b_pfad: Path) -> int:
+    """Textmerge mit `git merge-file` (Marker bei Konflikten in %A), immer Exit 1: das Ergebnis prüft ein Mensch."""
+    print(f"merge_stand: {name}: kein Merge je Eintrag möglich ({grund}).", file=sys.stderr)
+    try:
+        r = subprocess.run(["git", "merge-file", "-L", "eigen", "-L", "basis", "-L", "andere",
+                            str(a_pfad), str(o_pfad), str(b_pfad)], capture_output=True, text=True)
+    except OSError as e:
+        print(f"  Auch der Textmerge ging nicht ({e}); {name} ist die eigene Fassung, unverändert. Von Hand mergen.",
+              file=sys.stderr)
+        return 1
+    if r.returncode == 0:
+        print(f"  Textmerge mit git merge-file ging ohne Marker auf, ist aber ungeprüft (Felder benachbarter Einträge können "
+              f"vertauscht sein). Darum trotzdem Konflikt: prüfen (python3 verify/test_ris.py, git diff), dann git add {name}.",
+              file=sys.stderr)
+    elif 0 < r.returncode < 128:
+        print(f"  Textmerge mit git merge-file: {r.returncode} Konfliktstelle(n), Marker in {name}; von Hand lösen, "
+              f"prüfen (python3 verify/test_ris.py), dann git add {name}.", file=sys.stderr)
+    else:
+        print(f"  git merge-file ist gescheitert ({r.stderr.strip()}); {name} unverändert (eigene Fassung). Von Hand mergen.",
+              file=sys.stderr)
+    return 1
+
+
 def main(argv: list[str]) -> int:
     if len(argv) not in (3, 4) or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv[:1] in (["-h"], ["--help"]) else 2
     o_pfad, a_pfad, b_pfad = (Path(x) for x in argv[:3])
     name = argv[3] if len(argv) == 4 else str(a_pfad)
-    texte = [p.read_text(encoding="utf-8") for p in (o_pfad, a_pfad, b_pfad)]
     try:
+        texte = [p.read_text(encoding="utf-8") for p in (o_pfad, a_pfad, b_pfad)]
         ergebnis, konflikte = mergen(*texte)
-    except (ValueError, SchluesselFehler) as e:
-        print(f"merge_stand: {name}: kein Merge je Eintrag möglich ({e}); Textmerge mit git merge-file", file=sys.stderr)
-        r = subprocess.run(["git", "merge-file", "-L", "eigen", "-L", "basis", "-L", "andere",
-                            str(a_pfad), str(o_pfad), str(b_pfad)])
-        return 1 if r.returncode != 0 else 0
+    except json.JSONDecodeError as e:
+        return _rueckfall(name, f"kein gültiges JSON: {e}", o_pfad, a_pfad, b_pfad)
+    except SchluesselFehler as e:
+        return _rueckfall(name, str(e), o_pfad, a_pfad, b_pfad)
+    except Exception as e:  # noqa: BLE001  jeder andere Fehler: nie still, nie mit Traceback allein
+        return _rueckfall(name, f"unerwarteter Fehler {type(e).__name__}: {e}", o_pfad, a_pfad, b_pfad)
     a_pfad.write_text(ergebnis, encoding="utf-8")
+    _spur(texte, ergebnis, len(konflikte), name)
     if konflikte:
         print(f"merge_stand: {name}: {len(konflikte)} echte(r) Konflikt(e), Marker in der Datei; beide Werte prüfen "
               f"(RIS), von Hand lösen, dann git add {name}", file=sys.stderr)
         for k in konflikte:
-            print(f"  KONFLIKT {k.pfad}\n    Basis:  {_zeige(k.basis)}\n    eigen:  {_zeige(k.eigen)}\n"
+            print(f"  KONFLIKT {k.nr}: {k.pfad}\n    Basis:  {_zeige(k.basis)}\n    eigen:  {_zeige(k.eigen)}\n"
                   f"    andere: {_zeige(k.andere)}", file=sys.stderr)
         return 1
     return 0

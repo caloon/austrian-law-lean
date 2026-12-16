@@ -69,21 +69,86 @@ def zustand(repo: Path) -> tuple:
     return normen, imp, md, s.get("stand")
 
 
+def klon(d: Path, treiber: bool) -> Path:
+    """Wegwerf-Kopie des Repos mit den Werkzeugen aus dem Arbeitsverzeichnis, Branch `main`."""
+    repo = d / "repo"
+    sh(ROOT, "git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(repo))
+    sh(repo, "git", "checkout", "-q", "-b", "main", "HEAD")
+    for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py", "tools/merge_stand.py",
+              "tools/git_einrichten.sh", ".gitattributes"):
+        shutil.copy(ROOT / f, repo / f)
+    sh(repo, "git", "config", "user.email", "test@example.invalid")
+    sh(repo, "git", "config", "user.name", "Test")
+    sh(repo, "git", "add", "-A", "tools", ".gitattributes")
+    sh(repo, "git", "commit", "-q", "-am", "Werkzeug", ok=False)
+    if treiber:   # Merge-Treiber für stand.json: --nach-merge behält dessen Ergebnis
+        sh(repo, "sh", "tools/git_einrichten.sh")
+    return repo
+
+
+def hash_setzen(repo: Path, zweig: str, i: int, zeichen: str) -> None:
+    """Branch `zweig` von main: ändert nur Hash und Prüftag der i-ten Norm (wie ris.py stand, ohne Übergabe)."""
+    sh(repo, "git", "checkout", "-q", "-b", zweig, "main")
+    s = json.loads((repo / "stand.json").read_text(encoding="utf-8"))
+    s["normen"][i].update(hash="sha256:" + zeichen * 64, hash_stand="2026-12-30")
+    (repo / "stand.json").write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sh(repo, "git", "commit", "-q", "-am", zweig)
+
+
+def treiber_faelle() -> None:
+    """`--nach-merge` mit Merge-Treiber: (a) behält einen Hash der anderen Seite ohne Übergabe, (b) bricht bei einem
+    Konflikt des Treibers ohne Änderung ab, (c) warnt nach einem Textmerge (Treiber beim Merge nicht aktiv) und nimmt
+    dann die alte Regel (HEAD plus Übergaben)."""
+    d = Path(tempfile.mkdtemp(prefix="integrieren-treiber-"))
+    try:
+        repo = klon(d, True)
+        paket(repo, "9001", "NOR99990001", "TestPaketA", "NOR40070099", True)
+        hash_setzen(repo, "hashA", 0, "a")
+        # (a)
+        sh(repo, "git", "checkout", "-q", "9001")
+        sh(repo, "git", "merge", "-q", "--no-edit", "hashA")
+        r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
+        pruefe(r.returncode == 0 and "WARNUNG" not in r.stdout, f"(a) --nach-merge: {r.stdout}{r.stderr}")
+        s = json.loads((repo / "stand.json").read_text(encoding="utf-8"))
+        pruefe(s["normen"][0]["hash"] == "sha256:" + "a" * 64, "(a) Hash der anderen Seite ohne Übergabe behalten")
+        pruefe(any(n["dokumentnummer"] == "NOR99990001" for n in s["normen"]), "(a) eigene Norm da")
+        sh(repo, "git", "commit", "-q", "--amend", "--no-edit")
+        # (b) beide Seiten ändern denselben Hash verschieden
+        hash_setzen(repo, "hashB", 1, "b")
+        hash_setzen(repo, "hashC", 1, "c")
+        r = sh(repo, "git", "merge", "-q", "--no-edit", "hashB", ok=False)   # auf hashC
+        pruefe(r.returncode != 0 and "KONFLIKT" in r.stderr, f"(b) Konflikt beim Merge: {r.stderr[-300:]}")
+        vorher = {f: (repo / f).read_bytes() for f in ("stand.json", "AustrianLawLean.lean", "site/module.md")}
+        r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
+        pruefe(r.returncode == 1 and "echte Konflikte" in r.stdout, f"(b) --nach-merge bricht ab: {r.stdout}{r.stderr}")
+        pruefe(all((repo / f).read_bytes() == v for f, v in vorher.items()), "(b) --nach-merge hat nichts geändert")
+        pruefe(sh(repo, "git", "diff", "--name-only", "--diff-filter=U").stdout.split() == ["stand.json"],
+               "(b) stand.json bleibt als Konflikt")
+        sh(repo, "git", "merge", "--abort")
+        # (c) Textmerge (Attribut für diesen Merge abgeschaltet), danach --nach-merge mit eingerichtetem Treiber
+        paket(repo, "9002", "NOR99990002", "TestPaketB", "NOR40070099", True)
+        hash_setzen(repo, "hashD", 2, "d")
+        attr = Path(sh(repo, "git", "rev-parse", "--git-common-dir").stdout.strip())
+        attr = (attr if attr.is_absolute() else repo / attr) / "info" / "attributes"
+        alt = attr.read_text(encoding="utf-8")
+        attr.write_text("stand.json merge=text\n", encoding="utf-8")
+        sh(repo, "git", "checkout", "-q", "9002")
+        r = sh(repo, "git", "merge", "-q", "--no-edit", "hashD", ok=False)
+        attr.write_text(alt, encoding="utf-8")
+        pruefe(r.returncode == 0, f"(c) Textmerge sollte aufgehen: {r.stdout}{r.stderr}")
+        r = sh(repo, "python3", "tools/integrieren.py", "--nach-merge", ok=False)
+        pruefe(r.returncode == 0 and "WARNUNG" in r.stdout, f"(c) Warnung nach Textmerge: {r.stdout}{r.stderr}")
+        s = json.loads((repo / "stand.json").read_text(encoding="utf-8"))
+        pruefe(s["normen"][2]["hash"] != "sha256:" + "d" * 64, "(c) alte Regel: Fassung von HEAD plus Übergaben")
+        print("Merge-Treiber und --nach-merge: Hash ohne Übergabe behalten, Abbruch bei Konflikt, Warnung nach Textmerge")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def lauf(reihenfolge: list[str], treiber: bool = False) -> tuple:
     d = Path(tempfile.mkdtemp(prefix="integrieren-"))
     try:
-        repo = d / "repo"
-        sh(ROOT, "git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(repo))
-        sh(repo, "git", "checkout", "-q", "-b", "main", "HEAD")
-        for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py", "tools/merge_stand.py",
-                  "tools/git_einrichten.sh", ".gitattributes"):
-            shutil.copy(ROOT / f, repo / f)
-        sh(repo, "git", "config", "user.email", "test@example.invalid")
-        sh(repo, "git", "config", "user.name", "Test")
-        sh(repo, "git", "add", "-A", "tools", ".gitattributes")
-        sh(repo, "git", "commit", "-q", "-am", "Werkzeug", ok=False)
-        if treiber:   # Merge-Treiber für stand.json: --nach-merge behält dessen Ergebnis
-            sh(repo, "sh", "tools/git_einrichten.sh")
+        repo = klon(d, treiber)
         paket(repo, "9001", "NOR99990001", "TestPaketA", "NOR40070099", treiber)
         paket(repo, "9002", "NOR99990002", "TestPaketB", "NOR40070099", treiber)
         sh(repo, "git", "checkout", "-q", "main")
@@ -195,6 +260,7 @@ a = lauf(["9001", "9002"])
 b = lauf(["9002", "9001"])
 pruefe(a == b, "Ergebnis hängt von der Reihenfolge ab")
 c = lauf(["9001", "9002"], treiber=True)
+treiber_faelle()
 pruefe(c[0] == a[0], "mit Merge-Treiber: andere Einträge in stand.json als ohne")
 print("OK: integrieren" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)
