@@ -63,7 +63,7 @@ Abgefragt am 16. 12. 2026, Justiz, mit Text, `ris.py judikatur "ZPO §<nr>"`, je
 
 **Rechtsprechung:** OGH RS0035621: Nur der inhaltlichen, nicht auch der zeitlichen Beschränkung steht § 32 ZPO entgegen.
 
-**Modell:** `beschraenkungWirktGegenueber` bildet den Wortlaut des gesetzlichen Umfangs ab; für `anderes` (auch eine zeitliche Begrenzung) liefert es `nichtGeregelt`, nicht `ausgeschlossen`. Die zeitliche Begrenzung der Vollmacht selbst (§ 36) ist nicht modelliert.
+**Modell:** `beschraenkungWirktGegenueber` bildet den Wortlaut des gesetzlichen Umfangs ab; für `anderes` (auch eine zeitliche Begrenzung) liefert es `BeschraenkungWirkung.nichtGeregelt`, nicht `BeschraenkungWirkung.ausgeschlossen`. Die zeitliche Begrenzung der Vollmacht selbst (§ 36) ist nicht modelliert.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 31 Abs 3 „im Zwangsvollstreckungsverfahren“: Das Modell liest die Wendung so, dass sie alle drei Verfahrensarten deckt (`kanzleibeamterVertritt`, ein Bool-Parameter für das Zwangsvollstreckungsverfahren).
