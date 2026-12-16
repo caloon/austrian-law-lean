@@ -63,7 +63,9 @@ open ABGB.ErwachsenenschutzBehandlung PatVG.Patientenverfuegung in
     als Hinweis auf die Unwirksamkeit ansetzt. -/
 theorem beatmung_nach_sechs_jahren :
     (({ entscheidungsfaehig := false, vertreterBereiche := [.medizin] } : Behandlung).mitVerfuegung
-      (status vollstaendig 72)).zustimmung = .unterbleibt := by
+      (status vollstaendig 72)).zustimmung = .unterbleibt ∧
+    (({ entscheidungsfaehig := false, vertreterBereiche := [.medizin] } : Behandlung).mitVerfuegung
+      (status { vollstaendig with wissenschaftWesentlichGeaendert := .offen } 72)).zustimmung = .vertreter := by
   decide
 
 open PatVG.Patientenverfuegung in
