@@ -398,8 +398,8 @@ structure Untersagungsbescheid where
   lage : Paragraph6 := {}
   /-- Die Versammlung ist friedlich (Art 11 Abs 1 EMRK): Wertung. -/
   friedlich : Wertung := .offen
-  /-- Das Ziel, auf das die Behörde die Untersagung stützt. -/
-  genanntesZiel : Option Ziel := none
+  /-- Das Ziel, auf das die Behörde die Untersagung stützt (`none`: keines genannt; Pflichtfeld, #950). -/
+  genanntesZiel : Option Ziel
   /-- Dient die Untersagung tatsächlich diesem Ziel? -/
   zielVerfolgt : Wertung := .offen
   /-- Die Untersagung ist zwingend notwendig (ultima ratio): Wertung. -/
