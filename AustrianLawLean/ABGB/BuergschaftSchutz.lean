@@ -74,6 +74,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1360"` (20 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1360, 1364–1366 ABGB, OGH RS0087235, RS0042562, RS0032306, RS0032333, RS0032348 | `aufgabe_zum_nachteil_verstoss`, `warnpflicht_faelle`, `ersatz_nach_saumseligkeit`, `sicherstellung_nur_hauptschuld_an_glaeubiger`
+
 namespace AustrianLawLean.ABGB.BuergschaftSchutz
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

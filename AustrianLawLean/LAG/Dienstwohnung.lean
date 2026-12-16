@@ -54,6 +54,8 @@ Abgefragt: `ris.py judikatur "LAG 2021 §20"` (Justiz): 0 Treffer; ebenso zu § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 21, 55 LAG (Dienstwohnung, Räumungsfristen, Vereinbarungen im Schutzzeitraum) | `raeumung_grenzen`, `raeumung_tod`, `aufschub_grenzen`, `vereinbarung_55_grenzen`
+
 namespace AustrianLawLean.LAG.Dienstwohnung
 
 open AustrianLawLean.Grundlagen

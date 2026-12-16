@@ -1,0 +1,19 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000018",
+  "normen": [
+    {
+      "kurz": "K-LAO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000018",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LKT40014520",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 1: 19. März und 10. Oktober; sonstige Feiertage nach § 163 Abs 8 Satz 3 LAG, Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

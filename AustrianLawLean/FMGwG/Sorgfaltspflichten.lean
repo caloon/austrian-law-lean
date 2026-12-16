@@ -137,6 +137,8 @@ gegenübertritt; Randfälle (Vertreter, Boten) sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5 bis 9, 21 FM-GwG, VwGH Ro 2026/02/0005 | `unter_schwelle_kein_anlass`, `spareinlage_ist_geschaeftsbeziehung`, `persoenlich_nur_lichtbildausweis`, `ohne_identifizierung_nie_freigegeben`, `einstufung_fehlt`
+
 namespace AustrianLawLean.FMGwG.Sorgfaltspflichten
 
 open Grundlagen

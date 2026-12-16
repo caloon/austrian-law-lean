@@ -157,6 +157,8 @@ prüft nur die genannten Prüfungsumfänge, nicht den anderen Nachweis.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 26, 26a AlVG (Fassung 31.3.2025, außer Kraft), § 80 Abs 19, § 81 Abs 19 AlVG | `rechtslage_nach_aufhebung`, `alte_geldleistung_weg`, `wbg_mindestens`, `anrechnung_konsistent`, `btz_monoton`
+
 namespace AustrianLawLean.AlVG.Weiterbildungsgeld
 
 open AlVG.Arbeitslosengeld

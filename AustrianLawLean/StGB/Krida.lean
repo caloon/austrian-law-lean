@@ -90,6 +90,8 @@ nicht gelesen. Nicht abgefragt: VwGH und VfGH. Eingeordnet:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 156 bis 163 StGB, OGH RS0118270, RS0115184, RS0128147, RS0095308, RS0128145, RS0120085, RS0094773, RS0094690 | `leitender_angestellter_gleich`, `krida_stufe_grenze`, `krida_ohne_krise`
+
 namespace AustrianLawLean.StGB.Krida
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

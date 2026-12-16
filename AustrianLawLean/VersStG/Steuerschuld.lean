@@ -62,6 +62,8 @@ Abgefragt: `ris.py judikatur "VersStG 1953 §7"` (7 Treffer), `"§8"` (0), `"§9
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 9 VersStG 1953 in den Fassungen bis 2026 und ab 2027 (Schuldner, Fiskalvertreter, Fristen, Sondervorauszahlung, Erstattung), VwGH 2012/17/0151, 97/17/0311, 83/17/0162 | `schuldner_immer_vn`, `vn_entrichtet_nur_im_abs3`, `fiskalvertreter_fassung`, `vn_erklaerung_frist`, `abweichung_2027_grosszuegiger`, `erstattung_hoechstens_steuer`, `renten_erstattung_grenze`
+
 namespace AustrianLawLean.VersStG.Steuerschuld
 
 open Grundlagen

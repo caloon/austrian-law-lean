@@ -64,6 +64,8 @@ NOR-Nummern stehen in den Dateiköpfen von `BDG.Ernennung`, `BDG.Ruhestand`, `BD
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Ein Jahr im Bundesdienst, vom Urlaub im Eintrittsjahr bis zur Verjährung | `urlaub_eintrittsjahr`, `urlaub_eintritt_juli`, `nachhilfe_meldepflichtig`, `nachhilfe_teilzeit_genehmigung`, `vorstand_melden`, `kuendigung_probezeit`, `kuendigung_wegen_nebenbeschaeftigung`, `versetzung_wien_nachteil`, `versetzung_ressort_ohne_zustimmung`, `mdl_nicht_anerkannt`, `mdl_wird_ueberstunde`, `strafen_bei_3200`, `verfuegung_verspaetet`, `ruhestand_erster_und_zweiter`
+
 namespace AustrianLawLean.Faelle.Dienstrecht
 
 /-- Lenas Dienstbeginn. -/

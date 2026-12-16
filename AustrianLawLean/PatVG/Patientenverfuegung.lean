@@ -107,6 +107,8 @@ Status `verbindlich` oder `beachtlich` nennen, nehmen an, dass sich die Wissensc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 bis 11 PatVG (die wesentliche Änderung des Standes der Wissenschaft als Wertung, Status mit Offen-Ausgang `unwirksamkeitOffen`) | `ohne_aufklaerung_nie_verbindlich`, `verfristet_nur_beachtlich`, `bleibt_ohne_erneuerungsmoeglichkeit_verbindlich`, `gewicht_monoton`, `status_wie_bisher`, `status_monoton`, `status_exakt`, `status_offen_beispiele`
+
 namespace AustrianLawLean.PatVG.Patientenverfuegung
 
 /-- Eine Patientenverfügung mit den Merkmalen, auf die es ankommt. Wertungen (konkret, zutreffend

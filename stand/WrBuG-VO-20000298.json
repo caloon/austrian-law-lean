@@ -1,0 +1,20 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000298",
+  "normen": [
+    {
+      "kurz": "WrBuG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000298",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40005450",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ],
+      "hash": "sha256:05311fea5bb5408bceb828a7cae30a52db522549eb191ac45100134fdcc70207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14"
+    }
+  ]
+}

@@ -62,6 +62,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1447"` (155 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1447–1450 ABGB, OGH RS0109496, RS0034104, RS0034223, RS0034226 | `nicht_zufaellig_nicht_erfasst`, `untergang_hebt_auf`, `anderer_zufall_folgt_dauerhaftigkeit`, `verzug_kein_erloeschen`
+
 namespace AustrianLawLean.ABGB.ErloeschenUntergang
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -119,6 +119,8 @@ Abfragen (4. Dezember 2026): `ris.py judikatur "VerG 2002 §23"` und `"VerG §24
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 12, 13, 23, 24, 27, 28, 29 VerG 2002, OGH RS0120155, RS0120941 | `ohne_grund_keine_persoenliche_haftung`, `unentgeltlich_leicht_nie_haftbar`, `beschluss_entlastet`, `abwicklung_haelt_rechtsfaehig`
+
 namespace AustrianLawLean.VerG.Organe
 
 /-- § 2 Abs 1 Satz 3, § 13: Der Verein entsteht mit Ablauf der Frist von vier Wochen (bei Verlängerung nach

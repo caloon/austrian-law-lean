@@ -75,6 +75,8 @@ gelten auch bei „frei“ weiter. Schutzzonen und Ortsbild sind keine Rechenwer
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Ländervergleich der neun Bauordnungen (Gartenhaus, Pool, PV, Carport, Einfriedung) | `gartenhaus_10qm_nie_bewilligung`, `gartenhaus_10qm_frei_nur_in`, `pool_40m3`, `pv_schutzzone_nie_frei`
+
 namespace AustrianLawLean.Bauordnung
 
 open Grundlagen Grundlagen.Bauen

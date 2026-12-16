@@ -60,6 +60,8 @@ Durchleitung) und sagt nichts zum K-GGBG. Die Sätze unten sind Rechenregeln des
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 3 K-GGBG (Ergänzung zu `GemeindeAbg/Gemeindegrundbenuetzung.lean`; zum K-GGBG keine Rechtsprechung, VfGH G152/06 ua zum Tiroler Gesetz als Analogie) | `abgabe_scharf`, `abgabe_ueber_rahmen`, `pauschale_gdw_hoechstabgabe`, `durchleitung_getrennt_gemeinsam`, `erfasst_beteiligung_scharf`
+
 namespace AustrianLawLean.GemeindeAbg.GemeindegrundbenuetzungAllaussagen
 
 open Gemeindegrundbenuetzung

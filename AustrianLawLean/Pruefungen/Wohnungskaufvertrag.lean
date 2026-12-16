@@ -67,6 +67,8 @@ verbleibenden Zweifeln, ob eine ausdrückliche Aufsandungserklärung vorhanden i
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Prüfung 5: Kaufvertrag über eine Eigentumswohnung (ABGB §§ 1053 ff, GBG §§ 26 ff) | `muster_kaufvertrag_zulaessig`, `verbuecherungsfaehig_gdw`, `ohne_aufsandung_nie_verbuecherungsfaehig`
+
 namespace AustrianLawLean.Pruefungen.Wohnungskaufvertrag
 
 open ABGB GBG

@@ -113,6 +113,8 @@ Nat-Subtraktion (`gesamtjahreserzeugung`): sind die zurückgelangten Mengen grö
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5, 12 BierStG 2022, VwGH 99/17/0450, Ro 2016/16/0009 (Unabhängigkeitsmaßstab) | `kasten_bier_12_grad`, `grad_bruchteile_ausser_betracht`, `staffel_monoton`, `netto_gleich_ermaessigt`, `ermaessigung_nie_ueber_voll`, `lizenz_schaedlich`, `verbundene_brauereien`, `unabhaengigkeit_kriterien_gehen_auseinander`
+
 namespace AustrianLawLean.BierStG.Steuer
 
 /-- § 3 Abs 1: 2 Euro je Hektoliter und Grad Plato sind 2 Cent je Liter und Grad, in Hundertstel Cent 200. -/

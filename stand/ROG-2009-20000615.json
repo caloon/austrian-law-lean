@@ -1,0 +1,138 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000615",
+  "normen": [
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40010273",
+      "hash": "sha256:178faad94f25c92b62372182e84e6074d257a6e21b47790142b4451d364337c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 4, 5: Einlösung und Löschung nach fünf Jahren, einmal um drei Jahre verlängerbar"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40019977",
+      "hash": "sha256:5612803acfc99fdb8c8e47b845542cf5a857941248919591edaa91a0dd658393",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40019978",
+      "hash": "sha256:785994a3ab00ef2732f5ca3c858294c27175696885e38ea8caa80f0ee8bb9af5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 2, 3: zehn Jahre, einmalige Verlängerung um bis zu fünf Jahre; Abs 4 nicht modelliert"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40019987",
+      "hash": "sha256:e8acf44185ebca437e8307703b461e47b6654a24d662106af45414ac7dd522f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40025134",
+      "hash": "sha256:9247be47d3ac93ee27da6185e9d2690d782e71f52b10853ab7a3d2ead7dc5f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "LSB40025143",
+      "hash": "sha256:bdcca4b6efa260227ff89e0982799e3f894978a36420dc7fc710aad931e8bf0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40029638",
+      "hash": "sha256:0008a02c6fbae12c523b0d0f84454d0430addde2542810284e8d692ecc4c3741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 3, 4: Vorbehalt für förderbaren Wohnbau, zehn Jahre statt fünf"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "77b",
+      "dokumentnummer": "LSB40029645",
+      "hash": "sha256:69310ff832f124e37bf3898c6abfa06900ab8625a5a390a7b49295e6cb9372d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 2 bis 6: Infrastruktur-Bereitstellungsbeitrag, Tarife 1 bis 4; Verordnung nach Abs 5a nicht gefunden"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ROG 2009 §77b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ]
+    }
+  ]
+}

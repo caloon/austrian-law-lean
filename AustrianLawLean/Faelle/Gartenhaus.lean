@@ -54,6 +54,8 @@ BO für Wien § 60 (`LWI40016441`), § 62a (`LWI40018196`); NÖ BO 2014 § 14 (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.4: Gartenhaus, Pool und PV-Anlage (Wien gegen Niederösterreich, Variante Schutzzone) | `wien_alles_frei`, `noe_gartenhaus_bewilligung`, `schutzzone_wien`, `schutzzone_noe`
+
 namespace AustrianLawLean.Faelle.Gartenhaus
 
 open Grundlagen.Bauen

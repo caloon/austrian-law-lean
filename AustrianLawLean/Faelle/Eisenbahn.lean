@@ -61,6 +61,8 @@ RIS, Fassung vom 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: neue Schranke an der Gemeindestraße (Sicherungsart, Kostenteilung, Antragsfrist, Rotlicht und Sachschaden, Haftung nach EKHG, Bauverbot) | `sicherung_im_fall`, `kosten_im_fall`, `antragsfrist_im_fall`, `lenker_im_fall`, `sachschaden_im_fall`, `haftung_im_fall`, `bauverbot_im_fall`
+
 namespace AustrianLawLean.Faelle.Eisenbahn
 
 /-- Teil 1: Die Kreuzung (Bahn 60 km/h, ein Fahrstreifen, 2 000 Kraftfahrzeuge, 45 Sekunden) darf mit Lichtzeichen gesichert werden, Schranken sind nicht Pflicht, Halbschranken wären möglich; mit

@@ -239,6 +239,8 @@ Definitionen an Grenzwerten aus.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1 Z 2 und 3, Abs 3 bis 6, 10, § 4 Abs 3 VersStG | `elektro_pkw_zahlt_immer`, `elektro_pkw_monoton`, `elektro_pkw_sockel`, `z3_elektro_deckel`, `uebrige_alt_wie_pkw`, `wechsel_hoechstens_summe`, `abzug_gewichtet_springt`, `abzugKw_formel`, `verbrenner_spaeter_nie_billiger`, `hybrid_spaeter_billiger`, `abs4_lesarten_verschieden`
+
 namespace AustrianLawLean.VersStG.Motorbezogen
 
 /-! ## Die Abzugsbeträge je Jahr der Erstzulassung (Abs 1 Z 2 lit c sublit cc) -/

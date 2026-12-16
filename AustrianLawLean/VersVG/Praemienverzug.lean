@@ -157,6 +157,8 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 38, 39 VersVG, OGH RS0080742 | `erst_ohne_hinweis_folgenlos`, `folge_unwirksame_frist_folgenlos`, `nachholen_nach_versicherungsfall_wirkungslos`, `fiktion_nicht_bei_gezahlter_praemie`
+
 namespace AustrianLawLean.VersVG.Praemienverzug
 
 open AVG.Fristen

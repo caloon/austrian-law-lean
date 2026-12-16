@@ -74,6 +74,8 @@ VersStG (`VersStG/Gegenstand.lean`); VwGH 2008/11/0083, Ra 2023/11/0140, Ra 2017
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Knieprothese, Herz und der Parkausweis; Gesamtgrad, Pass nach § 40 Abs 2 (Annahme), Beschwerde mit neuem Befund, Parkausweis, Sperrfrist | `auer_grad`, `auer_pass`, `auer_beschwerde`, `auer_parkausweis`, `auer_sperrfrist`
+
 namespace AustrianLawLean.Faelle.Behindertenpass
 
 open AustrianLawLean.Grundlagen.Wertung

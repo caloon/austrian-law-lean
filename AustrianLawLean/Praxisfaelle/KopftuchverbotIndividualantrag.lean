@@ -49,6 +49,8 @@ Spruch: Die Anträge werden zurückgewiesen. Das Modell kommt mit den Wertungen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 29 (VfGH G76/2026 ua, 25. 6. 2026): Individualanträge gegen den geltenden § 43a SchUG vor dem Inkrafttreten zurückgewiesen (keine Entscheidung zur Sache); 68 Tage bis zum Inkrafttreten, Alter 12, Strafrahmen 150 € bis 800 € | `wochentage`, `zahlen_der_entscheidung`, `ergebnis_nach_g76`, `gegenprobe`
+
 namespace AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
 
 open AustrianLawLean.Grundlagen (Datum)

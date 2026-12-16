@@ -50,6 +50,8 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * Die Wahl der Bestattungsart durch die Obsorgepflichtigen (§ 13 Abs 5, in `StmkLBG/Angehoerige.lean` ähnlich modelliert).
 -/
 
+-- Modultabelle: § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_nur_ohne_angehoerige`, `niemand_da_gemeinde`
+
 namespace AustrianLawLean.KtnBStG.Angehoerige
 
 /-- Die Angehörigen im Sinne des § 14 Abs 3 K-BStG, in der Rangfolge des Gesetzes; die Haushaltsgemeinschaft gilt erst

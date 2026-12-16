@@ -45,6 +45,8 @@ Zum **Beitrag** nach § 44 FLAG, der am selben Messbetrag anknüpft: VwGH 22. 12
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Abgabe von land- und forstwirtschaftlichen Betrieben, Art I §§ 1 bis 8 BGBl. Nr. 166/1960: 600 vH des Grundsteuermessbetrags seit 1. 1. 2013 (Stufen ab 1960), Schuldner nach dem Grundsteuergesetz, Rückerstattung, Nebeneinander mit dem Beitrag nach § 44 FLAG (125 vH); keine Rechtsprechung zur Abgabe selbst | `satz_stufen`, `satz_2026_2027_gleich`, `abgabe_ist_600`, `abgabe_sechsfach_exakt`, `gleicher_gegenstand`, `beitrag_nie_mehr_als_abgabe`, `beide_nebeneinander`, `beispiel_betrieb`, `kleiner_messbetrag`, `schuldner_baurecht`, `rueckerstattung_moeglich`, `abgabe_monoton`
+
 namespace AustrianLawLean.LFAbgabe.Betriebe
 
 open AustrianLawLean.FLAG.BeitragLandwirtschaft (Objekt)

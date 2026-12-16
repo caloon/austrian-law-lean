@@ -51,6 +51,8 @@ Verweisungen (§ 15), Evaluierung (§ 16) und die Zuständigkeit im Einzelnen (�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6 bis 13 PakStG (Erklärungszeitraum Kalendervierteljahr, Frist und Fälligkeit, Berichtigung, Fiskalvertreter, Festsetzung) | `frist_letzter_tag`, `frist_monat`, `berichtigung_spaeter`, `festsetzung_jeder_anlass`, `faelligkeit_gleich_frist`, `keine_pflicht_im_raum`
+
 namespace AustrianLawLean.PakStG.Verfahren
 
 /-! ## Erklärungszeitraum und Frist (§§ 6, 7, 10) -/

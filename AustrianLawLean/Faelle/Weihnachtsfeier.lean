@@ -63,6 +63,8 @@ RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.17: Alkoholfahrt mit Todesfolge (§§ 80, 81 StGB, § 99 Abs 6 lit c StVO, Entziehung, Diversion, Privatbeteiligung, KHVG-Regress, EKHG) | `gerhard_strafrahmen`, `variante_mehrere_tote`, `gerhard_verwaltungsstrafe`, `gerhard_entziehung`, `gerhard_diversion`, `hinterbliebene`, `gerhard_regress`, `gerhard_ekhg`
+
 namespace AustrianLawLean.Faelle.Weihnachtsfeier
 
 open StGB.FahrlaessigeToetung StGB.Verkehrsunfall StPO.Hinterbliebene StVO.Alkohol

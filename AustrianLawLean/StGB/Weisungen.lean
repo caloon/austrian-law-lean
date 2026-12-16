@@ -49,6 +49,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 51, 52a, 52b StGB (Weisungen, gerichtliche Aufsicht, elektronische Überwachung), OGH RS0092363, RS0092261 | `behandlung_braucht_zustimmung`, `schadensgutmachung_generalpraevention`, `konferenz_grenze`, `achtzehn_monate_verschieden`
+
 namespace AustrianLawLean.StGB.Weisungen
 
 open AustrianLawLean.Grundlagen (Datum)

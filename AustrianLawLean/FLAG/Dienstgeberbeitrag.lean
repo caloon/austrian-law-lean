@@ -73,6 +73,8 @@ zählt zum Kalenderjahr, in dem der Kalendermonat liegt).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 41 FLAG 1967 | `satz_sinkt`, `beitrag_monoton`, `ab_60_kein_beitrag`, `wesentlich_beteiligt_beitragspflichtig`
+
 namespace AustrianLawLean.FLAG.Dienstgeberbeitrag
 
 /-- § 41 Abs 5: der Beitragssatz in Promille je Kalenderjahr: 45 bis 2016, 41 (2017), 39 (2018 bis

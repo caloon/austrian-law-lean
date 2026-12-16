@@ -171,6 +171,8 @@ Untreue im Einzelfall eine schwere Verfehlung und die Zerrüttung schuldhaft ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13 bis 17 EPG, OGH RS0133880 (Vertretung, Willensmängel mit Jahresfrist, Zerrüttung nach drei Jahren, einvernehmliche Auflösung, Verschuldensklage mit Fristen, Schuldausspruch; Spannung: Untreue) | `abs3_drei_jahre_immer`, `anders_als_eheg`, `einvernehmlich_iff`, `aufloesung_iff_eheg_ohne_kinder`, `verschuldensklage_nach_zehn_jahren_nie`, `untreue_nur_nach_rechtsprechung`, `verlorenes_recht_nur_bei_billigkeit`
+
 namespace AustrianLawLean.EPG.Aufloesung
 
 open Grundlagen

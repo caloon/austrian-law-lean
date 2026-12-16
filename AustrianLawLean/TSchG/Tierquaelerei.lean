@@ -144,6 +144,8 @@ Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 38 TSchG, VwGH Ra 2024/02/0211, Ra 2025/02/0044, Ra 2024/02/0247 | `ohne_erfolg_kein_verstoss`, `versuch_ist_strafbar`, `stachelhalsband_ohne_erfolg`, `schwerer_fall_mindeststrafe`, `gerichtlich_keine_verwaltungsstrafe`
+
 namespace AustrianLawLean.TSchG.Tierquaelerei
 
 /-- Das Verhalten, das geprüft wird. -/

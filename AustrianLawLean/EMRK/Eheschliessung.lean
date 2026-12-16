@@ -79,6 +79,8 @@ des Gleichheitsgrundsatzes, Menschen auf Grund personaler Merkmale wie hier der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 12 EMRK mit § 1 EheG, § 22 EheG, § 44 ABGB, EPG: heiratsfähiges Alter = Volljährigkeit nach VfGH G81/2026, Beschränkung nur bei öffentlichem Interesse, ohne Willkür und ohne Wesensgehalt; Entscheidungsfähigkeit offen; Spannung „Männer und Frauen“ gegen „zwey Personen“ | `heiratsfaehigesAlter_iff`, `ehefaehig_heiratsfaehig`, `gewahrt_iff`, `wesensgehalt_schlaegt_offen`, `offen_nie_gewahrt`, `g81_2026_gewahrt`, `siebzehn_nichtAnwendbar`, `partnerschaft_gleiche_altersgrenze`
+
 namespace AustrianLawLean.EMRK.Eheschliessung
 
 open Grundlagen.Wertung

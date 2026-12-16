@@ -191,6 +191,8 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 35, 36, 37, 38, 39, 40 MRG (Aufschub der Räumung, Ausmietungsschaden, Zuständigkeit und Verfahren, Gemeinde), OGH RS0110190, RS0109931 | `weiterer_aufschub_grenzen`, `ausmietung_grundfaelle`, `katalog_alle_genannten_ja`, `kostenersatz_betraege`, `rechtsmittelfrist_vier_wochen`, `exekutionstitel_faelle`, `saeumnis_grenzen`
+
 namespace AustrianLawLean.MRG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

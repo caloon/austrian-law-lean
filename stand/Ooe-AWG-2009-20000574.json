@@ -1,0 +1,20 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000574",
+  "normen": [
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40022859",
+      "hash": "sha256:acbbb5da83feb8a53bcc0689ef92ae204f4e86f7bd5b2c98b8e58ea2a36029a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

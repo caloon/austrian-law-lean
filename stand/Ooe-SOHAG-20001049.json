@@ -1,0 +1,84 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001049",
+  "normen": [
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40020507",
+      "hash": "sha256:c6739855f2f77b0408c3d26bfe934aba5e0f706f9c500189c102cd403a10546a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Richtsaetze.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40026608",
+      "hash": "sha256:d5decd607e9ea357a563dfa5b7ceab0cc88a8ebe24d745bb13e2dcf855fb394a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Richtsaetze.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 2 bis 5 und 9 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40020510",
+      "hash": "sha256:81baa600868bf8755abd3c22d940fcacbe849989e7052e8afcb45b288ccae597",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Richtsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40023705",
+      "hash": "sha256:87e4a1f52cc08e137e68d17594addccb8523337d970bc0ac736ea706668d35c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 4 und 5 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40020518",
+      "hash": "sha256:978284d3231e5efd87838735afe0bb9c522306ad74bf2cff9810d985bc7d2d36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    }
+  ]
+}

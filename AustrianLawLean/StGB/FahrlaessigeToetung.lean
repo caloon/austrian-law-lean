@@ -228,6 +228,8 @@ Urteil (AGENTS.md 4.8).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 80, 81, 6 Abs 3, 88 Abs 3 StGB (fahrlässige und grob fahrlässige Tötung, Rausch, mehrere Tote, Fassungen bis 2015 und ab 2016), OGH RS0135382 (12 Os 19/25y, OLG Linz aufgehoben), RS0114575, RS0129960, RS0092367, RS0106575 (keine Spannungen; Gemeingefährdung neben § 88 Abs 3 seit der Novelle 2016) | `grobe_fahrlaessigkeit_braucht_beide_elemente`, `ogh_gegen_olg_linz`, `rausch_hebt_strafrahmen`, `kv_tod_in_80_oder_81`, `fassungsvergleich_mehrfachtoetung`, `beurteile_bestimmt_bleibt`, `Sachverhalt.fahrlaessigW_bestimmt_bleibt`, `Sachverhalt.rauschFall81Abs2_bestimmt_bleibt`, `grobW_exakt`
+
 namespace AustrianLawLean.StGB.FahrlaessigeToetung
 
 open AllgemeinerTeil

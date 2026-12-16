@@ -119,6 +119,8 @@ selbst ist unbefristet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 20, 24 NAG | `rwr_plus_hat_freien_arbeitsmarktzugang`, `drei_jahre_braucht_beides`, `nach_ablauf_nur_mit_hindernis`, `abwesenheit_nie_besser`
+
 namespace AustrianLawLean.NAG.Titel
 
 /-- Die Aufenthaltstitel des § 8 Abs 1 NAG, Z 1 bis 13. -/

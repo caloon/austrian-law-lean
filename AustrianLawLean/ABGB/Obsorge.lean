@@ -109,6 +109,8 @@ ist Wertung und daher nicht im Einzelnen modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 138, 177 bis 181, 187 ABGB, OGH RS0130248, RS0130247 | `unverheiratet_nur_mutter`, `scheidung_aendert_obsorge_nicht`, `kontaktrecht_gewalt_untersagt`, `beide_verhindert_niemand_betraut`
+
 namespace AustrianLawLean.ABGB.Obsorge
 
 /-- Wer mit der Obsorge betraut ist. -/

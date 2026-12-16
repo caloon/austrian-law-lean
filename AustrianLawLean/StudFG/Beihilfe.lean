@@ -138,6 +138,8 @@ Zahl der bisher zurückgelegten Semester des Studiums.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 18, 20, 26, 30 bis 32 StudFG | `nach_zwei_semestern_dreissig`, `grenze_erhoeht_sich`, `mehr_abzug_nie_mehr`, `ohne_erfolg_keine_beihilfe`
+
 namespace AustrianLawLean.StudFG.Beihilfe
 
 /-! ## Voraussetzungen (§ 6) -/

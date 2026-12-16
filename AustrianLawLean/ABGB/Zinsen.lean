@@ -44,6 +44,8 @@ Abfrage am 14. 12. 2026, Justiz: `ris.py judikatur "ABGB §1000"` (2 Treffer, be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1000 Abs 2, 3 ABGB, OGH RS0127772, RS0122441 | `eingeklagt_zinseszins_grenze`, `zinseszins_satz`, `faelligkeit_grenzen`, `vereinbarte_frist_geht_vor`
+
 namespace AustrianLawLean.ABGB.Zinsen
 
 open AustrianLawLean.Grundlagen (Datum)

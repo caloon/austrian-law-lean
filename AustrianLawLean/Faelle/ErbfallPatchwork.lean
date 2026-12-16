@@ -51,6 +51,8 @@ Brüchen (`Quote`) und Cent durch.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.2: Patchwork-Nachlass, Pflichtteilsminderung & kinderloser Onkel (ABGB Erbrecht & Testierfähigkeit) | `martin_gesetzliche_erbfolge`, `paul_pflichtteilsminderung`, `lena_16_testierfaehigkeit`, `klara_wohnrecht_wiederverehelichung`, `anton_fuenf_sechstel_und_berta_lebensgefaehrte`
+
 namespace AustrianLawLean.Faelle.ErbfallPatchwork
 
 open ABGB.Erbrecht

@@ -156,6 +156,8 @@ Abgefragt: `ris.py judikatur "WEG §32"` und `"WEG §31"` (Justiz); Kernbestimmu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 20, 28, 31, 32 WEG 2002, OGH RS0135279, RS0110524, RS0083193 | `betriebskosten_nach_anteilen`, `vereinbarung_geht_vor`, `verbrauchsbeschluss_zwei_drittel`, `ruecklage_mindestbetrag`, `indexierter_satz_monoton`, `verstoesse_beispiele`, `verbrauchsbeschluss_nur_verbrauch`
+
 namespace AustrianLawLean.WEG.Verwaltung
 
 open Frist

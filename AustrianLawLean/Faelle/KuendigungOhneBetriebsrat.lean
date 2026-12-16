@@ -61,6 +61,8 @@ siehe `ArbVG/Kuendigungsverfahren` und `ArbVG/Kuendigungsanfechtung`), §§ 120,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.19: Lenzbauer Bürotechnik GmbH wächst, der Betriebsrat fehlt (fiktiv; §§ 40, 50, 105, 107, 120 ArbVG) | `teil1_schwelle`, `teil2_zwoelf`, `teil3_ohne_betriebsrat`, `teil4_mit_betriebsrat`, `teil5_schutz`
+
 namespace AustrianLawLean.Faelle.KuendigungOhneBetriebsrat
 
 open AustrianLawLean.ArbVG.Betriebsrat AustrianLawLean.ArbVG.Kuendigungsverfahren AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Wertung.Wertung

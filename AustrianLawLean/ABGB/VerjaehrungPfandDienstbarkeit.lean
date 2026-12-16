@@ -53,6 +53,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1483, 1488 ABGB, OGH RS0034155, RS0034160 | `in_haenden_bleibt_pfandrecht`, `uebersteigender_teil_erlischt`, `lesarten_pfand_weichen_ab_gdw`, `ohne_widersetzlichkeit_nie`, `drei_jahre_grenze`, `richterliche_hilfe_verhindert`, `nicht_wahrnehmbar_offen`
+
 namespace AustrianLawLean.ABGB.VerjaehrungPfandDienstbarkeit
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

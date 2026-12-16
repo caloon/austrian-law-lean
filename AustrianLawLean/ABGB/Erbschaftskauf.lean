@@ -69,6 +69,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1278–1283 ABGB, OGH RS0013018, RS0038221, RS0022350, RS0025410 | `form_gdw`, `formpflicht_lesarten`, `anspruch_beispiele`, `begraebnis_nur_ohne_vereinbarung`, `haftung_beispiele`
+
 namespace AustrianLawLean.ABGB.Erbschaftskauf
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

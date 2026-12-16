@@ -49,6 +49,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 321h bis 321j StGB (Verletzung der Aufsichtspflicht, Unterlassen der Meldung einer Straftat, Strafausschluss außerhalb des Anwendungsbereichs), Strafrahmen in Monaten, keine Rechtsprechung gefunden | `beurteile321h`, `beurteile321i`, `wirkung321j`, `fehlendes_merkmal_schlaegt_offen`
+
 namespace AustrianLawLean.StGB.VorgesetztenAufsicht
 
 open AustrianLawLean.Grundlagen.Wertung

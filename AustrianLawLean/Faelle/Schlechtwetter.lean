@@ -45,6 +45,8 @@ gilt ab 1. November 2026).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktiv, ohne Nummer): Dauerregen auf der Dachbaustelle (BSchEG 1957): Feiertag, Höhe, Anwesenheit, Rückerstattung | `selma_feiertag`, `selma_anspruch_hoehe`, `selma_erstattung`
+
 namespace AustrianLawLean.Faelle.Schlechtwetter
 
 open BSchEG.Anspruch BSchEG.Hoehe

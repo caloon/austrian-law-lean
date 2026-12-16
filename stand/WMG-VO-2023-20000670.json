@@ -1,0 +1,31 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000670",
+  "normen": [
+    {
+      "kurz": "WMG-VO 2023",
+      "land": "Wien",
+      "gesetzesnummer": "20000670",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40015733",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2023 (Paar noch 75 Prozent)",
+      "ausser_kraft": "2023-12-31"
+    },
+    {
+      "kurz": "WMG-VO 2023",
+      "land": "Wien",
+      "gesetzesnummer": "20000670",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40015738",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 63/2022, Kundmachung 20.12.2022, in Kraft 1.1.2023"
+    }
+  ]
+}

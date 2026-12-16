@@ -1,0 +1,114 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001700",
+  "normen": [
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40029464",
+      "hash": "sha256:6c0f8b466b9f4ad81aa8be172e492c7128fb6c9ea44de9fa61a63b972363dfed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40029466",
+      "hash": "sha256:2411b05dfaa6dacfa5ef9ab5393de3d4fd2ca20bd6f134d03d7ec6870c58d048",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40029467",
+      "hash": "sha256:46a0946a1a1abc2b2a8e22c0623317abe0671981af21691369bb04d41dde3bb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40029468",
+      "hash": "sha256:ae8bca7df5dcf79d4d05f2f3916e0ca5be4738fe120bf2c45a2a1258ccab76de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40029470",
+      "hash": "sha256:66155652069c63bd0743165d49a41fc3a1ce4ed90b445f4812b26aa2b9b7194f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40029471",
+      "hash": "sha256:8faea3681ba828788bb42047df1920edfe82bc7874cf3770c83fd71193a2112e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40029475",
+      "hash": "sha256:1a0bc5fa03e72b6276957f12c0b618ef782a28f9157a1084deb438c8097aab39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StZWAG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ]
+    }
+  ]
+}

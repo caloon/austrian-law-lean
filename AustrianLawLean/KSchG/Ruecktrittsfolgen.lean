@@ -90,6 +90,8 @@ Wertungen (`Wertung`); ob sie vorliegen, entscheidet der Aufrufer oder bleibt of
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 27 KSchG (Rückabwicklung, Vorauszahlungskauf), § 1000 ABGB, OGH RS0065450, RS0114404, RS0131330 | `gewahrsam_allein_keine_wertminderung`, `wertersatz_nie_ueber_wert`, `wertersatz_bestimmt_bleibt`, `erster_fall_genuegt`, `fremdwaehrungskredit_kein_ruecktritt`
+
 namespace AustrianLawLean.KSchG.Ruecktrittsfolgen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

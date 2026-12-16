@@ -33,9 +33,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ris  # noqa: E402
+import zwischenspeicher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / ".ris-cache"
+CACHE = zwischenspeicher.schreibziel()  # im Worktree der des Haupt-Checkouts
 RICHTLINIEN_DIR = ROOT / "quellen" / "richtlinien"
 
 LAND = {"LWI": "LrW", "LNO": "LrNO", "LOO": "LrOO", "LSB": "LrSbg", "LST": "LrStmk", "LTI": "LrT",
@@ -69,8 +70,10 @@ def text(nr: str) -> str:
             NICHT_PRUEFBAR.add(nr)
             return ""
         return t
-    CACHE.mkdir(exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
     p = CACHE / f"{nr}.txt"
+    if not p.exists():
+        p = zwischenspeicher.finde(f"{nr}.txt") or p  # auch der Zwischenspeicher des Worktrees
     if not p.exists():
         teile = ris.abschnitte(url(nr))
         p.write_text(" ".join(teile.values()) or "", encoding="utf-8")

@@ -298,6 +298,8 @@ und `art19_mindestbetrag_grenze` entfalten die jeweilige Definition und sichern 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5, 7, 9, 15 EisbBFG (§ 8 nur zitiert); § 78b EisbG; § 902 ABGB; Art. 19 VO (EU) 2021/782; VwGH 2013/03/0105, SCK-Prüfkriterien in BVwG W271 2144103-1 & W158 2234338-1, OGH RS0017517 (25-%-/50-%-Staffel & höhere Gewalt vs. Streik eigenes Personal, 50-Cent-Rundung, Pünktlichkeitsgrad-Modalitäten & Fernverkehr, Jahresfrist- und 4-Euro-Lesarten) | `art19_staffel_grenzen`, `hoehere_gewalt_alt_vs_neu_2021_782`, `streik_eigenes_personal_nicht_befreit`, `runde50Cent_grenzen`, `zeitkarte_schwellen_grenze`, `bagatell_lesarten_divergenz`, `puenktlichkeit_modalitaeten_spannung`, `puenktlichkeit_fernverkehr_einzelfall`, `jahresfrist_lesarten_divergenz`, `unternehmen_schuldet_auch_unter_400_cent`
+
 namespace AustrianLawLean.EisbBFG.Entschaedigung
 
 open AustrianLawLean.AVG.Fristen

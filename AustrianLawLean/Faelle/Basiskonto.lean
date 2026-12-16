@@ -65,6 +65,8 @@ VZKG § 23 (`NOR40266413`), § 24 (`NOR40189950`), § 25 (`NOR40181601`), § 26 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.10: Das Basiskonto nach der Pfändung | `dragana_basiskonto`, `dragana_kuendigung`, `dragana_kontowechsel`
+
 namespace AustrianLawLean.Faelle.Basiskonto
 
 open VZKG

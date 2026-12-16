@@ -72,6 +72,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 43a Abs 1 bis 4 und § 80b Abs 1 und Abs 2 Z 3 und 4 SchUG (BGBl. I Nr. 117/2025), § 82 Abs 29 Z 1 (BGBl. I Nr. 76/2026), § 2b PrivSchG: Kopftuchverbot für Schülerinnen bis zur Vollendung des 14. Lebensjahrs nach dem Wortlaut (Inkrafttreten 1. 9. 2026, Anwendung ab Schulbeginn, Alter mit zwei Lesarten am 14. Geburtstag, Folgen, Strafe der Erziehungsberechtigten); die Verfassungsmäßigkeit bleibt immer offen; VfGH G76/2026 ua, G4/2020 (frühere Fassung) | `schulbeginn_2026`, `stichtage_grenzen`, `anzuwenden_impliziert_in_kraft`, `alter_grenzen`, `lesart_beginn_iff`, `lesart_ende_iff`, `alter_nur_am_geburtstag_offen`, `alle_ausgaenge`, `untersagt_voraussetzungen`, `feststehender_grund_schlaegt_offen`, `nichtErfasst_ist_nicht_erlaubt`, `verfassung_immer_offen`, `folge_injektiv`, `z4_grenzen`, `ohne_gespraech_keine_uebertretung`, `uebertretung_beispiele`, `strafrahmen_grenzen`
+
 namespace AustrianLawLean.SchUG.Kopftuchverbot
 
 open AustrianLawLean.Grundlagen (Datum Bundesland)

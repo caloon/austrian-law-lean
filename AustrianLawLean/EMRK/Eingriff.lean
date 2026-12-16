@@ -177,6 +177,8 @@ nie „zulässig“. Welche Stufen Wertung sind und welche nicht:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 8, 10, 11 EMRK als Eingriffsprüfung (Schutzbereich, Eingriff, Gesetz, Ziel, Verhältnismäßigkeit), VfGH E1446/2025; der Eingriff selbst ist seit AP 204 eine Wertung mit Offen-Ausgang (VfGH E3165/2025, G26/2025, E2102/2025) | `gerechtfertigt_iff`, `ohne_grundlage_nie_gerechtfertigt`, `entscheidet_verhaeltnismaessig`, `pruefe_wie_bisher`, `pruefe_eingriff_offen`, `pruefe_offen_exakt`
+
 namespace AustrianLawLean.EMRK.Eingriff
 
 open Grundlagen.Wertung

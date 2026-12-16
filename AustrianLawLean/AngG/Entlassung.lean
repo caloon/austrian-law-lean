@@ -72,6 +72,8 @@ Das Ergebnis `Ergebnis` hat einen Offen-Ausgang. `berechtigtOderNicht` führt es
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 27 Z 1 und Z 6 AngG: Entlassung wegen Ehrverletzung gegen den Dienstgeber (berechtigte Kritik, Wahrheit und guter Glaube, Entschuldbarkeit als Gegengründe); Brücke zu `AngG.Arbeitsvertrag` | `kreis_geschlossen`, `entschuldbar_kein_grund`, `berechtigte_kritik_kein_grund`, `sonstige_kein_grund`, `offen_nicht_unberechtigt`, `z1_genuegt`, `offen_nie_kein_grund`
+
 namespace AustrianLawLean.AngG.Entlassung
 
 open AustrianLawLean.Grundlagen.Wertung

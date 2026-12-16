@@ -103,6 +103,8 @@ Verwandtschaftsverbot. Rechtsprechung dazu gibt es im RIS nicht (Justiz, VwGH, V
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 5, 6, 45 EPG, § 41 ABGB (Partnerschaftsfähigkeit, Begründungshindernisse in beiden Fassungen vor und nach dem 1. 8. 2025, Form) | `partnerschaftsfaehig_iff`, `vetter_nach_fassung`, `neue_fassung_verbietet_mehr`, `fassung_nach_begruendung`, `zulaessig_iff`, `minderjaehrig_nie_zulaessig`
+
 namespace AustrianLawLean.EPG.Begruendung
 
 open Grundlagen

@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1216a bis 1216e ABGB, OGH RS0131904, RS0131902, RS0062306, RS0131903, RS0061907 | `verwalter_zustimmung_noetig`, `andere_art_bei_glaeubigerbefriedigung_nein`, `abberufung_einstimmig`, `handeln_gesamtvertretung`, `fehlbetrag_nachschuesse_hoechstens`
+
 namespace AustrianLawLean.ABGB.GesbRLiquidation
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

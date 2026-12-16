@@ -89,6 +89,8 @@ Art 35a gemeint, die den Untersuchungsausschüssen der anderen Länder entsprich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Untersuchungsausschuss (Untersuchungskommission in Oberösterreich) in den Landesverfassungen: Minderheitsrecht, Bruchteil der Mitglieder, Parteirechte | `minderheitsrecht_laender`, `bruchteil_ist_minderheit`, `bruchteil_iff_mindestzahl`, `ein_drittel_noe`, `wien_ein_viertel`, `erreicht_monoton`, `einsetzung_in_jedem_land_geregelt`, `einsetzungsurteil_ausgaenge`
+
 namespace AustrianLawLean.Landesverfassung.Untersuchung
 
 open Grundlagen

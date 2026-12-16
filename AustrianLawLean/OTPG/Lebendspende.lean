@@ -139,6 +139,8 @@ kann wechseln, wenn eine zuvor offene frühere Wertung nun als Hürde feststeht)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 8, 9 OTPG (Alter, Aufklärung, Einwilligung, Nachsorge), §§ 21, 24, 902, 903 ABGB | `minderjaehrig_nie`, `spende_vor_18_geburtstag_unzulaessig`, `verzicht_ohne_wirkung`, `widerruf_stoppt`, `OTPG.Lebendspende.zulaessig_nur_wenn`, `OTPG.Lebendspende.Spende.aufklaerungOk_bestimmt_bleibt`, `OTPG.Lebendspende.Spende.zulaessigWertung_bestimmt_bleibt`, `OTPG.Lebendspende.Spende.ergebnis_bestimmt_bleibt`, `OTPG.Lebendspende.offen_nie_zulaessig` (verbleibende `Bool`-Voreinstellungen: `OTPG.Lebendspende.Spende.entscheidungsfaehig` `true` = permissiv nach der Zweifelsvermutung des § 24 Abs 2 Satz 2 ABGB; `OTPG.Lebendspende.Spende.gewinnZugewendetOderVersprochen`, `OTPG.Lebendspende.Spende.widerrufen` `false` = permissiv; `OTPG.Lebendspende.Spende.aufklaerungDurchArzt`, `OTPG.Lebendspende.Spende.aufklaerungMuendlich`, `OTPG.Lebendspende.Spende.aufklaerungSchriftlich`, `OTPG.Lebendspende.Spende.eingewilligt`, `OTPG.Lebendspende.Spende.einwilligungSchriftlich`, `OTPG.Lebendspende.Spende.einwilligungDatiert`, `OTPG.Lebendspende.Spende.unterschrieben`, `OTPG.Lebendspende.Spende.unterschriftsunfaehig`, `OTPG.Lebendspende.Spende.dreiZeugenUnabhaengig`, `OTPG.Lebendspende.Spende.untersucht` `false` = streng gegen die Zulässigkeit)
+
 namespace AustrianLawLean.OTPG.Lebendspende
 
 open Grundlagen

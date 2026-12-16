@@ -86,6 +86,8 @@ Abgefragt (RIS, Justiz, 12. 12. 2026): `EheG §43` (5 Treffer, Rechtssätze mit 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 43, 44 EheG, OGH RS0056361 | `wissen_tabelle`, `wusste_allein_kein_aufhebungsrecht`, `fruehere_ehe_bleibt_aufgeloest`, `aufloesung_ohne_aufhebung_tag_offen`, `tagOffen_gdw`
+
 namespace AustrianLawLean.EheG.Wiederverheiratung
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -94,6 +94,8 @@ Parameter; ob sie gleich sind, wird hier nicht behauptet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Wien und Oberösterreich im Vergleich (sieben Länder `none`) | `schonvermoegen_wien_ooe_gleich`, `oberoesterreich_kinder_nie_mehr_als_wien`, `beide_schliessen_subsidiaer_schutz_aus`
+
 namespace AustrianLawLean.Sozialhilfe
 
 open Grundlagen

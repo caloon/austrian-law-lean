@@ -1,0 +1,77 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000111",
+  "normen": [
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12001063",
+      "hash": "sha256:e258e1b847a0cfb29002f0d2e30009ffeada0a4e723bac04c49487bdb05c612c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB12001064",
+      "hash": "sha256:6295421292ee6726d99abe4f7fe9d92ca6ce740aa1e6d12483ae3fe40e65bef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12013049",
+      "hash": "sha256:1f73cfa8452efad5a3f85f2b5b447f81fb93872ccee91ce933d16bade57588f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12013050",
+      "hash": "sha256:80788b4837a954e87fc7fc385b4586037922ad9ae4528a507fc2325f46cd2b6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB12013051",
+      "hash": "sha256:060493aa5f7425f4b810b71199fd515a9ad52613512fa85a9834680fda113af9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

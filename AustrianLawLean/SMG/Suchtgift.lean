@@ -140,6 +140,8 @@ das nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 28, 28a, 28b SMG, § 1 SGV, OGH RS0124624, RS0126214, RS0131857 | `unter_grenzmenge_nur_27`, `besitz_ueber_grenzmenge_ohne_vorsatz_bleibt_27`, `gewoehnung_mildert_27`
+
 namespace AustrianLawLean.SMG.Suchtgift
 
 open StGB.AllgemeinerTeil

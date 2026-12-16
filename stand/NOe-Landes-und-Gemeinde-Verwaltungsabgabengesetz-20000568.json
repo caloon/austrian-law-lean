@@ -1,0 +1,20 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000568",
+  "normen": [
+    {
+      "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000568",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40063399",
+      "hash": "sha256:1ba317d71c370a9a375ef58dde854f88a68e841297a93b4104431c14863a4935",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

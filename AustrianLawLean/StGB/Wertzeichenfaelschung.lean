@@ -63,6 +63,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 238 bis 240 StGB (Wertzeichen, Tätige Reue) | `beurteile238`, `beurteile239`, `aufhebung`
+
 namespace AustrianLawLean.StGB.Wertzeichenfaelschung
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -154,6 +154,8 @@ Stimmberechtigten je Land sind Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 41 Abs 2 B-VG, §§ 6 bis 9, 13, 14, 17 VoBG 2018, §§ 2, 3 WEviG, VfGH WIII1/2019, WIII1/2026 | `stimmberechtigt_iff`, `geburtstag_letzter_tag`, `vorliegt_mono`, `laender_alternative_ueberfluessig`, `rueckerstattung_fuenffach`
+
 namespace AustrianLawLean.VoBG.Eintragung
 
 open AVG.Fristen (Tag Datum Kalender wtNr plusMonate)

@@ -131,6 +131,8 @@ Sicherungsfall (§ 50 Abs 2) und wird vom Aufrufer übergeben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 45, 46, 47, 51, 61 ESAEG (zwei Fassungen: bis 31.12.2027, ab 1.1.2028) | `entschaedigung_le_hoechstbetrag`, `juristische_person_nie_mehr`, `vorsorgekasse_nur_bis_2027`, `konto_zuerst_einlagensicherung`
+
 namespace AustrianLawLean.ESAEG.Anlegerentschaedigung
 
 open Grundlagen

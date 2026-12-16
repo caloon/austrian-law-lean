@@ -65,6 +65,8 @@ vom Religionsunterricht gilt § 2 Abs 2 RelKEG (Rechtssätze dort: `RelKEG/Kinde
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Religionsunterrichtsgesetz: Pflichtgegenstand für Angehörige anerkannter Kirchen, Freigegenstand an Berufsschulen, Abmeldung durch die Eltern bis zur Vollendung des 14. Lebensjahres, danach durch den Schüler, der Tag des 14. Geburtstags bleibt offen; Anschluss an § 2 Abs 2 RelKEG | `abmelder_am_geburtstag_offen`, `teilnahme_ausgaenge`, `unwirksame_abmeldung_bleibt_pflicht`, `abmeldung_beginn_offen_nie_abgemeldet`, `ohne_schriftform_pflicht`, `ohne_zustimmung_pflicht`, `mit_zustimmung_abgemeldet`
+
 namespace AustrianLawLean.RUG.Religionsunterricht
 
 open AustrianLawLean.Grundlagen Grundlagen.Wertung RelKEG.Kindererziehung

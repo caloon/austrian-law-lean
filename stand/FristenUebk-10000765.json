@@ -1,0 +1,83 @@
+{
+  "gesetzesnummer": "10000765",
+  "normen": [
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12010626",
+      "hash": "sha256:694f240c892b309f11ede1ebf98a4ac612bfcee13a225859ef49f4a005c31cc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/GlBG/Fristen.lean",
+        "AustrianLawLean/Grundlagen/Fristende.lean",
+        "AustrianLawLean/LDG/Ernennung.lean",
+        "AustrianLawLean/LDG/Ruhestand.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/WaffG/Waffenverbot.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12010622",
+      "hash": "sha256:08f14201c7dda64aa043b2314f904ddde657c854bab3ac74f0c7a6949d27944e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Zivil-, Handels- und Verwaltungsrechts, durch Gesetz festgesetzt; PStG: Verwaltungsrecht); Issue #181, Paket G"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12010625",
+      "hash": "sha256:39af85b48aa1456c4da8d3ba0c143d768a4b650dca429bf3ec70c35f46e4faed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Wochenfrist); Issue #181"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40232557",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean",
+        "AustrianLawLean/LDG/Ruhestand.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181, Issue #271"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12010632",
+      "hash": "sha256:c8993df2cca7ab58f28834fc44bbeab66ef2345cbd618605475dc524e0a012bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Fristende.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 11 zitiert (Fristende im Anwendungsbereich, Paket G)"
+    }
+  ]
+}

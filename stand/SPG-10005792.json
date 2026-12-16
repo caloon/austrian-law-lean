@@ -1,0 +1,67 @@
+{
+  "gesetzesnummer": "10005792",
+  "normen": [
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40235793",
+      "hash": "sha256:0b52aa9e5258cc43341f136100f4c3eace275b4552027a2bb13bc6a434203b69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SPG/Betretungsverbot.lean",
+        "AustrianLawLean/WaffG/Vorlaeufig.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40229126",
+      "hash": "sha256:a05c925d8b1479b8aaefbe34a0895d26b92c589e135821fbfa09c3ae94b9fb0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SPG/Betretungsverbot.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "NOR40185376",
+      "hash": "sha256:a0f5a2456b1d75a2516ddf544f06900935829569f7ccf2218716cfa60ffcb66e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SPG/Normverdeutlichung.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SPG §38a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SPG/Betretungsverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SPG §38b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SPG/Normverdeutlichung.lean"
+      ]
+    }
+  ]
+}

@@ -78,6 +78,8 @@ Berichts nicht beendet ist (Abs 3 Satz 1); das Modell nimmt das als Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 108 B-VG; §§ 8, 13, 59a, 113, 114, 129c WStV (Gemeinderat als Landtag, Stadtsenat als Landesregierung, Bürgermeister als Landeshauptmann; Antrag auf Untersuchungsausschuss mit 25 Unterstützern) | `alsGemeindeorgan_alsLandesorgan`, `alsLandesorgan_alsGemeindeorgan`, `alsLandesorgan_injektiv`, `landtag_ist_gemeinderat`, `hoechstzahl_antraege`, `antragsurteil_drei_ausgaenge`
+
 namespace AustrianLawLean.Landesverfassung.Wien
 
 open Tabelle

@@ -1,0 +1,90 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001237",
+  "normen": [
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028518",
+      "hash": "sha256:4bc63ab7621cd77f1c54423f15ac5713ff128619098cd76f8ec93633966857d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40028519",
+      "hash": "sha256:4941216a20de824895eef97e27a5cc422e59fb03c8c894abde46e05d7d3f180f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40028520",
+      "hash": "sha256:4d08ade85d135b8b768e635978f5a94611977019079eaeecdbff10d98acc6881",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LSB40028747",
+      "hash": "sha256:2474a41dd214f616cadb2332fec8d82e20a6a5f65aec0d1ad1a7afc0dc098d3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40028522",
+      "hash": "sha256:6dd2db2903e524b3430ae1ae5e60bec7b3341fec7483e66c3a034950b1e8ea88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40028524",
+      "hash": "sha256:48e6044135481ab0c4ac260c62cd41f1c33658225e5c0afba280fc1984742376",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

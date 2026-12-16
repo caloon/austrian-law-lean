@@ -82,6 +82,8 @@ Der 1. Juli 2026 selbst gehört schon zur neuen Fassung („ab diesem Zeitpunkt�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 0, 1, 10, 10a, 11, 12 EAVG 2012 (Stichtag 1. Juli 2026, zwei Fassungen, Richtlinien) | `beispiel_stichtag`, `fassung_nach_stichtag`, `fassung_vor_stichtag`
+
 namespace AustrianLawLean.EAVG.Uebergang
 
 open Grundlagen

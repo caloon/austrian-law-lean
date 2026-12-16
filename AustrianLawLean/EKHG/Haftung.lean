@@ -253,6 +253,8 @@ Beträge, nichts zum Mitverschulden), Materialien 1959 nicht gefunden. (4) Die V
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5, 7, 9, 15, 16 EKHG, OGH RS0058461, RS0058467, RS0058840, RS0153202, 2 Ob 224/65, 2 Ob 25/78, 2 Ob 252/03b, ErläutRV 470 BlgNR VIII. GP | `fehler_verhindert_ausschluss`, `tier_allein_genuegt_nicht`, `verreissen_haftet_trotz_sorgfalt`, `befreit_ohne_gegenausnahme`, `anderer_verlauf_offen`, `tiereigentuemer_wortlaut_anders`, `kapital_nie_ueber_hoechstbetrag`, `rentengrenze_sinkt_mit_kapital`, `verringerung_summe_hoechstens_hoechstbetrag`
+
 namespace AustrianLawLean.EKHG.Haftung
 
 open ABGB.Schadenersatz

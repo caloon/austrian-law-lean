@@ -1,0 +1,49 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000003",
+  "normen": [
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LSB40023990",
+      "hash": "sha256:f0ef305a2fd73730577e833d2e91294d608a9e04bc1661391584c242eca2e5ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40028669",
+      "hash": "sha256:2662f4c1058f9b09a18eb6f85b0fcdd160b80c4e74963d22ecf4c81e1070ce4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40028860",
+      "hash": "sha256:f9f782c4018893447c0ae89890973801c5add9ce2914da6ceb23b78a0259e134",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "Fassung seit 1.1.2025: geschützte Lebensräume (Gewässer ab 20 m², Feuchtwiesen über 2 000 m²); in der Fassung vom 1.1.2030 gleich",
+      "land": "Salzburg"
+    }
+  ]
+}

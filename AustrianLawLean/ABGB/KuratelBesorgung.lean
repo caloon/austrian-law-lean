@@ -59,6 +59,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, mit Text: § 279 (15 Treffer), § 280 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 279–284 ABGB, OGH RS0143769 | `darfBetraut279_gdw`, `haftet280_gdw`, `lesarten_vermutung280_weichen_nur_ab`, `regel283_hoechstens_fuenf_prozent`, `lesarten_zehnprozent283_weichen_nur_ab`, `anspruch283_aufgehoben_offen`
+
 namespace AustrianLawLean.ABGB.KuratelBesorgung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

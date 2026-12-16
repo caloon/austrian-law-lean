@@ -83,6 +83,8 @@ Unwirksamkeit von Vereinbarungen im Einzelnen (Abs 5, § 27 MRG), die sonstigen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 17a MaklerG | `vermieter_zuerst_dann_nie_der_suchende`, `moeglich_nur_bei_erstauftrag_ohne_verflechtung`, `ohne_geschaeft_keine_provision`
+
 namespace AustrianLawLean.MaklerG.Provision
 
 /-- Gründe, aus denen kein Provisionsanspruch besteht. -/

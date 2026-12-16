@@ -1,0 +1,183 @@
+{
+  "gesetzesnummer": "10011138",
+  "normen": [
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40260657",
+      "hash": "sha256:d7291486d7ea8b0434e64e8eda8a0f8eab414c9ffb4c5a35a1c322db63cf7468",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1: Erfordernisse für die Ausübung des ärztlichen Berufes"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260674",
+      "hash": "sha256:21b74d2550d794d1dbc410a84fd86f8a39c742f7a4e2fd34a67f4ddf906a52f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1: Erfordernisse für die selbständige Berufsausübung, Eintragung in die Ärzteliste"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40279703",
+      "hash": "sha256:a758ad68dcc757853dd2ee153cb13b57b91c44bf21cafeb3af9369f07195a2aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Eintragung und Ausübung; Nachweis frisch"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40279712",
+      "hash": "sha256:85822c7de1e609ef24e35c2ba62600137bef5af2dc96ce0f2cb0a701e9c9035a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1 Z 3: Erlöschen nach länger als sechs Monaten Einstellung (Lesart der Zählung)"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12142686",
+      "hash": "sha256:3cd16aa086ba1a468ed9756f09e3ca736b5806b1b4cf5417158604d610bb570f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Heilbehandlung.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Erste Hilfe bei drohender Lebensgefahr"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40279709",
+      "hash": "sha256:90367c70f2bab8548649217eff272217316b566c49691dee2b5c9c016884fc78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufspflichten.lean",
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Abs 2c, 3 bis 5: Übertragung ärztlicher Tätigkeiten, Studierende, Meldung"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40279710",
+      "hash": "sha256:fa72eaa427f3cf9b125895407110fe34062ce36bc4aa36ab89b529a091ce5ca1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Dokumentation.lean",
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/GuKG/Pflichten.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Dokumentation: erste Kopie unentgeltlich, Aufbewahrung zehn Jahre"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40217871",
+      "hash": "sha256:08124e2a47eac9feb3a8b963bfee18e368bed3d5dde449b12cb3cd3be5122c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Verschwiegenheit.lean",
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/GuKG/Pflichten.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Verschwiegenheit, Ausnahmen, Anzeigepflicht bei Verdacht (Abs 4 bis 6)"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40250637",
+      "hash": "sha256:e5d69e22a3ede19a3476eb3e6fd860cec25dc1046f4c4adb0d407e3a3b937a9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
+      ],
+      "notiz": "nur Abs 8 (Pensionssicherungsbeitrag, höchstens 20 vH) im Praxisfall 32 zitiert, nicht modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §59",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Dokumentation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Verschwiegenheit.lean"
+      ]
+    }
+  ]
+}

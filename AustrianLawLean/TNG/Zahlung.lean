@@ -109,6 +109,8 @@ Rechtsprechungssatz: obiter, keine Entscheidung zum TNG 2011).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 15, 16, 18 TNG 2011: Anzahlungsverbot, Ratenplan, Kündigung, Strafen; OGH RS0115410 | `ruecktritt_oder_zahlung`, `rueckforderung_beispiele`, `gleiche_raten_gdw_teilbar`, `kuendigung_vor_faelligkeit`, `kuendigungsrecht_novelle`
+
 namespace AustrianLawLean.TNG.Zahlung
 
 open AustrianLawLean.TNG.Begriffe

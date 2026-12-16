@@ -57,6 +57,8 @@ Wertung zu entscheiden. Der Wortlaut der verglichenen Normen steht in den Module
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Brücke: Merkmale des GlBG gegen Art 7 B-VG, BVG gegen rassische Diskriminierung und Art 14 EMRK (Zuordnung als Lesart, Übertragung eines Sachverhalts ohne Rechtfertigung), VfGH G230/2021, LG für ZRS Wien (nicht bindend) | `geschlecht_in_beiden_listen`, `alter_kein_bvg_merkmal`, `uebertragung_entscheidet_nie`, `geschlecht_strenger_massstab`, `sexuelle_orientierung_emrk_streng`, `ethnische_herkunft_emrk_streng`, `sonstiger_status_bleibt_offen`
+
 namespace AustrianLawLean.GlBG.Verfassung
 
 open Grundlagen.Wertung

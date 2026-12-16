@@ -95,6 +95,8 @@ zu § 14 gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 19 WEviG 2018 | `satz_je_jahr`, `satz_monoton`, `schwelle_gdw`, `neuerSatz_gleicher_index`, `anweisungsfrist_beispiel`
+
 namespace AustrianLawLean.WEviG.Kosten
 
 open Grundlagen Grundlagen.Datum

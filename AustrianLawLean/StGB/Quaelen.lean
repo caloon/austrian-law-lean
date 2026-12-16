@@ -45,6 +45,8 @@ Die Abgrenzung der Erziehungsbefugnis (RS0133835), Konkurrenzen (RS0093067), Ver
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 92, 93 StGB (Quälen oder Vernachlässigen, Überanstrengung), OGH RS0093099, RS0093155, RS0093187 | `quaelen_grenze_18`, `quaelen_folgen`, `ohne_fuersorge_nicht`, `ueberanstrengung_abs2_wie_92`
+
 namespace AustrianLawLean.StGB.Quaelen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

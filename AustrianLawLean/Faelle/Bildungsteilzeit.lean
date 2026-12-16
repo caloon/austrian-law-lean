@@ -69,6 +69,8 @@ AVRAG § 11 (`NOR40272333`), § 11a (`NOR40272334`); AMSG § 37e (`NOR40272313`)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.13: Katharina, Eva und Jonas: Bildungsteilzeit, Beihilfe nur als Kann-Leistung | `katharina_kein_altes_geld`, `eva_uebergangsrecht`, `katharina_beihilfe_kurs_zu_klein`, `jonas_nur_beihilfe`
+
 namespace AustrianLawLean.Faelle.Bildungsteilzeit
 
 open AVRAG.Weiterbildung AlVG.Weiterbildungsgeld

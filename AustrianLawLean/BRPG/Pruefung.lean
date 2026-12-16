@@ -172,6 +172,8 @@ legt nach dem Wortlaut nur fest, welche Prüfungen das sind.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4 Abs 3a, 6 Abs 1a, 7, 8b, 9 BRPG; VfGH V 11/2018 (Entfall nur über die Verordnung, Spannung), V 68/2017; BVwG W224 2143357-1, W111 2294156-2, W203 2240626-1 | `entfall_nur_nach_verordnung`, `anerkennung_nur_gleiches_fach`, `wiederholung_abstand`, `vorschriften_monoton`, `bestanden_hat_beurteilte`, `bestanden_kein_nicht_genuegend`
+
 namespace AustrianLawLean.BRPG.Pruefung
 
 open AustrianLawLean.Grundlagen

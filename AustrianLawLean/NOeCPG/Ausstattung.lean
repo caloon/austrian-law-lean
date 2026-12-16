@@ -31,6 +31,8 @@ Die Hälfte für Männer und Frauen (§ 6 Abs 3), das Pißstand-Ersatzrecht, die
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 2 und 4 NÖ CPG | `achter_grenzen`, `zwanzig_grenzen`, `dreissig_grenzen`, `achter_knapp`, `achter_monoton`, `wasser_weg_grenze`
+
 namespace AustrianLawLean.NOeCPG.Ausstattung
 
 /-! ## Anzahl je angefangene Gruppe -/

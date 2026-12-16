@@ -50,6 +50,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (die Rechtsprechung 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20 AVG (Ladung, Inhalt, Erscheinenspflicht, Zwangsmittel, Benachrichtigung) | `fehlend_satz1_gdw`, `ohne_androhung_oder_zustellung_nie`, `zwangsmittel_monoton`, `benachrichtigungErfuellt_beispiele`
+
 namespace AustrianLawLean.AVG.Ladung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

@@ -60,6 +60,8 @@ gegen den Unternehmer gelesen. (4) Die Analogie auf Verwertungsabreden (RS011875
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12 KSchG, OGH RS0115302, RS0108387, RS0065627, RS0118751, RS0115404 | `wechsel_bleibt_wirksam`, `beweis_mindert_nur_bis_null`, `faelligkeit_zum_vertragszeitpunkt`, `bedingte_abtretung_nicht_verboten`, `ersatz_wie_wechsel`
+
 namespace AustrianLawLean.KSchG.Sicherungsverbote
 
 /-! ## Orderwechsel (§ 11 KSchG) -/

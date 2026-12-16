@@ -76,6 +76,8 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §n"` für die §§ 35, 36, 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 35 bis 38, 61, 62 GlBG (Belästigung, Inserieren von Wohnraum mit Ermahnung und Geldstrafe bis 360 Euro, Schadenersatz und Entschädigung mit Mindestbetrag 1 000 Euro bei Belästigung, Beweislast, Klagefrist als Lesart, Begründungspflicht, Klagsverband), OGH RS0124660, RS0134383 | `belaestigung_ausgaenge`, `guetter_belaestigung_grenzen`, `abs1_ohne_betrag`, `guetter_beweislast_ausgaenge`, `ohne_frist_offen`, `grenzen_lesart_drei_jahre`, `inserat_ausgaenge`, `geldstrafe_grenzen_inserat`, `klagsverband_nur_auf_verlangen`
+
 namespace AustrianLawLean.GlBG.GueterRechtsfolgen
 
 open Grundlagen.Wertung

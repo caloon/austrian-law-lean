@@ -1,0 +1,21 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000568",
+  "normen": [
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LOO40012496",
+      "hash": "sha256:cb33679b31859c015edc94f111753a24d02dc3af328edcbb2544de3d51c312aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme von Patienten; Abs 8 „soweit die Voraussetzungen nach Abs. 1 bis 7 gegeben sind“ (Ausführungsgesetz, Issue #128)."
+    }
+  ]
+}

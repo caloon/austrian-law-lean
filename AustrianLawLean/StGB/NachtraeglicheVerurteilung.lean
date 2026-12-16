@@ -66,6 +66,8 @@ Keine dokumentierte Abweichung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 31, 31a, 40 StGB (Zusatzstrafe, nachträgliche Milderung), OGH RS0090661, RS0113612, RS0127461, RS0133842 | `zusatz_beispiele`, `zusatz_in_grenzen`, `auslaendisch_gleich`, `tagessatz_faelle`
+
 namespace AustrianLawLean.StGB.NachtraeglicheVerurteilung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

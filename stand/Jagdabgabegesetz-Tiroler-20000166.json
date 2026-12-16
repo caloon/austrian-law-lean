@@ -1,0 +1,35 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000166",
+  "normen": [
+    {
+      "kurz": "Jagdabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000166",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40009618",
+      "hash": "sha256:d30ae950384d62606b31316629d89fb9ad8a7dbab2786b7f0fa134fbdb8c0a3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Jagdabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000166",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40009620",
+      "hash": "sha256:4609f95205179eeab96a17418cb30b59dd385824f4a8133fcba408f09a8568ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

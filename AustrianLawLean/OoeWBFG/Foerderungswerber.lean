@@ -60,6 +60,8 @@ Entscheidung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze`
+
 namespace AustrianLawLean.OoeWBFG.Foerderungswerber
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

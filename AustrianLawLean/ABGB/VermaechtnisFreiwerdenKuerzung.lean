@@ -71,6 +71,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 689 bis 694 ABGB, OGH RS0012664, RS0012644, RS0015327, RS0012659 | `unterhalt_vor_anderen`, `summe_hoechstens_verfuegbar`, `lesarten_692_weichen_ab_gdw`, `anteil_plus_abzug`
+
 namespace AustrianLawLean.ABGB.VermaechtnisFreiwerdenKuerzung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -64,6 +64,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1452"` (8 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1452–1457 ABGB, OGH RS0109028, RS0034090, RS0009807, RS0009806 | `koerperschaft_stets_beschraenkt`, `uneingeschraenkt_nur_privat`, `lesarten_1454_weichen_ab_gdw`, `beschraenkung_verweist`
+
 namespace AustrianLawLean.ABGB.ErsitzungGrundsatz
 
 /-! ## § 1454 ABGB: Gegen wen -/

@@ -50,6 +50,8 @@ Danach gilt die Frist von drei Stunden auch dann, wenn die Uhrzeitgrenze übersc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 91, 92, 93, 97a GOG-NR (fünf Unterschriften, Beantwortung binnen zwei Monaten, Debatte über die Beantwortung, Dringliche Anfrage mit Kontingent und Zeitfenster, Aktuelle Stunde mit 48 Stunden ohne Wochenenden und Feiertage) | `beantwortung_zwei_monate`, `debatte_zwei_monate_grenze`, `dringliche_wege`, `fenster_leer_nach_mittag`, `klub_redezeit_grenze`, `aktuelle_stunde_48_stunden`, `aktuelle_stunde_wochenende`
+
 namespace AustrianLawLean.GOGNR.Anfragen
 
 open Grundlagen

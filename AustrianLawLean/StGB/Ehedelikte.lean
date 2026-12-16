@@ -38,6 +38,8 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 192, 193 StGB (mehrfache Ehe, Ehetäuschung; objektive Bedingung der Strafbarkeit, Verfolgung auf Verlangen) | `abs192_eine_seite`, `ehetaeuschung_bedingung`, `verfolgung_nur_auf_verlangen`, `vergehen_grenzen`
+
 namespace AustrianLawLean.StGB.Ehedelikte
 
 open AustrianLawLean.Grundlagen.Wertung

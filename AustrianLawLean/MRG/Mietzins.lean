@@ -154,6 +154,8 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15a, 16 MRG (Richtwert, Kategorie, Lagezuschlag, Befristungsabschlag, Frist), OGH RS0117881, RS0083814 | `befristung_75_prozent`, `befristeter_hoechstzins_nie_hoeher`, `hoechstzins_monoton_im_richtwert`, `lagezuschlag_nie_ueber_grenze`, `ueberpruefung_befristet_nie_kuerzer`, `beispiel_nicht_einstufbar`
+
 namespace AustrianLawLean.MRG.Mietzins
 
 open RichtWG.Richtwert MRG.Wertsicherung

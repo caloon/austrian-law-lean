@@ -1,0 +1,257 @@
+{
+  "gesetzesnummer": "10010766",
+  "normen": [
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062552",
+      "hash": "sha256:56757967b25a2f741006fdf77039b655943e2540ed4b2fdd8a323cc7bf37d8db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Begriff.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40062553",
+      "hash": "sha256:2182e207447e07fa4c44aaeedda219855aa8dbd4304605b53c3fafd8f87ae863",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Begriff.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40062554",
+      "hash": "sha256:3b9f33c226d7d15bfcfecd7cee80d1998775bf54e8a3dd7b87a729b56971e69a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Begriff.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40062555",
+      "hash": "sha256:328d036e513ec9d0e55b69cab9ed4311487618c5ee36196755756f638fcee16c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40173087",
+      "hash": "sha256:0813eb77d1bd6c39dd0923db6fe1cd8c6f0709c1a2842c6ab32d0a013fa344df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/UIG/Schranken.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40209172",
+      "hash": "sha256:14ece6581438aa3c283a0e914bf43c6483ea479e7e9c27e1a98329901d0c9c02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40062558",
+      "hash": "sha256:69e4da7efc6e3a5dc850a0e7d8f00b8c9eedbed457a4207c6b216de0792f078f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40173089",
+      "hash": "sha256:5504965d200468d1c0084a876153ee7027e5a16876327e3b36ac4c5feca60099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40062561",
+      "hash": "sha256:624ff21241211b59b8b24a407703d17f518e1e037a6aee6dcf91041227583bb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ],
+      "notiz": "nur als Verweis (§ 5 Abs 4, § 9 Abs 6 Z 3)"
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40209173",
+      "hash": "sha256:fcafaaffe61d688ac313bbcd2fb6f9b08e9136c102a3ddfcdd8e77b075bcd814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ],
+      "notiz": "Abs 4 (Löschfrist) modelliert"
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40062565",
+      "hash": "sha256:3fc38dfe832233e906ca91a81b3070de7f10e9119025ebe2d62b184b90b2e5d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "UIG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Begriff.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "UIG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "UIG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "UIG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Begriff.lean"
+      ],
+      "gesichtet": [
+        "JWR_2024020003_20250331J04@2026-12-10",
+        "JWR_2023100032_20250327L05@2026-12-10",
+        "JWR_2023020016_20250128J04@2026-12-10",
+        "JWR_2023020016_20250128J05@2026-12-10",
+        "JWR_2022040089_20240903L05@2026-12-10",
+        "JWR_2022040089_20240903L06@2026-12-10",
+        "JWR_2022040089_20240903L07@2026-12-10",
+        "JWR_2022040089_20240903L11@2026-12-10",
+        "JWR_2022040089_20240903L09@2026-12-10",
+        "JWR_2019040120_20211112L06@2026-12-10",
+        "JWR_2019040120_20211112L07@2026-12-10",
+        "JWR_2019040120_20211112L08@2026-12-10",
+        "JWR_2019040120_20211112L09@2026-12-10",
+        "JWR_2017070004_20170330J02@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean"
+      ],
+      "gesichtet": [
+        "JWR_2021040016_20211112L02@2026-12-10",
+        "JWR_2021040016_20211112L03@2026-12-10",
+        "JWR_2021040016_20211112L04@2026-12-10",
+        "JWR_2013070081_20131024X01@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §6",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "BVWGT_20260410_W127_2304305_1_00_01@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §8",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "BVWGT_20220527_W113_2254514_1_00@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §6 Abs1 Z4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2006070083_20080529X03@2026-12-10"
+      ]
+    }
+  ]
+}

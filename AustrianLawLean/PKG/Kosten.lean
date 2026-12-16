@@ -35,6 +35,8 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §16a"` beim OGH (Justiz) und be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 16a PKG (Kostenbeiträge, Höchstbeträge, Vergütung der Sicherheits-VRG; Grundbeträge, FMA-Kundmachung nicht im RIS) | `ohne_kundmachung_kein_hoechstbetrag`, `kostenbeitrag_ub_grenze`, `kostenbeitrag_abgerundet`, `kostenbeitrag_beitragsfrei_grenze`, `verguetung_sicherheits_vrg`, `sonstige_kosten_nicht_belastbar`, `kostenbeitrag_ub_monoton`, `kostenbeitrag_ub_monoton_hoechstbetrag`, `kostenbeitrag_ub_scharf`, `kostenbeitrag_ub_groesster`, `beitragsfrei_halber_satz`, `kostenbeitrag_beitragsfrei_scharf`, `verguetung_sicherheits_vrg_monoton`, `verguetung_sicherheits_vrg_groesster`
+
 namespace AustrianLawLean.PKG.Kosten
 
 /-- § 16a Abs 2: Grundbetrag des Höchstbetrags des Kostenbeitrags je Unverfallbarkeitsbetrag, 300 Euro in Cent. Das ist

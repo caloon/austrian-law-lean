@@ -85,6 +85,8 @@ und 22; die Z 7 und 18 haben Unterfälle, die das Modell nicht trennt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4 BWG (zwei Fassungen), VwGH 2014/02/0004 | `ohne_konzession_nicht_zulaessig`, `vorsorgekasse_fassungen_verschieden`, `zahlungsdienste_ohne_z2_braucht_z1_und_z3`, `antrag_ab_30_milliarden`
+
 namespace AustrianLawLean.BWG.Bankgeschaefte
 
 open Grundlagen

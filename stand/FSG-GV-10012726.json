@@ -1,0 +1,176 @@
+{
+  "gesetzesnummer": "10012726",
+  "normen": [
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40131370",
+      "hash": "sha256:86920037f0401c77fe6ab48e4dc366c1cf313af252e2fda5a9d319368f1aa922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40131371",
+      "hash": "sha256:49c8baafe46cf8b08d4d99bada977680c80c35a31f5fa1570ec227a06ea881d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean",
+        "AustrianLawLean/FSGGV/Zucker.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40131372",
+      "hash": "sha256:e1a50b5b34dc175d13eff53b4dc8a7256761f7ce7f4875c04255411b0ecb6591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40131373",
+      "hash": "sha256:21044aeff74e5a6f8f25608c924765f0ad032a185643d641c6eed1b417f88e2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40037062",
+      "hash": "sha256:390aa4dedd6172ef3a021f2f27a416d5661ad5f3fe2f6f8c35747443946ca4ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40174989",
+      "hash": "sha256:265d77e549bfa1890fd099bd1eea84a6a7ecbec1e46d61ffd8e064ffac9af8f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216795",
+      "hash": "sha256:c8e5f5b372a98ef39fb7100b3c19a03ff65f4b0b92f39b4d116b5a579030478b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean",
+        "AustrianLawLean/FSGGV/SehenAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40131378",
+      "hash": "sha256:ab7df6ff7c4758bfeae8ef2b18c86d8e1a3deb614a43b47516a62dc4f7fb8e04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean",
+        "AustrianLawLean/FSGGV/SehenAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12158011",
+      "hash": "sha256:2ccf62a0d609d7a6f32f3f0c290210dffdbac7b670edceafc6450a2125b29c5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40200969",
+      "hash": "sha256:b528739d643b297ca9f02c13d79fbe09c2dc4e568d2854c511b83dd0187522a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Zucker.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean",
+        "AustrianLawLean/FSGGV/Zucker.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Zucker.lean",
+        "AustrianLawLean/Praxisfaelle/KontrollintervallDiabetes.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    }
+  ]
+}

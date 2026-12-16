@@ -85,6 +85,8 @@ Abgefragt: `ris.py judikatur "GelVerkG 1996 §4" --gericht Vwgh --text` (4 Treff
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 16, 19, 21 GelverkG (Gewerbearten, Behörde, Entscheidungsfrist, Fahrzeugzahl, Umwandlung der Mietwagen-Pkw-Konzessionen zum Taxi 2021) | `pkw_gewerbe_bezirksverwaltungsbehoerde`, `entscheidungsfrist_beispiele`, `nachweisUmfang_ohne_antrag`, `imUmfang_monoton`, `altkonzessionen_werden_taxi`
+
 namespace AustrianLawLean.GelverkG.Konzession
 
 open AustrianLawLean.Grundlagen

@@ -118,6 +118,8 @@ sonstigen Randbereich noch eine Abgabe oder Gebühr an diese Vorschriften anknü
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15 bis 18 BauRG | `wert_summe`, `wertBaurecht_mono`, `bauzins_konstant_mono`, `massgebendesEnde_hoechstes`
+
 namespace AustrianLawLean.BauRG.Wert
 
 open AustrianLawLean.Grundlagen

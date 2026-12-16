@@ -60,6 +60,8 @@ ist der für die Patientenanwälte zuständige Verein (§ 13), die Patientenanw�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8, 10, 14 UbG (Aufnahme, zweites Zeugnis, Vertretung) | `ohne_befugte_bescheinigung_unzulaessig`, `befugte_bescheinigung_genuegt`, `aufnahme_pflicht_iff`, `zweitesZeugnis_nach_verlangen`, `zweitesZeugnis_negativ_hebt_auf`, `ohne_verlangen_immer_vertreten`, `auf_verlangen_nur_mit_zustimmung`
+
 namespace AustrianLawLean.UbG.Aufnahme
 
 open AustrianLawLean.AVG.Fristen (tagNr)

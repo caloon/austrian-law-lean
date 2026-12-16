@@ -61,6 +61,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 381 bis 387 ABGB (Aneignung herrenloser Sachen, Tiere, Bienen, Berechtigter, Lesarten zu Herrenlosigkeit), OGH RS0110725, RS0127215 | `zueignung_gdw`, `bienen_grenze`, `zahm_gemacht_grenze`, `vor_frist_nie`, `herrenlos_gdw`, `im_zweifel_nicht_herrenlos`, `lesarten_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.Zueignung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

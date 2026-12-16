@@ -199,6 +199,8 @@ Abs 1 (dort steht die Verwahrung, § 8 Abs 1 Z 2).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8, § 41a WaffG, VwGH Ra 2026/03/0052, Ra 2025/03/0115, Ra 2026/03/0055 | `verlaesslich_gdw`, `tatbestand_geht_vor_prognose`, `getilgte_verurteilungen_ohne_wirkung`, `bedingte_nachsicht_bis_sechs_monate`
+
 namespace AustrianLawLean.WaffG.Verlaesslichkeit
 
 /-- Dauer einer Freiheitsstrafe in Monaten und Tagen. -/

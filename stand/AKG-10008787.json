@@ -1,0 +1,43 @@
+{
+  "gesetzesnummer": "10008787",
+  "normen": [
+    {
+      "kurz": "AKG",
+      "gesetzesnummer": "10008787",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40114698",
+      "hash": "sha256:4a9c39aa6097591011ee34355439eaa01aa22f267040f2dbfebe590c2e0feb26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ],
+      "notiz": "Arbeiterkammerumlage, höchstens 0,5 Prozent; Fassung ab 2027 und 2028 gleichlautend"
+    },
+    {
+      "kurz": "AKG",
+      "gesetzesnummer": "10008787",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12105789",
+      "hash": "sha256:0d516dccef15f2dce874ddcd84d06d5cef4b4e28bf9b76127ef05dba186d8b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ],
+      "notiz": "Kammerzugehörigkeit"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AKG §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ]
+    }
+  ]
+}

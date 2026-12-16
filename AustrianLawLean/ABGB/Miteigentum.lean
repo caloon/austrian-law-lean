@@ -141,6 +141,8 @@ Geldbeträge in Cent, die Verteilung rundet ab; ein Rest bleibt offen (`verteilu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 361, 825, 828 bis 830, 833 bis 836, 838a, 839, 841, 843 ABGB, OGH RS0117159, RS0013440 | `halber_anteil_keine_mehrheit`, `nie_beide_mehrheiten`, `wichtige_veraenderung_mit_rechten`, `verteile_summe_le`, `kopfmehrheit_nicht_anteilsmehrheit`
+
 namespace AustrianLawLean.ABGB.Miteigentum
 
 /-- § 825 ABGB: Wie eine Gemeinschaft entsteht („zufällige Ereignung“, Gesetz, „letzte

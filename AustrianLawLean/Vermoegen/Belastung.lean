@@ -118,6 +118,8 @@ GrEStG als unentgeltlich; das Modell bildet das über die Gegenleistung 0 ab. Di
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Querschnitt GrEStG, GGG TP 9, GrStG, BWAG, StiftEG, ErbStG-Rest, ImmoESt, Wertpapiere, Krypto; je Vorgang die Posten (`none` = nicht berechnet) | `erben_nie_mehr_grest_als_kaufen`, `familie_nie_mehr_eintragung`, `unbebaut_kostet_mehr`, `stiftung_haus_nie_billiger_als_kind`, `verkauf_hoechstens_30_prozent`, `vollstaendig_iff`
+
 namespace AustrianLawLean.Vermoegen.Belastung
 
 open Grundlagen

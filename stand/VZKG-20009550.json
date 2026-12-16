@@ -1,0 +1,210 @@
+{
+  "gesetzesnummer": "20009550",
+  "normen": [
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40200918",
+      "hash": "sha256:12322c42958fb18cc88fc26b159d65fbbc8420fc5c5fd4b1eca6aa851b7dafe9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "nur in den Annahmen erwähnt, nicht zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40181590",
+      "hash": "sha256:12942e0da9c4e5b369977353a5a12faa6a470fd1949344dbe2279fac09fed807",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ]
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40181592",
+      "hash": "sha256:e369f6efd093fb48f59b78693966d229caae4eefe2a3bfa81dab8e262dc295b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ],
+      "notiz": "Abs 1, 2, 4 Z 3, 5 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40200919",
+      "hash": "sha256:e79561a1421ab680d29555d08d78a0b7a0349f532ad6ac123b0493bfe6d9ffc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40181594",
+      "hash": "sha256:586d2e808e91cecddd25dd9aa8f190cf2ffb395317a9606611e2837564aad266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ],
+      "notiz": "nur Abs 1 Einleitung zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40200920",
+      "hash": "sha256:85b45e5a100e80e7ac24aa366610c9d4a5d0923e07ca19ca2f92d0e0bc1dfb1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40200921",
+      "hash": "sha256:6ebdc742012998f3c035b825aab9af6bfed200651e50fc9536d81c9ecf8a072d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ],
+      "notiz": "Abs 2 bis 4 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40181597",
+      "hash": "sha256:9984fa7fd8c77e9f0ee0a636048001a497148f40169b95dfa7f83a24219983ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ]
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40266413",
+      "hash": "sha256:be001aa3a117de741546160bba1b4e0b93f97dd9dcd14c1e1f1005a634acb825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Abs 1, 2, 4, 5 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40189950",
+      "hash": "sha256:95272a006a3c9fde70d2369149e7f5738101e12bf6ca775e4fb40eb9ffba1557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40181601",
+      "hash": "sha256:350e8edc097fe911c9c00e5305f7b5bb00225a700c0ddbcb3b23390443b07470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40181602",
+      "hash": "sha256:ac1f4015469ff9e30012a5904db4e087928134886b143a799e0dc7f9e12306d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40200922",
+      "hash": "sha256:46ea243b90081b5b25ba02301531ce48159e4fe37e788c1efc4e44bba5548240",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "VZKG",
+      "gesetzesnummer": "20009550",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40200923",
+      "hash": "sha256:c35e87f76d5e67b594a6e387ae3df4f962f2dcc6ae86a797bc2ea0209807c69f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "nur Abs 2 (Auszug) zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VZKG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean",
+        "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,8 @@ Moduldateien als nicht modelliert nennen (Verordnungen, Verfahren, Ermessen der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Länderauswahl Wien und Niederösterreich (übrige sieben `none`) | `haftpflicht_wien_noe_gleich`, `beide_verlangen_beides`, `wien_leinenstrafe_hoeher`, `bundeskurs_laenger_als_noe_sachkunde`, `hundeabgabe_wien_2027`
+
 namespace AustrianLawLean.Hundehaltung
 
 open Grundlagen

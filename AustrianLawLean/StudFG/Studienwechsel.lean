@@ -128,6 +128,8 @@ herbeigeführt hat (Z 2), ist eine Wertung der Umstände und im Modell offen, bi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17, 48, 50, 51 StudFG, VwGH Ra 2022/16/0036, Ro 2023/10/0024, Ra 2024/16/0076 | `wechsel_nach_drittem_schaedlich`, `wechsel_nach_zweitem_unschaedlich`, `eine_pruefung_verkuerzt`, `erloeschen_bei_schaedlichem_wechsel`, `gruende_wie_bisher`, `gruende_exakt` (offenes unabwendbares Ereignis: Ergebnis `none`), `beihilfeAntragNachWechsel_monoton_exakt`, `beihilfeAntragNachWechsel_ohne_erfolg_entschieden`
+
 namespace AustrianLawLean.StudFG.Studienwechsel
 
 open Beihilfe

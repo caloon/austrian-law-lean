@@ -178,6 +178,8 @@ Kalendermonat dieser Ausbildung“ (§ 5 Abs 3), nicht für jeden Monat der Frei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 5, 7, 8, 54 HGG 2001, Verordnungen BGBl. II Nr. 84/2025 und 220/2026, § 25a und § 26 ZDG | `verordnungen_nachgerechnet`, `zivildiener_hoechstens_zehn_cent_mehr`, `praemie_spaeter_nie_mehr`, `anteil_voller_monat`
+
 namespace AustrianLawLean.HGG.Bezuege
 
 open Grundlagen

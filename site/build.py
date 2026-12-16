@@ -16,6 +16,8 @@ Rechtsgrundlage, Tabelle je Gruppe) und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
+* `<!-- BEITRAEGE -->`: angenommene Pull Requests je GitHub-Konto aus `site/mitarbeit.json`,
+* `<!-- AUFGABEN -->`: freigegebene Issues und Ansagen aus demselben Stand,
 * `<!-- INHALT -->`: die Tabelle der Module aus `site/module.md`,
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
@@ -109,6 +111,8 @@ SEITEN = [
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
     ("site/plan.md", "plan.html"),
+    ("site/mitmachen.md", "mitmachen.html"),
+    ("site/hall-of-fame.md", "hall-of-fame.html"),
     ("site/verwandte.md", "verwandte.html"),
     ("site/ueber.md", "ueber.html"),
     ("site/impressum.md", "impressum.html"),
@@ -144,6 +148,8 @@ MENUE = [
         ("leanviz/", "Deklarationskarte", "Was jeder Satz verwendet und wo er verwendet wird."),
     ]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
+        ("mitmachen.html", "Mitmachen", "Eine Aufgabe auswählen und den Auftrag für den eigenen KI-Agenten kopieren."),
+        ("hall-of-fame.html", "Hall of Fame", "Wer zum Projekt beiträgt und welche Arbeiten übernommen wurden."),
         ("ueber.html", "Über das Projekt", "Idee, Arbeitsweise, Papers und Lizenz. With a summary in English."),
         ("plan.html", "Plan", "Ziel, Stand und woran gerade gearbeitet wird."),
         ("verwandte.html", "Verwandte Projekte", "Vergleich mit Catala, L4, Offenes Recht und anderen."),
@@ -179,6 +185,8 @@ def link(href: str, basis: str = "") -> str:
         return href
     pfad, _, anker = href.partition("#")
     anker = f"#{anker}" if anker else ""
+    if pfad in ("protocol.txt", "auftrag.js", "mitarbeit.json"):
+        return basis + pfad
     if re.fullmatch(r"(?:dot/[a-z0-9-]+\.(?:dot|svg)|umfang\.svg)", pfad):  # Ausgaben von tools/dot_export.sh / umfang.svg
         return basis + pfad
     if pfad in ("dot.md", "dot.html"):
@@ -577,9 +585,16 @@ def lesart_typen(datei: str, code: str) -> list[str]:
     return namen
 
 
+def stand_gesamt() -> dict:
+    """Der Rechtsstand als ein Objekt (`stand/`, `tools/stand_daten.py`); jedes Mal frisch geladen."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import stand_daten
+    return stand_daten.laden(ROOT)
+
+
 @functools.cache
 def stand_normen() -> list[dict]:
-    return json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))["normen"]
+    return stand_gesamt()["normen"]
 
 
 ZITAT_NR = re.compile(r"(§§?|Art\.?)\s*(\d+[a-z]?)((?:\s*(?:,|und|bis|–|-)\s*\d+[a-z]?\b)*)"
@@ -1761,7 +1776,7 @@ SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:th
 
 
 def kennzahlen() -> str:
-    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
@@ -1776,7 +1791,7 @@ def kennzahlen() -> str:
 
 
 def rechtsstand() -> str:
-    stand = datetime.date.fromisoformat(json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))["stand"])
+    stand = datetime.date.fromisoformat(stand_gesamt()["stand"])
     monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
               "Oktober", "November", "Dezember"]
     return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
@@ -1804,7 +1819,7 @@ def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict]
         defs += len(def_re.findall(t))
         if re.search(r"^import\s+\S*Grundlagen\.WertungSchnittstelle\b", t, re.M):
             schnittstelle_module += 1
-    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
     judikatur = stand.get("judikatur", [])
@@ -2188,11 +2203,12 @@ def umfang_karte_block() -> str:
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
+    import gesetze_seite
     import umfang_karte
     umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
-    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    stand = stand_gesamt()
     liste = json.loads((ROOT / "site" / "gesetze" / "liste.json").read_text(encoding="utf-8"))["gesetze"]
-    seiten = {g["gesetzesnummer"]: f"gesetze/{g['kurz'].lower()}.html" for g in liste
+    seiten = {g["gesetzesnummer"]: f"gesetze/{gesetze_seite.gesetz_seitenname(g['kurz'])}.html" for g in liste
               if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
     DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
     return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}})
@@ -2253,10 +2269,14 @@ def statisch_kopieren(ziel: Path) -> None:
     """Dateien, die Astro unverändert übernimmt (`publicDir`: Stil, `modus.js`, Bilder, Schriften, Rechtsstand). Die Skripte
     der Seiten bündelt Vite aus `web/src/scripts/`."""
     ziel.mkdir(parents=True, exist_ok=True)
-    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js"):
+    for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "auftrag.js", "mitarbeit.json"):
         shutil.copy(ROOT / "site" / datei, ziel / datei)
     shutil.copytree(ROOT / "site" / "schriften", ziel / "schriften", dirs_exist_ok=True)
-    shutil.copy(ROOT / "stand.json", ziel / "stand.json")
+    # der Rechtsstand als eine Datei zum Herunterladen, wie vor der Aufteilung nach Gesetzen
+    sys.path.insert(0, str(ROOT / "tools"))
+    import stand_daten
+    (ziel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
+    shutil.copy(ROOT / "protocol.txt", ziel / "protocol.txt")
     if (ROOT / "site" / "umfang.svg").exists():
         shutil.copy(ROOT / "site" / "umfang.svg", ziel / "umfang.svg")
     if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
@@ -2441,6 +2461,9 @@ def main() -> None:
                 raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
         return text
 
+    import beitraege
+    mitarbeit = beitraege.stand_lesen()
+
     def nach_md(body: str) -> str:
         """Platzhalter, die erst im HTML ersetzt werden (Startseite)."""
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
@@ -2449,6 +2472,10 @@ def main() -> None:
             beispiel = re.sub(r"<!-- LEAN (\S+) -->",
                               lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
             body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
+        if "<!-- BEITRAEGE -->" in body:
+            body = body.replace("<!-- BEITRAEGE -->", beitraege.uebersicht(mitarbeit))
+        if "<!-- AUFGABEN -->" in body:
+            body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body
 
     for quelle, ausgabe in SEITEN:

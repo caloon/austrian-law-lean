@@ -55,6 +55,8 @@ Anteile, `ja` und `nein` die Anteile, die so abgestimmt haben. Der Rest hat nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht`
+
 namespace AustrianLawLean.WEG.Beschluss
 
 /-- Erster Weg: die Mehrheit aller Miteigentumsanteile. -/

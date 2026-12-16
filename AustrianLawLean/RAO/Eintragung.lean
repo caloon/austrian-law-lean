@@ -52,6 +52,8 @@ Abgefragt: `ris.py judikatur "RAO §5"`, `"RAO §2"` und `"RAO §34"` beim OGH (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3, 5, 34 RAO (Erfordernisse, Praxis 60 Monate mit mindestens 5 bei Gericht und 36 beim Rechtsanwalt, Entscheidung über das Ansuchen, Sperre, Ruhen wegen Kinderbetreuung) | `praxis_drei_bedingungen`, `keine_fehlenden_iff`, `sperre_nur_bei_vertrauensunwuerdigkeit`, `erloschen_geht_vor`
+
 namespace AustrianLawLean.RAO.Eintragung
 
 open AustrianLawLean.Grundlagen

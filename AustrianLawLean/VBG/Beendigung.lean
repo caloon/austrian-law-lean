@@ -93,6 +93,8 @@ Abgefragt: `ris.py judikatur "VBG §24"`, `"VBG §32"` und `"VBG §33"` mit `--g
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 32, 33 VBG (Entgeltfortzahlung im Krankenstand, Ende nach einem Jahr, Dienstgeberkündigung, Kündigungsfristen), OGH RS0134585, RS0134584, RS0129049, RS0082225 | `hoechstdauerTage_mono`, `rentenverbrauch_nie_mehr_als_tage`, `ende_nie_vor_fristablauf`, `kuendigung_unter_einem_jahr_formfrei`, `kuendigung_ab_einem_jahr_braucht_form`, `verbotener_grund_geht_vor`, `bedarfskuendigung_geschuetzt_ab_50_und_10`, `kuendigungsfrist_mono`, `kuendigungsende_monate_nach_zugang`, `kuendigungsfrist_staffel`
+
 namespace AustrianLawLean.VBG.Beendigung
 
 open Grundlagen

@@ -68,6 +68,8 @@ BStMG 2002 § 2 (`NOR40033297`), § 5 (`NOR40180763`), § 6 (`NOR40256514`), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.14: Die abgelaufene Vignette (BStMG, VStG) | `lena_ohne_vignette`, `lena_ersatzmaut`, `lena_strafverfahren`, `variante_sohn`, `variante_unwirksam`
+
 namespace AustrianLawLean.Faelle.Vignette
 
 open AVG.Fristen BStMG VStG

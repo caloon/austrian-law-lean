@@ -59,6 +59,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Aufschließungsbeiträge der Gemeinden (NÖ Bauklassenkoeffizient mit ganzzahliger Wurzel, OÖ Einheitssätze und Erhaltungsbeitrag, Tirol bis 70 Promille, Wien Anliegerbeitrag mit Höchstbreite, Salzburger Anliegerleistungen, Kärntner Kanal- und Wasseraufschließung mit Halbierungsgrenze); Steiermark und weitere Länder: nicht gefunden | `noe_wurzel_beispiele`, `noe_bauklassenkoeffizient`, `noe_aufschliessung_monoton`, `noe_ergaenzung_null`, `noe_vorauszahlung`, `ooe_einheitssaetze`, `ooe_aufschliessung`, `ooe_verkehrsflaeche`, `tirol_beitrag`, `tirol_beitrag_monoton`, `wien_breite`, `wien_breite_deckel`, `sbg_beleuchtung`, `kanal_erschliessung`, `ktn_wasser_aufschliessung`, `laender_zulaessig`
+
 namespace AustrianLawLean.GemeindeAbg.Aufschliessung
 
 open Kanal

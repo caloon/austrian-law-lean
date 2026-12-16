@@ -64,6 +64,8 @@ Befriedigungsrang im Zwangsversteigerungsverfahren.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 29, 53, 55, 56, 57 GBG, § 440 ABGB | `anmerkung_gewinnt_gegen_spaetere`, `nach_frist_normaler_rang`, `rang_nie_spaeter`
+
 namespace AustrianLawLean.GBG.Rangordnung
 
 /-- Eine angemerkte Rangordnung für eine beabsichtigte Veräußerung oder Verpfändung (§ 53). -/

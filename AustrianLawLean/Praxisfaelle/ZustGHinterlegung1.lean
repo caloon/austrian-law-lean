@@ -64,6 +64,8 @@ Spruch: Revision zurückgewiesen; die Beschwerde war verspätet. Das Modell komm
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 3: VwGH Ra 2022/02/0199, Stammrechtssatz Ra 2021/11/0188 RS 4 (Wirksamkeit der Hinterlegung, § 17 ZustG) | `verspaetet_wie_entschieden`, `gegenstueck_ohne_verstaendigung`
+
 namespace AustrianLawLean.Praxisfaelle.ZustGHinterlegung1
 
 open AustrianLawLean.AVG.Fristen

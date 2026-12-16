@@ -1,0 +1,21 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001565",
+  "normen": [
+    {
+      "kurz": "S. GSpAutG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001565",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LSB40029812",
+      "hash": "sha256:af0c52256394872a8ce1b4dd5bd60d564e72cd0dbf72894ea926b29bb316677c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 % für Automaten in Automatensalons"
+    }
+  ]
+}

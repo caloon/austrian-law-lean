@@ -91,6 +91,8 @@ UrhG § 1 (`NOR12024402`), § 3 (`NOR12038391`), § 10 (`NOR12024411`), § 12 (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.3: §§ 1, 3, 42f, 60, 64, 74, 78 UrhG, §§ 9, 11, 13, 24, 25 MedienG, § 5 ECG | `grossvater_foto`, `rezension_zitat_wanderfuehrer`, `pauls_foto`, `impressum_und_offenlegung`, `karl_gegendarstellung`
+
 namespace AustrianLawLean.Faelle.Wanderblog
 
 open UrhG MedienG ECG Grundlagen

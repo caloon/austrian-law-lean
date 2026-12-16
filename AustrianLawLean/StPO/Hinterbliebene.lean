@@ -52,6 +52,8 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StPO §65“ (6 Treffer), „S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 65 Z 1 lit b, § 67, § 198 Abs 2 Z 3 StPO (Hinterbliebene als Opfer, keine Diversion bei Todesfolge) | `hinterbliebene_opfer`, `todesfolge_sperrt_diversion`, `beispiele_diversion`
+
 namespace AustrianLawLean.StPO.Hinterbliebene
 
 open StGB.AllgemeinerTeil StGB.FahrlaessigeToetung

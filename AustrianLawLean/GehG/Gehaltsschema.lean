@@ -97,6 +97,8 @@ Die Dienstalterszulage nimmt das Modell als gesamten Betrag der Zulage (nicht zu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3 Abs 4, 8, 10, 12, 28, 29 GehG 1956 (Gehaltstabelle A 1 bis A 7, Vorrückung, Hemmung, Vordienstzeiten, Dienstalterszulage) | `gehaltstabelle_steigend`, `referenzbetrag_2026`, `vorrueckungstermin_beispiele`, `stufeAm_hoechstens_hoechste`, `stufeAm_mono`, `hemmung_kind_hoechstens_voll`, `hemmung_verschiebt_vorrueckung`, `anrechenbar_nuetzlich_hoechstens_zehn_jahre`, `daz_beispiele`
+
 namespace AustrianLawLean.GehG.Gehaltsschema
 
 open Grundlagen

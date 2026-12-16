@@ -60,6 +60,8 @@ festgestellten Wert stets; das Modell folgt ihr nicht, weil es dem Opfer schaden
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 11 Abs 2 OFG | `ausweis_nach_buchstabe`, `vermutung_ab_75`, `vermutetMde_mono`
+
 namespace AustrianLawLean.OFG.Leistungen
 
 /-- Die Ausweise nach § 4 OFG. -/

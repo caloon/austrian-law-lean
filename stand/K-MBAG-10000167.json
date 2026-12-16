@@ -1,0 +1,64 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000167",
+  "normen": [
+    {
+      "kurz": "K-MBAG",
+      "gesetzesnummer": "10000167",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40009760",
+      "hash": "sha256:9758ac1e3de5ad063c0dfe834cec8222baa1992768e51592d698c89e8cb1dc67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-MBAG",
+      "gesetzesnummer": "10000167",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40010567",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
+        "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "§ 3 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021124 (LGBl. Nr. 40/2026): nur Abs 2 Z 3 ändert sich (Einnahmengrenze 5.000 auf 7.000 Euro), im Modell als gewerbeEinnahmenGrenze beider Fassungen abgebildet, Änderungstest AP 147b.",
+      "bekannt": [
+        "LKT40021124"
+      ]
+    },
+    {
+      "kurz": "K-MBAG",
+      "gesetzesnummer": "10000167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40010568",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40021125"
+      ],
+      "notiz": "§ 6 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021125 (LGBl. Nr. 40/2026): 2,46 Euro und 3,74 Euro je kW, Index VPI 2020; im Modell beide Fassungen (motorboot) mit RIS-Text 9. 12. 2026 abgeglichen.",
+      "bekannt": [
+        "LKT40021125"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-MBAG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ]
+    }
+  ]
+}

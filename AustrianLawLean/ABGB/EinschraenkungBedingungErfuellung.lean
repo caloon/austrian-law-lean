@@ -49,6 +49,8 @@ Keine Spannung im Sinn von AGENTS.md (Wortlaut und Rechtsprechung stehen nicht b
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 701, 702, 703 ABGB, OGH RS0012603, RS0012568, RS0012368 | `ohne_handlung_keine_wiederholung`, `ohne_erklaerung_nicht_ausgedehnt`, `tod_am_eintrittstag_offen`
+
 namespace AustrianLawLean.ABGB.EinschraenkungBedingungErfuellung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

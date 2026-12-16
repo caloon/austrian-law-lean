@@ -160,6 +160,8 @@ Mittel) ist nicht modelliert; die Voraussetzungen der Festnahme nach § 35 Z 3 V
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 7a, 8, 9, 9a, 10, 11, 12, 19a VersG: Bannmeile (300 m, Grenze 300/301), Schutzbereich (0 bis 150 m), Ausländer, Vermummung, Waffen, Strafrahmen als Rechenregel | `bannmeile_grenze`, `mittagspause_spannung`, `verbot7_nicht_geschlossen_offen`, `bannmeile_traegt_aufloesung_allein`, `schutzbereich_grenzen`, `verbot7a_spontan_offen`, `paragraph8_beispiele`, `vermummung_folgen`, `paragraph19a_grenzen`, `adressen_grenze`, `leiter_loest_auf`
+
 namespace AustrianLawLean.VersG.Ordnung
 
 open Grundlagen.Wertung Anzeige Untersagung

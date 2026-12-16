@@ -48,6 +48,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Übergangsvorschriften zu Fund und Schadensereignissen (BGBl. Nr. 343/1989 Art. 41, BGBl. I Nr. 140/1997 Art. 32, BGBl. I Nr. 98/2001 Art. 96, BGBl. I Nr. 104/2002 Art. 5; Stichtage) | `fund_stichtage_grenzen`, `fund_stichtag_ist_inkrafttreten`, `stichtage1997_verschieden`, `schaden_stichtage_grenzen`, `schaden_nicht_genannt_ungeregelt`, `listen_wechseln`
+
 namespace AustrianLawLean.ABGB.UebergangFundHaftung
 
 open AustrianLawLean.Grundlagen

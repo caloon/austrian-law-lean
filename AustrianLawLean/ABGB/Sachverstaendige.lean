@@ -55,6 +55,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1299, 1300 ABGB, OGH RS0026596, RS0044121, RS0026645, RS0026558, RS0026569, RS0026234 | `vertritt_mangel_gdw`, `versehen_ueberlasser_gdw`, `ersatz_nie_ueber_schaden`, `rat_haftet_gdw`, `lesarten_belohnung_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.Sachverstaendige
 
 open AustrianLawLean.ABGB.Schadenersatz (Anteil ersatz)

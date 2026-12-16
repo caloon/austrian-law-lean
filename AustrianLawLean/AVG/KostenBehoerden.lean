@@ -82,6 +82,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 75 bis 77, 78a, 79 AVG (Barauslagen, Kommissionsgebühren, Kosten der Behörde) | `heranziehung_beispiele`, `tragung_beispiele`, `tragung_monoton`
+
 namespace AustrianLawLean.AVG.KostenBehoerden
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

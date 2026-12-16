@@ -100,6 +100,8 @@ Keine dokumentierte Abweichung in diesen Paragraphen. Zur Frage, ob §§ 39 und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32, 34–37 StGB (Doppelverwertungsverbot, Milderungsgründe, Berauschung, unter 21, Geldstrafe statt Freiheitsstrafe), OGH RS0130193, RS0091277, RS0091054, RS0125293 | `doppelverwertung_beispiel`, `alter_nicht_doppelt`, `rausch_faelle`, `geldstrafe37_grenzen`
+
 namespace AustrianLawLean.StGB.Strafbemessung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

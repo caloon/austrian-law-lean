@@ -27,7 +27,7 @@ jobs:
         run: verify/check_sources.sh
       - name: Axiome aller Deklarationen prüfen (nur propext, Classical.choice, Quot.sound)
         run: lake env lean verify/Axioms.lean
-      - name: Offline-Tests für RIS-Werkzeug und stand.json
+      - name: Offline-Tests für RIS-Werkzeug und stand/
         run: python3 verify/test_ris.py -v
       - name: Offline-Tests für die höfliche HTTP-Schicht (tools/hoeflich.py)
         run: python3 verify/test_hoeflich.py -v

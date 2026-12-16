@@ -55,6 +55,8 @@ die Suchen dazu stehen in `MSchG.Schutzfristen`, Issue #99).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 10 Abs 1 MSchG, § 902 Abs 2 ABGB (Ende des Kündigungsschutzes nach der Entbindung für jedes Datum) | `modul_gleich_tag`, `schutz_gdw_tageszahl`, `schutz_endet_endgueltig`, `schutzende_mono`
+
 namespace AustrianLawLean.MSchG.SchutzfristenAllgemein
 
 open AustrianLawLean.Grundlagen

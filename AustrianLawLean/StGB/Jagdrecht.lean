@@ -48,6 +48,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer: § 137 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 137, 138 StGB, OGH RS0120470, RS0094221, RS0094230, RS0094227, RS0094213, RS0089312, RS0094234 | `rahmen_grenzen`, `rahmen_deliktsart`, `schwelle_grenzen`, `beurteile137_138_ausgaenge`, `schonzeit_ohne_vorsatz_keine_z2`
+
 namespace AustrianLawLean.StGB.Jagdrecht
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -85,6 +85,8 @@ Die Rechtssätze zu § 59 stützen `leistungsfrist_ohne_frist_vollstreckbar` (Ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56, 57, 57a, 57b, 58a, 59 AVG (Erledigung, Bescheidarten, Vorstellung, Wirkung, Vollstreckbarkeit) | `ermittlung_ausnahmen_schlagen_offen`, `ermittlung_klar_gegeben_dreiwertig`, `ermittlung_monoton`
+
 namespace AustrianLawLean.AVG.Erlassung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

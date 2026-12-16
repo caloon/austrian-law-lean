@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 89, 90, 91, 92, 95 ABGB, OGH RS0009432, RS0009466, RS0047108, RS0009503 | `gleich89_gdw`, `abgehen91_gdw`, `mitziehen92_gleichstand`, `haushalt95_symmetrisch`
+
 namespace AustrianLawLean.ABGB.EheLebensgemeinschaft
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

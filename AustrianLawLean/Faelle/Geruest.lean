@@ -61,6 +61,8 @@ VbVG § 1 (`NOR40095468`), § 2 (`NOR40071333`), § 3 (`NOR40071334`), § 4 (`NO
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.7: Das Gerüst der Huber Bau GmbH (VbVG §§ 1 bis 7, 19; StGB §§ 88, 146, 147) | `geruest_verantwortlich`, `geruest_busse`, `geruest_nachsicht`, `variante_diversion`
+
 namespace AustrianLawLean.Faelle.Geruest
 
 open VbVG StGB.Delikte

@@ -57,6 +57,8 @@ Keine zusätzlichen: Das Verhältnis von Wortlaut „Bezirke“ und Rechtsprechu
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Volksgruppengesetz § 12 und Anlage 1 (Verfassungsbestimmung) neben Art 7 Z 3 Satz 2 StV Wien: zweisprachige Ortstafeln, nie „nein“ (offen außerhalb der Anlage unter 10 Prozent) | `anlage1_genuegt`, `zehn_prozent_genuegt`, `nie_nein`, `privat_nicht_erfasst`, `paragraph12_rang_beispiele`
+
 namespace AustrianLawLean.VoGrG.Topographie
 
 open Grundlagen.Wertung

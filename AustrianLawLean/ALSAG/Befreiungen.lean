@@ -44,6 +44,8 @@ Das Modul folgt dem: Erst die Tätigkeit (`ALSAG.Beitrag`), dann die Ausnahmen. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Ausnahmen von der Beitragspflicht nach § 3 ALSAG: Umlagern in der Deponie, bereits entrichteter Beitrag, Aushub (Abs 1a Z 5a, 5b), Abbruchabfälle bis 200 Tonnen (Abs 3b), Katastrophenfälle (Abs 4); nicht modellierte Ausnahmen ergeben „Ausnahme nicht modelliert“ statt „beitragsfrei“ | `abbruch_grenze`, `abbruch_nie_ueber_200_tonnen`, `aushub_5a_grenze`, `aushub_5b_grenze`, `katastrophe_nicht_ersatzbrennstoff`, `katastrophe_weitergabe`, `bereits_entrichtet_teilweise`, `bereits_entrichtet_nie_mehr`, `ergebnis_alle_ausgaenge`, `sonstige_ehrlich`
+
 namespace AustrianLawLean.ALSAG.Befreiungen
 
 open Beitrag

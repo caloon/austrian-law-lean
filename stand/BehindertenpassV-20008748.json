@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "20008748",
+  "normen": [
+    {
+      "kurz": "BehindertenpassV",
+      "gesetzesnummer": "20008748",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186879",
+      "hash": "sha256:93eb05f1cd62c28b63b548ae5a132d16fef0789e06e6e1a41c1feb4c1486f9e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 4 Z 1 lit c, g bis i, Z 2 lit a und b, Z 3 zitiert"
+    },
+    {
+      "kurz": "BehindertenpassV",
+      "gesetzesnummer": "20008748",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40160413",
+      "hash": "sha256:4d588b6ff0711e2b25ee6369bc7dd239a7df0f0c58a8951262ffa630270c3ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    }
+  ]
+}

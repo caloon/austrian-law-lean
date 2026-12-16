@@ -37,6 +37,8 @@ RIS, geltende Fassung am 7. Dezember 2026 (Wiener Gebrauchsabgabegesetz auch in 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Familie in Graz mit Familienhund, Parken in der Kurzparkzone und Gastgarten (Entgelt der Stadt); Varianten Innsbruck, Wien (Fassungen 2026 und 2027) und Linz; erfundene Zahlen | `fall_hund_graz`, `fall_hund_innsbruck`, `fall_parken_graz`, `fall_gastgarten_graz`, `fall_gastgarten_innsbruck`, `fall_gastgarten_wien`, `fall_gastgarten_linz`
+
 namespace AustrianLawLean.Faelle.Gemeindeabgaben1
 
 open GemeindeAbg

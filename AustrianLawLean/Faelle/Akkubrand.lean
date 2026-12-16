@@ -62,6 +62,8 @@ Produkthaftungsgesetz §§ 1 (`NOR12036589`), 2 (`NOR40022050`), 3 (`NOR12034520
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.12: Der E-Bike-Akku und die abgebrannte Garage (PHG, ABGB, VGG) | `akku_phg_gegen_abgb`, `akku_ersatz`, `akku_elf_jahre`
+
 namespace AustrianLawLean.Faelle.Akkubrand
 
 open PHG.Haftung

@@ -60,6 +60,8 @@ Die Rechtssätze stützen `schriftlichErlassen_beispiele` (RS0049510, RS0105556)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 60, 62 AVG (Begründung, mündliche Verkündung, Ausfertigung, Berichtigung) | `begruendung_fehlt_schlaegt_offen`, `begruendung_beispiele`, `begruendung_monoton`
+
 namespace AustrianLawLean.AVG.BegruendungVerkuendung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

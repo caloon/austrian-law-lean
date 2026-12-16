@@ -67,6 +67,8 @@ und jedes weitere zwei Jahre nach dem vorigen; der Wortlaut lässt auch zu, dass
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 28a, 29, 30, 31, 37b ZustG (Teilnehmerverzeichnis, Leistungen und Zulassung der Zustelldienste, Aufsicht, Anzeigemodul), VwGH Ro 2023/02/0017 | `gutachten_grenze`, `zweijahresrhythmus_beispiel`, `widerruf_gdw`, `auskunft_grenze`
+
 namespace AustrianLawLean.ZustG.Zustelldienste
 
 open AustrianLawLean.AVG.Fristen

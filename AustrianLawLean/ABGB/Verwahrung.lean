@@ -59,6 +59,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 957 (67 Treffer), § 959 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 957 bis 960, 968, 969 ABGB, OGH RS0020776, RS0025249 | `verwahrungsvertrag_gdw`, `umwandlung_gdw`, `ohne_abrede_folgt_stand`
+
 namespace AustrianLawLean.ABGB.Verwahrung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

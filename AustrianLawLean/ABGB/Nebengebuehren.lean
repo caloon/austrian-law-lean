@@ -50,6 +50,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §912"` (12 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 912, 913 ABGB, OGH RS0017737, RS0017733, RS0009938 | `lesarten_weichen_nur_ab`, `titel_zoegerungszinsen`, `persoenlich_kein_anspruch_ohne_titel`, `dinglich_verweist`
+
 namespace AustrianLawLean.ABGB.Nebengebuehren
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

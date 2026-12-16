@@ -1,0 +1,100 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000423",
+  "normen": [
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40005999",
+      "hash": "sha256:d68834c1144f5890333c4d24a8e7b7e2c4b6aa14fac2028c0b296c6544b684fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40028038",
+      "hash": "sha256:5964405ee2e191aee88061d2f1b51c5abcd7c48184dceb3e80a9d9baf591955a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40037290",
+      "hash": "sha256:d54d4c1cf417caeb9c696811ac94e4728ae8c7990dc6b1f8c33267e5ecf91e45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40043358",
+      "hash": "sha256:c1ee3937290532bfc10e467b2562b0bbdfc09e6534fae74165fd19855cbce66e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "modelliert: Abs 1",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert: Abs 1",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "modelliert",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "modelliert: ohne offensichtliche Alkoholisierung",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen"
+      }
+    }
+  ]
+}

@@ -86,6 +86,8 @@ Jahresbruttospieleinnahmen (jährlich, § 57 Abs 5) zur monatlichen Selbstberech
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 59 GSpG (Schuldner, Haftung, Vermittler, Fälligkeit), VwGH Ro 2022/16/0002 | `vwgh_enger_als_wortlaut`, `mit_berechtigung_nur_berechtigter`, `ohne_berechtigung_mehrere`, `haftung_aufsteller_nur_automat`, `paragraph58_schuldner`, `faelligkeit_nach_entstehung`, `dezember_springt`, `faelligkeit_gewinnspiel_jaenner`, `kreditinstitut_weder_schuldner_noch_haftender`
+
 namespace AustrianLawLean.GSpG.Abgabenschuld
 
 open AustrianLawLean.GSpG.Gluecksspielabgabe

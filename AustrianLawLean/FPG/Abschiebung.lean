@@ -56,6 +56,8 @@ Abgefragt: `ris.py judikatur "FPG 2005 §46" --gericht Vwgh --text`, `ris.py jud
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 46, 46a, 50, 61 FPG (Abschiebung, Duldung, Karte für Geduldete, Anordnung), VwGH Ra 2022/21/0173, Ra 2026/20/0426 | `duldung_keine_abschiebung`, `unzulaessig_keine_abschiebung`, `vertretene_unmoeglichkeit_zaehlt_nicht`, `karte_ein_jahr`, `anordnung_achtzehn_monate`
+
 namespace AustrianLawLean.FPG.Abschiebung
 
 open AustrianLawLean.AVG.Fristen

@@ -58,6 +58,8 @@ damit nichts darüber, ob andere Vorschriften eine Untergrenze ziehen). „Geric
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Wiener Baumschutzgesetz | `gericht_grenze`, `zulaessig_schwer_grenzen`, `schwer_hoeher`
+
 namespace AustrianLawLean.WrBaumSchG.Strafen
 
 

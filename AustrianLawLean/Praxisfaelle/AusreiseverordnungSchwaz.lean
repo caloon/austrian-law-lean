@@ -50,6 +50,8 @@ weg, ändert sich das Ergebnis (`gegenprobe`). Ob die Person Staatsbürger ist, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 31 (VfGH V90/2021 ua, 24. 6. 2021): Ausreiseverordnung Bezirk Schwaz (Stammfassung 11. bis 25. 3. 2021), Anträge abgewiesen; Testalter 48 und 72 Stunden, mehr als 24 Stunden Aufenthalt, Geltungsdauer 15 Tage; Ergebnis nach den Wertungen des Gerichts: gerechtfertigt (Art 4 StGG, 4. ZP Art 2) | `wochentage`, `geltungsdauer`, `stundengrenzen`, `ergebnis_nach_v90`, `gegenprobe`
+
 namespace AustrianLawLean.Praxisfaelle.AusreiseverordnungSchwaz
 
 open AustrianLawLean.Grundlagen (Datum)

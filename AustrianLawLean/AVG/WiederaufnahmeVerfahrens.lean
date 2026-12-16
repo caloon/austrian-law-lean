@@ -76,6 +76,8 @@ Die Rechtssätze stützen `zustaendigkeit_beispiele` (RS0131396: bei der Wiedera
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 69, 70, 72 AVG (Wiederaufnahme, Wiedereinsetzung: Folgen) | `stattzugeben_beispiele`, `grundZ2_beispiele`, `stattzugeben_mono`
+
 namespace AustrianLawLean.AVG.WiederaufnahmeVerfahrens
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

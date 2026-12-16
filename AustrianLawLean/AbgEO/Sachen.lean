@@ -128,6 +128,8 @@ ist eine Lesart (der Wortlaut des Grundes ist gleich geblieben).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 27, 29, 31 AbgEO (Unpfändbarkeit beweglicher Sachen, Grenze 750 Euro, Bargeld, Kosten der Exekution, Unterbleiben der Pfändung) | `grenze_750`, `haustier_beispiele`, `weitere_beispiele`, `haustier_billiger_auch_entzogen`, `bargeld_beispiele`, `bargeld_le`, `geringer_wert_grenze`, `kosten_der_exekution_beispiel`, `z3_folge_wie_vor_2022`
+
 namespace AustrianLawLean.AbgEO.Sachen
 
 open AustrianLawLean.AbgEO

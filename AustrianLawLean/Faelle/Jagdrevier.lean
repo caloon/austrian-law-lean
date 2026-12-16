@@ -65,6 +65,8 @@ RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.8: Jagdrevier, Neffe aus Bayern, Maisacker (NÖ und OÖ Jagdgesetz, WaffG, ABGB) | `anton_wildschaden`, `max_gastkarte`, `lukas_jagdkarte`, `franz_waffenverbot`, `jagdschaden_durch_gast`
+
 namespace AustrianLawLean.Faelle.Jagdrevier
 
 open Jagd

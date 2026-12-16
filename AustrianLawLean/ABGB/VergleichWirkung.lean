@@ -49,6 +49,8 @@ Keine Spannung belegt: Die gelesenen Rechtssätze bestätigen oder ergänzen den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1389–1391 ABGB, OGH RS0032429, RS0032453 | `besonderer_vergleich_nicht_auf_andere`, `allgemeiner_vergleich_nie_verheimlicht`, `haftung_verglichener_teil_gdw`, `einwendungen_vorbehalten_gdw`
+
 namespace AustrianLawLean.ABGB.VergleichWirkung
 
 /-! ## Umfang (§ 1389 ABGB) -/

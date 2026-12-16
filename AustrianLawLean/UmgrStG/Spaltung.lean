@@ -52,6 +52,8 @@ als Veräußerung“ nicht gilt; was stattdessen gilt (Tausch mit Gewinnverwirkl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 32, 36, 37, 38a UmgrStG (Spaltung: Vermögen, Buchwertzuordnung, Zuzahlung höchstens ein Drittel, Steuerspaltung mit 10 Prozent liquiden Mitteln und Neun-Monats-Frist) | `kapitalanteil_zaehlt_wie_einbringung`, `spaltung_anwendbar_verlangt_vermoegen`, `buchwert_zuordnung_summe`, `zuzahlung_drittel`, `veraeusserung_nur_bei_wesentlicher_zuzahlung`, `liquide_mittel_hoechstens_zehn_prozent`, `steuerspaltung_aufloesung_frist`, `steuerspaltung_verlangt_alles`
+
 namespace AustrianLawLean.UmgrStG.Spaltung
 
 open AustrianLawLean.Grundlagen

@@ -54,6 +54,8 @@ RIS, geltende Fassung am 9. Dezember 2026. Der Wortlaut steht in den importierte
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Drohne mit 1 800 g in der Kontrollzone, Registrierung, Haftung mit Höchstbetrag und Mitverschulden, Anzeige, Strafe, Verjährung, Aufnahmen (LFG §§ 24j, 24l, 148 bis 155, 161, 164, 169; LVR 2014 § 18); erfundene Zahlen | `lena_zustimmung`, `lena_registrierung`, `lena_haftung`, `lena_haftung_hoechstbetrag`, `lena_anzeige`, `lena_strafe`, `lena_verjaehrung`, `lena_aufnahme`, `lena_fassung`
+
 namespace AustrianLawLean.Faelle.Drohnen
 
 open AustrianLawLean.AVG.Fristen (tagNr kalender2026)

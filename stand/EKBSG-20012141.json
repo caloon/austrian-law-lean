@@ -1,0 +1,120 @@
+{
+  "gesetzesnummer": "20012141",
+  "normen": [
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40268819",
+      "hash": "sha256:0564a5e6145bfba3db67f0159e782dbd852775aa06ae371fe93ac2247bd09538",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Beitragspflichtige Unternehmen (Erzeuger über 1 MW); EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40269945",
+      "hash": "sha256:594ec706d42d3bf0bbfabc9791933d7266d71a4c64d5e0925c33a3c7c6d7a0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Bemessung: Überschusserlöse; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40268821",
+      "hash": "sha256:cf90f07c9b58f6e0d492c50202f3ea1518962a158120bc30a7c5d30536a0dec3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Absetzbetrag, Obergrenze; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269946",
+      "hash": "sha256:aa75796e110e824214013690d5bf87255a1266ffa964cdb6771fa492846c8242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Beitragssatz, Zeiträume (EZ 3 bis 7, 95 Prozent); EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268823",
+      "hash": "sha256:4c8dce69e3b91372abedb0281f519b01430687762e5dcdd718b4b8a1cd94f73f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Abzugsfähigkeit als Betriebsausgabe; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268824",
+      "hash": "sha256:a7ee0f68966c22b21e68fa1b3348a47a1b76f6e54001aca394e1c80f746d36f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Verfahren, Erklärung; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40269949",
+      "hash": "sha256:e8a63733c3068819fec47f6f000689aacade6048381513bcccd2f8e4a8b28b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.3.2030",
+      "befristet": "2030-03-31"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EKBSG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ]
+    }
+  ]
+}

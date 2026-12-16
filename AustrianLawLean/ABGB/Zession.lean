@@ -66,6 +66,8 @@ Abfrage am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §1392" --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1392–1394 ABGB, OGH RS0032583, RS0033022 | `lesarten_abtretung_weichen_nur_ab`, `person_ankleben_nie_abtretbar`, `ueberbringer_gdw`, `klage_vor_erwerb_unterbricht_nicht`
+
 namespace AustrianLawLean.ABGB.Zession
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -51,6 +51,8 @@ Sicherungsübereignung, Befriedigungsrang unter mehreren Pfandgläubigern, Lösc
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 440, 447, 448, 449, 451 ABGB | `hypothek_braucht_einverleibung`, `ohne_forderung_kein_pfandrecht`
+
 namespace AustrianLawLean.ABGB.Pfandrecht
 
 open Kauf (Sachart)

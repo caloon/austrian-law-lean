@@ -99,6 +99,8 @@ Versicherung erfüllt weder lit a noch lit b. Rechtsprechung: keine (siehe oben)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4 KfzStG 1992 (Steuergegenstand, Schuldner, Befreiungen, Dauer), VwGH 2005/16/0282, 2010/16/0056, 97/16/0295, 2011/16/0221 | `pkw_mit_haftpflicht_nicht_steuerbar`, `pkw_ohne_haftpflicht_steuerbar`, `anhaenger_bis_3_5_nicht_steuerbar`, `elektro_pkw_ohne_versicherung_nicht_befreit`, `hinterlegung_schwellen`, `widerrechtlich_ganze_monate`
+
 namespace AustrianLawLean.KfzStG.Steuerpflicht
 
 /-! ## Steuergegenstand (§ 1) -/

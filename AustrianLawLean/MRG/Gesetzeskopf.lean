@@ -40,6 +40,8 @@ Inkrafttretensbestimmungen des Gesetzes selbst sind nicht Teil dieses Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 MRG (Kopf: Stammfassung, Beschluss, Inkrafttreten, jüngste Novelle) | `inkrafttreten_nach_beschluss`, `juengste_novelle_nach_stammfassung`, `kopf_beispiel`
+
 namespace AustrianLawLean.MRG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

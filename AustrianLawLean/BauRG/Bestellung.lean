@@ -137,6 +137,8 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 Abs 3, 3, 4, 5 Abs 2, 13 BauRG, OGH RS0052489, RS0118459, RS0118460, RS0052476 | `zulaessig_ja_gdw`, `mangel_schlaegt_offen`, `zulaessig_monoton`, `dauer_grenzen`, `bescheinigung_spaeter_antrag`
+
 namespace AustrianLawLean.BauRG.Bestellung
 
 open AustrianLawLean.Grundlagen

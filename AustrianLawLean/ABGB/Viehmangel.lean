@@ -49,6 +49,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung. Wortlautfragen, nicht als S
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 925, 926, 927, 932a ABGB, OGH RS0008910, RS0024233, RS0018727 | `vermutung_gdw`, `lesarten_sogleich_weichen_nur_ab`, `beweislast_ohne_vorsicht`, `anordnung_voraussetzungen`
+
 namespace AustrianLawLean.ABGB.Viehmangel
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

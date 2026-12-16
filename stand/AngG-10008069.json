@@ -1,0 +1,243 @@
+{
+  "gesetzesnummer": "10008069",
+  "normen": [
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR40198599",
+      "hash": "sha256:c312bcac09e80c1c008c0fbd5877eefc279c8c796829d89b9b0697f560d1913f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR12092389"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "22",
+      "dokumentnummer": "NOR40210629",
+      "hash": "sha256:d2c10b9e313f8dc5c9c4acfbcbf44a8413e268e50efadb7362629429908b1f3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "25",
+      "dokumentnummer": "NOR12092394",
+      "hash": "sha256:29e0fa9cb644db051a79cd137a4d16a5564a254c6e94546a11fe508c050470ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "26",
+      "dokumentnummer": "NOR12092395",
+      "hash": "sha256:50397639bc99736348a3c006c36b0046ba02e41155633a6441f648b997a3f722",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "27",
+      "dokumentnummer": "NOR12092396",
+      "hash": "sha256:87461f9d089355596a20d0e928511a6bb31f6c7ddf7a9d773500856ad7eed530",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/AngG/Entlassung.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216910",
+      "hash": "sha256:0f97ca43137265f41016992cad8ac207df6fb9a74c2271ede46322f943d8fd38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
+        "AustrianLawLean/EFZG/Krankenstand.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40198598",
+      "hash": "sha256:1933aad41d8758bacb4cf8980afd966e2a663a5e39f897e24b55e56f5778656b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "23",
+      "dokumentnummer": "NOR40052739",
+      "hash": "sha256:2b8373a1d73e504d5af7751b5ed5224109ced9849a8a293872a859ad1a30a376",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/AbfertigungAlt.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40210630",
+      "hash": "sha256:d9146a0aa8feb0d80d07e1742fa0090367f1991f7869a5b512e71264c2b4a665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AngG/AbfertigungAlt.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 lit a und Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40177169",
+      "hash": "sha256:f591d23020fe0cce19137dde6d6e77a0782a876941914b717ea0b34eacbafb7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40075899"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40177170",
+      "hash": "sha256:345595f0a9418ba9691d3b443bf9e636c3a8769b45328f07b8c5ace2d54176c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12092388",
+      "hash": "sha256:c7067c08c1b02361489ddcbf78f2b42e2c4c0ca2b35da9c87df4e6914c7de99e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12092407",
+      "hash": "sha256:dec096ee12ea38a90518d5f387d18bc3fa6f1ebe4b5b23826347d6682cfcb4e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "Mäßigungsrecht, nur genannt"
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "AngG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Praxisfaelle/KuendigungsfristStichtag1.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Entlassung.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean"
+      ],
+      "notiz": "OGH RS0029845, RS0029827, RS0029876, RS0029630, RS0029646, RS0029754, RS0060938, RS0029868, RS0029870 (erhebliche Ehrverletzung; Z 1 ohne Rechtssatz)"
+    }
+  ]
+}

@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1301–1303 ABGB, OGH RS0031329, RS0026577, RS0022458, RS0022392, RS0026674, RS0135454 | `art_gdw`, `solidarisch_jeder_ganz`, `anteilig_summe_ist_gesamt`, `lesarten_helfen_weichen_nur_ab`, `lesarten_solidar_weichen_nur_ab`
+
 namespace AustrianLawLean.ABGB.SchadenMehrere
 
 /-! ## Beteiligung (§ 1301 ABGB) -/

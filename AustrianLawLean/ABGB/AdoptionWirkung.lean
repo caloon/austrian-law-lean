@@ -105,6 +105,8 @@ Elternteil nach den allgemeinen Regeln (§ 199 Abs 1, § 736 ABGB).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 197 bis 199 ABGB, § 157 Abs 2 | `wahlkind_erbt_nach_beiden`, `wahlstamm_geht_vor`, `einzeln_haelfte_haelfte`, `stief_laesst_partner_bestehen`, `erloeschen_nie_vor_wirksamwerden`, `leibliche_unterhaltspflicht_nachrangig`
+
 namespace AustrianLawLean.ABGB.AdoptionWirkung
 
 open AustrianLawLean.Grundlagen

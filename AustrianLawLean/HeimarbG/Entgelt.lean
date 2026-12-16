@@ -101,6 +101,8 @@ dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.“ (daher die Zuschlä
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 18, 22, 25, 27, 27a HeimarbG | `wartezeit_sprung`, `erhoehter_zuschlag_differenz`, `urlaubsentgelt_satz_vierfaches_ausmass`, `volle_arbeit_keine_differenz`, `entschaedigung_sprung`
+
 namespace AustrianLawLean.HeimarbG.Entgelt
 
 /-! ## Wartezeit (§ 13) -/

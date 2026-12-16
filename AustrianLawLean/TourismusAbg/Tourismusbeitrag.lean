@@ -89,6 +89,8 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Tourismusbeiträge und Pflichtbeiträge der Unternehmen (Rahmen und gelesene Sätze): Tiroler TourismusG 2006 §§ 30 bis 36 (Grundzahl, Promillesatz, Mindestbeitrag, Kleinunternehmer, Rundung), Vbg. TourismusG §§ 6 bis 12 (Bemessungsgrundlage, Hebesatz, Obergrenze des Aufkommens), Bgld. TourismusG 2021 §§ 22 bis 25 (Beitragsgruppen A bis D, Ortsklassen, Höchstbeträge, Grenze 20 Euro), Oö. TourismusG 2018 §§ 36 bis 43 (Höchstbemessungsgrundlage über alle Gruppen, Mindestbeiträge), K-TAG (Promillesätze, Mindestbetrag 16,35 Euro), Sbg. TourismusG 2003 § 39 (Schwellenwert ab 2027, zwei Lesarten), Stmk. TourismusG 1992 § 34 mit StTIB-VO 2026 (Tabellen der Ortsklassen A, B, C); NÖ (abgeschafft) und Wien (kein Pflichtbeitrag gefunden); VwGH Ro 2025/13/0004 | `kein_pflichtbeitrag`, `ooe_hoechstbemessung_gesamt`, `bgld_gruppe_d_ohne_ortsklasse`, `bgld_hoechst_ortsklasse`, `tirol_mindestbeitrag`, `tirol_kleinunternehmer`, `vbg_aufkommen_grenze`, `ktag_mindestens`, `sbg_schwellenwert_lesarten_2027`, `stmk_verordnung_ueber_gesetz`, `stmk_tabellen_monoton`
+
 namespace AustrianLawLean.TourismusAbg.Tourismusbeitrag
 
 open Naechtigungsabgabe (Land)

@@ -40,6 +40,8 @@ nicht, dass der Rechtssatz bei Anlagen gilt, bei denen Rot nie das erste Zeichen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 96, 97, 99 EisbKrV 2012 (Ergänzung zu `EisbG/Verhalten.lean`; Wortlaut und Rechtsprechung dort) | `gebot_weiterfahren_gdw`, `rechtsprechung_weicht_ab_gdw`, `haltepunkt_fernste_ueberall`, `haltepflicht_lkw_gdw`, `uebersetzen_verbot_gdw`
+
 namespace AustrianLawLean.EisbG.VerhaltenAllaussagen
 
 open AustrianLawLean.EisbG.Verhalten

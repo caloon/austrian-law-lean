@@ -46,6 +46,8 @@ Keine belegt. RS0030040 füllt den Ausdruck „anpassende Gewalt“ des Wortlaut
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1321, 1322 ABGB, OGH RS0030040, RS0030045, RS0030131, RS0030042, RS0022779, RS0010212 | `reaktion_gdw`, `pfand_umfang_gdw`, `rueckstellung_nach_frist_gdw`, `am_achten_tag_noch_keine_rueckstellung`, `sicherheit_rueckstellung`
+
 namespace AustrianLawLean.ABGB.Viehpfaendung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

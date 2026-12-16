@@ -79,6 +79,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14 bis 16 AVG (Niederschrift, Beweiskraft, Aktenvermerk) | `vollstaendig_gdw_keine_fehlt`, `loeschung_grenzfaelle`, `gegenbeweis_bei_voller_beweiskraft`, `niederschriftsPflicht_monoton`
+
 namespace AustrianLawLean.AVG.Niederschrift
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

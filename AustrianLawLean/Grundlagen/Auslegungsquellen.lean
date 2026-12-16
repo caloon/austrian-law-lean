@@ -166,6 +166,8 @@ nicht. Das Recht belegen die Rechtssätze oben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 18, 20, 87, 89, 134, 139, 140 B-VG, § 4 BGBlG, § 411 ZPO, VfGH V 95/2021, V 243/2025, V 12/2024, V 60/89, V 27/2024, OGH RS0109975, RS0008776, RS0008799, RS0088919, VwGH 97/15/0005 | `auslegung_ohne_rang`, `auslegung_siegt_nie`, `auslegung_verdraengt_keine_norm`, `intern_nur_ueber_weisung`, `weder_gericht_noch_privatperson`, `aussenwirkung_ist_verordnung`, `verordnung_ohne_kundmachung_gesetzwidrig`, `gruendung_nurAuslegung_iff`, `mem_ausgewiesen`
+
 namespace AustrianLawLean.Grundlagen.Auslegungsquellen
 
 open AustrianLawLean.Grundlagen (Datum)

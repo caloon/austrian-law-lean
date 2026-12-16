@@ -1,0 +1,21 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000605",
+  "normen": [
+    {
+      "kurz": "Tiroler Landtag Geschäftsordnung 2015",
+      "gesetzesnummer": "20000605",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LTI40055411",
+      "hash": "sha256:a5d1026109173a9e57edc694e929b2532efbae947de09e50c673e335b70604eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Abs 1 (Beschlusserfordernisse, Vorbehalt „soweit verfassungsgesetzlich nichts anderes bestimmt ist“), nur zitiert (Issue #169)"
+    }
+  ]
+}

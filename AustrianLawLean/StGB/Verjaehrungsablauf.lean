@@ -48,6 +48,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (`too
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 58 bis 60 StGB (späterer Erfolg, Hemmung, Anlaufhemmung, Vollstreckungsverjährung), OGH RS0122421, RS0092162 | `spaeterer_erfolg`, `anlaufhemmung_grenze`, `vollstreckung_grenzen`, `ersatzfreiheitsstrafe_hinzu`
+
 namespace AustrianLawLean.StGB.Verjaehrungsablauf
 
 open AustrianLawLean.Grundlagen (Datum)

@@ -227,6 +227,8 @@ eigener Wertung vor; für allein Erziehende ist die Unterstützung eine Wertung,
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4, § 5 Abs 1, § 15 Abs 2 GSchG, § 48 StPO, § 21 ABGB, § 6 TilgG; VwGH 99/10/0048, 2000/19/0154, OGH RS0119077 | `alter_waehrend_der_dienstzeit`, `lesart_nur_fuer_neujahr`, `feststehend_schlaegt_offen`, `kurze_strafe_schliesst_nicht_aus`, `verworfen_keine_belastung`, `vwgh_99_10_0048_alleinerziehend`
+
 namespace AustrianLawLean.GSchG.Berufung
 
 open Grundlagen

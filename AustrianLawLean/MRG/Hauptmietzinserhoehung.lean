@@ -135,6 +135,8 @@ mehreren Paragraphen), die das Modell nicht abbildet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16a, 17, 18, 18a, 18b, 18c MRG (Zinsanpassungsklauseln, Kostenverteilung, Erhöhung der Hauptmietzinse), OGH RS0107467, RS0070224, RS0034039 | `beweggrund_entscheidet`, `kostenanteil_monoton`, `zwei_drittel_grenzfall`, `grundlage_grenzfaelle`, `erhoehung_grenzfaelle`, `abs5_grenzfaelle`, `sanierung_nie_mehr_als_erhaltung`
+
 namespace AustrianLawLean.MRG.Hauptmietzinserhoehung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

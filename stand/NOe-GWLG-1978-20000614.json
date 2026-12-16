@@ -1,0 +1,62 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000614",
+  "normen": [
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004761",
+      "hash": "sha256:2dbb19e7948b3802ac29f1eee2c4ea95cb69963bb1e4d0d0d9b844daedfb2254",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40004767",
+      "hash": "sha256:288d7d85b20d8aa772b4ac06f9c2477b9d4fd2261e570aad22ea404071b4ad6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40016051",
+      "hash": "sha256:116f4d1d7359cf093ce7d15508b7858e29a72a2c6ea7a4f8e94175f37ee319e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40016055",
+      "hash": "sha256:7f57b7528d7394152abaa289dede543dcc3fe1eb8ff157f4b4a3687f61a6bd78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

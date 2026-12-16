@@ -76,6 +76,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 21, 170, 171, 865 ABGB, OGH RS0048073, RS0111332 | `ohne_genehmigung_unwirksam`, `unter_7_hilft_keine_genehmigung`, `lehrvertrag_braucht_genehmigung`, `aelter_nie_weniger`
+
 namespace AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 
 /-- § 21 Abs 2: minderjährig (Alter in vollendeten Lebensjahren). -/

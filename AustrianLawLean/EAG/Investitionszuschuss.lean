@@ -108,6 +108,8 @@ nach Abs 8 beträgt 25 Prozent; die Verordnung kann ihn nach Abs 9 ändern (nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 56 EAG (Kategorien, Speicher, Zuschuss höchstens 30 Prozent, Abschlag, Vorreihung) | `kategorie_grenzen`, `zuschuss_hoechstens_30_prozent`, `abschlag_mindert`, `abschlagVorDeckel_nie_kleiner`, `vorgereiht_total`, `speicher_hoechstens_50kwh`
+
 namespace AustrianLawLean.EAG.Investitionszuschuss
 
 open AustrianLawLean.Grundlagen

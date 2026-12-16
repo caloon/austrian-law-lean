@@ -1,0 +1,173 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000038",
+  "normen": [
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "LNO40000238",
+      "hash": "sha256:a040d679b93bfcd4bbf47d617e1bcb23881529e48300394f2d2b37d4ff47a105",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LNO40000266",
+      "hash": "sha256:91a69ff8189baf3ca33cfccae68f244897d1e2ac00823c9dc35b337d6df950a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "33",
+      "dokumentnummer": "LNO40025597",
+      "hash": "sha256:0014401e410bcac4918fdcc9c5f2f4dea663dfa6a4a0c61c9ee6e6def8d5f48a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Untersuchungsausschuss (geltend seit 22. 3. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "LNO40025598",
+      "hash": "sha256:53427484c7ca09de8c539a90cc1958027452dc3753c1c0038dc616f4f55146b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 22. 3. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "LNO40026478",
+      "hash": "sha256:3822ebe76d62b437ba2308d482c6c128d97ee5eb9c00815ef120b08d3306a785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 30. 12. 2017)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "26",
+      "dokumentnummer": "LNO40029398",
+      "hash": "sha256:d3af88eb2f33042d2bedf93956a4d81418c35daf8b1de515b2fad264269c979d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "27",
+      "dokumentnummer": "LNO40029399",
+      "hash": "sha256:94c6224da2285478aab7b60ecff835ac161e69be7335e7d46a45e98c92719444",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "28",
+      "dokumentnummer": "LNO40029400",
+      "hash": "sha256:24d52f7b244c38defa2250cb58e54fe8f894a6bbd869084a2d3876cf42479519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "47a",
+      "dokumentnummer": "LNO40029424",
+      "hash": "sha256:240051cbf00630ddd496bc8cd7ecd1c5307c8b85e50fcc8349735653cf5d18f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LNO40060635",
+      "hash": "sha256:a866c45d9f499f1ff580b9c1b6cc94620c2736a6c5612466f79001a554140b51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 1. 6. 2022)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "LNO40026479",
+      "hash": "sha256:52e9a6776afb970a37a9725ece8852b449c7de7ab34bb499d73c2d0e38a2e458",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Ausschreibung der regulären Wahl, Obergrenze Ablauf des fünften Jahres (geltend seit 30. 12. 2017)"
+    }
+  ]
+}

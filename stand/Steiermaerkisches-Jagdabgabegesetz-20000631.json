@@ -1,0 +1,46 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000631",
+  "normen": [
+    {
+      "kurz": "Steiermärkisches Jagdabgabegesetz",
+      "gesetzesnummer": "20000631",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40009800",
+      "hash": "sha256:0bff7020867c1e6e8d417b3b3500f6675028eca42318c8b2a29422ff117b71c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Steiermärkisches Jagdabgabegesetz",
+      "gesetzesnummer": "20000631",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40009805",
+      "hash": "sha256:c000f79925b99fb764f344d367fd6610044ad1db8d743fd76bffad73621c9e9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Steiermärkisches Jagdabgabegesetz §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ]
+    }
+  ]
+}

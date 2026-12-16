@@ -1,0 +1,163 @@
+{
+  "gesetzesnummer": "20011678",
+  "normen": [
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40238576",
+      "hash": "sha256:a6bb90e89a7abc39efb78152926a3d0f626a0c5a43f39a6a8c412107a702ae67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40238577",
+      "hash": "sha256:60ec697fb3cc0945f7968c45e8d7b6bb56ecacf8a2b442a62c1e16731d6bebcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40238587",
+      "hash": "sha256:848422ce7bd6a6654d05c420784e4f162ff70944b773cc8bedcd88224a713138",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40238593",
+      "hash": "sha256:c8281eed1106e1c6f7a99a39172811f53f28064ab2b377c045fd8252117a35e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean",
+        "AustrianLawLean/Faelle/Handyvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40238596",
+      "hash": "sha256:883d34d03cbb0f20f1f6822a1b07b83d199d261f69f2d5dedd327f5075b59d37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ],
+      "notiz": "nur Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40238600",
+      "hash": "sha256:d5b3f7038509980f99b0152419b1890ace777a710315a91bdcb051d1e8ae0c5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40238601",
+      "hash": "sha256:9df41773fe80c4efbf4a4981725675e71de5dce61d1a30c445ce1fc2440c2a86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40238603",
+      "hash": "sha256:433a4cdd350ee3cafb00f446cb0024ef5a42266c3adf908c59f5229e15f5f48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §135",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §135",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §143",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §145",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §119",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    }
+  ]
+}

@@ -93,6 +93,8 @@ Abgefragt: VwGH, Norm „FSG 1997 §10“ (10 von 22 gelesen), „FSG 1997 §11�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10 bis 13 FSG (Zulassung, Prüfungsfahrt, Wiederholung nach zwölf Tagen, vorläufiger Führerschein, Feststellungsantrag), VwGH 2000/11/0081, Ra 2020/11/0115 | `pruefungsfahrt_grenzen`, `wiederholung_grenzen`, `vorlaeufig_grenzen`, `wiedererteilung_grenzen`, `feststellungsantrag_grenzen`
+
 namespace AustrianLawLean.FSG.Pruefung
 
 open AustrianLawLean.Grundlagen.Wertung

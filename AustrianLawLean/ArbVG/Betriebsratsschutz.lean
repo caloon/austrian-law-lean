@@ -91,6 +91,8 @@ stehen als `Wertung` ohne Voreinstellung; `offen` bleibt `offen`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 120, 121, 122, 169 ArbVG | `mandatsschutz_grenzen`, `ersatzmitglied_grenzen`, `voraussetzung121_faelle`, `mandatsklausel_schliesst_aus`, `voraussetzung122_faelle`
+
 namespace AustrianLawLean.ArbVG.Betriebsratsschutz
 
 open AustrianLawLean.Grundlagen

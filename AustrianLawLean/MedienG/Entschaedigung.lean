@@ -76,6 +76,8 @@ Abfrage `ris.py judikatur "MedienG §6" --gericht Justiz` (60 Treffer, zehn gesi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 8 MedienG, OGH RS0111733, RS0115694 | `hoechstpersoenlich_weniger_gruende`, `z2_nur_uebleNachrede`, `parlamentsbericht_schliesst_aus`, `rahmen_nicht_leer`, `rahmen_100000`
+
 namespace AustrianLawLean.MedienG.Entschaedigung
 
 /-- Die Delikte des § 6 Abs 1. -/

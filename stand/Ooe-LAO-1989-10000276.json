@@ -1,0 +1,19 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000276",
+  "normen": [
+    {
+      "kurz": "Oö. LAO 1989",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "LOO40020732",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: 29. Juni (Peter und Paul); Fassung 13.12.2019 bis 31.12.2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

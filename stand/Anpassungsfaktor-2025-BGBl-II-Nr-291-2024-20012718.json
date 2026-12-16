@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20012718",
+  "normen": [
+    {
+      "kurz": "Anpassungsfaktor 2025 (BGBl. II Nr. 291/2024)",
+      "gesetzesnummer": "20012718",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40265962",
+      "hash": "sha256:7c46824ad345123f22a9fbc46132d5bedc210ffe15386fbc685042d3802cfffb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2025; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2025"
+    }
+  ]
+}

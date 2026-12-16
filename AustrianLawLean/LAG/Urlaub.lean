@@ -112,6 +112,8 @@ Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Sat
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 98 bis 103 LAG (Ausmaß, Vordienstzeiten, Verbrauch, einseitiger Urlaubstag, Verjährung, Kostvergütung, Ablöseverbot) | `ausmass_wie_urlg`, `einseitiger_tag_grenzen`, `verjaehrung_grenzen`, `karenz_nie_frueher`, `verjaehrung_tage`, `teilung_grenzen`, `abloese_unwirksam`
+
 namespace AustrianLawLean.LAG.Urlaub
 
 open AustrianLawLean.Grundlagen

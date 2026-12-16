@@ -78,6 +78,8 @@ Parameter der Verordnung der Behörde. (4) Ob die Zone gebührenpflichtig ist un
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 25 StVO, Kurzparkzonen-Überwachungsverordnung §§ 1–4, VwGH 2006/02/0232, 2003/17/0138, 2003/17/0222, Ra 2017/16/0056, Ro 2020/16/0009, 2002/17/0271, Ra 2020/16/0165 | `zone_beispiele`, `nachweis_beispiele`, `parkscheibe_grenzen`, `parkdauer_grenze`, `kurzparken_beispiele`, `kein_nachweis_bleibt_verletzung`, `offene_zone_keine_verletzung`, `markierung_ohne_zeichen_keine_zone`
+
 namespace AustrianLawLean.StVO.Kurzparkzone
 
 open AustrianLawLean.Grundlagen.Wertung

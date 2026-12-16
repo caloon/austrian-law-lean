@@ -101,6 +101,8 @@ auch für die des Anhangs XVI, wie § 46 Abs 2 Z 2 und § 47 Abs 2 Z 1 es ausdr�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 46, 47 BVergG 2018 (Fassung seit 1.3.2026, Vergleich mit der alten), VwGH Ra 2022/04/0131 | `neu_gegen_alt`, `direktvergabe_nur_unterschwellig`, `direkt_implies_mit_bekanntmachung`, `drei_angebote_grenze`
+
 namespace AustrianLawLean.BVergG.Direktvergabe
 
 open Schwellenwerte

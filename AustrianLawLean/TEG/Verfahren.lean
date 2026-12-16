@@ -107,6 +107,8 @@ Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13, 18, 19, 21, 23, 24, 27a TEG, OGH RS0077025, RS0075785 | `ediktalfrist21_strenger`, `verweis_13_abs2_teilweise_leer`, `ediktalfrist18_grenzen`, `z4_lesarten_verschieden`
+
 namespace AustrianLawLean.TEG.Verfahren
 
 open AustrianLawLean.Grundlagen

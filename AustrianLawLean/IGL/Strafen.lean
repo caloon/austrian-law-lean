@@ -36,6 +36,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 30 IG-L (Rahmen, Kundmachung, Organstrafverfügung, vorläufige Sicherheit) | `hoechststrafe_geordnet`, `nicht_kundgemacht_nicht_strafbar`, `organstrafverfuegung_beispiele`, `vorlaeufige_sicherheit`
+
 namespace AustrianLawLean.IGL.Strafen
 
 /-- Die Ziffern des § 30 Abs 1 IG-L. -/

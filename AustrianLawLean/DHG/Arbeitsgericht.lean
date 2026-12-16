@@ -53,6 +53,8 @@ Zahlen: keine; kein Praxisfall.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 50 ASGG (Arbeitsrechtssachen und Gerichtsstände für DHG- und BUAG-Streit), OGH RS0086019, RS0128408 | `dhg_streit_arbeitsrechtssache`, `buak_streit_arbeitsrechtssache`, `zuschlagsverfahren_keine_arbeitsrechtssache`, `oeffentlich_keine_arbeitsrechtssache`, `kasse_nur_sitz_oder_wohnsitz`, `arbeitgeber_fuenf_wahlgerichtsstaende`, `nichtModelliert_keine_aussage`
+
 namespace AustrianLawLean.DHG.Arbeitsgericht
 
 /-- Die Beteiligten eines Streits für § 50 Abs 1 ASGG. -/

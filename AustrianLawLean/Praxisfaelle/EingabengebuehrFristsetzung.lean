@@ -42,6 +42,8 @@ Gegenprobe: In Fr 2025/15/0001 (7. 10. 2025) erhält ein Antragsteller mit acht 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 13: VwGH Fr 2025/18/0011, RS F01 (Gebühr nach § 24a VwGG bei gemeinsamem Fristsetzungsantrag nur einmal), Gegenprobe Fr 2025/15/0001 | `betrag_wie_entschieden`, `gegenstueck_zweimal`, `gegenprobe_acht_antraege`
+
 namespace AustrianLawLean.Praxisfaelle.EingabengebuehrFristsetzung
 
 open AustrianLawLean.Grundlagen

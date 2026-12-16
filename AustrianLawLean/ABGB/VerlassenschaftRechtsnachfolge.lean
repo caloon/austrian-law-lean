@@ -63,6 +63,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 546 bis 550 ABGB (Verlassenschaft, Gesamtrechtsnachfolge, Verbindlichkeiten, Begräbniskosten, Erbengemeinschaft), OGH RS0008131, RS0012287, RS0012203, RS0012315, RS0074355, RS0012308, RS0012311 | `rechtstraeger`, `verstorbener_gdw_vor_tod`, `rechtstraeger_gdw_phase`, `geldstrafe_nie`, `nach_einantwortung_uebernommen`, `lesarten_548_weichen_ab`, `begraebnis_last_gdw`, `begraebnis_ohne_angemessenheit_keine_aussage`, `erbteil_hoechstens_nachlass`, `erbteile_summe_hoechstens`
+
 namespace AustrianLawLean.ABGB.VerlassenschaftRechtsnachfolge
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

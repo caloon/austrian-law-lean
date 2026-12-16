@@ -56,6 +56,8 @@ folgt den Vorschriften über die Auseinandersetzung (§ 1203 Abs 1, § 1216c Abs
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1177 bis 1180 ABGB | `name_zulaessig_gdw`, `aufrechnung_nicht_ohne_gesellschaftsforderung`, `titel_und_modus_genuegen`, `ganzes_vermoegen_nur_gegenwaertiges`, `ohne_abrede_koerperlich_miteigentum`
+
 namespace AustrianLawLean.ABGB.GesbRVermoegen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

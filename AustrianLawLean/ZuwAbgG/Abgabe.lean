@@ -52,6 +52,8 @@ RIS keine Rechtsprechung (Stand 8. Dezember 2026); die Auslegungsfragen sind ung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 2 Abgabe von Zuwendungen (15 vH der zugewendeten Beträge, zwei Tatbestände, Abfuhr bis zum 10. des Folgemonats); Verweis auf Art I ins Leere | `abgabe_ist_15`, `abgabe_monoton`, `nur_freiwillige`, `person_ohne_abzugsverbot`
+
 namespace AustrianLawLean.ZuwAbgG.Abgabe
 
 /-- § 204 Abs 1 und 2 BAO: kaufmännische Rundung eines Bruchs `z / n` auf ganze Einheiten: `(2 z + n) / (2 n)`. -/

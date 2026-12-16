@@ -1,0 +1,545 @@
+{
+  "gesetzesnummer": "10008549",
+  "normen": [
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229808",
+      "hash": "sha256:3c9a64d0fb377a98ce85ba3774e2fd9d96301afb46894e61efc96afc8c6cf287",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40197121",
+      "hash": "sha256:d4ddf98179c8fe1c9af2b5a3f099a1d61253889a2943451ba31b569649170022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40249583",
+      "hash": "sha256:d252659636ce612014854d26dcb5f8ff6b0395f98b89adcd21428c2eeb307fac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40267051",
+      "hash": "sha256:d84a7d9a89fbe0537527a97a6fceafcdd249e9f82128f1aa2e8a6693544aaef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ],
+      "historisch": [
+        "NOR40172296"
+      ],
+      "notiz": "NOR40172296 = Fassung bis 9. 10. 2024 (Abs 3 mit Z 1 und Z 2, Issue #274)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12111853",
+      "hash": "sha256:d91492c69c13a68a72d92844a390490a663454397a4ab0aa84d3efe5b1ccc0a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40205994",
+      "hash": "sha256:2dae2986da2655b7dc10270cbf928907b298f94c18c973ed6abdfc9fe69e7af7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40269702",
+      "hash": "sha256:b7c8895a721e06192b0c8afa156698734fdfd0360e476e6b31f2ced9e149c465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12111985",
+      "hash": "sha256:06e9fef79b6030ba24c831c3c28b1949e9364c437a0ae05285bfd9913d870d1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12111852",
+      "hash": "sha256:b41d524d03f67fcbeb39adf4cb25210ef4cc9ebbd90c9bd36aafcbd03b62bca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "121j",
+      "dokumentnummer": "NOR40269704",
+      "hash": "sha256:c24d15864e548abbbd71236b49f882efa1c243f69f6c543e94235e88adcbcd4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40277180",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "bekannt": [
+        "NOR40277186"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40035136",
+      "hash": "sha256:671c9c1254b4ae5a54940c63137f77a498c36f1acaf8c89b169a666be8066a8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40043134",
+      "hash": "sha256:1bff24ef82934428deec44e28af403864e9a754b2e6097fa505076aabfec5b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40249589",
+      "hash": "sha256:4f29da6e7c87f5f365dbd7fbf84a6e2ff788d974b6dd468f58e55965a4531612",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40274460",
+      "hash": "sha256:87c4ea5fb70786825494aa87a8b578cf45f5af32624d82ef4400b0984ea19026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40229819",
+      "hash": "sha256:5147d4f537d9f6a3b9fe1938b7ad65117bcff6abb44a98985fbf246fe7a0735d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40277182",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean",
+        "AustrianLawLean/LDG/BerufsschuleAllaussagen.lean"
+      ],
+      "bekannt": [
+        "NOR40277202"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40106243",
+      "hash": "sha256:10d5b10d5ee25848a584ed43a26d518c4d4bce92d98c6f0a9ebf1fdac092547d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean",
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "historisch": [
+        "NOR12112408"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40031365",
+      "hash": "sha256:a8e34cf6ee7da9eb85a832571fcf1313d450115592a1f3108a3f303065240d18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40212429",
+      "hash": "sha256:686c1d9b1c388492c5d0adaacd5ba33d2789e1d7e2670d0d6c4a7719c3159d70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "NOR40160320",
+      "hash": "sha256:877a4813aefa6e702e030f6f4ae7ab79f90313ea24874be4fb5169dfbe5b2db5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "NOR40229821",
+      "hash": "sha256:635ef99a80958f462b427ee176272401a96fc80b9674eeeaf3db156b3976e946",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40249591",
+      "hash": "sha256:9d57c6e1f4d5b8b725960af68aa7954f6b3dff79c799c19c92a2a1bced022ac3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40265447",
+      "hash": "sha256:a1cfc0f02ffdad981e89765887f67d4b6f4c349bc13529827fd69891e9e4cc02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ],
+      "historisch": [
+        "NOR40172304"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40265448",
+      "hash": "sha256:893a24d815261a7dbb47b1efaac2d747f2c72702252090079291521d7d420215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ],
+      "historisch": [
+        "NOR40160322"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40277183",
+      "hash": "sha256:310a4377cbc9138c46759f3cc3e4ddb4f955e02dcf3a5d5a6540289859aecdb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean",
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40257708",
+      "hash": "sha256:6b3e32a53e961264ea54e31e16385158e15183d1c3914784172ff985fc8f3a9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 1 letzter Satz (66 Jahresstunden, Issue #269)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40274458",
+      "hash": "sha256:20b86d1091d2440ecd70252fbe88217d27d8bc9be3ae615aeee64faa7dd0b737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 3a letzter Satz (66 Jahresstunden, Issue #269)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40229820",
+      "hash": "sha256:7e3e10669ac86ff601ffea0a24c54f094a604d34757dad586d95f05ce8095a1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert (Planstelle und Amtstitel der Lehrer für einzelne Unterrichtsgegenstände, Issue #273)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40089141",
+      "hash": "sha256:bbfabfdff3875998a0e997bfd11803478a0acbca014e6720a241c0493aaf5544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Landeslehrer für einzelne Unterrichtsgegenstände, Issue #273)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §53",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §72",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ]
+    }
+  ]
+}

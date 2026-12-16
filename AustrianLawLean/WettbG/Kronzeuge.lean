@@ -69,6 +69,8 @@ Kronzeugenregelung ist im Gesetz ohne Beträge: Wie hoch die Ermäßigung ist, s
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11b WettbG, § 28 KartG (Kronzeuge) | `erlass_nur_moeglich`, `zweiter_nur_ermaessigung`, `zwang_schliesst_aus`, `bonus_beispiele`, `feststellungsantrag_beispiele`
+
 namespace AustrianLawLean.WettbG.Kronzeuge
 
 /-- § 11b Abs 1 Z 3 WettbG: Die Erstmeldung, die den Erlass trägt. -/

@@ -86,6 +86,8 @@ Abgefragt: `ris.py judikatur "LAG 2021 §107"` (Justiz): 0 Treffer; ebenso `"LAG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 106 bis 110 LAG (Kündigungsfristen und -termine, Freizeit in der Frist, Entlassung und Austritt, Entgelt bis zur Beendigung), § 430 Abs 22 | `agFrist_monoton`, `termin_grenzen`, `anFrist_grenzen`, `freizeit_mindestens_fuenftel`, `sofort_plus_rest`, `schadenersatz_frist_grenzen`
+
 namespace AustrianLawLean.LAG.Kuendigung
 
 open AustrianLawLean.Grundlagen

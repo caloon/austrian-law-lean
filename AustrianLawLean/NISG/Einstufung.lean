@@ -93,6 +93,8 @@ Abgefragt: `ris.py judikatur "NISG" --gericht Vwgh`, `"NISG §34"`, `"NISG 2026 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 25, 26, 28 NISG 2026 (wesentliche und wichtige Einrichtungen, Größenklassen, Einstufungsbescheid, Territorialität) | `gross_anlage1_wesentlich`, `klein_anlage1_nicht_erfasst`, `bescheid_hebt_kleine_hinein`, `vertrauensdiensteanbieter_nie_nicht_erfasst`, `einstufung_monoton_in_mitarbeitern`, `kommunikation_ohne_anlage1_springt`
+
 namespace AustrianLawLean.NISG.Einstufung
 
 /-- Euro in Cent. -/

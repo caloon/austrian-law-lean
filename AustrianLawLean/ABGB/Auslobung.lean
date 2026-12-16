@@ -46,6 +46,8 @@ Abfragen am 14. 12. 2026: `ris.py judikatur "ABGB §860"` (24 Treffer, die erste
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 860, 860a, 860b ABGB (Auslobung, Widerruf, Anteil bei mehreren Leistenden) | `bindung_gdw`, `moeglich_gdw`, `nach_vollendung_nichtMoeglich`, `erster_erhaelt_alles`
+
 namespace AustrianLawLean.ABGB.Auslobung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

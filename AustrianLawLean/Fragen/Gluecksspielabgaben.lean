@@ -12,6 +12,8 @@ Beispielfragen an die Module `GSpG.Gluecksspielabgabe`, `GSpG.Abgabenschuld`, `G
 Stand: geltende Fassung vom 7. Dezember 2026. Die Zahlen in den Fragen sind erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fragen zu Glücksspielabgaben und Wettgebühr (Wettgebühr, Automat ohne Bewilligung, Landeszuschlag, Konzessionsabgabe, Turnier und Gewinnspiel) | `frage_wettgebuehr`, `frage_automat_ohne_bewilligung`, `frage_landeszuschlag`, `frage_konzessionsabgabe`, `frage_turnier_und_gewinnspiel`
+
 namespace AustrianLawLean.Fragen.Gluecksspielabgaben
 
 open AustrianLawLean.GebG.Wettgebuehr in

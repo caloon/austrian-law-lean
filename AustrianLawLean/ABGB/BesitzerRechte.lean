@@ -96,6 +96,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 329 bis 336, 338 ABGB, OGH RS0010196, RS0108262, RS0010209, RS0010220, RS0130237, RS0010249, RS0010286, RS0010276, RS0010246 | `grenze_klagezustellung`, `lesarten_338_weichen_ab`, `zufall_nur_bei_mutwillen`, `lesarten_329_weichen_ab`, `lesarten_330_weichen_ab_gdw`, `ersatz_hoechstens_aufwand`, `verguetung_gdw`, `rechtsprechung_nicht_mehr`
+
 namespace AustrianLawLean.ABGB.BesitzerRechte
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

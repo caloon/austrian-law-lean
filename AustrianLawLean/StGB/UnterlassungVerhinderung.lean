@@ -54,6 +54,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 286, 287 StGB (Unterlassung der Verhinderung, Volltrunkenheit); Strafdeckel, Indizwerte 25 und 30 Zehntelpromille, Verfolgungsformen | `unterlassen_deckel`, `rausch_indiz_grenzen`, `rausch_anzahl_vergehen`, `rausch_verfolgung`
+
 namespace AustrianLawLean.StGB.UnterlassungVerhinderung
 
 open AustrianLawLean.Grundlagen.Wertung

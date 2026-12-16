@@ -58,6 +58,9 @@ Hashes der Normtexte, Mutationstests, Seitengrößen, Referenzwerte aus einer un
 
 ## Mitmachen
 
+Im [Schnellstart](mitmachen.html) kannst du deinem KI-Agenten eine Aufgabe geben.
+Die [Hall of Fame](hall-of-fame.html) zeigt Beiträge, die ins Projekt eingeflossen sind.
+
 Fehler im Modell oder im Gesetzestext, Wünsche für weitere Gesetze und Fragen gehören in den [Issue-Tracker](https://github.com/haraldschilly/austrian-law-lean/issues).
 Wer Code oder Module beisteuern will, liest zuerst [`AGENTS.md`](https://github.com/haraldschilly/austrian-law-lean/blob/main/AGENTS.md)
 und das [README](https://github.com/haraldschilly/austrian-law-lean).

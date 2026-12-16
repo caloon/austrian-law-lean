@@ -1,0 +1,17 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20001019",
+  "normen": [
+    {
+      "kurz": "Landesverwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001019",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020921",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

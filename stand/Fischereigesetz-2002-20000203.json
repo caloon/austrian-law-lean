@@ -1,0 +1,21 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000203",
+  "normen": [
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LSB40011199",
+      "hash": "sha256:288a0959753ee4d37285d1bc863ed76add42af4928831d7881129b0988cb7d89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

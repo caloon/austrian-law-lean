@@ -126,6 +126,8 @@ Abgefragt: `ris.py judikatur "LDG 1984 §9" --gericht Vwgh --text` (18 Treffer, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4, 9, 10, 18 LDG, Art 14 B-VG (Ernennungserfordernisse, Kündigung und Probezeit, Definitivstellung, Auflösung), VwGH 2013/12/0208, Ra 2021/12/0037 | `pd_schema_keine_aufnahme`, `unter_18_nie_ernennbar`, `ohne_bewerbung_nie_ernennbar`, `mindestalter_grenze`, `kuendigungsfrist_grenzen`, `kuendigungsfrist_monoton`, `anlass_geht_vor`, `ohne_grund_nur_in_probezeit`, `vorrang_kuendigung`, `einrechnung_lesarten`, `definitiv_ohne_antrag_nie`, `dienstzeit_grenze`, `anhaengiges_verfahren_hemmt`, `hemmung_grenze`, `entlassung_zweimal_hintereinander`
+
 namespace AustrianLawLean.LDG.Ernennung
 
 open Grundlagen

@@ -1,0 +1,52 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000622",
+  "normen": [
+    {
+      "kurz": "JKAG",
+      "gesetzesnummer": "20000622",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40036618",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark",
+      "historisch": [
+        "LST40009688"
+      ],
+      "notiz": "§ 1 JKAG seit 1. 9. 2026 LST40036618 (38,40 Euro, LGBl. Nr. 84/2026), nach § 5 Abs 7 erstmals für das Jagdjahr ab 1. 4. 2027; das Modell trennt (stmk_jagdkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen.",
+      "bekannt": [
+        "LST40009688"
+      ]
+    },
+    {
+      "kurz": "JKAG",
+      "gesetzesnummer": "20000622",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40036619",
+      "hash": "sha256:c634c36f2bf33ccc076d893439573a10bfaed647d5a380d430ec23bb00326456",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "JKAG",
+      "gesetzesnummer": "20000622",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LST40036620",
+      "hash": "sha256:befe98ce1fa459a3101502ea71742f7bc6c96aee5d1bdb29c74dbb6bf5081ec8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

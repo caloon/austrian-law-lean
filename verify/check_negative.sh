@@ -16,7 +16,7 @@
 #    Kontrolle selbst kaputt und würde sonst still als „abgelehnt“ gelten. Voraussetzung: `lake build AustrianLawLean` ist durch.
 # 2. Außerhalb von Lean, ohne Netz: ein erfundenes Zitat muss tools/zitate.py melden (Normtext als Fixture, kein RIS-Zugriff);
 #    in einer Kopie des Projekts (Temp-Verzeichnis, KEINE Projektdatei wird geändert) muss verify/check_sources.sh `native_decide`,
-#    ein nicht importiertes Modul, eine Dokumentnummer ohne Eintrag in stand.json, eine stille `Wertung := .ja` und eine neue
+#    ein nicht importiertes Modul, eine Modultabelle, die nicht neu erzeugt wurde oder noch ZUORDNEN enthält, eine Dokumentnummer ohne Eintrag im Stand (stand/), ein altes stand.json, eine Norm in der Datei eines anderen Gesetzes, eine stille `Wertung := .ja` und eine neue
 #    `Bool := true`-Voreinstellung ablehnen, und der Bau der Webseite (wie verify/check_links.sh) einen Verweis ins Leere.
 #
 # Für die Gegenprobe (Mutationstest) gibt es zwei Umgebungsvariablen: NEGATIV_DIR (anderes Verzeichnis mit Kontrollen statt
@@ -122,7 +122,8 @@ EOF
       -cf - . | tar -xf - -C "$K"
   W="AustrianLawLean/Grundlagen/Wertung.lean"
   R="quellen/richtlinien/bmf-findok.json"
-  zurueck() { cp "$WURZEL/$W" "$K/$W"; cp "$WURZEL/$R" "$K/$R"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean"; }
+  zurueck() { cp "$WURZEL/$W" "$K/$W"; cp "$WURZEL/$R" "$K/$R"; rm -f "$K/AustrianLawLean/Grundlagen/NichtImportiert.lean" "$K/stand.json"
+              rm -rf "$K/stand"; cp -r "$WURZEL/stand" "$K/stand"; }
 
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   if [ "$?" != 0 ]; then
@@ -137,9 +138,35 @@ EOF
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
   bewerte "check_sources.sh: Modul nicht importiert" "nicht in AustrianLawLean.lean importiert: AustrianLawLean.Grundlagen.NichtImportiert" "$?" "$TMP/aus.txt"; zurueck
 
+  sed -i 's/^-- Modultabelle: /-- Modultabelle: geändert, ohne neu zu erzeugen, /' "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "check_sources.sh: Modultabelle nicht neu erzeugt" "site/module.md entspricht nicht der erzeugten Fassung" "$?" "$TMP/aus.txt"; zurueck
+
+  sed -i 's/^-- Modultabelle: .* | /-- Modultabelle: ZUORDNEN | /' "$K/$W"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "check_sources.sh: Modultabelle mit ZUORDNEN" "enthält noch den Platzhalter ZUORDNEN" "$?" "$TMP/aus.txt"; zurueck
+
   printf '\n-- zitiert NOR99999999\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
-  bewerte "check_sources.sh: Dokumentnummer ohne stand.json" "zitierte Fassung NOR99999999 fehlt in stand.json" "$?" "$TMP/aus.txt"; zurueck
+  bewerte "check_sources.sh: Dokumentnummer ohne Stand" "zitierte Fassung NOR99999999 fehlt in stand/" "$?" "$TMP/aus.txt"; zurueck
+
+  printf '{}\n' > "$K/stand.json"
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "check_sources.sh: altes stand.json wieder da" "stand.json gibt es nicht mehr" "$?" "$TMP/aus.txt"; zurueck
+
+  # eine Norm des ABGB in die Datei des StGB verschoben: gehört nicht dorthin
+  python3 - "$K/stand" <<'EOF2'
+import json, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+a, b = d / "ABGB-10001622.json", d / "StGB-10002296.json"
+ja, jb = json.loads(a.read_text(encoding="utf-8")), json.loads(b.read_text(encoding="utf-8"))
+jb["normen"].append(ja["normen"].pop(0))
+for f, j in ((a, ja), (b, jb)):
+    f.write_text(json.dumps(j, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+EOF2
+  ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1
+  bewerte "check_sources.sh: Norm in der Datei eines anderen Gesetzes" "Einträge gehören in andere Dateien" "$?" "$TMP/aus.txt"; zurueck
 
   printf '\nstructure NegativeKontrolle where\n  w : Wertung := .ja\n' >> "$K/$W"
   ( cd "$K" && verify/check_sources.sh ) > "$TMP/aus.txt" 2>&1

@@ -105,6 +105,8 @@ Zur Rundung der Berechnungsgrundlage oder des Ruhegenusses auf den Cent und zur 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 Abs 14, 4, 5, 6, 7, 13a PG 1965 (Ruhegenuss: Berechnungs- und Bemessungsgrundlage, Ausmaß, Pensionssicherungsbeitrag in beiden Fassungen), VwGH Ra 2014/12/0021, 2004/12/0160 | `beitragsmonateGrenze_beispiele`, `heranzuziehende_zwischen`, `bemessungsprozent_in_grenzen`, `bemessungsprozent_mono_kuerzung`, `jahreMonate_ok`, `ausmass_mono_jahre`, `ausmass_mono_monate`, `ausmass_beispiele`, `ruhegenuss_mindestens_40_prozent`, `bis_hbgl_kein_unterschied`, `fassung2027_nie_weniger`, `sonderzahlung_neufassung_frueher`, `sicherungsbeitrag_beispiele`
+
 namespace AustrianLawLean.PG1965.Ruhegenuss
 
 open Grundlagen

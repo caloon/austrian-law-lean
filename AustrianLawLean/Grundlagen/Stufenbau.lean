@@ -272,6 +272,8 @@ ist, ist ein Parameter, kein Ergebnis des Modells.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 10, 12, 15, 16, 18, 44, 50, 89, 99, 139, 140 B-VG, Beitritts-BVG, § 9 ABGB, Art 263 AEUV, OGH RS0008916, RS0082334, RS0008900, VfGH G 75/92, E 4329/2019, G 270/2022, G 122/2023, EuGH Rs 6/64, 106/77 | `halbordnung_hoeher`, `nicht_total`, `jede_regel_halbordnung`, `regelkonflikt_posterior_specialis`, `metaregel_aendert_antwort`, `rangwidrigkeit_allein_beendet_nichts`, `anwendungsvorrang_ist_kein_geltungsvorrang`, `devolution_endet_mit_landesgesetz`, `massstab_ausgaenge`
+
 namespace AustrianLawLean.Grundlagen.Stufenbau
 
 open AustrianLawLean.Grundlagen (Datum)

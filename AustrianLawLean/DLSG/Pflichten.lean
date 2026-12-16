@@ -84,6 +84,8 @@ Modell liest § 10 (wie der VwGH) so, dass alle übrigen Merkmale des § 1 Abs 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 10 DLSG; VwGH Ro 2018/09/0007 | `folge_monoton`, `ausserhalb_abs1_ist_auslbg_analogie`, `rechtzeitig_grenze`, `ermahnung_dann_geldstrafe`
+
 namespace AustrianLawLean.DLSG.Pflichten
 
 open AustrianLawLean.Grundlagen

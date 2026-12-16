@@ -68,6 +68,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 729, 769, 774, 775 ABGB (Pflichtteilsrecht bei Enterbung, Vermutung, Verkürzung), OGH RS0133179 | `abs1_grenze`, `enterbung_gdw`, `ursaechlichkeit_gdw`, `satz1_lesarten_weichen_ab`, `satz2_kleinste`, `kleinste_le`
+
 namespace AustrianLawLean.ABGB.PflichtteilEnterbungVermutung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

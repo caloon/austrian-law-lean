@@ -129,6 +129,8 @@ gekennzeichnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton`
+
 namespace AustrianLawLean.WrBaumSchG.Bewilligung
 
 open Grundlagen.Wertung Grundlagen Grundlagen.WertungSchnittstelle

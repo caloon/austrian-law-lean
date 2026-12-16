@@ -74,6 +74,8 @@ ausbildungsfreier Monate in den letzten zwölf Kalendermonaten abgebildet (ohne 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 4, 5 APflG | `nie_beide`, `keine_luecke`, `schulpflicht_endet_vor_18`, `drei_monate_frei`
+
 namespace AustrianLawLean.APflG.Ausbildungspflicht
 
 open AustrianLawLean.Grundlagen

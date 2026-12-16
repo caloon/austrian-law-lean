@@ -104,6 +104,8 @@ Zum Klassenumfang selbst (Hubraum, Leistung, Masse) wurde im RIS keine VwGH-Rech
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 Abs 3 und 5, 2 FSG (Klassen, Umfang, Zugehörigkeit nach Leistung, Hubraum, Plätzen, Masse), VwGH 99/03/0001 | `a1_grenzen`, `a2_grenzen`, `b_grenzen`, `abs1a_grenzen`, `abs2_grenzen`, `ce_de_nur_mit_d`, `umfasst_mindestalter_monoton`
+
 namespace AustrianLawLean.FSG.Klassen
 
 /-- Die Klassen des § 2 Abs 1 FSG. `A1` und `A2` sind eigene Klassen; die Dreiradvariante der Klasse A (§ 6 Abs 1 Z 4a, 21 Jahre) kennt § 2 nicht (siehe `zuAlterklasse`). -/

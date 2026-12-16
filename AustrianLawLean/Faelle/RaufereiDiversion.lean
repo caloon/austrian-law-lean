@@ -91,6 +91,8 @@ Modulen: StPO § 49 (`NOR40267158`), § 50 (`NOR40181022`), § 58 (`NOR40221668`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.5: StPO §§ 31, 50, 59, 65 bis 67, 170, 173, 191, 198 bis 205, 466, 467, 489, StGB §§ 83, 84 | `jonas_festnahme_und_haft`, `jonas_diversion`, `jonas_nichtzahlung`
+
 namespace AustrianLawLean.Faelle.RaufereiDiversion
 
 open StGB.AllgemeinerTeil StGB.Delikte StPO

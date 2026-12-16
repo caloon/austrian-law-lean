@@ -76,6 +76,8 @@ Sportgeräten“, Z 9) betreffen nicht die modellierten Vorhaben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14, 15, 17 NÖ BO 2014, VwGH Ra 2026/05/0083 | `gartenhaus_randfaelle`, `pv_nie_bewilligung`, `einfriedung_nie_frei`
+
 namespace AustrianLawLean.NOeBO
 
 open Grundlagen.Bauen

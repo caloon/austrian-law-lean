@@ -138,6 +138,8 @@ Text gelesen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 3a KSchG, OGH RS0119797, RS0079254 | `fristende_hoechstens_379`, `spaetere_urkunde_nie_frueheres_ende`, `gewo_verstoss_hebt_anbahnung_auf`, `nach_erloeschen_kein_ruecktritt`
+
 namespace AustrianLawLean.KSchG.Ruecktritt
 
 /-! ## Rücktritt bei Haustürgeschäften (§ 3 KSchG) -/

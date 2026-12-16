@@ -87,6 +87,8 @@ EMRK über `EMRK.Eingriff`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 7.10: Asyl, subsidiärer Schutz und Bleiberecht in einer Familie | `samir_und_karim_titel`, `amira_staatsbuergerschaft`, `samir_familienverfahren`, `karim_entzug`, `bojana_art8_titel`, `bojana_daueraufenthalt`, `dragan_paragraph_56`
+
 namespace AustrianLawLean.Faelle.Bleiberecht
 
 open AsylG Schutzstatus Aufenthaltsberechtigung Familienverfahren

@@ -67,6 +67,8 @@ Brennstoff, mit dem sie betrieben werden kann (§ 3 Abs 1: „die mit fossilen B
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 1 Z 1 bis 11 EWG (Neubau, fossile Energieträger, zentrale und dezentrale Anlage) | `fossilGruppen`, `mehrere_einheiten_zentral`, `waermepumpe_nicht_fossil`
+
 namespace AustrianLawLean.EWG.Begriffe
 
 open Grundlagen

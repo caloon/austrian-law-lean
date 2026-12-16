@@ -61,6 +61,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 816, 817, 819 ABGB (Testamentsvollstrecker, Nachweis der Testamentserfüllung, Einantwortung), OGH RS0013001, RS0011263 | `aufgabeErfuellt816_tabelle`, `nachweispflicht817_tabelle`, `nachweisInhalt817_tabelle`, `lesarten_weichen_ab`, `eintragungspflicht819_gdw`
+
 namespace AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

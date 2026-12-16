@@ -53,6 +53,8 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut und die NOR-N
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Jakob, 18 Monate Freiheitsstrafe ab 4.1.2027 (Hälfte und zwei Drittel, Hausarrest und Kosten, Unterbrechung zum Begräbnis, Arbeitsvergütung, Bewährungshilfe bei bedingter Entlassung, ehrenamtliche Bewährungshelferin) | `strafzeit_beispiel`, `haelfte_und_zwei_drittel`, `bedingte_entlassung_zeit`, `hausarrest_moeglich`, `widerruf_strafende`, `arbeit_monat`, `bewaehrungshilfe_pflicht`, `bewaehrungshilfe_dauer`
+
 namespace AustrianLawLean.Faelle.Strafvollzug
 
 open AustrianLawLean.AVG.Fristen

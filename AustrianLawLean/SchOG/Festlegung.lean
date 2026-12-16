@@ -103,6 +103,8 @@ sind nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 8a, 14, 21h, 33, 43, 51, 57, 71 SchOG (Festlegung der Klassenschülerzahl und Mindestzahlen, Fassungen ab 1. 9. 2008 bis 31. 8. 2018 und ab 1. 9. 2018, davor nicht modelliert; § 8a Abs 3: die Zahlen von 2018 als Berechnungsgrundlage) | `jede_schulart_schulleitung`, `mindestzahl_zustaendig_beispiele`, `ab2018_kein_gesetzlicher_wert`, `alt_volksschule_grenzen`, `alt_berufsschule_grenzen`, `fassungen_unterscheiden_sich`, `kenntnis_grenze`, `vorlage_grenze`, `vorlage_braucht_alles`, `bildungsdirektion_grenze`
+
 namespace AustrianLawLean.SchOG.Festlegung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.SchOG.Schulstufen AustrianLawLean.SchOG.Mindestzahlen

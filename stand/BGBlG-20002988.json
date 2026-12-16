@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20002988",
+  "normen": [
+    {
+      "kurz": "BGBlG",
+      "gesetzesnummer": "20002988",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40263272",
+      "hash": "sha256:41709c8b39d705befe364aaba77dbaeb682b045b4ccb7cd7c763e3ad4d0a681d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ],
+      "notiz": "Abs 1 Z 2"
+    }
+  ]
+}

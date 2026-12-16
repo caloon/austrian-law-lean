@@ -49,6 +49,8 @@ Was `LDG.Berufsschule` nicht modelliert (Abs 3a, 5, 7, 8, 9, 13 Satz 2, 14, 15, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 52 LDG (Abs 3, 4, 10, 11, 18: Allaussagen zu Abzugsstunden, Stellvertretung, Minderungen, Mischverwendung) | `abzugsstunden_ge_iff`, `abzugsstunden_mono`, `stellvertretungNoetig_iff`, `stellvertretung_summe`, `weitere_gdw_stellvertretung`, `gesamtminderung_deckel_wirkungslos`, `erfuellt_gleiche_lv`
+
 namespace AustrianLawLean.LDG.BerufsschuleAllaussagen
 
 open AustrianLawLean.LDG.Berufsschule

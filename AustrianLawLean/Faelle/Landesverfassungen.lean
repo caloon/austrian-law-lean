@@ -50,6 +50,8 @@ und `Landesverfassung.Wahlrecht` (Art 17 Tiroler Landesordnung 1989, Art 95 B-VG
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Volksbegehren in Wien und Oberösterreich, Untersuchungsausschuss in Wien und Niederösterreich, Auflösung des Tiroler Landtages, Wahlalter | `fall_volksbegehren`, `fall_stufe2`, `fall_untersuchung_wien`, `fall_untersuchung_noe`, `fall_aufloesung_tirol`, `fall_wahlalter`
+
 namespace AustrianLawLean.Faelle.Landesverfassungen
 
 open AustrianLawLean.Landesverfassung

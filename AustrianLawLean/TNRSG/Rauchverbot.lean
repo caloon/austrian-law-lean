@@ -132,6 +132,8 @@ belegt). (3) Beträge in Cent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 13, 13b, 14 Abs 5 und 6 TNRSG, VwGH Ra 2024/11/0021, Ra 2021/11/0083, Ra 2022/11/0034 | `gastro_kein_raucherraum`, `gastro_unabhaengig_von_gaesten`, `auto_mit_minderjaehrigem_verboten`, `verbot_unabhaengig_von_kennzeichnung`
+
 namespace AustrianLawLean.TNRSG.Rauchverbot
 
 /-- Was geraucht oder konsumiert wird. -/

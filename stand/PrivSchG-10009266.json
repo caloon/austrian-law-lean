@@ -1,0 +1,33 @@
+{
+  "gesetzesnummer": "10009266",
+  "normen": [
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR40273750",
+      "hash": "sha256:d28edc1c51474ed0015b2d759fb1980c884de00eb150ec7ae022facc9d1027d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "„§ 43a des Schulunterrichtsgesetzes … ist auf Privatschulen anzuwenden“; ob alle Privatschulen erfasst sind: Ausgang offen bei sonstiger Einrichtung"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273748",
+      "hash": "sha256:0b9972e94a056347b42f2f94d3b640923fa70d3904756b198751fa76882e0ec8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "nur Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €); nicht gesondert modelliert, nur der Tatbestand des SchUG"
+    }
+  ]
+}

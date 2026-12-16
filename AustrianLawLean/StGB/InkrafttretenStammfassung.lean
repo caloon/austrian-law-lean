@@ -56,6 +56,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 324, 325 StGB (Inkrafttreten der Stammfassung am 1. 1. 1975, Unterbringung, Bewährungshelfer 21 bis 27 Jahre), OGH RS0090177 und weitere zum alten § 322 | `inkraft_zwei_daten`, `dauerZulaessig`, `bewaehrungshelfer`
+
 namespace AustrianLawLean.StGB.InkrafttretenStammfassung
 
 open AustrianLawLean.Grundlagen

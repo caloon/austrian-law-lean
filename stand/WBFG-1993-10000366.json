@@ -1,0 +1,20 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000366",
+  "normen": [
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40022900",
+      "hash": "sha256:8e5299100435e49b48e7c8bca4cba5ff9aaaf5f20b741be320d4ec6d7aa6d00f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Foerderungswerber.lean"
+      ]
+    }
+  ]
+}

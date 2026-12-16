@@ -41,6 +41,8 @@ Konkurrenzen (RS0090842, RS0091310, RS0093111, RS0093085, RS0090976), Versuch un
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 99, 100 StGB (Freiheitsentziehung, Entführung einer geisteskranken oder wehrlosen Person), OGH RS0092914, RS0134617, RS0092830 | `monat_grenze`, `qualifikation_feststehend`, `entfuehrung_braucht_absicht`
+
 namespace AustrianLawLean.StGB.Freiheitsentziehung
 
 open AustrianLawLean.Grundlagen (Datum)

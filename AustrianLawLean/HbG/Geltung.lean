@@ -70,6 +70,8 @@ Hausbesorger, Ausnahme.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2 Z 1, 31 Abs 5 HbG, OGH RS0062815 (Quelle) | `pruefen_gilt_gdw`, `nach_stichtag_nie`, `stichtag_grenze`
+
 namespace AustrianLawLean.HbG.Geltung
 
 open AustrianLawLean.Grundlagen

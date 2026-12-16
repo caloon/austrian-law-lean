@@ -119,6 +119,8 @@ Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS013
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 6, 7, 12 FamZeitbG, BGBl. II Nr. 413/2022, 328/2023, 314/2024 | `aussetzung_verlaengert`, `betrag_2025_bis_2028_gleich`, `verordnungen_passen_zusammen`, `ab_2029_offen`, `gesamt_grenzen_2025_bis_2028`, `rueckforderung_grenze`, `ersatz_grenzen`
+
 namespace AustrianLawLean.FamZeitbG.Hoehe
 
 /-- Tagesbetrag in Cent für einen Bezugstag im Kalenderjahr `jahr`; `geburtNachJuli2023` sagt, ob das Kind nach

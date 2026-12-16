@@ -63,6 +63,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 288 bis 292 StGB (falsche Beweisaussage, Aussagenotstand, Richtigstellung, Verleitung); Rolle und Stelle, Eid, Angehörige | `rolle_nach_stelle`, `beweisaussage_eid`, `aussagenotstand_abs1a`, `reue_richtigstellung`
+
 namespace AustrianLawLean.StGB.FalscheBeweisaussage
 
 open AustrianLawLean.Grundlagen.Wertung

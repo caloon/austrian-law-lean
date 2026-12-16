@@ -101,6 +101,8 @@ Das Haushaltseinkommen ist ein Betrag in Cent je Jahr.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz (begünstigte Personen) | `grenze_beidseitig`, `ueber_grenze_schlaegt_offen`, `pruefen_monoton`, `lesart_summe_unterscheidet_sich`
+
 namespace AustrianLawLean.WWFSG.Beguenstigte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

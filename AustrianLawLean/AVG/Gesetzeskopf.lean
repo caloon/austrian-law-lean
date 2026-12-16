@@ -44,6 +44,8 @@ Inkrafttretensbestimmungen des Gesetzes selbst sind nicht Teil dieses Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 0 AVG (Kopf: Stammfassung als Wiederverlautbarung, letzte Änderung) | `stammfassung_wiederverlautbart`, `letzte_aenderung_nach_stammfassung`, `kopf_beispiel`
+
 namespace AustrianLawLean.AVG.Gesetzeskopf
 
 open AustrianLawLean.Grundlagen

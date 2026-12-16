@@ -1,0 +1,190 @@
+{
+  "gesetzesnummer": "10003882",
+  "normen": [
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40278450",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean",
+        "AustrianLawLean/Faelle/Bundesgebuehren.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean",
+        "AustrianLawLean/GebG/Eingaben.lean",
+        "AustrianLawLean/GebG/Reisedokumente.lean",
+        "AustrianLawLean/Praxisfaelle/VerwaltungsabgabeFeldstuecke.lean"
+      ],
+      "notiz": "nur Tarifpost 9 (Reisedokumente) zitiert; ab 2027-07-10 NOR40281470 mit gleichen Beträgen",
+      "bekannt": [
+        "NOR40281470"
+      ],
+      "historisch": [
+        "NOR40281470"
+      ]
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40273691",
+      "dateien": [
+        "AustrianLawLean/Faelle/Mietshaus.lean",
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GebG/Mietvertrag.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "nur Tarifpost 5 zitiert; ab 2028-01-01 NOR40273692 (Tarifpost 5 gleich, nur Anmeldung elektronisch)",
+      "bekannt": [
+        "NOR40273692"
+      ],
+      "historisch": [
+        "NOR40254883"
+      ]
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40124242",
+      "hash": "sha256:e0ea7fc20c6575c6cff2b05bbcfa9621d1e78f18957820c360aa78e7ced42e1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 5: Entstehung der Gebührenschuld bei Wetten"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40130701",
+      "hash": "sha256:caed2c8c0756001db5c8ba2ba5542a4b0f2c542d522bd87044b93107545c488e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 3: Gebührenschuldner bei Wetten"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40218848",
+      "hash": "sha256:fcccb154ced5148346354ef329f370d9fac78f57a145f3fa4728cede9d0352d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 2: Gebührenerhöhung trifft die Wettgebühr nicht"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40281471",
+      "hash": "sha256:f7a0fbf707ef5e2575c39cd32440ef66c9dc3a7ccddef05d905886ee2999a5ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 51 und 53: Inkrafttreten der Sätze und der elektronischen Abrechnung"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40273664",
+      "hash": "sha256:bfb96a24659e915570aa6408e00ee5f050bba0a06ad68c64810ad4b7c46bf4d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GebG/Eingaben.lean"
+      ],
+      "notiz": "Abs 1 Z 1: Gebührenschuld bei Eingaben und Beilagen mit Zustellung der Erledigung"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40246225",
+      "hash": "sha256:f8f202d1fbc49e7034bb3f39c3d2438a40b3755720d099cb524836727624af44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GebG/Eingaben.lean"
+      ],
+      "notiz": "Abs 1 Z 1: Gebührenschuldner bei Eingaben und Beilagen"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40105812",
+      "hash": "sha256:9729370ce4d3f85789350cdec7dac5155878c8f1888568de0178b6c9a95abc5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ],
+      "notiz": "Abs 3 zitiert (Ausnahme für Rechtsgeschäfte unter dem GrEStG)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GebG §14 TP9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Reisedokumente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG 1957 §33 TP5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Mietvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG §33 TP5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/BestandvertragGebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG 1957 §33 TP17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG 1957 §14 TP6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Eingaben.lean"
+      ]
+    }
+  ]
+}

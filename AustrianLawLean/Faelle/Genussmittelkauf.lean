@@ -67,6 +67,8 @@ RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (fiktive Preise): Der Samstagseinkauf mit Zigaretten, Bier, Wodka, Sekt, Wein und Likörwein im Dezember 2026 und im Februar 2027 (TabStG § 4, TabMG § 38, BierStG §§ 3, 45, 47, 48, AlkStG § 2) | `zigaretten`, `trafikant`, `bier`, `wodka`, `sekt_stillwein`, `likoerwein`, `schaumweinsteuergesetz`, `summe`
+
 namespace AustrianLawLean.Faelle.Genussmittelkauf
 
 /-- Die Umsatzsteuer, die in einem Bruttopreis von `brutto` Cent steckt: 20 vH des Nettopreises sind ein Sechstel des Bruttopreises, kaufmännisch gerundet. -/

@@ -64,6 +64,8 @@ Art 5 Abs 1 EMRK ist ein Schema der Gesetzesvorbehalts-Schablone `EMRK.Eingriff`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 5 EMRK und Art 1 des 4. ZP (Katalog der Gründe als Schablone `Eingriff.Schema`, Vergleich mit dem PersFrBVG, beide Maßstäbe nebeneinander nach Art 8 Abs 3 PersFrBVG), EGMR/OGH RS0127935, RS0122443, RS0122329, VwGH Ra 2025/21/0082, Ra 2020/21/0378 | `art5_katalog_vollstaendig`, `persfr_in_emrk_katalog`, `emrk_weiter_als_persfr`, `landstreicher_nur_emrk`, `strengerer_massstab_gilt`, `emrk_verletzung_schlaegt`, `beide_offen_nie_ja`, `zp4_art1_gleichwertig`
+
 namespace AustrianLawLean.EMRK.Freiheit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

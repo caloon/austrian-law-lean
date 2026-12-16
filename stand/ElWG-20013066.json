@@ -1,0 +1,258 @@
+{
+  "gesetzesnummer": "20013066",
+  "normen": [
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40273921",
+      "hash": "sha256:bd9fd4a900cafee5a57f528f0fa0d5e732a8f40c53b4219be52f579f57ced45c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean",
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40274022",
+      "hash": "sha256:58ef25ab4ac008fc76a8a4369f5d733095de6ac1214708c44af59e6e3acbb310",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40281513",
+      "hash": "sha256:1169ba328962bc72108c624eef1b42f623a809f820a86dc1ab462494f1af4c0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40274105",
+      "hash": "sha256:2ff821c994442023c36a0b58a4f7b3084273f18d94740111385b0a0a15c1ca21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40273936",
+      "hash": "sha256:b65f6ccc969f026427bf59dcae6b283ad54787001548e7d2c7304beea721498d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273939",
+      "hash": "sha256:d5e266e73413d196695c16ece7bdbadfc7c002405d173178435c8bef0343a385",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40273940",
+      "hash": "sha256:c580ab9589779546fb1bea98d7761d8bc7f6196d11f1b7b065fd6b75b5d7d579",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40274115",
+      "hash": "sha256:4b856492f258961c792cfad00e1360b83ed6e45701f1dbc539c6b85f96a704e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40273943",
+      "hash": "sha256:e114959dd7c3015ec881cadd42f86b196a490aa5312123fa196897f3d193a1bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40273945",
+      "hash": "sha256:d3fc5ba11e8ac4ec81847a167a7465e3e4645d2f2244275a9d59efa163ac6956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Versorgung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40273946",
+      "hash": "sha256:6faffb551c2f95479167b984d7f10bfee1bd3e6448c586bd2da5a05df205b388",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Versorgung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40273949",
+      "hash": "sha256:81f8adaaa1a770d100fc8e252801988f6fa3ef130edc2638c8bb28fa261c92d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Versorgung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40274122",
+      "hash": "sha256:23caa71dbf6c45416944eb5bbc0df384baa62e06cbdd1d33de2eac30fa90e3bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40273981",
+      "hash": "sha256:3cdfe4c31ca501c7cf633e65685f5c71100f1fcb13cfb9f6ce0ffc23a8694588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40273983",
+      "hash": "sha256:9ac1a80a922c160278fe27f98f4012891cca0d90673e1c07b0f35835c334362d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40273985",
+      "hash": "sha256:6eaed33d4e633f3231e3fdb11ca90180934bf5d5ff47947b5bd5b9b1668e1588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40273992",
+      "hash": "sha256:f751f4290439433ee34b405b20271bcdf3eab3d0b3f69b5fa6c1597648882b9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40273993",
+      "hash": "sha256:661251c24aaba7a878fe2f75128e6bce20b9e0999a67ec7b1906bc5fe0c0ce7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    }
+  ]
+}

@@ -132,6 +132,8 @@ Preisgleitklauseln sind nicht erfasst (Abs 1 Satz 2, Abs 7).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 21, 24, 25, 26, 28 ElWG: Preisänderung, Kündigung, Wechsel, Ratenzahlung | `maengel_leer_gdw`, `erhoehung_zu_frueh`, `bindung_hoechstens_ein_jahr`
+
 namespace AustrianLawLean.ElWG.Lieferung
 
 open Grundlagen.Wertung (Wertung)

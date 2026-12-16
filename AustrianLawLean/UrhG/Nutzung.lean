@@ -109,6 +109,8 @@ Treffer):
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 42, 42f UrhG, OGH RS0142726, RS0131705, RS0124069 | `rechtswidrige_vorlage_keine_privatkopie`, `zugaenglichmachen_keine_privatkopie`, `kommerziell_nie_abs4`, `schulbuch_nie_schulgebrauch`, `ganzes_buch_privat_vs_schule`, `unveroeffentlichtes_werk_kein_zitat`, `zitat_gdw`, `pruefePrivatkopie_wie_bisher`, `pruefePrivatkopie_exakt` (offensichtliche Rechtswidrigkeit der Vorlage als Wertung, Ausgang `abs5Offen`), `schrankeW` (Sicht ohne Grund)
+
 namespace AustrianLawLean.UrhG.Nutzung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

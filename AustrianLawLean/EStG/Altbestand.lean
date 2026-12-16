@@ -92,6 +92,8 @@ Abfrage: `ris.py judikatur "EStG 1988 §124b Z185" --gericht Vwgh` (2 Treffer).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 124b Z 185 EStG, § 30 EStG alt, VwGH Ra 2022/13/0017 | `altbestand_aktie_steuerfrei`, `stichtag_trennt`, `nach_maerz_2012_nie_spekulation`, `krypto_stichtag_gleich`
+
 namespace AustrianLawLean.EStG.Altbestand
 
 open Grundlagen

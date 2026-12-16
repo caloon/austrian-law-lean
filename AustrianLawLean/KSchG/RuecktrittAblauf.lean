@@ -61,6 +61,8 @@ Rücktrittsrecht besteht, entscheiden die `Bool`-Felder des bestehenden Moduls (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Abs 1 und 4 KSchG: die Rücktrittsfrist als Pflicht der Schablone, Fristende aus `KSchG/Ruecktritt.lean`; Ausübung als Wertung; Diagramm | `rechtzeitig_iff_tageszahl`, `grenzen_beidseitig`, `frist_mindestens_14_tage`, `kein_recht_nie_ausgeuebt`, `ausgeuebt_ja_iff`
+
 namespace AustrianLawLean.KSchG.RuecktrittAblauf
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Pflichtschablone

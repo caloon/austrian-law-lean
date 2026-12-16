@@ -97,6 +97,8 @@ er das Ergebnis liest (so `Faelle.JointAmSchulhof.jan_meldewege`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 12, 13 SMG | `eigengebrauch_keine_strafanzeige`, `schule_meldet_nur_bei_luecke`, `pflicht_braucht_alle_bedingungen`, `vorgehen_wie_bisher`, `vorgehen_exakt` (Missbrauchsverdacht als Wertung, Ausgang `verdachtOffen`)
+
 namespace AustrianLawLean.SMG.Gesundheit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

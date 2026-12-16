@@ -44,6 +44,8 @@ Die Beteiligung (§ 12, RS0093584), Konkurrenzen (RS0092223, RS0090193), die ziv
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 96 bis 98 StGB (Schwangerschaftsabbruch, Straflosigkeit, Abbruch ohne Einwilligung), OGH RS0112109, RS0090193 | `dreimonatsfrist_grenze`, `unmuendig_bei_schwaengerung`, `fristenloesung_nicht_ohne_einwilligung`, `nie_beide`
+
 namespace AustrianLawLean.StGB.Schwangerschaftsabbruch
 
 open AustrianLawLean.Grundlagen (Datum)

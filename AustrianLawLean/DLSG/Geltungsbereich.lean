@@ -90,6 +90,8 @@ Abfragen: `ris.py judikatur "Dienstleistungsscheckgesetz"` (Justiz und VwGH: 0 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1, § 2 Abs 3 DLSG; VwGH Ra 2021/08/0127, Ro 2018/09/0007 | `erfasst_monoton`, `entgeltgrenze_ohne_zuschlaege`, `entgeltgrenze_teilmenge`, `grenze_genau`
+
 namespace AustrianLawLean.DLSG.Geltungsbereich
 
 open AustrianLawLean.Grundlagen

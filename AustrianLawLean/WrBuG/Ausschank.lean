@@ -47,6 +47,8 @@ Aufteilungsverfahren) betrifft das Familienrecht und ist hier nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 bis 5, 7, 11 WrBuG, VO Ausschankzeit § 1 | `zeit_grenzen`, `anmeldung_grenze`, `rechtzeitig_schliesst_frist`, `beginn_zulaessig_grenzen`
+
 namespace AustrianLawLean.WrBuG
 
 /-- Eine Uhrzeit als Minuten seit Mitternacht; 24 Uhr ist 1440. -/

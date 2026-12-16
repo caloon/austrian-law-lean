@@ -1,0 +1,19 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000596",
+  "normen": [
+    {
+      "kurz": "Vbg. LFAG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000596",
+      "art": "§",
+      "nummer": "83a",
+      "dokumentnummer": "LVB40038544",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3 lit c: Fest des örtlichen Kirchenpatrones (ohne Datum); Fassung bis 31.12.2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    }
+  ]
+}

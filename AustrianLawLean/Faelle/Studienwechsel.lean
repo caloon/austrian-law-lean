@@ -70,6 +70,8 @@ Modulen: UG § 54 (`NOR40261555`), § 59a (`NOR40261561`), § 61 (`NOR40232349`)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.2: Studienwechsel nach drei Semestern (UG, StudFG, HSG 2014) | `jonas_beihilfe`, `jonas_beitraege`, `jonas_antritte`, `jonas_mindeststudienleistung`
+
 namespace AustrianLawLean.Faelle.Studienwechsel
 
 open UG StudFG

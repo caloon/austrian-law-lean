@@ -1,0 +1,59 @@
+{
+  "gesetzesnummer": "10008674",
+  "normen": [
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40255823",
+      "hash": "sha256:e3bdb0c05acfc1f36c376e7256c857cf5ba87642a055df307d6913e76215618a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40255824",
+      "hash": "sha256:39dedef9c149cb809e4d04034762dcb11694090bb71a73a1da1038d89939184b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40255825",
+      "hash": "sha256:a04066adfa99c4363dff9251366eb1ed0395799ae5b7c5df3029e3c3ebe0f3af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40052586",
+      "hash": "sha256:c0eb0e8882d4c95d85dbcd970eb9d2c57511cbd6f4d01581dd1f4b8ca18f397d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean"
+      ]
+    }
+  ]
+}

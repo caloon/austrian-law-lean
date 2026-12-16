@@ -57,6 +57,8 @@ der Beiträge der Z 7 außer der Umlage 2 (Dienstgeberbeitrag, Wohnbauförderung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4 NeuFöG, § 122 WKG (Befreiung von der Umlage 2 für Neugründer, zwei Lesarten) | `ohne_formular_nichts`, `nach_36_monaten_nichts`, `ab_monat_12_nur_drei`, `je_dienstnehmer_grosszuegiger`, `lesarten_klaffen`
+
 namespace AustrianLawLean.WKG.Neugruendung
 
 /-- Die Voraussetzungen der Neugründung nach § 2 NeuFöG als fünf Ja-Nein-Eingaben (ohne Vorgabe). -/

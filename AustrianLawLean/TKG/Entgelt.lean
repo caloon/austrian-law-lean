@@ -104,6 +104,8 @@ nicht modelliert. (3) Der Durchschnitt der letzten drei Abrechnungsperioden ist 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 138, 142, 143, 145 TKG 2021 (Rechnung, Einspruch, Zahlungsverzug, Sperre); Vergleich mit § 34 ElWG, OGH RS0123618 (Vorgänger, Analogie) | `tkg_eine_mahnung_elwg_zwei`, `notruf_nie_gesperrt`, `faellig_nie_ueber_bestritten`, `aufschub_endet_ohne_antrag`
+
 namespace AustrianLawLean.TKG.Entgelt
 
 /-! ## Zahlungsverzug und Sperre (§ 143) -/

@@ -94,6 +94,8 @@ ist (Abwägung nach Abs 2 Satz 2), sind Wertungen und daher Parameter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49, 55, 55a, 57, 60 EheG, OGH RS0105944 | `einvernehmlich_braucht_beides`, `zerruettung_sechs_jahre_immer`, `verschuldensklage_nach_zehn_jahren_nie`
+
 namespace AustrianLawLean.EheG.Scheidung
 
 /-! ## Einvernehmliche Scheidung (§ 55a) -/

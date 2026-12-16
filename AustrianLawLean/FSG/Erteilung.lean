@@ -87,6 +87,8 @@ Abgefragt: VwGH, Norm „FSG 1997 §3“ (119 Treffer, 10 gelesen) und „FSG 19
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5 FSG (Voraussetzungen, Vorbesitz, Entziehungsdauer, Antrag, Wohnsitz 185 Tage, 18 Monate), VwGH 2000/11/0053, 2000/11/0254 | `erteilbar_nur_wenn_alle_ja`, `ergebnis_faelle`, `vorbesitz_klassen`, `antragZulaessig_grenzen`, `entziehung_vwgh_2002`
+
 namespace AustrianLawLean.FSG.Erteilung
 
 open AustrianLawLean.Grundlagen.Wertung

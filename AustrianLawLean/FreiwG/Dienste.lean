@@ -129,6 +129,8 @@ Höchstgerichtliche Rechtsprechung zum FreiwG wurde nicht gefunden. Gelesen und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 8 Abs 4 Z 6, 13a, 26, 27 FreiwG; BVwG W227 2259454-1 | `ehrenamt_keine_besondere_form`, `taschengeld_grenzen_2026`, `neu_strenger_als_alt`, `freifahrt_gdw`, `freifahrt_nur_zulaessig_inland`, `taschengeld_notstand_inland`
+
 namespace AustrianLawLean.FreiwG.Dienste
 
 open Grundlagen.Wertung

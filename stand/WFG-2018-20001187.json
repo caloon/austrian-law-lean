@@ -1,0 +1,20 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001187",
+  "normen": [
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40020306",
+      "hash": "sha256:2f4679ebdecbff272abceb18bd3fe2ffffd90e6875c37a31080bd1909ba09efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Grundsaetze.lean"
+      ]
+    }
+  ]
+}

@@ -90,6 +90,8 @@ Modulen: ABGB § 1293 (`NOR12019035`), § 1294 (`NOR12019036`), § 1295 (`NOR120
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 4.3: Der Hund und das Fahrrad (§§ 1320, 1325, 1304, 1489, 1319a ABGB; §§ 9, 15 EKHG) | `berta_haftet`, `leon_ersatz`, `leon_verjaehrung`, `variante_a_ekhg`, `variante_b_wegehalter`
+
 namespace AustrianLawLean.Faelle.HundUndFahrrad
 
 open ABGB ABGB.Schadenersatz ABGB.HaftungDritte

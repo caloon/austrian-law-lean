@@ -50,6 +50,8 @@ Keine Rechtsauskunft. Siehe README.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 und § 5 Abs 6 HOG | `rund_grenze`, `rente_mono_faktor`, `ruht_nicht_bei_hausarrest`
+
 namespace AustrianLawLean.HOG.Rente
 
 /-- Grundbetrag des § 2 Abs 1 HOG: 300 € in Cent (Stand 2017). -/

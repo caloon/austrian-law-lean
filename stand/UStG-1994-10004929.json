@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "10004929",
+  "normen": [
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40263812",
+      "hash": "sha256:032847282f38132391558724e63879fa1dfa16835fd2b68525cff50a5ea8d79c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Befreiungen.lean"
+      ],
+      "notiz": "Anhang (Binnenmarkt) Art. 6 Abs 3: Einfuhr vor innergemeinschaftlicher Lieferung; der Anhang ist im RIS ein eigenes Gesetz (Gesetzesnummer 10004929), Abgleich 9. 12. 2026: gilt unverändert, die Meldung „gilt heute nicht mehr“ kam von der falschen Gesetzesnummer 10004873"
+    }
+  ]
+}

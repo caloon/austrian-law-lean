@@ -48,6 +48,8 @@ Abgefragt: `ris.py judikatur "UmwG §2"` (Justiz, Volltext): 14 Treffer. Kein Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5 UmwG (Umwandlung auf den Hauptgesellschafter: neun Zehntel; Barabfindung: Fälligkeit und Zinsen; Personengesellschaft: Zustimmung) | `hauptgesellschafter_neun_zehntel`, `moeglich_verlangt_alles`, `abfindung_zinsen`, `zinsen_monoton_im_basiszins`, `personengesellschaft_hoechstens_ein_zehntel_neu`, `zustimmung_neun_zehntel_oder_alle`, `zustimmung_monoton`
+
 namespace AustrianLawLean.UmwG.Umwandlung
 
 open AustrianLawLean.Grundlagen

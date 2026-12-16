@@ -106,6 +106,8 @@ glaubhaft gemacht ist, ist ein Parameter; eine Obergrenze nennt Abs 2 Satz 3 nic
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 23 WaffG, VwGH Ra 2024/03/0112, Ra 2026/03/0042 | `erhoehung_hoechstens_fuenf`, `abs2b_hoechstens_zehn`, `antiquitaeten_zaehlen_nicht`
+
 namespace AustrianLawLean.WaffG.Anzahl
 
 /-- § 23 Abs 2 Satz 1: Grundzahl der erlaubten Schusswaffen der Kategorie B. -/

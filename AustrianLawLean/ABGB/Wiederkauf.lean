@@ -58,6 +58,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text: § 1068 (41 Treffer) und § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1068 bis 1071 ABGB, OGH RS0093334, RS0020220, RS0057291 | `zulaessig_gdw`, `lesarten_1070_weichen_nur_beim_dritten_ab`, `verstellt_nichtig_gdw`
+
 namespace AustrianLawLean.ABGB.Wiederkauf
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

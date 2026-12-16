@@ -83,6 +83,8 @@ Die Prüfung der Urkunde im Grundbuchsverfahren (GBG), die Aufsandungserklärung
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 433 bis 437, 445, 446 ABGB, OGH RS0011237, RS0004558, RS0009865, RS0011252 | `urkunde_genuegt_gdw`, `jedes_erfordernis_noetig`, `lesarten_435_weichen_ab_gdw`, `bauwerk_modus_gdw`, `lesarten_liegenschaftsangabe_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.EinverleibungUrkunde
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

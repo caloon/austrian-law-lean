@@ -54,6 +54,8 @@ saisonmäßige Berufsschule anwendet, wendet sie über den Wortlaut hinaus an.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 49 SchOG (Unterrichtsformen, Lehrgangsdauer, Stundenausmaß) | `unterrichtsform_beispiele`, `stunden_grenze`, `mehr_ist_zulaessig`
+
 namespace AustrianLawLean.SchOG.Berufsschule
 
 /-- § 49 Abs 2 lit a: Eine ganzjährige Berufsschule hat mindestens einen vollen Schultag oder mindestens zwei halbe Schultage in

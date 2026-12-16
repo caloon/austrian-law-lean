@@ -74,6 +74,8 @@ kein Rechtssatz vor, der über den Gesetzeswortlaut hinausgeht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 9, 16 VGG (Geltungsbereich: Ware, Ware mit digitalem Element, digitale Leistung, Datenträger, Unternehmergeschäft nur § 7 bei Waren mit digitalen Elementen und digitalen Leistungen) | `tier_nie_erfasst`, `b2b_hoechstens_aktualisierung`, `b2b_digitale_leistung_aktualisierung`, `ware_mit_digitalem_element_zweiter_abschnitt`, `datentraeger_ist_digitale_leistung`, `beispiele_anwendung`
+
 namespace AustrianLawLean.VGG.Geltungsbereich
 
 /-- Gegenstand des Vertrags im Sinn des § 1 Abs 1 und 2 sowie der §§ 9 und 16 VGG. -/

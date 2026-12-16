@@ -50,6 +50,8 @@ Abgefragt: `ris.py judikatur "WTBG 2017 §9"`, `"§10"`, `"§11"`, `"§13"` (Jus
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 8, 9, 10, 11, 13 WTBG 2017 (öffentliche Bestellung, Vertrauenswürdigkeit, wirtschaftliche Verhältnisse, Mindestsumme 72 673 Euro, Zulassung zur Fachprüfung) | `summe_grenze`, `fremde_rechnung_braucht_verfuegung`, `bestellbar_iff`, `zeitErfuellt_nicht_ueber_vollzeit`
+
 namespace AustrianLawLean.WTBG.Berufsberechtigung
 
 open AustrianLawLean.Grundlagen

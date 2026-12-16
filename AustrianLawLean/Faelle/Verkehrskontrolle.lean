@@ -63,6 +63,8 @@ Modulen: StVO § 5 (`NOR40276965`), § 20 (`NOR40276968`), § 99 (`NOR40280099`)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.3: Die Verkehrskontrolle nach der Weihnachtsfeier (StVO, FSG, KFG) | `mara_alkohol_und_geschwindigkeit`, `mara_vormerksystem`, `mara_pickerl`, `variante_0_9_promille_und_45_zu_schnell`
+
 namespace AustrianLawLean.Faelle.Verkehrskontrolle
 
 open StVO FSG KFG

@@ -57,6 +57,8 @@ ist nicht entschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1217 ABGB, OGH RS0022215, RS0022203, RS0078905 | `wortlaut_ja_rechtsprechung_nein`, `rechtsprechung_ja_dann_wortlaut_ja`, `ein_gegenstand_genuegt`, `eingetragene_partner_sinngemaess`
+
 namespace AustrianLawLean.ABGB.EhepakteBegriff
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

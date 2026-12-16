@@ -40,6 +40,8 @@ Spruch: Die Beschwerdeführerin ist durch das angefochtene Erkenntnis im Recht g
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 21: VfGH E3995/2024 (Neues Straferkenntnis mit anderem Tatort nach rechtskräftiger Einstellung verletzt Art 4 Abs 1 7. ZP) | `zweite_verfolgung_verboten`, `endgueltigkeit_grenze`, `dieselbe_tat_offen_oder_nein`, `wiederaufnahme_aendert`
+
 namespace AustrianLawLean.Praxisfaelle.Doppelverfolgung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

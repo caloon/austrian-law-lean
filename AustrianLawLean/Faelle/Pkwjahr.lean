@@ -43,6 +43,8 @@ RIS, geltende Fassung am 7. Dezember 2026 (und Fassungen zum 1. Jänner 2027), C
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall (erfundene Zahlen): Ein Pkw-Jahr mit NoVA, Versicherungssteuer, Erstattung, motorbezogener Steuer und Kraftfahrzeugsteuer in der Versicherungslücke (NoVAG, VersStG §§ 5, 6, 9, KfzStG §§ 1, 5, 6) | `mara_nova`, `mara_erstattung`, `mara_motorbezogen`, `mara_kfzst_luecke`, `mara_nicht_beides`, `mara_summe`
+
 namespace AustrianLawLean.Faelle.Pkwjahr
 
 open NoVAG VersStG KfzStG

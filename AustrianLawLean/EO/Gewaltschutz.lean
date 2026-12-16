@@ -180,6 +180,8 @@ Hängt das Ergebnis an einer offenen Wertung, liefern die Funktionen `offen`, ni
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 382b bis 382e, 382f Abs 4 EO, OGH RS0110446, RS0110444, RS0121302, RS0124434, RS0112179, RS0118055 | `allgemeiner_schutz_ohne_wohnbeduerfnis`, `wohnung_halb_so_lang_wie_allgemein`, `verlaengerung_nur_382c_382d`, `beratungsfristen_wie_spg`, `EO.Gewaltschutz.Verhalten.genuegt_bestimmt_bleibt`, `kann382b_bestimmt_bleibt`, `kann382c_bestimmt_bleibt`, `kann382c_offene_interessen_nie_ja` (verbleibende `Bool`-Voreinstellungen: Tatsachenparameter `EO.Gewaltschutz.Verhalten.koerperlicherAngriff` und `EO.Gewaltschutz.Verhalten.drohung` `false` = streng gegen den Antragsteller; Verfahrensparameter `EO.Gewaltschutz.Lage.antrag` `true` = permissiv für den Antragsteller)
+
 namespace AustrianLawLean.EO.Gewaltschutz
 
 /-- Das Verhalten des Antragsgegners nach §§ 382b, 382c EO (jede Alternative genügt). Die Wertung

@@ -1,0 +1,186 @@
+{
+  "gesetzesnummer": "20009983",
+  "normen": [
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40197353",
+      "hash": "sha256:c6718318cf591ec41fc76f3869d2aedb0d0f5016333241a65196feffd2e2431c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Öffentliche Bestellung und Anerkennung"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40197356",
+      "hash": "sha256:f90b4bc4e24b233d1aba64e370471f92b27bb2a3c5edb55d49d163731aaeb92f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Voraussetzungen der öffentlichen Bestellung, Befreiungen von Versicherung und Berufssitz"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40197357",
+      "hash": "sha256:e2ed00c24e5647515762ec3df4d130c1086ea149e61d9b81e2c4b0f0bddb77e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Besondere Vertrauenswürdigkeit (Verurteilungen, Tilgung, Lesart)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40197358",
+      "hash": "sha256:1533ad8983ae4711091f73985b490e2107aee4197c9333ace9c7bcc978ee8e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Geordnete wirtschaftliche Verhältnisse (Insolvenzverfahren, zehn Jahre)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40197359",
+      "hash": "sha256:cc9d40141d7745e3e368925210f14ea0e612bbb1d065c31568f7bbe28c24cbc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Vermögensschaden-Haftpflichtversicherung: Mindestsumme 72 673 Euro, Versicherung für fremde Rechnung"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40275636",
+      "hash": "sha256:bf38fbe5cef5553c6b717a316b560e6c8a8c67693c329f6827e43e8b5e29b9d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Zulassung zur Fachprüfung (180 ECTS, 18 Monate, 42 Monate Bilanzbuchhalter, anteilige Anrechnung)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40275644",
+      "hash": "sha256:e95f87300760bcbdd52e6d1791d4195147740f35a5d9cf4b4fc9236ca37b0114",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Verschwiegenheitspflicht der Berufsberechtigten"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40252060",
+      "hash": "sha256:0df68a544b054c6f34a77891636e591ea7354c4ee7a69b641d95c2093fe7c95e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Strafarten und Geldbußenrahmen, ersatzweise Untersagung (Lücke bei genau 25 000 Euro)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40252061",
+      "hash": "sha256:42e6e64c9f5f25f0f6cdf8c21daf10e6030d6d19f51ca6b08283ffa46972c36c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Berufsvergehen (Ziffern 2, 9, 10, 30 unterschieden)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40197486",
+      "hash": "sha256:2d14e5c05076a5a65321e5fc3086377ec2230e343b9bfba90bffca0985c9fb77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Anzeige, Stellungnahme in zwei Wochen, Ordnungsstrafe bis 1 500 Euro, Einspruch in zwei Wochen"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40197496",
+      "hash": "sha256:d9b6dea4acbf0f4ea82787d0313c5c058a25136ea42d7c8a325c4b357a984c66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Verfahrenskosten: Angezeigter bei Schuldspruch, sonst Kammer"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40240987",
+      "hash": "sha256:f457f7ab4cd2bf6484c765c0768d3fda5a7b71717e93be31a9178a1f0b734209",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Anwendung von AVG und VStG im Disziplinarverfahren (Verjährung nach § 31 VStG)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WTBG 2017 §§ 9, 10, 11, 13, 127, 128, 150",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean",
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "0 Treffer (Justiz und Vwgh); Bvwg: 1 Entscheidung ohne Rechtssatz (W187 2190398-2) zu § 127 Abs 1 bis 3 und § 128 Z 4, nicht zitiert"
+    }
+  ]
+}

@@ -89,6 +89,8 @@ Körperschaftsteuer ist die auf das Kalenderjahr; der Gewinn aus der Aufdeckung 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12 bis 20 UmgrStG (Einbringung: Voraussetzungen, Neun-Monats-Frist und Ersatzstichtag, Gegenleistung, „missglückte“ Einbringung), VwGH 2009/13/0154, Ra 2025/13/0080 | `pruefe_anwendbar_iff`, `anwendbar_verlangt_verkehrswert`, `ersatzstichtag_nur_mit_voraussetzungen`, `zuzahlung_hoechstens_zehn_prozent`, `kapitalanteil_ein_viertel`, `missglueckt_deckt_auf`, `reserven_wandern_in_die_anteile`, `vorbehaltene_entnahme_hoechstens_haelfte`
+
 namespace AustrianLawLean.UmgrStG.Einbringung
 
 open AustrianLawLean.Grundlagen

@@ -42,6 +42,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 140 Abs 1 Z 1 lit c B-VG: Zulässigkeit des Individualantrags als Voraussetzungen mit Wertungen (wirksam, aktuelle Betroffenheit, kein anderer zumutbarer Weg), Vorwirkungen nach VfGH G76/2026 ua, Analogie zu G4/2020; „zulässig“ heißt nicht „begründet“ | `vorwirkungen_beispiele`, `vorwirkungen_nie_ja`, `zulaessig_iff`, `mangel_schlaegt_offen`, `vor_inkrafttreten_ohne_vorwirkung_unzulaessig`, `alle_ausgaenge`
+
 namespace AustrianLawLean.BVG.Individualantrag
 
 open AustrianLawLean.Grundlagen (Datum)

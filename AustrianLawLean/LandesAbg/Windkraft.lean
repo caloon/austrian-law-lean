@@ -45,6 +45,8 @@ Abgefragt (8. 12. 2026): `ris.py judikatur "RPG 2019 §22e"` und `"Bgld. RPG 201
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Burgenländische Windkraft- und Photovoltaikabgabe, § 22e Bgld. RPG 2019 und Verordnung zur Bemessungsgrundlage: Grundabgabe je Megawatt (3.000 und 1.400 Euro), Staffel für Altanlagen, Erhöhungen 2023 bis 2025 (ab 2026 nicht gelesen), Verteilung auf Gemeinde und Land, Schuldner und erste Fälligkeit; keine Rechtsprechung | `grund_saetze`, `bestand_staffel_linear`, `bestand_ab_fuenf_wie_neu`, `erhoehung_2025`, `erhoehung_wind_2023_2024`, `erhoehung_ueber_hoechstbetrag`, `luecken`, `beispiel_wind_2025`, `beispiel_bestand_2025`, `gemeinde_plus_land`, `verteilung_neuanlage`, `kumulativ_unterschied`, `jahresabgabe_monoton`, `schuldner_beispiele`, `erstfaelligkeit_beispiele`
+
 namespace AustrianLawLean.LandesAbg.Windkraft
 
 /-- Die Anlagenart (§ 22e Abs 1): Windkraft oder Photovoltaik. -/

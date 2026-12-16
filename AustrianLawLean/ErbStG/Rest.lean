@@ -66,6 +66,8 @@ Todestag, § 12 ErbStG, nicht zitiert).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 1 Abs 1, § 34 Abs 1 Z 13 und 14 ErbStG, VfGH G54/06 ua, G23/07 ua | `nach_2008_keine_erbschaftssteuer`, `zweckzuwendung_nicht_mehr_erhoben`, `vorher_altrecht`, `betrag_nie_positiv`
+
 namespace AustrianLawLean.ErbStG.Rest
 
 open Grundlagen

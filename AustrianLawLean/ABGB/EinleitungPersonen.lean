@@ -51,6 +51,8 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14–16 ABGB, OGH RS0008993, RS0008990, RS0008984, RS0122148, RS0008985 | `kernbereich_rechtswidrig`, `ohne_eingriff_nicht_rechtswidrig`, `unterlassung_braucht_wiederholungsgefahr`, `unterlassung_gdw`, `geschuetzt_mensch`, `lesarten_traeger_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.EinleitungPersonen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

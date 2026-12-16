@@ -136,6 +136,8 @@ Abfragen: `ris.py judikatur "StPO §65"` und `"StPO §67"`, je `--gericht Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 49, 50, 58, 59, 65, 66, 67 StPO, OGH RS0130256, RS0034631 | `privatbeteiligte_haben_alle_opferrechte`, `privatbeteiligt_nur_wenn_opfer`, `nach_einlieferung_keine_beschraenkung`, `erklaerung_zurueckweisung`, `keine_zurueckweisung_wegen_bezifferung_vor_schluss`
+
 namespace AustrianLawLean.StPO.Rechte
 
 /-! ## § 49: Rechte des Beschuldigten -/

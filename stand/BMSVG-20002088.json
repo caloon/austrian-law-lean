@@ -1,0 +1,94 @@
+{
+  "gesetzesnummer": "20002088",
+  "normen": [
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40232291",
+      "hash": "sha256:626597adcb455588843d6e6b57bd7b82b97deeb24cfb07f33602daf60778adf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268888",
+      "hash": "sha256:30386595356c69f81c8d0ff1698adcc268eba6f070f224c210182e335916170d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40270655",
+      "hash": "sha256:2969bb9c3c2e156be1182ef240c3fcf5f5db43d34b969d4fec83341ec40d4a58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40168637",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "Abs 1, 2, 2a zitiert; NOR40280896 (ab 2028-01-01, BGBl. I Nr. 88/2026): Abs 1 Z 4 lit a um die Einmalprämie in eine Lebensversicherung erweitert, neuer Abs 4 (Rechtsanspruch auf kostenfreie Übertragung in ein Pensionskassen-Standardprodukt, § 12b PKG); noch nicht im Modell (Verfügung 2028)",
+      "bekannt": [
+        "NOR40280896"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40280923",
+      "hash": "sha256:d31107beab52eb82f49ca93a8a0105b60813c77ca5ce0b8aa5ca0c277e4619b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "nur Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40094128",
+      "hash": "sha256:3ab07f500d948ac23921c19ffb9c1d349aa456b3237606cd94a3c320caf7df61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    }
+  ]
+}

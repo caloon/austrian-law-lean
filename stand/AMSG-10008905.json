@@ -1,0 +1,32 @@
+{
+  "gesetzesnummer": "10008905",
+  "normen": [
+    {
+      "kurz": "AMSG",
+      "gesetzesnummer": "10008905",
+      "art": "§",
+      "nummer": "37e",
+      "dokumentnummer": "NOR40272313",
+      "hash": "sha256:bebe750f64dc0d9bd8be909e09c2b5e84094a4f2feff969209830a73b1b3f8bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean",
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "kurz nach Selbstbezeichnung im Gesetz (BGBl. Nr. 313/1994, 'AMSG'); Gesetzesnummer mit ris.py gesetz bestätigt"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AMSG §37e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
+      ],
+      "notiz": "0 Treffer, auch Justiz 0 Treffer"
+    }
+  ]
+}

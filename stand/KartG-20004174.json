@@ -1,0 +1,402 @@
+{
+  "gesetzesnummer": "20004174",
+  "normen": [
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40065786",
+      "hash": "sha256:7d85af3fbcd87679342e6f04696a0f136ce10b6e606fed6f9eb2cf255aac2839",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellverbot.lean"
+      ],
+      "notiz": "Kartellverbot; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40236029",
+      "hash": "sha256:6eaff606f4b0b44b31bea7ca8649560c1e5a862e86c6484d64610d0ddef04659",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellverbot.lean"
+      ],
+      "notiz": "Ausnahmen vom Kartellverbot (Bagatellkartell, Freistellung); keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40236030",
+      "hash": "sha256:f4311f2563dec37337fd57d32c93a4640958fc5bd98f9c2bd3306ff3d1fb9f13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ],
+      "notiz": "Marktbeherrschung, Vermutungen; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40236053",
+      "hash": "sha256:46be8dc6882e69716a34488cbe7feb09964894f17e3787096566cb0b51fb1ce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ],
+      "notiz": "Relative Marktmacht; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40146402",
+      "hash": "sha256:6a60f92ce7b484f2c26b80a89e832b33ece7479cb02b2f182b91c78e14666dc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ],
+      "notiz": "Missbrauch einer marktbeherrschenden Stellung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40146403",
+      "hash": "sha256:2c2677ff2b562a7bbc9a4c1d4029f6b48434f3030abdfdc641dcd00a1e51bbf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Zusammenschluss.lean"
+      ],
+      "notiz": "Zusammenschluss, Tatbestände; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277131",
+      "hash": "sha256:7264df37ffab2eb54bb8b9d97c6e10b48f99eda94800a6b861d9afecad1ffad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Zusammenschluss.lean"
+      ],
+      "notiz": "Medienzusammenschlüsse, Begriffe; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40277132",
+      "hash": "sha256:ea0216f415ddaf37705e7b2a03af5869f8dfe4c3b3ba51005022fab5ca7a75ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Anmeldeschwellen.lean"
+      ],
+      "notiz": "Anmeldeschwellen, Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40236031"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40277133",
+      "hash": "sha256:6e09f3d1f1f8501a7f404132b8f6dc61765dff9fe9f99d8b558004350f54aa44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "nur Abs 4 (Äußerung Dritter, 14 Tage); Fassung seit 24. 4. 2026"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40277134",
+      "hash": "sha256:7ad9f0c13fb690015e88e7f7fca7064e9e14a0adca62f03117369edd2fce77db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Prüfungsantrag, Frist vier/sechs/acht Wochen; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40236033",
+      "hash": "sha256:e0fc432da3d2c34da006cbff2eb2544b0d018345b8110dbe499e0d1fd144e110",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Entscheidung über den Zusammenschluss"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40277135",
+      "hash": "sha256:85f739f8a8c0603d9b3cf72934b6f437384ef686742c062dcc6e504eca91dc65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Medienvielfalt; Fassung seit 24. 4. 2026"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40277136",
+      "hash": "sha256:59b90da7f0985316495044074db64863a0ea9f7c58c58f72d043c0d0b1c98b75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Entscheidungsfrist fünf/sechs Monate, Rekursfrist; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40065802",
+      "hash": "sha256:303a37785ce87c4ad2346d7d14305867bc7acf1bd568f42cd53a415b1e469d30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Durchführungsverbot"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40065807",
+      "hash": "sha256:78d1987221f7cc6fa70ee121a161331b6c1884949a58ab98c0d48a0f9d426bcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Anmeldeschwellen.lean"
+      ],
+      "notiz": "Berechnung der Umsatzerlöse; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40236036",
+      "hash": "sha256:36d574e0a9c6a4bf24f270102672d939a7cce4ae07f462ab0457730c8a1bde48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ],
+      "notiz": "Zusammenarbeit mit der Behörde, Geldbuße; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40236037",
+      "hash": "sha256:6d23fe5a7f233ee3c3d687fb3f0ca49e2346799ccbd3f058ea7d7f7e1e320a55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ],
+      "notiz": "Geldbußen; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40192499",
+      "hash": "sha256:754fb4b8a57894ad8ecbe00f6bfb07c7065a3a93eeb8f95ce87284977e15a265",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ],
+      "notiz": "Bemessung der Geldbuße"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40236039",
+      "hash": "sha256:d0fc84bbcdb85f0d4d865688a84b43299f186d3758cf2482df611e9ac2e118f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Verjaehrung.lean"
+      ],
+      "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40236041",
+      "hash": "sha256:6798488bd5eca0fb687e49a44494a5fbd75c0c878c867c5dc29d5d8a4ffab803",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ],
+      "notiz": "Zwangsgeld"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Anmeldeschwellen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ]
+    }
+  ]
+}

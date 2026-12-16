@@ -35,6 +35,8 @@ nichts darüber, ob das Gesetz die Frist so zählt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 53, 55, 62 ArbVG (Ergänzung zu `ArbVG/Wahlrecht.lean`; Rechtsprechung dort) | `wahlvorschlag_iff`, `wahlvorschlag_wahlwerber_allein`, `sechsMonate_unter_181`, `sechsMonate_ab_184`, `endetVorzeitig_ja_iff`, `indiz_ab_drei_mitgliedern`
+
 namespace AustrianLawLean.ArbVG.WahlrechtAllaussagen
 
 open AustrianLawLean.Grundlagen

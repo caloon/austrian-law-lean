@@ -21,6 +21,8 @@ Strafrahmen entsteht (Paket 1), wird dieser Typ dort aufgehen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Lokale Schnittstelle des Pakets §§ 170–193 StGB (Strafrahmen mit Geldstrafe, Prüfausgang mit Offen-Ausgang; keine Norm) | `aus_faelle`, `aus_monoton`, `uebersteigt_grenzen`
+
 namespace AustrianLawLean.StGB.GefahrRahmen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

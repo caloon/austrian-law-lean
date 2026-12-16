@@ -70,6 +70,8 @@ Bestattungsanlagen und Grabstellen, der VwGH Ro 2023/11/0017 vom 23. September 2
   Bestattungsart und Bestimmungsberechtigte (§§ 12 ff), Maßnahmen an Grabstellen (§ 33) und Gebühren (§§ 35 ff).
 -/
 
+-- Modultabelle: §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn`
+
 namespace AustrianLawLean.NOeBestG.Fristen
 
 open AustrianLawLean.Grundlagen.Wertung

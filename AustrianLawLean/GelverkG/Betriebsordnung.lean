@@ -83,6 +83,8 @@ Steiermark 2007), nicht zur geltenden LBO von 2020. Die LBO selbst kam im RIS be
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Wiener Landesbetriebsordnung für das Taxi (Landesrecht): §§ 4, 5, 6, 7, 9, 12, 14, 16 (Fahrzeug, Elektropflicht, Taxameter, Ersatzfahrzeug, Beförderungspflicht, Assistenzhund, Halten, Strafe) | `mangel_ohne_elektroantrieb`, `kein_elektromangel_bei_reinem_elektroantrieb`, `taxameter_ersatz_beispiele`, `assistenzhund_nie_ausschliessbar`, `lbo_strafe_beispiele`
+
 namespace AustrianLawLean.GelverkG.Betriebsordnung
 
 open AustrianLawLean.Grundlagen

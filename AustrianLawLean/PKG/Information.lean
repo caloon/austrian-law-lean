@@ -44,6 +44,8 @@ Abgefragt (Issue #326, Stand 10. 12. 2026): OGD-API Justiz und VwGH mit „Pensi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 19b PKG (Kürzung der Pension nach Information, Auskunft, Aufbewahrung, Prognose), OGH RS0120781, RS0128818 | `kuerzung_grenze`, `kuerzungsende_jahreswechsel`, `auskunftsjahre_grenze`, `aufbewahrung_grenze`, `prognose_grenze`
+
 namespace AustrianLawLean.PKG.Information
 
 open Grundlagen

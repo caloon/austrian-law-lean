@@ -64,6 +64,8 @@ Angehörigenverhältnis nach Art 3 Z 9 besteht, sind Parameter (Text nicht im RI
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 34 AsylG, VwGH Ra 2025/19/0354 | `familienstatus_nie_schwaecher`, `entzugsverfahren_sperrt`, `kette_nur_fuer_minderjaehrige_kinder`
+
 namespace AustrianLawLean.AsylG.Familienverfahren
 
 open Schutzstatus

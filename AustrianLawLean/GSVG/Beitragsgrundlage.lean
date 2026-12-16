@@ -168,6 +168,8 @@ die Gruppe nicht entgegen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 25, 25a, 47, 48 GSVG, § 108a ASVG, Verordnung BGBl. II Nr. 263/2025 (Mindest- und Höchstbeitragsgrundlage, endgültige und vorläufige Beitragsgrundlage mit Aufwertung, Neuzugangs- und Gründungsgrundlage, Neue Selbständige), VwGH Ra 2025/08/0025, Ra 2025/08/0015 | `hbgMonat2026_wert`, `klemme_zwischen`, `vorlaeufig_beispiel`, `vorlaeufig_zwischen`, `aenderung_zwischen`, `neuer_selbstaendiger_erklaerung`, `gruendung_erhoeht`, `kammer_immer`, `verlust_mindest`
+
 namespace AustrianLawLean.GSVG.Beitragsgrundlage
 
 open AustrianLawLean.ASVG

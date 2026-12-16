@@ -70,6 +70,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1425"` (247 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1425–1430 ABGB, OGH RS0033463, RS0033610, RS0033597, RS0033644 | `befreit_nur_mit_allem`, `bestreiten_kein_grund`, `mangel_schlaegt_offen`, `gefahr_folgt_befreiung`
+
 namespace AustrianLawLean.ABGB.HinterlegungQuittung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

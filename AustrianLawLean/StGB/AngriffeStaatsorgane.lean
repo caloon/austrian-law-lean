@@ -60,6 +60,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 249 bis 251 StGB (Angriffe auf Staatsorgane), OGH RS0121897 u. a. | `beurteile`
+
 namespace AustrianLawLean.StGB.AngriffeStaatsorgane
 
 open AustrianLawLean.Grundlagen.Wertung

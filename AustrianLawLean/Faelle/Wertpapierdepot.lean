@@ -79,6 +79,8 @@ Z 185 (`NOR40280839`), § 30 in der Fassung vom 31. Dezember 2011 (`NOR40124303`
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 5.12: Mariannes Depot und der Stichtag 1. Jänner 2011 | `marianne_stichtag`, `marianne_verlustausgleich`, `marianne_fonds`
+
 namespace AustrianLawLean.Faelle.Wertpapierdepot
 
 open EStG Altbestand Wertpapiere Verlustausgleich Grundlagen

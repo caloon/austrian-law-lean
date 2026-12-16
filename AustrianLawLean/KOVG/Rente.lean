@@ -62,6 +62,8 @@ bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat`
+
 namespace AustrianLawLean.KOVG.Rente
 
 open AustrianLawLean.Grundlagen

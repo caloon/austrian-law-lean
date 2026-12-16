@@ -118,6 +118,8 @@ Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 10c, 18, 20, 22 AMG (Zulassungspflicht und Gründe, Parallelimport, Entscheidungsfrist, Gültigkeit und Verlängerung, Erlöschen; Fristen als Lesart) | `ohne_grund_verboten`, `zulassung_genuegt`, `apothekenherstellung_nie_bei_rezeptpflicht`, `parallelimport_stets_genehmigung_oder_meldung`, `fristende_hemmung_mono`, `ohne_antrag_abgelaufen`, `erloeschen_nur_bei_nichtvermarktung`
+
 namespace AustrianLawLean.AMG.Zulassung
 
 open AustrianLawLean.AVG.Fristen (Tag Kalender verschiebe maxVerschiebung tagNr kalender2026)

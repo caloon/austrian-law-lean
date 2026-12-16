@@ -1,0 +1,34 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000142",
+  "normen": [
+    {
+      "kurz": "Tir. GebrauchsabgabeG",
+      "gesetzesnummer": "10000142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40009607",
+      "hash": "sha256:e4bfce554bd5e5dd5921a1beab891549d9e9ea37f31b313cfe6a5611f3442c29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. GebrauchsabgabeG",
+      "gesetzesnummer": "10000142",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40009610",
+      "hash": "sha256:d565b6d761be8ce2461cfb792a23e1a26e164d04a7de57850d8539bece3b81d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

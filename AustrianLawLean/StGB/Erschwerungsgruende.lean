@@ -63,6 +63,8 @@ Schutzbedürftigkeit, Autoritätsstellung, Ausmaß der Gewalt) ist nicht modelli
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 33 Abs 2 StGB (Fassung seit 2020), § 39a StGB, Initiativantrag 970/A XXVI. GP | `lesarten_weichen_ab_gdw`, `enger_als`, `bei_vorsatz_gleich`, `fahrlaessiges_abschnittsdelikt_nie`
+
 namespace AustrianLawLean.StGB.Erschwerungsgruende
 
 /-! ## Die Tat und die Umstände -/

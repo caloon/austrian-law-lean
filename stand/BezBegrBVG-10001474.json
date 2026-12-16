@@ -1,0 +1,65 @@
+{
+  "gesetzesnummer": "10001474",
+  "normen": [
+    {
+      "kurz": "BezBegrBVG",
+      "gesetzesnummer": "10001474",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40196878",
+      "hash": "sha256:0dce4bebced4d6578d61c44c9ee14bc82b001d32be19605f0aad9cd1e9465079",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BezBegrBVG",
+      "gesetzesnummer": "10001474",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40134243",
+      "hash": "sha256:33b3f228f123a7dc478762a388e39c9c5673b3a50367778afbd4f3d5e52f200f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    }
+  ]
+}

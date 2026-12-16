@@ -163,6 +163,8 @@ Trefferzahl wurden nur die ersten zehn abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 5, 6, 7, 8 MRG (Haupt- und Untermiete, Verbesserung, Anbotspflicht, Wiederherstellung, Duldung), OGH RS0069266, RS0069531, RS0021130 | `andere_ist_untermiete`, `beweislast_antragsteller_und_offen`, `mehrheit_grenzfall`, `deckung_genuegt`, `annahmefrist_grenzfall`, `pflicht_nie_ueber_versicherung`, `ungemach_nur_bei_beidem`
+
 namespace AustrianLawLean.MRG.HauptUntermiete
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

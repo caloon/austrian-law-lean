@@ -117,6 +117,8 @@ nicht (bei Dauerfolge gäbe es dort bis 5 statt bis 10 Jahre). Für diese Fälle
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 83, 84, 88, 105, 107, 125–129, 141, 142, 146, 147 StGB, OGH RS0143749, RS0093492, RS0118720 | `kv_misshandlung_vs_verletzungsvorsatz`, `fahrlaessige_kv_14_vs_15_tage`, `kellereinbruch_vergehen_wohnungseinbruch_verbrechen`, `entwendung_angehoerige_abs3`, `raub_immer_verbrechen`, `wertgrenzen_symmetrie`
+
 namespace AustrianLawLean.StGB.Delikte
 
 open AllgemeinerTeil

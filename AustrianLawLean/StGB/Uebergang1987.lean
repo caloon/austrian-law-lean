@@ -66,6 +66,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. 20 StGB (BGBl. Nr. 605/1987: Urteil vor Inkrafttreten mit vier Gründen, Feststellung bei Unterbringung, Entlassung, Zuständigkeit, Strafregister, Verordnungen, Verweisungen) | `erneuerung_nicht_genannt`, `zustaendigkeit_faelle`, `beginn_grenzen`, `aufhebung_monoton`
+
 namespace AustrianLawLean.StGB.Uebergang1987
 
 open AustrianLawLean.Grundlagen (Datum)

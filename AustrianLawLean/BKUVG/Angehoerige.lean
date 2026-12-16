@@ -57,6 +57,8 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 56, 20b B-KUVG (Angehörige, Zusatzbeitrag der Ehegatten) | `eigener_schutz_geht_vor`, `ausbildung_endet_mit_27`, `kinder_nie_zusatzbeitrag`, `ehegatte_zahlt_ohne_befreiung`, `befreiung_erziehung_oder_pflegegeld`, `zusatzbeitrag_monoton`
+
 namespace AustrianLawLean.BKUVG.Angehoerige
 
 open AustrianLawLean.BKUVG.Beitraege

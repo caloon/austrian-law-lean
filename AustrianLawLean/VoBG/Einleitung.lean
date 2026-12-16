@@ -106,6 +106,8 @@ Personen werden durch eine Nummer unterschieden; die Prüfung der Identität ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5 Abs 4, 6, 18 VoBG 2018, § 3 WEviG, VfGH E714/2025, WIII1/2019 | `ausreichend_mono`, `schwelle_genau`, `stattgabe_braucht_alles`, `stellvertreter_ohne_nachweis_nicht_stattgegeben`
+
 namespace AustrianLawLean.VoBG.Einleitung
 
 open AVG.Fristen (Tag tagNr)

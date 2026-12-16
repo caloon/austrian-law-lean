@@ -65,6 +65,8 @@ KSchG § 9a (`NOR40237226`), § 9b (`NOR40279534`); ABGB § 933b (`NOR40237221`)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fiktiver Fall: Einbau-Geschirrspüler: Vermutung, Frist nach Reparatur, Kosten, Rückgriff, Preisminderung, Garantie, Reparaturpflicht | `pumpe_vermutung`, `frist_nach_reparatur`, `display_beweislast`, `reparaturkosten`, `rueckgriff_betrag`, `rueckgriff_verjaehrung`, `preisminderung`, `garantiekarte`, `reparatur_nach_frist`
+
 namespace AustrianLawLean.Faelle.Gewaehrleistung
 
 open VGG

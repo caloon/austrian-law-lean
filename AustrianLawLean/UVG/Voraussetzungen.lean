@@ -111,6 +111,8 @@ Gerichts).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 3, 4, 20 UVG, OGH RS0126246, RS0108900, RS0076036, RS0135356 | `titel_gruende_brauchen_titel`, `haushalt_mit_schuldner_nie`, `zahlung_allein_stellt_nicht_ein`
+
 namespace AustrianLawLean.UVG.Voraussetzungen
 
 /-- Staatsangehörigkeit des Kindes (§ 2 Abs 1 UVG). -/

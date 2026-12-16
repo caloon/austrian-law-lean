@@ -58,6 +58,8 @@ Zu § 33 Abs 3 (Issue #138): OGH 10 Ob 36/18v, 23. 5. 2018 (RS0132089, ECLI:AT:O
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 34 ForstG (Betreten, Zelten, Sperren, Eigengebrauch) | `zelten_nur_mit_zustimmung`, `aufforstung_bis_drei_meter`, `abs2_geht_vor`, `sperre_grenzen`, `eigengebrauch_grenzen`
+
 namespace AustrianLawLean.ForstG.Betreten
 
 open AustrianLawLean.Grundlagen

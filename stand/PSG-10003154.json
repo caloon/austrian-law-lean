@@ -1,0 +1,181 @@
+{
+  "gesetzesnummer": "10003154",
+  "normen": [
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40070515",
+      "hash": "sha256:d0cbc79341d052f4514c4a4d5ea19ef2fa7387c1450ccf8fea0e726b776d05b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12037009",
+      "hash": "sha256:a4610abcd79a6ea9cdf0fdfb9729cc7aed8d0ffd3e63e1818e03a6c1fd35d537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40022047",
+      "hash": "sha256:1c57816f7cf668da0162abf3e551324ee35ce37cc0c58649cd344c4a3c6f5117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40217654",
+      "hash": "sha256:14736639cf873b74ffdb81454d0c710069255fc75a97b6692bb38517d41fa917",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12037013",
+      "hash": "sha256:903c4458eebf7f479c91119fdfdfd7d25e11ee5173c9740d9bafdf567623f106",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12037015",
+      "hash": "sha256:639e8625dc9be6359b8a44f5e22ecd03567236e3d99c5691d455f922e03777ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Z 8"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12037016",
+      "hash": "sha256:2cad5492ea03870aaf18dd92fa0e734cf8d09d5fb9a31e623fa6e5d1943d5178",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40124537",
+      "hash": "sha256:86e1de07d1f82e4b738567e9fd746709cf7fb38c546a9bb22dcb10bba5ff70c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12037039",
+      "hash": "sha256:52114f36cb00e059b32dadfa5a012978c665dcd7d6812484a546f41372c2f236",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 Satz 1"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12037040",
+      "hash": "sha256:436b0970d8615aea4306fb04867730d1e1485d45afa898f51982b0d949410c24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40119948",
+      "hash": "sha256:7121bb6fe7a8cca15304a40c080a935f69ef59b687da0cf82975117a9c74764d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 2 Z 1"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PSG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    }
+  ]
+}

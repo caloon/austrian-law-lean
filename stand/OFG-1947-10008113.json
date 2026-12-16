@@ -1,0 +1,62 @@
+{
+  "gesetzesnummer": "10008113",
+  "normen": [
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40067003",
+      "hash": "sha256:3815dc15c19a4781ca5924650f40bbfa6b889d2616990b78b7c2c1bcb43ad196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OFG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40136925",
+      "hash": "sha256:762d06e185f9f861b070ab8452db984b03e1081bca7d4ac966b7abea5ac5f6c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40170130",
+      "hash": "sha256:717b4fecf1ecaab1e4d7f87292ef090796558ec972c623f8f3fe2dfb264ce33b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "OFG 1947 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OFG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OFG 1947 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OFG/Leistungen.lean"
+      ]
+    }
+  ]
+}

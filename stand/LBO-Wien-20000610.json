@@ -1,0 +1,129 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000610",
+  "normen": [
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016633",
+      "hash": "sha256:b78f02b6f369b6431fb5c3c23dd8649c2c5a6254a608b53f2cff82c579ecde37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Beschaffenheit: Maße, Türen, Euro 6, Elektropflicht für neue Taxis ab 2025",
+      "historisch": [
+        "LWI40014427"
+      ]
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40014428",
+      "hash": "sha256:1b476e7c75b6afd3cbbb72dab3356a588b312a47783a04ed24a0866b3fc8200f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Taxameter"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40014429",
+      "hash": "sha256:828107b163b76cfbc2e572e6d84b990467a23c4953df3032bb4d7c981c60c913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Taxischild"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40014430",
+      "hash": "sha256:c6986ab8b5ea792dba61f663aec1ace7605f4ff78dbd0d56970656b56fe58e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Ersatzfahrzeuge: vier Wochen"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016630",
+      "hash": "sha256:56eac9daa41990965845bec743462a5b167c2861623abd3982ecee68f2938e93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Beförderungspflicht"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40014435",
+      "hash": "sha256:bd6f3a1823dca9fe3ce5220b4f72ac944ffd43cf62d6d770363ec2f9c53159d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Ausschließung von Fahrgästen, Hunde"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40014437",
+      "hash": "sha256:8dd05e51dc3833f604d8e3e539ec16a9fe6af55aecb16b70e1ae5bcc3a1358e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Halten außerhalb von Standplätzen"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40014439",
+      "hash": "sha256:f9fada66ddffe364b0c69ed012620dc494c326ed6dc564c04456907401834b26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Strafbestimmung (Verweis auf § 15 GelverkG)"
+    }
+  ]
+}

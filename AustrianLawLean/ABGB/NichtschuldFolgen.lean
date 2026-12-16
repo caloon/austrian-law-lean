@@ -71,6 +71,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1434"` (11 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1434–1437 ABGB, OGH RS0033675, RS0033682, RS0114176, RS0016322 | `ungewiss_rueckforderbar`, `nicht_faellig_kein_grund`, `faellige_schuld_nicht_erfasst`, `lesarten_1435_weichen_ab_gdw`
+
 namespace AustrianLawLean.ABGB.NichtschuldFolgen
 
 /-! ## Ungewisse und bedingte Schuld (§ 1434 ABGB) -/

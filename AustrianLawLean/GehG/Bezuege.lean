@@ -110,6 +110,8 @@ genügt nicht, Feiertage sind nicht modelliert).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 6, 7, 12e, 13a GehG 1956 (Monatsbezug, Sonderzahlung, Kinderzuschuss, Auszahlung, Teilbeschäftigung, Übergenuss), VwGH Ra 2026/12/0034 | `rundeKaufm_vielfaches`, `sonderzahlung_halber_monatsbezug`, `sonderzahlung_nie_mehr_als_voll`, `wirksamAb_ist_monatserster`, `le_wirksamAb`, `teilbezug_nie_mehr_als_voll`, `teilbezug_voll`, `nachzahlung_drei_monate_ungekuerzt`, `nachzahlung_mindestens_drei_monate`, `ratenMonate_deckt`, `ratenMonate_knapp`, `rueckforderung_beispiele`
+
 namespace AustrianLawLean.GehG.Bezuege
 
 open Grundlagen

@@ -74,6 +74,8 @@ nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 797 bis 805 ABGB, OGH RS0025116 | `bedingt_haftet_nie_mehr`, `ueberschuldet_bedingt_vs_unbedingt`, `eigenmaechtig_kein_erwerb`, `klausel_unerheblich`
+
 namespace AustrianLawLean.ABGB.Erbantritt
 
 /-- Art der Erbantrittserklärung (§ 800 ABGB). -/

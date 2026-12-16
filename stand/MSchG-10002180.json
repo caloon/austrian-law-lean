@@ -1,0 +1,181 @@
+{
+  "gesetzesnummer": "10002180",
+  "normen": [
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40209561",
+      "hash": "sha256:4d0f5cb040b1f8483156ed763786a8784c80a2cda50434bc05eebddc5f37f2e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970, nicht das Mutterschutzgesetz; Modul unter MarkSchG/"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40209562",
+      "hash": "sha256:3ed299a5acfea49ad92a8e9dfbf97b9456271cc0980394d94bb60da9e33581d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40209563",
+      "hash": "sha256:2f0d41e233a7ef1957622ae70a4682903b7f610e3d1df986fc793b4bb618bf3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 Auszug und Abs 2 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40209564",
+      "hash": "sha256:0193665e79fe69ff83029f777288ec637b4ea78ffb67a05a3c12cfb928c55606",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40209565",
+      "hash": "sha256:8eaed72c4fe6bab50d86d6bc0b175e8d94e599af0190e8b7fbb73577fe3efeea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "NOR12041058",
+      "hash": "sha256:c7b9a9fd1d9919d49f41291b47d494f8975ad1ac1a69c50e0ee80f82c4510353",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40194825",
+      "hash": "sha256:e363e92a6d5dcd0df721a074745830f46b0f6eb1df7c1471f4bdb8bf5ec83127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40209579",
+      "hash": "sha256:4a5ab1a49705e804a6a1f5761584757e996520465493ecc61c947dafb38536a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1, 3 und 5 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40209582",
+      "hash": "sha256:a56ab36061eb632db7eabc4c574034a6301c6f503f64df5a1f2f23794f9a2255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40209584",
+      "hash": "sha256:41c46a4a239d58dd8631f9c93b51c4f76215279c12af519fbfdf81a0f9d52667",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12041092",
+      "hash": "sha256:ed50981b1a0bb67701099f7d76611522ebd9aebe80e41123bc4582924ba89f4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40209586",
+      "hash": "sha256:778a8a793c67cb9655c0648ebf732179a350fd669c9c84dda81b7143544fb1ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 Satz 1 zitiert"
+    }
+  ]
+}

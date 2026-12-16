@@ -59,6 +59,8 @@ Zu § 1499 fand die Abfrage keinen Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1498–1500 ABGB, OGH RS0034803, RS0034776, RS0011707 | `eigentum_ohne_eintragung`, `einverleibung_nur_bei_buechern`, `einverleibung_gdw`, `loeschung_gdw`, `schutz_nur_vor_einverleibung`, `offenkundig_nicht_geschuetzt`, `lesarten_weichen_ab_gdw`, `ohne_streitanmerkung_geht_verloren`
+
 namespace AustrianLawLean.ABGB.ErsitzungWirkung
 
 /-! ## Erwerb und Löschung (§§ 1498, 1499) -/

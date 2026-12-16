@@ -146,6 +146,8 @@ Finanzen über das Jahr 2024, die nicht mehr abrufbar war; sie ist nicht gelesen
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 3, 9, 10 (mit Preisstabilitätsmechanismus), 11, 19, 21 NEHG 2022, Anlagen 1 und 3 | `phasen`, `ausgabewert_staffel`, `ausgabewert_2026_2027`, `ausgabewert_nie_sinkt`, `ausgabewert_monoton`, `bio_faktor_kleiner`, `kosten_monoton`, `kosten_je_1000_liter`, `bagatelle_grenze`, `ausgang_gdw`, `anmerkung_2023`, `jahreswert_nie_sinkt`, `lesart_tabelle_kann_sinken`, `halbierung_wird_nachgeholt`, `ab_2025_ohne_wirkung`
+
 namespace AustrianLawLean.NEHG.Preis
 
 /-! ## Phasen (§ 9) -/

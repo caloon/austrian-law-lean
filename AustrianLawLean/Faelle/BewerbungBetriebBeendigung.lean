@@ -46,6 +46,8 @@ RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.20: Bewerbung, Betrieb, Beendigung (fiktiv): §§ 17, 19, 20, 21, 23 bis 26, 29 GlBG | `bruno_tatbestand`, `bruno_betrag`, `bruno_frist`, `bruno_ausschreibung`, `clara_belaestigung`, `clara_frist`, `dora_kuendigung`, `dora_beendigung_ohne_betrag`
+
 namespace AustrianLawLean.Faelle.BewerbungBetriebBeendigung
 
 open Grundlagen.Wertung

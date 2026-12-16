@@ -88,6 +88,8 @@ Gelesen und gestrichen: RS0049587 (Strafrecht, Rechtfertigungsgrund bei Anzeige)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 13a AVG (Anbringen, Mängel, Zurückziehung, Antragsänderung, Rechtsbelehrung), VwGH Ra 2024/22/0122 | `mangel_allein_nie_zurueckweisung`, `rechtzeitige_behebung_heilt`, `beginn_wortlaut_ungleich_rechtsprechung`, `zustaendigkeit_schlaegt_offen`
+
 namespace AustrianLawLean.AVG.Anbringen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

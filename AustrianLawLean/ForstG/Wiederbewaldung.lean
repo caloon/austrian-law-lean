@@ -61,6 +61,8 @@ stehen im Wortlaut; kein Rechtssatz der gelesenen Treffer betrifft die Fristrech
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 13, 16, 82 ForstG (Wiederbewaldung, Waldverwüstung, Kahlhieb) | `wiederbewaldung_grenzen`, `verlaengerung_nie_frueher`, `notlage_hoechstens_zwei`, `schaden_hoechstens_fuenf`, `notlage_kuerzer`
+
 namespace AustrianLawLean.ForstG.Wiederbewaldung
 
 /-- § 1a Abs 7 ForstG: Der Zustand einer Waldfläche nach der Überschirmung: bestockt, Räumde (Überschirmung unter drei Zehnteln) oder Kahlfläche (ohne jeglichen Bewuchs). -/

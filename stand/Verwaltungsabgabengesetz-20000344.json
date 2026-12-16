@@ -1,0 +1,20 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000344",
+  "normen": [
+    {
+      "kurz": "Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40041020",
+      "hash": "sha256:2aa310e4bff677dfa1173834e6577f770d3782e70483f350ee3286ea19871940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

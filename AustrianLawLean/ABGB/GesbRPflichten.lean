@@ -65,6 +65,8 @@ Aufwand „den Umständen nach für erforderlich“ gehalten werden durfte, ob e
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1185 bis 1188 ABGB, OGH RS0131121 | `uebrige_tragen_hoechstens_aufwand`, `restaufwand_hoechstens_aufwand`, `lesarten_gleich_ohne_eigenen_anteil`, `schaedlich_immer_verboten`, `leistungsempfaenger_unabdingbar`
+
 namespace AustrianLawLean.ABGB.GesbRPflichten
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

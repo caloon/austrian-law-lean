@@ -1,0 +1,61 @@
+{
+  "gesetzesnummer": "10005172",
+  "normen": [
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40130996",
+      "hash": "sha256:315b6199df0f318104d50d10d34e6bb80047c27a0d3b3ed766cdefc359663678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Voraussetzungen, Z 7: Befreiung von der Umlage nach § 122 WKG (alte Zählung der Absätze)"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40062131",
+      "hash": "sha256:343aebe46c19a4427d89640018812f8f8a1965d7f1774b0aca2503a37f07d733",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Neugründung, Begriffe"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12057928",
+      "hash": "sha256:a725b884bfd0b3834eba89a705876d02621bd16cc91f67ee21a00e847c6e53dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Formular, Bestätigung"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40220732",
+      "hash": "sha256:4bad525452ba1fa93bc915550d5f9f1cdc35dfeb75c6228e879d0b8d0f292aeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Zeitliche Begrenzung"
+    }
+  ]
+}

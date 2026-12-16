@@ -41,6 +41,8 @@ RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.20 (fiktiv): Kurzparkzone, Halten vor dem Schutzweg, Fußgängerin (§§ 9, 24, 25, 99 StVO) | `pichler_kurzparkzone`, `pichler_dauer_grenze`, `pichler_strafrahmen_kurzparkzone`, `pichler_halten`, `pichler_schutzweg`, `variante_behinderung`
+
 namespace AustrianLawLean.Faelle.ParkenSchutzweg
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung

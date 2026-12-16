@@ -99,6 +99,8 @@ Wortlauts; keine Rechtsprechung dazu gefunden). (5) Beim Inverkehrbringen vor de
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 LMSVG (Verbote zum Schutz der Gesundheit und vor Täuschung: Abs 1 bis 5), § 95 Abs 40, VwGH Ra 2019/10/0144, Ra 2019/10/0096, Ra 2017/10/0013 | `beispiele_gruende`, `bewerben_ohne_abs1`, `besonderesMerkmal_wahr_oder_nicht`, `unzulaessigeVerfahrensart_kumulativ`, `psychoaktiv_stichtag`, `risikoverringerung_zulassung`, `kenntlichmachung_entlastet`, `aufmachung_wie_information`
+
 namespace AustrianLawLean.LMSVG.Verbote
 
 open AustrianLawLean.Grundlagen

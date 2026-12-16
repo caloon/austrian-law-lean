@@ -1,0 +1,142 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000141",
+  "normen": [
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "LBG12002359",
+      "hash": "sha256:d761176f7c0eb0c3719fe77d40b8e9ad3e6448d028e03e62672d3fa861bfef92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 4. 10. 1982)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "33",
+      "dokumentnummer": "LBG40005499",
+      "hash": "sha256:21e2a63733c823ed6bf12812c465659cc73a513c8cf15718b3a51c67344cd591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 7. 2005)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "67",
+      "dokumentnummer": "LBG40005506",
+      "hash": "sha256:ce131d6d55935bb809cae5032fa71447cafd9f710f03fffc7e2beb58332d0637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 7. 2005)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "LBG40016826",
+      "hash": "sha256:f6450716deab7eed45fc48101e539904f36bdbcca4656d188b8389b034fef660",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "30",
+      "dokumentnummer": "LBG40016829",
+      "hash": "sha256:bad7cd8e4d0a1389986103a120f27bd905e5b5624c83ed3f80b00760805a42d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 9. 7. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "53",
+      "dokumentnummer": "LBG40016832",
+      "hash": "sha256:f12ea489d8d8ddf0fa96e3efe0a067aea857632b7b4029714be2610d3a669be9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 6. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "51",
+      "dokumentnummer": "LBG40016841",
+      "hash": "sha256:f318ed7dd7da40a52b449919768d4df39503a1f997fd203729b8420e5ec393d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 17. 2. 2020)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "LBG40022582",
+      "hash": "sha256:19a66e5886c202774c4a5bfe7cb5b0e16c540db7b03bce99f851e6662c465174",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 9. 7. 2020)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "46",
+      "dokumentnummer": "LBG40016830",
+      "hash": "sha256:08f16a05810d3120cdb0810ea6c68b4ae5c78b6750111e9923ad687d2cb9c32f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Untersuchungsausschuss: Beschluss oder Verlangen eines Viertels (Abs 1a; geltend seit 9. 7. 2015)"
+    }
+  ]
+}

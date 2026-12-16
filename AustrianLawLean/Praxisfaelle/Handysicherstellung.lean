@@ -49,6 +49,8 @@ Modell: Die Sicherstellung nach der alten Rechtslage ist nach der StPO zulässig
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Praxisfall 24: VfGH G352/2021 vom 14. 12. 2023 (Sicherstellung von Mobiltelefonen, § 110 Abs 1 Z 1 StPO); Zahlen: Anordnung 21. 7. 2021, Beschluss 4. 11. 2021 (106 Tage), Aufhebung mit Ablauf 31. 12. 2024 (383 Tage) | `zahlen_der_entscheidung`, `aufhebung_grenze_beidseitig`, `rechtslage_der_anordnung`, `sicherstellung_verletzt`, `heute_braucht_bewilligung`
+
 namespace AustrianLawLean.Praxisfaelle.Handysicherstellung
 
 open AustrianLawLean.Grundlagen (Datum)

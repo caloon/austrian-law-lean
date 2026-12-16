@@ -1,0 +1,239 @@
+{
+  "gesetzesnummer": "10001156",
+  "normen": [
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11001161",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12013739",
+      "hash": "sha256:aeda2280bbe1f92e1307e092343990559024ea48ff722a3f7fa690824459ca67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Grundrechtsbeschwerde an den OGH, Abs 2 Ausnahme für Strafvollzug"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12013740",
+      "hash": "sha256:5c3e1ef919e6bec1e48f61902411ba25d82cadbda01ae741e04d7d15d134d3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Verletzung, insbesondere Verhältnismäßigkeit; Abs 2 Verspätungsrüge"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12013741",
+      "hash": "sha256:46f961553bdbd50593df7c46c6b35cb4851a153ae24363a259b4e5bd7a9f1195",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Inhalt der Beschwerde, Unterschrift des Verteidigers"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12013742",
+      "hash": "sha256:d7d98304fb3dda77e458e1269eabab07d2947ef72d6b8de745947e1298022a43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Frist 14 Tage, nicht vor Ablauf von 14 Tagen ab Zustellung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12013743",
+      "hash": "sha256:0967db89d96df1251077906d8ac80551f578401b83d1959d5ff7e3dff90f7a5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "keine aufschiebende Wirkung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12013744",
+      "hash": "sha256:1599eff80f9eea97f46fdf49041f5a46ddba63aa3376c5fa9640404e2200c8f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Senat von drei Richtern"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12013745",
+      "hash": "sha256:124c5351130e737e86b85e24e22f39e829912c7f2766ac1b1faddca0c7941995",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Erkenntnis, Herstellung des Rechtszustandes"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12013746",
+      "hash": "sha256:90f180fcf75433a23b1c7f76c0e077bc64c13593a8b726849f606f4e7b60e8df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Kostenersatz durch den Bund"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12013747",
+      "hash": "sha256:0a31db4ab29d1ffbf8d166ec5cfa31bf92d8950aa2d16603cb500c7ad4c11b17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Pauschbetrag (Verordnung), nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12013748",
+      "hash": "sha256:0d2c25d74bbe9870ec6e5b465e39e3b3aa574fb4d2e003b70217461c46a71127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "sinngemäße Anwendung von OGH- und Strafverfahrensvorschriften"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12013749",
+      "hash": "sha256:d512c9fdec8fa52798be6e9b344b109907c5e4ab391b50bb85dd655d1727795b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "StEG: kein Antrag bei festgestellter Verletzung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12013750",
+      "hash": "sha256:a3470bfb1e5130c3f11befc1ef3c64136b1fd281d7d746fd3497d9a2f87b9e1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Inkrafttreten, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12013751",
+      "hash": "sha256:f832d054c6a486719607bf7c9b46c938414b304ca7bbd404206ab4939336180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Vollziehung, nur zur Bezeichnung zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GRBG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/PersFrBVG/Katalog.lean"
+      ],
+      "notiz": "RS0122464: Beschwerdegegenstand setzt strafgerichtlich angeordnete Freiheitsentziehung voraus"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "RS0121605: nur unrichtige Gesetzesanwendung, kein Ermessen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "RS0061460 (nicht verbesserungsfähige Formmängel), RS0114092 (fehlender Tag allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "RS0110492: Frist beginnt bei Vertretung erst mit Zustellung an den Verteidiger"
+    }
+  ]
+}

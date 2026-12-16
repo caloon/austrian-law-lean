@@ -62,6 +62,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 552, 553 ABGB (letztwillige Verfügung, Auslegung), OGH RS0012372, RS0012367, RS0012346, RS0012370 | `testament_gdw_erbfolge`, `satz3_erfuellt_gdw`, `bedeutungsmassstab_gdw`, `wille_wirkt_gdw`, `ohne_andeutung_nie`, `bevorzugte_auslegung_wirksam`, `keine_wirksame_keine_wahl`
+
 namespace AustrianLawLean.ABGB.LetztwilligeVerfuegungAuslegung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

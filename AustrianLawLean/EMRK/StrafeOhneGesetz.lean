@@ -59,6 +59,8 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 7 EMRK mit § 1 und § 61 StGB (Strafbarkeit zur Tatzeit, Strafhöhe: Drohung zur Tatzeit und milderes Recht, Höchstmaß beidseitig), VfGH G94/2017, G72/2014 | `tatzeitStrafbar_ja_iff`, `hoehe_grenze_tatzeit`, `lex_mitior_grenze`, `obergrenze_beide_seiten`, `kein_verstoss_iff`, `offen_nie_kein_verstoss`, `abs2_gilt_neben_stgb`
+
 namespace AustrianLawLean.EMRK.StrafeOhneGesetz
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

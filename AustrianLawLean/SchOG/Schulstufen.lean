@@ -88,6 +88,8 @@ das Modell führt sie als Schulart, sagt aber nicht, wo sie geführt wird.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 11, 21d, 28, 30, 35, 53, 58, 60, 66 SchOG (Schularten, Stufenbänder, Pflichtschulweg), VwGH Ro 2023/10/0014 | `primar_gdw_bis_vierte_stufe`, `pflichtschule_endet_spaetestens_neunte`, `pflichtschulweg_neun_stufen`, `anschluss_vierte_oder_achte`, `bms_dauer_grenze`, `fachschule_dauer_grenze`, `einteilung_nicht_leer`
+
 namespace AustrianLawLean.SchOG.Schulstufen
 
 /-- Schularten des SchOG, soweit das Paket sie rechnet. Berufsbildende mittlere Schulen sind eigene Arten

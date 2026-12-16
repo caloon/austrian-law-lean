@@ -67,6 +67,8 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §983"` (122 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 983–987 ABGB, OGH RS0019325, RS0017622, RS0019365, RS0131783 | `rueckgabe_unabhaengig_vom_wert`, `zweifel_entgeltlich`, `unentgeltlich_ohne_uebergabe`, `kuendigungsfristen`
+
 namespace AustrianLawLean.ABGB.Darlehen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

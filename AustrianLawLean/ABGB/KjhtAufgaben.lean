@@ -71,6 +71,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §208"` (4
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 208, 210, 211 ABGB, OGH RS0131091, RS0143719, RS0133412, RS0132277, RS0049097 | `vertreter_gdw`, `endet_gdw`, `lesarten210_weichen_nur_ab`, `antrag_nach_acht_tagen_verspaetet`, `verspaeteter_antrag_wird_geprueft`
+
 namespace AustrianLawLean.ABGB.KjhtAufgaben
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

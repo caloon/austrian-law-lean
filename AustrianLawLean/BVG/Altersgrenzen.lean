@@ -59,6 +59,8 @@ sind die Grenze der Männer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: BVG BGBl. Nr. 832/1992 §§ 1, 3, 4 (unterschiedliche Altersgrenzen von Männern und Frauen bis 31. 12. 2033), Anschluss an `APG.Pension.regelalter` | `grenze_2033_gleich`, `grenze_stufen`, `regelalter_weiblich_ist_grenze`, `gedeckt_grenzen`
+
 namespace AustrianLawLean.BVG.Altersgrenzen
 
 open Grundlagen.Wertung

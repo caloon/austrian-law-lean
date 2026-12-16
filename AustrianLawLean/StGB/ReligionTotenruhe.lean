@@ -49,6 +49,8 @@ Keine belegten. Der Wortlaut „berechtigtes Ärgernis“ (§§ 188, 189, 191) w
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 188–191 StGB (Herabwürdigung religiöser Lehren, Störung einer Religionsübung, Totenruhe, Bestattungsfeier), OGH RS0129165, RS0129166, RS0095027 | `mrk_schlaegt_aergernis`, `religionsuebung_faelle`, `totenruhe_rahmen`, `abs1b_braucht_abs1a`, `alle_vergehen`
+
 namespace AustrianLawLean.StGB.ReligionTotenruhe
 
 open AustrianLawLean.Grundlagen.Wertung

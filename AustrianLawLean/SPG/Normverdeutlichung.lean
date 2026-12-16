@@ -50,6 +50,8 @@ das Modell setzt nur den Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 38b SPG | `ohne_prognose_nie`, `wiederholung_nur_nach_stoerung`, `vorfuehrung_nur_wenn_angedroht`, `bescheid_entfaellt_bei_anhaltung`
+
 namespace AustrianLawLean.SPG.Normverdeutlichung
 
 /-- Die Lage des Betroffenen für § 38b Abs 1 SPG. Unbestimmte Begriffe sind Parameter. -/

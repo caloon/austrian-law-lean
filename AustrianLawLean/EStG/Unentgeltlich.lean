@@ -121,6 +121,8 @@ Verwaltungspraxis und der Lehre, der Wortlaut sagt nur „unentgeltlich übernom
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Z 9, § 30 Abs 1 Satz 3 EStG, VwGH Ra 2022/13/0086, Ra 2019/15/0052 | `erbe_wie_vorgaenger`, `kette_egal`, `betrieb_buchwert_unabhaengig_vom_wert`
+
 namespace AustrianLawLean.EStG.Unentgeltlich
 
 open AustrianLawLean.EStG.Immobilienertragsteuer (Ermittlung)

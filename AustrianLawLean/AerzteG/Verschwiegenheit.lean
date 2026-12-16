@@ -90,6 +90,8 @@ unterscheidet nicht zwischen Ärztin oder Arzt und Hilfspersonen (Abs 1).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 54 ÄrzteG (Verschwiegenheit, Ausnahmen, Anzeigepflicht), OGH RS0117236 | `ohne_grund_schweigen`, `entbindung_erlaubt`, `hoeherwertig_braucht_unbedingte_erforderlichkeit`, `pflicht_wenn_keine_ausnahme`, `unmittelbare_gefahr_hebt_ausnahmen_auf`
+
 namespace AustrianLawLean.AerzteG.Verschwiegenheit
 
 /-- Das Interesse, zu dessen Schutz offenbart wird (Abs 2 Z 4 samt Rechtsprechung). -/

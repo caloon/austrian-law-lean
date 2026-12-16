@@ -60,6 +60,8 @@ stimmt mit § 53 Abs 7 BierStG 2022 („nach dem 31. Dezember 2021“) überein.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 41, 48k SchaumwStG 1995, § 53 Abs 7 und 8 BierStG 2022, BGBl. I Nr. 227/2021 (Issue Nr. 120) | `altes_gesetz_bis_2021`, `saetze_gleich`, `betrag_unabhaengig_von_fassung`, `verbringen_wein_uebergang`
+
 namespace AustrianLawLean.SchaumwStG.Aufhebung
 
 open AustrianLawLean.BierStG.SchaumweinWein

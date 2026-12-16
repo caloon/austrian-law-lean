@@ -38,6 +38,8 @@ und `LandesAbg.Dienstgeberabgabe` (Wiener Dienstgeberabgabegesetz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: erfundener Fall: Jagdkarte, Fischereikarte und Gastkarte im Burgenland 2027, Verwaltungsabgabe für Bewilligung und Bescheinigung in Wien und Wiener Dienstgeberabgabe eines Unternehmens mit sechs Dienstnehmern; erfundene Zahlen | `fall_a_betraege`, `fall_a_summe`, `fall_b_verwaltungsabgabe`, `fall_b_dienstgeberabgabe`, `fall_b_rueckerstattung`
+
 namespace AustrianLawLean.Faelle.Landesabgaben2
 
 open LandesAbg

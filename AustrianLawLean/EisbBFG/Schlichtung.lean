@@ -294,6 +294,8 @@ Kalendersonderregeln wie § 903 ABGB; Anfangshemmung siehe „Nicht modelliert�
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 19, 20 Abs 7–8 EisbBFG; §§ 22a, 78a EisbG; §§ 1, 2, 5, 6, 8a PFAG; §§ 1, 2, 4, 6, 14, 16, 18, 19 AStG; Art. 28 Abs. 2 VO (EU) 2021/782; BVwG W187 2285881-1 (Beförderungsausschluss & Behindertenklausel-Lesarten, § 20 Abs 8-Lesarten & 7 000-€-Hinweispflicht-Strafe, apf-Alleinzuständigkeit vs. AStG-Auffangstelle, 90-Tage-/1-Jahr-/3-Wochen-Fristen, Verjährungshemmung, SCK-Verbindlichkeit nur für abgegebene Empfehlung) | `behinderung_sperrt_ausschluss`, `behindertenklausel_lesarten_divergenz`, `ausschluss_dauer_grenze`, `apf_braucht_vorbefassung`, `beschwerdefrist_lesarten_divergenz`, `pfag_strafe_7000_grenze`, `apf_vorrang_vor_auffangstelle`, `pfag_90_tage_frist_grenze`, `pfag_ein_jahr_ablehnung_grenze`, `astg_ablehnung_drei_wochen_grenze`, `hemmung_rettet_anspruch_grenze`, `keine_verbindlicherklaerung_ohne_empfehlung`, `sck_verbindlichkeit_nach_bereich`
+
 namespace AustrianLawLean.EisbBFG.Schlichtung
 
 open AustrianLawLean.AVG.Fristen

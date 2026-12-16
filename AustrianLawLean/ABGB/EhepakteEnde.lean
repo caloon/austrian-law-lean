@@ -59,6 +59,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1265, 1266 ABGB, OGH RS0022395, RS0022434 | `zerfall_beispiele`, `rueckstellung_hoechstens`, `schuldloser_beguenstigt`, `teilungsregel_lesarten`
+
 namespace AustrianLawLean.ABGB.EhepakteEnde
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

@@ -180,6 +180,8 @@ Abstandsrahmen von Abs 1 setzt „plötzliches Abbremsen“ als zwei Grenzfälle
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 16, 17, 18 StVO, § 7 Abs 3 Z 3 FSG, OGH RS0074083, RS0074167, RS0132713, RS0074263, VwGH Ra 2023/11/0128 | `ueberholen_beispiele`, `abs2d_grenze`, `kein_verbot_alle_nein`, `vorbeifahren_beispiele`, `abstandsrahmen_grenzen`, `abs4_abstand_grenze`, `abstand_zeitgrenze`
+
 namespace AustrianLawLean.StVO.Ueberholen
 
 open AustrianLawLean.Grundlagen.Wertung

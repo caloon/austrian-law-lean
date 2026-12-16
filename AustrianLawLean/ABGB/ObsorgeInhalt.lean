@@ -70,6 +70,8 @@ Abgefragt am 15. 12. 2026 (Justiz, mit Text): `ris.py judikatur "ABGB §158"` (1
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 158 bis 163 ABGB, OGH RS0143791, RS0134332, RS0133521, RS0130737, RS0127236, RS0126872, RS0120370 | `minderjaehriger_elternteil`, `wille_zu_beruecksichtigen_gdw`, `aufenthalt_bestimmen_gdw`, `verlegung_ohne_zustimmung_unzulaessig`, `sterilisation_ausgeschlossen`
+
 namespace AustrianLawLean.ABGB.ObsorgeInhalt
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

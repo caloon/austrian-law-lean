@@ -1,0 +1,62 @@
+{
+  "gesetzesnummer": "20000689",
+  "normen": [
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273625",
+      "hash": "sha256:3478363af3908be741965f7079bba653cce0e96faa56bde7ca52f79f2dfee1ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand; Abs 2a und 3; keine künftige Fassung kundgemacht"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40007900",
+      "hash": "sha256:4a7c3bd5ebb8fd91f0748de7c63be237fb7803fb5b693dbff3ca9ac226c37fa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Bemessungsgrundlage und Satz 5 %"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40007901",
+      "hash": "sha256:8c821b6131a97ad6e0cc687d9dadfe4e5bf47a1bd3993a92df002c376d41ffa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "nur Abs 1 (Abgabenschuldner, Haftung) zitiert"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218376",
+      "hash": "sha256:af8613910c2eefe33b5160a9b29a9ac9396c8f5d60d556efdd38035e7f1bb7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 1 und 4: Abfuhr und Grenze von 10 000 Euro (Lesart Freigrenze)"
+    }
+  ]
+}

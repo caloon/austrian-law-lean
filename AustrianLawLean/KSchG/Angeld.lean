@@ -73,6 +73,8 @@ nicht im Rechtssatz; das Modell rechnet in beiden Fällen dieselbe Obergrenze (B
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 7 KSchG, §§ 908, 909, 1336 ABGB, OGH RS0118732, RS0120185, RS0125848, RS0127531 | `erwiesen_nie_ueber_vereinbart`, `ganz_erlassen_moeglich`, `massstab_reugeld_werkvertrag`, `reurecht_unternehmer_keine_analogie`
+
 namespace AustrianLawLean.KSchG.Angeld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

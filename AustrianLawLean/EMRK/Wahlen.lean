@@ -62,6 +62,8 @@ Organ“ ist (`Organ.sonstiges`), ob die Einschränkung im weiten Gestaltungsspi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 3 des 1. ZP zur EMRK (freie Wahlen: gesetzgebendes Organ, Wahlrechtseinschränkung im Gestaltungsspielraum), Anschluss an `NRWO.Wahlrecht`, VfGH WI6/2016, G319/2018 | `bundespraesident_nicht_betroffen`, `ausschluss_ist_eingriff`, `gestaltungsspielraum_offen`, `pruefe_bestimmt_bleibt`
+
 namespace AustrianLawLean.EMRK.Wahlen
 
 open Grundlagen.Wertung

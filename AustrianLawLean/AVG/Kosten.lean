@@ -50,6 +50,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 74 (5 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 74 AVG (Kosten der Beteiligten) | `kostentragung_beispiele`, `kostentragung_monoton`, `zeitgerecht_grenzen`
+
 namespace AustrianLawLean.AVG.Kosten
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

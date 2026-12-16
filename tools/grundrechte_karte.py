@@ -38,6 +38,9 @@ from pathlib import Path
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import stand_daten  # noqa: E402
 LEAN = ROOT / "AustrianLawLean"
 DATEI = ROOT / "site" / "grundrechte.json"
 
@@ -81,7 +84,7 @@ def lade() -> dict:
 
 
 def stand_laden() -> dict:
-    return json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    return stand_daten.laden(ROOT)
 
 
 def importe_der_bibliothek() -> set[str]:

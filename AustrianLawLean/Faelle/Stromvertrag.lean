@@ -77,6 +77,8 @@ ElWG § 6 (`NOR40273921`), § 21 (`NOR40273936`), § 24 (`NOR40273939`), § 25 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 3.5: Preiserhöhung, Mahnung und die Dach-PV (ElWG, EAG) | `preiserhoehung_unwirksam`, `abschaltung_heiligabend`, `pv_und_gemeinschaft`
+
 namespace AustrianLawLean.Faelle.Stromvertrag
 
 open ElWG Grundlagen.Bauen

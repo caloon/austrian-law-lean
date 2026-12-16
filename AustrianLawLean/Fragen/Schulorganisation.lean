@@ -11,6 +11,8 @@ Beispielfragen an die Module von AP 165 (`SchOG.Zugang`, `SchOG.Festlegung`, `Sc
 Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: SchOG: fünf Fragen (AHS mit Befriedigend, Klassenschülerzahl, Tagesbetreuung, Ethikgruppe, Dauer eines Schulversuchs) | `frage_ahs_befriedigend`, `frage_klassenschuelerzahl`, `frage_tagesbetreuung`, `frage_ethik`, `frage_schulversuch_dauer`
+
 namespace AustrianLawLean.Fragen.Schulorganisation
 
 /-! ## Aufnahme in die AHS -/

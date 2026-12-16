@@ -50,6 +50,8 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 54, 55, 55a AVG (selbständiger Augenschein, Ersuchen an Gerichte, Datenübermittlung durch Kriminalpolizei, Staatsanwaltschaften und Gerichte) | `selbstaendiger_augenschein`, `gericht_nur_besonders_bestimmt`, `daten_ersuchen`, `ersuchen_inhalt`
+
 namespace AustrianLawLean.AVG.Augenschein
 
 open AustrianLawLean.Grundlagen.Wertung

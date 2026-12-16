@@ -86,6 +86,8 @@ EStG § 35.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 2.12: Metallbau Hofer GmbH, Quote, Kündigung und Diskriminierung nach BEinstG | `quote_uebererfuellt`, `variante_ohne_cem_und_dora`, `aigner_kuendigung`, `evi_diskriminierung`
+
 namespace AustrianLawLean.Faelle.Behindertenquote
 
 open BEinstG BEinstG.Beschaeftigungspflicht

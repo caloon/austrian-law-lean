@@ -310,6 +310,8 @@ voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 5, 6, 9 Abs 5, 10, 11, 12, 13, 32, 33 Abs 19 BStMG 2002, Vignettenpreisverordnung 2025 § 6 | `grenze_3500`, `preise_2024`, `preise_vpv_2025`, `preis_monoton`, `kuerzere_vignette_nie_teurer`, `zweimonats_ende`, `klebevignette_nur_vor_dezember_2026`, `lesarten_weichen_ab_gdw`, `lesarten_gleich_sonst`, `wortlaut_strenger`, `mautordnung_punkt_1_5`, `bruecke_zwei_preise`, `rueckwirkung_woertlich`, `erster_le_letzter`, `tage_zweimonats`, `zweimonats_gleiches_ende`, `zweimonats_klemmung`, `tage_jahresvignette`
+
 namespace AustrianLawLean.BStMG.Vignette
 
 open AustrianLawLean.AVG.Fristen

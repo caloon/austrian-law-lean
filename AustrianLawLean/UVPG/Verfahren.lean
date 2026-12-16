@@ -42,6 +42,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 7 UVP-G 2000, VwGH Ra 2024/04/0428, Ra 2026/07/0013 | `verkuerzung_drei_monate`, `entscheidungsfrist_beispiele`, `nichtigerklaerung_beispiele`
+
 namespace AustrianLawLean.UVPG.Verfahren
 
 open AustrianLawLean.Grundlagen

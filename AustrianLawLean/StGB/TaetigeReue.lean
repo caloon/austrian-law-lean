@@ -62,6 +62,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 167 StGB, OGH RS0095085, RS0095070, RS0095274, RS0112227, RS0095387, RS0095360, RS0095524, RS0095505 | `katalog_grenzen`, `reue_pruefung`, `selbstanzeige_erlag`, `reue_verpflichtung`
+
 namespace AustrianLawLean.StGB.TaetigeReue
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

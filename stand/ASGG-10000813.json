@@ -1,0 +1,65 @@
+{
+  "gesetzesnummer": "10000813",
+  "normen": [
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40214642",
+      "hash": "sha256:8a4330d7fb8ece80983bba7fe6f996beda1b94d14a6bdd486071d32dc9e92ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ],
+      "notiz": "Gerichtsstände in Arbeitsrechtssachen (Z 1 bis 3)"
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40214644",
+      "hash": "sha256:56fc3f01872d92f5d519105ecbe5a18702b720776202ddb5dc6447086e79d67b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ],
+      "notiz": "Arbeitsrechtssachen Abs 1 Z 1, 3, 5, 7; die übrigen Ziffern und Abs 2 nicht modelliert"
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40279872",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ],
+      "notiz": "Sozialrechtssachen, nicht modelliert; geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872 (Abgleich 9. 12. 2026)",
+      "bekannt": [
+        "NOR40119934"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ASGG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASGG §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ]
+    }
+  ]
+}

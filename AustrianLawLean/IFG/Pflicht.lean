@@ -123,6 +123,8 @@ IFG (`i.geheim`) übernimmt die dreiwertige Datenschutz-Wertung aus `IFG.Geheimh
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art 22a Abs 1 und 3 B-VG, §§ 1, 2, 4, 13, 20 IFG, VwGH Ra 2026/09/0032 | `kleine_gemeinde_nie_pflicht`, `vor_stichtag_nie_pflicht`, `grosser_vertrag_ist_allgemeines_interesse`, `boersennotiert_nie_informationspflichtig`, `vertrag_ohne_entscheidung_offen`, `pflicht_monoton`, `pflicht_exakt_interesse`
+
 namespace AustrianLawLean.IFG.Pflicht
 
 open AustrianLawLean.AVG.Fristen

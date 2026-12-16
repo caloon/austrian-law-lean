@@ -74,6 +74,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 662 bis 666 ABGB, OGH RS0107756, RS0012619 | `lesarten_662_weichen_nur_ab`, `lesarten_665_weichen_nur_ab`, `lesarten_665_frist_weichen_nur_ab`, `sicherheit_aendert_nichts`
+
 namespace AustrianLawLean.ABGB.VermaechtnisFremdeSacheSchuld
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung

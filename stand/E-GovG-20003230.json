@@ -1,0 +1,193 @@
+{
+  "gesetzesnummer": "20003230",
+  "normen": [
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40263220",
+      "hash": "sha256:f25740147eacff30c335830784cb8a8062faa5f6454b73a9c253082695731b05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "Recht auf elektronischen Verkehr (Abs 1), Wahlfreiheit der Kommunikationsart (Abs 3); VwGH Ro 2022/03/0041 zitiert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40229656",
+      "hash": "sha256:f3f015f52b4432029f67f9aee652ff34376402d67bc37f9ae0a8386e91e9ced9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "Teilnahme von Unternehmen an der elektronischen Zustellung, Unzumutbarkeit, Widerspruch seit 2020 nur unter der Umsatzgrenze"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40263221",
+      "hash": "sha256:1b5c360b3e30c41c5846b76f84378667125fa7bd6643edd9c9dbce2a23d86afd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "Funktion E-ID; nur Abs 6 (Speicherdauer zwölf Monate) modelliert; VwGH Ra 2023/02/0023 zum Echtbetrieb ab 5. Dezember 2023"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40263222",
+      "hash": "sha256:2993e6cd5e14a531df4afcaa7a74ea98d4cb45d4f413ba9102ce6e0262e82afe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "Registrierung des E-ID: Staatsbürger ab 14, Fremde auf Verlangen mit Inlandsbezug, Zertifikat höchstens drei Jahre bei Fremden ohne Hauptwohnsitz"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40246988",
+      "hash": "sha256:16afc878de24a66718271d22cdda81fd378467c6bcb038f637101c5fae46ff50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Stammzahl: ZMR-Zahl, Ergänzungsregister, Firmenbuchnummer, Vereinsregisterzahl, GLN (Abs 2, 3, 3a); VwGH Ro 2025/13/0001 zitiert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40211849",
+      "hash": "sha256:571f2bb95390d86643b389527e43caa31d6d758e7d010a9d37ea374710a1ba6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "bPK je staatlichem Tätigkeitsbereich (Abs 1); Abs 2 und 3 nicht modelliert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40203361",
+      "hash": "sha256:f04c1151fc439a63667b1ac8ca4ef0f9fda6f8701d6c342329c4399ceccb09ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Speicherung unverschlüsselter bPK nur mit der Kennung des eigenen Bereichs (Abs 3)"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40229662",
+      "hash": "sha256:fb586bb1a723f7f4c77f9f862628171a6a5e526d7efc49c59cfc74b744ba2633",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "bPK im privaten Bereich: nur das eigene bPK (Abs 2)"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40192213",
+      "hash": "sha256:7e1cc53a48193a9f485a11bb43b21a3984b8260b352b75f5ad9e5c44b4ef9668",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "Aktenvorlage über Zustelldienst: bewirkt am Tag nach der Absendung der Verständigung (Abs 3)"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40203369",
+      "hash": "sha256:69ee325f29e7c7d10f046003177b0c49ca5a85d302e9cc7398d6f36e549296a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 20 000 Euro (Abs 1 Z 1 bis 4), subsidiär; Z 5 und Verfall nicht modelliert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "Ra 2023/02/0023, Rechtssätze L06 und L07 (ECLI:AT:VWGH:2025:RA2023020023.L06 und .L07) wörtlich zitiert: Echtbetrieb des E-ID ab 5. Dezember 2023"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean",
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "1 Treffer: Ro 2022/03/0041, Rechtssatz J03 (ECLI:AT:VWGH:2022:RO2022030041.J03) wörtlich zitiert: kein Mindestalter 14 für den elektronischen Verkehr"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 21; BVwG ebenfalls 0)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 21; BVwG ebenfalls 0)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Ro 2025/13/0001, Rechtssatz J03 (ECLI:AT:VWGH:2025:RO2025130001.J03) wörtlich zitiert: Betroffene nach § 6 Abs 3 sind auch Unternehmer; Entscheidung zum KontRegG"
+    }
+  ]
+}

@@ -57,6 +57,8 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, jeweils die ersten zehn Treffer je 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 262 bis 268 StGB (Wahlbehinderung, Täuschung, falsche Nachricht, Wahlbestechung, Mandatskauf, Wahlfälschung, Verhinderung, Wahlgeheimnis) als Kleene-Prüfung mit Offen-Ausgang; Wertgrenze 5 000 000 Cent; Verdrängung durch §§ 302 und 310 | `wahlbehinderung_abs1_grenzen`, `mandatskauf_wertgrenze`, `mandatskauf_abs5_verdraengt`, `faelschung_verdraengt_durch_302`
+
 namespace AustrianLawLean.StGB.Wahldelikte
 
 open AustrianLawLean.Grundlagen.Wertung

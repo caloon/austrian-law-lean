@@ -28,6 +28,8 @@ Vergleich liefert dasselbe, denn kein echter Tag liegt zwischen dem letzten Tag 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Hilfsmodul: Kalendertage und Monatsfristen (keine eigene Norm) | `monatsende_wird_geklemmt`, `laengere_frist_umfasst`, `fristende_beispiele`
+
 namespace AustrianLawLean.WEG.Frist
 
 /-- Ein Kalendertag (der gemeinsame Datumstyp `Grundlagen.Datum`). -/

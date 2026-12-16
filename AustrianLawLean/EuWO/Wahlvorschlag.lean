@@ -223,6 +223,8 @@ modellierten Voraussetzungen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 30 bis 38, 80, 84 EuWO, VfGH WI4/2024, WI2/2024, WI-4/96, WI-8/04 | `zu_wenig_unterstuetzung_zurueckweisen`, `vergleich_bpraeswg`, `sammelzeit_mindestens_28`, `anfechtung_wi8_04`, `anfechtung_wi4_2024`, `anfechtung_wi4_96`, `anfechtung_wi2_2024`
+
 namespace AustrianLawLean.EuWO.Wahlvorschlag
 
 /-! ## Stichtag und Termine (§ 2 Abs 2, §§ 30, 31, 34, 35, 36, 37) -/

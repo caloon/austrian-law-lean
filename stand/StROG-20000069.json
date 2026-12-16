@@ -1,0 +1,78 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000069",
+  "normen": [
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40029411",
+      "hash": "sha256:272fd76e9c0534c971e18a1b3094fd50fac20b091dd2168b11b2714f884f9f2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40029416",
+      "hash": "sha256:1cfac8f2406824e5cda7e092969ba617040a26dbdf6aa8aa3956e6b630e7efa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40029418",
+      "hash": "sha256:2666ae6b3b2cc4e6cb4b3b4edb214eea981336154cf3d41c18c06829a9e77cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Abs 1 bis 6: Bebauungsfrist und Raumordnungsabgabe"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40034452",
+      "hash": "sha256:cbe916e5eacbc688bad973398343eeb2bdcd49db91d8cc5ff06707593820823a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40035792",
+      "hash": "sha256:44b610bc2c4abebde4bcce4246c253607cc46ffdb18ed9093649ff5fc5807716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

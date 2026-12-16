@@ -66,6 +66,8 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<Nr>" --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 765 bis 768 ABGB (Fälligkeit, Stundung, Sicherstellung des Pflichtteils), OGH RS0132817, RS0133859 | `hindertFrist765_grenze`, `lesarten_weichen_ab`, `innerhalbFuenfJahren_grenze`, `verlaengerung_grenze`, `hindertStundung766_grenze`, `stundung767_tabelle`
+
 namespace AustrianLawLean.ABGB.PflichtteilFaelligkeitStundung
 
 open AustrianLawLean.Grundlagen (Datum)

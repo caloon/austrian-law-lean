@@ -101,6 +101,8 @@ Wer die Wertungen auf `ja` und `nein` setzt, nennt die Annahme dort, wo der Lese
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 918 Abs 1 ABGB (Zeitfall): nicht zur gehörigen Zeit erfüllt, Nachfrist, Rücktrittsvoraussetzungen als Wertung; OGH RS0018362, RS0018375, RS0018340; Diagramm des Ablaufs | `ruecktritt_ja_iff`, `kein_ruecktritt_bei_rechtzeitiger_leistung`, `nachholung_in_nachfrist_vermeidet_ruecktritt`, `ruecktritt_bestimmt_bleibt`, `ruecktritt_nach_fruchtloser_nachfrist`, `vorzeitige_nachfrist_nie_ja`, `beispiel_grenze_leistungszeit`, `ablauf_diagramm_aufbau`
+
 namespace AustrianLawLean.ABGB.Verzug
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Pflichtschablone Grundlagen.Diagramm

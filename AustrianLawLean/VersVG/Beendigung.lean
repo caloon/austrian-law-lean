@@ -94,6 +94,8 @@ auch Muster Anlage A) entscheidet der Aufrufer: eine fehlerhafte Belehrung zähl
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5c, 8, 96 VersVG | `ohne_belehrung_nie_verfristet`, `kuendigungsfrist_unsymmetrisch_unzulaessig`, `kuendigung_fall_monoton`
+
 namespace AustrianLawLean.VersVG.Beendigung
 
 open AVG.Fristen

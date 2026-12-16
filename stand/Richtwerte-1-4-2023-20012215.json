@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20012215",
+  "normen": [
+    {
+      "kurz": "Richtwerte 1.4.2023",
+      "gesetzesnummer": "20012215",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40251861",
+      "hash": "sha256:dab53899b7000dcf626cd25c21dbf00900d412682229c3684f02449e571628e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ],
+      "notiz": "BGBl. II Nr. 81/2023, Art. 1; letzte im RIS kundgemachte Richtwerte"
+    }
+  ]
+}

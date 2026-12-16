@@ -1,0 +1,739 @@
+{
+  "gesetzesnummer": "20003395",
+  "normen": [
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40151372",
+      "hash": "sha256:a77b39ea702c53125692b23ed8a47902ee4d388f64a9427efcd8fb777392b820",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40151376",
+      "hash": "sha256:3a942454e3eb77997c4f90da91dfc65efa5a4656369f1f324b173f7c16d88a55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
+      ],
+      "notiz": "Abs 7 und 12 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40151377",
+      "hash": "sha256:76b39a83bc7e63773e841f5f0c0b09949f5ecac4fd04d08f7973db501a9a9669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Fristen.lean"
+      ],
+      "notiz": "Abs 1a, 2, 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40100140",
+      "hash": "sha256:2d61fce7631a1998c298451f41706be46937a5fbe7c38e9dfa01de80ab023aee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40151382",
+      "hash": "sha256:9ae943b944383781a5dd07a454d49188eb8935b560dff7a24a1686ae2769a483",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
+      ],
+      "notiz": "nur Abs 7 Satz 1 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40100145",
+      "hash": "sha256:005e81d22e92faf1e48becb00f25d2812b4d1c02b01a8d5cdee52fb206d2bc0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Fristen.lean"
+      ],
+      "notiz": "nur als inhaltsgleich mit § 15 Abs 1a erwähnt"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40126080",
+      "hash": "sha256:ace9161bce0f71aa8b926c8e116862f22ee2c377448906a8dcdf63230332a9f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "unmittelbare und mittelbare Diskriminierung (Abs 1 bis 4)"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40255852",
+      "hash": "sha256:07dd04063b5cf7cc48ca73de74e025f2bc230d2e5d4a94b133b5142a76e05915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ],
+      "notiz": "Rechte aus Karenz und Pflegefreistellung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40126081",
+      "hash": "sha256:063fae46491b5a490757f422eaee77a90c872bcbc0da9602bab13a65538f11bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "sexuelle Belästigung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40126082",
+      "hash": "sha256:c793d1c47dcb550c85ece3b6ee0f1147d79156a50ac50c76931b90602a0a2bdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ],
+      "notiz": "geschlechtsbezogene Belästigung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40151374",
+      "hash": "sha256:2cbcdc9b552045ae78065c18e4f53443222dddced6ebbfbe5ba1a7c8d453696e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40151394",
+      "hash": "sha256:2b4c20dba71a370b65d43437de1323c5a4faff3aa694f522a6c7405ac9d668cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40126086",
+      "hash": "sha256:fca7fe463ea6fb21c5d55377c6605bef5192555c9e3b0ee0f64cfd508cadd933",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40052900",
+      "hash": "sha256:b932a8ba15a5dd99c5e9067f299be33caf6a04abbd0c4e5ec8bf191df41af193",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40126087",
+      "hash": "sha256:21e16a314a23767a98d06c3ab0ead5490d9ab72fc379ef1c3ae35fe5242fa678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40151380",
+      "hash": "sha256:70c0f0a79ff196651f0f9c55ea7dbf95345bfbb445c5cb8eae6c91fd00b46a04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40151395",
+      "hash": "sha256:ffe8ce2d4b244bd4f627e44bfa34dc5dd8c8659cf32c2b768d58e477df0eee95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 gleichlautend mit § 10"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40168772",
+      "hash": "sha256:1c53a34f888d3e852e96ebc1a59c6d76aa4045335c8e79bd5f3603616f742579",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert; in Kraft seit 1. 1. 2016"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40151383",
+      "hash": "sha256:d7987c9f591592b6ebf8fd3e8ba3a5c11819dd9274ef1e42774c2d51563aa4db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert; seit 1. 8. 2013"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40126093",
+      "hash": "sha256:69163f35305e5a20c13b18f9642da4355fa1863bc9b16ccba77aca5acc1767d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert; seit 1. 3. 2011"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40126094",
+      "hash": "sha256:00ffb94c166a9c3579fd8e1fb38c53c2afea0fecff31cebf394e2d4182e5d082",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Ausnahme für ein Geschlecht (Verhältnismäßigkeit)"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40126095",
+      "hash": "sha256:c4d34a73a2925419de71ce2838f9fbad3fcc467e06662438bcfe5a9efbb7d2b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "Maßnahmen zur Förderung der Gleichstellung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40126096",
+      "hash": "sha256:0ca419f20a234139d73f2339d49369ac1630b5d8ea5b35816b409cdff1867967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Belästigung, Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40126097",
+      "hash": "sha256:51d5ceec39dd9d1ee81fa018ebb683e969389daa2cf9e8de00aff6e70a2395e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Inserieren von Wohnraum"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40151396",
+      "hash": "sha256:f1b4b940cd96ae0349312f2ad0d7e9839cfdb39ff502e725a63ce5775af2fef6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Ermahnung, Geldstrafe bis 360 Euro, Antrag; seit 1. 1. 2014"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40151385",
+      "hash": "sha256:e5da545651a097be3dd90b5878d827cb0ce1e40f634509dc934b19072d509dad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert; keine Klagefrist im Wortlaut"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40052941",
+      "hash": "sha256:5930be8fa6d2f55f5cdeb55b5a36d8293aeb80e11d694a6cbdd1a28dd119eaa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Begründungspflicht des Gerichts"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40151389",
+      "hash": "sha256:86c62134be2bfe12f66005d473d3b47a36fd41a66db778c4daec5a7740832db5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Klagsverband als Nebenintervenient"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GlBG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Praxisfaelle/GlBGAlter55.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Praxisfaelle/GlBGAlter55.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/GlBG/Verfassung.lean"
+      ],
+      "notiz": "1 Treffer: Rechtssatz RWZ0000227 des LG für ZRS Wien (Instanzgericht)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RS0124660 (500 Euro bei der Bewerbung, § 12 Abs 1 Z 2; Normenkette nennt auch § 35); Analogie, siehe Spannungen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RWZ0000227 des LG für ZRS Wien (36R45/22t; der Entscheidungstext hält die Ansprüche für nicht höchstpersönlich; spätere Entscheidungen 36R238/23a und 34R217/23y verneinen den GlBG-Anspruch); kein Höchstgericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RS0134383 (nachfolgendes abweichendes Gutachten kein Beweismittel iSd § 530 Abs 1 Z 7 ZPO); keine Zahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "3 Treffer: LVwG Vorarlberg LVwG-1-388/R4-2014 und LVwG Wien VGW-001/010/12949/2015 (Inserat „nur Inländer“, Ermahnung); Instanzgerichte, nicht bindend"
+    }
+  ]
+}

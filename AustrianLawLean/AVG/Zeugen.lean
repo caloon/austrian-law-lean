@@ -76,6 +76,8 @@ Abgefragt am 15. Dezember 2026, RIS Justiz, mit Text, erste 10 Treffer je Paragr
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 48, 49, 50, 51, 51a AVG (Zeugenverbote, Aussageverweigerung, Beteiligte, Belehrung, Videovernehmung), OGH RS0049731, RS0049773 | `zeugenverbot_gruende`, `personenstand_ohne_vermoegen`, `vermoegensnachteil_wertung_des_aufrufers`, `beteiligte_ohne_vermoegensnachteil`, `kosten_und_ordnungsstrafe`
+
 namespace AustrianLawLean.AVG.Zeugen
 
 open AustrianLawLean.Grundlagen.Wertung

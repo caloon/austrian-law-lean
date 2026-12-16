@@ -38,6 +38,8 @@ Arbeitsberechtigung fehlte.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4, 10 DLSG, § 5 ASVG | `fall_erfasst`, `fall_grenze_und_preis`, `fall_frist`, `fall_verputzen`
+
 namespace AustrianLawLean.Faelle.Dienstleistungsscheck
 
 open AustrianLawLean.Grundlagen

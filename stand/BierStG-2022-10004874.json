@@ -1,0 +1,328 @@
+{
+  "gesetzesnummer": "10004874",
+  "normen": [
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240559",
+      "hash": "sha256:04a28b14503d2f7982b60e1f762646a8fb00803cf3637a8c59d40224b6e2b5d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Steuergegenstand Bier"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40240560",
+      "hash": "sha256:b281c2880855b49c481374254f0d98a6ad7772148b758fdfcfa94a95efdb3c7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Begriff Bier (Position 2203, Mischungen)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40240562",
+      "hash": "sha256:c6530f9199239d8533b325eed975487c434e5383c017de6f6f54eb4c57832a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Steuersätze: 2 Euro je hl und Grad Plato, Staffel kleine unabhängige Brauereien, Erstattung"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240563",
+      "hash": "sha256:69d7ca30499d622dfc9ed45d70f87593a0863e8e8552892d78a3dd95cbfa9269",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Steuerbefreiungen"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40217531",
+      "hash": "sha256:5fd177c45ada5cdac5bb5523e2380285393a6d3715adbe913cefcaf94ed32c66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean",
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererstattung bei Aufnahme in Steuerlager, Antragsfrist (Abs 4)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40240564",
+      "hash": "sha256:6bfa3f942338ad227e19626ac82352040c23271a174b484816de016708808839",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Entstehen der Steuerschuld (gilt sinngemäß für Zwischenerzeugnisse)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40240565",
+      "hash": "sha256:25b6534892705f9aa61728680f7ba8096ed45bed83ddfd01156ecc68b9e734f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40240566",
+      "hash": "sha256:dfe1f095c813f7807ce7cf1b3020ee2d3a88b2a8d99d0016f7d5225c29461820",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Anmeldung, Selbstberechnung, Fälligkeit (25. des Folgemonats)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40217534",
+      "hash": "sha256:6e6972a9490e8fcd6ce8fd4eed2cec3fb22c5472cb3531fd97554894be984488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Herstellungsbetriebe"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40240589",
+      "hash": "sha256:3d23de26ae8bb407161e79ac40d710303d3f5bfa4881300b74d0cb7ac7199b69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/BierStG/Steuerschuld.lean",
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ],
+      "notiz": "Zwischenerzeugnisse: Steuergegenstand und Begriff"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40240590",
+      "hash": "sha256:87a31815e2b605b49c6e5cabe0c0d2ea384956ab2e96bc38be36330f1bf170cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Zwischenerzeugnissteuer 80 Euro je hl"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40240591",
+      "hash": "sha256:0276f0d4043b40dc9f3c2de3401daa874120b3ffc04bf443931bc0f64c16c243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ],
+      "notiz": "Herstellung von Zwischenerzeugnissen (Abs 1: kein § 7 Abs 1 Z 2, wenn Verbrauchsteuer der Bestandteile mindestens so hoch)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40240600",
+      "hash": "sha256:f1b41bf591c50c2bcbb3102732d15e58b20deec46c33af1d937f11341d1c601b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Schaumwein und Wein: Steuergegenstand und Begriffe"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40240601",
+      "hash": "sha256:65971ef57c2c5959a2c76369896020e8c9deca0ed443bef43e7d656ea13e142c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Schaumweinsteuer und Weinsteuer je 0 Euro je hl"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40240602",
+      "hash": "sha256:11ede3f1187643f5716e54e400cfef0704d86a932d038a4cf8af54b198de943f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ],
+      "notiz": "Herstellung und Lagerung, kleine Weinerzeuger (Abs 2, 3)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40240606",
+      "hash": "sha256:ca40dc92d536ea92cb23eb6520cdd5d80180677e4b49e16f7d3f6dcd0d2c941a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean",
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Inkrafttreten und Anwendung (Abs 7 und 8: Zwischenerzeugnisse, Schaumwein und Wein ab 1.1.2022; Weitergeltung § 45 SchaumwStG bis 12.2.2023)"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BierStG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG 1995 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ]
+    }
+  ]
+}
