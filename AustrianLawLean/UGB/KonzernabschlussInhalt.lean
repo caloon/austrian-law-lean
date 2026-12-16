@@ -58,7 +58,7 @@ Keine: Es gibt keine Rechtsprechung zu diesen Paragraphen.
 ## Befunde
 
 * **Verweisung des § 251 Abs 1 als Zahlenmenge (`verwiesen`):** Die verwiesenen Vorschriften sind § 193 Abs 3 und 4 zweiter Halbsatz, §§ 194 bis 211, §§ 223 bis 227, § 229 Abs 1 bis 3, §§ 231 bis 234 und §§ 237 bis 241. Das Modell unterscheidet beim § 193 nur die Absätze 3 und 4 (nicht den zweiten Halbsatz). § 235 und § 236 sind nicht verwiesen; die Ausschüttungssperre des § 235 gilt daher nicht für den Konzernabschluss (Aussage nur über die Verweisung, nicht über andere Rechtsgrundlagen).
-* **Das anzusetzende Eigenkapital (§ 254 Abs 1, `anzusetzendesEigenkapital`):** Satz 2 verlangt den beizulegenden Zeitwert, Satz 3 begrenzt ihn durch die Anschaffungskosten der Anteile, Satz 4 setzt den Buchwert an, wenn die Anschaffungskosten den Buchwert unterschreiten. Das Modell liest Satz 4 als Vorrang vor Satz 2 und 3: Liegen die Anschaffungskosten unter dem Buchwert, gilt der Buchwert; sonst der Zeitwert, höchstens die Anschaffungskosten. Liegt der Zeitwert unter dem Buchwert und sind die Anschaffungskosten nicht niedriger, bleibt es beim Zeitwert (Satz 2); Satz 4 sagt dazu nichts.
+* **Das anzusetzende Eigenkapital (§ 254 Abs 1, `anzusetzendesEigenkapital`):** Satz 2 verlangt den beizulegenden Zeitwert, Satz 3 begrenzt ihn durch die Anschaffungskosten der Anteile, Satz 4 setzt den Buchwert an, wenn die Anschaffungskosten den Buchwert unterschreiten. Das Modell liest Satz 4 als Vorrang vor Satz 2 und 3: Liegen die Anschaffungskosten unter dem Buchwert, gilt der Buchwert; sonst der Zeitwert, höchstens die Anschaffungskosten. Liegt der Zeitwert unter dem Buchwert und sind die Anschaffungskosten nicht niedriger, bleibt es beim Zeitwert (Satz 2); Satz 4 sagt dazu nichts. Eine zweite Lesart versteht Satz 4 nur als Anhebung der Obergrenze des Satzes 3 auf den Buchwert (`anzusetzendesEigenkapitalLesart2`): Dann bleibt der Zeitwert auch dann maßgeblich, wenn er unter dem Buchwert liegt. Der Wortlaut „so ist der Buchwert anzusetzen“ spricht für die erste, die Stellung nach der Obergrenze für die zweite Lesart; beide unterscheiden sich nur bei Anschaffungskosten und Zeitwert unter dem Buchwert (`konzern_eigenkapital_lesarten`).
 * **Stichtag und Zwischenabschluss (§ 252 Abs 2 Satz 2):** „um mehr als drei Monate vor oder nach dem Stichtag“ rechnet das Modell nach dem Stichtag vorwärts (`Datum.plusMonate`) und vor dem Stichtag mit der Rückrechnung aus `RechnungslegungFristen` (`fruehesterTag`, zwei Lesarten); dazwischen ist das Ergebnis `Regelungslage.offen`.
 * **Pflicht und Befugnis als `Regelungslage`:** Wo die Voraussetzung fehlt, sagt die Stelle nichts (`Regelungslage.nichtGeregelt`); nur wo der Text ausdrücklich ausnimmt (§ 251 Abs 1, Eigenart des Konzernabschlusses), steht `Regelungslage.ausgeschlossen`.
 
@@ -67,6 +67,7 @@ Keine: Es gibt keine Rechtsprechung zu diesen Paragraphen.
 ## Nicht modelliert
 
 * Die Einzelheiten der Zusammenfassung der Jahresabschlüsse (Zwischenergebnisse, Schuldenkonsolidierung): nicht Teil dieser Paragraphen.
+* § 251 Abs 1: „die für die Rechtsform und den Geschäftszweig der in den Konzernabschluß einbezogenen Unternehmen mit dem Sitz im Geltungsbereich dieses Gesetzes geltenden Vorschriften“ sind entsprechend anzuwenden, und zwar nur, wenn „in den folgenden Vorschriften nichts anderes bestimmt ist“: Welche Vorschriften das im Einzelfall sind, hängt von Rechtsform und Geschäftszweig ab und liegt außerhalb dieser Paragraphen; die Vorrangklausel gegenüber §§ 252 bis 254 ordnet der Aufrufer zu. `entsprechendAnzuwenden` bildet nur die ausdrücklich genannten Paragraphen ab.
 * Der Inhalt der Angaben im Konzernanhang (Begründung, Erläuterung, Darlegung des Einflusses): Das Modell sagt nur, ob und wann sie zu machen sind.
 
 @nicht-modelliert 10001702/p251/abs3: Der Konzernanhang und der Anhang des Jahresabschlusses des Mutterunternehmens dürfen zusammengefasst werden: bedingungslose Befugnis, es gibt keinen Tatbestand zu prüfen.
@@ -81,7 +82,7 @@ Für Definitionen ohne gültigen Werkzeugmutanten wurde je ein Mutant von Hand g
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 250 bis 254 UGB (Inhalt des Konzernabschlusses, Stichtag, Vollkonsolidierung, Kapitalkonsolidierung) | `konzern_inhalt_bestandteile`, `konzern_inhalt_verweis`, `konzern_inhalt_stichtag`, `konzern_inhalt_vollkonsolidierung`, `konzern_inhalt_kapitalkonsolidierung`, `konzern_eigenkapital_obergrenze`
+-- Modultabelle: §§ 250 bis 254 UGB (Inhalt des Konzernabschlusses, Stichtag, Vollkonsolidierung, Kapitalkonsolidierung) | `konzern_inhalt_bestandteile`, `konzern_inhalt_verweis`, `konzern_inhalt_stichtag`, `konzern_inhalt_vollkonsolidierung`, `konzern_inhalt_kapitalkonsolidierung`, `konzern_eigenkapital_exakt`, `konzern_eigenkapital_lesarten`, `konzern_eigenkapital_lesart2`
 
 
 namespace AustrianLawLean.UGB.KonzernabschlussInhalt
@@ -148,7 +149,7 @@ def verwiesen (paragraph absatz : Nat) : Bool :=
   (paragraph = 193 && (absatz = 3 || absatz = 4)) || (194 ≤ paragraph && paragraph ≤ 211) || (223 ≤ paragraph && paragraph ≤ 227) ||
     (paragraph = 229 && 1 ≤ absatz && absatz ≤ 3) || (231 ≤ paragraph && paragraph ≤ 234) || (237 ≤ paragraph && paragraph ≤ 241)
 
-/-- Abs 1: Die Vorschrift ist entsprechend anzuwenden, wenn sie zu den verwiesenen gehört und die Eigenart des Konzernabschlusses keine Abweichung bedingt; bedingt sie eine, ist die Anwendung ausgeschlossen. Für nicht verwiesene Vorschriften sagt die Stelle nichts.
+/-- Abs 1: Die Vorschrift ist entsprechend anzuwenden, wenn sie zu den verwiesenen gehört und die Eigenart des Konzernabschlusses keine Abweichung bedingt; bedingt sie eine, ist die Anwendung ausgeschlossen. Für nicht verwiesene Vorschriften sagt die Stelle nichts. Nicht abgebildet sind die Rechtsform- und Geschäftszweigvorschriften der einbezogenen Unternehmen und der Vorbehalt „in den folgenden Vorschriften nichts anderes bestimmt ist“ (siehe Kopf, Nicht modelliert).
     @key 10001702/p251/abs1 -/
 def entsprechendAnzuwenden (paragraph absatz : Nat) (eigenartBedingtAbweichung : Wertung) : Regelungslage :=
   if verwiesen paragraph absatz then (if eigenartBedingtAbweichung = .ja then .ausgeschlossen else wennDann (Wertung.nicht eigenartBedingtAbweichung)) else .nichtGeregelt
@@ -217,6 +218,11 @@ def wahlrechtAusuebbar (b : Bilanzierung) (_imJahresabschlussAusgeuebt : Bool) :
 /-- Abs 1 Satz 2 bis 4: Der Betrag des Eigenkapitals des Tochterunternehmens, der mit dem Wertansatz der Anteile verrechnet wird (in Cent): der beizulegende Zeitwert, jedoch höchstens die Anschaffungskosten der Anteile (Satz 3); unterschreiten die Anschaffungskosten den Buchwert des anteiligen Eigenkapitals, ist der Buchwert anzusetzen (Satz 4).
     @key 10001702/p254/abs1/satz2, 10001702/p254/abs1/satz3, 10001702/p254/abs1/satz4 -/
 def anzusetzendesEigenkapital (zeitwert anschaffungskosten buchwert : Nat) : Nat := if anschaffungskosten < buchwert then buchwert else min zeitwert anschaffungskosten
+
+/-- Abs 1 Satz 2 bis 4, zweite Lesart: Satz 4 hebt nur die Obergrenze des Satzes 3 auf den Buchwert an („so ist der Buchwert anzusetzen“ als Obergrenze); der Zeitwert bleibt maßgeblich, auch wenn er unter dem Buchwert liegt.
+    Beide Lesarten unterscheiden sich nur, wenn Anschaffungskosten und Zeitwert unter dem Buchwert liegen (`konzern_eigenkapital_lesarten`).
+    @key 10001702/p254/abs1/satz2, 10001702/p254/abs1/satz3, 10001702/p254/abs1/satz4 -/
+def anzusetzendesEigenkapitalLesart2 (zeitwert anschaffungskosten buchwert : Nat) : Nat := min zeitwert (max anschaffungskosten buchwert)
 
 /-- Abs 1 Satz 1 und Abs 3 Satz 1: Der Unterschiedsbetrag aus der Verrechnung: Wertansatz der Anteile minus anzusetzendes Eigenkapital; ein positiver Betrag steht auf der Aktivseite (Geschäftswert), ein negativer auf der Passivseite (Unterschiedsbetrag aus der Kapitalkonsolidierung).
     @key 10001702/p254/abs1/satz1, 10001702/p254/abs3/satz1 -/
@@ -322,10 +328,22 @@ theorem konzern_inhalt_kapitalkonsolidierung :
     zeitpunktZulaessig true .tochterGeworden = true ∧ zeitpunktZulaessig true .erwerb = false ∧ zeitpunktZulaessig true .ersteinbeziehung = false ∧
     zeitpunktAnzugeben = .besteht ∧ alsEigeneAnteile true = .besteht ∧ alsEigeneAnteile false = .nichtGeregelt := by decide
 
-/-- § 254 Abs 1 Satz 3: Das anzusetzende Eigenkapital übersteigt nie die Anschaffungskosten, es sei denn, der Buchwert (Satz 4) liegt darüber. -/
-theorem konzern_eigenkapital_obergrenze (z a b : Nat) : anzusetzendesEigenkapital z a b ≤ max a b := by
+/-- § 254 Abs 1 Satz 3 und 4, erste Lesart, exakt: Liegen die Anschaffungskosten unter dem Buchwert, gilt der Buchwert; sonst der Zeitwert, höchstens die Anschaffungskosten. -/
+theorem konzern_eigenkapital_exakt (z a b : Nat) :
+    (a < b → anzusetzendesEigenkapital z a b = b) ∧ (b ≤ a → anzusetzendesEigenkapital z a b = min z a) := by
   unfold anzusetzendesEigenkapital
+  constructor <;> intro h <;> simp [h] <;> omega
+
+/-- § 254 Abs 1, beide Lesarten: Sie unterscheiden sich genau dann, wenn Anschaffungskosten und Zeitwert unter dem Buchwert liegen; dann ergibt die erste den Buchwert, die zweite den Zeitwert. -/
+theorem konzern_eigenkapital_lesarten (z a b : Nat) :
+    anzusetzendesEigenkapital z a b ≠ anzusetzendesEigenkapitalLesart2 z a b ↔ a < b ∧ z < b := by
+  unfold anzusetzendesEigenkapital anzusetzendesEigenkapitalLesart2
   split <;> omega
+
+/-- § 254 Abs 1, zweite Lesart an Beispielen: Zeitwert 70, Anschaffungskosten 79, Buchwert 80 ergibt 70 (erste Lesart 80); Zeitwert 90 ergibt 80; Anschaffungskosten gleich Buchwert: Zeitwert 70 ergibt 70. -/
+theorem konzern_eigenkapital_lesart2 :
+    anzusetzendesEigenkapitalLesart2 70 79 80 = 70 ∧ anzusetzendesEigenkapitalLesart2 90 79 80 = 80 ∧ anzusetzendesEigenkapitalLesart2 70 80 80 = 70 ∧
+    anzusetzendesEigenkapitalLesart2 100 90 80 = 90 := by decide
 
 /-- § 254 Abs 3: Aktiv- und Passivposten schließen einander aus: Ein Unterschiedsbetrag ist höchstens einem der Posten zuzuordnen; liegt er auf der Aktivseite, ist er positiv. -/
 theorem konzern_posten_ausschluss (u : Int) :

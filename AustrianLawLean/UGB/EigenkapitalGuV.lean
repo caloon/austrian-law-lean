@@ -150,10 +150,10 @@ Keine. Die beiden Rechtssätze ergänzen den Wortlaut, ohne ihm zu widersprechen
 
 ## Befunde
 
-* **Verweis ins Leere in § 229 Abs 1 Satz 2:** Die Bestimmung nennt die Gründungsprivilegierung nach „§ 10b GmbHG“ und einen Betrag nach dessen Abs 4. Das RIS führt im GmbHG keinen solchen Paragraphen (siehe `AustrianLawLean/GmbHG/Gruendung.lean`). Das Modell setzt den Betrag als Eingabe (`gruendungsprivilegBetrag`) und prüft nicht, ob die Privilegierung rechtlich noch möglich ist.
+* **Unterbliebene Folgeänderung in § 229 Abs 1 Satz 2:** Die Bestimmung nennt die Gründungsprivilegierung nach „§ 10b GmbHG“ und einen Betrag nach dessen Abs 4. § 10b GmbHG ist zwar mit Ablauf des 31. Dezember 2023 außer Kraft getreten (§ 127 Abs 29 GmbHG), gilt aber nach § 127 Abs 30 GmbHG für Gesellschaften weiter, bei denen die Inanspruchnahme der Gründungsprivilegierung am 1. Jänner 2024 im Firmenbuch eingetragen ist. Der Verweis geht also nicht ins Leere; der Anwendungsbereich ist auf diese Altgesellschaften beschränkt, und § 229 wurde dabei nicht angepasst (Folgeänderung unterblieben). Für neue Gründungen läuft Satz 2 leer (siehe `AustrianLawLean/GmbHG/Gruendung.lean`). Das Modell setzt den Betrag als Eingabe (`gruendungsprivilegBetrag`); ob die Gesellschaft Altgesellschaft ist, entscheidet der Aufrufer (`inAnspruchGenommen`).
 * **Unterschiedsbetrag bei Anschaffungskosten unter dem Nennbetrag (`EigeneAnteile.unterschiedsbetrag`):** § 229 Abs 1a Satz 2 spricht nur von „Unterschiedsbetrag“ und „verrechnen“, nicht von der Richtung. Das Modell führt den Betrag vorzeichenbehaftet (`Int`); die Veräußerungsrechnung (`EigeneAnteile.veraeusserung`) verwendet nur den positiven Teil (`EigeneAnteile.verrechneterBetrag`).
 * **Posten der Gewinn- und Verlustrechnung als Rechnung:** `Gesamtkosten.zwischensumme` und `Umsatzkosten.zwischensumme` rechnen Z 9 beziehungsweise Z 8; `ergebnisVorSteuern` verbindet sie mit dem Finanzergebnis (Z 16 beziehungsweise Z 15). Dass beide Verfahren bei gleichen Gesamtkosten dasselbe betriebliche Ergebnis liefern, zeigt `eigenkapital_verfahren_gleich`.
-* **Ausschüttung nur als Verbot (`ausschuettungErgebnis`):** Ob eine Ausschüttung zulässig ist, regelt § 235 nicht abschließend; das Modell liefert deshalb nie `ja`.
+* **Ausschüttung nur als Verbot (`ausschuettungErgebnis`):** Ob eine Ausschüttung zulässig ist, regelt § 235 nicht abschließend; das Modell liefert deshalb nie `ja`. Die Obergrenze `bilanzgewinn` stammt nicht aus § 235, sondern ist der nach anderen Normen ausschüttbare Betrag, den der Aufrufer einsetzt; § 235 Abs 1 vermindert ihn nur um die gesperrten Gewinne aus Umgründungen mit beizulegendem Wert. Aus dem Wortlaut folgt nicht, dass Ausschüttungen aus freien Rücklagen ausgeschlossen wären; wer sie prüfen will, setzt sie in `bilanzgewinn` ein.
 
 **Annahmen:** Beträge in Cent. Die Größenklasse (`Rechnungslegung.Klasse`) liefert der Aufrufer; „wesentlich“ (§ 189a Z 10) ist eine Wertung des Aufrufers. Die Reihenfolge der Posten der Gewinn- und Verlustrechnung wird nicht geprüft (Abs 1 Satz 2 „in der angegebenen Reihenfolge“): das Modell rechnet die Posten.
 
@@ -177,7 +177,7 @@ Für Definitionen ohne gültigen Werkzeugmutanten wurde je ein Mutant von Hand g
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 229, 231, 232, 234, 235 UGB (Eigenkapital, Gewinn- und Verlustrechnung, Steuern, Ausschüttungssperre), OGH RS0129665, RS0133532 | `eigenkapital_eigene_anteile`, `eigenkapital_mindestzuweisung`, `eigenkapital_guv_beispiel`, `eigenkapital_verfahren_gleich`, `eigenkapital_aufloesung`, `eigenkapital_ausschuettung`
+-- Modultabelle: §§ 229, 231, 232, 234, 235 UGB (Eigenkapital, Gewinn- und Verlustrechnung, Steuern, Ausschüttungssperre), OGH RS0129665, RS0133532 | `eigenkapital_eigene_anteile`, `eigenkapital_mindestzuweisung`, `eigenkapital_mindestzuweisung_rechtsform`, `eigenkapital_guv_beispiel`, `eigenkapital_verfahren_gleich`, `eigenkapital_aufloesung`, `eigenkapital_ausschuettung`
 
 
 namespace AustrianLawLean.UGB.EigenkapitalGuV
@@ -208,7 +208,7 @@ def Nennkapital.stimmig (n : Nennkapital) : Bool := decide (n.einbezahlt ≤ n.e
 def Nennkapital.ausstehend (n : Nennkapital) : Nat := n.eingefordert - n.einbezahlt
 
 /-- Abs 1 Satz 2: Gesellschaften, die eine Gründungsprivilegierung nach § 10b GmbHG in Anspruch nehmen, haben zusätzlich den Betrag auszuweisen, den die Gesellschafter nach § 10b Abs 4 GmbHG nicht zu leisten
-    verpflichtet sind. Das RIS führt keinen § 10b GmbHG mehr (siehe Befunde): Die Gründungsprivilegierung gibt es nicht mehr, der Tatbestand tritt für neue Gründungen nicht ein.
+    verpflichtet sind. § 10b GmbHG gilt nur noch für Altgesellschaften weiter (§ 127 Abs 29 und 30 GmbHG, siehe Befunde): Für neue Gründungen tritt der Tatbestand nicht ein, `inAnspruchGenommen` ist dann `false`.
     @key 10001702/p229/abs1/satz2 -/
 def gruendungsprivilegBetrag (inAnspruchGenommen : Bool) (nichtZuLeisten : Nat) : Option Nat := if inAnspruchGenommen then some nichtZuLeisten else none
 
@@ -302,10 +302,16 @@ def gebundenerGesamtbetrag (zufluesse : List (Zufluss × Nat)) : Nat :=
   (zufluesse.filter (fun z => gebundeneKapitalruecklage z.1 = .besteht)).foldl (fun s z => s + z.2) 0
 
 /-- Abs 6: Die Mindestzuweisung zur gesetzlichen Rücklage in Cent: mindestens der zwanzigste Teil (aufgerundet) des um einen Verlustvortrag geminderten Jahresüberschusses, bis die gebundenen Rücklagen
-    insgesamt den zehnten Teil des Nennkapitals oder den in der Satzung bestimmten höheren Teil (in Promille) erreicht haben. Ein negativer Jahresüberschuss (nach Verlustvortrag) ergibt 0.
-    @key 10001702/p229/abs6 -/
-def mindestzuweisung (jahresueberschuss : Int) (verlustvortrag gebundeneRuecklagen nennkapital satzungPromille : Nat) : Nat :=
+    insgesamt den zehnten Teil des Nennkapitals oder den in der Satzung bestimmten höheren Teil (in Promille) erreicht haben. Ein negativer Jahresüberschuss (nach Verlustvortrag) ergibt 0. Die Bindung an Rechtsform und Größe (Abs 4) leistet `mindestzuweisung`.
+    -/
+def mindestzuweisungBetrag (jahresueberschuss : Int) (verlustvortrag gebundeneRuecklagen nennkapital satzungPromille : Nat) : Nat :=
   min (((jahresueberschuss - verlustvortrag).toNat + 19) / 20) ((nennkapital * max 100 satzungPromille + 999) / 1000 - gebundeneRuecklagen)
+
+/-- Abs 6 mit Abs 4: Abs 6 gilt nur für Gesellschaften, für die Abs 4 die Pflicht zu gebundenen Rücklagen anordnet (Aktiengesellschaft, große GmbH, `gebundeneRuecklagenPflicht = besteht`). Für alle anderen
+    Gesellschaften sagt das Gesetz nichts (`none`); `some 0` heißt dagegen: Die Pflicht besteht, eine Zuweisung ist aber nicht erforderlich.
+    @key 10001702/p229/abs6 -/
+def mindestzuweisung (r : Rechtsform) (k : Klasse) (jahresueberschuss : Int) (verlustvortrag gebundeneRuecklagen nennkapital satzungPromille : Nat) : Option Nat :=
+  if gebundeneRuecklagenPflicht r k = .besteht then some (mindestzuweisungBetrag jahresueberschuss verlustvortrag gebundeneRuecklagen nennkapital satzungPromille) else none
 
 /-- Abs 7 Satz 1: Die gebundenen Rücklagen dürfen nur zum Ausgleich eines ansonsten auszuweisenden Bilanzverlustes aufgelöst werden: Gibt es keinen solchen Bilanzverlust, ist die Auflösung unzulässig (`nein`);
     gibt es ihn, folgt aus dem Satz allein nichts (`offen`).
@@ -556,7 +562,8 @@ def gesperrterRestbetrag (urspruenglich abbau : Nat) (_kapitalruecklageAufgeloes
 def latenteSteuernGedeckt (aktivierterBetrag : Nat) (aufloesbareRuecklagenNachAusschuettung : Int) (gewinnvortrag verlustvortrag : Nat) : Bool :=
   decide ((aktivierterBetrag : Int) ≤ aufloesbareRuecklagenNachAusschuettung + gewinnvortrag - verlustvortrag)
 
-/-- Die Lage vor einer Ausschüttung, in Cent. -/
+/-- Die Lage vor einer Ausschüttung, in Cent. `bilanzgewinn` ist der Betrag, der nach den Normen außerhalb von § 235 überhaupt ausgeschüttet werden könnte; diese Grenze setzt der Aufrufer ein, § 235 selbst enthält
+    sie nicht. -/
 structure Ausschuettungslage where
   bilanzgewinn : Nat
   gesperrt : Nat
@@ -567,7 +574,8 @@ structure Ausschuettungslage where
   verlustvortrag : Nat
   deriving DecidableEq, Repr
 
-/-- Ob die Ausschüttung nach § 235 zulässig ist: Übersteigt sie den nicht gesperrten Bilanzgewinn oder ist Abs 2 verletzt, ist sie unzulässig (`nein`). Sonst `offen`: Aus § 235 darf kein Umkehrschluss gezogen
+/-- Ob die Ausschüttung nach § 235 zulässig ist: Übersteigt sie den um den gesperrten Betrag (Abs 1) verminderten Betrag, der nach anderen Normen ausschüttbar ist (Eingabe `bilanzgewinn`, nicht aus § 235 abgeleitet),
+    oder ist Abs 2 verletzt, ist sie unzulässig (`nein`). Die Sperre nach Abs 1 betrifft nur Gewinne aus Umgründungen mit beizulegendem Wert; Ausschüttungen aus anderen Quellen schließt § 235 nicht aus. Sonst `offen`: Aus § 235 darf kein Umkehrschluss gezogen
     werden, dass alle nach dieser Bestimmung nicht untersagten Ausschüttungen zulässig wären (RS0133532).
     @key 10001702/p235/abs1/satz1, 10001702/p235/abs2 -/
 def ausschuettungErgebnis (l : Ausschuettungslage) : Wertung :=
@@ -621,10 +629,15 @@ theorem eigenkapital_gewinnruecklage_und_pflicht :
 /-- § 229 Abs 6 beidseitig: Jahresüberschuss 1 000, Verlustvortrag 0: ein Zwanzigstel ist 50; Verlustvortrag 100: 45; Jahresüberschuss 1 001: aufgerundet 51; Nennkapital 10 000: Grenze 1 000 (zehn Prozent);
     bei gebundenen Rücklagen 980 nur noch 20; bei 1 000 und mehr nichts mehr; höhere Satzungsgrenze 200 Promille: Grenze 2 000; eine Satzungsgrenze unter zehn Prozent gilt nicht; Fehlbetrag: 0. -/
 theorem eigenkapital_mindestzuweisung :
-    mindestzuweisung 1000 0 0 10000 100 = 50 ∧ mindestzuweisung 1000 100 0 10000 100 = 45 ∧ mindestzuweisung 1001 0 0 10000 100 = 51 ∧
-    mindestzuweisung 1000 0 980 10000 100 = 20 ∧ mindestzuweisung 1000 0 1000 10000 100 = 0 ∧ mindestzuweisung 1000 0 1200 10000 100 = 0 ∧
-    mindestzuweisung 1000 0 1000 10000 200 = 50 ∧ mindestzuweisung 1000 0 0 10000 50 = 50 ∧ mindestzuweisung 1000 0 990 10000 50 = 10 ∧
-    mindestzuweisung (-50) 0 0 10000 100 = 0 ∧ mindestzuweisung 100 100 0 10000 100 = 0 ∧ mindestzuweisung 0 0 0 10000 100 = 0 := by decide
+    mindestzuweisungBetrag 1000 0 0 10000 100 = 50 ∧ mindestzuweisungBetrag 1000 100 0 10000 100 = 45 ∧ mindestzuweisungBetrag 1001 0 0 10000 100 = 51 ∧
+    mindestzuweisungBetrag 1000 0 980 10000 100 = 20 ∧ mindestzuweisungBetrag 1000 0 1000 10000 100 = 0 ∧ mindestzuweisungBetrag 1000 0 1200 10000 100 = 0 ∧
+    mindestzuweisungBetrag 1000 0 1000 10000 200 = 50 ∧ mindestzuweisungBetrag 1000 0 0 10000 50 = 50 ∧ mindestzuweisungBetrag 1000 0 990 10000 50 = 10 ∧
+    mindestzuweisungBetrag (-50) 0 0 10000 100 = 0 ∧ mindestzuweisungBetrag 100 100 0 10000 100 = 0 ∧ mindestzuweisungBetrag 0 0 0 10000 100 = 0 := by decide
+
+/-- § 229 Abs 6 mit Abs 4: Die Mindestzuweisung gibt es nur für Aktiengesellschaften und große GmbH; für kleine und mittlere GmbH und andere Rechtsformen ist nichts geregelt. -/
+theorem eigenkapital_mindestzuweisung_rechtsform :
+    mindestzuweisung .ag .kleinst 1000 0 0 10000 100 = some 50 ∧ mindestzuweisung .gmbh .gross 1000 0 0 10000 100 = some 50 ∧ mindestzuweisung .gmbh .gross (-50) 0 0 10000 100 = some 0 ∧
+    mindestzuweisung .gmbh .mittel 1000 0 0 10000 100 = none ∧ mindestzuweisung .gmbh .klein 1000 0 0 10000 100 = none ∧ mindestzuweisung .andere .gross 1000 0 0 10000 100 = none := by decide
 
 /-- § 229 Abs 7: Nur bei einem sonst auszuweisenden Bilanzverlust darf aufgelöst werden; Höchstbetrag ist der Verlust, höchstens die Rücklage. -/
 theorem eigenkapital_aufloesung :
@@ -735,7 +748,7 @@ theorem eigenkapital_steuerertraege_monoton (k : Klasse) (v : Bool) (w w' : Wert
 
 /-- § 229 Abs 6: Die Obergrenze der gebundenen Rücklagen (zehn Prozent des Nennkapitals) wird erreicht, nicht nur angenähert: Ein Rest unter einem Tausendstel zählt als ganzer Cent (Aufrunden, „bis … erreicht haben“). Nennkapital 1 Cent bei Satzungsgrenze 1001 Promille ergibt eine Grenze von 2 Cent, nicht von 1. -/
 theorem eigenkapital_mindestzuweisung_aufrunden :
-    mindestzuweisung 100000 0 0 1 1001 = 2 ∧ mindestzuweisung 100000 0 0 1 1000 = 1 ∧ mindestzuweisung 100000 0 1 1 1001 = 1 := by decide
+    mindestzuweisungBetrag 100000 0 0 1 1001 = 2 ∧ mindestzuweisungBetrag 100000 0 0 1 1000 = 1 ∧ mindestzuweisungBetrag 100000 0 1 1 1001 = 1 := by decide
 
 /-- § 235 Abs 2: Schon bei einem aktivierten Betrag von einem Cent gilt die Grenze: nicht gedeckt, wenn die Rücklagen fehlen. -/
 theorem eigenkapital_ausschuettung_kleinster_betrag :

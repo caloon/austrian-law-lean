@@ -109,7 +109,7 @@ Keine: Es gibt keine Rechtsprechung zu diesen Paragraphen.
 
 * **Gruppen statt einzelner Angaben (`gruppe`, `pflicht`):** Die §§ 237 bis 241 sind eine lange Liste von Angaben; was jeweils verlangt wird, hängt allein an der Gruppe, für die der Satz 1 des Absatzes gilt (alle, mittelgroße und große, nur große, Aktiengesellschaften mittelgroß und groß). Das Modell sagt deshalb nur, ob eine Angabe zu machen ist, nicht, was sie enthält (siehe Nicht modelliert). Wo die Gruppe nicht zutrifft, ist das Ergebnis `Regelungslage.nichtGeregelt`, nie „verboten“.
 * **§ 237 Abs 2 und § 238 Abs 1 Z 11:** Kleine Aktiengesellschaften haben zusätzlich die Angabe nach § 238 Abs 1 Z 11 zu machen; `pflicht` setzt das für `Angabe.ereignisseNachStichtag` und `Rechtsform.ag` ein (auch für Kleinstgesellschaften, weil sie als klein gelten).
-* **Zwei Lesarten der „folgenden fünf Jahre“ (§ 238 Abs 1 Z 14, `fuenfJahresSumme`):** Der Wortlaut „der Betrag der Verpflichtungen des folgenden Geschäftsjahrs und der Gesamtbetrag der folgenden fünf Jahre“ lässt offen, ob das folgende Geschäftsjahr zu den fünf Jahren zählt (Jahre 1 bis 5) oder die fünf Jahre danach gemeint sind (Jahre 2 bis 6). Das Modell führt beide (`anhang_fuenf_jahressumme`).
+* **Zwei Lesarten der „folgenden fünf Jahre“ (§ 238 Abs 1 Z 14, `fuenfJahresSummen`):** Der Wortlaut „der Betrag der Verpflichtungen des folgenden Geschäftsjahrs und der Gesamtbetrag der folgenden fünf Jahre“ lässt offen, ob das folgende Geschäftsjahr zu den fünf Jahren zählt (Jahre 1 bis 5) oder die fünf Jahre danach gemeint sind (Jahre 2 bis 6). Das Modell führt beide (`anhang_fuenf_jahressumme`).
 * **Zusammenspiel mit § 242:** `beteiligungsangabenUnterbleiben` und `eigenkapitalErgebnisUnterbleiben` bilden die beiden Sätze des Abs 2; das Modell sagt nur, ob die Angabe unterbleiben kann, und nicht, ob der Hinweis im Anhang erwähnt wurde (`@nicht-modelliert`, siehe unten).
 * **Duplizierter Schlüssel in § 242 Abs 2:** Der Absatz hat zwei Sätze mit dem Schlüssel `10001702/p242/abs2/satz1` (der zweite Satz beginnt „Die Angabe des Eigenkapitals …“). Beide stehen unter dem Schlüssel des Absatzes (`10001702/p242/abs2`).
 
@@ -122,7 +122,7 @@ Keine: Es gibt keine Rechtsprechung zu diesen Paragraphen.
 
 ## Mutationstest
 
-Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen (`umsatzAufgliederungErforderlich`, `beteiligungsangabenUnterbleiben`), sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. `anhang_erlaeuterung` und `anhang_durchreichen` brechen keinen Werkzeugmutanten, weil sie Definitionen ohne gültigen Werkzeugmutanten prüfen (die Handmutanten unten brechen sie); `anhang_monoton` ist eine Aussage für alle Eingaben.
+Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen (`umsatzAufgliederungErforderlich`, `beteiligungsangabenUnterbleiben`), sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Das Werkzeug bricht `anhang_erlaeuterung` und `anhang_durchreichen` mit keinem Mutanten, weil die geprüften Definitionen (`zusatzangabenEntfallen`, `reihenfolgeBilanzposten`, `erlaeuterungGenuegt`, `gesondertAnzugeben`) keinen gültigen Werkzeugmutanten haben; die Handmutanten unten brechen beide Sätze (`anhang_erlaeuterung`: `zusatzangabenEntfallen`, `reihenfolgeBilanzposten`; `anhang_durchreichen`: `erlaeuterungGenuegt`, `gesondertAnzugeben`); `anhang_monoton` ist eine Aussage für alle Eingaben.
 
 Für Definitionen ohne gültigen Werkzeugmutanten wurde je ein Mutant von Hand gebildet und geprüft, dass ein Satz bricht: `zusatzangabenEntfallen` (ohne die Prüfung der Größenklasse), `erlaeuterungGenuegt` (immer `Wertung.ja`; dafür `anhang_durchreichen`), `reihenfolgeBilanzposten` (immer `true`), `gesondertAnzugeben` (um die umgewandelten Bezüge erhöht), `anzugebendeMitglieder` (Filter nach „ausgeschieden“ statt „tätig“), `beziehungenEinzelheitenUnterbleiben` (Wertung verneint).
 
@@ -216,16 +216,17 @@ def reihenfolgeBilanzposten (angegebenePosten : List Posten) : Bool := aufsteige
 def verbindlichkeitenMehrAlsFuenfJahre (stichtag : Datum) (verbindlichkeiten : List (Datum × Nat)) : Nat := (aufteilung 5 stichtag verbindlichkeiten).2
 
 /-- § 238 Abs 1 Z 14: Die Verpflichtungen aus nicht bilanzierten Sachanlagen: der Betrag des folgenden Geschäftsjahrs und der Gesamtbetrag „der folgenden fünf Jahre“. Der Wortlaut lässt zwei Lesarten zu: die fünf Jahre
-    einschließlich des folgenden Geschäftsjahrs (Jahre 1 bis 5) oder die fünf Jahre danach (Jahre 2 bis 6).
+    einschließlich des folgenden Geschäftsjahrs (Jahre 1 bis 5) oder die fünf Jahre danach (Jahre 2 bis 6). Das Ergebnis ist das Paar der beiden Summen (erste Lesart, zweite Lesart); welche gilt, entscheidet der Aufrufer.
     @key 10001702/p238/abs1/z14 -/
-def fuenfJahresSumme (einschliesslichFolgejahr : Bool) (jahresbetraege : List Nat) : Nat :=
-  ((if einschliesslichFolgejahr then jahresbetraege else jahresbetraege.drop 1).take 5).foldl (· + ·) 0
+def fuenfJahresSummen (jahresbetraege : List Nat) : Nat × Nat :=
+  ((jahresbetraege.take 5).foldl (· + ·) 0, ((jahresbetraege.drop 1).take 5).foldl (· + ·) 0)
 
 /-- § 238 Abs 1 Z 12 mit Satz 3 und Abs 3: Die Angabe über Geschäfte mit nahe stehenden Unternehmen und Personen ist zu machen, wenn die Geschäfte wesentlich und marktunüblich sind; Geschäfte zwischen verbundenen Unternehmen sind
     ausgenommen, wenn die beteiligten Tochterunternehmen in hundertprozentigem Anteilsbesitz stehen. Mittelgroße Gesellschaften dürfen sich auf Geschäfte mit Gesellschaftern, Beteiligungsunternehmen und Organmitgliedern beschränken (`mittelgrosseBeschraenkung`).
     @key 10001702/p238/abs1/z12/satz1, 10001702/p238/abs1/z12/satz2, 10001702/p238/abs1/z12/satz3, 10001702/p238/abs3 -/
 def nahestehendeAngabe (k : Klasse) (wesentlich marktunueblich : Wertung) (hundertProzentTochter : Bool) : Regelungslage :=
-  if hundertProzentTochter then .ausgeschlossen else pflichtNichtKlein k (Wertung.und wesentlich marktunueblich)
+  if nichtKlein k = false then .nichtGeregelt
+  else if hundertProzentTochter then .ausgeschlossen else pflichtNichtKlein k (Wertung.und wesentlich marktunueblich)
 
 /-- § 238 Abs 3: Ob die Beschränkung der Angaben nach Abs 1 Z 12 zulässig ist: bei mittelgroßen Gesellschaften ja; für andere Klassen sagt die Stelle nichts.
     @key 10001702/p238/abs3 -/
@@ -237,9 +238,10 @@ def abschlusspruefungUnterbleibt (inKonzernabschlussEinbezogen informationEnthal
   if inKonzernabschlussEinbezogen && informationEnthalten then .besteht else .nichtGeregelt
 
 /-- § 238 Abs 2 Satz 1: Verträge über den Erwerb oder die Veräußerung von Waren gelten als derivative Finanzinstrumente, wenn jede Vertragspartei zur Abgeltung in bar oder durch ein anderes Finanzinstrument berechtigt ist, es sei denn, die
-    Absicherung eigenen Bedarfs besteht von Anfang an und nach wie vor und der Vertrag gilt mit der Lieferung als erfüllt.
+    Absicherung eigenen Bedarfs besteht von Anfang an und nach wie vor und der Vertrag gilt mit der Lieferung als erfüllt. `false` heißt nur: Der Vertrag gilt nicht kraft dieser Fiktion als Derivat; ob er es aus
+    anderem Grund ist, sagt die Bestimmung nicht.
     @key 10001702/p238/abs2/satz1 -/
-def warenvertragAlsDerivat (beideBarAbgeltungBerechtigt eigenbedarfVonAnfangUndNochImmer vertragMitLieferungErfuellt : Bool) : Bool :=
+def giltAlsDerivatKraftAbs2 (beideBarAbgeltungBerechtigt eigenbedarfVonAnfangUndNochImmer vertragMitLieferungErfuellt : Bool) : Bool :=
   beideBarAbgeltungBerechtigt && !(eigenbedarfVonAnfangUndNochImmer && vertragMitLieferungErfuellt)
 
 /-! ## § 239 -/
@@ -336,17 +338,16 @@ theorem anhang_fuenf_jahre :
 
 /-- § 238 Abs 1 Z 14: Die beiden Lesarten der „folgenden fünf Jahre“ unterscheiden sich: Jahre 1 bis 5 (110 = 1+2+3+4+100 ... hier 15) gegen Jahre 2 bis 6 (20); weniger als fünf Jahre werden nur teilweise gezählt. -/
 theorem anhang_fuenf_jahressumme :
-    fuenfJahresSumme true [1, 2, 3, 4, 5, 6] = 15 ∧ fuenfJahresSumme false [1, 2, 3, 4, 5, 6] = 20 ∧
-    fuenfJahresSumme true [1, 2, 3] = 6 ∧ fuenfJahresSumme false [1, 2, 3] = 5 ∧ fuenfJahresSumme false [] = 0 ∧ fuenfJahresSumme true [7] = 7 ∧ fuenfJahresSumme false [7] = 0 := by decide
+    fuenfJahresSummen [1, 2, 3, 4, 5, 6] = (15, 20) ∧ fuenfJahresSummen [1, 2, 3] = (6, 5) ∧ fuenfJahresSummen [] = (0, 0) ∧ fuenfJahresSummen [7] = (7, 0) ∧ fuenfJahresSummen [1, 2, 3, 4, 5, 6, 7, 8] = (15, 20) := by decide
 
 /-- § 238 Abs 1 Z 12, Abs 3: Geschäfte mit nahe stehenden Unternehmen sind nur bei Wesentlichkeit und Marktunüblichkeit anzugeben; Geschäfte zwischen hundertprozentig gehaltenen Tochterunternehmen sind ausgenommen; die Beschränkung des Abs 3 gilt nur für mittelgroße. -/
 theorem anhang_nahestehende :
     nahestehendeAngabe .mittel .ja .ja false = .besteht ∧ nahestehendeAngabe .gross .ja .nein false = .nichtGeregelt ∧ nahestehendeAngabe .gross .nein .ja false = .nichtGeregelt ∧
-    nahestehendeAngabe .gross .ja .ja true = .ausgeschlossen ∧ nahestehendeAngabe .klein .ja .ja false = .nichtGeregelt ∧ nahestehendeAngabe .gross .ja .offen false = .offen ∧
+    nahestehendeAngabe .gross .ja .ja true = .ausgeschlossen ∧ nahestehendeAngabe .klein .ja .ja true = .nichtGeregelt ∧ nahestehendeAngabe .kleinst .ja .ja true = .nichtGeregelt ∧ nahestehendeAngabe .klein .ja .ja false = .nichtGeregelt ∧ nahestehendeAngabe .gross .ja .offen false = .offen ∧
     mittelgrosseBeschraenkung .mittel = .besteht ∧ mittelgrosseBeschraenkung .gross = .nichtGeregelt ∧ mittelgrosseBeschraenkung .klein = .nichtGeregelt ∧
     abschlusspruefungUnterbleibt true true = .besteht ∧ abschlusspruefungUnterbleibt true false = .nichtGeregelt ∧ abschlusspruefungUnterbleibt false true = .nichtGeregelt ∧
-    warenvertragAlsDerivat true false false = true ∧ warenvertragAlsDerivat true true true = false ∧ warenvertragAlsDerivat true true false = true ∧
-    warenvertragAlsDerivat true false true = true ∧ warenvertragAlsDerivat false false false = false := by decide
+    giltAlsDerivatKraftAbs2 true false false = true ∧ giltAlsDerivatKraftAbs2 true true true = false ∧ giltAlsDerivatKraftAbs2 true true false = true ∧
+    giltAlsDerivatKraftAbs2 true false true = true ∧ giltAlsDerivatKraftAbs2 false false false = false := by decide
 
 /-- § 239: Gesamtbezüge enthalten die umgewandelten, nicht die von verbundenen Unternehmen (diese werden gesondert angegeben); Schätzwert der Optionen nur bei Kapitalmarktgesellschaften; ausgeschiedene Mitglieder, die im Geschäftsjahr tätig waren, stehen in der Angabe, nicht tätige nicht. -/
 theorem anhang_organe :

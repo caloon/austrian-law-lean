@@ -3,7 +3,7 @@
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. GmbHG § 3 (`NOR12038606`), § 4
 (`NOR40208405`), § 6 (`NOR40258368`), § 6a (`NOR40098230`), § 9a (`NOR40258369`), § 10
-(`NOR40258370`).
+(`NOR40258370`); § 127 (`NOR40275547`).
 
 Zitate:
 * **§ 3 Abs 1 GmbHG:** „Die Eintragung einer Gesellschaft mit beschränkter Haftung in das Firmenbuch
@@ -50,8 +50,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Aktuelle Beträge, im RIS geprüft:** Mindeststammkapital 10 000 Euro, Mindeststammeinlage 70 Euro
 (§ 6 Abs 1), Mindesteinzahlung ein Viertel je Einlage und insgesamt 5 000 Euro (§ 10 Abs 1; das
 Stammkapital von 35 000 Euro mit Einzahlung von 17 500 Euro gibt es seit der GmbH-Novelle 2024 nicht
-mehr). Eine **Gründungsprivilegierung** (frühere §§ 10b, 10c GmbHG) gibt es nicht mehr: Die
-RIS-Liste der geltenden Bestimmungen enthält nach § 10a keinen § 10b mehr. Die vereinfachte Gründung
+mehr). Eine **Gründungsprivilegierung** (§ 10b GmbHG) gibt es für neue Gründungen nicht mehr: Die
+RIS-Liste der geltenden Bestimmungen enthält nach § 10a keinen § 10b mehr, denn nach § 127 Abs 29
+GmbHG ist „§ 10b samt Überschrift“ mit Ablauf des 31. Dezember 2023 außer Kraft getreten. Für
+Altgesellschaften gilt er aber weiter: „Auf Gesellschaften, bei denen die Inanspruchnahme der
+Gründungsprivilegierung am 1. Jänner 2024 im Firmenbuch eingetragen ist, ist § 10b mit der Maßgabe
+weiter anzuwenden“, dass es zu keiner Beendigung durch Zeitablauf kommt (§ 127 Abs 30 GmbHG,
+`NOR40275547`). Die vereinfachte Gründung
 des § 9a gilt nur für eine natürliche Person als einzigen Gesellschafter und Geschäftsführer.
 
 ## Rechtsprechung
