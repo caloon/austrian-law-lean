@@ -1,0 +1,490 @@
+{
+ "paket": "UGB-4",
+ "basis": "20e7af23304d",
+ "normen": [
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "180",
+   "dokumentnummer": "NOR40069920",
+   "hash": "sha256:d11d4e445eb38469ebb516b655f94eb83a47667e748fcb3f333b1e2c513bfc87",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftEinlageGewinn.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "181",
+   "dokumentnummer": "NOR12021906",
+   "hash": "sha256:a0ba1a6d7b4e6256ced820d4e69563d0b6d4add8e3db95b79c5e200a46432fad",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftEinlageGewinn.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "182",
+   "dokumentnummer": "NOR12021907",
+   "hash": "sha256:cb6a0dd38dac54d3bf00a7790adc92e0260dae366d072478a1a869bab8e346f6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftEinlageGewinn.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "183",
+   "dokumentnummer": "NOR40069921",
+   "hash": "sha256:977975bf7ee9bd5b2546fb7ea805b555fb500d52a7113a618663375032e29c82",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftEinlageGewinn.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "184",
+   "dokumentnummer": "NOR40233276",
+   "hash": "sha256:d20aa10c1e3a2e03ba92ce4552307be5eead248a8bf14dab13959e40fac1866f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "185",
+   "dokumentnummer": "NOR40181515",
+   "hash": "sha256:ba5e99eeced458e84f944d56b28b0672f8f76e5456a10de92ea409e7604542ef",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "186",
+   "dokumentnummer": "NOR40181516",
+   "hash": "sha256:d8e25ab0ed63dc75a41c22c285041960078e4d9e1fc85e8e71529340c092f4bd",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "187",
+   "dokumentnummer": "NOR40181517",
+   "hash": "sha256:836598a8c9370799545d4fde453b75b50ddcaa336b76b646121edbbc01ac6480",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "188",
+   "dokumentnummer": "NOR40181518",
+   "hash": "sha256:1b827592fca8e9872aee33a554a177a72c4229c1d7739eaa7d9ffcf1e101ad4f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "189a",
+   "dokumentnummer": "NOR40275555",
+   "hash": "sha256:d72619c1f302f5763be1d0dd16090791e3c4f9b0c120b6bcb3d317c0a5a0226e",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/RechnungslegungBegriffe.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "190",
+   "dokumentnummer": "NOR40279622",
+   "hash": "sha256:c6ae10b53019e31e68a706381c750492e97913f4c46290c6b9b3d82eb997fdf6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuchfuehrungInventar.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "191",
+   "dokumentnummer": "NOR40069928",
+   "hash": "sha256:ac116d498b2b2c8827497e222d65df07771cd8d56ceab6830682d029505d757c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuchfuehrungInventar.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "192",
+   "dokumentnummer": "NOR40069929",
+   "hash": "sha256:be4ad36aff27d5eb29713a7948a4978c587702bf1afb44602ffd67e456044322",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuchfuehrungInventar.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "193",
+   "dokumentnummer": "NOR40069930",
+   "hash": "sha256:9c0bf1f7d16af0da0a359edde647cc8e0cd04266cbf565592b8b5cf34f48d0ee",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Jahresabschluss.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "194",
+   "dokumentnummer": "NOR40275556",
+   "hash": "sha256:715131a485ac6a9ee6dd216ee4ef1c8109c5ee0d3f81edb4481821a4f6745c53",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Jahresabschluss.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "195",
+   "dokumentnummer": "NOR40069932",
+   "hash": "sha256:a49250c91ac6650b831e2d170dbb70d5284c8aab5c1632f3384aaf70ceb088e7",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Jahresabschluss.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "196",
+   "dokumentnummer": "NOR12021921",
+   "hash": "sha256:fb5a7f2dad59b9d3a385068f8e2da36e303d5ef0cd6786025153fcf36d87b1b4",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Jahresabschluss.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "196a",
+   "dokumentnummer": "NOR40214160",
+   "hash": "sha256:4df025cbafeabe3121a356ff4e2df7a4465869e52595db99d759f3a344a4e621",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/Jahresabschluss.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "197",
+   "dokumentnummer": "NOR12021922",
+   "hash": "sha256:f6eb5f0b79ec9cc74cc5617387bb783f6621c601a59484ea3126b014f0752f3a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "198",
+   "dokumentnummer": "NOR40258759",
+   "hash": "sha256:951caa5dba9d7650c9ca52f288f605e714dd6f85259d64af3f931bed74338244",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "199",
+   "dokumentnummer": "NOR12038623",
+   "hash": "sha256:109385d66043d5685831d0122b338c48a31b6d27304f21fe512806a0aba1f1d0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "200",
+   "dokumentnummer": "NOR12021924",
+   "hash": "sha256:4b4dc2d5eb843ca32d39c56099397d8e0b350135ad70d9ec2e8fe8d084f86148",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "203",
+   "dokumentnummer": "NOR40167596",
+   "hash": "sha256:7725db56f87a68a62c0e1b4bd6d51820b5df527ffa2fad324f8e6c63b442975a",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AnlagevermoegenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "204",
+   "dokumentnummer": "NOR40214161",
+   "hash": "sha256:8ab21f49fe90845b771d1c6aed8dd290fda54e9ae710afe59c397ac90b4fb49c",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/AnlagevermoegenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "206",
+   "dokumentnummer": "NOR40167598",
+   "hash": "sha256:faddc476bf083065b1eef0f2ab1657b61cd50255cdcae28b391c0516ab787b38",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "207",
+   "dokumentnummer": "NOR40214162",
+   "hash": "sha256:47537d8a797da0a5de5a9832e7e1dd1e7ffc29a317939fa37c23786aa76d73b9",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "208",
+   "dokumentnummer": "NOR40167600",
+   "hash": "sha256:857a2690bf34754c80473d35ec77e56d8c39a20e92fe4de7d80bf6d45c8ef7c6",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "209",
+   "dokumentnummer": "NOR40167601",
+   "hash": "sha256:f98679b8a4d78a390e6b091aace58f53716fbd959894ae26bfbf4fac814b692d",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "201",
+   "dokumentnummer": "NOR40167595",
+   "hash": "sha256:2582ae1cac86fdf52ab76535566935f4e46ee875718195511d538fea54f914dc",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BewertungGrundsaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "202",
+   "dokumentnummer": "NOR12040483",
+   "hash": "sha256:8acedc12538217665fc2d78e2912e398b320cfd3759fb61b3fd1137752de49c0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BewertungGrundsaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "211",
+   "dokumentnummer": "NOR40214163",
+   "hash": "sha256:9404666dc7781b6ad68b023b6ac284bba6a4c13a01ed75508406e9ceef1a1503",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/PassivpostenWertansaetze.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "213",
+   "dokumentnummer": "NOR40069938",
+   "hash": "sha256:37c1697e13bc84e2c87def345677d34a59440b1309385cb91a16135771505f18",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "214",
+   "dokumentnummer": "NOR40069939",
+   "hash": "sha256:40df7b4fa5283b3279c6b3646be271daa18859774c6b7297bc0309e42342ef63",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "215",
+   "dokumentnummer": "NOR40069940",
+   "hash": "sha256:9f27d381e4cd7ebefc76cedc5a5269b4bb95932ac5a4bdd23eb56861ef78a962",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
+   ]
+  },
+  {
+   "kurz": "UGB",
+   "gesetzesnummer": "10001702",
+   "art": "§",
+   "nummer": "216",
+   "dokumentnummer": "NOR40167604",
+   "hash": "sha256:d8ca2f7094260ede27fc7a5b84d9952de22d7c7241fda9b28655bf5e7d987425",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-16",
+   "dateien": [
+    "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
+   ]
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/UGB/StilleGesellschaftEinlageGewinn.lean",
+  "AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean",
+  "AustrianLawLean/UGB/RechnungslegungBegriffe.lean",
+  "AustrianLawLean/UGB/BuchfuehrungInventar.lean",
+  "AustrianLawLean/UGB/RechnungslegungFristen.lean",
+  "AustrianLawLean/UGB/Jahresabschluss.lean",
+  "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean",
+  "AustrianLawLean/UGB/BewertungGrundsaetze.lean",
+  "AustrianLawLean/UGB/AnlagevermoegenWertansaetze.lean",
+  "AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean",
+  "AustrianLawLean/UGB/PassivpostenWertansaetze.lean",
+  "AustrianLawLean/UGB/BuecherVorlageGericht.lean"
+ ],
+ "readme": [
+  "| [`UGB/StilleGesellschaftEinlageGewinn.lean`](AustrianLawLean/UGB/StilleGesellschaftEinlageGewinn.lean) | §§ 180 bis 183 UGB (stille Gesellschaft: Einlage, Gewinn- und Verlustbeteiligung, Auszahlung, Mitteilung) | `nachschuss_ohne_vereinbarung`, `nachschuss_vereinbart_offen`, `beide_unbestimmt_angemessen`, `gewinnausschluss_unwirksam`, `verlustausschluss_zulaessig`, `einseitig_gewinn_zweifel` |",
+  "| [`UGB/StilleGesellschaftBeendigung.lean`](AustrianLawLean/UGB/StilleGesellschaftBeendigung.lean) | §§ 184 bis 188 UGB (stille Gesellschaft: Kündigung, Auflösung, Auseinandersetzung, Insolvenz, Anfechtung), OGH RS0131532, RS0131533, RS0102971 | `kuendigung_wichtiger_grund`, `kuendigung_befristung_unerheblich`, `abrede_nichtig`, `tod_stiller_loest_nicht_auf`, `tod_inhaber_loest_auf`, `zweck_erreicht_beendet` |",
+  "| [`UGB/RechnungslegungBegriffe.lean`](AustrianLawLean/UGB/RechnungslegungBegriffe.lean) | § 189a UGB (Begriffsbestimmungen des Dritten Buchs), OGH RS0134442 | `oeffentliches_interesse_lit_a`, `oeffentliches_interesse_lit_b_ausnahme`, `oeffentliches_interesse_gross`, `beteiligung_schwelle_20_prozent`, `assoziiert_schwelle`, `zeitwert_stufen` |",
+  "| [`UGB/BuchfuehrungInventar.lean`](AustrianLawLean/UGB/BuchfuehrungInventar.lean) | §§ 190 bis 192 UGB (Buchführung, Aufbewahrung, Inventar und Inventur), OGH RS0126674, RS0126675 | `buchfuehrung_ordnungsmaessig`, `buchfuehrung_nein_schlaegt_offen`, `abkuerzungen_nur_wenn_verwendet`, `veraenderung_verstoss`, `elektronisch_bedingung`, `elektronisch_urschrift_entfaellt` |",
+  "| [`UGB/RechnungslegungFristen.lean`](AustrianLawLean/UGB/RechnungslegungFristen.lean) | Hilfsmodul: zurückgerechnete und vorwärts gerechnete Fristen der Rechnungslegung (zwei Lesarten, § 902 ABGB) | `monateFrueher_klemmt`, `fruehesterTag_samstag`, `nichtFrueherAls_beidseitig`, `nichtFrueherAls_werktag`, `monateAbBeginn_beispiel`, `rechtzeitigBis_beispiel` |",
+  "| [`UGB/Jahresabschluss.lean`](AustrianLawLean/UGB/Jahresabschluss.lean) | §§ 193 bis 196a UGB (Pflicht, Aufstellung, Inhalt und Form des Jahresabschlusses) | `aufzustellen_anlaesse`, `aufstellung_frist_beidseitig`, `aufstellung_frist_samstag`, `geschaeftsjahr_zwoelf_monate_beidseitig`, `abschluss_abs4`, `dokumentation_drei_teile` |",
+  "| [`UGB/BilanzAnsatzInhalt.lean`](AustrianLawLean/UGB/BilanzAnsatzInhalt.lean) | §§ 197 bis 200 UGB (Ansatz, Rechnungsabgrenzung, Rückstellungen, latente Steuern, Haftungsverhältnisse), OGH RS0133203, RS0133204 | `aktivierung_verboten`, `bilanzgruppen_gesondert`, `anlage_umlauf_gegenseitig`, `rap_beidseitig`, `disagio_tilgung`, `rueckstellung_pflicht` |",
+  "| [`UGB/BewertungGrundsaetze.lean`](AustrianLawLean/UGB/BewertungGrundsaetze.lean) | §§ 201, 202 UGB (Bewertungsgrundsätze, Einlagen und Umgründungen), OGH RS0131828 | `bewertung_grundsaetze`, `einzelgrundsaetze`, `erkenntnis_beruecksichtigen`, `wertminderung_unabhaengig`, `schaetzung_ordnungsgemaess`, `abweichung_zulaessig` |",
+  "| [`UGB/AnlagevermoegenWertansaetze.lean`](AustrianLawLean/UGB/AnlagevermoegenWertansaetze.lean) | §§ 203, 204 UGB (Anschaffungs- und Herstellungskosten, Firmenwert, Abschreibungen), OGH RS0133702 | `anschaffungskosten_rechnung`, `herstellungskosten_rechnung`, `gemeinkosten_unterbeschaeftigung`, `wahlrechte_herstellungskosten`, `verwaltung_vertrieb_nie`, `ansatz_anlagevermoegen` |",
+  "| [`UGB/UmlaufvermoegenWertansaetze.lean`](AustrianLawLean/UGB/UmlaufvermoegenWertansaetze.lean) | §§ 206 bis 209 UGB (Umlaufvermögen, Niederstwert, Wertaufholung, Festwert und Verbrauchsfolge) | `ansatz_umlauf`, `vertriebskosten_ausnahme`, `angaben_vertriebskosten`, `umlauf_abschreibungswert`, `zuschreibung_folgen`, `festwert_bedingungen` |",
+  "| [`UGB/PassivpostenWertansaetze.lean`](AustrianLawLean/UGB/PassivpostenWertansaetze.lean) | § 211 UGB (Wertansätze von Passivposten, Abzinsung) | `ansatz_je_art`, `abzinsung_grenze`, `barwert_beispiel`, `kann_regeln` |",
+  "| [`UGB/BuecherVorlageGericht.lean`](AustrianLawLean/UGB/BuecherVorlageGericht.lean) | §§ 213 bis 216 UGB (Vorlage der Bücher im Rechtsstreit, Einsicht, Hilfsmittel) | `vorlage_befugnis`, `vorlage_geboten`, `einsicht_umfang`, `ganzer_inhalt`, `hilfsmittel_pflicht` |"
+ ]
+}
