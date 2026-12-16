@@ -235,11 +235,11 @@ python3 verify/test_pruefungen_formular.py || fail=1
 python3 verify/test_gruppen_formal.py || fail=1
 if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../.ris-cache" ]; then
   # Exit 2: dem Zwischenspeicher fehlen Texte der Gruppen (lokal oft unvollständig) – dann wie ohne Zwischenspeicher übersprungen
-  python3 tools/gruppen_formal.py --pruefen > /dev/null 2>&1; rc=$?
+  rc=0; python3 tools/gruppen_formal.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
   if [ "$rc" = 2 ]; then
     echo "gruppen_formal --pruefen übersprungen (Zwischenspeicher ohne die Texte der Gruppen; python3 tools/gruppen_formal.py --holen)"
   elif [ "$rc" != 0 ]; then
-    python3 tools/gruppen_formal.py --pruefen; fail=1
+    python3 tools/gruppen_formal.py --pruefen || true; fail=1
   fi
 else
   echo "gruppen_formal --pruefen übersprungen (kein Zwischenspeicher)"
