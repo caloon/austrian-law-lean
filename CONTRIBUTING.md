@@ -94,12 +94,22 @@ Die verbindlichen Regeln stehen in [`AGENTS.md`](AGENTS.md), Abschnitt 3. Das Wi
 - **Jede Aussage über einen Rechtssatz, eine Entscheidung oder Materialien Wort für Wort gegen den Text halten**
   (RIS, parlament.gv.at). Nicht zuschreiben, was die Quelle nicht sagt; Übertragungen als **Analogie**
   kennzeichnen.
+  Ein Rechtssatz muss zur geltenden Fassung passen (Fassung, Instanz), Materialien nennt man nur mit Fundstelle und
+  nach dem Lesen des Volltexts; was nicht gelesen oder abgefragt ist, heißt „nicht gelesen“ bzw. „nicht abgefragt“.
 - **Lesarten kennzeichnen:** Wo das Gesetz eine Rechnung (etwa eine Frist) nicht selbst anordnet, ist das Modell
   eine Lesart und muss so heißen. Sätze, die nur eine Definition entfalten, als solche ausweisen.
 - **Offenes offen lassen:** Lässt der Wortlaut oder die Rechtsprechung eine Frage offen, ist das Ergebnis dort „offen“
   oder die Lesart eine Eingabe; nie still eine Seite im Code wählen.
 - **Fristen nur mit Kalender:** Fristenden über die Bausteine in `Grundlagen/Fristende.lean` (Feiertage, Karfreitag,
   24. Dezember), nie von Hand.
+- **Schweigen ist nicht „nein“:** Sagt der Text zu einem Fall nichts, ist das Ergebnis „offen“ bzw. `none`, nie `false`.
+  „nur … wenn“ nennt eine notwendige Bedingung, „höchstens“ eine Grenze und keinen festen Wert.
+- **Voraussetzungen vollständig:** Jede Voraussetzung des Textes ist Eingabe oder ausgewiesene Annahme, kein Parameter
+  ohne Wirkung, und eine `@nicht-modelliert`-Begründung muss tragen (eine Rechenregel ist modellierbar).
+- **Zitatformen:** „…“ nur für den Wortlaut einer Norm, »…« für wörtliche Rechtsprechung (hinter RS-Nummer oder ECLI),
+  ‚…‘ für alles andere (Materialien, Überschriften, eigene Wörter).
+- **Namen und Befunde halten, was bewiesen ist:** Ein Satzname, Befund oder eine Frage sagt nicht mehr als der
+  Beweis („nie“, „immer“, `_gdw` nur bei Äquivalenz); ein Zahlenbeispiel beweist keinen Allsatz.
 - **Ehrliche Ergebnistypen:** „nicht geregelt“ oder „nicht modelliert“ ist nie „erlaubt“.
 - **Fälle sind fiktiv**, ohne echte Personen und ohne selbst vergebene Fallnummer. Fragen beginnen mit Ja, Nein
   oder Offen.
