@@ -37,6 +37,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 28 (0 Treffer; das heißt n
 
 **Annahmen:** (1) Die Träger sind als Nummern oder als Österreichische Gesundheitskasse angegeben; welche Einrichtung hinter einer Nummer steht, ist Eingabe. (2) Die Tatsachen (wer Wochengeld leistete, wo versichert) sind Eingaben und werden nicht geprüft. (3) Die Reihenfolge gilt ohne Rücksicht auf die Teilversicherung nach Satz 1; ihr Zusammenspiel mit der Ausnahme für Krankenfürsorgeeinrichtungen ist nicht modelliert.
 
+## Mutationstest
+
+`python3 tools/mutiere.py` (16 Mutanten, 14 übersetzbar, 14 getötet, 0 überlebt, 2 nicht übersetzbar). Keine Überlebenden. Satz ohne brechenden Mutanten: `reihenfolge_beispiele`; `traegerNachReihenfolge` hat keinen übersetzbaren Mutanten (Fallunterscheidung über Konstruktoren). Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 * Welche Träger es gibt und wofür sie zuständig sind, der Inhalt der Teilversicherung (Leistungen) und die Versicherung nach den anderen Bundesgesetzen.

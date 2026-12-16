@@ -48,6 +48,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 26a (3 Tr
 
 **Annahmen:** (1) Tage sind Tagesnummern (Datum.toTag); der Tag der Antragstellung zählt bei der 14-Tage-Frist nicht mit, und das Fristende folgt der als Parameter gewählten Regel (im Beispiel Art 5 EuFrÜb mit Kalender ohne Karfreitag-Offenheit). (2) Die Tatsachen (Bescheid erlassen, Bekanntgabe, Vorfragen geklärt, Mitwirkung) sind Eingaben. (3) Die Fristen des § 67 ASGG für die Säumnisklage sind nicht modelliert.
 
+## Mutationstest
+
+`python3 tools/mutiere.py` (38 Mutanten, 35 übersetzbar, 35 getötet, 0 überlebt, 3 nicht übersetzbar). Keine Überlebenden. Sätze ohne brechenden Mutanten: `wahl_beispiele` und `bindung_beide_gleich`; `wahlBeiErstantrag` und `bindung` haben keinen übersetzbaren Mutanten (kleine Fallunterscheidungen über Konstruktoren). Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 

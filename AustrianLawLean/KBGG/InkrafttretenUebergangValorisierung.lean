@@ -133,7 +133,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 und §
 * § 49 Abs 12 nennt „längstens bis 1. Juli 2007“, einen Sonntag; ob das Fristende auf den nächsten Werktag rückt, sagt der Text nicht. Das Modell nimmt die Verschiebungsregel als Parameter (Beispiel Art 5 EuFrÜb).
 * § 49 Abs 22 verlangt „sofern 2009 kein Antrag … gestellt worden ist“; ob ein Antrag, der nur teilweise Zeiträume des letzten Quartals 2009 betrifft, genügt, sagt der Text nicht (Modell: Eingabe ja oder nein).
 * § 50 Abs 20 lässt § 38 Abs 3 zweiter Satz in der Fassung BGBl I Nr. 35/2014 mit 1. Jänner 2017 außer Kraft treten, § 50 Abs 22 setzt § 38 Abs 1 bis 3 in der Fassung BGBl I Nr. 100/2018 mit 1. Jänner 2020 in Kraft. Der heutige Satz 2 steht in der Fassung 2018; ob zwischen 2017 und 2020 eine Lücke bestand, ist eine Frage der Fassungen (nicht modelliert; Modul zu § 38 und § 39).
-* § 50 Abs 38 Satz 1 sagt „auf die nach dem 30. September 2026 ärztlich bestätigten Schwangerschaften und die daraus hervorgehenden Kinder sowie auf alle Geburten ab 1. März 2027“. Für Kinder aus davor bestätigten Schwangerschaften, die zwischen 1. Oktober 2026 und 28. Februar 2027 geboren werden, gilt der Absatz nach dem Wortlaut nicht (das Modell gibt `false`).
+* § 50 Abs 38 Satz 1 sagt „auf die nach dem 30. September 2026 ärztlich bestätigten Schwangerschaften und die daraus hervorgehenden Kinder sowie auf alle Geburten ab 1. März 2027“. Für Kinder aus davor bestätigten Schwangerschaften, die zwischen 1. Oktober 2026 und 28. Februar 2027 geboren werden, gilt der Absatz nach dem Wortlaut nicht, während die alte Regelung nach Satz 2 außer Kraft ist: Das Modell weist eine Lücke aus (`luecke`); bei unbekannter Bestätigung gibt es `offen`.
 
 ## Befunde
 
@@ -147,6 +147,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 und §
 * **Vertriebene (§ 50 Abs 30, § 51 Abs 2 bis 5; mittelpunkt_beispiele, vertriebenenregeln_luecke_oder_nahtlos, inkraft_grenzen):** Fiktion des Mittelpunkts der Lebensinteressen nur bei Aufenthaltsrecht und Aufenthalt, Lücke oder nahtloser Anschluss am 30. Juni 2026.
 
 **Annahmen:** (1) Beträge in Cent; der Betrag von 41,14 Euro (§ 3 Abs 1) und der Höchstbetrag von 80,12 Euro (§ 24a Abs 2) sind die Werte des Gesetzestextes am 16. Dezember 2026; der Anpassungsfaktor nach § 108f ASVG ist Eingabe (Bruch aus Zähler und Nenner). (2) „Nach dem 31. Dezember“ heißt ab dem folgenden 1. Jänner; „bis“ schließt den genannten Tag ein; „ab“ schließt ihn ein. (3) Geburtstage, Bezugsbeginn, Antragstage und Bestätigungstage sind Eingaben. (4) Die Fristverschiebung ist als Parameter gewählt; in den Beispielen Art 5 EuFrÜb. (5) Der Tag der Kundmachung des Budgetbegleitgesetzes 2027-2028 ist nicht im Text und Eingabe. (6) Die Inhalte der alten Fassungen sind nicht modelliert; das Modul sagt nur, welche Fassung wann gilt.
+
+## Mutationstest
+
+`python3 tools/mutiere.py` (368 Mutanten, 364 übersetzbar, 361 getötet, 3 überlebt, 4 nicht übersetzbar). Überlebende: (1) `rueckwirkenderAntragMoeglich`, Frist 2. statt 1. Juli 2007: gleichwertig, weil der 1. Juli 2007 ein Sonntag ist und jede Verschiebungsregel das Ende auf Montag, 2. Juli 2007, setzt; das Mutieren auf den 30. Juni 2007 wird dagegen von den Beispielen mit `.abgb903` getötet (Samstag wird dort nicht verschoben); (2) `vertriebenenregelBis2026Gilt`, Grenze 1. Juli statt 30. Juni 2026 im Minimum: gleichwertig, weil der Wert bei 30. Juni 2026 beide Male 30. Juni 2026 ist; (3) dieselbe Funktion, `≤` statt `<` im Minimum: gleichwertig aus demselben Grund. Satz ohne brechenden Mutanten: `le_eq_nicht_lt` (Hilfssatz über alle Datumspaare); `paragraph51Abs1InKraftAb` hat keinen übersetzbaren Mutanten (`inkraft_grenzen` prüft sie). Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -174,7 +178,6 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 und §
 * @nicht-modelliert p50/abs9: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
 * @nicht-modelliert p50/abs10: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
 * @nicht-modelliert p50/abs11: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
-* @nicht-modelliert p50/abs12: Inkrafttreten von § 33 Abs 1 mit 31. März 2012 (rückwirkend): Datum ohne Anwendungsregel.
 * @nicht-modelliert p50/abs15: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
 * @nicht-modelliert p50/abs20: Außerkrafttreten von § 38 Abs 3 zweiter Satz idF BGBl I Nr. 35/2014 mit 1. Jänner 2017; der heutige Satz steht in der Fassung BGBl I Nr. 100/2018 (siehe Spannungen).
 * @nicht-modelliert p50/abs21: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
@@ -186,13 +189,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 und §
 * @nicht-modelliert p50/abs28/satz2: Anmerkung des Gesetzgebers im RIS (Abs 29 mit 30. Juni 2026 außer Kraft getreten), keine Rechtsregel.
 * @nicht-modelliert p50/abs34: Inkrafttreten von § 33 Abs 6 mit 1. November 2022; die Verordnungsfrist (15. November) steht in der Funktion kundmachungRechtzeitig im Modul zur Auszahlung.
 * @nicht-modelliert p50/abs36: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
-* @nicht-modelliert p50/abs37/satz1: Inkrafttreten mit 1. Jänner 2024 mit Anknüpfung an Personen im Untersuchungsprogramm am Stichtag; der Gegenfall (Kinder, die nicht im Programm sind) wird nicht genannt, eine Rechenregel ergibt sich nicht.
 * @nicht-modelliert p50/abs37/satz2: Fortgeltung der Mutter-Kind-Pässe als Eltern-Kind-Pässe: Gültigkeitsanordnung für Dokumente ohne Frist oder Rechenregel.
 * @nicht-modelliert p50/abs38/satz2: Außerkrafttreten von § 7a samt Überschrift und Abschnitt 9 mit 1. Oktober 2026; die aufgehobenen Bestimmungen sind nicht Teil der heutigen Fassung.
 * @nicht-modelliert p50/abs39: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
 * @nicht-modelliert p50/abs41: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
 * @nicht-modelliert p50/abs42: Inkrafttreten einer Änderung von Abs 30 mit dem der Kundmachung folgenden Tag; Datum der Kundmachung nicht im Text.
-* @nicht-modelliert p50/abs43: Rückwirkendes Inkrafttreten (1. September 2022) von § 6 Abs 1 und § 24a Abs 1a; Inkrafttreten ohne Anwendungsregel für einen Fall (Ruhen und Wochengeld stehen in den Modulen zu § 6 und § 24a).
 * @nicht-modelliert p50/abs44: Inkrafttretens- oder Außerkrafttretensdatum einer Novelle (Verweis auf das Änderungsgesetz) ohne eigene Anwendungsregel für einen Fall; die genannten Bestimmungen stehen in den Modulen zu diesen Bestimmungen, das Datum nur zitiert.
 * @nicht-modelliert p50/abs45: Inkrafttreten einer Änderung von Abs 30 am 4. März 2025: Datum ohne Anwendungsregel.
 * @nicht-modelliert p50/abs46/satz2: Inkrafttreten von Abs 47 mit dem auf die Kundmachung folgenden Tag; Datum der Kundmachung nicht im Text; der Inhalt des Abs 47 steht in der Funktion ausgesetztNachParagraph50Abs47.
@@ -418,13 +419,32 @@ inductive Fassung where
     Kinderbetreuungsgeld für Zeiträume nach dem 30. September 2009 und vor dem 1. Jänner 2010 gestellt worden ist (Abs 22). Die alte Fassung
     ist auf Geburten bis 31. Dezember 2009 weiter anzuwenden, aber nur, wenn kein Anwendungsfall des Abs 22 vorliegt (Abs 23 Satz 1 und 2).
     Für Geburten ab 2010 gilt die neue Fassung ohnehin (Abs 21 und Abs 23).
-    @key p49/abs22
     @key p49/abs23/satz1
     @key p49/abs23/satz2 -/
 def fassungFuerGeburt2009 (geburt : Datum) (antragFuerQuartal4Im2009Gestellt : Bool) : Fassung :=
   if Datum.le geburt ⟨2009, 9, 30⟩ then .alt
   else if Datum.lt ⟨2009, 12, 31⟩ geburt then .neu
   else if antragFuerQuartal4Im2009Gestellt then .alt else .neu
+
+/-- § 49 Abs 22 KBGG zweiter Halbsatz: Wird 2010 rückwirkend Kinderbetreuungsgeld für Zeiträume zwischen 1. Oktober 2009 und 31. Dezember 2009
+    beantragt, so besteht kein Anspruch auf Auszahlung für diese Zeiträume. `some true`: Der Anspruch auf Auszahlung für den Tag `zeitraumTag`
+    ist ausgeschlossen (Antrag im Jahr 2010). Für Anträge in anderen Jahren sagt der Halbsatz nichts (`none`), das ist nicht dasselbe wie
+    ein bestehender Anspruch. Eingabe: der Tag der Antragstellung und ein Tag des beantragten Zeitraums.
+    @key p49/abs22 -/
+def auszahlungAusgeschlossenNachAbs22 (antragstag zeitraumTag : Datum) : Option Bool :=
+  if antragstag.jahr = 2010 && Datum.le ⟨2009, 10, 1⟩ zeitraumTag && Datum.le zeitraumTag ⟨2009, 12, 31⟩ then some true else none
+
+/-- Befund: Beidseitige Grenzfälle des Zeitraums (30. September und 1. Oktober 2009, 31. Dezember 2009 und 1. Jänner 2010) und des
+    Antragsjahres (31. Dezember 2009, 1. Jänner 2010, 31. Dezember 2010, 1. Jänner 2011). -/
+theorem auszahlung_ausgeschlossen_grenzen :
+    auszahlungAusgeschlossenNachAbs22 ⟨2010, 6, 1⟩ ⟨2009, 10, 1⟩ = some true ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2010, 6, 1⟩ ⟨2009, 9, 30⟩ = none ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2010, 6, 1⟩ ⟨2009, 12, 31⟩ = some true ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2010, 6, 1⟩ ⟨2010, 1, 1⟩ = none ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2009, 12, 31⟩ ⟨2009, 11, 1⟩ = none ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2010, 1, 1⟩ ⟨2009, 11, 1⟩ = some true ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2010, 12, 31⟩ ⟨2009, 11, 1⟩ = some true ∧
+    auszahlungAusgeschlossenNachAbs22 ⟨2011, 1, 1⟩ ⟨2009, 11, 1⟩ = none := by decide
 
 /-- Befund: Geburten bis 30. September 2009 alt; vom 1. Oktober bis 31. Dezember 2009 neu, außer bei einem Antrag im Jahr 2009 für das
     letzte Quartal; ab 1. Jänner 2010 neu. -/
@@ -524,21 +544,82 @@ theorem covid_grenzen :
 
 /-! ## Eltern-Kind-Pass (§ 50 Abs 38) -/
 
+/-- Die ärztliche Bestätigung der Schwangerschaft, soweit bekannt. -/
+inductive Bestaetigung where
+  /-- Der Tag der Bestätigung ist nicht bekannt. -/
+  | unbekannt
+  /-- Es gibt keine ärztlich bestätigte Schwangerschaft (etwa Adoption oder Pflegekind). -/
+  | keine
+  /-- Die Schwangerschaft wurde an diesem Tag ärztlich bestätigt. -/
+  | amTag (tag : Datum)
+  deriving DecidableEq, Repr
+
+/-- Ergebnis zu § 50 Abs 38. -/
+inductive Abs38 where
+  /-- Die Fassung 2023 ist anzuwenden. -/
+  | anzuwenden
+  /-- Die Fassung 2023 ist nicht anzuwenden; es bleibt bei der alten Regelung. -/
+  | nichtAnzuwenden
+  /-- Satz 1 greift nicht, die alte Regelung ist aber nach Satz 2 mit 1. Oktober 2026 außer Kraft: nicht geregelt. -/
+  | luecke
+  /-- Es hängt von der unbekannten Bestätigung ab. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 50 Abs 38 Satz 1 KBGG: § 7 Abs 4 und § 24c Abs 3 idF BGBl I Nr. 82/2023 treten mit 1. Oktober 2026 in Kraft und sind auf die nach dem
     30. September 2026 ärztlich bestätigten Schwangerschaften und die daraus hervorgehenden Kinder sowie auf alle Geburten ab 1. März 2027
-    anzuwenden. `bestaetigt` ist der Tag der ärztlichen Bestätigung der Schwangerschaft (`none`: nicht bekannt oder keine).
+    anzuwenden. Satz 2: § 7a samt Überschrift und Abschnitt 9 treten mit 1. Oktober 2026 außer Kraft. Für Geburten von 1. Oktober 2026 bis
+    28. Februar 2027 aus einer bis 30. September 2026 bestätigten Schwangerschaft (oder ohne Bestätigung) greift Satz 1 nicht, während die
+    alte Regelung außer Kraft ist: Ausgang `luecke`. Ist die Bestätigung unbekannt und liegt die Geburt in diesem Zeitraum, ist der Ausgang
+    `offen`. Geburten vor dem 1. Oktober 2026 fallen unter die alte Regelung (Annahme: Die Bestätigung liegt vor der Geburt).
     @key p50/abs38/satz1 -/
-def abs38Anzuwenden (bestaetigt : Option Datum) (geburt : Datum) : Bool :=
-  (match bestaetigt with
-   | some b => Datum.lt ⟨2026, 9, 30⟩ b
-   | none => false) || Datum.le ⟨2027, 3, 1⟩ geburt
+def abs38Anzuwenden (bestaetigt : Bestaetigung) (geburt : Datum) : Abs38 :=
+  if Datum.le ⟨2027, 3, 1⟩ geburt then .anzuwenden
+  else if Datum.lt geburt ⟨2026, 10, 1⟩ then .nichtAnzuwenden
+  else
+    match bestaetigt with
+    | .unbekannt => .offen
+    | .keine => .luecke
+    | .amTag d => if Datum.lt ⟨2026, 9, 30⟩ d then .anzuwenden else .luecke
 
-/-- Befund: Bestätigung am 30. September 2026 nein, am 1. Oktober ja; eine Geburt am 28. Februar 2027 ohne spätere Bestätigung nein, am
-    1. März 2027 ja. -/
+/-- Befund: Bestätigung am 30. September 2026 und Geburt Ende Februar 2027: Lücke; am 1. Oktober ja; ab 1. März 2027 jede Geburt; vor dem
+    1. Oktober 2026 die alte Regelung; unbekannte Bestätigung offen, aber nur im Zwischenzeitraum. -/
 theorem abs38_grenzen :
-    abs38Anzuwenden (some ⟨2026, 9, 30⟩) ⟨2027, 2, 28⟩ = false ∧ abs38Anzuwenden (some ⟨2026, 10, 1⟩) ⟨2027, 2, 28⟩ = true ∧
-    abs38Anzuwenden none ⟨2027, 2, 28⟩ = false ∧ abs38Anzuwenden none ⟨2027, 3, 1⟩ = true ∧
-    abs38Anzuwenden (some ⟨2026, 9, 30⟩) ⟨2027, 3, 1⟩ = true := by decide
+    abs38Anzuwenden (.amTag ⟨2026, 9, 30⟩) ⟨2027, 2, 28⟩ = .luecke ∧ abs38Anzuwenden (.amTag ⟨2026, 10, 1⟩) ⟨2027, 2, 28⟩ = .anzuwenden ∧
+    abs38Anzuwenden .keine ⟨2027, 2, 28⟩ = .luecke ∧ abs38Anzuwenden .keine ⟨2027, 3, 1⟩ = .anzuwenden ∧
+    abs38Anzuwenden (.amTag ⟨2026, 9, 30⟩) ⟨2027, 3, 1⟩ = .anzuwenden ∧
+    abs38Anzuwenden .unbekannt ⟨2027, 2, 28⟩ = .offen ∧ abs38Anzuwenden .unbekannt ⟨2026, 10, 1⟩ = .offen ∧
+    abs38Anzuwenden .unbekannt ⟨2026, 9, 30⟩ = .nichtAnzuwenden ∧ abs38Anzuwenden .unbekannt ⟨2027, 3, 1⟩ = .anzuwenden ∧
+    abs38Anzuwenden (.amTag ⟨2026, 8, 1⟩) ⟨2026, 9, 30⟩ = .nichtAnzuwenden ∧ abs38Anzuwenden (.amTag ⟨2026, 8, 1⟩) ⟨2026, 10, 1⟩ = .luecke := by decide
+
+/-! ## Heute noch wirkende Stichtage (§ 50 Abs 12, 37 und 43) -/
+
+/-- § 50 Abs 12 KBGG: § 33 Abs 1 idF BGBl I Nr. 35/2014 tritt mit 31. März 2012 in Kraft (rückwirkend). Der erste Tag der Geltung. -/
+def abs12InKraftAb : Datum := ⟨2012, 3, 31⟩
+
+/-- § 50 Abs 12 KBGG: Gilt § 33 Abs 1 idF BGBl I Nr. 35/2014 an einem Tag?
+    @key p50/abs12 -/
+def abs12Gilt (tag : Datum) : Bool := Datum.le abs12InKraftAb tag
+
+/-- § 50 Abs 43 KBGG: § 6 Abs 1 und § 24a Abs 1a idF BGBl I Nr. 64/2024 treten rückwirkend mit 1. September 2022 in Kraft. Gilt die Fassung an
+    einem Tag?
+    @key p50/abs43 -/
+def abs43Gilt (tag : Datum) : Bool := Datum.le ⟨2022, 9, 1⟩ tag
+
+/-- § 50 Abs 37 Satz 1 KBGG: Die Bestimmungen idF BGBl I Nr. 82/2023 treten mit 1. Jänner 2024 in Kraft und sind auch auf alle Personen
+    anzuwenden, die sich mit Stichtag 1. Jänner 2024 im Mutter-Kind-Pass-Untersuchungsprogramm befinden. `fallBeginn`: Beginn des Falls (etwa
+    Tag der Bestätigung der Schwangerschaft); `imProgrammAmStichtag`: Die Person befand sich am 1. Jänner 2024 im Programm. Annahme: Für Fälle mit
+    Beginn ab 1. Jänner 2024 gilt die Fassung ohnehin; für frühere Fälle nur bei Zugehörigkeit zum Programm am Stichtag.
+    @key p50/abs37/satz1 -/
+def abs37Anzuwenden (fallBeginn : Datum) (imProgrammAmStichtag : Bool) : Bool :=
+  Datum.le ⟨2024, 1, 1⟩ fallBeginn || imProgrammAmStichtag
+
+/-- Befund: Beidseitige Grenzfälle der drei Stichtage. -/
+theorem stichtage_abs12_37_43 :
+    abs12Gilt ⟨2012, 3, 30⟩ = false ∧ abs12Gilt ⟨2012, 3, 31⟩ = true ∧
+    abs43Gilt ⟨2022, 8, 31⟩ = false ∧ abs43Gilt ⟨2022, 9, 1⟩ = true ∧
+    abs37Anzuwenden ⟨2023, 12, 31⟩ false = false ∧ abs37Anzuwenden ⟨2023, 12, 31⟩ true = true ∧
+    abs37Anzuwenden ⟨2024, 1, 1⟩ false = true := by decide
 
 /-! ## Aussetzung der Anpassung (§ 50 Abs 47, § 51 Abs 1, § 33 Abs 6) -/
 
@@ -575,7 +656,8 @@ def betragAb1Jaenner (basisCent jahr faktorZaehler faktorNenner : Nat) : Nat :=
 /-- Befund (Beträge nach der geltenden Fassung am 16. Dezember 2026): In den Jahren 2026 bis 2028 bleiben das Kinderbetreuungsgeld
     (41,14 Euro, 4114 Cent) und der Höchstbetrag nach § 24a Abs 2 (80,12 Euro, 8012 Cent) unverändert, gleichgültig welcher Faktor angegeben
     wird; vor 2023 gab es keine Anpassung, in den anderen Jahren wird mit dem Faktor angepasst (Beispiel 1,030: 4237 und 8252 Cent;
-    der Betrag für 2025 steht nach § 50 Abs 46 im Gesetzestext, die Rechnung für 2025 ist nur das Beispiel der Formel). -/
+    reine Formelbeispiele: Die Rechnungen für 2022, 2023 und 2025 gehen vom heutigen Betrag 4114 aus und geben keine Gesetzesbeträge wieder;
+    der Betrag für 2025 steht nach § 50 Abs 46 im Gesetzestext, ein Gesetzesbetrag für 2023 wird hier nicht behauptet). -/
 theorem betraege_2026_bis_2029 :
     betragAb1Jaenner 4114 2026 1030 1000 = 4114 ∧ betragAb1Jaenner 8012 2026 1030 1000 = 8012 ∧
     betragAb1Jaenner 4114 2027 5 1 = 4114 ∧ betragAb1Jaenner 4114 2028 1030 1000 = 4114 ∧ betragAb1Jaenner 8012 2028 7 3 = 8012 ∧
@@ -699,6 +781,10 @@ theorem inkraft_grenzen :
 theorem stichtage_raender :
     rueckwirkenderAntragMoeglich .art5 (argKalender .nein) ⟨2006, 1, 1⟩ (Datum.toTag ⟨2007, 7, 1⟩) = .ja ∧
     rueckwirkenderAntragMoeglich .art5 (argKalender .nein) ⟨2006, 12, 31⟩ (Datum.toTag ⟨2007, 7, 1⟩) = .ja ∧
+    rueckwirkenderAntragMoeglich .abgb903 (argKalender .nein) ⟨2006, 6, 1⟩ (Datum.toTag ⟨2007, 7, 2⟩) = .ja ∧
+    rueckwirkenderAntragMoeglich .abgb903 (argKalender .nein) ⟨2006, 6, 1⟩ (Datum.toTag ⟨2007, 7, 3⟩) = .nein ∧
+    rueckwirkenderAntragMoeglich .zpo126 (argKalender .nein) ⟨2006, 6, 1⟩ (Datum.toTag ⟨2007, 7, 2⟩) = .ja ∧
+    rueckwirkenderAntragMoeglich .avg33 (argKalender .nein) ⟨2006, 6, 1⟩ (Datum.toTag ⟨2007, 7, 3⟩) = .nein ∧
     abgrenzungsnachweisRechtzeitig .art5 (argKalender .nein) ⟨2012, 1, 1⟩ none (Datum.toTag ⟨2025, 12, 31⟩) = .ja ∧
     abgrenzungsnachweisRechtzeitig .art5 (argKalender .nein) ⟨2012, 6, 1⟩ none (Datum.toTag ⟨2025, 12, 31⟩) = .ja ∧
     abgrenzungsnachweisRechtzeitig .art5 (argKalender .nein) ⟨2016, 6, 1⟩ none (Datum.toTag ⟨2025, 12, 31⟩) = .ja ∧

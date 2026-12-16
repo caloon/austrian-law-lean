@@ -47,6 +47,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 33 (0 Treffer), § 34 (0 Tr
 
 **Annahmen:** (1) Beträge in Cent; der Bruchteil eines Cents wird als Bruch aus Zähler und Nenner übergeben. (2) Die Tage sind Tagesnummern (Datum.toTag); die Fristregel (`Regel`) ist ein Parameter, in den Beispielen Art 5 EuFrÜb. (3) Handlungsunfähigkeit ist eine Tatsache (Eingabe), Sucht, „besonders berücksichtigungswürdig“ und „Zuerkennung erwartbar“ sind Wertungen. (4) Die Höhe des Monatsbetrags ist Eingabe.
 
+## Mutationstest
+
+`python3 tools/mutiere.py` (51 Mutanten, 46 übersetzbar, 45 getötet, 1 überlebt, 5 nicht übersetzbar). Überlebender: `vorauszahlung`, Vertauschen der beiden Argumente von `Wertung.und`. Gleichwertig, weil `und` kommutativ ist. Satz ohne brechenden Mutanten: `lesarten_weichen_beim_konto_ab` (Aussage über alle Eingaben). Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 
@@ -125,7 +129,9 @@ inductive Vorauszahlung where
 
 /-- § 33 Abs 2 KBGG: In besonders berücksichtigungswürdigen Fällen (Wertung) kann eine vorzeitige Auszahlung im Höchstausmaß eines
     Monatsbetrags erfolgen (Satz 1); auch vor der Zuerkennung, sofern mit ihr gerechnet werden kann (Wertung; Satz 2); eine wiederholte
-    Vorauszahlung erfolgt nicht, wenn sie in der Absicht begehrt wird, die monatliche Auszahlung zu umgehen (Satz 3).
+    Vorauszahlung erfolgt nicht, wenn sie in der Absicht begehrt wird, die monatliche Auszahlung zu umgehen (Satz 3). Der Wortlaut sagt
+    zum Höchstausmaß, es sei unter Bedachtnahme auf die vorliegenden Anspruchstage zu bemessen; `monatsbetragCent` ist deshalb der
+    anteilige Monatsbetrag nach den vorliegenden Anspruchstagen und kommt als Eingabe von außen (die Berechnung ist nicht modelliert).
     @key p33/abs2/satz1
     @key p33/abs2/satz2
     @key p33/abs2/satz3 -/
@@ -173,7 +179,8 @@ theorem runde_nahe (z n : Nat) (hn : 0 < n) :
   omega
 
 /-- § 33 Abs 4 KBGG: Das Service-Entgelt für die e-card ist mit den Leistungen aufzurechnen. Das Ergebnis ist der ausgezahlte Betrag und
-    das, was vom Entgelt noch offen bleibt (beide in Cent); mehr als die Leistung kann nicht aufgerechnet werden.
+    das, was vom Entgelt noch offen bleibt (beide in Cent). Annahme, nicht im Text: Mehr als die Leistung wird nicht aufgerechnet, und
+    der Rest bleibt offen; was mit ihm geschieht, sagt der Text nicht.
     @key p33/abs4 -/
 def aufrechnungServiceEntgelt (leistungCent entgeltCent : Nat) : Nat × Nat := (leistungCent - entgeltCent, entgeltCent - leistungCent)
 

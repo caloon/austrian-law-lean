@@ -67,7 +67,11 @@ Gestrichen (RS0047370, zu § 42 verzeichnet): Der Rechtssatz betrifft den Gleich
 * **Gebühren (§ 44; gebuehren_beispiele):** Stempelgebühren und Verwaltungsabgaben des Bundes entfallen, §§ 76 bis 78 AVG gelten nicht, der Aufwandsersatz nach § 38 ist kein Entgelt.
 * **Verwaltungsstrafe (§ 45; strafe_grenze, strafbarkeit_beispiele):** bis 2 000 Euro, nur subsidiär, Z 1 mit Verschulden und Erfolg, Z 2 schon bei nicht gehöriger Pflichterfüllung.
 
-**Annahmen:** (1) Beträge in Cent. (2) Die Tatsachen zu § 45 (unwahre Angaben, Bezug, gerichtliche Strafbarkeit) sind Eingaben; „grob fahrlässig oder vorsätzlich“ ist eine Wertung. (3) „Unterhaltsanspruch“ und „Unterhaltspflicht“ werden unterschieden, weil § 42 und der Rechtssatz RS0124595 vom Anspruch sprechen. (4) „Einsicht notwendig“ ist eine Wertung.
+**Annahmen:** (1) Beträge in Cent. (2) Die Tatsachen zu § 45 (unwahre Angaben, Bezug) sind Eingaben; „gerichtlich strafbar“ und „strengere Strafe“ sind Rechtsfragen und Wertungen; „grob fahrlässig oder vorsätzlich“ ist eine Wertung. (3) „Unterhaltsanspruch“ und „Unterhaltspflicht“ werden unterschieden, weil § 42 und der Rechtssatz RS0124595 vom Anspruch sprechen. (4) „Einsicht notwendig“ ist eine Wertung.
+
+## Mutationstest
+
+`python3 tools/mutiere.py` (75 Mutanten, 71 übersetzbar, 70 getötet, 1 überlebt, 4 nicht übersetzbar). Überlebender: `strafbarkeit`, Vertauschen der Argumente von `Wertung.oder`: gleichwertig, weil `oder` kommutativ ist. Satz ohne brechenden Mutanten: `porto_unerheblich`; `zuErstatten` hat keinen übersetzbaren Mutanten. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -278,10 +282,10 @@ structure Tat where
   anderenVerholfen : Bool
   /-- Z 2: den Mitteilungs- und Mitwirkungspflichten (§§ 29, 32 Abs 1 und 2) nicht oder nicht gehörig nachgekommen. -/
   pflichtenNichtGehoerigErfuellt : Bool
-  /-- Die Tat bildet den Tatbestand einer in die Zuständigkeit der Gerichte fallenden Handlung. -/
-  gerichtlichStrafbar : Bool
-  /-- Die Tat ist nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht. -/
-  strengerBedroht : Bool
+  /-- Die Tat bildet den Tatbestand einer in die Zuständigkeit der Gerichte fallenden Handlung (Rechtsfrage, daher eine Wertung). -/
+  gerichtlichStrafbar : Wertung := .offen
+  /-- Die Tat ist nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht (Rechtsfrage, daher eine Wertung). -/
+  strengerBedroht : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Ergebnis zu § 45. -/
@@ -290,7 +294,8 @@ inductive Strafbarkeit where
   | strafbarBis (hoechstCent : Nat)
   /-- Der Tatbestand ist nicht erfüllt. -/
   | tatbestandNichtErfuellt
-  /-- Der Tatbestand ist erfüllt, die Tat ist aber gerichtlich strafbar oder nach einer anderen Bestimmung strenger bedroht. -/
+  /-- Keine Strafe nach § 45, weil die Tat gerichtlich strafbar oder nach einer anderen Bestimmung strenger bedroht ist; gleich ob der
+      Tatbestand erfüllt oder noch offen ist (nur wenn er feststeht, nicht erfüllt zu sein, gilt `tatbestandNichtErfuellt`). -/
   | verdraengt
   /-- Es hängt von der offenen Wertung ab. -/
   | offen
@@ -319,8 +324,10 @@ def strafbarkeit (t : Tat) : Strafbarkeit :=
   match tatbestand t with
   | .nein => .tatbestandNichtErfuellt
   | w =>
-    if t.gerichtlichStrafbar || t.strengerBedroht then .verdraengt
-    else if w = .ja then .strafbarBis 200000 else .offen
+    match Wertung.oder t.gerichtlichStrafbar t.strengerBedroht with
+    | .ja => .verdraengt
+    | .nein => if w = .ja then .strafbarBis 200000 else .offen
+    | .offen => .offen
 
 /-- Ob eine Geldstrafe in Cent innerhalb der Obergrenze von 2 000 Euro liegt („bis zu“, die Grenze ist eingeschlossen). -/
 def strafeInnerhalbGrenze (strafeCent : Nat) : Bool := decide (strafeCent ≤ 200000)
@@ -331,16 +338,20 @@ theorem strafe_grenze : strafeInnerhalbGrenze 200000 = true ∧ strafeInnerhalbG
 /-- Befund: Z 1 verlangt alle Merkmale (jedes fehlende macht den Tatbestand zunichte), Z 2 genügt allein; die Verdrängung und die
     offene Wertung wirken wie beschrieben. -/
 theorem strafbarkeit_beispiele :
-    strafbarkeit ⟨true, .ja, true, false, false, false, false⟩ = .strafbarBis 200000 ∧
-    strafbarkeit ⟨true, .ja, false, true, false, false, false⟩ = .strafbarBis 200000 ∧
-    strafbarkeit ⟨true, .ja, false, false, false, false, false⟩ = .tatbestandNichtErfuellt ∧
-    strafbarkeit ⟨false, .ja, true, false, false, false, false⟩ = .tatbestandNichtErfuellt ∧
-    strafbarkeit ⟨true, .nein, true, false, false, false, false⟩ = .tatbestandNichtErfuellt ∧
-    strafbarkeit ⟨true, .offen, true, false, false, false, false⟩ = .offen ∧
-    strafbarkeit ⟨false, .offen, false, false, true, false, false⟩ = .strafbarBis 200000 ∧
-    strafbarkeit ⟨true, .ja, true, false, false, true, false⟩ = .verdraengt ∧
-    strafbarkeit ⟨true, .ja, true, false, false, false, true⟩ = .verdraengt ∧
-    strafbarkeit ⟨true, .offen, true, false, false, true, false⟩ = .verdraengt ∧
-    strafbarkeit ⟨false, .nein, false, false, false, true, true⟩ = .tatbestandNichtErfuellt := by decide
+    strafbarkeit ⟨true, .ja, true, false, false, .nein, .nein⟩ = .strafbarBis 200000 ∧
+    strafbarkeit ⟨true, .ja, false, true, false, .nein, .nein⟩ = .strafbarBis 200000 ∧
+    strafbarkeit ⟨true, .ja, false, false, false, .nein, .nein⟩ = .tatbestandNichtErfuellt ∧
+    strafbarkeit ⟨false, .ja, true, false, false, .nein, .nein⟩ = .tatbestandNichtErfuellt ∧
+    strafbarkeit ⟨true, .nein, true, false, false, .nein, .nein⟩ = .tatbestandNichtErfuellt ∧
+    strafbarkeit ⟨true, .offen, true, false, false, .nein, .nein⟩ = .offen ∧
+    strafbarkeit ⟨false, .offen, false, false, true, .nein, .nein⟩ = .strafbarBis 200000 ∧
+    strafbarkeit ⟨true, .ja, true, false, false, .ja, .nein⟩ = .verdraengt ∧
+    strafbarkeit ⟨true, .ja, true, false, false, .nein, .ja⟩ = .verdraengt ∧
+    strafbarkeit ⟨true, .offen, true, false, false, .ja, .nein⟩ = .verdraengt ∧
+    strafbarkeit ⟨false, .nein, false, false, false, .ja, .ja⟩ = .tatbestandNichtErfuellt ∧
+    strafbarkeit ⟨true, .ja, true, false, false, .offen, .nein⟩ = .offen ∧
+    strafbarkeit ⟨true, .ja, true, false, false, .nein, .offen⟩ = .offen ∧
+    strafbarkeit ⟨true, .ja, true, false, false, .offen, .ja⟩ = .verdraengt ∧
+    strafbarkeit ⟨true, .offen, true, false, false, .ja, .offen⟩ = .verdraengt := by decide
 
 end AustrianLawLean.KBGG.RechtshilfeBefreiungenVerwaltungsstrafe

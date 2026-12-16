@@ -41,7 +41,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 38 und § 39 (je 0 Treffer;
 * **Aufwertung (§ 38 Abs 2 Satz 4; aufwertung_grenzen):** mit der Aufwertungszahl vervielfacht, kaufmännisch auf einen Cent gerundet.
 * **Endabrechnung (§ 39 Satz 2; endabrechnung_grenzen):** erst nach Ablauf des Abrechnungsjahres.
 
-**Annahmen:** (1) Beträge in Cent; die Aufwertungszahl ist ein Bruch aus Zähler und Nenner (Eingabe). (2) Die Eigenschaften der Aufwendungen (nachgewiesen, erforderlich, zuordenbar) sind Tatsachen als Eingabe; „Sparsamkeit, Wirtschaftlichkeit und Zweckmäßigkeit“ fließen nur in „erforderlich“ ein. (3) Die Prozentgrenze rechnet vom bisherigen Betrag.
+**Annahmen:** (1) Beträge in Cent; die Aufwertungszahl ist ein Bruch aus Zähler und Nenner (Eingabe). (2) Nachweis und Zuordenbarkeit der Aufwendungen sind Tatsachen als Eingabe; „erforderlich“ ist ein unbestimmter Rechtsbegriff und eine Wertung (Sparsamkeit, Wirtschaftlichkeit und Zweckmäßigkeit fließen nur dort ein); ein feststehendes Nein bei Nachweis oder Zuordenbarkeit schlägt eine offene Erforderlichkeit. (3) Die Prozentgrenze rechnet vom bisherigen Betrag.
+
+## Mutationstest
+
+`python3 tools/mutiere.py` (29 Mutanten, 27 übersetzbar, 25 getötet, 2 überlebt, 2 nicht übersetzbar). Überlebende: (1) `ersatzfaehig`, Vertauschen der Argumente der inneren `Wertung.und`: gleichwertig, weil `und` kommutativ ist (zu `nein_schlaegt_offen`); (2) `neuFestsetzungErforderlich`, `<` statt `≤` im Betrag der Änderung: gleichwertig, weil bei Gleichheit beide Zweige die Differenz 0 liefern. Satz ohne brechenden Mutanten: `abs4_wie_abs3` (`rfl`); `ersatzfaehigNachtraeglich` hat keinen übersetzbaren Mutanten. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -57,6 +61,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.KBGG.FinanzierungAufwandsersatz
 
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
 /-! ## Ersatz des Aufwandes (§ 38) -/
 
 /-- Eine Aufwandsposition der Österreichischen Gesundheitskasse, für die Ersatz verlangt wird (Betrag in Cent). -/
@@ -65,8 +71,9 @@ structure Aufwand where
   betragCent : Nat
   /-- Der Aufwand ist nachgewiesen. -/
   nachgewiesen : Bool
-  /-- Er war erforderlich (unter Berücksichtigung von Sparsamkeit, Wirtschaftlichkeit und Zweckmäßigkeit). -/
-  erforderlich : Bool
+  /-- Er war erforderlich (unter Berücksichtigung von Sparsamkeit, Wirtschaftlichkeit und Zweckmäßigkeit); unbestimmter Rechtsbegriff, daher
+      eine Wertung (`ja`, `nein` oder `offen`). -/
+  erforderlich : Wertung
   /-- Er ist dem Vollzug des Gesetzes zuordenbar. -/
   zuordenbar : Bool
   deriving DecidableEq, Repr
@@ -76,22 +83,37 @@ structure Aufwand where
     einschließlich der Implementierungskosten). Der Ausgleichsfonds für Familienbeihilfen hat sie zu ersetzen.
     @key p38/abs1/satz2
     @key p38/abs3/satz1 -/
-def ersatzfaehig (a : Aufwand) : Bool := a.nachgewiesen && a.erforderlich && a.zuordenbar
+def ersatzfaehig (a : Aufwand) : Wertung :=
+  Wertung.und (Wertung.und (Wertung.ofBool a.nachgewiesen) a.erforderlich) (Wertung.ofBool a.zuordenbar)
 
-/-- Der zu ersetzende Betrag einer Liste von Aufwandspositionen in Cent. -/
-def ersatzbetragCent (l : List Aufwand) : Nat :=
-  (l.filter ersatzfaehig).foldl (fun s a => s + a.betragCent) 0
+/-- Die Summe der Aufwandspositionen in Cent, deren Ersatzfähigkeit das Ergebnis `w` hat. -/
+def betragMit (w : Wertung) (l : List Aufwand) : Nat :=
+  (l.filter (fun a => ersatzfaehig a = w)).foldl (fun s a => s + a.betragCent) 0
+
+/-- Der feststehend zu ersetzende Betrag einer Liste von Aufwandspositionen in Cent (nur die Positionen mit Ergebnis `ja`). -/
+def ersatzbetragCent (l : List Aufwand) : Nat := betragMit .ja l
+
+/-- Der Betrag der Positionen, deren Ersatzfähigkeit offen ist (Cent). -/
+def offenerBetragCent (l : List Aufwand) : Nat := betragMit .offen l
 
 /-- Befund: Jede der drei Voraussetzungen ist nötig; nur die ersatzfähigen Positionen zählen. -/
 theorem ersatzbetrag_beispiele :
-    ersatzbetragCent [⟨100, true, true, true⟩, ⟨200, false, true, true⟩, ⟨400, true, false, true⟩, ⟨800, true, true, false⟩] = 100 ∧
-    ersatzbetragCent [⟨100, true, true, true⟩, ⟨200, true, true, true⟩] = 300 ∧ ersatzbetragCent [] = 0 := by decide
+    ersatzbetragCent [⟨100, true, .ja, true⟩, ⟨200, false, .ja, true⟩, ⟨400, true, .nein, true⟩, ⟨800, true, .ja, false⟩] = 100 ∧
+    ersatzbetragCent [⟨100, true, .ja, true⟩, ⟨200, true, .ja, true⟩] = 300 ∧ ersatzbetragCent [] = 0 ∧
+    ersatzbetragCent [⟨100, true, .offen, true⟩, ⟨200, true, .ja, true⟩] = 200 ∧
+    offenerBetragCent [⟨100, true, .offen, true⟩, ⟨200, true, .ja, true⟩, ⟨400, false, .offen, true⟩] = 100 := by decide
+
+/-- Befund: Ein feststehendes Nein (nicht nachgewiesen oder nicht zuordenbar) schlägt eine offene Erforderlichkeit. -/
+theorem nein_schlaegt_offen :
+    ersatzfaehig ⟨100, false, .offen, true⟩ = .nein ∧ ersatzfaehig ⟨100, true, .offen, false⟩ = .nein ∧
+    ersatzfaehig ⟨100, true, .offen, true⟩ = .offen ∧ ersatzfaehig ⟨100, true, .nein, true⟩ = .nein ∧
+    ersatzfaehig ⟨100, true, .ja, true⟩ = .ja := by decide
 
 /-- § 38 Abs 4 KBGG: Für nachträgliche Anpassungen oder Investitionen, insbesondere technischer Natur, die anlässlich der Vollziehung oder
     von Änderungen des Gesetzes erforderlich werden, ist Abs 3 sinngemäß anzuwenden: Auch sie sind nur ersatzfähig, wenn sie
     nachgewiesen, erforderlich und zuordenbar sind.
     @key p38/abs4 -/
-def ersatzfaehigNachtraeglich (a : Aufwand) : Bool := ersatzfaehig a
+def ersatzfaehigNachtraeglich (a : Aufwand) : Wertung := ersatzfaehig a
 
 /-- Befund: Abs 4 stellt die nachträglichen Anpassungen den einmaligen Aufwendungen gleich. -/
 theorem abs4_wie_abs3 (a : Aufwand) : ersatzfaehigNachtraeglich a = ersatzfaehig a := rfl

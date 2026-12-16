@@ -63,6 +63,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text: § 36, § 37, § 37a, § 37b (
 
 **Annahmen:** (1) Die Rechtslage der Stellen folgt dem Wortlaut; was dort nicht genannt wird, ist `nichtGeregelt`. (2) Die Frist des § 37b rechnet vom Ablauf des 31. Dezember des Jahres der letzten Leistung; sieben Jahre danach endet mit Ablauf des 31. Dezember des siebten Folgejahres, die Löschung ist ab dem folgenden 1. Jänner zulässig. (3) „Nicht mehr benötigt“ ist eine Wertung. (4) Der Datenschutz im Übrigen (DSGVO, Datenschutzgesetz) ist nicht Gegenstand.
 
+## Mutationstest
+
+`python3 tools/mutiere.py` (43 Mutanten, 40 übersetzbar, 40 getötet, 0 überlebt, 3 nicht übersetzbar). Keine Überlebenden. Definitionen ohne Killer: keine.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p36/abs1: Einrichtung einer Datenbank (Organisationsnorm): keine Voraussetzung, Frist oder Ausnahme, die an einem Fall zu prüfen wäre; Zweck und Datenarten stehen in Abs 2.

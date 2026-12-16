@@ -71,7 +71,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 29 (0 Tre
 * § 31 Abs 3a Satz 1 und § 29 zählen „binnen 31 Tagen ab dem Tod des Kindes“ und „zwei Wochen nach dem Eintritt“; ob der Ereignistag mitzählt, sagt der Text nicht. Das Modell rechnet mit dem Tag danach als erstem Tag und nimmt die Verschiebungsregel als Parameter.
 * § 31 Abs 4 Satz 1 und 2 sagen „bis zur Hälfte“. Bei einem ungeraden Centbetrag rundet das Modell die Hälfte ab (höchstens die Hälfte).
 * § 31 Abs 3a Satz 2 verweist auf die „Mindestbezugsdauer“, die das KBGG an anderer Stelle bestimmt (nicht in diesem Paket); das Modell nimmt sie als Eingabe.
-* § 31 Abs 7 Satz 1 nennt „7 Jahren, gerechnet ab Ablauf des Kalenderjahres“; ob ein Fristende am Wochenende auf den nächsten Werktag rückt (bei einer Behörde als Adressatin der Frist), sagt der Text nicht. Das Modell nimmt die Regel als Parameter und zeigt im Beispiel die Verschiebung nach Art 5 EuFrÜb.
+* § 31 Abs 7 Satz 1 bis 3 nennen Fristen von 7 Jahren („gerechnet ab Ablauf des Kalenderjahres“) und von 3 Jahren (Außerkrafttreten und Verjährung). Ob ein Fristende an einem Wochenende oder Feiertag auf den nächsten Werktag rückt, sagt der Text für keinen der drei Sätze, und keine Rechtsprechung entscheidet es für Höchst- und Verjährungsfristen. Das Modell führt für alle drei Sätze beide Lesarten (mit Verschiebung nach `Regel`, ohne Verschiebung) und gibt `offen`, wo sie auseinandergehen (`sieben_jahre_grenzen`, `drei_jahre_grenzen`).
 * § 32 Abs 4 Satz 1 sagt „zweimaliger, schriftlicher Aufforderung“; ob mehr als zwei Aufforderungen ebenfalls genügen, sagt der Text nicht (Annahme: mindestens zwei).
 * § 31 Abs 4 Satz 2 und § 31 Abs 7 Satz 3 nennen zwei verschiedene Fristen für die Berichtigung (vorläufige Aufrechnung ohne Frist, Verjährung des Berichtigungsrechts nach 3 Jahren); das Modell hält nur die Verjährung fest.
 
@@ -86,6 +86,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 29 (0 Tre
 * **Mitwirkung (§ 32; beteiligte_beispiele, kostenersatz_beispiele, ablehnung_grenzen, neuer_antrag_beispiele):** Wer nach Abs 1 und 2 genannt ist; die Ablehnung ohne Ermittlung braucht mindestens zwei Aufforderungen und eine erhebliche Erschwerung.
 
 **Annahmen:** (1) Alle Tage sind Tagesnummern (Datum.toTag), Fristen rechnen mit dem Tag danach als erstem Tag; die Verschiebungsregel (`Regel`) ist ein Parameter, in den Beispielen Art 5 EuFrÜb mit Kalender ohne Karfreitag-Offenheit. (2) Die Tatsachen (Erledigung, Angaben, Mitwirkung, Bezugsjahr) sind Eingaben; „musste erkennen“, „ohne Verzug“, „erheblich erschwert“ und die Unmöglichkeit der Einmalzahlung sind Wertungen. (3) Beträge in Cent, Hälften abgerundet. (4) Die Rückforderung nach § 31 setzt eine vorangegangene Erledigung voraus (Abs 1 „bei Einstellung, Herabsetzung, Widerruf oder Berichtigung“); Abs 2 wird als Erweiterung der Gründe verstanden, nicht als eigene Rückforderung ohne Erledigung.
+
+## Mutationstest
+
+`python3 tools/mutiere.py` (116 Mutanten, 104 übersetzbar, 103 getötet, 1 überlebt, 12 nicht übersetzbar). Überlebender: `rueckforderung`, Vertauschen der Argumente einer `Wertung.oder`: gleichwertig, weil `oder` kommutativ ist. Satz ohne brechenden Mutanten: `gutglaeubiger_verbrauch_unerheblich` (Aussage über alle Eingaben, das Feld wird nirgends gelesen); `jahresfristEnde` und `jahresfristAbgelaufenVerschoben` haben keinen übersetzbaren Mutanten, werden aber durch die Beispiele in `sieben_jahre_grenzen` und `drei_jahre_grenzen` mit abgedeckt. Definitionen ohne Killer: keine.
 
 ## Nicht modelliert
 
@@ -395,48 +399,74 @@ theorem zinsen_beispiele : zinsenAusbedingbar true = some false ∧ zinsenAusbed
 /-- Der letzte Tag der Frist von `jahre` Jahren ab einem Datum (dasselbe Kalenderdatum nach `jahre` Jahren), als Tagesnummer. -/
 def jahresfristEnde (beginn : Datum) (jahre : Nat) : Nat := Datum.toTag (beginn.plusJahre jahre)
 
-/-- § 31 Abs 7 Satz 1 KBGG: Ein Bescheid über die Rückforderung ist nur binnen 7 Jahren, gerechnet ab Ablauf des Kalenderjahres, in dem
-    die Leistungen zu Unrecht bezogen wurden, zulässig. Die Frist endet daher mit Ablauf des 31. Dezember des siebten Jahres nach dem
-    Bezugsjahr, verschoben nach `regel`, falls dieser Tag frei ist.
-    @key p31/abs7/satz1 -/
-def bescheidBinnenSiebenJahren (regel : Regel) (kal : Fristkalender) (bezugsjahr bescheidTag : Nat) : Wertung :=
+/-- Zwei Lesarten einer Frist (mit und ohne Verschiebung eines freien Endtages): Wo sie auseinandergehen, ist das Ergebnis `offen`. Der Wortlaut
+    des § 31 Abs 7 sagt nicht, ob die Verschiebungsregel auch für Höchst- und Verjährungsfristen gilt; keine Rechtsprechung entscheidet das. -/
+def lesartenAbgleich (a b : Wertung) : Wertung := if a = b then a else .offen
+
+/-- § 31 Abs 7 Satz 1 KBGG, Lesart mit Verschiebung: Die Frist endet mit Ablauf des 31. Dezember des siebten Jahres nach dem Bezugsjahr,
+    verschoben nach `regel`, falls dieser Tag frei ist. -/
+def bescheidBinnenSiebenJahrenVerschoben (regel : Regel) (kal : Fristkalender) (bezugsjahr bescheidTag : Nat) : Wertung :=
   (regel.ende kal (Datum.toTag ⟨bezugsjahr + 7, 12, 31⟩)).rechtzeitig bescheidTag
 
+/-- § 31 Abs 7 Satz 1 KBGG: Ein Bescheid über die Rückforderung ist nur binnen 7 Jahren, gerechnet ab Ablauf des Kalenderjahres, in dem
+    die Leistungen zu Unrecht bezogen wurden, zulässig. Die Frist endet mit Ablauf des 31. Dezember des siebten Jahres nach dem Bezugsjahr;
+    ob ein freier Endtag verschoben wird, sagt der Text nicht: beide Lesarten (mit Verschiebung nach `regel`, ohne Verschiebung), `offen`, wo sie
+    auseinandergehen.
+    @key p31/abs7/satz1 -/
+def bescheidBinnenSiebenJahren (regel : Regel) (kal : Fristkalender) (bezugsjahr bescheidTag : Nat) : Wertung :=
+  lesartenAbgleich (bescheidBinnenSiebenJahrenVerschoben regel kal bezugsjahr bescheidTag)
+    (Wertung.ofBool (decide (bescheidTag ≤ Datum.toTag ⟨bezugsjahr + 7, 12, 31⟩)))
+
 /-- Befund: Für Bezüge im Jahr 2020 ist ein Bescheid bis 31. Dezember 2027 zulässig, ab 1. Jänner 2028 nicht (der 31. Dezember 2027
-    ist ein Freitag und kein freier Tag); für 2021 gilt wegen des Sonntags, 31. Dezember 2028, und des Feiertags am Montag, 1. Jänner 2029,
-    die Verlängerung auf Dienstag, 2. Jänner 2029 (Art 5 EuFrÜb). -/
+    ist ein Freitag und kein freier Tag); für 2021 ist der 31. Dezember 2028 ein Sonntag und der 1. Jänner 2029 ein Feiertag: Mit Verschiebung
+    (Art 5 EuFrÜb) reicht ein Bescheid bis Dienstag, 2. Jänner 2029; ohne Verschiebung nicht. Die Lesarten gehen am 1. und 2. Jänner 2029
+    auseinander (Ergebnis `offen`); am 31. Dezember 2028 selbst und ab 3. Jänner 2029 stimmen sie überein. -/
 theorem sieben_jahre_grenzen :
     bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2020 (Datum.toTag ⟨2027, 12, 31⟩) = .ja ∧
     bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2020 (Datum.toTag ⟨2028, 1, 1⟩) = .nein ∧
-    bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2029, 1, 2⟩) = .ja ∧
-    bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2029, 1, 3⟩) = .nein := by
+    bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2028, 12, 31⟩) = .ja ∧
+    bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2029, 1, 1⟩) = .offen ∧
+    bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2029, 1, 2⟩) = .offen ∧
+    bescheidBinnenSiebenJahren .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2029, 1, 3⟩) = .nein ∧
+    bescheidBinnenSiebenJahrenVerschoben .art5 (argKalender .nein) 2021 (Datum.toTag ⟨2029, 1, 2⟩) = .ja := by
   decide +kernel
 
 /-- Läuft eine Frist von `jahre` Jahren ab `beginn` zum Tag `heute` schon ab (`ja`), nicht (`nein`)? Das Ende ist das Datum nach `jahre`
     Jahren, verschoben nach `regel`; „abgelaufen“ ab dem Tag danach. -/
-def jahresfristAbgelaufen (regel : Regel) (kal : Fristkalender) (beginn : Datum) (jahre heute : Nat) : Wertung :=
+def jahresfristAbgelaufenVerschoben (regel : Regel) (kal : Fristkalender) (beginn : Datum) (jahre heute : Nat) : Wertung :=
   Wertung.nicht ((regel.ende kal (jahresfristEnde beginn jahre)).rechtzeitig heute)
 
+/-- Dieselbe Frage in beiden Lesarten (mit Verschiebung nach `regel`, ohne Verschiebung): `offen`, wo sie auseinandergehen (§ 31 Abs 7 Satz 2
+    und 3 sagen nicht, ob für diese Fristen die Verschiebung gilt). -/
+def jahresfristAbgelaufen (regel : Regel) (kal : Fristkalender) (beginn : Datum) (jahre heute : Nat) : Wertung :=
+  lesartenAbgleich (jahresfristAbgelaufenVerschoben regel kal beginn jahre heute)
+    (Wertung.ofBool (decide (jahresfristEnde beginn jahre < heute)))
+
 /-- § 31 Abs 7 Satz 2 KBGG: Ein Rückforderungsbescheid tritt nach Ablauf von 3 Jahren ab Eintritt der Rechtskraft außer Kraft, wenn er
-    bis dahin nicht vollzogen wurde (§ 68 Abs 2 ASVG zweiter und dritter Satz gelten sinngemäß: nicht modelliert).
+    bis dahin nicht vollzogen wurde (§ 68 Abs 2 ASVG zweiter und dritter Satz gelten sinngemäß: nicht modelliert). Beide Lesarten zur
+    Verschiebung des Endes (siehe `jahresfristAbgelaufen`).
     @key p31/abs7/satz2 -/
 def bescheidAusserKraft (regel : Regel) (kal : Fristkalender) (rechtskraft : Datum) (vollzogen : Bool) (heute : Nat) : Wertung :=
   Wertung.und (Wertung.ofBool (!vollzogen)) (jahresfristAbgelaufen regel kal rechtskraft 3 heute)
 
 /-- § 31 Abs 7 Satz 3 KBGG: Das Recht auf Berichtigung der vorläufigen Auszahlung nach § 33 Abs 5 mangels Einkommensteuerbescheid und
     auf Berichtigung wegen Abänderung oder Aufhebung des Einkommensteuerbescheides verjährt nach Ablauf von 3 Jahren ab Bezugsbeginn.
+    Beide Lesarten zur Verschiebung des Endes (siehe `jahresfristAbgelaufen`).
     @key p31/abs7/satz3 -/
 def berichtigungVerjaehrt (regel : Regel) (kal : Fristkalender) (bezugsbeginn : Datum) (heute : Nat) : Wertung :=
   jahresfristAbgelaufen regel kal bezugsbeginn 3 heute
 
-/-- Befund: Rechtskraft am Mittwoch, 1. Dezember 2027: Ende nach drei Jahren am Sonntag, 1. Dezember 2030, verlängert auf Montag,
-    2. Dezember 2030; am Dienstag, 3. Dezember 2030, ist der Bescheid außer Kraft, wenn er nicht vollzogen wurde, sonst nie; die
-    Verjährung der Berichtigung folgt demselben Ende. -/
+/-- Befund: Rechtskraft am Mittwoch, 1. Dezember 2027: Ende nach drei Jahren am Sonntag, 1. Dezember 2030. Mit Verschiebung (Art 5 EuFrÜb)
+    endet die Frist am Montag, 2. Dezember 2030, ohne Verschiebung am Sonntag; am 2. Dezember 2030 gehen die Lesarten auseinander (`offen`);
+    am Dienstag, 3. Dezember 2030, ist der Bescheid außer Kraft, wenn er nicht vollzogen wurde, sonst nie; die Verjährung der Berichtigung
+    folgt demselben Ende. -/
 theorem drei_jahre_grenzen :
-    bescheidAusserKraft .art5 (argKalender .nein) ⟨2027, 12, 1⟩ false (Datum.toTag ⟨2030, 12, 2⟩) = .nein ∧
+    bescheidAusserKraft .art5 (argKalender .nein) ⟨2027, 12, 1⟩ false (Datum.toTag ⟨2030, 12, 1⟩) = .nein ∧
+    bescheidAusserKraft .art5 (argKalender .nein) ⟨2027, 12, 1⟩ false (Datum.toTag ⟨2030, 12, 2⟩) = .offen ∧
     bescheidAusserKraft .art5 (argKalender .nein) ⟨2027, 12, 1⟩ false (Datum.toTag ⟨2030, 12, 3⟩) = .ja ∧
     bescheidAusserKraft .art5 (argKalender .nein) ⟨2027, 12, 1⟩ true (Datum.toTag ⟨2030, 12, 3⟩) = .nein ∧
-    berichtigungVerjaehrt .art5 (argKalender .nein) ⟨2027, 12, 1⟩ (Datum.toTag ⟨2030, 12, 2⟩) = .nein ∧
+    berichtigungVerjaehrt .art5 (argKalender .nein) ⟨2027, 12, 1⟩ (Datum.toTag ⟨2030, 12, 2⟩) = .offen ∧
+    jahresfristAbgelaufenVerschoben .art5 (argKalender .nein) ⟨2027, 12, 1⟩ 3 (Datum.toTag ⟨2030, 12, 2⟩) = .nein ∧
     berichtigungVerjaehrt .art5 (argKalender .nein) ⟨2027, 12, 1⟩ (Datum.toTag ⟨2030, 12, 3⟩) = .ja := by
   decide +kernel
 
