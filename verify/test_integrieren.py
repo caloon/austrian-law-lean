@@ -79,12 +79,13 @@ def klon(d: Path, treiber: bool) -> Path:
     for f in ("tools/integrieren.py", "tools/grundrechte_karte.py", "tools/saetze.py", "tools/merge_stand.py",
               "tools/git_einrichten.sh", "tools/stand_daten.py", ".gitattributes"):
         shutil.copy(ROOT / f, repo / f)
-    if (repo / "stand.json").exists():   # Stand wie im Arbeitsverzeichnis (je Gesetz), auch vor dem ersten Commit
-        (repo / "stand.json").unlink()
-        shutil.copytree(ROOT / "stand", repo / "stand")
+    # Stand wie im Arbeitsverzeichnis (je Gesetz), auch vor dem ersten Commit
+    (repo / "stand.json").unlink(missing_ok=True)
+    shutil.rmtree(repo / "stand", ignore_errors=True)
+    shutil.copytree(ROOT / "stand", repo / "stand")
     sh(repo, "git", "config", "user.email", "test@example.invalid")
     sh(repo, "git", "config", "user.name", "Test")
-    sh(repo, "git", "add", "-A", "tools", ".gitattributes", "stand", "stand.json")
+    sh(repo, "git", "add", "-A", ".")
     sh(repo, "git", "commit", "-q", "-am", "Werkzeug", ok=False)
     if treiber:   # Merge-Treiber für stand/*.json: --nach-merge behält dessen Ergebnis
         sh(repo, "sh", "tools/git_einrichten.sh")
