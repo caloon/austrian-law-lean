@@ -62,6 +62,49 @@ ART1_1993 = ("Dem vom Rechnungshof dem Nationalrat vorgelegten Bundesrechnungsab
              "erteilt.")
 
 
+# Hundertsätze der Kaufkraftausgleichszulagen (RIS, Art. 1 und Ingress, gekürzt auf wenige Dienstorte; Wortlaut sonst unverändert)
+KK_2007 = ("Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen - August 2007 BGBl. II Nr. 208/2007 Art. 1 "
+           "23.08.2007 Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von "
+           "Kaufkraftzulagen nach § 21b Abs. 1 GehG für den Monat August 2007 jeweils wie folgt festgesetzt: Abidjan "
+           "........................................................ 25 Abu Dhabi ...................................................... – "
+           "Yverdon-les-Bains .............................................. 12 Zürich ......................................................... 15")
+KK_2026 = ("Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen für im Ausland verwendete Beamte und "
+           "Vertragsbedienstete des Bundes – November 2026 BGBl. II Nr. 319/2026 V Art. 1 06.11.2026 63/02 Gehaltsgesetz 1956 Für "
+           "nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen nach "
+           "§ 21b Abs. 1 GehG für den Monat November 2026 wie folgt festgesetzt: Abu Dhabi 1   Damaskus –   Luxemburg 7   San Francisco 22 "
+           "Abuja –   Den Haag 10   Ho Chi Minh City –   Sankt Petersburg 2 06.11.2026 20013327 NOR40281710")
+KK_STRICH_ASCII_NBSP = ("Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+                        "nach § 21b Abs. 1 GehG für den Monat Juni 2008 wie folgt festgesetzt: Ferney–Voltaire 9 Toronto 4 Warschau - \xa0 \xa0 "
+                        "Tiflis - Tripolis - Washington -")
+KK_OHNE_WERT = ("Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+                "nach § 21b Abs. 1 GehG für den Monat Februar 2008 wie folgt festgesetzt: Wilna - Yverdon-les-Bains 16 Zürich")
+KK_BILD = ("Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen - Februar 2010 BGBl. II Nr. 37/2010 Art. 1 "
+           "29.01.2010 Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+           "nach §\xa021b Abs.\xa01 GehG für den Monat Februar 2010 wie folgt festgesetzt:")
+# Echte Textproben (RIS), gekürzt auf wenige Dienstorte: Mai 2008 (BGBl. II Nr. 135/2008, Unterschrift „Plassnik“ vor der Tabelle, Abidjan fehlt als
+# eigener Name) und Juni 2009 (BGBl. II Nr. 170/2009, bei London steht kein Wert, im authentischen BGBl 4).
+KK_MAI_2008_PLASSNIK = ("Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+                        "nach § 21b Abs. 1 GehG für den Monat Mai 2008 jeweils wie folgt festgesetzt: Plassnik Abidjan 25 Abu Dhabi - Abuja - "
+                        "Addis Abeba - Agram 2 Albacete 2 Algier - Amman - Ankara - Astana - Athen 6")
+KK_JUNI_2009_LONDON = ("Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+                       "nach § 21b Abs. 1 GehG für den Monat Juni 2009 wie folgt festgesetzt: Abu Dhabi – Damaskus – Los Angeles – "
+                       "Chisinau – Lima – Rabat – \xa0 \xa0 Confignon 23 Lissabon 5 Riga 12 \xa0 \xa0 Dakar 20 London \xa0 Rio de Janeiro 5")
+KK_ANDERE = ("Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+             "nach § 21b Abs. 1 GehG für den Monat Juli 2009 wie folgt festgesetzt: Abidjan 25 Abu Dhabi - Dakar 20 London 4 "
+             "Rio de Janeiro 5 Riga 12")
+KK_ANDERE_2 = ("Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von Kaufkraftausgleichszulagen "
+               "nach § 21b Abs. 1 GehG für den Monat August 2009 wie folgt festgesetzt: Abidjan 24 Abu Dhabi - Dakar 20 London 4 "
+               "Rio de Janeiro 5 Mezőberény 3")
+KK_KOPF = ("Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen für im Ausland verwendete Beamte und "
+           "Vertragsbedienstete des Bundes – November 2026 BGBl. II Nr. 319/2026 V § 0 06.11.2026 63/02 Gehaltsgesetz 1956 Verordnung der "
+           "Bundesministerin für europäische und internationale Angelegenheiten über die Festsetzung von Hundertsätzen für die Bemessung "
+           "von Kaufkraftausgleichszulagen für im Ausland verwendete Beamte und Vertragsbedienstete des Bundes StF: BGBl. II Nr. 319/2026 "
+           "Auf Grund des § 21b Abs. 2 und 3 des Gehaltsgesetzes 1956 (GehG), BGBl. Nr. 54, zuletzt geändert durch das Bundesgesetz BGBl. I "
+           "Nr. 22/2026, wird im Einvernehmen mit dem Bundeskanzler verordnet:")
+KK_KURZTITEL = ("Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen für im Ausland verwendete Beamte und "
+                "Vertragsbedienstete des Bundes – November 2026")
+
+
 def fake_doc(nor: str, bez: str, organ: str, inkraft: str, kurztitel: str, titel: str = "", gesetzesnummer: str = "1") -> dict:
     """Ein Datensatz wie ihn das RIS liefert (nur die Felder, die `doc_felder` liest)."""
     return {"Data": {"Metadaten": {"Technisch": {"ID": nor}, "Bundesrecht": {
@@ -87,7 +130,7 @@ class FakeQuelle(gf.Quelle):
     def text(self, nor: str) -> str:
         return self._texte[nor]
 
-    def bgbl_auth(self, nummer: str, jahr: int) -> dict | None:
+    def bgbl_auth(self, nummer: str, jahr: int, teil: str = "I") -> dict | None:
         return self._bgbl.get((nummer, jahr))
 
 
@@ -260,6 +303,171 @@ class TestFelder(unittest.TestCase):
         self.assertEqual(gf.beleg_zu(q, gf.Grundlage("FHStG", "10", 1, None), "2005-06-01"), ("offen", None, None))
         q = FakeQuelle({}, {"A": "(1)", "B": "(1)"}, normen={("10010060", "26", "2001-09-01"): [{"nor": "A"}, {"nor": "B"}]})
         self.assertEqual(gf.beleg_zu(q, gf.Grundlage("UniStG", "26", 1, None), "2001-09-01"), ("offen", None, None))   # mehrdeutig
+
+
+class TestKaufkraft(unittest.TestCase):
+    def test_monat_aus_wortlaut_und_titel(self) -> None:
+        self.assertEqual(gf.kaufkraft_monat(KK_2026), (2026, 11))
+        self.assertEqual(gf.kaufkraft_monat(KK_2007), (2007, 8))   # „jeweils“ im Wortlaut
+        self.assertEqual(gf.kaufkraft_titel_monat(KK_KURZTITEL), (2026, 11))
+        self.assertEqual(gf.kaufkraft_titel_monat("Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen - Februar 2013 "),
+                         (2013, 2))   # alte Schreibweise: Bindestrich statt Gedankenstrich, Leerzeichen am Ende
+        self.assertEqual(gf.kaufkraft_titel_monat("Festsetzung … – Jänner 2008"), (2008, 1))
+        self.assertIsNone(gf.kaufkraft_monat("Der Monat steht nicht im Text."))
+        self.assertIsNone(gf.kaufkraft_titel_monat("Festsetzung von Hundertsätzen ohne Monat"))
+
+    def test_tabelle_alt_mit_punktreihen(self) -> None:
+        self.assertEqual(gf.kaufkraft_tabelle(KK_2007), [("Abidjan", 25), ("Abu Dhabi", "strich"), ("Yverdon-les-Bains", 12), ("Zürich", 15)])
+
+    def test_tabelle_neu_in_spalten_mit_nachspann(self) -> None:
+        self.assertEqual(gf.kaufkraft_tabelle(KK_2026),
+                         [("Abu Dhabi", 1), ("Damaskus", "strich"), ("Luxemburg", 7), ("San Francisco", 22), ("Abuja", "strich"),
+                          ("Den Haag", 10), ("Ho Chi Minh City", "strich"), ("Sankt Petersburg", 2)])
+
+    def test_tabelle_striche_ascii_nbsp_und_name_mit_gedankenstrich(self) -> None:
+        z = gf.kaufkraft_tabelle(KK_STRICH_ASCII_NBSP)
+        self.assertEqual(z, [("Ferney–Voltaire", 9), ("Toronto", 4), ("Warschau", "strich"), ("Tiflis", "strich"),
+                             ("Tripolis", "strich"), ("Washington", "strich")])
+
+    def test_tabelle_dienstort_ohne_wert_wird_nicht_geraten(self) -> None:
+        self.assertEqual(gf.kaufkraft_tabelle(KK_OHNE_WERT), [("Wilna", "strich"), ("Yverdon-les-Bains", 16), ("Zürich", "ohne")])
+
+    def test_tabelle_als_bild_ist_none(self) -> None:
+        self.assertIsNone(gf.kaufkraft_tabelle(KK_BILD))
+
+    def test_tabelle_unsicher_ist_none(self) -> None:
+        kopf = "für den Monat Mai 2014 wie folgt festgesetzt: "
+        self.assertIsNone(gf.kaufkraft_tabelle(kopf + "25 Abu Dhabi 3"))          # Wert ohne Namen davor
+        self.assertIsNone(gf.kaufkraft_tabelle(kopf + "Wien1 3 Bern 4"))           # Ziffer im Wort des Namens: nicht sicher
+        self.assertIsNone(gf.kaufkraft_tabelle("Kein Satz, der die Tabelle einleitet. Abu Dhabi 3"))
+
+    def test_name_ohne_wert_verschmilzt_still_mit_dem_naechsten(self) -> None:
+        """Der Leser kann das nicht sehen: Aus „Plassnik Abidjan 25“ wird ein Name, aus „London  Rio de Janeiro 5“ auch."""
+        mai = gf.kaufkraft_tabelle(KK_MAI_2008_PLASSNIK)
+        self.assertEqual(mai[0], ("Plassnik Abidjan", 25))
+        juni = gf.kaufkraft_tabelle(KK_JUNI_2009_LONDON)
+        self.assertIn(("London Rio de Janeiro", 5), juni)
+        self.assertIn(("Confignon", 23), juni)
+
+    def test_verschmolzene_namen_werden_erkannt(self) -> None:
+        mai, juni = gf.kaufkraft_tabelle(KK_MAI_2008_PLASSNIK), gf.kaufkraft_tabelle(KK_JUNI_2009_LONDON)
+        a, b = gf.kaufkraft_tabelle(KK_ANDERE), gf.kaufkraft_tabelle(KK_ANDERE_2)
+        self.assertEqual(gf.kaufkraft_verschmolzen([mai, juni, a, b]),
+                         [["Plassnik Abidjan"], ["London Rio de Janeiro"], [], []])
+        # echte Einmal-Orte bleiben (kein Teil ist ein bekannter Name), Tabellen ohne Text zählen nicht
+        self.assertEqual(gf.kaufkraft_verschmolzen([b, None, a]), [[], [], []])
+        self.assertEqual(gf.kaufkraft_verschmolzen([[("Mezőberény", 3), ("Wien", 1)], [("Wien", 2)], [("Wien", 3)]]), [[], [], []])
+        # ein Teil muss in mindestens zwei Tabellen als eigener Name stehen (Schwelle 2, vorn und hinten): ein einziger Beleg genügt nicht
+        self.assertEqual(gf.kaufkraft_verschmolzen([[("Rio Neu", 1)], [("Rio", 1)]]), [[], []])
+        self.assertEqual(gf.kaufkraft_verschmolzen([[("Neu Rio", 1)], [("Rio", 1)]]), [[], []])
+        self.assertEqual(gf.kaufkraft_verschmolzen([[("Rio Neu", 1)], [("Rio", 1)], [("Rio", 2)]]), [["Rio Neu"], [], []])
+        self.assertEqual(gf.kaufkraft_verschmolzen([[("Neu Rio", 1)], [("Rio", 1)], [("Rio", 2)]]), [["Neu Rio"], [], []])
+        # ein Name, der in zwei Tabellen steht, wird nie beanstandet (auch wenn er aus bekannten Teilen besteht)
+        self.assertEqual(gf.kaufkraft_verschmolzen([[("Rio Wien", 1)], [("Rio Wien", 2)], [("Rio", 1)], [("Rio", 3)], [("Wien", 1)],
+                                                    [("Wien", 2)]]), [[], [], [], [], [], []])
+
+    def test_verschmolzene_tabelle_wird_none_und_gemeldet(self) -> None:
+        """Wie in den Daten: Die Tabelle mit dem verschmolzenen Namen wird `zeilen := none`, nie geraten; die anderen bleiben."""
+        organ = "BGBl. II Nr. {n}/2008"
+        eintraege = {"1": ("Mai 2008", KK_MAI_2008_PLASSNIK), "2": ("Juli 2009", KK_ANDERE), "3": ("August 2009", KK_ANDERE_2)}
+        docs, texte, bgbl = {}, {}, {}
+        for i, (monat, art1) in eintraege.items():
+            o = organ.format(n=i)
+            kt = f"Festsetzung von Hundertsätzen für die Bemessung von Kaufkraftausgleichszulagen – {monat}"
+            docs[i] = [fake_doc(f"K{i}", "§ 0", o, "2008-06-01", kt, gesetzesnummer=i), fake_doc(f"A{i}", "Art. 1", o, "2008-06-01", kt, gesetzesnummer=i)]
+            texte.update({f"K{i}": KK_KOPF, f"A{i}": art1})
+            bgbl[(i, 2008)] = {"Ausgabedatum": "2008-05-31"}
+        q = FakeQuelle(docs, texte, bgbl)
+        offen: list[str] = []
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag(i, "x") for i in eintraege]):
+            text = gf.kaufkraft_lean(q, offen)
+        self.assertTrue(any("1:" in o and "verschmilzt" in o and "Plassnik Abidjan" in o for o in offen), offen)
+        self.assertEqual(text.count("zeilen := none,"), 1)
+        self.assertNotIn("Plassnik", text)
+        self.assertIn('def orteNamen : List String := ["Abidjan", "Abu Dhabi", "Dakar", "London", "Mezőberény", "Riga", "Rio de Janeiro"]', text)
+
+    def test_grundlage(self) -> None:
+        self.assertEqual(gf.kaufkraft_grundlage(KK_KOPF), ("21b", [2, 3]))
+        self.assertEqual(gf.kaufkraft_grundlage("Auf Grund des § 21b Abs. 2 und 3 des Gehaltsgesetzes 1956, BGBl. Nr. 54, zuletzt geändert "
+                                                 "durch das Bundesgesetz BGBl. I Nr. 53/2007, wird verordnet:"), ("21b", [2, 3]))
+        self.assertIsNone(gf.kaufkraft_grundlage("Auf Grund des Kriegsmaterialgesetzes wird verordnet:"))
+
+    def quelle(self, art1: str = KK_2026, bgbl: dict | None = None) -> FakeQuelle:
+        organ = "BGBl. II Nr. 319/2026"
+        docs = [fake_doc("NOR2", "Art. 1", organ, "2026-11-06", KK_KURZTITEL, gesetzesnummer="20013327"),
+                fake_doc("NOR1", "§ 0", organ, "2026-11-06", KK_KURZTITEL, gesetzesnummer="20013327")]
+        return FakeQuelle({"20013327": docs}, {"NOR2": art1, "NOR1": KK_KOPF},
+                          {("319", 2026): bgbl if bgbl is not None else {"Ausgabedatum": "2026-11-05"}})
+
+    def test_verordnung_sicher(self) -> None:
+        offen: list[str] = []
+        k = gf.kaufkraft(self.quelle(), gf.Eintrag("20013327", "x"), offen)
+        self.assertEqual((k.monat, k.titel_monat, k.teil, k.nr, k.bgbl_jahr), ((2026, 11), (2026, 11), "II", 319, 2026))
+        self.assertEqual(k.nachtraege, [])
+        self.assertEqual((k.ausgabe, k.inkraft, k.grundlage), ("2026-11-05", "2026-11-06", ("21b", [2, 3])))
+        self.assertEqual((k.nor, k.nor_kopf, len(k.zeilen)), ("NOR2", "NOR1", 8))
+        self.assertEqual(offen, [])
+
+    def test_verordnung_mit_luecken_meldet_offen(self) -> None:
+        offen: list[str] = []
+        k = gf.kaufkraft(self.quelle(KK_BILD, bgbl={}), gf.Eintrag("20013327", "x"), offen)
+        self.assertIsNone(k.zeilen)
+        self.assertIsNone(k.ausgabe)
+        self.assertEqual((k.monat, k.titel_monat), ((2010, 2), (2026, 11)))   # der Wortlaut nennt Februar 2010, der Kurztitel November 2026
+        self.assertTrue(any("Tabelle nicht gelesen" in o for o in offen))
+        self.assertTrue(any("Ausgabedatum" in o for o in offen))
+        self.assertTrue(any("Kurztitel" in o and "weicht" in o for o in offen))
+
+    def test_nachtrag_fuer_frueheren_monat(self) -> None:
+        """Wie BGBl. II Nr. 432/2020: § 1 für Oktober 2020, § 2 für Juli 2020 mit zwei Dienstorten."""
+        organ = "BGBl. II Nr. 319/2026"
+        docs = [fake_doc("NOR1", "§ 0", organ, "2026-11-06", KK_KURZTITEL, gesetzesnummer="20013327"),
+                fake_doc("NOR2", "§ 1", organ, "2026-11-06", KK_KURZTITEL, gesetzesnummer="20013327"),
+                fake_doc("NOR3", "§ 2", organ, "2026-11-06", KK_KURZTITEL, gesetzesnummer="20013327")]
+        nachtrag = ("§ 2. Für nachstehend angeführte Dienstorte im Ausland wird der Hundertsatz für die Bemessung von "
+                    "Kaufkraftausgleichszulagen nach § 21b Abs. 1 GehG für den Monat Juli 2026 wie folgt festgesetzt: Jeddah 5 \xa0 \xa0 Riyadh 4")
+        q = FakeQuelle({"20013327": docs}, {"NOR1": KK_KOPF, "NOR2": KK_2026, "NOR3": nachtrag}, {("319", 2026): {"Ausgabedatum": "2026-11-05"}})
+        offen: list[str] = []
+        k = gf.kaufkraft(q, gf.Eintrag("20013327", "x"), offen)
+        self.assertEqual((k.monat, k.nor, len(k.zeilen)), ((2026, 11), "NOR2", 8))
+        self.assertEqual(k.nachtraege, [gf.Nachtrag((2026, 7), [("Jeddah", 5), ("Riyadh", 4)], "NOR3")])
+        self.assertTrue(any("weitere Tabelle" in o for o in offen))
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20013327", "x")]):
+            text = gf.kaufkraft_lean(q, [])
+        self.assertIn('"Jeddah", "Luxemburg", "Riyadh"', text)   # Jeddah = 5, Riyadh = 7
+        self.assertIn('nachtraege := [⟨some ⟨2026, 7⟩, some [⟨5, Satz.prozent 5⟩, ⟨7, Satz.prozent 4⟩], "NOR3"⟩]', text)
+
+    def test_keine_tabelle_ist_ein_fehler(self) -> None:
+        organ = "BGBl. II Nr. 319/2026"
+        docs = [fake_doc("NOR1", "§ 0", organ, "2026-11-06", KK_KURZTITEL, gesetzesnummer="20013327")]
+        with self.assertRaises(ValueError):
+            gf.kaufkraft(FakeQuelle({"20013327": docs}, {"NOR1": KK_KOPF}), gf.Eintrag("20013327", "x"), [])
+
+    def test_dienstort_ohne_wert_steht_in_der_meldung(self) -> None:
+        offen: list[str] = []
+        gf.kaufkraft(self.quelle(KK_OHNE_WERT.replace("Februar 2008", "November 2026")), gf.Eintrag("20013327", "x"), offen)
+        self.assertTrue(any("Dienstort ohne Wert" in o and "Zürich" in o for o in offen))
+
+    def test_lean_datei(self) -> None:
+        q = self.quelle()
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20013327", "x")]):
+            text = gf.kaufkraft_lean(q, [])
+        self.assertIn("erzeugt von tools/gruppen_formal.py, nicht von Hand ändern", text)
+        self.assertIn("monat := some ⟨2026, 11⟩, titelMonat := some ⟨2026, 11⟩, bgbl := ⟨BglTeil.ii, 319, 2026⟩", text)
+        self.assertIn("nachtraege := [],", text)
+        self.assertIn("ausgabe := some ⟨2026, 11, 5⟩, inkraft := ⟨2026, 11, 6⟩", text)
+        self.assertIn("grundlage := some ⟨\"21b\", [2, 3]⟩", text)
+        # Dienstorte stehen als Stelle in `orteNamen` (alphabetisch): Abu Dhabi = 0, Abuja = 1, Damaskus = 2
+        self.assertIn('def orteNamen : List String := ["Abu Dhabi", "Abuja", "Damaskus", "Den Haag"', text)
+        self.assertIn("zeilen := some [⟨0, Satz.prozent 1⟩, ⟨2, Satz.strich⟩, ", text)
+        self.assertIn("norKopf := \"NOR1\"", text)
+
+    def test_lean_ohne_tabelle_und_ohne_wert(self) -> None:
+        q = self.quelle(KK_BILD.replace("Februar 2010", "November 2026"))
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20013327", "x")]):
+            text = gf.kaufkraft_lean(q, [])
+        self.assertIn("zeilen := none,", text)
+        self.assertEqual(gf.lean_kaufkraft_satz("ohne"), "Satz.ohneWert")
 
 
 class TestSpeicher(unittest.TestCase):
