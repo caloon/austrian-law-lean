@@ -62,6 +62,8 @@ Modell (Rechnung mit ganzen Zahlen), keine Rechtsprechungssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 NoVAG (Ergänzung zu `NoVAG/Tarif.lean`; keine eigene Rechtsprechung) | `satzPkw_null_gdw`, `satzPkw_hoechst_gdw`, `steuerPkw_null_gdw_ohne_malus`, `steuerPkw_malus_je_gramm`, `satzKraftrad_dreissig_gdw`, `satzKraftradOhneCo2_null_gdw`, `altwerte_gdw`
+
 namespace AustrianLawLean.NoVAG.TarifAllaussagen
 
 open AustrianLawLean.NoVAG.Tarif

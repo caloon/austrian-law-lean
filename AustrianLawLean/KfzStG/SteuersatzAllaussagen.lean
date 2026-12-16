@@ -39,6 +39,8 @@ sie auslegen würde.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 KfzStG 1992 (Sätze für alle Eingaben zu `KfzStG.Steuersatz`) | `pkw_wltp_jahr_monoton`, `pkw_hybrid_jahr_nicht_monoton`, `uebrige_neu_deckel_gdw`, `krad_elektro_vergleich_gdw`, `schwer_anhaenger_nie_teurer`
+
 namespace AustrianLawLean.KfzStG.SteuersatzAllaussagen
 
 open VersStG.Motorbezogen

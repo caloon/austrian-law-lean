@@ -26,6 +26,8 @@ Alle Sätze sind Sätze über das Modell: `steuer` bildet nur die Liste der zuge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2 Abs 4, 3, 17 PakStG (Ergänzung zu `PakStG/Steuer.lean`; Wortlaut dort) | `steuer_ersparnis`, `steuer_gleich_gdw`, `steuer_append`, `versandhaendler_nur_summe`, `steuerDerZustellung_vor_inkrafttreten`
+
 namespace AustrianLawLean.PakStG.SteuerAllaussagen
 
 open AustrianLawLean.PakStG.Steuer

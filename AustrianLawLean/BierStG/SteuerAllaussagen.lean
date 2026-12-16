@@ -61,6 +61,8 @@ Wie in `BierStG.Steuer` (Steuerlager, der Antrag dessen, der die Steuer entricht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 BierStG 2022 (Staffel, Erstattung, Abs 6, Abs 4) für alle Eingaben | `staffel_gdw`, `gesamtsteuer_streng_monoton`, `erstattung_formel`, `erstattung_gdw`, `erstattung_rundung_gleich`, `verbunden_nie_besser`
+
 namespace AustrianLawLean.BierStG.SteuerAllaussagen
 
 open AustrianLawLean.BierStG.Steuer
