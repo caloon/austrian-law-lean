@@ -1,0 +1,18 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000048",
+  "normen": [
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40036512",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 2 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 70)",
+      "land": "Steiermark"
+    }
+  ]
+}

@@ -40,6 +40,8 @@ Keine gefundene Entscheidung legt die Altersgrenzen selbst über den Wortlaut hi
 * **Ende mit 65 (`noe_grenze_65`):** Im Alter 64 aktiv, im Alter 65 nicht mehr.
 -/
 
+-- Modultabelle: § 40 Abs 3 NÖ FG 2015 (aktiver Dienst ab 15, Ende der aktiven Mitgliedschaft mit 65) | `noe_grenze_15`, `noe_grenze_65`
+
 namespace AustrianLawLean.NOeFwG.Dienstpflicht
 
 /-- § 40 Abs 3 NÖ FG 2015: aktiver Dienst ab vollendetem 15. Lebensjahr (ganze Jahre). -/

@@ -1,0 +1,18 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001094",
+  "normen": [
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40080361",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 3 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 65)",
+      "land": "Niederösterreich"
+    }
+  ]
+}

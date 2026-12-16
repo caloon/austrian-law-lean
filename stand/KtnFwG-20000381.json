@@ -1,0 +1,42 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000381",
+  "normen": [
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020510",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Überstellung in die Reserve auf Wunsch ab 55",
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015519",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Aufnahme 15 bis 60 (Lesart: 60 eingeschlossen)",
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40015520",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1: aktive Mitgliedschaft endet mit Ablauf des Jahres des 65. Lebensjahres",
+      "land": "Kärnten"
+    }
+  ]
+}

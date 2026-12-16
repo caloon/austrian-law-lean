@@ -44,6 +44,8 @@ folgt dem Wortlaut.
 * **Grenzen beidseitig (`vbg_grenzen`):** Das Alter 17 und 61 sind nicht erfasst, 18 und 60 nach der Lesart oben.
 -/
 
+-- Modultabelle: § 15 Abs 1 Feuerpolizeiordnung Vorarlberg (Dienstpflicht der Männer 18 bis 60) | `vbg_grenzen`, `vbg_frau_nicht_verpflichtet`
+
 namespace AustrianLawLean.VbgFwG.Dienstpflicht
 
 /-- § 15 Abs 1 Feuerpolizeiordnung: Männer, ständig in der Gemeinde wohnhaft, im Alter von 18 bis 60 Jahren

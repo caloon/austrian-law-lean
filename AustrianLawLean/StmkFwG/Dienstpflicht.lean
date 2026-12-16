@@ -36,6 +36,8 @@ Das Modell folgt dem Wortlaut.
 * **Ende mit 70 (`stmk_grenze_70`):** Im Alter 69 aktiv, im Alter 70 nicht mehr.
 -/
 
+-- Modultabelle: § 6 Abs 2 StFWG (aktiver Dienst ab 15, Ende der aktiven Mitgliedschaft mit 70) | `stmk_grenze_15`, `stmk_grenze_70`
+
 namespace AustrianLawLean.StmkFwG.Dienstpflicht
 
 /-- § 6 Abs 2 StFWG: Dienst als aktives Mitglied ab vollendetem 15. Lebensjahr (ganze Jahre). -/

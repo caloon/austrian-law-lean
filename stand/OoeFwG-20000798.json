@@ -1,0 +1,42 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000798",
+  "normen": [
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40025506",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1 (16. Lebensjahr), Abs 5 (Reserve mit Ablauf des Jahres des 65. Lebensjahres)",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40025511",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "nur zitiert (Betriebsfeuerwehren, nicht modelliert)",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LOO40026882",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "nur zitiert (Funktionäre, nicht modelliert)",
+      "land": "Oberösterreich"
+    }
+  ]
+}
