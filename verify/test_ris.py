@@ -1080,6 +1080,61 @@ class TestHashNachtragen(unittest.TestCase):
         self.assertTrue(any(a.startswith("ÜBERSPRUNGEN") and "G § 0" in a for a in ausgabe), ausgabe)
         self.assertIn("0 geändert, 1 übersprungen (Gesetzeskopf)", ausgabe[-1])
 
+    def _mit_par0_ohne_text(self):
+        self.html["999"] = _gf().replace("<body>", "<body>" + _teil("&#167; 0", '<p class="Abs"></p>'))
+        cfg = self._lade()
+        cfg["normen"].append(_norm("G", "§", "0"))
+        self._schreibe(cfg)
+
+    def test_nachtragen_setzt_ohne_normtext_beim_gesetzeskopf_ohne_text(self):
+        self._mit_par0_ohne_text()
+        z, ausgabe = self._nachtragen()
+        self.assertEqual(z["ohne_normtext"], 1)
+        n = next(x for x in self._lade()["normen"] if x["nummer"] == "0")
+        self.assertEqual(n["ohne_normtext"], self.DATUM)
+        self.assertNotIn("hash", n)
+        self.assertEqual(list(n)[list(n).index("dokumentnummer") + 1], "ohne_normtext")
+        self.assertTrue(any(a.startswith("ohne Normtext:") and "G § 0" in a for a in ausgabe), ausgabe)
+        vorher = self._text()
+        z, _ = self._nachtragen()   # zweiter Lauf: ausgeschlossen, Datei unverändert
+        self.assertEqual(z["ohne_normtext"], 0)
+        self.assertEqual(self._text(), vorher)
+
+    def test_nachtragen_fehlende_bestimmung_bleibt_nicht_gefunden(self):
+        z, _ = self._nachtragen()
+        n = next(x for x in self._lade()["normen"] if x["nummer"] == "99")
+        self.assertNotIn("ohne_normtext", n)
+        self.assertGreaterEqual(z["nicht_gefunden"], 1)
+
+    def test_pruefen_ohne_normtext_bleibt_ohne_text(self):
+        self._mit_par0_ohne_text()
+        self._nachtragen()
+        ausgabe: list[str] = []
+        self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 0)
+        self.assertEqual([a for a in ausgabe if a.startswith("GEÄNDERT")], [])
+
+    def test_pruefen_ohne_normtext_meldet_neuen_text_und_verschwinden(self):
+        self._mit_par0_ohne_text()
+        self._nachtragen()
+        for html, erwartet in ((_gf().replace("<body>", "<body>" + _teil("&#167; 0", _abs("1", "Jetzt mit Text."))), "jetzt Text"),
+                               (_gf(), "sie nicht mehr")):
+            self.html["999"] = html
+            ausgabe: list[str] = []
+            self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 1)
+            self.assertTrue(any(a.startswith("GEÄNDERT") and "G § 0" in a and erwartet in a for a in ausgabe), ausgabe)
+
+    def test_pruefen_ladefehler_gibt_exit_1(self):
+        self._nachtragen()
+
+        def kaputt(*a, **k):
+            raise gf.LadeFehler("kein Netz")
+
+        with mock.patch.object(gf, "laden", kaputt):
+            ausgabe: list[str] = []
+            self.assertEqual(gf.hash_pruefen(self.pfad, datum=self.DATUM, pause=0, ausgabe=ausgabe.append), 1)
+        self.assertTrue(any(a.startswith("FEHLER") for a in ausgabe), ausgabe)
+        self.assertIn("Ladefehler", ausgabe[-1])
+
     def test_pruefen_meldet_par_0_wenn_er_in_der_gesamtfassung_fehlt(self):
         # fehlt § 0 ganz, ist das kein Gesetzeskopf ohne Text, sondern eine verschwundene Norm
         self._par0_eintragen()
@@ -1114,19 +1169,37 @@ class TestHashGate(unittest.TestCase):
             {"kurz": "G", "art": "§", "nummer": "3", "ausser_kraft": "2020-01-01"},
             {"kurz": "G", "art": "§", "nummer": "0", "ohne_normtext": "2026-12-17"},
             {"kurz": "G", "art": "§", "nummer": "4", "bekannt": ["NOR9"]},
-            {"kurz": "G", "art": "§", "nummer": "5", "bekannt": ["NOR9"], "ohne_normtext": "2026-12-17"},
+            {"kurz": "G", "art": "§", "nummer": "5", "bekannt": ["NOR9"], "ohne_normtext": "2026-12-17", "notiz": "x"},
             {"kurz": "G", "art": "§", "nummer": "6"},
             {"kurz": "G", "art": "§", "nummer": "7", "ausser_kraft": "2090-01-01"},   # noch in Kraft: echte Lücke
+            {"kurz": "G", "art": "Anl.", "nummer": "2", "bekannt": ["NOR9"]},          # Anlage geht vor bekannt
+            {"kurz": "G", "art": "§", "nummer": "8", "bekannt": ["NOR9"], "ausser_kraft": "2020-01-01"},
+            {"kurz": "G", "art": "§", "nummer": "9", "ausser_kraft": heute},           # außer Kraft ab heute: zählt nicht
+            {"kurz": "G", "art": "§", "nummer": "10", "gilt_ab": "2026-12-01"},        # seit 16 Tagen: Nachfrist
+            {"kurz": "G", "art": "§", "nummer": "11", "gilt_ab": "2026-11-01"},        # seit 46 Tagen: echte Lücke
+            {"kurz": "G", "art": "§", "nummer": "12", "ohne_normtext": heute, "notiz": "aufgehoben"},
         ]
-        self.assertEqual(hash_gate.pruefe(normen, heute), ([], {"bekannt": 2, "ohne_grund": 2}))
+        self.assertEqual(hash_gate.pruefe(normen, heute), ([], {"bekannt": 2, "ohne_grund": 3}))
 
     def test_ohne_normtext_ist_ein_datum_und_nie_neben_einem_hash(self):
         gut = {"kurz": "G", "art": "§", "nummer": "1", "hash": self.H, "hash_art": "norm-text-v1", "hash_stand": "2026-12-13"}
         fehler, _ = hash_gate.pruefe([{**gut, "ohne_normtext": "2026-12-13"}], "2026-12-13")
         self.assertIn("schließen sich aus", fehler[0])
-        for falsch in ("gestern", "2099-01-01", True):
-            fehler, zahl = hash_gate.pruefe([{"kurz": "G", "art": "§", "nummer": "0", "ohne_normtext": falsch}], "2026-12-13")
-            self.assertIn("ohne_normtext", fehler[0])
+        for falsch in ("gestern", "2099-01-01", "2026-13-45", True, "", None, 0):
+            fehler, _ = hash_gate.pruefe([{"kurz": "G", "art": "§", "nummer": "0", "ohne_normtext": falsch}], "2026-12-13")
+            self.assertTrue(fehler and "ohne_normtext" in fehler[0], (falsch, fehler))
+        # außerhalb von § 0 nur mit Grund in der notiz
+        fehler, _ = hash_gate.pruefe([{"kurz": "G", "art": "§", "nummer": "5", "ohne_normtext": "2026-12-13"}], "2026-12-13")
+        self.assertIn("notiz", fehler[0])
+        fehler, _ = hash_gate.pruefe([{"kurz": "G", "art": "§", "nummer": "5", "ohne_normtext": "2026-12-13",
+                                       "notiz": "aufgehoben"}], "2026-12-13")
+        self.assertEqual(fehler, [])
+
+    def test_gilt_ab_und_ausser_kraft_sind_gueltige_daten(self):
+        for feld in ("gilt_ab", "ausser_kraft"):
+            for falsch in ("2099", "2026-13-45", None, 2027):
+                fehler, zahl = hash_gate.pruefe([{"kurz": "G", "art": "§", "nummer": "1", feld: falsch}], "2026-12-13")
+                self.assertTrue(fehler and feld in fehler[0], (feld, falsch, fehler))
 
     def test_ratchet_nur_senken_je_gruppe(self):
         with tempfile.TemporaryDirectory() as d:

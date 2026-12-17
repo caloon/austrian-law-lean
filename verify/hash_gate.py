@@ -12,9 +12,11 @@ Art, `hash_stand` ein ISO-Datum nicht in der Zukunft; alle drei Felder gehören 
 ISO-Datum nicht in der Zukunft ist und nicht neben einem Hash steht.
 
 Normen ohne Hash zählen getrennt (`gesamtfassung.hash_ausschluss`):
-* nicht gezählt, weil es keinen Hash geben kann: Anlagen, Normen mit `gilt_ab` in der Zukunft, außer Kraft getretene Normen und
-  Normen, die die Gesamtfassung ohne Normtext führt (`ohne_normtext`, gesetzt von `ris.py stand --hash-nachtragen`, nachgeprüft
-  von `--hash-pruefen`);
+* nicht gezählt, weil es keinen Hash geben kann: Anlagen, Normen mit `gilt_ab` in der Zukunft oder seit höchstens
+  `NACHFRIST_TAGE` Tagen (Zeit, den Hash nachzutragen, damit das Gate am Tag des Inkrafttretens nicht rot wird), außer Kraft
+  getretene Normen und Normen, die die Gesamtfassung ohne Normtext führt (`ohne_normtext`, gesetzt nur von
+  `ris.py stand --hash-nachtragen`, nachgeprüft von `--hash-pruefen`; außer bei einem Gesetzeskopf „§ 0“ verlangt das Gate
+  dazu eine `notiz`, die den Grund nennt, etwa den Aufhebungsvermerk);
 * `bekannt`: eine neuere Fassung ist bekannt, die gespeicherte NOR nicht sicher die geltende (eine offene Aktualisierung);
 * `ohne_grund`: alle übrigen, also echte Lücken.
 Die beiden gezählten Gruppen haben je einen Bestand in `verify/hash_bestand.json`, der nur sinken darf (Ratchet).
@@ -33,13 +35,23 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 import stand_daten  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from gesamtfassung import BEKANNTE_HASH_ARTEN, HASH_RE, hash_ausschluss  # noqa: E402
+from gesamtfassung import BEKANNTE_HASH_ARTEN, HASH_RE, hash_ausschluss_art  # noqa: E402
 
 BESTAND = ROOT / "verify" / "hash_bestand.json"
 DATUM_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 ZAEHLER = ("bekannt", "ohne_grund")
+NACHFRIST_TAGE = 30
+
+
+def _datum(s) -> datetime.date | None:
+    if not isinstance(s, str) or not DATUM_RE.match(s):
+        return None
+    try:
+        return datetime.date.fromisoformat(s)
+    except ValueError:
+        return None
 
 
 def pruefe(normen: list[dict], heute: str) -> tuple[list[str], dict[str, int]]:
@@ -49,17 +61,28 @@ def pruefe(normen: list[dict], heute: str) -> tuple[list[str], dict[str, int]]:
     for n in normen:
         wo = f"stand.json {n.get('kurz')} {n.get('art')} {n.get('nummer')}"
         felder = [k for k in ("hash", "hash_art", "hash_stand") if k in n]
+        for feld in ("gilt_ab", "ausser_kraft"):
+            if feld in n and _datum(n[feld]) is None:
+                fehler.append(f"{wo}: {feld} {n[feld]!r} ist kein gültiges ISO-Datum")
         if "ohne_normtext" in n:
             ont = n["ohne_normtext"]
             if felder:
                 fehler.append(f"{wo}: ohne_normtext und hash schließen sich aus")
-            if not isinstance(ont, str) or not DATUM_RE.match(ont) or ont > heute:
+            if _datum(ont) is None or ont > heute:
                 fehler.append(f"{wo}: ohne_normtext {ont!r} ist kein ISO-Datum oder liegt in der Zukunft")
+            if n.get("nummer") != "0" and not str(n.get("notiz") or "").strip():
+                fehler.append(f"{wo}: ohne_normtext außerhalb eines Gesetzeskopfs § 0 braucht eine notiz mit dem Grund")
         if not felder:
-            grund = hash_ausschluss(n, heute)
-            if grund is None:
+            try:
+                art = hash_ausschluss_art(n, heute)
+            except (TypeError, KeyError):
+                continue   # Formfehler sind oben gemeldet
+            if art is None:
+                ab = _datum(n.get("gilt_ab"))
+                if ab is not None and (datetime.date.fromisoformat(heute) - ab).days <= NACHFRIST_TAGE:
+                    continue   # gerade in Kraft getreten: Nachfrist für den Hash
                 zahl["ohne_grund"] += 1
-            elif n.get("bekannt"):
+            elif art[0] == "bekannt":
                 zahl["bekannt"] += 1
             continue
         if len(felder) != 3:
