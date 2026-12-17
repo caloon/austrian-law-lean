@@ -572,17 +572,36 @@ def _gruppen(cfg: dict, kurz: str | None) -> dict[tuple[str | None, str], list[d
     return dict(sorted(gruppen.items(), key=lambda x: (x[0][0] or "", x[0][1])))
 
 
+def hash_ausschluss_art(n: dict, datum: str) -> tuple[str, str] | None:
+    """Warum eine Norm (noch) keinen Hash bekommt, als (Code, Text); None, wenn sie gehasht werden kann. Codes: `anlage`,
+    `kuenftig`, `ausser_kraft`, `bekannt`, `ohne_normtext` (in dieser Reihenfolge; der erste zutreffende Grund zählt)."""
+    if n["art"] in ("Anl.", "Anlage"):
+        return "anlage", "Anlage (keine Zuordnung zu einer Bestimmung)"
+    if n.get("gilt_ab", "") > datum:
+        return "kuenftig", "gilt erst ab " + n["gilt_ab"]
+    if n.get("ausser_kraft") and n["ausser_kraft"] <= datum:
+        return "ausser_kraft", "außer Kraft seit " + n["ausser_kraft"]
+    if n.get("bekannt"):
+        return "bekannt", "bekannte neuere Fassung (gespeicherte NOR nicht sicher die geltende)"
+    if n.get("ohne_normtext"):
+        return "ohne_normtext", f"in der Gesamtfassung ohne Normtext (festgestellt am {n['ohne_normtext']})"
+    return None
+
+
 def hash_ausschluss(n: dict, datum: str) -> str | None:
     """Warum eine Norm (noch) keinen Hash bekommt; None, wenn sie gehasht werden kann."""
-    if n["art"] in ("Anl.", "Anlage"):
-        return "Anlage (keine Zuordnung zu einer Bestimmung)"
-    if n.get("gilt_ab", "") > datum:
-        return "gilt erst ab " + n["gilt_ab"]
-    if n.get("ausser_kraft") and n["ausser_kraft"] <= datum:
-        return "außer Kraft seit " + n["ausser_kraft"]
-    if n.get("bekannt"):
-        return "bekannte neuere Fassung (gespeicherte NOR nicht sicher die geltende)"
-    return None
+    a = hash_ausschluss_art(n, datum)
+    return a[1] if a else None
+
+
+def _mit_feld(n: dict, feld: str, wert) -> dict:
+    """Neues Feld unmittelbar nach `dokumentnummer` (nur eine Zeile kommt hinzu)."""
+    neu: dict = {}
+    for k, v in n.items():
+        neu[k] = v
+        if k == "dokumentnummer":
+            neu[feld] = wert
+    return neu
 
 
 def _mit_hash(n: dict, h: str, datum: str) -> dict:
@@ -603,7 +622,8 @@ def hash_nachtragen(pfad: str | None, kurz: str | None = None, datum: str | None
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
     cfg = stand_daten.laden(pfad)
-    zaehler = {"neu": 0, "gleich": 0, "abweichend": 0, "ausgeschlossen": 0, "nicht_gefunden": 0, "gesetze": 0, "fehler": 0}
+    zaehler = {"neu": 0, "gleich": 0, "abweichend": 0, "ausgeschlossen": 0, "ohne_normtext": 0, "nicht_gefunden": 0, "gesetze": 0,
+               "fehler": 0}
     ersetzt: dict[int, dict] = {}
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
         offen = [n for n in eintraege if hash_ausschluss(n, datum) is None]
@@ -639,6 +659,13 @@ def hash_nachtragen(pfad: str | None, kurz: str | None = None, datum: str | None
                             f"Dokuments gleicht keiner der {len(kand)} so bezeichneten Bestimmungen der Gesamtfassung vom "
                             f"{datum} (ältere Fassung?)")
                     continue
+            if len(kand) == 1 and not norm_text(kand[0]):
+                # die Bestimmung steht in der Gesamtfassung, aber ohne Normtext (Gesetzeskopf § 0, „Aufgehoben“): kein Hash möglich;
+                # das Datum der Feststellung kommt in stand.json, `--hash-pruefen` meldet, wenn später Text da ist
+                ersetzt[id(n)] = _mit_feld(n, "ohne_normtext", datum)
+                zaehler["ohne_normtext"] += 1
+                ausgabe(f"ohne Normtext: {n['kurz']} {n['art']} {n['nummer']} (Gesamtfassung vom {datum})")
+                continue
             if b is None or not norm_text(b):
                 zaehler["nicht_gefunden"] += 1
                 ausgabe(f"nicht gefunden: {n['kurz']} {n['art']} {n['nummer']} (Gesamtfassung vom {datum})")
@@ -658,7 +685,8 @@ def hash_nachtragen(pfad: str | None, kurz: str | None = None, datum: str | None
         cfg["normen"] = [ersetzt.get(id(n), n) for n in cfg["normen"]]
         stand_daten.speichern(cfg, pfad)
     ausgabe(f"Hash nachgetragen: {zaehler['neu']} neu, {zaehler['gleich']} unverändert, {zaehler['abweichend']} abweichend, "
-            f"{zaehler['nicht_gefunden']} nicht gefunden, {zaehler['ausgeschlossen']} ausgeschlossen; "
+            f"{zaehler['ohne_normtext']} ohne Normtext, {zaehler['nicht_gefunden']} nicht gefunden, "
+            f"{zaehler['ausgeschlossen']} ausgeschlossen; "
             f"{zaehler['gesetze']} Gesetze geladen, {zaehler['fehler']} Fehler, {ris._ABFRAGEN} Abfragen")
     return zaehler
 
@@ -669,22 +697,35 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
     passt (GEÄNDERT), mit einem Wortvergleich, wenn der alte Text noch im Zwischenspeicher liegt. Exit 1 bei Änderungen
     (nur von Hand, nie im Gate). Ein „§ 0“ (Gesetzeskopf), den die Gesamtfassung nur ohne Normtext führt, wird
     übersprungen (ÜBERSPRUNGEN); er wird nur über `ris.py stand` (Wechsel der NOR-Dokumentnummer) überwacht. Fehlt er in
-    der Gesamtfassung ganz, gilt er als GEÄNDERT."""
+    der Gesamtfassung ganz, gilt er als GEÄNDERT. Eine Norm mit `ohne_normtext` gilt als GEÄNDERT, wenn die Gesamtfassung sie
+    nicht mehr genau einmal ohne Normtext führt (dann das Feld entfernen und `--hash-nachtragen` laufen lassen). Ein Ladefehler
+    gibt FEHLER aus und Exit 1."""
     datum = datum or datetime.date.today().isoformat()
     ris._ABFRAGEN = 0
     ris._CLIENT.abfragen = 0
     cfg = stand_daten.laden(pfad)
-    geaendert = geprueft = uebersprungen = 0
+    geaendert = geprueft = uebersprungen = ladefehler = 0
     for (land, nr), eintraege in _gruppen(cfg, kurz).items():
         mit = [n for n in eintraege if n.get("hash")]
-        if not mit:
+        leer = [n for n in eintraege if n.get("ohne_normtext") and not n.get("hash")]
+        if not mit and not leer:
             continue
         try:
             roh, _ = laden(nr, datum, max_abfragen, pause, cache=False, land=land)
         except LadeFehler as e:
+            ladefehler += 1
             ausgabe(f"FEHLER {eintraege[0]['kurz']} ({nr}): {e}")
             continue
         bestimmungen = zerlegen(roh)
+        for n in leer:   # „ohne Normtext“ gilt nur, solange die Gesamtfassung die Bestimmung wirklich ohne Text führt
+            geprueft += 1
+            kand = bestimmungen_zu_norm(n["art"], n["nummer"], bestimmungen)
+            if len(kand) != 1 or norm_text(kand[0]):
+                geaendert += 1
+                ausgabe(f"GEÄNDERT: {n['kurz']} {n['art']} {n['nummer']} ({n['dokumentnummer']}): als ohne Normtext vermerkt "
+                        f"(am {n['ohne_normtext']}), die Gesamtfassung vom {datum} hat "
+                        + ("jetzt Text" if len(kand) == 1 else "sie nicht mehr" if not kand
+                           else f"{len(kand)} so bezeichnete Bestimmungen"))
         for n in mit:
             name = f"{n['kurz']} {n['art']} {n['nummer']}"
             if n.get("hash_art") != HASH_ART:
@@ -721,5 +762,6 @@ def hash_pruefen(pfad: str | None, kurz: str | None = None, datum: str | None = 
                     continue
             ausgabe("    (alter Text nicht im Zwischenspeicher; neuer Text beginnt: " + norm_text(b)[:300] + ")")
     zusatz = f", {uebersprungen} übersprungen (Gesetzeskopf)" if uebersprungen else ""
+    zusatz += f", {ladefehler} Ladefehler" if ladefehler else ""
     ausgabe(f"Hash geprüft: {geprueft} Normen, {geaendert} geändert{zusatz}, {ris._ABFRAGEN} Abfragen")
-    return 1 if geaendert else 0
+    return 1 if geaendert or ladefehler else 0

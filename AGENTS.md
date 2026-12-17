@@ -370,6 +370,14 @@ prüfbar und aussagekräftig** ist:
    * **Stand-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
      für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
      `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.
+     Führt die Gesamtfassung die Bestimmung ohne Normtext (Gesetzeskopf „§ 0“, „Aufgehoben“), setzt es stattdessen
+     `ohne_normtext` (Datum der Feststellung). Das Feld setzt nur das Werkzeug, nie die Hand; außerhalb von „§ 0“ braucht der
+     Eintrag eine `notiz` mit dem Grund (etwa dem Aufhebungsvermerk). Meldet `--hash-pruefen` für so einen Eintrag GEÄNDERT
+     (jetzt Text oder nicht mehr da): Feld entfernen, `--hash-nachtragen` laufen lassen, dann `python3 verify/hash_gate.py
+     --aktualisieren`. `verify/hash_gate.py` zählt Normen ohne Hash getrennt (Regeln im Docstring dort): Anlagen, künftige
+     (`gilt_ab`, dazu 30 Tage Nachfrist ab Inkrafttreten), außer Kraft getretene und solche mit `ohne_normtext` gar nicht,
+     `bekannt` (neuere Fassung bekannt; geht `ohne_normtext` vor) und alle übrigen (`ohne_grund`, echte Lücken) je gegen einen
+     Bestand in `verify/hash_bestand.json`, der nur sinken darf.
    * **Importe und Modultabelle werden erzeugt (seit 16. 12. 2026):** `AustrianLawLean.lean` (alle Module, alphabetisch)
      und `site/module.md` (Tabelle der Module, alphabetisch, Quelle der Seiten „Inhalt“) schreibt nur
      `python3 tools/module_erzeugen.py`; beide sind eingecheckt, aber nie von Hand zu ändern. Die Zeile eines Moduls steht
