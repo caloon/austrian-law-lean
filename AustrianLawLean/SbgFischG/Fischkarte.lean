@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 2 (`LSB40023711`), § 15 (`LSB40023721`), § 16 (`LSB40023722`), § 21 (`LSB40023725`), § 43 (`LSB40023738`); Gesetzesnummer
-20000203, „Gesetz vom 3. Juli 2002 über die Regelung der Fischerei im Land Salzburg (Fischereigesetz 2002)“,
+20000203, ‚Gesetz vom 3. Juli 2002 über die Regelung der Fischerei im Land Salzburg (Fischereigesetz 2002)‘,
 LGBl Nr 81/2002.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):

@@ -4,7 +4,7 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 27 (`LWI40015034`), § 27a (`LWI40012565`), § 28a (`LWI40016219`), § 28b (`LWI40009797`), § 30 (`LWI40015037`), § 45 (`LWI40013523`); Gesetzesnummer
-20000446, „Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)“, LGBl Nr 1/1948.
+20000446, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 27 Abs 2:** „Fischereiausübungsberechtigte können Unmündigen zwischen dem vollendeten sechsten und dem

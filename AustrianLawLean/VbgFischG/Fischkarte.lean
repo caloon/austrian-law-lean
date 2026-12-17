@@ -3,8 +3,8 @@
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026, Gesamtdokument (`LVB40007522`; das RIS führt für dieses Gesetz keine Dokumente je Paragraph); Gesetzesnummer
-20000571, „Gesetz über die Fischerei in Binnengewässern“, LGBl Nr 47/2000; § 12 in der Fassung LGBl Nr 80/2016
+Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 12 (`LVB40045593`), § 14 (`LVB40045594`), § 15 (`LVB40038847`); Gesetzesnummer
+20000571, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000; § 12 in der Fassung LGBl Nr 80/2016
 und 12/2026, § 14 in der Fassung LGBl Nr 44/2013, 80/2016 und 12/2026 (Fußnoten im RIS).
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
@@ -15,7 +15,7 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   zur Ausübung des Fischfangs fachlich geeignet sind und dies durch einen Fischerausweis nach § 14 nachweisen.“
 * **§ 12 Abs 2 Satz 3:** „An Personen, die das siebte Lebensjahr noch nicht vollendet haben, darf keine Erlaubnis
   erteilt werden.“
-* **§ 12 Abs 6 lit b:** Die Landesregierung kann durch Verordnung regeln, dass „für Personen, die das 16.
+* **§ 12 Abs 6 lit b:** Die Landesregierung hat durch Verordnung insbesondere festzulegen, „dass für Personen, die das 16.
   Lebensjahr noch nicht vollendet haben, sowie für Personen mit Behinderung geringere Anforderungen gelten“.
   Das ist nicht modelliert.
 * **§ 14 Abs 1:** Die Interessenvertretung der Fischer stellt den Fischerausweis „auf Antrag“ an Personen aus, die

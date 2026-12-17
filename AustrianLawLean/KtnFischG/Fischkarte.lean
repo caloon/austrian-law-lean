@@ -4,7 +4,7 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 25 (`LKT40011424`), § 26 (`LKT40016969`), § 27 (`LKT40001754`), § 30 (`LKT40016972`), § 34 (`LKT40001761`); Gesetzesnummer
-20000023, „Gesetz vom 12. Juli 2000, betreffend die Fischerei im Land Kärnten (Kärntner Fischereigesetz-K-FG)“,
+20000023, ‚Gesetz vom 12. Juli 2000, betreffend die Fischerei im Land Kärnten (Kärntner Fischereigesetz-K-FG)‘,
 LGBl Nr 62/2000. Letzte Änderung in der Liste: LGBl Nr 47/2025.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):

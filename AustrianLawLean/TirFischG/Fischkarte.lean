@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 16 (`LTI40050113`), § 17 (`LTI40046284`), § 18 (`LTI40045324`), § 28 (`LTI40045334`), § 32 (`LTI40045338`), § 42 (`LTI40046288`); Gesetzesnummer
-20000855, „Gesetz vom 18. November 2020, mit dem die Fischerei in Tirol geregelt wird (Tiroler Fischereigesetz
-2020)“, LGBl Nr 3/2021. Der Vorgänger (Tiroler Fischereigesetz 2002) tritt nach dem Gesetz außer Kraft; dieser
+20000855, ‚Gesetz vom 18. November 2020, mit dem die Fischerei in Tirol geregelt wird (Tiroler Fischereigesetz
+2020)‘, LGBl Nr 3/2021. Der Vorgänger (Tiroler Fischereigesetz 2002) tritt nach dem Gesetz außer Kraft; dieser
 Vorgänger ist nicht modelliert.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):

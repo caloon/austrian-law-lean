@@ -53,7 +53,7 @@ open AustrianLawLean.SbgFischG in
 **Antwort:** Nein. Ohne Fischerkarte gestattet § 15 Abs 3 das Fischen in drei Fällen (Abs 5, die Elektrobefischung bei
 behördlich angeordneten Fischbestandsuntersuchungen und Maßnahmenprogrammen, betrifft dieses Beispiel nicht). Z 1 (bis zum vollendeten 15. Lebensjahr) verlangt Begleitung, Z 2 (Behinderung) Begleitung und Z 3 (Unterricht) einen anwesenden Ausbildner, jeweils
 durch einen entscheidungsfähigen volljährigen Fischereiausübungsberechtigten; allein trifft keiner dieser Fälle zu. Das Modell
-bildet nur Z 1 ab und antwortet „kein modellierter Grund“; dass auch Z 2 und Z 3 ausscheiden, folgt aus ihrem Wortlaut, nicht aus
+bildet nur Z 1 ab und antwortet ‚kein modellierter Grund‘; dass auch Z 2 und Z 3 ausscheiden, folgt aus ihrem Wortlaut, nicht aus
 dem Satz. -/
 theorem frage_salzburg_vierzehn_allein :
     fischenSbg 14 false false = .keinModellierterGrund := by
