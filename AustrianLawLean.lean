@@ -2205,6 +2205,7 @@ import AustrianLawLean.UG.Studium
 import AustrianLawLean.UGB.Ablieferungshindernisse
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
 import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
+import AustrianLawLean.UGB.AllgemeineVorschriften
 import AustrianLawLean.UGB.AnhangAngaben
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
@@ -2212,12 +2213,14 @@ import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
+import AustrianLawLean.UGB.BesatzungSegelfertigkeitHaefen
 import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
+import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2232,6 +2235,7 @@ import AustrianLawLean.UGB.GremiumUmsetzung
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HaftungGehilfenFolgefrachtfuehrer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
+import AustrianLawLean.UGB.Investitionsersatz
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
@@ -2269,9 +2273,12 @@ import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
+import AustrianLawLean.UGB.ReederReederei
 import AustrianLawLean.UGB.RuecknahmeGutes
 import AustrianLawLean.UGB.RuegeAliudAufbewahrung
 import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
+import AustrianLawLean.UGB.Schiffer
+import AustrianLawLean.UGB.SchifferAnwesenheitTagebuch
 import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
 import AustrianLawLean.UGB.Speditionsgeschaeft
 import AustrianLawLean.UGB.StilleGesellschaft
@@ -2286,6 +2293,8 @@ import AustrianLawLean.UGB.Unternehmer
 import AustrianLawLean.UGB.VerfuegungsrechtEmpfaenger
 import AustrianLawLean.UGB.Warenkauf
 import AustrianLawLean.UGB.WertpapierePfandrecht
+import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
+import AustrianLawLean.UGB.Zahlungsverzug
 import AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
 import AustrianLawLean.UGB.Zurueckbehaltungsrecht
 import AustrianLawLean.UIG.Begriff
