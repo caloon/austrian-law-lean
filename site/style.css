@@ -709,6 +709,8 @@ table.sortierbar thead th { white-space: nowrap; }
 #auftrag-auswahl button { background: transparent; color: var(--accent); margin-left: .5rem; }
 .aufgaben, .aufgaben-filter, .aufgaben-leer { font: 1rem/1.45 var(--sans); }
 .aufgaben-leer { padding: 1rem; background: var(--code-bg); border-radius: .5rem; }
+.aufgaben-treffer { margin: .5rem 0; color: var(--muted); font: .95rem/1.4 var(--sans); }
+.aufgaben-treffer:empty { margin: 0; }
 .aufgaben { list-style: none; padding: 0; border-top: 2px solid var(--accent); }
 .aufgaben li:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin: 0;
   padding: 1rem 0; border-bottom: 1px solid var(--rule); }

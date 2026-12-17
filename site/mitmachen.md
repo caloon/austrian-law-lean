@@ -8,12 +8,14 @@
 <div id="auftrag-auswahl" hidden><strong></strong> <button type="button">Auswahl aufheben</button></div>
 <div class="auftrag-wahl" hidden>
 <label>Aufgabe<select id="auftrag-art">
+<option value="" selected>Alle Arten</option>
 <option value="Recherche">Recherche</option>
 <option value="Gegenprobe">Gegenprobe</option>
 <option value="Lean">Lean</option>
 <option value="Review">Review</option>
 </select></label>
 <label>Größe<select id="auftrag-groesse">
+<option value="" selected>Alle Größen</option>
 <option value="S">S · Einzelprüfung</option>
 <option value="M">M · Mehrere Prüfungen</option>
 <option value="L">L · Ganzes Paket</option>

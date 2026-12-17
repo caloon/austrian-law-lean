@@ -68,7 +68,7 @@ def aufgabenliste(daten: dict) -> str:
                 f'<a href="https://github.com/{REPO}/issues/new?template=aufgabe.md">Aufgabe vorschlagen</a></p>')
 
     zeilen = [stand, '<label class="aufgaben-filter" hidden><input type="checkbox"> Nur freie Aufgaben</label>',
-              '<ul class="aufgaben">']
+              '<p class="aufgaben-treffer" role="status"></p>', '<ul class="aufgaben">']
     for a in sorted(eintraege, key=lambda a: a["status"] != "frei"):
         nr, art, groesse = a["nr"], a["art"], a["groesse"]
         if type(nr) is not int or nr <= 0 or art not in aufgaben.ARTEN or groesse not in aufgaben.GROESSEN:
@@ -92,7 +92,7 @@ def aufgabenliste(daten: dict) -> str:
             if not treffer:
                 raise ValueError("Ungültiger PR-Verweis")
             beschriftung += f' · <a href="https://github.com/{REPO}/pull/{treffer[1]}">{pr}</a>'
-        zeilen.append(f'<li data-status="{zustand}"><div><span>{art} · {groesse}</span>'
+        zeilen.append(f'<li data-status="{zustand}" data-art="{art}" data-groesse="{groesse}"><div><span>{art} · {groesse}</span>'
                       f'<a class="aufgaben-titel" href="https://github.com/{REPO}/issues/{nr}">'
                       f'#{nr} {html.escape(a["titel"])}</a><span>{beschriftung}</span></div>{knopf}</li>')
     return "\n".join(zeilen + ['</ul>'])
