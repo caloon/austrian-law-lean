@@ -74,26 +74,28 @@ class Quelle:
         p.parent.mkdir(parents=True, exist_ok=True)
         return p
 
-    def bestimmungen(self, gesetzesnummer: str) -> list[dict]:
+    def bestimmungen(self, gesetzesnummer: str, land: str | None = None) -> list[dict]:
         """Alle Dokumente (Titel `§ 0`, Paragraphen, Artikel) des Gesetzes in der Fassung vom `STICHTAG` (RIS, Bundesrecht
-        konsolidiert), als die JSON-Datensätze des RIS."""
-        name = f"{gesetzesnummer}_{STICHTAG}.json"
+        konsolidiert, mit `land` das Landesrecht dieses Landes; Gesetzesnummern der Länder sind nicht eindeutig), als die
+        JSON-Datensätze des RIS."""
+        name = f"{gesetzesnummer}_{STICHTAG}.json" if land is None else f"land_{land}_{gesetzesnummer}_{STICHTAG}.json"
         p = self._datei(name)
         if p is None:
             if not self.holen:
-                raise NichtImSpeicher(f"Bestimmungen zu Gesetzesnummer {gesetzesnummer}")
-            docs = ris.geltende_bestimmungen(gesetzesnummer, STICHTAG, None)
+                raise NichtImSpeicher(f"Bestimmungen zu Gesetzesnummer {gesetzesnummer}" + (f" ({land})" if land else ""))
+            docs = ris.geltende_bestimmungen(gesetzesnummer, STICHTAG, land)
             self._schreibziel(name).write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
             p = self._schreibziel(name)
         return json.loads(p.read_text(encoding="utf-8"))
 
-    def text(self, nor: str) -> str:
-        """Der Text eines Dokuments wie bei `tools/zitate.py` (Abschnitte des RIS-HTML, durch Leerzeichen verbunden)."""
+    def text(self, nor: str, url: str | None = None) -> str:
+        """Der Text eines Dokuments wie bei `tools/zitate.py` (Abschnitte des RIS-HTML, durch Leerzeichen verbunden). `url` ist die
+        Adresse des Dokuments (bei Landesrecht, wo sie nicht unter `Bundesnormen` liegt)."""
         p = zwischenspeicher.finde(f"{nor}.txt")
         if p is None:
             if not self.holen:
                 raise NichtImSpeicher(f"Text {nor}")
-            teile = ris.abschnitte(f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html")
+            teile = ris.abschnitte(url or f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html")
             p = zwischenspeicher.schreibziel() / f"{nor}.txt"
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(" ".join(teile.values()) or "", encoding="utf-8")
@@ -173,6 +175,24 @@ class Quelle:
             p.write_text(lauf.stdout.decode("utf-8", "replace"), encoding="utf-8")
         return p.read_text(encoding="utf-8")
 
+    def bgbl_stueck_oder_nichts(self, nr: int, jahr: int, teil: str = "") -> str | None:
+        """Wie `bgbl_stueck`, aber `None`, wo das RIS das PDF dieser Nummer nicht führt (HTTP 404) oder ohne Textebene liefert: Das wird beim Holen als Marker
+        `bgbl-fehlt_<teil>_<jahr>_<nr>.txt` im Zwischenspeicher festgehalten, damit die Prüfung offline weiß, dass es kein Stück gibt (ohne Marker und ohne Text:
+        `NichtImSpeicher`)."""
+        text_name = f"bgbl-alt_{jahr}_{nr}.txt" if teil == "" else f"bgbl-pdf_{teil}_{jahr}_{nr}.txt"
+        marker = f"bgbl-fehlt_{teil or 'alt'}_{jahr}_{nr}.txt"
+        if self._datei(text_name) is None and self._datei(marker) is not None:
+            return None
+        try:
+            return self.bgbl_stueck(nr, jahr, teil)
+        except NichtImSpeicher:
+            raise
+        except Exception as ex:                  # noqa: BLE001 (404 des RIS, kein Text im PDF)
+            if getattr(ex, "status", None) != 404 and "404" not in str(ex) and not isinstance(ex, ValueError):
+                raise
+            self._schreibziel(marker).write_text(f"{ex}\n", encoding="utf-8")
+            return None
+
 
 # --- Einträge der Gruppe ---------------------------------------------------------------------------------------------------
 
@@ -181,6 +201,7 @@ class Quelle:
 class Eintrag:
     gesetzesnummer: str
     titel: str          # Kurztitel aus `site/umfang.json` (höchstens 100 Zeichen), nur für Meldungen
+    land: str | None = None   # Bundesland bei Landesrecht (`kreis` in `site/umfang.json`), sonst None (Bundesrecht)
 
 
 def eintraege(gruppe_id: str, root: Path = ROOT) -> list[Eintrag]:
@@ -189,7 +210,8 @@ def eintraege(gruppe_id: str, root: Path = ROOT) -> list[Eintrag]:
     gruppen = gesetzesgruppen.laden(root)
     g = next(x for x in gruppen if x["id"] == gruppe_id)
     umfang = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
-    aus = [Eintrag(e["gesetzesnummer"], e["titel"]) for e in umfang if gesetzesgruppen.passt(g["regel"], e)]
+    aus = [Eintrag(e["gesetzesnummer"], e["titel"], None if e["kreis"] == "Bund" else e["kreis"])
+           for e in umfang if gesetzesgruppen.passt(g["regel"], e)]
     return sorted(aus, key=lambda e: e.gesetzesnummer)
 
 
@@ -1875,12 +1897,481 @@ def notarstellen_lean(q: Quelle, offen: list[str]) -> str:
     return "".join(z)
 
 
+# --- Gruppe 6: Kundmachungen von Entscheidungen des VfGH -----------------------------------------------------------------------
+#
+# Eine Instanz ist eine Kundmachung im BGBl (oder, bei 29 Einträgen, im Landesgesetzblatt), mit der eine Aufhebung, ein Ausspruch der
+# Verfassungs- oder Gesetzwidrigkeit oder eine Kompetenzfeststellung des Verfassungsgerichtshofs verlautbart wird (Art 138 Abs 2, 139
+# Abs 5, 140 Abs 5 B-VG, §§ 56, 59, 64 VfGG). Was ein Muster nicht sicher trifft, ist `None`.
+
+VF_MONATE_RE = _NO_MONATE_RE
+_VF_DATUM = rf"(?P<{{n}}t>\d{{{{1,2}}}})\.?\s*(?P<{{n}}m>{VF_MONATE_RE})\s+(?P<{{n}}j>(?:19|20)\d{{{{2}}}})"
+VF_KOPF_INDEX = re.compile(r"^(?:\d{2}/\d{2}|\d{4}) (?:Verfassungs- und Verwaltungsgerichtsbarkeit|Landesverfassung|"
+                           r"Landesgesetzblatt, Kundmachung, Verlautbarung)\s+")
+VF_SCHLUSS = re.compile(r"\s*(?:e-rk\d+ )?(?:\d\d\.\d\d\.\d{4} )+\d{8} (?:NOR|LBG)\d+(?: \S+)?\s*$")
+VF_GZ_BLOCK = re.compile(r"(?:(?:Zl\.|Zl|Z|GZ\.?|GZ|Zahl|zu)\s*)?(?P<reg>[A-Z]{1,3}(?: ?[IVX]+)?)?[ /-]?\s*"
+                         r"(?P<n>\d+(?:\s*[-–]\s*\d+|\s+\d+(?=\s*/))?(?:\s*(?:,|und)\s*\d+(?:\s*[-–]\s*\d+)?)*)"
+                         r"(?:\s*/\s*(?P<j>\d{2,4})|\s*-\s*(?P<j4>(?:19|20)\d\d)(?=\s*-))(?:\s*[-–/]\s*\d+)?")
+VF_GZ_TRENNER = re.compile(r"\s*(?:,|\bund\b|\bbzw\.|\bsowie\b)\s*")
+VF_WIDRIG_WORT = r"verfassungswidrig|gesetz(?:es)?widrig|rechtswidrig"
+
+
+def vf_datum_iso(m: re.Match, n: str = "") -> str:
+    return f"{int(m.group(n + 'j')):04d}-{NO_MONATE[m.group(n + 'm')]:02d}-{int(m.group(n + 't')):02d}"
+
+
+def vf_koerper(text: str, bezeichnung: str) -> str | None:
+    """Der Wortlaut eines Dokuments (Art. 1) ohne Kopfzeile (Kurztitel, Fundstelle, Index) und Schlusszeile des RIS-Textes."""
+    m = re.search(rf"\b{re.escape(bezeichnung)} \d\d\.\d\d\.\d{{4}} ", text)
+    if not m:
+        return None
+    b = VF_KOPF_INDEX.sub("", text[m.end():])
+    return re.sub(r"\s+", " ", VF_SCHLUSS.sub("", b)).strip()
+
+
+@dataclass
+class VfErkenntnis:
+    datum: str                                         # Tag des Erkenntnisses (ISO)
+    gz: list[tuple[str, int, int]] | None              # Geschäftszahlen (Register, Nummer, Jahr), `None`: nicht sicher gelesen
+
+
+@dataclass
+class Vfgh:
+    gesetzesnummer: str
+    land: str | None
+    nor: str                                           # § 0 (Titel mit Fundstelle)
+    nors: list[str]                                    # die Dokumente der Bestimmungen (Art. 1)
+    titel: str                                         # Kurztitel des RIS
+    organ: tuple[str, int, int]                        # ("alt"|"I"|"II"|"III"|"LGBl", Nr, Jahr)
+    kundgemacht: str                                   # Inkrafttretensdatum der Kundmachung im RIS (= Tag der Kundmachung)
+    ausgabe: str | None                                # Tag der Ausgabe nach BGBl authentisch (nur Teil I und II ab 2004)
+    absender: str | None                               # Kundmachung des Bundeskanzlers, Bundesministers, …
+    titel_art: str | None                              # "aufhebung" | "ausspruch" | "feststellung" | "kompetenz" | "andere"
+    ingress: list[str] | None                          # Artikel des B-VG im Ingress („Gemäß Art. 139 Abs. 5 B-VG …“)
+    aussprueche: list[str] | None                      # "aufhebung" | "feststellung" | "kompetenz"
+    widrigkeiten: list[str] | None                     # "verfassungswidrig" | "gesetzwidrig" | "rechtswidrig"
+    erkenntnisse: list[VfErkenntnis] | None
+    zugestellt: str | None
+    ausser_kraft: list[tuple[str, str | None]] | None  # ("ablauf"|"ab", Tag) | ("kundmachung_ablauf"|"kundmachung_am", None); [] = kein Satz
+    wieder: str | None                                 # "ja" | "nein" | "nicht genannt"
+    anwendung: str | None                              # "nicht mehr" | "weiterhin" | "nicht genannt"
+    gesetz: str | None                                 # Gesetzesnummer des aufgehobenen oder geprüften Bundesgesetzes
+    geaendert_durch: str | None = None
+    datiert: str | None = None                         # Datum der Kundmachung selbst („Kundmachung des Bundeskanzlers vom 28. April 1989 …“)
+
+
+VF_AUSGEGEBEN = re.compile(r"Ausgegeben\s*a\s*m\s+(\d{1,2})\.\s*([A-Za-zäÄ]+)\s+(\d{4})")
+
+
+def vf_stueck_ausgabe(text: str, nr: int, jahr: int, titel: str = "") -> str | None:
+    """Der Tag der Ausgabe des Stücks des BGBl („Ausgegeben am 11. Feber 1986“, Kopf des PDF), nur wenn das Stück die Kundmachung mit dieser Nummer führt
+    („68. Kundmachung …“; die Ziffern stehen in der Textebene oft mit Leerzeichen) und der Jahrgang stimmt; sonst `None`. Die Texte vor 1990 schreiben ‚Feber‘.
+    Gibt die Textebene die Ziffern als Sonderzeichen aus (einige Stücke von 1996: „#') Verordnung:“), gilt stattdessen: der Anfang des Titels der Kundmachung
+    (`titel`, „Kundmachung des Bundesministers … über die Aufhebung …“) steht im Text des Stücks."""
+    m = VF_AUSGEGEBEN.search(text[:3000])
+    if not m or m.group(2) not in MONATE_ALT or int(m.group(3)) != jahr:
+        return None
+    ziffern = r" ?".join(str(nr))
+    flach = re.sub(r"\s+", " ", text)
+    if re.search(rf"(?<![\d/]) ?{ziffern} ?\.\s*Kundmachung", flach) is None:
+        if re.search(r"\d\.\s*Kundmachung", flach[:6000]):          # die Nummern sind lesbar und diese fehlt: ein anderes Stück
+            return None
+        kern = re.sub(r"\s+", " ", titel).strip()[:70]
+        if len(kern) < 40 or kern not in flach:
+            return None
+    return f"{int(m.group(3)):04d}-{MONATE_ALT[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def vf_titel_datum(titel: str) -> str | None:
+    """Das Datum, mit dem die Kundmachung selbst datiert ist („Kundmachung des Bundeskanzlers vom 28. April 1989 über …“); nicht das Datum des Erkenntnisses
+    („… über den Ausspruch des Verfassungsgerichtshofes vom 16. Juni 2021“)."""
+    m = re.match(rf"Kundmachung d(?:es|er) (?:(?!über|Ausspruch|Erkenntnis|betreffend)[^.])*?\bvom\s+{_VF_DATUM.format(n='')}", titel.replace("\xa0", " "))
+    return vf_datum_iso(m) if m else None
+
+
+def vf_gz_jahr(jahr: int, erk_jahr: int) -> int:
+    """Das vierstellige Jahr einer Geschäftszahl. Ein zweistelliges Jahr wird nach einer vom Erkenntnis unabhängigen Regel ergänzt (27 bis 99: 19xx,
+    00 bis 25: 20xx; der VfGH führt Geschäftszahlen seit den 1920er Jahren): so kann der Satz `gz_jahr_passt` einen Tippfehler (‚/07‘ in einem Erkenntnis
+    von 2005) finden. Nur ‚26‘ ist offen (1926 oder 2026) und wird nach dem Jahr des Erkenntnisses gelesen."""
+    if jahr >= 100:
+        return jahr
+    if jahr >= 27:
+        return 1900 + jahr
+    if jahr <= 25:
+        return 2000 + jahr
+    return 1900 + jahr if erk_jahr < 2000 else 2000 + jahr
+
+
+def vf_gz_liste(s: str, pos: int, erk_jahr: int) -> tuple[list[tuple[str, int, int]] | None, int]:
+    """Die Geschäftszahlen ab `pos` (hinter „Erkenntnis vom <Tag>,“): „V 36-43/88-10, V 96/88-9“, „G 90, 91, 92/87 und V 26, 27/87“,
+    „Zl. V 32/85-6“, „G 198 200/01 10“ (Bindestriche fehlen), „V 535-2020-17“ (Bindestrich statt Schrägstrich); Ergebnis (Liste, Position hinter der Liste) oder
+    (None, pos), wo schon die erste Zahl nicht gelesen wird. Das Jahr: `vf_gz_jahr`."""
+    res: list[tuple[str, int, int]] = []
+    reg = ""
+    i = pos
+    while s[i:i + 1] == " ":
+        i += 1
+    while True:
+        m = VF_GZ_BLOCK.match(s, i)
+        if m is None or (m.group("reg") is None and not res):
+            break
+        if m.group("reg"):
+            reg = m.group("reg").replace(" ", "")
+        elif not reg:
+            break
+        jahr = vf_gz_jahr(int(m.group("j") or m.group("j4")), erk_jahr)
+        for teil in re.split(r"\s*(?:,|und)\s*", m.group("n")):
+            r = re.fullmatch(r"(\d+)(?:\s*[-–]\s*|\s+)(\d+)", teil)
+            if r:
+                a, b = int(r.group(1)), int(r.group(2))
+                if not (0 < b - a < 300):
+                    return None, pos
+                res += [(reg, k, jahr) for k in range(a, b + 1)]
+            else:
+                res.append((reg, int(teil), jahr))
+        i = m.end()
+        t = VF_GZ_TRENNER.match(s, i)
+        if t is None:
+            break
+        nxt = VF_GZ_BLOCK.match(s, t.end())
+        if nxt is None:
+            break
+        i = t.end()
+    return (res or None), (i if res else pos)
+
+
+def vf_erkenntnisse(b: str) -> list[VfErkenntnis] | None:
+    """Alle Erkenntnisse, die der Wortlaut nennt („mit Erkenntnis vom …, GZ“, „mit dem Erkenntnis vom …“, „und vom …“), `None`, wo keines gelesen
+    wird."""
+    erg: list[VfErkenntnis] = []
+    erst = re.search(rf"[Ee]rkenntnis(?:se|ses|sen)?\s+vom\s+{_VF_DATUM.format(n='')}", b)
+    pos = erst.start() if erst else -1
+    if erst is None:
+        return None
+    m = erst
+    while m is not None:
+        iso = vf_datum_iso(m)
+        ende = m.end()
+        gz = None
+        if b[ende:ende + 1] == ",":
+            gz, ende2 = vf_gz_liste(b, ende + 1, int(iso[:4]))
+            ende = ende2 if gz else ende
+        erg.append(VfErkenntnis(iso, gz))
+        m = re.compile(rf"\s*(?:,\s*)?und\s+vom\s+{_VF_DATUM.format(n='')}").match(b, ende)
+        if m is None:
+            break
+    return erg
+
+
+def vf_widrig(w: str) -> str:
+    return "gesetzwidrig" if w.lower().startswith("gesetz") else w.lower()
+
+
+def vf_aussprueche(b: str, titel: str) -> tuple[list[str] | None, list[str] | None]:
+    """(Aussprüche, Widrigkeiten) aus dem Wortlaut: „als gesetzwidrig aufgehoben“ (Aufhebung), „… verfassungswidrig war“ (Feststellung nach Art 139/140
+    Abs 4 B-VG). Eine Kompetenzfeststellung erkennt nur der Kurztitel (der Wortlaut ist ein Rechtssatz ohne Verb); ihr Wortlaut darf keinen Ausspruch
+    der Widrigkeit enthalten, sonst `None`."""
+    w = VF_WIDRIG_WORT
+    auf = [vf_widrig(x) for t in re.findall(rf"(?i:als)\s+({w})\s+(?:aufgehoben|wird aufgehoben|werden aufgehoben)|\b({w})\s+aufgehoben", b) for x in t if x]
+    fest = [vf_widrig(x) for t in re.findall(
+        rf"(?i:\b({w})\s+(?:war|waren)\b|\b(?:war|waren)\s+(?:bis [0-9A-Za-zäöüÄÖÜß. ]{{1,40}}?\s+)?({w})\b)", b) for x in t if x]
+    if titel.startswith("Kompetenzfeststellung durch den VfGH"):
+        return (["kompetenz"], []) if not auf and not fest else (None, None)
+    aus = (["aufhebung"] if auf else []) + (["feststellung"] if fest else [])
+    if not aus:
+        return None, None
+    return aus, sorted(set(auf + fest))
+
+
+def vf_zugestellt(b: str) -> str | None:
+    tage = {vf_datum_iso(m) for m in re.finditer(rf"zugestellt(?:\s+dem\s+[^,]*?)?\s+am\s+{_VF_DATUM.format(n='')}", b)}
+    tage |= {vf_datum_iso(m) for m in re.finditer(rf"zugestellt\s+am\s+{_VF_DATUM.format(n='')}", b)}
+    return next(iter(tage)) if len(tage) == 1 else None
+
+
+def vf_ausser_kraft(b: str) -> list[tuple[str, str | None]] | None:
+    """Die Sätze „Die Aufhebung tritt mit Ablauf des … in Kraft“ (Frist des Art 139/140 Abs 5 B-VG), auch „… ausgesprochen, dass diese Aufhebung mit Ablauf
+    des … in Kraft tritt“. Jede Angabe ist ("ablauf", Tag), ("ab", Tag), ("kundmachung_ablauf", None) oder ("kundmachung_am", None). `[]`, wo der Wortlaut keinen
+    solchen Satz hat; `None`, wo „Aufhebung“ und „in Kraft“ vorkommen und kein Muster sicher trifft."""
+    erg: list[tuple[str, str | None]] = []
+    da, db, dc = (_VF_DATUM.format(n=n) for n in "abc")
+    wann = (rf"(?:(?P<ka>mit Ablauf des Tages der Kundmachung)|(?P<km>(?:am|mit dem) Tag(?:e)? der Kundmachung)|mit Ablauf des {da}|am {db}|mit {dc})")
+    gefunden = []
+    for m in re.finditer(rf"Aufhebung(?:en)?\b[^„“”]{{0,200}}?\b(?:tritt|treten)\b[^„“”]{{0,60}}?\b{wann}\s+in Kraft(?!\s+(?:tritt|treten))", b):
+        gefunden.append(m)
+    for m in re.finditer(rf"Aufhebung(?:en)?\b[^„“”]{{0,120}}?\b{wann}\s+in Kraft\s+(?:tritt|treten)\b", b):
+        gefunden.append(m)
+    for m in sorted(gefunden, key=lambda x: x.start()):
+        if m.group("ka"):
+            e = ("kundmachung_ablauf", None)
+        elif m.group("km"):
+            e = ("kundmachung_am", None)
+        elif m.group("aj"):
+            e = ("ablauf", vf_datum_iso(m, "a"))
+        elif m.group("bj"):
+            e = ("ab", vf_datum_iso(m, "b"))
+        else:
+            e = ("ab", vf_datum_iso(m, "c"))
+        if e not in erg:
+            erg.append(e)
+    if erg:
+        return erg
+    if re.search(r"Aufhebung", b) and re.search(r"(?<!wieder )in Kraft", b):
+        return None
+    return []
+
+
+def vf_wieder(b: str) -> str | None:
+    nein = re.search(r"(?:nicht|keine)\b[^.]{0,80}wieder in Kraft", b) is not None
+    ja = re.search(r"wieder in Kraft", b) is not None
+    if nein:
+        return "nein" if len(re.findall(r"wieder in Kraft", b)) == len(re.findall(r"(?:nicht|keine)\b[^.]{0,80}wieder in Kraft", b)) else None
+    return "ja" if ja else "nicht genannt"
+
+
+def vf_anwendung(b: str) -> str | None:
+    nicht = re.search(r"nicht mehr anzuwenden|nicht anzuwenden", b) is not None
+    weiter = re.search(r"weiter(?:hin)? anzuwenden", b) is not None
+    if nicht and weiter:
+        return None
+    return "nicht mehr" if nicht else "weiterhin" if weiter else "nicht genannt"
+
+
+VF_INGRESS_BEGINN = re.compile(r"\b(?:Gemäß|Auf Grund|Aufgrund|Nach)\b(?P<t>(?:(?!kundgemacht).){0,700}?)\b(?:wird|werden) kundgemacht")
+VF_INGRESS_VERLAUTBART = re.compile(r"\bverlautbart\s+gemäß(?P<t>[^:]{0,300}):")           # Landesgesetzblatt (NÖ): „verlautbart gemäß Art. 140 Abs. 5 B-VG:“
+VF_INGRESS_ART = re.compile(r"\bArt(?:ikel)?\.?\s*(\d+a?)\b")
+VF_INGRESS_PARAGRAPH = re.compile(r"§\s*(13[89]|140)\s+Abs\.?\s*\d+[^.]{0,30}?(?:Bundes-Verfassungsgesetz|B-VG)")      # so schreiben ihn BGBl. Nr. 591/1988, 194/1989, 207/1989
+
+
+def vf_ingress(text: str) -> list[str] | None:
+    """Die Artikel des B-VG, die der Ingress „Gemäß Art. 139 Abs. 5 [erster Satz] B-VG … wird kundgemacht“ nennt (auch „Art. 140 Abs. 4, 5 und 6 sowie gemäß § 64 …“,
+    „… Art. 140 Abs. 5 wird kundgemacht“ ohne ‚B-VG‘, „verlautbart gemäß Art. 140 Abs. 5 B-VG:“ und das Schreibversehen „§ 139 Abs. 5 des Bundes-Verfassungsgesetzes“).
+    `[]`, wo der Wortlaut keinen Ingress hat (kein ‚kundgemacht‘ und kein ‚gemäß …:‘ im Kopf); `None`, wo ein Ingress da ist und das Muster keinen Artikel 138 bis 140 findet."""
+    text = text.rpartition("StF:")[2]                    # Titel und Fundstelle stehen davor und enthalten kein ‚gemäß‘ des Ingress
+    m = VF_INGRESS_BEGINN.search(text) or VF_INGRESS_VERLAUTBART.search(text)
+    if not m:
+        return [] if "kundgemacht" not in text and "verlautbart" not in text else None
+    arts = VF_INGRESS_ART.findall(m.group("t")) + VF_INGRESS_PARAGRAPH.findall(m.group("t"))
+    return sorted(set(arts)) or None
+
+
+VF_ABSENDER = [(r"Kundmachung d(?:es|er) Bundeskanzleramt", "bundeskanzleramt"), (r"Kundmachung d(?:es|er) Bundeskanzler(?:s|in)?\b", "bundeskanzler"),
+               (r"Kundmachung d(?:er|es) Bundesregierung", "bundesregierung"), (r"Kundmachung d(?:es|er) Bundesminister(?:s|in)?\b", "bundesminister"),
+               (r"Kundmachung des Bundesministerium", "bundesministerium"), (r"Kundmachung des Vizekanzler", "vizekanzler"),
+               (r"Kundmachung d(?:er|es) (?:\w+\. |\w+ischen )?Landesregierung", "landesregierung"), (r"Kundmachung d(?:es|er) Landeshauptmann", "landeshauptmann")]
+
+
+def vf_absender(titel_kopf: str) -> str | None:
+    for p, a in VF_ABSENDER:
+        if re.match(p, titel_kopf):
+            return a
+    return None
+
+
+VF_TITEL_ART = [(r"^Kompetenzfeststellung durch den VfGH", "kompetenz"), (r"^VfGH\s*[-–]?\s*Aufhebung", "aufhebung"),
+                (r"^VfGH\s*[-–]?\s*Ausspruch", "ausspruch"), (r"^VfGH\s*[-–]?\s*Feststellung", "feststellung")]
+
+
+def vf_titel_art(kurztitel: str) -> str:
+    t = re.sub(r"\s+", " ", kurztitel).strip()
+    for p, a in VF_TITEL_ART:
+        if re.match(p, t):
+            return a
+    return "andere"
+
+
+VF_ORGAN_BGBL = re.compile(r"^(BGBl\. (?:I{1,3} )?Nr\. \d+/\d{4})")
+VF_ORGAN_LGBL = re.compile(r"^LGBl\.\s*Nr\.\s*(\d+)/(\d{4})")
+VF_UNIV_ARTIKEL = {"138", "139", "140"}
+
+
+def vf_titel_norm(titel: str) -> str:
+    """Der Kurztitel des RIS mit einfachen Anführungszeichen ‚…‘ statt der Zeichen des RIS („…“, "…", „…''): In Lean-Dateien stehen „…“ nur für Normwortlaut (`tools/zitate.py`)."""
+    t = re.sub(r"\s+", " ", titel).strip()
+    t = t.replace("„", "‚").replace("“", "‘").replace("”", "‘").replace("''", "‘")
+    teile = t.split('"')
+    return "".join(x + ("‚" if i % 2 == 0 else "‘") for i, x in enumerate(teile[:-1])) + teile[-1] if len(teile) > 1 else t
+
+
+def vf_organ(organ: str) -> tuple[tuple[str, int, int] | None, str | None]:
+    """(Fundstelle der Kundmachung, „zuletzt geändert durch …“): `BGBl. Nr. 117/1992 zuletzt geändert durch BGBl. Nr. 250/1992` → (('', 117, 1992),
+    'BGBl. Nr. 250/1992'); Landesgesetzblatt: ("LGBl", Nr, Jahr)."""
+    organ = organ.strip()
+    m = VF_ORGAN_LGBL.match(organ)
+    if m:
+        return ("LGBl", int(m.group(1)), int(m.group(2))), None
+    m = VF_ORGAN_BGBL.match(organ)
+    if not m:
+        return None, None
+    rest = re.search(r"zuletzt geändert durch (.+)$", organ)
+    return kundmachung(m.group(1)), (rest.group(1).strip() if rest else None)
+
+
+def vf_bundesgesetze(wurzel: Path = ROOT) -> dict[str, list[str]]:
+    """Kurztitel (mindestens 8 Zeichen) der Bundesgesetze des RIS (Typ BG, `site/umfang.json`) mit ihren Gesetzesnummern."""
+    erg: dict[str, list[str]] = {}
+    for x in json.loads((wurzel / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]:
+        if x["kreis"] == "Bund" and x["typ"] == "BG" and len(x["titel"]) >= 8:
+            erg.setdefault(x["titel"], []).append(x["gesetzesnummer"])
+    return erg
+
+
+def vf_wortmuster(w: str) -> str:
+    """Das Wort eines Kurztitels, auch gebeugt: ‚Waffengesetz‘ → ‚Waffengesetzes‘, ‚Allgemeines‘ → ‚Allgemeinen‘, ‚Wirtschaftliche‘ → ‚Wirtschaftlichen‘; Zahlen und Satzzeichen bleiben."""
+    if not w[-1:].isalpha():
+        return re.escape(w)
+    if len(w) > 5 and w.endswith("es"):
+        return re.escape(w[:-2]) + "(?:es|en|er|e)"
+    if w.endswith("e"):
+        return re.escape(w) + "(?:n|m|r|s)?"
+    return re.escape(w) + "(?:es|s)?"
+
+
+def vf_genanntes_gesetz(spruch: str, gesetze: dict[str, list[str]]) -> str | None:
+    """Die Gesetzesnummer des einen Bundesgesetzes, das der Wortlaut des Spruchs (ab dem ersten „, bis zu „in der Fassung“) mit seinem Kurztitel nennt (auch im Genitiv);
+    `None` bei keinem oder mehreren Treffern."""
+    i = spruch.find("„")
+    sp = spruch[i:] if i >= 0 else spruch
+    sp = re.split(r"\b(?:in der Fassung|idF|i\. ?d\. ?F\.)", sp, maxsplit=1)[0]          # was danach steht, nennt die Fassung (andere Gesetze), nicht die Norm
+    treffer: set[str] = set()
+    for t, gns in gesetze.items():
+        muster = " ".join(vf_wortmuster(w) for w in t.split(" "))      # „des Waffengesetzes 1996“, „des Allgemeinen Sozialversicherungsgesetzes“
+        if re.search(r"(?<![\wÄÖÜäöüß-])" + muster + r"(?![\wäöüß-])", sp):
+            treffer |= set(gns)
+    return next(iter(treffer)) if len(treffer) == 1 else None
+
+
+def vfgh(q: Quelle, e: Eintrag, offen: list[str], gesetze: dict[str, list[str]]) -> Vfgh:
+    docs = q.bestimmungen(e.gesetzesnummer, e.land)
+    p0 = [doc_felder(d) for d in docs if doc_felder(d)["bezeichnung"] == "§ 0"]
+    a1 = [doc_felder(d) for d in docs if doc_felder(d)["bezeichnung"] == "Art. 1"]
+    if len(p0) != 1:
+        raise ValueError(f"{e.gesetzesnummer}: nicht genau ein § 0")
+    k0 = p0[0]
+    url = None
+    if e.land is not None:
+        url = ris.html_url([d for d in docs if doc_felder(d)["nor"] == k0["nor"]][0])
+    kopf = q.text(k0["nor"], url)
+    organ, geaendert = vf_organ(k0["organ"])
+    if organ is None or k0["inkraft"] is None:
+        raise ValueError(f"{e.gesetzesnummer}: Fundstelle oder Inkrafttreten nicht gelesen ({k0['organ']!r})")
+    v = Vfgh(gesetzesnummer=e.gesetzesnummer, land=e.land, nor=k0["nor"], nors=[], titel=vf_titel_norm(k0["kurztitel"]), organ=organ,
+             kundgemacht=k0["inkraft"], ausgabe=None, absender=vf_absender(k0["titel"]), titel_art=vf_titel_art(k0["kurztitel"]), ingress=None,
+             aussprueche=None, widrigkeiten=None, erkenntnisse=None, zugestellt=None, ausser_kraft=None, wieder=None, anwendung=None, gesetz=None,
+             geaendert_durch=geaendert, datiert=vf_titel_datum(k0["titel"]))
+    ing = vf_ingress(kopf)
+    v.ingress = None if ing is None else [x for x in ing if x in VF_UNIV_ARTIKEL] or None
+    if ing == [] or (v.titel_art == "kompetenz" and v.ingress is None):
+        v.ingress = []
+    if organ[0] in ("I", "II") and organ[2] >= 2004:
+        b = q.bgbl_auth(str(organ[1]), organ[2], organ[0])
+        v.ausgabe = b["Ausgabedatum"] if b is not None and b.get("Ausgabedatum") else None
+        if v.ausgabe is None:
+            offen.append(f"{e.gesetzesnummer}: Ausgabedatum von BGBl. {organ[0]} Nr. {organ[1]}/{organ[2]} nicht im RIS (BGBl authentisch)")
+    elif organ[0] != "LGBl":
+        stueck = q.bgbl_stueck_oder_nichts(organ[1], organ[2], organ[0])
+        v.ausgabe = None if stueck is None else vf_stueck_ausgabe(stueck, organ[1], organ[2], k0["titel"].replace("\xa0", " "))
+        if v.ausgabe is None:
+            offen.append(f"{e.gesetzesnummer}: Ausgabedatum von BGBl. {organ[0] + ' ' if organ[0] else ''}Nr. {organ[1]}/{organ[2]} nicht aus dem PDF des Stücks gelesen")
+    if len(a1) != 1:
+        offen.append(f"{e.gesetzesnummer}: {e.titel}: kein Art. 1 (Wortlaut nicht gelesen)")
+        v.titel_art = "andere" if v.titel_art == "andere" else v.titel_art
+        return v
+    v.nors = [a1[0]["nor"]]
+    b = vf_koerper(q.text(a1[0]["nor"], None if e.land is None else ris.html_url([d for d in docs if doc_felder(d)["nor"] == a1[0]["nor"]][0])),
+                   a1[0]["bezeichnung"])
+    if b is None:
+        offen.append(f"{e.gesetzesnummer}: {e.titel}: Wortlaut nicht gelesen")
+        return v
+    v.aussprueche, v.widrigkeiten = vf_aussprueche(b, e.titel)
+    v.erkenntnisse = vf_erkenntnisse(b)
+    v.zugestellt = vf_zugestellt(b)
+    v.ausser_kraft = vf_ausser_kraft(b)
+    v.wieder = vf_wieder(b)
+    v.anwendung = vf_anwendung(b)
+    name = f"{e.gesetzesnummer} ({v.titel[:60]})"
+    if v.aussprueche is None:
+        offen.append(f"{name}: Ausspruch nicht gelesen")
+    if v.erkenntnisse is None:
+        if v.titel_art != "kompetenz":
+            offen.append(f"{name}: Erkenntnis nicht gelesen")
+    elif any(x.gz is None for x in v.erkenntnisse):
+        offen.append(f"{name}: Geschäftszahl nicht gelesen")
+    if v.ausser_kraft is None:
+        offen.append(f"{name}: Frist nicht gelesen (Aufhebung mit „in Kraft“, kein Muster)")
+    if v.wieder is None:
+        offen.append(f"{name}: Wiederinkrafttreten nicht gelesen")
+    if v.anwendung is None:
+        offen.append(f"{name}: Anwendung nicht gelesen")
+    if v.aussprueche and "kompetenz" not in v.aussprueche and v.widrigkeiten == ["verfassungswidrig"] and e.land is None:
+        v.gesetz = vf_genanntes_gesetz(b, gesetze)
+    return v
+
+
+def lean_vf_gz(g: tuple[str, int, int]) -> str:
+    return f"⟨{lean_string(g[0])}, {g[1]}, {g[2]}⟩"
+
+
+def lean_vf_erk(x: VfErkenntnis) -> str:
+    return f"⟨{lean_datum_pflicht(x.datum)}, {lean_liste(x.gz, lean_vf_gz)}⟩"
+
+
+def lean_vf_wirkung(w: tuple[str, str | None]) -> str:
+    art, tag = w
+    if art in ("ablauf", "ab"):
+        return f".{art} {lean_datum_pflicht(tag)}"
+    return {"kundmachung_ablauf": ".kundmachungAblauf", "kundmachung_am": ".kundmachungAm"}[art]
+
+
+VF_WIDRIG_LEAN = {"verfassungswidrig": "verfassung", "gesetzwidrig": "gesetz", "rechtswidrig": "recht"}
+
+
+def lean_vf_organ(o: tuple[str, int, int]) -> str:
+    if o[0] == "LGBl":
+        return f".lgbl {o[1]} {o[2]}"
+    return f".bgbl ⟨{ {'': 'BglTeil.alt', 'I': 'BglTeil.i', 'II': 'BglTeil.ii', 'III': 'BglTeil.iii'}[o[0]] }, {o[1]}, {o[2]}⟩"
+
+
+def lean_vf_opt(x, fn) -> str:
+    return "none" if x is None else f"some {fn(x)}"
+
+
+def vfgh_lean(q: Quelle, offen: list[str]) -> str:
+    gesetze = vf_bundesgesetze()
+    liste = [vfgh(q, e, offen, gesetze) for e in eintraege("vfgh-kundmachungen")]
+    ohne = [v.gesetzesnummer for v in liste if v.titel_art == "kompetenz" and v.erkenntnisse is None]
+    if ohne:
+        offen.append(f"{len(ohne)} Kompetenzfeststellungen ohne Erkenntnisdatum im Wortlaut: {', '.join(ohne)}")
+    liste.sort(key=lambda v: (v.kundgemacht, v.land or "", v.gesetzesnummer))
+    z = [KOPF, "import AustrianLawLean.Gruppen.VfghKundmachungen\n\nnamespace AustrianLawLean.Gruppen.VfghKundmachungen\n\nopen AustrianLawLean.Grundlagen\n\n"
+         "set_option maxRecDepth 100000 in\n",
+         f"/-- Alle {len(liste)} Kundmachungen im RIS-Bestand der Gruppe `vfgh-kundmachungen` (Typ K/k, Kurztitel ‚VfGH …‘ oder ‚Kompetenzfeststellung durch den VfGH‘; "
+         "Bund und Länder), nach dem Inkrafttreten im RIS, dem Land und der Gesetzesnummer geordnet. Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/\n"
+         "def daten : List Kundmachung := [\n"]
+    for i, v in enumerate(liste):
+        z.append(f"  {{ titel := {lean_string(v.titel)}, organ := {lean_vf_organ(v.organ)}, land := {lean_option_string(v.land)},\n"
+                 f"    gesetzesnummer := {lean_string(v.gesetzesnummer)}, nor := {lean_string(v.nor)}, "
+                 f"bestimmungen := [{', '.join(lean_string(x) for x in v.nors)}],\n"
+                 f"    inkraft := {lean_datum_pflicht(v.kundgemacht)}, ausgabe := {lean_datum(v.ausgabe)}, datiert := {lean_datum(v.datiert)},\n"
+                 f"    absender := {lean_vf_opt(v.absender, lambda a: '.' + a)}, titelArt := .{v.titel_art},\n"
+                 f"    ingress := {lean_vf_opt(v.ingress, lambda l: '[' + ', '.join(l) + ']')},\n"
+                 f"    aussprueche := {lean_liste(v.aussprueche, lambda a: '.' + a)}, widrigkeiten := {lean_liste(v.widrigkeiten, lambda w: '.' + VF_WIDRIG_LEAN[w])},\n"
+                 f"    erkenntnisse := {lean_liste(v.erkenntnisse, lean_vf_erk)}, zugestellt := {lean_datum(v.zugestellt)},\n"
+                 f"    ausserKraft := {lean_liste(v.ausser_kraft, lean_vf_wirkung)},\n"
+                 f"    wieder := {lean_vf_opt(v.wieder, lambda w: {'ja': '.inKraft', 'nein': '.nichtInKraft', 'nicht genannt': '.nichtGenannt'}[w])}, "
+                 f"anwendung := {lean_vf_opt(v.anwendung, lambda a: {'nicht mehr': '.nichtMehr', 'weiterhin': '.weiterhin', 'nicht genannt': '.nichtGenannt'}[a])},\n"
+                 f"    genannt := {lean_option_string(v.gesetz)}, geaendertDurch := {lean_option_string(v.geaendert_durch)} }}"
+                 f"{',' if i + 1 < len(liste) else ''}\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.VfghKundmachungen\n")
+    return "".join(z)
+
+
 GRUPPEN = {
     "bundesrechnungsabschluesse": ("AustrianLawLean/Gruppen/RechnungsabschluesseDaten.lean", rechnungsabschluesse_lean),
     "akademische-grade": ("AustrianLawLean/Gruppen/AkademischeGradeDaten.lean", grade_lean),
     "kaufkraftausgleichszulagen": ("AustrianLawLean/Gruppen/KaufkraftzulagenDaten.lean", kaufkraft_lean),
     "scheidemuenzen": ("AustrianLawLean/Gruppen/ScheidemuenzenDaten.lean", scheidemuenzen_lean),
     "notare": ("AustrianLawLean/Gruppen/NotarstellenDaten.lean", notarstellen_lean),
+    "vfgh-kundmachungen": ("AustrianLawLean/Gruppen/VfghKundmachungenDaten.lean", vfgh_lean),
 }
 
 

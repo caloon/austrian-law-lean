@@ -156,8 +156,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean",
         "AustrianLawLean/VfGG/KompetenzfeststellungVfGH.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12004610",
+        "NOR40095760"
+      ],
+      "notiz": "Abs 4: Kundmachung des Rechtssatzes durch den Bundeskanzler. Altfassungen NOR12004610 (5. 7. 1953 bis 30. 6. 2008) und NOR40095760 (1. 7. 2008 bis 28. 2. 2013) mit demselben Satz (‚im Bundesgesetzblatte‘); Gruppe VfGH-Kundmachungen (Absender der Kompetenzfeststellungen)."
     },
     {
       "kurz": "VfGG",
@@ -351,6 +357,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean",
         "AustrianLawLean/VfGG/VerordnungspruefungVfGH.lean"
       ]
     },
@@ -455,6 +462,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean",
         "AustrianLawLean/VfGG/GesetzespruefungVfGH.lean"
       ]
     },

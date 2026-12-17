@@ -346,8 +346,18 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
-      ]
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
+      ],
+      "historisch": [
+        "NOR12002818",
+        "NOR12006233",
+        "NOR12008237",
+        "NOR12012645",
+        "NOR12016022",
+        "NOR40045848"
+      ],
+      "notiz": "Abs 5 (zeitweise Abs 2): Obergrenze der Frist für das Außerkrafttreten, Gruppe VfGH-Kundmachungen (Fristen je Tag der Kundmachung). Altfassungen: NOR12002818 (19. 12. 1945 bis 20. 7. 1962) und NOR12006233 (21. 7. 1962 bis 30. 6. 1976): sechs Monate; NOR12008237 (1. 7. 1976 bis 31. 12. 1990) und NOR12012645 (1. 1. 1991 bis 29. 11. 1996): sechs Monate, mit gesetzlichen Vorkehrungen ein Jahr; NOR12016022 (30. 11. 1996 bis 31. 12. 2003) und NOR40045848 (1. 1. 2004 bis 31. 12. 2013): sechs Monate, mit gesetzlichen Vorkehrungen 18 Monate. 2014: keine Fassung geholt (Obergrenzen als unverändert angenommen, keine Instanz)."
     },
     {
       "kurz": "B-VG",
@@ -365,10 +375,21 @@
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean",
         "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12002819",
+        "NOR12008238",
+        "NOR12012617",
+        "NOR12012646",
+        "NOR12013669",
+        "NOR40045849",
+        "NOR40094646"
+      ],
+      "notiz": "Abs 5: Obergrenze der Frist für das Außerkrafttreten, Gruppe VfGH-Kundmachungen (Fristen je Tag der Kundmachung). Altfassungen: NOR12002819 (19. 12. 1945 bis 30. 6. 1976), NOR12008238 (1. 7. 1976 bis 30. 6. 1988), NOR12012617 (1. 7. 1988 bis 31. 12. 1990) und NOR12012646 (1. 1. 1991 bis 5. 6. 1992): ein Jahr; NOR12013669 (6. 6. 1992 bis 31. 12. 2003), NOR40045849 (1. 1. 2004 bis 30. 6. 2008) und NOR40094646 (1. 7. 2008 bis 31. 12. 2013): 18 Monate. 2014: keine Fassung geholt (als unverändert angenommen, keine Instanz)."
     },
     {
       "kurz": "B-VG",
@@ -2675,7 +2696,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+        "AustrianLawLean/BVG/VfGHZustaendigkeit.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
       ]
     },
     {
@@ -2727,8 +2749,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
-      ]
+        "AustrianLawLean/BVG/VfGHZustaendigkeit.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
+      ],
+      "notiz": "Gruppe VfGH-Kundmachungen: nur erwähnt (keine Kundmachung im Bestand nennt Art 140a im Eingang)."
     },
     {
       "kurz": "B-VG",
