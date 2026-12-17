@@ -167,3 +167,7 @@ Umsetzung des Reviews `review-sm.md` (Hauptagent), Reihenfolge wie dort. Ein Com
 
 * BGBl. Nr. 241/1951 (Annahme ‚bis zum Betrag von 20 S‘): bleibt `none`; die Formulierung weicht ab, geraten wird nicht.
 * `tools/mutiere.py` und ein Gate sind nicht gelaufen (Auftrag); stattdessen vier Datenmutanten in `ScheidemuenzenDaten.lean` von Hand, jeder wurde von einem Satz gefangen und danach zurückgesetzt (Annahme der Kassen unbegrenzt: `annahme_stimmt`, `annahme_zeitabhaengig`; `ausgabeAb` 1940: `nennwert_zulaessig_bei_ausgabe`, `ermaechtigung_passt_bei_ausgabe`, `zeitfolge_beobachtet`; Ausgabe des Stücks von 234/1973 gelöscht: `zeitfolge_beobachtet`; Magnesium in 10003910: `werkstoff_zulaessig`).
+
+## Gate (17. 12. 2026)
+
+Erster Lauf rot in `ris`: `verify/test_ris.py` meldete den doppelten Eintrag Art 49 B-VG (drei Altfassungen als eigene Einträge neben der geltenden Fassung `NOR40152501`). Doppelte Bezeichnungen mit eigenem `ausser_kraft` sind nur bei außer Kraft getretenen Gesetzen erlaubt. Die Altfassungen `NOR12002723`, `NOR12006362` und `NOR12007528` stehen jetzt als `historisch` beim geltenden Eintrag (wie AbgEO § 9). Zweiter Lauf: alle 19 Spalten 0 (Negativkontrollen liefen, weil `tools/gruppen_formal.py` geändert ist).
