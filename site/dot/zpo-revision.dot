@@ -1,0 +1,17 @@
+digraph "Revision jedenfalls unzulässig? (§ 502 Abs 2 und 3 ZPO)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Revision jedenfalls unzulässig? (§ 502 Abs 2 und 3 ZPO)"; labelloc=t; fontname="Helvetica";
+  "rAusnahme" [label="Streitigkeit nach § 502 Abs 4 und 5?\n(Abs 2 und 3 gelten dann nicht)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.revisionJedenfallsUnzulaessig", tooltip="Streitigkeit nach § 502 Abs 4 und 5? (Abs 2 und 3 gelten dann nicht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243637/NOR40243637.html", fillcolor="#dbe9f7"];
+  "rGrenze" [label="Entscheidungsgegenstand höchstens\n5 000 €? (§ 502 Abs 2)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.grenzeRevision", tooltip="Entscheidungsgegenstand höchstens 5 000 €? (§ 502 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243637/NOR40243637.html", fillcolor="#f2f2f2"];
+  "rZulassung" [label="Revision vom Berufungsgericht nicht zugelassen\nund Gegenstand höchstens 30 000 €?\n(§ 502 Abs 3)", URL="docs/AustrianLawLean/ZPO/DiagrammVerfahrensgang.html#AustrianLawLean.ZPO.DiagrammVerfahrensgang.grenzeRevisionNichtZugelassen", tooltip="Revision vom Berufungsgericht nicht zugelassen und Gegenstand höchstens 30 000 €? (§ 502 Abs 3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243637/NOR40243637.html", fillcolor="#f2f2f2"];
+  "rUnzulaessig" [label="Revision jedenfalls unzulässig", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.revision_unter_5000_nie", tooltip="Revision jedenfalls unzulässig", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243637/NOR40243637.html", fillcolor="#f4b6b6", peripheries=2];
+  "rOffen" [label="nicht jedenfalls unzulässig\n(Zulassung nicht modelliert)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.revisionJedenfallsUnzulaessig", tooltip="nicht jedenfalls unzulässig (Zulassung nicht modelliert)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243637/NOR40243637.html", fillcolor="#ffe9a8", peripheries=2];
+  "rAusnahme" -> "rOffen" [label="ja"];
+  "rAusnahme" -> "rGrenze" [label="nein"];
+  "rGrenze" -> "rUnzulaessig" [label="ja"];
+  "rGrenze" -> "rZulassung" [label="nein"];
+  "rZulassung" -> "rUnzulaessig" [label="ja"];
+  "rZulassung" -> "rOffen" [label="nein"];
+}

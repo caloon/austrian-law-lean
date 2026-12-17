@@ -458,6 +458,10 @@ def Phase.knotenId : Phase → String
   | .nachgeholt => "nachgeholt"
   | .nachfristFruchtlos => "fruchtlos"
 
+/-- Die Adresse einer Deklaration dieses Moduls in der API-Dokumentation (Link der Knoten des Diagramms, `Grundlagen/DiagrammLinks.lean`). -/
+def ziel (decl : Lean.Name) : String :=
+  Grundlagen.DiagrammLinks.docs `AustrianLawLean.ABGB.Verzug decl
+
 /-- Das Diagramm des Ablaufs nach § 918 Abs 1 ABGB mit der Nachfrist `g` bis `bis` und dem Zustand zum Stichtag als markiertem Knoten.
     Knoten: Leistung offen; rechtzeitig erfüllt (Ende: erfüllt); nicht zur gehörigen Zeit erfüllt, keine Nachfrist; Nachfrist läuft; in der Nachfrist
     nachgeholt (Ende: erfüllt); Nachfrist fruchtlos (Ende: verletzt, der Zeitpunkt, ab dem die Rücktrittsvoraussetzungen des Modells gelten, wenn die Wertungen `ja` sind).
@@ -467,17 +471,23 @@ def ablaufDiagramm (l : Lage) (g bis : Datum) (evs : List (Ereignis Handlung)) (
   { titel := "§ 918 Abs 1 ABGB: Erfüllung, Nachfrist, Rücktritt"
     knoten :=
       [ { id := "leistungOffen", art := .anfang, aktuell := p == .leistungOffen,
-          beschriftung := s!"Leistung offen\nFrist bis {Pflicht.datumText l.leistung.ende}" },
+          beschriftung := s!"Leistung offen\nFrist bis {Pflicht.datumText l.leistung.ende}",
+          url := ziel ``Lage, ris := Grundlagen.DiagrammLinks.risUrl "NOR12018643" },
         { id := "rechtzeitig", art := .erfuellt, aktuell := p == .rechtzeitigErfuellt,
-          beschriftung := "zur gehörigen Zeit erfüllt\n(Abs 1 nicht anwendbar)" },
+          beschriftung := "zur gehörigen Zeit erfüllt\n(Abs 1 nicht anwendbar)",
+          url := ziel ``kein_ruecktritt_bei_rechtzeitiger_leistung, ris := Grundlagen.DiagrammLinks.risUrl "NOR12018643" },
         { id := "nachfristFehlt", art := .zwischen, aktuell := p == .nachfristFehlt,
-          beschriftung := "nicht zur gehörigen Zeit erfüllt\n(Abs 1), keine Nachfrist" },
+          beschriftung := "nicht zur gehörigen Zeit erfüllt\n(Abs 1), keine Nachfrist",
+          url := ziel ``phase, ris := Grundlagen.DiagrammLinks.risUrl "NOR12018643" },
         { id := "nachfristLaeuft", art := .zwischen, aktuell := p == .nachfristLaeuft,
-          beschriftung := s!"Nachfrist läuft\nvom {Pflicht.datumText g} bis {Pflicht.datumText bis}" },
+          beschriftung := s!"Nachfrist läuft\nvom {Pflicht.datumText g} bis {Pflicht.datumText bis}",
+          url := ziel ``Lage.nachholung, ris := Grundlagen.DiagrammLinks.risUrl "NOR12018643" },
         { id := "nachgeholt", art := .erfuellt, aktuell := p == .nachgeholt,
-          beschriftung := "in der Nachfrist nachgeholt\n(kein Rücktritt)" },
+          beschriftung := "in der Nachfrist nachgeholt\n(kein Rücktritt)",
+          url := ziel ``nachholung_in_nachfrist_vermeidet_ruecktritt, ris := Grundlagen.DiagrammLinks.risUrl "NOR12018643" },
         { id := "fruchtlos", art := .verletzt, aktuell := p == .nachfristFruchtlos,
-          beschriftung := "Nachfrist fruchtlos abgelaufen\nRücktritt, wenn entgeltlich,\nangemessen und angedroht (Wertungen)" } ]
+          beschriftung := "Nachfrist fruchtlos abgelaufen\nRücktritt, wenn entgeltlich,\nangemessen und angedroht (Wertungen)",
+          url := ziel ``ruecktritt_nach_fruchtloser_nachfrist, ris := Grundlagen.DiagrammLinks.risUrl "NOR12018643" } ]
     kanten :=
       [ { von := "leistungOffen", nach := "rechtzeitig", beschriftung := s!"Erfüllung bis {Pflicht.datumText l.leistung.ende}" },
         { von := "leistungOffen", nach := "nachfristFehlt", frist := true,

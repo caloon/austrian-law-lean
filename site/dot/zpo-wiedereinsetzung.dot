@@ -1,0 +1,22 @@
+digraph "Wiedereinsetzung in den vorigen Stand (§§ 146, 148 ZPO)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wiedereinsetzung in den vorigen Stand (§§ 146, 148 ZPO)"; labelloc=t; fontname="Helvetica";
+  "wegfall" [label="Hindernis weggefallen\n(Versäumung war eingetreten)", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungsfristEnde", tooltip="Hindernis weggefallen (Versäumung war eingetreten)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020281/NOR12020281.html", fillcolor="#dbe9f7"];
+  "unzureichend" [label="Antrag nur auf Umstände gestützt, die\ndas Gericht schon für unzureichend befand?\n(§ 146 Abs 2)", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.Wiedereinsetzungsantrag.ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt", tooltip="Antrag nur auf Umstände gestützt, die das Gericht schon für unzureichend befand? (§ 146 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#f2f2f2"];
+  "voraussetzung" [label="Partei verhindert, Ausschluss als Folge,\nGesetz bestimmt nichts anderes?\n(§ 146 Abs 1 Satz 1)", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.Wiedereinsetzungsantrag.verhindert", tooltip="Partei verhindert, Ausschluss als Folge, Gesetz bestimmt nichts anderes? (§ 146 Abs 1 Satz 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#f2f2f2"];
+  "wertung" [label="unvorhergesehenes oder unabwendbares Ereignis\nund Verschulden hindert nicht?\n(Wertungen, § 146 Abs 1 Satz 1 und 2)", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.verschuldenHindertNicht", tooltip="unvorhergesehenes oder unabwendbares Ereignis und Verschulden hindert nicht? (Wertungen, § 146 Abs 1 Satz 1 und 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#f2f2f2"];
+  "besteht" [label="besteht:\nWiedereinsetzung zu bewilligen", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht", tooltip="besteht: Wiedereinsetzung zu bewilligen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#c7e9c0", peripheries=2];
+  "ausgeschlossen" [label="ausgeschlossen:\nnicht zu bewilligen (Abs 2)", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht", tooltip="ausgeschlossen: nicht zu bewilligen (Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#f4b6b6", peripheries=2];
+  "nichtGeregelt" [label="nicht geregelt:\nAbs 1 ordnet nichts an", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht", tooltip="nicht geregelt: Abs 1 ordnet nichts an", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="offen:\nhängt von den Wertungen ab", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht", tooltip="offen: hängt von den Wertungen ab", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#ffe9a8", peripheries=2];
+  "wegfall" -> "unzureichend" [label="Antrag binnen 14 Tagen\n(§ 148 Abs 2)", style=dashed, URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungsfristEnde", tooltip="Antrag binnen 14 Tagen (§ 148 Abs 2)"];
+  "unzureichend" -> "ausgeschlossen" [label="ja"];
+  "unzureichend" -> "voraussetzung" [label="nein"];
+  "voraussetzung" -> "nichtGeregelt" [label="nein"];
+  "voraussetzung" -> "wertung" [label="ja"];
+  "wertung" -> "besteht" [label="ja"];
+  "wertung" -> "nichtGeregelt" [label="nein"];
+  "wertung" -> "offen" [label="offen"];
+}

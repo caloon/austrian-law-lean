@@ -177,6 +177,7 @@ MENUE = [
 DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
+    ("site/zpo-diagramme.md", "diagramme/zpo.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -2337,9 +2338,62 @@ def lean_auszug(spec: str) -> str:
     return lean_html("\n\n".join(teile))
 
 
+def svg_inline(name: str, beschreibung: str) -> str:
+    """Das SVG `site/dot/<name>.svg` **eingebettet** (nicht als `<img>`), damit die Links der Knoten klickbar sind: ohne Kopf,
+    Doctype, Kommentare und `<title>`, `xlink:href` als `href`, Größe über `viewBox` (`max-width`), Textalternative als
+    `aria-label`. Die Links gehen über `fragment_aufloesen` und sind danach relativ zur Seite (`verify/check_links.sh` prüft sie).
+    Zusätzlich folgt eine einklappbare Verweistabelle mit denselben Zielen als Text (`verweis_tabelle`)."""
+    datei = ROOT / "site" / "dot" / f"{name}.svg"
+    if not DOT_DATEI.fullmatch(name) or not datei.exists():
+        API_FEHLER.append(f"zpo-diagramme.md: SVG-Datei site/dot/{name}.svg fehlt (tools/dot_export.sh)")
+        return ""
+    svg = datei.read_text(encoding="utf-8")
+    svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>|<!--.*?-->|<title>.*?</title>", "", svg, flags=re.S)
+    svg = svg.replace("xlink:href=", "href=").replace("xlink:title=", "data-titel=")
+    svg = re.sub(r' xmlns:xlink="[^"]*"', "", svg)
+    m = re.search(r'<svg width="([\d.]+)pt" height="([\d.]+)pt"', svg)
+    breite = float(m.group(1)) if m else 600.0
+    svg = re.sub(r'<svg width="[^"]*" height="[^"]*"',
+                 f'<svg class="dot-svg{" breit" if breite / 0.75 > 1500 else ""}" style="width:{breite / 0.75:.0f}px" role="img" aria-label="{html.escape(beschreibung, quote=True)}"', svg, count=1)
+    svg = "\n".join(z for z in svg.splitlines() if z.strip())
+    return f'<div class="dot-bild">\n{svg}\n</div>\n\n{verweis_tabelle(name)}'
+
+
+def verweis_tabelle(name: str) -> str:
+    """Zu einem Diagramm eine einklappbare Tabelle: je Knoten die Beschriftung, der Link auf die Lean-Deklaration (`URL`) und, wo
+    es einen gibt, der auf den Gesetzestext im RIS (`ris`), gelesen aus `site/dot/<name>.dot`. Das ist auch die Textalternative zum Bild."""
+    zeilen = []
+    for z in (ROOT / "site" / "dot" / f"{name}.dot").read_text(encoding="utf-8").splitlines():
+        if not z.lstrip().startswith('"') or "[label=" not in z or "->" in z or "URL=" not in z:
+            continue
+        label = re.search(r'\[label="((?:[^"\\]|\\.)*)"', z).group(1).replace("\\n", " ").replace('\\"', '"')
+        url = re.search(r'URL="([^"]*)"', z).group(1)
+        ris = re.search(r'ris="([^"]*)"', z)
+        lean = f'<a href="{html.escape(url)}">Lean</a>'
+        gesetz = f' · <a href="{html.escape(ris.group(1))}">RIS</a>' if ris else ""
+        zeilen.append(f"<tr><td>{html.escape(label)}</td><td>{lean}{gesetz}</td></tr>")
+    kopf = "<tr><th>Knoten</th><th>Links</th></tr>"
+    return (f'<details class="verweise"><summary>Alle Knoten als Liste ({len(zeilen)} Links)</summary>'
+            f'<table>{kopf}{"".join(zeilen)}</table></details>')
+
+
+def zpo_ohne_verweis() -> str:
+    """Die Module der ZPO ohne Verweis zu oder von einem anderen Modul (`ZPO/DiagrammVerweiseDaten.lean`, erzeugt von `tools/zpo_verweise.py`),
+    als Liste von Links auf ihre Seiten in der API-Dokumentation. Sie stehen nicht im Diagramm `zpo-verweise`."""
+    daten = (ROOT / "AustrianLawLean" / "ZPO" / "DiagrammVerweiseDaten.lean").read_text(encoding="utf-8")
+    module_teil, _, verweise_teil = daten.partition("def verweise")
+    namen = re.findall(r'\{ name := "([A-Za-z0-9]+)", bestimmungen := "([^"]*)"', module_teil)
+    beteiligt = set(re.findall(r'(?:von|nach) := "([A-Za-z0-9]+)"', verweise_teil))
+    links = [f'<a href="docs/AustrianLawLean/ZPO/{n}.html">{html.escape(b)} ({n})</a>' for n, b in namen if n not in beteiligt]
+    return f"<p>{'; '.join(links)}.</p>" if links else "<p>Keine.</p>"
+
+
 def dot_platzhalter(text: str) -> str:
-    """Ersetzt `<!-- DOT:name -->` durch den DOT-Text und `<!-- LEAN:Datei#namen -->` durch den Lean-Auszug."""
+    """Ersetzt `<!-- DOT:name -->` durch den DOT-Text, `<!-- SVG:name|Beschreibung -->` durch das eingebettete SVG
+    (`svg_inline`) und `<!-- LEAN:Datei#namen -->` durch den Lean-Auszug."""
     text = re.sub(r"<!-- DOT:([^ ]+) -->", lambda m: dot_text(m.group(1)), text)
+    text = re.sub(r"<!-- SVG:([a-z0-9-]+)\|(.*?) -->", lambda m: svg_inline(m.group(1), m.group(2)), text)
+    text = text.replace("<!-- ZPO_OHNE_VERWEIS -->", zpo_ohne_verweis())
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
@@ -2526,7 +2580,7 @@ def main() -> None:
                                       ("PRAXISFAELLE", praxisfaelle, ("Praxisfall", "Praxisfälle"))):
             if f"<!-- {marke} -->" in text:
                 text = text.replace(f"<!-- {marke} -->", themen_karten_md(liste, einheit))
-        if "<!-- DOT:" in text or "<!-- LEAN:" in text:
+        if "<!-- DOT:" in text or "<!-- LEAN:" in text or "<!-- SVG:" in text or "<!-- ZPO_OHNE_VERWEIS" in text:
             text = dot_platzhalter(text)
         platzhalter = {
             "GESETZE_KARTEN": lambda: einschub({"gesetzeKarten": {"eintraege": gesetze_zahlen["karten_daten"]}}),

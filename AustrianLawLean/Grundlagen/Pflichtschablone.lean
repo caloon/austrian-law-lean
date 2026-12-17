@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Diagramm
+import AustrianLawLean.Grundlagen.DiagrammLinks
 
 /-!
 # Pflichten-Schablone: Partei, Handlung, Frist, Folge und ein Zustand aus Ereignissen
@@ -674,6 +675,10 @@ theorem monatsfrist_grenzen_allgemein [DecidableEq H] (partei : P) (handlung : H
 /-- Ein Datum als Text: „Tag. Monat. Jahr“ (österreichische Schreibweise ohne führende Nullen). -/
 def datumText (d : Datum) : String := s!"{d.tag}. {d.monat}. {d.jahr}"
 
+/-- Die Adresse einer Deklaration dieses Moduls in der API-Dokumentation (Link der Knoten des Diagramms, `Grundlagen/DiagrammLinks.lean`). -/
+def schablonenSeite (decl : Lean.Name) : String :=
+  DiagrammLinks.docs `AustrianLawLean.Grundlagen.Pflichtschablone decl
+
 /-- Das Diagramm einer Pflicht mit dem Zustand zum Stichtag als markiertem Knoten. Knoten: `offen` (Anfang), `erfuellt`, `verletzt`.
     Kanten: die Handlung bis zum Fristende (Übergang nach `erfuellt`); der Fristablauf ohne Handlung und ohne Hinderungsgrund (gestrichelt,
     nach `verletzt`); der Fristablauf bei `hinderung` gleich `ja` oder `offen` (gestrichelt, bleibt `offen`: das Modell entscheidet nicht).
@@ -685,11 +690,12 @@ def diagramm [DecidableEq H] [ToString P] [ToString H] (p : Pflicht P H) (evs : 
   { titel := s!"Pflicht: {p.partei}, {p.handlung}"
     knoten :=
       [ { id := "offen", art := .anfang, aktuell := z == .offen,
-          beschriftung := s!"offen\n{p.partei}: {p.handlung}\nFrist {datumText p.beginn} bis {datumText p.ende}" },
+          beschriftung := s!"offen\n{p.partei}: {p.handlung}\nFrist {datumText p.beginn} bis {datumText p.ende}",
+          url := schablonenSeite ``Pflicht },
         { id := "erfuellt", art := .erfuellt, aktuell := z == .ja,
-          beschriftung := erfuelltText ++ folge p.folgeErfuellt },
+          beschriftung := erfuelltText ++ folge p.folgeErfuellt, url := schablonenSeite ``Pflicht.erfuellung },
         { id := "verletzt", art := .verletzt, aktuell := z == .nein,
-          beschriftung := verletztText ++ folge p.folgeVerletzt } ]
+          beschriftung := verletztText ++ folge p.folgeVerletzt, url := schablonenSeite ``Pflicht.zustand } ]
     kanten :=
       [ { von := "offen", nach := "erfuellt", beschriftung := s!"Handlung bis {datumText p.ende}" },
         { von := "offen", nach := "verletzt", frist := true,

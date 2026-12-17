@@ -142,6 +142,22 @@ h3 { margin: 2rem 0 .4rem; font-size: 1.15rem; font-weight: 650; }
 li { margin: .25rem 0; }
 img { max-width: 100%; height: auto; display: block; }
 main img[src$=".svg"] { margin: 1rem auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: .6rem; }
+/* Eingebettete Diagramme (site/build.py `svg_inline`): die Fläche bleibt hell wie bei den Bildern oben, damit die Füllfarben
+   der Graphviz-Knoten (Pastell mit schwarzer Schrift) in beiden Modi lesbar sind; Rahmen und Hervorhebung folgen den Variablen. */
+.dot-bild { margin: 1rem auto; padding: .6rem; background: #fff; color: #000; border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; --dot-akzent: #2b3a8c; }
+.dot-bild svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.dot-bild svg.breit { max-width: none; }
+.dot-bild a { cursor: pointer; }
+.dot-bild a:is(:hover, :focus-visible) :is(path, polygon, ellipse) { stroke: var(--dot-akzent); stroke-width: 2.4; }
+.dot-bild a:is(:hover, :focus-visible) text { fill: var(--dot-akzent); text-decoration: underline; }
+.dot-bild a:focus-visible { outline: none; }
+details.verweise { margin: .5rem 0 1.5rem; }
+details.verweise summary { cursor: pointer; color: var(--accent); font-family: var(--sans); }
+details.verweise table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+details.verweise :is(th, td) { text-align: left; padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.farbe { display: inline-block; width: .9em; height: .9em; border: 1px solid #000; border-radius: 2px; vertical-align: -.1em; }
+.farbe.besteht { background: #c7e9c0; } .farbe.ausgeschlossen { background: #f4b6b6; } .farbe.offen { background: #ffe9a8; }
+.farbe.ungeregelt { background: #d0d0d0; } .farbe.start { background: #dbe9f7; }
 .absender { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0 1.8rem; font: 1.05rem/1.35 var(--sans); color: var(--muted); }
 .absender b { color: var(--fg); font-size: 1.3rem; }
 .absender .zeichen { width: 3.9rem; height: 3.3rem; }

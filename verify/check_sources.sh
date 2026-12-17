@@ -244,5 +244,14 @@ if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-commo
 else
   echo "gruppen_formal --pruefen übersprungen (kein Zwischenspeicher)"
 fi
+# 18. Diagramm „Verweise“ der Seite Zivilprozess (tools/zpo_verweise.py): `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean` stimmt mit dem überein, was der Erzeuger
+#     aus den Modultabellen der ZPO-Module und den Textverweisen der ZPO (Zwischenspeicher) erzeugt. Ohne Zwischenspeicher (Ausgang 2) nur die Offline-Tests.
+python3 verify/test_zpo_verweise.py || fail=1
+rc=0; python3 tools/zpo_verweise.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
+if [ "$rc" = 2 ]; then
+  echo "zpo_verweise --pruefen übersprungen (kein Zwischenspeicher mit der Gesamtfassung der ZPO)"
+elif [ "$rc" != 0 ]; then
+  python3 tools/zpo_verweise.py --pruefen || true; fail=1
+fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

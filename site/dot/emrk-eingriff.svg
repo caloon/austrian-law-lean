@@ -13,16 +13,22 @@
 <!-- start -->
 <g id="node1" class="node">
 <title>start</title>
+<g id="a_node1"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Sachverhalt" xlink:title="Schutzbereich eröffnet? (Abs 1)">
 <path fill="#dbe9f7" stroke="black" stroke-width="3" d="M834.62,-419.75C834.62,-419.75 749.62,-419.75 749.62,-419.75 743.62,-419.75 737.62,-413.75 737.62,-407.75 737.62,-407.75 737.62,-395.75 737.62,-395.75 737.62,-389.75 743.62,-383.75 749.62,-383.75 749.62,-383.75 834.62,-383.75 834.62,-383.75 840.62,-383.75 846.62,-389.75 846.62,-395.75 846.62,-395.75 846.62,-407.75 846.62,-407.75 846.62,-413.75 840.62,-419.75 834.62,-419.75"/>
 <text xml:space="preserve" text-anchor="middle" x="792.12" y="-404.8" font-family="Helvetica,sans-Serif" font-size="11.00">Schutzbereich</text>
 <text xml:space="preserve" text-anchor="middle" x="792.12" y="-391.3" font-family="Helvetica,sans-Serif" font-size="11.00">eröffnet? (Abs 1)</text>
+</a>
+</g>
 </g>
 <!-- eingriff -->
 <g id="node2" class="node">
 <title>eingriff</title>
+<g id="a_node2"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Sachverhalt" xlink:title="Eingriff in die Ausübung?">
 <path fill="#f2f2f2" stroke="black" stroke-width="3" d="M710,-331C710,-331 624.25,-331 624.25,-331 618.25,-331 612.25,-325 612.25,-319 612.25,-319 612.25,-307 612.25,-307 612.25,-301 618.25,-295 624.25,-295 624.25,-295 710,-295 710,-295 716,-295 722,-301 722,-307 722,-307 722,-319 722,-319 722,-325 716,-331 710,-331"/>
 <text xml:space="preserve" text-anchor="middle" x="667.12" y="-316.05" font-family="Helvetica,sans-Serif" font-size="11.00">Eingriff</text>
 <text xml:space="preserve" text-anchor="middle" x="667.12" y="-302.55" font-family="Helvetica,sans-Serif" font-size="11.00">in die Ausübung?</text>
+</a>
+</g>
 </g>
 <!-- start&#45;&gt;eingriff -->
 <g id="edge3" class="edge">
@@ -34,9 +40,12 @@
 <!-- nichtBetroffen -->
 <g id="node5" class="node">
 <title>nichtBetroffen</title>
+<g id="a_node5"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Ergebnis" xlink:title="nicht betroffen">
 <path fill="#d0d0d0" stroke="black" d="M828.62,-331C828.62,-331 755.62,-331 755.62,-331 749.62,-331 743.62,-325 743.62,-319 743.62,-319 743.62,-307 743.62,-307 743.62,-301 749.62,-295 755.62,-295 755.62,-295 828.62,-295 828.62,-295 834.62,-295 840.62,-301 840.62,-307 840.62,-307 840.62,-319 840.62,-319 840.62,-325 834.62,-331 828.62,-331"/>
 <path fill="none" stroke="black" d="M832.62,-335C832.62,-335 751.62,-335 751.62,-335 745.62,-335 739.62,-329 739.62,-323 739.62,-323 739.62,-303 739.62,-303 739.62,-297 745.62,-291 751.62,-291 751.62,-291 832.62,-291 832.62,-291 838.62,-291 844.62,-297 844.62,-303 844.62,-303 844.62,-323 844.62,-323 844.62,-329 838.62,-335 832.62,-335"/>
 <text xml:space="preserve" text-anchor="middle" x="792.12" y="-309.3" font-family="Helvetica,sans-Serif" font-size="11.00">nicht betroffen</text>
+</a>
+</g>
 </g>
 <!-- start&#45;&gt;nichtBetroffen -->
 <g id="edge1" class="edge">
@@ -48,10 +57,13 @@
 <!-- offenSchutzbereich -->
 <g id="node10" class="node">
 <title>offenSchutzbereich</title>
+<g id="a_node10"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Stufe" xlink:title="offen: Schutzbereich">
 <path fill="#ffe9a8" stroke="black" d="M947.75,-331C947.75,-331 878.5,-331 878.5,-331 872.5,-331 866.5,-325 866.5,-319 866.5,-319 866.5,-307 866.5,-307 866.5,-301 872.5,-295 878.5,-295 878.5,-295 947.75,-295 947.75,-295 953.75,-295 959.75,-301 959.75,-307 959.75,-307 959.75,-319 959.75,-319 959.75,-325 953.75,-331 947.75,-331"/>
 <path fill="none" stroke="black" d="M951.75,-335C951.75,-335 874.5,-335 874.5,-335 868.5,-335 862.5,-329 862.5,-323 862.5,-323 862.5,-303 862.5,-303 862.5,-297 868.5,-291 874.5,-291 874.5,-291 951.75,-291 951.75,-291 957.75,-291 963.75,-297 963.75,-303 963.75,-303 963.75,-323 963.75,-323 963.75,-329 957.75,-335 951.75,-335"/>
 <text xml:space="preserve" text-anchor="middle" x="913.12" y="-316.05" font-family="Helvetica,sans-Serif" font-size="11.00">offen:</text>
 <text xml:space="preserve" text-anchor="middle" x="913.12" y="-302.55" font-family="Helvetica,sans-Serif" font-size="11.00">Schutzbereich</text>
+</a>
+</g>
 </g>
 <!-- start&#45;&gt;offenSchutzbereich -->
 <g id="edge2" class="edge">
@@ -63,9 +75,12 @@
 <!-- mangel -->
 <g id="node3" class="node">
 <title>mangel</title>
+<g id="a_node3"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.mangel?" xlink:title="Mangel steht fest? (Grundlage, Ziel, Abwägung)">
 <path fill="#f2f2f2" stroke="black" stroke-width="3" d="M592.88,-238.25C592.88,-238.25 443.38,-238.25 443.38,-238.25 437.38,-238.25 431.38,-232.25 431.38,-226.25 431.38,-226.25 431.38,-214.25 431.38,-214.25 431.38,-208.25 437.38,-202.25 443.38,-202.25 443.38,-202.25 592.88,-202.25 592.88,-202.25 598.88,-202.25 604.88,-208.25 604.88,-214.25 604.88,-214.25 604.88,-226.25 604.88,-226.25 604.88,-232.25 598.88,-238.25 592.88,-238.25"/>
 <text xml:space="preserve" text-anchor="middle" x="518.12" y="-223.3" font-family="Helvetica,sans-Serif" font-size="11.00">Mangel steht fest?</text>
 <text xml:space="preserve" text-anchor="middle" x="518.12" y="-209.8" font-family="Helvetica,sans-Serif" font-size="11.00">(Grundlage, Ziel, Abwägung)</text>
+</a>
+</g>
 </g>
 <!-- eingriff&#45;&gt;mangel -->
 <g id="edge6" class="edge">
@@ -77,9 +92,12 @@
 <!-- keinEingriff -->
 <g id="node6" class="node">
 <title>keinEingriff</title>
+<g id="a_node6"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Ergebnis" xlink:title="kein Eingriff">
 <path fill="#d0d0d0" stroke="black" d="M695.38,-238.25C695.38,-238.25 638.88,-238.25 638.88,-238.25 632.88,-238.25 626.88,-232.25 626.88,-226.25 626.88,-226.25 626.88,-214.25 626.88,-214.25 626.88,-208.25 632.88,-202.25 638.88,-202.25 638.88,-202.25 695.38,-202.25 695.38,-202.25 701.38,-202.25 707.38,-208.25 707.38,-214.25 707.38,-214.25 707.38,-226.25 707.38,-226.25 707.38,-232.25 701.38,-238.25 695.38,-238.25"/>
 <path fill="none" stroke="black" d="M699.38,-242.25C699.38,-242.25 634.88,-242.25 634.88,-242.25 628.88,-242.25 622.88,-236.25 622.88,-230.25 622.88,-230.25 622.88,-210.25 622.88,-210.25 622.88,-204.25 628.88,-198.25 634.88,-198.25 634.88,-198.25 699.38,-198.25 699.38,-198.25 705.38,-198.25 711.38,-204.25 711.38,-210.25 711.38,-210.25 711.38,-230.25 711.38,-230.25 711.38,-236.25 705.38,-242.25 699.38,-242.25"/>
 <text xml:space="preserve" text-anchor="middle" x="667.12" y="-216.55" font-family="Helvetica,sans-Serif" font-size="11.00">kein Eingriff</text>
+</a>
+</g>
 </g>
 <!-- eingriff&#45;&gt;keinEingriff -->
 <g id="edge4" class="edge">
@@ -91,10 +109,13 @@
 <!-- offenEingriff -->
 <g id="node11" class="node">
 <title>offenEingriff</title>
+<g id="a_node11"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Stufe" xlink:title="offen: Eingriff">
 <path fill="#ffe9a8" stroke="black" d="M775.25,-238.25C775.25,-238.25 745,-238.25 745,-238.25 739,-238.25 733,-232.25 733,-226.25 733,-226.25 733,-214.25 733,-214.25 733,-208.25 739,-202.25 745,-202.25 745,-202.25 775.25,-202.25 775.25,-202.25 781.25,-202.25 787.25,-208.25 787.25,-214.25 787.25,-214.25 787.25,-226.25 787.25,-226.25 787.25,-232.25 781.25,-238.25 775.25,-238.25"/>
 <path fill="none" stroke="black" d="M779.25,-242.25C779.25,-242.25 741,-242.25 741,-242.25 735,-242.25 729,-236.25 729,-230.25 729,-230.25 729,-210.25 729,-210.25 729,-204.25 735,-198.25 741,-198.25 741,-198.25 779.25,-198.25 779.25,-198.25 785.25,-198.25 791.25,-204.25 791.25,-210.25 791.25,-210.25 791.25,-230.25 791.25,-230.25 791.25,-236.25 785.25,-242.25 779.25,-242.25"/>
 <text xml:space="preserve" text-anchor="middle" x="760.12" y="-223.3" font-family="Helvetica,sans-Serif" font-size="11.00">offen:</text>
 <text xml:space="preserve" text-anchor="middle" x="760.12" y="-209.8" font-family="Helvetica,sans-Serif" font-size="11.00">Eingriff</text>
+</a>
+</g>
 </g>
 <!-- eingriff&#45;&gt;offenEingriff -->
 <g id="edge5" class="edge">
@@ -106,8 +127,11 @@
 <!-- offenStufe -->
 <g id="node4" class="node">
 <title>offenStufe</title>
+<g id="a_node4"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.erstOffen" xlink:title="Stufe offen?">
 <path fill="#f2f2f2" stroke="black" stroke-width="3" d="M313.12,-132.75C313.12,-132.75 255.12,-132.75 255.12,-132.75 249.12,-132.75 243.12,-126.75 243.12,-120.75 243.12,-120.75 243.12,-108.75 243.12,-108.75 243.12,-102.75 249.12,-96.75 255.12,-96.75 255.12,-96.75 313.12,-96.75 313.12,-96.75 319.12,-96.75 325.12,-102.75 325.12,-108.75 325.12,-108.75 325.12,-120.75 325.12,-120.75 325.12,-126.75 319.12,-132.75 313.12,-132.75"/>
 <text xml:space="preserve" text-anchor="middle" x="284.12" y="-111.05" font-family="Helvetica,sans-Serif" font-size="11.00">Stufe offen?</text>
+</a>
+</g>
 </g>
 <!-- mangel&#45;&gt;offenStufe -->
 <g id="edge10" class="edge">
@@ -119,10 +143,13 @@
 <!-- verletztGrundlage -->
 <g id="node7" class="node">
 <title>verletztGrundlage</title>
+<g id="a_node7"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Mangel" xlink:title="verletzt: keine gesetzliche Grundlage">
 <path fill="#f4b6b6" stroke="black" d="M506.75,-132.75C506.75,-132.75 359.5,-132.75 359.5,-132.75 353.5,-132.75 347.5,-126.75 347.5,-120.75 347.5,-120.75 347.5,-108.75 347.5,-108.75 347.5,-102.75 353.5,-96.75 359.5,-96.75 359.5,-96.75 506.75,-96.75 506.75,-96.75 512.75,-96.75 518.75,-102.75 518.75,-108.75 518.75,-108.75 518.75,-120.75 518.75,-120.75 518.75,-126.75 512.75,-132.75 506.75,-132.75"/>
 <path fill="none" stroke="black" d="M510.75,-136.75C510.75,-136.75 355.5,-136.75 355.5,-136.75 349.5,-136.75 343.5,-130.75 343.5,-124.75 343.5,-124.75 343.5,-104.75 343.5,-104.75 343.5,-98.75 349.5,-92.75 355.5,-92.75 355.5,-92.75 510.75,-92.75 510.75,-92.75 516.75,-92.75 522.75,-98.75 522.75,-104.75 522.75,-104.75 522.75,-124.75 522.75,-124.75 522.75,-130.75 516.75,-136.75 510.75,-136.75"/>
 <text xml:space="preserve" text-anchor="middle" x="433.12" y="-117.8" font-family="Helvetica,sans-Serif" font-size="11.00">verletzt:</text>
 <text xml:space="preserve" text-anchor="middle" x="433.12" y="-104.3" font-family="Helvetica,sans-Serif" font-size="11.00">keine gesetzliche Grundlage</text>
+</a>
+</g>
 </g>
 <!-- mangel&#45;&gt;verletztGrundlage -->
 <g id="edge7" class="edge">
@@ -134,10 +161,13 @@
 <!-- verletztZiel -->
 <g id="node8" class="node">
 <title>verletztZiel</title>
+<g id="a_node8"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Mangel" xlink:title="verletzt: kein legitimes Ziel">
 <path fill="#f4b6b6" stroke="black" d="M649.38,-132.75C649.38,-132.75 556.88,-132.75 556.88,-132.75 550.88,-132.75 544.88,-126.75 544.88,-120.75 544.88,-120.75 544.88,-108.75 544.88,-108.75 544.88,-102.75 550.88,-96.75 556.88,-96.75 556.88,-96.75 649.38,-96.75 649.38,-96.75 655.38,-96.75 661.38,-102.75 661.38,-108.75 661.38,-108.75 661.38,-120.75 661.38,-120.75 661.38,-126.75 655.38,-132.75 649.38,-132.75"/>
 <path fill="none" stroke="black" d="M653.38,-136.75C653.38,-136.75 552.88,-136.75 552.88,-136.75 546.88,-136.75 540.88,-130.75 540.88,-124.75 540.88,-124.75 540.88,-104.75 540.88,-104.75 540.88,-98.75 546.88,-92.75 552.88,-92.75 552.88,-92.75 653.38,-92.75 653.38,-92.75 659.38,-92.75 665.38,-98.75 665.38,-104.75 665.38,-104.75 665.38,-124.75 665.38,-124.75 665.38,-130.75 659.38,-136.75 653.38,-136.75"/>
 <text xml:space="preserve" text-anchor="middle" x="603.12" y="-117.8" font-family="Helvetica,sans-Serif" font-size="11.00">verletzt:</text>
 <text xml:space="preserve" text-anchor="middle" x="603.12" y="-104.3" font-family="Helvetica,sans-Serif" font-size="11.00">kein legitimes Ziel</text>
+</a>
+</g>
 </g>
 <!-- mangel&#45;&gt;verletztZiel -->
 <g id="edge8" class="edge">
@@ -150,10 +180,13 @@
 <!-- verletztVerhaeltnis -->
 <g id="node9" class="node">
 <title>verletztVerhaeltnis</title>
+<g id="a_node9"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Mangel" xlink:title="verletzt: unverhältnismäßig">
 <path fill="#f4b6b6" stroke="black" d="M793.12,-132.75C793.12,-132.75 699.12,-132.75 699.12,-132.75 693.12,-132.75 687.12,-126.75 687.12,-120.75 687.12,-120.75 687.12,-108.75 687.12,-108.75 687.12,-102.75 693.12,-96.75 699.12,-96.75 699.12,-96.75 793.12,-96.75 793.12,-96.75 799.12,-96.75 805.12,-102.75 805.12,-108.75 805.12,-108.75 805.12,-120.75 805.12,-120.75 805.12,-126.75 799.12,-132.75 793.12,-132.75"/>
 <path fill="none" stroke="black" d="M797.12,-136.75C797.12,-136.75 695.12,-136.75 695.12,-136.75 689.12,-136.75 683.12,-130.75 683.12,-124.75 683.12,-124.75 683.12,-104.75 683.12,-104.75 683.12,-98.75 689.12,-92.75 695.12,-92.75 695.12,-92.75 797.12,-92.75 797.12,-92.75 803.12,-92.75 809.12,-98.75 809.12,-104.75 809.12,-104.75 809.12,-124.75 809.12,-124.75 809.12,-130.75 803.12,-136.75 797.12,-136.75"/>
 <text xml:space="preserve" text-anchor="middle" x="746.12" y="-117.8" font-family="Helvetica,sans-Serif" font-size="11.00">verletzt:</text>
 <text xml:space="preserve" text-anchor="middle" x="746.12" y="-104.3" font-family="Helvetica,sans-Serif" font-size="11.00">unverhältnismäßig</text>
+</a>
+</g>
 </g>
 <!-- mangel&#45;&gt;verletztVerhaeltnis -->
 <g id="edge9" class="edge">
@@ -165,10 +198,13 @@
 <!-- offenGrundlage -->
 <g id="node12" class="node">
 <title>offenGrundlage</title>
+<g id="a_node12"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Stufe" xlink:title="offen: gesetzliche Grundlage">
 <path fill="#ffe9a8" stroke="black" d="M130.25,-40C130.25,-40 16,-40 16,-40 10,-40 4,-34 4,-28 4,-28 4,-16 4,-16 4,-10 10,-4 16,-4 16,-4 130.25,-4 130.25,-4 136.25,-4 142.25,-10 142.25,-16 142.25,-16 142.25,-28 142.25,-28 142.25,-34 136.25,-40 130.25,-40"/>
 <path fill="none" stroke="black" d="M134.25,-44C134.25,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-12 0,-12 0,-6 6,0 12,0 12,0 134.25,0 134.25,0 140.25,0 146.25,-6 146.25,-12 146.25,-12 146.25,-32 146.25,-32 146.25,-38 140.25,-44 134.25,-44"/>
 <text xml:space="preserve" text-anchor="middle" x="73.12" y="-25.05" font-family="Helvetica,sans-Serif" font-size="11.00">offen:</text>
 <text xml:space="preserve" text-anchor="middle" x="73.12" y="-11.55" font-family="Helvetica,sans-Serif" font-size="11.00">gesetzliche Grundlage</text>
+</a>
+</g>
 </g>
 <!-- offenStufe&#45;&gt;offenGrundlage -->
 <g id="edge11" class="edge">
@@ -180,10 +216,13 @@
 <!-- offenZiel -->
 <g id="node13" class="node">
 <title>offenZiel</title>
+<g id="a_node13"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Stufe" xlink:title="offen: Zielverfolgung">
 <path fill="#ffe9a8" stroke="black" d="M251.5,-40C251.5,-40 180.75,-40 180.75,-40 174.75,-40 168.75,-34 168.75,-28 168.75,-28 168.75,-16 168.75,-16 168.75,-10 174.75,-4 180.75,-4 180.75,-4 251.5,-4 251.5,-4 257.5,-4 263.5,-10 263.5,-16 263.5,-16 263.5,-28 263.5,-28 263.5,-34 257.5,-40 251.5,-40"/>
 <path fill="none" stroke="black" d="M255.5,-44C255.5,-44 176.75,-44 176.75,-44 170.75,-44 164.75,-38 164.75,-32 164.75,-32 164.75,-12 164.75,-12 164.75,-6 170.75,0 176.75,0 176.75,0 255.5,0 255.5,0 261.5,0 267.5,-6 267.5,-12 267.5,-12 267.5,-32 267.5,-32 267.5,-38 261.5,-44 255.5,-44"/>
 <text xml:space="preserve" text-anchor="middle" x="216.12" y="-25.05" font-family="Helvetica,sans-Serif" font-size="11.00">offen:</text>
 <text xml:space="preserve" text-anchor="middle" x="216.12" y="-11.55" font-family="Helvetica,sans-Serif" font-size="11.00">Zielverfolgung</text>
+</a>
+</g>
 </g>
 <!-- offenStufe&#45;&gt;offenZiel -->
 <g id="edge12" class="edge">
@@ -195,10 +234,13 @@
 <!-- offenVerhaeltnis -->
 <g id="node14" class="node">
 <title>offenVerhaeltnis</title>
+<g id="a_node14"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.Stufe" xlink:title="offen: Verhältnismäßigkeit">
 <path fill="#ffe9a8" stroke="black" stroke-width="3" d="M402.5,-40C402.5,-40 301.75,-40 301.75,-40 295.75,-40 289.75,-34 289.75,-28 289.75,-28 289.75,-16 289.75,-16 289.75,-10 295.75,-4 301.75,-4 301.75,-4 402.5,-4 402.5,-4 408.5,-4 414.5,-10 414.5,-16 414.5,-16 414.5,-28 414.5,-28 414.5,-34 408.5,-40 402.5,-40"/>
 <path fill="none" stroke="black" stroke-width="3" d="M406.5,-44C406.5,-44 297.75,-44 297.75,-44 291.75,-44 285.75,-38 285.75,-32 285.75,-32 285.75,-12 285.75,-12 285.75,-6 291.75,0 297.75,0 297.75,0 406.5,0 406.5,0 412.5,0 418.5,-6 418.5,-12 418.5,-12 418.5,-32 418.5,-32 418.5,-38 412.5,-44 406.5,-44"/>
 <text xml:space="preserve" text-anchor="middle" x="352.12" y="-25.05" font-family="Helvetica,sans-Serif" font-size="11.00">offen:</text>
 <text xml:space="preserve" text-anchor="middle" x="352.12" y="-11.55" font-family="Helvetica,sans-Serif" font-size="11.00">Verhältnismäßigkeit</text>
+</a>
+</g>
 </g>
 <!-- offenStufe&#45;&gt;offenVerhaeltnis -->
 <g id="edge13" class="edge">
@@ -210,9 +252,12 @@
 <!-- gerechtfertigt -->
 <g id="node15" class="node">
 <title>gerechtfertigt</title>
+<g id="a_node15"><a xlink:href="docs/AustrianLawLean/EMRK/Eingriff.html#AustrianLawLean.EMRK.Eingriff.pruefe" xlink:title="gerechtfertigt">
 <path fill="#c7e9c0" stroke="black" d="M520,-40C520,-40 452.25,-40 452.25,-40 446.25,-40 440.25,-34 440.25,-28 440.25,-28 440.25,-16 440.25,-16 440.25,-10 446.25,-4 452.25,-4 452.25,-4 520,-4 520,-4 526,-4 532,-10 532,-16 532,-16 532,-28 532,-28 532,-34 526,-40 520,-40"/>
 <path fill="none" stroke="black" d="M524,-44C524,-44 448.25,-44 448.25,-44 442.25,-44 436.25,-38 436.25,-32 436.25,-32 436.25,-12 436.25,-12 436.25,-6 442.25,0 448.25,0 448.25,0 524,0 524,0 530,0 536,-6 536,-12 536,-12 536,-32 536,-32 536,-38 530,-44 524,-44"/>
 <text xml:space="preserve" text-anchor="middle" x="486.12" y="-18.3" font-family="Helvetica,sans-Serif" font-size="11.00">gerechtfertigt</text>
+</a>
+</g>
 </g>
 <!-- offenStufe&#45;&gt;gerechtfertigt -->
 <g id="edge14" class="edge">

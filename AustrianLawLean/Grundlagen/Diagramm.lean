@@ -16,6 +16,11 @@ den Text; das Repository enthält die fertigen SVG-Dateien (`site/dot/`), damit 
   gestrichelt, punktiert), eine Farbe, keine Pfeilspitze (`Spitze`) und „lose“ sein (`Halt`: bestimmt die Ebenen nicht, `constraint=false`) und von einer
   oder zu einer Gruppe führen (`vonGruppe`, `nachGruppe`). Ein Diagramm kann **Gruppen** haben (`Gruppe`: ein Rahmen mit Titel um
   Knoten, in DOT ein `cluster`) und eine Zeichenrichtung (`Richtung`, voreingestellt links nach rechts).
+* **Links (seit 17. 12. 2026, Seite „Zivilprozess (ZPO)“):** Ein Knoten hat ein Feld `url` (Link auf eine Seite der Webseite, in DOT das Attribut `URL`) und
+  ein Feld `ris` (zweiter Link auf den Text im RIS, in DOT ein Attribut `ris`, das Graphviz nicht zeichnet; die Seite liest es für ihre Verweistabelle), eine
+  Kante ein Feld `url`. Alle drei sind voreingestellt leer, und **leer schreibt nichts in die DOT-Zeile**: Alle bisherigen DOT-Dateien bleiben Byte für Byte
+  gleich (`knoten_zeile_ohne_link`, `kante_linkTeil_leer`; geprüft von `tools/dot_export.sh --pruefen`). Die Adresse ist relativ zur Wurzel der Webseite; die Seite
+  setzt beim Einbetten die Basis davor (`site/build.py`).
 * **Export (`Diagramm.toDot`):** Eine Zeile je Knoten (`Knoten.zeile`, mit Füllfarbe nach Knotenart: Endzustände grün, rot, gelb, grau;
   doppelter Rand für jeden Endzustand; dicker Rand für den aktuellen Zustand), bei Gruppen eine Zeile `compound=true;` und eine Zeile je Gruppe
   (`Gruppe.zeile`) und eine Zeile je Kante (`Kante.zeile`). Anführungszeichen,
@@ -34,8 +39,12 @@ den Text; das Repository enthält die fertigen SVG-Dateien (`site/dot/`), damit 
   `Diagramm.zeilen` einen Zeilenumbruch enthält (damit zählt `zeilen_laenge` tatsächliche Textzeilen). `Knoten.zeile` trägt den
   doppelten Rand (`peripheries=2`) genau bei Endzuständen und den dicken Rand (`penwidth=3`) genau beim aktuellen Zustand.
 
+* **Links stehen im Text (`linkTeil_beginnt_mit_url`, `kante_zeile_mit_url`):** Hat ein Knoten oder eine Kante einen Link, steht er (maskiert) als Attribut `URL` in
+  der Zeile, dazu ein Hinweistext (`tooltip`, die Beschriftung in einer Zeile: `einzeilig`); `linkTeil_kein_zeilenumbruch` hält die Zeilen auch mit Link einzeilig.
+
 ## Nicht modelliert
 
+* Ob ein Link auf eine vorhandene Seite zeigt, prüft kein Satz hier, sondern `verify/check_links.sh` an der gebauten Webseite.
 * Die Zeichnung selbst (Anordnung, Linienführung) macht `dot`; ob das Ergebnis gut lesbar ist, prüft kein Satz.
 * Kein Parser für DOT und kein Beweis, dass `dot` den Text akzeptiert; `site/dot/*.svg` entsteht aus den Texten mit `dot` (siehe
   `tools/dot_export.sh`).
@@ -138,6 +147,12 @@ structure Knoten where
   aktuell : Bool := false
   /-- Eigene Füllfarbe (HTML-Farbe); ohne Angabe gilt die Farbe der Knotenart. -/
   fuellung : Option String := none
+  /-- Link des Knotens (`URL` in DOT, in der SVG-Datei ein Link; relativ zur Wurzel der Webseite, die Seite setzt die Basis davor). Leer: kein Link,
+      und die DOT-Zeile bleibt wie ohne dieses Feld. -/
+  url : String := ""
+  /-- Zweiter Link, auf den Text im RIS (nur ein Attribut `ris` in der DOT-Zeile, das Graphviz nicht zeichnet; die Seite liest es für ihre Verweistabelle).
+      Leer: nichts. -/
+  ris : String := ""
   deriving Repr
 
 /-- Eine Kante: Übergang von `von` nach `nach`, beschriftet mit dem Ereignis oder der Frist; `frist` zeichnet sie gestrichelt. -/
@@ -162,6 +177,8 @@ structure Kante where
   vonGruppe : Option String := none
   /-- Die Kante endet am Rahmen dieser Gruppe (`lhead`). -/
   nachGruppe : Option String := none
+  /-- Link der Kante und ihrer Beschriftung (`URL` in DOT). Leer: kein Link, und die DOT-Zeile bleibt wie ohne dieses Feld. -/
+  url : String := ""
   deriving Repr
 
 /-- Eine Gruppe: ein Rahmen mit Titel um eine Auswahl von Knoten (in DOT ein `cluster`). `knoten` sind Kennungen. -/
@@ -200,17 +217,27 @@ def maskiere (s : String) : String :=
     else if c == '\n' then acc ++ "\\n"
     else acc.push c) ""
 
-/-- Die DOT-Zeile eines Knotens: Beschriftung, Füllfarbe nach Art, doppelter Rand für Endzustände, dicker Rand für den aktuellen
+/-- Ein Text in einer Zeile: jeder Zeilenumbruch wird zu einem Leerzeichen (für den Hinweistext, den der Browser über einem Link zeigt). -/
+def einzeilig (s : String) : String :=
+  s.map fun c => if c == '\n' then ' ' else c
+
+/-- Die Link-Attribute eines Knotens, direkt hinter der Beschriftung: `, URL="…", tooltip="…"` bei nichtleerem `url` (der Hinweistext ist die Beschriftung in einer
+    Zeile), `, ris="…"` bei nichtleerem `ris`; beide leer: der leere Text (die Zeile ist dann die bisherige). -/
+@[irreducible] def Knoten.linkTeil (k : Knoten) : String :=
+  (if k.url.isEmpty then "" else s!", URL=\"{maskiere k.url}\", tooltip=\"{maskiere (einzeilig k.beschriftung)}\"") ++
+    (if k.ris.isEmpty then "" else s!", ris=\"{maskiere k.ris}\"")
+
+/-- Die DOT-Zeile eines Knotens: Beschriftung, Link (falls vorhanden), Füllfarbe nach Art, doppelter Rand für Endzustände, dicker Rand für den aktuellen
     Zustand. -/
 def Knoten.zeile (k : Knoten) : String :=
   let rand := if k.art.istEnde then ", peripheries=2" else ""
   let dick := if k.aktuell then ", penwidth=3" else ""
   let farbe := k.fuellung.getD k.art.farbe
-  s!"  \"{maskiere k.id}\" [label=\"{maskiere k.beschriftung}\", fillcolor=\"{maskiere farbe}\"{rand}{dick}];"
+  s!"  \"{maskiere k.id}\" [label=\"{maskiere k.beschriftung}\"{k.linkTeil}, fillcolor=\"{maskiere farbe}\"{rand}{dick}];"
 
-/-- Die DOT-Zeile einer Kante: Beschriftung, gestrichelt bei einer Frist oder Linienart gestrichelt, punktiert bei Linienart punktiert,
-    dazu je nach Feldern ohne Pfeilspitze, Farbe, lose und Rahmen von und zu Gruppen. Mit den Voreinstellungen entsteht die bisherige Zeile. -/
-def Kante.zeile (e : Kante) : String :=
+/-- Der Anfang der DOT-Zeile einer Kante bis vor das Link-Attribut: Beschriftung, gestrichelt bei einer Frist oder Linienart gestrichelt, punktiert
+    bei Linienart punktiert, dazu je nach Feldern ohne Pfeilspitze, Farbe, lose und Rahmen von und zu Gruppen. -/
+@[irreducible] def Kante.vorLink (e : Kante) : String :=
   let stil := if e.frist || e.linie == .gestrichelt then ", style=dashed" else if e.linie == .punktiert then ", style=dotted" else ""
   let pfeil := if e.spitze == .ohne then ", dir=none" else ""
   let farbe := match e.farbe with
@@ -223,7 +250,15 @@ def Kante.zeile (e : Kante) : String :=
   let nachG := match e.nachGruppe with
     | none => ""
     | some g => s!", lhead=\"cluster_{maskiere g}\""
-  s!"  \"{maskiere e.von}\" -> \"{maskiere e.nach}\" [label=\"{maskiere e.beschriftung}\"{stil}{pfeil}{farbe}{lose}{vonG}{nachG}];"
+  s!"  \"{maskiere e.von}\" -> \"{maskiere e.nach}\" [label=\"{maskiere e.beschriftung}\"{stil}{pfeil}{farbe}{lose}{vonG}{nachG}"
+
+/-- Das Link-Attribut einer Kante: `, URL="…", tooltip="…"` bei nichtleerem `url` (Hinweistext: die Beschriftung in einer Zeile), sonst der leere Text. -/
+@[irreducible] def Kante.linkTeil (e : Kante) : String :=
+  if e.url.isEmpty then "" else s!", URL=\"{maskiere e.url}\", tooltip=\"{maskiere (einzeilig e.beschriftung)}\""
+
+/-- Die DOT-Zeile einer Kante: `Kante.vorLink`, das Link-Attribut (falls vorhanden) und das Ende. Mit den Voreinstellungen entsteht die bisherige Zeile. -/
+def Kante.zeile (e : Kante) : String :=
+  s!"{e.vorLink}{e.linkTeil}];"
 
 /-- Die DOT-Zeile einer Gruppe: ein `subgraph cluster_…` mit Titel, Rahmenfarbe und den Knoten, in einer Zeile. -/
 def Gruppe.zeile (g : Gruppe) : String :=
@@ -357,6 +392,22 @@ private theorem string_join_kein_zeilenumbruch (xs : List String) (h : ∀ x ∈
     rw [String.join_cons]
     exact not_mem_append (h x (by simp)) (ih fun y hy => h y (by simp [hy]))
 
+private theorem ite_kein_zeilenumbruch (c : Prop) [Decidable c] {a b : String} (ha : '\n' ∉ a.toList)
+    (hb : '\n' ∉ b.toList) : '\n' ∉ (if c then a else b).toList := by
+  split <;> assumption
+
+/-- **Satz (Link-Attribute einzeilig):** `Knoten.linkTeil` enthält keinen Zeilenumbruch. -/
+theorem linkTeil_kein_zeilenumbruch (k : Knoten) : '\n' ∉ k.linkTeil.toList := by
+  unfold Knoten.linkTeil
+  apply not_mem_append
+  · apply ite_kein_zeilenumbruch _ (by decide)
+    simp only [toString]
+    exact not_mem_append (not_mem_append (not_mem_append (not_mem_append (by decide) (maskiere_kein_zeilenumbruch _)) (by decide))
+      (maskiere_kein_zeilenumbruch _)) (by decide)
+  · apply ite_kein_zeilenumbruch _ (by decide)
+    simp only [toString]
+    exact not_mem_append (not_mem_append (by decide) (maskiere_kein_zeilenumbruch _)) (by decide)
+
 /-- **Satz (Knotenzeile einzeilig):** Eine von `Knoten.zeile` erzeugte DOT-Zeile enthält keinen Zeilenumbruch. -/
 theorem knoten_zeile_kein_zeilenumbruch (k : Knoten) : '\n' ∉ k.zeile.toList := by
   unfold Knoten.zeile
@@ -364,19 +415,30 @@ theorem knoten_zeile_kein_zeilenumbruch (k : Knoten) : '\n' ∉ k.zeile.toList :
   repeat' apply not_mem_append
   all_goals first
     | exact maskiere_kein_zeilenumbruch _
+    | exact linkTeil_kein_zeilenumbruch _
     | (split <;> decide)
     | decide
 
 /-- **Satz (Kantenzeile einzeilig):** Eine von `Kante.zeile` erzeugte DOT-Zeile enthält keinen Zeilenumbruch. -/
 theorem kante_zeile_kein_zeilenumbruch (e : Kante) : '\n' ∉ e.zeile.toList := by
+  have hvor : '\n' ∉ e.vorLink.toList := by
+    unfold Kante.vorLink
+    simp only [toString]
+    repeat' apply not_mem_append
+    all_goals first
+      | exact maskiere_kein_zeilenumbruch _
+      | (split <;> (try split) <;> (repeat' apply not_mem_append) <;>
+          all_goals first | exact maskiere_kein_zeilenumbruch _ | decide)
+      | decide
+  have hlink : '\n' ∉ e.linkTeil.toList := by
+    unfold Kante.linkTeil
+    apply ite_kein_zeilenumbruch _ (by decide)
+    simp only [toString]
+    exact not_mem_append (not_mem_append (not_mem_append (not_mem_append (by decide) (maskiere_kein_zeilenumbruch _)) (by decide))
+      (maskiere_kein_zeilenumbruch _)) (by decide)
   unfold Kante.zeile
   simp only [toString]
-  repeat' apply not_mem_append
-  all_goals first
-    | exact maskiere_kein_zeilenumbruch _
-    | (split <;> (try split) <;> (repeat' apply not_mem_append) <;>
-        all_goals first | exact maskiere_kein_zeilenumbruch _ | decide)
-    | decide
+  exact not_mem_append (not_mem_append hvor hlink) (by decide)
 
 /-- **Satz (Gruppenzeile einzeilig):** Eine von `Gruppe.zeile` erzeugte DOT-Zeile enthält keinen Zeilenumbruch. -/
 theorem gruppe_zeile_kein_zeilenumbruch (g : Gruppe) : '\n' ∉ g.zeile.toList := by
@@ -442,7 +504,7 @@ private theorem not_suffix_of_tail_ne {p q r t : List Char}
 private theorem knoten_zeile_toList (k : Knoten) :
     k.zeile.toList =
       ("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-       "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
+       "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
       '"' :: ((if k.art.istEnde then ", peripheries=2" else "").toList ++
               (if k.aktuell then ", penwidth=3" else "").toList ++ "];".toList) := by
   unfold Knoten.zeile
@@ -462,13 +524,13 @@ theorem knoten_zeile_aktuell_rand (k : Knoten) :
       · simp only [he, Bool.false_eq_true, ↓reduceIte] at h
         have h1 : ", penwidth=".toList ++ "3];".toList <:+
             ("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-             "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\"];".toList := by
+             "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\"];".toList := by
           simpa [List.append_assoc] using h
         exact not_suffix_of_tail_ne h1 rfl (by decide)
       · simp only [he, ↓reduceIte] at h
         have h1 : ", penwidth=".toList ++ "3];".toList <:+
             (("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-              "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
+              "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
              "\", peripheries=".toList) ++ "2];".toList := by
           simpa [List.append_assoc] using h
         exact not_suffix_of_tail_ne h1 rfl (by decide)
@@ -477,7 +539,7 @@ theorem knoten_zeile_aktuell_rand (k : Knoten) :
     · intro _; rfl
     · intro _
       refine ⟨("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-        "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
+        "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
         '"' :: (if k.art.istEnde then ", peripheries=2" else "").toList, ?_⟩
       simp [List.append_assoc]
 
@@ -496,25 +558,25 @@ theorem knoten_zeile_endzustand_rand (k : Knoten) :
         rcases h with h | h
         · have h1 : ", peripheries=".toList ++ "2];".toList <:+
               ("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-               "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\"];".toList := by
+               "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\"];".toList := by
             simpa [List.append_assoc] using h
           exact not_suffix_of_tail_ne h1 rfl (by decide)
         · have h1 : ", peripheries=2, penwidth=".toList ++ "3];".toList <:+
               ("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-               "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\"];".toList := by
+               "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\"];".toList := by
             simpa [List.append_assoc] using h
           exact not_suffix_of_tail_ne h1 rfl (by decide)
       · simp only [ha, ↓reduceIte] at h
         rcases h with h | h
         · have h1 : ", peripheries=".toList ++ "2];".toList <:+
               (("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-                "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
+                "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++
                "\", penwidth=".toList) ++ "3];".toList := by
             simpa [List.append_assoc] using h
           exact not_suffix_of_tail_ne h1 rfl (by decide)
         · have h1 : ", peripheries=".toList ++ "2, penwidth=3];".toList <:+
               ("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-               "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\", penwidth=3];".toList := by
+               "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ "\", penwidth=3];".toList := by
             simpa [List.append_assoc] using h
           exact not_suffix_of_tail_ne h1 rfl (by decide)
     · intro h; cases h
@@ -524,12 +586,53 @@ theorem knoten_zeile_endzustand_rand (k : Knoten) :
       cases ha : k.aktuell
       · left
         refine ⟨("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-          "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ ['"'], ?_⟩
+          "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ ['"'], ?_⟩
         simp [List.append_assoc]
       · right
         refine ⟨("  \"" ++ maskiere k.id ++ "\" [label=\"" ++ maskiere k.beschriftung ++
-          "\", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ ['"'], ?_⟩
+          "\"" ++ k.linkTeil ++ ", fillcolor=\"" ++ maskiere (k.fuellung.getD k.art.farbe)).toList ++ ['"'], ?_⟩
         simp [List.append_assoc]
+
+/-- **Satz (ohne Link bleibt die Zeile, wie sie war):** Haben `url` und `ris` ihre Voreinstellung (leer), ist `linkTeil` leer und die Knotenzeile
+    genau die Zeile ohne Link-Felder. Darum bleiben alle bisherigen DOT-Dateien gleich (`tools/dot_export.sh --pruefen`). -/
+theorem knoten_zeile_ohne_link (k : Knoten) (h1 : k.url = "") (h2 : k.ris = "") :
+    k.linkTeil = "" ∧
+    k.zeile = s!"  \"{maskiere k.id}\" [label=\"{maskiere k.beschriftung}\", fillcolor=\"{maskiere (k.fuellung.getD k.art.farbe)}\"{if k.art.istEnde then ", peripheries=2" else ""}{if k.aktuell then ", penwidth=3" else ""}];" := by
+  have h : k.linkTeil = "" := by
+    unfold Knoten.linkTeil
+    simp [h1, h2]
+  refine ⟨h, ?_⟩
+  unfold Knoten.zeile
+  simp only [h, toString, String.append_empty, String.append_assoc]
+  rfl
+
+/-- **Satz (der Link steht im Knoten):** Ist `url` nicht leer, beginnt `linkTeil` mit dem Attribut `URL` und dem maskierten Link. -/
+theorem linkTeil_beginnt_mit_url (k : Knoten) (h : k.url.isEmpty = false) :
+    (", URL=\"" ++ maskiere k.url ++ "\"").toList <+: k.linkTeil.toList := by
+  unfold Knoten.linkTeil
+  simp only [h, Bool.false_eq_true, ↓reduceIte, toString, String.toList_append]
+  exact ⟨(", tooltip=\"" ++ maskiere (einzeilig k.beschriftung) ++ "\"" ++
+    (if k.ris.isEmpty then "" else s!", ris=\"{maskiere k.ris}\"")).toList, by simp [List.append_assoc, toString]⟩
+
+/-- **Satz (der Link steht in der Kante):** Ist `url` nicht leer, endet die Kantenzeile mit dem Attribut `URL`, dem maskierten Link und dem Hinweistext; ist sie leer, ist das
+    Link-Attribut leer (`kante_linkTeil_leer`), und die Zeile ist die bisherige. -/
+theorem kante_zeile_mit_url (e : Kante) (h : e.url.isEmpty = false) :
+    (", URL=\"" ++ maskiere e.url ++ "\", tooltip=\"" ++ maskiere (einzeilig e.beschriftung) ++ "\"];").toList <:+ e.zeile.toList := by
+  have hl : e.linkTeil = ", URL=\"" ++ maskiere e.url ++ "\", tooltip=\"" ++ maskiere (einzeilig e.beschriftung) ++ "\"" := by
+    unfold Kante.linkTeil
+    simp [h, toString]
+  unfold Kante.zeile
+  simp only [toString, hl, String.toList_append]
+  exact ⟨e.vorLink.toList, by simp [List.append_assoc]⟩
+
+/-- **Satz (Kante ohne Link):** Ist `url` leer, ist das Link-Attribut der Kante leer und die Zeile `Kante.vorLink` und das Ende; sie hat dann keinen Link. -/
+theorem kante_linkTeil_leer (e : Kante) (h : e.url = "") : e.linkTeil = "" ∧ e.zeile = e.vorLink ++ "];" := by
+  have hl : e.linkTeil = "" := by
+    unfold Kante.linkTeil
+    simp [h]
+  refine ⟨hl, ?_⟩
+  unfold Kante.zeile
+  simp [hl, toString]
 
 /-- **Beispiele zu den Knotenrändern:** Alle vier Kombinationen aus Endzustand und aktuellem Zustand erzeugen die erwartete DOT-Zeile. -/
 theorem knoten_zeile_raender_beispiele :
@@ -541,7 +644,7 @@ theorem knoten_zeile_raender_beispiele :
       "  \"c\" [label=\"C\", fillcolor=\"#c7e9c0\", peripheries=2];" ∧
     ({ id := "d", beschriftung := "D", art := .verletzt, aktuell := true } : Knoten).zeile =
       "  \"d\" [label=\"D\", fillcolor=\"#f4b6b6\", peripheries=2, penwidth=3];" := by
-  simp only [Knoten.zeile, Knotenart.istEnde, Knotenart.farbe, Option.getD, maskiere, String.foldl_eq_foldl_toList]
+  simp only [Knoten.zeile, Knoten.linkTeil, Knotenart.istEnde, Knotenart.farbe, Option.getD, maskiere, String.foldl_eq_foldl_toList]
   decide
 
 end AustrianLawLean.Grundlagen.Diagramm

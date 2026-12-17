@@ -46,6 +46,10 @@ Zeilenzahl (`zeilen_laenge`: sechs Zeilen Kopf und Fuß, je eine für jeden Knot
 Zustand gehört (`Pflicht.diagramm_markiert_zustand`). Die Dateien dieser Seite schreibt `tools/dot_export.sh` (ein Lean-Skript und Graphviz); die SVG-Dateien sind eingecheckt,
 weil die automatische Prüfung kein Graphviz hat. `tools/dot_export.sh --pruefen` vergleicht die eingecheckten DOT-Dateien mit dem, was Lean heute erzeugt.
 
+**Die Knoten sind Links.** Die Bilder sind in die Seite eingebettet (nicht als Bild eingebunden), damit ein Klick auf einen Knoten zur Lean-Deklaration in der API-Dokumentation führt, die den Schritt rechnet; bei
+§ 918 ABGB und § 3 KSchG zusätzlich zum Gesetzestext im RIS. Unter jedem Bild listet eine aufklappbare Tabelle alle Knoten mit ihren Links, auch als Textalternative. Ein Knoten oder eine Kante ohne Adresse erzeugt unverändert die alte
+Zeile (`AustrianLawLean.Grundlagen.Diagramm.knoten_zeile_ohne_link`). Dasselbe tun die Diagramme zum [Zivilprozess (ZPO)](zpo-diagramme.md).
+
 ## Beispiel 1: Nachfrist und Rücktritt, § 918 ABGB
 
 Der Wortlaut (RIS, geltende Fassung vom 11. 12. 2026, `NOR12018643`):
@@ -60,7 +64,7 @@ Das Modul (`ABGB/Verzug.lean`) wendet die Schablone zweimal an: die Leistung bis
 verlangt die Androhung des Rücktritts) und RS0018340 stehen im Dateikopf. Im Beispiel: Leistungszeit bis 31. 3. 2027, Nachfrist gesetzt am 6. 4. bis 20. 4. 2027, Stichtag 21. 4. 2027
 ohne Leistung.
 
-![Diagramm: Leistung offen, rechtzeitig erfüllt, nicht zur gehörigen Zeit erfüllt, Nachfrist läuft, in der Nachfrist nachgeholt, Nachfrist fruchtlos abgelaufen; der letzte Knoten ist markiert](dot/abgb-verzug.svg)
+<!-- SVG:abgb-verzug|Diagramm: Leistung offen, rechtzeitig erfüllt, nicht zur gehörigen Zeit erfüllt, Nachfrist läuft, in der Nachfrist nachgeholt, Nachfrist fruchtlos abgelaufen; der letzte Knoten ist markiert -->
 
 <!-- LEAN:AustrianLawLean/ABGB/Verzug.lean#Lage,Lage.ruecktrittsvoraussetzungen,beispiel,ablaufBeispiel -->
 
@@ -92,7 +96,7 @@ Anker und jede Urkundenlage gelten (`KSchG.RuecktrittAblauf.grenzen_beidseitig`)
 Im Beispiel: Haustürgeschäft am 10. 3. 2027, keine Urkunde, die Frist endet am 24. 3. 2028. Das Diagramm zeigt den Tag danach, 25. 3. 2028, ohne Rücktritt, unter der Annahme „kein
 Hinderungsgrund“ (ohne diese Annahme bliebe der Zustand offen).
 
-![Diagramm: Pflicht Rücktritt absenden mit Frist 10. 3. 2027 bis 24. 3. 2028; Endzustände rechtzeitig abgesendet und Frist versäumt, der zweite markiert](dot/kschg-ruecktritt.svg)
+<!-- SVG:kschg-ruecktritt|Diagramm: Pflicht Rücktritt absenden mit Frist 10. 3. 2027 bis 24. 3. 2028; Endzustände rechtzeitig abgesendet und Frist versäumt, der zweite markiert -->
 
 <!-- LEAN:AustrianLawLean/KSchG/RuecktrittAblauf.lean#ruecktrittsfrist,ausgeuebt,rechtzeitig_iff_tageszahl@,diagrammBeispiel -->
 
@@ -112,7 +116,7 @@ jeder der elf Endknoten erreichbar ist (`EMRK.EingriffAblauf.endknoten_erreichba
 „kein Eingriff“ (grau) heißen nur, dass das Grundrecht nicht berührt wird. Im Beispiel: Art 8, Ziel Gesundheit, alle Stufen entschieden außer der Verhältnismäßigkeit; der markierte Weg endet bei „offen:
 Verhältnismäßigkeit“.
 
-![Diagramm der Eingriffsprüfung: Schutzbereich, Eingriff, Mangel, offene Stufe und elf Endknoten; der Weg zu offen Verhältnismäßigkeit ist markiert](dot/emrk-eingriff.svg)
+<!-- SVG:emrk-eingriff|Diagramm der Eingriffsprüfung: Schutzbereich, Eingriff, Mangel, offene Stufe und elf Endknoten; der Weg zu offen Verhältnismäßigkeit ist markiert -->
 
 <!-- LEAN:AustrianLawLean/EMRK/EingriffAblauf.lean#pfad,pfad_endet_im_ergebnis@,beispiel,pfadBeispiel -->
 
@@ -126,7 +130,7 @@ Verhältnismäßigkeit“.
 
 Zur Probe die Schablone allein, ohne Gesetz: eine Zahlung zwischen 1. und 31. 3. 2027, gezahlt am 10. 3., Stichtag 1. 4. 2027.
 
-![Diagramm einer einzelnen Pflicht mit den Zuständen offen, erfüllt und verletzt; erfüllt ist markiert](dot/pflicht-beispiel.svg)
+<!-- SVG:pflicht-beispiel|Diagramm einer einzelnen Pflicht mit den Zuständen offen, erfüllt und verletzt; erfüllt ist markiert -->
 
 <details><summary>DOT-Text (<a href="dot/pflicht-beispiel.dot">pflicht-beispiel.dot</a>)</summary>
 

@@ -1,0 +1,35 @@
+digraph "Zahlungsbefehl im Mahnverfahren (§ 244 ZPO)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zahlungsbefehl im Mahnverfahren (§ 244 ZPO)"; labelloc=t; fontname="Helvetica";
+  "nurZahlung" [label="Nicht ausschließlich Zahlung\neines Geldbetrags begehrt?\n(§ 244 Abs 1)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.mahnverfahren", tooltip="Nicht ausschließlich Zahlung eines Geldbetrags begehrt? (§ 244 Abs 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#dbe9f7"];
+  "grenze" [label="Geldbetrag über 75 000 €?\n(§ 244 Abs 1)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.grenzeMahnverfahren", tooltip="Geldbetrag über 75 000 €? (§ 244 Abs 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f2f2f2"];
+  "auftrag" [label="Zahlungsauftrag zu erlassen?\n(§§ 555 bis 559)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnklage.zahlungsauftragVorrang", tooltip="Zahlungsauftrag zu erlassen? (§§ 555 bis 559)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f2f2f2"];
+  "zurueck" [label="Klage zurückzuweisen?\n(§ 244 Abs 2 Z 1)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnklage.zurueckzuweisen", tooltip="Klage zurückzuweisen? (§ 244 Abs 2 Z 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f2f2f2"];
+  "zahlbar" [label="Forderung nicht klagbar, nicht fällig,\nvon Gegenleistung abhängig oder\nAufenthalt unbekannt?\n(§ 244 Abs 2 Z 2)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnklage.nichtZahlbar", tooltip="Forderung nicht klagbar, nicht fällig, von Gegenleistung abhängig oder Aufenthalt unbekannt? (§ 244 Abs 2 Z 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f2f2f2"];
+  "ausland" [label="Wohnsitz, Aufenthalt oder Sitz\ndes Beklagten im Ausland?\n(§ 244 Abs 2 Z 3)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnklage.ausland", tooltip="Wohnsitz, Aufenthalt oder Sitz des Beklagten im Ausland? (§ 244 Abs 2 Z 3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f2f2f2"];
+  "schluessig" [label="Klage unschlüssig?\n(§ 244 Abs 2 Z 4)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnklage.unschluessig", tooltip="Klage unschlüssig? (§ 244 Abs 2 Z 4)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f2f2f2"];
+  "zahlungsbefehl" [label="bedingter Zahlungsbefehl\n(ohne Verhandlung)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnausgang.zahlungsbefehl", tooltip="bedingter Zahlungsbefehl (ohne Verhandlung)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#c7e9c0", peripheries=2];
+  "zahlungsauftrag" [label="Zahlungsauftrag\n(nicht modelliert)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Mahnausgang.zahlungsauftrag", tooltip="Zahlungsauftrag (nicht modelliert)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#d0d0d0", peripheries=2];
+  "keinNurZahlung" [label="kein Zahlungsbefehl:\nnicht nur Zahlung", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Hindernis.nichtNurZahlung", tooltip="kein Zahlungsbefehl: nicht nur Zahlung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f4b6b6", peripheries=2];
+  "keinUeberGrenze" [label="kein Zahlungsbefehl:\nüber der Grenze", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Hindernis.ueberGrenze", tooltip="kein Zahlungsbefehl: über der Grenze", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f4b6b6", peripheries=2];
+  "keinZurueckzuweisen" [label="kein Zahlungsbefehl:\nKlage zurückzuweisen", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Hindernis.klageZurueckzuweisen", tooltip="kein Zahlungsbefehl: Klage zurückzuweisen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f4b6b6", peripheries=2];
+  "keinNichtZahlbar" [label="kein Zahlungsbefehl:\nForderung nicht zahlbar", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Hindernis.forderungNichtZahlbar", tooltip="kein Zahlungsbefehl: Forderung nicht zahlbar", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f4b6b6", peripheries=2];
+  "keinAusland" [label="kein Zahlungsbefehl:\nAusland", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Hindernis.ausland", tooltip="kein Zahlungsbefehl: Ausland", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f4b6b6", peripheries=2];
+  "keinUnschluessig" [label="kein Zahlungsbefehl:\nKlage unschlüssig", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Hindernis.unschluessig", tooltip="kein Zahlungsbefehl: Klage unschlüssig", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106062/NOR40106062.html", fillcolor="#f4b6b6", peripheries=2];
+  "nurZahlung" -> "keinNurZahlung" [label="ja"];
+  "nurZahlung" -> "grenze" [label="nein"];
+  "grenze" -> "keinUeberGrenze" [label="ja"];
+  "grenze" -> "auftrag" [label="nein"];
+  "auftrag" -> "zahlungsauftrag" [label="ja"];
+  "auftrag" -> "zurueck" [label="nein"];
+  "zurueck" -> "keinZurueckzuweisen" [label="ja"];
+  "zurueck" -> "zahlbar" [label="nein"];
+  "zahlbar" -> "keinNichtZahlbar" [label="ja"];
+  "zahlbar" -> "ausland" [label="nein"];
+  "ausland" -> "keinAusland" [label="ja"];
+  "ausland" -> "schluessig" [label="nein"];
+  "schluessig" -> "keinUnschluessig" [label="ja"];
+  "schluessig" -> "zahlungsbefehl" [label="nein"];
+}
