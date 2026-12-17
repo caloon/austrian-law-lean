@@ -1,0 +1,24 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000101",
+  "indizes": [
+    "1000 Gemeindeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40046668",
+      "hash": "sha256:f1e54665cd3569a8a171eba763c89085730100e84f94701e72d3f2ba76cf0412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 10 Abs 2 Marktgemeinde und Stadtgemeinde",
+      "land": "Tirol"
+    }
+  ]
+}

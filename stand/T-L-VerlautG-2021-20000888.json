@@ -1,0 +1,24 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000888",
+  "indizes": [
+    "0700 LGBl, Kundmachung, Verlautbarung"
+  ],
+  "normen": [
+    {
+      "kurz": "T. L-VerlautG 2021",
+      "gesetzesnummer": "20000888",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40046653",
+      "hash": "sha256:95f9efa2c40049be61ea37695fe4faf2e6ed74837f4cea7b2273ee9b5f1786df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Inkrafttreten der Gesetze der Gruppe markt-stadterhebung (Folgetag der Kundmachung)",
+      "land": "Tirol"
+    }
+  ]
+}

@@ -650,6 +650,51 @@ def section_control_instanzen(pfad: Path) -> dict[str, dict]:
     return aus
 
 
+MS_TITELGEMEINDE = re.compile(r'\n    titelStufe := .*?, titelGemeinde := (?:some "((?:[^"\\]|\\.)*)"|none),\n')
+MS_VERLEIHUNGEN = re.compile(r"\n    verleihungen := \[(.*)\] \},?\n")
+MS_VERLEIHUNG = re.compile(r'⟨"((?:[^"\\]|\\.)*)", \.(markt|stadt), "((?:[^"\\]|\\.)*)", (?:none|some \.(?:markt|stadt)), (?:true|false), (?:none|some "(?:[^"\\]|\\.)*")⟩')
+MS_LAENDER = {"burgenland": "Burgenland", "salzburg": "Salzburg", "tirol": "Tirol", "vorarlberg": "Vorarlberg"}
+MS_SANKT = re.compile(r"^St (?=[A-ZÄÖÜ])")   # „St Johann im Pongau“ (ohne Punkt) im Wortlaut der Stadterhebung, Statistik Austria schreibt „Sankt“
+
+
+def markt_stadt_instanzen(pfad: Path) -> dict[str, dict]:
+    """Gesetzesnummer → {"land": "Burgenland", "titel_gemeinde": …, "verleihungen": [(Gemeinde, "markt"|"stadt", Bezeichnung)]} aus den Instanzen der
+    Gruppe `markt-stadterhebung` (`AustrianLawLean/Gruppen/MarktStadtDaten.lean`, erzeugt von `tools/gruppen_formal.py`). Die Karte liest die
+    Gemeinden also aus den Instanzen (dem Wortlaut der Rechtsakte), nicht noch einmal aus dem RIS; fehlt die Datei, ist das Ergebnis leer."""
+    if not pfad.exists():
+        return {}
+    aus: dict[str, dict] = {}
+    for block in SC_BLOCK.split(pfad.read_text(encoding="utf-8"))[1:]:
+        m = SC_NUMMER.search(block)
+        land = re.search(r"\bland := \.(\w+)", block)
+        v = MS_VERLEIHUNGEN.search(block)
+        if not m or not land or not v:
+            continue
+        tg = MS_TITELGEMEINDE.search(block)
+        aus[m.group(1)] = {"land": MS_LAENDER[land.group(1)], "titel_gemeinde": tg.group(1).replace('\\"', '"') if tg and tg.group(1) else None,
+                           "verleihungen": [(n.replace('\\"', '"'), st, b.replace('\\"', '"')) for n, st, b in MS_VERLEIHUNG.findall(v.group(1))]}
+    return aus
+
+
+def ms_orte_zuordnen(orte: Orte | None, inst: dict | None) -> list[tuple[str, dict | None, str, str, str]]:
+    """Die Gemeinden eines Rechtsakts der Gruppe `markt-stadterhebung` als (Name, Treffer, Grund, Stufe, Bezeichnung): Name wörtlich wie im Wortlaut,
+    gesucht nur als heutige Gemeinde (oder Schreibweise, `St.`/`St` für `Sankt`) im Land des Rechtsakts; nie geraten. Nennt der Wortlaut den Namen
+    anders als der Titel (Schreibfehler), gilt die Gemeinde, die der Titel nennt, wenn es sie gibt, mit Hinweis."""
+    if not inst:
+        return []
+    ergebnis = []
+    for name, stufe_, bez in inst["verleihungen"]:
+        t, grund = orte.suchen(MS_SANKT.sub("Sankt ", name), inst["land"], stufen=STUFEN_STARK) if orte else (None, "keine Geodaten")
+        tg = inst["titel_gemeinde"]
+        if t is None and orte and tg and len(inst["verleihungen"]) == 1 and tg != name:
+            t2, _ = orte.suchen(MS_SANKT.sub("Sankt ", tg), inst["land"], stufen=STUFEN_STARK)
+            if t2 is not None:
+                t = {**t2, "hinweis": f"Der Wortlaut schreibt „{name}“ (Schreibfehler im RIS); gemeint ist die Gemeinde {t2['gemeinde']}, so heißt sie im Titel."}
+                grund = ""
+        ergebnis.append((name, t, grund, stufe_, bez))
+    return ergebnis
+
+
 def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
     """Bundesländer (Zahl der Einträge, die einen Ort im Land nennen) und Orte (Zahl der Einträge je Ort) mit den Zeilen."""
     je_land: dict[str, list[int]] = {}
@@ -673,6 +718,8 @@ def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
                                                            "gemeinde": o["gemeinde"], "zeilen": []})
             if i not in p["zeilen"]:
                 p["zeilen"].append(i)
+            if "stufe" in o:    # Markt- und Stadterhebungen: bei beiden Stufen derselben Gemeinde gilt die höhere
+                p["stufe"] = "stadt" if "stadt" in (o["stufe"], p.get("stufe")) else "markt"
     hoechst = max((len(v) for v in je_land.values()), default=0)
     laender = [{"name": l["name"], "d": l["d"], "mitte": l["mitte"], "n": len(je_land.get(l["name"], [])),
                 "stufe": stufe(len(je_land.get(l["name"], [])), hoechst), "zeilen": je_land.get(l["name"], [])}
@@ -763,6 +810,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
     zeilen = []
     nicht_zugeordnet = []
     instanzen_sc = section_control_instanzen(ROOT / datei) if g["karte"] == "section-control" and datei else {}
+    instanzen_ms = markt_stadt_instanzen(ROOT / datei) if g["karte"] == "markt-stadt" and datei else {}
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
         schluessel = (e["kreis"], e["gesetzesnummer"])
         x = dk.im_modell(schluessel, e["dokumente"])
@@ -806,6 +854,17 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
                 z["orte"].append(ort_eintrag(name, gefunden))
                 if gefunden is None:
                     nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
+        elif g["karte"] == "markt-stadt":
+            inst = instanzen_ms.get(e["gesetzesnummer"])
+            ergebnis_ms = ms_orte_zuordnen(orte, inst)
+            z["art"] = ", ".join(dict.fromkeys(b for _, _, _, _, b in ergebnis_ms)) or "–"
+            if not ergebnis_ms:
+                nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None,
+                                         "grund": "keine Instanz im Modell" if inst is None else "nennt keine Gemeinde im Wortlaut"})
+            for name, gefunden, grund, stufe_, _ in ergebnis_ms:
+                z["orte"].append({**ort_eintrag(name, gefunden), "stufe": stufe_})
+                if gefunden is None:
+                    nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
         elif g["karte"] == "gemeinden":
             m = re.search(g["ort_muster"], e["titel"])
             name = m.group(1).strip() if m else None
@@ -823,7 +882,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
              "dokumente": sum(z["dokumente"] for z in zeilen), "im_modell": sum(z["modell"] for z in zeilen),
              "dokumente_modell": sum(z["x"] for z in zeilen), "formal": datei is not None, "datei": datei,
              "kreise": sorted({z["kreis"] for z in zeilen}), "rechtsgrundlagen": rechtsgrundlagen,
-             "art": g["karte"], "spalte_art": {"notare": "Art", "strassen": "Straße", "section-control": "Straße"}.get(g["karte"]), "zeilen": zeilen,
+             "art": g["karte"], "spalte_art": {"notare": "Art", "strassen": "Straße", "section-control": "Straße", "markt-stadt": "Bezeichnung"}.get(g["karte"]), "zeilen": zeilen,
              "nicht_zugeordnet": nicht_zugeordnet, "karte": None, "grafik": None}
     if g["karte"] and orte is not None:
         daten["karte"] = karte_daten(orte.geo, zeilen)

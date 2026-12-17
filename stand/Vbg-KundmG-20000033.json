@@ -1,0 +1,24 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000033",
+  "indizes": [
+    "03 Kundmachungsvorschriften, Rechtsbereinigung, Rechtsüberleitung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. KundmG",
+      "gesetzesnummer": "20000033",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40000476",
+      "hash": "sha256:004498024ef5da5c904eafcc95a25377607abf7ae581f6ae0c647417698cc4ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Inkrafttreten der Verordnungen der Gruppe markt-stadterhebung (Ablauf des Tages der Kundmachung)",
+      "land": "Vorarlberg"
+    }
+  ]
+}

@@ -140,6 +140,21 @@
       ],
       "land": "Burgenland",
       "notiz": "Untersuchungsausschuss: Beschluss oder Verlangen eines Viertels (Abs 1a; geltend seit 9. 7. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LBG40015243",
+      "hash": "sha256:b9087da73af999ee9b1e158df4a27156b64bc3efe6d2fe069e51bd02603a89b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Inkrafttreten der Verordnungen der Gruppe markt-stadterhebung (Art 35 Abs 2)",
+      "land": "Burgenland"
     }
   ]
 }
