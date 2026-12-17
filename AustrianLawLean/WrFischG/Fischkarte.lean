@@ -43,8 +43,8 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischer
 
 namespace AustrianLawLean.WrFischG
 
-/-- § 27 Abs 2: Unmündigen von 6 bis unter 14 Jahren darf das Fischen unter Aufsicht gestattet werden (Lesart
-der Obergrenze, siehe Dateikopf). `gestattet` (Tatsache): ein Fischereiausübungsberechtigter nach § 27 Abs 1 hat es
+/-- § 27 Abs 2: Unmündigen von 6 bis unter 14 Jahren darf das Fischen unter Aufsicht gestattet werden (die Obergrenze trägt
+der Begriff ‚Unmündige‘, siehe Dateikopf). `gestattet` (Tatsache): ein Fischereiausübungsberechtigter nach § 27 Abs 1 hat es
 gestattet; `aufsicht` (Tatsache): volljährige, zur Fischerei berechtigte Aufsichtsperson. Ohne Voreinstellung.
 `false` heißt nur: § 27 Abs 2 greift nicht; ob die Person nach Abs 1 oder § 27a fischen darf, sagt das Modell nicht. -/
 def unmuendigFischenGestattet (alter : Nat) (gestattet aufsicht : Bool) : Bool :=
@@ -72,12 +72,12 @@ theorem unmuendigFischenGestattet_unter_sechs (alter : Nat) (g a : Bool) (h : al
   have h3 : ¬ 6 ≤ alter := by omega
   simp [unmuendigFischenGestattet, h3]
 
-/-- § 27 Abs 2: von 6 bis unter 14, gestattet und unter Aufsicht, ist das Fischen gestattet (Lesart der Obergrenze). -/
+/-- § 27 Abs 2: von 6 bis unter 14, gestattet und unter Aufsicht, ist das Fischen gestattet. -/
 theorem unmuendigFischenGestattet_sechs_bis_dreizehn (alter : Nat) (h1 : 6 ≤ alter) (h2 : alter < 14) :
     unmuendigFischenGestattet alter true true = true := by
   simp [unmuendigFischenGestattet, h1, h2]
 
-/-- § 27 Abs 2: ab 14 greift die Gestattung nicht mehr (Lesart der Obergrenze). -/
+/-- § 27 Abs 2: ab 14 (nicht mehr unmündig) greift die Gestattung nicht mehr. -/
 theorem unmuendigFischenGestattet_ab_vierzehn (alter : Nat) (g a : Bool) (h : 14 ≤ alter) :
     unmuendigFischenGestattet alter g a = false := by
   have h3 : ¬ alter < 14 := by omega

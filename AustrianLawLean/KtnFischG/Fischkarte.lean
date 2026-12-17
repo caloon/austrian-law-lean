@@ -47,8 +47,8 @@ Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2
 **Lesart:** § 25 Abs 2 und 2a und § 27 lit a nennen die Altersgrenzen eindeutig („vollendet“, „noch nicht vollendet“).
 Offen ist nur die Obergrenze von § 27 lit b („bis zum vollendeten 14. Lebensjahr“): Das Modell liest sie wie § 25 Abs 2a als
 `alter < 14` und verweigert ab 14 nach lit b nicht mehr (`kartePruefung_ab_vierzehn`; Beispiel: 13 ohne Zustimmung
-verweigert, 14 ohne Zustimmung nicht). Bei der Lesart ‚bis zum 15. Geburtstag‘ wäre ein Vierzehnjähriger ohne Zustimmung zu
-verweigern.
+verweigert, 14 ohne Zustimmung nicht). Der Wortlaut lässt offen, ob der Tag der Vollendung (der 14. Geburtstag) noch erfasst
+ist; dann wäre ein Antrag an diesem Tag ohne Zustimmung zu verweigern.
 
 ## Nicht modelliert
 
@@ -60,7 +60,7 @@ verweigern.
 
 namespace AustrianLawLean.KtnFischG
 
-/-- Ergebnis der Prüfung nach § 27 lit a und b: die Ausstellung ist nach diesen beiden Ziffern zu verweigern oder nicht. -/
+/-- Ergebnis der Prüfung nach § 27 lit a und b: die Ausstellung ist nach diesen beiden litterae zu verweigern oder nicht. -/
 inductive KarteAusstellung where
   /-- § 27 lit a oder lit b verweigert die Ausstellung. -/
   | verweigert
@@ -69,7 +69,8 @@ inductive KarteAusstellung where
   deriving DecidableEq, Repr
 
 /-- § 27 lit a und b: unter 10 Jahren wird die Karte verweigert (lit a); von 10 bis unter 14 wird sie verweigert,
-wenn ohne Zustimmung des gesetzlichen Vertreters beantragt (lit b). Ab 14 verweigern lit a und b nicht (lit c und d sind nicht modelliert).
+wenn ohne Zustimmung des gesetzlichen Vertreters beantragt (lit b; Obergrenze als `alter < 14` gelesen, Lesart, siehe
+Dateikopf). Ab 14 verweigern lit a und b nicht (lit c und d sind nicht modelliert).
 `alter` in vollendeten Jahren; `zustimmung` ist eine Tatsache (Pflichtfeld, keine Voreinstellung). -/
 def kartePruefung (alter : Nat) (zustimmung : Bool) : KarteAusstellung :=
   if alter < 10 then .verweigert
@@ -93,7 +94,7 @@ theorem kartePruefung_zehn_bis_13_mit_zustimmung (alter : Nat) (h1 : 10 ≤ alte
   have h3 : ¬ alter < 10 := by omega
   simp [kartePruefung, h3, h2]
 
-/-- § 27 lit a und b: ab 14 Jahren verweigern diese beiden Ziffern nie (lit c und d sind nicht modelliert). -/
+/-- § 27 lit a und b: ab 14 Jahren verweigern diese beiden litterae nie (lit c und d sind nicht modelliert). -/
 theorem kartePruefung_ab_vierzehn (alter : Nat) (zustimmung : Bool) (h : 14 ≤ alter) :
     kartePruefung alter zustimmung = .nichtVerweigert := by
   have h3 : ¬ alter < 10 := by omega

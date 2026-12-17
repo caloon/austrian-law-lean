@@ -109,8 +109,10 @@ behandelt hatte:
   `VbgFischG.erlaubnisAbs2Erfuellt` (`true` heißt: § 12 Abs 2 steht nicht entgegen), Satz `VbgFischG.erlaubnisAbs2Erfuellt_behinderung`.
 * K3-2 (Sbg, Tir): Die Funktionen heißen `SbgFischG.jahresKarteVoraussetzungen` und `TirFischG.tirolKarteVoraussetzungen` und
   liefern eine `Wertung`: § 16 Abs 3 lit c Sbg („nach ihrem bisherigen Verhalten eine ordnungsgemäße Ausübung des Fischfanges
-  gewährleisten“) und das Ergebnis von § 18 Abs 1 Tir (Bemessung der Dauer, Ausnahme bei Unverhältnismäßigkeit) sind Wertungen,
-  keine `Bool`-Tatsachen. Feststehend schlägt offen: Fehlt das Alter, ist das Ergebnis `nein`, auch bei offener Wertung.
+  gewährleisten“) ist eine Wertung, keine `Bool`-Tatsache. In Tirol ist § 18 Abs 1 je Merkmal zerlegt: lit b (Aberkennung) ist eine
+  Tatsache ohne Ausnahme, für lit a, c, d und e stehen der Grund (Tatsache), die Dauer und die Ausnahme bei Unverhältnismäßigkeit
+  (je eine Wertung) getrennt (`TirFischG.versagungACDE`). Feststehend schlägt offen: Fehlt das Alter, ist das Ergebnis `nein`,
+  auch bei offener Wertung.
   Der Satz-Docstring „wird die Karte ausgestellt“ (Tirol) ist entfallen.
 * K3-3 (Sbg): Der Ausgang `nichtErlaubt` heißt jetzt `keinModellierterGrund` (Z 2 und Z 3 nicht geprüft). Der Ausgang
   `begleitet` sagt, dass Abs 3 nur von der Fischerkarte befreit; ob die Erlaubnis des Bewirtschafters nötig bleibt (§ 15 Abs 2),
@@ -120,3 +122,6 @@ behandelt hatte:
   weiter `none` zurück, der Text sagt jetzt, warum. § 25 Abs 2b ist im Docstring als nicht modelliert genannt.
 * K4-4 (Wr): Hinweis auf den Begriff ‚Unmündige‘ (§ 21 Abs 2 ABGB) ergänzt.
 * Alle fünf Dateiköpfe nennen jetzt die Dokumentnummern der zitierten Paragraphen.
+* Eine weitere Gegenlesung (Claude, nur Diff und Gesetzestexte) fand keine Funde der Klassen 1 und 2. Danach geändert: Antworten
+  der Fragen nennen, was nicht geprüft ist (Vbg § 12 Abs 1 und 6, Ktn § 25 Abs 2b), Tirol § 18 Abs 1 wie oben zerlegt, Wien ohne
+  „Lesart“ bei § 27 Abs 2, Kärnten Lesart wie in Wien und Salzburg (Tag der Vollendung), Salzburg § 15 Abs 5 als nicht modelliert.

@@ -64,7 +64,7 @@ namespace AustrianLawLean.SbgFischG
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Fischen nach § 15 Abs 1 und Abs 3 Z 1 (die Ausnahmen Z 2 und Z 3 sind nicht modelliert). -/
+/-- Fischen nach § 15 Abs 1 und Abs 3 Z 1 (die Ausnahmen Abs 3 Z 2 und Z 3 und Abs 5 sind nicht modelliert). -/
 inductive Fischen where
   /-- § 15 Abs 3 Z 1: ohne Fischerkarte gestattet (begleitet, bis zum vollendeten 15. Lebensjahr). Abs 3 befreit nach seinem
   Wortlaut von der Fischerkarte; ob daneben die privatrechtliche Erlaubnis des Bewirtschafters nötig ist (§ 15 Abs 2 lässt sie
@@ -72,8 +72,8 @@ inductive Fischen where
   | begleitet
   /-- § 15 Abs 1: Fischereiausübungsberechtigter (§ 2 Z 6: Fischerkarte und Erlaubnis des Bewirtschafters). -/
   | berechtigt
-  /-- Weder Abs 1 noch Abs 3 Z 1 trifft zu. Ob Abs 3 Z 2 (Behinderung) oder Z 3 (Unterricht) greift, prüft das Modell nicht;
-  greifen auch sie nicht, ist das Fischen nach Abs 1 nicht erlaubt. -/
+  /-- Weder Abs 1 noch Abs 3 Z 1 trifft zu. Ob Abs 3 Z 2 (Behinderung), Z 3 (Unterricht) oder Abs 5 (Elektrobefischung)
+  greift, prüft das Modell nicht; greifen auch sie nicht, ist das Fischen nach Abs 1 nicht erlaubt. -/
   | keinModellierterGrund
   deriving DecidableEq, Repr
 

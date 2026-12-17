@@ -14,8 +14,8 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 16 Abs 2:** „Eine Tiroler Fischerkarte darf nur an Personen ausgestellt werden, die das 14. Lebensjahr
   vollendet haben, und fachlich geeignet im Sinn des Abs. 3 sind.“
 * **§ 16 Abs 3:** Der Nachweis der fachlichen Eignung kann durch ein Zeugnis über die Fischerprüfung (§ 17) oder die
-  Fischereiaufsichtsprüfung (§ 42) erbracht werden (lit a), ebenso durch Zeugnisse und Nachweise nach lit b bis d (Prüfung in
-  einem anderen Land, gleichwertige Ausbildung, Facharbeiterprüfung).
+  Fischereiaufsichtsprüfung (§ 42) erbracht werden (lit a), ebenso durch die weiteren Zeugnisse und Nachweise der folgenden
+  litterae (etwa Prüfung in einem anderen Land, gleichwertige Ausbildung, Facharbeiterprüfung).
 * **§ 17 Abs 5:** Zur Fischerprüfung sind Personen zuzulassen, die „im Jahr der Prüfung das 14. Lebensjahr
   vollenden oder vollendet haben“ (nicht modelliert).
 * **§ 32 Abs 1 und 2:** Schonzeiten und Brittelmaße setzt die Landesregierung durch Verordnung fest; das Fangen
@@ -33,11 +33,12 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
   und gleich, wie § 18 Abs 1 bewertet ist.
 * **Eignung als Tatsache:** `geeignet` übernimmt das Modell als Parameter; ob ein Zeugnis nach § 16 Abs 3 vorliegt,
   wird nicht geprüft.
-* **Versagung trotz Voraussetzungen (§ 18 Abs 1, `tirolKarteVoraussetzungen_versagt`):** Die Ausstellung ist trotz
-  Vorliegens der Voraussetzungen nach § 16 Personen zu versagen, auf die einer der Versagungsgründe des § 18 Abs 1 lit a
-  bis e zutrifft. Weil die Dauer der Versagung zu bemessen ist und der letzte Satz eine Ausnahme bei Unverhältnismäßigkeit
-  macht, führt das Modell das Ergebnis von § 18 Abs 1 als Wertung (`versagung`); bei `offen` ist auch das Ergebnis offen
-  (`tirolKarteVoraussetzungen_ab_vierzehn`).
+* **Versagung trotz Voraussetzungen (§ 18 Abs 1, `tirolKarteVoraussetzungen_aberkannt`, `tirolKarteVoraussetzungen_grund`):**
+  Die Ausstellung ist trotz Vorliegens der Voraussetzungen nach § 16 Personen zu versagen, auf die einer der Versagungsgründe
+  des § 18 Abs 1 lit a bis e zutrifft. Lit b (Aberkennung nach § 62 Abs 5) versagt ohne Ausnahme. Für lit a, c, d und e ist
+  die Dauer zu bemessen (mindestens ein Jahr, höchstens sechs Jahre), und der letzte Satz nimmt die Versagung aus, wenn sie
+  außer Verhältnis stünde; beides führt das Modell als Wertung (`versagungACDE`). Liegt kein Grund vor, kommt es auf diese
+  Wertungen nicht an (`tirolKarteVoraussetzungen_ohne_grund`).
 * **Begleitfischen unter 14 (§ 28 Abs 2 lit a):** Personen unter 14 Jahren (und Personen mit physischer oder
   psychischer Einschränkung nach lit b) dürfen mit schriftlicher Zustimmung des Fischereiausübungsberechtigten ohne
   die Voraussetzungen nach § 28 Abs 1 fischen, wenn sie von einer Person begleitet werden, die rechtmäßig fischt.
@@ -49,48 +50,67 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
 ## Nicht modelliert
 
 * § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
-  Prüfung); § 18 Abs 1 lit a bis e und die beiden letzten Sätze einzeln (nur als Wertung `versagung`), § 18 Abs 2 und 3 (Einziehung, Verständigung); § 28 (Begleitfischen);
+  Prüfung); § 18 Abs 1 lit a, c, d und e im Einzelnen (nur als Tatsache `grund`) und die Bemessung der Dauer (nur als Wertung), § 18 Abs 2 und 3 (Einziehung, Verständigung); § 28 (Begleitfischen);
   § 32 (Schonzeiten und Brittelmaße, Verordnung).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE`
 
 namespace AustrianLawLean.TirFischG
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
+/-- § 18 Abs 1 lit a, c, d und e mit den beiden letzten Sätzen: Ist die Ausstellung nach einem dieser Gründe zu versagen?
+`grund` (Tatsache): einer der Gründe lit a, c, d oder e liegt vor (Bestrafung, Verurteilung, Disziplinarstrafe, Versagung in
+einem anderen Land). `dauerLaeuft` (Wertung): die nach dem vorletzten Satz zu bemessende Dauer (mindestens ein Jahr, höchstens
+sechs Jahre) läuft noch. `ausserVerhaeltnis` (Wertung): die Versagung stünde nach dem letzten Satz wegen Geringfügigkeit außer
+Verhältnis zu ihren Folgen. Die Bemessung der Dauer ist nicht ausgerechnet. -/
+def versagungACDE (grund : Bool) (dauerLaeuft ausserVerhaeltnis : Wertung) : Wertung :=
+  und (ofBool grund) (und dauerLaeuft (nicht ausserVerhaeltnis))
+
 /-- § 16 Abs 2 und § 18 Abs 1: Liegen die Voraussetzungen der Ausstellung vor, und steht kein Versagungsgrund entgegen?
 `ja` heißt nur das (nicht: dass die Karte ausgestellt wird; Zuständigkeit nach § 16 Abs 1, Nachweis nach § 16 Abs 3 und
 Antrag sind nicht geprüft). § 16 Abs 2 verlangt das vollendete 14. Lebensjahr und fachliche Eignung (`geeignet`, Tatsache;
-`alter` in vollendeten Jahren). `versagung` ist das Ergebnis von § 18 Abs 1 als Wertung: einer der Gründe lit a bis e liegt
-vor, die nach dem vorletzten Satz bemessene Dauer läuft noch, und die Ausnahme des letzten Satzes (Versagung außer Verhältnis)
-greift nicht. Die Gründe sind nicht einzeln modelliert. Feststehend schlägt offen: Fehlt Alter oder Eignung, ist das Ergebnis
-`nein`, auch wenn `versagung` offen ist. -/
-def tirolKarteVoraussetzungen (alter : Nat) (geeignet : Bool) (versagung : Wertung) : Wertung :=
-  und (ofBool (decide (14 ≤ alter) && geeignet)) (nicht versagung)
+`alter` in vollendeten Jahren). § 18 Abs 1 lit b (`aberkannt`, Tatsache: die Fähigkeit, eine Karte zu erlangen, wurde nach
+§ 62 Abs 5 aberkannt) versagt ohne Ausnahme; die übrigen Gründe gehen über `versagungACDE` ein. Feststehend schlägt offen:
+Fehlt Alter oder Eignung oder ist lit b erfüllt, ist das Ergebnis `nein`, auch wenn eine Wertung offen ist. -/
+def tirolKarteVoraussetzungen (alter : Nat) (geeignet aberkannt grund : Bool) (dauerLaeuft ausserVerhaeltnis : Wertung) :
+    Wertung :=
+  und (ofBool (decide (14 ≤ alter) && geeignet && !aberkannt)) (nicht (versagungACDE grund dauerLaeuft ausserVerhaeltnis))
 
 /-- § 16 Abs 2: unter 14 liegen die Voraussetzungen nicht vor, gleich wie § 18 bewertet ist. -/
-theorem tirolKarteVoraussetzungen_unter_vierzehn (alter : Nat) (g : Bool) (v : Wertung) (h : alter < 14) :
-    tirolKarteVoraussetzungen alter g v = nein := by
+theorem tirolKarteVoraussetzungen_unter_vierzehn (alter : Nat) (g a gr : Bool) (d v : Wertung) (h : alter < 14) :
+    tirolKarteVoraussetzungen alter g a gr d v = nein := by
   have h3 : ¬ 14 ≤ alter := by omega
-  cases v <;> simp [tirolKarteVoraussetzungen, h3, ofBool, und, nicht]
+  cases d <;> cases v <;> cases gr <;> simp [tirolKarteVoraussetzungen, versagungACDE, h3, ofBool, und, nicht]
 
-/-- § 16 Abs 2 und § 18 Abs 1: ab 14 mit fachlicher Eignung ist das Ergebnis genau die Verneinung der Versagung. -/
-theorem tirolKarteVoraussetzungen_ab_vierzehn (alter : Nat) (v : Wertung) (h : 14 ≤ alter) :
-    tirolKarteVoraussetzungen alter true v = nicht v := by
-  cases v <;> simp [tirolKarteVoraussetzungen, h, ofBool, und, nicht]
+/-- § 18 Abs 1 lit b: nach Aberkennung liegen die Voraussetzungen nicht vor; die Ausnahme des letzten Satzes gilt für lit b
+nicht. -/
+theorem tirolKarteVoraussetzungen_aberkannt (alter : Nat) (g gr : Bool) (d v : Wertung) :
+    tirolKarteVoraussetzungen alter g true gr d v = nein := by
+  cases g <;> cases d <;> cases v <;> cases gr <;> simp [tirolKarteVoraussetzungen, versagungACDE, ofBool, und, nicht]
 
-/-- § 18 Abs 1: verlangt § 18 die Versagung, liegen die Voraussetzungen auch ab 14 mit Eignung nicht vor. -/
-theorem tirolKarteVoraussetzungen_versagt (alter : Nat) (h : 14 ≤ alter) :
-    tirolKarteVoraussetzungen alter true ja = nein := by
-  simp [tirolKarteVoraussetzungen, h, ofBool, und, nicht]
+/-- § 16 Abs 2 und § 18 Abs 1: ab 14, mit Eignung und ohne Grund nach lit a bis e liegen die geprüften Voraussetzungen vor,
+gleich wie Dauer und Verhältnismäßigkeit bewertet wären. -/
+theorem tirolKarteVoraussetzungen_ohne_grund (alter : Nat) (d v : Wertung) (h : 14 ≤ alter) :
+    tirolKarteVoraussetzungen alter true false false d v = ja := by
+  cases d <;> cases v <;> simp [tirolKarteVoraussetzungen, versagungACDE, h, ofBool, und, nicht]
 
-example : tirolKarteVoraussetzungen 13 true nein = nein := by decide
-example : tirolKarteVoraussetzungen 13 true offen = nein := by decide
-example : tirolKarteVoraussetzungen 14 true nein = ja := by decide
-example : tirolKarteVoraussetzungen 14 true offen = offen := by decide
-example : tirolKarteVoraussetzungen 14 false nein = nein := by decide
-example : tirolKarteVoraussetzungen 14 true ja = nein := by decide
+/-- § 18 Abs 1 letzter Satz: liegt ein Grund nach lit a, c, d oder e vor und läuft die Dauer, entscheidet die
+Verhältnismäßigkeit: `ja` (außer Verhältnis) heißt keine Versagung, `nein` Versagung, `offen` bleibt offen. -/
+theorem tirolKarteVoraussetzungen_grund (alter : Nat) (v : Wertung) (h : 14 ≤ alter) :
+    tirolKarteVoraussetzungen alter true false true ja v = v := by
+  cases v <;> simp [tirolKarteVoraussetzungen, versagungACDE, h, ofBool, und, nicht]
+
+example : tirolKarteVoraussetzungen 13 true false false nein nein = nein := by decide
+example : tirolKarteVoraussetzungen 13 true false false offen offen = nein := by decide
+example : tirolKarteVoraussetzungen 14 true false false nein nein = ja := by decide
+example : tirolKarteVoraussetzungen 14 false false false nein nein = nein := by decide
+example : tirolKarteVoraussetzungen 14 true true false nein ja = nein := by decide
+example : tirolKarteVoraussetzungen 14 true false true ja nein = nein := by decide
+example : tirolKarteVoraussetzungen 14 true false true ja ja = ja := by decide
+example : tirolKarteVoraussetzungen 14 true false true offen nein = offen := by decide
+example : tirolKarteVoraussetzungen 14 true false true nein nein = ja := by decide
 
 end AustrianLawLean.TirFischG
