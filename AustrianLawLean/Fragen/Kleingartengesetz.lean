@@ -27,8 +27,10 @@ theorem frage_groesse :
 open KlGG.Begriff in
 /-- **Frage:** Mein Unterpachtvertrag über einen Kleingarten läuft auf fünf Jahre. Gilt er dann nur fünf Jahre?
     **Antwort:** Nein, nach § 2 KlGG gilt ein auf kürzere Zeit geschlossener Pachtvertrag als auf zehn Jahre geschlossen
-    (fünf Jahre sind 60 Monate, es gelten 120). Ein Vertrag mit genau zehn Jahren bleibt, wie er ist. Nach der Rechtsprechung
-    (RS0075141) endet er auch dann nicht von selbst, sondern braucht eine Kündigung. -/
+    (fünf Jahre sind 60 Monate, es gelten 120). Ein Vertrag mit genau zehn Jahren bleibt, wie er ist. Nach einer Entscheidung
+    des OGH (7 Ob 562/95, RS0075141) endet der auf zehn Jahre fingierte Vertrag nicht von selbst, sondern braucht eine Kündigung; das
+    Modell folgt dem. Dieselbe Rechtssatzkette führt eine spätere Entscheidung (8 Ob 240/01d) als gegenteilig (keine Analogie zum MRG);
+    wie weit der Widerspruch reicht, ist ohne ihren Volltext offen. -/
 theorem frage_fuenf_jahre :
     geltendeDauerMonate (.bestimmt 60) = some 120 ∧ geltendeDauerMonate (.bestimmt 120) = some 120 ∧
     endetVonSelbst (.bestimmt 60) true = false := by
@@ -42,8 +44,8 @@ open KlGG.Kuendigung in
     das Gesetz nicht (Lesart: Monatsfrist mit Klemmregel). Gekündigt werden darf nur gerichtlich (§ 12 Abs 5 mit § 7 Abs 1;
     ein bloßer Brief genügt nicht) und nur aus einem wichtigen Grund (§ 12 Abs 2); beides prüft das Modell nicht. -/
 theorem frage_kuendigung_termin :
-    unterpachtKuendigungZulaessig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧
-    unterpachtKuendigungZulaessig ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = false ∧
+    unterpachtTerminGewahrt ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧
+    unterpachtTerminGewahrt ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = false ∧
     terminNachFrist ⟨2027, 1, 1⟩ = ⟨2027, 11, 30⟩ := by
   decide
 
@@ -51,12 +53,14 @@ open KlGG.Kuendigung in
 /-- **Frage:** Ich habe meinen Unterpachtzins trotz Mahnung per Einschreiben vom 15. Jänner 2027 noch nicht bezahlt. Darf mich
     der Verein am 16. Februar 2027 aus diesem Grund kündigen?
     **Antwort:** Ja, nach § 12 Abs 2 lit a KlGG ist ein Rückstand von mehr als einem Monat nach der Mahnung ein wichtiger Grund
-    (am Montag, 15. Februar noch nicht). Zahlen Sie aber vor Schluss der Verhandlung erster Instanz und trifft Sie kein grobes
+    (am Montag, 15. Februar noch nicht). Die Kündigung muss aber gerichtlich erfolgen (§ 12 Abs 5 mit § 7 Abs 1) und wirkt nur zu einem
+    der Termine des § 12 Abs 1: bei Zugang am 16. Februar 2027 frühestens zum 30. November 2027. Zahlen Sie vor Schluss der Verhandlung erster Instanz und trifft Sie kein grobes
     Verschulden, ist die Kündigung aufzuheben (§ 12 Abs 6). Ob das Verschulden grob war, ist eine Wertung; das Modell lässt sie
     offen. Der Fristbeginn ab der Mahnung ist eine Lesart. -/
 theorem frage_rueckstand :
-    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = .ja ∧
-    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein ∧
+    unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = .ja ∧
+    unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein ∧
+    terminNachFrist ⟨2027, 2, 16⟩ = ⟨2027, 11, 30⟩ ∧
     kuendigungAufzuheben true true .offen = .offen ∧ kuendigungAufzuheben true true .nein = .ja := by
   decide
 
@@ -66,9 +70,9 @@ open KlGG.Kuendigung in
     **Antwort:** Ja, im Modell gerade noch. Nach § 15 Abs 1 KlGG muss die Erklärung binnen zwei Monaten nach dem Tod erfolgen;
     rechnerisch endet die Frist am 28. Februar 2027 (fehlender Tag: Monatsletzter). Das ist ein Sonntag, darum rückt das Ende auf
     Montag, 1. März (§ 903 Satz 3 ABGB, Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen). Am 2. März wäre es
-    zu spät; dann ist der Unterpachtvertrag mit dem Tod aufgelöst (anders bei gemeinsamen Unterpächtern: § 15 Abs 1a, nicht
-    modelliert). Gibt es mehrere Bewerber, gehen Ehegatte und Kinder (auch Enkelkinder) vor, und unter ihnen, wer den Garten
-    bewirtschaftet hat (RS0126069). -/
+    für Sie zu spät; hat auch sonst niemand rechtzeitig erklärt, ist der Unterpachtvertrag mit dem Tod aufgelöst (anders bei
+    gemeinsamen Unterpächtern: § 15 Abs 1a, nicht modelliert). Erklären mehrere und einigen sie sich nicht, gehen Ehegatte und Kinder
+    (auch Enkelkinder) vor, und unter ihnen, wer den Garten bewirtschaftet hat (RS0126069). -/
 theorem frage_tod_unterpaechter :
     eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
     eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
@@ -77,7 +81,7 @@ theorem frage_tod_unterpaechter :
 
 open KlGG.Pachtzins in
 /-- **Frage:** Der Verein hat 1 000 Euro Kosten für die Anlage (Pachtzins, Abgaben, Verwaltung, gemeinsame Einrichtungen) auf
-    5 000 Quadratmeter Gesamtfläche verteilt. Darf er von mir bei 400 Quadratmetern 80,01 Euro verlangen?
+    die 5 000 Quadratmeter der in Unterpacht gegebenen Kleingärten verteilt. Darf er von mir bei 400 Quadratmetern 80,01 Euro verlangen?
     **Antwort:** Nein, nach § 11 Abs 1 und 2 KlGG höchstens den Flächenanteil, hier 80,00 Euro. Ein zu viel gezahlter
     Betrag ist drei Jahre ab der Leistung rückforderbar (§ 11 Abs 6), eine überhöhte Ablöse nur ein Jahr (§ 11 Abs 5). -/
 theorem frage_flaechenanteil :

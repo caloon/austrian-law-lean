@@ -31,24 +31,46 @@ nicht gestattet.“
 
 ## Rechtsprechung
 
-Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“, „KlGG §11“; die Schreibweise „Kleingartengesetz“ ergab 0
+Abfrage im RIS (Justiz, Norm ‚KlGG‘, ‚KlGG §12‘, ‚KlGG §6‘, ‚KlGG §11‘; die Schreibweise ‚Kleingartengesetz‘ ergab 0
 Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
 
-* **RS0075141** (OGH 7 Ob 562/95 u. a.): »Gilt ein Pachtvertrag gemäß § 2 KlGG als auf 10
+* **RS0075141** (OGH 7 Ob 562/95): »Gilt ein Pachtvertrag gemäß § 2 KlGG als auf 10
   Jahre abgeschlossen, so liegt ein Vertrag mit bedingtem Endtermin vor, der zur Auflösung zum vorgesehenen Zeitpunkt einer
   vorausgehenden Kündigung bedarf.« Das geht über den Gesetzestext hinaus (der Vertrag endet nicht von selbst); das Modell
-  zeigt es als `Pachtdauer.endetVonSelbst` (Satz `zehnJahresFiktion_endet_nicht_von_selbst`).
+  zeigt es als `endetVonSelbst` (Satz `zehnJahresFiktion_endet_nicht_von_selbst`). Die zweite Entscheidung der Kette,
+  OGH 8 Ob 240/01d, ist im RIS als ‚Gegenteilig‘ vermerkt (Beisatz T1, siehe „Spannungen“); ihr Volltext ist nicht gelesen.
 * **RS0130823** (OGH 4 Ob 105/16v, ECLI:AT:OGH0002:2016:RS0130823, zu §§ 6, 7, 12): »Auch das KlGG ermöglicht befristete Bestandverträge mit unbedingtem Endtermin.«
 * **RS0116787** (OGH 8 Ob 240/01d): Der Pächter muss nach Vertragsschluss »zumindest eine
   Pachtdauer von 10 Jahren« haben, »darüberhinaus jedoch« besteht Vertragsfreiheit. Das Modell setzt nur die Untergrenze
   (`geltendeDauerMonate`); die längere Vereinbarung bleibt, wie sie ist (`geltendeDauer_laenger_bleibt`).
+
+## Spannungen
+
+### Die Kette von RS0075141 enthält eine gegenteilige Entscheidung
+**Art:** Gerichte
+
+**Wortlaut:** § 2 KlGG: „werden Pachtverträge auf eine kürzere Vertragsdauer abgeschlossen, so gelten diese Pachtverträge als auf
+zehn Jahre abgeschlossen.“ (NOR12146547)
+
+**Rechtsprechung:** RS0075141 nach OGH 7 Ob 562/95 (12. 7. 1995): »Ebenso wie im Bereich des Kündigungsschutzes des MRG kann analog im
+Bereich des KleingartenG in einem solchen Fall die erforderliche gerichtliche Kündigung des Bestandgebers nur bei Vorliegen wichtiger
+Kündigungsgründe vorgenommen werden.« Dieselbe Kette führt OGH 8 Ob 240/01d (8. 8. 2002) als ‚Gegenteilig‘ mit dem Beisatz T1: »Auf
+Bestandverhältnisse, die dem Kleingartengesetz unterliegen, sind - mangels Vorliegens einer planwidrigen Unvollständigkeit - die
+Bestimmungen des MRG nicht analog anzuwenden (SZ 69/82).« Aus derselben Entscheidung stammt RS0116787 (Vertragsfreiheit über zehn Jahre
+hinaus, »sowohl hinsichtlich einer bereits ursprünglich vereinbarten längeren Pachtzeit als auch hinsichtlich nachfolgender Verlängerungen
+des Pachtvertrages«).
+
+**Modell:** Das Modell folgt nur dem ersten Satz von RS0075141 nach 7 Ob 562/95 (die Fiktion allein beendet den Vertrag nicht ohne
+Kündigung, `zehnJahresFiktion_endet_nicht_von_selbst`); die Analogie zum MRG modelliert es nicht. Ob 8 Ob 240/01d auch dem ersten Satz
+widerspricht, ist ohne den Volltext offen.
 
 ## Befunde
 
 * **Zehn Jahre sind eine Untergrenze, keine Festlegung** (`geltendeDauer_mindestens_zehn_jahre`,
   `geltendeDauer_laenger_bleibt`): Ein kürzerer Vertrag gilt als auf zehn Jahre geschlossen, ein längerer bleibt unberührt;
   die Untergrenze ist in Monaten scharf (119 Monate werden zu 120, 120 bleiben 120).
-* **Die Fiktion ist keine Befristung ohne Kündigung** (`zehnJahresFiktion_endet_nicht_von_selbst`, RS0075141).
+* **Die Fiktion ist keine Befristung ohne Kündigung** (`zehnJahresFiktion_endet_nicht_von_selbst`, RS0075141 nach 7 Ob 562/95; siehe
+  „Spannungen“; der Satz entfaltet die Definition `endetVonSelbst`).
 * **Die Größengrenze liegt bei 120 und 650 Quadratmetern, beidseitig scharf** (`groesse_grenzen`): 120 m² sind noch kein
   Kleingarten, 121 m² schon; 650 m² noch, 651 m² nicht mehr, außer ein baurechtliches Höchstausmaß (§ 1 Abs 2) liegt höher
   (`groesse_baurecht_hoeher`).
@@ -70,7 +92,7 @@ Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 KlGG, OGH RS0075141, RS0116787, RS0130823 | `groesse_grenzen`, `geltendeDauer_laenger_bleibt`, `weiterer_nie_bei_bestand`
+-- Modultabelle: §§ 1 bis 3 KlGG, OGH RS0075141, RS0116787, RS0130823 | `groesse_grenzen`, `geltendeDauer_mindestens_zehn_jahre`, `ausnahme_gemeinde_grenze`
 
 namespace AustrianLawLean.KlGG.Begriff
 
@@ -106,7 +128,7 @@ structure Grundstueck where
 
 /-- Obergrenze der Fläche: 650 m² (§ 1 Abs 1), oder das baurechtliche Höchstausmaß, wenn es größer als 650 m² ist
     (§ 1 Abs 2: „zulässige Ausmaß eines Kleingartens mit mehr als 650 m 2“).
-    **Lesart:** Eine baurechtliche Festsetzung von höchstens 650 m² wird als „nicht mehr als 650“ nicht angewendet; § 1 Abs 2
+    **Lesart:** Eine baurechtliche Festsetzung von höchstens 650 m² wird als ‚nicht mehr als 650‘ nicht angewendet; § 1 Abs 2
     nennt nur Festsetzungen „mit mehr als 650 m 2“. -/
 def obergrenzeM2 (baurecht : Option Nat) : Nat :=
   match baurecht with
@@ -234,7 +256,7 @@ theorem geltendeDauer_mindestens_zehn_jahre (m : Nat) :
   refine ⟨if m < 120 then 120 else m, rfl, ?_⟩
   by_cases h : m < 120 <;> simp [h] <;> omega
 
-/-- § 2 Satz 2 und RS0116787: Eine Vereinbarung von mindestens zehn Jahren bleibt, wie sie ist (»darüberhinaus jedoch«
+/-- *Ausgewiesen* (entfaltet die Definition). § 2 Satz 2 und RS0116787: Eine Vereinbarung von mindestens zehn Jahren bleibt, wie sie ist (»darüberhinaus jedoch«
     Vertragsfreiheit). -/
 theorem geltendeDauer_laenger_bleibt (m : Nat) (h : 120 ≤ m) : geltendeDauerMonate (.bestimmt m) = some m := by
   simp [geltendeDauerMonate, Nat.not_lt.mpr h]
@@ -246,18 +268,18 @@ theorem geltendeDauer_grenze :
     geltendeDauerMonate (.bestimmt 121) = some 121 ∧ geltendeDauerMonate .unbestimmt = none := by
   decide
 
-/-- **Rechtsprechungssatz zu § 2 (RS0075141):** Ein Vertrag, der nach § 2 als auf zehn Jahre geschlossen gilt, endet nicht
+/-- **Zu § 2 nach RS0075141 (7 Ob 562/95; die Kette enthält mit 8 Ob 240/01d eine gegenteilige Entscheidung, siehe „Spannungen“):** Ein Vertrag, der nach § 2 als auf zehn Jahre geschlossen gilt, endet nicht
     von selbst, sondern braucht eine Kündigung (»Vertrag mit bedingtem Endtermin«). `endetVonSelbst` ist hier die
     Voraussetzung dafür, dass die Dauer vereinbart und nicht fingiert war: Ein Vertrag mit vereinbarten mindestens 120 Monaten
-    ist ein Vertrag mit unbedingtem Endtermin nur, wenn die Parteien das ausdrücklich so wollen (RS0130823: das KlGG
-    ermöglicht befristete Bestandverträge mit unbedingtem Endtermin). Das Modell bildet die Aussage der Fiktion ab:
+    ist ein Vertrag mit unbedingtem Endtermin nur, wenn die Parteien das so vereinbart haben (Eingabe `unbedingterEndtermin`; das ist
+    eine Annahme des Modells, RS0130823 sagt nur »Auch das KlGG ermöglicht befristete Bestandverträge mit unbedingtem Endtermin.«). Das Modell bildet die Aussage der Fiktion ab:
     die Fiktion allein führt nie zu einem Ende ohne Kündigung. -/
 def endetVonSelbst (vereinbart : Pachtdauer) (unbedingterEndtermin : Bool) : Bool :=
   match vereinbart with
   | .unbestimmt => false
   | .bestimmt m => 120 ≤ m && unbedingterEndtermin
 
-/-- **RS0075141:** Wurde eine Dauer unter zehn Jahren vereinbart (also die Fiktion des § 2 angewendet), endet der Vertrag nie
+/-- *Ausgewiesen* (entfaltet die Definition `endetVonSelbst`). **RS0075141 (7 Ob 562/95):** Wurde eine Dauer unter zehn Jahren vereinbart (also die Fiktion des § 2 angewendet), endet der Vertrag nie
     von selbst, auch wenn die Parteien einen unbedingten Endtermin wollten. -/
 theorem zehnJahresFiktion_endet_nicht_von_selbst (m : Nat) (h : m < 120) (b : Bool) :
     endetVonSelbst (.bestimmt m) b = false := by
@@ -291,13 +313,13 @@ structure Pachtlage where
 def weitererNachAbs1NichtGesperrt (l : Pachtlage) : Bool :=
   !(l.inhaberImBundesland || l.ehegatteInhaberImBundesland || l.eigentuemerImBundesland)
 
-/-- § 3 Abs 1: Ist der Pächter oder sein Ehegatte schon Inhaber oder der Pächter Eigentümer, ist ein weiterer Kleingarten nie gestattet. -/
+/-- *Ausgewiesen* (entfaltet die Definition). § 3 Abs 1: Ist der Pächter oder sein Ehegatte schon Inhaber oder der Pächter Eigentümer, sperrt § 3 Abs 1 die Pachtung eines weiteren Kleingartens. -/
 theorem weiterer_nie_bei_bestand (l : Pachtlage) (h : l.inhaberImBundesland = true ∨ l.ehegatteInhaberImBundesland = true ∨ l.eigentuemerImBundesland = true) :
     weitererNachAbs1NichtGesperrt l = false := by
   unfold weitererNachAbs1NichtGesperrt
   rcases h with h | h | h <;> simp [h]
 
-/-- Beide Seiten (Nicht-Leerheit): ohne Bestand gestattet, mit Bestand beim Pächter, beim Ehegatten oder als Eigentümer nicht. -/
+/-- Beide Seiten (Nicht-Leerheit): ohne Bestand sperrt § 3 Abs 1 nicht, mit Bestand beim Pächter, beim Ehegatten oder als Eigentümer nicht. -/
 theorem weiterer_beispiele :
     weitererNachAbs1NichtGesperrt ⟨false, false, false⟩ = true ∧ weitererNachAbs1NichtGesperrt ⟨true, false, false⟩ = false ∧
     weitererNachAbs1NichtGesperrt ⟨false, true, false⟩ = false ∧ weitererNachAbs1NichtGesperrt ⟨false, false, true⟩ = false := by
