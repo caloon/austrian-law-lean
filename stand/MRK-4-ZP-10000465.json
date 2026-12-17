@@ -24,6 +24,7 @@
       "art": "§",
       "nummer": "0",
       "dokumentnummer": "NOR11000467",
+      "ohne_normtext": "2026-12-17",
       "dateien": [
         "AustrianLawLean/EMRK/Ausweisung.lean",
         "AustrianLawLean/EMRK/Freiheit.lean",

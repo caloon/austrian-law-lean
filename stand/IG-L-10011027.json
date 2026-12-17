@@ -155,6 +155,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40120322",
+      "hash": "sha256:4d1f2c44a2b09dc2d735c97062dd80d0057bb3020d03bd0bb56af85fe506b642",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
