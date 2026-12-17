@@ -779,8 +779,8 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
           f'<p class="gz">{balken(erfasst, gesamt)} <b>{zaehlung(erfasst, gesamt)}</b>. Fassung vom {e(daten["stand"])}. '
           f'Gesetz im RIS: <a class="ris" href="{RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"])}">'
           f'Gesetzesnummer {e(g["gesetzesnummer"])}</a>.</p>\n',
-          "Gezählt wird jedes geltende Dokument des RIS (Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem "
-          "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash (ein Dokument "
+          "Gezählt wird jede geltende Bestimmung (ein Dokument des RIS: Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem "
+          "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash (eine Bestimmung "
           "ohne Normtext, etwa der Kopf „§ 0“, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein "
           "Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS "
           "(`tools/gesetze_gliederung.py`).\n",
@@ -788,7 +788,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
     if ausserhalb:
         md.append("## Im Modell, aber nicht in der geltenden Fassung\n")
         md.append(f"Diese {len(ausserhalb)} Bestimmungen stehen in `stand.json`, haben aber in der geltenden Fassung vom "
-                  f"{e(daten['stand'])} kein Dokument im RIS (aufgehoben oder durch eine andere Dokumentnummer ersetzt); "
+                  f"{e(daten['stand'])} kein Gegenstück im RIS (aufgehoben oder durch eine andere Dokumentnummer ersetzt); "
                   "sie zählen oben nicht mit, auch wenn der Punkt „erfasst“ sagt (er zeigt nur, ob das Modell sie zitiert).\n")
         reihen = "".join(
             f'<tr><td><a class="ris" href="{a["ris"]}">{e(a["bez"])}</a></td>{punkt_html(a["status"])}'
@@ -997,7 +997,7 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
             })
             abschnitte_md.append(
                 f"## {e(ueberschrift)}\n\n"
-                f"{len(gz)} Gesetze, {zahl(gx)} von {zahl(gn)} Dokumenten erfasst ({prozent(gx, gn)}).\n\n"
+                f"{len(gz)} Gesetze, {zahl(gx)} von {zahl(gn)} Bestimmungen erfasst ({prozent(gx, gn)}).\n\n"
                 + tabelle_rahmen([tabellenzeile(z) for z in gz], sortierbar=True)
             )
         sg_x = sum(z["x"] for z in sg_zeilen)
@@ -1022,7 +1022,7 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
                 '<p class="quelle"><a href="gesetze.html">← Gesetze</a> · '
                 '<a href="gesetze.html#sachgebiete">Alle Sachgebiete</a></p>\n\n'
                 f"# {e(name)}\n\n"
-                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Dokumenten im Modell ({prozent(sg_x, sg_n)}). "
+                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Bestimmungen im Modell ({prozent(sg_x, sg_n)}). "
                 f"{systematik_satz()}\n\n"
                 + "\n\n".join(abschnitte_md) + "\n"
             ),
@@ -1070,7 +1070,7 @@ def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
                 "<th>Im Modell</th><th>Anteil</th></tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
     return ('<div class="table-wrap"><table class="gesetze sortierbar"><thead><tr>'
             '<th data-filter="text">Kürzel</th><th data-filter="text">Gesetz</th><th data-filter="wahl">Rechtskreis</th>'
-            '<th data-art="zahl" data-filter="zahl" data-einheit="Dokumente" aria-sort="descending">Im Modell</th>'
+            '<th data-art="zahl" data-filter="zahl" data-einheit="Bestimmungen" aria-sort="descending">Im Modell</th>'
             '<th data-art="zahl" data-filter="zahl" data-einheit="%">Anteil</th>'
             "</tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
 
@@ -1078,12 +1078,12 @@ def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
 def gruppen_html(gruppen: list[dict]) -> str:
     """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze.html` (dasselbe baut `web/src/components/GesetzeUebersicht.astro`)."""
     punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
-                     f'{zahl(g["dokumente"])} Dokumente'
+                     f'{zahl(g["dokumente"])} Bestimmungen'
                      + (f', davon {zahl(g["modell_x"])} im Modell ({"formal erfasst" if g["formal"] else "Lean-Modul"})' if g["modell_n"] else "")
                      + '</li>' for g in gruppen)
     return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer '
             'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in '
-            'Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>'
+            'Lean), zählen die Bestimmungen, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>'
             f'<ul class="gruppen-liste">{punkte}</ul>')
 
 
@@ -1096,7 +1096,7 @@ def uebersicht_md(zeilen: list[dict], ausserhalb: int, sachgebiete_daten: list[d
     zusatz_satz = f" und {zahl(zusatz_n)} Vorschriften formal erfasster Gruppen" if zusatz_n else ""
     gx = sum(sg["x"] for sg in sachgebiete_daten) + sum(g["zusatz_x"] for g in gruppen)
     gn = sum(sg["n"] for sg in sachgebiete_daten) + sum(g["zusatz_dokumente"] for g in gruppen)
-    return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz} ({zahl(gx)} von {zahl(gn)} Dokumenten erfasst, {prozent(gx, gn)}), nach den neun Sachgebieten der "
+    return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz} ({zahl(gx)} von {zahl(gn)} Bestimmungen erfasst, {prozent(gx, gn)}), nach den neun Sachgebieten der "
             "amtlichen RIS-Bundesrechts-Systematik geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, "
             "„Landesrecht Wien“ usw.). "
             f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "

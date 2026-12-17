@@ -110,11 +110,11 @@ Drei Papers beschreiben das Projekt und zwei Anwendungen (jeweils das PDF der ne
 
 ## Wie weit ist das Projekt?
 
-Auf der [Karte](karte.html) ist jedes geltende Gesetz des Bundes und der Länder ein Kasten (Fläche = Zahl der Dokumente im
+Auf der [Karte](karte.html) ist jedes geltende Gesetz des Bundes und der Länder ein Kasten (Fläche = Zahl der Bestimmungen im
 RIS). Grün sind die Gesetze, aus denen das Projekt Bestimmungen formalisiert hat. Die Karte ist interaktiv und zeigt
 den Umfang, nicht die Qualität.
 
-[![Karte aller geltenden RIS-Dokumente je Gesetz](umfang.svg)](karte.html)
+[![Karte aller geltenden Bestimmungen des RIS je Gesetz](umfang.svg)](karte.html)
 
 ## Was bisher erfasst ist
 
