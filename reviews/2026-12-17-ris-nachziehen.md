@@ -127,3 +127,7 @@ Review vom 17. 12. 2026 (Commit `6e6125ab`, 15 Befunde: 0 muss, 6 sollte, 9 kann
 
 Außerdem: Das Standardlimit je Lauf steht jetzt bei 400 statt 300 Abfragen, weil das Aufräumen bei `aktuell` für die rund 70 Einträge mit künftiger `bekannt`-Nummer
 deren Dokumente holt (etwa 137 Fassungen + 11 Vortage + 70 Dokumente; 1 s Pause, nie parallel).
+
+## Gate (17. 12. 2026)
+
+Nach dem Review-Fix (74f8f630) und dem Merge von `main`: alle 19 Spalten 0, Negativkontrollen grün.
