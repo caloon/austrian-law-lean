@@ -1,9 +1,11 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Tiroler Fischereigesetz 2020: Tiroler Fischerkarte ab 14 Jahren
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026 (Abruf über den Leser, `RIS-WEB.md`), Gesetzesnummer
+Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 16 (`LTI40050113`), § 17 (`LTI40046284`), § 18 (`LTI40045324`), § 28 (`LTI40045334`), § 32 (`LTI40045338`), § 42 (`LTI40046288`); Gesetzesnummer
 20000855, „Gesetz vom 18. November 2020, mit dem die Fischerei in Tirol geregelt wird (Tiroler Fischereigesetz
 2020)“, LGBl Nr 3/2021. Der Vorgänger (Tiroler Fischereigesetz 2002) tritt nach dem Gesetz außer Kraft; dieser
 Vorgänger ist nicht modelliert.
@@ -26,60 +28,69 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
 
 ## Befunde
 
-* **Ausstellung erst ab 14 (`tirolKarteAusstellbar_unter_vierzehn`):** Die Karte setzt nach § 16 Abs 2 das vollendete
-  14. Lebensjahr und die fachliche Eignung voraus. Unter 14 gibt es sie im Modell nicht, auch mit Eignung.
+* **Ausstellung erst ab 14 (`tirolKarteVoraussetzungen_unter_vierzehn`):** Die Karte setzt nach § 16 Abs 2 das vollendete
+  14. Lebensjahr und die fachliche Eignung voraus. Unter 14 liegen die Voraussetzungen im Modell nicht vor, auch mit Eignung
+  und gleich, wie § 18 Abs 1 bewertet ist.
 * **Eignung als Tatsache:** `geeignet` übernimmt das Modell als Parameter; ob ein Zeugnis nach § 16 Abs 3 vorliegt,
   wird nicht geprüft.
-* **Versagung trotz Voraussetzungen (§ 18 Abs 1):** Die Ausstellung ist trotz Vorliegens der Voraussetzungen nach
-  § 16 Personen zu versagen, auf die einer der Versagungsgründe des § 18 Abs 1 lit a bis e zutrifft. Das Modell
-  übernimmt, ob ein solcher Grund vorliegt, als Tatsache (`versagungsgrund`); die einzelnen Gründe sind nicht
-  ausgeführt.
+* **Versagung trotz Voraussetzungen (§ 18 Abs 1, `tirolKarteVoraussetzungen_versagt`):** Die Ausstellung ist trotz
+  Vorliegens der Voraussetzungen nach § 16 Personen zu versagen, auf die einer der Versagungsgründe des § 18 Abs 1 lit a
+  bis e zutrifft. Weil die Dauer der Versagung zu bemessen ist und der letzte Satz eine Ausnahme bei Unverhältnismäßigkeit
+  macht, führt das Modell das Ergebnis von § 18 Abs 1 als Wertung (`versagung`); bei `offen` ist auch das Ergebnis offen
+  (`tirolKarteVoraussetzungen_ab_vierzehn`).
 * **Begleitfischen unter 14 (§ 28 Abs 2 lit a):** Personen unter 14 Jahren (und Personen mit physischer oder
   psychischer Einschränkung nach lit b) dürfen mit schriftlicher Zustimmung des Fischereiausübungsberechtigten ohne
   die Voraussetzungen nach § 28 Abs 1 fischen, wenn sie von einer Person begleitet werden, die rechtmäßig fischt.
   Das Modell erfasst nur die Ausstellung der Karte, nicht diese Begleitregel.
 
-**Lesart:** `true` heißt nur: die in § 16 Abs 2 und § 18 Abs 1 geprüften Voraussetzungen liegen vor; Zuständigkeit
-(§ 16 Abs 1), Nachweis (§ 16 Abs 3) und Antrag sind nicht geprüft. `versagungsgrund` meint einen Grund, der nach § 18
-Abs 1 tatsächlich zur Versagung führt, also einschließlich der Bemessung der Dauer und der Ausnahme im letzten Satz
-des Abs 1; diese Bewertung nimmt das Modell nicht vor.
+**Reichweite:** `ja` heißt nur: die in § 16 Abs 2 und § 18 Abs 1 geprüften Voraussetzungen liegen vor; Zuständigkeit
+(§ 16 Abs 1), Nachweis (§ 16 Abs 3) und Antrag sind nicht geprüft.
 
 ## Nicht modelliert
 
 * § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
-  Prüfung); § 18 Abs 1 letzter Satz bis Abs 3 (Dauer und Ausnahme der Versagung, Einziehung); § 28 (Begleitfischen);
+  Prüfung); § 18 Abs 1 lit a bis e und die beiden letzten Sätze einzeln (nur als Wertung `versagung`), § 18 Abs 2 und 3 (Einziehung, Verständigung); § 28 (Begleitfischen);
   § 32 (Schonzeiten und Brittelmaße, Verordnung).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteAusstellbar`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`
 
 namespace AustrianLawLean.TirFischG
 
-/-- § 16 Abs 2 und § 18 Abs 1: `true` heißt, dass die hier geprüften Voraussetzungen vorliegen (nicht: dass die Karte
-ausgestellt wird; Zuständigkeit, Nachweis und Antrag sind nicht geprüft). Die Tiroler Fischerkarte setzt das vollendete 14. Lebensjahr und fachliche Eignung voraus;
-`versagungsgrund` (§ 18 Abs 1, Tatsache) verhindert die Ausstellung trotz Voraussetzungen. `alter` in vollendeten Jahren. -/
-def tirolKarteAusstellbar (alter : Nat) (geeignet versagungsgrund : Bool) : Bool :=
-  decide (14 ≤ alter) && geeignet && !versagungsgrund
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- § 16 Abs 2: unter 14 wird keine Karte ausgestellt. -/
-theorem tirolKarteAusstellbar_unter_vierzehn (alter : Nat) (g v : Bool) (h : alter < 14) :
-    tirolKarteAusstellbar alter g v = false := by
+/-- § 16 Abs 2 und § 18 Abs 1: Liegen die Voraussetzungen der Ausstellung vor, und steht kein Versagungsgrund entgegen?
+`ja` heißt nur das (nicht: dass die Karte ausgestellt wird; Zuständigkeit nach § 16 Abs 1, Nachweis nach § 16 Abs 3 und
+Antrag sind nicht geprüft). § 16 Abs 2 verlangt das vollendete 14. Lebensjahr und fachliche Eignung (`geeignet`, Tatsache;
+`alter` in vollendeten Jahren). `versagung` ist das Ergebnis von § 18 Abs 1 als Wertung: einer der Gründe lit a bis e liegt
+vor, die nach dem vorletzten Satz bemessene Dauer läuft noch, und die Ausnahme des letzten Satzes (Versagung außer Verhältnis)
+greift nicht. Die Gründe sind nicht einzeln modelliert. Feststehend schlägt offen: Fehlt Alter oder Eignung, ist das Ergebnis
+`nein`, auch wenn `versagung` offen ist. -/
+def tirolKarteVoraussetzungen (alter : Nat) (geeignet : Bool) (versagung : Wertung) : Wertung :=
+  und (ofBool (decide (14 ≤ alter) && geeignet)) (nicht versagung)
+
+/-- § 16 Abs 2: unter 14 liegen die Voraussetzungen nicht vor, gleich wie § 18 bewertet ist. -/
+theorem tirolKarteVoraussetzungen_unter_vierzehn (alter : Nat) (g : Bool) (v : Wertung) (h : alter < 14) :
+    tirolKarteVoraussetzungen alter g v = nein := by
   have h3 : ¬ 14 ≤ alter := by omega
-  simp [tirolKarteAusstellbar, h3]
+  cases v <;> simp [tirolKarteVoraussetzungen, h3, ofBool, und, nicht]
 
-/-- § 16 Abs 2: ab 14 mit fachlicher Eignung und ohne Versagungsgrund wird die Karte ausgestellt. -/
-theorem tirolKarteAusstellbar_ab_vierzehn (alter : Nat) (h : 14 ≤ alter) :
-    tirolKarteAusstellbar alter true false = true := by
-  simp [tirolKarteAusstellbar, h]
+/-- § 16 Abs 2 und § 18 Abs 1: ab 14 mit fachlicher Eignung ist das Ergebnis genau die Verneinung der Versagung. -/
+theorem tirolKarteVoraussetzungen_ab_vierzehn (alter : Nat) (v : Wertung) (h : 14 ≤ alter) :
+    tirolKarteVoraussetzungen alter true v = nicht v := by
+  cases v <;> simp [tirolKarteVoraussetzungen, h, ofBool, und, nicht]
 
-/-- § 18 Abs 1: ein Versagungsgrund verhindert die Ausstellung auch ab 14 mit Eignung. -/
-theorem tirolKarteAusstellbar_versagt (alter : Nat) (h : 14 ≤ alter) :
-    tirolKarteAusstellbar alter true true = false := by
-  simp [tirolKarteAusstellbar, h]
+/-- § 18 Abs 1: verlangt § 18 die Versagung, liegen die Voraussetzungen auch ab 14 mit Eignung nicht vor. -/
+theorem tirolKarteVoraussetzungen_versagt (alter : Nat) (h : 14 ≤ alter) :
+    tirolKarteVoraussetzungen alter true ja = nein := by
+  simp [tirolKarteVoraussetzungen, h, ofBool, und, nicht]
 
-example : tirolKarteAusstellbar 13 true false = false := by decide
-example : tirolKarteAusstellbar 14 true false = true := by decide
-example : tirolKarteAusstellbar 14 false false = false := by decide
-example : tirolKarteAusstellbar 14 true true = false := by decide
+example : tirolKarteVoraussetzungen 13 true nein = nein := by decide
+example : tirolKarteVoraussetzungen 13 true offen = nein := by decide
+example : tirolKarteVoraussetzungen 14 true nein = ja := by decide
+example : tirolKarteVoraussetzungen 14 true offen = offen := by decide
+example : tirolKarteVoraussetzungen 14 false nein = nein := by decide
+example : tirolKarteVoraussetzungen 14 true ja = nein := by decide
 
 end AustrianLawLean.TirFischG

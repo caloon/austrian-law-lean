@@ -3,9 +3,9 @@
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026 (Abruf über den Leser, `RIS-WEB.md`), Gesetzesnummer
-20000571, „Gesetz über die Fischerei in Binnengewässern“, LGBl Nr 47/2000; Fassung der Paragraphen 12 und 14
-laut Fußnote LGBl Nr 80/2016 bzw. 12/2026.
+Fassung: RIS, geltende Fassung am 15. Dezember 2026, Gesamtdokument (`LVB40007522`; das RIS führt für dieses Gesetz keine Dokumente je Paragraph); Gesetzesnummer
+20000571, „Gesetz über die Fischerei in Binnengewässern“, LGBl Nr 47/2000; § 12 in der Fassung LGBl Nr 80/2016
+und 12/2026, § 14 in der Fassung LGBl Nr 44/2013, 80/2016 und 12/2026 (Fußnoten im RIS).
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 12 Abs 1:** „Der Fischfang in einem Fischereirevier darf, soweit er nicht vom Bewirtschafter des
@@ -29,55 +29,66 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger F
 
 ## Befunde
 
-* **Unter sieben keine Erlaubnis (`erlaubnisZulaessig_unter_sieben`):** Nach § 12 Abs 2 Satz 3 darf an Personen unter
-  sieben Jahren keine Erlaubnis erteilt werden, unabhängig von Dauer und Ausweis.
-* **Lange Erlaubnis nur mit Ausweis (`erlaubnisZulaessig_lang_ohne_ausweis`):** Eine Erlaubnis für mehr als zwei
-  Wochen verlangt nach § 12 Abs 2 Satz 1 den Nachweis der fachlichen Eignung durch den Fischerausweis. Kurze
-  Erlaubnisse (nicht länger als zwei Wochen) verlangen nach dem Wortlaut dieses Satzes keinen Ausweis.
-* **Fachliche Eignung als Tatsache:** Das Modell übernimmt, ob der Ausweis vorliegt, als Parameter; ob er
-  rechtmäßig ausgestellt wurde, wird nicht geprüft. Die Ausnahme für Personen mit Behinderung (§ 12 Abs 2 Satz 2)
-  ist nicht modelliert: für Personen mit Behinderung kann eine Erlaubnis über zwei Wochen auch ohne Ausweis zulässig
-  sein (nur in Begleitung einer fachlich geeigneten Person), das Modell gibt dort `false`. Ob eine Verordnung nach
-  § 12 Abs 6 weitere Voraussetzungen stellt, ist nicht geprüft; `true` heißt nur, dass § 12 Abs 2 Satz 1 und 3 nicht
-  entgegenstehen.
+* **Unter sieben keine Erlaubnis (`erlaubnisAbs2Erfuellt_unter_sieben`):** Nach § 12 Abs 2 Satz 3 darf an Personen unter
+  sieben Jahren keine Erlaubnis erteilt werden, unabhängig von Dauer, Ausweis und Behinderung.
+* **Lange Erlaubnis nur mit Ausweis oder nach Satz 2 (`erlaubnisAbs2Erfuellt_lang_ohne_ausweis`,
+  `erlaubnisAbs2Erfuellt_behinderung`):** Eine Erlaubnis für mehr als zwei Wochen verlangt nach § 12 Abs 2 Satz 1 den Nachweis
+  der fachlichen Eignung durch den Fischerausweis; einer Person mit Behinderung, die diesen Nachweis nicht erbringen kann, darf
+  sie nach Satz 2 erteilt werden, wenn sie nur in Begleitung einer fachlich geeigneten Person fischen darf. Kurze Erlaubnisse
+  (nicht länger als zwei Wochen) verlangen nach dem Wortlaut von Satz 1 keinen Ausweis (`erlaubnisAbs2Erfuellt_kurz`).
+* **Fachliche Eignung als Tatsache:** Das Modell übernimmt, ob der Ausweis vorliegt, als Parameter; ob er rechtmäßig
+  ausgestellt wurde, wird nicht geprüft. Ob eine Verordnung nach § 12 Abs 6 weitere Voraussetzungen stellt, ist nicht
+  geprüft; `true` heißt nur, dass § 12 Abs 2 nicht entgegensteht.
 
 ## Nicht modelliert
 
-* § 12 Abs 1 und 3 bis 6 (Erlaubnis im Revier, Inhalt, Aufzeichnungen, Mitführen, Verordnung); § 12 Abs 2 Satz 2
-  (Behinderung); § 14 (Ausstellung und Entzug des Fischerausweises, geringere Anforderungen unter 16); § 15
+* § 12 Abs 1 und 3 bis 6 (Erlaubnis im Revier, Inhalt und Vermerk der Begleitung, Aufzeichnungen, Mitführen, Verordnung);
+  § 14 (Ausstellung und Entzug des Fischerausweises, geringere Anforderungen unter 16); § 15
   (Schonzeiten, Mindestfangmaße, Verordnung).
 -/
 
--- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Fischerausweis) | `erlaubnisZulaessig`
+-- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Fischerausweis) | `erlaubnisAbs2Erfuellt`
 
 namespace AustrianLawLean.VbgFischG
 
-/-- § 12 Abs 2 Satz 1 und 3 (ohne die Ausnahme für Personen mit Behinderung in Satz 2, die hier fehlt): eine Erlaubnis ist an Personen unter sieben Jahren nie zulässig (Satz 3); eine Erlaubnis
-für mehr als zwei Wochen (`laengerAlsZweiWochen`) braucht den Fischerausweis (Satz 1). `alter` in vollendeten Jahren,
-`fischerausweis` ist eine Tatsache ohne Voreinstellung. -/
-def erlaubnisZulaessig (alter : Nat) (laengerAlsZweiWochen fischerausweis : Bool) : Bool :=
-  decide (7 ≤ alter) && (!laengerAlsZweiWochen || fischerausweis)
+/-- § 12 Abs 2 Satz 1 bis 3: Steht § 12 Abs 2 der Erteilung der Erlaubnis nicht entgegen? `true` heißt nur das; ob eine
+Verordnung nach § 12 Abs 6 weitere Voraussetzungen stellt, ist nicht geprüft. An Personen unter sieben Jahren darf keine
+Erlaubnis erteilt werden (Satz 3); eine Erlaubnis für mehr als zwei Wochen (`laengerAlsZweiWochen`) braucht den
+Fischerausweis (Satz 1), außer bei einer Person mit Behinderung, die die fachliche Eignung nicht durch einen Fischerausweis
+nachweisen kann und deren Erlaubnis das Fischen nur in Begleitung einer fachlich geeigneten Person zulässt
+(`behinderungMitBegleitung`, Satz 2). `alter` in vollendeten Jahren; alle Eingaben sind Tatsachen ohne Voreinstellung. -/
+def erlaubnisAbs2Erfuellt (alter : Nat) (laengerAlsZweiWochen fischerausweis behinderungMitBegleitung : Bool) : Bool :=
+  decide (7 ≤ alter) && (!laengerAlsZweiWochen || fischerausweis || behinderungMitBegleitung)
 
-/-- § 12 Abs 2 Satz 3: unter sieben Jahren keine Erlaubnis. -/
-theorem erlaubnisZulaessig_unter_sieben (alter : Nat) (l f : Bool) (h : alter < 7) :
-    erlaubnisZulaessig alter l f = false := by
+/-- § 12 Abs 2 Satz 3: unter sieben Jahren keine Erlaubnis, auch nicht nach Satz 2. -/
+theorem erlaubnisAbs2Erfuellt_unter_sieben (alter : Nat) (l f b : Bool) (h : alter < 7) :
+    erlaubnisAbs2Erfuellt alter l f b = false := by
   have h3 : ¬ 7 ≤ alter := by omega
-  simp [erlaubnisZulaessig, h3]
+  simp [erlaubnisAbs2Erfuellt, h3]
 
-/-- § 12 Abs 2 Satz 1: eine Erlaubnis für länger als zwei Wochen ohne Ausweis ist unzulässig (ab sieben), außer für Personen
-mit Behinderung nach Satz 2, die das Modell nicht kennt. -/
-theorem erlaubnisZulaessig_lang_ohne_ausweis (alter : Nat) (h : 7 ≤ alter) :
-    erlaubnisZulaessig alter true false = false := by
-  simp [erlaubnisZulaessig, h]
+/-- § 12 Abs 2 Satz 1: eine Erlaubnis für länger als zwei Wochen ohne Ausweis ist ab sieben ausgeschlossen, wenn nicht Satz 2
+greift. -/
+theorem erlaubnisAbs2Erfuellt_lang_ohne_ausweis (alter : Nat) (h : 7 ≤ alter) :
+    erlaubnisAbs2Erfuellt alter true false false = false := by
+  simp [erlaubnisAbs2Erfuellt, h]
+
+/-- § 12 Abs 2 Satz 2: einer Person mit Behinderung darf ab sieben auch eine lange Erlaubnis ohne Ausweis erteilt werden, wenn
+sie nur in Begleitung fischen darf. -/
+theorem erlaubnisAbs2Erfuellt_behinderung (alter : Nat) (h : 7 ≤ alter) :
+    erlaubnisAbs2Erfuellt alter true false true = true := by
+  simp [erlaubnisAbs2Erfuellt, h]
 
 /-- Kurze Erlaubnisse (nicht länger als zwei Wochen) verlangen nach § 12 Abs 2 Satz 1 keinen Ausweis; ab sieben. -/
-theorem erlaubnisZulaessig_kurz (alter : Nat) (f : Bool) (h : 7 ≤ alter) :
-    erlaubnisZulaessig alter false f = true := by
-  simp [erlaubnisZulaessig, h]
+theorem erlaubnisAbs2Erfuellt_kurz (alter : Nat) (f b : Bool) (h : 7 ≤ alter) :
+    erlaubnisAbs2Erfuellt alter false f b = true := by
+  simp [erlaubnisAbs2Erfuellt, h]
 
-example : erlaubnisZulaessig 30 true true = true := by decide
-example : erlaubnisZulaessig 30 true false = false := by decide
-example : erlaubnisZulaessig 30 false false = true := by decide
-example : erlaubnisZulaessig 6 false false = false := by decide
+example : erlaubnisAbs2Erfuellt 30 true true false = true := by decide
+example : erlaubnisAbs2Erfuellt 30 true false false = false := by decide
+example : erlaubnisAbs2Erfuellt 30 true false true = true := by decide
+example : erlaubnisAbs2Erfuellt 30 false false false = true := by decide
+example : erlaubnisAbs2Erfuellt 7 false false false = true := by decide
+example : erlaubnisAbs2Erfuellt 6 false false false = false := by decide
+example : erlaubnisAbs2Erfuellt 6 true true true = false := by decide
 
 end AustrianLawLean.VbgFischG

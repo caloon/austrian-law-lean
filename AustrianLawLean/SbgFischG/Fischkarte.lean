@@ -1,9 +1,11 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Salzburger Fischereigesetz 2002: Fischen mit und ohne Karte, Jahresfischerkarte
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026 (Abruf über den Leser, `RIS-WEB.md`), Gesetzesnummer
+Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 2 (`LSB40023711`), § 15 (`LSB40023721`), § 16 (`LSB40023722`), § 21 (`LSB40023725`), § 43 (`LSB40023738`); Gesetzesnummer
 20000203, „Gesetz vom 3. Juli 2002 über die Regelung der Fischerei im Land Salzburg (Fischereigesetz 2002)“,
 LGBl Nr 81/2002.
 
@@ -28,22 +30,25 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zu den modellierte
 
 ## Befunde
 
-* **Kinder bis 15 fischen begleitet (`fischenSbg_begleitet`):** Bis zum vollendeten 15. Lebensjahr ist das Fischen
-  ohne Karte erlaubt, wenn ein volljähriger Fischereiausübungsberechtigter begleitet. Das Modell setzt dafür `begleitet` als Tatsache (volljährig und entscheidungsfähig) und gilt unabhängig davon,
-  ob das Kind berechtigt (Karte und Erlaubnis) ist.
-* **Ab 15 ohne Karte nicht erlaubt (`fischenSbg_ab_fuenfzehn_ohne_berechtigung`; `fischenSbg_ab_fuenfzehn` zeigt nur, dass kein Begleitfall vorliegt):** Ab dem 15. Geburtstag gibt es im Modell keinen
-  Begleitfall; ohne eigene Karte ist das Fischen nicht erlaubt, soweit die übrigen Ausnahmen des § 15 Abs 3
-  (Z 2 und Z 3) nicht modelliert sind.
-* **Karte ab 12 (`jahresKarteAusstellbar_unter_zwoelf`):** Die Jahresfischerkarte gibt es nach § 16 Abs 3 lit a erst
-  ab vollendetem 12. Lebensjahr. Die Gastfischerkarte ist hier nicht modelliert.
+* **Kinder bis 15 fischen begleitet ohne Karte (`fischenSbg_begleitet`):** Bis zum vollendeten 15. Lebensjahr ist das
+  Fischen ohne Fischerkarte gestattet, wenn ein entscheidungsfähiger volljähriger Fischereiausübungsberechtigter begleitet
+  (§ 15 Abs 3 Z 1). Das Modell nimmt `begleitet` als Tatsache; das Ergebnis hängt nicht davon ab, ob das Kind selbst
+  Fischereiausübungsberechtigter ist. Ob es daneben die Erlaubnis des Bewirtschafters braucht (§ 15 Abs 2), prüft das Modell
+  nicht.
+* **Ab 15 kein Begleitfall (`fischenSbg_ab_fuenfzehn`, `fischenSbg_ab_fuenfzehn_ohne_berechtigung`):** Ab dem
+  15. Geburtstag gibt es im Modell keinen Begleitfall; ohne Berechtigung nach § 2 Z 6 trägt dann kein modellierter Grund das
+  Fischen (`keinModellierterGrund`). Die Ausnahmen Z 2 (Behinderung) und Z 3 (Unterricht) sind nicht modelliert; beide
+  verlangen einen anwesenden entscheidungsfähigen volljährigen Fischereiausübungsberechtigten.
+* **Jahresfischerkarte erst ab 12 (`jahresKarteVoraussetzungen_unter_zwoelf`):** Unter 12 liegen die Voraussetzungen des
+  § 16 Abs 3 nicht vor, auch wenn die Wertung nach lit c offen ist. Ab 12, mit Eignung und Umlage, entscheidet allein die
+  Wertung nach lit c (`jahresKarteVoraussetzungen_ab_zwoelf`). Die Gastfischerkarte ist nicht modelliert.
 * **Fischereiausübungsberechtigter (§ 2 Z 6):** Das Gesetz verlangt Karte *und* privatrechtliche Erlaubnis des
   Bewirtschafters. Das Modell übernimmt diese Berechtigung als Tatsache (`berechtigt`).
-* **Jahresfischerkarte (§ 16 Abs 3):** Alle vier Voraussetzungen lit a bis d sind als Tatsachen (`geeignet`,
-  `verlaesslich`, `umlage`) und Alter eingegeben; das Modell prüft nicht, ob sie zutreffen.
 
-**Lesart:** „bis zum vollendeten 15. Lebensjahr“ (§ 15 Abs 3 Z 1) wird als `alter < 15` gelesen, „das 12. Lebensjahr
-vollendet haben“ (§ 16 Abs 3 lit a) als `12 ≤ alter`; für die erste Formulierung gibt das Gesetz die Grenze nicht
-ausdrücklich an.
+**Lesart:** „bis zum vollendeten 15. Lebensjahr“ (§ 15 Abs 3 Z 1) wird als `alter < 15` gelesen (ein Fünfzehnjähriger ist
+nicht mehr erfasst: `fischenSbg 15 true false = .keinModellierterGrund`); „das 12. Lebensjahr vollendet haben“ (§ 16 Abs 3
+lit a) als `12 ≤ alter`. Für die erste Formulierung gibt das Gesetz nicht ausdrücklich an, ob der Tag der Vollendung noch
+erfasst ist.
 
 ## Nicht modelliert
 
@@ -52,27 +57,36 @@ ausdrücklich an.
   Verlängerung, Entziehung); § 21 (Schonzeiten und Mindestlängen, Verordnung).
 -/
 
--- Modultabelle: Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteAusstellbar`
+-- Modultabelle: Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen`
 
 namespace AustrianLawLean.SbgFischG
 
-/-- Fischen nach § 15: `begleitet` nach Abs 3 Z 1, `berechtigt` nach Abs 1 (Fischereiausübungsberechtigter, § 2 Z 6),
-sonst `nichtErlaubt` (soweit das Modell die Ausnahmen Z 2 und Z 3 nicht kennt). -/
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Fischen nach § 15 Abs 1 und Abs 3 Z 1 (die Ausnahmen Z 2 und Z 3 sind nicht modelliert). -/
 inductive Fischen where
+  /-- § 15 Abs 3 Z 1: ohne Fischerkarte gestattet (begleitet, bis zum vollendeten 15. Lebensjahr). Abs 3 befreit nach seinem
+  Wortlaut von der Fischerkarte; ob daneben die privatrechtliche Erlaubnis des Bewirtschafters nötig ist (§ 15 Abs 2 lässt sie
+  „abgesehen von Abs. 3“ auch an Personen ohne Fischerkarte zu), prüft das Modell nicht. -/
   | begleitet
+  /-- § 15 Abs 1: Fischereiausübungsberechtigter (§ 2 Z 6: Fischerkarte und Erlaubnis des Bewirtschafters). -/
   | berechtigt
-  | nichtErlaubt
+  /-- Weder Abs 1 noch Abs 3 Z 1 trifft zu. Ob Abs 3 Z 2 (Behinderung) oder Z 3 (Unterricht) greift, prüft das Modell nicht;
+  greifen auch sie nicht, ist das Fischen nach Abs 1 nicht erlaubt. -/
+  | keinModellierterGrund
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1 und Abs 3 Z 1. `begleitet` (Tatsache): ein volljähriger Fischereiausübungsberechtigter begleitet;
-`berechtigt` (Tatsache): Fischereiausübungsberechtigter nach § 2 Z 6 (Fischerkarte und Erlaubnis des Bewirtschafters).
-Alter in vollendeten Jahren. -/
+/-- § 15 Abs 1 und Abs 3 Z 1. `begleitet` (Tatsache): ein entscheidungsfähiger volljähriger Fischereiausübungsberechtigter
+begleitet; `berechtigt` (Tatsache): Fischereiausübungsberechtigter nach § 2 Z 6 (Fischerkarte und Erlaubnis des
+Bewirtschafters). Alter in vollendeten Jahren; „bis zum vollendeten 15. Lebensjahr“ ist als `alter < 15` gelesen (Lesart, siehe
+Dateikopf). -/
 def fischenSbg (alter : Nat) (begleitet berechtigt : Bool) : Fischen :=
   if alter < 15 && begleitet then .begleitet
   else if berechtigt then .berechtigt
-  else .nichtErlaubt
+  else .keinModellierterGrund
 
-/-- § 15 Abs 3 Z 1: unter 15 mit Begleitung ist das Fischen gestattet. -/
+/-- § 15 Abs 3 Z 1: unter 15 mit Begleitung ist das Fischen ohne Fischerkarte gestattet. -/
 theorem fischenSbg_begleitet (alter : Nat) (berechtigt : Bool) (h : alter < 15) :
     fischenSbg alter true berechtigt = .begleitet := by
   simp [fischenSbg, h]
@@ -83,41 +97,48 @@ theorem fischenSbg_ab_fuenfzehn (alter : Nat) (berechtigt : Bool) (h : 15 ≤ al
   have h3 : ¬ alter < 15 := by omega
   cases berechtigt <;> simp [fischenSbg, h3]
 
-/-- § 15 Abs 1: ab 15 ohne Berechtigung und ohne Begleitfall ist das Fischen nicht erlaubt. -/
+/-- § 15 Abs 1: ab 15 ohne Berechtigung trägt kein modellierter Grund das Fischen (Z 2 und Z 3 nicht geprüft). -/
 theorem fischenSbg_ab_fuenfzehn_ohne_berechtigung (alter : Nat) (h : 15 ≤ alter) :
-    fischenSbg alter false false = .nichtErlaubt := by
+    fischenSbg alter false false = .keinModellierterGrund := by
   have h3 : ¬ alter < 15 := by omega
   simp [fischenSbg, h3]
 
 example : fischenSbg 13 true false = .begleitet := by decide
+example : fischenSbg 14 true false = .begleitet := by decide
+example : fischenSbg 15 true false = .keinModellierterGrund := by decide
 example : fischenSbg 16 false true = .berechtigt := by decide
-example : fischenSbg 16 false false = .nichtErlaubt := by decide
+example : fischenSbg 16 false false = .keinModellierterGrund := by decide
+example : fischenSbg 13 false false = .keinModellierterGrund := by decide
 
-/-- § 16 Abs 3 lit a bis d (notwendige Bedingungen, „darf nur ausgestellt werden“): `true` heißt, dass die hier geprüften
-Voraussetzungen vorliegen, nicht, dass die Karte ausgestellt wird. Jahresfischerkarte nur ab vollendetem 12. Lebensjahr, mit fachlicher Eignung, nach bisherigem
-Verhalten ordnungsgemäß und mit eingezahlter Fischereiumlage. Die drei letzten Parameter sind Tatsachen ohne Voreinstellung. -/
-def jahresKarteAusstellbar (alter : Nat) (geeignet verlaesslich umlage : Bool) : Bool :=
-  decide (12 ≤ alter) && geeignet && verlaesslich && umlage
+/-- § 16 Abs 3 lit a bis d (notwendige Bedingungen, „darf nur … ausgestellt werden“): Liegen die Voraussetzungen vor?
+`ja` heißt nur, dass lit a bis d erfüllt sind, nicht, dass die Karte ausgestellt wird (Zuständigkeit, Antrag und Nachweis der
+Eignung nach § 17 sind nicht geprüft). `geeignet` (lit b, fischereifachliche Eignung) und `umlage` (lit d) sind Tatsachen;
+`verhalten` (lit c: „nach ihrem bisherigen Verhalten eine ordnungsgemäße Ausübung des Fischfanges gewährleisten“) ist eine
+Wertung. Feststehend schlägt offen: Fehlt lit a, b oder d, ist das Ergebnis `nein`, auch wenn lit c offen ist. -/
+def jahresKarteVoraussetzungen (alter : Nat) (geeignet : Bool) (verhalten : Wertung) (umlage : Bool) : Wertung :=
+  und (ofBool (decide (12 ≤ alter) && geeignet && umlage)) verhalten
 
-/-- § 16 Abs 3 lit a: unter 12 wird keine Jahresfischerkarte ausgestellt. -/
-theorem jahresKarteAusstellbar_unter_zwoelf (alter : Nat) (g v u : Bool) (h : alter < 12) :
-    jahresKarteAusstellbar alter g v u = false := by
+/-- § 16 Abs 3 lit a: unter 12 liegen die Voraussetzungen nicht vor, gleich wie lit c bewertet ist. -/
+theorem jahresKarteVoraussetzungen_unter_zwoelf (alter : Nat) (g u : Bool) (v : Wertung) (h : alter < 12) :
+    jahresKarteVoraussetzungen alter g v u = nein := by
   have h3 : ¬ 12 ≤ alter := by omega
-  simp [jahresKarteAusstellbar, h3]
+  cases v <;> simp [jahresKarteVoraussetzungen, h3, ofBool, und]
 
-/-- § 16 Abs 3 lit a bis d: ab 12 mit allen drei übrigen Tatsachen liegen die hier geprüften Voraussetzungen vor (Zuständigkeit,
-Antrag und Nachweis nach § 17 sind nicht geprüft). -/
-theorem jahresKarteAusstellbar_ab_zwoelf (alter : Nat) (h : 12 ≤ alter) :
-    jahresKarteAusstellbar alter true true true = true := by
-  simp [jahresKarteAusstellbar, h]
+/-- § 16 Abs 3: ab 12, mit Eignung und Umlage, entscheidet allein die Wertung nach lit c. -/
+theorem jahresKarteVoraussetzungen_ab_zwoelf (alter : Nat) (v : Wertung) (h : 12 ≤ alter) :
+    jahresKarteVoraussetzungen alter true v true = v := by
+  cases v <;> simp [jahresKarteVoraussetzungen, h, ofBool, und]
 
-/-- § 16 Abs 3 lit d: fehlt die Umlage, wird die Karte nicht ausgestellt. -/
-theorem jahresKarteAusstellbar_ohne_umlage (alter : Nat) (g v : Bool) :
-    jahresKarteAusstellbar alter g v false = false := by
-  cases g <;> cases v <;> simp [jahresKarteAusstellbar]
+/-- § 16 Abs 3 lit d: fehlt die Umlage, liegen die Voraussetzungen nicht vor, gleich wie lit c bewertet ist. -/
+theorem jahresKarteVoraussetzungen_ohne_umlage (alter : Nat) (g : Bool) (v : Wertung) :
+    jahresKarteVoraussetzungen alter g v false = nein := by
+  cases g <;> cases v <;> simp [jahresKarteVoraussetzungen, ofBool, und]
 
-example : jahresKarteAusstellbar 11 true true true = false := by decide
-example : jahresKarteAusstellbar 12 true true true = true := by decide
-example : jahresKarteAusstellbar 12 true true false = false := by decide
+example : jahresKarteVoraussetzungen 11 true ja true = nein := by decide
+example : jahresKarteVoraussetzungen 12 true ja true = ja := by decide
+example : jahresKarteVoraussetzungen 12 true offen true = offen := by decide
+example : jahresKarteVoraussetzungen 12 true nein true = nein := by decide
+example : jahresKarteVoraussetzungen 12 false offen true = nein := by decide
+example : jahresKarteVoraussetzungen 12 true ja false = nein := by decide
 
 end AustrianLawLean.SbgFischG

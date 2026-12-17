@@ -4,7 +4,7 @@ Gemini nicht verfügbar; Prüfer: Claude-Subagent
 
 Geprüft: `AustrianLawLean/{KtnFischG,SbgFischG,TirFischG,VbgFischG,WrFischG}/Fischkarte.lean` und
 `AustrianLawLean/Fragen/FischereiLaender.lean` gegen die RIS-Texte unter
-`fleet/state/ris-web/fischerei-fuenf-laender/*.html.txt` (K-FG § 25 bis 27 und § 30, Sbg § 2 Z 6, § 15, § 16, Tir § 16, § 18, § 28,
+den RIS-Gesamtfassungen der fünf Gesetze (Fassung 15. 12. 2026) (K-FG § 25 bis 27 und § 30, Sbg § 2 Z 6, § 15, § 16, Tir § 16, § 18, § 28,
 Vbg § 12, § 14, Wr § 27, § 28a, § 30). Nur gelesen, nichts gebaut, kein Netz.
 
 Ergebnis: Klasse 1: 0, Klasse 2: 1, Klasse 3: 4, Klasse 4: 6.
@@ -99,3 +99,24 @@ zwei Altersbänder); die Schwelle 14 im Zweig `else none` ist nur durch den Wort
 * K3-4 behoben: Antwort nennt, was nicht geprüft ist.
 * K4-1, K4-2, K4-3, K4-5, K4-6 behoben (Lesart Kärnten lit b, richtiger Satzname, Begriffe, Alter in der Frage, Beispiele 13/14).
 * K4-4 nicht geändert: § 30 lit a bleibt Lesart, im Kopf gekennzeichnet; der Begriff „Unmündige“ trägt die Grenze bei § 27 Abs 2 (Hinweis nicht ergänzt).
+
+## Nachtrag: Endprüfung vor dem PR
+
+Bei der Endprüfung (Text der fünf Gesetze erneut gelesen) wurden diese Punkte geändert, die die Erledigung oben nur in der Prosa
+behandelt hatte:
+
+* K3-1 (Vbg): Die Ausnahme des § 12 Abs 2 Satz 2 ist jetzt Eingabe (`behinderungMitBegleitung`); die Funktion heißt
+  `VbgFischG.erlaubnisAbs2Erfuellt` (`true` heißt: § 12 Abs 2 steht nicht entgegen), Satz `VbgFischG.erlaubnisAbs2Erfuellt_behinderung`.
+* K3-2 (Sbg, Tir): Die Funktionen heißen `SbgFischG.jahresKarteVoraussetzungen` und `TirFischG.tirolKarteVoraussetzungen` und
+  liefern eine `Wertung`: § 16 Abs 3 lit c Sbg („nach ihrem bisherigen Verhalten eine ordnungsgemäße Ausübung des Fischfanges
+  gewährleisten“) und das Ergebnis von § 18 Abs 1 Tir (Bemessung der Dauer, Ausnahme bei Unverhältnismäßigkeit) sind Wertungen,
+  keine `Bool`-Tatsachen. Feststehend schlägt offen: Fehlt das Alter, ist das Ergebnis `nein`, auch bei offener Wertung.
+  Der Satz-Docstring „wird die Karte ausgestellt“ (Tirol) ist entfallen.
+* K3-3 (Sbg): Der Ausgang `nichtErlaubt` heißt jetzt `keinModellierterGrund` (Z 2 und Z 3 nicht geprüft). Der Ausgang
+  `begleitet` sagt, dass Abs 3 nur von der Fischerkarte befreit; ob die Erlaubnis des Bewirtschafters nötig bleibt (§ 15 Abs 2),
+  prüft das Modell nicht.
+* K4-1 (Ktn): Lesart-Absatz neu (offen ist nur die Obergrenze von § 27 lit b). Der Kopf sagte, unter 7 regle das Gesetz nichts;
+  tatsächlich gilt dort § 25 Abs 1, und § 27 lit a und § 30 Abs 1 schließen unter 10 beide Karten aus. Die Funktion gibt dort
+  weiter `none` zurück, der Text sagt jetzt, warum. § 25 Abs 2b ist im Docstring als nicht modelliert genannt.
+* K4-4 (Wr): Hinweis auf den Begriff ‚Unmündige‘ (§ 21 Abs 2 ABGB) ergänzt.
+* Alle fünf Dateiköpfe nennen jetzt die Dokumentnummern der zitierten Paragraphen.

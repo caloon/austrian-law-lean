@@ -3,6 +3,7 @@ import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.WrFischG.Fischkarte
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Fragen: Fischen in fünf Bundesländern
@@ -13,6 +14,8 @@ modelliert. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.FischereiLaender
+
+open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Kärnten -/
 
@@ -39,18 +42,21 @@ theorem frage_kaernten_acht_begleitet :
 open AustrianLawLean.SbgFischG in
 /-- **Frage:** Mein Enkel ist 13 Jahre alt, hat keine Fischerkarte und fischt in Salzburg mit mir als volljähriger
 Fischereiausübungsberechtigter an seiner Seite. Ist das erlaubt? **Antwort:** Ja, nach § 15 Abs 3 Z 1 bis zum
-vollendeten 15. Lebensjahr, wenn er begleitet ist. -/
+vollendeten 15. Lebensjahr ohne Fischerkarte, wenn er begleitet ist. Ob er daneben die Erlaubnis des
+Bewirtschafters braucht (§ 15 Abs 2), prüft das Modell nicht. -/
 theorem frage_salzburg_dreizehn_begleitet :
     fischenSbg 13 true false = .begleitet := by
   decide
 
 open AustrianLawLean.SbgFischG in
 /-- **Frage:** Ich bin 14 Jahre alt, habe keine Fischerkarte und fische in Salzburg allein. Ist das erlaubt?
-**Antwort:** Nein. Ohne Karte ist das Fischen nach § 15 Abs 1 nur erlaubt, wenn ein Begleitfall nach § 15 Abs 3 Z 1
-vorliegt (bis zum vollendeten 15. Lebensjahr und begleitet); allein fischt er nicht. Auch die Ausnahmen Z 2 (Behinderung) und Z 3 (Unterricht) setzen die Anwesenheit eines
-Fischereiausübungsberechtigten voraus, sind aber nicht modelliert. -/
+**Antwort:** Nein. Ohne Fischerkarte gestattet § 15 Abs 3 das Fischen in drei Fällen (Abs 5, die Elektrobefischung bei
+behördlich angeordneten Fischbestandsuntersuchungen und Maßnahmenprogrammen, betrifft dieses Beispiel nicht). Z 1 (bis zum vollendeten 15. Lebensjahr) verlangt Begleitung, Z 2 (Behinderung) Begleitung und Z 3 (Unterricht) einen anwesenden Ausbildner, jeweils
+durch einen entscheidungsfähigen volljährigen Fischereiausübungsberechtigten; allein trifft keiner dieser Fälle zu. Das Modell
+bildet nur Z 1 ab und antwortet „kein modellierter Grund“; dass auch Z 2 und Z 3 ausscheiden, folgt aus ihrem Wortlaut, nicht aus
+dem Satz. -/
 theorem frage_salzburg_vierzehn_allein :
-    fischenSbg 14 false false = .nichtErlaubt := by
+    fischenSbg 14 false false = .keinModellierterGrund := by
   decide
 
 /-! ## Tirol -/
@@ -59,15 +65,18 @@ open AustrianLawLean.TirFischG in
 /-- **Frage:** Ich bin 13 Jahre alt und möchte in Tirol eine Fischerkarte haben, auch mit Prüfung. Bekomme ich sie?
 **Antwort:** Nein. Nach § 16 Abs 2 gibt es die Tiroler Fischerkarte erst ab vollendetem 14. Lebensjahr. -/
 theorem frage_tirol_dreizehn_keine_karte :
-    tirolKarteAusstellbar 13 true false = false := by
+    tirolKarteVoraussetzungen 13 true .nein = .nein := by
   decide
 
 open AustrianLawLean.TirFischG in
 /-- **Frage:** Ich habe mein 14. Lebensjahr vollendet und die fachliche Eignung durch eine Prüfung nachgewiesen.
-Bekomme ich die Tiroler Fischerkarte? **Antwort:** Ja, die Voraussetzungen von § 16 Abs 2 sind erfüllt und kein Versagungsgrund
-nach § 18 Abs 1 liegt vor (das Modell setzt keinen an); Zuständigkeit, Antrag und Vorlage des Nachweises (§ 16 Abs 1, 3) sind nicht geprüft. -/
+Bekomme ich die Tiroler Fischerkarte? **Antwort:** Die Voraussetzungen von § 16 Abs 2 sind erfüllt. Ob ich die Karte bekomme,
+hängt dann noch an § 18 Abs 1: Verlangt er keine Versagung (Annahme der Frage: keiner der Gründe lit a bis e trifft zu), liegen
+die geprüften Voraussetzungen vor (`ja`); ist das nicht geklärt, bleibt das Ergebnis offen. Zuständigkeit, Antrag und Vorlage des
+Nachweises (§ 16 Abs 1, 3) sind nicht geprüft. -/
 theorem frage_tirol_vierzehn_mit_eignung :
-    tirolKarteAusstellbar 14 true false = true := by
+    tirolKarteVoraussetzungen 14 true .nein = .ja ∧
+    tirolKarteVoraussetzungen 14 true .offen = .offen := by
   decide
 
 /-! ## Vorarlberg -/
@@ -75,9 +84,11 @@ theorem frage_tirol_vierzehn_mit_eignung :
 open AustrianLawLean.VbgFischG in
 /-- **Frage:** Ich möchte in Vorarlberg für drei Wochen eine Fischereierlaubnis bekommen, habe aber keinen
 Fischerausweis (ich bin nicht behindert). Ist das möglich? **Antwort:** Nein. Eine Erlaubnis für länger als zwei Wochen verlangt nach
-§ 12 Abs 2 Satz 1 den Fischerausweis (§ 14); die Ausnahme für Personen mit Behinderung (Satz 2) ist nicht modelliert. -/
+§ 12 Abs 2 Satz 1 den Fischerausweis (§ 14). Die Ausnahme des Satzes 2 gilt nur für Personen mit Behinderung, die dann nur in
+Begleitung einer fachlich geeigneten Person fischen dürfen. -/
 theorem frage_vorarlberg_drei_wochen_ohne_ausweis :
-    erlaubnisZulaessig 30 true false = false := by
+    erlaubnisAbs2Erfuellt 30 true false false = false ∧
+    erlaubnisAbs2Erfuellt 30 true false true = true := by
   decide
 
 open AustrianLawLean.VbgFischG in
@@ -85,7 +96,7 @@ open AustrianLawLean.VbgFischG in
 **Antwort:** Ja, nach § 12 Abs 2 Satz 1: eine Erlaubnis, die nicht länger als zwei Wochen gilt, verlangt
 keinen Ausweis; ab sieben Jahren (§ 12 Abs 2 Satz 3) steht auch das Alter nicht entgegen. -/
 theorem frage_vorarlberg_zwei_wochen_ohne_ausweis :
-    erlaubnisZulaessig 30 false false = true := by
+    erlaubnisAbs2Erfuellt 30 false false false = true := by
   decide
 
 /-! ## Wien -/

@@ -3,7 +3,7 @@
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026 (Abruf über den Leser, `RIS-WEB.md`), Gesetzesnummer
+Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 25 (`LKT40011424`), § 26 (`LKT40016969`), § 27 (`LKT40001754`), § 30 (`LKT40016972`), § 34 (`LKT40001761`); Gesetzesnummer
 20000023, „Gesetz vom 12. Juli 2000, betreffend die Fischerei im Land Kärnten (Kärntner Fischereigesetz-K-FG)“,
 LGBl Nr 62/2000. Letzte Änderung in der Liste: LGBl Nr 47/2025.
 
@@ -32,18 +32,23 @@ Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2
 ## Befunde
 
 * **Unter 10 keine Karte (`kartePruefung_unter_zehn`):** Ein Kind unter 10 Jahren bekommt nach § 27 lit a keine
-  Jahresfischerkarte, auch mit Zustimmung der Eltern. Die Gastkarte (§ 30) ist hier nicht modelliert.
+  Jahresfischerkarte, auch mit Zustimmung der Eltern. Eine Fischergastkarte darf nach § 30 Abs 1 ebenfalls nur
+  weitergegeben werden, wenn kein Verweigerungsgrund nach § 27 lit a oder lit b vorliegt (die Gastkarte ist nicht modelliert).
 * **Zehn bis dreizehn nur mit Zustimmung (`kartePruefung_zehn_bis_13_ohne_zustimmung`, `kartePruefung_zehn_bis_13_mit_zustimmung`):**
   § 27 lit b verweigert nur den Antrag *ohne* Zustimmung; mit Zustimmung greift die Verweigerung nicht. Das Modell
   prüft nur die Altersgrenze und die Zustimmung; die übrigen Voraussetzungen der Ausstellung (§ 26) sind nicht geprüft.
 * **Aufsichtsfischen (`aufsichtsFischenZulaessig`):** Ab 7 Jahren fischt ein Kind mit Aufsicht ohne eigene Karte
-  (§ 25 Abs 2: die Aufsichtsperson muss voll handlungsfähig sein sowie Karte und Erlaubnisschein haben), ab 10 nur mit eigener Karte (§ 25 Abs 2a: die
-  Aufsichtsperson muss nur voll handlungsfähig sein). Unter 7 regelt das Gesetz nichts (`none`); ab 14 greift
-  § 25 Abs 1 (eigene Karte), das Modell gibt dafür `none` zurück.
-  **Lesart:** Das Gesetz sagt „bis zum vollendeten 10. Lebensjahr“ nicht ausdrücklich; die Altersgrenzen 7, 10, 14
-  werden als `alter < X` gelesen, wie bei § 27 lit a. Offen ist vor allem die Obergrenze von § 27 lit b („bis zum
-  vollendeten 14. Lebensjahr“): Das Modell verweigert ab 14 nicht mehr (`kartePruefung 14 false = .nichtVerweigert`); bei
-  einer Lesart „bis zum 15. Geburtstag“ wäre ein 14-Jähriger ohne Zustimmung zu verweigern.
+  (§ 25 Abs 2: die Aufsichtsperson muss voll handlungsfähig sein sowie Karte und Erlaubnisschein haben), ab 10 nur mit eigener
+  Karte (§ 25 Abs 2a: die Aufsichtsperson muss nur voll handlungsfähig sein). Unter 7 und ab 14 bildet die Funktion keine
+  dieser Ausnahmen ab und gibt `none` zurück (`aufsichtsFischenZulaessig_unter_sieben`). Dort gilt § 25 Abs 1 (gültige
+  Jahresfischerkarte oder Fischergastkarte); unter 10 schließen § 27 lit a und § 30 Abs 1 beide Karten aus. Die Begleitung
+  von Personen mit Behinderung ohne Karte (§ 25 Abs 2b) ist nicht modelliert; für sie kann `some false` zu streng sein.
+
+**Lesart:** § 25 Abs 2 und 2a und § 27 lit a nennen die Altersgrenzen eindeutig („vollendet“, „noch nicht vollendet“).
+Offen ist nur die Obergrenze von § 27 lit b („bis zum vollendeten 14. Lebensjahr“): Das Modell liest sie wie § 25 Abs 2a als
+`alter < 14` und verweigert ab 14 nach lit b nicht mehr (`kartePruefung_ab_vierzehn`; Beispiel: 13 ohne Zustimmung
+verweigert, 14 ohne Zustimmung nicht). Bei der Lesart ‚bis zum 15. Geburtstag‘ wäre ein Vierzehnjähriger ohne Zustimmung zu
+verweigern.
 
 ## Nicht modelliert
 
@@ -55,11 +60,11 @@ Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2
 
 namespace AustrianLawLean.KtnFischG
 
-/-- Ergebnis der Prüfung nach § 27 lit a und b: die Ausstellung ist zu verweigern oder nicht (aus diesem Paragraphen). -/
+/-- Ergebnis der Prüfung nach § 27 lit a und b: die Ausstellung ist nach diesen beiden Ziffern zu verweigern oder nicht. -/
 inductive KarteAusstellung where
   /-- § 27 lit a oder lit b verweigert die Ausstellung. -/
   | verweigert
-  /-- § 27 verweigert nicht; die übrigen Voraussetzungen (§ 26) sind nicht geprüft. -/
+  /-- § 27 lit a und b verweigern nicht; lit c und d und die Voraussetzungen des § 26 sind nicht geprüft. -/
   | nichtVerweigert
   deriving DecidableEq, Repr
 
@@ -104,8 +109,9 @@ example : kartePruefung 14 false = .nichtVerweigert := by decide
 
 /-- Aufsichtsfischen nach § 25 Abs 2 (7 bis unter 10, ohne eigene Karte) und Abs 2a (10 bis unter 14, mit eigener Karte).
 `erlaubnisschein`, `aufsichtsperson` (Karte und Erlaubnisschein, nur Abs 2), `aufsichtHandlungsfaehig` (voll
-handlungsfähig, Abs 2 und Abs 2a) und `eigeneKarte` sind Tatsachen ohne Voreinstellung. `none` heißt: das Gesetz regelt
-diese Lage nicht (unter 7) oder nicht in diesem Paragraphen (ab 14). -/
+handlungsfähig, Abs 2 und Abs 2a) und `eigeneKarte` (Jahresfischerkarte oder Fischergastkarte) sind Tatsachen ohne
+Voreinstellung. `none` heißt: keine der Ausnahmen nach Abs 2 und 2a betrifft dieses Alter; es gilt Abs 1, den die Funktion nicht
+abbildet. § 25 Abs 2b (Personen mit Behinderung) ist nicht modelliert. -/
 def aufsichtsFischenZulaessig (alter : Nat) (erlaubnisschein aufsichtsperson aufsichtHandlungsfaehig eigeneKarte : Bool) :
     Option Bool :=
   if alter < 7 then none
@@ -127,7 +133,7 @@ theorem aufsichtsFischenZulaessig_zehn_bis_13 (alter : Nat) (e a ha k : Bool) (h
   have h4 : ¬ alter < 10 := by omega
   simp [aufsichtsFischenZulaessig, h3, h4, h2]
 
-/-- Unter 7 regelt das Gesetz nichts; das Modell gibt `none` zurück. -/
+/-- Unter 7 greift weder Abs 2 noch Abs 2a; die Funktion gibt `none` zurück (es gilt Abs 1). -/
 theorem aufsichtsFischenZulaessig_unter_sieben (alter : Nat) (e a ha k : Bool) (h : alter < 7) :
     aufsichtsFischenZulaessig alter e a ha k = none := by
   simp [aufsichtsFischenZulaessig, h]

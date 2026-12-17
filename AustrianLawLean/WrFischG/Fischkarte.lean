@@ -3,7 +3,7 @@
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026 (Abruf über den Leser, `RIS-WEB.md`), Gesetzesnummer
+Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 27 (`LWI40015034`), § 27a (`LWI40012565`), § 28a (`LWI40016219`), § 28b (`LWI40009797`), § 30 (`LWI40015037`), § 45 (`LWI40013523`); Gesetzesnummer
 20000446, „Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)“, LGBl Nr 1/1948.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
@@ -33,7 +33,8 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischer
 * **Unmündige 6 bis unter 14 mit Aufsicht (`unmuendigFischenGestattet`):** Nach § 27 Abs 2 kann ein
   Fischereiausübungsberechtigter (§ 27 Abs 1: Eigentümer, Pächter oder Bewirtschafter) das Fischen in dieser
   Altersspanne gestatten, und zwar unter Aufsicht einer volljährigen, zur Fischerei berechtigten Person. Ein bloßer
-  Lizenznehmer kann nach dem Wortlaut nicht gestatten. Die Obergrenze trägt dieselbe Lesart wie oben.
+  Lizenznehmer kann nach dem Wortlaut nicht gestatten. Die Obergrenze `alter < 14` trägt hier schon der Begriff ‚Unmündige‘
+  (wer das vierzehnte Lebensjahr noch nicht vollendet hat, § 21 Abs 2 ABGB).
 * **Nicht modelliert:** Befreiung von der Fischerkartenpflicht für Menschen mit Behinderung (§ 27a Abs 1), Fischerprüfung
   (§ 28b) und Schonzeiten (§ 45).
 -/
@@ -49,7 +50,8 @@ gestattet; `aufsicht` (Tatsache): volljährige, zur Fischerei berechtigte Aufsic
 def unmuendigFischenGestattet (alter : Nat) (gestattet aufsicht : Bool) : Bool :=
   decide (6 ≤ alter) && decide (alter < 14) && gestattet && aufsicht
 
-/-- § 30 lit a: bis zum vollendeten 14. Lebensjahr wird keine Fischerkarte ausgestellt (Lesart, siehe Dateikopf). -/
+/-- § 30 lit a: bis zum vollendeten 14. Lebensjahr wird keine Fischerkarte ausgestellt (Lesart, siehe Dateikopf). `false`
+heißt nur, dass lit a nicht greift; lit b und c und der Nachweis der Eignung (§ 28a) sind nicht geprüft. -/
 def karteVerweigert (alter : Nat) : Bool :=
   decide (alter < 14)
 
