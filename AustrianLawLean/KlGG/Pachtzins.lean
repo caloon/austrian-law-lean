@@ -37,17 +37,17 @@ verjährt in jedem Fall innerhalb von drei Jahren, gerechnet vom Zeitpunkt der L
 
 Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer). Gelesen im Wortlaut:
 
-* **RS0119536** (OGH 5 Ob 75/04x, 3 Ob 62/05x): Im Verfahren nach § 11 Abs 4 KlGG muss „in berichtigender Auslegung die zu
-  prüfende ‚Angemessenheit‘ stets als ‚Zulässigkeit‘ verstanden werden“. Das Modell prüft deshalb nur, ob der verlangte
+* **RS0119536** (OGH 5 Ob 75/04x, 3 Ob 62/05x): Im Verfahren nach § 11 Abs 4 KlGG muss »in berichtigender Auslegung die zu
+  prüfende ‚Angemessenheit‘ stets als ‚Zulässigkeit‘ verstanden werden«. Das Modell prüft deshalb nur, ob der verlangte
   Betrag den gesetzlichen Höchstanteil übersteigt (`betragZulaessig`), nicht, ob er „angemessen“ ist; ebenso nicht die
-  Angemessenheit der Vertragsgestaltung zwischen Eigentümer und Generalpächter („In einem Verfahren zwischen Unterpächter und
+  Angemessenheit der Vertragsgestaltung zwischen Eigentümer und Generalpächter (»In einem Verfahren zwischen Unterpächter und
   Generalpächter kann nicht die Angemessenheit der Vertragsgestaltung zwischen den Parteien des Generalpachtvertrages geprüft
-  werden.“).
-* **RS0102762** (OGH 3 Ob 2090/96s): § 27 MRG ist auf Ablösen nach § 11 Abs 5 KlGG „jedenfalls
+  werden.«).
+* **RS0102762** (OGH 3 Ob 2090/96s): § 27 MRG ist auf Ablösen nach § 11 Abs 5 KlGG »jedenfalls
   dann nicht anzuwenden, wenn es sich bei dem auf dem Areal errichteten Gebäude nicht um die einzige Wohnmöglichkeit des
-  Unterpächters handelt“. Nicht modelliert.
-* **RS0143712** (OGH 5 Ob 126/25b, ECLI:AT:OGH0002:2026:RS0143712): Die Änderung des Pachtzinses nach § 5 Abs 2 KlGG setzt „eine
-  wesentliche Änderung der Sachlage gegenüber dem Zeitpunkt des Vertragsabschlusses“ voraus. Nicht modelliert (Wertung).
+  Unterpächters handelt«. Nicht modelliert.
+* **RS0143712** (OGH 5 Ob 126/25b, ECLI:AT:OGH0002:2026:RS0143712): Die Änderung des Pachtzinses nach § 5 Abs 2 KlGG setzt »eine
+  wesentliche Änderung der Sachlage gegenüber dem Zeitpunkt des Vertragsabschlusses« voraus. Nicht modelliert (Wertung).
 
 ## Befunde
 

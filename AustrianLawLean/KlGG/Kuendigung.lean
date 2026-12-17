@@ -58,16 +58,16 @@ Dienstverhältnis zwischen dem 1. April und dem 30. November eines Kalenderjahre
 
 Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Gelesen im Wortlaut:
 
-* **RS0075143** (OGH 7 Ob 562/95, zu § 12 Abs 1 und § 18): Die Kündigungstermine „dienen dem
+* **RS0075143** (OGH 7 Ob 562/95, zu § 12 Abs 1 und § 18): Die Kündigungstermine »dienen dem
   Zweck, die Beendigung des Bestandverhältnisses nur zu den im Gesetz vorgesehenen Terminen zu ermöglichen, sodaß die
   Aufkündigung des Bestandverhältnissen zu anderen Terminen schlechthin ausgeschlossen ist, selbst wenn für den Aufgekündigten
-  ein günstigerer Kündigungstermin gewählt wird.“ Das Modell folgt dem: `unterpachtKuendigungZulaessig` kennt nur die zwei
+  ein günstigerer Kündigungstermin gewählt wird.« Das Modell folgt dem: `unterpachtKuendigungZulaessig` kennt nur die zwei
   Termine, auch wenn der gewählte Termin später läge (`spaeterer_termin_hilft_nicht`).
 * **RS0075141** (OGH 7 Ob 562/95 u. a.): Bei der Fiktion des § 2 gelten die Kündigungsbeschränkungen auch für die erforderliche
-  gerichtliche Kündigung des Bestandgebers: „nur bei Vorliegen wichtiger Kündigungsgründe“ (siehe `KlGG/Begriff.lean`).
-* **RS0132944** (OGH 8 Ob 87/19f, 7 Ob 104/19y, ECLI:AT:OGH0002:2019:RS0132944): „Bei Vereinigung der Stellung des Eigentümers
+  gerichtliche Kündigung des Bestandgebers: »nur bei Vorliegen wichtiger Kündigungsgründe« (siehe `KlGG/Begriff.lean`).
+* **RS0132944** (OGH 8 Ob 87/19f, 7 Ob 104/19y, ECLI:AT:OGH0002:2019:RS0132944): »Bei Vereinigung der Stellung des Eigentümers
   und des Generalpächters ist der Kündigungsgrund des § 6 Abs 2 lit b KlGG auch als wichtiger Grund iSd § 12 Abs 2 KlGG
-  anzusehen.“ Nicht modelliert (Wertung von „wichtiger Grund“).
+  anzusehen.« Nicht modelliert (Wertung von „wichtiger Grund“).
 
 ## Befunde
 

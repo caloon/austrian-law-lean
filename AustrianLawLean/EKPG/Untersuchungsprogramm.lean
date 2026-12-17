@@ -74,14 +74,14 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `ris.py judikatur "KBGG §7"` (5 Rechtss�
 und § 7 KBGG; sie sind **Quelle, nicht Beleg für die neue Verordnung** (die EKPUV hat dieselbe Verweisung auf § 7 Abs 3 Z 1
 KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist eine Anwendung).
 
-* **OGH RS0130213** (u. a. 10ObS45/15p; `ECLI:AT:OGH0002:2015:RS0130213`): „Die Frage, ob der das Kinderbetreuungsgeld
+* **OGH RS0130213** (u. a. 10ObS45/15p; `ECLI:AT:OGH0002:2015:RS0130213`): »Die Frage, ob der das Kinderbetreuungsgeld
   beziehende Elternteil das Überschreiten der verordneten Untersuchungstermine zu vertreten hat, hängt von den Umständen
   des Einzelfalls ab (hier: allgemeines Ansteckungsrisiko bei einer Grippewelle im Warteraum eines Kinderfacharztes nicht
-  ausreichend).“ Deshalb ist „nicht zu vertreten“ im Modell eine **Wertung** (Eingabe, Voreinstellung offen), nie eine
+  ausreichend).« Deshalb ist „nicht zu vertreten“ im Modell eine **Wertung** (Eingabe, Voreinstellung offen), nie eine
   Tatsache.
-* **OGH RS0133739** (10ObS58/21h; `ECLI:AT:OGH0002:2021:RS0133739`): „Die außerhalb der Zurechnungssphäre der Eltern
+* **OGH RS0133739** (10ObS58/21h; `ECLI:AT:OGH0002:2021:RS0133739`): »Die außerhalb der Zurechnungssphäre der Eltern
   liegenden Hinderungsgründe gemäß § 7 Abs 3 Z 1 KBGG müssen innerhalb der in § 7 Abs 2 KBGG angeführten Nachweisfrist
-  zum Tragen kommen.“ Die Nachweisfristen des § 7 Abs 2 KBGG sind hier nicht modelliert (siehe unten).
+  zum Tragen kommen.« Die Nachweisfristen des § 7 Abs 2 KBGG sind hier nicht modelliert (siehe unten).
 * **OGH RS0134872** (10ObS31/24t; `ECLI:AT:OGH0002:2024:RS0134872`) und **RS0133136** (10ObS136/19a, Vergleichbarkeit von
   Untersuchungssystemen anderer Mitgliedstaaten): nicht modelliert.
 

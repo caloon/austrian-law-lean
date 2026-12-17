@@ -34,13 +34,13 @@ nicht gestattet.“
 Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“, „KlGG §11“; die Schreibweise „Kleingartengesetz“ ergab 0
 Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
 
-* **RS0075141** (OGH 7 Ob 562/95 u. a.): „Gilt ein Pachtvertrag gemäß § 2 KlGG als auf 10
+* **RS0075141** (OGH 7 Ob 562/95 u. a.): »Gilt ein Pachtvertrag gemäß § 2 KlGG als auf 10
   Jahre abgeschlossen, so liegt ein Vertrag mit bedingtem Endtermin vor, der zur Auflösung zum vorgesehenen Zeitpunkt einer
-  vorausgehenden Kündigung bedarf.“ Das geht über den Gesetzestext hinaus (der Vertrag endet nicht von selbst); das Modell
+  vorausgehenden Kündigung bedarf.« Das geht über den Gesetzestext hinaus (der Vertrag endet nicht von selbst); das Modell
   zeigt es als `Pachtdauer.endetVonSelbst` (Satz `zehnJahresFiktion_endet_nicht_von_selbst`).
-* **RS0130823** (OGH 4 Ob 105/16v, ECLI:AT:OGH0002:2016:RS0130823, zu §§ 6, 7, 12): „Auch das KlGG ermöglicht befristete Bestandverträge mit unbedingtem Endtermin.“
-* **RS0116787** (OGH 8 Ob 240/01d): Der Pächter muss nach Vertragsschluss „zumindest eine
-  Pachtdauer von 10 Jahren“ haben, „darüberhinaus jedoch“ besteht Vertragsfreiheit. Das Modell setzt nur die Untergrenze
+* **RS0130823** (OGH 4 Ob 105/16v, ECLI:AT:OGH0002:2016:RS0130823, zu §§ 6, 7, 12): »Auch das KlGG ermöglicht befristete Bestandverträge mit unbedingtem Endtermin.«
+* **RS0116787** (OGH 8 Ob 240/01d): Der Pächter muss nach Vertragsschluss »zumindest eine
+  Pachtdauer von 10 Jahren« haben, »darüberhinaus jedoch« besteht Vertragsfreiheit. Das Modell setzt nur die Untergrenze
   (`geltendeDauerMonate`); die längere Vereinbarung bleibt, wie sie ist (`geltendeDauer_laenger_bleibt`).
 
 ## Befunde
@@ -232,7 +232,7 @@ theorem geltendeDauer_mindestens_zehn_jahre (m : Nat) :
   refine ⟨if m < 120 then 120 else m, rfl, ?_⟩
   by_cases h : m < 120 <;> simp [h] <;> omega
 
-/-- § 2 Satz 2 und RS0116787: Eine Vereinbarung von mindestens zehn Jahren bleibt, wie sie ist („darüberhinaus jedoch“
+/-- § 2 Satz 2 und RS0116787: Eine Vereinbarung von mindestens zehn Jahren bleibt, wie sie ist (»darüberhinaus jedoch«
     Vertragsfreiheit). -/
 theorem geltendeDauer_laenger_bleibt (m : Nat) (h : 120 ≤ m) : geltendeDauerMonate (.bestimmt m) = some m := by
   simp [geltendeDauerMonate, Nat.not_lt.mpr h]
@@ -245,7 +245,7 @@ theorem geltendeDauer_grenze :
   decide
 
 /-- **Rechtsprechungssatz zu § 2 (RS0075141):** Ein Vertrag, der nach § 2 als auf zehn Jahre geschlossen gilt, endet nicht
-    von selbst, sondern braucht eine Kündigung („Vertrag mit bedingtem Endtermin“). `endetVonSelbst` ist hier die
+    von selbst, sondern braucht eine Kündigung (»Vertrag mit bedingtem Endtermin«). `endetVonSelbst` ist hier die
     Voraussetzung dafür, dass die Dauer vereinbart und nicht fingiert war: Ein Vertrag mit vereinbarten mindestens 120 Monaten
     ist ein Vertrag mit unbedingtem Endtermin nur, wenn die Parteien das ausdrücklich so wollen (RS0130823: das KlGG
     ermöglicht befristete Bestandverträge mit unbedingtem Endtermin). Das Modell bildet die Aussage der Fiktion ab:
