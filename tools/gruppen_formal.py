@@ -2365,6 +2365,395 @@ def vfgh_lean(q: Quelle, offen: list[str]) -> str:
     return "".join(z)
 
 
+# --- Gruppe 7: Section-Control-Messstreckenverordnungen -------------------------------------------------------------------------
+#
+# Eine Instanz ist eine Verordnung des Verkehrsministeriums, die eine Messstrecke für die abschnittsbezogene Geschwindigkeitsüberwachung
+# („Section Control“) festlegt (§ 98a Abs 1 StVO 1960; zwei ältere Verordnungen stützen sich auf § 100 Abs 5b StVO 1960). Was ein Muster nicht
+# sicher trifft, ist `None`: Abschnitte mit Rampen, „bzw.“ oder Anmerkungen des RIS werden nicht zerlegt (`sc_abschnitte`), nie geraten.
+
+SC_PRAEFIX = re.compile(r"^(?:\d\.\s*)?Section Control-?\s?Messstreckenverordnung\s*")      # auch „2. Section Control-Messstreckenverordnung …“ (BGBl. II Nr. 278/2022)
+SC_STRASSE = re.compile(r"(?<![\w.])(?P<a>[AS]) ?(?P<n>\d{1,3})(?![\w])")
+SC_STRASSE_TEXT = re.compile(r"(?:\bder|\bauf der|\bim Zuge der) (?P<a>[AS]) ?(?P<n>\d{1,3})(?![\w])")
+SC_KM = r"(?P<{n}>\d{{1,3}}(?:,\d{{1,3}})?)"
+SC_KOMPLEX = re.compile(r"Rampe|bzw\.|Anm\.|Anschlussstelle|\bk\s+\d|(?<!Richtungsfahrbahn )(?<!Fahrtrichtung )Knotens? [A-ZÄÖÜ]")
+SC_ITEM_KM = re.compile(r"km\s*" + SC_KM.format(n="a") + r"\s+(?:und|bis)\s+(?:km\s*)?" + SC_KM.format(n="b"))
+_SC_NAME = r"[A-ZÄÖÜ][\wäöüß.-]*(?: [A-ZÄÖÜ][\wäöüß.-]*)*"
+SC_FAHRBAHN = re.compile(r"Richtungsfahrbahn (?P<n>" + _SC_NAME + ")")
+SC_FAHRTRICHTUNG = re.compile(r"Fahrtrichtung (?P<n>" + _SC_NAME + ")")
+SC_BEIDE = re.compile(r"auf beiden Richtungsfahrbahnen|in beiden Fahrtrichtungen|für beide Fahrtrichtungen|für beide Richtungsfahrbahnen")
+SC_LAENGE = re.compile(r"Länge\s+(?:von\s+)?(?:höchstens\s+|rund\s+|etwa\s+)?(?P<z>\d{1,3}(?:[.,]\d{1,3})?)\s*(?P<e>km|m)\b")
+SC_INGRESS = re.compile(r"(?:Aufgrund|Auf Grund)\s+(?:des\s+)?§\s*(?P<p>\d+[a-z]?)\s+Abs\.\s*(?P<a>\d+[a-z]?)\s+StVO\s+1960(?P<r>[^:]{0,200}?)\s*wird verordnet")
+SC_BGBL = re.compile(r"BGBl\. (?:(I{1,3}) )?Nr\. (\d+)/(\d{4})")
+SC_DATUM_WORT = re.compile(rf"(?P<t>\d{{1,2}})\.\s*(?P<m>{_NO_MONATE_RE})\s+(?P<j>(?:19|20)\d{{2}})")
+SC_DATUM_ZIFFERN = re.compile(r"(?P<t>\d{1,2})\.(?P<m>\d{1,2})\.(?P<j>(?:19|20)\d{2})")
+SC_ORT_WORT = r"[A-ZÄÖÜ][\wäöüßÄÖÜ.-]*(?: (?:am|an|im|in|bei|der|des|ob) [A-ZÄÖÜ][\wäöüß-]*| [A-ZÄÖÜ][\wäöüß-]*)*"
+SC_BAUWERK_WEG = {"Generalerneuerung"}
+
+
+def sc_meter(km: str) -> int:
+    """Straßenkilometer „12,0“, „7“, „173,531“ in Metern (die Verordnungen schreiben ein bis drei Nachkommastellen)."""
+    ganz, _, rest = km.partition(",")
+    return int(ganz) * 1000 + int((rest + "000")[:3])
+
+
+def sc_strassen(text: str) -> list[tuple[str, int]] | None:
+    """Die Straßen, die § 1 als Straße der Messstrecke nennt („… der A 22 Donauufer Autobahn“, „… der S 3 Weinviertler Schnellstraße“): jede „der A nn“
+    (nicht „Richtungsfahrbahn A 1 West Autobahn“, das ist der Name einer Richtung). `None`, wo keine steht."""
+    aus: list[tuple[str, int]] = []
+    for m in SC_STRASSE_TEXT.finditer(text):
+        s = (m.group("a"), int(m.group("n")))
+        if s not in aus:
+            aus.append(s)
+    return aus or None
+
+
+def sc_titel_strasse(kurztitel: str) -> tuple[str, int] | None:
+    """Die Straße im Kurztitel („… Messstreckenverordnung A 9 Schartnerkogeltunnel 2023“, „… S33 Knoten St. Pölten …“); `None`, wenn er keine oder zwei
+    verschiedene nennt."""
+    t = SC_PRAEFIX.sub("", " ".join(kurztitel.split()))
+    ms = {(m.group("a"), int(m.group("n"))) for m in SC_STRASSE.finditer(t)}
+    return next(iter(ms)) if len(ms) == 1 else None
+
+
+@dataclass
+class ScAbschnitt:
+    fahrbahn: str | None              # Name der Richtungsfahrbahn („Wien“); `None`: der Wortlaut nennt keine bestimmte
+    beide: bool                       # der Wortlaut nennt beide Richtungsfahrbahnen oder beide Fahrtrichtungen
+    fahrtrichtung: str | None         # „in Fahrtrichtung Salzburg“
+    beginn: int                       # Straßenkilometer in Metern
+    ende: int
+    laenge: int | None = None         # genannte Länge in Metern (`None`: keine genannt)
+
+
+def sc_laenge(text: str) -> int | None:
+    """Eine im Wortlaut ausdrücklich genannte Länge der Messstrecke („Länge von 4,5 km“) in Metern; `None`, wo keine genannt ist (bei keiner der
+    Verordnungen im RIS der Fall)."""
+    m = SC_LAENGE.search(text)
+    if not m:
+        return None
+    z = m.group("z").replace(".", ",") if m.group("e") == "km" else m.group("z").replace(".", "")
+    return sc_meter(z) if m.group("e") == "km" else int(z.partition(",")[0])
+
+
+def sc_abschnitte(text: str) -> list[ScAbschnitt] | None:
+    """Die Abschnitte aus dem Text von § 1: entweder ein Abschnitt („der Abschnitt zwischen km a und km b …“) oder eine Aufzählung „1. … 2. …“. Jede
+    Kilometerangabe des Textes muss von genau einem Abschnitt gelesen sein; bei Rampen, „bzw.“, Anmerkungen des RIS und Schreibfehlern (`SC_KOMPLEX`)
+    oder wenn ein Teil nicht genau ein Paar „km a … km b“ hat: `None`."""
+    t = " ".join(text.split())
+    if SC_KOMPLEX.search(t):
+        return None
+    kopf, trenner, rest = t.partition("festgelegt:")
+    if trenner:
+        teile = [x.strip() for x in re.split(r"(?:(?<=\s)|^)\d\.\s+", rest) if x.strip()]
+        gemeinsam = kopf
+    else:
+        teile = [t]
+        gemeinsam = ""
+    aus: list[ScAbschnitt] = []
+    for teil in teile:
+        ms = list(SC_ITEM_KM.finditer(teil))
+        if len(ms) != 1:
+            return None
+        fb = SC_FAHRBAHN.search(teil) or SC_FAHRBAHN.search(gemeinsam)
+        ft = SC_FAHRTRICHTUNG.search(teil)
+        beide = SC_BEIDE.search(teil) is not None or (not trenner and SC_BEIDE.search(t) is not None)
+        aus.append(ScAbschnitt(fb.group("n").strip() if fb else None, beide, ft.group("n").strip() if ft else None,
+                               sc_meter(ms[0].group("a")), sc_meter(ms[0].group("b")), sc_laenge(teil)))
+    rest_t = SC_ITEM_KM.sub("", t)
+    if re.search(r"\bkm\b|\d,\d", rest_t):
+        return None                                     # eine Kilometerangabe, die kein Abschnitt gelesen hat (etwa im gemeinsamen Kopf)
+    return aus or None
+
+
+@dataclass
+class ScGrundlage:
+    paragraph: str                                     # „98a“, „100“
+    absatz: str                                        # „1“, „5b“
+    stvo: tuple[str, int, int] | None                  # die Fundstelle der StVO, wie der Eingang sie nennt („BGBl. Nr. 159/1960“)
+    fassung: tuple[str, int, int] | None               # „zuletzt geändert durch BGBl. I Nr. 52/2024“
+
+
+def sc_grundlage(kopf: str) -> ScGrundlage | None:
+    """Die Ermächtigung aus dem Eingang des Kopfs („Aufgrund § 98a Abs. 1 StVO 1960, BGBl. Nr. 159/1960, zuletzt geändert durch BGBl. I Nr. 52/2024, wird
+    verordnet“); `None`, wo der Eingang nicht in dieser Form steht."""
+    m = SC_INGRESS.search(" ".join(kopf.split()))
+    if not m:
+        return None
+    r = m.group("r")
+    fass = re.search(r"zuletzt geändert durch BGBl\. (?:(I{1,3}) )?Nr\. (\d+)/(\d{4})", r)
+    st = re.search(r"BGBl\. Nr\. (\d+)/(\d{4})", r)
+    return ScGrundlage(m.group("p"), m.group("a"), ("", int(st.group(1)), int(st.group(2))) if st else None,
+                       (fass.group(1) or "", int(fass.group(2)), int(fass.group(3))) if fass else None)
+
+
+def sc_ankuendigung(texte: list[str]) -> str | None:
+    """Wie die Verordnung die Messstrecke bekannt macht: „sind anzukündigen“ (so § 98a Abs 4 StVO) oder „sind anzuzeigen“; `None`, wo keines steht."""
+    for t in texte:
+        if re.search(r"\bsind anzukündigen\b", t):
+            return "ankuendigen"
+        if re.search(r"\bsind anzuzeigen\b", t):
+            return "anzeigen"
+    return None
+
+
+def sc_einrichtung(text: str) -> str | None:
+    """Die technische Einrichtung im ersten Satz von § 1: „bildgebenden“, „bildverarbeitenden“ technischen Einrichtung oder „automatischen
+    Geschwindigkeitsmesssystem“; `None`, wo keine genannt ist."""
+    if re.search(r"bildgebenden technischen Einrichtung", text):
+        return "bildgebend"
+    if re.search(r"bildverarbeitenden technischen Einrichtung", text):
+        return "bildverarbeitend"
+    if re.search(r"automatischen Geschwindigkeitsmesssystem", text):
+        return "messsystem"
+    return None
+
+
+def sc_datum(m: re.Match) -> str:
+    return f"{int(m.group('j')):04d}-{int(m.group('m')) if m.group('m').isdigit() else NO_MONATE[m.group('m')]:02d}-{int(m.group('t')):02d}"
+
+
+def sc_inkraft_text(texte: list[str]) -> str | None:
+    """Der Tag, den die Verordnung für ihr eigenes Inkrafttreten nennt („Diese Verordnung tritt mit 16. Oktober 2015 in Kraft“, „… mit 24.8.2017 …“);
+    `None`, wo keiner steht."""
+    for t in texte:
+        for muster in (SC_DATUM_WORT, SC_DATUM_ZIFFERN):
+            m = re.search(r"Diese Verordnung tritt mit " + muster.pattern + r"\s+in Kraft", t)
+            if m:
+                return sc_datum(m)
+    return None
+
+
+@dataclass
+class ScAusserKraft:
+    mit_ablauf: str                                    # der Tag, mit dessen Ablauf die Verordnung (oder ein Teil) außer Kraft tritt
+    teilweise: bool                                    # nur ein Teil („§ 1 Z 1 lit. a tritt mit Ablauf des 22. August 2021 außer Kraft“), nicht „Diese Verordnung“
+
+
+def sc_ausser_kraft_text(texte: list[str]) -> ScAusserKraft | None:
+    """Das Außerkrafttreten, das die Verordnung für sich selbst nennt („§ 1 Z 1 lit. a tritt mit Ablauf des 22. August 2021 außer Kraft“, „Diese
+    Verordnung tritt mit Ablauf des … außer Kraft“): ein Satz mit „tritt mit Ablauf des <Tag> außer Kraft“, in dem keine BGBl.-Fundstelle steht
+    (sonst hebt die Verordnung eine andere auf, `sc_aufhebungen`). `None`, wo keiner steht; bei mehreren der erste (die Gruppe hat nur einen Fall)."""
+    for t in texte:
+        for seg in re.split(r"(?<=aufgehoben\.)\s+|(?<=Kraft\.)\s+|;\s+|\s+(?=\(\d\)\s)", " ".join(t.split())):
+            if "BGBl." in seg:
+                continue
+            for muster in (SC_DATUM_WORT, SC_DATUM_ZIFFERN):
+                m = re.search(r"tritt mit Ablauf des " + muster.pattern + r"\s+außer Kraft", seg)
+                if m:
+                    return ScAusserKraft(sc_datum(m), "Diese Verordnung tritt mit Ablauf" not in seg)
+    return None
+
+
+@dataclass
+class ScAufhebung:
+    bgbl: tuple[str, int, int]
+    mit_ablauf: str | None                             # „tritt mit Ablauf des 23.8.2017 außer Kraft“ (Tag, nach dessen Ablauf die Wirkung endet)
+
+
+def sc_aufhebungen(texte: list[str]) -> list[ScAufhebung]:
+    """Die Verordnungen, die diese aufhebt oder außer Kraft setzt („Die Section Control-Messstreckenverordnung …, BGBl. II Nr. 59/2013, wird aufgehoben“;
+    „… BGBl. II Nr. 380/2016, tritt mit Ablauf des 23.8.2017 außer Kraft“). Die Fassung („in der Fassung … BGBl. II Nr. 429/2008“) zählt nicht als eigene."""
+    aus: list[ScAufhebung] = []
+    for t in texte:
+        for seg in re.split(r"(?<=aufgehoben\.)\s+|(?<=Kraft\.)\s+|;\s+|\s+(?=\(\d\)\s)", " ".join(t.split())):
+            if not re.search(r"aufgehoben|außer Kraft", seg):
+                continue
+            ab = None
+            for muster in (SC_DATUM_WORT, SC_DATUM_ZIFFERN):
+                m = re.search(r"mit Ablauf des " + muster.pattern + r"\s+außer Kraft", seg)
+                if m:
+                    ab = sc_datum(m)
+            fass = seg.find("in der Fassung")
+            for m in SC_BGBL.finditer(seg):
+                if m.group(1) in (None, "II") and (fass < 0 or m.start() < fass):
+                    aus.append(ScAufhebung((m.group(1) or "", int(m.group(2)), int(m.group(3))), ab))
+    return aus
+
+
+# Orte aus Titel und Text: Kurztitel und Langtitel („im Bereich Tunnel Wald-Pretallerkogel der A 9 …“), im Text die Anschlussstellen und Knoten.
+SC_JAHR = re.compile(r"\b(?:19|20)\d{2}(?:-(?:19|20)\d{2})?\b")
+SC_STRASSE_WEG = re.compile(r"(?<![\w.])[AS] ?\d{1,3}(?![\w])")
+SC_LANG_REGION = re.compile(r"(?:im Bereich|im Abschnitt|auf dem Abschnitt)\s+(?P<r>.+?)(?=\s+(?:der|im Zuge der|auf der)\s+[AS]\s?\d|\s*\(Section|$)")
+SC_TEXT_ORT = re.compile(r"(?<!Richtungsfahrbahn )(?<!Fahrtrichtung )\b(?P<a>Anschlussstelle|Knoten) (?P<n>" + _SC_NAME + r")(?=\s+(?:der|sowie|oder|und|bzw)\b|[,.]|\s*$)")
+
+
+def sc_namen_aus(phrase: str) -> list[tuple[str, str]]:
+    """Die Namen einer Ortsangabe als (Name, Art): ein Tunnel, eine Tunnelkette, ein Talübergang, eine Brücke oder Hochstraße ist ein Bauwerk (kein Ortsname),
+    „Knoten X“ ein Knoten, „Anschlussstelle X“ eine Anschlussstelle, „Nordumfahrung X“ der Ort X, sonst ein Ort. Geteilt wird an „ – “ und an einem Bindestrich
+    zwischen zwei Namen („Weibern-Haag“); nach „Tunnel“ und „Talübergang“ bleibt der Name ganz („Tunnel Wald-Pretallerkogel“)."""
+    p = " ".join(phrase.split())
+    if re.match(r"(?:Tunnel|Talübergang) ", p) and " – " not in p:
+        teile = [p]
+    else:
+        teile = [x.strip() for x in re.split(r"\s[–-]\s|(?<=[a-zäöüß])-(?=[A-ZÄÖÜ])", p) if x.strip()]
+    kette = p.startswith("Tunnelkette ")
+    aus: list[tuple[str, str]] = []
+    for t in teile:
+        t = re.sub(r"(tunnel|brücke)s$", r"\1", t)
+        m = re.match(r"(Knoten|Anschlussstelle) (.+)$", t)
+        if (kette and t is teile[0]) or re.match(r"(?:Tunnelkette|Tunnel|Talübergang) ", t) or re.search(r"(?:tunnel|brücke|Brücke|Hochstraße)$", t):
+            aus.append((t, "bauwerk"))
+        elif m:
+            aus.append((m.group(2), m.group(1).lower()))
+        elif t.startswith("Nordumfahrung "):
+            aus.append((t[len("Nordumfahrung "):], "ort"))
+        else:
+            aus.append((t, "ort"))
+    return aus
+
+
+def sc_orte(kurztitel: str, langtitel: str, p1: str) -> list[tuple[str, str, str]]:
+    """Die Ortsangaben einer Verordnung als (Name, Art, Herkunft) mit Art „ort“, „knoten“, „anschlussstelle“, „bauwerk“ und Herkunft „titel“ oder „text“:
+    aus dem Kurztitel (ohne Straße, Jahr, Phase), aus dem Langtitel („im Bereich …“) die ausführlicheren Namen („Haag am Hausruck“ für „Haag“) und fehlende,
+    und aus dem Text von § 1 die Anschlussstellen und Knoten (nicht die Richtungen: „Richtungsfahrbahn Knoten Vösendorf“ ist keine Ortsangabe)."""
+    kt = SC_PRAEFIX.sub("", " ".join(kurztitel.split()))
+    kt = SC_STRASSE_WEG.sub("", SC_JAHR.sub("", re.sub(r"Phase \d", "", kt)))
+    kt = re.sub(r"^(?:I|II)\s+|\s+(?:I|II)$", "", " ".join(kt.split()))
+    kt = " ".join(w for w in kt.split() if w not in SC_BAUWERK_WEG)
+    kurz = sc_namen_aus(kt) if kt else []
+    lang: list[tuple[str, str]] = []
+    m = SC_LANG_REGION.search(" ".join(langtitel.split()))
+    if m:
+        r = SC_STRASSE_WEG.sub("", SC_JAHR.sub("", m.group("r")))
+        r = re.sub(r"^(?:des|der|eines|einem|einer)\s+", "", r.strip())
+        r = re.sub(r"^Abschnitts?\s*", "", r)
+        r = re.sub(r"^Knotens\s+", "Knoten ", r)
+        r = re.sub(r"\s*(?:Autobahn|Schnellstraße|Nordbrücke)?\s*Phase \d$", "", r).strip()
+        if r and not re.search(r"\b(?:Autobahn|Schnellstraße)\b", r):
+            lang = sc_namen_aus(r)
+    namen: list[tuple[str, str]] = []
+    for k, art in kurz:
+        voll = [x for x in lang if x[0].startswith(k + " ") or x[0] == k]
+        namen.append(voll[0] if voll else (k, art))
+    for l, art in lang:
+        if not any(n == l or n.startswith(l + " ") or l.startswith(n + " ") for n, _ in namen):
+            namen.append((l, art))
+    aus: list[tuple[str, str, str]] = []
+    for n, art in namen:
+        if (n, art, "titel") not in aus:
+            aus.append((n, art, "titel"))
+    for tm in SC_TEXT_ORT.finditer(" ".join(p1.split())):
+        n = tm.group("n").rstrip(".")
+        if not any(a[0] == n for a in aus):
+            aus.append((n, tm.group("a").lower(), "text"))
+    return aus
+
+
+@dataclass
+class Sc:
+    gesetzesnummer: str
+    nor: str
+    nors: list[str]
+    titel: str
+    nr: int
+    jahr: int
+    ausgabe: str | None
+    inkraft: str
+    inkraft_text: str | None
+    ausser_kraft_text: ScAusserKraft | None
+    grundlage: ScGrundlage | None
+    einrichtung: str | None
+    ankuendigung: str | None
+    titel_strasse: tuple[str, int] | None
+    strassen: list[tuple[str, int]] | None
+    abschnitte: list[ScAbschnitt] | None
+    ersetzt: list[ScAufhebung]
+    orte: list[tuple[str, str, str]]
+    geaendert_durch: str | None
+
+
+def sc(q: Quelle, e: Eintrag, offen: list[str]) -> Sc:
+    felder = [doc_felder(d) for d in q.bestimmungen(e.gesetzesnummer)]
+    kopf = [f for f in felder if f["bezeichnung"] == "§ 0"]
+    if len(kopf) != 1:
+        raise ValueError(f"{e.gesetzesnummer}: erwartet genau ein § 0, gefunden {len(kopf)}")
+    k0 = kopf[0]
+    kd = kundmachung(k0["organ"])
+    if kd is None or kd[0] != "II" or k0["inkraft"] is None:
+        raise ValueError(f"{e.gesetzesnummer}: Fundstelle nicht lesbar oder nicht BGBl. II: {k0['organ']!r}")
+    _, nr, jahr = kd
+    rest = [f for f in felder if f["bezeichnung"] != "§ 0"]
+    texte = {f["bezeichnung"]: no_koerper(q.text(f["nor"]), f["bezeichnung"]) for f in rest}
+    if any(t is None for t in texte.values()):
+        raise ValueError(f"{e.gesetzesnummer}: Wortlaut nicht lesbar")
+    bodies = [texte[f["bezeichnung"]] or "" for f in rest]
+    p1 = texte.get("§ 1") or ""
+    b = q.bgbl_auth(str(nr), jahr, "II")
+    ausgabe = b["Ausgabedatum"] if b is not None and b.get("Ausgabedatum") else None
+    name = f"{e.gesetzesnummer} (BGBl. II Nr. {nr}/{jahr})"
+    if ausgabe is None:
+        offen.append(f"{name}: Tag der Ausgabe nicht im RIS (BGBl authentisch)")
+    langtitel = re.sub(r"\s+", " ", k0["titel"].split("<br/>")[0].replace("\xa0", " "))
+    strassen = sc_strassen(p1)
+    abschnitte = sc_abschnitte(p1)
+    v = Sc(e.gesetzesnummer, k0["nor"], [f["nor"] for f in rest], k0["kurztitel"], nr, jahr, ausgabe, k0["inkraft"], sc_inkraft_text(bodies), sc_ausser_kraft_text(bodies),
+           sc_grundlage(q.text(k0["nor"])), sc_einrichtung(p1), sc_ankuendigung(bodies), sc_titel_strasse(k0["kurztitel"]), strassen, abschnitte,
+           sc_aufhebungen([t for f, t in texte.items() if f != "§ 1" and t] + ([p1] if "Anm." in p1 else [])), sc_orte(k0["kurztitel"], langtitel, p1),
+           k0["aenderung"])
+    if v.geaendert_durch is not None:
+        offen.append(f"{name}: geändert durch {v.geaendert_durch}: Wortlaut und Abschnitte aus der geänderten Fassung, nicht aus der Stammfassung")
+    for feld, wert in (("Straße", v.strassen), ("Abschnitte", v.abschnitte), ("Eingang (§ 98a / § 100)", v.grundlage), ("technische Einrichtung", v.einrichtung),
+                       ("Ankündigung der Messstrecke", v.ankuendigung)):
+        if wert is None:
+            offen.append(f"{name}: {feld} nicht sicher gelesen")
+    return v
+
+
+def lean_sc_bgbl(b: tuple[str, int, int]) -> str:
+    return f"⟨BglTeil.{ {'': 'alt', 'I': 'i', 'II': 'ii'}[b[0]] }, {b[1]}, {b[2]}⟩"
+
+
+def lean_sc_strasse(s: tuple[str, int]) -> str:
+    return f"⟨.{'autobahn' if s[0] == 'A' else 'schnellstrasse'}, {s[1]}⟩"
+
+
+def lean_sc_abschnitt(a: ScAbschnitt) -> str:
+    return (f"⟨{lean_option_string(a.fahrbahn)}, {'true' if a.beide else 'false'}, {lean_option_string(a.fahrtrichtung)}, {a.beginn}, {a.ende}, "
+            f"{lean_option_nat(a.laenge)}⟩")
+
+
+def lean_sc_aufhebung(a: ScAufhebung) -> str:
+    return f"⟨{lean_sc_bgbl(a.bgbl)}, {lean_datum(a.mit_ablauf)}⟩"
+
+
+def lean_sc_ort(o: tuple[str, str, str]) -> str:
+    return f"⟨{lean_string(o[0])}, .{o[1]}, .{o[2]}⟩"
+
+
+def lean_sc_grundlage(g: ScGrundlage | None) -> str:
+    if g is None:
+        return "none"
+    return (f"some ⟨{lean_string(g.paragraph)}, {lean_string(g.absatz)}, {'none' if g.stvo is None else 'some ' + lean_sc_bgbl(g.stvo)}, "
+            f"{'none' if g.fassung is None else 'some ' + lean_sc_bgbl(g.fassung)}⟩")
+
+
+def section_control_lean(q: Quelle, offen: list[str]) -> str:
+    liste = [sc(q, e, offen) for e in eintraege("section-control")]
+    liste.sort(key=lambda v: (v.inkraft, v.gesetzesnummer))
+    z = [KOPF, "import AustrianLawLean.Gruppen.SectionControl\n\nnamespace AustrianLawLean.Gruppen.SectionControl\n\n",
+         f"/-- Alle {len(liste)} Verordnungen im RIS-Bestand der Gruppe `section-control` (Typ V, Bund, Kurztitel mit ‚Section Control-Messstreckenverordnung‘), "
+         "nach dem Inkrafttreten im RIS und der Gesetzesnummer geordnet. Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/\n"
+         "def daten : List Verordnung := [\n"]
+    for i, v in enumerate(liste):
+        z.append(f"  {{ titel := {lean_string(v.titel)}, bgbl := ⟨BglTeil.ii, {v.nr}, {v.jahr}⟩,\n"
+                 f"    gesetzesnummer := {lean_string(v.gesetzesnummer)}, nor := {lean_string(v.nor)}, "
+                 f"bestimmungen := [{', '.join(lean_string(x) for x in v.nors)}],\n"
+                 f"    ausgabe := {lean_datum(v.ausgabe)}, inkraft := {lean_datum_pflicht(v.inkraft)}, inkraftText := {lean_datum(v.inkraft_text)},\n"
+                 f"    ausserKraftText := {'none' if v.ausser_kraft_text is None else 'some ⟨' + lean_datum_pflicht(v.ausser_kraft_text.mit_ablauf) + ', ' + ('true' if v.ausser_kraft_text.teilweise else 'false') + '⟩'},\n"
+                 f"    grundlage := {lean_sc_grundlage(v.grundlage)},\n"
+                 f"    einrichtung := {'none' if v.einrichtung is None else 'some .' + v.einrichtung}, "
+                 f"ankuendigung := {'none' if v.ankuendigung is None else 'some .' + v.ankuendigung},\n"
+                 f"    titelStrasse := {'none' if v.titel_strasse is None else 'some ' + lean_sc_strasse(v.titel_strasse)}, "
+                 f"strassen := {lean_liste(v.strassen, lean_sc_strasse)},\n"
+                 f"    abschnitte := {lean_liste(v.abschnitte, lean_sc_abschnitt)},\n"
+                 f"    ersetzt := [{', '.join(lean_sc_aufhebung(a) for a in v.ersetzt)}],\n"
+                 f"    orte := [{', '.join(lean_sc_ort(o) for o in v.orte)}],\n"
+                 f"    geaendertDurch := {lean_option_string(v.geaendert_durch)} }}"
+                 f"{',' if i + 1 < len(liste) else ''}\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.SectionControl\n")
+    return "".join(z)
+
+
 GRUPPEN = {
     "bundesrechnungsabschluesse": ("AustrianLawLean/Gruppen/RechnungsabschluesseDaten.lean", rechnungsabschluesse_lean),
     "akademische-grade": ("AustrianLawLean/Gruppen/AkademischeGradeDaten.lean", grade_lean),
@@ -2372,6 +2761,7 @@ GRUPPEN = {
     "scheidemuenzen": ("AustrianLawLean/Gruppen/ScheidemuenzenDaten.lean", scheidemuenzen_lean),
     "notare": ("AustrianLawLean/Gruppen/NotarstellenDaten.lean", notarstellen_lean),
     "vfgh-kundmachungen": ("AustrianLawLean/Gruppen/VfghKundmachungenDaten.lean", vfgh_lean),
+    "section-control": ("AustrianLawLean/Gruppen/SectionControlDaten.lean", section_control_lean),
 }
 
 

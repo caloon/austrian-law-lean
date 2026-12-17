@@ -79,6 +79,26 @@ class Regel(unittest.TestCase):
         for nr in ("20011887", "20012011", "20012283"):
             self.assertIn(nr, treffer)
 
+    def test_section_control_titelregel(self) -> None:
+        """Die Titelregel der Gruppe `section-control` nimmt auch „2. Section Control-Messstreckenverordnung …“ (BGBl. II Nr. 278/2022, im RIS mit geschütztem Leerzeichen) mit,
+        nicht aber Änderungsverordnungen oder andere Rechtsarten; ohne die vorangestellte Zählung fehlt diese Verordnung (Review vom 17. 12. 2026)."""
+        regel = next(g for g in gg.laden() if g["id"] == "section-control")["regel"]
+        self.assertTrue(gg.passt(regel, eintrag("Section Control-Messstreckenverordnung Pichl")))
+        self.assertTrue(gg.passt(regel, eintrag("2.\xa0Section Control-Messstreckenverordnung A\xa04 Fischamend-Bruck 2022")))
+        self.assertTrue(gg.passt(regel, eintrag("2. Section Control-Messstreckenverordnung A 4 Fischamend-Bruck 2022")))
+        self.assertFalse(gg.passt(regel, eintrag("Änderungsverordnung Section Control-Messstreckenverordnung A 7 Urfahr-Dornach 2023")))
+        self.assertFalse(gg.passt(regel, eintrag("Section Control-Messstreckenverordnung Pichl", typ="K")))
+        self.assertFalse(gg.passt(regel, eintrag("Section Control-Messstreckenverordnung Pichl", kreis="Tirol")))
+        alt = dict(regel, titel="^Section Control-Messstreckenverordnung")            # die Regel vor dem Review
+        self.assertFalse(gg.passt(alt, eintrag("2.\xa0Section Control-Messstreckenverordnung A\xa04 Fischamend-Bruck 2022")))
+        # jeder Titel in `site/umfang.json`, der Typ V im Bund ist und diese Wörter enthält, gehört dazu (Vollständigkeit): 45 Verordnungen, darunter 20011962
+        alle = [e for e in UMFANG["gesetze"] if e["typ"] == "V" and e["kreis"] == "Bund" and "Section Control-Messstreckenverordnung" in (e["titel"] or "")]
+        self.assertTrue(all(gg.passt(regel, e) for e in alle), [e["titel"] for e in alle if not gg.passt(regel, e)])
+        zu = gg.zuordnen(UMFANG["gesetze"], gg.laden())
+        self.assertEqual(len([k for k, i in zu.items() if i == "section-control"]), len(alle))
+        self.assertEqual(len(alle), 45)
+        self.assertEqual(zu[("Bund", "20011962")], "section-control")
+
     def test_echte_gruppen_ohne_doppel(self) -> None:
         gruppen = gg.laden()
         zu = gg.zuordnen(UMFANG["gesetze"], gruppen)   # bricht bei doppelter Zuordnung ab
@@ -415,12 +435,84 @@ class Grafiken(unittest.TestCase):
         t = d["grafik"]["tafeln"][0]
         self.assertEqual(sum(e["n"] for e in t["eintraege"]) + len(t["ohne"]), d["n"])
 
-    def test_section_control_keine_karte(self) -> None:
+    def test_section_control_karte_aus_den_instanzen(self) -> None:
         d = self.daten["section-control"]
-        self.assertIsNone(d["karte"])
+        self.assertEqual((d["art"], d["spalte_art"], d["formal"]), ("section-control", "Straße", True))
         t = d["grafik"]["tafeln"][0]
         self.assertEqual(sum(e["n"] for e in t["eintraege"]), sum(1 for z in d["zeilen"] if gg.strassen_im_titel(z["titel"])))
         self.assertEqual(len(t["ohne"]), sum(1 for z in d["zeilen"] if not gg.strassen_im_titel(z["titel"])))
+        k = d["karte"]
+        for land in k["laender"]:
+            soll = sum(1 for z in d["zeilen"] if any(o["land"] == land["name"] for o in z["orte"]))
+            self.assertEqual(land["n"], soll, land["name"])
+        keys = {n["zeile"] for n in d["nicht_zugeordnet"]}
+        for i, z in enumerate(d["zeilen"]):
+            for o in z["orte"]:
+                self.assertEqual(o["land"] is None, o["gemeinde"] is None)
+                if o["land"] is None:
+                    self.assertIn(i, keys, "was sich nicht zuordnen lässt, steht unter „nicht zugeordnet“")
+        grund = {(d["zeilen"][n["zeile"]]["titel"], n["ort"]): n["grund"] for n in d["nicht_zugeordnet"]}
+        self.assertTrue(any(g.startswith("Bauwerk") for g in grund.values()), "Tunnel und Brücken sind keine Gemeinden")
+        # die mehrdeutigen Namen entscheidet die Straße oder die Nähe, sonst bleiben sie offen (nie der erste Treffer)
+        orte = {(z["nr"], o["name"]): (o["gemeinde"], o["land"]) for z in d["zeilen"] for o in z["orte"]}
+        self.assertEqual(orte[("20012302", "Gmünd")], ("Gmünd in Kärnten", "Kärnten"), "A 10 führt nicht durch Niederösterreich")
+        self.assertEqual(orte[("20012302", "Spittal/Millstätter See")], ("Spittal an der Drau", "Kärnten"))
+        self.assertEqual(orte[("20013264", "Heiligenkreuz")], ("Heiligenkreuz", "Niederösterreich"), "A 21: nicht Steiermark oder Burgenland")
+        self.assertEqual(orte[("20013264", "Mayerling")], ("Alland", "Niederösterreich"))
+        self.assertEqual(orte[("20009199", "Bruck")], ("Bruck an der Mur", "Steiermark"), "S 6 mit Oberaich")
+        self.assertEqual(orte[("20011962", "Bruck")], ("Bruck an der Leitha", "Niederösterreich"), "mit Fischamend")
+        # falsche Treffer: Urfahr (Ortschaft in Leiben, NÖ, aber die A 7 führt nur durch OÖ) und Hochstraß (Stössing, 22 km von Alland)
+        self.assertEqual(orte[("20012156", "Urfahr")], (None, None))
+        self.assertEqual(orte[("20012903", "Hochstraß")], (None, None))
+        self.assertEqual(grund[(d["zeilen"][[z["nr"] for z in d["zeilen"]].index("20012903")]["titel"], "Hochstraß")][:19], "Treffer Stössing li")
+        # die Orte stehen in den Instanzen, nicht im Titel allein: Haag am Hausruck und Ried im Innkreis
+        haag = [z for z in d["zeilen"] if z["titel"].endswith("Haag – Ried")][0]
+        self.assertEqual([(o["gemeinde"], o["land"]) for o in haag["orte"]], [("Haag am Hausruck", "Oberösterreich"), ("Ried im Innkreis", "Oberösterreich")])
+        self.assertEqual(haag["art"], "A 8")
+
+    def test_section_control_zuordnung_regeln(self) -> None:
+        geo = json.loads((gg.ROOT / "site" / "gruppen-geo.json").read_text(encoding="utf-8"))
+        orte = gg.Orte(geo)
+        def ort(name, art="ort"): return (name, art, "titel")
+        def namen(inst): return {n: (t["gemeinde"] if t else None) for n, t, _ in gg.sc_orte_zuordnen(orte, inst)}
+        # ohne Straße und ohne Nachbarn bleibt „Gmünd“ offen, mit der A 10 ist es das in Kärnten, mit der A 7 gibt es kein Gmünd im Land
+        self.assertEqual(namen({"orte": [ort("Gmünd")], "strassen": [], "laenge_km": None}), {"Gmünd": None})
+        self.assertEqual(namen({"orte": [ort("Gmünd")], "strassen": ["A 10"], "laenge_km": None}), {"Gmünd": "Gmünd in Kärnten"})
+        self.assertEqual(namen({"orte": [ort("Gmünd")], "strassen": ["A 7"], "laenge_km": None}), {"Gmünd": None})
+        # eine Straße, die in der Liste fehlt, schränkt nichts ein (A 1 und A 7 zusammen: auch nicht)
+        self.assertEqual(namen({"orte": [ort("Gmünd")], "strassen": ["A 10", "A 1"], "laenge_km": None}), {"Gmünd": None})
+        # Bauwerke werden nie zugeordnet
+        self.assertEqual(namen({"orte": [ort("Plabutschtunnel", "bauwerk")], "strassen": [], "laenge_km": None}), {"Plabutschtunnel": None})
+        # Urfahr: die Ortschaft liegt in Leiben (NÖ); auf der A 7 abgewiesen, ohne Straße (unbekannt) bleibt der Treffer
+        self.assertEqual(namen({"orte": [ort("Urfahr")], "strassen": ["A 7"], "laenge_km": 5.0}), {"Urfahr": None})
+        self.assertEqual(namen({"orte": [ort("Urfahr")], "strassen": [], "laenge_km": 5.0}), {"Urfahr": "Leiben"})
+        # Hochstraß: zu weit von Alland für eine 8,6 km lange Messstrecke, bei einer langen Strecke (30 km) möglich
+        self.assertEqual(namen({"orte": [ort("Hochstraß"), ort("Alland")], "strassen": ["A 21"], "laenge_km": 8.6}),
+                         {"Hochstraß": None, "Alland": "Alland"})
+        self.assertEqual(namen({"orte": [ort("Hochstraß"), ort("Alland")], "strassen": ["A 21"], "laenge_km": 30.0}),
+                         {"Hochstraß": "Stössing", "Alland": "Alland"})
+
+    def test_section_control_instanzen_lesen(self) -> None:
+        import tempfile
+        text = ('def daten : List Verordnung := [\n'
+                '  { titel := "T", bgbl := ⟨BglTeil.ii, 1, 2020⟩,\n    gesetzesnummer := "20000001", nor := "NOR1", bestimmungen := ["NOR2"],\n'
+                '    ausgabe := none, inkraft := ⟨2020, 1, 2⟩, inkraftText := none,\n    grundlage := none,\n'
+                '    einrichtung := none, ankuendigung := none,\n    titelStrasse := some ⟨.autobahn, 9⟩, strassen := some [⟨.autobahn, 9⟩, ⟨.schnellstrasse, 3⟩],\n'
+                '    abschnitte := some [⟨some "Wien", false, none, 5700, 14270, none⟩, ⟨none, true, some "Graz", 100, 900, none⟩],\n    ersetzt := [],\n'
+                '    orte := [⟨"Haag am Hausruck", .ort, .titel⟩, ⟨"Tunnel Selzthal", .bauwerk, .titel⟩, ⟨"Linz Zentrum", .anschlussstelle, .text⟩],\n'
+                '    geaendertDurch := none },\n'
+                '  { titel := "U", bgbl := ⟨BglTeil.ii, 2, 2020⟩,\n    gesetzesnummer := "20000002", nor := "NOR3", bestimmungen := [],\n'
+                '    ausgabe := none, inkraft := ⟨2020, 1, 2⟩, inkraftText := none,\n    grundlage := none,\n'
+                '    einrichtung := none, ankuendigung := none,\n    titelStrasse := none, strassen := none,\n'
+                '    abschnitte := none,\n    ersetzt := [],\n    orte := [],\n    geaendertDurch := none }\n]\n')
+        with tempfile.TemporaryDirectory() as t:
+            pfad = Path(t) / "D.lean"
+            pfad.write_text(text, encoding="utf-8")
+            r = gg.section_control_instanzen(pfad)
+        self.assertEqual(r["20000001"], {"laenge_km": 8.57, "orte": [("Haag am Hausruck", "ort", "titel"), ("Tunnel Selzthal", "bauwerk", "titel"), ("Linz Zentrum", "anschlussstelle", "text")],
+                                         "strassen": ["A 9", "S 3"]})
+        self.assertEqual(r["20000002"], {"laenge_km": None, "orte": [], "strassen": []})
+        self.assertEqual(gg.section_control_instanzen(Path("/nicht/vorhanden.lean")), {})
 
     def test_strassenverlauf_karte_und_balken(self) -> None:
         d = self.daten["strassenverlauf"]

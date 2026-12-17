@@ -360,6 +360,42 @@
       "dateien": [
         "AustrianLawLean/StVO/Schutzweg.lean"
       ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98a",
+      "dokumentnummer": "NOR40220070",
+      "hash": "sha256:06b22558af0076c2bae04d465485c854bc9001ec6efef2c5578e9c794edb8d46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/SectionControl.lean"
+      ],
+      "notiz": "Abs 1 (Messstrecke durch Verordnung festzulegen; Satz 4, Mitteilung an die Landespolizeidirektion, seit 25. 5. 2018) und Abs 4 (Beginn und Ende anzukündigen); geltende Fassung seit 28. 12. 2019. Die älteren Fassungen stehen als eigene Einträge (Abs 1 Sätze 1 bis 3 und Abs 4 gleich, Satz 4 erst seit 25. 5. 2018)",
+      "historisch": [
+        "NOR40202088",
+        "NOR40104586"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40261458",
+      "hash": "sha256:90f9d9f6ebe1cb2b4d0b9338df215b100ff0fe29aad6693feb353e650deb53c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/SectionControl.lean"
+      ],
+      "notiz": "geltende Fassung: Abs 5b (Organmandat) und Abs 5d (Messstrecke als Ort der Begehung); die älteren Fassungen stehen als eigene Einträge",
+      "historisch": [
+        "NOR40175093",
+        "NOR40065127"
+      ]
     }
   ],
   "judikatur": [
