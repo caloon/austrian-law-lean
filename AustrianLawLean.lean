@@ -1285,6 +1285,7 @@ import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
+import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
@@ -1626,6 +1627,7 @@ import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
@@ -1798,6 +1800,7 @@ import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
+import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
@@ -2099,6 +2102,7 @@ import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.Beendigung
@@ -2149,6 +2153,7 @@ import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchspflicht
 import AustrianLawLean.TKBG.Gruppen

@@ -1,0 +1,39 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000068",
+  "indizes": [
+    "8500 Straßen"
+  ],
+  "normen": [
+    {
+      "kurz": "LStVG. 1964",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40028092",
+      "hash": "sha256:c1ce9643823655e99d8c7ddfddee6af641c1051bf2103c515c8edf4ae3eb6bb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Bauabstand.lean"
+      ],
+      "notiz": "Verweis (Straßenarten), nicht modelliert"
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40000930",
+      "hash": "sha256:3c03fcd12d35b10da600d00101dc2bddafa20cc88469fbdbda58df8ccacf7dd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3, Abs 2"
+    }
+  ]
+}
