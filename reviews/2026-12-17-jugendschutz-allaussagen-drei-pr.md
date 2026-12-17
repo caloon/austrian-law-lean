@@ -93,3 +93,7 @@ Zweites Review des PR durch einen unabhängigen Claude-Subagenten: `reviews/2026
 Ältere Berichte (`2026-12-16-jugendschutz-laender-allaussagen.md`, dieser Bericht oben) nennen noch den alten Namen `eltern_begleitung_nie_verboten`; sie bleiben als Verlauf unverändert.
 
 **Mutation (Review, 17. 12. 2026).** `tools/mutiere.py AustrianLawLean/Jugendschutz/Ausgehzeiten.lean` ergab 11 Mutanten (2 gültig, 2 getötet, 0 überlebt, 9 ungültig; „9/14 Sätze ohne brechenden Mutanten“, weil das Werkzeug nur das eigene Modul mutiert, die Zahlen aber in den Länderdefinitionen liegen). Deshalb hat das Review 22 eigene Mutanten auf Kopien der Länderdefinitionen gebildet (Skripte und Ergebnisse unter `/home/hsy/scratch/mut/p1162/`, lokal, nicht im Repo): 9 übersetzen nicht, weil ein Satz des Bestands bricht; 13 übersetzen und werden von den neuen Modulen getötet, **keiner überlebt**. Die Zahlenmutanten (Uhrzeiten, Altersstufen der Ausgehzeiten) brechen alle an `erlaubteZeit_minuten` (Zeile 99, `omega`), die Altersgrenzen der Stoffe an den `_gdw`-Sätzen von `Allaussagen.lean` und `QuerschnittAllaussagen.lean`, der Grund und die Begleitung an `grund_beispiel_gdw`, `grund_ooe_stmk_ohne_wirkung` und `begleitet_erziehungsberechtigt_erlaubt`. Die `grenze_*`-Sätze, `ooe_echt_strenger` und `salzburg_echt_strenger` sind für die Mutation redundant zu `erlaubteZeit_minuten`; sie zeigen den Wortlaut beidseitig und bleiben als Beispiele, in den Docstrings so gekennzeichnet.
+
+## Gate (17. 12. 2026)
+
+Nach Review-Commit und Merge von `origin/main` grün: alle 19 Prüfungen 0.
