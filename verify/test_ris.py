@@ -1100,6 +1100,16 @@ class TestHashNachtragen(unittest.TestCase):
         self.assertEqual(z["ohne_normtext"], 0)
         self.assertEqual(self._text(), vorher)
 
+    def test_nachtragen_setzt_ohne_normtext_nie_neben_einen_hash(self):
+        # ein von Hand gehashter Gesetzeskopf (ZPO § 0) bleibt, wie er ist
+        self._par0_eintragen()
+        self.html["999"] = _gf().replace("<body>", "<body>" + _teil("&#167; 0", '<p class="Abs"></p>'))
+        z, _ = self._nachtragen()
+        self.assertEqual(z["ohne_normtext"], 0)
+        n = next(x for x in self._lade()["normen"] if x["nummer"] == "0")
+        self.assertNotIn("ohne_normtext", n)
+        self.assertIn("hash", n)
+
     def test_nachtragen_fehlende_bestimmung_bleibt_nicht_gefunden(self):
         z, _ = self._nachtragen()
         n = next(x for x in self._lade()["normen"] if x["nummer"] == "99")

@@ -66,7 +66,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (41 T
 * **„Oder“ bei der Strafe (§ 354 Abs 1 Satz 1):** „Ordnungsstrafe oder bei mutwilliger Verweigerung der Abgabe des Gutachtens … Mutwillensstrafe“; ob bei mutwilliger Verweigerung die Mutwillensstrafe an die Stelle der Ordnungsstrafe tritt oder neben sie, sagt der Text nicht; das Modell lässt die Ordnungsstrafe dann offen (`ordnungsstrafeSachverstaendiger`).
 * **Sinngemäß (§ 354 Abs 1 Satz 2):** Der Text nennt die §§ 326, 333 und 334, nicht, was „sinngemäß“ im Einzelnen ändert; das Modell nimmt die Frist des § 334 und die Aufhebung nach § 333 Abs 2 unverändert an (`kostenfeststellungAntragSachverstaendiger`, `ordnungsstrafenAufhebenSachverstaendiger`).
 * **Einvernehmung der Parteien (§ 351 Abs 1 Satz 1):** Der Text sagt, dass die Bestellung „sofort nach Einvernehmung der Parteien“ geschieht, nicht, was bei fehlender Einvernehmung gilt; das Modell lässt es dann offen (`bestellungZuErfolgen`).
-* **Überlassung der Auswahl (§ 352 Abs 2 Satz 1):** Der Text sagt „in diesem Falle“ für die Aufnahme durch den Richter; ob das auch bei sonstigen Gründen gilt, regelt er nicht (`nichtGeregelt`: `auswahlDemRichterUeberlassbar`).
+* **Überlassung der Auswahl (§ 352 Abs 2 Satz 1):** Der Text sagt „in diesem Falle“ für die Aufnahme durch den Richter; ob das auch bei sonstigen Gründen gilt, regelt er nicht (‚nicht geregelt‘: `auswahlDemRichterUeberlassbar`).
 
 ## Befunde
 
