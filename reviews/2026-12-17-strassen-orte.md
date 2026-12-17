@@ -140,3 +140,7 @@ Kopf von `build.py` und `site/ris-abweichungen.md` nennen die Regel. Die Gruppen
 **Prüfung:** `python3 verify/test_gesetzesgruppen.py` 57 Tests grün; Datenbau (`site/build.py`) und Astro-Bau (2286 Seiten) laufen;
 `verify/check_links.py` ohne Fehler an den geänderten Seiten (die übrigen 163 Fehler „Modul … gibt es in der API nicht“ stammen vom veralteten
 API-Index aus dem Scratch-Verzeichnis); Seitengröße: Straßenverlauf 139 KB, Wappen 171 KB (Listen), Unterseiten je 8 KB.
+
+## Gate (17. 12. 2026)
+
+Erster Lauf (vor dem Review-Fix): alle Spalten 0. Nach dem Fix: `links` und `size` rot, weil die drei Abweichungsseiten den Python-Namen `TITEL_ABWEICHUNG` in Code-Schrift nannten und die Link-Prüfung ihn als Lean-Namen sucht; in Klartext umformuliert (874ebb2c). Dritter Lauf: alle 19 Spalten 0, Negativkontrollen grün.
