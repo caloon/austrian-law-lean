@@ -30,7 +30,7 @@ KBGG die Valorisierung für 2026 bis 2028 ausschließt) und unter den dort genan
 **Lesart**, dass der Tagesbetrag des Kontos der abgerundete Gesamtbetrag durch die Tage ist (das Gesetz sagt nur „im
 gleichen Verhältnis“) und dass die 80 % des Wochengeldes abgerundet werden.
 
-* **Das Konto verliert durch die Rundung höchstens einen Cent je Tag** (`konto_rundungsverlust`): Der Gesamtbetrag
+* **Das Konto verliert durch die Rundung insgesamt weniger als einen Cent je Tag der Dauer** (`konto_rundungsverlust`): Der Gesamtbetrag
   (15 016,10 Euro) minus Tagesbetrag mal Dauer ist kleiner als die Dauer in Tagen, für jede Dauer über 0. Bei 851 Tagen sind
   das 446 Cent (Beispiel nach `konto_rundungsverlust`). Ob das Gesetz so rundet, ist offen (Lesart). Die Informationsseite
   des Bundeskanzleramts zum Kinderbetreuungsgeld-Konto (Verwaltungsinformation ohne Datum, keine Rechtsquelle, abgerufen am
@@ -43,7 +43,7 @@ gleichen Verhältnis“) und dass die 80 % des Wochengeldes abgerundet werden.
   Tage (`konto_max_bereich`) und übersteigt die Dauer um mindestens 91 und höchstens 212 Tage (`konto_max_zuschlag`).
   Das Gesetz nennt nur die Endpunkte 456 und 1063; die Werte dazwischen sind die **Lesart** „verhältnismäßig“
   (91 · d / 365, abgerundet).
-* **Der Partnerschaftsbonus ist genau: je mindestens 124 Tage, keiner über 60 %** (`bonus_gdw_hoechstens_60`): Die Modellformel
+* **Der Partnerschaftsbonus der Modellformel ist genau: je mindestens 124 Tage, keiner über 60 % (Lesart)** (`bonus_gdw_hoechstens_60`; § 5b Satz 2 sagt „nur dann, wenn“, also eine notwendige Bedingung; Antrag und übrige Voraussetzungen sind nicht geprüft): Die Modellformel
   (jeder mindestens 40 %) und die **Lesart** des Gesetzestextes („wenn der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 % bezieht“) als
   ‚keiner über 60 %‘ (symmetrisch, für beide Elternteile) sagen für alle Tage dasselbe; wörtlich („der eine … der andere“) gelesen wäre die Bedingung fast immer erfüllt. Bis zu 310 gemeinsamen Tagen entscheidet allein die 124-Tage-Grenze (`bonus_bis_310_nur_124`); darüber
   kann die 40-%-Grenze den Bonus verhindern: Wer 124 Tage bezieht, darf den Bonus nur behalten, wenn der andere
@@ -158,7 +158,8 @@ theorem konto_851_rundung_vergleich :
   decide
 
 /-- Für jede gültige Dauer (365 bis 851 Tage, § 3 Abs 1, § 5 Abs 1) liegt der Tagesbetrag des Kontos zwischen
-    17,64 und 41,14 Euro. -/
+    17,64 und 41,14 Euro. **Lesart „abgerundet“:** Die Untergrenze 17,64 Euro (1764 Cent) gilt für den abgerundeten Tagesbetrag; mit der Rundung auf 17,65 Euro,
+    die die Informationsseite des Bundeskanzleramts nennt, läge sie bei 1765 Cent (siehe `konto_851_rundung_vergleich`). -/
 theorem konto_tagesbetrag_bereich (d : Nat) (h : kontoDauerGueltig d = true) :
     1764 ≤ kontoTagesbetragCent d ∧ kontoTagesbetragCent d ≤ 4114 := by
   simp only [kontoDauerGueltig, Bool.and_eq_true, decide_eq_true_eq] at h

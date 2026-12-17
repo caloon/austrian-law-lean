@@ -82,4 +82,18 @@ Keine.
 | 2 | `Fragen/ParteienSpendenGrenzen.lean`, `frage_spender_an_der_grenze`: Einzelbetrag 100 Euro liegt unter den 150 Euro der lit h, die Annahme rettete die Antwort nur halb | Beispiel auf 200 Euro (Vorsumme 9 700 Euro) und 200,01 Euro umgestellt; Annahme „Spenden im Sinn des § 2 Z 5 und 5b“ genannt |
 | 3 | `KBGG/KinderbetreuungsgeldAllaussagen.lean`, Konto bei 851 Tagen: Die Informationsseite des Bundeskanzleramts zum Kinderbetreuungsgeld-Konto (abgerufen am 17. 12. 2026) nennt ‚17,65 Euro täglich‘, das Modell (abgerundet) 17,64 Euro | Kopf und Frage nennen die veröffentlichte Zahl; neuer Satz `konto_851_rundung_vergleich` (17,64 Euro: 4,46 Euro unter dem Gesamtbetrag; 17,65 Euro: 4,05 Euro darüber); der Verweis auf ein nicht vorhandenes `konto_rundungsverlust_beispiele` im Kopf ist ersetzt |
 
+## Review und Erledigung (17. 12. 2026)
+
+Zweiter Durchgang am Stand `9e700da8` (origin/main eingemergt). Keine Definition geändert, keine Klasse 1; ein Befund der Klasse 3 mit zwei Teilen, drei der Klasse 4. Nur Texte und ein Beispiel.
+
+| Klasse | Fund | Erledigung |
+|---|---|---|
+| 3 | `frage_rueckerstattung_frist` (§ 6 Abs 7 PartG): „bis zum 28. Februar 2027“ legte still fest, dass das Fristende nicht rückt; der 28. 2. 2027 ist ein Sonntag | Antwort „Offen“ mit beiden Enden (Sonntag, 28. 2. 2027, ohne Verschiebung; Montag, 1. 3. 2027, bei Verschiebung nach § 903 Satz 3 ABGB oder Art 5 EuFrÜb); Beispiel im Satz: Wochentag (`wtNr = 6`) und `Ende.aus` mit `Regel.zivilrecht.ende` ergibt `.offen` 28. 2. und 1. 3. 2027 (Import `Grundlagen.Fristende`) |
+| 3 | `spenderGrenze_erstesAntreten`: Lesart „Satz 3 vor Satz 4“ ohne Beispiel | neues Beispiel `spenderGrenze_satz3_vor_satz4_beispiel` (2026: 49 500 Euro mit Satz 3 gegen 19 800 Euro mit Satz 4 allein), im Kopf verwiesen |
+| 4 | `abwicklung_keine_gdw` und `site/befunde.md`: „zulässig“, „genau über der Schwelle“ ohne Bedingungen | Docstring, Kopf und Befund: „im Modell ist nach Abs 7 nichts zu tun genau dann, wenn kein Verbotsgrund des Abs 6 zutrifft und die Summen höchstens an der Grenze liegen“, „ob die Spende zulässig ist, ist nicht bewiesen“ (Abs 8 bis 10 usw. nicht modelliert); Ausnahme der Z 6 mit dem RIS-Wortlaut („ausgenommen von dieser Beschränkung sind EU-Bürger mit Wohnsitz in Österreich“, `NOR40269640`); Befund ergänzt „Verbot gilt, wenn Merkmal und Betrag über der Schwelle“ |
+| 4 | Partnerschaftsbonus: „genau“ ohne Lesart im Befund und in der Überschrift | Überschrift und `site/befunde.md`: Lesart ‚keiner über 60 %‘, § 5b Satz 2 „nur dann, wenn“, Modellformel, Antrag und übrige Voraussetzungen nicht geprüft |
+| 4 | `konto_tagesbetrag_bereich`: Lesart „abgerundet“ nicht im Docstring; „höchstens einen Cent je Tag“ gegen „weniger als d Cent insgesamt“ | Docstring nennt die Lesart (mit Rundung auf 17,65 Euro läge die Untergrenze bei 1765 Cent, `konto_851_rundung_vergleich`); Kopf und Befund: „insgesamt weniger als einen Cent je Tag der Dauer“ |
+
+**Nebenbefund auf main, nicht diesem PR anzulasten:** `PartG/Spenden.lean` `rueckerstattungBis := plusMonate 4` und das Beispiel `rueckerstattung_beispiel` (28. 2. 2027) legen „ohne Verschiebung“ fest, ohne Eingabe mit `.offen`; eigenes Issue.
+
 Keine Rechtsauskunft. Siehe README.
