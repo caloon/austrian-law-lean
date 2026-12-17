@@ -1,0 +1,112 @@
+{
+  "gesetzesnummer": "20012320",
+  "indizes": [
+    "82/07 Sonstiges Gesundheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274994",
+      "hash": "sha256:5ae9e777c9cc4e8ce12bb20b78af80b299b86a3ff96567a3ba4483eb4f30ccd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40274995",
+      "hash": "sha256:eb685a22c3cd40ba80146f9a6ee8e541e9dd76b5e83c16eb0a2193ef58f0bdd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280230",
+      "hash": "sha256:87ac25958c166724209e8e223a331e2acd197a4ed467d74da31cfeca74d01144",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40280232",
+      "hash": "sha256:3436c83937048729fc36480f8beb984b4dd5bd1c8c510e693c8ec8bc53486a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40280233",
+      "hash": "sha256:0e100328ab1cd1e652b9b1e0f2682ad3a5ce2981d8dfca0d688ffe2088bcacb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40254558",
+      "hash": "sha256:20e48c3e17db3af8d0931505689dfe6b25ce9bc319ea6ed87624fc104266afeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280235",
+      "hash": "sha256:89ce65f83e3006b35adcb3d04a9e1f2ac340343a056999834bb32573f01b62f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40280236",
+      "hash": "sha256:c9da94e20c40840fee9e9a3ad85e7d7f93c12af4baa1543e223224bba1fa74a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    }
+  ]
+}
