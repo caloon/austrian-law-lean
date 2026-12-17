@@ -76,6 +76,8 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
   Kundmachung des Erlöschens (Abs 5, 6); Schriftform und eingeschriebener Brief der Kündigung (§ 22 Abs 1 Satz 2).
 * Eine Verschiebung des Fristendes bei Samstag, Sonntag oder Feiertag: Das JournG enthält keine Regel dazu; das Modell
   verschiebt nicht.
+* § 21 (§ 20 gilt sinngemäß für Abänderungen und Verlängerungen von Gesamtverträgen): Das Modell rechnet die Fristen des § 20 nur für den
+  Abschluss; für eine Abänderung oder Verlängerung gelten sie nach § 21 sinngemäß, ohne eigene Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/

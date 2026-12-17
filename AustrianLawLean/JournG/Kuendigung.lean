@@ -95,6 +95,8 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 * Die Wertung, wann eine Tätigkeit bloß Nebenbeschäftigung ist, wann eine Unternehmung eine Zeitungsunternehmung ist, und die
   Auslegung von „sinngemäß“ in Abs 2.
 * § 2 JournG (schriftliche Bescheinigung des Arbeitsvertrags, Inhalt Z 1 bis 5) und § 15 (Anwendung auf Altverträge).
+* § 13 (soweit das JournG nichts anderes bestimmt, bleiben die übrigen Vorschriften über das Dienstverhältnis unberührt) und § 24
+  (Inkrafttreten, Vollziehung): nicht eigens modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

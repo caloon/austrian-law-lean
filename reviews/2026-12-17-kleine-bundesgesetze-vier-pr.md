@@ -31,6 +31,7 @@ Danach geändert:
 | Befund zu § 4 JournG sprach von ‚der Kündigungsfrist‘ | jetzt ‚die gesetzliche Kündigungsfrist des § 4‘ (eine längere Vereinbarung bleibt möglich) |
 | `LiegTeilG/Aufforderung.lean`: `einspruchHemmt` (Bericht A, Klasse 3 Nr. 1; nur der Docstring war angepasst) | umbenannt in `einspruchRechtzeitig`, Satz `einspruch_vor_ende_rechtzeitig` |
 | `KatFG/Landesmittel.lean`, Befund zur Rücklage (Bericht A, Klasse 4 Nr. 3) | nennt jetzt die Grundregel des § 5 Abs 1 Satz 3 und was außen vor bleibt (§ 5 Abs 2a, § 5a Abs 5) |
+| Abdeckung: Übergangs- und Inkrafttretensbestimmungen nirgends erwähnt | unter ‚Nicht modelliert‘ ergänzt: LiegTeilG § 39 und Art II BGBl. Nr. 166/1961, JournG §§ 13, 21, 24, ZivMediatG §§ 35, 36, KatFG § 6 |
 | `site/befunde.md`, LiegTeilG: ‚darf …, wenn‘ | ‚nur …, wenn‘, mit ‚offenbar‘ und der Dienstbarkeit (§ 13 Abs 3 und Abs 4 Z 4) |
 
 ## Bericht A (Rechtstext, Logik, Lean)

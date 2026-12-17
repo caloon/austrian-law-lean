@@ -78,6 +78,10 @@ zugeschriebene Trennstücke); ob die Werte nach dem Verkehrswert oder anders zu 
   `LiegTeilG/Aufforderung.lean`.
 * Die Mitübertragung von Grunddienstbarkeiten in die neue Einlage (§ 3 Abs 1, 2) als Vorgang; `Last.mituebertragen` ist nur die Tatsache.
 * Die Wertermittlung selbst und die Umrechnung von Quadratmetern, wenn der Flächeninhalt im Grundbuch anders angegeben ist.
+* Das Inkrafttreten und Übergangsrecht (§ 39 Abs 2, 5 und 7: § 13 in der Fassung BGBl. I Nr. 100/2008 ab 1. 1. 2009, auch für vorher
+  eingelangte Anmeldungsbogen; § 13 Abs 1 in der Fassung BGBl. I Nr. 190/2013 ab 1. 7. 2013) und Art II BGBl. Nr. 166/1961 (frühere
+  lastenfreie Abschreibungen nach der Fassung von 1961 sind gleichzuhalten): Das Modell rechnet nur die geltende Fassung; alle Beispiele
+  liegen nach dem 1. 7. 2013, und ob eine frühere Abschreibung eine solche „auf Grund dieses Absatzes“ war, gibt der Aufrufer als Tatsache ein.
 
 Keine Rechtsauskunft. Siehe README.
 -/

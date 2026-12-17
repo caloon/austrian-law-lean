@@ -54,6 +54,7 @@ Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG
 * Was ein „außergewöhnlicher Schaden“ an einer Straße ist, wann eine Straße „vom Bund an die Länder übertragen“ ist und die Abwicklung durch den Bundesminister für Finanzen (Anmeldefristen, Zahlungstermine).
 * Die Voraussetzung des § 5b Abs 3 nur vergröbert (Nachweis, dass die Erträge aus der Feuerschutzsteuer „vorwiegend für Zwecke der Feuerwehren“ verwendet werden; zitiert in `NOR40245806`, abgekürzt, `zuschussMitNachweis` ist deshalb eine Vereinfachung, kein Abbild des Absatzes): Der Parameter `nachweis` fasst Tatfrage (Nachweis erbracht) und Wertung („vorwiegend“) in einer `Wertung` zusammen; `nein` kann beides bedeuten.
 * Die Verwendung der Rücklage nach § 5 Abs 2 bis 4 und die Aufstockung nach § 5 Abs 2b.
+* § 6 (Ermächtigung, Ende 1995 bestehende Rücklagen aufzulösen): eine einmalige Übergangsregel, ohne Einfluss auf die Rücklage nach § 5 Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/

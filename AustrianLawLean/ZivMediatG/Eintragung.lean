@@ -131,6 +131,8 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
   offen. Der Fortbildungszeitraum ist nicht an die Eintragungsdauer gebunden.
 * Die Rechtsfolgen der Streichung (§ 14 Abs 3: Eintrag „in Evidenz“) und der Bescheid; die Zurückweisung eines verspäteten Antrags und die
   Mitwirkungspflicht des Antragstellers (VwGH 2007/06/0316).
+* § 35 (die Gewerbeordnung 1994 ist auf die Tätigkeit eingetragener Mediatoren nicht anzuwenden; Verweise sind dynamisch) und § 36
+  (Vollziehung): ohne Einfluss auf die hier gerechneten Voraussetzungen und Fristen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
