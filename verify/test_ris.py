@@ -1094,7 +1094,7 @@ class TestHashGate(unittest.TestCase):
     def test_gate_prueft_format_art_und_ratchet_zaehler(self):
         gut = {"kurz": "G", "art": "§", "nummer": "1", "hash": self.H, "hash_art": "norm-text-v1", "hash_stand": "2026-12-13"}
         ohne = {"kurz": "G", "art": "§", "nummer": "2"}
-        self.assertEqual(hash_gate.pruefe([gut, ohne], "2026-12-13"), ([], 1))
+        self.assertEqual(hash_gate.pruefe([gut, ohne], "2026-12-13"), ([], {"bekannt": 0, "ohne_grund": 1}))
         fehler, _ = hash_gate.pruefe([{**gut, "hash": "sha256:zz"}], "2026-12-13")
         self.assertIn("Format", fehler[0])
         fehler, _ = hash_gate.pruefe([{**gut, "hash_art": "md5"}], "2026-12-13")
@@ -1105,13 +1105,57 @@ class TestHashGate(unittest.TestCase):
         fehler, _ = hash_gate.pruefe([teil], "2026-12-13")
         self.assertIn("gehören zusammen", fehler[0])
 
+    def test_gezaehlt_wird_getrennt_nach_grund(self):
+        # was keinen Hash haben kann, zählt nicht; `bekannt` und echte Lücken zählen je für sich
+        heute = "2026-12-17"
+        normen = [
+            {"kurz": "G", "art": "Anl.", "nummer": "1"},
+            {"kurz": "G", "art": "§", "nummer": "2", "gilt_ab": "2027-01-01"},
+            {"kurz": "G", "art": "§", "nummer": "3", "ausser_kraft": "2020-01-01"},
+            {"kurz": "G", "art": "§", "nummer": "0", "ohne_normtext": "2026-12-17"},
+            {"kurz": "G", "art": "§", "nummer": "4", "bekannt": ["NOR9"]},
+            {"kurz": "G", "art": "§", "nummer": "5", "bekannt": ["NOR9"], "ohne_normtext": "2026-12-17"},
+            {"kurz": "G", "art": "§", "nummer": "6"},
+            {"kurz": "G", "art": "§", "nummer": "7", "ausser_kraft": "2090-01-01"},   # noch in Kraft: echte Lücke
+        ]
+        self.assertEqual(hash_gate.pruefe(normen, heute), ([], {"bekannt": 2, "ohne_grund": 2}))
+
+    def test_ohne_normtext_ist_ein_datum_und_nie_neben_einem_hash(self):
+        gut = {"kurz": "G", "art": "§", "nummer": "1", "hash": self.H, "hash_art": "norm-text-v1", "hash_stand": "2026-12-13"}
+        fehler, _ = hash_gate.pruefe([{**gut, "ohne_normtext": "2026-12-13"}], "2026-12-13")
+        self.assertIn("schließen sich aus", fehler[0])
+        for falsch in ("gestern", "2099-01-01", True):
+            fehler, zahl = hash_gate.pruefe([{"kurz": "G", "art": "§", "nummer": "0", "ohne_normtext": falsch}], "2026-12-13")
+            self.assertIn("ohne_normtext", fehler[0])
+
+    def test_ratchet_nur_senken_je_gruppe(self):
+        with tempfile.TemporaryDirectory() as d:
+            from pathlib import Path
+            datei = Path(d) / "hash_bestand.json"
+            normen = [{"kurz": "G", "art": "§", "nummer": "1"}, {"kurz": "G", "art": "§", "nummer": "2", "bekannt": ["NOR9"]}]
+            with mock.patch.object(hash_gate, "BESTAND", datei), mock.patch.object(hash_gate, "ROOT", Path(d)), \
+                    mock.patch.object(hash_gate.stand_daten, "laden", lambda *a, **k: {"normen": normen}), \
+                    mock.patch("builtins.print"):
+                datei.write_text(json.dumps({"bekannt": 1, "ohne_grund": 0}), encoding="utf-8")
+                self.assertEqual(hash_gate.main([]), 1)                      # ohne_grund 1 > 0
+                self.assertEqual(hash_gate.main(["--aktualisieren"]), 1)     # nie erhöhen
+                datei.write_text(json.dumps({"bekannt": 2, "ohne_grund": 3}), encoding="utf-8")
+                self.assertEqual(hash_gate.main([]), 0)
+                self.assertEqual(hash_gate.main(["--aktualisieren"]), 0)
+                self.assertEqual(json.loads(datei.read_text(encoding="utf-8")), {"bekannt": 1, "ohne_grund": 1})
+                datei.write_text(json.dumps({"normen_ohne_hash": 300}), encoding="utf-8")
+                self.assertEqual(hash_gate.main([]), 1)                      # alte Form wird nicht mehr angenommen
+
     def test_stand_json_im_repo_besteht_das_gate(self):
+        import datetime
         import stand_daten
         normen = stand_daten.laden(ROOT)["normen"]
-        fehler, ohne = hash_gate.pruefe(normen, "9999-12-31")
+        fehler, zahl = hash_gate.pruefe(normen, datetime.date.today().isoformat())
         self.assertEqual(fehler, [])
         with open(hash_gate.BESTAND, encoding="utf-8") as f:
-            self.assertLessEqual(ohne, json.load(f)["normen_ohne_hash"])
+            bestand = json.load(f)
+        for k in hash_gate.ZAEHLER:
+            self.assertLessEqual(zahl[k], bestand[k], k)
 
 
 class TestGleichBezeichnet(unittest.TestCase):

@@ -664,6 +664,9 @@
       "art": "§",
       "nummer": "828",
       "dokumentnummer": "NOR40280818",
+      "hash": "sha256:ce84cd57eb698ed9838364698f8cee46ba78c70af6ac41cf7de3a002344b4c09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/Aenderungen.lean"
