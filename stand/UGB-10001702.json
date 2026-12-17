@@ -4868,6 +4868,461 @@
       "dateien": [
         "AustrianLawLean/UGB/SchifferAnwesenheitTagebuch.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "522",
+      "dokumentnummer": "NOR12022053",
+      "hash": "sha256:8bb8a7fc0ff2274e49588dc72eab00ab6ee5f2aa94b8a9cd0c4c4ffa94927280",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Verklarung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "523",
+      "dokumentnummer": "NOR12022054",
+      "hash": "sha256:13eebdeb947a10ecba02184a33a76a91422bb4ac0d4806a83609fe906f72f9de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Verklarung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "524",
+      "dokumentnummer": "NOR12022055",
+      "hash": "sha256:42c49ba582c35f08a62e9754a96d3fd5e987fe034177337fdd77deca70a2aa34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Verklarung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "525",
+      "dokumentnummer": "NOR12022056",
+      "hash": "sha256:dabad770180ee287b8ecbc749cbecaf75fe8dbd6bbb4f54ba14c1e419d72e8e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Verklarung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "526",
+      "dokumentnummer": "NOR12022057",
+      "hash": "sha256:2580c602f48067ea103f824093775a1c1e79abdd1aac7fe07af3e8019b6d09b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferVertretungsbefugnis.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "527",
+      "dokumentnummer": "NOR12022058",
+      "hash": "sha256:8522797c7ba7391221798e94d3c8bde77ebb4213b209ffe8cdd4a19757ab6b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferVertretungsbefugnis.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "531",
+      "dokumentnummer": "NOR12022062",
+      "hash": "sha256:731b7bcd9b3e0e9bb4989276653a57751c9cf64ec0f79e346bdfcadb7092018e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferVertretungsbefugnis.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "533",
+      "dokumentnummer": "NOR12022064",
+      "hash": "sha256:2bcaa458a8ad371e4201e7826655037ac90d4eda210fab168cf08f119a98005f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferVertretungsbefugnis.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "528",
+      "dokumentnummer": "NOR12022059",
+      "hash": "sha256:6fc7bbc1f950639c77fca87776e9bbd97edce673014a421eabf9cccdc485b744",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKreditVerkauf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "529",
+      "dokumentnummer": "NOR12022060",
+      "hash": "sha256:acfbb56269432d8d4388d8297728da6dd854d0ef93e84ffde48b5d73e0755197",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKreditVerkauf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "530",
+      "dokumentnummer": "NOR12022061",
+      "hash": "sha256:d412cf7526780c72e74789a693447de355831644c6ca0eceb998d838cbc06e23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKreditVerkauf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "532",
+      "dokumentnummer": "NOR12022063",
+      "hash": "sha256:91744eb29c99ab925793e5deeb2b51f72555c95c642702d4e874493d6f28d49d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKreditVerkauf.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "534",
+      "dokumentnummer": "NOR12022065",
+      "hash": "sha256:3acd0faf31cdef7af48cceb52381bac8592d8805993e362e5d92c817a608b5dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferPflichtenReeder.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "543",
+      "dokumentnummer": "NOR12022074",
+      "hash": "sha256:b73faaa139c0051eb24c3b1800eb8825d6ad27402c39f807934e3b8563d32fe7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferPflichtenReeder.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "544",
+      "dokumentnummer": "NOR12022075",
+      "hash": "sha256:f2f86c91407d962747bec39f98015f78c3607a9888afae5da496bab95c5c9750",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferPflichtenReeder.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "535",
+      "dokumentnummer": "NOR12022066",
+      "hash": "sha256:d4b0ba453f2f2d866de9cfd064f5b0fc3a3914c52c78c247cc0a8d9abb3a0188",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "536",
+      "dokumentnummer": "NOR12022067",
+      "hash": "sha256:c758fb29f464607a537ef6e652906bf37232a39326582c1c7ec5d1bd68d0c0d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "537",
+      "dokumentnummer": "NOR12022068",
+      "hash": "sha256:7e1d1c8199e1aab3dae5781c6987646232402e83ce53d18e96d8a0d5ecf8d9ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "538",
+      "dokumentnummer": "NOR12022069",
+      "hash": "sha256:7855fddb0e10cc163c8d2f4c68a65236a586ea384d907b426fb023b119b729a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "539",
+      "dokumentnummer": "NOR12022070",
+      "hash": "sha256:83c51251fa949cf3d942925b8b009c6f8e6791cd7d84209242d2c7736e6c48b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "540",
+      "dokumentnummer": "NOR12022071",
+      "hash": "sha256:6aed40b14a22749ad02b7caba90aaaa7df4005a6c13636be9cd4eebde70d4bbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "541",
+      "dokumentnummer": "NOR12022072",
+      "hash": "sha256:89653aeb585afaf56ef74f9899f1580361840c0bf6f2b79e79399cf8ec8474c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "542",
+      "dokumentnummer": "NOR12022073",
+      "hash": "sha256:d5098dce345702aad92a424ff106e615492414bf233c1cad052aa6d2c0081c76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferLadungVerbodmung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "545",
+      "dokumentnummer": "NOR12022076",
+      "hash": "sha256:5b42ba6f1d650aec929e3b70641e9557818fa86c9429e0ca48d8e6a385b43546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "546",
+      "dokumentnummer": "NOR12022077",
+      "hash": "sha256:fb216b75c5c6442f8e4333f5dbf54859fdb44d236bc896b0f367784b5cb48ff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "547",
+      "dokumentnummer": "NOR12022078",
+      "hash": "sha256:60cb94587a3f8824f17a63a24df2cb2afd599993e16c655e5a35f553f8df947b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "548",
+      "dokumentnummer": "NOR12022079",
+      "hash": "sha256:9f7ffb60c88ad4aa1ac13f1e3c25fb74bf11806f61d8e957f2c7472bf544245c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "549",
+      "dokumentnummer": "NOR12022080",
+      "hash": "sha256:450ce60482eb99a65076ea22f8ce7abbeb69c5d55d735b7bdf62fa4eeb217a5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "550",
+      "dokumentnummer": "NOR12022081",
+      "hash": "sha256:321d058e3ae0d5808e583bc27d8824bfbcfc6a363af25838f8fc865a672cbfed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "551",
+      "dokumentnummer": "NOR12022082",
+      "hash": "sha256:f11b7995b6563fe3334b894257f63b43d27f75905f4ce97a85fcdd421d39dab6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "552",
+      "dokumentnummer": "NOR12022083",
+      "hash": "sha256:7789d2ac5b6677af492145b5b272054d3a84551b6d732877c8d39896189dcf5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferEntlassungHeuer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "553",
+      "dokumentnummer": "NOR12022084",
+      "hash": "sha256:f64e7a0fc7e52dc3def466a3a9a025ba2c8da0497efa6d4c20610075a4617d97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKrankenfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "553a",
+      "dokumentnummer": "NOR12021418",
+      "hash": "sha256:c14e3972580177705a6f38697f1a182a35a5e391210be89727b758e80ae7d676",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKrankenfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "553b",
+      "dokumentnummer": "NOR12021419",
+      "hash": "sha256:a797f70aca8df771fe95ec59715c2e1376770561d18e61c4098020d37570559f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKrankenfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "553c",
+      "dokumentnummer": "NOR12021420",
+      "hash": "sha256:ec145b759d2dcb26b5b84d004af13c091c6a12ac668eaecf38d6451adf37f023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/SchifferKrankenfuersorge.lean"
+      ]
     }
   ],
   "judikatur": [
