@@ -405,3 +405,7 @@ Text zu subsidiär Schutzberechtigten und 60 Monate, 30 Vbg § 3 Abs 2 lit a Z 4
 (das Verordnungszitat mit „[…]“ vor „Jahreseinkommen“, weil der RIS-Text dort „höchstzulassiges“ liefert); `tools/stand_daten.py pruefen` OK (730 Dateien);
 `tools/stellen.py --streng` 0 Fehler; `tools/module_erzeugen.py --pruefen` OK; `verify/test_gesetze.py` OK; `verify/check_sources.sh` OK.
 Das Gate lief nicht.
+
+## Gate (18. 12. 2026)
+
+Nach Review-Commit und Merge von `origin/main` grün: alle 19 Prüfungen 0.
