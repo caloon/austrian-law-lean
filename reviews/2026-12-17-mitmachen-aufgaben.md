@@ -86,4 +86,4 @@ Vorher machen: Befund 1 (Text bei „Alle“ präzisieren oder Voreinstellung zu
 - Trefferzeile bleibt im Baum (kein display:none), damit Screenreader die erste Änderung ansagen.
 - „1 von 17 Aufgaben passt“.
 
-Offen (niedrig): Markierung der gewählten Aufgabe, JS-Tests; Einstufung von #864 und #924 prüft Harald.
+Offen (niedrig): Markierung der gewählten Aufgabe, JS-Tests; #864 und #924 auf Recherche S umgestuft.

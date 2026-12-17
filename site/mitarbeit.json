@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-17T15:18+00:00",
+  "stand": "2026-12-17T15:32+00:00",
   "aufgaben": [
     {
       "nr": 785,
@@ -36,7 +36,7 @@
     {
       "nr": 864,
       "titel": "Welcher Satz gilt in Jahren und Stufen, die die Tabelle des § 11 Abs 6 AMPFG nicht nennt?",
-      "art": "Gegenprobe",
+      "art": "Recherche",
       "groesse": "S",
       "prs": [],
       "status": "frei"
@@ -60,7 +60,7 @@
     {
       "nr": 924,
       "titel": "ASVG: Rundung der Beiträge (abgerundet) ist nur Annahme; prüfen, ob eine Richtung vorgeschrieben ist",
-      "art": "Gegenprobe",
+      "art": "Recherche",
       "groesse": "S",
       "prs": [],
       "status": "frei"
