@@ -41,7 +41,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/TEG/Verschollenheit.lean",
-        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean",
+        "AustrianLawLean/TEG/VerschollenheitAllaussagen.lean"
       ]
     },
     {
@@ -54,7 +55,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TEG/Verschollenheit.lean"
+        "AustrianLawLean/TEG/Verschollenheit.lean",
+        "AustrianLawLean/TEG/VerschollenheitAllaussagen.lean"
       ],
       "notiz": "Abs 4 nur gekürzt zitiert"
     },
@@ -68,7 +70,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TEG/Verschollenheit.lean"
+        "AustrianLawLean/TEG/Verschollenheit.lean",
+        "AustrianLawLean/TEG/VerschollenheitAllaussagen.lean"
       ]
     },
     {
@@ -81,7 +84,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TEG/Verschollenheit.lean"
+        "AustrianLawLean/TEG/Verschollenheit.lean",
+        "AustrianLawLean/TEG/VerschollenheitAllaussagen.lean"
       ]
     },
     {
@@ -94,7 +98,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TEG/Verschollenheit.lean"
+        "AustrianLawLean/TEG/Verschollenheit.lean",
+        "AustrianLawLean/TEG/VerschollenheitAllaussagen.lean"
       ]
     },
     {
