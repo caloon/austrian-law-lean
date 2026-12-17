@@ -1,6 +1,33 @@
 {
   "judikatur": [
     {
+      "gesichtet": [
+        "JWR_1997050340_19980416X01@2009-08-07",
+        "JWR_1997050340_19980416X02@2009-08-07",
+        "JWR_1997050340_19980416X03@2009-08-07",
+        "JWR_1997050340_19980416X04@2009-08-07",
+        "JWR_1997050340_19980416X05@2009-08-07",
+        "JWR_1999050137_19990928X01@2000-11-20",
+        "JWR_2003050161_20031216X03@2004-01-26",
+        "JWR_2003050202_20040615X01@2004-07-07",
+        "JWR_2003050202_20040615X02@2004-07-07",
+        "JWR_2003050202_20040615X03@2004-07-07",
+        "JWR_2003050202_20040615X04@2004-07-07",
+        "JWR_2006050020_20060423A01@2011-10-06",
+        "JWR_2006050060_20080623X01@2008-08-11",
+        "JWR_2006050060_20080623X02@2008-08-11",
+        "JWR_2006050060_20080623X03@2008-08-11",
+        "JWR_2006050060_20080623X04@2008-08-11",
+        "JWR_2007050132_20081028X03@2011-11-17"
+      ],
+      "norm": "LStG OÖ 1991 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+      ],
+      "notiz": "RIS-Kürzel LStG OÖ 1991 (nicht „Oö. StrG 1991“); 17 Rechtssätze am 17. 12. 2026 gesichtet"
+    },
+    {
       "norm": "JSchG Wr",
       "gericht": "Lvwg",
       "dateien": [
@@ -1366,6 +1393,43 @@
         "AustrianLawLean/DLSG/Pflichten.lean"
       ],
       "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
+      "gesichtet": [
+        "JWR_1991060185_19920213X01@2001-07-11",
+        "JWR_1991060185_19920213X02@2001-07-11",
+        "JWR_1994060212_19941117X01@2000-11-20",
+        "JWR_2001060071_20040914X01@2004-10-22",
+        "JWR_2003060084_20040330X01@2004-05-10",
+        "JWR_2016060113_20181129L04@2019-02-11"
+      ],
+      "norm": "LStG Tir §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bauabstand.lean"
+      ],
+      "notiz": "RIS-Kürzel LStG Tir; 6 Rechtssätze am 17. 12. 2026 gesichtet (Ra 2016/06/0113 zu Abs 5 und 7)"
+    },
+    {
+      "gesichtet": [
+        "JWR_1984060154_19870122X01@2001-07-11",
+        "JWR_2008060092_20081218X01@2009-02-27"
+      ],
+      "norm": "LStVwG Stmk 1964 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Bauabstand.lean"
+      ],
+      "notiz": "RIS-Kürzel LStVwG Stmk 1964; 2 Rechtssätze am 17. 12. 2026 gesichtet (2008/06/0092 zu Abs 1 Satz 2 und 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG Krnt 2017 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bauabstand.lean"
+      ],
+      "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
     }
   ]
 }
