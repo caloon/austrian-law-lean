@@ -8,7 +8,7 @@ Geprüfte Module:
 * `AustrianLawLean/WrFischG/Fischkarte.lean` (Wiener Fischereigesetz, § 27 Abs 2, § 30 lit a)
 * `AustrianLawLean/Fragen/FischereiLaender.lean`
 
-Textgrundlage: RIS-Abrufe vom 15.12.2026 in `sources/1-ktn-gesetz-20000023.html.txt`, `sources/2-sbg-gesetz-20000203.html.txt`, `sources/3-tir-gesetz-20000855.html.txt`, `sources/4-vbg-gesetz-20000571.html.txt` und `sources/5-wr-gesetz-20000446.html.txt`.
+Textgrundlage: RIS-Gesamtfassungen der fünf Gesetze, abgerufen am 15. 12. 2026. Prüfer: Gemini 4 Neon (medium).
 
 ## Kurzbefund zu den Leitfragen
 

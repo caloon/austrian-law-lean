@@ -13,9 +13,9 @@ Vorgänger ist nicht modelliert.
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 16 Abs 2:** „Eine Tiroler Fischerkarte darf nur an Personen ausgestellt werden, die das 14. Lebensjahr
   vollendet haben, und fachlich geeignet im Sinn des Abs. 3 sind.“
-* **§ 16 Abs 3 lit a:** Die fachliche Eignung ist durch ein Zeugnis über die mit Erfolg abgelegte Fischerprüfung
-  (§ 17) oder Fischereiaufsichtsprüfung (§ 42) nachzuweisen; lit b nennt das Zeugnis einer Prüfung in einem
-  anderen Land.
+* **§ 16 Abs 3:** Der Nachweis der fachlichen Eignung kann durch ein Zeugnis über die Fischerprüfung (§ 17) oder die
+  Fischereiaufsichtsprüfung (§ 42) erbracht werden (lit a), ebenso durch Zeugnisse und Nachweise nach lit b bis d (Prüfung in
+  einem anderen Land, gleichwertige Ausbildung, Facharbeiterprüfung).
 * **§ 17 Abs 5:** Zur Fischerprüfung sind Personen zuzulassen, die „im Jahr der Prüfung das 14. Lebensjahr
   vollenden oder vollendet haben“ (nicht modelliert).
 * **§ 32 Abs 1 und 2:** Schonzeiten und Brittelmaße setzt die Landesregierung durch Verordnung fest; das Fangen
