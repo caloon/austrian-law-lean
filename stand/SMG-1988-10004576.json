@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10004576",
+  "indizes": [
+    "37/01 Geld- und Währungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "SMG 1988",
+      "gesetzesnummer": "10004576",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40062809",
+      "hash": "sha256:93c24893cd5851cd6deaf33a7806f735e88bd934f17893d869e34a8ecd10d024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SMG 1988",
+      "gesetzesnummer": "10004576",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40180182",
+      "hash": "sha256:6b73b26a488ccfa3ddf406538445ef6c4cf14e03998eb142ae6ef9cb3e5ccb40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SMG 1988",
+      "gesetzesnummer": "10004576",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40180184",
+      "hash": "sha256:8a97c66bed8bc30b32af6ade51f2628a7b11c006e32a4d3be9b9449dc5b7805b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ]
+    },
+    {
+      "kurz": "SMG 1988",
+      "gesetzesnummer": "10004576",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12050039",
+      "hash": "sha256:d24f351c89a5ef647313b0df35de57eb083103a642a167b25f0c126fff2a244d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ]
+    }
+  ]
+}
