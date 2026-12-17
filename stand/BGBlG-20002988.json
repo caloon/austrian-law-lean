@@ -29,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean"
+        "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean",
+        "AustrianLawLean/Gruppen/Notarstellen.lean"
       ],
       "notiz": "Abs 1: Inkrafttreten verbindlicher Verlautbarungen mit Ablauf des Tages der Freigabe zur Abfrage"
     }
