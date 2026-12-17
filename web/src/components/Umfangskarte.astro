@@ -18,6 +18,7 @@ const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)
 .umfang button,.umfang input{font:inherit;padding:.25rem .6rem}
 .umfang svg{width:100%;height:auto;display:block;border:1px solid var(--zelle)}
 .umfang .zk{stroke:var(--rand);stroke-width:.6;cursor:pointer}.umfang .zm{stroke:var(--kreis);stroke-width:1.1;cursor:pointer}
+.umfang .zq{stroke-dasharray:3 2}
 .umfang .zg{fill:none;stroke:var(--kreis);stroke-width:2;pointer-events:none}.umfang .zs{stroke:#d33;stroke-width:2.2}
 .umfang text{fill:var(--text);pointer-events:none;font-family:inherit}.umfang .sub{fill:var(--sub)}
 .umfang .tip{position:fixed;z-index:10;max-width:26rem;padding:.4rem .6rem;background:#111;color:#fff;font-size:.85rem;border-radius:4px;display:none;pointer-events:none}
@@ -28,7 +29,8 @@ const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)
 <input id="uk-suche" type="search" placeholder="Gesetz suchen (Titel, Kürzel)" size="28"><span id="uk-treffer" class="sub"></span></div>
 <svg id="uk-svg" viewBox="0 0 1200 720"></svg>
 <p class="uk-legende" style="margin:.4rem 0;font-size:.9rem"><b>Farbe = Anteil der Dokumente des Gesetzes im Modell:</b>
-<Fragment set:html={legende} /> (grau: nicht im Modell; die Skala wächst wie die Wurzel, damit auch kleine Anteile sichtbar sind)</p>
+<Fragment set:html={legende} /> (grau: nicht im Modell; die Skala wächst wie die Wurzel, damit auch kleine Anteile sichtbar sind).
+<b>Gestrichelter Rand</b> = als Gruppe erfasst: eine Verordnung oder ein Gesetz, das eine <a href={ziel('gesetze/gruppen.html')}>formal erfasste Gruppe kleiner Vorschriften</a> als Instanz führt; der Farbton zählt wie sonst den Anteil der Dokumente.</p>
 <div id="uk-info" class="info">Klick auf die Überschrift eines Landes (oder des Bundes) zoomt hinein, Klick auf ein Gesetz zeigt Einzelheiten, Fahren über einen Kasten den Titel.</div>
 <div class="tip" id="uk-tip"></div>
 </div><Fragment set:html={rangliste} />

@@ -19,6 +19,9 @@ eigenen Seiten: [Gruppen kleiner Gesetze und Verordnungen](gesetze/gruppen.html)
 
 * Gezählt wird jedes **geltende Dokument des [RIS](https://www.ris.bka.gv.at)** (Paragraph, Artikel, Anlage; das Kopfdokument
   „§ 0“ mit dem Titel des Gesetzes zählt mit), genau wie auf der [Karte](karte.html).
+* Die Dokumente der Vorschriften, die eine **formal erfasste Gruppe** kleiner Vorschriften als Instanz führt (Schema und Instanz in Lean),
+  zählen als erfasst, auf der [Karte](karte.html) und in den Summen von [Alle Gesetze im Modell](gesetze/alle.html), ein Dokument
+  höchstens einmal; einzeln stehen sie auf den Seiten ihrer [Gruppe](gesetze/gruppen.html).
 * **Erfasst** heißt: Der Paragraph steht in [`stand.json`](stand.json) mit Hash des Normtexts (bei einem Dokument ohne Normtext, etwa dem
   Kopf „§ 0“ mit dem Titel des Gesetzes, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn (Wortlaut am RIS-Text
   geprüft). **Nicht erfasst** ist alles andere. Der Hash des leeren Textes zählt nicht als Hash.

@@ -4,9 +4,11 @@
 
 Die Gruppen stehen in `site/gesetzesgruppen.json` (Name, Beschreibung, Regel, optional Karte). `zuordnen` ordnet jeden Eintrag
 aus `site/umfang.json` **höchstens einer** Gruppe zu (passt ein Eintrag auf zwei Regeln, bricht der Bau ab). Gruppiert wird nur
-für die Darstellung: Die Gesamtzahlen in `site/umfang.json`, die Umfangskarte und die Zählungen ändern sich nicht, und ein
-Gesetz mit Lean-Modulen (Rechtsstand `stand/`) bleibt immer auch einzeln in den Listen (AGENTS.md 3b: Listen nur nach einer logischen
-Regel teilen, nie nach Länge).
+für die Darstellung: Die Gesamtzahlen der Dokumente in `site/umfang.json` ändern sich nicht, und ein Gesetz mit Lean-Modulen
+(Rechtsstand `stand/`) bleibt immer auch einzeln in den Listen (AGENTS.md 3b: Listen nur nach einer logischen Regel teilen, nie
+nach Länge). Was im Modell ist, zählt aber auch für die Mitglieder einer **formal erfassten** Gruppe (Schema und Instanzen in Lean,
+`tools/gruppen_formal.py`): Ihre Dokumente (`tools/gruppen_erfasst.py`) zählen wie die aus `stand/` auf der Umfangskarte und in den
+Zahlen (`tools/umfang_karte.py`, `Deckung`), ein Dokument höchstens einmal. Eine Gruppe, die nur Navigation ist, zählt nichts.
 
 Karten (nur für Gruppen mit räumlichem Bezug): Orte aus dem Titel werden über die Gemeinden von Statistik Austria
 (`site/gruppen-geo.json`, `tools/gruppen_geo.py`, CC BY 4.0) einer Gemeinde und damit einem Bundesland zugeordnet. Was nicht
@@ -482,14 +484,18 @@ def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
             "quelle": geo["quelle"], "lizenz": geo["lizenz"], "lizenz_url": geo["lizenz_url"], "meta_url": geo["meta_url"]}
 
 
-def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], umfang: dict[tuple[str, str], dict],
-                 orte: Orte | None) -> dict:
+def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, str], dict],
+                 orte: Orte | None, datei: str | None = None) -> dict:
+    """Die Daten der Seite einer Gruppe. `dk` ist die `Deckung` der Umfangskarte (`tools/umfang_karte.py`): dieselbe Zählung der
+    Dokumente im Modell wie auf der Karte; `datei` die Lean-Datei mit den Instanzen, wenn die Gruppe formal erfasst ist."""
     zeilen = []
     nicht_zugeordnet = []
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
+        schluessel = (e["kreis"], e["gesetzesnummer"])
+        x = dk.im_modell(schluessel, e["dokumente"])
         z = {"titel": e["titel"], "href": ris_link(e), "kreis": e["kreis"], "typ": e["typ"], "nr": e["gesetzesnummer"],
              "dokumente": e["dokumente"], "gekuerzt": e.get("gekuerzt", len(e["titel"]) >= TITEL_MAX),
-             "modell": (e["kreis"], e["gesetzesnummer"]) in modell, "art": None, "orte": []}
+             "modell": x > 0, "x": x, "gruppe": dk.davon_gruppe(schluessel, e["dokumente"]) > 0, "art": None, "orte": []}
         if g["karte"] in ("notare", "strassen"):
             strassen = g["karte"] == "strassen"
             z["art"] = ", ".join(strassen_im_titel(e["titel"])) or "–" if strassen else notar_art(e["titel"])
@@ -526,6 +532,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], 
     daten = {"id": g["id"], "pfad": f"gesetze/gruppen/{g['id']}.html", "name": g["name"], "einheit": g["einheit"],
              "beschreibung": g["beschreibung"], "regel": g["regel_text"], "n": len(zeilen),
              "dokumente": sum(z["dokumente"] for z in zeilen), "im_modell": sum(z["modell"] for z in zeilen),
+             "dokumente_modell": sum(z["x"] for z in zeilen), "formal": datei is not None, "datei": datei,
              "kreise": sorted({z["kreis"] for z in zeilen}), "rechtsgrundlagen": rechtsgrundlagen,
              "art": g["karte"], "spalte_art": {"notare": "Art", "strassen": "Straße"}.get(g["karte"]), "zeilen": zeilen,
              "nicht_zugeordnet": nicht_zugeordnet, "karte": None, "grafik": None}
@@ -557,6 +564,23 @@ def _stand(root: Path) -> dict:
     return stand_daten.laden(root)
 
 
+def _deckung(root: Path, umfang_liste: list[dict], stand: dict):
+    """Was im Modell ist, genau wie auf der Umfangskarte: `stand/` und die Instanzen der formal erfassten Gruppen."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gruppen_erfasst
+    import umfang_karte
+
+    return umfang_karte.Deckung(stand, {(e["kreis"], e["gesetzesnummer"]) for e in umfang_liste},
+                                gruppen_erfasst.instanzen(root, umfang_liste))
+
+
+def _dateien() -> dict[str, str]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gruppen_erfasst
+
+    return gruppen_erfasst.dateien()
+
+
 def alle_daten(root: Path = ROOT) -> list[dict]:
     """Je Gruppe die Daten ihrer Seite (Schema: `gruppen` in web/src/content.config.ts)."""
     gruppen = laden(root)
@@ -564,7 +588,8 @@ def alle_daten(root: Path = ROOT) -> list[dict]:
     umfang_liste = umfang_datei["gesetze"]
     stand = _stand(root)
     zu = zuordnen(umfang_liste, gruppen)
-    modell = im_modell(stand)
+    dk = _deckung(root, umfang_liste, stand)
+    dateien = _dateien()
     umfang = {(e["kreis"], e["gesetzesnummer"]): e for e in umfang_liste}
     geo_datei = root / "site" / "gruppen-geo.json"
     orte = Orte(json.loads(geo_datei.read_text(encoding="utf-8"))) if geo_datei.exists() else None
@@ -574,24 +599,37 @@ def alle_daten(root: Path = ROOT) -> list[dict]:
         mitglieder = [titel_voll(e, voll) for e in umfang_liste if zu.get((e["kreis"], e["gesetzesnummer"])) == g["id"]]
         if not mitglieder:
             raise ValueError(f"Gruppe {g['id']} (site/gesetzesgruppen.json) hat keinen Eintrag in site/umfang.json")
-        aus.append({**gruppe_daten(g, mitglieder, modell, umfang, orte), "stand": umfang_datei["stand"]})
+        aus.append({**gruppe_daten(g, mitglieder, dk, umfang, orte, dateien.get(g["id"])), "stand": umfang_datei["stand"]})
     return aus
 
 
 def uebersicht(root: Path = ROOT) -> tuple[list[dict], set[tuple[str, str]]]:
-    """Für die Liste aller Gesetze: je Gruppe eine Zeile (Name, Seite, Zahl der Einträge und Dokumente) und die Schlüssel
-    (Rechtskreis, Gesetzesnummer), die dort nicht mehr einzeln stehen (gruppiert und ohne Lean-Modul)."""
+    """Für die Liste aller Gesetze: je Gruppe eine Zeile (Name, Seite, Zahl der Einträge und Dokumente, davon im Modell) und die
+    Schlüssel (Rechtskreis, Gesetzesnummer), die dort nicht mehr einzeln stehen (gruppiert und ohne Lean-Modul).
+
+    Im Modell sind die Einträge, zu denen `stand/` oder die Instanzen der Gruppe Dokumente führen (`Deckung`): `modell_n` Einträge
+    mit `modell_x` von `modell_dokumente` Dokumenten; `zusatz_n`, `zusatz_x`, `zusatz_dokumente` nur die davon, die nicht einzeln in
+    der Liste aller Gesetze stehen (sie kommen zu deren Summen dazu, ohne etwas doppelt zu zählen)."""
     gruppen = laden(root)
     umfang_liste = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
-    modell = im_modell(_stand(root))
+    stand = _stand(root)
+    modell = im_modell(stand)
+    dk = _deckung(root, umfang_liste, stand)
+    dateien = _dateien()
     zu = zuordnen(umfang_liste, gruppen)
+    gruppiert = {k for k in zu if k not in modell}
     zeilen = []
     for g in gruppen:
         m = [e for e in umfang_liste if zu.get((e["kreis"], e["gesetzesnummer"])) == g["id"]]
+        im = [e for e in m if dk.im_modell((e["kreis"], e["gesetzesnummer"]), e["dokumente"]) > 0]
+        zus = [e for e in im if (e["kreis"], e["gesetzesnummer"]) in gruppiert]
+        x = lambda es: sum(dk.im_modell((e["kreis"], e["gesetzesnummer"]), e["dokumente"]) for e in es)  # noqa: E731
         zeilen.append({"id": g["id"], "name": g["name"], "href": f"gesetze/gruppen/{g['id']}.html", "n": len(m),
                        "einheit": g["einheit"][1] if len(m) != 1 else g["einheit"][0],
-                       "dokumente": sum(e["dokumente"] for e in m)})
-    return zeilen, {k for k in zu if k not in modell}
+                       "dokumente": sum(e["dokumente"] for e in m), "formal": g["id"] in dateien,
+                       "modell_n": len(im), "modell_x": x(im), "modell_dokumente": sum(e["dokumente"] for e in im),
+                       "zusatz_n": len(zus), "zusatz_x": x(zus), "zusatz_dokumente": sum(e["dokumente"] for e in zus)})
+    return zeilen, gruppiert
 
 
 def daten_schreiben(ziel: Path, root: Path = ROOT) -> list[dict]:
@@ -614,7 +652,7 @@ def main() -> int:
         print(f"FEHLER: {exc}", file=sys.stderr)
         return 1
     for d in daten:
-        print(f"{d['id']:28} {d['n']:4} {d['einheit'][1]:15} {d['dokumente']:5} Dokumente, im Modell {d['im_modell']}"
+        print(f"{d['id']:28} {d['n']:4} {d['einheit'][1]:15} {d['dokumente']:5} Dokumente, im Modell {d['im_modell']} Einträge mit {d['dokumente_modell']} Dokumenten"
               + (f", nicht zugeordnet {len(d['nicht_zugeordnet'])}" if d["art"] else ""))
         for nz in d["nicht_zugeordnet"]:
             print(f"    {d['zeilen'][nz['zeile']]['titel']!r}: {nz['ort']!r} – {nz['grund']}")
