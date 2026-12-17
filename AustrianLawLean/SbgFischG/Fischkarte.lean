@@ -22,6 +22,10 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   Verbote in § 21 Abs 3 („Während der Schonzeit dürfen die geschonten Wassertierarten nicht gefangen werden.“)
   stehen im Gesetz. Die Schonzeiten selbst sind hier nicht modelliert.
 
+## Rechtsprechung
+
+Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zu den modellierten Bestimmungen des Fischereigesetzes 2002 gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, „Fischereiberechtigter“, „Schonzeit“).
+
 ## Befunde
 
 * **Kinder bis 15 fischen begleitet (`fischenSbg_begleitet`):** Bis zum vollendeten 15. Lebensjahr ist das Fischen

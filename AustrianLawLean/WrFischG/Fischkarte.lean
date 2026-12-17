@@ -19,6 +19,10 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   Mindestmaß gefangen werden, sind sofort zurückzusetzen (§ 45 Abs 3). Die Schonzeiten selbst sind hier nicht
   modelliert.
 
+## Rechtsprechung
+
+Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischereigesetz gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, „Fischereiberechtigter“, „Schonzeit“).
+
 ## Befunde
 
 * **Verweigerung bis 14 (`karteVerweigert_unter_vierzehn`):** Nach § 30 lit a wird keine Fischerkarte an Personen bis

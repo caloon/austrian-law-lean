@@ -23,6 +23,10 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 15:** Schonzeiten, Mindestfangmaße und Schutz der Laichplätze regelt die Landesregierung durch Verordnung
   (§ 15 lit d und f); die Maße stehen nicht im Gesetz und sind hier nicht modelliert.
 
+## Rechtsprechung
+
+Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger Fischereigesetz gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, „Fischereiberechtigter“, „Schonzeit“).
+
 ## Befunde
 
 * **Unter sieben keine Erlaubnis (`erlaubnisZulaessig_unter_sieben`):** Nach § 12 Abs 2 Satz 3 darf an Personen unter

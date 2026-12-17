@@ -20,6 +20,10 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
   während der Schonzeit oder unter dem Brittelmaß ist nach § 32 Abs 2 verboten. Die Schonzeiten selbst sind hier
   nicht modelliert.
 
+## Rechtsprechung
+
+Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. Die Rechtssätze VwGH Ro 2017/03/0012 und 86/03/0134 betreffen Vorgängerfassungen (Tiroler Fischereigesetze 1925, 1952, 2002) und andere Paragraphen. Die einzige gefundene Entscheidung, LVwG Tirol LVwG-2026/50/0987-4 vom 17. 6. 2026 (ECLI:AT:LVWGTI:2026:LVwG.2026.50.0987.4), betrifft den Nachweis der fachlichen Eignung nach § 16; sie ist kein Höchstgericht und wird hier nicht herangezogen (RIS-Abfragen am 17. 12. 2026).
+
 ## Befunde
 
 * **Ausstellung erst ab 14 (`tirolKarteAusstellbar_unter_vierzehn`):** Die Karte setzt nach § 16 Abs 2 das vollendete
