@@ -2573,6 +2573,8 @@ import AustrianLawLean.ZPO.Auktorbenennung
 import AustrianLawLean.ZPO.Auslandszustellung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Beweisaufnahme276
+import AustrianLawLean.ZPO.BeweisaufnahmeAkten286
+import AustrianLawLean.ZPO.BeweisaufnahmeAusland290
 import AustrianLawLean.ZPO.BeweisaufnahmeRichter282
 import AustrianLawLean.ZPO.Beweisregeln266
 import AustrianLawLean.ZPO.EuropaeischesMahnverfahren252
@@ -2614,6 +2616,10 @@ import AustrianLawLean.ZPO.TagsatzungErstreckung
 import AustrianLawLean.ZPO.UnterbrechungAnwalt160
 import AustrianLawLean.ZPO.UnterbrechungVerfahren
 import AustrianLawLean.ZPO.UnterbrechungWirkung163
+import AustrianLawLean.ZPO.Urkundenbeweis292
+import AustrianLawLean.ZPO.UrkundenEchtheit311
+import AustrianLawLean.ZPO.UrkundenVorlage299
+import AustrianLawLean.ZPO.UrkundenVorlageVerweigerung305
 import AustrianLawLean.ZPO.Verbindung187
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Verfahrenshilfe
