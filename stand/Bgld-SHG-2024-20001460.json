@@ -1,0 +1,52 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001460",
+  "indizes": [
+    "9200 Sozialhilfe, Grundsicherung, Mindestsicherung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40026464",
+      "hash": "sha256:f3f2ef07883dfdaf9b925d90c34287ecda2ea75d8d7b0bc57197c7a751138de0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40026465",
+      "hash": "sha256:36ce32acce3d88ab99bdaed65498e0981f8c022db1b9de38afc01618f4b5b5eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40026446",
+      "hash": "sha256:187a2f6f515b0ce195afc72d882ea948e32d86905ec88fb8a8fc0fcf616d9de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ],
+      "notiz": "nur Verweis in § 23 Abs 1 (Fälle der Pflege), Inhalt nicht modelliert"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000312",
+  "indizes": [
+    "38 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40019910",
+      "hash": "sha256:34dfaa5d2bb4f01de16a6ce0612bf8ed5874607e90690bee05d5a636536052e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LKT40016129",
+      "hash": "sha256:1637c1eb37362667946f49e80de7f45b2da72c738b06ed37138883027c669b25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40011834",
+      "hash": "sha256:49e9a5d9f03e6dfa5ca22632a90ccc7af20be0e8609e33f1fbba860b9918dc44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40017392",
+      "hash": "sha256:8cf2971d9e08de0701473098401282e34686530da5cc10b58e9158c6118a7338",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40011842",
+      "hash": "sha256:83153b5e014d5bbf67e0adae6566607ff7af49ab242b560503f3220805f0fe3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40017394",
+      "hash": "sha256:8620cde73577381927a6b0e676c335c2c9a11c4f6be9c3ac0c0a206237eeb041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

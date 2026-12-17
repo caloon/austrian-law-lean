@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000380",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40019895",
+      "hash": "sha256:ee3266d132cd0b46a5395c12aad4f40975826f62e7c2cb22e9572637a3cff4c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40019897",
+      "hash": "sha256:f11192e2c794987b2fc129f9713fc242a68b5f0481ff2bcf3ecafb1e6e4afaa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Lebensunterhalt.lean"
+      ]
+    }
+  ]
+}

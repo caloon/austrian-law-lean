@@ -1,0 +1,203 @@
+{
+  "gesetzesnummer": "20013273",
+  "indizes": [
+    "82/07 Sonstiges Gesundheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280442",
+      "hash": "sha256:79be6cdab1c2669bf279b49b43f2f0b1155d78070bc28286aa7d8765d5b37be1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280443",
+      "hash": "sha256:d9c4a80fd9c48a1d253bc517da39493231e6292cdb9cf3e084955474a0d6b19d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280444",
+      "hash": "sha256:3579eedfe7df3c362f2fb06a2ed5d3b6e1046c1a08f91285a336325ccc200ac9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40280445",
+      "hash": "sha256:838b35b7aa52ca523dbe788e766da66a42d56817541ce1a8b0fe4666cad7106e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40280446",
+      "hash": "sha256:33ca66a555d1bd59c955fb6b56e159cee712cf69796c2ca3d68432c1c1582479",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40280447",
+      "hash": "sha256:2d60f96182b436bea88bf2938e5c10bb94813ed95c3cc87066e85844f2734e4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40280448",
+      "hash": "sha256:228a383b12cdb0f78bd7ded6b97ca773bea8be10a02d6ca8ccc1f3a2a6a38462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40280449",
+      "hash": "sha256:ef2ed4ca53131575dbb16441733fe8bbf5233ba386a97d609b986488dd81452c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40280450",
+      "hash": "sha256:59b2b94efb32db3a3c0b0f3addaa49e8f3874a0f3c5a855cab357e07a2d72edb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40280451",
+      "hash": "sha256:6a6a6ae0debd35dff9abda9454cfc39770ff22cd6bf6c2faa1c638c2dc7ede8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280452",
+      "hash": "sha256:468ae72f327847030483db15ca6d939707b6d74e6baad0e04a5b863b41b4dd49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40281001",
+      "hash": "sha256:bc310576a924ba0f14eaba6c2f896db2005ebaead705f9ebf22e05df49ef9337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40280454",
+      "hash": "sha256:fc5dde1011db5dc982aaeda47c00ce136513b5e4674a8fc5eb216145aa65dc6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40280455",
+      "hash": "sha256:691004bedde70eca44ed856f6990a568eebb47c85be81f57de61b3653033dd70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40281002",
+      "hash": "sha256:5912220922e6a1054982a80bf416496a64a0a6c10cd1f8b9f7df5f326ba405c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    }
+  ]
+}

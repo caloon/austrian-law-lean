@@ -529,6 +529,7 @@ import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
+import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BierStG.SchaumweinWein
@@ -702,6 +703,8 @@ import AustrianLawLean.EKBFG.Beitrag
 import AustrianLawLean.EKBSG.Beitrag
 import AustrianLawLean.EKEG.Eigenkapitalersatz
 import AustrianLawLean.EKHG.Haftung
+import AustrianLawLean.EKPG.Datenhaltung
+import AustrianLawLean.EKPG.Untersuchungsprogramm
 import AustrianLawLean.ElAbgG.Abgabe
 import AustrianLawLean.ElWG.Eigenerzeugung
 import AustrianLawLean.ElWG.Lieferung
@@ -883,6 +886,7 @@ import AustrianLawLean.Faelle.Einrueckung
 import AustrianLawLean.Faelle.Einzelkundgebung
 import AustrianLawLean.Faelle.Eisenbahn
 import AustrianLawLean.Faelle.Elektrikerin
+import AustrianLawLean.Faelle.ElternKindPass
 import AustrianLawLean.Faelle.Energieausweis
 import AustrianLawLean.Faelle.Energiegemeinschaften
 import AustrianLawLean.Faelle.Energierechnung
@@ -1139,6 +1143,7 @@ import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
+import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
@@ -1204,6 +1209,8 @@ import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Journalisten
+import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
+import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
@@ -1217,6 +1224,7 @@ import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.Konsumentenschutz
@@ -1257,6 +1265,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
+import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Paketsteuer
@@ -1290,6 +1299,8 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
+import AustrianLawLean.Fragen.SozialhilfeLaender
+import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Strafprozess
@@ -1351,6 +1362,7 @@ import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
+import AustrianLawLean.Fragen.WohnbaufoerderungVier
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
@@ -1548,6 +1560,8 @@ import AustrianLawLean.JournG.FreieMitarbeiter
 import AustrianLawLean.JournG.Kuendigung
 import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
+import AustrianLawLean.Jugendschutz.Allaussagen
+import AustrianLawLean.Jugendschutz.Ausgehzeiten
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
@@ -1609,6 +1623,9 @@ import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.Kuendigung
+import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
@@ -1654,8 +1671,11 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnSHG.Anspruch
+import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.KtnWBFG.Foerderungswerber
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
@@ -1806,6 +1826,7 @@ import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
+import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
@@ -1827,8 +1848,10 @@ import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
+import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
+import AustrianLawLean.OoeSHG.Anspruch
 import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
@@ -1948,6 +1971,8 @@ import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.SbgSHG.Ersatz
+import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
@@ -2186,12 +2211,15 @@ import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirStrG.Bauabstand
+import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchspflicht
 import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
+import AustrianLawLean.TMSG.Anspruch
+import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.Ruecktritt
 import AustrianLawLean.TNG.Zahlung
@@ -2235,6 +2263,7 @@ import AustrianLawLean.UGB.BuecherVorlageGericht
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
+import AustrianLawLean.UGB.FautfrachtZusammengesetzteReisen
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2242,10 +2271,12 @@ import AustrianLawLean.UGB.FirmenbuchFuehrung
 import AustrianLawLean.UGB.FirmenbuchJuristischePersonenEhepakte
 import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Frachtgeschaeft
+import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.Gesetzeskopf
 import AustrianLawLean.UGB.Gewinnausschuettung
 import AustrianLawLean.UGB.GremiumUmsetzung
+import AustrianLawLean.UGB.GueterAngabenGefaehrlicheGueter
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HaftungGehilfenFolgefrachtfuehrer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
@@ -2266,6 +2297,7 @@ import AustrianLawLean.UGB.Konzernlagebericht
 import AustrianLawLean.UGB.Ladeschein
 import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.Lagergeschaeft
+import AustrianLawLean.UGB.LiegegeldLadezeitBerechnung
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
@@ -2298,6 +2330,7 @@ import AustrianLawLean.UGB.SchifferKrankenfuersorge
 import AustrianLawLean.UGB.SchifferKreditVerkauf
 import AustrianLawLean.UGB.SchifferLadungVerbodmung
 import AustrianLawLean.UGB.SchifferPflichtenReeder
+import AustrianLawLean.UGB.SchifferTodSchiffsverlust
 import AustrianLawLean.UGB.SchifferVertretungsbefugnis
 import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
 import AustrianLawLean.UGB.Speditionsgeschaeft
@@ -2305,6 +2338,7 @@ import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
 import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
+import AustrianLawLean.UGB.UmladungVerdeckLadezeit
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 import AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
@@ -2313,6 +2347,7 @@ import AustrianLawLean.UGB.Unternehmer
 import AustrianLawLean.UGB.VerfuegungsrechtEmpfaenger
 import AustrianLawLean.UGB.Verklarung
 import AustrianLawLean.UGB.Warenkauf
+import AustrianLawLean.UGB.WartezeitRuecktrittFautfracht
 import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
 import AustrianLawLean.UGB.Zahlungsverzug
@@ -2389,6 +2424,7 @@ import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
 import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.VbgKJG.Querschnitt
+import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt
 import AustrianLawLean.VbVG.Verantwortlichkeit
