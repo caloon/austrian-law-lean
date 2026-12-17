@@ -245,6 +245,7 @@ def doc_felder(d: dict) -> dict:
         "kurztitel": a.get("Kurztitel", ""),
         "titel": a.get("Titel", ""),
         "gesetzesnummer": k.get("Gesetzesnummer", ""),
+        "aenderung": (k.get("Aenderung") or "").strip() or None,
     }
 
 
@@ -1521,17 +1522,28 @@ def no_massnahmen(koerper: str, bez: str = "") -> list[NoMassnahme] | None:
                 return None
             ws = [_no_wirkung(m, "w")] if m.group("wk") else [None]
             if m.group("wk") and m.group("zt"):
+                # „mit Wirksamkeit vom X und vom Y je eine …“: nur sicher, wo der erste Tag „mit Wirksamkeit vom“ lautet (das zweite „vom“
+                # ist dann ebenfalls einer), mit „je eine“ an einem Ort (unten); sonst nicht geraten (`None`)
+                if m.group("wk") != "mit Wirksamkeit vom":
+                    return None
                 ws.append(("ab", no_datum_iso(m, "z")))
             teile = []
             pos = 0
             for tm in NO_ERR_TEIL.finditer(m.group("teile")):
-                teile.append((NO_ZAHLWORT[tm.group("zz")], tm.group("ort")))
+                teile.append((NO_ZAHLWORT[tm.group("zz")], tm.group("ort"), tm.group(0).startswith("je ")))
                 pos = tm.end()
             if not teile or m.group("teile")[pos:].strip():
                 return None
-            # ein Ortsteil kann mehrere Orte nennen („je eine … in A und in B“, „in A, B und C“)
+            # ein Ortsteil kann mehrere Orte nennen („je eine … in A und in B“); ohne „je“ ist unklar, ob die Zahl für jeden Ort oder
+            # für alle zusammen gilt („zwei Notarstellen mit dem Amtssitz in A und B“), und mit mehreren Tagen, ob jeder Ort jeden Tag
+            # bekommt: beides wird nicht geraten
+            for z, ortstring, je in teile:
+                if len(re.split(r", | und (?:in )?", ortstring)) > 1 and not je:
+                    return None
+            if len(ws) > 1 and (len(teile) > 1 or len(re.split(r", | und (?:in )?", teile[0][1])) > 1 or teile[0][0] != 1 or not teile[0][2]):
+                return None
             for w in ws:
-                for z, ortstring in teile:
+                for z, ortstring, _ in teile:
                     for o in re.split(r", | und (?:in )?", ortstring):
                         aus.append(NoMassnahme("errichten", sprengel, no_ort(o), None, None, z, None, w))
             continue
@@ -1630,7 +1642,7 @@ def no_titel(kt: str) -> NoTitel | None:
         orte.append(no_stelle(m.group("a"))[0])
     if not orte:
         return None
-    return NoTitel(arten, orte, ordnungen)
+    return NoTitel(arten, list(dict.fromkeys(orte)), ordnungen)        # jeder Ort einmal, in der Reihenfolge des Kurztitels
 
 
 NO_INGRESS = re.compile(r"[Aa]uf Grund des § (?P<p>\d+) (?:der )?Notariats(?:ordnung|verordnung)(?P<r>[^:]*?),? wird verordnet:")
@@ -1705,6 +1717,7 @@ class Notar:
     massnahmen: list[NoMassnahme] | None
     titel_arten: list[str] | None
     titel_orte: list[str] | None
+    geaendert_durch: str | None = None         # `Aenderung` im Kopf (§ 0): die Fassung des RIS ist durch diese Vorschrift geändert
 
 
 def no_ordnungen_anhaengen(massn: list[NoMassnahme], ordnungen: list[tuple[str, int]]) -> list[str]:
@@ -1769,7 +1782,10 @@ def notar(q: Quelle, e: Eintrag, offen: list[str]) -> Notar:
         offen.append(f"{e.gesetzesnummer} ({k0['organ']}): Tag der Ausgabe des Stücks nicht gelesen")
     n = Notar(e.gesetzesnummer, k0["nor"], [f["nor"] for f in rest], k0["kurztitel"], teil, nr, jahr, verordnet, ausgabe,
               k0["inkraft"], inkraft_text, grundlage, massn, titel.arten if titel else (["verfahren"] if verfahren else None),
-              titel.orte if titel else None)
+              titel.orte if titel else None, k0["aenderung"])
+    if n.geaendert_durch is not None:
+        offen.append(f"{e.gesetzesnummer} ({k0['organ']}): geändert durch {n.geaendert_durch}: Maßnahmen und Wortlaut aus der geänderten Fassung, "
+                     "nicht aus der Stammfassung")
     for feld, wert in (("Maßnahmen", n.massnahmen), ("Ermächtigung", n.grundlage), ("Art im Kurztitel", n.titel_arten)):
         if wert is None and not (verfahren and feld == "Ermächtigung"):
             offen.append(f"{e.gesetzesnummer} ({k0['organ']}): {feld} nicht sicher gelesen")
@@ -1778,7 +1794,8 @@ def notar(q: Quelle, e: Eintrag, offen: list[str]) -> Notar:
 
 def no_ausgabe_des_stuecks(q: Quelle, teil: str, nr: int, jahr: int, verordnet: str | None, kurztitel: str = "") -> str | None:
     """Der Tag der Ausgabe des Stücks aus Seite 1 des BGBl (authentisch, RIS `BgblPdf`), wenn das Stück diese Verordnung führt; sonst
-    (ein Stück unter anderer Nummer, wie bei den Scheidemünzen) aus einem der Nachbarstücke; `None`, wo keines sie führt (JMVBl: kein Datum)."""
+    (ein Stück unter anderer Nummer, wie bei den Scheidemünzen) aus einem der Nachbarstücke; `None`, wo keines sie führt (JMVBl: kein Datum).
+    Fehlt das Stück unter der eigenen Nummer im Zwischenspeicher, kommt `NichtImSpeicher` heraus (`--pruefen`: Exit 2, nicht „weicht ab“)."""
     if teil == "JMVBl":
         return None
     if teil in ("I", "II"):                    # BGBl authentisch (Datensatz mit Ausgabedatum), soweit das RIS ihn führt; sonst das PDF
@@ -1791,8 +1808,12 @@ def no_ausgabe_des_stuecks(q: Quelle, teil: str, nr: int, jahr: int, verordnet: 
             continue
         try:
             text = q.bgbl_stueck(n, jahr, teil)
-        except (NichtImSpeicher, ValueError):
-            continue
+        except NichtImSpeicher:
+            if abstand == 0:
+                raise                          # das eigene Stück fehlt im Zwischenspeicher: nicht „nicht gelesen“, sondern Exit 2 (wie bei den Scheidemünzen)
+            continue                           # ein Nachbarstück, das nicht im Zwischenspeicher liegt, gilt als nicht gefunden
+        except ValueError:
+            continue                           # das RIS führt das PDF nicht (oder es hat keinen Text)
         if no_stueck_enthaelt(text, nr, teil, verordnet, kurztitel):
             tag = no_ausgabe(text)
             if tag is not None:
@@ -1847,6 +1868,7 @@ def notarstellen_lean(q: Quelle, offen: list[str]) -> str:
                  f"inkraftText := {lean_datum(n.inkraft_text)},\n"
                  f"    grundlage := {lean_notar_grundlage(n.grundlage)},\n"
                  f"    titelArten := {lean_liste(n.titel_arten, lean_art)}, titelOrte := {lean_liste(n.titel_orte, lean_string)},\n"
+                 f"    geaendertDurch := {lean_option_string(n.geaendert_durch)},\n"
                  f"    massnahmen := {lean_liste(n.massnahmen, lean_notar_massnahme)} }}"
                  f"{',' if i + 1 < len(liste) else ''}\n")
     z.append("]\n\nend AustrianLawLean.Gruppen.Notarstellen\n")

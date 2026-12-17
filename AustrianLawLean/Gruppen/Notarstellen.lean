@@ -16,14 +16,17 @@ sie importieren können.
 
 Fassung: RIS, Notariatsordnung (NO) § 9 (`NOR40015658`, geltende Fassung, im RIS abgerufen für den Stichtag 16. Dezember 2026), Bundesgesetzblattgesetz 2004 § 11
 (`NOR40045914`, Stammfassung BGBl. I Nr. 100/2003). Das RIS führt § 9 NO nur in der Fassung seit 1. 6. 1999 (`NOR40015658`, bis heute unverändert); eine ältere
-Fassung gibt es dort nicht, also auch keinen `historisch`-Eintrag in `stand/NO-10001677.json`. Die Verordnungen von 1885 bis 1999 stützen sich auf frühere Fassungen,
-die das Modell nicht kennt (siehe Nicht modelliert).
+Fassung gibt es dort nicht, also auch keinen `historisch`-Eintrag in `stand/NO-10001677.json`. Die Grenze liegt im Mai/Juni 1999: Die 105 BGBl-Verordnungen davor (die letzte ist
+BGBl. II Nr. 154/1999, in Kraft am 15. 5. 1999) stützen sich auf frühere Fassungen von § 9 NO, die das Modell nicht kennt (siehe Nicht modelliert); die 137 danach (die erste ist
+BGBl. II Nr. 190/1999, in Kraft am 25. 6. 1999) auf die zitierte Fassung. Die 2 Verfahrensverordnungen von 1885 und 1887 haben keine Ermächtigung aus § 9 NO.
 
 Zitate (Rechtsgrundlage, geltende Fassung):
 * **§ 9 Abs 1 NO (Satz 1):** „Der Bundesminister für Justiz wird ermächtigt, durch Verordnung weitere Notarstellen zu errichten oder den Amtssitz von Notarstellen an einen anderen Ort zu verlegen, wenn dies zur ortsnahen Betreuung der Bevölkerung unter Bedachtnahme auf den Grundsatz der persönlichen Amtsausübung durch den Notar, insbesondere wegen einer wesentlichen Änderung der Gerichtsorganisation, der Bevölkerungszahl, der wirtschaftlichen oder der Verkehrsverhältnisse in dem in Betracht kommenden Gerichtsbezirk oder wegen einer wesentlichen Änderung des Wirkungskreises der Notare, erforderlich ist.“
 * **§ 9 Abs 1 NO (Satz 2):** „Desgleichen wird der Bundesminister für Justiz ermächtigt, durch Verordnung bestehende Notarstellen aufzulassen, wenn sich die Verhältnisse entsprechend geändert haben.“
 * **§ 9 Abs 2 NO:** „Vor der Vermehrung oder Verminderung der Zahl der Notarstellen und vor Verlegung des Amtssitzes an einen anderen Ort ist ein Gutachten der Notariatskammer einzuholen.“
 * **§ 11 Abs 1 BGBlG 2004:** „Verlautbarungen im Bundesgesetzblatt mit verbindlichem Inhalt treten, soweit darin oder gesetzlich nicht ausdrücklich anderes bestimmt ist, mit Ablauf des Tages der Freigabe zur Abfrage in Kraft. Jede Nummer des Bundesgesetzblattes hat diesen Tag zu enthalten.“ Für die Verordnungen von 1947 bis 1996 und 1997 bis 2003 gilt das BGBlG 2004 nicht; das Modell nimmt an, dass auch dort die Verordnung nach Ablauf des Tages der Ausgabe des Stücks in Kraft tritt, und prüft das gegen das Inkrafttretensdatum des RIS (Annahme, keine Prüfung der damaligen Rechtslage).
+* **§ 11 Abs 2 BGBlG 2004:** „Im Fall des § 7 Abs. 3 treten Verlautbarungen im Bundesgesetzblatt mit verbindlichem Inhalt, soweit darin oder gesetzlich nicht ausdrücklich anderes bestimmt ist, mit Ablauf des Tages in Kraft, an dem das Bundesgesetzblatt, das die Verlautbarung enthält, herausgegeben und versendet wird“. Ob eine der 242 Verordnungen unter § 7 Abs 3 BGBlG 2004 fällt, ist nicht geprüft (§ 7 Abs 3 ist nicht gelesen); das Modell nimmt für alle den Tag der Ausgabe des Stücks.
+* **Vorgängernorm (nur gelesen, nicht zitiert und nicht in `stand/`):** Für die Jahrgänge 1985 bis 1996 steht § 4 Abs 1 des Bundesgesetzblattgesetzes 1985 (BGBl. Nr. 200/1985, im RIS Gesetzesnummer 10000816, bis 31. 12. 1996 in Kraft, danach aufgehoben durch BGBl. Nr. 660/1996) im RIS: Die rechtsverbindende Kraft beginnt, wenn nicht anderes bestimmt ist, nach Ablauf des Tages der Kundmachung, und als Tag der Kundmachung gilt der Tag, an dem das Stück herausgegeben und versendet wird (am 17. 12. 2026 im RIS gelesen). Das entspricht der Annahme. Für 1885 bis 1984 und 1997 bis 2003 wurde keine Vorgängernorm gesucht; dort bleibt es bei der Annahme.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -35,11 +38,12 @@ Siehe `AustrianLawLean/Gruppen/NotarstellenPruefung.lean`.
 
 * Ob eine Errichtung, Verlegung oder Auflassung nach § 9 Abs 1 NO ‚erforderlich‘ war (unbestimmter Rechtsbegriff), und ob das Gutachten der
   Notariatskammer (§ 9 Abs 2 NO) vorlag: Beides steht in keiner Verordnung.
-* Der Wortlaut von § 9 NO vor dem 1. 6. 1999: Er steht nicht im RIS; die Zitate des Kopfs gelten für die heutige Fassung, nicht für die Zeit der älteren Verordnungen.
+* Der Wortlaut von § 9 NO vor dem 1. 6. 1999: Er steht nicht im RIS; die Zitate des Kopfs gelten für die Fassung seit 1. 6. 1999, nicht für die 105 BGBl-Verordnungen davor. Für sie sagt der Satz `ermaechtigung_9` nur, dass der Eingang § 9 nennt, nicht was § 9 damals bestimmte.
 * Wer die Stelle innehat (Namen der Amtsinhaber stehen in einzelnen Texten und sind nicht übernommen), die Ausschreibung und die Besetzung
   (§§ 10, 11 NO) und die Zahl der Stellen vor der ersten Verordnung der Gruppe (der Anfangsbestand ist unbekannt).
 * Ob ein Sprengel ein Gerichtsbezirk ist: Die Verordnungen nennen den Sprengel eines Landesgerichts (oder Kreisgerichts bis 1993); eine Liste der
   Gerichte liegt im Projekt nicht vor, die Prüfung bleibt deshalb ohne Liste `offen`.
+* Die Fassung der Verordnung: Das RIS führt zwei Verordnungen in einer geänderten Fassung (`geaendertDurch`); die Daten stammen aus dieser Fassung, nicht aus der Stammfassung (siehe `fassungUnveraendert`).
 * Ob eine Verordnung auf einen Tag vor ihrem Inkrafttreten zurückwirken darf: § 9 NO sagt dazu nichts; solche Maßnahmen sind `offen`, nie ‚verletzt‘.
 
 Keine Rechtsauskunft. Siehe README.
@@ -59,9 +63,9 @@ inductive Organ where
   | jmvbl (nr jahr : Nat)
   deriving DecidableEq, Repr
 
-/-- Die Art einer Maßnahme: Errichtung einer Notarstelle, Verlegung des Amtssitzes, Auflassung (alle drei § 9 Abs 1 NO), oder die Regelung des
-Verfahrens der Besetzung (keine Maßnahme an einer Stelle). Eine Festlegung der Stellenzahl eines Sprengels allein (ohne Errichtung oder
-Auflassung) kommt in keiner Verordnung der Gruppe vor und hat deshalb keinen Konstruktor. -/
+/-- Die Art einer Maßnahme: Errichtung einer Notarstelle, Verlegung des Amtssitzes, Auflassung (alle drei § 9 Abs 1 NO in der Fassung seit 1. 6. 1999), oder die
+Regelung des Verfahrens der Besetzung (keine Maßnahme an einer Stelle). Eine ‚Festlegung der Stellenzahl eines Sprengels‘ (so die Beschreibung der Gruppe auf der
+Webseite) kommt in keiner Verordnung vor, und § 9 Abs 1 NO sieht in dieser Fassung nur Errichten, Verlegen und Auflassen vor; sie hat deshalb keinen Konstruktor. -/
 inductive Art where
   | errichten
   | verlegen
@@ -82,7 +86,7 @@ def Wirkung.tag : Wirkung → Datum
 
 /-- Eine Maßnahme einer Verordnung. `sprengel` ist der Sprengel eines Landesgerichts (‚Kreisgericht …‘ bis 1993) wörtlich normalisiert, `ort` der
 Amtssitz der neuen (errichten) oder verlegten (verlegen) Stelle nach der Maßnahme, `von` der Ort der Stelle, die verlegt oder aufgelassen wird,
-`vonNr` ihre Nummer am Ort (‚Dornbirn II‘ ist `von = "Dornbirn"`, `vonNr = some 2`), `zahl` die Zahl der Stellen (nur wo der Text sie nennt),
+`vonNr` ihre Nummer am Ort (‚Dornbirn II‘ ist `von = "Dornbirn"`, `vonNr = some 2`), `zahl` die Zahl der Stellen (bei Errichtungen das Zahlwort des Textes, bei Verlegung und Auflassung 1 aus der Einzahl des Musters ‚der Notarstelle‘; wo der Text nichts hergibt, `none`),
 `ordnung` die Ordnungszahl aus dem Kurztitel (‚einer vierten Notarstelle‘) und `wirkung` den Tag der Wirksamkeit (`none`, wo der Text keinen nennt). -/
 structure Massnahme where
   art : Art
@@ -104,7 +108,8 @@ structure Grundlage where
 /-- Eine Instanz der Gruppe: eine Verordnung. `titel` ist der Kurztitel des RIS; `ausgabe` der Tag der Ausgabe des Stücks (Kundmachung, `none` bei
 Verlautbarung im JMVBl); `inkraft` das Inkrafttretensdatum des RIS; `inkraftText` der Tag, den der Wortlaut selbst nennt (‚Diese Verordnung tritt mit …
 in Kraft‘); `titelArten` und `titelOrte` die Arten und Orte, die der Kurztitel nennt; `massnahmen` die gelesenen Maßnahmen (`none`: der Wortlaut folgt
-keiner bekannten Form, nicht gelesen). -/
+keiner bekannten Form, nicht gelesen); `geaendertDurch` die Änderung, die das RIS im Kopf (§ 0) nennt (`none`: das RIS führt keine; sonst stammen Wortlaut und Maßnahmen aus der
+geänderten Fassung, nicht aus der Stammfassung). -/
 structure Verordnung where
   titel : String
   organ : Organ
@@ -118,13 +123,9 @@ structure Verordnung where
   grundlage : Option Grundlage
   titelArten : Option (List Art)
   titelOrte : Option (List String)
+  geaendertDurch : Option String
   massnahmen : Option (List Massnahme)
   deriving Repr
-
-/-- Alle Instanzen erfüllen die dreiwertige Prüfung `p` (`ja`) oder keine verletzt sie und mindestens eine ist offen (`offen`); verletzt eine, ist das
-Ergebnis `nein`. -/
-def alle (l : List Verordnung) (p : Verordnung → Wertung) : Wertung :=
-  l.foldl (fun r v => und r (p v)) ja
 
 /-- Anzahl der Instanzen, bei denen die Prüfung `p` das Ergebnis `w` hat. -/
 def zaehle (l : List Verordnung) (p : Verordnung → Wertung) (w : Wertung) : Nat :=
@@ -179,8 +180,9 @@ def wirktZurueck (v : Verordnung) : Bool :=
 
 /-! ## Ermächtigung -/
 
-/-- Der Eingang stützt die Verordnung auf § 9 NO (Errichtung, Verlegung und Auflassung stehen alle in § 9 Abs 1 NO). `offen` für die Verfahrensverordnungen
-(kein Eingang) und wo der Eingang nicht gelesen ist; `nein`, wo er einen anderen Paragraphen nennt. -/
+/-- Der Eingang stützt die Verordnung auf § 9 NO. In der Fassung seit 1. 6. 1999 stehen Errichtung, Verlegung und Auflassung alle in § 9 Abs 1 NO; für die Verordnungen
+davor (105) ist der damalige Wortlaut im RIS nicht abrufbar, `ja` heißt dort nur: Der Eingang nennt § 9, nicht, dass § 9 damals diese Ermächtigung enthielt. `offen` für die
+Verfahrensverordnungen (kein Eingang) und wo der Eingang nicht gelesen ist; `nein`, wo er einen anderen Paragraphen nennt. -/
 def ermaechtigungParagraph9 (v : Verordnung) : Wertung :=
   match v.massnahmen, v.grundlage with
   | some ms, some g =>
@@ -193,6 +195,13 @@ def fassungNichtJuenger (v : Verordnung) : Wertung :=
   match v.grundlage, v.organ with
   | some ⟨_, some f⟩, .bgbl b => ofBool (f.jahr ≤ b.jahr)
   | _, _ => offen
+
+/-- Das RIS führt keine Änderung der Verordnung (`ja`): Maßnahmen und Wortlaut stammen aus der Stammfassung. Führt es eine (`geaendertDurch`), ist das Ergebnis `offen`: Die
+Daten stammen dann aus der geänderten Fassung, und ob die Stammfassung dasselbe sagte, ist nicht geprüft (BGBl. II Nr. 20/2015 hieß in der Stammfassung ‚Braunau Schärding‘). -/
+def fassungUnveraendert (v : Verordnung) : Wertung :=
+  match v.geaendertDurch with
+  | none => ja
+  | some _ => offen
 
 /-! ## Kurztitel und Wortlaut -/
 
@@ -317,16 +326,21 @@ def verbinde : Option Wertung → Option Wertung → Option Wertung
   | some a, some b => some (und a b)
 
 /-- Die Ergebnisse je Verordnung in der Reihenfolge der Liste (Inkrafttreten, Gesetzesnummer), mit dem Stand je Amtssitz fortgeschrieben:
-(Ordnungszahl fortlaufend, Stelle vorhanden), jeweils `none`, wo die Verordnung keine solche Maßnahme enthält. Nicht gelesene Verordnungen schreiben nichts fort. -/
+(Ordnungszahl fortlaufend, Stelle vorhanden), jeweils `none`, wo die Verordnung keine solche Maßnahme enthält. Eine nicht gelesene Verordnung (`massnahmen = none`) ist in beiden
+Ergebnissen `offen` und macht den Stand aller Amtssitze unbekannt (leerer Zustand): Was sie ändert, ist nicht bekannt, spätere Ergebnisse dürfen sich nicht auf den Stand davor
+stützen. -/
 def lauf (lesart : Lesart) : Zustand → List Verordnung → List (Option Wertung × Option Wertung)
   | _, [] => []
   | z, v :: rest =>
-    let (o, s, z') := (v.massnahmen.getD []).foldl
-      (fun (acc : Option Wertung × Option Wertung × Zustand) m =>
-        let (o1, s1, z1) := schritt lesart acc.2.2 m
-        (verbinde acc.1 o1, verbinde acc.2.1 s1, z1))
-      (none, none, z)
-    (o, s) :: lauf lesart z' rest
+    match v.massnahmen with
+    | none => (some offen, some offen) :: lauf lesart [] rest
+    | some ms =>
+      let (o, s, z') := ms.foldl
+        (fun (acc : Option Wertung × Option Wertung × Zustand) m =>
+          let (o1, s1, z1) := schritt lesart acc.2.2 m
+          (verbinde acc.1 o1, verbinde acc.2.1 s1, z1))
+        (none, none, z)
+      (o, s) :: lauf lesart z' rest
 
 /-- Wie oft das Ergebnis `w` in einer Liste von Ergebnissen vorkommt. -/
 def anzahl (ws : List (Option Wertung)) (w : Wertung) : Nat := (ws.filter (· == some w)).length
@@ -339,20 +353,25 @@ def stelleErgebnisse (lesart : Lesart) (l : List Verordnung) : List (Option Wert
 
 /-! ## Stellenzahl je Sprengel -/
 
-/-- Die Änderung der Stellenzahl im Sprengel durch eine Maßnahme: Errichtung `+k`, Auflassung `-k`; die Verlegung wird nicht gerechnet (die Verordnung
-nennt einen Sprengel; ob Alt- und Neuort darin liegen, steht nicht im Text). `none`, wo die Zahl `k` fehlt. -/
-def sprengelDelta (m : Massnahme) : Option Int :=
+/-- Die Änderung der Stellenzahl im Sprengel durch eine Maßnahme, als Paar (günstigster Fall, ungünstigster Fall): Errichtung `+k`, Auflassung `-k`. Bei der Verlegung
+nennt die Verordnung einen Sprengel, die Stelle am alten Ort liegt darin (Annahme), der neue Ort aber kann im Sprengel liegen (`0`) oder außerhalb (`-1`): Eine Liste der Orte je
+Sprengel gibt es nicht, im Text steht es nicht (BGBl. Nr. 81/1959 verlegt im Sprengel Wien eine Stelle von Wien-Innere Stadt nach Mödling, also aus dem Sprengel hinaus). Der
+Fall, dass eine Stelle von außen in den Sprengel verlegt wird, ist ausgeschlossen (Annahme). `none`, wo die Zahl `k` fehlt. -/
+def sprengelDelta (m : Massnahme) : Option (Int × Int) :=
   match m.art, m.zahl with
-  | .errichten, some k => some (k : Int)
-  | .auflassen, some k => some (-(k : Int))
-  | .verlegen, _ => some 0
-  | .verfahren, _ => some 0
+  | .errichten, some k => some ((k : Int), (k : Int))
+  | .auflassen, some k => some (-(k : Int), -(k : Int))
+  | .verlegen, _ => some (0, -1)
+  | .verfahren, _ => some (0, 0)
   | _, none => none
 
-/-- Der Lauf je Sprengel: laufende Summe und kleinste Summe (`mind`, nie über 0), und ob jede Maßnahme ihre Zahl hatte. -/
+/-- Der Lauf je Sprengel: laufende Summe und kleinste Summe (`mind`, nie über 0) im günstigsten Fall (Verlegungen bleiben im Sprengel), dasselbe im ungünstigsten Fall
+(`summeAus`, `mindAus`: jede Verlegung verlässt den Sprengel), und ob jede Maßnahme ihre Zahl hatte. Es gilt `mindAus ≤ mind ≤ 0`. -/
 structure SprengelLauf where
   summe : Int
   mind : Int
+  summeAus : Int
+  mindAus : Int
   vollstaendig : Bool
   deriving DecidableEq, Repr
 
@@ -365,24 +384,27 @@ def sprengelSchritt (z : SprengelZustand) (m : Massnahme) : SprengelZustand :=
   | none => z
   | some s =>
     let k := sprengelSchluessel s
-    let alt := (z.lookup k).getD ⟨0, 0, true⟩
+    let alt := (z.lookup k).getD ⟨0, 0, 0, 0, true⟩
     let neu : SprengelLauf :=
       match sprengelDelta m with
-      | some d => ⟨alt.summe + d, min alt.mind (alt.summe + d), alt.vollstaendig⟩
-      | none => ⟨alt.summe, alt.mind, false⟩
+      | some d => ⟨alt.summe + d.1, min alt.mind (alt.summe + d.1), alt.summeAus + d.2, min alt.mindAus (alt.summeAus + d.2), alt.vollstaendig⟩
+      | none => ⟨alt.summe, alt.mind, alt.summeAus, alt.mindAus, false⟩
     (k, neu) :: z.filter (·.1 != k)
 
-/-- Der Zustand je Sprengel nach allen Verordnungen der Liste. -/
+/-- Der Zustand je Sprengel nach allen Verordnungen der Liste. Ist eine Verordnung nicht gelesen (`massnahmen = none`), ist ihr Sprengel unbekannt: Dann ist keiner der
+Sprengel vollständig. -/
 def sprengelZustand (l : List Verordnung) : SprengelZustand :=
-  l.foldl (fun z v => (v.massnahmen.getD []).foldl sprengelSchritt z) []
+  let z := l.foldl (fun z v => (v.massnahmen.getD []).foldl sprengelSchritt z) []
+  if l.any (·.massnahmen.isNone) then z.map fun e => (e.1, { e.2 with vollstaendig := false }) else z
 
-/-- Die Stellenzahl im Sprengel wird nie negativ, wenn der Anfangsbestand mindestens `-mind` war: `ja`, wo schon der Anfangsbestand 0 reicht; sonst
-`ja`/`nein` bei bekanntem Anfangsbestand `anfang` und `offen`, wo er unbekannt ist (die Untergrenze ist dann `-mind`). `offen` auch, wo eine Zahl fehlt. -/
+/-- Die Stellenzahl im Sprengel wird nie negativ: `ja`, wo schon der Anfangsbestand 0 reicht, auch wenn jede Verlegung den Sprengel verlässt (ungünstigster Fall); sonst bei
+bekanntem Anfangsbestand `anfang` `ja`, wo er im ungünstigsten Fall reicht, `nein`, wo er schon im günstigsten Fall nicht reicht, sonst `offen`; `offen` auch bei unbekanntem
+Anfangsbestand und wo eine Zahl fehlt. -/
 def sprengelNieNegativ (anfang : String → Option Nat) (e : String × SprengelLauf) : Wertung :=
   if !e.2.vollstaendig then offen
-  else if 0 ≤ e.2.mind then ja
+  else if 0 ≤ e.2.mindAus then ja
   else match anfang e.1 with
-    | some a => ofBool (0 ≤ (a : Int) + e.2.mind)
+    | some a => if 0 ≤ (a : Int) + e.2.mindAus then ja else if (a : Int) + e.2.mind < 0 then nein else offen
     | none => offen
 
 /-- Die Ergebnisse `sprengelNieNegativ` für alle Sprengel der Liste. -/
@@ -392,21 +414,23 @@ def sprengelErgebnisse (anfang : String → Option Nat) (l : List Verordnung) : 
 /-- Wie oft das Ergebnis `w` in einer Liste von Wertungen vorkommt. -/
 def anzahlW (ws : List Wertung) (w : Wertung) : Nat := (ws.filter (· == w)).length
 
-/-- Die Sprengel, deren Stellenzahl einen Anfangsbestand von mindestens `-mind` voraussetzt (mit dem nötigen Anfangsbestand). -/
-def sprengelBedarf (l : List Verordnung) : List (String × Nat) :=
-  (sprengelZustand l).filterMap fun e => if e.2.mind < 0 then some (e.1, (-e.2.mind).toNat) else none
+/-- Die Sprengel, deren Stellenzahl einen Anfangsbestand voraussetzt, mit dem nötigen Anfangsbestand als Paar (mindestens, höchstens nötig): ‚mindestens‘ im günstigsten Fall
+(jede Verlegung bleibt im Sprengel), ‚höchstens‘ im ungünstigsten (jede verlässt ihn). Ein Sprengel steht darin, wenn schon der ungünstigste Fall einen Anfangsbestand verlangt. -/
+def sprengelBedarf (l : List Verordnung) : List (String × Nat × Nat) :=
+  (sprengelZustand l).filterMap fun e => if e.2.mindAus < 0 then some (e.1, (-e.2.mind).toNat, (-e.2.mindAus).toNat) else none
 
 /-! ## Doppelte -/
 
-/-- Der Schlüssel einer Maßnahme: Tag der Wirksamkeit, Art, Sprengel, Amtssitz und alter Ort (ohne Ordnungszahl). Der Tag steht vorn, weil der Vergleich dann
-fast immer schon an der Zahl scheitert, nicht erst an den Zeichenketten (die Prüfung im Kernel ist sonst langsam). -/
-def schluessel (m : Massnahme) : Option Wirkung × Art × Option String × Option String × Option String :=
-  (m.wirkung, m.art, m.sprengel.map sprengelSchluessel, m.ort, m.von)
+/-- Der Schlüssel einer Maßnahme: erster Tag, an dem sie gilt (`Wirkung.tag`: ‚mit Wirksamkeit vom 1. Jänner‘ und ‚mit Ablauf des 31. Dezember‘ sind derselbe Tag), Art, Sprengel,
+Amtssitz und alter Ort (ohne Ordnungszahl). Der Tag steht vorn, weil der Vergleich dann fast immer schon an der Zahl scheitert, nicht erst an den Zeichenketten (die Prüfung
+im Kernel ist sonst langsam). -/
+def schluessel (m : Massnahme) : Option Datum × Art × Option String × Option String × Option String :=
+  (m.wirkung.map Wirkung.tag, m.art, m.sprengel.map sprengelSchluessel, m.ort, m.von)
 
 /-- Der Schlüssel samt Ordnungszahl und Nummer der alten Stelle (auch vorn: Zahlen vor Zeichenketten). -/
 def schluesselGenau (m : Massnahme) :
-    (Option Wirkung × Option Nat × Option Nat) × Art × Option String × Option String × Option String :=
-  ((m.wirkung, m.ordnung, m.vonNr), m.art, m.sprengel.map sprengelSchluessel, m.ort, m.von)
+    (Option Datum × Option Nat × Option Nat) × Art × Option String × Option String × Option String :=
+  ((m.wirkung.map Wirkung.tag, m.ordnung, m.vonNr), m.art, m.sprengel.map sprengelSchluessel, m.ort, m.von)
 
 /-- Der Schlüssel einer Verordnung: Inkrafttreten und Gesetzesnummer (Eine Gesetzesnummer gehört zu genau einer Verordnung und diese hat genau ein Inkrafttreten:
 Zwei Verordnungen mit gleicher Gesetzesnummer hätten also auch gleiches Inkrafttreten, die Prüfung auf Doppelte des Paares findet sie). -/
@@ -446,17 +470,16 @@ def ohneDoppelte {α : Type} [BEq α] (zahl : α → Nat) (l : List α) : Bool :
 /-- Das Datum als Zahl (aufsteigend mit dem Datum). -/
 def datumNr (d : Datum) : Nat := d.jahr * 10000 + d.monat * 100 + d.tag
 
-/-- Die Wirksamkeit als Zahl: `none` ist 0, sonst das Datum, mal 2, plus 1 bei ‚mit Ablauf des‘. -/
-def wirkungNr : Option Wirkung → Nat
+/-- Der Tag der Wirksamkeit als Zahl: `none` ist 0, sonst das Datum. -/
+def tagNr : Option Datum → Nat
   | none => 0
-  | some (.ab d) => datumNr d * 2 + 2
-  | some (.nachAblauf d) => datumNr d * 2 + 3
+  | some d => datumNr d + 1
 
 /-- Die Zahl zum Schlüssel einer Maßnahme (`schluessel`). -/
-def schluesselNr (k : Option Wirkung × Art × Option String × Option String × Option String) : Nat := wirkungNr k.1
+def schluesselNr (k : Option Datum × Art × Option String × Option String × Option String) : Nat := tagNr k.1
 
 /-- Die Zahl zum genauen Schlüssel einer Maßnahme (`schluesselGenau`). -/
-def schluesselGenauNr (k : (Option Wirkung × Option Nat × Option Nat) × Art × Option String × Option String × Option String) : Nat := wirkungNr k.1.1
+def schluesselGenauNr (k : (Option Datum × Option Nat × Option Nat) × Art × Option String × Option String × Option String) : Nat := tagNr k.1.1
 
 /-- Die Zahl zum Schlüssel einer Verordnung (`verordnungSchluessel`, `norSchluessel`): das Inkrafttreten. -/
 def verordnungNr (k : Datum × String) : Nat := datumNr k.1

@@ -10,6 +10,8 @@ ein Muster nicht trifft (Ergebnis `None`, nie geraten), und die Erzeugung der Le
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import re
 import sys
 import unittest
@@ -881,6 +883,41 @@ class TestNotare(unittest.TestCase):
         self.assertEqual(t.ordnungen, [])
         self.assertIsNone(gf.no_titel("Notarstellen im Sprengel des Landesgerichtes für Zivilrechtssachen Wien"))   # keine Art: nie geraten
 
+    def test_titel_orte_ohne_doppelte(self) -> None:
+        # derselbe Ort wird von der Errichtungs- und der Auflassungs-Form gefunden, steht aber nur einmal in der Liste (Reihenfolge des Kurztitels)
+        t = gf.no_titel("Auflassung einer Notarstelle in Wien")
+        self.assertEqual(t.orte, ["Wien"])
+        t = gf.no_titel("Errichtung von zwei Notarstellen in Wien-Penzing und Auflassung einer Notarstelle in Wien-Hietzing")
+        self.assertEqual(t.orte, ["Wien-Penzing", "Wien-Hietzing"])
+
+    def test_mehrere_tage_und_orte_werden_nicht_geraten(self) -> None:
+        # mehrere Tage mit mehreren Orten: Ob jeder Ort jeden Tag bekommt, steht nicht da
+        spr = "Im Sprengel des Landesgerichtes für Zivilrechtssachen Wien wird "
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 1986 und vom 1. Feber 1989 je eine weitere Notarstelle mit dem "
+                                                 "Amtssitz in Wien-Donaustadt und in Wien-Floridsdorf errichtet."))
+        # zwei Tage ohne „je“: unklar, ob eine Stelle oder je eine
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 1986 und vom 1. Feber 1989 eine weitere Notarstelle mit dem "
+                                                 "Amtssitz in Wien-Donaustadt errichtet."))
+        # der erste Tag „mit Ablauf des“: das zweite „vom“ wäre geraten
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Ablauf des 31. Dezember 1985 und vom 1. Feber 1989 je eine weitere Notarstelle mit dem "
+                                                 "Amtssitz in Wien-Donaustadt errichtet."))
+        # zwei Notarstellen für zwei Orte ohne „je“: zwei zusammen oder zwei für jeden Ort?
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 2008 zwei Notarstellen mit dem Amtssitz in Wien-Donaustadt und "
+                                                 "Wien-Floridsdorf errichtet."))
+        # mit „je“ und zwei Orten, ein Tag: eindeutig
+        m = gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 2008 je zwei Notarstellen mit dem Amtssitz in Wien-Donaustadt und "
+                                   "Wien-Floridsdorf errichtet.")
+        self.assertEqual([(x.ort, x.zahl, x.wirkung) for x in m or []],
+                         [("Wien-Donaustadt", 2, ("ab", "2008-01-01")), ("Wien-Floridsdorf", 2, ("ab", "2008-01-01"))])
+
+    def test_wirksamkeit_ablauf_am_monatsende(self) -> None:
+        # „mit Ablauf des 28. Februar 1991“ ist der Tag selbst („ablauf“); den Folgetag (1. März) rechnet erst das Lean-Modul nach dem Kalender
+        m = gf.no_massnahmen("Im Sprengel des Landesgerichtes Linz wird die Notarstelle Linz mit Ablauf des 28. Februar 1991 aufgelassen.")
+        self.assertEqual([x.wirkung for x in m or []], [("ablauf", "1991-02-28")])
+        m = gf.no_massnahmen("Im Sprengel des Landesgerichtes Linz wird die Notarstelle Linz mit Ablauf des 31. Dezember 1977 aufgelassen.")
+        self.assertEqual([x.wirkung for x in m or []], [("ablauf", "1977-12-31")])
+        self.assertEqual(gf.lean_wirkung(("ablauf", "1991-02-28")), "some (.nachAblauf ⟨1991, 2, 28⟩)")
+
     def test_ermaechtigung_im_eingang(self) -> None:
         self.assertEqual(gf.no_grundlage("Auf Grund des § 9 Notariatsordnung, RGBl. Nr. 75/1871, zuletzt geändert durch das Bundesgesetz "
                                          "BGBl. I Nr. 92/2006, wird verordnet:"), (9, ("I", 92, 2006)))
@@ -962,6 +999,52 @@ class TestNotare(unittest.TestCase):
         self.assertEqual(gf.lean_notar_grundlage((9, ("I", 92, 2006))), "some ⟨9, some ⟨BglTeil.i, 92, 2006⟩⟩")
         self.assertEqual(gf.lean_wirkung(None), "none")
         self.assertEqual(gf.lean_wirkung(("ab", "2002-02-01")), "some (.ab ⟨2002, 2, 1⟩)")
+
+
+class TestNotareAusgang(unittest.TestCase):
+    """Befund 3 und 16: Fehlt etwas im Zwischenspeicher, endet `--pruefen` mit Exit 2, nicht mit „weicht ab“ (Exit 1)."""
+
+    def test_eigenes_stueck_fehlt_ist_nicht_im_speicher(self) -> None:
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                raise gf.NichtImSpeicher(f"BGBl. Nr. {nr}/{jahr}")
+        with self.assertRaises(gf.NichtImSpeicher):
+            gf.no_ausgabe_des_stuecks(Q({}, {}), "", 89, 1947, "1947-03-08", "Errichtung einer zweiten Notarstelle in Bregenz")
+
+    def test_nachbarstueck_fehlt_ist_nicht_gefunden(self) -> None:
+        stueck = "Jahrgang 1947\nAusgegeben am 28. Mai 1947\n89. Verordnung: Errichtung einer zweiten Notarstelle in Bregenz.\n"
+
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                if nr == 89:
+                    return stueck
+                raise gf.NichtImSpeicher(f"BGBl. Nr. {nr}/{jahr}")
+        self.assertEqual(gf.no_ausgabe_des_stuecks(Q({}, {}), "", 89, 1947, None, "Errichtung einer zweiten Notarstelle in Bregenz"), "1947-05-28")
+
+        class Q2(FakeQuelle):          # das Stück ist im Speicher, führt die Verordnung aber nicht, die Nachbarn fehlen: nicht gefunden
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                if nr == 89:
+                    return "Jahrgang 1947\nAusgegeben am 28. Mai 1947\n90. Verordnung: Etwas anderes.\n"
+                raise gf.NichtImSpeicher(f"BGBl. Nr. {nr}/{jahr}")
+        self.assertIsNone(gf.no_ausgabe_des_stuecks(Q2({}, {}), "", 89, 1947, None, "Errichtung einer zweiten Notarstelle in Bregenz"))
+
+    def test_pdf_nicht_abrufbar_ist_nicht_gelesen(self) -> None:
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                raise ValueError("PDF nicht abrufbar")
+        self.assertIsNone(gf.no_ausgabe_des_stuecks(Q({}, {}), "II", 374, 2001, None, "Auflassung der Notarstelle Geras"))
+
+    def test_main_ohne_zwischenspeicher_ist_exit_2(self) -> None:
+        with mock.patch.object(gf.zwischenspeicher, "finde", lambda *a, **k: None), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(gf.main(["--pruefen", "--gruppe", "notare"]), 2)
+        self.assertIn("nicht im Zwischenspeicher", err.getvalue())
+
+    def test_main_mit_teilweisem_zwischenspeicher_ist_exit_2(self) -> None:
+        def erzeuge(q: gf.Quelle, offen: list[str]) -> str:       # wie `notarstellen_lean`, wenn ein Stück der alten Ausgabe fehlt
+            raise gf.NichtImSpeicher("BGBl. Nr. 89/1947 (BGBl authentisch, Text des Stücks)")
+        with mock.patch.dict(gf.GRUPPEN, {"notare": ("AustrianLawLean/Gruppen/NotarstellenDaten.lean", erzeuge)}), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(gf.main(["--pruefen", "--gruppe", "notare"]), 2)
 
 
 class TestSpeicher(unittest.TestCase):
