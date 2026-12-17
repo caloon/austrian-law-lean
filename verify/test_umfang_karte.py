@@ -82,6 +82,10 @@ class Lesen(unittest.TestCase):
             ("10004184", frozenset({"NOR12000001"})),                                      # nor; Abbildung und Rechtsgrundlage zählen nicht
         ])
 
+    def test_landesdokumente_zaehlen(self) -> None:
+        text = '  { titel := "Land", organ := .lgbl, gesetzesnummer := "20000721", nor := "LBG40020526", bestimmungen := ["LBG30000750"] },\n'
+        self.assertEqual(ge.lesen("def daten := [\n" + text), [("20000721", frozenset({"LBG40020526", "LBG30000750"}))])
+
     def test_rechtsgrundlagen_zaehlen_nicht(self) -> None:
         alle = set().union(*(d for _, d in ge.lesen(DATEI)))
         self.assertNotIn("NOR12128762", alle, "Beleg.fassung einer Rechtsgrundlage ist kein Dokument der Instanz")
@@ -123,7 +127,7 @@ class Echt(unittest.TestCase):
             self.assertGreater(len(meine), 0, gid)
 
     def test_dokumente_unabhaengig_nachgezaehlt(self) -> None:
-        """Alle `NOR…` der Datei nach dem allgemeinen Muster, ohne Blockzerlegung und ohne Feldnamen: abgezogen werden nur die
+        """Alle `NOR…` (im Land `LBG…` usw.) der Datei nach dem allgemeinen Muster, ohne Blockzerlegung und ohne Feldnamen: abgezogen werden nur die
         Verweise (`Beleg.fassung "…"`, `abbildung := some "…"`) und Blöcke ohne Gesetzesnummer (Belege der Münzen). Was der Leser nicht
         sieht, fällt hier als Lücke auf (so fehlten einmal die positionalen Nummern der Nachträge)."""
         for gid, datei in ge.dateien().items():
@@ -131,7 +135,7 @@ class Echt(unittest.TestCase):
             text = re.sub(r'Beleg\.fassung\s+"NOR\d+"', "", text)
             text = re.sub(r'\babbildung\s*:=\s*(?:some\s+)?"NOR\d+"', "", text)
             instanzen = [b for b in re.split(r"(?m)^  \{ ", text)[1:] if "gesetzesnummer :=" in b]
-            nors = [n for b in instanzen for n in re.findall(r"NOR\d+", b)]
+            nors = [n for b in instanzen for n in re.findall(r"(?:NOR|L[A-Z]{2})\d+", b)]
             meine = [i for i in self.liste if i.gruppe == gid]
             gelesen = set().union(*(i.dokumente for i in meine))
             self.assertEqual(sorted(set(nors) - gelesen), [], f"{gid}: Nummern in den Daten, die der Leser nicht zählt")
@@ -147,7 +151,10 @@ class Echt(unittest.TestCase):
         geprueft = 0
         for i in self.liste:
             self.assertLessEqual(len(i.dokumente), umfang[(i.kreis, i.gesetzesnummer)] + 2, f"{i.gruppe} {i.gesetzesnummer}: mehr Nummern als Dokumente")
-            datei = zwischenspeicher.finde(f"{gruppen_formal.UNTER}/{i.gesetzesnummer}_{gruppen_formal.STICHTAG}.json", ROOT)
+            # Landesrecht liegt unter `land_<Land>_<Nummer>_…` (`Quelle.bestimmungen(…, land=…)`), Bundesrecht unter `<Nummer>_…`
+            name = (f"{i.gesetzesnummer}_{gruppen_formal.STICHTAG}.json" if i.kreis == "Bund"
+                    else f"land_{i.kreis}_{i.gesetzesnummer}_{gruppen_formal.STICHTAG}.json")
+            datei = zwischenspeicher.finde(f"{gruppen_formal.UNTER}/{name}", ROOT)
             if datei is None:
                 continue
             ids = {d["Data"]["Metadaten"]["Technisch"]["ID"] for d in json.loads(datei.read_text(encoding="utf-8"))}

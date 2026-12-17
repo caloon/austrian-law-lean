@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 _INSTANZ = re.compile(r"(?m)^  \{ ")              # eine Instanz beginnt mit „  { “ (Einrückung der erzeugten Listen)
 _NUMMER = re.compile(r'\bgesetzesnummer\s*:=\s*"(\d+)"')
 # Jede Dokumentnummer als Zeichenkette; Gruppe 1 hält, was davor steht, wenn es ein Verweis ist (zählt nicht).
-_NOR = re.compile(r'(Beleg\.fassung\s+|\babbildung\s*:=\s*(?:some\s+)?)?"(NOR\d+)"')
+# Landesrecht führt seine Dokumente als `LBG…`, `LNI…` usw. (zwei Großbuchstaben nach dem L, wie in `stand/`), Bundesrecht als `NOR…`.
+_NOR = re.compile(r'(Beleg\.fassung\s+|\babbildung\s*:=\s*(?:some\s+)?)?"((?:NOR|L[A-Z]{2})\d+)"')
 _GESETZESNUMMER_ZEILE = re.compile(r'\bgesetzesnummer\s*:=\s*"\d+"')
 
 
@@ -45,7 +46,7 @@ class Instanz:
     gruppe: str                    # ID der Gruppe (`site/gesetzesgruppen.json`)
     kreis: str | None              # Rechtskreis, `None` wenn die Vorschrift nicht in `site/umfang.json` steht
     gesetzesnummer: str
-    dokumente: frozenset[str]      # Dokumentnummern (`NOR…`)
+    dokumente: frozenset[str]      # Dokumentnummern (`NOR…` im Bund, `LBG…` usw. im Land)
 
 
 def lesen(text: str) -> list[tuple[str, frozenset[str]]]:

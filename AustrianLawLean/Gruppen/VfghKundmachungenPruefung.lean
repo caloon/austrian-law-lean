@@ -95,7 +95,7 @@ theorem tag_der_kundmachung :
 /-- **Satz (Annahme zum Tag der Kundmachung):** Bei 399 Kundmachungen ohne Frist mit belegter Ausgabe ist der Tag der Ausgabe der Vortag des RIS-Inkrafttretens (`ja`), bei 3 nicht (`nein`: BGBl. Nr. 600/1991, 72/1992, 60/1992;
 dort führt das RIS den Tag der Ausgabe selbst). Die Annahme gilt also nicht ausnahmslos; sie wird nur ohne belegte Ausgabe und ohne Frist verwendet. -/
 theorem annahme_tag_stimmt :
-    ergebnis daten annahmeTagStimmt = (399, 3, 99) ∧ verletzt daten annahmeTagStimmt = ["NOR11001142", "NOR11001148", "NOR11001145"] := by
+    ergebnis daten annahmeTagStimmt = (399, 3, 99) ∧ verletzt daten annahmeTagStimmt = ["10001138", "10001144", "10001141"] := by
   decide +kernel
 
 /-- **Satz (Wirkungstag):** 21 Kundmachungen haben als RIS-Inkrafttreten den ersten Tag der Wirkung ihrer Frist, 18 davon mit belegter Ausgabe (BGBl 1986 bis 1991), 3 im Landesgesetzblatt. -/
@@ -148,7 +148,7 @@ theorem fristgrenzen_an_den_raendern :
 /-- **Satz (Außerkrafttreten nicht vor der Kundmachung):** Von den 63 Kundmachungen mit Frist haben 59 einen belegten Tag der Kundmachung und werden wirklich verglichen: bei 58 liegt der erste Tag der Wirkung nicht vor dem Tag der Kundmachung (`ja`),
 bei einer davor (`nein`): BGBl. Nr. 676/1989, Tiroler Ladenschlußverordnung. Die übrigen 4 (Landesgesetzblatt, Tag der Kundmachung unbekannt) und alle ohne Frist sind `offen`; es gibt keinen leer erfüllten Vergleich. -/
 theorem ausser_kraft_nach_kundmachung :
-    ergebnis daten ausserKraftNachKundmachung = (58, 1, 442) ∧ verletzt daten ausserKraftNachKundmachung = ["NOR11001006"] ∧
+    ergebnis daten ausserKraftNachKundmachung = (58, 1, 442) ∧ verletzt daten ausserKraftNachKundmachung = ["10001003"] ∧
     (daten.filter fun v => hatFrist v && v.ausgabe.isSome).length = 59 := by
   decide +kernel
 
@@ -159,7 +159,7 @@ theorem erkenntnis_vor_kundmachung : ergebnis daten erkenntnisVorKundmachung = (
   decide +kernel
 
 /-- **Satz (Reihenfolge):** 430 Kundmachungen haben Erkenntnis, Zustellung, Datum und Kundmachung in der richtigen Reihenfolge, zwei nicht: BGBl. II Nr. 256/2010 und BGBl. II Nr. 364/2010 (Zustellung ‚2008‘ vor dem Erkenntnis ‚2010‘). -/
-theorem reihenfolge_stimmt : ergebnis daten reihenfolgeStimmt = (430, 2, 69) ∧ verletzt daten reihenfolgeStimmt = ["NOR40121816", "NOR40122817"] := by
+theorem reihenfolge_stimmt : ergebnis daten reihenfolgeStimmt = (430, 2, 69) ∧ verletzt daten reihenfolgeStimmt = ["20006922", "20006986"] := by
   decide +kernel
 
 /-! ## Art, Eingang, Absender -/
@@ -178,7 +178,7 @@ theorem absender_passt_ergebnis :
 
 /-- **Satz (Wiederinkrafttreten, Art. 140 Abs. 6 B-VG):** 25 Kundmachungen heben ein Gesetz auf; 23 sagen, dass keine früheren Bestimmungen wieder in Kraft treten (`ja`), zwei schweigen: LGBl. Burgenland Nr. 24/2009 und Nr. 82/2018 (`nein`). -/
 theorem wieder_genannt :
-    ergebnis daten wiederGenannt = (23, 2, 476) ∧ verletzt daten wiederGenannt = ["LBG30000750", "LBG40020526"] ∧ (daten.filter hebtGesetzAuf).length = 25 := by
+    ergebnis daten wiederGenannt = (23, 2, 476) ∧ verletzt daten wiederGenannt = ["20000721", "20001193"] ∧ (daten.filter hebtGesetzAuf).length = 25 := by
   decide +kernel
 
 /-! ## Geschäftszahlen -/
@@ -191,7 +191,7 @@ theorem gz_jahr_passt : ergebnis daten gzJahrPasst = (425, 0, 76) := by
 Nr. 53/2005, berichtigte Neukundmachung), die Wiener Ladenschlußverordnung (BGBl. Nr. 555/1988 und Nr. 550/1989) und die Kanalbenützungsgebühr Trausdorf (LGBl. Burgenland Nr. 48/2020 und Nr. 7/2021, Berichtigung). -/
 theorem doppelte_gz :
     (doppelte daten).length = 18 ∧
-    (doppelteGleicheArt daten).map (fun g => g.map (·.nor)) = [["NOR30003776", "NOR30004559"], ["NOR11000989", "NOR11001002"], ["LBG40022651", "LBG40023486"]] := by
+    (doppelteGleicheArt daten).map (fun g => g.map (·.gesetzesnummer)) = [["20003469", "20004190"], ["10000986", "10000999"], ["20001283", "20001305"]] := by
   decide +kernel
 
 /-- **Satz (Nummer der Geschäftszahl eindeutig):** `gzNr` ist eindeutig, wenn Nummer und Jahr jeder gelesenen Geschäftszahl unter 10000 liegen und die Zeichen des Registers ASCII sind; das gilt für alle 1506 gelesenen Geschäftszahlen. -/
@@ -210,14 +210,14 @@ theorem gz_faecher_vollstaendig :
 der Wortlaut hebt auf), 4 sind `offen`. Das ist keine Verletzung durch die Kundmachung. -/
 theorem ris_titel_passt :
     ergebnis daten risTitelPasst = (477, 20, 4) ∧
-    verletzt daten risTitelPasst = ["NOR11000927", "NOR11000987", "NOR11001097", "NOR11001098", "NOR11001197", "NOR11001250", "NOR11001553", "NOR30000770", "NOR30001928",
-      "NOR30003466", "LBG30000398", "NOR30005273", "NOR40132640", "NOR40196264", "NOR40201837", "NOR40225768", "LBG40023486", "NOR40247467", "NOR40251180", "NOR40265749"] := by
+    verletzt daten risTitelPasst = ["10000924", "10000984", "10001093", "10001094", "10001191", "10001243", "10001533", "20000729", "20001775",
+      "20003176", "20000369", "20004822", "20007513", "20009956", "20010192", "20011255", "20001305", "20012038", "20012179", "20012706"] := by
   decide +kernel
 
 /-- **RIS-Hinweis (Inkrafttreten im RIS):** Bei 461 Kundmachungen mit belegter Ausgabe ist das RIS-Inkrafttreten der Folgetag der Ausgabe, der Tag, an dem die Frist wirkt (18), oder bei ‚am Tage der Kundmachung‘ der Tag der Ausgabe (3); bei 3 führt das RIS den Tag der Ausgabe
 selbst (BGBl. Nr. 600/1991, 72/1992, 60/1992), `nein`; die übrigen 37 sind `offen` (keine Ausgabe oder geänderte Fassung im RIS). -/
 theorem ris_inkraft :
-    ergebnis daten inkraftStimmt = (461, 3, 37) ∧ verletzt daten inkraftStimmt = ["NOR11001142", "NOR11001148", "NOR11001145"] ∧ (daten.filter hatKundmachungAm).length = 3 := by
+    ergebnis daten inkraftStimmt = (461, 3, 37) ∧ verletzt daten inkraftStimmt = ["10001138", "10001144", "10001141"] ∧ (daten.filter hatKundmachungAm).length = 3 := by
   decide +kernel
 
 /-- **RIS-Hinweis (Land):** Jede Kundmachung im Landesgesetzblatt hat im RIS ein Land, keine im BGBl. Beide Felder kommen aus dem RIS-Kopf; das ist eine Konsistenzprobe der Daten, kein Rechtssatz. -/
@@ -470,7 +470,7 @@ theorem mutanten_der_daten :
   decide +kernel
 
 /-- Die zwei echten Kundmachungen der Wiener Ladenschlußverordnung (BGBl. Nr. 555/1988 und Nr. 550/1989), die dieselbe Geschäftszahl nennen. -/
-def echtesPaar : List Kundmachung := daten.filter fun v => v.nor == "NOR11000989" || v.nor == "NOR11001002"
+def echtesPaar : List Kundmachung := daten.filter fun v => v.gesetzesnummer == "10000986" || v.gesetzesnummer == "10000999"
 
 /-- Mutation: jede Geschäftszahl um das Jahr der Kundmachung verschoben (die Nummer wird verschieden). -/
 def gzVerschoben (v : Kundmachung) : Kundmachung :=

@@ -474,8 +474,8 @@ def gzJahrPasst (v : Kundmachung) : Wertung :=
     let gzs := es.flatMap fun e => (e.gz.getD []).map fun g => (e.datum.jahr, g.jahr)
     if gzs.isEmpty then offen else alle gzs fun p => ofBool (p.2 ≤ p.1)
 
-/-- Die Kundmachungen dieser Liste, die die Prüfung nicht mit `ja` oder `offen` bestehen (also `nein`), als Dokumentnummern. -/
+/-- Die Kundmachungen dieser Liste, die die Prüfung nicht mit `ja` oder `offen` bestehen (also `nein`), als Gesetzesnummern des RIS (nicht die Dokumentnummern: die stünden als `NOR…` im Lean-Code und müssten dann in `stand/` stehen). -/
 def verletzt (l : List Kundmachung) (p : Kundmachung → Wertung) : List String :=
-  (l.filter fun v => p v == nein).map (·.nor)
+  (l.filter fun v => p v == nein).map (·.gesetzesnummer)
 
 end AustrianLawLean.Gruppen.VfghKundmachungen
