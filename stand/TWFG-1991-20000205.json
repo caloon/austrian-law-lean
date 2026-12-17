@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000205",
+  "indizes": [
+    "8300 Wohnbauförderung, Wohnhaussanierung"
+  ],
+  "normen": [
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051021",
+      "hash": "sha256:5cdbace02f145377d75c07113a293a4a9633bb6ef839d29890490e697d81a83c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40006180",
+      "hash": "sha256:dcde39f782a17c12523c2bb5bb4ce2c23112c1a570188ef76bba4dd240fb8e62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40051022",
+      "hash": "sha256:329ccd01fed900e4137b956c18b892319d848210ed366bafcd3635c883788a79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "LTI40051023",
+      "hash": "sha256:445cf95de360d33e21ef5fb26469249eea904baddb839ba96e6d23515785275f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40033766",
+      "hash": "sha256:add9f61f911af60a3df1b53bb53fabbd98ecb41b836e9b517844e84926a1a732",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

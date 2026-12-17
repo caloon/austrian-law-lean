@@ -1,0 +1,68 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000617",
+  "indizes": [
+    "51 Sozialwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40020549",
+      "hash": "sha256:adef6224fcc7e58ffdc4398b643f9bc22e93556e1a25d2d7507518c451398873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40020550",
+      "hash": "sha256:ee9a4a3980f7602c47606b7e04ebb97aa189f3af77d7005a91f3d090c62cf790",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Anspruch.lean"
+      ],
+      "notiz": "nur als Verweis in Docstring und Nicht-modelliert-Liste"
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40026618",
+      "hash": "sha256:7290cc5154a5450e566fdc8dd3a4b55ad59a1af3385d2c64f9451de4da8fbdb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Anspruch.lean"
+      ],
+      "notiz": "nur Verweis (Hilfe zur Arbeit), Wortlaut im Kopf zitiert"
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40020553",
+      "hash": "sha256:f73280b547d1b85cfbfbc8a2b76b8864d6fca4d8c2076b3b7f81e517028e9620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Anspruch.lean"
+      ],
+      "notiz": "nur Verweis (einmalige Hilfe), Wortlaut im Kopf zitiert"
+    }
+  ]
+}

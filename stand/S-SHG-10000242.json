@@ -1,0 +1,66 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000242",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40028717",
+      "hash": "sha256:e25b9a532f10221189e6659eb5a0b0655aa7148a4eb31a117297e5bbb97e5ca2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ],
+      "notiz": "nur Verweis in § 45 Abs 1 (Unterbringung), Inhalt nicht modelliert"
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40028127",
+      "hash": "sha256:3f77aa6ec599e299b2faf895a6cc0c03131e76352b41f81cc472aba4ff417785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40009622",
+      "hash": "sha256:b5923ea62bbf738276a729312b074b49854c585f31b4c9a1da71269751fb7b54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40024120",
+      "hash": "sha256:f47118eea34cdba9e72e307cb40d22583fed971bc42559b5f32848645aa6e22b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ]
+    }
+  ]
+}
