@@ -66,18 +66,18 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt bei der Justiz: `ris.py judikatur "JournG §8"` (6 Treffer) und `"JournG §11"` (keine Treffer). Im Wortlaut gelesen:
-* **RS0063062** (OGH 9 Ob 901/91, `ECLI:AT:OGH0002:1991:RS0063062`): „Tritt der Journalist aus dem vom Masseverwalter gekündigten
+* **RS0063062** (OGH 9 Ob 901/91, `ECLI:AT:OGH0002:1991:RS0063062`): »Tritt der Journalist aus dem vom Masseverwalter gekündigten
   Dienstverhältnis gemäß § 25 KO vorzeitig aus, ist damit der Möglichkeit der (nachträglichen) Erfüllung der fehlenden
   Anspruchsvoraussetzungen nach § 8 Abs 1 JournG endgültig der Boden entzogen, weil dann eine außerordentliche Aufkündigung durch
-  den Erwerber nicht mehr möglich war.“ Der Rechtssatz betrifft Konkurs und vorzeitigen Austritt; das Modell berührt ihn nur
+  den Erwerber nicht mehr möglich war.« Der Rechtssatz betrifft Konkurs und vorzeitigen Austritt; das Modell berührt ihn nur
   insofern, als es die Erklärung des Erwerbers nach Abs 1 als Voraussetzung des Entschädigungsanspruchs führt.
-* **RS0063036** (OGH 9 Ob 901/91, `ECLI:AT:OGH0002:1991:RS0063036`): „Die Sanktionen des § 8 JournG richten sich gegen die
+* **RS0063036** (OGH 9 Ob 901/91, `ECLI:AT:OGH0002:1991:RS0063036`): »Die Sanktionen des § 8 JournG richten sich gegen die
   Erklärungen des Erwerbers im Sinne des § 8 Abs 1 JournG, die als außerordentliche Kündigung des gesetzlich auf den Erwerber
-  übergegangenen Dienstverhältnisses des Redakteurs anzusehen sind.“ Der Satz geht über den Wortlaut hinaus (Einordnung der
+  übergegangenen Dienstverhältnisses des Redakteurs anzusehen sind.« Der Satz geht über den Wortlaut hinaus (Einordnung der
   Erklärung als außerordentliche Kündigung); das Modell bildet diese Einordnung nicht ab.
 * **RS0063055** (OGH 9 Ob 901/91, `ECLI:AT:OGH0002:1991:RS0063055`): Löst der Veräußerer vor dem Unternehmensübergang das
-  Dienstverhältnis „lediglich in der Absicht“ auf, den Redakteur um die Abfertigungsansprüche nach dem JournG zu bringen, sei er
-  „nach § 1295 Abs 2 ABGB für jenen Schaden ersatzpflichtig“. Nicht modelliert (Schädigungsabsicht, Schadenersatz).
+  Dienstverhältnis »lediglich in der Absicht« auf, den Redakteur um die Abfertigungsansprüche nach dem JournG zu bringen, sei er
+  »nach § 1295 Abs 2 ABGB für jenen Schaden ersatzpflichtig«. Nicht modelliert (Schädigungsabsicht, Schadenersatz).
 * **RS0028300** (OGH 4 Ob 21/68, `ECLI:AT:OGH0002:1968:RS0028300`): Der Anrechnungsgedanke des § 29 AngG (Ersparnis, anderweitiger
   Erwerb auf die nach Ablauf von drei Monaten fälligen Bezüge) gelte auch für Personen, die dem JournG unterliegen. Nicht modelliert.
 
@@ -85,7 +85,7 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §8"` (6 Treffer) und `"Jour
 
 * **Die Entschädigung steigt je fünf weitere Jahre um ein halbes Jahresentgelt** (`halbe_5_bis_10`, `halbe_unter_5`, `halbe_alle_fuenf`): Unter fünf
   Jahren ein Jahresentgelt, danach 1,5 bis einschließlich genau zehn Jahre, bei zehn Jahren und einem Tag 2 (`halbe_grenzen`); ab zehn Jahren
-  bewiesen ist „je fünf Jahre mehr genau ein halbes mehr“ (`halbe_alle_fuenf`) und die Monotonie, nicht ein Satz „konstant zwischen den Grenzen“.
+  bewiesen ist ‚je fünf Jahre mehr genau ein halbes mehr‘ (`halbe_alle_fuenf`) und die Monotonie, nicht ein Satz ‚konstant zwischen den Grenzen‘.
 * **Sie ist nie kleiner als ein Jahresentgelt und mit der Dauer nicht fallend** (`halbe_mindestens_zwei`, `halbe_monoton`,
   jeweils für alle Dauern).
 * **Die Frist des Abs 1 endet nach einem Monat mit Klemmregel** (`erklaerung_grenze`): Bei Veräußerung am 31. Jänner 2026 ist der

@@ -52,9 +52,9 @@ Zitate:
 
 Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und beim VwGH (keiner); `"JournG §17"`, `"JournG §19"`,
 `"JournG §20"`, `"JournG §22"` bei der Justiz: keine Treffer.
-* **RS0121566** (OGH 4 Ob 231/06h, `ECLI:AT:OGH0002:2006:RS0121566`): „Ob jemand „ständiger freier Mitarbeiter" im Sinn von § 16
+* **RS0121566** (OGH 4 Ob 231/06h, `ECLI:AT:OGH0002:2006:RS0121566`): »Ob jemand „ständiger freier Mitarbeiter“ im Sinn von § 16
   JournG ist, hängt davon ab, ob die konkrete Gestaltung der Tätigkeit auf eine wirtschaftliche Abhängigkeit vom jeweiligen
-  Vertragspartner schließen lässt.“ Das Modell macht daraus den Parameter `wirtschaftlicheAbhaengigkeit` (siehe oben, Lesart).
+  Vertragspartner schließen lässt.« Das Modell macht daraus den Parameter `wirtschaftlicheAbhaengigkeit` (siehe oben, Lesart).
 
 ## Befunde
 

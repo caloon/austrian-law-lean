@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen wie im Modul `KatFG.Verteilung` (`ris.py judikatur "KatFG 1996"` bei `Vwgh` 5 Treffer gesichtet, `Justiz` 0 Treffer): keine Entscheidung zu § 3 Z 3 lit b. Der Rechtssatz VwGH 2006/17/0381
-(`ECLI:AT:VWGH:2007:2006170381.X01`), „Das KatFG 1996 regelt nur die Bereitstellung von Finanzmitteln durch den Bund, nicht aber die Art und Weise der Vergabe von Förderungen (Katastrophenhilfsmittel) durch die Länder“,
+(`ECLI:AT:VWGH:2007:2006170381.X01`), »Das KatFG 1996 regelt nur die Bereitstellung von Finanzmitteln durch den Bund, nicht aber die Art und Weise der Vergabe von Förderungen (Katastrophenhilfsmittel) durch die Länder«,
 gilt für die Beihilfen; für lit b lässt sich ihm nichts über den Anspruch des Dienstgebers entnehmen (Anwendung, nicht Wortlaut). Das Modell rechnet deshalb nur den Zuschuss des Fonds an das Land, nicht die Abgeltung
 des Landes an den Dienstgeber.
 
@@ -24,7 +24,7 @@ des Landes an den Dienstgeber.
 
 * Beträge in Cent; die Pauschale von 200 Euro sind 20 000 Cent.
 * Ein `Einsatztag` ist ein Dienstnehmer an einem Tag. Wer mehrere Tage im Einsatz war, erscheint mehrfach.
-* Die „anerkannte Einsatzorganisation“ ist eine Tatsache, die sich aus anderen Vorschriften ergibt (Landesrecht, Verträge); sie ist ein Pflichtfeld, kein Standardwert. Ebenso „notwendig im Einsatz“: die Zahl der notwendig im Einsatz befindlichen Personen kommt als Eingabe.
+* Die ‚anerkannte Einsatzorganisation‘ (§ 3 Z 3 lit b: „anerkannten Einsatzorganisation“) ist eine Tatsache, die sich aus anderen Vorschriften ergibt (Landesrecht, Verträge); sie ist ein Pflichtfeld, kein Standardwert. Ebenso ‚notwendig im Einsatz‘: die Zahl der notwendig im Einsatz befindlichen Personen kommt als Eingabe.
 
 ## Lesarten
 

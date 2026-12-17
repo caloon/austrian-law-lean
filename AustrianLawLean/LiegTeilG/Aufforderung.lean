@@ -54,26 +54,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "LiegTeilG §4"`, `"LiegTeilG §5"`, `"LiegTeilG §20"`, `"LiegTeilG §13"`, Gericht Justiz; zu § 6
 und § 14 null Treffer). Die Rechtssätze wurden im Wortlaut der Abfrage gelesen, nicht die Entscheidungstexte.
 
-* **OGH RS0121708** (`ECLI:AT:OGH0002:2006:RS0121708`, 5 Ob 179/06v, 24. 10. 2006; Normen GBG § 74, LiegTeilG § 3, § 4, § 5): „Die lastenfreie
+* **OGH RS0121708** (`ECLI:AT:OGH0002:2006:RS0121708`, 5 Ob 179/06v, 24. 10. 2006; Normen GBG § 74, LiegTeilG § 3, § 4, § 5): »Die lastenfreie
   Abschreibung iSd § 4 Abs 1 LiegTeilG kann immer nur einen (abzutrennenden) Teil eines Ganzen (des Grundbuchskörpers) meinen. Auf die
-  Abschreibung des nur aus einem Grundstück bestehenden Grundbuchskörpers ist diese Bestimmung nicht anwendbar.“ **Rechtsprechungssatz**
+  Abschreibung des nur aus einem Grundstück bestehenden Grundbuchskörpers ist diese Bestimmung nicht anwendbar.« **Rechtsprechungssatz**
   `rs0121708_ganzer_grundbuchskoerper` (der Wortlaut des § 4 spricht von „dem Trennstück“; dass er die Abschreibung des ganzen Körpers
   nicht erfasst, steht nicht im Gesetz).
-* **OGH RS0122077** (`ECLI:AT:OGH0002:2007:RS0122077`, 5 Ob 88/07p, 8. 5. 2007; Normen ABGB § 485, § 828, § 847, LiegTeilG § 4): „Steht ein
+* **OGH RS0122077** (`ECLI:AT:OGH0002:2007:RS0122077`, 5 Ob 88/07p, 8. 5. 2007; Normen ABGB § 485, § 828, § 847, LiegTeilG § 4): »Steht ein
   Servitutsrecht allen Mit- und Wohnungseigentümern der herrschenden Liegenschaft gemeinsam zu, bedarf eine Verfügung darüber der
   Einstimmigkeit aller (§828 ABGB). Eine lastenfreie Abschreibung ohne Zustimmung der Buchberechtigten, und zwar sämtlicher
   Buchberechtigter, kommt daher nicht in Betracht. Bereits der Widerspruch eines einzelnen Mit- und Wohnungseigentümers im Verfahren nach
-  §§ 4 ff LiegTeilG reicht aus, eine lastenfreie Abschreibung zur Gänze zu verhindern.“ **Rechtsprechungssatz**
+  §§ 4 ff LiegTeilG reicht aus, eine lastenfreie Abschreibung zur Gänze zu verhindern.« **Rechtsprechungssatz**
   `rs0122077_einer_genuegt` (Anwendung des Aufforderungsverfahrens auf eine Gemeinschaft von Berechtigten).
-* **OGH RS0127270** (`ECLI:AT:OGH0002:2011:RS0127270`, 5 Ob 134/11h u. a., zuletzt 5 Ob 74/26g; Normen LiegTeilG § 15, § 20): „Der Einspruch
+* **OGH RS0127270** (`ECLI:AT:OGH0002:2011:RS0127270`, 5 Ob 134/11h u. a., zuletzt 5 Ob 74/26g; Normen LiegTeilG § 15, § 20): »Der Einspruch
   nach § 20 LiegTeilG idF der GB‑Novelle 2008 (BGBl 2008/100) ist auf die Behauptung des fehlenden Einvernehmens über die
-  Rechtsabtretung beziehungsweise die fehlende Enteignung beschränkt.“ **Rechtsprechungssatz** `rs0127270_einspruchsgrund` (Auslegung: § 20
+  Rechtsabtretung beziehungsweise die fehlende Enteignung beschränkt.« **Rechtsprechungssatz** `rs0127270_einspruchsgrund` (Auslegung: § 20
   Abs 1 Satz 1 nennt den Grund selbst; der Rechtssatz schließt andere Gründe aus).
 * **OGH RS0018226** (`ECLI:AT:OGH0002:1993:RS0018226`, 5 Ob 100/93 u. a., zuletzt 5 Ob 179/06v; Normen ABGB § 364c, LiegTeilG § 4): Der durch
-  ein dingliches Veräußerungsverbot Begünstigte „zählt zu den Buchberechtigten im Sinne des § 4 Abs 1 LiegTeilG“. Quelle; das Modell
+  ein dingliches Veräußerungsverbot Begünstigte »zählt zu den Buchberechtigten im Sinne des § 4 Abs 1 LiegTeilG«. Quelle; das Modell
   kennt die Buchberechtigten nur als Eingabe.
-* Zu § 20 vor der Neufassung durch BGBl. I Nr. 100/2008 (RS0066360 „Die Ausschlußfrist des § 20 LiegTeilG ist von Amts wegen zu beachten“, 6 Ob
-  815/77 u. a.; RS0109103: § 20 als „abschließende Regelung für alle Geldersatzansprüche“): Quelle, **nicht übertragen**; der Rechtssatz
+* Zu § 20 vor der Neufassung durch BGBl. I Nr. 100/2008 (RS0066360 »Die Ausschlußfrist des § 20 LiegTeilG ist von Amts wegen zu beachten«, 6 Ob
+  815/77 u. a.; RS0109103: § 20 als »abschließende Regelung für alle Geldersatzansprüche«): Quelle, **nicht übertragen**; der Rechtssatz
   nennt die Fassung vor 2009 nicht ausdrücklich, und das Modell stützt keinen Satz darauf.
 
 ## Befunde
@@ -127,7 +127,7 @@ Regel für die Postaufgabe gerichtlicher Eingaben wurde nicht geprüft (offener 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 7, 9, 14, 20 LiegTeilG, OGH RS0121708, RS0122077, RS0127270 | `einspruch_grenze`, `einspruch_vor_ende_hemmt`, `rs0122077_einer_genuegt`, `anmerkung_laenge`, `verjaehrung_nach_rechtskraft`, `verjaehrung_drei_jahre_dominiert`
+-- Modultabelle: §§ 4 bis 7, 9, 14, 20 LiegTeilG, OGH RS0121708, RS0122077, RS0127270 | `einspruch_grenze`, `einspruch_vor_ende_rechtzeitig`, `rs0122077_einer_genuegt`, `anmerkung_laenge`, `verjaehrung_nach_rechtskraft`, `verjaehrung_drei_jahre_dominiert`
 
 namespace AustrianLawLean.LiegTeilG.Aufforderung
 
@@ -165,11 +165,11 @@ def einspruchsfristTage : Nat := 30
     plus 30 Tage (Lesart 1: der Tag der Zustellung zählt nicht mit). -/
 def rechnerischesEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung einspruchsfristTage
 
-/-- **Wirkung des Einspruchs** am Tag `erhoben` (Tag des Einlangens bei Gericht, § 7 Abs 1; die Postlaufzeit wird nicht abgerechnet, § 6 Abs 2
+/-- **Rechtzeitigkeit des Einspruchs** am Tag `erhoben` (Tag des Einlangens bei Gericht, § 7 Abs 1; die Postlaufzeit wird nicht abgerechnet, § 6 Abs 2
     Satz 2): `ja`: rechtzeitig (beim Einspruch gegen die Aufforderung nach § 4 hemmt er dann die Abschreibung, § 9 Abs 1; beim Einspruch nach § 14 und § 20 ist die Abschreibung schon bewilligt, dort gibt es nichts zu hemmen); `nein`: verspätet, er ist von Amts wegen zurückzuweisen
     (§ 7 Abs 2); `offen`: hängt davon ab, ob der Karfreitag nach Art 5 des Fristenübereinkommens noch ein freier Tag ist (Wertung `karfreitag`).
     Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest. -/
-def einspruchHemmt (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
+def einspruchRechtzeitig (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
   (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (rechnerischesEnde zustellung))).rechtzeitig (Datum.toTag erhoben)
 
 /-- **Satz:** Das rechnerische Ende liegt genau 30 Tage nach der Zustellung (für jedes Datum). -/
@@ -181,39 +181,39 @@ theorem rechnerischesEnde_tag (zustellung : Datum) :
     Mittwoch, der 7. Oktober 2026 (kein freier Tag). Der Einspruch am 7. Oktober ist rechtzeitig, am 8. Oktober verspätet. -/
 theorem einspruch_grenze :
     Datum.toTag ⟨2026, 10, 7⟩ = Datum.toTag ⟨2026, 9, 7⟩ + 30 ∧
-    einspruchHemmt .offen ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja ∧ einspruchHemmt .offen ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein := by decide
+    einspruchRechtzeitig .offen ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein := by decide
 
 /-- **Beispiel (der 30. Tag nach dem Tag der Zustellung):** Zustellung am 13. Oktober 2026 (Dienstag): rechnerisches Ende Donnerstag, 12.
     November 2026. Einspruch am 12. November rechtzeitig, am 13. November verspätet; Einspruch schon am Tag der Zustellung rechtzeitig. -/
 theorem einspruch_tag_30 :
-    einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 10, 13⟩ = .ja ∧ einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 12⟩ = .ja ∧
-    einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 13⟩ = .nein := by decide
+    einspruchRechtzeitig .offen ⟨2026, 10, 13⟩ ⟨2026, 10, 13⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 12⟩ = .ja ∧
+    einspruchRechtzeitig .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 13⟩ = .nein := by decide
 
 /-- **Beispiel (Fristende an einem Samstag, Lesart 2):** Zustellung am Donnerstag, 5. November 2026: rechnerisches Ende Samstag, 5.
     Dezember 2026; der nächste Werktag ist Montag, 7. Dezember 2026. Einspruch am 5. und am 7. Dezember rechtzeitig, am 8. Dezember
     verspätet. -/
 theorem einspruch_samstag :
-    einspruchHemmt .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 5⟩ = .ja ∧ einspruchHemmt .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 7⟩ = .ja ∧
-    einspruchHemmt .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 8⟩ = .nein := by decide
+    einspruchRechtzeitig .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 5⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 7⟩ = .ja ∧
+    einspruchRechtzeitig .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 8⟩ = .nein := by decide
 
 /-- **Beispiel (Karfreitag als Fristende, offen):** Zustellung am Mittwoch, 24. Februar 2027: rechnerisches Ende Freitag, 26. März 2027, der
     Karfreitag. Am Karfreitag selbst ist der Einspruch rechtzeitig; am Samstag, 27. März, hängt es davon ab, ob der Karfreitag noch als
     notifizierter freier Tag gilt: `offen` bei offener Wertung, `ja` wenn er gilt (das Ende rückt auf Dienstag, 30. März), `nein` wenn nicht. -/
 theorem einspruch_karfreitag :
-    einspruchHemmt .offen ⟨2027, 2, 24⟩ ⟨2027, 3, 26⟩ = .ja ∧ einspruchHemmt .offen ⟨2027, 2, 24⟩ ⟨2027, 3, 27⟩ = .offen ∧
-    einspruchHemmt .ja ⟨2027, 2, 24⟩ ⟨2027, 3, 27⟩ = .ja ∧ einspruchHemmt .nein ⟨2027, 2, 24⟩ ⟨2027, 3, 27⟩ = .nein := by decide
+    einspruchRechtzeitig .offen ⟨2027, 2, 24⟩ ⟨2027, 3, 26⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨2027, 2, 24⟩ ⟨2027, 3, 27⟩ = .offen ∧
+    einspruchRechtzeitig .ja ⟨2027, 2, 24⟩ ⟨2027, 3, 27⟩ = .ja ∧ einspruchRechtzeitig .nein ⟨2027, 2, 24⟩ ⟨2027, 3, 27⟩ = .nein := by decide
 
 /-- **Satz (§ 7 Abs 2, Wortlaut):** Ein Einspruch, der nach dem spätestmöglichen Ende einlangt, ist verspätet (`nein`), auch wenn die
     Wertung zum Karfreitag offen ist: ein Beispiel für die Regel, dass es keine Wiedereinsetzung gibt. -/
 theorem einspruch_verspaetet_zurueckzuweisen :
-    einspruchHemmt .offen ⟨2026, 9, 7⟩ ⟨2026, 11, 1⟩ = .nein := by decide
+    einspruchRechtzeitig .offen ⟨2026, 9, 7⟩ ⟨2026, 11, 1⟩ = .nein := by decide
 
 /-- **Satz:** Ein Einspruch am Tag der Zustellung oder davor (bis zum rechnerischen Ende) ist rechtzeitig: Für jede Zustellung und jeden Tag
     `erhoben` mit `toTag erhoben ≤ toTag (rechnerischesEnde zustellung)` ist die Wirkung `ja`, bei jeder Wertung zum Karfreitag. Das
     Verschieben des Fristendes macht die Frist nie kürzer. -/
-theorem einspruch_vor_ende_hemmt (w : Wertung) (zustellung erhoben : Datum)
-    (h : Datum.toTag erhoben ≤ Datum.toTag (rechnerischesEnde zustellung)) : einspruchHemmt w zustellung erhoben = .ja := by
-  unfold einspruchHemmt
+theorem einspruch_vor_ende_rechtzeitig (w : Wertung) (zustellung erhoben : Datum)
+    (h : Datum.toTag erhoben ≤ Datum.toTag (rechnerischesEnde zustellung)) : einspruchRechtzeitig w zustellung erhoben = .ja := by
+  unfold einspruchRechtzeitig
   apply Fristende.rechtzeitig_ja_wenn_le_frueh
   exact Nat.le_trans h (Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender w) _)
 

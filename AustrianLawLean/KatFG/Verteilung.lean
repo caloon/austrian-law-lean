@@ -33,14 +33,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen `ris.py judikatur "KatFG 1996" --gericht Vwgh --text` (5 Treffer, alle gelesen), `--gericht Justiz` („KatFG 1996“ und „Katastrophenfondsgesetz“): 0 Treffer; „Katastrophenfondsgesetz“ bei
 `--gericht Vwgh`: 0 Treffer (das RIS führt die Norm als „KatFG 1996“).
-* **VwGH 2006/17/0381, 30. 1. 2007** (`ECLI:AT:VWGH:2007:2006170381.X01`): „Das KatFG 1996 regelt nur die Bereitstellung von Finanzmitteln durch den Bund, nicht aber die Art und Weise der
-  Vergabe von Förderungen (Katastrophenhilfsmittel) durch die Länder.“ Das Modell bildet deshalb nur die Mittelströme und die Voraussetzungen ab, an die das Gesetz die Fondsmittel knüpft
+* **VwGH 2006/17/0381, 30. 1. 2007** (`ECLI:AT:VWGH:2007:2006170381.X01`): »Das KatFG 1996 regelt nur die Bereitstellung von Finanzmitteln durch den Bund, nicht aber die Art und Weise der
+  Vergabe von Förderungen (Katastrophenhilfsmittel) durch die Länder.« Das Modell bildet deshalb nur die Mittelströme und die Voraussetzungen ab, an die das Gesetz die Fondsmittel knüpft
   (`zuschussInnerhalbGrenze`, `anerkennung`); den Anspruch eines Geschädigten berechnet es nicht.
 * **VwGH 2006/17/0381, 30. 1. 2007** (`ECLI:AT:VWGH:2007:2006170381.X02`): Aus den Bestimmungen des HWG 2005 und des KatFG 1996 ergebe sich keine Zuständigkeit der Landesregierung zur hoheitlichen Vollziehung; die
-  Einräumung eines subjektiv-öffentlichen Rechts eines Geschädigten auf Zuschüsse des Bundes sei § 3 Abs 1 HWG 2005 „aber gerade nicht zu entnehmen“ (die Gewährung einer solchen Beihilfe zähle zur Privatwirtschaftsverwaltung).
+  Einräumung eines subjektiv-öffentlichen Rechts eines Geschädigten auf Zuschüsse des Bundes sei § 3 Abs 1 HWG 2005 »aber gerade nicht zu entnehmen« (die Gewährung einer solchen Beihilfe zähle zur Privatwirtschaftsverwaltung).
   **Anwendung:** Das Modell sagt deshalb nie „der Geschädigte erhält“; `Anerkennung` spricht nur von der Anerkennbarkeit dem Grunde nach (der Rechtssatz betrifft das HWG 2005 und nicht unmittelbar § 3 Z 3 lit a KatFG).
 * **VwGH 2013/15/0149, 30. 6. 2015** (`ECLI:AT:VWGH:2015:2013150149.X07`): Die nach den auf Grundlage des § 3 KatFG 1996 erlassenen Landesrichtlinien ausbezahlte Beihilfe für Forstschäden ist
-  „zur Gänze gemäß § 3 Abs. 1 Z 3 lit. a EStG 1988 steuerfrei“. Das betrifft das Einkommensteuerrecht und ist hier nicht modelliert.
+  »zur Gänze gemäß § 3 Abs. 1 Z 3 lit. a EStG 1988 steuerfrei«. Das betrifft das Einkommensteuerrecht und ist hier nicht modelliert.
 * **VwGH 99/17/0184, 21. 5. 2003** (`ECLI:AT:VWGH:2003:1999170184.X01` und `X02`): Zum Übergang vom KatFG 1986 zum KatFG 1996 (§ 7 Abs 2, Abs 2a, Abs 5); nicht modelliert.
 
 ## Modellannahmen

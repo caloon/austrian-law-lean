@@ -36,8 +36,8 @@ Zitate:
 * **„Gehörige Fortsetzung“ ist eine Wertung** (Einzelfall; § 17 Abs 1 verlangt die Dokumentation der Umstände, sagt aber nicht, wann
   eine Mediation „gehörig“ fortgesetzt wird). Das Modell führt sie als `Wertung` mit der Voreinstellung `offen`.
 * **Nur ein eingetragener Mediator.** Die Hemmung setzt eine Mediation „durch einen eingetragenen Mediator“ voraus (Wortlaut). Die
-  Mediation durch eine nicht eingetragene Person ist zulässig (VwGH 2006/06/0220, Rechtssatz X01: Eintragung „keine Voraussetzung
-  für die Ausübung einer Tätigkeit als Mediator“), hemmt aber nicht.
+  Mediation durch eine nicht eingetragene Person ist zulässig (VwGH 2006/06/0220, Rechtssatz X01: Eintragung »keine Voraussetzung
+  für die Ausübung einer Tätigkeit als Mediator«), hemmt aber nicht.
 * **Umfang nach Abs 2:** Eine schriftliche Vereinbarung nach Satz 1 erstreckt die Hemmung auf jeden anderen Anspruch zwischen den
   Parteien (**Lesart**: „andere zwischen ihnen bestehende Ansprüche“); die Ausnahme des Satzes 2 („nichts anderes schriftlich
   vereinbaren“) nimmt nur die automatisch miterfasste familienrechtliche Erstreckung zurück, nicht einen von Satz 1 erfassten Anspruch.
@@ -46,9 +46,9 @@ Zitate:
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "ZivMediatG §22"` bei Justiz (0 Treffer) und `"ZivMediatG 2003 §22"` bei VwGH (1 Treffer);
 Volltextsuche „Mediator“ bei Justiz (0), VwGH (4 Rechtssätze). Zu § 22 steht im RIS nur der Rechtssatz X01 im Verfahren 2006/06/0220 (VwGH, 23. 6. 2010,
-`ECLI:AT:VWGH:2010:2006060220.X01`): „Nach dem Willen des Gesetzgebers soll lediglich ein Mediationsverfahren bei in der Liste
+`ECLI:AT:VWGH:2010:2006060220.X01`): »Nach dem Willen des Gesetzgebers soll lediglich ein Mediationsverfahren bei in der Liste
 eingetragenen Mediatoren die gesetzlichen Folgen des § 22 ZivMediatG 2003 (Fristenhemmung), sowie des § 320 Z. 4 ZPO und § 157 Abs. 1
-Z. 3 StPO (Recht auf Aussageverweigerung als Zeuge) nach sich tragen.“ Das stützt die Voraussetzung „eingetragener Mediator“
+Z. 3 StPO (Recht auf Aussageverweigerung als Zeuge) nach sich tragen.« Das stützt die Voraussetzung „eingetragener Mediator“
 (`nicht_eingetragen_keine_hemmung`); der Satz geht über den Wortlaut des § 22 nicht hinaus. Eine Entscheidung zur Frage, wie lang
 die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fand sich nicht.
 

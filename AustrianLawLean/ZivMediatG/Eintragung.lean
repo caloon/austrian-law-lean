@@ -54,8 +54,12 @@ Zitate:
 * **Antragsfenster der Aufrechterhaltung:** „frühestens ein Jahr und spätestens drei Monate vor Ablauf“ ist eine
   Rückwärtsrechnung. Das Modell rechnet vorwärts vom Antragstag: Der Antrag ist rechtzeitig, wenn `Antragstag + 1 Jahr ≥ Ende`
   und `Antragstag + 3 Monate ≤ Ende` (`plusJahre`, `plusMonate` mit Klemmregel; **Lesart**; sie weicht von der Rückrechnung nur
-  an Monatsenden ab). Art 5 EuFrÜb gilt für zurückgerechnete Fristen nicht (Art 1 Abs 2 Satz 2 EuFrÜb), ein Hinausschieben auf
-  einen Werktag gibt es hier nicht.
+  an Monatsenden ab). Ein Hinausschieben des letzten Tages auf einen Werktag rechnet das Modell nicht (**Lesart**): Art 1 Abs 1
+  letzter Satz EuFrÜb nimmt zurückberechnete Fristen aus (Wortlaut in `Grundlagen/Fristende.lean`), und der Zweck der Frist spricht
+  dagegen: VwGH Ra 2020/03/0048 (`ECLI:AT:VWGH:2020:RA2020030048.L01`): »Der Behörde soll demnach ein Zeitraum von zumindest drei
+  Monaten zur Verfügung stehen«; ein späterer letzter Tag würde ihn verkürzen. Ob § 33 Abs 2 AVG oder § 903 ABGB auf diese Frist
+  anzuwenden ist, wurde nicht geprüft. Im Beispiel `fenster_grenzen` fällt der letzte Tag (15. 3. 2031) auf einen Samstag; mit einer
+  Verschiebung wäre auch ein Antrag am Montag, 17. 3. 2031, rechtzeitig.
 * **Ende der Eintragung nach Ablauf:** „Ablauf der Frist“ nach § 14 Abs 2 ist der Tag nach dem Ende (`lt ende stichtag`); nach
   § 13 Abs 2 Satz 2 bleibt der Mediator trotzdem eingetragen, solange über einen fristgerechten Antrag nicht entschieden ist.
 * **Wertungen:** Fachliche Qualifikation (§ 10), Vertrauenswürdigkeit (§ 9 Abs 1 Z 3, § 11 Abs 2 Satz 2), gröbliche oder
@@ -73,25 +77,25 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "ZivMediatG 2003 §N"` bei VwGH fü
 bei Justiz (0), VwGH (4 Rechtssätze) und BVwG (99 Treffer, keiner zu §§ 9, 10, 13, 14, 19 oder 20 als Rechtsfrage, soweit die Titel
 erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut gelesen.
 
-* **VwGH 2006/06/0220, 23. 6. 2010** (`ECLI:AT:VWGH:2010:2006060220.X04`; ZivMediatG §§ 10 Abs 2, 29, 34): „Aus § 10 Abs. 2
+* **VwGH 2006/06/0220, 23. 6. 2010** (`ECLI:AT:VWGH:2010:2006060220.X04`; ZivMediatG §§ 10 Abs 2, 29, 34): »Aus § 10 Abs. 2
   ZivMediatG 2003 ergibt sich allgemein, dass Kenntnisse und Fertigkeiten von Angehörigen bestimmter Berufsgruppen, welche diese
   im Rahmen ihrer Ausbildung erworben haben, und die ihnen bei Ausübung der Mediation zustatten kommen, zu berücksichtigen
   sind. Daraus kann nicht abgeleitet werden, dass die Ausbildung zu einem solchen Beruf die Ausbildung zum Mediator gänzlich
-  oder weitgehend ersetzen könnte.“ Weiter: „… dass auch ein Angehöriger eines Quellberufes seine grundlegende Ausbildung in
-  Mediation im Sinne des § 29 Abs. 2 leg. cit. angeführten Inhalte aufweisen muss.“
-* **VwGH 2006/06/0220** (`ECLI:AT:VWGH:2010:2006060220.X01`; ZivMediatG §§ 9, 13, 22): „Die Eintragung in die Liste der Mediatoren ist
+  oder weitgehend ersetzen könnte.« Weiter: »… dass auch ein Angehöriger eines Quellberufes seine grundlegende Ausbildung in
+  Mediation im Sinne des § 29 Abs. 2 leg. cit. angeführten Inhalte aufweisen muss.«
+* **VwGH 2006/06/0220** (`ECLI:AT:VWGH:2010:2006060220.X01`; ZivMediatG §§ 9, 13, 22): »Die Eintragung in die Liste der Mediatoren ist
   jedoch keine Voraussetzung für die Ausübung einer Tätigkeit als Mediator (vgl. die Regierungsvorlage 24 BlgNR 22. GP, 6, 14), nur
-  die Bezeichnung "eingetragener Mediator" ist durch dieses Gesetz besonders geschützt.“ (Das Modell zieht daraus keine Folge
+  die Bezeichnung "eingetragener Mediator" ist durch dieses Gesetz besonders geschützt.« (Das Modell zieht daraus keine Folge
   für die Eintragung; die Folgen für Hemmung und Bezeichnung stehen in `ZivMediatG.Hemmung` und `ZivMediatG.Pflichten`.)
 
-* **VwGH Ra 2020/03/0048, 16. 6. 2020** (`ECLI:AT:VWGH:2020:RA2020030048.L01`; ZivMediatG § 13 Abs 2 und 3, § 7): „Die Frist nach § 13
+* **VwGH Ra 2020/03/0048, 16. 6. 2020** (`ECLI:AT:VWGH:2020:RA2020030048.L01`; ZivMediatG § 13 Abs 2 und 3, § 7): »Die Frist nach § 13
   Abs. 2 ZivMediatG 2003 wurde vom Gesetzgeber mit der Überlegung vorgesehen, dass es der Behörde möglich sein soll, rechtzeitig vor
   dem Ende der Eintragung über die Verlängerung zu entscheiden […]. Der Behörde soll demnach ein Zeitraum von zumindest drei Monaten
-  zur Verfügung stehen, um das Vorliegen der Voraussetzungen prüfen zu können“. Das nennt den Zweck der Grenze „spätestens drei Monate vor Ablauf“; eine Folge für die Rechnung des Modells
+  zur Verfügung stehen, um das Vorliegen der Voraussetzungen prüfen zu können«. Das nennt den Zweck der Grenze „spätestens drei Monate vor Ablauf“; eine Folge für die Rechnung des Modells
   (`fenster_grenzen`) zieht der Rechtssatz nicht.
-* **VwGH Ra 2020/03/0048** (`ECLI:AT:VWGH:2020:RA2020030048.L02`; ZivMediatG § 11, § 13 Abs 2 und 3, AVG § 13 Abs 3): „Ein unzulässiger -
+* **VwGH Ra 2020/03/0048** (`ECLI:AT:VWGH:2020:RA2020030048.L02`; ZivMediatG § 11, § 13 Abs 2 und 3, AVG § 13 Abs 3): »Ein unzulässiger -
   weil verspäteter - Antrag auf Aufrechterhaltung der Neueintragung ist daher auch keinem Verbesserungsauftrag im Sinne des § 13
-  Abs. 3 AVG zugänglich, durch den im Ergebnis die Sache des Verfahrens auf ein Neueintragungsverfahren umgestellt würde.“ Das Modell
+  Abs. 3 AVG zugänglich, durch den im Ergebnis die Sache des Verfahrens auf ein Neueintragungsverfahren umgestellt würde.« Das Modell
   nimmt daraus: Ein Antrag außerhalb des Fensters ist unzulässig (`antragZulaessig`); dass die Behörde ihn zurückweist und der
   Antragsteller einen neuen Antrag auf Eintragung stellen muss, ist die Folge, die das Modell nicht weiter rechnet (Anwendung).
 * **VwGH 2007/06/0316, 15. 9. 2009** (`ECLI:AT:VWGH:2009:2007060316.X01`; §§ 9, 34) und **2006/06/0220** (`ECLI:AT:VWGH:2010:2006060220.X06`):
@@ -102,8 +106,8 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
 
 * **Ein Quellberuf ersetzt die Mediationsausbildung nicht „gänzlich oder weitgehend“ (`quellberuf_aendert_nichts`).** Das Modell
   liest den Quellberuf nicht: Fehlt die Ausbildung in Mediation, ist die fachliche Qualifikation `nein`. Der Rechtssatz X04 sagt
-  das für § 10 Abs 2 so („nicht … gänzlich oder weitgehend ersetzen“); dass auch ein Angehöriger eines Quellberufs eine grundlegende
-  Ausbildung in Mediation aufweisen muss, begründet der VwGH mit „§ 34 iVm § 29“ (Stichtagsfall); die Übertragung auf § 9 und § 10
+  das für § 10 Abs 2 so (»nicht … gänzlich oder weitgehend ersetzen«); dass auch ein Angehöriger eines Quellberufs eine grundlegende
+  Ausbildung in Mediation aufweisen muss, begründet der VwGH mit »§ 34 iVm § 29« (Stichtagsfall); die Übertragung auf § 9 und § 10
   insgesamt ist eine **Analogie** des Modells. Der Satz ist ausgewiesen, er folgt aus der Definition.
 * **Zahlen der Eintragung beidseitig (`alter_grenze`, `haftpflicht_grenzen`, `fortbildung_grenzen`).** 28 Jahre ab dem Beginn des
   28. Geburtstages, 400 000 Euro Versicherungssumme je Versicherungsfall, 50 Fortbildungsstunden in fünf Jahren: jeweils der
@@ -312,7 +316,8 @@ theorem ende_beispiele :
   decide
 
 /-- **Grenzen des Fensters (beidseitig):** Endet die Eintragung am 15. 6. 2031, ist ein Antrag am 15. 6. 2030 (ein Jahr vor dem
-    Ende) rechtzeitig, am 14. 6. 2030 zu früh; am 15. 3. 2031 (drei Monate vor dem Ende) rechtzeitig, am 16. 3. 2031 zu spät. -/
+    Ende) rechtzeitig, am 14. 6. 2030 zu früh; am 15. 3. 2031 (drei Monate vor dem Ende, ein Samstag) rechtzeitig, am 16. 3. 2031 zu spät
+    (ohne Verschiebung des letzten Tages auf einen Werktag, **Lesart**, siehe Dateikopf). -/
 theorem fenster_grenzen :
     antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2030, 6, 15⟩ = true ∧ antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2030, 6, 14⟩ = false ∧
     antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2031, 3, 15⟩ = true ∧ antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2031, 3, 16⟩ = false := by

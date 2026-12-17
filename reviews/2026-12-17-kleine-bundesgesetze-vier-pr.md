@@ -17,6 +17,21 @@ Gemini nicht verfügbar (Kontingent erschöpft); zwei unabhängige Durchsichten 
 
 Klasse 4 (Schreibweisen, fehlende Verfeinerungsschnittstelle für `Sanktion.offen` und `zuschussMitNachweis`, einzelne Nicht-Leerheits-Beispiele): nicht geändert, als Hinweise im PR-Text unter „Offene Fragen“ genannt.
 
+## Schlussprüfung (Claude, vor dem PR)
+
+Alle in den Modulen genannten Rechtssätze (18 RS-Nummern des OGH, die VwGH-Rechtssätze zu 2006/06/0220, Ra 2020/03/0048, 2007/06/0316,
+2006/17/0381 und 2013/15/0149) wurden am 17. 12. 2026 im RIS abgerufen und mit den Zitaten verglichen: alle Zitate stehen im Wortlaut.
+Danach geändert:
+
+| Punkt | Änderung |
+|---|---|
+| Hausstil: wörtliche Rechtsprechung stand in „…“ | 30 Zitate aus Rechtssätzen in »…« gesetzt; `tools/hinweise.py` prüft jetzt 20 davon gegen den gespeicherten Wortlaut (0 Fehler), eigene Wörter in ‚…‘ |
+| `ZivMediatG/Eintragung.lean`: „Art 1 Abs 2 Satz 2 EuFrÜb“ | Die Ausnahme für zurückberechnete Fristen steht in Art 1 Abs 1 letzter Satz; die Nicht-Verschiebung des letzten Antragstags ist jetzt als Lesart mit Grund (VwGH Ra 2020/03/0048, Rechtssatz L01: zumindest drei Monate für die Behörde) und mit dem Gegenbeispiel (15. 3. 2031 ist ein Samstag) im Kopf und an `fenster_grenzen` genannt |
+| `JournG/Kuendigung.lean`: Zählung des § 4 fest verdrahtet, ohne Satz zur anderen Lesart | `kuendigungsfristMonateSpaet`, `lesarten_zaehlung`, `lesarten_hoechstens_ein_monat`; Frage `frage_kuendigungsfrist_sieben_jahre` antwortet „Im Modell ja, nach einer Lesart“ und nennt fünf Monate nach der anderen |
+| Befund zu § 4 JournG sprach von „der Kündigungsfrist“ | jetzt „die gesetzliche Kündigungsfrist des § 4“ (eine längere Vereinbarung bleibt möglich) |
+| `LiegTeilG/Aufforderung.lean`: `einspruchHemmt` (Fund A 3.1, nur der Docstring war angepasst) | umbenannt in `einspruchRechtzeitig`, Satz `einspruch_vor_ende_rechtzeitig` |
+| `site/befunde.md`, LiegTeilG: „darf …, wenn“ | „nur …, wenn“, mit „offenbar“ und der Dienstbarkeit (§ 13 Abs 3 und Abs 4 Z 4) |
+
 ## Bericht A (Rechtstext, Logik, Lean)
 
 ### Review A: ZivMediatG, LiegTeilG, JournG, KatFG (Module, Fragen, Fälle)

@@ -42,7 +42,9 @@ Zitate:
 * **Kündigungsfrist (§ 4):** Drei Monate; „nach fünfjähriger ununterbrochener Dauer“ erhöht sie sich „mit jedem Jahre um einen
   Monat“ bis zu zwölf Monaten. **Lesart** (`kuendigungsfristMonate`): Mit dem Tag, an dem fünf Jahre vollendet sind, beträgt sie
   vier Monate, mit jedem weiteren vollendeten Jahr einen Monat mehr, ab dem 13. vollendeten Jahr zwölf Monate. Das Gesetz zählt
-  die Erhöhungen nicht aus; eine Lesart, in der die erste Erhöhung erst nach dem sechsten Jahr eintritt, wird nicht gewählt.
+  die Erhöhungen nicht aus; die andere Lesart, in der die erste Erhöhung erst nach dem sechsten vollendeten Jahr eintritt
+  (`kuendigungsfristMonateSpaet`), wird nicht gewählt. Die beiden Lesarten liegen nie mehr als einen Monat auseinander, und die des
+  Modells ist nie kürzer (`lesarten_zaehlung`, `lesarten_hoechstens_ein_monat`); ab dem 14. vollendeten Jahr sind beide zwölf Monate.
 * **Auflassung (§ 10):** Die Frist beträgt mindestens sechs Monate, aber nie weniger als die Frist nach § 4 oder die
   vereinbarte (`kuendigungsfristAuflassung`).
 * **Unabdingbarkeit (§ 14):** „Weder aufgehoben noch beschränkt“ wird als Günstigkeitsvergleich gelesen: Eine vereinbarte
@@ -53,17 +55,17 @@ Zitate:
 
 Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeigt), `"JournG §3"`, `"JournG §4"`, `"JournG §14"`
 (je keine Treffer), `"JournG §10"` (ein Treffer). Gelesen im Wortlaut des Rechtssatzes:
-* **RS0063083** (OGH 9 ObS 16/93, `ECLI:AT:OGH0002:1993:RS0063083`): „Die Eröffnung des Konkurses ist nicht als Auflösung des
-  Unternehmens im Sinne des § 10 JournG anzusehen.“ Das Modell setzt das um (Anwendung): Bei Konkurseröffnung gilt die Frist des § 4, nicht die
+* **RS0063083** (OGH 9 ObS 16/93, `ECLI:AT:OGH0002:1993:RS0063083`): »Die Eröffnung des Konkurses ist nicht als Auflösung des
+  Unternehmens im Sinne des § 10 JournG anzusehen.« Das Modell setzt das um (Anwendung): Bei Konkurseröffnung gilt die Frist des § 4, nicht die
   Mindestfrist von sechs Monaten (`Anlass`, `konkurs_keine_auflassung`).
 * **RS0112496** (OGH 9 ObA 67/99i, `ECLI:AT:OGH0002:1999:RS0112496`): Im Fall der Auflassung der Zeitungsunternehmung sei
-  „§ 20 Abs 2 AngG - Einhaltung eines Kündigungstermins - anzuwenden“, weil das JournG keine günstigere Regelung des Kündigungstermins
+  »§ 20 Abs 2 AngG - Einhaltung eines Kündigungstermins - anzuwenden«, weil das JournG keine günstigere Regelung des Kündigungstermins
   enthalte. Das ist der Grund, warum das Modell keinen Kündigungstermin rechnet (siehe „Nicht modelliert“).
 * **RS0063021** (OGH 4 Ob 184/82 u. a., `ECLI:AT:OGH0002:1983:RS0063021`): Zeitungsunternehmung als Einheit der Mittel, die
-  „ausschließlich auf die Herausgabe eines bestimmten Blattes gerichtet sind“, „weitgehend“ nach der Verkehrsauffassung. Das Modell
+  »ausschließlich auf die Herausgabe eines bestimmten Blattes gerichtet sind«, »weitgehend« nach der Verkehrsauffassung. Das Modell
   führt `zeitungsunternehmung` deshalb als Tatsache, die der Aufrufer nach diesem Rechtssatz entscheidet.
-* **RS0063034** (OGH 4 Ob 33/84, `ECLI:AT:OGH0002:1984:RS0063034`): Der Begriff des „aktuellen Tagesgeschehens“ sei „nur im Sinn
-  eines bloßen Aktualitätsbezuges des Inhaltes der Berichterstattung zu verstehen und darf daher nicht eng ausgelegt werden“ (zu
+* **RS0063034** (OGH 4 Ob 33/84, `ECLI:AT:OGH0002:1984:RS0063034`): Der Begriff des „aktuellen Tagesgeschehens“ sei »nur im Sinn
+  eines bloßen Aktualitätsbezuges des Inhaltes der Berichterstattung zu verstehen und darf daher nicht eng ausgelegt werden« (zu
   Abs 2): Maßstab für die Wertung `aktuellesTagesgeschehen`.
 * **RS0063016** (OGH 4 Ob 152/57 u. a.): Das JournG findet auf fest besoldete, hauptberuflich tätige Mitarbeiter von reinen
   Fachschriften und Werbeschriften keine Anwendung; **RS0111275** (OGH 9 ObA 229/98m): Es findet auf periodische Schriften Anwendung,
@@ -71,7 +73,8 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 
 ## Befunde
 
-* **Die Kündigungsfrist wächst um höchstens einen Monat pro Dienstjahr und ist nie kürzer als drei, nie länger als zwölf Monate**
+* **Die gesetzliche Kündigungsfrist des § 4 wächst um höchstens einen Monat pro Dienstjahr und ist nie kürzer als drei, nie länger als
+  zwölf Monate** (eine längere Vereinbarung bleibt möglich, `massgeblicheFrist`; die Zählung ist eine Lesart, siehe oben)
   (`kuendigungsfrist_grenzen`, `kuendigungsfrist_monoton`, `kuendigungsfrist_schritt`, jeweils für alle Dienstjahre): Der letzte
   Wert, der noch bei drei Monaten liegt, ist das vierte vollendete Jahr, der erste mit vier das fünfte
   (`kuendigungsfrist_sprung_fuenf`); die Höchstfrist von zwölf Monaten erreicht das 13. vollendete Jahr
@@ -219,6 +222,25 @@ theorem kuendigungsfrist_hoechstfrist :
 /-- Ab dem 13. vollendeten Jahr ist die Frist unverändert zwölf Monate (für alle Dienstjahre ab 13). -/
 theorem kuendigungsfrist_ab_13 (j : Nat) (h : 13 ≤ j) : kuendigungsfristMonate j = 12 := by
   unfold kuendigungsfristMonate; split <;> omega
+
+/-- Die andere Lesart des § 4 (nicht die des Modells, nur zum Vergleich): Die erste Erhöhung tritt erst nach dem sechsten vollendeten
+    Jahr ein, also drei Monate bis einschließlich fünf vollendete Jahre, dann je Jahr ein Monat mehr, höchstens zwölf. -/
+def kuendigungsfristMonateSpaet (jahre : Nat) : Nat :=
+  if jahre < 6 then 3 else min 12 (jahre - 2)
+
+/-- **Lesarten der Zählung, Unterschied am Beispiel:** Bei fünf vollendeten Jahren gibt das Modell vier Monate, die andere Lesart drei;
+    bei sieben sechs gegen fünf; bei 13 zwölf gegen elf; ab 14 beide zwölf. -/
+theorem lesarten_zaehlung :
+    kuendigungsfristMonate 5 = 4 ∧ kuendigungsfristMonateSpaet 5 = 3 ∧
+    kuendigungsfristMonate 7 = 6 ∧ kuendigungsfristMonateSpaet 7 = 5 ∧
+    kuendigungsfristMonate 13 = 12 ∧ kuendigungsfristMonateSpaet 13 = 11 ∧
+    kuendigungsfristMonate 14 = 12 ∧ kuendigungsfristMonateSpaet 14 = 12 := by decide
+
+/-- **Satz (die Lesarten liegen höchstens einen Monat auseinander):** Für jede Zahl vollendeter Jahre ist die Frist nach der Lesart des
+    Modells nie kürzer als nach der anderen und höchstens einen Monat länger. -/
+theorem lesarten_hoechstens_ein_monat (j : Nat) :
+    kuendigungsfristMonateSpaet j ≤ kuendigungsfristMonate j ∧ kuendigungsfristMonate j ≤ kuendigungsfristMonateSpaet j + 1 := by
+  unfold kuendigungsfristMonate kuendigungsfristMonateSpaet; split <;> split <;> omega
 
 /-! ## § 10 und § 14: Auflassung und Unabdingbarkeit -/
 

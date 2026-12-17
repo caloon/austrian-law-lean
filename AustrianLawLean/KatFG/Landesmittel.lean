@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen wie im Modul `KatFG.Verteilung` (`ris.py judikatur "KatFG 1996"`: `Vwgh` 5 Treffer gesichtet, darunter keiner zu §§ 5, 5a, 5b; `Justiz` 0 Treffer). Es gibt keine Entscheidung zu § 5a, zur Rücklage oder zu § 5b.
-Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG regle „nur die Bereitstellung von Finanzmitteln durch den Bund“, passt zum Zuschnitt: § 5a regelt die Mittel zwischen Bund und Ländern, nicht den Anspruch eines Geschädigten.
+Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG regle »nur die Bereitstellung von Finanzmitteln durch den Bund«, passt zum Zuschnitt: § 5a regelt die Mittel zwischen Bund und Ländern, nicht den Anspruch eines Geschädigten.
 
 ## Modellannahmen
 

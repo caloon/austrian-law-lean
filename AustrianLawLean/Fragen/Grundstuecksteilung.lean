@@ -40,7 +40,7 @@ open Aufforderung in
     Einspruch am 12. November 2026 zur Post, er langt am 13. November 2026 bei Gericht ein. Ist er rechtzeitig?
     **Antwort:** Offen. Die Frist beträgt 30 Tage ab Zustellung und endet am 12. November 2026; eine Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 3 LiegTeilG). Ob die Postaufgabe am letzten Tag genügt, sagt der Wortlaut nicht eindeutig: „die Tage des Postenlaufes dürfen nicht abgerechnet werden“ (§ 6 Abs 2 Satz 2) lässt sich so lesen, dass der Postlauf nicht von der Frist abzuziehen ist (dann zählt das Einlangen bei Gericht, § 7 Abs 1), oder so, dass er nicht mitgerechnet wird (dann genügt die Postaufgabe); eine Entscheidung dazu fand sich nicht. Das Modell rechnet mit dem Einlangen und liefert dann „nein“ (Lesart, nicht die einzig mögliche); die Aussage des Satzes gilt nur für diese Lesart. -/
 theorem frage_einspruch_post :
-    einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 13⟩ = .nein ∧ einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 12⟩ = .ja := by decide
+    einspruchRechtzeitig .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 13⟩ = .nein ∧ einspruchRechtzeitig .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 12⟩ = .ja := by decide
 
 open Aufforderung in
 /-- **Frage:** Ein Servitutsrecht steht allen drei Miteigentümern der herrschenden Liegenschaft gemeinsam zu; zwei sind mit der

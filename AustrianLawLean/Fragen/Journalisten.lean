@@ -18,10 +18,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open JournG.Kuendigung in
 /-- **Frage:** Ich bin seit sieben Jahren fest angestellte Redakteurin bei einer Tageszeitung. Beträgt meine gesetzliche
-    Kündigungsfrist sechs Monate? **Antwort:** Ja. Nach § 4 JournG beträgt sie mindestens drei Monate und erhöht sich nach fünf Jahren
-    mit jedem Jahr um einen Monat bis höchstens zwölf; das Modell zählt die Erhöhungen so, dass bei fünf vollendeten Jahren vier,
-    bei sieben sechs Monate herauskommen (Lesart). Hier sind sieben vollendete Jahre angenommen. -/
-theorem frage_kuendigungsfrist_sieben_jahre : kuendigungsfristMonate 7 = 6 := by decide
+    Kündigungsfrist sechs Monate? **Antwort:** Im Modell ja, nach einer Lesart. Nach § 4 JournG beträgt sie mindestens drei Monate und
+    erhöht sich nach fünf Jahren mit jedem Jahr um einen Monat bis höchstens zwölf; das Modell zählt die Erhöhungen so, dass bei fünf
+    vollendeten Jahren vier, bei sieben sechs Monate herauskommen. Zählt man die erste Erhöhung erst nach dem sechsten vollendeten Jahr,
+    sind es fünf Monate (`kuendigungsfristMonateSpaet`); der Wortlaut entscheidet das nicht. Hier sind sieben vollendete Jahre angenommen. -/
+theorem frage_kuendigungsfrist_sieben_jahre : kuendigungsfristMonate 7 = 6 ∧ kuendigungsfristMonateSpaet 7 = 5 := by decide
 
 open JournG.Kuendigung in
 /-- **Frage:** Ich arbeite seit 15 Jahren als festangestellter Redakteur. Kann mir die Zeitung mit drei Monaten Frist kündigen?
