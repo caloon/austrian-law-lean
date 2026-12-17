@@ -19,3 +19,7 @@ Anders als bei den [Fehlern im Gesetz](fehler.html) ist hier das Recht selbst in
   Reihenfolge von Unterschrift und Tabelle), solange alle Werte richtig zugeordnet bleiben.
 * Die Funde stammen vor allem aus den [kleinen Vorschriften](gesetze/gruppen.html): Dort liest ein Erzeuger hunderte gleich
   gebaute Verordnungen, und was nicht ins Schema passt, fällt auf.
+* **Titel und Text** können im Bundesgesetzblatt selbst auseinandergehen: Das RIS übernimmt den Kurztitel oft aus dem Inhaltsverzeichnis
+  des Stücks. Steht dort ein Schreibfehler, die Verordnung selbst aber richtig, nennt die Unterseite beide Stellen und sagt es.
+* **Modul** heißt bei den kleinen Vorschriften: Wo es für die Gruppe kein Lean-Modul gibt (etwa die Straßenverläufe), steht das
+  Werkzeug `tools/gesetzesgruppen.py`, das die Gruppe liest; diese Funde stehen unter „Kleine Vorschriften“.
