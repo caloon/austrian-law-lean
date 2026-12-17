@@ -72,6 +72,8 @@ der Verwertung ausgenommen war (§ 33 Abs 1 Satz 2), ist eine Tatsache, deren In
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 31 bis 35 NÖ SAG (Ersatzpflichtige, Geschenknehmer, Dreijahresfrist) | `frist_drei_jahre_grenze`, `geschenk_grenze`, `grundbuch_ohne_verjaehrung`, `erbenhaftung_min`
+
 namespace AustrianLawLean.NOeSHAG.Ersatz
 
 /-- § 35 Abs 1: Dreijahresfrist für Ersatzansprüche nach dem 6. Abschnitt. Jahresgenau: `jahrHilfe` ist das

@@ -65,6 +65,8 @@ Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Oö. SHG 1998 (persönliche Voraussetzungen, Rechtsform) | `fuenf_jahre_nur_18_19`, `asylwerber_privat`, `ohne_aufenthalt_nur_haerte`
+
 namespace AustrianLawLean.OoeSHG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung

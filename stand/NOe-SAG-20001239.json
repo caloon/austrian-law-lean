@@ -1,0 +1,79 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001239",
+  "indizes": [
+    "92 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40042712",
+      "hash": "sha256:d68e601452e70239ff944559d91d16e0f33d1b707d409833b877db3e1ae2002b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40042713",
+      "hash": "sha256:d48f253e98888745e5616e0d2e10cc0ffa23a0b3a9f845a4d1b633fae5906b26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40042714",
+      "hash": "sha256:2751a6ced92c3db6a7f5f0f8c45496c0a330777fa17a5bec9a083ccd1086efc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LNO40042715",
+      "hash": "sha256:353332ba3d5bc04512c154b2d1f0bc00da1d3486ae3559aa44dbe3abb573b954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LNO40042716",
+      "hash": "sha256:b6216641756a4dcd6237d4cf6cf3f253545b21e448afb49d96cc617575e4f64e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    }
+  ]
+}

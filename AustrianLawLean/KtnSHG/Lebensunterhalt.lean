@@ -50,6 +50,8 @@ Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 12 K-SHG 2021 (Prozentsätze, Summe, Wohnbedarf) | `haushalt_steigt`, `pro_kopf_sinkt`, `beispiel_zwei_erwachsene_ein_kind`
+
 namespace AustrianLawLean.KtnSHG.Lebensunterhalt
 
 /-- § 12 Abs 2 Z 1: alleinstehende oder alleinerziehende Person, in Prozent des Richtsatzes. -/

@@ -63,6 +63,8 @@ Nicht abgefragt: Für § 6 und § 14 ist keine Rechtsprechung gelesen. Keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 14 MSG Tir (Zuweisung, Kaution, Zusatzleistungen) | `drei_monate_grenze`, `erlischt_nach_28_tagen`, `kaution_grenze_115`
+
 namespace AustrianLawLean.TMSG.Leistungen
 
 open AustrianLawLean.Grundlagen.Wertung

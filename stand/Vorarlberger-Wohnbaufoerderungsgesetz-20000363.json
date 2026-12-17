@@ -19,6 +19,91 @@
       ],
       "land": "Vorarlberg",
       "notiz": "Tarif 0,5 Prozent (7. Abschnitt); Fassung ab 15.2.2018"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40004992",
+      "hash": "sha256:272d9f6db4a9961e69793bbc3b21f4af940e88fa0e991d90e13165c82d7c1e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40004993",
+      "hash": "sha256:86a7485c12d0be51c183ad0efc6b5b87d6ff73a03b69d74eb3cda76b2d27c90a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40033014",
+      "hash": "sha256:2d700ce4bc7d6935c94bdbc816a2451fd34a5dbcfc675a212f21da09d1406a1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40033015",
+      "hash": "sha256:087b628f4e536711159245deaa7c1a956808e48a28a92701196fad0dc8c5f028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40005007",
+      "hash": "sha256:bc79d762875937a38832486fa62afb28b56ac25e5016667953d03021f0ae7349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vorarlberger Wohnbauförderungsgesetz §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ]
     }
   ]
 }

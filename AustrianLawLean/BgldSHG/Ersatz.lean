@@ -65,6 +65,8 @@ fünf Jahre“). Die Ausnahme für Eltern und Kinder ist eine Tatsachenfrage (Pf
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich`
+
 namespace AustrianLawLean.BgldSHG.Ersatz
 
 /-- Wer den Ersatz schuldet (Begriffe aus § 22 Abs 1, Abs 4 und § 23 Abs 1). -/

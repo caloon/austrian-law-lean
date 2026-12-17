@@ -67,6 +67,8 @@ Ganz-oder-nichts gelesen, siehe „Nicht modelliert“.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 43 bis 45 S.SHG (Ersatz, Angehörige, Fünfjahresfrist bei Unterbringung) | `frist_grenze_heim`, `frist_frueher_nie_spaeter`, `kostenersatz_entfaellt_eltern_grenze`, `zurechenbar_grenze`
+
 namespace AustrianLawLean.SbgSHG.Ersatz
 
 /-- Ergebnis der Fristprüfung nach § 45 Abs 1. `nichtGeregelt` heißt: Diese Vorschrift setzt für die Hilfe keine

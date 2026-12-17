@@ -87,6 +87,8 @@ Baurecht von 50 Jahren nach § 17 Abs 1 im Einzelfall anders gesehen werden, ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 17, 17a, 18 TWFG 1991 | `ergebnis`, `eigenmittel_pflicht`, `baurecht_grenze`
+
 namespace AustrianLawLean.TirWFG.Foerderungswerber
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

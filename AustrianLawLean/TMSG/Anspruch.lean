@@ -65,6 +65,8 @@ keinen Treffer. Ein Rechtssatz, der über den Wortlaut hinausgeht, ist nicht zit
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 3 MSG Tir (Tiroler Mindestsicherung, Anspruch) | `fremd_erst_nach_60_monaten`, `strafhaft_schlaegt_offen`, `gleichstellung_nur_vor_frist`
+
 namespace AustrianLawLean.TMSG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung

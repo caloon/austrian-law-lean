@@ -93,6 +93,8 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
 
 -/
 
+-- Modultabelle: §§ 8, 9, 11, 14, 21, 22 SWFG 2025 | `grundstueck_400_strikt`, `uebergabe_12_monate`, `flaeche_deckel`
+
 namespace AustrianLawLean.SbgWFG.Foerderungswerber
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

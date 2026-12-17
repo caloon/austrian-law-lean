@@ -93,6 +93,8 @@ keine Voreinstellung.
 
 -/
 
+-- Modultabelle: §§ 5 Z 21 und 22, 5a, 15 Abs 3, 22 Abs 1 K-WBFG 2017 | `kuerzung_grenzen`, `einkommen_grenze_scharf`, `ueber_30_prozent_versagt`
+
 namespace AustrianLawLean.KtnWBFG.Foerderungswerber
 
 /-- Eine natürliche Person, die eine Förderung beantragt. Alle Tatsachen sind Pflichtfelder ohne Voreinstellung.

@@ -57,6 +57,8 @@ Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 K-SHG 2021 (Voraussetzungen, Ausschlüsse, Einzelfallausnahme) | `fremd_grenze_60_monate`, `subsidiaer_ausgeschlossen`, `ausnahme_offen_bleibt`
+
 namespace AustrianLawLean.KtnSHG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung

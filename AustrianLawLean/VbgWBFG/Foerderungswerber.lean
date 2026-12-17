@@ -95,6 +95,8 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 
 -/
 
+-- Modultabelle: §§ 3, 4, 10, 15, 16 Wohnbauförderungsgesetz Vorarlberg, VwGH Ra 2017/01/0013 | `mietwohnung_ohne_einkommensgrenze`, `erneuerung_20_jahre`, `wohnbeihilfe_fallend`
+
 namespace AustrianLawLean.VbgWBFG.Foerderungswerber
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
