@@ -45,10 +45,10 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 577, § 5
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 580 Abs 1 setzt die Fautfracht auf ‚die Hälfte der bedungenen Fracht‘, § 582 Abs 1 verlangt nach dem Antritt der Reise die ‚volle Fracht‘, und § 583 UGB (Modul zu Fautfracht bei zusammengesetzten Reisen) spricht von ‚zwei Dritteln statt der vollen Fracht‘. Wie die Hälfte nach § 580 Abs 1 zu den volle-Fracht-Regeln der folgenden Paragraphen steht, sagt § 580 nicht; das Modell rechnet jede Vorschrift für sich und stellt keine Verbindung her.
+* § 580 Abs 1 setzt die Fautfracht auf ‚die Hälfte der bedungenen Fracht‘, § 582 Abs 1 verlangt nach dem Antritt der Reise die ‚volle Fracht‘, und § 583 UGB (Modul zu Fautfracht bei zusammengesetzten Reisen) gibt zwei Dritteile der Fracht ‚statt der vollen Fracht‘; § 584 gibt die volle Fracht abzüglich eines Bruchteils. Wie die Hälfte nach § 580 Abs 1 zu diesen Regeln steht, sagt der Text nicht: § 580 Abs 1 gilt nach seinem Wortlaut für die einfache wie für die zusammengesetzte Reise, § 585 verweist aber auf alle drei Vorschriften (§§ 580, 583, 584) und setzt damit voraus, dass je nach Reise und Zeitpunkt eine von ihnen gilt, ohne zu sagen, welche. **Offene Lesart:** Das Modell rechnet jede Vorschrift für sich und führt keine Rangfolge ein; für dieselbe Reise können die Beträge deshalb verschieden sein (Beispiel in `FautfrachtZusammengesetzteReisen.fautfracht_konkurrenz_beispiel`).
 * § 577 Abs 1 verlangt, den Befrachter ‚schleunigst‘ zu benachrichtigen. Eine Frist in Tagen nennt der Text nicht; das Modell gibt die Pflicht, nicht ihre Dauer.
 * § 577 Abs 2 sagt ‚die Hälfte dieser Frist‘: Bei einer ungeraden Zahl von Tagen sagt der Text nicht, ob auf- oder abzurunden ist. **Offene Lesart:** Das Modell gibt die Spanne zwischen abgerundeter und aufgerundeter Hälfte (`ladezeitAusUngeteilterFrist`).
-* § 580 Abs 1 sagt ‚die Hälfte der bedungenen Fracht‘: Bei einem ungeraden Betrag in Cent sagt der Text nicht, ob auf- oder abzurunden ist. **Offene Lesart:** Das Modell gibt die Spanne (`fautfrachtHaelfte`). Die Art der Reise (einfach oder zusammengesetzt) ändert nach dem Wortlaut nichts (`fautfracht_reiseart_unerheblich`).
+* § 580 Abs 1 sagt ‚die Hälfte der bedungenen Fracht‘: Bei einem ungeraden Betrag in Cent sagt der Text nicht, ob auf- oder abzurunden ist. **Offene Lesart:** Das Modell gibt die Spanne (`fautfrachtHaelfte`). Innerhalb des § 580 Abs 1 allein ändert die Art der Reise (einfach oder zusammengesetzt) den Betrag nach dem Wortlaut nicht; ob für eine zusammengesetzte Reise stattdessen § 583 oder § 584 gilt, ist die vorige Wortlautfrage, die das Modell offen lässt.
 * § 580 Abs 2 Z 2 sagt ‚die Wartezeit verstrichen‘: Das Modell nimmt die Wartezeit als das Gegenteil der Wartepflicht nach § 570 (siehe `UmladungVerdeckLadezeit.wartepflicht`); das Ende der Wartezeit selbst rechnet das Modul zu Umladung, Verdeck und Ladezeit.
 * § 581 Abs 1 Satz 1 verlangt Liegegeld ‚für die Zeit der Wiederausladung, soweit sie nicht in die Ladezeit fällt‘. Das Liegegeld ist nach § 572 ein Betrag, der nach dem Wortlaut der §§ 567, 572 für die Überliegezeit bemessen wird; ob er je Tag bemessen wird, sagt der Text nicht. **Annahme des Modells:** Das Liegegeld ist ein Tagessatz (`none` = nicht angegeben); die Rechnung ist ein Hilfsmittel für Beispiele.
 * § 581 Abs 2 Satz 2 gibt Liegegeld und Ersatz des Schadens ‚soweit der letztere den Betrag dieses Liegegeldes übersteigt‘: Der Anspruch ist das Liegegeld, vermehrt um den Mehrbetrag des Schadens, also der größere der beiden Beträge (`anspruch_nach_wartezeit_max`).
@@ -59,11 +59,11 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Ladung vom Dritten (`fall_577_gdw`, `warten_577_gdw`, `halbe_ladezeit_spanne`):** Bleibt der Dritte aus oder verweigert er die Lieferung, muss der Verfrachter den Befrachter schleunigst benachrichtigen und braucht nur bis zum Ablauf der Ladezeit zu warten, außer er erhält innerhalb der Ladezeit eine entgegengesetzte Anweisung. Bei ungeteilter Frist für Lade- und Löschzeit gilt die Hälfte als Ladezeit.
 * **Teilladung und Wartezeit (`antritt_578_gdw`, `forderungen_578_summe`, `befugnis_579_gdw`):** Auf Verlangen des Befrachters ist die Reise auch ohne volle Ladung anzutreten, dann gebühren volle Fracht, etwaiges Liegegeld und Mehrkosten, dazu Sicherheit; nach Ablauf der Wartezeit ist der Verfrachter ohne Rücktritt des Befrachters zum Antritt befugt.
-* **Rücktritt vor dem Antritt (`ruecktritt_580_gdw`, `reise_angetreten_gdw`, `fautfracht_haelfte_spanne`, `fautfracht_reiseart_unerheblich`):** Vor dem Antritt kann der Befrachter gegen die halbe Fracht (Fautfracht) zurücktreten; als angetreten gilt die Reise auch, wenn der Schiffer abgefertigt ist oder Ladung geliefert und die Wartezeit verstrichen ist.
+* **Rücktritt vor dem Antritt (`ruecktritt_580_gdw`, `reise_angetreten_gdw`, `fautfracht_haelfte_spanne`):** Vor dem Antritt kann der Befrachter nach § 580 Abs 1 gegen die halbe Fracht (Fautfracht) zurücktreten (für zusammengesetzte Reisen geben §§ 583 und 584 andere Beträge, deren Verhältnis zu § 580 der Text nicht klärt); als angetreten gilt die Reise auch, wenn der Schiffer abgefertigt ist oder Ladung geliefert und die Wartezeit verstrichen ist.
 * **Wiederausladung (`kosten_581_gdw`, `liegegeld_wiederausladung_tage`, `duldung_581_gdw`, `anspruch_nach_wartezeit_max`, `ruecktritt_582_gdw`, `ersatz_582_summe`, `reiseaenderung_582_gdw`):** Nach der Lieferung von Ladung trägt der Befrachter die Kosten der Ein- und Wiederausladung und das Liegegeld für Wiederausladungstage außerhalb der Ladezeit; der Verfrachter muss den Aufenthalt dulden und hat nach der Wartezeit Liegegeld oder den höheren Schaden. Nach dem Antritt der Reise ist der Rücktritt nur gegen volle Fracht und Berichtigung der Forderungen möglich; Mehrkosten und Aufenthaltsschaden sind zu ersetzen; Reiseänderung oder Hafenanlauf zur Wiederausladung schuldet der Verfrachter nicht.
 
 **Annahmen:**
-* Beträge in ganzen Cent, Dauer in ganzen Tagen. Beträge, die der Text nicht bestimmt (Fracht, Liegegeld, Mehrkosten, Schaden), sind Eingaben; das Modell rechnet nur, was der Text anordnet (Hälfte, Summe, größerer Betrag). Wertungen (Weigerung, Anweisung, Rücktritt, Erfüllung von Forderungen) haben die Voreinstellung ‚offen‘; Tatsachen (kundgemachte Bereitschaft, Reiseart) sind Pflichteingaben.
+* Beträge in ganzen Cent, Dauer in ganzen Tagen. Beträge, die der Text nicht bestimmt (Fracht, Liegegeld, Mehrkosten, Schaden), sind Eingaben; das Modell rechnet nur, was der Text anordnet (Hälfte, Summe, größerer Betrag). Wertungen (Weigerung, Anweisung, Rücktritt, Erfüllung von Forderungen) und Tatsachen (kundgemachte Bereitschaft, Reiseart) sind Pflichteingaben ohne Vorgabewert; wo etwas nicht feststeht, übergibt der Aufrufer `.offen`.
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf.
 
 ## Nicht modelliert
@@ -202,7 +202,7 @@ theorem ruecktritt_580_gdw (w : Wertung) :
     (ruecktrittVorAntritt w = .ja ↔ w = .nein) ∧ (ruecktrittVorAntritt w = .nein ↔ w = .ja) := by
   cases w <;> simp [ruecktrittVorAntritt, Wertung.nicht]
 
-/-- § 580 Abs 1: Die Fautfracht ist die Hälfte der bedungenen Fracht; bei ungeradem Betrag in Cent steht nicht fest, ob auf- oder abzurunden ist: Die Spanne reicht vom abgerundeten bis zum aufgerundeten Betrag (Offene Lesart). Die Art der Reise (einfach oder zusammengesetzt) ist ohne Einfluss.
+/-- § 580 Abs 1: Die Fautfracht ist die Hälfte der bedungenen Fracht; bei ungeradem Betrag in Cent steht nicht fest, ob auf- oder abzurunden ist: Die Spanne reicht vom abgerundeten bis zum aufgerundeten Betrag (Offene Lesart). Das ist der Betrag nach § 580 Abs 1 allein, der für die einfache wie für die zusammengesetzte Reise gilt (die Art der Reise ändert in dieser Vorschrift nichts). Für zusammengesetzte Reisen geben §§ 583 (zwei Dritteile) und 584 (volle Fracht abzüglich höchstens der Hälfte) andere Beträge; welche Vorschrift im Einzelfall maßgeblich ist, sagt der Text nicht (siehe Spannungen), und `fautfrachtHaelfte f .zusammengesetzt` ist keine Aussage darüber.
     @key p580/abs1 -/
 def fautfrachtHaelfte (bedungeneFrachtCent : Nat) (_reiseart : Reiseart) : Nat × Nat :=
   (bedungeneFrachtCent / 2, (bedungeneFrachtCent + 1) / 2)
@@ -215,8 +215,8 @@ theorem fautfracht_haelfte_spanne (f : Nat) (r : Reiseart) :
   simp only
   omega
 
-/-- **Befund (§ 580 Abs 1):** Die Art der Reise ändert die Fautfracht nicht. -/
-theorem fautfracht_reiseart_unerheblich (f : Nat) :
+/-- Entfaltet die Definition (`rfl`): § 580 Abs 1 selbst unterscheidet nicht zwischen einfacher und zusammengesetzter Reise (‚sei diese eine einfache oder eine zusammengesetzte‘). Keine Aussage über §§ 583, 584, die für zusammengesetzte Reisen andere Beträge geben. -/
+theorem fautfracht_580_reiseart_unerheblich (f : Nat) :
     fautfrachtHaelfte f .einfach = fautfrachtHaelfte f .zusammengesetzt := rfl
 
 /-! ## § 581: Wiederausladung nach Rücktritt -/

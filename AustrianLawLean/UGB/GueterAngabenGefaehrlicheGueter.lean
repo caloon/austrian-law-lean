@@ -51,15 +51,15 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 562 Abs 1 verpflichtet den Verfrachter zur Annahme anderer Güter ‚wenn dadurch seine Lage nicht erschwert wird‘: Das ist eine hinreichende Bedingung; wird die Lage erschwert, sagt der Text nicht, dass die Pflicht entfällt (`offen`, nicht `nein`). Absatz 2 nimmt die speziell bezeichneten Güter aus: Dort besteht die Pflicht nach Absatz 1 nicht (`nein`). Ob die Güter nur ‚nach Art oder Gattung‘ oder ‚speziell‘ bezeichnet sind, ist eine Eingabe.
 * § 563 Abs 1 Satz 3 und § 564 Abs 1 sprechen von ‚den übrigen im § 512 Abs. 1 bezeichneten Personen‘. § 512 Abs 1 nennt Befrachter, Ablader und Ladungsempfänger, den Reisenden, die Schiffsbesatzung und den Schiffsgläubiger aus einem Kreditgeschäft. Ob der Befrachter dem Ablader (und umgekehrt) zu den ‚übrigen Personen‘ zählt, sagt der Text nicht; das Modell fasst die Gruppe der ‚übrigen Personen‘ zusammen und unterscheidet nur den Verfrachter, diese Gruppe und alle anderen (`offen`).
-* § 563 Abs 1 Satz 2 sagt ‚Jeder haftet dem Verfrachter für den Schaden, der aus der Unrichtigkeit seiner Angaben entsteht‘ und nennt kein Verschulden; Satz 3 verlangt es nur gegenüber den übrigen Personen. **Lesart des Modells:** ‚seiner Angaben‘ sind die Angaben des Satzes 1 (Maß, Zahl, Gewicht, Merkzeichen); Angaben über Art und Beschaffenheit regelt § 564 mit Verschulden. Das Modell lässt das Verschulden gegenüber dem Verfrachter unerheblich sein (`haftung_angaben_gdw`).
-* § 563 Abs 1 Satz 3 sagt ‚haftet er nur, wenn ihm dabei ein Verschulden zur Last fällt‘: notwendige Bedingung. Das Modell rechnet die Haftung gegenüber den übrigen Personen als Haftung nach Satz 2 mit der zusätzlichen Voraussetzung des Verschuldens; fehlt es feststehend, ist das Ergebnis `nein`.
+* § 563 Abs 1 Satz 2 sagt ‚Jeder haftet dem Verfrachter für den Schaden, der aus der Unrichtigkeit seiner Angaben entsteht‘ und nennt kein Verschulden; Satz 3 verlangt es nur gegenüber den übrigen Personen. **Lesart des Modells:** ‚seiner Angaben‘ sind die Angaben des Satzes 1 (Maß, Zahl, Gewicht, Merkzeichen); Angaben über Art und Beschaffenheit regelt § 564 mit Verschulden. Das Modell lässt das Verschulden gegenüber dem Verfrachter unerheblich sein (`haftung_angaben_gdw`) und führt die Art der Angabe als Parameter von `haftungWegenAngaben`: Für Art und Beschaffenheit und für andere Angaben gibt die Funktion `offen` (dafür gilt § 564, `haftungNach564`), nicht `ja`.
+* § 563 Abs 1 Satz 3 sagt ‚haftet er nur, wenn ihm dabei ein Verschulden zur Last fällt‘: notwendige Bedingung. Das Modell rechnet die Haftung gegenüber den übrigen Personen als Haftung nach Satz 2 mit der zusätzlichen Voraussetzung des Verschuldens; fehlt es feststehend, ist das Ergebnis `nein`. **Lesart des Modells (Umkehrschluss):** Stehen Unrichtigkeit, Schaden und Verschulden fest, gibt das Modell `ja`, obwohl Satz 3 nur die Bedingung nennt und keinen eigenen Haftungsgrund gegenüber den übrigen Personen; der Text setzt eine Haftung voraus, sagt sie aber nicht ausdrücklich. Das Beispiel `angaben_beispiele` zeigt den Unterschied (`ja` bei Verschulden, `nein` ohne, `offen` bei offenem Verschulden).
 * § 564 Abs 2 sagt ‚schuldhaft‘ nach Kriegskonterbande, verbotenen Gütern und der Übertretung der gesetzlichen Vorschriften: Nach dem Satzbau gilt das Verschulden für alle drei Fälle; das Modell verlangt es in allen dreien.
 * § 564 Abs 3 sagt, die Verantwortlichkeit ‚den übrigen Personen gegenüber‘ werde durch die Zustimmung des Schiffers nicht ausgeschlossen: Gegenüber dem Verfrachter sagt der Text nichts, ob die Zustimmung des Schiffers die Haftung ausschließt (`offen`, kein Umkehrschluss).
 * § 564 Abs 4 sagt, der Befrachter könne ‚aus der Beschlagnahme der Güter keinen Grund herleiten‘, die Fracht zu verweigern: Aus diesem Grund ist die Verweigerung nicht berechtigt (`nein`); andere Gründe regelt der Absatz nicht.
 * § 564 Abs 5 und § 564a Satz 2: Das Ans-Land-Setzen setzt die Gefährdung von Schiff oder Ladung voraus (`ja` nur bei feststehender Gefährdung); das Über-Bord-Werfen zusätzlich einen dringenden Fall (§ 564 Abs 5) bzw. die Notwendigkeit (‚nötigenfalls‘, § 564a Satz 2). Fehlt die Voraussetzung, sagt der Text nicht, dass die Maßnahme verboten ist (`offen`).
 * § 564a Satz 1 sagt, wer ohne Kenntnis des Schiffers Güter an Bord bringt, sei ‚nach § 564 zum Ersatz … verpflichtet‘. Ob damit auch das Verschulden des § 564 gemeint ist, sagt der Text nicht ausdrücklich (zwei Lesarten). Das Modell führt die Lesart als Eingabe mit der Voreinstellung ‚offen‘: Bei ‚ja‘ wird Verschulden verlangt, bei ‚nein‘ nicht, bei ‚offen‘ ist die Haftung nur dann entschieden, wenn beide Lesarten dasselbe ergeben (`lesart_564a_beispiele`).
 * § 564a Satz 3 sagt ‚die höchste … bedungene Fracht‘: Das Modell nimmt die größte der eingegebenen Frachten für solche Reisen und Güter am Abladungsort zur Abladungszeit; ohne eingegebene Fracht ist der Betrag nicht angegeben (`none`, nicht null).
-* § 564b Abs 1 Satz 2 sagt, der Schiffer dürfe die Güter ‚jederzeit und an jedem beliebigen Ort‘ ausschiffen, vernichten oder unschädlich machen: Weder Zeit noch Ort schränken die Befugnis ein; das Modell hat dafür keine Eingabe. Absatz 2 Satz 2 (‚in diesem Fall‘) bezieht sich nach dem Satzbau auf den Fall des Satzes 1 von Absatz 2 (Zustimmung in Kenntnis, Gefährdung, Verfahren des Schiffers); für den Fall des Absatzes 1 sagt der Text nichts über den Ausschluss des Ersatzes (`offen`).
+* § 564b Abs 1 Satz 2 sagt, der Schiffer dürfe die Güter ‚jederzeit und an jedem beliebigen Ort‘ ausschiffen, vernichten oder unschädlich machen: Weder Zeit noch Ort schränken die Befugnis ein; das Modell hat dafür keine Eingabe. Absatz 2 Satz 2 beginnt mit ‚Auch in diesem Fall‘; ‚in diesem Fall‘ bezieht sich nach dem Satzbau auf den Fall des Satzes 1 von Absatz 2 (Zustimmung in Kenntnis, Gefährdung, Verfahren des Schiffers). Das ‚Auch‘ kann andeuten, dass der Ausschluss des Ersatzes wie im Fall des Absatzes 1 (Güter, die der Schiffer ausschiffen, vernichten oder unschädlich machen darf) gelten soll; ob der Text den Ausschluss des Ersatzes damit auch für den Fall des Absatzes 1 meint, sagt er nicht ausdrücklich. Das Modell gibt für den Fall des Absatzes 1 `offen` und rechnet den Ausschluss nur für den Fall des Absatzes 2 Satz 1.
 * § 564c stellt die Kenntnis des Verfrachters oder des Schiffsagenten der Kenntnis des Schiffers gleich: Das Modell lässt jede der drei Kenntnisse genügen; wer ‚Schiffsagent‘ ist, sagt der Text nicht (Tatsache als Eingabe).
 
 ## Befunde
@@ -68,10 +68,10 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Angaben (`richtigkeit_gdw`, `haftung_angaben_gdw`, `haftung_564_gdw`):** Befrachter und Ablader sind für Maß, Zahl, Gewicht und Merkzeichen verantwortlich, haften dem Verfrachter ohne Verschulden und den übrigen Personen nur bei Verschulden; für Art und Beschaffenheit, Kriegskonterbande, verbotene Güter und die Übertretung der Abladungsvorschriften haften sie beiden nur bei Verschulden. Die Zustimmung des Schiffers ändert gegenüber den übrigen Personen nichts.
 * **Beschlagnahme und Schiffer (`beschlagnahme_gdw`, `befugnis_gdw`):** Aus der Beschlagnahme folgt kein Recht, die Fracht zu verweigern; der Schiffer darf gefährdende Güter ans Land setzen und in dringenden Fällen über Bord werfen.
 * **Güter ohne Kenntnis (`lesart_564a_beispiele`, `fracht_564a_beispiele`, `ohne_kenntnis_gdw`):** Ohne Kenntnis des Schiffers, des Verfrachters und des Schiffsagenten besteht die Haftung nach § 564 (Verschulden je nach Lesart), die Befugnis zum Ans-Land-Setzen und bei Gefährdung zum Über-Bord-Werfen; behält der Schiffer die Güter, ist die höchste bedungene Fracht zu bezahlen.
-* **Gefährliche Güter (`gefaehrlich_gdw`, `verschulden_unerheblich`, `ersatz_564b_gdw`):** Die Haftung für gefährliche Güter besteht ohne Verschulden; der Schiffer darf sie ausschiffen, vernichten oder unschädlich machen; hat er in Kenntnis zugestimmt, darf er bei Gefährdung ebenso verfahren, und Verfrachter und Schiffer sind dann zum Ersatz nicht verpflichtet.
+* **Gefährliche Güter (`gefaehrlich_gdw`, `ersatz_564b_gdw`):** Die Haftung für gefährliche Güter besteht ohne Verschulden (im Modell geht das Verschulden nicht in die Rechnung ein, durch einen als `rfl` gekennzeichneten Satz festgehalten); der Schiffer darf sie ausschiffen, vernichten oder unschädlich machen; hat er in Kenntnis zugestimmt, darf er bei Gefährdung ebenso verfahren, und Verfrachter und Schiffer sind dann zum Ersatz nicht verpflichtet.
 
 **Annahmen:**
-* Beträge in ganzen Cent. Tatsachen (Anlass, Kenntnis, Zustimmung, Beschlagnahme, wer haftet und wem) sind Pflichteingaben; unbestimmte Rechtsbegriffe und offene Tatsachen (Erschwerung der Lage, Unrichtigkeit der Angaben, Schaden, Verschulden, Gefährdung, dringender Fall, gefährliche Beschaffenheit) sind Wertungen ohne oder mit Voreinstellung ‚offen‘. Der Schadensbetrag selbst wird nicht berechnet.
+* Beträge in ganzen Cent. Tatsachen (Anlass, Kenntnis, Zustimmung, Beschlagnahme, wer haftet und wem) sind Pflichteingaben; unbestimmte Rechtsbegriffe und offene Tatsachen (Erschwerung der Lage, Unrichtigkeit der Angaben, Schaden, Verschulden, Gefährdung, dringender Fall, gefährliche Beschaffenheit) sind Wertungen; eine Voreinstellung (`.offen`) hat nur die Lesart zum Verschulden in `haftungOhneKenntnis`, alle übrigen Wertungen sind Pflichteingaben (der Aufrufer übergibt `.offen`, wo nichts feststeht). Der Schadensbetrag selbst wird nicht berechnet.
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf.
 
 ## Nicht modelliert
@@ -83,7 +83,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 562 bis 564c UGB (Seehandel: Annahme anderer Güter, Verantwortung und Haftung von Befrachter und Ablader für Angaben, verbotene und gefährliche Güter, Beschlagnahme, Befugnisse des Schiffers, Güter ohne Kenntnis, Gleichstellung der Kenntnis) | `annahme_gdw`, `richtigkeit_gdw`, `haftung_angaben_gdw`, `haftung_564_gdw`, `beschlagnahme_gdw`, `befugnis_gdw`, `ohne_kenntnis_gdw`, `gefaehrlich_gdw`, `verschulden_unerheblich`, `ersatz_564b_gdw`
+-- Modultabelle: §§ 562 bis 564c UGB (Seehandel: Annahme anderer Güter, Verantwortung und Haftung von Befrachter und Ablader für Angaben, verbotene und gefährliche Güter, Beschlagnahme, Befugnisse des Schiffers, Güter ohne Kenntnis, Gleichstellung der Kenntnis) | `annahme_gdw`, `richtigkeit_gdw`, `haftung_angaben_gdw`, `haftung_564_gdw`, `beschlagnahme_gdw`, `befugnis_gdw`, `ohne_kenntnis_gdw`, `gefaehrlich_gdw`, `ersatz_564b_gdw`
 
 namespace AustrianLawLean.UGB.GueterAngabenGefaehrlicheGueter
 
@@ -165,22 +165,28 @@ theorem richtigkeit_gdw (h : Haftender) (a : Angabe) :
     verantwortlichFuerRichtigkeit h a ≠ .nein := by
   cases h <;> cases a <;> simp [verantwortlichFuerRichtigkeit]
 
-/-- § 563 Abs 1 Sätze 2 und 3: Jeder haftet dem Verfrachter für den Schaden, der aus der Unrichtigkeit seiner Angaben entsteht (Satz 2; Maß, Zahl, Gewicht, Merkzeichen; ohne Verschulden); den übrigen im § 512 Abs 1 bezeichneten Personen haftet er nur, wenn ihm dabei ein Verschulden zur Last fällt (Satz 3). Dem Verfrachter: `ja`, wenn die Angabe unrichtig ist und daraus Schaden entsteht; den übrigen Personen: `ja`, wenn zusätzlich Verschulden vorliegt, `nein`, wenn es feststehend fehlt; andere Personen und andere Haftende: `offen`.
+/-- § 563 Abs 1 Sätze 2 und 3: Jeder haftet dem Verfrachter für den Schaden, der aus der Unrichtigkeit seiner Angaben entsteht (Satz 2; ohne Verschulden); den übrigen im § 512 Abs 1 bezeichneten Personen haftet er nur, wenn ihm dabei ein Verschulden zur Last fällt (Satz 3). **Lesart des Modells:** ‚seiner Angaben‘ sind die Angaben des Satzes 1 (Maß, Zahl, Gewicht, Merkzeichen; Parameter `a`); für Angaben über Art und Beschaffenheit und für andere Angaben gibt die Funktion `offen` (dafür gilt § 564 mit Verschulden: `haftungNach564`), nie `ja`. Bei einer Angabe des Satzes 1: Dem Verfrachter `ja`, wenn die Angabe unrichtig ist und daraus Schaden entsteht; den übrigen Personen `ja`, wenn zusätzlich Verschulden vorliegt (Umkehrschluss aus Satz 3, siehe Spannungen), `nein`, wenn es feststehend fehlt; andere Personen und andere Haftende: `offen`.
     @key p563/abs1/satz2, p563/abs1/satz3 -/
-def haftungWegenAngaben (h : Haftender) (g : Geschaedigter) (unrichtig schaden verschulden : Wertung) : Wertung :=
-  match h, g with
-  | .andere, _ => .offen
-  | _, .verfrachter => Wertung.und unrichtig schaden
-  | _, .uebrigePersonenNach512 => Wertung.und verschulden (Wertung.und unrichtig schaden)
-  | _, .andere => .offen
+def haftungWegenAngaben (h : Haftender) (g : Geschaedigter) (a : Angabe) (unrichtig schaden verschulden : Wertung) : Wertung :=
+  match h, g, a with
+  | .andere, _, _ => .offen
+  | _, _, .artBeschaffenheit => .offen
+  | _, _, .andere => .offen
+  | _, .verfrachter, _ => Wertung.und unrichtig schaden
+  | _, .uebrigePersonenNach512, _ => Wertung.und verschulden (Wertung.und unrichtig schaden)
+  | _, .andere, _ => .offen
 
-/-- **Befund (§ 563 Abs 1 Sätze 2 und 3):** Dem Verfrachter haftet der Befrachter oder Ablader bei Unrichtigkeit und Schaden, ohne dass das Verschulden etwas ändert; den übrigen Personen nur zusätzlich bei Verschulden (`nein` bei feststehend fehlendem Verschulden). -/
-theorem haftung_angaben_gdw (h : Haftender) (hh : h ≠ .andere) (u s v : Wertung) :
-    (haftungWegenAngaben h .verfrachter u s v = .ja ↔ u = .ja ∧ s = .ja) ∧
-    haftungWegenAngaben h .verfrachter u s v = haftungWegenAngaben h .verfrachter u s .nein ∧
-    (haftungWegenAngaben h .uebrigePersonenNach512 u s v = .ja ↔ v = .ja ∧ u = .ja ∧ s = .ja) ∧
-    (v = .nein → haftungWegenAngaben h .uebrigePersonenNach512 u s v = .nein) := by
-  cases h <;> simp_all [haftungWegenAngaben, und_ja_beide] <;> (intro hv; simp [Wertung.und])
+/-- **Befund (§ 563 Abs 1 Sätze 2 und 3):** Bei einer Angabe über Maß, Zahl, Gewicht oder Merkzeichen haftet der Befrachter oder Ablader dem Verfrachter bei Unrichtigkeit und Schaden, ohne dass das Verschulden etwas ändert; den übrigen Personen nur zusätzlich bei Verschulden (`nein` bei feststehend fehlendem Verschulden). Für Art und Beschaffenheit und für andere Angaben gibt die Funktion `offen`, gleichgültig, was sonst feststeht. -/
+theorem haftung_angaben_gdw (h : Haftender) (hh : h ≠ .andere) (a : Angabe) (ha : a = .massZahlGewicht ∨ a = .merkzeichen)
+    (u s v : Wertung) :
+    (haftungWegenAngaben h .verfrachter a u s v = .ja ↔ u = .ja ∧ s = .ja) ∧
+    haftungWegenAngaben h .verfrachter a u s v = haftungWegenAngaben h .verfrachter a u s .nein ∧
+    (haftungWegenAngaben h .uebrigePersonenNach512 a u s v = .ja ↔ v = .ja ∧ u = .ja ∧ s = .ja) ∧
+    (v = .nein → haftungWegenAngaben h .uebrigePersonenNach512 a u s v = .nein) ∧
+    (∀ g, haftungWegenAngaben h g .artBeschaffenheit u s v = .offen ∧ haftungWegenAngaben h g .andere u s v = .offen) := by
+  rcases ha with rfl | rfl <;>
+  · cases h <;> simp_all [haftungWegenAngaben, und_ja_beide] <;> (try intro hv; simp [Wertung.und])
+    all_goals intro g; cases g <;> simp [haftungWegenAngaben]
 
 /-- Der Anlass der Haftung nach § 564 Abs 1 und 2. -/
 inductive Anlass where
@@ -306,6 +312,7 @@ def ueberBordWerfenOhneKenntnis (k : Kenntnis) (gefaehrden noetig : Wertung) : W
 def frachtFuerBehalteneGueter (k : Kenntnis) (schifferHatBehalten : Bool) (frachtenCent : List Nat) : Option Nat :=
   if !k.liegtVor && schifferHatBehalten then hoechsteFracht frachtenCent else none
 
+/-- **Beispiele (§ 564a Satz 2 und 3):** Die höchste Fracht aus 800, 1200 und 1000 Cent ist 1200 Cent; ohne eingegebene Fracht, ohne Behalten der Güter oder mit Kenntnis ist kein Betrag bestimmt (`none`); ans Land setzen und über Bord werfen nach den Voraussetzungen ohne Kenntnis, Gefährdung und Notwendigkeit. -/
 theorem fracht_564a_beispiele :
     frachtFuerBehalteneGueter ⟨false, false, false⟩ true [800, 1200, 1000] = some 1200 ∧
     frachtFuerBehalteneGueter ⟨false, false, false⟩ true [] = none ∧
@@ -335,7 +342,7 @@ def haftungGefaehrlicheGueter (h : Haftender) (g : Geschaedigter) (k : Kenntnis)
     | .andere => .offen
     | _ => Wertung.und gefaehrlich schaden
 
-/-- **Befund (§ 564b Abs 1 Satz 1, ‚auch ohne dass ihn ein Verschulden trifft‘):** Das Verschulden ändert an der Haftung nichts. -/
+/-- Entfaltet die Definition (`rfl`): Das Verschulden geht nicht in `haftungGefaehrlicheGueter` ein (§ 564b Abs 1 Satz 1, ‚auch ohne dass ihn ein Verschulden trifft‘: vom Text verlangte Unerheblichkeit). -/
 theorem verschulden_unerheblich (h : Haftender) (g : Geschaedigter) (k : Kenntnis) (a s v v' : Wertung) :
     haftungGefaehrlicheGueter h g k a s v = haftungGefaehrlicheGueter h g k a s v' := rfl
 
@@ -375,6 +382,7 @@ theorem ersatz_564b_gdw (k : Kenntnis) (z : Bool) (g : Wertung) (v : Bool) :
     (k.liegtVor = false → ersatzpflichtVerfrachterUndSchiffer k z g v = .offen) := by
   cases hk : k.liegtVor <;> cases z <;> cases g <;> cases v <;> simp [ersatzpflichtVerfrachterUndSchiffer, hk]
 
+/-- **Beispiele (§ 564b):** Die Haftung ohne Kenntnis bei gefährlichen Gütern mit Schaden (auch ohne Verschulden), Fälle mit Kenntnis, anderen Haftenden und anderen Personen (`offen`); die Befugnisse nach Absatz 1 Satz 2 und Absatz 2 Satz 1 für die drei Maßnahmen und die Ersatzfreiheit nach Absatz 2 Satz 2 mit Kenntnis, Zustimmung, Gefährdung und gleicher Verfahrensweise. -/
 theorem gefaehrliche_gueter_beispiele :
     haftungGefaehrlicheGueter .befrachter .verfrachter ⟨false, false, false⟩ .ja .ja .nein = .ja ∧
     haftungGefaehrlicheGueter .ablader .uebrigePersonenNach512 ⟨false, false, false⟩ .ja .ja .ja = .ja ∧
@@ -395,16 +403,22 @@ theorem gefaehrliche_gueter_beispiele :
     ersatzpflichtVerfrachterUndSchiffer ⟨true, false, false⟩ true .ja true = .nein ∧ ersatzpflichtVerfrachterUndSchiffer ⟨true, false, false⟩ true .ja false = .offen ∧
     ersatzpflichtVerfrachterUndSchiffer ⟨false, false, false⟩ true .ja true = .offen ∧ ersatzpflichtVerfrachterUndSchiffer ⟨true, false, false⟩ true .offen true = .offen := by decide
 
+/-- **Beispiele (§§ 562 bis 564):** Annahmepflicht bei Art oder Gattung, angebotenen Gütern, selbem Hafen und nicht erschwerter Lage (und die Fälle, in denen sie `offen` bleibt oder bei speziell bezeichneten Gütern `nein` ist); Verantwortlichkeit für Maß, Zahl, Gewicht und Merkzeichen; Haftung für Angaben (dem Verfrachter ohne, den übrigen Personen nur mit Verschulden, für Art und Beschaffenheit `offen`); Haftung nach § 564; Beschlagnahme und Befugnisse des Schiffers. -/
 theorem angaben_beispiele :
     annahmepflichtAndereGueter .nachArtOderGattung true true .nein = .ja ∧ annahmepflichtAndereGueter .speziell true true .nein = .nein ∧
     annahmepflichtAndereGueter .nachArtOderGattung true true .ja = .offen ∧ annahmepflichtAndereGueter .nachArtOderGattung true false .nein = .offen ∧
     annahmepflichtAndereGueter .nachArtOderGattung false true .nein = .offen ∧ annahmepflichtAndereGueter .nachArtOderGattung true true .offen = .offen ∧
     verantwortlichFuerRichtigkeit .befrachter .massZahlGewicht = .ja ∧ verantwortlichFuerRichtigkeit .ablader .merkzeichen = .ja ∧
     verantwortlichFuerRichtigkeit .befrachter .artBeschaffenheit = .offen ∧ verantwortlichFuerRichtigkeit .andere .massZahlGewicht = .offen ∧
-    haftungWegenAngaben .befrachter .verfrachter .ja .ja .nein = .ja ∧ haftungWegenAngaben .befrachter .uebrigePersonenNach512 .ja .ja .nein = .nein ∧
-    haftungWegenAngaben .ablader .uebrigePersonenNach512 .ja .ja .ja = .ja ∧ haftungWegenAngaben .ablader .uebrigePersonenNach512 .ja .ja .offen = .offen ∧
-    haftungWegenAngaben .befrachter .verfrachter .nein .ja .ja = .nein ∧ haftungWegenAngaben .befrachter .andere .ja .ja .ja = .offen ∧
-    haftungWegenAngaben .andere .verfrachter .ja .ja .ja = .offen ∧
+    haftungWegenAngaben .befrachter .verfrachter .massZahlGewicht .ja .ja .nein = .ja ∧
+    haftungWegenAngaben .befrachter .uebrigePersonenNach512 .merkzeichen .ja .ja .nein = .nein ∧
+    haftungWegenAngaben .ablader .uebrigePersonenNach512 .massZahlGewicht .ja .ja .ja = .ja ∧
+    haftungWegenAngaben .ablader .uebrigePersonenNach512 .massZahlGewicht .ja .ja .offen = .offen ∧
+    haftungWegenAngaben .befrachter .verfrachter .massZahlGewicht .nein .ja .ja = .nein ∧
+    haftungWegenAngaben .befrachter .andere .massZahlGewicht .ja .ja .ja = .offen ∧
+    haftungWegenAngaben .andere .verfrachter .massZahlGewicht .ja .ja .ja = .offen ∧
+    haftungWegenAngaben .befrachter .verfrachter .artBeschaffenheit .ja .ja .ja = .offen ∧
+    haftungWegenAngaben .ablader .uebrigePersonenNach512 .andere .ja .ja .ja = .offen ∧
     haftungNach564 .befrachter .verfrachter .unrichtigeAngabeArtBeschaffenheit false .ja .ja .ja = .ja ∧
     haftungNach564 .befrachter .verfrachter .kriegskonterbande false .ja .ja .nein = .nein ∧
     haftungNach564 .ablader .uebrigePersonenNach512 .verbotenesGut true .ja .ja .ja = .ja ∧

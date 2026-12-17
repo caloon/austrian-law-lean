@@ -45,6 +45,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 571 Satz 1 nennt die ‚in den §§ 569, 570 bezeichneten Erklärungen des Verfrachters‘: Das sind die Erklärung, dass die Ladezeit abgelaufen sei, die Erklärung des Tages, an dem er sie für abgelaufen hält (§ 569 Abs 2), und die Erklärung, nicht länger zu warten (§ 570). Für andere Erklärungen sagt § 571 nichts (`offen`). Was eine ‚genügende‘ Bescheinigung nach Satz 2 ist, sagt der Text nicht; das Modell nimmt die Weigerung, in genügender Weise zu bescheinigen, als Wertung der Eingabe.
 * § 572 Abs 2 sagt, bei der Bestimmung nach billigem Ermessen sei auf die näheren Umstände, ‚insbesondere‘ die Heuerbeträge, die Unterhaltskosten und den entgehenden Frachtverdienst, Rücksicht zu nehmen. Das Gewicht der Umstände und die Höhe bestimmt der Text nicht; das Modell nennt nur, was zu berücksichtigen ist (`rueckSichtZuNehmen`), und rechnet keinen Betrag aus.
 * § 573 Abs 1 sagt, Sonntage, Feiertage und Tage, an denen der Befrachter durch Zufall die Ladung zu liefern verhindert ist, kämen ‚in Ansatz‘. Abs 2 nimmt Tage der Verhinderung jeder Art von Ladung und der Übernahme aus. Das Modell liest Abs 1 für die bedungene Ladung (nur diese Ladung verhindert) als ‚kommt in Ansatz‘ und Abs 2 als Ausnahme für die dort genannten Verhinderungen. **Lesart des Modells:** Die Verhinderung nur der bedungenen Ladung (nicht jeder Art) lässt den Tag in Ansatz kommen, die Verhinderung jeder Art von Ladung oder der Übernahme nicht; der Satz `in_ansatz_gdw` zeigt es.
+* Verhältnis von § 573 Abs 1 zum Ende der Lade- und Überliegezeit: Dass Sonntage und Feiertage ‚in Ansatz‘ kommen und die Tage ‚in ununterbrochen fortlaufender Reihenfolge gezählt‘ werden, regelt das Zählen der Tage. Ob es auch ausschließt, dass ein auf einen freien Tag fallendes Ende der Lade- oder Überliegezeit auf den nächsten Werktag rückt (Art 5 EuFrÜb), sagt der Wortlaut nicht; der Gedanke, dass die Zeit an einem Sonn- oder Feiertag enden kann und nicht verschoben wird, liegt nahe, ist aber Auslegung, und § 570 Abs 3 ordnet die ununterbrochene Zählung ausdrücklich nur für die drei Tage der Erklärung an. **Offene Lesart:** Das Modell lässt die Verschiebung offen (Ende ohne und mit Verschiebung, dazwischen `offen`; Modul zu Umladung, Verdeck und Ladezeit, `UmladungVerdeckLadezeit.nachAblaufLadezeit`) und entscheidet sie hier nicht.
 * § 573 Abs 2 sagt ‚durch Wind und Wetter oder durch irgendeinen anderen Zufall‘; Verschulden eines Beteiligten ist damit nicht ausdrücklich ausgeschlossen oder eingeschlossen. Das Modell nimmt die Verhinderung als Wertung (`ja` heißt: durch Zufall verhindert).
 * § 574 sagt nichts für den Fall, dass an demselben Tag die Lieferung jeder Art von Ladung und die Übernahme verhindert sind: Satz 1 gibt dann Liegegeld, Satz 2 verneint es. Das Modell gibt dann `offen` (Satz `liegegeld_beide_offen`).
 * § 575 sagt, die §§ 573, 574 kämen ‚nur insoweit‘ zur Anwendung, als die Verordnungen oder der Ortsgebrauch nichts Abweichendes bestimmen: Wie weit eine abweichende Bestimmung reicht, bestimmt der Text nicht; das Modell nimmt die Wertung ‚weicht ab‘ als Eingabe für die Frage selbst und rechnet keine Teilanwendung.
@@ -54,12 +55,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Form (`erklaerung_formfrei_gdw`, `urkunde_kosten_gdw`):** Die Erklärungen nach §§ 569 und 570 sind formfrei; bei Weigerung, den Empfang zu bescheinigen, darf der Verfrachter eine öffentliche Urkunde auf Kosten des Befrachters errichten lassen.
 * **Liegegeld (`liegegeld_bestimmung_gdw`, `ruecksicht_gdw`):** Das Liegegeld bestimmt der Vertrag; sonst gilt billiges Ermessen mit Rücksicht auf die näheren Umstände, die Heuerbeträge, die Unterhaltskosten und den entgehenden Frachtverdienst.
-* **Berechnung der Ladezeit (`in_ansatz_gdw`, `in_ansatz_sonntag_feiertag_unerheblich`, `in_ansatz_bedungene_ladung_unerheblich`, `tage_in_ansatz_spanne`):** Die Tage zählen ununterbrochen; ein Tag kommt nicht in Ansatz, wenn die Lieferung jeder Art von Ladung oder die Übernahme durch Zufall verhindert ist; Sonntage, Feiertage und die Verhinderung nur der bedungenen Ladung ändern nichts.
-* **Liegegeld bei Verhinderung (`liegegeld_verhinderung_gdw`, `liegegeld_phase_unerheblich`, `liegegeld_beide_offen`):** Bei Verhinderung der Lieferung jeder Art von Ladung gebührt Liegegeld, bei Verhinderung der Übernahme nicht, unabhängig davon, ob die Verhinderung in die Ladezeit oder die Überliegezeit fällt.
+* **Berechnung der Ladezeit (`in_ansatz_gdw`, `tage_in_ansatz_spanne`):** Die Tage zählen ununterbrochen; ein Tag kommt nicht in Ansatz, wenn die Lieferung jeder Art von Ladung oder die Übernahme durch Zufall verhindert ist. Sonntage, Feiertage und die Verhinderung nur der bedungenen Ladung wirken im Modell nicht (die Eingaben gehen nicht in `inAnsatz` ein, was zwei eigens als `rfl` gekennzeichnete Sätze festhalten); ob das Ende der Zeit auf einem freien Tag verschoben wird, bleibt offen (siehe Spannungen).
+* **Liegegeld bei Verhinderung (`liegegeld_verhinderung_gdw`, `liegegeld_beide_offen`):** Bei Verhinderung der Lieferung jeder Art von Ladung gebührt Liegegeld, bei Verhinderung der Übernahme nicht, unabhängig davon, ob die Verhinderung in die Ladezeit oder die Überliegezeit fällt (der Abschnitt geht im Modell nicht ein, `rfl`-Satz).
 * **Verordnung, Ortsgebrauch und Endtag (`anwendung_575_gdw`, `warten_576_gdw`):** Die §§ 573 und 574 weichen vor abweichenden Verordnungen und Ortsgebräuchen; bei ausbedungenem Endtag verpflichtet die Verhinderung der Lieferung jeder Art von Ladung nicht zum längeren Warten.
 
 **Annahmen:**
-* Beträge in ganzen Cent; das Liegegeld ist nur dann ein Betrag, wenn der Vertrag es bestimmt, sonst nicht angegeben (`none`, nie null). Tatsachen (Vertragsinhalt, Quelle der Ladezeit, Sonntag oder Feiertag) sind Pflichteingaben ohne Voreinstellung; ungewisse Tatsachen (Verhinderung durch Zufall, Weigerung, abweichende Bestimmung) sind Wertungen mit Voreinstellung ‚offen‘.
+* Beträge in ganzen Cent; das Liegegeld ist nur dann ein Betrag, wenn der Vertrag es bestimmt, sonst nicht angegeben (`none`, nie null). Tatsachen (Vertragsinhalt, Quelle der Ladezeit, Sonntag oder Feiertag) sind Pflichteingaben ohne Voreinstellung. Ungewisse Tatsachen sind Wertungen: Die Voreinstellung `.offen` haben nur die drei Verhinderungen eines Tages in `Tagesumstand`; Weigerung und abweichende Bestimmung sind Pflichteingaben ohne Vorgabewert (der Aufrufer übergibt `.offen`, wo nichts feststeht).
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf.
 
 ## Nicht modelliert
@@ -187,11 +188,11 @@ theorem in_ansatz_gdw (u : Tagesumstand) :
   obtain ⟨_, a, b, c⟩ := u
   cases a <;> cases b <;> cases c <;> simp [inAnsatz, Wertung.oder, Wertung.nicht]
 
-/-- **Befund (§ 573 Abs 1):** Sonntage und Feiertage kommen in Ansatz: Ob der Tag ein Sonntag oder Feiertag ist, ändert nichts. -/
+/-- Entfaltet die Definition (`rfl`): Sonntage und Feiertage kommen in Ansatz, ob der Tag ein Sonntag oder Feiertag ist, geht nicht in `inAnsatz` ein (§ 573 Abs 1: vom Text verlangte Unerheblichkeit). Keine Aussage darüber, ob das Ende der Zeit auf einem freien Tag verschoben wird (siehe Spannungen). -/
 theorem in_ansatz_sonntag_feiertag_unerheblich (u : Tagesumstand) (b : Bool) :
     inAnsatz { u with sonntagOderFeiertag := b } = inAnsatz u := rfl
 
-/-- **Befund (§ 573 Abs 1):** Die Verhinderung nur der bedungenen Ladung ändert nichts: Der Tag kommt dennoch in Ansatz, solange nicht jede Art von Ladung oder die Übernahme verhindert ist. -/
+/-- Entfaltet die Definition (`rfl`): Die Verhinderung nur der bedungenen Ladung geht nicht in `inAnsatz` ein; der Tag kommt dennoch in Ansatz, solange nicht jede Art von Ladung oder die Übernahme verhindert ist (§ 573 Abs 1, vom Text verlangte Unerheblichkeit). -/
 theorem in_ansatz_bedungene_ladung_unerheblich (u : Tagesumstand) (w : Wertung) :
     inAnsatz { u with bedungeneLadungVerhindert := w } = inAnsatz u := rfl
 
@@ -199,15 +200,18 @@ theorem in_ansatz_bedungene_ladung_unerheblich (u : Tagesumstand) (w : Wertung) 
 def tageInAnsatz (tage : List Tagesumstand) : Nat × Nat :=
   ((tage.filter fun u => inAnsatz u == .ja).length, (tage.filter fun u => inAnsatz u != .nein).length)
 
-/-- **Befund (§ 573):** Die sicheren Tage sind nie mehr als die möglichen; ein Tag mit feststehender Verhinderung zählt in keiner der beiden Zahlen. -/
+/-- **Befund (§ 573):** Die sicheren Tage sind nie mehr als die möglichen; ein vorangestellter Tag mit feststehender Verhinderung (`inAnsatz u = .nein`) ändert keine der beiden Zahlen. -/
 theorem tage_in_ansatz_spanne (tage : List Tagesumstand) :
-    (tageInAnsatz tage).1 ≤ (tageInAnsatz tage).2 := by
-  unfold tageInAnsatz
-  simp only
-  induction tage with
-  | nil => simp
-  | cons u t ih =>
-    cases h : inAnsatz u <;> simp [h, List.length_cons] <;> omega
+    (tageInAnsatz tage).1 ≤ (tageInAnsatz tage).2 ∧
+    (∀ u, inAnsatz u = .nein → tageInAnsatz (u :: tage) = tageInAnsatz tage) := by
+  refine ⟨?_, fun u hu => ?_⟩
+  · unfold tageInAnsatz
+    simp only
+    induction tage with
+    | nil => simp
+    | cons u t ih =>
+      cases h : inAnsatz u <;> simp [h, List.length_cons] <;> omega
+  · simp [tageInAnsatz, hu]
 
 /-! ## § 574: Liegegeld bei Verhinderung -/
 
@@ -231,7 +235,7 @@ theorem liegegeld_verhinderung_gdw (l u : Wertung) (a : Abschnitt) :
     (liegegeldBeiVerhinderung l u a = .nein ↔ l = .nein ∧ u = .ja) := by
   cases l <;> cases u <;> simp [liegegeldBeiVerhinderung]
 
-/-- **Befund (§ 574):** Ob die Verhinderung in die Ladezeit oder die Überliegezeit fällt, ändert nichts. -/
+/-- Entfaltet die Definition (`rfl`): Ob die Verhinderung in die Ladezeit oder die Überliegezeit fällt, geht nicht in `liegegeldBeiVerhinderung` ein (§ 574 ‚selbst wenn‘, vom Text verlangte Unerheblichkeit). -/
 theorem liegegeld_phase_unerheblich (l u : Wertung) :
     liegegeldBeiVerhinderung l u .ladezeit = liegegeldBeiVerhinderung l u .ueberliegezeit := rfl
 

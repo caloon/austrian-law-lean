@@ -40,7 +40,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 556 sagt ‚entweder … oder‘: Ein Vertrag, der beides umfasst (etwa einen Raum und Stückgüter), ist im Text nicht geregelt; das Modell kennt je Vertrag genau einen Gegenstand.
 * § 557 sagt ‚jede Partei‘: Das Modell nimmt Befrachter und Verfrachter als die Parteien; für andere Personen (etwa einen Ablader) sagt der Text nichts (`offen`). Für Stückgüter sagt er ebenfalls nichts: Ob dort eine Urkunde verlangt werden kann, ist nicht angeordnet (`offen`, nicht `nein`).
 * § 558 sagt, die Kajüte sei ‚nicht einbegriffen‘, und verbietet die Verladung von Gütern in die Kajüte ‚ohne Einwilligung des Befrachters‘. Wer verlädt, sagt der Text nicht (Passiv). Mit Einwilligung sagt er nicht ausdrücklich, dass die Verladung zulässig ist (`offen`); für die Verfrachtung eines Teils oder eines Raumes sagt § 558 nichts.
-* § 559 Abs 1 nennt sechs Merkmale (seetüchtiger Stand, gehörige Einrichtung, Ausrüstung, Bemannung, genügende Vorräte, Zustand der Laderäume) und fasst die ersten fünf als ‚Seetüchtigkeit‘, das sechste als ‚Ladungstüchtigkeit‘ zusammen. Das Modell prüft jedes Merkmal für sich (eine Wertung je Merkmal, nicht eine Sammelwertung). ‚Bei jeder Art von Frachtvertrag‘ heißt, dass der Vertragsgegenstand (§ 556) die Pflicht nicht ändert (`sorge_art_unerheblich`).
+* § 559 Abs 1 nennt sechs Merkmale (seetüchtiger Stand, gehörige Einrichtung, Ausrüstung, Bemannung, genügende Vorräte, Zustand der Laderäume) und fasst die ersten fünf als ‚Seetüchtigkeit‘, das sechste als ‚Ladungstüchtigkeit‘ zusammen. Das Modell prüft jedes Merkmal für sich (eine Wertung je Merkmal, nicht eine Sammelwertung). ‚Bei jeder Art von Frachtvertrag‘ heißt, dass der Vertragsgegenstand (§ 556) die Pflicht nicht ändert (im Modell ein Parameter ohne Wirkung, durch den `rfl`-Satz `sorge_art_unerheblich` festgehalten).
 * § 559 Abs 2: ‚Ladungsbeteiligter‘ erklärt der Text nicht; das Modell nimmt die Eigenschaft als Wertung. Der Ausschluss ‚es sei denn, daß der Mangel … nicht zu entdecken war‘ ist ein Ausnahmetatbestand: Er schließt die Haftung nach Absatz 2 aus (`nein`), wenn er feststeht. Ob der Verfrachter dann nach anderen Vorschriften haftet, sagt Absatz 2 nicht; das Ergebnis ‚nein‘ meint nur: die Haftung nach § 559 Abs 2 besteht nicht.
 * § 560 Abs 2 nennt drei Gründe, an denen eine Anweisung nach Absatz 1 scheitert: sie erfolgt nicht rechtzeitig, nicht von sämtlichen Befrachtern derselbe Platz, die Befolgung ist nicht gestattet (Wassertiefe, Sicherheit des Schiffes, örtliche Verordnungen oder Einrichtungen). Jeder Grund allein genügt (‚oder‘). ‚Rechtzeitig‘ und ‚gestatten‘ sind Wertungen. Hat ein Befrachter noch nicht angewiesen, steht ‚derselbe Platz‘ nicht fest (`offen`), solange nicht feststeht, dass die Anweisung nicht rechtzeitig erfolgt.
 * § 561 knüpft an ‚durch Vertrag oder durch die örtlichen Verordnungen des Abladungshafens und in deren Ermangelung durch einen daselbst bestehenden Ortsgebrauch‘ ein anderes bestimmt: Der Ortsgebrauch zählt nur, wenn keine örtliche Verordnung die Frage regelt (Eingabe ‚verordnungRegeltFrage‘); der Vertrag geht vor. Wer die Kosten trägt, wenn etwas anderes bestimmt ist, sagt § 561 nicht (Ausgang ‚anders bestimmt‘).
@@ -49,12 +49,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Vertragsarten (`bezug_gdw`, `chartepartie_gdw`):** Schiff, Schiffsteil und bestimmt bezeichneter Raum beziehen sich auf das Schiff, Stückgüter auf einzelne Güter. Eine Chartepartie können beide Parteien nur bei den drei erstgenannten Arten verlangen; für Stückgüter und andere Personen sagt der Text nichts, nie `nein`.
 * **Kajüte (`kajuete_gdw`):** Bei der Verfrachtung eines ganzen Schiffes ist die Kajüte nicht einbegriffen (`nein`); die Verladung von Gütern dorthin ist ohne Einwilligung des Befrachters verboten.
-* **Seetüchtigkeit (`sorge_gdw`, `sorge_art_unerheblich`, `haftung_mangel_gdw`):** Die Pflicht ist erfüllt, wenn alle sechs Merkmale feststehen; sie ist verletzt, sobald eines feststehend fehlt. Der Vertragsgegenstand ändert nichts. Die Haftung besteht für den Ladungsbeteiligten bei Mangel, Ursächlichkeit und nicht zu entdeckendem Mangel `nein`; sie entfällt, wenn der Mangel feststehend nicht zu entdecken war.
+* **Seetüchtigkeit (`sorge_gdw`, `haftung_mangel_gdw`):** Die Pflicht ist erfüllt, wenn alle sechs Merkmale feststehen; sie ist verletzt, sobald eines feststehend fehlt. Der Vertragsgegenstand geht im Modell nicht ein (ein als `rfl` gekennzeichneter Satz hält das fest). Die Haftung besteht für den Ladungsbeteiligten bei Mangel, Ursächlichkeit und nicht zu entdeckendem Mangel `nein`; sie entfällt, wenn der Mangel feststehend nicht zu entdecken war.
 * **Ladeplatz (`ladeplatz_beispiele`, `ladeplatz_ortsueblich`):** Der Schiffer legt an den angewiesenen Platz, wenn alle Befrachter denselben Platz rechtzeitig anweisen und die Befolgung gestattet ist; scheitert einer der drei Gründe feststehend, an den ortsüblichen Ladungsplatz.
-* **Kosten (`kosten_561_gdw`):** Ist nichts anderes bestimmt, trägt der Befrachter die Lieferung bis an das Schiff und der Verfrachter die Einladung; ist etwas anderes bestimmt, benennt das Modell keinen Träger.
+* **Kosten (`kosten_561_folgen`):** Ist nichts anderes bestimmt, trägt der Befrachter die Lieferung bis an das Schiff und der Verfrachter die Einladung; ist etwas anderes bestimmt, benennt das Modell keinen Träger.
 
 **Annahmen:**
-* Das Modell nimmt je Vertrag genau einen Gegenstand an. Tatsachen (Vertragsgegenstand, die Anweisungen der Befrachter, ob eine örtliche Verordnung die Frage regelt) sind Pflichteingaben; unbestimmte Rechtsbegriffe (Zustand des Schiffes und der Laderäume, Rechtzeitigkeit, Gestattung durch Wassertiefe, Sicherheit und örtliche Vorschriften, Entdeckbarkeit, Ladungsbeteiligter) sind Wertungen ohne Voreinstellung bzw. mit Voreinstellung ‚offen‘.
+* Das Modell nimmt je Vertrag genau einen Gegenstand an. Tatsachen (Vertragsgegenstand, die Anweisungen der Befrachter, ob eine örtliche Verordnung die Frage regelt) sind Pflichteingaben; unbestimmte Rechtsbegriffe (Zustand des Schiffes und der Laderäume, Rechtzeitigkeit, Gestattung durch Wassertiefe, Sicherheit und örtliche Vorschriften, Entdeckbarkeit, Ladungsbeteiligter) sind Wertungen; in diesem Modul hat keine Definition einen Vorgabewert, alle Tatsachen und Wertungen sind Pflichteingaben (der Aufrufer übergibt `.offen`, wo nichts feststeht).
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf.
 
 ## Nicht modelliert
@@ -64,7 +64,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 556 bis 561 UGB (Seehandel: Vertragsarten des Frachtvertrags, Chartepartie, Kajüte, Seetüchtigkeit und Ladungstüchtigkeit mit Haftung, Ladeplatz, Kosten der Einladung) | `bezug_gdw`, `chartepartie_gdw`, `kajuete_gdw`, `sorge_gdw`, `sorge_art_unerheblich`, `haftung_mangel_gdw`, `ladeplatz_ortsueblich`, `kosten_561_gdw`
+-- Modultabelle: §§ 556 bis 561 UGB (Seehandel: Vertragsarten des Frachtvertrags, Chartepartie, Kajüte, Seetüchtigkeit und Ladungstüchtigkeit mit Haftung, Ladeplatz, Kosten der Einladung) | `bezug_gdw`, `chartepartie_gdw`, `kajuete_gdw`, `sorge_gdw`, `haftung_mangel_gdw`, `ladeplatz_ortsueblich`, `kosten_561_folgen`
 
 namespace AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 
@@ -189,7 +189,7 @@ theorem sorge_gdw (g : Vertragsgegenstand) (t : Tuechtigkeit) :
   simp only [sorgePflichtErfuellt, seetuechtig, und_ja_iff, und_nein_iff, and_assoc, or_assoc, iff_self]
   exact ⟨trivial, trivial⟩
 
-/-- **Befund (§ 559 Abs 1, ‚bei jeder Art von Frachtvertrag‘):** Der Vertragsgegenstand ändert an der Pflicht nichts. -/
+/-- Entfaltet die Definition (`rfl`): Der Vertragsgegenstand geht nicht in `sorgePflichtErfuellt` ein (§ 559 Abs 1, ‚bei jeder Art von Frachtvertrag‘: vom Text verlangte Unerheblichkeit). -/
 theorem sorge_art_unerheblich (g g' : Vertragsgegenstand) (t : Tuechtigkeit) : sorgePflichtErfuellt g t = sorgePflichtErfuellt g' t := rfl
 
 /-- § 559 Abs 2: Der Verfrachter haftet dem Ladungsbeteiligten für den Schaden, der auf einem Mangel der See- oder Ladungstüchtigkeit beruht, es sei denn, dass der Mangel bei Anwendung der Sorgfalt eines ordentlichen Verfrachters bis zum Antritt der Reise nicht zu entdecken war: `ja`, wenn der Geschädigte Ladungsbeteiligter ist, ein Mangel besteht, der Schaden darauf beruht und der Mangel entdeckbar war; `nein` (die Haftung nach Absatz 2 besteht nicht), sobald Mangel oder Ursächlichkeit feststehend fehlen oder feststeht, dass der Mangel nicht zu entdecken war; sonst `offen`.
@@ -314,7 +314,7 @@ def einladungsKosten (a : Abweichung) : Kostentraeger :=
   | .offen => .offen
 
 /-- **Befund (§ 561):** Ist feststehend nichts anderes bestimmt, trägt der Befrachter die Lieferung und der Verfrachter die Einladung; ein Vertrag, der etwas anderes bestimmt, schlägt die Verordnung und den Ortsgebrauch; der Ortsgebrauch zählt nur, wenn keine Verordnung die Frage regelt. -/
-theorem kosten_561_gdw (a : Abweichung) :
+theorem kosten_561_folgen (a : Abweichung) :
     (anderesBestimmt a = .nein → lieferungsKosten a = .befrachter ∧ einladungsKosten a = .verfrachter) ∧
     (a.vertrag = .ja → lieferungsKosten a = .anderesBestimmt ∧ einladungsKosten a = .anderesBestimmt) ∧
     (a.verordnungRegeltFrage = true → anderesBestimmt a = Wertung.oder a.vertrag a.verordnungAnders) ∧

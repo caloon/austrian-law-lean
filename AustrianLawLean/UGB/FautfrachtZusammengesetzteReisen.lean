@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.Schiffer
+import AustrianLawLean.UGB.WartezeitRuecktrittFautfracht
 
 /-!
 # Seehandel: Fautfracht bei zusammengesetzten Reisen und Ausbleiben der Ladung (§§ 583 bis 585 UGB)
@@ -28,21 +29,21 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 583, § 5
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 583 sagt, der Befrachter sei ‚statt der vollen Fracht nur zwei Dritteile als Fautfracht‘ zu zahlen verpflichtet. Nach § 580 Abs 1 beträgt die Fautfracht aber die Hälfte der bedungenen Fracht, und § 582 Abs 1 verlangt nach dem Antritt der Reise die volle Fracht. Wie zwei Dritteile ‚statt der vollen Fracht‘ zur Hälfte nach § 580 Abs 1 stehen (ob § 583 die Hälfte verdrängt, ergänzt oder anders gemeint ist), sagt der Text nicht. **Offene Lesart:** Das Modell rechnet § 580 Abs 1, § 583 und § 584 je für sich (Modul zu Teilladung, Wartezeit und Rücktritt für § 580) und führt keine Rangfolge ein; die Wertungen `zweiDrittelFall` und `abzugsfall` zeigen nur, ob die Voraussetzungen der jeweiligen Vorschrift vorliegen.
+* § 583 sagt, der Befrachter sei ‚statt der vollen Fracht nur zwei Dritteile als Fautfracht‘ zu zahlen verpflichtet. Nach § 580 Abs 1 beträgt die Fautfracht aber die Hälfte der bedungenen Fracht, und § 582 Abs 1 verlangt nach dem Antritt der Reise die volle Fracht. Wie zwei Dritteile ‚statt der vollen Fracht‘ zur Hälfte nach § 580 Abs 1 stehen (ob § 583 die Hälfte verdrängt, ergänzt oder anders gemeint ist), sagt der Text nicht. Gegen eine Aufteilung nach der Art der Reise spricht § 580 Abs 1 (‚sei diese eine einfache oder eine zusammengesetzte‘); für sie sprechen ‚statt der vollen Fracht nur‘ (§ 583), ‚Bei anderen zusammengesetzten Reisen‘ (§ 584) und die Aufzählung ‚§§ 580, 583, 584‘ in § 585. **Offene Lesart:** Das Modell rechnet § 580 Abs 1, § 583 und § 584 je für sich (Modul zu Teilladung, Wartezeit und Rücktritt für § 580) und führt keine Rangfolge ein; die Wertungen `zweiDrittelFall` und `abzugsfall` zeigen nur, ob die Voraussetzungen der jeweiligen Vorschrift vorliegen. Für dieselbe zusammengesetzte Reise können die Beträge nach den drei Vorschriften verschieden sein (`fautfracht_konkurrenz_beispiel`).
 * § 583 sagt ‚in diesen beiden Fällen‘ und ‚früher erklärt wird, als die Rückreise oder die Reise aus dem Abladungshafen im Sinne des § 580 angetreten ist‘: Wann die Rückreise oder die Reise aus dem Abladungshafen als angetreten gilt, richtet sich nach § 580 Abs 2 (Modul zu Teilladung, Wartezeit und Rücktritt); das Modell nimmt die Wertung ‚früher erklärt‘ als Eingabe.
 * § 583 gibt ‚zwei Dritteile‘: Bei einer Fracht, die nicht durch drei teilbar ist, sagt der Text nicht, ob auf- oder abzurunden ist. **Offene Lesart:** Das Modell gibt die Spanne zwischen abgerundetem und aufgerundetem Betrag (`zweiDritteilSpanne`).
 * § 584 Abs 1 nennt zwei Umstände, die die ‚Annahme begründen‘ müssen: dass der Verfrachter Kosten erspart habe und dass er Gelegenheit zu anderweitigem Frachtverdienste gehabt habe. Das Modell verlangt beide (Kleene-`und` der beiden Wertungen). Was ein ‚angemessener Bruchteil‘ ist, sagt der Text nicht; der Abzug ist eine Eingabe in Cent.
 * § 584 Abs 2 sagt, der Abzug dürfe ‚in keinem Falle die Hälfte der Fracht übersteigen‘: Das Modell kappt den Abzug bei der abgerundeten Hälfte der Fracht in ganzen Cent (`abzugBegrenzt`); ob ein höherer angemessener Bruchteil gekappt oder der Abzug insgesamt unzulässig wird, sagt der Text nicht; das Modell nimmt die Kappung.
-* § 585 sagt ‚dieselben Ansprüche … welche ihm zugestanden haben würden, wenn der Befrachter von dem Vertrage zurückgetreten wäre (§§ 580, 583, 584)‘: Welche der drei Vorschriften im Einzelfall gilt, richtet sich nach Reise und Zeitpunkt; das Modell gibt nur, dass die Ansprüche ‚wie bei Rücktritt‘ bestehen (`anspruchWieBeiRuecktritt`), und rechnet den Betrag nicht neu.
+* § 585 sagt ‚dieselben Ansprüche … welche ihm zugestanden haben würden, wenn der Befrachter von dem Vertrage zurückgetreten wäre (§§ 580, 583, 584)‘: Je nach Reise und Zeitpunkt kommen §§ 580, 583 und 584 in Betracht; der Text ordnet das nicht (siehe die erste Wortlautfrage), und das Modell gibt nur, dass die Ansprüche ‚wie bei Rücktritt‘ bestehen (`anspruchWieBeiRuecktritt`), und rechnet den Betrag nicht neu.
 
 ## Befunde
 
-* **Rückladung und Anfahrt (`zwei_drittel_fall_gdw`, `zwei_dritteil_spanne`):** Bei zusammengesetzter Reise mit Rückladung oder Anfahrt aus einem anderen Hafen und einem Rücktritt vor dem Antritt der Rückreise bzw. der Reise aus dem Abladungshafen beträgt die Fautfracht zwei Dritteile der Fracht.
+* **Rückladung und Anfahrt (`zwei_drittel_fall_gdw`, `zwei_dritteil_spanne`):** Bei zusammengesetzter Reise mit Rückladung oder Anfahrt aus einem anderen Hafen und einem Rücktritt vor dem Antritt der Rückreise bzw. der Reise aus dem Abladungshafen sind nach § 583 zwei Dritteile der Fracht statt der vollen Fracht als Fautfracht zu zahlen; der Betrag nach § 580 Abs 1 (Hälfte) und der nach § 584 sind davon verschieden, und welche Vorschrift im Einzelfall vorgeht, lässt das Modell offen.
 * **Andere zusammengesetzte Reisen (`abzugsfall_gdw`, `fautfracht_584_spanne`, `abzug_hoechstens_haelfte`):** Bei anderen zusammengesetzten Reisen mit Rücktritt vor dem letzten Reiseabschnitt gebührt die volle Fracht abzüglich eines angemessenen Bruchteils, wenn Kostenersparnis und anderweitiger Frachtverdienst anzunehmen sind; der Abzug beträgt höchstens die Hälfte.
 * **Ausbleibende Ladung (`bindung_585_gdw`, `anspruch_585_gdw`):** Liefert der Befrachter bis zum Ablauf der Wartezeit keine Ladung, ist der Verfrachter nicht mehr gebunden und hat dieselben Ansprüche wie bei einem Rücktritt.
 
 **Annahmen:**
-* Beträge in ganzen Cent. Die Fracht ist eine Eingabe; das Modell rechnet nur, was der Text anordnet (zwei Dritteile, volle Fracht, Abzug bis zur Hälfte). Tatsachen (Art der zusammengesetzten Reise) sind Pflichteingaben ohne Voreinstellung; ungewisse Tatsachen (früherer Rücktritt, Kostenersparnis, Gelegenheit, ausbleibende Ladung) sind Wertungen mit Voreinstellung ‚offen‘.
+* Beträge in ganzen Cent. Die Fracht ist eine Eingabe; das Modell rechnet nur, was der Text anordnet (zwei Dritteile, volle Fracht, Abzug bis zur Hälfte). Tatsachen (Art der zusammengesetzten Reise) sind Pflichteingaben ohne Voreinstellung; ungewisse Tatsachen (früherer Rücktritt, Kostenersparnis, Gelegenheit, ausbleibende Ladung) sind Wertungen, ebenfalls Pflichteingaben ohne Vorgabewert (der Aufrufer übergibt `.offen`, wo etwas nicht feststeht).
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf.
 
 ## Nicht modelliert
@@ -58,6 +59,7 @@ namespace AustrianLawLean.UGB.FautfrachtZusammengesetzteReisen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UGB.Schiffer (nurJa)
+open AustrianLawLean.UGB.WartezeitRuecktrittFautfracht (fautfrachtHaelfte)
 
 /-! ## § 583: Rückladung und Anfahrt -/
 
@@ -173,6 +175,12 @@ theorem bindung_585_gdw (w : Wertung) :
 theorem anspruch_585_gdw (w : Wertung) :
     verfrachterGebunden585 w = .nein ↔ anspruchWieBeiRuecktritt w = .ja := by
   cases w <;> simp [verfrachterGebunden585, anspruchWieBeiRuecktritt, nurJa]
+
+/-- **Beispiel (Konkurrenz der Vorschriften, §§ 580, 583, 584):** Bei einer zusammengesetzten Reise mit 90000 Cent Fracht ergibt § 580 Abs 1 allein 45000 Cent, § 583 allein 60000 Cent und § 584 (ohne angegebenen Abzug, bei begründeter Annahme) 45000 bis 90000 Cent. Das Modell wählt keinen dieser Beträge; es zeigt, dass die Frage, welche Vorschrift im Einzelfall vorgeht, die Zahl verändert. -/
+theorem fautfracht_konkurrenz_beispiel :
+    fautfrachtHaelfte 90000 .zusammengesetzt = (45000, 45000) ∧ zweiDritteilSpanne 90000 = (60000, 60000) ∧
+    fautfracht584 90000 .ja none = (45000, 90000) := by
+  decide +kernel
 
 /-- **Beispiele (§§ 583 bis 585):** Bei 100001 Cent Fracht betragen zwei Dritteile 66667 bis 66668 Cent (2·100001 = 200002, ⌊200002/3⌋ = 66667, aufgerundet 66668); im Abzugsfall mit Fracht 10000 Cent und angemessenem Abzug 3000 Cent bleiben 7000 Cent, bei einem Abzug von 8000 Cent wird bei 5000 Cent gekappt (Fautfracht 5000). -/
 theorem fautfracht_beispiele :

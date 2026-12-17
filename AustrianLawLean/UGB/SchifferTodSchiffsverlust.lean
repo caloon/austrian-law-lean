@@ -38,7 +38,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Heuer und Beerdigung (`heuer_beim_tod_gdw`, `beerdigung_nach_reiseantritt_gdw`):** Die Heuer bis zum Todestag samt Vorteilen ist nach dem Antritt des Dienstes zu entrichten; die Beerdigungskosten trägt der Reeder genau, wenn der Tod nach dem Antritt der Reise eintrat. Beim Tod vor Antritt des Dienstes sagt § 554 Abs 1 nichts (`none`, nicht ‚null‘).
 * **Belohnung (`belohnung_bei_verteidigung_gdw`, `belohnung_betrag_bei_verteidigung`):** Die Belohnung ist geschuldet, wenn der Schiffer bei der Verteidigung des Schiffes getötet wird; sonst sagt § 554 Abs 2 nichts, nie `nein`.
-* **Pflichten nach dem Verlust (`pflicht_nach_verlust_gdw`, `verklarung_unabhaengig`):** Nach dem Verlust des Schiffes besteht die Pflicht zur Verklarung; das Interesse des Reeders ist wahrzunehmen, solange es erforderlich ist, und die Pflicht endet feststehend, wenn es nicht mehr erforderlich ist.
+* **Pflichten nach dem Verlust (`pflicht_nach_verlust_werte`, `verklarung_unabhaengig`):** Nach dem Verlust des Schiffes besteht die Pflicht zur Verklarung; das Interesse des Reeders ist wahrzunehmen, solange es erforderlich ist, und die Pflicht endet feststehend, wenn es nicht mehr erforderlich ist.
 * **Ansprüche des Schiffers (`fortbezug_nach_verlust_gdw`, `wahl_rueckbefoerderung_gdw`, `tod_verlust_beispiele`):** Heuer und Unterhaltskosten gebühren für die Zeit der Pflicht; Rückbeförderung oder Vergütung gebühren nach seiner Wahl, nicht beides zugleich.
 
 **Annahmen:**
@@ -52,7 +52,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 554, 555 UGB (Seehandel: Heuer, Beerdigungskosten und Belohnung beim Tod des Schiffers; Pflichten und Ansprüche des Schiffers nach dem Verlust des Schiffes) | `heuer_beim_tod_gdw`, `beerdigung_nach_reiseantritt_gdw`, `belohnung_bei_verteidigung_gdw`, `pflicht_nach_verlust_gdw`, `verklarung_unabhaengig`, `fortbezug_nach_verlust_gdw`, `wahl_rueckbefoerderung_gdw`
+-- Modultabelle: §§ 554, 555 UGB (Seehandel: Heuer, Beerdigungskosten und Belohnung beim Tod des Schiffers; Pflichten und Ansprüche des Schiffers nach dem Verlust des Schiffes) | `heuer_beim_tod_gdw`, `beerdigung_nach_reiseantritt_gdw`, `belohnung_bei_verteidigung_gdw`, `pflicht_nach_verlust_werte`, `verklarung_unabhaengig`, `fortbezug_nach_verlust_gdw`, `wahl_rueckbefoerderung_gdw`
 
 namespace AustrianLawLean.UGB.SchifferTodSchiffsverlust
 
@@ -134,7 +134,7 @@ def pflichtNachVerlust (p : Pflicht) (schiffVerloren : Bool) (erforderlich : Wer
   else .offen
 
 /-- **Befund (§ 555 Satz 1):** Nach dem Verlust besteht die Pflicht zur Verklarung immer, die Wahrnehmung des Interesses genau so weit, wie sie erforderlich ist (`ja` genau bei feststehender Erforderlichkeit, `nein` genau bei feststehend fehlender); ohne Verlust ist alles offen, nie `nein`. -/
-theorem pflicht_nach_verlust_gdw (p : Pflicht) (e : Wertung) :
+theorem pflicht_nach_verlust_werte (p : Pflicht) (e : Wertung) :
     pflichtNachVerlust .verklarung true e = .ja ∧ pflichtNachVerlust .interesseWahrnehmen true e = e ∧
     pflichtNachVerlust p false e = .offen := by
   cases p <;> simp [pflichtNachVerlust]
@@ -178,6 +178,7 @@ theorem wahl_rueckbefoerderung_gdw (w : Wahl) :
     (anspruchWahl true w = .ja ↔ w ≠ .beides) ∧ (anspruchWahl true w = .nein ↔ w = .beides) ∧ anspruchWahl false w = .offen := by
   cases w <;> simp [anspruchWahl]
 
+/-- **Beispiele (§§ 554, 555):** Heuer und Beerdigungskosten je nach Zeitpunkt des Todes (vor dem Dienstantritt `none`, nicht null); Belohnung und Betrag bei Tötung bei der Verteidigung; Pflichten nach dem Verlust des Schiffes samt Lesart zur Erforderlichkeit; Fortbezug von Heuer und Unterhalt; die Wahl zwischen Rückbeförderung und Vergütung (nicht beides). -/
 theorem tod_verlust_beispiele :
     heuerAnspruch .nachDienstantrittVorReiseantritt 80000 5000 = some 85000 ∧ heuerAnspruch .nachReiseantritt 0 0 = some 0 ∧
     heuerAnspruch .vorDienstantritt 80000 5000 = none ∧

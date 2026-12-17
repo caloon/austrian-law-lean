@@ -55,20 +55,20 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 565 Abs 1 Satz 2 sagt ‚es sei denn, daß der Schaden auch dann entstanden und dem Befrachter zur Last gefallen sein würde‘: Das Modell fasst beide Teile zu einer einzigen Wertung zusammen (der Schaden wäre auch ohne Umladung entstanden und dem Befrachter zur Last gefallen). Wer das beweisen muss, sagt der Text nicht; das Modell nimmt die Wertung als Eingabe.
 * § 565 Abs 2 spricht von ‚Fällen der Not nach dem Antritte der Reise‘. Ob die Not auch unterhalb der Schwelle einer Gefahr für Schiff oder Ladung vorliegen kann, sagt der Text nicht; die Not ist eine Wertung der Eingabe.
-* § 566 Abs 2 ist nach dem RIS-Vermerk derogiert. Das Modell führt die Möglichkeit der Landesgesetze (Nichtanwendung auf das Verdeck bei der Küstenschifffahrt) als Eingabe mit der Voreinstellung ‚offen‘; ob es ein solches Landesgesetz gibt, sagt der Text nicht und ist nicht abgefragt.
-* § 567 Abs 2 sagt ‚mit dem auf die Anzeige folgenden Tage beginnt die Ladezeit‘. Ob der Beginntag als erster Tag der Ladezeit mitzählt (Ende = Beginntag + Dauer − 1) oder nicht (Ende = Beginntag + Dauer), sagt der Text nicht. **Offene Lesart:** Das Modell rechnet beide und gibt `offen`, wo sie auseinandergehen (`ladezeitEnde` mit dem Schalter, `nachAblaufLadezeit` über beide).
-* Ob das Ende der Ladezeit oder Überliegezeit, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag rückt, sagen die §§ 567 bis 570 nicht; für das Zivilrecht kommt Art 5 EuFrÜb in Betracht (Voreinstellung `Regel.zivilrecht`, mit offener Wertung zum Karfreitag). **Offene Lesart:** Das Modell rechnet ohne Verschiebung (frühestes Ende) und mit ihr (spätestes Ende) und gibt dazwischen `offen` (`anspruchBisAblauf`).
+* § 566 Abs 2 ist nach dem RIS-Vermerk derogiert. Das Modell führt die Möglichkeit der Landesgesetze (Nichtanwendung auf das Verdeck bei der Küstenschifffahrt) als Eingabe (Küstenausnahme von `verbotNach566`) mit der Voreinstellung ‚offen‘; ob es ein solches Landesgesetz gibt, sagt der Text nicht und ist nicht abgefragt. **Folge der Voreinstellung:** Ohne Angabe zur Küstenausnahme bleibt das Verdeckverbot `offen`, auch bei feststehend fehlender Zustimmung, obwohl Abs 1 es ausspricht und Abs 2 laut RIS-Vermerk derogiert ist; wer Abs 1 allein anwenden will (keine Küstenausnahme), übergibt `.nein` (Beispiel in `zeit_beispiele`). Das Modell nimmt die Derogation nicht vorweg, es rechnet nach dem RIS-Text.
+* § 567 Abs 2 sagt ‚mit dem auf die Anzeige folgenden Tage beginnt die Ladezeit‘. **Lesart des Modells:** Der Folgetag ist der erste Tag der Ladezeit und zählt mit (Ende = Beginntag + Dauer − 1; `ladezeitEnde`); sechs Tage ab Anzeige am 14. 12. 2026 enden also am 20. 12. (Beispiel `zeit_beispiele`, dort auch ein Tag Dauer: Ende am Beginntag selbst). Eine zweite Zählweise, bei der der Beginntag nicht mitzählt (Ende = Beginntag + Dauer), hat im Wortlaut keine Stütze, denn der Text lässt die Ladezeit mit dem Folgetag selbst beginnen, nicht erst mit dem Tag danach; sie führt das Modell deshalb nicht. Literatur oder Handelsbrauch zu einer abweichenden Zählung sind nicht gelesen. Wer sie für richtig hält, erhöht die Dauer um einen Tag.
+* Ob das Ende der Ladezeit oder Überliegezeit, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag rückt, sagen die §§ 567 bis 570 nicht; für das Zivilrecht kommt Art 5 EuFrÜb in Betracht (Voreinstellung `Regel.zivilrecht`, mit offener Wertung zum Karfreitag). **Offene Lesart:** Das Modell rechnet ohne Verschiebung (frühestes Ende) und mit ihr (spätestes Ende) und gibt dazwischen `offen` (`anspruchBisAblauf`). Dafür, dass ein Ende ohne Verschiebung auf einen freien Tag fallen kann, spricht § 573 Abs 1 UGB (Modul zum Liegegeld und zur Berechnung der Ladezeit): ‚Bei der Berechnung der Lade- und Überliegezeit werden die Tage in ununterbrochen fortlaufender Reihenfolge gezählt; insbesondere kommen in Ansatz die Sonntage und die Feiertage‘. Der Text regelt aber das Zählen der Tage, nicht das Ende der Frist, und sagt nicht, dass eine Verschiebung nach Art 5 EuFrÜb ausgeschlossen ist; auch § 570 Abs 3 (‚in allen Fällen als ununterbrochen fortlaufende Tage nach dem Kalender‘) betrifft nur die drei Tage der Erklärung. Ob § 573 Abs 1 die Verschiebung ausschließt, ist Auslegung; das Modell entscheidet sie nicht und bleibt bei `offen`.
 * § 569 Abs 2 sagt ‚nachdem der Verfrachter dem Befrachter erklärt hat‘ und ‚an welchem Tage er die Ladezeit für abgelaufen halte‘. Ob die Überliegezeit noch am Tag der Erklärung (bzw. am erklärten Tag) oder erst am Tag danach beginnt, sagt der Text nicht: Das Modell gibt am maßgeblichen Tag selbst `offen`, davor `nein`, danach (bei abgelaufener Ladezeit) `ja`. Der maßgebliche Tag ist bei Satz 1 der Tag der Erklärung und bei Satz 2 der erklärte Tag.
 * § 570 Abs 1 Satz 2 und Abs 2 rechnen drei Tage ‚vor dem Ablaufe‘ (rückwärts) und ‚seit dem Tage der Abgabe‘ (vorwärts); Abs 3 sagt, es seien ununterbrochen fortlaufende Kalendertage. Ob bei der Rückwärtsrechnung ein auf einen freien Tag fallendes Ende nach Art 5 EuFrÜb verschoben wird, ist offen (Art 1 EuFrÜb erfasst zurückberechnete Fristen nach seinem Wortlaut nicht): Das Modell rechnet die Rückwärtsfrist vom rechnerischen Ende ohne und vom spätesten möglichen Ende mit Verschiebung und gibt dazwischen `offen` (`erklaerungRechtzeitig`). Ob der Tag der Abgabe bei der Vorwärtsrechnung nicht mitzählt, sagt der Text nicht; das Modell zählt den Tag der Abgabe nicht mit (drei volle Tage danach).
 
 ## Befunde
 
-* **Umladung und Verdeck (`umladung_gdw`, `verantwortlich_565_gdw`, `verbot_566_seiten_gdw`, `verbot_566_verdeck_gdw`, `verbot_566_im_schiff_offen`):** Umladen ohne Erlaubnis ist verboten, sofern keine Not nach Antritt der Reise vorliegt; wer verbotswidrig umlädt, ist für jeden Schaden verantwortlich, außer der Schaden wäre auch sonst entstanden und dem Befrachter zur Last gefallen. Verdeck- und Seitenladung sind ohne Zustimmung des Abladers verboten; bei der Küstenschifffahrt kann ein Landesgesetz das Verdeck ausnehmen.
+* **Umladung und Verdeck (`umladung_gdw`, `verantwortlich_565_gdw`, `verbot_566_seiten_gdw`, `verbot_566_verdeck_gdw`):** Umladen ohne Erlaubnis ist verboten, sofern keine Not nach Antritt der Reise vorliegt; wer verbotswidrig umlädt, ist für jeden Schaden verantwortlich, außer der Schaden wäre auch sonst entstanden und dem Befrachter zur Last gefallen. Verdeck- und Seitenladung sind ohne Zustimmung des Abladers verboten; bei der Küstenschifffahrt kann ein Landesgesetz das Verdeck ausnehmen.
 * **Ladezeit und Überliegezeit (`anzeigepflicht_gdw`, `ladezeitbeginn_tag`, `ladezeitquelle_vorrang`, `ueberliegezeit_vereinbart_gdw`, `ueberliegezeit_tage_gdw`, `verguetung_ladezeit_gdw`, `liegegeld_gdw`):** Anzeige bei Verfrachtung des ganzen Schiffes, Ladezeit ab dem Tag nach der Anzeige, Dauer nach Vertrag vor Verordnung vor Ortsgebrauch vor angemessener Frist, Überliegezeit vierzehn Tage, wenn vereinbart ohne Dauer, auch wenn der Vertrag nur ein Liegegeld festsetzt.
-* **Beginn der Überliegezeit und Wartepflicht (`ueberliegezeit_beginn_vertraglich`, `ueberliegezeit_beginn_ohne_erklaerung`, `wartepflicht_ohne_erklaerung`, `wartepflicht_rechtzeitig`, `wartepflicht_verspaetet`, `erklaerung_rechtzeitig_ja`, `erklaerung_rechtzeitig_nein`):** Bei vertraglich bestimmter Ladezeit beginnt die Überliegezeit mit dem Ablauf, sonst erst nach der Erklärung; ohne rechtzeitige Erklärung drei Tage vor dem Ablauf läuft die Wartezeit nicht vor dem dritten Tag nach der Erklärung ab, ohne jede Erklärung gar nicht.
+* **Beginn der Überliegezeit und Wartepflicht (`wartepflicht_rechtzeitig`, `wartepflicht_verspaetet`, `erklaerung_rechtzeitig_ja`, `erklaerung_rechtzeitig_nein`):** Bei vertraglich bestimmter Ladezeit beginnt die Überliegezeit mit dem Ablauf, sonst erst nach der Erklärung (ohne jede Erklärung hat sie nicht begonnen); ohne rechtzeitige Erklärung drei Tage vor dem Ablauf läuft die Wartezeit nicht vor dem dritten Tag nach der Erklärung ab, ohne jede Erklärung gar nicht.
 
 **Annahmen:**
-* Tatsachen (Vertragsinhalt, Verordnung, Ortsgebrauch, Daten von Anzeige und Erklärung) sind Pflichteingaben ohne Voreinstellung; unbestimmte Rechtsbegriffe und ungewisse Tatsachen (Erlaubnis, Zustimmung, Not nach Antritt der Reise, Landesgesetz) sind Wertungen mit Voreinstellung ‚offen‘.
+* Tatsachen (Vertragsinhalt, Verordnung, Ortsgebrauch, Daten von Anzeige und Erklärung) sind Pflichteingaben ohne Voreinstellung. Unbestimmte Rechtsbegriffe und ungewisse Tatsachen (Erlaubnis, Zustimmung, Not nach Antritt der Reise, Landesgesetz) sind Wertungen; eine Voreinstellung (`.offen`) hat nur die Eingabe zur Küstenausnahme in `verbotNach566`, alle anderen Wertungen sind Pflichteingaben, bei denen der Aufrufer `.offen` übergibt, wo nichts feststeht.
 * Daten rechnen nur ab dem 1. 1. 2000 (`Grundlagen.Datum`). Die Dauer von Ladezeit und Überliegezeit ist in Tagen angegeben; eine Dauer von null Tagen gibt kein Ende.
 * § 568 Abs 3 ist eine Vermutung (‚ist anzunehmen‘): Das Modell nimmt sie an, solange kein Gegenteil dargetan ist (Eingabe), und gibt sonst `offen`.
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches und zum Vermerk bei § 566 Abs 2 siehe den Absatz ‚Geltung‘ im Kopf.
@@ -80,7 +80,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 565 bis 570 UGB (Seehandel, Frachtgeschäft: Umladung, Verdeckladung, Anzeige der Ladebereitschaft, Ladezeit und Überliegezeit, Wartepflicht des Verfrachters) | `umladung_gdw`, `verantwortlich_565_gdw`, `verbot_566_seiten_gdw`, `verbot_566_verdeck_gdw`, `anzeigepflicht_gdw`, `ladezeitbeginn_tag`, `ladezeitquelle_vorrang`, `ueberliegezeit_vereinbart_gdw`, `ueberliegezeit_tage_gdw`, `verguetung_ladezeit_gdw`, `liegegeld_gdw`, `wartepflicht_ohne_erklaerung`, `wartepflicht_rechtzeitig`, `wartepflicht_verspaetet`
+-- Modultabelle: §§ 565 bis 570 UGB (Seehandel, Frachtgeschäft: Umladung, Verdeckladung, Anzeige der Ladebereitschaft, Ladezeit und Überliegezeit, Wartepflicht des Verfrachters) | `umladung_gdw`, `verantwortlich_565_gdw`, `verbot_566_seiten_gdw`, `verbot_566_verdeck_gdw`, `anzeigepflicht_gdw`, `ladezeitbeginn_tag`, `ladezeitquelle_vorrang`, `ueberliegezeit_vereinbart_gdw`, `ueberliegezeit_tage_gdw`, `verguetung_ladezeit_gdw`, `liegegeld_gdw`, `wartepflicht_rechtzeitig`, `wartepflicht_verspaetet`
 
 namespace AustrianLawLean.UGB.UmladungVerdeckLadezeit
 
@@ -88,7 +88,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 open AustrianLawLean.UGB.Schiffer (nurJa)
-open AustrianLawLean.UGB.SchifferEntlassungHeuer (anspruchBisAblauf rechtNachAblauf lesartenGleich)
+open AustrianLawLean.UGB.SchifferEntlassungHeuer (anspruchBisAblauf rechtNachAblauf)
 open AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz (Vertragsgegenstand)
 
 /-! ## § 565: Umladung -/
@@ -131,7 +131,7 @@ inductive Ladeort where
   | anDenSeiten
   deriving DecidableEq, Repr
 
-/-- § 566: Ohne Zustimmung des Abladers dürfen dessen Güter weder auf das Verdeck verladen noch an die Seiten des Schiffes gehängt werden; die Landesgesetze können die Beladung des Verdecks bei der Küstenschifffahrt ausnehmen. Das Verbot besteht (`ja`), wenn die Zustimmung feststehend fehlt und (beim Verdeck) die Ausnahme der Küstenschifffahrt feststehend nicht eingreift; es besteht nicht (`nein`) beim Verdeck, wenn die Ausnahme eingreift; sonst, auch für die Verladung im Schiff, `offen`. Der Parameter `ausnahmeKueste` ist die Wertung, dass ein Landesgesetz die Verdeckladung bei der Küstenschifffahrt ausnimmt und der Fall darunter fällt; er wirkt nur beim Verdeck (`verbot_566_seiten_gdw`). Der RIS-Vermerk zu Abs 2 (‚derogiert‘) steht im Kopf.
+/-- § 566: Ohne Zustimmung des Abladers dürfen dessen Güter weder auf das Verdeck verladen noch an die Seiten des Schiffes gehängt werden; die Landesgesetze können die Beladung des Verdecks bei der Küstenschifffahrt ausnehmen. Das Verbot besteht (`ja`), wenn die Zustimmung feststehend fehlt und (beim Verdeck) die Ausnahme der Küstenschifffahrt feststehend nicht eingreift; es besteht nicht (`nein`) beim Verdeck, wenn die Ausnahme eingreift; sonst, auch für die Verladung im Schiff, `offen`. Der Parameter `ausnahmeKueste` ist die Wertung, dass ein Landesgesetz die Verdeckladung bei der Küstenschifffahrt ausnimmt und der Fall darunter fällt; er wirkt nur beim Verdeck (`verbot_566_seiten_gdw`). **Voreinstellung `.offen`:** Ohne Eingabe zur Küstenausnahme bleibt das Verdeckverbot `offen`, auch bei feststehend fehlender Zustimmung, obwohl § 566 Abs 2 laut RIS-Vermerk derogiert ist; wer Abs 1 allein anwenden will, übergibt `.nein` (`verbotNach566 .verdeck .nein .nein = .ja`). Der RIS-Vermerk zu Abs 2 (‚derogiert‘) steht im Kopf.
     @key p566/abs1, p566/abs2 -/
 def verbotNach566 (ort : Ladeort) (zustimmung : Wertung) (ausnahmeKueste : Wertung := .offen) : Wertung :=
   match ort with
@@ -153,7 +153,7 @@ theorem verbot_566_verdeck_gdw (z k : Wertung) :
     (verbotNach566 .verdeck z k = .nein ↔ k = .ja) := by
   cases z <;> cases k <;> simp [verbotNach566, nurJa, Wertung.und, Wertung.nicht]
 
-/-- **Befund (§ 566):** Für die Verladung im Schiff sagt § 566 nichts: `offen`, unabhängig von Zustimmung und Ausnahme. -/
+/-- Entfaltet die Definition (`rfl`): Für die Verladung im Schiff sagt § 566 nichts, das Ergebnis ist `offen`, unabhängig von Zustimmung und Ausnahme. -/
 theorem verbot_566_im_schiff_offen (z k : Wertung) : verbotNach566 .imSchiff z k = .offen := rfl
 
 /-! ## § 567: Anzeige, Ladezeit, Überliegezeit, Vergütung -/
@@ -286,21 +286,17 @@ theorem ueberliegezeit_tage_gdw (u : Ueberliegezeit) :
 
 /-! ## Zeitrechnung: Ladezeit, Überliegezeit, Wartezeit (§§ 567, 569, 570) -/
 
-/-- Das rechnerische letzte Tag der Ladezeit bei `tage` Tagen: `beginntagZaehltMit` sagt, ob der Beginntag (der Tag nach der Anzeige) als erster Tag mitzählt. Bei null Tagen kein Ende. -/
-def ladezeitEnde (anzeige : Datum) (tage : Nat) (beginntagZaehltMit : Bool) : Option Datum :=
+/-- § 567 Abs 2: Der letzte Tag der Ladezeit bei `tage` Tagen, rechnerisch ohne Verschiebung auf einen Werktag: Die Ladezeit beginnt mit dem auf die Anzeige folgenden Tag, der als erster Tag mitzählt (Ende = Beginntag + Dauer − 1). Das ist die Lesart des Modells (Spannungen); `zeit_beispiele` zeigt sie an sechs Tagen und an einem Tag. Bei null Tagen gibt es kein Ende. -/
+def ladezeitEnde (anzeige : Datum) (tage : Nat) : Option Datum :=
   if tage = 0 then none
-  else some ((ladezeitBeginn anzeige).plusTage (if beginntagZaehltMit then tage - 1 else tage))
+  else some ((ladezeitBeginn anzeige).plusTage (tage - 1))
 
-/-- Rechnet beide Lesarten (`true`, `false`) und gibt das Ergebnis nur dann fest, wenn sie übereinstimmen. -/
-def beideLesarten (f : Bool → Wertung) : Wertung := lesartenGleich (f true) (f false)
-
-/-- Ist die Ladezeit (Dauer `tage` ab der Anzeige) am Tag `tag` abgelaufen? Beide Zählweisen des Beginntags und beide Lesarten zur Verschiebung eines Endes auf einem freien Tag (`anspruchBisAblauf`) werden gerechnet; stimmen sie nicht überein, ist es `offen`. Bei null Tagen sagt der Text nichts (`offen`).
+/-- Ist die Ladezeit (Dauer `tage` ab der Anzeige) am Tag `tag` abgelaufen? Beide Lesarten zur Verschiebung eines Endes auf einem freien Tag (`rechtNachAblauf`: Ende ohne und mit Verschiebung) werden gerechnet; stimmen sie nicht überein, ist es `offen`. Bei null Tagen sagt der Text nichts (`offen`).
     @key p567/abs2 -/
 def nachAblaufLadezeit (anzeige : Datum) (tage : Nat) (tag : Datum) : Wertung :=
-  beideLesarten fun b =>
-    match ladezeitEnde anzeige tage b with
-    | none => .offen
-    | some e => rechtNachAblauf e tag
+  match ladezeitEnde anzeige tage with
+  | none => .offen
+  | some e => rechtNachAblauf e tag
 
 /-- Läuft die Ladezeit am Tag `tag`? `nein` vor ihrem Beginn (dem Tag nach der Anzeige), sonst das Gegenteil des Ablaufs. -/
 def ladezeitLaeuft (anzeige : Datum) (tage : Nat) (tag : Datum) : Wertung :=
@@ -320,11 +316,11 @@ def ueberliegezeitBegonnen (vertraglich : Bool) (nachLadezeit : Wertung) (massge
       else if tag.toTag = t.toTag then .offen
       else nachLadezeit
 
-/-- **Befund (§ 569 Abs 1):** Bei vertraglicher Bestimmung beginnt die Überliegezeit ohne weiteres mit dem Ablauf der Ladezeit; eine Erklärung ändert daran nichts. -/
+/-- Entfaltet die Definition (`rfl`): Bei vertraglicher Bestimmung beginnt die Überliegezeit ohne weiteres mit dem Ablauf der Ladezeit (§ 569 Abs 1); eine Erklärung ändert daran nichts. -/
 theorem ueberliegezeit_beginn_vertraglich (n : Wertung) (t : Option Datum) (tag : Datum) :
     ueberliegezeitBegonnen true n t tag = n := rfl
 
-/-- **Befund (§ 569 Abs 2 Satz 1):** Ohne vertragliche Bestimmung und ohne Erklärung hat die Überliegezeit nicht begonnen (`nein`), auch wenn die Ladezeit abgelaufen ist. -/
+/-- Entfaltet die Definition (`rfl`): Ohne vertragliche Bestimmung und ohne Erklärung hat die Überliegezeit nicht begonnen (`nein`), auch wenn die Ladezeit abgelaufen ist (§ 569 Abs 2 Satz 1). -/
 theorem ueberliegezeit_beginn_ohne_erklaerung (n : Wertung) (tag : Datum) :
     ueberliegezeitBegonnen false n none tag = .nein := rfl
 
@@ -351,7 +347,7 @@ theorem erklaerung_rechtzeitig_nein (ende erkl : Datum) (r : Regel)
     exact absurd (Nat.lt_of_le_of_lt (Nat.le_trans h1 h4) h) (by omega)
   simp [erklaerungRechtzeitig, h, h2]
 
-/-- § 570 Abs 1 Satz 1 und Abs 2: Nach dem Ablauf der Ladezeit oder (bei vereinbarter Überliegezeit) der Überliegezeit ist der Verfrachter nicht mehr zum Warten verpflichtet; ist die Erklärung nach Satz 2 nicht rechtzeitig abgegeben, so läuft die Zeit nicht eher ab, als bis die Erklärung nachgeholt ist und seit dem Tag der Abgabe drei Tage verstrichen sind. Die Pflicht zu warten besteht am Tag `tag` (`ja`) bis zum Ablauf, ohne jede Erklärung immer, nach dem Ablauf besteht sie nicht mehr (`nein`); wo das Ende offen ist (Verschiebung), `offen`. Ist die Rechtzeitigkeit der Erklärung offen, so liegt das spätere Ende (drei Tage nach der Abgabe) höchstens beim spätesten möglichen Ende des rechnerischen Endes (sonst wäre sie feststehend verspätet): Die Lesart ‚verspätet‘ ändert dann nichts Neues, und es gilt das Ergebnis für das rechnerische Ende allein. `ende` ist das rechnerische Ende der letzten Wartezeit (Ladezeit oder Überliegezeit).
+/-- § 570 Abs 1 Satz 1 und Abs 2: Nach dem Ablauf der Ladezeit oder (bei vereinbarter Überliegezeit) der Überliegezeit ist der Verfrachter nicht mehr zum Warten verpflichtet; ist die Erklärung nach Satz 2 nicht rechtzeitig abgegeben, so läuft die Zeit nicht eher ab, als bis die Erklärung nachgeholt ist und seit dem Tag der Abgabe drei Tage verstrichen sind. Die Pflicht zu warten besteht am Tag `tag` (`ja`) bis zum Ablauf, ohne jede Erklärung immer, nach dem Ablauf besteht sie nicht mehr (`nein`); wo das Ende offen ist (Verschiebung), `offen`. Ist die Erklärung feststehend verspätet, so liegt das rechnerische Ende vor dem Tag, der drei Tage nach der Abgabe liegt (`erklaerung_verspaetet_ende_vor`), und das spätere Ende ist dieser Tag. Ist die Rechtzeitigkeit der Erklärung offen, so liegt das spätere Ende (drei Tage nach der Abgabe) höchstens beim spätesten möglichen Ende des rechnerischen Endes (sonst wäre sie feststehend verspätet): Die Lesart ‚verspätet‘ ändert dann nichts Neues, und es gilt das Ergebnis für das rechnerische Ende allein. `ende` ist das rechnerische Ende der letzten Wartezeit (Ladezeit oder Überliegezeit).
     @key p570/abs1/satz1, p570/abs2 -/
 def wartepflicht (ende : Datum) (erklaerung : Option Datum) (tag : Datum) : Wertung :=
   match erklaerung with
@@ -359,10 +355,10 @@ def wartepflicht (ende : Datum) (erklaerung : Option Datum) (tag : Datum) : Wert
   | some e =>
     match erklaerungRechtzeitig ende e with
     | .ja => anspruchBisAblauf ende tag
-    | .nein => anspruchBisAblauf (if ende.toTag < (e.plusTage 3).toTag then e.plusTage 3 else ende) tag
+    | .nein => anspruchBisAblauf (e.plusTage 3) tag
     | .offen => anspruchBisAblauf ende tag
 
-/-- **Befund (§ 570 Abs 2):** Ohne Erklärung des Verfrachters läuft die Wartezeit nicht ab: Die Pflicht zu warten besteht (`ja`), an jedem Tag. -/
+/-- Entfaltet die Definition (`rfl`): Ohne Erklärung des Verfrachters läuft die Wartezeit nicht ab (§ 570 Abs 2): Die Pflicht zu warten besteht (`ja`), an jedem Tag. -/
 theorem wartepflicht_ohne_erklaerung (ende tag : Datum) : wartepflicht ende none tag = .ja := rfl
 
 /-- **Befund (§ 570 Abs 1):** Bei rechtzeitiger Erklärung endet die Wartepflicht mit dem Ablauf der Zeit (bis zum rechnerischen Ende `ja`, später je nach Verschiebung `offen` oder `nein`). -/
@@ -370,29 +366,38 @@ theorem wartepflicht_rechtzeitig (ende e tag : Datum) (h : erklaerungRechtzeitig
     wartepflicht ende (some e) tag = anspruchBisAblauf ende tag := by
   simp [wartepflicht, h]
 
+/-- Hilfssatz: Ist die Erklärung feststehend verspätet, so liegt das rechnerische Ende vor dem Tag, der drei Tage nach der Abgabe liegt (das späteste mögliche Ende ist nicht früher als das rechnerische). -/
+theorem erklaerung_verspaetet_ende_vor (ende e : Datum) (h : erklaerungRechtzeitig ende e = .nein) :
+    ende.toTag < e.toTag + 3 := by
+  unfold erklaerungRechtzeitig at h
+  by_cases h1 : e.toTag + 3 ≤ ende.toTag
+  · simp [h1] at h
+  · by_cases h2 : (Regel.zivilrecht.ende (argKalender .offen) ende.toTag).spaet < e.toTag + 3
+    · have h4 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender .offen) ende.toTag
+      have h5 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_le_spaet Regel.zivilrecht (argKalender .offen) ende.toTag
+      omega
+    · simp [h1, h2] at h
+
 /-- **Befund (§ 570 Abs 2):** Bei verspäteter Erklärung besteht die Wartepflicht jedenfalls noch bis drei Tage nach dem Tag der Abgabe der Erklärung. -/
 theorem wartepflicht_verspaetet (ende e tag : Datum) (h : erklaerungRechtzeitig ende e = .nein) (hb : tag.toTag ≤ ende.toTag ∨ tag.toTag ≤ e.toTag + 3) :
     wartepflicht ende (some e) tag = .ja := by
   have h3 : (e.plusTage 3).toTag = e.toTag + 3 := Datum.toTag_plusTage e 3
-  simp only [wartepflicht, h]
-  by_cases hc : ende.toTag < (e.plusTage 3).toTag
-  · have h5 : tag.toTag ≤ (e.plusTage 3).toTag := by omega
-    simp [anspruchBisAblauf, hc, h5]
-  · have h5 : tag.toTag ≤ ende.toTag := by omega
-    simp [anspruchBisAblauf, hc, h5]
+  have h4 := erklaerung_verspaetet_ende_vor ende e h
+  have h5 : tag.toTag ≤ (e.plusTage 3).toTag := by omega
+  simp [wartepflicht, h, anspruchBisAblauf, h5]
 
-/-- **Beispiele (§§ 567 bis 570):** Anzeige am Montag, 14. 12. 2026, Ladezeit von sechs Tagen: Mit dem Beginntag als erstem Tag endet sie rechnerisch am Sonntag, 20. 12., ohne ihn am Montag, 21. 12.; deshalb läuft sie am 19. 12. (`ja`), ist am 21. 12. in der Schwebe (`offen`, beide Lesarten gehen auseinander) und am 22. 12. abgelaufen; vor dem Beginn läuft sie nicht. Das letzte Ende der Überliegezeit liegt `tage` Tage nach dem Ende der Ladezeit. Der Befund zeigt auch die Wartepflicht bei Erklärung am 17. 12. (rechtzeitig), am 19. 12. (verspätet) und die Überliegezeit bei fehlender Erklärung. -/
+/-- **Beispiele (§§ 567 bis 570):** Anzeige am Montag, 14. 12. 2026, Ladezeit von sechs Tagen: Mit dem Beginntag (15. 12.) als erstem Tag endet sie rechnerisch am Sonntag, 20. 12.; deshalb läuft sie am 19. 12. (`ja`), ist am 21. 12. in der Schwebe (`offen`: das Ende auf dem Sonntag rückt vielleicht auf Montag, den 21. 12.) und am 22. 12. abgelaufen; vor dem Beginn läuft sie nicht. Bei zwei Tagen endet sie am Mittwoch, 16. 12. (ein Werktag, keine Verschiebung), sodass sie am 17. 12. feststehend nicht mehr läuft (`nein`); bei einem Tag endet sie am Beginntag selbst. Das letzte Ende der Überliegezeit liegt `tage` Tage nach dem Ende der Ladezeit. Der Befund zeigt auch die Wartepflicht bei Erklärung am 17. 12. (rechtzeitig), am 19. 12. (verspätet) und die Überliegezeit bei fehlender Erklärung. -/
 theorem zeit_beispiele :
     ladezeitBeginn ⟨2026, 12, 14⟩ = ⟨2026, 12, 15⟩ ∧
-    ladezeitEnde ⟨2026, 12, 14⟩ 6 true = some ⟨2026, 12, 20⟩ ∧ ladezeitEnde ⟨2026, 12, 14⟩ 6 false = some ⟨2026, 12, 21⟩ ∧
-    ladezeitEnde ⟨2026, 12, 14⟩ 0 true = none ∧
+    ladezeitEnde ⟨2026, 12, 14⟩ 6 = some ⟨2026, 12, 20⟩ ∧ ladezeitEnde ⟨2026, 12, 14⟩ 1 = some ⟨2026, 12, 15⟩ ∧
+    ladezeitEnde ⟨2026, 12, 14⟩ 0 = none ∧
     ladezeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 14⟩ = .nein ∧
     ladezeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 19⟩ = .ja ∧
     ladezeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 21⟩ = .offen ∧
     ladezeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 22⟩ = .nein ∧
     ladezeitLaeuft ⟨2026, 12, 14⟩ 0 ⟨2026, 12, 16⟩ = .offen ∧
     ladezeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 15⟩ = .ja ∧ ladezeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 16⟩ = .ja ∧
-    ladezeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 17⟩ = .offen ∧ ladezeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 18⟩ = .nein ∧
+    ladezeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 17⟩ = .nein ∧ ladezeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 18⟩ = .nein ∧
     verbotNach566 .verdeck .nein = .offen ∧ verbotNach566 .verdeck .nein .nein = .ja ∧ verbotNach566 .verdeck .nein .ja = .nein ∧
     verbotNach566 .anDenSeiten .nein = .ja ∧ verbotNach566 .anDenSeiten .ja = .offen ∧
     ueberliegezeitEnde ⟨2026, 12, 20⟩ 14 = ⟨2027, 1, 3⟩ ∧
