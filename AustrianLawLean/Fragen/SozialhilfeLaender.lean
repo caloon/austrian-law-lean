@@ -41,9 +41,10 @@ open NOeSHAG.Ersatz in
     noch Ersatz von mir verlangen?
     **Antwort:** Nein. Nach § 35 Abs 1 NÖ SAG können Ersatzansprüche nicht mehr geltend gemacht werden, wenn seit dem
     Ablauf des Kalenderjahres der Hilfe mehr als drei Jahre verstrichen sind; 2023 ist die letzte Frist, 2024 ist sie
-    abgelaufen. **Annahme:** Es gibt keine grundbücherliche Sicherung (§ 35 Abs 2) und keine Hemmung. -/
+    abgelaufen. **Annahme:** Es gibt keine grundbücherliche Sicherung (§ 35 Abs 2) und keine Hemmung. Bei grundbücherlicher
+    Sicherung wäre die Antwort `offen` (Abs 2 nimmt die Ansprüche von der Verjährung aus, Abs 1 ordnet eine Präklusion an). -/
 theorem noe_2024_abgelaufen :
-    nochGeltendZuMachen false 2020 2024 = false := by
+    nochGeltendZuMachen false 2020 2024 = .nein ∧ nochGeltendZuMachen true 2020 2024 = .offen := by
   decide
 
 open NOeSHAG.Ersatz in

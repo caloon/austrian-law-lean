@@ -35,10 +35,17 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 21 Abs 1 Z 1 lit a bis c (`LSB40028962`, Auszug):** Förderung für den Erwerb von Wohnungen, „die a) in einem Bau mit
   mindestens drei Wohnungen im Wohnungseigentum oder b) zur gleichen Zeit auf mindestens drei unmittelbar nebeneinanderliegenden
   Liegenschaften oder c) im Rahmen eines Baulandsicherungsmodells errichtet werden“.
-* **§ 21 Abs 2 Z 1, 3 und 4 lit a (`LSB40028962`, Auszug):** Voraussetzung ist, dass „1. die Förderungswerber Eigentum,
-  Wohnungseigentum, Baurecht oder Baurechtswohnungseigentum erwerben […]; 3. im Zeitpunkt der Einbringung des Förderungsansuchens
+* **§ 21 Abs 2 Z 1, 2, 3 und 4 lit a (`LSB40028962`, Auszug):** Voraussetzung ist, dass „1. die Förderungswerber Eigentum,
+  Wohnungseigentum, Baurecht oder Baurechtswohnungseigentum erwerben […]; 2. bestimmte durch Verordnung der Landesregierung festzulegende
+  a) Mindestfremdmittel zur Finanzierung des Erwerbs oder der Errichtung des Förderobjektes eingesetzt werden müssen […]; 3. im Zeitpunkt der Einbringung des Förderungsansuchens
   nicht länger als zwölf Monate zurückliegt: a) die Wohnungsübergabe im Fall des Abs 1 Z 1, […]; 4. der Grundstücksbedarf
   unterschreitet: a) bei Förderungen nach Abs 1 Z 1 und 3 im Durchschnitt der Gesamtanlage je Wohnung 400 m²“.
+* **§ 21 Abs 3 (`LSB40028962`, Auszug):** „Eine Förderung nach Abs 1 Z 1 setzt zudem voraus, dass 1. die Anzeige der Vollendung der baulichen
+  Maßnahme (§ 17 Abs 1 Baupolizeigesetz 1997) im Zeitpunkt der Einbringung des Ansuchens um Förderung höchstens drei Jahre zurückliegt und
+  die Wohnung bisher noch nicht für Wohnzwecke genutzt worden ist oder vom bisherigen Erstmieter oder von der bisherigen Erstmieterin ins
+  Eigentum erworben wird; 2. der Verkäufer der Wohnung Bauträger ist und an der Bauliegenschaft über das Eigentumsrecht oder einen
+  vertraglichen Anspruch auf Einräumung des Eigentums oder ein Baurecht für einen Zeitraum von mindestens 66 Jahren zum Zeitpunkt der
+  Übergabe der Wohnung verfügt.“
 * **§ 14 Abs 1 Z 2 (`LSB40028955`, Auszug):** Beim Zugang zur Förderung ist das Haushaltseinkommen das des Förderungswerbers und
   der im Förderungsansuchen namhaft gemachten nahestehenden Personen (Z 1); im Übrigen die Summe der Einkommen der Eigentümer und der
   in der Wohnung lebenden Personen (Z 2).
@@ -62,10 +69,20 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
   `absehenAbs3Satz2 = .nein` der Sätze) ist sie bis 12 Monate ohne Erstreckung zulässig, bis 36 Monate nur mit der Erstreckung nach
   Abs 3 (Ermessen, `offen`), darüber nie. Das Absehen bei Miteigentum und Austragwohnung (‚kann‘) ist Ermessen und bleibt `offen`,
   solange es niemand entscheidet.
-* **Grundstücksbedarf unter 400 m² je Wohnung: strikt** (`grundstueck_400_strikt`): „unterschreitet“ heißt `<`. Bei 400 m² je
-  Wohnung ist die Grenze nicht erfüllt; bei 399 m² je Wohnung ist sie erfüllt (§ 21 Abs 2 Z 4 lit a).
-* **Übergabe nicht länger als zwölf Monate zurück, auf den Monat genau** (`uebergabe_12_monate`): 12 Monate sind zulässig, 13
-  nicht mehr (§ 21 Abs 2 Z 3 lit a).
+* **Grundstücksbedarf unter 400 m² je Wohnung im Durchschnitt der Gesamtanlage: strikt** (`grundstueck_400_strikt`): „unterschreitet“
+  heißt `<`. Bei 400 m² je Wohnung ist die Grenze nicht erfüllt; bei 399 m² je Wohnung ist sie erfüllt (§ 21 Abs 2 Z 4 lit a, nur für
+  Abs 1 Z 1 und 3; ohne Aufschließungs- und Nebenflächen der Gesamtanlage). Das Modell kennt nur den Fall Abs 1 Z 1.
+* **Übergabe nicht länger als zwölf Monate zurück: der Randmonat ist offen** (`uebergabe_12_monate`): Bis elf vollendete Monate ist die
+  Frist sicher gewahrt (`ja`), ab dreizehn nicht mehr (`nein`); bei genau zwölf vollendeten Monaten kommt es auf den Tag an und das
+  Ergebnis ist `offen` (§ 21 Abs 2 Z 3 lit a: ‚nicht länger als zwölf Monate‘). Das Modell zählt Monate, keine Tage; für die Übergabe an
+  einem bestimmten Tag ist das Ergebnis im Randmonat `offen`.
+* **Der Bauträgerverkauf (Abs 3) gehört zur Förderung nach Abs 1 Z 1** (`abs3_je_voraussetzung`): Die Vollendungsanzeige darf höchstens drei
+  Jahre zurückliegen (Randmonat `offen`), die Wohnung darf bisher nicht für Wohnzwecke genutzt sein oder muss vom Erstmieter erworben werden,
+  und der Verkäufer muss Bauträger sein und über Eigentum, Anspruch oder Baurecht von mindestens 66 Jahren verfügen. Fehlt eine dieser
+  Voraussetzungen, ist das Ergebnis `nein`.
+* **`ja` heißt nur: die modellierten Voraussetzungen sind erfüllt** (`beispiele_erreichen_alle_ausgaenge`): Die Mindestfremdmittel
+  (§ 21 Abs 2 Z 2 lit a) und das Einkommen stehen als Wertungen im Eingang, die Höhe und Art der Förderung (§ 22), die Förderarten
+  Abs 1 Z 2 bis 6 und die Erhöhungen der Nutzfläche nach § 11 Abs 2 und 3 sind nicht modelliert.
 * **Ohne Staatsbürgerschaft oder Gleichstellung nach § 9 gibt es keine Förderung** (`ohne_staatsbuerger_nein`): Das ist ein
   feststehender Ausschluss (§ 8 Abs 1 Z 1), der die offene Einkommensfrage überlagert (`feststehend schlägt offen`).
 
@@ -74,8 +91,8 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
 * Die Einkommensgrenze nach § 8 Abs 4 (Verordnung der Landesregierung): Eingabe als Wertung, nicht berechnet.
 * § 9 Abs 1 Z 2 bis 4 (Familienangehörige, Staatsverträge, Rückkehrer) und § 9 Abs 2 (Verordnung): Gleichstellung als Tatsache.
 * § 10 (Wohnbedarf) im Einzelnen und die Wohnraumzahl nach § 10 Abs 2: nicht modelliert.
-* § 21 Abs 3 (Verkauf durch Bauträger mit Vollendungsanzeige höchstens drei Jahre zurück und Eigentum, Anspruch oder Baurecht
-  von mindestens 66 Jahren): nicht modelliert; ebenso die Erstmieter-Regel nur als Ausnahme bei der Übergabe.
+* Die Mindestfremdmittel nach § 21 Abs 2 Z 2 lit a (Verordnung der Landesregierung): als Wertung `mindestfremdmittel` eingegeben, nicht berechnet.
+* Die Erstmieter-Regel ist nur als Ausnahme bei der Übergabe (Abs 2 Z 3 lit a) und bei Abs 3 Z 1 als Tatsache modelliert.
 * § 11 Abs 2 (wachsende Familien mit 90 m² zuzüglich 10 m² je weiterem Kind, Alleinerzieher mit 80 m²) und Abs 3 (Erhöhung auf
   Ansuchen bei Pflegegeld oder Behinderung): nicht modelliert; `wohnnutzflaecheM2` rechnet nur Abs 1 und die Obergrenze Abs 4.
 * § 21 Abs 1 Z 2 bis 6 (Miet-Kauf, Baulandsicherungsmodell, Nachverdichtung, Bauernhäuser, unbebaute Grundstücke) und § 21 Abs 2
@@ -132,8 +149,19 @@ structure Fall where
   dreiWohnungenOderBaulandModell : Bool
   /-- § 21 Abs 2 Z 1: Eigentum, Wohnungseigentum, Baurecht oder Baurechtswohnungseigentum wird erworben. -/
   eigentumErworben : Bool
-  /-- § 21 Abs 2 Z 3 lit a: Monate seit der Wohnungsübergabe. -/
+  /-- § 21 Abs 2 Z 3 lit a: vollendete Monate seit der Wohnungsübergabe (kleinste Einheit des Modells; der Randmonat 12 ist `offen`). -/
   uebergabeMonate : Nat
+  /-- § 21 Abs 2 Z 2 lit a: Die durch Verordnung der Landesregierung festgelegten Mindestfremdmittel werden eingesetzt (Wertung; die
+      Verordnung ist nicht modelliert). -/
+  mindestfremdmittel : Wertung
+  /-- § 21 Abs 3 Z 1: vollendete Monate seit der Anzeige der Vollendung der baulichen Maßnahme bis zum Ansuchen (höchstens drei Jahre; der
+      Randmonat 36 ist `offen`). -/
+  vollendungsanzeigeMonate : Nat
+  /-- § 21 Abs 3 Z 1: die Wohnung wurde bisher nicht für Wohnzwecke genutzt oder wird vom bisherigen Erstmieter ins Eigentum erworben. -/
+  erstnutzungOderErstmieter : Bool
+  /-- § 21 Abs 3 Z 2: der Verkäufer ist Bauträger und verfügt über Eigentum, Anspruch auf Eigentum oder Baurecht von mindestens 66 Jahren
+      zum Zeitpunkt der Übergabe (beide Teile als Tatsache zusammengefasst). -/
+  verkaeuferBautraeger66 : Bool
   /-- § 21 Abs 2 Z 4 lit a: Grundstücksbedarf der Gesamtanlage in m². -/
   grundstuecksbedarfM2 : Nat
   /-- § 21 Abs 2 Z 4 lit a: Zahl der Wohnungen der Gesamtanlage. -/
@@ -142,7 +170,7 @@ structure Fall where
 
 /-- § 8 Abs 1 Z 1, Z 3, Z 4 und § 9 Abs 1: Die feststehenden persönlichen Voraussetzungen (Tatsachen; `wohnbedarf` ‚nachweisen kann‘ und
     `hauptwohnsitzAbsicht` ‚erweisliche oder aus den Umständen hervorgehende Absicht‘ sind als entschieden eingegeben, nicht als Wertung
-    geführt, ein `false` heißt hier ‚nicht erfüllt‘). -/
+    geführt, ein `false` heißt hier ‚nicht erfüllt‘, nicht ‚offen‘; Vereinfachung, siehe `ausschluss_je_grund` für die einzelnen Wirkungen). -/
 def persoenlichFestAusgeschlossen (f : Fall) : Bool :=
   !f.staatsbuergerOderGleichgestellt || !f.wohnbedarf || !f.hauptwohnsitzAbsicht
 
@@ -165,18 +193,35 @@ def fristWertung (f : Fall) : Wertung :=
 def grundstueckOk (f : Fall) : Bool :=
   decide (f.grundstuecksbedarfM2 < 400 * f.wohnungenInAnlage)
 
-/-- § 21 Abs 2 Z 3 lit a: Die Übergabe liegt nicht länger als zwölf Monate zurück, außer beim Erwerb durch den Erstmieter. -/
-def uebergabeOk (f : Fall) : Bool :=
-  decide (f.uebergabeMonate ≤ 12) || f.erstmieterErwerb
+/-- § 21 Abs 2 Z 3 lit a: Die Übergabe liegt nicht länger als zwölf Monate zurück, außer beim Erwerb durch den Erstmieter. `ja` bis elf
+    vollendete Monate, `nein` ab dreizehn, im Randmonat zwölf `offen` (je nach Tag innerhalb oder außerhalb). -/
+def uebergabeWertung (f : Fall) : Wertung :=
+  if f.erstmieterErwerb then .ja
+  else if f.uebergabeMonate < 12 then .ja
+  else if f.uebergabeMonate = 12 then .offen
+  else .nein
 
-/-- Eigentumsförderung nach § 21, Ergebnis. Feststehende Ausschlüsse (persönlich, Grundstück, Übergabe, Abs 1 Z 1 lit a bis c)
-    ergeben `nein`, bevor Volljährigkeitsausnahme, Einkommen und Erstreckung zählen (`feststehend schlägt offen`). `ja` heißt nur,
-    dass die modellierten Voraussetzungen erfüllt sind und eine Förderung gewährt werden kann (§ 21 Abs 1 ‚kann‘), nicht dass sie zu
-    gewähren ist. -/
+/-- § 21 Abs 3 Z 1 und 2: Der Bauträgerverkauf nach Abs 1 Z 1. Die Vollendungsanzeige liegt höchstens drei Jahre zurück (`ja` bis 35
+    vollendete Monate, `offen` im Randmonat 36, `nein` danach), die Wohnung ist bisher nicht genutzt oder geht an den Erstmieter, und der
+    Verkäufer ist Bauträger mit Recht von mindestens 66 Jahren. -/
+def abs3Wertung (f : Fall) : Wertung :=
+  if !f.erstnutzungOderErstmieter || !f.verkaeuferBautraeger66 then .nein
+  else if f.vollendungsanzeigeMonate < 36 then .ja
+  else if f.vollendungsanzeigeMonate = 36 then .offen
+  else .nein
+
+/-- Eigentumsförderung nach § 21 Abs 1 Z 1, Ergebnis. Feststehende Ausschlüsse (persönlich, Grundstück, Abs 1 Z 1 lit a bis c, Abs 2 Z 1,
+    Abs 3 und Übergabe, soweit sie sicher nein sind) ergeben `nein`, bevor Volljährigkeitsausnahme, Einkommen, Mindestfremdmittel, Erstreckung
+    und die Randmonate zählen (`feststehend schlägt offen`); die Wertungen zu Übergabe und Abs 3 sind Glieder der Kette `Wertung.und`, in der
+    ein `nein` ein `offen` überlagert (kein eigener Vorab-Ausschluss nötig, `ergebnis_je_wertung`). `ja` heißt nur, dass die modellierten Voraussetzungen erfüllt sind (Abs 1 Z 1,
+    Abs 2 Z 1 bis 4, Abs 3, § 8) und eine Förderung gewährt werden kann (§ 21 Abs 1 ‚kann‘), nicht dass sie zu gewähren ist; Höhe und Art
+    der Förderung (§ 22) und die Förderarten Abs 1 Z 2 bis 6 sind nicht modelliert. -/
 def ergebnis (f : Fall) : Wertung :=
-  if persoenlichFestAusgeschlossen f || !grundstueckOk f || !uebergabeOk f || !f.dreiWohnungenOderBaulandModell
-      || !f.eigentumErworben then .nein
-  else Wertung.und (volljaehrigWertung f) (Wertung.und (fristWertung f) f.einkommenInGrenze)
+  if persoenlichFestAusgeschlossen f || !grundstueckOk f || !f.dreiWohnungenOderBaulandModell || !f.eigentumErworben then .nein
+  else
+    Wertung.und (volljaehrigWertung f)
+      (Wertung.und (fristWertung f)
+        (Wertung.und f.einkommenInGrenze (Wertung.und f.mindestfremdmittel (Wertung.und (uebergabeWertung f) (abs3Wertung f)))))
 
 /-! ## Wohnnutzfläche (§ 11) -/
 
@@ -214,7 +259,8 @@ def beispielErfuellt : Fall :=
     hauptwohnsitzAbsicht := true, aufgabefristMonate := 7, erstreckungAbs3 := .offen, dienstnehmerwohnung := false,
     absehenAbs3Satz2 := .nein,
     erstmieterErwerb := false, einkommenInGrenze := .ja,
-    dreiWohnungenOderBaulandModell := true, eigentumErworben := true, uebergabeMonate := 3,
+    dreiWohnungenOderBaulandModell := true, eigentumErworben := true, uebergabeMonate := 3, mindestfremdmittel := .ja,
+    vollendungsanzeigeMonate := 6, erstnutzungOderErstmieter := true, verkaeuferBautraeger66 := true,
     grundstuecksbedarfM2 := 1000, wohnungenInAnlage := 3 }
 
 /-- Wie `beispielErfuellt`, aber die Einkommensgrenze ist offen. -/
@@ -233,9 +279,13 @@ def beispielGrund399 : Fall :=
 def beispielUebergabe13 : Fall :=
   { beispielErfuellt with uebergabeMonate := 13 }
 
-/-- Übergabe vor genau zwölf Monaten: zulässig. -/
+/-- Übergabe vor genau zwölf vollendeten Monaten: je nach Tag noch innerhalb der Frist, `offen`. -/
 def beispielUebergabe12 : Fall :=
   { beispielErfuellt with uebergabeMonate := 12 }
+
+/-- Übergabe vor elf vollendeten Monaten: sicher innerhalb der Frist. -/
+def beispielUebergabe11 : Fall :=
+  { beispielErfuellt with uebergabeMonate := 11 }
 
 /-- Keine Staatsbürgerschaft und keine Gleichstellung nach § 9: `nein`, unabhängig von der Einkommensgrenze. -/
 def beispielOhneStaatsbuerger : Fall :=
@@ -248,9 +298,48 @@ theorem grundstueck_400_strikt :
     grundstueckOk beispielGrund399 = true ∧ grundstueckOk beispielGrund400 = false := by
   decide
 
-/-- Grenze § 21 Abs 2 Z 3 lit a: zwölf Monate zulässig, dreizehn nicht mehr. -/
+/-- Grenze § 21 Abs 2 Z 3 lit a: elf vollendete Monate zulässig, zwölf (Randmonat) offen, dreizehn nicht mehr; der Erstmieter ist von der Frist
+    ausgenommen. -/
 theorem uebergabe_12_monate :
-    uebergabeOk beispielUebergabe12 = true ∧ uebergabeOk beispielUebergabe13 = false := by
+    uebergabeWertung beispielUebergabe11 = .ja ∧ uebergabeWertung beispielUebergabe12 = .offen ∧
+    uebergabeWertung beispielUebergabe13 = .nein ∧
+    uebergabeWertung { beispielUebergabe13 with erstmieterErwerb := true } = .ja ∧
+    ergebnis beispielUebergabe12 = .offen ∧ ergebnis beispielUebergabe13 = .nein := by
+  decide
+
+/-- § 21 Abs 3: Jede der Voraussetzungen wirkt einzeln. Vollendungsanzeige 35 Monate zurück `ja`, 36 (Randmonat) `offen`, 37 `nein`;
+    bereits genutzt und nicht an den Erstmieter, oder Verkäufer kein Bauträger mit 66 Jahren: `nein`. -/
+theorem abs3_je_voraussetzung :
+    abs3Wertung { beispielErfuellt with vollendungsanzeigeMonate := 35 } = .ja ∧
+    abs3Wertung { beispielErfuellt with vollendungsanzeigeMonate := 36 } = .offen ∧
+    abs3Wertung { beispielErfuellt with vollendungsanzeigeMonate := 37 } = .nein ∧
+    ergebnis { beispielErfuellt with vollendungsanzeigeMonate := 36 } = .offen ∧
+    ergebnis { beispielErfuellt with vollendungsanzeigeMonate := 37 } = .nein ∧
+    ergebnis { beispielErfuellt with erstnutzungOderErstmieter := false } = .nein ∧
+    ergebnis { beispielErfuellt with verkaeuferBautraeger66 := false } = .nein := by
+  decide
+
+/-- Jeder feststehende Ausschluss wirkt einzeln und ergibt `nein`, auch bei offenem Einkommen: keine Staatsbürgerschaft, kein Wohnbedarf, keine
+    Absicht (Hauptwohnsitz), Grundstück 400 m² je Wohnung, kein Bau mit drei Wohnungen, kein Eigentumserwerb. Ohne den Ausschluss gilt
+    die Wertung. -/
+theorem ausschluss_je_grund :
+    ergebnis { beispielEinkommenOffen with staatsbuergerOderGleichgestellt := false } = .nein ∧
+    ergebnis { beispielEinkommenOffen with wohnbedarf := false } = .nein ∧
+    ergebnis { beispielEinkommenOffen with hauptwohnsitzAbsicht := false } = .nein ∧
+    ergebnis { beispielEinkommenOffen with grundstuecksbedarfM2 := 1200 } = .nein ∧
+    ergebnis { beispielEinkommenOffen with dreiWohnungenOderBaulandModell := false } = .nein ∧
+    ergebnis { beispielEinkommenOffen with eigentumErworben := false } = .nein ∧
+    ergebnis beispielEinkommenOffen = .offen := by
+  decide
+
+/-- § 21 Abs 2 Z 2 lit a: Die Mindestfremdmittel sind Voraussetzung; sind sie offen, bleibt das Ergebnis offen, sind sie verneint, ist es `nein`. -/
+theorem mindestfremdmittel_voraussetzung :
+    ergebnis { beispielErfuellt with mindestfremdmittel := .offen } = .offen ∧
+    ergebnis { beispielErfuellt with mindestfremdmittel := .nein } = .nein := by
+  decide
+
+/-- Die Wohnnutzfläche für null nahestehende Personen ist wie für eine (Lesart, 55 m²). -/
+theorem flaeche_null_wie_eine : wohnnutzflaecheM2 0 = 55 ∧ wohnnutzflaecheM2 1 = 55 := by
   decide
 
 /-- § 8 Abs 1 Z 5 und Abs 3: bis zwölf Monate `ja`, zwischen zwölf und sechsunddreißig Monaten die Erstreckung (Wertung),
@@ -273,6 +362,21 @@ theorem frist_zwoelf_monate (f : Fall) (h0 : f.dienstnehmerwohnung = false) (h0'
   · intro h
     have h1 : ¬ f.aufgabefristMonate ≤ 12 := by omega
     simp [h1, h, h0, h0', Wertung.oder]
+
+/-- Jede Wertung der Kette wirkt einzeln auf das Ergebnis: eine Aufgabefrist über 36 Monate, ein verneintes Einkommen, verneinte
+    Mindestfremdmittel, eine Übergabe nach 13 Monaten oder eine Vollendungsanzeige nach 40 Monaten ergeben `nein` (auch bei sonst offenem Fall), eine Übergabe im zwölften Monat `offen`,
+    eine Frist zwischen 12 und 36 Monaten mit offener Erstreckung `offen`, mit bejahter `ja`. -/
+theorem ergebnis_je_wertung :
+    ergebnis { beispielErfuellt with aufgabefristMonate := 40 } = .nein ∧
+    ergebnis { beispielErfuellt with aufgabefristMonate := 24, erstreckungAbs3 := .offen } = .offen ∧
+    ergebnis { beispielErfuellt with aufgabefristMonate := 24, erstreckungAbs3 := .ja } = .ja ∧
+    ergebnis { beispielErfuellt with aufgabefristMonate := 24, erstreckungAbs3 := .nein } = .nein ∧
+    ergebnis { beispielErfuellt with einkommenInGrenze := .nein, mindestfremdmittel := .offen } = .nein ∧
+    ergebnis { beispielErfuellt with mindestfremdmittel := .nein, einkommenInGrenze := .offen } = .nein ∧
+    ergebnis { beispielErfuellt with uebergabeMonate := 13, einkommenInGrenze := .offen } = .nein ∧
+    ergebnis { beispielErfuellt with vollendungsanzeigeMonate := 40, einkommenInGrenze := .offen } = .nein ∧
+    ergebnis { beispielErfuellt with uebergabeMonate := 12 } = .offen := by
+  decide
 
 /-- Absehen nach Satz 2 ist Ermessen: Bei offener Entscheidung bleibt die Frist über zwölf Monate ohne Erstreckung `offen`
     (kein stilles `ja`); bei einer Dienstnehmerwohnung ist sie `ja`; ist die Volljährigkeitsausnahme offen, bleibt das Ergebnis offen. -/

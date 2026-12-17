@@ -32,19 +32,28 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
 
 ## Befunde
 
-* **Fünfjahresfrist nur bei Unterbringung (`frist_grenze_heim`):** Die Frist des § 45 Abs 1 gilt in der Lesart des Modells
-  (‚bei der Hilfegewährung nach § 17‘ als Geltungsbereich der Frist, nicht nur als Zuständigkeit) für die Hilfegewährung nach § 17 (Unterbringung in Anstalten oder Heimen). Für andere Hilfen nennt die Vorschrift
-  keine Frist (`ausserhalb_heim_nicht_geregelt`); das Modell sagt dort „nicht geregelt“, nicht „verjährt“ oder „offen“.
+* **Fünfjahresfrist bei der Hilfegewährung nach § 17, sonst `offen` (`frist_grenze_heim`, `ausserhalb_heim_offen`,
+  `lesarten_ausserhalb_heim`):** § 45 Abs 1 Satz 1 nennt die Frist „bei der Hilfegewährung nach § 17“ (Unterbringung in Anstalten
+  oder Heimen). Für diese Hilfe ist die Frist Wortlaut. Ob sie für andere Hilfen nicht gilt (Umkehrschluss: ‚nur dort‘) oder ob
+  ‚bei der Hilfegewährung nach § 17‘ nur die zuständige Stelle meint und die Frist für alle Ersatzansprüche gilt, sagt der Text nicht;
+  das Modell entscheidet das nicht und gibt außerhalb von § 17 `Fristlage.offen`. Die zwei Lesarten sind als `geltendmachungsfristEng`
+  (keine Frist) und `geltendmachungsfristWeit` (Frist für jede Hilfe) ausgeführt, `lesarten_ausserhalb_heim` zeigt, dass sie
+  verschieden ausgehen.
 * **Eine noch offene Frist war in jedem früheren Jahr offen (`frist_frueher_nie_spaeter`):** Ist die Frist im Jahr `k` noch offen,
-  war sie es in jedem früheren Jahr `k'` ebenfalls (auch vor dem Hilfejahr, die Rechnung kennt dort keine Einschränkung).
+  war sie es in jedem früheren Jahr `k'` ebenfalls (auch vor dem Hilfejahr, die Rechnung kennt dort keine Einschränkung). Das ist
+  eine Monotonie der Rechnung `jahrGeltend ≤ jahrHilfe + 5`, kein Satz des Gesetzes über Fristbeginn oder Rückwirkung.
 * **Kinder und Eltern (`kostenersatz_entfaellt_eltern_kind`):** Der Kostenersatz entfällt nach § 44 Abs 2 lit a für Kinder gegenüber Eltern
-  (Lesart der Richtung: wer Ersatz leisten soll, ist das Kind) und nach lit b für Eltern, wenn das Kind großjährig ist
+  (Lesart der Richtung: wer Ersatz leisten soll, ist das Kind; mit vertauschten Rollen ginge es anders aus,
+  `richtung_ist_lesart`) und nach lit b für Eltern, wenn das Kind großjährig ist
   (`kostenersatz_entfaellt_eltern_grenze`). Für alle anderen Verhältnisse entfällt er nach Abs 2 nicht; ob er sonst besteht, ist hier nicht
   entschieden.
-* **Zeitraum der Hilfe (`zurechenbar_grenze`):** Als Monatsintervall gerechnet, ist Einkommen von außerhalb des Hilfezeitraums nicht
-  zurechenbar. Das ist nur eine der Voraussetzungen des Ersatzes (`voraussetzungenErfuellt` nennt alle modellierten); der Satz beweist
-  die Intervallgrenzen, nicht schon ‚kein Ersatz‘. ‚Zugerechnet werden kann‘ (§ 43 Abs 1 Satz 3) ist eine Wertung, ‚nachträglich hervorgekommen‘
-  nicht ‚zugeflossen‘; das Modell nimmt einen zusammenhängenden Hilfezeitraum an (bei unterbrochener Hilfe sagt der Text nichts).
+* **Zeitraum der Hilfe (`zurechenbar_grenze`):** Als Monatsintervall gerechnet (`einkommenImHilfezeitraum`), liegt Einkommen von außerhalb
+  des Hilfezeitraums nicht darin. Das ist nur eine der Voraussetzungen des Ersatzes (`voraussetzungenErfuellt` nennt alle modellierten);
+  der Satz beweist die Intervallgrenzen, nicht schon ‚kein Ersatz‘. ‚Zugerechnet werden kann‘ (§ 43 Abs 1 Satz 3) ist im Text eine
+  Wertung; das Modell setzt sie mit ‚liegt im Monatsintervall‘ gleich (Lesart, `zurechenbar_lesart_enger`: ein Einkommen kurz vor dem
+  Hilfezeitraum, dem der Text es zurechnen könnte, wäre hier ‚nein‘). ‚Nachträglich bekannt wird‘ (§ 43 Abs 1 Satz 1) ist Eingang
+  `nachtraeglichBekannt` von `voraussetzungenErfuellt`; das Modell nimmt einen zusammenhängenden Hilfezeitraum an (bei unterbrochener
+  Hilfe sagt der Text nichts).
 * **Erbenhaftung nach dem Nachlass (`erbenhaftung_min`):** Die Erben haften höchstens bis zum Nachlasswert und
   höchstens bis zur Höhe der Kosten.
 
@@ -77,15 +86,18 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.SbgSHG.Ersatz
 
-/-- Ergebnis der Fristprüfung nach § 45 Abs 1. `nichtGeregelt` heißt: Diese Vorschrift setzt für die Hilfe keine
-    Frist, andere Vorschriften (etwa zur Verjährung) sind hier nicht modelliert. Kein Wert bedeutet „verjährt“. -/
+/-- Ergebnis der Fristprüfung nach § 45 Abs 1. `nichtGeregelt` (nur in der engen Lesart) heißt: Diese Vorschrift setzt für die Hilfe
+    keine Frist, andere Vorschriften (etwa zur Verjährung) sind hier nicht modelliert. `offen` heißt: Ob die Frist für die Hilfe
+    gilt, lässt der Text offen. Kein Wert bedeutet „verjährt“. -/
 inductive Fristlage where
   /-- Die Frist läuft noch. -/
   | laeuft
   /-- Die Frist ist abgelaufen. -/
   | abgelaufen
-  /-- § 45 Abs 1 setzt für diese Hilfe keine Frist. -/
+  /-- Enge Lesart: § 45 Abs 1 setzt für diese Hilfe keine Frist (Umkehrschluss). Nur in `geltendmachungsfristEng`. -/
   | nichtGeregelt
+  /-- Ob § 45 Abs 1 für diese Hilfe eine Frist setzt, ist nicht entschieden. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Verhältnis zwischen der Person, die Hilfe erhält, und der Person, die Ersatz leisten soll (§ 44 Abs 2). -/
@@ -100,35 +112,58 @@ inductive Verhaeltnis where
 
 /-- § 45 Abs 1 Satz 1: Fünfjahresfrist für Ersatzansprüche nach den §§ 43 und 44, bei der Hilfegewährung nach § 17.
     `heim` ist die Tatsache, dass die Hilfe nach § 17 gewährt wurde. Jahresgenau: `jahrHilfe` ist das Jahr der Hilfe,
-    `jahrGeltend` das Jahr der Geltendmachung. Lesart: Im fünften Jahr nach dem Hilfejahr ist noch rechtzeitig. -/
+    `jahrGeltend` das Jahr der Geltendmachung. Lesart der Zählung: Im fünften Jahr nach dem Hilfejahr ist noch rechtzeitig.
+    **Außerhalb von § 17 ist das Ergebnis `offen`:** Ob die Frist dort nicht gilt (Umkehrschluss, `geltendmachungsfristEng`) oder
+    für jede Hilfe gilt (`geltendmachungsfristWeit`), entscheidet der Wortlaut nicht (`lesarten_ausserhalb_heim`). -/
 def geltendmachungsfrist (heim : Bool) (jahrHilfe jahrGeltend : Nat) : Fristlage :=
   if heim then
     if jahrGeltend ≤ jahrHilfe + 5 then .laeuft else .abgelaufen
   else
-    .nichtGeregelt
+    .offen
+
+/-- Weite Lesart zu § 45 Abs 1: ‚bei der Hilfegewährung nach § 17‘ nennt nur die zuständige Stelle, die Fünfjahresfrist gilt für
+    jede Hilfe. -/
+def geltendmachungsfristWeit (jahrHilfe jahrGeltend : Nat) : Fristlage :=
+  if jahrGeltend ≤ jahrHilfe + 5 then .laeuft else .abgelaufen
+
+/-- Enge Lesart zu § 45 Abs 1 (Umkehrschluss): Die Frist gilt nur bei der Hilfegewährung nach § 17, sonst gibt es nach dieser
+    Vorschrift keine (`nichtGeregelt`). -/
+def geltendmachungsfristEng (heim : Bool) (jahrHilfe jahrGeltend : Nat) : Fristlage :=
+  if heim then geltendmachungsfristWeit jahrHilfe jahrGeltend else .nichtGeregelt
 
 /-- § 44 Abs 2: Der Kostenersatz entfällt für Kinder gegenüber Eltern und für Eltern gegenüber großjährigen Kindern.
-    `kindGrossjaehrig` ist eine Tatsache und hat keine Voreinstellung. -/
+    `kindGrossjaehrig` ist eine Tatsache und hat keine Voreinstellung. **Lesart der Richtung:** ‚Kinder gegenüber Eltern‘ heißt hier,
+    das Kind soll Ersatz für Hilfe an die Eltern leisten (und umgekehrt bei lit b); mit vertauschten Rollen
+    (`kostenersatzEntfaelltGegenlesart`) ginge der Fall verschieden aus (`richtung_ist_lesart`). -/
 def kostenersatzEntfaellt (v : Verhaeltnis) (kindGrossjaehrig : Bool) : Bool :=
   match v with
   | .kindGegenueberEltern => true
   | .elternGegenueberKind => kindGrossjaehrig
   | .sonstige => false
 
-/-- § 43 Abs 1 Satz 3: Das nachträglich bekannt gewordene Einkommen des Monats `monat` lässt sich dem Zeitraum
-    zurechnen, in dem Sozialhilfe gewährt wurde (Monate `hilfeVon` bis `hilfeBis`, fortlaufende Nummern). -/
-def einkommenZurechenbar (monat hilfeVon hilfeBis : Nat) : Bool :=
+/-- Gegenlesart zu `kostenersatzEntfaellt`: die Rollen von lit a und lit b vertauscht (nur zum Vergleich, nicht das Modell). -/
+def kostenersatzEntfaelltGegenlesart (v : Verhaeltnis) (kindGrossjaehrig : Bool) : Bool :=
+  match v with
+  | .kindGegenueberEltern => kindGrossjaehrig
+  | .elternGegenueberKind => true
+  | .sonstige => false
+
+/-- § 43 Abs 1 Satz 3: Liegt das nachträglich bekannt gewordene Einkommen des Monats `monat` im Zeitraum, in dem Sozialhilfe
+    gewährt wurde (Monate `hilfeVon` bis `hilfeBis`, fortlaufende Nummern)? **Lesart:** Der Text sagt ‚zugerechnet werden kann‘ (eine
+    Wertung); das Modell setzt sie mit ‚liegt im Monatsintervall‘ gleich (`zurechenbar_lesart_enger`). `true` heißt hier nur ‚im
+    Intervall‘, nicht ‚Ersatz zulässig‘. -/
+def einkommenImHilfezeitraum (monat hilfeVon hilfeBis : Nat) : Bool :=
   decide (hilfeVon ≤ monat ∧ monat ≤ hilfeBis)
 
 /-- § 43 Abs 2 Satz 2: Die Erben haften nur bis zum Wert des Nachlasses, höchstens bis zur Höhe der Kosten. -/
 def erbenhaftung (nachlass kosten : Nat) : Nat :=
   min nachlass kosten
 
-/-- § 43 Abs 1 Satz 1, 3 und 4: Die Tatsachen für den Ersatz (hinreichendes Einkommen, Zurechenbarkeit zum Hilfezeitraum,
-    kein Gefährden des Erfolgs der Hilfe) sind alle erfüllt; `true` heißt ‚alle modellierten Voraussetzungen‘. Die Schwelle „hinreichend“ und die Wertung „insoweit“
-    sind nicht modelliert. -/
-def voraussetzungenErfuellt (einkommenHinreichend zurechenbar erfolgNichtGefaehrdet : Bool) : Bool :=
-  einkommenHinreichend && zurechenbar && erfolgNichtGefaehrdet
+/-- § 43 Abs 1 Satz 1, 3 und 4: Die Tatsachen für den Ersatz (Einkommen hinreichend, nachträglich bekannt geworden, dem Hilfezeitraum
+    zurechenbar, kein Gefährden des Erfolgs der Hilfe) sind alle erfüllt; `true` heißt ‚alle modellierten Voraussetzungen‘. Die Schwelle
+    „hinreichend“ und die Wertung „insoweit“ sind nicht modelliert. -/
+def voraussetzungenErfuellt (einkommenHinreichend nachtraeglichBekannt zurechenbar erfolgNichtGefaehrdet : Bool) : Bool :=
+  einkommenHinreichend && nachtraeglichBekannt && zurechenbar && erfolgNichtGefaehrdet
 
 /-! ## Beispiele und Sätze -/
 
@@ -139,18 +174,35 @@ theorem frist_grenze_heim :
     geltendmachungsfrist true 2020 2026 = .abgelaufen := by
   decide
 
-/-- § 45 Abs 1 setzt für andere Hilfe als § 17 keine Frist. Das Modell sagt deshalb „nicht geregelt“. -/
-theorem ausserhalb_heim_nicht_geregelt (j k : Nat) :
-    geltendmachungsfrist false j k = .nichtGeregelt := by
+/-- Außerhalb der Hilfegewährung nach § 17 lässt der Text offen, ob § 45 Abs 1 eine Frist setzt: Das Modell sagt `offen`, für jedes
+    Hilfe- und Geltendmachungsjahr. -/
+theorem ausserhalb_heim_offen (j k : Nat) :
+    geltendmachungsfrist false j k = .offen := by
   simp [geltendmachungsfrist]
+
+/-- Die zwei Lesarten außerhalb von § 17 gehen verschieden aus (deshalb ist `offen` die ehrliche Antwort): Hilfe 2020, Geltendmachung
+    2030. Enge Lesart: keine Frist (`nichtGeregelt`); weite Lesart: abgelaufen. Innerhalb von § 17 stimmen beide mit dem Modell überein. -/
+theorem lesarten_ausserhalb_heim :
+    geltendmachungsfristEng false 2020 2030 = .nichtGeregelt ∧ geltendmachungsfristWeit 2020 2030 = .abgelaufen ∧
+    geltendmachungsfrist false 2020 2030 = .offen ∧
+    geltendmachungsfristEng true 2020 2030 = geltendmachungsfrist true 2020 2030 ∧
+    geltendmachungsfristWeit 2020 2030 = geltendmachungsfrist true 2020 2030 := by
+  decide
+
+/-- Die Grenze der weiten Lesart liegt wie die des Modells im fünften Jahr nach dem Hilfejahr (beidseitig): 2020 → 2025 läuft, 2026 abgelaufen;
+    ein Jahr vor dem Hilfejahr (`jahrGeltend < jahrHilfe`) läuft die Frist. -/
+theorem weite_lesart_grenze :
+    geltendmachungsfristWeit 2020 2025 = .laeuft ∧ geltendmachungsfristWeit 2020 2026 = .abgelaufen ∧
+    geltendmachungsfristWeit 2020 2024 = .laeuft ∧ geltendmachungsfristWeit 2020 2019 = .laeuft := by
+  decide
 
 /-- Beispiel: Eine Hilfe nach § 17 aus dem Jahr 2025 kann 2030 noch, 2031 nicht mehr geltend gemacht werden. -/
 example : geltendmachungsfrist true 2025 2030 = .laeuft ∧
     geltendmachungsfrist true 2025 2031 = .abgelaufen := by
   decide
 
-/-- Befund `frist_frueher_nie_spaeter`: Eine im Jahr `k` noch laufende Frist lief in jedem Jahr `k'` ab dem Hilfejahr
-    `j` bis `k` ebenfalls. -/
+/-- Befund `frist_frueher_nie_spaeter`: Eine im Jahr `k` noch laufende Frist lief in jedem früheren Jahr `k'` (`k' ≤ k`, auch vor dem
+    Hilfejahr `j`; die Rechnung kennt dort keine Einschränkung) ebenfalls. Monotonie der Rechnung, kein Satz des Gesetzes. -/
 theorem frist_frueher_nie_spaeter (j k k' : Nat) (h : k' ≤ k)
     (hl : geltendmachungsfrist true j k = .laeuft) :
     geltendmachungsfrist true j k' = .laeuft := by
@@ -177,11 +229,26 @@ theorem kostenersatz_entfaellt_eltern_grenze :
 /-- Beispiel: Für einen sonstigen Unterhaltspflichtigen entfällt der Kostenersatz nach § 44 Abs 2 nicht. -/
 example : kostenersatzEntfaellt .sonstige true = false := by decide
 
+/-- Die Richtung in § 44 Abs 2 ist eine Lesart: Beim minderjährigen Kind gegenüber den Eltern entfällt der Ersatz nach dem Modell,
+    nach der Gegenlesart nicht; beim minderjährigen Kind als Hilfeempfänger (Eltern ersatzpflichtig) umgekehrt. -/
+theorem richtung_ist_lesart :
+    kostenersatzEntfaellt .kindGegenueberEltern false = true ∧ kostenersatzEntfaelltGegenlesart .kindGegenueberEltern false = false ∧
+    kostenersatzEntfaellt .elternGegenueberKind false = false ∧ kostenersatzEntfaelltGegenlesart .elternGegenueberKind false = true ∧
+    kostenersatzEntfaellt .sonstige true = false ∧ kostenersatzEntfaelltGegenlesart .sonstige true = false := by
+  decide
+
 /-- § 43 Abs 1 Satz 3: Zurechenbarkeit mit beiden Grenzen. Hilfe von Monat 200 bis 211: Monat 200 und 211 gehören
     noch dazu, Monat 199 und 212 nicht. -/
 theorem zurechenbar_grenze :
-    einkommenZurechenbar 200 200 211 = true ∧ einkommenZurechenbar 211 200 211 = true ∧
-    einkommenZurechenbar 199 200 211 = false ∧ einkommenZurechenbar 212 200 211 = false := by
+    einkommenImHilfezeitraum 200 200 211 = true ∧ einkommenImHilfezeitraum 211 200 211 = true ∧
+    einkommenImHilfezeitraum 199 200 211 = false ∧ einkommenImHilfezeitraum 212 200 211 = false := by
+  decide
+
+/-- Das Intervall ist eine Lesart von ‚zugerechnet werden kann‘: Einkommen des Monats 199, einen Monat vor dem Hilfezeitraum, ist im
+    Modell nicht zurechenbar, auch wenn die Behörde es dem Zeitraum zurechnen könnte (Satz 3 sagt ‚kann‘). Der Text lässt diese
+    Zurechnung offen; das Modell ist hier enger als der Wortlaut. -/
+theorem zurechenbar_lesart_enger :
+    einkommenImHilfezeitraum 199 200 211 = false ∧ voraussetzungenErfuellt true true false true = false := by
   decide
 
 /-- § 43 Abs 2 Satz 2: Die Erben haften höchstens bis zum Nachlasswert und höchstens bis zur Höhe der Kosten. -/
@@ -198,8 +265,11 @@ example : erbenhaftung 700000 200000 = 200000 := by decide
 
 /-- § 43 Abs 1: Alle drei Tatsachen müssen erfüllt sein. Beispiel: Ist der Erfolg der Hilfe gefährdet, scheidet
     der Ersatz aus, auch wenn das Einkommen hinreichend und zurechenbar war. -/
-example : voraussetzungenErfuellt true true true = true ∧
-    voraussetzungenErfuellt true true false = false := by
+example : voraussetzungenErfuellt true true true true = true ∧
+    voraussetzungenErfuellt true true true false = false := by
   decide
+
+/-- § 43 Abs 1 Satz 1: Wurde das Einkommen nicht nachträglich bekannt, entsteht kein Ersatz nach dieser Vorschrift. -/
+example : voraussetzungenErfuellt true false true true = false := by decide
 
 end AustrianLawLean.SbgSHG.Ersatz

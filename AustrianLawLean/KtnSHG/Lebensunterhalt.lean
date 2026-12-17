@@ -28,11 +28,14 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und bei
 
 ## Befunde
 
-* **Mehr Personen, mehr Geld (`haushalt_steigt`):** Die Summe sinkt nie, wenn eine erwachsene Person dazukommt (für jede
-  Personenzahl `n`, auch 0 und 1; im Modell steigt sie sogar streng: 70, 140, 185, 230 v. H.; für den Übergang von eins auf zwei
-  gilt die Lesart der Z 2). **Je Person weniger (`pro_kopf_sinkt`):** Nur für den
-  Übergang von zwei auf drei Erwachsene ist das nachgerechnet (185 v. H. auf drei, 140 v. H. auf zwei); eine allgemeine
-  Aussage über alle Personenzahlen ist nicht bewiesen.
+* **Mehr erwachsene Personen, nie weniger Prozent (`haushalt_steigt`):** Der Prozentsatz der Erwachsenen (`haushaltErwachsenPct`) sinkt nie,
+  wenn eine erwachsene Person dazukommt (für jede Personenzahl `n`, auch 0 und 1; er steigt sogar streng: 70, 140, 185, 230 v. H.; für
+  den Übergang von eins auf zwei gilt die Lesart der Z 2). Die Aussage gilt für diese Prozentsätze, nicht für die ganze Summe mit
+  minderjährigen Personen (`summe_steigt` zeigt die Summe bei gleichem Richtsatz). **Je Person weniger
+  (`pro_kopf_drei_gegen_zwei`):** Nur ein Zahlenbeispiel für den Übergang von zwei auf drei Erwachsene (185 v. H. auf drei, 140 v. H. auf
+  zwei); eine allgemeine Aussage über alle Personenzahlen ist nicht bewiesen.
+* **Die Werte der Stufen sind einzeln festgelegt (`prozent_werte`):** 0, 70, 140, 185 v. H. für null bis drei Erwachsene, 0, 12, 21, 27 v. H.
+  Zuschlag für null bis drei minderjährige Personen bei Alleinerziehenden.
 * **Der Wohnbedarf ist ein Viertel der Summe (`wohnbedarf_hoechstens_viertel`, `wohnbedarf_viertel`):** Die Summe nach Abs 2
   umfasst Lebensunterhalt und Wohnbedarf zusammen; der Wohnbedarf sind 25 v. H. davon (Abs 5), der Rest ist der Lebensunterhalt.
   Allgemein bewiesen ist: Im Modell ist der Wohnbedarf die abgerundete Viertelung (`4 * Wohnbedarf ≤ Summe < 4 * Wohnbedarf + 4`
@@ -54,7 +57,7 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12 K-SHG 2021 (Prozentsätze, Summe, Wohnbedarf) | `haushalt_steigt`, `pro_kopf_sinkt`, `beispiel_zwei_erwachsene_ein_kind`
+-- Modultabelle: § 12 K-SHG 2021 (Prozentsätze, Summe, Wohnbedarf) | `haushalt_steigt`, `prozent_werte`, `beispiel_zwei_erwachsene_ein_kind`
 
 namespace AustrianLawLean.KtnSHG.Lebensunterhalt
 
@@ -91,7 +94,7 @@ def summe (richtsatz pct : Nat) : Nat := richtsatz * pct / 100
 /-- § 12 Abs 5: Der Wohnbedarf ist 25 v. H. der Summe (in Cent). -/
 def wohnbedarf (summeCent : Nat) : Nat := summeCent * 25 / 100
 
-/-- Mehr erwachsene Personen im Haushalt: die Summe sinkt nie (schwach steigend, für jede Personenzahl). -/
+/-- Mehr erwachsene Personen im Haushalt: der Prozentsatz der Erwachsenen sinkt nie (schwach steigend, für jede Personenzahl `n`). -/
 theorem haushalt_steigt (n : Nat) : haushaltErwachsenPct n ≤ haushaltErwachsenPct (n + 1) := by
   match n with
   | 0 => decide
@@ -99,9 +102,22 @@ theorem haushalt_steigt (n : Nat) : haushaltErwachsenPct n ≤ haushaltErwachsen
   | 2 => decide
   | n + 3 => show 140 + 45 * (n + 1) ≤ 140 + 45 * (n + 1 + 1); omega
 
-/-- Je Person sinkt der Anteil: drei Erwachsene zusammen (185 v. H.) bleiben unter dem Dreifachen von zwei (je 70). -/
-theorem pro_kopf_sinkt : haushaltErwachsenPct 3 * 2 < haushaltErwachsenPct 2 * 3 := by
+/-- Zahlenbeispiel (kein Allsatz): Je Person sinkt der Anteil von zwei auf drei Erwachsene; drei Erwachsene zusammen (185 v. H.) bleiben
+    unter dem Anderthalbfachen von zwei (140 v. H.), das heißt je Person 61,7 gegen 70 v. H. -/
+theorem pro_kopf_drei_gegen_zwei : haushaltErwachsenPct 3 * 2 < haushaltErwachsenPct 2 * 3 := by
   decide
+
+/-- Die Stufenwerte: Erwachsene 0, 70, 140, 185 v. H. (null bis drei); Zuschlag für Alleinerziehende 0, 12, 21, 27 v. H. -/
+theorem prozent_werte :
+    haushaltErwachsenPct 0 = 0 ∧ haushaltErwachsenPct 1 = 70 ∧ haushaltErwachsenPct 2 = 140 ∧ haushaltErwachsenPct 3 = 185 ∧
+    alleinerziehendZuschlagPct 0 = 0 ∧ alleinerziehendZuschlagPct 1 = 12 ∧ alleinerziehendZuschlagPct 2 = 21 ∧
+    alleinerziehendZuschlagPct 3 = 27 := by
+  decide
+
+/-- Bei gleichem Richtsatz steigt die Summe in Cent nicht, wenn der Prozentsatz steigt (Monotonie von `summe` im Prozentsatz). -/
+theorem summe_steigt (r a b : Nat) (h : a ≤ b) : summe r a ≤ summe r b := by
+  unfold summe
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left r h)
 
 /-- Der Zuschlag für alleinerziehende Personen sinkt mit der Zahl der Kinder nie (schwach steigend). -/
 theorem zuschlag_steigt (k : Nat) :

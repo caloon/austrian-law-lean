@@ -46,12 +46,15 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
   Geschenknehmer (§ 33). `nochGeltendZuMachen` hat keinen Parameter für den Ersatzpflichtigen: das ist die Lesart des Modells aus dem
   Wortlaut „nach diesem Abschnitt“, kein bewiesener Unterschied zwischen den Gruppen. Die Frist endet nach drei Jahren ab dem Ablauf des
   Kalenderjahres der Hilfe, mit einer Grenze auf beiden Seiten.
-* **Grundbuch ohne Verjährung (`grundbuch_ohne_verjaehrung`):** Grundbücherlich sichergestellte Ansprüche unterliegen
-  nach § 35 Abs 2 nicht der Verjährung. Lesart: Abs 1 sagt, die Ansprüche ‚können nicht mehr geltend gemacht werden‘ (Präklusion), Abs 2
-  nimmt die gesicherten Ansprüche von der ‚Verjährung‘ aus; das Modell setzt beides gleich (`grundbuch ||`).
+* **Grundbuch: Abs 2 lässt die Ansprüche von der ‚Verjährung‘ aus, Abs 1 ordnet eine Präklusion an (`grundbuch_nach_frist_offen`,
+  `grundbuch_innerhalb_frist_ja`):** § 35 Abs 1 sagt, die Ansprüche ‚können nicht mehr geltend gemacht werden‘ (Präklusion), Abs 2
+  nimmt grundbücherlich sichergestellte Ansprüche von der ‚Verjährung‘ aus. Ob die Ausnahme auch die Frist des Abs 1 aufhebt, sagt der Text
+  nicht. Das Modell setzt beides nicht gleich: Ohne Sicherstellung ist die Frist nach drei Jahren abgelaufen (`nein`), mit
+  Sicherstellung nach Fristablauf ist das Ergebnis `offen` (`Wertung`); innerhalb der Frist gilt `ja`. Die beiden Lesarten
+  (Ausnahme gilt auch für Abs 1 / gilt nicht) gehen verschieden aus (`grundbuch_lesarten`).
 * **Geschenke im Fenster (`geschenk_grenze`):** Ein Geschenk binnen eines Jahres vor Beginn, während oder bis zu
   drei Jahre nach der Hilfe fällt in das Fenster des § 33 Abs 1 (monatsgenau gezählt; die zwei Randmonate sind `offen`,
-  `geschenkfenster_innen_aussen`). Ob daraus eine Ersatzpflicht
+  `geschenkfenster_innen_aussen`, `geschenk_grenze`). Ob daraus eine Ersatzpflicht
   folgt, hängt zusätzlich vom Ausschluss des § 33 Abs 1 Satz 2 (Vermögen nach § 7 Abs 2 Z 4 von der Verwertung
   ausgenommen) und vom Rechtsanspruch nach § 31 Abs 1 ab; beides ist nicht als Satz bewiesen.
 * **Geschenkwert als Obergrenze (`geschenkersatz_le`):** Der Geschenknehmer haftet höchstens bis zum Geschenkwert.
@@ -80,7 +83,7 @@ der Verwertung ausgenommen war (§ 33 Abs 1 Satz 2), ist eine Tatsache, deren In
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 31 bis 35 NÖ SAG (Ersatzpflichtige, Geschenknehmer, Dreijahresfrist) | `frist_drei_jahre_grenze`, `geschenk_grenze`, `grundbuch_ohne_verjaehrung`, `erbenhaftung_min`
+-- Modultabelle: §§ 31 bis 35 NÖ SAG (Ersatzpflichtige, Geschenknehmer, Dreijahresfrist) | `frist_drei_jahre_grenze`, `geschenk_grenze`, `grundbuch_nach_frist_offen`, `erbenhaftung_min`
 
 namespace AustrianLawLean.NOeSHAG.Ersatz
 
@@ -92,11 +95,15 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def dreijahresfristOffen (jahrHilfe jahrGeltend : Nat) : Bool :=
   decide (jahrGeltend ≤ jahrHilfe + 3)
 
-/-- § 35 Abs 1 und Abs 2: Kann der Ersatzanspruch noch geltend gemacht werden? Grundbücherlich gesicherte
-    Ansprüche unterliegen der Frist nicht. Die Frist gilt für alle Ersatzansprüche des Abschnitts, also auch
-    gegenüber den Erben (§ 32), dem Geschenknehmer (§ 33) und vertraglich Verpflichteten (§ 34). -/
-def nochGeltendZuMachen (grundbuch : Bool) (jahrHilfe jahrGeltend : Nat) : Bool :=
-  grundbuch || dreijahresfristOffen jahrHilfe jahrGeltend
+/-- § 35 Abs 1 und Abs 2: Kann der Ersatzanspruch noch geltend gemacht werden? Die Frist gilt für alle Ersatzansprüche des Abschnitts,
+    also auch gegenüber den Erben (§ 32), dem Geschenknehmer (§ 33) und vertraglich Verpflichteten (§ 34). Innerhalb der Frist `ja`.
+    Nach Fristablauf: ohne grundbücherliche Sicherstellung `nein`; mit Sicherstellung `offen`, denn Abs 2 nimmt die Ansprüche von der
+    ‚Verjährung‘ aus, Abs 1 ordnet aber eine Präklusion an („können nicht mehr geltend gemacht werden“). Ob Abs 2 auch Abs 1
+    aufhebt, entscheidet der Text nicht (`grundbuch_lesarten`). -/
+def nochGeltendZuMachen (grundbuch : Bool) (jahrHilfe jahrGeltend : Nat) : Wertung :=
+  if dreijahresfristOffen jahrHilfe jahrGeltend then .ja
+  else if grundbuch then .offen
+  else .nein
 
 /-- § 33 Abs 1: Fällt das Geschenk in das Fenster „innerhalb des letzten Jahres vor Beginn der Hilfeleistung, während oder drei
     Jahre nach der Hilfeleistung“? Monate sind fortlaufende Nummern: `beginn` ist der erste, `ende` der letzte Monat der Hilfe,
@@ -127,20 +134,28 @@ def ersatzgrund (rechtsanspruch schwangerschaft z1 z2 z3 erwerbstaetig : Bool) :
 
 /-- § 35 Abs 1: Dreijahresfrist, Grenze beidseitig. Hilfe 2020: im Jahr 2023 noch rechtzeitig, im Jahr 2024 nicht. -/
 theorem frist_drei_jahre_grenze :
-    nochGeltendZuMachen false 2020 2023 = true ∧
-    nochGeltendZuMachen false 2020 2024 = false := by
+    nochGeltendZuMachen false 2020 2023 = .ja ∧
+    nochGeltendZuMachen false 2020 2024 = .nein := by
   decide
 
-/-- § 35 Abs 2: Grundbücherlich gesicherte Ansprüche unterliegen keiner Frist. Beispiel: Hilfe 2010, Geltend-
-    machung 2030. -/
-theorem grundbuch_ohne_verjaehrung (j k : Nat) : nochGeltendZuMachen true j k = true := by
-  simp [nochGeltendZuMachen]
+/-- § 35 Abs 1 und 2: Innerhalb der drei Jahre ist der Anspruch geltend zu machen (`ja`), mit oder ohne Sicherstellung im Grundbuch. -/
+theorem grundbuch_innerhalb_frist_ja (g : Bool) (j k : Nat) (h : k ≤ j + 3) : nochGeltendZuMachen g j k = .ja := by
+  simp [nochGeltendZuMachen, dreijahresfristOffen, h]
 
-example : nochGeltendZuMachen true 2010 2030 = true := by decide
+/-- § 35 Abs 2: Ist die Frist abgelaufen und der Anspruch grundbücherlich gesichert, ist das Ergebnis `offen` (nicht ‚immer geltend zu
+    machen‘, nicht ‚präkludiert‘), für jede Fristüberschreitung. -/
+theorem grundbuch_nach_frist_offen (j k : Nat) (h : j + 3 < k) : nochGeltendZuMachen true j k = .offen := by
+  simp [nochGeltendZuMachen, dreijahresfristOffen, Nat.not_le.mpr h]
+
+/-- Beispiel zu `grundbuch_nach_frist_offen`: Hilfe 2010, Geltendmachung 2030, mit Sicherstellung `offen`, ohne `nein`. -/
+theorem grundbuch_lesarten :
+    nochGeltendZuMachen true 2010 2030 = .offen ∧ nochGeltendZuMachen false 2010 2030 = .nein := by
+  decide
 
 /-- § 33 Abs 1: Fenster von zwölf Monaten vor dem Beginn bis 36 Monate nach dem Ende der Hilfe. Beispiel:
-    Hilfe von Monat 100 bis 110. Monat 88 (zwölf Monate vor dem Beginn) liegt noch im Fenster, Monat 87 nicht;
-    Monat 146 (36 Monate nach dem Ende) liegt noch im Fenster, Monat 147 nicht. -/
+    Hilfe von Monat 100 bis 110. Monat 89 liegt im Fenster, Monat 88 (zwölf Monate vor dem Beginn) ist ein Randmonat und `offen`,
+    Monat 87 liegt außerhalb; Monat 145 liegt im Fenster, Monat 146 (36 Monate nach dem Ende) ist ein Randmonat und `offen`,
+    Monat 147 liegt außerhalb. -/
 theorem geschenk_grenze :
     imGeschenkfenster 100 110 89 = .ja ∧ imGeschenkfenster 100 110 88 = .offen ∧ imGeschenkfenster 100 110 87 = .nein ∧
     imGeschenkfenster 100 110 145 = .ja ∧ imGeschenkfenster 100 110 146 = .offen ∧ imGeschenkfenster 100 110 147 = .nein := by

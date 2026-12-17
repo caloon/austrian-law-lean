@@ -325,3 +325,83 @@ gelesen und diese Punkte selbst behoben:
 Offen gelassen (Klasse 3, unverändert): die `Bool`-Felder für Wertungen in `KtnWBFG.Foerderungswerber.Person` (als entschieden eingegeben,
 im Docstring von `ausgang` ausgewiesen), die Sammelwertung `beguenstigt` in TirWFG und die fehlende `Verfeinerbar`-Instanz für
 `OoeSHG.Anspruch.Form`.
+
+## Review und Fix (18. 12. 2026)
+
+Anlass: Review des PR #1163 (`reviews/2026-12-17-pr1163-review.md`, 31 Befunde: Klasse 1 keine, Klasse 2 zehn, Klasse 3 zehn, Klasse 4 elf;
+Urteil „nach Fix mergen“). Alle Befunde der Klassen 2 bis 4 sind in einem Review-Commit behoben. Gebaut mit `tools/begrenzt.sh lake build`
+(alle 15 berührten Module und Fragen, ohne Warnung), kein Gate, kein Vollbau.
+
+### Kärntner Verordnung zur Indexanpassung (Befund 1)
+
+RIS-Abfrage vom 18. 12. 2026 (Landesrecht Kärnten, konsolidiert): Es gibt genau eine Verordnung nach § 5 Z 22 K-WBFG 2017, die
+**Kärntner Wohnbauförderungsverordnung 2025** (LGBl. Nr. 77/2025, `LKT40020750`, Gesetzesnummer 20001007, in Kraft seit 11. 12. 2025):
+53 000 Euro (eine Person), 82 000 Euro (zwei), je weitere Person 8 000 Euro. Eingebaut als `verordnung2025`/`geltend`
+(`KtnWBFG.Foerderungswerber.Grenzen`), die Grundbeträge des Gesetzes bleiben als `grundbetraege` zum Vergleich (`grenzen_unterscheiden_sich`).
+Zahlen in Beispielen, Fragen (`frage_ktn_kuerzung`: 100 000 Euro bei vier Personen jetzt Kürzung um 25 %, mit den Grundbeträgen 50 %) und
+`site/befunde.md` nachgezogen. Neuer Stand-Eintrag `stand/Kaerntner-Wohnbaufoerderungsverordnung-2025-20001007.json` (ohne Hash: das
+Werkzeug findet für den einzigen Paragraphen „§ 0“ keinen Normtext). Offen: Eine spätere Verordnung wäre eine weitere `Grenzen`-Eingabe; ob die
+Verordnung 2025 für Ansuchen vor dem 11. 12. 2025 gilt, ist nicht entschieden.
+
+### Klasse 2
+
+| Befund | Behebung |
+|---|---|
+| 1 Ktn VPI | siehe oben |
+| 2 Tir § 7 Wohnhaus | `Vorhaben.wohnhaus`; Eigenmittel für Wohnhaus und Wohnheim-Ersterwerb `offen` (`eigenmittel_offene_faelle`); Satz und Befundtitel auf „im Modell“ (`eigenmittel_ja_im_modell`) |
+| 3 Tir § 18 Abs 1 | Begünstigung nur für die selbst genutzte Wohnung (`Fall.selbstGenutzt`), sonst `offen` (`beguenstigung_nur_selbstgenutzt`); `beguenstigt` ist `Wertung` aus `absichtEigenbedarf` und `einkommenFinanzierbar` (`beguenstigung_beide_noetig`) |
+| 4 Tir Wohnheim | Lesart nicht mehr feststehend (siehe 2) |
+| 5 Sbg SHG § 45 | außerhalb § 17 `Fristlage.offen`; enge und weite Lesart nebeneinander (`geltendmachungsfristEng`/`Weit`, `lesarten_ausserhalb_heim`, `weite_lesart_grenze`) |
+| 6 NÖ § 35 Abs 2 | `nochGeltendZuMachen` gibt `Wertung`; Grundbuchfall nach den drei Jahren `offen` (`grundbuch_nach_frist_offen`, `grundbuch_lesarten`) |
+| 7 TMSG/KtnSHG `.fremd` | `.gleichstellbar` entfällt, `.fremd` sind alle Fremden; „fünf Jahre“ als 60 volle Monate, sonst entscheidet die Sammelwertung `zwingendGeboten` (`fremd_nach_60_monaten`, `zwingend_geboten_sammelwertung`); `frage_tirol_fuenf_jahre`: 59 Monate `offen`, mit `zwingendGeboten := nein` → `nein` |
+| 8 TMSG `zuweisung` | `Zuweisungslage.mietverhaeltnis` getrennt von den Monaten (kein Mietverhältnis `ja`, ab drei Monaten `nein`, sonst Wertung) |
+| 9 TMSG Abs 3a | im Kopf zitiert und unter „Nicht modelliert“; `kautionObergrenze` → `kautionRegelgrenze` |
+| 10 Ktn lit a–c | `Wertung` statt `Bool`; `Ausgang.offen` mit `Verfeinerbar`-Instanz; feststehend schlägt offen (`persoenliche_wertungen`, `ausgang_monoton_wertung`) |
+
+### Klasse 3
+
+* **11 Mutationsüberlebende:** Tests ergänzt (KtnSHG: `staatsbuerger_ohne_wartefrist`, `ausschluss_je_grund`, `gleichstellung_vor_frist`,
+  `ausnahme_nur_rechtmaessig`; OoeSHG `personenkreis_je_status`; SbgWFG `abs3_je_voraussetzung`, `ausschluss_je_grund`, `ergebnis_je_wertung`;
+  TMSG `sperre_grenzen`, `zustimmung_macht_zulaessig`, `einmal_grenze`; VbgWBFG `eigentum_braucht_bedarf`, `erneuerung_abs2`; TirWFG; KtnSHG/Lebensunterhalt
+  `prozent_werte`, `summe_steigt`). In SbgWFG ist das Vorab-Nein für Übergabe und Abs 3 entfallen, weil die Kette `Wertung.und` es schon leistet (redundant, daher kein Killer möglich).
+* **Sbg WFG:** Übergabe, Abs 3 (36. Monat `offen`), Mindestfremdmittel und Erstnutzung als Wertungen/Tatsachen aufgenommen.
+* **17 OoeSHG `fuenf_jahre_nur_18_19`:** jetzt Allsatz (Aufenthaltsmonate wirken nicht auf die Form); die weite Lesart steht nur zum Vergleich („sachlich unplausibel“), „Wortlaut lässt offen“ → „Satzbau erlaubt zwei Lesarten“.
+* **18 TMSG `sperreMonate`:** `sperreEnde`/`gesperrt` mit Satz `sperre_grenzen`.
+* **19 LVwG-Verweis:** Kopf sagt, dass nur der Verfahrensgang gelesen wurde und die Entscheidung eine frühere Fassung betrifft.
+* **20 Fragen:** Annahmen ergänzt (Kärntner Haushaltssumme).
+
+### Klasse 4
+
+21 `geschenk_grenze` (88/146 sind Randmonate, `offen`), 22 „lit a bis f“, 23 „dauerhaft“, 24 `pro_kopf_sinkt` → `pro_kopf_drei_gegen_zwei`
+(Zahlenbeispiel) mit Allsätzen, 25 s. 17, 26 Docstring `frist_frueher_nie_spaeter`, 27 Bgld: Docstrings sagen, dass `erbe_grundbuch_unerheblich` nur
+die Definition entfaltet, und `erbenhaftung_groesste` ergänzt `erbenhaftung_min`, 28 `_art`/`ausgang_art_unerheblich` entfernt und `haushalt_null_wie_eins`, 29 TMSG:
+Text zu subsidiär Schutzberechtigten und 60 Monate, 30 Vbg § 3 Abs 2 lit a Z 4 und 5 unter „Nicht modelliert“, 31 drei Zeilen in
+`site/befunde.md` mit allen Vorbehalten (Grundbuch-Ausnahme `offen`, „unbeschadet zwingender Verpflichtungen“, Verordnung 2025, „im Durchschnitt der Gesamtanlage“).
+
+### Mutation der geänderten Module (`tools/mutiere.py -j 2`, Berichte in `/home/hsy/scratch/mut/p1163-fix/`)
+
+| Modul | gültig | getötet | überlebt |
+|---|---|---|---|
+| BgldSHG/Ersatz | 29 | 29 | 0 |
+| KtnSHG/Anspruch | 30 | 30 | 0 |
+| KtnSHG/Lebensunterhalt | 48 | 48 | 0 |
+| KtnWBFG | 99 | 98 | 1 |
+| NOeSHAG/Ersatz | 39 | 39 | 0 |
+| OoeSHG/Anspruch | 45 | 45 | 0 |
+| SbgSHG/Ersatz | 35 | 35 | 0 |
+| SbgWFG | 77 | 76 | 1 |
+| TMSG/Anspruch | 19 | 19 | 0 |
+| TMSG/Leistungen | 51 | 51 | 0 |
+| TirWFG | 32 | 31 | 1 |
+| VbgWBFG | 39 | 39 | 0 |
+
+(vorher 493 gültig, 65 überlebend.) Die drei Überlebenden sind gleichwertig: Vertauschen der Argumente einer `Wertung.und` (kommutativ) in
+`KtnWBFG.persoenlicheWertung`, `SbgWFG.ergebnis` und `TirWFG.beguenstigt`. Ohne brechenden Mutanten bleiben `erbe_grundbuch_unerheblich`
+(Entfaltung, ausgewiesen), `ausgang_monoton_wertung` (allgemein über `ausgangMit`) und `flaeche_monoton` (allgemeine Monotonie, vorher schon so).
+
+### Prüfungen
+
+`lake build` der 15 Module ohne Meldung; `tools/hinweise.py` 0 Fehler (kein Hinweis in den berührten Modulen); `tools/zitate.py` OK
+(das Verordnungszitat mit „[…]“ vor „Jahreseinkommen“, weil der RIS-Text dort „höchstzulassiges“ liefert); `tools/stand_daten.py pruefen` OK (730 Dateien);
+`tools/stellen.py --streng` 0 Fehler; `tools/module_erzeugen.py --pruefen` OK; `verify/test_gesetze.py` OK; `verify/check_sources.sh` OK.
+Das Gate lief nicht.

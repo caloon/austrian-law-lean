@@ -57,20 +57,26 @@ Baurecht von 50 Jahren nach § 17 Abs 1 im Einzelfall anders gesehen werden, ist
 
 * **Ein Förderungskredit braucht Grund oder ein langes Baurecht** (`kredit_ohne_grund_nein`): § 17 Abs 1 verlangt Eigentum oder
   ein Baurecht von mindestens 50 Jahren. Ein kürzeres Baurecht ist ein feststehender Mangel (`nein`), keine Wertung.
-* **Eigenmittel werden nur bei Errichtung oder Ersterwerb in verdichteter Bauweise und beim Wohnheim verlangt**
-  (`eigenmittel_pflicht`, `eigenmittel_nur_bei_verdichtet_oder_wohnheim`): Bei Eigenheim, Mietwohnbau und Leasing entfällt das
-  Erfordernis (§ 7 Satz 2). Ohne Eigenmittel ist die Förderung dort `nein`; bei Sanierung wird die Pflicht im Modell nicht geprüft.
+* **Eigenmittel: § 7 Satz 1 verlangt sie bei verdichteter Bauweise und bei der Errichtung eines Wohnheimes, Satz 2 nimmt Eigenheime,
+  Mietwohnbau und Leasing aus** (`eigenmittel_pflicht`, `eigenmittel_entfaellt`, `eigenmittel_ja_im_modell`): Das Modell gibt
+  `eigenmittelNoetig = ja` nur für die Wohnung in verdichteter Bauweise und die Errichtung eines Wohnheimes, jeweils ohne Leasing; für
+  Eigenheim, Mietwohnbau und Leasing `nein`. Zwei Fälle lässt der Text offen und das Modell auch: das ‚Wohnhaus‘ (nicht Eigenheim, nicht
+  verdichtet; ob ‚in verdichteter Bauweise‘ nur die Wohnungen oder auch die Wohnhäuser betrifft) und der Ersterwerb eines Wohnheimes (Satz 1
+  nennt nur die Errichtung); dort ist das Ergebnis `offen` (`eigenmittel_offene_faelle`), und fehlende Eigenmittel ergeben nicht `nein`,
+  sondern `offen`. Bei der Sanierung wird die Pflicht im Modell nicht geprüft.
 * **Natürliche Personen brauchen die Staatsbürgerschaft oder eine Gleichstellung nach § 17a** (`ohne_staatsbuerger_nein`):
   Bei Förderungskrediten für natürliche Personen ist das bei Eigenheimen, Wohnungen und Wohnheimen (Z 1 bis 3) und der Sanierung
   ein feststehender Ausschluss, weil § 17 Abs 2 lit a sie den österreichischen Staatsbürgern vorbehält (Wortlaut oben). Für den
   Mietwohnbau natürlicher Personen ist das eine Lesart (Z 4 ‚förderbare Vorhaben im Sinn des dritten Abschnittes‘ wurde nicht
   geprüft). Die Gleichstellung ist als Tatsache eingegeben, nicht aus § 17a ausgerechnet.
-* **Die Begünstigung gilt nur für natürliche Personen** (`sonstiger_beguenstigung_unerheblich`): § 18 Abs 1 verlangt sie für
-  ‚natürliche Personen‘; für sonstige Werber ist sie unerheblich und das Ergebnis hängt nicht an der Wertung. Ohne feststehenden
-  Ausschluss ist es für sie `offen`, weil das Modell die Zuordnung der Vorhaben nach § 17 Abs 2 lit b bis h nicht kennt.
-* **Begünstigung ist eine Richtlinienfrage** (`beguenstigung_offen_bleibt`): Die Einkommensgrenze steht nicht im Gesetz, sondern in
-  den Richtlinien nach § 35. Das Modell fragt sie als Wertung ab. Ist sie `offen`, bleibt das Ergebnis `offen`, auch wenn alle
-  anderen Voraussetzungen erfüllt sind.
+* **Die Begünstigung gilt nur für natürliche Personen und nur für die von ihnen selbst zu benützende Wohnung**
+  (`sonstiger_beguenstigung_unerheblich`, `beguenstigung_nur_selbstgenutzt`): § 18 Abs 1 verlangt sie für ‚natürliche Personen‘
+  und ‚die von ihnen selbst zu benützende Wohnung‘; für sonstige Werber und für eine natürliche Person, die nicht selbst nutzt (etwa
+  Mietwohnbau), ist sie unerheblich und das Ergebnis hängt nicht an der Wertung. Ohne feststehenden Ausschluss ist es dort `offen`, weil das
+  Modell die Zuordnung der Vorhaben nach § 17 Abs 2 lit b bis h und Z 4 nicht kennt.
+* **Begünstigung ist eine Richtlinienfrage** (`beguenstigung_offen_bleibt`, `beguenstigung_beide_noetig`): Die Einkommensgrenze steht nicht im
+  Gesetz, sondern in den Richtlinien nach § 35. Das Modell fragt die zwei Merkmale von § 18 Abs 2 getrennt ab (lit a Absicht, lit b Einkommen
+  und Finanzierbarkeit). Ist eines `offen` (und keines `nein`), bleibt das Ergebnis `offen`; ist eines `nein`, ist es `nein`.
 
 ## Nicht modelliert
 
@@ -84,20 +90,23 @@ Baurecht von 50 Jahren nach § 17 Abs 1 im Einzelfall anders gesehen werden, ist
 * § 17 Abs 2 lit b bis h (Gemeinden, Bauvereinigungen, Körperschaften): Das Modell kennt nur natürliche Personen und
   sonstige Werber (`sonstige`), keine Unterscheidung nach lit b bis h.
 * Volljährigkeit und Entscheidungsfähigkeit der Person (§ 17 Abs 2 lit a, Ausnahme nach Abs 6): nicht modelliert, auch nicht als Feld.
-* `beguenstigt` fasst § 18 Abs 2 lit a (Absicht der Eigennutzung) und lit b (Einkommen und Finanzierbarkeit) in einer Wertung zusammen
-  (Sammelwertung, Vereinfachung).
+* Die Finanzierbarkeit nach § 18 Abs 2 lit b steht mit dem Einkommen in einer Wertung (`einkommenFinanzierbar`); sie ist eine Wertung je
+  Satzteil, nicht je Begriff.
 * Zuschüsse und Beihilfen (§ 17 Abs 3 und 4): `ergebnis` und `feststehendAusgeschlossen` gelten nur für den Förderungskredit
   (auch bei `istErrichtungOderErsterwerb = false`, dort gilt weiter § 17 Abs 2 lit a Z 2 für Sanierungskredite).
 * § 17 Abs 4 (Beihilfen: Staatsbürger oder fünf Jahre Hauptwohnsitz in Tirol): nicht modelliert.
-* Ersterwerb eines Wohnheimes: § 7 Satz 1 nennt nur die Errichtung eines Wohnheimes; das Modell kennt für Wohnheime nur
-  die Errichtung (`istErrichtungOderErsterwerb` gilt dort als Errichtung).
+* Der Wohnheim-Ersterwerb ist nicht entschieden (`eigenmittelNoetig` ist dort `offen`), nicht `nein` und nicht `ja`; ebenso das ‚Wohnhaus‘
+  (siehe Befunde).
 
 ## Lesarten
 
 * **Lesart: `eigenheim` und `verdichteteWohnung` schließen sich aus.** § 17 Abs 2 lit d Z 1 kennt ‚Eigenheime in verdichteter Bauweise‘,
   § 7 Satz 1 nennt Wohnungen in verdichteter Bauweise, Satz 2 nimmt Eigenheime aus. Das Modell ordnet ein Eigenheim in verdichteter
-  Bauweise unter `eigenheim` ein (keine Eigenmittel, `eigenmittel_pflicht`); ob § 7 das trägt, lässt der Wortlaut offen. Der Wohnheim-
-  Ersterwerb gilt im Modell als Errichtung (Eigenmittel nötig); der Text nennt nur die Errichtung.
+  Bauweise unter `eigenheim` ein (keine Eigenmittel, `eigenmittel_pflicht`); ob § 7 das trägt, lässt der Wortlaut offen.
+* **Lesart: Ein Wohnhaus, das weder Eigenheim noch Wohnung in verdichteter Bauweise ist (`wohnhaus`), ist offen.** § 7 Satz 1 lautet
+  „Wohnhäusern und von Wohnungen in verdichteter Bauweise“; die Wiederholung von „von“ spricht dafür, dass ‚in verdichteter Bauweise‘ nur die
+  Wohnungen betrifft (dann brauchen alle Wohnhäuser Eigenmittel), der Text schließt die andere Lesart (nur verdichtete Wohnhäuser) nicht aus.
+  Das Modell entscheidet das nicht.
 
 * **Lesart: Die Gleichstellung ist als Tatsache angenommen.** Ob eine Person nach § 17a gleichgestellt ist, muss im
   Einzelfall geprüft werden. Das Modell nimmt das Ergebnis als gegeben.
@@ -128,43 +137,57 @@ inductive Vorhaben where
   | verdichteteWohnung
   /-- Mietwohnbau: § 7 Satz 2 befreit von Eigenmitteln. -/
   | mietwohnbau
-  /-- Errichtung eines Wohnheimes: § 7 Satz 1, Eigenmittel nötig. -/
+  /-- Wohnhaus, das weder Eigenheim noch Wohnung in verdichteter Bauweise ist: ob § 7 Satz 1 hier Eigenmittel verlangt, ist eine offene
+      Lesart (siehe Kopf, Lesarten). -/
+  | wohnhaus
+  /-- Wohnheim: bei der Errichtung verlangt § 7 Satz 1 Eigenmittel; der Ersterwerb eines Wohnheimes steht nicht im Text und ist offen. -/
   | wohnheim
   deriving DecidableEq, Repr
 
 /-- Ein Förderfall. Alle Tatsachen sind Pflichtfelder ohne Voreinstellung.
-    `istErrichtungOderErsterwerb` unterscheidet von der Sanierung, für die § 7 nicht gilt. `beguenstigt` ist eine
-    Wertung, weil die Einkommensgrenze in den Richtlinien nach § 35 steht und das Modell sie nicht kennt. -/
+    `istErrichtungOderErsterwerb` unterscheidet von der Sanierung, für die § 7 nicht gilt; `ersterwerb` unterscheidet dort den Ersterwerb von
+    der Errichtung. `absichtEigenbedarf` und `einkommenFinanzierbar` sind Wertungen, weil die Einkommensgrenze in den Richtlinien nach § 35
+    steht und das Modell sie nicht kennt. -/
 structure Fall where
   werber : Werber
   vorhaben : Vorhaben
   istErrichtungOderErsterwerb : Bool
+  /-- Nur maßgebend bei `istErrichtungOderErsterwerb`: Es handelt sich um den Ersterwerb (nicht die Errichtung). -/
+  ersterwerb : Bool
+  /-- § 18 Abs 1: Die Wohnung wird von der natürlichen Person selbst benützt (Tatsache). -/
+  selbstGenutzt : Bool
   baugrundEigentum : Bool
   baurechtJahre : Nat
   staatsbuergerOderGleichgestellt : Bool
   eigenmittelAufgebracht : Bool
   leasing : Bool
-  /-- § 18 Abs 2 Buchst a und b: Die Begünstigung, soweit sie von den Richtlinien nach § 35 abhängt. -/
-  beguenstigt : Wertung
+  /-- § 18 Abs 2 lit a: Absicht, ausschließlich die für den Eigenbedarf bestimmte geförderte Wohnung zur Befriedigung des regelmäßigen
+      Wohnbedürfnisses zu verwenden. Wertung. -/
+  absichtEigenbedarf : Wertung
+  /-- § 18 Abs 2 lit b: Einkommen innerhalb der Richtlinien nach § 35 und Finanzierbarkeit der Wohnung. Wertung (Richtlinienfrage). -/
+  einkommenFinanzierbar : Wertung
   deriving Repr
 
 /-- § 17 Abs 1: Eigentum am Baugrundstück oder Baurecht von mindestens 50 Jahren. -/
 def grundstueckOk (f : Fall) : Bool :=
   f.baugrundEigentum || decide (50 ≤ f.baurechtJahre)
 
-/-- § 7 Satz 1 und 2: Eigenmittel werden verlangt, wenn Errichtung oder Ersterwerb geht und das Vorhaben weder Eigenheim noch
-    Mietwohnbau ist und nicht geleast wird. -/
-def eigenmittelNoetig (f : Fall) : Bool :=
-  f.istErrichtungOderErsterwerb && !f.leasing &&
+/-- § 7 Satz 1 und 2: Werden Eigenmittel verlangt? `nein` bei Sanierung, bei Leasing und für Eigenheim und Mietwohnbau (Satz 2). `ja` für die
+    Errichtung oder den Ersterwerb einer Wohnung in verdichteter Bauweise und für die Errichtung eines Wohnheimes. `offen` für das Wohnhaus
+    (nicht Eigenheim, nicht verdichtet) und für den Ersterwerb eines Wohnheimes: Der Text lässt beides offen (siehe Kopf, Lesarten). -/
+def eigenmittelNoetig (f : Fall) : Wertung :=
+  if !f.istErrichtungOderErsterwerb || f.leasing then .nein
+  else
     match f.vorhaben with
-    | .verdichteteWohnung => true
-    | .wohnheim => true
-    | .eigenheim => false
-    | .mietwohnbau => false
+    | .verdichteteWohnung => .ja
+    | .eigenheim => .nein
+    | .mietwohnbau => .nein
+    | .wohnhaus => .offen
+    | .wohnheim => if f.ersterwerb then .offen else .ja
 
-/-- § 7: Fehlen nötige Eigenmittel, ist die Förderung ausgeschlossen. -/
-def eigenmittelFehlt (f : Fall) : Bool :=
-  eigenmittelNoetig f && !f.eigenmittelAufgebracht
+/-- § 7: Fehlen nötige Eigenmittel, ist die Förderung ausgeschlossen (`ja`); bei offener Pflicht und fehlenden Eigenmitteln ist das `offen`. -/
+def eigenmittelFehlt (f : Fall) : Wertung :=
+  if f.eigenmittelAufgebracht then .nein else eigenmittelNoetig f
 
 /-- § 17 Abs 2 lit a: Für einen Förderungskredit an natürliche Personen (Eigenheime und Wohnungen) braucht es die
     Staatsbürgerschaft oder eine Gleichstellung nach § 17a. -/
@@ -175,35 +198,38 @@ def staatsbuergerFehlt (f : Fall) : Bool :=
 
 /-- Feststehende Ausschlüsse für den Förderungskredit (§ 17 Abs 1, § 17 Abs 2 lit a, § 7). Sie gehen jeder Wertung vor. -/
 def feststehendAusgeschlossen (f : Fall) : Bool :=
-  !grundstueckOk f || staatsbuergerFehlt f || eigenmittelFehlt f
+  !grundstueckOk f || staatsbuergerFehlt f || eigenmittelFehlt f == .ja
+
+/-- § 18 Abs 2: Begünstigt ist, wer die Absicht (lit a) hat und dessen Einkommen und Finanzierbarkeit (lit b) stimmen. -/
+def beguenstigt (f : Fall) : Wertung :=
+  Wertung.und f.absichtEigenbedarf f.einkommenFinanzierbar
 
 /-- Ergebnis für die Förderung nach den hier modellierten Voraussetzungen. Feststehende Ausschlüsse ergeben `nein`, bevor die
     Begünstigung (eine Richtlinienfrage) zählt (`feststehend schlägt offen`). Erfüllt der Fall alle modellierten Voraussetzungen
     und ist die Begünstigung `ja`, ist das Ergebnis `ja`. Die übrigen Voraussetzungen des § 6 und die Richtlinien sind nicht
     geprüft, ein `ja` heißt also nur, dass die hier modellierten Mindestvoraussetzungen erfüllt sind. **Annahmen:** Volljährigkeit und
     Entscheidungsfähigkeit (§ 17 Abs 2 lit a, Abs 6) und die Verpflichtung zur Aufgabe der bisherigen Wohnung (§ 18 Abs 3) gelten als
-    gegeben. Die Begünstigung nach § 18 Abs 1 gilt nur für natürliche Personen; bei sonstigen Werbern ist sie unerheblich. Für sonstige
-    Werber ist das Ergebnis ohne feststehenden Ausschluss `offen`, weil § 17 Abs 2 lit b bis h jedem von ihnen nur bestimmte Vorhaben
-    erlaubt und das Modell diese Zuordnung nicht kennt (nicht modelliert heißt nicht `ja`). Nur für den Förderungskredit (§ 17 Abs 2),
-    nicht für Beihilfen und Zuschüsse. -/
+    gegeben. Die Begünstigung nach § 18 Abs 1 gilt nur für natürliche Personen und nur für die von ihnen selbst zu benützende Wohnung
+    (`selbstGenutzt`); sonst ist sie unerheblich. Für sonstige Werber und für natürliche Personen, die nicht selbst nutzen, ist das Ergebnis
+    ohne feststehenden Ausschluss `offen`, weil § 17 Abs 2 lit b bis h und Z 4 jedem von ihnen nur bestimmte Vorhaben erlauben und das Modell
+    diese Zuordnung nicht kennt (nicht modelliert heißt nicht `ja`). Sind Eigenmittel nach § 7 offen verlangt und fehlen, ist das Ergebnis
+    höchstens `offen`. Nur für den Förderungskredit (§ 17 Abs 2), nicht für Beihilfen und Zuschüsse. -/
 def ergebnis (f : Fall) : Wertung :=
   if feststehendAusgeschlossen f then .nein
   else
-    match f.werber with
-    | .sonstiger => .offen
-    | .natuerlichePerson =>
-      match f.beguenstigt with
-      | .ja => .ja
-      | .nein => .nein
-      | .offen => .offen
+    Wertung.und
+      (match f.werber with
+        | .sonstiger => .offen
+        | .natuerlichePerson => if f.selbstGenutzt then beguenstigt f else .offen)
+      (Wertung.nicht (eigenmittelFehlt f))
 
 /-! ## Beispiele (Nicht-Leerheit, beide Seiten der Grenzen) -/
 
 /-- Eine natürliche Person baut ein Eigenheim auf eigenem Grund, österreichische Staatsbürgerin, nach den Richtlinien begünstigt. -/
 def beispielEigenheim : Fall :=
-  { werber := .natuerlichePerson, vorhaben := .eigenheim, istErrichtungOderErsterwerb := true,
-    baugrundEigentum := true, baurechtJahre := 0, staatsbuergerOderGleichgestellt := true,
-    eigenmittelAufgebracht := false, leasing := false, beguenstigt := .ja }
+  { werber := .natuerlichePerson, vorhaben := .eigenheim, istErrichtungOderErsterwerb := true, ersterwerb := false,
+    selbstGenutzt := true, baugrundEigentum := true, baurechtJahre := 0, staatsbuergerOderGleichgestellt := true,
+    eigenmittelAufgebracht := false, leasing := false, absichtEigenbedarf := .ja, einkommenFinanzierbar := .ja }
 
 /-- Eine Wohnung in verdichteter Bauweise ohne Eigenmittel: § 7 verlangt sie, das Vorhaben scheitert. -/
 def beispielVerdichtetOhneEigenmittel : Fall :=
@@ -237,18 +263,22 @@ def beispielSanierung : Fall :=
 
 /-- Gemeinde als Werber mit offener Begünstigung: § 18 Abs 1 gilt nur für natürliche Personen. -/
 def beispielSonstigerOffen : Fall :=
-  { beispielEigenheim with werber := .sonstiger, beguenstigt := .offen }
+  { beispielEigenheim with werber := .sonstiger, einkommenFinanzierbar := .offen }
 
 /-- Begünstigung offen (Richtlinienfrage), alle anderen Voraussetzungen erfüllt. -/
 def beispielBeguenstigungOffen : Fall :=
-  { beispielEigenheim with beguenstigt := .offen }
+  { beispielEigenheim with einkommenFinanzierbar := .offen }
+
+/-- Begünstigung verneint (Einkommen über den Richtlinien), alle anderen Voraussetzungen erfüllt. -/
+def beispielBeguenstigtNein : Fall :=
+  { beispielEigenheim with einkommenFinanzierbar := .nein }
 
 /-! ## Sätze -/
 
-/-- Nicht-Leerheit der Ausgänge: `ja`, `nein` und `offen` kommen je vor. -/
+/-- Nicht-Leerheit der Ausgänge: `ja`, `nein` und `offen` kommen je vor; eine verneinte Begünstigung ergibt `nein`. -/
 theorem beispiele_erreichen_alle_ausgaenge :
     ergebnis beispielEigenheim = .ja ∧ ergebnis beispielOhneStaatsbuerger = .nein ∧
-      ergebnis beispielBeguenstigungOffen = .offen := by
+      ergebnis beispielBeguenstigungOffen = .offen ∧ ergebnis beispielBeguenstigtNein = .nein := by
   decide
 
 /-- § 17 Abs 1: Ohne Eigentum und mit einem Baurecht von weniger als 50 Jahren gibt es keinen Förderungskredit, egal wie die
@@ -265,11 +295,27 @@ theorem kredit_ohne_grund_nein (f : Fall) (h1 : f.baugrundEigentum = false) (h2 
 theorem baurecht_grenze : grundstueckOk beispielBaurecht50 = true ∧ grundstueckOk beispielBaurecht49 = false := by
   decide
 
-/-- § 7: Eigenmittel werden bei verdichteter Wohnung verlangt, bei Eigenheim und Mietwohnbau nicht. -/
+/-- § 7: Eigenmittel werden bei verdichteter Wohnung verlangt (`ja`), bei Eigenheim und Mietwohnbau nicht (`nein`). -/
 theorem eigenmittel_pflicht :
-    eigenmittelNoetig beispielVerdichtetOhneEigenmittel = true ∧
-      eigenmittelNoetig beispielEigenheim = false ∧
-      eigenmittelNoetig beispielMietwohnbauOhneEigenmittel = false := by
+    eigenmittelNoetig beispielVerdichtetOhneEigenmittel = .ja ∧
+      eigenmittelNoetig beispielEigenheim = .nein ∧
+      eigenmittelNoetig beispielMietwohnbauOhneEigenmittel = .nein := by
+  decide
+
+/-- § 7 Satz 2: Bei Eigenheimen, im Mietwohnbau und bei Leasing entfällt das Erfordernis, für jeden Fall. -/
+theorem eigenmittel_entfaellt (f : Fall) (h : f.vorhaben = .eigenheim ∨ f.vorhaben = .mietwohnbau ∨ f.leasing = true) :
+    eigenmittelNoetig f = .nein := by
+  unfold eigenmittelNoetig
+  rcases h with h | h | h <;> simp [h]
+
+/-- Die zwei Fälle, die § 7 offen lässt, bleiben `offen` (Wohnhaus; Ersterwerb eines Wohnheimes), und fehlende Eigenmittel ergeben dort
+    nicht `nein`, sondern `offen`; mit Eigenmitteln ist die Pflicht erfüllt. -/
+theorem eigenmittel_offene_faelle :
+    eigenmittelNoetig { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnhaus } = .offen ∧
+    eigenmittelNoetig { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnheim, ersterwerb := true } = .offen ∧
+    ergebnis { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnhaus } = .offen ∧
+    ergebnis { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnheim, ersterwerb := true } = .offen ∧
+    ergebnis { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnhaus, eigenmittelAufgebracht := true } = .ja := by
   decide
 
 /-- § 7 Satz 1: Eine verdichtete Wohnung ohne Eigenmittel bekommt keine Förderung (`nein`), mit Eigenmitteln bleibt es bei
@@ -288,37 +334,74 @@ theorem ohne_staatsbuerger_nein (f : Fall) (h1 : f.werber = .natuerlichePerson)
 /-- Sanierung ohne Eigenmittel: nicht nötig. Sonstiger Werber mit offener oder verneinter Begünstigung: `offen` (§ 17 Abs 2 lit b
     bis h nicht modelliert), nicht `nein`. -/
 theorem sanierung_und_sonstiger :
-    eigenmittelNoetig beispielSanierung = false ∧ ergebnis beispielSonstigerOffen = .offen ∧
-      ergebnis { beispielSonstigerOffen with beguenstigt := .nein } = .offen := by
+    eigenmittelNoetig beispielSanierung = .nein ∧ ergebnis beispielSonstigerOffen = .offen ∧
+      ergebnis { beispielSonstigerOffen with einkommenFinanzierbar := .nein } = .offen := by
   decide
 
-/-- § 7 Satz 1 und 2: Das Wohnheim braucht Eigenmittel nur bei Errichtung (Modell), Leasing befreit auch die verdichtete Wohnung. -/
+/-- § 7 Satz 1 und 2: Die Errichtung eines Wohnheimes braucht Eigenmittel, Leasing befreit auch die verdichtete Wohnung. -/
 theorem eigenmittel_ausnahmen :
-    eigenmittelNoetig { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnheim } = true ∧
-      eigenmittelNoetig { beispielVerdichtetOhneEigenmittel with leasing := true } = false := by
+    eigenmittelNoetig { beispielVerdichtetOhneEigenmittel with vorhaben := .wohnheim } = .ja ∧
+      eigenmittelNoetig { beispielVerdichtetOhneEigenmittel with leasing := true } = .nein := by
   decide
 
-/-- Lesart zu § 18 Abs 2 Buchst b: Ist die Begünstigung offen, bleibt das Ergebnis offen, wenn alle modellierten
-    Voraussetzungen erfüllt sind. Das Modell entscheidet die Richtlinie nicht. -/
-theorem beguenstigung_offen_bleibt (f : Fall) (hw : f.werber = .natuerlichePerson) (h : f.beguenstigt = .offen) (hg : grundstueckOk f = true)
-    (hs : staatsbuergerFehlt f = false) (he : eigenmittelFehlt f = false) : ergebnis f = .offen := by
+/-- Lesart zu § 18 Abs 2 lit b: Ist die Begünstigung offen (und keines der Merkmale verneint), bleibt das Ergebnis offen, wenn alle
+    modellierten Voraussetzungen erfüllt sind. Das Modell entscheidet die Richtlinie nicht. -/
+theorem beguenstigung_offen_bleibt (f : Fall) (hw : f.werber = .natuerlichePerson) (hs : f.selbstGenutzt = true)
+    (h : beguenstigt f = .offen) (hg : grundstueckOk f = true) (hst : staatsbuergerFehlt f = false)
+    (he : eigenmittelFehlt f = .nein) : ergebnis f = .offen := by
   unfold ergebnis feststehendAusgeschlossen
-  simp [hg, hs, he, h, hw]
+  simp [hg, hst, he, h, hw, hs, Wertung.und, Wertung.nicht]
 
-/-- § 18 Abs 1: Die Begünstigung gilt nur für natürliche Personen; bei einem sonstigen Werber (Gemeinde, Bauvereinigung) ändert die
-    Wertung das Ergebnis nicht, wenn kein feststehender Ausschluss vorliegt: Es bleibt `offen`, weil § 17 Abs 2 lit b bis h nicht
-    modelliert ist. -/
-theorem sonstiger_beguenstigung_unerheblich (f : Fall) (hw : f.werber = .sonstiger) (hf : feststehendAusgeschlossen f = false)
-    (b : Wertung) : ergebnis { f with beguenstigt := b } = .offen := by
+/-- § 18 Abs 2: Beide Merkmale der Begünstigung sind nötig: ist die Absicht (lit a) verneint, ist das Ergebnis `nein`, auch bei
+    eingehaltenem Einkommen; ist das Einkommen (lit b) offen, bleibt es offen; ist es verneint, `nein`. -/
+theorem beguenstigung_beide_noetig :
+    ergebnis { beispielEigenheim with absichtEigenbedarf := .nein } = .nein ∧
+    ergebnis { beispielEigenheim with absichtEigenbedarf := .offen } = .offen ∧
+    ergebnis { beispielEigenheim with absichtEigenbedarf := .offen, einkommenFinanzierbar := .nein } = .nein ∧
+    ergebnis { beispielEigenheim with einkommenFinanzierbar := .nein } = .nein := by
+  decide
+
+/-- § 18 Abs 1: Die Begünstigung gilt nur für die von der natürlichen Person selbst zu benützende Wohnung. Wird die Wohnung nicht selbst
+    benützt (etwa Mietwohnbau), ändert die Wertung das Ergebnis nicht: Es bleibt ohne feststehenden Ausschluss `offen`. -/
+theorem beguenstigung_nur_selbstgenutzt (f : Fall) (hw : f.werber = .natuerlichePerson) (hs : f.selbstGenutzt = false)
+    (hf : feststehendAusgeschlossen f = false) (a b : Wertung) :
+    ergebnis { f with absichtEigenbedarf := a, einkommenFinanzierbar := b } = .offen := by
   unfold ergebnis
-  rw [show feststehendAusgeschlossen { f with beguenstigt := b } = false from hf]
-  simp [hw]
+  rw [show feststehendAusgeschlossen { f with absichtEigenbedarf := a, einkommenFinanzierbar := b } = false from hf]
+  have hne : eigenmittelFehlt f ≠ .ja := by
+    intro h
+    simp [feststehendAusgeschlossen, h] at hf
+  have hn : (eigenmittelFehlt { f with absichtEigenbedarf := a, einkommenFinanzierbar := b }) = eigenmittelFehlt f := rfl
+  rw [hn]
+  simp only [hw, hs]
+  cases hh : eigenmittelFehlt f <;> simp_all [Wertung.und, Wertung.nicht]
 
-/-- Eigenmittel werden nur bei Errichtung oder Ersterwerb von verdichteter Wohnung oder Wohnheim ohne Leasing verlangt (Allsatz zu
-    § 7), nicht bei der Sanierung. -/
-theorem eigenmittel_nur_bei_verdichtet_oder_wohnheim (f : Fall) (h : eigenmittelNoetig f = true) :
-    f.istErrichtungOderErsterwerb = true ∧ f.leasing = false ∧ (f.vorhaben = .verdichteteWohnung ∨ f.vorhaben = .wohnheim) := by
+/-- Beispiel zu `beguenstigung_nur_selbstgenutzt`: Ein Mietwohnbau einer natürlichen Person, nicht selbst genutzt, mit verneinter Begünstigung,
+    ist `offen`, nicht `nein`. -/
+example : ergebnis { beispielMietwohnbauOhneEigenmittel with selbstGenutzt := false, einkommenFinanzierbar := .nein } = .offen := by
+  decide
+
+/-- § 18 Abs 1: Bei einem sonstigen Werber ändert die Wertung das Ergebnis nicht, wenn kein feststehender Ausschluss vorliegt: Es bleibt
+    `offen`, weil § 17 Abs 2 lit b bis h nicht modelliert ist. -/
+theorem sonstiger_beguenstigung_unerheblich (f : Fall) (hw : f.werber = .sonstiger) (hf : feststehendAusgeschlossen f = false)
+    (b : Wertung) : ergebnis { f with einkommenFinanzierbar := b } = .offen := by
+  unfold ergebnis
+  rw [show feststehendAusgeschlossen { f with einkommenFinanzierbar := b } = false from hf]
+  have hne : eigenmittelFehlt f ≠ .ja := by
+    intro h
+    simp [feststehendAusgeschlossen, h] at hf
+  have hn : (eigenmittelFehlt { f with einkommenFinanzierbar := b }) = eigenmittelFehlt f := rfl
+  rw [hn]
+  simp only [hw]
+  cases hh : eigenmittelFehlt f <;> simp_all [Wertung.und, Wertung.nicht]
+
+/-- Im Modell (nicht für jede Eingabe des Textes): `eigenmittelNoetig = ja` kommt nur bei Errichtung oder Ersterwerb ohne Leasing vor, und nur
+    für die verdichtete Wohnung oder die Errichtung eines Wohnheimes (nicht für den Ersterwerb eines Wohnheimes). -/
+theorem eigenmittel_ja_im_modell (f : Fall) (h : eigenmittelNoetig f = .ja) :
+    f.istErrichtungOderErsterwerb = true ∧ f.leasing = false ∧
+      (f.vorhaben = .verdichteteWohnung ∨ (f.vorhaben = .wohnheim ∧ f.ersterwerb = false)) := by
   unfold eigenmittelNoetig at h
-  cases hv : f.vorhaben <;> simp [hv] at h <;> simp [h]
+  cases hi : f.istErrichtungOderErsterwerb <;> cases hl : f.leasing <;> cases hv : f.vorhaben <;> cases he : f.ersterwerb <;>
+    simp_all
 
 end AustrianLawLean.TirWFG.Foerderungswerber

@@ -26,6 +26,8 @@ Zitate (wörtlich, Auszüge):
   werden: a) Sachleistungen oder Geldleistungen, letztere entweder 1. im Ausmaß von monatlich höchstens 15 v. H. des
   Ausgangsbetrages nach der Ausgangsbetragsverordnung (§ 5a Abs. 2) oder 2. bei einmaliger Unterstützung im Ausmaß von
   höchstens 180 v. H. des Ausgangsbetrages nach der Ausgangsbetragsverordnung (§ 5a Abs. 2) pro Jahr“
+* **§ 14 Abs 3a:** „Zur Vermeidung besonderer Härtefälle können in begründeten Einzelfällen höhere Kosten einer Kaution übernommen
+  werden.“
 * **§ 14 Abs 3 lit d und Satz 3, 4:** „Zur Vermeidung besonderer Härtefälle sind unabhängig von der Gewährung von
   Grundleistungen Geld- und Sachleistungen zur Befriedigung des Wohnbedarfes zum Zweck der Deckung folgender Kosten zu
   gewähren: […] d) der Kosten einer Kaution; […] Die Kosten einer Kaution sind höchstens im Ausmaß des dreifachen des nach
@@ -50,25 +52,32 @@ Zuweisung einer Wohnung nach § 6 Abs 1 und 3 der geltenden Fassung (ab 1. Juli 
   Voraussetzung der Zuweisung; die Zustimmung nach Satz 6 ersetzt sie nicht (Wortlaut: „darf nur erfolgen, wenn“).
 * **Vier Wochen (`erlischt_nach_vier_wochen`, `erloschen_feiertag`):** Die Zuweisung erlischt nicht bis zum 28. Tag nach der
   Zuweisung; ab dem 29. Tag erlischt sie, wenn sie nicht angenommen ist. Fällt der 28. Tag auf einen Samstag, Sonntag oder Feiertag,
-  ist offen, ob die Frist auf den nächsten Werktag rückt (der Text sagt es nicht); das Modell gibt an diesen Tagen `offen`. Die Sechsmonatssperre steht nur als Zahl im Modell
-  (`sperreMonate`); eine Rechnung über die Zeit gibt es nicht.
+  ist offen, ob die Frist auf den nächsten Werktag rückt (der Text sagt es nicht); das Modell gibt an diesen Tagen `offen`. Die Sechsmonatssperre ist als Zeitraum ab dem
+  Erlöschen gerechnet (`gesperrt`, `sperre_grenzen`); das Ende ist wie bei jeder Monatsfrist ein Randtag und dort `offen`.
 * **Kaution nach der Wohnkosten-Grenze (`kaution_grenze_115`):** Bei 115 v. H. des Höchstbetrages ist die Übernahme noch
   möglich, bei einem Cent mehr nicht (Lesart: „um mehr als 15 v. H.“). Zwischen 100 und 115 v. H. gilt nach Satz 1 nur eine
   anteilige Übernahme; das Modell sagt dort nur, dass die Übernahme nicht ausgeschlossen ist.
 * **Zwölf Monatsleistungen zu je höchstens 15 v. H. bleiben unter 180 v. H. (`zwoelf_monate_einmal_zulaessig`):** Rechnung über beide
   Funktionen. Ob beide
-  Grenzen im selben Jahr nebeneinander gelten, sagt der Wortlaut nicht; das Modell nimmt es nicht an.
+  Grenzen im selben Jahr nebeneinander gelten, sagt der Wortlaut nicht; das Modell nimmt es nicht an. Die Gleichheit der Grenze
+  (15 v. H. und 180 v. H. genau) ist zulässig (`monatlich_grenze`, `einmal_grenze`: ‚höchstens‘).
+* **Die Kaution hat eine Regelgrenze, keine Obergrenze (`kautionRegelgrenze`):** Das Dreifache des Betrages nach § 5c Abs 2 oder 3 gilt
+  nach Abs 3 lit d; nach Abs 3a können in begründeten Einzelfällen höhere Kosten einer Kaution übernommen werden (nicht modelliert).
+  Dasselbe gilt für das Verbot bei mehr als 15 v. H. über dem Höchstbetrag: auch das ist eine Regel, von der Abs 3a ausnimmt.
 
 ## Nicht modelliert
 
 * Ob eine Wohnung „angemessen“ und die Nutzfläche „einfacher Wohnverhältnisse“ ausreichend ist (Wertung ohne Modell; Parameter).
 * Die besonders berücksichtigungswürdigen Gründe (§ 6 Abs 1 Satz 2) sind eine Wertung, die der Aufrufer ausdrücklich setzt.
-* Mietverhältnis kürzer als ein Monat: im Modell nicht von ‚kein Mietverhältnis‘ (`mietMonate = 0`) unterscheidbar; das Ergebnis `ja`
-  dort ist eine Lesart (Satz 2 spricht von einem ‚kürzeren Zeitraum‘). Die Monate sind die kleinste Einheit des Modells.
-* Ob ein Fristende des § 6 Abs 3 an einem freien Tag verschoben wird (offen gelassen, siehe `annahmeRechtzeitig`) und die Wirkung der Sechsmonatssperre (`sperreMonate`
-  ist nur eine Konstante, keine Aussage).
+* Die Dauer des Mietverhältnisses ist in ganzen Monaten angegeben (kleinste Einheit des Modells); ob es überhaupt ein aufrechtes
+  Mietverhältnis gibt, ist davon getrennt (`mietverhaeltnis`). Ein Mietverhältnis von weniger als einem Monat ist also ein
+  Mietverhältnis mit `mietMonate = 0` und fällt unter Satz 2.
+* Ob ein Fristende des § 6 Abs 3 an einem freien Tag verschoben wird (offen gelassen, siehe `annahmeRechtzeitig`), und der Beginn der
+  Sechsmonatssperre (im Modell der Tag des Erlöschens; der Text sagt ‚in diesem Fall‘, Lesart).
 * § 14 Abs 2: Leistungen zur Befriedigung des Wohnbedarfes können in besonderen Härtefällen auch über die Höchstbeträge hinaus gewährt
   werden; `kautionNichtAusgeschlossen` ist nur die Regel des Abs 3 lit d.
+* § 14 Abs 3a: in begründeten Einzelfällen können höhere Kosten einer Kaution übernommen werden (Wortlaut oben); `kautionRegelgrenze`
+  und `kautionNichtAusgeschlossen` sind nur die Regel des Abs 3 lit d.
 * Die Kostenanteile bei Überschreitung zwischen 100 und 115 v. H. („nur anteilsmäßig“, Rundung): nicht modelliert.
 * Erstausstattung, Haushaltsgeräte, Hausrat (§ 14 Abs 3 lit a bis c) und die Pauschalen der Verordnung nach § 14 Abs 4.
 * Sachleistungen und die Hilfe zur Arbeit (§ 11), Selbstbehalt bei Zuweisung (§ 6 Abs 5) und Widerruf (§ 6 Abs 6).
@@ -87,7 +96,10 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Die Lage bei der Zuweisung einer Wohnung nach § 6 Abs 1 und 3 (Tatsachen, keine Voreinstellung). -/
 structure Zuweisungslage where
-  /-- Dauer des aufrechten Mietverhältnisses im Zeitpunkt des Antrages in Monaten; 0 heißt: kein Mietverhältnis (Lesart). -/
+  /-- Es besteht im Zeitpunkt des Antrages ein aufrechtes Mietverhältnis (§ 6 Abs 1 Satz 1, Tatsache). -/
+  mietverhaeltnis : Bool
+  /-- Dauer des aufrechten Mietverhältnisses im Zeitpunkt des Antrages in vollen Monaten (nur bei `mietverhaeltnis = true`
+      maßgebend; 0 heißt dort: weniger als ein Monat). -/
   mietMonate : Nat
   /-- Die Wohnnutzfläche reicht aus (§ 6 Abs 1 Satz 5; der Text sagt ‚angemessen abdecken zu können‘, ein unbestimmter Rechtsbegriff, hier
       als entschieden eingegeben, `false` heißt ‚reicht nicht‘). -/
@@ -98,12 +110,13 @@ structure Zuweisungslage where
   beruecksichtigungswuerdig : Wertung
 
 /-- § 6 Abs 1: Ist eine Zuweisung zulässig? Feststehend nein ohne ausreichende Fläche; Zustimmung macht zulässig; ab drei Monaten
-    aufrechtem Mietverhältnis nein; bei kürzerem Mietverhältnis entscheidet die Wertung über die Beibehaltung. -/
+    aufrechtem Mietverhältnis nein; ohne Mietverhältnis ja; bei kürzerem Mietverhältnis (auch unter einem Monat) entscheidet die
+    Wertung über die Beibehaltung (Satz 2). -/
 def zuweisung (z : Zuweisungslage) : Wertung :=
   if !z.flaecheAusreichend then nein
   else if z.zustimmung then ja
+  else if !z.mietverhaeltnis then ja
   else if 3 ≤ z.mietMonate then nein
-  else if z.mietMonate = 0 then ja
   else nicht z.beruecksichtigungswuerdig
 
 /-- § 6 Abs 3 Satz 1: Ist die Annahme am Tag `annahme` noch „binnen vier Wochen ab der Zuweisung“? Die vier Wochen enden rechnerisch
@@ -121,8 +134,20 @@ def annahmeRechtzeitig (zuweisung annahme : Datum) : Wertung :=
 def erloschen (zuweisung tag : Datum) : Wertung :=
   nicht (annahmeRechtzeitig zuweisung tag)
 
-/-- § 6 Abs 3 Satz 2: Sechs Monate kein weiterer Beitrag zum Wohnbedarf nach dem Erlöschen. -/
+/-- § 6 Abs 3 Satz 2: Dauer der Sperre in Monaten (‚für die Dauer von sechs Monaten‘). -/
 def sperreMonate : Nat := 6
+
+/-- Ende der Sperre: `sperreMonate` Monate nach dem Tag des Erlöschens (Lesart des Beginns; Klemmung von `Datum.plusMonate`). -/
+def sperreEnde (erloschenAm : Datum) : Datum := Datum.plusMonate erloschenAm sperreMonate
+
+/-- § 6 Abs 3 Satz 2: Darf am Tag `tag` kein weiterer Beitrag zum Wohnbedarf gewährt werden, weil die Zuweisung am Tag `erloschenAm`
+    erloschen ist? `ja` ab dem Tag des Erlöschens bis vor dem Ende der Sechsmonatsfrist, am Ende selbst `offen` (Monatsfristende),
+    danach und vor dem Erlöschen `nein`. -/
+def gesperrt (erloschenAm tag : Datum) : Wertung :=
+  if Datum.lt tag erloschenAm then nein
+  else if Datum.lt tag (sperreEnde erloschenAm) then ja
+  else if Datum.lt (sperreEnde erloschenAm) tag then nein
+  else offen
 
 /-- § 14 Abs 1 lit a Z 1: Monatliche Geldleistung höchstens 15 v. H. des Ausgangsbetrages (beide in Cent), ohne Rundung. -/
 def monatlichZulaessig (ausgangsbetrag betrag : Nat) : Bool :=
@@ -132,8 +157,9 @@ def monatlichZulaessig (ausgangsbetrag betrag : Nat) : Bool :=
 def einmalZulaessig (ausgangsbetrag betrag : Nat) : Bool :=
   betrag * 100 ≤ ausgangsbetrag * 180
 
-/-- § 14 Abs 3 lit d Satz 2: Die Kaution ist höchstens das Dreifache des Betrages nach § 5c Abs 2 oder 3. -/
-def kautionObergrenze (betrag : Nat) : Nat := 3 * betrag
+/-- § 14 Abs 3 lit d Satz 2: Regelgrenze der Kaution, das Dreifache des Betrages nach § 5c Abs 2 oder 3. Keine Obergrenze: nach Abs 3a
+    können in begründeten Einzelfällen höhere Kosten einer Kaution übernommen werden (nicht modelliert). -/
+def kautionRegelgrenze (betrag : Nat) : Nat := 3 * betrag
 
 /-- § 14 Abs 3 lit d Satz 3: Übersteigt der Wohnaufwand den Höchstbetrag um mehr als 15 v. H., darf die Kaution nicht übernommen
     werden. `true` heißt nur: nicht nach Satz 3 ausgeschlossen (Wohnaufwand höchstens 115 v. H. des Höchstbetrages, beide in Cent). Zwischen
@@ -141,9 +167,10 @@ def kautionObergrenze (betrag : Nat) : Nat := 3 * betrag
 def kautionNichtAusgeschlossen (aufwand hoechstbetrag : Nat) : Bool :=
   aufwand * 100 ≤ hoechstbetrag * 115
 
-/-- Muster: Zuweisung mit `m` Monaten aufrechtem Mietverhältnis, Fläche ausreichend, keine Zustimmung, Gründe offen. -/
+/-- Muster: Zuweisung mit `m` Monaten aufrechtem Mietverhältnis (bei `m = 0` ohne Mietverhältnis), Fläche ausreichend, keine Zustimmung, Gründe offen. -/
 def musterZuweisung (m : Nat) : Zuweisungslage :=
-  { mietMonate := m, flaecheAusreichend := true, zustimmung := false, beruecksichtigungswuerdig := offen }
+  { mietverhaeltnis := decide (0 < m), mietMonate := m, flaecheAusreichend := true, zustimmung := false,
+    beruecksichtigungswuerdig := offen }
 
 /-- Die Fläche ist Voraussetzung, auch mit ausdrücklicher Zustimmung. -/
 theorem zustimmung_hilft_nicht_bei_flaeche :
@@ -157,9 +184,18 @@ theorem drei_monate_grenze :
     zuweisung { musterZuweisung 3 with beruecksichtigungswuerdig := nein } = nein := by
   decide
 
-/-- Ohne Mietverhältnis (Lesart: 0 Monate) ist die Zuweisung zulässig, solange die Fläche reicht. -/
+/-- Ohne Mietverhältnis ist die Zuweisung zulässig, solange die Fläche reicht. Ein Mietverhältnis unter einem Monat ist keines
+    ‚ohne Mietverhältnis‘: Dort entscheidet die Wertung (Satz 2), nicht die Zulässigkeit nach Satz 1. -/
 theorem ohne_mietverhaeltnis_zulaessig :
-    zuweisung (musterZuweisung 0) = ja := by
+    zuweisung (musterZuweisung 0) = ja ∧
+    zuweisung { musterZuweisung 0 with mietverhaeltnis := true, beruecksichtigungswuerdig := ja } = nein ∧
+    zuweisung { musterZuweisung 0 with mietverhaeltnis := true, beruecksichtigungswuerdig := nein } = ja ∧
+    zuweisung { musterZuweisung 0 with mietverhaeltnis := true } = offen := by
+  decide
+
+/-- Satz 6: Mit ausdrücklicher Zustimmung ist die Zuweisung auch bei einem Mietverhältnis von drei Monaten zulässig, ohne sie nicht. -/
+theorem zustimmung_macht_zulaessig :
+    zuweisung { musterZuweisung 3 with zustimmung := true } = ja ∧ zuweisung (musterZuweisung 3) = nein := by
   decide
 
 /-- Die Frist von vier Wochen an einem Werktag: Zuweisung am Montag, 2. 3. 2026; am Montag, 30. 3. 2026 (28. Tag) ist die Zuweisung noch
@@ -181,10 +217,27 @@ theorem kaution_grenze_115 :
   decide
 
 /-- Grenze der Monatsleistung: bei einem angenommenen Ausgangsbetrag von 1 229,89 Euro (Beispiel, kein Verordnungsbetrag) sind
-    184,48 Euro (18 448 Cent) zulässig, 184,49 Euro nicht. -/
+    184,48 Euro (18 448 Cent) zulässig, 184,49 Euro nicht; bei 1 000 Euro sind genau 150 Euro (15 v. H.) noch zulässig
+    (‚höchstens‘), ein Cent mehr nicht. -/
 theorem monatlich_grenze :
-    monatlichZulaessig 122989 18448 = true ∧ monatlichZulaessig 122989 18449 = false := by
+    monatlichZulaessig 122989 18448 = true ∧ monatlichZulaessig 122989 18449 = false ∧
+    monatlichZulaessig 100000 15000 = true ∧ monatlichZulaessig 100000 15001 = false := by
   decide
+
+/-- Grenze der einmaligen Unterstützung: bei 1 000 Euro Ausgangsbetrag sind genau 1 800 Euro (180 v. H.) pro Jahr zulässig, ein Cent mehr
+    nicht; bei 1 229,89 Euro sind es 2 213,80 Euro (221 380 Cent, 180 v. H. gerundet nach unten: 221 380,2). -/
+theorem einmal_grenze :
+    einmalZulaessig 100000 180000 = true ∧ einmalZulaessig 100000 180001 = false ∧
+    einmalZulaessig 122989 221380 = true ∧ einmalZulaessig 122989 221381 = false := by
+  decide
+
+/-- Die Sechsmonatssperre (§ 6 Abs 3 Satz 2): Erlischt die Zuweisung am 31. 3. 2026, endet die Sperre nach Monatsfristrechnung am
+    30. 9. 2026 (Klemmung): bis 29. 9. gesperrt, am 30. 9. offen, ab 1. 10. nicht mehr; vor dem Erlöschen nicht. -/
+theorem sperre_grenzen :
+    gesperrt ⟨2026, 3, 31⟩ ⟨2026, 3, 30⟩ = nein ∧ gesperrt ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = ja ∧
+    gesperrt ⟨2026, 3, 31⟩ ⟨2026, 9, 29⟩ = ja ∧ gesperrt ⟨2026, 3, 31⟩ ⟨2026, 9, 30⟩ = offen ∧
+    gesperrt ⟨2026, 3, 31⟩ ⟨2026, 10, 1⟩ = nein := by
+  decide +kernel
 
 /-- Zwölf Monatsleistungen, die je an der Monatsgrenze zulässig sind, sind zusammen auch als Einmalleistung zulässig (Rechnung über
     `monatlichZulaessig` und `einmalZulaessig`, keine Aussage darüber, ob beide Grenzen nebeneinander gelten). -/
@@ -194,7 +247,7 @@ theorem zwoelf_monate_einmal_zulaessig (a b : Nat) (h : monatlichZulaessig a b =
   simp only [decide_eq_true_eq] at *
   omega
 
-/-- Die Kaution ist höchstens das Dreifache des Betrages. -/
-example : kautionObergrenze 50000 = 150000 := by decide
+/-- Die Regelgrenze der Kaution ist das Dreifache des Betrages (höhere Kosten im begründeten Einzelfall nach Abs 3a nicht modelliert). -/
+example : kautionRegelgrenze 50000 = 150000 := by decide
 
 end AustrianLawLean.TMSG.Leistungen

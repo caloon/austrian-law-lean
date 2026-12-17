@@ -43,10 +43,11 @@ Hilfe (§§ 7, 9), nicht die hier modellierten Abs 2 bis 4; kein Rechtssatz ist 
 
 ## Befunde
 
-* **Die Fünfjahresregel gilt nur für §§ 18 und 19 (`fuenf_jahre_nur_18_19`):** Einem Fremden mit zwei Jahren rechtmäßigem
-  Aufenthalt kann Soziale Hilfe nach Abs 1 in öffentlich-rechtlicher Form geleistet werden; für Hilfe zur Arbeit und einmalige
-  Hilfen in besonderen sozialen Lagen ist er nur dann im Personenkreis, wenn die Gleichstellung nach Abs 4 Satz 2 festgestellt ist
-  (ohne sie: nicht, offen: offen). Der Wortlaut sagt „Abweichend von Abs. 1“ und engt nur diese beiden ein.
+* **Die Fünfjahresregel gilt nur für §§ 18 und 19 (`fuenf_jahre_nur_18_19`):** Die Rechtsform der Hilfe nach Abs 1 (`form`) hängt für
+  jede Person unabhängig von der Aufenthaltsdauer ab (Allsatz); der Personenkreis für Hilfe zur Arbeit und einmalige Hilfen in besonderen
+  sozialen Lagen (`personenkreis1819`) hängt von ihr ab. Einem Fremden mit zwei Jahren rechtmäßigem Aufenthalt kann also Soziale Hilfe nach
+  Abs 1 öffentlich-rechtlich geleistet werden; für §§ 18 und 19 ist er nur dann im Personenkreis, wenn die Gleichstellung nach Abs 4 Satz 2
+  festgestellt ist (ohne sie: nicht, offen: offen). Der Wortlaut sagt „Abweichend von Abs. 1“ und engt nur diese beiden ein.
   Dieser Befund gilt unter der Annahme, dass Notlage (§ 7) und Bereitschaft (§ 6 Abs 1 Z 3) erfüllt sind (nicht modelliert).
 * **Asylwerber bekommen nur Privatrecht, und nur wenn nichts Vergleichbares anders besteht (`asylwerber_privat`):**
   Ein Asylwerber bekommt keine Hilfe in öffentlich-rechtlicher Form; Abs 3 lässt nur Leistungen auf privatrechtlicher Grundlage
@@ -99,7 +100,7 @@ structure Person where
   touristeneinreise : Bool
   /-- Eine vergleichbare Leistung kann aus einer anderen gesetzlichen Grundlage geltend gemacht werden (§ 6 Abs 3). -/
   vergleichbarAnderswo : Bool
-  /-- Dauer des dauerhaften, tatsächlichen und rechtmäßigen Aufenthalts in Monaten (§ 6 Abs 4). -/
+  /-- Dauer des dauerhaften, tatsächlichen und rechtmäßigen Aufenthalts in vollen Monaten (§ 6 Abs 4). -/
   monateAufenthalt : Nat
   /-- Dauerhaft niedergelassen (§ 6 Abs 4). -/
   dauerhaftNiedergelassen : Bool
@@ -137,16 +138,18 @@ def form (p : Person) : Form :=
     Drittstaatsangehörige nach Satz 2 nur gleichgestellt, soweit die Gleichstellung zwingend geboten und festgestellt ist (Wertung
     `gleichstellungAbs4`; ob die Person zum Kreis des Satzes 2 gehört, entscheidet der Aufrufer mit dieser Wertung). `ja` heißt nur: der
     Personenkreis des Abs 4 ist gegeben (notwendige Bedingung, „nur …“), nicht schon „Hilfe nach §§ 18, 19“; `nein` heißt: er ist nicht
-    gegeben. **Lesart zum Relativsatz:** Der Wortlaut lässt offen, ob „die sich seit mindestens fünf Jahren … aufhalten“ nur die dauerhaft
-    niedergelassenen Fremden oder alle drei Gruppen betrifft; hier die enge Lesart (nur Fremde), die weite steht in `personenkreis1819Weit`. -/
+    gegeben. **Lesart zum Relativsatz:** Der Satzbau erlaubt zwei Lesarten, ob „die sich seit mindestens fünf Jahren … aufhalten“ nur die dauerhaft
+    niedergelassenen Fremden oder alle drei Gruppen betrifft; hier die enge Lesart (nur Fremde), weil Satz 2 nur Fremde gleichstellt und
+    Staatsbürger vor Ablauf der Frist sonst ohne Grund schlechter stünden. Die weite steht zum Vergleich in `personenkreis1819Weit`
+    (`lesarten_abs4_unterschied`, `weite_lesart_tabelle`). -/
 def personenkreis1819 (p : Person) : Wertung :=
   if p.status == .staatsbuerger || p.status == .asylberechtigt then ja
   else if p.status == .fremd && p.dauerhaftNiedergelassen && decide (60 ≤ p.monateAufenthalt) then ja
   else p.gleichstellungAbs4
 
-/-- Weite Lesart zu Abs 4: Die Fünfjahresfrist gilt für alle drei Gruppen (Staatsbürger, Asylberechtigte, Fremde). Staatsbürger und
-    Asylberechtigte vor Ablauf der Frist sind dann nicht im Kreis (Satz 2 stellt nur Fremde gleich); Fremde vor Ablauf hängen an der
-    Gleichstellung. -/
+/-- Weite Lesart zu Abs 4 (nur zum Vergleich, sachlich unplausibel): Die Fünfjahresfrist gilt für alle drei Gruppen (Staatsbürger,
+    Asylberechtigte, Fremde). Staatsbürger und Asylberechtigte vor Ablauf der Frist sind dann nicht im Kreis (Satz 2 stellt nur Fremde
+    gleich); Fremde vor Ablauf hängen an der Gleichstellung. -/
 def personenkreis1819Weit (p : Person) : Wertung :=
   if decide (60 ≤ p.monateAufenthalt)
       && (p.status == .staatsbuerger || p.status == .asylberechtigt || (p.dauerhaftNiedergelassen && p.status == .fremd)) then ja
@@ -160,14 +163,27 @@ def musterFremd (m : Nat) : Person :=
     vergleichbarAnderswo := false, monateAufenthalt := m, dauerhaftNiedergelassen := true, haerte := offen,
     gleichstellungAbs4 := nein }
 
-/-- Die Fünfjahresregel betrifft nur §§ 18 und 19: eine Fremde mit zwei Jahren ohne Gleichstellung nach Abs 4 Satz 2 kann Hilfe nach Abs 1
-    in öffentlich-rechtlicher Form bekommen, ist aber für §§ 18 und 19 nicht im Personenkreis; mit 60 Monaten ist sie es. Ist die
+/-- Die Fünfjahresregel betrifft nur §§ 18 und 19: Die Rechtsform nach Abs 1 hängt für jede Person nicht von der Aufenthaltsdauer ab
+    (Allsatz), der Personenkreis des Abs 4 schon. Beispiel: Eine Fremde mit zwei Jahren ohne Gleichstellung nach Abs 4 Satz 2 kann Hilfe
+    nach Abs 1 öffentlich-rechtlich bekommen, ist aber für §§ 18 und 19 nicht im Personenkreis; mit 60 Monaten ist sie es. Ist die
     Gleichstellung offen, bleibt es vor Ablauf der Frist offen. -/
 theorem fuenf_jahre_nur_18_19 :
+    (∀ (p : Person) (m : Nat), form { p with monateAufenthalt := m } = form p) ∧
     form (musterFremd 24) = .oeffentlichRechtlich ∧ personenkreis1819 (musterFremd 24) = nein ∧
     personenkreis1819 (musterFremd 59) = nein ∧ personenkreis1819 (musterFremd 60) = ja ∧
     personenkreis1819 { musterFremd 24 with gleichstellungAbs4 := offen } = offen ∧
     personenkreis1819 { musterFremd 24 with gleichstellungAbs4 := ja } = ja := by
+  refine ⟨fun p m => rfl, ?_⟩
+  decide
+
+/-- Staatsbürger und Asylberechtigte sind im Personenkreis des Abs 4 ohne Wartezeit (enge Lesart), auch mit 0 Monaten; Asylwerber und
+    Fremde ohne fünf Jahre hängen an der Gleichstellung; wer nicht dauerhaft niedergelassen ist, auch nach 60 Monaten. -/
+theorem personenkreis_je_status :
+    personenkreis1819 { musterFremd 0 with status := .staatsbuerger } = ja ∧
+    personenkreis1819 { musterFremd 0 with status := .asylberechtigt } = ja ∧
+    personenkreis1819 { musterFremd 0 with status := .asylwerber } = nein ∧
+    personenkreis1819 { musterFremd 60 with status := .asylwerber } = nein ∧
+    personenkreis1819 { musterFremd 60 with dauerhaftNiedergelassen := false } = nein := by
   decide
 
 /-- Die beiden Lesarten des Relativsatzes in Abs 4 gehen auseinander: Ein Staatsbürger mit 24 Monaten Aufenthalt zählt in der engen
@@ -175,6 +191,24 @@ theorem fuenf_jahre_nur_18_19 :
 theorem lesarten_abs4_unterschied :
     personenkreis1819 { musterFremd 24 with status := .staatsbuerger } = ja ∧
     personenkreis1819Weit { musterFremd 24 with status := .staatsbuerger } = nein := by
+  decide
+
+/-- Die weite Lesart im Einzelnen (damit ihre Zweige nicht ungeprüft bleiben): ab 60 Monaten sind Staatsbürger, Asylberechtigte und
+    dauerhaft niedergelassene Fremde im Kreis, vorher nur Fremde mit festgestellter Gleichstellung; Staatsbürger und Asylberechtigte vor
+    Ablauf der Frist nicht (auch bei Gleichstellung `ja`); Asylwerber und nicht dauerhaft niedergelassene Fremde hängen an der Gleichstellung. -/
+theorem weite_lesart_tabelle :
+    personenkreis1819Weit { musterFremd 60 with status := .staatsbuerger } = ja ∧
+    personenkreis1819Weit { musterFremd 60 with status := .asylberechtigt } = ja ∧
+    personenkreis1819Weit (musterFremd 60) = ja ∧
+    personenkreis1819Weit (musterFremd 59) = nein ∧
+    personenkreis1819Weit { musterFremd 59 with status := .staatsbuerger } = nein ∧
+    personenkreis1819Weit { musterFremd 59 with status := .asylberechtigt } = nein ∧
+    personenkreis1819Weit { musterFremd 59 with status := .staatsbuerger, gleichstellungAbs4 := ja } = nein ∧
+    personenkreis1819Weit { musterFremd 59 with status := .asylberechtigt, gleichstellungAbs4 := ja } = nein ∧
+    personenkreis1819Weit { musterFremd 24 with gleichstellungAbs4 := ja } = ja ∧
+    personenkreis1819Weit { musterFremd 60 with status := .asylwerber } = nein ∧
+    personenkreis1819Weit { musterFremd 60 with dauerhaftNiedergelassen := false } = nein ∧
+    personenkreis1819Weit { musterFremd 60 with status := .staatsbuerger, dauerhaftNiedergelassen := false } = ja := by
   decide
 
 /-- Allsatz: Ein Asylwerber bekommt nie Hilfe in öffentlich-rechtlicher Form (Abs 3). Das Modell entscheidet für ihn die Härte

@@ -21,13 +21,16 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.TMSG.Anspruch in
 /-- **Frage:** Ich bin Drittstaatsangehöriger, dauerhaft in Tirol niedergelassen, und lebe seit fünf Jahren hier. Habe ich Anspruch auf
     Mindestsicherung nach dem Tiroler Mindestsicherungsgesetz? Und wie ist es nach 59 Monaten?
-    **Antwort:** Ja, was den Personenkreis betrifft (Annahme: Notlage nach § 2 Abs 1 liegt vor, sie ist nicht geprüft), nach 60 Monaten rechtmäßigem Aufenthalt (§ 3 Abs 1 Satz 1, Lesart der Fünfjahresfrist). Nach 59 Monaten Nein
-    auf den Anspruch (Annahmen: Hauptwohnsitz in Tirol, kein Ausschluss nach Abs 4, die Gleichstellung ist nicht festgestellt), denn vor Ablauf der Frist gilt nur die Gleichstellung nach Satz 2, und die ist hier nicht zwingend geboten.
-    Ist sie es und stellt die Fremdenbehörde es im Einzelfall fest, ändert sich das. Ob Sie nach Abs 3 eine Leistung auf Grundlage
-    des Privatrechts bekommen, ist nicht modelliert. -/
+    **Antwort:** Ja, was den Personenkreis betrifft (Annahme: Notlage nach § 2 Abs 1 liegt vor, sie ist nicht geprüft), nach 60 Monaten
+    rechtmäßigem Aufenthalt (§ 3 Abs 1 Satz 1, Lesart der Fünfjahresfrist). Nach 59 Monaten ist die Antwort offen (Annahmen: Hauptwohnsitz in Tirol,
+    kein Ausschluss nach Abs 4): Satz 1 gilt ‚unbeschadet zwingender völkerrechtlicher oder unionsrechtlicher Verpflichtungen‘, und nach Satz 2 sind
+    Drittstaatsangehörige vor Ablauf der Frist gleichgestellt, wenn das zwingend geboten und nach Anhörung der Fremdenbehörde festgestellt ist.
+    Ist das nicht der Fall, ist die Antwort Nein; ist es der Fall, Ja. Ob Sie nach Abs 3 eine Leistung auf Grundlage des Privatrechts
+    bekommen, ist nicht modelliert. -/
 theorem frage_tirol_fuenf_jahre :
-    anspruch { musterFremd 60 with status := .gleichstellbar, zwingendGeboten := nein } = ja ∧
-    anspruch { musterFremd 59 with status := .gleichstellbar, zwingendGeboten := nein } = nein := by
+    anspruch (musterFremd 60) = ja ∧ anspruch (musterFremd 59) = offen ∧
+    anspruch { musterFremd 59 with zwingendGeboten := nein } = nein ∧
+    anspruch { musterFremd 59 with zwingendGeboten := ja } = ja := by
   decide
 
 open AustrianLawLean.TMSG.Leistungen in

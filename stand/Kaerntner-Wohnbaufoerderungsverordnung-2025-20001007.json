@@ -1,0 +1,22 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20001007",
+  "indizes": [
+    "38 Wohnbauförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Kärntner Wohnbauförderungsverordnung 2025",
+      "gesetzesnummer": "20001007",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT40020750",
+      "ohne_normtext": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "LGBl. Nr. 77/2025, in Kraft seit 11. 12. 2025; setzt nach § 5 Z 22 K-WBFG 2017 die Einkommensgrenzen 53 000/82 000/8 000 Euro fest; im Modell `verordnung2025`/`geltend` (KtnWBFG.Foerderungswerber). RIS führt den einzigen Paragraphen als „§ 0“."
+    }
+  ]
+}

@@ -29,8 +29,9 @@ theorem frage_tirol_staatsbuerger :
 open AustrianLawLean.TirWFG.Foerderungswerber in
 /-- **Frage:** Ich baue in Tirol eine Wohnung in einem Wohnhaus mit verdichteter Bauweise und habe kein Geld für Eigenmittel.
     Ist das ein Problem?
-    **Antwort:** Ja, es ist ein Hindernis: Nach § 7 TWFG 1991 darf die Förderung für Errichtung oder Ersterwerb in verdichteter
-    Bauweise nur gewährt werden, wenn Eigenmittel aufgebracht werden. Ohne Eigenmittel ist das Ergebnis „nein“ (Annahme: ‚verdichtete Bauweise‘ heißt hier eine Wohnung, kein Eigenheim; für ein Eigenheim entfällt die Pflicht). -/
+    **Antwort:** Ja, es ist ein Hindernis: Nach § 7 TWFG 1991 darf die Förderung für Errichtung oder Ersterwerb von Wohnungen in verdichteter
+    Bauweise nur gewährt werden, wenn Eigenmittel aufgebracht werden. Ohne Eigenmittel ist das Ergebnis „nein“ (Annahme: ‚verdichtete Bauweise‘ heißt hier eine Wohnung, kein Eigenheim; für ein Eigenheim entfällt die Pflicht, bei einem Wohnhaus, das nicht verdichtet ist,
+    lässt der Text offen, ob sie gilt). -/
 theorem frage_tirol_eigenmittel :
     ergebnis beispielVerdichtetOhneEigenmittel = .nein := by
   decide
@@ -40,7 +41,7 @@ open AustrianLawLean.TirWFG.Foerderungswerber in
     **Antwort:** Nein. Nach § 7 Satz 2 TWFG 1991 entfällt das Erfordernis der Eigenmittel bei Eigenheimen, beim Mietwohnbau und
     bei Leasing. -/
 theorem frage_tirol_eigenheim_ohne_eigenmittel :
-    eigenmittelNoetig beispielEigenheim = false := by
+    eigenmittelNoetig beispielEigenheim = .nein := by
   decide
 
 open AustrianLawLean.TirWFG.Foerderungswerber in
@@ -56,21 +57,24 @@ theorem frage_tirol_baurecht :
 open AustrianLawLean.KtnWBFG.Foerderungswerber in
 /-- **Frage:** Ich lebe mit meiner Partnerin und zwei Kindern in Kärnten, unser Familieneinkommen beträgt 100 000 Euro im Jahr.
     Kann ich eine Eigentumsförderung nach dem K-WBFG 2017 bekommen?
-    **Antwort:** Das Einkommen schließt sie nicht aus, aber die Förderung wäre um 50 Prozent zu kürzen (Annahme: die übrigen
-    Voraussetzungen des § 5 Z 21 sind erfüllt; ob gefördert wird, entscheiden auch die nicht modellierten Bestimmungen). Die Grenze für vier Personen liegt bei 88 000 Euro (§ 5 Z 22, Grundbetrag des Gesetzestextes; eine Anpassung nach dem Verbraucherpreisindex ist nicht geprüft). Die
-    100 000 Euro liegen rund 13,6 Prozent darüber, also mehr als 10 und höchstens 20 Prozent; nach § 5a Abs 3 Z 2 ist die
-    Förderung dann um die Hälfte zu kürzen. Über 30 Prozent wäre die Förderung versagt. -/
+    **Antwort:** Das Einkommen schließt sie nicht aus, aber die Förderung wäre um 25 Prozent zu kürzen (Annahme: die übrigen
+    Voraussetzungen des § 5 Z 21 sind erfüllt; ob gefördert wird, entscheiden auch die nicht modellierten Bestimmungen). Die Grenze für
+    vier Personen liegt nach der Kärntner Wohnbauförderungsverordnung 2025 (LGBl. Nr. 77/2025, Stand der RIS-Abfrage 18. 12. 2026) bei
+    98 000 Euro (§ 5 Z 22: 82 000 Euro für zwei Personen, 8 000 Euro je weitere Person). Die 100 000 Euro liegen rund 2 Prozent darüber,
+    also bis 10 Prozent; nach § 5a Abs 3 Z 1 ist die Förderung dann um ein Viertel zu kürzen. Mit den Grundbeträgen des Gesetzestextes
+    (88 000 Euro) wären es 13,6 Prozent und eine Kürzung um die Hälfte. Über 30 Prozent wäre die Förderung versagt. -/
 theorem frage_ktn_kuerzung :
-    ausgang .eigentum { beispielPerson with haushalt := 4, einkommenCent := 10000000 } = .gefoerdert 50 := by
+    ausgang geltend { beispielPerson with haushalt := 4, einkommenCent := 10000000 } = .gefoerdert 25 ∧
+    ausgang grundbetraege { beispielPerson with haushalt := 4, einkommenCent := 10000000 } = .gefoerdert 50 := by
   decide
 
 open AustrianLawLean.KtnWBFG.Foerderungswerber in
-/-- **Frage:** Ich bin alleinstehend in Kärnten und verdiene 48 000,01 Euro im Jahr. Bekomme ich eine Förderung?
+/-- **Frage:** Ich bin alleinstehend in Kärnten und verdiene 53 000,01 Euro im Jahr. Bekomme ich eine Förderung?
     **Antwort:** Das Einkommen schließt sie nicht aus, die Förderung wäre aber um 25 % zu kürzen (Annahme: die übrigen
-    Voraussetzungen des § 5 Z 21 sind erfüllt). Die Grenze von 48 000 Euro (§ 5 Z 22) ist um einen Cent überschritten, das ist
+    Voraussetzungen des § 5 Z 21 sind erfüllt). Die Grenze von 53 000 Euro (§ 5 Z 22 nach der Verordnung 2025, Stand 18. 12. 2026) ist um einen Cent überschritten, das ist
     eine Überschreitung bis 10 % und nach § 5a Abs 3 Z 1 eine Kürzung um 25 %. Bei der Eigentumsförderung ist die Grenze selbst kein Versagungsgrund (§ 5a Abs 1). -/
 theorem frage_ktn_cent :
-    ausgang .eigentum beispielPersonCentUeber = .gefoerdert 25 := by
+    ausgang geltend beispielPersonCentUeber = .gefoerdert 25 := by
   decide
 
 open AustrianLawLean.KtnWBFG.Foerderungswerber in
@@ -108,9 +112,10 @@ open AustrianLawLean.SbgWFG.Foerderungswerber in
     13 Monaten. Bekomme ich die Eigentumsförderung?
     **Antwort:** Nein (Annahme: Sie sind nicht der Erstmieter, der die Wohnung erwirbt; dafür sieht das Gesetz eine Ausnahme vor und das
     Modell kennt sie als `erstmieterErwerb`). Nach § 21 Abs 2 Z 3 lit a SWFG 2025 darf die Übergabe im Zeitpunkt der Einbringung des Ansuchens höchstens
-    zwölf Monate zurückliegen. Bei genau zwölf Monaten wäre es noch zulässig. -/
+    zwölf Monate zurückliegen; bei 13 vollendeten Monaten ist das nicht mehr der Fall. Bei elf vollendeten Monaten wäre es zulässig, bei genau zwölf
+    kommt es auf den Tag an (offen). -/
 theorem frage_sbg_uebergabe :
-    ergebnis beispielUebergabe13 = .nein ∧ ergebnis beispielUebergabe12 = .ja := by
+    ergebnis beispielUebergabe13 = .nein ∧ ergebnis beispielUebergabe12 = .offen ∧ ergebnis beispielUebergabe11 = .ja := by
   decide
 
 open AustrianLawLean.SbgWFG.Foerderungswerber in

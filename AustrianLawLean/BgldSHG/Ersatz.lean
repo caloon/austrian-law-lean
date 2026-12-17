@@ -128,7 +128,8 @@ def nochGeltendZuMachen (g : Gegner) (grundbuch : Bool) (jahrHilfe jahrGeltend :
   | .hilfeempfaenger => grundbuch || dreijahresfristOffen jahrHilfe jahrGeltend
   | .dritter => grundbuch || dreijahresfristOffen jahrHilfe jahrGeltend
 
-/-- § 22 Abs 4 Satz 2: Die Erben haften nur bis zum Wert des Nachlasses; höchstens bis zur Höhe der Kosten. -/
+/-- § 22 Abs 4 Satz 2: Die Erben haften nur bis zum Wert des Nachlasses; höchstens bis zur Höhe der Kosten. Das Modell setzt das als
+    Minimum von Nachlass und Kosten (`erbenhaftung_min` zeigt beide Schranken, `erbenhaftung_groesste`, dass keine größere Summe beide einhält). -/
 def erbenhaftung (nachlass kosten : Nat) : Nat :=
   min nachlass kosten
 
@@ -155,7 +156,9 @@ theorem weitlaeufig_unabhaengig_vom_pflegebereich (p : Bool) :
     vomErsatzDritterAusgenommen .weitlaeufigVerwandt p = true := by
   cases p <;> rfl
 
-/-- Gegenüber Erben ist das Grundbuch unerheblich (Satz 3: Erben sind ohnehin nur an die Fünfjahresgrenze gebunden; Lesart zu Satz 4). -/
+/-- Gegenüber Erben ist das Grundbuch unerheblich (Satz 3: Erben sind ohnehin nur an die Fünfjahresgrenze gebunden; Lesart zu Satz 4).
+    Das ist nur die Entfaltung von `nochGeltendZuMachen` (die Lesart steckt in der Definition, `rfl`), kein eigener Beleg; ob die
+    Grundbuch-Ausnahme gegenüber Erben gilt, sagt der Text nicht ausdrücklich. -/
 theorem erbe_grundbuch_unerheblich (j k : Nat) :
     nochGeltendZuMachen .erbe true j k = nochGeltendZuMachen .erbe false j k := rfl
 
@@ -222,6 +225,13 @@ theorem erbenhaftung_min (nachlass kosten : Nat) :
     erbenhaftung nachlass kosten ≤ nachlass ∧ erbenhaftung nachlass kosten ≤ kosten := by
   unfold erbenhaftung
   exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+
+/-- Die Haftung der Erben ist die größte Summe, die beide Schranken (Nachlasswert, Kosten) einhält: jede Summe unter beiden Schranken liegt
+    nicht über `erbenhaftung`. Zusammen mit `erbenhaftung_min` legt das den Wert fest. -/
+theorem erbenhaftung_groesste (nachlass kosten h : Nat) (h1 : h ≤ nachlass) (h2 : h ≤ kosten) :
+    h ≤ erbenhaftung nachlass kosten := by
+  unfold erbenhaftung
+  exact Nat.le_min.mpr ⟨h1, h2⟩
 
 /-- Beispiel: Nachlass 3 000 €, Kosten 5 000 €: die Erben haften nur bis 3 000 € (in Cent: 300 000 bis 500 000). -/
 example : erbenhaftung 300000 500000 = 300000 := by decide

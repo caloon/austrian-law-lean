@@ -60,7 +60,9 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
   Errichtung und den Ersterwerb von Mietwohnungen aus. Bei Eigenheimen und Eigentumswohnungen bleibt die Grenze, die
   Verordnung (§ 18 Abs 1 lit e) legt sie fest; das Modell führt sie als Wertung.
 * **Erneuerung: 20 Jahre seit der Baubewilligung, scharf** (`erneuerung_20_jahre`): Mit 19 Jahren ist die Erneuerung nach § 10
-  Abs 1 lit a ausgeschlossen, mit 20 Jahren nicht mehr.
+  Abs 1 lit a ausgeschlossen, mit 20 Jahren nicht mehr. Wer die Wohnung selbst bewohnt, braucht nach Abs 2 Staatsbürgerschaft (oder
+  Gleichstellung) und die Einkommensgrenze; wer nicht selbst bewohnt, braucht beides nicht; ein Haus des Bundes oder des Landes
+  schließt aus (`erneuerung_abs2`).
 * **Wohnbeihilfe nimmt bei gleichem Hundertsatz mit dem Einkommen ab** (`wohnbeihilfe_fallend`): Die Höhe ist der Unterschiedsbetrag
   zwischen anrechenbarem und zumutbarem Wohnungsaufwand (§ 16 Abs 1). Der zumutbare Aufwand ist ein Hundertsatz des Einkommens
   (§ 16 Abs 3). **Annahme:** ein einheitlicher Hundertsatz (`prozent` ist im Satz fest); § 16 Abs 3 lässt den Hundertsatz von Haushaltsgröße
@@ -77,6 +79,8 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 * Die Verordnung nach § 18 Abs 1 (Einkommensgrenzen lit e, Hundertsatz lit j, Kostenobergrenzen lit c, energetische
   Mindestanforderungen lit d, anrechenbare Nutzfläche lit i): Das Modell führt die Grenze und den Hundertsatz als Eingabe.
 * § 3 Abs 3 (Ersterwerb innerhalb von drei Jahren nach Meldung der Vollendung): nicht modelliert.
+* § 3 Abs 2 lit a Z 4 und Z 5 (Errichtung von Wohnungen durch Zu-, Ein- und Umbauten, Wohnungserweiterungen): sind kein `Vorhaben` des Modells und
+  nicht modelliert (die Erneuerung nach § 10 ist ein anderes Vorhaben).
 * § 3 Abs 2 lit b bis f (welche Vorhaben Gemeinden, Bauvereinigungen, Unternehmungen und juristische Personen gefördert bekommen):
   nicht modelliert; für sie ist ein Neubau ohne feststehenden Ausschluss `offen` (`anderer_neubau_offen`).
 * § 4 Abs 1 lit b bis d (Kostenobergrenzen, Bauausführung, energetische Mindestanforderungen): Das Modell prüft nur die
@@ -278,12 +282,31 @@ def bedarfFehltEngeLesart (f : Fall) : Bool :=
   f.vorhaben == .mietwohnung && !f.bedarfDringend
 
 theorem lesarten_mietwohnung_bedarf :
-    ergebnis beispielMietwohnungOhneBedarf = .ja ∧ bedarfFehltEngeLesart beispielMietwohnungOhneBedarf = true := by
+    ergebnis beispielMietwohnungOhneBedarf = .ja ∧ bedarfFehltEngeLesart beispielMietwohnungOhneBedarf = true ∧
+    bedarfFehltEngeLesart beispielMietwohnungOhneGrenze = false ∧
+    bedarfFehltEngeLesart { beispielEigenheim with bedarfDringend := false } = false := by
+  decide
+
+/-- Eigenheim und Eigentumswohnung brauchen den dringenden Bedarf (§ 4 Abs 2 lit a): ohne ihn `nein`, auch bei eingehaltener Grenze. -/
+theorem eigentum_braucht_bedarf :
+    ergebnis { beispielEigenheim with bedarfDringend := false } = .nein ∧
+    ergebnis { beispielEigenheim with vorhaben := .eigentumswohnung, bedarfDringend := false } = .nein := by
   decide
 
 /-- § 10 Abs 1 lit a: Mit 19 Jahren seit der Baubewilligung ist die Erneuerung nicht zulässig, mit 20 Jahren schon. -/
 theorem erneuerung_20_jahre :
     ergebnis beispielErneuerung19 = .nein ∧ erneuerungFeststehendAusgeschlossen beispielErneuerung20 = false := by
+  decide
+
+/-- Erneuerung (§ 10 Abs 2): Wer die Wohnung selbst bewohnt, braucht Staatsbürgerschaft (oder Gleichstellung) und die Einkommensgrenze (Wertung);
+    wer sie nicht selbst bewohnt, braucht beides nicht (`ja`); ein Haus des Bundes oder des Landes (lit e) schließt aus. -/
+theorem erneuerung_abs2 :
+    ergebnis { beispielErneuerung20 with selbstBewohnt := false, staatsbuergerOderGleichgestellt := false, haushaltseinkommenInGrenze := .nein } = .ja ∧
+    ergebnis { beispielErneuerung20 with staatsbuergerOderGleichgestellt := false } = .nein ∧
+    ergebnis beispielErneuerung20 = .ja ∧
+    ergebnis { beispielErneuerung20 with haushaltseinkommenInGrenze := .offen } = .offen ∧
+    ergebnis { beispielErneuerung20 with haushaltseinkommenInGrenze := .nein } = .nein ∧
+    ergebnis { beispielErneuerung20 with nichtBundOderLandEigentum := false, selbstBewohnt := false } = .nein := by
   decide
 
 /-- Die Zumutbarkeit ist ein Hundertsatz, exakt: 25 % von 120 000 Cent sind 30 000 Cent, die Beihilfe bei 50 000 Cent

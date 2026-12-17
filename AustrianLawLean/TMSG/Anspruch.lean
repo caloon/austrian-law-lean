@@ -29,28 +29,34 @@ Zitate (wörtlich, Auszüge):
   decken kann oder b) […]“ (Die Notlage ist im Modell nicht geprüft.)
 
 Die Fünfjahresfrist ist im Modell als 60 volle Monate gefasst (Lesart: „seit mindestens fünf Jahren“ ohne genaue
-Tageszählung). Die Ausschlüsse des § 3 Abs 4 lit a bis d sind Tatsachen und stehen fest, sobald die Eingabe sie
-angibt. Die Gleichstellung nach § 3 Abs 1 Satz 2 ist eine Wertung (`zwingendGeboten`), die der Aufrufer entscheidet.
+Tageszählung; ein Satz zeigt den Unterschied zur Tageszählung nicht, die Monate sind die kleinste Einheit des Modells). Die Ausschlüsse
+des § 3 Abs 4 lit a bis f sind Tatsachen und stehen fest, sobald die Eingabe sie angibt. ‚Zwingend geboten und nach Anhörung
+festgestellt‘ (§ 3 Abs 1 Satz 1 „unbeschadet“ und Satz 2) ist eine Wertung (`zwingendGeboten`), die der Aufrufer entscheidet.
+Sie fasst zwei Fragen in einer Eingabe zusammen (Rechtsfrage ‚zwingend geboten‘, Verfahrensfrage ‚festgestellt nach Anhörung‘; Sammelwertung,
+Vereinfachung): `.ja` heißt, beides liegt vor, `.nein`, die Voraussetzung fehlt, `.offen`, es ist nicht entschieden (`zwingend_geboten_sammelwertung`).
 
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur --suchworte "Mindestsicherung Fünfjahresfrist" --gericht Lvwg` (44 Treffer, die ersten
 zehn gelesen; ein Entscheid des LVwG Tirol vom 6. November 2026 betrifft § 3 MSG Tir, LVwG-2025/21/3070-118,
-ECLI:AT:LVWGTI:2026:LVwG.2025.21.3070.118). Die Entscheidung wendet den Wortlaut an und stellt keinen Rechtssatz
-auf, der über ihn hinausgeht; sie ist hier nur als Quelle genannt. Beim Gerichtshof (VwGH) gab es zu `MSG Tir §3`
+ECLI:AT:LVWGTI:2026:LVwG.2025.21.3070.118). Nur der Verfahrensgang ist gelesen, nicht die Begründung: Der angefochtene Bescheid vom
+10. 11. 2025 stützt sich auf ‚§ 3 Abs 4 lit d‘ im Sinn des Arbeitnehmer- und Daueraufenthaltsrechts, in der hier modellierten Fassung ab
+1. 7. 2026 ist lit d aber die Strafhaft; die Entscheidung erging also zu einer früheren Fassung des § 3. Sie ist nur als Quelle genannt und
+begründet keinen Satz. Beim Gerichtshof (VwGH) gab es zu `MSG Tir §3`
 keinen Treffer. Ein Rechtssatz, der über den Wortlaut hinausgeht, ist nicht zitiert.
 
 ## Befunde
 
-* **Die Fünfjahresregel trennt Staatsbürger und Asylberechtigte von allen anderen (`fremd_erst_nach_60_monaten`):**
-  Eine dauerhaft niedergelassene Fremde, die nicht zum Kreis des Satzes 2 gehört (Status `.fremd`), hat mit 59 Monaten
-  Aufenthalt keinen Anspruch, mit 60 Monaten schon (Lesart der Frist, siehe oben). Eine Drittstaatsangehörige im Kreis des
-  Satzes 2 ist dagegen `.gleichstellbar` und vor der Frist `offen` bis zur Entscheidung über die Gleichstellung
-  (`fremd_gegen_gleichstellbar`); der Befund sagt über sie nichts, und `.fremd` ist keine Aussage über Drittstaatsangehörige als Gruppe.
+* **Die Fünfjahresregel trennt Staatsbürger und Asylberechtigte von den Fremden (`fremd_nach_60_monaten`):** Eine Fremde mit
+  dauerhafter Niederlassung hat mit 60 Monaten Aufenthalt Anspruch (Lesart der Frist, siehe oben); mit 59 Monaten hängt der Anspruch an
+  der Gleichstellung (‚unbeschadet zwingender völker- oder unionsrechtlicher Verpflichtungen‘, Satz 2): `nein` nur, wenn sie nicht geboten ist,
+  `ja`, wenn sie geboten und festgestellt ist, sonst `offen`. Das Modell setzt kein festes ‚nein‘ vor Fristablauf.
 * **Feststehende Ausschlüsse gehen vor der offenen Gleichstellung (`strafhaft_schlaegt_offen`):** Wer in Strafhaft ist,
   hat keinen Anspruch, auch wenn die Gleichstellung nach Satz 2 offen ist (Wortlaut: „jedenfalls“ in Abs 4).
-* **Gleichstellung vor Ablauf der Frist ist nur eine Wertung (`gleichstellung_nur_vor_frist`):** Ohne Feststellung nach
-  Anhörung der Fremdenbehörde bleibt der Anspruch offen; mit der Frist nach 60 Monaten entfällt die Wertung.
+* **Gleichstellung vor Ablauf der Frist ist nur eine Wertung (`gleichstellung_nur_vor_frist`):** Ohne Entscheidung darüber bleibt der
+  Anspruch offen; mit der Frist nach 60 Monaten entfällt die Wertung.
+* **Jeder Ausschluss des Abs 4 wirkt einzeln (`ausschluss_je_grund`):** Fehlender Aufenthalt, Grundversorgung, Ausreisepflicht, Strafhaft,
+  Tourist und Studierende ohne Erwerb führen je für sich zu `nein`, auch bei Staatsbürgern.
 
 ## Nicht modelliert
 
@@ -59,15 +65,15 @@ keinen Treffer. Ein Rechtssatz, der über den Wortlaut hinausgeht, ist nicht zit
   aus dem Grundversorgungsgesetz hergeleitet.
 * Die Leistung nach § 3 Abs 3 (Grundleistungen auf Grundlage des Privatrechts für rechtmäßig Aufhältige ohne Anspruch,
   zur Vermeidung besonderer Härten): Sie ist kein Anspruch und hier nicht modelliert; `anspruch` gibt dafür `nein` aus.
-* Subsidiär Schutzberechtigte: Der Wortlaut nennt sie nicht ausdrücklich. Sie fallen unter „Fremde“ und brauchen die Fünfjahresfrist,
-  außer das Grundversorgungsgesetz ist auf sie anzuwenden (§ 3 Abs 4 lit b). Ein anderes Land (Kärnten) schließt sie ausdrücklich aus.
+* Subsidiär Schutzberechtigte: Der Wortlaut nennt sie nicht; sie fallen als Fremde unter Satz 1 (fünf Jahre) und gegebenenfalls unter
+  § 3 Abs 4 lit b (Grundversorgung); das Modell unterscheidet sie nicht von anderen Fremden. Ein anderes Land (Kärnten) schließt sie ausdrücklich aus.
 * Die Wartefrist im Einzelnen (genaue Tage, Unterbrechungen, Zählung bei Wechsel des Bundeslandes).
 * Die Leistungsarten und ihre Höhe (§§ 4 bis 14), siehe `TMSG/Leistungen.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3 MSG Tir (Tiroler Mindestsicherung, Anspruch) | `fremd_erst_nach_60_monaten`, `strafhaft_schlaegt_offen`, `gleichstellung_nur_vor_frist`
+-- Modultabelle: §§ 1, 2, 3 MSG Tir (Tiroler Mindestsicherung, Anspruch) | `fremd_nach_60_monaten`, `strafhaft_schlaegt_offen`, `gleichstellung_nur_vor_frist`
 
 namespace AustrianLawLean.TMSG.Anspruch
 
@@ -80,13 +86,9 @@ inductive Status where
   | staatsbuerger
   /-- Asylberechtigte: Anspruch ohne Wartefrist (§ 3 Abs 1 Satz 1). -/
   | asylberechtigt
-  /-- Aufenthaltsberechtigte Unionsbürger, EWR- und Schweizer Staatsangehörige, Drittstaatsangehörige: vor Ablauf der Frist nur
-      nach Wertung (§ 3 Abs 1 Satz 2). -/
-  | gleichstellbar
-  /-- Sonstige Fremde, für die die Gleichstellung nach Satz 2 nicht in Frage kommt (die Person gehört nicht zum Kreis der
-      aufenthaltsberechtigten Unionsbürger, EWR-, Schweizer und Drittstaatsangehörigen des Satzes 2): Anspruch nur nach fünf Jahren
-      dauerhafter Niederlassung (§ 3 Abs 1 Satz 1). Wer zu diesem Kreis gehört, ist `gleichstellbar`, auch als Drittstaatsangehörige;
-      die Zugehörigkeit zum Kreis ist eine Eingabe, die der Aufrufer mit dem Status entscheidet. -/
+  /-- Fremde: aufenthaltsberechtigte Unionsbürger, EWR- und Schweizer Staatsangehörige, Drittstaatsangehörige und sonstige. Anspruch
+      nach fünf Jahren dauerhafter Niederlassung (§ 3 Abs 1 Satz 1); davor nur, wenn die Gleichstellung zwingend geboten und festgestellt
+      ist (Satz 1 ‚unbeschadet‘, Satz 2; `zwingendGeboten`). -/
   | fremd
   deriving DecidableEq, Repr
 
@@ -94,7 +96,8 @@ inductive Status where
 structure Person where
   /-- Gruppe nach § 3 Abs 1. -/
   status : Status
-  /-- Dauer des dauerhaften, tatsächlichen und rechtmäßigen Aufenthalts im Bundesgebiet in Monaten (§ 3 Abs 1 Satz 1). -/
+  /-- Dauer des tatsächlichen und rechtmäßigen Aufenthalts im Bundesgebiet in vollen Monaten (§ 3 Abs 1 Satz 1; ‚dauerhaft‘ steht im Text
+      bei der Niederlassung, siehe `dauerhaftNiedergelassen`). -/
   monateAufenthalt : Nat
   /-- Dauerhaft niedergelassen (§ 3 Abs 1 Satz 1, Tatsache). -/
   dauerhaftNiedergelassen : Bool
@@ -113,11 +116,11 @@ structure Person where
   studierendOhneErwerb : Bool
   /-- In Strafhaft nach einer unbedingten Freiheitsstrafe von mindestens sechs Monaten (§ 3 Abs 4 lit d, für die Dauer der Haft). -/
   strafhaft : Bool
-  /-- Die Gleichstellung ist zwingend geboten und nach Anhörung der Fremdenbehörde festgestellt (§ 3 Abs 1 Satz 2). Wertung, keine
-      Voreinstellung: der Aufrufer entscheidet sie ausdrücklich. -/
+  /-- Die Gleichstellung ist zwingend geboten und nach Anhörung der Fremdenbehörde festgestellt (§ 3 Abs 1 Satz 1 ‚unbeschadet‘ und Satz 2).
+      Wertung (Sammelwertung für zwei Fragen, siehe Kopf), keine Voreinstellung: der Aufrufer entscheidet sie ausdrücklich. -/
   zwingendGeboten : Wertung
 
-/-- § 3 Abs 4 lit a bis d: die Ausschlüsse, die feststehen, sobald die Tatsachen gegeben sind. -/
+/-- § 3 Abs 4 lit a bis f: die Ausschlüsse, die feststehen, sobald die Tatsachen gegeben sind. -/
 def ausgeschlossen (p : Person) : Bool :=
   !p.tatsaechlichInTirol || p.grundversorgung || p.ausreisepflichtig || p.strafhaft
     || p.tourist || p.studierendOhneErwerb
@@ -134,20 +137,13 @@ def anspruch (p : Person) : Wertung :=
   else match p.status with
     | .staatsbuerger => ja
     | .asylberechtigt => ja
-    | .fremd => if fuenfJahre p then ja else nein
-    | .gleichstellbar => if fuenfJahre p then ja else p.zwingendGeboten
+    | .fremd => if fuenfJahre p then ja else p.zwingendGeboten
 
-/-- Muster: eine dauerhaft niedergelassene Fremde in Tirol mit `m` Monaten Aufenthalt, ohne Ausschluss, die nicht zum Kreis des Satzes 2
-    gehört (Status `.fremd`, keine Gleichstellungsfrage; `zwingendGeboten` ist deshalb ohne Wirkung). Für Drittstaatsangehörige im
-    Kreis des Satzes 2 gilt `musterGleichstellbar`. -/
+/-- Muster: eine dauerhaft niedergelassene Fremde in Tirol mit `m` Monaten Aufenthalt, ohne Ausschluss, Gleichstellung nicht entschieden. -/
 def musterFremd (m : Nat) : Person :=
   { status := .fremd, monateAufenthalt := m, dauerhaftNiedergelassen := true, wohnsitzOderAufenthaltTirol := true,
     tatsaechlichInTirol := true, grundversorgung := false, ausreisepflichtig := false, strafhaft := false,
     tourist := false, studierendOhneErwerb := false, zwingendGeboten := offen }
-
-/-- Muster: Gleichstellbare Person mit `m` Monaten Aufenthalt, sonst wie `musterFremd`. -/
-def musterGleichstellbar (m : Nat) : Person :=
-  { musterFremd m with status := .gleichstellbar }
 
 /-- Muster: österreichische Staatsbürgerin in Tirol, ohne Ausschluss. -/
 def musterStaatsbuerger : Person :=
@@ -160,9 +156,11 @@ theorem fuenfJahre_mono (p : Person) (h : fuenfJahre p = true) :
   simp only [Bool.and_eq_true, decide_eq_true_eq] at *
   exact ⟨h.1, Nat.le_succ_of_le h.2⟩
 
-/-- Grenze der Fünfjahresfrist: 59 Monate reichen nicht, 60 Monate reichen. -/
-theorem fremd_erst_nach_60_monaten :
-    anspruch (musterFremd 59) = nein ∧ anspruch (musterFremd 60) = ja := by
+/-- Grenze der Fünfjahresfrist: Mit 59 Monaten und nicht entschiedener Gleichstellung ist der Anspruch `offen`, mit verneinter `nein`, mit 60
+    Monaten `ja` (auch bei verneinter Gleichstellung). -/
+theorem fremd_nach_60_monaten :
+    anspruch (musterFremd 59) = offen ∧ anspruch { musterFremd 59 with zwingendGeboten := nein } = nein ∧
+    anspruch { musterFremd 60 with zwingendGeboten := nein } = ja ∧ anspruch (musterFremd 60) = ja := by
   decide
 
 /-- Staatsbürger und Asylberechtigte brauchen keine Wartefrist. -/
@@ -173,15 +171,15 @@ theorem staatsbuerger_ohne_wartefrist :
 
 /-- Feststehender Ausschluss (Strafhaft) schlägt die offene Gleichstellung. -/
 theorem strafhaft_schlaegt_offen :
-    anspruch { musterGleichstellbar 12 with strafhaft := true, zwingendGeboten := offen } = nein := by
+    anspruch { musterFremd 12 with strafhaft := true, zwingendGeboten := offen } = nein := by
   decide
 
 /-- Vor Ablauf der Frist entscheidet allein die Wertung über die Gleichstellung (Satz 2); mit fünf Jahren braucht es sie nicht. -/
 theorem gleichstellung_nur_vor_frist :
-    anspruch { musterGleichstellbar 12 with zwingendGeboten := offen } = offen ∧
-    anspruch { musterGleichstellbar 12 with zwingendGeboten := ja } = ja ∧
-    anspruch { musterGleichstellbar 12 with zwingendGeboten := nein } = nein ∧
-    anspruch { musterGleichstellbar 60 with zwingendGeboten := nein } = ja := by
+    anspruch { musterFremd 12 with zwingendGeboten := offen } = offen ∧
+    anspruch { musterFremd 12 with zwingendGeboten := ja } = ja ∧
+    anspruch { musterFremd 12 with zwingendGeboten := nein } = nein ∧
+    anspruch { musterFremd 60 with zwingendGeboten := nein } = ja := by
   decide
 
 /-- Kein Hauptwohnsitz und kein Aufenthalt in Tirol: kein Anspruch, auch für Staatsbürger (§ 3 Abs 2). -/
@@ -189,11 +187,24 @@ theorem ohne_tirol_kein_anspruch :
     anspruch { musterStaatsbuerger with wohnsitzOderAufenthaltTirol := false } = nein := by
   decide
 
-/-- Derselbe Aufenthalt, verschiedener Status: Wer nicht zum Kreis des Satzes 2 gehört (`.fremd`), hat vor der Frist `nein`; wer dazu
-    gehört (`.gleichstellbar`), hängt von der Wertung ab. Der Status ist also eine Eingabe über den Kreis, kein Ergebnis. -/
-theorem fremd_gegen_gleichstellbar :
-    anspruch { musterFremd 59 with zwingendGeboten := ja } = nein ∧
-    anspruch { musterGleichstellbar 59 with zwingendGeboten := ja } = ja := by
+/-- Die Wertung `zwingendGeboten` fasst zwei Fragen zusammen (Rechtsfrage und Verfahren): Ob die Gleichstellung ‚geboten, aber nicht
+    festgestellt‘ als `.nein` oder `.offen` einzugeben ist, entscheidet der Aufrufer; das Modell unterscheidet es nicht. Beide Eingaben
+    führen vor Fristablauf zu verschiedenen Antworten (`nein` gegen `offen`), nach Fristablauf zu keiner. -/
+theorem zwingend_geboten_sammelwertung :
+    anspruch { musterFremd 12 with zwingendGeboten := nein } ≠ anspruch { musterFremd 12 with zwingendGeboten := offen } ∧
+    anspruch { musterFremd 60 with zwingendGeboten := nein } = anspruch { musterFremd 60 with zwingendGeboten := offen } := by
+  decide
+
+/-- Jeder Ausschluss des Abs 4 (lit a, b, c, d, e, f) wirkt einzeln: Eine Staatsbürgerin, bei der genau er vorliegt, hat keinen Anspruch;
+    ohne ihn hat sie ihn. -/
+theorem ausschluss_je_grund :
+    anspruch { musterStaatsbuerger with tatsaechlichInTirol := false } = nein ∧
+    anspruch { musterStaatsbuerger with grundversorgung := true } = nein ∧
+    anspruch { musterStaatsbuerger with ausreisepflichtig := true } = nein ∧
+    anspruch { musterStaatsbuerger with strafhaft := true } = nein ∧
+    anspruch { musterStaatsbuerger with tourist := true } = nein ∧
+    anspruch { musterStaatsbuerger with studierendOhneErwerb := true } = nein ∧
+    anspruch musterStaatsbuerger = ja := by
   decide
 
 /-- Monotonie nur für das Muster `musterFremd m` (nicht für jede `Person`): ab 60 Monaten Anspruch, bei jeder längeren Dauer. -/

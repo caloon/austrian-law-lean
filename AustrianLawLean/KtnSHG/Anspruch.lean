@@ -27,8 +27,10 @@ Zitate (wörtlich, Auszüge):
   erbracht werden, die sich rechtmäßig im Österreich aufhalten, wenn dies auf Grund der persönlichen, sozialen oder
   wirtschaftlichen Verhältnisse dieser Personen zur Vermeidung einer besonderen sozialen Härte […] geboten erscheint.“
 
-Die Fünfjahresfrist ist im Modell 60 volle Monate (Lesart). Die Ausnahme nach Abs 7 ist eine Wertung
-(`haerteAusnahme`); sie ersetzt nur Abs 3 und 4, nicht die Ausschlüsse des Abs 5.
+Die Fünfjahresfrist ist im Modell 60 volle Monate (Lesart; die Monate sind die kleinste Einheit des Modells). Die Ausnahme nach Abs 7 ist
+eine Wertung (`haerteAusnahme`); sie ersetzt nur Abs 3 und 4, nicht die Ausschlüsse des Abs 5. ‚Zwingend geboten und nach Anhörung
+festgestellt‘ (Abs 3 „unbeschadet“, Abs 4) ist eine Sammelwertung für zwei Fragen (Rechtsfrage und Verfahren, Vereinfachung;
+`zwingend_geboten_sammelwertung`).
 
 ## Rechtsprechung
 
@@ -41,8 +43,10 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §6"` beim `Vwgh` und beim
   (siehe `TMSG/Anspruch.lean`). Die Unterschiede sind Lesart des Wortlauts, kein Befund über die Praxis.
 * **Die Ausnahme nach Abs 7 öffnet die Fünfjahresregel nur im Einzelfall (`ausnahme_offen_bleibt`, `haerte_ist_befugnis_kein_anspruch`):**
   Ein `ja` auf diesem Weg heißt nur, dass die Voraussetzung der Befugnis (‚dürfen … erbracht werden‘, Abs 8: Privatwirtschaftsverwaltung)
-  erfüllt ist, kein Rechtsanspruch (`aufAnspruchFestgestellt`). Eine Fremde (Status `.fremd`, nicht im Kreis des Abs 4) mit zwölf
-  Monaten ist ohne Ausnahme nicht berechtigt; die Entscheidung über die Härte bleibt bis zu ihrer Entscheidung offen.
+  erfüllt ist, kein Rechtsanspruch (`aufAnspruchFestgestellt`). Eine Fremde mit zwölf Monaten Aufenthalt ist ohne Gleichstellung und
+  ohne Härte-Ausnahme nicht berechtigt (`nein`); solange beide offen sind, ist es der Anspruch auch.
+* **Jeder Ausschluss wirkt einzeln (`ausschluss_je_grund`):** Ausreisepflicht, Strafhaft, Versorgung nach Z 6, stationäre Einrichtung
+  (Z 7), Asylwerber und subsidiär Schutzberechtigte führen je für sich zu `nein`, auch bei einem Staatsbürger oder mit fünf Jahren.
 * **Abs 5 geht der Ausnahme vor (`asylwerber_bleibt_ausgeschlossen`):** Ein Asylwerber bleibt für §§ 12 bis 17 auch dann
   ausgeschlossen, wenn die Härte feststünde, weil Abs 7 dort nur Abs 3 und 4 erfasst. Für §§ 18 bis 20 erfasst Abs 7 dagegen
   „abweichend von Abs. 1 bis 5“; diese Leistungsarten sind hier nicht modelliert, deshalb gilt der Befund nur für §§ 12 bis 17.
@@ -72,11 +76,8 @@ inductive Status where
   | staatsbuerger
   /-- Asylberechtigte (Abs 3). -/
   | asylberechtigt
-  /-- Aufenthaltsberechtigte Unionsbürger, Schweizer, Drittstaatsangehörige (Abs 4). -/
-  | gleichstellbar
-  /-- Sonstige Fremde, für die die Gleichstellung nach Abs 4 nicht in Frage kommt (nicht im Kreis der aufenthaltsberechtigten
-      Unionsbürger, Schweizer und Drittstaatsangehörigen des Abs 4); wer zu diesem Kreis gehört, ist `gleichstellbar`, auch als
-      Drittstaatsangehörige (Abs 3). -/
+  /-- Fremde (aufenthaltsberechtigte Unionsbürger, Schweizer, Drittstaatsangehörige und sonstige, Abs 3 und 4): Anspruch nach fünf Jahren;
+      davor nur bei zwingend gebotener und festgestellter Gleichstellung (Abs 3 ‚unbeschadet‘, Abs 4) oder bei der Ausnahme nach Abs 7. -/
   | fremd
   /-- Subsidiär Schutzberechtigte (Abs 5 Z 5). -/
   | subsidiaer
@@ -90,7 +91,8 @@ structure Person where
   status : Status
   /-- Hauptwohnsitz und tatsächlicher Aufenthalt in Kärnten (Abs 1, Tatsache). -/
   wohnsitzUndAufenthaltKtn : Bool
-  /-- Dauer des dauerhaften, tatsächlichen und rechtmäßigen Aufenthalts in Monaten (Abs 3). -/
+  /-- Dauer des tatsächlichen und rechtmäßigen Aufenthalts im Bundesgebiet in vollen Monaten (Abs 3; ‚dauerhaft‘ steht im Text nur bei der
+      Niederlassung, siehe `dauerhaftNiedergelassen`). -/
   monateAufenthalt : Nat
   /-- Dauerhaft niedergelassen (Abs 3). -/
   dauerhaftNiedergelassen : Bool
@@ -105,15 +107,16 @@ structure Person where
   stationaer : Bool
   /-- Rechtmäßiger Aufenthalt im Bundesgebiet (Voraussetzung der Ausnahme nach Abs 7). -/
   rechtmaessig : Bool
-  /-- Gleichstellung nach Abs 4 ist zwingend geboten und festgestellt (Wertung). -/
+  /-- Die Gleichstellung ist zwingend geboten und nach Anhörung der Fremdenbehörde festgestellt (Abs 3 ‚unbeschadet‘, Abs 4; Wertung, Sammelwertung für
+      zwei Fragen). -/
   zwingendGeboten : Wertung
   /-- Besondere soziale Härte im Einzelfall nach Abs 7 (Wertung). -/
   haerteAusnahme : Wertung
 
-/-- § 6 Abs 5 Z 2 bis 7 und Abs 3 Satz 1 Z 1 (Aufenthalt): Ausschlüsse, die feststehen. -/
+/-- § 6 Abs 5 Z 3, 4, 6 und 7: Ausschlüsse aus Tatsachen, die feststehen. Die Ausschlüsse nach dem Status (Z 2 Asylwerber, Z 5 subsidiär
+    Schutzberechtigte) stehen in `anspruch`, der fehlende Aufenthalt (Z 1) bei `wohnsitzUndAufenthaltKtn`. -/
 def ausgeschlossen (p : Person) : Bool :=
-  p.status == .asylwerber || p.status == .subsidiaer || p.ausreisepflichtig || p.strafhaft
-    || p.anderweitigVersorgt || p.stationaer
+  p.ausreisepflichtig || p.strafhaft || p.anderweitigVersorgt || p.stationaer
 
 /-- § 6 Abs 3 („seit mindestens fünf Jahren“), Lesart: 60 volle Monate. -/
 def fuenfJahre (p : Person) : Bool :=
@@ -134,8 +137,7 @@ def anspruch (p : Person) : Wertung :=
   else match p.status with
     | .staatsbuerger => ja
     | .asylberechtigt => ja
-    | .fremd => if fuenfJahre p then ja else ausnahme p
-    | .gleichstellbar => if fuenfJahre p then ja else oder p.zwingendGeboten (ausnahme p)
+    | .fremd => if fuenfJahre p then ja else oder p.zwingendGeboten (ausnahme p)
     | .subsidiaer => nein
     | .asylwerber => nein
 
@@ -143,19 +145,41 @@ def anspruch (p : Person) : Wertung :=
     nach Abs 4) und nicht nur auf die Befugnis des Abs 7 (‚dürfen … erbracht werden‘, Privatwirtschaftsverwaltung nach Abs 8)? `false` heißt nur ‚nicht festgestellt‘ (auch bei offener Gleichstellung), nicht ‚kein Rechtsanspruch‘. -/
 def aufAnspruchFestgestellt (p : Person) : Bool :=
   p.status == .staatsbuerger || p.status == .asylberechtigt || fuenfJahre p
-    || (p.status == .gleichstellbar && p.zwingendGeboten == ja)
+    || (p.status == .fremd && p.zwingendGeboten == ja)
 
-/-- Muster: dauerhaft niedergelassene Fremde in Kärnten mit `m` Monaten, ohne Ausschluss, ohne Ausnahme (`nein`), nicht im Kreis des
-    Abs 4 (Status `.fremd`; Drittstaatsangehörige im Kreis des Abs 4 sind `.gleichstellbar`). -/
+/-- Muster: dauerhaft niedergelassene Fremde in Kärnten mit `m` Monaten, ohne Ausschluss, Gleichstellung und Härte-Ausnahme verneint. -/
 def musterFremd (m : Nat) : Person :=
   { status := .fremd, wohnsitzUndAufenthaltKtn := true, monateAufenthalt := m, dauerhaftNiedergelassen := true,
     ausreisepflichtig := false, strafhaft := false, anderweitigVersorgt := false, stationaer := false,
     rechtmaessig := true,
-    zwingendGeboten := offen, haerteAusnahme := nein }
+    zwingendGeboten := nein, haerteAusnahme := nein }
 
-/-- Grenze der Fünfjahresfrist: 59 Monate reichen nicht, 60 Monate reichen. -/
+/-- Muster: österreichische Staatsbürgerin in Kärnten, ohne Ausschluss. -/
+def musterStaatsbuerger : Person :=
+  { musterFremd 0 with status := .staatsbuerger }
+
+/-- Grenze der Fünfjahresfrist (ohne Gleichstellung, ohne Härte): 59 Monate reichen nicht, 60 Monate reichen. -/
 theorem fremd_grenze_60_monate :
     anspruch (musterFremd 59) = nein ∧ anspruch (musterFremd 60) = ja := by
+  decide
+
+/-- Staatsbürger und Asylberechtigte brauchen keine Wartefrist (Abs 3), aber den Aufenthalt in Kärnten (Abs 1). -/
+theorem staatsbuerger_ohne_wartefrist :
+    anspruch musterStaatsbuerger = ja ∧ anspruch { musterStaatsbuerger with status := .asylberechtigt } = ja ∧
+    anspruch { musterStaatsbuerger with wohnsitzUndAufenthaltKtn := false } = nein := by
+  decide
+
+/-- Jeder Ausschluss des Abs 5 wirkt einzeln: Z 3 (ausreisepflichtig), Z 4 (Strafhaft), Z 6 (andere Versorgung), Z 7 (stationäre Einrichtung),
+    Z 2 (Asylwerber) und Z 5 (subsidiär Schutzberechtigte). Eine Staatsbürgerin, bei der genau er vorliegt, hat keinen Anspruch. -/
+theorem ausschluss_je_grund :
+    anspruch { musterStaatsbuerger with ausreisepflichtig := true } = nein ∧
+    anspruch { musterStaatsbuerger with strafhaft := true } = nein ∧
+    anspruch { musterStaatsbuerger with anderweitigVersorgt := true } = nein ∧
+    anspruch { musterStaatsbuerger with stationaer := true } = nein ∧
+    anspruch { musterStaatsbuerger with status := .asylwerber } = nein ∧
+    anspruch { musterStaatsbuerger with status := .subsidiaer } = nein ∧
+    anspruch { musterFremd 60 with ausreisepflichtig := true } = nein ∧
+    anspruch { musterFremd 60 with strafhaft := true, zwingendGeboten := ja } = nein := by
   decide
 
 /-- Der Weg über Abs 7 ist eine Befugnis, kein Rechtsanspruch: `anspruch = ja` bei festgestellter Härte, aber `aufAnspruchFestgestellt = false`. -/
@@ -164,11 +188,30 @@ theorem haerte_ist_befugnis_kein_anspruch :
     aufAnspruchFestgestellt (musterFremd 60) = true := by
   decide
 
-/-- Derselbe Aufenthalt, verschiedener Status: Wer nicht zum Kreis des Abs 4 gehört (`.fremd`), hat vor der Frist ohne Härte `nein`; wer
-    dazu gehört (`.gleichstellbar`), hat bei festgestellter zwingender Gleichstellung `ja`. -/
-theorem fremd_gegen_gleichstellbar :
-    anspruch { musterFremd 12 with zwingendGeboten := ja } = nein ∧
-    anspruch { musterFremd 12 with status := .gleichstellbar, zwingendGeboten := ja } = ja := by
+/-- Die Gleichstellung (Abs 3 ‚unbeschadet‘, Abs 4) ist vor Fristablauf ein Weg zum Anspruch: Bei festgestellter zwingender Gebotenheit
+    `ja` (und als Rechtsanspruch festgestellt), bei verneinter und ohne Härte `nein`; die Ausnahme nach Abs 7 ist ein eigener Weg. -/
+theorem gleichstellung_vor_frist :
+    anspruch { musterFremd 12 with zwingendGeboten := ja } = ja ∧ aufAnspruchFestgestellt { musterFremd 12 with zwingendGeboten := ja } = true ∧
+    aufAnspruchFestgestellt { musterFremd 12 with zwingendGeboten := nein } = false ∧
+    aufAnspruchFestgestellt { musterFremd 12 with zwingendGeboten := offen } = false ∧
+    aufAnspruchFestgestellt musterStaatsbuerger = true ∧
+    aufAnspruchFestgestellt { musterStaatsbuerger with status := .asylberechtigt } = true ∧
+    anspruch { musterFremd 12 with zwingendGeboten := nein } = nein := by
+  decide
+
+/-- Die Wertung `zwingendGeboten` fasst zwei Fragen zusammen (Rechtsfrage und Verfahren); ‚geboten, aber nicht festgestellt‘ gibt der
+    Aufrufer als `nein` oder `offen` ein, das Modell unterscheidet es nicht. Die Eingaben führen vor Fristablauf zu verschiedenen Antworten
+    (`nein` gegen `offen`), nach Fristablauf zu keiner. -/
+theorem zwingend_geboten_sammelwertung :
+    anspruch { musterFremd 12 with zwingendGeboten := nein } ≠ anspruch { musterFremd 12 with zwingendGeboten := offen } ∧
+    anspruch { musterFremd 60 with zwingendGeboten := nein } = anspruch { musterFremd 60 with zwingendGeboten := offen } := by
+  decide
+
+/-- Die Ausnahme nach Abs 7 gilt nur für rechtmäßig Aufhältige: Ohne rechtmäßigen Aufenthalt ist auch eine festgestellte Härte wirkungslos. -/
+theorem ausnahme_nur_rechtmaessig :
+    anspruch { musterFremd 12 with rechtmaessig := false, haerteAusnahme := ja } = nein ∧
+    anspruch { musterFremd 12 with rechtmaessig := true, haerteAusnahme := ja } = ja ∧
+    anspruch { musterFremd 12 with rechtmaessig := false, haerteAusnahme := offen } = nein := by
   decide
 
 /-- Subsidiär Schutzberechtigte sind ausgeschlossen, auch nach 60 Monaten, mit Gleichstellung und Ausnahme. -/
@@ -188,11 +231,11 @@ theorem ausnahme_offen_bleibt :
     anspruch { musterFremd 12 with haerteAusnahme := nein } = nein := by
   decide
 
-/-- Gleichstellbare vor Ablauf der Frist: Gleichstellung (Abs 4) oder Härte (Abs 7) genügt; beide verneint ergibt nein. -/
+/-- Fremde vor Ablauf der Frist: Gleichstellung (Abs 4) oder Härte (Abs 7) genügt; beide verneint ergibt nein. -/
 theorem gleichstellbar_oder_haerte :
-    anspruch { musterFremd 12 with status := .gleichstellbar, zwingendGeboten := nein, haerteAusnahme := ja } = ja ∧
-    anspruch { musterFremd 12 with status := .gleichstellbar, zwingendGeboten := nein, haerteAusnahme := nein } = nein ∧
-    anspruch { musterFremd 12 with status := .gleichstellbar, zwingendGeboten := offen, haerteAusnahme := nein } = offen := by
+    anspruch { musterFremd 12 with zwingendGeboten := nein, haerteAusnahme := ja } = ja ∧
+    anspruch { musterFremd 12 with zwingendGeboten := nein, haerteAusnahme := nein } = nein ∧
+    anspruch { musterFremd 12 with zwingendGeboten := offen, haerteAusnahme := nein } = offen := by
   decide
 
 /-- Feststehender Ausschluss (Strafhaft) geht vor der offenen Ausnahme. -/
