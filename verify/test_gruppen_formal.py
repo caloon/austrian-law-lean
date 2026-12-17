@@ -10,6 +10,7 @@ ein Muster nicht trifft (Ergebnis `None`, nie geraten), und die Erzeugung der Le
 """
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -549,7 +550,8 @@ class TestScheidemuenzen(unittest.TestCase):
     def test_legierung(self) -> None:
         self.assertEqual(gf.muenze_legierung(SM_PARA2_1974),
                          (["silber", "kupfer"], [("silber", 640), ("kupfer", 360)]))
-        self.assertEqual(gf.muenze_legierung(SM_PARA1_10S), (["kupfer", "nickel"], [("kupfer", 750), ("nickel", 250)]))
+        # „Legierung von 750 Tausendteilen Kupfer mit einem Kern aus Reinnickel“: Anteile nicht ablesbar (nicht raten)
+        self.assertEqual(gf.muenze_legierung(SM_PARA1_10S), (["kupfer", "nickel"], None))
         self.assertEqual(gf.muenze_legierung("Das 5-Groschen-Stück wird aus Zink geprägt."), (["zink"], None))
         self.assertEqual(gf.muenze_legierung(SM_ART1_1951), (["aluminium", "magnesium"], None))
         self.assertEqual(gf.muenze_legierung("Legierung von 75 v. H. Kupfer und 25 v. H. Nickel"),
@@ -611,18 +613,45 @@ class TestScheidemuenzen(unittest.TestCase):
         self.assertEqual(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE, 471, 5000), "1974-08-08")
         # die Ziffern der Nummer stehen mit Leerzeichen; die Nummer 472 gehört nicht dazu, der Nennwert muss stimmen
         self.assertIsNone(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE, 471, 2000))
-        # „Ausgegeben a m“ und „Feber“; ohne Nummer im Verzeichnis zählt der Titel mit dem Nennwert
+        self.assertIsNone(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE, 472, 5000))
+        # „Ausgegeben a m“ und „Feber“
         self.assertEqual(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE_1984, 100, 2000), "1984-02-29")
-        self.assertEqual(gf.bgbl_alt_ausgabe("Ausgegeben am 14. Juni 1948\n23. Stück\nVerordnung: Ausgabe von Scheidemünzen zu 5 Groschen.\n",
-                                             104, 5), "1948-06-14")
+        # Treffer nur über den Titel (ohne Nummer): nur mit dem Datum der Verordnung im Stück (Review K3-2), sonst nicht
+        titel = "Ausgegeben am 14. Juni 1948\n23. Stück\nVerordnung: Ausgabe von Scheidemünzen zu 5 Groschen.\n"
+        self.assertIsNone(gf.bgbl_alt_ausgabe(titel, 104, 5))
+        self.assertIsNone(gf.bgbl_alt_ausgabe(titel + "Verordnung vom 3. Mai 1948", 104, 5, "1948-05-04"))
+        self.assertEqual(gf.bgbl_alt_ausgabe(titel + "Verordnung vom 3. Mai 1948", 104, 5, "1948-05-03"), "1948-06-14")
+        self.assertIsNone(gf.bgbl_alt_ausgabe(titel + "Verordnung vom 3. Mai 1948", 104, 5, "1948-05-03", nur_nummer=True))
         self.assertIsNone(gf.bgbl_alt_ausgabe("Ausgegeben am 30. Mai 1973\n52. Stück\n238. Verordnung:\n", 234, 5000))
+
+    def test_ausgabe_aus_dem_nachbarstueck(self) -> None:
+        # BGBl. Nr. 234/1973: das PDF unter der Nummer trägt ein anderes Stück; das Nachbarstück führt die Verordnung mit Nummer und Titel
+        nachbar = ("Ausgegeben am 22. Mai 1973\n51. Stück\n233. Verordnung: Anderes\n"
+                   "2 3 4 . Verordnung: Ausgabe von Scheidemünzen zu 50 Schilling „500 Jahre Bummerlhaus in Steyr\"\n")
+        fremd = "Ausgegeben am 30. Mai 1973\n52. Stück\n238. Verordnung: Anderes\n"
+
+        class Q(gf.Quelle):
+            def __init__(self, t: dict) -> None:
+                super().__init__(holen=False)
+                self.t = t
+
+            def bgbl_alt(self, nr: int, jahr: int) -> str:
+                if (jahr, nr) not in self.t:
+                    raise gf.NichtImSpeicher(f"{nr}/{jahr}")
+                return self.t[(jahr, nr)]
+        self.assertEqual(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): fremd, (1973, 235): nachbar}), 234, 1973, 5000, "1973-05-01"), "1973-05-22")
+        # nicht im Zwischenspeicher oder ein Nachbarstück ohne die Verordnung: keine Antwort statt Raten
+        self.assertIsNone(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): fremd}), 234, 1973, 5000, "1973-05-01"))
+        self.assertIsNone(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): fremd, (1973, 235): fremd}), 234, 1973, 5000, "1973-05-01"))
+        # das Stück unter der eigenen Nummer hat Vorrang
+        self.assertEqual(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): nachbar.replace("22. Mai", "21. Mai")}), 234, 1973, 5000, None), "1973-05-21")
 
     def test_belege_stimmen_gegen_den_text(self) -> None:
         # Der Test prüft die Mechanik: Text je Stück aus Ausgabetag (Monat im Wortlaut) und den Teilstücken des Auszugs
         fertig = {}
-        for nr, jahr, iso, teile in gf.MUENZ_BELEGE:
-            monat = {v: k for k, v in gf.MONATE_ALT.items() if k != "Januar"}[int(iso[5:7])]
-            fertig[(jahr, nr)] = f"Ausgegeben am {int(iso[8:]):d}. {monat} {jahr}\n" + "\n".join(teile) + "\n"
+        for b in gf.MUENZ_BELEGE:
+            monat = {v: k for k, v in gf.MONATE_ALT.items() if k != "Januar"}[int(b.ausgabe[5:7])]
+            fertig[(b.jahr, b.nr)] = f"Ausgegeben am {int(b.ausgabe[8:]):d}. {monat} {b.jahr}\n" + "\n".join(b.teile) + "\n"
 
         class Q(gf.Quelle):
             def __init__(self, t: dict) -> None:
@@ -632,6 +661,8 @@ class TestScheidemuenzen(unittest.TestCase):
             def bgbl_alt(self, nr: int, jahr: int) -> str:
                 return self.t[(jahr, nr)]
         self.assertEqual(len(gf.muenze_belege(Q(fertig))), len(gf.MUENZ_BELEGE))
+        self.assertEqual(len(gf.MUENZ_BELEGE), 12)
+        self.assertIn((131, 1981), [(b.nr, b.jahr) for b in gf.MUENZ_BELEGE])
         schlecht = dict(fertig)
         schlecht[(1953, 64)] = schlecht[(1953, 64)].replace("Kupfer", "Blei")
         with self.assertRaises(ValueError):
@@ -640,6 +671,52 @@ class TestScheidemuenzen(unittest.TestCase):
         falscher_tag[(1963, 178)] = falscher_tag[(1963, 178)].replace("26. Juli", "27. Juli")
         with self.assertRaises(ValueError):
             gf.muenze_belege(Q(falscher_tag))
+        # der Auszug muss das geänderte Gesetz nennen (K3-1)
+        ohne = gf.MuenzBeleg(5, 1990, "1990-01-02", (178, 1963), ["Irgendein Text"])
+        with mock.patch.object(gf, "MUENZ_BELEGE", [ohne]):
+            with self.assertRaises(ValueError):
+                gf.muenze_belege(Q({(1990, 5): "Ausgegeben am 2. Jänner 1990\nIrgendein Text\n"}))
+
+    def test_reihen_aus_den_auszuegen(self) -> None:
+        r = {(x[0], x[1]): x for x in gf.muenz_reihen(gf.MUENZ_BELEGE)}
+        self.assertEqual(len(r), 9)
+        # 1963: Folgetag der Ausgabe, Reihen und Grenzen aus dem Text
+        self.assertEqual(r[(178, 1963)][2:], ("1963-07-27", [1, 2, 5, 10, 20, 50, 100, 200, 500], [500, 1000, 2000, 2500, 5000],
+                                              [2, 20, 50], [1, 10, 25], "Grenze.unbegrenzt"))
+        # 1946/1950: die höheren Werte im Privatverkehr nur bis 100 S
+        self.assertEqual(r[(146, 1946)][7], "Grenze.bis 100")
+        self.assertEqual(r[(773, 1974)][4], [500, 1000, 2000, 2500, 5000, 10000])
+        self.assertEqual(r[(118, 1980)][4], [2500, 5000, 10000, 50000])
+        self.assertEqual(gf.muenz_nennwerte(["wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5 und 10 Schilling (S);"]),
+                         [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000])
+        self.assertEqual(gf.muenz_annahme_stufen(["von 2 S, Münzen zu 10 g bis von", "20 S, zu 50 g von 50 S, die übrigen Werte ohne Begrenzung"], False),
+                         ([2, 20, 50], "Grenze.unbegrenzt"))
+        self.assertEqual(gf.muenz_annahme_stufen(["von 1 S, von 10 S, von 25 S, die höheren Werte bis zu einem Gesamtbetrag von 100 S"], True),
+                         ([1, 10, 25], "Grenze.bis 100"))
+        with self.assertRaises(ValueError):
+            gf.muenz_annahme_stufen(["von 1 S, nichts weiter"], True)
+
+    def test_rechtsstaende_gegen_die_lean_datei(self) -> None:
+        lean = (gf.ROOT / "AustrianLawLean/Gruppen/Scheidemuenzen.lean").read_text(encoding="utf-8")
+        self.assertEqual(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, lean), [])
+        # ein veränderter Wert in der Lean-Datei, ein fehlender Eintrag und eine veränderte Reihe der Belege werden gemeldet
+        schlecht = lean.replace("[2, 20, 50]", "[2, 20, 60]", 1)
+        self.assertNotEqual(schlecht, lean)
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, schlecht))
+        weniger = lean.replace("Grenze.bis 100⟩", "Grenze.bis 101⟩", 1)
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, weniger))
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE[:-3], lean))
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, "nichts"))
+
+    def test_annahme_fassungen_im_wortlaut(self) -> None:
+        # die Stufen und Grenzen der zeitabhängigen Annahmepflicht stehen im Auszug von 1946, 1953 und 1963 (Review K1-1)
+        b = {(x.nr, x.jahr): x for x in gf.MUENZ_BELEGE}
+        for k in ((146, 1946), (64, 1953)):
+            text = re.sub(r"\s+", " ", " ".join(b[k].privat))
+            self.assertIn("höheren Werte bis zu", text)
+            self.assertIn("Gesamtbetrag von 100 S", text)
+        self.assertIn("ohne Begrenzung", re.sub(r"\s+", " ", " ".join(b[(63, 1955)].silber_annahme)))
+        self.assertIn("übrigen Werte ohne Begrenzung", re.sub(r"\s+", " ", " ".join(b[(178, 1963)].privat)))
 
     def test_instanz_und_lean(self) -> None:
         docs = {"10004187": [

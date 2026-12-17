@@ -4,19 +4,33 @@ import AustrianLawLean.Gruppen.Scheidemuenzen
 namespace AustrianLawLean.Gruppen.Scheidemuenzen
 
 /-- Die Rechtsgrundlagen der Münzverordnungen: Stücke des alten BGBl (RIS, BGBl authentisch) mit Ausgabetag und wörtlichen
-Auszügen (Teilstücke der Textebene; der Erzeuger prüft jedes Teilstück gegen den Text des Stücks). -/
+Auszügen (Teilstücke der Textebene; der Erzeuger prüft jedes Teilstück gegen den Text des Stücks und `aendert`, das Gesetz, das das Stück
+begründet oder ändert, gegen den Auszug; Anführungszeichen im Auszug sind als ‚…‘ wiedergegeben). -/
 def belege : List Beleg := [
-  { bgbl := ⟨BglTeil.alt, 146, 1946⟩, ausgabe := ⟨1946, 9, 10⟩, auszug := "Metallen (Nickel, Kupfer, Aluminium, Zink […] Legierungen solcher Metalle) […] Die Münzen können auf 1, 2, 5, 10, […] 50 Groschen, 1, 2 und 5 Schilling lauten." },
-  { bgbl := ⟨BglTeil.alt, 115, 1950⟩, ausgabe := ⟨1950, 6, 24⟩, auszug := "Münzen zu 20 Groschen auszuprägen und in den Verkehr zu setzen" },
-  { bgbl := ⟨BglTeil.alt, 64, 1953⟩, ausgabe := ⟨1953, 6, 26⟩, auszug := "Metallen (Nickel, Kupfer, Aluminium, Zink […] Die Münzen können auf 1, 2, 5, 10, 20, […] 50 Groschen, 1, 2 und 5 Schilling lauten" },
-  { bgbl := ⟨BglTeil.alt, 63, 1955⟩, ausgabe := ⟨1955, 4, 29⟩, auszug := "Scheidemünzen aus Silber auszuprägen und in den Verkehr zu setzen […] Die Münzen können auf 10, 20, 25 und 50 Schilling lauten." },
-  { bgbl := ⟨BglTeil.alt, 109, 1958⟩, ausgabe := ⟨1958, 6, 6⟩, auszug := "Das Silbermünzengesetz, BGBl. Nr. 63/1955, wird abgeändert wie folgt […] darf höchstens 150 S je Kopf der Bevölkerung betragen." },
-  { bgbl := ⟨BglTeil.alt, 132, 1960⟩, ausgabe := ⟨1960, 7, 12⟩, auszug := "Die Münzen können auf 5, 10, 20, 25 und […] 50 Schilling lauten." },
-  { bgbl := ⟨BglTeil.alt, 178, 1963⟩, ausgabe := ⟨1963, 7, 26⟩, auszug := "a) Münzen aus unedlen Metallen im Nennwert von 1, 2, 5, 10, 20, 50 Groschen (g), 1, 2 und 5 Schilling (S); […] b) Silbermünzen im Nennwert von 5, 10, 20, 25 und 50 S. […] Bei allen Kassen des Bundes und der […] bis zu einem Gesamtbetrag von 2 S, Münzen zu […] 10 g und 20 g bis zu einem Gesamtbetrag von […] 20 S, Münzen zu 50 g und 1 S bis zu einem Gesamtbetrag von 50 S, […] die übrigen Werte ohne Begrenzung in Zahlung zu nehmen. […] Im Privatverkehr sind Münzen im Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag […] von 1 S, Münzen zu 10 g und 20 g bis zu einem […] Gesamtbetrag von 10 S, Münzen zu 50 g und 1 S […] bis zu einem Gesamtbetrag von 25 S, die übrigen" },
-  { bgbl := ⟨BglTeil.alt, 115, 1973⟩, ausgabe := ⟨1973, 3, 6⟩, auszug := "wert von 1, 2, 5, 10, 20, 50 Groschen (g), […] 1, 2, 5 und 10 Schilling (S); […] b) Silbermünzen im Nennwert von 5, 10, 20, […] 25 und 50 S." },
-  { bgbl := ⟨BglTeil.alt, 773, 1974⟩, ausgabe := ⟨1974, 12, 20⟩, auszug := "wert von 1, 2, 5, 10, 20, 50 Groschen (g), […] 1, 2, 5, 10 und 20 Schilling (S); […] b) Silbermünzen im Nennwert von 5, 10, 20, 25, 50 und 100 S." },
-  { bgbl := ⟨BglTeil.alt, 118, 1980⟩, ausgabe := ⟨1980, 3, 25⟩, auszug := "50 Groschen (g), […] 1, 2, 5, 10 und 20 Schilling (S); […] b) Silbermünzen im Nennwert von 25, 50, […] 100 und 500 S. […] Mit der Vollziehung dieses Bundesgesetzes ist […] der Bundesminister für Finanzen betraut." },
-  { bgbl := ⟨BglTeil.alt, 264, 1988⟩, ausgabe := ⟨1988, 6, 7⟩, auszug := "Änderung des Scheidemünzengesetzes 1963" }
+  { bgbl := ⟨BglTeil.alt, 146, 1946⟩, ausgabe := ⟨1946, 9, 10⟩,
+    aendert := ⟨BglTeil.alt, 146, 1946⟩, auszug := "Metallen (Nickel, Kupfer, Aluminium, Zink […] Legierungen solcher Metalle) […] Die Münzen können auf 1, 2, 5, 10, […] 50 Groschen, 1, 2 und 5 Schilling lauten. […] Bei allen Kassen des Bundes und der […] 1 bis 5 g bis zum Gesamtbetrag von 2 S, […] Scheidemünzen zu 10 g bis zum Gesamtbetrag […] von 20 S, Scheidemünzen zu 50 g und 1 S bis […] zum Gesamtbetrag von 50 S, die übrigen Werte […] ohne Begrenzung zum Nennwert in Zahlung zu […] Im Privatverkehr sind Scheidemünzen im […] Nennwert von 1 bis 5 g bis zum Gesamtbetrag […] von 1 S, Scheidemünzen zu 10 g bis zum Gesamtbetrag von 10 S, Scheidemünzen zu 50 g und 1 S […] bis zum Gesamtbetrag von 25 S, die höheren […] Werte bis zum Gesamtbetrag von 100 S zum" },
+  { bgbl := ⟨BglTeil.alt, 115, 1950⟩, ausgabe := ⟨1950, 6, 24⟩,
+    aendert := ⟨BglTeil.alt, 146, 1946⟩, auszug := "des Scheidemünzengesetzes vom 25. Juli 1946, BGBl. Nr. 146, Münzen zu 20 Groschen auszuprägen und in den Verkehr zu setzen" },
+  { bgbl := ⟨BglTeil.alt, 64, 1953⟩, ausgabe := ⟨1953, 6, 26⟩,
+    aendert := ⟨BglTeil.alt, 64, 1953⟩, auszug := "Metallen (Nickel, Kupfer, Aluminium, Zink […] Die Münzen können auf 1, 2, 5, 10, 20, […] 50 Groschen, 1, 2 und 5 Schilling lauten […] 1 bis 5 g bis zu einem Gesamtbetrag von 2 S, […] Scheidemünzen zu 10 und 20 g bis zu einem Gesamtbetrag von 20 S, Scheidemünzen zu 50 g […] und 1 S bis zu einem Gesamtbetrag von 50 S, […] die übrigen Werte ohne Begrenzung […] Privatverkehr sind Scheidemünzen im […] Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag von 1 S, Scheidemünzen zu 10 und 20 g […] bis zu einem Gesamtbetrag von 10 S, Scheide […] münzen zu 50 g und 1 S bis zu einem Gesamt […] betrag von 25 S, die höheren Werte bis zu einem […] Gesamtbetrag von 100 S zum Nennwert in" },
+  { bgbl := ⟨BglTeil.alt, 63, 1955⟩, ausgabe := ⟨1955, 4, 29⟩,
+    aendert := ⟨BglTeil.alt, 63, 1955⟩, auszug := "Scheidemünzen aus Silber auszuprägen und in den Verkehr zu setzen […] Die Münzen können auf 10, 20, 25 und 50 Schilling lauten. […] Die Münzen sind bei allen Kassen des […] Bundes und der übrigen Gebietskörperschaften […] sowie ihrer Betriebe und im Privatverkehr ohne […] Begrenzung zum Nennwert in Zahlung zu" },
+  { bgbl := ⟨BglTeil.alt, 109, 1958⟩, ausgabe := ⟨1958, 6, 6⟩,
+    aendert := ⟨BglTeil.alt, 63, 1955⟩, auszug := "Das Silbermünzengesetz, BGBl. Nr. 63/1955, wird abgeändert wie folgt […] darf höchstens 150 S je Kopf der Bevölkerung betragen." },
+  { bgbl := ⟨BglTeil.alt, 132, 1960⟩, ausgabe := ⟨1960, 7, 12⟩,
+    aendert := ⟨BglTeil.alt, 63, 1955⟩, auszug := "Das Silbermünzengesetz, BGBl. Nr. 63/1955, […] Die Münzen können auf 5, 10, 20, 25 und […] 50 Schilling lauten." },
+  { bgbl := ⟨BglTeil.alt, 178, 1963⟩, ausgabe := ⟨1963, 7, 26⟩,
+    aendert := ⟨BglTeil.alt, 178, 1963⟩, auszug := "a) Münzen aus unedlen Metallen im Nennwert von 1, 2, 5, 10, 20, 50 Groschen (g), 1, 2 und 5 Schilling (S); […] b) Silbermünzen im Nennwert von 5, 10, 20, 25 und 50 S. […] Bei allen Kassen des Bundes und der […] bis zu einem Gesamtbetrag von 2 S, Münzen zu […] 10 g und 20 g bis zu einem Gesamtbetrag von […] 20 S, Münzen zu 50 g und 1 S bis zu einem Gesamtbetrag von 50 S, […] die übrigen Werte ohne Begrenzung in Zahlung zu nehmen. […] Im Privatverkehr sind Münzen im Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag […] von 1 S, Münzen zu 10 g und 20 g bis zu einem […] Gesamtbetrag von 10 S, Münzen zu 50 g und 1 S […] bis zu einem Gesamtbetrag von 25 S, die übrigen […] Werte ohne Begrenzung zum Nennwert in" },
+  { bgbl := ⟨BglTeil.alt, 115, 1973⟩, ausgabe := ⟨1973, 3, 6⟩,
+    aendert := ⟨BglTeil.alt, 178, 1963⟩, auszug := "Das Scheidemünzengesetz 1963, BGBl. Nr. 178, […] wert von 1, 2, 5, 10, 20, 50 Groschen (g), […] 1, 2, 5 und 10 Schilling (S); […] b) Silbermünzen im Nennwert von 5, 10, 20, […] 25 und 50 S." },
+  { bgbl := ⟨BglTeil.alt, 773, 1974⟩, ausgabe := ⟨1974, 12, 20⟩,
+    aendert := ⟨BglTeil.alt, 178, 1963⟩, auszug := "Das Scheidemünzengesetz 1963, BGBl. Nr. 178, […] wert von 1, 2, 5, 10, 20, 50 Groschen (g), […] 1, 2, 5, 10 und 20 Schilling (S); […] b) Silbermünzen im Nennwert von 5, 10, 20, 25, 50 und 100 S." },
+  { bgbl := ⟨BglTeil.alt, 118, 1980⟩, ausgabe := ⟨1980, 3, 25⟩,
+    aendert := ⟨BglTeil.alt, 178, 1963⟩, auszug := "Das Scheidemünzengesetz 1963, BGBl. Nr. 178, […] 1, 2, 5, 10, 20, 50 Groschen (g), […] 1, 2, 5, 10 und 20 Schilling (S); […] b) Silbermünzen im Nennwert von 25, 50, […] 100 und 500 S. […] Mit der Vollziehung dieses Bundesgesetzes ist […] der Bundesminister für Finanzen betraut." },
+  { bgbl := ⟨BglTeil.alt, 131, 1981⟩, ausgabe := ⟨1981, 3, 17⟩,
+    aendert := ⟨BglTeil.alt, 178, 1963⟩, auszug := "Das Bundesgesetz vom 5. März 1980, BGBl. […] Nr. 118, mit dem das Scheidemünzengesetz 1963 […] geändert wird, wird wie folgt […] Im Art. I erster Satz hat es statt ‚73/1974‘ richtig ‚773/1974‘ zu lauten." },
+  { bgbl := ⟨BglTeil.alt, 264, 1988⟩, ausgabe := ⟨1988, 6, 7⟩,
+    aendert := ⟨BglTeil.alt, 178, 1963⟩, auszug := "Änderung des Scheidemünzengesetzes 1963 […] Das Scheidemünzengesetz 1963, BGBl. Nr. 178, […] in der Fassung der Bundesgesetze BGBl. Nr. 154/ […] 1967, 276/1969, 331/1970, 115/1973, 773/1974 […] und 118/1980 sowie der Kundmachung BGBl. […] Nr. 131/1981 wird wie folgt geändert:" }
 ]
 
 /-- Alle 95 Verordnungen über die Ausgabe von Scheidemünzen im RIS-Bestand der Gruppe `scheidemuenzen`, nach Fundstelle (Jahr, Nummer) geordnet. Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/
@@ -238,7 +252,7 @@ def daten : List Muenze := [
     ermaechtigung := (some { stamm := ⟨BglTeil.alt, 178, 1963⟩, paragraphen := [1], fassungen := [] }),
     inkraftRis := ⟨1989, 1, 1⟩, abbildung := some "NOR12045610" },
   { gesetzesnummer := "10004156", nor := "NOR11004192", bgbl := ⟨BglTeil.alt, 234, 1973⟩,
-    ausgabeBgbl := none, verordnet := some ⟨1973, 5, 4⟩, nennwert := 5000, nennwertTitel := some 5000,
+    ausgabeBgbl := some ⟨1973, 5, 22⟩, verordnet := some ⟨1973, 5, 4⟩, nennwert := 5000, nennwertTitel := some 5000,
     bezeichnung := some "„500 Jahre Bummerlhaus in Steyr“", anlass := some "des 500jährigen Bestehens des Bummerlhauses in Steyr", ausgabeAb := some ⟨1973, 6, 4⟩,
     metalle := (some [Metall.silber, Metall.kupfer]),
     anteile := (some [⟨Metall.silber, 900⟩, ⟨Metall.kupfer, 100⟩]),
@@ -277,7 +291,7 @@ def daten : List Muenze := [
     ausgabeBgbl := some ⟨1974, 3, 29⟩, verordnet := some ⟨1974, 3, 18⟩, nennwert := 1000, nennwertTitel := some 1000,
     bezeichnung := none, anlass := none, ausgabeAb := some ⟨1974, 4, 17⟩,
     metalle := (some [Metall.kupfer, Metall.nickel]),
-    anteile := (some [⟨Metall.kupfer, 750⟩, ⟨Metall.nickel, 250⟩]),
+    anteile := none,
     gewichtMg := some 6200, feingewichtMg := none, durchmesserZehntelMm := some 260,
     annahme := (some (Grenze.unbegrenzt, Grenze.unbegrenzt)),
     ermaechtigung := (some { stamm := ⟨BglTeil.alt, 178, 1963⟩, paragraphen := [1, 5], fassungen := [⟨BglTeil.alt, 115, 1973⟩] }),

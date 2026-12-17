@@ -210,6 +210,51 @@
       "kurz": "B-VG",
       "gesetzesnummer": "10000138",
       "art": "Art",
+      "nummer": "49",
+      "dokumentnummer": "NOR12002723",
+      "hash": "sha256:43b00a2a33daf620967c44eb658a52408e1baf34c72ec8caa78cb6a60b37c33b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ],
+      "notiz": "Fassung vom 19. 12. 1945 bis 6. 4. 1964, nur Abs 1 erster Satz zitiert („Ihre verbindende Kraft beginnt, wenn nicht ausdrücklich anderes bestimmt ist, nach Ablauf des Tages, an dem das Stück des Bundesgesetzblattes, das die Kundmachung enthält, herausgegeben und versendet wird“; in allen drei Fassungen gleich): Grundlage der Annahme, dass ein Bundesgesetz am Tag nach der Ausgabe des Stücks gilt (Gruppe Scheidemünzen, Review K2-3). Die heutige Fassung (NOR40152501) ist ein eigener Eintrag.",
+      "ausser_kraft": "1964-04-06"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "49",
+      "dokumentnummer": "NOR12006362",
+      "hash": "sha256:63d851f01f8e9eac2d90c04770a91a6054e90befcfba9ec920da0d5bd4915729",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ],
+      "notiz": "Fassung vom 7. 4. 1964 bis 13. 4. 1972, nur Abs 1 erster Satz zitiert („Ihre verbindende Kraft beginnt, wenn nicht ausdrücklich anderes bestimmt ist, nach Ablauf des Tages, an dem das Stück des Bundesgesetzblattes, das die Kundmachung enthält, herausgegeben und versendet wird“; in allen drei Fassungen gleich): Grundlage der Annahme, dass ein Bundesgesetz am Tag nach der Ausgabe des Stücks gilt (Gruppe Scheidemünzen, Review K2-3). Die heutige Fassung (NOR40152501) ist ein eigener Eintrag.",
+      "ausser_kraft": "1972-04-13"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "49",
+      "dokumentnummer": "NOR12007528",
+      "hash": "sha256:74f24e8f786225ca377b8cead261ab787efa7e361fb798a83ae3b76e55819eb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+      ],
+      "notiz": "Fassung vom 14. 4. 1972 bis 31. 12. 1996, nur Abs 1 erster Satz zitiert („Ihre verbindende Kraft beginnt, wenn nicht ausdrücklich anderes bestimmt ist, nach Ablauf des Tages, an dem das Stück des Bundesgesetzblattes, das die Kundmachung enthält, herausgegeben und versendet wird“; in allen drei Fassungen gleich): Grundlage der Annahme, dass ein Bundesgesetz am Tag nach der Ausgabe des Stücks gilt (Gruppe Scheidemünzen, Review K2-3). Die heutige Fassung (NOR40152501) ist ein eigener Eintrag.",
+      "ausser_kraft": "1996-12-31"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
       "nummer": "22a",
       "dokumentnummer": "NOR40260260",
       "hash": "sha256:943e413e60ba7ca5760e615579f1064efe578be874e7e8625114bbffc4965087",

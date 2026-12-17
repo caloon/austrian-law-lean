@@ -28,6 +28,7 @@ Nur Standardbibliothek (zum Holen alter Stücke außerdem `pdftotext` von Popple
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
 import re
@@ -833,13 +834,16 @@ def muenze_anlass(para1: str) -> str | None:
 
 def muenze_legierung(text: str) -> tuple[list[str], list[tuple[str, int]] | None] | None:
     """(Metalle, Anteile) des Münzwerkstoffs. Die Anteile stehen in Tausendteilen und nur, wo der Wortlaut alle Bestandteile mit Zahlen
-    nennt („Legierung von 640 Tausendteilen Silber und 360 Tausendteilen Kupfer“, „75 v. H. Kupfer und 25 v. H. Nickel“); „aus Zink
+    nennt („Legierung von 640 Tausendteilen Silber und 360 Tausendteilen Kupfer“, „75 v. H. Kupfer und 25 v. H. Nickel“) und keinen Kern
+    aus einem anderen Werkstoff („mit einem Reinnickelkern“, dann `None`: die Anteile ergäben zwar 1000, der Kern fehlt in ihnen); „aus Zink
     geprägt“ nennt nur das Metall. `None`, wenn nichts davon sicher gelesen ist oder ein Metall nicht bekannt ist."""
     t = re.sub(r"\s+", " ", text)
     namen = "|".join(_METALLE)
     m = re.search(rf"Legierung von (?P<l>(?:\d+ Tausendteilen (?:{namen})(?:,| und)? ?)+)", t)
     if m:
         teile = re.findall(rf"(\d+) Tausendteilen ({namen})", m.group("l"))
+        if re.match(r"\s*mit einem [\wäöüß-]*kern\b", t[m.end():], re.I):    # „… mit einem Reinnickelkern“: der Kern ist nicht modelliert
+            return ([_METALLE[n] for _, n in teile], None)
         return ([_METALLE[n] for _, n in teile], [(_METALLE[n], int(z)) for z, n in teile])
     m = re.search(rf"Legierung von (?P<l>(?:\d+ v\. ?H\. (?:{namen})(?:,| und)? ?)+)", t)
     if m:
@@ -933,11 +937,20 @@ def muenze_abbildungen(docs: list[dict]) -> list[str]:
 MUENZ_AUSGEGEBEN = re.compile(r"Ausgegeben\s*a\s*m\s+(\d{1,2})\.\s*([A-Za-zäÄ]+)\s+(\d{4})")
 
 
-def bgbl_alt_ausgabe(text: str, nr: int, nennwert: int) -> str | None:
+def _verordnung_im_stueck(text: str, verordnet: str) -> bool:
+    """Das Datum der Verordnung („vom 8. Juni 1971“, die Texte vor 1990 schreiben „Feber“) steht im Text des Stücks."""
+    j, m, t = (int(x) for x in verordnet.split("-"))
+    namen = "|".join(re.escape(n) for n, nr in MONATE_ALT.items() if nr == m)
+    return re.search(rf"vom\s+{t}\.\s*(?:{namen})\s+{j}\b", re.sub(r"\s+", " ", text)) is not None
+
+
+def bgbl_alt_ausgabe(text: str, nr: int, nennwert: int, verordnet: str | None = None, nur_nummer: bool = False) -> str | None:
     """Der Tag der Ausgabe des Stücks (Seite 1: „Ausgegeben am 8. August 1974“), nur wenn das Inhaltsverzeichnis der Seite die Verordnung
     über die Ausgabe von Scheidemünzen mit diesem Nennwert führt, entweder mit der Nummer („4 7 1 . Verordnung: Ausgabe von
     Scheidemünzen zu …“, die Ziffern stehen in der Textebene oft mit Leerzeichen) oder (die zweispaltigen Verzeichnisse mischen Nummer und
-    Titel) ohne sie, dann, wenn der Titel mit dem Nennwert in dem Verzeichnis steht."""
+    Titel) ohne sie, dann, wenn der Titel mit dem Nennwert in dem Verzeichnis steht und das Datum der Verordnung (`verordnet`) im Text des
+    Stücks vorkommt (sonst könnte es eine andere Verordnung gleichen Nennwerts sein; Review K3-2). `nur_nummer`: nur der Treffer mit Nummer
+    zählt (für ein Nachbarstück)."""
     kopf = text[:3000]
     m = MUENZ_AUSGEGEBEN.search(kopf)
     if not m or m.group(2) not in MONATE_ALT:
@@ -945,9 +958,32 @@ def bgbl_alt_ausgabe(text: str, nr: int, nennwert: int) -> str | None:
     zahl, einheit = (nennwert // 100, "Schilling") if nennwert % 100 == 0 else (nennwert, "Groschen")
     titel = rf"Ausgabe von Scheidemünzen zu {zahl} {einheit}\b"
     ziffern = r" ?".join(str(nr))
-    if not (re.search(rf"(?<!\d) ?{ziffern} ?\.\s*Verordnung:\s*{titel}", kopf) or re.search(titel, kopf)):
-        return None
+    mit_nummer = re.search(rf"(?<!\d) ?{ziffern} ?\.\s*Verordnung:\s*{titel}", kopf) is not None
+    if not mit_nummer:
+        if nur_nummer or not re.search(titel, kopf) or verordnet is None or not _verordnung_im_stueck(text, verordnet):
+            return None
     return f"{int(m.group(3)):04d}-{MONATE_ALT[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def muenze_ausgabe_des_stuecks(q: Quelle, nr: int, jahr: int, nennwert: int, verordnet: str | None) -> str | None:
+    """Der Tag der Ausgabe des Stücks der Verordnung: aus dem Stück unter der Nummer; trägt das PDF unter der Nummer ein anderes Stück (BGBl.
+    Nr. 234/1973), aus einem der Nachbarstücke (Nummer ±3 im selben Jahr), dessen Verzeichnis die Verordnung mit Nummer und Titel führt. Ein
+    Nachbarstück, das nicht im Zwischenspeicher liegt, gilt als nicht gefunden (ohne `--holen` wird nichts abgerufen)."""
+    tag = bgbl_alt_ausgabe(q.bgbl_alt(nr, jahr), nr, nennwert, verordnet)
+    if tag is not None:
+        return tag
+    for abstand in (1, -1, 2, -2, 3, -3):
+        n = nr + abstand
+        if n < 1:
+            continue
+        try:
+            text = q.bgbl_alt(n, jahr)
+        except (NichtImSpeicher, ValueError):
+            continue
+        tag = bgbl_alt_ausgabe(text, nr, nennwert, nur_nummer=True)
+        if tag is not None:
+            return tag
+    return None
 
 
 @dataclass
@@ -997,7 +1033,7 @@ def muenze(q: Quelle, e: Eintrag, offen: list[str]) -> Muenze:
     masse = muenze_masse(rest)
     bilder = muenze_abbildungen(docs)
     erm = muenze_ermaechtigung(alles)
-    ausgabe_bgbl = bgbl_alt_ausgabe(q.bgbl_alt(nr, jahr), nr, nw[0])
+    ausgabe_bgbl = muenze_ausgabe_des_stuecks(q, nr, jahr, nw[0], muenze_verordnet(k0["titel"]))
     m = Muenze(
         e.gesetzesnummer, k0["nor"], nr, jahr, ausgabe_bgbl, muenze_verordnet(k0["titel"]), nw[0], muenze_nennwert_im_titel(k0["titel"]),
         nw[1], muenze_anlass(para1.split("§ 1.", 1)[-1]) if para1 else None, muenze_ausgabe_ab(alles),
@@ -1014,49 +1050,227 @@ def muenze(q: Quelle, e: Eintrag, offen: list[str]) -> Muenze:
 
 # Die Rechtsgrundlagen (Stücke des alten BGBl, authentisch im RIS): Ausgabetag und wörtliche Auszüge, einzeln in der Textebene gefunden
 # (die zweispaltigen Seiten mischen die Spalten, darum stehen die Auszüge in Teilstücken; Leerraum zählt beim Vergleich nicht).
-MUENZ_BELEGE: list[tuple[int, int, str, list[str]]] = [
-    (146, 1946, "1946-09-10", ["Metallen (Nickel, Kupfer, Aluminium, Zink", "Legierungen solcher Metalle)",
-                               "Die Münzen können auf 1, 2, 5, 10,", "50 Groschen, 1, 2 und 5 Schilling lauten."]),
-    (115, 1950, "1950-06-24", ["Münzen zu 20 Groschen auszuprägen und in den Verkehr zu setzen"]),
-    (64, 1953, "1953-06-26", ["Metallen (Nickel, Kupfer, Aluminium, Zink", "Die Münzen können auf 1, 2, 5, 10, 20,",
-                              "50 Groschen, 1, 2 und 5 Schilling lauten"]),
-    (63, 1955, "1955-04-29", ["Scheidemünzen aus Silber auszuprägen und in den Verkehr zu setzen",
-                              "Die Münzen können auf 10, 20, 25 und 50 Schilling lauten."]),
-    (109, 1958, "1958-06-06", ["Das Silbermünzengesetz, BGBl. Nr. 63/1955, wird abgeändert wie folgt",
-                               "darf höchstens 150 S je Kopf der Bevölkerung betragen."]),
-    (132, 1960, "1960-07-12", ["Die Münzen können auf 5, 10, 20, 25 und", "50 Schilling lauten."]),
-    (178, 1963, "1963-07-26", ["a) Münzen aus unedlen Metallen im Nennwert von 1, 2, 5, 10, 20, 50 Groschen (g), 1, 2 und 5 Schilling (S);",
-                               "b) Silbermünzen im Nennwert von 5, 10, 20, 25 und 50 S.",
-                               "Bei allen Kassen des Bundes und der", "bis zu einem Gesamtbetrag von 2 S, Münzen zu",
-                               "10 g und 20 g bis zu einem Gesamtbetrag von", "20 S, Münzen zu 50 g und 1 S bis zu einem Gesamtbetrag von 50 S,",
-                               "die übrigen Werte ohne Begrenzung in Zahlung zu nehmen.",
-                               "Im Privatverkehr sind Münzen im Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag",
-                               "von 1 S, Münzen zu 10 g und 20 g bis zu einem", "Gesamtbetrag von 10 S, Münzen zu 50 g und 1 S",
-                               "bis zu einem Gesamtbetrag von 25 S, die übrigen"]),
-    (115, 1973, "1973-03-06", ["wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5 und 10 Schilling (S);",
-                               "b) Silbermünzen im Nennwert von 5, 10, 20,", "25 und 50 S."]),
-    (773, 1974, "1974-12-20", ["wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5, 10 und 20 Schilling (S);",
-                               "b) Silbermünzen im Nennwert von 5, 10, 20, 25, 50 und 100 S."]),
-    (118, 1980, "1980-03-25", ["50 Groschen (g),", "1, 2, 5, 10 und 20 Schilling (S);",
-                               "b) Silbermünzen im Nennwert von 25, 50,", "100 und 500 S.",
-                               "Mit der Vollziehung dieses Bundesgesetzes ist", "der Bundesminister für Finanzen betraut."]),
-    (264, 1988, "1988-06-07", ["Änderung des Scheidemünzengesetzes 1963"]),
+# Aus den Teilstücken der benannten Gruppen (`unedel`, `silber`, ...) leitet `muenz_reihen` die Nennwertreihen und Annahmegrenzen ab; die Reihen
+# in `Scheidemuenzen.lean` (`rechtsstaende`) müssen damit übereinstimmen (`muenz_rechtsstaende_pruefen`, Review K3-3).
+
+
+@dataclass
+class MuenzBeleg:
+    nr: int
+    jahr: int
+    ausgabe: str                              # Tag der Ausgabe des Stücks (JJJJ-MM-TT)
+    aendert: tuple[int, int]                  # das Gesetz (Nummer, Jahr), das das Stück begründet oder ändert
+    teile: list[str]                          # alle wörtlichen Teilstücke (so steht der Auszug in `belege`)
+    unedel: list[str] | None = None           # Teilstücke mit der vollständigen Nennwertliste für unedle Metalle
+    unedel_plus: list[str] | None = None      # Teilstücke, die einen Nennwert in Groschen zur Reihe hinzufügen
+    silber: list[str] | None = None           # Teilstücke mit der vollständigen Nennwertliste für Silbermünzen
+    kassen: list[str] | None = None           # Teilstücke: Annahme bei den Kassen (Gesamtbeträge je Stufe, „übrigen Werte ohne Begrenzung“)
+    privat: list[str] | None = None           # Teilstücke: Annahme im Privatverkehr (Stufen und „höheren/übrigen Werte“)
+    silber_annahme: list[str] | None = None   # Teilstücke: Silbermünzen „im Privatverkehr ohne Begrenzung“ zu nehmen
+
+
+MUENZ_BELEGE: list[MuenzBeleg] = [
+    MuenzBeleg(146, 1946, "1946-09-10", (146, 1946), [
+        "Metallen (Nickel, Kupfer, Aluminium, Zink", "Legierungen solcher Metalle)",
+        "Die Münzen können auf 1, 2, 5, 10,", "50 Groschen, 1, 2 und 5 Schilling lauten.",
+        "Bei allen Kassen des Bundes und der", "1 bis 5 g bis zum Gesamtbetrag von 2 S,", "Scheidemünzen zu 10 g bis zum Gesamtbetrag",
+        "von 20 S, Scheidemünzen zu 50 g und 1 S bis", "zum Gesamtbetrag von 50 S, die übrigen Werte", "ohne Begrenzung zum Nennwert in Zahlung zu",
+        "Im Privatverkehr sind Scheidemünzen im", "Nennwert von 1 bis 5 g bis zum Gesamtbetrag",
+        "von 1 S, Scheidemünzen zu 10 g bis zum Gesamtbetrag von 10 S, Scheidemünzen zu 50 g und 1 S",
+        "bis zum Gesamtbetrag von 25 S, die höheren", "Werte bis zum Gesamtbetrag von 100 S zum"],
+        unedel=["Die Münzen können auf 1, 2, 5, 10,", "50 Groschen, 1, 2 und 5 Schilling lauten."],
+        kassen=["1 bis 5 g bis zum Gesamtbetrag von 2 S,", "Scheidemünzen zu 10 g bis zum Gesamtbetrag",
+                "von 20 S, Scheidemünzen zu 50 g und 1 S bis", "zum Gesamtbetrag von 50 S, die übrigen Werte",
+                "ohne Begrenzung zum Nennwert in Zahlung zu"],
+        privat=["Nennwert von 1 bis 5 g bis zum Gesamtbetrag",
+                "von 1 S, Scheidemünzen zu 10 g bis zum Gesamtbetrag von 10 S, Scheidemünzen zu 50 g und 1 S",
+                "bis zum Gesamtbetrag von 25 S, die höheren", "Werte bis zum Gesamtbetrag von 100 S zum"]),
+    MuenzBeleg(115, 1950, "1950-06-24", (146, 1946), [
+        "des Scheidemünzengesetzes vom 25. Juli 1946, BGBl. Nr. 146, Münzen zu 20 Groschen auszuprägen und in den Verkehr zu setzen"],
+        unedel_plus=["des Scheidemünzengesetzes vom 25. Juli 1946, BGBl. Nr. 146, Münzen zu 20 Groschen auszuprägen und in den Verkehr zu setzen"]),
+    MuenzBeleg(64, 1953, "1953-06-26", (64, 1953), [
+        "Metallen (Nickel, Kupfer, Aluminium, Zink", "Die Münzen können auf 1, 2, 5, 10, 20,", "50 Groschen, 1, 2 und 5 Schilling lauten",
+        "1 bis 5 g bis zu einem Gesamtbetrag von 2 S,",
+        "Scheidemünzen zu 10 und 20 g bis zu einem Gesamtbetrag von 20 S, Scheidemünzen zu 50 g",
+        "und 1 S bis zu einem Gesamtbetrag von 50 S,", "die übrigen Werte ohne Begrenzung",
+        "Privatverkehr sind Scheidemünzen im", "Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag von 1 S, Scheidemünzen zu 10 und 20 g",
+        "bis zu einem Gesamtbetrag von 10 S, Scheide", "münzen zu 50 g und 1 S bis zu einem Gesamt",
+        "betrag von 25 S, die höheren Werte bis zu einem", "Gesamtbetrag von 100 S zum Nennwert in"],
+        unedel=["Die Münzen können auf 1, 2, 5, 10, 20,", "50 Groschen, 1, 2 und 5 Schilling lauten"],
+        kassen=["1 bis 5 g bis zu einem Gesamtbetrag von 2 S,",
+                "Scheidemünzen zu 10 und 20 g bis zu einem Gesamtbetrag von 20 S, Scheidemünzen zu 50 g",
+                "und 1 S bis zu einem Gesamtbetrag von 50 S,", "die übrigen Werte ohne Begrenzung"],
+        privat=["Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag von 1 S, Scheidemünzen zu 10 und 20 g",
+                "bis zu einem Gesamtbetrag von 10 S, Scheide", "münzen zu 50 g und 1 S bis zu einem Gesamt",
+                "betrag von 25 S, die höheren Werte bis zu einem", "Gesamtbetrag von 100 S zum Nennwert in"]),
+    MuenzBeleg(63, 1955, "1955-04-29", (63, 1955), [
+        "Scheidemünzen aus Silber auszuprägen und in den Verkehr zu setzen", "Die Münzen können auf 10, 20, 25 und 50 Schilling lauten.",
+        "Die Münzen sind bei allen Kassen des", "Bundes und der übrigen Gebietskörperschaften",
+        "sowie ihrer Betriebe und im Privatverkehr ohne", "Begrenzung zum Nennwert in Zahlung zu"],
+        silber=["Die Münzen können auf 10, 20, 25 und 50 Schilling lauten."],
+        silber_annahme=["Die Münzen sind bei allen Kassen des", "Bundes und der übrigen Gebietskörperschaften",
+                        "sowie ihrer Betriebe und im Privatverkehr ohne", "Begrenzung zum Nennwert in Zahlung zu"]),
+    MuenzBeleg(109, 1958, "1958-06-06", (63, 1955), [
+        "Das Silbermünzengesetz, BGBl. Nr. 63/1955, wird abgeändert wie folgt", "darf höchstens 150 S je Kopf der Bevölkerung betragen."]),
+    MuenzBeleg(132, 1960, "1960-07-12", (63, 1955), [
+        "Das Silbermünzengesetz, BGBl. Nr. 63/1955,", "Die Münzen können auf 5, 10, 20, 25 und", "50 Schilling lauten."],
+        silber=["Die Münzen können auf 5, 10, 20, 25 und", "50 Schilling lauten."]),
+    MuenzBeleg(178, 1963, "1963-07-26", (178, 1963), [
+        "a) Münzen aus unedlen Metallen im Nennwert von 1, 2, 5, 10, 20, 50 Groschen (g), 1, 2 und 5 Schilling (S);",
+        "b) Silbermünzen im Nennwert von 5, 10, 20, 25 und 50 S.",
+        "Bei allen Kassen des Bundes und der", "bis zu einem Gesamtbetrag von 2 S, Münzen zu",
+        "10 g und 20 g bis zu einem Gesamtbetrag von", "20 S, Münzen zu 50 g und 1 S bis zu einem Gesamtbetrag von 50 S,",
+        "die übrigen Werte ohne Begrenzung in Zahlung zu nehmen.",
+        "Im Privatverkehr sind Münzen im Nennwert von 1 bis 5 g bis zu einem Gesamtbetrag",
+        "von 1 S, Münzen zu 10 g und 20 g bis zu einem", "Gesamtbetrag von 10 S, Münzen zu 50 g und 1 S",
+        "bis zu einem Gesamtbetrag von 25 S, die übrigen", "Werte ohne Begrenzung zum Nennwert in"],
+        unedel=["a) Münzen aus unedlen Metallen im Nennwert von 1, 2, 5, 10, 20, 50 Groschen (g), 1, 2 und 5 Schilling (S);"],
+        silber=["b) Silbermünzen im Nennwert von 5, 10, 20, 25 und 50 S."],
+        kassen=["bis zu einem Gesamtbetrag von 2 S, Münzen zu", "10 g und 20 g bis zu einem Gesamtbetrag von",
+                "20 S, Münzen zu 50 g und 1 S bis zu einem Gesamtbetrag von 50 S,", "die übrigen Werte ohne Begrenzung in Zahlung zu nehmen."],
+        privat=["von 1 S, Münzen zu 10 g und 20 g bis zu einem", "Gesamtbetrag von 10 S, Münzen zu 50 g und 1 S",
+                "bis zu einem Gesamtbetrag von 25 S, die übrigen", "Werte ohne Begrenzung zum Nennwert in"]),
+    MuenzBeleg(115, 1973, "1973-03-06", (178, 1963), [
+        "Das Scheidemünzengesetz 1963, BGBl. Nr. 178,", "wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5 und 10 Schilling (S);",
+        "b) Silbermünzen im Nennwert von 5, 10, 20,", "25 und 50 S."],
+        unedel=["wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5 und 10 Schilling (S);"],
+        silber=["b) Silbermünzen im Nennwert von 5, 10, 20,", "25 und 50 S."]),
+    MuenzBeleg(773, 1974, "1974-12-20", (178, 1963), [
+        "Das Scheidemünzengesetz 1963, BGBl. Nr. 178,", "wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5, 10 und 20 Schilling (S);",
+        "b) Silbermünzen im Nennwert von 5, 10, 20, 25, 50 und 100 S."],
+        unedel=["wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5, 10 und 20 Schilling (S);"],
+        silber=["b) Silbermünzen im Nennwert von 5, 10, 20, 25, 50 und 100 S."]),
+    MuenzBeleg(118, 1980, "1980-03-25", (178, 1963), [
+        "Das Scheidemünzengesetz 1963, BGBl. Nr. 178,", "1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5, 10 und 20 Schilling (S);",
+        "b) Silbermünzen im Nennwert von 25, 50,", "100 und 500 S.",
+        "Mit der Vollziehung dieses Bundesgesetzes ist", "der Bundesminister für Finanzen betraut."],
+        unedel=["1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5, 10 und 20 Schilling (S);"],
+        silber=["b) Silbermünzen im Nennwert von 25, 50,", "100 und 500 S."]),
+    MuenzBeleg(131, 1981, "1981-03-17", (178, 1963), [
+        "Das Bundesgesetz vom 5. März 1980, BGBl.", "Nr. 118, mit dem das Scheidemünzengesetz 1963",
+        "geändert wird, wird wie folgt", "Im Art. I erster Satz hat es statt „73/1974\" richtig „773/1974\" zu lauten."]),
+    MuenzBeleg(264, 1988, "1988-06-07", (178, 1963), [
+        "Änderung des Scheidemünzengesetzes 1963", "Das Scheidemünzengesetz 1963, BGBl. Nr. 178,",
+        "in der Fassung der Bundesgesetze BGBl. Nr. 154/", "1967, 276/1969, 331/1970, 115/1973, 773/1974",
+        "und 118/1980 sowie der Kundmachung BGBl.", "Nr. 131/1981 wird wie folgt geändert:"]),
 ]
 
+MUENZ_GESETZ_NAMEN = {(146, 1946): "Scheidemünzengesetz", (64, 1953): "Scheidemünzengesetz 1953", (63, 1955): "Silbermünzengesetz",
+                     (178, 1963): "Scheidemünzengesetz 1963"}
+_ZAHLEN_LISTE = re.compile(r"(\d+(?:\s*,\s*\d+)*(?:\s+und\s+\d+)?)\s*(Groschen|Schilling|S)\b")
 
-def muenze_belege(q: Quelle) -> list[tuple[int, int, str, list[str]]]:
-    """Prüft `MUENZ_BELEGE` gegen die Texte der Stücke (Ausgabetag aus Seite 1, jedes Teilstück des Auszugs in der Textebene);
-    ein Fehler ist ein Fehler der Tabelle, kein Befund."""
-    for nr, jahr, ausgabe, teile in MUENZ_BELEGE:
-        text = q.bgbl_alt(nr, jahr)
+
+def muenz_nennwerte(teile: list[str]) -> list[int]:
+    """Die Nennwerte in Groschen aus Teilstücken wie „wert von 1, 2, 5, 10, 20, 50 Groschen (g), 1, 2, 5 und 10 Schilling (S);“ (Zahlenliste
+    mit der Einheit dahinter), in der Reihenfolge des Textes."""
+    text = re.sub(r"\s+", " ", " ".join(teile))
+    aus: list[int] = []
+    for m in _ZAHLEN_LISTE.finditer(text):
+        faktor = 1 if m.group(2) == "Groschen" else 100
+        aus += [int(z) * faktor for z in re.findall(r"\d+", m.group(1))]
+    return aus
+
+
+def muenz_annahme_stufen(teile: list[str], hoeher: bool) -> tuple[list[int], str]:
+    """Die Gesamtbeträge in Schilling je Stufe (1 bis 5 g, 10 und 20 g, 50 g und 1 S) und die Grenze für die übrigen Werte aus Teilstücken
+    („von 2 S“, „von 20 S“, „von 50 S“, „die übrigen Werte ohne Begrenzung“ bzw. im Privatverkehr „die höheren Werte bis zum Gesamtbetrag von
+    100 S“ oder „die übrigen Werte ohne Begrenzung“). Ergebnis: (Beträge der drei Stufen, Lean-Ausdruck der Grenze für die übrigen Werte)."""
+    text = re.sub(r"\s+", " ", " ".join(teile))
+    zahlen = [int(z) for z in re.findall(r"\bvon (\d+) S\b", text)]
+    if hoeher and re.search(r"höheren Werte bis zu(?:m| einem) Gesamtbetrag von \d+ S", text):
+        if len(zahlen) != 4:
+            raise ValueError(f"Annahmegrenzen: vier Beträge erwartet, gefunden {zahlen}")
+        return zahlen[:3], f"Grenze.bis {zahlen[3]}"
+    if re.search(r"übrigen Werte ohne Begrenzung", text):
+        if len(zahlen) != 3:
+            raise ValueError(f"Annahmegrenzen: drei Beträge erwartet, gefunden {zahlen}")
+        return zahlen, "Grenze.unbegrenzt"
+    raise ValueError(f"Annahmegrenzen nicht lesbar: {text!r}")
+
+
+def muenz_reihen(belege: list[MuenzBeleg]) -> list[tuple]:
+    """Die Rechtsstände der Nennwertreihen und Annahmegrenzen, abgeleitet aus den Teilstücken der Belege: je Beleg mit einer eigenen Reihe oder Grenze
+    ein Eintrag (Nummer, Jahr, erster Tag der Geltung = Folgetag der Ausgabe, unedle Nennwerte, Silber-Nennwerte, Kassen, Privatverkehr, Grenze für die
+    höheren Werte im Privatverkehr als Lean-Ausdruck). Nicht Genanntes bleibt wie im vorigen Stand."""
+    unedel: list[int] = []
+    silber: list[int] = []
+    kassen: list[int] = []
+    privat: list[int] = []
+    hoeher = ""
+    aus: list[tuple] = []
+    for b in belege:
+        if not any((b.unedel, b.unedel_plus, b.silber, b.kassen, b.privat)):
+            continue
+        if b.unedel:
+            unedel = muenz_nennwerte(b.unedel)
+        if b.unedel_plus:
+            unedel = sorted(set(unedel) | set(_plus_groschen(b.unedel_plus)))
+        if b.silber:
+            silber = muenz_nennwerte(b.silber)
+        if b.kassen:
+            kassen, ende = muenz_annahme_stufen(b.kassen, hoeher=False)
+            if ende != "Grenze.unbegrenzt":
+                raise ValueError(f"BGBl. Nr. {b.nr}/{b.jahr}: Kassen: übrige Werte nicht ohne Begrenzung")
+        if b.privat:
+            privat, hoeher = muenz_annahme_stufen(b.privat, hoeher=True)
+        aus.append((b.nr, b.jahr, (datetime.date.fromisoformat(b.ausgabe) + datetime.timedelta(days=1)).isoformat(), list(unedel), list(silber),
+                    list(kassen), list(privat), hoeher))
+    return aus
+
+
+def _plus_groschen(teile: list[str]) -> list[int]:
+    text = re.sub(r"\s+", " ", " ".join(teile))
+    return [int(z) for z in re.findall(r"Münzen zu (\d+) Groschen", text)]
+
+
+_RS_ZEILE = re.compile(
+    r"⟨⟨BglTeil\.alt, (?P<nr>\d+), (?P<jahr>\d+)⟩, ⟨(?P<j>\d+), (?P<m>\d+), (?P<t>\d+)⟩, \[(?P<unedel>[\d, ]*)\], \[(?P<silber>[\d, ]*)\], "
+    r"\w+, (?:none|some \w+), \[(?P<kassen>[\d, ]*)\], \[(?P<privat>[\d, ]*)\], (?P<hoeher>Grenze\.unbegrenzt|Grenze\.bis \d+)⟩")
+
+
+def muenz_rechtsstaende_pruefen(belege: list[MuenzBeleg], lean_text: str) -> list[str]:
+    """Vergleicht `rechtsstaende` in `Scheidemuenzen.lean` mit den aus den Auszügen abgeleiteten Reihen; die Meldungen (leer: stimmt überein)."""
+    a = lean_text.find("def rechtsstaende")
+    e = lean_text.find("def ende", a)
+    if a < 0 or e < 0:
+        return ["`rechtsstaende` in Scheidemuenzen.lean nicht gefunden"]
+    ist = []
+    for m in _RS_ZEILE.finditer(lean_text[a:e]):
+        zahlen = lambda k: [int(x) for x in re.findall(r"\d+", m.group(k))]
+        ist.append((int(m.group("nr")), int(m.group("jahr")), f"{int(m.group('j')):04d}-{int(m.group('m')):02d}-{int(m.group('t')):02d}",
+                    zahlen("unedel"), zahlen("silber"), zahlen("kassen"), zahlen("privat"), m.group("hoeher")))
+    soll = muenz_reihen(belege)
+    meldungen = []
+    if len(ist) != len(soll):
+        meldungen.append(f"`rechtsstaende`: {len(ist)} Einträge gelesen, aus den Auszügen {len(soll)} abgeleitet")
+    for i, s in zip(ist, soll):
+        if i != s:
+            meldungen.append(f"`rechtsstaende` BGBl. Nr. {s[0]}/{s[1]}: in der Lean-Datei {i}, aus den Auszügen abgeleitet {s}")
+    return meldungen
+
+
+def muenze_belege(q: Quelle) -> list[MuenzBeleg]:
+    """Prüft `MUENZ_BELEGE` gegen die Texte der Stücke (Ausgabetag aus Seite 1, jedes Teilstück des Auszugs in der Textebene; die benannten
+    Gruppen müssen Teilstücke des Auszugs sein); ein Fehler ist ein Fehler der Tabelle, kein Befund."""
+    for b in MUENZ_BELEGE:
+        text = q.bgbl_alt(b.nr, b.jahr)
         m = MUENZ_AUSGEGEBEN.search(text[:3000])
         iso = f"{int(m.group(3)):04d}-{MONATE_ALT[m.group(2)]:02d}-{int(m.group(1)):02d}" if m and m.group(2) in MONATE_ALT else None
-        if iso != ausgabe:
-            raise ValueError(f"BGBl. Nr. {nr}/{jahr}: Ausgabetag {iso} statt {ausgabe}")
+        if iso != b.ausgabe:
+            raise ValueError(f"BGBl. Nr. {b.nr}/{b.jahr}: Ausgabetag {iso} statt {b.ausgabe}")
         glatt = re.sub(r"\s+", "", text)
-        for t in teile:
+        for t in b.teile:
             if re.sub(r"\s+", "", t) not in glatt:
-                raise ValueError(f"BGBl. Nr. {nr}/{jahr}: Auszug nicht im Text: {t!r}")
+                raise ValueError(f"BGBl. Nr. {b.nr}/{b.jahr}: Auszug nicht im Text: {t!r}")
+        for name in ("unedel", "unedel_plus", "silber", "kassen", "privat", "silber_annahme"):
+            for t in getattr(b, name) or []:
+                if t not in b.teile:
+                    raise ValueError(f"BGBl. Nr. {b.nr}/{b.jahr}: Teilstück in `{name}` steht nicht im Auszug: {t!r}")
+        if b.aendert != (b.nr, b.jahr) and not (re.search(rf"Nr\.\s*{b.aendert[0]}\b", " ".join(b.teile))
+                                               or MUENZ_GESETZ_NAMEN[b.aendert] in " ".join(b.teile)):
+            raise ValueError(f"BGBl. Nr. {b.nr}/{b.jahr}: der Auszug nennt das geänderte Gesetz BGBl. Nr. {b.aendert[0]}/{b.aendert[1]} nicht")
+        if b.silber_annahme and not re.search(r"Kassen .*und im Privatverkehr ohne Begrenzung", re.sub(r"\s+", " ", " ".join(b.silber_annahme))):
+            raise ValueError(f"BGBl. Nr. {b.nr}/{b.jahr}: Silbermünzen nicht „im Privatverkehr ohne Begrenzung“ zu nehmen")
     return MUENZ_BELEGE
 
 
@@ -1085,11 +1299,14 @@ def scheidemuenzen_lean(q: Quelle, offen: list[str]) -> str:
     liste.sort(key=lambda m: (m.bgbl_jahr, m.nr, m.gesetzesnummer))
     z = [KOPF, "import AustrianLawLean.Gruppen.Scheidemuenzen\n\nnamespace AustrianLawLean.Gruppen.Scheidemuenzen\n\n",
          "/-- Die Rechtsgrundlagen der Münzverordnungen: Stücke des alten BGBl (RIS, BGBl authentisch) mit Ausgabetag und wörtlichen\n"
-         "Auszügen (Teilstücke der Textebene; der Erzeuger prüft jedes Teilstück gegen den Text des Stücks). -/\n"
+         "Auszügen (Teilstücke der Textebene; der Erzeuger prüft jedes Teilstück gegen den Text des Stücks und `aendert`, das Gesetz, das das Stück\n"
+         "begründet oder ändert, gegen den Auszug; Anführungszeichen im Auszug sind als ‚…‘ wiedergegeben). -/\n"
          "def belege : List Beleg := [\n"]
-    for i, (nr, jahr, ausgabe, teile) in enumerate(belege):
-        auszug = lean_string(" […] ".join(teile))
-        z.append(f"  {{ bgbl := ⟨BglTeil.alt, {nr}, {jahr}⟩, ausgabe := {lean_datum_pflicht(ausgabe)}, auszug := {auszug} }}"
+    for i, b in enumerate(belege):
+        # „…“ ist in den Lean-Dateien dem Normwortlaut vorbehalten (`zitate.py`): Anführungszeichen im Auszug (die Textebene setzt „…\") als ‚…‘
+        auszug = lean_string(" […] ".join(b.teile).replace("„", "‚").replace('"', "‘"))
+        z.append(f"  {{ bgbl := ⟨BglTeil.alt, {b.nr}, {b.jahr}⟩, ausgabe := {lean_datum_pflicht(b.ausgabe)},\n"
+                 f"    aendert := ⟨BglTeil.alt, {b.aendert[0]}, {b.aendert[1]}⟩, auszug := {auszug} }}"
                  f"{',' if i + 1 < len(belege) else ''}\n")
     z.append("]\n\n")
     z.append(f"/-- Alle {len(liste)} Verordnungen über die Ausgabe von Scheidemünzen im RIS-Bestand der Gruppe `scheidemuenzen`, nach Fundstelle "
@@ -1140,6 +1357,14 @@ def main(argv: list[str]) -> int:
             print(f"{gid}: nicht im Zwischenspeicher: {ex} (mit --holen abrufen)", file=sys.stderr)
             return 2
         pfad = wurzel / datei
+        if gid == "scheidemuenzen":      # die Reihen von Hand in `Scheidemuenzen.lean` gegen die Auszüge (Review K3-3)
+            lean = wurzel / "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+            meldungen = muenz_rechtsstaende_pruefen(MUENZ_BELEGE, lean.read_text(encoding="utf-8")) if lean.exists() else \
+                [f"{lean.relative_to(wurzel)} fehlt"]
+            for mel in meldungen:
+                print(f"{gid}: {mel}", file=sys.stderr)
+            if meldungen:
+                ausgang = 1
         if a.pruefen:
             if not pfad.exists() or pfad.read_text(encoding="utf-8") != text:
                 print(f"{gid}: {datei} weicht von der erzeugten Fassung ab (python3 tools/gruppen_formal.py aufrufen)", file=sys.stderr)

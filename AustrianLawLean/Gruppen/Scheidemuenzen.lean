@@ -5,23 +5,28 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Gruppe ‚Ausgabe von Scheidemünzen‘: Schema, Rechtsstände und Prüffunktionen
 
-Gruppen kleiner Vorschriften formal erfassen (17. 12. 2026). Die Gruppe `scheidemuenzen` (Seite „Kleine Vorschriften“) besteht aus 95
+Gruppen kleiner Vorschriften formal erfassen (17. 12. 2026). Die Gruppe `scheidemuenzen` (Seite ‚Kleine Vorschriften‘) besteht aus 95
 Verordnungen des Bundesministers für Finanzen von 1948 bis 1988, mit denen Scheidemünzen zu einem bestimmten Nennwert ausgegeben
-wurden. Das RIS führt sie als „Bundesgesetz“, weil § 20 Abs 1 des Scheidemünzengesetzes 1988 sie dazu erklärt (siehe unten); sie sind
-ihrer Art nach Verordnungen auf Grund der älteren Scheidemünzengesetze. Die Instanzen stehen in
+wurden. Das RIS führt sie als ‚Bundesgesetz‘ (BG); § 20 Abs 1 des Scheidemünzengesetzes 1988 erklärt sie zu Bundesgesetzen (siehe unten). Sie
+sind ihrer Art nach Verordnungen auf Grund der älteren Scheidemünzengesetze. Die Instanzen stehen in
 `AustrianLawLean/Gruppen/ScheidemuenzenDaten.lean` (erzeugt von `tools/gruppen_formal.py`, nicht von Hand geändert), die Sätze über die
 ganze Liste in `AustrianLawLean/Gruppen/ScheidemuenzenPruefung.lean`. Diese Datei hat nur Schema, Rechtsstände und Prüffunktionen,
 damit die Daten sie importieren können.
 
 Fassung: RIS, geltende Fassung am 16. Dezember 2026 für das Scheidemünzengesetz 1988 (Gesetzesnummer 10004576): § 8 (`NOR40062809`),
-§ 10 (`NOR40180182`), § 19 (`NOR40180184`), § 20 (`NOR12050039`). Die älteren Rechtsgrundlagen (Scheidemünzengesetz 1946, 1953 und 1963,
-Silbermünzengesetz 1955, deren Novellen) stehen nicht im konsolidierten RIS-Bestand; ihr Wortlaut ist im Bundesgesetzblatt authentisch
+§ 10 (`NOR40180182`), § 19 (`NOR40180184`), § 20 (`NOR12050039`). Bundes-Verfassungsgesetz (Gesetzesnummer 10000138), Art 49 Abs 1 in den
+Fassungen vom 19. 12. 1945 bis 6. 4. 1964 (`NOR12002723`), vom 7. 4. 1964 bis 13. 4. 1972 (`NOR12006362`) und vom 14. 4. 1972 bis 31. 12. 1996
+(`NOR12007528`; Abs 1 lautet in allen dreien gleich, soweit hier zitiert). Die älteren Rechtsgrundlagen (Scheidemünzengesetz 1946, 1953 und
+1963, Silbermünzengesetz 1955, deren Novellen) stehen nicht im konsolidierten RIS-Bestand; ihr Wortlaut ist im Bundesgesetzblatt authentisch
 (RIS, BGBl alt) nachgelesen: Fundstelle und Ausgabetag stehen in `belege` (`AustrianLawLean/Gruppen/ScheidemuenzenDaten.lean`), jeder
-Auszug dort ist vom Erzeuger gegen den Text des Stücks geprüft.
+Auszug dort ist vom Erzeuger gegen den Text des Stücks geprüft. Die Nennwertreihen und Annahmegrenzen in `rechtsstaende` leitet der Erzeuger
+aus diesen Auszügen ab und vergleicht sie mit dieser Datei (`python3 tools/gruppen_formal.py --pruefen`).
 
 Zitate (Rechtsgrundlage der Gruppe):
 * **§ 20 Abs 1 Scheidemünzengesetz 1988** (Satz 1 und 2): „erlassenen Verordnungen gelten als Bundesgesetze. Diese Bundesgesetze treten jeweils nach Maßgabe einer Einziehung der entsprechenden Scheidemünzen gemäß § 10 außer Kraft.“
 * **§ 19 Abs 1 Scheidemünzengesetz 1988:** „Dieses Bundesgesetz tritt mit 1. Jänner 1989 in Kraft.“
+* **§ 19 Abs 3 Z 1 Scheidemünzengesetz 1988:** „Mit dem Inkrafttreten dieses Bundesgesetzes treten außer Kraft: 1. Das Bundesgesetz über die Ausprägung und Ausgabe von Scheidemünzen, BGBl. Nr. 178/1963 (Scheidemünzengesetz 1963) in der Fassung der Bundesgesetze BGBl. Nr. 154/1967, 276/1969, 331/1970, 115/1973, 773/1974, 118/1980 und 264/1988“ (Grundlage von `ende`). Art. I des Bundesgesetzes BGBl. Nr. 264/1988 nennt als Fassung dazu auch ‚die Kundmachung BGBl. Nr. 131/1981‘, die in 118/1980 Art. I ‚73/1974‘ zu ‚773/1974‘ berichtigt (Beleg in `belege`).
+* **Art 49 Abs 1 B-VG** (Fassungen 1945, 1964 und 1972): „Ihre verbindende Kraft beginnt, wenn nicht ausdrücklich anderes bestimmt ist, nach Ablauf des Tages, an dem das Stück des Bundesgesetzblattes, das die Kundmachung enthält, herausgegeben und versendet wird“. Das Modell nimmt an, dass der Tag der Ausgabe auf Seite 1 des Stücks (‚Ausgegeben am …‘) dieser Tag ist; ein Bundesgesetz gilt danach ab dem Folgetag der Ausgabe, wenn es nichts anderes bestimmt. Gelesen: Keines der neun Gesetze, die die Reihen ändern (BGBl. Nr. 146/1946, 115/1950, 64/1953, 63/1955, 132/1960, 178/1963, 115/1973, 773/1974, 118/1980), hat eine eigene Inkrafttretensbestimmung; die ‚tritt … in Kraft‘-Stellen in den Stücken gehören zu Nachbargesetzen.
 * **§ 8 Abs 1 Z 3 Scheidemünzengesetz 1988:** „Schilling- und Groschen-Münzen“ sind Scheidemünzen im Sinne des Gesetzes.
 * **§ 8 Abs 2 Scheidemünzengesetz 1988:** „bis zu ihrer Außerkurssetzung gemäß § 10 Abs. 3 gesetzliche Zahlungsmittel.“
 * **§ 10 Abs 3 Scheidemünzengesetz 1988** (Satz 1): „Mit Ablauf der Einlieferungsfrist gemäß Abs. 2 endet die gesetzliche Zahlungsmitteleigenschaft der eingezogenen Scheidemünzen.“
@@ -30,7 +35,9 @@ Rechtsgrundlagen der Zeit (BGBl authentisch, Auszüge wörtlich in `belege`): �
 unedlen Metallen) und § 2 (Nennwerte 1, 2, 5, 10 und 50 Groschen, 1, 2 und 5 Schilling), Einfügung der 20 Groschen durch BGBl. Nr. 115/1950,
 ‚Scheidemünzengesetz 1953‘ BGBl. Nr. 64/1953 § 1 Abs 2, ‚Silbermünzengesetz‘ BGBl. Nr. 63/1955 § 1 Abs 1 und 2 (Silber zu 10, 20, 25 und 50 Schilling),
 dessen Änderung BGBl. Nr. 132/1960 (auch 5 Schilling), ‚Scheidemünzengesetz 1963‘ BGBl. Nr. 178/1963 § 1 Abs 1 und seine Änderungen BGBl. Nr. 115/1973,
-773/1974 und 118/1980 (Nennwerte, siehe `rechtsstaende`). Annahmepflicht: ‚Scheidemünzengesetz 1963‘ § 3 Abs 1 und 4.
+773/1974 und 118/1980 (Nennwerte, siehe `rechtsstaende`). Annahmepflicht: ‚Scheidemünzengesetz‘ 1946 § 4, ‚Scheidemünzengesetz 1953‘ § 3 (dort im Privatverkehr
+die höheren Werte nur bis 100 Schilling), ‚Silbermünzengesetz‘ 1955 § 3 Abs 1 (Silbermünzen ohne Begrenzung) und ‚Scheidemünzengesetz 1963‘ § 3 Abs 1 und 4 (ab 27. 7. 1963 die übrigen
+Werte auch im Privatverkehr ohne Begrenzung). Die Kundmachung BGBl. Nr. 131/1981 berichtigt einen Druckfehler in BGBl. Nr. 118/1980 (siehe oben) und ändert keine Reihe.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -43,8 +50,10 @@ Siehe `AustrianLawLean/Gruppen/ScheidemuenzenPruefung.lean`.
 * Der Umlaufhöchstbetrag je Kopf der Bevölkerung (40 S bis 750 S, in den Novellen ändernd), die Auflage einzelner Ausgaben und die
   Ausgabemenge: Keine der 95 Verordnungen nennt eine Stückzahl oder einen Höchstbetrag; die Felder fehlen im Schema.
 * Das Aussehen der Münzen (Abbildung): Das Schema hält nur fest, in welchem Dokument des RIS ein Bild liegt (`Muenze.abbildung`).
-* Das Inkrafttreten der Novellen der Scheidemünzengesetze: angenommen wird der Folgetag der Ausgabe des BGBl (Art. 49 B-VG), soweit die
-  Novelle nichts anderes bestimmt; das ist nicht für jede Novelle am Text geprüft.
+* Die Gültigkeit der Rechtsstände hängt an Art 49 Abs 1 B-VG (siehe oben): Folgetag der Ausgabe des BGBl, soweit das Gesetz nichts anderes bestimmt. An den Stücken
+  geprüft (keine eigene Inkrafttretensbestimmung) sind die neun Gesetze, die Reihen ändern; ein späteres Inkrafttreten (nie ein früheres) würde Ergebnisse von
+  `nennwertZulaessig`, `ermaechtigungPasst` und `fassungenInKraft` verändern. Die Fassung des Art 49 Abs 1 B-VG für Novellen, die keine Reihe ändern (Umlaufhöchstbetrag,
+  BGBl. Nr. 109/1958, 53/1959, 154/1967, 276/1969, 331/1970, 264/1988), ist nicht gebraucht.
 * Die Einziehung der Münzen und das Erlöschen der einzelnen Verordnungen nach § 20 Abs 1 Satz 2 des Scheidemünzengesetzes 1988; auch die
   Einziehung älterer Silbermünzen zu 5 und 10 Schilling, die zwei Verordnungen (BGBl. Nr. 439/1968, 174/1974) neben der Ausgabe anordnen.
 * Gold- und Goldgedenkmünzen (Bundesgoldmünzengesetz 1976, nicht Teil der Gruppe).
@@ -52,7 +61,7 @@ Siehe `AustrianLawLean/Gruppen/ScheidemuenzenPruefung.lean`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Schema der Scheidemünzen-Verordnungen mit Rechtsständen der Nennwerte und Annahmegrenzen (Scheidemünzengesetze 1946 bis 1963, Silbermünzengesetz 1955, Scheidemünzengesetz 1988 §§ 8, 10, 19, 20) | `Muenze`, `rechtsstaende`, `nennwertZulaessig`, `ermaechtigungPasst`, `annahmeStimmt`, `feingewichtStimmt`
+-- Modultabelle: Schema der Scheidemünzen-Verordnungen mit Rechtsständen der Nennwerte und Annahmegrenzen (Scheidemünzengesetze 1946 bis 1963, Silbermünzengesetz 1955, Scheidemünzengesetz 1988 §§ 8, 10, 19, 20, Art 49 B-VG) | `Muenze`, `rechtsstaende`, `nennwertZulaessig`, `ermaechtigungPasst`, `annahmeStimmt`, `feingewichtStimmt`
 
 namespace AustrianLawLean.Gruppen.Scheidemuenzen
 
@@ -85,19 +94,20 @@ inductive Grenze where
   | bis (schilling : Nat)
   deriving DecidableEq, Repr
 
-/-- Die Ermächtigung, die die Verordnung im Eingang nennt: das Gesetz (`stamm`), seine Paragraphen und die Fassungen („in der Fassung
-des Bundesgesetzes BGBl. Nr. …“). Die Jahreszahl steht, wo der Eingang sie weglässt, nach dem Datum des Gesetzes im Eingang. -/
+/-- Die Ermächtigung, die die Verordnung im Eingang nennt: das Gesetz (`stamm`), seine Paragraphen und die Fassungen (‚in der Fassung
+des Bundesgesetzes BGBl. Nr. …‘). Die Jahreszahl steht, wo der Eingang sie weglässt, nach dem Datum des Gesetzes im Eingang. -/
 structure Ermaechtigung where
   stamm : Bgbl
   paragraphen : List Nat
   fassungen : List Bgbl
   deriving DecidableEq, Repr
 
-/-- Ein Stück des alten Bundesgesetzblatts, aus dem eine Rechtsgrundlage nachgelesen ist: Fundstelle, Tag der Ausgabe und wörtliche
-Auszüge (Teilstücke der Textebene, durch „[…]“ getrennt). -/
+/-- Ein Stück des alten Bundesgesetzblatts, aus dem eine Rechtsgrundlage nachgelesen ist: Fundstelle, Tag der Ausgabe, das Gesetz, das das Stück
+begründet oder ändert (`aendert`; bei einem Stammgesetz es selbst), und wörtliche Auszüge (Teilstücke der Textebene, durch ‚[…]‘ getrennt). -/
 structure Beleg where
   bgbl : Bgbl
   ausgabe : Datum
+  aendert : Bgbl
   auszug : String
   deriving DecidableEq, Repr
 
@@ -130,9 +140,16 @@ structure Muenze where
 
 /-! ## Rechtsstände: welche Nennwerte und welches Gesetz galten wann -/
 
+/-- Eine Annahmegrenze im Privatverkehr oder bei den Kassen: Die Stufen der unedlen Münzen sind 1 bis 5 Groschen, 10 und 20 Groschen sowie
+50 Groschen und 1 Schilling; je Stufe nennt das Gesetz einen Gesamtbetrag in Schilling. -/
+abbrev Stufen := List Nat
+
 /-- Der Rechtsstand ab einem Tag: das ändernde Gesetz (`quelle`), der erste Tag der Geltung (`ab`, angenommen der Folgetag der Ausgabe des
-Stücks), die zulässigen Nennwerte in Groschen für Münzen aus unedlen Metallen und aus Silber sowie das Gesetz, auf das sich eine Verordnung
-für Münzen aus unedlen Metallen (`stammUnedel`) und aus Silber (`stammSilber`) stützt. -/
+Stücks, Art 49 Abs 1 B-VG), die zulässigen Nennwerte in Groschen für Münzen aus unedlen Metallen und aus Silber sowie das Gesetz, auf das sich eine
+Verordnung für Münzen aus unedlen Metallen (`stammUnedel`) und aus Silber (`stammSilber`) stützt, und die Annahmegrenzen der unedlen Münzen: die
+Gesamtbeträge je Stufe bei den Kassen (`kassen`) und im Privatverkehr (`privat`) sowie die Grenze für die höheren Werte im Privatverkehr
+(`privatHoeher`: bis 100 Schilling nach den Gesetzen 1946 und 1953, ohne Begrenzung nach dem Gesetz 1963). Bei den Kassen gilt für die übrigen Werte
+immer ‚ohne Begrenzung‘; Silbermünzen sind, soweit ein Silbermünzengesetz oder das Gesetz 1963 gilt (`stammSilber`), überall ohne Begrenzung zu nehmen. -/
 structure Rechtsstand where
   quelle : Bgbl
   ab : Datum
@@ -140,19 +157,10 @@ structure Rechtsstand where
   silber : List Nat
   stammUnedel : Bgbl
   stammSilber : Option Bgbl
+  kassen : Stufen
+  privat : Stufen
+  privatHoeher : Grenze
   deriving Repr
-
-/-- Nennwerte aus unedlen Metallen: 1, 2, 5, 10, 50 Groschen und 1, 2, 5 Schilling (Scheidemünzengesetz 1946 § 2). -/
-def unedel1946 : List Nat := [1, 2, 5, 10, 50, 100, 200, 500]
-
-/-- Dazu 20 Groschen (BGBl. Nr. 115/1950; Scheidemünzengesetz 1953 § 1 Abs 2; Scheidemünzengesetz 1963 § 1 Abs 1 lit a). -/
-def unedel1950 : List Nat := [1, 2, 5, 10, 20, 50, 100, 200, 500]
-
-/-- Dazu 10 Schilling (BGBl. Nr. 115/1973). -/
-def unedel1973 : List Nat := unedel1950 ++ [1000]
-
-/-- Dazu 20 Schilling (BGBl. Nr. 773/1974; BGBl. Nr. 118/1980 hält die Reihe). -/
-def unedel1974 : List Nat := unedel1973 ++ [2000]
 
 /-- Das Scheidemünzengesetz BGBl. Nr. 146/1946. -/
 def smg1946 : Bgbl := ⟨BglTeil.alt, 146, 1946⟩
@@ -166,19 +174,21 @@ def silber1955 : Bgbl := ⟨BglTeil.alt, 63, 1955⟩
 /-- Das Scheidemünzengesetz 1963, BGBl. Nr. 178/1963. -/
 def smg1963 : Bgbl := ⟨BglTeil.alt, 178, 1963⟩
 
-/-- Die Rechtsstände der Nennwertreihen, nach `ab` aufsteigend. Quelle der Zahlen: die Auszüge in `belege`. Die Novellen, die nur den
-Umlaufhöchstbetrag ändern (BGBl. Nr. 109/1958, 53/1959, 154/1967, 276/1969, 331/1970, 264/1988), ändern die Reihen nicht und stehen
-hier nicht. -/
+/-- Die Rechtsstände der Nennwertreihen und Annahmegrenzen, nach `ab` aufsteigend (Groschen). Der Erzeuger (`tools/gruppen_formal.py`) leitet die Zahlen aus den
+Auszügen in `belege` ab und vergleicht sie mit dieser Liste (`--pruefen`); jede Zeile steht deshalb mit ausgeschriebenen Zahlen da. Die Reihen: unedel 1946 und
+1953 1, 2, 5, 10, 50 Groschen sowie 1, 2, 5 Schilling (1950 dazu 20 Groschen), 10 Schilling ab BGBl. Nr. 115/1973, 20 Schilling ab 773/1974; Silber ab dem
+Silbermünzengesetz 1955. Die Novellen, die nur den Umlaufhöchstbetrag ändern (BGBl. Nr. 109/1958, 53/1959, 154/1967, 331/1970, 264/1988), und 276/1969 (§ 4 Abs 2
+des Gesetzes 1963) ändern weder Reihen noch Annahmegrenzen und stehen hier nicht. -/
 def rechtsstaende : List Rechtsstand :=
-  [ ⟨⟨BglTeil.alt, 146, 1946⟩, ⟨1946, 9, 11⟩, unedel1946, [], smg1946, none⟩,
-    ⟨⟨BglTeil.alt, 115, 1950⟩, ⟨1950, 6, 25⟩, unedel1950, [], smg1946, none⟩,
-    ⟨⟨BglTeil.alt, 64, 1953⟩, ⟨1953, 6, 27⟩, unedel1950, [], smg1953, none⟩,
-    ⟨⟨BglTeil.alt, 63, 1955⟩, ⟨1955, 4, 30⟩, unedel1950, [1000, 2000, 2500, 5000], smg1953, some silber1955⟩,
-    ⟨⟨BglTeil.alt, 132, 1960⟩, ⟨1960, 7, 13⟩, unedel1950, [500, 1000, 2000, 2500, 5000], smg1953, some silber1955⟩,
-    ⟨⟨BglTeil.alt, 178, 1963⟩, ⟨1963, 7, 27⟩, unedel1950, [500, 1000, 2000, 2500, 5000], smg1963, some smg1963⟩,
-    ⟨⟨BglTeil.alt, 115, 1973⟩, ⟨1973, 3, 7⟩, unedel1973, [500, 1000, 2000, 2500, 5000], smg1963, some smg1963⟩,
-    ⟨⟨BglTeil.alt, 773, 1974⟩, ⟨1974, 12, 21⟩, unedel1974, [500, 1000, 2000, 2500, 5000, 10000], smg1963, some smg1963⟩,
-    ⟨⟨BglTeil.alt, 118, 1980⟩, ⟨1980, 3, 26⟩, unedel1974, [2500, 5000, 10000, 50000], smg1963, some smg1963⟩ ]
+  [ ⟨⟨BglTeil.alt, 146, 1946⟩, ⟨1946, 9, 11⟩, [1, 2, 5, 10, 50, 100, 200, 500], [], smg1946, none, [2, 20, 50], [1, 10, 25], Grenze.bis 100⟩,
+    ⟨⟨BglTeil.alt, 115, 1950⟩, ⟨1950, 6, 25⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500], [], smg1946, none, [2, 20, 50], [1, 10, 25], Grenze.bis 100⟩,
+    ⟨⟨BglTeil.alt, 64, 1953⟩, ⟨1953, 6, 27⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500], [], smg1953, none, [2, 20, 50], [1, 10, 25], Grenze.bis 100⟩,
+    ⟨⟨BglTeil.alt, 63, 1955⟩, ⟨1955, 4, 30⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500], [1000, 2000, 2500, 5000], smg1953, some silber1955, [2, 20, 50], [1, 10, 25], Grenze.bis 100⟩,
+    ⟨⟨BglTeil.alt, 132, 1960⟩, ⟨1960, 7, 13⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500], [500, 1000, 2000, 2500, 5000], smg1953, some silber1955, [2, 20, 50], [1, 10, 25], Grenze.bis 100⟩,
+    ⟨⟨BglTeil.alt, 178, 1963⟩, ⟨1963, 7, 27⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500], [500, 1000, 2000, 2500, 5000], smg1963, some smg1963, [2, 20, 50], [1, 10, 25], Grenze.unbegrenzt⟩,
+    ⟨⟨BglTeil.alt, 115, 1973⟩, ⟨1973, 3, 7⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], [500, 1000, 2000, 2500, 5000], smg1963, some smg1963, [2, 20, 50], [1, 10, 25], Grenze.unbegrenzt⟩,
+    ⟨⟨BglTeil.alt, 773, 1974⟩, ⟨1974, 12, 21⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000], [500, 1000, 2000, 2500, 5000, 10000], smg1963, some smg1963, [2, 20, 50], [1, 10, 25], Grenze.unbegrenzt⟩,
+    ⟨⟨BglTeil.alt, 118, 1980⟩, ⟨1980, 3, 26⟩, [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000], [2500, 5000, 10000, 50000], smg1963, some smg1963, [2, 20, 50], [1, 10, 25], Grenze.unbegrenzt⟩ ]
 
 /-- Das Ende der Geltung der Scheidemünzengesetze für neue Verordnungen: das Scheidemünzengesetz 1988 tritt mit 1. Jänner 1989 in Kraft
 (§ 19 Abs 1), das von 1963 und seine Novellen treten damit außer Kraft (§ 19 Abs 3 Z 1). -/
@@ -209,10 +219,10 @@ def werkstoff (m : Muenze) : Option Werkstoff :=
 
 /-! ## Prüffunktionen (dreiwertig) -/
 
-/-- Der Nennwert gehört zur Reihe der zulässigen Nennwerte, die am Tag der Verordnung für den Werkstoff galt. `nein`, wo er nicht dazugehört
-(auch: Silbermünzen vor dem Silbermünzengesetz 1955); `offen`, wo Tag der Verordnung oder Werkstoff fehlen. -/
-def nennwertZulaessig (m : Muenze) : Wertung :=
-  match m.verordnet, werkstoff m with
+/-- Der Nennwert gehört zur Reihe der zulässigen Nennwerte, die an einem Tag `d` für den Werkstoff galt. `nein`, wo er nicht dazugehört
+(auch: Silbermünzen vor dem Silbermünzengesetz 1955); `offen`, wo der Tag oder der Werkstoff fehlen oder kein Gesetz galt. -/
+def nennwertZulaessigAn (d : Option Datum) (m : Muenze) : Wertung :=
+  match d, werkstoff m with
   | some d, some w =>
     match rechtsstandAm d with
     | none => offen
@@ -221,6 +231,13 @@ def nennwertZulaessig (m : Muenze) : Wertung :=
       | Werkstoff.silber => ofBool (r.silber.contains m.nennwert)
       | _ => ofBool (r.unedel.contains m.nennwert)
   | _, _ => offen
+
+/-- Der Nennwert gehört zur Reihe der zulässigen Nennwerte, die am Tag der Verordnung für den Werkstoff galt. -/
+def nennwertZulaessig (m : Muenze) : Wertung := nennwertZulaessigAn m.verordnet m
+
+/-- Der Nennwert gehört zur Reihe, die an dem Tag galt, an dem die Münzen ausgegeben werden (`ausgabeAb`); eine Verordnung, die vor einer Änderung der Reihe
+ergeht und deren Münzen erst danach ausgegeben werden, bestünde `nennwertZulaessig` und fiele hier durch. -/
+def nennwertZulaessigBeiAusgabe (m : Muenze) : Wertung := nennwertZulaessigAn m.ausgabeAb m
 
 /-- Der Werkstoff ist für das Gesetz der Zeit zulässig. Für Silbermünzen bestimmt die Verordnung die Zusammensetzung (Silbermünzengesetz
 1955 § 1 Abs 3, Scheidemünzengesetz 1963 § 1 Abs 2); für unedle Metalle nennen die Gesetze 1946 und 1953 ‚Nickel, Kupfer, Aluminium, Zink
@@ -232,11 +249,11 @@ def werkstoffZulaessig (m : Muenze) : Wertung :=
   | some _, some _ => ja
   | _, _ => offen
 
-/-- Die Ermächtigung im Eingang nennt das Gesetz, das am Tag der Verordnung für den Werkstoff galt (Silbermünzen: Silbermünzengesetz bis
+/-- Die Ermächtigung im Eingang nennt das Gesetz, das an einem Tag `d` für den Werkstoff galt (Silbermünzen: Silbermünzengesetz bis
 zum Scheidemünzengesetz 1963, unedle Metalle: Scheidemünzengesetz 1946, 1953, 1963). `nein` bei einem anderen Gesetz, `offen`, wo der Eingang,
 der Tag oder der Werkstoff fehlen oder kein Gesetz galt. -/
-def ermaechtigungPasst (m : Muenze) : Wertung :=
-  match m.verordnet, werkstoff m, m.ermaechtigung with
+def ermaechtigungPasstAn (d : Option Datum) (m : Muenze) : Wertung :=
+  match d, werkstoff m, m.ermaechtigung with
   | some d, some w, some e =>
     match rechtsstandAm d with
     | none => offen
@@ -249,18 +266,27 @@ def ermaechtigungPasst (m : Muenze) : Wertung :=
       | _ => ofBool (e.stamm == r.stammUnedel)
   | _, _, _ => offen
 
+/-- Die Ermächtigung im Eingang nennt das Gesetz, das am Tag der Verordnung für den Werkstoff galt. -/
+def ermaechtigungPasst (m : Muenze) : Wertung := ermaechtigungPasstAn m.verordnet m
+
+/-- Die Ermächtigung im Eingang nennt das Gesetz, das am Tag der Ausgabe der Münzen (`ausgabeAb`) für den Werkstoff gilt. Das ist ein strengerer Maßstab als
+die Ermächtigung am Tag der Verordnung: ob eine Verordnung auch dann tragfähig bleibt, wenn ihre Rechtsgrundlage vor der Ausgabe der Münzen außer Kraft tritt,
+sagt der Text nicht; ein `nein` hier wäre ein Befund zum Nachlesen, kein Urteil. -/
+def ermaechtigungPasstBeiAusgabe (m : Muenze) : Wertung := ermaechtigungPasstAn m.ausgabeAb m
+
 /-- Der Tag, an dem eine Rechtsvorschrift in Kraft trat: der Folgetag der Ausgabe ihres Stücks, soweit `belege` das Stück enthält. -/
 def inKraftAb (belege : List Beleg) (b : Bgbl) : Option Datum :=
   (belege.find? fun x => x.bgbl == b).map fun x => Datum.folgetag x.ausgabe
 
-/-- Jede im Eingang genannte Fassung war am Tag der Verordnung schon in Kraft (eine Verordnung kann keine Novelle zitieren, die noch
-nicht gilt). `offen`, wo der Tag der Verordnung fehlt oder ein Stück nicht in `belege` steht; ohne genannte Fassung `ja`. -/
+/-- Jede im Eingang genannte Fassung ändert das genannte Stammgesetz (`aendert` des Belegs) und war am Tag der Verordnung schon in Kraft (eine Verordnung kann
+keine Novelle zitieren, die noch nicht gilt, und keine, die ein anderes Gesetz ändert). `nein`, wo die Fassung ein anderes Gesetz ändert oder zu spät kommt; `offen`,
+wo der Tag der Verordnung fehlt oder ein Stück nicht in `belege` steht; ohne genannte Fassung `ja`. -/
 def fassungenInKraft (belege : List Beleg) (m : Muenze) : Wertung :=
   match m.verordnet, m.ermaechtigung with
   | some d, some e =>
     e.fassungen.foldl
-      (fun w b => und w (match inKraftAb belege b with
-        | some ab => ofBool (Datum.le ab d)
+      (fun w b => und w (match belege.find? (·.bgbl == b) with
+        | some x => ofBool (x.aendert == e.stamm && Datum.le (Datum.folgetag x.ausgabe) d)
         | none => offen)) ja
   | _, _ => offen
 
@@ -297,22 +323,44 @@ def feingewichtStimmt (m : Muenze) : Wertung :=
   | some _ => ofBool m.feingewichtMg.isNone
   | none => offen
 
-/-- Die Annahmegrenzen des Scheidemünzengesetzes (1946 § 4, 1953 § 3, 1963 § 3 Abs 1 und 4): bei den Kassen der Gebietskörperschaften und im
-Privatverkehr bis 2 S und 1 S für 1 bis 5 Groschen, 20 S und 10 S für 10 und 20 Groschen, 50 S und 25 S für 50 Groschen und 1 Schilling,
-darüber ohne Begrenzung. -/
-def annahmeErwartet (nennwert : Nat) : Grenze × Grenze :=
-  if nennwert ≤ 5 then (Grenze.bis 2, Grenze.bis 1)
-  else if nennwert == 10 || nennwert == 20 then (Grenze.bis 20, Grenze.bis 10)
-  else if nennwert == 50 || nennwert == 100 then (Grenze.bis 50, Grenze.bis 25)
-  else (Grenze.unbegrenzt, Grenze.unbegrenzt)
+/-- Die Annahmegrenzen des Gesetzes der Zeit (Rechtsstand `r`: Scheidemünzengesetz 1946 § 4, 1953 § 3, 1963 § 3 Abs 1 und 4; Silbermünzengesetz 1955 § 3 Abs 1) für
+eine Münze: (bei den Kassen der Gebietskörperschaften, im Privatverkehr). Unedle Münzen zu 1 bis 5 Groschen, 10 und 20 Groschen, 50 Groschen und 1 Schilling nehmen die
+Gesamtbeträge je Stufe aus `r.kassen` und `r.privat`; für die höheren Werte gilt bei den Kassen ‚ohne Begrenzung‘, im Privatverkehr `r.privatHoeher`. Silbermünzen
+sind überall ohne Begrenzung zu nehmen, soweit ein Gesetz für sie gilt (`r.stammSilber`); sonst `none` (kein Gesetz, nichts zu prüfen). -/
+def annahmeErwartet (r : Rechtsstand) (w : Werkstoff) (nennwert : Nat) : Option (Grenze × Grenze) :=
+  match w with
+  | Werkstoff.silber =>
+    match r.stammSilber with
+    | some _ => some (Grenze.unbegrenzt, Grenze.unbegrenzt)
+    | none => none
+  | _ =>
+    let stufe : Option Nat :=
+      if nennwert ≤ 5 then some 0
+      else if nennwert == 10 || nennwert == 20 then some 1
+      else if nennwert == 50 || nennwert == 100 then some 2
+      else none
+    match stufe with
+    | some i =>
+      match r.kassen[i]?, r.privat[i]? with
+      | some k, some p => some (Grenze.bis k, Grenze.bis p)
+      | _, _ => none
+    | none => some (Grenze.unbegrenzt, r.privatHoeher)
 
-/-- Die in der Verordnung genannten Annahmegrenzen entsprechen denen des Gesetzes; `offen`, wo die Verordnung keine nennt. -/
+/-- Die in der Verordnung genannten Annahmegrenzen entsprechen denen des Gesetzes, das am Tag der Verordnung für den Werkstoff galt (`annahmeErwartet`);
+`offen`, wo die Verordnung keine nennt oder Tag, Werkstoff oder Gesetz fehlen. -/
 def annahmeStimmt (m : Muenze) : Wertung :=
-  match m.annahme with
-  | some a => ofBool (a == annahmeErwartet m.nennwert)
-  | none => offen
+  match m.annahme, m.verordnet, werkstoff m with
+  | some a, some d, some w =>
+    match rechtsstandAm d with
+    | none => offen
+    | some r =>
+      match annahmeErwartet r w m.nennwert with
+      | some e => ofBool (a == e)
+      | none => offen
+  | _, _, _ => offen
 
-/-- Das RIS führt als Tag des Inkrafttretens den 1. Jänner 1989 (§ 19 Abs 1 des Scheidemünzengesetzes 1988). -/
+/-- Das RIS führt als Tag des Inkrafttretens den 1. Jänner 1989; das ist der Wert, den § 19 Abs 1 des Scheidemünzengesetzes 1988 für das Gesetz nennt (der RIS-Wert, nicht
+eine Prüfung der einzelnen Verordnung). -/
 def inkraftRisStimmt (m : Muenze) : Bool := m.inkraftRis == ⟨1989, 1, 1⟩
 
 /-- Das RIS führt zur Instanz ein Dokument mit Bild. -/
@@ -336,9 +384,22 @@ def zaehle (l : List Muenze) (p : Muenze → Wertung) (w : Wertung) : Nat :=
 /-- Die Liste hat keine Doppelten. -/
 def ohneDoppelte {α : Type} [BEq α] (l : List α) : Bool := l.eraseDups.length == l.length
 
-/-- Die Schlüssel der Instanzen mit einer Bezeichnung im Kurztitel (ein besonderer Anlass): Nennwert und Bezeichnung. Wo keine
-Bezeichnung steht (Kursmünzen), gibt es mehrere Ausgaben desselben Nennwerts, die kein Doppel sind. -/
-def anlassSchluessel (l : List Muenze) : List (Nat × String) :=
+/-- Die Schlüssel der Instanzen mit einer Bezeichnung im Kurztitel: Nennwert und Bezeichnung. Wo keine Bezeichnung im Kurztitel steht (22 Instanzen: Kursmünzen
+und ältere Gedenkmünzen), fehlt der Schlüssel; für diese deckt `ausgabetagSchluessel` das Doppel. -/
+def bezeichnungSchluessel (l : List Muenze) : List (Nat × String) :=
   l.filterMap fun m => m.bezeichnung.map fun b => (m.nennwert, b)
+
+/-- Die Schlüssel aller Instanzen: Nennwert und Tag der Ausgabe der Münzen (`ausgabeAb`). Zwei Verordnungen desselben Nennwerts mit demselben Ausgabetag wären ein Doppel;
+ein fehlender Tag zählt als gleicher Tag (strenger, nie großzügiger). -/
+def ausgabetagSchluessel (l : List Muenze) : List (Nat × Option Datum) :=
+  l.map fun m => (m.nennwert, m.ausgabeAb)
+
+/-- Die Schlüssel der Instanzen mit einem Anlass im § 1: Nennwert und Anlass (der Wortlaut des Erzeugers). Mehrere Ausgaben zu demselben Anlass sind eine Serie, kein Fehler. -/
+def anlassSchluessel (l : List Muenze) : List (Nat × String) :=
+  l.filterMap fun m => m.anlass.map fun a => (m.nennwert, a)
+
+/-- Die Schlüssel, die in der Liste mehr als einmal vorkommen (jeder einmal). -/
+def mehrfach {α : Type} [BEq α] (l : List α) : List α :=
+  l.eraseDups.filter fun k => (l.filter (· == k)).length > 1
 
 end AustrianLawLean.Gruppen.Scheidemuenzen
