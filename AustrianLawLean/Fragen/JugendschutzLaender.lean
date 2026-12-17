@@ -44,18 +44,21 @@ open Grundlagen Jugendschutz in
     ganz Österreich verboten?
     **Antwort:** Nein, nicht ganz. Im Modell ist es in Oberösterreich und der Steiermark verboten und in
     den anderen sieben Ländern wegen eines rechtfertigenden, triftigen oder wichtigen Grundes (Heimweg; Salzburg verlangt einen
-    rechtzeitig angetretenen Heimweg) erlaubt. Ohne diesen Grund wäre es in allen
-    neun Ländern verboten (bewiesen ist hier nur der Fall der sieben Länder; die übrigen Aussagen stehen in `grund_beispiel_gdw`
-    und `eltern_begleitung_nie_verboten`); Begleitung durch die Eltern erlaubt es im Modell überall (Oberösterreich und die Steiermark
+    rechtzeitig angetretenen Heimweg) erlaubt. Ohne diesen Grund wäre es im Modell in allen
+    neun Ländern verboten (beides beweist der Satz unten, aus `grund_beispiel_gdw` und `ohne_grund_beispiel_nirgends`);
+    Begleitung durch die Eltern erlaubt es im Modell überall (`eltern_begleitung_nie_verboten`; Oberösterreich und die Steiermark
     nennen zusätzlich die Ziele des Jugendschutzes bzw. das Kindeswohl; das ist nicht modelliert). Annahmen: Straße,
     keine behördliche Beschränkung; ob die Lesart zu Oberösterreich und zur Steiermark (kein
     allgemeiner Heimweg-Tatbestand) die Rechtsprechung trifft, ist nicht geprüft. -/
 theorem frage_heimweg_nachts (land : Grundlagen.Bundesland) :
-    aufenthaltErlaubt land
+    (aufenthaltErlaubt land
       { alter := 15, ort := Grundlagen.Ort.strasse, zeit := Grundlagen.Uhrzeit.um 2 0,
         begleitung := none, rechtfertigenderGrund := true, behoerdlichBeschraenkt := false } = some true ↔
-      (land ≠ .oberoesterreich ∧ land ≠ .steiermark) :=
-  grund_beispiel_gdw land
+      (land ≠ .oberoesterreich ∧ land ≠ .steiermark)) ∧
+    aufenthaltErlaubt land
+      { alter := 15, ort := Grundlagen.Ort.strasse, zeit := Grundlagen.Uhrzeit.um 2 0,
+        begleitung := none, rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some false :=
+  ⟨grund_beispiel_gdw land, ohne_grund_beispiel_nirgends land⟩
 
 open Grundlagen Jugendschutz in
 /-- **Frage:** Wird es für meinen Sohn mit dem Alter in einem Bundesland irgendwann wieder strenger, etwa

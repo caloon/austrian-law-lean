@@ -59,3 +59,16 @@ Keine Funde. Die Zweifelsfälle sind unter Klasse 2 und 3 geführt, weil die Tex
 | Klasse 2: `abgabeVerboten_gdw`, `abgabeVerboten_anti` | Platzhalter für sonstige Rauschmittel genannt, „für alle Stoffe“ dort leer |
 | Klasse 2: Fragen `frage_aelter_strenger`, `frage_heimweg_nachts` | Antworten sagen, was der Beweis zeigt und wo die Allaussage steht |
 | Klasse 3 und 4 | nicht geändert; stehen als Hinweise für spätere Nachträge (Begleitungsklausel, Grenzminute in den Fragen, weitere Grenzbeispiele Salzburg/Oö.) |
+
+## Nachträge der Schlussprüfung
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2 Nr. 7: `frage_heimweg_nachts` | Der Satz beweist jetzt beide Teile (mit und ohne Grund, `grund_beispiel_gdw` und `ohne_grund_beispiel_nirgends`); die Antwort nennt die richtigen Sätze. |
+| Klasse 2 Nr. 2: Kopf zu `eltern_begleitung_nie_verboten` | Kopf von `Jugendschutz/Allaussagen.lean` nennt den Vorbehalt der behördlichen Beschränkung und die nicht modellierten Ziel- und Wohlklauseln; der Name bleibt, beide Voraussetzungen stehen ausdrücklich im Satz. |
+| Klasse 3 Nr. 1 und 3: Antworten der Oö.-Fragen | „im Modell Ja“ bei Begleitung; bei 22:00 Uhr sagt die Antwort, dass der Wortlaut die Grenzminute offen lässt. |
+| Klasse 3 Nr. 2: steirische Ausnahmen | Docstring von `grund_ooe_stmk_ohne_wirkung` nennt die zwei nicht modellierten Ausnahmen des § 15 Abs 2 Z 1 StJG. |
+| Klasse 4 Nr. 1 und 2 | Kopf: „Ab 18 Alkohol und Tabak überall frei“, Ostregion „im Modell“. |
+| Befund zu den Ausgehzeiten (`site/befunde.md`) | nennt die Lesart der Grenzminute, unter der die Gleichheit der sieben Länder gilt. |
+| Frage `frage_dreizehn_um_2230` | Fachbegriff „bis zum vollendeten 14. Lebensjahr“ statt „bis 14 Jahre“. |
+| `site/build.py` | Die Fragen-Seite `OoeJugendschutzAllaussagen` war unter einem Titel statt unter dem Dateinamen eingetragen und landete unter „Weitere“; jetzt unter dem Dateinamen in Gruppe 2. |

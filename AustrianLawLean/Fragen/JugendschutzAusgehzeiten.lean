@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 open Grundlagen Jugendschutz
 
 /-- **Frage:** Mein Kind ist 13 Jahre alt und allein auf der Straße. Ist es um 22:30 Uhr überall in Österreich gleich erlaubt?
-    **Antwort:** Nein. In Oberösterreich nicht, in den anderen acht Ländern schon (im Modell der Ausgehzeiten, ohne Begleitung und Ausnahmen). Oberösterreich ist für Jugendliche bis 14 Jahre mit 22:00 Uhr um eine Stunde strenger als die übrigen Länder. -/
+    **Antwort:** Nein. In Oberösterreich nicht, in den anderen acht Ländern schon (im Modell der Ausgehzeiten, ohne Begleitung und Ausnahmen). Oberösterreich ist bis zum vollendeten 14. Lebensjahr mit 22:00 Uhr um eine Stunde strenger als die übrigen Länder. -/
 theorem frage_dreizehn_um_2230 (land : Bundesland) :
     erlaubteZeit land 13 (Uhrzeit.um 22 30) = false ↔ land = .oberoesterreich := by
   cases land <;> decide

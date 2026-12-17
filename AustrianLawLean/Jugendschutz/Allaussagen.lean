@@ -17,7 +17,7 @@ kommt nichts, was dort nicht steht.
 * **Älter nie strenger (`darf_aelter_nie_strenger`, `darfAbgeben_aelter_nie_strenger`):** Was einem
   Menschen in einem Land erlaubt ist, ist ihm mit höherem Alter in demselben Land weiter erlaubt
   (Erwerb, Besitz, Konsum und Abgabe, jeder Stoff, jeder Ort).
-* **Ab 18 überall alles (`darf_ab_18`, `darfAbgeben_ab_18`):** Für Alkohol und Tabak/Nikotin gibt es in
+* **Ab 18 Alkohol und Tabak überall frei (`darf_ab_18`, `darfAbgeben_ab_18`):** Für Alkohol und Tabak/Nikotin gibt es in
   keinem Land eine Beschränkung ab dem vollendeten 18. Lebensjahr (sonstige Rauschmittel sind
   ausgenommen: Tirol, beim Erwerb auch Burgenland und Niederösterreich, und bei der Abgabe fünf
   Länder modellieren sie nicht).
@@ -31,13 +31,14 @@ kommt nichts, was dort nicht steht.
   stimmen dort überein wie in `alkohol_tabak_oeffentlich_einheitlich`, mit denselben Vorbehalten).
 * **Privatwohnung (`privat_erlaubt_gdw`, `ort_egal_ausserhalb_ostregion`,
   `abgabe_ort_egal_ausserhalb_ostregion`):** In Wien, Niederösterreich
-  und Burgenland (Ostregion) ist in der Privatwohnung jedes Alter für Alkohol und Nikotin erlaubt;
+  und Burgenland (Ostregion) ist im Modell in der Privatwohnung jedes Alter für Alkohol und Nikotin erlaubt;
   in den übrigen sechs Ländern spielt der Ort überhaupt keine Rolle (der Konsum in der Wohnung ist
   wie auf der Straße beschränkt).
 * **Ausgehzeiten (`aufenthalt_aelter_nie_strenger`, `eltern_begleitung_nie_verboten`,
   `grund_nie_schaedlich`, `grund_ooe_stmk_ohne_wirkung`, `grund_auf_der_strasse`,
   `grund_beispiel_gdw`):** Mit höherem Alter ist
-  ein Aufenthalt in keinem Land neu verboten; Eltern als Begleitung machen ihn im Modell überall erlaubt; ein
+  ein Aufenthalt in keinem Land neu verboten; Eltern als Begleitung machen ihn im Modell überall erlaubt,
+  wenn keine behördliche Beschränkung besteht (Ziel- und Wohlklauseln einiger Länder nicht modelliert); ein
   rechtfertigender Grund schadet nirgends; Oberösterreich und die Steiermark kennen im Modell keinen
   solchen Grund (Lesart der Module `OoeJSchG` und `StJG`: kein allgemeiner Heimweg-Tatbestand), und
   dort entscheidet er nie.
@@ -327,7 +328,10 @@ theorem grund_nie_schaedlich (land : Bundesland) (a : Aufenthalt)
 /-- **Oberösterreich und Steiermark kennen im Modell keinen rechtfertigenden Grund:** Für jeden
     Aufenthalt macht der Grund dort keinen Unterschied. Das ist die Lesart der Module `OoeJSchG` (§ 5
     Abs 1: keine Heimweg-Ausnahme) und `StJG` (§ 15 Abs 2 Z 1: kein allgemeiner
-    Heimweg-Tatbestand), keine zusätzliche Aussage über das Gesetz. -/
+    Heimweg-Tatbestand), keine zusätzliche Aussage über das Gesetz. Die beiden Ausnahmen im
+    Schlussteil von § 15 Abs 2 Z 1 StJG (beaufsichtigter Bereich bei der Wohnung, Weg zum Betriebs-
+    oder Ausbildungsort vor 5 Uhr) sind nicht modelliert; „ohne Wirkung“ gilt nur für den allgemeinen
+    rechtfertigenden Grund des Modells. -/
 theorem grund_ooe_stmk_ohne_wirkung (land : Bundesland)
     (hl : land = .oberoesterreich ∨ land = .steiermark) (a : Aufenthalt) :
     aufenthaltErlaubt land { a with rechtfertigenderGrund := true } =

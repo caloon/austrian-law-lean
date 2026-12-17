@@ -15,8 +15,9 @@ open AustrianLawLean.OoeJSchG
 
 /-- **Frage:** Mein Sohn ist 13 und kommt um 22:30 Uhr allein auf der Straße nach Hause. Ist das in
     Oberösterreich erlaubt? Und um 22:00 Uhr?
-    **Antwort:** Nein um 22:30, Ja um 22:00. Bis zum vollendeten 14. Lebensjahr ist der Aufenthalt allein von 5.00 bis
-    22.00 Uhr erlaubt (§ 5 Abs 1 Z 1 lit a Oö. JSchG 2001); im Modell zählt die Minute 22:00 noch dazu. Das gilt für jede Minute des
+    **Antwort:** Um 22:30 Nein; um 22:00 im Modell Ja (der Wortlaut lässt offen, ob die Minute 22:00 noch dazugehört).
+    Bis zum vollendeten 14. Lebensjahr ist der Aufenthalt allein von 5.00 bis 22.00 Uhr erlaubt (§ 5 Abs 1 Z 1 lit a
+    Oö. JSchG 2001); das Modell zählt die Minute 22:00 noch dazu. Das gilt für jede Minute des
     Tages (`erlaubteZeit_unter14_gdw`). -/
 theorem frage_dreizehn_um_halb_elf :
     erlaubteZeit 13 (Uhrzeit.um 22 30) = false ∧ erlaubteZeit 13 (Uhrzeit.um 22 0) = true := by
@@ -24,7 +25,7 @@ theorem frage_dreizehn_um_halb_elf :
 
 /-- **Frage:** Meine Tochter ist 15. Darf sie in Oberösterreich um 0:30 Uhr allein auf der Straße sein, und mit ihrer
     Mutter?
-    **Antwort:** Allein Nein; in Begleitung der Mutter Ja, wenn keine behördliche Beschränkung besteht (Modell). Von 14 bis 16 ist allein nur bis 24.00 Uhr erlaubt
+    **Antwort:** Allein Nein; in Begleitung der Mutter im Modell Ja, wenn keine behördliche Beschränkung besteht. Von 14 bis 16 ist allein nur bis 24.00 Uhr erlaubt
     (§ 5 Abs 1 Z 1 lit b); in Begleitung einer Aufsichtsperson gibt es bis 16 keine zeitliche Begrenzung (Z 2), sofern das mit den
     Zielen des Gesetzes vereinbar ist und das Wohl nicht gefährdet wird; diese Bedingung ist im Modell nicht geprüft
     (`begleitet_erziehungsberechtigt_erlaubt`). -/
