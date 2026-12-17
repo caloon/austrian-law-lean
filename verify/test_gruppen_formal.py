@@ -10,6 +10,7 @@ ein Muster nicht trifft (Ergebnis `None`, nie geraten), und die Erzeugung der Le
 """
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -468,6 +469,307 @@ class TestKaufkraft(unittest.TestCase):
             text = gf.kaufkraft_lean(q, [])
         self.assertIn("zeilen := none,", text)
         self.assertEqual(gf.lean_kaufkraft_satz("ohne"), "Satz.ohneWert")
+
+
+# --- Gruppe Scheidemünzen: Texte aus dem RIS (Fassung vom 16. 12. 2026) und aus dem BGBl authentisch -----------------------------------
+
+SM_TITEL_1974 = ("Verordnung des Bundesministers für Finanzen vom 9. Juli 1974 über die Ausgabe von Scheidemünzen zu 50 Schilling "
+                 "„50 Jahre Österreichischer Rundfunk“<br/>StF: BGBl. Nr. 471/1974")
+SM_TITEL_1948 = ("Verordnung des Bundesministeriums für Finanzen vom 11. Februar 1948 über die Ausgabe von Scheidemünzen zu 1 Groschen "
+                 "StF: BGBl. Nr. 61/1948")
+SM_KOPF_1974 = ("Verordnung des Bundesministers für Finanzen vom 9. Juli 1974 über die Ausgabe von Scheidemünzen zu 50 Schilling "
+                "„50 Jahre Österreichischer Rundfunk“ StF: BGBl. Nr. 471/1974 BGBl. Nr. 597/1988 (BG) (NR: GP XVII IA 192/A AB 724 S. 76. "
+                "BR: 3572 AB 3579 S. 507.) Auf Grund des § 1 des Scheidemünzengesetzes 1963, BGBl. Nr. 178, in der Fassung des "
+                "Bundesgesetzes BGBl. Nr. 115/1973 wird verordnet: Erfassungsstichtag: 1.1.1990")
+SM_PARA1_1974 = ("§ 1. Anläßlich der 50-Jahr-Feier des Österreichischen Rundfunks werden ab dem 23. September 1974 Scheidemünzen "
+                 "zu 50 Schilling ausgegeben.")
+SM_PARA2_1974 = ("§ 2. Die Münzen sind aus einer Legierung von 640 Tausendteilen Silber und 360 Tausendteilen Kupfer herzustellen. "
+                 "Ihr Durchmesser hat 34 mm, ihr Rauhgewicht 20 g, ihr Feingewicht 12'8 g Feinsilber zu betragen. Abweichungen dürfen "
+                 "im Feingehalt 5/1000 und im Rauhgewicht 10/1000 nicht übersteigen.")
+SM_PARA1_1985 = ("§ 1. Ab 14. November 1985 werden Scheidemünzen zu 500 Schilling „500 Jahr-Feier der Heiligsprechung des Markgrafen "
+                 "Leopold III.“ ausgegeben.")
+SM_PARA2_1985 = ("§ 2. Die Münzen sind aus einer Legierung von 925 Tausendteilen Silber und 75 Tausendteilen Kupfer herzustellen. "
+                 "Ihr Durchmesser hat 37 mm, ihr Rauhgewicht 24 g und ihr Feingewicht 22,2 g Feinsilber zu betragen.")
+SM_PARA2_TYPO = ("§ 2. Die Münzen sind aus einer Legierung von 800 Tausendteilen Silber und 200 Tausendteilen Kupfer herzustellen. "
+                 "Ihr Durchmesser hat 30 mm, ihr Rauhgewicht 13 g, ihr Feingehalt 10'4 Feinsilber zu betragen.")
+SM_ART1_1951 = ("Das 10 Groschen-Stück wird aus Aluminium mit einem Magnesiumgehalt von 1‘5 v. H. geprägt. Es hat ein Stückgewicht von "
+                "1‘1 g und einen Durchmesser von 20 mm. Die Münzen zu 10 Groschen werden bei allen Bundeskassen ...")
+SM_PARA3_1974 = ("§ 3. Die Münzen sind bei allen Kassen des Bundes und der übrigen Gebietskörperschaften sowie ihrer Betriebe und im "
+                 "Privatverkehr ohne Begrenzung zum Nennwert in Zahlung zu nehmen.")
+SM_PARA1_10S = ("§ 1. Ab dem 17. April 1974 sind im Wege der Oesterreichischen Nationalbank Scheidemünzen zu 10 Schilling in folgender "
+                "Ausstattung auszugeben: 1. Die Münzen sind aus einer Legierung von 750 Tausendteilen Kupfer und 250 Tausendteilen Nickel "
+                "mit einem Reinnickelkern (automatensicherer Münzwerkstoff) herzustellen. 2. Der Durchmesser der Münzen hat 26 mm, ihr "
+                "Stückgewicht 6‘2 g zu betragen.")
+SM_BGBL_SEITE = ("P . b . b . Erscheinungsort Wien\n\n2047\n\nBUNDESGESETZBLATT\nFÜR DIE REPUBLIK ÖSTERREICH\nJahrgang 1974\n\n"
+                 "Ausgegeben am 8. August 1974\n\n130. Stück\n\n4 6 9 . Bundesgesetz: Einkommensteuergesetznovelle 1974\n"
+                 "4 7 1 . Verordnung: Ausgabe von Scheidemünzen zu 50 Schilling „50 Jahre Österreichischer\nRundfunk\"\n")
+SM_BGBL_SEITE_1984 = ("BUNDESGESETZBLATT\nJahrgang 1984\n\nAusgegeben a m 29. Feber 1984\n\n42. Stück\n\n9 7 . Verordnung: Bestimmung\n"
+                      "1 0 0 . Verordnung: Ausgabe von Scheidemünzen zu 20 Schilling „Schloß Grafenegg\"\n")
+
+
+class TestScheidemuenzen(unittest.TestCase):
+    def test_dezimal_und_einheit(self) -> None:
+        self.assertEqual(gf.milli("12'8", 1000), 12800)
+        self.assertEqual(gf.milli("1‘5", 1000), 1500)
+        self.assertEqual(gf.milli("22,2", 1000), 22200)
+        self.assertEqual(gf.milli("3", 1000), 3000)
+        self.assertEqual(gf.milli("22'5", 10), 225)
+        self.assertIsNone(gf.milli("1,2345", 1000))      # nicht ganz in Milligramm: nie runden
+        self.assertIsNone(gf.milli("22'55", 10))         # 22,55 mm sind keine ganzen Zehntelmillimeter
+
+    def test_nennwert_und_titel(self) -> None:
+        self.assertEqual(gf.muenze_nennwert("Ausgabe von Scheidemünzen zu 1 Groschen"), (1, None, False))
+        self.assertEqual(gf.muenze_nennwert("Ausgabe von Scheidemünzen zu 50 Schilling „50 Jahre Österreichischer Rundfunk“"),
+                         (5000, "„50 Jahre Österreichischer Rundfunk“", False))
+        self.assertEqual(gf.muenze_nennwert("Ausgabe von Scheidemünzen zu 5 Schilling aus Kupfer-Nickel und Einziehung von "
+                                            "Scheidemünzen zu 5 Schilling aus Silber"), (500, None, True))
+        self.assertIsNone(gf.muenze_nennwert("Festsetzung von Hundertsätzen"))
+        self.assertEqual(gf.muenze_nennwert_im_titel(SM_TITEL_1974), 5000)
+        self.assertEqual(gf.muenze_nennwert_im_titel(SM_TITEL_1948), 1)
+
+    def test_verordnet_auch_mit_feber(self) -> None:
+        self.assertEqual(gf.muenze_verordnet(SM_TITEL_1974), "1974-07-09")
+        self.assertEqual(gf.muenze_verordnet(SM_TITEL_1948), "1948-02-11")
+        self.assertEqual(gf.muenze_verordnet("Verordnung des Bundesministers für Finanzen vom 19. Feber 1957 über die Ausgabe"), "1957-02-19")
+        self.assertIsNone(gf.muenze_verordnet("Ausgabe von Scheidemünzen zu 1 Groschen"))
+
+    def test_ausgabe_ab(self) -> None:
+        self.assertEqual(gf.muenze_ausgabe_ab(SM_PARA1_1974), "1974-09-23")
+        # Punkte im Namen der Münze („III.“) stören nicht
+        self.assertEqual(gf.muenze_ausgabe_ab(SM_PARA1_1985), "1985-11-14")
+        self.assertEqual(gf.muenze_ausgabe_ab(SM_PARA1_10S), "1974-04-17")
+        # zwei verschiedene Tage: nicht raten
+        self.assertIsNone(gf.muenze_ausgabe_ab("Ab dem 1. Mai 1960 werden Scheidemünzen ausgegeben. Ab 2. Mai 1960 werden Scheidemünzen ausgegeben."))
+        self.assertIsNone(gf.muenze_ausgabe_ab("Es werden Scheidemünzen ausgegeben."))
+
+    def test_anlass(self) -> None:
+        self.assertEqual(gf.muenze_anlass(SM_PARA1_1974), "der 50-Jahr-Feier des Österreichischen Rundfunks")
+        self.assertIsNone(gf.muenze_anlass(SM_PARA1_1985))       # kein „Anläßlich“: der Name der Münze steht in der Bezeichnung
+        self.assertIsNone(gf.muenze_anlass(SM_PARA1_10S))
+
+    def test_legierung(self) -> None:
+        self.assertEqual(gf.muenze_legierung(SM_PARA2_1974),
+                         (["silber", "kupfer"], [("silber", 640), ("kupfer", 360)]))
+        # „Legierung von 750 Tausendteilen Kupfer mit einem Kern aus Reinnickel“: Anteile nicht ablesbar (nicht raten)
+        self.assertEqual(gf.muenze_legierung(SM_PARA1_10S), (["kupfer", "nickel"], None))
+        self.assertEqual(gf.muenze_legierung("Das 5-Groschen-Stück wird aus Zink geprägt."), (["zink"], None))
+        self.assertEqual(gf.muenze_legierung(SM_ART1_1951), (["aluminium", "magnesium"], None))
+        self.assertEqual(gf.muenze_legierung("Legierung von 75 v. H. Kupfer und 25 v. H. Nickel"),
+                         (["kupfer", "nickel"], [("kupfer", 750), ("nickel", 250)]))
+        self.assertIsNone(gf.muenze_legierung("Die Münzen sind aus Gold."))
+
+    def test_masse(self) -> None:
+        self.assertEqual(gf.muenze_masse(SM_PARA2_1974), {"gewicht": 20000, "feingewicht": 12800, "durchmesser": 340})
+        self.assertEqual(gf.muenze_masse(SM_PARA2_1985), {"gewicht": 24000, "feingewicht": 22200, "durchmesser": 370})
+        self.assertEqual(gf.muenze_masse(SM_ART1_1951), {"gewicht": 1100, "feingewicht": None, "durchmesser": 200})
+        self.assertEqual(gf.muenze_masse(SM_PARA1_10S), {"gewicht": 6200, "feingewicht": None, "durchmesser": 260})
+        # „Feingehalt 10'4 Feinsilber“ ohne Einheit: kein Feingewicht (nicht raten)
+        self.assertEqual(gf.muenze_masse(SM_PARA2_TYPO), {"gewicht": 13000, "feingewicht": None, "durchmesser": 300})
+        # „Der Durchmesser der Münze hat 27,7 mm“, „Rauhgewicht 20g“ ohne Leerzeichen
+        self.assertEqual(gf.muenze_masse("Der Durchmesser der Münze hat 27,7 mm, ihr Stückgewicht 8 g zu betragen.")["durchmesser"], 277)
+        self.assertEqual(gf.muenze_masse("Ihr Durchmesser hat 34 mm, ihr Rauhgewicht 20g, ihr Feingewicht 12'8 g Feinsilber")["gewicht"], 20000)
+        # zwei verschiedene Gewichte: nicht raten
+        self.assertIsNone(gf.muenze_masse("Stückgewicht von 3 g. Stückgewicht von 4 g.")["gewicht"])
+
+    def test_annahme(self) -> None:
+        self.assertEqual(gf.muenze_annahme(SM_PARA3_1974), (None, None))
+        self.assertEqual(gf.muenze_annahme("Die Münzen sind bei allen Kassen des Bundes und der übrigen Gebietskörperschaften bis zum Betrag von "
+                                           "50 S zu ihrem Nennwert in Zahlung zu nehmen. Im Privatverkehr sind sie bis zum Gesamtbetrag von "
+                                           "25 S zum Nennwert in Zahlung zu nehmen."), (50, 25))
+        self.assertIsNone(gf.muenze_annahme(SM_PARA2_1974))
+
+    def test_ermaechtigung(self) -> None:
+        e = gf.muenze_ermaechtigung(SM_KOPF_1974)
+        self.assertEqual((e.stamm, e.paragraphen, e.fassungen), ((178, 1963), [1], [(115, 1973)]))
+        e = gf.muenze_ermaechtigung("Auf Grund des § 1 des Bundesgesetzes vom 25. Juli 1946, B. G. Bl. Nr. 146, werden ab 27. November 1951 "
+                                    "im Wege der Oesterreichischen Nationalbank Scheidemünzen ausgegeben werden:")
+        self.assertEqual((e.stamm, e.paragraphen, e.fassungen), ((146, 1946), [1], []))
+        e = gf.muenze_ermaechtigung("Auf Grund des § 1 des Scheidemünzengesetzes 1963, BGBl. Nr. 178, in der Fassung der Bundesgesetze "
+                                    "BGBl. Nr. 115/1973 und Nr. 773/1974 wird verordnet:")
+        self.assertEqual(e.fassungen, [(115, 1973), (773, 1974)])
+        e = gf.muenze_ermaechtigung("Auf Grund der §§ 1 und 5 des Scheidemünzengesetzes 1963, BGBl. Nr. 178, in der Fassung des "
+                                    "Bundesgesetzes BGBl. Nr. 115/1973 wird verordnet:")
+        self.assertEqual((e.paragraphen, e.fassungen), ([1, 5], [(115, 1973)]))
+        # das Jahr der Fassung steht nur im Datum des Gesetzes: nach dem Datum lesen
+        e = gf.muenze_ermaechtigung("Auf Grund des § 1 des Bundesgesetzes vom 30. März 1955, BGBl. Nr. 63, in der Fassung des Bundesgesetzes "
+                                    "vom 21. Mai 1958, BGBl. Nr. 109, wird verordnet:")
+        self.assertEqual((e.stamm, e.fassungen), ((63, 1955), [(109, 1958)]))
+        self.assertIsNone(gf.muenze_ermaechtigung("Dieses Gesetz gilt."))
+        # Fassung ohne Jahr und ohne Datum: nicht raten
+        self.assertIsNone(gf.muenze_ermaechtigung("Auf Grund des § 1 des Scheidemünzengesetzes 1963, BGBl. Nr. 178, in der Fassung des "
+                                                  "Bundesgesetzes BGBl. Nr. 115 wird verordnet:"))
+
+    def test_abbildungen(self) -> None:
+        d = fake_doc("NOR12046092", "§ 3", "BGBl. Nr. 471/1974", "1989-01-01", "Ausgabe von Scheidemünzen zu 50 Schilling")
+        self.assertEqual(gf.muenze_abbildungen([d]), [])
+        d["Data"]["Dokumentliste"] = {"ContentReference": [
+            {"ContentType": "MainDocument", "Name": "Hauptdokument"},
+            {"ContentType": "EmbeddedAttachment", "Name": "hauptdokument.img1is.png"}]}
+        self.assertEqual(gf.muenze_abbildungen([d]), ["NOR12046092"])
+        d["Data"]["Dokumentliste"] = {"ContentReference": {"ContentType": "MainDocument", "Name": "Hauptdokument"}}
+        self.assertEqual(gf.muenze_abbildungen([d]), [])
+
+    def test_ausgabe_des_bgbl_aus_der_seite(self) -> None:
+        self.assertEqual(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE, 471, 5000), "1974-08-08")
+        # die Ziffern der Nummer stehen mit Leerzeichen; die Nummer 472 gehört nicht dazu, der Nennwert muss stimmen
+        self.assertIsNone(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE, 471, 2000))
+        self.assertIsNone(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE, 472, 5000))
+        # „Ausgegeben a m“ und „Feber“
+        self.assertEqual(gf.bgbl_alt_ausgabe(SM_BGBL_SEITE_1984, 100, 2000), "1984-02-29")
+        # Treffer nur über den Titel (ohne Nummer): nur mit dem Datum der Verordnung im Stück (Review K3-2), sonst nicht
+        titel = "Ausgegeben am 14. Juni 1948\n23. Stück\nVerordnung: Ausgabe von Scheidemünzen zu 5 Groschen.\n"
+        self.assertIsNone(gf.bgbl_alt_ausgabe(titel, 104, 5))
+        self.assertIsNone(gf.bgbl_alt_ausgabe(titel + "Verordnung vom 3. Mai 1948", 104, 5, "1948-05-04"))
+        self.assertEqual(gf.bgbl_alt_ausgabe(titel + "Verordnung vom 3. Mai 1948", 104, 5, "1948-05-03"), "1948-06-14")
+        self.assertIsNone(gf.bgbl_alt_ausgabe(titel + "Verordnung vom 3. Mai 1948", 104, 5, "1948-05-03", nur_nummer=True))
+        self.assertIsNone(gf.bgbl_alt_ausgabe("Ausgegeben am 30. Mai 1973\n52. Stück\n238. Verordnung:\n", 234, 5000))
+
+    def test_ausgabe_aus_dem_nachbarstueck(self) -> None:
+        # BGBl. Nr. 234/1973: das PDF unter der Nummer trägt ein anderes Stück; das Nachbarstück führt die Verordnung mit Nummer und Titel
+        nachbar = ("Ausgegeben am 22. Mai 1973\n51. Stück\n233. Verordnung: Anderes\n"
+                   "2 3 4 . Verordnung: Ausgabe von Scheidemünzen zu 50 Schilling „500 Jahre Bummerlhaus in Steyr\"\n")
+        fremd = "Ausgegeben am 30. Mai 1973\n52. Stück\n238. Verordnung: Anderes\n"
+
+        class Q(gf.Quelle):
+            def __init__(self, t: dict) -> None:
+                super().__init__(holen=False)
+                self.t = t
+
+            def bgbl_alt(self, nr: int, jahr: int) -> str:
+                if (jahr, nr) not in self.t:
+                    raise gf.NichtImSpeicher(f"{nr}/{jahr}")
+                return self.t[(jahr, nr)]
+        self.assertEqual(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): fremd, (1973, 235): nachbar}), 234, 1973, 5000, "1973-05-01"), "1973-05-22")
+        # nicht im Zwischenspeicher oder ein Nachbarstück ohne die Verordnung: keine Antwort statt Raten
+        self.assertIsNone(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): fremd}), 234, 1973, 5000, "1973-05-01"))
+        self.assertIsNone(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): fremd, (1973, 235): fremd}), 234, 1973, 5000, "1973-05-01"))
+        # das Stück unter der eigenen Nummer hat Vorrang
+        self.assertEqual(gf.muenze_ausgabe_des_stuecks(Q({(1973, 234): nachbar.replace("22. Mai", "21. Mai")}), 234, 1973, 5000, None), "1973-05-21")
+
+    def test_belege_stimmen_gegen_den_text(self) -> None:
+        # Der Test prüft die Mechanik: Text je Stück aus Ausgabetag (Monat im Wortlaut) und den Teilstücken des Auszugs
+        fertig = {}
+        for b in gf.MUENZ_BELEGE:
+            monat = {v: k for k, v in gf.MONATE_ALT.items() if k != "Januar"}[int(b.ausgabe[5:7])]
+            fertig[(b.jahr, b.nr)] = f"Ausgegeben am {int(b.ausgabe[8:]):d}. {monat} {b.jahr}\n" + "\n".join(b.teile) + "\n"
+
+        class Q(gf.Quelle):
+            def __init__(self, t: dict) -> None:
+                super().__init__(holen=False)
+                self.t = t
+
+            def bgbl_alt(self, nr: int, jahr: int) -> str:
+                return self.t[(jahr, nr)]
+        self.assertEqual(len(gf.muenze_belege(Q(fertig))), len(gf.MUENZ_BELEGE))
+        self.assertEqual(len(gf.MUENZ_BELEGE), 12)
+        self.assertIn((131, 1981), [(b.nr, b.jahr) for b in gf.MUENZ_BELEGE])
+        schlecht = dict(fertig)
+        schlecht[(1953, 64)] = schlecht[(1953, 64)].replace("Kupfer", "Blei")
+        with self.assertRaises(ValueError):
+            gf.muenze_belege(Q(schlecht))
+        falscher_tag = dict(fertig)
+        falscher_tag[(1963, 178)] = falscher_tag[(1963, 178)].replace("26. Juli", "27. Juli")
+        with self.assertRaises(ValueError):
+            gf.muenze_belege(Q(falscher_tag))
+        # der Auszug muss das geänderte Gesetz nennen (K3-1)
+        ohne = gf.MuenzBeleg(5, 1990, "1990-01-02", (178, 1963), ["Irgendein Text"])
+        with mock.patch.object(gf, "MUENZ_BELEGE", [ohne]):
+            with self.assertRaises(ValueError):
+                gf.muenze_belege(Q({(1990, 5): "Ausgegeben am 2. Jänner 1990\nIrgendein Text\n"}))
+
+    def test_reihen_aus_den_auszuegen(self) -> None:
+        r = {(x[0], x[1]): x for x in gf.muenz_reihen(gf.MUENZ_BELEGE)}
+        self.assertEqual(len(r), 9)
+        # 1963: Folgetag der Ausgabe, Reihen und Grenzen aus dem Text
+        self.assertEqual(r[(178, 1963)][2:], ("1963-07-27", [1, 2, 5, 10, 20, 50, 100, 200, 500], [500, 1000, 2000, 2500, 5000],
+                                              [2, 20, 50], [1, 10, 25], "Grenze.unbegrenzt"))
+        # 1946/1950: die höheren Werte im Privatverkehr nur bis 100 S
+        self.assertEqual(r[(146, 1946)][7], "Grenze.bis 100")
+        self.assertEqual(r[(773, 1974)][4], [500, 1000, 2000, 2500, 5000, 10000])
+        self.assertEqual(r[(118, 1980)][4], [2500, 5000, 10000, 50000])
+        self.assertEqual(gf.muenz_nennwerte(["wert von 1, 2, 5, 10, 20, 50 Groschen (g),", "1, 2, 5 und 10 Schilling (S);"]),
+                         [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000])
+        self.assertEqual(gf.muenz_annahme_stufen(["von 2 S, Münzen zu 10 g bis von", "20 S, zu 50 g von 50 S, die übrigen Werte ohne Begrenzung"], False),
+                         ([2, 20, 50], "Grenze.unbegrenzt"))
+        self.assertEqual(gf.muenz_annahme_stufen(["von 1 S, von 10 S, von 25 S, die höheren Werte bis zu einem Gesamtbetrag von 100 S"], True),
+                         ([1, 10, 25], "Grenze.bis 100"))
+        with self.assertRaises(ValueError):
+            gf.muenz_annahme_stufen(["von 1 S, nichts weiter"], True)
+
+    def test_rechtsstaende_gegen_die_lean_datei(self) -> None:
+        lean = (gf.ROOT / "AustrianLawLean/Gruppen/Scheidemuenzen.lean").read_text(encoding="utf-8")
+        self.assertEqual(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, lean), [])
+        # ein veränderter Wert in der Lean-Datei, ein fehlender Eintrag und eine veränderte Reihe der Belege werden gemeldet
+        schlecht = lean.replace("[2, 20, 50]", "[2, 20, 60]", 1)
+        self.assertNotEqual(schlecht, lean)
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, schlecht))
+        weniger = lean.replace("Grenze.bis 100⟩", "Grenze.bis 101⟩", 1)
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, weniger))
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE[:-3], lean))
+        self.assertTrue(gf.muenz_rechtsstaende_pruefen(gf.MUENZ_BELEGE, "nichts"))
+
+    def test_annahme_fassungen_im_wortlaut(self) -> None:
+        # die Stufen und Grenzen der zeitabhängigen Annahmepflicht stehen im Auszug von 1946, 1953 und 1963 (Review K1-1)
+        b = {(x.nr, x.jahr): x for x in gf.MUENZ_BELEGE}
+        for k in ((146, 1946), (64, 1953)):
+            text = re.sub(r"\s+", " ", " ".join(b[k].privat))
+            self.assertIn("höheren Werte bis zu", text)
+            self.assertIn("Gesamtbetrag von 100 S", text)
+        self.assertIn("ohne Begrenzung", re.sub(r"\s+", " ", " ".join(b[(63, 1955)].silber_annahme)))
+        self.assertIn("übrigen Werte ohne Begrenzung", re.sub(r"\s+", " ", " ".join(b[(178, 1963)].privat)))
+
+    def test_instanz_und_lean(self) -> None:
+        docs = {"10004187": [
+            fake_doc("NOR11004223", "§ 0", "BGBl. Nr. 471/1974 zuletzt geändert durch BGBl. Nr. 597/1988", "1989-01-01",
+                     "Ausgabe von Scheidemünzen zu 50 Schilling „50 Jahre Österreichischer Rundfunk“", SM_TITEL_1974, "10004187"),
+            fake_doc("NOR12046090", "§ 1", "BGBl. Nr. 471/1974 zuletzt geändert durch BGBl. Nr. 597/1988", "1989-01-01",
+                     "Ausgabe von Scheidemünzen zu 50 Schilling „50 Jahre Österreichischer Rundfunk“", "", "10004187"),
+            fake_doc("NOR12046091", "§ 2", "BGBl. Nr. 471/1974 zuletzt geändert durch BGBl. Nr. 597/1988", "1989-01-01",
+                     "Ausgabe von Scheidemünzen zu 50 Schilling „50 Jahre Österreichischer Rundfunk“", "", "10004187"),
+            fake_doc("NOR12046092", "§ 3", "BGBl. Nr. 471/1974 zuletzt geändert durch BGBl. Nr. 597/1988", "1989-01-01",
+                     "Ausgabe von Scheidemünzen zu 50 Schilling „50 Jahre Österreichischer Rundfunk“", "", "10004187")]}
+        docs["10004187"][3]["Data"]["Dokumentliste"] = {"ContentReference": [
+            {"ContentType": "MainDocument", "Name": "Hauptdokument"},
+            {"ContentType": "EmbeddedAttachment", "Name": "hauptdokument.img1is.png"}]}
+        texte = {"NOR11004223": "Zum Außerkrafttreten vgl. § 20 Scheidemünzengesetz 1988, BGBl. Nr. 597/1988. " + SM_KOPF_1974,
+                 "NOR12046090": "Zum Außerkrafttreten vgl. § 20 Scheidemünzengesetz 1988, BGBl. Nr. 597/1988. " + SM_PARA1_1974,
+                 "NOR12046091": "Zum Außerkrafttretensdatum vgl. § 20 Scheidemünzengesetz 1988, BGBl. Nr. 597/1988. " + SM_PARA2_1974,
+                 "NOR12046092": "§ 3. Für die äußere Gestalt der Münze sind die Abbildung und folgende Bestimmungen maßgebend: ..."}
+
+        class Q(FakeQuelle):
+            def bgbl_alt(self, nr: int, jahr: int) -> str:
+                return SM_BGBL_SEITE
+        q = Q(docs, texte)
+        offen: list[str] = []
+        e = gf.Eintrag("10004187", "x")
+        m = gf.muenze(q, e, offen)
+        self.assertEqual((m.nr, m.bgbl_jahr, m.nennwert, m.nennwert_titel), (471, 1974, 5000, 5000))
+        self.assertEqual((m.verordnet, m.ausgabe_bgbl, m.ausgabe_ab), ("1974-07-09", "1974-08-08", "1974-09-23"))
+        self.assertEqual((m.metalle, m.gewicht, m.feingewicht, m.durchmesser), (["silber", "kupfer"], 20000, 12800, 340))
+        self.assertEqual((m.bezeichnung, m.abbildung, m.annahme), ("„50 Jahre Österreichischer Rundfunk“", "NOR12046092", None))
+        self.assertEqual(m.ermaechtigung.stamm, (178, 1963))
+        self.assertEqual(offen, [])
+        lean = gf.lean_ermaechtigung(m.ermaechtigung)
+        self.assertEqual(lean, "(some { stamm := ⟨BglTeil.alt, 178, 1963⟩, paragraphen := [1], fassungen := [⟨BglTeil.alt, 115, 1973⟩] })")
+        self.assertEqual(gf.lean_grenze(None), "Grenze.unbegrenzt")
+        self.assertEqual(gf.lean_grenze(50), "Grenze.bis 50")
+        # ein Dokument ohne Bild: offen gemeldet, nie erfunden
+        docs["10004187"][3]["Data"]["Dokumentliste"] = {}
+        offen = []
+        m2 = gf.muenze(Q(docs, texte), e, offen)
+        self.assertIsNone(m2.abbildung)
+        self.assertTrue(any("eingebettete Bilder" in o for o in offen))
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("10004187", "x")]), \
+                mock.patch.object(gf, "muenze_belege", lambda q: gf.MUENZ_BELEGE):
+            text = gf.scheidemuenzen_lean(Q(docs, texte), [])
+        self.assertIn("erzeugt von tools/gruppen_formal.py, nicht von Hand ändern", text)
+        self.assertIn("nennwert := 5000, nennwertTitel := some 5000", text)
+        self.assertIn("ausgabeBgbl := some ⟨1974, 8, 8⟩, verordnet := some ⟨1974, 7, 9⟩", text)
+        self.assertIn("anteile := (some [⟨Metall.silber, 640⟩, ⟨Metall.kupfer, 360⟩])", text)
+        self.assertIn("gewichtMg := some 20000, feingewichtMg := some 12800, durchmesserZehntelMm := some 340", text)
+        self.assertIn("annahme := none,", text)
+        self.assertIn("def belege : List Beleg := [", text)
+        self.assertIn("def daten : List Muenze := [", text)
 
 
 class TestSpeicher(unittest.TestCase):
