@@ -87,3 +87,7 @@ Vorher machen: Befund 1 (Text bei „Alle“ präzisieren oder Voreinstellung zu
 - „1 von 17 Aufgaben passt“.
 
 Offen (niedrig): Markierung der gewählten Aufgabe, JS-Tests; #864 und #924 auf Recherche S umgestuft.
+
+## Gate (17. 12. 2026)
+
+Nach dem Merge von `origin/main` grün: alle 19 Prüfungen 0.
