@@ -23,7 +23,7 @@ Stand-Abgleich mit stand.json (gesamt oder gezielt für einzelne Normen / Gerich
 Angekündigte Fassungen (`bekannt`) nach ihrem Inkrafttreten zum geltenden Eintrag machen (Issue #1160):
     python3 tools/ris.py stand --nachziehen                      # Probelauf für heute: nur eine Liste (Gesetz, §, alt → neu, Datum)
     python3 tools/ris.py stand --nachziehen --datum 2027-01-01   # Probelauf für einen künftigen Stichtag
-    python3 tools/ris.py stand --nachziehen --speichern          # Stichtag heute (oder früher) in stand/ schreiben
+    python3 tools/ris.py stand --nachziehen --speichern          # Stichtag heute (nur heute; --datum nur als Probelauf) in stand/ schreiben
     (danach `stand --hash-nachtragen`, dann `verify/hash_gate.py --aktualisieren`; Regeln in tools/stand_nachziehen.py)
 
 RIS-Indizes je Gesetz in stand/ (Kopffeld `indizes`, für die Sachgebiete der Webseite; Issue #1122):
@@ -1108,9 +1108,10 @@ def main(argv: list[str]) -> int:
         p.add_argument("--offline", action="store_true", help="mit --nachziehen: nichts abfragen, nur der Zwischenspeicher .ris-cache")
         p.add_argument("--frisch", action="store_true", help="mit --nachziehen: den Tageszwischenspeicher der Abfragen nicht benutzen")
         p.add_argument("--gesetz", metavar="KURZ", help="mit --hash-nachtragen/--hash-pruefen/--nachziehen: nur dieses Gesetz (Kurzname aus stand.json)")
-        p.add_argument("--datum", help="mit --hash-…: Fassung vom (JJJJ-MM-TT; Standard: heute); mit --nachziehen: der Stichtag")
+        p.add_argument("--datum", help="mit --hash-…: Fassung vom (JJJJ-MM-TT; Standard: heute); mit --nachziehen: der Stichtag "
+                                       "(streng JJJJ-MM-TT; mit --speichern nur heute)")
         p.add_argument("--max-abfragen", type=int, default=None, help="mit --hash-…: höchstens so viele RIS-Abfragen (Standard 100; "
-                                                                      "mit --nachziehen 300)")
+                                                                      "mit --nachziehen 400)")
         p.add_argument("--pause", type=float, default=None, help="mit --hash-…: Sekunden zwischen zwei Abfragen (Standard 3; "
                                                                  "mit --nachziehen 1, nie weniger)")
         a = p.parse_args(argv[1:])
@@ -1120,7 +1121,7 @@ def main(argv: list[str]) -> int:
             import stand_nachziehen
             stand_nachziehen.nachziehen(a.datei, a.speichern, a.gesetz, a.datum, offline=a.offline, frisch=a.frisch,
                                             pause=1.0 if a.pause is None else a.pause,
-                                            max_abfragen=300 if a.max_abfragen is None else a.max_abfragen)
+                                            max_abfragen=400 if a.max_abfragen is None else a.max_abfragen)
             return 0
         if a.offline or a.frisch:
             p.error("--offline und --frisch gehören zu --nachziehen")
