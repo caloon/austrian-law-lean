@@ -38,7 +38,7 @@
     const kriterien = [art, groesse && 'Größe ' + groesse, frei && 'frei'].filter(Boolean).join(' · ');
     if (!treffer) return;
     treffer.textContent = !kriterien ? '' : n
-      ? n + ' von ' + eintraege.length + (eintraege.length === 1 ? ' Aufgabe' : ' Aufgaben') + ' passen zu: ' + kriterien + '.'
+      ? n + ' von ' + eintraege.length + (eintraege.length === 1 ? ' Aufgabe' : ' Aufgaben') + (n === 1 ? ' passt' : ' passen') + ' zu: ' + kriterien + '.'
       : 'Keine Aufgabe passt zu: ' + kriterien + '. Wähle eine andere Art oder Größe oder „Alle“.';
   }
   function aktualisieren() {
@@ -48,7 +48,7 @@
         ') noch frei und freigegeben ist. Falls nicht oder bei Unklarheiten, stoppe. Beschränke dich auf diese eine Aufgabe. '
       : 'Suche dann höchstens ' + anzahl + (anzahl === '1' ? ' freie Aufgabe' : ' freie Aufgaben') +
         (wert('art') ? ' der Art ' + wert('art') : ' beliebiger Art') +
-        (wert('groesse') ? ' in Größe ' + wert('groesse') : ' in beliebiger Größe') + '. ' +
+        (wert('groesse') ? ' in Größe ' + wert('groesse') + '. ' : ' in beliebiger Größe; nimm zuerst die kleinste freie (S vor M vor L). ') +
         'Falls keine passende Aufgabe frei ist, melde das und stoppe. ';
     const [info, erlaubnis] = freigabe[wert('modus')];
     hinweis.textContent = info;
