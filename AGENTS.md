@@ -500,10 +500,19 @@ prüfbar und aussagekräftig** ist:
      durch einen Satz getötet. **Gruppen (Schema, Daten und Sätze in getrennten Modulen):**
      `python3 tools/mutiere.py AustrianLawLean/Gruppen/X.lean --saetze-in AustrianLawLean/Gruppen/XPruefung.lean --mut ~/scratch/mut/x -j 2`
      mutiert das Schema und prüft die Sätze im anderen Modul (je Mutant nur das Schema als `.olean` neu, dann die Satzdatei; keine
-     zusammengefügten Kopien). Datenmodule (`…Daten.lean`) werden nur mit `--daten-stichprobe N` mutiert, Module zwischen Schema und
-     Sätzen nur mit `--zwischen-neu` neu übersetzt. Bericht und Ausgang wie sonst; „Sätze ohne brechenden Mutanten“ gilt für alle Sätze
-     beider Module. Ein Lauf kostet je Mutant eine Übersetzung der Satzdatei, bei großen Gruppen also Stunden: `--def`, `--nur-zaehlen`
-     und `-j 2` nutzen.
+     zusammengefügten Kopien). **Vorher `lake build <Satzmodul>`** (Satzmodul = die `…Pruefung`-Datei): Importe und Zwischenmodule
+     kommen als `.olean` aus dem Build, bei veraltetem Build gelten die Ergebnisse für alte Daten; das Werkzeug prüft das mit
+     `lake build --no-build` und warnt. Jede Satzdatei muss das mutierte Modul (mittelbar) importieren, sonst Abbruch mit Ausgang 2.
+     Datenmodule (`…Daten.lean`) werden nur mit `--daten-stichprobe N` mutiert. **Zwischenmodule** (z. B. das Datenmodul beim Schema)
+     bleiben ohne `--zwischen-neu` unverändert: ihre Sätze zählen nicht, und was dort schon ausgewertet steht (`decide`, `simp`-Lemmata,
+     Makros) merkt den Mutanten nicht; das Werkzeug nennt sie in einer Warnung. **Ein Überlebender kann daran liegen: vor dem Erklären
+     einmal mit `--zwischen-neu` prüfen** (etwa 25 % mehr Zeit). Bericht und Ausgang wie sonst; „Sätze ohne brechenden Mutanten“ gilt
+     für alle Sätze der mutierten Datei und der Satzdateien (mit `--zwischen-neu` auch der Zwischenmodule). Ein Lean-Aufruf ist auf
+     `--zeit` Sekunden begrenzt (Vorgabe 1200; Überschreitung = ungültig, eigene Zählung), Ctrl-C beendet alles sauber, die
+     Arbeitsverzeichnisse (`--mut/<Modul>/lauf-…`) sind je Lauf eindeutig und werden am Ende entfernt. Warnung, wenn mehr Mutanten
+     ungültig als gültig sind (meist Aufbaufehler, nicht die Sätze). Ein Lauf kostet je Mutant eine Übersetzung der Satzdatei, bei
+     großen Gruppen also Stunden: `--def`, `--nur-zaehlen` und **höchstens `-j 2`** (CPU-Last) nutzen. Mit `--def` stehen
+     „Definitionen ohne Killer/ohne Mutanten“ nur für die genannten Definitionen (auch im Modus ohne `--saetze-in`; früher alle der Datei).
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
    `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`. Die Eingabe liest `site/build.py` aus der Lean-Datei, die Ausgabe

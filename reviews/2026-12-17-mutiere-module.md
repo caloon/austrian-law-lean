@@ -50,3 +50,43 @@ Die Läufe liegen als JSON unter `~/scratch/mut/scheide.json` und `~/scratch/mut
 * Ein Mutant im Schema, den nur ein Satz im *Datenmodul* oder in einem Zwischenmodul bricht, wird ohne `--zwischen-neu` nicht gefunden.
 * Das Lean aus `lake env` muss im PATH sein (`source ~/scratch/lean/env.sh`); `verify/test_mutiere.py` enthält einen Lauf mit zwei
   künstlichen Modulen und überspringt ihn, wenn `lake env` nicht geht.
+
+## Review und Fix (18. 12. 2026)
+
+Das Review liegt unter [2026-12-17-mutiere-module-review.md](2026-12-17-mutiere-module-review.md) (Urteil: mit Änderungen mergen,
+keine Klasse-1-Befunde). Behoben, mit Tests in `verify/test_mutiere.py` (jetzt 7 s):
+
+* **Klasse 2.** (1) Importiert ein Satzmodul das mutierte Modul nicht (mittelbar), bricht der Lauf vorab mit Ausgang 2 und klarer
+  Meldung ab (kein stilles „alles überlebt“). (2) Veralteter Build: Vor dem Lauf prüft `lake build --no-build <Satzmodule>` die
+  Spuren (Hashes von Quellen und Importen), baut nichts und liefert bei veraltetem Stand eine Warnung mit den Modulen; Abschalten
+  mit `--keine-buildpruefung`. `lake build <Satzmodul>` steht als Voraussetzung im Docstring, in der Hilfe und in AGENTS.md. Hinweis:
+  Bei veraltetem Stand legt Lake eine leere `….trace.nobuild` neben die Spur im Build; sonst schreibt die Prüfung nichts.
+* **Klasse 3.** Ohne `--zwischen-neu` steht eine Warnung mit den unveränderten Zwischenmodulen und der Zahl ihrer Sätze in der
+  Ausgabe und als `warnungen`/`zwischen_unveraendert` im JSON; AGENTS.md: „Ein Überlebender kann daran liegen, vorher mit
+  `--zwischen-neu` prüfen“. Arbeitsverzeichnisse heißen `--mut/<Modulname>/lauf-<zufällig>/w<k>` (zwei Läufe kollidieren nicht)
+  und werden am Ende, bei Fehler und bei Ctrl-C entfernt. Zeitlimit `--zeit` (Vorgabe 1200 s) je Lean-Aufruf, der Aufruf läuft in
+  eigener Prozessgruppe und wird samt Kindern beendet; Überschreitung = ungültig, gezählt als `ungueltig_zeit` („davon n Zeitlimit“).
+  Ctrl-C beendet die laufenden Lean-Aufrufe und verwirft den Rest (Ausgang 130). Warnung, wenn alle oder mehr Mutanten ungültig
+  als gültig sind. Zusätzlich (zu Befund 6): vor den Mutanten läuft eine Probe mit der *unveränderten* Quelle gegen den Spiegel; ein
+  Importfehler im Aufbau (fehlende `.olean`, falscher Pfad) ergibt dann einen Fehler statt lauter „ungültiger“ Mutanten
+  (kostet eine zusätzliche Satzübersetzung).
+* **Tests** (neu): ungültiger Mutant (`+`→`-` ohne `Sub`-Instanz), von der Datei selbst getöteter Mutant (der Satz der Satzdatei
+  läuft dann nicht), Original der Satzdatei übersetzt nicht, Satzmodul ohne Importweg, Zwischenmodul-Hinweis, Build-Warnung,
+  Zeitlimit, Ctrl-C (`parallel`), Aufräumen (kein `w<k>`, Original-`.olean` nach Zeitstempel und Größe unverändert, kein
+  Lean-Prozess), zwei Läufe zugleich mit gleichem `--mut`, `_bericht` im alten Modus (`--def` beschränkt die Listen) und Zeitzählung,
+  Import-Regex. Ohne Lean im PATH überspringt der Test den Lean-Teil; mit `GATE=1` oder `CI=true` ist das ein Fehler.
+* **Klasse 4.** Die Änderung von `_bericht` im alten Modus (mit `--def` nur die genannten Definitionen in „ohne Killer/ohne
+  Mutanten“, früher alle der Datei mit Rauschen) steht in AGENTS.md und ist getestet. Die Import-Regex erkennt `public import`,
+  `meta import`, `import all/runtime`. `--nur-zaehlen` zählt jetzt auch Datenmodule (ganz, ohne Stichprobe).
+
+Nicht übernommen: `--zwischen-neu` als Voreinstellung (Voreinstellung bleibt, mit Warnung); das Original der Zwischenmodule wird
+bei `--zwischen-neu` nicht einzeln geprüft (die Probe mit der unveränderten Quelle fängt es ab).
+
+**Gate und CI:** `verify/test_mutiere.py` läuft weder in `verify/check_sources.sh` noch in `.github/workflows/lean.yml` (nur in der
+Liste von Hand in AGENTS.md). Vorschlag (Workflows nicht geändert): in `verify/check_sources.sh` neben `test_gruppen_formal.py` eine
+Zeile `python3 verify/test_mutiere.py || fail=1` und in `lean.yml` einen Schritt wie bei `test_ris.py`, dort mit `CI=true` und
+Lean im PATH (der Lean-Teil braucht `lake env`); der Test dauert 7 s.
+
+Probe nach dem Fix: `python3 verify/test_mutiere.py` OK; `--def ende` an `Scheidemuenzen.lean` mit `--saetze-in …Pruefung.lean -j 2`:
+4 Mutanten, 4 getötet, 54 s, Warnung zum Zwischenmodul `ScheidemuenzenDaten` (0 Sätze), keine Build-Warnung (Build aktuell); Ctrl-C
+nach 22 s: Ausgang 130, kein Lean-Prozess, Arbeitsverzeichnis entfernt.
