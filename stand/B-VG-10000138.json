@@ -346,7 +346,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
       ]
     },
     {
@@ -365,6 +366,7 @@
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean",
         "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean"
@@ -2675,7 +2677,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/VfGHZustaendigkeit.lean"
+        "AustrianLawLean/BVG/VfGHZustaendigkeit.lean",
+        "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
       ]
     },
     {

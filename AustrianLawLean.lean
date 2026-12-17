@@ -1485,6 +1485,9 @@ import AustrianLawLean.Gruppen.RechnungsabschluessePruefung
 import AustrianLawLean.Gruppen.Scheidemuenzen
 import AustrianLawLean.Gruppen.ScheidemuenzenDaten
 import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
+import AustrianLawLean.Gruppen.VfghKundmachungen
+import AustrianLawLean.Gruppen.VfghKundmachungenDaten
+import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
 import AustrianLawLean.GSpG.Abgabenschuld

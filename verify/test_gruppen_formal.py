@@ -127,10 +127,10 @@ class FakeQuelle(gf.Quelle):
     def norm_fassung(self, gesetzesnummer: str, paragraph: str, datum: str) -> list[dict]:
         return self._normen.get((gesetzesnummer, paragraph, datum), [])
 
-    def bestimmungen(self, gesetzesnummer: str) -> list[dict]:
-        return self._docs[gesetzesnummer]
+    def bestimmungen(self, gesetzesnummer: str, land: str | None = None) -> list[dict]:
+        return self._docs[gesetzesnummer if land is None else f"{land}:{gesetzesnummer}"]
 
-    def text(self, nor: str) -> str:
+    def text(self, nor: str, url: str | None = None) -> str:
         return self._texte[nor]
 
     def bgbl_auth(self, nummer: str, jahr: int, teil: str = "I") -> dict | None:
@@ -1045,6 +1045,210 @@ class TestNotareAusgang(unittest.TestCase):
         with mock.patch.dict(gf.GRUPPEN, {"notare": ("AustrianLawLean/Gruppen/NotarstellenDaten.lean", erzeuge)}), \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(gf.main(["--pruefen", "--gruppe", "notare"]), 2)
+
+
+# --- Gruppe 6: Kundmachungen von Entscheidungen des VfGH (RIS, CC BY 4.0, abgerufen am 16. 12. 2026) -------------------------
+
+VF_KT_TIROL = ("VfGH-Aufhebung Tiroler Ladenschlußverordnung BGBl. Nr. 676/1989 Art. 1 30.12.1989 1. Der Verfassungsgerichtshof hat mit Erkenntnis vom 14. März 1988, "
+               "V 36/86-13, V 22/87-8, V 88/87-18, V 22/88-6, in der Fassung der Berichtigung vom 27. April 1988, V 36/86-14, V 22/87-9, V 88/87-19, V 22/88-7, den § 2 Abs. 2 "
+               "der Verordnung des Landeshauptmannes von Tirol vom 15. Juni 1965 über die Regelung des Ladenschlusses an Werktagen (Tiroler Ladenschlußverordnung 1965), LGBl. Nr. 19/1965, "
+               "als gesetzwidrig aufgehoben. 2. Die Aufhebung tritt mit Ablauf des 30. November 1988 in Kraft.")
+VF_KT_SBG = ("VfGH-Ausspruch, dass die Verordnung des Rektorats der Universität Salzburg über Zulassungsregelungen für das Bachelorstudium Psychologie gesetzwidrig war "
+             "BGBl. II Nr. 256/2010 K Art. 1 14.08.2010 10/07 Verfassungs- und Verwaltungsgerichtsbarkeit Der Verfassungsgerichtshof hat mit Erkenntnis vom 17. Juni 2010, V 6/10-9, "
+             "der Bundesministerin für Wissenschaft und Forschung zugestellt am 15. Juli 2008, ausgesprochen, dass die Verordnung des Rektorats (der Universität Salzburg) über "
+             "Zulassungsregelungen, kundgemacht im Mitteilungsblatt der Universität Salzburg, ausgegeben am 11. April 2007, 30. Stück, Nr. 93, gesetzwidrig war. "
+             "15.02.2023 20006922 NOR40121815")
+VF_KT_SATZUNG = ("VfGH-Aufhebung des 4. Teils der Satzung der Pädagogischen Hochschule Salzburg BGBl. II Nr. 214/2017 K Art. 1 08.08.2017 10/07 Verfassungs- und "
+                 "Verwaltungsgerichtsbarkeit Der Verfassungsgerichtshof hat mit Erkenntnis vom 28. Juni 2017, V 22/2017-13, der Bundesministerin für Bildung zugestellt am 12. Juli 2017, "
+                 "zu Recht erkannt: Der 4. Teil der Satzung der Pädagogischen Hochschule Salzburg, Mitteilungsblatt der Pädagogischen Hochschule Salzburg, Nr. 2/2015, wird als "
+                 "verfassungswidrig aufgehoben. 19.08.2020 20009958 NOR40196283")
+VF_KT_BURGENLAND = ("Burgenland VfGH - Aufhebung der §§ 10a und 10b des Burgenländischen Mindestsicherungsgesetzes LGBl.Nr. 82/2018 K Art. 1 28.12.2018 0700 Landesgesetzblatt, "
+                    "Kundmachung, Verlautbarung Der Verfassungsgerichtshof hat mit Erkenntnis vom 1. Dezember 2018, G 308/2018-8, ausgesprochen, dass §§ 10a und 10b des "
+                    "Burgenländischen Mindestsicherungsgesetzes, LGBl. Nr. 76/2010, in der Fassung des Gesetzes LGBl. Nr. 20/2017, als verfassungswidrig aufgehoben werden. "
+                    "09.01.2019 12.11.2025 20001193 LBG40020525")
+VF_KT_BVERGG = ("VfGH-Ausspruch, dass § 6 Abs. 1 Z 1 des Bundesvergabegesetzes verfassungswidrig war und § 11 Abs. 1 Z 1 des Bundesvergabegesetzes 1997 aufgehoben wird "
+                "BGBl. I Nr. 200/1999 K Art. 1 04.12.1999 10/07 Verfassungs- und Verwaltungsgerichtsbarkeit (1) Der Verfassungsgerichtshof hat mit Erkenntnis vom 30. September 1999, "
+                "G 44-46/99-11, dem Bundeskanzler zugestellt am 4. November 1999, ausgesprochen, daß § 6 Abs. 1 Z 1 des Bundesvergabegesetzes, BGBl. Nr. 462/1993, verfassungswidrig war. "
+                "(2) Der Verfassungsgerichtshof hat im selben Erkenntnis § 11 Abs. 1 Z 1 des Bundesvergabegesetzes 1997, BGBl. I Nr. 56, als verfassungswidrig aufgehoben. "
+                "(3) Die Aufhebung tritt mit Ablauf des 31. Dezember 2000 in Kraft. (4) Frühere gesetzliche Bestimmungen treten nicht wieder in Kraft. "
+                "BGBl. I Nr. 56/1997 15.02.2023 20000094 NOR40000853")
+VF_KT_WIEN = ("VfGH-Aufhebung Wiener Ladenschluß-Verordnung BGBl. Nr. 550/1989 Art. 1 25.11.1989 1. Der Verfassungsgerichtshof hat mit Erkenntnis vom 28. September 1989, V 82/87-33, "
+              "dem Bundesminister für wirtschaftliche Angelegenheiten zugestellt am 13. Oktober 1989, § 1 der Verordnung des Landeshauptmannes von Wien vom 15. November 1965 über den "
+              "Ladenschluß an Werktagen (Wiener Ladenschlußverordnung), LGBl. Nr. 21/1965, als gesetzwidrig aufgehoben. 2. Die Aufhebung tritt mit Ablauf des 30. November 1989 in Kraft.")
+VF_INGRESS_139 = ("Kundmachung des Bundesministers für Wissenschaft und Forschung über den Ausspruch des Verfassungsgerichtshofes, dass eine Verordnung gesetzwidrig war StF: BGBl. II Nr. 256/2010 "
+                  "Gemäß Art. 139 Abs. 5 B-VG und gemäß §§ 59 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, BGBl. Nr. 85/1953, wird kundgemacht:")
+VF_INGRESS_140 = ("Kundmachung des Bundeskanzlers über den Ausspruch des Verfassungsgerichtshofes, dass § 5 Abs. 5 des Kinderbetreuungsgeldgesetzes verfassungswidrig war "
+                  "StF: BGBl. I Nr. 21/2007 Gemäß Art. 140 Abs. 5 B-VG und gemäß §§ 64 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, BGBl. Nr. 85, wird kundgemacht:")
+
+
+class TestVfghMuster(unittest.TestCase):
+    def test_koerper_ohne_kopf_und_schluss(self) -> None:
+        b = gf.vf_koerper(VF_KT_SBG, "Art. 1")
+        self.assertTrue(b.startswith("Der Verfassungsgerichtshof hat mit Erkenntnis vom 17. Juni 2010"))
+        self.assertTrue(b.endswith("gesetzwidrig war."))
+        self.assertIsNone(gf.vf_koerper("Ein ganz anderer Text", "Art. 1"))
+        self.assertTrue(gf.vf_koerper(VF_KT_BURGENLAND, "Art. 1").endswith("aufgehoben werden."))        # zwei Daten vor der Dokumentnummer
+
+    def test_erkenntnis_und_geschaeftszahlen(self) -> None:
+        b = gf.vf_koerper(VF_KT_TIROL, "Art. 1")
+        self.assertEqual(gf.vf_erkenntnisse(b), [gf.VfErkenntnis("1988-03-14", [("V", 36, 1986), ("V", 22, 1987), ("V", 88, 1987), ("V", 22, 1988)])])
+        self.assertEqual(gf.vf_erkenntnisse(gf.vf_koerper(VF_KT_BVERGG, "Art. 1")),
+                         [gf.VfErkenntnis("1999-09-30", [("G", 44, 1999), ("G", 45, 1999), ("G", 46, 1999)])])    # „G 44-46/99-11“ ist ein Bereich
+        self.assertEqual(gf.vf_erkenntnisse(gf.vf_koerper(VF_KT_WIEN, "Art. 1")), [gf.VfErkenntnis("1989-09-28", [("V", 82, 1987)])])
+
+    def test_geschaeftszahl_nicht_gelesen_ist_none(self) -> None:
+        erk = gf.vf_erkenntnisse("Der Verfassungsgerichtshof hat mit Erkenntnis vom 5. Mai 2004, Aktenzeichen unbekannt, zu Recht erkannt: …")
+        self.assertEqual(erk, [gf.VfErkenntnis("2004-05-05", None)])
+        self.assertIsNone(gf.vf_erkenntnisse("Der Verfassungsgerichtshof hat entschieden."))
+
+    def test_zugestellt_auch_mit_schreibfehler_im_jahr(self) -> None:
+        b = gf.vf_koerper(VF_KT_SBG, "Art. 1")
+        self.assertEqual(gf.vf_zugestellt(b), "2008-07-15")           # der Text sagt 2008, das Erkenntnis ist von 2010
+        self.assertEqual(gf.vf_erkenntnisse(b)[0].datum, "2010-06-17")
+        self.assertIsNone(gf.vf_zugestellt("ohne Zustellung"))
+
+    def test_aussprueche(self) -> None:
+        self.assertEqual(gf.vf_aussprueche(gf.vf_koerper(VF_KT_TIROL, "Art. 1"), "VfGH-Aufhebung X"), (["aufhebung"], ["gesetzwidrig"]))
+        self.assertEqual(gf.vf_aussprueche(gf.vf_koerper(VF_KT_SBG, "Art. 1"), "VfGH-Ausspruch X"), (["feststellung"], ["gesetzwidrig"]))
+        self.assertEqual(gf.vf_aussprueche(gf.vf_koerper(VF_KT_SATZUNG, "Art. 1"), "VfGH-Aufhebung X"), (["aufhebung"], ["verfassungswidrig"]))
+        self.assertEqual(gf.vf_aussprueche(gf.vf_koerper(VF_KT_BURGENLAND, "Art. 1"), "VfGH - Aufhebung X"), (["aufhebung"], ["verfassungswidrig"]))
+        self.assertEqual(gf.vf_aussprueche(gf.vf_koerper(VF_KT_BVERGG, "Art. 1"), "VfGH-Ausspruch X"), (["aufhebung", "feststellung"], ["verfassungswidrig"]))
+
+    def test_aussprueche_zeitlich_begrenzt_und_alte_schreibweise(self) -> None:
+        self.assertEqual(gf.vf_aussprueche("… ausgesprochen, dass § 16 Abs. 2 des NAG war bis zum Ablauf des 29. September 2015 verfassungswidrig.", "VfGH-Ausspruch X"),
+                         (["feststellung"], ["verfassungswidrig"]))
+        self.assertEqual(gf.vf_aussprueche("… hat § 2 als gesetzeswidrig aufgehoben.", "VfGH-Aufhebung X"), (["aufhebung"], ["gesetzwidrig"]))
+
+    def test_kompetenzfeststellung_nur_ueber_den_titel(self) -> None:
+        rechtssatz = "Z. 1. Die Angelegenheit … fällt in die Zuständigkeit des Bundes."
+        self.assertEqual(gf.vf_aussprueche(rechtssatz, "Kompetenzfeststellung durch den VfGH"), (["kompetenz"], []))
+        self.assertEqual(gf.vf_aussprueche(rechtssatz + " Die Verordnung war gesetzwidrig.", "Kompetenzfeststellung durch den VfGH"), (None, None))
+        self.assertEqual(gf.vf_aussprueche("Ganz anderer Wortlaut.", "VfGH-Aufhebung X"), (None, None))          # nicht geraten
+
+    def test_frist(self) -> None:
+        self.assertEqual(gf.vf_ausser_kraft(gf.vf_koerper(VF_KT_TIROL, "Art. 1")), [("ablauf", "1988-11-30")])
+        self.assertEqual(gf.vf_ausser_kraft(gf.vf_koerper(VF_KT_BVERGG, "Art. 1")), [("ablauf", "2000-12-31")])
+        self.assertEqual(gf.vf_ausser_kraft(gf.vf_koerper(VF_KT_SBG, "Art. 1")), [])
+        self.assertEqual(gf.vf_ausser_kraft("Die Aufhebung tritt am Tag der Kundmachung in Kraft."), [("kundmachung_am", None)])
+        self.assertEqual(gf.vf_ausser_kraft("Die Aufhebung tritt mit Ablauf des Tages der Kundmachung in Kraft."), [("kundmachung_ablauf", None)])
+        self.assertEqual(gf.vf_ausser_kraft("Der VfGH hat ausgesprochen, daß diese Aufhebung mit Ablauf des 31. März 1994 in Kraft tritt."), [("ablauf", "1994-03-31")])
+        self.assertEqual(gf.vf_ausser_kraft("Die Aufhebungen treten mit 31. Dezember 2009 in Kraft."), [("ab", "2009-12-31")])
+
+    def test_frist_nicht_geraten(self) -> None:
+        self.assertIsNone(gf.vf_ausser_kraft("Die Aufhebung tritt nach Verlautbarung in der Zeitung in Kraft."))      # „Aufhebung“ und „in Kraft“, kein Muster
+        self.assertEqual(gf.vf_ausser_kraft("Das Gesetz war verfassungswidrig."), [])
+
+    def test_wiederinkrafttreten_und_anwendung(self) -> None:
+        self.assertEqual(gf.vf_wieder(gf.vf_koerper(VF_KT_BVERGG, "Art. 1")), "nein")
+        self.assertEqual(gf.vf_wieder(gf.vf_koerper(VF_KT_TIROL, "Art. 1")), "nicht genannt")
+        self.assertEqual(gf.vf_wieder("Die früheren Bestimmungen treten wieder in Kraft."), "ja")
+        self.assertIsNone(gf.vf_wieder("Sie treten nicht wieder in Kraft, die anderen treten wieder in Kraft."))      # beides: nicht entschieden
+        self.assertEqual(gf.vf_anwendung("Die Bestimmung ist nicht mehr anzuwenden."), "nicht mehr")
+        self.assertEqual(gf.vf_anwendung("Sie ist weiterhin anzuwenden."), "weiterhin")
+        self.assertIsNone(gf.vf_anwendung("Sie ist nicht mehr anzuwenden, aber weiterhin anzuwenden."))
+
+    def test_ingress_absender_titel(self) -> None:
+        self.assertEqual(gf.vf_ingress(VF_INGRESS_139), ["139"])
+        self.assertEqual(gf.vf_ingress(VF_INGRESS_140), ["140"])
+        self.assertIsNone(gf.vf_ingress("Kundmachung des Bundeskanzleramtes vom 3. April 1926, betreffend die Feststellung"))
+        self.assertEqual(gf.vf_absender("Kundmachung des Bundeskanzlers über den Ausspruch"), "bundeskanzler")
+        self.assertEqual(gf.vf_absender("Kundmachung des Bundeskanzleramtes vom 3. April 1926, betreffend"), "bundeskanzleramt")
+        self.assertEqual(gf.vf_absender("Kundmachung des Bundesministers für Arbeit und Soziales über"), "bundesminister")
+        self.assertEqual(gf.vf_absender("Kundmachung des Bundesministeriums für Bildung über"), "bundesministerium")
+        self.assertEqual(gf.vf_absender("Kundmachung des Vizekanzlers über den Ausspruch"), "vizekanzler")
+        self.assertEqual(gf.vf_absender("Kundmachung der Burgenländischen Landesregierung vom 1. Mai 2020"), "landesregierung")
+        self.assertEqual(gf.vf_absender("Kundmachung des Landeshauptmannes von Wien"), "landeshauptmann")
+        self.assertIsNone(gf.vf_absender("Ausspruch des Verfassungsgerichtshofes vom 5. Dezember 2022, dass die"))
+        self.assertEqual(gf.vf_titel_art("VfGH-Aufhebung V d. Landeshauptmannes von Tirol"), "aufhebung")
+        self.assertEqual(gf.vf_titel_art("VfGH - Aufhebung des § 6"), "aufhebung")
+        self.assertEqual(gf.vf_titel_art("VfGH-Ausspruch, dass § 2 gesetzwidrig war"), "ausspruch")
+        self.assertEqual(gf.vf_titel_art("VfGH-Feststellung einer Verfassungswidrigkeit"), "feststellung")
+        self.assertEqual(gf.vf_titel_art("Kompetenzfeststellung durch den VfGH"), "kompetenz")
+        self.assertEqual(gf.vf_titel_art("VfGH-elektronischer Verkehr-Geschäftsordnung"), "andere")
+
+    def test_datum_der_kundmachung_nicht_das_des_erkenntnisses(self) -> None:
+        self.assertEqual(gf.vf_titel_datum("Kundmachung des Bundeskanzlers vom 28. April 1989 über den Ausspruch des Verfassungsgerichtshofes, daß einige Worte"), "1989-04-28")
+        self.assertIsNone(gf.vf_titel_datum("Kundmachung des Bundesministers für Soziales, Gesundheit, Pflege und Konsumentenschutz über den Ausspruch des Verfassungsgerichtshofes "
+                                            "vom 16. Juni 2021, dass § 4 gesetzwidrig war"))
+        self.assertEqual(gf.vf_titel_datum("Kundmachung des Bundeskanzleramtes vom 3.\xa0April 1926, betreffend die Feststellung"), "1926-04-03")
+
+    def test_fundstelle_und_titel(self) -> None:
+        self.assertEqual(gf.vf_organ("BGBl. II Nr. 256/2010"), (("II", 256, 2010), None))
+        self.assertEqual(gf.vf_organ("BGBl. Nr. 117/1992 zuletzt geändert durch BGBl. Nr. 250/1992"), (("", 117, 1992), "BGBl. Nr. 250/1992"))
+        self.assertEqual(gf.vf_organ("LGBl.Nr. 82/2018"), (("LGBl", 82, 2018), None))
+        self.assertEqual(gf.vf_organ("LGBl. Nr. 30/2015"), (("LGBl", 30, 2015), None))
+        self.assertEqual(gf.vf_organ("Amtsblatt Nr. 3"), (None, None))
+        self.assertEqual(gf.vf_titel_norm("VfGH-Ausspruch, dass der Ausdruck „Stiefeltern'' in § 2 gesetzwidrig war"), "VfGH-Ausspruch, dass der Ausdruck ‚Stiefeltern‘ in § 2 gesetzwidrig war")
+        self.assertEqual(gf.vf_titel_norm('VfGH-Ausspruch, dass die "Richtlinie für Verfahren" gesetzwidrig war'), "VfGH-Ausspruch, dass die ‚Richtlinie für Verfahren‘ gesetzwidrig war")
+
+
+class TestVfghErzeugung(unittest.TestCase):
+    def quelle(self) -> gf.FakeQuelle:
+        docs = {"20006922": [fake_doc("NOR40121816", "§ 0", "BGBl. II Nr. 256/2010", "2010-08-14", "VfGH-Ausspruch, dass die Verordnung gesetzwidrig war",
+                                      "Kundmachung des Bundesministers für Wissenschaft und Forschung über den Ausspruch des Verfassungsgerichtshofes, dass eine Verordnung gesetzwidrig war",
+                                      "20006922"),
+                             fake_doc("NOR40121815", "Art. 1", "BGBl. II Nr. 256/2010", "2010-08-14", "VfGH-Ausspruch, dass die Verordnung gesetzwidrig war", "", "20006922")],
+                "Burgenland:20001193": [fake_doc("LBG40020526", "§ 0", "LGBl.Nr. 82/2018", "2018-12-28", "VfGH - Aufhebung der §§ 10a und 10b des Burgenländischen Mindestsicherungsgesetzes",
+                                                 "Kundmachung der Burgenländischen Landesregierung vom 21. Dezember 2018 über die Aufhebung", "20001193"),
+                                        fake_doc("LBG40020525", "Art. 1", "LGBl.Nr. 82/2018", "2018-12-28", "VfGH - Aufhebung der §§ 10a und 10b des Burgenländischen Mindestsicherungsgesetzes", "",
+                                                 "20001193")]}
+        for d in docs["Burgenland:20001193"]:          # Landesrecht: die Adresse des Dokuments steht im Datensatz
+            d["Data"]["Dokumentliste"] = {"ContentReference": {"ContentType": "MainDocument", "Urls": {"ContentUrl": {"DataType": "Html", "Url": "https://ris.example/doc.html"}}}}
+        texte = {"NOR40121816": VF_INGRESS_139, "NOR40121815": VF_KT_SBG, "LBG40020526": "Gemäß Art. 140 Abs. 5 B-VG wird kundgemacht:", "LBG40020525": VF_KT_BURGENLAND}
+        return FakeQuelle(docs, texte, bgbl={("256", 2010): {"Ausgabedatum": "2010-08-13"}})
+
+    def test_vfgh_bund(self) -> None:
+        offen: list[str] = []
+        e = gf.Eintrag("20006922", "VfGH-Ausspruch, dass die Verordnung gesetzwidrig war")
+        v = gf.vfgh(self.quelle(), e, offen, {})
+        self.assertEqual((v.organ, v.kundgemacht, v.ausgabe, v.absender, v.titel_art), (("II", 256, 2010), "2010-08-14", "2010-08-13", "bundesminister", "ausspruch"))
+        self.assertEqual((v.ingress, v.aussprueche, v.widrigkeiten, v.zugestellt, v.ausser_kraft), (["139"], ["feststellung"], ["gesetzwidrig"], "2008-07-15", []))
+        self.assertEqual(v.erkenntnisse, [gf.VfErkenntnis("2010-06-17", [("V", 6, 2010)])])
+        self.assertIsNone(v.gesetz)              # Verordnung: kein Gesetz gesucht
+        self.assertEqual(offen, [])
+
+    def test_vfgh_land(self) -> None:
+        offen: list[str] = []
+        e = gf.Eintrag("20001193", "VfGH - Aufhebung der §§ 10a und 10b des Burgenländischen Mindestsicherungsgesetzes", "Burgenland")
+        v = gf.vfgh(self.quelle(), e, offen, {"Burgenländisches Mindestsicherungsgesetz": ["20000001"]})
+        self.assertEqual((v.land, v.organ, v.absender, v.ingress, v.datiert), ("Burgenland", ("LGBl", 82, 2018), "landesregierung", ["140"], "2018-12-21"))
+        self.assertEqual((v.aussprueche, v.widrigkeiten, v.wieder, v.ausgabe), (["aufhebung"], ["verfassungswidrig"], "nicht genannt", None))
+        self.assertIsNone(v.gesetz)              # der Kurztitel ‚Burgenländisches …‘ steht nicht im Spruch („Burgenländischen Mindestsicherungsgesetzes“ ist die gebeugte Form)
+
+    def test_genanntes_gesetz_nur_bei_genau_einem_treffer(self) -> None:
+        gesetze = {"Kinderbetreuungsgeldgesetz": ["10000000"], "Waffengesetz 1996": ["10006016"], "Waffengesetz": ["10000001"]}
+        self.assertEqual(gf.vf_genanntes_gesetz("zu Recht erkannt: „§ 5 Abs. 5 des Kinderbetreuungsgeldgesetzes, BGBl. I Nr. 103/2001, war verfassungswidrig.", gesetze), "10000000")
+        self.assertIsNone(gf.vf_genanntes_gesetz("zu Recht erkannt: „§ 5 des Waffengesetzes 1996 war verfassungswidrig.", gesetze))     # zwei Treffer: nicht geraten
+        self.assertIsNone(gf.vf_genanntes_gesetz("zu Recht erkannt: „§ 5 des Unbekannten Gesetzes“", gesetze))
+        # ein Gesetz, das nur in der Fassung genannt wird, ist nicht das geprüfte (ASVG in der Fassung der Novelle des Kinderbetreuungsgeldgesetzes)
+        self.assertIsNone(gf.vf_genanntes_gesetz("zu Recht erkannt: „§ 253 des Allgemeinen Sozialversicherungsgesetzes, in der Fassung des Kinderbetreuungsgeldgesetzes, war verfassungswidrig", gesetze))
+
+    def test_gebeugte_kurztitel(self) -> None:
+        gesetze = {"Allgemeines Sozialversicherungsgesetz": ["10008147"], "Bauern-Sozialversicherungsgesetz": ["10008048"]}
+        spruch = "ausgesprochen, daß die Worte „und nach dem Bauern-Sozialversicherungsgesetz pflichtversichert“ in § 253 Abs. 1 des Allgemeinen Sozialversicherungsgesetzes war verfassungswidrig"
+        self.assertIsNone(gf.vf_genanntes_gesetz(spruch, gesetze))       # zwei Gesetze genannt: nicht geraten
+        self.assertEqual(gf.vf_genanntes_gesetz("„§ 253 des Allgemeinen Sozialversicherungsgesetzes war verfassungswidrig", gesetze), "10008147")
+        self.assertEqual(gf.vf_wortmuster("Waffengesetz"), "Waffengesetz(?:es|s)?")
+        self.assertEqual(gf.vf_wortmuster("1996"), "1996")
+
+    def test_lean_ausgabe_nennt_die_felder(self) -> None:
+        q = self.quelle()
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20006922", "VfGH-Ausspruch, dass die Verordnung gesetzwidrig war")]):
+            text = gf.vfgh_lean(q, [])
+        self.assertIn("def daten : List Kundmachung := [", text)
+        self.assertIn('organ := .bgbl ⟨BglTeil.ii, 256, 2010⟩', text)
+        self.assertIn("inkraft := ⟨2010, 8, 14⟩, ausgabe := some ⟨2010, 8, 13⟩", text)
+        self.assertIn("absender := some .bundesminister, titelArt := .ausspruch", text)
+        self.assertIn("ingress := some [139]", text)
+        self.assertIn("aussprueche := some [.feststellung], widrigkeiten := some [.gesetz]", text)
+        self.assertIn('erkenntnisse := some [⟨⟨2010, 6, 17⟩, some [⟨"V", 6, 2010⟩]⟩], zugestellt := some ⟨2008, 7, 15⟩', text)
+        self.assertIn("def rechtsstand : List String := [", text)
+
+    def test_registriert_und_ohne_speicher_exit_2(self) -> None:
+        self.assertEqual(gf.GRUPPEN["vfgh-kundmachungen"][0], "AustrianLawLean/Gruppen/VfghKundmachungenDaten.lean")
+        with mock.patch.object(gf.zwischenspeicher, "finde", lambda *a, **k: None), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(gf.main(["--pruefen", "--gruppe", "vfgh-kundmachungen"]), 2)
+        self.assertIn("nicht im Zwischenspeicher", err.getvalue())
 
 
 class TestSpeicher(unittest.TestCase):
