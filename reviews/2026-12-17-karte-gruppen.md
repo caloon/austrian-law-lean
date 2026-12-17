@@ -104,3 +104,7 @@ in 689 Vorschriften, Karte 9 528 von 269 513 (3,54 %), 1 380 Gesetze mit Modell,
 
 Geprüft: `verify/test_umfang_karte.py` (28), `test_gesetzesgruppen.py` (41), `test_gruppen_formal.py` (78), `test_gesetze.py` (37), `python3 tools/umfang_karte.py`
 (`site/umfang.svg` neu, 469 KiB), Bau mit Astro (2 283 Seiten, ältere API-Index), `check_seitengroesse.py` OK, `check_links.py` nur die 163 bekannten API-Namen.
+
+## Gate (17. 12. 2026)
+
+Nach dem Review-Fix und dem Merge von `main` (Konflikt mit den Orten in den Gruppenkarten in `tools/gesetzesgruppen.py` und `[gruppe].astro` von Hand zusammengeführt, 02dbce5c): alle 19 Spalten 0, Negativkontrollen grün.
