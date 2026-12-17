@@ -45,7 +45,7 @@ def kopie_mit(aenderung) -> Path:
     import stand_daten   # der ganze Stand als eine Datei: so lässt er sich im Test leicht verfälschen
     (wurzel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
-    shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze/alle.html
+    shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze.html (Sachgebietstabelle)
     (wurzel / "AustrianLawLean" / "Gruppen").mkdir(parents=True)   # Instanzen der formal erfassten Gruppen zählen mit (tools/gruppen_erfasst.py)
     for d in (ROOT / "AustrianLawLean" / "Gruppen").glob("*Daten.lean"):
         shutil.copy(d, wurzel / "AustrianLawLean" / "Gruppen" / d.name)
@@ -222,6 +222,14 @@ class TestGliederung(unittest.TestCase):
         self.assertIn("§ 115", meldungen[0])
 
 
+def kuenftig(n: dict, nors: set[str], stand_datum: str) -> bool:
+    """Nur eine angekündigte künftige Fassung darf in der geltenden Gliederung fehlen: ohne Hash, und entweder gilt sie erst nach dem Stand
+    der Gliederung (`gilt_ab`), oder sie nennt unter `bekannt` die heutige Fassung, die in der Gliederung steht."""
+    if n.get("hash"):
+        return False
+    return (n.get("gilt_ab") or "") > stand_datum or bool(set(n.get("bekannt", [])) & nors)
+
+
 class TestSeiten(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -261,9 +269,26 @@ class TestSeiten(unittest.TestCase):
             for n in self.stand["normen"]:
                 if n["gesetzesnummer"] == z["gesetzesnummer"] and not n.get("land"):
                     self.assertIn(n["dokumentnummer"], gezeigt, f"{z['kurz']} {n['nummer']} fehlt auf den Seiten")
-                    if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen dürfen in der geltenden Fassung fehlen
-                        self.assertTrue(n.get("ausser_kraft"), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
+                    if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen und angekündigte künftige Fassungen (`kuenftig`) dürfen in der geltenden Fassung fehlen
+                        self.assertTrue(n.get("ausser_kraft") or kuenftig(n, nors, daten["stand"]), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
                                         "steht nicht in site/gesetze/*.json (Liste veraltet? `tools/gesetze_gliederung.py abholen`)")
+
+    def test_io_hat_elf_teile(self) -> None:
+        """IO: Die Paragraphenüberschriften, die das RIS als `g1` führt, sind `g1min`; sonst zerfällt die Gliederung in Einzelparagraphen und von
+        „Zweiter Teil“ bis „Elfter Teil“ steht nichts auf der Seite."""
+        self.assertEqual(gg.warnungen("IO"), [])
+        haupt = next(s for s in self.seiten if s["rel_url"] == "gesetze/io.html")
+        for teil in ("Erster", "Zweiter", "Dritter", "Vierter", "Fünfter", "Sechster", "Siebenter", "Achter", "Neunter", "Zehnter", "Elfter"):
+            self.assertIn(f"{teil} Teil", haupt["md"], f"IO: {teil} Teil fehlt auf gesetze/io.html")
+        wurzel = gs.gliederung_bauen(gg.laden("IO")["eintraege"])
+        self.assertEqual(wurzel.verrutscht, [])
+        self.assertEqual(len([k for k in wurzel.kinder if k.label.endswith(" Teil")]), 11)
+
+    def test_abholen_behaelt_g1min(self) -> None:
+        """Eine neue Abholung überschreibt die Datei; von Hand gesetzte `g1min` bleiben, wo die Überschrift gleich ist."""
+        gesetzt = gg.von_hand_gesetzt(ROOT / "site" / "gesetze" / "IO.json")
+        self.assertIn(("NOR40236873", "Beginn der Wirkung, Insolvenzmasse"), gesetzt)   # IO § 2
+        self.assertEqual(gg.von_hand_gesetzt(ROOT / "site" / "gesetze" / "gibt-es-nicht.json"), set())
 
     def test_status_in_den_tabellen(self) -> None:
         """Grüne und grün umrandete Punkte zusammen sind so viele wie „erfasst“ (plus die Zeilen, die außer Kraft sind, keinen Hash tragen und
@@ -515,7 +540,8 @@ class TestSeiten(unittest.TestCase):
         for z in self.zahlen["detail"]:  # Gesetze mit Detailseite stehen mit denselben Zahlen und verlinkt in der Tabelle
             zeile = next(a for a in self.zahlen["alle"] if a["nr"] == z["gesetzesnummer"] and a["kreis"] == "Bund")
             self.assertEqual((zeile["x"], zeile["gesamt"], zeile["detail"]), (z["erfasst"], z["gesamt"], z["rel_url"]))
-        alle_seite = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alle.html")
+        self.assertFalse([s for s in self.seiten if s["rel_url"] == "gesetze/alle.html"], "die Übersicht steht auf gesetze.html")
+        alle_seite = self.tabelle   # Einstieg auf gesetze.html: Sachgebiete und Gruppen
         sg_seiten = [s for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/")]
         self.assertGreaterEqual(len(sg_seiten), 9)
         for sg in self.zahlen["sachgebiete_daten"]:
@@ -526,17 +552,33 @@ class TestSeiten(unittest.TestCase):
         self.assertNotIn("entry-card", self.tabelle)   # die Karten der hervorgehobenen Gesetze gibt es nicht mehr
 
     def test_kuerzel_fuehrt_auf_die_seite_des_gesetzes(self) -> None:
-        """In der Tabelle führt das Kürzel auf `gesetze/<kürzel>.html`, wo es eine gibt (das RIS bleibt als kleiner Zusatzlink);
-        sonst wie bisher auf das RIS."""
-        for z in self.zahlen["alle"][:gs.TOP]:
-            zeile = next(r for r in self.tabelle.split("<tr>") if f">{gs.e(z['kurz'])}</a></td>" in r)
+        """In jeder Gesetzestabelle (Sachgebietsseiten) führt das Kürzel in der ersten Spalte auf `gesetze/<kürzel>.html`, wo es eine gibt, sonst
+        steht es ohne Link (nie ins RIS); das RIS-Gesetz steht als Link am Titel in der zweiten Spalte (Regel des Projektinhabers, 17. 12. 2026)."""
+        sg_md = "".join(s["md"] for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/"))
+        ris = 'href="https://www.ris.bka.gv.at/'
+        for z in self.zahlen["alle"]:
+            zeilen = [r.split("</tr>")[0] for r in sg_md.split("<tr>") if f'<a class="ris" href="{gs.ris_gesetz(z)}">' in r]   # die Zeile dieses Gesetzes
+            self.assertEqual(len(zeilen), 1, z["kurz"])
+            zeile = zeilen[0]
             if z["detail"]:
-                self.assertIn(f'<td><a href="{z["detail"]}">{gs.e(z["kurz"])}</a></td>', zeile, z["kurz"])
-                self.assertIn('<small><a class="ris" href="https://www.ris.bka.gv.at/', zeile, z["kurz"])
+                self.assertTrue(zeile.startswith(f'<td><a href="{z["detail"]}">{gs.e(z["kurz"])}</a></td>'), z["kurz"])
             else:
-                self.assertIn(f'<td><a class="ris" href="https://www.ris.bka.gv.at/', zeile, z["kurz"])
-                self.assertNotIn("<small>", zeile, z["kurz"])
-        self.assertTrue(any(z["detail"] for z in self.zahlen["alle"][:gs.TOP]))
+                self.assertTrue(zeile.startswith(f'<td>{gs.e(z["kurz"])}</td>'), z["kurz"])
+            self.assertEqual(zeile.count(ris), 1, z["kurz"])   # nur der Titel führt ins RIS
+            self.assertRegex(zeile, rf'</td><td><a class="ris" {ris}[^"]*">[^<]+</a></td>', z["kurz"])
+            self.assertNotIn("<small>", zeile, z["kurz"])
+        self.assertTrue(any(z["detail"] for z in self.zahlen["alle"]))
+
+    def test_gesetze_html_ist_die_sachgebietsuebersicht(self) -> None:
+        """Der Einstieg auf gesetze.html ist die Tabelle der Sachgebiete mit schmalem Fortschrittsbalken (`progress.fb`), keine Top-40-Tabelle
+        mehr; jede Zeile führt auf die Sachgebietsseite, und keine Zeile hat einen Link ins RIS."""
+        self.assertNotIn('<table class="gesetze"><thead><tr><th>Kürzel', self.tabelle)
+        self.assertEqual(self.tabelle.count('<progress class="fb"'), len(self.zahlen["sachgebiete_daten"]))
+        for sg in self.zahlen["sachgebiete_daten"]:
+            self.assertIn(f'<td><a href="{sg["pfad"]}">', self.tabelle)
+        md = (ROOT / "site" / "gesetze.md").read_text(encoding="utf-8")
+        self.assertIn("<!-- GESETZE_TABELLE -->", md)
+        self.assertNotIn("Top 40", md)
 
     def test_gliederung_mit_schmalem_balken(self) -> None:
         """Jede Zeile der Gliederung: Name links, Zahl und schmaler Fortschrittsbalken rechts, eingerückt über `--t`; keine dicken Balken."""

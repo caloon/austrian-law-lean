@@ -13,7 +13,7 @@ Quellen (alles offline, nur Standardbibliothek):
 Erzeugt werden: die Tabelle für `site/gesetze.md`, je Gesetz mit Detailseite eine Seite
 `gesetze/<kürzel>.html` (Gliederung mit schmalen Anteilsbalken) und je Einheit der Gliederung (Teil, Hauptstück, Abschnitt;
 große Einheiten werden weiter geteilt) eine Seite `gesetze/<kürzel>/<name>.html` mit der Tabelle aller Paragraphen,
-dazu `gesetze/alle.html` mit der Tabelle aller Gesetze im Modell. Jede andere Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
+dazu der Einstieg auf `gesetze.html` (Sachgebiete mit Zahlen und Balken, Gruppen kleiner Gesetze). Jede andere Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
 
 Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt; `status_von`):
 
@@ -1020,7 +1020,7 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
             "tiefe": 2,
             "md": (
                 '<p class="quelle"><a href="gesetze.html">← Gesetze</a> · '
-                '<a href="gesetze/alle.html">Alle Sachgebiete</a></p>\n\n'
+                '<a href="gesetze.html#sachgebiete">Alle Sachgebiete</a></p>\n\n'
                 f"# {e(name)}\n\n"
                 f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Dokumenten im Modell ({prozent(sg_x, sg_n)}). "
                 f"{systematik_satz()}\n\n"
@@ -1031,17 +1031,16 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def sachgebiete_uebersicht_html(sachgebiete_daten: list[dict]) -> str:
-    """Übersichtstabelle der Sachgebiete für `gesetze/alle.html` (Markdown-Fassung für Tests)."""
+    """Übersichtstabelle der Sachgebiete für `gesetze.html` (Markdown-Fassung für Tests; Astro: `web/src/components/GesetzeUebersicht.astro`).
+    Der Anteil steht als Zahl mit schmalem Fortschrittsbalken (Stil `progress.fb` wie in der Gliederung)."""
     reihen = []
     for sg in sachgebiete_daten:
-        anteil = sg["x"] / sg["n"] if sg["n"] else 0
-        stil = f' style="--a:{100 * anteil:.1f}%;--f:{farbe(anteil)}"' if anteil else ""
         reihen.append(
             f'<tr><td><a href="{e(sg["pfad"])}">{e(sg["name"])}</a></td>'
             f'<td>{e(sg["code"])}</td>'
-            f'<td class="zahl" data-wert="{sg["anzahl"]}">{zahl(sg["anzahl"])}</td>'
-            f'<td class="zahl" data-wert="{sg["x"]}">{zahl(sg["x"])} von {zahl(sg["n"])}</td>'
-            f'<td class="zahl anteil" data-wert="{100 * anteil:.3f}"{stil}>{prozent(sg["x"], sg["n"])}</td></tr>'
+            f'<td class="zahl">{zahl(sg["anzahl"])}</td>'
+            f'<td class="zahl">{zahl(sg["x"])} von {zahl(sg["n"])}</td>'
+            f'<td class="zahl anteil-fb">{prozent(sg["x"], sg["n"])} {fortschritt(sg["x"], sg["n"])}</td></tr>'
         )
     return ('<div class="table-wrap"><table class="gesetze"><thead><tr>'
             '<th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th>'
@@ -1052,14 +1051,12 @@ def tabellenzeile(z: dict) -> str:
     """Eine Zeile der Tabelle aller Gesetze; den Balken neben dem Anteil zeichnet `site/style.css` aus `--a` und `--f`."""
     anteil = z["x"] / z["gesamt"] if z["gesamt"] else 0
     stil = f' style="--a:{100 * anteil:.1f}%;--f:{farbe(anteil)}"' if anteil else ""
-    zusatz = ""
-    if z["detail"]:   # Kürzel führt auf die Seite des Gesetzes, das RIS bleibt als kleiner Zusatzlink
-        name = f'<a href="{e(z["detail"])}">{e(z["kurz"])}</a>'
-        zusatz = f' <small><a class="ris" href="{ris_gesetz(z)}">RIS</a></small>'
-    else:
-        name = f'<a class="ris" href="{ris_gesetz(z)}">{e(z["kurz"])}</a>'
+    # Erste Spalte: das Kürzel führt auf die eigene Seite des Gesetzes, wo es eine gibt, sonst steht es ohne Link (nie ins RIS).
+    # Zweite Spalte: der Titel führt zum Gesetz im RIS.
+    name = f'<a href="{e(z["detail"])}">{e(z["kurz"])}</a>' if z["detail"] else e(z["kurz"])
+    titel = f'<a class="ris" href="{ris_gesetz(z)}">{e(z["titel"][:90])}</a>'
     # `data-wert`: wonach `web/src/scripts/tabelle.ts` die Zahlenspalten ordnet und filtert (Anteil in Prozent)
-    return (f"<tr><td>{name}</td><td>{e(z['titel'][:90])}{zusatz}</td><td>{e(z['kreis'])}</td>"
+    return (f"<tr><td>{name}</td><td>{titel}</td><td>{e(z['kreis'])}</td>"
             f'<td class="zahl" data-wert="{z["x"]}">{zahl(z["x"])} von {zahl(z["gesamt"])}</td>'
             f'<td class="zahl anteil" data-wert="{100 * anteil:.3f}"{stil}>{prozent(z["x"], z["gesamt"])}</td></tr>')
 
@@ -1079,22 +1076,36 @@ def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
 
 
 def gruppen_html(gruppen: list[dict]) -> str:
-    """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze/alle.html` (dasselbe baut `web/src/pages/gesetze/alle.astro`)."""
+    """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze.html` (dasselbe baut `web/src/components/GesetzeUebersicht.astro`)."""
     punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
                      f'{zahl(g["dokumente"])} Dokumente'
                      + (f', davon {zahl(g["modell_x"])} im Modell ({"formal erfasst" if g["formal"] else "Lean-Modul"})' if g["modell_n"] else "")
                      + '</li>' for g in gruppen)
-    return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in dieser Liste, sondern je Gruppe auf einer '
+    return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer '
             'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in '
-            'Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch hier:</p>'
+            'Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>'
             f'<ul class="gruppen-liste">{punkte}</ul>')
 
 
-TOP = 40  # (auch in der Überschrift in site/gesetze.md) so viele Gesetze zeigt die Übersicht selbst, die ganze Liste steht auf `gesetze/alle.html`
+def uebersicht_md(zeilen: list[dict], ausserhalb: int, sachgebiete_daten: list[dict], gruppen: list[dict]) -> str:
+    """Der Einstieg auf `gesetze.html`: Sachgebiete mit Zahlen und Fortschrittsbalken, darunter die Gruppen kleiner Gesetze (Markdown-Fassung
+    für Tests; Astro: `web/src/components/GesetzeUebersicht.astro`)."""
+    # Vorschriften, die nur eine formal erfasste Gruppe führt, zählen mit (Instanzen: tools/gruppen_erfasst.py); ihre Dokumente stehen in den
+    # Summen, nicht in den Sachgebieten
+    zusatz_n = sum(g["zusatz_n"] for g in gruppen)
+    zusatz_satz = f" und {zahl(zusatz_n)} Vorschriften formal erfasster Gruppen" if zusatz_n else ""
+    gx = sum(sg["x"] for sg in sachgebiete_daten) + sum(g["zusatz_x"] for g in gruppen)
+    gn = sum(sg["n"] for sg in sachgebiete_daten) + sum(g["zusatz_dokumente"] for g in gruppen)
+    return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz} ({zahl(gx)} von {zahl(gn)} Dokumenten erfasst, {prozent(gx, gn)}), nach den neun Sachgebieten der "
+            "amtlichen RIS-Bundesrechts-Systematik geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, "
+            "„Landesrecht Wien“ usw.). "
+            f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
+            "(wie auf der [Karte](karte.html)). " + systematik_satz() + "\n\n"
+            + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n" + gruppen_html(gruppen) + "\n")
 
 
 def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, list[dict], dict]:
-    """Ergebnis: (Tabelle für `gesetze.md`, weitere Seiten, Zahlen). Fehlt etwas, bricht `ValueError` ab. `ziele` ordnet dem Pfad
+    """Ergebnis: (Einstieg für `gesetze.md`, weitere Seiten, Zahlen). Fehlt etwas, bricht `ValueError` ab. `ziele` ordnet dem Pfad
     einer Lean-Datei die Seite zu, auf der sie als Fall, Frage, Prüfung oder Befund steht (`module_daten`)."""
     verz = root / "site" / "gesetze"
     liste = gg.gesetze_liste(verz / "liste.json")
@@ -1117,25 +1128,12 @@ def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, 
     gruppen, gruppiert = gesetzesgruppen.uebersicht(root)
     zeilen = [z for z in zeilen if (z["kreis"], z["nr"]) not in gruppiert]
     sg_seiten, sachgebiete_daten = sachgebiete_bauen(zeilen)
-    # Vorschriften, die nur eine formal erfasste Gruppe führt, zählen mit (Instanzen: tools/gruppen_erfasst.py); ihre Dokumente
-    # stehen in den Summen von `gesetze/alle.html`, nicht in den Sachgebieten
-    zusatz_n = sum(g["zusatz_n"] for g in gruppen)
-    zusatz_satz = f" und {zahl(zusatz_n)} Vorschriften formal erfasster Gruppen" if zusatz_n else ""
-    # Übersicht der Sachgebiete auf gesetze/alle.html, Details je Sachgebiet auf gesetze/sachgebiet/<id>.html (Issue #1122)
-    seiten.append({"rel_url": "gesetze/alle.html", "titel": "Alle Gesetze im Modell", "tiefe": 1, "md":
-                   '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
-                   f"{len(zeilen)} Gesetze{zusatz_satz}, nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik "
-                   "geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, „Landesrecht Wien“ usw.). "
-                   f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-                   "(wie auf der [Karte](karte.html)). " + systematik_satz() + "\n\n"
-                   + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n"
-                   + gruppen_html(gruppen) + "\n"})
+    # Einstieg auf gesetze.html (ersetzt die frühere Seite gesetze/alle.html): Sachgebiete, Details je Sachgebiet auf gesetze/sachgebiet/<id>.html (Issue #1122)
     seiten += sg_seiten
-    tabelle = tabelle_rahmen([tabellenzeile(z) for z in zeilen[:TOP]])
-    weiter = (f'<p>Das sind die {TOP} Gesetze mit den meisten erfassten Dokumenten. '
-              f'<a href="gesetze/alle.html"><b>Alle {len(zeilen)} Gesetze im Modell</b></a> stehen nach Sachgebieten geordnet auf eigenen Seiten.</p>')
+    einstieg = uebersicht_md(zeilen, ausserhalb, sachgebiete_daten, gruppen)
     alle_daten = {
         "ausserhalb": ausserhalb,
+        "anzahl": len(zeilen),
         "gruppen": gruppen,
         "systematik": SYSTEMATIK_DATEN,
         "sachgebiete": [
@@ -1143,11 +1141,10 @@ def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, 
              "anzahl": sg["anzahl"], "x": sg["x"], "n": sg["n"]}
             for sg in sachgebiete_daten
         ],
-        "zeilen": [_zeile_daten(z) for z in zeilen],
     }
     zahlen = {"detail": detail, "alle": zeilen, "ausserhalb": ausserhalb, "alle_daten": alle_daten,
               "sachgebiete_daten": sachgebiete_daten}
-    return weiter + tabelle, seiten, zahlen
+    return einstieg, seiten, zahlen
 
 
 if __name__ == "__main__":
