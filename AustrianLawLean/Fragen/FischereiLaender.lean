@@ -23,20 +23,22 @@ open AustrianLawLean.KtnFischG in
 /-- **Frage:** Mein Sohn ist 12 Jahre alt und möchte in Kärnten mit Erlaubnisschein fischen. Darf er ohne eigene
 Jahresfischerkarte fischen? **Antwort:** Nein. Ab 10 Jahren braucht ein Kind nach § 25 Abs 2a eine eigene gültige
 Karte (oder Gastkarte) zusammen mit Erlaubnisschein und Aufsicht. Die Karte bekommt er nach § 27 lit b nur, wenn
-ich als gesetzlicher Vertreter zustimme. (Nicht modelliert ist § 25 Abs 2b für Personen, die wegen einer Behinderung die
-fachliche Eignung nicht aufweisen.) -/
+ich als gesetzlicher Vertreter zustimme; mit Zustimmung verweigern lit a und b nicht, ob die Karte ausgestellt wird, hängt von den übrigen
+Voraussetzungen ab (§ 26, § 27 lit c und d: nicht geprüft). (Nicht modelliert ist § 25 Abs 2b für Personen, die wegen einer
+Behinderung die fachliche Eignung nicht aufweisen.) -/
 theorem frage_kaernten_zwoelf_ohne_karte :
-    aufsichtsFischenZulaessig 12 true true true false = some false ∧
-    kartePruefung 12 false = .verweigert ∧
-    kartePruefung 12 true = .nichtVerweigert := by
+    aufsichtAbs2Abs2aErfuellt 12 true true true false = some false ∧
+    kartePruefungLitAB 12 false = .verweigert ∧
+    kartePruefungLitAB 12 true = .litABVerweigernNicht := by
   decide
 
 open AustrianLawLean.KtnFischG in
 /-- **Frage:** Mein Neffe ist 8 Jahre alt und fischt in Kärnten mit Erlaubnisschein unter der Aufsicht eines voll
-handlungsfähigen Erwachsenen, der Jahresfischerkarte und Erlaubnisschein hat. Ist das erlaubt? **Antwort:** Ja, nach § 25 Abs 2
-ohne eigene Karte. -/
+handlungsfähigen Erwachsenen, der Jahresfischerkarte und Erlaubnisschein hat. Ist das erlaubt? **Antwort:** Die Voraussetzungen von
+§ 25 Abs 2 sind erfüllt: Das Kind braucht in diesem Alter keine eigene Karte. Nicht geprüft sind der Erlaubnisschein für das Revier
+(§ 25 Abs 1 lit b), das Mitführen (Abs 3) und Schonzeiten; ‚erlaubt‘ im Ganzen sagt das Modell daher nicht. -/
 theorem frage_kaernten_acht_begleitet :
-    aufsichtsFischenZulaessig 8 true true true false = some true := by
+    aufsichtAbs2Abs2aErfuellt 8 true true true false = some true := by
   decide
 
 /-! ## Salzburg -/
@@ -44,7 +46,8 @@ theorem frage_kaernten_acht_begleitet :
 open AustrianLawLean.SbgFischG in
 /-- **Frage:** Mein Enkel ist 13 Jahre alt, hat keine Fischerkarte und fischt in Salzburg mit mir als volljährigem,
 entscheidungsfähigem Fischereiausübungsberechtigten an seiner Seite. Ist das erlaubt? **Antwort:** Ja, nach § 15 Abs 3 Z 1 bis zum
-vollendeten 15. Lebensjahr ohne Fischerkarte, wenn er begleitet ist. Ob er daneben die Erlaubnis des
+vollendeten 15. Lebensjahr ohne Fischerkarte, wenn er begleitet ist (das Modell nimmt die Begleitung als Tatsache und unterstellt, dass die
+Begleitperson entscheidungsfähig, volljährig und Fischereiausübungsberechtigter ist). Ob er daneben die Erlaubnis des
 Bewirtschafters braucht (§ 15 Abs 2), prüft das Modell nicht. -/
 theorem frage_salzburg_dreizehn_begleitet :
     fischenSbg 13 true false = .begleitet := by
@@ -87,21 +90,21 @@ theorem frage_tirol_vierzehn_mit_eignung :
 
 open AustrianLawLean.VbgFischG in
 /-- **Frage:** Ich möchte in Vorarlberg für drei Wochen eine Fischereierlaubnis bekommen, habe aber keinen
-Fischerausweis (ich bin nicht behindert). Ist das möglich? **Antwort:** Nein. Eine Erlaubnis für länger als zwei Wochen verlangt nach
+Fischerausweis (ich bin nicht behindert). Ist das möglich? **Antwort:** Nein. Eine Erlaubnis für länger als zwei Wochen (hier 21 Tage) verlangt nach
 § 12 Abs 2 Satz 1 den Fischerausweis (§ 14). Die Ausnahme des Satzes 2 gilt nur für Personen mit Behinderung, die dann nur in
 Begleitung einer fachlich geeigneten Person fischen dürfen. -/
 theorem frage_vorarlberg_drei_wochen_ohne_ausweis :
-    erlaubnisAbs2Erfuellt 30 true false false = false ∧
-    erlaubnisAbs2Erfuellt 30 true false true = true := by
+    erlaubnisAbs2Erfuellt 30 21 false false = false ∧
+    erlaubnisAbs2Erfuellt 30 21 false true = true := by
   decide
 
 open AustrianLawLean.VbgFischG in
 /-- **Frage:** Ich möchte in Vorarlberg eine Erlaubnis für zwei Wochen, ohne Fischerausweis. Ich bin 30 Jahre alt. Ist das möglich?
-**Antwort:** § 12 Abs 2 steht nicht entgegen: Eine Erlaubnis, die nicht länger als zwei Wochen gilt, verlangt nach Satz 1
+**Antwort:** § 12 Abs 2 steht nicht entgegen: Eine Erlaubnis, die nicht länger als zwei Wochen gilt (im Modell 14 Tage; schon 15 Tage verlangen den Ausweis), verlangt nach Satz 1
 keinen Ausweis, und ab sieben Jahren (Satz 3) steht auch das Alter nicht entgegen. Ob der Bewirtschafter die Erlaubnis erteilt
 (§ 12 Abs 1) und ob eine Verordnung nach § 12 Abs 6 mehr verlangt, prüft das Modell nicht. -/
 theorem frage_vorarlberg_zwei_wochen_ohne_ausweis :
-    erlaubnisAbs2Erfuellt 30 false false false = true := by
+    erlaubnisAbs2Erfuellt 30 14 false false = true := by
   decide
 
 /-! ## Wien -/
@@ -116,9 +119,23 @@ theorem frage_wien_zehn_unter_aufsicht :
 
 open AustrianLawLean.WrFischG in
 /-- **Frage:** Mein Kind ist 10 Jahre alt. Bekommt es eine eigene Wiener Fischerkarte? **Antwort:** Nein. Nach § 30 lit a
-wird die Karte Personen bis zum vollendeten 14. Lebensjahr verweigert; mit 10 Jahren ist das Kind jedenfalls erfasst. -/
+wird die Karte Personen bis zum vollendeten 14. Lebensjahr verweigert; mit 10 Jahren ist das Kind jedenfalls erfasst. Das Modell prüft nur
+lit a (lit b und c und der Nachweis der Eignung nach § 28a sind nicht geprüft); der Satz sagt also, dass lit a verweigert, was für die Antwort
+‚Nein‘ genügt. -/
 theorem frage_wien_zehn_keine_karte :
-    karteVerweigert 10 = true := by
+    karteVerweigertLitA 10 = true := by
+  decide
+
+open AustrianLawLean.WrFischG AustrianLawLean.Grundlagen in
+/-- **Frage:** Ich bin am 15. Mai 2012 geboren und beantrage am 15. Mai 2026, meinem 14. Geburtstag, eine Wiener Fischerkarte. Verweigert
+§ 30 lit a die Karte? **Antwort:** Das hängt davon ab, wann das 14. Lebensjahr vollendet ist, und das ist offen. Nach der Konvention des
+Repos (`Grundlagen/Lebensalter.lean`: das Alter gilt am Geburtstag schon, VwGH 95/08/0240) greift lit a an diesem Tag nicht mehr; nach der
+Ablaufregel (VwGH 84/03/0354) wäre das 14. Lebensjahr noch nicht vollendet. Das Modell rechnet nur die erste Lesart (`karteVerweigertLitAAm`);
+der Satz zeigt den Unterschied der beiden Vollendungsregeln, keine Entscheidung. lit b und c sind nicht geprüft. -/
+theorem frage_wien_vierzehnter_geburtstag :
+    karteVerweigertLitAAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
+    Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
+    Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
   decide
 
 end AustrianLawLean.Fragen.FischereiLaender

@@ -1,9 +1,11 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+
 /-!
 # Wiener Fischereigesetz: Unmündige, Fischerkarte und Verweigerung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 27 (`LWI40015034`), § 27a (`LWI40012565`), § 28a (`LWI40016219`), § 28b (`LWI40009797`), § 30 (`LWI40015037`), § 45 (`LWI40013523`); Gesetzesnummer
+Fassung: RIS, geltende Fassung, abgerufen am 17. Dezember 2026, § 27 (`LWI40015034`), § 27a (`LWI40012565`), § 28a (`LWI40016219`), § 28b (`LWI40009797`), § 30 (`LWI40015037`), § 45 (`LWI40013523`); Gesetzesnummer
 20000446, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
@@ -25,11 +27,16 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischer
 
 ## Befunde
 
-* **Verweigerung bis 14 (`karteVerweigert_unter_vierzehn`):** Nach § 30 lit a wird keine Fischerkarte an Personen bis
-  zum vollendeten 14. Lebensjahr ausgestellt. **Lesart:** „bis zum vollendeten 14. Lebensjahr“ heißt, dass das
-  Modell die Verweigerung für `alter < 14` ansetzt; wer das 14. Lebensjahr vollendet hat, ist nicht mehr erfasst.
-  Der Wortlaut lässt offen, ob der Tag der Vollendung noch mitgemeint ist. Das ist eine Lesart, kein Befund aus dem
-  Gesetz.
+* **Verweigerung bis 14 (`karteVerweigertLitA_unter_vierzehn`):** Nach § 30 lit a wird keine Fischerkarte an Personen bis
+  zum vollendeten 14. Lebensjahr ausgestellt (`karteVerweigertLitA` prüft nur lit a; lit b und c und der Nachweis der Eignung sind nicht
+  geprüft, `false` heißt also nicht, dass die Karte ausgestellt wird). **Lesart („vollendet“):** „bis zum vollendeten 14. Lebensjahr“ setzt das
+  Modell als `alter < 14` an; wer das 14. Lebensjahr vollendet hat, ist nicht mehr erfasst. Der Wortlaut lässt offen, ob der Tag der
+  Vollendung noch mitgemeint ist, und die Rechtsprechung ist dazu gespalten: Das Repo folgt der Konvention aus `Grundlagen/Lebensalter.lean`
+  (das Alter gilt am Geburtstag schon, `Datum.vollendetAmAnfang`; eine Höchstgrenze endet am Geburtstag; VwGH 95/08/0240), während VwGH 84/03/0354 einen an die
+  Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des Geburtstags eintreten lässt (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum Wiener
+  Fischereigesetz gibt es keine Entscheidung). Mit `alter` gleich `Datum.lebensalter geb stichtag` (`karteVerweigertLitAAm`) endet die
+  Verweigerung am 14. Geburtstag; nach der Ablaufregel gälte sie an diesem Tag noch (`karteVerweigertLitAAm_geburtstag` zeigt den
+  Unterschied am Beispiel). Die andere Lesart ist im Modell nicht ausdrückbar. Das ist eine Lesart, kein Befund aus dem Gesetz.
 * **Unmündige 6 bis unter 14 mit Aufsicht (`unmuendigFischenGestattet`):** Nach § 27 Abs 2 kann ein
   Fischereiausübungsberechtigter (§ 27 Abs 1: Eigentümer, Pächter oder Bewirtschafter) das Fischen in dieser
   Altersspanne gestatten, und zwar unter Aufsicht einer volljährigen, zur Fischerei berechtigten Person. Ein bloßer
@@ -39,7 +46,7 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischer
   (§ 28b) und Schonzeiten (§ 45).
 -/
 
--- Modultabelle: Wiener Fischereigesetz §§ 27, 30 (Unmündige, Verweigerung) | `unmuendigFischenGestattet`, `karteVerweigert`
+-- Modultabelle: Wiener Fischereigesetz §§ 27, 30 (Unmündige, Verweigerung) | `unmuendigFischenGestattet`, `karteVerweigertLitA`
 
 namespace AustrianLawLean.WrFischG
 
@@ -50,34 +57,36 @@ gestattet; `aufsicht` (Tatsache): volljährige, zur Fischerei berechtigte Aufsic
 def unmuendigFischenGestattet (alter : Nat) (gestattet aufsicht : Bool) : Bool :=
   decide (6 ≤ alter) && decide (alter < 14) && gestattet && aufsicht
 
-/-- § 30 lit a: bis zum vollendeten 14. Lebensjahr wird keine Fischerkarte ausgestellt (Lesart, siehe Dateikopf). `false`
-heißt nur, dass lit a nicht greift; lit b und c und der Nachweis der Eignung (§ 28a) sind nicht geprüft. -/
-def karteVerweigert (alter : Nat) : Bool :=
+/-- § 30 lit a: bis zum vollendeten 14. Lebensjahr wird keine Fischerkarte ausgestellt. `alter` in vollendeten Jahren nach der Konvention des Repos
+(`Datum.lebensalter`); „bis zum vollendeten 14. Lebensjahr“ ist als `alter < 14` gelesen (Lesart, siehe Dateikopf). `false` heißt nur, dass
+lit a nicht greift (nicht: dass die Karte ausgestellt wird); lit b und c und der Nachweis der Eignung (§ 28a) sind nicht geprüft. -/
+def karteVerweigertLitA (alter : Nat) : Bool :=
   decide (alter < 14)
 
-/-- § 30 lit a: unter 14 wird verweigert. -/
-theorem karteVerweigert_unter_vierzehn (alter : Nat) (h : alter < 14) :
-    karteVerweigert alter = true := by
-  simp [karteVerweigert, h]
+/-- § 30 lit a: unter 14 wird verweigert (ausgewiesen: entfaltet die Definition). -/
+theorem karteVerweigertLitA_unter_vierzehn (alter : Nat) (h : alter < 14) :
+    karteVerweigertLitA alter = true := by
+  simp [karteVerweigertLitA, h]
 
-/-- § 30 lit a: ab 14 wird nach dieser Vorschrift nicht verweigert. -/
-theorem karteVerweigert_ab_vierzehn (alter : Nat) (h : 14 ≤ alter) :
-    karteVerweigert alter = false := by
+/-- § 30 lit a: ab 14 wird nach dieser Vorschrift nicht verweigert (Lesart der Obergrenze, siehe Dateikopf; ausgewiesen: entfaltet die
+Definition). -/
+theorem karteVerweigertLitA_ab_vierzehn (alter : Nat) (h : 14 ≤ alter) :
+    karteVerweigertLitA alter = false := by
   have h3 : ¬ alter < 14 := by omega
-  simp [karteVerweigert, h3]
+  simp [karteVerweigertLitA, h3]
 
-/-- § 27 Abs 2: unter 6 Jahren ist das Gestatten nicht vorgesehen. -/
+/-- § 27 Abs 2: unter 6 Jahren ist das Gestatten nicht vorgesehen (ausgewiesen: entfaltet die Definition). -/
 theorem unmuendigFischenGestattet_unter_sechs (alter : Nat) (g a : Bool) (h : alter < 6) :
     unmuendigFischenGestattet alter g a = false := by
   have h3 : ¬ 6 ≤ alter := by omega
   simp [unmuendigFischenGestattet, h3]
 
-/-- § 27 Abs 2: von 6 bis unter 14, gestattet und unter Aufsicht, ist das Fischen gestattet. -/
+/-- § 27 Abs 2: von 6 bis unter 14, gestattet und unter Aufsicht, ist das Fischen gestattet (ausgewiesen: entfaltet die Definition). -/
 theorem unmuendigFischenGestattet_sechs_bis_dreizehn (alter : Nat) (h1 : 6 ≤ alter) (h2 : alter < 14) :
     unmuendigFischenGestattet alter true true = true := by
   simp [unmuendigFischenGestattet, h1, h2]
 
-/-- § 27 Abs 2: ab 14 (nicht mehr unmündig) greift die Gestattung nicht mehr. -/
+/-- § 27 Abs 2: ab 14 (nicht mehr unmündig) greift die Gestattung nicht mehr (ausgewiesen: entfaltet die Definition). -/
 theorem unmuendigFischenGestattet_ab_vierzehn (alter : Nat) (g a : Bool) (h : 14 ≤ alter) :
     unmuendigFischenGestattet alter g a = false := by
   have h3 : ¬ alter < 14 := by omega
@@ -88,7 +97,44 @@ example : unmuendigFischenGestattet 10 true false = false := by decide
 example : unmuendigFischenGestattet 10 false true = false := by decide
 example : unmuendigFischenGestattet 5 true true = false := by decide
 example : unmuendigFischenGestattet 14 true true = false := by decide
-example : karteVerweigert 10 = true := by decide
-example : karteVerweigert 14 = false := by decide
+example : karteVerweigertLitA 10 = true := by decide
+example : karteVerweigertLitA 14 = false := by decide
+
+open AustrianLawLean.Grundlagen in
+/-- § 30 lit a mit Geburtsdatum und Stichtag: Das Alter ist `Datum.lebensalter` (Konvention des Repos, `Grundlagen/Lebensalter.lean`: das
+Lebensjahr gilt mit dem Anfang des Geburtstags als vollendet). „Bis zum vollendeten 14. Lebensjahr“ endet damit am 14. Geburtstag; die Spannung
+VwGH 84/03/0354 gegen VwGH 95/08/0240 ist nicht entschieden (siehe Dateikopf). -/
+def karteVerweigertLitAAm (geb stichtag : Datum) : Bool :=
+  karteVerweigertLitA (Datum.lebensalter geb stichtag)
+
+open AustrianLawLean.Grundlagen in
+/-- Die Obergrenze von § 30 lit a folgt der Konvention: Ist das 14. Lebensjahr nach `Datum.vollendetAmAnfang` vollendet (für gültige Daten mit
+Geburt vor oder am Stichtag), verweigert lit a nicht (ausgewiesen: entfaltet die Definition und die Konvention). -/
+theorem karteVerweigertLitAAm_ab_vierzehn (geb stichtag : Datum) (hg : geb.gueltig = true)
+    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 14 = true) :
+    karteVerweigertLitAAm geb stichtag = false :=
+  karteVerweigertLitA_ab_vierzehn _ ((Datum.lebensalter_charakterisierung geb stichtag 14 hg hle).mp h)
+
+open AustrianLawLean.Grundlagen in
+/-- Ist das 14. Lebensjahr nach `Datum.vollendetAmAnfang` noch nicht vollendet, verweigert lit a (ausgewiesen: entfaltet die Definition und die
+Konvention). -/
+theorem karteVerweigertLitAAm_unter_vierzehn (geb stichtag : Datum) (hg : geb.gueltig = true)
+    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 14 = false) :
+    karteVerweigertLitAAm geb stichtag = true := by
+  have h2 : ¬ 14 ≤ Datum.lebensalter geb stichtag := fun h' =>
+    absurd ((Datum.lebensalter_charakterisierung geb stichtag 14 hg hle).mpr h') (by simp [h])
+  exact karteVerweigertLitA_unter_vierzehn _ (by omega)
+
+open AustrianLawLean.Grundlagen in
+/-- Der Unterschied der Lesarten am Beispiel (14. Geburtstag am 15. Mai 2026): Nach der Konvention (`Datum.vollendetAmAnfang`) verweigert
+lit a an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354) wäre das 14. Lebensjahr an diesem Tag noch
+nicht vollendet, und lit a würde noch verweigern. Das Modell rechnet nur die erste Lesart; die zweite ist nur als Unterschied der beiden
+Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
+theorem karteVerweigertLitAAm_geburtstag :
+    karteVerweigertLitAAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
+    karteVerweigertLitAAm ⟨2012, 5, 16⟩ ⟨2026, 5, 15⟩ = true ∧
+    Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
+    Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
+  decide
 
 end AustrianLawLean.WrFischG

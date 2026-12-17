@@ -1,9 +1,11 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+
 /-!
 # Kärntner Fischereigesetz (K-FG): Jahresfischerkarte und Aufsichtsfischen
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 15. Dezember 2026, § 25 (`LKT40011424`), § 26 (`LKT40016969`), § 27 (`LKT40001754`), § 30 (`LKT40016972`), § 34 (`LKT40001761`); Gesetzesnummer
+Fassung: RIS, geltende Fassung, abgerufen am 17. Dezember 2026, § 25 (`LKT40011424`), § 26 (`LKT40016969`), § 27 (`LKT40001754`), § 30 (`LKT40016972`), § 34 (`LKT40001761`); Gesetzesnummer
 20000023, ‚Gesetz vom 12. Juli 2000, betreffend die Fischerei im Land Kärnten (Kärntner Fischereigesetz-K-FG)‘,
 LGBl Nr 62/2000. Letzte Änderung in der Liste: LGBl Nr 47/2025.
 
@@ -31,24 +33,32 @@ Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2
 
 ## Befunde
 
-* **Unter 10 keine Karte (`kartePruefung_unter_zehn`):** Ein Kind unter 10 Jahren bekommt nach § 27 lit a keine
+* **Unter 10 keine Karte (`kartePruefungLitAB_unter_zehn`):** Ein Kind unter 10 Jahren bekommt nach § 27 lit a keine
   Jahresfischerkarte, auch mit Zustimmung der Eltern. Eine Fischergastkarte darf nach § 30 Abs 1 ebenfalls nur
   weitergegeben werden, wenn kein Verweigerungsgrund nach § 27 lit a oder lit b vorliegt (die Gastkarte ist nicht modelliert).
-* **Zehn bis dreizehn nur mit Zustimmung (`kartePruefung_zehn_bis_13_ohne_zustimmung`, `kartePruefung_zehn_bis_13_mit_zustimmung`):**
+* **Zehn bis dreizehn nur mit Zustimmung (`kartePruefungLitAB_zehn_bis_13_ohne_zustimmung`, `kartePruefungLitAB_zehn_bis_13_mit_zustimmung`):**
   § 27 lit b verweigert nur den Antrag *ohne* Zustimmung; mit Zustimmung greift die Verweigerung nicht. Das Modell
   prüft nur die Altersgrenze und die Zustimmung; die übrigen Voraussetzungen der Ausstellung (§ 26) sind nicht geprüft.
-* **Aufsichtsfischen (`aufsichtsFischenZulaessig`):** Ab 7 Jahren fischt ein Kind mit Aufsicht ohne eigene Karte
-  (§ 25 Abs 2: die Aufsichtsperson muss voll handlungsfähig sein sowie Karte und Erlaubnisschein haben), ab 10 nur mit eigener
-  Karte (§ 25 Abs 2a: die Aufsichtsperson muss nur voll handlungsfähig sein). Unter 7 und ab 14 bildet die Funktion keine
-  dieser Ausnahmen ab und gibt `none` zurück (`aufsichtsFischenZulaessig_unter_sieben`). Dort gilt § 25 Abs 1 (gültige
+* **Aufsichtsfischen (`aufsichtAbs2Abs2aErfuellt`):** Von 7 bis unter 10 fischt ein Kind mit Aufsicht ohne eigene Karte, wenn § 25 Abs 2 erfüllt ist
+  (die Aufsichtsperson muss voll handlungsfähig sein sowie Karte und Erlaubnisschein haben), von 10 bis unter 14 nur mit eigener
+  Karte (§ 25 Abs 2a: die Aufsichtsperson muss nach dem Wortlaut nur voll handlungsfähig sein; das ist eine Lesart des Schweigens,
+  denn Abs 2 verlangt die Karte ausdrücklich). `some true` heißt nur, dass Abs 2 oder 2a (Alter, Erlaubnisschein, Aufsicht, Karte) dem Fischen
+  nicht entgegenstehen; nicht geprüft sind etwa der Erlaubnisschein des Fischereiausübungsberechtigten für das Revier (Abs 1 lit b),
+  Abs 3 (Mitführen) und Schonzeiten. Unter 7 und ab 14 bildet die Funktion keine
+  dieser Ausnahmen ab und gibt `none` zurück (`aufsichtAbs2Abs2aErfuellt_unter_sieben`, `aufsichtAbs2Abs2aErfuellt_ab_vierzehn`). Dort gilt § 25 Abs 1 (gültige
   Jahresfischerkarte oder Fischergastkarte); unter 10 schließen § 27 lit a und § 30 Abs 1 beide Karten aus. Die Begleitung
   von Personen mit Behinderung ohne Karte (§ 25 Abs 2b) ist nicht modelliert; für sie kann `some false` zu streng sein.
 
-**Lesart:** § 25 Abs 2 und 2a und § 27 lit a nennen die Altersgrenzen eindeutig („vollendet“, „noch nicht vollendet“).
-Offen ist nur die Obergrenze von § 27 lit b („bis zum vollendeten 14. Lebensjahr“): Das Modell liest sie wie § 25 Abs 2a als
-`alter < 14` und verweigert ab 14 nach lit b nicht mehr (`kartePruefung_ab_vierzehn`; Beispiel: 13 ohne Zustimmung
-verweigert, 14 ohne Zustimmung nicht). Der Wortlaut lässt offen, ob der Tag der Vollendung (der 14. Geburtstag) noch erfasst
-ist; dann wäre ein Antrag an diesem Tag ohne Zustimmung zu verweigern.
+**Lesart („vollendet“):** Alle Altersgrenzen des Moduls hängen daran, wann ein Lebensjahr „vollendet“ ist: die Untergrenzen von § 25 Abs 2
+und 2a und § 27 lit a („vollendet“, „noch nicht vollendet“) und die Obergrenze von § 27 lit b („bis zum vollendeten 14. Lebensjahr“).
+Das Repo hat dafür eine Konvention (`Grundlagen/Lebensalter.lean`: Das Alter gilt am Geburtstag schon, `Datum.vollendetAmAnfang`;
+eine Höchstgrenze endet am Geburtstag), und die Rechtsprechung ist dazu gespalten: VwGH 95/08/0240 rechnet das Alter als Dauerzustand
+mit Ablauf des Vortags, VwGH 84/03/0354 lässt einen an die Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des Geburtstags
+eintreten (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum K-FG gibt es keine Entscheidung). Das Modell folgt der Konvention: Mit
+`alter` gleich `Datum.lebensalter geb stichtag` (`kartePruefungLitABAm`) verweigert lit b ab dem 14. Geburtstag nicht mehr
+(`kartePruefungLitAB_ab_vierzehn`; 13 ohne Zustimmung verweigert, 14 ohne Zustimmung nicht). Nach der Ablaufregel (`Datum.vollendetNachAblauf`)
+wäre das 14. Lebensjahr am 14. Geburtstag noch nicht vollendet und ein Antrag an diesem Tag ohne Zustimmung zu verweigern;
+`kartePruefungLitABAm_geburtstag` zeigt den Unterschied am Beispiel. Die andere Lesart ist im Modell nicht ausdrückbar.
 
 ## Nicht modelliert
 
@@ -56,7 +66,7 @@ ist; dann wäre ein Antrag an diesem Tag ohne Zustimmung zu verweigern.
   (Verlässlichkeit, fachliche Eignung, Zuständigkeit, Abgabe), § 27 ab lit c, § 30 (Gastkarte) und Schonzeiten (§ 34).
 -/
 
--- Modultabelle: K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefung`, `aufsichtsFischenZulaessig`
+-- Modultabelle: K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt`
 
 namespace AustrianLawLean.KtnFischG
 
@@ -64,56 +74,107 @@ namespace AustrianLawLean.KtnFischG
 inductive KarteAusstellung where
   /-- § 27 lit a oder lit b verweigert die Ausstellung. -/
   | verweigert
-  /-- § 27 lit a und b verweigern nicht; lit c und d und die Voraussetzungen des § 26 sind nicht geprüft. -/
-  | nichtVerweigert
+  /-- § 27 lit a und b verweigern nicht (nicht: die Karte wird ausgestellt); lit c und d und die Voraussetzungen des § 26 sind nicht
+  geprüft. -/
+  | litABVerweigernNicht
   deriving DecidableEq, Repr
 
 /-- § 27 lit a und b: unter 10 Jahren wird die Karte verweigert (lit a); von 10 bis unter 14 wird sie verweigert,
-wenn ohne Zustimmung des gesetzlichen Vertreters beantragt (lit b; Obergrenze als `alter < 14` gelesen, Lesart, siehe
-Dateikopf). Ab 14 verweigern lit a und b nicht (lit c und d sind nicht modelliert).
-`alter` in vollendeten Jahren; `zustimmung` ist eine Tatsache (Pflichtfeld, keine Voreinstellung). -/
-def kartePruefung (alter : Nat) (zustimmung : Bool) : KarteAusstellung :=
+wenn ohne Zustimmung des gesetzlichen Vertreters beantragt (lit b). `alter` in vollendeten Jahren nach der Konvention des Repos
+(`Datum.lebensalter`: gilt am Geburtstag schon); die Obergrenze „bis zum vollendeten 14. Lebensjahr“ ist als `alter < 14` gelesen
+(Lesart, siehe Dateikopf und `kartePruefungLitABAm_geburtstag`). Ab 14 verweigern lit a und b nicht (lit c und d sind nicht modelliert;
+`litABVerweigernNicht` heißt nicht, dass die Karte ausgestellt wird). `zustimmung` ist eine Tatsache (Pflichtfeld, keine
+Voreinstellung). -/
+def kartePruefungLitAB (alter : Nat) (zustimmung : Bool) : KarteAusstellung :=
   if alter < 10 then .verweigert
-  else if alter < 14 then (if zustimmung then .nichtVerweigert else .verweigert)
-  else .nichtVerweigert
+  else if alter < 14 then (if zustimmung then .litABVerweigernNicht else .verweigert)
+  else .litABVerweigernNicht
 
-/-- § 27 lit a: unter 10 Jahren wird die Karte in jedem Fall verweigert. -/
-theorem kartePruefung_unter_zehn (alter : Nat) (zustimmung : Bool) (h : alter < 10) :
-    kartePruefung alter zustimmung = .verweigert := by
-  simp [kartePruefung, h]
+/-- § 27 lit a: unter 10 Jahren wird die Karte in jedem Fall verweigert (ausgewiesen: entfaltet die Definition). -/
+theorem kartePruefungLitAB_unter_zehn (alter : Nat) (zustimmung : Bool) (h : alter < 10) :
+    kartePruefungLitAB alter zustimmung = .verweigert := by
+  simp [kartePruefungLitAB, h]
 
-/-- § 27 lit b: von 10 bis unter 14 wird ohne Zustimmung verweigert. -/
-theorem kartePruefung_zehn_bis_13_ohne_zustimmung (alter : Nat) (h1 : 10 ≤ alter) (h2 : alter < 14) :
-    kartePruefung alter false = .verweigert := by
+/-- § 27 lit b: von 10 bis unter 14 wird ohne Zustimmung verweigert (ausgewiesen: entfaltet die Definition). -/
+theorem kartePruefungLitAB_zehn_bis_13_ohne_zustimmung (alter : Nat) (h1 : 10 ≤ alter) (h2 : alter < 14) :
+    kartePruefungLitAB alter false = .verweigert := by
   have h3 : ¬ alter < 10 := by omega
-  simp [kartePruefung, h3, h2]
+  simp [kartePruefungLitAB, h3, h2]
 
-/-- § 27 lit b: von 10 bis unter 14 greift die Verweigerung mit Zustimmung nicht. -/
-theorem kartePruefung_zehn_bis_13_mit_zustimmung (alter : Nat) (h1 : 10 ≤ alter) (h2 : alter < 14) :
-    kartePruefung alter true = .nichtVerweigert := by
+/-- § 27 lit b: von 10 bis unter 14 greift die Verweigerung mit Zustimmung nicht (ausgewiesen: entfaltet die Definition). -/
+theorem kartePruefungLitAB_zehn_bis_13_mit_zustimmung (alter : Nat) (h1 : 10 ≤ alter) (h2 : alter < 14) :
+    kartePruefungLitAB alter true = .litABVerweigernNicht := by
   have h3 : ¬ alter < 10 := by omega
-  simp [kartePruefung, h3, h2]
+  simp [kartePruefungLitAB, h3, h2]
 
-/-- § 27 lit a und b: ab 14 Jahren verweigern diese beiden litterae nie (lit c und d sind nicht modelliert). -/
-theorem kartePruefung_ab_vierzehn (alter : Nat) (zustimmung : Bool) (h : 14 ≤ alter) :
-    kartePruefung alter zustimmung = .nichtVerweigert := by
+/-- § 27 lit a und b: ab 14 Jahren (Lesart der Obergrenze, siehe Dateikopf) verweigern diese beiden litterae nicht; lit c und d sind nicht
+modelliert (ausgewiesen: entfaltet die Definition). -/
+theorem kartePruefungLitAB_ab_vierzehn (alter : Nat) (zustimmung : Bool) (h : 14 ≤ alter) :
+    kartePruefungLitAB alter zustimmung = .litABVerweigernNicht := by
   have h3 : ¬ alter < 10 := by omega
   have h4 : ¬ alter < 14 := by omega
-  simp [kartePruefung, h3, h4]
+  simp [kartePruefungLitAB, h3, h4]
 
-example : kartePruefung 9 true = .verweigert := by decide
-example : kartePruefung 12 true = .nichtVerweigert := by decide
-example : kartePruefung 12 false = .verweigert := by decide
-example : kartePruefung 15 false = .nichtVerweigert := by decide
-example : kartePruefung 13 false = .verweigert := by decide
-example : kartePruefung 14 false = .nichtVerweigert := by decide
+example : kartePruefungLitAB 9 true = .verweigert := by decide
+example : kartePruefungLitAB 12 true = .litABVerweigernNicht := by decide
+example : kartePruefungLitAB 12 false = .verweigert := by decide
+example : kartePruefungLitAB 15 false = .litABVerweigernNicht := by decide
+example : kartePruefungLitAB 13 false = .verweigert := by decide
+example : kartePruefungLitAB 14 false = .litABVerweigernNicht := by decide
 
-/-- Aufsichtsfischen nach § 25 Abs 2 (7 bis unter 10, ohne eigene Karte) und Abs 2a (10 bis unter 14, mit eigener Karte).
-`erlaubnisschein`, `aufsichtsperson` (Karte und Erlaubnisschein, nur Abs 2), `aufsichtHandlungsfaehig` (voll
-handlungsfähig, Abs 2 und Abs 2a) und `eigeneKarte` (Jahresfischerkarte oder Fischergastkarte) sind Tatsachen ohne
-Voreinstellung. `none` heißt: keine der Ausnahmen nach Abs 2 und 2a betrifft dieses Alter; es gilt Abs 1, den die Funktion nicht
-abbildet. § 25 Abs 2b (Personen mit Behinderung) ist nicht modelliert. -/
-def aufsichtsFischenZulaessig (alter : Nat) (erlaubnisschein aufsichtsperson aufsichtHandlungsfaehig eigeneKarte : Bool) :
+open AustrianLawLean.Grundlagen in
+/-- § 27 lit a und b mit Geburtsdatum und Stichtag: Das Alter ist `Datum.lebensalter` (Konvention des Repos, `Grundlagen/Lebensalter.lean`:
+das Lebensjahr gilt mit dem Anfang des Geburtstags als vollendet). Die Obergrenze „bis zum vollendeten 14. Lebensjahr“ endet damit am
+14. Geburtstag; die Spannung VwGH 84/03/0354 gegen VwGH 95/08/0240 ist nicht entschieden (siehe Dateikopf). -/
+def kartePruefungLitABAm (geb stichtag : Datum) (zustimmung : Bool) : KarteAusstellung :=
+  kartePruefungLitAB (Datum.lebensalter geb stichtag) zustimmung
+
+open AustrianLawLean.Grundlagen in
+/-- Die Obergrenze von § 27 lit b folgt der Konvention: Ist das 14. Lebensjahr nach `Datum.vollendetAmAnfang` vollendet (für gültige Daten mit
+Geburt vor oder am Stichtag), verweigern lit a und b nicht (ausgewiesen: entfaltet die Definition und die Konvention). -/
+theorem kartePruefungLitABAm_ab_vierzehn (geb stichtag : Datum) (zustimmung : Bool) (hg : geb.gueltig = true)
+    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 14 = true) :
+    kartePruefungLitABAm geb stichtag zustimmung = .litABVerweigernNicht := by
+  have h1 := (Datum.lebensalter_charakterisierung geb stichtag 14 hg hle).mp h
+  have h3 : ¬ Datum.lebensalter geb stichtag < 10 := by omega
+  have h4 : ¬ Datum.lebensalter geb stichtag < 14 := by omega
+  simp [kartePruefungLitABAm, kartePruefungLitAB, h3, h4]
+
+open AustrianLawLean.Grundlagen in
+/-- Ist das 10. Lebensjahr nach `Datum.vollendetAmAnfang` vollendet, das 14. aber nicht, verweigert lit b ohne Zustimmung (ausgewiesen: entfaltet
+die Definition und die Konvention). -/
+theorem kartePruefungLitABAm_zehn_bis_13_ohne_zustimmung (geb stichtag : Datum) (hg : geb.gueltig = true)
+    (hle : Datum.le geb stichtag = true) (h10 : Datum.vollendetAmAnfang geb stichtag 10 = true)
+    (h14 : Datum.vollendetAmAnfang geb stichtag 14 = false) :
+    kartePruefungLitABAm geb stichtag false = .verweigert := by
+  have h1 := (Datum.lebensalter_charakterisierung geb stichtag 10 hg hle).mp h10
+  have h2 : ¬ 14 ≤ Datum.lebensalter geb stichtag := fun h =>
+    absurd ((Datum.lebensalter_charakterisierung geb stichtag 14 hg hle).mpr h) (by simp [h14])
+  have h3 : ¬ Datum.lebensalter geb stichtag < 10 := by omega
+  have h4 : Datum.lebensalter geb stichtag < 14 := by omega
+  simp [kartePruefungLitABAm, kartePruefungLitAB, h3, h4]
+
+open AustrianLawLean.Grundlagen in
+/-- Der Unterschied der Lesarten am Beispiel (14. Geburtstag am 15. Mai 2026, Antrag ohne Zustimmung): Nach der Konvention
+(`Datum.vollendetAmAnfang`) verweigern lit a und b an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354)
+wäre das 14. Lebensjahr an diesem Tag noch nicht vollendet, und lit b würde noch verweigern. Das Modell rechnet nur die erste
+Lesart; die zweite ist hier nur als Unterschied der beiden Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
+theorem kartePruefungLitABAm_geburtstag :
+    kartePruefungLitABAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ false = .litABVerweigernNicht ∧
+    kartePruefungLitABAm ⟨2012, 5, 16⟩ ⟨2026, 5, 15⟩ false = .verweigert ∧
+    Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
+    Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
+  decide
+
+/-- Steht § 25 Abs 2 (7 bis unter 10, ohne eigene Karte) oder Abs 2a (10 bis unter 14, mit eigener Karte) dem Fischen nicht entgegen?
+`some true` heißt nur das: Alter, Erlaubnisschein, Aufsicht und Karte stimmen nach Abs 2 bzw. 2a; nicht geprüft sind der Erlaubnisschein
+des Fischereiausübungsberechtigten für das Revier (Abs 1 lit b), Abs 3 (Mitführen) und Schonzeiten. `erlaubnisschein`,
+`aufsichtsperson` (Karte und Erlaubnisschein, nur Abs 2), `aufsichtHandlungsfaehig` (voll handlungsfähig, Abs 2 und Abs 2a) und
+`eigeneKarte` (Jahresfischerkarte oder Fischergastkarte) sind Tatsachen ohne Voreinstellung. **Lesart:** Für die Aufsichtsperson nach
+Abs 2a verlangt der Wortlaut keine Karte (Abs 2 verlangt sie ausdrücklich); das Modell folgt dem Wortlaut und liest das Schweigen
+nicht als Karte. `none` heißt: keine der Ausnahmen nach Abs 2 und 2a betrifft dieses Alter; es gilt Abs 1, den die Funktion nicht
+abbildet. § 25 Abs 2b (Personen mit Behinderung) ist nicht modelliert. `alter` in vollendeten Jahren (Konvention, siehe Dateikopf). -/
+def aufsichtAbs2Abs2aErfuellt (alter : Nat) (erlaubnisschein aufsichtsperson aufsichtHandlungsfaehig eigeneKarte : Bool) :
     Option Bool :=
   if alter < 7 then none
   else if alter < 10 then some (erlaubnisschein && aufsichtsperson && aufsichtHandlungsfaehig)
@@ -121,31 +182,40 @@ def aufsichtsFischenZulaessig (alter : Nat) (erlaubnisschein aufsichtsperson auf
   else none
 
 /-- § 25 Abs 2 bis unter 10: ohne Karte, wenn das Kind einen Erlaubnisschein hat und die Aufsichtsperson voll handlungsfähig
-ist sowie Karte und Erlaubnisschein hat. -/
-theorem aufsichtsFischenZulaessig_sieben_bis_neun (alter : Nat) (e a h k : Bool) (h1 : 7 ≤ alter) (h2 : alter < 10) :
-    aufsichtsFischenZulaessig alter e a h k = some (e && a && h) := by
+ist sowie Karte und Erlaubnisschein hat (ausgewiesen: entfaltet die Definition). -/
+theorem aufsichtAbs2Abs2aErfuellt_sieben_bis_neun (alter : Nat) (e a h k : Bool) (h1 : 7 ≤ alter) (h2 : alter < 10) :
+    aufsichtAbs2Abs2aErfuellt alter e a h k = some (e && a && h) := by
   have h3 : ¬ alter < 7 := by omega
-  simp [aufsichtsFischenZulaessig, h3, h2]
+  simp [aufsichtAbs2Abs2aErfuellt, h3, h2]
 
-/-- § 25 Abs 2a von 10 bis unter 14: eigene Karte, Erlaubnisschein und voll handlungsfähige Aufsicht. -/
-theorem aufsichtsFischenZulaessig_zehn_bis_13 (alter : Nat) (e a ha k : Bool) (h1 : 10 ≤ alter) (h2 : alter < 14) :
-    aufsichtsFischenZulaessig alter e a ha k = some (k && e && ha) := by
+/-- § 25 Abs 2a von 10 bis unter 14: eigene Karte, Erlaubnisschein und voll handlungsfähige Aufsicht (ausgewiesen: entfaltet die
+Definition). -/
+theorem aufsichtAbs2Abs2aErfuellt_zehn_bis_13 (alter : Nat) (e a ha k : Bool) (h1 : 10 ≤ alter) (h2 : alter < 14) :
+    aufsichtAbs2Abs2aErfuellt alter e a ha k = some (k && e && ha) := by
   have h3 : ¬ alter < 7 := by omega
   have h4 : ¬ alter < 10 := by omega
-  simp [aufsichtsFischenZulaessig, h3, h4, h2]
+  simp [aufsichtAbs2Abs2aErfuellt, h3, h4, h2]
 
-/-- Unter 7 greift weder Abs 2 noch Abs 2a; die Funktion gibt `none` zurück (es gilt Abs 1). -/
-theorem aufsichtsFischenZulaessig_unter_sieben (alter : Nat) (e a ha k : Bool) (h : alter < 7) :
-    aufsichtsFischenZulaessig alter e a ha k = none := by
-  simp [aufsichtsFischenZulaessig, h]
+/-- Unter 7 greift weder Abs 2 noch Abs 2a; die Funktion gibt `none` zurück (es gilt Abs 1; ausgewiesen: entfaltet die Definition). -/
+theorem aufsichtAbs2Abs2aErfuellt_unter_sieben (alter : Nat) (e a ha k : Bool) (h : alter < 7) :
+    aufsichtAbs2Abs2aErfuellt alter e a ha k = none := by
+  simp [aufsichtAbs2Abs2aErfuellt, h]
 
-example : aufsichtsFischenZulaessig 8 true true true false = some true := by decide
-example : aufsichtsFischenZulaessig 8 false true true false = some false := by decide
-example : aufsichtsFischenZulaessig 8 true true false false = some false := by decide
-example : aufsichtsFischenZulaessig 12 true true true false = some false := by decide
-example : aufsichtsFischenZulaessig 12 true true true true = some true := by decide
-example : aufsichtsFischenZulaessig 5 true true true true = none := by decide
-example : aufsichtsFischenZulaessig 14 true true true true = none := by decide
-example : aufsichtsFischenZulaessig 13 true true true true = some true := by decide
+/-- Ab 14 greift weder Abs 2 noch Abs 2a; die Funktion gibt `none` zurück (es gilt Abs 1; ausgewiesen: entfaltet die Definition). -/
+theorem aufsichtAbs2Abs2aErfuellt_ab_vierzehn (alter : Nat) (e a ha k : Bool) (h : 14 ≤ alter) :
+    aufsichtAbs2Abs2aErfuellt alter e a ha k = none := by
+  have h3 : ¬ alter < 7 := by omega
+  have h4 : ¬ alter < 10 := by omega
+  have h5 : ¬ alter < 14 := by omega
+  simp [aufsichtAbs2Abs2aErfuellt, h3, h4, h5]
+
+example : aufsichtAbs2Abs2aErfuellt 8 true true true false = some true := by decide
+example : aufsichtAbs2Abs2aErfuellt 8 false true true false = some false := by decide
+example : aufsichtAbs2Abs2aErfuellt 8 true true false false = some false := by decide
+example : aufsichtAbs2Abs2aErfuellt 12 true true true false = some false := by decide
+example : aufsichtAbs2Abs2aErfuellt 12 true true true true = some true := by decide
+example : aufsichtAbs2Abs2aErfuellt 5 true true true true = none := by decide
+example : aufsichtAbs2Abs2aErfuellt 14 true true true true = none := by decide
+example : aufsichtAbs2Abs2aErfuellt 13 true true true true = some true := by decide
 
 end AustrianLawLean.KtnFischG
