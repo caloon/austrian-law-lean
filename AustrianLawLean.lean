@@ -2595,6 +2595,7 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammVerweiseDaten
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.ZPO.ErneuerungUrkunden317
 import AustrianLawLean.ZPO.EuropaeischesMahnverfahren252
 import AustrianLawLean.ZPO.Feiertagsruhe221
 import AustrianLawLean.ZPO.FristenFestsetzung
@@ -2621,6 +2622,7 @@ import AustrianLawLean.ZPO.Prozessvertretung
 import AustrianLawLean.ZPO.Prozessvollmacht
 import AustrianLawLean.ZPO.PsychosozialeProzessbegleitung
 import AustrianLawLean.ZPO.RuhenVerfahren168
+import AustrianLawLean.ZPO.Sachverstaendige351
 import AustrianLawLean.ZPO.SchriftsatzBeleidigung
 import AustrianLawLean.ZPO.SchriftsatzInhalt
 import AustrianLawLean.ZPO.SchriftsatzVerbesserung
@@ -2651,6 +2653,11 @@ import AustrianLawLean.ZPO.VerhandlungsSchluss193
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.VorbereitendeTagsatzung257
 import AustrianLawLean.ZPO.Wiedereroeffnung194
+import AustrianLawLean.ZPO.ZeugenAusbleiben333
+import AustrianLawLean.ZPO.ZeugenLadung327
+import AustrianLawLean.ZPO.ZeugenRechtsmittel345
+import AustrianLawLean.ZPO.ZeugenVernehmung339
+import AustrianLawLean.ZPO.ZeugnisVerweigerung320
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Zustellungsbevollmaechtigter
 import AustrianLawLean.ZPO.ZustellungZivilprozess
