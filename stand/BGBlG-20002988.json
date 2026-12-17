@@ -31,6 +31,7 @@
       "dateien": [
         "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean",
         "AustrianLawLean/Gruppen/Notarstellen.lean",
+        "AustrianLawLean/Gruppen/SectionControl.lean",
         "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
       ],
       "notiz": "Abs 1: Inkrafttreten verbindlicher Verlautbarungen mit Ablauf des Tages der Freigabe zur Abfrage"

@@ -211,7 +211,7 @@ const gruppen = defineCollection({
     dokumente_modell: z.number().int().nonnegative(),  // Dokumente im Modell, gezählt wie auf der Umfangskarte (stand/ und Instanzen)
     formal: z.boolean(), datei: z.string().nullable(),  // formal erfasst (Schema und Instanzen in Lean): die Datei mit den Instanzen
     kreise: z.array(z.string()), rechtsgrundlagen: z.array(z.object({ titel: z.string(), href: z.url() })),
-    art: z.enum(['notare', 'gemeinden', 'strassen']).nullable(),
+    art: z.enum(['notare', 'gemeinden', 'strassen', 'section-control']).nullable(),
     spalte_art: z.string().nullable(),  // Kopf der Spalte „art“ in der Tabelle (z. B. „Art“, „Straße“)
     grafik: grafik.nullable(),  // Raster, Leiste oder Balken aus den Titeln (tools/gesetzesgruppen.py, `grafik`)
     zeilen: z.array(z.object({

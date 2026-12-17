@@ -1331,6 +1331,188 @@ class TestVfghErzeugung(unittest.TestCase):
         self.assertIn("nicht im Zwischenspeicher", err.getvalue())
 
 
+# --- Section Control-Messstreckenverordnungen (RIS, CC BY 4.0, abgerufen am 17. 12. 2026) -----------------------------------
+
+SC_KT_KLAGENFURT = "Section Control-Messstreckenverordnung Nordumfahrung Klagenfurt 2018"
+SC_KOPF_KLAGENFURT = (SC_KT_KLAGENFURT + " BGBl. II Nr. 28/2018 V § 0 24.02.2018 90/01 Straßenverkehrsrecht Verordnung des Bundesministers für Verkehr, Innovation und Technologie "
+                      "über eine abschnittsbezogene Geschwindigkeitsüberwachung im Bereich Nordumfahrung Klagenfurt 2018 (" + SC_KT_KLAGENFURT + ") StF: BGBl. II Nr. 28/2018 "
+                      "Aufgrund § 98a Abs. 1 StVO 1960 wird verordnet: 23.02.2018 20010150 NOR40200435")
+SC_P1_KLAGENFURT = (SC_KT_KLAGENFURT + " BGBl. II Nr. 28/2018 V § 1 24.02.2018 90/01 Straßenverkehrsrecht § 1. Als Wegstrecken, auf denen die Einhaltung der erlaubten Höchstgeschwindigkeit "
+                    "mit einer bildverarbeitenden technischen Einrichtung, mit der die durchschnittliche Fahrgeschwindigkeit eines Fahrzeugs auf dieser Wegstrecke gemessen wird, zu überwachen ist "
+                    "(Messstrecken), werden folgende Abschnitte der A 2 Süd Autobahn festgelegt: 1. auf der Richtungsfahrbahn Wien in Fahrtrichtung Italien der Abschnitt von km 321,34 bis km 327,55 "
+                    "und 2. auf der Richtungsfahrbahn Wien in Fahrtrichtung Wien der Abschnitt von km 327,57 bis km 321,55. 23.02.2018 20010150 NOR40200432")
+SC_P2_KLAGENFURT = (SC_KT_KLAGENFURT + " BGBl. II Nr. 28/2018 V § 2 24.02.2018 90/01 Straßenverkehrsrecht § 2. Der Beginn und das Ende der überwachten Messstrecken sind anzukündigen. "
+                    "23.02.2018 20010150 NOR40200433")
+SC_P3_KLAGENFURT = (SC_KT_KLAGENFURT + " BGBl. II Nr. 28/2018 V § 3 24.02.2018 90/01 Straßenverkehrsrecht § 3. Die Verordnung des Bundesministers für Verkehr, Innovation und Technologie über eine "
+                    "ab-schnittsbezogene Geschwindigkeitsüberwachung im Bereich Nordumfahrung Klagenfurt (Section Control-Messstreckenverordnung Nordumfahrung Klagenfurt 2017-2018) vom 22. September 2017, "
+                    "BGBl. II Nr. 260/2017, wird aufgehoben. 23.02.2018 20010150 NOR40200434")
+SC_KT_WECHSEL = "Section Control-Messstreckenverordnung Wechselabschnitt 2015"
+SC_KOPF_WECHSEL = (SC_KT_WECHSEL + " BGBl. II Nr. 307/2015 16.10.2015 Verordnung des Bundesministers für Verkehr, Innovation und Technologie über die Verwendung eines automatischen "
+                   "Geschwindigkeitsmesssystems auf einem Abschnitt der A 2 Süd Autobahn (" + SC_KT_WECHSEL + ") StF: BGBl. II Nr. 307/2015 Aufgrund § 100 Abs. 5b StVO 1960 wird verordnet:")
+SC_P1_WECHSEL = (SC_KT_WECHSEL + " BGBl. II Nr. 307/2015 § 1 16.10.2015 § 1. Als Wegstrecke, auf der die Einhaltung der erlaubten Höchstgeschwindigkeit mit einem automatischen "
+                 "Geschwindigkeitsmesssystem, mit dem die durchschnittliche Fahrgeschwindigkeit eines Fahrzeugs auf dieser Wegstrecke gemessen wird, zu überwachen ist (Messstrecke), wird der "
+                 "Abschnitt von km 73,05 bis km 67,09 der Richtungsfahrbahn Wien der A 2 Süd Autobahn festgelegt.")
+SC_P2_WECHSEL = (SC_KT_WECHSEL + " BGBl. II Nr. 307/2015 § 2 16.10.2015 § 2. Der Beginn und das Ende der Messstrecke sowie der Datenerhebung sind anzuzeigen.")
+SC_P3_WECHSEL = (SC_KT_WECHSEL + " BGBl. II Nr. 307/2015 § 3 16.10.2015 § 3. (1) Diese Verordnung tritt mit 16. Oktober 2015 in Kraft. (2) Die Verordnung des Bundesministers für Verkehr, "
+                 "Innovation und Technologie über die Verwendung eines automatischen Geschwindigkeitsmesssystems auf einem Abschnitt der A 2 Süd Autobahn (Section Control-Messstreckenverordnung "
+                 "Wechselabschnitt), BGBl. II Nr. 169/2007, in der Fassung der Verordnung des Bundesministers für Verkehr, Innovation und Technologie, mit der die Section Control-Messstreckenverordnung "
+                 "Wechselabschnitt geändert wird (Section Control-Messstreckenverordnung Wechselabschnitt 2008), BGBl. II Nr. 429/2008, tritt mit Ablauf des 15. Oktober 2015 außer Kraft.")
+SC_KT_HUMMELHOF = "Section Control-Messstreckenverordnung Hummelhof 2014"
+SC_P1_HUMMELHOF = (SC_KT_HUMMELHOF + " BGBl. II Nr. 287/2014 § 1 14.11.2014 § 1. Als Wegstrecken, auf denen die Einhaltung der erlaubten Höchstgeschwindigkeit mit einer bildgebenden technischen "
+                   "Einrichtung, mit der die durchschnittliche Fahrgeschwindigkeit eines Fahrzeugs auf dieser Wegstrecke gemessen wird, zu überwachen ist (Messstrecken), werden folgende Abschnitte der "
+                   "Richtungsfahrbahn A 1 West Autobahn der A 7 Mühlkreis Autobahn festgelegt: 1. die Strecke von a) km 7 der Richtungsfahrbahn, b) von km 0,23 der Rampe 5 der Anschlussstelle "
+                   "Wienerstraße jeweils bis km 4,5 der Richtungsfahrbahn.")
+SC_P1_LUDESCH = ("§ 1. Als Wegstrecken (Messstrecken) werden folgende Abschnitte der A 21 Wiener Außenring Autobahn festgelegt: 1. auf der Richtungsfahrbahn Knoten Vösendorf der Abschnitt "
+                 "zwischen km 5,70 und km 14,27 und 2. auf der Richtungsfahrbahn Knoten Steinhäusl der Abschnitt zwischen km 14,17 und km 5,85.")
+
+
+class TestSectionControl(unittest.TestCase):
+    def quelle(self) -> FakeQuelle:
+        docs = {"20010150": [fake_doc("NOR40200435", "§ 0", "BGBl. II Nr. 28/2018", "2018-02-24", SC_KT_KLAGENFURT,
+                                      "Verordnung des Bundesministers für Verkehr, Innovation und Technologie über eine abschnittsbezogene Geschwindigkeitsüberwachung im Bereich Nordumfahrung Klagenfurt 2018 (" + SC_KT_KLAGENFURT + ")", "20010150"),
+                             fake_doc("NOR40200432", "§ 1", "BGBl. II Nr. 28/2018", "2018-02-24", SC_KT_KLAGENFURT, "", "20010150"),
+                             fake_doc("NOR40200433", "§ 2", "BGBl. II Nr. 28/2018", "2018-02-24", SC_KT_KLAGENFURT, "", "20010150"),
+                             fake_doc("NOR40200434", "§ 3", "BGBl. II Nr. 28/2018", "2018-02-24", SC_KT_KLAGENFURT, "", "20010150")],
+                "20009312": [fake_doc("NOR40175341", "§ 0", "BGBl. II Nr. 307/2015", "2015-10-16", SC_KT_WECHSEL,
+                                      "Verordnung des Bundesministers für Verkehr, Innovation und Technologie über die Verwendung eines automatischen Geschwindigkeitsmesssystems auf einem Abschnitt der A 2 Süd Autobahn (" + SC_KT_WECHSEL + ")", "20009312"),
+                             fake_doc("NOR40175338", "§ 1", "BGBl. II Nr. 307/2015", "2015-10-16", SC_KT_WECHSEL, "", "20009312"),
+                             fake_doc("NOR40175339", "§ 2", "BGBl. II Nr. 307/2015", "2015-10-16", SC_KT_WECHSEL, "", "20009312"),
+                             fake_doc("NOR40175340", "§ 3", "BGBl. II Nr. 307/2015", "2015-10-16", SC_KT_WECHSEL, "", "20009312")],
+                "20008982": [fake_doc("NOR40165633", "§ 0", "BGBl. II Nr. 287/2014", "2014-11-14", SC_KT_HUMMELHOF,
+                                      "Verordnung über eine abschnittsbezogene Geschwindigkeitsüberwachung 2014 im Bereich des Knotens Linz-Hummelhof der A 7 Mühlkreis Autobahn (" + SC_KT_HUMMELHOF + ")", "20008982"),
+                             fake_doc("NOR40165630", "§ 1", "BGBl. II Nr. 287/2014", "2014-11-14", SC_KT_HUMMELHOF, "", "20008982")]}
+        texte = {"NOR40200435": SC_KOPF_KLAGENFURT, "NOR40200432": SC_P1_KLAGENFURT, "NOR40200433": SC_P2_KLAGENFURT, "NOR40200434": SC_P3_KLAGENFURT,
+                 "NOR40175341": SC_KOPF_WECHSEL, "NOR40175338": SC_P1_WECHSEL, "NOR40175339": SC_P2_WECHSEL, "NOR40175340": SC_P3_WECHSEL,
+                 "NOR40165633": SC_KT_HUMMELHOF + " BGBl. II Nr. 287/2014 14.11.2014 Verordnung ... Aufgrund § 98a Abs. 1 StVO 1960 wird verordnet:", "NOR40165630": SC_P1_HUMMELHOF}
+        return FakeQuelle(docs, texte, bgbl={("28", 2018): {"Ausgabedatum": "2018-02-23"}, ("307", 2015): {"Ausgabedatum": "2015-10-14"},
+                                              ("287", 2014): {"Ausgabedatum": "2014-11-13"}})
+
+    def test_meter_und_laenge(self) -> None:
+        self.assertEqual([gf.sc_meter(x) for x in ("73,05", "7", "0,5", "0,23", "321,34")], [73050, 7000, 500, 230, 321340])
+        self.assertEqual(gf.sc_laenge("auf einer Länge von 4,5 km"), 4500)
+        self.assertEqual(gf.sc_laenge("mit einer Länge von 800 m"), 800)
+        self.assertIsNone(gf.sc_laenge(SC_P1_KLAGENFURT))          # keine der 44 Verordnungen nennt eine Länge
+
+    def test_titel_strasse(self) -> None:
+        self.assertEqual(gf.sc_titel_strasse("Section Control-Messstreckenverordnung A 9 Schartnerkogeltunnel 2023"), ("A", 9))
+        self.assertEqual(gf.sc_titel_strasse("Section Control-Messstreckenverordnung S33 Knoten St. Pölten – St. Pölten Nord"), ("S", 33))
+        self.assertIsNone(gf.sc_titel_strasse(SC_KT_WECHSEL))
+
+    def test_strassen_nur_die_der_strecke(self) -> None:
+        self.assertEqual(gf.sc_strassen(SC_P1_KLAGENFURT), [("A", 2)])
+        self.assertEqual(gf.sc_strassen(SC_P1_HUMMELHOF), [("A", 7)])             # „Richtungsfahrbahn A 1 West Autobahn“ ist der Name einer Richtung
+        self.assertIsNone(gf.sc_strassen("§ 1. Die Strecke ist festgelegt."))
+
+    def test_abschnitte_mit_fahrtrichtung(self) -> None:
+        self.assertEqual(gf.sc_abschnitte(SC_P1_KLAGENFURT), [gf.ScAbschnitt("Wien", False, "Italien", 321340, 327550, None),
+                                                             gf.ScAbschnitt("Wien", False, "Wien", 327570, 321550, None)])
+
+    def test_abschnitte_richtungsfahrbahn_mit_knotennamen(self) -> None:
+        self.assertEqual(gf.sc_abschnitte(SC_P1_LUDESCH), [gf.ScAbschnitt("Knoten Vösendorf", False, None, 5700, 14270, None),
+                                                          gf.ScAbschnitt("Knoten Steinhäusl", False, None, 14170, 5850, None)])
+
+    def test_abschnitte_ein_abschnitt_nach_der_richtungsfahrbahn(self) -> None:
+        self.assertEqual(gf.sc_abschnitte(SC_P1_WECHSEL), [gf.ScAbschnitt("Wien", False, None, 73050, 67090, None)])
+
+    def test_abschnitte_mit_rampen_nicht_geraten(self) -> None:
+        self.assertIsNone(gf.sc_abschnitte(SC_P1_HUMMELHOF))
+        self.assertIsNone(gf.sc_abschnitte("§ 1. ... festgelegt: 1. die Strecke von km 1,0 bzw. km 2,0 bis km 3,0."))
+        self.assertIsNone(gf.sc_abschnitte("§ 1. ... 2. für die Fahrtrichtung Krems der Abschnitt der Richtungsfahrbahn Krems zwischen k 2,745 und km 6,725."))
+
+    def test_abschnitte_eine_kilometerangabe_ohne_paar_ist_nicht_gelesen(self) -> None:
+        self.assertIsNone(gf.sc_abschnitte("§ 1. Messstrecke ist der Abschnitt von km 5,0 der A 2 Süd Autobahn."))
+
+    def test_ingress(self) -> None:
+        self.assertEqual(gf.sc_grundlage(SC_KOPF_KLAGENFURT), gf.ScGrundlage("98a", "1", None, None))
+        self.assertEqual(gf.sc_grundlage(SC_KOPF_WECHSEL), gf.ScGrundlage("100", "5b", None, None))
+        self.assertEqual(gf.sc_grundlage("Aufgrund § 98a Abs. 1 StVO 1960, BGBl. Nr. 159/1960, zuletzt geändert durch BGBl. I Nr. 52/2024, wird verordnet:"),
+                         gf.ScGrundlage("98a", "1", ("", 159, 1960), ("I", 52, 2024)))
+        self.assertEqual(gf.sc_grundlage("Aufgrund § 98a Abs. 1 StVO 1960, BGBl. Nr. 159/1969, zuletzt geändert durch BGBl. I Nr. 52/2024, wird verordnet:").stvo, ("", 159, 1969))
+        self.assertIsNone(gf.sc_grundlage("Verordnung über etwas ganz anderes"))
+
+    def test_einrichtung_und_ankuendigung(self) -> None:
+        self.assertEqual(gf.sc_einrichtung(SC_P1_KLAGENFURT), "bildverarbeitend")
+        self.assertEqual(gf.sc_einrichtung(SC_P1_HUMMELHOF), "bildgebend")
+        self.assertEqual(gf.sc_einrichtung(SC_P1_WECHSEL), "messsystem")
+        self.assertIsNone(gf.sc_einrichtung("§ 1. Messstrecke."))
+        self.assertEqual(gf.sc_ankuendigung(["§ 1. x", "§ 2. Der Beginn und das Ende der überwachten Messstrecken sind anzukündigen."]), "ankuendigen")
+        self.assertEqual(gf.sc_ankuendigung(["§ 2. Der Beginn und das Ende der Messstrecke sowie der Datenerhebung sind anzuzeigen."]), "anzeigen")
+        self.assertIsNone(gf.sc_ankuendigung(["§ 2. Etwas anderes."]))
+
+    def test_inkraft_text_und_aufhebungen(self) -> None:
+        t = ("§ 3. Diese Verordnung tritt mit 24.8.2017 in Kraft; die Verordnung des Bundesministers für Verkehr, Innovation und Technologie vom 12. Dezember 2016, "
+             "BGBl. II Nr. 380/2016, tritt mit Ablauf des 23.8.2017 außer Kraft.")
+        self.assertEqual(gf.sc_inkraft_text([t]), "2017-08-24")
+        self.assertEqual(gf.sc_aufhebungen([t]), [gf.ScAufhebung(("II", 380, 2016), "2017-08-23")])
+        self.assertEqual(gf.sc_inkraft_text(["§ 3. (1) Diese Verordnung tritt mit 16. Oktober 2015 in Kraft. (2) x"]), "2015-10-16")
+        self.assertIsNone(gf.sc_inkraft_text(["§ 3. Die Verordnung wird aufgehoben."]))
+        self.assertEqual(gf.sc_aufhebungen(["§ 3. Die Verordnung (Section Control-Messstreckenverordnung Nordumfahrung Klagenfurt 2017-2018) vom 22. September 2017, BGBl. II Nr. 260/2017, wird aufgehoben."]),
+                         [gf.ScAufhebung(("II", 260, 2017), None)])
+
+    def test_aufhebung_nennt_die_fassung_nicht_als_eigene(self) -> None:
+        self.assertEqual(gf.sc_aufhebungen([self.quelle().text("NOR40175340")]), [gf.ScAufhebung(("II", 169, 2007), "2015-10-15")])
+
+    def test_orte_aus_titel_und_text(self) -> None:
+        self.assertEqual(gf.sc_orte("Section Control-Messstreckenverordnung Haag – Ried", "Verordnung über eine abschnittsbezogene Geschwindigkeitsüberwachung auf dem Abschnitt Haag am Hausruck – Ried im Innkreis auf der A 8 Innkreisautobahn (Section Control-Messstreckenverordnung Haag – Ried)", ""),
+                         [("Haag am Hausruck", "ort", "titel"), ("Ried im Innkreis", "ort", "titel")])
+        self.assertEqual(gf.sc_orte("Section Control-Messstreckenverordnung A 9 Tunnelkette Inzersdorf – Schön 2024", "x", ""),
+                         [("Tunnelkette Inzersdorf", "bauwerk", "titel"), ("Schön", "ort", "titel")])
+        self.assertEqual(gf.sc_orte("Section Control-Messstreckenverordnung Hummelhof 2014", "Verordnung im Bereich des Knotens Linz-Hummelhof der A 7 Mühlkreis Autobahn (X)", "§ 1. ... der Anschlussstelle Wienerstraße, ... sowie der Anschlussstelle Linz Zentrum sowie"),
+                         [("Hummelhof", "ort", "titel"), ("Linz", "knoten", "titel"), ("Wienerstraße", "anschlussstelle", "text"), ("Linz Zentrum", "anschlussstelle", "text")])
+        self.assertEqual(gf.sc_orte("Section Control-Messstreckenverordnung II Generalerneuerung 2016 A 4", "x", ""), [])
+
+    def test_richtungsnamen_sind_keine_orte(self) -> None:
+        self.assertEqual(gf.sc_orte("Section Control-Messstreckenverordnung A 21 Hochstraß-Alland 2025", "x", SC_P1_LUDESCH), [("Hochstraß", "ort", "titel"), ("Alland", "ort", "titel")])
+
+    def test_instanz_klagenfurt(self) -> None:
+        offen: list[str] = []
+        v = gf.sc(self.quelle(), gf.Eintrag("20010150", SC_KT_KLAGENFURT), offen)
+        self.assertEqual((v.nr, v.jahr, v.ausgabe, v.inkraft, v.inkraft_text), (28, 2018, "2018-02-23", "2018-02-24", None))          # Ausgabetag aus dem BGBl, nicht das Inkrafttreten
+        self.assertEqual((v.grundlage, v.einrichtung, v.ankuendigung, v.strassen, v.titel_strasse), (gf.ScGrundlage("98a", "1", None, None), "bildverarbeitend", "ankuendigen", [("A", 2)], None))
+        self.assertEqual([(a.fahrbahn, a.fahrtrichtung, a.beginn, a.ende) for a in v.abschnitte], [("Wien", "Italien", 321340, 327550), ("Wien", "Wien", 327570, 321550)])
+        self.assertEqual(v.ersetzt, [gf.ScAufhebung(("II", 260, 2017), None)])
+        self.assertEqual(v.nors, ["NOR40200432", "NOR40200433", "NOR40200434"])
+        self.assertEqual(offen, [])
+
+    def test_instanz_wechselabschnitt_mit_anderer_ermaechtigung(self) -> None:
+        offen: list[str] = []
+        v = gf.sc(self.quelle(), gf.Eintrag("20009312", SC_KT_WECHSEL), offen)
+        self.assertEqual((v.grundlage.paragraph, v.grundlage.absatz, v.einrichtung, v.ankuendigung), ("100", "5b", "messsystem", "anzeigen"))
+        self.assertEqual((v.ausgabe, v.inkraft, v.inkraft_text), ("2015-10-14", "2015-10-16", "2015-10-16"))      # Inkrafttreten nach dem eigenen Text, nicht der Folgetag der Ausgabe
+        self.assertEqual(v.ersetzt, [gf.ScAufhebung(("II", 169, 2007), "2015-10-15")])
+        self.assertEqual(offen, [])
+
+    def test_instanz_mit_rampen_ist_teilweise_erfasst(self) -> None:
+        offen: list[str] = []
+        v = gf.sc(self.quelle(), gf.Eintrag("20008982", SC_KT_HUMMELHOF), offen)
+        self.assertIsNone(v.abschnitte)
+        self.assertEqual(v.strassen, [("A", 7)])
+        self.assertTrue(any("Abschnitte nicht sicher gelesen" in o for o in offen))
+
+    def test_ausgabe_fehlt_ist_offen_nicht_geraten(self) -> None:
+        q = self.quelle()
+        q._bgbl = {}
+        offen: list[str] = []
+        v = gf.sc(q, gf.Eintrag("20010150", SC_KT_KLAGENFURT), offen)
+        self.assertIsNone(v.ausgabe)
+        self.assertTrue(any("Tag der Ausgabe nicht im RIS" in o for o in offen))
+
+    def test_lean_ausgabe(self) -> None:
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20010150", SC_KT_KLAGENFURT)]):
+            text = gf.section_control_lean(self.quelle(), [])
+        self.assertIn("def daten : List Verordnung := [", text)
+        self.assertIn('gesetzesnummer := "20010150", nor := "NOR40200435", bestimmungen := ["NOR40200432", "NOR40200433", "NOR40200434"]', text)
+        self.assertIn("ausgabe := some ⟨2018, 2, 23⟩, inkraft := ⟨2018, 2, 24⟩, inkraftText := none", text)
+        self.assertIn('grundlage := some ⟨"98a", "1", none, none⟩', text)
+        self.assertIn("einrichtung := some .bildverarbeitend, ankuendigung := some .ankuendigen", text)
+        self.assertIn('abschnitte := some [⟨some "Wien", false, some "Italien", 321340, 327550, none⟩, ⟨some "Wien", false, some "Wien", 327570, 321550, none⟩]', text)
+        self.assertIn("ersetzt := [⟨⟨BglTeil.ii, 260, 2017⟩, none⟩]", text)
+        self.assertNotIn("rechtsstand", text)            # die Daten hängen nicht von `stand/` ab
+
+    def test_registriert(self) -> None:
+        self.assertEqual(gf.GRUPPEN["section-control"][0], "AustrianLawLean/Gruppen/SectionControlDaten.lean")
+
+
 class TestSpeicher(unittest.TestCase):
     def test_fehlendes_dokument_ohne_holen(self) -> None:
         with self.assertRaises(gf.NichtImSpeicher):

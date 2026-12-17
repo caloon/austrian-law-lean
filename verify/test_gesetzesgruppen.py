@@ -415,12 +415,53 @@ class Grafiken(unittest.TestCase):
         t = d["grafik"]["tafeln"][0]
         self.assertEqual(sum(e["n"] for e in t["eintraege"]) + len(t["ohne"]), d["n"])
 
-    def test_section_control_keine_karte(self) -> None:
+    def test_section_control_karte_aus_den_instanzen(self) -> None:
         d = self.daten["section-control"]
-        self.assertIsNone(d["karte"])
+        self.assertEqual((d["art"], d["spalte_art"], d["formal"]), ("section-control", "Straße", True))
         t = d["grafik"]["tafeln"][0]
         self.assertEqual(sum(e["n"] for e in t["eintraege"]), sum(1 for z in d["zeilen"] if gg.strassen_im_titel(z["titel"])))
         self.assertEqual(len(t["ohne"]), sum(1 for z in d["zeilen"] if not gg.strassen_im_titel(z["titel"])))
+        k = d["karte"]
+        for land in k["laender"]:
+            soll = sum(1 for z in d["zeilen"] if any(o["land"] == land["name"] for o in z["orte"]))
+            self.assertEqual(land["n"], soll, land["name"])
+        keys = {n["zeile"] for n in d["nicht_zugeordnet"]}
+        for i, z in enumerate(d["zeilen"]):
+            for o in z["orte"]:
+                self.assertEqual(o["land"] is None, o["gemeinde"] is None)
+                if o["land"] is None:
+                    self.assertIn(i, keys, "was sich nicht zuordnen lässt, steht unter „nicht zugeordnet“")
+        grund = {(d["zeilen"][n["zeile"]]["titel"], n["ort"]): n["grund"] for n in d["nicht_zugeordnet"]}
+        self.assertTrue(any(g.startswith("Bauwerk") for g in grund.values()), "Tunnel und Brücken sind keine Gemeinden")
+        self.assertTrue(any(g.startswith("Name mehrdeutig") for g in grund.values()), "Gmünd, Bruck, Heiligenkreuz: nicht geraten")
+        # Gmünd gibt es in Niederösterreich und in Kärnten: nie der erste Treffer
+        self.assertFalse(any(o["name"] == "Gmünd" and o["gemeinde"] for z in d["zeilen"] for o in z["orte"]))
+        # die Orte stehen in den Instanzen, nicht im Titel allein: Haag am Hausruck und Ried im Innkreis
+        haag = [z for z in d["zeilen"] if z["titel"].endswith("Haag – Ried")][0]
+        self.assertEqual([(o["gemeinde"], o["land"]) for o in haag["orte"]], [("Haag am Hausruck", "Oberösterreich"), ("Ried im Innkreis", "Oberösterreich")])
+        self.assertEqual(haag["art"], "A 8")
+
+    def test_section_control_instanzen_lesen(self) -> None:
+        import tempfile
+        text = ('def daten : List Verordnung := [\n'
+                '  { titel := "T", bgbl := ⟨BglTeil.ii, 1, 2020⟩,\n    gesetzesnummer := "20000001", nor := "NOR1", bestimmungen := ["NOR2"],\n'
+                '    ausgabe := none, inkraft := ⟨2020, 1, 2⟩, inkraftText := none,\n    grundlage := none,\n'
+                '    einrichtung := none, ankuendigung := none,\n    titelStrasse := some ⟨.autobahn, 9⟩, strassen := some [⟨.autobahn, 9⟩, ⟨.schnellstrasse, 3⟩],\n'
+                '    abschnitte := none,\n    ersetzt := [],\n'
+                '    orte := [⟨"Haag am Hausruck", .ort, .titel⟩, ⟨"Tunnel Selzthal", .bauwerk, .titel⟩, ⟨"Linz Zentrum", .anschlussstelle, .text⟩],\n'
+                '    geaendertDurch := none },\n'
+                '  { titel := "U", bgbl := ⟨BglTeil.ii, 2, 2020⟩,\n    gesetzesnummer := "20000002", nor := "NOR3", bestimmungen := [],\n'
+                '    ausgabe := none, inkraft := ⟨2020, 1, 2⟩, inkraftText := none,\n    grundlage := none,\n'
+                '    einrichtung := none, ankuendigung := none,\n    titelStrasse := none, strassen := none,\n'
+                '    abschnitte := none,\n    ersetzt := [],\n    orte := [],\n    geaendertDurch := none }\n]\n')
+        with tempfile.TemporaryDirectory() as t:
+            pfad = Path(t) / "D.lean"
+            pfad.write_text(text, encoding="utf-8")
+            r = gg.section_control_instanzen(pfad)
+        self.assertEqual(r["20000001"], {"orte": [("Haag am Hausruck", "ort", "titel"), ("Tunnel Selzthal", "bauwerk", "titel"), ("Linz Zentrum", "anschlussstelle", "text")],
+                                         "strassen": ["A 9", "S 3"]})
+        self.assertEqual(r["20000002"], {"orte": [], "strassen": []})
+        self.assertEqual(gg.section_control_instanzen(Path("/nicht/vorhanden.lean")), {})
 
     def test_strassenverlauf_karte_und_balken(self) -> None:
         d = self.daten["strassenverlauf"]

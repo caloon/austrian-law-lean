@@ -510,9 +510,10 @@ def grafik_section_control(zeilen: list[dict]) -> dict:
     ohne_s = "keine Straßennummer im Titel (benannt nach Tunnel, Brücke oder Ort)"
     return _balken(
         "Messstrecken nach Straße und Jahr",
-        "wie viele dieser Verordnungen im Titel eine Autobahn oder Schnellstraße nennen und wie viele eine Jahreszahl. Eine Karte gibt es "
-        "nicht: Die meisten Titel nennen einen Tunnel, eine Brücke oder einen Knoten, keine Gemeinde, und nur wenige Ortsnamen sind eindeutig "
-        "einer Gemeinde zuzuordnen. Raten würde die Karte falsch machen.",
+        "wie viele dieser Verordnungen im Titel eine Autobahn oder Schnellstraße nennen und wie viele eine Jahreszahl. Die Karte "
+        "darüber zählt die Orte, die Titel und Text der Verordnungen nennen (aus den Instanzen im Modell). Die meisten Titel nennen einen "
+        "Tunnel, eine Brücke oder einen Knoten, keine Gemeinde, und nur wenige Ortsnamen sind eindeutig einer Gemeinde zuzuordnen; was nicht "
+        "eindeutig ist, steht unter „nicht zugeordnet“ und nicht auf der Karte.",
         [_tafel("Straße im Titel", zeilen, lambda t: strassen_im_titel(t), ohne_s, lambda l: strassen_schluessel(l),
                 "Straßen, die ein Titel nennt; die meisten Titel nennen keine."),
          _tafel("Jahreszahl im Titel", zeilen, lambda t: str(jahr_im_titel(t)) if jahr_im_titel(t) else None,
@@ -600,6 +601,44 @@ def stufen_grenzen(hoechst: int) -> list[str]:
     return aus
 
 
+SC_BLOCK = re.compile(r"(?m)^  \{ ")
+SC_NUMMER = re.compile(r'\bgesetzesnummer\s*:=\s*"(\d+)"')
+SC_ORTE = re.compile(r"\n    orte := \[(.*?)\],\n")
+SC_ORT = re.compile(r'⟨"((?:[^"\\]|\\.)*)", \.(ort|knoten|anschlussstelle|bauwerk), \.(titel|text)⟩')
+SC_STRASSEN = re.compile(r"\n    titelStrasse := .*?strassen := (none|some \[(.*?)\]),\n")
+SC_STRASSE = re.compile(r"⟨\.(autobahn|schnellstrasse), (\d+)⟩")
+
+
+def mehrdeutige_gemeinden(orte: Orte, name: str) -> list[dict]:
+    """Alle Gemeinden, die `name` heißen oder deren Name so beginnt („Gmünd“: Gmünd und Gmünd in Kärnten)."""
+    return list({(k["gemeinde"], k["land"]): k for k in orte._gemeinden(name, None) + orte._kurzformen(name, None)}.values())
+
+
+def mehrdeutig(orte: Orte, name: str) -> list[tuple[str, str]]:
+    """Gemeinde und Land, wenn der Name mehr als eine Gemeinde meint (sonst leer)."""
+    k = mehrdeutige_gemeinden(orte, name)
+    return sorted((x["gemeinde"], x["land"]) for x in k) if len(k) > 1 else []
+
+
+def section_control_instanzen(pfad: Path) -> dict[str, dict]:
+    """Gesetzesnummer → {"orte": [(Name, Art, Herkunft)], "strassen": ["A 2", …]} aus den Instanzen der Gruppe `section-control`
+    (`AustrianLawLean/Gruppen/SectionControlDaten.lean`, erzeugt von `tools/gruppen_formal.py`). Die Karte liest die Ortsangaben also aus den
+    Instanzen (Titel und Text der Verordnungen), nicht noch einmal aus dem RIS; fehlt die Datei, ist das Ergebnis leer."""
+    if not pfad.exists():
+        return {}
+    aus: dict[str, dict] = {}
+    for block in SC_BLOCK.split(pfad.read_text(encoding="utf-8"))[1:]:
+        m = SC_NUMMER.search(block)
+        if not m:
+            continue
+        o = SC_ORTE.search(block)
+        st = SC_STRASSEN.search(block)
+        aus[m.group(1)] = {
+            "orte": [(n.replace('\\"', '"'), a, h) for n, a, h in SC_ORT.findall(o.group(1))] if o else [],
+            "strassen": [f"{'A' if a == 'autobahn' else 'S'} {n}" for a, n in SC_STRASSE.findall(st.group(2) or "")] if st else []}
+    return aus
+
+
 def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
     """Bundesländer (Zahl der Einträge, die einen Ort im Land nennen) und Orte (Zahl der Einträge je Ort) mit den Zeilen."""
     je_land: dict[str, list[int]] = {}
@@ -645,6 +684,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
     Bestimmungen im Modell wie auf der Karte; `datei` die Lean-Datei mit den Instanzen, wenn die Gruppe formal erfasst ist."""
     zeilen = []
     nicht_zugeordnet = []
+    instanzen_sc = section_control_instanzen(ROOT / datei) if g["karte"] == "section-control" and datei else {}
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
         schluessel = (e["kreis"], e["gesetzesnummer"])
         x = dk.im_modell(schluessel, e["dokumente"])
@@ -677,6 +717,36 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
                 z["orte"].append(ort_eintrag(name, gefunden))
                 if gefunden is None:
                     nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
+        elif g["karte"] == "section-control":
+            inst = instanzen_sc.get(e["gesetzesnummer"])
+            z["art"] = ", ".join(inst["strassen"]) if inst and inst["strassen"] else "–"
+            if inst is None or not inst["orte"]:
+                nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None,
+                                         "grund": "keine Instanz im Modell" if inst is None else "nennt keinen Ort im Titel oder Text"})
+            ergebnis = []
+            for name, art, herkunft in (inst or {"orte": []})["orte"]:
+                if art == "bauwerk":                  # ein Tunnel, eine Brücke oder eine Hochstraße ist keine Gemeinde: nicht geraten
+                    ergebnis.append((name, None, "Bauwerk (Tunnel, Brücke oder Hochstraße), kein Ort"))
+                elif orte and (viele := mehrdeutig(orte, name)):    # „Gmünd“ gibt es zweimal: nicht den ersten Treffer nehmen
+                    ergebnis.append((name, None, "Name mehrdeutig: " + "; ".join(f"{g} ({l})" for g, l in viele)))
+                else:
+                    ergebnis.append((name, *(orte.suchen(name, stufen=STUFEN_STARK) if orte else (None, "keine Geodaten"))))
+            if orte:    # zweiter Durchgang: nur bei den schon zugeordneten Orten derselben Verordnung (Nähe), nie geraten
+                naehe = [(t["x"], t["y"]) for _, t, _ in ergebnis if t]
+                for i, (name, t, grund) in enumerate(ergebnis):
+                    if t is None and grund.startswith("Name mehrdeutig"):
+                        nah = [k for k in mehrdeutige_gemeinden(orte, name) if naehe and Orte._nah(k, naehe)]
+                        nah = [k for k in nah if k["gemeinde"] == name] or nah    # der Gemeinde mit genau diesem Namen den Vorrang, wenn sie nah liegt
+                        if len({k["gemeinde"] for k in nah}) == 1:
+                            k = nah[0]
+                            ergebnis[i] = (name, {"gemeinde": k["gemeinde"], "land": k["land"], "x": k["x"], "y": k["y"], "art": "gemeinde",
+                                                  "hinweis": "Der Name ist mehrdeutig; gewählt ist die Gemeinde in der Nähe der anderen Orte dieser Verordnung."}, "")
+                    elif t is None and not grund.startswith("Bauwerk"):
+                        ergebnis[i] = (name, *orte.suchen(name, naehe=naehe or None))
+            for name, gefunden, grund in ergebnis:
+                z["orte"].append(ort_eintrag(name, gefunden))
+                if gefunden is None:
+                    nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
         elif g["karte"] == "gemeinden":
             m = re.search(g["ort_muster"], e["titel"])
             name = m.group(1).strip() if m else None
@@ -694,7 +764,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
              "dokumente": sum(z["dokumente"] for z in zeilen), "im_modell": sum(z["modell"] for z in zeilen),
              "dokumente_modell": sum(z["x"] for z in zeilen), "formal": datei is not None, "datei": datei,
              "kreise": sorted({z["kreis"] for z in zeilen}), "rechtsgrundlagen": rechtsgrundlagen,
-             "art": g["karte"], "spalte_art": {"notare": "Art", "strassen": "Straße"}.get(g["karte"]), "zeilen": zeilen,
+             "art": g["karte"], "spalte_art": {"notare": "Art", "strassen": "Straße", "section-control": "Straße"}.get(g["karte"]), "zeilen": zeilen,
              "nicht_zugeordnet": nicht_zugeordnet, "karte": None, "grafik": None}
     if g["karte"] and orte is not None:
         daten["karte"] = karte_daten(orte.geo, zeilen)
