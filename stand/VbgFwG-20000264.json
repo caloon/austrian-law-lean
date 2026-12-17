@@ -1,0 +1,54 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000264",
+  "indizes": [
+    "25 Hilfs- und Rettungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40003639",
+      "hash": "sha256:629c9d7809bdaf4dd6b4899d8c86de5d0f8449116569fbbc3089ad93b2938e60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1: Männer 18 bis 60, ständig wohnhaft (Feuerpolizeiordnung, II. Hauptstück)",
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LVB40003642",
+      "hash": "sha256:4b6f9f4dcbe5deeaee6d30730f947d053111fde13033171d25c326f2c2939607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1: Feuerwehr aus Dienstpflichtigen sowie Jugendlichen 16 bis 18 und Frauen 16 bis 60 (zitiert, nicht modelliert)",
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40003646",
+      "hash": "sha256:6b6a3e275325b53c47c4b523c7e810e7ef4c7a20ad68b87be4c681e0fa612871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 3: Männer vom vollendeten 18. bis zum vollendeten 60. Lebensjahr (zitiert, nicht modelliert)",
+      "land": "Vorarlberg"
+    }
+  ]
+}

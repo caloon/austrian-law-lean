@@ -1,0 +1,54 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000798",
+  "indizes": [
+    "94 Feuerpolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40025506",
+      "hash": "sha256:a911b73fa63fa78a21bfc5269dfe7062f83db48cfe73913a2dc7030c979c1f05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 3 Z 3 (16. Lebensjahr), Abs 5 (Reserve mit Ablauf des Jahres des 65. Lebensjahres)",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40025511",
+      "hash": "sha256:c483c094efc92aa446d8a603a080a5b8f10661dba6cb27ed222affd742028549",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "nur zitiert (Betriebsfeuerwehren, nicht modelliert)",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LOO40026882",
+      "hash": "sha256:94683e432f9df01e9ea2d85f3ec1496956dcc347357cdae6289db387df0dcff3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "nur zitiert (Funktionäre, nicht modelliert)",
+      "land": "Oberösterreich"
+    }
+  ]
+}

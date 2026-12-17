@@ -1,0 +1,24 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001094",
+  "indizes": [
+    "44 Feuerwehr, Zivilschutz und Hilfswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40080361",
+      "hash": "sha256:180bc91f6b7325a3ec8afd59cc992d0edd16dbdfa534c324b2c099946b048c0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 3 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 65)",
+      "land": "Niederösterreich"
+    }
+  ]
+}

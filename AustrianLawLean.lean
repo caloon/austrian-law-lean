@@ -1152,6 +1152,7 @@ import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
+import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.Flugabgabe
@@ -1205,6 +1206,7 @@ import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
+import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
@@ -1313,6 +1315,7 @@ import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.Fragen.VersammlungUndVerein
+import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -1320,6 +1323,7 @@ import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksbegehren
+import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.WaldBegriff
@@ -1356,6 +1360,7 @@ import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
 import AustrianLawLean.FSG.Vormerksystem
+import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
@@ -1572,6 +1577,8 @@ import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
@@ -1615,6 +1622,7 @@ import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.KtnFwG.Dienstpflicht
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
@@ -1752,6 +1760,7 @@ import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
+import AustrianLawLean.NOeFwG.Dienstpflicht
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
@@ -1779,6 +1788,7 @@ import AustrianLawLean.OFG.Leistungen
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
+import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
@@ -2082,6 +2092,7 @@ import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
@@ -2130,11 +2141,14 @@ import AustrianLawLean.TBO.Querschnitt
 import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
 import AustrianLawLean.TEG.Verschollenheit
+import AustrianLawLean.TEG.VerschollenheitAllaussagen
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TJG.Querschnitt
+import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
@@ -2314,7 +2328,9 @@ import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
+import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

@@ -1,0 +1,24 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000048",
+  "indizes": [
+    "4400 Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40036512",
+      "hash": "sha256:a89a2a5961e6dac7e128da9e5835f32803782e177326f6c60f495ec651d6305e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 2 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 70)",
+      "land": "Steiermark"
+    }
+  ]
+}

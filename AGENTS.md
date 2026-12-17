@@ -146,6 +146,46 @@ prüfbar und aussagekräftig** ist:
        `MarkSchG.hatVerbotsrecht`, `NAeG.Namensaenderung.bewilligtW`, `VbVG.Verantwortlichkeit.verantwortlichW`). Eine Tatfrage (aus
        den Eingaben berechenbar) und eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in
        getrennten Feldern oder Schritten geführt.
+     * **Offene Lesarten nicht im Code entscheiden** (Review von ZPO Paket 7, 16. 12. 2026). Lässt der Wortlaut oder die
+       Rechtsprechung eine Frage offen (zwei Lesarten, Spannung zwischen Rechtssätzen, Rechtssatz ohne Fall im Text), dann gibt das
+       Modell dort `.offen` bzw. „nicht geregelt“, oder es führt die Lesart als Eingabe mit der Voreinstellung `.offen`. Eine fest
+       verdrahtete Lesart ist nur zulässig, wenn der Doc-Kommentar sie als Lesart nennt und ein Satz den Unterschied an einem Beispiel
+       zeigt. Ein Rechtssatz, der nur sagt, was etwas *nicht* ist, macht daraus kein „ausgeschlossen“.
+     * **Fristen nie von Hand rechnen.** Ein Fristende entsteht immer über die Bausteine mit Kalender
+       (`Grundlagen/Fristende.lean`: Feiertage, Karfreitag, 24. Dezember, Regel des Verfahrens; Tagesfristen der ZPO:
+       `ZPO.Bevollmaechtigte34.tagesfristEnde`/`tagesfristEndeOffen`), nie als `Tag + n` mit eigenem Vergleich. Ein Grenzfall mit
+       Fristende auf einem Feiertag gehört zu den Beispielen. Hängt das Ende an einer offenen Frage (etwa Karfreitag), ist es ein
+       `Ende` zwischen zwei Tagen, kein einzelner Tag.
+     * **Fristen: Rahmen, Beginn, Richtung** (Reviews `reviews/2026-12-15-alvg-paket-01.md`, `…-bpgg-paket-01.md`, `…-kschg-paket-01.md`).
+       Der Rahmen der Verschiebung (§ 33 Abs 2 AVG, § 126 Abs 2 ZPO, § 903 ABGB, Art 5 EuFrÜb) ist ein Parameter, nie fest verdrahtet: Entscheidet
+       ein Sozialversicherungsträger, gilt nicht das AVG. Rückwärts-, Höchst- und Verjährungsfristen werden nicht still verschoben und nicht still
+       unverschoben gelassen; wo weder Text noch Rechtssatz es anordnen, ist die Verschiebung eine offene Lesart (beide Enden rechnen, dazwischen
+       `offen`). Maßgeblich ist der Tag, an den der Text die Frist knüpft (KSchG § 30a Abs 4: der Zahlungstermin, nicht der Tag der
+       Vereinbarung). Sagt der Text „verlängert sich“, darf keine Lesart die Frist verkürzen. Die Zählweise (vollendete Monate, Jahrestag,
+       Monatsende) steht als Annahme im Kopf, und kein Beispiel legt ein Ergebnis fest, das der Text offen lässt.
+     * **Schweigen des Textes ist nicht „nein“ (Umkehrschluss).** Sagt der Text zu einem Fall nichts, ist das Ergebnis `none`, `.offen` oder ein
+       eigener Ausgang „nicht geregelt“, nie `false`, `some false` oder `.nein` (z. B. B-VG Art 127a: unter 10 000 Einwohnern „nein“, wo der Text
+       schweigt; `reviews/2026-12-15-bvg-paket-05.md`). Dasselbe gilt für Zahlen: „nicht angegeben“ ist `none`, nie die Ersatzzahl 0 (#940).
+       Nennt ein Rechtssatz einen hinreichenden Grund, folgt aus dessen Fehlen nicht das Gegenteil (`reviews/2026-12-15-bvg-paket-04.md`).
+       `tools/hinweise.py` meldet Umkehrschlüsse nur als Hinweis; die Regel gilt trotzdem.
+     * **Bedingungswörter und Bezug genau lesen** (UGB Paket 8, B-VG Art 138b: `reviews/2026-12-16-ugb-paket-08.md`, `…-bvg-paket-06.md`).
+       „nur … wenn“ und „nur dann, wenn“ nennen eine notwendige Bedingung: Fehlt sie, ist das Ergebnis „nein“; ist sie erfüllt, ist es nicht
+       schon „ja“ (offen, soweit der Text nicht mehr sagt). „kann“, „darf“, „insbesondere“ und „schließt nicht aus“ geben eine Befugnis oder ein
+       Beispiel neben der Grundregel, keine Pflicht und kein Verbot. „höchstens“, „mindestens“ und „bis zu“ sind Grenzen, nie feste Werte. Ein
+       Verbot (keine höhere Fracht) erlaubt nicht schon das Gegenteil. Bezugsgrößen („ein Viertel seiner Mitglieder“, „je Anspruchsberechtigtem und
+       Kind“, „wenn und soweit“ bei teilweiser Deckung) werden am Satzbau geprüft und sind Eingaben, nie feste Zahlen (Mitgliederzahl,
+       Zahl der Kinder). Ist der Bezug nicht eindeutig, gilt die Regel zu offenen Lesarten.
+     * **Voraussetzungen und Rechtsfolge vollständig, keine Scheinparameter.** Jede Voraussetzung, die der Text an der Stelle nennt, ist eine
+       Eingabe oder eine ausgewiesene Annahme, nie stillschweigend erfüllt (AVG § 4 Abs 1: „für diesen Fall nicht anderes bestimmt“). Das Ergebnis trägt,
+       was der Text an derselben Stelle als Deckel, Mindestbetrag oder Ausnahme dazusetzt (StGB §§ 286 und 287: nicht strenger als für die Tat; BPGG § 44
+       Abs 2 Satz 3: Mindestbetrag). Eine Verweisnorm („gilt entsprechend“, „sinngemäß“) übernimmt die Voraussetzungen der Zielnorm und wird modelliert, nicht
+       nur zitiert (StGB § 41a: die Prognose fiel still weg). Eine Wertung steht je Merkmal des Gesetzes, nicht als Sammelwertung für mehrere Begriffe.
+       Ein Parameter, den die Funktion nicht liest (`let _ := p`), eine Konstante und eine Identität sind kein Modell; sagt der Text, ein Umstand sei
+       unerheblich, beweist ein Satz `f … true = f … false`. Ein Satz, der nur aus anderen Sätzen folgt, wird trotzdem eigens bewiesen, sonst bricht ihn
+       keine Mutation.
+     * **Eingaben in der kleinsten Einheit, die der Text unterscheidet.** Alter, Dauer und Abstände in Tagen oder Monaten, nicht in ganzen Jahren
+       (StGB § 208 Abs 4: der Altersabstand in ganzen Jahren beurteilte einen Täter mit 16 Jahren und 11 Monaten falsch; `reviews/2026-12-15-stgb-paket-06.md`),
+       Geld in Cent, Flächenpreise mit ihrer Einheit.
      * **Keine stille Projektion einer Wertung auf `Bool`.** Eine `Wertung` wird nie über `== .ja`, `= .nein`, `| .ja => true` o. ä.
        in ein `Bool` gepresst, wenn `.offen` ein anderes Ergebnis verlangt als `.nein` (#752, #629); dort bleibt der dreiwertige
        Ergebnistyp. Ausgenommen sind Funktionen, die ausdrücklich `…Festgestellt`, `…Feststehend` oder `…Entschieden` heißen.
@@ -180,9 +220,38 @@ prüfbar und aussagekräftig** ist:
      wird, muss tatsächlich in dessen Wortlaut stehen. Weitergehende Schlüsse (etwa Übertragung auf
      ähnliche Gegenstände oder Umkehrschlüsse) sind ausdrücklich als **Analogie** oder **Lehrmeinung**
      zu kennzeichnen.
+   * **Rechtssätze auf Fassung, Instanz und Reichweite prüfen** (Reviews `reviews/2026-12-15-stgb-paket-06.md`, `…-bvg-paket-02.md`,
+     `reviews/2026-12-16-zpo-paket-07.md`, `…-stvo-halten-parken.md`). Ein Rechtssatz, der zu einer früheren Fassung oder Gliederung erging (er nennt einen Absatz, den es nicht
+     mehr gibt), ist keine harte Bedingung des geltenden Textes: Das Modell führt den Wortlaut als Hauptantwort und die Rechtssatz-Lesart getrennt, bei
+     Abweichung `offen`. Der Rechtssatz steht mit seinem Gericht und seiner Instanz da (Kennungen wie `RW…`, `RL…`, `RG…` bezeichnen Gerichte zweiter
+     Instanz). Ein Leitsatz ist kein Rechtssatz, und ein Rechtssatz, der eine frühere Entscheidung korrigiert, wird nicht als „ebenso“ angeführt.
+     Er wird nicht weiter angewandt, als sein Wortlaut reicht (andere Verfahrensart, anderer Gegenstand: **Analogie**).
+   * **Materialien nur gelesen und mit Fundstelle.** Erläuterungen und Ausschussberichte (ErläutRV, AB; mit BlgNR, Gesetzgebungsperiode und „Zu § …“)
+     werden nur zitiert oder inhaltlich wiedergegeben, wenn der Volltext gelesen ist; was nicht gelesen ist, wird nicht aus dem Gedächtnis ergänzt
+     (`reviews/2026-12-15-brpg-verweisfehler-1052.md`: wörtliche Zitate aus einem Ausschussbericht ohne gespeicherte Quelle). „Die Materialien sagen dazu
+     nichts“ gilt nur nach dem Volltext, sonst steht dort „Materialien nicht gelesen“. Materialien sind Auslegungsbehelf, keine Rechtsprechung, und
+     Materialien zu einer älteren Fassung werden als solche gekennzeichnet.
+   * **Zitatformen (Hausstil):** „…“ steht nur für den Wortlaut einer Norm (Gesetz, Verordnung, Richtlinie); das Gate vergleicht ihn mit dem
+     Normtext. Wörtliche Rechtsprechung steht in »…« hinter RS-Nummer oder ECLI auf derselben Zeile (`tools/hinweise.py` vergleicht sie mit dem
+     Rechtssatz). Alles andere steht in ‚…‘: Materialien, Überschriften und Gliederung eines Gesetzes, Begriffe, eigene Wörter, Literatur. Eigene
+     Wörter oder Umschreibungen stehen nie in „…“, denn das sähe wie ein Gesetzeszitat aus (`reviews/2026-12-13-pr925-allaussagen.md`, 4.3;
+     `reviews/2026-12-15-ugb-paket-07.md`).
    * **Befunde klar abgrenzen:** Ein Befund, der nur für die modellierten Grundregeln oder unter
      zusätzlichen Annahmen gilt (und nicht unbeschränkt für das gesamte Gesetz), muss diese Annahme
      ausdrücklich nennen.
+   * **Namen, Überschriften und Befunde halten, was bewiesen ist** (Reviews `reviews/2026-12-16-steuern-abgaben-allaussagen-pr.md`,
+     `…-verbrauchsteuern-allaussagen-pr.md`). Ein Satzname, Modulname oder Befundtitel sagt nicht mehr als der Beweis: `…_gdw` nur bei einer
+     Äquivalenz (nicht bei einer Implikation), „nie“, „immer“ und „keine Lücke“ nur mit Allquantor und ohne versteckte Hypothese, „zulässig“ nur,
+     wenn alle Voraussetzungen geprüft sind (sonst „berechtigt zur …“ oder eine `Wertung`). Der Name eines `Bool` oder einer `Wertung` sagt, was `ja`
+     bedeutet (`ohneRueckwirkung`, wenn `ja` „keine Rückwirkung“ heißt). Ein Zahlenbeispiel beweist keinen Allsatz: Eine Frage mit „immer“ oder „auch
+     wenn“ braucht den Satz, sonst steht „im Modell“ oder „zum Beispiel“. Sätze, die nur eine Definition entfalten (`rfl`), sind im Docstring als
+     ausgewiesen gekennzeichnet und stehen nicht als Schlüsselsatz in der Modultabelle oder im Befund.
+   * **Gruppen kleiner Vorschriften als Schema und Instanzen** (`reviews/2026-12-16-gruppen-pilot.md`, `…-gruppe-kaufkraft.md`). Jede Instanz trägt
+     ihre Fundstelle (BGBl, `NOR…`). Was ein Erzeuger (`tools/gruppen_formal.py`) aus dem RIS-Text zieht, steht in einer als „erzeugt“ gekennzeichneten
+     Datei; was ein Muster nicht sicher trifft, ist `none` und steht als Liste im Bericht, nie geraten. Der Wert der Sätze liegt in der Konsistenz
+     (Lücken, Doppel, Reihenfolge) und in der Prüfung gegen höherrangiges Recht; „die Liste hat n Einträge“ zählt nicht. Eine echte Lücke ist ein
+     Befund und wird nicht wegdefiniert. Jeder Satz über die Daten muss an zwei bis drei Mutanten der Daten scheitern, und die Titelregel der Gruppe
+     hat einen Test, der ohne sie bricht.
    * **Richtlinien und Erlässe (Abrufdatum und Register):** Verwaltungsrichtlinien (etwa aus der
      BMF-Findok) sind Auslegungsbehelfe ohne Bindungswirkung für Gerichte und werden nie als Gesetz
      dargestellt. Jede zitierte Richtlinienstelle (`<Kürzel> Rz <Nr>`) wird mit Fassung, **Abrufdatum**
@@ -278,6 +347,10 @@ prüfbar und aussagekräftig** ist:
    * **Tags im Doc-Kommentar** einer Definition oder eines Satzes: `@key 10001622/p466b/abs1/satz2` (die Stelle ist hier modelliert) oder
      `@nicht-modelliert 10001622/p466b/abs4: Begründung` (bewusst nicht, mit Grund). Steht im Modulkopf genau eine Gesetzesnummer, genügt die
      Kurzform `@key p466b/abs1/satz2`; Bereiche `satz1-3` sind erlaubt. Ein Schlüssel auf einer höheren Ebene deckt alle Stellen darunter.
+     **Der Grund muss tragen** (Reviews `reviews/2026-12-15-mrg-paket-01.md`, `…-alvg-paket-01.md`, `…-stgb-paket-09.md`): Eine Rechenregel mit Zahlen, Fristen
+     oder Ausnahmen ist mit Eingaben modellierbar, ein Verweis mit eigener Rechtsfolge ebenso; „Organisationsnorm“ gilt nur, wo Zahl, Frist und Ausnahme
+     wirklich fehlen. `@key` steht nur an einer Definition oder einem Satz, die die Stelle tatsächlich abbilden: jeder Satz einer Stelle, nicht nur die erste
+     Hälfte, und nicht schon, weil eine Sammelwertung sie irgendwie berührt.
    * **`tools/stellen.py`** (Gate-Spalte `stellen`, Opt-in): Sobald ein Modul einen Tag trägt, gelten alle Paragraphen, die seine Tags oder
      die NOR-Nummern seiner „Fassung“-Zeile nennen, als beansprucht. Ein Absatz ohne Zuordnung ist ein Fehler, ein Satz ohne Zuordnung eine
      Warnung (`--streng`: Fehler), ein unbekannter Schlüssel ein Fehler. `--bericht --paragraphen ABGB 421-466c` schätzt für Module ohne Tags,
@@ -534,7 +607,11 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    (je Spannung eine Unterseite, nach Hauptthema geordnet; ein neues Gesetzesverzeichnis braucht einen Eintrag in
    `THEMA_GESETZ` in `site/build.py`, sonst steht es auf allen Seiten unter „Weitere“).
    Nur Belegtes: Wortlaut und Entscheidung (bzw. Materialien) im Original zitiert. Der Eintrag stellt
-   fest und urteilt nicht. Format:
+   fest und urteilt nicht; „widersprechen sich“ steht nur, wo Wortlaut und Rechtssatz Gegenteiliges sagen, sonst „stehen in Spannung“.
+   Eine Frage des Wortlauts ohne eigenen Rechtssatz (zwei Lesarten, Lücke) ist keine Spannung: Sie steht im selben Abschnitt als Aufzählung unter einem
+   fetten Einleitungssatz („**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):“); ein `###`-Eintrag mit Art setzt ein belegtes
+   Auseinandergehen voraus. Gibt es dagegen Rechtssätze, die zum Text in Spannung stehen, ist es eine Spannung (`reviews/2026-12-15-kschg-paket-01.md`,
+   `reviews/2026-12-16-ugb-paket-08.md`). Format:
 
    ```
    ## Spannungen
@@ -544,7 +621,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
    **Wortlaut:** § … „…“ (RIS-Nummer)
 
-   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl, Datum: „…“ (oder **Materialien:** … oder **Richtlinie:** EStR 2000 Rz … (Findok, Fassung ab …, abgerufen am …): „…“)
+   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl oder RS-Nummer, Datum: »…« (oder **Materialien:** ErläutRV … BlgNR … GP, Fundstelle: ‚…‘ oder **Richtlinie:** EStR 2000 Rz … (Findok, Fassung ab …, abgerufen am …): „…“)
 
    **Modell:** welcher Lesart das Modell folgt; Satz in Lean, der den Unterschied an einem Beispiel zeigt
    (etwa `wortlaut x ≠ rechtsprechung x`), wo möglich.
@@ -559,6 +636,10 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    `issue`, `modul`, `kurz`), Muster: `site/fehler/wtbg-127-abs-3-unselbstaendig.md`. `site/build.py` baut daraus die
    Seite „Fehler“. Nur Belegtes (RIS-Dokumentnummern für Wortlaut vorher und nachher), nie die Aussage, wie ein
    Gericht entscheiden muss.
+   Vor der Seite die Fassungsgeschichte und die Übergangsbestimmungen prüfen: Gilt eine ältere Fassung des Verweisziels weiter (KBGG § 49 Abs 23 für
+   die Verweise der §§ 16 und 17 auf § 18), ist es kein Fehler, und es entsteht keine Seite. Eine Einordnung wie „eine Frage des Verweises, nicht der
+   Auslegung“ braucht einen Beleg, und „keine Rechtsprechung gefunden“ nennt die Suche (`reviews/2026-12-15-brpg-verweisfehler-1052.md`,
+   `reviews/2026-12-15-kbgg-paket-01.md`).
 
 9. **Literatur als Untersuchungsgegenstand** (seit 6. 12. 2026). Unter `AustrianLawLean/Literatur/<Kurzname>/`
    wird die Argumentation eines juristischen Aufsatzes formalisiert: seine Prämissen als Annahmen, seine
