@@ -17,7 +17,8 @@ Normen ohne Hash zählen getrennt (`gesamtfassung.hash_ausschluss`):
   getretene Normen und Normen, die die Gesamtfassung ohne Normtext führt (`ohne_normtext`, gesetzt nur von
   `ris.py stand --hash-nachtragen`, nachgeprüft von `--hash-pruefen`; außer bei einem Gesetzeskopf „§ 0“ verlangt das Gate
   dazu eine `notiz`, die den Grund nennt, etwa den Aufhebungsvermerk);
-* `bekannt`: eine neuere Fassung ist bekannt, die gespeicherte NOR nicht sicher die geltende (eine offene Aktualisierung);
+* `bekannt`: eine neuere Fassung ist bekannt, die gespeicherte NOR nicht sicher die geltende (eine offene Aktualisierung;
+  ab ihrem Inkrafttreten zieht `ris.py stand --nachziehen` sie nach, Reihenfolge in AGENTS.md, „Rechtsstand“);
 * `ohne_grund`: alle übrigen, also echte Lücken.
 Die beiden gezählten Gruppen haben je einen Bestand in `verify/hash_bestand.json`, der nur sinken darf (Ratchet).
 """
@@ -133,7 +134,7 @@ def main(argv: list[str]) -> int:
         return 0
     for f in fehler:
         print(f)
-    hilfe = {"bekannt": "die neuere Fassung nachziehen (`python3 tools/ris.py stand`) und dann den Hash eintragen",
+    hilfe = {"bekannt": "die neuere Fassung nachziehen (`python3 tools/ris.py stand --nachziehen`, dann `--hash-nachtragen`) und den Hash eintragen",
              "ohne_grund": "neue Normen mit `python3 tools/ris.py stand --hash-nachtragen --gesetz <KURZ>` mit Hash eintragen"}
     for k in zu_hoch:
         print(f"stand.json: {zahl[k]} Normen ohne Hash in der Gruppe {k}, erlaubt sind höchstens {bestand[k]} "

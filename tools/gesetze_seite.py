@@ -1035,13 +1035,12 @@ def sachgebiete_uebersicht_html(sachgebiete_daten: list[dict]) -> str:
     Der Anteil steht als Zahl mit schmalem Fortschrittsbalken (Stil `progress.fb` wie in der Gliederung)."""
     reihen = []
     for sg in sachgebiete_daten:
-        anteil = sg["x"] / sg["n"] if sg["n"] else 0
         reihen.append(
             f'<tr><td><a href="{e(sg["pfad"])}">{e(sg["name"])}</a></td>'
             f'<td>{e(sg["code"])}</td>'
-            f'<td class="zahl" data-wert="{sg["anzahl"]}">{zahl(sg["anzahl"])}</td>'
-            f'<td class="zahl" data-wert="{sg["x"]}">{zahl(sg["x"])} von {zahl(sg["n"])}</td>'
-            f'<td class="zahl anteil-fb" data-wert="{100 * anteil:.3f}">{prozent(sg["x"], sg["n"])} {fortschritt(sg["x"], sg["n"])}</td></tr>'
+            f'<td class="zahl">{zahl(sg["anzahl"])}</td>'
+            f'<td class="zahl">{zahl(sg["x"])} von {zahl(sg["n"])}</td>'
+            f'<td class="zahl anteil-fb">{prozent(sg["x"], sg["n"])} {fortschritt(sg["x"], sg["n"])}</td></tr>'
         )
     return ('<div class="table-wrap"><table class="gesetze"><thead><tr>'
             '<th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th>'
@@ -1079,18 +1078,25 @@ def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
 def gruppen_html(gruppen: list[dict]) -> str:
     """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze.html` (dasselbe baut `web/src/components/GesetzeUebersicht.astro`)."""
     punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
-                     f'{zahl(g["dokumente"])} Dokumente</li>' for g in gruppen)
+                     f'{zahl(g["dokumente"])} Dokumente'
+                     + (f', davon {zahl(g["modell_x"])} im Modell ({"formal erfasst" if g["formal"] else "Lean-Modul"})' if g["modell_n"] else "")
+                     + '</li>' for g in gruppen)
     return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer '
-            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>); ist eines davon im Modell, steht es auch im jeweiligen Sachgebiet:</p>'
+            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in '
+            'Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>'
             f'<ul class="gruppen-liste">{punkte}</ul>')
 
 
 def uebersicht_md(zeilen: list[dict], ausserhalb: int, sachgebiete_daten: list[dict], gruppen: list[dict]) -> str:
     """Der Einstieg auf `gesetze.html`: Sachgebiete mit Zahlen und Fortschrittsbalken, darunter die Gruppen kleiner Gesetze (Markdown-Fassung
     für Tests; Astro: `web/src/components/GesetzeUebersicht.astro`)."""
-    gx = sum(sg["x"] for sg in sachgebiete_daten)
-    gn = sum(sg["n"] for sg in sachgebiete_daten)
-    return (f"{zahl(len(zeilen))} Gesetze ({zahl(gx)} von {zahl(gn)} Dokumenten erfasst, {prozent(gx, gn)}), nach den neun Sachgebieten der "
+    # Vorschriften, die nur eine formal erfasste Gruppe führt, zählen mit (Instanzen: tools/gruppen_erfasst.py); ihre Dokumente stehen in den
+    # Summen, nicht in den Sachgebieten
+    zusatz_n = sum(g["zusatz_n"] for g in gruppen)
+    zusatz_satz = f" und {zahl(zusatz_n)} Vorschriften formal erfasster Gruppen" if zusatz_n else ""
+    gx = sum(sg["x"] for sg in sachgebiete_daten) + sum(g["zusatz_x"] for g in gruppen)
+    gn = sum(sg["n"] for sg in sachgebiete_daten) + sum(g["zusatz_dokumente"] for g in gruppen)
+    return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz} ({zahl(gx)} von {zahl(gn)} Dokumenten erfasst, {prozent(gx, gn)}), nach den neun Sachgebieten der "
             "amtlichen RIS-Bundesrechts-Systematik geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, "
             "„Landesrecht Wien“ usw.). "
             f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
