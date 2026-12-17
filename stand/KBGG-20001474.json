@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
     },
     {
@@ -28,8 +29,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Fragen/KinderbetreuungsgeldAllaussagen.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
     },
     {
@@ -56,8 +59,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Fragen/KinderbetreuungsgeldAllaussagen.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
     },
     {
@@ -70,8 +75,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Fragen/KinderbetreuungsgeldAllaussagen.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
     },
     {
@@ -98,8 +105,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
     },
     {
@@ -126,8 +134,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
     },
     {
@@ -493,7 +502,8 @@
       "dokumentnummer": "NOR40280964",
       "dateien": [
         "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean",
-        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Valorisierung 2026 bis 2028 ausgesetzt); NOR40280965 (ab 2028-03-04): Abs 3 (Vertriebene, Mittelpunkt der Lebensinteressen) außer Kraft getreten; im Modell nicht verwendet",
       "bekannt": [

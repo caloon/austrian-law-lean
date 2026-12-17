@@ -31,6 +31,8 @@ Was in `Spenden` nicht modelliert ist (Zurechnung der Summen, Sachleistungen, Mi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 6 Abs 1a, 5, 6, 7 PartG (Allaussagen zu `PartG/Spenden.lean`) | `mem_verbotsgruende`, `abwicklung_keine_gdw`, `abwicklung_nicht_keine_mono`, `spenderGrenze_zwischen`, `rueckerstattung_laenge`, `bagatell_luecke_alle`
+
 namespace AustrianLawLean.PartG.SpendenAllaussagen
 
 open AustrianLawLean.Grundlagen

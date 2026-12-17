@@ -67,6 +67,8 @@ Rechtsprechung dazu steht im Kopf von `Kinderbetreuungsgeld`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5, 5b, 6, 24a, 24d, 51 KBGG (Allaussagen zu `KBGG/Kinderbetreuungsgeld.lean`) | `konto_rundungsverlust`, `konto_tagesbetrag_bereich`, `bonus_gdw_hoechstens_60`, `bonus_bei_124_gdw`, `eae_mindestsatz_gdw`, `ruhen_eae_gdw`
+
 namespace AustrianLawLean.KBGG.KinderbetreuungsgeldAllaussagen
 
 open AustrianLawLean.KBGG.Kinderbetreuungsgeld
