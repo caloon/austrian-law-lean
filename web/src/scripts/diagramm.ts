@@ -21,11 +21,12 @@ export function einrichten(bilder: HTMLElement[]): void {
 
   const setzen = (f: number) => { faktor = Math.min(4, Math.max(.2, f)); if (svg) svg.style.width = Math.round(natuerlich * faktor) + 'px'; };
   // Voreinstellung: so groß, dass es ganz ins Fenster passt, aber nie kleiner als in voller Größe (dann scrollt es)
-  const anpassen = () => {
+  // „Anpassen“ (Knopf, Taste 0) zeigt das ganze Bild im Fenster, auch verkleinert.
+  const anpassen = (mindestens = 0) => {
     if (!svg) return;
     const h = natuerlich * svg.viewBox.baseVal.height / svg.viewBox.baseVal.width;
     const passt = Math.min((flaeche.clientWidth - 24) / natuerlich, (flaeche.clientHeight - 24) / h);
-    setzen(Math.max(passt, 1));
+    setzen(Math.max(passt, mindestens));
   };
   dialog.addEventListener('click', (e) => {
     const t = e.target as Element;
@@ -59,7 +60,7 @@ export function einrichten(bilder: HTMLElement[]): void {
     natuerlich = parseFloat(orig.style.width) || orig.getBoundingClientRect().width || 600;
     dialog.setAttribute('aria-label', 'Diagramm vergrößert: ' + (orig.getAttribute('aria-label') ?? ''));
     dialog.showModal();
-    anpassen();
+    anpassen(1);
     flaeche.scrollTo((flaeche.scrollWidth - flaeche.clientWidth) / 2, 0);   // ein breites Bild beginnt in der Mitte (dort steht meist der Anfang)
     (dialog.querySelector('.dia-zu') as HTMLElement).focus();
   };
