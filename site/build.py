@@ -135,13 +135,6 @@ def gruppen_untermenue() -> list[tuple]:
 
 
 MENUE = [
-    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
-        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
-        ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
-        ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
-        ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
-        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
-    ]),
     ("Gesetze", "Was erfasst ist und was noch fehlt.", [
         ("inhalt.html", "Nach Themen", "Alle Gesetze, Bestimmungen und wichtigsten Sätze, nach Lebensbereichen."),
         ("gesetze.html", "Nach Paragraphen", "ABGB, StGB, AVG und andere, Paragraph für Paragraph."),
@@ -151,6 +144,13 @@ MENUE = [
         ("gesetze/gruppen.html", "Kleine Vorschriften", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
          gruppen_untermenue()),
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
+    ]),
+    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
+        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
+        ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
+        ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
+        ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
+        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
     ]),
     ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
