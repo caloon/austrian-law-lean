@@ -702,6 +702,8 @@ import AustrianLawLean.EKBFG.Beitrag
 import AustrianLawLean.EKBSG.Beitrag
 import AustrianLawLean.EKEG.Eigenkapitalersatz
 import AustrianLawLean.EKHG.Haftung
+import AustrianLawLean.EKPG.Datenhaltung
+import AustrianLawLean.EKPG.Untersuchungsprogramm
 import AustrianLawLean.ElAbgG.Abgabe
 import AustrianLawLean.ElWG.Eigenerzeugung
 import AustrianLawLean.ElWG.Lieferung
@@ -883,6 +885,7 @@ import AustrianLawLean.Faelle.Einrueckung
 import AustrianLawLean.Faelle.Einzelkundgebung
 import AustrianLawLean.Faelle.Eisenbahn
 import AustrianLawLean.Faelle.Elektrikerin
+import AustrianLawLean.Faelle.ElternKindPass
 import AustrianLawLean.Faelle.Energieausweis
 import AustrianLawLean.Faelle.Energiegemeinschaften
 import AustrianLawLean.Faelle.Energierechnung
@@ -1139,6 +1142,7 @@ import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
+import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
@@ -1219,6 +1223,7 @@ import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.Konsumentenschutz
@@ -1614,6 +1619,9 @@ import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.Kuendigung
+import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
