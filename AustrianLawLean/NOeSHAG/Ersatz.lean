@@ -39,11 +39,14 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
 
 ## Befunde
 
-* **Dreijahresfrist für alle Ersatzansprüche des Abschnitts (`frist_drei_jahre_grenze`):** § 35 Abs 1 gilt für
-  Ersatzansprüche „nach diesem Abschnitt“, also auch gegenüber den Erben (§ 32) und dem Geschenknehmer (§ 33). Die
-  Frist endet nach drei Jahren ab dem Ablauf des Kalenderjahres der Hilfe, mit einer Grenze auf beiden Seiten.
+* **Dreijahresfrist für alle Ersatzansprüche des Abschnitts (`frist_drei_jahre_grenze`):** § 35 Abs 1 spricht von
+  Ersatzansprüchen „nach diesem Abschnitt“; das Modell wendet die Frist deshalb einheitlich an, auch auf Erben (§ 32) und
+  Geschenknehmer (§ 33). `nochGeltendZuMachen` hat keinen Parameter für den Ersatzpflichtigen: das ist die Lesart des Modells aus dem
+  Wortlaut „nach diesem Abschnitt“, kein bewiesener Unterschied zwischen den Gruppen. Die Frist endet nach drei Jahren ab dem Ablauf des
+  Kalenderjahres der Hilfe, mit einer Grenze auf beiden Seiten.
 * **Grundbuch ohne Verjährung (`grundbuch_ohne_verjaehrung`):** Grundbücherlich sichergestellte Ansprüche unterliegen
-  nach § 35 Abs 2 nicht der Verjährung.
+  nach § 35 Abs 2 nicht der Verjährung. Lesart: Abs 1 sagt, die Ansprüche ‚können nicht mehr geltend gemacht werden‘ (Präklusion), Abs 2
+  nimmt die gesicherten Ansprüche von der ‚Verjährung‘ aus; das Modell setzt beides gleich (`grundbuch ||`).
 * **Geschenke im Fenster (`geschenk_grenze`):** Ein Geschenk binnen eines Jahres vor Beginn, während oder bis zu
   drei Jahre nach der Hilfe fällt in das Fenster des § 33 Abs 1 (monatsgenau gezählt). Ob daraus eine Ersatzpflicht
   folgt, hängt zusätzlich vom Ausschluss des § 33 Abs 1 Satz 2 (Vermögen nach § 7 Abs 2 Z 4 von der Verwertung
@@ -54,7 +57,8 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
 
 **Annahmen:** Die Fristen werden jahresgenau gezählt; „mehr als drei Jahre verstrichen“ bedeutet, dass die
 Geltendmachung im dritten Jahr nach dem Hilfejahr noch zulässig ist (Lesart, wie im Burgenland). Das Geschenkfenster
-wird monatsgenau gezählt (Lesart): Die Monate sind fortlaufende Nummern; das Fenster reicht von zwölf Monaten vor
+wird monatsgenau gezählt (Lesart; die Randmonate 88 und 146 im Beispiel sind je nach Tag innerhalb oder außerhalb der Jahres- bzw. Dreijahresgrenze,
+das Modell entscheidet sie mit ‚im Fenster‘; eine Tageszählung ist nicht modelliert): Die Monate sind fortlaufende Nummern; das Fenster reicht von zwölf Monaten vor
 dem ersten Monat der Hilfe bis zu 36 Monaten nach dem letzten Monat der Hilfe. Ob ein Vermögen nach § 7 Abs 2 Z 4 von
 der Verwertung ausgenommen war (§ 33 Abs 1 Satz 2), ist eine Tatsache, deren Inhalt nicht modelliert ist.
 
@@ -67,6 +71,7 @@ der Verwertung ausgenommen war (§ 33 Abs 1 Satz 2), ist eine Tatsache, deren In
   Abs 1 unberührt und sind hier nicht modelliert.
 * Der Übergang von Rechtsansprüchen (§ 36), der Ersatz bei rückwirkender Zuerkennung (§ 37), die Ersatzansprüche
   Dritter (§ 38) und die Verordnung nach § 35 Abs 5 über anrechenfreie Einkommen und Vermögen.
+* ‚wenn und insoweit‘ (§ 32 Abs 1): Teilersatz nicht modelliert, `ersatzgrund` ist ein `Bool` für den Grund, keine Höhe.
 * Hemmung und Unterbrechung der Frist (§ 35 Abs 1 Satz 2 verweist auf § 1497 ABGB), nicht ausgeführt.
 
 Keine Rechtsauskunft. Siehe README.

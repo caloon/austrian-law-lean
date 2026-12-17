@@ -46,8 +46,8 @@ Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
   Hilfen in besonderen sozialen Lagen. Der Wortlaut sagt „Abweichend von Abs. 1“ und engt nur diese beiden ein.
   Dieser Befund gilt unter der Annahme, dass Notlage (§ 7) und Bereitschaft (§ 6 Abs 1 Z 3) erfüllt sind (nicht modelliert).
 * **Asylwerber bekommen nur Privatrecht, und nur wenn nichts Vergleichbares anders besteht (`asylwerber_privat`):**
-  Ein Asylwerber ist nicht vom Leistungsanspruch im öffentlichen Recht ausgeschlossen, sondern nur in dieser Form
-  beschränkt (Abs 3). Hat er eine vergleichbare Leistung aus einer anderen gesetzlichen Grundlage, gibt es nichts.
+  Ein Asylwerber bekommt keine Hilfe in öffentlich-rechtlicher Form; Abs 3 lässt nur Leistungen auf privatrechtlicher Grundlage
+  zu (`form` liefert für ihn nie `.oeffentlichRechtlich`). Hat er eine vergleichbare Leistung aus einer anderen gesetzlichen Grundlage, gibt es nichts.
 * **Ohne rechtmäßigen Aufenthalt nur auf Härte, und dann privatrechtlich (`ohne_aufenthalt_nur_haerte`):** Die Wertung der
   Härte entscheidet; sie bleibt `offen`, solange niemand sie entscheidet.
 
@@ -127,10 +127,18 @@ def form (p : Person) : Form :=
     | offen => .offen
 
 /-- § 6 Abs 4: Für Hilfe zur Arbeit (§ 18) und einmalige Hilfen (§ 19) nur Staatsbürger, Asylberechtigte und dauerhaft niedergelassene
-    Fremde mit fünf Jahren (Lesart: 60 Monate). -/
+    Fremde mit fünf Jahren (Lesart: 60 Monate). `true` heißt nur: der Personenkreis des Abs 4 ist gegeben (notwendige Bedingung, „nur
+    …“), nicht schon „Hilfe nach §§ 18, 19“. **Lesart zum Relativsatz:** Der Wortlaut lässt offen, ob „die sich seit mindestens fünf Jahren
+    … aufhalten“ nur die dauerhaft niedergelassenen Fremden oder alle drei Gruppen betrifft; hier die enge Lesart (nur Fremde), die weite
+    steht in `fuenfJahreFuer1819Weit`. -/
 def fuenfJahreFuer1819 (p : Person) : Bool :=
   p.status == .staatsbuerger || p.status == .asylberechtigt
     || (p.dauerhaftNiedergelassen && decide (60 ≤ p.monateAufenthalt) && p.status == .fremd)
+
+/-- Weite Lesart zu Abs 4: Die Fünfjahresfrist gilt für alle drei Gruppen (Staatsbürger, Asylberechtigte, Fremde). -/
+def fuenfJahreFuer1819Weit (p : Person) : Bool :=
+  decide (60 ≤ p.monateAufenthalt)
+    && (p.status == .staatsbuerger || p.status == .asylberechtigt || (p.dauerhaftNiedergelassen && p.status == .fremd))
 
 /-- Muster: rechtmäßig aufhältige Fremde in Oberösterreich mit `m` Monaten, ohne Touristeneinreise, Härte offen. -/
 def musterFremd (m : Nat) : Person :=
@@ -140,7 +148,27 @@ def musterFremd (m : Nat) : Person :=
 /-- Die Fünfjahresregel betrifft nur §§ 18 und 19: eine Fremde mit zwei Jahren hat Hilfe nach Abs 1, aber nicht für §§ 18 und 19. -/
 theorem fuenf_jahre_nur_18_19 :
     form (musterFremd 24) = .oeffentlichRechtlich ∧ fuenfJahreFuer1819 (musterFremd 24) = false ∧
-    fuenfJahreFuer1819 (musterFremd 60) = true := by
+    fuenfJahreFuer1819 (musterFremd 59) = false ∧ fuenfJahreFuer1819 (musterFremd 60) = true := by
+  decide
+
+/-- Die beiden Lesarten des Relativsatzes in Abs 4 gehen auseinander: Ein Staatsbürger mit 24 Monaten Aufenthalt zählt in der engen
+    Lesart zum Kreis, in der weiten nicht. -/
+theorem lesarten_abs4_unterschied :
+    fuenfJahreFuer1819 { musterFremd 24 with status := .staatsbuerger } = true ∧
+    fuenfJahreFuer1819Weit { musterFremd 24 with status := .staatsbuerger } = false := by
+  decide
+
+/-- Allsatz: Ein Asylwerber bekommt nie Hilfe in öffentlich-rechtlicher Form (Abs 3). Das Modell entscheidet für ihn die Härte
+    nach Abs 2 nicht (Lesart: Abs 3 geht vor; der Wortlaut lässt offen, ob Abs 2 mitgilt). -/
+theorem asylwerber_nie_oeffentlich (p : Person) (h : p.status = .asylwerber) : form p ≠ .oeffentlichRechtlich := by
+  unfold form
+  by_cases a : p.aufenthaltOoe = true <;> by_cases v : p.vergleichbarAnderswo = true <;> simp [h, a, v]
+
+/-- Touristeneinreise: nur auf Härte, wie ohne rechtmäßigen Aufenthalt (Abs 1 Z 1 lit b, Ausnahme). -/
+theorem touristeneinreise_haerte :
+    form { musterFremd 60 with touristeneinreise := true, haerte := ja } = .privatrechtlich ∧
+    form { musterFremd 60 with touristeneinreise := true, haerte := nein } = .keine ∧
+    form { musterFremd 60 with touristeneinreise := true, haerte := offen } = .offen := by
   decide
 
 /-- Asylwerber: nur privatrechtlich, und nur ohne vergleichbare Leistung anderswo. -/

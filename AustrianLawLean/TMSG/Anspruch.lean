@@ -43,8 +43,10 @@ keinen Treffer. Ein Rechtssatz, der über den Wortlaut hinausgeht, ist nicht zit
 ## Befunde
 
 * **Die Fünfjahresregel trennt Staatsbürger und Asylberechtigte von allen anderen (`fremd_erst_nach_60_monaten`):**
-  Eine dauerhaft niedergelassene Fremde ohne Gleichstellung nach Satz 2 hat mit 59 Monaten Aufenthalt keinen Anspruch, mit
-  60 Monaten schon (Lesart der Frist, siehe oben).
+  Eine dauerhaft niedergelassene Fremde, die nicht zum Kreis des Satzes 2 gehört (Status `.fremd`), hat mit 59 Monaten
+  Aufenthalt keinen Anspruch, mit 60 Monaten schon (Lesart der Frist, siehe oben). Eine Drittstaatsangehörige im Kreis des
+  Satzes 2 ist dagegen `.gleichstellbar` und vor der Frist `offen` bis zur Entscheidung über die Gleichstellung
+  (`fremd_gegen_gleichstellbar`); der Befund sagt über sie nichts, und `.fremd` ist keine Aussage über Drittstaatsangehörige als Gruppe.
 * **Feststehende Ausschlüsse gehen vor der offenen Gleichstellung (`strafhaft_schlaegt_offen`):** Wer in Strafhaft ist,
   hat keinen Anspruch, auch wenn die Gleichstellung nach Satz 2 offen ist (Wortlaut: „jedenfalls“ in Abs 4).
 * **Gleichstellung vor Ablauf der Frist ist nur eine Wertung (`gleichstellung_nur_vor_frist`):** Ohne Feststellung nach
@@ -81,7 +83,10 @@ inductive Status where
   /-- Aufenthaltsberechtigte Unionsbürger, EWR- und Schweizer Staatsangehörige, Drittstaatsangehörige: vor Ablauf der Frist nur
       nach Wertung (§ 3 Abs 1 Satz 2). -/
   | gleichstellbar
-  /-- Sonstige Fremde: Anspruch nur nach fünf Jahren dauerhafter Niederlassung (§ 3 Abs 1 Satz 1). -/
+  /-- Sonstige Fremde, für die die Gleichstellung nach Satz 2 nicht in Frage kommt (die Person gehört nicht zum Kreis der
+      aufenthaltsberechtigten Unionsbürger, EWR-, Schweizer und Drittstaatsangehörigen des Satzes 2): Anspruch nur nach fünf Jahren
+      dauerhafter Niederlassung (§ 3 Abs 1 Satz 1). Wer zu diesem Kreis gehört, ist `gleichstellbar`, auch als Drittstaatsangehörige;
+      die Zugehörigkeit zum Kreis ist eine Eingabe, die der Aufrufer mit dem Status entscheidet. -/
   | fremd
   deriving DecidableEq, Repr
 
@@ -121,7 +126,8 @@ def ausgeschlossen (p : Person) : Bool :=
 def fuenfJahre (p : Person) : Bool :=
   p.dauerhaftNiedergelassen && decide (60 ≤ p.monateAufenthalt)
 
-/-- § 3 Abs 1 bis 4: der Anspruch auf Mindestsicherung. Feststehende Ausschlüsse und fehlender Wohnsitz ergeben `nein` vor jeder Wertung
+/-- § 3 Abs 1 bis 4: der Anspruch auf Mindestsicherung, soweit er am persönlichen Kreis hängt (`ja` heißt: Personenkreis und Ausschlüsse
+    stehen der Hilfe nicht entgegen; die Notlage nach § 2 Abs 1 ist nicht geprüft, siehe „Nicht modelliert“). Feststehende Ausschlüsse und fehlender Wohnsitz ergeben `nein` vor jeder Wertung
     (feststehend schlägt offen); nur die Gleichstellung nach Satz 2 kann `offen` bleiben. -/
 def anspruch (p : Person) : Wertung :=
   if ausgeschlossen p || !p.wohnsitzOderAufenthaltTirol then nein
@@ -131,8 +137,9 @@ def anspruch (p : Person) : Wertung :=
     | .fremd => if fuenfJahre p then ja else nein
     | .gleichstellbar => if fuenfJahre p then ja else p.zwingendGeboten
 
-/-- Muster: eine dauerhaft niedergelassene Drittstaatsangehörige in Tirol mit `m` Monaten Aufenthalt, ohne Ausschluss. Die
-    Gleichstellung ist offen, weil nur der Fall „fremd“ hier gebraucht wird. -/
+/-- Muster: eine dauerhaft niedergelassene Fremde in Tirol mit `m` Monaten Aufenthalt, ohne Ausschluss, die nicht zum Kreis des Satzes 2
+    gehört (Status `.fremd`, keine Gleichstellungsfrage; `zwingendGeboten` ist deshalb ohne Wirkung). Für Drittstaatsangehörige im
+    Kreis des Satzes 2 gilt `musterGleichstellbar`. -/
 def musterFremd (m : Nat) : Person :=
   { status := .fremd, monateAufenthalt := m, dauerhaftNiedergelassen := true, wohnsitzOderAufenthaltTirol := true,
     tatsaechlichInTirol := true, grundversorgung := false, ausreisepflichtig := false, strafhaft := false,
@@ -182,7 +189,14 @@ theorem ohne_tirol_kein_anspruch :
     anspruch { musterStaatsbuerger with wohnsitzOderAufenthaltTirol := false } = nein := by
   decide
 
-/-- Monotonie: wer nach 60 Monaten Anspruch hat, behält ihn bei jeder längeren Aufenthaltsdauer (über die Fünfjahresfrist). -/
+/-- Derselbe Aufenthalt, verschiedener Status: Wer nicht zum Kreis des Satzes 2 gehört (`.fremd`), hat vor der Frist `nein`; wer dazu
+    gehört (`.gleichstellbar`), hängt von der Wertung ab. Der Status ist also eine Eingabe über den Kreis, kein Ergebnis. -/
+theorem fremd_gegen_gleichstellbar :
+    anspruch { musterFremd 59 with zwingendGeboten := ja } = nein ∧
+    anspruch { musterGleichstellbar 59 with zwingendGeboten := ja } = ja := by
+  decide
+
+/-- Monotonie nur für das Muster `musterFremd m` (nicht für jede `Person`): ab 60 Monaten Anspruch, bei jeder längeren Dauer. -/
 theorem anspruch_fremd_bleibt_nach_frist (m : Nat) (h : 60 ≤ m) :
     anspruch (musterFremd m) = ja := by
   unfold anspruch musterFremd fuenfJahre ausgeschlossen

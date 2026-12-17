@@ -51,20 +51,24 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 
 ## Befunde
 
-* **Eigenheim und Eigentumswohnung für natürliche Personen: Staatsbürgerschaft, Eigentum oder Baurecht und Finanzierung sind
-  feststehende Voraussetzungen** (`neubau_ohne_grund_nein`, `neubau_ohne_staatsbuerger_nein`): Fehlt eine davon, ist das Ergebnis
-  `nein`, auch wenn die Einkommensfrage offen ist.
-* **Die Einkommensgrenze gilt nicht für Mietwohnungen** (`mietwohnung_ohne_einkommensgrenze`): § 4 Abs 2 Satz 2 nimmt die
+* **Neubau (Eigenheim, Eigentumswohnung, Mietwohnung): Eigentum oder Baurecht und Finanzierung sind feststehende Voraussetzungen**
+  (`neubau_ohne_grund_nein`, `neubau_ohne_finanzierung_nein`): Fehlt eine davon, ist das Ergebnis `nein`, auch wenn die Einkommensfrage
+  offen ist. **Für natürliche Personen** gilt dasselbe für die Staatsbürgerschaft oder Gleichstellung
+  (`neubau_ohne_staatsbuerger_nein`, für jeden Neubau, nicht nur für das Eigenheim).
+* **Die Einkommensgrenze gilt nicht für Mietwohnungen** (`mietwohnung_ohne_einkommensgrenze`, Lesart zu Bedarf:
+  `lesarten_mietwohnung_bedarf`): § 4 Abs 2 Satz 2 nimmt die
   Errichtung und den Ersterwerb von Mietwohnungen aus. Bei Eigenheimen und Eigentumswohnungen bleibt die Grenze, die
   Verordnung (§ 18 Abs 1 lit e) legt sie fest; das Modell führt sie als Wertung.
 * **Erneuerung: 20 Jahre seit der Baubewilligung, scharf** (`erneuerung_20_jahre`): Mit 19 Jahren ist die Erneuerung nach § 10
   Abs 1 lit a ausgeschlossen, mit 20 Jahren nicht mehr.
-* **Wohnbeihilfe nimmt mit dem Einkommen ab und ist nie negativ** (`wohnbeihilfe_fallend`): Die Höhe ist der Unterschiedsbetrag
+* **Wohnbeihilfe nimmt bei gleichem Hundertsatz mit dem Einkommen ab** (`wohnbeihilfe_fallend`): Die Höhe ist der Unterschiedsbetrag
   zwischen anrechenbarem und zumutbarem Wohnungsaufwand (§ 16 Abs 1). Der zumutbare Aufwand ist ein Hundertsatz des Einkommens
-  (§ 16 Abs 3). Mehr Einkommen heißt also nie mehr Beihilfe.
-* **Wohnbeihilfe ist nach dem Rechtssatz keine Sozialhilfe** (Rechtsprechungssatz VwGH Ra 2017/01/0013, oben): Sie wird zusätzlich
-  zur Wohnbauförderung als „soziale Leistung“ gewährt (so der Rechtssatz). Im Modell bedeutet das nur, dass die Beihilfe nicht über die Mindestsicherung
-  gerechnet wird; das Modell prüft die Mindestsicherung nicht.
+  (§ 16 Abs 3). **Annahme:** ein einheitlicher Hundertsatz (`prozent` ist im Satz fest); § 16 Abs 3 lässt den Hundertsatz von Haushaltsgröße
+  und besonderen Umständen abhängen, ein gestaffelter Satz ist damit nicht ausgeschlossen. Unter dieser Annahme heißt mehr Einkommen
+  nie mehr Beihilfe. Die Beihilfe ist null, wenn der zumutbare Aufwand den anrechenbaren erreicht (`wohnbeihilfe_nie_negativ`, Entfaltung
+  der abgeschnittenen Subtraktion).
+* **Quelle zur Wohnbeihilfe: VwGH Ra 2017/01/0013 (oben, im Modell nicht verwendet):** Die Wohnbeihilfe ist dort keine
+  Sozialhilfeleistung (Wortlaut oben in »…«). Das Modell zieht daraus nichts; es prüft die Mindestsicherung nicht.
 * **Die Beihilfe ist scharf am Hundertsatz** (`zumutbar_beispiel`): Bei 25 % zumutbarem Aufwand und 120 000 Cent Einkommen
   sind es 30 000 Cent zumutbar, der Rest bis zum anrechenbaren Aufwand ist die Beihilfe.
 
@@ -78,6 +82,10 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 * Die Förderarten (Kredit, Zuschuss zum Schuldendienst, Einmalzuschuss) nach § 3 Abs 1 und § 11: nicht modelliert.
 * §§ 5 bis 9, 11 bis 14, 17 bis 23 (Kreditbedingungen, Rückforderung, Endabrechnung, Verfahren, Datenschutz, Beirat): nicht
   modelliert.
+* § 15 (Voraussetzungen der Wohnbeihilfe: Staatsbürgerschaft oder Gleichstellung, ständiger dringender Wohnbedarf, unzumutbare Belastung):
+  nicht modelliert; `wohnbeihilfeHoehe` rechnet nur den Unterschiedsbetrag nach § 16 Abs 1 und 3.
+* § 10 Abs 1 lit b bis d (Flächenwidmung, wirtschaftliche Vertretbarkeit, Bedarf bei der Erneuerung): nicht modelliert; ein `ja` für die
+  Erneuerung sagt nur, dass lit a, lit e und die Abs 2 Voraussetzungen erfüllt sind.
 * Die Gleichstellung nach dem Recht der Europäischen Union und Staatsverträgen (§ 3 Abs 2 lit a, § 15): eine Tatsache im Modell.
 
 ## Lesarten
@@ -209,9 +217,13 @@ def beispielEigenheimOhneStaatsbuerger : Fall :=
 def beispielEigenheimOffen : Fall :=
   { beispielEigenheim with haushaltseinkommenInGrenze := .offen }
 
-/-- Eine Person errichtet eine Mietwohnung; Bedarf und Einkommensgrenze entfallen (§ 4 Abs 2 Satz 2). -/
-def beispielMietwohnungOffen : Fall :=
+/-- Eine Person errichtet eine Mietwohnung; die Einkommensgrenze entfällt (§ 4 Abs 2 Satz 2), obwohl sie überschritten ist (`.nein`). -/
+def beispielMietwohnungOhneGrenze : Fall :=
   { beispielEigenheim with vorhaben := .mietwohnung, haushaltseinkommenInGrenze := .nein }
+
+/-- Wie `beispielMietwohnungOhneGrenze`, aber ohne dringenden Bedarf (Lesart zu § 4 Abs 2 Satz 2: Bedarf entfällt mit). -/
+def beispielMietwohnungOhneBedarf : Fall :=
+  { beispielMietwohnungOhneGrenze with bedarfDringend := false }
 
 /-- Erneuerung mit 19 Jahren seit der Baubewilligung: noch nicht zulässig. -/
 def beispielErneuerung19 : Fall :=
@@ -223,13 +235,20 @@ def beispielErneuerung20 : Fall :=
 
 /-! ## Sätze -/
 
-/-- Feststehend schlägt offen: fehlt die Staatsbürgerschaft, ist ein Eigenheim für eine natürliche Person `nein`. -/
+/-- Feststehend schlägt offen: fehlt die Staatsbürgerschaft oder Gleichstellung, ist jeder Neubau (Eigenheim, Eigentumswohnung,
+    Mietwohnung) einer natürlichen Person `nein`. -/
 theorem neubau_ohne_staatsbuerger_nein (f : Fall) (h1 : f.werber = .natuerlichePerson)
-    (h2 : f.vorhaben = .eigenheim) (h3 : f.staatsbuergerOderGleichgestellt = false) : ergebnis f = .nein := by
+    (h2 : f.vorhaben ≠ .erneuerung) (h3 : f.staatsbuergerOderGleichgestellt = false) : ergebnis f = .nein := by
   unfold ergebnis neubauFeststehendAusgeschlossen
-  simp [h1, h2, h3]
+  cases hv : f.vorhaben <;> simp_all
 
-/-- Feststehend schlägt offen: ohne Eigentum oder Baurecht gibt es für einen Neubau einer natürlichen Person kein `ja`
+/-- Feststehend schlägt offen: ohne gesicherte Finanzierung (§ 4 Abs 1 lit a) ist jeder Neubau `nein`, auch bei offener Einkommensfrage. -/
+theorem neubau_ohne_finanzierung_nein (f : Fall) (h2 : f.vorhaben ≠ .erneuerung)
+    (h3 : f.finanzierungGesichert = false) : ergebnis f = .nein := by
+  unfold ergebnis neubauFeststehendAusgeschlossen
+  cases hv : f.vorhaben <;> simp_all
+
+/-- Feststehend schlägt offen: ohne Eigentum oder Baurecht (§ 4 Abs 1 lit e) gibt es für einen Neubau (jeden Werber) kein `ja`
     und kein `offen`, sondern `nein`. -/
 theorem neubau_ohne_grund_nein (f : Fall) (h2 : f.vorhaben ≠ .erneuerung)
     (h3 : f.eigentumOderBaurecht = false) : ergebnis f = .nein := by
@@ -242,6 +261,15 @@ theorem mietwohnung_ohne_einkommensgrenze (f : Fall) (h : f.vorhaben = .mietwohn
   unfold ergebnis
   simp [h, h1, einkommensgrenzeGilt]
 
+/-- Lesart zu § 4 Abs 2 Satz 2 (Mietwohnung): Das Modell nimmt Bedarf und Einkommen aus, das Ergebnis ist `ja` auch ohne dringenden
+    Bedarf. In der engen Lesart (nur lit b ausgenommen) bliebe der Bedarf Voraussetzung; `bedarfFehltEngeLesart` zeigt den Unterschied. -/
+def bedarfFehltEngeLesart (f : Fall) : Bool :=
+  f.vorhaben == .mietwohnung && !f.bedarfDringend
+
+theorem lesarten_mietwohnung_bedarf :
+    ergebnis beispielMietwohnungOhneBedarf = .ja ∧ bedarfFehltEngeLesart beispielMietwohnungOhneBedarf = true := by
+  decide
+
 /-- § 10 Abs 1 lit a: Mit 19 Jahren seit der Baubewilligung ist die Erneuerung nicht zulässig, mit 20 Jahren schon. -/
 theorem erneuerung_20_jahre :
     ergebnis beispielErneuerung19 = .nein ∧ erneuerungFeststehendAusgeschlossen beispielErneuerung20 = false := by
@@ -252,7 +280,8 @@ theorem erneuerung_20_jahre :
 theorem zumutbar_beispiel : zumutbarerAufwand 25 120000 = 30000 ∧ wohnbeihilfeHoehe 50000 25 120000 = 20000 := by
   decide
 
-/-- Wohnbeihilfe nimmt mit dem Einkommen nie zu (§ 16 Abs 1 und 3): mehr Einkommen, nie mehr Beihilfe. -/
+/-- Wohnbeihilfe nimmt bei festem Hundertsatz `prozent` mit dem Einkommen nie zu (§ 16 Abs 1 und 3): mehr Einkommen, nie mehr
+    Beihilfe. Die Annahme eines einheitlichen Hundertsatzes steht im Befund. -/
 theorem wohnbeihilfe_fallend (anrechenbar prozent e1 e2 : Nat) (h : e1 ≤ e2) :
     wohnbeihilfeHoehe anrechenbar prozent e2 ≤ wohnbeihilfeHoehe anrechenbar prozent e1 := by
   unfold wohnbeihilfeHoehe zumutbarerAufwand

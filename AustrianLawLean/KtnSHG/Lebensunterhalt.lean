@@ -28,12 +28,16 @@ Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
 
 ## Befunde
 
-* **Mehr Personen, mehr Geld (`haushalt_steigt`):** Die Summe steigt nie, wenn eine erwachsene Person dazukommt (ab zwei
-  Personen; für den Übergang von eins auf zwei gilt die Lesart der Z 2). **Je Person weniger (`pro_kopf_sinkt`):** Nur für den
+* **Mehr Personen, mehr Geld (`haushalt_steigt`):** Die Summe sinkt nie, wenn eine erwachsene Person dazukommt (für jede
+  Personenzahl `n`, auch 0 und 1; im Modell steigt sie sogar streng: 70, 140, 185, 230 v. H.; für den Übergang von eins auf zwei
+  gilt die Lesart der Z 2). **Je Person weniger (`pro_kopf_sinkt`):** Nur für den
   Übergang von zwei auf drei Erwachsene ist das nachgerechnet (185 v. H. auf drei, 140 v. H. auf zwei); eine allgemeine
   Aussage über alle Personenzahlen ist nicht bewiesen.
-* **Der Wohnbedarf ist ein Viertel der Summe (`wohnbedarf_viertel`):** Die Summe nach Abs 2 umfasst Lebensunterhalt und
-  Wohnbedarf zusammen; der Wohnbedarf sind 25 v. H. davon (Abs 5), der Rest ist der Lebensunterhalt.
+* **Der Wohnbedarf ist ein Viertel der Summe (`wohnbedarf_hoechstens_viertel`, `wohnbedarf_viertel`):** Die Summe nach Abs 2
+  umfasst Lebensunterhalt und Wohnbedarf zusammen; der Wohnbedarf sind 25 v. H. davon (Abs 5), der Rest ist der Lebensunterhalt.
+  Allgemein bewiesen ist: Im Modell ist der Wohnbedarf die abgerundete Viertelung (`4 * Wohnbedarf ≤ Summe < 4 * Wohnbedarf + 4`
+  in Cent); der Lebensunterhalt als Rest wird damit bei nicht aufgehender Rechnung aufgerundet (Beispiel mit 101 Cent). Das
+  Zahlenbeispiel mit 1 000 Euro Richtsatz (`wohnbedarf_viertel`) ist nur ein Beispiel.
 * **Zwei Erwachsene mit einem Kind (`beispiel_zwei_erwachsene_ein_kind`):** Mit einem Richtsatz von 1 000 Euro (Parameter, kein
   Betrag der Verordnung) ergibt sich eine Summe von 1 610 Euro: 1 400 Euro für die beiden Erwachsenen und 210 Euro (21 v. H.) für
   das Kind.
@@ -81,13 +85,13 @@ def alleinerziehendZuschlagPct : Nat → Nat
 def alleinerziehendPct (k : Nat) : Nat :=
   alleinstehendPct + minderjaehrigPct k + alleinerziehendZuschlagPct k
 
-/-- Summe in Cent: Prozentsatz des Richtsatzes (in Cent), ohne Rundung. -/
+/-- Summe in Cent: Prozentsatz des Richtsatzes (in Cent); die Division rundet ab (Natürliche Zahlen). -/
 def summe (richtsatz pct : Nat) : Nat := richtsatz * pct / 100
 
 /-- § 12 Abs 5: Der Wohnbedarf ist 25 v. H. der Summe (in Cent). -/
 def wohnbedarf (summeCent : Nat) : Nat := summeCent * 25 / 100
 
-/-- Mehr erwachsene Personen im Haushalt: die Summe steigt nie. -/
+/-- Mehr erwachsene Personen im Haushalt: die Summe sinkt nie (schwach steigend, für jede Personenzahl). -/
 theorem haushalt_steigt (n : Nat) : haushaltErwachsenPct n ≤ haushaltErwachsenPct (n + 1) := by
   match n with
   | 0 => decide
@@ -99,7 +103,7 @@ theorem haushalt_steigt (n : Nat) : haushaltErwachsenPct n ≤ haushaltErwachsen
 theorem pro_kopf_sinkt : haushaltErwachsenPct 3 * 2 < haushaltErwachsenPct 2 * 3 := by
   decide
 
-/-- Der Zuschlag für alleinerziehende Personen steigt mit der Zahl der Kinder nie. -/
+/-- Der Zuschlag für alleinerziehende Personen sinkt mit der Zahl der Kinder nie (schwach steigend). -/
 theorem zuschlag_steigt (k : Nat) :
     alleinerziehendZuschlagPct k ≤ alleinerziehendZuschlagPct (k + 1) := by
   match k with
@@ -108,6 +112,14 @@ theorem zuschlag_steigt (k : Nat) :
   | 2 => decide
   | 3 => decide
   | k + 4 => show 27 + 3 * (k + 1) ≤ 27 + 3 * (k + 1 + 1); omega
+
+/-- Allsatz: Der Wohnbedarf ist das abgerundete Viertel der Summe (§ 12 Abs 5, 25 v. H.). -/
+theorem wohnbedarf_hoechstens_viertel (s : Nat) : wohnbedarf s * 4 ≤ s ∧ s < wohnbedarf s * 4 + 4 := by
+  unfold wohnbedarf; omega
+
+/-- Nicht aufgehende Rechnung: bei 101 Cent Summe sind 25 Cent Wohnbedarf, der Rest 76 Cent (Rundungsbeispiel). -/
+theorem wohnbedarf_rundung : wohnbedarf 101 = 25 ∧ 101 - wohnbedarf 101 = 76 := by
+  decide
 
 /-- Der Wohnbedarf ist ein Viertel der Summe, der Lebensunterhalt der Rest (Beispiel mit 1 000 Euro Richtsatz, zwei Erwachsene). -/
 theorem wohnbedarf_viertel :

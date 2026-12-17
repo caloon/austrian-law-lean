@@ -52,7 +52,8 @@ open NOeSHAG.Ersatz in
     verlangen?
     **Antwort:** Ja, das Geschenk fällt in das Fenster des § 33 Abs 1 (ein Jahr vor dem Beginn bis drei Jahre nach
     dem Ende), sofern das Grundstück nicht nach § 7 Abs 2 Z 4 von der Verwertung ausgenommen war (§ 33 Abs 1 Satz 2).
-    Der Ersatz ist mit dem Geschenkwert begrenzt (§ 33 Abs 2). **Annahme:** Monatsgenaue Zählung. -/
+    Der Ersatz ist mit dem Geschenkwert begrenzt (§ 33 Abs 2). **Annahmen:** Monatsgenaue Zählung; geprüft ist nur das Zeitfenster, nicht die weitere Voraussetzung des Rechtsanspruchs nach § 31 Abs 1
+    und nicht die Verwertungsausnahme. -/
 theorem geschenk_mai_2025 :
     geschenkfristOffen (2025 * 12 + 6) (2026 * 12 + 5) (2025 * 12 + 4) = true := by
   decide

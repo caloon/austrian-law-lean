@@ -57,9 +57,11 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
 * **Die förderbare Wohnnutzfläche wächst mit der Personenzahl, aber nie über 150 m²** (`flaeche_monoton`, `flaeche_deckel`): 55,
   65, 80 und 90 m² für eins bis vier nahestehende Personen, danach je Person 10 m² mehr, höchstens 150 m² (§ 11 Abs 1 und 4).
   Die Funktion ist monoton, und die Obergrenze wird bei genau zehn nahestehenden Personen erreicht (neun ergibt 140 m²).
-* **Aufgabe der alten Wohnung binnen zwölf Monaten, sonst nur mit Erstreckung bis drei Jahre** (`frist_zwoelf_monate`): Die
-  Frist ist ein Pflichtfeld. Bis 12 Monate ist sie ohne Erstreckung zulässig, bis 36 Monate nur mit der Erstreckung nach § 8
-  Abs 3 (Ermessen, `offen`), darüber nie.
+* **Aufgabe der alten Wohnung binnen zwölf Monaten, sonst nur mit Erstreckung bis drei Jahre** (`frist_zwoelf_monate`,
+  `absehen_ist_ermessen`): Die Frist ist ein Pflichtfeld. Ohne Dienstnehmerwohnung und ohne Absehen nach Abs 3 Satz 2 (Hypothese
+  `absehenAbs3Satz2 = .nein` der Sätze) ist sie bis 12 Monate ohne Erstreckung zulässig, bis 36 Monate nur mit der Erstreckung nach
+  Abs 3 (Ermessen, `offen`), darüber nie. Das Absehen bei Miteigentum und Austragwohnung (‚kann‘) ist Ermessen und bleibt `offen`,
+  solange es niemand entscheidet.
 * **Grundstücksbedarf unter 400 m² je Wohnung: strikt** (`grundstueck_400_strikt`): „unterschreitet“ heißt `<`. Bei 400 m² je
   Wohnung ist die Grenze nicht erfüllt; bei 399 m² je Wohnung ist sie erfüllt (§ 21 Abs 2 Z 4 lit a).
 * **Übergabe nicht länger als zwölf Monate zurück, auf den Monat genau** (`uebergabe_12_monate`): 12 Monate sind zulässig, 13
@@ -104,8 +106,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 structure Fall where
   /-- § 8 Abs 1 Z 1 mit § 9 Abs 1: österreichische Staatsbürgerschaft oder Gleichstellung. -/
   staatsbuergerOderGleichgestellt : Bool
-  /-- § 8 Abs 1 Z 2 und Abs 2: volljährig oder ein wichtiger Grund für eine Ausnahme. -/
-  volljaehrigOderWichtigerGrund : Bool
+  /-- § 8 Abs 1 Z 2: volljährig (Tatsache). -/
+  volljaehrig : Bool
+  /-- § 8 Abs 2: ist die Person nicht volljährig, kann aus wichtigen Gründen abgesehen werden (Ermessen, unbestimmter Rechtsbegriff:
+      Wertung; ohne Wirkung, wenn die Person volljährig ist). -/
+  absehenVolljaehrigkeit : Wertung
   /-- § 8 Abs 1 Z 3 (mit § 10): nachgewiesener Wohnbedarf. -/
   wohnbedarf : Bool
   /-- § 8 Abs 1 Z 4: Absicht, die Wohnung als Hauptwohnsitz zu nutzen. -/
@@ -114,9 +119,10 @@ structure Fall where
   aufgabefristMonate : Nat
   /-- § 8 Abs 3 Satz 3: Erstreckung der Frist auf bis zu drei Jahre, nach berücksichtigungswürdigen Gründen (Ermessen). -/
   erstreckungAbs3 : Wertung
-  /-- § 8 Abs 3 Satz 1 und 2: Absehen von der Aufgabepflicht (Dienstnehmerwohnung; Miteigentum, Austragwohnung). Die
-      Tatsache wird als gegeben eingegeben, auch wenn der Gesetzestext bei Miteigentum und Austragwohnung „kann“ sagt. -/
-  aufgabeEntfaelltAbs3 : Bool
+  /-- § 8 Abs 3 Satz 1: Bezug einer Dienstnehmerwohnung (Tatsache; dann ist von der Aufgabe abzusehen). -/
+  dienstnehmerwohnung : Bool
+  /-- § 8 Abs 3 Satz 2: Absehen bei Miteigentum oder Austragwohnung (Ermessen, Wertung). -/
+  absehenAbs3Satz2 : Wertung
   /-- § 21 Abs 2 Z 3 lit a, Ausnahme für den Erwerb durch den Erstmieter bzw die Erstmieterin. -/
   erstmieterErwerb : Bool
   /-- § 8 Abs 1 Z 6 und Abs 4: Haushaltseinkommen innerhalb der Verordnungsgrenze. -/
@@ -134,17 +140,26 @@ structure Fall where
   wohnungenInAnlage : Nat
   deriving Repr
 
-/-- § 8 Abs 1 Z 1 und 2, Z 3, Z 4 und § 9 Abs 1: Die feststehenden persönlichen Voraussetzungen. -/
+/-- § 8 Abs 1 Z 1, Z 3, Z 4 und § 9 Abs 1: Die feststehenden persönlichen Voraussetzungen (Tatsachen; `wohnbedarf` ‚nachweisen kann‘ und
+    `hauptwohnsitzAbsicht` ‚erweisliche oder aus den Umständen hervorgehende Absicht‘ sind als entschieden eingegeben, nicht als Wertung
+    geführt, ein `false` heißt hier ‚nicht erfüllt‘). -/
 def persoenlichFestAusgeschlossen (f : Fall) : Bool :=
-  !f.staatsbuergerOderGleichgestellt || !f.volljaehrigOderWichtigerGrund || !f.wohnbedarf || !f.hauptwohnsitzAbsicht
+  !f.staatsbuergerOderGleichgestellt || !f.wohnbedarf || !f.hauptwohnsitzAbsicht
+
+/-- § 8 Abs 1 Z 2 mit Abs 2: volljährig, sonst die Wertung des Absehens aus wichtigen Gründen. -/
+def volljaehrigWertung (f : Fall) : Wertung :=
+  if f.volljaehrig then .ja else f.absehenVolljaehrigkeit
 
 /-- § 8 Abs 1 Z 5 mit Abs 3: Bis zwölf Monate ist die Frist ohne Erstreckung zulässig, bis drei Jahre nur mit der
-    Erstreckung (Wertung), darüber nie. Ein Absehensgrund nach Abs 3 Satz 1 und 2 hebt die Frist auf. Ergebnis als Wertung. -/
+    Erstreckung (Wertung), darüber nie. Bei einer Dienstnehmerwohnung ist von der Aufgabe abzusehen (Satz 1, Tatsache); das Absehen
+    nach Satz 2 ist Ermessen (Wertung) und gilt, wenn es `ja` ist. Ergebnis als Wertung. -/
 def fristWertung (f : Fall) : Wertung :=
-  if f.aufgabeEntfaelltAbs3 then .ja
-  else if f.aufgabefristMonate ≤ 12 then .ja
-  else if 36 < f.aufgabefristMonate then .nein
-  else f.erstreckungAbs3
+  if f.dienstnehmerwohnung then .ja
+  else
+    Wertung.oder f.absehenAbs3Satz2
+      (if f.aufgabefristMonate ≤ 12 then .ja
+       else if 36 < f.aufgabefristMonate then .nein
+       else f.erstreckungAbs3)
 
 /-- § 21 Abs 2 Z 4 lit a: Der Grundstücksbedarf unterschreitet 400 m² je Wohnung (strikt). -/
 def grundstueckOk (f : Fall) : Bool :=
@@ -155,11 +170,13 @@ def uebergabeOk (f : Fall) : Bool :=
   decide (f.uebergabeMonate ≤ 12) || f.erstmieterErwerb
 
 /-- Eigentumsförderung nach § 21, Ergebnis. Feststehende Ausschlüsse (persönlich, Grundstück, Übergabe, Abs 1 Z 1 lit a bis c)
-    ergeben `nein`, bevor Einkommen und Erstreckung zählen (`feststehend schlägt offen`). -/
+    ergeben `nein`, bevor Volljährigkeitsausnahme, Einkommen und Erstreckung zählen (`feststehend schlägt offen`). `ja` heißt nur,
+    dass die modellierten Voraussetzungen erfüllt sind und eine Förderung gewährt werden kann (§ 21 Abs 1 ‚kann‘), nicht dass sie zu
+    gewähren ist. -/
 def ergebnis (f : Fall) : Wertung :=
   if persoenlichFestAusgeschlossen f || !grundstueckOk f || !uebergabeOk f || !f.dreiWohnungenOderBaulandModell
       || !f.eigentumErworben then .nein
-  else Wertung.und (fristWertung f) f.einkommenInGrenze
+  else Wertung.und (volljaehrigWertung f) (Wertung.und (fristWertung f) f.einkommenInGrenze)
 
 /-! ## Wohnnutzfläche (§ 11) -/
 
@@ -193,8 +210,9 @@ theorem roh_schritt (k : Nat) : rohFlaeche k ≤ rohFlaeche (k + 1) := by
 /-- Eine Wohnung in einem Bau mit drei Wohnungen, Staatsbürgerin, alles erfüllt, Frist sieben Monate, Einkommen nach der
     Verordnung eingehalten, Grundstück 1 000 m² für drei Wohnungen (333 m² je Wohnung). -/
 def beispielErfuellt : Fall :=
-  { staatsbuergerOderGleichgestellt := true, volljaehrigOderWichtigerGrund := true, wohnbedarf := true,
-    hauptwohnsitzAbsicht := true, aufgabefristMonate := 7, erstreckungAbs3 := .offen, aufgabeEntfaelltAbs3 := false,
+  { staatsbuergerOderGleichgestellt := true, volljaehrig := true, absehenVolljaehrigkeit := .nein, wohnbedarf := true,
+    hauptwohnsitzAbsicht := true, aufgabefristMonate := 7, erstreckungAbs3 := .offen, dienstnehmerwohnung := false,
+    absehenAbs3Satz2 := .nein,
     erstmieterErwerb := false, einkommenInGrenze := .ja,
     dreiWohnungenOderBaulandModell := true, eigentumErworben := true, uebergabeMonate := 3,
     grundstuecksbedarfM2 := 1000, wohnungenInAnlage := 3 }
@@ -237,22 +255,32 @@ theorem uebergabe_12_monate :
 
 /-- § 8 Abs 1 Z 5 und Abs 3: bis zwölf Monate `ja`, zwischen zwölf und sechsunddreißig Monaten die Erstreckung (Wertung),
     darüber `nein`. Die Grenzen liegen bei 12 und 36 Monaten. -/
-theorem frist_mittel (f : Fall) (h0 : f.aufgabeEntfaelltAbs3 = false) (h1 : 12 < f.aufgabefristMonate)
+theorem frist_mittel (f : Fall) (h0 : f.dienstnehmerwohnung = false) (h0' : f.absehenAbs3Satz2 = .nein) (h1 : 12 < f.aufgabefristMonate)
     (h2 : f.aufgabefristMonate ≤ 36) : fristWertung f = f.erstreckungAbs3 := by
   unfold fristWertung
   have h3 : ¬ f.aufgabefristMonate ≤ 12 := by omega
   have h4 : ¬ 36 < f.aufgabefristMonate := by omega
-  simp [h0, h3, h4]
+  simp [h0, h0', h3, h4, Wertung.oder] <;> cases f.erstreckungAbs3 <;> rfl
 
-theorem frist_zwoelf_monate (f : Fall) (h0 : f.aufgabeEntfaelltAbs3 = false) :
+/-- § 8 Abs 1 Z 5 und Abs 3 (ohne Absehensgründe, also bei `dienstnehmerwohnung = false` und `absehenAbs3Satz2 = .nein`): bis zwölf
+    Monate `ja`, über sechsunddreißig Monate `nein`. -/
+theorem frist_zwoelf_monate (f : Fall) (h0 : f.dienstnehmerwohnung = false) (h0' : f.absehenAbs3Satz2 = .nein) :
     (f.aufgabefristMonate ≤ 12 → fristWertung f = .ja) ∧
       (36 < f.aufgabefristMonate → fristWertung f = .nein) := by
   unfold fristWertung
   constructor
-  · intro h; simp [h]
+  · intro h; simp [h, h0, h0', Wertung.oder]
   · intro h
     have h1 : ¬ f.aufgabefristMonate ≤ 12 := by omega
-    simp [h1, h, h0]
+    simp [h1, h, h0, h0', Wertung.oder]
+
+/-- Absehen nach Satz 2 ist Ermessen: Bei offener Entscheidung bleibt die Frist über zwölf Monate ohne Erstreckung `offen`
+    (kein stilles `ja`); bei einer Dienstnehmerwohnung ist sie `ja`; ist die Volljährigkeitsausnahme offen, bleibt das Ergebnis offen. -/
+theorem absehen_ist_ermessen :
+    fristWertung { beispielErfuellt with aufgabefristMonate := 40, absehenAbs3Satz2 := .offen } = .offen ∧
+    fristWertung { beispielErfuellt with aufgabefristMonate := 40, dienstnehmerwohnung := true } = .ja ∧
+    ergebnis { beispielErfuellt with volljaehrig := false, absehenVolljaehrigkeit := .offen } = .offen := by
+  decide
 
 /-- Monotonie der Wohnnutzfläche: mehr Personen, nie weniger Fläche (für `n ≤ m`). -/
 theorem flaeche_monoton (n m : Nat) (h : n ≤ m) : wohnnutzflaecheM2 n ≤ wohnnutzflaecheM2 m := by

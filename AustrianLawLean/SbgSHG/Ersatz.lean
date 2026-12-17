@@ -32,15 +32,19 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
 
 ## Befunde
 
-* **Fünfjahresfrist nur bei Unterbringung (`frist_grenze_heim`):** Die Frist des § 45 Abs 1 gilt nach ihrem Wortlaut
-  für die Hilfegewährung nach § 17 (Unterbringung in Anstalten oder Heimen). Für andere Hilfen nennt die Vorschrift
+* **Fünfjahresfrist nur bei Unterbringung (`frist_grenze_heim`):** Die Frist des § 45 Abs 1 gilt in der Lesart des Modells
+  (‚bei der Hilfegewährung nach § 17‘ als Geltungsbereich der Frist, nicht nur als Zuständigkeit) für die Hilfegewährung nach § 17 (Unterbringung in Anstalten oder Heimen). Für andere Hilfen nennt die Vorschrift
   keine Frist (`ausserhalb_heim_nicht_geregelt`); das Modell sagt dort „nicht geregelt“, nicht „verjährt“ oder „offen“.
-* **Frist läuft rückwärts nicht aus (`frist_frueher_nie_spaeter`):** Ist die Frist im Jahr `k` noch offen, war sie
-  es in jedem früheren Jahr ebenfalls.
-* **Kinder und Eltern (`kostenersatz_entfaellt_eltern_kind`):** Kinder müssen ihren Eltern gegenüber nie Ersatz
-  leisten. Eltern müssen nicht zahlen, wenn das Kind großjährig ist (`kostenersatz_entfaellt_eltern_grenze`).
-* **Zeitraum der Hilfe (`zurechenbar_grenze`):** Einkommen, das nach dem Zeitraum der Hilfe zufließt, begründet keinen
-  Ersatz (monatsgenau gezählt).
+* **Eine noch offene Frist war in jedem früheren Jahr offen (`frist_frueher_nie_spaeter`):** Ist die Frist im Jahr `k` noch offen,
+  war sie es in jedem früheren Jahr `k'` ebenfalls (auch vor dem Hilfejahr, die Rechnung kennt dort keine Einschränkung).
+* **Kinder und Eltern (`kostenersatz_entfaellt_eltern_kind`):** Der Kostenersatz entfällt nach § 44 Abs 2 lit a für Kinder gegenüber Eltern
+  (Lesart der Richtung: wer Ersatz leisten soll, ist das Kind) und nach lit b für Eltern, wenn das Kind großjährig ist
+  (`kostenersatz_entfaellt_eltern_grenze`). Für alle anderen Verhältnisse entfällt er nach Abs 2 nicht; ob er sonst besteht, ist hier nicht
+  entschieden.
+* **Zeitraum der Hilfe (`zurechenbar_grenze`):** Als Monatsintervall gerechnet, ist Einkommen von außerhalb des Hilfezeitraums nicht
+  zurechenbar. Das ist nur eine der Voraussetzungen des Ersatzes (`voraussetzungenErfuellt` nennt alle modellierten); der Satz beweist
+  die Intervallgrenzen, nicht schon ‚kein Ersatz‘. ‚Zugerechnet werden kann‘ (§ 43 Abs 1 Satz 3) ist eine Wertung, ‚nachträglich hervorgekommen‘
+  nicht ‚zugeflossen‘; das Modell nimmt einen zusammenhängenden Hilfezeitraum an (bei unterbrochener Hilfe sagt der Text nichts).
 * **Erbenhaftung nach dem Nachlass (`erbenhaftung_min`):** Die Erben haften höchstens bis zum Nachlasswert und
   höchstens bis zur Höhe der Kosten.
 
@@ -51,6 +55,8 @@ Ganz-oder-nichts gelesen, siehe „Nicht modelliert“.
 
 ## Nicht modelliert
 
+* § 43 Abs 1 Satz 2 (Bemessung nach Kalendermonaten unter Berücksichtigung des zur Zeit der Hilfeleistung zur Verfügung stehenden
+  Einkommens): nicht modelliert.
 * Die Hemmung und Unterbrechung der Frist (§ 45 Abs 1 Satz 2 verweist auf die §§ 1494 bis 1497 ABGB und auf das
   Parteiengehör nach § 45 Abs 3 AVG), nicht ausgeführt.
 * Der Begriff „hinreichendes Einkommen“ (§ 43 Abs 1) und der Begriff der „Unterhaltspflicht“ (§ 44 Abs 1); beides geht
@@ -119,7 +125,7 @@ def erbenhaftung (nachlass kosten : Nat) : Nat :=
   min nachlass kosten
 
 /-- § 43 Abs 1 Satz 1, 3 und 4: Die Tatsachen für den Ersatz (hinreichendes Einkommen, Zurechenbarkeit zum Hilfezeitraum,
-    kein Gefährden des Erfolgs der Hilfe) sind alle erfüllt. Die Schwelle „hinreichend“ und die Wertung „insoweit“
+    kein Gefährden des Erfolgs der Hilfe) sind alle erfüllt; `true` heißt ‚alle modellierten Voraussetzungen‘. Die Schwelle „hinreichend“ und die Wertung „insoweit“
     sind nicht modelliert. -/
 def voraussetzungenErfuellt (einkommenHinreichend zurechenbar erfolgNichtGefaehrdet : Bool) : Bool :=
   einkommenHinreichend && zurechenbar && erfolgNichtGefaehrdet
@@ -145,7 +151,7 @@ example : geltendmachungsfrist true 2025 2030 = .laeuft ∧
 
 /-- Befund `frist_frueher_nie_spaeter`: Eine im Jahr `k` noch laufende Frist lief in jedem Jahr `k'` ab dem Hilfejahr
     `j` bis `k` ebenfalls. -/
-theorem frist_frueher_nie_spaeter (j k k' : Nat) (_hj : j ≤ k') (h : k' ≤ k)
+theorem frist_frueher_nie_spaeter (j k k' : Nat) (h : k' ≤ k)
     (hl : geltendmachungsfrist true j k = .laeuft) :
     geltendmachungsfrist true j k' = .laeuft := by
   unfold geltendmachungsfrist at hl ⊢
@@ -168,7 +174,7 @@ theorem kostenersatz_entfaellt_eltern_grenze :
     kostenersatzEntfaellt .elternGegenueberKind true = true := by
   decide
 
-/-- Beispiel: Ein sonstiger Unterhaltspflichtiger bleibt ersatzpflichtig. -/
+/-- Beispiel: Für einen sonstigen Unterhaltspflichtigen entfällt der Kostenersatz nach § 44 Abs 2 nicht. -/
 example : kostenersatzEntfaellt .sonstige true = false := by decide
 
 /-- § 43 Abs 1 Satz 3: Zurechenbarkeit mit beiden Grenzen. Hilfe von Monat 200 bis 211: Monat 200 und 211 gehören

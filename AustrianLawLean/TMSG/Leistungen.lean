@@ -49,13 +49,20 @@ Nicht abgefragt: Für § 6 und § 14 ist keine Rechtsprechung gelesen. Keine Rec
 * **Kaution nach der Wohnkosten-Grenze (`kaution_grenze_115`):** Bei 115 v. H. des Höchstbetrages ist die Übernahme noch
   möglich, bei einem Cent mehr nicht (Lesart: „um mehr als 15 v. H.“). Zwischen 100 und 115 v. H. gilt nach Satz 1 nur eine
   anteilige Übernahme; das Modell sagt dort nur, dass die Übernahme nicht ausgeschlossen ist.
-* **Zwölf Monatszuschläge zu je 15 v. H. ergeben 180 v. H. (`zwoelf_monate_gleich_einmal`):** Das ist reine Rechnung. Ob beide
+* **Zwölf Monatsleistungen zu je höchstens 15 v. H. bleiben unter 180 v. H. (`zwoelf_monate_einmal_zulaessig`):** Rechnung über beide
+  Funktionen. Ob beide
   Grenzen im selben Jahr nebeneinander gelten, sagt der Wortlaut nicht; das Modell nimmt es nicht an.
 
 ## Nicht modelliert
 
 * Ob eine Wohnung „angemessen“ und die Nutzfläche „einfacher Wohnverhältnisse“ ausreichend ist (Wertung ohne Modell; Parameter).
 * Die besonders berücksichtigungswürdigen Gründe (§ 6 Abs 1 Satz 2) sind eine Wertung, die der Aufrufer ausdrücklich setzt.
+* Mietverhältnis kürzer als ein Monat: im Modell nicht von ‚kein Mietverhältnis‘ (`mietMonate = 0`) unterscheidbar; das Ergebnis `ja`
+  dort ist eine Lesart (Satz 2 spricht von einem ‚kürzeren Zeitraum‘). Die Monate sind die kleinste Einheit des Modells.
+* Fristberechnung mit Kalender für § 6 Abs 3 (Feiertag am letzten Tag, Verschiebung) und die Wirkung der Sechsmonatssperre (`sperreMonate`
+  ist nur eine Konstante, keine Aussage).
+* § 14 Abs 2: Leistungen zur Befriedigung des Wohnbedarfes können in besonderen Härtefällen auch über die Höchstbeträge hinaus gewährt
+  werden; `kautionNichtAusgeschlossen` ist nur die Regel des Abs 3 lit d.
 * Die Kostenanteile bei Überschreitung zwischen 100 und 115 v. H. („nur anteilsmäßig“, Rundung): nicht modelliert.
 * Erstausstattung, Haushaltsgeräte, Hausrat (§ 14 Abs 3 lit a bis c) und die Pauschalen der Verordnung nach § 14 Abs 4.
 * Sachleistungen und die Hilfe zur Arbeit (§ 11), Selbstbehalt bei Zuweisung (§ 6 Abs 5) und Widerruf (§ 6 Abs 6).
@@ -74,7 +81,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 structure Zuweisungslage where
   /-- Dauer des aufrechten Mietverhältnisses im Zeitpunkt des Antrages in Monaten; 0 heißt: kein Mietverhältnis (Lesart). -/
   mietMonate : Nat
-  /-- Die Wohnnutzfläche reicht aus (§ 6 Abs 1 Satz 5, Tatsache). -/
+  /-- Die Wohnnutzfläche reicht aus (§ 6 Abs 1 Satz 5; der Text sagt ‚angemessen abdecken zu können‘, ein unbestimmter Rechtsbegriff, hier
+      als entschieden eingegeben, `false` heißt ‚reicht nicht‘). -/
   flaecheAusreichend : Bool
   /-- Der Hilfesuchende stimmt ausdrücklich zu (§ 6 Abs 1 Satz 6, Tatsache). -/
   zustimmung : Bool
@@ -90,8 +98,9 @@ def zuweisung (z : Zuweisungslage) : Wertung :=
   else if z.mietMonate = 0 then ja
   else nicht z.beruecksichtigungswuerdig
 
-/-- § 6 Abs 3: Die Zuweisung erlischt, wenn sie binnen vier Wochen nicht angenommen wird. Lesart: vier Wochen = 28 Tage nach der
-    Zuweisung; der Tag der Zuweisung zählt nicht mit (nicht geregelt). -/
+/-- § 6 Abs 3: Die Zuweisung erlischt, wenn sie binnen vier Wochen nicht angenommen wird. `angenommen` heißt: binnen der Frist angenommen
+    (eine verspätete Annahme ist hier `false`). Lesart: vier Wochen = 28 Tage nach der Zuweisung; der Tag der Zuweisung zählt nicht mit
+    (nicht geregelt). Vereinfachung: keine Fristberechnung mit Kalender (Fristende auf Feiertag, Verschiebung), nur Tageszählung. -/
 def erloschen (tageNachZuweisung : Nat) (angenommen : Bool) : Bool :=
   !angenommen && decide (28 < tageNachZuweisung)
 
@@ -110,8 +119,9 @@ def einmalZulaessig (ausgangsbetrag betrag : Nat) : Bool :=
 def kautionObergrenze (betrag : Nat) : Nat := 3 * betrag
 
 /-- § 14 Abs 3 lit d Satz 3: Übersteigt der Wohnaufwand den Höchstbetrag um mehr als 15 v. H., darf die Kaution nicht übernommen
-    werden. Übernehmbar ist also, was höchstens 115 v. H. des Höchstbetrages beträgt (beide in Cent). -/
-def kautionUebernehmbar (aufwand hoechstbetrag : Nat) : Bool :=
+    werden. `true` heißt nur: nicht nach Satz 3 ausgeschlossen (Wohnaufwand höchstens 115 v. H. des Höchstbetrages, beide in Cent). Zwischen
+    100 und 115 v. H. sind die Kosten nach Satz 1 nur anteilsmäßig zu übernehmen (nicht modelliert); `true` heißt also nicht ‚voll übernehmbar‘. -/
+def kautionNichtAusgeschlossen (aufwand hoechstbetrag : Nat) : Bool :=
   aufwand * 100 ≤ hoechstbetrag * 115
 
 /-- Muster: Zuweisung mit `m` Monaten aufrechtem Mietverhältnis, Fläche ausreichend, keine Zustimmung, Gründe offen. -/
@@ -142,7 +152,7 @@ theorem erlischt_nach_28_tagen :
 
 /-- Grenze der Kaution: genau 115 v. H. des Höchstbetrages noch übernehmbar, ein Cent mehr nicht. -/
 theorem kaution_grenze_115 :
-    kautionUebernehmbar 115000 100000 = true ∧ kautionUebernehmbar 115001 100000 = false := by
+    kautionNichtAusgeschlossen 115000 100000 = true ∧ kautionNichtAusgeschlossen 115001 100000 = false := by
   decide
 
 /-- Grenze der Monatsleistung: bei einem angenommenen Ausgangsbetrag von 1 229,89 Euro (Beispiel, kein Verordnungsbetrag) sind
@@ -151,8 +161,12 @@ theorem monatlich_grenze :
     monatlichZulaessig 122989 18448 = true ∧ monatlichZulaessig 122989 18449 = false := by
   decide
 
-/-- Zwölf Monatszuschläge an der Obergrenze ergeben genau die Einmal-Obergrenze für das Jahr. -/
-theorem zwoelf_monate_gleich_einmal (a : Nat) : 12 * (a * 15) = a * 180 := by
+/-- Zwölf Monatsleistungen, die je an der Monatsgrenze zulässig sind, sind zusammen auch als Einmalleistung zulässig (Rechnung über
+    `monatlichZulaessig` und `einmalZulaessig`, keine Aussage darüber, ob beide Grenzen nebeneinander gelten). -/
+theorem zwoelf_monate_einmal_zulaessig (a b : Nat) (h : monatlichZulaessig a b = true) :
+    einmalZulaessig a (12 * b) = true := by
+  unfold monatlichZulaessig einmalZulaessig at *
+  simp only [decide_eq_true_eq] at *
   omega
 
 /-- Die Kaution ist höchstens das Dreifache des Betrages. -/

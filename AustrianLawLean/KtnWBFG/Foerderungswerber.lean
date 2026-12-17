@@ -48,8 +48,12 @@ angegeben). Es gibt deshalb hier keinen Rechtsprechungssatz zu den modellierten 
 
 * **Die Einkommensgrenze wächst mit der Haushaltsgröße** (`grenze_monoton`, `grenze_werte`): 48 000 Euro für eine Person,
   74 000 Euro für zwei, danach je Person 7 000 Euro mehr. Die Funktion ist monoton in der Personenzahl.
-* **Die Grenze ist scharf auf den Cent** (`einkommen_grenze_scharf`): Bei einer Person sind 48 000,00 Euro noch zulässig, 48 000,01
-  Euro nicht mehr (§ 5 Z 21 lit e, Z 22).
+* **Die Grenze ist scharf auf den Cent, aber sie ist keine Versagungsgrenze** (`einkommen_grenze_scharf`,
+  `einkommen_grenze_scharf_allgemein`): Bei einer Person sind 48 000,00 Euro noch ohne Kürzung zulässig; ab 48 000,01 Euro ändert sich
+  die Rechtsfolge von ‚ungekürzt‘ auf ‚um 25 % gekürzt‘ (§ 5 Z 21 lit e, Z 22, § 5a Abs 1 und 3: die geringfügige Überschreitung ist
+  kein Versagungsgrund). Versagt wird erst über 30 % (`ueber_30_prozent_versagt`). Das gilt für Eigentum und Ersterwerb, nicht für die
+  Sanierung (nicht modelliert), und im Modell mit den Grundbeträgen des Gesetzestextes ohne Verbraucherpreisindex-Anpassung der Z 22
+  Satz 2 (nicht geprüft, ob eine Verordnung sie angepasst hat).
 * **§ 5a verwandelt eine kleine Überschreitung in eine Kürzung, nicht in eine Versagung** (`kuerzung_grenzen`,
   `ueber_30_prozent_versagt`): Bis 10 % Überschreitung 25 % Kürzung, bis 20 % 50 %, bis 30 % 75 %, darüber versagt. Die
   Grenzen liegen beidseitig genau bei 10, 20 und 30 %. Die Versagung über 30 % ist ein allgemeiner Satz über alle Einkommen.
@@ -82,13 +86,16 @@ angegeben). Es gibt deshalb hier keinen Rechtsprechungssatz zu den modellierten 
 * § 22 Abs 2 (Zusage der grundsätzlichen Förderungsbereitschaft bei Wohnhäusern mit mehr als zwei Wohnungen): nicht modelliert.
 * § 5 Z 1 bis 20 (Begriffe Wohnraum, Wohnung, Gesamtbaukosten, Nutzfläche): nicht modelliert; die Nutzfläche ist eine Zahl
   in m² im Modell.
+* Die Wertungen hinter den `Bool`-Feldern (Ausnahmefall zur Volljährigkeit, Nachweis des Bedarfs, Absicht des Hauptwohnsitzes) und die
+  Ausnahmen zu § 5 Z 21 lit d (Dienstnehmerwohnung, Zustimmung des Landes): als Tatsachen übergeben, nicht als Wertung geführt.
 * Verordnungsanpassung der Beträge nach § 5 Z 22 Satz 2 (Verbraucherpreisindex): nicht berechnet; die Beträge sind die des
   Gesetzestextes vom 14. 12. 2026.
 * Die Richtlinien nach § 15 Abs 6 und § 22 Abs 3 (Förderhöhe, Annuitätenzuschüsse, Kaufpreis je m²): nicht modelliert.
 
 ## Modell
 
-Wer die Voraussetzungen erfüllt, ist in diesem Modell begünstigt. Alle Angaben stehen als Pflichtfelder in `Person`; es gibt
+Wer die (als entschieden eingegebenen) Voraussetzungen erfüllt, ist nicht versagt; über 30 % Überschreitung wird versagt, bis 30 %
+gekürzt (`ausgang`). Alle Angaben stehen als Pflichtfelder in `Person`; es gibt
 keine Voreinstellung.
 
 -/
@@ -166,8 +173,13 @@ def kuerzungProzent (grenze einkommen : Nat) : Option Nat :=
   else none
 
 /-- Ausgang für Eigentum oder Ersterwerb: zuerst die feststehenden Voraussetzungen (Z 21 lit a bis d und f), dann die
-    Einkommensgrenze nach § 5a. Fehlt eine Voraussetzung, ist das Ergebnis `versagt`, unabhängig vom Einkommen. -/
+    Einkommensgrenze nach § 5a. Fehlt eine Voraussetzung, ist das Ergebnis `versagt`, unabhängig vom Einkommen. **Annahmen:** Die
+    `Bool`-Felder von `Person` sind als entschieden eingegeben, auch dort, wo der Text eine Wertung oder ein Ermessen nennt („in
+    begründeten Ausnahmefällen abgesehen werden kann“, „nachweisen kann“, „erweisliche oder aus den Umständen hervorgehende Absicht“);
+    ein `false` heißt hier ‚Voraussetzung nicht erfüllt‘, nicht ‚offen‘. Die Ausnahmen zu lit d (Dienstnehmerwohnung, Zustimmung des
+    Landes) sind nicht modelliert. `ja`-Ausgang (`gefoerdert`) heißt nur ‚nicht versagt‘, nicht ‚Förderung ist zu gewähren‘. -/
 def ausgang (_art : Foerderart) (p : Person) : Ausgang :=
+  -- Die Förderart bleibt ohne Wirkung: § 5a Abs 1 und 3 unterscheiden nicht zwischen Eigentum und Ersterwerb (`ausgang_art_unerheblich`).
   if allesAusserEinkommen p = false then .versagt
   else
     match kuerzungProzent (hoechstEinkommenCent p.haushalt) p.einkommenCent with
@@ -223,11 +235,21 @@ theorem grenze_monoton (n m : Nat) (hnm : n ≤ m) :
   unfold hoechstEinkommenCent
   split <;> split <;> omega
 
-/-- Die Einkommensgrenze ist scharf auf den Cent: bei einer Person zulässig bis 48 000,00 Euro, nicht mehr ab 48 000,01 Euro. -/
+/-- Die Einkommensgrenze ist scharf auf den Cent: bei einer Person bis 48 000,00 Euro keine Kürzung, ab 48 000,01 Euro Kürzung um 25 %
+    (§ 5a Abs 3 Z 1; kein Versagungsgrund nach § 5a Abs 1). Nur für die Haushaltsgröße 1 gezeigt, allgemein siehe
+    `einkommen_grenze_scharf_allgemein`. -/
 theorem einkommen_grenze_scharf :
     kuerzungProzent (hoechstEinkommenCent 1) 4800000 = some 0 ∧
       kuerzungProzent (hoechstEinkommenCent 1) 4800001 = some 25 := by
   decide
+
+/-- Die Schärfe der Grenze gilt für jede Grenze ab 10 Cent: das Einkommen genau an der Grenze wird nicht gekürzt, einen Cent darüber um 25 %. -/
+theorem einkommen_grenze_scharf_allgemein (g : Nat) (h : 10 ≤ g) :
+    kuerzungProzent g g = some 0 ∧ kuerzungProzent g (g + 1) = some 25 := by
+  unfold kuerzungProzent
+  have h1 : ¬ g + 1 ≤ g := by omega
+  have h2 : (g + 1) * 100 ≤ g * 110 := by omega
+  simp [h1, h2]
 
 /-- § 5a Abs 3: die Kürzungsstufen liegen beidseitig genau bei 10, 20 und 30 % über der Grenze. -/
 theorem kuerzung_grenzen :
@@ -263,6 +285,7 @@ theorem nutzflaeche_stufen :
       foerderbareNutzflaecheM2 5 = 105 := by
   decide
 
+/-- Ergänzung zu `nutzflaeche_stufen`: die förderbare Nutzfläche bei einer, sechs und sieben Personen (§ 15 Abs 3). -/
 theorem nutzflaeche_grenzen :
     foerderbareNutzflaecheM2 1 = 50 ∧ foerderbareNutzflaecheM2 6 = 115 ∧ foerderbareNutzflaecheM2 7 = 125 := by
   decide
@@ -271,6 +294,10 @@ theorem nutzflaeche_grenzen :
 theorem ersterwerb_6_personen :
     ersterwerbNutzflaecheGrenzeM2 5 = 130 ∧ ersterwerbNutzflaecheGrenzeM2 6 = 150 := by
   decide
+
+/-- Die Förderart ist ohne Wirkung auf den Ausgang (der Parameter ist bewusst nur zur Unterscheidung für den Leser da; § 5a nennt
+    beide Arten gleich). -/
+theorem ausgang_art_unerheblich (a b : Foerderart) (p : Person) : ausgang a p = ausgang b p := rfl
 
 /-- Nicht-Leerheit der Ausgänge: Förderung ohne Kürzung, mit 25 % Kürzung, versagt. -/
 theorem beispiele_erreichen_alle_ausgaenge :
@@ -289,6 +316,9 @@ example : ausgang .ersterwerb beispielOhneStaatsbuerger = .versagt := by
 
 -- Beispiel zu `grenze_monoton`: zwei Personen mit 74 000 Euro bekommen die Förderung, eine Person mit dem gleichen Einkommen nicht.
 example : ausgang .eigentum beispielZweiPersonen = .gefoerdert 0 := by
+  decide
+
+example : ausgang .eigentum { beispielZweiPersonen with haushalt := 1 } = .versagt := by
   decide
 
 end AustrianLawLean.KtnWBFG.Foerderungswerber

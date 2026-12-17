@@ -21,8 +21,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.TMSG.Anspruch in
 /-- **Frage:** Ich bin Drittstaatsangehöriger, dauerhaft in Tirol niedergelassen, und lebe seit fünf Jahren hier. Habe ich Anspruch auf
     Mindestsicherung nach dem Tiroler Mindestsicherungsgesetz? Und wie ist es nach 59 Monaten?
-    **Antwort:** Ja, nach 60 Monaten rechtmäßigem Aufenthalt (§ 3 Abs 1 Satz 1, Lesart der Fünfjahresfrist). Nach 59 Monaten Nein
-    auf den Anspruch, denn vor Ablauf der Frist gilt nur die Gleichstellung nach Satz 2, und die ist hier nicht zwingend geboten.
+    **Antwort:** Ja, was den Personenkreis betrifft (Annahme: Notlage nach § 2 Abs 1 liegt vor, sie ist nicht geprüft), nach 60 Monaten rechtmäßigem Aufenthalt (§ 3 Abs 1 Satz 1, Lesart der Fünfjahresfrist). Nach 59 Monaten Nein
+    auf den Anspruch (Annahmen: Hauptwohnsitz in Tirol, kein Ausschluss nach Abs 4, die Gleichstellung ist nicht festgestellt), denn vor Ablauf der Frist gilt nur die Gleichstellung nach Satz 2, und die ist hier nicht zwingend geboten.
     Ist sie es und stellt die Fremdenbehörde es im Einzelfall fest, ändert sich das. Ob Sie nach Abs 3 eine Leistung auf Grundlage
     des Privatrechts bekommen, ist nicht modelliert. -/
 theorem frage_tirol_fuenf_jahre :
@@ -32,10 +32,10 @@ theorem frage_tirol_fuenf_jahre :
 
 open AustrianLawLean.TMSG.Leistungen in
 /-- **Frage:** Meine Wohnung kostet monatlich 16 Prozent mehr als der Höchstbetrag. Übernimmt das Land Tirol die Kaution?
-    **Antwort:** Nein, die Kaution wird nicht übernommen, denn mehr als 15 Prozent über dem Höchstbetrag schließt sie aus
+    **Antwort:** Nein im Regelfall (nach § 14 Abs 2 können in besonderen Härtefällen Leistungen über die Höchstbeträge hinaus gewährt werden, nicht modelliert), die Kaution wird nach der Regel des Abs 3 lit d nicht übernommen, denn mehr als 15 Prozent über dem Höchstbetrag schließt sie aus
     (§ 14 Abs 3 lit d Satz 3). Bis 115 Prozent ist sie nur anteilig zu übernehmen; die Kürzung ist nicht modelliert. -/
 theorem frage_tirol_kaution :
-    kautionUebernehmbar 116000 100000 = false ∧ kautionUebernehmbar 115000 100000 = true := by
+    kautionNichtAusgeschlossen 116000 100000 = false ∧ kautionNichtAusgeschlossen 115000 100000 = true := by
   decide
 
 /-! ## Mindestsicherung und Sozialhilfe in Oberösterreich -/
@@ -54,7 +54,8 @@ theorem frage_ooe_asylwerber :
 open AustrianLawLean.OoeSHG.Anspruch in
 /-- **Frage:** Ich bin seit zwei Jahren rechtmäßig in Oberösterreich und möchte Hilfe zur Arbeit oder eine einmalige Hilfe in einer
     besonderen sozialen Lage. Kann ich das schon bekommen?
-    **Antwort:** Nein, für Hilfe zur Arbeit (§ 18) und einmalige Hilfen (§ 19) gilt die Fünfjahresregel des § 6 Abs 4 Oö. SHG.
+    **Antwort:** Nein, wenn Sie sonstige Fremde sind (Annahme; Staatsbürger und Asylberechtigte haben die Hilfe ohne Wartezeit, in der engen
+    Lesart des Relativsatzes, siehe `fuenfJahreFuer1819`). Für Hilfe zur Arbeit (§ 18) und einmalige Hilfen (§ 19) gilt dann die Fünfjahresregel des § 6 Abs 4 Oö. SHG.
     Die Gleichstellung nach Abs 4 Satz 2 (etwa für Drittstaatsangehörige mit festgestellter Gleichstellung) kennt das Modell nicht.
     Andere Hilfen nach § 6 Abs 1 bleiben davon unberührt; eine Frage zur Höhe beantwortet das Modell nicht. -/
 theorem frage_ooe_zwei_jahre_18_19 :
@@ -65,16 +66,18 @@ theorem frage_ooe_zwei_jahre_18_19 :
 
 open AustrianLawLean.KtnSHG.Anspruch in
 /-- **Frage:** Ich habe subsidiären Schutz und lebe seit sieben Jahren in Kärnten. Bekomme ich Sozialhilfe?
-    **Antwort:** Nein, subsidiär Schutzberechtigte sind nach § 6 Abs 5 Z 5 K-SHG ausgeschlossen, auch nach mehr als fünf Jahren.
-    Im Tiroler Mindestsicherungsgesetz steht dazu nichts Ausdrückliches; dort gilt die Fünfjahresregel des Wortlauts. -/
+    **Antwort:** Nein, für Leistungen nach §§ 12 bis 17 (Annahme; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, nicht modelliert): subsidiär Schutzberechtigte sind nach § 6 Abs 5 Z 5 K-SHG ausgeschlossen, auch nach mehr als fünf Jahren.
+    Im Tiroler Mindestsicherungsgesetz steht dazu nichts Ausdrückliches; dort gilt die Fünfjahresregel des Wortlauts (im Modell hat eine
+    Fremde dort nach 84 Monaten den Anspruch, soweit der Personenkreis betroffen ist; die Notlage ist nicht geprüft). -/
 theorem frage_ktn_subsidiaer :
-    anspruch { musterFremd 84 with status := .subsidiaer } = nein := by
+    anspruch { musterFremd 84 with status := .subsidiaer } = nein ∧
+    AustrianLawLean.TMSG.Anspruch.anspruch (AustrianLawLean.TMSG.Anspruch.musterFremd 84) = ja := by
   decide
 
 open AustrianLawLean.KtnSHG.Lebensunterhalt in
 /-- **Frage:** Ich wohne mit einer erwachsenen Person und einem minderjährigen Kind zusammen, bei einem Richtsatz von 1 000 Euro. Wie
     hoch ist die Summe der Leistungen? Steigt sie, wenn eine dritte Erwachsene einzieht?
-    **Antwort:** Die Summe beträgt 1 610 Euro (zwei Erwachsene 1 400 Euro, das Kind 210 Euro). Mit einer dritten Erwachsenen steigt
+    **Antwort:** Die Summe beträgt 1 610 Euro (zwei Erwachsene 1 400 Euro, das Kind 210 Euro). Mit einer dritten Erwachsenen (Annahme: alle drei sind leistungsberechtigt, Z 2 lit b) steigt
     sie auf 2 060 Euro (drei Erwachsene 1 850 Euro, das Kind 210 Euro). Ja, sie steigt (§ 12 Abs 2 Z 2 K-SHG, Lesart der Z 2 lit b). -/
 theorem frage_ktn_haushalt :
     summe 100000 (haushaltErwachsenPct 2 + minderjaehrigPct 1) = 161000 ∧

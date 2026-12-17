@@ -35,12 +35,15 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
   und Dritten gilt die Dreijahresfrist (`dreijahresfrist_grenze`), gegenüber den Erben die Fünfjahresfrist
   (`erbenfrist_grenze`). Für jedes Jahr, in dem die Dreijahresfrist noch läuft, läuft auch die Erbenfrist
   (`erbe_frist_laenger`). Die Dreijahresfrist gilt dabei nicht für Erben (Satz 3 des Absatzes).
-* **Grundbuch ohne Frist (`grundbuch_ohne_frist`):** Grundbücherlich gesicherte Ersatzansprüche unterliegen
-  der Dreijahresfrist nicht.
+* **Grundbuch ohne Dreijahresfrist (`grundbuch_ohne_frist`):** Grundbücherlich gesicherte Ersatzansprüche gegen Hilfeempfangende
+  und Dritte unterliegen der Dreijahresfrist nicht. Für Erben gilt weiter die Fünfjahresgrenze; ob sie auch für einen grundbücherlich
+  gesicherten Anspruch gegen Erben gilt, sagt der Text nicht ausdrücklich (Lesart des Modells: ja, `erbe_grundbuch_unerheblich`).
 * **Kinder für Eltern nur im Pflegebereich (`kind_ausgenommen_nur_im_pflegebereich`):** Die Ausnahme des § 23
-  Abs 1 Satz 2 greift nur in den Fällen des § 4 Abs 1, 2 und 4 Z 1. Außerhalb dieser Fälle ist das Kind zum
+  Abs 1 Satz 2 greift nur in den Fällen des § 4 Abs 1, 2 und 4 Z 1. Außerhalb dieser Fälle ist das Kind nicht
   ausgenommen; ob es ersatzpflichtig ist, entscheiden Unterhaltspflicht und höheres Einkommen (zweiter Teil
-  desselben Satzes, `kind_ausgenommen_nur_im_pflegebereich`).
+  desselben Satzes). Der Satz `kind_ausgenommen_nur_im_pflegebereich` entfaltet die Definition
+  `vomErsatzDritterAusgenommen` (ausgewiesene Entfaltung, kein eigener Befund); weitläufig Verwandte sind unabhängig vom Pflegebereich
+  ausgenommen (`weitlaeufig_unabhaengig_vom_pflegebereich`).
 * **Erbenhaftung nach dem Nachlass (`erbenhaftung_min`):** Die Erben haften höchstens bis zum Nachlasswert und
   höchstens bis zur Höhe der Kosten.
 
@@ -131,7 +134,8 @@ def erbenhaftung (nachlass kosten : Nat) : Nat :=
 
 /-! ## Beispiele und Sätze -/
 
-/-- § 23 Abs 1 Satz 2: Kind für die Eltern im Pflegebereich ist ausgenommen. -/
+/-- § 23 Abs 1 Satz 2: Kind für die Eltern im Pflegebereich ist ausgenommen (Entfaltung von `vomErsatzDritterAusgenommen`, kein eigener
+    Gesetzessatz). -/
 theorem kind_ausgenommen_nur_im_pflegebereich :
     vomErsatzDritterAusgenommen .kindGegenueberElternteil true = true ∧
     vomErsatzDritterAusgenommen .kindGegenueberElternteil false = false := by
@@ -145,6 +149,15 @@ example : vomErsatzDritterAusgenommen .kindGegenueberElternteil false = false :=
 theorem grossangehoerige_ausgenommen :
     vomErsatzDritterAusgenommen .weitlaeufigVerwandt false = true := by
   decide
+
+/-- § 23 Abs 3: Großeltern, Enkel und weiter entfernte Verwandte sind unabhängig vom Pflegebereich ausgenommen. -/
+theorem weitlaeufig_unabhaengig_vom_pflegebereich (p : Bool) :
+    vomErsatzDritterAusgenommen .weitlaeufigVerwandt p = true := by
+  cases p <;> rfl
+
+/-- Gegenüber Erben ist das Grundbuch unerheblich (Satz 3: Erben sind ohnehin nur an die Fünfjahresgrenze gebunden; Lesart zu Satz 4). -/
+theorem erbe_grundbuch_unerheblich (j k : Nat) :
+    nochGeltendZuMachen .erbe true j k = nochGeltendZuMachen .erbe false j k := rfl
 
 /-- Beispiel: Eine nicht verwandte Unterhaltspflichtige (vertraglich) ist nicht ausgenommen. -/
 example : vomErsatzDritterAusgenommen .sonstige false = false := by decide
