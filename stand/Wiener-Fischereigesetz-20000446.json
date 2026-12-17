@@ -27,6 +27,9 @@
       "art": "§",
       "nummer": "27",
       "dokumentnummer": "LWI40015034",
+      "hash": "sha256:7a9bdd48b63d99fd7cb64643fcc4f564aad664c4f1dc18668632e8f0ead235f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]
@@ -38,6 +41,9 @@
       "art": "§",
       "nummer": "27a",
       "dokumentnummer": "LWI40012565",
+      "hash": "sha256:d0c5f1cc12623decfc393cebf943197b645cbc5e1e16048db23f035c942c230c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]
@@ -49,6 +55,9 @@
       "art": "§",
       "nummer": "28a",
       "dokumentnummer": "LWI40016219",
+      "hash": "sha256:c04056dfb9670c3681ec3f9473a47f364e4ac3b7b5ca7643e15449da263b49f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]
@@ -60,6 +69,9 @@
       "art": "§",
       "nummer": "28b",
       "dokumentnummer": "LWI40009797",
+      "hash": "sha256:27ce4087a640f8608866d5a63a3436921e8cbb7cd5bec002f55b5d6f94fef6ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]
@@ -71,6 +83,9 @@
       "art": "§",
       "nummer": "30",
       "dokumentnummer": "LWI40015037",
+      "hash": "sha256:5d95dbae59381e246eb62b7dc668daf682ae86c6de7861ef7f778d2a34b6fa0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]
@@ -82,6 +97,9 @@
       "art": "§",
       "nummer": "45",
       "dokumentnummer": "LWI40013523",
+      "hash": "sha256:ed9b3e51bc1e203c5e32cbe1e7f47b896c4a6e2c7f81423c3867034100a951cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]

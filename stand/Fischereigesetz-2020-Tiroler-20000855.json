@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "16",
       "dokumentnummer": "LTI40050113",
+      "hash": "sha256:8b01f235388eadc8e2390cfcb85db72a0435c9418652ee14d9590ea64d191085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean"
       ]
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "17",
       "dokumentnummer": "LTI40046284",
+      "hash": "sha256:1b8b3d28f9b1bf2c168cb650e1cb1ebcbb3ab4c4b37c91d75ca56d7868ae8e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean"
       ]
@@ -34,6 +40,9 @@
       "art": "§",
       "nummer": "18",
       "dokumentnummer": "LTI40045324",
+      "hash": "sha256:f47bca5e0e3ccbd8d011f38603f04edb214461f39dd77019f8042cb57dfb61d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean"
       ]
@@ -45,6 +54,9 @@
       "art": "§",
       "nummer": "28",
       "dokumentnummer": "LTI40045334",
+      "hash": "sha256:ad55a625d3ef69eae73c0236d39fdc549dc703e3d1c93d42f6bf0fb03287863e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean"
       ]
@@ -56,6 +68,9 @@
       "art": "§",
       "nummer": "32",
       "dokumentnummer": "LTI40045338",
+      "hash": "sha256:f73fc88cfc2a74e9e7adbce759fed4f5906348b1859081077c7f11876b480ee7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean"
       ],
@@ -68,6 +83,9 @@
       "art": "§",
       "nummer": "42",
       "dokumentnummer": "LTI40046288",
+      "hash": "sha256:5ae3ddf85fe7110b1a44bb2ea418985e659d8c2c249eb34ad39147ae1a688a3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean"
       ],

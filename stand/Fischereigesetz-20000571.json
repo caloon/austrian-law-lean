@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "LVB40007522",
+      "hash": "sha256:c926d108522931e5604efc8f1c10b8c1eda6bf95d0cc1792a19668472575e26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/VbgFischG/Fischkarte.lean"
       ],
