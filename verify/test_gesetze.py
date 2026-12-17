@@ -45,7 +45,7 @@ def kopie_mit(aenderung) -> Path:
     import stand_daten   # der ganze Stand als eine Datei: so lässt er sich im Test leicht verfälschen
     (wurzel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
-    shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze/alle.html
+    shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze.html (Sachgebietstabelle)
     aenderung(wurzel)
     return wurzel
 
@@ -219,6 +219,14 @@ class TestGliederung(unittest.TestCase):
         self.assertIn("§ 115", meldungen[0])
 
 
+def kuenftig(n: dict, nors: set[str], stand_datum: str) -> bool:
+    """Nur eine angekündigte künftige Fassung darf in der geltenden Gliederung fehlen: ohne Hash, und entweder gilt sie erst nach dem Stand
+    der Gliederung (`gilt_ab`), oder sie nennt unter `bekannt` die heutige Fassung, die in der Gliederung steht."""
+    if n.get("hash"):
+        return False
+    return (n.get("gilt_ab") or "") > stand_datum or bool(set(n.get("bekannt", [])) & nors)
+
+
 class TestSeiten(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -258,9 +266,26 @@ class TestSeiten(unittest.TestCase):
             for n in self.stand["normen"]:
                 if n["gesetzesnummer"] == z["gesetzesnummer"] and not n.get("land"):
                     self.assertIn(n["dokumentnummer"], gezeigt, f"{z['kurz']} {n['nummer']} fehlt auf den Seiten")
-                    if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen und angekündigte künftige Fassungen (`gilt_ab`, `bekannt`) dürfen in der geltenden Fassung fehlen
-                        self.assertTrue(n.get("ausser_kraft") or n.get("gilt_ab") or n.get("bekannt"), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
+                    if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen und angekündigte künftige Fassungen (`kuenftig`) dürfen in der geltenden Fassung fehlen
+                        self.assertTrue(n.get("ausser_kraft") or kuenftig(n, nors, daten["stand"]), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
                                         "steht nicht in site/gesetze/*.json (Liste veraltet? `tools/gesetze_gliederung.py abholen`)")
+
+    def test_io_hat_elf_teile(self) -> None:
+        """IO: Die Paragraphenüberschriften, die das RIS als `g1` führt, sind `g1min`; sonst zerfällt die Gliederung in Einzelparagraphen und von
+        „Zweiter Teil“ bis „Elfter Teil“ steht nichts auf der Seite."""
+        self.assertEqual(gg.warnungen("IO"), [])
+        haupt = next(s for s in self.seiten if s["rel_url"] == "gesetze/io.html")
+        for teil in ("Erster", "Zweiter", "Dritter", "Vierter", "Fünfter", "Sechster", "Siebenter", "Achter", "Neunter", "Zehnter", "Elfter"):
+            self.assertIn(f"{teil} Teil", haupt["md"], f"IO: {teil} Teil fehlt auf gesetze/io.html")
+        wurzel = gs.gliederung_bauen(gg.laden("IO")["eintraege"])
+        self.assertEqual(wurzel.verrutscht, [])
+        self.assertEqual(len([k for k in wurzel.kinder if k.label.endswith(" Teil")]), 11)
+
+    def test_abholen_behaelt_g1min(self) -> None:
+        """Eine neue Abholung überschreibt die Datei; von Hand gesetzte `g1min` bleiben, wo die Überschrift gleich ist."""
+        gesetzt = gg.von_hand_gesetzt(ROOT / "site" / "gesetze" / "IO.json")
+        self.assertIn(("NOR40236873", "Beginn der Wirkung, Insolvenzmasse"), gesetzt)   # IO § 2
+        self.assertEqual(gg.von_hand_gesetzt(ROOT / "site" / "gesetze" / "gibt-es-nicht.json"), set())
 
     def test_status_in_den_tabellen(self) -> None:
         """Grüne und grün umrandete Punkte zusammen sind so viele wie „erfasst“ (plus die Zeilen, die außer Kraft sind, keinen Hash tragen und

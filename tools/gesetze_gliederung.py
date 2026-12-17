@@ -116,6 +116,18 @@ def dokument_holen(nor: str, cache: Path) -> dict:
     return ergebnis
 
 
+def von_hand_gesetzt(datei: Path) -> set[tuple[str, str]]:
+    """(Dokumentnummer, Text) der Überschriften, die in der bisherigen Datei von Hand auf `g1min` gesetzt sind (siehe `warnungen`).
+    Eine neue Abholung überschreibt die Datei und übernimmt diese Markierungen, solange die Überschrift gleich bleibt."""
+    if not datei.exists():
+        return set()
+    try:
+        alt = json.loads(datei.read_text(encoding="utf-8"))["eintraege"]
+    except (ValueError, KeyError):
+        return set()
+    return {(e[1], text) for e in alt for typ, text in e[4] if typ == "g1min"}
+
+
 def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
     nummer, titel = gesetze_dict()[kurz]
     cache.mkdir(parents=True, exist_ok=True)
@@ -133,9 +145,11 @@ def abholen_gesetz(kurz: str, datum: str, cache: Path, aus: Path) -> None:
         if (i + 1) % 100 == 0:
             print(f"  {kurz}: {i + 1}/{len(liste)}", flush=True)
     zeilen = []
+    zwischen = von_hand_gesetzt(aus / f"{kurz}.json")
     for d in liste:
         x = dokument_holen(d["nor"], cache)
-        zeilen.append(json.dumps([d["nr"], d["nor"], d["typ"], x["u"], x["g"]], ensure_ascii=False,
+        g = [["g1min" if t == "g1" and (d["nor"], text) in zwischen else t, text] for t, text in x["g"]]
+        zeilen.append(json.dumps([d["nr"], d["nor"], d["typ"], x["u"], g], ensure_ascii=False,
                                  separators=(",", ":")))
     kopf = {"kurz": kurz, "gesetzesnummer": nummer, "titel": titel, "stand": datum, "quelle": QUELLE,
             "anzahl": len(liste)}

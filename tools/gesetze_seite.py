@@ -13,7 +13,7 @@ Quellen (alles offline, nur Standardbibliothek):
 Erzeugt werden: die Tabelle für `site/gesetze.md`, je Gesetz mit Detailseite eine Seite
 `gesetze/<kürzel>.html` (Gliederung mit schmalen Anteilsbalken) und je Einheit der Gliederung (Teil, Hauptstück, Abschnitt;
 große Einheiten werden weiter geteilt) eine Seite `gesetze/<kürzel>/<name>.html` mit der Tabelle aller Paragraphen,
-dazu der Einstieg auf `gesetze.html` (Sachgebiete mit Zahlen und Balken, Gruppen kleiner Gesetze; die frühere Seite `gesetze/alle.html` leitet dorthin weiter). Jede andere Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
+dazu der Einstieg auf `gesetze.html` (Sachgebiete mit Zahlen und Balken, Gruppen kleiner Gesetze). Jede andere Seite bleibt unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB).
 
 Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt; `status_von`):
 
@@ -1122,7 +1122,7 @@ def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, 
     gruppen, gruppiert = gesetzesgruppen.uebersicht(root)
     zeilen = [z for z in zeilen if (z["kreis"], z["nr"]) not in gruppiert]
     sg_seiten, sachgebiete_daten = sachgebiete_bauen(zeilen)
-    # Einstieg auf gesetze.html (früher gesetze/alle.html): Sachgebiete, Details je Sachgebiet auf gesetze/sachgebiet/<id>.html (Issue #1122)
+    # Einstieg auf gesetze.html (ersetzt die frühere Seite gesetze/alle.html): Sachgebiete, Details je Sachgebiet auf gesetze/sachgebiet/<id>.html (Issue #1122)
     seiten += sg_seiten
     einstieg = uebersicht_md(zeilen, ausserhalb, sachgebiete_daten, gruppen)
     alle_daten = {
