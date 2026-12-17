@@ -1,6 +1,143 @@
 {
-  "stand": "2026-12-15T21:51+00:00",
-  "aufgaben": [],
+  "stand": "2026-12-17T15:18+00:00",
+  "aufgaben": [
+    {
+      "nr": 785,
+      "titel": "Gilt die Verminderung nach § 12 Abs 1 SchBG bei Schul- und Heimbeihilfe zugleich je zur Hälfte oder voll (LesartBeide)?",
+      "art": "Gegenprobe",
+      "groesse": "M",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 787,
+      "titel": "Genügt es nach § 3 Abs 6 SchBG, wenn nur der Ehegatte aufgibt, oder müssen beide aufgeben?",
+      "art": "Recherche",
+      "groesse": "M",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 859,
+      "titel": "Gilt die Hauptdienstlisten-Regel des § 13 Abs 5 GSchG je Jahresviertel oder für das Jahr als Ganzes?",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 862,
+      "titel": "Zählen die Fortsetzungstage einer begonnenen Verhandlung zu den fünf Verhandlungstagen des § 14 Abs 3 GSchG?",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 864,
+      "titel": "Welcher Satz gilt in Jahren und Stufen, die die Tabelle des § 11 Abs 6 AMPFG nicht nennt?",
+      "art": "Gegenprobe",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 881,
+      "titel": "Gilt die Übergangsregel für Stichtage Jänner 2027 und für Fahrzeuge ohne bisherige Nachfrist (Z 1, Z 2), und was bedeutet „für die Begutachtung im Jahr 2027“?",
+      "art": "Recherche",
+      "groesse": "M",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 904,
+      "titel": "Beginn der Wochenfrist des § 80 EuWO bei einer Anfechtung, die auf einen Bescheid gegründet wird (VfGH WI2/2014)",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 924,
+      "titel": "ASVG: Rundung der Beiträge (abgerundet) ist nur Annahme; prüfen, ob eine Richtung vorgeschrieben ist",
+      "art": "Gegenprobe",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 933,
+      "titel": "BTVG.Ruecktritt.pruefen auf pruefenKalender umstellen (Voreinstellung des Zivilrechts)",
+      "art": "Lean",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 935,
+      "titel": "Fristende: Kalender über 2027 hinaus (kalender2026 deckt nur 2026 und 2027)",
+      "art": "Lean",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 942,
+      "titel": "ForstG § 82 Abs 2: istGrosskahlhieb kennt die Untergrenze von einem halben Hektar nicht (VwGH 2003/10/0223)",
+      "art": "Lean",
+      "groesse": "M",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 944,
+      "titel": "GKTG § 3 Abs 1 Satz 3: Rundung der Bemessungsgrundlage bei Cent-Bruchteilen (Lesart »exakt summieren, einmal aufrunden«)",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 993,
+      "titel": "AStG § 18: Hemmt schon das Einbringen den Anfang der Verjährung, oder nur Einbringen samt gehöriger Fortsetzung?",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 997,
+      "titel": "BSpG § 7 Abs 3 Z 2: Genügt eine Klausel mit verpflichtender Erhöhung und nur möglicher Herabsetzung?",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 1045,
+      "titel": "UStG § 11 Abs 6: Ausschluss der Kleinbetragsrechnung nach § 19 Abs 1 zweiter Satz und Abs 1c nicht modelliert",
+      "art": "Lean",
+      "groesse": "M",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 1059,
+      "titel": "WKlG § 8 Abs 6, 8 und 13: Verschiebt § 33 Abs 2 AVG das Fristende auf den nächsten Werktag?",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    },
+    {
+      "nr": 1068,
+      "titel": "Stmk. Veranstaltungsgesetz § 2 Z 9: Genügt für eine Kleinveranstaltung eine der beiden Zahlen („oder“), oder müssen beide höchstens 300 sein?",
+      "art": "Recherche",
+      "groesse": "S",
+      "prs": [],
+      "status": "frei"
+    }
+  ],
   "beitraege": {
     "caterpillr": [
       577,
@@ -58,7 +195,29 @@
       1077,
       1093,
       1094,
-      1095
+      1095,
+      1110,
+      1111,
+      1123,
+      1124,
+      1130,
+      1131,
+      1133,
+      1140,
+      1142,
+      1147,
+      1148,
+      1149,
+      1150,
+      1151,
+      1152,
+      1153,
+      1155,
+      1156
+    ],
+    "franzelsner-blip": [
+      1104,
+      1107
     ],
     "haraldschilly": [
       403,
@@ -133,13 +292,37 @@
       1097,
       1098,
       1099,
+      1100,
       1101,
       1102,
       1103,
       1105,
       1106,
       1108,
-      1109
+      1109,
+      1113,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1119,
+      1120,
+      1121,
+      1125,
+      1126,
+      1127,
+      1128,
+      1129,
+      1134,
+      1135,
+      1137,
+      1138,
+      1139,
+      1141,
+      1144,
+      1145,
+      1146
     ],
     "mnoebauer": [
       185,
@@ -305,6 +488,9 @@
       626,
       647,
       738
+    ],
+    "tobomobo": [
+      1112
     ]
   }
 }
