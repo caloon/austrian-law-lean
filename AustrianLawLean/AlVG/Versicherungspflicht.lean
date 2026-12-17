@@ -199,8 +199,8 @@ def ausnahmeSchulpflicht (schulpflichtNochNichtBeendet unterliegtNichtOderBefrei
      else if stichtag = ⟨geburtsjahr + 15, 7, 1⟩ then .offen else .nein)
   else .nein
 
-/-- Satz „Abs. 2 lit. e gilt für Personen, die nach dem 31. Dezember 1952 geboren sind“.
-    @key p1/t1/satz1 -/
+/-- „Abs. 2 lit. e gilt für Personen, die nach dem 31. Dezember 1952 geboren sind (vgl. § 79 Abs. 124).“ Das ist
+    im RIS-Dokument der Bestimmung ein „Beachte“-Vermerk, kein Normtext; die Regel selbst steht in § 79 Abs 124. -/
 def litEAnwendbar (geburt : Datum) : Bool := Datum.lt ⟨1952, 12, 31⟩ geburt
 
 /-- Abs 3: „überwiegend“ in versicherungsfreier Beschäftigung heißt mehr als in versicherungspflichtiger (bei Gleichstand nicht

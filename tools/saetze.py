@@ -707,6 +707,14 @@ def aufloesen(gesnr: str, pid: str) -> tuple[str | None, str]:
     return (nors[0] if nors else None), basis
 
 
+def kopf_passt(bez: str, basis: str) -> bool:
+    """Passt die Bezeichnung im Dokumentkopf („§ 1“, „Art. 1 § 1“) zur Kennung `basis`? „Art. 1 § 1“ (Gesetze mit
+    Artikelgliederung wie das AlVG) gilt als § 1, wie in `gf_treffer`; die Zuordnung NOR → Bestimmung hat `aufloesen`
+    schon gegen den Rechtsstand geprüft (#1159). Ein anderer Paragraph oder ein Artikel ohne Paragraph passt nie."""
+    k = bez_pid(bez)
+    return k == basis or (basis.startswith("p") and re.fullmatch(r"art\d+[a-oq-z]*" + re.escape(basis), k) is not None)
+
+
 def stellen_zu(gesnr: str, pid: str, holen_erlaubt: bool = False) -> tuple[list[Stelle], str]:
     """Stellen einer Bestimmung zu Gesetzesnummer und Kennung (`p466b`, `art10p1`, `art10@NOR12160107`).
 
@@ -722,7 +730,7 @@ def stellen_zu(gesnr: str, pid: str, holen_erlaubt: bool = False) -> tuple[list[
         if p is not None:
             t = p.read_text(encoding="utf-8", errors="replace")
             bez = nor_bezeichnung(t)
-            if bez and bez_pid(bez) != basis:
+            if bez and not kopf_passt(bez, basis):
                 raise TextFehlt(f"{nor} ist laut Dokumentkopf „{bez}“, nicht {praefix}")
             return stellen_aus_einheiten(praefix, einheiten_aus_html(fragment_aus_nor_html(t)), gesnr, kanon), str(p)
     treffer = gf_treffer(gesnr, basis)
