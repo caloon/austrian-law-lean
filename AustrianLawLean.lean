@@ -2235,6 +2235,7 @@ import AustrianLawLean.UGB.BuecherVorlageGericht
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
+import AustrianLawLean.UGB.FautfrachtZusammengesetzteReisen
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
 import AustrianLawLean.UGB.FirmaFortfuehrung
@@ -2242,10 +2243,12 @@ import AustrianLawLean.UGB.FirmenbuchFuehrung
 import AustrianLawLean.UGB.FirmenbuchJuristischePersonenEhepakte
 import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Frachtgeschaeft
+import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.Gesetzeskopf
 import AustrianLawLean.UGB.Gewinnausschuettung
 import AustrianLawLean.UGB.GremiumUmsetzung
+import AustrianLawLean.UGB.GueterAngabenGefaehrlicheGueter
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HaftungGehilfenFolgefrachtfuehrer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
@@ -2266,6 +2269,7 @@ import AustrianLawLean.UGB.Konzernlagebericht
 import AustrianLawLean.UGB.Ladeschein
 import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.Lagergeschaeft
+import AustrianLawLean.UGB.LiegegeldLadezeitBerechnung
 import AustrianLawLean.UGB.LiquidationGesellschaft
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
@@ -2298,6 +2302,7 @@ import AustrianLawLean.UGB.SchifferKrankenfuersorge
 import AustrianLawLean.UGB.SchifferKreditVerkauf
 import AustrianLawLean.UGB.SchifferLadungVerbodmung
 import AustrianLawLean.UGB.SchifferPflichtenReeder
+import AustrianLawLean.UGB.SchifferTodSchiffsverlust
 import AustrianLawLean.UGB.SchifferVertretungsbefugnis
 import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
 import AustrianLawLean.UGB.Speditionsgeschaeft
@@ -2305,6 +2310,7 @@ import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
 import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
+import AustrianLawLean.UGB.UmladungVerdeckLadezeit
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 import AustrianLawLean.UGB.UnbeschraenkbarkeitBefugnisse
 import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
@@ -2313,6 +2319,7 @@ import AustrianLawLean.UGB.Unternehmer
 import AustrianLawLean.UGB.VerfuegungsrechtEmpfaenger
 import AustrianLawLean.UGB.Verklarung
 import AustrianLawLean.UGB.Warenkauf
+import AustrianLawLean.UGB.WartezeitRuecktrittFautfracht
 import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
 import AustrianLawLean.UGB.Zahlungsverzug
