@@ -35,7 +35,8 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Modul und Kurzfassung),
 * `<!-- RIS_ABWEICHUNGEN -->`: Stellen, an denen der Text im RIS vom authentischen Bundesgesetzblatt abweicht (je Fund eine
   Unterseite unter `ris-abweichungen/`; Quelle je Fund `site/ris-abweichungen/<name>.md` mit Kopf aus Titel, Fundstelle, Art,
-  RIS, Modul und Kurzfassung),
+  RIS, Modul und Kurzfassung; `modul` ist eine Lean-Datei oder bei Gruppen ohne Lean-Modul das Werkzeug `tools/gesetzesgruppen.py`,
+  Thema dann „Kleine Vorschriften“),
 * `<!-- AUSPROBIEREN_BEISPIELE -->`: die Tabelle der Prüfungsseiten unter „Ausprobieren“ (je Seite `ausprobieren/<name>.html`:
   Liste in `site/pruefungen.json`, Gerüst `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`; die Eingabe liest
   der Bau aus der Lean-Datei, die Ausgabe aus dem Verzeichnis von `--ausprobieren`, erzeugt von `tools/pruefungen_ausgaben.sh`),
@@ -291,7 +292,7 @@ def spannungen() -> list[dict]:
 # --- Themen: eine Zuordnung für alle Seiten (Inhalt, Befunde, Spannungen, Fragen, Fälle, Prüfungen) ------
 
 # Die Gruppen 1 bis 7 sind die von Fällen und Fragen (`FALL_GRUPPEN`), 8 sammelt, was keinem Thema gehört.
-THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
+THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
@@ -313,6 +314,7 @@ THEMA_GESETZ = {
     7: "BVG EMRK StGG DSG DSGVO NRWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
+    9: "Gruppen",  # die Module der kleinen Vorschriften (AustrianLawLean/Gruppen/)
 }
 THEMA_DATEI = {
     "ABGB/Adoption": 1, "ABGB/AdoptionEnde": 1, "ABGB/AdoptionWirkung": 1, "ABGB/Erbantritt": 1,
@@ -325,6 +327,7 @@ THEMA_DATEI = {
     "Rundfunkabgabe": 7,
     "FLAG/BeitragLandwirtschaft": 5, "GSpG/Gluecksspielabgabe": 5, "GSpG/Abgabenschuld": 5, "GSpG/Konzessionsabgabe": 5, "GSpG/Spielbankabgabe": 5,
     "GSpG/Landesabgaben": 5,
+    "tools/gesetzesgruppen": 9,  # das Werkzeug der kleinen Vorschriften (`RIS_ABWEICHUNG_WERKZEUGE`)
 }
 # Prüfungen nach dem geprüften Dokument (alle liegen in Pruefungen/, das Verzeichnis sagt also nichts).
 PRUEFUNG_THEMA = {"Vereinsstatuten": 5, "Mietvertrag": 3, "OnlineShopAGB": 4, "Arbeitsvertrag": 2,
@@ -444,12 +447,22 @@ def fehler_seiten() -> list[dict]:
 
 RIS_ABWEICHUNG_ORDNER = ROOT / "site" / "ris-abweichungen"
 RIS_ABWEICHUNG_FELDER = ("titel", "fundstelle", "art", "ris", "modul", "kurz")
+# Werkzeuge, auf die `modul` statt einer Lean-Datei zeigen darf: Gruppen ohne Lean-Modul (etwa der Straßenverlauf) liest dieses Werkzeug.
+RIS_ABWEICHUNG_WERKZEUGE = ("tools/gesetzesgruppen.py",)
+
+
+def ris_abweichung_modul_gueltig(modul: str) -> bool:
+    """`modul` ist eine vorhandene Lean-Datei unter `AustrianLawLean/` oder eines der Werkzeuge aus `RIS_ABWEICHUNG_WERKZEUGE`."""
+    if modul in RIS_ABWEICHUNG_WERKZEUGE:
+        return (ROOT / modul).is_file()
+    return modul.startswith("AustrianLawLean/") and modul.endswith(".lean") and (ROOT / modul).is_file()
 
 
 def ris_abweichungen_laden() -> list[dict]:
     """Liest `site/ris-abweichungen/*.md`: Kopf zwischen zwei Zeilen `---` mit `titel`, `fundstelle` (BGBl-Fundstelle der
     authentischen Kundmachung), `art`, `ris` (Dokumentnummer oder Gesetzesnummer im RIS), `modul` (Lean-Datei, die den Fund
-    trägt) und `kurz`; danach der Text der Seite. Anders als `site/fehler/` ist hier der authentische Text richtig, nur der
+    trägt, oder bei Gruppen ohne Lean-Modul das Werkzeug, das sie liest: `RIS_ABWEICHUNG_WERKZEUGE`) und `kurz`; danach der Text
+    der Seite. Anders als `site/fehler/` ist hier der authentische Text richtig, nur der
     RIS-Text weicht ab."""
     funde = []
     for datei in sorted(RIS_ABWEICHUNG_ORDNER.glob("*.md")):
@@ -463,9 +476,10 @@ def ris_abweichungen_laden() -> list[dict]:
                 schluessel, _, wert = zeile.partition(":")
                 kopf[schluessel.strip()] = wert.strip()
         fehlt = [f for f in RIS_ABWEICHUNG_FELDER if not kopf.get(f)]
-        if fehlt or not (ROOT / kopf["modul"]).is_file():
+        if fehlt or not ris_abweichung_modul_gueltig(kopf["modul"]):
             raise SystemExit(f"{datei.relative_to(ROOT)}: Kopf unvollständig oder Modul nicht gefunden "
-                             f"(fehlt: {', '.join(fehlt) or kopf['modul']})")
+                             f"(fehlt: {', '.join(fehlt) or kopf['modul']}; erlaubt sind Lean-Dateien unter AustrianLawLean/ "
+                             f"und {', '.join(RIS_ABWEICHUNG_WERKZEUGE)})")
         funde.append({**kopf, "name": datei.stem, "text": m.group(2).strip()})
     return funde
 
@@ -480,7 +494,7 @@ def ris_abweichung_seiten() -> list[dict]:
               "es mit dem Text im RIS.*\n\n"
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
               f"* **Im RIS:** {f['ris']}\n"
-              f"* **Modul:** [{f['modul']}]({f['modul']})\n\n"
+              f"* **{'Modul' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})\n\n"
               f"{f['text']}\n\n" + zurueck)
         eintraege.append({"sort_key": (modul_thema(f["modul"]), 0, f["fundstelle"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"ris-abweichungen/{f['name']}.html", "md": md,
