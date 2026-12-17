@@ -6,6 +6,7 @@ Läuft ohne Netzwerkzugriff und ohne externe Abhängigkeiten:
 """
 
 import contextlib
+import datetime
 import io
 import json
 import os
@@ -1386,6 +1387,179 @@ class TestIndizesBefehl(unittest.TestCase):
             self.assertTrue(ris.indizes_ergaenzen(self.pfad))   # nichts mehr offen: keine Abfrage
         self.assertEqual(aufrufe, ["20009999"])
         self.assertEqual(self.stand_daten.indizes(self.pfad)[(None, "20009999")], [])   # [] = „ohne Index“
+
+
+class TestNachziehen(unittest.TestCase):
+    """`ris.py stand --nachziehen` (tools/stand_nachziehen.py, Issue #1160): angekündigte Fassungen nach dem Inkrafttreten."""
+
+    ALT, NEU, SPAET, FRUEH = "NOR1001", "NOR1002", "NOR1003", "NOR1000"
+
+    def setUp(self):
+        import stand_nachziehen
+        self.sn = stand_nachziehen
+        self.verlauf = [   # (nor, ab, bis): ALT bis 31. 12. 2026, NEU ab 1. 1. 2027 bis 31. 12. 2027, SPAET danach
+            (self.FRUEH, "2000-01-01", "2019-12-31"), (self.ALT, "2020-01-01", "2026-12-31"),
+            (self.NEU, "2027-01-01", "2027-12-31"), (self.SPAET, "2028-01-01", None)]
+
+    def _fassung(self, gesetzesnummer, art, nummer, datum, land=None, bekannt=None):
+        for nor, ab, bis in self.verlauf:
+            if ab <= datum and (bis is None or datum <= bis):
+                return {"nor": nor, "ab": ab, "bis": bis or "9999-12-31", "kundmachung": "BGBl. I Nr. 1/2026"}
+        return None
+
+    def _daten(self, nor):
+        for n, ab, bis in self.verlauf:
+            if n == nor:
+                return ab, bis
+        return None
+
+    def _lauf(self, normen, stichtag, speichern=False, daten="ja", offline=False, heute="2027-01-02", **kw):
+        pfad = tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False)
+        json.dump({"stand": "2026-06-01", "normen": normen, "judikatur": [], "offen": []}, pfad, ensure_ascii=False, indent=2)
+        pfad.write("\n")
+        pfad.close()
+        self.addCleanup(lambda: os.path.exists(pfad.name) and os.unlink(pfad.name))
+        zeilen: list[str] = []
+        with mock.patch.object(ris, "fassung", self._fassung):
+            q = self.sn.Quelle(stichtag, offline=offline, cache=False)
+            r = self.sn.nachziehen(pfad.name, speichern, None, stichtag, offline=offline, quelle=q,
+                                   daten=self._daten if daten == "ja" else (lambda nor: None), ausgabe=zeilen.append,
+                                   heute=heute, **kw)
+        with open(pfad.name, encoding="utf-8") as f:
+            return r, json.load(f)["normen"], zeilen, pfad.name
+
+    def _norm(self, **extra):
+        return _norm("G", "§", "1", **{"dokumentnummer": self.ALT, "bekannt": [self.NEU], **extra})
+
+    def test_stichtag_davor_nichts_danach_nachgezogen(self):
+        r, normen, _, _ = self._lauf([self._norm()], "2026-12-31", speichern=True, heute="2026-12-31")
+        self.assertEqual((len(r["nachgezogen"]), r["aktuell"]), (0, 1))
+        self.assertEqual(normen[0]["dokumentnummer"], self.ALT)
+        r, normen, zeilen, _ = self._lauf([self._norm()], "2027-01-01")   # Probelauf
+        self.assertEqual([(g["alt"], g["neu"], g["ab"]) for g in r["nachgezogen"]], [(self.ALT, self.NEU, "2027-01-01")])
+        self.assertTrue(any("G § 1: NOR1001 → NOR1002 (ab 2027-01-01" in z for z in zeilen))
+
+    def test_speichern_setzt_nummer_historisch_und_entfernt_bekannt(self):
+        norm = self._norm(hash="sha256:" + "ab" * 32, hash_art="norm-text-v1", hash_stand="2026-12-10", befristet="2026-12-31",
+                          historisch=["NOR0999"])
+        r, normen, zeilen, _ = self._lauf([norm], "2027-01-01", speichern=True)
+        n = normen[0]
+        self.assertEqual(n["dokumentnummer"], self.NEU)
+        self.assertEqual(n["historisch"], ["NOR0999", self.ALT])
+        for k in ("bekannt", "hash", "hash_art", "hash_stand", "befristet"):
+            self.assertNotIn(k, n)
+        self.assertEqual(n["dateien"], ["x.lean"])   # alles andere bleibt
+        self.assertTrue(any(z.startswith("Hash-Bestand") for z in zeilen))
+
+    def test_mehrere_bekannte_fassungen(self):
+        """Vergangene bekannte Fassung → historisch, künftige bleibt unter bekannt, ohne Metadaten bleibt sie mit Hinweis."""
+        norm = self._norm(bekannt=[self.NEU, self.SPAET, self.FRUEH, "NOR7777"])
+        r, normen, _, _ = self._lauf([norm], "2027-01-01", speichern=True)
+        n = normen[0]
+        self.assertEqual(n["dokumentnummer"], self.NEU)
+        self.assertEqual(n["bekannt"], [self.SPAET, "NOR7777"])
+        self.assertEqual(n["historisch"], [self.ALT, self.FRUEH])
+        self.assertTrue(any("NOR7777 bleibt unter bekannt" in h for h in r["nachgezogen"][0]["hinweise"]))
+        # zwei Stufen auf einmal: Stichtag nach der zweiten Fassung
+        r, _, _, _ = self._lauf([self._norm(bekannt=[self.NEU, self.SPAET])], "2028-06-01")
+        self.assertEqual(r["nachgezogen"][0]["neu"], self.SPAET)
+
+    def test_rueckfall_ohne_metadaten_aendert_nichts(self):
+        r, normen, _, _ = self._lauf([self._norm()], "2027-01-01", speichern=True, daten="nein", offline=True)
+        self.assertEqual(len(r["nachgezogen"]), 0)
+        self.assertEqual(len(r["unentschieden"]), 1)
+        self.assertEqual(normen[0]["dokumentnummer"], self.ALT)
+        # mit Daten im Zwischenspeicher entscheidet der Rückfall auch offline (ALT abgelaufen, genau NEU gilt)
+        r, _, _, _ = self._lauf([self._norm()], "2027-01-01", offline=True)
+        self.assertEqual([(g["alt"], g["neu"]) for g in r["nachgezogen"]], [(self.ALT, self.NEU)])
+        # zwei angekündigte, die beide gelten könnten, oder alte Fassung noch gültig: unentschieden
+        r, _, _, _ = self._lauf([self._norm()], "2026-12-31", offline=True)
+        self.assertEqual((len(r["nachgezogen"]), len(r["unentschieden"])), (0, 1))
+        # RIS meldet am Stichtag nichts: keine Änderung
+        r, _, _, _ = self._lauf([self._norm()], "1990-01-01")
+        self.assertEqual((len(r["nachgezogen"]), len(r["unentschieden"])), (0, 1))
+
+    def test_hash_der_neuen_fassung_wird_nie_ueberschrieben(self):
+        h = "sha256:" + "cd" * 32
+        neuer = self._norm(hash=h, hash_art="norm-text-v1", hash_stand="2027-01-05")
+        r, normen, _, _ = self._lauf([neuer], "2027-01-01", speichern=False)
+        self.assertEqual(len(r["nachgezogen"]), 1)
+        _, normen, _, _ = self._lauf([neuer], "2027-01-01", speichern=True, heute="2027-01-06")
+        self.assertEqual((normen[0]["hash"], normen[0]["hash_stand"]), (h, "2027-01-05"))
+        self.assertEqual(normen[0]["dokumentnummer"], self.NEU)
+
+    def test_probelauf_aendert_nichts_und_zukunft_nicht_speichern(self):
+        norm = self._norm(hash="sha256:" + "ab" * 32, hash_art="norm-text-v1", hash_stand="2026-12-10")
+        _, _, _, pfad = self._lauf([norm], "2027-01-01")
+        with open(pfad, encoding="utf-8") as f:
+            vorher = f.read()
+        with mock.patch.object(ris, "fassung", self._fassung):
+            self.sn.nachziehen(pfad, False, None, "2027-01-01", quelle=self.sn.Quelle("2027-01-01", cache=False),
+                               daten=self._daten, ausgabe=lambda z: None, heute="2027-01-02")
+            with self.assertRaises(SystemExit):   # Stichtag in der Zukunft: nie speichern
+                self.sn.nachziehen(pfad, True, None, "2999-01-01", quelle=self.sn.Quelle("2999-01-01", cache=False),
+                                   daten=self._daten, ausgabe=lambda z: None, heute="2027-01-02")
+        with open(pfad, encoding="utf-8") as f:
+            self.assertEqual(f.read(), vorher)
+
+    def test_dokumentnummer_juenger_als_geltende_bleibt(self):
+        """ASGG § 7: die dokumentnummer ist die künftige Fassung, die geltende steht unter bekannt: nie zurückziehen."""
+        norm = _norm("G", "§", "1", dokumentnummer=self.NEU, bekannt=[self.ALT])
+        r, normen, _, _ = self._lauf([norm], "2026-12-17", speichern=True, heute="2026-12-17")
+        self.assertEqual((len(r["nachgezogen"]), len(r["vorgezogen"])), (0, 1))
+        self.assertEqual(normen[0]["dokumentnummer"], self.NEU)
+
+    def test_ohne_bekannt_und_ausser_kraft_unberuehrt(self):
+        normen = [_norm("G", "§", "1"), self._norm(ausser_kraft="2026-12-31"), self._norm(gilt_ab="2030-01-01")]
+        r, _, _, _ = self._lauf(normen, "2027-01-01")
+        self.assertEqual((len(r["nachgezogen"]), len(r["unentschieden"]), r["aktuell"]), (0, 0, 0))
+
+    def test_nor_daten_aus_dem_zwischenspeicher(self):
+        html = ('<h1 class="Titel">Inkrafttretensdatum</h1><p class="ErlText">01.01.2027</p>'
+                '<h1 class="Titel">Außerkrafttretensdatum</h1><p class="ErlText">31.12.2027</p>')
+        offen = '<h1>Inkrafttretensdatum</h1><p>19.12.1945</p><h1>Außerkrafttretensdatum</h1><p>01.01.9000</p>'
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, inhalt in (("NOR90001.html", html), ("NOR90002.html", offen)):
+                with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
+                    f.write(inhalt)
+            with mock.patch.dict(os.environ, {"RIS_CACHE_DIRS": tmp}):
+                self.assertEqual(self.sn.nor_daten("NOR90001"), ("2027-01-01", "2027-12-31"))
+                self.assertEqual(self.sn.nor_daten("NOR90002"), ("1945-12-19", None))
+                self.assertIsNone(self.sn.nor_daten("NOR90003"))
+
+    def test_stand_meldet_geltende_bekannte_fassung_offen(self):
+        """`ris.py stand` ohne Option: ist die heute geltende Fassung eine bekannte, steht der Eintrag OFFEN da; eine bewusst
+        vorgezogene dokumentnummer (die geltende ist ihre Vorgängerin) bleibt still."""
+        gilt = {"nor": "NOR1001", "ab": "2020-01-01", "bis": "9999-12-31", "kundmachung": "BGBl. I Nr. 1/2020"}
+        norm = _norm("G", "§", "1", dokumentnummer="NOR1000", bekannt=["NOR1001"])
+        pfad = tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False)
+        json.dump({"stand": "2026-06-01", "normen": [norm], "judikatur": [], "offen": []}, pfad)
+        pfad.close()
+        self.addCleanup(lambda: os.unlink(pfad.name))
+        ausgabe = io.StringIO()
+        with mock.patch.object(ris, "fassung", return_value=gilt), contextlib.redirect_stdout(ausgabe):
+            self.assertEqual(ris.main(["stand", "--datei", pfad.name]), 0)
+        self.assertIn("OFFEN G § 1", ausgabe.getvalue())
+        self.assertIn("angekündigte Fassung NOR1001 gilt seit 2020-01-01", ausgabe.getvalue())
+        self.assertIn("--nachziehen", ausgabe.getvalue())
+        self.assertIn("1 offen.", ausgabe.getvalue())
+        # vorgezogen: die dokumentnummer ist die Folgefassung der heute geltenden
+        folge = {"nor": "NOR1000", "ab": "2090-01-01", "bis": "9999-12-31", "kundmachung": ""}
+        gilt_bis = {**gilt, "bis": "2089-12-31"}
+        ausgabe = io.StringIO()
+        with mock.patch.object(ris, "fassung", side_effect=[gilt_bis, folge]), contextlib.redirect_stdout(ausgabe):
+            ris.main(["stand", "--datei", pfad.name])
+        self.assertNotIn("OFFEN", ausgabe.getvalue())
+        self.assertIn("0 offen.", ausgabe.getvalue())
+
+    def test_aufruf_schliesst_sich_aus(self):
+        for extra in (["--hash-nachtragen"], ["--norm", "G § 1"], ["--gericht", "Vwgh"]):
+            with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    ris.main(["stand", "--nachziehen", *extra])
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                ris.main(["stand", "--offline"])
 
 
 if __name__ == "__main__":
