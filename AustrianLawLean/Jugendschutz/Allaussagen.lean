@@ -253,6 +253,19 @@ theorem abgabe_ort_egal_ausserhalb_ostregion (land : Bundesland) (hl : istOstreg
       TJG.abgabeVerboten, TJG.jung, VbgKJG.abgabeVerboten, VbgKJG.jung,
       WrJSchG.abgabeVerboten, WrJSchG.jung]
 
+/-- Beispiel zu `ort_egal_ausserhalb_ostregion` und `abgabe_ort_egal_ausserhalb_ostregion`: In
+    Salzburg sind Konsum und Abgabe von Spirituosen an einen 17-Jährigen in der Privatwohnung wie auf
+    der Straße zu beurteilen (beides verboten); in Wien (Ostregion) gilt das nicht. -/
+example :
+    darf .salzburg 17 .spirituose .konsumieren Ort.privat =
+      darf .salzburg 17 .spirituose .konsumieren Ort.strasse ∧
+    darfAbgeben .salzburg 17 .spirituose Ort.privat = darfAbgeben .salzburg 17 .spirituose Ort.strasse ∧
+    darf .salzburg 17 .spirituose .konsumieren Ort.privat = some false ∧
+    darf .wien 17 .spirituose .konsumieren Ort.privat ≠
+      darf .wien 17 .spirituose .konsumieren Ort.strasse :=
+  ⟨ort_egal_ausserhalb_ostregion .salzburg rfl 17 .spirituose .konsumieren _ _,
+   abgabe_ort_egal_ausserhalb_ostregion .salzburg rfl 17 .spirituose _ _, by decide, by decide⟩
+
 /-- Beispiel zu den Schwellen: Ein 15-Jähriger darf in der Privatwohnung Bier nur in der Ostregion
     (Wien), nicht in Tirol; ein 17-Jähriger Spirituosen nur in der Ostregion (Burgenland), nicht in
     Salzburg; ein 16-Jähriger darf Bier auf der Straße überall. -/

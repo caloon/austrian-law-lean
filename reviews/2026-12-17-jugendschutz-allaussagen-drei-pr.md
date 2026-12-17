@@ -69,6 +69,7 @@ Keine Funde. Die Zweifelsfälle sind unter Klasse 2 und 3 geführt, weil die Tex
 | Klasse 3 Nr. 1 und 3: Antworten der Oö.-Fragen | „im Modell Ja“ bei Begleitung; bei 22:00 Uhr sagt die Antwort, dass der Wortlaut die Grenzminute offen lässt. |
 | Klasse 3 Nr. 2: steirische Ausnahmen | Docstring von `grund_ooe_stmk_ohne_wirkung` nennt die zwei nicht modellierten Ausnahmen des § 15 Abs 2 Z 1 StJG. |
 | Klasse 4 Nr. 1 und 2 | Kopf: „Ab 18 Alkohol und Tabak überall frei“, Ostregion „im Modell“. |
+| Klasse 3 Nr. 6: Beispiel zu `ort_egal_ausserhalb_ostregion` | Beispiel ergänzt (Salzburg, Spirituosen, 17 Jahre: Wohnung wie Straße, beide Sätze angewandt; Wien als Gegenstück). |
 | Befund zu den Ausgehzeiten (`site/befunde.md`) | nennt die Lesart der Grenzminute, unter der die Gleichheit der sieben Länder gilt. |
 | Frage `frage_dreizehn_um_2230` | Fachbegriff „bis zum vollendeten 14. Lebensjahr“ statt „bis 14 Jahre“. |
 | `site/build.py` | Die Fragen-Seite `OoeJugendschutzAllaussagen` war unter einem Titel statt unter dem Dateinamen eingetragen und landete unter „Weitere“; jetzt unter dem Dateinamen in Gruppe 2. |
