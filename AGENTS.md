@@ -252,7 +252,7 @@ prüfbar und aussagekräftig** ist:
      (Lücken, Doppel, Reihenfolge) und in der Prüfung gegen höherrangiges Recht; „die Liste hat n Einträge“ zählt nicht. Eine echte Lücke ist ein
      Befund und wird nicht wegdefiniert. Jeder Satz über die Daten muss an zwei bis drei Mutanten der Daten scheitern, und die Titelregel der Gruppe
      hat einen Test, der ohne sie bricht. **Zählung (Haralds Entscheidung 17. 12. 2026, `reviews/2026-12-17-karte-gruppen.md`):** Die Dokumente der
-     Instanzen einer formal erfassten Gruppe zählen als „im Modell“, auf der Umfangskarte (gestrichelter Rand) und in allen Zahlen (`gesetze/alle.html`,
+     Instanzen einer formal erfassten Gruppe zählen als „im Modell“, auf der Umfangskarte (gestrichelter Rand) und in allen Zahlen (`gesetze.html`,
      Gruppenseiten, `karte_daten`). Quelle der Wahrheit ist `tools/gruppen_erfasst.py`: Es liest je Gruppe in `GRUPPEN` (`tools/gruppen_formal.py`)
      die erzeugte `…Daten.lean` (jede Zeichenkette `"NOR…"` im Block einer Instanz, außer `Beleg.fassung "NOR…"` und `abbildung`), ohne RIS; eine
      neue Gruppe kommt mit ihrem Eintrag in `GRUPPEN` dazu. **Gezählt werden die Dokumente, die die Instanzen nennen, nicht jedes Dokument der
@@ -312,7 +312,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_kernlogik.py   # Ratchets Bool-/Option-Voreinstellungen (läuft auch in verify/check_sources.sh)
    python3 verify/test_hoeflich.py
    python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
-   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Punkte der Spalte „Status“ gegen die Tags `@key`/`@nicht-modelliert`, Links der Zelle „Lean-Module“, Zahlen der Gliederung = Gesamtzahl, Seitengröße; Fälle wie ABGB § 184 vor dem Eintrag mit Hash werden in einer Arbeitskopie nachgestellt); läuft auch in verify/check_sources.sh. `python3 tools/gesetze_gliederung.py pruefen` warnt bei Überschriften ohne Gliederungswort, die mitten in einer Einheit auf der obersten Ebene landen (Typ `g1min` von Hand setzen, wenn es ein Zwischentitel ist). Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
+   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Punkte der Spalte „Status“ gegen die Tags `@key`/`@nicht-modelliert`, Links der Zelle „Lean-Module“, Zahlen der Gliederung = Gesamtzahl, Seitengröße; Fälle wie ABGB § 184 vor dem Eintrag mit Hash werden in einer Arbeitskopie nachgestellt); läuft auch in verify/check_sources.sh. `python3 tools/gesetze_gliederung.py pruefen` warnt bei Überschriften ohne Gliederungswort, die mitten in einer Einheit auf der obersten Ebene landen (Typ `g1min` von Hand setzen, wenn es ein Zwischentitel ist). Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate). **Regel für jede Gesetzestabelle der Webseite (17. 12. 2026):** Die erste Spalte (Kürzel) führt auf die eigene Seite `gesetze/<kürzel>.html`, wo es eine gibt (sonst steht das Kürzel ohne Link, nie ein Link ins RIS); das RIS-Gesetz steht als Link am Titel (zweite Spalte). `gesetze.html` beginnt mit der Tabelle der Sachgebiete (Zahlen und schmaler Fortschrittsbalken), von dort geht es auf `gesetze/sachgebiet/<id>.html`; die frühere Seite `gesetze/alle.html` gibt es nicht mehr (keine Weiterleitung: die Webseite ist noch in Entwicklung, alte Adressen brauchen keine). Eine Seite haben derzeit die 40 Gesetze mit den meisten erfassten Dokumenten (die Seite `gesetze.html` zeigt keine Top-40-Tabelle mehr)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    python3 verify/pruefungen_formular_gate.py   # `formularText` jeder Prüfungsseite (3a, #903) wird aus dem Lean-Wert erzeugt, `ALT_BESTAND` (Altfälle) ist leer und darf nicht wachsen; `… WURZEL` prüft einen anderen Baum nur lesend; läuft auch in verify/check_sources.sh
    python3 verify/test_pruefungen_formular.py   # Tests des Gates (Umgehungen, Altbestand, Datei fehlt); läuft auch in verify/check_sources.sh
@@ -423,7 +423,7 @@ prüfbar und aussagekräftig** ist:
      Merge-Treiber setzen das, auch wenn ein Merge es verschoben hat; `pruefen` meldet eine andere Reihenfolge als „nicht im
      Format“, `ordnen` und `integrieren.py --nach-merge` richten sie, etwa nach einem Merge mit dem älteren Treiber eines Branches). `indizes` ist die Liste der RIS-Indizes des Gesetzes, wörtlich aus dem RIS
      (`"20/01 Allgemeines bürgerliches Gesetzbuch (ABGB)"`, bei Bundesrecht `1x`–`9x`, bei Landesrecht die eigene Systematik
-     des Landes); `[]` heißt „im RIS ohne Index“. Die Webseite (`gesetze/alle.html`, `gesetze/sachgebiet/<id>.html`) ordnet
+     des Landes); `[]` heißt „im RIS ohne Index“. Die Webseite (`gesetze.html`, `gesetze/sachgebiet/<id>.html`) ordnet
      Bundesgesetze danach in die neun Sachgebiete des Bundesrechts-Index ein; Namen von Sachgebieten und Gruppen stehen in
      `tools/ris_systematik.json` (aus dem „Index des Bundesrechts“ des RIS, mit URL und Abrufdatum; nie von Hand geraten,
      unbekannte Gruppen heißen „Gruppe XX“), Landesrecht und Bundesnormen ohne Index stehen je Bundesland bzw. unter „Ohne
@@ -527,7 +527,7 @@ prüfbar und aussagekräftig** ist:
    Markdown ohne erzeugte Tabellen). Wird eine Textseite deutlich größer, wird sie besser eine Übersicht mit Unterseiten (Muster: Seite
    „Fehler“ mit `site/fehler/*.md`, Prüfungsseiten unter „Ausprobieren“, Grundrechte je Katalog). **Listen und Tabellen** werden nicht nach
    Länge zerlegt (eine lange Liste ist besser zu finden als Teile); getrennt wird nur nach einer logischen Einteilung mit Regel (Gesetz,
-   Thema), z. B. `gesetze/alle.html`, `spannungen.html`, die Modultabellen unter `inhalt/`. Inhalt wird **nie** weggelassen, nur damit eine
+   Thema), z. B. `gesetze/sachgebiet/<id>.html`, `spannungen.html`, die Modultabellen unter `inhalt/`. Inhalt wird **nie** weggelassen, nur damit eine
    Seite klein bleibt. `verify/check_seitengroesse.sh` baut die Webseite mit Astro (wie `verify/check_links.sh`) und misst jede HTML-Datei
    in `web/dist` (ohne `docs/` und `leanviz/`; so auch in `lean.yml` und `docs.yml`): ab 100 KB ein **Hinweis**, ein **Fehler** erst ab 1 MB
    (Sicherheitsnetz gegen Ausreißer wie versehentlich eingebettete Daten; eigene Grenzen nur mit Grund in `EIGENE_GRENZE` von
@@ -547,7 +547,7 @@ prüfbar und aussagekräftig** ist:
    * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `web/src/scripts/tabelle.ts` (als Komponente
      `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
      mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
-     `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/alle.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau. Ein langer Text je Zeile (Regel in `gesetze/gruppen.html`) steht in einer Zusatzzeile `tr.zusatz` (eine Zelle mit `colspan`) unter ihrer Zeile; sie wandert beim Ordnen und Filtern mit.
+     `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/sachgebiet/<id>.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau. Ein langer Text je Zeile (Regel in `gesetze/gruppen.html`) steht in einer Zusatzzeile `tr.zusatz` (eine Zelle mit `colspan`) unter ihrer Zeile; sie wandert beim Ordnen und Filtern mit.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
    * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.

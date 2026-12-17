@@ -35,11 +35,11 @@ const umwege = g.zeilen.flatMap((z, i) => z.orte.filter((o) => o.art && o.art !=
 const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(t)}. ${Number(m)}. ${j}`; };
 ---
 <Seite titel={g.name} aktuell="gesetze/gruppen.html" seite={g.pfad}>
-<p class="quelle"><a href={ziel('gesetze/gruppen.html')}>← Alle Gruppen</a> · <a href={ziel('gesetze/alle.html')}>Alle Gesetze im Modell</a></p>
+<p class="quelle"><a href={ziel('gesetze/gruppen.html')}>← Alle Gruppen</a> · <a href={ziel('gesetze.html#sachgebiete')}>Sachgebiete</a></p>
 <h1 id={anker(g.name)}>{g.name}</h1>
 <p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
 <p>{g.beschreibung}</p>
-<p class="kennzahl"><b>{wort(g.n)}</b> mit zusammen {zahl(g.dokumente)} Dokumenten im RIS (geltende Fassung, Stand {datum(g.stand)}){g.im_modell > 0 ? <>, davon {zahl(g.im_modell)} im Modell ({zahl(g.dokumente_modell)} von {zahl(g.dokumente)} Dokumenten){g.formal ? <>: Die Gruppe ist <b>formal erfasst</b>, Schema und je Vorschrift eine Instanz in Lean (<code>{g.datei}</code>).</> : <> (sie stehen auch einzeln in ihrem Sachgebiet, siehe die <a href={ziel('gesetze/alle.html')}>Übersicht der Sachgebiete</a>).</>}</> : <>, davon im Modell: 0. Die Gruppe ist nur Navigation.</>}</p>
+<p class="kennzahl"><b>{wort(g.n)}</b> mit zusammen {zahl(g.dokumente)} Dokumenten im RIS (geltende Fassung, Stand {datum(g.stand)}){g.im_modell > 0 ? <>, davon {zahl(g.im_modell)} im Modell ({zahl(g.dokumente_modell)} von {zahl(g.dokumente)} Dokumenten){g.formal ? <>: Die Gruppe ist <b>formal erfasst</b>, Schema und je Vorschrift eine Instanz in Lean (<code>{g.datei}</code>).</> : <> (sie stehen auch einzeln in ihrem Sachgebiet, siehe die <a href={ziel('gesetze.html#sachgebiete')}>Übersicht der Sachgebiete</a>).</>}</> : <>, davon im Modell: 0. Die Gruppe ist nur Navigation.</>}</p>
 <p><b>Regel der Gruppe:</b> {g.regel} Jeder Eintrag gehört höchstens einer Gruppe an (<a href="https://github.com/haraldschilly/austrian-law-lean/blob/main/site/gesetzesgruppen.json">site/gesetzesgruppen.json</a>). {g.formal ? <>Die Dokumente, die die Instanzen nennen (nicht unbedingt jedes Dokument der Verordnung), zählen auf der <a href={ziel('karte.html')}>Umfangskarte</a> (gestrichelter Rand) und in allen Zahlen als im Modell, ein Dokument höchstens einmal.</> : <>Die Gruppe ändert nichts an den Zahlen der <a href={ziel('karte.html')}>Umfangskarte</a>.</>}</p>
 {g.rechtsgrundlagen.length > 0 && <><p><b>Rechtsgrundlagen</b> (eigene Einträge, nicht Teil der Gruppe):</p>
 <ul>{g.rechtsgrundlagen.map((r) => <li><a class="ris" href={r.href}>{r.titel}</a></li>)}</ul></>}

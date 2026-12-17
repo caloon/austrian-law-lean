@@ -365,10 +365,9 @@ class Gruppenseiten(unittest.TestCase):
                 self.assertEqual(z["zusatz_n"], z["modell_n"], z["id"])
                 self.assertEqual(z["zusatz_x"], z["modell_x"], z["id"])
 
-    def test_seite_aller_gesetze(self) -> None:
+    def test_einstieg_zaehlt_gruppen(self) -> None:
         import gesetze_seite as gs
-        _, seiten, zahlen = gs.baue(ROOT)
-        alle = next(s["md"] for s in seiten if s["rel_url"] == "gesetze/alle.html")
+        alle, seiten, zahlen = gs.baue(ROOT)   # der Einstieg auf gesetze.html: Sachgebiete und Gruppen
         self.assertIn("Vorschriften formal erfasster Gruppen", alle)
         for g in zahlen["alle_daten"]["gruppen"]:
             if g["formal"]:
