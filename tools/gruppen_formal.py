@@ -175,6 +175,24 @@ class Quelle:
             p.write_text(lauf.stdout.decode("utf-8", "replace"), encoding="utf-8")
         return p.read_text(encoding="utf-8")
 
+    def bgbl_stueck_oder_nichts(self, nr: int, jahr: int, teil: str = "") -> str | None:
+        """Wie `bgbl_stueck`, aber `None`, wo das RIS das PDF dieser Nummer nicht führt (HTTP 404) oder ohne Textebene liefert: Das wird beim Holen als Marker
+        `bgbl-fehlt_<teil>_<jahr>_<nr>.txt` im Zwischenspeicher festgehalten, damit die Prüfung offline weiß, dass es kein Stück gibt (ohne Marker und ohne Text:
+        `NichtImSpeicher`)."""
+        text_name = f"bgbl-alt_{jahr}_{nr}.txt" if teil == "" else f"bgbl-pdf_{teil}_{jahr}_{nr}.txt"
+        marker = f"bgbl-fehlt_{teil or 'alt'}_{jahr}_{nr}.txt"
+        if self._datei(text_name) is None and self._datei(marker) is not None:
+            return None
+        try:
+            return self.bgbl_stueck(nr, jahr, teil)
+        except NichtImSpeicher:
+            raise
+        except Exception as ex:                  # noqa: BLE001 (404 des RIS, kein Text im PDF)
+            if getattr(ex, "status", None) != 404 and "404" not in str(ex) and not isinstance(ex, ValueError):
+                raise
+            self._schreibziel(marker).write_text(f"{ex}\n", encoding="utf-8")
+            return None
+
 
 # --- Einträge der Gruppe ---------------------------------------------------------------------------------------------------
 
@@ -1891,7 +1909,8 @@ VF_KOPF_INDEX = re.compile(r"^(?:\d{2}/\d{2}|\d{4}) (?:Verfassungs- und Verwaltu
                            r"Landesgesetzblatt, Kundmachung, Verlautbarung)\s+")
 VF_SCHLUSS = re.compile(r"\s*(?:e-rk\d+ )?(?:\d\d\.\d\d\.\d{4} )+\d{8} (?:NOR|LBG)\d+(?: \S+)?\s*$")
 VF_GZ_BLOCK = re.compile(r"(?:(?:Zl\.|Zl|Z|GZ\.?|GZ|Zahl|zu)\s*)?(?P<reg>[A-Z]{1,3}(?: ?[IVX]+)?)?[ /-]?\s*"
-                         r"(?P<n>\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:,|und)\s*\d+(?:\s*[-–]\s*\d+)?)*)\s*/\s*(?P<j>\d{2,4})(?:\s*[-–/]\s*\d+)?")
+                         r"(?P<n>\d+(?:\s*[-–]\s*\d+|\s+\d+(?=\s*/))?(?:\s*(?:,|und)\s*\d+(?:\s*[-–]\s*\d+)?)*)"
+                         r"(?:\s*/\s*(?P<j>\d{2,4})|\s*-\s*(?P<j4>(?:19|20)\d\d)(?=\s*-))(?:\s*[-–/]\s*\d+)?")
 VF_GZ_TRENNER = re.compile(r"\s*(?:,|\bund\b|\bbzw\.|\bsowie\b)\s*")
 VF_WIDRIG_WORT = r"verfassungswidrig|gesetz(?:es)?widrig|rechtswidrig"
 
@@ -1940,6 +1959,28 @@ class Vfgh:
     datiert: str | None = None                         # Datum der Kundmachung selbst („Kundmachung des Bundeskanzlers vom 28. April 1989 …“)
 
 
+VF_AUSGEGEBEN = re.compile(r"Ausgegeben\s*a\s*m\s+(\d{1,2})\.\s*([A-Za-zäÄ]+)\s+(\d{4})")
+
+
+def vf_stueck_ausgabe(text: str, nr: int, jahr: int, titel: str = "") -> str | None:
+    """Der Tag der Ausgabe des Stücks des BGBl („Ausgegeben am 11. Feber 1986“, Kopf des PDF), nur wenn das Stück die Kundmachung mit dieser Nummer führt
+    („68. Kundmachung …“; die Ziffern stehen in der Textebene oft mit Leerzeichen) und der Jahrgang stimmt; sonst `None`. Die Texte vor 1990 schreiben ‚Feber‘.
+    Gibt die Textebene die Ziffern als Sonderzeichen aus (einige Stücke von 1996: „#') Verordnung:“), gilt stattdessen: der Anfang des Titels der Kundmachung
+    (`titel`, „Kundmachung des Bundesministers … über die Aufhebung …“) steht im Text des Stücks."""
+    m = VF_AUSGEGEBEN.search(text[:3000])
+    if not m or m.group(2) not in MONATE_ALT or int(m.group(3)) != jahr:
+        return None
+    ziffern = r" ?".join(str(nr))
+    flach = re.sub(r"\s+", " ", text)
+    if re.search(rf"(?<![\d/]) ?{ziffern} ?\.\s*Kundmachung", flach) is None:
+        if re.search(r"\d\.\s*Kundmachung", flach[:6000]):          # die Nummern sind lesbar und diese fehlt: ein anderes Stück
+            return None
+        kern = re.sub(r"\s+", " ", titel).strip()[:70]
+        if len(kern) < 40 or kern not in flach:
+            return None
+    return f"{int(m.group(3)):04d}-{MONATE_ALT[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
 def vf_titel_datum(titel: str) -> str | None:
     """Das Datum, mit dem die Kundmachung selbst datiert ist („Kundmachung des Bundeskanzlers vom 28. April 1989 über …“); nicht das Datum des Erkenntnisses
     („… über den Ausspruch des Verfassungsgerichtshofes vom 16. Juni 2021“)."""
@@ -1947,10 +1988,23 @@ def vf_titel_datum(titel: str) -> str | None:
     return vf_datum_iso(m) if m else None
 
 
+def vf_gz_jahr(jahr: int, erk_jahr: int) -> int:
+    """Das vierstellige Jahr einer Geschäftszahl. Ein zweistelliges Jahr wird nach einer vom Erkenntnis unabhängigen Regel ergänzt (27 bis 99: 19xx,
+    00 bis 25: 20xx; der VfGH führt Geschäftszahlen seit den 1920er Jahren): so kann der Satz `gz_jahr_passt` einen Tippfehler (‚/07‘ in einem Erkenntnis
+    von 2005) finden. Nur ‚26‘ ist offen (1926 oder 2026) und wird nach dem Jahr des Erkenntnisses gelesen."""
+    if jahr >= 100:
+        return jahr
+    if jahr >= 27:
+        return 1900 + jahr
+    if jahr <= 25:
+        return 2000 + jahr
+    return 1900 + jahr if erk_jahr < 2000 else 2000 + jahr
+
+
 def vf_gz_liste(s: str, pos: int, erk_jahr: int) -> tuple[list[tuple[str, int, int]] | None, int]:
     """Die Geschäftszahlen ab `pos` (hinter „Erkenntnis vom <Tag>,“): „V 36-43/88-10, V 96/88-9“, „G 90, 91, 92/87 und V 26, 27/87“,
-    „Zl. V 32/85-6“; Ergebnis (Liste, Position hinter der Liste) oder (None, pos), wo schon die erste Zahl nicht gelesen wird. Das zweistellige
-    Jahr ist 19xx oder 20xx, je nachdem, welches nicht nach dem Erkenntnis liegt und ihm am nächsten ist."""
+    „Zl. V 32/85-6“, „G 198 200/01 10“ (Bindestriche fehlen), „V 535-2020-17“ (Bindestrich statt Schrägstrich); Ergebnis (Liste, Position hinter der Liste) oder
+    (None, pos), wo schon die erste Zahl nicht gelesen wird. Das Jahr: `vf_gz_jahr`."""
     res: list[tuple[str, int, int]] = []
     reg = ""
     i = pos
@@ -1964,11 +2018,9 @@ def vf_gz_liste(s: str, pos: int, erk_jahr: int) -> tuple[list[tuple[str, int, i
             reg = m.group("reg").replace(" ", "")
         elif not reg:
             break
-        jahr = int(m.group("j"))
-        if jahr < 100:
-            jahr = max(c for c in (1900 + jahr, 2000 + jahr) if c <= erk_jahr) if min(1900 + jahr, 2000 + jahr) <= erk_jahr else 1900 + jahr
+        jahr = vf_gz_jahr(int(m.group("j") or m.group("j4")), erk_jahr)
         for teil in re.split(r"\s*(?:,|und)\s*", m.group("n")):
-            r = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)", teil)
+            r = re.fullmatch(r"(\d+)(?:\s*[-–]\s*|\s+)(\d+)", teil)
             if r:
                 a, b = int(r.group(1)), int(r.group(2))
                 if not (0 < b - a < 300):
@@ -2077,19 +2129,28 @@ def vf_wieder(b: str) -> str | None:
 
 
 def vf_anwendung(b: str) -> str | None:
-    nicht = re.search(r"nicht mehr anzuwenden|nicht mehr anzuwenden", b) is not None
+    nicht = re.search(r"nicht mehr anzuwenden|nicht anzuwenden", b) is not None
     weiter = re.search(r"weiter(?:hin)? anzuwenden", b) is not None
     if nicht and weiter:
         return None
     return "nicht mehr" if nicht else "weiterhin" if weiter else "nicht genannt"
 
 
+VF_INGRESS_BEGINN = re.compile(r"\b(?:Gemäß|Auf Grund|Aufgrund|Nach)\b(?P<t>(?:(?!kundgemacht).){0,700}?)\b(?:wird|werden) kundgemacht")
+VF_INGRESS_VERLAUTBART = re.compile(r"\bverlautbart\s+gemäß(?P<t>[^:]{0,300}):")           # Landesgesetzblatt (NÖ): „verlautbart gemäß Art. 140 Abs. 5 B-VG:“
+VF_INGRESS_ART = re.compile(r"\bArt(?:ikel)?\.?\s*(\d+a?)\b")
+VF_INGRESS_PARAGRAPH = re.compile(r"§\s*(13[89]|140)\s+Abs\.?\s*\d+[^.]{0,30}?(?:Bundes-Verfassungsgesetz|B-VG)")      # so schreiben ihn BGBl. Nr. 591/1988, 194/1989, 207/1989
+
+
 def vf_ingress(text: str) -> list[str] | None:
-    """Die Artikel des B-VG, die der Ingress „Gemäß Art. 139 Abs. 5 B-VG … wird kundgemacht“ nennt; `None`, wo es keinen Ingress gibt."""
-    m = re.search(r"\b(?:Gemäß|Auf Grund|Aufgrund)\b(?P<t>(?:(?!kundgemacht).){0,400}?)\b(?:wird|werden) kundgemacht", text)
+    """Die Artikel des B-VG, die der Ingress „Gemäß Art. 139 Abs. 5 [erster Satz] B-VG … wird kundgemacht“ nennt (auch „Art. 140 Abs. 4, 5 und 6 sowie gemäß § 64 …“,
+    „… Art. 140 Abs. 5 wird kundgemacht“ ohne ‚B-VG‘, „verlautbart gemäß Art. 140 Abs. 5 B-VG:“ und das Schreibversehen „§ 139 Abs. 5 des Bundes-Verfassungsgesetzes“).
+    `[]`, wo der Wortlaut keinen Ingress hat (kein ‚kundgemacht‘ und kein ‚gemäß …:‘ im Kopf); `None`, wo ein Ingress da ist und das Muster keinen Artikel 138 bis 140 findet."""
+    text = text.rpartition("StF:")[2]                    # Titel und Fundstelle stehen davor und enthalten kein ‚gemäß‘ des Ingress
+    m = VF_INGRESS_BEGINN.search(text) or VF_INGRESS_VERLAUTBART.search(text)
     if not m:
-        return None
-    arts = re.findall(r"Art(?:ikel)?\.?\s*(\d+a?)\b(?:\s*,?\s*(?:Abs\.?|Absatz)\s*[\d, und]+)?\s*(?:des\s+)?(?:Bundes-Verfassungsgesetz(?:es)?\s*)?\(?(?:B-VG|B-CG|B\.-VG\.?)", m.group("t"))
+        return [] if "kundgemacht" not in text and "verlautbart" not in text else None
+    arts = VF_INGRESS_ART.findall(m.group("t")) + VF_INGRESS_PARAGRAPH.findall(m.group("t"))
     return sorted(set(arts)) or None
 
 
@@ -2143,14 +2204,6 @@ def vf_organ(organ: str) -> tuple[tuple[str, int, int] | None, str | None]:
         return None, None
     rest = re.search(r"zuletzt geändert durch (.+)$", organ)
     return kundmachung(m.group(1)), (rest.group(1).strip() if rest else None)
-
-
-VF_STAND: list[str] | None = None
-
-
-def vf_rechtsstand(wurzel: Path = ROOT) -> list[str]:
-    """Die Gesetzesnummern aller Dateien in `stand/` (Rechtsstand des Projekts), aufsteigend."""
-    return sorted(m.group(1) for f in (wurzel / "stand").glob("*.json") if (m := re.search(r"-(\d+)\.json$", f.name)))
 
 
 def vf_bundesgesetze(wurzel: Path = ROOT) -> dict[str, list[str]]:
@@ -2207,11 +2260,18 @@ def vfgh(q: Quelle, e: Eintrag, offen: list[str], gesetze: dict[str, list[str]])
              geaendert_durch=geaendert, datiert=vf_titel_datum(k0["titel"]))
     ing = vf_ingress(kopf)
     v.ingress = None if ing is None else [x for x in ing if x in VF_UNIV_ARTIKEL] or None
+    if ing == [] or (v.titel_art == "kompetenz" and v.ingress is None):
+        v.ingress = []
     if organ[0] in ("I", "II") and organ[2] >= 2004:
         b = q.bgbl_auth(str(organ[1]), organ[2], organ[0])
         v.ausgabe = b["Ausgabedatum"] if b is not None and b.get("Ausgabedatum") else None
         if v.ausgabe is None:
             offen.append(f"{e.gesetzesnummer}: Ausgabedatum von BGBl. {organ[0]} Nr. {organ[1]}/{organ[2]} nicht im RIS (BGBl authentisch)")
+    elif organ[0] != "LGBl":
+        stueck = q.bgbl_stueck_oder_nichts(organ[1], organ[2], organ[0])
+        v.ausgabe = None if stueck is None else vf_stueck_ausgabe(stueck, organ[1], organ[2], k0["titel"].replace("\xa0", " "))
+        if v.ausgabe is None:
+            offen.append(f"{e.gesetzesnummer}: Ausgabedatum von BGBl. {organ[0] + ' ' if organ[0] else ''}Nr. {organ[1]}/{organ[2]} nicht aus dem PDF des Stücks gelesen")
     if len(a1) != 1:
         offen.append(f"{e.gesetzesnummer}: {e.titel}: kein Art. 1 (Wortlaut nicht gelesen)")
         v.titel_art = "andere" if v.titel_art == "andere" else v.titel_art
@@ -2301,9 +2361,7 @@ def vfgh_lean(q: Quelle, offen: list[str]) -> str:
                  f"anwendung := {lean_vf_opt(v.anwendung, lambda a: {'nicht mehr': '.nichtMehr', 'weiterhin': '.weiterhin', 'nicht genannt': '.nichtGenannt'}[a])},\n"
                  f"    genannt := {lean_option_string(v.gesetz)}, geaendertDurch := {lean_option_string(v.geaendert_durch)} }}"
                  f"{',' if i + 1 < len(liste) else ''}\n")
-    z.append("]\n\n/-- Die Gesetzesnummern der Gesetze, die im Projekt einen Rechtsstand haben (Dateien in `stand/`). -/\n"
-             "def rechtsstand : List String := [\n  " + ", ".join(lean_string(x) for x in vf_rechtsstand()) + "]\n")
-    z.append("\nend AustrianLawLean.Gruppen.VfghKundmachungen\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.VfghKundmachungen\n")
     return "".join(z)
 
 

@@ -33,7 +33,7 @@
    "beschreibung": "Kundmachungen, mit denen eine Aufhebung, ein Ausspruch der Verfassungs- oder Gesetzwidrigkeit oder eine Kompetenzfeststellung des Verfassungsgerichtshofs verlautbart wird. Sie regeln nichts Neues, sondern machen eine Entscheidung bekannt.",
    "regel": {"titel": "^(VfGH|Kompetenzfeststellung durch den VfGH)", "typ": ["K", "k"]},
    "regel_text": "Typ K (Kundmachung), Kurztitel beginnt mit „VfGH“ oder „Kompetenzfeststellung durch den VfGH“.",
-   "rechtsgrundlagen": [["Bund", "10000138"], ["Bund", "10000245"]],
+   "rechtsgrundlagen": [["Bund", "10000138"], ["Bund", "10000245"], ["Bund", "20002988"]],
    "karte": null,
    "grafik": "vfgh"
   },

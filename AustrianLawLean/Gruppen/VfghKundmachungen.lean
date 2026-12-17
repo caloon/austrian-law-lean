@@ -14,10 +14,15 @@ Zustellung, die Frist für das Außerkrafttreten und die Angaben zum Wiederinkra
 `AustrianLawLean/Gruppen/VfghKundmachungenPruefung.lean`. Diese Datei hat nur Schema, Belege und Prüffunktionen, damit die Daten sie importieren können.
 
 Fassung: RIS, Bundes-Verfassungsgesetz (B-VG) Art. 139 (`NOR40152547`), Art. 140 (`NOR40152548`), Art. 138 (`NOR40139700`) und Verfassungsgerichtshofgesetz 1953
-(VfGG) §§ 56, 59, 64 (`NOR40147842`, `NOR40147847`, `NOR40147891`) und Bundesgesetzblattgesetz 2004 § 11 (`NOR40045914`), jeweils die geltende Fassung (im RIS abgerufen für den Stichtag 16. Dezember 2026). Die Fristobergrenzen
-ändern sich im Lauf der Zeit; die damals geltenden Fassungen des B-VG sind im RIS ab 19. 12. 1945 abrufbar: Art. 140 `NOR12002819` (bis 30. 6. 1976), `NOR12008238` (bis 30. 6. 1988),
-`NOR12012646` (1. 1. 1991 bis 5. 6. 1992), `NOR12013669` (6. 6. 1992 bis 31. 12. 2003); Art. 139 `NOR12006233` (21. 7. 1962 bis 30. 6. 1976), `NOR12008237` (1. 7. 1976 bis 31. 12. 1990),
-`NOR12012645` (1. 1. 1991 bis 29. 11. 1996), `NOR12016022` (30. 11. 1996 bis 31. 12. 2003).
+(VfGG) §§ 56, 59, 64 (`NOR40147842`, `NOR40147847`, `NOR40147891`; § 56 auch in den Fassungen `NOR12004610` und `NOR40095760`) und Bundesgesetzblattgesetz 2004 § 11 (`NOR40045914`), jeweils die geltende Fassung (im RIS abgerufen für den Stichtag 16. Dezember 2026). Die Fristobergrenzen
+ändern sich im Lauf der Zeit; die damals geltenden Fassungen des B-VG sind im RIS ab 19. 12. 1945 abrufbar und stehen in `stand/B-VG-10000138.json` (Einträge Art. 139 und Art. 140, `historisch`), alle gelesen:
+Art. 140 `NOR12002819` (19. 12. 1945 bis 30. 6. 1976), `NOR12008238` (1. 7. 1976 bis 30. 6. 1988), `NOR12012617` (1. 7. 1988 bis 31. 12. 1990), `NOR12012646` (1. 1. 1991 bis 5. 6. 1992),
+`NOR12013669` (6. 6. 1992 bis 31. 12. 2003), `NOR40045849` (1. 1. 2004 bis 30. 6. 2008), `NOR40094646` (1. 7. 2008 bis 31. 12. 2013); Art. 139 `NOR12002818` (19. 12. 1945 bis 20. 7. 1962),
+`NOR12006233` (21. 7. 1962 bis 30. 6. 1976), `NOR12008237` (1. 7. 1976 bis 31. 12. 1990), `NOR12012645` (1. 1. 1991 bis 29. 11. 1996), `NOR12016022` (30. 11. 1996 bis 31. 12. 2003),
+`NOR40045848` (1. 1. 2004 bis 31. 12. 2013), jeweils nach Art. 139 und 140 im Eingang der Kundmachungen als maßgebliche Fassung am Tag der Kundmachung. Die Obergrenzen ändern sich nur zu den Stichtagen in `gesetzGrenze` und `verordnungGrenzen` (Gesetz: ein Jahr, ab 6. 6. 1992 18 Monate; Verordnung: sechs Monate, ab 1. 7. 1976 sechs Monate beziehungsweise
+ein Jahr, ab 30. 11. 1996 sechs beziehungsweise 18 Monate); die Sätze `fristgrenzen_stichtage` und `fristgrenzen_an_den_raendern` in der Prüfung binden diese Zahlen und Stichtage. Für das Jahr 2014 (zwischen den Fassungen bis 31. 12. 2013 und ab 1. 1. 2015)
+steht keine Fassung im Kopf; die Obergrenzen sind dort als unverändert angenommen (keine Kundmachung mit Frist in 2014 im Bestand). Art. 140a B-VG (Staatsverträge) erwähnt keine Kundmachung eines Erkenntnisses mit Frist für Gesetze oder Verordnungen im Sinn dieser Gruppe;
+der Bestand enthält keine Kundmachung, die im Eingang Art. 140a nennt (nur Art. 138, 139, 140).
 
 Zitate (Rechtsgrundlage):
 * **Art. 140 Abs. 5 B-VG (geltende Fassung, Gesetze):** „Das Erkenntnis des Verfassungsgerichtshofes, mit dem ein Gesetz als verfassungswidrig aufgehoben wird, verpflichtet den Bundeskanzler oder den zuständigen Landeshauptmann zur unverzüglichen Kundmachung der Aufhebung.“ Weiter: „Die Aufhebung tritt mit Ablauf des Tages der Kundmachung in Kraft, wenn nicht der Verfassungsgerichtshof für das Außerkrafttreten eine Frist bestimmt. Diese Frist darf 18 Monate nicht überschreiten.“
@@ -27,11 +32,12 @@ Zitate (Rechtsgrundlage):
 * **Art. 139 Abs. 5 B-VG (geltende Fassung, Verordnungen):** „Das Erkenntnis des Verfassungsgerichtshofes, mit dem eine Verordnung als gesetzwidrig aufgehoben wird, verpflichtet die zuständige oberste Behörde des Bundes oder des Landes zur unverzüglichen Kundmachung der Aufhebung.“ Weiter: „Die Aufhebung tritt mit Ablauf des Tages der Kundmachung in Kraft, wenn nicht der Verfassungsgerichtshof für das Außerkrafttreten eine Frist bestimmt, die sechs Monate, wenn aber gesetzliche Vorkehrungen erforderlich sind, 18 Monate nicht überschreiten darf.“
 * **Art. 139 Abs. 5 B-VG (1. 1. 1991 bis 29. 11. 1996, `NOR12012645`):** „Die Aufhebung tritt am Tage der Kundmachung in Kraft, wenn nicht der Verfassungsgerichtshof für das Außerkrafttreten eine Frist bestimmt, die sechs Monate, wenn aber gesetzliche Vorkehrungen erforderlich sind, ein Jahr nicht überschreiten darf.“ Von 21. 7. 1962 bis 30. 6. 1976 (`NOR12006233`) war es Abs. 2: „… eine Frist bestimmt, die sechs Monate nicht überschreiten darf.“
 * **Art. 138 Abs. 2 B-VG:** „Der Verfassungsgerichtshof stellt weiters auf Antrag der Bundesregierung oder einer Landesregierung fest, ob ein Akt der Gesetzgebung oder Vollziehung in die Zuständigkeit des Bundes oder der Länder fällt.“
-* **§ 56 Abs. 4 VfGG (Kompetenzfeststellung):** „Der Rechtssatz ist vom Bundeskanzler unverzüglich im Bundesgesetzblatt kundzumachen.“
+* **§ 56 Abs. 4 VfGG (Kompetenzfeststellung):** „Der Rechtssatz ist vom Bundeskanzler unverzüglich im Bundesgesetzblatt kundzumachen.“ Von 5. 7. 1953 bis 30. 6. 2008 (`NOR12004610`) und von 1. 7. 2008 bis 28. 2. 2013 (`NOR40095760`) lautete der Satz: „Der Rechtssatz ist vom Bundeskanzler unverzüglich im Bundesgesetzblatte kundzumachen.“ Vor dem 5. 7. 1953 (VfGG 1925) führt das RIS keine Fassung.
 * **§ 59 Abs. 2 VfGG (Verordnungen):** „Lautet es auf Aufhebung, so muss in der gemäß Art. 139 Abs. 5 B-VG zu erlassenden Kundmachung zum Ausdruck gebracht werden, dass die Verordnung oder bestimmte Stellen derselben durch das genau zu bezeichnende Erkenntnis des Verfassungsgerichtshofes aufgehoben worden ist bzw. sind.“
 * **§ 64 Abs. 2 VfGG (Gesetze):** „Das Erkenntnis ist auch dem Bundeskanzler oder dem zuständigen Landeshauptmann zuzustellen.“
 
-* **§ 11 Abs. 1 BGBlG 2004:** „Verlautbarungen im Bundesgesetzblatt mit verbindlichem Inhalt treten, soweit darin oder gesetzlich nicht ausdrücklich anderes bestimmt ist, mit Ablauf des Tages der Freigabe zur Abfrage in Kraft.“ Das RIS führt als Inkrafttreten der Kundmachungen den Folgetag der Ausgabe (gilt für alle Jahrgänge als Annahme, siehe unten).
+* **Art. 140a B-VG (Staatsverträge):** Der VfGH erkennt auch über die Rechtswidrigkeit von Staatsverträgen (sinngemäß Art. 139 und 140, mit eigenen Fristen von einem und zwei Jahren). Keine Instanz im Bestand (siehe oben); die Rechtsgrundlage ist nur erwähnt, nicht angewendet.
+* **§ 11 Abs. 1 BGBlG 2004:** „Verlautbarungen im Bundesgesetzblatt mit verbindlichem Inhalt treten, soweit darin oder gesetzlich nicht ausdrücklich anderes bestimmt ist, mit Ablauf des Tages der Freigabe zur Abfrage in Kraft.“ Das RIS führt als Inkrafttreten der Kundmachungen den Folgetag der Ausgabe, bei einer Kundmachung mit Frist den Tag, an dem die Aufhebung wirkt (siehe unten).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,8 +47,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Erkenntnisses (der früheren Lesart) die Obergrenze einhält; `nein`, nur wenn sie selbst ab dem Tag der Kundmachung (der späteren Lesart, mit einem Tag Spielraum für das Monatsende) überschritten ist; dazwischen `offen`.
 * **Obergrenze für Verordnungen:** Ob ‚gesetzliche Vorkehrungen erforderlich sind‘ (Art. 139 Abs. 5 B-VG), steht in keiner Kundmachung. Die kleinere Grenze (sechs Monate) ergibt `ja`, die größere (ein Jahr, ab 30. 11. 1996 18 Monate) bestimmt das `nein`.
 * **Fassung des B-VG:** Die Grenze richtet sich nach der Fassung am Tag der Kundmachung; liegt das Erkenntnis in einer anderen Fassung, gilt für `ja` die kleinere, für `nein` die größere Grenze beider Fassungen. Vor dem 19. 12. 1945 führt das RIS keine Fassung des B-VG: dort ist das Ergebnis `offen`.
-* **Tag der Kundmachung:** Das Inkrafttretensdatum, das das RIS zur Kundmachung führt, ist der Folgetag der Ausgabe des Stücks (die Kundmachung tritt mit Ablauf des Tages der Ausgabe in Kraft). Der Tag der Kundmachung selbst ist der Tag der Ausgabe (`Kundmachung.tag`):
-  bei BGBl. I und II ab 2004 aus ‚BGBl authentisch‘, sonst als Annahme der Vortag des Inkrafttretens; die Annahme wird an den 175 Kundmachungen ab 2004 geprüft (`inkraftStimmt`), für die älteren Jahrgänge und die Landesgesetzblätter ist sie nicht geprüft. Die Angaben ‚Tag der Kundmachung‘ im Wortlaut der Fristen sind danach dieser Tag.
+* **Eingang:** `ingress := some []` heißt: der Wortlaut hat keinen Eingang (ältere Kundmachungen) oder ist eine Kompetenzfeststellung (ein Rechtssatz); `none`: ein Eingang ist da, das Muster findet keinen Artikel 138 bis 140.
+* **Tag der Kundmachung:** Der Tag der Kundmachung ist der Tag der Ausgabe des Stücks (`Kundmachung.ausgabe`), gelesen aus ‚BGBl authentisch‘ (BGBl. I und II ab 2004) oder dem Kopf des PDF des Stücks (‚Ausgegeben am …‘, alle übrigen BGBl). Das Inkrafttretensdatum des RIS
+  ist **nicht** der Tag der Kundmachung: Es ist der Folgetag der Ausgabe (§ 11 Abs. 1 BGBlG 2004), bei einer Kundmachung mit Frist aber der Tag, an dem die Aufhebung wirkt (21 Kundmachungen: BGBl 1986 bis 1991 und LGBl 2005 bis 2007). Wo das RIS kein PDF des Stücks führt (BGBl vor 1932)
+  oder das Landesgesetzblatt nicht im RIS steht, ist der Tag der Kundmachung **nur** bei Kundmachungen ohne Frist als Annahme der Vortag des RIS-Inkrafttretens gesetzt (`Kundmachung.tag`); bei Kundmachungen mit Frist ist er dann unbekannt (`none`) und jede Prüfung, die ihn braucht, ist `offen`.
+  Die Annahme prüft `annahme_tag_stimmt` an allen Kundmachungen ohne Frist, deren Ausgabe belegt ist. Dass der Tag der Kundmachung der Tag der Ausgabe ist (nicht ein früherer Tag der Unterzeichnung, den `datiert` hält), ist wie in der Gruppe der Notarstellen-Verordnungen eine Annahme.
 * **Art des Ausspruchs:** Die Aussprüche stammen aus dem Wortlaut („als gesetzwidrig aufgehoben“, „… verfassungswidrig war“); eine Kompetenzfeststellung erkennt nur der Kurztitel des RIS, weil ihr Wortlaut ein Rechtssatz ohne Verb ist. Was ein Muster nicht sicher trifft, ist `none` und steht nie als `false` da.
 
 ## Befunde
@@ -51,7 +60,8 @@ Siehe `AustrianLawLean/Gruppen/VfghKundmachungenPruefung.lean`.
 
 ## Nicht modelliert
 
-* Die Aufhebung selbst: Welche Stelle welcher Norm aufgehoben wird (Wortfolge, Paragraph, Absatz), steht nur im Wortlaut der Kundmachungen und ist nicht erfasst; das Feld `genannt` hält nur das eine Bundesgesetz, das der Spruch mit seinem Kurztitel nennt (Suche im Wortlaut, nicht die Norm selbst).
+* Die Aufhebung selbst: Welche Stelle welcher Norm aufgehoben wird (Wortfolge, Paragraph, Absatz), steht nur im Wortlaut der Kundmachungen und ist nicht erfasst (der Wortlaut ist in der Form frei; ein Muster würde raten); das Feld `genannt` hält nur das eine Bundesgesetz, das der Spruch mit seinem Kurztitel nennt
+  (Suche im Wortlaut, **ein Suchtreffer, nicht die Norm selbst**). Kein Satz verwendet es als Rechtsaussage; ob die aufgehobene Stelle im Rechtsstand des Projekts steht, wird nicht geprüft.
 * Die Rechtssätze der Kompetenzfeststellungen (Bund oder Länder zuständig): nicht erfasst.
 * Ob die Kundmachung unverzüglich war (‚unverzüglich‘ ist ein unbestimmter Rechtsbegriff); nur der Abstand zwischen Erkenntnis und Kundmachung steht in den Daten.
 * Ob ‚gesetzliche Vorkehrungen erforderlich‘ waren (Art. 139 Abs. 5 B-VG), ob eine Frist ‚ab dem Erkenntnis‘ oder ‚ab der Kundmachung‘ läuft, und ob der Bundeskanzler, das Bundeskanzleramt oder die Landesregierung als Absender der Kundmachung eines Landesgesetzes dem Wortlaut genügt: Beides führt zu `offen`.
@@ -61,7 +71,7 @@ Siehe `AustrianLawLean/Gruppen/VfghKundmachungenPruefung.lean`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Schema der VfGH-Kundmachungen (Art. 138 bis 140 B-VG, §§ 56, 59, 64 VfGG) | `Kundmachung`, `fristPruefung`, `fristHalt`, `reihenfolgeStimmt`, `ausserKraftNachKundmachung`, `absenderPasst`, `wiederGenannt`, `normImRechtsstand`, `gzGruppen`
+-- Modultabelle: Schema der VfGH-Kundmachungen (Art. 138 bis 140 B-VG, §§ 56, 59, 64 VfGG) | `Kundmachung`, `Kundmachung.tag`, `fristPruefung`, `fristHalt`, `reihenfolgeStimmt`, `ausserKraftNachKundmachung`, `absenderPasst`, `wiederGenannt`, `gzGruppen`
 
 namespace AustrianLawLean.Gruppen.VfghKundmachungen
 
@@ -166,9 +176,9 @@ def Wirkung.istFrist : Wirkung → Bool
   | .ab _ => true
   | _ => false
 
-/-- Eine Instanz der Gruppe: eine Kundmachung. `titel` ist der Kurztitel des RIS; `inkraft` das Inkrafttretensdatum der Kundmachung im RIS (der Folgetag der Ausgabe des Stücks, § 11 Abs. 1 BGBlG 2004);
-`ausgabe` der Tag der Ausgabe nach BGBl authentisch (nur BGBl. I und II ab 2004); `datiert` der Tag, mit dem die Kundmachung selbst datiert ist; `ingress` die Artikel des B-VG
-im Eingang (138, 139, 140); `aussprueche`, `widrigkeiten`, `erkenntnisse`, `zugestellt`, `ausserKraft`, `wieder` und `anwendung` aus dem Wortlaut (`none`: der Wortlaut folgt keinem
+/-- Eine Instanz der Gruppe: eine Kundmachung. `titel` ist der Kurztitel des RIS; `inkraft` das Inkrafttretensdatum der Kundmachung im RIS (der Folgetag der Ausgabe des Stücks, § 11 Abs. 1 BGBlG 2004; bei einer Kundmachung mit Frist der Tag, an dem die Aufhebung wirkt);
+`ausgabe` der Tag der Ausgabe des Stücks (BGBl authentisch oder Kopf des PDF; `none` im Landesgesetzblatt und wo das RIS kein Stück führt); `datiert` der Tag, mit dem die Kundmachung selbst datiert ist; `ingress` die Artikel des B-VG
+im Eingang (138, 139, 140; `some []`: kein Eingang im Wortlaut, `none`: nicht gelesen); `aussprueche`, `widrigkeiten`, `erkenntnisse`, `zugestellt`, `ausserKraft`, `wieder` und `anwendung` aus dem Wortlaut (`none`: der Wortlaut folgt keinem
 bekannten Muster, nicht gelesen; `ausserKraft = some []`: kein Satz über eine Frist); `genannt` die Gesetzesnummer des Bundesgesetzes, das der Spruch mit seinem Kurztitel nennt;
 `geaendertDurch` die Änderung, die das RIS im Kopf nennt. -/
 structure Kundmachung where
@@ -195,13 +205,6 @@ structure Kundmachung where
   geaendertDurch : Option String
   deriving Repr
 
-/-- Der Tag der Kundmachung (Art. 139 Abs. 5, 140 Abs. 5 B-VG): der Tag der Ausgabe des Stücks (BGBl authentisch, ab 2004), sonst als Annahme der Vortag des Inkrafttretens im RIS (die Kundmachung tritt
-mit Ablauf des Tages der Freigabe zur Abfrage in Kraft, § 11 Abs. 1 BGBlG 2004; die Annahme prüft `inkraftStimmt` an den 175 Kundmachungen ab 2004; die Gleichsetzung von Tag der Kundmachung und Tag der Ausgabe ist wie in der Gruppe der Notarstellen-Verordnungen eine Annahme). -/
-def Kundmachung.tag (v : Kundmachung) : Datum :=
-  match v.ausgabe with
-  | some a => a
-  | none => Datum.vortag v.inkraft
-
 /-- Gesetz (Art. 140 B-VG) oder Verordnung (Art. 139 B-VG). -/
 inductive Normart where
   | gesetz
@@ -218,6 +221,22 @@ def Kundmachung.normart (v : Kundmachung) : Option Normart :=
     match v.widrigkeiten with
     | some [.gesetz] => some .verordnung
     | _ => none
+
+/-- Die Kundmachung nennt mindestens eine Frist (`ablauf d` oder `ab d`). -/
+def hatFrist (v : Kundmachung) : Bool :=
+  (v.ausserKraft.getD []).any (·.istFrist)
+
+/-- Das RIS-Inkrafttreten der Kundmachung ist der erste Tag der Wirkung einer ihrer Fristen (nicht der Folgetag der Ausgabe): Bei Kundmachungen mit Frist führt das RIS den Tag, an dem die Aufhebung wirkt. -/
+def inkraftIstWirkungstag (v : Kundmachung) : Bool :=
+  (v.ausserKraft.getD []).any fun w => w.istFrist && w.tag v.inkraft == v.inkraft
+
+/-- Der Tag der Kundmachung (Art. 139 Abs. 5, 140 Abs. 5 B-VG): der Tag der Ausgabe des Stücks (`ausgabe`, belegt durch BGBl authentisch oder den Kopf des PDF). Ohne belegte Ausgabe: bei Kundmachungen **ohne** Frist als Annahme
+der Vortag des RIS-Inkrafttretens (die Kundmachung tritt mit Ablauf des Tages der Freigabe zur Abfrage in Kraft, § 11 Abs. 1 BGBlG 2004; `annahmeTagStimmt` prüft das an allen belegten Fällen: sie gilt nicht ausnahmslos), bei Kundmachungen **mit** Frist `none`
+(dort führt das RIS den Tag der Wirkung der Aufhebung, siehe `inkraftIstWirkungstag`, nicht den Folgetag der Ausgabe). -/
+def Kundmachung.tag (v : Kundmachung) : Option Datum :=
+  match v.ausgabe with
+  | some a => some a
+  | none => if hatFrist v then none else some (Datum.vortag v.inkraft)
 
 /-- Anzahl der Instanzen, bei denen die Prüfung `p` das Ergebnis `w` hat. -/
 def zaehle (l : List Kundmachung) (p : Kundmachung → Wertung) (w : Wertung) : Nat :=
@@ -249,16 +268,16 @@ def verordnungGrenzen (d : Datum) : Option (Nat × Nat) :=
   else if Datum.lt d ⟨1996, 11, 30⟩ then some (6, 12)
   else some (6, 18)
 
-/-- Die Grenzen (kleine, große) in Monaten, die am Tag `d` für die Art der Norm gelten (`Kundmachung.normart`); ist sie nicht bestimmt, `none`. -/
+/-- Die Grenzen (kleine, große) in Monaten, die am Tag `d` für die Art der Norm (`Kundmachung.normart`) gelten; ist sie nicht bestimmt, `none`. -/
 def grenzenBei (v : Kundmachung) (d : Datum) : Option (Nat × Nat) :=
   match v.normart with
   | some .gesetz => (gesetzGrenze d).map fun n => (n, n)
   | some .verordnung => verordnungGrenzen d
   | none => none
 
-/-- Die Grenzen für diese Kundmachung: die Fassung am Tag der Kundmachung; liegt das erste Erkenntnis in einer anderen Fassung, gilt für die kleine Grenze das Kleinere, für die große das Größere. -/
-def grenzen (v : Kundmachung) : Option (Nat × Nat) :=
-  match grenzenBei v v.tag with
+/-- Die Grenzen für diese Kundmachung am Tag der Kundmachung `t`: die Fassung an diesem Tag; liegt das erste Erkenntnis in einer anderen Fassung, gilt für die kleine Grenze das Kleinere, für die große das Größere. -/
+def grenzen (v : Kundmachung) (t : Datum) : Option (Nat × Nat) :=
+  match grenzenBei v t with
   | none => none
   | some (s, g) =>
     match (v.erkenntnisse.bind fruehestes).bind (grenzenBei v) with
@@ -266,23 +285,22 @@ def grenzen (v : Kundmachung) : Option (Nat × Nat) :=
     | none => some (s, g)
 
 /-- Die Frist einer Aufhebung hält die Obergrenze des B-VG ein. `ja`: schon ab dem ersten Erkenntnis gerechnet (kleine Grenze); `nein`: selbst ab der Kundmachung gerechnet (große Grenze, ein Tag Spielraum für das
-Monatsende) überschritten; sonst, und wo Art der Norm, Erkenntnis oder Fassung des B-VG fehlen, `offen`. Eine Wirkung ohne eigenen Tag (`kundmachungAblauf`, `kundmachungAm`) ist keine Frist (`ja`). -/
+Monatsende) überschritten; sonst, und wo Art der Norm, Erkenntnis, Tag der Kundmachung oder Fassung des B-VG fehlen, `offen`. Eine Wirkung ohne eigenen Tag (`kundmachungAblauf`, `kundmachungAm`) ist keine Frist: nichts zu prüfen, `offen`. -/
 def fristPruefung (v : Kundmachung) (w : Wirkung) : Wertung :=
-  if !w.istFrist then ja
+  if !w.istFrist then offen
   else
-    match grenzen v with
+    match v.tag with
     | none => offen
-    | some (s, g) =>
-      let letzter := w.letzterTag v.tag
-      if Datum.lt (Datum.folgetag (Datum.plusMonate v.tag g)) letzter then nein
-      else
-        match v.erkenntnisse.bind fruehestes with
-        | some e => if Datum.le letzter (Datum.plusMonate e s) then ja else offen
-        | none => offen
-
-/-- Die Kundmachung nennt mindestens eine Frist (`ablauf d` oder `ab d`). -/
-def hatFrist (v : Kundmachung) : Bool :=
-  (v.ausserKraft.getD []).any (·.istFrist)
+    | some t =>
+      match grenzen v t with
+      | none => offen
+      | some (s, g) =>
+        let letzter := w.letzterTag t
+        if Datum.lt (Datum.folgetag (Datum.plusMonate t g)) letzter then nein
+        else
+          match v.erkenntnisse.bind fruehestes with
+          | some e => if Datum.le letzter (Datum.plusMonate e s) then ja else offen
+          | none => offen
 
 /-- Alle Fristen der Kundmachung halten die Obergrenze ein (`fristPruefung`); ohne Frist oder ohne gelesenen Satz `offen`. -/
 def fristHalt (v : Kundmachung) : Wertung :=
@@ -290,37 +308,50 @@ def fristHalt (v : Kundmachung) : Wertung :=
   | none => offen
   | some ws => if ws.any (·.istFrist) then alle (ws.filter (·.istFrist)) (fristPruefung v) else offen
 
-/-- Die Aufhebung tritt nicht vor der Kundmachung in Kraft (der erste Tag der Wirkung liegt nicht vor dem Tag der Kundmachung). Ohne gelesenen Satz `offen`. -/
+/-- Die Aufhebung tritt nicht vor der Kundmachung in Kraft: der erste Tag der Wirkung jeder **Frist** liegt nicht vor dem Tag der Kundmachung. Nur Fristen zählen (‚am Tage der Kundmachung‘ und ‚mit Ablauf des Tages der Kundmachung‘
+sind nach dem Wortlaut nie vor ihr, ein Vergleich wäre leer); `offen` ohne Frist, ohne gelesenen Satz und wo der Tag der Kundmachung unbekannt ist. -/
 def ausserKraftNachKundmachung (v : Kundmachung) : Wertung :=
-  match v.ausserKraft with
-  | none => offen
-  | some ws => if ws.isEmpty then offen else alle ws fun w => ofBool (Datum.le v.tag (w.tag v.tag))
+  match v.tag, v.ausserKraft with
+  | some t, some ws =>
+    let fristen := ws.filter (·.istFrist)
+    if fristen.isEmpty then offen else alle fristen fun w => ofBool (Datum.le t (w.tag t))
+  | _, _ => offen
 
 /-! ## Reihenfolge der Tage -/
 
-/-- Jedes Erkenntnis liegt vor dem Tag der Kundmachung (`ja`); `offen`, wo kein Erkenntnis gelesen ist. -/
+/-- Jedes Erkenntnis liegt vor dem Tag der Kundmachung (`ja`); `offen`, wo kein Erkenntnis gelesen oder der Tag der Kundmachung unbekannt ist. -/
 def erkenntnisVorKundmachung (v : Kundmachung) : Wertung :=
-  match v.erkenntnisse with
-  | none => offen
-  | some [] => offen
-  | some es => alle es fun e => ofBool (Datum.lt e.datum v.tag)
+  match v.tag, v.erkenntnisse with
+  | some t, some (e :: es) => alle (e :: es) fun x => ofBool (Datum.lt x.datum t)
+  | _, _ => offen
 
 /-- Die Tage der Kundmachung stehen in der zeitlichen Reihenfolge: Erkenntnis, Zustellung, Datum der Kundmachung selbst, Tag der Kundmachung (je zwei benachbarte, soweit bekannt, nicht rückwärts). -/
 def reihenfolgeStimmt (v : Kundmachung) : Wertung :=
   match v.erkenntnisse.bind fruehestes with
   | none => offen
   | some e =>
-    let tage : List Datum := [e] ++ v.zugestellt.toList ++ v.datiert.toList ++ [v.tag]
+    let tage : List Datum := [e] ++ v.zugestellt.toList ++ v.datiert.toList ++ v.tag.toList
     let paare := tage.zip tage.tail
     alle paare fun p => ofBool (Datum.le p.1 p.2)
 
-/-- Das Inkrafttreten der Kundmachung im RIS ist der Folgetag der Ausgabe nach BGBl authentisch (nur BGBl. I und II ab 2004; `offen`, wo es keine Ausgabe gibt). Das RIS führt bei zwei Kundmachungen eine geänderte Fassung
-(`geaendertDurch`); dort steht das Datum der Fassung statt dem der Kundmachung, das Ergebnis ist `offen`. -/
+/-- Die Aufhebung tritt nach dem Wortlaut ‚am Tage der Kundmachung‘ in Kraft (so die B-VG-Fassungen bis 31. 12. 2003). -/
+def hatKundmachungAm (v : Kundmachung) : Bool := (v.ausserKraft.getD []).contains .kundmachungAm
+
+/-- **RIS-Hinweis, kein Rechtssatz:** Das Inkrafttreten der Kundmachung im RIS ist der Folgetag der Ausgabe des Stücks (§ 11 Abs. 1 BGBlG 2004), bei einer Kundmachung mit Frist der Tag, an dem die Aufhebung wirkt (`inkraftIstWirkungstag`),
+bei ‚am Tage der Kundmachung‘ der Tag der Ausgabe; `nein`: das RIS führt ein anderes Datum (einige Stücke von 1991 und 1992 führen den Tag der Ausgabe selbst); `offen`, wo es keine Ausgabe gibt. Das RIS führt bei einigen
+Kundmachungen eine geänderte Fassung (`geaendertDurch`); dort steht das Datum der Fassung statt dem der Kundmachung, das Ergebnis ist `offen`. -/
 def inkraftStimmt (v : Kundmachung) : Wertung :=
   match v.geaendertDurch, v.ausgabe with
   | some _, _ => offen
   | none, none => offen
-  | none, some a => ofBool (Datum.folgetag a == v.inkraft)
+  | none, some a => ofBool (Datum.folgetag a == v.inkraft || inkraftIstWirkungstag v || (hatKundmachungAm v && a == v.inkraft))
+
+/-- Die Annahme hinter `Kundmachung.tag` ohne belegte Ausgabe: bei einer Kundmachung **ohne** Frist ist das RIS-Inkrafttreten der Folgetag der Ausgabe, der Tag der Ausgabe also der Vortag (`ja`); `nein`, wo das RIS den Tag der Ausgabe selbst führt;
+`offen` ohne Ausgabe, bei Kundmachungen mit Frist und bei ‚am Tage der Kundmachung‘. -/
+def annahmeTagStimmt (v : Kundmachung) : Wertung :=
+  match v.ausgabe with
+  | none => offen
+  | some a => if hatFrist v || hatKundmachungAm v || v.geaendertDurch.isSome then offen else ofBool (Datum.vortag v.inkraft == a)
 
 /-- Das Land passt zur Fundstelle: Eine Kundmachung im Landesgesetzblatt hat ein Land, eine im BGBl nicht. -/
 def landPasst (v : Kundmachung) : Wertung :=
@@ -331,9 +362,9 @@ def landPasst (v : Kundmachung) : Wertung :=
 
 /-! ## Art und Absender -/
 
-/-- Die Art im Kurztitel des RIS stimmt mit dem Wortlaut überein: ‚Aufhebung‘ nennt eine Aufhebung, ‚Ausspruch‘ oder ‚Feststellung‘ eine Feststellung der Rechtswidrigkeit, ‚Kompetenzfeststellung‘ eine
-Kompetenzfeststellung. `offen` für andere Titel und wo der Wortlaut keinen Ausspruch liefert. -/
-def titelArtStimmt (v : Kundmachung) : Wertung :=
+/-- **RIS-Hinweis, kein Rechtssatz:** Das Kurztitelwort des RIS (‚VfGH-Aufhebung …‘, ‚VfGH-Ausspruch …‘, ‚Kompetenzfeststellung durch den VfGH‘) passt zum Ausspruch im Wortlaut: ‚Aufhebung‘ nennt eine Aufhebung, ‚Ausspruch‘ oder ‚Feststellung‘ eine Feststellung der
+Rechtswidrigkeit, ‚Kompetenzfeststellung‘ eine Kompetenzfeststellung. `nein` heißt nur: das RIS hat den Kurztitel anders gewählt als der Wortlaut sagt (Eigenheit des RIS, keine Verletzung durch die Kundmachung). `offen` für andere Titel und wo der Wortlaut keinen Ausspruch liefert. -/
+def risTitelPasst (v : Kundmachung) : Wertung :=
   match v.aussprueche with
   | none => offen
   | some as =>
@@ -343,11 +374,13 @@ def titelArtStimmt (v : Kundmachung) : Wertung :=
     | .kompetenz => ofBool (as.contains .kompetenz)
     | .andere => offen
 
-/-- Die Widrigkeit im Wortlaut passt zum Artikel im Eingang: Art. 139 (Verordnung) nennt ‚gesetzwidrig‘, Art. 140 (Gesetz) ‚verfassungswidrig‘. `offen`, wo einer der beiden nicht gelesen ist oder der Eingang andere Artikel nennt. -/
+/-- Die Widrigkeit im Wortlaut passt zum Artikel im Eingang. `nein` nur dort, wo das B-VG es ausschließt: Art. 140 (Gesetz) mit ‚gesetzwidrig‘. Art. 139 (Verordnung) mit ‚gesetzwidrig‘ und Art. 140 mit ‚verfassungswidrig‘ sind `ja`;
+Art. 139 mit ‚verfassungswidrig‘ oder ‚rechtswidrig‘ ist `offen`, denn das B-VG nennt für Verordnungen ‚gesetzwidrig‘, der VfGH spricht bei Satzungen und anderen Verordnungen aber auch von ‚verfassungswidrig‘ (BGBl. II Nr. 346/2013, 104/2017, 214/2017).
+`offen` auch, wo einer von beiden nicht gelesen ist oder der Eingang andere oder keine Artikel nennt. -/
 def widrigkeitPasstZumArtikel (v : Kundmachung) : Wertung :=
   match v.ingress, v.widrigkeiten with
-  | some [139], some ws => if ws.isEmpty then offen else alle ws fun w => ofBool (w == .gesetz)
-  | some [140], some ws => if ws.isEmpty then offen else alle ws fun w => ofBool (w == .verfassung)
+  | some [139], some ws => if ws.isEmpty then offen else if ws.all (· == .gesetz) then ja else offen
+  | some [140], some ws => if ws.isEmpty then offen else if ws.all (· == .verfassung) then ja else if ws.contains .gesetz then nein else offen
   | _, _ => offen
 
 /-- Die Kundmachung betrifft nach ihrem Eingang ein Gesetz (Art. 140 B-VG: Bundes- oder Landesgesetz) oder ist eine Kompetenzfeststellung (§ 56 Abs. 4 VfGG): Dann muss der Bundeskanzler beziehungsweise der Landeshauptmann kundmachen.
@@ -355,11 +388,15 @@ Ohne Eingang bleibt es offen (‚verfassungswidrig aufgehoben‘ trifft auch Sat
 def verlangtBundeskanzler (v : Kundmachung) : Bool :=
   v.ingress == some [140] || v.aussprueche == some [.kompetenz]
 
-/-- Der Absender passt zu Art. 140 Abs. 5 B-VG (Gesetz: Bundeskanzler oder zuständiger Landeshauptmann) und § 56 Abs. 4 VfGG (Kompetenzfeststellung: Bundeskanzler). `ja` beim Bundeskanzler und
+/-- Das Inkrafttreten des VfGG 1953: Ab diesem Tag stehen Fassungen von § 56 Abs. 4 VfGG im RIS (`NOR12004610`, `NOR40095760`, `NOR40147842`, alle mit demselben Satz zum Bundeskanzler); für die Kompetenzfeststellungen davor (VfGG 1925) führt das RIS keine Fassung. -/
+def vfgg1953 : Datum := ⟨1953, 7, 5⟩
+
+/-- Der Absender passt zu Art. 140 Abs. 5 B-VG (Gesetz: Bundeskanzler oder zuständiger Landeshauptmann) und § 56 Abs. 4 VfGG (Kompetenzfeststellung: Bundeskanzler, in allen Fassungen seit 5. 7. 1953; für eine Kompetenzfeststellung vor diesem Tag ist das Ergebnis `offen`). `ja` beim Bundeskanzler und
 beim Landeshauptmann (bei einer Kompetenzfeststellung nur der Bundeskanzler); `offen` beim Bundeskanzleramt und beim Vizekanzler (das Amt, die Vertretung) und bei der Landesregierung (das Organ, nicht die genannte Person),
 `nein` bei jedem anderen Absender. Bei Verordnungen (Art. 139 Abs. 5 B-VG: ‚die zuständige oberste Behörde des Bundes oder des Landes‘) und wo der Absender, der Eingang oder der Ausspruch nicht gelesen ist `offen`. -/
 def absenderPasst (v : Kundmachung) : Wertung :=
   if !verlangtBundeskanzler v then offen
+  else if v.aussprueche == some [.kompetenz] && Datum.lt v.inkraft vfgg1953 then offen
   else
     match v.absender with
     | none => offen
@@ -386,30 +423,25 @@ def wiederGenannt (v : Kundmachung) : Wertung :=
     | some .nichtGenannt => nein
     | some _ => ja
 
-/-! ## Norm im Rechtsstand -/
-
-/-- Das Bundesgesetz, das der Spruch mit seinem Kurztitel nennt, hat im Projekt einen Rechtsstand (`stand/`; `rechtsstand` ist die Liste der Gesetzesnummern): `ja`; `offen`, wenn es keinen hat oder die Kundmachung kein Gesetz nennt.
-Nie `nein`: Dass ein Gesetz nicht im Projekt ist, sagt nichts über die Kundmachung. -/
-def normImRechtsstand (rechtsstand : List String) (v : Kundmachung) : Wertung :=
-  match v.genannt with
-  | none => offen
-  | some g => if rechtsstand.contains g then ja else offen
-
 /-! ## Geschäftszahlen: keine Doppelten -/
 
 /-- Alle Geschäftszahlen der gelesenen Erkenntnisse einer Kundmachung. -/
 def gzListe (v : Kundmachung) : List Gz :=
   (v.erkenntnisse.getD []).flatMap fun e => e.gz.getD []
 
-/-- Die Geschäftszahl als Zahl (das Register als Zahl der Zeichen, Nummer und Jahr dahinter; eindeutig für Nummern unter 10000). -/
+/-- Die Geschäftszahl als Zahl (das Register als Zahl der Zeichen zur Basis 128, dahinter Nummer und Jahr zu je vier Stellen): eindeutig, wenn Nummer und Jahr unter 10000 liegen und die Zeichen des Registers ASCII sind
+(`gz_nummer_eindeutig` prüft das an den Daten, `mutant_gz_nr` an Gegenproben). -/
 def gzNr (g : Gz) : Nat := (g.reg.toList.foldl (fun a c => a * 128 + c.toNat) 0) * 100000000 + g.nr * 10000 + g.jahr
 
+/-- Die Zahl der Fächer, auf die `gzGruppen` die Geschäftszahlen verteilt. -/
+def gzFaecher : Nat := 64
+
 /-- Die Kundmachungen, die eine Geschäftszahl nennen, nach Geschäftszahl gruppiert (in jeder Gruppe dieselbe Geschäftszahl, eine Kundmachung mit mehreren Geschäftszahlen steht in mehreren Gruppen). Zuerst
-werden die Paare aus Zahl und Kundmachung auf 64 Fächer nach der Zahl verteilt, damit der Kernel nur die Zahlen innerhalb eines Fachs vergleicht. -/
+werden die Paare aus Zahl und Kundmachung auf `gzFaecher` Fächer nach der Zahl verteilt, damit der Kernel nur die Zahlen innerhalb eines Fachs vergleicht; kein Paar geht dabei verloren (`gz_faecher_vollstaendig`). -/
 def gzGruppen (l : List Kundmachung) : List (List Kundmachung) :=
   let paare := l.flatMap fun v => (gzListe v).map fun g => (gzNr g, v)
-  (List.range 64).flatMap fun f =>
-    let fach := paare.filter fun p => p.1 % 64 == f
+  (List.range gzFaecher).flatMap fun f =>
+    let fach := paare.filter fun p => p.1 % gzFaecher == f
     (fach.map (·.1)).eraseDups.map fun k => (fach.filter (·.1 == k)).map (·.2)
 
 /-- Die Zahl der verschiedenen Kundmachungen (nach Dokumentnummer) in einer Gruppe. -/
@@ -433,7 +465,8 @@ def gleicheArt (a b : Kundmachung) : Bool := a.widrigkeiten == b.widrigkeiten
 def doppelteGleicheArt (l : List Kundmachung) : List (List Kundmachung) :=
   (doppelte l).filter fun g => g.any fun a => g.any fun b => a.nor != b.nor && gleicheArt a b
 
-/-- Das Jahr jeder gelesenen Geschäftszahl liegt nicht nach dem Jahr des Erkenntnisses (eine Geschäftszahl entsteht vor dem Erkenntnis). `offen`, wo keine Geschäftszahl gelesen ist. -/
+/-- Das Jahr jeder gelesenen Geschäftszahl liegt nicht nach dem Jahr des Erkenntnisses (eine Geschäftszahl entsteht vor dem Erkenntnis). `offen`, wo keine Geschäftszahl gelesen ist. Das zweistellige Jahr
+im Wortlaut ergänzt der Erzeuger unabhängig vom Erkenntnis (27 bis 99: 19xx, 00 bis 25: 20xx; nur ‚26‘ nach dem Erkenntnis), sonst wäre der Satz zirkulär. -/
 def gzJahrPasst (v : Kundmachung) : Wertung :=
   match v.erkenntnisse with
   | none => offen

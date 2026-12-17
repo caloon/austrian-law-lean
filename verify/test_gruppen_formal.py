@@ -136,6 +136,9 @@ class FakeQuelle(gf.Quelle):
     def bgbl_auth(self, nummer: str, jahr: int, teil: str = "I") -> dict | None:
         return self._bgbl.get((nummer, jahr))
 
+    def bgbl_stueck_oder_nichts(self, nr: int, jahr: int, teil: str = "") -> str | None:
+        return getattr(self, "_stuecke", {}).get((nr, jahr, teil))
+
 
 class TestHilfen(unittest.TestCase):
     def test_kundmachung(self) -> None:
@@ -1144,13 +1147,15 @@ class TestVfghMuster(unittest.TestCase):
         self.assertEqual(gf.vf_wieder("Die früheren Bestimmungen treten wieder in Kraft."), "ja")
         self.assertIsNone(gf.vf_wieder("Sie treten nicht wieder in Kraft, die anderen treten wieder in Kraft."))      # beides: nicht entschieden
         self.assertEqual(gf.vf_anwendung("Die Bestimmung ist nicht mehr anzuwenden."), "nicht mehr")
+        self.assertEqual(gf.vf_anwendung("Der Erlaß ist daher nicht anzuwenden."), "nicht mehr")
         self.assertEqual(gf.vf_anwendung("Sie ist weiterhin anzuwenden."), "weiterhin")
         self.assertIsNone(gf.vf_anwendung("Sie ist nicht mehr anzuwenden, aber weiterhin anzuwenden."))
 
     def test_ingress_absender_titel(self) -> None:
         self.assertEqual(gf.vf_ingress(VF_INGRESS_139), ["139"])
         self.assertEqual(gf.vf_ingress(VF_INGRESS_140), ["140"])
-        self.assertIsNone(gf.vf_ingress("Kundmachung des Bundeskanzleramtes vom 3. April 1926, betreffend die Feststellung"))
+        self.assertEqual(gf.vf_ingress("Kundmachung des Bundeskanzleramtes vom 3. April 1926, betreffend die Feststellung"), [])      # kein Eingang im Wortlaut
+        self.assertIsNone(gf.vf_ingress("StF: BGBl. Nr. 1/1990 Gemäß einer Verfügung wird kundgemacht:"))                         # Eingang da, kein Artikel 138 bis 140
         self.assertEqual(gf.vf_absender("Kundmachung des Bundeskanzlers über den Ausspruch"), "bundeskanzler")
         self.assertEqual(gf.vf_absender("Kundmachung des Bundeskanzleramtes vom 3. April 1926, betreffend"), "bundeskanzleramt")
         self.assertEqual(gf.vf_absender("Kundmachung des Bundesministers für Arbeit und Soziales über"), "bundesminister")
@@ -1165,6 +1170,51 @@ class TestVfghMuster(unittest.TestCase):
         self.assertEqual(gf.vf_titel_art("VfGH-Feststellung einer Verfassungswidrigkeit"), "feststellung")
         self.assertEqual(gf.vf_titel_art("Kompetenzfeststellung durch den VfGH"), "kompetenz")
         self.assertEqual(gf.vf_titel_art("VfGH-elektronischer Verkehr-Geschäftsordnung"), "andere")
+
+    def test_ingress_echte_wortlaute(self) -> None:
+        """Die Eingänge, die das Muster zuerst nicht las (Review 17. 12. 2026): Wortlaute aus dem RIS."""
+        for text, erwartet in (
+                ("StF: BGBl. II Nr. 133/1997 Gemäß Art. 139 Abs. 5 erster Satz B-VG und § 60 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, BGBl. Nr. 85, wird kundgemacht:", ["139"]),
+                ("StF: BGBl. Nr. 250/1989 Gemäß Art. 140 Abs. 4, 5 und 6 sowie gemäß § 64 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, BGBl. Nr. 85, wird kundgemacht:", ["140"]),
+                ("StF: BGBl. I Nr. 162/2002 Gemäß Art. 140 Abs. 5 wird kundgemacht: 09.09.2021 20002300 NOR30002534", ["140"]),
+                ("StF: BGBl. Nr. 343/1995 Gemäß Art. 139 Abs. 5 des Bundes-Verfassungsgesetzes und gemäß § 60 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, wird kundgemacht:", ["139"]),
+                ("StF: BGBl. Nr. 591/1988 Gemäß § 139 Abs. 5 des Bundes-Verfassungsgesetzes und gemäß § 60 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, BGBl. Nr. 85, wird kundgemacht:", ["139"]),
+                ("StF: BGBl. II Nr. 293/2006 Nach Art. 139 Abs. 5 B-VG und den §§ 60 Abs. 2 und 61 des Verfassungsgerichtshofgesetzes 1953, BGBl. Nr. 85, wird kundgemacht:", ["139"]),
+                ("StF: BGBl. Nr. 676/1995 Gemäß Art. 139 Abs. 3 lit. c und Abs. 5 B-VG wird kundgemacht:", ["139"]),
+                ("StF: BGBl. II Nr. 351/2020 Gemäß Art.139 Abs. 5 zweiter Satz B-VG iVm § 4 Abs. 1 Z 4 BGBlG wird kundgemacht:", ["139"]),
+                ("StF: BGBl. II Nr. 214/2017 Gemäß 1. Art. 139 Abs. 5 erster Satz des Bundes-Verfassungsgesetzes, BGBl. Nr. 1/1930, sowie 2. § 59 Abs. 2 des Verfassungsgerichtshofgesetzes 1953, "
+                 "BGBl. Nr. 85/1953, zuletzt geändert durch das Bundesgesetz BGBl. I Nr. 24/2017, in Verbindung mit § 4 Abs. 1 Z 4 des Bundesgesetzes über das Bundesgesetzblatt 2004, "
+                 "BGBl. I Nr. 100/2003, zuletzt geändert durch das Bundesgesetz BGBl. I Nr. 33/2013, wird kundgemacht:", ["139"]),
+                ("Kundmachung des Landeshauptmannes von Niederösterreich … StF: LGBl. 1/2020 Der Verfassungsgerichtshof hat entschieden; verlautbart gemäß Art. 140 Abs. 5 B-VG:", ["140"]),
+                ("Kundmachung des Bundesministers für Inneres über die Aufhebung der Verordnung gemäß § 340a ASVG durch den Verfassungsgerichtshof StF: BGBl. Nr. 1/2000", [])):
+            self.assertEqual(gf.vf_ingress(text), erwartet, text[:60])
+
+    def test_geschaeftszahl_ohne_bindestriche_und_mit_bindestrich_statt_schraegstrich(self) -> None:
+        erk = lambda t: gf.vf_erkenntnisse(f"mit Erkenntnis vom 21. Juni 2004, {t}, dem Bundeskanzler zugestellt am 12. Juli 2004")[0].gz
+        self.assertEqual(erk("G 198 200/01 10"), [("G", 198, 2001), ("G", 199, 2001), ("G", 200, 2001)])        # BGBl. I Nr. 85/2004
+        self.assertEqual(erk("G 198-200/01-10"), [("G", 198, 2001), ("G", 199, 2001), ("G", 200, 2001)])        # BGBl. I Nr. 53/2005: dieselbe Geschäftszahl
+        self.assertEqual(gf.vf_erkenntnisse("mit Erkenntnis vom 10. Dezember 2020, V 535-2020-17, dem Bundesminister zugestellt")[0].gz, [("V", 535, 2020)])
+        self.assertIsNone(gf.vf_erkenntnisse("mit Erkenntnis vom 15. Juni 2005, V 71, V 72/04-15, V 15/05 und V 16/05-10, dem")[0].gz)       # ‚V 71‘ ohne Jahr: nicht geraten
+
+    def test_geschaeftszahl_jahr_unabhaengig_vom_erkenntnis(self) -> None:
+        self.assertEqual([gf.vf_gz_jahr(j, 2005) for j in (7, 25, 27, 99, 0)], [2007, 2025, 1927, 1999, 2000])       # ‚/07‘ in einem Erkenntnis von 2005 bleibt 2007 (Satz `gz_jahr_passt` schlägt an)
+        self.assertEqual((gf.vf_gz_jahr(26, 1927), gf.vf_gz_jahr(26, 2026)), (1926, 2026))
+        self.assertEqual(gf.vf_gz_jahr(2004, 1990), 2004)
+        self.assertEqual(gf.vf_erkenntnisse("mit Erkenntnis vom 5. Mai 2005, G 12/07, dem")[0].gz, [("G", 12, 2007)])
+
+    def test_stueck_ausgabe(self) -> None:
+        stueck = ("P . b . b . Erscheinungsort Wien\n\nBUNDESGESETZBLATT\nFÜR DIE REPUBLIK ÖSTERREICH\nJahrgang 1986\n\nAusgegeben am 11. Feber 1986\n\n24. Stück\n\n"
+                  "6 7 . Verordnung:\nHöhe der Monatsraten\n6 8 . Kundmachung: Aufhebung des Erlasses über die Unterstützungsbeiträge der Rechtspraktikanten\n")
+        self.assertEqual(gf.vf_stueck_ausgabe(stueck, 68, 1986), "1986-02-11")
+        self.assertIsNone(gf.vf_stueck_ausgabe(stueck, 69, 1986))          # die Nummer steht nicht im Stück
+        self.assertIsNone(gf.vf_stueck_ausgabe(stueck, 68, 1987))          # anderer Jahrgang
+        self.assertIsNone(gf.vf_stueck_ausgabe("Kein Kopf", 68, 1986))
+        garbled = ("Jahrgang 1996\n!% Kundmachung:\n\nAusgegeben am 11. Jänner 1996\n\n3. Stück\n\nKundmachung des Bundesministers für Land- und Forstwirtschaft über die Aufhebung diverser Bestimmungen "
+                   "von Verordnungen durch den Verfassungsgerichtshof\n")
+        titel = "Kundmachung des Bundesministers für Land- und Forstwirtschaft über die Aufhebung diverser Bestimmungen von Verordnungen durch den Verfassungsgerichtshof"
+        self.assertEqual(gf.vf_stueck_ausgabe(garbled, 15, 1996, titel), "1996-01-11")      # Ziffern unlesbar: Zuordnung über den Titel
+        self.assertIsNone(gf.vf_stueck_ausgabe(garbled, 15, 1996, "Kundmachung des Bundesministers für etwas ganz anderes als in diesem Stück steht"))
+        self.assertIsNone(gf.vf_stueck_ausgabe(garbled, 15, 1996))
 
     def test_datum_der_kundmachung_nicht_das_des_erkenntnisses(self) -> None:
         self.assertEqual(gf.vf_titel_datum("Kundmachung des Bundeskanzlers vom 28. April 1989 über den Ausspruch des Verfassungsgerichtshofes, daß einige Worte"), "1989-04-28")
@@ -1207,6 +1257,36 @@ class TestVfghErzeugung(unittest.TestCase):
         self.assertIsNone(v.gesetz)              # Verordnung: kein Gesetz gesucht
         self.assertEqual(offen, [])
 
+    def test_vfgh_alt_mit_frist_tag_der_ausgabe_aus_dem_stueck(self) -> None:
+        """BGBl. Nr. 676/1989 (Tiroler Ladenschlußverordnung): Das RIS führt als Inkrafttreten den 1. 12. 1988 bei Frist ‚mit Ablauf des 30. November 1988‘; der Tag der Ausgabe
+        (29. 12. 1989) steht nur im Stück des BGBl."""
+        docs = {"10001003": [fake_doc("NOR11001006", "§ 0", "BGBl. Nr. 676/1989", "1989-12-30", "VfGH-Aufhebung Tiroler Ladenschlußverordnung",
+                                      "Kundmachung des Bundesministers für wirtschaftliche Angelegenheiten vom 14. Dezember 1989 über die Aufhebung", "10001003"),
+                             fake_doc("NOR11001005", "Art. 1", "BGBl. Nr. 676/1989", "1989-12-30", "VfGH-Aufhebung Tiroler Ladenschlußverordnung", "", "10001003")]}
+        q = FakeQuelle(docs, {"NOR11001006": "Kundmachung … StF: BGBl. Nr. 676/1989 Gemäß Art. 139 und gemäß §§ 60 Abs. 2 und 61 des Verfassungsgerichtshofgesetzes 1953 wird kundgemacht:",
+                              "NOR11001005": VF_KT_TIROL})
+        q._stuecke = {(676, 1989, ""): "BUNDESGESETZBLATT\nJahrgang 1989\nAusgegeben am 29. Dezember 1989\n274. Stück\n6 7 6 . Kundmachung: Aufhebung des § 2 Abs. 2 der Tiroler Ladenschlußverordnung\n"}
+        offen: list[str] = []
+        v = gf.vfgh(q, gf.Eintrag("10001003", "VfGH-Aufhebung Tiroler Ladenschlußverordnung"), offen, {})
+        self.assertEqual((v.kundgemacht, v.ausgabe, v.ausser_kraft, v.ingress), ("1989-12-30", "1989-12-29", [("ablauf", "1988-11-30")], ["139"]))
+        q._stuecke = {}                                       # kein Stück im RIS: Ausgabe unbekannt, gemeldet
+        offen = []
+        v = gf.vfgh(q, gf.Eintrag("10001003", "VfGH-Aufhebung Tiroler Ladenschlußverordnung"), offen, {})
+        self.assertIsNone(v.ausgabe)
+        self.assertTrue(any("Ausgabedatum von BGBl. Nr. 676/1989 nicht aus dem PDF" in x for x in offen))
+
+    def test_stueck_nicht_im_ris_wird_als_marker_gemerkt(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(gf.zwischenspeicher, "leseverzeichnisse", lambda *a, **k: [Path(tmp)]), \
+                mock.patch.object(gf.zwischenspeicher, "schreibziel", lambda *a, **k: Path(tmp)):
+            with mock.patch.object(gf.Quelle, "bgbl_stueck", side_effect=ValueError("HTTP 404 (Not Found)")):
+                self.assertIsNone(gf.Quelle(holen=True).bgbl_stueck_oder_nichts(1, 1933, ""))
+            self.assertTrue((Path(tmp) / "gruppen" / "bgbl-fehlt_alt_1933_1.txt").is_file())
+            with mock.patch.object(gf.Quelle, "bgbl_stueck", side_effect=gf.NichtImSpeicher("x")):      # offline: der Marker genügt
+                self.assertIsNone(gf.Quelle(holen=False).bgbl_stueck_oder_nichts(1, 1933, ""))
+                with self.assertRaises(gf.NichtImSpeicher):
+                    gf.Quelle(holen=False).bgbl_stueck_oder_nichts(2, 1933, "")
+
     def test_vfgh_land(self) -> None:
         offen: list[str] = []
         e = gf.Eintrag("20001193", "VfGH - Aufhebung der §§ 10a und 10b des Burgenländischen Mindestsicherungsgesetzes", "Burgenland")
@@ -1242,7 +1322,7 @@ class TestVfghErzeugung(unittest.TestCase):
         self.assertIn("ingress := some [139]", text)
         self.assertIn("aussprueche := some [.feststellung], widrigkeiten := some [.gesetz]", text)
         self.assertIn('erkenntnisse := some [⟨⟨2010, 6, 17⟩, some [⟨"V", 6, 2010⟩]⟩], zugestellt := some ⟨2008, 7, 15⟩', text)
-        self.assertIn("def rechtsstand : List String := [", text)
+        self.assertNotIn("rechtsstand", text)            # die Daten hängen nicht von `stand/` ab (Review 17. 12. 2026)
 
     def test_registriert_und_ohne_speicher_exit_2(self) -> None:
         self.assertEqual(gf.GRUPPEN["vfgh-kundmachungen"][0], "AustrianLawLean/Gruppen/VfghKundmachungenDaten.lean")
