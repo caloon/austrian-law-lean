@@ -81,6 +81,8 @@ widerspricht, ist ohne den Volltext offen.
 
 * § 1 Abs 1 Satz 1 „der nicht erwerbsmäßigen Nutzung oder der Erholung dienen“ ist eine Tatsachenangabe des Aufrufers
   (Pflichtfeld), keine Wertung des Modells.
+* @nicht-modelliert 10011324/p1/abs1/satz2: Kleingärten können in oder außerhalb einer Kleingartenanlage liegen: stellt nur klar, dass die Lage in einer Anlage keine Voraussetzung ist; das Modell fragt nicht danach.
+* @nicht-modelliert 10011324/p3/abs3: Die Weiterverpachtung des Kleingartens durch den Kleingärtner ist nicht gestattet: Verbot ohne Zahl oder Frist; der Verstoß ist ein Kündigungsgrund (§ 12 Abs 2 lit e, `KlGG/Kuendigung.lean`, dort nur als Aufzählung).
 * Der Rechtsbegriff „Eigengrund“ (§ 1 Abs 3) und die Folgen für einzelne Bestimmungen („soweit darin nichts anderes
   bestimmt wird“): Das Modell sagt nur, dass die Grundregel (`Anwendung.nurSoweitBestimmt`) nicht ohne Weiteres gilt.
 * Übergangsrecht (§ 20 Abs 1 bis 3: §§ 2 und 3 berühren bei Inkrafttreten bestehende Pachtverträge nicht, das Gesetz gilt auch bei abweichendem Ausmaß, bestehende Generalpachtverträge mit anderen Parteien bleiben aufrecht; Art. II BGBl. Nr. 158/1990: anhängige Verfahren; Art. IX Z 11 BGBl. I Nr. 147/1999: Anwendung auch auf frühere Verträge); Landesrecht zu Kleingärten (Raumordnung, Bauordnung).
@@ -129,19 +131,23 @@ structure Grundstueck where
 /-- Obergrenze der Fläche: 650 m² (§ 1 Abs 1), oder das baurechtliche Höchstausmaß, wenn es größer als 650 m² ist
     (§ 1 Abs 2: „zulässige Ausmaß eines Kleingartens mit mehr als 650 m 2“).
     **Lesart:** Eine baurechtliche Festsetzung von höchstens 650 m² wird als ‚nicht mehr als 650‘ nicht angewendet; § 1 Abs 2
-    nennt nur Festsetzungen „mit mehr als 650 m 2“. -/
+    nennt nur Festsetzungen „mit mehr als 650 m 2“.
+    @key 10011324/p1/abs2 -/
 def obergrenzeM2 (baurecht : Option Nat) : Nat :=
   match baurecht with
   | some h => if 650 < h then h else 650
   | none => 650
 
 /-- § 1 Abs 1 und 2: Größe und Zweck sprechen für einen Kleingarten (mehr als 120 m², höchstens die Obergrenze, nicht
-    erwerbsmäßige Nutzung oder Erholung). -/
+    erwerbsmäßige Nutzung oder Erholung).
+    @key 10011324/p1/abs1/satz1 -/
 def istKleingarten (g : Grundstueck) : Bool :=
   120 < g.flaecheM2 && g.flaecheM2 ≤ obergrenzeM2 g.baurechtHoechstausmass && g.dientNichtErwerbsmaessigOderErholung
 
 /-- § 1 Abs 4: eine der fünf Ausnahmen liegt vor (lit a bis e). lit b: Einwohnerzahl höchstens 5000 („nicht übersteigt“) und
-    Einzelpacht; lit d: nur, wenn die Überlassung nicht auf einem Pachtvertrag beruht. -/
+    Einzelpacht; lit d: nur, wenn die Überlassung nicht auf einem Pachtvertrag beruht.
+    @key 10011324/p1/abs4/satz1, 10011324/p1/abs4/lita, 10011324/p1/abs4/litb, 10011324/p1/abs4/litc
+    @key 10011324/p1/abs4/litd, 10011324/p1/abs4/lite -/
 def ausgenommen (g : Grundstueck) : Bool :=
   g.gehoertZuLandForstwirtschaft
   || (g.gemeindeEinwohner ≤ 5000 && g.einzelpacht)
@@ -151,7 +157,9 @@ def ausgenommen (g : Grundstueck) : Bool :=
 
 /-- Ob das Kleingartengesetz auf das Grundstück anzuwenden ist. -/
 inductive Anwendung where
-  /-- Kein Kleingarten nach § 1 Abs 1 und 2 (Größe oder Zweck). -/
+  /-- Kein Kleingarten nach § 1 Abs 1 und 2 (Größe oder Zweck), **nach dem Gesetzestext ohne Übergangsrecht**: Nach § 20 Abs 2 gilt das Gesetz
+      für Verträge, die bei Inkrafttreten bestanden, auch bei abweichendem Ausmaß; für solche Altverträge ist `keinKleingarten` nicht endgültig
+      (nicht modelliert, siehe oben). -/
   | keinKleingarten
   /-- Ein Kleingarten, aber nach § 1 Abs 4 von der Anwendung des Gesetzes ausgenommen. -/
   | ausgenommen
@@ -163,7 +171,8 @@ inductive Anwendung where
   deriving DecidableEq, Repr
 
 /-- § 1: Prüfung in der Reihenfolge Begriff (Abs 1, 2), Ausnahmen (Abs 4), Eigengrund (Abs 3). Die Reihenfolge von Abs 3
-    und Abs 4 ist eine Lesart (beide führen dazu, dass die Grundregel des Gesetzes nicht ohne Weiteres gilt). -/
+    und Abs 4 ist eine Lesart (beide führen dazu, dass die Grundregel des Gesetzes nicht ohne Weiteres gilt).
+    @key 10011324/p1/abs3 -/
 def anwendung (g : Grundstueck) : Anwendung :=
   if !istKleingarten g then .keinKleingarten
   else if ausgenommen g then .ausgenommen
@@ -184,11 +193,16 @@ theorem groesse_grenzen :
   decide
 
 /-- **§ 1 Abs 2:** Setzt das Baurecht ein Höchstausmaß über 650 m² fest, gilt es: 800 m² sind dann noch ein Kleingarten, 801 nicht
-    mehr. Ein Höchstausmaß von 600 m² senkt die Grenze von 650 m² nicht (Lesart, siehe `obergrenzeM2`). -/
+    mehr. Ein Höchstausmaß von 600 oder 650 m² senkt die Grenze von 650 m² nicht (Lesart, siehe `obergrenzeM2`): 650 m² sind noch ein Kleingarten,
+    651 m² nicht. Ein Höchstausmaß von 651 m² hebt die Grenze auf 651. -/
 theorem groesse_baurecht_hoeher :
     istKleingarten { muster with flaecheM2 := 800, baurechtHoechstausmass := some 800 } = true ∧
     istKleingarten { muster with flaecheM2 := 801, baurechtHoechstausmass := some 800 } = false ∧
-    istKleingarten { muster with flaecheM2 := 650, baurechtHoechstausmass := some 600 } = true := by
+    istKleingarten { muster with flaecheM2 := 650, baurechtHoechstausmass := some 600 } = true ∧
+    istKleingarten { muster with flaecheM2 := 651, baurechtHoechstausmass := some 600 } = false ∧
+    istKleingarten { muster with flaecheM2 := 651, baurechtHoechstausmass := some 650 } = false ∧
+    istKleingarten { muster with flaecheM2 := 651, baurechtHoechstausmass := some 651 } = true ∧
+    istKleingarten { muster with flaecheM2 := 652, baurechtHoechstausmass := some 651 } = false := by
   decide
 
 /-- Die Obergrenze ist nie kleiner als 650 m² (§ 1 Abs 1 und 2). -/
@@ -236,7 +250,8 @@ theorem anwendung_alle_ausgaenge :
 
 /-! ## § 2: Pachtdauer -/
 
-/-- Die vereinbarte Dauer eines Pachtvertrags: unbestimmt oder bestimmt in Monaten (§ 2 Satz 1). -/
+/-- Die vereinbarte Dauer eines Pachtvertrags: unbestimmt oder bestimmt in Monaten (§ 2 Satz 1).
+    @key 10011324/p2/t1/satz1 -/
 inductive Pachtdauer where
   /-- Auf unbestimmte Zeit. -/
   | unbestimmt
@@ -245,7 +260,8 @@ inductive Pachtdauer where
   deriving DecidableEq, Repr
 
 /-- Die nach § 2 Satz 2 geltende Dauer in Monaten: eine bestimmte Dauer unter zehn Jahren (120 Monate) gilt als auf zehn
-    Jahre geschlossen. `none` = unbestimmte Zeit. -/
+    Jahre geschlossen. `none` = unbestimmte Zeit.
+    @key 10011324/p2/t1/satz2 -/
 def geltendeDauerMonate : Pachtdauer → Option Nat
   | .unbestimmt => none
   | .bestimmt m => some (if m < 120 then 120 else m)
@@ -286,10 +302,11 @@ theorem zehnJahresFiktion_endet_nicht_von_selbst (m : Nat) (h : m < 120) (b : Bo
   simp [endetVonSelbst, Nat.not_le.mpr h]
 
 /-- Nicht-Leerheit zu `endetVonSelbst`: Mit 120 Monaten und unbedingtem Endtermin endet der Vertrag von selbst
-    (RS0130823), mit 119 Monaten nicht. -/
+    (RS0130823), mit 119 Monaten nicht; ein Vertrag auf unbestimmte Zeit endet nie von selbst, auch mit „unbedingtem Endtermin“ als Eingabe. -/
 theorem endetVonSelbst_beispiele :
     endetVonSelbst (.bestimmt 120) true = true ∧ endetVonSelbst (.bestimmt 119) true = false ∧
-    endetVonSelbst (.bestimmt 120) false = false := by
+    endetVonSelbst (.bestimmt 120) false = false ∧
+    endetVonSelbst .unbestimmt true = false ∧ endetVonSelbst .unbestimmt false = false := by
   decide
 
 /-! ## § 3: Pachtbeschränkungen -/
@@ -309,7 +326,8 @@ structure Pachtlage where
     eines Kleingartens. Ob die Pachtung sonst zulässig ist (etwa § 3 Abs 2), prüft die Funktion nicht.
     **Lesart:** „dies gilt auch für den Eigentümer“ bezieht sich auf den Pächter selbst; ob auch der Ehegatte als bloßer
     Eigentümer sperrt, sagt der Wortlaut nicht (das Modell sperrt hier nicht). Dass der Ehegatte als Inhaber sperrt, folgt aus
-    § 3 Abs 1 („sowie seinem Ehegatten“) und deckt sich mit § 15 Abs 3. -/
+    § 3 Abs 1 („sowie seinem Ehegatten“) und deckt sich mit § 15 Abs 3.
+    @key 10011324/p3/abs1 -/
 def weitererNachAbs1NichtGesperrt (l : Pachtlage) : Bool :=
   !(l.inhaberImBundesland || l.ehegatteInhaberImBundesland || l.eigentuemerImBundesland)
 
@@ -337,7 +355,8 @@ inductive Pachtpartei where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 2: „nur entweder eine einzelne natürliche Person oder [...] Ehegatten oder Lebensgefährten gemeinsam“. -/
+/-- § 3 Abs 2: „nur entweder eine einzelne natürliche Person oder [...] Ehegatten oder Lebensgefährten gemeinsam“.
+    @key 10011324/p3/abs2 -/
 def parteiZulaessig : Pachtpartei → Bool
   | .andere => false
   | _ => true

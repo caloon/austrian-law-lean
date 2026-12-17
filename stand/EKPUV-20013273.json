@@ -86,6 +86,19 @@
       "kurz": "EKPUV",
       "gesetzesnummer": "20013273",
       "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40280448",
+      "hash": "sha256:228a383b12cdb0f78bd7ded6b97ca773bea8be10a02d6ca8ccc1f3a2a6a38462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
       "nummer": "9",
       "dokumentnummer": "NOR40280449",
       "hash": "sha256:ef2ed4ca53131575dbb16441733fe8bbf5233ba386a97d609b986488dd81452c",

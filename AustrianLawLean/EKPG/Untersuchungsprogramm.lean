@@ -10,9 +10,10 @@ Quellen (RIS, geltende Fassung vom 13. Dezember 2026, CC BY 4.0):
   § 2 (`NOR40274994`, in Kraft seit 1. 10. 2026).
 * **Eltern-Kind-Pass-Untersuchungsprogramm-Verordnung (EKPUV)**, BGBl. II Nr. 241/2026 und 287/2026, Gesetzesnummer
   20013273, in Kraft seit 1. Oktober 2026: § 2 (`NOR40280442`), § 3 (`NOR40280443`), § 4 (`NOR40280444`), § 5
-  (`NOR40280445`), § 6 (`NOR40280446`), § 7 (`NOR40280447`), § 9 (`NOR40280449`), § 10 (`NOR40280450`), § 11
-  (`NOR40280451`), § 12 (`NOR40280452`), § 13 (`NOR40281001`), § 14 (`NOR40280454`), § 15 (`NOR40280455`), § 16
-  (`NOR40281002`).
+  (`NOR40280445`), § 6 (`NOR40280446`), § 7 (`NOR40280447`), § 8 (`NOR40280448`), § 9 (`NOR40280449`), § 10
+  (`NOR40280450`), § 11 (`NOR40280451`), § 12 (`NOR40280452`), § 13 (`NOR40281001`), § 14 (`NOR40280454`), § 15 (`NOR40280455`), § 16
+  (`NOR40281002`). § 1 EKPUV (Zielbestimmung: Grundbetreuung und Beratung der Schwangeren und des Kindes) ist eine
+  reine Programmnorm ohne Rechtsfolge und nicht modelliert.
 
 Zitate:
 * **§ 2 Abs 2 EKPG:** „Die Verordnung hat den Umfang, die Art und den Zeitpunkt der ärztlichen Untersuchungen und der
@@ -35,6 +36,9 @@ Zitate:
   Durchführung einer ärztlichen Untersuchung der Schwangeren gemäß § 3 Abs. 2 […] erfolgen“.
 * **§ 7 EKPUV:** erste Hebammenberatung ab der 14. bis spätestens in der 20., weitere „ab der 24. bis spätestens in der
   34. Schwangerschaftswoche“.
+* **§ 8 EKPUV:** „Ab ärztlich festgestellter Schwangerschaft bis zur Vollendung des ersten Lebensjahres des Kindes ist eine
+  Beratung gemäß Anlage A durch eine Familienberatungsstelle gemäß Familienberatungsförderungsgesetz, BGBl. Nr. 80/1974,
+  vorgesehen.“
 * **§ 9 EKPUV:** „(1) Eine Überschreitung der in § 3 Abs. 2 bis 6 angeführten Untersuchungstermine hat zur
   Weitergewährung des Kinderbetreuungsgeldes in voller Höhe außer Betracht zu bleiben, wenn sie aus einem von der
   Schwangeren nicht zu vertretenden Grund erfolgt (§§ 7 Abs. 3 Z 1 und 24c Abs. 2 Z 1 KBGG). (2) War die
@@ -98,7 +102,23 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
 * **§ 9 Abs 2 (Lesart der „ab dem Zeitpunkt der Feststellung der Schwangerschaft vorgesehenen“ Untersuchungen):** eine
   Untersuchung ist ab der Feststellung vorgesehen, wenn ihr Fenster nicht vor der Feststellungswoche geendet hat. **§ 9 Abs 3 (Lesart):** liegt die Geburt vor
   dem Beginn des Fensters, ist die Untersuchung nicht mehr erforderlich; liegt sie nach dem Ende, ist sie erforderlich;
-  liegt sie im Fenster, bleibt es **offen**, ob „Untersuchungstermin“ den Beginn oder das Ende des Fensters meint.
+  liegt sie im Fenster, bleibt es **offen**, ob „Untersuchungstermin“ den Beginn oder das Ende des Fensters meint
+  (`geburt_grenzen_dritte`).
+* **§ 9 Abs 2, zwei Alternativen:** Die Voraussetzung hat zwei getrennte Merkmale: „erst nach der 20. Schwangerschaftswoche
+  feststellbar“ (`Verlauf.spaetFeststellbar`, Wertung; zusammen mit der Tatsache `festgestelltInWoche`: Wer in der 20. Woche oder
+  früher festgestellt wurde, bei dem war die Schwangerschaft nicht erst später feststellbar, das ist `nein` und kein Eingabewert)
+  und „glaubhaft machen, dass für sie kein Anlass zu einer solchen Untersuchung bestand“ (`Verlauf.keinAnlassGlaubhaft`, Wertung). Die Voraussetzung ist das „oder“
+  beider (`Verlauf.abs2Voraussetzung`, `abs2_alternativen`).
+* **§ 8 (Lesart):** „bis zur Vollendung des ersten Lebensjahres“ endet im Modell am Vortag des ersten Geburtstags; am ersten
+  Geburtstag selbst ist es **offen**, ob die Vollendung schon zu Beginn dieses Tages eintritt (Konvention des Repos,
+  `Datum.vollendetAmAnfang`) oder erst mit seinem Ablauf (`elternberatung_grenzen`). Vor der Feststellung der Schwangerschaft sieht
+  § 8 die Beratung nicht vor.
+* **Lebenswoche, Lebensmonat, Schwangerschaftswoche (Zählweisen):** In Lebenswochen zählt das Modell die Lebenstage ab dem
+  Geburtstag als Tag 0 (die erste Lebenswoche reicht bis zum 7. Tag einschließlich). Zählte man eine Wochenfrist nach § 903 ABGB
+  (der Geburtstag zählt nicht mit, die Woche endet am Tag mit dem Wochentag der Geburt), wäre bei einer Geburt am 15. März der
+  22. März noch in der ersten Lebenswoche (`erste_kindesuntersuchung_grenze`: das Modell sagt dort `false`). Das Modell wählt die
+  erste Zählung; wo es auf diesen einen Tag ankommt, gilt die Antwort nur in dieser Lesart, und die Fragen nennen sie. Ebenso
+  ist die Zählung der Schwangerschaftswochen als Ordnungszahlen (nicht „vollendete Wochen“) eine Lesart.
 
 ## Befunde
 
@@ -116,9 +136,28 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
   fünften Untersuchung deckt ihn nur die Entscheidungsfunktion an Beispielen ab), auch wenn § 9 Abs 2 offen ist (`geburt_vor_fenster_entscheidet`); die Einzelprüfungen sind in der Wertung „nicht zu vertreten“ monoton
   (`schwangereGenuegt_monoton`, `kindGenuegt_monoton`).
 * Der dokumentierte Ausgang jeder Entscheidung wird in Beispielen erreicht (`beispiel_ja`, `beispiel_nein`, `beispiel_offen`).
+* **Die Zahlen des Wortlauts sind festgehalten** (`schwangerenfenster_wortlaut`, `kindesfenster_wortlaut`; die Sätze sind ausgewiesen:
+  sie entfalten die Definitionen und binden jede Zahl an den Wortlaut der §§ 3 bis 7, 10 und 12 bis 15).
+* **Die beiden Alternativen des § 9 Abs 2 sind getrennt** (`abs2_alternativen`): Wer in der 20. Woche oder früher festgestellt
+  wurde, erfüllt die erste Alternative feststehend nicht, gleich was als „späte Feststellbarkeit“ eingegeben wird.
+* **§ 8 EKPUV (Elternberatung)** ist eine freiwillige Leistung mit eigenem Fenster von der Feststellung der Schwangerschaft bis
+  zum ersten Geburtstag des Kindes (`elternberatung_grenzen`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20012320/p2/abs1: Verordnungsermächtigung und Pflicht, den Zugang zu einer eEKP-Anwendung bereitzustellen; die Verordnung ist die EKPUV (modelliert), die Anwendung ist keine Rechtsregel.
+* @nicht-modelliert 20012320/p2/abs2/satz2: „können weitere Beratungsleistungen … vorgesehen werden“ ist eine Befugnis ohne eigene Rechtsfolge; was vorgesehen ist, steht in §§ 4 bis 8 und 13 bis 15 EKPUV (modelliert).
+* @nicht-modelliert 20012320/p2/abs2/satz3: Bedachtnahme auf den Stand der Wissenschaft: Auslegungsmaßstab ohne Zahl, Frist oder Ausnahme.
+* @nicht-modelliert 20012320/p2/abs3: Gesundheitsdiensteanbieter (Ärztinnen und Ärzte, Hebammen, Krankenanstalten): Wer die Untersuchung durchführt, ändert die Fenster und die Weitergewährung nicht; das Modell führt keine Leistungserbringer.
+* @nicht-modelliert 20013273/p10/abs3/satz2: Inhalt der zweiten Kindesuntersuchung (orthopädische Untersuchung gemäß Anlage B), nicht modelliert.
+* @nicht-modelliert 20013273/p10/abs5/satz2: Inhalt der vierten Kindesuntersuchung (Hals-, Nasen- und Ohrenbereich gemäß Anlage B), nicht modelliert.
+* @nicht-modelliert 20013273/p10/abs6/satz2: Inhalt der fünften Kindesuntersuchung (Augenuntersuchung gemäß Anlage B), nicht modelliert.
+* @nicht-modelliert 20013273/p10/abs7: „Bedacht zu nehmen“ auf die Entwicklung des Kindes: Maßstab für den Inhalt der Untersuchung, nicht für Fenster oder Voraussetzung.
+* @nicht-modelliert 20013273/p12/abs7: wie § 10 Abs 7 (Bedachtnahme auf die Entwicklung des Kindes), ohne Zahl, Frist oder Ausnahme.
+* @nicht-modelliert 20013273/p16/abs1/satz1: Inkrafttreten am 1. Oktober 2026 und Anwendung auf Schwangerschaften und Geburten nach dem 30. September 2026; das Modell rechnet die Fenster, nicht das Übergangsrecht, und die Anknüpfung („Schwangerschaften und Geburten“) ist nicht eindeutig.
+* @nicht-modelliert 20013273/p16/abs1/satz2: Anwendung auch auf Schwangere und Kinder, die von der Mutter-Kind-Pass-Verordnung 2002 erfasst waren; deren Anwendungsbereich ist nicht modelliert.
+* @nicht-modelliert 20013273/p16/abs1/satz3: Außerkrafttreten der Mutter-Kind-Pass-Verordnung 2002, eine Folge für die alte Verordnung, nicht für dieses Modell.
+* @nicht-modelliert 20013273/p16/abs2: Inkrafttreten der Fassung des § 13 BGBl. II Nr. 287/2026 am 1. Oktober 2026; das Modell kennt nur die geltende Fassung des § 13.
 * Die Nachweisfristen und Rechtsfolgen des § 7 Abs 2 bis 4 und § 24c KBGG (Kürzung um 1 300 Euro; vgl. `KBGG.Kinderbetreuungsgeld`),
   die Pflichtfrist der Nachweise (15. bzw. 18. Lebensmonat) und RS0133739.
 * Die labormedizinischen Untersuchungen der Anlage A, die § 9 Abs 2 EKPUV bei später Feststellung zusätzlich zu den
@@ -131,7 +170,7 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 EKPG, §§ 2 bis 16 EKPUV, OGH RS0130213, RS0133739 | `schwangere_fenster_getrennt`, `fuenf_plus_fuenf`, `geburt_vor_fenster_entscheidet`, `schwangereGenuegt_monoton`
+-- Modultabelle: § 2 EKPG, §§ 2 bis 16 EKPUV (einschließlich § 8), OGH RS0130213, RS0133739 | `schwangere_fenster_getrennt`, `fuenf_plus_fuenf`, `geburt_vor_fenster_entscheidet`, `abs2_alternativen`, `schwangereGenuegt_monoton`
 
 namespace AustrianLawLean.EKPG.Untersuchungsprogramm
 
@@ -155,7 +194,8 @@ def Fenster.enthaelt (f : Fenster) (n : Nat) : Bool := f.von ≤ n && n ≤ f.bi
 /-! ## Untersuchungen der Schwangeren -/
 
 /-- Die fünf ärztlichen Untersuchungen der Schwangeren, die für die Weitergewährung erforderlich sind
-    (§ 3 Abs 2 bis 6 EKPUV, § 2 EKPUV). -/
+    (§ 3 Abs 2 bis 6 EKPUV, § 2 EKPUV).
+    @key 20013273/p3/abs1 -/
 inductive Schwangerenuntersuchung where
   | erste | zweite | dritte | vierte | fuenfte
   deriving DecidableEq, Repr
@@ -166,7 +206,9 @@ open Schwangerenuntersuchung
 def alleSchwangerenuntersuchungen : List Schwangerenuntersuchung := [erste, zweite, dritte, vierte, fuenfte]
 
 /-- § 3 Abs 2 bis 6 EKPUV: Fenster in Schwangerschaftswochen. Die Untergrenze 1 der ersten Untersuchung ist
-    Lesart („bis zum Ende der 16. Schwangerschaftswoche“). -/
+    Lesart („bis zum Ende der 16. Schwangerschaftswoche“; `erste_schwangerenuntersuchung_grenze`). Die labormedizinischen
+    Untersuchungen der Anlage A (Abs 2 und Abs 4) sind nicht modelliert.
+    @key 20013273/p3/abs2-6 -/
 def Schwangerenuntersuchung.fenster : Schwangerenuntersuchung → Fenster
   | erste => ⟨1, 16⟩
   | zweite => ⟨18, 22⟩
@@ -174,7 +216,9 @@ def Schwangerenuntersuchung.fenster : Schwangerenuntersuchung → Fenster
   | vierte => ⟨30, 34⟩
   | fuenfte => ⟨35, 38⟩
 
-/-- Weitere Leistungen für die Schwangere, die nur „vorgesehen“, aber freiwillig sind (§§ 4 bis 7 EKPUV). -/
+/-- Weitere Leistungen für die Schwangere, die nur „vorgesehen“, aber freiwillig sind (§§ 4 bis 7 EKPUV): vier
+    Ultraschalluntersuchungen, allgemein- und familienmedizinische Untersuchung, Gesundheitsgespräch und zwei Hebammenberatungen.
+    @key 20013273/p4/abs1, 20013273/p5/t1/satz1, 20013273/p6/t1/satz1 -/
 inductive FreiwilligeSchwangerenleistung where
   | ultraschall1 | ultraschall2 | ultraschall3 | ultraschall4
   | allgemeinmedizinisch | gesundheitsgespraech | hebamme1 | hebamme2
@@ -182,7 +226,8 @@ inductive FreiwilligeSchwangerenleistung where
 
 open FreiwilligeSchwangerenleistung
 
-/-- § 4 Abs 2 bis 5, § 5, § 6, § 7 EKPUV: Fenster der freiwilligen Leistungen in Schwangerschaftswochen. -/
+/-- § 4 Abs 2 bis 5, § 5, § 6, § 7 EKPUV: Fenster der freiwilligen Leistungen in Schwangerschaftswochen.
+    @key 20013273/p4/abs2-5, 20013273/p7/abs1/satz1, 20013273/p7/abs2 -/
 def FreiwilligeSchwangerenleistung.fenster : FreiwilligeSchwangerenleistung → Fenster
   | ultraschall1 => ⟨8, 16⟩
   | ultraschall2 => ⟨18, 22⟩
@@ -201,7 +246,8 @@ inductive Einheit where
   deriving DecidableEq, Repr
 
 /-- Die neun ärztlichen Untersuchungen des Kindes (§ 10 und § 12 EKPUV); nur die ersten fünf sind
-    Voraussetzung der Weitergewährung (§ 2 EKPUV, § 12 Abs 6 EKPUV). -/
+    Voraussetzung der Weitergewährung (§ 2 EKPUV, § 12 Abs 6 EKPUV).
+    @key 20013273/p12/abs1 -/
 inductive Kindesuntersuchung where
   | k1 | k2 | k3 | k4 | k5 | k6 | k7 | k8 | k9
   deriving DecidableEq, Repr
@@ -211,7 +257,8 @@ open Kindesuntersuchung
 /-- Alle neun Kindesuntersuchungen in der Reihenfolge der Verordnung. -/
 def alleKindesuntersuchungen : List Kindesuntersuchung := [k1, k2, k3, k4, k5, k6, k7, k8, k9]
 
-/-- § 10 Abs 2 bis 6, § 12 Abs 2 bis 5 EKPUV: Einheit und Fenster der Kindesuntersuchungen. -/
+/-- § 10 Abs 2 bis 6, § 12 Abs 2 bis 5 EKPUV: Einheit und Fenster der Kindesuntersuchungen.
+    @key 20013273/p10/abs2, 20013273/p10/abs3/satz1, 20013273/p10/abs4, 20013273/p10/abs5/satz1, 20013273/p10/abs6/satz1, 20013273/p12/abs2-5 -/
 def Kindesuntersuchung.fenster : Kindesuntersuchung → Einheit × Fenster
   | k1 => (.lebenswoche, ⟨1, 1⟩)
   | k2 => (.lebenswoche, ⟨4, 7⟩)
@@ -224,19 +271,22 @@ def Kindesuntersuchung.fenster : Kindesuntersuchung → Einheit × Fenster
   | k9 => (.lebensmonat, ⟨58, 62⟩)
 
 /-- § 2 EKPUV in Verbindung mit § 10 Abs 2 bis 6 und § 12 Abs 6 EKPUV: Die Untersuchungen 1 bis 5 sind für die
-    Weitergewährung erforderlich, die Untersuchungen 6 bis 9 nicht. -/
+    Weitergewährung erforderlich, die Untersuchungen 6 bis 9 nicht.
+    @key 20013273/p2/t1/satz2, 20013273/p12/abs6 -/
 def Kindesuntersuchung.pflicht : Kindesuntersuchung → Bool
   | k1 | k2 | k3 | k4 | k5 => true
   | _ => false
 
-/-- Weitere Leistungen für das Kind, die vorgesehen, aber freiwillig sind (§§ 13 bis 15 EKPUV). -/
+/-- Weitere Leistungen für das Kind, die vorgesehen, aber freiwillig sind (§§ 13 bis 15 EKPUV): Hörscreening (in einer
+    Krankenanstalt, der Ort ist nicht modelliert), zwei Hüftultraschalluntersuchungen und die augenfachärztliche Untersuchung. -/
 inductive FreiwilligeKindesleistung where
   | hoerscreening | hueftultraschall1 | hueftultraschall2 | augenfacharzt
   deriving DecidableEq, Repr
 
 open FreiwilligeKindesleistung
 
-/-- § 13, § 14, § 15 EKPUV: Einheit und Fenster der freiwilligen Leistungen des Kindes. -/
+/-- § 13, § 14, § 15 EKPUV: Einheit und Fenster der freiwilligen Leistungen des Kindes.
+    @key 20013273/p13/t1, 20013273/p14/t1, 20013273/p15/t1 -/
 def FreiwilligeKindesleistung.fenster : FreiwilligeKindesleistung → Einheit × Fenster
   | hoerscreening => (.lebenswoche, ⟨1, 4⟩)
   | hueftultraschall1 => (.lebenswoche, ⟨1, 1⟩)
@@ -273,6 +323,41 @@ def imFenster (geb : Datum) (fe : Einheit × Fenster) (tag : Datum) : Bool :=
   Datum.le (fensterBeginn geb fe) tag && Datum.le tag (fensterEnde geb fe)
 
 /-! ## Sätze zu den Fenstern -/
+
+/-- *Ausgewiesen* (entfaltet die Definitionen; hält die Zahlen des Wortlauts fest). § 3 Abs 2 bis 6, § 4 Abs 2 bis 5, § 5, § 6 und
+    § 7 EKPUV: Jede Zahl der Fenster der Schwangerenuntersuchungen und der freiwilligen Leistungen für die Schwangere (Abs 2 „bis
+    zum Ende der 16.“, also von 1 bis 16, ist Lesart zur Untergrenze). -/
+theorem schwangerenfenster_wortlaut :
+    erste.fenster = ⟨1, 16⟩ ∧ zweite.fenster = ⟨18, 22⟩ ∧ dritte.fenster = ⟨24, 28⟩ ∧ vierte.fenster = ⟨30, 34⟩ ∧
+    fuenfte.fenster = ⟨35, 38⟩ ∧
+    ultraschall1.fenster = ⟨8, 16⟩ ∧ ultraschall2.fenster = ⟨18, 22⟩ ∧ ultraschall3.fenster = ⟨30, 34⟩ ∧
+    ultraschall4.fenster = ⟨35, 38⟩ ∧ allgemeinmedizinisch.fenster = ⟨14, 20⟩ ∧ gesundheitsgespraech.fenster = ⟨14, 20⟩ ∧
+    hebamme1.fenster = ⟨14, 20⟩ ∧ hebamme2.fenster = ⟨24, 34⟩ := by
+  decide
+
+/-- *Ausgewiesen* (entfaltet die Definitionen; hält die Zahlen des Wortlauts fest). § 10 Abs 2 bis 6, § 12 Abs 2 bis 5, § 13, § 14
+    und § 15 EKPUV: Einheit und Zahlen der Fenster der neun Kindesuntersuchungen und der vier freiwilligen Leistungen für das Kind. -/
+theorem kindesfenster_wortlaut :
+    k1.fenster = (.lebenswoche, ⟨1, 1⟩) ∧ k2.fenster = (.lebenswoche, ⟨4, 7⟩) ∧ k3.fenster = (.lebensmonat, ⟨3, 5⟩) ∧
+    k4.fenster = (.lebensmonat, ⟨7, 9⟩) ∧ k5.fenster = (.lebensmonat, ⟨10, 14⟩) ∧ k6.fenster = (.lebensmonat, ⟨22, 26⟩) ∧
+    k7.fenster = (.lebensmonat, ⟨34, 38⟩) ∧ k8.fenster = (.lebensmonat, ⟨46, 50⟩) ∧ k9.fenster = (.lebensmonat, ⟨58, 62⟩) ∧
+    hoerscreening.fenster = (.lebenswoche, ⟨1, 4⟩) ∧ hueftultraschall1.fenster = (.lebenswoche, ⟨1, 1⟩) ∧
+    hueftultraschall2.fenster = (.lebenswoche, ⟨6, 8⟩) ∧ augenfacharzt.fenster = (.lebensmonat, ⟨22, 36⟩) := by
+  decide
+
+/-- **Satz (Vollständigkeit der Listen, § 2 EKPUV):** `alleSchwangerenuntersuchungen` enthält jede der fünf, `alleKindesuntersuchungen`
+    jede der neun Untersuchungen. -/
+theorem listen_vollstaendig :
+    alleSchwangerenuntersuchungen.length = 5 ∧ (∀ u : Schwangerenuntersuchung, u ∈ alleSchwangerenuntersuchungen) ∧
+    alleKindesuntersuchungen.length = 9 ∧ (∀ u : Kindesuntersuchung, u ∈ alleKindesuntersuchungen) := by
+  refine ⟨rfl, ?_, rfl, ?_⟩ <;> intro u <;> cases u <;> decide
+
+/-- Grenzen der ersten Untersuchung beidseitig (§ 3 Abs 2 EKPUV „bis zum Ende der 16. Schwangerschaftswoche“): die 16. Woche ist noch
+    im Fenster, die 17. nicht; die Untergrenze 1 ist Lesart (der Wortlaut nennt keine), eine 0. Woche gibt es nicht. -/
+theorem erste_schwangerenuntersuchung_grenze :
+    erste.fenster.enthaelt 0 = false ∧ erste.fenster.enthaelt 1 = true ∧
+    erste.fenster.enthaelt 16 = true ∧ erste.fenster.enthaelt 17 = false := by
+  decide
 
 /-- **Satz (§ 3 EKPUV, in Schwangerschaftswochen):** Die Fenster der fünf Schwangerenuntersuchungen folgen
     aufeinander ohne Überschneidung (jedes endet vor dem Beginn des nächsten) und sind nicht leer. -/
@@ -347,7 +432,8 @@ theorem beispiel_lebensmonate_klemmregel :
   decide
 
 /-- Grenzen beidseitig (§ 10 Abs 2 EKPUV, Geburt am 15. März 2027): Am 21. März (7. Tag) ist die erste
-    Kindesuntersuchung noch in der ersten Lebenswoche, am 22. März nicht mehr. -/
+    Kindesuntersuchung noch in der ersten Lebenswoche, am 22. März nicht mehr (Lesart: Lebenstage ab dem Geburtstag als Tag 0). Zählte
+    man die Woche wie eine Frist nach § 903 ABGB (der Geburtstag zählt nicht mit), wäre auch der 22. März noch in der ersten Woche. -/
 theorem erste_kindesuntersuchung_grenze :
     imFenster ⟨2027, 3, 15⟩ k1.fenster ⟨2027, 3, 21⟩ = true ∧
     imFenster ⟨2027, 3, 15⟩ k1.fenster ⟨2027, 3, 22⟩ = false ∧
@@ -388,27 +474,99 @@ theorem freiwillige_fenster :
     allgemeinmedizinisch.fenster = gesundheitsgespraech.fenster ∧ gesundheitsgespraech.fenster = hebamme1.fenster := by
   decide
 
+/-! ## Freiwillige Leistungen: Bedingung „erst nach“ (§§ 5, 6, 7) und Elternberatung (§ 8) -/
+
+/-- § 5 Satz 2, § 6 Satz 2 und § 7 Abs 1 Satz 2 EKPUV: Die allgemein- und familienmedizinische Untersuchung, das Gesundheitsgespräch und
+    die erste Hebammenberatung „kann erst nach Durchführung“ der ärztlichen Untersuchung nach § 3 Abs 2 oder, „bei verspätet
+    festgestellter Schwangerschaft“, nach § 3 Abs 3 erfolgen. `ja` heißt nur, dass diese **notwendige** Bedingung erfüllt ist (ob die
+    Leistung dann erfolgt, entscheidet das Modell nicht); `nein`: sie kann noch nicht erfolgen. „Verspätet festgestellt“ ist eine
+    Wertung (Eingabe).
+    @key 20013273/p5/t1/satz2, 20013273/p6/t1/satz2, 20013273/p7/abs1/satz2 -/
+def erstNachUntersuchungMoeglich (nachAbs2 nachAbs3 : Bool) (spaetFestgestellt : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool nachAbs2) (Wertung.und spaetFestgestellt (Wertung.ofBool nachAbs3))
+
+/-- **„Kann erst nach“, beide Seiten (Nicht-Leerheit):** Nach der Untersuchung nach Abs 2 ist die Bedingung erfüllt; nach der nach
+    Abs 3 nur bei verspätet festgestellter Schwangerschaft, bei offener Wertung bleibt es offen. -/
+theorem erst_nach_untersuchung_grenzen :
+    erstNachUntersuchungMoeglich true false .nein = .ja ∧ erstNachUntersuchungMoeglich false false .ja = .nein ∧
+    erstNachUntersuchungMoeglich false true .ja = .ja ∧ erstNachUntersuchungMoeglich false true .nein = .nein ∧
+    erstNachUntersuchungMoeglich false true .offen = .offen := by
+  decide
+
+/-- **Satz („kann erst nach“, notwendige Bedingung):** Ist keine der beiden Untersuchungen durchgeführt, kann die Leistung nicht
+    erfolgen, wie auch immer „verspätet“ gewertet wird (feststehend schlägt offen). -/
+theorem erst_nach_ohne_untersuchung_nie (w : Wertung) : erstNachUntersuchungMoeglich false false w = .nein := by
+  cases w <;> rfl
+
+/-- § 8 EKPUV: Ist am Tag `tag` die Beratung durch eine Familienberatungsstelle vorgesehen? „Ab ärztlich festgestellter Schwangerschaft
+    bis zur Vollendung des ersten Lebensjahres des Kindes“: ab dem Tag der Feststellung (`feststellung`); `geburt = none` heißt, das
+    Kind ist am Tag noch nicht geboren. **Lesart:** Mit der Geburt gilt die Beratung bis zum Vortag des ersten Geburtstags (`Datum.plusJahre`
+    mit Klemmregel); am ersten Geburtstag selbst ist `offen`, ob das erste Lebensjahr schon vollendet ist. Die Beratung ist freiwillig
+    (§ 2 Satz 2 EKPUV) und geht in `kbgErfuellt` nicht ein; `nein` heißt nur, dass § 8 sie zu diesem Tag nicht vorsieht.
+    @key 20013273/p8/t1 -/
+def elternberatungVorgesehen (feststellung : Datum) (geburt : Option Datum) (tag : Datum) : Wertung :=
+  if Datum.lt tag feststellung then .nein
+  else
+    match geburt with
+    | none => .ja
+    | some g =>
+        if Datum.lt tag (Datum.plusJahre g 1) then .ja
+        else if tag == Datum.plusJahre g 1 then .offen
+        else .nein
+
+/-- **§ 8 EKPUV, beide Seiten der Grenzen:** Schwangerschaft am 10. Mai 2027 festgestellt, Geburt am 3. Dezember 2027. Am 9. Mai 2027
+    ist die Beratung nicht vorgesehen, am 10. Mai ja; bis einschließlich 2. Dezember 2028 `ja`, am ersten Geburtstag (3. Dezember 2028)
+    `offen`, danach `nein`. Vor der Geburt (`none`) gilt dasselbe ab der Feststellung. Geburt am 29. Februar 2028: Der erste Geburtstag
+    ist nach der Klemmregel der 28. Februar 2029. -/
+theorem elternberatung_grenzen :
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2027, 12, 3⟩) ⟨2027, 5, 9⟩ = .nein ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2027, 12, 3⟩) ⟨2027, 5, 10⟩ = .ja ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2027, 12, 3⟩) ⟨2028, 12, 2⟩ = .ja ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2027, 12, 3⟩) ⟨2028, 12, 3⟩ = .offen ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2027, 12, 3⟩) ⟨2028, 12, 4⟩ = .nein ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ none ⟨2027, 5, 9⟩ = .nein ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ none ⟨2027, 6, 1⟩ = .ja ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2028, 2, 29⟩) ⟨2029, 2, 27⟩ = .ja ∧
+    elternberatungVorgesehen ⟨2027, 5, 10⟩ (some ⟨2028, 2, 29⟩) ⟨2029, 2, 28⟩ = .offen := by
+  decide +kernel
+
 /-! ## Weitergewährung des Kinderbetreuungsgeldes in voller Höhe (§ 2, § 9, § 11 EKPUV) -/
 
-/-- Tatsachen zum Verlauf der Schwangerschaft für die Prüfung nach § 9 EKPUV. Die Wertung `abs2` ist die Eingabe
-    zu § 9 Abs 2 EKPUV („erst nach der 20. Schwangerschaftswoche feststellbar“ oder „kein Anlass … glaubhaft“). -/
+/-- Tatsachen zum Verlauf der Schwangerschaft für die Prüfung nach § 9 EKPUV. Die Wertungen `spaetFeststellbar` und
+    `keinAnlassGlaubhaft` sind die Eingaben zu den zwei Alternativen des § 9 Abs 2 EKPUV („erst nach der 20. Schwangerschaftswoche
+    feststellbar“ oder „kein Anlass … glaubhaft“), je ein Merkmal je Wertung. -/
 structure Verlauf where
   /-- Schwangerschaftswoche, in der die Schwangerschaft ärztlich festgestellt wurde (Tatsache). -/
   festgestelltInWoche : Nat
   /-- Schwangerschaftswoche der Geburt (Tatsache). -/
   geburtInWoche : Nat
-  /-- § 9 Abs 2 EKPUV: Voraussetzung der späten Feststellung (Wertung; unbestimmt, deshalb Voreinstellung offen). -/
-  abs2 : Wertung := .offen
+  /-- § 9 Abs 2 EKPUV, erste Alternative: Die Schwangerschaft war „trotz ärztlicher Untersuchung erst nach der 20. Schwangerschaftswoche
+      feststellbar“ (Wertung; unbestimmt, deshalb Voreinstellung offen). Zählt nur, wenn die Feststellung nach der 20. Woche liegt
+      (`Verlauf.abs2Voraussetzung`). -/
+  spaetFeststellbar : Wertung := .offen
+  /-- § 9 Abs 2 EKPUV, zweite Alternative: Die Schwangere kann glaubhaft machen, dass für sie kein Anlass zu einer Untersuchung
+      bestand, aufgrund deren sie von der Schwangerschaft erfahren hätte (Wertung; Voreinstellung offen). -/
+  keinAnlassGlaubhaft : Wertung := .offen
+
+/-- § 9 Abs 2 EKPUV: Die Voraussetzung ist erfüllt, wenn die Schwangerschaft erst nach der 20. Woche feststellbar war (die Tatsache, dass
+    die Feststellung nach der 20. Woche liegt, und die Wertung `spaetFeststellbar`) **oder** die Schwangere glaubhaft macht, dass kein
+    Anlass bestand (`keinAnlassGlaubhaft`). Eine Feststellung in der 20. Woche oder früher erfüllt die erste Alternative feststehend
+    nicht (Kleene: `nein` schlägt die Wertung). -/
+def Verlauf.abs2Voraussetzung (v : Verlauf) : Wertung :=
+  Wertung.oder (Wertung.und (Wertung.ofBool (20 < v.festgestelltInWoche)) v.spaetFeststellbar) v.keinAnlassGlaubhaft
 
 /-- § 9 Abs 2 EKPUV (Lesart: „ab dem Zeitpunkt der Feststellung der Schwangerschaft vorgesehen“ = das Fenster hat nicht vor der
     Feststellungswoche geendet): ist die Untersuchung `u` nach dieser Regel erforderlich? Liegt die Feststellung
-    nicht nach dem Ende des Fensters (bis einschließlich dessen letzter Woche), ist sie erforderlich (`ja`); danach hängt es von `abs2` ab (die Verneinung der Wertung). -/
+    nicht nach dem Ende des Fensters (bis einschließlich dessen letzter Woche), ist sie erforderlich (`ja`); danach hängt es von
+    `Verlauf.abs2Voraussetzung` ab (die Verneinung der Wertung).
+    @key 20013273/p9/abs2 -/
 def erforderlichNachAbs2 (v : Verlauf) (u : Schwangerenuntersuchung) : Wertung :=
-  if v.festgestelltInWoche ≤ u.fenster.bis then .ja else Wertung.nicht v.abs2
+  if v.festgestelltInWoche ≤ u.fenster.bis then .ja else Wertung.nicht v.abs2Voraussetzung
 
 /-- § 9 Abs 3 EKPUV (Lesart, siehe Kopf): gilt die Untersuchung `u` trotz der Geburt als erforderlich? Nur für die
     dritte bis fünfte Untersuchung geregelt; Geburt vor dem Fenster: `nein`, nach dem Fenster: `ja`, im Fenster
-    **offen**. Die erste und zweite Untersuchung nennt Abs 3 nicht: dort immer `ja`. -/
+    **offen**. Die erste und zweite Untersuchung nennt Abs 3 nicht: dort immer `ja`.
+    @key 20013273/p9/abs3 -/
 def erforderlichNachAbs3 (v : Verlauf) (u : Schwangerenuntersuchung) : Wertung :=
   match u with
   | dritte | vierte | fuenfte =>
@@ -435,12 +593,14 @@ structure Nachweis where
 
 /-- Genügt die Schwangerenuntersuchung `u` (§ 2, § 9 EKPUV)? `ja`, wenn sie nicht erforderlich ist, rechtzeitig
     erfolgte oder die Überschreitung nicht zu vertreten ist; `nein`, wenn sie feststeht erforderlich und weder
-    rechtzeitig noch entschuldigt ist; sonst `offen`. -/
+    rechtzeitig noch entschuldigt ist; sonst `offen`.
+    @key 20013273/p9/abs1 -/
 def schwangereGenuegt (v : Verlauf) (n : Nachweis) (u : Schwangerenuntersuchung) : Wertung :=
   Wertung.oder (Wertung.nicht (erforderlich v u))
     (Wertung.oder (Wertung.ofBool (n.schwangereRechtzeitig u)) (n.schwangereNichtZuVertreten u))
 
-/-- Genügt die Kindesuntersuchung `u` (§ 2, § 10, § 11 EKPUV)? Nur die Untersuchungen 1 bis 5 sind erforderlich. -/
+/-- Genügt die Kindesuntersuchung `u` (§ 2, § 10, § 11 EKPUV)? Nur die Untersuchungen 1 bis 5 sind erforderlich.
+    @key 20013273/p10/abs1, 20013273/p11/t1 -/
 def kindGenuegt (n : Nachweis) (u : Kindesuntersuchung) : Wertung :=
   if u.pflicht then Wertung.oder (Wertung.ofBool (n.kindRechtzeitig u)) (n.kindNichtZuVertreten u) else .ja
 
@@ -452,13 +612,14 @@ theorem kindGenuegt_freiwillig (n : Nachweis) (u : Kindesuntersuchung) (h : u = 
 
 /-- § 2 EKPUV: Sind alle für die Weitergewährung des Kinderbetreuungsgeldes in voller Höhe erforderlichen
     Untersuchungen nachgewiesen (Kleene-Verknüpfung über die zehn Untersuchungen; `offen`, wenn nur eine Wertung
-    fehlt)? Die Nachweisfristen des § 7 Abs 2 KBGG sind nicht Teil dieser Prüfung. -/
+    fehlt)? Die Nachweisfristen des § 7 Abs 2 KBGG sind nicht Teil dieser Prüfung.
+    @key 20013273/p2/t1/satz1, 20012320/p2/abs2/satz1 -/
 def kbgErfuellt (v : Verlauf) (n : Nachweis) : Wertung :=
   (alleSchwangerenuntersuchungen.map (schwangereGenuegt v n) ++
     alleKindesuntersuchungen.map (kindGenuegt n)).foldl Wertung.und .ja
 
-/-- Beispieltatsachen: rechtzeitige Feststellung in der 8. Woche, Geburt in der 40. Woche. -/
-def regelverlauf : Verlauf := { festgestelltInWoche := 8, geburtInWoche := 40 }
+/-- Beispieltatsachen (Muster, keine Rechtsregel): rechtzeitige Feststellung in der 8. Woche, Geburt in der 40. Woche. -/
+def musterRegelverlauf : Verlauf := { festgestelltInWoche := 8, geburtInWoche := 40 }
 
 /-- Alle zehn Untersuchungen rechtzeitig (Tatsachen), alle Wertungen offen (Voreinstellung). -/
 def allesRechtzeitig : Nachweis := { schwangereRechtzeitig := fun _ => true, kindRechtzeitig := fun _ => true }
@@ -467,36 +628,43 @@ def allesRechtzeitig : Nachweis := { schwangereRechtzeitig := fun _ => true, kin
 def dritteFehlt : Nachweis :=
   { schwangereRechtzeitig := fun u => u != dritte, kindRechtzeitig := fun _ => true }
 
-/-- **Satz (Nicht-Leerheit, Ausgang `ja`):** Wer alle Untersuchungen rechtzeitig hat, erfüllt die Voraussetzung. -/
-theorem beispiel_ja : kbgErfuellt regelverlauf allesRechtzeitig = .ja := by decide
+/-- *Ausgewiesen* (entfaltet die Definition `dritteFehlt`): Im Beispiel `dritteFehlt` fehlt genau die dritte Schwangerenuntersuchung, alle
+    anderen (und alle Kindesuntersuchungen) sind rechtzeitig. -/
+theorem dritte_fehlt_genau_die_dritte :
+    alleSchwangerenuntersuchungen.filter (fun u => !dritteFehlt.schwangereRechtzeitig u) = [dritte] ∧
+    (alleKindesuntersuchungen.all dritteFehlt.kindRechtzeitig) = true := by
+  decide
 
-/-- **Satz (§ 2 EKPUV, Gegenprobe zu `beispiel_ja`):** Auch ohne die 6. bis 9. Kindesuntersuchung (nur die Pflichtuntersuchungen
+/-- **Beispiel (Nicht-Leerheit, Ausgang `ja`):** Wer alle Untersuchungen rechtzeitig hat, erfüllt die Voraussetzung. -/
+theorem beispiel_ja : kbgErfuellt musterRegelverlauf allesRechtzeitig = .ja := by decide
+
+/-- **Beispiel (§ 2 EKPUV, Gegenprobe zu `beispiel_ja`):** Auch ohne die 6. bis 9. Kindesuntersuchung (nur die Pflichtuntersuchungen
     sind rechtzeitig gemacht) ist die Voraussetzung erfüllt. -/
 theorem beispiel_ja_ohne_k6_bis_k9 :
-    kbgErfuellt regelverlauf { allesRechtzeitig with kindRechtzeitig := Kindesuntersuchung.pflicht } = .ja := by decide
+    kbgErfuellt musterRegelverlauf { allesRechtzeitig with kindRechtzeitig := Kindesuntersuchung.pflicht } = .ja := by decide
 
-/-- **Satz (Ausgang `nein`):** Fehlt die dritte Schwangerenuntersuchung und ist die Überschreitung ausdrücklich zu
+/-- **Beispiel (Ausgang `nein`):** Fehlt die dritte Schwangerenuntersuchung und ist die Überschreitung ausdrücklich zu
     vertreten, ist die Voraussetzung nicht erfüllt. -/
 theorem beispiel_nein :
-    kbgErfuellt regelverlauf { dritteFehlt with schwangereNichtZuVertreten := fun _ => .nein } = .nein := by decide
+    kbgErfuellt musterRegelverlauf { dritteFehlt with schwangereNichtZuVertreten := fun _ => .nein } = .nein := by decide
 
-/-- **Satz (Ausgang `offen`):** Fehlt die dritte Schwangerenuntersuchung und ist offen, ob die Überschreitung zu
+/-- **Beispiel (Ausgang `offen`):** Fehlt die dritte Schwangerenuntersuchung und ist offen, ob die Überschreitung zu
     vertreten ist (Voreinstellung), bleibt das Ergebnis offen: das Modell entscheidet es nicht (RS0130213). -/
-theorem beispiel_offen : kbgErfuellt regelverlauf dritteFehlt = .offen := by decide
+theorem beispiel_offen : kbgErfuellt musterRegelverlauf dritteFehlt = .offen := by decide
 
-/-- **Satz (Entschuldigung):** Ist die Überschreitung nicht zu vertreten, ist die Voraussetzung auch ohne die dritte
+/-- **Beispiel (Entschuldigung):** Ist die Überschreitung nicht zu vertreten, ist die Voraussetzung auch ohne die dritte
     Untersuchung erfüllt (§ 9 Abs 1 EKPUV). -/
 theorem beispiel_entschuldigt :
-    kbgErfuellt regelverlauf { dritteFehlt with schwangereNichtZuVertreten := fun _ => .ja } = .ja := by decide
+    kbgErfuellt musterRegelverlauf { dritteFehlt with schwangereNichtZuVertreten := fun _ => .ja } = .ja := by decide
 
 /-- **Satz (§ 9 Abs 3 EKPUV, feststehend schlägt offen):** Liegt die Geburt vor dem Fenster der dritten Untersuchung
     (Woche `g < 24`), ist die dritte, vierte und fünfte Untersuchung nicht erforderlich, ganz gleich, wie § 9 Abs 2
     ausfällt (auch bei offener Wertung) und in welcher Woche die Schwangerschaft festgestellt wurde. -/
 theorem geburt_vor_fenster_entscheidet (w : Wertung) (f g : Nat) (hg : g < 24) (u : Schwangerenuntersuchung)
     (hu : u = dritte ∨ u = vierte ∨ u = fuenfte) :
-    erforderlich { festgestelltInWoche := f, geburtInWoche := g, abs2 := w } u = .nein := by
+    erforderlich { festgestelltInWoche := f, geburtInWoche := g, spaetFeststellbar := w } u = .nein := by
   have hu' : ∀ a : Wertung, Wertung.und a .nein = .nein := by intro a; cases a <;> rfl
-  have h3 : erforderlichNachAbs3 { festgestelltInWoche := f, geburtInWoche := g, abs2 := w } u = .nein := by
+  have h3 : erforderlichNachAbs3 { festgestelltInWoche := f, geburtInWoche := g, spaetFeststellbar := w } u = .nein := by
     have h30 : g < 30 := by omega
     have h35 : g < 35 := by omega
     rcases hu with rfl | rfl | rfl <;> simp [erforderlichNachAbs3, Schwangerenuntersuchung.fenster, hg, h30, h35]
@@ -512,13 +680,27 @@ theorem geburt_grenzen_dritte :
     erforderlich { festgestelltInWoche := 1, geburtInWoche := 28 } dritte = .offen ∧
     erforderlich { festgestelltInWoche := 1, geburtInWoche := 29 } dritte = .ja := by decide
 
-/-- Grenzen der Feststellung beidseitig (§ 9 Abs 2 EKPUV, zweite Untersuchung, Fenster 18 bis 22; `abs2 = ja`):
-    Feststellung in der 22. Woche: noch erforderlich; in der 23. Woche: nicht mehr erforderlich. -/
+/-- Grenzen der Feststellung beidseitig (§ 9 Abs 2 EKPUV, zweite Untersuchung, Fenster 18 bis 22): Feststellung in der 22. Woche: noch
+    erforderlich; in der 23. Woche mit später Feststellbarkeit (`spaetFeststellbar = ja`): nicht mehr erforderlich; sind beide
+    Alternativen `nein`: erforderlich; sind sie offen: offen. -/
 theorem feststellung_grenzen_zweite :
-    erforderlich { festgestelltInWoche := 22, geburtInWoche := 40, abs2 := .ja } zweite = .ja ∧
-    erforderlich { festgestelltInWoche := 23, geburtInWoche := 40, abs2 := .ja } zweite = .nein ∧
-    erforderlich { festgestelltInWoche := 23, geburtInWoche := 40, abs2 := .nein } zweite = .ja ∧
+    erforderlich { festgestelltInWoche := 22, geburtInWoche := 40, spaetFeststellbar := .ja } zweite = .ja ∧
+    erforderlich { festgestelltInWoche := 23, geburtInWoche := 40, spaetFeststellbar := .ja } zweite = .nein ∧
+    erforderlich { festgestelltInWoche := 23, geburtInWoche := 40, spaetFeststellbar := .nein, keinAnlassGlaubhaft := .nein } zweite = .ja ∧
     erforderlich { festgestelltInWoche := 23, geburtInWoche := 40 } zweite = .offen := by decide
+
+/-- **Die zwei Alternativen des § 9 Abs 2 EKPUV** (`Verlauf.abs2Voraussetzung`): (1) Wer in der 20. Woche oder früher festgestellt wurde,
+    erfüllt die erste Alternative feststehend nicht, auch wenn „spät feststellbar“ als `ja` eingegeben wird; ab der 21. Woche zählt die
+    Wertung. (2) „Kein Anlass glaubhaft“ genügt für sich allein, auch bei früher Feststellung. (3) Sind beide verneint, ist die
+    Voraussetzung nicht erfüllt. -/
+theorem abs2_alternativen :
+    ({ festgestelltInWoche := 20, geburtInWoche := 40, spaetFeststellbar := .ja, keinAnlassGlaubhaft := .nein } : Verlauf).abs2Voraussetzung = .nein ∧
+    ({ festgestelltInWoche := 21, geburtInWoche := 40, spaetFeststellbar := .ja, keinAnlassGlaubhaft := .nein } : Verlauf).abs2Voraussetzung = .ja ∧
+    ({ festgestelltInWoche := 21, geburtInWoche := 40, spaetFeststellbar := .nein, keinAnlassGlaubhaft := .nein } : Verlauf).abs2Voraussetzung = .nein ∧
+    ({ festgestelltInWoche := 8, geburtInWoche := 40, spaetFeststellbar := .nein, keinAnlassGlaubhaft := .ja } : Verlauf).abs2Voraussetzung = .ja ∧
+    ({ festgestelltInWoche := 20, geburtInWoche := 40, spaetFeststellbar := .ja } : Verlauf).abs2Voraussetzung = .offen ∧
+    ({ festgestelltInWoche := 21, geburtInWoche := 40 } : Verlauf).abs2Voraussetzung = .offen := by
+  decide
 
 /-- **Satz (Monotonie in der Wertung „nicht zu vertreten“):** Entscheidet man diese Wertung (für die Untersuchung `u`
     der Schwangeren), verfeinert sich das Ergebnis `schwangereGenuegt` für jede Untersuchung, jeden Verlauf und jeden

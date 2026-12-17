@@ -50,7 +50,7 @@ open AustrianLawLean.EKPG.Datenhaltung
 
 /-- Die Tatsachen: Feststellung in der 24. Woche, Geburt in der 34. Woche; § 9 Abs 2 EKPUV ist (von der Mutter
     glaubhaft gemacht und hier bejaht) erfüllt. -/
-def verlauf : Verlauf := { festgestelltInWoche := 24, geburtInWoche := 34, abs2 := .ja }
+def verlauf : Verlauf := { festgestelltInWoche := 24, geburtInWoche := 34, keinAnlassGlaubhaft := .ja }
 
 /-- Nachweis: dritte und vierte Schwangerenuntersuchung und alle fünf Kindesuntersuchungen rechtzeitig. -/
 def nachweis : Nachweis :=
@@ -70,8 +70,8 @@ theorem fall_voraussetzung :
     offen (erste und zweite Untersuchung fehlen ja); wird sie verneint und ist die Überschreitung ausdrücklich zu vertreten,
     ist die Voraussetzung nicht erfüllt. -/
 theorem fall_ohne_entscheidung :
-    kbgErfuellt { verlauf with abs2 := .offen } nachweis = .offen ∧
-    kbgErfuellt { verlauf with abs2 := .nein }
+    kbgErfuellt { verlauf with keinAnlassGlaubhaft := .offen } nachweis = .offen ∧
+    kbgErfuellt { verlauf with spaetFeststellbar := .nein, keinAnlassGlaubhaft := .nein }
       { nachweis with schwangereNichtZuVertreten := fun _ => .nein } = .nein := by
   decide
 
@@ -86,8 +86,8 @@ def abzug (w : Wertung) : Option Nat :=
     verneinter Wertung (sowohl § 9 Abs 2 als auch „nicht zu vertreten“ für die Schwangere) wären es 1 300 Euro. -/
 theorem fall_abzug :
     abzug (kbgErfuellt verlauf nachweis) = some 0 ∧
-    abzug (kbgErfuellt { verlauf with abs2 := .offen } nachweis) = none ∧
-    abzug (kbgErfuellt { verlauf with abs2 := .nein }
+    abzug (kbgErfuellt { verlauf with keinAnlassGlaubhaft := .offen } nachweis) = none ∧
+    abzug (kbgErfuellt { verlauf with spaetFeststellbar := .nein, keinAnlassGlaubhaft := .nein }
       { nachweis with schwangereNichtZuVertreten := fun _ => .nein }) = some 130000 := by
   decide
 

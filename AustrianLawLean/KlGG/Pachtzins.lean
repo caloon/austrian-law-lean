@@ -20,7 +20,7 @@ verjährt in jedem Fall innerhalb von drei Jahren, gerechnet vom Zeitpunkt der L
 ein Verfahren zur Festsetzung der Höhe des Unterpachtzinses anhängig ist. Auf den Rückforderungsanspruch kann im voraus
 nicht verzichtet werden.“
 
-**§ 11a KlGG** (NOR40021790): Abs 1 Satz 1 und 4: „Der Generalpächter hat die im Lauf des Kalenderjahres fällig gewordenen
+**§ 11a KlGG** (NOR40021790): Abs 1 Satz 1 und 3: „Der Generalpächter hat die im Lauf des Kalenderjahres fällig gewordenen
 Pachtzinse, Steuern und öffentlichen Abgaben, Kosten der gemeinsamen Anlagen und Einrichtungen sowie die angemessenen
 Verwaltungskosten spätestens zum 30. Juni des folgenden Kalenderjahres abzurechnen; er hat die Abrechnung mindestens vier
 Wochen lang während der vereinsüblichen Betriebs- und Sprechzeiten an einer geeigneten Stelle zur Einsicht durch die
@@ -63,38 +63,59 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §11‘, 3 Treffer, ‚KlGG‘ 65 Treffer).
   zulässig, 80,01 € nicht.
 * **Die Fristen der Rückforderung sind scharf zu rechnen** (`rueckforderung_grenzen`, `rueckforderung_schalttag`): Eine
   Ablöse vom 29. Februar 2028 ist bis 28. Februar 2029 rückforderbar (Klemmregel), nicht darüber hinaus. Ein Ende an einem freien
-  Tag rückt (siehe ‚Fristen und freie Tage‘).
+  Tag rückt in der Sicht mit Verschiebung (siehe ‚Fristen und freie Tage‘).
+* **Ob ein Fristende an einem freien Tag rückt, ist bei Verjährungs- und Verfallsfristen eine Lesart** (`rueckforderungInFristW`,
+  `rueckforderung_lesarten`, `abrechnungRechtzeitigW`, `abrechnung_lesarten`): Eine Ablöse vom 5. Juni 2027 (Jahresende am Pfingstmontag, 5. Juni 2028)
+  ist am 5. Juni 2028 `ja`, am 6. Juni `offen` und am 7. Juni `nein`; die Abrechnung für 2028 ist bis Samstag, 30. Juni 2029 `ja`, am 2. Juli `offen`, am
+  3. Juli `nein`. Die Sicht ohne `W` rechnet nur mit Verschiebung nach der gewählten Regel (`Regel.zivilrecht`, Art 5 EuFrÜb); `Grundlagen.Fristende` kennt
+  keine Entscheidung zur Anwendung auf die Verjährungsfrist.
 * **Abrechnung: der 30. Juni rückt am Wochenende** (`abrechnung_grenzen`): Die Abrechnung für 2028 ist bis Montag, 2. Juli 2029
   rechtzeitig, weil der 30. Juni 2029 ein Samstag ist. Annahmen: Der 30. Juni ist das Ende einer Frist im Sinn von Art 5 EuFrÜb (Lesart),
   und es gilt Art 5 (`Regel.zivilrecht`); nach § 903 Satz 3 ABGB allein (`Regel.abgb903`) rückt der Samstag nicht, dann ist der
   2. Juli zu spät (im selben Satz gezeigt).
-* **Vorausschau: letzter Tag des Beginns** (`vorausschau_grenze`, `vorausschau_lesarten`): Sind die vier Wochen im laufenden
-  Kalenderjahr abzuschließen, muss die Auflage spätestens am 4. Dezember beginnen; genügt der Beginn vor Jahresende, auch später.
-  Dazwischen ist das Ergebnis offen.
+* **Vorausschau: letzter Tag des Beginns** (`vorausschau_grenze`, `vorausschau_lesarten`, `vorausschau_frueher_beginn`): Sind die vier Wochen im
+  laufenden Kalenderjahr abzuschließen, muss die Auflage spätestens am 4. Dezember beginnen; genügt der Beginn vor Jahresende, auch später.
+  Dazwischen ist das Ergebnis offen. Ein früherer Beginn (auch im Vorjahr) ist nach beiden Lesarten `ja`: „spätestens“ nennt nur eine Obergrenze.
+* **Bekanntmachung „mindestens zwei Wochen vor“** (`bekanntmachungRechtzeitigW`, `bekanntmachung_lesarten`): Bei genau 14 Tagen zwischen Bekanntmachung
+  und Beginn ist das Ergebnis `offen` (strengere Zählung: ganze zwei Wochen vor dem Beginn); ab 15 Tagen `ja`, unter 14 `nein`.
 
 ## Fristen und freie Tage
 
 Die Rückforderung (§ 5 Abs 4, § 11 Abs 5 und 6) und die Abrechnung (§ 11a Abs 1) sind Fristen, vor deren Ablauf eine Handlung
 vorzunehmen ist. Das Modul rechnet ihr Ende mit den Bausteinen aus `Grundlagen/Fristende.lean`: rechnerisch mit `Datum.plusJahre`
 bzw. dem 30. Juni, dann rückt ein Ende an einem freien Tag nach der Regel, die der Aufrufer wählt (im Zivilrecht `Regel.zivilrecht`,
-Art 5 EuFrÜb; offen nur am Karfreitag). Die Bekanntmachung „mindestens zwei Wochen vor“ (§ 11a Abs 1 Satz 4) ist vom Beginn der
-Einsicht zurückgerechnet; Art 5 EuFrÜb gilt dafür nicht (Art 1 Abs 1 letzter Satz), das Modell verschiebt sie nicht (Lesart).
+Art 5 EuFrÜb; offen nur am Karfreitag). **Ob** ein Ende bei Verjährungs- und Verfallsfristen überhaupt rückt, ist eine Lesart: Die `…W`-Sichten
+(`rueckforderungInFristW`, `abrechnungRechtzeitigW`) rechnen beide Enden (ohne und mit Verschiebung) und geben dazwischen `offen`. Die Bekanntmachung „mindestens zwei Wochen vor“ (§ 11a Abs 1 Satz 3) ist vom Beginn der
+Einsicht zurückgerechnet; Art 5 EuFrÜb gilt dafür nicht (Art 1 Abs 1 letzter Satz), das Modell verschiebt sie nicht (Lesart; die Zählweise mit zwei ganzen
+Wochen: `bekanntmachungRechtzeitigW`).
 
 ## Nicht modelliert
 
 * Übergangsrecht: § 11a gilt nur für Abrechnungsperioden, die nach dem 31. Dezember 1999 beginnen (Art. IX Z 10 BGBl. I Nr. 147/1999); `abrechnungRechtzeitig` rechnet unabhängig davon.
+* @nicht-modelliert 10011324/p5/abs1: Höchstbetrag des Pachtzinses: „angemessener Betrag“ nach den Umständen des Falles (Lage, Bodenbeschaffenheit): Wertung ohne Zahl (RS0119536 liest die „Angemessenheit“ als „Zulässigkeit“).
+* @nicht-modelliert 10011324/p5/abs2: Änderung des Pachtzinses bei wesentlicher Änderung der Umstände: Wertung (RS0143712: „wesentliche Änderung der Sachlage“).
+* @nicht-modelliert 10011324/p5/abs3: Entscheidung des Bezirksgerichts im Streit über Angemessenheit oder Änderung: Verfahrensregel.
+* @nicht-modelliert 10011324/p5/abs4/satz2: Hemmung der Verjährung, solange ein Verfahren zur Festsetzung des Pachtzinses anhängig ist; `rueckforderungInFrist` rechnet die Frist ohne Hemmung und gibt damit bei Hemmung zu früh das Ende der Frist an.
+* @nicht-modelliert 10011324/p5/abs4/satz3: Unverzichtbarkeit des Rückforderungsanspruchs im Voraus: Rechtsfolge für Vereinbarungen, die das Modell nicht führt.
+* @nicht-modelliert 10011324/p11/abs3: Änderung des Unterpachtzinses bei wesentlicher Änderung der Umstände: Wertung.
+* @nicht-modelliert 10011324/p11/abs4: Entscheidung des Bezirksgerichts im Streit über Angemessenheit oder Änderung des Unterpachtzinses: Verfahrensregel.
+* @nicht-modelliert 10011324/p11/abs5/satz1: Recht des Generalpächters, den Ersatz der dem bisherigen Unterpächter geleisteten Entschädigung (§ 16 Abs 1) zu verlangen: Höhe der Ablöse nach § 16 Abs 1 ist nicht modelliert.
+* @nicht-modelliert 10011324/p11/abs5/satz3: Unverzichtbarkeit des Rückforderungsanspruchs im Voraus.
+* @nicht-modelliert 10011324/p11/abs6/satz2: Hemmung der Verjährung bei anhängigem Verfahren zur Festsetzung des Unterpachtzinses (wie § 5 Abs 4 Satz 2).
+* @nicht-modelliert 10011324/p11/abs6/satz3: Unverzichtbarkeit des Rückforderungsanspruchs im Voraus.
+* @nicht-modelliert 10011324/p11a/abs1/satz2: Abschriften auf Verlangen eines Unterpächters, auf seine Kosten: Anspruch ohne Zahl oder Frist, die das Modell prüft.
+* @nicht-modelliert 10011324/p11a/abs2: Entscheidung des Bezirksgerichts über Richtigkeit der Abrechnung und Angemessenheit der Verwaltungskosten: Verfahrensregel.
+* @nicht-modelliert 10011324/p11a/abs4/satz1: Antrag des Unterpächters und gerichtlicher Auftrag mit Androhung einer Ordnungsstrafe: Verfahrensregel (die Zahlen des Satzes 2 sind modelliert).
+* @nicht-modelliert 10011324/p11a/abs4/satz3: Verhängung der Ordnungsstrafe bei ungerechtfertigter Nichtbefolgung, auch wiederholt: Verfahrensregel.
 
-* Die Hemmung der Verjährung bei anhängigem Verfahren (§ 11 Abs 6 Satz 2) und der Verzicht (Satz 3); `rueckforderungInFrist`
-  rechnet die Frist ohne Hemmung und gibt damit bei Hemmung zu früh das Ende der Frist an.
-* Was zum „verhältnismäßigen Teil“ der Kosten gehört (Abs 1 lit a bis d, „angemessenen Verwaltungskosten“) und die Höhe der
-  Ablöse nach § 16 Abs 1; der Rückforderungsanspruch bei Überschreitung des Pachtzinses ist nur als Frist modelliert.
-* Änderung des Unterpachtzinses (Abs 3), gerichtliches Verfahren (Abs 4), § 11a Abs 2 und Abs 4 (Verfahren, Ordnungsstrafe) außer
-  den Zahlen.
+Weiter nicht modelliert, ohne eigene Stelle: Was zum „verhältnismäßigen Teil“ der Kosten gehört (angemessene Verwaltungskosten, Eingabe `gesamtCent`) und die Höhe der
+Ablöse nach § 16 Abs 1; der Rückforderungsanspruch bei Überschreitung des Pachtzinses ist nur als Frist modelliert. Von § 11a Abs 4 Satz 2 sind nur die Zahlen
+(14 Tage, 1 900 Euro) modelliert, nicht der Beschluss des Gerichts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_grenzen`, `vorausschau_lesarten`
+-- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_lesarten`, `abrechnung_lesarten`, `vorausschau_lesarten`, `vorausschau_frueher_beginn`
 
 namespace AustrianLawLean.KlGG.Pachtzins
 
@@ -106,7 +127,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- § 11 Abs 1 und 2: Der verlangte Unterpachtzins (in Cent) übersteigt nicht den Flächenanteil an den Gesamtkosten
     (Pachtzins, Steuern und Abgaben, angemessene Verwaltungskosten, Kosten der gemeinsamen Anlagen, in Cent): Der Anteil ist
     `gesamtCent * flaeche / gesamtFlaeche`. Verglichen wird durch Kreuzmultiplikation; das ist für ganze Cent gleichwertig dazu, den Anteil auf ganze Cent abzurunden
-    (die Rundung ordnet das Gesetz nicht an). Ohne Gesamtfläche (0 m²) gibt es keinen Anteil: dann `false`. -/
+    (die Rundung ordnet das Gesetz nicht an). Ohne Gesamtfläche (0 m²) gibt es keinen Anteil: dann `false`.
+    Die vier Kostenarten des Abs 1 (lit a bis d) fasst der Parameter `gesamtCent` zusammen (Eingabe; „angemessene“ Verwaltungskosten sind eine Wertung des Aufrufers).
+    @key 10011324/p11/abs1/satz1, 10011324/p11/abs1/lita, 10011324/p11/abs1/litb, 10011324/p11/abs1/litc, 10011324/p11/abs1/litd
+    @key 10011324/p11/abs2 -/
 def betragZulaessig (verlangtCent gesamtCent flaecheM2 gesamtFlaecheM2 : Nat) : Bool :=
   0 < gesamtFlaecheM2 && verlangtCent * gesamtFlaecheM2 ≤ gesamtCent * flaecheM2
 
@@ -114,6 +138,14 @@ def betragZulaessig (verlangtCent gesamtCent flaecheM2 gesamtFlaecheM2 : Nat) : 
     80,00 € zulässig, 80,01 € nicht. -/
 theorem betragZulaessig_grenze :
     betragZulaessig 8000 100000 400 5000 = true ∧ betragZulaessig 8001 100000 400 5000 = false := by
+  decide
+
+/-- **Randfälle der Gesamtfläche:** Ohne Gesamtfläche (0 m²) ist nichts zulässig, auch nicht 0 Cent; bei 1 m² Gesamtfläche und 1 m² Garten darf der
+    Garten die ganzen Kosten tragen (100 000 Cent), nicht einen Cent mehr; ein Garten ohne Fläche darf nichts verlangen, aber 0 Cent sind zulässig. -/
+theorem betragZulaessig_randfaelle :
+    betragZulaessig 0 100000 0 0 = false ∧ betragZulaessig 0 0 0 0 = false ∧
+    betragZulaessig 100000 100000 1 1 = true ∧ betragZulaessig 100001 100000 1 1 = false ∧
+    betragZulaessig 0 100000 0 1 = true ∧ betragZulaessig 1 100000 0 1 = false := by
   decide
 
 /-- Hilfssatz: Hält jeder Eintrag (verlangt, Fläche) seinen Anteil ein, gilt für die Summen
@@ -136,7 +168,8 @@ theorem summe_kreuz (ls : List (Nat × Nat)) (K F : Nat)
 /-- **§ 11 Abs 1 und 2:** Hält jeder Unterpächter seinen Flächenanteil ein (`betragZulaessig`) und ergeben die Flächen der
     Unterpachtgärten zusammen die Gesamtfläche `F > 0`, so übersteigen alle verlangten Beträge zusammen die Gesamtkosten `K`
     nicht. Die Aussage gilt für beliebig viele Gärten; die Annahme `Σ Flächen = F` ist die Lesart von „Gesamtfläche der in
-    Unterpacht gegebenen Kleingärten“. -/
+    Unterpacht gegebenen Kleingärten“. „Nie“ gilt nur unter den Hypothesen `hF`, `hF0` und `h`. Der Satz folgt aus dem Hilfssatz `summe_kreuz`;
+    ein Zahlenmutant von `betragZulaessig` bricht ihn nicht, die Grenzen der Zahlen binden `betragZulaessig_grenze` und `betragZulaessig_randfaelle`. -/
 theorem weitergabe_nie_ueber_gesamtkosten (ls : List (Nat × Nat)) (K F : Nat) (hF : (ls.map Prod.snd).sum = F)
     (hF0 : 0 < F) (h : ∀ p ∈ ls, betragZulaessig p.1 K p.2 F = true) : (ls.map Prod.fst).sum ≤ K := by
   have h1 := summe_kreuz ls K F h
@@ -152,6 +185,9 @@ theorem weitergabe_beispiel :
 
 /-! ## Rückforderung (§ 5 Abs 4, § 11 Abs 5 und 6) -/
 
+/-- Beide Lesarten zu einer Wertung: stimmen sie überein, steht das Ergebnis fest, sonst `offen`. -/
+def beideLesarten (a b : Wertung) : Wertung := if a = b then a else .offen
+
 /-- Beispielkalender für die Sätze dieses Moduls: die Feiertage des § 7 Abs 2 ARG für jedes Jahr, die Notifikation des Karfreitags
     offen (`Grundlagen.Fristende.argKalender`). -/
 def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
@@ -163,25 +199,48 @@ def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
 def rueckforderungInFrist (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) (jahre : Nat) : Wertung :=
   (r.ende k (Datum.plusJahre leistung jahre).toTag).rechtzeitig stichtag.toTag
 
-/-- § 11 Abs 5 Satz 2: Überhöhte Ablöse ist innerhalb eines Jahres ab der Leistung rückforderbar. -/
+/-- Die Rückforderung am Stichtag liegt in der Frist, mit beiden Lesarten zur Verschiebung eines Endes an einem freien Tag: Ob Art 5 EuFrÜb
+    oder § 903 Satz 3 ABGB die Verjährungs- und Verfallsfristen des KlGG verschiebt, entscheidet das KlGG nicht (`Grundlagen.Fristende`). `ja`, wenn
+    der Stichtag auch ohne Verschiebung noch in der Frist liegt; `nein`, wenn er auch nach der Regel `r` nicht mehr in der Frist liegt; dazwischen
+    `offen` (und `offen` am Karfreitag bei offener Notifikation, wenn das Ende dort ohne Verschiebung nicht schon `ja` ist). -/
+def rueckforderungInFristW (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) (jahre : Nat) : Wertung :=
+  beideLesarten (Wertung.ofBool (stichtag.toTag ≤ (Datum.plusJahre leistung jahre).toTag)) (rueckforderungInFrist r k leistung stichtag jahre)
+
+/-- § 11 Abs 5 Satz 2: Überhöhte Ablöse ist innerhalb eines Jahres ab der Leistung rückforderbar.
+    @key 10011324/p11/abs5/satz2 -/
 def abloeseRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
   rueckforderungInFrist r k leistung stichtag 1
 
 /-- § 5 Abs 4 Satz 1 und § 11 Abs 6 Satz 1: Der Anspruch auf Rückforderung überhöhten Pachtzinses besteht innerhalb von drei
-    Jahren ab der Leistung (ohne Hemmung, siehe ‚Nicht modelliert‘). -/
+    Jahren ab der Leistung (ohne Hemmung, siehe ‚Nicht modelliert‘). Mit Verschiebung nach der Regel `r`; ohne: `rueckforderungInFristW`.
+    @key 10011324/p5/abs4/satz1, 10011324/p11/abs6/satz1 -/
 def pachtzinsRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
   rueckforderungInFrist r k leistung stichtag 3
 
-/-- **Beide Seiten der Grenzen:** Leistung am 10. Mai 2027: Ablöse bis Mittwoch, 10. Mai 2028 rückforderbar, am 11. Mai nicht;
+/-- **Beide Seiten der Grenzen** (mit Verschiebung nach Art 5 EuFrÜb, eine der beiden Lesarten): Leistung am 10. Mai 2027: Ablöse bis Mittwoch, 10. Mai 2028 rückforderbar, am 11. Mai nicht;
     Pachtzins bis Freitag, 10. Mai 2030 rückforderbar, am 11. Mai nicht. Leistung am 5. Juni 2027: Das Jahr endet rechnerisch am
-    Montag, 5. Juni 2028, dem Pfingstmontag, und rückt auf Dienstag, 6. Juni. -/
+    Montag, 5. Juni 2028, dem Pfingstmontag, und rückt auf Dienstag, 6. Juni. Pachtzins aus einer Leistung am 1. Jänner 2027: Die drei Jahre enden
+    rechnerisch am Dienstag, 1. Jänner 2030 (Neujahr) und rücken auf Mittwoch, 2. Jänner. -/
 theorem rueckforderung_grenzen :
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = .nein ∧
     pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 10⟩ = .ja ∧
     pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = .nein ∧
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 6⟩ = .ja ∧
-    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 7⟩ = .nein := by
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 7⟩ = .nein ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 1, 1⟩ ⟨2030, 1, 2⟩ = .ja ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 1, 1⟩ ⟨2030, 1, 3⟩ = .nein := by
+  decide
+
+/-- **Die Lesarten zur Verschiebung unterscheiden sich** (§ 11 Abs 5 Satz 2): Ablöse am 5. Juni 2027: Das Jahr endet rechnerisch am Montag, 5. Juni 2028,
+    dem Pfingstmontag. Am 5. Juni noch in der Frist (`ja`); am 6. Juni nur mit der Verschiebung (`offen`); am 7. Juni nicht mehr (`nein`). Dieselbe
+    Leistung als überhöhter Pachtzins (drei Jahre): bis 5. Juni 2030 (Mittwoch) `ja`, am 6. Juni `nein`. -/
+theorem rueckforderung_lesarten :
+    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 5⟩ 1 = .ja ∧
+    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 6⟩ 1 = .offen ∧
+    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 7⟩ 1 = .nein ∧
+    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2030, 6, 5⟩ 3 = .ja ∧
+    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2030, 6, 6⟩ 3 = .nein := by
   decide
 
 /-- **Klemmregel am Schalttag:** Eine Ablöse am 29. Februar 2028 ist bis Mittwoch, 28. Februar 2029 rückforderbar, am 1. März 2029
@@ -204,30 +263,66 @@ theorem rueckforderung_fristen_vergleich :
 
 /-- § 11a Abs 1 Satz 1: Die Abrechnung für das Kalenderjahr `jahr` liegt rechtzeitig vor, wenn sie spätestens am 30. Juni des
     folgenden Jahres erstellt ist; fällt der 30. Juni auf einen freien Tag, rückt das Ende nach der Regel `r` (Lesart: der 30. Juni
-    ist das Ende einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist; siehe ‚Fristen und freie Tage‘). -/
+    ist das Ende einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist; siehe ‚Fristen und freie Tage‘). Ohne Verschiebung:
+    `abrechnungRechtzeitigW`.
+    @key 10011324/p11a/abs1/satz1 -/
 def abrechnungRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
   (r.ende k (Datum.toTag ⟨jahr + 1, 6, 30⟩)).rechtzeitig abgerechnetAm.toTag
 
-/-- § 11a Abs 1 Satz 1 und 4: Die Auflage dauert mindestens vier Wochen (28 Tage). -/
+/-- § 11a Abs 1 Satz 1 mit beiden Lesarten zur Verschiebung des 30. Juni (wie `rueckforderungInFristW`): `ja` bis 30. Juni, `offen`
+    bis zum Tag, auf den das Ende rückt, danach `nein`. -/
+def abrechnungRechtzeitigW (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
+  beideLesarten (Wertung.ofBool (abgerechnetAm.toTag ≤ Datum.toTag ⟨jahr + 1, 6, 30⟩)) (abrechnungRechtzeitig r k jahr abgerechnetAm)
+
+/-- **Die Lesarten unterscheiden sich** (§ 11a Abs 1 Satz 1): Abrechnung für 2028: bis Samstag, 30. Juni 2029 `ja`; am Montag, 2. Juli `offen`
+    (der Samstag und der Sonntag rücken das Ende nach Art 5 EuFrÜb); am 3. Juli `nein`. Unter § 903 Satz 3 ABGB allein (Samstag kein freier Tag)
+    bleibt das Ende am Samstag: am 1. Juli `nein`. -/
+theorem abrechnung_lesarten :
+    abrechnungRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 6, 30⟩ = .ja ∧
+    abrechnungRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 7, 2⟩ = .offen ∧
+    abrechnungRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 7, 3⟩ = .nein ∧
+    abrechnungRechtzeitigW .abgb903 beispielKalender 2028 ⟨2029, 7, 1⟩ = .nein ∧
+    abrechnungRechtzeitigW .abgb903 beispielKalender 2028 ⟨2029, 6, 30⟩ = .ja := by
+  decide
+
+/-- § 11a Abs 1 Satz 1: Die Auflage dauert mindestens vier Wochen (28 Tage).
+    @key 10011324/p11a/abs1/satz1 -/
 def auflageDauerGenuegt (tage : Nat) : Bool := 28 ≤ tage
 
-/-- § 11a Abs 1 Satz 4: Bekanntmachung mindestens zwei Wochen vor Beginn der Einsichtsmöglichkeit.
+/-- § 11a Abs 1 Satz 3: Bekanntmachung mindestens zwei Wochen vor Beginn der Einsichtsmöglichkeit (Bool-Sicht).
     **Lesart:** Der Tag des Beginns liegt mindestens 14 Tage nach dem Tag der Bekanntmachung (Bekanntmachung am 1. März, Beginn am
-    15. März genügt). Eine strengere Zählung, bei der die zwei Wochen vor dem Tag des Beginns ganz abgelaufen sein müssen und der Tag
-    der Bekanntmachung nicht mitzählt (dann erst Beginn am 16. März), rechnet das Modell nicht. -/
+    15. März genügt). Die strengere Zählung, bei der die zwei Wochen vor dem Tag des Beginns ganz abgelaufen sein müssen und der Tag
+    der Bekanntmachung nicht mitzählt (dann erst Beginn am 16. März), rechnet `bekanntmachungRechtzeitigW`.
+    @key 10011324/p11a/abs1/satz3 -/
 def bekanntmachungRechtzeitig (bekanntmachung beginn : Datum) : Bool :=
   bekanntmachung.toTag + 14 ≤ beginn.toTag
+
+/-- § 11a Abs 1 Satz 3 mit beiden Zählweisen: `ja`, wenn der Beginn mindestens 15 Tage nach der Bekanntmachung liegt (genügt auch bei der
+    strengeren Zählung), `nein`, wenn er weniger als 14 Tage danach liegt, **`offen` bei genau 14 Tagen**. -/
+def bekanntmachungRechtzeitigW (bekanntmachung beginn : Datum) : Wertung :=
+  beideLesarten (Wertung.ofBool (bekanntmachungRechtzeitig bekanntmachung beginn))
+    (Wertung.ofBool (bekanntmachung.toTag + 15 ≤ beginn.toTag))
+
+/-- **Die Zählweisen unterscheiden sich** (§ 11a Abs 1 Satz 3): Bekanntmachung am 1. März 2027. Beginn am 14. März: `nein`; am 15. März (genau 14 Tage):
+    `offen`; am 16. März: `ja`. -/
+theorem bekanntmachung_lesarten :
+    bekanntmachungRechtzeitigW ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = .nein ∧
+    bekanntmachungRechtzeitigW ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    bekanntmachungRechtzeitigW ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .ja := by
+  decide
 
 /-- § 11a Abs 3: Der Beginn `beginn` einer Auflage von vier Wochen (die Dauer selbst prüft `auflageDauerGenuegt`) genügt, um die Vorausschau
     vor Ablauf des laufenden Kalenderjahres vier Wochen lang aufzulegen.
     **Lesart:** Die vier Wochen (28 Tage ab dem Beginn einschließlich, also die Tage des Beginns bis zum 31. Dezember; anders als
     bei den Fristen mit Ereignis, bei denen der Tag des Ereignisses nicht mitzählt) sind im laufenden Kalenderjahr abzuschließen; der
     Wortlaut „spätestens vor Ablauf des laufenden Kalenderjahres mindestens vier Wochen lang“ lässt auch die Lesart zu, dass
-    nur der Beginn vor Jahresende liegen muss. -/
+    nur der Beginn vor Jahresende liegen muss. „Spätestens“ nennt nur eine Obergrenze: Ein früherer Beginn (auch im Vorjahr) ist immer rechtzeitig.
+    @key 10011324/p11a/abs3 -/
 def vorausschauRechtzeitig (jahr : Nat) (beginn : Datum) : Bool :=
-  beginn.jahr == jahr && beginn.toTag + 27 ≤ (Datum.toTag ⟨jahr, 12, 31⟩)
+  beginn.toTag + 27 ≤ (Datum.toTag ⟨jahr, 12, 31⟩)
 
-/-- § 11a Abs 4 Satz 2: Die Frist für den gerichtlichen Auftrag übersteigt 14 Tage nicht. -/
+/-- § 11a Abs 4 Satz 2: Die Frist für den gerichtlichen Auftrag übersteigt 14 Tage nicht.
+    @key 10011324/p11a/abs4/satz2 -/
 def auftragsfristZulaessig (tage : Nat) : Bool := tage ≤ 14
 
 /-- § 11a Abs 4 Satz 2: Die Ordnungsstrafe beträgt höchstens 1 900 Euro (190 000 Cent). -/
@@ -256,16 +351,16 @@ theorem vorausschau_grenze :
   decide
 
 /-- § 11a Abs 3, **andere Lesart:** Es genügt, dass die Auflage vor Ablauf des laufenden Kalenderjahres beginnt (die vier Wochen
-    dürfen ins nächste Jahr reichen). -/
-def vorausschauBeginntImJahr (jahr : Nat) (beginn : Datum) : Bool := beginn.jahr == jahr
+    dürfen ins nächste Jahr reichen); ein früherer Beginn genügt immer. -/
+def vorausschauBeginntImJahr (jahr : Nat) (beginn : Datum) : Bool := beginn.toTag ≤ Datum.toTag ⟨jahr, 12, 31⟩
 
 /-- § 11a Abs 3 ohne Entscheidung zwischen den Lesarten: `ja`, wenn die vier Wochen im laufenden Jahr abgeschlossen sind (dann
-    genügt es nach beiden Lesarten), `offen`, wenn die Auflage im laufenden Jahr beginnt, aber nicht dort endet, oder wenn sie nach
-    dem 31. Dezember beginnt, aber nicht später als der Tag, auf den ein Fristende am 31. Dezember nach der Regel `r` im Kalender `k`
-    rückt (ob „vor Ablauf des laufenden Kalenderjahres“ so verschoben wird, entscheidet das Modell nicht); sonst `nein`. -/
+    genügt es nach beiden Lesarten), `offen`, wenn die Auflage nicht mehr im laufenden Jahr endet, aber nicht später beginnt als der Tag, auf den
+    ein Fristende am 31. Dezember nach der Regel `r` im Kalender `k` rückt (ob „vor Ablauf des laufenden Kalenderjahres“ so verschoben wird,
+    entscheidet das Modell nicht; ein Beginn bis zum 31. Dezember liegt immer in dieser Grenze, weil das Fristende nie vor dem
+    31. Dezember liegt, `vorausschau_frueher_beginn`); sonst `nein`. -/
 def vorausschauRechtzeitigW (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (beginn : Datum) : Wertung :=
   if vorausschauRechtzeitig jahr beginn then .ja
-  else if vorausschauBeginntImJahr jahr beginn then .offen
   else if beginn.toTag ≤ (r.ende k (Datum.toTag ⟨jahr, 12, 31⟩)).spaet then .offen
   else .nein
 
@@ -280,6 +375,30 @@ theorem vorausschau_lesarten :
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2027, 1, 2⟩ = .nein ∧
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 1, 2⟩ = .offen ∧
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 1, 3⟩ = .nein := by
+  decide
+
+/-- **Früher Beginn ist `ja`** (§ 11a Abs 3, „spätestens“): Eine Auflage ab 1. Dezember 2025 genügt für das Kalenderjahr 2026 nach beiden Lesarten (die
+    vier Wochen sind vor Ablauf des 31. Dezember 2026 längst gelegt); ebenso ab 1. Jänner 2026. Am 31. Dezember 2026 (letzter Tag) ist es nur nach der
+    Lesart ‚Beginn genügt‘ rechtzeitig: `offen` (die Bool-Sicht dieser Lesart: ja); am 1. Jänner 2027: `nein` (auch in der Bool-Sicht). -/
+theorem vorausschau_frueher_beginn :
+    vorausschauRechtzeitig 2026 ⟨2025, 12, 1⟩ = true ∧ vorausschauBeginntImJahr 2026 ⟨2025, 12, 1⟩ = true ∧
+    vorausschauBeginntImJahr 2026 ⟨2026, 12, 31⟩ = true ∧ vorausschauBeginntImJahr 2026 ⟨2027, 1, 1⟩ = false ∧
+    vorausschauRechtzeitig 2026 ⟨2026, 12, 4⟩ = true ∧ vorausschauRechtzeitig 2026 ⟨2026, 12, 5⟩ = false ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2025, 12, 1⟩ = .ja ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2026, 1, 1⟩ = .ja ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2026, 12, 31⟩ = .offen ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2027, 1, 1⟩ = .nein := by
+  decide
+
+/-- **Die Verschiebung des Jahresendes in der `…W`-Sicht** (§ 11a Abs 3): 2022 ist der 31. Dezember ein Samstag. Unter Art 5 EuFrÜb rückt das Ende
+    über Sonntag und Neujahr auf Montag, 2. Jänner 2023: Beginn am 2. Jänner `offen`, am 3. Jänner `nein`. Unter § 903 Satz 3 ABGB allein bleibt es am
+    Samstag: Beginn am 1. Jänner `nein`. Für 2028 (Sonntag, 31. Dezember) rückt das Ende nach beiden Regeln über Neujahr auf den 2. Jänner 2029. -/
+theorem vorausschau_jahresende_regeln :
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2022 ⟨2023, 1, 2⟩ = .offen ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2022 ⟨2023, 1, 3⟩ = .nein ∧
+    vorausschauRechtzeitigW .abgb903 beispielKalender 2022 ⟨2023, 1, 1⟩ = .nein ∧
+    vorausschauRechtzeitigW .abgb903 beispielKalender 2028 ⟨2029, 1, 2⟩ = .offen ∧
+    vorausschauRechtzeitigW .abgb903 beispielKalender 2028 ⟨2029, 1, 3⟩ = .nein := by
   decide
 
 end AustrianLawLean.KlGG.Pachtzins

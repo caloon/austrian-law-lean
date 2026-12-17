@@ -56,12 +56,14 @@ open KlGG.Kuendigung in
     (am Montag, 15. Februar noch nicht). Die Kündigung muss aber gerichtlich erfolgen (§ 12 Abs 5 mit § 7 Abs 1) und wirkt nur zu einem
     der Termine des § 12 Abs 1: bei Zugang am 16. Februar 2027 frühestens zum 30. November 2027. Zahlen Sie vor Schluss der Verhandlung erster Instanz und trifft Sie kein grobes
     Verschulden, ist die Kündigung aufzuheben (§ 12 Abs 6). Ob das Verschulden grob war, ist eine Wertung; das Modell lässt sie
-    offen. Der Fristbeginn ab der Mahnung ist eine Lesart. -/
+    offen. Fehlt eine dieser Voraussetzungen, sagt § 12 Abs 6 dazu nichts (Ergebnis offen, nicht „nein“): Die Kündigung kann dann aus
+    anderen Gründen scheitern, das prüft das Modell nicht. Der Fristbeginn ab der Mahnung ist eine Lesart; zählt der Monat schon ab der
+    Fälligkeit, ist der Rückstand früher länger als einen Monat (`rueckstandUeberFristW` gibt dazwischen `offen`). -/
 theorem frage_rueckstand :
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = .ja ∧
     unterpaechterRueckstandUeberFrist .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein ∧
     terminNachFrist ⟨2027, 2, 16⟩ = ⟨2027, 11, 30⟩ ∧
-    kuendigungAufzuheben true true .offen = .offen ∧ kuendigungAufzuheben true true .nein = .ja := by
+    aufhebungNachAbs5Abs6 true true .offen = .offen ∧ aufhebungNachAbs5Abs6 true true .nein = .ja := by
   decide
 
 open KlGG.Kuendigung in
