@@ -373,31 +373,11 @@
       "dateien": [
         "AustrianLawLean/Gruppen/SectionControl.lean"
       ],
-      "notiz": "Abs 1 (Messstrecke durch Verordnung festzulegen; Satz 4, Mitteilung an die Landespolizeidirektion, seit 25. 5. 2018) und Abs 4 (Beginn und Ende anzukündigen); geltende Fassung seit 28. 12. 2019. Die älteren Fassungen stehen als eigene Einträge (Abs 1 Sätze 1 bis 3 und Abs 4 gleich, Satz 4 erst seit 25. 5. 2018)"
-    },
-    {
-      "kurz": "StVO 1960",
-      "gesetzesnummer": "10011336",
-      "art": "§",
-      "nummer": "98a",
-      "dokumentnummer": "NOR40202088",
-      "dateien": [
-        "AustrianLawLean/Gruppen/SectionControl.lean"
-      ],
-      "notiz": "Fassung 25. 5. 2018 bis 27. 12. 2019: Abs 1 mit Satz 4 (Mitteilung des Einsatzes an die Landespolizeidirektion), Abs 4 wie heute",
-      "ausser_kraft": "2019-12-27"
-    },
-    {
-      "kurz": "StVO 1960",
-      "gesetzesnummer": "10011336",
-      "art": "§",
-      "nummer": "98a",
-      "dokumentnummer": "NOR40104586",
-      "dateien": [
-        "AustrianLawLean/Gruppen/SectionControl.lean"
-      ],
-      "notiz": "Fassung 26. 3. 2009 bis 24. 5. 2018: ohne Satz 4 in Abs 1; Abs 1 Sätze 1 bis 3 und Abs 4 wie heute",
-      "ausser_kraft": "2018-05-24"
+      "notiz": "Abs 1 (Messstrecke durch Verordnung festzulegen; Satz 4, Mitteilung an die Landespolizeidirektion, seit 25. 5. 2018) und Abs 4 (Beginn und Ende anzukündigen); geltende Fassung seit 28. 12. 2019. Die älteren Fassungen stehen als eigene Einträge (Abs 1 Sätze 1 bis 3 und Abs 4 gleich, Satz 4 erst seit 25. 5. 2018)",
+      "historisch": [
+        "NOR40202088",
+        "NOR40104586"
+      ]
     },
     {
       "kurz": "StVO 1960",
@@ -411,31 +391,11 @@
       "dateien": [
         "AustrianLawLean/Gruppen/SectionControl.lean"
       ],
-      "notiz": "geltende Fassung: Abs 5b (Organmandat) und Abs 5d (Messstrecke als Ort der Begehung); die älteren Fassungen stehen als eigene Einträge"
-    },
-    {
-      "kurz": "StVO 1960",
-      "gesetzesnummer": "10011336",
-      "art": "§",
-      "nummer": "100",
-      "dokumentnummer": "NOR40175093",
-      "dateien": [
-        "AustrianLawLean/Gruppen/SectionControl.lean"
-      ],
-      "notiz": "Fassung 6. 10. 2015 bis 16. 5. 2018: Abs 5b Organmandat, Abs 5d Tatort (Messstrecke); 307/2015 zitiert dort Abs 5b",
-      "ausser_kraft": "2018-05-16"
-    },
-    {
-      "kurz": "StVO 1960",
-      "gesetzesnummer": "10011336",
-      "art": "§",
-      "nummer": "100",
-      "dokumentnummer": "NOR40065127",
-      "dateien": [
-        "AustrianLawLean/Gruppen/SectionControl.lean"
-      ],
-      "notiz": "Fassung 1. 7. 2005 bis 25. 3. 2009: Abs 5b Tatort (Messstrecke), ohne Organmandat-Absatz; Stand der BGBl. II 168/2007",
-      "ausser_kraft": "2009-03-25"
+      "notiz": "geltende Fassung: Abs 5b (Organmandat) und Abs 5d (Messstrecke als Ort der Begehung); die älteren Fassungen stehen als eigene Einträge",
+      "historisch": [
+        "NOR40175093",
+        "NOR40065127"
+      ]
     }
   ],
   "judikatur": [
