@@ -56,7 +56,8 @@ theorem frage_tirol_baurecht :
 open AustrianLawLean.KtnWBFG.Foerderungswerber in
 /-- **Frage:** Ich lebe mit meiner Partnerin und zwei Kindern in Kärnten, unser Familieneinkommen beträgt 100 000 Euro im Jahr.
     Kann ich eine Eigentumsförderung nach dem K-WBFG 2017 bekommen?
-    **Antwort:** Ja, aber gekürzt um 50 Prozent. Die Grenze für vier Personen liegt bei 88 000 Euro (§ 5 Z 22, Grundbetrag des Gesetzestextes; eine Anpassung nach dem Verbraucherpreisindex ist nicht geprüft). Die
+    **Antwort:** Das Einkommen schließt sie nicht aus, aber die Förderung wäre um 50 Prozent zu kürzen (Annahme: die übrigen
+    Voraussetzungen des § 5 Z 21 sind erfüllt; ob gefördert wird, entscheiden auch die nicht modellierten Bestimmungen). Die Grenze für vier Personen liegt bei 88 000 Euro (§ 5 Z 22, Grundbetrag des Gesetzestextes; eine Anpassung nach dem Verbraucherpreisindex ist nicht geprüft). Die
     100 000 Euro liegen rund 13,6 Prozent darüber, also mehr als 10 und höchstens 20 Prozent; nach § 5a Abs 3 Z 2 ist die
     Förderung dann um die Hälfte zu kürzen. Über 30 Prozent wäre die Förderung versagt. -/
 theorem frage_ktn_kuerzung :
@@ -65,7 +66,8 @@ theorem frage_ktn_kuerzung :
 
 open AustrianLawLean.KtnWBFG.Foerderungswerber in
 /-- **Frage:** Ich bin alleinstehend in Kärnten und verdiene 48 000,01 Euro im Jahr. Bekomme ich eine Förderung?
-    **Antwort:** Ja, mit einer Kürzung von 25 %. Die Grenze von 48 000 Euro (§ 5 Z 22) ist um einen Cent überschritten, das ist
+    **Antwort:** Das Einkommen schließt sie nicht aus, die Förderung wäre aber um 25 % zu kürzen (Annahme: die übrigen
+    Voraussetzungen des § 5 Z 21 sind erfüllt). Die Grenze von 48 000 Euro (§ 5 Z 22) ist um einen Cent überschritten, das ist
     eine Überschreitung bis 10 % und nach § 5a Abs 3 Z 1 eine Kürzung um 25 %. Bei der Eigentumsförderung ist die Grenze selbst kein Versagungsgrund (§ 5a Abs 1). -/
 theorem frage_ktn_cent :
     ausgang .eigentum beispielPersonCentUeber = .gefoerdert 25 := by
