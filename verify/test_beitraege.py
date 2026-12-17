@@ -67,6 +67,9 @@ class BeitraegeTest(unittest.TestCase):
         self.assertIn('data-issue="4" data-art="Lean" data-groesse="M"', html)
         self.assertNotIn("<script>", html)
         self.assertIn("&lt;script&gt; &amp;", html)
+        # Art und Größe je Eintrag für den Filter auf der Seite; die Trefferzeile ist ohne JavaScript leer
+        self.assertEqual(html.count('data-art="Lean" data-groesse="M"><div>'), 4)
+        self.assertIn('<p class="aufgaben-treffer" role="status"></p>', html)
         for delta in [dict(prs=["PR #2"]), dict(status="unbekannt"), dict(nr=-1), dict(art="Test")]:
             with self.subTest(delta=delta), self.assertRaises(ValueError):
                 beitraege.aufgabenliste({"stand": STAND, "aufgaben": [{**liste[-1], **delta}]})

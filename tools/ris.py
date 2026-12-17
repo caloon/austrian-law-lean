@@ -20,6 +20,12 @@ Stand-Abgleich mit stand.json (gesamt oder gezielt für einzelne Normen / Gerich
     python3 tools/ris.py stand --norm "ABGB § 367"
     python3 tools/ris.py stand --gericht Vwgh
 
+Angekündigte Fassungen (`bekannt`) nach ihrem Inkrafttreten zum geltenden Eintrag machen (Issue #1160):
+    python3 tools/ris.py stand --nachziehen                      # Probelauf für heute: nur eine Liste (Gesetz, §, alt → neu, Datum)
+    python3 tools/ris.py stand --nachziehen --datum 2027-01-01   # Probelauf für einen künftigen Stichtag
+    python3 tools/ris.py stand --nachziehen --speichern          # Stichtag heute (nur heute; --datum nur als Probelauf) in stand/ schreiben
+    (danach `stand --hash-nachtragen`, dann `verify/hash_gate.py --aktualisieren`; Regeln in tools/stand_nachziehen.py)
+
 RIS-Indizes je Gesetz in stand/ (Kopffeld `indizes`, für die Sachgebiete der Webseite; Issue #1122):
     python3 tools/ris.py indizes                # zeigt nur, was fehlt und was das RIS liefert
     python3 tools/ris.py indizes --speichern    # trägt fehlende Indizes im Kopf der Gesetzesdateien nach (höchstens 1 Abfrage/s)
@@ -689,6 +695,8 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
         bekannt = {n["dokumentnummer"], *n.get("bekannt", [])}
         meldungen = []
         hinweise = []
+        gilt_schon = None   # heute geltende Fassung, die schon unter `bekannt` steht (#1160)
+        kette: set[str] = set()   # Dokumentnummern der angekündigten Folgefassungen
         ausser_kraft = n.get("ausser_kraft")
         land = n.get("land")
         key = (land, n["gesetzesnummer"])
@@ -712,6 +720,8 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
                 f_ = None  # Nicht den Fassungsverlauf einer möglichen Neubelegung verfolgen.
             else:
                 meldungen.append(f'neue geltende Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
+        elif f_["nor"] != n["dokumentnummer"] and pruef_tag == heute.isoformat():
+            gilt_schon = f_   # steht schon unter `bekannt`: unten prüfen, ob die dokumentnummer nicht die jüngere Fassung ist
         # Angekündigte Fassungen: der Kette der Außerkrafttretensdaten folgen (höchstens fünf Schritte).
         # Das RIS verwendet „9000-01-01“ (oder „9999-12-31“) als Platzhalter für unbefristete Normen.
         for _ in range(5):
@@ -720,6 +730,8 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
             bis = f_["bis"]
             tag = (datetime.date.fromisoformat(bis) + datetime.timedelta(days=1)).isoformat()
             f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag, land, bekannt)
+            if f_ is not None:
+                kette.add(f_["nor"])
             if f_ is None:
                 if bis not in (n.get("befristet"), ausser_kraft):
                     meldungen.append(f"tritt mit Ablauf des {bis} außer Kraft, keine Folgefassung")
@@ -728,6 +740,11 @@ def stand(pfad: str | None, speichern: bool, normen: list[str] | None = None, ge
                     hinweise.append(hinweis)
                     break
                 meldungen.append(f'angekündigte Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
+        if gilt_schon is not None and n["dokumentnummer"] not in kette:
+            # Ist die dokumentnummer eine Folgefassung der heute geltenden (bewusst vorgezogen), bleibt alles still; sonst gilt die
+            # angekündigte Fassung schon, und der Eintrag läge ohne diese Meldung still bei der alten Nummer.
+            meldungen.insert(0, f'angekündigte Fassung {gilt_schon["nor"]} gilt seit {gilt_schon["ab"]}, die dokumentnummer ist noch '
+                                f'{n["dokumentnummer"]}: `ris.py stand --nachziehen` ({gilt_schon["kundmachung"]})')
         status = "OFFEN" if meldungen else "INFO " if hinweise else "ok   "
         print(f"  {status} {name} ({n['dokumentnummer']})")
         neubelegungen += len(hinweise)
@@ -1085,11 +1102,33 @@ def main(argv: list[str]) -> int:
         p.add_argument("--hash-pruefen", action="store_true",
                        help="Gesamtfassungen neu holen und Normen melden, deren Text nicht mehr zum gespeicherten Hash passt "
                             "(GEÄNDERT; nur von Hand, nie im Gate)")
-        p.add_argument("--gesetz", metavar="KURZ", help="mit --hash-nachtragen/--hash-pruefen: nur dieses Gesetz (Kurzname aus stand.json)")
-        p.add_argument("--datum", help="mit --hash-…: Fassung vom (JJJJ-MM-TT; Standard: heute)")
-        p.add_argument("--max-abfragen", type=int, default=100, help="mit --hash-…: höchstens so viele RIS-Abfragen (Standard 100)")
-        p.add_argument("--pause", type=float, default=3.0, help="mit --hash-…: Sekunden zwischen zwei Abfragen (Standard 3)")
+        p.add_argument("--nachziehen", action="store_true",
+                       help="angekündigte Fassungen (bekannt), die am Stichtag gelten, zur dokumentnummer machen; ohne --speichern nur "
+                            "ein Probelauf mit Liste (Issue #1160; Regeln in tools/stand_nachziehen.py)")
+        p.add_argument("--offline", action="store_true", help="mit --nachziehen: nichts abfragen, nur der Zwischenspeicher .ris-cache")
+        p.add_argument("--frisch", action="store_true", help="mit --nachziehen: den Tageszwischenspeicher der Abfragen nicht benutzen")
+        p.add_argument("--gesetz", metavar="KURZ", help="mit --hash-nachtragen/--hash-pruefen/--nachziehen: nur dieses Gesetz (Kurzname aus stand.json)")
+        p.add_argument("--datum", help="mit --hash-…: Fassung vom (JJJJ-MM-TT; Standard: heute); mit --nachziehen: der Stichtag "
+                                       "(streng JJJJ-MM-TT; mit --speichern nur heute)")
+        p.add_argument("--max-abfragen", type=int, default=None, help="mit --hash-…: höchstens so viele RIS-Abfragen (Standard 100; "
+                                                                      "mit --nachziehen 400)")
+        p.add_argument("--pause", type=float, default=None, help="mit --hash-…: Sekunden zwischen zwei Abfragen (Standard 3; "
+                                                                 "mit --nachziehen 1, nie weniger)")
         a = p.parse_args(argv[1:])
+        if a.nachziehen:
+            if a.hash_nachtragen or a.hash_pruefen or a.norm or a.gericht:
+                p.error("--nachziehen kann nicht mit --hash-…, --norm oder --gericht kombiniert werden")
+            import stand_nachziehen
+            stand_nachziehen.nachziehen(a.datei, a.speichern, a.gesetz, a.datum, offline=a.offline, frisch=a.frisch,
+                                            pause=1.0 if a.pause is None else a.pause,
+                                            max_abfragen=400 if a.max_abfragen is None else a.max_abfragen)
+            return 0
+        if a.offline or a.frisch:
+            p.error("--offline und --frisch gehören zu --nachziehen")
+        if a.max_abfragen is None:
+            a.max_abfragen = 100
+        if a.pause is None:
+            a.pause = 3.0
         if a.speichern and (a.norm or a.gericht):
             p.error("--speichern kann nicht mit --norm oder --gericht kombiniert werden")
         if a.hash_nachtragen or a.hash_pruefen:
@@ -1105,7 +1144,7 @@ def main(argv: list[str]) -> int:
                 return 1 if r["fehler"] else 0
             return r
         if a.gesetz or a.datum:
-            p.error("--gesetz und --datum gehören zu --hash-nachtragen oder --hash-pruefen")
+            p.error("--gesetz und --datum gehören zu --hash-nachtragen, --hash-pruefen oder --nachziehen")
         return stand(a.datei, a.speichern, normen=a.norm, gerichte=a.gericht)
 
     if argv[:1] == ["judikatur"]:

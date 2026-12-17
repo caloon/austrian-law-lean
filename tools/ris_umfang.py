@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zählt die geltenden RIS-Dokumente je Gesetz (Bundesrecht und Landesrecht) für die Karte „Wie weit ist das Projekt“.
+"""Zählt die geltenden Bestimmungen (RIS-Dokumente) je Gesetz (Bundesrecht und Landesrecht) für die Karte „Wie weit ist das Projekt“.
 
     python3 tools/ris_umfang.py zaehlen [--datum JJJJ-MM-TT] [--cache VERZ] [--threads 3]
     python3 tools/ris_umfang.py aggregieren [--cache VERZ] [--aus site/umfang.json]

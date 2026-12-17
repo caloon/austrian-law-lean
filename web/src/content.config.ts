@@ -14,7 +14,7 @@ const seiten = defineCollection({
     titel: z.string().min(1),
     aktuell: z.string(),   // die Hauptseite im Menü
     bereich: z.string(),   // ihr Name im Menü (für die Suche)
-    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle', 'gesetze-sachgebiet', 'steuern', 'grundrechte']),
+    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-sachgebiet', 'steuern', 'grundrechte']),
     body: z.string().optional(),
     // Text mit Einschüben: HTML-Teile, dazwischen Tabellen, Karten und Blöcke aus Daten (`einschub_teile` in site/build.py)
     teile: z.array(z.union([
@@ -27,9 +27,9 @@ const seiten = defineCollection({
       z.object({ karten: z.object({ klasse: z.string().optional(),
                                     eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
       // gesetze.html: die ersten `top` Zeilen der Liste aller Gesetze
-      z.object({ gesetzeUebersicht: z.object({ top: z.number().int().positive() }) }),
+      z.object({ gesetzeUebersicht: z.object({}) }),
       // karte.html: die Umfangskarte, ihre Daten als eigene Datei der Seite (nachgeladen)
-      z.object({ umfangKarte: z.object({ daten: z.string(), rangliste: z.string() }) }),
+      z.object({ umfangKarte: z.object({ daten: z.string() }) }),
       // steuern.html: Zählung der Liste
       z.object({ steuernKennzahl: z.object({ alle: z.number().int(), abgeschafft: z.number().int(), land: z.number().int(),
                                              bund: z.number().int(), modelliert: z.number().int() }) }),
@@ -73,7 +73,7 @@ const gesetze = defineCollection({
   }),
 });
 
-// gesetze/alle.html: Übersicht der Sachgebiete (RIS-Index) und Gruppen kleiner Gesetze; `zeilen` liefert Top-40 für gesetze.html.
+// Einstieg auf gesetze.html (früher gesetze/alle.html): Übersicht der Sachgebiete (RIS-Index) und Gruppen kleiner Gesetze.
 const gesetzZeile = z.object({
   kurz: z.string(), titel: z.string(), kreis: z.string(), href: z.string(), ris: z.boolean(), risHref: z.url(),
   index: z.string(), ...anteil,
@@ -82,15 +82,20 @@ const gesetzeAlle = defineCollection({
   loader: file('.daten/gesetze-alle.json', { parser: (text) => [{ id: 'alle', ...JSON.parse(text) }] }),
   schema: z.object({
     ausserhalb: z.number().int().nonnegative(),
+    anzahl: z.number().int().positive(),   // Zahl der Gesetze in den Sachgebieten
     // Gruppen kleiner Gesetze (tools/gesetzesgruppen.py, `uebersicht`): je Gruppe eine Zeile mit Link auf ihre Seite
+    // `formal`: Schema und Instanzen in Lean (tools/gruppen_formal.py); `modell_*`: Einträge mit Dokumenten im Modell (stand/ oder Instanzen),
+    // `zusatz_*`: davon die, die nicht einzeln in der Liste aller Gesetze stehen (kommen zu deren Summen dazu)
     gruppen: z.array(z.object({ id: z.string(), name: z.string(), href: z.string(), n: z.number().int().positive(),
-                                einheit: z.string(), dokumente: z.number().int().positive() })),
+                                einheit: z.string(), dokumente: z.number().int().positive(), formal: z.boolean(),
+                                modell_n: z.number().int().nonnegative(), modell_x: z.number().int().nonnegative(),
+                                modell_dokumente: z.number().int().nonnegative(), zusatz_n: z.number().int().nonnegative(),
+                                zusatz_x: z.number().int().nonnegative(), zusatz_dokumente: z.number().int().nonnegative() })),
     systematik: z.object({ quelle: z.string().url(), abgerufen: z.string() }),   // Herkunft der Bezeichnungen: Index des Bundesrechts im RIS
     sachgebiete: z.array(z.object({
       id: z.string(), pfad: z.string().regex(/^gesetze\/sachgebiet\/[a-z0-9-]+\.html$/),
       code: z.string(), name: z.string(), anzahl: z.number().int().positive(), ...anteil,
     })),
-    zeilen: z.array(gesetzZeile),
   }),
 });
 
@@ -173,8 +178,12 @@ const grundrechte = defineCollection({
 
 // Seiten gesetze/gruppen/<id>.html (tools/gesetzesgruppen.py, Regeln in site/gesetzesgruppen.json): gleichartige kleine Gesetze
 // und Verordnungen je Gruppe in einer Tabelle, bei räumlichem Bezug mit Karte (Geodaten: site/gruppen-geo.json, Statistik Austria).
+// Ein Ort aus dem Titel. `art`: wie er zugeordnet wurde (heutige Gemeinde, im Titel anders geschriebene Gemeinde, umbenannte oder
+// früher eigene Gemeinde, Kurzform, Ortschaft); `hinweis` begründet jede Zuordnung, die keine heutige Gemeinde mit diesem Namen ist.
 const ortZ = z.object({ name: z.string().nullable(), gemeinde: z.string().nullable(), land: z.string().nullable(),
-                        x: z.number().nullable(), y: z.number().nullable() });
+                        x: z.number().nullable(), y: z.number().nullable(),
+                        art: z.enum(['gemeinde', 'schreibung', 'umbenannt', 'frueher', 'kurzform', 'ortschaft']).nullable(),
+                        hinweis: z.string().nullable(), seite: z.string().nullable() });  // `seite`: Unterseite unter „Abweichungen im RIS“
 const grafikZeilen = z.array(z.number().int().nonnegative());
 const grafikOhne = z.array(z.object({ zeile: z.number().int().nonnegative(), grund: z.string() }));
 const grafik = z.object({
@@ -199,13 +208,16 @@ const gruppen = defineCollection({
     stand: z.string(),  // Stand von site/umfang.json (Zahl der Dokumente im RIS)
     einheit: z.tuple([z.string(), z.string()]), beschreibung: z.string(), regel: z.string(),
     n: z.number().int().positive(), dokumente: z.number().int().positive(), im_modell: z.number().int().nonnegative(),
+    dokumente_modell: z.number().int().nonnegative(),  // Dokumente im Modell, gezählt wie auf der Umfangskarte (stand/ und Instanzen)
+    formal: z.boolean(), datei: z.string().nullable(),  // formal erfasst (Schema und Instanzen in Lean): die Datei mit den Instanzen
     kreise: z.array(z.string()), rechtsgrundlagen: z.array(z.object({ titel: z.string(), href: z.url() })),
     art: z.enum(['notare', 'gemeinden', 'strassen']).nullable(),
     spalte_art: z.string().nullable(),  // Kopf der Spalte „art“ in der Tabelle (z. B. „Art“, „Straße“)
     grafik: grafik.nullable(),  // Raster, Leiste oder Balken aus den Titeln (tools/gesetzesgruppen.py, `grafik`)
     zeilen: z.array(z.object({
       titel: z.string(), href: z.url(), kreis: z.string(), typ: z.string(), nr: z.string(), dokumente: z.number().int().positive(),
-      gekuerzt: z.boolean(), modell: z.boolean(), art: z.string().nullable(), orte: z.array(ortZ),
+      gekuerzt: z.boolean(), modell: z.boolean(), x: z.number().int().nonnegative(), gruppe: z.boolean(),
+      art: z.string().nullable(), orte: z.array(ortZ),
     })).min(1),
     nicht_zugeordnet: z.array(z.object({ zeile: z.number().int().nonnegative(), ort: z.string().nullable(), grund: z.string() })),
     karte: z.object({
@@ -213,7 +225,8 @@ const gruppen = defineCollection({
       laender: z.array(z.object({ name: z.string(), d: z.string(), mitte: z.tuple([z.number(), z.number()]),
                                   n: z.number().int(), stufe: z.number().int(), zeilen: z.array(z.number().int()) })),
       orte: z.array(z.object({ name: z.string(), land: z.string(), x: z.number(), y: z.number(), n: z.number().int(),
-                               zeilen: z.array(z.number().int()) })),
+                               ort: z.boolean(),  // true: früher eigene Gemeinde oder Ortschaft, keine heutige Gemeinde (hohler Punkt)
+                               gemeinde: z.string().nullable(), zeilen: z.array(z.number().int()) })),
       quelle: z.string(), lizenz: z.string(), lizenz_url: z.url(), meta_url: z.url(),
     }).nullable(),
   }),

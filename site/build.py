@@ -35,7 +35,8 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Modul und Kurzfassung),
 * `<!-- RIS_ABWEICHUNGEN -->`: Stellen, an denen der Text im RIS vom authentischen Bundesgesetzblatt abweicht (je Fund eine
   Unterseite unter `ris-abweichungen/`; Quelle je Fund `site/ris-abweichungen/<name>.md` mit Kopf aus Titel, Fundstelle, Art,
-  RIS, Modul und Kurzfassung),
+  RIS, Modul und Kurzfassung; `modul` ist eine Lean-Datei oder bei Gruppen ohne Lean-Modul das Werkzeug `tools/gesetzesgruppen.py`,
+  Thema dann „Kleine Vorschriften“),
 * `<!-- AUSPROBIEREN_BEISPIELE -->`: die Tabelle der Prüfungsseiten unter „Ausprobieren“ (je Seite `ausprobieren/<name>.html`:
   Liste in `site/pruefungen.json`, Gerüst `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`; die Eingabe liest
   der Bau aus der Lean-Datei, die Ausgabe aus dem Verzeichnis von `--ausprobieren`, erzeugt von `tools/pruefungen_ausgaben.sh`),
@@ -134,13 +135,6 @@ def gruppen_untermenue() -> list[tuple]:
 
 
 MENUE = [
-    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
-        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
-        ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
-        ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
-        ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
-        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
-    ]),
     ("Gesetze", "Was erfasst ist und was noch fehlt.", [
         ("inhalt.html", "Nach Themen", "Alle Gesetze, Bestimmungen und wichtigsten Sätze, nach Lebensbereichen."),
         ("gesetze.html", "Nach Paragraphen", "ABGB, StGB, AVG und andere, Paragraph für Paragraph."),
@@ -150,6 +144,13 @@ MENUE = [
         ("gesetze/gruppen.html", "Kleine Vorschriften", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
          gruppen_untermenue()),
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
+    ]),
+    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
+        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
+        ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
+        ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
+        ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
+        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
     ]),
     ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
@@ -291,7 +292,7 @@ def spannungen() -> list[dict]:
 # --- Themen: eine Zuordnung für alle Seiten (Inhalt, Befunde, Spannungen, Fragen, Fälle, Prüfungen) ------
 
 # Die Gruppen 1 bis 7 sind die von Fällen und Fragen (`FALL_GRUPPEN`), 8 sammelt, was keinem Thema gehört.
-THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
+THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
@@ -313,6 +314,7 @@ THEMA_GESETZ = {
     7: "BVG EMRK StGG DSG DSGVO NRWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
+    9: "Gruppen",  # die Module der kleinen Vorschriften (AustrianLawLean/Gruppen/)
 }
 THEMA_DATEI = {
     "ABGB/Adoption": 1, "ABGB/AdoptionEnde": 1, "ABGB/AdoptionWirkung": 1, "ABGB/Erbantritt": 1,
@@ -325,6 +327,7 @@ THEMA_DATEI = {
     "Rundfunkabgabe": 7,
     "FLAG/BeitragLandwirtschaft": 5, "GSpG/Gluecksspielabgabe": 5, "GSpG/Abgabenschuld": 5, "GSpG/Konzessionsabgabe": 5, "GSpG/Spielbankabgabe": 5,
     "GSpG/Landesabgaben": 5,
+    "tools/gesetzesgruppen": 9,  # das Werkzeug der kleinen Vorschriften (`RIS_ABWEICHUNG_WERKZEUGE`)
 }
 # Prüfungen nach dem geprüften Dokument (alle liegen in Pruefungen/, das Verzeichnis sagt also nichts).
 PRUEFUNG_THEMA = {"Vereinsstatuten": 5, "Mietvertrag": 3, "OnlineShopAGB": 4, "Arbeitsvertrag": 2,
@@ -444,12 +447,22 @@ def fehler_seiten() -> list[dict]:
 
 RIS_ABWEICHUNG_ORDNER = ROOT / "site" / "ris-abweichungen"
 RIS_ABWEICHUNG_FELDER = ("titel", "fundstelle", "art", "ris", "modul", "kurz")
+# Werkzeuge, auf die `modul` statt einer Lean-Datei zeigen darf: Gruppen ohne Lean-Modul (etwa der Straßenverlauf) liest dieses Werkzeug.
+RIS_ABWEICHUNG_WERKZEUGE = ("tools/gesetzesgruppen.py",)
+
+
+def ris_abweichung_modul_gueltig(modul: str) -> bool:
+    """`modul` ist eine vorhandene Lean-Datei unter `AustrianLawLean/` oder eines der Werkzeuge aus `RIS_ABWEICHUNG_WERKZEUGE`."""
+    if modul in RIS_ABWEICHUNG_WERKZEUGE:
+        return (ROOT / modul).is_file()
+    return modul.startswith("AustrianLawLean/") and modul.endswith(".lean") and (ROOT / modul).is_file()
 
 
 def ris_abweichungen_laden() -> list[dict]:
     """Liest `site/ris-abweichungen/*.md`: Kopf zwischen zwei Zeilen `---` mit `titel`, `fundstelle` (BGBl-Fundstelle der
     authentischen Kundmachung), `art`, `ris` (Dokumentnummer oder Gesetzesnummer im RIS), `modul` (Lean-Datei, die den Fund
-    trägt) und `kurz`; danach der Text der Seite. Anders als `site/fehler/` ist hier der authentische Text richtig, nur der
+    trägt, oder bei Gruppen ohne Lean-Modul das Werkzeug, das sie liest: `RIS_ABWEICHUNG_WERKZEUGE`) und `kurz`; danach der Text
+    der Seite. Anders als `site/fehler/` ist hier der authentische Text richtig, nur der
     RIS-Text weicht ab."""
     funde = []
     for datei in sorted(RIS_ABWEICHUNG_ORDNER.glob("*.md")):
@@ -463,9 +476,10 @@ def ris_abweichungen_laden() -> list[dict]:
                 schluessel, _, wert = zeile.partition(":")
                 kopf[schluessel.strip()] = wert.strip()
         fehlt = [f for f in RIS_ABWEICHUNG_FELDER if not kopf.get(f)]
-        if fehlt or not (ROOT / kopf["modul"]).is_file():
+        if fehlt or not ris_abweichung_modul_gueltig(kopf["modul"]):
             raise SystemExit(f"{datei.relative_to(ROOT)}: Kopf unvollständig oder Modul nicht gefunden "
-                             f"(fehlt: {', '.join(fehlt) or kopf['modul']})")
+                             f"(fehlt: {', '.join(fehlt) or kopf['modul']}; erlaubt sind Lean-Dateien unter AustrianLawLean/ "
+                             f"und {', '.join(RIS_ABWEICHUNG_WERKZEUGE)})")
         funde.append({**kopf, "name": datei.stem, "text": m.group(2).strip()})
     return funde
 
@@ -480,7 +494,7 @@ def ris_abweichung_seiten() -> list[dict]:
               "es mit dem Text im RIS.*\n\n"
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
               f"* **Im RIS:** {f['ris']}\n"
-              f"* **Modul:** [{f['modul']}]({f['modul']})\n\n"
+              f"* **{'Modul' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})\n\n"
               f"{f['text']}\n\n" + zurueck)
         eintraege.append({"sort_key": (modul_thema(f["modul"]), 0, f["fundstelle"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"ris-abweichungen/{f['name']}.html", "md": md,
@@ -2278,7 +2292,7 @@ def grundrechte_daten(liste: list[dict]) -> list[dict]:
 def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
     (`tools/ris_umfang.py`) und `stand.json`, Daten der Karte aus `tools/umfang_karte.py`: ein Einschub für
-    `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen), danach die Rangliste."""
+    `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen)."""
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
@@ -2290,7 +2304,7 @@ def umfang_karte_block() -> str:
     seiten = {g["gesetzesnummer"]: f"gesetze/{gesetze_seite.gesetz_seitenname(g['kurz'])}.html" for g in liste
               if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
     DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
-    return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}})
+    return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
 
 
@@ -2618,7 +2632,7 @@ def main() -> None:
         if "<!-- DOT:" in text or "<!-- LEAN:" in text or "<!-- SVG:" in text or "<!-- ZPO_OHNE_VERWEIS" in text:
             text = dot_platzhalter(text)
         platzhalter = {
-            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}),
+            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {}}),
             "STEUERN_KENNZAHL": lambda: steuern_kennzahl(steuer_zeilen),
             "STEUERN_UEBERSICHT": lambda: steuern_uebersicht(steuer_zeilen),
             "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
@@ -2704,9 +2718,7 @@ def main() -> None:
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:
-        if e["rel_url"] == "gesetze/alle.html":
-            art = "gesetze-alle"
-        elif e["rel_url"].startswith("gesetze/sachgebiet/"):
+        if e["rel_url"].startswith("gesetze/sachgebiet/"):
             art = "gesetze-sachgebiet"
         else:
             art = f"gesetz-{e['tiefe']}"

@@ -3,7 +3,9 @@
 // Angaben am Kopf: `data-art="zahl"` (nach `data-wert` der Zellen, zuerst absteigend), `data-filter` = text | wahl | zahl,
 // `data-einheit` (für die Zahlenfelder). `aria-sort` aus dem Bau sagt, wonach die Tabelle schon geordnet ist. An einer Zelle
 // ersetzt `data-wahl` den Text für Auswahlfilter und Ordnung. Zwischenzeilen `tr.gruppe` (Gliederung, `data-tiefe`) bleiben
-// nur in der Reihenfolge aus dem Bau stehen; der dritte Klick auf einen Kopf stellt sie wieder her.
+// nur in der Reihenfolge aus dem Bau stehen; der dritte Klick auf einen Kopf stellt sie wieder her. Zusatzzeilen `tr.zusatz`
+// (eine Zelle über die ganze Breite, z. B. ein langer Text zur Zeile darüber) gehören zur Zeile davor: sie wandern beim Ordnen mit
+// und verschwinden mit ihr beim Filtern.
 import { esc, flach } from './text';
 
 type Richtung = 'ascending' | 'descending';
@@ -18,7 +20,13 @@ export function einrichten(tabellen: Iterable<HTMLTableElement>): void {
 
 function einrichtenEine(t: HTMLTableElement): void {
   const koepfe = [...t.tHead!.rows[0]!.cells] as Kopf[], body = t.tBodies[0]!, alle = [...body.rows];
-  const zeilen = alle.filter((z) => !z.classList.contains('gruppe'));
+  const zeilen = alle.filter((z) => !z.classList.contains('gruppe') && !z.classList.contains('zusatz'));
+  const zusatz = new Map<HTMLTableRowElement, HTMLTableRowElement[]>();  // Zeile → ihre Zusatzzeilen
+  let eigner: HTMLTableRowElement | undefined;
+  for (const z of alle) {
+    if (!z.classList.contains('zusatz')) eigner = z.classList.contains('gruppe') ? undefined : z;
+    else if (eigner) zusatz.set(eigner, [...(zusatz.get(eigner) ?? []), z]);
+  }
   zeilen.forEach((z, i) => { z.dataset.nr = String(i); });  // ursprüngliche Reihenfolge, bei Gleichstand entscheidet sie
   const nr = (z: HTMLTableRowElement) => +z.dataset.nr!;
   const start = koepfe.findIndex((k) => k.hasAttribute('aria-sort'));
@@ -36,7 +44,10 @@ function einrichtenEine(t: HTMLTableElement): void {
   t.closest('.table-wrap')!.before(stand);
   const anwenden = () => {
     let sichtbar = 0;
-    for (const z of zeilen) { const ja = [...filter.values()].every((f) => f(z)); z.hidden = !ja; sichtbar += +ja; }
+    for (const z of zeilen) {
+      const ja = [...filter.values()].every((f) => f(z)); z.hidden = !ja; sichtbar += +ja;
+      zusatz.get(z)?.forEach((x) => { x.hidden = !ja; });
+    }
     // eine Gliederungszeile steht nur, wenn bis zur nächsten gleich hohen Einheit eine Zeile sichtbar ist
     const tiefe = (z: HTMLTableRowElement) => +(z.dataset.tiefe || 0);
     alle.forEach((g, gi) => {
@@ -44,7 +55,7 @@ function einrichtenEine(t: HTMLTableElement): void {
       let da = false;
       for (let j = gi + 1; j < alle.length && !da; j++) {
         const z = alle[j]!;
-        if (z.classList.contains('gruppe')) { if (tiefe(z) <= tiefe(g)) break; } else da = !z.hidden;
+        if (z.classList.contains('gruppe')) { if (tiefe(z) <= tiefe(g)) break; } else if (!z.classList.contains('zusatz')) da = !z.hidden;
       }
       g.hidden = !gebaut || !da;
     });
@@ -67,7 +78,7 @@ function einrichtenEine(t: HTMLTableElement): void {
         ? (a: HTMLTableRowElement, b: HTMLTableRowElement) => (zahlwert(a, i) || 0) - (zahlwert(b, i) || 0)
         : (a: HTMLTableRowElement, b: HTMLTableRowElement) => ordnung(schluessel(a, i), schluessel(b, i));
       zeilen.sort((a, b) => r * wert(a, b) || nr(a) - nr(b));
-      body.append(...zeilen);
+      body.append(...zeilen.flatMap((z) => [z, ...(zusatz.get(z) ?? [])]));
     }
     koepfe.forEach((k, j) => { if (j === i && richtung) k.setAttribute('aria-sort', richtung); else k.removeAttribute('aria-sort'); });
     anwenden();

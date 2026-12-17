@@ -1,9 +1,10 @@
-// Umfangskarte auf karte.html (aus dem Skript in tools/umfang_karte.py): Treemap aller geltenden RIS-Dokumente je Gesetz mit
+// Umfangskarte auf karte.html (aus dem Skript in tools/umfang_karte.py): Treemap aller geltenden RIS-Bestimmungen je Gesetz mit
 // Hover, Klick-Zoom und Suche. grund.ts lädt dieses Modul, wenn die Karte sichtbar wird; die Daten (`data-daten`, gut 1 MB)
 // kommen erst dann (konzepte/astro-umstieg.md, Abschnitt 3e).
 
-/** Ein Gesetz: Kreis (Bund oder Land), Gesetzesnummer, Titel, Dokumente im RIS, davon im Modell, Kürzel. */
-type Gesetz = [string, string, string, number, number, string];
+/** Ein Gesetz: Kreis (Bund oder Land), Gesetzesnummer, Titel, Bestimmungen im RIS, davon im Modell, Kürzel, davon nur als Instanz einer
+ *  formal erfassten Gruppe im Modell (`stand/` nennt sie nicht; tools/gruppen_erfasst.py). */
+type Gesetz = [string, string, string, number, number, string, number];
 interface Daten { stand: string | null; gesetze: Gesetz[]; d?: Record<string, string> }
 type Kasten = [number, number, number, number];
 
@@ -47,6 +48,9 @@ const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const kurz = (s: string, w: number, f: number) => { const n = Math.floor(w / (f * 0.56)); return n < 4 ? '' : s.length <= n ? s : s.slice(0, n - 1) + '…'; };
 const sum = (l: Gesetz[]) => l.reduce((a, g) => a + g[3], 0);
 const cov = (l: Gesetz[]) => l.reduce((a, g) => a + Math.min(g[4], g[3]), 0);
+const davonGruppe = (g: Gesetz) => Math.min(g[6], g[3]);
+/** Alles im Modell zählt nur über eine Gruppe: gestrichelter Rand. */
+const nurGruppe = (g: Gesetz) => g[6] > 0 && g[6] >= g[4];
 const rislink = (g: Gesetz) =>
   'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=' + (g[0] === 'Bund' ? 'Bundesnormen' : LR[g[0]]) + '&Gesetzesnummer=' + g[1];
 
@@ -69,19 +73,20 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
       if (r[2] * r[3] < 0.4) return;
       const c = g[4] > 0, treffer = !!q && (g[2] + ' ' + g[5]).toLowerCase().includes(q);
       const e = el('rect', { x: r[0].toFixed(1), y: r[1].toFixed(1), width: r[2].toFixed(1), height: r[3].toFixed(1),
-        class: (c ? 'zm' : 'zk') + (treffer ? ' zs' : ''), fill: c ? farbe(Math.min(g[4], g[3]) / g[3]) : 'var(--zelle)' });
+        class: (c ? 'zm' : 'zk') + (c && nurGruppe(g) ? ' zq' : '') + (treffer ? ' zs' : ''), fill: c ? farbe(Math.min(g[4], g[3]) / g[3]) : 'var(--zelle)' });
       e.addEventListener('mousemove', (ev) => {
         const m = ev as MouseEvent;
         tip.style.display = 'block'; tip.style.left = Math.min(m.clientX + 14, innerWidth - 420) + 'px'; tip.style.top = (m.clientY + 14) + 'px';
-        tip.textContent = (g[5] || g[2] || g[1]) + ' — ' + g[2] + ' · ' + fmt(g[3]) + ' Dokumente'
-          + (c ? ' · ' + g[4] + ' im Modell (' + Math.round(100 * Math.min(g[4], g[3]) / g[3]) + ' %)' : '');
+        tip.textContent = (g[5] || g[2] || g[1]) + ' — ' + g[2] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' Bestimmung' : ' Bestimmungen')
+          + (c ? ' · ' + g[4] + ' im Modell (' + Math.round(100 * Math.min(g[4], g[3]) / g[3]) + ' %)'
+            + (g[6] > 0 ? nurGruppe(g) ? ', als Gruppe erfasst' : ', davon ' + davonGruppe(g) + ' als Gruppe erfasst' : '') : '');
       });
       e.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       e.addEventListener('click', (ev) => {
         ev.stopPropagation(); info.innerHTML = ''; info.appendChild(document.createElement('b')).textContent = g[2] || g[1];
         info.appendChild(document.createElement('br'));
-        info.appendChild(document.createTextNode(g[0] + ' · Gesetzesnummer ' + g[1] + ' · ' + fmt(g[3]) + ' geltende Dokumente im RIS · im Modell: '
-          + (c ? g[4] + ' (' + (g[5] || '') + ')' : 'nichts') + ' · '));
+        info.appendChild(document.createTextNode(g[0] + ' · Gesetzesnummer ' + g[1] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' geltende Bestimmung' : ' geltende Bestimmungen') + ' im RIS · im Modell: '
+          + (c ? g[4] + (g[5] ? ' (' + g[5] + ')' : '') + (g[6] > 0 ? nurGruppe(g) ? ', als Instanz einer erfassten Gruppe' : ', davon ' + davonGruppe(g) + ' als Instanz einer erfassten Gruppe' : '') : 'nichts') + ' · '));
         const a = document.createElement('a'); a.href = rislink(g); a.textContent = 'Gesetz im RIS'; a.target = '_blank'; a.rel = 'noopener';
         info.appendChild(a);
         const s = D.d?.[g[1]];
@@ -100,14 +105,14 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
       }
     });
     svg.appendChild(el('rect', { class: 'zg', x, y, width: w, height: h }));
-    if (top) svg.appendChild(el('text', { x: x + 4, y: y + 11.5, 'font-size': 12, 'font-weight': 700 }, kn + ' · ' + fmt(sum(l)) + ' Dokumente'));
+    if (top) svg.appendChild(el('text', { x: x + 4, y: y + 11.5, 'font-size': 12, 'font-weight': 700 }, kn + ' · ' + fmt(sum(l)) + ' Bestimmungen'));
   }
   function neu() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     q = such.value.trim().toLowerCase(); tip.style.display = 'none';
     if (fokus) {
       zeichneKreis(fokus, 6, 6, W - 12, H - 12, true); zur.hidden = false;
-      pfad.textContent = fokus + ' · ' + fmt(sum(kreise[fokus]!)) + ' Dokumente, ' + cov(kreise[fokus]!) + ' im Modell';
+      pfad.textContent = fokus + ' · ' + fmt(sum(kreise[fokus]!)) + ' Bestimmungen, ' + cov(kreise[fokus]!) + ' im Modell';
     } else {
       zur.hidden = true; pfad.textContent = 'Gesamtbild';
       const z = squarify(reihe.map((k) => sum(kreise[k]!)), 6, 6, W - 12, H - 12);
@@ -123,7 +128,9 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
   }
   zur.addEventListener('click', () => { fokus = null; neu(); }); such.addEventListener('input', neu);
   const tot = sum(G), cv = cov(G), mg = G.filter((g) => g[4] > 0).length;
-  info.insertAdjacentHTML('afterend', '<p><b>Im Modell: ' + fmt(cv) + ' von ' + fmt(tot) + ' Dokumenten (' + (100 * cv / tot).toFixed(2).replace('.', ',')
-    + ' %) in ' + mg + ' von ' + fmt(G.length) + ' Gesetzen.</b> Stand RIS ' + D.stand + '. Umfang, nicht Qualität.</p>');
+  const gv = G.reduce((a, g) => a + davonGruppe(g), 0), gn = G.filter((g) => g[6] > 0).length;
+  info.insertAdjacentHTML('afterend', '<p><b>Im Modell: ' + fmt(cv) + ' von ' + fmt(tot) + ' Bestimmungen (' + (100 * cv / tot).toFixed(2).replace('.', ',')
+    + ' %) in ' + mg + ' von ' + fmt(G.length) + ' Gesetzen</b> (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn)
+    + ' Vorschriften formal erfasster Gruppen). Stand RIS ' + D.stand + '. Umfang, nicht Qualität.</p>');
   neu();
 }
