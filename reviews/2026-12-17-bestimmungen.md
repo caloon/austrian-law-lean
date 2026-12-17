@@ -37,3 +37,7 @@ Webseite **Bestimmungen**, nicht mehr „Dokumente“ („9 528 von 269 513 Best
 ## Review und Nachbesserung (17. 12. 2026)
 
 Review: mergen. Behoben: Einzahl „1 Bestimmung“ im Tooltip und in der Infozeile der Karte (`umfangkarte.ts`) und im Bild („1 von 1 Bestimmung im Modell“); „auch wenn beide sie nennen“ (feminin) in `site/karte.md` und `tools/umfang_karte.py`.
+
+## Gate (17. 12. 2026)
+
+Grün: alle 19 Prüfungen 0 (Negativkontrollen gelaufen, weil `tools/` geändert).
