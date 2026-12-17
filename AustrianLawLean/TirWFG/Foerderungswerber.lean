@@ -66,7 +66,8 @@ Baurecht von 50 Jahren nach § 17 Abs 1 im Einzelfall anders gesehen werden, ist
   Mietwohnbau natürlicher Personen ist das eine Lesart (Z 4 ‚förderbare Vorhaben im Sinn des dritten Abschnittes‘ wurde nicht
   geprüft). Die Gleichstellung ist als Tatsache eingegeben, nicht aus § 17a ausgerechnet.
 * **Die Begünstigung gilt nur für natürliche Personen** (`sonstiger_beguenstigung_unerheblich`): § 18 Abs 1 verlangt sie für
-  ‚natürliche Personen‘; für sonstige Werber ist sie unerheblich und das Ergebnis hängt nicht an der Wertung.
+  ‚natürliche Personen‘; für sonstige Werber ist sie unerheblich und das Ergebnis hängt nicht an der Wertung. Ohne feststehenden
+  Ausschluss ist es für sie `offen`, weil das Modell die Zuordnung der Vorhaben nach § 17 Abs 2 lit b bis h nicht kennt.
 * **Begünstigung ist eine Richtlinienfrage** (`beguenstigung_offen_bleibt`): Die Einkommensgrenze steht nicht im Gesetz, sondern in
   den Richtlinien nach § 35. Das Modell fragt sie als Wertung ab. Ist sie `offen`, bleibt das Ergebnis `offen`, auch wenn alle
   anderen Voraussetzungen erfüllt sind.
@@ -179,14 +180,17 @@ def feststehendAusgeschlossen (f : Fall) : Bool :=
 /-- Ergebnis für die Förderung nach den hier modellierten Voraussetzungen. Feststehende Ausschlüsse ergeben `nein`, bevor die
     Begünstigung (eine Richtlinienfrage) zählt (`feststehend schlägt offen`). Erfüllt der Fall alle modellierten Voraussetzungen
     und ist die Begünstigung `ja`, ist das Ergebnis `ja`. Die übrigen Voraussetzungen des § 6 und die Richtlinien sind nicht
-    geprüft, ein `ja` heißt also nur, dass die hier modellierten Mindestvoraussetzungen erfüllt sind. Die Begünstigung nach § 18 Abs 1
-    gilt nur für natürliche Personen; bei sonstigen Werbern ist sie unerheblich. Nur für den Förderungskredit (§ 17 Abs 2), nicht für
-    Beihilfen und Zuschüsse. -/
+    geprüft, ein `ja` heißt also nur, dass die hier modellierten Mindestvoraussetzungen erfüllt sind. **Annahmen:** Volljährigkeit und
+    Entscheidungsfähigkeit (§ 17 Abs 2 lit a, Abs 6) und die Verpflichtung zur Aufgabe der bisherigen Wohnung (§ 18 Abs 3) gelten als
+    gegeben. Die Begünstigung nach § 18 Abs 1 gilt nur für natürliche Personen; bei sonstigen Werbern ist sie unerheblich. Für sonstige
+    Werber ist das Ergebnis ohne feststehenden Ausschluss `offen`, weil § 17 Abs 2 lit b bis h jedem von ihnen nur bestimmte Vorhaben
+    erlaubt und das Modell diese Zuordnung nicht kennt (nicht modelliert heißt nicht `ja`). Nur für den Förderungskredit (§ 17 Abs 2),
+    nicht für Beihilfen und Zuschüsse. -/
 def ergebnis (f : Fall) : Wertung :=
   if feststehendAusgeschlossen f then .nein
   else
     match f.werber with
-    | .sonstiger => .ja
+    | .sonstiger => .offen
     | .natuerlichePerson =>
       match f.beguenstigt with
       | .ja => .ja
@@ -281,10 +285,11 @@ theorem ohne_staatsbuerger_nein (f : Fall) (h1 : f.werber = .natuerlichePerson)
   unfold ergebnis feststehendAusgeschlossen staatsbuergerFehlt
   simp [h1, h3]
 
-/-- Sanierung ohne Eigenmittel: nicht nötig. Sonstiger Werber mit offener oder verneinter Begünstigung: `ja`. -/
+/-- Sanierung ohne Eigenmittel: nicht nötig. Sonstiger Werber mit offener oder verneinter Begünstigung: `offen` (§ 17 Abs 2 lit b
+    bis h nicht modelliert), nicht `nein`. -/
 theorem sanierung_und_sonstiger :
-    eigenmittelNoetig beispielSanierung = false ∧ ergebnis beispielSonstigerOffen = .ja ∧
-      ergebnis { beispielSonstigerOffen with beguenstigt := .nein } = .ja := by
+    eigenmittelNoetig beispielSanierung = false ∧ ergebnis beispielSonstigerOffen = .offen ∧
+      ergebnis { beispielSonstigerOffen with beguenstigt := .nein } = .offen := by
   decide
 
 /-- § 7 Satz 1 und 2: Das Wohnheim braucht Eigenmittel nur bei Errichtung (Modell), Leasing befreit auch die verdichtete Wohnung. -/
@@ -301,9 +306,10 @@ theorem beguenstigung_offen_bleibt (f : Fall) (hw : f.werber = .natuerlichePerso
   simp [hg, hs, he, h, hw]
 
 /-- § 18 Abs 1: Die Begünstigung gilt nur für natürliche Personen; bei einem sonstigen Werber (Gemeinde, Bauvereinigung) ändert die
-    Wertung das Ergebnis nicht, wenn kein feststehender Ausschluss vorliegt. -/
+    Wertung das Ergebnis nicht, wenn kein feststehender Ausschluss vorliegt: Es bleibt `offen`, weil § 17 Abs 2 lit b bis h nicht
+    modelliert ist. -/
 theorem sonstiger_beguenstigung_unerheblich (f : Fall) (hw : f.werber = .sonstiger) (hf : feststehendAusgeschlossen f = false)
-    (b : Wertung) : ergebnis { f with beguenstigt := b } = .ja := by
+    (b : Wertung) : ergebnis { f with beguenstigt := b } = .offen := by
   unfold ergebnis
   rw [show feststehendAusgeschlossen { f with beguenstigt := b } = false from hf]
   simp [hw]

@@ -243,7 +243,7 @@ Gegen den Normtext (RIS) wurde hier nichts geprüft; K3-11 und K3-17 hängen am 
 
 ## Erledigung
 
-Geprüft gegen Code und die Gesetzestexte (Dateiköpfe, `.ris-cache/LTI40051022.txt`, `/tmp/p1217-18-blind/tmsg-14.txt`); gebaut mit `--wfail`:
+Geprüft gegen Code und die Gesetzestexte (Dateiköpfe, `.ris-cache/LTI40051022.txt`, Text von § 14 MSG Tir aus dem RIS); gebaut mit `--wfail`:
 alle berührten Module und die drei Fragen-Dateien. Geänderte Definitionen (Verhalten): `SbgWFG.fristWertung`/`Fall` (Ermessen als `Wertung`, siehe K3-3) und
 `TirWFG.ergebnis` (Begünstigung nur für natürliche Personen, siehe Rechtsreview 2.3); alle anderen Änderungen sind Prosa, Sätze, Beispiele, Namen.
 

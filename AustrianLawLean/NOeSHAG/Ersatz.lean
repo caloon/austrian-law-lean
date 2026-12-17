@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Niederösterreich: Kostenersatz und Ersatzansprüche Dritter (§§ 31 bis 35 NÖ SAG)
 
@@ -48,7 +50,8 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
   nach § 35 Abs 2 nicht der Verjährung. Lesart: Abs 1 sagt, die Ansprüche ‚können nicht mehr geltend gemacht werden‘ (Präklusion), Abs 2
   nimmt die gesicherten Ansprüche von der ‚Verjährung‘ aus; das Modell setzt beides gleich (`grundbuch ||`).
 * **Geschenke im Fenster (`geschenk_grenze`):** Ein Geschenk binnen eines Jahres vor Beginn, während oder bis zu
-  drei Jahre nach der Hilfe fällt in das Fenster des § 33 Abs 1 (monatsgenau gezählt). Ob daraus eine Ersatzpflicht
+  drei Jahre nach der Hilfe fällt in das Fenster des § 33 Abs 1 (monatsgenau gezählt; die zwei Randmonate sind `offen`,
+  `geschenkfenster_innen_aussen`). Ob daraus eine Ersatzpflicht
   folgt, hängt zusätzlich vom Ausschluss des § 33 Abs 1 Satz 2 (Vermögen nach § 7 Abs 2 Z 4 von der Verwertung
   ausgenommen) und vom Rechtsanspruch nach § 31 Abs 1 ab; beides ist nicht als Satz bewiesen.
 * **Geschenkwert als Obergrenze (`geschenkersatz_le`):** Der Geschenknehmer haftet höchstens bis zum Geschenkwert.
@@ -57,8 +60,8 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
 
 **Annahmen:** Die Fristen werden jahresgenau gezählt; „mehr als drei Jahre verstrichen“ bedeutet, dass die
 Geltendmachung im dritten Jahr nach dem Hilfejahr noch zulässig ist (Lesart, wie im Burgenland). Das Geschenkfenster
-wird monatsgenau gezählt (Lesart; die Randmonate 88 und 146 im Beispiel sind je nach Tag innerhalb oder außerhalb der Jahres- bzw. Dreijahresgrenze,
-das Modell entscheidet sie mit ‚im Fenster‘; eine Tageszählung ist nicht modelliert): Die Monate sind fortlaufende Nummern; das Fenster reicht von zwölf Monaten vor
+wird monatsgenau gezählt (die Randmonate, im Beispiel 88 und 146, sind je nach Tag innerhalb oder außerhalb der Jahres- bzw.
+Dreijahresgrenze; das Modell gibt dort `offen`, eine Tageszählung ist nicht modelliert): Die Monate sind fortlaufende Nummern; das Fenster reicht von zwölf Monaten vor
 dem ersten Monat der Hilfe bis zu 36 Monaten nach dem letzten Monat der Hilfe. Ob ein Vermögen nach § 7 Abs 2 Z 4 von
 der Verwertung ausgenommen war (§ 33 Abs 1 Satz 2), ist eine Tatsache, deren Inhalt nicht modelliert ist.
 
@@ -81,6 +84,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.NOeSHAG.Ersatz
 
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
 /-- § 35 Abs 1: Dreijahresfrist für Ersatzansprüche nach dem 6. Abschnitt. Jahresgenau: `jahrHilfe` ist das
     Jahr der Hilfe, `jahrGeltend` das Jahr der Geltendmachung. Lesart: Im dritten Jahr nach dem Hilfejahr ist
     die Geltendmachung noch rechtzeitig. -/
@@ -93,11 +98,16 @@ def dreijahresfristOffen (jahrHilfe jahrGeltend : Nat) : Bool :=
 def nochGeltendZuMachen (grundbuch : Bool) (jahrHilfe jahrGeltend : Nat) : Bool :=
   grundbuch || dreijahresfristOffen jahrHilfe jahrGeltend
 
-/-- § 33 Abs 1: Das Geschenk fällt in das Fenster, wenn sein Monat nicht früher als zwölf Monate vor dem ersten Monat
-    der Hilfe (`beginn`) und zugleich nicht später als 36 Monate nach dem letzten Monat der Hilfe (`ende`) liegt.
-    Monate sind fortlaufende Nummern; Lesart: monatsgenau. -/
-def geschenkfristOffen (beginn ende monat : Nat) : Bool :=
-  decide (beginn ≤ monat + 12 ∧ monat ≤ ende + 36)
+/-- § 33 Abs 1: Fällt das Geschenk in das Fenster „innerhalb des letzten Jahres vor Beginn der Hilfeleistung, während oder drei
+    Jahre nach der Hilfeleistung“? Monate sind fortlaufende Nummern: `beginn` ist der erste, `ende` der letzte Monat der Hilfe,
+    `monat` der Monat des Geschenks. `ja`, wenn der Monat sicher im Fenster liegt (mehr als zwölf Monate nach dem Monat zwölf Monate
+    vor dem Beginn und vor dem Monat 36 Monate nach dem Ende); `nein`, wenn er sicher außerhalb liegt. Die zwei Randmonate (genau
+    zwölf Monate vor dem ersten Monat der Hilfe, genau 36 Monate nach dem letzten) liegen je nach Tag innerhalb oder außerhalb; die
+    Monatszählung entscheidet sie nicht, das Ergebnis ist dort `offen`. -/
+def imGeschenkfenster (beginn ende monat : Nat) : Wertung :=
+  if monat + 12 < beginn ∨ ende + 36 < monat then .nein
+  else if monat + 12 = beginn ∨ monat = ende + 36 then .offen
+  else .ja
 
 /-- § 33 Abs 2: Die Ersatzpflicht des Geschenknehmers ist mit dem Geschenkwert begrenzt. -/
 def geschenkersatz (geschenkwert kosten : Nat) : Nat :=
@@ -132,12 +142,28 @@ example : nochGeltendZuMachen true 2010 2030 = true := by decide
     Hilfe von Monat 100 bis 110. Monat 88 (zwölf Monate vor dem Beginn) liegt noch im Fenster, Monat 87 nicht;
     Monat 146 (36 Monate nach dem Ende) liegt noch im Fenster, Monat 147 nicht. -/
 theorem geschenk_grenze :
-    geschenkfristOffen 100 110 88 = true ∧ geschenkfristOffen 100 110 87 = false ∧
-    geschenkfristOffen 100 110 146 = true ∧ geschenkfristOffen 100 110 147 = false := by
+    imGeschenkfenster 100 110 89 = .ja ∧ imGeschenkfenster 100 110 88 = .offen ∧ imGeschenkfenster 100 110 87 = .nein ∧
+    imGeschenkfenster 100 110 145 = .ja ∧ imGeschenkfenster 100 110 146 = .offen ∧ imGeschenkfenster 100 110 147 = .nein := by
   decide
 
 /-- Beispiel: Ein Geschenk im Monat der Hilfe selbst (während der Hilfe) ist im Fenster. -/
-example : geschenkfristOffen 100 110 105 = true := by decide
+example : imGeschenkfenster 100 110 105 = .ja := by decide
+
+/-- Außerhalb der zwei Randmonate entscheidet die Monatszählung: Liegt das Geschenk mehr als zwölf Monate vor dem ersten Monat der
+    Hilfe oder mehr als 36 Monate nach dem letzten, ist es außerhalb; dazwischen (ohne die Randmonate) ist es im Fenster. Für alle
+    Monate, nicht nur für Beispiele. -/
+theorem geschenkfenster_innen_aussen (beginn ende monat : Nat) :
+    (monat + 12 < beginn ∨ ende + 36 < monat → imGeschenkfenster beginn ende monat = .nein) ∧
+    (beginn < monat + 12 → monat < ende + 36 → imGeschenkfenster beginn ende monat = .ja) := by
+  constructor
+  · intro h
+    unfold imGeschenkfenster
+    simp [h]
+  · intro h1 h2
+    unfold imGeschenkfenster
+    have hn : ¬ (monat + 12 < beginn ∨ ende + 36 < monat) := by omega
+    have ho : ¬ (monat + 12 = beginn ∨ monat = ende + 36) := by omega
+    simp [hn, ho]
 
 /-- Beispiel: Geschenkwert 6 000 €, Kosten 4 000 €: der Geschenknehmer haftet bis zu den Kosten, 4 000 €. -/
 example : geschenkersatz 600000 400000 = 400000 := by decide

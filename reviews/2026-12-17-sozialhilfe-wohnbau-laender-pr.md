@@ -7,7 +7,7 @@ Prüfgegenstand: `BgldSHG/Ersatz`, `NOeSHAG/Ersatz`, `SbgSHG/Ersatz`, `TMSG/Ansp
 `VbgWBFG/Foerderungswerber`, `SbgWFG/Foerderungswerber` und die Dateien `Fragen/SozialhilfeLaender`, `Fragen/SozialhilfeLaender3`,
 `Fragen/WohnbaufoerderungVier` (alle unter `AustrianLawLean/`).
 
-Quellen: die Gesetzestexte aus `/tmp/p1217-18-blind/*.txt` (RIS, Fassung 14./15. 12. 2026) und die Dateiköpfe. Kein Netz, kein Build, kein RIS-Abruf. Die
+Quellen: die Gesetzestexte (RIS, Fassung 14./15. 12. 2026, als Textdateien) und die Dateiköpfe. Kein Netz, kein Build, kein RIS-Abruf. Die
 Aussagen zu Rechtssätzen (VwGH Ra 2017/01/0013) konnte ich nicht gegen einen Zwischenspeicher prüfen, er enthält den Text nicht.
 
 Verfahrenshinweis: Ich habe die früheren Reviews zu diesen Gesetzen nicht gelesen. Bei einem Suchlauf nach der ECLI von Ra 2017/01/0013 im Repository
@@ -296,3 +296,32 @@ Gebaut mit `--wfail` (alle berührten Module und Fragen). Verhalten geändert: `
 | 3.13 | ja | Lesart zur Reichweite der Frist im Befund; ungenutzte Hypothese entfernt; Richtung bei Kinder/Eltern als Lesart genannt. |
 | 3.14 | ja | Annahmen in allen vier Antworten ergänzt (Erstmieter, Grundstücksbedarf, Eigenheim in verdichteter Bauweise, drei Leistungsberechtigte). |
 | Klasse 4 | teilweise | Behoben: 4.1, 4.2, 4.4 (Allsatz `wohnbedarf_hoechstens_viertel`), 4.5 (`ja` heißt zulässig), 4.7 (Beispielname), 4.9 (insoweit). Offen: 4.3, 4.6, 4.8, 4.10 und die restlichen Beispiele (reine Abdeckung, keine Fehler). |
+
+## Nachtrag: Endprüfung (17. 12. 2026)
+
+Eine weitere Prüfung (Claude, ohne Gemini) hat die Entscheidungsfunktionen aller zehn Module gegen die RIS-Texte im Zwischenspeicher
+gelesen und diese Punkte selbst behoben:
+
+* **TirWFG und VbgWBFG, sonstige Förderungswerber (Klasse 2):** `TirWFG.Foerderungswerber.ergebnis` gab für einen sonstigen Werber und
+  `VbgWBFG.Foerderungswerber.ergebnis` für einen anderen Werber ohne feststehenden Ausschluss `ja`, obwohl § 17 Abs 2 lit b bis h TWFG 1991
+  bzw. § 3 Abs 2 lit b bis f WBFG Vorarlberg jedem dieser Werber nur bestimmte Vorhaben erlauben (etwa Unternehmungen in Vorarlberg nur
+  Dienstnehmerwohnungen) und das Modell diese Zuordnung nicht kennt. Jetzt `offen` (`sonstiger_beguenstigung_unerheblich`,
+  `sanierung_und_sonstiger`, neu `anderer_neubau_offen`; `mietwohnung_ohne_einkommensgrenze` gilt nur noch für natürliche Personen).
+  Die nicht modellierten Annahmen (Volljährigkeit, § 18 Abs 3 TWFG; § 4 Abs 1 lit b bis d WBFG) stehen jetzt im Docstring von `ergebnis`.
+* **NOeSHAG, Geschenkfenster (Klasse 2):** Die Randmonate des § 33 Abs 1 (genau zwölf Monate vor dem ersten, genau 36 Monate nach dem
+  letzten Monat der Hilfe) entschied das Modell als ‚im Fenster‘, obwohl es dort auf den Tag ankommt. `imGeschenkfenster` (vorher
+  `geschenkfristOffen`, `Bool`) gibt dort `offen`; neu `geschenkfenster_innen_aussen` (Allsatz für innen und außen).
+* **OoeSHG, Gleichstellung nach § 6 Abs 4 Satz 2 (Klasse 2):** `fuenfJahreFuer1819` gab für Fremde vor Ablauf der Frist `false`, auch
+  wenn die Gleichstellung nach Satz 2 in Betracht kommt (nicht modelliert hieß dort nein). Jetzt `personenkreis1819` und
+  `personenkreis1819Weit` mit der Wertung `gleichstellungAbs4`; der Befund und die Frage `frage_ooe_zwei_jahre_18_19` sagen das.
+* **TMSG.Leistungen, Vierwochenfrist (Klasse 3, AGENTS „Fristen nie von Hand rechnen“):** `erloschen` zählte Tage ohne Kalender. Jetzt
+  `annahmeRechtzeitig`/`erloschen` über `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung` (ob ein Ende an einem freien Tag
+  rückt, ist offen); Beispiele an einem Werktag und am 8. 12. 2026 (`erlischt_nach_vier_wochen`, `erloschen_feiertag`).
+* **KtnSHG:** `aufAnspruch` vergleicht eine Wertung mit `ja` und heißt jetzt `aufAnspruchFestgestellt` (AGENTS 3.2).
+* **Rechtsprechung:** Für OoeSHG, KtnSHG (§§ 6, 12) und TMSG § 6 stand ‚nicht abgefragt‘; die Abfragen sind nachgeholt und im Kopf
+  vermerkt (keine Rechtssätze zu den modellierten Stellen; die VwGH-Rechtssätze zu § 6 MSG Tir betreffen eine frühere Fassung).
+* **site/befunde.md:** Salzburg „sonst keine Frist im Gesetz“ zu „für andere Hilfe nennt § 45 Abs 1 keine Frist (Lesart)“.
+
+Offen gelassen (Klasse 3, unverändert): die `Bool`-Felder für Wertungen in `KtnWBFG.Foerderungswerber.Person` (als entschieden eingegeben,
+im Docstring von `ausgang` ausgewiesen), die Sammelwertung `beguenstigt` in TirWFG und die fehlende `Verfeinerbar`-Instanz für
+`OoeSHG.Anspruch.Form`.

@@ -55,7 +55,7 @@ open NOeSHAG.Ersatz in
     Der Ersatz ist mit dem Geschenkwert begrenzt (§ 33 Abs 2). **Annahmen:** Monatsgenaue Zählung; geprüft ist nur das Zeitfenster, nicht die weitere Voraussetzung des Rechtsanspruchs nach § 31 Abs 1
     und nicht die Verwertungsausnahme. -/
 theorem geschenk_mai_2025 :
-    geschenkfristOffen (2025 * 12 + 6) (2026 * 12 + 5) (2025 * 12 + 4) = true := by
+    imGeschenkfenster (2025 * 12 + 6) (2026 * 12 + 5) (2025 * 12 + 4) = .ja := by
   decide
 
 /-! ## Salzburg: Kinder und Fünfjahresfrist -/

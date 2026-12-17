@@ -24,7 +24,7 @@ durch 100 teilbar sind. Lesart der Z 2 lit a und b: die ersten zwei volljährige
 
 ## Rechtsprechung
 
-Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
+Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und beim `Lvwg` (je 0 Treffer). Kein Rechtssatz ist hier zitiert.
 
 ## Befunde
 

@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tiroler Mindestsicherung: Wohnung, Zuweisung und Zusatzleistungen (§§ 6, 14 MSG Tir)
@@ -37,14 +39,18 @@ ohne Rundung verglichen (Vielfache von 100 mal Cent).
 
 ## Rechtsprechung
 
-Nicht abgefragt: Für § 6 und § 14 ist keine Rechtsprechung gelesen. Keine Rechtssätze sind hier zitiert.
+Abgefragt (17. 12. 2026, RIS): `judikatur "MSG Tir §6"` beim `Vwgh` (7 Rechtssätze, alle gelesen) und beim `Lvwg` (201 Treffer,
+die ersten zehn nur nach den Normen gesichtet). Die Rechtssätze des VwGH betreffen § 6 in einer früheren Fassung (Abgeltung der
+Wohnkosten, etwa VwGH Ro 2014/10/0103, ECLI:AT:VWGH:2015:RO2014100103.J04: Kreditrückzahlungen) oder andere Bestimmungen; zur
+Zuweisung einer Wohnung nach § 6 Abs 1 und 3 der geltenden Fassung (ab 1. Juli 2026) und zu § 14 ist kein Rechtssatz zitiert.
 
 ## Befunde
 
 * **Eine Zuweisung braucht die Wohnfläche, auch mit Zustimmung (`zustimmung_hilft_nicht_bei_flaeche`):** Die Nutzfläche ist
   Voraussetzung der Zuweisung; die Zustimmung nach Satz 6 ersetzt sie nicht (Wortlaut: „darf nur erfolgen, wenn“).
-* **Vier Wochen (`erlischt_nach_28_tagen`):** Die Zuweisung erlischt nicht bis zum 28. Tag; ab dem 29. Tag erlischt sie, wenn
-  sie nicht angenommen ist. Lesart: vier Wochen = 28 Tage. Die Sechsmonatssperre steht nur als Zahl im Modell
+* **Vier Wochen (`erlischt_nach_vier_wochen`, `erloschen_feiertag`):** Die Zuweisung erlischt nicht bis zum 28. Tag nach der
+  Zuweisung; ab dem 29. Tag erlischt sie, wenn sie nicht angenommen ist. Fällt der 28. Tag auf einen Samstag, Sonntag oder Feiertag,
+  ist offen, ob die Frist auf den nächsten Werktag rückt (der Text sagt es nicht); das Modell gibt an diesen Tagen `offen`. Die Sechsmonatssperre steht nur als Zahl im Modell
   (`sperreMonate`); eine Rechnung über die Zeit gibt es nicht.
 * **Kaution nach der Wohnkosten-Grenze (`kaution_grenze_115`):** Bei 115 v. H. des Höchstbetrages ist die Übernahme noch
   möglich, bei einem Cent mehr nicht (Lesart: „um mehr als 15 v. H.“). Zwischen 100 und 115 v. H. gilt nach Satz 1 nur eine
@@ -59,7 +65,7 @@ Nicht abgefragt: Für § 6 und § 14 ist keine Rechtsprechung gelesen. Keine Rec
 * Die besonders berücksichtigungswürdigen Gründe (§ 6 Abs 1 Satz 2) sind eine Wertung, die der Aufrufer ausdrücklich setzt.
 * Mietverhältnis kürzer als ein Monat: im Modell nicht von ‚kein Mietverhältnis‘ (`mietMonate = 0`) unterscheidbar; das Ergebnis `ja`
   dort ist eine Lesart (Satz 2 spricht von einem ‚kürzeren Zeitraum‘). Die Monate sind die kleinste Einheit des Modells.
-* Fristberechnung mit Kalender für § 6 Abs 3 (Feiertag am letzten Tag, Verschiebung) und die Wirkung der Sechsmonatssperre (`sperreMonate`
+* Ob ein Fristende des § 6 Abs 3 an einem freien Tag verschoben wird (offen gelassen, siehe `annahmeRechtzeitig`) und die Wirkung der Sechsmonatssperre (`sperreMonate`
   ist nur eine Konstante, keine Aussage).
 * § 14 Abs 2: Leistungen zur Befriedigung des Wohnbedarfes können in besonderen Härtefällen auch über die Höchstbeträge hinaus gewährt
   werden; `kautionNichtAusgeschlossen` ist nur die Regel des Abs 3 lit d.
@@ -70,12 +76,14 @@ Nicht abgefragt: Für § 6 und § 14 ist keine Rechtsprechung gelesen. Keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 14 MSG Tir (Zuweisung, Kaution, Zusatzleistungen) | `drei_monate_grenze`, `erlischt_nach_28_tagen`, `kaution_grenze_115`
+-- Modultabelle: §§ 6, 14 MSG Tir (Zuweisung, Kaution, Zusatzleistungen) | `drei_monate_grenze`, `erloschen_feiertag`, `kaution_grenze_115`
 
 namespace AustrianLawLean.TMSG.Leistungen
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Die Lage bei der Zuweisung einer Wohnung nach § 6 Abs 1 und 3 (Tatsachen, keine Voreinstellung). -/
 structure Zuweisungslage where
@@ -98,11 +106,20 @@ def zuweisung (z : Zuweisungslage) : Wertung :=
   else if z.mietMonate = 0 then ja
   else nicht z.beruecksichtigungswuerdig
 
-/-- § 6 Abs 3: Die Zuweisung erlischt, wenn sie binnen vier Wochen nicht angenommen wird. `angenommen` heißt: binnen der Frist angenommen
-    (eine verspätete Annahme ist hier `false`). Lesart: vier Wochen = 28 Tage nach der Zuweisung; der Tag der Zuweisung zählt nicht mit
-    (nicht geregelt). Vereinfachung: keine Fristberechnung mit Kalender (Fristende auf Feiertag, Verschiebung), nur Tageszählung. -/
-def erloschen (tageNachZuweisung : Nat) (angenommen : Bool) : Bool :=
-  !angenommen && decide (28 < tageNachZuweisung)
+/-- § 6 Abs 3 Satz 1: Ist die Annahme am Tag `annahme` noch „binnen vier Wochen ab der Zuweisung“? Die vier Wochen enden rechnerisch
+    am Tag mit derselben Benennung vier Wochen nach dem Tag der Zuweisung (der Tag der Zuweisung zählt nicht mit; Art 3 und 4 EuFrÜb),
+    also am 28. Tag danach. Ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (Art 5 EuFrÜb, § 33
+    Abs 2 AVG) oder nicht, sagt § 6 Abs 3 nicht, und Rechtsprechung dazu ist nicht abgefragt: offene Lesart. Deshalb rechnet das Modell
+    mit `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`: bis zum rechnerischen Ende `ja`, nach dem verschobenen Ende `nein`,
+    dazwischen `offen`. -/
+def annahmeRechtzeitig (zuweisung annahme : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zuweisung 28) annahme
+
+/-- § 6 Abs 3 Satz 1: Die Zuweisung erlischt, wenn sie nicht binnen vier Wochen angenommen wird. `tag` ist der Tag der Annahme oder,
+    solange sie nicht angenommen ist, der Tag, für den gefragt wird: `ja` heißt erloschen, `nein` nicht (oder noch nicht) erloschen,
+    `offen` an den Tagen, an denen es von der Verschiebung des Fristendes abhängt (`annahmeRechtzeitig`). -/
+def erloschen (zuweisung tag : Datum) : Wertung :=
+  nicht (annahmeRechtzeitig zuweisung tag)
 
 /-- § 6 Abs 3 Satz 2: Sechs Monate kein weiterer Beitrag zum Wohnbedarf nach dem Erlöschen. -/
 def sperreMonate : Nat := 6
@@ -145,10 +162,18 @@ theorem ohne_mietverhaeltnis_zulaessig :
     zuweisung (musterZuweisung 0) = ja := by
   decide
 
-/-- Die Frist von vier Wochen: am 28. Tag nach der Zuweisung noch nicht erloschen, am 29. Tag erloschen (nicht angenommen). -/
-theorem erlischt_nach_28_tagen :
-    erloschen 28 false = false ∧ erloschen 29 false = true ∧ erloschen 29 true = false := by
-  decide
+/-- Die Frist von vier Wochen an einem Werktag: Zuweisung am Montag, 2. 3. 2026; am Montag, 30. 3. 2026 (28. Tag) ist die Zuweisung noch
+    nicht erloschen, am 31. 3. 2026 ist sie erloschen. -/
+theorem erlischt_nach_vier_wochen :
+    erloschen ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = nein ∧ erloschen ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = ja := by
+  decide +kernel
+
+/-- Fristende auf einem Feiertag: Zuweisung am 10. 11. 2026, das rechnerische Ende ist Dienstag, 8. 12. 2026 (Mariä Empfängnis). Am 8. 12.
+    ist die Annahme rechtzeitig, am 9. 12. hängt es an der Verschiebung (`offen`), am 10. 12. ist die Zuweisung erloschen. -/
+theorem erloschen_feiertag :
+    erloschen ⟨2026, 11, 10⟩ ⟨2026, 12, 8⟩ = nein ∧ erloschen ⟨2026, 11, 10⟩ ⟨2026, 12, 9⟩ = offen ∧
+      erloschen ⟨2026, 11, 10⟩ ⟨2026, 12, 10⟩ = ja := by
+  decide +kernel
 
 /-- Grenze der Kaution: genau 115 v. H. des Höchstbetrages noch übernehmbar, ein Cent mehr nicht. -/
 theorem kaution_grenze_115 :

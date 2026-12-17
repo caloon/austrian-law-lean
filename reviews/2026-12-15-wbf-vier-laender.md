@@ -186,7 +186,7 @@ Funde: Klasse 1: 0, Klasse 2: 6, Klasse 3: 10, Klasse 4: 8
 ## Erledigung
 
 Alle Funde der Klassen 2 bis 4 sind behandelt; Klasse 1 war leer. Die Angaben „sources/…“ im Bericht beziehen sich auf eine
-Kopie des Reviewers; die Prüfung erfolgte gegen die RIS-Abrufe unter `fleet/state/work/wbf-vier-laender/texte/` (Stand 14. 12. 2026).
+Kopie des Reviewers; die Prüfung erfolgte gegen die RIS-Abrufe der Gesetzestexte (Stand 14. 12. 2026).
 
 | Fund | Erledigung |
 |---|---|

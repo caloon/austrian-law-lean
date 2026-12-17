@@ -77,6 +77,8 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 * Die Verordnung nach § 18 Abs 1 (Einkommensgrenzen lit e, Hundertsatz lit j, Kostenobergrenzen lit c, energetische
   Mindestanforderungen lit d, anrechenbare Nutzfläche lit i): Das Modell führt die Grenze und den Hundertsatz als Eingabe.
 * § 3 Abs 3 (Ersterwerb innerhalb von drei Jahren nach Meldung der Vollendung): nicht modelliert.
+* § 3 Abs 2 lit b bis f (welche Vorhaben Gemeinden, Bauvereinigungen, Unternehmungen und juristische Personen gefördert bekommen):
+  nicht modelliert; für sie ist ein Neubau ohne feststehenden Ausschluss `offen` (`anderer_neubau_offen`).
 * § 4 Abs 1 lit b bis d (Kostenobergrenzen, Bauausführung, energetische Mindestanforderungen): Das Modell prüft nur die
   Finanzierung, das Eigentum und den Bedarf; die übrigen Voraussetzungen sind Eingaben, die das Modell nicht prüft.
 * Die Förderarten (Kredit, Zuschuss zum Schuldendienst, Einmalzuschuss) nach § 3 Abs 1 und § 11: nicht modelliert.
@@ -173,7 +175,10 @@ def erneuerungFeststehendAusgeschlossen (f : Fall) : Bool :=
 
 /-- Ergebnis für die Förderung nach den hier modellierten Voraussetzungen. Feststehende Ausschlüsse ergeben `nein`, bevor die
     Einkommensgrenze (eine Verordnungsfrage) zählt (`feststehend schlägt offen`). Ist die Einkommensgrenze nicht zu prüfen,
-    ist das Ergebnis `ja`, sobald die feststehenden Voraussetzungen erfüllt sind. -/
+    ist das Ergebnis `ja`, sobald die feststehenden Voraussetzungen erfüllt sind. Für andere Förderungswerber ist ein Neubau ohne
+    feststehenden Ausschluss `offen`, weil § 3 Abs 2 lit b bis f jedem von ihnen nur bestimmte Vorhaben erlaubt (etwa Unternehmungen
+    nur Dienstnehmerwohnungen) und das Modell diese Zuordnung nicht kennt (nicht modelliert heißt nicht `ja`). Ein `ja` heißt nur,
+    dass die modellierten Voraussetzungen erfüllt sind (§ 4 Abs 1 lit b bis d und § 10 Abs 1 lit b bis d sind nicht geprüft). -/
 def ergebnis (f : Fall) : Wertung :=
   match f.vorhaben with
   | .erneuerung =>
@@ -183,11 +188,10 @@ def ergebnis (f : Fall) : Wertung :=
     else f.haushaltseinkommenInGrenze
   | _ =>
     if neubauFeststehendAusgeschlossen f then .nein
-    else if einkommensgrenzeGilt f then
-      match f.werber, f.haushaltseinkommenInGrenze with
-      | .anderer, _ => .ja
-      | .natuerlichePerson, w => w
-    else .ja
+    else
+      match f.werber with
+      | .anderer => .offen
+      | .natuerlichePerson => if einkommensgrenzeGilt f then f.haushaltseinkommenInGrenze else .ja
 
 /-! ## Wohnbeihilfe (§ 15, § 16) -/
 
@@ -255,11 +259,18 @@ theorem neubau_ohne_grund_nein (f : Fall) (h2 : f.vorhaben ≠ .erneuerung)
   unfold ergebnis neubauFeststehendAusgeschlossen
   cases hv : f.vorhaben <;> simp_all
 
-/-- Mietwohnungen: die Einkommensgrenze entfällt, das Ergebnis ist nicht von ihr abhängig. -/
-theorem mietwohnung_ohne_einkommensgrenze (f : Fall) (h : f.vorhaben = .mietwohnung)
+/-- Mietwohnungen einer natürlichen Person: die Einkommensgrenze entfällt, das Ergebnis ist nicht von ihr abhängig. -/
+theorem mietwohnung_ohne_einkommensgrenze (f : Fall) (hw : f.werber = .natuerlichePerson) (h : f.vorhaben = .mietwohnung)
     (h1 : neubauFeststehendAusgeschlossen f = false) : ergebnis f = .ja := by
   unfold ergebnis
-  simp [h, h1, einkommensgrenzeGilt]
+  simp [h, hw, h1, einkommensgrenzeGilt]
+
+/-- Andere Förderungswerber (§ 3 Abs 2 lit b bis f): ohne feststehenden Ausschluss ist ein Neubau `offen`, nicht `ja`, weil das
+    Modell nicht prüft, ob das Vorhaben zu dem Werber passt (etwa eine Unternehmung und eine Mietwohnung, lit d). -/
+theorem anderer_neubau_offen (f : Fall) (hw : f.werber = .anderer) (h : f.vorhaben ≠ .erneuerung)
+    (h1 : neubauFeststehendAusgeschlossen f = false) : ergebnis f = .offen := by
+  unfold ergebnis
+  cases hv : f.vorhaben <;> simp_all
 
 /-- Lesart zu § 4 Abs 2 Satz 2 (Mietwohnung): Das Modell nimmt Bedarf und Einkommen aus, das Ergebnis ist `ja` auch ohne dringenden
     Bedarf. In der engen Lesart (nur lit b ausgenommen) bliebe der Bedarf Voraussetzung; `bedarfFehltEngeLesart` zeigt den Unterschied. -/

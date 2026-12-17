@@ -32,7 +32,7 @@ Die Fünfjahresfrist ist im Modell 60 volle Monate (Lesart). Die Ausnahme nach A
 
 ## Rechtsprechung
 
-Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
+Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §6"` beim `Vwgh` und beim `Lvwg` (je 0 Treffer). Kein Rechtssatz ist hier zitiert.
 
 ## Befunde
 
@@ -41,7 +41,7 @@ Nicht abgefragt. Keine Rechtssätze sind hier zitiert.
   (siehe `TMSG/Anspruch.lean`). Die Unterschiede sind Lesart des Wortlauts, kein Befund über die Praxis.
 * **Die Ausnahme nach Abs 7 öffnet die Fünfjahresregel nur im Einzelfall (`ausnahme_offen_bleibt`, `haerte_ist_befugnis_kein_anspruch`):**
   Ein `ja` auf diesem Weg heißt nur, dass die Voraussetzung der Befugnis (‚dürfen … erbracht werden‘, Abs 8: Privatwirtschaftsverwaltung)
-  erfüllt ist, kein Rechtsanspruch (`aufAnspruch`). Eine Fremde (Status `.fremd`, nicht im Kreis des Abs 4) mit zwölf
+  erfüllt ist, kein Rechtsanspruch (`aufAnspruchFestgestellt`). Eine Fremde (Status `.fremd`, nicht im Kreis des Abs 4) mit zwölf
   Monaten ist ohne Ausnahme nicht berechtigt; die Entscheidung über die Härte bleibt bis zu ihrer Entscheidung offen.
 * **Abs 5 geht der Ausnahme vor (`asylwerber_bleibt_ausgeschlossen`):** Ein Asylwerber bleibt für §§ 12 bis 17 auch dann
   ausgeschlossen, wenn die Härte feststünde, weil Abs 7 dort nur Abs 3 und 4 erfasst. Für §§ 18 bis 20 erfasst Abs 7 dagegen
@@ -125,7 +125,7 @@ def ausnahme (p : Person) : Wertung :=
 
 /-- § 6 Abs 1 bis 7: der Anspruch, soweit er am persönlichen Kreis hängt (`ja` heißt: Personenkreis und Ausschlüsse stehen der Leistung
     nicht entgegen; die Notlage ist nicht geprüft). Bei der Härte-Ausnahme sagt Abs 7 „dürfen … erbracht werden“ (Befugnis): `ja` heißt
-    dort, die Voraussetzung der Befugnis ist erfüllt, nicht ein Rechtsanspruch (Abs 8: Privatwirtschaftsverwaltung; siehe `aufAnspruch`).
+    dort, die Voraussetzung der Befugnis ist erfüllt, nicht ein Rechtsanspruch (Abs 8: Privatwirtschaftsverwaltung; siehe `aufAnspruchFestgestellt`).
     **Geltungsbereich:** nur Leistungen nach §§ 12 bis 17; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, das ist hier
     nicht modelliert, das `nein` für Asylwerber, subsidiär Schutzberechtigte und Personen ohne Kärntner Wohnsitz gilt dort nicht. Feststehende Ausschlüsse gehen vor jeder Wertung; Staatsbürger und Asylberechtigte brauchen keine
     Wartezeit; sonst entscheidet nach fünf Jahren das Gesetz, davor die Gleichstellung (Abs 4) oder die Härte (Abs 7). -/
@@ -140,8 +140,8 @@ def anspruch (p : Person) : Wertung :=
     | .asylwerber => nein
 
 /-- Stützt sich ein `ja` von `anspruch` auf einen Rechtsanspruch (Staatsbürger, Asylberechtigte, fünf Jahre, festgestellte Gleichstellung
-    nach Abs 4) und nicht nur auf die Befugnis des Abs 7 (‚dürfen … erbracht werden‘, Privatwirtschaftsverwaltung nach Abs 8)? -/
-def aufAnspruch (p : Person) : Bool :=
+    nach Abs 4) und nicht nur auf die Befugnis des Abs 7 (‚dürfen … erbracht werden‘, Privatwirtschaftsverwaltung nach Abs 8)? `false` heißt nur ‚nicht festgestellt‘ (auch bei offener Gleichstellung), nicht ‚kein Rechtsanspruch‘. -/
+def aufAnspruchFestgestellt (p : Person) : Bool :=
   p.status == .staatsbuerger || p.status == .asylberechtigt || fuenfJahre p
     || (p.status == .gleichstellbar && p.zwingendGeboten == ja)
 
@@ -158,10 +158,10 @@ theorem fremd_grenze_60_monate :
     anspruch (musterFremd 59) = nein ∧ anspruch (musterFremd 60) = ja := by
   decide
 
-/-- Der Weg über Abs 7 ist eine Befugnis, kein Rechtsanspruch: `anspruch = ja` bei festgestellter Härte, aber `aufAnspruch = false`. -/
+/-- Der Weg über Abs 7 ist eine Befugnis, kein Rechtsanspruch: `anspruch = ja` bei festgestellter Härte, aber `aufAnspruchFestgestellt = false`. -/
 theorem haerte_ist_befugnis_kein_anspruch :
-    anspruch { musterFremd 12 with haerteAusnahme := ja } = ja ∧ aufAnspruch { musterFremd 12 with haerteAusnahme := ja } = false ∧
-    aufAnspruch (musterFremd 60) = true := by
+    anspruch { musterFremd 12 with haerteAusnahme := ja } = ja ∧ aufAnspruchFestgestellt { musterFremd 12 with haerteAusnahme := ja } = false ∧
+    aufAnspruchFestgestellt (musterFremd 60) = true := by
   decide
 
 /-- Derselbe Aufenthalt, verschiedener Status: Wer nicht zum Kreis des Abs 4 gehört (`.fremd`), hat vor der Frist ohne Härte `nein`; wer

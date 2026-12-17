@@ -54,12 +54,14 @@ theorem frage_ooe_asylwerber :
 open AustrianLawLean.OoeSHG.Anspruch in
 /-- **Frage:** Ich bin seit zwei Jahren rechtmäßig in Oberösterreich und möchte Hilfe zur Arbeit oder eine einmalige Hilfe in einer
     besonderen sozialen Lage. Kann ich das schon bekommen?
-    **Antwort:** Nein, wenn Sie sonstige Fremde sind (Annahme; Staatsbürger und Asylberechtigte haben die Hilfe ohne Wartezeit, in der engen
-    Lesart des Relativsatzes, siehe `fuenfJahreFuer1819`). Für Hilfe zur Arbeit (§ 18) und einmalige Hilfen (§ 19) gilt dann die Fünfjahresregel des § 6 Abs 4 Oö. SHG.
-    Die Gleichstellung nach Abs 4 Satz 2 (etwa für Drittstaatsangehörige mit festgestellter Gleichstellung) kennt das Modell nicht.
-    Andere Hilfen nach § 6 Abs 1 bleiben davon unberührt; eine Frage zur Höhe beantwortet das Modell nicht. -/
+    **Antwort:** Nein, wenn Sie Fremde sind und keine Gleichstellung nach § 6 Abs 4 Satz 2 Oö. SHG festgestellt ist (Annahme; Staatsbürger
+    und Asylberechtigte sind ohne Wartezeit im Personenkreis, in der engen Lesart des Relativsatzes, siehe `personenkreis1819`). Für Hilfe
+    zur Arbeit (§ 18) und einmalige Hilfen (§ 19) gilt die Fünfjahresregel des § 6 Abs 4. Ist die Gleichstellung (zwingend geboten und
+    nach Anhörung der Fremdenbehörde festgestellt) noch nicht entschieden, ist die Antwort offen. Andere Hilfen nach § 6 Abs 1 bleiben
+    davon unberührt; eine Frage zur Höhe beantwortet das Modell nicht. -/
 theorem frage_ooe_zwei_jahre_18_19 :
-    fuenfJahreFuer1819 (musterFremd 24) = false ∧ form (musterFremd 24) = .oeffentlichRechtlich := by
+    personenkreis1819 (musterFremd 24) = nein ∧ form (musterFremd 24) = .oeffentlichRechtlich ∧
+      personenkreis1819 { musterFremd 24 with gleichstellungAbs4 := offen } = offen := by
   decide
 
 /-! ## Mindestsicherung und Sozialhilfe in Kärnten -/
