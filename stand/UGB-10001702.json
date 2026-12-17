@@ -3959,6 +3959,461 @@
       "dateien": [
         "AustrianLawLean/UGB/SpeditionFesteSpesenVerjaehrung.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "416",
+      "dokumentnummer": "NOR40070040",
+      "hash": "sha256:9ad9c4cd1f8e9243e035f5753070db17aadeb587e437284c9e55abc90c8130b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Lagergeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "417",
+      "dokumentnummer": "NOR40070041",
+      "hash": "sha256:f73d4e9211f5665a9d6b8b8c1545833d25c379e12d52b105df7ba17f5620e153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Lagergeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "418",
+      "dokumentnummer": "NOR40070042",
+      "hash": "sha256:388bdad906f647920d2a5ec8d6de1840f660756cc56be52a65d75e0ef24becfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Lagergeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "419",
+      "dokumentnummer": "NOR40070043",
+      "hash": "sha256:45503151b4607b5ab564fbd63c746eccb806af75770c66b8b0e169e97a5bffdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Lagergeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "420",
+      "dokumentnummer": "NOR40070044",
+      "hash": "sha256:631edce035d1e6cdf63b0d15450f32a522d37a7cc803b1b27db15605ca9be033",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Lagergeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "421",
+      "dokumentnummer": "NOR40070045",
+      "hash": "sha256:24811a62c26b6130125f093c20901becf43dcab37eb9328acd39bde7c579b126",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Lagergeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "422",
+      "dokumentnummer": "NOR40070046",
+      "hash": "sha256:5392fcd3dfe7b45514554d59faa428cd1d0e6c9f1a9bb37dfb191b144396adcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/RuecknahmeGutes.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "423",
+      "dokumentnummer": "NOR40070047",
+      "hash": "sha256:92591771878cc68f975c91cf8f66c03891f335983d3bba46dea360633a1be5df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/RuecknahmeGutes.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "424",
+      "dokumentnummer": "NOR40070048",
+      "hash": "sha256:e8f45a62a39644b87fcf8ccbb7312e65568ef2b3b7c0280f1dcd7560bb332a80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/RuecknahmeGutes.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "425",
+      "dokumentnummer": "NOR40070049",
+      "hash": "sha256:914a859abd1aabcc6f759ca2c5d68eba2dc081f1aa43878a07cc2fe8644e0a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Frachtgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "426",
+      "dokumentnummer": "NOR40070050",
+      "hash": "sha256:076bcf50845a2fb5dbd248008220947f7bed0b85f4d218c81af8c356875643c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Frachtgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "427",
+      "dokumentnummer": "NOR40070051",
+      "hash": "sha256:658ba1870bfd7a70cf4c52a2bc1018f946df45884107af78968c36821c684ddd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Frachtgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "428",
+      "dokumentnummer": "NOR40070052",
+      "hash": "sha256:00757a94a2c4e60c725430a93d675e68b4c2302a11afd71327834a3de62406d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Frachtgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "429",
+      "dokumentnummer": "NOR40070053",
+      "hash": "sha256:920d273a955645360cadddc69307fb19062f7ff317df13730ec93784262982e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Frachtgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "430",
+      "dokumentnummer": "NOR40070054",
+      "hash": "sha256:2abc607a2c7249b07e448e86b159e21152928ff4adffdd03db50af2cd75adacc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Frachtgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "431",
+      "dokumentnummer": "NOR40070055",
+      "hash": "sha256:697ecf48d1ed05a626e7f4fb67a9c571617653769d4b1d51013a1891b9e5c5d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/HaftungGehilfenFolgefrachtfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "432",
+      "dokumentnummer": "NOR40070056",
+      "hash": "sha256:d9e7e913d9f18cbb691b602dc28574d16b7e15c0e6ec43662e06d002891dfeba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/HaftungGehilfenFolgefrachtfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "433",
+      "dokumentnummer": "NOR40070057",
+      "hash": "sha256:72cf7dc17ce2d70d3209da5c3664deaa770a4212c7557a806f59d07b77450443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/VerfuegungsrechtEmpfaenger.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "434",
+      "dokumentnummer": "NOR40070058",
+      "hash": "sha256:8cef16b854aa4414f770b753bbf75a8baa4b60119759003346c0947a9f05180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/VerfuegungsrechtEmpfaenger.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "435",
+      "dokumentnummer": "NOR40070059",
+      "hash": "sha256:14a2483ffd1147fffd31bc6bd5d4193338bef5222c68f10fad20e748be04ef53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/VerfuegungsrechtEmpfaenger.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "436",
+      "dokumentnummer": "NOR40070060",
+      "hash": "sha256:7d83cd697b281288c66d8b3a613a19080bf3e00e3e61d5a2e210bd2bb12bb8dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/VerfuegungsrechtEmpfaenger.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "437",
+      "dokumentnummer": "NOR40070061",
+      "hash": "sha256:08519f9bb8f21da5bbdb574a8770e400c004903e5a406aea31933203f7d9003a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ablieferungshindernisse.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "438",
+      "dokumentnummer": "NOR40070062",
+      "hash": "sha256:d6690ca3616de8ea90068d80ca05a26d4337bcfa2148a154544a3035ead7762b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ablieferungshindernisse.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "439",
+      "dokumentnummer": "NOR40070063",
+      "hash": "sha256:1f8dbf40adab42170cb669e162243aff3bc0a6316875851e5b8a689faaf081f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ablieferungshindernisse.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "439a",
+      "dokumentnummer": "NOR12022004",
+      "hash": "sha256:72f8a826fee9aabf8a26eba4790cdffb91ddb70e5593f950bf25b9b7f4242607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ablieferungshindernisse.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "440",
+      "dokumentnummer": "NOR40070064",
+      "hash": "sha256:3ce8191937624ddf6866f5a8b0902214dbfa8e2d78de7609e8c3e0116ca18814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/PfandrechtFrachtfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "441",
+      "dokumentnummer": "NOR40070065",
+      "hash": "sha256:4a990f52aeb89053917b7e4ff12ae3275e5aa191be5a89e35f5b448f0706bc18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/PfandrechtFrachtfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "442",
+      "dokumentnummer": "NOR40070066",
+      "hash": "sha256:1157bfda026ea151763ec13bb7a12d78cf5b69ed71d6a00ae21dbdcd6c01da13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/PfandrechtFrachtfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "443",
+      "dokumentnummer": "NOR40070067",
+      "hash": "sha256:5d119d52d1a25825038efb15653d13e03b84ec892b64a7d31bf61eba50cf8939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/PfandrechtFrachtfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "444",
+      "dokumentnummer": "NOR40070068",
+      "hash": "sha256:e863c778e700b54d88a35379263aaabb47105d61e28894aa9640ae6e1e2373da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ladeschein.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "445",
+      "dokumentnummer": "NOR40070069",
+      "hash": "sha256:5196eb162ec29dd8f6b67e5b1376177fe151e0af01211177e7c2991a101465bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ladeschein.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "446",
+      "dokumentnummer": "NOR40070070",
+      "hash": "sha256:c3a9c1f141712ec193776d0db065ac8b29f8a2678b2fddd8f6b0c3bfc87b5704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ladeschein.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "447",
+      "dokumentnummer": "NOR40070071",
+      "hash": "sha256:f1b382f2e41f758f78cf0293963de3bc9ccf5b43cc17e6f760c0d7fd1eed4da6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ladeschein.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "448",
+      "dokumentnummer": "NOR40070072",
+      "hash": "sha256:f2eb1a7142e5c566b50a9553ce3475daa55ef26bff09662581596d2841011bb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ladeschein.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "449",
+      "dokumentnummer": "NOR40070073",
+      "hash": "sha256:d3a0ef611c02eb49a40a33acafa71221258553fe9938c1cc770c9b7f178028ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/UGB/Ladeschein.lean"
+      ]
     }
   ],
   "judikatur": [
