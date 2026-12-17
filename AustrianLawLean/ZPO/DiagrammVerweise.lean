@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.DiagrammVerweiseDaten
 # Welche Module der ZPO aufeinander verweisen (Diagramm)
 
 Dieses Modul zitiert keine Norm. Es zeichnet die **Verweise zwischen den Modulen** der ZPO (`AustrianLawLean/ZPO/`) als Diagramm (DOT, `Grundlagen/Diagramm.lean`) für die Seite
-„Zivilprozess (ZPO)“ der Webseite. Die Daten (`DiagrammVerweiseDaten.lean`) sind **erzeugt** von `tools/zpo_verweise.py`, nicht von Hand geschrieben: Welche Paragraphen ein Modul
+‚Zivilprozess (ZPO)‘ der Webseite. Die Daten (`DiagrammVerweiseDaten.lean`) sind **erzeugt** von `tools/zpo_verweise.py`, nicht von Hand geschrieben: Welche Paragraphen ein Modul
 modelliert, steht in seiner Zeile `-- Modultabelle:`; welcher Paragraph welchen zitiert, liest `tools/verweisgraph.py` aus dem Text der ZPO (nur sichere Verweise). Eine Kante von `a`
 nach `b` heißt: Ein Paragraph, den `a` modelliert, zitiert einen Paragraphen, den `b` modelliert.
 

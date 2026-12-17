@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.Diagramm
 /-!
 # Diagramme: Links auf Code und Norm, Wege durch ein Diagramm
 
-Dieses Modul zitiert keine Norm und keine Entscheidung. Es ist Technik für die Diagramme der Seite „Zivilprozess (ZPO)“ (und die Links der Seite
-„Abläufe“): Es baut die **Adressen**, die ein Knoten eines `Diagramm` trägt (`Knoten.url`, `Knoten.ris`, `Diagramm.Knoten.linkTeil`), und es liefert
+Dieses Modul zitiert keine Norm und keine Entscheidung. Es ist Technik für die Diagramme der Seite ‚Zivilprozess (ZPO)‘ (und die Links der Seite
+‚Abläufe‘): Es baut die **Adressen**, die ein Knoten eines `Diagramm` trägt (`Knoten.url`, `Knoten.ris`, `Diagramm.Knoten.linkTeil`), und es liefert
 die allgemeinen Bausteine für **Wege** durch ein Diagramm, die die Diagramme der ZPO gemeinsam brauchen.
 
 ## Was modelliert ist
@@ -17,6 +17,8 @@ die allgemeinen Bausteine für **Wege** durch ein Diagramm, die die Diagramme de
 * **`verweis`:** ein Knoten mit beiden Links.
 * **Wege:** `hatKante`, `folgtKanten` (jedes Paar aufeinanderfolgender Knoten eines Weges ist eine Kante des Diagramms) und `markiere` (die Knoten eines Weges sind
   `aktuell`, dicker Rand); `alleKnotenVerlinkt` (jeder Knoten hat einen Link).
+* **Antworten auf einem Weg:** `antwortenAufWeg` liest die Beschriftungen ‚ja‘, ‚nein‘ und ‚offen‘ der Kanten eines Weges aus dem Diagramm; `bisErstesJa` ist die Antwortfolge einer Reihe von Fragen.
+  Die Diagramme der ZPO beweisen damit, dass das ‚ja‘ und ‚nein‘ an den Kanten zu den Prüfungen der Funktionen passt (nicht der Text der Fragen im Knoten).
 
 ## Befunde
 
@@ -28,7 +30,7 @@ die allgemeinen Bausteine für **Wege** durch ein Diagramm, die die Diagramme de
 ## Nicht modelliert
 
 * Ob die Seite eines Moduls auf der Webseite wirklich besteht, prüft kein Satz hier (siehe oben).
-* Links auf einen einzelnen Paragraphen der Webseite gibt es nicht: Die Seiten „Gesetze“ haben Anker nur für die Gliederung; ein Paragraph ist dort eine Tabellenzeile ohne Anker.
+* Links auf einen einzelnen Paragraphen der Webseite gibt es nicht: Die Seiten ‚Gesetze‘ haben Anker nur für die Gliederung; ein Paragraph ist dort eine Tabellenzeile ohne Anker.
   Der Weg zu einem Paragraphen führt über den Link ins RIS (`risUrl`) und den auf die Deklaration, die ihn modelliert (`docs`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -106,6 +108,31 @@ def hatKante (d : Diagramm) (a b : String) : Bool :=
 def folgtKanten (d : Diagramm) : List String → Bool
   | a :: b :: rest => hatKante d a b && folgtKanten d (b :: rest)
   | _ => true
+
+/-- Die Beschriftung der ersten Kante von `a` nach `b` (leer, wenn es keine gibt). -/
+def kantenText (d : Diagramm) (a b : String) : String :=
+  match d.kanten.find? (fun k => k.von == a && k.nach == b) with
+  | some k => k.beschriftung
+  | none => ""
+
+/-- Die **Antworten** auf einem Weg: die Beschriftungen ‚ja‘, ‚nein‘ und ‚offen‘ der Kanten, in der Reihenfolge des Weges (andere Beschriftungen, etwa Fristen, fehlen).
+    Sie werden aus dem Diagramm gelesen, nicht aus der Funktion, die den Weg bestimmt. -/
+def antwortenAufWeg (d : Diagramm) : List String → List String
+  | a :: b :: rest =>
+    (if kantenText d a b == "ja" || kantenText d a b == "nein" || kantenText d a b == "offen" then [kantenText d a b] else []) ++ antwortenAufWeg d (b :: rest)
+  | _ => []
+
+/-- Die Antworten auf eine Reihe von Fragen, die der Reihe nach gestellt werden, bis die erste bejaht wird: ‚nein‘ für jede verneinte, am Ende ‚ja‘ für die bejahte (keine
+    bejahte: nur ‚nein‘). So lautet die Antwortfolge eines Entscheidungsbaums, dessen ‚ja‘ den Baum verlässt. -/
+def bisErstesJa : List Bool → List String
+  | [] => []
+  | true :: _ => ["ja"]
+  | false :: rest => "nein" :: bisErstesJa rest
+
+/-- **Beispiel:** Die Antworten brechen bei der ersten Bejahung ab. -/
+theorem bisErstesJa_beispiel :
+    bisErstesJa [false, false, true, true] = ["nein", "nein", "ja"] ∧ bisErstesJa [false, false] = ["nein", "nein"] ∧ bisErstesJa [] = [] := by
+  decide
 
 /-- Das Diagramm mit der Markierung eines Weges: Die Knoten, deren Kennung auf dem Weg liegt, sind `aktuell` (dicker Rand); sonst bleibt alles gleich. -/
 def markiere (d : Diagramm) (weg : List String) : Diagramm :=

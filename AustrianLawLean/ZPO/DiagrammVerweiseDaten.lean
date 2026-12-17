@@ -20,7 +20,7 @@ structure Modul where
   name : String
   /-- Die Bestimmungen aus der Modultabelle, als Text. -/
   bestimmungen : String
-  /-- Kurzform für die Beschriftung im Diagramm: bis zu drei Paragraphen, sonst die ersten zwei und „…“. -/
+  /-- Kurzform für die Beschriftung im Diagramm: bis zu drei Paragraphen, sonst die ersten zwei und ‚…‘. -/
   kurz : String
   /-- Dokumentnummer (`NOR…`) der ersten Bestimmung im RIS. -/
   nor : String
@@ -34,7 +34,7 @@ structure Verweis where
   nach : String
   /-- Zahl der verschiedenen Paare (zitierender, zitierter Paragraph). -/
   anzahl : Nat
-  /-- Das erste Paar, als Text („§ 194 → § 180“). -/
+  /-- Das erste Paar, als Text (‚§ 194 → § 180‘). -/
   beispiel : String
   deriving DecidableEq, Repr
 

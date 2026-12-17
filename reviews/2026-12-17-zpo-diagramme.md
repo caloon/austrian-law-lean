@@ -55,4 +55,38 @@ Ausnahme zur Vorgabe „aus Lean“: nur das Verweisbild (Python-Erzeuger, im Ga
 5. Dunkelmodus: helle Fläche beibehalten oder die SVG neu einfärben?
 6. `ris`-Attribut: Falls die Seiten später Links je Paragraph bekommen, die `url` der Knoten dorthin umstellen.
 
+## Review (17. 12. 2026)
+
+Befunde des Reviews (`/tmp/claude-1000/review-zpo-diagramme.md`) und ihre Lösung. Geprüft einzeln, ohne Gate: `lake build` der betroffenen Module, `tools/dot_export.sh --pruefen`, `tools/zpo_verweise.py --pruefen`, `verify/test_zpo_verweise.py` (20 Tests),
+`tools/module_erzeugen.py --pruefen`, `tools/hinweise.py`, `verify/check_sources.sh` (im Worktree und in einer Kopie **ohne** `.git` und `.ris-cache`, wie in der CI: beide OK), `verify/bau_webseite.sh` und `verify/check_links.sh web/dist` (OK),
+Sichtprüfung im Dunkelmodus im Browser. Axiome der neuen Sätze: nur `propext`, `Classical.choice`, `Quot.sound`. Zwei Mutationsproben (‚ja‘ und ‚nein‘ an einer Kante vertauscht) brechen die neuen Sätze.
+
+**Muss**
+
+1. **Schritt 18 ohne Zwischenspeicher:** gelöst. `tools/zpo_verweise.py` `erzeugen()` wirft `FileNotFoundError`, wenn `gid` nicht in `bst.dateien` steht (das Namensverzeichnis kennt die ZPO auch ohne Gesamtfassung); `--pruefen` endet dann mit 2. Neue Tests `OhneZwischenspeicher` (`saetze.cache_verzeichnisse` auf `[]`: `erzeugen()` wirft, `main(["--pruefen"])` und `main([])` liefern 2). `check_sources.sh` läuft in der Kopie ohne Zwischenspeicher durch.
+
+**Sollte**
+
+2. **‚Klage zurückzuweisen‘ führte zum Auftrag:** gelöst. Neuer grauer Endknoten `zurueckweisung` (‚Klage zurückzuweisen oder zu verbessern, § 230 Abs 2, nicht modelliert‘); `Mahnausgang.ablaufKnoten` leitet `.keinZahlungsbefehl .klageZurueckzuweisen` dorthin, die Kante zum Auftrag heißt ‚nein: anderes Hindernis‘. `ablaufWeg_endet_im_ergebnis` hat einen vierten Zweig. Seite, Modulkopf und ‚Nicht modelliert‘ nennen die Lücke (`beantwortungsAuftrag` kennt § 230 Abs 2 nicht).
+3. **Seitentext behauptete mehr Beweise:** gelöst durch Beschränkung des Textes. Die Seite trennt jetzt Entscheidungsbäume (voll bewiesen) und Ablaufbild (nur Verzweigung nach der Klage, Fristen, zwei Bedingungen; der übrige Hauptweg ist von Hand, ‚Zahlungsbefehl rechtskräftig‘ und ‚Berufung‘ erreicht kein Weg). Der optionale Weg `ablaufWegVoll` ist nicht gebaut.
+4. **‚ja‘/‚nein‘ und Fragen nicht gebunden:** teilweise gelöst. Neu `antwortenAufWeg` (liest die Beschriftungen ‚ja‘, ‚nein‘, ‚offen‘ der Kanten eines Weges aus dem Diagramm) und `bisErstesJa` in `DiagrammLinks`; Sätze `mahnWeg_antworten`, `berufungWeg_antworten`, `revisionWeg_antworten`, `weg_antworten` (Wiedereinsetzung): Die Antworten an den durchlaufenen Kanten sind genau die Antworten auf die Bedingungen der Funktion. Nicht gelöst: der **Text der Fragen** in den Knoten ist nicht formal an das Prädikat gebunden (nur über den Link); die Seite sagt das ausdrücklich. Ebenso sind im Ablaufbild die Kanten ‚ja‘/‚nein‘ nach der ersten Phase nicht gebunden.
+5. **Doppelte `id`:** gelöst. `svg_inline` setzt den Namen des Bildes vor jede `id`; geprüft am gebauten HTML: `zpo.html` und `ablaeufe.html` ohne doppelte `id`.
+6. **Hinweistexte nie sichtbar:** gelöst. `xlink:title` am Link wird zu `<title>` im `<a>`; ein wörtliches `\n` wird zum Leerzeichen (117 Titel in `zpo.html`, keine `data-titel` mehr).
+7. **Feste Farben im CSS:** gelöst. Variablen `--dot-flaeche`, `--dot-text`, `--dot-akzent`, `--farbe-*` mit `light-dark()` in `:root`; echter Dunkelmodus: Fläche dunkel, SVG mit `filter: invert(.92) hue-rotate(180deg)` (Media Query und `data-theme`); die Legendenfarben im Dunkeln sind die Töne nach dem Filter. Neuer Test `Farben`: die hellen Werte von `--farbe-*` stimmen mit `Knotenart.farbe` überein. Im Browser geprüft (lesbar, Farbtöne erhalten).
+8. **Falsche Zählungen:** gelöst. Docstrings korrigiert (Ablauf 14 Knoten/14 Kanten nach der neuen Kante, Berufung 7 Kanten, Revision 3 Entscheidungsknoten/2 Endknoten/6 Kanten, Wiedereinsetzung 8 Kanten, Knotenname ‚Zahlungsbefehl zu erlassen?‘); neue Sätze `ablaufDiagramm_zaehlen`, `berufungDiagramm_zaehlen`, `revisionDiagramm_zaehlen` (`decide +kernel`).
+9. **Legende ‚grau‘:** gelöst. ‚Zahlungsbefehl rechtskräftig‘ ist jetzt grün (`inRechtskraftOhneEinspruch true false = besteht`); die Legende nennt grau auch als ‚Ende des gezeichneten Ablaufs‘ (‚Berufung‘, Prüfung im Berufungsbild).
+10. **Neue ZPO-Module verlangen einen Lauf:** gelöst. Der Test hat eine Meldung, `AGENTS.md` (Abschnitt zu `module_erzeugen.py`) und der Kopf von `tools/zpo_verweise.py` nennen den Lauf und das mögliche VERALTET gegen den lokalen Zwischenspeicher.
+
+**Kann**
+
+11. Grammatik: gelöst (‚Berufung binnen 28 Tagen‘, `berufungsfrist_diagramm` angepasst).
+12. Rot im Mahnbild: gelöst. ‚nicht nur Zahlung‘ und ‚über der Grenze‘ sind grau (`.ende`), Seite und Modulkopf erklären den Unterschied zu Abs 2.
+13. Textalternative: überwiegend gelöst. Link ‚Lean‘ nur bei `docs/…`, sonst ‚Abschnitt‘; zweite aufklappbare Liste ‚Alle Übergänge‘ (bis 60 Kanten, also nicht beim Verweisbild); `role="group"` statt `img`; sichtbarer Fokusrahmen; `tabindex="0"` am seitlich scrollbaren Bereich (Bilder über 640 px).
+14. Zitatform: gelöst in den Diagramm-Modulen, `DiagrammLinks`, `tools/zpo_verweise.py` und dem Test (‚…‘ statt „…“ für Namen und Fragen); `DiagrammVerweiseDaten.lean` neu erzeugt (nur zwei Kommentarzeilen).
+15. Grobe Links der bestehenden Diagramme (EMRK, KSchG, Zahlungsauftrag-Knoten): nicht gelöst. Nicht einfach: je Knoten bräuchte es feinere Deklarationen, und die Zuordnung ist eine eigene Aufgabe; die Links sind brauchbar, nur nicht je Knoten aussagekräftig.
+16. Konstante `Klage226` für die 28 Tage: nicht gelöst (eigener Auftrag laut Review; der Satz `beantwortungsfrist_diagramm` bindet bis dahin).
+17. Prozesshinweise: Fehlermeldung bei fehlender SVG nennt nicht mehr fest `zpo-diagramme.md` (gelöst). Label `negativkontrollen` am PR und die Seitengröße sind Sache des Hauptagenten; `zpo.html` ist jetzt 228 KB (Hinweis ab 100 KB), `ablaeufe.html` 99 KB.
+
+Entscheidung 5 der ersten Fassung (Dunkelmodus) ist damit getroffen: Filter, siehe 7. Ein voller Lauf `tools/dot_export.sh` schreibt `stufenbau.svg` neu (Graphviz-Schrift); ich habe sie zurückgesetzt, gesperrte Dateien sind unverändert.
+
 Keine Rechtsauskunft.

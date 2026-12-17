@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline-Tests für `tools/zpo_verweise.py` (Verweise zwischen den Modulen der ZPO, Diagramm der Seite „Zivilprozess (ZPO)“).
+"""Offline-Tests für `tools/zpo_verweise.py` (Verweise zwischen den Modulen der ZPO, Diagramm der Seite ‚Zivilprozess (ZPO)‘).
 
 Läuft ohne Netzwerkzugriff und ohne Zwischenspeicher, nur mit der Standardbibliothek:
     python3 verify/test_zpo_verweise.py
@@ -15,10 +15,12 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import saetze  # noqa: E402
 import zpo_verweise as zv  # noqa: E402
 
 FOLGE = ["6", "7", "8", "9", "10", "11", "11a", "12", "13"]
@@ -98,6 +100,20 @@ class Erzeugung(unittest.TestCase):
         self.assertNotIn("Fassung des Gesetzestextes: 2026-01-01", zv.ohne_fassung(text))
 
 
+class OhneZwischenspeicher(unittest.TestCase):
+    """Der Pfad der CI: kein Zwischenspeicher, also keine Gesamtfassung der ZPO. Das Namensverzeichnis aus eingecheckten Dateien kennt die ZPO trotzdem."""
+
+    def test_erzeugen_meldet_fehlende_gesamtfassung(self):
+        with mock.patch.object(saetze, "cache_verzeichnisse", return_value=[]):
+            with self.assertRaises(FileNotFoundError):
+                zv.erzeugen()
+
+    def test_pruefen_ueberspringt_mit_ausgang_2(self):
+        with mock.patch.object(saetze, "cache_verzeichnisse", return_value=[]):
+            self.assertEqual(zv.main(["--pruefen"]), 2)
+            self.assertEqual(zv.main([]), 2)
+
+
 class EingechecktDatei(unittest.TestCase):
     """Die erzeugte Datei passt zu den Modulen im Repository (ohne Zwischenspeicher prüfbar)."""
 
@@ -112,7 +128,8 @@ class EingechecktDatei(unittest.TestCase):
     def test_jedes_modul_mit_tabelle_steht_in_den_daten(self):
         folge, _ = zv.paragraphen_universum()
         erwartet = set(zv.module_und_paragraphen(folge))
-        self.assertEqual(erwartet, set(self.namen))
+        self.assertEqual(erwartet, set(self.namen),
+                         "Neues oder entferntes ZPO-Modul mit Modultabelle: python3 tools/zpo_verweise.py ausführen (braucht die Gesamtfassung der ZPO im Zwischenspeicher)")
 
     def test_verweise_nennen_nur_module_der_daten(self):
         for a, b in re.findall(r'\{ von := "([A-Za-z0-9]+)", nach := "([A-Za-z0-9]+)"', self.daten):
@@ -122,6 +139,19 @@ class EingechecktDatei(unittest.TestCase):
 
     def test_diagramm_module_modellieren_nichts(self):
         self.assertFalse([n for n in self.namen if n.startswith("Diagramm")])
+
+
+class Farben(unittest.TestCase):
+    """Die Farben der Legende auf der Seite (`.farbe` in `site/style.css`) sind die Füllfarben der Knotenarten (`Knotenart.farbe` in `Grundlagen/Diagramm.lean`)."""
+
+    def test_legende_gleich_knotenart(self):
+        lean = (ROOT / "AustrianLawLean" / "Grundlagen" / "Diagramm.lean").read_text(encoding="utf-8")
+        art = dict(re.findall(r'\| \.(\w+) => "(#[0-9a-f]{6})"', lean[lean.index("def Knotenart.farbe"):]))
+        css = (ROOT / "site" / "style.css").read_text(encoding="utf-8")
+        hell = dict(re.findall(r"--farbe-(\w+): light-dark\((#[0-9a-f]{6}),", css))
+        erwartet = {"besteht": "erfuellt", "ausgeschlossen": "verletzt", "offen": "offen", "ungeregelt": "ende", "start": "anfang"}
+        for name, knotenart in erwartet.items():
+            self.assertEqual(hell[name], art[knotenart], name)
 
 
 if __name__ == "__main__":

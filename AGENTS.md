@@ -387,7 +387,11 @@ prüfbar und aussagekräftig** ist:
      `-- Modultabelle-Zeile: | [`…`](…) | … | … |`. Module ohne Zeile (Fragen, die meisten Fälle) stehen nicht in der
      Tabelle. Der Fließtext unter der Tabelle steht in `site/module-text.md`. Das Gate prüft mit
      `python3 tools/module_erzeugen.py --pruefen`, dass beide Dateien der erzeugten Fassung entsprechen; ein neues Modul ohne
-     erneutes Erzeugen ist also ein Fehler, wie früher ein fehlender Import. Übergabedateien (`uebergaben/`,
+     erneutes Erzeugen ist also ein Fehler, wie früher ein fehlender Import. **Neues ZPO-Modul mit Modultabelle:** Zusätzlich
+     `python3 tools/zpo_verweise.py` (schreibt `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean`, das Verweisbild der Seite
+     `diagramme/zpo.html`); es braucht die RIS-Gesamtfassung der ZPO im Zwischenspeicher (`python3 tools/verweise.py ZPO` holt sie), sonst
+     scheitert `verify/test_zpo_verweise.py` in `check_sources.sh`. `--pruefen` vergleicht mit dem lokalen Zwischenspeicher: Meldet es
+     VERALTET, weil dort eine neuere Gesamtfassung der ZPO liegt, neu erzeugen; ohne Zwischenspeicher (CI) wird der Vergleich übersprungen. Übergabedateien (`uebergaben/`,
      `--uebergabe-schreiben`) gibt es nicht mehr: Der Stand mergt je Eintrag, die erzeugten Dateien mergt der Treiber
      `merge=erzeugt` (Importe als Menge, Tabellenzeilen je Modul); danach `python3 tools/module_erzeugen.py`.
      **Branches von vor der Umstellung** (Tabelle von Hand, Import von Hand, Übergabedatei): nach `git merge`

@@ -47,7 +47,7 @@ Zustand gehört (`Pflicht.diagramm_markiert_zustand`). Die Dateien dieser Seite 
 weil die automatische Prüfung kein Graphviz hat. `tools/dot_export.sh --pruefen` vergleicht die eingecheckten DOT-Dateien mit dem, was Lean heute erzeugt.
 
 **Die Knoten sind Links.** Die Bilder sind in die Seite eingebettet (nicht als Bild eingebunden), damit ein Klick auf einen Knoten zur Lean-Deklaration in der API-Dokumentation führt, die den Schritt rechnet; bei
-§ 918 ABGB und § 3 KSchG zusätzlich zum Gesetzestext im RIS. Unter jedem Bild listet eine aufklappbare Tabelle alle Knoten mit ihren Links, auch als Textalternative. Ein Knoten oder eine Kante ohne Adresse erzeugt unverändert die alte
+§ 918 ABGB und § 3 KSchG zusätzlich zum Gesetzestext im RIS. Unter jedem Bild listet eine aufklappbare Tabelle alle Knoten mit ihren Links und eine zweite Liste alle Übergänge, auch als Textalternative. Ein Knoten oder eine Kante ohne Adresse erzeugt unverändert die alte
 Zeile (`AustrianLawLean.Grundlagen.Diagramm.knoten_zeile_ohne_link`). Dasselbe tun die Diagramme zum [Zivilprozess (ZPO)](zpo-diagramme.md).
 
 ## Beispiel 1: Nachfrist und Rücktritt, § 918 ABGB

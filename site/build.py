@@ -2342,21 +2342,29 @@ def svg_inline(name: str, beschreibung: str) -> str:
     """Das SVG `site/dot/<name>.svg` **eingebettet** (nicht als `<img>`), damit die Links der Knoten klickbar sind: ohne Kopf,
     Doctype, Kommentare und `<title>`, `xlink:href` als `href`, Größe über `viewBox` (`max-width`), Textalternative als
     `aria-label`. Die Links gehen über `fragment_aufloesen` und sind danach relativ zur Seite (`verify/check_links.sh` prüft sie).
-    Zusätzlich folgt eine einklappbare Verweistabelle mit denselben Zielen als Text (`verweis_tabelle`)."""
+    Zusätzlich folgt eine einklappbare Verweistabelle mit denselben Zielen als Text (`verweis_tabelle`).
+    Damit eine Seite mehrere SVG tragen kann, ohne dass eine `id` doppelt vorkommt, steht der Name des Bildes vor jeder `id` des SVG (Graphviz vergibt
+    `graph0`, `node1`, `a_node1`, … in jedem Bild neu; Verweise innerhalb des SVG auf `id`s gibt es nicht). Die Hinweistexte (`xlink:title` an den Links, bei
+    Graphviz aus `tooltip=`) werden zu einem `<title>` im Link, das der Browser beim Darüberfahren zeigt (ein Attribut `title` am `<a>` im SVG zeigt er nicht);
+    ein wörtlicher Zeilenumbruch (Backslash und n) in der Beschriftung einer Kante wird zum Leerzeichen."""
     datei = ROOT / "site" / "dot" / f"{name}.svg"
     if not DOT_DATEI.fullmatch(name) or not datei.exists():
-        API_FEHLER.append(f"zpo-diagramme.md: SVG-Datei site/dot/{name}.svg fehlt (tools/dot_export.sh)")
+        API_FEHLER.append(f"SVG-Datei site/dot/{name}.svg fehlt (Platzhalter `<!-- SVG:{name}|… -->`; tools/dot_export.sh)")
         return ""
     svg = datei.read_text(encoding="utf-8")
     svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>|<!--.*?-->|<title>.*?</title>", "", svg, flags=re.S)
-    svg = svg.replace("xlink:href=", "href=").replace("xlink:title=", "data-titel=")
+    svg = re.sub(r'\bid="([^"]*)"', lambda m: f'id="{name}-{m.group(1)}"', svg)
+    svg = re.sub(r'<a ([^>]*?) xlink:title="([^"]*)">', lambda m: f'<a {m.group(1)}><title>{m.group(2).replace(chr(92) + "n", " ")}</title>', svg)
+    svg = svg.replace("xlink:href=", "href=")
     svg = re.sub(r' xmlns:xlink="[^"]*"', "", svg)
     m = re.search(r'<svg width="([\d.]+)pt" height="([\d.]+)pt"', svg)
     breite = float(m.group(1)) if m else 600.0
     svg = re.sub(r'<svg width="[^"]*" height="[^"]*"',
-                 f'<svg class="dot-svg{" breit" if breite / 0.75 > 1500 else ""}" style="width:{breite / 0.75:.0f}px" role="img" aria-label="{html.escape(beschreibung, quote=True)}"', svg, count=1)
+                 f'<svg class="dot-svg{" breit" if breite / 0.75 > 1500 else ""}" style="width:{breite / 0.75:.0f}px" role="group" aria-label="{html.escape(beschreibung, quote=True)}"', svg, count=1)
     svg = "\n".join(z for z in svg.splitlines() if z.strip())
-    return f'<div class="dot-bild">\n{svg}\n</div>\n\n{verweis_tabelle(name)}'
+    # Ein Bild, das breiter ist als die Spalte, scrollt seitlich: Tastaturnutzer brauchen dafür einen Fokuspunkt.
+    scroll = ' tabindex="0"' if breite / 0.75 > 640 else ""
+    return f'<div class="dot-bild"{scroll}>\n{svg}\n</div>\n\n{verweis_tabelle(name)}'
 
 
 def verweis_tabelle(name: str) -> str:
@@ -2369,12 +2377,26 @@ def verweis_tabelle(name: str) -> str:
         label = re.search(r'\[label="((?:[^"\\]|\\.)*)"', z).group(1).replace("\\n", " ").replace('\\"', '"')
         url = re.search(r'URL="([^"]*)"', z).group(1)
         ris = re.search(r'ris="([^"]*)"', z)
-        lean = f'<a href="{html.escape(url)}">Lean</a>'
+        lean = f'<a href="{html.escape(url)}">{"Lean" if url.startswith("docs/") else "Abschnitt"}</a>'
         gesetz = f' · <a href="{html.escape(ris.group(1))}">RIS</a>' if ris else ""
         zeilen.append(f"<tr><td>{html.escape(label)}</td><td>{lean}{gesetz}</td></tr>")
     kopf = "<tr><th>Knoten</th><th>Links</th></tr>"
     return (f'<details class="verweise"><summary>Alle Knoten als Liste ({len(zeilen)} Links)</summary>'
-            f'<table>{kopf}{"".join(zeilen)}</table></details>')
+            f'<table>{kopf}{"".join(zeilen)}</table></details>{uebergaenge_liste(name)}')
+
+
+def uebergaenge_liste(name: str) -> str:
+    """Zu einem Diagramm eine einklappbare Liste der Übergänge (`Von → Nach: Beschriftung`), gelesen aus den Kantenzeilen von `site/dot/<name>.dot`: die Kanten
+    des Bildes (Fristen, ja/nein) als Text. Bei sehr vielen Kanten (das Verweisbild) entfällt sie."""
+    zeilen = (ROOT / "site" / "dot" / f"{name}.dot").read_text(encoding="utf-8").splitlines()
+    def text(roh: str) -> str:
+        return roh.replace("\\n", " ").replace('\\"', '"')
+    knoten = {m.group(1): text(m.group(2)) for z in zeilen if (m := re.match(r'\s*"((?:[^"\\]|\\.)*)" \[label="((?:[^"\\]|\\.)*)"', z))}
+    kanten = [m for z in zeilen if (m := re.match(r'\s*"((?:[^"\\]|\\.)*)" -> "((?:[^"\\]|\\.)*)" \[label="((?:[^"\\]|\\.)*)"', z))]
+    if not kanten or len(kanten) > 60:
+        return ""
+    punkte = "".join(f"<li>{html.escape(knoten.get(m.group(1), m.group(1)))} → {html.escape(knoten.get(m.group(2), m.group(2)))}: {html.escape(text(m.group(3)))}</li>" for m in kanten)
+    return f'<details class="verweise"><summary>Alle Übergänge als Liste ({len(kanten)})</summary><ul>{punkte}</ul></details>'
 
 
 def zpo_ohne_verweis() -> str:

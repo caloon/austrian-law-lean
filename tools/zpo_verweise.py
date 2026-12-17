@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verweise zwischen den Modulen der ZPO: erzeugt `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean` für das Diagramm „Verweise“ der Seite „Zivilprozess (ZPO)“.
+"""Verweise zwischen den Modulen der ZPO: erzeugt `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean` für das Diagramm ‚Verweise‘ der Seite ‚Zivilprozess (ZPO)‘.
 
 Aufruf (aus dem Repo-Wurzelverzeichnis):
 
@@ -9,11 +9,15 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
 
 Zwei Quellen, nichts von Hand:
 
-* **Welche Paragraphen ein Modul modelliert:** die erste Spalte der Zeile `-- Modultabelle:` in `AustrianLawLean/ZPO/*.lean` („§§ 239, 240 ZPO, OGH …“,
-  Bereiche „§§ 87 bis 93“ in der Reihenfolge des Gesetzes, die Buchstabenparagraphen dazwischen eingeschlossen; die Reihenfolge und die Dokumentnummern
+* **Welche Paragraphen ein Modul modelliert:** die erste Spalte der Zeile `-- Modultabelle:` in `AustrianLawLean/ZPO/*.lean` (‚§§ 239, 240 ZPO, OGH …‘,
+  Bereiche ‚§§ 87 bis 93‘ in der Reihenfolge des Gesetzes, die Buchstabenparagraphen dazwischen eingeschlossen; die Reihenfolge und die Dokumentnummern
   (`NOR…`) stehen in `site/gesetze/ZPO.json`). Module ohne solche Zeile (die Diagramm-Module selbst) kommen nicht vor.
 * **Welcher Paragraph welchen zitiert:** die Kanten `intern` (und `sicher`) aus `tools/verweisgraph.py` für die ZPO, offline aus der Gesamtfassung im Zwischenspeicher.
   Eine Kante zwischen zwei Modulen entsteht, wenn ein Paragraph des ersten einen des zweiten zitiert (verschiedene Module, mehrfach zitierte Paare zählen einmal).
+
+`--pruefen` vergleicht mit dem **lokalen Zwischenspeicher** (wie `verify/check_sources.sh` Schritt 17): Liegt dort eine neuere Gesamtfassung der ZPO als bei der letzten Erzeugung,
+meldet es VERALTET, ohne dass der Branch etwas dafür kann; dann neu erzeugen. Fehlt die Gesamtfassung (die CI hat keinen Zwischenspeicher), endet es mit Ausgang 2 und überspringt den Vergleich.
+Ein neues ZPO-Modul mit Modultabelle verlangt einen Lauf (`verify/test_zpo_verweise.py` meldet es ohne Zwischenspeicher).
 
 Das Ergebnis ist eine Darstellung von Textverweisen, keine Rechtsaussage. Nur Standardbibliothek.
 """
@@ -35,7 +39,7 @@ KOPF = "-- Fassung des Gesetzestextes: "
 
 
 def paragraphen_universum() -> tuple[list[str], dict[str, str]]:
-    """Paragraphen der ZPO in der Reihenfolge des Gesetzes (ohne „§ “) und ihre Dokumentnummern aus `site/gesetze/ZPO.json`."""
+    """Paragraphen der ZPO in der Reihenfolge des Gesetzes (ohne ‚§ ‘) und ihre Dokumentnummern aus `site/gesetze/ZPO.json`."""
     daten = json.loads((ROOT / "site" / "gesetze" / "ZPO.json").read_text(encoding="utf-8"))
     folge, nor = [], {}
     for e in daten["eintraege"]:
@@ -47,7 +51,7 @@ def paragraphen_universum() -> tuple[list[str], dict[str, str]]:
 
 
 def paragraphen_der_zeile(zeile: str, folge: list[str]) -> tuple[str, list[str]]:
-    """Der Text der Bestimmungen („§§ 87 bis 93“) und ihre Paragraphen aus der ersten Spalte einer Modultabellen-Zeile („§§ 87 bis 93 ZPO, OGH …“).
+    """Der Text der Bestimmungen (‚§§ 87 bis 93‘) und ihre Paragraphen aus der ersten Spalte einer Modultabellen-Zeile (‚§§ 87 bis 93 ZPO, OGH …‘).
     Leer, wenn die Zeile keine ZPO-Paragraphen nennt."""
     erste = zeile.split(" | ", 1)[0]
     m = re.match(r"(§§?\s+(.*?))\s+ZPO\b", erste)
@@ -61,11 +65,11 @@ def paragraphen_der_zeile(zeile: str, folge: list[str]) -> tuple[str, list[str]]
             if von in folge and bis in folge and folge.index(von) <= folge.index(bis):
                 aus += folge[folge.index(von):folge.index(bis) + 1]
             else:
-                raise ValueError(f"Bereich „{teil}“: Anfang oder Ende kein Paragraph der ZPO")
+                raise ValueError(f"Bereich ‚{teil}‘: Anfang oder Ende kein Paragraph der ZPO")
         elif re.fullmatch(r"\d+[a-z]*", teil.strip()):
             aus.append(teil.strip())
         else:
-            raise ValueError(f"nicht lesbarer Paragraph „{teil}“ in „{erste}“")
+            raise ValueError(f"nicht lesbarer Paragraph ‚{teil}‘ in ‚{erste}‘")
     return m.group(1), aus
 
 
@@ -106,7 +110,7 @@ def kanten_der_module(vg_kanten: list[dict], modul_von: dict[str, list[str]]) ->
 
 
 def kurz(text: str, ps: list[str]) -> str:
-    """Kurzform der Bestimmungen: der Text, wenn er höchstens 24 Zeichen hat, sonst „§§ a, b, …“ mit den ersten zwei Paragraphen."""
+    """Kurzform der Bestimmungen: der Text, wenn er höchstens 24 Zeichen hat, sonst ‚§§ a, b, …‘ mit den ersten zwei Paragraphen."""
     return text if len(text) <= 24 else f"§§ {ps[0]}, {ps[1]}, …"
 
 
@@ -134,7 +138,7 @@ def lean_text(module: dict[str, tuple[str, list[str]]], nor: dict[str, str], paa
         "  name : String",
         "  /-- Die Bestimmungen aus der Modultabelle, als Text. -/",
         "  bestimmungen : String",
-        "  /-- Kurzform für die Beschriftung im Diagramm: bis zu drei Paragraphen, sonst die ersten zwei und „…“. -/",
+        "  /-- Kurzform für die Beschriftung im Diagramm: bis zu drei Paragraphen, sonst die ersten zwei und ‚…‘. -/",
         "  kurz : String",
         "  /-- Dokumentnummer (`NOR…`) der ersten Bestimmung im RIS. -/",
         "  nor : String",
@@ -148,7 +152,7 @@ def lean_text(module: dict[str, tuple[str, list[str]]], nor: dict[str, str], paa
         "  nach : String",
         "  /-- Zahl der verschiedenen Paare (zitierender, zitierter Paragraph). -/",
         "  anzahl : Nat",
-        "  /-- Das erste Paar, als Text („§ 194 → § 180“). -/",
+        "  /-- Das erste Paar, als Text (‚§ 194 → § 180‘). -/",
         "  beispiel : String",
         "  deriving DecidableEq, Repr",
         "",
@@ -177,7 +181,8 @@ def erzeugen() -> tuple[str, str]:
             modul_von.setdefault(p, []).append(n)
     bst = vg.Bestand()
     gid = bst.finde("ZPO")
-    if gid is None:
+    # Das Namensverzeichnis kommt aus eingecheckten Dateien: `finde` kennt die ZPO auch dann, wenn ihre Gesamtfassung fehlt (CI ohne Zwischenspeicher).
+    if gid is None or gid not in bst.dateien:
         raise FileNotFoundError("keine Gesamtfassung der ZPO im Zwischenspeicher (python3 tools/verweise.py ZPO holt sie)")
     erg = bst.gesetz(gid)
     paare = kanten_der_module(erg["kanten"], modul_von)

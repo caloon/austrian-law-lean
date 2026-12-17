@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 # Wiedereinsetzung in den vorigen Stand (§§ 146, 148 ZPO) als Diagramm
 
 Dieses Modul **ändert `ZPO/VersaeumungWiedereinsetzung.lean` nicht**. Es zeichnet die Prüfung `wiedereinsetzungPflicht` als Entscheidungsbaum (DOT, `Grundlagen/Diagramm.lean`) für die Seite
-„Zivilprozess (ZPO)“ der Webseite und rechnet für einen Antrag den **Weg** durch das Diagramm aus. Der Rechtstext (§ 146 `NOR12020279`, § 148 `NOR12020281`; RIS, Fassung vom 16. Dezember 2026)
+‚Zivilprozess (ZPO)‘ der Webseite und rechnet für einen Antrag den **Weg** durch das Diagramm aus. Der Rechtstext (§ 146 `NOR12020279`, § 148 `NOR12020281`; RIS, Fassung vom 16. Dezember 2026)
 und die Rechtsprechung stehen in `ZPO/VersaeumungWiedereinsetzung.lean`; hier kommt keine neue Rechtsquelle hinzu und keine Rechtsfolge, die dort nicht schon steht.
 
 ## Das Diagramm
@@ -15,7 +15,7 @@ und drei Entscheidungsknoten in der Reihenfolge der Funktion `wiedereinsetzungPf
 
 * `unzureichend`: Ist der Antrag ausschließlich auf Umstände gestützt, die das Gericht schon für unzureichend befunden hat, die Frist zu verlängern oder die Tagsatzung zu erstrecken
   (§ 146 Abs 2)? Dann `ausgeschlossen` (rot); feststehend schlägt offen.
-* `voraussetzung`: Waren die Partei verhindert, der Ausschluss die Folge und bestimmt das Gesetz nichts anderes (§ 146 Abs 1 Satz 1)? Nein: `nichtGeregelt` (grau), kein „nein“.
+* `voraussetzung`: Waren die Partei verhindert, der Ausschluss die Folge und bestimmt das Gesetz nichts anderes (§ 146 Abs 1 Satz 1)? Nein: `nichtGeregelt` (grau), kein ‚nein‘.
 * `wertung`: die **dreiwertige** Entscheidung: Das Hindernis war ein unvorhergesehenes oder unabwendbares Ereignis (`Wertung`) und das Verschulden hindert die Bewilligung nicht
   (kein Verschulden oder minderer Grad des Versehens: `ja`; höherer Grad: `offen`, Satz 2 sagt dazu nichts). `ja`: `besteht` (grün, die Wiedereinsetzung ist zu bewilligen),
   `nein`: `nichtGeregelt`, `offen`: `offen` (gelb).
@@ -39,7 +39,7 @@ Die Endknoten sind die Ausgänge von `Ausgang`: grün `besteht`, rot `ausgeschlo
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Wiedereinsetzung (§§ 146, 148 ZPO) als Diagramm mit der Antragsfrist von 14 Tagen und dem dreiwertigen Entscheidungsbaum von `VersaeumungWiedereinsetzung.wiedereinsetzungPflicht`, Links auf Code und RIS | `weg_endet_im_ergebnis`, `weg_folgt_kanten`, `endknoten_erreichbar`, `antragsfrist_diagramm`, `wiedereinsetzung_verlinkt`
+-- Modultabelle: Wiedereinsetzung (§§ 146, 148 ZPO) als Diagramm mit der Antragsfrist von 14 Tagen und dem dreiwertigen Entscheidungsbaum von `VersaeumungWiedereinsetzung.wiedereinsetzungPflicht`, Links auf Code und RIS | `weg_endet_im_ergebnis`, `weg_antworten`, `weg_folgt_kanten`, `endknoten_erreichbar`, `antragsfrist_diagramm`, `wiedereinsetzung_verlinkt`
 
 namespace AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 
@@ -67,7 +67,7 @@ def Ausgang.knotenId : Ausgang → String
   | .nichtGeregelt => "nichtGeregelt"
   | .offen => "offen"
 
-/-- Das Diagramm der Wiedereinsetzung (drei Entscheidungsknoten, ein Anfang, vier Endknoten, zehn Kanten), aus `wiedereinsetzungPflicht`. -/
+/-- Das Diagramm der Wiedereinsetzung (drei Entscheidungsknoten, ein Anfang, vier Endknoten, acht Kanten), aus `wiedereinsetzungPflicht`. -/
 def wiedereinsetzungDiagramm : Diagramm where
   titel := "Wiedereinsetzung in den vorigen Stand (§§ 146, 148 ZPO)"
   richtung := .obenUnten
@@ -111,6 +111,27 @@ theorem weg_endet_im_ergebnis (a : Wiedereinsetzungsantrag) :
   split <;> try rfl
   generalize Wertung.und a.ereignis (verschuldenHindertNicht a.verschulden) = w
   cases w <;> rfl
+
+/-- Der Text einer Wertung als Beschriftung der Kante (‚ja‘, ‚nein‘, ‚offen‘). -/
+def wertungText : Wertung → String
+  | .ja => "ja"
+  | .nein => "nein"
+  | .offen => "offen"
+
+/-- Die Antworten auf die Fragen der Knoten entlang des Weges, aus den Bedingungen der Funktion: ‚ja‘ bei `unzureichend` heißt ausgeschlossen; bei `voraussetzung` führt ‚ja‘ weiter zur Wertung, ‚nein‘ zu
+    ‚nicht geregelt‘; die Wertung selbst ist dreiwertig. -/
+def antworten (a : Wiedereinsetzungsantrag) : List String :=
+  if a.ausschliesslichAufBereitsUnzureichendeUmstaendeGestuetzt then ["ja"]
+  else if a.gesetzBestimmtAnderes || !a.verhindert || !a.ausschlussAlsFolge then ["nein", "nein"]
+  else ["nein", "ja", wertungText (Wertung.und a.ereignis (verschuldenHindertNicht a.verschulden))]
+
+/-- **Satz (‚ja‘, ‚nein‘ und ‚offen‘ stehen an der richtigen Kante):** Die Beschriftungen ‚ja‘, ‚nein‘ und ‚offen‘ der Kanten auf dem Weg, aus dem Diagramm gelesen, sind genau die Antworten auf die Bedingungen von
+    `wiedereinsetzungPflicht` (`antworten`); die Frist an der ersten Kante ist keine Antwort. Der Text der Frage im Knoten ist nicht gebunden (nur über den Link zur Prüfung). -/
+theorem weg_antworten (a : Wiedereinsetzungsantrag) : antwortenAufWeg wiedereinsetzungDiagramm (weg a) = antworten a := by
+  unfold weg antworten
+  split <;> try decide
+  split <;> try decide
+  cases Wertung.und a.ereignis (verschuldenHindertNicht a.verschulden) <;> decide
 
 /-- **Satz (der Weg ist ein Weg im Diagramm):** Für jeden Antrag ist jedes aufeinanderfolgende Paar von `weg a` eine Kante von `wiedereinsetzungDiagramm`. -/
 theorem weg_folgt_kanten (a : Wiedereinsetzungsantrag) : folgtKanten wiedereinsetzungDiagramm (weg a) = true := by
@@ -157,7 +178,7 @@ theorem wiedereinsetzungDiagramm_zaehlen :
     wiedereinsetzungDiagramm.knoten.length = 8 ∧ wiedereinsetzungDiagramm.endknoten.length = 4 ∧
     wiedereinsetzungDiagramm.kanten.length = 8 ∧ wiedereinsetzungDiagramm.zeilen.length = 22 := by decide +kernel
 
-/-- Das Diagramm zum Beispiel: Ist das Ereignis nicht entschieden (`offen`), endet der Weg bei „offen“. -/
+/-- Das Diagramm zum Beispiel: Ist das Ereignis nicht entschieden (`offen`), endet der Weg bei ‚offen‘. -/
 def beispiel : Diagramm := markiere wiedereinsetzungDiagramm (weg { muster with ereignis := .offen })
 
 end AustrianLawLean.ZPO.DiagrammWiedereinsetzung

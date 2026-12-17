@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.Verfahrensgang
 # Mahnverfahren und Rechtsmittel (§§ 244, 501, 502 ZPO) als Diagramme
 
 Dieses Modul **ändert `ZPO/Verfahrensgang.lean` nicht**. Es zeichnet drei Prüffunktionen dieses Moduls als Entscheidungsbäume (DOT, `Grundlagen/Diagramm.lean`) für die Seite
-„Zivilprozess (ZPO)“ der Webseite und rechnet für einen Sachverhalt den **Weg** durch das Diagramm aus. Der Rechtstext (§ 244 `NOR40106062`, § 501 `NOR40106070` bis
+‚Zivilprozess (ZPO)‘ der Webseite und rechnet für einen Sachverhalt den **Weg** durch das Diagramm aus. Der Rechtstext (§ 244 `NOR40106062`, § 501 `NOR40106070` bis
 31. Dezember 2026 und `NOR40279836` ab 1. Jänner 2027, § 502 `NOR40243637`; RIS, Fassung vom 4. beziehungsweise 7. Dezember 2026) und die Rechtsprechung stehen in
 `ZPO/Verfahrensgang.lean`; hier kommt keine neue Rechtsquelle hinzu und keine Rechtsfolge, die dort nicht schon steht.
 
@@ -13,7 +13,7 @@ Dieses Modul **ändert `ZPO/Verfahrensgang.lean` nicht**. Es zeichnet drei Prüf
 
 * **`mahnDiagramm`** (`Verfahrensgang.mahnverfahren`, § 244 Abs 1 und 2): sieben Entscheidungsknoten in der Reihenfolge des Gesetzes (nicht nur Zahlung, Betrag über
   der Grenze, Zahlungsauftrag, Zurückweisung, Forderung nicht zahlbar, Ausland, Unschlüssigkeit) und acht Endknoten (die Ausgänge von `Mahnausgang`: Zahlungsbefehl, Zahlungsauftrag
-  und sechs Gründe, aus denen kein Zahlungsbefehl ergeht). Jeder Entscheidungsknoten hat die Form „liegt das Hindernis vor?“: ja verlässt den Baum, nein führt zum nächsten Knoten.
+  und sechs Gründe, aus denen kein Zahlungsbefehl ergeht). Jeder Entscheidungsknoten hat die Form ‚liegt das Hindernis vor?‘: ja verlässt den Baum, nein führt zum nächsten Knoten.
 * **`berufungDiagramm`** (`Verfahrensgang.berufungsgrundZulaessig`, § 501 Abs 1 und 2 mit § 636 Abs 7): ob ein Berufungsgrund zulässig ist. Nichtigkeit und unrichtige rechtliche
   Beurteilung immer; die übrigen Gründe (etwa die Tatsachenrüge) nur, wenn eine Ausnahme des § 502 Abs 4 und 5 vorliegt oder der Streitgegenstand die Bagatellgrenze übersteigt (2 700 Euro
   für Entscheidungen erster Instanz bis 31. Dezember 2026, danach 3 500 Euro). Dazu der Beginn: das Urteil und die Berufungsfrist von vier Wochen (§ 464 Abs 1, gestrichelt).
@@ -25,8 +25,9 @@ Alle Beschriftungen mit Beträgen kommen aus den Konstanten des Moduls (`grenzeM
 
 ## Farben (diese Diagramme)
 
-Grün: die Rechtsfolge tritt ein (Zahlungsbefehl, Berufungsgrund zulässig). Rot: die Norm schließt es aus (kein Zahlungsbefehl, Berufungsgrund nicht zulässig, Revision jedenfalls
-unzulässig). Gelb: offen. Grau: nicht modelliert (Zahlungsauftrag nach §§ 555 bis 559).
+Grün: die Rechtsfolge tritt ein (Zahlungsbefehl, Berufungsgrund zulässig). Rot: die Norm schließt es aus (kein Zahlungsbefehl nach § 244 Abs 2, Berufungsgrund nicht zulässig, Revision
+jedenfalls unzulässig). Gelb: offen. Grau: nicht geregelt oder nicht modelliert: ‚nicht nur Zahlung‘ und ‚über der Grenze‘ (Abs 1 regelt dazu nichts; ‚darf nicht erlassen werden‘ sagt nur Abs 2) und
+der Zahlungsauftrag (§§ 555 bis 559).
 
 ## Befunde
 
@@ -47,7 +48,7 @@ unzulässig). Gelb: offen. Grau: nicht modelliert (Zahlungsauftrag nach §§ 555
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Mahnverfahren (§ 244), zulässige Berufungsgründe (§ 501) und Revisionsgrenzen (§ 502) der ZPO als Diagramme mit Weg durch den Entscheidungsbaum und Links auf Code und RIS | `mahnWeg_endet_im_ergebnis`, `berufungWeg_endet_im_ergebnis`, `revisionWeg_endet_im_ergebnis`, `revision_grenze_nicht_zugelassen`, `berufungsfrist_diagramm`
+-- Modultabelle: Mahnverfahren (§ 244), zulässige Berufungsgründe (§ 501) und Revisionsgrenzen (§ 502) der ZPO als Diagramme mit Weg durch den Entscheidungsbaum und Links auf Code und RIS | `mahnWeg_endet_im_ergebnis`, `mahnWeg_antworten`, `berufungWeg_endet_im_ergebnis`, `revisionWeg_endet_im_ergebnis`, `revision_grenze_nicht_zugelassen`, `berufungsfrist_diagramm`
 
 namespace AustrianLawLean.ZPO.DiagrammVerfahrensgang
 
@@ -84,8 +85,8 @@ def mahnDiagramm : Diagramm where
       kn "schluessig" "Klage unschlüssig?\n(§ 244 Abs 2 Z 4)" .zwischen ``Verfahrensgang.Mahnklage.unschluessig "NOR40106062",
       kn "zahlungsbefehl" "bedingter Zahlungsbefehl\n(ohne Verhandlung)" .erfuellt ``Verfahrensgang.Mahnausgang.zahlungsbefehl "NOR40106062",
       kn "zahlungsauftrag" "Zahlungsauftrag\n(nicht modelliert)" .ende ``Verfahrensgang.Mahnausgang.zahlungsauftrag "NOR40106062",
-      kn "keinNurZahlung" "kein Zahlungsbefehl:\nnicht nur Zahlung" .verletzt ``Verfahrensgang.Hindernis.nichtNurZahlung "NOR40106062",
-      kn "keinUeberGrenze" "kein Zahlungsbefehl:\nüber der Grenze" .verletzt ``Verfahrensgang.Hindernis.ueberGrenze "NOR40106062",
+      kn "keinNurZahlung" "kein Zahlungsbefehl:\nnicht nur Zahlung" .ende ``Verfahrensgang.Hindernis.nichtNurZahlung "NOR40106062",
+      kn "keinUeberGrenze" "kein Zahlungsbefehl:\nüber der Grenze" .ende ``Verfahrensgang.Hindernis.ueberGrenze "NOR40106062",
       kn "keinZurueckzuweisen" "kein Zahlungsbefehl:\nKlage zurückzuweisen" .verletzt ``Verfahrensgang.Hindernis.klageZurueckzuweisen "NOR40106062",
       kn "keinNichtZahlbar" "kein Zahlungsbefehl:\nForderung nicht zahlbar" .verletzt ``Verfahrensgang.Hindernis.forderungNichtZahlbar "NOR40106062",
       kn "keinAusland" "kein Zahlungsbefehl:\nAusland" .verletzt ``Verfahrensgang.Hindernis.ausland "NOR40106062",
@@ -140,6 +141,26 @@ theorem mahnWeg_folgt_kanten (k : Mahnklage) : folgtKanten mahnDiagramm (mahnWeg
   all_goals (split <;> try decide)
   all_goals (split <;> decide)
 
+/-- Die Antworten auf die Fragen der Knoten entlang des Weges, aus den Bedingungen der Funktion: ‚ja‘ heißt, das Hindernis liegt vor (und der Baum wird verlassen), ‚nein‘ führt zum nächsten Knoten. -/
+def mahnAntworten (k : Mahnklage) : List String :=
+  bisErstesJa [!k.nurZahlung, decide (grenzeMahnverfahren < k.betrag), k.zahlungsauftragVorrang, k.zurueckzuweisen, k.nichtZahlbar, k.ausland, k.unschluessig]
+
+/-- **Satz (‚ja‘ und ‚nein‘ stehen an der richtigen Kante):** Die Beschriftungen ‚ja‘ und ‚nein‘ der Kanten auf dem Weg, aus dem Diagramm gelesen, sind genau die Antworten auf die Prüfungen der Funktion
+    (`mahnAntworten`): Wer das Hindernis erfüllt, nimmt die ‚ja‘-Kante. Vertauscht jemand ‚ja‘ und ‚nein‘ an einer Kante, bricht der Satz. Der Text der Frage im Knoten ist nicht gebunden (nur über den Link zur Prüfung). -/
+theorem mahnWeg_antworten (k : Mahnklage) : antwortenAufWeg mahnDiagramm (mahnWeg k) = mahnAntworten k := by
+  unfold mahnWeg mahnAntworten
+  by_cases hb : grenzeMahnverfahren < k.betrag
+  · rw [decide_eq_true hb]
+    split <;> simp_all [bisErstesJa] <;> decide
+  · rw [decide_eq_false hb]
+    split
+    all_goals (try split)
+    all_goals (try split)
+    all_goals (try split)
+    all_goals (try split)
+    all_goals (try split)
+    all_goals (simp_all [bisErstesJa] <;> decide)
+
 /-- Jedes Ergebnis des Mahnverfahrens hat einen Endknoten im Diagramm. -/
 theorem mahnausgang_endknoten (a : Mahnausgang) : Mahnausgang.knotenId a ∈ mahnDiagramm.endknoten.map (·.id) := by
   cases a with
@@ -188,10 +209,10 @@ theorem mahnBeispiel_weg :
 /-- Datum als Text: `31. 12. 2026`. -/
 private def datumText (d : Datum) : String := s!"{d.tag}. {d.monat}. {d.jahr}"
 
-/-- Die Dauer der Berufungsfrist als Text, aus `fristTage`: vier Wochen als `28 Tage`. -/
-def berufungsfristText : String := s!"{fristTage} Tage"
+/-- Die Dauer der Berufungsfrist als Text, aus `fristTage`: vier Wochen als `28 Tagen` (‚Berufung binnen 28 Tagen‘). -/
+def berufungsfristText : String := s!"{fristTage} Tagen"
 
-/-- Das Diagramm der Berufungsgründe (sechs Knoten, ein Anfang und zwei Endknoten, sechs Kanten), aus `berufungsgrundZulaessig` mit dem Beginn der Berufungsfrist. -/
+/-- Das Diagramm der Berufungsgründe (sechs Knoten: der Anfang, drei Entscheidungen und zwei Endknoten; sieben Kanten), aus `berufungsgrundZulaessig` mit dem Beginn der Berufungsfrist. -/
 def berufungDiagramm : Diagramm where
   titel := "Zulässige Berufungsgründe (§ 501 ZPO)"
   richtung := .obenUnten
@@ -231,6 +252,18 @@ theorem berufungWeg_endet_im_ergebnis (grund : Berufungsgrund) (d : Datum) (g : 
   cases grund <;> simp only [berufungWeg, berufungsgrundZulaessig] <;> try rfl
   cases a <;> simp <;> split <;> simp_all
 
+/-- Die Antworten auf die Fragen entlang des Weges (die übrigen Beschriftungen, etwa die Gründe, sind keine Antworten): nur bei den übrigen Gründen wird die Ausnahme und dann die Grenze gefragt. -/
+def berufungAntworten (grund : Berufungsgrund) (entscheidung : Datum) (streitgegenstand : Nat) (ausnahme502 : Bool) : List String :=
+  match grund with
+  | .uebrige => bisErstesJa [ausnahme502, decide (grenzeBagatelle entscheidung < streitgegenstand)]
+  | _ => []
+
+/-- **Satz (‚ja‘ und ‚nein‘ stehen an der richtigen Kante):** Die ‚ja‘ und ‚nein‘ der Kanten auf dem Weg sind die Antworten auf die Bedingungen von `berufungsgrundZulaessig` (Ausnahme, Grenze). -/
+theorem berufungWeg_antworten (grund : Berufungsgrund) (d : Datum) (g : Nat) (a : Bool) :
+    antwortenAufWeg berufungDiagramm (berufungWeg grund d g a) = berufungAntworten grund d g a := by
+  cases grund <;> simp only [berufungWeg, berufungAntworten] <;> try decide
+  cases a <;> by_cases h : grenzeBagatelle d < g <;> simp [h, bisErstesJa] <;> decide
+
 /-- **Satz (der Weg ist ein Weg im Diagramm):** Jedes Paar aufeinanderfolgender Knoten von `berufungWeg` ist eine Kante von `berufungDiagramm`. -/
 theorem berufungWeg_folgt_kanten (grund : Berufungsgrund) (d : Datum) (g : Nat) (a : Bool) :
     folgtKanten berufungDiagramm (berufungWeg grund d g a) = true := by
@@ -252,11 +285,16 @@ theorem berufung_verlinkt : alleKnotenVerlinkt berufungDiagramm = true := by dec
 /-- Das Diagramm ist wohlgeformt. -/
 theorem berufungDiagramm_wohlgeformt : berufungDiagramm.Wohlgeformt := by decide
 
+/-- **Das Diagramm in Zahlen:** sechs Knoten (zwei Endknoten), sieben Kanten; die DOT-Datei hat 6 + 6 + 7 = 19 Zeilen. -/
+theorem berufungDiagramm_zaehlen :
+    berufungDiagramm.knoten.length = 6 ∧ berufungDiagramm.endknoten.length = 2 ∧ berufungDiagramm.kanten.length = 7 ∧
+    berufungDiagramm.zeilen.length = 19 := by decide +kernel
+
 /-- **Satz (die Berufungsfrist des Diagramms ist die des Moduls):** Die Kante vom Urteil zur Berufung trägt `fristTage` Tage, und `fristEnde` addiert genau diese Tage; in
     Tagen sind das vier Wochen. -/
 theorem berufungsfrist_diagramm :
-    berufungsfristText = "28 Tage" ∧ fristTage = 4 * 7 ∧ (∀ beginn, fristEnde beginn = beginn + fristTage) ∧
-    berufungDiagramm.kanten.any (fun e => e.frist && e.beschriftung.startsWith s!"Berufung binnen {fristTage} Tage") = true := by
+    berufungsfristText = "28 Tagen" ∧ fristTage = 4 * 7 ∧ (∀ beginn, fristEnde beginn = beginn + fristTage) ∧
+    berufungDiagramm.kanten.any (fun e => e.frist && e.beschriftung.startsWith s!"Berufung binnen {fristTage} Tagen") = true := by
   refine ⟨by decide, by decide, fun _ => rfl, by decide +kernel⟩
 
 /-- Das Diagramm zum Beispiel: Tatsachenrüge in einer Entscheidung vom 1. 12. 2026 bei 3 000 Euro Streitgegenstand: zulässig. -/
@@ -276,7 +314,7 @@ theorem revision_grenze_nicht_zugelassen (g : Nat) (h : grenzeRevision < g) :
   simp [revisionJedenfallsUnzulaessig, grenzeRevision, grenzeRevisionNichtZugelassen, h']
   rfl
 
-/-- Das Diagramm der Revision (fünf Entscheidungs- und zwei Endknoten, sieben Kanten), aus `revisionJedenfallsUnzulaessig`. -/
+/-- Das Diagramm der Revision (fünf Knoten: drei Entscheidungsknoten, der erste zugleich der Anfang, und zwei Endknoten; sechs Kanten), aus `revisionJedenfallsUnzulaessig`. -/
 def revisionDiagramm : Diagramm where
   titel := "Revision jedenfalls unzulässig? (§ 502 Abs 2 und 3 ZPO)"
   richtung := .obenUnten
@@ -311,6 +349,16 @@ theorem revisionWeg_endet_im_ergebnis (g : Nat) (nz a : Bool) :
   unfold revisionWeg revisionJedenfallsUnzulaessig grenzeRevisionNichtZugelassen grenzeRevision
   by_cases h1 : g ≤ 500000 <;> by_cases h2 : g ≤ 3000000 <;> cases a <;> cases nz <;> simp [h1, h2]
 
+/-- Die Antworten auf die Fragen der Knoten entlang des Weges: Ausnahme, Grenze von 5 000 Euro, nicht zugelassen und Grenze von 30 000 Euro. -/
+def revisionAntworten (g : Nat) (nichtZugelassen ausnahme : Bool) : List String :=
+  bisErstesJa [ausnahme, decide (g ≤ grenzeRevision), nichtZugelassen && decide (g ≤ grenzeRevisionNichtZugelassen)]
+
+/-- **Satz (‚ja‘ und ‚nein‘ stehen an der richtigen Kante):** Die ‚ja‘ und ‚nein‘ der Kanten auf dem Weg sind die Antworten auf die Bedingungen von `revisionJedenfallsUnzulaessig`. -/
+theorem revisionWeg_antworten (g : Nat) (nz a : Bool) :
+    antwortenAufWeg revisionDiagramm (revisionWeg g nz a) = revisionAntworten g nz a := by
+  unfold revisionWeg revisionAntworten
+  cases a <;> cases nz <;> by_cases h2 : g ≤ grenzeRevision <;> by_cases h3 : g ≤ grenzeRevisionNichtZugelassen <;> simp [h2, h3, bisErstesJa] <;> decide
+
 /-- **Satz (der Weg ist ein Weg im Diagramm).** -/
 theorem revisionWeg_folgt_kanten (g : Nat) (nz a : Bool) : folgtKanten revisionDiagramm (revisionWeg g nz a) = true := by
   unfold revisionWeg
@@ -331,6 +379,11 @@ theorem revision_verlinkt : alleKnotenVerlinkt revisionDiagramm = true := by dec
 
 /-- Das Diagramm ist wohlgeformt. -/
 theorem revisionDiagramm_wohlgeformt : revisionDiagramm.Wohlgeformt := by decide
+
+/-- **Das Diagramm in Zahlen:** fünf Knoten (zwei Endknoten), sechs Kanten; die DOT-Datei hat 6 + 5 + 6 = 17 Zeilen. -/
+theorem revisionDiagramm_zaehlen :
+    revisionDiagramm.knoten.length = 5 ∧ revisionDiagramm.endknoten.length = 2 ∧ revisionDiagramm.kanten.length = 6 ∧
+    revisionDiagramm.zeilen.length = 17 := by decide +kernel
 
 /-- Das Diagramm zum Beispiel: Entscheidungsgegenstand 20 000 Euro, Revision nicht zugelassen: jedenfalls unzulässig. -/
 def revisionBeispiel : Diagramm := markiere revisionDiagramm (revisionWeg 2000000 true false)
