@@ -10,6 +10,7 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "BeweisaufnahmeAusland290" [label="§§ 290, 291, …\nBeweisaufnahmeAusland290", URL="docs/AustrianLawLean/ZPO/BeweisaufnahmeAusland290.html", tooltip="§§ 290, 291, … BeweisaufnahmeAusland290", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020426/NOR12020426.html", fillcolor="#f2f2f2"];
   "BeweisaufnahmeRichter282" [label="§§ 282, 283, 284, 285\nBeweisaufnahmeRichter282", URL="docs/AustrianLawLean/ZPO/BeweisaufnahmeRichter282.html", tooltip="§§ 282, 283, 284, 285 BeweisaufnahmeRichter282", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020418/NOR12020418.html", fillcolor="#f2f2f2"];
   "Beweisregeln266" [label="§§ 266, 267, …\nBeweisregeln266", URL="docs/AustrianLawLean/ZPO/Beweisregeln266.html", tooltip="§§ 266, 267, … Beweisregeln266", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020401/NOR12020401.html", fillcolor="#f2f2f2"];
+  "ErneuerungUrkunden317" [label="§§ 317, 318, 319\nErneuerungUrkunden317", URL="docs/AustrianLawLean/ZPO/ErneuerungUrkunden317.html", tooltip="§§ 317, 318, 319 ErneuerungUrkunden317", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072250/NOR40072250.html", fillcolor="#f2f2f2"];
   "EuropaeischesMahnverfahren252" [label="§ 252\nEuropaeischesMahnverfahren252", URL="docs/AustrianLawLean/ZPO/EuropaeischesMahnverfahren252.html", tooltip="§ 252 EuropaeischesMahnverfahren252", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105047/NOR40105047.html", fillcolor="#f2f2f2"];
   "FristenFestsetzung" [label="§§ 123, 124, 128, 129\nFristenFestsetzung", URL="docs/AustrianLawLean/ZPO/FristenFestsetzung.html", tooltip="§§ 123, 124, 128, 129 FristenFestsetzung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020256/NOR12020256.html", fillcolor="#f2f2f2"];
   "Klage226" [label="§§ 226, 227, …\nKlage226", URL="docs/AustrianLawLean/ZPO/Klage226.html", tooltip="§§ 226, 227, … Klage226", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020360/NOR12020360.html", fillcolor="#f2f2f2"];
@@ -23,10 +24,12 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Parteienvortraege176" [label="§§ 176 bis 179\nParteienvortraege176", URL="docs/AustrianLawLean/ZPO/Parteienvortraege176.html", tooltip="§§ 176 bis 179 Parteienvortraege176", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020309/NOR12020309.html", fillcolor="#f2f2f2"];
   "ProtokollWiderspruch210" [label="§§ 210, 211, 212, 213\nProtokollWiderspruch210", URL="docs/AustrianLawLean/ZPO/ProtokollWiderspruch210.html", tooltip="§§ 210, 211, 212, 213 ProtokollWiderspruch210", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243652/NOR40243652.html", fillcolor="#f2f2f2"];
   "Prozesseinreden260" [label="§§ 260, 261, 265\nProzesseinreden260", URL="docs/AustrianLawLean/ZPO/Prozesseinreden260.html", tooltip="§§ 260, 261, 265 Prozesseinreden260", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172759/NOR40172759.html", fillcolor="#f2f2f2"];
+  "Prozessfaehigkeit" [label="§§ 1 bis 5\nProzessfaehigkeit", URL="docs/AustrianLawLean/ZPO/Prozessfaehigkeit.html", tooltip="§§ 1 bis 5 Prozessfaehigkeit", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192647/NOR40192647.html", fillcolor="#f2f2f2"];
   "Prozessfaehigkeitsmangel" [label="§§ 6 bis 10\nProzessfaehigkeitsmangel", URL="docs/AustrianLawLean/ZPO/Prozessfaehigkeitsmangel.html", tooltip="§§ 6 bis 10 Prozessfaehigkeitsmangel", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020136/NOR12020136.html", fillcolor="#f2f2f2"];
   "Prozessleitung180" [label="§§ 180 bis 186\nProzessleitung180", URL="docs/AustrianLawLean/ZPO/Prozessleitung180.html", tooltip="§§ 180 bis 186 Prozessleitung180", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243647/NOR40243647.html", fillcolor="#f2f2f2"];
   "Prozessvertretung" [label="§§ 26, 28, 29\nProzessvertretung", URL="docs/AustrianLawLean/ZPO/Prozessvertretung.html", tooltip="§§ 26, 28, 29 Prozessvertretung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020157/NOR12020157.html", fillcolor="#f2f2f2"];
   "Prozessvollmacht" [label="§§ 30 bis 33\nProzessvollmacht", URL="docs/AustrianLawLean/ZPO/Prozessvollmacht.html", tooltip="§§ 30 bis 33 Prozessvollmacht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192651/NOR40192651.html", fillcolor="#f2f2f2"];
+  "Sachverstaendige351" [label="§§ 351, 352, 353, 354\nSachverstaendige351", URL="docs/AustrianLawLean/ZPO/Sachverstaendige351.html", tooltip="§§ 351, 352, 353, 354 Sachverstaendige351", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020487/NOR12020487.html", fillcolor="#f2f2f2"];
   "SchriftsatzInhalt" [label="§§ 74 bis 78\nSchriftsatzInhalt", URL="docs/AustrianLawLean/ZPO/SchriftsatzInhalt.html", tooltip="§§ 74 bis 78 SchriftsatzInhalt", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020207/NOR12020207.html", fillcolor="#f2f2f2"];
   "SchriftsatzVerbesserung" [label="§§ 79, 81 bis 85\nSchriftsatzVerbesserung", URL="docs/AustrianLawLean/ZPO/SchriftsatzVerbesserung.html", tooltip="§§ 79, 81 bis 85 SchriftsatzVerbesserung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020212/NOR12020212.html", fillcolor="#f2f2f2"];
   "Sicherheitsleistung56" [label="§§ 56 bis 61\nSicherheitsleistung56", URL="docs/AustrianLawLean/ZPO/Sicherheitsleistung56.html", tooltip="§§ 56 bis 61 Sicherheitsleistung56", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020189/NOR12020189.html", fillcolor="#f2f2f2"];
@@ -36,6 +39,7 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "UnterbrechungAnwalt160" [label="§§ 160 bis 162\nUnterbrechungAnwalt160", URL="docs/AustrianLawLean/ZPO/UnterbrechungAnwalt160.html", tooltip="§§ 160 bis 162 UnterbrechungAnwalt160", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020293/NOR12020293.html", fillcolor="#f2f2f2"];
   "UnterbrechungVerfahren" [label="§§ 155 bis 159\nUnterbrechungVerfahren", URL="docs/AustrianLawLean/ZPO/UnterbrechungVerfahren.html", tooltip="§§ 155 bis 159 UnterbrechungVerfahren", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020288/NOR12020288.html", fillcolor="#f2f2f2"];
   "UnterbrechungWirkung163" [label="§§ 163 bis 167\nUnterbrechungWirkung163", URL="docs/AustrianLawLean/ZPO/UnterbrechungWirkung163.html", tooltip="§§ 163 bis 167 UnterbrechungWirkung163", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020296/NOR12020296.html", fillcolor="#f2f2f2"];
+  "UrkundenEchtheit311" [label="§§ 311, 312, …\nUrkundenEchtheit311", URL="docs/AustrianLawLean/ZPO/UrkundenEchtheit311.html", tooltip="§§ 311, 312, … UrkundenEchtheit311", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105049/NOR40105049.html", fillcolor="#f2f2f2"];
   "UrkundenVorlage299" [label="§§ 299, 300, …\nUrkundenVorlage299", URL="docs/AustrianLawLean/ZPO/UrkundenVorlage299.html", tooltip="§§ 299, 300, … UrkundenVorlage299", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243662/NOR40243662.html", fillcolor="#f2f2f2"];
   "UrkundenVorlageVerweigerung305" [label="§§ 305, 306, …\nUrkundenVorlageVerweigerung305", URL="docs/AustrianLawLean/ZPO/UrkundenVorlageVerweigerung305.html", tooltip="§§ 305, 306, … UrkundenVorlageVerweigerung305", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020441/NOR12020441.html", fillcolor="#f2f2f2"];
   "Urkundenbeweis292" [label="§§ 292, 293, …\nUrkundenbeweis292", URL="docs/AustrianLawLean/ZPO/Urkundenbeweis292.html", tooltip="§§ 292, 293, … Urkundenbeweis292", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072247/NOR40072247.html", fillcolor="#f2f2f2"];
@@ -52,6 +56,11 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "VersaeumungWiedereinsetzung" [label="§§ 144, 145, …\nVersaeumungWiedereinsetzung", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html", tooltip="§§ 144, 145, … VersaeumungWiedereinsetzung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020277/NOR12020277.html", fillcolor="#f2f2f2"];
   "VorbereitendeTagsatzung257" [label="§§ 257, 258, 259\nVorbereitendeTagsatzung257", URL="docs/AustrianLawLean/ZPO/VorbereitendeTagsatzung257.html", tooltip="§§ 257, 258, 259 VorbereitendeTagsatzung257", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030237/NOR40030237.html", fillcolor="#f2f2f2"];
   "Wiedereroeffnung194" [label="§§ 194, 195, 196\nWiedereroeffnung194", URL="docs/AustrianLawLean/ZPO/Wiedereroeffnung194.html", tooltip="§§ 194, 195, 196 Wiedereroeffnung194", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020327/NOR12020327.html", fillcolor="#f2f2f2"];
+  "ZeugenAusbleiben333" [label="§§ 333, 334, …\nZeugenAusbleiben333", URL="docs/AustrianLawLean/ZPO/ZeugenAusbleiben333.html", tooltip="§§ 333, 334, … ZeugenAusbleiben333", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020469/NOR12020469.html", fillcolor="#f2f2f2"];
+  "ZeugenLadung327" [label="§§ 327, 328, …\nZeugenLadung327", URL="docs/AustrianLawLean/ZPO/ZeugenLadung327.html", tooltip="§§ 327, 328, … ZeugenLadung327", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020463/NOR12020463.html", fillcolor="#f2f2f2"];
+  "ZeugenRechtsmittel345" [label="§§ 345, 348, 349, 350\nZeugenRechtsmittel345", URL="docs/AustrianLawLean/ZPO/ZeugenRechtsmittel345.html", tooltip="§§ 345, 348, 349, 350 ZeugenRechtsmittel345", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020481/NOR12020481.html", fillcolor="#f2f2f2"];
+  "ZeugenVernehmung339" [label="§§ 339, 340, …\nZeugenVernehmung339", URL="docs/AustrianLawLean/ZPO/ZeugenVernehmung339.html", tooltip="§§ 339, 340, … ZeugenVernehmung339", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020475/NOR12020475.html", fillcolor="#f2f2f2"];
+  "ZeugnisVerweigerung320" [label="§§ 320, 322, …\nZeugnisVerweigerung320", URL="docs/AustrianLawLean/ZPO/ZeugnisVerweigerung320.html", tooltip="§§ 320, 322, … ZeugnisVerweigerung320", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271318/NOR40271318.html", fillcolor="#f2f2f2"];
   "ZustellungOeffentlichKurator" [label="§§ 112, 115 bis 119\nZustellungOeffentlichKurator", URL="docs/AustrianLawLean/ZPO/ZustellungOeffentlichKurator.html", tooltip="§§ 112, 115 bis 119 ZustellungOeffentlichKurator", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40007669/NOR40007669.html", fillcolor="#f2f2f2"];
   "ZustellungZivilprozess" [label="§§ 87 bis 93\nZustellungZivilprozess", URL="docs/AustrianLawLean/ZPO/ZustellungZivilprozess.html", tooltip="§§ 87 bis 93 ZustellungZivilprozess", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124563/NOR40124563.html", fillcolor="#f2f2f2"];
   "Auktorbenennung" -> "Nebenintervention" [label="2×, z. B. § 25 → § 18"];
@@ -62,6 +71,11 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "BeweisaufnahmeAusland290" -> "BeweisaufnahmeAkten286" [label="§ 291 → § 286"];
   "BeweisaufnahmeAusland290" -> "BeweisaufnahmeRichter282" [label="§ 291 → § 283"];
   "BeweisaufnahmeRichter282" -> "Beweisaufnahme276" [label="§ 283 → § 279"];
+  "ErneuerungUrkunden317" -> "Prozessfaehigkeit" [label="§ 319 → § 2"];
+  "ErneuerungUrkunden317" -> "UrkundenEchtheit311" [label="3×, z. B. § 319 → § 314"];
+  "ErneuerungUrkunden317" -> "UrkundenVorlage299" [label="6×, z. B. § 318 → § 303"];
+  "ErneuerungUrkunden317" -> "UrkundenVorlageVerweigerung305" [label="8×, z. B. § 318 → § 305"];
+  "ErneuerungUrkunden317" -> "Urkundenbeweis292" [label="§ 319 → § 298"];
   "EuropaeischesMahnverfahren252" -> "Klagebeantwortung239" [label="§ 252 → § 240"];
   "EuropaeischesMahnverfahren252" -> "VersaeumungWiedereinsetzung" [label="3×, z. B. § 252 → § 146"];
   "EuropaeischesMahnverfahren252" -> "VorbereitendeTagsatzung257" [label="§ 252 → § 257"];
@@ -89,6 +103,8 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Prozessleitung180" -> "Verfahrensgang" [label="§ 185 → § 27"];
   "Prozessvertretung" -> "Verfahrensgang" [label="§ 29 → § 27"];
   "Prozessvollmacht" -> "Streitgenossenschaft" [label="§ 31 → § 16"];
+  "Sachverstaendige351" -> "ZeugenAusbleiben333" [label="2×, z. B. § 354 → § 333"];
+  "Sachverstaendige351" -> "ZeugnisVerweigerung320" [label="§ 354 → § 326"];
   "SchriftsatzInhalt" -> "Prozessvertretung" [label="§ 75 → § 28"];
   "SchriftsatzVerbesserung" -> "SchriftsatzInhalt" [label="2×, z. B. § 84 → § 75"];
   "SchriftsatzVerbesserung" -> "VerfahrenshilfeFristlauf" [label="§ 85 → § 73"];
@@ -129,6 +145,14 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Wiedereroeffnung194" -> "Prozessleitung180" [label="8×, z. B. § 195 → § 180"];
   "Wiedereroeffnung194" -> "Verbindung187" [label="6×, z. B. § 195 → § 187"];
   "Wiedereroeffnung194" -> "VerhandlungsSchluss193" [label="2×, z. B. § 194 → § 193"];
+  "ZeugenAusbleiben333" -> "Beweisaufnahme276" [label="§ 335 → § 279"];
+  "ZeugenAusbleiben333" -> "ZeugnisVerweigerung320" [label="§ 334 → § 326"];
+  "ZeugenLadung327" -> "Beweisaufnahme276" [label="§ 332 → § 279"];
+  "ZeugenRechtsmittel345" -> "ZeugenAusbleiben333" [label="2×, z. B. § 349 → § 335"];
+  "ZeugenRechtsmittel345" -> "ZeugenLadung327" [label="§ 349 → § 332"];
+  "ZeugenRechtsmittel345" -> "ZeugenVernehmung339" [label="4×, z. B. § 349 → § 339"];
+  "ZeugenVernehmung339" -> "BeweisaufnahmeAkten286" [label="§ 341 → § 289"];
+  "ZeugenVernehmung339" -> "SchriftsatzInhalt" [label="§ 340 → § 76"];
   "ZustellungOeffentlichKurator" -> "Prozessfaehigkeitsmangel" [label="§ 116 → § 9"];
   "ZustellungZivilprozess" -> "Bevollmaechtigte34" [label="§ 93 → § 36"];
   "ZustellungZivilprozess" -> "ZustellungOeffentlichKurator" [label="§ 92 → § 115"];
