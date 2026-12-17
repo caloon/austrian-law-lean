@@ -45,7 +45,10 @@ Zitate:
   Das Modell liest die Rollen als Tatsachen; ob jemand „Berater“ war, kann im Einzelfall zweifelhaft sein (nicht modelliert).
 * **Tätigkeit nach der Mediation (Satz 3):** „im Rahmen seiner sonstigen beruflichen Befugnisse“ und „mit Zustimmung aller
   betroffenen Parteien“ sind für das Modell zwei Tatsachen, beide nötig; „zur Umsetzung des Mediationsergebnisses“ ist eine
-  Wertung (`umsetzung`).
+  Wertung (`umsetzung`). **Lesart:** Das Modell liest Satz 3 („Jedoch darf er nach Beendigung der Mediation … tätig sein“) als Ausnahme von einem Verbot, das auch **nach** der
+  Beendigung fortbesteht, und gibt deshalb für eine Tätigkeit nach der Beendigung, die keine Umsetzung ist (`umsetzung = nein`) oder bei der die Zustimmung fehlt, `nein`
+  (`darfTaetigSein`, `nach_mediation_grenzen`, `Faelle/Mediationsvergleich.fall_mediator_vertritt`). Satz 2 („nicht vertreten, beraten oder entscheiden“) nennt keine zeitliche Grenze; dass
+  das Verbot über das Ende der Mediation hinausreicht, folgt aus dem „Jedoch“ von Satz 3, ist aber der Wortlaut nicht ausdrücklich und eine Entscheidung dazu fand sich nicht.
 * **Aufbewahrung (§ 17 Abs 3):** „mindestens sieben Jahre nach Beendigung“ rechnet das Modell nach § 902 Abs 2 ABGB vom Tag der
   Beendigung (`plusJahre`, **Lesart**) und lässt die Aufzeichnungen erst nach Ablauf dieses Tages vernichten (der Aufbewahrungstag
   selbst ist noch aufzubewahren; im Zweifel länger). Ein Hinausschieben auf einen Werktag nach Art 5 EuFrÜb gibt es hier nicht: Die
@@ -53,7 +56,9 @@ Zitate:
 * **Strafbarkeit der Verschwiegenheitsverletzung (§ 31):** Offenbaren oder Verwerten entgegen § 18 verletzt ein berechtigtes
   Interesse nur, wenn das feststeht; das Modell führt das „berechtigte Interesse“ und die Rechtfertigung nach Abs 2 („nach Inhalt
   und Form“) als `Wertung`. Der Wortlaut nennt das Offenbaren und das Verwerten gleichwertig; das Modell fasst beides zu einer
-  Tatsache zusammen. Dass die Verfolgung nur auf Verlangen des Verletzten stattfindet (Abs 3), führt das Modell als eigenen
+  Tatsache zusammen. **Vorsatz und Schuld** nennt § 31 nicht; sie richten sich nach den allgemeinen Regeln des gerichtlichen Strafrechts. Das Modell führt sie als Wertung
+  (`vorsatzSchuld`, Voreinstellung `offen`) und rechnet `Offenbarung.strafbar` nur als ‚die Strafdrohung des § 31 ist unter diesen Voraussetzungen erfüllt‘, nicht als Ergebnis eines Strafverfahrens.
+  Dass die Verfolgung nur auf Verlangen des Verletzten stattfindet (Abs 3), führt das Modell als eigenen
   Schritt (`verfolgbar`), getrennt von der Frage, ob die Tat strafbar ist. Ob Abs 2 ein Rechtfertigungs- oder ein
   Strafausschließungsgrund ist, sagt das Gesetz nicht; das Modell nennt es „Rechtfertigung“ nur der Kürze wegen.
 * **Wer verpflichtet ist:** Neben dem Mediator trifft § 18 Satz 3 Hilfspersonen und Praxisauszubildende; § 31 Abs 1 spricht von
@@ -79,10 +84,11 @@ durch dieses Gesetz besonders geschützt«. Das stützt § 32 Z 1 (`unbefugteBez
 * **Aufbewahrung sieben Jahre (`aufbewahrung_grenze`).** Am Tag der siebenjährigen Wiederkehr der Beendigung sind die
   Aufzeichnungen noch aufzubewahren, am Tag danach darf er sie vernichten (Lesart der Randtage).
 * **Verschwiegenheit: Strafbarkeit und Verfolgbarkeit getrennt (`verfolgbar_braucht_verlangen`).** Eine strafbare Offenbarung wird
-  ohne Verlangen des Verletzten nicht verfolgt; ist die Rechtfertigung offen, ist die Strafbarkeit offen (`strafbar_ausgaenge`).
-* **Nicht jede Pflicht ist strafbewehrt (`ohne_strafdrohung`).** Die Pflicht zur Fortbildung (§ 20) und die Pflicht, die
+  ohne Verlangen des Verletzten nicht verfolgt; ist die Rechtfertigung, das berechtigte Interesse oder Vorsatz und Schuld offen, ist die Strafbarkeit offen (`strafbar_ausgaenge`).
+* **Nicht jede Pflicht hat eine Strafdrohung (`ohne_strafdrohung`).** Die Pflicht zur Fortbildung (§ 20) und die Pflicht, die
   Bezeichnung „eingetragener Mediator“ zu führen (§ 15 Abs 1 Z 2), stehen weder in § 31 noch in der Liste des § 32 Z 2; ihre
-  Verletzung hat keine Strafdrohung, sondern nur die Folge der Streichung (§ 14 Abs 1).
+  Verletzung hat im Modell keine Strafdrohung. Das heißt nicht „folgenlos“: Die Verletzung der Fortbildungspflicht ist ein eigener Streichungsgrund (§ 14 Abs 1: ‚der Mediator kommt der Pflicht nach § 20 nicht nach‘),
+  die übrigen Pflichten führen nur bei gröblichen oder trotz Mahnung wiederholten Verstößen zur Streichung (`Eintragung`).
 
 ## Nicht modelliert
 
@@ -193,16 +199,18 @@ structure Offenbarung where
   /-- § 31 Abs 2: Die Offenbarung oder Verwertung ist nach Inhalt und Form durch ein öffentliches oder berechtigtes privates
       Interesse gerechtfertigt (Wertung). -/
   gerechtfertigt : Wertung := .offen
+  /-- Vorsatz und Schuld des Täters nach den allgemeinen Regeln des gerichtlichen Strafrechts (§ 31 nennt sie nicht; Wertung; `ja`: gegeben). -/
+  vorsatzSchuld : Wertung := .offen
   /-- § 31 Abs 3: Der in seinem Interesse an Geheimhaltung Verletzte verlangt die Verfolgung (Tatsache). -/
   verlangen : Bool
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 1 und 2: Ist die Tat strafbar? Kleene-`und` aus den Tatsachen (Pflicht, Offenbaren oder Verwerten), der Verletzung
-    eines berechtigten Interesses und der Verneinung der Rechtfertigung. Fehlt eine Tatsache, ist es `nein`, auch wenn die
-    Wertungen offen sind. -/
+/-- § 31 Abs 1 und 2: Ist die Strafdrohung des § 31 erfüllt (die Tat „strafbar“)? Kleene-`und` aus den Tatsachen (Pflicht, Offenbaren oder Verwerten), der Verletzung
+    eines berechtigten Interesses, der Verneinung der Rechtfertigung und von Vorsatz und Schuld (Wertung, § 31 nennt sie nicht). Fehlt eine Tatsache, ist es `nein`, auch wenn die
+    Wertungen offen sind. Das Ergebnis `ja` heißt nicht, dass ein Gericht verurteilt: Beweis, Strafzumessung und weitere Strafausschließungsgründe sind nicht modelliert. -/
 def Offenbarung.strafbar (o : Offenbarung) : Wertung :=
   Wertung.und (Wertung.ofBool (o.verpflichtet && o.offenbartOderVerwertet))
-    (Wertung.und o.interesseVerletzt (Wertung.nicht o.gerechtfertigt))
+    (Wertung.und o.interesseVerletzt (Wertung.und (Wertung.nicht o.gerechtfertigt) o.vorsatzSchuld))
 
 /-- § 31 Abs 3: Ist die Tat zu verfolgen? Nur wenn sie strafbar ist und der Verletzte die Verfolgung verlangt. Ohne Verlangen ist es
     `nein`, auch wenn die Strafbarkeit `ja` ist (Tat- und Rechtsfrage getrennt: `strafbar` bleibt davon unberührt). -/
@@ -210,9 +218,10 @@ def Offenbarung.verfolgbar (o : Offenbarung) : Wertung :=
   Wertung.und o.strafbar (Wertung.ofBool o.verlangen)
 
 /-- Eine eindeutig strafbare Offenbarung (Annahmen des Beispiels: Pflicht, Offenbarung, berechtigtes Interesse verletzt, keine
-    Rechtfertigung, Verlangen des Verletzten). -/
+    Rechtfertigung, Vorsatz und Schuld, Verlangen des Verletzten). -/
 def musterOffenbarung : Offenbarung :=
-  { verpflichtet := true, offenbartOderVerwertet := true, interesseVerletzt := .ja, gerechtfertigt := .nein, verlangen := true }
+  { verpflichtet := true, offenbartOderVerwertet := true, interesseVerletzt := .ja, gerechtfertigt := .nein, vorsatzSchuld := .ja,
+    verlangen := true }
 
 /-- **Höchststrafe:** Freiheitsstrafe bis zu sechs Monaten oder Geldstrafe bis zu 360 Tagessätzen (§ 31 Abs 1). -/
 def hoechstFreiheitsstrafeMonate : Nat := 6
@@ -220,12 +229,14 @@ def hoechstFreiheitsstrafeMonate : Nat := 6
 /-- Höchstzahl der Tagessätze der Geldstrafe nach § 31 Abs 1. -/
 def hoechstTagessaetze : Nat := 360
 
-/-- **Ausgänge der Strafbarkeit:** Das Muster ist strafbar und verfolgbar; offene Rechtfertigung oder offenes Interesse macht die
-    Strafbarkeit offen; bejahte Rechtfertigung oder fehlende Pflicht macht sie `nein`, auch bei offenem Interesse. -/
+/-- **Ausgänge der Strafbarkeit:** Das Muster ist strafbar und verfolgbar; offene Rechtfertigung, offenes Interesse oder offene Schuld macht die
+    Strafbarkeit offen; bejahte Rechtfertigung, fehlender Vorsatz oder fehlende Pflicht macht sie `nein`, auch bei offenem Interesse. -/
 theorem strafbar_ausgaenge :
     musterOffenbarung.strafbar = .ja ∧ musterOffenbarung.verfolgbar = .ja ∧
     { musterOffenbarung with gerechtfertigt := .offen }.strafbar = .offen ∧
     { musterOffenbarung with interesseVerletzt := .offen }.strafbar = .offen ∧
+    { musterOffenbarung with vorsatzSchuld := .offen }.strafbar = .offen ∧
+    { musterOffenbarung with vorsatzSchuld := .nein, gerechtfertigt := .offen }.strafbar = .nein ∧
     { musterOffenbarung with gerechtfertigt := .ja }.strafbar = .nein ∧
     { musterOffenbarung with verpflichtet := false, interesseVerletzt := .offen }.strafbar = .nein ∧
     { musterOffenbarung with offenbartOderVerwertet := false, gerechtfertigt := .offen }.strafbar = .nein := by

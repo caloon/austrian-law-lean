@@ -198,6 +198,7 @@
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Faelle/Mediationsvergleich.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
@@ -210,7 +211,9 @@
         "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/StmkLBG/Fristen.lean",
-        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+        "AustrianLawLean/VerG/Mitgliedschaft.lean",
+        "AustrianLawLean/ZivMediatG/Eintragung.lean",
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },

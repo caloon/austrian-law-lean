@@ -143,6 +143,13 @@ theorem nein_trotz_offen :
 theorem offen_ohne_entscheidung :
     staendigerFreier { musterFreie with staendig := .offen } = .offen := by decide
 
+/-- **Lesart zur wirtschaftlichen Abhängigkeit (RS0121566):** Der Satz zeigt den Unterschied: Sind alle Merkmale des Wortlauts bejaht, ist die Person nach dem Wortlaut allein ständige freie Mitarbeiterin;
+    das Modell verlangt zusätzlich die wirtschaftliche Abhängigkeit, daher `nein`, wenn sie feststehend fehlt, und `offen`, wenn sie offen ist (der Rechtssatz sagt nur, die Einordnung „hänge davon ab“). -/
+theorem abhaengigkeit_lesart :
+    staendigerFreier { musterFreie with wirtschaftlicheAbhaengigkeit := .nein } = .nein ∧
+    staendigerFreier { musterFreie with wirtschaftlicheAbhaengigkeit := .offen } = .offen ∧
+    staendigerFreier musterFreie = .ja := by decide
+
 /-! ## Fristen der Gesamtverträge -/
 
 /-- § 20 Abs 1: Hinterlegung innerhalb von vierzehn Tagen nach dem Abschluss (Zählung **Lesart**: ab dem Tag des Abschlusses). -/

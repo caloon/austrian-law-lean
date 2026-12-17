@@ -104,11 +104,12 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
 
 ## Befunde
 
-* **Ein Quellberuf ersetzt die Mediationsausbildung nicht „gänzlich oder weitgehend“ (`quellberuf_aendert_nichts`).** Das Modell
-  liest den Quellberuf nicht: Fehlt die Ausbildung in Mediation, ist die fachliche Qualifikation `nein`. Der Rechtssatz X04 sagt
-  das für § 10 Abs 2 so (»nicht … gänzlich oder weitgehend ersetzen«); dass auch ein Angehöriger eines Quellberufs eine grundlegende
-  Ausbildung in Mediation aufweisen muss, begründet der VwGH mit »§ 34 iVm § 29« (Stichtagsfall); die Übertragung auf § 9 und § 10
-  insgesamt ist eine **Analogie** des Modells. Der Satz ist ausgewiesen, er folgt aus der Definition.
+* **Ein Quellberuf ersetzt die Mediationsausbildung nicht allein (Rechtssatz X04), das Modell führt ihn aber nicht als Feld.** § 10 Abs 2 verlangt, Kenntnisse aus einem
+  Quellberuf zu berücksichtigen; der Rechtssatz X04 sagt dazu, die Ausbildung zu einem solchen Beruf könne die Ausbildung zum Mediator nicht »gänzlich oder weitgehend ersetzen«, und dass auch
+  ein Angehöriger eines Quellberufs eine grundlegende Ausbildung in Mediation aufweisen muss, begründet der VwGH mit »§ 34 iVm § 29« (Stichtagsfall; die Übertragung auf § 9 und § 10
+  insgesamt ist eine **Analogie**). Das Modell hat dafür kein eigenes Feld (ein Feld, das nichts liest, wäre ein Scheinparameter): Die fachliche Qualifikation ist die Wertung der
+  Ausbildung in Mediation (`Qualifikation.fachlich`); die Kenntnisse aus einem Quellberuf rechnet der Aufrufer in diese Wertung ein. Das Modell prüft nicht, ob er sie nach X04 gewürdigt hat.
+  Der Satz `fachlich_ist_ausbildung` ist ausgewiesen, er folgt aus der Definition und zeigt nur, dass es kein weiteres Feld gibt, das die Qualifikation auf `ja` hebt.
 * **Zahlen der Eintragung beidseitig (`alter_grenze`, `haftpflicht_grenzen`, `fortbildung_grenzen`).** 28 Jahre ab dem Beginn des
   28. Geburtstages, 400 000 Euro Versicherungssumme je Versicherungsfall, 50 Fortbildungsstunden in fünf Jahren: jeweils der
   letzte Wert, der genügt, und der erste, der nicht genügt.
@@ -180,30 +181,24 @@ theorem haftpflicht_grenzen :
 /-- Qualifikation nach § 10, soweit das Modell sie unterscheidet. -/
 structure Qualifikation where
   /-- § 10 Abs 1 iVm § 29: Der Bewerber verfügt auf Grund einer entsprechenden Ausbildung in Mediation über die
-      Kenntnisse und Fertigkeiten und ist mit den rechtlichen und psychosozialen Grundlagen vertraut (Wertung; die
-      Kenntnisse aus einem Quellberuf nach Abs 2 sind dabei zu berücksichtigen). -/
+      Kenntnisse und Fertigkeiten und ist mit den rechtlichen und psychosozialen Grundlagen vertraut (Wertung). Die
+      Kenntnisse aus einem Quellberuf nach Abs 2 sind dabei zu berücksichtigen, ersetzen die Ausbildung aber nicht allein
+      (VwGH 2006/06/0220, Rechtssatz X04: »nicht … gänzlich oder weitgehend ersetzen«); der Aufrufer fasst sie in diese Wertung. -/
   mediationsausbildung : Wertung := .offen
-  /-- § 10 Abs 2: Der Bewerber gehört einem der genannten Berufe an (Tatsache; ändert nach VwGH 2006/06/0220 nichts am
-      Erfordernis einer Mediationsausbildung). -/
-  quellberuf : Bool
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 1 Satz 1 (mit VwGH 2006/06/0220, Rechtssatz X04): fachlich qualifiziert ist, wer die Mediationsausbildung
-    hat; der Quellberuf ersetzt sie nicht und wird deshalb nicht gelesen. -/
+    hat; ein Quellberuf wird nicht gesondert gelesen (siehe Befunde). -/
 def Qualifikation.fachlich (q : Qualifikation) : Wertung := q.mediationsausbildung
 
-/-- **Rechtsprechungssatz (VwGH 2006/06/0220, Rechtssatz X04; ausgewiesen, folgt aus der Definition):** Fehlt die
-    Ausbildung in Mediation, ist der Bewerber nicht fachlich qualifiziert, gleich ob er einem Quellberuf angehört. -/
-theorem quellberuf_aendert_nichts (m : Wertung) (b b' : Bool) :
-    ({ mediationsausbildung := m, quellberuf := b } : Qualifikation).fachlich =
-      ({ mediationsausbildung := m, quellberuf := b' } : Qualifikation).fachlich := rfl
+/-- **Satz (ausgewiesen, folgt aus der Definition):** Die fachliche Qualifikation ist genau die Wertung der Ausbildung in Mediation; es gibt kein weiteres Feld, das sie auf `ja` hebt. -/
+theorem fachlich_ist_ausbildung (m : Wertung) : ({ mediationsausbildung := m } : Qualifikation).fachlich = m := rfl
 
-/-- Der Bewerber mit Quellberuf, aber ohne Mediationsausbildung (Annahme des Beispiels) ist nicht qualifiziert; mit
-    Ausbildung ist er es, solange nichts anderes feststeht; ist die Ausbildung nicht entschieden, bleibt es offen. -/
+/-- Ohne die Entscheidung über die Ausbildung bleibt die Qualifikation `offen`; ist sie verneint, `nein`; bejaht `ja`. -/
 example :
-    ({ mediationsausbildung := .nein, quellberuf := true } : Qualifikation).fachlich = .nein ∧
-    ({ mediationsausbildung := .ja, quellberuf := false } : Qualifikation).fachlich = .ja ∧
-    ({ quellberuf := true } : Qualifikation).fachlich = .offen := by decide
+    ({ mediationsausbildung := .nein } : Qualifikation).fachlich = .nein ∧
+    ({ mediationsausbildung := .ja } : Qualifikation).fachlich = .ja ∧
+    ({} : Qualifikation).fachlich = .offen := by decide
 
 /-- Der Bewerber um die Eintragung (§ 9 Abs 1). -/
 structure Bewerber where
@@ -244,7 +239,7 @@ def Bewerber.eintragung (b : Bewerber) (stichtag : Datum) : Wertung := b.vorauss
 /-- Ein Bewerber, der genau die Mindestwerte erfüllt: am 14. Dezember 2026 ist der 28. Geburtstag (14. 12. 1998) erreicht;
     Versicherung genau an der Grenze; Qualifikation und Vertrauenswürdigkeit entschieden (Annahmen des Beispiels). -/
 def musterBewerber : Bewerber :=
-  { geburtsdatum := ⟨1998, 12, 14⟩, qualifikation := { mediationsausbildung := .ja, quellberuf := true },
+  { geburtsdatum := ⟨1998, 12, 14⟩, qualifikation := { mediationsausbildung := .ja },
     vertrauenswuerdig := .ja, haftpflicht := some musterHaftpflicht }
 
 /-- **Grenze des Alters (beidseitig):** Am 28. Geburtstag (14. 12. 2026) ist das 28. Lebensjahr vollendet, am Tag davor nicht.
@@ -272,7 +267,7 @@ theorem eintragung_ausgaenge :
     { musterBewerber with haftpflicht := none, vertrauenswuerdig := .offen }.eintragung ⟨2026, 12, 14⟩ = .nein ∧
     musterBewerber.eintragung ⟨2026, 12, 13⟩ = .nein ∧
     { musterBewerber with haftpflicht := some { musterHaftpflicht with summeEuro := 399999 } }.eintragung ⟨2026, 12, 14⟩ = .nein ∧
-    { musterBewerber with qualifikation := { mediationsausbildung := .nein, quellberuf := true } }.eintragung ⟨2026, 12, 14⟩ = .nein := by
+    { musterBewerber with qualifikation := { mediationsausbildung := .nein } }.eintragung ⟨2026, 12, 14⟩ = .nein := by
   decide
 
 /-- **Satz (feststehend schlägt offen; ausgewiesen, folgt aus dem Kleene-`und` der Definition):** Fehlt eine Tatsache des

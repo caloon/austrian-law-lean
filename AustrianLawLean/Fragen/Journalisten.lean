@@ -26,16 +26,19 @@ theorem frage_kuendigungsfrist_sieben_jahre : kuendigungsfristMonate 7 = 6 ∧ k
 
 open JournG.Kuendigung in
 /-- **Frage:** Ich arbeite seit 15 Jahren als festangestellter Redakteur. Kann mir die Zeitung mit drei Monaten Frist kündigen?
-    **Antwort:** Nein. Ab dem 13. vollendeten Jahr beträgt die gesetzliche Frist zwölf Monate (§ 4 JournG); eine kürzere
+    **Antwort:** Nein, nach der Lesart des Modells: Es zählt die Erhöhungen so, dass ab dem 13. vollendeten Jahr die gesetzliche Frist zwölf Monate beträgt (§ 4 JournG; bei der anderen Zählung
+    (`kuendigungsfristMonateSpaet`) wären es bei 15 Jahren ebenfalls zwölf); eine kürzere
     Vereinbarung im Arbeitsvertrag gilt nicht (§ 14 JournG, im Modell als Günstigkeitsvergleich gelesen). -/
-theorem frage_kuerzere_vereinbarung : massgeblicheFrist 3 (kuendigungsfristMonate 15) = 12 := by decide
+theorem frage_kuerzere_vereinbarung :
+    massgeblicheFrist 3 (kuendigungsfristMonate 15) = 12 ∧ massgeblicheFrist 3 (kuendigungsfristMonateSpaet 15) = 12 := by decide
 
 open JournG.Kuendigung in
-/-- **Frage:** Ich bin am 1. März 2014 als Redakteurin eingetreten. Habe ich am 1. März 2024 schon 39 Werktage Urlaub?
-    **Antwort:** Nein, noch nicht: § 3 JournG verlangt „mehr als zehnjährige Dauer“, und am zehnten Jahrestag sind es genau zehn
-    Jahre. Am 2. März 2024 sind es 39 Werktage, davor 30 (die Wahl des Stichtags ist eine Lesart). -/
+/-- **Frage:** Ich bin am 1. März 2014 als Redakteurin eingetreten. Habe ich am 1. März 2024 schon Anspruch auf mindestens 39 Werktage Urlaub?
+    **Antwort:** Nach der Lesart des Modells nein, noch nicht: § 3 JournG verlangt „mehr als zehnjährige Dauer“, und am zehnten Jahrestag sind es genau zehn
+    Jahre (ob der zehnte Jahrestag schon „mehr als zehn Jahre“ bedeutet, sagt das Gesetz nicht; die Randzählung und die Wahl des Stichtags sind Lesarten). Am 2. März 2024 sind es
+    mindestens 39 Werktage, davor mindestens 30; das Gesetz nennt Mindestwerte, ein Vertrag kann mehr geben. -/
 theorem frage_urlaub_zehn_jahre :
-    urlaubWerktage ⟨2014, 3, 1⟩ ⟨2024, 3, 1⟩ = 30 ∧ urlaubWerktage ⟨2014, 3, 1⟩ ⟨2024, 3, 2⟩ = 39 := by decide
+    urlaubMindestWerktage ⟨2014, 3, 1⟩ ⟨2024, 3, 1⟩ = 30 ∧ urlaubMindestWerktage ⟨2014, 3, 1⟩ ⟨2024, 3, 2⟩ = 39 := by decide
 
 /-! ## Verkauf der Zeitung -/
 
@@ -54,18 +57,25 @@ open JournG.Veraeusserung in
     Vertrag innerhalb eines Jahres nach der Veräußerung nicht kündigen (§ 8 Abs 3 JournG); der 15. Dezember 2026 liegt in diesem
     Jahr. Davon unberührt bleibt die Auflösung aus wichtigem Grund (§ 8 Abs 4, nicht modelliert). Am 31. Jänner 2027 wäre die Kündigung noch gesperrt, am 1. Februar 2027 nicht mehr (Lesart zur Zählung). -/
 theorem frage_kuendigung_nach_verkauf :
-    kuendigungGesperrt ⟨2026, 1, 31⟩ ⟨2026, 12, 15⟩ .schweigt = true ∧
-    kuendigungGesperrt ⟨2026, 1, 31⟩ ⟨2027, 1, 31⟩ .schweigt = true ∧
-    kuendigungGesperrt ⟨2026, 1, 31⟩ ⟨2027, 2, 1⟩ .schweigt = false := by decide
+    kuendigungGesperrt .offen ⟨2026, 1, 31⟩ ⟨2026, 12, 15⟩ .schweigt = .ja ∧
+    kuendigungGesperrt .offen ⟨2026, 1, 31⟩ ⟨2027, 1, 31⟩ .schweigt = .ja ∧
+    kuendigungGesperrt .offen ⟨2026, 1, 31⟩ ⟨2027, 2, 1⟩ .schweigt = .nein := by decide
 
 /-! ## Freie Mitarbeit -/
 
 open JournG.FreieMitarbeiter in
 /-- **Frage:** Ich schreibe frei für das Magazin einer Zeitung, regelmäßig, nicht nebenbei, ohne eigene Firma. Bin ich ständige
-    freie Mitarbeiterin im Sinn des Journalistengesetzes? **Antwort:** Offen. Die Tatsachen der Frage allein entscheiden es nicht; ja, wenn alle Wertungen so ausfallen: kein Arbeitsverhältnis, Gestaltung ständig,
-    keine Nebenbeschäftigung, im Wesentlichen persönlich, keine unternehmerische Struktur und wirtschaftliche Abhängigkeit vom
-    Medium (RS0121566, im Modell als zusätzliche Voraussetzung gelesen). Für den Österreichischen Rundfunk gilt das nie. -/
+    freie Mitarbeiterin im Sinn des Journalistengesetzes? **Antwort:** Offen. Die Angaben der Frage (Medienunternehmen, journalistische Mitwirkung, ständig, keine Nebenbeschäftigung, keine unternehmerische Struktur)
+    entscheiden es nicht: Es fehlen die Angaben, ob ein Arbeitsverhältnis besteht, ob die Arbeit im Wesentlichen persönlich erbracht wird, und die wirtschaftliche Abhängigkeit vom
+    Medium (RS0121566, im Modell als zusätzliche Voraussetzung gelesen, `abhaengigkeit_lesart`). Ja, wenn diese alle bejaht werden; nein, sobald eine davon feststehend verneint wird. Für den Österreichischen Rundfunk gilt das nie. -/
 theorem frage_freie_mitarbeiterin :
-    staendigerFreier musterFreie = .ja ∧ staendigerFreier { musterFreie with imOrf := true } = .nein := by decide
+    let angaben : Mitarbeit :=
+      { inMedienunternehmen := true, imOrf := false, journalistischMitwirkend := true, keinArbeitsverhaeltnis := .offen,
+        staendig := .ja, keineNebenbeschaeftigung := .ja, persoenlich := .offen, keineUnternehmerischeStruktur := .ja,
+        wirtschaftlicheAbhaengigkeit := .offen }
+    staendigerFreier angaben = .offen ∧
+    staendigerFreier { angaben with keinArbeitsverhaeltnis := .ja, persoenlich := .ja, wirtschaftlicheAbhaengigkeit := .ja } = .ja ∧
+    staendigerFreier { angaben with wirtschaftlicheAbhaengigkeit := .nein } = .nein ∧
+    staendigerFreier { angaben with imOrf := true } = .nein := by decide
 
 end AustrianLawLean.Fragen.Journalisten

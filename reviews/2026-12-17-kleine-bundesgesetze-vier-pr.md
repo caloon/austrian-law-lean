@@ -275,3 +275,37 @@ gegen die API aufgelöst (`site/module.md` wird aus der Zeile erzeugt). Vermutli
 - Kein `Bool := true/false` und kein `Wertung := .ja/.nein` in Strukturfeldern; Wertungsfelder mit Default nur `.offen`. Keine Projektion einer Wertung auf `Bool` außer in `…Festgestellt`-ähnlichen Fällen gibt es nicht.
 
 Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 5, Klasse 4: 13
+
+## Dritte Durchsicht (Review PR #1153) und Erledigung
+
+Eine weitere Durchsicht fand keine Befunde der Klasse 1, fünf der Klasse 2, elf der Klasse 3 und acht der Klasse 4. Erledigt am 17. 12. 2026
+(nur die betroffenen Module mit `lake build … --wfail` gebaut, kein Vollbau; Gates `module_erzeugen --pruefen`, `zitate_gate`, `hinweise`, `check_sources` grün).
+
+| Fund | Erledigung |
+|---|---|
+| 2.1 `ZivMediatG/Hemmung`: kumulative Lesart still im Code | Das Modul rechnet mit den Bausteinen aus `AStG.Verjaehrungshemmung` (`Mediation.alsVerfahren`): `Lesart.kumulativ` und `Lesart.abEinbringen`, dazwischen `offen`; Kopf nennt die Lesart (Issue #993); Sätze `lesarten_unterscheiden_beispiel`, `lesarten_geordnet`, `gehemmt_ausgaenge` |
+| 2.2 `fristende` von Hand, Scheinparameter Fristbeginn | Fristbeginn ist Eingabe (Anfang und Fortlauf), Ende über `hemmungsEnde` und `Regel.zivilrecht` (RS0017550, Karfreitag offen); `Faelle/Mediationsvergleich` rechnet damit |
+| 2.3 `LiegTeilG/Aufforderung`: Verjährung unverschoben, falsche Begründung | `verjaehrungEnde` über `Regel.zivilrecht.ende`, `verjaehrt` als `Wertung` mit Karfreitag als Eingabe; Begründung im Kopf berichtigt; `verjaehrungEnde_nie_frueher` |
+| 2.4 `JournG/Veraeusserung`: Fristen von Hand | `erklaerungRechtzeitig` und `aufloesungRechtzeitig` über `Regel.zivilrecht.ende`, Ergebnis `Wertung`; `Folge.offen`; Sätze `erklaerung_grenze`, `erklaerung_karfreitag`, `folge_ausgaenge`, `aufloesung_ausgaenge` |
+| 2.5 Befund „lastenfrei“ fehlt | `site/befunde.md` und Docstring von `zulaessig` sagen „lastenfrei und im vereinfachten Verfahren“ |
+| 3.1 `quellberuf` Scheinparameter | Feld entfernt, Satz `fachlich_ist_ausbildung`, `frage_notar_ohne_ausbildung` auf „nicht allein“ umformuliert |
+| 3.3 `Offenbarung.strafbar` ohne Vorsatz und Schuld | Feld `vorsatzSchuld` (Voreinstellung `offen`); Befund zu § 14 und § 20 präzisiert; Verbot nach Beendigung als Lesart gekennzeichnet |
+| 3.4 Einspruch und Post | `einspruchRechtzeitigPost` rechnet beide Lesarten (`offen`, wenn sie auseinandergehen), `einspruch_post_lesarten`; `frage_einspruch_post` passt zum Satz |
+| 3.5 RS0122077 zu weit | Docstring und `nichtVerhindert` (früher `lastenfreiMoeglich`) auf das Servitutsrecht der Mit- und Wohnungseigentümer der herrschenden Liegenschaft eng gefasst |
+| 3.6 `urlaub_grenzen` als Höchstwert | `urlaub_mindestwerte` (kein Höchstwert); Randzählung als Lesart in `frage_urlaub_zehn_jahre` und `frage_kuerzere_vereinbarung`; RS0063083 eng gefasst |
+| 3.7 Randzählung im Befund als Gesetz | Befund nennt die Lesart |
+| 3.8 `frage_freie_mitarbeiterin` | Antwort nach den Angaben `offen`, mit Ergänzung `ja`; Satz `abhaengigkeit_lesart` |
+| 3.9 „ausschließlich“ und `keineFondsmittel` | Fundstelle § 3 Z 1 letzter Satz; Konstruktor heißt `keineMittelNach5aOderZ1` |
+| 3.11 Burgenland-Frage | Ausgaben- und Schadensjahr getrennt, § 5a Abs 3 letzter Satz |
+| Klasse 4 | `frueherNachAbschnitt18` heißt `fruehereAbschreibungNach18`; `anteile_summe` als `Verteilung.anteile_summe`; § 902-Einträge in `stand/ABGB-10001622.json` (über `tools/stand_patch.py`); „fiktiv“ im Titel des Falls; § 5b Abs 3 in den Zitaten von `KatFG/Landesmittel` |
+
+Mutation (`tools/mutiere.py -j 2`) für `erklaerungRechtzeitig`, `aufloesungRechtzeitig`, `folge`, `ZivMediatG/Hemmung` (ganzes Modul) und `verjaehrungEnde`, `verjaehrt`, `einspruchRechtzeitigNach`, `einspruchRechtzeitigPost`: alle gültigen Mutanten getötet; ein Überlebender in `gehemmtAmNach` (`≤` gegen `<` am letzten gehörigen Tag) durch einen zusätzlichen Fall in `gehemmt_ausgaenge` getötet.
+
+**Offen (Folge-Issue):**
+- 3.2 `aufrechterhaltung`: doppelte Qualifikationsfrage, kein zeigender Satz, bei Nichterfüllung `nein` statt `offen`.
+- 3.6 Rest: Lesart der Kündigungsfristen nur im Docstring; Insolvenzordnung § 25 nicht nachgelesen.
+- 3.8 Rest: Fristen in `JournG/FreieMitarbeiter` (14 Tage, 1 Woche, 3 Tage, 1 Jahr, 3 Monate) ohne Verschiebung; Lesart von `wirtschaftlicheAbhaengigkeit` nur teilweise mit Satz.
+- 3.9 Rest: Teile von `KatFG/Verteilung`.
+- 3.10 `KatFG/Einsatzkraefte` und `frage_entgeltfortzahlung_hochwasser`: Lesarten ohne Satz (§ 7 Abs 2i).
+- Klasse 4 Rest: `einspruch14Statthaft` (`Bool`), `Last.raeumlichBegrenztOhneBezug`, `abs3Alle []`, „Vortag/Ende“ bei `erklaerung_grenze` und `anzeigeRechtzeitig`, `hagel_versicherbar_nein_anerkennbar` (lange Konjunktion, „soweit“-Vorbehalt).
+- Nicht ausgeführt: `verify/check_links.sh`, `verify/Axioms.lean`, `verify/check_snapshots.sh`, Negativkontrollen, vollständige Mutation aller Module.

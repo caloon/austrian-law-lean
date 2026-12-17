@@ -50,9 +50,9 @@ theorem frage_sechzig_prozent :
     zuschussInnerhalbGrenze 60000 100000 = true ∧ zuschussInnerhalbGrenze 70000 100000 = false := by decide
 
 open KatFG.Landesmittel in
-/-- **Frage:** Das Burgenland hatte in einem Jahr 500 000 Euro Ausgaben für die Beseitigung von Schäden an übertragenen Landesstraßen (alle Schäden seit 2005 entstanden). Wie viel zahlt der Katastrophenfonds?
-    **Antwort:** 46 000 Euro: Der Sockelbetrag des Burgenlands beträgt 3,4 vH von 12 Millionen Euro, das sind 408 000 Euro; die Bemessungsgrundlage sind die übersteigenden 92 000 Euro, und die Fondsmittel betragen nach
-    § 5a Abs 2 KatFG 50 vH davon. Das setzt voraus, dass die Mittel von 10 Millionen Euro reichen (sonst werden die Ersätze gekürzt, § 5a Abs 4). -/
+/-- **Frage:** Das Burgenland hat für die Beseitigung der Schäden eines Schadensjahres an übertragenen Landesstraßen insgesamt 500 000 Euro ausgegeben (alle Schäden seit 2005 entstanden; gleich, in welchen Jahren die Ausgaben getätigt wurden). Wie viel zahlt der Katastrophenfonds für diese Schäden?
+    **Antwort:** 46 000 Euro: Der Sockelbetrag des Burgenlands beträgt 3,4 vH von 12 Millionen Euro, das sind 408 000 Euro; er bezieht sich auf die Ausgaben für die Schäden **eines** Jahres, unabhängig davon, in welchen Jahren die Ausgaben getätigt werden (§ 5a Abs 3 letzter Satz). Die Bemessungsgrundlage sind die übersteigenden 92 000 Euro, und die Fondsmittel betragen nach
+    § 5a Abs 2 KatFG 50 vH davon. Das setzt voraus, dass die Mittel von 10 Millionen Euro reichen (sonst werden die Ersätze gekürzt, § 5a Abs 4). Fielen die 500 000 Euro für Schäden mehrerer Jahre an, gälte der Sockel für jedes Schadensjahr gesondert. -/
 theorem frage_landesstrassen_burgenland :
     ersatz .burgenland 50000000 = 4600000 := by decide
 

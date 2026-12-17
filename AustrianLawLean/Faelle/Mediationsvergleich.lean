@@ -3,7 +3,7 @@ import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
 
 /-!
-# Fall: Die Mediation vor dem Ende der Verjährung (fiktiver Fall)
+# Fall: Die Mediation vor dem Ende der Verjährung (fiktiver Fall, fiktive Daten)
 
 ## Sachverhalt
 
@@ -19,9 +19,11 @@ stimmt dem nicht zu)?
 
 ## Was der Fall zeigt
 
-* **Die Klage ist rechtzeitig (`fall_klage_rechtzeitig`):** Ohne Mediation endet die dreijährige Frist am 31. März 2027 (§ 902 Abs 2
+* **Die Klage ist rechtzeitig (`fall_klage_rechtzeitig`):** Ohne Mediation endet die dreijährige Frist am Mittwoch, 31. März 2027 (§ 902 Abs 2
   ABGB). Die Mediation hemmt die Verjährung um 77 Tage (beide Randtage mitgezählt, Lesart des Modells, § 22 Abs 1 ZivMediatG); die
-  Frist endet nach der Rechnung des Modells am 16. Juni 2027. Die Klage am 10. Juni 2027 liegt davor.
+  Frist endet nach der Rechnung des Modells am Mittwoch, 16. Juni 2027 (`ZivMediatG.Hemmung.Mediation.verjaehrungsende`, gerechnet mit
+  `ABGB.VerjaehrungHemmung.hemmungsEnde` und der Verschiebung auf einen Werktag). Die Klage am 10. Juni 2027 liegt davor. Das gilt, weil die gehörige
+  Fortsetzung bejaht ist; wäre sie verneint, hinge das Ende von der Lesart ab (`ZivMediatG.Hemmung.lesarten_unterscheiden_beispiel`).
 * **Ohne eingetragenen Mediator wäre sie verspätet (`fall_nicht_eingetragen`):** Eine Mediation durch eine nicht eingetragene
   Person hemmt nicht (Wortlaut des § 22 Abs 1, bestätigt von VwGH 2006/06/0220, Rechtssatz X01); die Frist bliebe am 31. März 2027,
   und die Klage am 10. Juni 2027 wäre verspätet.
@@ -32,12 +34,14 @@ stimmt dem nicht zu)?
 
 ## Verwendete Normen
 
-§§ 16, 17 Abs 1, 22 ZivMediatG; § 902 Abs 2 ABGB (über `ABGB.Verjaehrung.endeNach`); VwGH 2006/06/0220 (Rechtssatz X01).
+§§ 16, 17 Abs 1, 22 ZivMediatG; § 902 Abs 2 ABGB (über `ABGB.Verjaehrung.endeNach`, `ABGB.VerjaehrungHemmung.hemmungsEnde`); VwGH 2006/06/0220 (Rechtssatz X01).
 
 ## Nicht modelliert
 
 Die Frage, ob der Streit um einen Werklohn dem Verjährungsrecht des ABGB unterliegt (hier drei Jahre angenommen), die Wertung der
-„gehörigen Fortsetzung“ (hier bejaht), die Wirkung der Mediation auf die Klagefrist nach der ZPO und die Kosten.
+„gehörigen Fortsetzung“ (hier bejaht; ohne sie liegt das Ende zwischen zwei Lesarten), die Wirkung der Mediation auf die Klagefrist nach der ZPO und die Kosten.
+Dass der Mediator nach der Mediation nicht vertreten darf, setzt das Modell auch für die Zeit nach der Beendigung an (Lesart zu § 16 Abs 1, siehe
+`ZivMediatG.Pflichten.darfTaetigSein`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -51,7 +55,8 @@ open AustrianLawLean.AVG.Fristen (tagNr)
 
 /-- Die Mediation des Falls: eingetragener Mediator, 1. 12. 2026 bis 15. 2. 2027, gehörig fortgesetzt. -/
 def mediation : Hemmung.Mediation :=
-  { eingetragenerMediator := true, beginn := ⟨2026, 12, 1⟩, ende := some ⟨2027, 2, 15⟩, gehoerigFortgesetzt := .ja }
+  { eingetragenerMediator := true, beginn := ⟨2026, 12, 1⟩, ende := some ⟨2027, 2, 15⟩, gehoerigBis := ⟨2027, 2, 15⟩,
+    gehoerigFortgesetzt := .ja }
 
 /-- Das Ende der Verjährung ohne Mediation: 31. 3. 2027. -/
 theorem fall_ende_ohne_mediation : ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩ = tagNr 2027 3 31 := by decide
@@ -59,18 +64,18 @@ theorem fall_ende_ohne_mediation : ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩
 /-- Die Klage am 10. 6. 2027 ist nach der Hemmung rechtzeitig (Ende 16. 6. 2027), ohne sie wäre sie verspätet. -/
 theorem fall_klage_rechtzeitig :
     mediation.hemmungWirkt = .ja ∧
-    mediation.fristende (ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩) = some (tagNr 2027 6 16) ∧
-    tagNr 2027 6 10 ≤ tagNr 2027 6 16 ∧ ¬ tagNr 2027 6 10 ≤ ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩ := by
-  decide
+    mediation.verjaehrungsende 3 ⟨2024, 3, 31⟩ = some (.am (tagNr 2027 6 16)) ∧
+    mediation.nichtVerjaehrt 3 ⟨2024, 3, 31⟩ ⟨2027, 6, 10⟩ = some .ja ∧
+    ¬ tagNr 2027 6 10 ≤ ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩ := by
+  decide +kernel
 
 /-- Mit einer nicht eingetragenen Mediatorin wirkt die Hemmung nicht (`nein`, auch bei bejahter gehöriger Fortsetzung): Das Ende bleibt
     der 31. 3. 2027, und die Klage am 10. 6. 2027 ist verspätet. -/
 theorem fall_nicht_eingetragen :
     { mediation with eingetragenerMediator := false }.hemmungWirkt = .nein ∧
-    { mediation with eingetragenerMediator := false }.fristendeSicher (ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩) =
-      some (tagNr 2027 3 31) ∧
-    ¬ tagNr 2027 6 10 ≤ tagNr 2027 3 31 := by
-  decide
+    { mediation with eingetragenerMediator := false }.verjaehrungsende 3 ⟨2024, 3, 31⟩ = some (.am (tagNr 2027 3 31)) ∧
+    { mediation with eingetragenerMediator := false }.nichtVerjaehrt 3 ⟨2024, 3, 31⟩ ⟨2027, 6, 10⟩ = some .nein := by
+  decide +kernel
 
 /-- Der Mediator darf nach der Mediation nicht im Streit selbst vertreten: Ohne Zustimmung von Person B ist es `nein`, gleich ob die
     Umsetzung `nein` oder offen ist; hätte B zugestimmt und läge eine Umsetzung vor, wäre es `ja`. -/

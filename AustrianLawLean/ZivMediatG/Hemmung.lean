@@ -1,3 +1,4 @@
+import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -22,17 +23,35 @@ Zitate:
   übereingekommen sind, den Konflikt durch Mediation zu lösen. Die Mediation endet, wenn eine der Parteien oder der Mediator
   erklärt, sie nicht mehr fortsetzen zu wollen, oder ein Ergebnis erzielt wurde.“
 
+## Aufbau: dieselbe Rechnung wie bei § 18 AStG
+
+§ 22 Abs 1 hat denselben Wortlaut wie § 18 AStG (Beginn und gehörige Fortsetzung hemmen „Anfang und Fortlauf“); § 22 ist dessen Vorbild. Das Modul
+übernimmt darum die Bausteine von `AStG.Verjaehrungshemmung`: die Lesart (`Lesart`), die Wirkung auf Anfang und Fortlauf (`wirkung`,
+`endeMitHemmung`, gerechnet mit `ABGB.VerjaehrungHemmung.hemmungsEnde`) und das Ende auf einem freien Tag (`zivilEnde` nach
+`ABGB.VerjaehrungHemmung.endeZivil`). Die Mediation wird dazu als Verfahren in dessen Sinn gelesen (`Mediation.alsVerfahren`: Beginn der Mediation =
+Einlangen, Ende der Mediation = Beendigung des Verfahrens, eingetragener Mediator = zuständige Stelle).
+
 ## Lesarten
 
-* **Hemmung heißt: der Zeitraum zählt nicht mit.** § 22 sagt nur, dass die Mediation Anfang und Fortlauf „hemmt“, nicht, wie lang
-  die Frist danach noch läuft. Das Modell folgt der Rechnung der Fortlaufshemmung im ABGB (`ABGB.VerjaehrungHemmung.hemmungsEnde`):
-  Das Ende der Frist verschiebt sich um die Zahl der Tage, in denen die Hemmung wirkt, beide Randtage mitgezählt (**Lesart**;
-  das ZivMediatG sagt nichts über die Randtage). Der Tag des Beginns und der Tag des Endes der Mediation zählen nach dieser
-  Lesart zum Hemmungszeitraum; ob der Tag der Beendigungserklärung selbst noch gehemmt ist, sagt § 17 Abs 1 nicht.
-* **Nur eine Mediation innerhalb der laufenden Frist.** Das Modell rechnet nur den Fall, dass die Mediation beginnt, solange die
-  Frist läuft (Beginn nicht nach dem ursprünglichen Ende `e0`). Beginnt sie später, ist die Forderung schon verjährt, und § 22 lässt
-  die Frist nicht wieder aufleben (der Wortlaut hemmt „Anfang und Fortlauf“, von Wiederaufleben steht nichts da). Die Hemmung des
-  Anfangs (Mediation vor Beginn der Frist) ist nicht modelliert.
+* **Was gilt, wenn die gehörige Fortsetzung fehlt? (offen, `Lesart`).** Der Wortlaut „Beginn und die gehörige Fortsetzung einer Mediation durch einen eingetragenen Mediator hemmen“ lässt zwei
+  Lesarten zu: Nach `Lesart.kumulativ` sind Beginn und gehörige Fortsetzung zusammen Voraussetzung jeder Hemmung; fehlt die Fortsetzung, gab es nie eine
+  Hemmung, auch nicht für die Zeit, in der die Mediation gehörig lief. Nach `Lesart.abEinbringen` hemmt schon der Beginn, und die Hemmung endet, wenn die
+  Mediation nicht mehr gehörig fortgesetzt wird. Das Modell rechnet beide Enden und gibt dazwischen `offen` (dieselbe offene Frage wie in
+  `AStG.Verjaehrungshemmung`, Issue #993; zu § 22 ZivMediatG fand sich keine Entscheidung). Verneint ist die gehörige Fortsetzung nur dann entscheidend, wenn
+  sie vor dem Ende der Mediation wegfiel (`Mediation.gehoerigBis`); bei bejahter gehöriger Fortsetzung gehen beide Lesarten gleich aus
+  (`lesarten_gleich_bei_gehoeriger_fortsetzung`), und `lesarten_unterscheiden_beispiel` zeigt den Unterschied an einem Fall.
+* **Hemmung heißt: der Zeitraum zählt nicht mit.** § 22 sagt nur, dass die Mediation Anfang und Fortlauf „hemmt“, nicht, wie lang die Frist danach noch
+  läuft. Das Modell folgt der Fortlaufshemmung im ABGB (`ABGB.VerjaehrungHemmung.hemmungsEnde`): Das Ende der Frist verschiebt sich um die Zahl der
+  Tage, in denen die Hemmung wirkt, beide Randtage mitgezählt (**Lesart**; das ZivMediatG sagt nichts über die Randtage). Der Tag des Beginns und der Tag
+  des Endes der Mediation zählen nach dieser Lesart zum Hemmungszeitraum.
+* **Fristbeginn als Eingabe, Anfang und Fortlauf getrennt.** Das Ende der Verjährung hängt am Beginn der Frist (`Mediation.verjaehrungsende` mit `jahre` und
+  `fristbeginn`): Beginnt die Mediation vor der Frist und dauert über deren Beginn hinaus, beginnt die Frist erst mit dem Ende der Mediation und läuft dann
+  voll (Anfangshemmung); beginnt sie in der laufenden Frist, verlängert sich das Ende um die Hemmungstage (Fortlaufshemmung); beginnt sie nach dem Ende, ändert
+  sie nichts (§ 22 lässt die Frist nicht wieder aufleben, der Wortlaut hemmt „Anfang und Fortlauf“; **Lesart**).
+* **Das Ende an einem freien Tag (RS0017550, Art 5 EuFrÜb).** Das so gerechnete Ende rückt, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, auf den
+  nächsten Werktag (`zivilEnde`: Voreinstellung des Zivilrechts, § 903 Satz 3 ABGB auch für Verjährungsfristen nach RS0017550 und Art 5 EuFrÜb); beim
+  Karfreitag ist das Ende offen (Notifikation, `Ende.offen`). Ob § 22 darüber hinaus eine eigene Regel enthält, sagt er nicht; der Rechtssatz zu
+  § 903 betrifft Verjährungsfristen, die Übertragung auf die „sonstigen Fristen“ des § 22 ist **Analogie**.
 * **„Gehörige Fortsetzung“ ist eine Wertung** (Einzelfall; § 17 Abs 1 verlangt die Dokumentation der Umstände, sagt aber nicht, wann
   eine Mediation „gehörig“ fortgesetzt wird). Das Modell führt sie als `Wertung` mit der Voreinstellung `offen`.
 * **Nur ein eingetragener Mediator.** Die Hemmung setzt eine Mediation „durch einen eingetragenen Mediator“ voraus (Wortlaut). Die
@@ -50,23 +69,27 @@ Volltextsuche „Mediator“ bei Justiz (0), VwGH (4 Rechtssätze). Zu § 22 ste
 eingetragenen Mediatoren die gesetzlichen Folgen des § 22 ZivMediatG 2003 (Fristenhemmung), sowie des § 320 Z. 4 ZPO und § 157 Abs. 1
 Z. 3 StPO (Recht auf Aussageverweigerung als Zeuge) nach sich tragen.« Das stützt die Voraussetzung „eingetragener Mediator“
 (`nicht_eingetragen_keine_hemmung`); der Satz geht über den Wortlaut des § 22 nicht hinaus. Eine Entscheidung zur Frage, wie lang
-die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fand sich nicht.
+die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fand sich nicht. Zum Ende einer Verjährungsfrist auf einem freien Tag
+siehe `AStG.Verjaehrungshemmung` und `ABGB.VerjaehrungHemmung` (RS0017550).
 
 ## Befunde
 
 * **Ohne eingetragenen Mediator keine Hemmung (`nicht_eingetragen_keine_hemmung`)**, auch wenn die Mediation „gehörig“ geführt
-  wird und tatsächlich läuft; feststehend schlägt offen (die Wertung der gehörigen Fortsetzung ist dann egal).
-* **Die Hemmung verkürzt die Frist nie (`fristende_nie_frueher`)** und verlängert sie genau um die Zahl der Hemmungstage
-  (`fristende_verschiebung`; nur wenn die Hemmung wirkt, die Mediation beendet ist und innerhalb der laufenden Frist beginnt;
-  `fristende_beispiel`, `fristendeSicher` für die Wirkung). Beginnt die Mediation erst nach dem Ende, ändert sich nichts
-  (`fristende_spaet_unveraendert`).
+  wird und tatsächlich läuft; feststehend schlägt offen (die Wertung der gehörigen Fortsetzung ist dann egal). Die Verjährung endet dann
+  am (verschobenen) Ende ohne Hemmung (`nicht_eingetragen_ende_bleibt`).
+* **Bei gehöriger Fortsetzung steht das Ende fest, sonst liegt es zwischen den Lesarten.** Das Beispiel mit 77 Tagen Hemmung
+  (`fristende_beispiel`) und die Lesarten (`lesarten_unterscheiden_beispiel`) zeigen beides; die Hemmung verkürzt die Frist nie
+  (`lesarten_geordnet`).
 * **Familienrecht erstreckt die Hemmung von selbst (`umfang_familienrecht`)**, sonst nur mit schriftlicher Vereinbarung
   (`umfang_ohne_vereinbarung`), und die schriftliche Abrede kann die Erstreckung auch ausschließen (`umfang_ausnahme`).
 
 ## Nicht modelliert
 
-* Hemmung des Anfangs der Frist; Fristen, die der Verjährung nicht gleichen (etwa Ausschlussfristen mit eigener Regel); die
-  Wirkung gegenüber Dritten (Streitgenossen, Gesamtschuldner).
+* Fristen, die nicht in ganzen Jahren laufen (§ 22 erfasst „sonstige Fristen“); die Wirkung gegenüber Dritten (Streitgenossen, Gesamtschuldner);
+  Ausschlussfristen mit eigener Regel.
+* **Mediation am Tag nach einem freien rechnerischen Ende:** `AStG.Verjaehrungshemmung.wirkung` vergleicht den Beginn der Mediation mit dem rechnerischen
+  Ende; fällt dieses auf einen freien Tag, endet die Frist erst am nächsten Werktag, und eine Mediation, die an diesem Werktag beginnt, wäre noch in der Frist
+  (dort als „Nicht modelliert“ beschrieben). Nur die Verschiebung des Endes, nicht die des Beginns, ist gerechnet.
 * Die Rechtsfolge des Abbruchs: Die Hemmung endet mit der Beendigung (§ 17 Abs 1 Satz 3); ob danach eine Ablaufhemmung eintritt, regelt
   § 22 nicht.
 * Das Aussageverweigerungsrecht nach § 320 Z 4 ZPO und § 157 Abs 1 Z 3 StPO (außerhalb des ZivMediatG).
@@ -74,11 +97,13 @@ die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22, § 17 Abs 1 ZivMediatG, VwGH 2006/06/0220 | `fristende_verschiebung`, `fristende_nie_frueher`, `nicht_eingetragen_keine_hemmung`
+-- Modultabelle: § 22, § 17 Abs 1 ZivMediatG, VwGH 2006/06/0220, Bausteine aus AStG.Verjaehrungshemmung (zwei Lesarten, Anfang und Fortlauf, Ende an freien Tagen) | `lesarten_unterscheiden_beispiel`, `lesarten_geordnet`, `nicht_eingetragen_keine_hemmung`
 
 namespace AustrianLawLean.ZivMediatG.Hemmung
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.AStG.Verjaehrungshemmung (Lesart Schlichtung)
 
 /-! ## Die Mediation (§ 17 Abs 1, § 22 Abs 1) -/
 
@@ -92,117 +117,161 @@ structure Mediation where
   /-- § 17 Abs 1 Satz 3: Ende der Mediation (Erklärung einer Partei oder des Mediators, nicht mehr fortsetzen zu wollen, oder
       Ergebnis); `none`: die Mediation läuft noch. -/
   ende : Option Datum
-  /-- § 22 Abs 1: Die Mediation wurde gehörig fortgesetzt (Wertung). -/
+  /-- Letzter Tag, bis zu dem die Mediation jedenfalls gehörig fortgesetzt wurde. Zählt nur, wenn die gehörige Fortsetzung verneint ist
+      (`gehoerigFortgesetzt = .nein`): Dann rechnet `Lesart.abEinbringen` die Hemmung bis zu diesem Tag. -/
+  gehoerigBis : Datum
+  /-- § 22 Abs 1: Die Mediation wurde bis zu ihrem Ende gehörig fortgesetzt (Wertung). -/
   gehoerigFortgesetzt : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 1: Wirkt die Hemmung? Das tut sie bei einer Mediation durch einen eingetragenen Mediator, die gehörig fortgesetzt
-    wurde: Kleene-`und` aus der Tatsache und der Wertung. Mit nicht eingetragenem Mediator ist es `nein`, auch bei offener
-    Wertung. -/
-def Mediation.hemmungWirkt (m : Mediation) : Wertung :=
-  Wertung.und (Wertung.ofBool m.eingetragenerMediator) m.gehoerigFortgesetzt
+/-- Die Mediation als Verfahren im Sinn von `AStG.Verjaehrungshemmung` (§ 18 AStG hat denselben Wortlaut wie § 22 Abs 1): Beginn der Mediation als Einlangen,
+    das Ende `ende` als Mitteilung des Ergebnisses, der eingetragene Mediator als zuständige Stelle. -/
+def Mediation.alsVerfahren (m : Mediation) (ende : Datum) : Schlichtung :=
+  { einlangen := m.beginn, beendet := ende, zustaendigeStelle := m.eingetragenerMediator, gehoerigBis := m.gehoerigBis,
+    gehoerigeFortsetzung := m.gehoerigFortgesetzt }
 
-/-- Die Hemmung wirkt am Tag `t`, wenn die Mediation an diesem Tag begonnen hat und noch nicht beendet ist (beide Randtage
-    gehören dazu; **Lesart**). -/
+/-- § 22 Abs 1: Hat die Mediation die Frist (wenigstens eine Zeit lang) gehemmt? Beide Lesarten gerechnet (`AStG.Verjaehrungshemmung.hemmung`): `ja` bei
+    einem eingetragenen Mediator und gehöriger Fortsetzung, `nein` mit nicht eingetragenem Mediator (auch bei offener Wertung), `offen`, wenn die gehörige
+    Fortsetzung offen oder verneint ist (verneint: die kumulative Lesart sagt `nein`, die andere `ja`). -/
+def Mediation.hemmungWirkt (m : Mediation) : Wertung :=
+  AStG.Verjaehrungshemmung.hemmung true m.eingetragenerMediator m.gehoerigFortgesetzt
+
+/-- Die Mediation läuft am Tag `t`, wenn sie an diesem Tag begonnen hat und noch nicht beendet ist (beide Randtage gehören dazu; **Lesart**). -/
 def Mediation.laeuftAm (m : Mediation) (t : Datum) : Bool :=
   Datum.le m.beginn t && (match m.ende with | none => true | some e => Datum.le t e)
 
-/-- § 22 Abs 1: Ist die Frist am Tag `t` gehemmt? `ja` nur mit Wirkung der Hemmung und laufender Mediation, `nein`, wenn die
-    Mediation an dem Tag nicht läuft (feststehend schlägt offen) oder kein eingetragener Mediator beteiligt ist. -/
+/-- § 22 Abs 1: Ist die Frist am Tag `t` nach der Lesart `l` gehemmt? Ohne eingetragenen Mediator oder wenn die Mediation an dem Tag nicht läuft `nein`;
+    sonst bei bejahter gehöriger Fortsetzung `ja`, bei offener `offen`, bei verneinter nach `Lesart.kumulativ` `nein` und nach `Lesart.abEinbringen` `ja` bis
+    zum Tag `gehoerigBis`. -/
+def Mediation.gehemmtAmNach (l : Lesart) (m : Mediation) (t : Datum) : Wertung :=
+  if m.eingetragenerMediator && m.laeuftAm t then
+    match m.gehoerigFortgesetzt, l with
+    | .ja, _ => .ja
+    | .offen, _ => .offen
+    | .nein, .kumulativ => .nein
+    | .nein, .abEinbringen => Wertung.ofBool (Datum.le t m.gehoerigBis)
+  else .nein
+
+/-- § 22 Abs 1: Ist die Frist am Tag `t` gehemmt? Beide Lesarten gerechnet: Stimmen sie überein, steht die Antwort fest, sonst ist sie `offen`. -/
 def Mediation.gehemmtAm (m : Mediation) (t : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool (m.laeuftAm t)) m.hemmungWirkt
+  let streng := Mediation.gehemmtAmNach .kumulativ m t
+  let weit := Mediation.gehemmtAmNach .abEinbringen m t
+  if streng = weit then streng else .offen
 
-/-- Die Zahl der Tage der Hemmung, wenn die Mediation beendet ist (beide Randtage mitgezählt; **Lesart**); `none`, solange sie
-    läuft. -/
-def Mediation.hemmungstage (m : Mediation) : Option Nat :=
-  m.ende.map fun e => e.toTag + 1 - m.beginn.toTag
+/-- **§ 22 Abs 1:** Das Ende einer Verjährungsfrist von `jahre` Jahren ab `fristbeginn` unter der Hemmung durch die Mediation, verschoben auf einen Werktag
+    (`AStG.Verjaehrungshemmung.verjaehrungsende`: Anfang und Fortlauf, beide Lesarten, `zivilEnde`). Bei gehöriger Fortsetzung steht es fest; ist sie
+    verneint, liegt es zwischen den beiden Lesarten; ist sie offen, zwischen dem Ende ohne jede Hemmung und dem bei voller Hemmung. `none`: die Mediation
+    läuft noch, das Ende ist noch nicht bestimmbar. -/
+def Mediation.verjaehrungsende (m : Mediation) (jahre : Nat) (fristbeginn : Datum) : Option Ende :=
+  m.ende.map fun e => AStG.Verjaehrungshemmung.verjaehrungsende jahre fristbeginn (m.alsVerfahren e)
 
-/-- Ende der Frist, wenn die Hemmung wirkt: Beginnt die Mediation innerhalb der laufenden Frist (nicht nach dem
-    ursprünglichen Ende `e0`), verschiebt sich das Ende um die Hemmungstage; sonst bleibt es `e0`. `none`: die Mediation läuft noch,
-    das Ende ist noch nicht bestimmbar. Der Wert gilt nur, wenn `hemmungWirkt = ja`; bei `offen` liegt das Ende zwischen `e0`
-    und diesem Wert, bei `nein` ist es `e0`. -/
-def Mediation.fristende (m : Mediation) (e0 : Nat) : Option Nat :=
-  m.hemmungstage.map fun n => if m.beginn.toTag ≤ e0 then e0 + n else e0
-
-/-- Das Ende der Frist unter Berücksichtigung der Wertung: Wirkt die Hemmung (`ja`), gilt `fristende`; wirkt sie nicht (`nein`), bleibt
-    es `e0`; ist die Wirkung offen, ist das Ende nicht bestimmbar (`none`, es liegt zwischen `e0` und `fristende`); läuft die Mediation
-    noch, ebenfalls `none`. -/
-def Mediation.fristendeSicher (m : Mediation) (e0 : Nat) : Option Nat :=
-  match m.hemmungWirkt with
-  | .nein => some e0
-  | .ja => m.fristende e0
-  | .offen => none
+/-- Ist eine Klage am Tag `klage` noch vor Ablauf der Verjährungsfrist erhoben? `none`, solange die Mediation läuft. -/
+def Mediation.nichtVerjaehrt (m : Mediation) (jahre : Nat) (fristbeginn klage : Datum) : Option Wertung :=
+  m.ende.map fun e => AStG.Verjaehrungshemmung.nichtVerjaehrt jahre fristbeginn (m.alsVerfahren e) klage
 
 /-- Ein Mediationsfall (Annahmen des Beispiels): eingetragener Mediator, Mediation vom 1. 12. 2026 bis 15. 2. 2027, gehörig
-    fortgesetzt. -/
+    fortgesetzt (bis zum Ende). -/
 def musterMediation : Mediation :=
-  { eingetragenerMediator := true, beginn := ⟨2026, 12, 1⟩, ende := some ⟨2027, 2, 15⟩, gehoerigFortgesetzt := .ja }
+  { eingetragenerMediator := true, beginn := ⟨2026, 12, 1⟩, ende := some ⟨2027, 2, 15⟩, gehoerigBis := ⟨2027, 2, 15⟩,
+    gehoerigFortgesetzt := .ja }
 
-/-- **Beispiel:** 77 Tage Hemmung (1. 12. 2026 bis 15. 2. 2027, beide Tage mitgezählt); eine Verjährung, die am 31. 3. 2027 endet,
-    endet danach am 16. 6. 2027. Beginnt die Mediation einen Tag nach dem ursprünglichen Ende (1. 4. 2027), ändert sich
-    nichts. -/
+/-- **Beispiel:** Eine Verjährungsfrist von drei Jahren ab 31. 3. 2024 endet ohne Mediation am Mittwoch, 31. 3. 2027. Die Mediation (1. 12. 2026 bis 15. 2. 2027,
+    beide Tage mitgezählt, 77 Tage) hemmt sie: Das Ende ist Mittwoch, der 16. 6. 2027. Beginnt die Mediation einen Tag nach dem ursprünglichen Ende (1. 4. 2027),
+    ändert sich nichts. Läuft die Mediation noch, ist das Ende nicht bestimmbar. -/
 theorem fristende_beispiel :
-    musterMediation.hemmungstage = some 77 ∧
-    musterMediation.fristende (Datum.toTag ⟨2027, 3, 31⟩) = some (Datum.toTag ⟨2027, 6, 16⟩) ∧
-    { musterMediation with beginn := ⟨2027, 4, 1⟩, ende := some ⟨2027, 4, 10⟩ }.fristende (Datum.toTag ⟨2027, 3, 31⟩) =
-      some (Datum.toTag ⟨2027, 3, 31⟩) ∧
-    { musterMediation with ende := none }.fristende (Datum.toTag ⟨2027, 3, 31⟩) = none := by
-  decide
+    ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩ = AVG.Fristen.tagNr 2027 3 31 ∧
+    musterMediation.verjaehrungsende 3 ⟨2024, 3, 31⟩ = some (.am (AVG.Fristen.tagNr 2027 6 16)) ∧
+    { musterMediation with beginn := ⟨2027, 4, 1⟩, ende := some ⟨2027, 4, 10⟩, gehoerigBis := ⟨2027, 4, 10⟩ }.verjaehrungsende 3 ⟨2024, 3, 31⟩ =
+      some (.am (AVG.Fristen.tagNr 2027 3 31)) ∧
+    { musterMediation with ende := none }.verjaehrungsende 3 ⟨2024, 3, 31⟩ = none := by
+  decide +kernel
 
-/-- **Grenze des Beginns (beidseitig):** Beginnt die Mediation genau am ursprünglichen Ende (31. 3. 2027, ein Tag Dauer), verschiebt
-    sich das Ende um einen Tag; einen Tag später beginnend nicht. -/
+/-- **Grenze des Beginns (beidseitig):** Beginnt die Mediation genau am ursprünglichen Ende (Mittwoch, 31. 3. 2027, ein Tag Dauer), verschiebt sich das Ende um
+    einen Tag (Donnerstag, 1. 4. 2027); einen Tag später beginnend nicht. -/
 theorem beginn_grenze :
-    { musterMediation with beginn := ⟨2027, 3, 31⟩, ende := some ⟨2027, 3, 31⟩ }.fristende (Datum.toTag ⟨2027, 3, 31⟩) =
-      some (Datum.toTag ⟨2027, 4, 1⟩) ∧
-    { musterMediation with beginn := ⟨2027, 4, 1⟩, ende := some ⟨2027, 4, 1⟩ }.fristende (Datum.toTag ⟨2027, 3, 31⟩) =
-      some (Datum.toTag ⟨2027, 3, 31⟩) := by
-  decide
+    { musterMediation with beginn := ⟨2027, 3, 31⟩, ende := some ⟨2027, 3, 31⟩, gehoerigBis := ⟨2027, 3, 31⟩ }.verjaehrungsende 3 ⟨2024, 3, 31⟩ =
+      some (.am (AVG.Fristen.tagNr 2027 4 1)) ∧
+    { musterMediation with beginn := ⟨2027, 4, 1⟩, ende := some ⟨2027, 4, 1⟩, gehoerigBis := ⟨2027, 4, 1⟩ }.verjaehrungsende 3 ⟨2024, 3, 31⟩ =
+      some (.am (AVG.Fristen.tagNr 2027 3 31)) := by
+  decide +kernel
 
-/-- **Satz (ohne eingetragenen Mediator bleibt das Ende; ausgewiesen):** Ist kein eingetragener Mediator beteiligt, ändert sich das
-    Ende der Frist nicht, wie immer die Wertung der gehörigen Fortsetzung ausfällt. -/
-theorem nicht_eingetragen_ende_bleibt (m : Mediation) (h : m.eingetragenerMediator = false) (e0 : Nat) :
-    m.fristendeSicher e0 = some e0 := by
-  have h1 : m.hemmungWirkt = .nein := by unfold Mediation.hemmungWirkt; rw [h]; rfl
-  unfold Mediation.fristendeSicher; rw [h1]
+/-- **Anfangshemmung (Fristbeginn als Eingabe):** Beginnt die Frist erst während der Mediation (Fristbeginn 15. 12. 2026, Mediation bis 15. 2. 2027), läuft sie
+    erst ab deren Ende und dann voll: drei Jahre ab 15. 2. 2027, also bis Freitag, 15. 2. 2030. Beginnt sie nach dem Ende der Mediation (16. 2. 2027), läuft sie
+    wie ohne Mediation (Samstag, 16. 2. 2030, rückt auf Montag, 18. 2. 2030). Eine Mediation vor dem Fristbeginn wird also nicht einfach zur Frist addiert. -/
+theorem anfangshemmung_beispiel :
+    musterMediation.verjaehrungsende 3 ⟨2026, 12, 15⟩ = some (.am (AVG.Fristen.tagNr 2030 2 15)) ∧
+    musterMediation.verjaehrungsende 3 ⟨2027, 2, 16⟩ = some (.am (AVG.Fristen.tagNr 2030 2 18)) := by
+  decide +kernel
 
-/-- **Satz (Hemmung verkürzt nie):** Wo das Ende bestimmbar ist, liegt es nicht vor dem ursprünglichen Ende. -/
-theorem fristende_nie_frueher (m : Mediation) (e0 f : Nat) (h : m.fristende e0 = some f) : e0 ≤ f := by
-  unfold Mediation.fristende at h
-  cases hh : m.hemmungstage with
-  | none => simp [hh] at h
-  | some n =>
-    simp only [hh, Option.map_some, Option.some.injEq] at h
-    split at h <;> omega
+/-- **Satz (die Lesarten gehen bei gehöriger Fortsetzung gleich aus; ausgewiesen):** Wurde die Mediation bis zum Ende gehörig fortgesetzt, rechnen beide
+    Lesarten dasselbe Ende. -/
+theorem lesarten_gleich_bei_gehoeriger_fortsetzung (jahre : Nat) (fristbeginn : Datum) (m : Mediation) (e : Datum) :
+    AStG.Verjaehrungshemmung.endeNachLesart .kumulativ true jahre fristbeginn (m.alsVerfahren e) =
+      AStG.Verjaehrungshemmung.endeNachLesart .abEinbringen true jahre fristbeginn (m.alsVerfahren e) :=
+  AStG.Verjaehrungshemmung.lesarten_gleich_bei_gehoeriger_fortsetzung jahre fristbeginn _
 
-/-- **Satz (Verschiebung um die Hemmungstage):** Beginnt die Mediation innerhalb der laufenden Frist und ist sie beendet, ist das neue
-    Ende genau das alte plus die Zahl der Hemmungstage. -/
-theorem fristende_verschiebung (m : Mediation) (e0 n : Nat) (hb : m.beginn.toTag ≤ e0) (hn : m.hemmungstage = some n) :
-    m.fristende e0 = some (e0 + n) := by
-  unfold Mediation.fristende; rw [hn]; simp [hb]
+/-- **Beispiel (wo die Lesarten auseinandergehen):** Dieselbe Mediation (1. 12. 2026 bis 15. 2. 2027) wurde nur bis 31. 1. 2027 gehörig fortgesetzt. Nach
+    `Lesart.kumulativ` gab es nie eine Hemmung: Die Frist (drei Jahre ab 31. 3. 2024) endet am 31. 3. 2027. Nach `Lesart.abEinbringen` gilt die Hemmung vom
+    1. 12. 2026 bis 31. 1. 2027, 62 Tage: Ende am Dienstag, 1. 6. 2027. Dazwischen ist das Ende `offen`, eine Klage am 15. 5. 2027 also weder rechtzeitig
+    noch verspätet; am 31. 3. 2027 ist sie `ja`, am 2. 6. 2027 `nein`. Am 31. 12. 2026 ist die Frist `offen` gehemmt, am 15. 2. 2027 (nach dem letzten
+    gehörigen Tag) nach beiden Lesarten nicht. -/
+theorem lesarten_unterscheiden_beispiel :
+    let m : Mediation := { musterMediation with gehoerigFortgesetzt := .nein, gehoerigBis := ⟨2027, 1, 31⟩ }
+    m.verjaehrungsende 3 ⟨2024, 3, 31⟩ = some (.offen (AVG.Fristen.tagNr 2027 3 31) (AVG.Fristen.tagNr 2027 6 1)) ∧
+    m.nichtVerjaehrt 3 ⟨2024, 3, 31⟩ ⟨2027, 3, 31⟩ = some .ja ∧
+    m.nichtVerjaehrt 3 ⟨2024, 3, 31⟩ ⟨2027, 5, 15⟩ = some .offen ∧
+    m.nichtVerjaehrt 3 ⟨2024, 3, 31⟩ ⟨2027, 6, 2⟩ = some .nein ∧
+    m.hemmungWirkt = .offen ∧ m.gehemmtAm ⟨2026, 12, 31⟩ = .offen ∧ m.gehemmtAm ⟨2027, 2, 15⟩ = .nein := by
+  decide +kernel
 
-/-- **Satz (späte Mediation ändert nichts):** Beginnt die Mediation nach dem ursprünglichen Ende, bleibt das Ende, wie es war
-    (das Gesetz lässt die Frist nicht wieder aufleben; Lesart). -/
-theorem fristende_spaet_unveraendert (m : Mediation) (e0 n : Nat) (hb : e0 < m.beginn.toTag) (hn : m.hemmungstage = some n) :
-    m.fristende e0 = some e0 := by
-  unfold Mediation.fristende; rw [hn]; simp; omega
+/-- **Satz (Reihenfolge der Lesarten):** Für jede Frist (Beginn ab 2000) endet die Verjährung ohne gehörige Fortsetzung nach der strengen Lesart nie später
+    als nach der Lesart ab Beginn der Mediation, und nach dieser nie später als bei gehöriger Fortsetzung (`AStG.Verjaehrungshemmung.lesarten_geordnet`). -/
+theorem lesarten_geordnet (jahre : Nat) (fristbeginn : Datum) (m : Mediation) (e : Datum) (hg : fristbeginn.gueltig = true)
+    (h0 : 2000 ≤ fristbeginn.jahr) :
+    AStG.Verjaehrungshemmung.endeNachLesart .kumulativ false jahre fristbeginn (m.alsVerfahren e) ≤
+      AStG.Verjaehrungshemmung.endeNachLesart .abEinbringen false jahre fristbeginn (m.alsVerfahren e) ∧
+    AStG.Verjaehrungshemmung.endeNachLesart .abEinbringen false jahre fristbeginn (m.alsVerfahren e) ≤
+      AStG.Verjaehrungshemmung.endeNachLesart .kumulativ true jahre fristbeginn (m.alsVerfahren e) :=
+  AStG.Verjaehrungshemmung.lesarten_geordnet jahre fristbeginn _ hg h0
+
+/-- **Satz (ohne eingetragenen Mediator bleibt das Ende; ausgewiesen):** Ist kein eingetragener Mediator beteiligt, endet die Frist am (auf einen Werktag
+    verschobenen) Ende ohne Hemmung, wie immer die Wertung der gehörigen Fortsetzung ausfällt und wann die Mediation begann. -/
+theorem nicht_eingetragen_ende_bleibt (m : Mediation) (h : m.eingetragenerMediator = false) (jahre : Nat) (fristbeginn e : Datum)
+    (he : m.ende = some e) :
+    m.verjaehrungsende jahre fristbeginn =
+      some (AStG.Verjaehrungshemmung.zivilEnde (ABGB.Verjaehrung.endeNach jahre fristbeginn)) := by
+  unfold Mediation.verjaehrungsende
+  rw [he]
+  exact congrArg some (AStG.Verjaehrungshemmung.unzustaendig_keine_hemmung jahre fristbeginn _ h)
 
 /-- **Satz (Wortlaut des § 22 Abs 1, bestätigt von VwGH 2006/06/0220, Rechtssatz X01; ausgewiesen):** Ohne
     eingetragenen Mediator wirkt die Hemmung nicht, wie immer die Wertung der gehörigen Fortsetzung ausfällt und an welchem Tag. -/
 theorem nicht_eingetragen_keine_hemmung (m : Mediation) (h : m.eingetragenerMediator = false) (t : Datum) :
     m.hemmungWirkt = .nein ∧ m.gehemmtAm t = .nein := by
-  have h1 : m.hemmungWirkt = .nein := by unfold Mediation.hemmungWirkt; rw [h]; rfl
+  have h1 : m.hemmungWirkt = .nein := by
+    unfold Mediation.hemmungWirkt; rw [h]
+    cases m.gehoerigFortgesetzt <;> decide
   refine ⟨h1, ?_⟩
-  unfold Mediation.gehemmtAm; rw [h1]
-  cases (Wertung.ofBool (m.laeuftAm t)) <;> rfl
+  simp [Mediation.gehemmtAm, Mediation.gehemmtAmNach, h]
 
-/-- **Ausgänge der Hemmung:** Die Hemmung wirkt (`ja`) beim Muster und gilt am Tag des Beginns und des Endes, nicht am Tag davor
-    und nicht am Tag danach; ist die gehörige Fortsetzung offen, ist es `offen`; ohne eingetragenen Mediator `nein`; läuft die
-    Mediation noch, gilt die Hemmung für jeden späteren Tag. -/
+/-- **Satz (Monotonie):** Entscheidet man die Wertung zur gehörigen Fortsetzung, verfeinert sich die Antwort, ob die Klage rechtzeitig ist
+    (`AStG.Verjaehrungshemmung.nicht_verjaehrt_monoton`). -/
+theorem nicht_verjaehrt_monoton (m : Mediation) (e : Datum) (jahre : Nat) (fristbeginn klage : Datum) (hg : fristbeginn.gueltig = true)
+    (h0 : 2000 ≤ fristbeginn.jahr) :
+    WertungSchnittstelle.Monoton (fun w : Wertung =>
+      AStG.Verjaehrungshemmung.nichtVerjaehrt jahre fristbeginn ({ m with gehoerigFortgesetzt := w }.alsVerfahren e) klage) :=
+  AStG.Verjaehrungshemmung.nicht_verjaehrt_monoton jahre fristbeginn (m.alsVerfahren e) klage hg h0
+
+/-- **Ausgänge der Hemmung am Tag:** Die Hemmung wirkt (`ja`) beim Muster und gilt am Tag des Beginns und des Endes, nicht am Tag davor
+    und nicht am Tag danach; ist die gehörige Fortsetzung offen, ist es `offen`; ist sie verneint, ist es bis zum letzten gehörigen Tag `offen` (die Lesarten
+    gehen auseinander) und danach `nein`; ohne eingetragenen Mediator `nein`; läuft die Mediation noch, gilt die Hemmung für jeden späteren Tag. -/
 theorem gehemmt_ausgaenge :
     musterMediation.gehemmtAm ⟨2026, 12, 1⟩ = .ja ∧ musterMediation.gehemmtAm ⟨2026, 11, 30⟩ = .nein ∧
     musterMediation.gehemmtAm ⟨2027, 2, 15⟩ = .ja ∧ musterMediation.gehemmtAm ⟨2027, 2, 16⟩ = .nein ∧
     { musterMediation with gehoerigFortgesetzt := .offen }.gehemmtAm ⟨2027, 1, 1⟩ = .offen ∧
-    { musterMediation with gehoerigFortgesetzt := .nein }.gehemmtAm ⟨2027, 1, 1⟩ = .nein ∧
+    { musterMediation with gehoerigFortgesetzt := .nein, gehoerigBis := ⟨2027, 1, 31⟩ }.gehemmtAm ⟨2027, 1, 1⟩ = .offen ∧
+    { musterMediation with gehoerigFortgesetzt := .nein, gehoerigBis := ⟨2027, 1, 31⟩ }.gehemmtAm ⟨2027, 1, 31⟩ = .offen ∧
+    { musterMediation with gehoerigFortgesetzt := .nein, gehoerigBis := ⟨2027, 1, 31⟩ }.gehemmtAm ⟨2027, 2, 1⟩ = .nein ∧
     { musterMediation with eingetragenerMediator := false, gehoerigFortgesetzt := .offen }.gehemmtAm ⟨2027, 1, 1⟩ = .nein ∧
     { musterMediation with ende := none }.gehemmtAm ⟨2030, 1, 1⟩ = .ja := by
   decide

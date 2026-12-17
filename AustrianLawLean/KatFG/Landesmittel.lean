@@ -18,6 +18,7 @@ Zitate:
   gleichmäßig zu kürzen und die nicht berücksichtigten Bemessungsgrundlagen auf den nächsten Zahlungstermin vorzutragen.“
 * **§ 5b Abs 1 und 2 KatFG:** „(1) Ab dem Jahr 2022 erhalten die Länder jährlich einen Zuschuss in Höhe von 20 Millionen Euro für die Finanzierung von Investitionen der Feuerwehren, wobei diese Mittel vor allem für den
   Ankauf von Einsatzfahrzeugen zu verwenden sind. (2) Die Mittel sind den einzelnen Ländern nach der Volkszahl zur Verfügung zu stellen.“
+* **§ 5b Abs 3 KatFG (Voraussetzung, nur vergröbert modelliert):** „Voraussetzung für die Gewährung des Zuschusses ist ein Nachweis des Landes, dass die Erträge aus der Feuerschutzsteuer vorwiegend für Zwecke der Feuerwehren verwendet werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,8 +42,8 @@ Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG
 ## Befunde
 
 * **Wien hat keinen Sockelbetrag, alle seine Ausgaben sind Bemessungsgrundlage (`wien_ohne_sockel`):** 0,0 vH Sockelanteil. Die Sockelbeträge der neun Länder ergeben genau 12 Millionen Euro (`sockel_summe`).
-* **Straßen, die seit dem 1. April 2002 an ein Land übertragen wurden, gibt es nur über § 5a, und davor nichts (`uebertragene_strasse_nie_z1`):** Entstand der Schaden vor dem 1. Jänner 2005, gibt es für eine solche Straße keine Fondsmittel,
-  auch nicht nach § 3 Z 1. Das folgt aus dem Zusammenlesen von § 3 Z 1 letzter Satz und § 5a Abs 1 zweiter Satz (Lesart: der Wortlaut „ausschließlich gemäß § 5a“ schließt Z 1 aus).
+* **Für Straßen, die seit dem 1. April 2002 an ein Land übertragen wurden, kommen Fondsmittel nach § 3 Z 1 nie in Betracht (`uebertragene_strasse_nie_z1`):** § 3 Z 1 letzter Satz sagt, die Fondsmittel für solche Straßen würden „ausschließlich gemäß § 5a“ gewährt, und § 5a Abs 1 Satz 2 erkennt nur Schäden ab dem 1. Jänner 2005 an. Entstand der Schaden vor dem 1. Jänner 2005, ergibt das Zusammenlesen
+  weder eine Quelle nach § 5a noch nach § 3 Z 1 (`keineMittelNach5aOderZ1`; Lesart: der Wortlaut „ausschließlich gemäß § 5a“ schließt Z 1 aus). Der Satz beweist nur den Ausschluss von Z 1, nicht, dass das Land aus anderen Quellen nichts bekommt.
 * **Kürzung hält die Mittel ein (`gekuerzt_summe_le`):** Reichen die 10 Millionen Euro nicht, ist die Summe der gekürzten Ersätze nie höher als die Mittel; ein Land mit größerem Ersatz bekommt nie weniger als ein Land mit kleinerem (`gekuerzt_mono`).
 * **Die Rücklage ist nie über 30 Millionen Euro und verliert nichts (`ruecklage_summe`; nur die Grundregel des § 5 Abs 1 Satz 3, ohne die Erhöhung der Grenze für 2004 nach § 5 Abs 2a und ohne die gesondert geführte Rücklage nach § 5a Abs 5):** Rücklage und Überschuss ergeben zusammen genau Vorjahresrücklage plus Reserve.
 * **Der Feuerwehr-Zuschuss nach Volkszahl gibt nie mehr aus als die 20 Millionen Euro (`volkszahl_summe_le`).**
@@ -173,8 +174,9 @@ theorem beispiel_kuerzung :
 inductive Fondsquelle where
   /-- Die Straße wurde seit 1. April 2002 an das Land übertragen und der Schaden ist ab 1. Jänner 2005 entstanden: nur nach § 5a. -/
   | nurParagraph5a
-  /-- Die Straße wurde seit 1. April 2002 übertragen, der Schaden ist vor 2005 entstanden: keine Fondsmittel (Fassung ab 2008, siehe „Nicht modelliert“). -/
-  | keineFondsmittel
+  /-- Die Straße wurde seit 1. April 2002 übertragen, der Schaden ist vor 2005 entstanden: § 5a erkennt ihn nicht an (Abs 1 Satz 2) und § 3 Z 1 ist ausgeschlossen (letzter Satz); das ist
+      alles, was der Name sagt. Ob das Land aus einer anderen Quelle etwas bekommt, sagt das Modell nicht (Fassung ab 2008, siehe „Nicht modelliert“). -/
+  | keineMittelNach5aOderZ1
   /-- Die Straße wurde nicht seit 1. April 2002 übertragen: § 5a gilt nicht; § 3 Z 1 gilt nach seinen Voraussetzungen. -/
   | nachZ1
   deriving DecidableEq, Repr
@@ -182,7 +184,7 @@ inductive Fondsquelle where
 /-- Die Quelle der Fondsmittel für einen Straßenschaden, **§ 3 Z 1 letzter Satz und § 5a Abs 1 KatFG**. `uebertragung` ist das Datum der Übertragung vom Bund an das Land (Wirkung), `schaden` der Tag der Entstehung des Schadens. -/
 def fondsquelle (uebertragung schaden : Datum) : Fondsquelle :=
   if Datum.le ⟨2002, 4, 1⟩ uebertragung then
-    (if Datum.le ⟨2005, 1, 1⟩ schaden then .nurParagraph5a else .keineFondsmittel)
+    (if Datum.le ⟨2005, 1, 1⟩ schaden then .nurParagraph5a else .keineMittelNach5aOderZ1)
   else .nachZ1
 
 /-- **Satz (übertragene Straße nie nach Z 1):** Wurde die Straße mit Wirkung vom 1. April 2002 oder später übertragen, ist die Quelle nie `nachZ1`, das heißt, Z 1 greift nicht. -/
@@ -194,7 +196,7 @@ theorem uebertragene_strasse_nie_z1 (u s : Datum) (h : Datum.le ⟨2002, 4, 1⟩
 theorem fondsquelle_grenzen :
     fondsquelle ⟨2002, 4, 1⟩ ⟨2005, 1, 1⟩ = .nurParagraph5a ∧
     fondsquelle ⟨2002, 3, 31⟩ ⟨2005, 1, 1⟩ = .nachZ1 ∧
-    fondsquelle ⟨2002, 4, 1⟩ ⟨2004, 12, 31⟩ = .keineFondsmittel ∧
+    fondsquelle ⟨2002, 4, 1⟩ ⟨2004, 12, 31⟩ = .keineMittelNach5aOderZ1 ∧
     fondsquelle ⟨2002, 3, 31⟩ ⟨2004, 12, 31⟩ = .nachZ1 := by decide
 
 /-! ## Rücklage (§ 5 Abs 1) -/

@@ -21,17 +21,17 @@ theorem frage_eintragung_mit_siebenundzwanzig :
 
 open ZivMediatG.Eintragung in
 /-- **Frage:** Ich bin Notar und möchte Mediator werden, habe aber keine Ausbildung in Mediation. Ersetzt mein Beruf die Ausbildung?
-    **Antwort:** Nein, jedenfalls nicht gänzlich oder weitgehend. Nach dem VwGH ersetzt die Ausbildung zu einem Quellberuf wie dem Notariat die Ausbildung zum Mediator nicht gänzlich oder weitgehend; dass auch ein Angehöriger eines Quellberufs eine grundlegende Ausbildung in Mediation braucht, begründet der VwGH mit § 34 iVm § 29 (VwGH 2006/06/0220, Rechtssatz X04). Im Modell ist die fachliche Qualifikation ohne Mediationsausbildung „nein“, gleich ob ein Quellberuf vorliegt (für § 9 insgesamt eine Analogie). -/
+    **Antwort:** Nicht allein. Nach dem VwGH ersetzt die Ausbildung zu einem Quellberuf wie dem Notariat die Ausbildung zum Mediator nicht gänzlich oder weitgehend; dass auch ein Angehöriger eines Quellberufs eine grundlegende Ausbildung in Mediation braucht, begründet der VwGH mit § 34 iVm § 29 (VwGH 2006/06/0220, Rechtssatz X04; für § 9 insgesamt eine Analogie). Die Kenntnisse aus dem Beruf sind nach § 10 Abs 2 zu berücksichtigen; wie weit sie die Ausbildung ergänzen, ist eine Wertung, die das Modell dem Aufrufer überlässt: Es kennt keinen Quellberuf als Feld, die Qualifikation ist dort die Wertung der Ausbildung in Mediation, und ohne sie (verneint) ist der Bewerber nicht qualifiziert, ohne Entscheidung bleibt es offen. -/
 theorem frage_notar_ohne_ausbildung :
-    ({ mediationsausbildung := .nein, quellberuf := true } : Qualifikation).fachlich = .nein := by decide
+    ({ mediationsausbildung := .nein } : Qualifikation).fachlich = .nein ∧ ({} : Qualifikation).fachlich = .offen := by decide
 
 open ZivMediatG.Hemmung in
-/-- **Frage:** Meine Forderung verjährt am 31. März 2027. Ich mache mit dem Gegner vom 1. Dezember 2026 bis 15. Februar 2027 eine Mediation bei einem eingetragenen Mediator, die gehörig fortgesetzt wird. Verjährt sie trotz der Mediation schon am 31. März 2027?
-    **Antwort:** Nein, die Verjährung ist gehemmt, und nach der Rechnung des Modells endet sie erst am 16. Juni 2027: Der Hemmungszeitraum von 77 Tagen (beide Randtage mitgezählt, Lesart des Modells) wird an das Ende angehängt (§ 22 Abs 1 ZivMediatG). Ob die Mediation „gehörig fortgesetzt“ wurde, ist eine Wertung; das Modell nimmt sie hier als bejaht an. -/
+/-- **Frage:** Meine Forderung (Verjährungsfrist drei Jahre ab 31. März 2024) verjährt am 31. März 2027. Ich mache mit dem Gegner vom 1. Dezember 2026 bis 15. Februar 2027 eine Mediation bei einem eingetragenen Mediator, die gehörig fortgesetzt wird. Verjährt sie trotz der Mediation schon am 31. März 2027?
+    **Antwort:** Nein, die Verjährung ist gehemmt, und nach der Rechnung des Modells endet sie erst am 16. Juni 2027: Der Hemmungszeitraum von 77 Tagen (beide Randtage mitgezählt, Lesart des Modells) wird an das Ende angehängt (§ 22 Abs 1 ZivMediatG). Ob die Mediation „gehörig fortgesetzt“ wurde, ist eine Wertung; das Modell nimmt sie hier als bejaht an. Wäre sie verneint, ist offen, ob die Hemmung dann nie eintrat oder bis zum letzten gehörigen Tag galt; das Ende liegt dann zwischen zwei Tagen (`lesarten_unterscheiden_beispiel`). -/
 theorem frage_verjaehrung_gehemmt :
     musterMediation.hemmungWirkt = .ja ∧
-    musterMediation.fristende (Grundlagen.Datum.toTag ⟨2027, 3, 31⟩) = some (Grundlagen.Datum.toTag ⟨2027, 6, 16⟩) ∧
-    musterMediation.fristendeSicher (Grundlagen.Datum.toTag ⟨2027, 3, 31⟩) = some (Grundlagen.Datum.toTag ⟨2027, 6, 16⟩) := by decide
+    musterMediation.verjaehrungsende 3 ⟨2024, 3, 31⟩ = some (.am (AVG.Fristen.tagNr 2027 6 16)) ∧
+    musterMediation.nichtVerjaehrt 3 ⟨2024, 3, 31⟩ ⟨2027, 3, 31⟩ = some .ja := by decide +kernel
 
 open ZivMediatG.Hemmung in
 /-- **Frage:** Wir haben die Mediation bei einer Mediatorin gemacht, die nicht in die Liste der Mediatoren eingetragen ist. Wird dadurch die Verjährung gehemmt?
@@ -49,7 +49,7 @@ theorem frage_mediator_nach_mediation :
 
 open ZivMediatG.Pflichten in
 /-- **Frage:** Der eingetragene Mediator hat unsere vertraulichen Angaben seinem Bekannten erzählt und uns dadurch geschadet. Wird er verfolgt, solange ich die Verfolgung nicht verlange?
-    **Antwort:** Nein, solange der Verletzte die Verfolgung nicht verlangt: Die Tat nach § 31 ZivMediatG ist nur auf Verlangen des Verletzten zu verfolgen (Abs 3). Strafbar ist sie trotzdem, wenn das berechtigte Interesse verletzt und keine Rechtfertigung nach Abs 2 gegeben ist; die Freiheitsstrafe reicht bis zu sechs Monaten oder die Geldstrafe bis zu 360 Tagessätzen. -/
+    **Antwort:** Nein, solange der Verletzte die Verfolgung nicht verlangt: Die Tat nach § 31 ZivMediatG ist nur auf Verlangen des Verletzten zu verfolgen (Abs 3). Strafbar im Sinn der Strafdrohung des § 31 ist sie trotzdem, wenn das berechtigte Interesse verletzt, keine Rechtfertigung nach Abs 2 gegeben ist und Vorsatz und Schuld vorliegen (im Beispiel angenommen; ein Verfahren gegen den Mediator ist damit nicht entschieden); die Freiheitsstrafe reicht bis zu sechs Monaten oder die Geldstrafe bis zu 360 Tagessätzen. -/
 theorem frage_verschwiegenheit_ohne_anzeige :
     { musterOffenbarung with verlangen := false }.strafbar = .ja ∧
     { musterOffenbarung with verlangen := false }.verfolgbar = .nein ∧

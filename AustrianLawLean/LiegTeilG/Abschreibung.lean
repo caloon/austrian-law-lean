@@ -196,9 +196,10 @@ def abs4 (f : Fall) : Wertung :=
   Wertung.und (Wertung.und (abs4Z1 f.gesamt) (Wertung.ofBool (flaecheOk f.trennstuecke f.grundbuchskoerperQm)))
     (Wertung.und (Wertung.ofBool (abs4Z3 f.fruehere f.bewilligung)) f.dienstbarkeitUnbehindert)
 
-/-- **Zulässigkeit der lastenfreien Abschreibung nach § 13 Abs 3 und 4:** Abs 3 für jedes Trennstück; ist der Grundbuchskörper belastet
-    (Abs 5), überdies Abs 4. `ja`: zulässig; `nein`: unzulässig; `offen`: hängt von einer offenen Wertung ab (Offenbarkeit des Werts,
-    Z 4). -/
+/-- **Zulässigkeit der lastenfreien Abschreibung im vereinfachten Verfahren nach § 13 Abs 3 und 4** (ohne Zustimmung der Buchberechtigten): Abs 3 für jedes Trennstück; ist der Grundbuchskörper belastet
+    (Abs 5), überdies Abs 4. `ja`: nach § 13 zulässig; `nein`: nach § 13 nicht zulässig; `offen`: hängt von einer offenen Wertung ab (Offenbarkeit des Werts,
+    Z 4). Das ist nicht die Zulässigkeit der Abschreibung überhaupt: Eine **lastenpflichtige** Abschreibung (neue Einlage, Pfandrechte als Simultanhypotheken, § 3 Abs 1) braucht keine Zustimmung der
+    Buchberechtigten und ist hier nicht gerechnet; `nein` heißt nur, dass der Weg des § 13 verschlossen ist (bleibt: Zustimmung, Aufforderungsverfahren nach § 4, lastenpflichtige Abschreibung). -/
 def zulaessig (f : Fall) : Wertung :=
   Wertung.und (abs3Alle f.trennstuecke) (if belastet f.lasten then abs4 f else .ja)
 
