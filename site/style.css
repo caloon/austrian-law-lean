@@ -203,7 +203,16 @@ table.stapel, .stapel tbody, .stapel tr, .stapel td { display: block; width: 100
 .stapel td { padding: .15rem 0; border: 0; text-align: left !important; }
 .stapel td:empty { display: none; }
 .stapel td:first-child { font-weight: 650; }
+.stapel tr[hidden] { display: none; }
 .stapel td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; }
+/* Zusatzzeile (`tr.zusatz`, web/src/scripts/tabelle.ts): ein Text über die ganze Breite unter der Zeile, zu der er gehört */
+tr:has(+ tr.zusatz) > td { border-bottom: 0; }
+tr.zusatz > td { padding-top: 0; color: var(--muted); font-size: .9rem; max-width: 60rem; }
+tr.zusatz > td b { color: var(--fg); font-weight: 600; }
+.stapel tr:has(+ tr.zusatz) { padding-bottom: 0; border-bottom: 0; }
+.stapel tr.zusatz { padding-top: 0; }
+.stapel tr.zusatz > td { padding-top: .45rem; }
+.stapel tr.zusatz > td:first-child { font-weight: 400; }
 /* Spalten gleichen sich aus; die Mindestbreite verhindert, dass eine Spalte auf Wortbreite schrumpft (schmal scrollt die Tabelle) */
 th, td { min-width: 6rem; overflow-wrap: break-word; hyphens: auto; }
 td a { overflow-wrap: anywhere; }
