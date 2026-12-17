@@ -157,3 +157,7 @@ Review `/tmp/claude-1000/review-gruppe-notare.md` (1 muss, 6 sollte, 9 kann), ab
 | 16 | kann | Tests: Ausgang `main` und mehrere Tage × Orte, „mit Ablauf des“ am Monatsende | gelöst: 8 neue Tests (`TestNotareAusgang` mit 5, 3 in `TestNotare`: mehrere Tage und Orte, Ablauf am Monatsende 28. 2. 1991 und 31. 12. 1977, doppelte Titel-Orte) |
 
 Danach einzeln gelaufen: `lake env lean` auf `NotarstellenPruefung` (28,9 s, über `tools/begrenzt.sh`) sowie `lake build` der Module `Notarstellen` und `NotarstellenDaten` (für die Oleans, 2,5 s); `python3 verify/test_gruppen_formal.py` (78 Tests OK); `python3 tools/gruppen_formal.py --pruefen` (alle fünf Gruppen stimmen, Exit 0); `tools/zitate.py`, `tools/hinweise.py` (0 Fehler, 0 Hinweise); `tools/module_erzeugen.py --pruefen` (OK); `bash verify/check_sources.sh` (OK); `python3 verify/hash_gate.py` (Exit 0); keine verbotenen Wörter in den drei Lean-Dateien. Nicht gelaufen: volles Gate, `--schnell`, Vollbau, Bau der Webseite (Link-Check), `tools/mutiere.py`.
+
+## Gate (17. 12. 2026)
+
+Erster Lauf rot in `links` und `size`: Die neue Hilfsfunktion `tagNr` machte den Namen `tagNr` auf der Seite `praxisfaelle/schubhaft-wochenfrist.html` mehrdeutig (dort ist `AVG.Fristen.tagNr` gemeint). Sie heißt jetzt `notarTagNr`. Zweiter Lauf: alle Spalten 0, Negativkontrollen grün.
