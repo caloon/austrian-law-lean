@@ -1468,6 +1468,9 @@ import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
 import AustrianLawLean.Gruppen.Rechnungsabschluesse
 import AustrianLawLean.Gruppen.RechnungsabschluesseDaten
 import AustrianLawLean.Gruppen.RechnungsabschluessePruefung
+import AustrianLawLean.Gruppen.Scheidemuenzen
+import AustrianLawLean.Gruppen.ScheidemuenzenDaten
+import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
 import AustrianLawLean.GSpG.Abgabenschuld
