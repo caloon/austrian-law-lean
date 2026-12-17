@@ -19,6 +19,78 @@
         "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40023711",
+      "hash": "sha256:08b150b97a9f5416eeda79221be928fbadd8edd157787e0da2bcaa3fc2e7070c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40023721",
+      "hash": "sha256:4dec58d3a849281b8eb1112e2487019d1d5786f68c083ac3a56baac8ba72b203",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40023722",
+      "hash": "sha256:87e4e0fc557527a35e7bd00a1e6ed45d59fd7de950f8d89fc0ade9ab66a3aff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40023725",
+      "hash": "sha256:3163d3cf772820fda2084e8d307aa74e469c711e5bde56f524c185bb102a1ded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40023738",
+      "hash": "sha256:973a0e1fad5cd477d2d7b5e665e78852fdf9df40918cda6fa1ef54cffdf35fc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur im Wortlaut des § 16 Abs 3 lit d zitiert"
     }
   ]
 }

@@ -1,0 +1,80 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000023",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40011424",
+      "hash": "sha256:f38aa4f38e97093deb681feb10681ca70be92c9e9ccb8b8e2256db0d441fd70b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40016969",
+      "hash": "sha256:6c341465fc4efee9b65f933f75ed75ed4d71ed8fb2b7cfc0d6273a66956157c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40001754",
+      "hash": "sha256:ccafa271de10932eb5c57c74cb41f28de904692db2e022c580b9af9889225c29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40016972",
+      "hash": "sha256:10c8cdcf8c7c690627aa3edc2d1bc122bffbc5cab43c46125a6c74799dc689ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40001761",
+      "hash": "sha256:19ee47cc00afb623b9a8676320cf26027084e1a9f89f8f4de3d030cccd479c9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)"
+    }
+  ]
+}
