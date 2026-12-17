@@ -26,29 +26,36 @@ kommt nichts, was dort nicht steht.
   Wer in einem Land Spirituosen darf, darf dort auch Bier und Wein; Alkoholfreies ist im Modell nie beschränkt; Nikotin ist in allen neun Ländern wie Spirituosen gestellt (Modell, nicht
   Gesetzesaussage).
 * **Genaue Schwelle auf der Straße (`strasse_erlaubt_gdw`, `strasse_abgabe_gdw`):** An einem allgemein
-  zugänglichen Ort ist der Konsum von Bier und Wein in jedem Land genau ab 16 erlaubt, der von
-  Spirituosen und Nikotin genau ab 18 (im Modell; die Schwelle ist ausgeschrieben, die Länder
-  stimmen dort überein wie in `alkohol_tabak_oeffentlich_einheitlich`, mit denselben Vorbehalten).
+  zugänglichen Ort ist der Konsum von Bier und Wein in jedem Land genau ab 16 „erlaubt“ im Sinn des
+  Modells, der von Spirituosen und Nikotin genau ab 18: die Altersschwelle ist ausgeschrieben, die
+  Länder stimmen dort überein wie in `alkohol_tabak_oeffentlich_einheitlich`, mit denselben Vorbehalten.
+  Nicht geprüft sind die Promille-, Berauschungs- und Alkoholisierungsgrenzen (K-JSG § 12 Abs 2,
+  S.JG § 36 Abs 1, StJG § 18 Abs 2 Z 2, Vbg. KJG § 16 Abs 2 lit b); „erlaubt“ heißt daher nicht, dass
+  alle Voraussetzungen des Gesetzes geprüft sind.
 * **Privatwohnung (`privat_erlaubt_gdw`, `ort_egal_ausserhalb_ostregion`,
   `abgabe_ort_egal_ausserhalb_ostregion`):** In Wien, Niederösterreich
   und Burgenland (Ostregion) ist im Modell in der Privatwohnung jedes Alter für Alkohol und Nikotin erlaubt;
   in den übrigen sechs Ländern spielt der Ort überhaupt keine Rolle (der Konsum in der Wohnung ist
   wie auf der Straße beschränkt).
-* **Ausgehzeiten (`aufenthalt_aelter_nie_strenger`, `eltern_begleitung_nie_verboten`,
+* **Ausgehzeiten (`aufenthalt_aelter_nie_strenger`, `eltern_begleitung_ausgehzeit_erlaubt`,
   `grund_nie_schaedlich`, `grund_ooe_stmk_ohne_wirkung`, `grund_auf_der_strasse`,
   `grund_beispiel_gdw`):** Mit höherem Alter ist
-  ein Aufenthalt in keinem Land neu verboten; Eltern als Begleitung machen ihn im Modell überall erlaubt,
-  wenn keine behördliche Beschränkung besteht (Ziel- und Wohlklauseln einiger Länder nicht modelliert); ein
-  rechtfertigender Grund schadet nirgends; Oberösterreich und die Steiermark kennen im Modell keinen
+  ein Aufenthalt in keinem Land neu verboten; Eltern als Begleitung machen die Ausgehzeit im Modell überall
+  erlaubt, an allgemein zugänglichen Orten im Sinn der Ausgehzeiten und wenn keine behördliche Beschränkung
+  besteht (Aufenthaltsverbote für bestimmte Lokale, die auch mit Eltern gelten, sind nicht modelliert, etwa
+  § 8 Abs 3 und 4 K-JSG, § 5 Abs 2 Oö. JSchG, § 16 Abs 1 NÖ JG; ebenso nicht die Ziel- und Wohlklauseln
+  einiger Länder); ein rechtfertigender Grund schadet nirgends; Oberösterreich und die Steiermark kennen im Modell keinen
   solchen Grund (Lesart der Module `OoeJSchG` und `StJG`: kein allgemeiner Heimweg-Tatbestand), und
   dort entscheidet er nie.
 
 ## Nicht modelliert
 
 Alles, was die Querschnitte nicht modellieren: die 0,5-Vol-%-Schwelle bei Spirituosen (Burgenland,
-Kärnten, Salzburg), Ausnahmen für Verheiratete, Zivildiener und Bundesheer, Promillegrenzen (Kärnten), Berauschung (Salzburg,
-Steiermark), Berufsausbildungsausnahmen (Oberösterreich, Steiermark), Veranstaltungen und Lokale,
-Strafen außer Wien, sonstige Rauschmittel in Tirol.
+Kärnten, Salzburg), Ausnahmen für Verheiratete, Zivildiener und Bundesheer, Promillegrenzen (Kärnten),
+Berauschung (Salzburg, Steiermark), wesentliche Beeinträchtigung (Steiermark), Abgabe an offensichtlich
+Alkoholisierte (Vorarlberg, § 16 Abs 2 lit b), Berufsausbildungsausnahmen (Oberösterreich, Steiermark), Veranstaltungen und Lokale,
+Strafen außer Wien, Aufenthaltsverbote für bestimmte Lokale (auch mit Eltern), sonstige Rauschmittel in
+Tirol.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -187,9 +194,11 @@ theorem abgabe_nikotin_wie_spirituose (land : Bundesland) (a : Nat) (o : Ort) :
       TJG.abgabeVerboten, TJG.jung, VbgKJG.abgabeVerboten, VbgKJG.jung,
       WrJSchG.abgabeVerboten, WrJSchG.jung]
 
-/-- **Genaue Schwelle auf der Straße (Konsum):** An einem allgemein zugänglichen Ort ist Erwerb,
-    Besitz und Konsum von Bier und Wein in jedem der neun Länder genau ab 16 erlaubt, von
-    Spirituosen und Nikotin genau ab 18, und für jedes Alter dazwischen und darunter. -/
+/-- **Genaue Altersschwelle auf der Straße (Konsum), im Modell:** An einem allgemein zugänglichen Ort ist
+    Erwerb, Besitz und Konsum von Bier und Wein in jedem der neun Länder im Sinn des Modells genau ab 16
+    erlaubt (`some true`), von Spirituosen und Nikotin genau ab 18, für jedes Alter. Ohne die
+    Promille-, Berauschungs- und Alkoholisierungsgrenzen (K-JSG § 12 Abs 2, S.JG § 36 Abs 1,
+    StJG § 18 Abs 2 Z 2, Vbg. KJG § 16 Abs 2 lit b): „erlaubt“ heißt nur, dass keine Altersgrenze entgegensteht. -/
 theorem strasse_erlaubt_gdw (land : Bundesland) (a : Nat) (h : Handlung) :
     (darf land a .bierWein h Ort.strasse = some true ↔ 16 ≤ a) ∧
     (darf land a .spirituose h Ort.strasse = some true ↔ 18 ≤ a) ∧
@@ -202,8 +211,10 @@ theorem strasse_erlaubt_gdw (land : Bundesland) (a : Nat) (h : Handlung) :
       TJG.stoffVerboten, TJG.jung, VbgKJG.stoffVerboten, VbgKJG.jung,
       WrJSchG.stoffVerboten, WrJSchG.jung] <;> omega
 
-/-- **Genaue Schwelle auf der Straße (Abgabe):** Dieselbe Schwelle für die Abgabe: Bier und Wein
-    genau ab 16, Spirituosen und Nikotin genau ab 18. -/
+/-- **Genaue Altersschwelle auf der Straße (Abgabe), im Modell:** Dieselbe Schwelle für die Abgabe:
+    Bier und Wein genau ab 16, Spirituosen und Nikotin genau ab 18, ohne die Promille-, Berauschungs- und
+    Alkoholisierungsgrenzen (insbesondere Vbg. KJG § 16 Abs 2 lit b: keine Abgabe an offensichtlich
+    Alkoholisierte, auch nicht Bier und Wein). -/
 theorem strasse_abgabe_gdw (land : Bundesland) (a : Nat) :
     (darfAbgeben land a .bierWein Ort.strasse = some true ↔ 16 ≤ a) ∧
     (darfAbgeben land a .spirituose Ort.strasse = some true ↔ 18 ≤ a) ∧
@@ -298,13 +309,16 @@ theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n :
       WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
       WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um] <;> grind
 
-/-- **Eltern als Begleitung (alle neun Länder; „nie verboten“ nur unter den Voraussetzungen des
-    Satzes: ein Erziehungsberechtigter begleitet, keine behördliche Beschränkung):** Begleitet ein Erziehungsberechtigter den jungen
-    Menschen und gibt es keine behördliche Beschränkung, so ist der Aufenthalt in jedem Land, in
-    jedem Alter, zu jeder Uhrzeit und an jedem Ort erlaubt. Aussage über das Modell; das Gesetz
-    nennt in einigen Ländern weitere Voraussetzungen (Kindeswohl, Ziele des Jugendschutzes, etwa
-    § 15 Abs 2 Z 2 StJG), die das Modell nicht abbildet. -/
-theorem eltern_begleitung_nie_verboten (land : Bundesland) (a : Aufenthalt) (b : Begleitung)
+/-- **Eltern als Begleitung (alle neun Länder), nur die Ausgehzeit:** Begleitet ein Erziehungsberechtigter
+    den jungen Menschen und gibt es keine behördliche Beschränkung, so ist der Aufenthalt im Sinn der
+    Ausgehzeiten (`aufenthaltErlaubt`, allgemein zugängliche Orte und Veranstaltungen) in jedem Land, in
+    jedem Alter und zu jeder Uhrzeit erlaubt. Aussage über das Modell, nicht „an jedem Ort“: Die
+    Aufenthaltsverbote für bestimmte Lokale gelten auch mit Eltern (K-JSG § 8 Abs 3 und 4: Nachtlokale,
+    Bordelle, Wettbüros; Oö. JSchG § 5 Abs 2: Nachtklubs und ähnliche Betriebe; NÖ JG § 16 Abs 1:
+    Nachtlokale, Branntweinschenken) und sind nicht modelliert. Das Gesetz nennt in einigen Ländern
+    weitere Voraussetzungen (Kindeswohl, Ziele des Jugendschutzes, etwa § 15 Abs 2 Z 2 StJG), die das
+    Modell nicht abbildet. -/
+theorem eltern_begleitung_ausgehzeit_erlaubt (land : Bundesland) (a : Aufenthalt) (b : Begleitung)
     (hb : a.begleitung = some b) (he : b.erziehungsberechtigt = true)
     (hr : a.behoerdlichBeschraenkt = false) : aufenthaltErlaubt land a = some true := by
   cases land <;>
@@ -373,9 +387,13 @@ theorem grund_auf_der_strasse (land : Bundesland) (hl1 : land ≠ .oberoesterrei
 
 /-- **Der Grund entscheidet an einem Beispiel genau in den sieben anderen Ländern** (Lesart der Module
     zu Oberösterreich und Steiermark, siehe `grund_ooe_stmk_ohne_wirkung`; „Grund“ steht für den
-    rechtfertigenden, triftigen oder wichtigen Grund der Länder, in Salzburg mit rechtzeitigem Heimweg;
+    rechtfertigenden, triftigen oder wichtigen Grund der Länder; den Heimweg nennt das Gesetz ausdrücklich nur in
+    Burgenland (§ 8), Wien (§ 8 Abs 2), Niederösterreich (§ 15 Abs 2: „zB Heimweg“) und Salzburg
+    (§ 24 Abs 2 Z 1: rechtzeitig angetreten), in Kärnten, Tirol und Vorarlberg ist er erst eine Wertung als
+    triftiger bzw. wichtiger Grund (hier als Eingabe `rechtfertigenderGrund := true` gesetzt);
     die steirische Ausnahme für den Arbeitsweg vor 5 Uhr ist nicht modelliert): Eine
-    15-Jährige, um 2:00 Uhr allein auf der Straße, mit rechtfertigendem Grund (etwa Heimweg): in
+    15-Jährige, um 2:00 Uhr allein auf der Straße, mit rechtfertigendem Grund (Eingabe; Heimweg zählt dazu
+    nach den vier genannten Ländern, in den übrigen eine Wertung): in
     Oberösterreich und der Steiermark nicht erlaubt, in den übrigen sieben Ländern erlaubt. -/
 theorem grund_beispiel_gdw (land : Bundesland) :
     aufenthaltErlaubt land
@@ -391,7 +409,7 @@ theorem ohne_grund_beispiel_nirgends (land : Bundesland) :
         rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some false := by
   cases land <;> decide
 
-/-- Beispiel zu `aufenthalt_aelter_nie_strenger` und `eltern_begleitung_nie_verboten`: Ein 13-Jähriger
+/-- Beispiel zu `aufenthalt_aelter_nie_strenger` und `eltern_begleitung_ausgehzeit_erlaubt`: Ein 13-Jähriger
     um 23:30 Uhr allein auf der Straße ist in Wien verboten, mit 14 erlaubt; mit der Mutter als
     Begleitung ist er es schon mit 13. -/
 example :

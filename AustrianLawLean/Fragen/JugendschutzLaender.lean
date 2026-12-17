@@ -4,8 +4,9 @@ import AustrianLawLean.Jugendschutz.Allaussagen
 # Fragen: Jugendschutz in den neun Ländern
 
 Beispielfragen an `Jugendschutz/Allaussagen.lean` (Ländervergleich über alle Alter). Die Antworten
-gelten im Modell der Querschnitte (siehe deren Köpfe: Promillegrenzen, Berauschung und
-Berufsausbildung sind nicht modelliert). Keine Rechtsauskunft. Siehe README.
+gelten im Modell der Querschnitte (siehe deren Köpfe: nicht modelliert sind Promillegrenzen,
+Berauschung und Alkoholisierung, Berufsausbildung sowie die Ausnahmen für Verheiratete, Zivildiener und
+Bundesheer, ebenso die Aufenthaltsverbote für bestimmte Lokale). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.JugendschutzLaender
@@ -20,7 +21,7 @@ open Grundlagen Jugendschutz in
     Oberösterreich, Salzburg, der Steiermark, Tirol und Vorarlberg ist es auch zu Hause verboten, denn
     die Verbote nennen keinen Ort. Mit 16 wäre es überall erlaubt. Annahmen: Konsum von Wein, kein
     Alkohol im Sinn der Spirituosen, Wohnung ohne Veranstaltung; nicht modelliert sind Promillegrenze
-    (Kärnten) und Berauschung (Salzburg, Steiermark). -/
+    (Kärnten), Berauschung (Salzburg) und wesentliche Beeinträchtigung (Steiermark). -/
 theorem frage_wein_zu_hause (land : Grundlagen.Bundesland) :
     darf land 15 .bierWein .konsumieren Grundlagen.Ort.privat = some (istOstregion land) ∧
     darf land 16 .bierWein .konsumieren Grundlagen.Ort.privat = some true := by
@@ -32,8 +33,9 @@ open Grundlagen Jugendschutz in
     **Antwort:** Ja, im Modell der Querschnitte. Dort ist der Erwerb, Besitz und Konsum von Bier und Wein in jedem der neun Länder
     genau ab 16 erlaubt, der von Spirituosen genau ab 18, für jedes Alter. Annahmen: allgemein
     zugänglicher Ort; nicht modelliert sind die 0,5-Promille-Grenze in Kärnten, die 0,5-Vol-%-Schwelle bei Spirituosen
-    (Burgenland, Kärnten, Salzburg), das Verbot der
-    Berauschung (Salzburg, Steiermark) und Ausnahmen in der Berufsausbildung. -/
+    (Burgenland, Kärnten, Salzburg), das Verbot der Berauschung (Salzburg) und der wesentlichen Beeinträchtigung
+    (Steiermark), die Abgabe an offensichtlich Alkoholisierte (Vorarlberg, § 16 Abs 2 lit b) und Ausnahmen in
+    der Berufsausbildung; das „Ja“ gilt für die Altersschwelle. -/
 theorem frage_bier_schnaps_ueberall (land : Grundlagen.Bundesland) (a : Nat) (h : Handlung) :
     (darf land a .bierWein h Grundlagen.Ort.strasse = some true ↔ 16 ≤ a) ∧
     (darf land a .spirituose h Grundlagen.Ort.strasse = some true ↔ 18 ≤ a) :=
@@ -43,10 +45,12 @@ open Grundlagen Jugendschutz in
 /-- **Frage:** Meine Tochter (15) ist um 2:00 Uhr nachts allein auf dem Heimweg von einer Feier. Ist das in
     ganz Österreich verboten?
     **Antwort:** Nein, nicht ganz. Im Modell ist es in Oberösterreich und der Steiermark verboten und in
-    den anderen sieben Ländern wegen eines rechtfertigenden, triftigen oder wichtigen Grundes (Heimweg; Salzburg verlangt einen
-    rechtzeitig angetretenen Heimweg) erlaubt. Ohne diesen Grund wäre es im Modell in allen
+    den anderen sieben Ländern erlaubt, **wenn** ein rechtfertigender, triftiger oder wichtiger Grund
+    vorliegt. Den Heimweg nennt das Gesetz ausdrücklich nur in Burgenland, Wien, Niederösterreich und
+    Salzburg (dort rechtzeitig angetreten); in Kärnten, Tirol und Vorarlberg ist es eine Wertung, ob der
+    Heimweg ein triftiger bzw. wichtiger Grund ist (das Modell setzt den Grund als Eingabe). Ohne diesen Grund wäre es im Modell in allen
     neun Ländern verboten (beides beweist der Satz unten, aus `grund_beispiel_gdw` und `ohne_grund_beispiel_nirgends`);
-    Begleitung durch die Eltern erlaubt es im Modell überall (`eltern_begleitung_nie_verboten`; Oberösterreich und die Steiermark
+    Begleitung durch die Eltern erlaubt die Ausgehzeit im Modell überall (`eltern_begleitung_ausgehzeit_erlaubt`, nicht Lokalverbote; Oberösterreich und die Steiermark
     nennen zusätzlich die Ziele des Jugendschutzes bzw. das Kindeswohl; das ist nicht modelliert). Annahmen: Straße,
     keine behördliche Beschränkung; ob die Lesart zu Oberösterreich und zur Steiermark (kein
     allgemeiner Heimweg-Tatbestand) die Rechtsprechung trifft, ist nicht geprüft. -/

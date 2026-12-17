@@ -23,7 +23,7 @@ dieses Modul zitiert keinen neuen Wortlaut.
 
 ## Befunde
 
-* **Im Modell genau 17 Stunden und eine Minute am Tag für unter 14 (`erlaubteZeit_unter14_gdw`):** Für
+* **Im Modell genau 17 Stunden und eine Minute am Tag für unter 14 (`erlaubteZeit_unter14_gdw`; Lesart: die Grenzminuten zählen zur erlaubten Zeit):** Für
   unter 14 ist die Menge der Minuten, in denen der Aufenthalt allein erlaubt ist, genau
   5:00 bis 22:00 einschließlich beider Grenzen, im Modell also 1021 Minuten von 1440
   (`erlaubteMinuten_unter14`). Der Wortlaut „von 5.00 bis 22.00 Uhr“ lässt offen, ob 22:00
@@ -134,7 +134,8 @@ example :
 /-! ## Ausgehzeit: Monotonie im Alter -/
 
 /-- Wer jünger zu einer Zeit allein bleiben darf, darf es auch mit höherem Alter (für alle Alter und
-    alle Uhrzeiten). -/
+    alle Uhrzeiten). Für Oberösterreich allein; dieselbe Aussage für alle neun Länder steht als
+    `Jugendschutz.erlaubteZeit_monoton` (Modul `Jugendschutz.Ausgehzeiten`). -/
 theorem erlaubteZeit_mono (a b : Nat) (hab : a ≤ b) (t : Uhrzeit)
     (h : erlaubteZeit a t = true) : erlaubteZeit b t = true := by
   rw [erlaubteZeit_gdw] at h ⊢
@@ -146,7 +147,9 @@ example : erlaubteZeit 13 (Uhrzeit.um 22 0) = true ∧ erlaubteZeit 14 (Uhrzeit.
   decide
 
 /-- Der Aufenthalt (§ 5 Abs 1) ist bei gleichem Ort, gleicher Uhrzeit und gleicher Begleitung mit
-    höherem Alter nie weniger erlaubt (für alle Alter). -/
+    höherem Alter nie weniger erlaubt (für alle Alter). Für Oberösterreich allein; für alle neun Länder
+    steht dieselbe Aussage als `Jugendschutz.aufenthalt_aelter_nie_strenger` (Modul
+    `Jugendschutz.Allaussagen`). -/
 theorem aufenthaltErlaubt_mono (a : Aufenthalt) (b : Nat) (hab : a.alter ≤ b)
     (h : aufenthaltErlaubt a = true) : aufenthaltErlaubt { a with alter := b } = true := by
   unfold aufenthaltErlaubt at *
@@ -179,9 +182,10 @@ example :
 
 /-- § 8 Abs 1 und 1a: Das Verbot für einen Stoff (ohne Berufsausnahme) gilt genau so: Bier und Wein
     unter 16, Spirituosen und Nikotin unter 18, alkoholfreies nie, sonstige Rauschmittel unter 18,
-    soweit nicht medizinisch. Für jedes Alter. Die Zeile zu Rauschmitteln ist eine Modellentscheidung:
-    § 8 Abs 4 verbietet die „missbräuchliche Verwendung“, das Modell unterscheidet dort weder Handlung
-    noch Ort. -/
+    soweit nicht medizinisch. Für jedes Alter. Die Zeile zu Rauschmitteln ist eine Lesart, kein Wortlaut:
+    § 8 Abs 4 verbietet nur die „missbräuchliche Verwendung“ und nennt keine ärztliche Ausnahme; die
+    Bedingung `med = false` setzt voraus, dass ärztliche Anwendung nicht missbräuchlich ist. Das Modell
+    unterscheidet dort weder Handlung noch Ort. -/
 theorem stoffVerboten_gdw (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (med : Bool) :
     stoffVerboten alter s h o med = true ↔
       (match s with
@@ -250,7 +254,7 @@ theorem mitBeruf_hoechstens (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (
 
 /-- **Ausgewiesen (Gleichung der Definition, keine Äquivalenz von Aussagen):** Bei Erfüllung beruflicher Aufgaben ist Alkohol und Tabak nie verboten, bei sonstigen
     Rauschmitteln bleibt die Ausnahme ohne Wirkung (`stoffVerbotenMitBeruf` für jedes Alter). -/
-theorem mitBeruf_gdw (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (med : Bool) :
+theorem mitBeruf_eq (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (med : Bool) :
     stoffVerbotenMitBeruf alter s h o med true =
       (match s with
         | .bierWein | .spirituose | .nikotin => false

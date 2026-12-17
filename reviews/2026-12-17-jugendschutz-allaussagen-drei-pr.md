@@ -73,3 +73,23 @@ Keine Funde. Die Zweifelsfälle sind unter Klasse 2 und 3 geführt, weil die Tex
 | Befund zu den Ausgehzeiten (`site/befunde.md`) | nennt die Lesart der Grenzminute, unter der die Gleichheit der sieben Länder gilt. |
 | Frage `frage_dreizehn_um_2230` | Fachbegriff „bis zum vollendeten 14. Lebensjahr“ statt „bis 14 Jahre“. |
 | `site/build.py` | Die Fragen-Seite `OoeJugendschutzAllaussagen` war unter einem Titel statt unter dem Dateinamen eingetragen und landete unter „Weitere“; jetzt unter dem Dateinamen in Gruppe 2. |
+
+## Review und Fix (PR #1162, 17. 12. 2026)
+
+Zweites Review des PR durch einen unabhängigen Claude-Subagenten: `reviews/2026-12-17-pr1162-review.md` (Urteil: nach Fix mergen; keine Funde der Klassen 1 und 2, vier der Klasse 3, fünf der Klasse 4). Alle neun Befunde sind in einem Review-Commit behoben; es sind nur Namen und Texte geändert, kein Beweis.
+
+| Befund | Erledigung |
+|---|---|
+| 1 (Klasse 3): `eltern_begleitung_nie_verboten` verspricht zu viel | umbenannt in `eltern_begleitung_ausgehzeit_erlaubt`; Docstring und Kopf von `Jugendschutz/Allaussagen.lean`: „im Sinn der Ausgehzeiten, nicht an jedem Ort“, Lokalverbote (K-JSG § 8 Abs 3 und 4, Oö. JSchG § 5 Abs 2, NÖ JG § 16 Abs 1) und in „Nicht modelliert“ genannt; Verweise im Kopf, im Beispiel und in `frage_heimweg_nachts` nachgezogen (in `site/` kam der Name nicht vor) |
+| 2 (Klasse 3): Vorbehalte bei den Altersschwellen | Docstrings von `strasse_erlaubt_gdw` und `strasse_abgabe_gdw`, Kopf, Liste „Nicht modelliert“ (Vorarlberg § 16 Abs 2 lit b, Steiermark wesentliche Beeinträchtigung), Frage `frage_bier_schnaps_ueberall`, `frage_wein_zu_hause` und der Befund in `site/befunde.md` nennen die Promille-, Berauschungs- und Alkoholisierungsgrenzen (K-JSG § 12 Abs 2, S.JG § 36 Abs 1, StJG § 18 Abs 2 Z 2, Vbg. KJG § 16 Abs 2 lit b); „erlaubt“ steht als „im Sinn des Modells“ |
+| 3 (Klasse 3): Heimweg | Antwort von `frage_heimweg_nachts`, Docstring von `grund_beispiel_gdw` und Befund: Heimweg ausdrücklich nur in Burgenland, Wien, Niederösterreich und Salzburg; in Kärnten, Tirol und Vorarlberg eine Wertung |
+| 4 (Klasse 3): Mutation | Absatz unten; Kopf von `Jugendschutz/Ausgehzeiten.lean` und die Docstrings der `grenze_*`-, `ooe_echt_strenger`- und `salzburg_echt_strenger`-Sätze kennzeichnen die Redundanz zu `erlaubteZeit_minuten` |
+| 5 (Klasse 4): Grenzminute bei 1021 und 1141 | Befund in `site/befunde.md` und Kopf von `OoeJSchG/QuerschnittAllaussagen.lean` nennen die Lesart |
+| 6 (Klasse 4): Kopf der Fragen | `Fragen/JugendschutzLaender.lean` nennt Verheiratete, Zivildiener, Bundesheer, Alkoholisierung und Lokalverbote |
+| 7 (Klasse 4): `mitBeruf_gdw` | umbenannt in `mitBeruf_eq` (Gleichung, keine Äquivalenz; kein weiterer Verweis außerhalb älterer Berichte) |
+| 8 (Klasse 4): Doppelungen | Docstrings von `OoeJSchG.erlaubteZeit_mono` und `OoeJSchG.aufenthaltErlaubt_mono` verweisen auf `Jugendschutz.erlaubteZeit_monoton` und `Jugendschutz.aufenthalt_aelter_nie_strenger`; Kopf von `Ausgehzeiten.lean` nennt `OoeJSchG.erlaubteZeit_mono` |
+| 9 (Klasse 4): `stoffVerboten_gdw`, Rauschmittel | Docstring: Die Zeile `med = false` ist eine Lesart; § 8 Abs 4 nennt nur „missbräuchlich“ und keine ärztliche Ausnahme |
+
+Ältere Berichte (`2026-12-16-jugendschutz-laender-allaussagen.md`, dieser Bericht oben) nennen noch den alten Namen `eltern_begleitung_nie_verboten`; sie bleiben als Verlauf unverändert.
+
+**Mutation (Review, 17. 12. 2026).** `tools/mutiere.py AustrianLawLean/Jugendschutz/Ausgehzeiten.lean` ergab 11 Mutanten (2 gültig, 2 getötet, 0 überlebt, 9 ungültig; „9/14 Sätze ohne brechenden Mutanten“, weil das Werkzeug nur das eigene Modul mutiert, die Zahlen aber in den Länderdefinitionen liegen). Deshalb hat das Review 22 eigene Mutanten auf Kopien der Länderdefinitionen gebildet (Skripte und Ergebnisse unter `/home/hsy/scratch/mut/p1162/`, lokal, nicht im Repo): 9 übersetzen nicht, weil ein Satz des Bestands bricht; 13 übersetzen und werden von den neuen Modulen getötet, **keiner überlebt**. Die Zahlenmutanten (Uhrzeiten, Altersstufen der Ausgehzeiten) brechen alle an `erlaubteZeit_minuten` (Zeile 99, `omega`), die Altersgrenzen der Stoffe an den `_gdw`-Sätzen von `Allaussagen.lean` und `QuerschnittAllaussagen.lean`, der Grund und die Begleitung an `grund_beispiel_gdw`, `grund_ooe_stmk_ohne_wirkung` und `begleitet_erziehungsberechtigt_erlaubt`. Die `grenze_*`-Sätze, `ooe_echt_strenger` und `salzburg_echt_strenger` sind für die Mutation redundant zu `erlaubteZeit_minuten`; sie zeigen den Wortlaut beidseitig und bleiben als Beispiele, in den Docstrings so gekennzeichnet.

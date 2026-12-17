@@ -13,8 +13,9 @@ die dort modellierten Zeiträume (`erlaubteZeit` jedes Landes).
 
 `Jugendschutz.lean` vergleicht die Länder nur an einzelnen Werten (ein 11-Jähriger um 21:30 Uhr,
 ein 13-Jähriger um 22:30 Uhr, eine 15-Jährige um 0:30 Uhr) und beweist für Wien, dass die
-Ausgehzeit bei höherem Alter nie strenger wird (`WrJSchG.erlaubteZeit_monoton`). Für die übrigen
-acht Länder fehlte diese Monotonie, und es fehlte die genaue Ordnung der neun Länder bei den
+Ausgehzeit bei höherem Alter nie strenger wird (`WrJSchG.erlaubteZeit_monoton`; für Oberösterreich
+steht jetzt auch `OoeJSchG.erlaubteZeit_mono` im Modul `OoeJSchG.QuerschnittAllaussagen`). Für die
+übrigen Länder fehlte diese Monotonie, und es fehlte die genaue Ordnung der neun Länder bei den
 Ausgehzeiten (nicht nur ein Vergleich mit Wien).
 
 ## Befunde (alle für `erlaubteZeit` der neun Länder, ohne Begleitung, Heimweg und Ausnahmen)
@@ -48,6 +49,14 @@ verboten gelesen, ist zu erwarten, dass Ordnung und Monotonie bleiben (nicht bew
 gelesen (erlaubt in den fünf, verboten in den vier Ländern), zerfällt die Standardgruppe an den
 Grenzminuten (23:00, 1:00, 5:00) in zwei Gruppen, und `standard_gleich`, `laender_gleich_gdw` und
 `ooe_strenger_als_standard` gelten dann nur für die übrigen Minuten; das beweist dieses Modul nicht.
+
+## Welche Sätze die Zahlen sichern
+
+Die Zahlen der Länder (Uhrzeiten und Altersstufen) sichert allein `erlaubteZeit_minuten` (ausgewiesene
+Entfaltung der Definitionen; bei jeder Änderung einer Zahl in einem Land bricht der Beweis). Die
+Sätze `grenze_standard`, `grenze_14_15`, `grenze_ooe`, `grenze_salzburg`, `ooe_echt_strenger` und
+`salzburg_echt_strenger` sind dazu für die Mutation redundant (Review `reviews/2026-12-17-pr1162-review.md`);
+sie bleiben als Beispiele stehen, die den Wortlaut beidseitig der Grenze zeigen.
 
 ## Nicht modelliert
 
@@ -150,14 +159,14 @@ theorem salzburg_strenger_als_standard (land : Bundesland) (h : istStandard land
   simp [istStandard] at *
   omega
 
-/-- Die Umkehrung gilt nicht, und zwar für beide: Ein 13-Jähriger um 22:30 Uhr (Standard erlaubt,
+/-- Gegenbeispiel (für die Mutation redundant zu `erlaubteZeit_minuten`). Die Umkehrung gilt nicht, und zwar für beide: Ein 13-Jähriger um 22:30 Uhr (Standard erlaubt,
     Oberösterreich nicht) und ein 11-Jähriger um 21:30 Uhr (Standard erlaubt, Salzburg nicht). -/
 theorem ooe_echt_strenger :
     erlaubteZeit .wien 13 (Uhrzeit.um 22 30) = true ∧
     erlaubteZeit .oberoesterreich 13 (Uhrzeit.um 22 30) = false := by
   decide
 
-/-- Siehe `ooe_echt_strenger`: Salzburg ist für Kinder unter 12 Jahren echt strenger. -/
+/-- Gegenbeispiel (für die Mutation redundant zu `erlaubteZeit_minuten`). Siehe `ooe_echt_strenger`: Salzburg ist für Kinder unter 12 Jahren echt strenger. -/
 theorem salzburg_echt_strenger :
     erlaubteZeit .wien 11 (Uhrzeit.um 21 30) = true ∧
     erlaubteZeit .salzburg 11 (Uhrzeit.um 21 30) = false := by
@@ -191,7 +200,7 @@ theorem laender_gleich_gdw (l1 l2 : Bundesland) :
     · rw [standard_gleich l1 h1, standard_gleich l2 h2]
     · rfl
 
-/-- Grenzminute (Lesart, siehe Kopf): Für Kinder unter 14 Jahren ist in der Standardgruppe 23:00 Uhr
+/-- Beispiel (Wortlaut beidseitig; für die Mutation redundant zu `erlaubteZeit_minuten`). Grenzminute (Lesart, siehe Kopf): Für Kinder unter 14 Jahren ist in der Standardgruppe 23:00 Uhr
     erlaubt, 23:01 Uhr nicht; 5:00 Uhr erlaubt, 4:59 Uhr nicht. -/
 theorem grenze_standard (land : Bundesland) (h : istStandard land = true) :
     erlaubteZeit land 13 (Uhrzeit.um 23 0) = true ∧
@@ -216,7 +225,7 @@ example : erlaubteZeit .tirol 15 (Uhrzeit.um 23 30) = true :=
 example : erlaubteZeit .kaernten 12 (Uhrzeit.um 22 0) = true :=
   salzburg_strenger_als_standard .kaernten rfl 12 (Uhrzeit.um 22 0) (by decide)
 
-/-- Beidseitige Grenzen (einheitliche Lesart): Standardgruppe 14 und 15 Jahre: 1:00 erlaubt, 1:01
+/-- Beispiel (für die Mutation redundant zu `erlaubteZeit_minuten`). Beidseitige Grenzen (einheitliche Lesart): Standardgruppe 14 und 15 Jahre: 1:00 erlaubt, 1:01
     nicht, 5:00 erlaubt, 4:59 nicht; 13 gegen 14 Jahre um 0:30 Uhr; 15 gegen 16 Jahre um 3:00 Uhr. -/
 theorem grenze_14_15 :
     erlaubteZeit .tirol 15 (Uhrzeit.um 1 0) = true ∧ erlaubteZeit .tirol 15 (Uhrzeit.um 1 1) = false ∧
@@ -225,7 +234,7 @@ theorem grenze_14_15 :
     erlaubteZeit .tirol 15 (Uhrzeit.um 3 0) = false ∧ erlaubteZeit .tirol 16 (Uhrzeit.um 3 0) = true := by
   decide
 
-/-- Beidseitige Grenzen Oberösterreich: unter 14 Jahren 22:00 erlaubt, 22:01 nicht; 14 und 15 Jahre
+/-- Beispiel (für die Mutation redundant zu `erlaubteZeit_minuten`). Beidseitige Grenzen Oberösterreich: unter 14 Jahren 22:00 erlaubt, 22:01 nicht; 14 und 15 Jahre
     0:00 erlaubt, 0:01 nicht. -/
 theorem grenze_ooe :
     erlaubteZeit .oberoesterreich 13 (Uhrzeit.um 22 0) = true ∧
@@ -234,7 +243,7 @@ theorem grenze_ooe :
     erlaubteZeit .oberoesterreich 15 (Uhrzeit.um 0 1) = false := by
   decide
 
-/-- Beidseitige Grenzen Salzburg: unter 12 Jahren 21:00 erlaubt, 21:01 nicht; 11 gegen 12 Jahre um
+/-- Beispiel (für die Mutation redundant zu `erlaubteZeit_minuten`). Beidseitige Grenzen Salzburg: unter 12 Jahren 21:00 erlaubt, 21:01 nicht; 11 gegen 12 Jahre um
     21:30 Uhr; 12 und 13 Jahre bis 23:00 Uhr. -/
 theorem grenze_salzburg :
     erlaubteZeit .salzburg 11 (Uhrzeit.um 21 0) = true ∧
