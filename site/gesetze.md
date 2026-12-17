@@ -2,16 +2,18 @@
 
 *Inoffiziell, keine Rechtsauskunft (siehe [Haftungsausschluss](index.html#haftungsausschluss)).*
 
-Diese Seite zeigt, **welche Paragraphen eines Gesetzes das Projekt erfasst hat**, und zwar Paragraph für Paragraph. Die Tabelle unten
-nennt die 40 Gesetze mit den meisten erfassten Dokumenten und ihren Anteil im Modell; ein Klick auf das Kürzel führt, wo es eine gibt,
-zur Seite des Gesetzes mit der Gliederung und den Anteilen und von dort zu den Tabellen aller Paragraphen mit Überschrift, Status und
-Lean-Modul. Dazu der Link zur [Übersicht aller Gesetze im Modell nach Sachgebieten](gesetze/alle.html); [was die Zahlen heißen](#wie-gezahlt-wird), steht darunter.
+Diese Seite zeigt, **welche Paragraphen eines Gesetzes das Projekt erfasst hat**, und zwar Paragraph für Paragraph. Der Weg dorthin
+führt von den **Sachgebieten** unten (Zahlen und Anteil im Modell) auf die Seite eines Sachgebiets mit der Tabelle seiner Gesetze. In jeder
+dieser Tabellen führt ein Klick auf das Kürzel zur Seite des Gesetzes mit der Gliederung und den Anteilen und von dort zu den Tabellen aller
+Paragraphen mit Überschrift, Status und Lean-Modul; der Titel führt zum Gesetz im RIS. Eine eigene Seite haben bisher die Gesetze, deren Gliederung
+abgeholt ist (zuerst die Gesetze mit den meisten erfassten Dokumenten); bei den übrigen steht das Kürzel ohne Link. [Was die Zahlen heißen](#wie-gezahlt-wird),
+steht darunter.
 
 Sehr viele kleine Vorschriften derselben Art (etwa rund 240 Verordnungen, die je eine Notarstelle errichten) stehen gesammelt auf
 eigenen Seiten: [Gruppen kleiner Gesetze und Verordnungen](gesetze/gruppen.html), je Gruppe eine Tabelle, bei räumlichem Bezug mit
 Österreich-Karte ([Notarstellen](gesetze/gruppen/notare.html), [Gemeindewappen in Niederösterreich](gesetze/gruppen/gemeindewappen-noe.html)).
 
-## Die Top 40
+## Sachgebiete
 
 <!-- GESETZE_TABELLE -->
 

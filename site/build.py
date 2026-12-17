@@ -2618,7 +2618,7 @@ def main() -> None:
         if "<!-- DOT:" in text or "<!-- LEAN:" in text or "<!-- SVG:" in text or "<!-- ZPO_OHNE_VERWEIS" in text:
             text = dot_platzhalter(text)
         platzhalter = {
-            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}),
+            "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {}}),
             "STEUERN_KENNZAHL": lambda: steuern_kennzahl(steuer_zeilen),
             "STEUERN_UEBERSICHT": lambda: steuern_uebersicht(steuer_zeilen),
             "STEUERN_LAENDER": lambda: steuern_laender(steuer_zeilen),
@@ -2704,9 +2704,7 @@ def main() -> None:
 
     # Seiten „Gesetze“: je Gesetz eine Gliederung (tiefe 1) und Tabellen je Einheit (tiefe 2), tools/gesetze_seite.py
     for e in gesetze_liste:
-        if e["rel_url"] == "gesetze/alle.html":
-            art = "gesetze-alle"
-        elif e["rel_url"].startswith("gesetze/sachgebiet/"):
+        if e["rel_url"].startswith("gesetze/sachgebiet/"):
             art = "gesetze-sachgebiet"
         else:
             art = f"gesetz-{e['tiefe']}"

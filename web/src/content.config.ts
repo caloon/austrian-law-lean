@@ -14,7 +14,7 @@ const seiten = defineCollection({
     titel: z.string().min(1),
     aktuell: z.string(),   // die Hauptseite im Menü
     bereich: z.string(),   // ihr Name im Menü (für die Suche)
-    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-alle', 'gesetze-sachgebiet', 'steuern', 'grundrechte']),
+    art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-sachgebiet', 'steuern', 'grundrechte']),
     body: z.string().optional(),
     // Text mit Einschüben: HTML-Teile, dazwischen Tabellen, Karten und Blöcke aus Daten (`einschub_teile` in site/build.py)
     teile: z.array(z.union([
@@ -27,7 +27,7 @@ const seiten = defineCollection({
       z.object({ karten: z.object({ klasse: z.string().optional(),
                                     eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
       // gesetze.html: die ersten `top` Zeilen der Liste aller Gesetze
-      z.object({ gesetzeUebersicht: z.object({ top: z.number().int().positive() }) }),
+      z.object({ gesetzeUebersicht: z.object({}) }),
       // karte.html: die Umfangskarte, ihre Daten als eigene Datei der Seite (nachgeladen)
       z.object({ umfangKarte: z.object({ daten: z.string(), rangliste: z.string() }) }),
       // steuern.html: Zählung der Liste
@@ -73,7 +73,7 @@ const gesetze = defineCollection({
   }),
 });
 
-// gesetze/alle.html: Übersicht der Sachgebiete (RIS-Index) und Gruppen kleiner Gesetze; `zeilen` liefert Top-40 für gesetze.html.
+// Einstieg auf gesetze.html (früher gesetze/alle.html): Übersicht der Sachgebiete (RIS-Index) und Gruppen kleiner Gesetze.
 const gesetzZeile = z.object({
   kurz: z.string(), titel: z.string(), kreis: z.string(), href: z.string(), ris: z.boolean(), risHref: z.url(),
   index: z.string(), ...anteil,
@@ -82,6 +82,7 @@ const gesetzeAlle = defineCollection({
   loader: file('.daten/gesetze-alle.json', { parser: (text) => [{ id: 'alle', ...JSON.parse(text) }] }),
   schema: z.object({
     ausserhalb: z.number().int().nonnegative(),
+    anzahl: z.number().int().positive(),   // Zahl der Gesetze in den Sachgebieten
     // Gruppen kleiner Gesetze (tools/gesetzesgruppen.py, `uebersicht`): je Gruppe eine Zeile mit Link auf ihre Seite
     gruppen: z.array(z.object({ id: z.string(), name: z.string(), href: z.string(), n: z.number().int().positive(),
                                 einheit: z.string(), dokumente: z.number().int().positive() })),
@@ -90,7 +91,6 @@ const gesetzeAlle = defineCollection({
       id: z.string(), pfad: z.string().regex(/^gesetze\/sachgebiet\/[a-z0-9-]+\.html$/),
       code: z.string(), name: z.string(), anzahl: z.number().int().positive(), ...anteil,
     })),
-    zeilen: z.array(gesetzZeile),
   }),
 });
 

@@ -1,13 +1,27 @@
 ---
-// Block `<!-- GESETZE_TABELLE -->` auf gesetze.html (`baue` in tools/gesetze_seite.py): die ersten `top` Gesetze der Liste aller
-// Gesetze und der Link auf gesetze/alle.html.
+// Block `<!-- GESETZE_TABELLE -->` auf gesetze.html (`uebersicht_md` in tools/gesetze_seite.py): der Einstieg in die Gesetze. Die Sachgebiete
+// des RIS-Bundesrechts-Index mit Zahlen und schmalem Fortschrittsbalken (Stil wie in der Gliederung eines Gesetzes), darunter die Gruppen
+// kleiner Gesetze. Von hier geht es in die Sachgebietsseiten und weiter auf die Seiten der Gesetze. (Früher stand das auf gesetze/alle.html.)
 import { getEntry } from 'astro:content';
-import GesetzeTabelle from './GesetzeTabelle.astro';
+import Fortschritt from './Fortschritt.astro';
+import { prozent, zahl } from '../lib/zahlen';
 import { ziel } from '../lib/ziel';
 
-interface Props { top: number }
-const { top } = Astro.props;
 const alle = (await getEntry('gesetzeAlle', 'alle'))!.data;
+const anteil = (x: number, n: number) => (n ? x / n : 0);
+const gesamtX = alle.sachgebiete.reduce((s, sg) => s + sg.x, 0);
+const gesamtN = alle.sachgebiete.reduce((s, sg) => s + sg.n, 0);
 ---
-<p>Das sind die {top} Gesetze mit den meisten erfassten Dokumenten. <a href={ziel('gesetze/alle.html')}><b>Alle {alle.zeilen.length} Gesetze im Modell</b></a> stehen nach Sachgebieten geordnet auf eigenen Seiten.</p>
-<GesetzeTabelle zeilen={alle.zeilen.slice(0, top)} />
+<p>{zahl(alle.anzahl)} Gesetze ({zahl(gesamtX)} von {zahl(gesamtN)} Dokumenten erfasst, {prozent(gesamtX, gesamtN)}), nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, „Landesrecht Wien“ usw.). Nicht mitgezählt sind {alle.ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften (wie auf der <a href={ziel('karte.html')}>Karte</a>). Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href={alle.systematik.quelle}>Index des Bundesrechts</a> des RIS (abgerufen am {alle.systematik.abgerufen}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.</p>
+<div class="table-wrap"><table class="gesetze"><thead><tr><th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th></tr></thead><tbody>{alle.sachgebiete.map((sg) => {
+  const a = anteil(sg.x, sg.n);
+  return <tr>
+    <td><a href={ziel(sg.pfad)}>{sg.name}</a></td>
+    <td>{sg.code}</td>
+    <td class="zahl" data-wert={sg.anzahl}>{zahl(sg.anzahl)}</td>
+    <td class="zahl" data-wert={sg.x}>{zahl(sg.x)} von {zahl(sg.n)}</td>
+    <td class="zahl anteil-fb" data-wert={(100 * a).toFixed(3)}>{prozent(sg.x, sg.n)} <Fortschritt x={sg.x} n={sg.n} /></td>
+  </tr>;
+})}</tbody></table></div>
+<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer eigenen Seite (<a href={ziel('gesetze/gruppen.html')}>alle Gruppen</a>); ist eines davon im Modell, steht es auch im jeweiligen Sachgebiet:</p>
+<ul class="gruppen-liste">{alle.gruppen.map((g) => <li><a href={ziel(g.href)}>{g.name}</a>: {zahl(g.n)} {g.einheit}, {zahl(g.dokumente)} Dokumente</li>)}</ul>

@@ -258,8 +258,8 @@ class TestSeiten(unittest.TestCase):
             for n in self.stand["normen"]:
                 if n["gesetzesnummer"] == z["gesetzesnummer"] and not n.get("land"):
                     self.assertIn(n["dokumentnummer"], gezeigt, f"{z['kurz']} {n['nummer']} fehlt auf den Seiten")
-                    if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen dürfen in der geltenden Fassung fehlen
-                        self.assertTrue(n.get("ausser_kraft"), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
+                    if n["dokumentnummer"] not in nors:  # nur aufgehobene Normen und angekündigte künftige Fassungen (`gilt_ab`, `bekannt`) dürfen in der geltenden Fassung fehlen
+                        self.assertTrue(n.get("ausser_kraft") or n.get("gilt_ab") or n.get("bekannt"), f"{z['kurz']} {n['nummer']}: Dokumentnummer {n['dokumentnummer']} "
                                         "steht nicht in site/gesetze/*.json (Liste veraltet? `tools/gesetze_gliederung.py abholen`)")
 
     def test_status_in_den_tabellen(self) -> None:
@@ -512,7 +512,8 @@ class TestSeiten(unittest.TestCase):
         for z in self.zahlen["detail"]:  # Gesetze mit Detailseite stehen mit denselben Zahlen und verlinkt in der Tabelle
             zeile = next(a for a in self.zahlen["alle"] if a["nr"] == z["gesetzesnummer"] and a["kreis"] == "Bund")
             self.assertEqual((zeile["x"], zeile["gesamt"], zeile["detail"]), (z["erfasst"], z["gesamt"], z["rel_url"]))
-        alle_seite = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alle.html")
+        self.assertFalse([s for s in self.seiten if s["rel_url"] == "gesetze/alle.html"], "die Übersicht steht auf gesetze.html")
+        alle_seite = self.tabelle   # Einstieg auf gesetze.html: Sachgebiete und Gruppen
         sg_seiten = [s for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/")]
         self.assertGreaterEqual(len(sg_seiten), 9)
         for sg in self.zahlen["sachgebiete_daten"]:
@@ -523,17 +524,33 @@ class TestSeiten(unittest.TestCase):
         self.assertNotIn("entry-card", self.tabelle)   # die Karten der hervorgehobenen Gesetze gibt es nicht mehr
 
     def test_kuerzel_fuehrt_auf_die_seite_des_gesetzes(self) -> None:
-        """In der Tabelle führt das Kürzel auf `gesetze/<kürzel>.html`, wo es eine gibt (das RIS bleibt als kleiner Zusatzlink);
-        sonst wie bisher auf das RIS."""
-        for z in self.zahlen["alle"][:gs.TOP]:
-            zeile = next(r for r in self.tabelle.split("<tr>") if f">{gs.e(z['kurz'])}</a></td>" in r)
+        """In jeder Gesetzestabelle (Sachgebietsseiten) führt das Kürzel in der ersten Spalte auf `gesetze/<kürzel>.html`, wo es eine gibt, sonst
+        steht es ohne Link (nie ins RIS); das RIS-Gesetz steht als Link am Titel in der zweiten Spalte (Regel des Projektinhabers, 17. 12. 2026)."""
+        sg_md = "".join(s["md"] for s in self.seiten if s["rel_url"].startswith("gesetze/sachgebiet/"))
+        ris = 'href="https://www.ris.bka.gv.at/'
+        for z in self.zahlen["alle"]:
+            zeilen = [r.split("</tr>")[0] for r in sg_md.split("<tr>") if f'<a class="ris" href="{gs.ris_gesetz(z)}">' in r]   # die Zeile dieses Gesetzes
+            self.assertEqual(len(zeilen), 1, z["kurz"])
+            zeile = zeilen[0]
             if z["detail"]:
-                self.assertIn(f'<td><a href="{z["detail"]}">{gs.e(z["kurz"])}</a></td>', zeile, z["kurz"])
-                self.assertIn('<small><a class="ris" href="https://www.ris.bka.gv.at/', zeile, z["kurz"])
+                self.assertTrue(zeile.startswith(f'<td><a href="{z["detail"]}">{gs.e(z["kurz"])}</a></td>'), z["kurz"])
             else:
-                self.assertIn(f'<td><a class="ris" href="https://www.ris.bka.gv.at/', zeile, z["kurz"])
-                self.assertNotIn("<small>", zeile, z["kurz"])
-        self.assertTrue(any(z["detail"] for z in self.zahlen["alle"][:gs.TOP]))
+                self.assertTrue(zeile.startswith(f'<td>{gs.e(z["kurz"])}</td>'), z["kurz"])
+            self.assertEqual(zeile.count(ris), 1, z["kurz"])   # nur der Titel führt ins RIS
+            self.assertRegex(zeile, rf'</td><td><a class="ris" {ris}[^"]*">[^<]+</a></td>', z["kurz"])
+            self.assertNotIn("<small>", zeile, z["kurz"])
+        self.assertTrue(any(z["detail"] for z in self.zahlen["alle"]))
+
+    def test_gesetze_html_ist_die_sachgebietsuebersicht(self) -> None:
+        """Der Einstieg auf gesetze.html ist die Tabelle der Sachgebiete mit schmalem Fortschrittsbalken (`progress.fb`), keine Top-40-Tabelle
+        mehr; jede Zeile führt auf die Sachgebietsseite, und keine Zeile hat einen Link ins RIS."""
+        self.assertNotIn('<table class="gesetze"><thead><tr><th>Kürzel', self.tabelle)
+        self.assertEqual(self.tabelle.count('<progress class="fb"'), len(self.zahlen["sachgebiete_daten"]))
+        for sg in self.zahlen["sachgebiete_daten"]:
+            self.assertIn(f'<td><a href="{sg["pfad"]}">', self.tabelle)
+        md = (ROOT / "site" / "gesetze.md").read_text(encoding="utf-8")
+        self.assertIn("<!-- GESETZE_TABELLE -->", md)
+        self.assertNotIn("Top 40", md)
 
     def test_gliederung_mit_schmalem_balken(self) -> None:
         """Jede Zeile der Gliederung: Name links, Zahl und schmaler Fortschrittsbalken rechts, eingerückt über `--t`; keine dicken Balken."""
