@@ -51,22 +51,28 @@ open KlGG.Kuendigung in
 /-- **Frage:** Ich habe meinen Unterpachtzins trotz Mahnung per Einschreiben vom 15. Jänner 2027 noch nicht bezahlt. Darf mich
     der Verein am 16. Februar 2027 aus diesem Grund kündigen?
     **Antwort:** Ja, nach § 12 Abs 2 lit a KlGG ist ein Rückstand von mehr als einem Monat nach der Mahnung ein wichtiger Grund
-    (am 15. Februar noch nicht). Zahlen Sie aber vor Schluss der Verhandlung erster Instanz und trifft Sie kein grobes
+    (am Montag, 15. Februar noch nicht). Zahlen Sie aber vor Schluss der Verhandlung erster Instanz und trifft Sie kein grobes
     Verschulden, ist die Kündigung aufzuheben (§ 12 Abs 6). Ob das Verschulden grob war, ist eine Wertung; das Modell lässt sie
     offen. Der Fristbeginn ab der Mahnung ist eine Lesart. -/
 theorem frage_rueckstand :
-    unterpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = true ∧ unterpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = false ∧
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = .ja ∧
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein ∧
     kuendigungAufzuheben true true .offen = .offen ∧ kuendigungAufzuheben true true .nein = .ja := by
   decide
 
 open KlGG.Kuendigung in
 /-- **Frage:** Mein Vater, Unterpächter eines Kleingartens, ist am 31. Dezember 2026 gestorben. Kann ich noch am 1. März 2027
     schriftlich erklären, den Pachtvertrag fortzusetzen?
-    **Antwort:** Nein, nach § 15 Abs 1 KlGG muss die Erklärung binnen zwei Monaten nach dem Tod erfolgen, das ist hier der
-    28. Februar 2027 (fehlender Tag: Monatsletzter). Sonst ist der Unterpachtvertrag mit dem Tod aufgelöst (anders bei gemeinsamen Unterpächtern: § 15 Abs 1a, nicht modelliert). -/
+    **Antwort:** Ja, im Modell gerade noch. Nach § 15 Abs 1 KlGG muss die Erklärung binnen zwei Monaten nach dem Tod erfolgen;
+    rechnerisch endet die Frist am 28. Februar 2027 (fehlender Tag: Monatsletzter). Das ist ein Sonntag, darum rückt das Ende auf
+    Montag, 1. März (§ 903 Satz 3 ABGB, Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen). Am 2. März wäre es
+    zu spät; dann ist der Unterpachtvertrag mit dem Tod aufgelöst (anders bei gemeinsamen Unterpächtern: § 15 Abs 1a, nicht
+    modelliert). Gibt es mehrere Bewerber, gehen Ehegatte und Kinder (auch Enkelkinder) vor, und unter ihnen, wer den Garten
+    bewirtschaftet hat (RS0126069). -/
 theorem frage_tod_unterpaechter :
-    eintrittsErklaerungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = true ∧
-    eintrittsErklaerungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false := by
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    inBetracht [⟨.ehegatte, false⟩, ⟨.enkel, true⟩] = [⟨.enkel, true⟩] := by
   decide
 
 open KlGG.Pachtzins in
@@ -76,7 +82,8 @@ open KlGG.Pachtzins in
     Betrag ist drei Jahre ab der Leistung rückforderbar (§ 11 Abs 6), eine überhöhte Ablöse nur ein Jahr (§ 11 Abs 5). -/
 theorem frage_flaechenanteil :
     betragZulaessig 8000 100000 400 5000 = true ∧ betragZulaessig 8001 100000 400 5000 = false ∧
-    pachtzinsRueckforderbar ⟨2027, 5, 10⟩ ⟨2030, 5, 10⟩ = true ∧ abloeseRueckforderbar ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = false := by
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 10⟩ = .ja ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Kleingartengesetz

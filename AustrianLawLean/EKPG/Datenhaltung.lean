@@ -67,6 +67,10 @@ gesondert abgefragt; das Modul trifft dazu keine Aussage über den ABGB-Begriff 
   Modell nicht).
 * **Rundung der Kostenteilung:** das Gesetz sagt nichts über den Rest bei der Teilung in Drittel (und lässt Pauschalierung
   zu); das Modell rundet den Anteil des Ausgleichsfonds ab, der Rest trägt der Krankenversicherungsträger (Lesart).
+* **„Untersuchungskosten“ in § 3 Abs 5 zweiter Halbsatz:** Für die Personen nach Abs 1 Z 1 und 2 nennt das Gesetz zu zwei Dritteln
+  „die Untersuchungskosten“; das Modell liest das als Kurzform der Kosten aus dem ersten Halbsatz und teilt darum auch das
+  Gesundheitsgespräch bei einer Ärztin oder einem Arzt für Allgemeinmedizin (§ 2 Abs 3 Z 1) für diese Personen zwei zu eins (Lesart;
+  liest man „Untersuchungskosten“ eng, regelt Abs 5 die Kosten dieses Gesprächs für Versicherte und Angehörige nicht).
 * **Entscheidungsfähigkeit:** die Vermutung ab dem vollendeten 14. Lebensjahr (Beginn des Geburtstages, § 903 ABGB, wie in
   `Datum.vollendetAmAnfang`) gilt „im Zweifel“: eine festgestellte Entscheidungsfähigkeit geht vor, die Vermutung greift nur
   bei offener Wertung. Wer unter 14 ist und dessen Entscheidungsfähigkeit offen ist, bleibt offen (keine Vermutung für oder
@@ -298,8 +302,8 @@ def traeger : Gruppe → Traeger
 inductive Leistung where
   /-- Ärztliche Untersuchungen nach § 2 EKPG (Abs 5). -/
   | aerztlicheUntersuchung
-  /-- Gesundheitsgespräch bei einem Gesundheitsdiensteanbieter nach § 2 Abs 3 Z 1, also einer Ärztin oder einem Arzt
-      (Abs 5, Abs 7a). -/
+  /-- Gesundheitsgespräch bei einem Gesundheitsdiensteanbieter nach § 2 Abs 3 Z 1, also einer Ärztin oder einem Arzt für
+      Allgemeinmedizin oder einer Fachärztin oder einem Facharzt für Allgemeinmedizin und Familienmedizin (Abs 5, Abs 7a). -/
   | gesundheitsgespraechAerztlich
   /-- Gesundheitsgespräch bei einer Hebamme (§ 2 Abs 3 Z 3; Abs 7). -/
   | gesundheitsgespraechHebamme
@@ -310,7 +314,8 @@ inductive Leistung where
   deriving DecidableEq, Repr
 
 /-- Anteil des Ausgleichsfonds für Familienbeihilfen in Dritteln (3 = zur Gänze, 2 = zu zwei Dritteln): § 3 Abs 5
-    (Gruppe `uebrige`: ärztliche Untersuchungen und ärztliches Gesundheitsgespräch zur Gänze, sonst zwei Drittel),
+    (Gruppe `uebrige`: ärztliche Untersuchungen und ärztliches Gesundheitsgespräch zur Gänze, sonst zwei Drittel; für das
+    ärztliche Gesundheitsgespräch der Gruppen Z 1 und 2 ist das die Lesart zu „Untersuchungskosten“, siehe Kopf),
     Abs 7 (Hebammenleistungen: zwei Drittel für alle), Abs 8 (Betrieb: zwei Drittel). -/
 def fondsDrittel : Gruppe → Leistung → Nat
   | .uebrige, .aerztlicheUntersuchung => 3
@@ -344,7 +349,7 @@ theorem fonds_vollstaendig_nur_aerztlich_gruppe3 (g : Gruppe) (l : Leistung) :
   cases g <;> cases l <;> simp [fondsDrittel]
 
 /-- **Satz (§ 3 Abs 7a):** Dasselbe Gesundheitsgespräch kostet den Fonds für eine Person der Gruppe Z 3 unterschiedlich viel,
-    je nachdem, ob es bei einer Ärztin oder bei einer Hebamme stattfindet: bei Gesamtkosten von 90 Euro (9000 Cent) trägt
+    je nachdem, ob es bei einer Ärztin für Allgemeinmedizin (§ 2 Abs 3 Z 1) oder bei einer Hebamme stattfindet: bei Gesamtkosten von 90 Euro (9000 Cent) trägt
     der Fonds 9000 Cent beim ärztlichen und 6000 Cent beim Gesundheitsgespräch durch eine Hebamme. -/
 theorem gespraech_wahlweise_kosten :
     fondsCent .uebrige .gesundheitsgespraechAerztlich 9000 = 9000 ∧

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kleingartengesetz: Kündigung, Zahlungsrückstand, Tod des Unterpächters und Dienstverhältnis (§§ 6, 7, 12, 15, 17)
@@ -68,25 +69,52 @@ Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Geles
 * **RS0132944** (OGH 8 Ob 87/19f, 7 Ob 104/19y, ECLI:AT:OGH0002:2019:RS0132944): »Bei Vereinigung der Stellung des Eigentümers
   und des Generalpächters ist der Kündigungsgrund des § 6 Abs 2 lit b KlGG auch als wichtiger Grund iSd § 12 Abs 2 KlGG
   anzusehen.« Nicht modelliert (Wertung von „wichtiger Grund“).
+* **RS0126069** (OGH 1 Ob 87/10s, ECLI:AT:OGH0002:2010:RS0126069, zu § 15 Abs 1): »Der Begriff „Kinder der Verstorbenen“ erfasst auch
+  Enkelkinder. Auch innerhalb der ersten Gruppe der potentiell Eintrittsberechtigten gehen Personen (Ehegatte, Kinder), die den
+  Kleingarten in den letzten fünf Jahren maßgeblich bewirtschaftet haben, den übrigen vor.« Das geht über den Wortlaut hinaus
+  (Enkelkinder; Bewirtschaftung ordnet auch die erste Gruppe); das Modell folgt dem (`Bewerber.rang`, `in_betracht_beispiele`).
+* **RS0112512** (OGH 7 Ob 236/99b, 6 Ob 2/14h, ECLI:AT:OGH0002:1999:RS0112512): § 15 Abs 1 ist »eine Norm relativ zwingenden
+  Charakters«; eine vertraglich längere Eintrittsfrist ist zulässig. Nicht modelliert (das Modell rechnet die zwei Monate des Gesetzes).
+* **RS0063787** (OGH 4 Ob 540/92 u. a., ECLI:AT:OGH0002:1992:RS0063787): Die Bereitschaftserklärung »kann daher nicht durch eine
+  telefonische oder sonstige mündliche Mitteilung an den Obmann [...] ersetzt werden«; dagegen **RS0130822** (OGH 4 Ob 105/16v,
+  ECLI:AT:OGH0002:2016:RS0130822): »Die nach § 15 Abs 1 KlGG erforderliche Bereitschaft des Eintretenden bzw die Zustimmung des
+  Bestandgebers können auch mündlich oder schlüssig erteilt werden.« Die Form ist nicht modelliert; die Volltexte sind nicht gelesen.
+* **RS0028862** (OGH 4 Ob 18/75 u. a., ECLI:AT:OGH0002:1975:RS0028862, zu § 20 AngG und § 903 ABGB): Bei zwingenden
+  Mindestkündigungsfristen ist geregelt, »daß dem Angestellten die angeführten Mindestfristen auf jeden Fall und ungekürzt gewahrt
+  bleiben«. Für die Kündigungsfristen des KlGG ist das eine **Analogie** (siehe `fristGewahrt`).
+
+## Fristen und freie Tage
+
+Fristen, vor deren Ablauf eine Handlung vorzunehmen ist (Erklärung nach § 15 Abs 1, Zahlung vor dem Verzug nach § 6 Abs 2 lit d
+und § 12 Abs 2 lit a, Kündigung vor der Verfristung nach § 12 Abs 4), rechnet das Modul mit den Bausteinen aus
+`Grundlagen/Fristende.lean`: rechnerisches Ende mit `Datum.plusMonate` (Klemmregel, § 902 Abs 2 ABGB), dann die Regel als Parameter
+(im Zivilrecht `Regel.zivilrecht`, Art 5 EuFrÜb: Samstag, Sonntag, Feiertag rücken auf den nächsten Werktag; offen nur am Karfreitag).
+Die Kündigungsfristen des § 6 Abs 1 und § 12 Abs 1 sind dagegen vom Termin **zurückgerechnet**: Art 5 EuFrÜb gilt für sie nicht
+(Art 1 Abs 1 letzter Satz EuFrÜb, RS0116194, siehe `Grundlagen.Fristende`). Ob § 903 Satz 3 ABGB den letzten Tag des Zugangs
+verschiebt, sagt das KlGG nicht; das Modell verschiebt ihn nicht (**Lesart**, Analogie zu RS0028862: die Frist bleibt ungekürzt).
 
 ## Befunde
 
 * **Der letzte Tag der Kündigung ist für beide Termine gerechnet** (`unterpacht_letzter_zugang_maerz`,
   `unterpacht_letzter_zugang_november`): Für den Termin 31. März muss die Kündigung spätestens am 31. Dezember, für den
-  30. November spätestens am 31. August zugehen; einen Tag später (1. Jänner, 1. September) ist der Termin verfehlt, in jedem
-  Jahr. Lesart: Die dreimonatige Frist wird mit `Datum.plusMonate` nach der Klemmregel gerechnet (§ 902 ABGB), das KlGG ordnet
-  die Berechnung nicht an.
+  30. November spätestens am 31. August zugehen; einen Tag später (1. Jänner, 1. September) ist der Termin im Modell verfehlt, in
+  jedem Jahr. Lesart: Die dreimonatige Frist wird mit `Datum.plusMonate` nach der Klemmregel gerechnet (§ 902 ABGB), das KlGG ordnet
+  die Berechnung nicht an, und ein letzter Zugangstag an einem Sonn- oder Feiertag wird nicht verschoben (siehe oben).
+* **Ein Fristende am Wochenende rückt** (`eintritt_grenzen`, `verfristung_grenze`): Stirbt der Unterpächter am 31. Dezember 2026,
+  endet die Frist für die Erklärung rechnerisch am Sonntag, 28. Februar 2027, und rückt auf Montag, 1. März; stirbt er am
+  15. März 2027, rückt das Ende vom Samstag, 15. Mai, über Sonntag und Pfingstmontag auf Dienstag, 18. Mai (Art 5 EuFrÜb).
 * **Ein günstigerer Termin rettet die Kündigung nicht** (RS0075143, `spaeterer_termin_hilft_nicht`).
 * **Zahlungsrückstand: ein Monat beim Unterpächter, drei Monate beim Generalpächter** (`rueckstand_grenzen`,
   `rueckstandsfrist_beispiele`).
 * **Zahlung heilt nur, wenn die Zahlung der einzige Grund ist** (`aufzuheben_nur_bei_einzigem_grund`), und ein offenes grobes
   Verschulden macht das Ergebnis offen (`aufzuheben_offen_bei_offenem_verschulden`).
-* **Räumung Zug um Zug gegen Entschädigung nur bei vier der sechs Gründe** (`entschaedigung_nicht_bei_verschulden`, für alle sechs Gründe bewiesen): § 7 Abs 4 verlangt den Ausspruch
+* **Räumung Zug um Zug gegen Entschädigung nur bei vier der sechs Gründe** (`zugUmZug_nur_bei_a_b_c_f`, für alle sechs Gründe bewiesen): § 7 Abs 4 verlangt den Ausspruch
   „Zug um Zug“ nur bei lit a, b, c und f; bei Zahlungsverzug (lit d) und Nichtunterverpachtung (lit e) verlangt § 7 Abs 4 ihn nicht. Ob der Generalpächter sonst Aufwendungsersatz nach § 9 Abs 1 verlangen kann, entscheidet das Modell nicht.
 * **Verhalten verfristet nach einem halben Jahr, aber nur bei lit b und c** (`verfristung_nur_b_und_c`).
 * **Rangfolge beim Eintritt nach dem Tod** (`ehegatte_und_kinder_verdraengen_andere`): Ist ein Ehegatte oder ein Kind unter
   den Bewerbern, kommt nur ein Ehegatte, Kind oder (Lesart) Wahlkind in Betracht; der Vorrang gilt nur, wenn keine Einigung zustande kommt
-  (nicht modelliert).
+  (nicht modelliert). Innerhalb jeder Gruppe geht vor, wer den Kleingarten bewirtschaftet hat, auch beim Ehegatten und den Kindern
+  (RS0126069, `in_betracht_beispiele`).
 
 ## Nicht modelliert
 
@@ -99,14 +127,14 @@ Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Geles
   nicht eindeutig), die Fortsetzung durch Ehegatten oder Lebensgefährten allein (Abs 1a), die Eigenschaft als „Kinder“ bei
   Wahlkindern (Lesart: Wahlkinder werden beim Vorzug den „Kindern“ gleichgestellt; der Wortlaut nennt sie in Satz 1 gesondert, ohne Entscheidung im RIS gefunden),
   die Einigung der Bewerber (Satz 3: der Vorrang gilt nur, „falls [...] eine Einigung [...] nicht zustande gekommen ist“), die Unterscheidung beim
-  Rang unter den „übrigen“ Eintrittsberechtigten (Lesart: Bewirtschaftung ordnet nur diese; Ehegatte und Kind stehen ohne Rücksicht darauf vorn),
+  Form der Erklärung („schriftlich“; RS0063787 und RS0130822, siehe oben), eine vertraglich längere Eintrittsfrist (RS0112512),
   Eisenbahngrundstücke (Abs 4).
 * § 17: Unternehmer als Verpächter an Betriebsangehörige im Einzelnen; Beginn und Ende des Dienstverhältnisses ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 12, 15, 17 KlGG, OGH RS0075143, RS0132944 | `unterpacht_letzter_zugang_maerz`, `entschaedigung_nicht_bei_verschulden`, `ehegatte_und_kinder_verdraengen_andere`
+-- Modultabelle: §§ 6, 7, 12, 15, 17 KlGG, OGH RS0075143, RS0126069, RS0132944 | `unterpacht_letzter_zugang_maerz`, `eintritt_grenzen`, `zugUmZug_nur_bei_a_b_c_f`, `ehegatte_und_kinder_verdraengen_andere`
 
 namespace AustrianLawLean.KlGG.Kuendigung
 
@@ -117,7 +145,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Kündigungstermine und Fristen -/
 
 /-- Die Kündigungsfrist von `monate` Monaten ist gewahrt, wenn sie bei Zugang am Tag `zugang` spätestens am `termin` abläuft.
-    **Lesart:** Die Frist wird mit `Datum.plusMonate` (Klemmregel, § 902 ABGB) gerechnet; das KlGG ordnet keine Berechnung an. -/
+    **Lesart:** Die Frist wird mit `Datum.plusMonate` (Klemmregel, § 902 ABGB) gerechnet; das KlGG ordnet keine Berechnung an.
+    Die Frist ist vom Termin zurückgerechnet: Art 5 EuFrÜb gilt nicht (Art 1 Abs 1 letzter Satz, RS0116194), und ein letzter
+    Zugangstag an einem Sonn- oder Feiertag wird nicht nach § 903 Satz 3 ABGB verschoben (Lesart, Analogie zu RS0028862: die Frist
+    bleibt ungekürzt; siehe Dateikopf „Fristen und freie Tage“). -/
 def fristGewahrt (zugang termin : Datum) (monate : Nat) : Bool :=
   Datum.le (Datum.plusMonate zugang monate) termin
 
@@ -253,10 +284,9 @@ def entschaedigungZugUmZug (g : GeneralpachtGrund) : Bool :=
 theorem befristet_teilmenge (g : GeneralpachtGrund) (_h : grundZulaessig true g = true) : grundZulaessig false g = true := by
   simp [grundZulaessig]
 
-/-- **§ 7 Abs 4:** Bei den Gründen lit a, b, c und f wird nur Zug um Zug gegen Entschädigung geräumt; ohne Entschädigung
-    (nur lit d und e) geschieht es bei Verschulden des Generalpächters, bei einem Vertrag auf bestimmte Zeit (§ 6 Abs 3) bleibt
-    davon nur lit b und f mit Entschädigung. -/
-theorem entschaedigung_nicht_bei_verschulden (g : GeneralpachtGrund) :
+/-- **§ 7 Abs 4:** Den Ausspruch „Zug um Zug“ gegen Entschädigung verlangt § 7 Abs 4 genau bei den Gründen lit a, b, c und f;
+    bei lit d und e verlangt ihn § 7 Abs 4 nicht (ob dort sonst eine Entschädigung zusteht, entscheidet das Modell nicht). -/
+theorem zugUmZug_nur_bei_a_b_c_f (g : GeneralpachtGrund) :
     entschaedigungZugUmZug g = false ↔ g = .d ∨ g = .e := by
   cases g <;> simp [entschaedigungZugUmZug]
 
@@ -268,32 +298,58 @@ theorem grund_beispiele :
 
 /-! ## Zahlungsrückstand (§ 6 Abs 2 lit d, § 7 Abs 5, § 12 Abs 2 lit a, Abs 6) -/
 
-/-- Der Rückstand dauert nach einer Mahnung am Tag `mahnung` am Stichtag länger als `monate` Monate: Der Stichtag liegt
-    nach dem Tag, an dem die Frist von `monate` Monaten abläuft.
+/-- Beispielkalender für die Sätze dieses Moduls: die Feiertage des § 7 Abs 2 ARG für jedes Jahr, die Notifikation des Karfreitags
+    offen (`Grundlagen.Fristende.argKalender`). -/
+def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
+
+/-- Das Ende einer Frist von `monate` Monaten ab dem Tag `beginn`: rechnerisch mit `Datum.plusMonate` (Klemmregel, § 902 Abs 2
+    ABGB), ein Ende an einem freien Tag rückt nach der Regel `r` im Kalender `k` (`Grundlagen.Fristende`; im Zivilrecht
+    `Regel.zivilrecht`, Art 5 EuFrÜb). Nur für Fristen, vor deren Ablauf eine Handlung vorzunehmen ist. -/
+def fristende (r : Fristende.Regel) (k : Fristende.Fristkalender) (beginn : Datum) (monate : Nat) : Fristende.Ende :=
+  r.ende k (Datum.plusMonate beginn monate).toTag
+
+/-- Der Rückstand dauert nach einer Mahnung am Tag `mahnung` am Stichtag länger als `monate` Monate (`ja`): Eine Zahlung am
+    Stichtag läge nach dem Ende der Frist (`fristende`; die Zahlung ist die Handlung vor Ablauf der Frist, darum rückt ein Ende an
+    einem freien Tag nach der Regel `r`). `offen` nur, wenn das Ende auf einen Karfreitag fällt und dessen Notifikation offen ist.
     **Lesart:** Die Frist läuft ab der (eingeschriebenen) Mahnung; der Wortlaut („trotz einer [...] Mahnung [...] länger als
     drei Monate im Rückstande bleibt“) nennt den Beginn nicht ausdrücklich. -/
-def rueckstandUeberFrist (mahnung stichtag : Datum) (monate : Nat) : Bool :=
-  Datum.lt (Datum.plusMonate mahnung monate) stichtag
+def rueckstandUeberFrist (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum) (monate : Nat) : Wertung :=
+  Wertung.nicht ((fristende r k mahnung monate).rechtzeitig stichtag.toTag)
 
 /-- § 12 Abs 2 lit a: Rückstand des Unterpächters länger als ein Monat (Lesart zum Fristbeginn: siehe `rueckstandUeberFrist`). -/
-def unterpaechterInVerzug (mahnung stichtag : Datum) : Bool := rueckstandUeberFrist mahnung stichtag 1
+def unterpaechterInVerzug (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum) : Wertung :=
+  rueckstandUeberFrist r k mahnung stichtag 1
 
 /-- § 6 Abs 2 lit d: Rückstand des Generalpächters länger als drei Monate (Lesart zum Fristbeginn: siehe `rueckstandUeberFrist`). -/
-def generalpaechterInVerzug (mahnung stichtag : Datum) : Bool := rueckstandUeberFrist mahnung stichtag 3
+def generalpaechterInVerzug (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum) : Wertung :=
+  rueckstandUeberFrist r k mahnung stichtag 3
 
-/-- **Beide Seiten der Grenzen:** Mahnung am 15. Jänner 2027: Unterpächter am 15. Februar noch nicht, am 16. Februar im
-    Verzug; Generalpächter am 15. April noch nicht, am 16. April im Verzug. -/
+/-- **Beide Seiten der Grenzen:** Mahnung am 15. Jänner 2027: Unterpächter am Montag, 15. Februar noch nicht, am 16. Februar im
+    Verzug; Generalpächter am Donnerstag, 15. April noch nicht, am 16. April im Verzug (beide Enden sind Werktage). -/
 theorem rueckstand_grenzen :
-    unterpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = false ∧ unterpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = true ∧
-    generalpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = false ∧ generalpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = true := by
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = .nein ∧
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = .ja ∧
+    generalpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = .nein ∧
+    generalpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja := by
+  decide
+
+/-- **Ende am Samstag:** Mahnung am 13. Februar 2027: Der Monat endet rechnerisch am Samstag, 13. März, und rückt auf Montag,
+    15. März (Art 5 EuFrÜb); am 15. März ist der Unterpächter noch nicht im Verzug, am 16. März schon. Nach § 903 Satz 3 ABGB
+    allein (der Samstag ist dort kein freier Tag) wäre er es schon am 14. März. -/
+theorem rueckstand_samstag :
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 2, 13⟩ ⟨2027, 3, 15⟩ = .nein ∧
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 2, 13⟩ ⟨2027, 3, 16⟩ = .ja ∧
+    unterpaechterInVerzug .abgb903 beispielKalender ⟨2027, 2, 13⟩ ⟨2027, 3, 14⟩ = .ja := by
   decide
 
 /-- **§ 12 Abs 2 lit a gegen § 6 Abs 2 lit d:** Ist der Generalpächter im Verzug (mehr als drei Monate), dann ist bei
     gleicher Mahnung ein Unterpächter erst recht im Verzug; die Umkehrung gilt nicht. Hier als Beispiel für den Gegensatz (der
-    Satz für jedes Datum folgt aus der Monotonie von `Datum.plusMonate` und ist nicht bewiesen). -/
+    Satz für jedes Datum ist nicht bewiesen). -/
 theorem rueckstandsfrist_beispiele :
-    generalpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = true ∧ unterpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = true ∧
-    unterpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = true ∧ generalpaechterInVerzug ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = false := by
+    generalpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .ja ∧
+    unterpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    generalpaechterInVerzug .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ = .nein := by
   decide
 
 /-- § 7 Abs 5 und § 12 Abs 6: Die Kündigung ist aufzuheben (`ja`), wenn sie nur auf den Zahlungsrückstand gestützt ist, der
@@ -345,40 +401,52 @@ inductive UnterpachtGrund where
   | e
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 4: Das Verhalten am Tag `verhalten` kann bei lit b und c nicht mehr herangezogen werden, wenn am Stichtag mehr als
-    ein halbes Jahr verstrichen ist (Stichtag nach dem Tag, an dem sechs Monate ablaufen, Lesart zur Berechnung wie bei
-    `fristGewahrt`). Bei den anderen Gründen gibt es diese Verfristung nicht. -/
-def verhaltenVerfristet (g : UnterpachtGrund) (verhalten stichtag : Datum) : Bool :=
+/-- § 12 Abs 4: Das Verhalten am Tag `verhalten` kann bei lit b und c nicht mehr herangezogen werden (`ja`), wenn bei einer
+    Kündigung am Stichtag mehr als ein halbes Jahr verstrichen ist: Der Stichtag liegt nach dem Ende der Frist von sechs Monaten
+    (`fristende`; die Kündigung ist die Handlung vor Ablauf, darum rückt ein Ende an einem freien Tag nach der Regel `r`; Lesart wie
+    in `rueckstandUeberFrist`). Bei den anderen Gründen gilt Abs 4 nicht (`nein`: nicht nach Abs 4 verfristet). -/
+def verhaltenVerfristet (g : UnterpachtGrund) (r : Fristende.Regel) (k : Fristende.Fristkalender) (verhalten stichtag : Datum) :
+    Wertung :=
   match g with
-  | .b | .c => Datum.lt (Datum.plusMonate verhalten 6) stichtag
-  | .a | .d | .e => false
+  | .b | .c => Wertung.nicht ((fristende r k verhalten 6).rechtzeitig stichtag.toTag)
+  | .a | .d | .e => .nein
 
-/-- **§ 12 Abs 4, beide Seiten der Grenze:** Verhalten am 10. Jänner 2027: Am 10. Juli noch nicht verfristet, am 11. Juli
-    verfristet. -/
+/-- **§ 12 Abs 4, beide Seiten der Grenze:** Verhalten am 15. Jänner 2027: am Donnerstag, 15. Juli noch nicht verfristet, am
+    16. Juli verfristet. Verhalten am 10. Jänner 2027: Das halbe Jahr endet rechnerisch am Samstag, 10. Juli, und rückt auf Montag,
+    12. Juli; am 12. Juli noch nicht verfristet, am 13. Juli verfristet. -/
 theorem verfristung_grenze :
-    verhaltenVerfristet .b ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ = false ∧ verhaltenVerfristet .b ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ = true ∧
-    verhaltenVerfristet .c ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ = true := by
+    verhaltenVerfristet .b .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ = .nein ∧
+    verhaltenVerfristet .b .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ = .ja ∧
+    verhaltenVerfristet .b .zivilrecht beispielKalender ⟨2027, 1, 10⟩ ⟨2027, 7, 12⟩ = .nein ∧
+    verhaltenVerfristet .c .zivilrecht beispielKalender ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ = .ja := by
   decide
 
-/-- **§ 12 Abs 4 „lit. b und c“:** Bei lit a, d und e verfristet nichts, wie spät auch immer. -/
-theorem verfristung_nur_b_und_c (g : UnterpachtGrund) (v s : Datum) (h : verhaltenVerfristet g v s = true) :
-    g = .b ∨ g = .c := by
+/-- **§ 12 Abs 4 „lit. b und c“:** Bei lit a, d und e ist nichts nach Abs 4 verfristet (nicht einmal offen), wie spät auch immer. -/
+theorem verfristung_nur_b_und_c (g : UnterpachtGrund) (r : Fristende.Regel) (k : Fristende.Fristkalender) (v s : Datum)
+    (h : verhaltenVerfristet g r k v s ≠ .nein) : g = .b ∨ g = .c := by
   cases g <;> simp_all [verhaltenVerfristet]
 
 /-! ## Tod des Unterpächters (§ 15) -/
 
-/-- § 15 Abs 1: Die Bereitschaft zum Eintritt ist binnen zwei Monaten nach dem Tod erklärt (Ablauf mit dem gleichen
-    Kalendertag, Klemmregel). -/
-def eintrittsErklaerungRechtzeitig (tod erklaerung : Datum) : Bool :=
-  Datum.le erklaerung (Datum.plusMonate tod 2)
+/-- § 15 Abs 1: Die Bereitschaft zum Eintritt ist binnen zwei Monaten nach dem Tod erklärt: rechnerisches Ende mit dem gleichen
+    Kalendertag (Klemmregel), ein Ende an einem freien Tag rückt nach der Regel `r` (`fristende`; im Zivilrecht Art 5 EuFrÜb).
+    `offen` nur, wenn das Ende auf einen Karfreitag fällt und dessen Notifikation offen ist. Eine vertraglich längere Frist
+    (RS0112512) und die Form der Erklärung sind nicht modelliert. -/
+def eintrittsErklaerungRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (tod erklaerung : Datum) : Wertung :=
+  (fristende r k tod 2).rechtzeitig erklaerung.toTag
 
-/-- **§ 15 Abs 1, beide Seiten der Grenze:** Tod am 31. Dezember 2026: Erklärung am 28. Februar 2027 (Klemmregel) noch
-    rechtzeitig, am 1. März nicht mehr; Tod am 15. März 2027: am 15. Mai rechtzeitig, am 16. Mai nicht. -/
+/-- **§ 15 Abs 1, beide Seiten der Grenze:** Tod am 15. Jänner 2027: Erklärung am Montag, 15. März rechtzeitig, am 16. März
+    nicht mehr. Tod am 31. Dezember 2026: Die zwei Monate enden rechnerisch am Sonntag, 28. Februar 2027 (Klemmregel), und rücken
+    auf Montag, 1. März; am 2. März ist es zu spät. Tod am 15. März 2027: Das Ende rückt vom Samstag, 15. Mai über Sonntag und
+    Pfingstmontag auf Dienstag, 18. Mai; am 19. Mai ist es zu spät. -/
 theorem eintritt_grenzen :
-    eintrittsErklaerungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = true ∧
-    eintrittsErklaerungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false ∧
-    eintrittsErklaerungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 5, 15⟩ = true ∧
-    eintrittsErklaerungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 5, 16⟩ = false := by
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = .nein ∧
+    Datum.plusMonate ⟨2026, 12, 31⟩ 2 = ⟨2027, 2, 28⟩ ∧
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2027, 3, 15⟩ ⟨2027, 5, 18⟩ = .ja ∧
+    eintrittsErklaerungRechtzeitig .zivilrecht beispielKalender ⟨2027, 3, 15⟩ ⟨2027, 5, 19⟩ = .nein := by
   decide
 
 /-- Die Beziehung eines Bewerbers zum Verstorbenen (§ 15 Abs 1 Satz 1). -/
@@ -387,9 +455,11 @@ inductive Beziehung where
   | ehegatte
   /-- Kind. -/
   | kind
+  /-- Enkelkind: nach RS0126069 vom Begriff „Kinder der Verstorbenen“ erfasst. -/
+  | enkel
   /-- Wahlkind (Lesart: wie ein Kind behandelt, siehe Dateikopf). -/
   | wahlkind
-  /-- Verwandter in gerader Linie (außer Kindern). -/
+  /-- Verwandter in gerader Linie (außer Kindern und Enkelkindern). -/
   | verwandter
   /-- Andere Person, die in den letzten fünf Jahren an der Bewirtschaftung maßgeblich mitgewirkt hat. -/
   | mitwirkender
@@ -400,16 +470,22 @@ inductive Beziehung where
 structure Bewerber where
   /-- Beziehung zum Verstorbenen. -/
   beziehung : Beziehung
-  /-- Der Bewerber hat den Kleingarten bewirtschaftet. -/
+  /-- Der Bewerber hat den Kleingarten bewirtschaftet (RS0126069: in den letzten fünf Jahren maßgeblich). -/
   hatBewirtschaftet : Bool
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1: Rang beim Eintritt: Ehegatte, Kinder und (Lesart) Wahlkinder haben den Vorzug (2); unter den übrigen gehen die vor, die den
-    Kleingarten bewirtschaftet haben (1), vor den übrigen (0). -/
-def Bewerber.rang (b : Bewerber) : Nat :=
+/-- Der Bewerber gehört zur ersten Gruppe: Ehegatte oder Kind (mit Enkelkindern nach RS0126069; Wahlkind nach der Lesart im Kopf). -/
+def Bewerber.ersteGruppe (b : Bewerber) : Bool :=
   match b.beziehung with
-  | .ehegatte | .kind | .wahlkind => 2
-  | _ => if b.hatBewirtschaftet then 1 else 0
+  | .ehegatte | .kind | .enkel | .wahlkind => true
+  | .verwandter | .mitwirkender => false
+
+/-- § 15 Abs 1 Satz 3 mit RS0126069: Rang beim Eintritt. Ehegatte und Kinder haben den Vorzug vor den anderen
+    Eintrittsberechtigten (2 vor 0); innerhalb jeder der beiden Gruppen gehen die vor, die den Kleingarten bewirtschaftet haben
+    (je 1 mehr). RS0126069: »Auch innerhalb der ersten Gruppe der potentiell Eintrittsberechtigten gehen Personen (Ehegatte, Kinder),
+    die den Kleingarten in den letzten fünf Jahren maßgeblich bewirtschaftet haben, den übrigen vor.« -/
+def Bewerber.rang (b : Bewerber) : Nat :=
+  (if b.ersteGruppe then 2 else 0) + (if b.hatBewirtschaftet then 1 else 0)
 
 /-- § 15 Abs 1: Die Bewerber, die nach den Vorrangregeln in Betracht kommen: die mit dem höchsten Rang. Unter ihnen
     entscheidet der Generalpächter nach seiner Wahl (nicht modelliert). -/
@@ -425,38 +501,41 @@ theorem inBetracht_maximal (bs : List Bewerber) (b : Bewerber) (hb : b ∈ inBet
   rw [List.all_eq_true] at this
   exact of_decide_eq_true (this c hc)
 
-/-- **§ 15 Abs 1 Satz 3** (Vorrang, falls keine Einigung zustande kommt): Ist unter den Bewerbern ein Ehegatte oder ein Kind, kommt kein anderer in Betracht. -/
-theorem ehegatte_und_kinder_verdraengen_andere (bs : List Bewerber) (c : Bewerber) (hc : c ∈ bs)
-    (hk : c.beziehung = .ehegatte ∨ c.beziehung = .kind) (b : Bewerber) (hb : b ∈ inBetracht bs) :
-    b.beziehung = .ehegatte ∨ b.beziehung = .kind ∨ b.beziehung = .wahlkind := by
-  have h := inBetracht_maximal bs b hb c hc
-  have hc2 : c.rang = 2 := by rcases hk with hk | hk <;> simp [Bewerber.rang, hk]
-  have hb2 : b.rang = 2 := by
-    have : b.rang ≤ 2 := by
-      unfold Bewerber.rang
-      cases b.beziehung <;> simp <;> split <;> omega
-    omega
-  unfold Bewerber.rang at hb2
-  cases hbz : b.beziehung <;> simp_all
-  <;> split at hb2 <;> omega
+/-- Der Rang liegt in der ersten Gruppe bei mindestens 2, sonst bei höchstens 1. -/
+theorem rang_gruppe (b : Bewerber) : (b.ersteGruppe = true ↔ 2 ≤ b.rang) := by
+  unfold Bewerber.rang
+  cases b.ersteGruppe <;> cases b.hatBewirtschaftet <;> simp
 
-/-- Beispiel (Nicht-Leerheit): Mit Kind und Mitwirkendem kommt nur das Kind in Betracht; ohne Ehegatte und Kind der
-    Mitwirkende, der bewirtschaftet hat, vor dem Verwandten, der nicht bewirtschaftet hat. -/
+/-- **§ 15 Abs 1 Satz 3** (Vorrang, falls keine Einigung zustande kommt): Ist unter den Bewerbern ein Ehegatte oder ein Kind
+    (mit Enkelkind und, nach der Lesart, Wahlkind), kommt kein Bewerber außerhalb dieser Gruppe in Betracht. -/
+theorem ehegatte_und_kinder_verdraengen_andere (bs : List Bewerber) (c : Bewerber) (hc : c ∈ bs)
+    (hk : c.ersteGruppe = true) (b : Bewerber) (hb : b ∈ inBetracht bs) : b.ersteGruppe = true := by
+  have h := inBetracht_maximal bs b hb c hc
+  have hc2 := (rang_gruppe c).mp hk
+  exact (rang_gruppe b).mpr (Nat.le_trans hc2 h)
+
+/-- **RS0126069** (Beispiele, Nicht-Leerheit): Ein Kind, das den Kleingarten bewirtschaftet hat, geht dem Ehegatten vor, der es
+    nicht getan hat; ein Enkelkind gehört zur ersten Gruppe und geht dem Mitwirkenden vor; haben Ehegatte und Kind beide
+    bewirtschaftet, kommen beide in Betracht; ohne Ehegatten und Kinder geht der Mitwirkende, der bewirtschaftet hat, dem
+    Verwandten vor, der es nicht getan hat. -/
 theorem in_betracht_beispiele :
-    inBetracht [⟨.kind, false⟩, ⟨.mitwirkender, true⟩] = [⟨.kind, false⟩] ∧
-    inBetracht [⟨.verwandter, false⟩, ⟨.mitwirkender, true⟩] = [⟨.mitwirkender, true⟩] ∧
-    inBetracht [⟨.ehegatte, false⟩, ⟨.kind, true⟩] = [⟨.ehegatte, false⟩, ⟨.kind, true⟩] := by
+    inBetracht [⟨.ehegatte, false⟩, ⟨.kind, true⟩] = [⟨.kind, true⟩] ∧
+    inBetracht [⟨.enkel, false⟩, ⟨.mitwirkender, true⟩] = [⟨.enkel, false⟩] ∧
+    inBetracht [⟨.ehegatte, true⟩, ⟨.kind, true⟩] = [⟨.ehegatte, true⟩, ⟨.kind, true⟩] ∧
+    inBetracht [⟨.verwandter, false⟩, ⟨.mitwirkender, true⟩] = [⟨.mitwirkender, true⟩] := by
   decide
 
-/-- § 15 Abs 3: Wer selbst oder dessen Ehegatte einen Kleingarten im selben Bundesland innehat, kann nur eintreten, wenn er
-    den bisherigen Kleingarten zuvor aufgegeben hat; „dies gilt auch für den Eigentümer eines Kleingartens“ (Parameter `eigentuemer`). -/
-def eintrittMoeglich (selbstOderEhegatteInhaber eigentuemer bisherigenAufgegeben : Bool) : Bool :=
+/-- § 15 Abs 3: Wer selbst oder dessen Ehegatte einen Kleingarten im selben Bundesland innehat (oder Eigentümer eines Kleingartens
+    ist: „dies gilt auch für den Eigentümer eines Kleingartens“, Parameter `eigentuemer`), „kann in den Vertrag nur eintreten, wenn“
+    er den bisherigen Kleingarten zuvor aufgegeben hat. `true` heißt nur: **Abs 3 steht dem Eintritt nicht entgegen** („nur …
+    wenn“ ist eine notwendige Bedingung; ob der Eintritt gelingt, hängt von Abs 1 ab). -/
+def eintrittNachAbs3NichtGesperrt (selbstOderEhegatteInhaber eigentuemer bisherigenAufgegeben : Bool) : Bool :=
   !(selbstOderEhegatteInhaber || eigentuemer) || bisherigenAufgegeben
 
-/-- Beide Seiten: ohne Bestand möglich; mit Bestand (Inhaber oder Eigentümer) nur nach Aufgabe. -/
+/-- Beide Seiten: ohne Bestand nicht gesperrt; mit Bestand (Inhaber oder Eigentümer) nur nach Aufgabe nicht gesperrt. -/
 theorem eintritt_abs3 :
-    eintrittMoeglich false false false = true ∧ eintrittMoeglich true false false = false ∧ eintrittMoeglich true false true = true ∧
-    eintrittMoeglich false true false = false := by
+    eintrittNachAbs3NichtGesperrt false false false = true ∧ eintrittNachAbs3NichtGesperrt true false false = false ∧
+    eintrittNachAbs3NichtGesperrt true false true = true ∧ eintrittNachAbs3NichtGesperrt false true false = false := by
   decide
 
 /-! ## Dienstverhältnis (§ 17) -/

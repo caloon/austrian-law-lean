@@ -68,12 +68,11 @@ theorem frage_rechte_kind :
     entscheidungsfaehigkeit ⟨2027, 6, 10⟩ ⟨2041, 6, 10⟩ .offen = .vermutet := by
   decide
 
-/-- **Frage:** Ich bin nicht krankenversichert. Zahle ich etwas für die Untersuchungen? **Antwort:** Nein, nicht
-    für die ärztlichen Untersuchungen: Der Ausgleichsfonds für Familienbeihilfen trägt die Kosten für Personen ohne
-    Krankenversicherung zur Gänze (§ 3 Abs 5 EKPG); bei einer Hebammenberatung nur zu zwei Dritteln, den Rest trägt der Träger
-    (§ 3 Abs 7). Das Modell sagt nur, wie sich die Kosten unter Fonds und Trägern verteilen; ob die Versicherte oder
-    Nichtversicherte selbst etwas zahlt (etwa bei Wahlärztinnen und Wahlärzten), sagt es nicht. Bei der Hebammenberatung
-    trägt das letzte Drittel der Träger, nicht die Schwangere. -/
+/-- **Frage:** Ich bin nicht krankenversichert. Wer trägt die Kosten der Untersuchungen? **Antwort:** Für die ärztlichen
+    Untersuchungen trägt sie der Ausgleichsfonds für Familienbeihilfen bei Personen ohne Krankenversicherung zur Gänze (§ 3 Abs 5
+    EKPG); bei einer Hebammenberatung trägt er zwei Drittel, das letzte Drittel tragen die Träger der gesetzlichen
+    Krankenversicherung (§ 3 Abs 7). Das Modell sagt nur, wie sich die Kosten unter Fonds und Trägern verteilen; ob die Versicherte
+    oder Nichtversicherte selbst etwas zahlt (etwa bei Wahlärztinnen und Wahlärzten), sagt es nicht. -/
 theorem frage_nicht_versichert :
     fondsCent .uebrige .aerztlicheUntersuchung 10000 = 10000 ∧ kvCent .uebrige .aerztlicheUntersuchung 10000 = 0 ∧
     fondsCent .uebrige .hebammenberatung 9000 = 6000 ∧ kvCent .uebrige .hebammenberatung 9000 = 3000 := by

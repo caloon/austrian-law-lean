@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kleingartengesetz: Unterpachtzins, Rückforderung und Abrechnung (§§ 5 Abs 4, 11, 11a)
@@ -60,9 +61,21 @@ Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer).
   vergleicht mit Kreuzmultiplikation, was für ganze Cent dem Abrunden des Anteils entspricht (Lesart). Bei 1 000 € Kosten, 5 000 m² Gesamtfläche und 400 m² Garten sind 80,00 €
   zulässig, 80,01 € nicht.
 * **Die Fristen der Rückforderung sind scharf zu rechnen** (`rueckforderung_grenzen`, `rueckforderung_schalttag`): Eine
-  Ablöse vom 29. Februar 2028 ist bis 28. Februar 2029 rückforderbar (Klemmregel), nicht darüber hinaus.
-* **Vorausschau: letzter Tag des Beginns** (`vorausschau_grenze`): Unter der Lesart, dass die vier Wochen im laufenden
-  Kalenderjahr abzuschließen sind, muss die Auflage spätestens am 4. Dezember beginnen.
+  Ablöse vom 29. Februar 2028 ist bis 28. Februar 2029 rückforderbar (Klemmregel), nicht darüber hinaus. Ein Ende an einem freien
+  Tag rückt (siehe „Fristen und freie Tage“).
+* **Abrechnung: der 30. Juni rückt am Wochenende** (`abrechnung_grenzen`): Die Abrechnung für 2028 ist bis Montag, 2. Juli 2029
+  rechtzeitig, weil der 30. Juni 2029 ein Samstag ist.
+* **Vorausschau: letzter Tag des Beginns** (`vorausschau_grenze`, `vorausschau_lesarten`): Sind die vier Wochen im laufenden
+  Kalenderjahr abzuschließen, muss die Auflage spätestens am 4. Dezember beginnen; genügt der Beginn vor Jahresende, auch später.
+  Dazwischen ist das Ergebnis offen.
+
+## Fristen und freie Tage
+
+Die Rückforderung (§ 5 Abs 4, § 11 Abs 5 und 6) und die Abrechnung (§ 11a Abs 1) sind Fristen, vor deren Ablauf eine Handlung
+vorzunehmen ist. Das Modul rechnet ihr Ende mit den Bausteinen aus `Grundlagen/Fristende.lean`: rechnerisch mit `Datum.plusJahre`
+bzw. dem 30. Juni, dann rückt ein Ende an einem freien Tag nach der Regel, die der Aufrufer wählt (im Zivilrecht `Regel.zivilrecht`,
+Art 5 EuFrÜb; offen nur am Karfreitag). Die Bekanntmachung „mindestens zwei Wochen vor“ (§ 11a Abs 1 Satz 4) ist vom Beginn der
+Einsicht zurückgerechnet; Art 5 EuFrÜb gilt dafür nicht (Art 1 Abs 1 letzter Satz), das Modell verschiebt sie nicht (Lesart).
 
 ## Nicht modelliert
 
@@ -78,11 +91,12 @@ Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_grenzen`
+-- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_grenzen`, `vorausschau_lesarten`
 
 namespace AustrianLawLean.KlGG.Pachtzins
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## § 11 Abs 1 und 2: Anteil nach der Fläche -/
 
@@ -135,43 +149,61 @@ theorem weitergabe_beispiel :
 
 /-! ## Rückforderung (§ 5 Abs 4, § 11 Abs 5 und 6) -/
 
-/-- Der Stichtag liegt höchstens `jahre` Jahre nach der Leistung (Ablauf mit dem gleichen Kalendertag, Klemmregel,
-    `Datum.plusJahre`). Das KlGG ordnet die Fristberechnung nicht an (Lesart: § 902 ABGB). -/
-def rueckforderungInFrist (leistung stichtag : Datum) (jahre : Nat) : Bool :=
-  Datum.le stichtag (Datum.plusJahre leistung jahre)
+/-- Beispielkalender für die Sätze dieses Moduls: die Feiertage des § 7 Abs 2 ARG für jedes Jahr, die Notifikation des Karfreitags
+    offen (`Grundlagen.Fristende.argKalender`). -/
+def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
+
+/-- Die Rückforderung am Stichtag liegt in der Frist von `jahre` Jahren ab der Leistung (`ja`): rechnerisches Ende mit dem gleichen
+    Kalendertag (Klemmregel, `Datum.plusJahre`; das KlGG ordnet die Berechnung nicht an, Lesart: § 902 ABGB); ein Ende an einem freien
+    Tag rückt nach der Regel `r` im Kalender `k` (`Grundlagen.Fristende`). `offen` nur, wenn das Ende auf einen Karfreitag fällt und
+    dessen Notifikation offen ist. -/
+def rueckforderungInFrist (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) (jahre : Nat) : Wertung :=
+  (r.ende k (Datum.plusJahre leistung jahre).toTag).rechtzeitig stichtag.toTag
 
 /-- § 11 Abs 5 Satz 2: Überhöhte Ablöse ist innerhalb eines Jahres ab der Leistung rückforderbar. -/
-def abloeseRueckforderbar (leistung stichtag : Datum) : Bool := rueckforderungInFrist leistung stichtag 1
+def abloeseRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
+  rueckforderungInFrist r k leistung stichtag 1
 
 /-- § 5 Abs 4 Satz 1 und § 11 Abs 6 Satz 1: Der Anspruch auf Rückforderung überhöhten Pachtzinses besteht innerhalb von drei
     Jahren ab der Leistung (ohne Hemmung, siehe „Nicht modelliert“). -/
-def pachtzinsRueckforderbar (leistung stichtag : Datum) : Bool := rueckforderungInFrist leistung stichtag 3
+def pachtzinsRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
+  rueckforderungInFrist r k leistung stichtag 3
 
-/-- **Beide Seiten der Grenzen:** Leistung am 10. Mai 2027: Ablöse bis 10. Mai 2028 rückforderbar, am 11. Mai nicht; Pachtzins
-    bis 10. Mai 2030 rückforderbar, am 11. Mai nicht. -/
+/-- **Beide Seiten der Grenzen:** Leistung am 10. Mai 2027: Ablöse bis Mittwoch, 10. Mai 2028 rückforderbar, am 11. Mai nicht;
+    Pachtzins bis Freitag, 10. Mai 2030 rückforderbar, am 11. Mai nicht. Leistung am 5. Juni 2027: Das Jahr endet rechnerisch am
+    Montag, 5. Juni 2028, dem Pfingstmontag, und rückt auf Dienstag, 6. Juni. -/
 theorem rueckforderung_grenzen :
-    abloeseRueckforderbar ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = true ∧ abloeseRueckforderbar ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = false ∧
-    pachtzinsRueckforderbar ⟨2027, 5, 10⟩ ⟨2030, 5, 10⟩ = true ∧ pachtzinsRueckforderbar ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = false := by
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = .nein ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 10⟩ = .ja ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = .nein ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 6⟩ = .ja ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 7⟩ = .nein := by
   decide
 
-/-- **Klemmregel am Schalttag:** Eine Ablöse am 29. Februar 2028 ist bis 28. Februar 2029 rückforderbar, am 1. März 2029
+/-- **Klemmregel am Schalttag:** Eine Ablöse am 29. Februar 2028 ist bis Mittwoch, 28. Februar 2029 rückforderbar, am 1. März 2029
     nicht mehr. -/
 theorem rueckforderung_schalttag :
-    abloeseRueckforderbar ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = true ∧ abloeseRueckforderbar ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = false := by
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = .ja ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = .nein := by
   decide
 
 /-- Vergleich der beiden Fristen an Beispielen (nicht allgemein bewiesen): Am 10. Mai 2028 ist beides noch rückforderbar,
     am 10. Mai 2029 nur noch der überhöhte Pachtzins (drei Jahre), nicht mehr die Ablöse (ein Jahr). -/
 theorem rueckforderung_fristen_vergleich :
-    abloeseRueckforderbar ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = true ∧ pachtzinsRueckforderbar ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = true ∧
-    abloeseRueckforderbar ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = false ∧ pachtzinsRueckforderbar ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = true := by
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .nein ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .ja := by
   decide
 
 /-! ## § 11a: Abrechnung und Vorausschau -/
 
-/-- § 11a Abs 1 Satz 1: Die Abrechnung für das Kalenderjahr `jahr` liegt spätestens am 30. Juni des folgenden Jahres vor. -/
-def abrechnungRechtzeitig (jahr : Nat) (abgerechnetAm : Datum) : Bool :=
-  Datum.le abgerechnetAm ⟨jahr + 1, 6, 30⟩
+/-- § 11a Abs 1 Satz 1: Die Abrechnung für das Kalenderjahr `jahr` liegt rechtzeitig vor, wenn sie spätestens am 30. Juni des
+    folgenden Jahres erstellt ist; fällt der 30. Juni auf einen freien Tag, rückt das Ende nach der Regel `r` (Lesart: der 30. Juni
+    ist das Ende einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist; siehe „Fristen und freie Tage“). -/
+def abrechnungRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
+  (r.ende k (Datum.toTag ⟨jahr + 1, 6, 30⟩)).rechtzeitig abgerechnetAm.toTag
 
 /-- § 11a Abs 1 Satz 1 und 4: Die Auflage dauert mindestens vier Wochen (28 Tage). -/
 def auflageDauerGenuegt (tage : Nat) : Bool := 28 ≤ tage
@@ -195,11 +227,15 @@ def auftragsfristZulaessig (tage : Nat) : Bool := tage ≤ 14
 /-- § 11a Abs 4 Satz 2: Die Ordnungsstrafe beträgt höchstens 1 900 Euro (190 000 Cent). -/
 def ordnungsstrafeZulaessig (cent : Nat) : Bool := cent ≤ 190000
 
-/-- **§ 11a, beide Seiten der Grenzen:** Abrechnung für 2026 am 30. Juni 2027 rechtzeitig, am 1. Juli nicht; Auflage 28 Tage
-    genügt, 27 nicht; Bekanntmachung 14 Tage vor Beginn rechtzeitig, 13 nicht; Auftragsfrist 14 Tage zulässig, 15 nicht;
-    Ordnungsstrafe 1 900 € zulässig, 1 900,01 € nicht. -/
+/-- **§ 11a, beide Seiten der Grenzen:** Abrechnung für 2026 am Mittwoch, 30. Juni 2027 rechtzeitig, am 1. Juli nicht; für 2028
+    rückt das Ende vom Samstag, 30. Juni 2029 auf Montag, 2. Juli (am 3. Juli zu spät); Auflage 28 Tage genügt, 27 nicht;
+    Bekanntmachung 14 Tage vor Beginn rechtzeitig, 13 nicht; Auftragsfrist 14 Tage zulässig, 15 nicht; Ordnungsstrafe 1 900 €
+    zulässig, 1 900,01 € nicht. -/
 theorem abrechnung_grenzen :
-    abrechnungRechtzeitig 2026 ⟨2027, 6, 30⟩ = true ∧ abrechnungRechtzeitig 2026 ⟨2027, 7, 1⟩ = false ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2026 ⟨2027, 6, 30⟩ = .ja ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2026 ⟨2027, 7, 1⟩ = .nein ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2028 ⟨2029, 7, 2⟩ = .ja ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2028 ⟨2029, 7, 3⟩ = .nein ∧
     auflageDauerGenuegt 28 = true ∧ auflageDauerGenuegt 27 = false ∧
     bekanntmachungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧ bekanntmachungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = false ∧
     auftragsfristZulaessig 14 = true ∧ auftragsfristZulaessig 15 = false ∧
@@ -210,6 +246,26 @@ theorem abrechnung_grenzen :
     5. Dezember nicht. -/
 theorem vorausschau_grenze :
     vorausschauRechtzeitig 2026 ⟨2026, 12, 4⟩ = true ∧ vorausschauRechtzeitig 2026 ⟨2026, 12, 5⟩ = false := by
+  decide
+
+/-- § 11a Abs 3, **andere Lesart:** Es genügt, dass die Auflage vor Ablauf des laufenden Kalenderjahres beginnt (die vier Wochen
+    dürfen ins nächste Jahr reichen). -/
+def vorausschauBeginntImJahr (jahr : Nat) (beginn : Datum) : Bool := beginn.jahr == jahr
+
+/-- § 11a Abs 3 ohne Entscheidung zwischen den Lesarten: `ja`, wenn die vier Wochen im laufenden Jahr abgeschlossen sind (dann
+    genügt es nach beiden Lesarten), `nein`, wenn die Auflage nicht im laufenden Jahr beginnt (nach beiden Lesarten zu spät), sonst
+    `offen`. -/
+def vorausschauRechtzeitigW (jahr : Nat) (beginn : Datum) : Wertung :=
+  if vorausschauRechtzeitig jahr beginn then .ja
+  else if vorausschauBeginntImJahr jahr beginn then .offen
+  else .nein
+
+/-- **Die Lesarten unterscheiden sich** (§ 11a Abs 3): Beginn am 5. Dezember 2026 genügt nach der ersten Lesart nicht, nach der
+    anderen schon; das Ergebnis ohne Entscheidung ist dort `offen`. Beginn am 4. Dezember: `ja`; Beginn am 2. Jänner 2027: `nein`. -/
+theorem vorausschau_lesarten :
+    vorausschauRechtzeitig 2026 ⟨2026, 12, 5⟩ = false ∧ vorausschauBeginntImJahr 2026 ⟨2026, 12, 5⟩ = true ∧
+    vorausschauRechtzeitigW 2026 ⟨2026, 12, 5⟩ = .offen ∧ vorausschauRechtzeitigW 2026 ⟨2026, 12, 4⟩ = .ja ∧
+    vorausschauRechtzeitigW 2026 ⟨2027, 1, 2⟩ = .nein := by
   decide
 
 end AustrianLawLean.KlGG.Pachtzins

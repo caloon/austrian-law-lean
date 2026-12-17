@@ -52,7 +52,7 @@ Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
 * **Die Größengrenze liegt bei 120 und 650 Quadratmetern, beidseitig scharf** (`groesse_grenzen`): 120 m² sind noch kein
   Kleingarten, 121 m² schon; 650 m² noch, 651 m² nicht mehr, außer ein baurechtliches Höchstausmaß (§ 1 Abs 2) liegt höher
   (`groesse_baurecht_hoeher`).
-* **Die Pachtung eines weiteren Kleingartens im selben Bundesland ist nicht gestattet** (`weitererKleingartenGestattet`, `weiterer_nie_bei_bestand`; der Satz entfaltet die Definition, § 3 Abs 1 regelt nur die Pachtung): Schon
+* **Die Pachtung eines weiteren Kleingartens im selben Bundesland ist nicht gestattet** (`weitererNachAbs1NichtGesperrt`, `weiterer_nie_bei_bestand`; der Satz entfaltet die Definition, § 3 Abs 1 regelt nur die Pachtung): Schon
   ein Kleingarten des Ehegatten sperrt (Lesart zu „seinem Ehegatten“, siehe dort).
 
 ## Nicht modelliert
@@ -64,6 +64,8 @@ Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
 * Übergangsrecht (§ 20 Abs 1 bis 3: §§ 2 und 3 berühren bei Inkrafttreten bestehende Pachtverträge nicht, das Gesetz gilt auch bei abweichendem Ausmaß, bestehende Generalpachtverträge mit anderen Parteien bleiben aufrecht; Art. II BGBl. Nr. 158/1990: anhängige Verfahren; Art. IX Z 11 BGBl. I Nr. 147/1999: Anwendung auch auf frühere Verträge); Landesrecht zu Kleingärten (Raumordnung, Bauordnung).
 * Rechtsfolgen eines Verstoßes gegen § 3 (Unwirksamkeit, Kündigung nach § 12 Abs 2 lit e: siehe `KlGG/Kuendigung.lean`).
 * Wer „Lebensgefährte“ ist (§ 3 Abs 2): Tatsachenangabe des Aufrufers.
+* Ob nach § 3 Abs 1 auch das bloße Eigentum des Ehegatten an einem Kleingarten sperrt („dies gilt auch für den Eigentümer“): Die
+  Eingaben (`Pachtlage`) kennen diese Tatsache nicht; `weitererNachAbs1NichtGesperrt` sagt dazu nichts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -280,24 +282,25 @@ structure Pachtlage where
   eigentuemerImBundesland : Bool
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1: Die Pachtung eines weiteren Kleingartens im selben Bundesland ist gestattet, wenn weder der Pächter noch sein
-    Ehegatte Inhaber eines Kleingartens ist und der Pächter nicht Eigentümer eines Kleingartens ist.
+/-- § 3 Abs 1: `true` heißt nur, dass § 3 Abs 1 der Pachtung eines weiteren Kleingartens im selben Bundesland nach den Eingaben
+    **nicht entgegensteht**: weder der Pächter noch sein Ehegatte ist Inhaber eines Kleingartens, und der Pächter ist nicht Eigentümer
+    eines Kleingartens. Ob die Pachtung sonst zulässig ist (etwa § 3 Abs 2), prüft die Funktion nicht.
     **Lesart:** „dies gilt auch für den Eigentümer“ bezieht sich auf den Pächter selbst; ob auch der Ehegatte als bloßer
     Eigentümer sperrt, sagt der Wortlaut nicht (das Modell sperrt hier nicht). Dass der Ehegatte als Inhaber sperrt, folgt aus
     § 3 Abs 1 („sowie seinem Ehegatten“) und deckt sich mit § 15 Abs 3. -/
-def weitererKleingartenGestattet (l : Pachtlage) : Bool :=
+def weitererNachAbs1NichtGesperrt (l : Pachtlage) : Bool :=
   !(l.inhaberImBundesland || l.ehegatteInhaberImBundesland || l.eigentuemerImBundesland)
 
 /-- § 3 Abs 1: Ist der Pächter oder sein Ehegatte schon Inhaber oder der Pächter Eigentümer, ist ein weiterer Kleingarten nie gestattet. -/
 theorem weiterer_nie_bei_bestand (l : Pachtlage) (h : l.inhaberImBundesland = true ∨ l.ehegatteInhaberImBundesland = true ∨ l.eigentuemerImBundesland = true) :
-    weitererKleingartenGestattet l = false := by
-  unfold weitererKleingartenGestattet
+    weitererNachAbs1NichtGesperrt l = false := by
+  unfold weitererNachAbs1NichtGesperrt
   rcases h with h | h | h <;> simp [h]
 
 /-- Beide Seiten (Nicht-Leerheit): ohne Bestand gestattet, mit Bestand beim Pächter, beim Ehegatten oder als Eigentümer nicht. -/
 theorem weiterer_beispiele :
-    weitererKleingartenGestattet ⟨false, false, false⟩ = true ∧ weitererKleingartenGestattet ⟨true, false, false⟩ = false ∧
-    weitererKleingartenGestattet ⟨false, true, false⟩ = false ∧ weitererKleingartenGestattet ⟨false, false, true⟩ = false := by
+    weitererNachAbs1NichtGesperrt ⟨false, false, false⟩ = true ∧ weitererNachAbs1NichtGesperrt ⟨true, false, false⟩ = false ∧
+    weitererNachAbs1NichtGesperrt ⟨false, true, false⟩ = false ∧ weitererNachAbs1NichtGesperrt ⟨false, false, true⟩ = false := by
   decide
 
 /-- Wer § 3 Abs 2 zufolge Unterpächter oder Einzelpächter sein kann. -/
