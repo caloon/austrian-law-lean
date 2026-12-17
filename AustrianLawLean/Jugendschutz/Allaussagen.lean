@@ -136,8 +136,9 @@ theorem spirituose_dann_bierWein (land : Bundesland) (a : Nat) (h : Handlung) (o
       TJG.stoffVerboten, TJG.jung, VbgKJG.stoffVerboten, VbgKJG.jung,
       WrJSchG.stoffVerboten, WrJSchG.jung] <;> grind
 
-/-- **Stoffstufe 2 (Konsum):** Wer Bier und Wein darf, darf Alkoholfreies (in jedem Land und
-    Alter; Alkoholfreies ist im Modell nirgends beschränkt). -/
+/-- **Alkoholfreies (Konsum), ausgewiesen:** Der Satz entfaltet nur die Definitionen (kein Schluss
+    aus „Bier und Wein erlaubt“): Alkoholfreies ist im Modell in jedem Land, Alter, Ort und bei jeder
+    Handlung unbeschränkt. -/
 theorem alkoholfrei_immer_erlaubt (land : Bundesland) (a : Nat) (h : Handlung) (o : Ort) :
     darf land a .alkoholfrei h o = some true := by
   cases land <;>
@@ -283,7 +284,8 @@ theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n :
       WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
       WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um] <;> grind
 
-/-- **Eltern als Begleitung (alle neun Länder):** Begleitet ein Erziehungsberechtigter den jungen
+/-- **Eltern als Begleitung (alle neun Länder; „nie verboten“ nur unter den Voraussetzungen des
+    Satzes: ein Erziehungsberechtigter begleitet, keine behördliche Beschränkung):** Begleitet ein Erziehungsberechtigter den jungen
     Menschen und gibt es keine behördliche Beschränkung, so ist der Aufenthalt in jedem Land, in
     jedem Alter, zu jeder Uhrzeit und an jedem Ort erlaubt. Aussage über das Modell; das Gesetz
     nennt in einigen Ländern weitere Voraussetzungen (Kindeswohl, Ziele des Jugendschutzes, etwa

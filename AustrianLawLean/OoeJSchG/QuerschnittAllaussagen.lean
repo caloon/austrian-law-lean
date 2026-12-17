@@ -51,7 +51,7 @@ dieses Modul zitiert keinen neuen Wortlaut.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw`, `mitBeruf_hoechstens`
+-- Modultabelle: §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw`
 
 namespace AustrianLawLean.OoeJSchG
 
@@ -193,7 +193,8 @@ theorem stoffVerboten_gdw (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (me
   · omega
 
 /-- § 8 Abs 2: Das Abgabeverbot folgt denselben Altersgrenzen (für jedes Alter); sonstige
-    Rauschmittel sind im Modell nicht erfasst (`false`). -/
+    Rauschmittel sind im Modell nicht erfasst (`false` ist dort ein Platzhalter, nicht „erlaubt“;
+    „für alle Stoffe“ ist für sie leer). -/
 theorem abgabeVerboten_gdw (alter : Nat) (s : Stoff) (o : Ort) :
     abgabeVerboten alter s o = true ↔
       (match s with
@@ -216,7 +217,7 @@ theorem stoffVerboten_anti (a b : Nat) (hab : a ≤ b) (s : Stoff) (h : Handlung
   · simp only at hb ⊢; omega
   · simp only at hb ⊢; exact ⟨by omega, hb.2⟩
 
-/-- Dasselbe für das Abgabeverbot (§ 8 Abs 2). -/
+/-- Dasselbe für das Abgabeverbot (§ 8 Abs 2); für sonstige Rauschmittel leer (Platzhalter `false`). -/
 theorem abgabeVerboten_anti (a b : Nat) (hab : a ≤ b) (s : Stoff) (o : Ort)
     (hb : abgabeVerboten b s o = true) : abgabeVerboten a s o = true := by
   rw [abgabeVerboten_gdw] at hb ⊢
@@ -241,13 +242,13 @@ example :
 
 /-! ## Berufsausnahme (§ 8 Abs 3) -/
 
-/-- Die Berufsausnahme macht das Verbot nie strenger: Gilt es mit der Ausnahme, gilt es auch ohne sie
+/-- **Ausgewiesen (entfaltet nur die Definition `stoffVerbotenMitBeruf`):** Die Berufsausnahme macht das Verbot nie strenger: Gilt es mit der Ausnahme, gilt es auch ohne sie
     (für alle Alter, Stoffe, Handlungen). -/
 theorem mitBeruf_hoechstens (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (med beruf : Bool)
     (hv : stoffVerbotenMitBeruf alter s h o med beruf = true) : stoffVerboten alter s h o med = true := by
   cases s <;> simp_all [stoffVerbotenMitBeruf]
 
-/-- Bei Erfüllung beruflicher Aufgaben ist Alkohol und Tabak nie verboten, bei sonstigen
+/-- **Ausgewiesen (Gleichung der Definition, keine Äquivalenz von Aussagen):** Bei Erfüllung beruflicher Aufgaben ist Alkohol und Tabak nie verboten, bei sonstigen
     Rauschmitteln bleibt die Ausnahme ohne Wirkung (`stoffVerbotenMitBeruf` für jedes Alter). -/
 theorem mitBeruf_gdw (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (med : Bool) :
     stoffVerbotenMitBeruf alter s h o med true =

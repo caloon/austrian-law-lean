@@ -45,7 +45,8 @@ open Grundlagen Jugendschutz in
     **Antwort:** Nein, nicht ganz. Im Modell ist es in Oberösterreich und der Steiermark verboten und in
     den anderen sieben Ländern wegen eines rechtfertigenden, triftigen oder wichtigen Grundes (Heimweg; Salzburg verlangt einen
     rechtzeitig angetretenen Heimweg) erlaubt. Ohne diesen Grund wäre es in allen
-    neun Ländern verboten; Begleitung durch die Eltern erlaubt es im Modell überall (Oberösterreich und die Steiermark
+    neun Ländern verboten (bewiesen ist hier nur der Fall der sieben Länder; die übrigen Aussagen stehen in `grund_beispiel_gdw`
+    und `eltern_begleitung_nie_verboten`); Begleitung durch die Eltern erlaubt es im Modell überall (Oberösterreich und die Steiermark
     nennen zusätzlich die Ziele des Jugendschutzes bzw. das Kindeswohl; das ist nicht modelliert). Annahmen: Straße,
     keine behördliche Beschränkung; ob die Lesart zu Oberösterreich und zur Steiermark (kein
     allgemeiner Heimweg-Tatbestand) die Rechtsprechung trifft, ist nicht geprüft. -/
@@ -61,8 +62,8 @@ open Grundlagen Jugendschutz in
     bei Alkohol oder bei der Ausgehzeit?
     **Antwort:** Nein. Im Modell bleibt ein Verhalten, das einem jungen Menschen in einem Land erlaubt
     ist, ihm dort mit jedem höheren Alter erlaubt: beim Konsum (`darf_aelter_nie_strenger`) wie bei den
-    Ausgehzeiten (`aufenthalt_aelter_nie_strenger`); der Beweis unten zeigt Bier und Wein auf der Straße von 16 auf 17,
-    die allgemeinen Sätze stehen im Modul. Annahmen: im Modell der neun Querschnitte, sonst
+    Ausgehzeiten (`aufenthalt_aelter_nie_strenger`); der Beweis unten zeigt nur Bier und Wein auf der Straße von 16 auf 17;
+    die Allaussage steht in den Sätzen des Moduls, nicht in diesem Beweis. Annahmen: im Modell der neun Querschnitte, sonst
     gleiche Umstände. -/
 theorem frage_aelter_strenger (land : Grundlagen.Bundesland) :
     darf land 16 .bierWein .konsumieren Grundlagen.Ort.strasse = some true →
