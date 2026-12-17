@@ -2292,7 +2292,7 @@ def grundrechte_daten(liste: list[dict]) -> list[dict]:
 def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
     (`tools/ris_umfang.py`) und `stand.json`, Daten der Karte aus `tools/umfang_karte.py`: ein Einschub für
-    `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen), danach die Rangliste."""
+    `Umfangskarte.astro` und die Daten als eigene Datei (`DATEN_UMFANG`, nachgeladen)."""
     if not (ROOT / "site" / "umfang.json").exists():
         return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
     sys.path.insert(0, str(ROOT / "tools"))
@@ -2304,7 +2304,7 @@ def umfang_karte_block() -> str:
     seiten = {g["gesetzesnummer"]: f"gesetze/{gesetze_seite.gesetz_seitenname(g['kurz'])}.html" for g in liste
               if (ROOT / "site" / "gesetze" / f"{g['kurz']}.json").exists()}
     DATEN_UMFANG.update(umfang_karte.karte_daten(umfang, stand, seiten))
-    return einschub({"umfangKarte": {"daten": "umfang-karte.json", "rangliste": umfang_karte.rangliste_html(umfang, stand)}})
+    return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
 
 

@@ -251,7 +251,13 @@ prüfbar und aussagekräftig** ist:
      Datei; was ein Muster nicht sicher trifft, ist `none` und steht als Liste im Bericht, nie geraten. Der Wert der Sätze liegt in der Konsistenz
      (Lücken, Doppel, Reihenfolge) und in der Prüfung gegen höherrangiges Recht; „die Liste hat n Einträge“ zählt nicht. Eine echte Lücke ist ein
      Befund und wird nicht wegdefiniert. Jeder Satz über die Daten muss an zwei bis drei Mutanten der Daten scheitern, und die Titelregel der Gruppe
-     hat einen Test, der ohne sie bricht.
+     hat einen Test, der ohne sie bricht. **Zählung (Haralds Entscheidung 17. 12. 2026, `reviews/2026-12-17-karte-gruppen.md`):** Die Dokumente der
+     Instanzen einer formal erfassten Gruppe zählen als „im Modell“, auf der Umfangskarte (gestrichelter Rand) und in allen Zahlen (`gesetze/alle.html`,
+     Gruppenseiten, `karte_daten`). Quelle der Wahrheit ist `tools/gruppen_erfasst.py`: Es liest je Gruppe in `GRUPPEN` (`tools/gruppen_formal.py`)
+     die erzeugte `…Daten.lean` (jede Zeichenkette `"NOR…"` im Block einer Instanz, außer `Beleg.fassung "NOR…"` und `abbildung`), ohne RIS; eine
+     neue Gruppe kommt mit ihrem Eintrag in `GRUPPEN` dazu. **Gezählt werden die Dokumente, die die Instanzen nennen, nicht jedes Dokument der
+     Verordnung** (bei den Scheidemünzen nur der Kopf, nicht Anlagen und Abbildungen); die Zahl hängt also daran, welche Nummern der Erzeuger in die
+     Instanz schreibt. Ein Dokument zählt höchstens einmal (nicht doppelt zu `stand/`); eine Gruppe, die nur Navigation ist (keine Daten-Datei), zählt nichts.
    * **Richtlinien und Erlässe (Abrufdatum und Register):** Verwaltungsrichtlinien (etwa aus der
      BMF-Findok) sind Auslegungsbehelfe ohne Bindungswirkung für Gerichte und werden nie als Gesetz
      dargestellt. Jede zitierte Richtlinienstelle (`<Kürzel> Rz <Nr>`) wird mit Fassung, **Abrufdatum**
@@ -690,7 +696,8 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 11a. **Karte „Wie weit ist das Projekt?“** (seit 9. 12. 2026): `site/umfang.json` ist die Zählung der geltenden RIS-Dokumente je
    Gesetz (`python3 tools/ris_umfang.py zaehlen`, rund 2700 Abfragen, 15 bis 30 Minuten, dann `aggregieren`; nur gelegentlich
    erneuern, etwa zu jedem Release). Die Zeichnung (`site/umfang.svg` für das README, die interaktive Seite
-   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand/`; nach größeren Ergänzungen
+   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand/` und aus den Dokumenten, die die Instanzen der formal
+   erfassten Gruppen nennen (`tools/gruppen_erfasst.py`, siehe 3.2); nach größeren Ergänzungen
    `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
 11. **Papers** (seit 6. 12. 2026). Zwei Arten, LaTeX (KOMA `scrartcl`, Libertinus); der technische Bericht erscheint seit
    11. 12. 2026 **nur auf Englisch** (Haralds Vorgabe: internationales Publikum, die deutsche Fassung ist entfallen;

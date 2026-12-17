@@ -46,6 +46,9 @@ def kopie_mit(aenderung) -> Path:
     (wurzel / "stand.json").write_text(stand_daten.formatieren(stand_daten.laden(ROOT)), encoding="utf-8")
     shutil.copy(ROOT / "site" / "umfang.json", wurzel / "site" / "umfang.json")
     shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")  # Gruppen für gesetze/alle.html
+    (wurzel / "AustrianLawLean" / "Gruppen").mkdir(parents=True)   # Instanzen der formal erfassten Gruppen zählen mit (tools/gruppen_erfasst.py)
+    for d in (ROOT / "AustrianLawLean" / "Gruppen").glob("*Daten.lean"):
+        shutil.copy(d, wurzel / "AustrianLawLean" / "Gruppen" / d.name)
     aenderung(wurzel)
     return wurzel
 

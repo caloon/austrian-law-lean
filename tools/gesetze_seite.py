@@ -1081,9 +1081,12 @@ def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
 def gruppen_html(gruppen: list[dict]) -> str:
     """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze/alle.html` (dasselbe baut `web/src/pages/gesetze/alle.astro`)."""
     punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
-                     f'{zahl(g["dokumente"])} Dokumente</li>' for g in gruppen)
+                     f'{zahl(g["dokumente"])} Dokumente'
+                     + (f', davon {zahl(g["modell_x"])} im Modell ({"formal erfasst" if g["formal"] else "Lean-Modul"})' if g["modell_n"] else "")
+                     + '</li>' for g in gruppen)
     return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in dieser Liste, sondern je Gruppe auf einer '
-            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>); ist eines davon im Modell, steht es auch hier:</p>'
+            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in '
+            'Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch hier:</p>'
             f'<ul class="gruppen-liste">{punkte}</ul>')
 
 
@@ -1114,10 +1117,14 @@ def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, 
     gruppen, gruppiert = gesetzesgruppen.uebersicht(root)
     zeilen = [z for z in zeilen if (z["kreis"], z["nr"]) not in gruppiert]
     sg_seiten, sachgebiete_daten = sachgebiete_bauen(zeilen)
+    # Vorschriften, die nur eine formal erfasste Gruppe führt, zählen mit (Instanzen: tools/gruppen_erfasst.py); ihre Dokumente
+    # stehen in den Summen von `gesetze/alle.html`, nicht in den Sachgebieten
+    zusatz_n = sum(g["zusatz_n"] for g in gruppen)
+    zusatz_satz = f" und {zahl(zusatz_n)} Vorschriften formal erfasster Gruppen" if zusatz_n else ""
     # Übersicht der Sachgebiete auf gesetze/alle.html, Details je Sachgebiet auf gesetze/sachgebiet/<id>.html (Issue #1122)
     seiten.append({"rel_url": "gesetze/alle.html", "titel": "Alle Gesetze im Modell", "tiefe": 1, "md":
                    '<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n\n# Alle Gesetze im Modell\n\n'
-                   f"{len(zeilen)} Gesetze, nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik "
+                   f"{len(zeilen)} Gesetze{zusatz_satz}, nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik "
                    "geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, „Landesrecht Wien“ usw.). "
                    f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
                    "(wie auf der [Karte](karte.html)). " + systematik_satz() + "\n\n"
