@@ -22,7 +22,7 @@ keinen Rechtssatz, der hier gelesen oder eingeordnet werden könnte.
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 5 Satz 2 nennt als Anknüpfung des „Fünften Buches“ die §§ 1 bis 3; § 4 Abs 1 UGB sagt dagegen, das Erste Buch sei auf Unternehmer im Sinn der §§ 1 bis 3 anzuwenden. Das Fünfte Buch ist der Seehandel (§ 474 ff, aufgehoben). Das ist ein mutmaßlicher Fehler im Gesetzestext (Verweis auf das falsche Ziel), keine Auslegungsfrage: siehe die Seite `site/fehler/ugb-5-satz-2-fuenftes-buch.md` (Fehler im Gesetz). Das Modell führt beide Wortlaute
+* § 5 Satz 2 nennt als Anknüpfung des „Fünften Buches“ die §§ 1 bis 3; § 4 Abs 1 UGB sagt dagegen, das Erste Buch sei auf Unternehmer im Sinn der §§ 1 bis 3 anzuwenden. Das Fünfte Buch ist der Seehandel (§ 474 ff; im RIS ist nur § 474 als aufgehoben vermerkt, das Buch im Übrigen steht in der geltenden Fassung, zuletzt 2005 geändert, Abfrage vom 17. 12. 2026). Das ist ein mutmaßlicher Fehler im Gesetzestext (Verweis auf das falsche Ziel), keine Auslegungsfrage: siehe die Seite `site/fehler/ugb-5-satz-2-fuenftes-buch.md` (Fehler im Gesetz). Das Modell führt beide Wortlaute
   getrennt (`Gegenstand.fuenftesBuch` für § 5, `Unternehmer.erstesBuch` für § 4) und entscheidet nicht, welche Bezeichnung gemeint ist (`anknuepfung_fuenftesBuch`).
 * Für das Erste Buch nennt § 5 selbst keine Anknüpfung; das Modell erfindet keine (`Gegenstand` hat keinen Fall dafür).
 
