@@ -50,6 +50,12 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
   Steuergebiet ohne Bestimmung zur Weiterlieferung, der Verbrauch genau bei Verbrauch durch ein Erdgasunternehmen, von selbst hergestelltem
   oder von verbrachtem Erdgas im Steuergebiet. Die Rolle des Haftenden nach § 4 Abs 2 (Netzbetreiber) ist nie die des Schuldners nach § 4 Abs 1 (Rollen, nicht Personen).
 
+## Lesarten (Nachtrag nach Review)
+
+* **„im Steuergebiet“ in § 1 Abs 1 Z 2:** Der Satz `tatbestaende_ausserhalb` folgt der Lesart des Ausgangsmoduls, dass die Ortsangabe beide Alternativen erfasst; im Wortlaut steht sie nur hinter der zweiten.
+* Bewiesen sind Teilungen in zwei Teilmengen; Aussagen über zehn Lieferungen (70 gegen 66 Cent) sind Rechenbeispiele, kein Satz.
+* Die Fälligkeit rechnet nur den Monat, nicht den 15. als Tag.
+
 ## Nicht modelliert
 
 Wie in `Abgabe` (Kombinierte Nomenklatur, Erhebung, Zwölftel-Vorauszahlung, Jahresabgabenerklärung, Aufzeichnungspflichten,

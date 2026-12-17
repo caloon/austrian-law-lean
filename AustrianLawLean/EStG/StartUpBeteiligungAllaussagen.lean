@@ -30,6 +30,12 @@ Aufteilung 75 % zu 25 %, Annahme für ein noch bestehendes Dienstverhältnis), s
 * **Besteuerungsweg (`besteuerungsweg_veranlagung_gdw`):** Veranlagung genau dann, wenn das Dienstverhältnis beendet ist und der Zufluss nach dessen Ende liegt; solange es besteht, nie.
 * **Gewinnausschüttung (`ausschuettung_*`):** Ein Wert (statt „nicht geregelt“) kommt für jeden Tag, der nicht nach dem dritten Jahrestag der ersten Abgabe liegt (das Ausgangsmodul prüft keine Untergrenze: eine Ausschüttung vor der ersten Abgabe ergäbe ebenfalls einen Wert, `ausschuettung_vor_abgabe_modell`); er ist nie höher als die erhaltene Ausschüttung.
 
+## Lesarten (Nachtrag nach Review)
+
+* **Wirtschaftsjahr über zwölf Monate:** Das Modell aliquotiert nur unter zwölf Monaten; bei 13 Monaten gilt die volle Grenze. Der Wortlaut („nicht zwölf Kalendermonate umfassenden Wirtschaftsjahres“) lässt auch eine Aliquotierung über zwölf Monate zu; das ist eine offene Lesart, kein Befund.
+* **Abzug der Zahlungen nach Abs 4 Z 1:** Das Modell zieht sie auch vom Veräußerungserlös ab; grammatisch bezieht sich die Minderung auf „der gemeine Wert“. Das ist eine Lesart des Ausgangsmoduls.
+* Die Aussage zu `beguenstigterTeil_haelt_grenze` gilt unter der Hypothese `v ≤ zehnProzentBp`.
+
 ## Nicht modelliert
 
 Was `EStG.StartUpBeteiligung` nicht modelliert, bleibt hier unberührt (Rechtsprechung: Justiz zu § 67a keine Treffer, VwGH und VfGH nicht abgefragt; `liegtVor` liest `beteiligungVorherBp` nicht, die Vorbeteiligung wirkt nur über `beguenstigterTeilBp`; `litb` aliquotiert nur unter zwölf Monaten; Teilzufluss „soweit“ nicht modelliert; Gründung im Sinne des NeuFöG, sachliche Gründe, Verweis des Abs 3 Z 5 als Wertungen

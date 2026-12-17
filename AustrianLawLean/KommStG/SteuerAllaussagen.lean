@@ -38,6 +38,9 @@ Rechenform.
   Bemessungsgrundlage eines Unternehmens im Kalendermonat. Ob mehrere Unternehmen derselben Person
   steuerlich getrennt zu behandeln sind, ist nicht modelliert (insbesondere kein § 22 BAO).
 
+* **Rundung (Nachtrag nach Review):** Eine kaufmännische Rundung nach § 204 BAO (`Energieabgaben.Gemeinsam`) statt Abrundung würde die Grenze auf 1 095,16 Euro verschieben; das Modul folgt der Abrundung des Ausgangsmoduls als Lesart.
+* `aufteilung` beweist nur den Fall zweier Unternehmen.
+
 ## Befunde
 
 * **Steuerfrei bis 1 095,33 Euro, nicht nur bis 1 095 Euro (`steuer_null_gdw`):** Wegen der Rundung

@@ -38,6 +38,11 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
   andere schon feststeht und nur die Lesart zum Monatsersten fehlt: Innerhalb der Wertung schlägt Feststehendes Offenes. Bei sonst unveränderten Verhältnissen können mehr Gesamtbetrag der Einkünfte den Anspruch nur beenden, nie begründen (`kinderzuschlag_mono_einkuenfte`; nur für diesen Posten bewiesen, nicht für sonstige Bezüge und völkerrechtlich steuerfreie Einkünfte).
 * **Grenze des Modells (`betragOffen_vor_nein`):** Für einen Monat ohne Betrag (etwa Jänner 2028) antwortet `kinderzuschlag` mit `betragOffen`, auch wenn schon aus anderen Gründen feststeht, dass der Zuschlag nicht zusteht (der Satz zeigt es am fehlenden Kinderabsetzbetrag; dasselbe gilt für jeden anderen feststehenden Ausschluss, etwa das Alter ab 18). Für die praktische Antwort „steht nicht zu“ wäre `stehtNichtZu` ehrlicher (AGENTS.md 3.2, „Feststehend schlägt offen“). Das Modul ändert die Definition nicht; der Satz hält den Unterschied fest.
 
+## Lesarten (Nachtrag nach Review)
+
+* `kinderzuschlag` antwortet bei fehlendem Betrag `betragOffen`, auch wenn ein Ausschluss feststeht; eine `…W`-Sicht fehlt im Ausgangsmodul und ist hier nicht ergänzt (Grenze des Modells, Entscheidung beim Maintainer).
+* `betrag_ohne_grenzbetrag_gegenbeispiel` zeigt einen Monat mit Grenzbetrag ohne Betrag (Jänner 2028); „mono“-Sätze gelten für gültige Monate.
+
 ## Nicht modelliert
 
 * Alles, was `EStG.Kinderzuschlag` „Nicht modelliert“ nennt (§ 26 FLAG, § 106 Abs 4) sowie der Kinderzuschlag für Monate vor Juli 2025 und nach 2027.
