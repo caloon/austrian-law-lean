@@ -31,6 +31,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gruppen_geo import namensvarianten  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 RIS_GESETZ = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage={kreis}&Gesetzesnummer={nr}"
 LAND_KREIS = {"Bund": "Bundesnormen", "Burgenland": "LrBgld", "Kärnten": "LrK", "Niederösterreich": "LrNO",
@@ -49,6 +52,52 @@ ORT_GEMEINDE = {
     "Tulln": "Tulln an der Donau",
     "Wr. Neustadt": "Wiener Neustadt",
 }
+
+NAEHE_KM = 30.0  # so nah muss eine Ortschaft oder Kurzform an einem anderen Ort desselben Titels liegen, um dort zu gelten
+
+# „Titel nennt X, gemeint Y“: Schreibfehler und abweichende Schreibweisen in Titeln des RIS. Jede Zeile ist eine Einzelfallentscheidung
+# mit Beleg und wird auf der Seite der Gruppe sichtbar gemacht (nicht still korrigiert); sie kommen nur zum Zug, wenn der Name im
+# Titel keine heutige Gemeinde ist. Beleg „Text“: Der Langtitel im Text der Verordnung selbst (§ 0, StF) schreibt den Namen anders als
+# der Titel im RIS (abgerufen am 17. 12. 2026). Die ersten drei sind unter „Abweichungen im RIS“ eingetragen (`ABWEICHUNG_SEITE`), am Bundesgesetzblatt nachgeprüft.
+TITEL_ABWEICHUNG = {
+    "Wels-Siezenheim": ("Wals-Siezenheim", "Schreibfehler im RIS-Titel",
+                        "Der Text der Verordnung (BGBl. Nr. 593/1993) schreibt „Wals-Siezenheim“; „Wels-Siezenheim“ steht nur im Titel im RIS und im "
+                        "Inhaltsverzeichnis des Stücks."),
+    "Keniaten in Tirol": ("Kematen in Tirol", "Schreibfehler im RIS-Titel",
+                          "Der Text der Verordnung (BGBl. Nr. 757/1990) schreibt „Kematen in Tirol“; „Keniaten in Tirol“ steht nur im Titel im RIS und im "
+                          "Inhaltsverzeichnis des Stücks."),
+    "Prinzendorf": ("Prinzersdorf", "Schreibfehler im RIS-Titel",
+                    "Der Text der Verordnung (BGBl. II Nr. 73/2002) schreibt „Prinzersdorf“ (an der B 1 zwischen Hafnerbach und St. Pölten, "
+                    "wie die anderen Gemeinden im Titel im Bezirk St. Pölten); „Prinzendorf“ steht nur im Titel im RIS und im Inhaltsverzeichnis des Stücks."),
+    "Velden am Wörthersee": ("Velden am Wörther See", "andere Schreibweise",
+                             "Amtlich heißt die Gemeinde „Velden am Wörther See“ (Statistik Austria). Die Verordnung zur Anschlussstelle "
+                             "Velden/West (Vollausbau, Nr. 10011679) schreibt „Velden am Wörthersee“, die zur selben Anschlussstelle "
+                             "(Ausbau, Nr. 10012129) „Velden am Wörther See“."),
+    "Kirchschlag/Bucklige Welt": ("Kirchschlag in der Buckligen Welt", "gekürzter Name im Titel",
+                                  "Der Titel kürzt den Namen der Gemeinde mit Schrägstrich ab; es gibt nur diese Gemeinde."),
+    "Mitterbach/Erlaufsee": ("Mitterbach am Erlaufsee", "gekürzter Name im Titel",
+                             "Der Titel kürzt den Namen der Gemeinde mit Schrägstrich ab; es gibt nur diese Gemeinde."),
+    "Schwarzenbach/Pielach": ("Schwarzenbach an der Pielach", "gekürzter Name im Titel",
+                              "Der Titel kürzt den Namen der Gemeinde mit Schrägstrich ab; es gibt nur diese Gemeinde."),
+    "Pfaffenschlag bei Waidhofen an der Thaya": ("Pfaffenschlag bei Waidhofen a.d.Thaya", "andere Schreibweise",
+                                                 "Statistik Austria schreibt den Namen der Gemeinde mit „a.d.Thaya“ abgekürzt."),
+    "Nußdorf an der Traisen": ("Nußdorf ob der Traisen", "abweichender Name",
+                               "Die Kundmachung (LGBl. 1210/27-0, 1975) nennt den politischen Bezirk St. Pölten; dort gibt es nur die Gemeinde "
+                               "„Nußdorf ob der Traisen“ (Statistik Austria, Kennziffer 31928). Dass die Gemeinde damals anders hieß, ist nicht belegt."),
+}
+
+
+# Seite unter „Abweichungen im RIS“ (`site/ris-abweichungen/`) zu den Schreibfehlern im RIS-Titel; die Gruppenseite verlinkt sie.
+ABWEICHUNG_SEITE = {"Wels-Siezenheim": "ris-abweichungen/bgbl-1993-593-wels-siezenheim.html",
+                    "Keniaten in Tirol": "ris-abweichungen/bgbl-1990-757-keniaten.html",
+                    "Prinzendorf": "ris-abweichungen/bgbl-ii-2002-73-prinzendorf.html"}
+
+# Bezirk, den der Text der Kundmachung (Wappenverleihung, NÖ) beim Namen nennt; die gewählte Gemeinde liegt dort. Das belegt die
+# Zuordnung bei Kurzform und Ortschaft über den Namen hinaus (nachgelesen am 17. 12. 2026). Ein leerer Wert heißt: Die Kundmachung
+# nennt keinen Bezirk (Erlach, Zeiselmauer); dort trägt nur, dass der Name im Land eindeutig ist. Fehlt der Name hier, wurde der Text
+# nicht auf einen Bezirk geprüft; dort zählt die Nähe der anderen Orte des Titels (Straßenverlauf).
+BEZIRK_BELEG = {"Irnfritz": "Horn", "Traunstein": "Zwettl", "Rossatz": "Melk", "Götzendorf": "Bruck an der Leitha",
+                "Wimpassing": "Neunkirchen", "Gerasdorf": "Wien-Umgebung", "Erlach": "", "Zeiselmauer": ""}
 
 
 # --- Regeln und Zuordnung -------------------------------------------------------------------------------------------------
@@ -147,33 +196,127 @@ def notar_orte(titel: str) -> tuple[list[str], bool]:
     return list(dict.fromkeys(orte)), gekuerzt
 
 
+STUFEN_STARK = ("gemeinde", "schreibung", "frueher")  # Treffer ohne Blick auf die anderen Orte des Titels
+STUFEN_ALLE = STUFEN_STARK + ("kurzform", "ortschaft")
+
+
 class Orte:
-    """Ort → Gemeinde, Bundesland und Punkt der Karte aus `site/gruppen-geo.json`."""
+    """Ort → Gemeinde, Bundesland und Punkt der Karte aus `site/gruppen-geo.json`.
+
+    Ein Name wird der Reihe nach gesucht als: heutige Gemeinde (`gemeinde`), im Titel anders geschriebene Gemeinde
+    (`schreibung`, `TITEL_ABWEICHUNG`), früher eigene Gemeinde, die heute Teil einer anderen ist (`frueher`, Stand 2011 und 2014),
+    Kurzform einer Gemeinde („Wolkersdorf“ für „Wolkersdorf im Weinviertel“, „Erlach“ für „Bad Erlach“; `kurzform`) und
+    Ortschaft (`ortschaft`). Die erste Stufe mit Treffern entscheidet; gibt es dort mehrere, wird nicht geraten, sondern
+    „nicht zugeordnet“ gemeldet, außer ein Bundesland oder die anderen Orte desselben Titels (`naehe`, höchstens `NAEHE_KM` Kilometer
+    entfernt) lassen genau einen übrig. Kurzform und Ortschaft gelten nur dann, wenn sie so eindeutig sind (und, wo es andere Orte
+    im Titel gibt, bei ihnen liegen)."""
 
     def __init__(self, geo: dict) -> None:
         self.geo = geo
         self.ziffer = geo["land_nach_ziffer"]
         self.mitte = {l["name"]: l["mitte"] for l in geo["laender"]}
+        self.frueher = geo.get("frueher", {})
+        self.ortschaften = geo.get("ortschaften", {})
+        self.gefragt: set[str] = set()  # alle Namen, nach denen gesucht wurde (`--ortsnamen`)
 
-    def suchen(self, ort: str, land: str | None = None) -> tuple[dict | None, str]:
-        """Ergebnis: ({gemeinde, land, x, y} oder None, Grund). `land` schränkt die Suche auf ein Bundesland ein."""
+    def _gemeinden(self, name: str, land: str | None) -> list[dict]:
+        aus = []
+        for n in namensvarianten(name):
+            aus += [{"name": n, "gemeinde": n, "land": self.ziffer[t[0][0]], "x": t[1], "y": t[2]}
+                    for t in self.geo["gemeinden"].get(n, [])]
+        return [k for k in aus if land is None or k["land"] == land]
+
+    def _kurzformen(self, name: str, land: str | None) -> list[dict]:
+        aus = []
+        for n in namensvarianten(name):
+            for g in self.geo["gemeinden"]:
+                if g.startswith(n + " ") or g == "Bad " + n:
+                    aus += self._gemeinden(g, land)
+        return list({(k["gemeinde"], k["x"]): k for k in aus}.values())
+
+    def _historisch(self, quelle: dict, name: str, land: str | None, art: str) -> list[dict]:
+        aus = []
+        for n in namensvarianten(name):
+            for e in quelle.get(n, []):
+                if land is None or self.ziffer[e["gkz"][0]] == land:
+                    aus.append({"name": e["name"], "gemeinde": e["gem"], "land": self.ziffer[e["gkz"][0]], "x": e["x"], "y": e["y"],
+                                "kz": e["kz"], "gkz": e["gkz"], "stand": e.get("stand"), "art": art})
+        return aus
+
+    @staticmethod
+    def _nah(k: dict, naehe: list[tuple[float, float]]) -> bool:
+        return any(((k["x"] - x) ** 2 + (k["y"] - y) ** 2) ** 0.5 <= NAEHE_KM for x, y in naehe)
+
+    def suchen(self, ort: str, land: str | None = None, naehe: list[tuple[float, float]] | None = None,
+               stufen: tuple[str, ...] = STUFEN_ALLE) -> tuple[dict | None, str]:
+        """Ergebnis: ({name, gemeinde, land, x, y, art, hinweis, seite} oder None, Grund). `land` schränkt die Suche auf ein Bundesland
+        ein, `naehe` (Punkte der anderen, schon zugeordneten Orte desselben Titels) hilft bei mehreren Treffern und prüft Kurzform
+        und Ortschaft; `stufen` begrenzt die Stufen (siehe die Klasse)."""
+        self.gefragt.add(ort)
         if ort == "Wien" and land in (None, "Wien"):
             x, y = self.mitte["Wien"]
-            return {"gemeinde": "Wien", "land": "Wien", "x": x, "y": y}, ""
-        name = ORT_GEMEINDE.get(ort, ort)
-        kandidaten = []
-        varianten = [name, name.replace("Sankt ", "St. "), name.replace("St. ", "Sankt "), name.replace("-", " "),
-                     name.replace(" ", "-")]
-        for n in dict.fromkeys(varianten):
-            kandidaten += [(n, *t) for t in self.geo["gemeinden"].get(n, [])]
-        if land is not None:
-            kandidaten = [k for k in kandidaten if self.ziffer[k[1][0]] == land]
-        if not kandidaten:
-            return None, "keine Gemeinde dieses Namens" + (f" in {land}" if land else "")
-        if len(kandidaten) > 1:
-            return None, "mehrere Gemeinden dieses Namens: " + ", ".join(f"{k[0]} ({self.ziffer[k[1][0]]})" for k in kandidaten)
-        n, gkz, x, y = kandidaten[0]
-        return {"gemeinde": n, "land": self.ziffer[gkz[0]], "x": x, "y": y}, ""
+            return {"gemeinde": "Wien", "land": "Wien", "x": x, "y": y, "art": "gemeinde", "hinweis": None}, ""
+        schwach = ("kurzform", "ortschaft")
+        for stufe_ in stufen:
+            if stufe_ == "gemeinde":
+                kand = self._gemeinden(ORT_GEMEINDE.get(ort, ort), land)
+            elif stufe_ == "schreibung":
+                ab = TITEL_ABWEICHUNG.get(ort)
+                kand = self._gemeinden(ab[0], land) if ab else []
+            elif stufe_ == "frueher":
+                kand = self._historisch(self.frueher, ort, land, "frueher")
+            elif stufe_ == "kurzform":
+                kand = self._kurzformen(ort, land)
+            else:
+                kand = self._historisch(self.ortschaften, ort, land, "ortschaft")
+            if naehe and (len(kand) > 1 or stufe_ in schwach):
+                kand = [k for k in kand if self._nah(k, naehe)]
+            if not kand:
+                continue
+            if len({(k["gemeinde"], k["x"], k["y"]) for k in kand}) > 1:
+                namen = ", ".join(f"{k['gemeinde']} ({k['land']})" for k in kand)
+                bez = {"gemeinde": "Gemeinden dieses Namens", "schreibung": "Gemeinden", "frueher": "frühere Gemeinden dieses Namens",
+                       "kurzform": "Gemeinden, deren Name so beginnt", "ortschaft": "Ortschaften dieses Namens"}[stufe_]
+                return None, f"mehrere {bez}: {namen}"
+            k = kand[0]
+            if stufe_ == "gemeinde":
+                return {"gemeinde": k["gemeinde"], "land": k["land"], "x": k["x"], "y": k["y"], "art": "gemeinde", "hinweis": None}, ""
+            return self._treffer(stufe_, ort, k), ""
+        return None, "keine Gemeinde, frühere Gemeinde oder Ortschaft dieses Namens" + (f" in {land}" if land else "")
+
+    def _treffer(self, stufe_: str, ort: str, k: dict) -> dict:
+        r = {"gemeinde": k["gemeinde"], "land": k["land"], "x": k["x"], "y": k["y"], "art": stufe_}
+        if stufe_ == "schreibung":
+            gemeint, was, beleg = TITEL_ABWEICHUNG[ort]
+            r["hinweis"] = f"Der Titel schreibt „{ort}“, gemeint ist die Gemeinde „{gemeint}“ ({was}). {beleg}"
+            r["seite"] = ABWEICHUNG_SEITE.get(ort)
+        elif stufe_ == "frueher":
+            if k["kz"] == k["gkz"]:
+                r["art"] = "umbenannt"
+                r["hinweis"] = (f"„{k['name']}“ war im Stand von 1. 1. {k['stand']} der Name der heutigen Gemeinde {k['gemeinde']} "
+                                "(gleiche Gemeindekennziffer); der Punkt ist ihr Schwerpunkt damals.")
+            else:
+                r["hinweis"] = (f"„{k['name']}“ war am 1. 1. {k['stand']} noch eine eigene Gemeinde (Kennziffer {k['kz']}) und ist heute Teil "
+                                f"der Gemeinde {k['gemeinde']}; der Punkt ist der Schwerpunkt der früheren Gemeinde.")
+        elif stufe_ == "kurzform":
+            r["hinweis"] = (f"Der Titel nennt nur „{ort}“; gemeint ist " + ("vermutlich " if BEZIRK_BELEG.get(ort) == "" else "")
+                            + f"die Gemeinde {k['gemeinde']}. " + self._beleg(ort, "Gemeinde mit diesem Namensanfang"))
+        else:
+            r["hinweis"] = (f"„{k['name']}“ ist eine Ortschaft, keine Gemeinde; sie liegt in der Gemeinde {k['gemeinde']} "
+                            "(Punkt: Ortschaft). " + self._beleg(ort, "Ortschaft dieses Namens"))
+        return r
+
+    @staticmethod
+    def _beleg(ort: str, was: str) -> str:
+        """Satz zum Beleg einer Kurzform- oder Ortschafts-Zuordnung: der Bezirk, den die Kundmachung nennt (`BEZIRK_BELEG`), sonst
+        ausdrücklich nur die Eindeutigkeit des Namens."""
+        bezirk = BEZIRK_BELEG.get(ort)
+        if bezirk:
+            return f"Die Kundmachung nennt den Bezirk {bezirk}; die Gemeinde liegt dort."
+        ort_text = f"die einzige {was} im Land bzw. in der Nähe der anderen Orte des Titels"
+        if bezirk == "":
+            return f"Die Kundmachung nennt keinen Bezirk; belegt ist nur, dass es {ort_text} ist."
+        return f"Es ist {ort_text}."
 
     def ergaenzen(self, praefix: str) -> str | None:
         """Der volle Name zu einem abgeschnittenen Ort („Wien-Simm“ → „Wien-Simmering“), wenn genau eine Gemeinde (oder ein
@@ -458,7 +601,7 @@ def stufen_grenzen(hoechst: int) -> list[str]:
 def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
     """Bundesländer (Zahl der Einträge, die einen Ort im Land nennen) und Orte (Zahl der Einträge je Ort) mit den Zeilen."""
     je_land: dict[str, list[int]] = {}
-    je_ort: dict[tuple[str, str], dict] = {}
+    je_ort: dict[tuple[str, str, bool], dict] = {}
     wien = next(l["mitte"] for l in geo["laender"] if l["name"] == "Wien")
     for i, z in enumerate(zeilen):
         for o in z["orte"]:
@@ -468,8 +611,14 @@ def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
             if i not in je_land[o["land"]]:
                 je_land[o["land"]].append(i)
             # Wien als ein Punkt (die Bezirke lägen auf der Karte übereinander); die Bezirke stehen in der Tabelle
-            name, x, y = (("Wien", *wien) if o["land"] == "Wien" else (o["gemeinde"], o["x"], o["y"]))
-            p = je_ort.setdefault((o["land"], name), {"name": name, "land": o["land"], "x": x, "y": y, "zeilen": []})
+            if o["land"] == "Wien":
+                name, x, y, ort = "Wien", *wien, False
+            elif o["art"] in ("frueher", "ortschaft"):  # ein Ort, der keine heutige Gemeinde ist: eigener, hohler Punkt
+                name, x, y, ort = o["name"], o["x"], o["y"], True
+            else:
+                name, x, y, ort = o["gemeinde"], o["x"], o["y"], False
+            p = je_ort.setdefault((o["land"], name, ort), {"name": name, "land": o["land"], "x": x, "y": y, "ort": ort,
+                                                           "gemeinde": o["gemeinde"], "zeilen": []})
             if i not in p["zeilen"]:
                 p["zeilen"].append(i)
     hoechst = max((len(v) for v in je_land.values()), default=0)
@@ -480,6 +629,12 @@ def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
     return {"breite": geo["breite"], "hoehe": geo["hoehe"], "laender": laender,
             "orte": [{**p, "n": len(p["zeilen"])} for p in orte], "stufen": stufen_grenzen(hoechst),
             "quelle": geo["quelle"], "lizenz": geo["lizenz"], "lizenz_url": geo["lizenz_url"], "meta_url": geo["meta_url"]}
+
+
+def ort_eintrag(name: str | None, gefunden: dict | None) -> dict:
+    """Ein Ort in einer Zeile: Name im Titel, Gemeinde, Land, Punkt, Art der Zuordnung, Hinweis und ggf. Seite zur Abweichung im RIS (alles None, wenn nicht zugeordnet)."""
+    leer = {"gemeinde": None, "land": None, "x": None, "y": None, "art": None, "hinweis": None, "seite": None}
+    return {"name": name, **{k: (gefunden or leer).get(k) for k in leer}}
 
 
 def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], umfang: dict[tuple[str, str], dict],
@@ -498,17 +653,22 @@ def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], 
             if not namen:
                 nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None, "grund": "nennt keine Gemeinde im Titel" if strassen
                                          else "nennt keinen Ort (Verfahren oder Sprengel)"})
+            ergebnis: list[tuple[str, dict | None, str]] = []  # je Name: (Name, Treffer, Grund)
             for k, name in enumerate(namen):
                 if gekuerzt and k == len(namen) - 1:
                     voll = orte.ergaenzen(name) if orte else None
                     if voll is None:
-                        gefunden, grund = None, "Titel im Datensatz nach 100 Zeichen abgeschnitten, Ort unvollständig"
-                    else:  # eindeutig ergänzt; der Titel bleibt gekürzt, der Ort steht mit vollem Namen in der Tabelle
-                        name = voll
-                        gefunden, grund = orte.suchen(name)
-                else:
-                    gefunden, grund = orte.suchen(name) if orte else (None, "keine Geodaten")
-                z["orte"].append({"name": name, **(gefunden or {"gemeinde": None, "land": None, "x": None, "y": None})})
+                        ergebnis.append((name, None, "Titel im Datensatz nach 100 Zeichen abgeschnitten, Ort unvollständig"))
+                        continue
+                    name = voll  # eindeutig ergänzt; der Titel bleibt gekürzt, der Ort steht mit vollem Namen in der Tabelle
+                ergebnis.append((name, *(orte.suchen(name, stufen=STUFEN_STARK) if orte else (None, "keine Geodaten"))))
+            if orte:  # zweiter Durchgang: Kurzformen und Ortschaften nur bei den schon zugeordneten Orten desselben Titels
+                naehe = [(t["x"], t["y"]) for _, t, _ in ergebnis if t]
+                for i, (name, t, grund) in enumerate(ergebnis):
+                    if t is None and not grund.startswith("Titel im Datensatz"):
+                        ergebnis[i] = (name, *orte.suchen(name, naehe=naehe or None))
+            for name, gefunden, grund in ergebnis:
+                z["orte"].append(ort_eintrag(name, gefunden))
                 if gefunden is None:
                     nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
         elif g["karte"] == "gemeinden":
@@ -517,7 +677,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], 
             gefunden, grund = (orte.suchen(name, g.get("ort_land")) if orte and name else (None, "kein Ort im Titel"))
             if z["gekuerzt"]:
                 gefunden, grund = None, "Titel im Datensatz nach 100 Zeichen abgeschnitten"
-            z["orte"].append({"name": name, **(gefunden or {"gemeinde": None, "land": None, "x": None, "y": None})})
+            z["orte"].append(ort_eintrag(name, gefunden))
             if gefunden is None:
                 nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
         zeilen.append(z)
@@ -557,8 +717,9 @@ def _stand(root: Path) -> dict:
     return stand_daten.laden(root)
 
 
-def alle_daten(root: Path = ROOT) -> list[dict]:
-    """Je Gruppe die Daten ihrer Seite (Schema: `gruppen` in web/src/content.config.ts)."""
+def alle_daten(root: Path = ROOT, orte: Orte | None = None) -> list[dict]:
+    """Je Gruppe die Daten ihrer Seite (Schema: `gruppen` in web/src/content.config.ts). `orte` ersetzt die Geodaten
+    (`site/gruppen-geo.json`), etwa um die gesuchten Namen einzusammeln."""
     gruppen = laden(root)
     umfang_datei = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))
     umfang_liste = umfang_datei["gesetze"]
@@ -567,7 +728,8 @@ def alle_daten(root: Path = ROOT) -> list[dict]:
     modell = im_modell(stand)
     umfang = {(e["kreis"], e["gesetzesnummer"]): e for e in umfang_liste}
     geo_datei = root / "site" / "gruppen-geo.json"
-    orte = Orte(json.loads(geo_datei.read_text(encoding="utf-8"))) if geo_datei.exists() else None
+    if orte is None and geo_datei.exists():
+        orte = Orte(json.loads(geo_datei.read_text(encoding="utf-8")))
     voll = volle_titel(root)
     aus = []
     for g in gruppen:
@@ -607,7 +769,14 @@ def daten_schreiben(ziel: Path, root: Path = ROOT) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--daten", type=Path, default=None, help="schreibt DIR/gruppen/<id>.json")
+    ap.add_argument("--ortsnamen", action="store_true",
+                    help="nur die Ortsnamen aus den Titeln ausgeben, einer je Zeile (Eingabe für tools/gruppen_geo.py --namen)")
     a = ap.parse_args()
+    if a.ortsnamen:
+        orte = Orte({**json.loads((ROOT / "site" / "gruppen-geo.json").read_text(encoding="utf-8")), "frueher": {}, "ortschaften": {}})
+        alle_daten(orte=orte)
+        print("\n".join(sorted(orte.gefragt)))
+        return 0
     try:
         daten = daten_schreiben(a.daten) if a.daten else alle_daten()
     except ValueError as exc:

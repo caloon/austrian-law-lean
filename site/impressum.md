@@ -37,6 +37,10 @@ ausführliche [Haftungsausschluss](index.html#haftungsausschluss) steht auf der 
   [LICENSE](https://github.com/haraldschilly/austrian-law-lean/blob/main/LICENSE) im Repository.
 - **Gesetzestexte und Rechtsprechung:** [Rechtsinformationssystem des Bundes (RIS)](https://www.ris.bka.gv.at), Lizenz
   CC BY 4.0. Die Daten des RIS sind nicht die authentische Fassung.
+- **Karten der Gesetzesgruppen:** Geodaten (Bundesländer, Gemeinden, Ortschaften, frühere Gemeinden; vereinfacht) von
+  [Statistik Austria](https://data.statistik.gv.at), Lizenz
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), „Datenquelle: Statistik Austria – data.statistik.gv.at“.
+  Die Seiten laden davon nichts nach; die Punkte stehen als Zahlen im Quelltext.
 - **Logo:** ⊢ ist in der Logik das Zeichen für „beweisbar“, § steht für das Gesetz. Entworfen mit einem Bildmodell, als
   Vektorgrafik nachgezeichnet.
 - **Schriften:** Source Sans 3 und Source Serif 4 von Adobe sowie ein Auszug aus JuliaMono von cormullion, alle unter der
