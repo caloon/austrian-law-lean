@@ -1,0 +1,113 @@
+{
+  "gesetzesnummer": "10005030",
+  "indizes": [
+    "31/05 Förderungen, Zuschüsse, Fonds"
+  ],
+  "normen": [
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40154613",
+      "hash": "sha256:29a8caed2f89189eca7b03dbd113b07a68d64a24ffc5620fe7a6250d5a0b9379",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Verteilung.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263050",
+      "hash": "sha256:d05ff64772c530f1536ddb06e929ea34dc1816ccf6db37b1309851383b0bf5e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Einsatzkraefte.lean",
+        "AustrianLawLean/KatFG/Landesmittel.lean",
+        "AustrianLawLean/KatFG/Verteilung.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40216918",
+      "hash": "sha256:45fbc8ecf144e6cff20f41d8a280019a8b19e160a0ddaa8e0a787716a5b3e4aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Verteilung.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263051",
+      "hash": "sha256:6d0f6eb6eb29f5935faa7e5cac7d78724e8075e8374afdb551acc367dee217b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40094194",
+      "hash": "sha256:02a5880692144f0434db5807f4318bc204079a2fac7705558e02fc39f814db6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40245806",
+      "hash": "sha256:08a1b798ce47a4401de9441fd1e2e9fc9492de28ff80a337f43e8125ed036372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263052",
+      "hash": "sha256:6c4647bd3af3ef4f536d4b70da1f37ebefd099a1f592a3fa9523950a99adc791",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KatFG/Einsatzkraefte.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "KatFG 1996 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KatFG/Einsatzkraefte.lean",
+        "AustrianLawLean/KatFG/Landesmittel.lean",
+        "AustrianLawLean/KatFG/Verteilung.lean"
+      ]
+    }
+  ]
+}

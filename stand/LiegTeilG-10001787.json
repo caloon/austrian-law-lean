@@ -1,0 +1,160 @@
+{
+  "gesetzesnummer": "10001787",
+  "indizes": [
+    "20/11 Grundbuch"
+  ],
+  "normen": [
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40138412",
+      "hash": "sha256:405704a56c018badeea5c53490ca65052cfb457497e5404c113b4f58bac1bf30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40138413",
+      "hash": "sha256:02e5a1cc016387263efee0a7ded13e18e58d31e44e9ffe01f38b82f76266658a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12023811",
+      "hash": "sha256:5daa7928d810996a92286e7f37b2b33d041bd73c222959221b7f2016310ee3fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40046946",
+      "hash": "sha256:5ea964d63787759ab1f86e401c9366001fcb8819950904ad75e059172f26d046",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12023813",
+      "hash": "sha256:c240a94ec52d28350da2eb637c49c67eff0a7e7c3524ee5bc8e728c91e135db0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12023815",
+      "hash": "sha256:e969d852c47482f608b8bab3ac94d3b04326f5571112b9620c8dc9b6540b20cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40155669",
+      "hash": "sha256:a865795b0f134b74160e902097c3f3b00c4a937980b8b13c5496092b47eb23b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean",
+        "AustrianLawLean/Faelle/Grundstuecksabtrennung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 Satz 2 und 3, Abs 3 bis 5 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40099958",
+      "hash": "sha256:c8044b2907a3dd54d93de89b5cd7f7fafaad49af2e30e9f57c9906caf5515fbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 5 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40138415",
+      "hash": "sha256:f7672e205b307da9104162aa8b12e8cf38264903146faaf6e9026fbe4a962fbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 bis 3, Abs 2 Satz 2 und 3 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LiegTeilG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LiegTeilG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LiegTeilG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    }
+  ]
+}
