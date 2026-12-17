@@ -5,6 +5,9 @@ import { getCollection } from 'astro:content';
 import Seite from '../../../layouts/Seite.astro';
 import Balken from '../../../components/Balken.astro';
 import Module from '../../../components/Module.astro';
+import StatusPunkt from '../../../components/StatusPunkt.astro';
+import StatusLegende from '../../../components/StatusLegende.astro';
+import Hinweis from '../../../components/Hinweis.astro';
 import { anker, prozent, zahl } from '../../../lib/zahlen';
 import { ziel } from '../../../lib/ziel';
 
@@ -21,9 +24,10 @@ const { g, einheit } = Astro.props;
 <p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a> · <a href={ziel(g.pfad)}>← {g.kurz}</a></p>
 <h1 id={anker(einheit.titel)}>{einheit.titel}</h1>
 <p class="gz"><Balken x={einheit.x} n={einheit.n} /> {zahl(einheit.x)} von {zahl(einheit.n)} Paragraphen erfasst ({prozent(einheit.x, einheit.n)}). Fassung vom {g.fassung}; <a href={ziel(g.pfad)}>Gliederung und Anteile</a>.</p>
+<StatusLegende />
 <div class="table-wrap"><table class="gesetze sortierbar"><thead><tr><th data-filter="text">§ / Art.</th><th data-filter="text">Überschrift</th><th data-filter="wahl">Status</th><th data-filter="text">Lean-Module</th></tr></thead><tbody>{einheit.reihen.map((r) =>
   r.art === 'gruppe'
     ? <tr id={r.id} class="gruppe" data-tiefe={r.tiefe}><th colspan="4">{r.name} <span class="zahl">({zahl(r.x)} von {zahl(r.n)})</span></th></tr>
-    : <tr><td><a class="ris" href={r.ris}>{r.nr}</a></td><td>{r.ueberschrift}</td>{r.erfasst ? <td class="ja">erfasst</td> : <td class="nein">nicht erfasst</td>}<td>{r.module && <Module module={r.module} />}</td></tr>
+    : <tr id={r.id ?? undefined}><td><a class="ris" href={r.ris}>{r.nr}</a></td><td>{r.ueberschrift}<Hinweis h={r.hinweis} /></td><StatusPunkt status={r.status} /><td>{r.module && <Module module={r.module} />}</td></tr>
 )}</tbody></table></div>
 </Seite>

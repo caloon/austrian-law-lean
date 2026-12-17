@@ -306,7 +306,7 @@ prüfbar und aussagekräftig** ist:
    python3 verify/test_kernlogik.py   # Ratchets Bool-/Option-Voreinstellungen (läuft auch in verify/check_sources.sh)
    python3 verify/test_hoeflich.py
    python3 verify/test_cellar.py   # tools/cellar.py offline (Normalisierung, Artikelschnitt, 406-Fallback, Cache, Sprach- und CELEX-Prüfung); läuft auch in verify/check_sources.sh
-   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
+   python3 verify/test_gesetze.py   # Seiten „Gesetze“ (Gliederung aus site/gesetze/*.json, Zahlen gegen stand/, Punkte der Spalte „Status“ gegen die Tags `@key`/`@nicht-modelliert`, Links der Zelle „Lean-Module“, Seitengröße); läuft auch in verify/check_sources.sh. Ein weiteres Gesetz: Eintrag in site/gesetze/liste.json, dann einmal `python3 tools/gesetze_gliederung.py abholen --gesetz <Kürzel>` (rund 1 Abfrage je Paragraph, nie im Gate)
    verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    python3 verify/pruefungen_formular_gate.py   # `formularText` jeder Prüfungsseite (3a, #903) wird aus dem Lean-Wert erzeugt, `ALT_BESTAND` (Altfälle) ist leer und darf nicht wachsen; `… WURZEL` prüft einen anderen Baum nur lesend; läuft auch in verify/check_sources.sh
    python3 verify/test_pruefungen_formular.py   # Tests des Gates (Umgehungen, Altbestand, Datei fehlt); läuft auch in verify/check_sources.sh

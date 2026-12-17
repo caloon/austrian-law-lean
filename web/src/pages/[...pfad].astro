@@ -6,7 +6,6 @@ import { getCollection } from 'astro:content';
 import Seite from '../layouts/Seite.astro';
 import Tabelle from '../components/Tabelle.astro';
 import Karten from '../components/Karten.astro';
-import GesetzeKarten from '../components/GesetzeKarten.astro';
 import GesetzeUebersicht from '../components/GesetzeUebersicht.astro';
 import SteuernKennzahl from '../components/SteuernKennzahl.astro';
 import Umfangskarte from '../components/Umfangskarte.astro';
@@ -26,7 +25,6 @@ const { seite } = Astro.props;
   ? seite.teile.map((t) => ('html' in t ? <Fragment set:html={t.html} />
     : 'tabelle' in t ? <Tabelle {...t.tabelle} />
     : 'karten' in t ? <Karten {...t.karten} />
-    : 'gesetzeKarten' in t ? <GesetzeKarten {...t.gesetzeKarten} />
     : 'gesetzeUebersicht' in t ? <GesetzeUebersicht {...t.gesetzeUebersicht} />
     : 'umfangKarte' in t ? <Umfangskarte {...t.umfangKarte} />
     : <SteuernKennzahl {...t.steuernKennzahl} />))

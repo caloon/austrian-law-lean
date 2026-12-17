@@ -130,7 +130,7 @@ class Zaehlung(unittest.TestCase):
 
     def test_liste_aller_gesetze(self) -> None:
         import gesetze_seite as gs
-        _, _, seiten, zahlen = gs.baue(ROOT)
+        _, seiten, zahlen = gs.baue(ROOT)
         _, weg = gg.uebersicht()
         self.assertFalse({(z["kreis"], z["nr"]) for z in zahlen["alle"]} & weg, "gruppierte Einträge nicht einzeln")
         self.assertEqual([g["id"] for g in zahlen["alle_daten"]["gruppen"]], [g["id"] for g in gg.laden()])

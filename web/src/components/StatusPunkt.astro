@@ -1,0 +1,10 @@
+---
+// Zelle „Status“ auf den Seiten der Paragraphen (`punkt_html` in tools/gesetze_seite.py): den Punkt zeichnet style.css aus der Klasse;
+// der versteckte Text ist die Textalternative (Screenreader, Suche, Sortieren und Filtern in web/src/scripts/tabelle.ts); die Legende
+// über der Tabelle erklärt die Zustände. „Nicht erfasst“: kein Punkt, nur der versteckte Text.
+interface Props { status: 'formal' | 'erfasst' | 'unklar' | 'ohne-text' | 'nein' }
+const { status } = Astro.props;
+const kurz = { formal: 'formalisiert', erfasst: 'erfasst, nicht formalisiert', unklar: 'unklar', 'ohne-text': 'unklar', nein: 'nicht erfasst' }[status];
+---
+{status === 'nein' ? <td class="st"><span class="sr">{kurz}</span></td>
+  : <td class={`st ${status === 'ohne-text' ? 'unklar' : status}`}><span class="sr">{kurz}</span></td>}

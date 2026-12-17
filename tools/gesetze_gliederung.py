@@ -17,7 +17,7 @@ ZustG, KSchG zusammen rund 2 100), also einmal und mit Zwischenspeicher.
 `pruefen` ist die Offline-Prüfung dieser Dateien (Aufbau, eindeutige Dokumentnummern, Zahl gleich dem Kopf, Zahl
 gleich `site/umfang.json`); sie läuft im Gate über `verify/test_gesetze.py`.
 
-Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel, hervorgehoben), danach
+Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel), danach
 `python3 tools/gesetze_gliederung.py abholen --gesetz <kurz>`; Seiten und Tabelle entstehen beim Bau (`tools/gesetze_seite.py`).
 Nur Bundesrecht.
 
