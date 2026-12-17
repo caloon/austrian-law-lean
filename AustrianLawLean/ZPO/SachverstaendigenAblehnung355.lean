@@ -300,7 +300,7 @@ theorem verfahren_356_beispiele :
 theorem entscheider_ist_adressat (a : Auswahlbefugter) (n b : Bool) :
     entscheiderUeberAblehnung a n b = ablehnungAnzubringenBeiNachtraeglicher a n b := rfl
 
-/-- Ohne Überlassung der Auswahl und ohne Beendigung durch einen Richter entscheidet immer das erkennende Gericht. -/
+/-- Hat das Prozessgericht die Auswahl selbst getroffen (`Auswahlbefugter.prozessgericht`), entscheidet über die Ablehnung stets das erkennende Gericht, gleich ob die Ablehnung nachträglich erfolgt (Parameter `n`) und ob die Beweisaufnahme eines Richters beendet ist (Parameter `b`). -/
 theorem prozessgericht_entscheidet_selbst (n b : Bool) :
     entscheiderUeberAblehnung .prozessgericht n b = .erkennendesGericht := by
   cases n <;> cases b <;> rfl

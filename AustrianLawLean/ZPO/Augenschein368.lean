@@ -1,6 +1,8 @@
 import AustrianLawLean.ZPO.Gutachtenserstattung357
 import AustrianLawLean.ZPO.ZeugenLadung327
 import AustrianLawLean.ZPO.Urkundenbeweis292
+import AustrianLawLean.ZPO.UrkundenVorlage299
+import AustrianLawLean.ZPO.UrkundenVorlageVerweigerung305
 
 /-!
 # Beweis durch Augenschein (§§ 368 bis 370 ZPO)
@@ -38,7 +40,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 368 (9 Tr
 * § 368, OGH **RS0110198** (`ECLI:AT:OGH0002:1998:RS0110198`, 2Ob2382/96z; 1998-03-19): »Art XLIII EGZPO ist analog auch auf gemeinschaftliche Augenscheinsgegenstände anzuwenden.« Einordnung: Art XLIII EGZPO gilt analog auch für gemeinschaftliche Augenscheinsgegenstände (Vorlagepflicht gemeinschaftlicher Gegenstände); Vorlagepflicht, nicht modelliert.
 * § 368, OGH **RS0040561** (`ECLI:AT:OGH0002:1994:RS0040561`, 1Ob618/94 (1Ob619/94); 1994-10-25): »Selbst dann, wenn der Augenschein ausnahmsweise von einem beauftragten oder ersuchten Richter durchgeführt wird, sind die Parteien zur Beweisaufnahme zu laden; sie sind in jedem Fall berechtigt, den Richter bzw den von diesem beigezogenen Sachverständigen auf konkrete Umstände hinzuweisen und eine bestimmte Vorgangsweise anzuregen.« Einordnung: Die Parteien sind auch dann zur Beweisaufnahme zu laden, wenn der Augenschein von einem beauftragten oder ersuchten Richter durchgeführt wird; sie dürfen auf konkrete Umstände hinweisen und eine Vorgangsweise anregen; modelliert in `parteienZuLaden` (das Anregungsrecht selbst nicht).
 * § 368, OGH **RS0040569** (`ECLI:AT:OGH0002:1973:RS0040569`, 4Ob514/73; 1Ob618/94 (1Ob619/94); 1994-10-25): »Die Überprüfung eines Augenscheinsbeweises - den das Erstgericht nur unzulänglich durchgeführt haben soll - kann nicht durch Zeugeneinvernahme darüber, welche Wahrnehmungen der Zeuge am Augenscheinsgegenstand gemacht habe, erfolgen. Dies wäre ein Verstoß gegen die Unmittelbarkeit der Beweisaufnahme. In Frage kommt nur die Wiederholung des Augenscheinsbeweises, allenfalls unter Beiziehung eines Sachverständigen, durch das Berufungsgericht selbst.« Einordnung: Die Überprüfung eines nur unzulänglich durchgeführten Augenscheinsbeweises kann nicht durch Zeugeneinvernahme erfolgen (Verstoß gegen die Unmittelbarkeit); nur die Wiederholung des Augenscheins kommt in Frage; modelliert in `ueberpruefungDurchZeugen`.
-* § 368, OGH **RS0036260** (`ECLI:AT:OGH0002:1937:RS0036260`, 1Ob1049/37; 2Ob617/38; 1938-10-18): »Die Kosten der Zureise des klagenden Kindes und der Kindesmutter zur Vornahme der Blutprobe sind, wenn die Parteien das Armenrecht genießen, vorläufig aus dem Staatsschatze zu leisten. Der armen Partei kann der vorschußweise Erlag dieser Kosten nach § 368 Abs 3 ZPO nicht aufgetreten werden (entgegengesetzt: RZ 1936,120).« Einordnung: Der armen Partei (Armenrecht) kann der vorschussweise Erlag der Reisekosten zur Blutprobe nach § 368 Abs 3 nicht aufgetragen werden (die Kosten sind vorläufig aus dem Staatsschatz zu leisten); modelliert in `vorschussAnordenbar` (Annahme: Armenrecht entspricht der Verfahrenshilfe).
+* § 368, OGH **RS0036260** (`ECLI:AT:OGH0002:1937:RS0036260`, 1Ob1049/37; 2Ob617/38; 1938-10-18): »Die Kosten der Zureise des klagenden Kindes und der Kindesmutter zur Vornahme der Blutprobe sind, wenn die Parteien das Armenrecht genießen, vorläufig aus dem Staatsschatze zu leisten. Der armen Partei kann der vorschußweise Erlag dieser Kosten nach § 368 Abs 3 ZPO nicht aufgetreten werden (entgegengesetzt: RZ 1936,120).« Einordnung: Der armen Partei (Armenrecht) kann der vorschussweise Erlag der Reisekosten zur Blutprobe nach § 368 Abs 3 nicht aufgetragen werden (die Kosten sind vorläufig aus dem Staatsschatz zu leisten); modelliert in `vorschussAnordenbar` (Übertragung auf die Verfahrenshilfe als Eingabe, nicht als Annahme).
 * § 369, OLG Wien **RW0000912** (`ECLI:AT:OLG0009:2018:RW0000912`, 129R63/18k; 2018-07-16): »§82 ZPO ist analog auf Augenscheinsgegenstände anzuwenden, auf welche eine Prozesspartei in einem Schriftsatz Bezug genommen hat, wenn sich die Augenscheinsgegenstände (wie hier: Lichtbilder) zur Vorlage bei Gericht eignen.« Einordnung: § 82 ZPO gilt analog für Augenscheinsgegenstände, auf die in einem Schriftsatz Bezug genommen wird, wenn sie sich zur Vorlage eignen (hier Lichtbilder); Schriftsatzbeilagen, nicht modelliert.
 * § 369, OGH **RS0040503** (`ECLI:AT:OGH0002:1952:RS0040503`, 3Ob743/51; 1952-01-09): »Für das Begehren auf Gestattung des Augenscheines in einem zwischen dem Kläger und einem Dritten anhängigen Prozeß ist der Rechtsweg zulässig.« Einordnung: Für das Begehren auf Gestattung des Augenscheins in einem Prozess zwischen dem Kläger und einem Dritten ist der Rechtsweg zulässig; deckt den Fall des Besitzes eines Dritten, den § 369 nicht regelt (`urkundenbestimmungenAnwendbar`: `nichtGeregelt`); die Klage selbst nicht modelliert.
 * § 370, OGH **RS0040596** (`ECLI:AT:OGH0002:1964:RS0040596`, 7Ob277/64; 1964-10-23): »"Bei" der Vornahme des Augenscheins kann nur ein solcher Beschluß gefaßt sein, der frühestens dem dem Beginn dieser Amtshandlung erlassen wird.« Einordnung: „Bei“ der Vornahme des Augenscheins kann nur ein Beschluss gefasst sein, der frühestens mit dem Beginn dieser Amtshandlung erlassen wird; modelliert in `abgesondertesRechtsmittel370`.
@@ -52,30 +54,31 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung in diesem Abschnitt.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **„Diese Beschlüsse“ (§ 368 Abs 2 Satz 3):** Der Text nennt nicht, welche Beschlüsse gemeint sind; das Modell nimmt die Beschlüsse nach Satz 1 (Vornahme durch den beauftragten oder ersuchten Richter) und nach Satz 2 (Überlassung der Entscheidung über Zuziehung und Ernennung) an (`rechtsmittelGegenBeschluss`).
-* **Verfahrenshilfe (§ 368 Abs 3):** Der Text nennt die Verfahrenshilfe nicht; der Rechtssatz RS0036260 (zum früheren Armenrecht, Gegenansicht RZ 1936/120) schließt den Vorschuss bei der armen Partei aus; das Modell nimmt ihn für die heutige Verfahrenshilfe an (`vorschussAnordenbar`).
+* **Verfahrenshilfe (§ 368 Abs 3):** Der Text und der in Bezug genommene § 332 Abs 2 nennen die Verfahrenshilfe nicht; der Rechtssatz RS0036260 (zum früheren Armenrecht, Gegenansicht RZ 1936/120) schließt den Vorschuss bei der armen Partei aus. Das Modell entscheidet die Lesart nicht: Ob der Rechtssatz auf die heutige Verfahrenshilfe übertragbar ist, geht als Eingabe ein (`vorschussAnordenbar`, Parameter ‚vorschussAusgeschlossenBeiVerfahrenshilfe‘, ohne Voreinstellung); `ja` schließt den Vorschuss aus, `nein` lässt die Befugnis, `offen` bleibt offen (Beispiele beider Lesarten in `vorschuss_368_beispiele`).
 * **Verweis auf § 332 Abs 2 (§ 368 Abs 3):** Der Text sagt „§ 332 Absatz 2“ ohne „sinngemäß“; das Modell übernimmt Folge und Anfechtung der Zielnorm unverändert (`folgeNichtRechtzeitigerErlagAugenschein`, `vorschussbeschlussAnfechtbarAugenschein`, Satz `vorschuss_wie_beim_zeugen`).
 * **Satzteilung (§ 368 Abs 3 und § 369):** Der RIS-Text zerlegt § 368 Abs 3 Satz 1 und 2 sowie § 369 Satz 1 und 2 an der Abkürzung „§.“; die Teile sind derselben Definition zugeordnet.
 * **Besitz eines Dritten (§ 369):** § 369 nennt nur Besitz der Gegenpartei und Verwahrung durch Behörde oder Notar; für den Besitz eines Dritten regelt er nichts (‚nicht geregelt‘: `urkundenbestimmungenAnwendbar`).
+* **Verweisung (§ 369):** Die Verweisung auf die §§ 301 und 303 bis 307 übernimmt die Voraussetzungen der Zielnormen und ist modelliert, nicht nur zitiert: Auftrag der Vorlage (§ 303 Abs 1) oder Ersuchen an die Behörde (§ 301) in `vorlageNachVerweis`, Verweigerungsgründe (§ 305) in `vorlageVerweigerbarBeiAugenschein`, Würdigung der Verweigerung (§ 307) in `wuerdigungBeiVerweigerung`; Zielnormen sind `UrkundenVorlage299` und `UrkundenVorlageVerweigerung305`. Nicht einzeln nachgebildet sind die übrigen Folgen der Zielnormen (etwa Frist- und Kostenregeln), die das Modul nicht aufruft.
 * **Das Ermessen (§ 369 Satz 2):** Der Text nennt keine Maßstäbe über „sorgfältige Würdigung aller Umstände“ hinaus; das Modell sagt nur, dass die Beurteilung dem Ermessen überlassen ist, nicht, was daraus folgt (`einflussDemErmessenUeberlassen`).
 * **Zeitpunkt der Aufzeichnung (§ 370 Abs 2):** „in der Regel unmittelbar nach der Vornahme“: Der Text nennt kein Maß für die Ausnahme; das Modell lässt die Abweichung als Wertung der Eingabe (`aufzeichnungRechtzeitig`).
 * **„Bei“ der Vornahme (§ 370 Abs 1 Satz 1):** Der Zeitpunkt folgt dem Rechtssatz RS0040596 (frühestens mit dem Beginn der Amtshandlung); davor regelt Satz 1 nichts (`abgesondertesRechtsmittel370`).
 
 ## Befunde
 
-Das Modul `Augenschein368` bildet die Paragraphen 368 bis 370 in 18 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Augenschein368` bildet die Paragraphen 368 bis 370 in 21 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Anordnung und Einordnung (`anordnung_368_beispiele`, `lichtbild_urkunde_oder_augenschein`):** Auf Antrag und von Amts wegen ist die Anordnung Befugnis; ein Lichtbild ist nie zugleich Urkunde und Augenscheinsgegenstand (`Urkundenbeweis292.lichtbildAlsUrkunde`).
-* **Richter und Vorschuss (`richter_368_beispiele`, `vorschuss_368_beispiele`, `vorschuss_wie_beim_zeugen`):** Die zwei Voraussetzungen für den Augenschein durch den beauftragten Richter sind alternativ, ein `ja` genügt auch bei offener anderer; der Vorschuss nach Verfahrenshilfe ausgeschlossen; die Grenze von 4 000 Euro beidseitig geprüft (400 000 und 400 001 Cent).
-* **Besitz und Ermessen (`sache_369_beispiele`):** Gegenpartei, Behörde oder Notar ja, Dritter nicht geregelt; die drei Umstände, deren Einfluss im Ermessen liegt.
+* **Richter und Vorschuss (`richter_368_beispiele`, `vorschuss_368_beispiele`, `ohne_verfahrenshilfe_lesart_unerheblich`):** Die zwei Voraussetzungen für den Augenschein durch den beauftragten Richter sind alternativ, ein `ja` genügt auch bei offener anderer; der Vorschuss bei Verfahrenshilfe folgt der Lesart der Eingabe (beide Lesarten und `offen` im Beispiel); Folge des Nichterlags und Anfechtung übernehmen § 332 Abs 2 (Delegation, der Satz `vorschuss_wie_beim_zeugen` entfaltet nur die Definition); die Grenze von 4 000 Euro beidseitig geprüft (400 000 und 400 001 Cent).
+* **Besitz und Ermessen (`sache_369_beispiele`):** Gegenpartei, Behörde oder Notar ja, Dritter nicht geregelt; die Folgen der Verweisung (Auftrag, Verweigerung, Würdigung); die drei Umstände, deren Einfluss im Ermessen liegt.
 * **Rechtsmittelausschluss und Protokoll (`protokoll_370_beispiele`, `zuziehung_verworfen_unabhaengig_vom_zeitpunkt`):** Beschluss bei der Vornahme erst ab Beginn; die Verwerfung des Antrags auf Zuziehung zu jedem Zeitpunkt.
 
 **Annahmen:**
 
 * Die Zerlegung des RIS-Textes ist nicht künstlich; jeder Absatz und Satz ist einer eigenen Stelle zugeordnet. § 368 Abs 3 Satz 1 und 2 und § 369 Satz 1 und 2 sind im RIS-Text je ein Satz, der an der Abkürzung „§.“ geteilt ist; beide Teile sind derselben Definition zugeordnet.
 * Kodierung wie in `Sachverstaendige351`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
-* „kann“ in § 368 Abs 1 und 2 ist eine Befugnis (`befugnis`) mit der genannten Voraussetzung; fehlt sie, ist die Befugnis ausgeschlossen.
-* Das Armenrecht des Rechtssatzes RS0036260 entspricht der heutigen Verfahrenshilfe.
-* § 369 verweist auf die §§ 301 und 303 bis 307; das Modul ruft sie nicht auf, sondern sagt nur, dass sie anzuwenden sind (`urkundenbestimmungenAnwendbar`); ihre Folgen stehen in `UrkundenVorlage299` und `UrkundenVorlageVerweigerung305`.
+* „kann“ in § 368 Abs 2 (Zuziehung „nöthigenfalls“, Augenschein durch den beauftragten Richter) und Abs 3 (Vorschuss) ist eine Befugnis (`befugnis`) mit der genannten Voraussetzung; fehlt sie, ist die Befugnis ausgeschlossen. Anders § 368 Abs 1 Satz 1 („zur Aufklärung der Sache“): Das ist ein Zweck, keine Bedingung; fehlt er, regelt der Text nichts (`Ausgang.ausWertung`).
+* Das Armenrecht des Rechtssatzes RS0036260 wird nicht mit der Verfahrenshilfe gleichgesetzt; die Übertragung ist eine Eingabe (`vorschussAnordenbar`).
+* § 369 verweist auf die §§ 301 und 303 bis 307; das Modul ruft die Zielnormen auf (`vorlageNachVerweis`, `vorlageVerweigerbarBeiAugenschein`, `wuerdigungBeiVerweigerung`), wenn die Sache bei der Gegenpartei, einer Behörde oder einem Notar ist (`urkundenbestimmungenAnwendbar`); ihre übrigen Folgen stehen in `UrkundenVorlage299` und `UrkundenVorlageVerweigerung305`.
 
 ## Nicht modelliert
 
@@ -87,6 +90,7 @@ Prüfung mit `tools/mutiere.py` (17. Dezember 2026, `-j 2`): 27 Mutanten, 26 gü
 * **Sätze ohne brechenden Mutanten (3 von 8):** `lichtbild_urkunde_oder_augenschein`, `sache_369_beispiele`, `zuziehung_verworfen_unabhaengig_vom_zeitpunkt`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
 * **Definitionen ohne gültigen Mutanten (8):** `augenscheinAnordenbar`, `sachverstaendigeZuziehbar`, `alsAugenscheinsgegenstand`, `rechtsmittelGegenBeschluss`, `parteienZuLaden`, `vorschussbeschlussAnfechtbarAugenschein`, `urkundenbestimmungenAnwendbar`, `einflussDemErmessenUeberlassen`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen und Bool-Literale tauschen; `befugnis`, `nurWenn` und `Ausgang.ausWertung` gegeneinander tauschen): 13 gebildet, 11 gültig, 11 getötet, 0 überlebt; Definitionen ohne Literal und ohne Tausch (Delegation, Gleichsetzung) durch den gezielten Mutanten unten.
+* **Nach dem Review (17. Dezember 2026), geänderte Definitionen erneut geprüft** (`augenscheinAnordenbar`, `vorschussAnordenbar`, `vorlageNachVerweis`, `vorlageVerweigerbarBeiAugenschein`, `wuerdigungBeiVerweigerung`; `-j 2`): 11 Mutanten, 11 gültig, 10 getötet, 1 überlebt (gleichwertig: Vertauschung zweier Wertungen in der symmetrischen `oder`-Kette der Verweigerungsgründe von `vorlageVerweigerbarBeiAugenschein`). Dazu sieben gezielte Handmutanten, alle getötet: `Ausgang.ausWertung` → `befugnis` in `augenscheinAnordenbar`; die Negation der Lesart in `vorschussAnordenbar` entfernt; der Zweig ohne Verfahrenshilfe `.ja` → `.nein`; `vorlageAuftragbar … true` → `false` und `ersuchenAnBehoerdeZulaessig true` → `false` in `vorlageNachVerweis`; `| _ => .nichtGeregelt` → `.ausgeschlossen` in `vorlageVerweigerbarBeiAugenschein`; `wuerdigungNachAbs2 ungerechtfertigt` → `.besteht` in `wuerdigungBeiVerweigerung`.
 * **Überlebende:**
   * `augenscheinDurchRichter` (argumente): gleichwertig: `Wertung.und` und `Wertung.oder` sind kommutativ (Wahrheitstafel nach Kleene); der Tausch ändert keinen Wert.
 * **Gezielte Handmutanten (je einer, alle getötet):**
@@ -117,11 +121,11 @@ inductive Anlass368 where
   | andere
   deriving DecidableEq, Repr
 
-/-- Kann das Gericht die Vornahme eines Augenscheines anordnen? Eine Befugnis „zur Aufklärung der Sache“ (Wertung): `ja` besteht, `nein` ausgeschlossen, `offen` offen; sie besteht auf Antrag und von Amts wegen. Aus einem anderen Anlass regelt Abs 1 nichts (`nichtGeregelt`).
+/-- Kann das Gericht die Vornahme eines Augenscheines anordnen? Eine Befugnis „zur Aufklärung der Sache“ (Wertung): `ja` besteht, `offen` offen; sie besteht auf Antrag und von Amts wegen. „Zur Aufklärung der Sache“ nennt den Zweck, keine Bedingung; dient der Augenschein der Aufklärung nicht, sagt Abs 1 nichts (`nichtGeregelt`, kein Umkehrschluss auf `ausgeschlossen`). Aus einem anderen Anlass regelt Abs 1 nichts (`nichtGeregelt`).
     * @key p368/abs1 -/
 def augenscheinAnordenbar (a : Anlass368) (dientDerAufklaerungDerSache : Wertung) : Ausgang :=
   match a with
-  | .antrag | .amtswegen => befugnis dientDerAufklaerungDerSache
+  | .antrag | .amtswegen => Ausgang.ausWertung dientDerAufklaerungDerSache
   | .andere => .nichtGeregelt
 
 /-- Kann das Gericht „nöthigenfalls“ Sachverständige zum Augenschein zuziehen? Eine Befugnis, deren Voraussetzung die Notwendigkeit der Zuziehung ist (Wertung): `ja` besteht, `nein` ausgeschlossen, `offen` offen.
@@ -196,11 +200,12 @@ def ueberpruefungDurchZeugen (durchZeugenversuchtImBerufungsverfahren : Bool) : 
 
 /-! ## Kostenvorschuss (§ 368 Abs 3) -/
 
-/-- Kann der Vorsitzende oder der beauftragte oder ersuchte Richter den vorschussweisen Erlag eines entsprechenden Betrags anordnen? Eine Befugnis, wenn die Vornahme des Augenscheins voraussichtlich einen Kostenaufwand verursachen wird (Wertung). Ist der Beweisführerin die Verfahrenshilfe bewilligt, ist sie ausgeschlossen (`ausgeschlossen`; OGH RS0036260 zum früheren Armenrecht, Annahmen).
+/-- Kann der Vorsitzende oder der beauftragte oder ersuchte Richter den vorschussweisen Erlag eines entsprechenden Betrags anordnen? Eine Befugnis, wenn die Vornahme des Augenscheins voraussichtlich einen Kostenaufwand verursachen wird (Wertung). Ist dem Beweisführer die Verfahrenshilfe bewilligt, nennt der Text (§ 368 Abs 3 und der in Bezug genommene § 332 Abs 2) sie nicht; nur der Rechtssatz OGH RS0036260 von 1937 zum früheren Armenrecht (mit ausdrücklicher Gegenansicht, RZ 1936/120) schließt dort den Vorschuss aus. Ob das für die heutige Verfahrenshilfe gilt, ist eine offene Lesart und Eingabe (`vorschussAusgeschlossenBeiVerfahrenshilfe`: `ja` schließt aus, `nein` lässt die Befugnis, `offen` bleibt offen; es gibt keine Voreinstellung); sie wirkt nur, wenn die Verfahrenshilfe bewilligt ist (Satz `ohne_verfahrenshilfe_lesart_unerheblich`).
     * @key p368/abs3/satz1
     * @key p368/abs3/satz2 -/
-def vorschussAnordenbar (kostenaufwandVoraussichtlich : Wertung) (verfahrenshilfeBewilligt : Bool) : Ausgang :=
-  if verfahrenshilfeBewilligt then .ausgeschlossen else befugnis kostenaufwandVoraussichtlich
+def vorschussAnordenbar (kostenaufwandVoraussichtlich : Wertung) (verfahrenshilfeBewilligt : Bool) (vorschussAusgeschlossenBeiVerfahrenshilfe : Wertung) : Ausgang :=
+  befugnis (Wertung.und kostenaufwandVoraussichtlich
+    (if verfahrenshilfeBewilligt then Wertung.nicht vorschussAusgeschlossenBeiVerfahrenshilfe else .ja))
 
 /-- Was gilt bei nicht rechtzeitigem Erlag des Vorschusses? Wie beim Zeugen nach § 332 Abs 2 Satz 1, auf den Abs 3 ausdrücklich verweist (`ZeugenLadung327.folgeNichtRechtzeitigerErlag`).
     * @key p368/abs3/satz2 -/
@@ -230,6 +235,28 @@ def urkundenbestimmungenAnwendbar (v : Verbleib) : Ausgang :=
   match v with
   | .besitzDerGegenpartei | .verwahrungBehoerdeOderNotar => .besteht
   | .besitzEinesDritten => .nichtGeregelt
+
+/-- Kann die Vorlage der Sache durch den Gegner oder die Behörde oder den Notar nach der Verweisung aufgetragen oder erreicht werden? Die Verweisnorm übernimmt die Voraussetzungen der Zielnormen: Bei Besitz der Gegenpartei ist es der Auftrag nach § 303 Abs 1 (`UrkundenVorlage299.vorlageAuftragbar` für den Gegner, mit behaupteter Erheblichkeit und Antrag), bei Verwahrung durch eine Behörde oder einen Notar das Ersuchen nach § 301 (`UrkundenVorlage299.ersuchenAnBehoerdeZulaessig`); befindet sich die Sache bei einem Dritten, regelt § 369 nichts (`nichtGeregelt`).
+    * @key p369/t1/satz1 -/
+def vorlageNachVerweis (v : Verbleib) (erheblich : Wertung) (antragGestellt unmittelbareAusfolgungNichtErreicht imAntragBehauptet imAntragBescheinigt : Bool) : Ausgang :=
+  match v with
+  | .besitzDerGegenpartei => AustrianLawLean.ZPO.UrkundenVorlage299.vorlageAuftragbar .gegner true erheblich antragGestellt
+  | .verwahrungBehoerdeOderNotar => AustrianLawLean.ZPO.UrkundenVorlage299.ersuchenAnBehoerdeZulaessig true unmittelbareAusfolgungNichtErreicht imAntragBehauptet imAntragBescheinigt
+  | .besitzEinesDritten => .nichtGeregelt
+
+/-- Kann der Gegner die Vorlage der Sache verweigern? Nach der Verweisung auf § 305 mit den Gründen und der Wertung der Zielnorm (`UrkundenVorlageVerweigerung305.vorlageVerweigerbar`); befindet sich die Sache nicht bei der Gegenpartei, der Behörde oder dem Notar, regelt § 369 nichts (`nichtGeregelt`).
+    * @key p369/t1/satz1 -/
+def vorlageVerweigerbarBeiAugenschein (v : Verbleib) (andereUrkunde : Bool) (familienleben ehrenpflicht schande gefahrStrafverfolgung verschwiegenheitspflicht kunstgeheimnis geschaeftsgeheimnisVerletzt gleichwichtigeGruende : Wertung) : Ausgang :=
+  match urkundenbestimmungenAnwendbar v with
+  | .besteht => AustrianLawLean.ZPO.UrkundenVorlageVerweigerung305.vorlageVerweigerbar andereUrkunde familienleben ehrenpflicht schande gefahrStrafverfolgung verschwiegenheitspflicht kunstgeheimnis geschaeftsgeheimnisVerletzt gleichwichtigeGruende
+  | _ => .nichtGeregelt
+
+/-- Unterliegt die Verweigerung der Vorzeigung der freien Würdigung? Nach der Verweisung auf § 307 Abs 1 und 2 mit der Wertung `ungerechtfertigt` der Zielnorm (`UrkundenVorlageVerweigerung305.wuerdigungNachAbs2`); bei Besitz eines Dritten `nichtGeregelt`.
+    * @key p369/t1/satz2 -/
+def wuerdigungBeiVerweigerung (v : Verbleib) (ungerechtfertigt : Wertung) : Ausgang :=
+  match urkundenbestimmungenAnwendbar v with
+  | .besteht => AustrianLawLean.ZPO.UrkundenVorlageVerweigerung305.wuerdigungNachAbs2 ungerechtfertigt
+  | _ => .nichtGeregelt
 
 /-- Die Umstände, deren Einfluss im richterlichen Ermessen liegt. -/
 inductive Umstand369 where
@@ -300,7 +327,7 @@ def protokollInhaltVollstaendig (anwesenheitDerParteienVermerkt einwendungenVerm
 theorem anordnung_368_beispiele :
     augenscheinAnordenbar .antrag .ja = .besteht ∧
     augenscheinAnordenbar .amtswegen .ja = .besteht ∧
-    augenscheinAnordenbar .amtswegen .nein = .ausgeschlossen ∧
+    augenscheinAnordenbar .amtswegen .nein = .nichtGeregelt ∧
     augenscheinAnordenbar .antrag .offen = .offen ∧
     augenscheinAnordenbar .andere .ja = .nichtGeregelt ∧
     sachverstaendigeZuziehbar .ja = .besteht ∧
@@ -339,16 +366,25 @@ theorem richter_368_beispiele :
 
 /-- § 368 Abs 3: Der Vorschuss nur bei voraussichtlichem Kostenaufwand und ohne Verfahrenshilfe; Folge des Nichterlags und Anfechtung wie beim Zeugen, Grenze bei 4 000 Euro. -/
 theorem vorschuss_368_beispiele :
-    vorschussAnordenbar .ja false = .besteht ∧
-    vorschussAnordenbar .nein false = .ausgeschlossen ∧
-    vorschussAnordenbar .offen false = .offen ∧
-    vorschussAnordenbar .ja true = .ausgeschlossen ∧
+    vorschussAnordenbar .ja false .nein = .besteht ∧
+    vorschussAnordenbar .nein false .nein = .ausgeschlossen ∧
+    vorschussAnordenbar .offen false .nein = .offen ∧
+    vorschussAnordenbar .ja true .ja = .ausgeschlossen ∧
+    vorschussAnordenbar .ja true .nein = .besteht ∧
+    vorschussAnordenbar .ja true .offen = .offen ∧
+    vorschussAnordenbar .nein true .offen = .ausgeschlossen ∧
+    vorschussAnordenbar .offen true .nein = .offen ∧
     (folgeNichtRechtzeitigerErlagAugenschein true false true).verhandlungFortzusetzen = .besteht ∧
     (folgeNichtRechtzeitigerErlagAugenschein true true true).verhandlungFortzusetzen = .nichtGeregelt ∧
     vorschussbeschlussAnfechtbarAugenschein .hoehe 400000 = .ausgeschlossen ∧
     vorschussbeschlussAnfechtbarAugenschein .hoehe 400001 = .nichtGeregelt := by decide
 
-/-- **Satz:** Folge des Nichterlags und Anfechtung des Vorschussbeschlusses sind für den Augenschein dieselben wie für den Zeugen (§ 368 Abs 3 verweist auf § 332 Abs 2). -/
+/-- **Satz:** Ohne bewilligte Verfahrenshilfe spielt die Lesart des Rechtssatzes zum Armenrecht keine Rolle: Der Vorschuss hängt allein vom voraussichtlichen Kostenaufwand ab. -/
+theorem ohne_verfahrenshilfe_lesart_unerheblich (k l : Wertung) :
+    vorschussAnordenbar k false l = befugnis k := by
+  cases k <;> cases l <;> decide
+
+/-- **Satz** (Definition ausgesprochen, Beweis `rfl`): Folge des Nichterlags und Anfechtung des Vorschussbeschlusses sind für den Augenschein dieselben wie für den Zeugen (§ 368 Abs 3 verweist auf § 332 Abs 2). -/
 theorem vorschuss_wie_beim_zeugen (a b c : Bool) (g : AustrianLawLean.ZPO.ZeugenLadung327.Anfechtungsgegenstand) (n : Nat) :
     folgeNichtRechtzeitigerErlagAugenschein a b c = AustrianLawLean.ZPO.ZeugenLadung327.folgeNichtRechtzeitigerErlag a b c ∧
     vorschussbeschlussAnfechtbarAugenschein g n = AustrianLawLean.ZPO.ZeugenLadung327.vorschussbeschlussAnfechtbar g n := ⟨rfl, rfl⟩
@@ -358,6 +394,18 @@ theorem sache_369_beispiele :
     urkundenbestimmungenAnwendbar .besitzDerGegenpartei = .besteht ∧
     urkundenbestimmungenAnwendbar .verwahrungBehoerdeOderNotar = .besteht ∧
     urkundenbestimmungenAnwendbar .besitzEinesDritten = .nichtGeregelt ∧
+    vorlageNachVerweis .besitzDerGegenpartei .ja true false false false = .besteht ∧
+    vorlageNachVerweis .besitzDerGegenpartei .ja false false false false = .nichtGeregelt ∧
+    vorlageNachVerweis .besitzDerGegenpartei .offen true false false false = .offen ∧
+    vorlageNachVerweis .verwahrungBehoerdeOderNotar .nein false true true true = .besteht ∧
+    vorlageNachVerweis .verwahrungBehoerdeOderNotar .nein false true true false = .ausgeschlossen ∧
+    vorlageNachVerweis .besitzEinesDritten .ja true true true true = .nichtGeregelt ∧
+    vorlageVerweigerbarBeiAugenschein .besitzDerGegenpartei true .ja .nein .nein .nein .nein .nein .nein .nein = .besteht ∧
+    vorlageVerweigerbarBeiAugenschein .besitzDerGegenpartei true .nein .nein .nein .nein .nein .nein .nein .nein = .nichtGeregelt ∧
+    vorlageVerweigerbarBeiAugenschein .besitzEinesDritten true .ja .nein .nein .nein .nein .nein .nein .nein = .nichtGeregelt ∧
+    wuerdigungBeiVerweigerung .besitzDerGegenpartei .ja = .besteht ∧
+    wuerdigungBeiVerweigerung .verwahrungBehoerdeOderNotar .offen = .offen ∧
+    wuerdigungBeiVerweigerung .besitzEinesDritten .ja = .nichtGeregelt ∧
     einflussDemErmessenUeberlassen .verweigerungDerVorzeigung = .besteht ∧
     einflussDemErmessenUeberlassen .beseitigungOderBeschaedigung = .besteht ∧
     einflussDemErmessenUeberlassen .verweigerungDerAussage = .besteht ∧

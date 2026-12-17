@@ -77,7 +77,7 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zur Gesellschafter-Eig
 ## Spannungen
 
 ### Die Ladung zur Parteienvernehmung ist an die Partei selbst oder an ihren Bevollmächtigten zuzustellen
-**Art:** Instanzgericht
+**Art:** Gerichte
 
 **Wortlaut:** § 375 Abs 2 Satz 1: „Diese Befragung hat vor dem erkennenden Gerichte zu geschehen.“ (`NOR12020511`); der Wortlaut sagt nichts zur Zustellung der Ladung.
 
@@ -99,8 +99,8 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zur Gesellschafter-Eig
 * **Subsidiarität der Parteienvernehmung (§ 371):** Die Rechtssätze RS0040615 und RS0039981 setzen einen Grundsatz der Subsidiarität voraus; der Wortlaut („kann auch durch die Vernehmung der Parteien geführt werden“) nennt ihn nicht; das Modell führt ihn als Rechtsprechung (`subsidiaeritaetGilt`).
 * **Vernehmung nur einer Partei (§§ 371, 374, 380 Abs 2):** OGH RS0040738 sagt, die Vernehmung nur einer Partei sei „nur als Säumnisfolge nach § 380 Abs 2 ZPO zulässig“; zugleich nennen OGH RS0040621 (Vernehmungsort nicht erreichbar) und RS0005320 (gefährdete Partei, § 274) weitere Fälle; das Modell führt alle drei als zulässig und die Ableitung aus § 374 (RS0040583) als ausgeschlossen (`vernehmungNurEinerPartei`).
 * **Ausschließungsgründe (§ 372):** „einer der Ausschließungsgründe des § 320“ verweist auf die Zeugnisverbote der Ziffern 1 bis 4 (`ZeugnisVerweigerung320.zeugnisunzulaessig`); der Rechtssatz RS0040577 zur wegen falscher Zeugenaussage verurteilten Person nennt einen Grund, den die modellierten Ziffern nicht kennen (nicht modelliert).
-* **Vertreter und Vertretener (§ 373 Abs 1):** „Dem Ermessen des Gerichtes überlassen“ lässt jede der drei Verfügungen zu, soweit nach § 372 statthaft; das Modell übernimmt die Statthaftigkeit als Eingabe (`vernehmungBeiVertretung`).
-* **Offene Gesellschaft (§ 373 Abs 3):** „Alle Gesellschafter“ bei der offenen Gesellschaft, „alle persönlich haftenden Gesellschafter“ bei der Kommanditgesellschaft; die Zuordnung des Kommanditisten und der Gesellschafter einer Kapitalgesellschaft regelt der Text nicht (`nichtGeregelt`).
+* **Vertreter und Vertretener (§ 373 Abs 1):** „Dem Ermessen des Gerichtes überlassen“ lässt jede der drei Verfügungen zu, soweit nach § 372 statthaft; das Modell übernimmt die Statthaftigkeit als Wertung der Eingabe; sie folgt aus dem Verbot des § 372 über `statthaftNach372` (`vernehmungBeiVertretung`, Satz `verbot_nach_372_schliesst_verfuegung_aus`).
+* **Offene Gesellschaft (§ 373 Abs 3):** „Alle Gesellschafter“ bei der offenen Gesellschaft, „alle persönlich haftenden Gesellschafter“ bei der Kommanditgesellschaft; die Zuordnung des Kommanditisten und der Gesellschafter einer Kapitalgesellschaft regelt der Text nicht (`Prozessfaehigkeit.Ausgang.nichtGeregelt` in `alsParteiZuBehandeln`).
 * **Gerichtliche Beurteilung (§ 374):** „unter sorgfältiger Würdigung aller Umstände“ nennt keinen Maßstab; das Modell sagt nur, dass die Beurteilung zu treffen ist und welche Voraussetzungen sie auslösen (`beweisfuehrungKannEntfallen`), nicht, wie sie ausfällt.
 * **Satzteilung (§§ 373, 374, 375):** Der RIS-Text zerlegt § 373 Abs 1 Satz 1 und 2, § 374 Satz 1 und 2 und § 375 Abs 1 Satz 4 und 5 an der Abkürzung „§.“ beziehungsweise „§§.“; die Teile sind derselben Definition zugeordnet.
 * **Sinngemäß (§ 375 Abs 1 Satz 4 und 5):** Der Text nennt die §§ 340 bis 343, nicht, was „sinngemäß“ im Einzelnen ändert; das Modell sagt nur, dass sie gelten (`vorschriftSinngemaess`).
@@ -109,12 +109,12 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zur Gesellschafter-Eig
 
 ## Befunde
 
-Das Modul `Parteivernehmung371` bildet die Paragraphen 371 bis 376 in 30 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Parteivernehmung371` bildet die Paragraphen 371 bis 376 in 32 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Anordnung (`anordnung_371_beispiele`, `unterlassung_nie_besteht`):** Auf Antrag und von Amts wegen bei streitigen erheblichen Tatsachen; die Unterlassung ist nur bei Eignung ein Mangel (notwendige Bedingung, nie `besteht`).
-* **Ausschluss und Beteiligte (`beteiligte_373_beispiele`, `abhoerung_wie_zeugnisverbot`, `insolvenz_nie_ausgeschlossen`):** Der Ausschluss ist das Zeugnisverbot des § 320; die Vernehmung bei Vertretung, Insolvenz und Gesellschaften; im Insolvenzfall schweigt der Text, wenn eine Voraussetzung fehlt, und sagt nie „unzulässig“.
+* **Ausschluss und Beteiligte (`beteiligte_373_beispiele`, `verbot_nach_372_schliesst_verfuegung_aus`, `verbot_nach_372_laesst_beweisfuehrung_entfallen`, `insolvenz_nie_ausgeschlossen`):** Der Ausschluss ist das Zeugnisverbot des § 320 (Delegation an `ZeugnisVerweigerung320.zeugnisunzulaessig`; der Satz `abhoerung_wie_zeugnisverbot` entfaltet nur die Definition); die Statthaftigkeit der Abhörung geht aus diesem Verbot in § 373 Abs 1 und § 374 ein (`statthaftNach372`, `unstatthaftNach372`: ein offenes Verbot bleibt offen, es wird nicht zu einem `Bool` gepresst); die Vernehmung bei Vertretung, Insolvenz und Gesellschaften; im Insolvenzfall schweigt der Text, wenn eine Voraussetzung fehlt, und sagt nie „unzulässig“.
 * **Entfall (`entfall_374_beispiele`):** Jede der Voraussetzungen genügt; ein `ja` schlägt ein `offen`.
-* **Befragung (`befragung_375_beispiele`, `ersuchter_richter_nie_besteht`):** Die Grenzen 339 und 340, 343 und 344 für den Verweis auf die §§ 340 bis 343; der ersuchte Richter ist nur notwendige Bedingung.
+* **Befragung (`befragung_375_beispiele`, `ersuchter_richter_nie_besteht`, `ersuchter_richter_entlastet`, `ersuchter_richter_fehlt`):** Die Grenzen 339 und 340, 343 und 344 für den Verweis auf die §§ 340 bis 343; der ersuchte Richter ist nur notwendige Bedingung; die Befragung nicht vor dem erkennenden Gericht ruft `ersuchterRichterZulaessig` selbst auf: Liegt die Ausnahme vor, ist die Pflicht entfallen, fehlt sie, verfehlt, ist sie offen, bleibt es offen (die Verkettung ist durch Sätze belegt).
 * **Reihenfolge (`reihenfolge_376_beispiele`):** Die unbeeidete Vernehmung geht der eidlichen voraus; die Ausnahme von der Befragung beider Parteien.
 
 **Annahmen:**
@@ -135,6 +135,7 @@ Prüfung mit `tools/mutiere.py` (17. Dezember 2026, `-j 2`): 76 Mutanten, 72 gü
 * **Sätze ohne brechenden Mutanten (4 von 9):** `unterlassung_nie_besteht`, `abhoerung_wie_zeugnisverbot`, `insolvenz_nie_ausgeschlossen`, `ersuchter_richter_nie_besteht`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
 * **Definitionen ohne gültigen Mutanten (4):** `unterlassungAlsVerfahrensmangel`, `abhoerungUnzulaessig`, `vernehmungNurEinerPartei`, `abgesondertesRechtsmittelGegenAnordnung`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen und Bool-Literale tauschen; `befugnis`, `nurWenn` und `Ausgang.ausWertung` gegeneinander tauschen): 4 gebildet, 4 gültig, 4 getötet, 0 überlebt; Definitionen ohne Literal und ohne Tausch (Delegation, Gleichsetzung) durch den gezielten Mutanten unten.
+* **Nach dem Review (17. Dezember 2026), geänderte Definitionen erneut geprüft** (`statthaftNach372`, `unstatthaftNach372`, `vernehmungBeiVertretung`, `beweisfuehrungKannEntfallen`, `befragungVorErkennendemGericht`; `-j 2`): 12 Mutanten, 10 gültig, 8 getötet, 2 überlebt (beide gleichwertig: Vertauschung der Argumente von `Wertung.und` in `vernehmungBeiVertretung` und von `Wertung.oder` in `beweisfuehrungKannEntfallen`), 2 ungültig. Dazu fünf gezielte Handmutanten, alle getötet: (1) `| .nichtGeregelt => .nichtGeregelt` → `| .besteht => .nichtGeregelt` in `befragungVorErkennendemGericht` (der alte Fehler der Verkettung; bricht `befragung_375_beispiele`); (2) `.besteht => .nein` → `.besteht => .ja` in `statthaftNach372`; (3) die Negation in `unstatthaftNach372` entfernt; (4) `Wertung.und` → `Wertung.oder` bei ‚beide‘ in `vernehmungBeiVertretung`; (5) `Wertung.oder` → `Wertung.und` in `beweisfuehrungKannEntfallen`.
 * **Überlebende:**
   * `beweisfuehrungKannEntfallen` (argumente): gleichwertig: `Wertung.und` und `Wertung.oder` sind kommutativ (Wahrheitstafel nach Kleene); der Tausch ändert keinen Wert.
   * `ersuchterRichterZulaessig` (argumente): gleichwertig: `Wertung.und` und `Wertung.oder` sind kommutativ (Wahrheitstafel nach Kleene); der Tausch ändert keinen Wert.
@@ -221,14 +222,25 @@ inductive Vernommener where
   | beide
   deriving DecidableEq, Repr
 
-/-- Kann das Gericht die Vernehmung des Vertreters, der schutzberechtigten Person oder beider verfügen? Es steht in seinem Ermessen (`besteht`), soweit die Abhörung der betreffenden Person nach § 372 statthaft erscheint; erscheint sie bei einer der Personen nicht statthaft, ist die Verfügung für sie ausgeschlossen (`ausgeschlossen`), für ‚beide‘ ausgeschlossen, wenn sie für eine der beiden nicht statthaft ist.
+/-- Ob die Abhörung nach § 372 statthaft erscheint, aus dem Ergebnis von `abhoerungUnzulaessig`: Gilt das Verbot (`besteht`), ist sie nicht statthaft (`nein`); ist das Verbot offen, ist es auch die Statthaftigkeit (`offen`); sonst regelt § 372 kein Verbot und die Abhörung erscheint statthaft (`ja`). -/
+def statthaftNach372 (verbot : Ausgang) : Wertung :=
+  match verbot with
+  | .besteht => .nein
+  | .offen => .offen
+  | .ausgeschlossen | .nichtGeregelt => .ja
+
+/-- Ob die Abhörung nach § 372 unstatthaft ist (die Gegenwertung zu `statthaftNach372`). -/
+def unstatthaftNach372 (verbot : Ausgang) : Wertung :=
+  Wertung.nicht (statthaftNach372 verbot)
+
+/-- Kann das Gericht die Vernehmung des Vertreters, der schutzberechtigten Person oder beider verfügen? Es steht in seinem Ermessen (`besteht`), soweit die Abhörung der betreffenden Person nach § 372 statthaft erscheint (Wertung, aus dem Verbot des § 372 abgeleitet: `statthaftNach372 (abhoerungUnzulaessig …)`); erscheint sie bei einer der Personen nicht statthaft, ist die Verfügung für sie ausgeschlossen (`ausgeschlossen`), für ‚beide‘ ausgeschlossen, wenn sie für eine der beiden nicht statthaft ist; ist die Statthaftigkeit offen und keine Person feststehend nicht statthaft, bleibt es `offen`.
     * @key p373/abs1/satz1
     * @key p373/abs1/satz2 -/
-def vernehmungBeiVertretung (w : Vernommener) (vertreterStatthaft schutzberechtigteStatthaft : Bool) : Ausgang :=
+def vernehmungBeiVertretung (w : Vernommener) (vertreterStatthaft schutzberechtigteStatthaft : Wertung) : Ausgang :=
   match w with
-  | .vertreter => if vertreterStatthaft then .besteht else .ausgeschlossen
-  | .schutzberechtigte => if schutzberechtigteStatthaft then .besteht else .ausgeschlossen
-  | .beide => if vertreterStatthaft && schutzberechtigteStatthaft then .besteht else .ausgeschlossen
+  | .vertreter => befugnis vertreterStatthaft
+  | .schutzberechtigte => befugnis schutzberechtigteStatthaft
+  | .beide => befugnis (Wertung.und vertreterStatthaft schutzberechtigteStatthaft)
 
 /-- Können im Insolvenzverfahren der Schuldner oder der Insolvenzverwalter oder beide als Partei vernommen werden? Ja (`besteht`), wenn über das Vermögen einer Partei ein Insolvenzverfahren eröffnet ist und der Rechtsstreit einen in die Insolvenzmasse fallenden Anspruch betrifft; sonst regelt Abs 2 nichts (`nichtGeregelt`).
     * @key p373/abs2 -/
@@ -279,11 +291,11 @@ def mangelBeiNichtVernehmungAllerStreitgenossen (nichtAlleStreitgenossenVernomme
 
 /-! ## Entfall der Beweisführung (§ 374) -/
 
-/-- Kann die Beweisführung durch Vernehmung der Parteien ganz entfallen? Das Gericht beurteilt es unter sorgfältiger Würdigung aller Umstände, wenn es die Überzeugung gewonnen hat, dass die Partei, der der Beweis obliegt, von der streitigen Tatsache keine Kenntnis hat (Wertung), oder wenn die Abhörung dieser Partei nach § 372 unstatthaft ist (`ja`: `besteht`, `nein` nicht geregelt, `offen` offen: kein Umkehrschluss, die Voraussetzungen sind hinreichend, nicht notwendig).
+/-- Kann die Beweisführung durch Vernehmung der Parteien ganz entfallen? Das Gericht beurteilt es unter sorgfältiger Würdigung aller Umstände, wenn es die Überzeugung gewonnen hat, dass die Partei, der der Beweis obliegt, von der streitigen Tatsache keine Kenntnis hat (Wertung), oder wenn die Abhörung dieser Partei nach § 372 unstatthaft ist (Wertung, aus dem Verbot des § 372 abgeleitet: `unstatthaftNach372 (abhoerungUnzulaessig …)`; `ja`: `besteht`, `nein` nicht geregelt, `offen` offen: kein Umkehrschluss, die Voraussetzungen sind hinreichend, nicht notwendig).
     * @key p374/t1/satz1
     * @key p374/t1/satz2 -/
-def beweisfuehrungKannEntfallen (beweispflichtigeParteiOhneKenntnis : Wertung) (abhoerungNachParagraph372Unstatthaft : Bool) : Ausgang :=
-  Ausgang.ausWertung (Wertung.oder beweispflichtigeParteiOhneKenntnis (Wertung.ofBool abhoerungNachParagraph372Unstatthaft))
+def beweisfuehrungKannEntfallen (beweispflichtigeParteiOhneKenntnis : Wertung) (abhoerungNachParagraph372Unstatthaft : Wertung) : Ausgang :=
+  Ausgang.ausWertung (Wertung.oder beweispflichtigeParteiOhneKenntnis abhoerungNachParagraph372Unstatthaft)
 
 /-- Aus welchem Grund nur eine der beiden Parteien vernommen wird. -/
 inductive Grund374 where
@@ -328,19 +340,19 @@ def befragungDurchDasGericht (gerichtStelltGeeigneteFragen : Bool) : Ausgang :=
 def vorschriftSinngemaess (paragraph : Nat) : Ausgang :=
   if 340 ≤ paragraph && paragraph ≤ 343 then .besteht else .nichtGeregelt
 
-/-- Geschieht die Befragung vor dem erkennenden Gericht? Pflicht erfüllt (`besteht`), wenn vor dem erkennenden Gericht, sonst nur im Rahmen der Ausnahme des Satzes 2 (`nichtGeregelt`, wenn die Ausnahme vorliegt; sonst verfehlt `ausgeschlossen`).
-    * @key p375/abs2/satz1 -/
-def befragungVorErkennendemGericht (vorErkennendemGericht : Bool) (ausnahmeNachSatz2 : Ausgang) : Ausgang :=
-  if vorErkennendemGericht then .besteht
-  else match ausnahmeNachSatz2 with
-    | .besteht => .nichtGeregelt
-    | .offen => .offen
-    | _ => .ausgeschlossen
-
 /-- Ist die Beweisaufnahme durch einen ersuchten Richter zulässig? Nur wenn dem persönlichen Erscheinen der Partei unübersteigliche Hindernisse entgegenstehen oder das Erscheinen unverhältnismäßige Kosten verursachen würde: eine notwendige Bedingung (`nurWenn`), daher nie schon `besteht`. Beide Voraussetzungen sind Wertungen; ein `ja` bei einer genügt (`Wertung.oder`). Nicht übermäßige Anforderungen sind zu stellen (OGH RS0040611).
     * @key p375/abs2/satz2 -/
 def ersuchterRichterZulaessig (unuebersteiglicheHindernisse unverhaeltnismaessigeKosten : Wertung) : Ausgang :=
   nurWenn (Wertung.oder unuebersteiglicheHindernisse unverhaeltnismaessigeKosten)
+
+/-- Geschieht die Befragung vor dem erkennenden Gericht? Pflicht erfüllt (`besteht`), wenn vor dem erkennenden Gericht, sonst nur im Rahmen der Ausnahme des Satzes 2: Die Ausnahme ist `ersuchterRichterZulaessig` mit denselben Wertungen (Hindernisse, Kosten); liegt sie vor (`ersuchterRichterZulaessig` ist dort `nichtGeregelt`, eine nur notwendige Bedingung), ist die Pflicht entfallen (`nichtGeregelt`); fehlt sie, ist die Pflicht verfehlt (`ausgeschlossen`); ist sie offen, bleibt es `offen`. Die Verkettung zeigen die Sätze `ersuchter_richter_entlastet` und `ersuchter_richter_fehlt`.
+    * @key p375/abs2/satz1 -/
+def befragungVorErkennendemGericht (vorErkennendemGericht : Bool) (unuebersteiglicheHindernisse unverhaeltnismaessigeKosten : Wertung) : Ausgang :=
+  if vorErkennendemGericht then .besteht
+  else match ersuchterRichterZulaessig unuebersteiglicheHindernisse unverhaeltnismaessigeKosten with
+    | .nichtGeregelt => .nichtGeregelt
+    | .offen => .offen
+    | _ => .ausgeschlossen
 
 /-- Kann der ersuchte Richter das Rechtshilfeersuchen ablehnen oder dessen Zweckmäßigkeit prüfen? Nein (`ausgeschlossen`; OGH RS0040593, RS0040587), auch wenn für die Zweckmäßigkeit die Auslegung des Satzes 2 eine Rolle spielt und strittig ist.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 375 Abs 2. -/
@@ -419,10 +431,18 @@ theorem unterlassung_nie_besteht (w : Wertung) : unterlassungAlsVerfahrensmangel
 
 /-- § 372 und § 373: Der Ausschluss richtet sich nach § 320; die Vernehmung bei Vertretung, im Insolvenzverfahren, bei Gesellschaften und mehreren Personen. -/
 theorem beteiligte_373_beispiele :
-    vernehmungBeiVertretung .vertreter true false = .besteht ∧
-    vernehmungBeiVertretung .schutzberechtigte true false = .ausgeschlossen ∧
-    vernehmungBeiVertretung .beide true true = .besteht ∧
-    vernehmungBeiVertretung .beide true false = .ausgeschlossen ∧
+    vernehmungBeiVertretung .vertreter .ja .nein = .besteht ∧
+    vernehmungBeiVertretung .schutzberechtigte .ja .nein = .ausgeschlossen ∧
+    vernehmungBeiVertretung .beide .ja .ja = .besteht ∧
+    vernehmungBeiVertretung .beide .ja .nein = .ausgeschlossen ∧
+    vernehmungBeiVertretung .beide .ja .offen = .offen ∧
+    vernehmungBeiVertretung .beide .nein .offen = .ausgeschlossen ∧
+    vernehmungBeiVertretung .vertreter .offen .ja = .offen ∧
+    statthaftNach372 .besteht = .nein ∧
+    statthaftNach372 .nichtGeregelt = .ja ∧
+    statthaftNach372 .offen = .offen ∧
+    unstatthaftNach372 .besteht = .ja ∧
+    unstatthaftNach372 .nichtGeregelt = .nein ∧
     vernehmungImInsolvenzverfahren true true = .besteht ∧
     vernehmungImInsolvenzverfahren true false = .nichtGeregelt ∧
     vernehmungImInsolvenzverfahren false true = .nichtGeregelt ∧
@@ -439,7 +459,24 @@ theorem beteiligte_373_beispiele :
     mangelBeiNichtVernehmungAllerStreitgenossen true = .ausgeschlossen ∧
     mangelBeiNichtVernehmungAllerStreitgenossen false = .nichtGeregelt := by decide
 
-/-- **Satz:** Der Ausschluss der Abhörung ist der Zeugnisverbote-Ausschluss des § 320: `abhoerungUnzulaessig` stimmt mit `zeugnisunzulaessig` überein. -/
+/-- **Satz:** Gilt das Verbot des § 372 für den Vertreter (die Abhörung ist nicht statthaft), ist die Verfügung seiner Vernehmung und der Vernehmung beider ausgeschlossen, welche Lage auch für die schutzberechtigte Person besteht (§ 373 Abs 1 mit § 372). -/
+theorem verbot_nach_372_schliesst_verfuegung_aus (l : Zeugenlage) (s : Wertung) :
+    abhoerungUnzulaessig l = .besteht →
+      vernehmungBeiVertretung .vertreter (statthaftNach372 (abhoerungUnzulaessig l)) s = .ausgeschlossen ∧
+      vernehmungBeiVertretung .beide (statthaftNach372 (abhoerungUnzulaessig l)) s = .ausgeschlossen := by
+  intro h
+  rw [h]
+  cases s <;> exact ⟨rfl, rfl⟩
+
+/-- **Satz:** Gilt das Verbot des § 372, kann die Beweisführung ganz entfallen (§ 374 Satz 2 mit § 372), gleich wie es um die Kenntnis der beweispflichtigen Partei steht. -/
+theorem verbot_nach_372_laesst_beweisfuehrung_entfallen (l : Zeugenlage) (w : Wertung) :
+    abhoerungUnzulaessig l = .besteht →
+      beweisfuehrungKannEntfallen w (unstatthaftNach372 (abhoerungUnzulaessig l)) = .besteht := by
+  intro h
+  rw [h]
+  cases w <;> rfl
+
+/-- **Satz** (Definition ausgesprochen, Beweis `rfl`): Der Ausschluss der Abhörung ist der Zeugnisverbote-Ausschluss des § 320: `abhoerungUnzulaessig` stimmt mit `zeugnisunzulaessig` überein. -/
 theorem abhoerung_wie_zeugnisverbot (l : Zeugenlage) : abhoerungUnzulaessig l = zeugnisunzulaessig l := rfl
 
 /-- **Satz:** Die Insolvenzvernehmung setzt beides voraus: Ohne eröffnetes Verfahren oder ohne Masseanspruch regelt Abs 2 nichts (kein Umkehrschluss auf „unzulässig“). -/
@@ -448,11 +485,12 @@ theorem insolvenz_nie_ausgeschlossen (a b : Bool) : vernehmungImInsolvenzverfahr
 
 /-- § 374 und die Vernehmung nur einer Partei. -/
 theorem entfall_374_beispiele :
-    beweisfuehrungKannEntfallen .ja false = .besteht ∧
-    beweisfuehrungKannEntfallen .nein true = .besteht ∧
-    beweisfuehrungKannEntfallen .nein false = .nichtGeregelt ∧
-    beweisfuehrungKannEntfallen .offen false = .offen ∧
-    beweisfuehrungKannEntfallen .offen true = .besteht ∧
+    beweisfuehrungKannEntfallen .ja .nein = .besteht ∧
+    beweisfuehrungKannEntfallen .nein .ja = .besteht ∧
+    beweisfuehrungKannEntfallen .nein .nein = .nichtGeregelt ∧
+    beweisfuehrungKannEntfallen .offen .nein = .offen ∧
+    beweisfuehrungKannEntfallen .offen .ja = .besteht ∧
+    beweisfuehrungKannEntfallen .nein .offen = .offen ∧
     vernehmungNurEinerPartei .saeumnisfolge380 = .besteht ∧
     vernehmungNurEinerPartei .andereParteiUnerreichbar = .besteht ∧
     vernehmungNurEinerPartei .bescheinigungDerGefaehrdetenPartei = .besteht ∧
@@ -470,10 +508,12 @@ theorem befragung_375_beispiele :
     vorschriftSinngemaess 340 = .besteht ∧
     vorschriftSinngemaess 343 = .besteht ∧
     vorschriftSinngemaess 344 = .nichtGeregelt ∧
-    befragungVorErkennendemGericht true .nichtGeregelt = .besteht ∧
-    befragungVorErkennendemGericht false .nichtGeregelt = .ausgeschlossen ∧
-    befragungVorErkennendemGericht false .besteht = .nichtGeregelt ∧
-    befragungVorErkennendemGericht false .offen = .offen ∧
+    befragungVorErkennendemGericht true .nein .nein = .besteht ∧
+    befragungVorErkennendemGericht false .nein .nein = .ausgeschlossen ∧
+    befragungVorErkennendemGericht false .ja .nein = .nichtGeregelt ∧
+    befragungVorErkennendemGericht false .nein .ja = .nichtGeregelt ∧
+    befragungVorErkennendemGericht false .offen .nein = .offen ∧
+    befragungVorErkennendemGericht false .offen .ja = .nichtGeregelt ∧
     ersuchterRichterZulaessig .nein .nein = .ausgeschlossen ∧
     ersuchterRichterZulaessig .ja .nein = .nichtGeregelt ∧
     ersuchterRichterZulaessig .nein .ja = .nichtGeregelt ∧
@@ -485,6 +525,20 @@ theorem befragung_375_beispiele :
     ladungAnDiePartei false = .besteht ∧
     mangelOhneMitteilungDerTatsache false = .offen ∧
     mangelOhneMitteilungDerTatsache true = .nichtGeregelt := by decide
+
+/-- **Satz:** Liegt die Ausnahme des Satzes 2 vor (Hindernisse oder Kosten genügen, `ersuchterRichterZulaessig` ist `nichtGeregelt`), ist die Befragung nicht vor dem erkennenden Gericht keine Pflichtverletzung (§ 375 Abs 2 Satz 1 mit Satz 2). -/
+theorem ersuchter_richter_entlastet (h k : Wertung) :
+    ersuchterRichterZulaessig h k = .nichtGeregelt → befragungVorErkennendemGericht false h k = .nichtGeregelt := by
+  intro e
+  unfold befragungVorErkennendemGericht
+  simp [e]
+
+/-- **Satz:** Fehlt die Ausnahme des Satzes 2 (weder Hindernisse noch Kosten), ist die Befragung nicht vor dem erkennenden Gericht eine verfehlte Pflicht. -/
+theorem ersuchter_richter_fehlt (h k : Wertung) :
+    ersuchterRichterZulaessig h k = .ausgeschlossen → befragungVorErkennendemGericht false h k = .ausgeschlossen := by
+  intro e
+  unfold befragungVorErkennendemGericht
+  simp [e]
 
 /-- **Satz:** Der ersuchte Richter ist nie schon `besteht` zulässig: Hindernisse oder Kosten sind nur notwendige Bedingungen. -/
 theorem ersuchter_richter_nie_besteht (a b : Wertung) : ersuchterRichterZulaessig a b ≠ .besteht := by

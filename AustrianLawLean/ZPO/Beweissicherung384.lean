@@ -83,7 +83,7 @@ Eine belegte Spannung zwischen Wortlaut und Rechtsprechung gibt es in diesem Abs
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Entscheider (§ 386 Abs 2 Satz 1):** „der Vorsteher des Gerichtshofes oder der Vorsitzende des Senates“: Der Text nennt beide, ohne zu sagen, wann welcher entscheidet; das Modell lässt beide als berufen gelten (`zurEntscheidungBerufen`) und sagt nicht, welcher es im Einzelfall ist.
+* **Entscheider (§ 386 Abs 2 Satz 1):** „der Vorsteher des Gerichtshofes oder der Vorsitzende des Senates“: Der Text nennt beide, ohne zu sagen, wann welcher entscheidet; das Modell liest die beiden als Alternativen und lässt beide als berufen gelten (Lesart, `zurEntscheidungBerufen`); die andere Lesart, dass nur einer von beiden berufen ist, würde für den anderen `ausgeschlossen` geben. Der Satz `entscheider_386_lesart` zeigt die Gleichbehandlung der beiden und den Ausschluss des Senats; welcher es im Einzelfall ist, sagt das Modell nicht.
 * **Vernehmung des Gegners (§ 386 Abs 1 Satz 2):** ‚Gefahr am Verzug‘ ist eine Wertung der Eingabe; ob eine Verletzung der Vernehmungspflicht einen Verfahrensmangel begründet, sagt der Text nicht und wird nicht geregelt (zum rechtlichen Gehör: OGH RS0074920, nicht als eigene Regel modelliert).
 * **Unbekannter Gegner (§ 387 Abs 1):** Der Absatz verlangt die Ladung ‚des Gegners‘ und sagt nicht, was für einen unbekannten Gegner gilt; das Modell lässt die Pflicht dann entfallen (`ladungDesGegnersErfuellt`: `nichtGeregelt`); § 386 Abs 3 Satz 3 kennt für ihn den Curator.
 * **Sachverständige im Antrag (§ 385 Abs 1 Satz 1):** Der Text verlangt die Benennung der zu vernehmenden Zeugen und ‚allenfalls vorgeschlagenen Sachverständigen‘; eine Pflicht zum Vorschlag von Sachverständigen besteht nach dem Text nicht, die Pflicht zur Benennung der Zeugen schon (`antragsangabenErfuellt`).
@@ -95,9 +95,9 @@ Eine belegte Spannung zwischen Wortlaut und Rechtsprechung gibt es in diesem Abs
 
 Das Modul `Beweissicherung384` bildet die Paragraphen 384 bis 389 in 39 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
-* **Voraussetzungen und Gericht (`voraussetzungen_384_beispiele`, `abs2_unabhaengig_von_abs1`, `lage_gleichgueltig`, `zustaendigkeit_384_beispiele`):** Abs 1 und Abs 2 als zwei Befugnisse, die unabhängig voneinander gelten; die Lage des Rechtsstreits ist gleichgültig; das Bezirksgericht ist zuständig, wenn ein Rechtsstreit nicht anhängig ist oder ein dringender Fall vorliegt.
-* **Angaben des Antrags (`angaben_385_beispiele`):** Die vier Angaben mit der Ausnahme bei der Benennung des Gegners (`nurWenn`) und die Parteistellung nach dem materiellen Parteibegriff.
-* **Entscheidung (`entscheidung_386_beispiele`, `rechtsmittel_386_beispiele`, `rechtsmittelausschluss_nicht_pauschal`):** Die Vernehmung des Gegners hängt von drei Voraussetzungen ab (bekannt, Zustimmung nicht nachgewiesen, keine Gefahr am Verzug); der Rechtsmittelausschluss gilt für die bewilligenden und die ergänzenden Beschlüsse, nicht für die Entscheidungen über die Erörterung des Befunds.
+* **Voraussetzungen und Gericht (`voraussetzungen_384_beispiele`, `abs2_unabhaengig_von_abs1`, `abs2_genuegt_ohne_abs1`, `lage_gleichgueltig`, `zustaendigkeit_384_beispiele`):** Abs 1 und Abs 2 als zwei Befugnisse, die unabhängig voneinander gelten (für jede Besorgnis und jede Lage; `befugnisNachAbs1Oder2` prüft nur die sachliche Voraussetzung, nicht die Angaben des Antrags nach § 385 und die Form nach § 384 Abs 3); die Lage des Rechtsstreits ist gleichgültig; das Bezirksgericht ist zuständig, wenn ein Rechtsstreit nicht anhängig ist oder ein dringender Fall vorliegt.
+* **Angaben des Antrags (`angaben_385_beispiele`, `gegner_ausnahme_entlastet`, `gegner_ohne_ausnahme_verfehlt`):** Die vier Angaben mit der Ausnahme bei der Benennung des Gegners (`nurWenn`), die `gegnerBenannt` selbst aufruft (liegt die Ausnahme vor, ist die fehlende Benennung keine verfehlte Pflicht) und die Parteistellung nach dem materiellen Parteibegriff.
+* **Entscheidung (`entscheidung_386_beispiele`, `rechtsmittel_386_beispiele`, `rechtsmittelausschluss_nicht_pauschal`):** Die Vernehmung des Gegners hängt von drei Voraussetzungen ab (bekannt, Zustimmung nicht nachgewiesen, keine Gefahr am Verzug; bei offener Voraussetzung bleibt das Ergebnis offen, auch wenn der Gegner vernommen wurde); der Rechtsmittelausschluss gilt für die bewilligenden und die ergänzenden Beschlüsse, nicht für die Entscheidungen über die Erörterung des Befunds.
 * **Ladung und Kosten (`ladung_387_beispiele`, `durchfuehrung_388_beispiele`, `kosten_388_beispiele`, `ersatz_unabhaengig_von_hauptsache`):** Die Ladung samt Zustellung des Beschlusses und der Schriftsätze; die Titel an den Grenzen; die Kostentragung des Antragstellers und der Ersatz an den Gegner.
 * **Verwertung (`verwertung_389_beispiele`):** Benützung im Rechtsstreit, Würdigung nach § 272, Ergänzung.
 
@@ -105,7 +105,7 @@ Das Modul `Beweissicherung384` bildet die Paragraphen 384 bis 389 in 39 Definiti
 
 * Die Zerlegung des RIS-Textes ist nicht künstlich; jeder Absatz und Satz ist einer eigenen Stelle zugeordnet; der an der Abkürzung „§.“ geteilte Satz des § 389 Abs 2 ist derselben Definition zugeordnet.
 * Kodierung wie in `Sachverstaendige351`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
-* „kann … wenn“ in § 384 Abs 1 und 2 und § 387 Abs 2 Satz 1 ist eine Befugnis (`befugnis`) mit der genannten Voraussetzung als notwendiger Bedingung; „nur dann“ in § 385 Abs 2 Satz 2 ist `nurWenn`.
+* „kann … wenn“ in § 384 Abs 1 und 2 und § 387 Abs 2 Satz 1 ist eine Befugnis (`befugnis`) mit der genannten Voraussetzung als notwendiger Bedingung (Annahme; der Text sagt es nicht ausdrücklich); „nur dann“ in § 385 Abs 2 Satz 2 ist `nurWenn`.
 * Für den unbekannten Gegner entfällt die Pflicht zur Ladung (§ 387 Abs 1), weil niemand geladen werden kann; der Text sagt es nicht.
 
 ## Nicht modelliert
@@ -118,9 +118,10 @@ Prüfung mit `tools/mutiere.py` (17. Dezember 2026, `-j 2`): 96 Mutanten, 93 gü
 * **Sätze ohne brechenden Mutanten (4 von 13):** `lage_gleichgueltig`, `rechtsmittelausschluss_nicht_pauschal`, `kosten_388_beispiele`, `ersatz_unabhaengig_von_hauptsache`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
 * **Definitionen ohne gültigen Mutanten (13):** `sicherungNachAbs1`, `angabenBegruendenAnspruch`, `antragZuProtokollMoeglich`, `absehenVonGegnerbenennung`, `muendlicheVerhandlungVorEntscheidung`, `entscheidetAlsEinzelrichter`, `rechtsmittelGegenBeschluss`, `rechtsmittelGegenBewilligungOderVerweigerung`, `protokollVerwahrtBeimAnordnendenGericht`, `kostenDerBeweisaufnahme`, `gegnerKostenErsatz`, `kostenersatzSelbstaendigGeltendzumachen`, `kostenImHauptprozessErsetzbar`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen und Bool-Literale tauschen; `befugnis`, `nurWenn` und `Ausgang.ausWertung` gegeneinander tauschen): 25 gebildet, 25 gültig, 25 getötet, 0 überlebt; Definitionen ohne Literal und ohne Tausch (Delegation, Gleichsetzung) durch den gezielten Mutanten unten.
+* **Nach dem Review (17. Dezember 2026), geänderte Definitionen erneut geprüft** (`gegnerBenannt`, `befugnisNachAbs1Oder2` (früher `beweissicherungZulaessig`), `zurEntscheidungBerufen`; `-j 2`): 8 Mutanten, 6 gültig, 5 getötet, 1 überlebt (gleichwertig: Vertauschung der Argumente von `Wertung.und` in `befugnisNachAbs1Oder2`), 2 ungültig. Dazu drei gezielte Handmutanten, alle getötet: `| .nichtGeregelt => .nichtGeregelt` → `| .besteht => .nichtGeregelt` in `gegnerBenannt` (der alte Fehler der Verkettung); `Wertung.oder` → `Wertung.und` in `befugnisNachAbs1Oder2`; der Vorsitzende des Senats `.besteht` → `.ausgeschlossen` in `zurEntscheidungBerufen` (bricht `entscheider_386_lesart`). Der Baustein `pflichtWennVoraussetzung` (in `Gutachtenserstattung357` geändert) geht hier in `gegnerVorEntscheidungZuVernehmen` und `ladungDesGegnersErfuellt` ein; das Beispiel mit offener Gefahr und erfüllter Pflicht lautet jetzt `offen`.
 * **Überlebende:**
   * `sicherungNachAbs2` (argumente): gleichwertig: `Wertung.und` und `Wertung.oder` sind kommutativ (Wahrheitstafel nach Kleene); der Tausch ändert keinen Wert.
-  * `beweissicherungZulaessig` (argumente): gleichwertig: `Wertung.und` und `Wertung.oder` sind kommutativ (Wahrheitstafel nach Kleene); der Tausch ändert keinen Wert.
+  * `befugnisNachAbs1Oder2` (argumente): gleichwertig: `Wertung.und` und `Wertung.oder` sind kommutativ (Wahrheitstafel nach Kleene); der Tausch ändert keinen Wert.
 * **Gezielte Handmutanten (je einer, alle getötet):**
   * `sicherungNachAbs1`: `befugnis besorgnis` → `(match _lage with | .vorBeginn => befugnis besorgnis | .imVerlauf => .nichtGeregelt)` bricht `lage_gleichgueltig`, `voraussetzungen_384_beispiele`.
   * `gegnerKostenErsatz`: `Ausgang.ausWertung notwendigeKosten` → `(if _hauptsacheZugunstenDesGegners then .nichtGeregelt else Ausgang.ausWertung notwendigeKosten)` bricht `ersatz_unabhaengig_von_hauptsache`, `kosten_388_beispiele`.
@@ -157,9 +158,9 @@ def sicherungNachAbs1 (besorgnis : Wertung) (_lage : Lage384) : Ausgang :=
 def sicherungNachAbs2 (zustandFestzustellen : Bool) (rechtlichesInteresse : Wertung) : Ausgang :=
   befugnis (Wertung.und (Wertung.ofBool zustandFestzustellen) rechtlichesInteresse)
 
-/-- Ist die Sicherung des Beweises nach Abs 1 oder Abs 2 zulässig? Eine Befugnis, wenn die Voraussetzungen eines der beiden Absätze vorliegen (`oder`): Abs 2 gilt ohne die Voraussetzungen des Abs 1 (Satz `abs2_unabhaengig_von_abs1`).
+/-- Besteht die Befugnis zur Beweissicherung nach Abs 1 oder Abs 2? Die sachliche Voraussetzung: Eine Befugnis, wenn die Voraussetzungen eines der beiden Absätze vorliegen (`oder`); Abs 2 gilt ohne die Voraussetzungen des Abs 1 (Sätze `abs2_unabhaengig_von_abs1`, `abs2_genuegt_ohne_abs1`). Die Angaben des Antrags (§ 385: `antragsangabenErfuellt`, `gruendeDargelegt`, `gegnerBenannt`) und die Form (§ 384 Abs 3) sind hier nicht geprüft; ob die Beweissicherung im Ganzen zulässig ist, folgt erst aus allen diesen Bausteinen.
     * Keine eigene Stelle des Gesetzes; fasst Abs 1 und Abs 2 zusammen. -/
-def beweissicherungZulaessig (besorgnis : Wertung) (_lage : Lage384) (zustandFestzustellen : Bool) (rechtlichesInteresse : Wertung) : Ausgang :=
+def befugnisNachAbs1Oder2 (besorgnis : Wertung) (_lage : Lage384) (zustandFestzustellen : Bool) (rechtlichesInteresse : Wertung) : Ausgang :=
   befugnis (Wertung.oder besorgnis (Wertung.und (Wertung.ofBool zustandFestzustellen) rechtlichesInteresse))
 
 /-- Genügen die Angaben des Antragstellers? Ja (`besteht`), wenn sich aus ihnen lediglich ein zivilrechtlicher Anspruch ableiten lässt, zu dessen Durchsetzung, Abwehr oder Sicherung die Beweissicherung nötig ist (Wertung; OGH RS0130711): `ja` besteht, `nein` ausgeschlossen, `offen` offen.
@@ -200,15 +201,19 @@ def antragsangabenErfuellt (tatsachenAngegeben beweismittelAngegeben zeugenBeant
 def gruendeDargelegt (dargelegt : Bool) : Ausgang :=
   if dargelegt then .besteht else .ausgeschlossen
 
-/-- Hat die antragstellende Partei den Gegner benannt? Pflicht erfüllt (`besteht`), wenn benannt, sonst verfehlt (`ausgeschlossen`); die Ausnahme des Satzes 2 steht in `absehenVonGegnerbenennung`.
-    * @key p385/abs2/satz1 -/
-def gegnerBenannt (benannt : Bool) : Ausgang :=
-  if benannt then .besteht else .ausgeschlossen
-
 /-- Kann von der Benennung des Gegners abgesehen werden? Nur dann, wenn sich aus den von der Partei dargelegten Umständen ergibt, dass sie nach Lage der Sache außerstande ist, den Gegner zu bezeichnen (Wertung; `nurWenn`): `ja` nichtGeregelt (kein Umkehrschluss), `nein` ausgeschlossen, `offen` offen.
     * @key p385/abs2/satz2 -/
 def absehenVonGegnerbenennung (ausserstandeGegnerZuBezeichnen : Wertung) : Ausgang :=
   nurWenn ausserstandeGegnerZuBezeichnen
+
+/-- Hat die antragstellende Partei den Gegner benannt? Pflicht erfüllt (`besteht`), wenn benannt; sonst nur im Rahmen der Ausnahme des Satzes 2: Liegt sie vor (`absehenVonGegnerbenennung` ist dort `nichtGeregelt`, eine nur notwendige Bedingung), ist die Pflicht entfallen (`nichtGeregelt`); fehlt sie, ist die Pflicht verfehlt (`ausgeschlossen`); ist sie offen, bleibt es `offen`. Die Verkettung zeigen die Sätze `gegner_ausnahme_entlastet` und `gegner_ohne_ausnahme_verfehlt`.
+    * @key p385/abs2/satz1 -/
+def gegnerBenannt (benannt : Bool) (ausserstandeGegnerZuBezeichnen : Wertung) : Ausgang :=
+  if benannt then .besteht
+  else match absehenVonGegnerbenennung ausserstandeGegnerZuBezeichnen with
+    | .nichtGeregelt => .nichtGeregelt
+    | .offen => .offen
+    | _ => .ausgeschlossen
 
 /-- Ist der Einschreiter Gegner und damit Partei des Beweissicherungsverfahrens? Ja (`besteht`), wenn der Antragsteller ihn bezeichnet hat; sonst nach der materiellen Stellung als Anspruchsgegner, die sich aus den Behauptungen des Antrags und des einschreitenden Gegners ergibt (Wertung, OGH RS0111724: nicht der formelle Parteibegriff): `ja` besteht, `nein` nichtGeregelt, `offen` offen. Eine bloß angekündigte Inanspruchnahme im Regress begründet nach einem Landesgericht keine Parteistellung (LG RWN0000034; Wertung `anspruchsgegner` dann `nein`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu §§ 384 bis 388. -/
@@ -245,7 +250,7 @@ inductive Entscheider386 where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Ist das Organ bei Gerichtshöfen zur Entscheidung berufen? Ja (`besteht`) für den Vorsteher des Gerichtshofes und den Vorsitzenden des Senates, dem die Rechtssache zugewiesen ist; der Senat als Kollegium ist es nicht (`ausgeschlossen`); andere Organe und Gerichte, die keine Gerichtshöfe sind, regelt Satz 1 nicht (`nichtGeregelt`). Ob der Vorsteher oder der Vorsitzende berufen ist, sagt der Text nicht (siehe Spannungen).
+/-- Ist das Organ bei Gerichtshöfen zur Entscheidung berufen? Lesart: Der Text nennt beide Organe durch „oder“ nebeneinander; das Modell liest die beiden als Alternativen, von denen jede zur Entscheidung berufen sein kann, und gibt für beide `besteht` (der Satz `entscheider_386_lesart` zeigt die Gleichbehandlung, die Beispiele den Ausschluss des Senats). Die andere Lesart, dass nur einer von beiden berufen ist, würde für den anderen `ausgeschlossen` geben; wann welcher entscheidet, sagt der Text nicht und das Modell nicht (siehe Wortlautfragen). Der Senat als Kollegium ist nicht berufen (`ausgeschlossen`); andere Organe und Gerichte, die keine Gerichtshöfe sind, regelt Satz 1 nicht (`nichtGeregelt`).
     * @key p386/abs2/satz1 -/
 def zurEntscheidungBerufen (beiGerichtshof : Bool) (e : Entscheider386) : Ausgang :=
   if !beiGerichtshof then .nichtGeregelt else
@@ -254,6 +259,12 @@ def zurEntscheidungBerufen (beiGerichtshof : Bool) (e : Entscheider386) : Ausgan
   | .vorsitzenderDesSenats => .besteht
   | .senat => .ausgeschlossen
   | .sonstiger => .nichtGeregelt
+
+/-- **Satz:** Lesart der Alternative: Der Vorsteher des Gerichtshofes und der Vorsitzende des Senates sind gleich behandelt, der Senat als Kollegium nicht (der Unterschied zur ausschließenden Lesart ‚nur einer von beiden‘ ist, dass dort einer der beiden `ausgeschlossen` wäre). -/
+theorem entscheider_386_lesart (b : Bool) :
+    zurEntscheidungBerufen b .vorsteherDesGerichtshofs = zurEntscheidungBerufen b .vorsitzenderDesSenats ∧
+    (b = true → zurEntscheidungBerufen b .senat = .ausgeschlossen) := by
+  cases b <;> simp [zurEntscheidungBerufen]
 
 /-- Fällt das Organ die Entscheidung als Einzelrichter? Ja (`besteht`) für den Vorsteher und den Vorsitzenden; der Senat entscheidet nicht (`ausgeschlossen`); andere Organe regelt Satz 2 nicht (`nichtGeregelt`).
     * @key p386/abs2/satz2 -/
@@ -429,22 +440,26 @@ theorem voraussetzungen_384_beispiele :
     sicherungNachAbs2 true .offen = .offen ∧
     sicherungNachAbs2 false .ja = .ausgeschlossen ∧
     sicherungNachAbs2 false .offen = .ausgeschlossen ∧
-    beweissicherungZulaessig .ja .imVerlauf false .nein = .besteht ∧
-    beweissicherungZulaessig .nein .imVerlauf true .ja = .besteht ∧
-    beweissicherungZulaessig .nein .vorBeginn true .nein = .ausgeschlossen ∧
-    beweissicherungZulaessig .nein .vorBeginn false .ja = .ausgeschlossen ∧
-    beweissicherungZulaessig .offen .vorBeginn true .nein = .offen ∧
-    beweissicherungZulaessig .nein .vorBeginn true .offen = .offen ∧
+    befugnisNachAbs1Oder2 .ja .imVerlauf false .nein = .besteht ∧
+    befugnisNachAbs1Oder2 .nein .imVerlauf true .ja = .besteht ∧
+    befugnisNachAbs1Oder2 .nein .vorBeginn true .nein = .ausgeschlossen ∧
+    befugnisNachAbs1Oder2 .nein .vorBeginn false .ja = .ausgeschlossen ∧
+    befugnisNachAbs1Oder2 .offen .vorBeginn true .nein = .offen ∧
+    befugnisNachAbs1Oder2 .nein .vorBeginn true .offen = .offen ∧
     angabenBegruendenAnspruch .ja = .besteht ∧
     angabenBegruendenAnspruch .nein = .ausgeschlossen ∧
     angabenBegruendenAnspruch .offen = .offen ∧
     sicherstellungImBeweissicherungsverfahren true = .ausgeschlossen ∧
     sicherstellungImBeweissicherungsverfahren false = .nichtGeregelt := by decide
 
-/-- **Satz:** Die Befugnis nach Abs 2 besteht ohne die Besorgnis des Abs 1: Abs 2 gilt, ohne dass die Voraussetzungen des Abs 1 vorliegen. -/
-theorem abs2_unabhaengig_von_abs1 :
-    beweissicherungZulaessig .nein .vorBeginn true .ja = .besteht ∧
-    sicherungNachAbs1 .nein .vorBeginn = .ausgeschlossen := by decide
+/-- **Satz:** Sind der Zustand festzustellen und das rechtliche Interesse gegeben, besteht die Befugnis für jede Besorgnis des Abs 1 (`ja`, `nein`, `offen`) und in jeder Lage: Abs 2 hängt nicht von Abs 1 ab. -/
+theorem abs2_unabhaengig_von_abs1 (b : Wertung) (l : Lage384) :
+    befugnisNachAbs1Oder2 b l true .ja = .besteht := by
+  cases b <;> rfl
+
+/-- **Satz:** Fehlt die Besorgnis des Abs 1 (`nein`), genügt Abs 2 allein: Die Befugnis besteht, obwohl Abs 1 sie nicht trägt, in jeder Lage. -/
+theorem abs2_genuegt_ohne_abs1 (l : Lage384) :
+    befugnisNachAbs1Oder2 .nein l true .ja = .besteht ∧ sicherungNachAbs1 .nein l = .ausgeschlossen := ⟨rfl, rfl⟩
 
 /-- § 384 Abs 3: Gericht und Antrag zu Protokoll; Zuständigkeitsbejahung nicht überprüfbar. -/
 theorem zustaendigkeit_384_beispiele :
@@ -466,8 +481,10 @@ theorem angaben_385_beispiele :
     antragsangabenErfuellt true false false false = .ausgeschlossen ∧
     gruendeDargelegt true = .besteht ∧
     gruendeDargelegt false = .ausgeschlossen ∧
-    gegnerBenannt true = .besteht ∧
-    gegnerBenannt false = .ausgeschlossen ∧
+    gegnerBenannt true .nein = .besteht ∧
+    gegnerBenannt false .nein = .ausgeschlossen ∧
+    gegnerBenannt false .ja = .nichtGeregelt ∧
+    gegnerBenannt false .offen = .offen ∧
     absehenVonGegnerbenennung .ja = .nichtGeregelt ∧
     absehenVonGegnerbenennung .nein = .ausgeschlossen ∧
     absehenVonGegnerbenennung .offen = .offen ∧
@@ -475,6 +492,14 @@ theorem angaben_385_beispiele :
     gegnerImBeweissicherungsverfahren false .ja = .besteht ∧
     gegnerImBeweissicherungsverfahren false .nein = .nichtGeregelt ∧
     gegnerImBeweissicherungsverfahren false .offen = .offen := by decide
+
+/-- **Satz:** Liegt die Ausnahme des Satzes 2 vor (die Partei ist außerstande, den Gegner zu bezeichnen), ist die fehlende Benennung keine verfehlte Pflicht (§ 385 Abs 2 Satz 1 mit Satz 2). -/
+theorem gegner_ausnahme_entlastet :
+    gegnerBenannt false .ja = .nichtGeregelt := by decide
+
+/-- **Satz:** Ohne die Ausnahme (die Partei ist nicht außerstande, den Gegner zu bezeichnen) ist die fehlende Benennung eine verfehlte Pflicht, für jede Eingabe der Ausnahme `nein`. -/
+theorem gegner_ohne_ausnahme_verfehlt :
+    gegnerBenannt false .nein = .ausgeschlossen := by decide
 
 /-- § 386 Abs 1 bis 3: Verhandlung, Vernehmung des Gegners, Glaubhaftmachung, Entscheider, Inhalt, Curator. -/
 theorem entscheidung_386_beispiele :
@@ -485,7 +510,7 @@ theorem entscheidung_386_beispiele :
     gegnerVorEntscheidungZuVernehmen .nein false false false = .nichtGeregelt ∧
     gegnerVorEntscheidungZuVernehmen .nein true true false = .nichtGeregelt ∧
     gegnerVorEntscheidungZuVernehmen .offen true false false = .offen ∧
-    gegnerVorEntscheidungZuVernehmen .offen true false true = .besteht ∧
+    gegnerVorEntscheidungZuVernehmen .offen true false true = .offen ∧
     glaubhaftmachungAuftragbar true = .besteht ∧
     glaubhaftmachungAuftragbar false = .nichtGeregelt ∧
     zurEntscheidungBerufen true .vorsteherDesGerichtshofs = .besteht ∧

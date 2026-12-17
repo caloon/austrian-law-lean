@@ -106,13 +106,13 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 357 (11 T
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Angemessene Frist (§ 357 Abs 1 Satz 2):** „angemessene Frist“ sagt der Text nicht in Tagen; das Modul übernimmt die Mindestfrist der Rechtsprechung (OGH RS0111566, vier Wochen nach dem Untersuchungstermin) aus `Sachverstaendige351` (`fristSetzungPflicht`), mit der dortigen Behandlung kürzerer Fristen.
+* **Angemessene Frist (§ 357 Abs 1 Satz 2):** „angemessene Frist“ sagt der Text nicht in Tagen; das Modul übernimmt die Mindestfrist der Rechtsprechung (OGH RS0111566, vier Wochen nach dem Untersuchungstermin) aus `Sachverstaendige351` (`fristSetzungPflicht`), mit der dortigen Behandlung kürzerer Fristen. Satz 2 beginnt mit „Dabei“ und knüpft an die angeordnete schriftliche Begutachtung (Satz 1) an; bei mündlicher Begutachtung regelt er nichts (`fristSetzungPflicht`, Parameter ‚schriftlicheBegutachtungAngeordnet‘).
 * **Zeitpunkt der Anzeige (§ 357 Abs 1a):** „zum Zeitpunkt der Befassung oder der Bestellung“: Der Text nennt als Schwelle „mehr als zehn Verfahren“; das Modell zählt nur die Verfahren (`anzeigeSchwelle`, Grenzfälle 10 und 11) und lässt „unverzüglich“ als Wertung der Eingabe, weil der Text keine Frist nennt.
 * **„Gegebenenfalls“ (§ 357 Abs 1a):** Wann die Glaubhaftmachung der hinreichenden Vorkehrung „gegebenenfalls zugleich“ geschuldet ist, sagt der Text nicht; das Modell übernimmt die Wertung aus der Eingabe (`glaubhaftmachungDerVorkehrung`).
-* **Beeidigung nach Verzicht (§ 358 Abs 1 Satz 2):** „kann … wenn beide Parteien auf die Beeidigung verzichten“ ist als Befugnis mit der Voraussetzung des Verzichts beider Parteien gelesen (`beeidigungEntbehrlich`); ob das Gericht trotz Verzichts beeiden lassen kann, sagt der Text nicht und wird nicht geregelt.
-* **Erinnerung an den Eid (§ 358 Abs 2):** „so genügt die Erinnerung und Berufung auf den geleisteten Eid“ sagt nicht, ob dann auch der Verzicht beider Parteien noch gefragt ist; das Modell lässt die Pflicht des Satzes 1 entfallen, sobald eine der beiden Voraussetzungen erfüllt ist (`eidVorBeginnErfuellt`).
+* **Beeidigung nach Verzicht (§ 358 Abs 1 Satz 2):** „kann … wenn beide Parteien auf die Beeidigung verzichten“ ist als Befugnis mit der Voraussetzung des Verzichts beider Parteien gelesen (`beeidigungEntbehrlich`); ob das Gericht trotz Verzichts beeiden lassen kann, sagt der Text nicht und wird nicht geregelt. Dass das Gericht tatsächlich von der Beeidigung abgesehen hat, ist eine Tatsache der Eingabe (`eidVorBeginnErfuellt`, Parameter ‚gerichtHatVonDerBeeidigungAbgesehen‘); ohne sie bleibt der fehlende Eid eine verfehlte Pflicht.
+* **Erinnerung an den Eid (§ 358 Abs 2):** „so genügt die Erinnerung und Berufung auf den geleisteten Eid“ sagt nicht, ob dann auch der Verzicht beider Parteien noch gefragt ist; das Modell lässt die Pflicht des Satzes 1 entfallen, sobald eine der beiden Voraussetzungen erfüllt ist und ihre Tatsache vorliegt: beim Verzicht das Absehen des Gerichts, bei der Erinnerung die tatsächliche Erinnerung und Berufung auf den Eid (Parameter ‚erinnerungUndBerufungAufDenEid‘ von `eidVorBeginnErfuellt`).
 * **Kosten „dieses Gutachtens“ (§ 359 Abs 2 Satz 6):** Der Text nennt kein Beziehungswort; das Modell nimmt für das Ergänzungsgutachten (Satz 5) die Kostenfolge an und lässt sie für das Gutachten ohne Berücksichtigung des Fehlenden (Satz 4) `offen` (`kostenTragenSaeumige`).
-* **Ende der Frist für den Sachverständigen (§ 359 Abs 2 Satz 3):** Der Text sagt, dass der Zeitraum nicht einzurechnen ist; das Modell verlängert das Ende der Frist um die Länge des Zeitraums und nimmt keine Verschiebung nach § 126 Abs 2 vor, weil das Gericht das Ende bestimmt (`gutachtenfristEndeOhneZeitraum`).
+* **Ende der Frist für den Sachverständigen (§ 359 Abs 2 Satz 3):** Der Text sagt, dass der Zeitraum nicht einzurechnen ist; das Modell verlängert das Ende der Frist um die Länge des Zeitraums und rechnet das neue Ende mit dem Fristbaustein (`Bevollmaechtigte34.tagesfristEndeOffen`), nicht von Hand. Ob die Verlängerung wie eine gerichtliche Frist nach § 126 Abs 2 auf den nächsten Werktag rückt, sagt der Text nicht: Fällt das rechnerische Ende auf einen freien Tag (Beispiel Freitag, 25. 12. 2026), ist das Ende `offen` zwischen ihm und dem verschobenen Tag (`gutachtenfristEndeOhneZeitraum`).
 * **„Sogleich“ (§ 360 Abs 1):** Ob die Begutachtung sofort möglich ist, ist eine Wertung der Eingabe (`fristOderTagsatzungBestimmt`).
 * **Folge der unterbliebenen Verständigung (§ 360 Abs 2):** Der Text ordnet keine Folge an; das Modell sagt nur, dass die Pflicht verfehlt ist (`parteienVomEinlangenVerstaendigt`); die Rechtsprechung (OGH RS0036909) macht den Mangel nur bei entscheidender Bedeutung der Bedenken beachtlich (`verstaendigungsmangelBeachtlich`).
 * **Mehrere Sachverständige (§ 361):** „Wenn ihre Ansichten übereinstimmen“ ist eine Wertung der Eingabe; sind die Ansichten offen, bleiben beide Folgen offen (`gemeinsamesGutachtenMoeglich`, `ansichtBesondersDarzulegen`).
@@ -125,7 +125,8 @@ Das Modul `Gutachtenserstattung357` bildet die Paragraphen 357 bis 363 in 42 Def
 
 * **Beispiele (`anordnung_357_beispiele`, `mitteilung_357_beispiele`, `anzeige_357_beispiele`, `aufklaerung_357_beispiele`, `rechtsprechung_357_beispiele`):** Jeweils beide Seiten der Grenze: 27 und 28 Tage, 10 und 11 Verfahren, 28. und 29. Dezember, Verlangender Gericht, Partei und andere.
 * **Frist der Mitteilung (`mitteilung_357_beispiele`):** Die 14 Tage nach Zustellung des Auftrags am 11. Dezember 2026 enden am Freitag, 25. Dezember (Weihnachten) und rücken nach § 126 Abs 2 auf Montag, 28. Dezember; am 28. Dezember ist die Mitteilung rechtzeitig, am 29. Dezember nicht; ohne Feiertag (Zustellung am 1. Dezember) endet die Frist am 15. Dezember.
-* **Eid (`eid_358_beispiele`):** Der Eid vor dem Beginn erfüllt die Pflicht; sie entfällt bei Verzicht beider Parteien oder allgemeinem Eid; steht keines fest, ist sie verfehlt, sonst offen.
+* **Eid (`eid_358_beispiele`):** Der Eid vor dem Beginn erfüllt die Pflicht; sie entfällt, wenn das Gericht bei Verzicht beider Parteien abgesehen hat oder wenn auf den allgemeinen Eid erinnert und berufen wurde; sonst ist sie verfehlt (auch bei Verzicht, aber ohne Absehen des Gerichts), bei offenen Voraussetzungen offen.
+* **Baustein ‚Pflicht, die an eine Voraussetzung geknüpft ist‘ (`pflicht_baustein_beispiele`, `pflicht_bei_offener_voraussetzung_offen`, `pflichtWennVoraussetzung_monoton`):** Ist die Voraussetzung offen, ist das Ergebnis offen, gleich ob die Pflicht erfüllt ist; der Baustein ist monoton.
 * **Mitwirkung (`mitwirkung_359_beispiele`, `nachbringung_359_beispiele`, `kosten_359_beispiele`):** Die Pflicht des Sachverständigen und der Gerichtsauftrag; die Frist der Parteien endet am Montag, 28. Dezember, rechtzeitige Leistung und verspätete Leistung; vor der Ausarbeitung die sogleiche Berücksichtigung, danach das Ergänzungsgutachten (Satz `kosten_359_unabhaengig_vom_ausgang`: Verfahrensausgang unerheblich).
 * **Fristen und Verständigung (`frist_360_beispiele`, `verstaendigungsmangel_nie_besteht`):** Die Verständigung ist Pflicht, sobald ein schriftliches Gutachten eingelangt ist; der Mangel ist nur bei entscheidender Bedeutung beachtlich.
 * **Mehrere Sachverständige (`mehrere_361_beispiele`, `gemeinsam_oder_gesondert`):** Die beiden Folgen schließen einander aus.
@@ -136,8 +137,8 @@ Das Modul `Gutachtenserstattung357` bildet die Paragraphen 357 bis 363 in 42 Def
 
 * Die Zerlegung des RIS-Textes ist nicht künstlich; jeder Absatz und Satz ist einer eigenen Stelle zugeordnet. § 360 Abs 2 Satz 1 und 2 (und § 363 Abs 2 Satz 1 und 2) sind im RIS-Text je ein Satz, der an der Abkürzung „§.“ geteilt ist; beide Teile sind derselben Definition zugeordnet.
 * Kodierung wie in `Sachverstaendige351`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`. Eine nicht geregelte Folge ist nie `false`.
-* „kann … wenn“ (§ 358 Abs 1 Satz 2, § 361 Satz 1) ist eine Befugnis (`befugnis`): Ihre Voraussetzung ist notwendig; ohne sie ist die Befugnis ausgeschlossen.
-* Die Frist der Parteien nach § 359 Abs 2 Satz 2 ist eine gerichtliche Frist in Tagen ab Zustellung, deren Ende nach § 126 Abs 2 verschoben wird (wie `Prozessfaehigkeitsmangel.gerichtlicheFristEnde`, `Bevollmaechtigte34.tagesfristEnde`); die dem Sachverständigen gesetzte Frist wird nicht berechnet, weil das Gericht ihr Ende bestimmt.
+* „kann … wenn“ (§ 358 Abs 1 Satz 2, § 361 Satz 1, § 363 Abs 1 Satz 2) ist eine Befugnis (`befugnis`): Ihre Voraussetzung ist notwendig; ohne sie ist die Befugnis ausgeschlossen (`beeidigungEntbehrlich`, `gemeinsamesGutachtenMoeglich`, `verlangenDesGegners`). Bei § 362 Abs 2 Satz 1 und der Verlängerung der Frist ist das nicht so gelesen: Fehlen beide Voraussetzungen der neuerlichen Begutachtung, sagt der Text nichts (`nichtGeregelt`), denn ergänzende Beweisaufnahmen sind auch ohne Widersprüche zulässig (OGH RS0040632).
+* Die Frist der Parteien nach § 359 Abs 2 Satz 2 ist eine gerichtliche Frist in Tagen ab Zustellung, deren Ende nach § 126 Abs 2 verschoben wird (wie `Prozessfaehigkeitsmangel.gerichtlicheFristEnde`, `Bevollmaechtigte34.tagesfristEnde`); die dem Sachverständigen gesetzte Frist wird nicht berechnet, weil das Gericht ihr Ende bestimmt; nur ihre Verlängerung um den Zeitraum der Mitwirkung (Satz 3) rechnet das Modul mit dem Fristbaustein, mit offener Verschiebung nach § 126 Abs 2.
 * Die 14 Tage des § 357 Abs 1 Satz 3 sind eine gesetzliche Tagesfrist mit der Verschiebung nach § 126 Abs 2.
 * Die Rechtsprechung zur Mindestfrist von vier Wochen (OGH RS0111566) gilt für die Frist nach § 357 Abs 1 Satz 2 ebenso wie für die Frist in `Sachverstaendige351`; das Modul übernimmt sie, ohne neu zu entscheiden.
 * § 363 Abs 2 verweist auf § 183; das Modul ruft `Prozessleitung180.verfuegungZulaessig` für den Sachverständigenbeweis auf (Z 4, dort `befugnis`, ohne den Ausschluss bei Erklärung beider Parteien).
@@ -151,6 +152,7 @@ Nicht abgebildet sind die Gebühren und die Haftung des Sachverständigen (GebAG
 Prüfung mit `tools/mutiere.py` (17. Dezember 2026, `-j 2`): 99 Mutanten, 85 gültig, 77 getötet, 8 überlebt, 14 ungültig (Fehler in einer Definition; zählen nicht).
 * **Sätze ohne brechenden Mutanten (7 von 23):** `methode_nie_besteht`, `kosten_359_unabhaengig_vom_ausgang`, `verstaendigungsmangel_nie_besteht`, `gemeinsam_oder_gesondert`, `amtswegig_363_beispiele`, `amtswegig_unabhaengig_vom_verzicht`, `pflicht_ohne_voraussetzung_unerheblich`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (2):** `mitwirkungsfristEnde`, `amtswegigeBegutachtungNachVerzicht`: alle gültigen Mutanten dieser Definitionen sind gleichwertig (siehe Überlebende).
+* **Nach dem Review (17. Dezember 2026), geänderte Definitionen erneut geprüft** (`pflichtWennVoraussetzung`, `fristSetzungPflicht`, `eidVorBeginnErfuellt`, `gutachtenfristEndeOhneZeitraum`, `neuerlicheBegutachtungAnordenbar`; `-j 2`): 20 Mutanten, 17 gültig, 14 getötet, 3 überlebt (alle gleichwertig: Vertauschung der Argumente von `Wertung.und` und `Wertung.oder`, in `eidVorBeginnErfuellt` zweimal, in `neuerlicheBegutachtungAnordenbar` einmal), 3 ungültig. Dazu sechs gezielte Handmutanten, alle getötet: (1) `| .offen => .offen` → `| .offen => if erfuellt then .besteht else .offen` in `pflichtWennVoraussetzung` (der überlebende Review-Mutant in anderer Richtung: bricht `pflichtWennVoraussetzung_monoton`, `pflicht_bei_offener_voraussetzung_offen` und `pflicht_baustein_beispiele` im eigenen Modul); (2) die Prüfung der angeordneten schriftlichen Begutachtung in `fristSetzungPflicht` entfernt; (3) `tagesfristEndeOffen` durch `Ende.am (… + …)` ersetzt; (4) der Verzicht ohne Absehen des Gerichts in `eidVorBeginnErfuellt` genügt; (5) `.nein => .ausgeschlossen` zu `.nichtGeregelt`; (6) `Ausgang.ausWertung` zu `befugnis` in `neuerlicheBegutachtungAnordenbar`.
 * **Definitionen ohne gültigen Mutanten (7):** `methodeVorschreibbar`, `beeidigungEntbehrlich`, `erinnerungAnEidGenuegt`, `auftragAnParteienAbgesondertAnfechtbar`, `verstaendigungsmangelBeachtlich`, `anordnungBerechtigt`, `ergaenzendeBeweisaufnahmeZulaessig`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen und Bool-Literale tauschen; `befugnis`, `nurWenn` und `Ausgang.ausWertung` gegeneinander tauschen): 7 gebildet, 7 gültig, 7 getötet, 0 überlebt; Definitionen ohne Literal und ohne Tausch (Delegation, Gleichsetzung) durch den gezielten Mutanten unten.
 * **Überlebende:**
   * `mitteilungsfristEnde` (argumente): gleichwertig: Die Argumente `ereignis` und `tage` gehen nur als Summe ein (`ereignis + tage`), die Addition auf `Nat` ist kommutativ.
@@ -179,19 +181,27 @@ open AustrianLawLean.ZPO.ZeugnisVerweigerung320 (Organ)
 open AustrianLawLean.ZPO.Parteienvortraege176 (nurWenn)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026 Ende)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde tagesfristEndeOffen)
 
 /-! ## Baustein: eine Pflicht, die an eine Voraussetzung geknüpft ist -/
 
 /-- Eine Pflicht („hat … wenn“), die an eine Voraussetzung geknüpft ist: Fehlt die Voraussetzung (`nein`), regelt die Vorschrift nichts (`nichtGeregelt`); ist sie
-    erfüllt (`ja`), ist die Pflicht erfüllt (`besteht`) oder verfehlt (`ausgeschlossen`); ist sie offen, so ist eine erfüllte Pflicht `besteht` (sie wäre in beiden Fällen
-    erfüllt, feststehend schlägt offen), eine nicht erfüllte `offen`. -/
+    erfüllt (`ja`), ist die Pflicht erfüllt (`besteht`) oder verfehlt (`ausgeschlossen`); ist sie offen, so ist das Ergebnis `offen`, gleich ob die Pflicht erfüllt ist:
+    Je nachdem, wie die Voraussetzung entschieden wird, geht es als `nichtGeregelt` (Voraussetzung fehlt) oder als `besteht` bzw. `ausgeschlossen` (Voraussetzung
+    erfüllt) aus, der Baustein ist monoton (`pflichtWennVoraussetzung_monoton`). -/
 def pflichtWennVoraussetzung (voraussetzung : Wertung) (erfuellt : Bool) : Ausgang :=
   match voraussetzung with
   | .nein => .nichtGeregelt
   | .ja => if erfuellt then .besteht else .ausgeschlossen
-  | .offen => if erfuellt then .besteht else .offen
+  | .offen => .offen
+
+/-- Der Baustein ist monoton (Schnittstelle `Grundlagen.WertungSchnittstelle`): Entscheidet man die offene Voraussetzung, verfeinert sich das Ergebnis. -/
+theorem pflichtWennVoraussetzung_monoton (e : Bool) : Monoton (fun w => pflichtWennVoraussetzung w e) := by
+  intro x y h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  rcases h with h | h <;> subst h <;> cases e <;> simp [pflichtWennVoraussetzung]
 
 /-! ## Schriftliche Begutachtung (§ 357) -/
 
@@ -202,10 +212,11 @@ def schriftlicheBegutachtungAnordenbar (o : Organ) (leitetDieBeweisaufnahme : Bo
   | .erkennendesGericht => .besteht
   | .beauftragterRichter | .ersuchterRichter => if leitetDieBeweisaufnahme then .besteht else .nichtGeregelt
 
-/-- Hat das Gericht dem Sachverständigen eine angemessene Frist gesetzt? Pflicht erfüllt (`besteht`), wenn eine Frist gesetzt ist und sie angemessen ist; ohne Frist verfehlt (`ausgeschlossen`). Die Angemessenheit folgt dem Rechtssatz zur Mindestfrist von vier Wochen nach dem Untersuchungstermin (`Sachverstaendige351.gutachtensfristAngemessen`, OGH RS0111566), den dieses Modul unverändert übernimmt.
+/-- Hat das Gericht dem Sachverständigen eine angemessene Frist gesetzt? Satz 2 beginnt mit „Dabei“ und knüpft damit an die angeordnete schriftliche Begutachtung (Satz 1) an: Ist sie nicht angeordnet (mündliche Begutachtung), regelt Satz 2 nichts (`nichtGeregelt`). Ist sie angeordnet, ist die Pflicht erfüllt (`besteht`), wenn eine Frist gesetzt ist und sie angemessen ist; ohne Frist verfehlt (`ausgeschlossen`). Die Angemessenheit folgt dem Rechtssatz zur Mindestfrist von vier Wochen nach dem Untersuchungstermin (`Sachverstaendige351.gutachtensfristAngemessen`, OGH RS0111566), den dieses Modul unverändert übernimmt.
     * @key p357/abs1/satz2 -/
-def fristSetzungPflicht (fristGesetzt : Bool) (fristTageNachUntersuchung : Nat) (kuerzereAusBesonderenGruendenMoeglichOderGeboten : Wertung) : Ausgang :=
-  if fristGesetzt then
+def fristSetzungPflicht (schriftlicheBegutachtungAngeordnet fristGesetzt : Bool) (fristTageNachUntersuchung : Nat) (kuerzereAusBesonderenGruendenMoeglichOderGeboten : Wertung) : Ausgang :=
+  if !schriftlicheBegutachtungAngeordnet then .nichtGeregelt
+  else if fristGesetzt then
     AustrianLawLean.ZPO.Sachverstaendige351.gutachtensfristAngemessen fristTageNachUntersuchung kuerzereAusBesonderenGruendenMoeglichOderGeboten
   else .ausgeschlossen
 
@@ -288,11 +299,12 @@ def beeidigungEntbehrlich (verzichtBeiderParteien : Wertung) : Ausgang :=
 def erinnerungAnEidGenuegt (imAllgemeinenFuerDieArtBeeidet : Wertung) : Ausgang :=
   Ausgang.ausWertung imAllgemeinenFuerDieArtBeeidet
 
-/-- Ist die Pflicht, vor dem Beginn der Beweisaufnahme den Eid zu leisten, erfüllt? Ja (`besteht`), wenn der Eid vor dem Beginn geleistet ist. Sonst ist die Pflicht entfallen (`nichtGeregelt`), wenn von der Beeidigung abgesehen werden kann (Verzicht beider Parteien) oder die Erinnerung an den allgemein geleisteten Eid genügt; steht keines von beiden fest, ist sie verfehlt (`ausgeschlossen`), sonst `offen`.
+/-- Ist die Pflicht, vor dem Beginn der Beweisaufnahme den Eid zu leisten, erfüllt? Ja (`besteht`), wenn der Eid vor dem Beginn geleistet ist. Sonst ist die Pflicht entfallen (`nichtGeregelt`), wenn das Gericht von der Beeidigung abgesehen hat und das Absehen zulässig war (Satz 2: Verzicht beider Parteien) oder wenn der Sachverständige im Allgemeinen beeidet ist und auf den geleisteten Eid erinnert und berufen wurde (Abs 2); die Tatsachen des Absehens und der Erinnerung sind Eingaben. Sonst ist die Pflicht verfehlt (`ausgeschlossen`); sind die Voraussetzungen des Entfalls offen und keine feststeht, `offen`.
     * @key p358/abs1/satz1 -/
-def eidVorBeginnErfuellt (eidVorBeginnDerBeweisaufnahme : Bool) (verzichtBeiderParteien imAllgemeinenFuerDieArtBeeidet : Wertung) : Ausgang :=
+def eidVorBeginnErfuellt (eidVorBeginnDerBeweisaufnahme : Bool) (verzichtBeiderParteien imAllgemeinenFuerDieArtBeeidet : Wertung) (gerichtHatVonDerBeeidigungAbgesehen erinnerungUndBerufungAufDenEid : Bool) : Ausgang :=
   if eidVorBeginnDerBeweisaufnahme then .besteht
-  else match Wertung.oder verzichtBeiderParteien imAllgemeinenFuerDieArtBeeidet with
+  else match Wertung.oder (Wertung.und (Wertung.ofBool gerichtHatVonDerBeeidigungAbgesehen) verzichtBeiderParteien)
+      (Wertung.und (Wertung.ofBool erinnerungUndBerufungAufDenEid) imAllgemeinenFuerDieArtBeeidet) with
     | .ja => .nichtGeregelt
     | .nein => .ausgeschlossen
     | .offen => .offen
@@ -317,10 +329,10 @@ def auftragAnParteienAbgesondertAnfechtbar : Ausgang := .ausgeschlossen
 def mitwirkungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (tage : Nat) : Tag :=
   tagesfristEnde k zustellungDesAuftrags tage
 
-/-- Das Ende der dem Sachverständigen gesetzten Frist, wenn der Zeitraum der Mitwirkung nicht einzurechnen ist: Die Frist endet um die Länge des Zeitraums später. Das Ende bestimmt das Gericht; eine Verschiebung nach § 126 Abs 2 nimmt die Funktion nicht vor (Annahmen).
+/-- Das Ende der dem Sachverständigen gesetzten Frist, wenn der Zeitraum der Mitwirkung nicht einzurechnen ist: Die Frist endet um die Länge des Zeitraums später. Das neue Ende rechnet über den Baustein der Tagesfristen (`Bevollmaechtigte34.tagesfristEndeOffen`); ob die Verlängerung wie eine gerichtliche Frist nach § 126 Abs 2 auf den nächsten Werktag rückt, sagt der Text nicht, daher ist das Ende ein bestimmter Tag, wenn beide Lesarten übereinstimmen, sonst `offen` zwischen dem rechnerischen und dem verschobenen Ende (Annahmen).
     * @key p359/abs2/satz3 -/
-def gutachtenfristEndeOhneZeitraum (urspruenglichesEnde : Tag) (zeitraumDerMitwirkungTage : Nat) : Tag :=
-  urspruenglichesEnde + zeitraumDerMitwirkungTage
+def gutachtenfristEndeOhneZeitraum (k : Fristkalender) (urspruenglichesEnde : Tag) (zeitraumDerMitwirkungTage : Nat) : Ende :=
+  tagesfristEndeOffen k urspruenglichesEnde zeitraumDerMitwirkungTage
 
 /-- Hat der Sachverständige sein Gutachten ohne Berücksichtigung des Fehlenden zu erstatten? Ja (`besteht`), wenn die Parteien der Aufforderung nicht fristgerecht nachkommen: Die Leistung langt nicht oder nach dem Ende der Frist (§ 126 Abs 2) ein. Wurde sie rechtzeitig geleistet, regelt Satz 4 nichts (`nichtGeregelt`).
     * @key p359/abs2/satz4 -/
@@ -403,12 +415,12 @@ def gutachtenBegruendet (begruendet : Bool) : Ausgang :=
 def befundGegeben (besichtigungVorausgegangen : Bool) (kenntnisVonBelang : Wertung) (befundBeschrieben : Bool) : Ausgang :=
   pflichtWennVoraussetzung (Wertung.und (Wertung.ofBool besichtigungVorausgegangen) kenntnisVonBelang) befundBeschrieben
 
-/-- Kann das Gericht eine neuerliche Begutachtung durch dieselben oder andere Sachverständige oder mit Zuziehung anderer anordnen? Ja (`besteht`) nach erfolgreicher Ablehnung eines Sachverständigen nach Abgabe des Gutachtens (Satz 2); sonst eine Befugnis, wenn das Gutachten ungenügend erscheint (Wertung) oder verschiedene Ansichten ausgesprochen wurden (Satz 1: Voraussetzung `ungenuegend` oder `verschiedeneAnsichten`).
+/-- Kann das Gericht eine neuerliche Begutachtung durch dieselben oder andere Sachverständige oder mit Zuziehung anderer anordnen? Ja (`besteht`) nach erfolgreicher Ablehnung eines Sachverständigen nach Abgabe des Gutachtens (Satz 2); sonst, wenn das Gutachten ungenügend erscheint (Wertung) oder verschiedene Ansichten ausgesprochen wurden (Satz 1: Voraussetzung `ungenuegend` oder `verschiedeneAnsichten`): `ja` besteht, `offen` bleibt offen. Sind beide Voraussetzungen nicht erfüllt, sagt § 362 Abs 2 nichts (`nichtGeregelt`, kein Umkehrschluss auf `ausgeschlossen`): Bei Bedenken gegen den Beweiswert sind ergänzende Beweisaufnahmen auch ohne Widersprüche zulässig (OGH RS0040632, `ergaenzendeBeweisaufnahmeZulaessig`).
     * @key p362/abs2/satz1
     * @key p362/abs2/satz2 -/
 def neuerlicheBegutachtungAnordenbar (ungenuegend : Wertung) (verschiedeneAnsichten nachErfolgreicherAblehnung : Bool) : Ausgang :=
   if nachErfolgreicherAblehnung then .besteht
-  else befugnis (Wertung.oder ungenuegend (Wertung.ofBool verschiedeneAnsichten))
+  else Ausgang.ausWertung (Wertung.oder ungenuegend (Wertung.ofBool verschiedeneAnsichten))
 
 /-- Wer zur Anordnung der neuerlichen Begutachtung berechtigt ist: das Gericht und auch der beauftragte oder ersuchte Richter.
     * @key p362/abs2/satz3 -/
@@ -470,10 +482,12 @@ theorem anordnung_357_beispiele :
     schriftlicheBegutachtungAnordenbar .beauftragterRichter true = .besteht ∧
     schriftlicheBegutachtungAnordenbar .ersuchterRichter true = .besteht ∧
     schriftlicheBegutachtungAnordenbar .beauftragterRichter false = .nichtGeregelt ∧
-    fristSetzungPflicht true 28 .nein = .besteht ∧
-    fristSetzungPflicht true 27 .nein = .ausgeschlossen ∧
-    fristSetzungPflicht true 27 .ja = .offen ∧
-    fristSetzungPflicht false 60 .ja = .ausgeschlossen ∧
+    fristSetzungPflicht true true 28 .nein = .besteht ∧
+    fristSetzungPflicht true true 27 .nein = .ausgeschlossen ∧
+    fristSetzungPflicht true true 27 .ja = .offen ∧
+    fristSetzungPflicht true false 60 .ja = .ausgeschlossen ∧
+    fristSetzungPflicht false false 60 .ja = .nichtGeregelt ∧
+    fristSetzungPflicht false true 10 .nein = .nichtGeregelt ∧
     fristverlaengerungMoeglich true = .besteht ∧ fristverlaengerungMoeglich false = .nichtGeregelt := by decide
 
 /-- § 357 Abs 1 Satz 3: Der Auftrag wird am Freitag, 11. 12. 2026 zugestellt; die 14 Tage enden am Freitag, 25. 12. (Weihnachten) und rücken auf Montag, 28. 12.; am 28. 12. ist die Mitteilung rechtzeitig, am 29. 12. nicht; ohne die Angabe ist sie nicht erfüllt; ist die Einhaltung möglich, gilt Satz 3 nicht; ohne Feiertag (Zustellung 1. 12.) enden die 14 Tage am 15. 12. -/
@@ -525,12 +539,14 @@ theorem eid_358_beispiele :
     beeidigungEntbehrlich .offen = .offen ∧
     erinnerungAnEidGenuegt .ja = .besteht ∧
     erinnerungAnEidGenuegt .nein = .nichtGeregelt ∧
-    eidVorBeginnErfuellt true .nein .nein = .besteht ∧
-    eidVorBeginnErfuellt false .ja .nein = .nichtGeregelt ∧
-    eidVorBeginnErfuellt false .nein .ja = .nichtGeregelt ∧
-    eidVorBeginnErfuellt false .nein .nein = .ausgeschlossen ∧
-    eidVorBeginnErfuellt false .offen .nein = .offen ∧
-    eidVorBeginnErfuellt false .offen .ja = .nichtGeregelt := by decide
+    eidVorBeginnErfuellt true .nein .nein false false = .besteht ∧
+    eidVorBeginnErfuellt false .ja .nein true false = .nichtGeregelt ∧
+    eidVorBeginnErfuellt false .ja .nein false false = .ausgeschlossen ∧
+    eidVorBeginnErfuellt false .nein .ja false true = .nichtGeregelt ∧
+    eidVorBeginnErfuellt false .nein .ja false false = .ausgeschlossen ∧
+    eidVorBeginnErfuellt false .nein .nein true true = .ausgeschlossen ∧
+    eidVorBeginnErfuellt false .offen .nein true false = .offen ∧
+    eidVorBeginnErfuellt false .offen .ja false true = .nichtGeregelt := by decide
 
 /-- § 359 Abs 1 und Abs 2 Satz 1: Gegenstände mitteilen, fehlende Mitwirkung anzeigen. -/
 theorem mitwirkung_359_beispiele :
@@ -538,6 +554,7 @@ theorem mitwirkung_359_beispiele :
     gegenstaendeMitgeteilt true .ja false = .ausgeschlossen ∧
     gegenstaendeMitgeteilt true .nein false = .nichtGeregelt ∧
     gegenstaendeMitgeteilt true .offen false = .offen ∧
+    gegenstaendeMitgeteilt true .offen true = .offen ∧
     gegenstaendeMitgeteilt false .ja false = .nichtGeregelt ∧
     fehlendeMitwirkungAngezeigt true .ja true = .besteht ∧
     fehlendeMitwirkungAngezeigt true .ja false = .ausgeschlossen ∧
@@ -545,18 +562,26 @@ theorem mitwirkung_359_beispiele :
     fehlendeMitwirkungAngezeigt false .ja false = .nichtGeregelt ∧
     auftragAnParteienAbgesondertAnfechtbar = .ausgeschlossen := by decide
 
-/-- § 359 Abs 2 Satz 3 bis 5: Der Auftrag wird am Freitag, 11. 12. 2026 zugestellt, die Frist von 14 Tagen für die Parteien endet am Montag, 28. 12.; die Leistung am 28. 12. ist rechtzeitig (Satz 4 gilt nicht), am 29. 12. oder nie ist sie verspätet; die Frist des Sachverständigen endet um den Zeitraum später; nach der Ausarbeitung ist ein Ergänzungsgutachten geboten, vorher die sogleiche Berücksichtigung. -/
+/-- § 359 Abs 2 Satz 3 bis 5: Der Auftrag wird am Freitag, 11. 12. 2026 zugestellt, die Frist von 14 Tagen für die Parteien endet am Montag, 28. 12.; die Leistung am 28. 12. ist rechtzeitig (Satz 4 gilt nicht), am 29. 12. oder nie ist sie verspätet; die Frist des Sachverständigen endet um den Zeitraum später (am Montag, 14. 12. bei 4 Tagen ab Donnerstag, 10. 12.; fällt das rechnerische Ende auf den Feiertag Freitag, 25. 12., ist das Ende offen zwischen 25. und 28. 12.); nach der Ausarbeitung ist ein Ergänzungsgutachten geboten, vorher die sogleiche Berücksichtigung. -/
 theorem nachbringung_359_beispiele :
     mitwirkungsfristEnde kalender2026 (tagNr 2026 12 11) 14 = tagNr 2026 12 28 ∧
     gutachtenOhneFehlendes kalender2026 (tagNr 2026 12 11) 14 (some (tagNr 2026 12 28)) = .nichtGeregelt ∧
     gutachtenOhneFehlendes kalender2026 (tagNr 2026 12 11) 14 (some (tagNr 2026 12 29)) = .besteht ∧
     gutachtenOhneFehlendes kalender2026 (tagNr 2026 12 11) 14 none = .besteht ∧
-    gutachtenfristEndeOhneZeitraum (tagNr 2026 12 31) 17 = tagNr 2026 12 31 + 17 ∧
+    gutachtenfristEndeOhneZeitraum kalender2026 (tagNr 2026 12 10) 4 = .am (tagNr 2026 12 14) ∧
+    gutachtenfristEndeOhneZeitraum kalender2026 (tagNr 2026 12 18) 7 = .offen (tagNr 2026 12 25) (tagNr 2026 12 28) ∧
     nachbringungGeboten .sogleichBeruecksichtigen true true = .besteht ∧
     nachbringungGeboten .sogleichBeruecksichtigen true false = .ausgeschlossen ∧
     nachbringungGeboten .ergaenzungsgutachten true false = .besteht ∧
     nachbringungGeboten .ergaenzungsgutachten true true = .ausgeschlossen ∧
     nachbringungGeboten .ergaenzungsgutachten false false = .nichtGeregelt := by decide
+
+/-- **Satz:** Die Verlängerung der Frist des Sachverständigen endet frühestens am rechnerischen Tag (Ende des ursprünglichen Endes plus Zeitraum), nie früher (§ 359 Abs 2 Satz 3: der Zeitraum ist nicht einzurechnen). -/
+theorem gutachtenfrist_nicht_kuerzer (k : Fristkalender) (e : Tag) (n : Nat) :
+    (gutachtenfristEndeOhneZeitraum k e n).frueh = e + n := by
+  unfold gutachtenfristEndeOhneZeitraum tagesfristEndeOffen
+  simp only [Ende.aus]
+  split <;> rfl
 
 /-- § 359 Abs 2 Satz 6: Kostentragung der säumigen Parteien. -/
 theorem kosten_359_beispiele :
@@ -614,7 +639,7 @@ theorem begruendung_362_beispiele :
 theorem neuerliche_362_beispiele :
     neuerlicheBegutachtungAnordenbar .ja false false = .besteht ∧
     neuerlicheBegutachtungAnordenbar .nein true false = .besteht ∧
-    neuerlicheBegutachtungAnordenbar .nein false false = .ausgeschlossen ∧
+    neuerlicheBegutachtungAnordenbar .nein false false = .nichtGeregelt ∧
     neuerlicheBegutachtungAnordenbar .offen false false = .offen ∧
     neuerlicheBegutachtungAnordenbar .nein false true = .besteht ∧
     anordnungBerechtigt .erkennendesGericht = .besteht ∧
@@ -664,5 +689,19 @@ theorem amtswegig_unabhaengig_vom_verzicht (w : Wertung) :
 theorem pflicht_ohne_voraussetzung_unerheblich (e : Bool) :
     pflichtWennVoraussetzung .nein e = .nichtGeregelt := by
   cases e <;> rfl
+
+/-- Die Pflicht-Voraussetzung `pflichtWennVoraussetzung`: Ist die Voraussetzung offen, bleibt das Ergebnis offen, gleich ob die Pflicht erfüllt ist (die Voraussetzung `nein` ginge als `nichtGeregelt`, `ja` als `besteht` aus). -/
+theorem pflicht_bei_offener_voraussetzung_offen (e : Bool) :
+    pflichtWennVoraussetzung .offen e = .offen := by
+  cases e <;> rfl
+
+/-- Der Baustein `pflichtWennVoraussetzung` in allen Fällen. -/
+theorem pflicht_baustein_beispiele :
+    pflichtWennVoraussetzung .ja true = .besteht ∧
+    pflichtWennVoraussetzung .ja false = .ausgeschlossen ∧
+    pflichtWennVoraussetzung .nein true = .nichtGeregelt ∧
+    pflichtWennVoraussetzung .nein false = .nichtGeregelt ∧
+    pflichtWennVoraussetzung .offen true = .offen ∧
+    pflichtWennVoraussetzung .offen false = .offen := by decide
 
 end AustrianLawLean.ZPO.Gutachtenserstattung357

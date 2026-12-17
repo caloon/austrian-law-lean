@@ -34,7 +34,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 364 (12 T
 * § 364, OGH **RS0040648** (`ECLI:AT:OGH0002:1984:RS0040648`, 4Ob371/84; 4Ob341/87; 4Ob132/89; 10ObS386/89; 4Ob40/92; 1Ob644/92; 4Ob18/93; 4Ob51/95; 2Ob207/99a; 8Ob44/09t; 6Ob182/09x; 4Ob134/15g; 2015-08-11): »Dienen Erfahrungssätze nicht zur Feststellung von Tatsachen, sondern zur Ergänzung, Ausfüllung und Konkretisierung unbestimmter Rechtsbegriffe, gehören sie nicht mehr zum Beweisverfahren, sondern sind Teil der rechtlichen Beurteilung und können damit - ebenso wie Rechtssätze - auch noch im Rechtsmittelverfahren vor dem OGH gerügt und überprüft werden. - "Blütenblattmarke".« Einordnung: Erfahrungssätze zur Ergänzung, Ausfüllung und Konkretisierung unbestimmter Rechtsbegriffe gehören nicht zum Beweisverfahren, sondern zur rechtlichen Beurteilung und können noch im Rechtsmittelverfahren vor dem OGH gerügt werden; modelliert in `zustimmungDerParteienErforderlich` (Fall `erfahrungssatzFuerRechtsbegriffe`), die Überprüfbarkeit im Rechtsmittelverfahren nicht.
 * § 364, OGH **RS0040668** (`ECLI:AT:OGH0002:1984:RS0040668`, 4Ob371/84; 1Ob644/92; 4Ob39/95; 4Ob51/95; 2Ob207/99a; 2Ob112/98d; 4Ob94/04h; 17Ob27/11m; 6Ob215/11b; 2012-09-13): »Da die vom Gericht zur Ausfüllung unbestimmter Rechtsbegriffe angewendeten Erfahrungssätze wie Rechtssätze zu behandeln sind, unterliegen sie auch wie diese der Überprüfung durch die Revisionsinstanz. Hält sie das Revisionsgericht für unrichtig oder fragwürdig, kann es eine Beweisaufnahme über die tatsächliche Ansicht der maßgebenden Verkehrskreise anordnen. - "Blütenblattmarke"« Einordnung: Die zur Ausfüllung unbestimmter Rechtsbegriffe angewendeten Erfahrungssätze unterliegen wie Rechtssätze der Überprüfung durch die Revisionsinstanz, die eine Beweisaufnahme über die tatsächliche Ansicht der Verkehrskreise anordnen kann; Revisionsrecht, nicht modelliert.
 * § 364, OGH **RS0040678** (`ECLI:AT:OGH0002:1984:RS0040678`, 4Ob371/84; 5Ob154/09x; 5Ob145/09y; 2010-04-20): »Die vom Fasching als verfehlt kritisierte Neufassung des § 364 ZPO (Fasching Lehrbuch 401, 410) die den Richter bei der Verwertung seines Fachwissens an die Zustimmung der Parteien bindet, bezieht sich nur auf die Beurteilung von Tatfragen (AB 1337 BlgNr 15 GP 14 f).« Einordnung: Die Neufassung des § 364, die den Richter bei der Verwertung seines Fachwissens an die Zustimmung der Parteien bindet, bezieht sich nur auf die Beurteilung von Tatfragen; modelliert in `entscheidungOhneSachverstaendige` und `zustimmungDerParteienErforderlich` (Fall `tatsachenfeststellung`).
-* § 364, LG **RSP0000001** (`ECLI:AT:LG00199:2002:RSP0000001`, 36R64/02h; 2002-02-28): »Gemäß § 364 ZPO hat der Richter sein Fachwissen und auch die mit dessen Hilfe zu treffenden Feststellungen mit den Parteien zu erörtern (Fasching LB² Rz856). Auch am strikten Zustimmungserfordernis des §364ZPO ist festzuhalten, um den Grundsatz des "fair trial" nch Art 6 MRK abzusichern (Schumacher, Das Fachwissen des Richters, ÖJZ1999, 132; 3Ob543/93 und 4Ob2341/96k).« Einordnung: Der Richter hat sein Fachwissen und die damit zu treffenden Feststellungen mit den Parteien zu erörtern; am strikten Zustimmungserfordernis des § 364 ist festzuhalten, um den Grundsatz des fairen Verfahrens (Art 6 EMRK) abzusichern; Rechtssatz eines Landesgerichts, es stützt die Lesart der Zustimmung als notwendiger Bedingung (Satz `ohne_zustimmung_nie`); die Erörterungspflicht ist nicht eigens modelliert.
+* § 364, LG **RSP0000001** (`ECLI:AT:LG00199:2002:RSP0000001`, 36R64/02h; 2002-02-28): »Gemäß § 364 ZPO hat der Richter sein Fachwissen und auch die mit dessen Hilfe zu treffenden Feststellungen mit den Parteien zu erörtern (Fasching LB² Rz856). Auch am strikten Zustimmungserfordernis des §364ZPO ist festzuhalten, um den Grundsatz des "fair trial" nch Art 6 MRK abzusichern (Schumacher, Das Fachwissen des Richters, ÖJZ1999, 132; 3Ob543/93 und 4Ob2341/96k).« Einordnung: Der Richter hat sein Fachwissen und die damit zu treffenden Feststellungen mit den Parteien zu erörtern; am strikten Zustimmungserfordernis des § 364 ist festzuhalten, um den Grundsatz des fairen Verfahrens (Art 6 EMRK) abzusichern; Rechtssatz eines Landesgerichts, es stützt die Lesart der Zustimmung als notwendiger Bedingung (Satz `ohne_zustimmung_in_tatfrage_ausgeschlossen`); die Erörterungspflicht ist nicht eigens modelliert.
 * § 364, OGH **RS0040663** (`ECLI:AT:OGH0002:1984:RS0040663`, 4Ob371/84; 4Ob341/87; 4Ob132/89; 4Ob40/92; 2Ob133/98t; 1999-11-25): »Die Heranziehung von Erfahrungssätzen zur Ergänzung, Ausfüllung und Konkretisierung von Rechtssätzen bedarf keiner Zustimmung der Parteien. - "Blütenblattmarke".« Einordnung: Die Heranziehung von Erfahrungssätzen zur Ergänzung, Ausfüllung und Konkretisierung von Rechtssätzen bedarf keiner Zustimmung der Parteien; modelliert in `zustimmungDerParteienErforderlich` (Fall `erfahrungssatzFuerRechtsbegriffe`).
 * § 364, OGH **RS0054906** (`ECLI:AT:OGH0002:1995:RS0054906`, 4Ob51/95; 3Ob199/97d; 3Ob91/98y; 1998-06-24): »Die Eignung einer Zuwendung, zum Erwerb der Hauptware oder Hauptleistung anzulocken, ist auf Grund der Lebenserfahrung als Rechtsfrage zu lösen; wie erfolgreich die entsprechende Ankündigung tatsächlich war, ist ohne rechtliche Bedeutung.« Einordnung: Die Eignung einer Zuwendung, zum Erwerb der Hauptware anzulocken, ist auf Grund der Lebenserfahrung als Rechtsfrage zu lösen; Wettbewerbsrecht, nicht modelliert.
 * § 365, OLG Wien **RW0000386** (`ECLI:AT:OLG0009:2007:RW0000386`, 13R108/07b; 1R16/18g; 1R99/22v; 2022-09-19): »Wer Beweisführer ist, ist im Rekursverfahren gegen Aufträge zum Erlag von Kostenvorschüssen nicht überprüfbar. Kostenvorschüsse zur Deckung der zukünftigen Kosten der Gutachtenserörterung sind zulässig, deren Nichterlag bleibt aber sanktionslos. Die Anberaumung der Verhandlung zur Gutachtenserörterung bzw die Ladung des Sachverständigen darf nicht vom Erlag eines ergänzenden Kostenvorschusses abhängig gemacht werden. Einem Rekurs gegen den Auftrag zum Erlag eines Kostenvorschusses zur Deckung der zukünftigen Kosten der Gutachtenserörterung oder -ergänzung fehlt es wegen der Sanktionslosigkeit dieses Auftrages an der Beschwer. Daher ist die Höhe des aufgetragenen Vorschusses nicht überprüfbar. Im gesamten Gebührenbestimmungsverfahren - somit auch bei Rekursen gegen Aufträge zum Erlag von Kostenvorschüssen - findet kein Kostenersatz statt.« Einordnung: Kostenvorschüsse für die künftigen Kosten der Gutachtenserörterung sind zulässig, ihr Nichterlag bleibt sanktionslos, die Verhandlung darf nicht von einem ergänzenden Vorschuss abhängig gemacht werden (modelliert in `Gutachtenserstattung357.erloerterungVomVorschussAbhaengig`); das Rekursverfahren gegen Aufträge zum Erlag (Beschwer, Beweisführer, Kostenersatz) ist nicht modelliert.
@@ -64,7 +64,7 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zum prozessualen Anerk
 ## Spannungen
 
 ### Der Beschluss über den Kostenvorschuss für den Sachverständigen ist dem Grunde nach anfechtbar oder unanfechtbar
-**Art:** Instanzgericht
+**Art:** Gerichte
 
 **Wortlaut:** § 365 Satz 2: „§ 332 Abs. 2 ist sinngemäß anzuwenden.“ (`NOR12020501`) und § 332 Abs 2 Satz 2 (im Modul `ZeugenLadung327` zitiert): Der Beschluss über den Erlag sei nur hinsichtlich seiner Höhe und nur anfechtbar, wenn der Gesamtbetrag der einer Partei aufgetragenen Vorschüsse 4 000 Euro übersteigt; was „sinngemäß“ für den Sachverständigen ändert, sagt der Text nicht.
 
@@ -73,7 +73,7 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zum prozessualen Anerk
 **Modell:** Das Modell lässt die Anfechtung des Grundes `offen`, wenn der Gesamtbetrag die Grenze des § 332 Abs 2 Satz 2 übersteigt, und schließt sie darunter aus (`vorschussbeschlussAnfechtbarSv`, Gegenstand `grund`); die Anfechtung der Höhe folgt dem § 332 Abs 2 Satz 2 unverändert (Satz `hoehe_wie_beim_zeugen`). Die Betragsgrenze in RW0000073 (2 500 Euro) ist die frühere; das Modell rechnet mit der Grenze des geltenden Textes (4 000 Euro, `ZeugenLadung327.anfechtungsGrenzeCent`), die Rechtssätze sind vereinbar, wenn „sinngemäß“ den Rechtsmittelausschluss auf die Höhe unter der Grenze beschränkt; der Text sagt es nicht.
 
 ### Die Verwerfung der Ablehnung eines Sachverständigen ist abgesondert unanfechtbar, im Beweissicherungsverfahren nach einem Rechtssatz anfechtbar
-**Art:** Höchstgericht und Instanzgericht
+**Art:** Gerichte
 
 **Wortlaut:** § 366 Abs 1: „Gegen den Beschluss, durch welchen die Ablehnung eines Sachverständigen verworfen oder eine schriftliche Begutachtung angeordnet wird, findet ein abgesondertes Rechtsmittel nicht statt.“ (`NOR12020502`); der Wortlaut macht keine Ausnahme für das Beweissicherungsverfahren.
 
@@ -83,8 +83,8 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zum prozessualen Anerk
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Zustimmung der Parteien (§ 364):** „und die Parteien zustimmen“: Der Text sagt nicht, ob alle Parteien oder nur der Gegner des Beweisführers gemeint sind, noch bis wann; das Modell verlangt die Zustimmung als Wertung der Eingabe (`zuziehungUeberfluessig`, `zustimmungDerParteien`), ein `nein` schließt aus, auch wenn die Überflüssigkeit offen ist.
-* **Fälle des § 364:** „in Fällen, in welchen der Gegenstand zu seiner Beurteilung fachmännische Kenntnisse erfordert oder in welchen das Bestehen von geschäftlichen Gebräuchen in Frage kommt“: Die beiden Alternativen sind in einem Bool zusammengefasst (`fachkundeOderGebraeucheInFrage`), weil sie dieselbe Rechtsfolge haben.
+* **Zustimmung der Parteien (§ 364):** „und die Parteien zustimmen“: Der Text sagt nicht, ob alle Parteien oder nur der Gegner des Beweisführers gemeint sind, noch bis wann; das Modell verlangt die Zustimmung als Wertung der Eingabe (Parameter ‚zustimmungDerParteien‘ und ‚zuziehungUeberfluessig‘ von `entscheidungOhneSachverstaendige`), ein `nein` schließt aus, auch wenn die Überflüssigkeit offen ist.
+* **Fälle des § 364:** „in Fällen, in welchen der Gegenstand zu seiner Beurteilung fachmännische Kenntnisse erfordert oder in welchen das Bestehen von geschäftlichen Gebräuchen in Frage kommt“: Die beiden Alternativen sind in einem Bool zusammengefasst (Parameter ‚fachkundeOderGebraeucheInFrage‘ von `entscheidungOhneSachverstaendige`), weil sie dieselbe Rechtsfolge haben.
 * **Bestimmung des Betrags (§ 365 Satz 1):** „ein von ihm zu bestimmender Betrag“ und „innerhalb einer bestimmten Frist“: Betrag und Frist setzt das Gericht; das Modell rechnet nicht und lässt die Höhe unmodelliert (OGH RS0132304: dem Aufwand zu entsprechen); modelliert ist nur die Anordnung (`vorschussAnordnung`).
 * **Sinngemäß (§ 365 Satz 2):** Der Text sagt nur, dass § 332 Abs 2 sinngemäß anzuwenden ist; das Modell übernimmt die Folge des Nichterlags und die Anfechtbarkeit der Höhe der Zielnorm ohne Abweichung (`folgeNichtRechtzeitigerErlagSv`, `vorschussbeschlussAnfechtbarSv`, Sätze `erlag_wie_beim_zeugen` und `hoehe_wie_beim_zeugen`).
 * **Satzteilung (§ 366 Abs 2):** Der RIS-Text zerlegt den Satz an den Abkürzungen „§.“ in drei Stellen; alle drei sind derselben Definition zugeordnet (`abgesondertesRechtsmittel366`).
@@ -96,9 +96,9 @@ Gelesen und als nicht einschlägig gestrichen (Rechtssatz zum prozessualen Anerk
 
 Das Modul `SachverstaendigenVerfahren364` bildet die Paragraphen 364 bis 367 in 11 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
-* **Fachkunde (`fachkunde_364_beispiele`, `ohne_zustimmung_nie`):** Zustimmung der Parteien und Überflüssigkeit der Zuziehung müssen beide vorliegen (Kleene-`und`); ein `nein` bei der Zustimmung schlägt ein `offen` bei der Überflüssigkeit und umgekehrt; Erfahrungssätze für Rechtsbegriffe brauchen keine Zustimmung und fallen nicht unter § 364.
-* **Vorschuss (`vorschuss_365_beispiele`, `beweislast_unerheblich_fuer_beweisfuehrer`, `erlag_wie_beim_zeugen`, `hoehe_wie_beim_zeugen`):** Die Grenze von 4 000 Euro ist beidseitig geprüft (400 000 und 400 001 Cent); der Grund der Anordnung ist darüber `offen`, darunter ausgeschlossen.
-* **Rechtsmittel (`rechtsmittel_366_beispiele`, `auftrag_an_parteien_wie_359`):** Jeder genannte Beschluss einzeln; die Fristsetzung nach § 357 offen; der Auftrag an die Parteien stimmt mit § 359 Abs 2 Satz 2 überein.
+* **Fachkunde (`fachkunde_364_beispiele`, `ohne_zustimmung_in_tatfrage_ausgeschlossen`):** Zustimmung der Parteien und Überflüssigkeit der Zuziehung müssen beide vorliegen (Kleene-`und`); ein `nein` bei der Zustimmung schlägt ein `offen` bei der Überflüssigkeit und umgekehrt; Erfahrungssätze für Rechtsbegriffe brauchen keine Zustimmung und fallen nicht unter § 364.
+* **Vorschuss (`vorschuss_365_beispiele`, `beweislast_unerheblich_fuer_beweisfuehrer`):** Folge des Nichterlags und Anfechtung der Höhe übernehmen die Zielnorm § 332 Abs 2 unverändert (Delegation; die Sätze `erlag_wie_beim_zeugen` und `hoehe_wie_beim_zeugen` entfalten nur die Definition). Die Grenze von 4 000 Euro ist beidseitig geprüft (400 000 und 400 001 Cent); der Grund der Anordnung ist darüber `offen`, darunter ausgeschlossen.
+* **Rechtsmittel (`rechtsmittel_366_beispiele`):** Jeder genannte Beschluss einzeln; die Fristsetzung nach § 357 offen; der Auftrag an die Parteien stimmt mit § 359 Abs 2 Satz 2 überein (der Satz `auftrag_an_parteien_wie_359` entfaltet nur die Definition).
 * **Zeugenvorschriften (`zeugenvorschrift_367_beispiele`):** Die drei Werte der Wertung.
 
 **Annahmen:**
@@ -272,8 +272,8 @@ theorem fachkunde_364_beispiele :
     privatgutachtenStuetztAllein true = .ausgeschlossen ∧
     privatgutachtenStuetztAllein false = .nichtGeregelt := by decide
 
-/-- **Satz:** Ohne die Zustimmung der Parteien kann das Gericht in einer Tatfrage nicht ohne Sachverständige entscheiden, gleich wie die Überflüssigkeit der Zuziehung steht (strikt, Rechtssatz eines Landesgerichts RSP0000001). -/
-theorem ohne_zustimmung_nie (w : Wertung) :
+/-- **Satz:** Ohne die Zustimmung der Parteien kann das Gericht in einer Tatfrage, die unter die Fälle des § 364 fällt (fachmännische Kenntnisse oder geschäftliche Gebräuche in Frage: Eingabe `true`), nicht ohne Sachverständige entscheiden, gleich wie die Überflüssigkeit der Zuziehung steht (Rechtssatz eines Landesgerichts RSP0000001). Außerhalb der Fälle des § 364 regelt der Text nichts (`nichtGeregelt`), der Satz sagt dazu nichts. -/
+theorem ohne_zustimmung_in_tatfrage_ausgeschlossen (w : Wertung) :
     entscheidungOhneSachverstaendige .tatsachenfeststellung true w .nein = .ausgeschlossen := by
   cases w <;> decide
 
@@ -295,11 +295,11 @@ theorem vorschuss_365_beispiele :
 theorem beweislast_unerheblich_fuer_beweisfuehrer (b : Bool) :
     istBeweisfuehrer b true = istBeweisfuehrer b false := rfl
 
-/-- **Satz:** Für den Sachverständigen gilt bei nicht rechtzeitigem Erlag dieselbe Folge wie beim Zeugen (§ 365 Satz 2 verweist sinngemäß auf § 332 Abs 2). -/
+/-- **Satz** (Definition ausgesprochen, Beweis `rfl`): Für den Sachverständigen gilt bei nicht rechtzeitigem Erlag dieselbe Folge wie beim Zeugen (§ 365 Satz 2 verweist sinngemäß auf § 332 Abs 2). -/
 theorem erlag_wie_beim_zeugen (a b c : Bool) :
     folgeNichtRechtzeitigerErlagSv a b c = AustrianLawLean.ZPO.ZeugenLadung327.folgeNichtRechtzeitigerErlag a b c := rfl
 
-/-- **Satz:** Die Anfechtung der Höhe folgt für den Sachverständigen der Anfechtung beim Zeugen, ohne eigene Abweichung. -/
+/-- **Satz** (Definition ausgesprochen, Beweis `rfl`): Die Anfechtung der Höhe folgt für den Sachverständigen der Anfechtung beim Zeugen, ohne eigene Abweichung. -/
 theorem hoehe_wie_beim_zeugen (c : Nat) :
     vorschussbeschlussAnfechtbarSv .hoehe c = AustrianLawLean.ZPO.ZeugenLadung327.vorschussbeschlussAnfechtbar .hoehe c := rfl
 
@@ -320,7 +320,7 @@ theorem rechtsmittel_366_beispiele :
     rekursDesSachverstaendigenGegenEnthebung true = .ausgeschlossen ∧
     rekursDesSachverstaendigenGegenEnthebung false = .nichtGeregelt := by decide
 
-/-- **Satz:** Die Rechtsprechung zum Auftrag an die Parteien deckt sich mit dem Wortlaut des § 359 Abs 2 Satz 2 (‚abgesondert nicht anfechtbar‘): Beide Module geben dasselbe Ergebnis. -/
+/-- **Satz** (Definition ausgesprochen, Beweis `rfl`): Die Rechtsprechung zum Auftrag an die Parteien deckt sich mit dem Wortlaut des § 359 Abs 2 Satz 2 (‚abgesondert nicht anfechtbar‘): Beide Module geben dasselbe Ergebnis. -/
 theorem auftrag_an_parteien_wie_359 :
     abgesondertesRechtsmittel366 .auftragAnParteienUnterlagen = AustrianLawLean.ZPO.Gutachtenserstattung357.auftragAnParteienAbgesondertAnfechtbar := rfl
 
