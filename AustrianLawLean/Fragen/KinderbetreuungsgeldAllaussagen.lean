@@ -32,7 +32,9 @@ theorem frage_wochengeld_60_euro :
 /-- **Frage:** Wenn ich das Konto auf die längste Dauer von 851 Tagen ausdehne, sinkt der Tagesbetrag auf 17,64 Euro?
     **Antwort:** Offen. Das Modell rechnet den Gesamtbetrag von 15 016,10 Euro durch 851 und rundet ab: 17,64 Euro. Das
     Gesetz sagt aber nur, der Tagesbetrag verringere sich „im gleichen Verhältnis“ (§ 5 Abs 1 KBGG); wie gerundet wird,
-    steht dort nicht. Bei jeder Dauer geht dabei weniger als ein Cent je Tag verloren (`konto_rundungsverlust`). -/
+    steht dort nicht. Bei jeder Dauer geht dabei weniger als ein Cent je Tag verloren (`konto_rundungsverlust`). Die
+    Informationsseite des Bundeskanzleramts (keine Rechtsquelle, abgerufen am 17. 12. 2026) nennt für die längste Variante
+    17,65 Euro täglich; damit ergäben 851 Tage 4,05 Euro mehr als den Gesamtbetrag (`konto_851_rundung_vergleich`). -/
 theorem frage_konto_851_tage :
     kontoTagesbetragCent 851 = 1764 ∧ kontoGesamtCent - 851 * kontoTagesbetragCent 851 < 851 := by
   decide

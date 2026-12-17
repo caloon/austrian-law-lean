@@ -575,7 +575,7 @@ theorem spitze_perm {ws ws' : List Wohnsitz} (h : ws.Perm ws') : (spitze ws).Per
 
 /-- Befund (für jede Umordnung, § 1 Abs 7): Die Reihenfolge, in der die Wohnsitze aufgezählt werden, ändert das Ergebnis
     nie: Sind zwei Listen Umordnungen voneinander, liefert das Modell denselben Hauptwohnsitz (oder beide `keiner`
-    beziehungsweise `gleichstand`). Das Gesetz kennt keine Reihenfolge der Wohnsitze; das Modell führt keine ein. -/
+    beziehungsweise `gleichstand`). Im Wortlaut des § 1 Abs 7 kommt keine Reihenfolge der Wohnsitze vor; das Modell führt keine ein. -/
 theorem hauptwohnsitz_perm {ws ws' : List Wohnsitz} (h : ws.Perm ws') :
     hauptwohnsitz ws = hauptwohnsitz ws' := by
   rw [hauptwohnsitz_eq, hauptwohnsitz_eq]
@@ -606,7 +606,8 @@ theorem ohne_mittelpunkt_ueberall_egal (vor extra nach : List Wohnsitz)
   exact ohne_mittelpunkt_egal _ _ h
 
 /-- Beispiel für beide Sätze: Ein Wohnsitz ohne Mittelpunkt (Kennung 9, Naheverhältnis 99) vorn eingefügt oder
-    in der Mitte ändert nichts; umgekehrte Reihenfolge liefert denselben Hauptwohnsitz (Kennung 2). -/
+    in der Mitte ändert nichts; umgekehrte Reihenfolge liefert denselben Hauptwohnsitz (Kennung 2), und bei gleichem
+    Naheverhältnis (Kennungen 1 und 2, je 8) bleibt es in beiden Reihenfolgen beim Gleichstand. -/
 example :
     hauptwohnsitz [{ id := 9, mittelpunkt := false, naheverhaeltnis := 99 },
       { id := 1, mittelpunkt := true, naheverhaeltnis := 5 },

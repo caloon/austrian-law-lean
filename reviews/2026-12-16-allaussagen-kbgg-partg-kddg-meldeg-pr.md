@@ -1,6 +1,6 @@
 Gemini nicht verfügbar (Kontingent erschöpft); Prüfung durch einen frischen Claude-Subagenten.
 
-# Review: Allaussagen KBGG, PartG, KDDG, MeldeG (Diff gegen `upstream/main`, nur `AustrianLawLean/`)
+# Review: Allaussagen KBGG, PartG, KDDG, MeldeG (Diff gegen `main`, nur `AustrianLawLean/`)
 
 Geprüft: `KBGG/KinderbetreuungsgeldAllaussagen.lean`, `Fragen/KinderbetreuungsgeldAllaussagen.lean`, `PartG/SpendenAllaussagen.lean`,
 `Fragen/ParteienSpendenGrenzen.lean`, `KDDG/StrafenAllaussagen.lean` (neue Sätze), `MeldeG/Meldepflicht.lean` (neue Sätze).
@@ -70,6 +70,16 @@ Keine.
 | 3 | `bagatell_luecke_alle`: „ist eine Spende“ | Befund: „fällt nicht mehr unter lit h“, Schwelle 180 Euro als Annahme |
 | 3 | `bezug_grenzen`: 91 unübertragbare Tage nicht modelliert | im Kopf genannt |
 | 4 | `frage_barspende_schwelle` ohne Annahmen | Annahmen genannt |
-| 4 | KDDG „bei Aufrundung kehrte sich die Richtung um“; MeldeG Fundstelle/Gleichstand | unverändert: Hinweise zur Prosa, die Sätze selbst sind richtig (offen für die Prüfung) |
+| 4 | KDDG „bei Aufrundung kehrte sich die Richtung um“ | im Kopf und im Docstring von `rtr_liste_gegen_einzeln` als „nicht bewiesen“ gekennzeichnet (Schlussprüfung) |
+| 4 | MeldeG: Fundstelle zur Reihenfolge, Gleichstand im Beispiel | Docstring von `hauptwohnsitz_perm`: „Im Wortlaut des § 1 Abs 7 kommt keine Reihenfolge der Wohnsitze vor“; Docstring des Beispiels nennt die Gleichstand-Fälle (Schlussprüfung) |
+
+### Schlussprüfung (eigene Funde)
+
+| Klasse | Fund | Erledigung |
+|---|---|---|
+| 2 | `PartG/SpendenAllaussagen.lean`, Befund zu `bagatell_luecke_alle`: Beträge über 150 bis 180 Euro lägen „über der Meldeschwelle 2026“; der Satz beweist das Gegenteil (`n ≤ betraege2026.meldeschwelle`, also keine Meldepflicht nach § 6 Abs 2, `PartG.Meldung.meldepflichtig`) | Befund berichtigt: „liegt nicht über der Meldeschwelle 2026 (also keine Meldepflicht nach § 6 Abs 2)“ |
+| 4 | Eigene Wörter in „…“ (Hausstil: „…“ nur für Normtext): ‚keiner über 60 %‘ (KBGG-Kopf, `bonus_gdw_hoechstens_60`, `site/befunde.md`), ‚zulässig‘, ‚keine‘ (PartG), ‚Spenden‘, ‚keine Abwicklung‘ (Fragen PartG) | auf ‚…‘ umgestellt |
+| 2 | `Fragen/ParteienSpendenGrenzen.lean`, `frage_spender_an_der_grenze`: Einzelbetrag 100 Euro liegt unter den 150 Euro der lit h, die Annahme rettete die Antwort nur halb | Beispiel auf 200 Euro (Vorsumme 9 700 Euro) und 200,01 Euro umgestellt; Annahme „Spenden im Sinn des § 2 Z 5 und 5b“ genannt |
+| 3 | `KBGG/KinderbetreuungsgeldAllaussagen.lean`, Konto bei 851 Tagen: Die Informationsseite des Bundeskanzleramts zum Kinderbetreuungsgeld-Konto (abgerufen am 17. 12. 2026) nennt ‚17,65 Euro täglich‘, das Modell (abgerundet) 17,64 Euro | Kopf und Frage nennen die veröffentlichte Zahl; neuer Satz `konto_851_rundung_vergleich` (17,64 Euro: 4,46 Euro unter dem Gesamtbetrag; 17,65 Euro: 4,05 Euro darüber); der Verweis auf ein nicht vorhandenes `konto_rundungsverlust_beispiele` im Kopf ist ersetzt |
 
 Keine Rechtsauskunft. Siehe README.

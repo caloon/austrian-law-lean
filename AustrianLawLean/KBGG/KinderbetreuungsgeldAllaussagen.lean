@@ -32,16 +32,20 @@ gleichen Verhältnis“) und dass die 80 % des Wochengeldes abgerundet werden.
 
 * **Das Konto verliert durch die Rundung höchstens einen Cent je Tag** (`konto_rundungsverlust`): Der Gesamtbetrag
   (15 016,10 Euro) minus Tagesbetrag mal Dauer ist kleiner als die Dauer in Tagen, für jede Dauer über 0. Bei 851 Tagen sind
-  das 446 Cent (`konto_rundungsverlust_beispiele`). Ob das Gesetz so rundet, ist offen (Lesart).
+  das 446 Cent (Beispiel nach `konto_rundungsverlust`). Ob das Gesetz so rundet, ist offen (Lesart). Die Informationsseite
+  des Bundeskanzleramts zum Kinderbetreuungsgeld-Konto (Verwaltungsinformation ohne Datum, keine Rechtsquelle, abgerufen am
+  17. 12. 2026) nennt für die längste Variante ‚17,65 Euro täglich‘, rundet also nicht ab; mit 17,65 Euro ergäben 851 Tage
+  4,05 Euro mehr als den Gesamtbetrag (`konto_851_rundung_vergleich`).
 * **Der Tagesbetrag des Kontos liegt für jede gültige Dauer zwischen 17,64 und 41,14 Euro**
-  (`konto_tagesbetrag_bereich`) und ist nur bei 365 Tagen 41,14 Euro (`konto_tagesbetrag_365_gdw`).
+  (`konto_tagesbetrag_bereich`) und ist nur bei 365 Tagen 41,14 Euro (`konto_tagesbetrag_365_gdw`). Die Untergrenze 17,64 Euro
+  gilt für die abgerundete Lesart; die Informationsseite des Bundeskanzleramts nennt 17,65 Euro (siehe oben).
 * **Die Höchstdauer mit Wechsel** (`kontoMaxMitPartner`) steigt mit der Dauer, ist für jede gültige Dauer 456 bis 1063
   Tage (`konto_max_bereich`) und übersteigt die Dauer um mindestens 91 und höchstens 212 Tage (`konto_max_zuschlag`).
   Das Gesetz nennt nur die Endpunkte 456 und 1063; die Werte dazwischen sind die **Lesart** „verhältnismäßig“
   (91 · d / 365, abgerundet).
 * **Der Partnerschaftsbonus ist genau: je mindestens 124 Tage, keiner über 60 %** (`bonus_gdw_hoechstens_60`): Die Modellformel
   (jeder mindestens 40 %) und die **Lesart** des Gesetzestextes („wenn der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 % bezieht“) als
-  „keiner über 60 %“ (symmetrisch, für beide Elternteile) sagen für alle Tage dasselbe; wörtlich („der eine … der andere“) gelesen wäre die Bedingung fast immer erfüllt. Bis zu 310 gemeinsamen Tagen entscheidet allein die 124-Tage-Grenze (`bonus_bis_310_nur_124`); darüber
+  ‚keiner über 60 %‘ (symmetrisch, für beide Elternteile) sagen für alle Tage dasselbe; wörtlich („der eine … der andere“) gelesen wäre die Bedingung fast immer erfüllt. Bis zu 310 gemeinsamen Tagen entscheidet allein die 124-Tage-Grenze (`bonus_bis_310_nur_124`); darüber
   kann die 40-%-Grenze den Bonus verhindern: Wer 124 Tage bezieht, darf den Bonus nur behalten, wenn der andere
   höchstens 186 Tage bezieht (`bonus_bei_124_gdw`).
 * **Der Bonus setzt mindestens 248 gemeinsame Tage voraus** (`bonus_mindestens_248`) und ist bei jeder gültigen Dauer des
@@ -144,6 +148,15 @@ example :
     kontoGesamtCent - 400 * kontoTagesbetragCent 400 = 10 := by
   decide
 
+/-- **Vergleich mit der veröffentlichten Zahl (Lesart gegen Verwaltungsinformation):** Bei 851 Tagen gibt das Modell
+    (abgerundet) 17,64 Euro, 4,46 Euro unter dem Gesamtbetrag; die Informationsseite des Bundeskanzleramts nennt 17,65 Euro
+    (einen Cent mehr), und damit ergäben 851 Tage 4,05 Euro über dem Gesamtbetrag. Welche Rundung gilt, sagt § 5 Abs 1 nicht
+    („im gleichen Verhältnis“). -/
+theorem konto_851_rundung_vergleich :
+    kontoTagesbetragCent 851 = 1764 ∧ kontoGesamtCent = 851 * kontoTagesbetragCent 851 + 446 ∧
+    851 * (kontoTagesbetragCent 851 + 1) = kontoGesamtCent + 405 := by
+  decide
+
 /-- Für jede gültige Dauer (365 bis 851 Tage, § 3 Abs 1, § 5 Abs 1) liegt der Tagesbetrag des Kontos zwischen
     17,64 und 41,14 Euro. -/
 theorem konto_tagesbetrag_bereich (d : Nat) (h : kontoDauerGueltig d = true) :
@@ -203,7 +216,7 @@ example : kontoMaxMitPartner 365 = 456 ∧ kontoMaxMitPartner 600 = 749 ∧ kont
 /-! ## Partnerschaftsbonus (§ 5b) -/
 
 /-- **Äquivalenz zur symmetrischen Lesart des Gesetzestextes:** Die Modellformel (jeder mindestens 40 % der gemeinsamen Tage) ist für alle Tage
-    gleichwertig mit „keiner über 60 %“, jeweils mit mindestens 124 Tagen. Dass § 5b („der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 %“) so gemeint ist,
+    gleichwertig mit ‚keiner über 60 %‘, jeweils mit mindestens 124 Tagen. Dass § 5b („der eine Elternteil mindestens 40 % und der andere Elternteil maximal 60 %“) so gemeint ist,
     ist eine **Lesart**. -/
 theorem bonus_gdw_hoechstens_60 (a b : Nat) :
     partnerschaftsbonus a b = true ↔
