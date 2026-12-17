@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Oö. Straßengesetz 1991: Zustimmung zu Bauwerken neben öffentlichen Straßen (§ 18 Abs 1) und Anrainer (§ 2 Z 12)
@@ -39,15 +40,18 @@ Rechtssatz. Ein Rechtssatz zur Zone wurde nicht gefunden. Alles Folgende stützt
 
 ## Befunde
 
-* **Die Zone ist 8 m breit, und die Grenze gehört dazu (`zone_grenze`):** Eine Anlage in 8 m Abstand braucht die Zustimmung,
-  eine in 9 m nicht. Das ist eine Lesart: „innerhalb eines Bereichs von acht Metern“ wird als Abstand ≤ 8 m gelesen.
+* **Die Zone ist 8 m breit, und die Grenze gehört dazu (`zone_grenze`):** Eine Anlage in 8,00 m Abstand braucht die Zustimmung,
+  eine in 8,01 m nicht. Das ist eine Lesart: „innerhalb eines Bereichs von acht Metern“ wird als Abstand ≤ 8 m gelesen. Abstände
+  rechnet das Modell in ganzen Zentimetern.
 * **Die Zustimmung hängt an einer Wertung (`zustimmung_beeintraechtigt_nicht`):** Ob die gefahrlose Benützbarkeit oder
   künftige Straßenbaumaßnahmen beeinträchtigt werden, rechnet das Modell nicht aus. Ist die Beeinträchtigung ausgeschlossen, ist die
-  Zustimmung zu erteilen (Wortlaut); ist sie offen, bleibt das Ergebnis offen. Dass bei festgestellter Beeinträchtigung die
-  Zustimmung nicht zu erteilen ist, ist der Umkehrschluss (Lesart); dass sie dann verweigert werden darf, steht nicht im Wortlaut.
+  Zustimmung zu erteilen (Wortlaut); ist sie offen, bleibt das Ergebnis offen. Ist die Beeinträchtigung festgestellt, sagt das
+  Modell nur, dass die Pflicht zur Zustimmung nach Satz 3 nicht greift (`keineZustimmungspflicht`), nicht, dass die Zustimmung zu
+  versagen ist: Das wäre ein Umkehrschluss, und Satz 5 gibt die Entscheidung über die Zulässigkeit dann der Behörde. Der Ausgang ist
+  monoton und exakt in der Wertung (`pruefe_monoton_exakt`).
 * **Innen nach außen (`zone_nach_innen`):** Liegt eine Anlage in der Zone, liegt jede nähere Anlage ebenfalls in der Zone.
 * **Anrainer nach Straßenart (`anrainer_landesstrasse_ausserorts`):** Der Anrainerbereich ist außerhalb des Ortsgebiets bei
-  Landesstraßen 50 m, sonst 25 m (§ 2 Z 12; Satz prüft 25/26 m und 50/51 m). Eigentümereigenschaft ist nicht modelliert: der Bereich betrifft die Eigentümer der Grundstücke.
+  Landesstraßen 50 m, sonst 25 m (§ 2 Z 12; Satz prüft 25,00/25,01 m und 50,00/50,01 m). Eigentümereigenschaft ist nicht modelliert: der Bereich betrifft die Eigentümer der Grundstücke.
 
 ## Nicht modelliert
 
@@ -57,28 +61,30 @@ Rechtssatz. Ein Rechtssatz zur Zone wurde nicht gefunden. Alles Folgende stützt
   darunter fällt.
 * **Anrainer nach „Verkehrsflächen des Landes“ (§ 2 Z 12):** Das Modell nimmt dafür den Parameter `landesstrasse`; ob jede
   Verkehrsfläche des Landes eine Landesstraße im Sinn des Modells ist, ist eine Lesart.
-* **Landesstraßen aus übertragenen Bundesstraßen (§ 40a Abs 3 Z 3):** Für sie gilt statt 8 m eine Zone von 15 m; `zonenTiefe` und
-  `zone_grenze` gelten nur für die übrigen öffentlichen Straßen.
 * **Bebauungsplan (§ 18 Abs 1 Satz 1 „soweit der Bebauungsplan nichts anderes festlegt“):** Die Zone gilt nur, soweit kein
   Bebauungsplan eine andere Regelung trifft. Das Modell rechnet ohne Bebauungsplan.
-* **§ 40a Abs 3 Z 3 (15 m):** Die Zone von 15 m für Landesstraßen aus übertragenen Bundesstraßen ist nicht als eigener Satz
-  formalisiert, weil die Zuordnung einer Straße zu Abs 1 (gebaut) oder Abs 2 (Widmung nach § 11) eine Tatsachenfrage ist.
-* **§ 18 Abs 1 Satz 4 und 5 (Vertrag, Frist von sechs Wochen, Bescheid):** nur der Wortlaut, nicht das Verfahren.
+* **Landesstraßen aus übertragenen Bundesstraßen (§ 40a Abs 3 Z 3, 15 m):** Für sie gilt statt 8 m eine Zone von 15 m; `zonenTiefe`
+  und `zone_grenze` gelten nur für die übrigen öffentlichen Straßen. Die Zone von 15 m ist nicht als eigener Satz formalisiert, weil
+  die Zuordnung einer Straße zu Abs 1 (gebaut) oder Abs 2 (Widmung nach § 11) eine Tatsachenfrage ist.
+* **§ 18 Abs 1 Satz 4 und 5 (Vertrag, Frist von sechs Wochen, Bescheid):** nicht modelliert. Wird die Zustimmung nicht oder nicht
+  binnen sechs Wochen erteilt, entscheidet die Behörde über die Zulässigkeit; das Modell sagt darüber nichts.
 * **§ 18 Abs 3 (Bestand):** Bauwerke, die nach früherem Recht rechtmäßig errichtet wurden, bleiben unberührt; nicht prüfbar ohne Baugeschichte.
 * **Bauordnung und Baurecht des Landes:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
 
--- Modultabelle: §§ 2, 18, 40a Oö. StrG 1991, VwGH 99/05/0137 (Wortlaut) | `zone_grenze`, `zone_nach_innen`, `zustimmung_beeintraechtigt_nicht`, `anrainer_landesstrasse_ausserorts`
+-- Modultabelle: §§ 2, 18, 40a Oö. StrG 1991, VwGH 99/05/0137 (Wortlaut) | `zone_grenze`, `zustimmung_beeintraechtigt_nicht`, `pruefe_monoton_exakt`, `anrainer_landesstrasse_ausserorts`
 
 namespace AustrianLawLean.OoeStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
-/-- Zonentiefe des § 18 Abs 1: „innerhalb eines Bereichs von acht Metern neben dem Straßenrand“, in Metern. -/
-def zonenTiefe : Nat := 8
+/-- Zonentiefe des § 18 Abs 1: „innerhalb eines Bereichs von acht Metern neben dem Straßenrand“, in Zentimetern. Alle Abstände
+    des Moduls sind ganze Zentimeter vom Straßenrand (§ 2 Z 11). -/
+def zonenTiefe : Nat := 800
 
-/-- Lesart: „innerhalb eines Bereichs von acht Metern“ umfasst den Abstand von acht Metern selbst (Abstand ≤ 8). -/
+/-- Lesart: „innerhalb eines Bereichs von acht Metern“ umfasst den Abstand von acht Metern selbst (Abstand ≤ 800 cm). -/
 def inZone (abstand : Nat) : Bool := decide (abstand ≤ zonenTiefe)
 
 /-- Ergebnis für eine Anlage neben einer öffentlichen Straße nach § 18 Abs 1 ohne Bebauungsplan. -/
@@ -87,11 +93,16 @@ inductive Ergebnis where
   | keineZustimmungNoetig
   /-- In der Zone; die Zustimmung ist nach Satz 3 zu erteilen. -/
   | zustimmungErteilbar
-  /-- In der Zone; die Zustimmung ist nicht zu erteilen (Beeinträchtigung festgestellt; Umkehrschluss, Lesart). -/
-  | zustimmungNichtErteilbar
+  /-- In der Zone; eine Beeinträchtigung ist festgestellt, die Pflicht zur Zustimmung nach Satz 3 greift nicht. Ob die
+      Straßenverwaltung trotzdem zustimmt und wie die Behörde nach Satz 5 entscheidet, sagt das Modell nicht (kein Umkehrschluss
+      auf „zu versagen“). -/
+  | keineZustimmungspflicht
   /-- In der Zone; ob die Zustimmung zu erteilen ist, ist nicht entschieden. -/
   | offen
   deriving DecidableEq, Repr
+
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
 
 /-- § 18 Abs 1 Satz 1 (ohne Bebauungsplan): die Zustimmung der Straßenverwaltung ist nötig. -/
 def zustimmungNoetig (abstand : Nat) : Bool := inZone abstand
@@ -102,7 +113,7 @@ def pruefe (abstand : Nat) (beeintraechtigt : Wertung) : Ergebnis :=
   if inZone abstand then
     match beeintraechtigt with
     | nein => .zustimmungErteilbar
-    | ja => .zustimmungNichtErteilbar
+    | ja => .keineZustimmungspflicht
     | offen => .offen
   else .keineZustimmungNoetig
 
@@ -112,20 +123,20 @@ inductive Lage where
   | ausserhalb
   deriving DecidableEq, Repr
 
-/-- § 2 Z 12: Breite des Anrainerbereichs in Metern. Bei Landesstraßen außerhalb des Ortsgebiets 50 m, sonst 25 m. -/
+/-- § 2 Z 12: Breite des Anrainerbereichs in Zentimetern. Bei Landesstraßen außerhalb des Ortsgebiets 50 m, sonst 25 m. -/
 def anrainerBreite (lage : Lage) (landesstrasse : Bool) : Nat :=
   match lage, landesstrasse with
-  | .ausserhalb, true => 50
-  | _, _ => 25
+  | .ausserhalb, true => 5000
+  | _, _ => 2500
 
-/-- § 2 Z 12: ist ein Grundstück mit Abstand `abstand` Anrainer (Lesart: innerhalb des Bereichs ≤ Breite)? -/
+/-- § 2 Z 12: ist ein Grundstück mit Abstand `abstand` (Zentimeter) Anrainer (Lesart: innerhalb des Bereichs ≤ Breite)? -/
 def istAnrainer (lage : Lage) (landesstrasse : Bool) (abstand : Nat) : Bool :=
   decide (abstand ≤ anrainerBreite lage landesstrasse)
 
 /-! ## Sätze -/
 
-/-- **Satz (Zonengrenze, § 18 Abs 1):** In 8 m Abstand ist die Zustimmung nötig, in 9 m nicht. -/
-theorem zone_grenze : zustimmungNoetig 8 = true ∧ zustimmungNoetig 9 = false := by
+/-- **Satz (Zonengrenze, § 18 Abs 1):** In 8,00 m Abstand ist die Zustimmung nötig, in 8,01 m nicht. -/
+theorem zone_grenze : zustimmungNoetig 800 = true ∧ zustimmungNoetig 801 = false := by
   decide
 
 /-- **Satz (Zone nach innen):** Wer näher an der Straße baut als eine Anlage in der Zone, liegt ebenfalls in der Zone. -/
@@ -135,36 +146,53 @@ theorem zone_nach_innen (a b : Nat) (h : a ≤ b) (hb : inZone b = true) : inZon
   omega
 
 /-- **Satz (Zustimmung nach der Wertung):** In der Zone ist die Zustimmung zu erteilen, wenn die Beeinträchtigung
-    ausgeschlossen ist (Wortlaut). Bei festgestellter Beeinträchtigung liefert das Modell „nicht erteilbar“ (Umkehrschluss,
-    Lesart), bei offener Wertung „offen“. -/
+    ausgeschlossen ist (Wortlaut). Bei festgestellter Beeinträchtigung greift nur die Pflicht zur Zustimmung nicht (kein
+    Umkehrschluss auf „zu versagen“), bei offener Wertung bleibt das Ergebnis offen. -/
 theorem zustimmung_beeintraechtigt_nicht (a : Nat) (ha : inZone a = true) :
-    pruefe a nein = .zustimmungErteilbar ∧ pruefe a ja = .zustimmungNichtErteilbar ∧ pruefe a offen = .offen := by
+    pruefe a nein = .zustimmungErteilbar ∧ pruefe a ja = .keineZustimmungspflicht ∧ pruefe a offen = .offen := by
   unfold pruefe
   simp [ha]
 
+/-- **Satz (Offen-Ausgang monoton und exakt, `Grundlagen.WertungSchnittstelle`):** Bei festem Abstand ist `pruefe` in der Wertung
+    monoton (eine entschiedene Antwort bleibt, wenn die Wertung entschieden wird) und exakt (offen nur in der Zone bei offener
+    Wertung, und dann gehen die beiden Entscheidungen der Wertung verschieden aus). -/
+theorem pruefe_monoton_exakt (a : Nat) :
+    letI := Verfeinerbar.flach Ergebnis.offen
+    Monoton (pruefe a) ∧ Exakt (pruefe a) := by
+  letI := Verfeinerbar.flach Ergebnis.offen
+  by_cases h : inZone a = true
+  · exact flach_monoton_exakt Ergebnis.offen (fun w : Wertung => w) (fun _ => .keineZustimmungspflicht)
+      (fun _ => .zustimmungErteilbar) (fun w => by cases w <;> simp [pruefe, h]) (fun _ _ hw => hw) exakt_wertung
+      (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by decide) (fun _ => by decide) (fun _ _ => by decide)
+  · have hc : ∀ w, pruefe a w = .keineZustimmungNoetig := fun w => by simp [pruefe, h]
+    refine ⟨fun w w' _ => Or.inr (by rw [hc w, hc w']), fun w ho => (ho ?_).elim⟩
+    show pruefe a w ≠ Ergebnis.offen
+    rw [hc w]; decide
+
 /-- **Satz (Anrainer, § 2 Z 12):** Bei einer Landesstraße außerhalb des Ortsgebiets reicht der Anrainerbereich bis 50 m,
-    bei einer Gemeindestraße im Ortsgebiet nur bis 25 m. -/
+    bei einer Gemeindestraße im Ortsgebiet und bei einer anderen Straße außerhalb des Ortsgebiets nur bis 25 m (je die Grenze
+    und ein Zentimeter darüber). -/
 theorem anrainer_landesstrasse_ausserorts :
-    istAnrainer .ausserhalb true 50 = true ∧ istAnrainer .ausserhalb true 51 = false ∧
-      istAnrainer .ortsgebiet false 25 = true ∧ istAnrainer .ortsgebiet false 26 = false ∧
-      istAnrainer .ausserhalb false 25 = true ∧ istAnrainer .ausserhalb false 26 = false := by
+    istAnrainer .ausserhalb true 5000 = true ∧ istAnrainer .ausserhalb true 5001 = false ∧
+      istAnrainer .ortsgebiet false 2500 = true ∧ istAnrainer .ortsgebiet false 2501 = false ∧
+      istAnrainer .ausserhalb false 2500 = true ∧ istAnrainer .ausserhalb false 2501 = false := by
   decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Beispiel: ein Carport in 5 m Abstand braucht die Zustimmung, und sie ist zu erteilen, wenn die Benützbarkeit nicht leidet. -/
-example : pruefe 5 .nein = .zustimmungErteilbar := by decide
+example : pruefe 500 .nein = .zustimmungErteilbar := by decide
 
 /-- Beispiel: ein Zaun in 12 m Abstand liegt außerhalb der Zone. -/
-example : pruefe 12 .ja = .keineZustimmungNoetig := by decide
+example : pruefe 1200 .ja = .keineZustimmungNoetig := by decide
 
 /-- Beispiel: eine Hecke in 8 m Abstand, deren Beeinträchtigung offen ist, bleibt offen. -/
-example : pruefe 8 .offen = .offen := by decide
+example : pruefe 800 .offen = .offen := by decide
 
-/-- Beispiel: Eine Hecke in 3 m Abstand, deren Beeinträchtigung festgestellt ist, ist nicht zustimmungsfähig (Umkehrschluss, Lesart). -/
-example : pruefe 3 .ja = .zustimmungNichtErteilbar := by decide
+/-- Beispiel: Bei einer Hecke in 3 m Abstand, deren Beeinträchtigung festgestellt ist, greift die Pflicht zur Zustimmung nicht. -/
+example : pruefe 300 .ja = .keineZustimmungspflicht := by decide
 
-/-- Beispiel: Eine Anlage in 9 m Abstand braucht keine Zustimmung, auch wenn die Beeinträchtigung festgestellt wäre. -/
-example : pruefe 9 .ja = .keineZustimmungNoetig := by decide
+/-- Beispiel: Eine Anlage in 8,01 m Abstand braucht keine Zustimmung, auch wenn die Beeinträchtigung festgestellt wäre. -/
+example : pruefe 801 .ja = .keineZustimmungNoetig := by decide
 
 end AustrianLawLean.OoeStrG.Bauabstand

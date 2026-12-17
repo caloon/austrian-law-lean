@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Kärntner Straßengesetz 2017 (K-StrG 2017): Bauten außerhalb des Ortsgebiets an Straßen (§ 48) und Zustimmung (§ 49)
@@ -35,8 +36,8 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 ## Befunde
 
 * **Die 15-m-Zone gilt für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (Annahme, `abs1Pruefe` prüft die Straßenart nicht; `abs1_grenze` beweist nur 15/16 m):** Auf einer
-  Landesstraße ist eine bauliche Anlage in 15 m Abstand ohne Ausnahme verboten, in 16 m nicht. Die Grenze gehört zur Zone
-  (Lesart: „innerhalb einer Entfernung von 15 m“ als Abstand ≤ 15).
+  Landesstraße ist eine bauliche Anlage in 15,00 m Abstand ohne Ausnahme verboten, in 15,01 m nicht. Die Grenze gehört zur Zone
+  (Lesart: „innerhalb einer Entfernung von 15 m“ als Abstand ≤ 15 m). Abstände rechnet das Modell in ganzen Zentimetern.
 * **Auf anderen Straßen gilt eine Mindestentfernung von vier Metern (`abs2_mindest_vier`):** Darunter hilft nur eine Ausnahme,
   und die Ausnahme hat eine Untergrenze: zwei Meter bei Gebäuden, ein Meter bei Einfriedungen. Für „sonstige Anlagen“ nennt
   der Wortlaut keine Untergrenze (`sonstige_ohne_untergrenze`, Lesart unten).
@@ -48,6 +49,8 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 * **Ermessen (Abs 2):** Die Straßenverwaltung „darf“ in berücksichtigungswürdigen Fällen auf Antrag zulassen. Das Modell führt
   die Ausnahme als Wertung (Ermessen), nicht als Anspruch. Das Merkmal „berücksichtigungswürdig“ ist eine Wertung und nicht
   formalisiert; die Wertung `ja` heißt deshalb nur „Ausnahme erteilbar“.
+* **Offen nur, wo die Wertung entscheidet (`abs1_monoton_exakt`, `abs2_monoton_exakt`):** Beide Prüfungen sind in der Wertung
+  monoton und exakt; außerhalb der Zone, bei eingehaltenen vier Metern und unter der Untergrenze ist das Ergebnis entschieden.
 
 ## Nicht modelliert
 
@@ -67,12 +70,13 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
 * **§ 49 Abs 2 bis 4 (Beseitigung, Schneeräumung):** nur der Wortlaut in der Übersicht.
 -/
 
--- Modultabelle: §§ 47 bis 49 K-StrG 2017 | `abs1_grenze`, `abs2_mindest_vier`, `ausnahme_untergrenze`, `sonstige_ohne_untergrenze`, `zone_nach_innen`
+-- Modultabelle: §§ 47 bis 49 K-StrG 2017 | `abs1_grenze`, `abs2_mindest_vier`, `ausnahme_untergrenze`, `sonstige_ohne_untergrenze`, `abs2_monoton_exakt`
 
 namespace AustrianLawLean.KtnStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Art der Anlage: bauliche Anlagen nach § 6 lit a und b der Bauordnung, Gebäude, Einfriedungen oder sonstige Anlagen. -/
 inductive Anlage where
@@ -81,16 +85,17 @@ inductive Anlage where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 48 Abs 1: Zone in Metern für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets. -/
-def landesZone : Nat := 15
+/-- § 48 Abs 1: Zone in Zentimetern für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets. Alle Abstände des
+    Moduls sind ganze Zentimeter vom Straßenrand (§ 7 Abs 3). -/
+def landesZone : Nat := 1500
 
-/-- § 48 Abs 2: Mindestentfernung in Metern für andere öffentliche Straßen außerhalb des Ortsgebiets. -/
-def mindestEntfernung : Nat := 4
+/-- § 48 Abs 2: Mindestentfernung in Zentimetern für andere öffentliche Straßen außerhalb des Ortsgebiets. -/
+def mindestEntfernung : Nat := 400
 
-/-- § 48 Abs 2 Satz 2: Untergrenze der Ausnahme in Metern. `none`: der Wortlaut nennt keine Untergrenze (Lesart: Untergrenze 0). -/
+/-- § 48 Abs 2 Satz 2: Untergrenze der Ausnahme in Zentimetern. `none`: der Wortlaut nennt keine Untergrenze (Lesart: Untergrenze 0). -/
 def ausnahmeUntergrenze : Anlage → Option Nat
-  | .gebaeude => some 2
-  | .einfriedung => some 1
+  | .gebaeude => some 200
+  | .einfriedung => some 100
   | .sonstige => none
 
 /-- Ergebnis für eine Anlage nach § 48 Abs 1 (Landes- und Eisenbahnzufahrtsstraße, außerhalb des Ortsgebiets). -/
@@ -105,6 +110,9 @@ inductive Ergebnis1 where
   /-- Innerhalb der Zone, Ausnahme offen. -/
   | offen
   deriving DecidableEq, Repr
+
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis1 := Verfeinerbar.flach Ergebnis1.offen
 
 /-- § 48 Abs 1: `ausnahme` ist die Wertung, ob die Straßenverwaltung die Ausnahme zustimmt (Rücksichten der Straßenerhaltung
     nicht beeinträchtigt). -/
@@ -128,6 +136,9 @@ inductive Ergebnis2 where
   | offen
   deriving DecidableEq, Repr
 
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis2 := Verfeinerbar.flach Ergebnis2.offen
+
 /-- § 48 Abs 2: `ausnahme` ist die Wertung, ob die Straßenverwaltung auf Antrag eine geringere Entfernung zulässt. Fehlt im
     Wortlaut eine Untergrenze (sonstige Anlagen), gilt die Untergrenze 0 (Lesart). -/
 def abs2Pruefe (anlage : Anlage) (abstand : Nat) (ausnahme : Wertung) : Ergebnis2 :=
@@ -141,27 +152,27 @@ def abs2Pruefe (anlage : Anlage) (abstand : Nat) (ausnahme : Wertung) : Ergebnis
 
 /-! ## Sätze -/
 
-/-- **Satz (Zonengrenze, § 48 Abs 1):** Auf einer Landesstraße ist eine Anlage in 15 m Abstand ohne Ausnahme verboten, in 16 m
-    liegt sie außerhalb der Zone. -/
-theorem abs1_grenze : abs1Pruefe 15 nein = .verboten ∧ abs1Pruefe 16 nein = .ausserhalbZone := by
+/-- **Satz (Zonengrenze, § 48 Abs 1):** Auf einer Landesstraße ist eine Anlage in 15,00 m Abstand ohne Ausnahme verboten, in
+    15,01 m liegt sie außerhalb der Zone. -/
+theorem abs1_grenze : abs1Pruefe 1500 nein = .verboten ∧ abs1Pruefe 1501 nein = .ausserhalbZone := by
   decide
 
-/-- **Satz (Mindestentfernung, § 48 Abs 2):** Bei vier Metern ist die Entfernung eingehalten, bei drei nicht. -/
-theorem abs2_mindest_vier : abs2Pruefe .gebaeude 4 nein = .ausreichend ∧ abs2Pruefe .gebaeude 3 nein = .zuNah := by
+/-- **Satz (Mindestentfernung, § 48 Abs 2):** Bei 4,00 m ist die Entfernung eingehalten, bei 3,99 m nicht. -/
+theorem abs2_mindest_vier : abs2Pruefe .gebaeude 400 nein = .ausreichend ∧ abs2Pruefe .gebaeude 399 nein = .zuNah := by
   decide
 
 /-- **Satz (Untergrenze der Ausnahme, § 48 Abs 2 Satz 2):** Bei Gebäuden genügen zwei Meter, bei Einfriedungen ein Meter, darunter
-    nicht. Die Ausnahme ist bis zur Untergrenze wirksam. -/
+    nicht (je die Grenze und ein Zentimeter darunter). Die Ausnahme ist bis zur Untergrenze wirksam. -/
 theorem ausnahme_untergrenze :
-    abs2Pruefe .gebaeude 2 ja = .ausnahmeZulaessig ∧ abs2Pruefe .gebaeude 1 ja = .zuNah ∧
-      abs2Pruefe .einfriedung 1 ja = .ausnahmeZulaessig ∧ abs2Pruefe .einfriedung 0 ja = .zuNah := by
+    abs2Pruefe .gebaeude 200 ja = .ausnahmeZulaessig ∧ abs2Pruefe .gebaeude 199 ja = .zuNah ∧
+      abs2Pruefe .einfriedung 100 ja = .ausnahmeZulaessig ∧ abs2Pruefe .einfriedung 99 ja = .zuNah := by
   decide
 
 /-- **Satz (sonstige Anlagen ohne Untergrenze, Lesart):** Für sonstige Anlagen nennt der Wortlaut keine Untergrenze der Ausnahme; die
     Ausnahme ist dann nur durch die Wertung begrenzt. Ohne Ausnahme bleibt es bei „zu nah“. -/
 theorem sonstige_ohne_untergrenze :
-    abs2Pruefe .sonstige 3 ja = .ausnahmeZulaessig ∧ abs2Pruefe .sonstige 3 nein = .zuNah ∧
-      abs2Pruefe .sonstige 4 nein = .ausreichend := by
+    abs2Pruefe .sonstige 0 ja = .ausnahmeZulaessig ∧ abs2Pruefe .sonstige 399 nein = .zuNah ∧
+      abs2Pruefe .sonstige 400 nein = .ausreichend := by
   decide
 
 /-- **Satz (Zone nach innen, § 48 Abs 1):** Liegt eine Anlage in der 15-m-Zone, liegt jede nähere ebenfalls darin. -/
@@ -174,24 +185,56 @@ theorem zone_nach_innen (a b : Nat) (h : a ≤ b) (hb : abs1Pruefe b nein ≠ .a
     simp [haz]
   · simp [hbz] at hb
 
+/-- **Satz (Offen-Ausgang, § 48 Abs 1):** Bei festem Abstand ist `abs1Pruefe` in der Wertung monoton und exakt. -/
+theorem abs1_monoton_exakt (abstand : Nat) :
+    letI := Verfeinerbar.flach Ergebnis1.offen
+    Monoton (abs1Pruefe abstand) ∧ Exakt (abs1Pruefe abstand) := by
+  by_cases h : abstand ≤ landesZone
+  · exact flach_monoton_exakt Ergebnis1.offen (fun w : Wertung => w) (fun _ => .ausnahmeZulaessig) (fun _ => .verboten)
+      (fun w => by cases w <;> simp [abs1Pruefe, h]) (fun _ _ hw => hw) exakt_wertung
+      (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by decide) (fun _ => by decide) (fun _ _ => by decide)
+  · have hc : ∀ w, abs1Pruefe abstand w = .ausserhalbZone := fun w => by simp [abs1Pruefe, h]
+    refine ⟨fun w w' _ => Or.inr (by rw [hc w, hc w']), fun w ho => (ho ?_).elim⟩
+    show abs1Pruefe abstand w ≠ Ergebnis1.offen
+    rw [hc w]; decide
+
+/-- **Satz (Offen-Ausgang, § 48 Abs 2):** Bei fester Anlage und festem Abstand ist `abs2Pruefe` in der Wertung monoton und
+    exakt: offen nur zwischen Untergrenze und vier Metern bei offener Wertung. -/
+theorem abs2_monoton_exakt (anlage : Anlage) (abstand : Nat) :
+    letI := Verfeinerbar.flach Ergebnis2.offen
+    Monoton (abs2Pruefe anlage abstand) ∧ Exakt (abs2Pruefe anlage abstand) := by
+  by_cases h1 : mindestEntfernung ≤ abstand
+  · have hc : ∀ w, abs2Pruefe anlage abstand w = .ausreichend := fun w => by simp [abs2Pruefe, h1]
+    refine ⟨fun w w' _ => Or.inr (by rw [hc w, hc w']), fun w ho => (ho ?_).elim⟩
+    show abs2Pruefe anlage abstand w ≠ Ergebnis2.offen
+    rw [hc w]; decide
+  · by_cases h2 : (ausnahmeUntergrenze anlage).getD 0 ≤ abstand
+    · exact flach_monoton_exakt Ergebnis2.offen (fun w : Wertung => w) (fun _ => .ausnahmeZulaessig) (fun _ => .zuNah)
+        (fun w => by cases w <;> simp [abs2Pruefe, h1, h2]) (fun _ _ hw => hw) exakt_wertung
+        (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by decide) (fun _ => by decide) (fun _ _ => by decide)
+    · have hc : ∀ w, abs2Pruefe anlage abstand w = .zuNah := fun w => by simp [abs2Pruefe, h1, h2]
+      refine ⟨fun w w' _ => Or.inr (by rw [hc w, hc w']), fun w ho => (ho ?_).elim⟩
+      show abs2Pruefe anlage abstand w ≠ Ergebnis2.offen
+      rw [hc w]; decide
+
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Beispiel: Ein Gebäude in 10 m Abstand von einer Landesstraße außerhalb des Ortsgebiets ist ohne Ausnahme verboten. -/
-example : abs1Pruefe 10 nein = .verboten := by decide
+example : abs1Pruefe 1000 nein = .verboten := by decide
 
 /-- Beispiel: Eine Einfriedung in 1 m Abstand von einer anderen Straße ist mit Ausnahme zulässig. -/
-example : abs2Pruefe .einfriedung 1 ja = .ausnahmeZulaessig := by decide
+example : abs2Pruefe .einfriedung 100 ja = .ausnahmeZulaessig := by decide
 
 /-- Beispiel: Eine Ausnahme ist für die Straßenverwaltung offen, wenn die Rücksichten offen sind. -/
-example : abs1Pruefe 12 offen = .offen := by decide
+example : abs1Pruefe 1200 offen = .offen := by decide
 
 /-- Beispiel: In 15 m Abstand mit Wertung ja ist die Ausnahme zu erteilen (Abs 1 Satz 2). -/
-example : abs1Pruefe 15 ja = .ausnahmeZulaessig := by decide
+example : abs1Pruefe 1500 ja = .ausnahmeZulaessig := by decide
 
 /-- Beispiel: Ein Gebäude in 3 m Abstand, Wertung offen: offen. -/
-example : abs2Pruefe .gebaeude 3 offen = .offen := by decide
+example : abs2Pruefe .gebaeude 300 offen = .offen := by decide
 
 /-- Beispiel: Ein Gebäude in 4 m Abstand auf einer anderen Straße braucht keine Ausnahme. -/
-example : abs2Pruefe .gebaeude 4 offen = .ausreichend := by decide
+example : abs2Pruefe .gebaeude 400 offen = .ausreichend := by decide
 
 end AustrianLawLean.KtnStrG.Bauabstand
