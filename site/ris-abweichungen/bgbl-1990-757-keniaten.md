@@ -27,6 +27,6 @@ Der Fehler liegt also schon im Inhaltsverzeichnis des Stücks, nicht erst im RIS
 ## Was das Modell tut
 
 Die Gruppe [Bestimmungen des Straßenverlaufs](../gesetze/gruppen/strassenverlauf.html) nimmt die Verordnung wegen ihres Titels auf
-und liest die Gemeinden aus dem Titel. `tools/gesetzesgruppen.py` führt „Keniaten in Tirol“ in der Tabelle `TITEL_ABWEICHUNG`
+und liest die Gemeinden aus dem Titel. `tools/gesetzesgruppen.py` führt „Keniaten in Tirol“ in ihrer Tabelle der Titelabweichungen
 und ordnet den Ort der Gemeinde Kematen in Tirol zu. Der Titel bleibt unverändert; die Gruppenseite nennt beide Schreibweisen
 und begründet die Zuordnung unter „Orte mit besonderer Zuordnung“.

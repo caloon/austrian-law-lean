@@ -28,7 +28,7 @@ Bezirk St. Pölten); die Gemeinde „Prinzendorf an der Zaya“ im Weinviertel i
 ## Was das Modell tut
 
 Die Gruppe [Bestimmungen des Straßenverlaufs](../gesetze/gruppen/strassenverlauf.html) nimmt die Verordnung wegen ihres Titels auf
-und liest die Gemeinden aus dem Titel. `tools/gesetzesgruppen.py` führt „Prinzendorf“ in der Tabelle `TITEL_ABWEICHUNG`
+und liest die Gemeinden aus dem Titel. `tools/gesetzesgruppen.py` führt „Prinzendorf“ in ihrer Tabelle der Titelabweichungen
 und ordnet den Ort der Gemeinde Prinzersdorf zu (die anderen Gemeinden im Titel liegen in der Nähe, „Prinzendorf an der Zaya“
 100 km entfernt). Der Titel bleibt unverändert; die Gruppenseite nennt beide Schreibweisen und begründet die Zuordnung unter
 „Orte mit besonderer Zuordnung“.
