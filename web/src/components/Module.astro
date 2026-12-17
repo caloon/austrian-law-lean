@@ -1,8 +1,8 @@
 ---
 // Zelle „Lean-Module“ (`modul_zelle` in tools/gesetze_seite.py): Links auf die Module, darunter „Fälle: 1, 2 · Frage: 1“. Jede Zahl ist
-// ein Link auf die Seite des Falls, der Frage, der Prüfung oder des Befunds, die den Paragraphen zitieren; der Titel steht in `title`.
+// ein Link auf die Seite des Falls, der Frage, der Prüfung oder des Befunds, die den Paragraphen zitieren; der Titel steht in `title` und, für Screenreader, in `aria-label` (ihre Linkliste zeigt sonst nur „1“, „2“).
 import { ziel } from '../lib/ziel';
 interface Props { module: { links: { name: string; href: string }[]; weitere: { bez: string; eintraege: { href: string; titel: string }[] }[] } }
 const { links, weitere } = Astro.props.module;
 ---
-{links.map((l, i) => <>{i > 0 && ', '}<a href={ziel(l.href)}>{l.name}</a></>)}{links.length > 0 && weitere.length > 0 && <br>}{weitere.length > 0 && <small class="dazu">{weitere.map((w, i) => <>{i > 0 && ' · '}{w.bez}: {w.eintraege.map((x, j) => <>{j > 0 && ', '}<a href={ziel(x.href)} title={x.titel}>{j + 1}</a></>)}</>)}</small>}
+{links.map((l, i) => <>{i > 0 && ', '}<a href={ziel(l.href)}>{l.name}</a></>)}{links.length > 0 && weitere.length > 0 && <br>}{weitere.length > 0 && <small class="dazu">{weitere.map((w, i) => <>{i > 0 && ' · '}{w.bez}: {w.eintraege.map((x, j) => <>{j > 0 && ', '}<a href={ziel(x.href)} title={x.titel} aria-label={x.titel}>{j + 1}</a></>)}</>)}</small>}

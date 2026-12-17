@@ -18,20 +18,24 @@ dazu `gesetze/alle.html` mit der Tabelle aller Gesetze im Modell. Jede andere Se
 Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt; `status_von`):
 
 * **erfasst** (grüner Punkt): steht in `stand/` mit Hash, und mindestens ein Lean-Modul zitiert ihn (`dateien`), und nicht alle seine
-  Stellen sind `@nicht-modelliert`. Trägt er mindestens ein `@key` (eine Stelle ist einer Definition oder einem Satz zugeordnet), heißt er
-  im Text der Zelle und im `title` **formalisiert**. Die Tags sind freiwillig (`tools/stellen.py`): Ihr Fehlen heißt nicht „unklar“, der
-  Paragraph ist dann erfasst, ohne dass die Seite „formalisiert“ behauptet,
+  Stellen sind `@nicht-modelliert`. Trägt er mindestens ein `@key` (eine Stelle ist einer Definition oder einem Satz zugeordnet), steht in
+  der Zelle „erfasst, formalisiert“ und im `title` „mindestens eine Stelle formalisiert“. Die Tags sind freiwillig (`tools/stellen.py`): Ihr
+  Fehlen heißt nicht „unklar“, der Paragraph ist dann erfasst, ohne dass die Seite „formalisiert“ behauptet,
 * **erfasst, nicht formalisiert** (grün umrandeter Punkt): ohne `@key`, aber mit `@nicht-modelliert` (nur zitiert, Normgeschichte, bewusst
   nicht), außer Kraft (`ausser_kraft`) oder `ohne_normtext` (Titel, Eingang, Vermerk statt Normtext),
-* **unklar** (grauer Punkt): von Modulen genannt, aber ohne Hash des Normtexts in `stand/`; ist dort eine künftige Fassung unter `bekannt`
-  vermerkt, steht das im `title` („künftige Fassung angekündigt“),
+* **unklar** (grauer Punkt): von Modulen genannt, aber ohne Hash des Normtexts in `stand/` (der Hash des leeren Textes gilt als kein Hash);
+  ist dort eine künftige Fassung unter `bekannt` oder `gilt_ab` vermerkt, steht das im `title` („künftige Fassung angekündigt“),
 * **nicht erfasst** (kein Punkt): sonst.
 
-**Erfasst** zählt wie bisher (Hash und Modul): grün, und grün umrandet mit Hash. `ohne_normtext` hat keinen Hash und zählt nicht mit.
+**Erfasst** zählt (`erfasst_ist`): ein Hash des Normtexts und mindestens ein Lean-Modul, oder `ohne_normtext` (Titel, Eingang oder Vermerk
+statt Normtext) und mindestens ein Lean-Modul. Der grün umrandete Punkt heißt also „erfasst“. Eine aufgehobene Bestimmung (`ausser_kraft`) steht
+nicht in der geltenden Fassung des RIS und zählt dort nicht in „y“ (sie steht in der Tabelle „Im Modell, aber nicht in der geltenden Fassung“);
+sie behält den umrandeten Punkt, auch wenn sie ausnahmsweise als Zeile der Gliederung ohne Hash dasteht und dann nicht mitzählt.
 Was die Daten nicht hergeben, bleibt grau.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -62,6 +66,9 @@ RANG = (("buch", 1), ("teil", 1), ("theil", 1), ("abtheilung", 2), ("hauptstück
         ("unterabschnitt", 5), ("abschnitt", 4), ("titel", 5), ("kapitel", 4))
 PUNKT_RANG = 6   # „I. Begriffe“, „a) Allgemeines“: Gliederungspunkt unterhalb der Abschnitte
 PUNKT = re.compile(r"^(?:[IVXLC]+\.|\d+\.|[a-z]\))\s")
+# „Artikel I“ als Überschrift (Typ `art` im RIS) beginnt die Artikel eines Änderungsgesetzes (AlVG: Art. I vor dem 1. Abschnitt); jede andere
+# Überschrift dieses Typs und jede Anmerkung „(Anm.: …)“ gehört nicht zur Gliederung
+ARTIKEL = re.compile(r"^Artikel\s+[IVXLC\d]+[a-z]?\.?$")
 
 
 def e(s: object) -> str:
@@ -73,9 +80,13 @@ def zahl(n: int) -> str:
 
 
 def prozent(x: int, y: int) -> str:
+    """Anteil in Prozent: ganze Zahl ab 10 %, sonst eine Stelle mit Komma. „100 %“ steht nur bei x = y; fehlt etwas, zeigt die Zahl höchstens
+    „99,9 %“ (abgerundet, nie aufgerundet). Dasselbe tut `prozent` in `web/src/lib/zahlen.ts`."""
     if y <= 0 or x <= 0:
         return "0 %"
     p = 100 * x / y
+    if x < y and round(p) >= 100:
+        return f"{min(int(p * 10) / 10, 99.9):.1f}".replace(".", ",") + " %"
     if p >= 10 or abs(p - round(p)) < 0.05:
         return f"{round(p)} %"
     return f"{p:.1f}".replace(".", ",") + " %"
@@ -119,15 +130,27 @@ def zaehlung(x: int, y: int, was: str = "Paragraphen") -> str:
 # --- Zuordnung: Dokumente des RIS und stand.json ---------------------------------------------------
 
 
+# SHA-256 des leeren Textes: so ein Hash heißt, dass beim Lesen nichts da war; er gilt nicht als Hash des Normtexts
+LEERER_HASH = "sha256:" + hashlib.sha256(b"").hexdigest()
+
+
+def hat_hash(n: dict) -> bool:
+    """Ein Hash des Normtexts steht in `stand/` (der Hash des leeren Textes zählt nicht)."""
+    h = n.get("hash")
+    return bool(h) and h != LEERER_HASH
+
+
 def erfasst_ist(n: dict) -> bool:
-    return bool(n.get("hash")) and bool(n.get("dateien"))
+    """Erfasst: mindestens ein Lean-Modul zitiert die Bestimmung (`dateien`), und `stand/` führt entweder einen Hash ihres Normtexts oder
+    den Vermerk `ohne_normtext` (Titel, Eingang oder Vermerk statt Normtext). Aufgehobene Bestimmungen ohne Hash zählen nicht."""
+    return bool(n.get("dateien")) and (hat_hash(n) or bool(n.get("ohne_normtext")))
 
 
 # Zustände der Punkte in der Spalte „Status“ (`status_von`). `STATUS_KURZ` ist der versteckte Text der Zelle (Screenreader, Suche,
 # Sortieren und Filtern in `web/src/scripts/tabelle.ts`), `STATUS_TITEL` der `title` (nur wo er mehr sagt als der Punkt)
-STATUS_KURZ = {"formal": "formalisiert", "ja": "erfasst", "nf": "erfasst, nicht formalisiert", "unklar": "unklar", "kuenftig": "unklar",
+STATUS_KURZ = {"formal": "erfasst, formalisiert", "ja": "erfasst", "nf": "erfasst, nicht formalisiert", "unklar": "unklar", "kuenftig": "unklar",
                "nein": "nicht erfasst"}
-STATUS_TITEL = {"formal": "formalisiert", "ja": "",
+STATUS_TITEL = {"formal": "mindestens eine Stelle formalisiert", "ja": "",
                 "nf": "erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert)",
                 "unklar": "unklar: kein Hash des Normtexts gespeichert",
                 "kuenftig": "unklar: künftige Fassung angekündigt, kein Hash der geltenden Fassung", "nein": ""}
@@ -159,10 +182,10 @@ def status_von(d: dict, norm: dict | None, gnr: str, index: dict[tuple[str, str,
     if norm is None or not norm.get("dateien"):
         return "nein"
     ende = norm.get("ausser_kraft") or norm.get("ohne_normtext")
-    if not norm.get("hash"):
+    if not hat_hash(norm):
         if ende:
             return "nf"          # aufgehoben oder ohne Normtext (Vermerk): erfasst, aber nichts zu formalisieren
-        return "kuenftig" if norm.get("bekannt") else "unklar"   # von Modulen genannt, ohne Hash: offen
+        return "kuenftig" if norm.get("bekannt") or norm.get("gilt_ab") else "unklar"   # von Modulen genannt, ohne Hash: offen
     basis = saetze.bez_pid(d["nr"])
     zaehler = [sum(v) for v in zip(*(index.get((gnr, basis, nor), [0, 0]) for nor in ((d["nor"],) if nur_nor else (None, d["nor"]))))]
     if zaehler[0]:
@@ -204,6 +227,9 @@ class Knoten:
         self.nr, self.rang, self.label, self.titel, self.eltern = nr, rang, label, titel, eltern
         self.kinder: list[Knoten] = []
         self.zeilen: list[dict] = []   # Einträge, die direkt unter diesem Knoten stehen (vor dem ersten Kind)
+        # nur an der Wurzel: Überschriften ohne Gliederungswort, die innerhalb einer offenen Einheit auf der obersten Ebene gelandet sind
+        # (Paragraph, Text); meist ein Zwischentitel, den das RIS als `g1` führt (`gesetze_gliederung.warnungen`)
+        self.verrutscht: list[tuple[str, str]] = []
 
     @property
     def name(self) -> str:
@@ -239,7 +265,7 @@ def gliederung_bauen(eintraege: list[dict]) -> Knoten:
     for d in eintraege:
         letzter: Knoten | None = None
         for typ, text in d["g"]:
-            if typ == "art" or text.startswith("(Anm."):
+            if text.startswith("(Anm.") or (typ == "art" and not ARTIKEL.match(text)):
                 continue
             rang = rang_von(text)
             erstes = (re.findall(r"[^\s:.,;]+", text.lower()) or [""])[0]
@@ -259,8 +285,17 @@ def gliederung_bauen(eintraege: list[dict]) -> Knoten:
                     if text.lower().rstrip(".") not in ("des", "bürgerlichen gesetzbuches"):  # Zeilen von „Dritter Theil des …“
                         letzter.titel = f"{letzter.titel} {text}".strip()
                     continue
-                # allein am Anfang: Gliederungspunkt neben dem vorigen („Medizinische Behandlung“), sonst oberste Einheit
-                rang = aktuell.rang if aktuell.rang >= PUNKT_RANG else 1
+                # allein am Anfang: Gliederungspunkt neben dem vorigen („Medizinische Behandlung“), sonst oberste Einheit; Typ `g1min`
+                # („kleineres g1“, von Hand gesetzt, wo das RIS eine Zwischenüberschrift als `g1` führt) ist ein Gliederungspunkt
+                # unterhalb der offenen Einheit (UGB § 115: „Geschäftsführung durch mehrere Gesellschafter;“ im Zweiten Titel)
+                if aktuell.rang >= PUNKT_RANG:
+                    rang = aktuell.rang
+                elif typ == "g1min" and aktuell.eltern is not None:
+                    rang = PUNKT_RANG
+                else:
+                    rang = 1
+                    if aktuell.eltern is not None:
+                        wurzel.verrutscht.append((d["nr"], text))
                 label, titel = text, ""
             else:
                 label, _, titel = text.partition(": ")
@@ -299,11 +334,12 @@ UEBERSICHT = {"Fall": "faelle.html", "Praxisfall": "praxisfaelle.html", "Frage":
 
 def modul_zelle(module: dict) -> str:
     """Zelle „Lean-Module“ aus `module_daten`: Links auf die Module, darunter „Fälle: 1, 2 · Frage: 1“ (jede Zahl ein Link
-    auf die Seite des Falls, der Frage usw.; der Titel steht in `title`)."""
+    auf die Seite des Falls, der Frage usw.; der Titel steht in `title` und, für Screenreader, in `aria-label`: ihre Linkliste zeigt sonst
+    nur „1“, „2“, „1“)."""
     links = ", ".join(f'<a href="{e(l["href"])}">{e(l["name"])}</a>' for l in module["links"])
     teile = []
     for w in module["weitere"]:
-        zahlen = ", ".join(f'<a href="{e(x["href"])}" title="{e(x["titel"])}">{i}</a>'
+        zahlen = ", ".join(f'<a href="{e(x["href"])}" title="{e(x["titel"])}" aria-label="{e(x["titel"])}">{i}</a>'
                            for i, x in enumerate(w["eintraege"], 1))
         teile.append(f'{e(w["bez"])}: {zahlen}')
     dazu = '<small class="dazu">' + " · ".join(teile) + "</small>" if teile else ""
@@ -356,12 +392,13 @@ def punkt_html(status: str) -> str:
 
 
 def legende_html() -> str:
-    """Legende über den Tabellen der Paragraphen (die Punkte der Legende sind Schmuck, der Text steht daneben)."""
+    """Legende über den Tabellen der Paragraphen (die Punkte der Legende sind Schmuck, der Text steht daneben); was genau gezählt
+    wird, steht in „Wie gezählt wird“ auf `gesetze.html` (dasselbe baut `web/src/components/StatusLegende.astro`)."""
     return ('<p class="legende"><b>Status:</b> '
-            '<span class="punkt ja" aria-hidden="true"></span> erfasst (im Modell zitiert, Wortlaut geprüft; „formalisiert“ im Tooltip, wenn eine Stelle einer Definition oder einem Satz zugeordnet ist) · '
-            '<span class="punkt nf" aria-hidden="true"></span> erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert) · '
-            '<span class="punkt unklar" aria-hidden="true"></span> unklar (von Modulen genannt, aber kein Hash des Normtexts gespeichert; „künftige Fassung angekündigt“, wo eine vermerkt ist) · '
-            'kein Punkt: nicht erfasst.</p>')
+            '<span class="punkt ja" aria-hidden="true"></span> erfasst · '
+            '<span class="punkt nf" aria-hidden="true"></span> erfasst, nicht formalisiert · '
+            '<span class="punkt unklar" aria-hidden="true"></span> unklar · '
+            'kein Punkt: nicht erfasst. <a href="gesetze.html#wie-gezahlt-wird">Wie gezählt wird</a></p>')
 
 
 def zeile_daten(d: dict, norm: dict | None) -> dict:
@@ -545,6 +582,24 @@ def hinweis_text(n: dict) -> str | None:
     return None
 
 
+ABKUERZUNGEN = {"Abs", "Anm", "Art", "BGBl", "LGBl", "RGBl", "dRGBl", "StGBl", "bzw", "vgl", "lit", "Mio", "Ziff", "idF", "iVm", "sog"}   # kein Satzende
+
+
+def notiz_kurz(n: dict, grenze: int = 140) -> str:
+    """Notiz der Bestimmung für die Spalte „Hinweis“ der Tabelle „Im Modell, aber nicht in der geltenden Fassung“. Sagt `hinweis_text` schon,
+    was sicher ist (Vermerk des RIS, Ende der Fassung), bleibt sie leer, damit nichts doppelt steht; sonst wird sie, wenn sie lang ist,
+    an einer Satzgrenze gekürzt (nie mitten im Wort)."""
+    if hinweis_text(n):
+        return ""
+    t = n.get("notiz", "").strip()
+    if len(t) <= grenze:
+        return t
+    for m in reversed(list(re.finditer(r"(\w+)\. (?=[A-ZÄÖÜ])", t[:grenze + 1]))):
+        if len(m.group(1)) >= 3 and m.group(1) not in ABKUERZUNGEN:
+            return t[:m.end() - 1]
+    return t[:grenze].rsplit(" ", 1)[0].rstrip(",;:") + " …"
+
+
 def hinweis_daten(n: dict, nachfolger: str | None, zeilen: dict[str, dict], seite_der: dict[str, "Seite"]) -> dict | None:
     """Hinweis zu einer Zeile: Text (`hinweis_text`) und Link auf die Zeile des Nachfolgers (`href` mit Anker der Dokumentnummer)."""
     text = hinweis_text(n)
@@ -662,13 +717,18 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
     def link_zu(k: Knoten) -> str:
         return e(ziel_von(k))
 
+    # Der Kopf „§ 0“ vor der ersten Einheit steht auf deren erster Seite (`seiten_planen`); hat er keine eigene Seite, zählt die erste
+    # Zeile der Gliederung ihn mit, damit die Zeilen der obersten Ebene zusammen die Zahl im Kopf der Seite ergeben
+    kopf_in_erster = list(wurzel.zeilen) if not seite_von.get(0) and wurzel.kinder else []
+    erste_einheit = wurzel.kinder[0] if kopf_in_erster else None
+
     def gliederung(maxtief: int) -> tuple[list[str], list[dict]]:
         zeilen: list[str] = []
         punkte: list[dict] = []   # dieselben Zeilen als Daten für Astro
 
         def zeigen(k: Knoten, tiefe: int) -> None:
             if k.eltern is not None:
-                zs = k.alle()
+                zs = k.alle() + (kopf_in_erster if k is erste_einheit else [])
                 n_k, x_k = len(zs), sum(1 for d in zs if erfasst_ist_d(d, stand_map))
                 ss = seite_von.get(k.nr, [])
                 name = e(k.name)
@@ -711,7 +771,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
         zeilen.insert(0, gl_zeile(0, f'<a href="{e(sp.rel_url)}">Kopf des Gesetzes</a>', x_s, n_s))
         punkte.insert(0, {"art": "kopf", "href": sp.rel_url, "x": x_s, "n": n_s})
     aus_daten = [{"ris": ris_url(n["dokumentnummer"]), "bez": f'{n["art"]} {n["nummer"]}',
-                  "status": status_ausserhalb(n, g["gesetzesnummer"], index), "hinweis": n.get("notiz", "")[:140],
+                  "status": status_ausserhalb(n, g["gesetzesnummer"], index), "hinweis": notiz_kurz(n),
                   "zusatz": hinweis_daten(n, nachfolger.get(n["dokumentnummer"]), zeilen_nor, seite_der),
                   "module": module_daten(n["dateien"], ziele)} for n in ausserhalb]
     md = [f'<p class="quelle"><a href="gesetze.html">← Gesetze</a></p>\n',
@@ -720,8 +780,8 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
           f'Gesetz im RIS: <a class="ris" href="{RIS_GESETZ.format(kreis="Bundesnormen", nr=g["gesetzesnummer"])}">'
           f'Gesetzesnummer {e(g["gesetzesnummer"])}</a>.</p>\n',
           "Gezählt wird jedes geltende Dokument des RIS (Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem "
-          "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash, und "
-          "mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein "
+          "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash (ein Dokument "
+          "ohne Normtext, etwa der Kopf „§ 0“, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein "
           "Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS "
           "(`tools/gesetze_gliederung.py`).\n",
           "## Gliederung\n", "\n".join(zeilen) + "\n"]
@@ -729,7 +789,7 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
         md.append("## Im Modell, aber nicht in der geltenden Fassung\n")
         md.append(f"Diese {len(ausserhalb)} Bestimmungen stehen in `stand.json`, haben aber in der geltenden Fassung vom "
                   f"{e(daten['stand'])} kein Dokument im RIS (aufgehoben oder durch eine andere Dokumentnummer ersetzt); "
-                  "sie zählen oben nicht mit.\n")
+                  "sie zählen oben nicht mit, auch wenn der Punkt „erfasst“ sagt (er zeigt nur, ob das Modell sie zitiert).\n")
         reihen = "".join(
             f'<tr><td><a class="ris" href="{a["ris"]}">{e(a["bez"])}</a></td>{punkt_html(a["status"])}'
             f'<td>{e(a["hinweis"])}{hinweis_html(a["zusatz"])}</td><td>{modul_zelle(a["module"])}</td></tr>' for a in aus_daten)
