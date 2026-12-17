@@ -5,11 +5,13 @@ Läuft ohne Netzwerkzugriff und nur mit der Standardbibliothek:
     python3 verify/test_gruppen_formal.py
 
 Die Muster werden an echten Texten aus dem RIS geprüft (Ingress, § 1 und Schlussbestimmungen der Verordnungen „Akademischer
-Grad …“, Art. 1 der Genehmigungen des Bundesrechnungsabschlusses; RIS, CC BY 4.0, abgerufen am 16. 12. 2026), dazu der Fall, dass
+Grad …“, Art. 1 der Genehmigungen des Bundesrechnungsabschlusses, die Verordnungen über Notarstellen; RIS, CC BY 4.0, abgerufen am 16. 12. 2026), dazu der Fall, dass
 ein Muster nicht trifft (Ergebnis `None`, nie geraten), und die Erzeugung der Lean-Daten aus einer Quelle im Speicher.
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import re
 import sys
 import unittest
@@ -770,6 +772,279 @@ class TestScheidemuenzen(unittest.TestCase):
         self.assertIn("annahme := none,", text)
         self.assertIn("def belege : List Beleg := [", text)
         self.assertIn("def daten : List Muenze := [", text)
+
+
+# --- Notarstellen (echte Wortlaute des RIS, Namen der Amtsinhaber durch „N. N.“ ersetzt; RIS, CC BY 4.0, abgerufen am 16. 12. 2026) -----
+
+NO_BREGENZ = ("Auf Grund des § 9 der Notariatsordnung (Gesetz vom 25. Juli 1871, R. G. Bl. Nr. 75) wird im Sprengel des Landesgerichtes "
+              "Feldkirch eine zweite Notarstelle in Bregenz errichtet. RGBl. Nr. 75/1871")
+NO_LINZ_WELS = ("Auf Grund des § 9 der Notariatsordnung vom 25. Juli 1871, RGBl. Nr. 75, wird je eine weitere Notarstelle im Sprengel des "
+                "Landesgerichtes Linz mit dem Amtssitz in der Stadt Linz und im Sprengel des Kreisgerichtes Wels mit dem Amtssitz in "
+                "Vöcklabruck errichtet. RGBl. Nr. 75/1871")
+NO_WIEN_81_1959 = ("Im Sprengel des Landesgerichtes für Zivilrechtssachen Wien wird a) mit Wirksamkeit vom 1. Jänner 1960 der Amtssitz der "
+                   "Notarstelle Wien-Innere Stadt V (letzter Amtsinhaber Dr. N. N.) nach Wien-Donaustadt und der Amtssitz der Notarstelle "
+                   "Wien-Innere Stadt VIII (letzter Amtsinhaber Dr. N. N.) nach Mödling verlegt, b) mit Ablauf des 31. Dezember 1960 die "
+                   "Notarstelle Wien-Landstraße III (Amtsinhaber Dr. N. N.) aufgelassen.")
+NO_DORNBIRN = ("Im Sprengel des Landesgerichtes Feldkirch wird der Amtssitz der Notarstelle Dornbirn II (derzeitiger Amtsinhaber: "
+               "öffentlicher Notar Dr. N. N.) mit Wirksamkeit vom 1. Februar 2002 nach Lustenau verlegt.")
+NO_GERAS = "Im Sprengel des Landesgerichtes Krems an der Donau wird die Notarstelle Geras mit Ablauf des 16. Oktober 2001 aufgelassen."
+NO_KOEFLACH = ("Auf Grund des § 9 der Notariatsordnung vom 25. Juli 1871, RGBl. Nr. 75, wird mit Wirksamkeit vom 1. April 1960 eine weitere "
+               "Notarstelle im Sprengel des Landesgerichtes für Zivilrechtsachen Graz mit dem Amtssitz in Köflach errichtet. RGBl. Nr. 75/1871")
+NO_DONAUSTADT = ("Im Sprengel des Landesgerichtes für Zivilrechtssachen Wien wird mit Wirksamkeit vom 1. Jänner 1986 und vom 1. Feber 1989 "
+                 "je eine weitere Notarstelle mit dem Amtssitz in Wien-Donaustadt errichtet.")
+NO_GRAZ_2008 = ("Im Sprengel des Landesgerichtes für Zivilrechtssachen Graz werden mit Wirksamkeit vom 1. Jänner 2008 zwei Notarstellen mit dem "
+                "Amtssitz in Gratkorn, eine Notarstelle mit dem Amtssitz in Kalsdorf bei Graz und eine Notarstelle mit dem Amtssitz in "
+                "Unterpremstätten errichtet.")
+NO_MATZEN = "§ 2. Im Sprengel des Kreisgerichtes Korneuburg wird der Amtssitz der Notarstelle Matzen nach Gänserndorf verlegt."
+NO_INKRAFT_1964 = "§ 3. Diese Verordnung tritt mit 1. Juli 1964 in Kraft."
+NO_UNBEKANNT = "Im Sprengel des Landesgerichtes Linz wird die Notarstelle Linz geteilt."
+
+NO_KOPF_BREGENZ = ("Errichtung einer zweiten Notarstelle in Bregenz BGBl. Nr. 89/1947 V § 0 29.05.1947 27/02 Notare Verordnung des "
+                   "Bundesministeriums für Justiz vom 8. März 1947 über die Errichtung einer zweiten Notarstelle in Bregenz. StF: BGBl. "
+                   "Nr. 89/1947 e-rk3 19.11.2018 20010381 NOR40209368")
+NO_ART1_BREGENZ = ("Errichtung einer zweiten Notarstelle in Bregenz BGBl. Nr. 89/1947 V Art. 1 29.05.1947 27/02 Notare " + NO_BREGENZ +
+                   " 19.11.2018 20010381 NOR40209369")
+NO_KOPF_GERAS = ("Auflassung der Notarstelle Geras BGBl. II Nr. 374/2001 24.10.2001 Verordnung des Bundesministers für Justiz betreffend die "
+                 "Auflassung der Notarstelle Geras StF: BGBl. II Nr. 374/2001 Auf Grund des § 9 der Notariatsordnung wird verordnet:")
+NO_ART1_GERAS = "Auflassung der Notarstelle Geras BGBl. II Nr. 374/2001 Art. 1 24.10.2001 " + NO_GERAS
+NO_STUECK_GERAS = ("P. b. b. Verlagspostamt 1030 Wien\n\nBUNDESGESETZBLATT\nFÜR DIE REPUBLIK ÖSTERREICH\nJahrgang 2001\n\nAusgegeben am 23. Oktober "
+                   "2001\n\nTeil II\n\n374. Verordnung: Auflassung der Notarstelle Geras\n\n374. Verordnung des Bundesministers für Justiz "
+                   "betreffend die Auflassung der Notarstelle\nGeras\n")
+NO_STUECK_1963 = ("BUNDESGESETZBLATT\nFÜR DIE REPUBLIK ÖSTERREICH\nJahrgang 1963\n\nAusgegeben am 10. Dezember 1963\n\n83. Stück\n\n"
+                  "275. Verordnung:\n2 7 6 . Verordnung:\n\nAbänderung der Veterinärbehördlichen Einfuhr- und Durchfuhrverordnung.\n"
+                  "Errichtung einer 6. Notarstelle in Innsbruck und einer 2. Notarstelle in\nFeldkirch.\n")
+
+
+class TestNotare(unittest.TestCase):
+    def test_errichten_und_zahlwoerter(self) -> None:
+        m = gf.no_massnahmen(NO_BREGENZ)
+        self.assertEqual(m, [gf.NoMassnahme("errichten", "Landesgericht Feldkirch", "Bregenz", None, None, 1, None, None)])
+        m = gf.no_massnahmen(NO_LINZ_WELS)     # je eine weitere … in A und in B: zwei Sprengel, zwei Maßnahmen
+        self.assertEqual([(x.sprengel, x.ort, x.zahl) for x in m or []],
+                         [("Landesgericht Linz", "Linz", 1), ("Kreisgericht Wels", "Vöcklabruck", 1)])
+        m = gf.no_massnahmen(NO_GRAZ_2008)     # „zwei Notarstellen mit dem Amtssitz in Gratkorn, eine … in Kalsdorf bei Graz“
+        self.assertEqual([(x.ort, x.zahl, x.wirkung) for x in m or []],
+                         [("Gratkorn", 2, ("ab", "2008-01-01")), ("Kalsdorf bei Graz", 1, ("ab", "2008-01-01")),
+                          ("Unterpremstätten", 1, ("ab", "2008-01-01"))])
+
+    def test_wirksamkeit_zwei_tage_und_ablauf(self) -> None:
+        m = gf.no_massnahmen(NO_DONAUSTADT)    # „vom 1. Jänner 1986 und vom 1. Feber 1989 je eine“: zwei Maßnahmen mit je einem Tag
+        self.assertEqual([x.wirkung for x in m or []], [("ab", "1986-01-01"), ("ab", "1989-02-01")])
+        m = gf.no_massnahmen(NO_GERAS)         # „mit Ablauf des 16. Oktober 2001“: nicht der Tag selbst, sondern nach seinem Ende
+        self.assertEqual(m, [gf.NoMassnahme("auflassen", "Landesgericht Krems an der Donau", None, "Geras", None, 1, None,
+                                            ("ablauf", "2001-10-16"))])
+        m = gf.no_massnahmen(NO_MATZEN)        # ohne Tag der Wirksamkeit: `None`, nie der Tag der Verordnung
+        self.assertEqual([x.wirkung for x in m or []], [None])
+
+    def test_verlegen_und_nummer_der_stelle(self) -> None:
+        m = gf.no_massnahmen(NO_DORNBIRN)      # „Dornbirn II“ ist die zweite Stelle in Dornbirn
+        self.assertEqual(m, [gf.NoMassnahme("verlegen", "Landesgericht Feldkirch", "Lustenau", "Dornbirn", 2, 1, None, ("ab", "2002-02-01"))])
+        m = gf.no_massnahmen(NO_WIEN_81_1959)  # Aufzählung a) und b), römische Nummern, Verlegen und Auflassen in einem Satz
+        self.assertEqual([(x.art, x.ort, x.von, x.von_nr, x.wirkung) for x in m or []],
+                         [("verlegen", "Wien-Donaustadt", "Wien-Innere Stadt", 5, ("ab", "1960-01-01")),
+                          ("verlegen", "Mödling", "Wien-Innere Stadt", 8, ("ab", "1960-01-01")),
+                          ("auflassen", None, "Wien-Landstraße", 3, ("ablauf", "1960-12-31"))])
+
+    def test_namen_der_amtsinhaber_nicht_uebernommen(self) -> None:
+        for t in (NO_WIEN_81_1959, NO_DORNBIRN):
+            b = gf.no_bereinigt(t)
+            self.assertNotIn("Amtsinhaber", b)
+            self.assertNotIn("N. N.", b)
+        self.assertEqual(gf.no_bereinigt("§ 1. Im Sprengel des Landesgerichtes Linz wird eine Notarstelle in Linz errichtet. RGBl. Nr. 75/1871"),
+                         "Im Sprengel des Landesgerichtes Linz wird eine Notarstelle in Linz errichtet.")
+
+    def test_schreibweisen_werden_vereinheitlicht(self) -> None:
+        m = gf.no_massnahmen(NO_KOEFLACH)      # „Zivilrechtsachen“ (Tippfehler im RIS) wird zu „Zivilrechtssachen“
+        self.assertEqual(m[0].sprengel, "Landesgericht für Zivilrechtssachen Graz")
+        self.assertEqual(gf.no_sprengel("Landesgerichtes Wr. Neustadt"), "Landesgericht Wiener Neustadt")
+        self.assertEqual(gf.no_sprengel("Landesgerichtes Sankt Pölten"), "Landesgericht St. Pölten")
+        self.assertEqual(gf.no_sprengel("Kreisgerichtes Korneuburg"), "Kreisgericht Korneuburg")   # Kreisgericht bleibt in den Daten, das Lean-Modul gleicht es an
+        self.assertEqual(gf.no_stelle("Dornbirn II"), ("Dornbirn", 2))
+        self.assertEqual(gf.no_stelle("Wien-Innere Stadt XXIII"), ("Wien-Innere Stadt", 23))
+        self.assertEqual(gf.no_stelle("Geras"), ("Geras", None))
+
+    def test_unbekannte_form_ist_none(self) -> None:
+        self.assertIsNone(gf.no_massnahmen(NO_UNBEKANNT))     # nie geraten
+        self.assertEqual(gf.no_massnahmen(NO_INKRAFT_1964), [])   # nur eine Inkrafttretensbestimmung: keine Maßnahme
+
+    def test_ingress_alt_im_wortlaut(self) -> None:
+        m = gf.no_massnahmen(NO_BREGENZ)       # der Ingress „Auf Grund des § 9 …“ steht in den ältesten Verordnungen im Wortlaut
+        self.assertEqual(len(m or []), 1)
+        self.assertIsNotNone(gf.NO_ALT_VOR.match(gf.no_bereinigt(NO_BREGENZ)))
+        self.assertIsNotNone(gf.NO_INKRAFT.match(gf.no_bereinigt(NO_INKRAFT_1964)))
+        self.assertEqual(gf.no_datum_iso(gf.NO_INKRAFT.match(gf.no_bereinigt(NO_INKRAFT_1964)), "i"), "1964-07-01")
+
+    def test_titel_arten_orte_ordnungszahlen(self) -> None:
+        t = gf.no_titel("Errichtung einer 6. Notarstelle in Innsbruck und einer 2. Notarstelle in Feldkirch")
+        self.assertEqual((t.arten, t.orte, t.ordnungen), (["errichten"], ["Innsbruck", "Feldkirch"], [("Innsbruck", 6), ("Feldkirch", 2)]))
+        t = gf.no_titel("Errichtung einer vierten Notarstelle in Wien-Döbling")
+        self.assertEqual((t.orte, t.ordnungen), (["Wien-Döbling"], [("Wien-Döbling", 4)]))
+        t = gf.no_titel("Errichtung von zwei Notarstellen in Wien-Donaustadt")     # eine Zahl, keine Ordnungszahl
+        self.assertEqual(t.ordnungen, [])
+        self.assertIsNone(gf.no_titel("Notarstellen im Sprengel des Landesgerichtes für Zivilrechtssachen Wien"))   # keine Art: nie geraten
+
+    def test_titel_orte_ohne_doppelte(self) -> None:
+        # derselbe Ort wird von der Errichtungs- und der Auflassungs-Form gefunden, steht aber nur einmal in der Liste (Reihenfolge des Kurztitels)
+        t = gf.no_titel("Auflassung einer Notarstelle in Wien")
+        self.assertEqual(t.orte, ["Wien"])
+        t = gf.no_titel("Errichtung von zwei Notarstellen in Wien-Penzing und Auflassung einer Notarstelle in Wien-Hietzing")
+        self.assertEqual(t.orte, ["Wien-Penzing", "Wien-Hietzing"])
+
+    def test_mehrere_tage_und_orte_werden_nicht_geraten(self) -> None:
+        # mehrere Tage mit mehreren Orten: Ob jeder Ort jeden Tag bekommt, steht nicht da
+        spr = "Im Sprengel des Landesgerichtes für Zivilrechtssachen Wien wird "
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 1986 und vom 1. Feber 1989 je eine weitere Notarstelle mit dem "
+                                                 "Amtssitz in Wien-Donaustadt und in Wien-Floridsdorf errichtet."))
+        # zwei Tage ohne „je“: unklar, ob eine Stelle oder je eine
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 1986 und vom 1. Feber 1989 eine weitere Notarstelle mit dem "
+                                                 "Amtssitz in Wien-Donaustadt errichtet."))
+        # der erste Tag „mit Ablauf des“: das zweite „vom“ wäre geraten
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Ablauf des 31. Dezember 1985 und vom 1. Feber 1989 je eine weitere Notarstelle mit dem "
+                                                 "Amtssitz in Wien-Donaustadt errichtet."))
+        # zwei Notarstellen für zwei Orte ohne „je“: zwei zusammen oder zwei für jeden Ort?
+        self.assertIsNone(gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 2008 zwei Notarstellen mit dem Amtssitz in Wien-Donaustadt und "
+                                                 "Wien-Floridsdorf errichtet."))
+        # mit „je“ und zwei Orten, ein Tag: eindeutig
+        m = gf.no_massnahmen(spr + "mit Wirksamkeit vom 1. Jänner 2008 je zwei Notarstellen mit dem Amtssitz in Wien-Donaustadt und "
+                                   "Wien-Floridsdorf errichtet.")
+        self.assertEqual([(x.ort, x.zahl, x.wirkung) for x in m or []],
+                         [("Wien-Donaustadt", 2, ("ab", "2008-01-01")), ("Wien-Floridsdorf", 2, ("ab", "2008-01-01"))])
+
+    def test_wirksamkeit_ablauf_am_monatsende(self) -> None:
+        # „mit Ablauf des 28. Februar 1991“ ist der Tag selbst („ablauf“); den Folgetag (1. März) rechnet erst das Lean-Modul nach dem Kalender
+        m = gf.no_massnahmen("Im Sprengel des Landesgerichtes Linz wird die Notarstelle Linz mit Ablauf des 28. Februar 1991 aufgelassen.")
+        self.assertEqual([x.wirkung for x in m or []], [("ablauf", "1991-02-28")])
+        m = gf.no_massnahmen("Im Sprengel des Landesgerichtes Linz wird die Notarstelle Linz mit Ablauf des 31. Dezember 1977 aufgelassen.")
+        self.assertEqual([x.wirkung for x in m or []], [("ablauf", "1977-12-31")])
+        self.assertEqual(gf.lean_wirkung(("ablauf", "1991-02-28")), "some (.nachAblauf ⟨1991, 2, 28⟩)")
+
+    def test_ermaechtigung_im_eingang(self) -> None:
+        self.assertEqual(gf.no_grundlage("Auf Grund des § 9 Notariatsordnung, RGBl. Nr. 75/1871, zuletzt geändert durch das Bundesgesetz "
+                                         "BGBl. I Nr. 92/2006, wird verordnet:"), (9, ("I", 92, 2006)))
+        self.assertEqual(gf.no_grundlage("Auf Grund des § 9 der Notariatsordnung vom 25. Juli 1871, RGBl. Nr. 75, wird verordnet:"), (9, None))
+        # Tippfehler im RIS-Text („Notariatsverordnung“) wird gelesen und in den Befunden genannt
+        self.assertEqual(gf.no_grundlage("Auf Grund des § 9 der Notariatsverordnung vom 25. Juli 1871, RGBl. Nr. 75, wird verordnet:"), (9, None))
+        self.assertIsNone(gf.no_grundlage("Auf Grund des § 5 des Gesetzes über etwas Unbekanntes wird verordnet:"))
+
+    def test_fundstelle_und_tag_der_verordnung(self) -> None:
+        self.assertEqual(gf.no_kundmachung("BGBl. Nr. 89/1947"), ("", 89, 1947))
+        self.assertEqual(gf.no_kundmachung("BGBl. II Nr. 374/2001"), ("II", 374, 2001))
+        self.assertEqual(gf.no_kundmachung("JMVBl. Nr. 5/1885"), ("JMVBl", 5, 1885))
+        self.assertIsNone(gf.no_kundmachung("etwas anderes"))
+        self.assertEqual(gf.no_verordnet("Verordnung des Bundesministers für Justiz vom 2. Dezember 1985 betreffend die Errichtung"), "1985-12-02")
+        self.assertIsNone(gf.no_verordnet("Verordnung der Bundesministerin für Justiz über die Errichtung weiterer Notarstellen"))   # ab 1997 kein Datum
+
+    def test_ausgabe_und_stueck(self) -> None:
+        self.assertEqual(gf.no_ausgabe(NO_STUECK_GERAS), "2001-10-23")
+        self.assertTrue(gf.no_stueck_enthaelt(NO_STUECK_GERAS, 374, "II", None, "Auflassung der Notarstelle Geras"))
+        self.assertFalse(gf.no_stueck_enthaelt(NO_STUECK_GERAS, 375, "II", None, "Auflassung der Notarstelle Wien"))
+        # verstümmelte Nummern der alten Stücke („2 7 6 . Verordnung:“) und der Kurztitel im Inhaltsverzeichnis
+        self.assertTrue(gf.no_stueck_enthaelt(NO_STUECK_1963, 276, "", None))
+        self.assertEqual(gf.no_ausgabe(NO_STUECK_1963), "1963-12-10")
+        self.assertFalse(gf.no_stueck_enthaelt("Jahrgang 1963\nAusgegeben am 10. Dezember 1963\n277. Verordnung: Änderung der Postordnung.\n", 277, "", None))
+
+    def test_instanz_geras_und_lean(self) -> None:
+        docs = {"20001615": [
+            fake_doc("NOR30001758", "§ 0", "BGBl. II Nr. 374/2001", "2001-10-24", "Auflassung der Notarstelle Geras",
+                     "Verordnung des Bundesministers für Justiz betreffend die Auflassung der Notarstelle Geras<br/>StF: BGBl. II Nr. 374/2001",
+                     "20001615"),
+            fake_doc("NOR40024594", "Art. 1", "BGBl. II Nr. 374/2001", "2001-10-24", "Auflassung der Notarstelle Geras", "", "20001615")]}
+        texte = {"NOR30001758": NO_KOPF_GERAS, "NOR40024594": NO_ART1_GERAS}
+
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                return NO_STUECK_GERAS
+        q = Q(docs, texte)
+        offen: list[str] = []
+        n = gf.notar(q, gf.Eintrag("20001615", "x"), offen)
+        self.assertEqual((n.teil, n.nr, n.jahr, n.ausgabe, n.inkraft), ("II", 374, 2001, "2001-10-23", "2001-10-24"))
+        self.assertEqual(n.grundlage, (9, None))
+        self.assertEqual(n.titel_arten, ["auflassen"])
+        self.assertEqual(n.titel_orte, ["Geras"])
+        self.assertEqual(n.massnahmen[0].wirkung, ("ablauf", "2001-10-16"))
+        self.assertEqual(offen, [])
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20001615", "x")]):
+            text = gf.notarstellen_lean(q, [])
+        self.assertIn("erzeugt von tools/gruppen_formal.py, nicht von Hand ändern", text)
+        self.assertIn("organ := .bgbl ⟨BglTeil.ii, 374, 2001⟩", text)
+        self.assertIn("ausgabe := some ⟨2001, 10, 23⟩, inkraft := ⟨2001, 10, 24⟩, inkraftText := none", text)
+        self.assertIn("massnahmen := some [⟨.auflassen, some \"Landesgericht Krems an der Donau\", none, some \"Geras\", none, some 1, none, "
+                      "some (.nachAblauf ⟨2001, 10, 16⟩)⟩]", text)
+        self.assertIn("def daten : List Verordnung := [", text)
+
+    def test_instanz_ordnungszahl_und_jmvbl(self) -> None:
+        docs = {"1": [fake_doc("NOR1", "§ 0", "BGBl. Nr. 89/1947", "1947-05-29", "Errichtung einer zweiten Notarstelle in Bregenz",
+                               "Verordnung des Bundesministeriums für Justiz vom 8. März 1947 über die Errichtung einer zweiten Notarstelle in "
+                               "Bregenz.<br/>StF: BGBl. Nr. 89/1947", "1"),
+                      fake_doc("NOR2", "Art. 1", "BGBl. Nr. 89/1947", "1947-05-29", "Errichtung einer zweiten Notarstelle in Bregenz", "", "1")],
+                "2": [fake_doc("NOR3", "§ 0", "JMVBl. Nr. 5/1885", "1885-02-19",
+                               "Vorgang bei der Erledigung des Besetzungsaktes über eine Notarstelle", "Verordnung vom 31. Dezember 1884", "2"),
+                      fake_doc("NOR4", "§ 1", "JMVBl. Nr. 5/1885", "1885-02-19", "Vorgang bei der Erledigung des Besetzungsaktes", "", "2")]}
+        texte = {"NOR1": NO_KOPF_BREGENZ, "NOR2": NO_ART1_BREGENZ,
+                 "NOR3": "Vorgang bei der Erledigung des Besetzungsaktes über eine Notarstelle JMVBl. Nr. 5/1885 § 0 19.02.1885",
+                 "NOR4": "Vorgang bei der Erledigung des Besetzungsaktes JMVBl. Nr. 5/1885 § 1 19.02.1885 Der Gerichtshof berichtet."}
+
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                return ("Jahrgang 1947\nAusgegeben am 28. Mai 1947\n89. Verordnung: Errichtung einer zweiten Notarstelle in Bregenz.\n")
+        q = Q(docs, texte)
+        offen: list[str] = []
+        n = gf.notar(q, gf.Eintrag("1", "x"), offen)
+        self.assertEqual((n.massnahmen[0].ordnung, n.massnahmen[0].zahl, n.ausgabe, n.verordnet), (2, 1, "1947-05-28", "1947-03-08"))
+        self.assertEqual(n.grundlage, (9, None))        # der Ingress steht im Wortlaut (Art. 1)
+        v = gf.notar(q, gf.Eintrag("2", "x"), offen)     # Verfahrensverordnung im JMVBl: keine Maßnahme an einer Stelle, kein Tag der Ausgabe
+        self.assertEqual((v.teil, v.ausgabe, v.grundlage, [m.art for m in v.massnahmen]), ("JMVBl", None, None, ["verfahren"]))
+        self.assertEqual(offen, [])
+        self.assertEqual(gf.lean_organ(v), ".jmvbl 5 1885")
+        self.assertEqual(gf.lean_notar_grundlage((9, ("I", 92, 2006))), "some ⟨9, some ⟨BglTeil.i, 92, 2006⟩⟩")
+        self.assertEqual(gf.lean_wirkung(None), "none")
+        self.assertEqual(gf.lean_wirkung(("ab", "2002-02-01")), "some (.ab ⟨2002, 2, 1⟩)")
+
+
+class TestNotareAusgang(unittest.TestCase):
+    """Befund 3 und 16: Fehlt etwas im Zwischenspeicher, endet `--pruefen` mit Exit 2, nicht mit „weicht ab“ (Exit 1)."""
+
+    def test_eigenes_stueck_fehlt_ist_nicht_im_speicher(self) -> None:
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                raise gf.NichtImSpeicher(f"BGBl. Nr. {nr}/{jahr}")
+        with self.assertRaises(gf.NichtImSpeicher):
+            gf.no_ausgabe_des_stuecks(Q({}, {}), "", 89, 1947, "1947-03-08", "Errichtung einer zweiten Notarstelle in Bregenz")
+
+    def test_nachbarstueck_fehlt_ist_nicht_gefunden(self) -> None:
+        stueck = "Jahrgang 1947\nAusgegeben am 28. Mai 1947\n89. Verordnung: Errichtung einer zweiten Notarstelle in Bregenz.\n"
+
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                if nr == 89:
+                    return stueck
+                raise gf.NichtImSpeicher(f"BGBl. Nr. {nr}/{jahr}")
+        self.assertEqual(gf.no_ausgabe_des_stuecks(Q({}, {}), "", 89, 1947, None, "Errichtung einer zweiten Notarstelle in Bregenz"), "1947-05-28")
+
+        class Q2(FakeQuelle):          # das Stück ist im Speicher, führt die Verordnung aber nicht, die Nachbarn fehlen: nicht gefunden
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                if nr == 89:
+                    return "Jahrgang 1947\nAusgegeben am 28. Mai 1947\n90. Verordnung: Etwas anderes.\n"
+                raise gf.NichtImSpeicher(f"BGBl. Nr. {nr}/{jahr}")
+        self.assertIsNone(gf.no_ausgabe_des_stuecks(Q2({}, {}), "", 89, 1947, None, "Errichtung einer zweiten Notarstelle in Bregenz"))
+
+    def test_pdf_nicht_abrufbar_ist_nicht_gelesen(self) -> None:
+        class Q(FakeQuelle):
+            def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+                raise ValueError("PDF nicht abrufbar")
+        self.assertIsNone(gf.no_ausgabe_des_stuecks(Q({}, {}), "II", 374, 2001, None, "Auflassung der Notarstelle Geras"))
+
+    def test_main_ohne_zwischenspeicher_ist_exit_2(self) -> None:
+        with mock.patch.object(gf.zwischenspeicher, "finde", lambda *a, **k: None), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(gf.main(["--pruefen", "--gruppe", "notare"]), 2)
+        self.assertIn("nicht im Zwischenspeicher", err.getvalue())
+
+    def test_main_mit_teilweisem_zwischenspeicher_ist_exit_2(self) -> None:
+        def erzeuge(q: gf.Quelle, offen: list[str]) -> str:       # wie `notarstellen_lean`, wenn ein Stück der alten Ausgabe fehlt
+            raise gf.NichtImSpeicher("BGBl. Nr. 89/1947 (BGBl authentisch, Text des Stücks)")
+        with mock.patch.dict(gf.GRUPPEN, {"notare": ("AustrianLawLean/Gruppen/NotarstellenDaten.lean", erzeuge)}), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(gf.main(["--pruefen", "--gruppe", "notare"]), 2)
 
 
 class TestSpeicher(unittest.TestCase):

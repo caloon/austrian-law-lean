@@ -21,7 +21,9 @@ Quelle der Daten: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0; Bundesre
 BGBl authentisch (Ausgabedatum, bei Gesetzen das Beschlussdatum im Nationalrat). Für die Scheidemünzen (Verordnungen 1948 bis 1988) sind
 es die Stücke des alten BGBl (RIS `BgblPdf`: das PDF mit Textebene, Text von `pdftotext`, im Zwischenspeicher als `bgbl-alt_<jahr>_<nr>.txt`):
 der Tag der Ausgabe und die Rechtsgrundlagen der Zeit, die das konsolidierte RIS nicht führt (`MUENZ_BELEGE`, vom Erzeuger gegen den Text
-geprüft). Keine Rechtsauskunft.
+geprüft). Für die Notarstellen (244 Verordnungen 1885 bis 2026) sind es ebenfalls die Stücke des BGBl (alt: `BgblPdf`, Teil I und II: BGBl
+authentisch, sonst das PDF) für den Tag der Ausgabe; Verordnungen im JMVBl haben keinen. Die Namen der Amtsinhaber in den Wortlauten werden nicht
+übernommen. Keine Rechtsauskunft.
 
 Nur Standardbibliothek (zum Holen alter Stücke außerdem `pdftotext` von Poppler).
 """
@@ -149,6 +151,29 @@ class Quelle:
         return p.read_text(encoding="utf-8")
 
 
+    def bgbl_stueck(self, nr: int, jahr: int, teil: str = "") -> str:
+        """Der Text des Stücks des BGBl (authentisch, RIS `BgblPdf`): `teil` "" für das BGBl vor 1997 (`bgbl_alt`), "I" oder "II" für die
+        Teile ab 1997 (das PDF der einzelnen Nummer, im Zwischenspeicher als `bgbl-pdf_<teil>_<jahr>_<nr>.txt`)."""
+        if teil == "":
+            return self.bgbl_alt(nr, jahr)
+        name = f"bgbl-pdf_{teil}_{jahr}_{nr}.txt"
+        p = self._datei(name)
+        if p is None:
+            if not self.holen:
+                raise NichtImSpeicher(f"BGBl. {teil} Nr. {nr}/{jahr} (BGBl authentisch, Text der Nummer)")
+            code = {"I": 1, "II": 2}[teil]
+            try:
+                pdf = ris.get(f"https://www.ris.bka.gv.at/Dokumente/BgblPdf/{jahr}_{nr}_{code}/{jahr}_{nr}_{code}.pdf")
+            except Exception as ex:               # 404: das RIS führt das PDF dieser Nummer nicht
+                raise ValueError(f"BGBl. {teil} Nr. {nr}/{jahr}: PDF nicht abrufbar ({ex})") from ex
+            lauf = subprocess.run(["pdftotext", "-", "-"], input=pdf, capture_output=True, timeout=120)
+            if lauf.returncode != 0 or not lauf.stdout.strip():
+                raise ValueError(f"BGBl. {teil} Nr. {nr}/{jahr}: pdftotext ohne Text (Ausgang {lauf.returncode})")
+            p = self._schreibziel(name)
+            p.write_text(lauf.stdout.decode("utf-8", "replace"), encoding="utf-8")
+        return p.read_text(encoding="utf-8")
+
+
 # --- Einträge der Gruppe ---------------------------------------------------------------------------------------------------
 
 
@@ -220,6 +245,7 @@ def doc_felder(d: dict) -> dict:
         "kurztitel": a.get("Kurztitel", ""),
         "titel": a.get("Titel", ""),
         "gesetzesnummer": k.get("Gesetzesnummer", ""),
+        "aenderung": (k.get("Aenderung") or "").strip() or None,
     }
 
 
@@ -1330,11 +1356,531 @@ def scheidemuenzen_lean(q: Quelle, offen: list[str]) -> str:
     return "".join(z)
 
 
+# --- Gruppe 5: Notarstellen -----------------------------------------------------------------------------------------------
+#
+# Verordnungen des Justizministers über die Errichtung, Verlegung und Auflassung von Notarstellen (§ 9 Notariatsordnung) und zwei
+# Verordnungen von 1885 und 1887 über das Verfahren der Besetzung. Eine Instanz ist eine Verordnung mit einer Liste von Maßnahmen.
+# Was der Wortlaut nicht in einer der bekannten Formen sagt, ist `None` (die Maßnahmen dieser Verordnung sind dann nicht gelesen).
+
+NO_ZAHLWORT = {"eine": 1, "einer": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10}
+NO_ORDINAL = {"zweiten": 2, "dritten": 3, "vierten": 4, "fünften": 5, "sechsten": 6, "siebenten": 7, "siebten": 7, "achten": 8,
+              "neunten": 9, "zehnten": 10, "elften": 11, "zwölften": 12, "dreizehnten": 13, "vierzehnten": 14, "fünfzehnten": 15,
+              "sechzehnten": 16, "siebzehnten": 17, "achtzehnten": 18, "neunzehnten": 19, "zwanzigsten": 20}
+NO_ORDINAL.update({k[:-1]: v for k, v in list(NO_ORDINAL.items())})      # „zweite“ wie „zweiten“
+_NO_ORD_RE = "|".join(sorted(NO_ORDINAL, key=len, reverse=True))
+# Schreibweisen desselben Ortes, die die RIS-Texte nebeneinander führen (Titel und Wortlaut derselben Verordnung):
+NO_ORT_SCHREIBUNG = {"Sankt Pölten": "St. Pölten", "Wr. Neustadt": "Wiener Neustadt"}
+NO_MONATE = {**MONATE_ALT, "December": 12, "October": 10}      # die Verordnungen von 1884 und 1887
+_NO_MONATE_RE = "|".join(NO_MONATE)
+_NO_ZAHL = "|".join(sorted(NO_ZAHLWORT, key=len, reverse=True))
+_NO_DATUM = rf"(?P<{{n}}t>\d{{{{1,2}}}})\.\s*(?P<{{n}}m>{_NO_MONATE_RE})\s+(?P<{{n}}j>(?:18|19|20)\d{{{{2}}}})"
+_NO_ORTSTEIL = (rf"(?:der (?:Landeshauptstadt|Stadt|Marktgemeinde) )?[A-ZÄÖÜ](?:(?!,? und (?:{_NO_ZAHL})(?: weitere)? Notarstellen? mit"
+                rf"|, (?:{_NO_ZAHL})(?: weitere)? Notarstellen? mit)[^;])*?")
+
+
+def no_datum_iso(m: re.Match, n: str = "") -> str:
+    return f"{int(m.group(n + 'j')):04d}-{NO_MONATE[m.group(n + 'm')]:02d}-{int(m.group(n + 't')):02d}"
+
+
+def no_ort(o: str) -> str:
+    """Der Amtssitz in einer Schreibweise: Gedankenstriche zu Bindestrichen („Wien – Innere Stadt“ = „Wien-Innere Stadt“), ohne
+    „der Landeshauptstadt“ und „der Stadt“, und die Schreibweisen in `NO_ORT_SCHREIBUNG`."""
+    o = re.sub(r"\s+", " ", o).strip()
+    o = re.sub(r"\s*[–-]\s*", "-", o)
+    o = re.sub(r"^(?:der\s+)?(?:Landeshauptstadt|Stadt|Marktgemeinde|Gemeinde)\s+", "", o)
+    return NO_ORT_SCHREIBUNG.get(o, o)
+
+
+def no_sprengel(s: str) -> str | None:
+    """„Landesgerichtes für Zivilrechtssachen Graz“ → „Landesgericht für Zivilrechtssachen Graz“, „Kreisgerichtes Korneuburg“ →
+    „Kreisgericht Korneuburg“, „Landesgerichts Wr. Neustadt“ → „Landesgericht Wiener Neustadt“ (Schreibweisen in `NO_ORT_SCHREIBUNG`); `None`,
+    wo der Sprengel nicht so beginnt."""
+    s = re.sub(r"\s+", " ", s).strip()
+    m = re.match(r"^(Landesgericht|Kreisgericht)(?:es|s)? (?P<f>für Zivilrechtssachen )?(?P<r>[A-ZÄÖÜ].+)$", s)
+    if not m:
+        return None
+    return f"{m.group(1)} {m.group('f') or ''}{NO_ORT_SCHREIBUNG.get(m.group('r'), m.group('r'))}"
+
+
+def _roemisch(r: str) -> int | None:
+    """Römische Zahl bis 39 (so weit die Nummern der Stellen reichen: „Wien-Innere Stadt XXIII“); sonst `None`."""
+    werte = {"I": 1, "V": 5, "X": 10}
+    if not re.fullmatch(r"X{0,3}(?:IX|IV|V?I{0,3})", r) or not r:
+        return None
+    summe = 0
+    for i, c in enumerate(r):
+        w = werte[c]
+        summe += -w if i + 1 < len(r) and werte[r[i + 1]] > w else w
+    return summe
+
+
+def no_stelle(s: str) -> tuple[str, int | None]:
+    """„Dornbirn II“ → („Dornbirn“, 2); „Wien – Neubau I“ → („Wien-Neubau“, 1); „Geras“ → („Geras“, None)."""
+    s = re.sub(r"\s+", " ", s).strip()
+    m = re.match(r"^(?P<o>.+?) (?P<r>[IVX]+)$", s)
+    if m and _roemisch(m.group("r")) is not None:
+        return (no_ort(m.group("o")), _roemisch(m.group("r")))
+    return (no_ort(s), None)
+
+
+@dataclass
+class NoMassnahme:
+    art: str                       # "errichten", "verlegen", "auflassen"
+    sprengel: str | None
+    ort: str | None                # Amtssitz der neuen oder der verlegten Stelle (nach der Maßnahme)
+    von: str | None                # Ort der Stelle, die verlegt oder aufgelassen wird
+    von_nr: int | None             # Nummer der Stelle an diesem Ort („Dornbirn II“)
+    zahl: int | None
+    ordnung: int | None            # Ordnungszahl aus dem Kurztitel („einer vierten Notarstelle“)
+    wirkung: tuple[str, str] | None  # ("ab", Tag) für „mit Wirksamkeit vom“, ("ablauf", Tag) für „mit Ablauf des“
+
+
+def no_koerper(text: str, bezeichnung: str) -> str | None:
+    """Der Wortlaut eines Dokuments (Art. 1, § 1, …) ohne Kopfzeile und Schlusszeile des RIS-Textes."""
+    m = re.search(rf"{re.escape(bezeichnung)} \d\d\.\d\d\.\d{{4}} (?:\d\d/\d\d \S+ )?", text)
+    if not m:
+        return None
+    b = text[m.end():]
+    b = re.sub(r"\s*(?:e-rk3 )?\d\d\.\d\d\.\d{4} \d{8} NOR\d+(?: N\w+)?\s*$", "", b)
+    return re.sub(r"\s+", " ", b).strip()
+
+
+def no_bereinigt(b: str) -> str:
+    """Ohne die Klammern mit dem Amtsinhaber (Namen von Personen, nicht übernommen), ohne die Anmerkung des RIS zum Kreisgericht, ohne
+    den Rechtsgrundlagenvermerk „RGBl. Nr. 75/1871“ und die Unterschrift am Ende, ohne Gliederungsnummer („§ 1.“, „1.“)."""
+    b = re.sub(r"\s*\((?:derzeitiger |letzter |bisheriger |früherer )?(?:Amtsinhaber|Notar)[^)]*\)", "", b)
+    b = re.sub(r"\s*Kreisgericht jetzt Landesgericht, vgl\. Art\. XI § 3, BGBl\. Nr\. 91/1993\s*$", "", b)
+    b = re.sub(r"\s*RGBl\. Nr\. 75/1871\s*$", "", b)
+    b = re.sub(r"(?<=\.) [A-ZÄÖÜ][a-zäöüß]+$", "", b)      # Unterschrift des Ministers
+    return re.sub(r"^§ \d+\. ", "", b).strip().replace("Zivilrechtsachen", "Zivilrechtssachen")
+
+
+def _no_wirkung(m: re.Match | None, n: str = "") -> tuple[str, str] | None:
+    return None if m is None else (("ab" if m.group(n + "k") == "mit Wirksamkeit vom" else "ablauf"), no_datum_iso(m, n))
+
+
+_SPR = (r"(?:Landesgerichtes|Landesgerichts|Kreisgerichtes|Kreisgerichts)(?: für Zivilrechtssachen)? [A-ZÄÖÜ][\wäöüß.-]*"
+        r"(?: (?:an der|am|im) [A-ZÄÖÜ][\wäöüß.-]*)?(?: [A-ZÄÖÜ][\wäöüß.-]*(?= |,))?")
+_W0 = rf"(?:(?P<wk>mit Wirksamkeit vom|mit Ablauf des) {_NO_DATUM.format(n='w')}(?: und vom {_NO_DATUM.format(n='z')})?)"
+_W = _W0 + " "
+_ERR_TEIL = rf"(?:je )?(?P<zz>{_NO_ZAHL})(?: weitere)? Notarstellen? mit (?:dem|den) Amtssitz in (?P<ort>{_NO_ORTSTEIL})"
+_ERR_TEIL_ANON = rf"(?:je )?(?:{_NO_ZAHL})(?: weitere)? Notarstellen? mit (?:dem|den) Amtssitz in {_NO_ORTSTEIL}"
+NO_ERR = re.compile(rf"^Im Sprengel (?:des|der) (?P<spr>{_SPR}) (?:wird|werden) (?:{_W})?(?P<teile>{_ERR_TEIL_ANON}(?:(?:,| und) {_ERR_TEIL_ANON})*) errichtet\.$")
+_NO_GRENZE = rf"(?=,? und (?:{_NO_ZAHL})(?: weitere)? Notarstellen? mit|, (?:{_NO_ZAHL})(?: weitere)? Notarstellen? mit|$)"
+NO_ERR_TEIL = re.compile(_ERR_TEIL + _NO_GRENZE)
+NO_VERL = re.compile(rf"^Im Sprengel (?:des|der) (?P<spr>{_SPR}) wird (?:(?P<wk>mit Wirksamkeit vom) {_NO_DATUM.format(n='w')} )?"
+                     rf"der Amtssitz der Notarstelle (?P<v>.+?)(?: (?P<xk>mit Wirksamkeit vom) {_NO_DATUM.format(n='x')})? nach (?P<n>.+?) verlegt\.$")
+NO_AUFL = re.compile(rf"^Im Sprengel (?:des|der) (?P<spr>{_SPR}) wird {_W}die Notarstelle (?:in )?(?P<v>.+?) aufgelassen\.$")
+NO_AUFL_NACH = re.compile(rf"^Im Sprengel (?:des|der) (?P<spr>{_SPR}) wird die Notarstelle (?P<v>.+?) {_W0} aufgelassen\.$")
+NO_AUFL2 = re.compile(rf"^Die Notarstelle (?P<v>.+?) wird {_W}aufgelassen\.$")
+# „Auf Grund des § 9 der Notariatsordnung … wird …“ im Wortlaut selbst (1950er bis 1960er):
+NO_ALT_VOR = re.compile(rf"^Auf Grund des § 9 der Notariatsordnung (?:\(Gesetz )?vom {_NO_DATUM.format(n='g')}, R\.? ?G\.? ?Bl\. Nr\. 75\)?,? wird ")
+_ALT_ZAHL = rf"(?:je )?(?P<zz>{_NO_ZAHL})(?: weitere)?(?: (?:{_NO_ORD_RE}|\d+\.))? Notarstellen?"
+NO_ALT1 = re.compile(rf"^(?:{_W})?{_ALT_ZAHL} im Sprengel (?:des|der) (?P<spr>{_SPR}) mit dem Amtssitz in (?P<ort>{_NO_ORTSTEIL}) errichtet\.$")
+NO_ALT2 = re.compile(rf"^(?:{_W})?im Sprengel (?:des|der) (?P<spr>{_SPR}) {_ALT_ZAHL}(?: mit dem Amtssitz)? in (?P<ort>{_NO_ORTSTEIL}) errichtet\.$")
+NO_ALT3 = re.compile(rf"^(?:{_W})?{_ALT_ZAHL} im Sprengel (?:des|der) (?P<spr>{_SPR}) mit dem Amtssitz in (?P<ort>{_NO_ORTSTEIL}) und im Sprengel "
+                     rf"(?:des|der) (?P<spr2>{_SPR}) mit dem Amtssitz in (?P<ort2>{_NO_ORTSTEIL}) errichtet\.$")
+NO_INKRAFT = re.compile(rf"^Diese Verordnung tritt mit {_NO_DATUM.format(n='i')} in Kraft\.$")
+
+
+def no_massnahmen(koerper: str, bez: str = "") -> list[NoMassnahme] | None:
+    """Die Maßnahmen aus dem Wortlaut (Sätze „Im Sprengel des … wird mit Wirksamkeit vom … eine weitere Notarstelle mit dem Amtssitz in …
+    errichtet“, „… wird der Amtssitz der Notarstelle … nach … verlegt“, „… wird die Notarstelle … mit Ablauf des … aufgelassen“ und die
+    älteren Formen mit „Auf Grund des § 9 …“ im Satz). Ein Satz „Diese Verordnung tritt mit … in Kraft“ ist keine Maßnahme. `None`, wenn
+    ein Satz keine dieser Formen hat (nie geraten)."""
+    b = no_bereinigt(koerper)
+    saetze = [s.strip() for s in re.split(r"(?<=errichtet\.)\s+(?:\d\. )?|(?<=verlegt\.)\s+(?:\d\. )?|(?<=aufgelassen\.)\s+(?:\d\. )?", b) if s.strip()]
+    saetze = [re.sub(r"^\d\. ", "", s) for s in saetze]
+    if not saetze:
+        return None
+    aus: list[NoMassnahme] = []
+    sprengel: str | None = None
+    for s in saetze:
+        if NO_INKRAFT.match(s):
+            continue
+        vm = NO_ALT_VOR.match(s)
+        if vm:
+            r = s[vm.end():]
+            for rx in (NO_ALT3, NO_ALT1, NO_ALT2):
+                m = rx.match(r)
+                if m:
+                    break
+            else:
+                return None
+            w = _no_wirkung(m, "w") if m.groupdict().get("wk") else None
+            paare = [(m.group("spr"), m.group("ort"))] + ([(m.group("spr2"), m.group("ort2"))] if rx is NO_ALT3 else [])
+            for spr, ort in paare:
+                sprengel = no_sprengel(spr)
+                if sprengel is None:
+                    return None
+                aus.append(NoMassnahme("errichten", sprengel, no_ort(ort), None, None, NO_ZAHLWORT[m.group("zz")], None, w))
+            continue
+        m = NO_ERR.match(s)
+        if m:
+            sprengel = no_sprengel(m.group("spr"))
+            if sprengel is None:
+                return None
+            ws = [_no_wirkung(m, "w")] if m.group("wk") else [None]
+            if m.group("wk") and m.group("zt"):
+                # „mit Wirksamkeit vom X und vom Y je eine …“: nur sicher, wo der erste Tag „mit Wirksamkeit vom“ lautet (das zweite „vom“
+                # ist dann ebenfalls einer), mit „je eine“ an einem Ort (unten); sonst nicht geraten (`None`)
+                if m.group("wk") != "mit Wirksamkeit vom":
+                    return None
+                ws.append(("ab", no_datum_iso(m, "z")))
+            teile = []
+            pos = 0
+            for tm in NO_ERR_TEIL.finditer(m.group("teile")):
+                teile.append((NO_ZAHLWORT[tm.group("zz")], tm.group("ort"), tm.group(0).startswith("je ")))
+                pos = tm.end()
+            if not teile or m.group("teile")[pos:].strip():
+                return None
+            # ein Ortsteil kann mehrere Orte nennen („je eine … in A und in B“); ohne „je“ ist unklar, ob die Zahl für jeden Ort oder
+            # für alle zusammen gilt („zwei Notarstellen mit dem Amtssitz in A und B“), und mit mehreren Tagen, ob jeder Ort jeden Tag
+            # bekommt: beides wird nicht geraten
+            for z, ortstring, je in teile:
+                if len(re.split(r", | und (?:in )?", ortstring)) > 1 and not je:
+                    return None
+            if len(ws) > 1 and (len(teile) > 1 or len(re.split(r", | und (?:in )?", teile[0][1])) > 1 or teile[0][0] != 1 or not teile[0][2]):
+                return None
+            for w in ws:
+                for z, ortstring, _ in teile:
+                    for o in re.split(r", | und (?:in )?", ortstring):
+                        aus.append(NoMassnahme("errichten", sprengel, no_ort(o), None, None, z, None, w))
+            continue
+        m = NO_VERL.match(s)
+        if m:
+            sprengel = no_sprengel(m.group("spr"))
+            if sprengel is None:
+                return None
+            w = _no_wirkung(m, "w") if m.group("wk") else (_no_wirkung(m, "x") if m.group("xk") else None)
+            v, vn = no_stelle(m.group("v"))
+            aus.append(NoMassnahme("verlegen", sprengel, no_ort(m.group("n")), v, vn, 1, None, w))
+            continue
+        m = NO_AUFL.match(s) or NO_AUFL_NACH.match(s)
+        if m:
+            sprengel = no_sprengel(m.group("spr"))
+            if sprengel is None:
+                return None
+            v, vn = no_stelle(m.group("v"))
+            aus.append(NoMassnahme("auflassen", sprengel, None, v, vn, 1, None, _no_wirkung(m, "w")))
+            continue
+        m = NO_AUFL2.match(s)
+        if m and sprengel is not None:
+            v, vn = no_stelle(m.group("v"))
+            aus.append(NoMassnahme("auflassen", sprengel, None, v, vn, 1, None, _no_wirkung(m, "w")))
+            continue
+        ab = no_massnahmen_aufzaehlung(s)
+        if ab is not None:
+            aus += ab
+            continue
+        return None
+    return aus
+
+
+NO_ABC_TEIL = re.compile(rf"^(?:[a-z]\) )?{_W}(?P<rest>.+?) (?P<verb>verlegt|aufgelassen)$")
+
+
+def no_massnahmen_aufzaehlung(s: str) -> list[NoMassnahme] | None:
+    """Die Form „Im Sprengel des … wird a) mit Wirksamkeit vom … der Amtssitz der Notarstelle … nach … verlegt, b) mit Ablauf des … die
+    Notarstelle … aufgelassen.“ (BGBl. Nr. 81/1959); `None`, wo der Satz anders gebaut ist."""
+    m = re.match(r"^Im Sprengel (?:des|der) (?P<spr>.+?) wird (?P<t>a\) .+)\.$", s)
+    if not m:
+        return None
+    sprengel = no_sprengel(m.group("spr"))
+    if sprengel is None:
+        return None
+    aus: list[NoMassnahme] = []
+    for teil in re.split(r", (?=[b-z]\) )", m.group("t")):
+        tm = NO_ABC_TEIL.match(teil.strip())
+        if not tm:
+            return None
+        w = _no_wirkung(tm, "w")
+        if tm.group("verb") == "aufgelassen":
+            pm = re.match(r"^die Notarstelle (?P<v>.+)$", tm.group("rest"))
+            if not pm:
+                return None
+            v, vn = no_stelle(pm.group("v"))
+            aus.append(NoMassnahme("auflassen", sprengel, None, v, vn, 1, None, w))
+        else:
+            for stueck in re.split(r" und (?=der Amtssitz der Notarstelle )", tm.group("rest")):
+                pm = re.match(r"^der Amtssitz der Notarstelle (?P<v>.+?) nach (?P<n>.+)$", stueck)
+                if not pm:
+                    return None
+                v, vn = no_stelle(pm.group("v"))
+                aus.append(NoMassnahme("verlegen", sprengel, no_ort(pm.group("n")), v, vn, 1, None, w))
+    return aus
+
+
+@dataclass
+class NoTitel:
+    arten: list[str]
+    orte: list[str]                          # die im Kurztitel genannten Orte (normalisiert)
+    ordnungen: list[tuple[str, int]]         # (Ort, Ordnungszahl) aus „einer vierten Notarstelle in …“
+
+
+def no_titel(kt: str) -> NoTitel | None:
+    """Art, Orte und Ordnungszahlen aus dem Kurztitel („Errichtung einer vierten Notarstelle in Wien-Leopoldstadt und einer zweiten
+    Notarstelle in Wien-Simmering“); `None`, wo er keiner bekannten Form folgt (auch für die Verfahrensverordnungen)."""
+    t = re.sub(r"\s+", " ", kt).strip()
+    arten = [a for a, w in (("errichten", "Errichtung"), ("verlegen", "Verlegung"), ("auflassen", "Auflassung")) if re.search(rf"\b{w}\b", t)]
+    if not arten:
+        return None
+    orte: list[str] = []
+    ordnungen: list[tuple[str, int]] = []
+    rest = t
+    for m in re.finditer(rf"(?:je )?(?:einer|weiterer|von (?:{_NO_ZAHL}) weiteren|von (?:{_NO_ZAHL})) ?(?P<o>{_NO_ORD_RE}|\d+\.)? ?(?:weiteren )?Notarstellen? in "
+                         rf"(?P<orte>.+?)(?= und (?:einer|Auflassung|Verlegung)\b|$)", rest):
+        for o in re.split(r", | und (?:in )?", m.group("orte")):
+            ort = no_ort(o)
+            orte.append(ort)
+            if m.group("o"):
+                z = m.group("o")
+                ordnungen.append((ort, int(z[:-1]) if z.endswith(".") else NO_ORDINAL[z]))
+    for m in re.finditer(r"Verlegung (?:einer Notarstelle von|des Amtssitzes der Notarstelle) (?P<a>.+?) nach (?P<b>.+?)(?= und |$)", rest):
+        orte += [no_stelle(m.group("a"))[0], no_ort(m.group("b"))]
+    for m in re.finditer(r"Auflassung (?:der Notarstelle|einer Notarstelle in) (?P<a>.+?)(?= und |$)", rest):
+        orte.append(no_stelle(m.group("a"))[0])
+    if not orte:
+        return None
+    return NoTitel(arten, list(dict.fromkeys(orte)), ordnungen)        # jeder Ort einmal, in der Reihenfolge des Kurztitels
+
+
+NO_INGRESS = re.compile(r"[Aa]uf Grund des § (?P<p>\d+) (?:der )?Notariats(?:ordnung|verordnung)(?P<r>[^:]*?),? wird verordnet:")
+_NO_FASSUNG = re.compile(r"BGBl\. (?:(?P<t>I{1,3}) )?Nr\. (?P<n>\d+)/(?P<j>\d{4})")
+
+
+def no_grundlage(text: str) -> tuple[int, tuple[str, int, int] | None] | None:
+    """(Paragraph, Fassung als (Teil, Nummer, Jahr) oder `None`) der Ermächtigung aus dem Eingang „Auf Grund des § 9 der Notariatsordnung …
+    wird verordnet:“; `None`, wo der Eingang so nicht liest."""
+    m = NO_INGRESS.search(re.sub(r"\s+", " ", text))
+    if not m:
+        return None
+    fm = _NO_FASSUNG.search(m.group("r"))
+    return (int(m.group("p")), (fm.group("t") or "", int(fm.group("n")), int(fm.group("j"))) if fm else None)
+
+
+NO_VERORDNET = re.compile(rf"Verordnung des [A-Za-zäöü ]+? vom {_NO_DATUM.format(n='')}")
+
+
+def no_verordnet(titel: str) -> str | None:
+    """Das Datum der Verordnung aus dem Titel („Verordnung des Bundesministers für Justiz vom 12. Juni 1987 betreffend …“); `None`, wo der
+    Titel keines nennt (die Verordnungen ab 1997 tragen keines)."""
+    m = NO_VERORDNET.search(re.sub(r"\s+", " ", titel))
+    return no_datum_iso(m) if m else None
+
+
+def no_kundmachung(organ: str) -> tuple[str, int, int] | None:
+    """`BGBl. II Nr. 16/1999` → ('II', 16, 1999); `BGBl. Nr. 258/1987` → ('', 258, 1987); `JMVBl. Nr. 5/1885` → ('JMVBl', 5, 1885)."""
+    m = re.fullmatch(r"JMVBl\. Nr\. (\d+)/(\d{4})", organ.strip())
+    if m:
+        return ("JMVBl", int(m.group(1)), int(m.group(2)))
+    return kundmachung(organ)
+
+
+def no_ausgabe(text: str) -> str | None:
+    """Der Tag der Ausgabe aus Seite 1 des Stücks („Ausgegeben am 14. Jänner 1999“, „Ausgegeben a m …“ in den alten Stücken)."""
+    m = MUENZ_AUSGEGEBEN.search(text[:3000])
+    if not m or m.group(2) not in NO_MONATE:
+        return None
+    return f"{int(m.group(3)):04d}-{NO_MONATE[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def no_stueck_enthaelt(text: str, nr: int, teil: str, verordnet: str | None, kurztitel: str = "") -> bool:
+    """Das Stück (Text des PDF) führt diese Verordnung: eine Verordnung über Notarstellen mit dieser Nummer („16. Verordnung: Errichtung …“),
+    oder, wo die Textebene die Nummern der alten Stücke auseinanderzieht („%! Verordnung: …“), mit dem Kurztitel im Inhaltsverzeichnis
+    („Verordnung: Errichtung einer zweiten Notarstelle in Klosterneuburg“) oder dem Datum der Verordnung („vom 12. Juni 1987“)."""
+    flach = re.sub(r"\s+", " ", text)
+    if not re.search(r"Notarstelle", flach):
+        return False
+    ziffern = r" ?".join(str(nr))
+    if re.search(rf"(?<!\d) ?{ziffern} ?\. ?Verordnung\b", flach):
+        return True
+    if kurztitel and f"Verordnung: {re.sub(chr(92) + 's+', ' ', kurztitel).strip()}" in flach:
+        return True
+    return teil == "" and verordnet is not None and _verordnung_im_stueck(text, verordnet)
+
+
+@dataclass
+class Notar:
+    gesetzesnummer: str
+    nor: str                                   # § 0 (Titel mit Fundstelle)
+    nors: list[str]                            # die Dokumente der Bestimmungen (Art. 1, §§)
+    titel: str
+    teil: str                                  # "", "I", "II" oder "JMVBl"
+    nr: int
+    jahr: int
+    verordnet: str | None
+    ausgabe: str | None
+    inkraft: str
+    inkraft_text: str | None                   # „Diese Verordnung tritt mit … in Kraft“ (nur BGBl. Nr. 135?/1969-Typ), sonst None
+    grundlage: tuple[int, tuple[str, int, int] | None] | None
+    massnahmen: list[NoMassnahme] | None
+    titel_arten: list[str] | None
+    titel_orte: list[str] | None
+    geaendert_durch: str | None = None         # `Aenderung` im Kopf (§ 0): die Fassung des RIS ist durch diese Vorschrift geändert
+
+
+def no_ordnungen_anhaengen(massn: list[NoMassnahme], ordnungen: list[tuple[str, int]]) -> list[str]:
+    """Hängt die Ordnungszahl aus dem Kurztitel an die Errichtung mit demselben Ort (nur wenn genau eine passt). Gibt die Orte zurück, für die
+    das nicht ging."""
+    nicht: list[str] = []
+    for ort, z in ordnungen:
+        passend = [m for m in massn if m.art == "errichten" and m.ort == ort]
+        if len(passend) == 1:
+            passend[0].ordnung = z
+        else:
+            nicht.append(ort)
+    return nicht
+
+
+def notar(q: Quelle, e: Eintrag, offen: list[str]) -> Notar:
+    felder = [doc_felder(d) for d in q.bestimmungen(e.gesetzesnummer)]
+    kopf = [f for f in felder if f["bezeichnung"] == "§ 0"]
+    if len(kopf) != 1:
+        raise ValueError(f"{e.gesetzesnummer}: erwartet genau ein § 0, gefunden {len(kopf)}")
+    k0 = kopf[0]
+    kd = no_kundmachung(k0["organ"])
+    if kd is None or k0["inkraft"] is None:
+        raise ValueError(f"{e.gesetzesnummer}: Fundstelle nicht lesbar: {k0['organ']!r}")
+    teil, nr, jahr = kd
+    rest = [f for f in felder if f["bezeichnung"] != "§ 0"]
+    texte = {f["nor"]: no_koerper(q.text(f["nor"]), f["bezeichnung"]) for f in rest}
+    if any(t is None for t in texte.values()):
+        raise ValueError(f"{e.gesetzesnummer}: Wortlaut nicht lesbar")
+    titel = no_titel(k0["kurztitel"])
+    verfahren = re.match(r"^Vorgang bei\b", k0["kurztitel"]) is not None
+    massn: list[NoMassnahme] | None
+    if verfahren:
+        massn = [NoMassnahme("verfahren", None, None, None, None, None, None, None)]
+    else:
+        massn = []
+        for f in rest:
+            teilmassn = no_massnahmen(texte[f["nor"]] or "")
+            if teilmassn is None:
+                massn = None
+                break
+            massn += teilmassn
+    inkraft_text = None
+    for f in rest:
+        im = NO_INKRAFT.match(no_bereinigt(texte[f["nor"]] or ""))
+        if im:
+            inkraft_text = no_datum_iso(im, "i")
+    if massn is not None and not massn and not verfahren:
+        massn = None                                   # nur eine Inkrafttretensbestimmung gefunden: keine Maßnahme gelesen
+    if massn is not None and titel is not None:
+        for ort in no_ordnungen_anhaengen(massn, titel.ordnungen):
+            offen.append(f"{e.gesetzesnummer} (BGBl. Nr. {nr}/{jahr}): Ordnungszahl im Kurztitel für {ort!r} keiner einzelnen Errichtung zuzuordnen")
+    grundlage = no_grundlage(q.text(k0["nor"]))
+    if grundlage is None:
+        for f in rest:
+            vm = NO_ALT_VOR.match(no_bereinigt(texte[f["nor"]] or ""))
+            if vm:
+                grundlage = (9, None)
+    verordnet = no_verordnet(k0["titel"])
+    ausgabe = no_ausgabe_des_stuecks(q, teil, nr, jahr, verordnet, k0["kurztitel"])
+    if ausgabe is None and teil != "JMVBl":
+        offen.append(f"{e.gesetzesnummer} ({k0['organ']}): Tag der Ausgabe des Stücks nicht gelesen")
+    n = Notar(e.gesetzesnummer, k0["nor"], [f["nor"] for f in rest], k0["kurztitel"], teil, nr, jahr, verordnet, ausgabe,
+              k0["inkraft"], inkraft_text, grundlage, massn, titel.arten if titel else (["verfahren"] if verfahren else None),
+              titel.orte if titel else None, k0["aenderung"])
+    if n.geaendert_durch is not None:
+        offen.append(f"{e.gesetzesnummer} ({k0['organ']}): geändert durch {n.geaendert_durch}: Maßnahmen und Wortlaut aus der geänderten Fassung, "
+                     "nicht aus der Stammfassung")
+    for feld, wert in (("Maßnahmen", n.massnahmen), ("Ermächtigung", n.grundlage), ("Art im Kurztitel", n.titel_arten)):
+        if wert is None and not (verfahren and feld == "Ermächtigung"):
+            offen.append(f"{e.gesetzesnummer} ({k0['organ']}): {feld} nicht sicher gelesen")
+    return n
+
+
+def no_ausgabe_des_stuecks(q: Quelle, teil: str, nr: int, jahr: int, verordnet: str | None, kurztitel: str = "") -> str | None:
+    """Der Tag der Ausgabe des Stücks aus Seite 1 des BGBl (authentisch, RIS `BgblPdf`), wenn das Stück diese Verordnung führt; sonst
+    (ein Stück unter anderer Nummer, wie bei den Scheidemünzen) aus einem der Nachbarstücke; `None`, wo keines sie führt (JMVBl: kein Datum).
+    Fehlt das Stück unter der eigenen Nummer im Zwischenspeicher, kommt `NichtImSpeicher` heraus (`--pruefen`: Exit 2, nicht „weicht ab“)."""
+    if teil == "JMVBl":
+        return None
+    if teil in ("I", "II"):                    # BGBl authentisch (Datensatz mit Ausgabedatum), soweit das RIS ihn führt; sonst das PDF
+        b = q.bgbl_auth(str(nr), jahr, teil)
+        if b is not None and b.get("Ausgabedatum"):
+            return b["Ausgabedatum"]
+    for abstand in ((0, 1, -1, 2, -2, 3, -3) if teil == "" else (0,)):
+        n = nr + abstand
+        if n < 1:
+            continue
+        try:
+            text = q.bgbl_stueck(n, jahr, teil)
+        except NichtImSpeicher:
+            if abstand == 0:
+                raise                          # das eigene Stück fehlt im Zwischenspeicher: nicht „nicht gelesen“, sondern Exit 2 (wie bei den Scheidemünzen)
+            continue                           # ein Nachbarstück, das nicht im Zwischenspeicher liegt, gilt als nicht gefunden
+        except ValueError:
+            continue                           # das RIS führt das PDF nicht (oder es hat keinen Text)
+        if no_stueck_enthaelt(text, nr, teil, verordnet, kurztitel):
+            tag = no_ausgabe(text)
+            if tag is not None:
+                return tag
+    return None
+
+
+def lean_art(a: str) -> str:
+    return f".{a}"
+
+
+def lean_wirkung(w: tuple[str, str] | None) -> str:
+    if w is None:
+        return "none"
+    return f"some (.{'ab' if w[0] == 'ab' else 'nachAblauf'} {lean_datum_pflicht(w[1])})"
+
+
+def lean_notar_massnahme(m: NoMassnahme) -> str:
+    return (f"⟨{lean_art(m.art)}, {lean_option_string(m.sprengel)}, {lean_option_string(m.ort)}, {lean_option_string(m.von)}, "
+            f"{lean_option_nat(m.von_nr)}, {lean_option_nat(m.zahl)}, {lean_option_nat(m.ordnung)}, {lean_wirkung(m.wirkung)}⟩")
+
+
+def lean_organ(n: Notar) -> str:
+    if n.teil == "JMVBl":
+        return f".jmvbl {n.nr} {n.jahr}"
+    return f".bgbl ⟨{ {'': 'BglTeil.alt', 'I': 'BglTeil.i', 'II': 'BglTeil.ii'}[n.teil] }, {n.nr}, {n.jahr}⟩"
+
+
+def lean_notar_grundlage(g: tuple[int, tuple[str, int, int] | None] | None) -> str:
+    if g is None:
+        return "none"
+    f = "none" if g[1] is None else f"some ⟨{ {'': 'BglTeil.alt', 'I': 'BglTeil.i', 'II': 'BglTeil.ii'}[g[1][0]] }, {g[1][1]}, {g[1][2]}⟩"
+    return f"some ⟨{g[0]}, {f}⟩"
+
+
+def lean_liste(xs: list[str] | None, fn) -> str:
+    return "none" if xs is None else "some [" + ", ".join(fn(x) for x in xs) + "]"
+
+
+def notarstellen_lean(q: Quelle, offen: list[str]) -> str:
+    liste = [notar(q, e, offen) for e in eintraege("notare")]
+    liste.sort(key=lambda n: (n.inkraft, n.gesetzesnummer))
+    z = [KOPF, "import AustrianLawLean.Gruppen.Notarstellen\n\nnamespace AustrianLawLean.Gruppen.Notarstellen\n\n",
+         f"/-- Alle {len(liste)} Verordnungen im RIS-Bestand der Gruppe `notare` (Typ V, Bund, Kurztitel mit ‚Notarstelle‘), nach dem Inkrafttreten "
+         "im RIS und der Gesetzesnummer geordnet. Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/\n"
+         "def daten : List Verordnung := [\n"]
+    for i, n in enumerate(liste):
+        z.append(f"  {{ titel := {lean_string(n.titel)}, organ := {lean_organ(n)},\n"
+                 f"    gesetzesnummer := {lean_string(n.gesetzesnummer)}, nor := {lean_string(n.nor)}, "
+                 f"bestimmungen := [{', '.join(lean_string(x) for x in n.nors)}],\n"
+                 f"    verordnet := {lean_datum(n.verordnet)}, ausgabe := {lean_datum(n.ausgabe)}, inkraft := {lean_datum_pflicht(n.inkraft)}, "
+                 f"inkraftText := {lean_datum(n.inkraft_text)},\n"
+                 f"    grundlage := {lean_notar_grundlage(n.grundlage)},\n"
+                 f"    titelArten := {lean_liste(n.titel_arten, lean_art)}, titelOrte := {lean_liste(n.titel_orte, lean_string)},\n"
+                 f"    geaendertDurch := {lean_option_string(n.geaendert_durch)},\n"
+                 f"    massnahmen := {lean_liste(n.massnahmen, lean_notar_massnahme)} }}"
+                 f"{',' if i + 1 < len(liste) else ''}\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.Notarstellen\n")
+    return "".join(z)
+
+
 GRUPPEN = {
     "bundesrechnungsabschluesse": ("AustrianLawLean/Gruppen/RechnungsabschluesseDaten.lean", rechnungsabschluesse_lean),
     "akademische-grade": ("AustrianLawLean/Gruppen/AkademischeGradeDaten.lean", grade_lean),
     "kaufkraftausgleichszulagen": ("AustrianLawLean/Gruppen/KaufkraftzulagenDaten.lean", kaufkraft_lean),
     "scheidemuenzen": ("AustrianLawLean/Gruppen/ScheidemuenzenDaten.lean", scheidemuenzen_lean),
+    "notare": ("AustrianLawLean/Gruppen/NotarstellenDaten.lean", notarstellen_lean),
 }
 
 

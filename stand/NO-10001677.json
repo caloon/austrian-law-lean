@@ -42,6 +42,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Gruppen/Notarstellen.lean",
         "AustrianLawLean/NO/Ernennung.lean"
       ],
       "notiz": "Verordnung über Notarstellen und Verordnungslage"
