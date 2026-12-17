@@ -33,3 +33,7 @@ Webseite **Bestimmungen**, nicht mehr „Dokumente“ („9 528 von 269 513 Best
 * `python3 verify/test_umfang_karte.py`, `test_gesetze.py`, `test_gesetzesgruppen.py`, `test_gruppen_formal.py`: OK.
 * Kein Lean-Bau, kein Gate, kein Astro-Bau (Speicher): Der Webseiten-Bau (`verify/check_links.sh`, `check_seitengroesse.sh`, `check_astro.sh`)
   bleibt für CI oder eine Sitzung mit Reserve; geändert sind nur Zeichenketten in `.astro`/`.ts`, kein Programmfluss.
+
+## Review und Nachbesserung (17. 12. 2026)
+
+Review: mergen. Behoben: Einzahl „1 Bestimmung“ im Tooltip und in der Infozeile der Karte (`umfangkarte.ts`) und im Bild („1 von 1 Bestimmung im Modell“); „auch wenn beide sie nennen“ (feminin) in `site/karte.md` und `tools/umfang_karte.py`.

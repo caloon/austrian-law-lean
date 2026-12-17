@@ -25,7 +25,7 @@ Teil ab. Der Anteil an der Gesamtfläche ist deshalb klein, das ist gewollt.
 * Als „im Modell“ zählt eine Bestimmung, die [`stand.json`](stand.json) als zitierte Bestimmung führt (Dokumentnummer im RIS),
   und eine Bestimmung, deren Nummer die Instanz einer **formal erfassten Gruppe** kleiner Vorschriften nennt (Schema und je
   Vorschrift eine Instanz in Lean, `AustrianLawLean/Gruppen/`; gelesen mit `tools/gruppen_erfasst.py`). Von einer solchen Vorschrift
-  zählen also nur die Bestimmungen, die ihre Instanz nennt, nicht jede Bestimmung der Verordnung. Eine Bestimmung zählt höchstens einmal, auch wenn beide es nennen. Eine Gruppe, die nur der Navigation
+  zählen also nur die Bestimmungen, die ihre Instanz nennt, nicht jede Bestimmung der Verordnung. Eine Bestimmung zählt höchstens einmal, auch wenn beide sie nennen. Eine Gruppe, die nur der Navigation
   dient, zählt nicht. Vorschriften, die im RIS nicht mehr gelten (aufgehoben), sind nicht in der Karte.
 * Ein Gesetz hat meist mehr Bestimmungen als Paragraphen, weil Artikel, Anlagen und Überschriften mitzählen; Verordnungen
   stehen als eigene Gesetze neben den Gesetzen. Die Zahl sagt also, wie groß ein Gesetz im RIS ist, nicht, wie schwer es

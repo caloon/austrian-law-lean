@@ -7,7 +7,7 @@ Gesetze, zu denen das Projekt Bestimmungen formalisiert hat.
 Fläche je Kasten = Zahl der geltenden Bestimmungen des Gesetzes (meist Paragraphen, Artikel, Anlagen; `tools/ris_umfang.py`).
 Farbe = Anteil der Bestimmungen, die `stand/` für dieses Gesetz als formalisiert führt (grau: keine). Dazu zählen die Bestimmungen
 der Vorschriften, die eine formal erfasste Gruppe kleiner Vorschriften als Instanz führt (`tools/gruppen_erfasst.py`, AGENTS.md 3.2);
-sie haben denselben Farbton und einen gestrichelten Rand. Eine Bestimmung zählt höchstens einmal, auch wenn `stand/` und eine Gruppe es
+sie haben denselben Farbton und einen gestrichelten Rand. Eine Bestimmung zählt höchstens einmal, auch wenn `stand/` und eine Gruppe sie
 beide nennen. Die Karte zeigt Umfang, nicht Qualität: Ein Paragraph im Modell ist kein vollständig geprüftes Recht (siehe
 Haftungsausschluss).
 """
@@ -202,7 +202,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                 teile.append(f'<rect class="m{q}" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="{farbe(d / g["dokumente"])}"/>')
                 continue
             teile.append(f'<rect class="m{q}" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="{farbe(d / g["dokumente"])}">'
-                         f'<title>{escape(wer)}{d} von {g["dokumente"]} Bestimmungen im Modell ({d / g["dokumente"]:.0%}){gr}; {escape(g["titel"])}</title></rect>')
+                         f'<title>{escape(wer)}{d} von {g["dokumente"]} {"Bestimmung" if g["dokumente"] == 1 else "Bestimmungen"} im Modell ({d / g["dokumente"]:.0%}){gr}; {escape(g["titel"])}</title></rect>')
         for g, (x, y, w, h) in zip(liste, zellen):
             k = (kreis, g["gesetzesnummer"])
             if w > 46 and h > 13 and (k in deckung or w * h > 5200):

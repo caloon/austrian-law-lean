@@ -3002,8 +3002,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1050.8" y="571.9" width="3.7" height="4.2" fill="#72b07a"><title>K-GVAV 2024: 1 von 6 Bestimmungen im Modell (17%); Kärntner Gemeindeverwaltungsabgabenverordnung 2024 – K-GVAV 2024</title></rect>
 <rect class="m" x="1050.8" y="584.5" width="3.7" height="3.5" fill="#358245"><title>K-GGBG: 4 von 5 Bestimmungen im Modell (80%); Kärntner Gemeindegrund-Benützungsabgabegesetz - K-GGBG</title></rect>
 <rect class="m" x="1089.2" y="542.6" width="3.5" height="3.8" fill="#448d52"><title>K-WZG: 3 von 5 Bestimmungen im Modell (60%); Kärntner Wohnbauförderungsbeitrags- und Zuschlagsabgabegesetz - K-WZG</title></rect>
-<rect class="m" x="1070.0" y="559.7" width="1.6" height="1.6" fill="#287839"><title>K-ZwaHV: 1 von 1 Bestimmungen im Modell (100%); Kärntner Zweitwohnsitzabgabe-Höchstsatzverordnung</title></rect>
-<rect class="m" x="1094.6" y="577.5" width="1.6" height="1.7" fill="#287839"><title>K-MBAG Verordnung Höhe der Abgabe: 1 von 1 Bestimmungen im Modell (100%); Höhe der Abgabe sowie Mindestbeträge gemäß dem Kärntner Motorbootabgabegesetz 1992</title></rect>
+<rect class="m" x="1070.0" y="559.7" width="1.6" height="1.6" fill="#287839"><title>K-ZwaHV: 1 von 1 Bestimmung im Modell (100%); Kärntner Zweitwohnsitzabgabe-Höchstsatzverordnung</title></rect>
+<rect class="m" x="1094.6" y="577.5" width="1.6" height="1.7" fill="#287839"><title>K-MBAG Verordnung Höhe der Abgabe: 1 von 1 Bestimmung im Modell (100%); Höhe der Abgabe sowie Mindestbeträge gemäß dem Kärntner Motorbootabgabegesetz 1992</title></rect>
 <rect class="g" x="870.3" y="455.6" width="225.9" height="132.3"/>
 <text x="874.3" y="467.1" font-size="12" font-weight="700" pointer-events="none">Kärnten · 10 184 Bestimmungen</text>
 <rect x="870.3" y="603.0" width="225.9" height="117.0" fill="var(--zelle)"/>

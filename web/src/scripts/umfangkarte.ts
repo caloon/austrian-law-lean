@@ -77,7 +77,7 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
       e.addEventListener('mousemove', (ev) => {
         const m = ev as MouseEvent;
         tip.style.display = 'block'; tip.style.left = Math.min(m.clientX + 14, innerWidth - 420) + 'px'; tip.style.top = (m.clientY + 14) + 'px';
-        tip.textContent = (g[5] || g[2] || g[1]) + ' — ' + g[2] + ' · ' + fmt(g[3]) + ' Bestimmungen'
+        tip.textContent = (g[5] || g[2] || g[1]) + ' — ' + g[2] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' Bestimmung' : ' Bestimmungen')
           + (c ? ' · ' + g[4] + ' im Modell (' + Math.round(100 * Math.min(g[4], g[3]) / g[3]) + ' %)'
             + (g[6] > 0 ? nurGruppe(g) ? ', als Gruppe erfasst' : ', davon ' + davonGruppe(g) + ' als Gruppe erfasst' : '') : '');
       });
@@ -85,7 +85,7 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
       e.addEventListener('click', (ev) => {
         ev.stopPropagation(); info.innerHTML = ''; info.appendChild(document.createElement('b')).textContent = g[2] || g[1];
         info.appendChild(document.createElement('br'));
-        info.appendChild(document.createTextNode(g[0] + ' · Gesetzesnummer ' + g[1] + ' · ' + fmt(g[3]) + ' geltende Bestimmungen im RIS · im Modell: '
+        info.appendChild(document.createTextNode(g[0] + ' · Gesetzesnummer ' + g[1] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' geltende Bestimmung' : ' geltende Bestimmungen') + ' im RIS · im Modell: '
           + (c ? g[4] + (g[5] ? ' (' + g[5] + ')' : '') + (g[6] > 0 ? nurGruppe(g) ? ', als Instanz einer erfassten Gruppe' : ', davon ' + davonGruppe(g) + ' als Instanz einer erfassten Gruppe' : '') : 'nichts') + ' · '));
         const a = document.createElement('a'); a.href = rislink(g); a.textContent = 'Gesetz im RIS'; a.target = '_blank'; a.rel = 'noopener';
         info.appendChild(a);
