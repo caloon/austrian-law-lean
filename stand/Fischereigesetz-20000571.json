@@ -1,0 +1,52 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000571",
+  "indizes": [
+    "72 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40045593",
+      "hash": "sha256:c926d108522931e5604efc8f1c10b8c1eda6bf95d0cc1792a19668472575e26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40045594",
+      "hash": "sha256:bb98436ec38742982ddd85ba70210cbad7737dfc72a245e03b28c12fd81a9b58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Fischkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40038847",
+      "hash": "sha256:c4e075f8f9376e63359a621d275911a22c3219eb6445697e58378a2feef85f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten und Mindestfangmaße durch Verordnung)"
+    }
+  ]
+}

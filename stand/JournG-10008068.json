@@ -1,0 +1,211 @@
+{
+  "gesetzesnummer": "10008068",
+  "indizes": [
+    "60/01 Arbeitsvertragsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12161616",
+      "hash": "sha256:464e5a66924a4bb017760a74db8592d2d3e59aa2fceea480bd7ed77a4fe36df3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12092355",
+      "hash": "sha256:92afc7dd40e8fc89fe42d300ec0f431bf27d1c28ff08a89d8ab606b1b1ee2472",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12092356",
+      "hash": "sha256:54d99bf5865ec63cdc58496217b0d9919d500dd3067bb07bf89a60f3686a10bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12092362",
+      "hash": "sha256:a152d41883614bc97b957529bb17e39303ae5d7abab18dd6a132b418a567f432",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12092366",
+      "hash": "sha256:96ce78b4c45c39bf64814bbbcb6b50ae083827ac99e347492fa15aec3f4618ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40094082",
+      "hash": "sha256:32b3cdeae5acdd2ccafb1f2b9af3ec1358a8355ee7d43f934ee0215be5ab2e57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12092361",
+      "hash": "sha256:504a228381283aa2c6c48691e8e37a017d3775e19c487d371b33019051970df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12092363",
+      "hash": "sha256:707fcd0470041bd3368cecc7c1552550d64307726c9c45585a955e358d8e89fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40022550",
+      "hash": "sha256:0192d23c52a1c19580d42e83ac3a884c993877ed116ae5a21e2eaf25f7f6966c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12161618",
+      "hash": "sha256:52f078efe432f846dc971d7925675ad362ff7359c7daea741e42063bc4025b07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12161621",
+      "hash": "sha256:75f3690ee54c99dee5cf8b81b4813876176948180c63ed9caf68e1dfafc2013e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12161622",
+      "hash": "sha256:3a3e39f2028764cb223de8d446dfd3a405f42b348e91a586b9905ee028e5ee9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean"
+      ]
+    },
+    {
+      "kurz": "JournG",
+      "gesetzesnummer": "10008068",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12161624",
+      "hash": "sha256:f0433540b121330b1f4d33fe76eff4b9b11d88ba35668eb0dfa7080b944e1cb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "JournG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JournG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JournG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JournG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JournG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean"
+      ]
+    }
+  ]
+}
