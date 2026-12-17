@@ -1490,6 +1490,9 @@ import AustrianLawLean.Gruppen.RechnungsabschluessePruefung
 import AustrianLawLean.Gruppen.Scheidemuenzen
 import AustrianLawLean.Gruppen.ScheidemuenzenDaten
 import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
+import AustrianLawLean.Gruppen.SectionControl
+import AustrianLawLean.Gruppen.SectionControlDaten
+import AustrianLawLean.Gruppen.SectionControlPruefung
 import AustrianLawLean.Gruppen.VfghKundmachungen
 import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
