@@ -427,6 +427,26 @@ prüfbar und aussagekräftig** ist:
      nur ein Hinweis („N Gesetz(e) ohne `indizes`“), ein ungültiger Wert (keine Liste nicht-leerer Zeichenketten) ein Fehler. Nachholen:
      `python3 tools/ris.py indizes [--speichern] [--alle] [--pause S]` (fragt je Gesetz ohne Feld einmal ab, ohne `--speichern`
      nur Anzeige; Pause mindestens 1 s; Zwischenstände werden auch bei Abbruch gespeichert).
+     **Angekündigte Fassungen nachziehen (seit 17. 12. 2026, Issue #1160):** Eine Norm mit `bekannt` hat die heute geltende Fassung
+     unter `dokumentnummer`, die angekündigte unter `bekannt`; ab deren Inkrafttreten gilt sie, der Eintrag bliebe aber still bei der alten
+     Nummer. `ris.py stand` meldet das als OFFEN („angekündigte Fassung … gilt seit …“; nicht, wenn die `dokumentnummer` bewusst die
+     jüngere Fassung ist). Nachgezogen wird mit `python3 tools/ris.py stand --nachziehen [--gesetz KURZ] [--datum JJJJ-MM-TT]`: ohne
+     `--speichern` nur ein Probelauf (Liste Gesetz, §, alt → neu, Datum; je Gesetz gezählt; zeigt den Hash-Bestand davor und danach).
+     **`--speichern` gilt nur für den Stichtag heute** (ohne `--datum`; `--hash-nachtragen` hasht den Text von heute, der zu einem
+     früheren Stichtag nicht passt); jedes andere `--datum` (streng JJJJ-MM-TT) ist nur Probelauf. Die am Stichtag geltende Fassung kommt wie bei
+     `ris.py stand` aus dem RIS (etwa 150 Abfragen, 1 s Pause, bei 3 Ausfällen in Folge Abbruch ohne Änderung); die Antworten eines Tages
+     liegen in `.ris-cache/nachziehen/<Stichtag>.json` (gilt nur am Tag des Abrufs, wird nach jeder Antwort geschrieben, nach 14 Tagen weggeräumt).
+     Gilt die angekündigte Fassung, wird sie zur `dokumentnummer`, die alte kommt unter `historisch`, ebenso vor dem Stichtag
+     ausgelaufene `bekannt`-Nummern (auch wenn die `dokumentnummer` schon gilt, etwa ASGG § 7 und BAO § 86; künftige oder undatierte bleiben
+     mit Hinweis unter `bekannt`); `hash`, `hash_art`, `hash_stand` und ein früheres `befristet` entfallen (ein Hash mit `hash_stand` am oder
+     nach dem Inkrafttreten bleibt). Ohne RIS-Antwort ändert es nichts und meldet UNENTSCHIEDEN; nur mit ausdrücklichem `--offline` entscheidet
+     es nach dem Zwischenspeicher, und die Liste kennzeichnet das („ohne RIS-Antwort“). **Reihenfolge am oder nach dem Inkrafttreten (hier am
+     1. 1. 2027), im selben Arbeitsgang ohne Commit dazwischen (das Gate ist nach dem Nachziehen rot: `ohne_grund` steigt, bis die Hashes da sind):**
+     `python3 tools/ris.py stand --nachziehen` (Probelauf prüfen), `… --nachziehen --speichern`, `python3 tools/ris.py stand --hash-nachtragen`
+     (je Gesetz mit `--gesetz KURZ`; holt die Gesamtfassung), `python3 verify/hash_gate.py` (grün), `python3 verify/hash_gate.py --aktualisieren`
+     (senkt `bekannt`), dann `notiz` der betroffenen Einträge lesen und anpassen (sie nennt oft die alten Nummern), `ris.py stand --speichern`,
+     `python3 tools/stand_daten.py pruefen`. Nach jedem weiteren Stichtag (`befristet`, Ablauf einer Fassung) wiederholen; `ris.py stand`
+     zeigt, wann es so weit ist. Gründe, Beispiele und die Zahlen für den 1. 1. 2027: `reviews/2026-12-17-ris-nachziehen.md`.
      **Zweige von vor der Umstellung** (noch mit `stand.json`): Der Merge endet mit einem Konflikt auf `stand.json`
      (bei uns gelöscht, im Zweig geändert; mergt man main in den alten Zweig, umgekehrt). `python3 tools/integrieren.py --nach-merge` (oder, nur für den alten
      Zweig in main, `python3 tools/stand_daten.py nachmergen`) wendet dann nur die Änderungen des Zweigs (Merge-Basis → Zweig) je Eintrag mit der Logik des
