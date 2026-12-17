@@ -68,7 +68,7 @@ Zwischen den gelesenen Rechtssätzen wurde keine Spannung festgestellt.
 ## Befunde
 
 * **Ausländische Urkunden (`ausland_beispiele`, `beglaubigung_beispiele`):** Ob eine ausländische Urkunde ohne näheren Nachweis als echt anzusehen ist, entscheidet das Gericht nach den Umständen; die Beglaubigung durch die örtlich zuständige österreichische Vertretungsbehörde genügt zum Beweis der Echtheit.
-* **Privaturkunden (`unbestritten_beispiele`, `vorher_bestritten_beispiele`, `unterschrift_beispiele`, `ursprung_beispiele`, `echt_beispiele`, `richtigkeit_beispiele`, `beweislast_beispiele`):** Wer sich über die Echtheit der Urkunde und der Unterschrift nicht erklärt, dessen Bestreiten ist nicht zu unterstellen; bestrittene Echtheit hat zu beweisen, wer die Urkunde gebrauchen will. Wird nur der Text einer unterfertigten Urkunde bestritten, trägt der Bestreitende die Beweislast.
+* **Privaturkunden (`unbestritten_beispiele`, `vorher_bestritten_beispiele`, `unterschrift_beispiele`, `unterschrift_unbestritten_beispiele`, `ursprung_beispiele`, `echt_beispiele`, `richtigkeit_beispiele`, `beweislast_beispiele`):** Wer sich über die Echtheit der Urkunde und der Unterschrift nicht erklärt, dessen Bestreiten ist nicht zu unterstellen; bestrittene Echtheit hat zu beweisen, wer die Urkunde gebrauchen will. Wird nur der Text einer unterfertigten Urkunde bestritten, trägt der Bestreitende die Beweislast.
 * **Mutwillensstrafe (`mutwillen_beispiele`):** Wer die Echtheit mutwillig bestreitet, ist in eine Mutwillensstrafe zu verfällen.
 * **Schriftvergleichung (`vergleichung_beispiele`, `vergleichsschrift_beispiele`, `vorlegung_beispiele`, `schreibauftrag_beispiele`, `beilegen_beispiele`, `weigerung_beispiele`, `selbst_vergleichen_beispiele`, `sachverstaendiger_beispiele`, `beweismittel_beispiele`, `entscheidung_beispiele`, `revision_beispiele`):** Die Echtheit kann durch Schriftvergleichung bewiesen werden; das Gericht vergleicht selbst oder holt bei Zweifeln ein Sachverständigengutachten ein und entscheidet nach freier Überzeugung.
 * **Aufbewahrung (`abschrift_beispiele`, `rueckstellung_beispiele`, `zurueckbehalten_beispiele`, `abhandlung_beispiele`):** Urschriften sind in Abschrift zum Akt zu nehmen und bei erster Gelegenheit zurückzustellen; bestimmte Urkunden sind bis zur rechtskräftigen Erledigung zurückzubehalten.
@@ -85,7 +85,7 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze und Sätze der §§ 3
 
 ## Mutationstest
 
-`tools/mutiere.py`: 79 Mutanten, 78 gültig, 74 getötet, 4 überlebt, 1 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (1 von 25): `sachverstaendiger_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `sachverstaendigengutachten`. Von Hand mutiert (das Modul neu übersetzt): `sachverstaendigengutachten` mit `Ausgang.ausWertung` statt `befugnis` bricht `sachverstaendiger_beispiele`.
+`tools/mutiere.py` (Stand nach den Review-Fixes, `-j 2`): 83 Mutanten, 80 gültig, 76 getötet, 4 überlebt, 3 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (1 von 26): `sachverstaendiger_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `sachverstaendigengutachten`. Von Hand mutiert (das Modul neu übersetzt): `sachverstaendigengutachten` mit `Ausgang.ausWertung` statt `befugnis` bricht `sachverstaendiger_beispiele`. Für die Review-Fixes zusätzlich von Hand: `echtheitDerUnterschriftGiltAlsUnbestritten` ohne die Prüfung auf die Namensunterschrift oder ohne die Ausnahme der Absicht (fest `nein`) bricht `unterschrift_unbestritten_beispiele`; `mutwillensstrafe` mit `befugnis` statt `Ausgang.ausWertung` bricht `mutwillen_beispiele`; `zurueckzubehalten` mit `nichtGeregelt` statt `ausgeschlossen` bei erforderlicher Ausfolgung bricht `zurueckbehalten_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,10 +121,16 @@ def echtheitGiltAlsUnbestritten (erklaertSichUeberEchtheit schonVorherBestritten
     | .nein => .besteht
     | .offen => .offen
 
-/-- Hat sich der Gegner auch über die Echtheit der Namensunterschrift zu erklären? Pflicht erfüllt (`besteht`), wenn eine Namensunterschrift auf der Urkunde ist und er sich erklärt hat; verfehlt (`ausgeschlossen`) unter der gleichen Rechtsfolge, wenn nicht; ohne Namensunterschrift `nichtGeregelt`.
+/-- Hat sich der Gegner auch über die Echtheit der Namensunterschrift zu erklären? Pflicht erfüllt (`besteht`), wenn eine Namensunterschrift auf der Urkunde ist und er sich erklärt hat; verfehlt (`ausgeschlossen`), wenn nicht; ohne Namensunterschrift `nichtGeregelt`. Die Rechtsfolge der Unterlassung steht in `echtheitDerUnterschriftGiltAlsUnbestritten`.
     * @key p312/abs1/satz2 -/
 def erklaerungUeberUnterschrift (namensunterschriftAufUrkunde erklaertSichUeberUnterschrift : Bool) : Ausgang :=
   if !namensunterschriftAufUrkunde then .nichtGeregelt else if erklaertSichUeberUnterschrift then .besteht else .ausgeschlossen
+
+/-- Gilt die Echtheit der Namensunterschrift als unbestritten? Satz 2 ordnet die Erklärung über die Unterschrift „unter der gleichen Rechtsfolge“ an wie Satz 1: Ja (`besteht`), wenn sich auf der Urkunde eine Namensunterschrift befindet, der Gegner sich über ihre Echtheit nicht erklärt hat und die Absicht, sie zu bestreiten, nicht aus den übrigen Erklärungen hervorgeht (Wertung `absichtAusUebrigenErklaerungen`); hat er sie schon vorher bestritten und nach der Verlesung keine neue Erklärung abgegeben, gilt die Vermutung nicht (`ausgeschlossen`; OGH RS0040475, dort für die Urkunde). Hat er sich erklärt, regelt Satz 2 nichts (`nichtGeregelt`); ohne Namensunterschrift ebenso. Ob die Ausnahme aus Satz 1 auch bei der Unterschrift gilt, sagt „unter der gleichen Rechtsfolge“ nicht ausdrücklich: Sie ist hier dieselbe Wertung als eigene Eingabe, die Voreinstellung bleibt offen.
+    * @key p312/abs1/satz2 -/
+def echtheitDerUnterschriftGiltAlsUnbestritten (namensunterschriftAufUrkunde erklaertSichUeberUnterschrift schonVorherBestritten : Bool) (absichtAusUebrigenErklaerungen : Wertung) : Ausgang :=
+  if !namensunterschriftAufUrkunde then .nichtGeregelt
+  else echtheitGiltAlsUnbestritten erklaertSichUeberUnterschrift schonVorherBestritten absichtAusUebrigenErklaerungen
 
 /-- Ist die Frage nach dem Ursprung des Textes bedeutungslos? Nur wenn auch die Echtheit der Namensunterschrift bestritten wird (`besteht`; OGH RS0040477), sonst nicht (`ausgeschlossen`). -/
 def ursprungDesTextesBedeutungslos (unterschriftBestritten : Bool) : Ausgang :=
@@ -157,10 +163,10 @@ def richtigkeitAusserStreit (echtheitAnerkannt gegnerHatSichZurRichtigkeitNichtG
 
 /-! ## Mutwillensstrafe (§ 313) -/
 
-/-- Ist die Partei in eine Mutwillensstrafe zu verfällen? Ja (`besteht`), wenn sie die Echtheit einer Urkunde bestritten hat und das in mutwilliger Weise geschah (Wertung `mutwillig`: `ja` `besteht`, `nein` `ausgeschlossen`, `offen` `offen`); hat sie die Echtheit nicht bestritten, regelt § 313 nichts (`nichtGeregelt`). Die Höhe regelt § 220.
+/-- Ist die Partei in eine Mutwillensstrafe zu verfällen? Ja (`besteht`), wenn sie die Echtheit einer Urkunde bestritten hat und das in mutwilliger Weise geschah (Wertung `mutwillig`: `ja` `besteht`, `offen` `offen`); war das Bestreiten nicht mutwillig (`nein`) oder wurde nicht bestritten, regelt § 313 nichts (`nichtGeregelt`): Der Satz nennt den Mutwillen als hinreichenden Grund der Strafe, sagt aber nicht, dass sonst keine Strafe möglich ist. Die Höhe regelt § 220.
     * @key p313/t1 -/
 def mutwillensstrafe (echtheitBestritten : Bool) (mutwillig : Wertung) : Ausgang :=
-  if echtheitBestritten then befugnis mutwillig else .nichtGeregelt
+  if echtheitBestritten then Ausgang.ausWertung mutwillig else .nichtGeregelt
 
 /-! ## Schriftvergleichung (§§ 314, 315) -/
 
@@ -174,7 +180,7 @@ def schriftvergleichungZulaessig (beweisBetrifftEchtheitOderUnechtheit : Bool) :
 def vergleichungsschriftTauglich (echtheitUnbestritten : Bool) (ohneErheblicheVerzoegerungDarlegbar : Wertung) : Ausgang :=
   befugnis (Wertung.oder (Wertung.ofBool echtheitUnbestritten) ohneErheblicheVerzoegerungDarlegbar)
 
-/-- Gelten die Bestimmungen über die Vorlegung von Beweisurkunden auch für Vergleichungsschriften? Ja (`besteht`), wenn es um eine Vergleichungsschrift geht; sonst `nichtGeregelt`.
+/-- Gelten die Bestimmungen über die Vorlegung von Beweisurkunden auch für Vergleichungsschriften? Ja (`besteht`), wenn es um eine Vergleichungsschrift geht; sonst `nichtGeregelt`. Das Modell bildet nur die Anwendbarkeit ab: Die Voraussetzungen der Zielnormen (§§ 297 bis 308 und die dortigen Verweigerungsgründe) stehen unverändert in `Urkundenbeweis292`, `UrkundenVorlage299` und `UrkundenVorlageVerweigerung305` und werden für eine Vergleichungsschrift mit denselben Funktionen und Eingaben geprüft; hier werden sie nicht noch einmal nachgebildet.
     * @key p314/abs3 -/
 def vorlegungsbestimmungenAnwendbar (vergleichungsschrift : Bool) : Ausgang :=
   if vergleichungsschrift then .besteht else .nichtGeregelt
@@ -228,10 +234,16 @@ def abschriftZumAkt (urschriftVorgelegt abschriftZumAktGenommen : Bool) (abschri
 def urschriftZurueckstellen (urschriftVorgelegt zurueckzubehaltenNachSatz3 beiErsterGelegenheitZurueckgestellt : Bool) : Ausgang :=
   if !urschriftVorgelegt || zurueckzubehaltenNachSatz3 then .nichtGeregelt else if beiErsterGelegenheitZurueckgestellt then .besteht else .ausgeschlossen
 
-/-- Ist die Urkunde bis zur rechtskräftigen Erledigung bei Gericht zurückzubehalten? Ja (`besteht`), wenn die Abschrift unmöglich oder untunlich ist (Wertung), die Echtheit bestritten ist oder der Inhalt verändert sein soll, sofern nicht die Ausfolgung an eine andere Behörde im Interesse der öffentlichen Ordnung erforderlich ist (Wertung `ausfolgungErforderlich`); sonst `nichtGeregelt`, `offen` bei offener Wertung.
+/-- Ist die Urkunde bis zur rechtskräftigen Erledigung bei Gericht zurückzubehalten? Ja (`besteht`), wenn die Abschrift unmöglich oder untunlich ist (Wertung), die Echtheit bestritten ist oder der Inhalt verändert sein soll, sofern nicht die Ausfolgung an eine andere Behörde im Interesse der öffentlichen Ordnung erforderlich ist (Wertung `ausfolgungErforderlich`). Ist sie erforderlich (`ja`), ordnet das Gesetz die Zurückbehaltung ausdrücklich nicht an (`ausgeschlossen`, wie die Ausnahme in § 312 Abs 1 Satz 1); fehlt der Grund zur Zurückbehaltung feststehend, regelt Satz 3 nichts (`nichtGeregelt`); bei offener Wertung `offen`.
     * @key p316/t1/satz3 -/
 def zurueckzubehalten (abschriftUnmoeglichOderUntunlich : Wertung) (echtheitBestritten inhaltVeraendertSoll : Bool) (ausfolgungAnAndereBehoerdeErforderlich : Wertung) : Ausgang :=
-  Ausgang.ausWertung (Wertung.und (Wertung.oder abschriftUnmoeglichOderUntunlich (Wertung.oder (Wertung.ofBool echtheitBestritten) (Wertung.ofBool inhaltVeraendertSoll))) (Wertung.nicht ausfolgungAnAndereBehoerdeErforderlich))
+  match Ausgang.ausWertung (Wertung.oder abschriftUnmoeglichOderUntunlich (Wertung.oder (Wertung.ofBool echtheitBestritten) (Wertung.ofBool inhaltVeraendertSoll))) with
+  | .nichtGeregelt => .nichtGeregelt
+  | r =>
+    match ausfolgungAnAndereBehoerdeErforderlich with
+    | .ja => .ausgeschlossen
+    | .nein => r
+    | .offen => .offen
 
 /-- Sind Urkunden, die von einem Beteiligten dem Sachverständigen übermittelt wurden, nach Beendigung des Abhandlungsverfahrens dem Vorleger auszufolgen? Ja (`besteht`; OGH RS0006362), wenn das Abhandlungsverfahren beendet ist; sonst `nichtGeregelt`. -/
 def ausfolgungNachAbhandlung (abhandlungsverfahrenBeendet vomBeteiligtenDemSachverstaendigenUebermittelt : Bool) : Ausgang :=
@@ -263,6 +275,16 @@ theorem unterschrift_beispiele :
     erklaerungUeberUnterschrift false false = .nichtGeregelt := by
   decide
 
+/-- Satz 2: Unterlässt der Gegner die Erklärung über die Namensunterschrift, gilt auch deren Echtheit als unbestritten, es sei denn, die Absicht zu bestreiten geht aus den übrigen Erklärungen hervor oder die Unterschrift wurde schon vorher bestritten; ohne Namensunterschrift oder bei erfolgter Erklärung regelt Satz 2 nichts. -/
+theorem unterschrift_unbestritten_beispiele :
+    echtheitDerUnterschriftGiltAlsUnbestritten true false false .nein = .besteht ∧
+    echtheitDerUnterschriftGiltAlsUnbestritten true false false .ja = .ausgeschlossen ∧
+    echtheitDerUnterschriftGiltAlsUnbestritten true false false .offen = .offen ∧
+    echtheitDerUnterschriftGiltAlsUnbestritten true false true .nein = .ausgeschlossen ∧
+    echtheitDerUnterschriftGiltAlsUnbestritten true true false .nein = .nichtGeregelt ∧
+    echtheitDerUnterschriftGiltAlsUnbestritten false false false .nein = .nichtGeregelt := by
+  decide
+
 /-- Der Ursprung des Textes ist nur bedeutungslos, wenn auch die Unterschrift bestritten wird (OGH RS0040477). -/
 theorem ursprung_beispiele :
     ursprungDesTextesBedeutungslos true = .besteht ∧ ursprungDesTextesBedeutungslos false = .ausgeschlossen := by
@@ -286,7 +308,7 @@ theorem beweislast_beispiele :
   decide
 
 theorem mutwillen_beispiele :
-    mutwillensstrafe true .ja = .besteht ∧ mutwillensstrafe true .nein = .ausgeschlossen ∧
+    mutwillensstrafe true .ja = .besteht ∧ mutwillensstrafe true .nein = .nichtGeregelt ∧
     mutwillensstrafe true .offen = .offen ∧ mutwillensstrafe false .ja = .nichtGeregelt := by
   decide
 
@@ -354,9 +376,13 @@ theorem rueckstellung_beispiele :
 theorem zurueckbehalten_beispiele :
     zurueckzubehalten .ja false false .nein = .besteht ∧ zurueckzubehalten .nein true false .nein = .besteht ∧
     zurueckzubehalten .nein false true .nein = .besteht ∧ zurueckzubehalten .nein false false .nein = .nichtGeregelt ∧
-    zurueckzubehalten .ja true true .ja = .nichtGeregelt ∧ zurueckzubehalten .offen false false .nein = .offen ∧
-    -- feststehend schlägt offen
-    zurueckzubehalten .nein true false .offen = .offen ∧ zurueckzubehalten .nein true false .ja = .nichtGeregelt := by
+    -- Ausnahme: Ausfolgung an eine andere Behörde erforderlich, die Zurückbehaltung ist dann nicht angeordnet
+    zurueckzubehalten .ja true true .ja = .ausgeschlossen ∧ zurueckzubehalten .offen false false .nein = .offen ∧
+    zurueckzubehalten .nein true false .ja = .ausgeschlossen ∧ zurueckzubehalten .offen true false .ja = .ausgeschlossen ∧
+    -- ohne Grund zur Zurückbehaltung regelt Satz 3 nichts, auch wenn die Ausfolgung erforderlich ist
+    zurueckzubehalten .nein false false .ja = .nichtGeregelt ∧ zurueckzubehalten .nein false false .offen = .nichtGeregelt ∧
+    -- offen bleibt offen
+    zurueckzubehalten .nein true false .offen = .offen := by
   decide
 
 theorem abhandlung_beispiele :

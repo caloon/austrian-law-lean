@@ -89,7 +89,7 @@ Zwischen den gelesenen Rechtssätzen wurde keine Spannung festgestellt.
 * **Vorlage vor beauftragtem Richter (`beauftragter_richter_beispiele`, `nichtigkeit_global_beispiele`, `protokoll_beispiele`, `verstaendigung_beispiele`, `fortgang_beispiele`):** Das Gericht kann die Vorlage vor einem beauftragten oder ersuchten Richter anordnen; die globale Übertragung sämtlicher Beweisaufnahmen an ein Senatsmitglied führt zur Nichtigkeit.
 * **Urkunden bei Behörde oder Notar (`antrag_verhandlung_beispiele`, `ersuchen_beispiele`, `verfuegungen_beispiele`, `rechtsmittel_beispiele`):** Der Antrag kann auch in der Verhandlung gestellt werden; eine Behörde darf nur ersucht werden, wenn die Partei die unmittelbare Ausfolgung nicht erreicht hat und das behauptet und bescheinigt.
 * **Verzicht (`verzicht_beispiele`):** Nach der Vorlegung kann der Beweisführer nur mit Zustimmung des Gegners auf die Urkunde verzichten.
-* **Vorlage durch den Gegner (`vorlage_auftrag_beispiele`, `antragsinhalt_beispiele`, `besitz_beispiele`, `einvernehmung_beispiele`, `zwang_beispiele`, `akten_beispiele`, `sachverstaendiger_beispiele`):** Das Gericht kann dem Gegner die Vorlage durch Beschluss auftragen; die Partei hat Abschrift oder Inhalt und die zu beweisenden Tatsachen anzugeben, den Besitz wahrscheinlich zu machen; außerhalb der Verhandlung ist der Gegner zu hören; Zwang zur Vorlage sieht das Gesetz nicht vor.
+* **Vorlage durch den Gegner (`vorlage_auftrag_beispiele`, `antragsinhalt_beispiele`, `besitz_beispiele`, `einvernehmung_beispiele`, `zwang_beispiele`, `akten_beispiele`, `sachverstaendiger_beispiele`):** Das Gericht kann dem Gegner die Vorlage durch Beschluss auftragen; die Partei hat Abschrift oder Inhalt und die zu beweisenden Tatsachen anzugeben, den Besitz wahrscheinlich zu machen; außerhalb der Verhandlung ist der Gegner zu hören; die §§ 303 bis 307 sehen keinen Zwang zur Vorlage vor (RS0040434).
 * **Gemeinschaftliche Urkunden (`unverweigerlich_beispiele`, `gemeinschaftlich_beispiele`, `verhandlungen_beispiele`, `vorlageanspruch_beispiele`, `erheblich_beispiele`, `interesse_beispiele`, `schadensmeldung_beispiele`, `dienstplaene_beispiele`):** Gemeinschaftliche Urkunden darf der Gegner nicht verweigern, ebenso nicht Urkunden, auf die er sich selbst bezogen hat oder die er nach bürgerlichem Recht ausfolgen muss.
 
 **Annahmen:**
@@ -104,7 +104,7 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze, Sätze und Ziffern d
 
 ## Mutationstest
 
-`tools/mutiere.py`: 97 Mutanten, 96 gültig, 93 getötet, 3 überlebt, 1 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (4 von 34): `rechtsmittel_beispiele`, `nebenintervenient_nicht_per_beschluss`, `ausfolgung_nur_buergerliches_recht`, `erheblich_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `abgesondertesRechtsmittel`, `gemeinschaftlichkeitErheblichFuer`. Von Hand mutiert (das Modul neu übersetzt): `abgesondertesRechtsmittel` (Ausgaben geändert) bricht `rechtsmittel_beispiele`; `gemeinschaftlichkeitErheblichFuer` (beide Ausgaben je geändert) bricht `ausfolgung_nur_buergerliches_recht` und `erheblich_beispiele`; `vorlageAuftragbar` mit Besitzbehauptung beim Nebenintervenienten bricht `nebenintervenient_nicht_per_beschluss` und `vorlage_auftrag_beispiele`.
+`tools/mutiere.py` (Stand nach den Review-Fixes, `-j 2`): 96 Mutanten, 95 gültig, 92 getötet, 3 überlebt, 1 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (4 von 34): `rechtsmittel_beispiele`, `nebenintervenient_nicht_per_beschluss`, `ausfolgung_nur_buergerliches_recht`, `erheblich_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `abgesondertesRechtsmittel`, `gemeinschaftlichkeitErheblichFuer`. Von Hand mutiert (das Modul neu übersetzt): `abgesondertesRechtsmittel` (Ausgaben geändert) bricht `rechtsmittel_beispiele`; `gemeinschaftlichkeitErheblichFuer` (beide Ausgaben je geändert) bricht `ausfolgung_nur_buergerliches_recht` und `erheblich_beispiele`; `vorlageAuftragbar` mit Besitzbehauptung beim Nebenintervenienten bricht `nebenintervenient_nicht_per_beschluss` und `vorlage_auftrag_beispiele`. Für die Review-Fixes zusätzlich von Hand: `anordnungAnBeauftragtenRichter` mit `oder` statt `und` zwischen Wichtigkeit und Besorgnis bricht `beauftragter_richter_beispiele`; `vorlageAuftragbar` mit `befugnis` statt `Ausgang.ausWertung` bei der Erheblichkeit bricht `vorlage_auftrag_beispiele`; `zwangZurVorlage` ohne die Einschränkung auf die §§ 303 bis 307 (immer `ausgeschlossen`) bricht `zwang_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -148,10 +148,10 @@ def gruendeSorgfaeltigWuerdigen (ermessenNachSatz2 : Bool) (gruendeSorgfaeltigGe
 
 /-! ## Vorlegung vor beauftragtem Richter (§ 300) -/
 
-/-- Kann das Gericht anordnen, dass die Urkunde einem beauftragten oder ersuchten Richter vorgelegt wird? Ja (`besteht`), wenn die Vorlegung in der Verhandlung wegen erheblicher Hindernisse nicht erfolgen kann oder wegen der Wichtigkeit der Urkunde und der Besorgnis ihres Verlustes oder ihrer Beschädigung bedenklich erscheint (Wertungen, jeweils `ja`/`nein`/`offen`); fehlen beide feststehend, `ausgeschlossen`. Antrag oder Amtswegigkeit genügen.
+/-- Kann das Gericht anordnen, dass die Urkunde einem beauftragten oder ersuchten Richter vorgelegt wird? Ja (`besteht`), wenn die Vorlegung in der Verhandlung wegen erheblicher Hindernisse nicht erfolgen kann oder wegen der Wichtigkeit der Urkunde und der Besorgnis ihres Verlustes oder ihrer Beschädigung bedenklich erscheint (Wertungen je Merkmal, jeweils `ja`/`nein`/`offen`: die „Wichtigkeit der Urkunde“ und die „Besorgnis ihres Verlustes oder ihrer Beschädigung“ nennt der Text beide, Bedenklichkeit setzt beide voraus); fehlen die Hindernisse und eines dieser beiden Merkmale feststehend, `ausgeschlossen`. Antrag oder Amtswegigkeit genügen.
     * @key p300/abs1 -/
-def anordnungAnBeauftragtenRichter (erheblicheHindernisse bedenklichWegenWichtigkeitUndBesorgnis : Wertung) : Ausgang :=
-  befugnis (Wertung.oder erheblicheHindernisse bedenklichWegenWichtigkeitUndBesorgnis)
+def anordnungAnBeauftragtenRichter (erheblicheHindernisse wichtigkeitDerUrkunde besorgnisVerlustOderBeschaedigung : Wertung) : Ausgang :=
+  befugnis (Wertung.oder erheblicheHindernisse (Wertung.und wichtigkeitDerUrkunde besorgnisVerlustOderBeschaedigung))
 
 /-- Tritt Nichtigkeit nach § 477 Abs 1 Z 2 ein? Ja (`besteht`; OGH RS0040409), wenn der Senat sämtliche Beweisaufnahmen (mit Ausnahme der Parteienvernehmung) global einem Senatsmitglied als beauftragtem Richter überträgt, ohne erkennbare Bedachtnahme auf die Umstände je Beweismittel; sonst `nichtGeregelt`. -/
 def nichtigkeitBeiGlobalerUebertragung (senatsverfahren alleBeweisaufnahmenGlobalUebertragen ohneErkennbareBedachtnahme : Bool) : Ausgang :=
@@ -230,11 +230,11 @@ inductive Adressat where
   | sonstigerDritter
   deriving DecidableEq, Repr
 
-/-- Kann das Gericht die Vorlage durch Beschluss auftragen? Dem Gegner ja (`besteht`), wenn die Partei auf ihren Antrag behauptet, dass sich eine für ihre Beweisführung erhebliche Urkunde in seinen Händen befindet; sonst `nichtGeregelt`. Dem streitgenössischen Nebenintervenienten nicht (`ausgeschlossen`; OGH RS0035712: § 308 ist anzuwenden); anderen Dritten regelt § 303 nichts (`nichtGeregelt`).
+/-- Kann das Gericht die Vorlage durch Beschluss auftragen? Dem Gegner ja (`besteht`), wenn die Partei auf ihren Antrag behauptet, dass sich eine für ihre Beweisführung erhebliche Urkunde in seinen Händen befindet (Wertung `erheblich`: `ja` `besteht`, `nein` `nichtGeregelt`, `offen` `offen`); sonst `nichtGeregelt`. Dem streitgenössischen Nebenintervenienten nicht (`ausgeschlossen`; OGH RS0035712: § 308 ist anzuwenden); anderen Dritten regelt § 303 nichts (`nichtGeregelt`).
     * @key p303/abs1 -/
-def vorlageAuftragbar (a : Adressat) (behauptetBesitzDesGegners erheblich antragGestellt : Bool) : Ausgang :=
+def vorlageAuftragbar (a : Adressat) (behauptetBesitzDesGegners : Bool) (erheblich : Wertung) (antragGestellt : Bool) : Ausgang :=
   match a with
-  | .gegner => if behauptetBesitzDesGegners && erheblich && antragGestellt then .besteht else .nichtGeregelt
+  | .gegner => if behauptetBesitzDesGegners && antragGestellt then Ausgang.ausWertung erheblich else .nichtGeregelt
   | .streitgenoessischerNebenintervenient => .ausgeschlossen
   | .sonstigerDritter => .nichtGeregelt
 
@@ -253,9 +253,9 @@ def besitzWahrscheinlich (umstaendeDargelegt : Bool) (machenBesitzWahrscheinlich
 def einvernehmungVorEntscheidung (antragAusserhalbDerVerhandlung gegnerEinvernommen : Bool) : Ausgang :=
   if !antragAusserhalbDerVerhandlung then .nichtGeregelt else if gegnerEinvernommen then .besteht else .ausgeschlossen
 
-/-- Kann die Vorlage durch den Gegner mit Zwang durchgesetzt werden? Nicht (`ausgeschlossen`; OGH RS0040434); sonst regelt der Rechtssatz nichts (`nichtGeregelt`). -/
-def zwangZurVorlage (zwangBeantragt : Bool) : Ausgang :=
-  if zwangBeantragt then .ausgeschlossen else .nichtGeregelt
+/-- Sehen die §§ 303 bis 307 die Anwendung eines Zwanges zur Vorlage der Urkunden durch den Prozessgegner vor? Nein (`ausgeschlossen`; OGH RS0040434: „Diese Bestimmungen sehen die Anwendung eines Zwanges … nicht vor“, gemeint sind die §§ 303 bis 307); ob die Vorlage anderswo (außerhalb dieser Bestimmungen) mit Zwang durchgesetzt werden kann, sagt der Rechtssatz nicht (`nichtGeregelt`). -/
+def zwangZurVorlage (frageBetrifftParagraphen303Bis307 : Bool) : Ausgang :=
+  if frageBetrifftParagraphen303Bis307 then .ausgeschlossen else .nichtGeregelt
 
 /-- Ist der Antrag auf Herbeischaffung ganzer Akten zulässig? Nicht (`ausgeschlossen`; OGH RS0040457), wenn sich das Gericht aus den Akten erst die relevanten Urkunden heraussuchen soll und der Inhalt der zu beweisenden Verfügungen und Erklärungen nicht angeführt ist; sonst regelt der Rechtssatz nichts (`nichtGeregelt`). -/
 def aktenherbeischaffungZulaessig (gerichtSollUrkundenHeraussuchen inhaltDerErklaerungenAngegeben : Bool) : Ausgang :=
@@ -293,7 +293,7 @@ def schadensmeldungGemeinschaftlich (meldungAnHaftpflichtversicherungNachUnfall 
 def dienstplaeneGemeinschaftlich (arbeitgeberZurDokumentationVerpflichtet : Bool) : Ausgang :=
   if arbeitgeberZurDokumentationVerpflichtet then .besteht else .nichtGeregelt
 
-/-- Ist ein Begehren auf Urkundenvorlage abzuweisen? Nein (`besteht`; OGH RS0120878), wenn die Urkunde gemeinschaftlich ist; abzuweisen (`ausgeschlossen`), wenn die Pflicht schon erfüllt wurde oder das Recht schikanös ausgeübt wird; ist die Urkunde nicht gemeinschaftlich, regelt der Rechtssatz nichts (`nichtGeregelt`). -/
+/-- Besteht der Anspruch auf Vorlage der Urkunde? Ja (`besteht`; OGH RS0120878), wenn die Urkunde gemeinschaftlich ist; nicht (`ausgeschlossen`), wenn die Pflicht schon erfüllt wurde oder das Recht schikanös ausgeübt wird; ist die Urkunde nicht gemeinschaftlich, regelt der Rechtssatz nichts (`nichtGeregelt`). -/
 def vorlageanspruch (gemeinschaftlich pflichtBereitsErfuellt schikanoesAusgeuebt : Bool) : Ausgang :=
   if !gemeinschaftlich then .nichtGeregelt else if pflichtBereitsErfuellt || schikanoesAusgeuebt then .ausgeschlossen else .besteht
 
@@ -344,10 +344,13 @@ theorem gruende_beispiele :
   decide
 
 theorem beauftragter_richter_beispiele :
-    anordnungAnBeauftragtenRichter .ja .nein = .besteht ∧ anordnungAnBeauftragtenRichter .nein .ja = .besteht ∧
-    anordnungAnBeauftragtenRichter .nein .nein = .ausgeschlossen ∧ anordnungAnBeauftragtenRichter .offen .nein = .offen ∧
+    anordnungAnBeauftragtenRichter .ja .nein .nein = .besteht ∧ anordnungAnBeauftragtenRichter .nein .ja .ja = .besteht ∧
+    anordnungAnBeauftragtenRichter .nein .nein .nein = .ausgeschlossen ∧ anordnungAnBeauftragtenRichter .offen .nein .nein = .offen ∧
     -- feststehend schlägt offen
-    anordnungAnBeauftragtenRichter .offen .ja = .besteht := by
+    anordnungAnBeauftragtenRichter .offen .ja .ja = .besteht ∧
+    -- Wichtigkeit und Besorgnis nur zusammen: eines allein genügt nicht
+    anordnungAnBeauftragtenRichter .nein .ja .nein = .ausgeschlossen ∧ anordnungAnBeauftragtenRichter .nein .nein .ja = .ausgeschlossen ∧
+    anordnungAnBeauftragtenRichter .nein .ja .offen = .offen ∧ anordnungAnBeauftragtenRichter .nein .offen .ja = .offen := by
   decide
 
 theorem nichtigkeit_global_beispiele :
@@ -404,13 +407,14 @@ theorem verzicht_nur_nach_vorlage (z : Bool) : verzichtZulaessig false z = .nich
   cases z <;> rfl
 
 theorem vorlage_auftrag_beispiele :
-    vorlageAuftragbar .gegner true true true = .besteht ∧ vorlageAuftragbar .gegner false true true = .nichtGeregelt ∧
-    vorlageAuftragbar .gegner true false true = .nichtGeregelt ∧ vorlageAuftragbar .gegner true true false = .nichtGeregelt ∧
-    vorlageAuftragbar .sonstigerDritter true true true = .nichtGeregelt := by
+    vorlageAuftragbar .gegner true .ja true = .besteht ∧ vorlageAuftragbar .gegner false .ja true = .nichtGeregelt ∧
+    vorlageAuftragbar .gegner true .nein true = .nichtGeregelt ∧ vorlageAuftragbar .gegner true .ja false = .nichtGeregelt ∧
+    vorlageAuftragbar .gegner true .offen true = .offen ∧
+    vorlageAuftragbar .sonstigerDritter true .ja true = .nichtGeregelt := by
   decide
 
 /-- Der streitgenössische Nebenintervenient wird nicht durch Beschluss zur Vorlage verhalten (OGH RS0035712), ganz gleich, wie die übrigen Voraussetzungen liegen. -/
-theorem nebenintervenient_nicht_per_beschluss (b e a : Bool) :
+theorem nebenintervenient_nicht_per_beschluss (b : Bool) (e : Wertung) (a : Bool) :
     vorlageAuftragbar .streitgenoessischerNebenintervenient b e a = .ausgeschlossen := rfl
 
 theorem antragsinhalt_beispiele :

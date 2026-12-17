@@ -48,7 +48,7 @@ Die Beweisaufnahme vor einem beauftragten oder ersuchten Richter und ihre Befris
 ## Rechtsprechung
 
 Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 286 (0 Treffer), § 287 (0), § 288 (1), § 289 (3), § 289a (0), § 289b (0). Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur, dass unter der Abfrage „ZPO §…“ nichts verzeichnet ist. Rechtssätze im Wortlaut:
-* § 289, Oberlandesgericht (OLG0819) **RI0100196** (`ECLI:AT:OLG0819:2023:RI0100196`, 13Ra30/23v; 23Rs4/24w; 2024-02-27): »Hat es eine rechtsanwaltlich vertretene Partei unterlassen, im Zuge einer Parteieneinvernahme der Gegenpartei an diese in einer ganz bestimmten, nun in der Berufung aufgeworfenen Richtung weitergehende Detailfragen zu stellen« … »kann das Unterbleiben weiterer Klarstellungen weder als Verfahrensmangel noch als Mangel des Beweisverfahrens erfolgreich geltend gemacht werden.« Einordnung: Entscheidung eines Gerichts zweiter Instanz zur Parteieneinvernahme (§§ 380 Abs 1, 341 Abs 1, 289 Abs 1); modelliert nur für diesen Fall in `unterlasseneFrageAlsMangel`, für andere Befragte nicht angewandt (Analogie).
+* § 289, Oberlandesgericht (OLG0819) **RI0100196** (`ECLI:AT:OLG0819:2023:RI0100196`, 13Ra30/23v; 23Rs4/24w; 2024-02-27): »Hat es eine rechtsanwaltlich vertretene Partei unterlassen, im Zuge einer Parteieneinvernahme der Gegenpartei an diese in einer ganz bestimmten, nun in der Berufung aufgeworfenen Richtung weitergehende Detailfragen zu stellen« … »kann das Unterbleiben weiterer Klarstellungen weder als Verfahrensmangel noch als Mangel des Beweisverfahrens erfolgreich geltend gemacht werden.« Einordnung: Entscheidung eines Gerichts zweiter Instanz zur Parteieneinvernahme (§§ 380 Abs 1, 341 Abs 1, 289 Abs 1); modelliert nur für diesen Fall in `unterlasseneFrageAlsMangel` als Lesart (Eingabe `rechtssatzTraegt`, Voreinstellung offen, wie RW0000865 in `BeweisaufnahmeAusland290`), für andere Befragte nicht angewandt (Analogie).
 * § 289, OGH **RS0040376** (`ECLI:AT:OGH0002:1971:RS0040376`, 1Ob85/71; 2018-06-11): »Den Parteien steht auch bei einer vom Gericht angeordneten schriftlichen Begutachtung das Fragerecht zu« Einordnung: Das Fragerecht gilt bei einem Sachverständigen auch, wenn das Gutachten schriftlich erstattet wird; modelliert in `fragerecht` (`Befragter.sachverstaendigerSchriftlich`, Satz `fragerecht_sachverstaendiger_gleich`). Der Rechtssatz stützt sich zusätzlich auf § 357 Satz 2 ZPO, der nicht zu diesem Paket gehört; nicht modelliert.
 * § 289, OGH **RS0040374** (`ECLI:AT:OGH0002:1988:RS0040374`, 7Ob686/88; 1988-12-15): »"Unangemessen" kann eine Frage nicht nur mit Rücksicht auf ihre Form sondern auch wegen ihres Inhalts sein.« Einordnung: Auch der Inhalt kann eine Frage unangemessen machen; modelliert in `frageZurueckzuweisen` (Satz `unangemessen_nach_inhalt`).
 * § 288, OGH **RS0011598** (`ECLI:AT:OGH0002:1993:RS0011598`, 5Ob97/93; 2019-01-29): »Stecken hinter dem Feststellungsprozess bedingte oder künftige Leistungsansprüche, so können provisorische Sicherungsmaßnahmen zumindest dann ausnahmsweise im Zusammenhang mit einem Feststellungsverfahren angeordnet werden.« Gelesen, nicht verwertet: Der Rechtssatz handelt von provisorischen Sicherungsmaßnahmen im Feststellungsverfahren und nicht von Ladungen oder Vorkehrungen zur Beweisaufnahme. Warum das RIS ihn unter dieser Abfrage führt, sagt er nicht; nicht modelliert.
@@ -87,7 +87,7 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze und Sätze der §§ 2
 
 ## Mutationstest
 
-`tools/mutiere.py`: 81 Mutanten, 79 gültig, 72 getötet, 7 überlebt, 2 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (5 von 37): `aeusserung_alle_abwesend_lesartunabhaengig`, `antragsform_beispiele`, `tagsatzung_beispiele`, `fragerecht_sachverstaendiger_gleich`, `rechtsmittel_289b_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `lesartAusschluss`, `antragsformZulaessig`, `tagsatzungAnzuberaumen`, `rechtsmittelNach289b`. Deshalb von Hand mutiert (je eine Ausgabe oder Zuordnung geändert, das Modul neu übersetzt): `lesartAusschluss` (zwei Ausgaben) bricht `rechtsmittel_289a_lesarten` und `rechtsmittel_289b_beispiele`; `antragsformZulaessig` (beide Ausgaben) bricht `antragsform_beispiele`; `tagsatzungAnzuberaumen` (beide Ausgaben) bricht `tagsatzung_beispiele`; `rechtsmittelNach289b` (drei Änderungen) bricht `rechtsmittel_289b_beispiele`. Zusätzlich von Hand: `.alleAbwesend` in `aeusserungsgelegenheit` von der Lesart abhängig gemacht bricht `aeusserung_alle_abwesend_lesartunabhaengig`, `aeusserung_beispiele` und `aeusserung_lesarten`; `.sachverstaendigerSchriftlich` in `fragerecht` abgesondert bricht `fragerecht_sachverstaendiger_gleich`.
+`tools/mutiere.py` (Stand nach den Review-Fixes, `-j 2`): 81 Mutanten, 78 gültig, 71 getötet, 7 überlebt, 3 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (5 von 37, ohne die beiden Kommutativitätssätze): `aeusserung_alle_abwesend_lesartunabhaengig`, `antragsform_beispiele`, `tagsatzung_beispiele`, `fragerecht_sachverstaendiger_gleich`, `rechtsmittel_289b_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `lesartAusschluss`, `antragsformZulaessig`, `tagsatzungAnzuberaumen`, `rechtsmittelNach289b`. Deshalb von Hand mutiert (je eine Ausgabe oder Zuordnung geändert, das Modul neu übersetzt): `lesartAusschluss` (zwei Ausgaben) bricht `rechtsmittel_289a_lesarten` und `rechtsmittel_289b_beispiele`; `antragsformZulaessig` (beide Ausgaben) bricht `antragsform_beispiele`; `tagsatzungAnzuberaumen` (beide Ausgaben) bricht `tagsatzung_beispiele`; `rechtsmittelNach289b` (drei Änderungen) bricht `rechtsmittel_289b_beispiele`. Zusätzlich von Hand: `.alleAbwesend` in `aeusserungsgelegenheit` von der Lesart abhängig gemacht bricht `aeusserung_alle_abwesend_lesartunabhaengig`, `aeusserung_beispiele` und `aeusserung_lesarten`; `.sachverstaendigerSchriftlich` in `fragerecht` abgesondert bricht `fragerecht_sachverstaendiger_gleich`. Für die Review-Fixes: `unterlasseneFrageAlsMangel` mit der Lesart `nein` als `ausgeschlossen` bricht `unterlassene_frage_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -312,10 +312,15 @@ def fragerecht (b : Befragter) (w : Fragenweg) (parteiErachtetDienlich : Bool) :
 def frageZurueckzuweisen (formAngemessen inhaltAngemessen : Wertung) : Ausgang :=
   Ausgang.ausWertung (Wertung.nicht (Wertung.und formAngemessen inhaltAngemessen))
 
-/-- Kann eine unterlassene weitere Frage als Verfahrensmangel geltend gemacht werden? Nach dem Rechtssatz RI0100196 eines Gerichts zweiter Instanz nicht (`ausgeschlossen`), wenn eine rechtsanwaltlich vertretene Partei bei der Parteieneinvernahme die Gelegenheit zu weiteren Fragen verstreichen ließ; für andere Fälle (Zeugen, Sachverständige, nicht vertretene Partei) reicht der Wortlaut des Rechtssatzes nicht, hier `nichtGeregelt` (keine Analogie).
+/-- Kann eine unterlassene weitere Frage als Verfahrensmangel geltend gemacht werden? Nach dem Rechtssatz RI0100196 eines Gerichts zweiter Instanz nicht (`ausgeschlossen`), wenn eine rechtsanwaltlich vertretene Partei bei der Parteieneinvernahme die Gelegenheit zu weiteren Fragen verstreichen ließ; ob dieser Rechtssatz eines Gerichts zweiter Instanz trägt, ist wie bei RW0000865 in `BeweisaufnahmeAusland290` Eingabe (`rechtssatzTraegt`: `ja` `ausgeschlossen`, `nein` `nichtGeregelt`, `offen` `offen`). Für andere Fälle (Zeugen, Sachverständige, nicht vertretene Partei) reicht der Wortlaut des Rechtssatzes nicht, hier `nichtGeregelt` (keine Analogie).
     * @key p289/abs1/satz1 -/
-def unterlasseneFrageAlsMangel (parteieneinvernahme anwaltlichVertreten gelegenheitVerstreichenLassen : Bool) : Ausgang :=
-  if parteieneinvernahme && anwaltlichVertreten && gelegenheitVerstreichenLassen then .ausgeschlossen else .nichtGeregelt
+def unterlasseneFrageAlsMangel (parteieneinvernahme anwaltlichVertreten gelegenheitVerstreichenLassen : Bool) (rechtssatzTraegt : Wertung) : Ausgang :=
+  if parteieneinvernahme && anwaltlichVertreten && gelegenheitVerstreichenLassen then
+    match rechtssatzTraegt with
+    | .ja => .ausgeschlossen
+    | .nein => .nichtGeregelt
+    | .offen => .offen
+  else .nichtGeregelt
 
 /-! ## Ausbleiben der Parteien (§ 289 Abs 2) -/
 
@@ -532,8 +537,10 @@ theorem zurueckweisung_beispiele :
 theorem unangemessen_nach_inhalt : frageZurueckzuweisen .ja .nein = .besteht := by decide
 
 theorem unterlassene_frage_beispiele :
-    unterlasseneFrageAlsMangel true true true = .ausgeschlossen ∧ unterlasseneFrageAlsMangel false true true = .nichtGeregelt ∧
-    unterlasseneFrageAlsMangel true false true = .nichtGeregelt ∧ unterlasseneFrageAlsMangel true true false = .nichtGeregelt := by
+    unterlasseneFrageAlsMangel true true true .ja = .ausgeschlossen ∧ unterlasseneFrageAlsMangel true true true .nein = .nichtGeregelt ∧
+    unterlasseneFrageAlsMangel true true true .offen = .offen ∧
+    unterlasseneFrageAlsMangel false true true .ja = .nichtGeregelt ∧
+    unterlasseneFrageAlsMangel true false true .ja = .nichtGeregelt ∧ unterlasseneFrageAlsMangel true true false .ja = .nichtGeregelt := by
   decide
 
 theorem ausbleiben_beispiele :

@@ -89,12 +89,12 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Rechtsprechung:** OGH RS0040471, 2026-06-30: »Es ist Sache dessen, dem gegenüber die Zustellung nicht wirksam sein soll, den Gegenbeweis der Vorschriftswidrigkeit der Hinterlegung zu führen.« Dagegen RS0133684, 2026-06-25: »Es reicht aus, wenn Zweifel an der Wirksamkeit der Zustellung verbleiben, was auch bei einem non liquet der Fall ist.«
 
-**Modell:** `gegenbeweisBeiZustellung` führt die Lesart als Eingabe (`zweifelGenuegt`, Voreinstellung offen): Hat die Partei die Unrichtigkeit bewiesen, ist der Gegenbeweis auf jede Lesart gelungen; bleibt nur Zweifel, hängt es von der Lesart ab (Satz `gegenbeweis_lesarten`). Die beiden Rechtssätze sind für denselben Gegenstand, die Zustellung durch eine öffentliche Urkunde, ergangen und werden hier nicht gegeneinander entschieden.
+**Modell:** `gegenbeweisBeiZustellung` führt die Lesart als Eingabe mit der Voreinstellung offen: Hat die Partei die Unrichtigkeit bewiesen, ist der Gegenbeweis auf jede Lesart gelungen; bleibt nur Zweifel, hängt es von der Lesart ab (Satz `gegenbeweis_lesarten`). Die beiden Rechtssätze sind für denselben Gegenstand, die Zustellung durch eine öffentliche Urkunde, ergangen und werden hier nicht gegeneinander entschieden.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Das Gleiche gilt‘ (§ 292 Abs 1 Satz 2):** Der Satz nennt nur Befugnisgrenze und Errichter, nicht die „vorgeschriebene Form“ des Satzes 1. Ob sie auch hier verlangt ist, sagt der Wortlaut nicht; Eingabe `formAuchBeiSatz2` (Voreinstellung offen). Fehlt sie feststehend und gilt die Lesart `ja`, trägt Satz 2 den vollen Beweis nicht (`nichtGeregelt`); ist die Form erfüllt, trägt Satz 2 auf jede Lesart.
-* **Reichweite des vollen Beweises (§ 292 Abs 1 Satz 1):** Voller Beweis gilt für das, was die Behörde „amtlich verfügt oder erklärt“ oder was sie oder die Urkundsperson „bezeugt“. Für sonstigen Inhalt der Urkunde (etwa Angaben Dritter) trifft der Satz keine Aussage (`nichtGeregelt`).
+* **Reichweite des vollen Beweises (§ 292 Abs 1 Satz 1):** Voller Beweis gilt für das, was „von der Behörde amtlich verfügt oder erklärt“ oder „von der Behörde oder der Urkundsperson bezeugt“ wird. Das Amtliche (Verfügen, Erklären) nennt der Satz nur für die Behörde, das Bezeugen für Behörde und Urkundsperson; dass auch die Person mit öffentlichem Glauben etwas amtlich verfügt oder erklärt, sagt er nicht (`nichtGeregelt`). Für sonstigen Inhalt der Urkunde (etwa Angaben Dritter) trifft der Satz keine Aussage (`nichtGeregelt`). Satz 2 nennt nur „öffentlichen Organen“, die „einer Behörde unterstehen“; für die Person mit öffentlichem Glauben sagt er nichts (`nichtGeregelt`).
 * **‚Unter der Voraussetzung der Gegenseitigkeit‘ (§ 293 Abs 2):** Der Wortlaut nennt die Voraussetzung nur als Bedingung der Beweiskraft; RS0040332 verlangt formelle, nicht materielle Gegenseitigkeit. Fehlt die formelle Gegenseitigkeit, genießt die Urkunde nicht die Beweiskraft des Abs 2 (`ausgeschlossen`); ob sie sonst nach § 272 gewürdigt wird, sagt § 293 nicht.
 * **Rekurs gegen den Beschluss nach § 298 Abs 2:** RS0126769 nennt die einheitliche Schwärzungsanordnung unanfechtbar, RS0126770 spricht vom einseitigen Rekursverfahren, ohne die Zulässigkeit des Rekurses ausdrücklich zu behandeln. Beide stammen aus derselben Entscheidung; das Modell gibt für die einheitliche Anordnung `ausgeschlossen` und sonst `nichtGeregelt`.
 * **Zerlegung des § 296 im RIS:** Der Satz endet im RIS-Text bei „nach §.“, die Fortsetzung („272 zu beurtheilen.“) steht als zweiter Satz. Das Modell liest beide als einen Satz.
@@ -119,7 +119,7 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze und Sätze der §§ 2
 
 ## Mutationstest
 
-`tools/mutiere.py`: 103 Mutanten, 102 gültig, 100 getötet, 2 überlebt, 1 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (7 von 36): `gegenbeweis_beispiele`, `gegenbeweis_monoton`, `materielle_gegenseitigkeit_unerheblich`, `privat_richtigkeit`, `gesamtinhalt_unabhaengig_von_stellenangabe`, `urschrift_beispiele`, `sofort_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `gegenbeweisZulaessig`, `gesamtinhaltBeruecksichtigbar`, `urschriftVorlegbar`, `sofortUnaufgefordertVorzulegen`. Von Hand mutiert (das Modul neu übersetzt): `gegenbeweisZulaessig` (zwei Änderungen) bricht `gegenbeweis_beispiele`; `gesamtinhaltBeruecksichtigbar` von der Stellenangabe abhängig gemacht bricht `gesamtinhalt_unabhaengig_von_stellenangabe`; `urschriftVorlegbar` mit `Ausgang.ausWertung` statt `befugnis` bricht `urschrift_beispiele`; `sofortUnaufgefordertVorzulegen` mit `befugnis` statt `Ausgang.ausWertung` bricht `sofort_beispiele`; `auslaendischeUrkunde` mit der materiellen Gegenseitigkeit als Voraussetzung bricht `materielle_gegenseitigkeit_unerheblich` und `auslaendisch_beispiele`; `privaturkundeBeweist` mit Beweis der Richtigkeit bei Unterschrift bricht `privat_richtigkeit`; `gegenbeweisBeiZustellung` mit `.offen` als `gelungen` bricht `gegenbeweis_lesarten` und `gegenbeweis_monoton`.
+`tools/mutiere.py` (Stand nach den Review-Fixes, `-j 2`): 105 Mutanten, 104 gültig, 102 getötet, 2 überlebt, 1 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (7 von 36): `gegenbeweis_beispiele`, `gegenbeweis_monoton`, `materielle_gegenseitigkeit_unerheblich`, `privat_richtigkeit`, `gesamtinhalt_unabhaengig_von_stellenangabe`, `urschrift_beispiele`, `sofort_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `gegenbeweisZulaessig`, `gesamtinhaltBeruecksichtigbar`, `urschriftVorlegbar`, `sofortUnaufgefordertVorzulegen`. Von Hand mutiert (das Modul neu übersetzt): `gegenbeweisZulaessig` (zwei Änderungen) bricht `gegenbeweis_beispiele`; `gesamtinhaltBeruecksichtigbar` von der Stellenangabe abhängig gemacht bricht `gesamtinhalt_unabhaengig_von_stellenangabe`; `urschriftVorlegbar` mit `befugnis` statt `Ausgang.ausWertung` bricht `urschrift_beispiele`; `sofortUnaufgefordertVorzulegen` mit `befugnis` statt `Ausgang.ausWertung` bricht `sofort_beispiele`; `auslaendischeUrkunde` mit der materiellen Gegenseitigkeit als Voraussetzung bricht `materielle_gegenseitigkeit_unerheblich` und `auslaendisch_beispiele`; `privaturkundeBeweist` mit Beweis der Richtigkeit bei Unterschrift bricht `privat_richtigkeit`; `gegenbeweisBeiZustellung` mit `.offen` als `gelungen` bricht `gegenbeweis_lesarten` und `gegenbeweis_monoton`. Für die Review-Fixes zusätzlich von Hand: `vollerBeweis` ohne die Zeile, die der Person mit öffentlichem Glauben das amtlich Verfügte oder Erklärte abspricht, bricht `vollerBeweis_beispiele`; dieselbe Zeile ohne den Gegenstand (die Person trägt auch das Bezeugte nicht) bricht `vollerBeweis_beispiele`; Satz 2 ohne den Ausschluss der Person bricht `vollerBeweis_satz2`. `teilvorlageAnordenbar` ist durch die Mutanten des Werkzeugs gebunden (`teilvorlage_beispiele`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -164,15 +164,17 @@ inductive Beweisgegenstand where
   | sonstigerInhalt
   deriving DecidableEq, Repr
 
-/-- Begründet die Urkunde vollen Beweis? Ja (`besteht`) für das, was die Behörde amtlich verfügt oder erklärt oder was sie oder die Urkundsperson bezeugt, wenn die Urkunde im Geltungsgebiet von einer Behörde oder einer Person mit öffentlichem Glauben innerhalb der Grenzen ihrer Befugnis in der vorgeschriebenen Form errichtet ist (Satz 1). Für Urkunden außerhalb des Geltungsgebietes gilt „das Gleiche“ (Satz 2), wenn ein einer inländischen Behörde unterstehendes Organ innerhalb seiner Befugnis handelte; ob die „vorgeschriebene Form“ auch dort verlangt ist, sagt der Wortlaut nicht (`formAuchBeiSatz2`: `ja` Form nötig, `nein` nicht nötig, `offen` offen). Für sonstigen Inhalt oder fehlende Voraussetzungen regelt § 292 nichts (`nichtGeregelt`).
+/-- Begründet die Urkunde vollen Beweis? Satz 1 nennt zwei Gegenstände mit zwei Errichtern: Was „von der Behörde amtlich verfügt oder erklärt“ wird, trägt nur bei der Behörde (`besteht`); was „von der Behörde oder der Urkundsperson bezeugt“ wird, bei der Behörde und bei der Person mit öffentlichem Glauben (`besteht`), jeweils wenn die Urkunde im Geltungsgebiet innerhalb der Grenzen der Befugnis in der vorgeschriebenen Form errichtet ist. Dass die Person mit öffentlichem Glauben auch etwas „amtlich verfügt oder erklärt“, sagt der Wortlaut nicht (`nichtGeregelt`). Für Urkunden außerhalb des Geltungsgebietes gilt „das Gleiche“ (Satz 2) nur von „öffentlichen Organen“, die „einer Behörde unterstehen“ (Errichter Behörde); für die Person mit öffentlichem Glauben sagt Satz 2 nichts (`nichtGeregelt`). Ob die „vorgeschriebene Form“ auch bei Satz 2 verlangt ist, sagt der Wortlaut nicht (`formAuchBeiSatz2`: `ja` Form nötig, `nein` nicht nötig, `offen` offen). Für sonstigen Inhalt oder fehlende Voraussetzungen regelt § 292 nichts (`nichtGeregelt`).
     * @key p292/abs1/satz1
     * @key p292/abs1/satz2 -/
 def vollerBeweis (ort : Errichtungsort) (e : Errichter) (g : Beweisgegenstand) (innerhalbBefugnis vorgeschriebeneForm : Bool) (formAuchBeiSatz2 : Wertung) : Ausgang :=
   if g = .sonstigerInhalt || e = .sonstige then .nichtGeregelt
+  else if e = .personMitOeffentlichemGlauben && g = .amtlichVerfuegtOderErklaert then .nichtGeregelt
   else match ort with
     | .imGeltungsgebiet => if innerhalbBefugnis && vorgeschriebeneForm then .besteht else .nichtGeregelt
     | .auswaertsVonOrganEinerInlaendischenBehoerde =>
-      Ausgang.ausWertung (Wertung.und (Wertung.ofBool innerhalbBefugnis) (Wertung.oder (Wertung.ofBool vorgeschriebeneForm) (Wertung.nicht formAuchBeiSatz2)))
+      if e = .personMitOeffentlichemGlauben then .nichtGeregelt
+      else Ausgang.ausWertung (Wertung.und (Wertung.ofBool innerhalbBefugnis) (Wertung.oder (Wertung.ofBool vorgeschriebeneForm) (Wertung.nicht formAuchBeiSatz2)))
     | .auswaertsSonst => .nichtGeregelt
 
 /-- Worauf sich der Gegenbeweis richtet. -/
@@ -302,9 +304,9 @@ def vorlageDurchPartei (gerichtVeranlasstHerbeischaffung : Bool) (inGeordneterUe
 def abschriftVorlegen (ausdruecklichAndersAngeordnet : Bool) : Ausgang :=
   if ausdruecklichAndersAngeordnet then .nichtGeregelt else .besteht
 
-/-- Dürfen die Urkunden in Urschrift vorgelegt werden? Ja (`besteht`), wenn die Abschrift unmöglich oder untunlich ist (Wertung `abschriftUnmoeglichOderUntunlich`: `ja` `besteht`, `nein` `ausgeschlossen`, `offen` `offen`).
+/-- Dürfen die Urkunden in Urschrift vorgelegt werden? Ja (`besteht`), wenn die Abschrift unmöglich oder untunlich ist (Wertung `abschriftUnmoeglichOderUntunlich`: `ja` `besteht`, `offen` `offen`). Ist die Abschrift weder unmöglich noch untunlich (`nein`), sagt Satz 2 nichts (`nichtGeregelt`): Er sagt nur, dass die Urschrift „auch“ vorgelegt werden kann; Satz 1 lässt ausdrücklich Angeordnetes zu und nach § 299 kann das Gericht die Urschrift auftragen.
     * @key p297/abs2/satz2 -/
-def urschriftVorlegbar (abschriftUnmoeglichOderUntunlich : Wertung) : Ausgang := befugnis abschriftUnmoeglichOderUntunlich
+def urschriftVorlegbar (abschriftUnmoeglichOderUntunlich : Wertung) : Ausgang := Ausgang.ausWertung abschriftUnmoeglichOderUntunlich
 
 /-- Ist im Schriftsatz darauf hinzuweisen, dass und welche Urkunden in Urschrift vorgelegt werden? Pflicht erfüllt (`besteht`), wenn die Urschriften nicht in der mündlichen Verhandlung vorgelegt werden und der Schriftsatz den Hinweis enthält, sonst verfehlt (`ausgeschlossen`); in der mündlichen Verhandlung, oder wenn keine Urschrift vorgelegt wird, regelt Satz 3 nichts (`nichtGeregelt`; OGH RS0131461: dort genügt die einfache Vorlage).
     * @key p297/abs2/satz3 -/
@@ -331,10 +333,10 @@ def beweisaufnahmeEntbehrlich (echtheitNichtBestritten richtigkeitNichtBestritte
 def einsichtErmoeglicht (gerichtKannGanzenInhaltEinsehen gegenparteiKannGanzenInhaltEinsehen : Bool) : Ausgang :=
   if gerichtKannGanzenInhaltEinsehen && gegenparteiKannGanzenInhaltEinsehen then .besteht else .ausgeschlossen
 
-/-- Kann das Gericht anordnen, dass dem Gegner nur die belangvollen Stellen vorgewiesen werden? Ja (`besteht`), wenn nur einzelne Teile einer sich auf verschiedene Rechtsverhältnisse beziehenden Urkunde in Betracht kommen, das Gericht vom ganzen Inhalt Einsicht genommen hat und ein Antrag vorliegt; sonst `ausgeschlossen`. Dem Gegner vorzuweisen sind dann außer den belangvollen Stellen Eingang, Schluss, Datum und Unterschrift.
+/-- Kann das Gericht anordnen, dass dem Gegner nur die belangvollen Stellen vorgewiesen werden? Ja (`besteht`), wenn nur einzelne Teile einer sich auf verschiedene Rechtsverhältnisse beziehenden Urkunde in Betracht kommen (unbestimmter Begriff, Wertung `nurEinzelneTeileInBetracht`: `ja`/`nein`/`offen`), das Gericht vom ganzen Inhalt Einsicht genommen hat und ein Antrag vorliegt; fehlt eine Voraussetzung feststehend, `ausgeschlossen` (die Anordnung „kann“ nur unter diesen Voraussetzungen ergehen), sonst `offen`. Dem Gegner vorzuweisen sind dann außer den belangvollen Stellen Eingang, Schluss, Datum und Unterschrift.
     * @key p298/abs2 -/
-def teilvorlageAnordenbar (nurEinzelneTeileInBetracht urkundeBeziehtSichAufVerschiedeneRechtsverhaeltnisse gerichtHatGanzenInhaltEingesehen antragGestellt : Bool) : Ausgang :=
-  if nurEinzelneTeileInBetracht && urkundeBeziehtSichAufVerschiedeneRechtsverhaeltnisse && gerichtHatGanzenInhaltEingesehen && antragGestellt then .besteht else .ausgeschlossen
+def teilvorlageAnordenbar (nurEinzelneTeileInBetracht : Wertung) (urkundeBeziehtSichAufVerschiedeneRechtsverhaeltnisse gerichtHatGanzenInhaltEingesehen antragGestellt : Bool) : Ausgang :=
+  befugnis (Wertung.und nurEinzelneTeileInBetracht (Wertung.ofBool (urkundeBeziehtSichAufVerschiedeneRechtsverhaeltnisse && gerichtHatGanzenInhaltEingesehen && antragGestellt)))
 
 /-- Ist der Gegner zur Erklärung über die vorgelegte Urkunde aufzufordern? Ja (`besteht`), wenn die Urkunde vorgelegt ist; sonst `nichtGeregelt`.
     * @key p298/abs3 -/
@@ -366,6 +368,9 @@ def aufforderungUnterblieben (aufforderungZurErklaerungUnterblieben imVerfahrenG
 theorem vollerBeweis_beispiele :
     vollerBeweis .imGeltungsgebiet .behoerde .amtlichVerfuegtOderErklaert true true .offen = .besteht ∧
     vollerBeweis .imGeltungsgebiet .personMitOeffentlichemGlauben .bezeugt true true .offen = .besteht ∧
+    vollerBeweis .imGeltungsgebiet .behoerde .bezeugt true true .offen = .besteht ∧
+    -- Errichter und Gegenstand: Die Person mit öffentlichem Glauben trägt nur das Bezeugte
+    vollerBeweis .imGeltungsgebiet .personMitOeffentlichemGlauben .amtlichVerfuegtOderErklaert true true .offen = .nichtGeregelt ∧
     -- Voraussetzungen einzeln
     vollerBeweis .imGeltungsgebiet .behoerde .bezeugt false true .offen = .nichtGeregelt ∧
     vollerBeweis .imGeltungsgebiet .behoerde .bezeugt true false .offen = .nichtGeregelt ∧
@@ -378,7 +383,12 @@ theorem vollerBeweis_satz2 :
     vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .behoerde .bezeugt true true .ja = .besteht ∧
     vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .behoerde .bezeugt false true .ja = .nichtGeregelt ∧
     vollerBeweis .auswaertsSonst .behoerde .bezeugt true true .ja = .nichtGeregelt ∧
-    vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .sonstige .bezeugt true true .ja = .nichtGeregelt := by
+    vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .sonstige .bezeugt true true .ja = .nichtGeregelt ∧
+    -- Satz 2 nennt nur Organe einer Behörde, nicht die Person mit öffentlichem Glauben
+    vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .personMitOeffentlichemGlauben .bezeugt true true .ja = .nichtGeregelt ∧
+    vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .personMitOeffentlichemGlauben .bezeugt true true .nein = .nichtGeregelt ∧
+    vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .behoerde .amtlichVerfuegtOderErklaert true true .ja = .besteht ∧
+    vollerBeweis .auswaertsVonOrganEinerInlaendischenBehoerde .behoerde .sonstigerInhalt true true .ja = .nichtGeregelt := by
   decide
 
 /-- Ob Satz 2 die vorgeschriebene Form verlangt, ist offen: Fehlt sie, folgt der Ausgang der Lesart; ist sie erfüllt, trägt Satz 2 auf jede Lesart. -/
@@ -489,7 +499,7 @@ theorem abschrift_beispiele :
   decide
 
 theorem urschrift_beispiele :
-    urschriftVorlegbar .ja = .besteht ∧ urschriftVorlegbar .nein = .ausgeschlossen ∧ urschriftVorlegbar .offen = .offen := by
+    urschriftVorlegbar .ja = .besteht ∧ urschriftVorlegbar .nein = .nichtGeregelt ∧ urschriftVorlegbar .offen = .offen := by
   decide
 
 theorem hinweis_beispiele :
@@ -521,9 +531,12 @@ theorem einsicht_beispiele :
 theorem einseitige_einsicht_verstoesst : einsichtErmoeglicht true false = .ausgeschlossen := by decide
 
 theorem teilvorlage_beispiele :
-    teilvorlageAnordenbar true true true true = .besteht ∧ teilvorlageAnordenbar false true true true = .ausgeschlossen ∧
-    teilvorlageAnordenbar true false true true = .ausgeschlossen ∧ teilvorlageAnordenbar true true false true = .ausgeschlossen ∧
-    teilvorlageAnordenbar true true true false = .ausgeschlossen := by
+    teilvorlageAnordenbar .ja true true true = .besteht ∧ teilvorlageAnordenbar .nein true true true = .ausgeschlossen ∧
+    teilvorlageAnordenbar .offen true true true = .offen ∧
+    teilvorlageAnordenbar .ja false true true = .ausgeschlossen ∧ teilvorlageAnordenbar .ja true false true = .ausgeschlossen ∧
+    teilvorlageAnordenbar .ja true true false = .ausgeschlossen ∧
+    -- feststehend schlägt offen
+    teilvorlageAnordenbar .offen false true true = .ausgeschlossen := by
   decide
 
 theorem aufforderung_beispiele :

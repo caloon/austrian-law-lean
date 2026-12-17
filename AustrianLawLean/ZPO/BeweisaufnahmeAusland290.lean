@@ -36,9 +36,9 @@ Die Beweisaufnahme im Inland vor dem beauftragten oder ersuchten Richter, das Er
 ## Rechtsprechung
 
 Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 290 (2 Treffer), § 291 (17 Treffer, 10 gespeichert), § 291a (0), § 291b (0), § 291c (0). Nicht abgefragt: die übrigen 7 Treffer zu § 291, VwGH und VfGH. 0 Treffer heißt nur, dass unter der Abfrage „ZPO §…“ nichts verzeichnet ist. Rechtssätze im Wortlaut:
-* § 291, OGH **RS0122258** (`ECLI:AT:OGH0002:2007:RS0122258`, 4Ob107/07z; 2007-07-10): »Das Gericht kann gemäß § 279 Abs 1 ZPO Beweisaufnahmen befristen. Solche Beschlüsse können gemäß § 291 Abs 2 ZPO überhaupt nicht angefochten werden.« Einordnung: Die Befristung nach § 279 Abs 1 fällt unter Abs 2 (Frist für die Beweisaufnahme); modelliert als `fristFuerBeweisaufnahmeOderAktenvorlage` in `rechtsmittel291`.
-* § 291, OGH **RS0040425** (`ECLI:AT:OGH0002:1968:RS0040425`, 8Ob7/68; 2018-09-25): »Gegen den vom Prozeßrichter einer Partei erteilten Auftrag, dem Sachverständigen die erforderlichen Unterlagen binnen einer bestimmten Frist zur Verfügung zu stellen, widrigenfalls das Verfahren ohne Rücksicht auf die Beweisaufnahme auf Antrag des Gegners fortgesetzt werden würde, ist ein Rechtsmittel nicht zulässig.« Einordnung: Auftrag mit Frist nach § 279; ebenfalls als Frist für die Beweisaufnahme (Abs 2) behandelt, kein Rechtsmittel überhaupt.
-* § 291, OGH **RS0123032** (`ECLI:AT:OGH0002:2007:RS0123032`, 6Ob245/07h; 2007-11-07): »Die Ablehnung der Verlängerung einer Frist zur Bekanntgabe, ob der Sachverständige sein schriftliches Gutachten mündlich erläutern soll, ist unanfechtbar. Insoweit geht § 291 Abs 2 ZPO dem § 141 ZPO vor, der die Abweisung von Fristverlängerungsanträgen im Allgemeinen für anfechtbar erklärt.« Einordnung: Nur für diese Frist (Bekanntgabe zur Erläuterung eines schriftlichen Gutachtens) unanfechtbar; modelliert als `fristverlaengerungAbgelehntBeiGutachtenserlaeuterung`. Andere abgelehnte Fristverlängerungen bleiben bei § 141 (nicht in diesem Paket).
+* § 291, OGH **RS0122258** (`ECLI:AT:OGH0002:2007:RS0122258`, 4Ob107/07z; 2007-07-10): »Das Gericht kann gemäß § 279 Abs 1 ZPO Beweisaufnahmen befristen. Solche Beschlüsse können gemäß § 291 Abs 2 ZPO überhaupt nicht angefochten werden.« Einordnung: Der Rechtssatz selbst nennt § 291 Abs 2 und „überhaupt nicht“; die Befristung nach § 279 Abs 1 fällt danach unter Abs 2; modelliert als `fristFuerBeweisaufnahmeOderAktenvorlage` in `rechtsmittel291`.
+* § 291, OGH **RS0040425** (`ECLI:AT:OGH0002:1968:RS0040425`, 8Ob7/68; 2018-09-25): »Gegen den vom Prozeßrichter einer Partei erteilten Auftrag, dem Sachverständigen die erforderlichen Unterlagen binnen einer bestimmten Frist zur Verfügung zu stellen, widrigenfalls das Verfahren ohne Rücksicht auf die Beweisaufnahme auf Antrag des Gegners fortgesetzt werden würde, ist ein Rechtsmittel nicht zulässig.« Einordnung: Auftrag mit Frist und Fortsetzungsandrohung nach § 279. Der Rechtssatz nennt § 291 nicht und sagt nur, ein Rechtsmittel sei „nicht zulässig“; ob das auch die Rüge im Rechtsmittel gegen die Sachentscheidung trifft, sagt er nicht. Eigene Zuordnung dieses Berichts zu den Beschlüssen, gegen die ein abgesondertes Rechtsmittel ausgeschlossen ist (`auftragMitFristNach279`); die Rüge im Hauptsachenrechtsmittel folgt der Lesart.
+* § 291, OGH **RS0123032** (`ECLI:AT:OGH0002:2007:RS0123032`, 6Ob245/07h; 2007-11-07): »Die Ablehnung der Verlängerung einer Frist zur Bekanntgabe, ob der Sachverständige sein schriftliches Gutachten mündlich erläutern soll, ist unanfechtbar. Insoweit geht § 291 Abs 2 ZPO dem § 141 ZPO vor, der die Abweisung von Fristverlängerungsanträgen im Allgemeinen für anfechtbar erklärt.« Einordnung: Nur für diese Frist (Bekanntgabe zur Erläuterung eines schriftlichen Gutachtens) unanfechtbar; modelliert als `fristverlaengerungAbgelehntBeiGutachtenserlaeuterung` (abgesondert ausgeschlossen; ob „unanfechtbar“ auch die Rüge im Rechtsmittel gegen die Sachentscheidung trifft, sagt der Rechtssatz nicht, die Rüge folgt der Lesart). Andere abgelehnte Fristverlängerungen bleiben bei § 141 (nicht in diesem Paket).
 * § 291, OGH **RS0040427** (`ECLI:AT:OGH0002:1989:RS0040427`, 2Ob102/89; 1989-08-30): »Der Beschluß auf Fortsetzung des Verfahrens im Sinne des § 279 Abs 1 letzter Halbsatz ZPO ist zufolge § 291 Abs 1 ZPO nicht selbständig anfechtbar.« Einordnung: Der Fortsetzungsbeschluss steht nicht in der Aufzählung des Abs 1; der Rechtssatz stellt ihn Abs 1 gleich; modelliert als `fortsetzungNach279Abs1`.
 * § 291, OGH **RS0040401** (`ECLI:AT:OGH0002:1958:RS0040401`, 2Ob664/57; 2001-03-30): »Kein abgesondertes Rechtsmittel, wenn die Vernehmung eines Zeugen im Rechtshilfeweg angeordnet wird. Wenn sich das Gericht die Beschlußfassung über einen Antrag auf Vernehmung von Zeugen vor dem erkennenden Gericht vorbehält, liegt auch keine gerichtliche Entscheidung vor.« Einordnung: Anordnung der Beweisaufnahme im Rechtshilfeweg (`beweisaufnahmeAngeordnet`) und Vorbehalt der Beschlussfassung (`beschlussfassungVorbehalten`: keine Entscheidung, `nichtGeregelt`).
 * § 291, Gericht zweiter Instanz (OLG0009) **RW0000865** (`ECLI:AT:OLG0009:2016:RW0000865`, 1R79/16v; 1R5/21v; 2021-01-27): »Es ist zulässig und ausreichend, dass ein die Beweisaufnahme bzw die Stoffsammlung betreffender, nicht abgesondert anfechtbarer Beschluss im Wege der Mängelrüge in der Berufung gegen die Sachentscheidung angefochten wird.« Einordnung: Entscheidung eines Gerichts zweiter Instanz; in `maengelruegeZulaessig` als Lesart geführt (Eingabe `rechtssatzTraegt`, Voreinstellung offen), nicht als feste Antwort.
@@ -55,15 +55,15 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ### Der Fortsetzungsbeschluss ist im Wortlaut des § 291 Abs 1 nicht genannt, wird aber wie die genannten Beschlüsse behandelt
 **Art:** Ergänzung
 
-**Wortlaut:** § 291 Abs 1: „Gegen Beschlüsse, durch welche angebotene Beweise zurückgewiesen, Beweisaufnahmen angeordnet oder einem beauftragten Richter übertragen oder zum Zwecke der Beweisaufnahme Ersuchschreiben erlassen werden, ferner gegen Beschlüsse, durch welche Fragen der Parteien bei der Beweisaufnahme zurückgewiesen werden, endlich gegen Beschlüsse, durch welche die Benützung eines Beweises nach §.“ (RIS-Satz 1; Fortsetzung in den RIS-Sätzen 2 und 3, `NOR40030247`)
+**Wortlaut:** § 291 Abs 1 (`NOR40030247`; das RIS zerlegt ihn in drei Sätze, hier alle drei): „Gegen Beschlüsse, durch welche angebotene Beweise zurückgewiesen, Beweisaufnahmen angeordnet oder einem beauftragten Richter übertragen oder zum Zwecke der Beweisaufnahme Ersuchschreiben erlassen werden, ferner gegen Beschlüsse, durch welche Fragen der Parteien bei der Beweisaufnahme zurückgewiesen werden, endlich gegen Beschlüsse, durch welche die Benützung eines Beweises nach §.“ „279, Absatz 2, bewilligt oder ausgeschlossen oder eine nach §.“ „286, Absatz 2, in Antrag gebrachte Ergänzung der Beweisaufnahme verweigert wird, ist ein abgesondertes Rechtsmittel nicht zulässig.“
 
 **Rechtsprechung:** OGH RS0040427, 1989-08-30: »Der Beschluß auf Fortsetzung des Verfahrens im Sinne des § 279 Abs 1 letzter Halbsatz ZPO ist zufolge § 291 Abs 1 ZPO nicht selbständig anfechtbar.«
 
-**Modell:** `rechtsmittel291` gibt für `fortsetzungNach279Abs1` wie für die ausdrücklich genannten Beschlüsse ‚abgesondert ausgeschlossen‘ (Rechtssatz) und für die Rüge im Hauptsachenrechtsmittel `nichtGeregelt`. Dass der Wortlaut den Fortsetzungsbeschluss nicht aufzählt, zeigt `imWortlautAufgezaehlt` (Satz `fortsetzung_nicht_im_wortlaut`).
+**Modell:** `rechtsmittel291` gibt für `fortsetzungNach279Abs1` wie für die ausdrücklich genannten Beschlüsse ‚abgesondert ausgeschlossen‘ (Rechtssatz) und für die Rüge im Hauptsachenrechtsmittel `nichtGeregelt`; diese Zuordnung ist fest verdrahtet (kein Eingang), weil RS0040427 sie ausdrücklich so sagt; der Unterschied zu den im Wortlaut aufgezählten Beschlüssen zeigt `imWortlautAufgezaehlt`. Nur ob die Mängelrüge im Rechtsmittel gegen die Hauptsache trägt (RW0000865), ist Eingabe mit der Voreinstellung offen. Dass der Wortlaut den Fortsetzungsbeschluss nicht aufzählt, zeigt `imWortlautAufgezaehlt` (Satz `fortsetzung_nicht_im_wortlaut`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Rüge im Hauptsachenrechtsmittel bei § 291 Abs 1:** Abs 1 schließt ein „abgesondertes“ Rechtsmittel aus, Abs 2 jedes Rechtsmittel („überhaupt nicht“). Für Abs 1 sagt der Text zur Rüge im Rechtsmittel gegen die Sachentscheidung nichts (`nichtGeregelt`); ein Rechtssatz eines Gerichts zweiter Instanz (RW0000865) hält sie für zulässig. Das Modell führt diese Lesart als Eingabe (`rechtssatzTraegt`, Voreinstellung offen). Für Abs 2 gibt es keine Lesart: „überhaupt nicht“ schließt auch die Rüge aus (`maengelruegeZulaessig`: `ausgeschlossen`); ob RW0000865 auch Abs-2-Beschlüsse erfasst, sagt er nicht.
+* **Rüge im Hauptsachenrechtsmittel bei § 291:** Abs 1 schließt ein „abgesondertes“ Rechtsmittel aus, Abs 2 jedes Rechtsmittel („überhaupt nicht“). Für Abs 1 sagt der Text zur Rüge im Rechtsmittel gegen die Sachentscheidung nichts (`nichtGeregelt`); ein Rechtssatz eines Gerichts zweiter Instanz (RW0000865) hält sie für zulässig. Das Modell führt diese Lesart als Eingabe (`rechtssatzTraegt`, Voreinstellung offen), und zwar überall dort, wo nur das abgesonderte Rechtsmittel ausgeschlossen ist: bei Abs 1, beim Fortsetzungsbeschluss (RS0040427: „nicht selbständig anfechtbar“), beim Auftrag mit Frist (RS0040425: „Rechtsmittel nicht zulässig“) und bei der Ablehnung der Fristverlängerung (RS0123032: „unanfechtbar“); ebenso verfährt das Paket bei „kein Rechtsmittel“ in § 289a und § 289b (`BeweisaufnahmeAkten286`). Für Abs 2 gibt es keine Lesart: „überhaupt nicht“ schließt auch die Rüge aus (`maengelruegeZulaessig`: `ausgeschlossen`), so auch RS0122258 für die Befristung nach § 279; ob RW0000865 auch Abs-2-Beschlüsse erfasst, sagt er nicht.
 * **Zerlegung des § 291 im RIS:** Abs 1 ist im RIS in drei Sätze zerlegt (bei „nach §.“ und „oder eine nach §.“), Abs 2 in zwei (bei „gemäß §.“). Das Modell liest je Absatz einen Satz.
 * **‚Frist für die Beweisaufnahme‘ (§ 291 Abs 2):** Der Wortlaut nennt die Frist „für die Beweisaufnahme oder für die Vorlage der Acten über eine außerhalb des Geltungsgebietes dieses Gesetzes stattfindende Beweisaufnahme“. Ob die zweite Hälfte „außerhalb des Geltungsgebietes“ auch die erste bestimmt, sagt er nicht; das Modell fasst beide Fristen zusammen, weil für beide dieselbe Rechtsfolge gilt.
 * **§ 291a Abs 1 Z 3:** „allen Parteien, die nach § 3 GEG einen Kostenvorschuss zu erlegen hätten“: Bezug auf alle vorschusspflichtigen Parteien, nicht auf alle Parteien überhaupt; das Modell nimmt es als Tatsache (`verfahrenshilfeAllenVorschusspflichtigen`).
@@ -87,7 +87,7 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze und Sätze der §§ 2
 
 ## Mutationstest
 
-`tools/mutiere.py`: 50 Mutanten, 49 gültig, 41 getötet, 8 überlebt, 1 ungültig. Davon vertauschen 3 die Operanden von `Wertung.und` (vertauschbar, siehe `wertung_und_komm` in `BeweisaufnahmeAkten286`). Die übrigen 5 ersetzen in `auslandsbeweisaufnahmeBefugt`, `anordnungDurchAnfechtbarenBeschluss`, `rekursAufschiebend` und `abweisungAnfechtbar` die Funktion `ziffern2Und3Gelten` durch `paragraph291bGilt` oder umgekehrt; beide Funktionen sind gleich (Satz `ziffern_und_291b_gleich`), die Mutanten sind daher gleichwertig. Sätze ohne brechenden Mutanten (3 von 16): `rechtsmittel_abs1_beispiele`, `rechtsmittel_abs2_beispiele`, `rechtsmittel_rechtssaetze`. Ohne gültigen Mutanten des Werkzeugs: `rechtsmittel291`, `einvernehmenHerzustellen`. Von Hand mutiert (das Modul neu übersetzt): `rechtsmittel291` (zweiter Zweig `ausgeschlossen`, erster Zweig `abgesondert` als `nichtGeregelt`) bricht `rechtsmittel_abs1_beispiele` und `rechtsmittel_rechtssaetze`; `.aufzeichnungGestattet` in die Gruppe `nichtGeregelt` verschoben bricht `rechtsmittel_abs2_beispiele` und `maengelruege_beispiele`; `einvernehmenHerzustellen` (drei Ausgaben je geändert) bricht `ministerium_beispiele`.
+`tools/mutiere.py` (Stand nach den Review-Fixes, `-j 2`): 41 Mutanten, 40 gültig, 37 getötet, 3 überlebt, 1 ungültig. Alle 3 überlebenden Mutanten vertauschen die Operanden von `Wertung.und` in `auslandsbeweisaufnahmeBefugt` (vertauschbar, siehe `wertung_und_komm` in `BeweisaufnahmeAkten286`). Die beiden Funktionen `ziffern2Und3Gelten` und `paragraph291bGilt` der ersten Fassung sind zu `bestimmungenNach291cGelten` zusammengelegt (der Satz `ziffern_und_291b_gleich` entfällt); die 5 gleichwertigen Mutanten, die sie vertauschten, gibt es nicht mehr. Sätze ohne brechenden Mutanten (3 von 16): `rechtsmittel_abs1_beispiele`, `rechtsmittel_abs2_beispiele`, `rechtsmittel_rechtssaetze`. Ohne gültigen Mutanten des Werkzeugs: `rechtsmittel291`, `einvernehmenHerzustellen`. Von Hand mutiert (das Modul neu übersetzt): `rechtsmittel291` (zweiter Zweig `ausgeschlossen`, erster Zweig `abgesondert` als `nichtGeregelt`) bricht `rechtsmittel_abs1_beispiele` und `rechtsmittel_rechtssaetze`; `.aufzeichnungGestattet` in die Gruppe `nichtGeregelt` verschoben bricht `rechtsmittel_abs2_beispiele` und `maengelruege_beispiele`; `einvernehmenHerzustellen` (drei Ausgaben je geändert) bricht `ministerium_beispiele`. Für die Review-Fixes zusätzlich von Hand: die abgelehnte Fristverlängerung, der Auftrag mit Frist oder der Fortsetzungsbeschluss in die Gruppe von Abs 2 verschoben (jedes Rechtsmittel ausgeschlossen) bricht `rechtsmittel_rechtssaetze` und `maengelruege_lesarten`; `maengelruegeZulaessig` mit fest `ausgeschlossen` statt der Lesart bricht `maengelruege_lesarten`; `imWortlautAufgezaehlt` mit dem Fortsetzungsbeschluss als aufgezählt bricht `fortsetzung_nicht_im_wortlaut`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,12 +130,14 @@ inductive Beschlussart291 where
   | aufzeichnungGestattet
   /-- Dem Beweisführer wird die Bestellung eines Ersuchschreibens nach § 283 Abs 1 übertragen (Abs 2). -/
   | ersuchschreibenBestellungUebertragen
-  /-- Für die Beweisaufnahme oder für die Vorlage der Akten über eine Auslandsbeweisaufnahme wird eine Frist bestimmt (Abs 2; auch die Befristung nach § 279 Abs 1: OGH RS0122258, RS0040425). -/
+  /-- Für die Beweisaufnahme oder für die Vorlage der Akten über eine Auslandsbeweisaufnahme wird eine Frist bestimmt (Abs 2; auch die Befristung nach § 279 Abs 1: OGH RS0122258). -/
   | fristFuerBeweisaufnahmeOderAktenvorlage
   /-- Die Ergänzung oder Wiederholung einer Beweisaufnahme wird angeordnet (Abs 2). -/
   | ergaenzungOderWiederholungAngeordnet
-  /-- Die Verlängerung der Frist zur Bekanntgabe, ob der Sachverständige sein schriftliches Gutachten mündlich erläutern soll, wird abgelehnt (OGH RS0123032). -/
+  /-- Die Verlängerung der Frist zur Bekanntgabe, ob der Sachverständige sein schriftliches Gutachten mündlich erläutern soll, wird abgelehnt (OGH RS0123032: „unanfechtbar“). -/
   | fristverlaengerungAbgelehntBeiGutachtenserlaeuterung
+  /-- Einer Partei wird aufgetragen, dem Sachverständigen die Unterlagen binnen Frist zur Verfügung zu stellen, widrigenfalls das Verfahren fortgesetzt wird (OGH RS0040425: „Rechtsmittel nicht zulässig“; Zuordnung durch diesen Bericht). -/
+  | auftragMitFristNach279
   /-- Das Verfahren wird nach § 279 Abs 1 letzter Halbsatz fortgesetzt (OGH RS0040427). -/
   | fortsetzungNach279Abs1
   /-- Ein Auftrag der materiellen Prozessleitung, das Vorbringen zu ergänzen (OGH RS0037371). -/
@@ -152,29 +154,30 @@ def imWortlautAufgezaehlt : Beschlussart291 → Bool
   | .frageZurueckgewiesen | .benuetzungNach279Abs2 | .ergaenzungNach286Abs2Verweigert
   | .aufzeichnungGestattet | .ersuchschreibenBestellungUebertragen | .fristFuerBeweisaufnahmeOderAktenvorlage
   | .ergaenzungOderWiederholungAngeordnet => true
-  | .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung | .fortsetzungNach279Abs1 | .auftragMaterielleProzessleitung
+  | .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung | .auftragMitFristNach279 | .fortsetzungNach279Abs1 | .auftragMaterielleProzessleitung
   | .beschlussfassungVorbehalten | .andererBeschluss => false
 
-/-- Ist ein Rechtsmittel gegen den Beschluss zulässig? Abs 1 schließt für die sieben genannten Beschlüsse das *abgesonderte* Rechtsmittel aus (`ausgeschlossen`); zur Rüge im Hauptsachenrechtsmittel sagt er nichts (`nichtGeregelt`). Abs 2 sagt für die vier genannten Beschlüsse, sie könnten „durch ein Rechtsmittel überhaupt nicht angefochten werden“: abgesondert wie in der Hauptsache `ausgeschlossen`. Nach den Rechtssätzen gilt das abgesonderte Rechtsmittel auch beim Fortsetzungsbeschluss (RS0040427) als ausgeschlossen (Hauptsache: `nichtGeregelt`), bei der Ablehnung der Fristverlängerung zur Gutachtenserläuterung und bei der Befristung nach § 279 (RS0123032, RS0122258, RS0040425) jedes Rechtsmittel. Ein Auftrag der materiellen Prozessleitung, ein vorbehaltener Beschluss und andere Beschlüsse sind von § 291 nicht erfasst (`nichtGeregelt`).
+/-- Ist ein Rechtsmittel gegen den Beschluss zulässig? Abs 1 schließt für die sieben genannten Beschlüsse das *abgesonderte* Rechtsmittel aus (`ausgeschlossen`); zur Rüge im Hauptsachenrechtsmittel sagt er nichts (`nichtGeregelt`). Abs 2 sagt für die vier genannten Beschlüsse, sie könnten „durch ein Rechtsmittel überhaupt nicht angefochten werden“: abgesondert wie in der Hauptsache `ausgeschlossen`. Nach den Rechtssätzen gilt das abgesonderte Rechtsmittel auch beim Fortsetzungsbeschluss (RS0040427), beim Auftrag mit Frist nach § 279 (RS0040425) und bei der Ablehnung der Fristverlängerung zur Gutachtenserläuterung (RS0123032) als ausgeschlossen (Hauptsache jeweils `nichtGeregelt`: „nicht selbständig anfechtbar“, „nicht zulässig“ und „unanfechtbar“ sagen zur Rüge im Hauptsachenrechtsmittel nichts); für die Befristung nach § 279 gilt nach RS0122258 Abs 2 (jedes Rechtsmittel). Ein Auftrag der materiellen Prozessleitung, ein vorbehaltener Beschluss und andere Beschlüsse sind von § 291 nicht erfasst (`nichtGeregelt`).
     * @key p291/abs1/satz1-3
     * @key p291/abs2/satz1-2 -/
 def rechtsmittel291 (b : Beschlussart291) (a : Anfechtung) : Ausgang :=
   match b with
   | .beweisZurueckgewiesen | .beweisaufnahmeAngeordnet | .beweisaufnahmeBeauftragtemRichterUebertragen | .ersuchschreibenErlassen
-  | .frageZurueckgewiesen | .benuetzungNach279Abs2 | .ergaenzungNach286Abs2Verweigert | .fortsetzungNach279Abs1 =>
+  | .frageZurueckgewiesen | .benuetzungNach279Abs2 | .ergaenzungNach286Abs2Verweigert | .fortsetzungNach279Abs1
+  | .auftragMitFristNach279 | .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung =>
     match a with
     | .abgesondert => .ausgeschlossen
     | .mitRechtsmittelGegenHauptsache => .nichtGeregelt
   | .aufzeichnungGestattet | .ersuchschreibenBestellungUebertragen | .fristFuerBeweisaufnahmeOderAktenvorlage
-  | .ergaenzungOderWiederholungAngeordnet | .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung => .ausgeschlossen
+  | .ergaenzungOderWiederholungAngeordnet => .ausgeschlossen
   | .auftragMaterielleProzessleitung | .beschlussfassungVorbehalten | .andererBeschluss => .nichtGeregelt
 
-/-- Kann der Beschluss mit der Mängelrüge im Rechtsmittel gegen die Sachentscheidung angefochten werden? Für die Beschlüsse des Abs 1 und den Fortsetzungsbeschluss, die nur nicht abgesondert anfechtbar sind, trägt der Rechtssatz eines Gerichts zweiter Instanz (RW0000865) die Zulässigkeit; ob er gilt, ist Eingabe (`rechtssatzTraegt`: `ja` `besteht`, `nein` `nichtGeregelt`, `offen` `offen`). Bei den Beschlüssen des Abs 2 („überhaupt nicht“) ist die Rüge ausgeschlossen; die übrigen Beschlüsse sind nicht Gegenstand (`nichtGeregelt`).
+/-- Kann der Beschluss mit der Mängelrüge im Rechtsmittel gegen die Sachentscheidung angefochten werden? Für alle Beschlüsse, die nur nicht abgesondert anfechtbar sind (Abs 1, Fortsetzungsbeschluss, Auftrag mit Frist, abgelehnte Fristverlängerung zur Gutachtenserläuterung), trägt der Rechtssatz eines Gerichts zweiter Instanz (RW0000865) die Zulässigkeit; ob er gilt, ist Eingabe (`rechtssatzTraegt`: `ja` `besteht`, `nein` `nichtGeregelt`, `offen` `offen`). Bei den Beschlüssen des Abs 2 („überhaupt nicht“) ist die Rüge ausgeschlossen; die übrigen Beschlüsse sind nicht Gegenstand (`nichtGeregelt`).
     * @key p291/abs1/satz1-3
     * @key p291/abs2/satz1-2 -/
 def maengelruegeZulaessig (b : Beschlussart291) (rechtssatzTraegt : Wertung) : Ausgang :=
   match rechtsmittel291 b .mitRechtsmittelGegenHauptsache with
-  | .nichtGeregelt => if imWortlautAufgezaehlt b || b = .fortsetzungNach279Abs1 then Ausgang.ausWertung rechtssatzTraegt else .nichtGeregelt
+  | .nichtGeregelt => if rechtsmittel291 b .abgesondert = .ausgeschlossen then Ausgang.ausWertung rechtssatzTraegt else .nichtGeregelt
   | r => r
 
 /-! ## Beweisaufnahme im Ausland (§§ 291a bis 291c) -/
@@ -187,15 +190,9 @@ inductive Auslandshandlung where
   | befundaufnahmeDurchSachverstaendigen
   deriving DecidableEq, Repr
 
-/-- Gelten Z 2 und Z 3 des § 291a Abs 1? Bei einer Befundaufnahme durch einen Sachverständigen im Ausland nicht (§ 291c); Z 1 ist davon nicht berührt.
+/-- Gelten die Bestimmungen des § 291a Abs 1 Z 2 und 3 und des § 291b? Bei einer Befundaufnahme durch einen Sachverständigen im Ausland nicht (§ 291c); Z 1 ist davon nicht berührt.
     * @key p291c/t1 -/
-def ziffern2Und3Gelten : Auslandshandlung → Bool
-  | .beweisaufnahmeDesErsuchtenGerichts => true
-  | .befundaufnahmeDurchSachverstaendigen => false
-
-/-- Gilt § 291b? Bei einer Befundaufnahme durch einen Sachverständigen im Ausland nicht (§ 291c).
-    * @key p291c/t1 -/
-def paragraph291bGilt : Auslandshandlung → Bool
+def bestimmungenNach291cGelten : Auslandshandlung → Bool
   | .beweisaufnahmeDesErsuchtenGerichts => true
   | .befundaufnahmeDurchSachverstaendigen => false
 
@@ -210,8 +207,8 @@ def auslandsbeweisaufnahmeBefugt (h : Auslandshandlung) (voraussetzungenErsuchte
   if !(voraussetzungenErsuchtesAuslaendischesGericht && antragEinerPartei) then .nichtGeregelt
   else
     let z1 := Wertung.und zulaessig zumutbar
-    let z2 := if ziffern2Und3Gelten h then Wertung.und aussergewoehnlicheUmstaende nurErsuchtesGerichtReichtNichtAus else .ja
-    let z3 := if ziffern2Und3Gelten h then Wertung.ofBool (kostenvorschussErlegt || verfahrenshilfeAllenVorschusspflichtigen) else .ja
+    let z2 := if bestimmungenNach291cGelten h then Wertung.und aussergewoehnlicheUmstaende nurErsuchtesGerichtReichtNichtAus else .ja
+    let z3 := if bestimmungenNach291cGelten h then Wertung.ofBool (kostenvorschussErlegt || verfahrenshilfeAllenVorschusspflichtigen) else .ja
     befugnis (Wertung.und z1 (Wertung.und z2 z3))
 
 /-- Ist vorweg eine Erklärung des Bundesministers für Justiz einzuholen? Ja (`besteht`) zur Frage, ob eine Amtshandlung außerhalb des Geltungsbereichs der Verordnung (EU) 2020/1783 zulässig ist; sonst `nichtGeregelt`.
@@ -243,7 +240,7 @@ inductive Beschlussform where
 /-- Ist die Amtshandlung durch abgesondert anfechtbaren Beschluss anzuordnen? Pflicht erfüllt (`besteht`), wenn der Beschluss abgesondert anfechtbar ist; sonst verfehlt (`ausgeschlossen`). Betrifft es keine Amtshandlung nach § 291a oder gilt § 291b nicht (Befundaufnahme durch einen Sachverständigen, § 291c), regelt Satz 1 nichts (`nichtGeregelt`).
     * @key p291b/abs1/satz1 -/
 def anordnungDurchAnfechtbarenBeschluss (h : Auslandshandlung) (amtshandlungNach291a : Bool) (form : Beschlussform) : Ausgang :=
-  if !(amtshandlungNach291a && paragraph291bGilt h) then .nichtGeregelt
+  if !(amtshandlungNach291a && bestimmungenNach291cGelten h) then .nichtGeregelt
   else match form with
     | .abgesondertAnfechtbar => .besteht
     | .nichtAbgesondertAnfechtbar => .ausgeschlossen
@@ -251,12 +248,12 @@ def anordnungDurchAnfechtbarenBeschluss (h : Auslandshandlung) (amtshandlungNach
 /-- Hat ein dagegen erhobener Rekurs aufschiebende Wirkung? Ja (`besteht`) gegen den Beschluss nach Satz 1; sonst, auch bei einer Befundaufnahme durch einen Sachverständigen (§ 291c), `nichtGeregelt`.
     * @key p291b/abs1/satz2 -/
 def rekursAufschiebend (h : Auslandshandlung) (rekursGegenBeschlussNach291b : Bool) : Ausgang :=
-  if rekursGegenBeschlussNach291b && paragraph291bGilt h then .besteht else .nichtGeregelt
+  if rekursGegenBeschlussNach291b && bestimmungenNach291cGelten h then .besteht else .nichtGeregelt
 
 /-- Ist gegen die Abweisung eines Antrags nach § 291a Abs 1 ein Rechtsmittel zulässig? Ein abgesondertes nicht (`ausgeschlossen`); zur Rüge im Hauptsachenrechtsmittel sagt Abs 2 nichts (`nichtGeregelt`); ebenso, wenn § 291b nicht gilt (§ 291c) oder kein solcher Antrag abgewiesen wurde.
     * @key p291b/abs2 -/
 def abweisungAnfechtbar (h : Auslandshandlung) (antragNach291aAbs1Abgewiesen : Bool) (a : Anfechtung) : Ausgang :=
-  if !(antragNach291aAbs1Abgewiesen && paragraph291bGilt h) then .nichtGeregelt
+  if !(antragNach291aAbs1Abgewiesen && bestimmungenNach291cGelten h) then .nichtGeregelt
   else match a with
     | .abgesondert => .ausgeschlossen
     | .mitRechtsmittelGegenHauptsache => .nichtGeregelt
@@ -299,12 +296,14 @@ theorem rechtsmittel_abs2_beispiele :
     rechtsmittel291 .ergaenzungOderWiederholungAngeordnet .mitRechtsmittelGegenHauptsache = .ausgeschlossen := by
   decide
 
-/-- Die Rechtssätze: Fortsetzung nach § 279 (abgesondert ausgeschlossen, Hauptsache nicht geregelt), Fristverlängerung zur Gutachtenserläuterung (jedes Rechtsmittel), materielle Prozessleitung, Vorbehalt der Beschlussfassung und andere Beschlüsse (nicht von § 291 erfasst). -/
+/-- Die Rechtssätze: Fortsetzung nach § 279, Auftrag mit Frist und Fristverlängerung zur Gutachtenserläuterung (jeweils abgesondert ausgeschlossen, Hauptsache nicht geregelt), materielle Prozessleitung, Vorbehalt der Beschlussfassung und andere Beschlüsse (nicht von § 291 erfasst). -/
 theorem rechtsmittel_rechtssaetze :
     rechtsmittel291 .fortsetzungNach279Abs1 .abgesondert = .ausgeschlossen ∧
     rechtsmittel291 .fortsetzungNach279Abs1 .mitRechtsmittelGegenHauptsache = .nichtGeregelt ∧
+    rechtsmittel291 .auftragMitFristNach279 .abgesondert = .ausgeschlossen ∧
+    rechtsmittel291 .auftragMitFristNach279 .mitRechtsmittelGegenHauptsache = .nichtGeregelt ∧
     rechtsmittel291 .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .abgesondert = .ausgeschlossen ∧
-    rechtsmittel291 .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .mitRechtsmittelGegenHauptsache = .ausgeschlossen ∧
+    rechtsmittel291 .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .mitRechtsmittelGegenHauptsache = .nichtGeregelt ∧
     rechtsmittel291 .auftragMaterielleProzessleitung .abgesondert = .nichtGeregelt ∧
     rechtsmittel291 .auftragMaterielleProzessleitung .mitRechtsmittelGegenHauptsache = .nichtGeregelt ∧
     rechtsmittel291 .beschlussfassungVorbehalten .abgesondert = .nichtGeregelt ∧
@@ -322,7 +321,6 @@ theorem maengelruege_beispiele :
     -- Abs 2: überhaupt nicht, auf jede Lesart
     maengelruegeZulaessig .aufzeichnungGestattet .ja = .ausgeschlossen ∧
     maengelruegeZulaessig .fristFuerBeweisaufnahmeOderAktenvorlage .ja = .ausgeschlossen ∧
-    maengelruegeZulaessig .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .ja = .ausgeschlossen ∧
     -- nicht von § 291 erfasst
     maengelruegeZulaessig .andererBeschluss .ja = .nichtGeregelt ∧
     maengelruegeZulaessig .auftragMaterielleProzessleitung .ja = .nichtGeregelt := by
@@ -332,7 +330,13 @@ theorem maengelruege_beispiele :
 theorem maengelruege_lesarten :
     maengelruegeZulaessig .beweisZurueckgewiesen .ja = .besteht ∧ maengelruegeZulaessig .beweisZurueckgewiesen .nein = .nichtGeregelt ∧
     maengelruegeZulaessig .beweisZurueckgewiesen .offen = .offen ∧ maengelruegeZulaessig .fortsetzungNach279Abs1 .ja = .besteht ∧
-    maengelruegeZulaessig .fortsetzungNach279Abs1 .offen = .offen := by
+    maengelruegeZulaessig .fortsetzungNach279Abs1 .offen = .offen ∧
+    -- Auftrag mit Frist (RS0040425) und abgelehnte Fristverlängerung (RS0123032): nur abgesondert ausgeschlossen, die Rüge folgt der Lesart
+    maengelruegeZulaessig .auftragMitFristNach279 .ja = .besteht ∧ maengelruegeZulaessig .auftragMitFristNach279 .nein = .nichtGeregelt ∧
+    maengelruegeZulaessig .auftragMitFristNach279 .offen = .offen ∧
+    maengelruegeZulaessig .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .ja = .besteht ∧
+    maengelruegeZulaessig .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .nein = .nichtGeregelt ∧
+    maengelruegeZulaessig .fristverlaengerungAbgelehntBeiGutachtenserlaeuterung .offen = .offen := by
   decide
 
 theorem ausland_beispiele :
@@ -392,12 +396,7 @@ theorem befundaufnahme_beispiele :
     anordnungDurchAnfechtbarenBeschluss .befundaufnahmeDurchSachverstaendigen true .nichtAbgesondertAnfechtbar = .nichtGeregelt ∧
     rekursAufschiebend .befundaufnahmeDurchSachverstaendigen true = .nichtGeregelt ∧
     abweisungAnfechtbar .befundaufnahmeDurchSachverstaendigen true .abgesondert = .nichtGeregelt ∧
-    ziffern2Und3Gelten .befundaufnahmeDurchSachverstaendigen = false ∧ ziffern2Und3Gelten .beweisaufnahmeDesErsuchtenGerichts = true ∧
-    paragraph291bGilt .beweisaufnahmeDesErsuchtenGerichts = true := by
+    bestimmungenNach291cGelten .befundaufnahmeDurchSachverstaendigen = false ∧ bestimmungenNach291cGelten .beweisaufnahmeDesErsuchtenGerichts = true := by
   decide
-
-/-- Die Fälle, in denen die Ziffern 2 und 3 gelten, und die, in denen § 291b gilt, sind dieselben. -/
-theorem ziffern_und_291b_gleich (h : Auslandshandlung) : ziffern2Und3Gelten h = paragraph291bGilt h := by
-  cases h <;> rfl
 
 end AustrianLawLean.ZPO.BeweisaufnahmeAusland290

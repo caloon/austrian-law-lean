@@ -52,7 +52,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 * § 307, OGH **RS0040497** (`ECLI:AT:OGH0002:1989:RS0040497`, 9ObA32/89; 1989-02-22): »Zwischenverfahren nach § 307 Abs 1 ZPO nur dann, wenn der Gegner den Besitz der Urkunde leugnet.« Einordnung: modelliert in `vernehmungAnordenbar`.
 * § 307, OGH **RS0040395** (`ECLI:AT:OGH0002:1966:RS0040395`, 8Ob152/66; 1966-06-07): Gelesen, nicht verwertet: Der Rechtssatz ist ein Schlagwort (Anwendung des § 273 bei mutwilliger Erschwerung der Forderungsfestsetzung durch Verweigerung der Vorlage der Handelsbücher) ohne eigene Aussage im Sinn des § 307.
 * § 308, OGH **RS0035021** (`ECLI:AT:OGH0002:1983:RS0035021`, 6Ob6/83; 2022-10-25) und **RS0010856** (`ECLI:AT:OGH0002:1978:RS0010856`, 1Ob698/77; 2011-01-24) und **RS0040484** (`ECLI:AT:OGH0002:1978:RS0040484`, 1Ob698/77; 2009-07-30): Gelesen, nicht verwertet an dieser Stelle: Die Rechtssätze erläutern die Gemeinschaftlichkeit nach § 304 und stehen in `UrkundenVorlage299` (`gemeinschaftlichNachSatz1`, `gemeinschaftlichkeitErheblichFuer`); § 308 Abs 1 verweist darauf.
-* § 308, OGH **RS0035054** (`ECLI:AT:OGH0002:1936:RS0035054`, 3Ob984/36; 1984-05-23): »Ein privatrechtlicher Anspruch auf Mitteilung von Abschriften der Krankengeschichte oder auf eine vollständige Diagnose enthaltendes Zeugnis besteht weder gegenüber öffentlichen noch gegenüber privaten Krankenanstalten, noch gegenüber dem behandelnden Arzte.« Einordnung: modelliert in `krankengeschichteHerausgabe`. Der Rechtssatz stammt aus 1936 und 1984; ob spätere Vorschriften (etwa zu Patientenrechten) etwas ändern, ist nicht geprüft.
+* § 308, OGH **RS0035054** (`ECLI:AT:OGH0002:1936:RS0035054`, 3Ob984/36; 1984-05-23): »Ein privatrechtlicher Anspruch auf Mitteilung von Abschriften der Krankengeschichte oder auf eine vollständige Diagnose enthaltendes Zeugnis besteht weder gegenüber öffentlichen noch gegenüber privaten Krankenanstalten, noch gegenüber dem behandelnden Arzte.« Einordnung: modelliert in `krankengeschichteHerausgabe`. Der Rechtssatz stammt aus 1936 und 1984; ob spätere Vorschriften (etwa zu Patientenrechten und zum Datenschutz) etwas ändern, ist nicht geprüft; die Geltung ist Eingabe (`rechtssatzGiltFuerGeltendeFassung`, Voreinstellung offen).
 * § 308, OGH **RS0033099** (`ECLI:AT:OGH0002:1983:RS0033099`, 6Ob6/83; 1983-06-30): »Die Erfüllungsübernahme begründet nur ein Rechtsverhältnis zwischen Erfüllungsübernehmer und Schuldner, an dem der Gläubiger nicht beteiligt ist. Die diesbezügliche Vertragsurkunde ist daher mangels Beurkundung eines gegenseitigen Rechtsverhältnisses hinsichtlich Gläubiger und Erfüllungsübernehmer nicht gemeinschaftlich.« Einordnung: modelliert in `erfuellungsuebernahmeUrkunde`.
 * § 308, OGH **RS0006351** (`ECLI:AT:OGH0002:1972:RS0006351`, 1Ob24/72; 1981-04-07): »Dritte Personen, welche dem Verfahren als Beteiligte nicht zugezogen sind, können zur Vorlage von Urkunden an das Gericht nicht verhalten werden.« Einordnung: Spannung zum Wortlaut des § 308 (siehe Spannungen); modelliert in `hinterlegungAuftragbar` (Lesart `rechtssatzGiltImStreitverfahren`).
 * § 308, OGH **RS0040470** (`ECLI:AT:OGH0002:1981:RS0040470`, 2Ob213/80 (2Ob214/80); 1981-04-07): »Da sich der Herausgabeanspruch von Buchhaltungsunterlagen aus bürgerlichem Recht ergeben muß, kann er nicht aus § 42 ASVG abgeleitet werden, weil diese die Auskunftspflicht der meldepflichtigen Personen für alle das Sozialversicherungsverhältnis maßgebenden Umstände regelnde Bestimmung öffentlich - rechtlicher Natur ist.« Einordnung: modelliert in `herausgabeanspruch`.
@@ -70,9 +70,9 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlaut:** § 308 Abs 1 Satz 2: „so kann letzterem auf Antrag des Beweisführers vom Processgerichte durch Beschluss aufgetragen werden, die Urkunde innerhalb einer ihm zugleich zu bestimmenden Frist auf Kosten des Beweisführers bei dem Processgerichte behufs Benützung bei der mündlichen Verhandlung zu hinterlegen.“ (`NOR12020444`). Der Paragraph handelt vom Dritten, der den Besitz hat; eine Beteiligung am Verfahren verlangt der Wortlaut nicht.
 
-**Rechtsprechung:** OGH RS0006351, 1981-04-07: »Dritte Personen, welche dem Verfahren als Beteiligte nicht zugezogen sind, können zur Vorlage von Urkunden an das Gericht nicht verhalten werden.« Dagegen RS0006295, 1972-03-01, aus derselben Entscheidung (1Ob24/72): § 308 sei eine Sonderregelung des streitigen Verfahrens und im Außerstreitverfahren nicht analog anwendbar.
+**Rechtsprechung:** OGH RS0006351, 1981-04-07: »Dritte Personen, welche dem Verfahren als Beteiligte nicht zugezogen sind, können zur Vorlage von Urkunden an das Gericht nicht verhalten werden.« Daneben RS0006295, 1972-03-01, aus derselben Entscheidung (1Ob24/72): § 308 sei eine Sonderregelung des streitigen Verfahrens und im Außerstreitverfahren nicht analog anwendbar. Beide Rechtssätze stehen in Spannung zum Wortlaut; ob RS0006351 das Außerstreitverfahren betrifft, ist aus den Rechtssätzen nicht belegt (die Entscheidung selbst ist nicht gelesen).
 
-**Modell:** Der Rechtssatz RS0006351 sagt nicht, für welche Verfahrensart er gilt; RS0006295 aus derselben Entscheidung legt das Außerstreitverfahren nahe. `hinterlegungAuftragbar` führt die Lesart als Eingabe (`rechtssatzGiltImStreitverfahren`, Voreinstellung offen): Im Außerstreitverfahren ist § 308 nicht anwendbar (`ausgeschlossen`, RS0006295). Im streitigen Verfahren folgt der Ausgang für den nicht zugezogenen Dritten der Lesart; ist der Dritte als Beteiligter zugezogen, gilt § 308 unverändert (Satz `nichtbeteiligte_dritte_lesarten`). Welche Lesart zutrifft, wird nicht entschieden.
+**Modell:** Der Rechtssatz RS0006351 sagt nicht, für welche Verfahrensart er gilt. `hinterlegungAuftragbar` führt die Lesart als Eingabe mit der Voreinstellung offen. Auf die Lesart „ja“ ist der Beschluss nach Abs 1 Satz 2 gegen jeden Dritten ausgeschlossen, der dem Verfahren nicht als Beteiligter zugezogen ist; es bliebe dann nur der zugezogene Dritte. Auf die Lesart „nein“ gilt § 308 unverändert. Im streitigen Verfahren folgt der Ausgang für den nicht zugezogenen Dritten der Lesart; ist der Dritte als Beteiligter zugezogen, gilt § 308 unverändert (Satz `nichtbeteiligte_dritte_lesarten`). Im Außerstreitverfahren ist § 308 nach RS0006295 nicht analog anwendbar; ob das Gericht dort auf anderer Grundlage vorgehen kann, sagt der Rechtssatz nicht (`nichtGeregelt`). Welche Lesart zutrifft, wird nicht entschieden.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -86,7 +86,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 * **Verweigerungsgründe (`verweigerung_beispiele`, `geschaeftsgeheimnis_beispiele`, `inzidenz_beispiele`, `auszug_beispiele`, `auszug_stattdessen`):** Die Vorlage anderer Urkunden kann aus den Gründen der Z 1 bis 5 verweigert werden; betrifft ein Grund nur einzelne Teile, ist ein Auszug vorzulegen.
 * **Besitz leugnen (`vernehmung_beispiele`, `abs2_beispiele`, `wuerdigung_beispiele`):** Leugnet der Gegner den Besitz, kann das Gericht seine Vernehmung und eidliche Anhörung anordnen; die Folgen einer Weigerung würdigt es nach Ermessen.
-* **Vorlage durch Dritte (`dritte_voraussetzungen_beispiele`, `nichtbeteiligte_dritte_lesarten`, `ausserstreit_nicht_analog`, `frist_beispiele`, `kosten_beispiele`, `anhoerung_beispiele`, `besondere_tagsatzung_beispiele`, `vollstreckbar_beide_bedingungen`, `kostenersatz_beispiele`):** Dem Dritten kann das Gericht auftragen, die Urkunde zu hinterlegen, wenn er nach bürgerlichem Recht oder wegen der Gemeinschaftlichkeit verpflichtet ist; der Beschluss ist erst nach Rechtskraft und Ablauf der Vorlagefrist vollstreckbar.
+* **Vorlage durch Dritte (`dritte_voraussetzungen_beispiele`, `nichtbeteiligte_dritte_lesarten`, `ausserstreit_nicht_analog`, `frist_beispiele`, `kosten_beispiele`, `anhoerung_beispiele`, `glaubhaftmachung_beispiele`, `besondere_tagsatzung_beispiele`, `vollstreckbar_beide_bedingungen`, `kostenersatz_beispiele`):** Dem Dritten kann das Gericht auftragen, die Urkunde zu hinterlegen, wenn er nach bürgerlichem Recht oder wegen der Gemeinschaftlichkeit verpflichtet ist; der Beschluss ist erst nach Rechtskraft und Ablauf der Vorlagefrist vollstreckbar.
 * **Beispiele aus der Rechtsprechung (`krankengeschichte_beispiele`, `erfuellungsuebernahme_beispiele`, `herausgabe_beispiele`, `anwaltsnotizen_beispiele`, `notar_beispiele`):** Kein privatrechtlicher Anspruch auf die Krankengeschichte, Urkunde der Erfüllungsübernahme nicht gemeinschaftlich, Herausgabeanspruch muss bürgerlichrechtlich sein, Notar gibt die einzige Ausfertigung an den Käufer heraus.
 * **Warten auf die Klage (`warten_beispiele`, `warten_frist_beispiele`, `fortsetzung_beispiele`, `vorlegungskosten_beispiele`):** Muss der Besitzer erst durch Klage zur Herausgabe verhalten werden, kann das Gericht auf Antrag die Fortsetzung der Verhandlung bis nach Ablauf einer zugleich bestimmten Frist aufschieben; der Gegner kann die Fortsetzung früher beantragen.
 * **Echtheit öffentlicher Urkunden (`echtheit_beispiele`, `befugnis_nicht_zu_pruefen`, `aussteller_beispiele`, `erklaerung_echtheit_beispiele`, `beweislast_echtheit_beispiele`):** Urkunden, die sich nach Form und Inhalt als öffentliche darstellen, haben die Vermutung der Echtheit für sich; bleibt der Zweifel bestehen, trifft die Beweislast den, der die Urkunde als Beweismittel gebrauchen will.
@@ -103,7 +103,7 @@ Keine Stelle des Pakets bleibt unmodelliert: Alle Absätze, Sätze und Ziffern d
 
 ## Mutationstest
 
-`tools/mutiere.py`: 89 Mutanten, 88 gültig, 86 getötet, 2 überlebt, 1 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (7 von 32): `abs2_beispiele`, `wuerdigung_beispiele`, `ausserstreit_nicht_analog`, `kosten_beispiele`, `herausgabe_beispiele`, `vorlegungskosten_beispiele`, `erklaerung_echtheit_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `ermessenNachAbs2`, `wuerdigungNachAbs2`, `hinterlegungskosten`, `herausgabeanspruch`, `vorlegungskosten`, `erklaerungUeberEchtheitVeranlassen`. Von Hand mutiert (das Modul neu übersetzt, je Ausgabe oder Zuordnung): `ermessenNachAbs2` bricht `abs2_beispiele`; `wuerdigungNachAbs2` mit `befugnis` bricht `wuerdigung_beispiele`; `hinterlegungskosten` bricht `kosten_beispiele`; `vorlegungskosten` bricht `kosten_beispiele` und `vorlegungskosten_beispiele`; `herausgabeanspruch` bricht `herausgabe_beispiele`; `erklaerungUeberEchtheitVeranlassen` mit `Ausgang.ausWertung` bricht `erklaerung_echtheit_beispiele`; `hinterlegungAuftragbar` mit dem Außerstreitverfahren als `voraussetzungen` bricht `ausserstreit_nicht_analog` und `nichtbeteiligte_dritte_lesarten`.
+`tools/mutiere.py` (Stand nach den Review-Fixes, `-j 2`): 93 Mutanten, 91 gültig, 88 getötet, 3 überlebt, 2 ungültig. Alle überlebenden Mutanten dieser Art vertauschen die Operanden von `Wertung.und` oder `Wertung.oder`, die vertauschbar sind (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`); sie sind gleichwertig und daher nicht zu brechen. Sätze ohne brechenden Mutanten (7 von 33): `abs2_beispiele`, `wuerdigung_beispiele`, `ausserstreit_nicht_analog`, `kosten_beispiele`, `herausgabe_beispiele`, `vorlegungskosten_beispiele`, `erklaerung_echtheit_beispiele`. Ohne gültigen Mutanten des Werkzeugs: `ermessenNachAbs2`, `wuerdigungNachAbs2`, `hinterlegungskosten`, `herausgabeanspruch`, `vorlegungskosten`, `erklaerungUeberEchtheitVeranlassen`. Von Hand mutiert (das Modul neu übersetzt, je Ausgabe oder Zuordnung): `ermessenNachAbs2` bricht `abs2_beispiele`; `wuerdigungNachAbs2` mit `befugnis` bricht `wuerdigung_beispiele`; `hinterlegungskosten` (Dritter und Gegner `ausgeschlossen` statt `nichtGeregelt`, oder nur der Gegner) bricht `kosten_beispiele`; `vorlegungskosten` bricht `kosten_beispiele`; `herausgabeanspruch` bricht `herausgabe_beispiele`; `erklaerungUeberEchtheitVeranlassen` mit `befugnis` statt `Ausgang.ausWertung` bricht `erklaerung_echtheit_beispiele`; `hinterlegungAuftragbar` mit `ausgeschlossen` im Außerstreitverfahren bricht `ausserstreit_nicht_analog` und `nichtbeteiligte_dritte_lesarten`. Für die Review-Fixes zusätzlich von Hand: `anhoerungVorEntscheidung` mit `oder` statt `und` bricht `anhoerung_beispiele`; `stattgabeNurBeiGlaubhaftmachung` mit `besteht` bei glaubhaft gemachtem Besitz bricht `glaubhaftmachung_beispiele`; `krankengeschichteHerausgabe` mit `ausgeschlossen` bei der Lesart `nein` bricht `krankengeschichte_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,16 +118,19 @@ open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 
 /-! ## Verweigerungsgründe (§ 305) -/
 
-/-- Kann die Vorlage anderer Urkunden verweigert werden? Ja (`besteht`), wenn einer der Gründe vorliegt: der Inhalt betrifft Angelegenheiten des Familienlebens (Z 1), der Gegner würde durch die Vorlage eine Ehrenpflicht verletzen (Z 2), das Bekanntwerden würde der Partei oder dritten Personen zur Schande gereichen oder die Gefahr strafgerichtlicher Verfolgung zuziehen (Z 3), die Partei würde eine staatlich anerkannte, nicht gültig entbundene Pflicht zur Verschwiegenheit oder ein Kunst- oder Geschäftsgeheimnis verletzen (Z 4) oder andere gleich wichtige Gründe sind vorhanden (Z 5); jeweils Wertung (`ja`/`nein`/`offen`). Liegt feststehend kein Grund vor, regelt § 305 nichts (`nichtGeregelt`); für Urkunden, die nicht „andere“ sind (§ 304), gilt § 305 nicht (`nichtGeregelt`).
+/-- Kann die Vorlage anderer Urkunden verweigert werden? Ja (`besteht`), wenn einer der Gründe vorliegt: der Inhalt betrifft Angelegenheiten des Familienlebens (Z 1), der Gegner würde durch die Vorlage eine Ehrenpflicht verletzen (Z 2), das Bekanntwerden würde der Partei oder dritten Personen zur Schande gereichen (Z 3) oder die Gefahr strafgerichtlicher Verfolgung zuziehen (Z 3), die Partei würde eine staatlich anerkannte, nicht gültig entbundene Pflicht zur Verschwiegenheit (Z 4), ein Kunstgeheimnis (Z 4) oder ein Geschäftsgeheimnis (Z 4) verletzen oder andere gleich wichtige Gründe sind vorhanden (Z 5); jeweils eine Wertung je Merkmal (`ja`/`nein`/`offen`). Ob ein Geschäftsgeheimnis vorliegt, beschreibt `geschaeftsgeheimnis` (OGH RS0040493); die Wertung ist davon nicht abgeleitet. Liegt feststehend kein Grund vor, regelt § 305 nichts (`nichtGeregelt`); für Urkunden, die nicht „andere“ sind (§ 304), gilt § 305 nicht (`nichtGeregelt`).
     * @key p305/t1/satz1
     * @key p305/z1
     * @key p305/z2
     * @key p305/z3
     * @key p305/z4
     * @key p305/z5 -/
-def vorlageVerweigerbar (andereUrkunde : Bool) (familienleben ehrenpflicht schandeOderStrafverfolgung verschwiegenheitOderGeheimnis gleichwichtigeGruende : Wertung) : Ausgang :=
+def vorlageVerweigerbar (andereUrkunde : Bool) (familienleben ehrenpflicht schande gefahrStrafverfolgung verschwiegenheitspflicht kunstgeheimnis geschaeftsgeheimnisVerletzt gleichwichtigeGruende : Wertung) : Ausgang :=
   if !andereUrkunde then .nichtGeregelt
-  else Ausgang.ausWertung (Wertung.oder familienleben (Wertung.oder ehrenpflicht (Wertung.oder schandeOderStrafverfolgung (Wertung.oder verschwiegenheitOderGeheimnis gleichwichtigeGruende))))
+  else Ausgang.ausWertung
+    (Wertung.oder familienleben (Wertung.oder ehrenpflicht
+      (Wertung.oder (Wertung.oder schande gefahrStrafverfolgung)
+        (Wertung.oder (Wertung.oder verschwiegenheitspflicht (Wertung.oder kunstgeheimnis geschaeftsgeheimnisVerletzt)) gleichwichtigeGruende))))
 
 /-- Ist es ein Geschäftsgeheimnis? Ja (`besteht`; OGH RS0040493), wenn an der Geheimhaltung ein im Geschäftsverkehr Tätiger ein erkennbares, aus dieser Eigenschaft abgeleitetes Interesse hat, nämlich die Verschlechterung der geschäftlichen Position im Wettbewerb zu vermeiden, oder wenn es Auskünfte über Geschäftsabschlüsse oder Geschäftsbedingungen sind; sonst `nichtGeregelt`. -/
 def geschaeftsgeheimnis (imGeschaeftsverkehrTaetig erkennbaresGeheimhaltungsinteresse verschlechterungImWettbewerbZuVermeiden betrifftGeschaeftsabschluesseOderBedingungen : Bool) : Ausgang :=
@@ -212,11 +215,11 @@ inductive Kostentraeger where
 def voraussetzungen308 (inHandDesDritten zurBeweisfuehrungBenoetigt antragDesBeweisfuehrers : Bool) (verpflichtetNachBuergerlichemRecht gemeinschaftlich : Wertung) : Ausgang :=
   if inHandDesDritten && zurBeweisfuehrungBenoetigt && antragDesBeweisfuehrers then befugnis (Wertung.oder verpflichtetNachBuergerlichemRecht gemeinschaftlich) else .nichtGeregelt
 
-/-- Kann das Gericht dem Dritten die Hinterlegung der Urkunde auftragen? Im Außerstreitverfahren nicht (`ausgeschlossen`; OGH RS0006295). Im streitigen Verfahren, wenn der Dritte als Beteiligter zugezogen ist, folgt der Ausgang aus `voraussetzungen308`; ist er nicht zugezogen, folgt er, wenn die Voraussetzungen vorliegen, der Lesart zu OGH RS0006351 (`rechtssatzGiltImStreitverfahren`: `ja` `ausgeschlossen`, `nein` `besteht`, `offen` `offen`).
+/-- Kann das Gericht dem Dritten die Hinterlegung der Urkunde auftragen? Im Außerstreitverfahren ist § 308 nicht analog anwendbar (OGH RS0006295); ob das Gericht dort auf anderer Grundlage die Hinterlegung auftragen kann, sagt der Rechtssatz nicht (`nichtGeregelt`). Im streitigen Verfahren, wenn der Dritte als Beteiligter zugezogen ist, folgt der Ausgang aus `voraussetzungen308`; ist er nicht zugezogen, folgt er, wenn die Voraussetzungen vorliegen, der Lesart zu OGH RS0006351 (`rechtssatzGiltImStreitverfahren`: `ja` `ausgeschlossen`, `nein` `besteht`, `offen` `offen`).
     * @key p308/abs1/satz2 -/
 def hinterlegungAuftragbar (v : Verfahren) (voraussetzungen : Ausgang) (dritterAlsBeteiligterZugezogen : Bool) (rechtssatzGiltImStreitverfahren : Wertung) : Ausgang :=
   match v with
-  | .ausserstreit => .ausgeschlossen
+  | .ausserstreit => .nichtGeregelt
   | .streitig =>
     if voraussetzungen = .besteht && !dritterAlsBeteiligterZugezogen then
       match rechtssatzGiltImStreitverfahren with
@@ -229,15 +232,20 @@ def hinterlegungAuftragbar (v : Verfahren) (voraussetzungen : Ausgang) (dritterA
 def fristZugleichBestimmt (beschlussErlassen fristBestimmt : Bool) : Ausgang :=
   if !beschlussErlassen then .nichtGeregelt else if fristBestimmt then .besteht else .ausgeschlossen
 
-/-- Trägt der Beweisführer die Kosten der Hinterlegung? Ja (`besteht`); der Dritte und der Gegner nicht (`ausgeschlossen`). -/
+/-- Trägt der Beweisführer die Kosten der Hinterlegung? Ja (`besteht`): Die Hinterlegung ist „auf Kosten des Beweisführers“ aufzutragen. Ob der Dritte oder der Gegner sie endgültig tragen, etwa in der Kostenentscheidung des Prozesses, sagt § 308 Abs 1 Satz 2 nicht (`nichtGeregelt`; Abs 3 regelt den Kostenersatz an den angeblichen Besitzer). -/
 def hinterlegungskosten : Kostentraeger → Ausgang
   | .beweisfuehrer => .besteht
-  | .dritter | .gegner => .ausgeschlossen
+  | .dritter | .gegner => .nichtGeregelt
 
-/-- Darf dem Antrag stattgegeben werden? Ja (`besteht`), wenn der Gegner und der angebliche dritte Besitzer gehört wurden und, falls der Dritte den Besitz leugnet, die antragstellende Partei glaubhaft macht, dass sich die Urkunde in seiner Hand befindet; sonst nicht (`ausgeschlossen`).
+/-- Hat das Gericht nach Anhörung des Gegners und des angeblichen dritten Besitzers zu entscheiden? Pflicht erfüllt (`besteht`), wenn beide gehört wurden; sonst verfehlt (`ausgeschlossen`, die Pflicht ist nicht erfüllt; die Folge eines Verstoßes sagt der Satz nicht).
     * @key p308/abs2/satz1 -/
-def stattgabeZulaessig (gegnerAngehoert dritterAngehoert dritterLeugnetBesitz besitzGlaubhaftGemacht : Bool) : Ausgang :=
-  if gegnerAngehoert && dritterAngehoert && (!dritterLeugnetBesitz || besitzGlaubhaftGemacht) then .besteht else .ausgeschlossen
+def anhoerungVorEntscheidung (gegnerAngehoert dritterAngehoert : Bool) : Ausgang :=
+  if gegnerAngehoert && dritterAngehoert then .besteht else .ausgeschlossen
+
+/-- Kann dem Antrag stattgegeben werden, soweit es die Glaubhaftmachung betrifft? Nicht (`ausgeschlossen`), wenn der Dritte den Besitz leugnet und die antragstellende Partei nicht glaubhaft macht, dass sich die Urkunde in seiner Hand befindet („nur dann“). Ist der Besitz glaubhaft gemacht oder leugnet der Dritte ihn nicht, folgt daraus noch nicht, dass stattzugeben ist (`nichtGeregelt`): Das hängt von den Voraussetzungen des Abs 1 ab (`voraussetzungen308`).
+    * @key p308/abs2/satz1 -/
+def stattgabeNurBeiGlaubhaftmachung (dritterLeugnetBesitz besitzGlaubhaftGemacht : Bool) : Ausgang :=
+  if dritterLeugnetBesitz && !besitzGlaubhaftGemacht then .ausgeschlossen else .nichtGeregelt
 
 /-- Kann das Gericht zur Einvernehmung der Beteiligten eine besondere Tagsatzung anordnen? Ja (`besteht`), wenn der Zweck die Einvernehmung der Beteiligten ist; sonst `nichtGeregelt`.
     * @key p308/abs2/satz2 -/
@@ -254,9 +262,14 @@ def beschlussVollstreckbar (rechtskraftEingetreten vorlagefristAbgelaufen : Bool
 def kostenersatzAnBesitzer (antragZurueckgewiesen verlangtKostenersatz : Bool) : Ausgang :=
   if antragZurueckgewiesen && verlangtKostenersatz then .besteht else .nichtGeregelt
 
-/-- Besteht ein privatrechtlicher Anspruch auf Abschriften der Krankengeschichte oder auf ein vollständige Diagnose enthaltendes Zeugnis? Nein (`ausgeschlossen`; OGH RS0035054), weder gegenüber öffentlichen oder privaten Krankenanstalten noch gegenüber dem behandelnden Arzt; sonst `nichtGeregelt`. -/
-def krankengeschichteHerausgabe (abschriftOderDiagnosezeugnisVerlangt : Bool) : Ausgang :=
-  if abschriftOderDiagnosezeugnisVerlangt then .ausgeschlossen else .nichtGeregelt
+/-- Besteht ein privatrechtlicher Anspruch auf Abschriften der Krankengeschichte oder auf ein vollständige Diagnose enthaltendes Zeugnis? Nein (`ausgeschlossen`; OGH RS0035054), weder gegenüber öffentlichen oder privaten Krankenanstalten noch gegenüber dem behandelnden Arzt; sonst `nichtGeregelt`. Der Rechtssatz stammt aus 1936 und 1984; ob spätere Vorschriften (etwa zu Patientenrechten und zum Datenschutz) ihn überholt haben, ist nicht geprüft, deshalb ist die Geltung für die heutige Rechtslage Eingabe (`rechtssatzGiltFuerGeltendeFassung`: `ja` `ausgeschlossen`, `nein` `nichtGeregelt`, `offen` `offen`). -/
+def krankengeschichteHerausgabe (abschriftOderDiagnosezeugnisVerlangt : Bool) (rechtssatzGiltFuerGeltendeFassung : Wertung) : Ausgang :=
+  if abschriftOderDiagnosezeugnisVerlangt then
+    match rechtssatzGiltFuerGeltendeFassung with
+    | .ja => .ausgeschlossen
+    | .nein => .nichtGeregelt
+    | .offen => .offen
+  else .nichtGeregelt
 
 /-- Ist die Vertragsurkunde über eine Erfüllungsübernahme zwischen Gläubiger und Erfüllungsübernehmer gemeinschaftlich? Nein (`ausgeschlossen`; OGH RS0033099), mangels Beurkundung eines gegenseitigen Rechtsverhältnisses; sonst `nichtGeregelt`. -/
 def erfuellungsuebernahmeUrkunde (zwischenGlaeubigerUndErfuellungsuebernehmer : Bool) : Ausgang :=
@@ -300,11 +313,11 @@ def wartefristBestimmt (wartenAngeordnet fristGleichzeitigBestimmt : Bool) : Aus
 def fortsetzungBeantragbar (fristNochNichtAbgelaufen klageFruehererledigt : Bool) (beweisfuehrerVerzoegert : Wertung) : Ausgang :=
   if fristNochNichtAbgelaufen then befugnis (Wertung.oder (Wertung.ofBool klageFruehererledigt) beweisfuehrerVerzoegert) else .nichtGeregelt
 
-/-- Trägt der Beweisführer die Kosten der Vorlegung? Ja (`besteht`); der Dritte und der Gegner nicht (`ausgeschlossen`).
+/-- Trägt der Beweisführer die Kosten der Vorlegung? Ja (`besteht`): Die Vorlegung geschieht „auf Kosten des Beweisführers“. Ob der Dritte oder der Gegner sie endgültig tragen, sagt § 309 Abs 3 nicht (`nichtGeregelt`).
     * @key p309/abs3 -/
 def vorlegungskosten : Kostentraeger → Ausgang
   | .beweisfuehrer => .besteht
-  | .dritter | .gegner => .ausgeschlossen
+  | .dritter | .gegner => .nichtGeregelt
 
 /-! ## Echtheit öffentlicher Urkunden (§ 310) -/
 
@@ -321,27 +334,35 @@ def innereBefugnisZuPruefen (oeffentlicheUrkunde : Bool) : Ausgang :=
 def erklaerungStammtVomAussteller (oeffentlicheUrkunde : Bool) : Ausgang :=
   if oeffentlicheUrkunde then .besteht else .nichtGeregelt
 
-/-- Kann das Gericht die Behörde oder Person zu einer Erklärung über die Echtheit veranlassen? Ja (`besteht`), `ausgeschlossen` oder `offen`, wenn es die Echtheit für zweifelhaft hält (Wertung); auf Antrag oder von Amts wegen.
+/-- Kann das Gericht die Behörde oder Person zu einer Erklärung über die Echtheit veranlassen? Ja (`besteht`), wenn es die Echtheit für zweifelhaft hält (Wertung `echtheitZweifelhaft`: `ja` `besteht`, `nein` `nichtGeregelt`, `offen` `offen`); auf Antrag oder von Amts wegen. Hält es sie nicht für zweifelhaft, sagt der Satz nichts (`nichtGeregelt`).
     * @key p310/abs2/satz1 -/
 def erklaerungUeberEchtheitVeranlassen (echtheitZweifelhaft : Wertung) : Ausgang :=
-  befugnis echtheitZweifelhaft
+  Ausgang.ausWertung echtheitZweifelhaft
 
 /-- Obliegt der Beweis der Echtheit demjenigen, der die Urkunde als Beweismittel gebrauchen will? Ja (`besteht`), wenn sich der Zweifel nicht beseitigen lässt; sonst `nichtGeregelt`.
     * @key p310/abs2/satz2 -/
-def beweislastEchtheit (zweifelNichtBeseitigt : Bool) : Ausgang :=
+def beweislastEchtheitOeffentlicheUrkunde (zweifelNichtBeseitigt : Bool) : Ausgang :=
   if zweifelNichtBeseitigt then .besteht else .nichtGeregelt
 
 /-! ## Sätze -/
 
 theorem verweigerung_beispiele :
-    vorlageVerweigerbar true .ja .nein .nein .nein .nein = .besteht ∧ vorlageVerweigerbar true .nein .ja .nein .nein .nein = .besteht ∧
-    vorlageVerweigerbar true .nein .nein .ja .nein .nein = .besteht ∧ vorlageVerweigerbar true .nein .nein .nein .ja .nein = .besteht ∧
-    vorlageVerweigerbar true .nein .nein .nein .nein .ja = .besteht ∧ vorlageVerweigerbar true .nein .nein .nein .nein .nein = .nichtGeregelt ∧
-    vorlageVerweigerbar true .offen .nein .nein .nein .nein = .offen ∧
+    vorlageVerweigerbar true .ja .nein .nein .nein .nein .nein .nein .nein = .besteht ∧
+    vorlageVerweigerbar true .nein .ja .nein .nein .nein .nein .nein .nein = .besteht ∧
+    -- Z 3: Schande und Gefahr strafgerichtlicher Verfolgung je für sich
+    vorlageVerweigerbar true .nein .nein .ja .nein .nein .nein .nein .nein = .besteht ∧
+    vorlageVerweigerbar true .nein .nein .nein .ja .nein .nein .nein .nein = .besteht ∧
+    -- Z 4: Pflicht zur Verschwiegenheit, Kunstgeheimnis und Geschäftsgeheimnis je für sich
+    vorlageVerweigerbar true .nein .nein .nein .nein .ja .nein .nein .nein = .besteht ∧
+    vorlageVerweigerbar true .nein .nein .nein .nein .nein .ja .nein .nein = .besteht ∧
+    vorlageVerweigerbar true .nein .nein .nein .nein .nein .nein .ja .nein = .besteht ∧
+    vorlageVerweigerbar true .nein .nein .nein .nein .nein .nein .nein .ja = .besteht ∧
+    vorlageVerweigerbar true .nein .nein .nein .nein .nein .nein .nein .nein = .nichtGeregelt ∧
+    vorlageVerweigerbar true .offen .nein .nein .nein .nein .nein .nein .nein = .offen ∧
     -- feststehend schlägt offen
-    vorlageVerweigerbar true .offen .ja .nein .nein .nein = .besteht ∧
+    vorlageVerweigerbar true .offen .ja .nein .nein .nein .nein .nein .nein = .besteht ∧
     -- keine „andere“ Urkunde
-    vorlageVerweigerbar false .ja .ja .ja .ja .ja = .nichtGeregelt := by
+    vorlageVerweigerbar false .ja .ja .ja .ja .ja .ja .ja .ja = .nichtGeregelt := by
   decide
 
 theorem geschaeftsgeheimnis_beispiele :
@@ -401,8 +422,8 @@ theorem nichtbeteiligte_dritte_lesarten :
     hinterlegungAuftragbar .streitig .nichtGeregelt false .ja = .nichtGeregelt := by
   decide
 
-/-- Im Außerstreitverfahren ist § 308 nicht analog anwendbar (OGH RS0006295), gleichgültig, wie die Voraussetzungen liegen. -/
-theorem ausserstreit_nicht_analog (v : Ausgang) (b : Bool) (l : Wertung) : hinterlegungAuftragbar .ausserstreit v b l = .ausgeschlossen := rfl
+/-- Im Außerstreitverfahren ist § 308 nicht analog anwendbar (OGH RS0006295): Das Ergebnis ist unabhängig von den Voraussetzungen des § 308 und nicht `besteht`; der Rechtssatz sagt auch nicht, dass das Gericht dort auf anderer Grundlage nichts auftragen kann, deshalb `nichtGeregelt`. -/
+theorem ausserstreit_nicht_analog (v : Ausgang) (b : Bool) (l : Wertung) : hinterlegungAuftragbar .ausserstreit v b l = .nichtGeregelt := rfl
 
 theorem frist_beispiele :
     fristZugleichBestimmt true true = .besteht ∧ fristZugleichBestimmt true false = .ausgeschlossen ∧
@@ -410,14 +431,19 @@ theorem frist_beispiele :
   decide
 
 theorem kosten_beispiele :
-    hinterlegungskosten .beweisfuehrer = .besteht ∧ hinterlegungskosten .dritter = .ausgeschlossen ∧ hinterlegungskosten .gegner = .ausgeschlossen ∧
-    vorlegungskosten .beweisfuehrer = .besteht ∧ vorlegungskosten .dritter = .ausgeschlossen ∧ vorlegungskosten .gegner = .ausgeschlossen := by
+    hinterlegungskosten .beweisfuehrer = .besteht ∧ hinterlegungskosten .dritter = .nichtGeregelt ∧ hinterlegungskosten .gegner = .nichtGeregelt ∧
+    vorlegungskosten .beweisfuehrer = .besteht ∧ vorlegungskosten .dritter = .nichtGeregelt ∧ vorlegungskosten .gegner = .nichtGeregelt := by
   decide
 
 theorem anhoerung_beispiele :
-    stattgabeZulaessig true true false false = .besteht ∧ stattgabeZulaessig true true true true = .besteht ∧
-    stattgabeZulaessig true true true false = .ausgeschlossen ∧ stattgabeZulaessig false true false false = .ausgeschlossen ∧
-    stattgabeZulaessig true false false false = .ausgeschlossen := by
+    anhoerungVorEntscheidung true true = .besteht ∧ anhoerungVorEntscheidung false true = .ausgeschlossen ∧
+    anhoerungVorEntscheidung true false = .ausgeschlossen ∧ anhoerungVorEntscheidung false false = .ausgeschlossen := by
+  decide
+
+/-- „Nur dann“: Leugnet der Dritte den Besitz und ist er nicht glaubhaft gemacht, ist die Stattgabe ausgeschlossen; sonst folgt aus der Glaubhaftmachung allein nichts. Die Anhörung ist von der Glaubhaftmachung unabhängig (eigene Funktion). -/
+theorem glaubhaftmachung_beispiele :
+    stattgabeNurBeiGlaubhaftmachung true false = .ausgeschlossen ∧ stattgabeNurBeiGlaubhaftmachung true true = .nichtGeregelt ∧
+    stattgabeNurBeiGlaubhaftmachung false false = .nichtGeregelt ∧ stattgabeNurBeiGlaubhaftmachung false true = .nichtGeregelt := by
   decide
 
 theorem besondere_tagsatzung_beispiele :
@@ -436,7 +462,8 @@ theorem kostenersatz_beispiele :
   decide
 
 theorem krankengeschichte_beispiele :
-    krankengeschichteHerausgabe true = .ausgeschlossen ∧ krankengeschichteHerausgabe false = .nichtGeregelt := by
+    krankengeschichteHerausgabe true .ja = .ausgeschlossen ∧ krankengeschichteHerausgabe true .nein = .nichtGeregelt ∧
+    krankengeschichteHerausgabe true .offen = .offen ∧ krankengeschichteHerausgabe false .ja = .nichtGeregelt := by
   decide
 
 theorem erfuellungsuebernahme_beispiele :
@@ -492,12 +519,12 @@ theorem aussteller_beispiele :
   decide
 
 theorem erklaerung_echtheit_beispiele :
-    erklaerungUeberEchtheitVeranlassen .ja = .besteht ∧ erklaerungUeberEchtheitVeranlassen .nein = .ausgeschlossen ∧
+    erklaerungUeberEchtheitVeranlassen .ja = .besteht ∧ erklaerungUeberEchtheitVeranlassen .nein = .nichtGeregelt ∧
     erklaerungUeberEchtheitVeranlassen .offen = .offen := by
   decide
 
 theorem beweislast_echtheit_beispiele :
-    beweislastEchtheit true = .besteht ∧ beweislastEchtheit false = .nichtGeregelt := by
+    beweislastEchtheitOeffentlicheUrkunde true = .besteht ∧ beweislastEchtheitOeffentlicheUrkunde false = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.ZPO.UrkundenVorlageVerweigerung305
