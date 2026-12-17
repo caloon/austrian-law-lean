@@ -183,26 +183,26 @@ class TestSeiten(unittest.TestCase):
                                         "steht nicht in site/gesetze/*.json (Liste veraltet? `tools/gesetze_gliederung.py abholen`)")
 
     def test_status_in_den_tabellen(self) -> None:
-        """Die Punkte „erfasst“ (grün, grün umrandet, grau mit Zuordnungslücke) sind so viele wie die Zahl „erfasst“ des Gesetzes,
-        alle Zeilen (mit „nicht erfasst“ versteckt) so viele wie im RIS."""
+        """Grüne und grün umrandete Punkte zusammen sind so viele wie „erfasst“ (plus die Zeilen ohne Hash, die außer Kraft oder ohne
+        Normtext sind und trotzdem den umrandeten Punkt tragen), alle Zeilen (mit „nicht erfasst“ ohne Punkt) so viele wie im RIS."""
         for z in self.zahlen["detail"]:
             md = "".join(s["md"] for s in self.seiten_von(z["kurz"]))
-            formal, erfasst = md.count('<td class="st formal"'), md.count('<td class="st erfasst"')
-            unklar = md.count('<td class="st unklar">')   # beide Gründe des grauen Punkts; „ohne Normtext“ zählt nicht zu „erfasst“
-            ohne_text = sum(1 for d in gg.laden(z["kurz"])["eintraege"] if z["stand_map"].get(d["nor"], {}).get("status") == "ohne-text")
-            unklar -= ohne_text
+            ja, nf = md.count('<td class="st ja"'), md.count('<td class="st nf"')
+            unklar = md.count('<td class="st unklar"')
             nein = md.count('<td class="st"><span class="sr">nicht erfasst</span></td>')
-            self.assertEqual(formal + erfasst + unklar, z["erfasst"], z["kurz"])
-            self.assertEqual(formal + erfasst + unklar + ohne_text + nein, z["gesamt"], z["kurz"])
+            ohne_hash = sum(1 for d in gg.laden(z["kurz"])["eintraege"]
+                            if z["stand_map"].get(d["nor"], {}).get("status") == "nf" and not z["stand_map"][d["nor"]].get("hash"))
+            self.assertEqual(ja + nf - ohne_hash, z["erfasst"], z["kurz"])
+            self.assertEqual(ja + nf + unklar + nein, z["gesamt"], z["kurz"])
             self.assertNotIn('<td class="ja">', md)
-            for seite in self.seiten_von(z["kurz"]):   # Legende über jeder Tabelle, alle vier Zustände erklärt
+            for seite in self.seiten_von(z["kurz"]):   # Legende über jeder Tabelle, alle Zustände erklärt
                 self.assertEqual(seite["md"].count('<p class="legende">'), 1, seite["rel_url"])
-                for text in ("formalisiert (", "erfasst, nicht formalisiert (", "unklar (", "kein Punkt: nicht erfasst"):
+                for text in ("erfasst (", "erfasst, nicht formalisiert (", "unklar (", "kein Punkt: nicht erfasst"):
                     self.assertIn(text, seite["md"], seite["rel_url"])
 
     def test_formalisiert_wie_in_den_modulen(self) -> None:
         """Unabhängig aus dem Quelltext: Jeder Paragraph, den ein Modul mit `@key <Gesetzesnummer>/p…` nennt und der erfasst ist, trägt
-        den grünen Punkt; ein erfasster Paragraph ohne irgendein Tag den grauen."""
+        den „formalisiert“-Zustand; ein erfasster Paragraph ohne irgendein Tag ist trotzdem grün (erfasst), nie grau."""
         schluessel = re.compile(r"@key[ \t]+(?:[^\n]*?[ ,\t])?(\d{8})/(p\d+[a-z]*)\b")
         mit_key: set[tuple[str, str]] = set()
         irgendwo: set[tuple[str, str]] = set()
@@ -223,7 +223,7 @@ class TestSeiten(unittest.TestCase):
                     self.assertEqual(norm["status"], "formal", f'{z["kurz"]} {d["nr"]}')
                     gesehen += 1
                 elif (z["gesetzesnummer"], pid) not in irgendwo and not norm.get("ausser_kraft"):
-                    self.assertIn(norm["status"], ("unklar", "formal", "erfasst"), f'{z["kurz"]} {d["nr"]}')
+                    self.assertIn(norm["status"], ("ja", "formal", "nf"), f'{z["kurz"]} {d["nr"]}')
         self.assertGreater(gesehen, 100, "kaum formalisierte Paragraphen gefunden: Muster der Tags prüfen")
 
     def test_status_von(self) -> None:
@@ -232,22 +232,32 @@ class TestSeiten(unittest.TestCase):
         voll = {"hash": "sha256:00", "dateien": ["AustrianLawLean/X.lean"]}
         idx = {("1", "p12", None): [0, 1], ("1", "p13", None): [2, 1], ("1", "p14", "NOR9"): [1, 0]}
         status = lambda eintrag, norm: gs.status_von(eintrag, norm, "1", idx)   # noqa: E731
+        zitiert = {"dateien": ["AustrianLawLean/X.lean"]}
         self.assertEqual(status(d, None), "nein")
         self.assertEqual(status(d, {"dateien": []}), "nein")
-        self.assertEqual(status(d, {"dateien": ["AustrianLawLean/X.lean"]}), "ohne-text")   # kein Hash: Normtext fehlt
-        self.assertEqual(status(d, voll), "erfasst")                                          # nur @nicht-modelliert
+        self.assertEqual(status(d, zitiert), "unklar")                                        # kein Hash, nichts bekannt
+        self.assertEqual(status(d, {**zitiert, "bekannt": ["NOR7"]}), "kuenftig")             # kein Hash, künftige Fassung angekündigt
+        self.assertEqual(status(d, {**zitiert, "ohne_normtext": True}), "nf")                 # kein Hash, aber bewusst ohne Normtext
+        self.assertEqual(status(d, {**zitiert, "ausser_kraft": "2020-01-01"}), "nf")
+        self.assertEqual(status(d, voll), "nf")                                               # alle Stellen @nicht-modelliert
         self.assertEqual(status({"nr": "§ 13", "nor": "NOR2"}, voll), "formal")              # @key schlägt @nicht-modelliert
-        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, voll), "unklar")              # kein Tag: nicht bestimmbar
-        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, {**voll, "ausser_kraft": "2020-01-01"}), "erfasst")
+        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, voll), "ja")                  # kein Tag: erfasst, nicht „unklar“
+        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, {**voll, "ausser_kraft": "2020-01-01"}), "nf")
+        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, {**voll, "ohne_normtext": True}), "nf")
         self.assertEqual(status({"nr": "§ 14", "nor": "NOR9"}, voll), "formal")              # Schlüssel mit Dokumentnummer
-        self.assertEqual(status({"nr": "§ 14", "nor": "NOR8"}, voll), "unklar")              # eine andere Bestimmung gleicher Nummer
-        self.assertEqual(gs.status_von({"nr": "§ 12", "nor": "NOR1"}, voll, "2", idx), "unklar")   # anderes Gesetz
+        self.assertEqual(status({"nr": "§ 14", "nor": "NOR8"}, voll), "ja")                  # eine andere Bestimmung gleicher Nummer
+        self.assertEqual(gs.status_von({"nr": "§ 12", "nor": "NOR1"}, voll, "2", idx), "ja")   # anderes Gesetz: keine Tags
+        # nur_nor: Tags ohne eigene Dokumentnummer zählen nicht
+        self.assertEqual(gs.status_von({"nr": "§ 12", "nor": "NOR1"}, voll, "1", idx, nur_nor=True), "ja")
+        self.assertEqual(gs.status_von({"nr": "§ 14", "nor": "NOR9"}, voll, "1", idx, nur_nor=True), "formal")
 
     def test_status_punkt_hat_textalternative(self) -> None:
-        for status in ("formal", "erfasst", "unklar", "ohne-text"):
+        for status in ("formal", "ja", "nf", "unklar", "kuenftig"):
             html = gs.punkt_html(status)
             self.assertIn(f'<span class="sr">{gs.STATUS_KURZ[status]}</span>', html)         # versteckter Text für Screenreader und Filter
-            self.assertRegex(html, r'^<td class="st (formal|erfasst|unklar)"')                # der Punkt kommt aus der Klasse
+            self.assertRegex(html, r'^<td class="st (ja|nf|unklar)"')                         # der Punkt kommt aus der Klasse
+            self.assertEqual(" title=" in html, bool(gs.STATUS_TITEL[status]), status)        # Tooltip nur, wo er etwas erklärt
+        self.assertIn("künftige Fassung angekündigt", gs.STATUS_TITEL["kuenftig"])
         self.assertEqual(gs.punkt_html("nein"), '<td class="st"><span class="sr">nicht erfasst</span></td>')   # kein Punkt, Text bleibt
 
     def test_nachfolger_nur_aus_sicheren_daten(self) -> None:

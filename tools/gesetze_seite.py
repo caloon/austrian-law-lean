@@ -17,16 +17,18 @@ dazu `gesetze/alle.html` mit der Tabelle aller Gesetze im Modell. Jede andere Se
 
 Status eines Paragraphen (nur so viel, wie sich maschinell sauber feststellen lässt; `status_von`):
 
-* **formalisiert** (grüner Punkt): erfasst, und mindestens ein Modul ordnet ihm mit `@key` eine Definition oder einen
-  Satz zu,
-* **erfasst, nicht formalisiert** (grün umrandeter Punkt): erfasst, ohne `@key`, aber entweder mit `@nicht-modelliert`
-  (nur zitiert, Normgeschichte, bewusst nicht) oder außer Kraft (`ausser_kraft` in `stand/`),
-* **unklar** (grauer Punkt): erfasst, aber kein Modul ordnet die Stellen zu (die Zuordnung ist Opt-in, `tools/stellen.py`),
-  oder von Modulen genannt, aber ohne Hash des Normtexts (`ohne_normtext`),
+* **erfasst** (grüner Punkt): steht in `stand/` mit Hash, und mindestens ein Lean-Modul zitiert ihn (`dateien`), und nicht alle seine
+  Stellen sind `@nicht-modelliert`. Trägt er mindestens ein `@key` (eine Stelle ist einer Definition oder einem Satz zugeordnet), heißt er
+  im Text der Zelle und im `title` **formalisiert**. Die Tags sind freiwillig (`tools/stellen.py`): Ihr Fehlen heißt nicht „unklar“, der
+  Paragraph ist dann erfasst, ohne dass die Seite „formalisiert“ behauptet,
+* **erfasst, nicht formalisiert** (grün umrandeter Punkt): ohne `@key`, aber mit `@nicht-modelliert` (nur zitiert, Normgeschichte, bewusst
+  nicht), außer Kraft (`ausser_kraft`) oder `ohne_normtext` (Titel, Eingang, Vermerk statt Normtext),
+* **unklar** (grauer Punkt): von Modulen genannt, aber ohne Hash des Normtexts in `stand/`; ist dort eine künftige Fassung unter `bekannt`
+  vermerkt, steht das im `title` („künftige Fassung angekündigt“),
 * **nicht erfasst** (kein Punkt): sonst.
 
-**Erfasst** zählt wie bisher: steht in `stand/` mit Hash, und mindestens ein Lean-Modul zitiert ihn (`dateien`); das
-sind die Punkte grün, grün umrandet und grau mit Zuordnungslücke. Was die Daten nicht hergeben, bleibt grau.
+**Erfasst** zählt wie bisher (Hash und Modul): grün, und grün umrandet mit Hash. `ohne_normtext` hat keinen Hash und zählt nicht mit.
+Was die Daten nicht hergeben, bleibt grau.
 """
 from __future__ import annotations
 
@@ -121,13 +123,16 @@ def erfasst_ist(n: dict) -> bool:
     return bool(n.get("hash")) and bool(n.get("dateien"))
 
 
-# Zustände der Punkte in der Spalte „Status“ (`status_von`); Text für `title`, `aria-label` und die Legende
-STATUS_TEXT = {"formal": "formalisiert", "erfasst": "erfasst, nicht formalisiert",
-               "unklar": "unklar (erfasst, Stellen nicht zugeordnet)", "ohne-text": "unklar (ohne Normtext)",
+# Zustände der Punkte in der Spalte „Status“ (`status_von`). `STATUS_KURZ` ist der versteckte Text der Zelle (Screenreader, Suche,
+# Sortieren und Filtern in `web/src/scripts/tabelle.ts`), `STATUS_TITEL` der `title` (nur wo er mehr sagt als der Punkt)
+STATUS_KURZ = {"formal": "formalisiert", "ja": "erfasst", "nf": "erfasst, nicht formalisiert", "unklar": "unklar", "kuenftig": "unklar",
                "nein": "nicht erfasst"}
-# Versteckter Text der Zelle (zugleich der Wert zum Sortieren und Filtern, `web/src/scripts/tabelle.ts`); die grauen Punkte bilden eine Gruppe
-STATUS_KURZ = {"formal": "formalisiert", "erfasst": "erfasst, nicht formalisiert", "unklar": "unklar", "ohne-text": "unklar",
-               "nein": "nicht erfasst"}
+STATUS_TITEL = {"formal": "formalisiert", "ja": "",
+                "nf": "erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert)",
+                "unklar": "unklar: kein Hash des Normtexts gespeichert",
+                "kuenftig": "unklar: künftige Fassung angekündigt, kein Hash der geltenden Fassung", "nein": ""}
+# Klasse des Punkts (Farbe in `site/style.css`)
+STATUS_KLASSE = {"formal": "ja", "ja": "ja", "nf": "nf", "unklar": "unklar", "kuenftig": "unklar", "nein": ""}
 _STELLEN: dict[str, dict[tuple[str, str, str | None], list[int]]] = {}
 
 
@@ -147,19 +152,24 @@ def stellen_index(root: Path = ROOT) -> dict[tuple[str, str, str | None], list[i
     return _STELLEN[k]
 
 
-def status_von(d: dict, norm: dict | None, gnr: str, index: dict[tuple[str, str, str | None], list[int]]) -> str:
-    """Zustand eines Paragraphen (Schlüssel von `STATUS_TEXT`); was die Daten nicht hergeben, bleibt „unklar“."""
+def status_von(d: dict, norm: dict | None, gnr: str, index: dict[tuple[str, str, str | None], list[int]],
+               nur_nor: bool = False) -> str:
+    """Zustand eines Paragraphen (Schlüssel von `STATUS_KURZ`). Mit `nur_nor` zählen nur Schlüssel mit der eigenen Dokumentnummer
+    (Bestimmung, die in der geltenden Fassung kein Dokument hat: die gleiche Nummer ohne `@NOR` meint die heutige Fassung)."""
     if norm is None or not norm.get("dateien"):
         return "nein"
+    ende = norm.get("ausser_kraft") or norm.get("ohne_normtext")
     if not norm.get("hash"):
-        return "ohne-text"   # von Modulen genannt, aber ohne Hash (kein Normtext): ob und wie erfasst, ist offen
+        if ende:
+            return "nf"          # aufgehoben oder ohne Normtext (Vermerk): erfasst, aber nichts zu formalisieren
+        return "kuenftig" if norm.get("bekannt") else "unklar"   # von Modulen genannt, ohne Hash: offen
     basis = saetze.bez_pid(d["nr"])
-    zaehler = [sum(v) for v in zip(*(index.get((gnr, basis, nor), [0, 0]) for nor in (None, d["nor"])))]
+    zaehler = [sum(v) for v in zip(*(index.get((gnr, basis, nor), [0, 0]) for nor in ((d["nor"],) if nur_nor else (None, d["nor"]))))]
     if zaehler[0]:
         return "formal"
-    if zaehler[1] or norm.get("ausser_kraft") or norm.get("ohne_normtext"):
-        return "erfasst"
-    return "unklar"
+    if zaehler[1] or ende:
+        return "nf"
+    return "ja"
 
 
 def zuordnen(eintraege: list[dict], normen: list[dict]) -> tuple[dict[str, dict], list[dict]]:
@@ -335,22 +345,22 @@ def status_der(norm: dict | None) -> str:
 
 
 def punkt_html(status: str) -> str:
-    """Zelle „Status“: den Punkt (grün, grün umrandet, grau) zeichnet `site/style.css` aus der Klasse; als Textalternative dient der
-    versteckte Text (Screenreader, Suche im Text, Sortieren und Filtern; die Legende über der Tabelle erklärt die Zustände, kein
-    `title` je Zeile, das spart Seitengröße). Nicht erfasst: kein Punkt, nur der versteckte Text."""
+    """Zelle „Status“: den Punkt zeichnet `site/style.css` aus der Klasse; als Textalternative dient der versteckte Text (Screenreader,
+    Suche im Text, Sortieren und Filtern), der `title` nennt, wo er mehr sagt, den Grund. Die Legende über der Tabelle erklärt die
+    Zustände. Nicht erfasst: kein Punkt, nur der versteckte Text."""
+    kurz = e(STATUS_KURZ[status])
     if status == "nein":
-        return f'<td class="st"><span class="sr">{STATUS_KURZ[status]}</span></td>'
-    klasse = "unklar" if status == "ohne-text" else status
-    return f'<td class="st {klasse}"><span class="sr">{e(STATUS_KURZ[status])}</span></td>'
-
+        return f'<td class="st"><span class="sr">{kurz}</span></td>'
+    titel = f' title="{e(STATUS_TITEL[status])}"' if STATUS_TITEL[status] else ""
+    return f'<td class="st {STATUS_KLASSE[status]}"{titel}><span class="sr">{kurz}</span></td>'
 
 
 def legende_html() -> str:
     """Legende über den Tabellen der Paragraphen (die Punkte der Legende sind Schmuck, der Text steht daneben)."""
     return ('<p class="legende"><b>Status:</b> '
-            '<span class="punkt formal" aria-hidden="true"></span> formalisiert (mindestens eine Stelle ist einer Definition oder einem Satz zugeordnet) · '
-            '<span class="punkt erfasst" aria-hidden="true"></span> erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert) · '
-            '<span class="punkt unklar" aria-hidden="true"></span> unklar (aus den Daten nicht bestimmbar: Modul ohne Zuordnung der Stellen oder ohne gespeicherten Normtext) · '
+            '<span class="punkt ja" aria-hidden="true"></span> erfasst (im Modell zitiert, Wortlaut geprüft; „formalisiert“ im Tooltip, wenn eine Stelle einer Definition oder einem Satz zugeordnet ist) · '
+            '<span class="punkt nf" aria-hidden="true"></span> erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert) · '
+            '<span class="punkt unklar" aria-hidden="true"></span> unklar (von Modulen genannt, aber kein Hash des Normtexts gespeichert; „künftige Fassung angekündigt“, wo eine vermerkt ist) · '
             'kein Punkt: nicht erfasst.</p>')
 
 
@@ -555,15 +565,8 @@ def hinweis_html(h: dict | None) -> str:
 
 
 def status_ausserhalb(n: dict, gnr: str, index: dict) -> str:
-    """Zustand einer Bestimmung, die in der geltenden Fassung kein Dokument hat (aufgehoben oder ersetzt): nur Schlüssel mit ihrer
-    eigenen Dokumentnummer zählen als Zuordnung, die gleiche Nummer ohne `@NOR` meint die heutige Fassung."""
-    if not n.get("dateien"):
-        return "nein"
-    if not n.get("hash"):
-        return "ohne-text"
-    if index.get((gnr, saetze.pid_fuer(n["art"], str(n["nummer"])), n["dokumentnummer"]), [0, 0])[0]:
-        return "formal"
-    return "erfasst" if n.get("ausser_kraft") or n.get("ohne_normtext") else "unklar"
+    """Zustand einer Bestimmung, die in der geltenden Fassung kein Dokument hat (aufgehoben oder ersetzt), wie `status_von`."""
+    return status_von({"nr": f'{n["art"]} {n["nummer"]}', "nor": n["dokumentnummer"]}, n, gnr, index, nur_nor=True)
 
 
 def ergaenzen(stand_map: dict[str, dict], eintraege: list[dict], gnr: str, index: dict,
@@ -578,7 +581,7 @@ def ergaenzen(stand_map: dict[str, dict], eintraege: list[dict], gnr: str, index
             status = status_von(d, n, gnr, index)
             aus[d["nor"]] = {**n, "status": status, "module": module_daten(n["dateien"], ziele),
                              "anker": d["nor"] in anker,
-                             "hinweis": hinweis_daten(n, None, {}, {}) if status in ("erfasst", "ohne-text") else None}
+                             "hinweis": hinweis_daten(n, None, {}, {}) if status == "nf" else None}
         elif d["nor"] in anker:
             aus[d["nor"]] = {"status": "nein", "module": None, "anker": True, "hinweis": None}
     return aus

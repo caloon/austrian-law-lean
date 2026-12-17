@@ -1,10 +1,13 @@
 ---
 // Zelle „Status“ auf den Seiten der Paragraphen (`punkt_html` in tools/gesetze_seite.py): den Punkt zeichnet style.css aus der Klasse;
-// der versteckte Text ist die Textalternative (Screenreader, Suche, Sortieren und Filtern in web/src/scripts/tabelle.ts); die Legende
-// über der Tabelle erklärt die Zustände. „Nicht erfasst“: kein Punkt, nur der versteckte Text.
-interface Props { status: 'formal' | 'erfasst' | 'unklar' | 'ohne-text' | 'nein' }
+// der versteckte Text ist die Textalternative (Screenreader, Suche, Sortieren und Filtern in web/src/scripts/tabelle.ts), der `title`
+// nennt, wo er mehr sagt als der Punkt, den Grund. „Nicht erfasst“: kein Punkt, nur der versteckte Text.
+interface Props { status: 'formal' | 'ja' | 'nf' | 'unklar' | 'kuenftig' | 'nein' }
 const { status } = Astro.props;
-const kurz = { formal: 'formalisiert', erfasst: 'erfasst, nicht formalisiert', unklar: 'unklar', 'ohne-text': 'unklar', nein: 'nicht erfasst' }[status];
+const kurz = { formal: 'formalisiert', ja: 'erfasst', nf: 'erfasst, nicht formalisiert', unklar: 'unklar', kuenftig: 'unklar', nein: 'nicht erfasst' }[status];
+const titel = { formal: 'formalisiert', ja: '', nf: 'erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert)',
+  unklar: 'unklar: kein Hash des Normtexts gespeichert', kuenftig: 'unklar: künftige Fassung angekündigt, kein Hash der geltenden Fassung', nein: '' }[status];
+const klasse = { formal: 'ja', ja: 'ja', nf: 'nf', unklar: 'unklar', kuenftig: 'unklar', nein: '' }[status];
 ---
 {status === 'nein' ? <td class="st"><span class="sr">{kurz}</span></td>
-  : <td class={`st ${status === 'ohne-text' ? 'unklar' : status}`}><span class="sr">{kurz}</span></td>}
+  : <td class={`st ${klasse}`} title={titel || undefined}><span class="sr">{kurz}</span></td>}

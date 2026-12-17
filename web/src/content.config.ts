@@ -46,8 +46,9 @@ const module = z.object({
   links: z.array(z.object({ name: z.string(), href: z.string() })),
   weitere: z.array(z.object({ bez: z.string(), eintraege: z.array(z.object({ href: z.string(), titel: z.string() })).min(1) })),
 });
-// Zustand eines Paragraphen (tools/gesetze_seite.py, `status_von`): formalisiert, erfasst und nicht formalisiert, unklar (zwei Gründe), nicht erfasst
-const status = z.enum(['formal', 'erfasst', 'unklar', 'ohne-text', 'nein']);
+// Zustand eines Paragraphen (tools/gesetze_seite.py, `status_von`): formalisiert und erfasst (beide grün), erfasst nicht formalisiert (nf),
+// unklar (kein Hash; kuenftig: mit angekündigter künftiger Fassung), nicht erfasst
+const status = z.enum(['formal', 'ja', 'nf', 'unklar', 'kuenftig', 'nein']);
 // Hinweis zu einer aufgehobenen oder überholten Bestimmung: Text aus `stand/` (RIS-Vermerk, Ende der Fassung) und, wo `stand/` es sicher sagt,
 // der Link auf die Zeile des Nachfolgers in der geltenden Fassung
 const hinweis = z.object({ text: z.string().nullable(), ersetzt: z.object({ href: z.string(), bez: z.string() }).nullable() });
