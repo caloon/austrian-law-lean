@@ -1204,6 +1204,8 @@ import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Journalisten
+import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
+import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
@@ -1257,6 +1259,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
+import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Paketsteuer
@@ -1548,6 +1551,8 @@ import AustrianLawLean.JournG.FreieMitarbeiter
 import AustrianLawLean.JournG.Kuendigung
 import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
+import AustrianLawLean.Jugendschutz.Allaussagen
+import AustrianLawLean.Jugendschutz.Ausgehzeiten
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
@@ -1827,6 +1832,7 @@ import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
+import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeStrG.Bauabstand
