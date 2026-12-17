@@ -141,5 +141,93 @@ pruefe(("f", "def f (a b : Nat) : Nat := a / b / 100") in n5, "* → /")
 pruefe(("k", "wertung (c ≥ 3) |>.und .nein") in n5, ".oder → .und")
 pruefe(not any("|≥" in x for _, x in n5), f"`|>` ist kein Vergleich: {n5}")
 
+# Modus „Sätze in einem anderen Modul“ (Gruppen): Importgraph, Module dazwischen, Arbeitsplatz
+import os  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+
+MODULE = {
+    "Probe/A.lean": """namespace PA
+
+def grenze : Nat := 5
+
+def zulaessig (n : Nat) : Bool := n ≤ grenze
+
+def lose (n : Nat) : Bool := n == 7
+
+end PA
+""",
+    "Probe/Z.lean": """import Probe.A
+
+namespace PZ
+
+def naechste : Nat := PA.grenze + 1
+
+theorem naechste_ist : naechste = 6 := by decide
+
+end PZ
+""",
+    "Probe/B.lean": """import Probe.Z
+
+theorem grenze_ok : PA.zulaessig 5 = true := by decide
+
+theorem grenze_aus : PA.zulaessig 6 = false := by decide
+
+theorem frei : PA.zulaessig 0 = true := by decide
+""",
+}
+alt_root = mutiere.ROOT
+with tempfile.TemporaryDirectory() as tmp_:
+    tmp = Path(tmp_)
+    for pfad, text in MODULE.items():
+        (tmp / pfad).parent.mkdir(parents=True, exist_ok=True)
+        (tmp / pfad).write_text(text, encoding="utf-8")
+    mutiere.ROOT = tmp
+    try:
+        pruefe(mutiere.modulname(tmp / "Probe/B.lean") == "Probe.B", "Modulname aus dem Pfad")
+        pruefe(mutiere.importe("Probe.B") == ["Probe.Z"] and mutiere.importe("Probe.Z") == ["Probe.A"], "Importe im Repo")
+        pruefe(mutiere.vorfahren("Probe.B") == {"Probe.Z", "Probe.A"}, "mittelbare Importe")
+        pruefe(mutiere.zwischen("Probe.A", "Probe.B") == ["Probe.Z"], f"Module dazwischen: {mutiere.zwischen('Probe.A', 'Probe.B')}")
+        pruefe(mutiere.zwischen("Probe.Z", "Probe.B") == [] and mutiere.zwischen("Probe.A", "Probe.Z") == [], "keine Module dazwischen")
+
+        mutiere.ROOT = alt_root
+        lean, echter_pfad = mutiere.lean_umgebung()   # `lake env` im Repo (Lean laden: `source ~/scratch/lean/env.sh`)
+        mutiere.ROOT = tmp
+        if not lean:   # ohne Lean im PATH bleibt der Rest aus
+            print("übersprungen: Lauf mit Lean (`lake env` geht nicht)")
+        else:
+            lib = tmp / "lib"
+            std = echter_pfad.split(":")[-1]
+            for m_ in ("Probe.A", "Probe.Z"):
+                o = lib / (m_.replace(".", "/") + ".olean")
+                o.parent.mkdir(parents=True, exist_ok=True)
+                r = subprocess.run([lean, f"--root={tmp}", "-o", str(o), str(mutiere.modul_datei(m_))], cwd=tmp,
+                                   env={**os.environ, "LEAN_PATH": f"{lib}:{std}"}, capture_output=True, text=True)
+                pruefe(r.returncode == 0, f"Probemodul {m_} übersetzt: {r.stdout}{r.stderr}")
+            mutiere.lean_umgebung = lambda: (lean, f"{lib}:{std}")
+            a_ = tmp / "Probe/A.lean"
+            e = mutiere.pruefen_module(a_, [tmp / "Probe/B.lean"], tmp / "mut", 2, None, False)
+            pruefe("fehler" not in e, f"Original übersetzt: {e.get('fehler')}")
+            pruefe(e.get("getoetet", 0) >= 3 and e.get("saetze_ohne_bruch") == ["frei"],
+                   f"Mutanten im Schema brechen Sätze im anderen Modul: {e.get('getoetet')}, ohne Bruch {e.get('saetze_ohne_bruch')}")
+            pruefe(e.get("saetze", {}).get("grenze_ok") and e.get("saetze", {}).get("grenze_aus"), f"grenze_ok/-aus gebrochen: {e.get('saetze')}")
+            pruefe(e.get("defs_ohne_killer") == ["lose"], f"Definition ohne Killer: {e.get('defs_ohne_killer')}")
+            pruefe(len(e.get("ueberlebt", [])) >= 2 and all(u["def"] == "lose" for u in e["ueberlebt"]), "Überlebende nur in `lose`")
+            pruefe(e.get("gueltig", 0) + e.get("ungueltig", 0) == e.get("mutanten"), "Zählung geht auf")
+            pruefe((tmp / "Probe/A.lean").read_text(encoding="utf-8") == MODULE["Probe/A.lean"], "Quelle unverändert")
+            # ein Mutant, der in der mutierten Datei selbst nicht übersetzt, ist ungültig (z. B. `grenze : Nat := 5` → `none`-Mutant)
+            e1 = mutiere.pruefen_module(a_, [tmp / "Probe/B.lean"], tmp / "mut", 1, {"grenze"}, False)
+            pruefe(e1.get("getoetet") == 2 and e1.get("defs_ohne_killer") == [], f"grenze ±1: {e1.get('getoetet')} {e1.get('defs_ohne_killer')}")
+            # Modul dazwischen: ohne --zwischen-neu bleibt Z unverändert, mit wird Z mit übersetzt und `naechste_ist` zählt mit
+            pruefe("naechste_ist" not in e["saetze"], "Zwischenmodul nicht neu: seine Sätze zählen nicht")
+            e2 = mutiere.pruefen_module(a_, [tmp / "Probe/B.lean"], tmp / "mut", 1, {"grenze"}, False, zwischen_neu=True)
+            pruefe(e2.get("saetze", {}).get("naechste_ist") is True, f"Zwischenmodul neu: Satz {e2.get('saetze')}")
+            # Stichprobe
+            e3 = mutiere.pruefen_module(a_, [tmp / "Probe/B.lean"], tmp / "mut", 1, None, True, stichprobe=3)
+            pruefe(e3.get("mutanten") == 3 and e3.get("mutanten_gesamt", 0) > 3, f"Stichprobe: {e3}")
+    finally:
+        mutiere.ROOT = alt_root
+
 print("OK: mutiere" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

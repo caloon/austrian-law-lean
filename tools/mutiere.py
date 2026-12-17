@@ -10,6 +10,20 @@ Aufruf (aus dem Repo-Wurzelverzeichnis, nach `lake build` der importierten Modul
     python3 tools/mutiere.py … --ohne 'fall*'          # Definitionen ausnehmen (Glob); Vorgabe: muster*, beispiel*
     python3 tools/mutiere.py … --alle                  # auch Musterfälle und Beispiele mutieren
 
+**Gruppen (Sätze in einem anderen Modul):** Bei den Gruppen liegen Schema (`Gruppen/X.lean`), Daten (`XDaten.lean`) und Sätze
+(`XPruefung.lean`) in getrennten Modulen; ein Mutant im Schema bricht dort keinen Satz derselben Datei. Mit
+`--saetze-in MODUL.lean` (mehrfach möglich) entstehen die Mutanten wie bisher in den Dateien der Kommandozeile, geprüft werden
+aber die Sätze in den `--saetze-in`-Dateien (und die der mutierten Datei selbst):
+
+    python3 tools/mutiere.py AustrianLawLean/Gruppen/X.lean --saetze-in AustrianLawLean/Gruppen/XPruefung.lean --mut ~/scratch/mut/x
+    python3 tools/mutiere.py … X.lean XDaten.lean --daten-stichprobe 40 --saetze-in …   # Daten: nur eine Stichprobe, nur auf Wunsch
+
+Je Mutant wird nur das mutierte Modul übersetzt (`lean -o`, als `.olean` in einem Arbeitsverzeichnis unter `--mut`, das die
+übrigen `.olean` des Baus per Symlink spiegelt) und danach die Satzdatei gegen diese Kopie. Module dazwischen (z. B. das
+Datenmodul beim Schema) bleiben unverändert; mit `--zwischen-neu` werden sie je Mutant mit übersetzt (langsam). Datenmodule
+(Name endet auf `Daten`) werden nur mit `--daten-stichprobe N` mutiert (N zufällige Mutanten, `--seed`). Zählkriterium und
+Bericht wie oben; „Sätze ohne brechenden Mutanten“ gilt für alle Sätze der Satzdateien und der mutierten Datei.
+
 **Mutationsarten** (nur in Rümpfen von `def`/`abbrev`, ohne Kommentare und Zeichenketten; je Fundstelle ein Mutant):
 `zahl+1`/`zahl-1` (Grenze ±1 bei Zahlen), `vergleich` (`≤`↔`<`, `≥`↔`>`, `==`↔`!=`), `verknuepfung` (`&&`↔`||`,
 `und`↔`oder`, `min`↔`max`, `+`↔`-`), `negation` (`!`/`nicht` weg, `!` vor einen Bool-Parameter), `wertung`
@@ -42,7 +56,10 @@ import argparse
 import fnmatch
 import json
 import os
+import queue
+import random
 import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -50,6 +67,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+BEGRENZT = str(Path(__file__).resolve().parent / "begrenzt.sh")
 
 KOPF = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
                   r"(theorem|lemma|example|def|abbrev|structure|inductive|instance|class|opaque)\b\s*([^\s(:{\[]*)")
@@ -389,9 +407,20 @@ def mutanten(src: str, nur: set[str] | None = None, ohne: list[str] | None = Non
     return eindeutig
 
 
-def lean_lauf(datei: Path) -> tuple[int, list[int], str]:
-    befehl = ["tools/begrenzt.sh", "lake", "env", "lean", "-M", "2048", str(datei)]
-    r = subprocess.run(befehl, cwd=ROOT, capture_output=True, text=True, env={**os.environ})
+def lean_lauf(datei: Path, lean: list[str] | None = None, lean_path: str | None = None,
+              root: Path | None = None, olean: Path | None = None) -> tuple[int, list[int], str]:
+    """Übersetzt eine Datei. Vorgabe: `lake env lean`. Mit `lean` (Befehl) und `lean_path` wird `lean` unmittelbar
+    aufgerufen; `root` und `olean` erzeugen dabei eine `.olean` mit dem Modulnamen relativ zu `root`."""
+    if lean is None:
+        befehl = [BEGRENZT, "lake", "env", "lean", "-M", "2048", str(datei)]
+        umgebung = {**os.environ}
+    else:
+        befehl = [BEGRENZT, *lean, "-M", "2048"]
+        if root is not None and olean is not None:
+            befehl += [f"--root={root}", "-o", str(olean)]
+        befehl.append(str(datei))
+        umgebung = {**os.environ, "LEAN_PATH": lean_path or ""}
+    r = subprocess.run(befehl, cwd=ROOT, capture_output=True, text=True, env=umgebung)
     aus = r.stdout + r.stderr
     name = re.escape(str(datei))
     zeilen = [int(x) for x in re.findall(name + r":(\d+):\d+: error", aus)]
@@ -418,6 +447,28 @@ def auswerten(m: Mutant, fehlerzeilen: list[int], dekl: list[Dekl]) -> None:
     else:
         m.status = "getoetet"
         m.gebrochen = sorted(saetze)
+
+
+def _bericht(ergebnis: dict, ms: list[Mutant], dekl: list[Dekl], saetze: list[str], nur: set[str] | None,
+             ohne: list[str] | None) -> dict:
+    """Zählt aus den ausgewerteten Mutanten die Kennzahlen (gemeinsam für beide Modi)."""
+    gebrochen = {s for m in ms for s in m.gebrochen}
+    defs = [d.name for d in dekl if d.art in ("def", "abbrev") and (not nur or d.name in nur or d.name.split(".")[-1] in nur)
+            and (nur or not ausgenommen(d.name, ohne))]
+    ergebnis["ausgenommen"] = [d.name for d in dekl if d.art in ("def", "abbrev") and not nur and ausgenommen(d.name, ohne)]
+    gueltig_je_def = {d: [m for m in ms if m.dekl == d and m.status != "ungueltig"] for d in defs}
+    ergebnis.update({
+        "gueltig": sum(m.status != "ungueltig" for m in ms),
+        "getoetet": sum(m.status == "getoetet" for m in ms),
+        "ueberlebt": [{"zeile": m.zeile, "def": m.dekl, "art": m.art, "alt": m.alt.strip(), "neu": m.neu.strip()}
+                      for m in ms if m.status == "ueberlebt"],
+        "ungueltig": sum(m.status == "ungueltig" for m in ms),
+        "saetze": {s: s in gebrochen for s in saetze},
+        "saetze_ohne_bruch": [s for s in saetze if s not in gebrochen],
+        "defs_ohne_killer": [d for d, l in gueltig_je_def.items() if l and not any(m.status == "getoetet" for m in l)],
+        "defs_ohne_mutant": [d for d, l in gueltig_je_def.items() if not l],
+    })
+    return ergebnis
 
 
 def pruefen(datei: Path, mut: Path, jobs: int, nur: set[str] | None, nur_zaehlen: bool,
@@ -452,22 +503,196 @@ def pruefen(datei: Path, mut: Path, jobs: int, nur: set[str] | None, nur_zaehlen
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         ms = list(ex.map(lauf, ms))
     saetze = [d.name for d in dekl if d.art in ("theorem", "lemma")]
-    gebrochen = {s for m in ms for s in m.gebrochen}
-    defs = [d.name for d in dekl if d.art in ("def", "abbrev") and (nur or not ausgenommen(d.name, ohne))]
-    ergebnis["ausgenommen"] = [d.name for d in dekl if d.art in ("def", "abbrev") and not nur and ausgenommen(d.name, ohne)]
-    gueltig_je_def = {d: [m for m in ms if m.dekl == d and m.status != "ungueltig"] for d in defs}
-    ergebnis.update({
-        "gueltig": sum(m.status != "ungueltig" for m in ms),
-        "getoetet": sum(m.status == "getoetet" for m in ms),
-        "ueberlebt": [{"zeile": m.zeile, "def": m.dekl, "art": m.art, "alt": m.alt.strip(), "neu": m.neu.strip()}
-                      for m in ms if m.status == "ueberlebt"],
-        "ungueltig": sum(m.status == "ungueltig" for m in ms),
-        "saetze": {s: s in gebrochen for s in saetze},
-        "saetze_ohne_bruch": [s for s in saetze if s not in gebrochen],
-        "defs_ohne_killer": [d for d, l in gueltig_je_def.items() if l and not any(m.status == "getoetet" for m in l)],
-        "defs_ohne_mutant": [d for d, l in gueltig_je_def.items() if not l],
-    })
-    return ergebnis
+    return _bericht(ergebnis, ms, dekl, saetze, nur, ohne)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Modus „Sätze in einem anderen Modul“ (Gruppen: Schema, Daten, Prüfung)
+
+
+def lean_umgebung() -> tuple[str, str]:
+    """(Pfad der `lean`-Datei, LEAN_PATH von `lake env`); leer, wo nicht gefunden."""
+    def lake(*args: str) -> str:
+        try:
+            return subprocess.run(["lake", "env", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        except OSError:   # kein `lake` im PATH
+            return ""
+    return lake("sh", "-c", "command -v lean") or shutil.which("lean") or "", lake("printenv", "LEAN_PATH")
+
+
+def modulname(datei: Path) -> str:
+    return datei.resolve().relative_to(ROOT).with_suffix("").as_posix().replace("/", ".")
+
+
+def modul_datei(modul: str) -> Path:
+    return ROOT / (modul.replace(".", "/") + ".lean")
+
+
+def importe(modul: str) -> list[str]:
+    """Importe eines Moduls des Repos (nur solche, deren Quelle im Repo liegt)."""
+    d = modul_datei(modul)
+    if not d.exists():
+        return []
+    return [i for i in re.findall(r"^import\s+(\S+)", d.read_text(encoding="utf-8"), re.M) if modul_datei(i).exists()]
+
+
+def vorfahren(modul: str, gesehen: set[str] | None = None) -> set[str]:
+    """Alle (mittelbaren) Importe im Repo."""
+    gesehen = set() if gesehen is None else gesehen
+    for i in importe(modul):
+        if i not in gesehen:
+            gesehen.add(i)
+            vorfahren(i, gesehen)
+    return gesehen
+
+
+def zwischen(mutiert: str, satz: str) -> list[str]:
+    """Module strikt zwischen dem mutierten und dem Satzmodul (hängen vom mutierten ab, werden vom Satzmodul gebraucht),
+    in Übersetzungsreihenfolge."""
+    kandidaten = [n for n in vorfahren(satz) if n != mutiert and mutiert in vorfahren(n)]
+    reihe: list[str] = []
+
+    def besuche(n: str) -> None:
+        if n in reihe or n not in kandidaten:
+            return
+        for i in importe(n):
+            besuche(i)
+        reihe.append(n)
+    for n in sorted(kandidaten):
+        besuche(n)
+    return reihe
+
+
+class Arbeitsplatz:
+    """Ein Arbeitsverzeichnis je Thread: `src/` (Quellen mit Modulpfad) und `lib/` (Spiegel der `.olean` des Baus als
+    Symlinks; Lean sucht ein Paket nur im ersten Pfad, der es enthält, also muss der Spiegel vollständig sein)."""
+
+    def __init__(self, wurzel: Path, lean_path: list[str], paket: str):
+        self.src, self.lib = wurzel / "src", wurzel / "lib"
+        shutil.rmtree(wurzel, ignore_errors=True)
+        self.src.mkdir(parents=True)
+        bau = next(Path(p) for p in lean_path if (Path(p) / paket).is_dir())
+        for ordner, _, dateien in os.walk(bau / paket):
+            rel = Path(ordner).relative_to(bau)
+            (self.lib / rel).mkdir(parents=True, exist_ok=True)
+            for f in dateien:
+                if f.endswith(".olean"):
+                    (self.lib / rel / f).symlink_to(Path(ordner).resolve() / f)
+        self.bau = bau
+        self.lean_path = ":".join([str(self.lib)] + lean_path)
+
+    def olean(self, modul: str) -> Path:
+        return self.lib / (modul.replace(".", "/") + ".olean")
+
+    def quelle(self, modul: str) -> Path:
+        return self.src / (modul.replace(".", "/") + ".lean")
+
+    def uebersetze(self, lean: list[str], modul: str, text: str) -> tuple[int, list[int]]:
+        """Übersetzt `text` als Modul `modul` zu einer `.olean` im Spiegel (ersetzt den Symlink)."""
+        q, o = self.quelle(modul), self.olean(modul)
+        q.parent.mkdir(parents=True, exist_ok=True)
+        q.write_text(text, encoding="utf-8")
+        o.unlink(missing_ok=True)
+        rc, fz, _ = lean_lauf(q, lean, self.lean_path, self.src, o)
+        return rc, fz
+
+    def zuruecksetzen(self, modul: str) -> None:
+        o = self.olean(modul)
+        o.unlink(missing_ok=True)
+        orig = self.bau / (modul.replace(".", "/") + ".olean")
+        if orig.exists():
+            o.symlink_to(orig.resolve())
+
+
+def pruefen_module(datei: Path, saetze_in: list[Path], mut: Path, jobs: int, nur: set[str] | None, nur_zaehlen: bool,
+                   ohne: list[str] | None = None, zwischen_neu: bool = False, stichprobe: int | None = None,
+                   seed: int = 0) -> dict:
+    """Mutanten in `datei`, geprüft werden die Sätze in `saetze_in` (und die in `datei` selbst)."""
+    src = datei.read_text(encoding="utf-8")
+    zeilen = src.split("\n")
+    dekl = deklarationen(zeilen)
+    ms = mutanten(src, nur, ohne)
+    ergebnis: dict = {"datei": datei.as_posix(), "saetze_in": [s.as_posix() for s in saetze_in], "mutanten": len(ms)}
+    if stichprobe is not None and len(ms) > stichprobe:
+        ergebnis.update({"stichprobe": stichprobe, "mutanten_gesamt": len(ms)})
+        ms = [ms[i] for i in sorted(random.Random(seed).sample(range(len(ms)), stichprobe))]
+        ergebnis["mutanten"] = len(ms)
+    if nur_zaehlen:
+        ergebnis["arten"] = {a: sum(m.art == a for m in ms) for a in sorted({m.art for m in ms})}
+        return ergebnis
+    modul = modulname(datei)
+    satz_moduln = [modulname(s) for s in saetze_in]
+    satz_dekl = {sm: deklarationen(s.read_text(encoding="utf-8").split("\n")) for sm, s in zip(satz_moduln, saetze_in)}
+    folge = {sm: (zwischen(modul, sm) if zwischen_neu else []) for sm in satz_moduln}
+    ziel = mut / datei.stem
+    ziel.mkdir(parents=True, exist_ok=True)
+    lean, pfad = lean_umgebung()
+    if not lean or not pfad:
+        ergebnis["fehler"] = "lean oder LEAN_PATH nicht gefunden (`lake env` geht nicht)"
+        return ergebnis
+    # Original: Schema und alle Satzdateien müssen unverändert übersetzen
+    for f in [datei, *saetze_in]:
+        rc, _, aus = lean_lauf(f.resolve(), [lean], pfad)
+        if rc != 0:
+            ergebnis["fehler"] = f"Original {f.as_posix()} übersetzt nicht: {aus[:500]}"
+            return ergebnis
+    plaetze: queue.Queue = queue.Queue()
+    for k in range(jobs):
+        plaetze.put(Arbeitsplatz(ziel / f"w{k}", pfad.split(":"), modul.split(".")[0]))
+
+    def lauf(m: Mutant) -> Mutant:
+        platz = plaetze.get()
+        bearbeitet: list[str] = []
+        try:
+            z = zeilen[:]
+            z[m.zeile - 1] = m.neu
+            bearbeitet.append(modul)
+            rc, fehler = platz.uebersetze([lean], modul, "\n".join(z))
+            auswerten(m, fehler, dekl)
+            if m.status != "ueberlebt":
+                return m   # ungültig, oder schon von den Sätzen der Datei selbst getötet (dann fehlt die .olean)
+            gebrochen: set[str] = set()
+            ungueltig = False
+
+            def einlesen(fehler: list[int], d: list[Dekl]) -> None:
+                nonlocal ungueltig
+                t = Mutant(m.nr, m.art, m.zeile, m.dekl, m.alt, m.neu)
+                auswerten(t, fehler, d)
+                ungueltig |= t.status == "ungueltig"
+                gebrochen.update(t.gebrochen)
+            fehlt = False   # eine übersetzte Zwischen-`.olean` fehlt (Fehler in dem Modul): weiter prüfen ist sinnlos
+            for sm, sd in zip(satz_moduln, saetze_in):
+                for n in folge[sm]:   # Module dazwischen gegen den Mutanten neu übersetzen
+                    if n in bearbeitet:
+                        continue
+                    bearbeitet.append(n)
+                    text = modul_datei(n).read_text(encoding="utf-8")
+                    rc, fehler = platz.uebersetze([lean], n, text)
+                    einlesen(fehler, deklarationen(text.split("\n")))
+                    fehlt = fehlt or rc != 0
+                if fehlt:
+                    break
+                _, fehler, _ = lean_lauf(sd.resolve(), [lean], platz.lean_path)
+                einlesen(fehler, satz_dekl[sm])
+            if ungueltig:
+                m.status, m.gebrochen = "ungueltig", []
+            else:
+                m.status, m.gebrochen = ("getoetet" if gebrochen else "ueberlebt"), sorted(gebrochen)
+            return m
+        finally:
+            for n in bearbeitet:
+                platz.zuruecksetzen(n)
+            plaetze.put(platz)
+
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        ms = list(ex.map(lauf, ms))
+    saetze = [d.name for d in dekl if d.art in ("theorem", "lemma")]
+    for sm in satz_moduln:
+        saetze += [d.name for d in satz_dekl[sm] if d.art in ("theorem", "lemma") and d.name not in saetze]
+        for n in folge[sm]:   # Sätze der miterneuerten Zwischenmodule zählen mit
+            saetze += [d.name for d in deklarationen(modul_datei(n).read_text(encoding="utf-8").split("\n"))
+                       if d.art in ("theorem", "lemma") and d.name not in saetze]
+    return _bericht(ergebnis, ms, dekl, saetze, nur, ohne)
 
 
 def main(argv: list[str]) -> int:
@@ -480,6 +705,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--nur-zaehlen", action="store_true")
     ap.add_argument("--ohne", action="append", default=None, metavar="MUSTER",
                     help=f"Definitionen nicht mutieren (Glob, mehrfach; Vorgabe: {' '.join(OHNE_STANDARD)})")
+    ap.add_argument("--saetze-in", dest="saetze_in", action="append", metavar="DATEI",
+                    help="Sätze liegen in diesem Modul (mehrfach): Mutanten in den Dateien, geprüft gegen diese Sätze (Gruppen)")
+    ap.add_argument("--zwischen-neu", action="store_true",
+                    help="mit --saetze-in: Module zwischen mutiertem und Satzmodul je Mutant mit übersetzen (langsam)")
+    ap.add_argument("--daten-stichprobe", type=int, metavar="N",
+                    help="mit --saetze-in: Datenmodule (…Daten.lean) nur mit N zufälligen Mutanten mutieren; ohne die Angabe nie")
+    ap.add_argument("--seed", type=int, default=0, help="Zufallssaat der Stichprobe (Vorgabe 0)")
     ap.add_argument("--alle", action="store_true", help="auch Musterfälle und Beispiele mutieren (keine Vorgabe für --ohne)")
     a = ap.parse_args(argv)
     if not a.nur_zaehlen and not a.mut:
@@ -489,7 +721,16 @@ def main(argv: list[str]) -> int:
     rc = 0
     for f in a.dateien:
         ohne = (a.ohne or []) + ([] if a.alle else OHNE_STANDARD)
-        e = pruefen(Path(f), Path(a.mut or "."), jobs, set(a.defs) if a.defs else None, a.nur_zaehlen, ohne)
+        if a.saetze_in:
+            daten = Path(f).stem.endswith("Daten")
+            if daten and not a.daten_stichprobe:
+                print(f"{f}: Datenmodul nicht mutiert (nur mit --daten-stichprobe N)")
+                continue
+            e = pruefen_module(Path(f), [Path(x) for x in a.saetze_in], Path(a.mut or "."), jobs,
+                               set(a.defs) if a.defs else None, a.nur_zaehlen, ohne, a.zwischen_neu,
+                               a.daten_stichprobe if daten else None, a.seed)
+        else:
+            e = pruefen(Path(f), Path(a.mut or "."), jobs, set(a.defs) if a.defs else None, a.nur_zaehlen, ohne)
         berichte.append(e)
         if "fehler" in e:
             print(f"{f}: {e['fehler']}")
@@ -498,6 +739,8 @@ def main(argv: list[str]) -> int:
         if a.nur_zaehlen:
             print(f"{f}: {e['mutanten']} Mutanten {e['arten']}")
             continue
+        if "stichprobe" in e:
+            print(f"{f}: Stichprobe {e['mutanten']} von {e['mutanten_gesamt']} Mutanten")
         print(f"{f}: {e['mutanten']} Mutanten, {e['gueltig']} gültig, {e['getoetet']} getötet, "
               f"{len(e['ueberlebt'])} überlebt, {e['ungueltig']} ungültig (Fehler in einer Definition)")
         print(f"  Sätze ohne brechenden Mutanten ({len(e['saetze_ohne_bruch'])}/{len(e['saetze'])}): "
@@ -511,6 +754,13 @@ def main(argv: list[str]) -> int:
             print(f"  überlebt {f}:{u['zeile']} [{u['art']}] {u['def']}: {u['alt'][:90]}  →  {u['neu'][:90]}")
         if e["saetze_ohne_bruch"] or e["defs_ohne_killer"] or e["ueberlebt"]:
             rc = max(rc, 1)
+    if a.saetze_in and len([b for b in berichte if "saetze" in b]) > 1:
+        ganz = [b for b in berichte if "saetze" in b]
+        alle = {s for b in ganz for s in b["saetze"]}
+        offen = sorted(s for s in alle if not any(b["saetze"].get(s) for b in ganz))
+        print(f"alle Dateien zusammen: {sum(b['mutanten'] for b in ganz)} Mutanten, {sum(b['getoetet'] for b in ganz)} getötet, "
+              f"{sum(len(b['ueberlebt']) for b in ganz)} überlebt, {sum(b['ungueltig'] for b in ganz)} ungültig; "
+              f"Sätze ohne brechenden Mutanten ({len(offen)}/{len(alle)}): {', '.join(offen) or '–'}")
     if a.json:
         Path(a.json).write_text(json.dumps(berichte, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return rc

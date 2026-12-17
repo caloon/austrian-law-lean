@@ -497,7 +497,13 @@ prüfbar und aussagekräftig** ist:
      `decide +kernel` statt `decide` (sonst Rekursionsgrenze des Elaborators). Ein Mutant mit Fehler in einer Definition ist ungültig,
      einer mit Fehler nur in Sätzen getötet. Bericht: Sätze ohne brechenden Mutanten, Definitionen ohne Killer, Überlebende mit Zeile
      (Ausgang 1, wenn etwas davon nicht leer ist). Jeder Überlebende wird erklärt (gleichwertige Mutation, wirkungsloser Parameter) oder
-     durch einen Satz getötet.
+     durch einen Satz getötet. **Gruppen (Schema, Daten und Sätze in getrennten Modulen):**
+     `python3 tools/mutiere.py AustrianLawLean/Gruppen/X.lean --saetze-in AustrianLawLean/Gruppen/XPruefung.lean --mut ~/scratch/mut/x -j 2`
+     mutiert das Schema und prüft die Sätze im anderen Modul (je Mutant nur das Schema als `.olean` neu, dann die Satzdatei; keine
+     zusammengefügten Kopien). Datenmodule (`…Daten.lean`) werden nur mit `--daten-stichprobe N` mutiert, Module zwischen Schema und
+     Sätzen nur mit `--zwischen-neu` neu übersetzt. Bericht und Ausgang wie sonst; „Sätze ohne brechenden Mutanten“ gilt für alle Sätze
+     beider Module. Ein Lauf kostet je Mutant eine Übersetzung der Satzdatei, bei großen Gruppen also Stunden: `--def`, `--nur-zaehlen`
+     und `-j 2` nutzen.
    **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
    in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
    `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`. Die Eingabe liest `site/build.py` aus der Lean-Datei, die Ausgabe
