@@ -23,6 +23,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40218044",
+      "hash": "sha256:a2768fd5707652f8d317ac5d32ae14a72cdb89274da4c52c91d02462ead0204c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/AbgEO/Forderungen.lean"
       ]

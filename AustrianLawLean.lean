@@ -1453,6 +1453,7 @@ import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Diagramm
+import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
@@ -2589,6 +2590,11 @@ import AustrianLawLean.ZPO.BeweisaufnahmeAkten286
 import AustrianLawLean.ZPO.BeweisaufnahmeAusland290
 import AustrianLawLean.ZPO.BeweisaufnahmeRichter282
 import AustrianLawLean.ZPO.Beweisregeln266
+import AustrianLawLean.ZPO.DiagrammAblauf
+import AustrianLawLean.ZPO.DiagrammVerfahrensgang
+import AustrianLawLean.ZPO.DiagrammVerweise
+import AustrianLawLean.ZPO.DiagrammVerweiseDaten
+import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.ZPO.EuropaeischesMahnverfahren252
 import AustrianLawLean.ZPO.Feiertagsruhe221
 import AustrianLawLean.ZPO.FristenFestsetzung

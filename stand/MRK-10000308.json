@@ -89,6 +89,7 @@
       "art": "§",
       "nummer": "0",
       "dokumentnummer": "NOR40233921",
+      "ohne_normtext": "2026-12-17",
       "dateien": [
         "AustrianLawLean/EMRK/Absolut.lean",
         "AustrianLawLean/EMRK/Diskriminierung.lean",
@@ -109,6 +110,9 @@
       "art": "Art",
       "nummer": "5",
       "dokumentnummer": "NOR12016936",
+      "hash": "sha256:ff3e896223380229863ae640170d14bb3d928a31d3796a59bfdc1d47183f9bfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/EMRK/Freiheit.lean",
         "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
@@ -166,6 +170,9 @@
       "art": "Art",
       "nummer": "6",
       "dokumentnummer": "NOR12016937",
+      "hash": "sha256:36ae079b28f6cfe218bf582307710c363788b5b2d2e039af85fea08740e7a0d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/EMRK/FairesVerfahren.lean"
       ],

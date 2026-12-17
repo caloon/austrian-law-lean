@@ -26,6 +26,7 @@
       "art": "§",
       "nummer": "0",
       "dokumentnummer": "LWI40016625",
+      "ohne_normtext": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],

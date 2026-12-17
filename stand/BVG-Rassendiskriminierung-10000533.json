@@ -10,6 +10,7 @@
       "art": "§",
       "nummer": "0",
       "dokumentnummer": "NOR11000535",
+      "ohne_normtext": "2026-12-17",
       "dateien": [
         "AustrianLawLean/BVG/Gleichheit.lean"
       ],

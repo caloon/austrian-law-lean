@@ -313,7 +313,7 @@ prüfbar und aussagekräftig** ist:
    verify/check_links.sh   # baut die Webseite (verify/bau_webseite.sh: Daten aus site/build.py, Bau mit Astro nach web/dist; braucht Node 24 und pnpm), löst dabei jeden Namen im Text gegen die API auf und prüft jedes Linkziel der gebauten Seiten (Seiten, Anker, Ziele in der API); `verify/check_links.sh web/dist` prüft einen fertigen Bau
    verify/check_seitengroesse.sh   # baut die Webseite ebenso und misst jede Seite in web/dist (3b): Hinweis ab 100 KB, Fehler ab 1 MB; `verify/check_seitengroesse.sh web/dist` misst einen fertigen Bau
    verify/check_astro.sh   # bei Änderungen an der Webseite (braucht Node 24 und pnpm, läuft in lean.yml): Daten aus site/build.py, Bau mit Astro (web/dist, das wird veröffentlicht), Typprüfung und Schema der Daten (astro check), Test der Rechner gegen Lean (konzepte/astro-umstieg.md)
-   tools/dot_export.sh --pruefen   # site/dot/*.dot gegen die Ausgabe von Lean; nach gewollter Änderung: tools/dot_export.sh (SVG braucht Graphviz)
+   tools/dot_export.sh --pruefen   # site/dot/*.dot gegen die Ausgabe von Lean; nach gewollter Änderung: tools/dot_export.sh (SVG braucht Graphviz); die Diagramme der Seite `diagramme/zpo.html` (Knoten als Links, SVG eingebettet über `<!-- SVG:name|Beschreibung -->` in `site/build.py`) kommen aus `ZPO/Diagramm*.lean`, die Daten des Verweisbilds aus `tools/zpo_verweise.py` (`--pruefen` in `verify/check_sources.sh`)
    verify/check_negative.sh   # Negativkontrollen (#915): absichtlich falsche Aussagen unter NegativeControls/ und gefälschte Eingaben für die Prüfungen müssen scheitern; neue überlebende Mutanten aus Reviews als `NegativeControls/NCnn_….lean` mit `-- ERWARTET:`-Zeile ergänzen; etwa neun Minuten, ändert keine Projektdatei. Lokal nur nötig, wenn ein PR Prüfcode ändert (`verify/`, `tools/`, `NegativeControls/`, `site/build.py`, Lake-Dateien, `lean-toolchain`) oder ein Modul, das die Kontrollen (transitiv) importieren; dann im PR das Label `negativkontrollen` setzen, sonst laufen sie in der CI (`lean.yml`) nicht; auf `main` laufen sie jede Nacht (DEVELOPMENT.md)
    verify/check_golden.sh   # Vergleichsrechnungen (#914): Lean-Tabellen (`verify/golden/*.lean`, per `lake env lean --run`) gegen UNABHÄNGIGE Python-Rechnungen (`verify/golden/*_ref.py`, aus dem Gesetzestext, nie aus dem Lean-Code übersetzt): Datum/Fristen/Fristende (`DatumJahre`), Valorisierung PartG (`GeldPartG`), AMPFG-Beiträge (`GeldAMPFG`); exakt gleich, sonst Ausgang 1 (erst die Norm im RIS lesen, dann entscheiden); belegte Lesarten nur in `verify/golden/ausnahmen.tsv` (Schlüssel mit Modulkürzel); etwa 15 Sekunden, ändert keine Projektdatei
    python3 tools/grundrechte_karte.py --pruefen   # Karte „Grundrechte“ (`site/grundrechte.json`) gegen die Dateien: Module, Schablonen, Zitate, Zuordnung jeder Schablone zu ihrem Artikel (#729); Ausgang 1 bei Fehlern
@@ -370,6 +370,14 @@ prüfbar und aussagekräftig** ist:
    * **Stand-Einträge eines Pakets:** `python3 tools/integrieren.py --eintraege AustrianLawLean/<Gesetz>/<Modul>.lean …` legt
      für jede Bestimmung der „Fassung:“-Zeile (`§ 51 (`NOR…`)`, Gesetzesnummer im selben Absatz) den Eintrag an oder ergänzt `dateien`;
      `ris.py stand --hash-nachtragen` trägt danach nur Hashes nach, Einträge legt es nicht an.
+     Führt die Gesamtfassung die Bestimmung ohne Normtext (Gesetzeskopf „§ 0“, „Aufgehoben“), setzt es stattdessen
+     `ohne_normtext` (Datum der Feststellung). Das Feld setzt nur das Werkzeug, nie die Hand; außerhalb von „§ 0“ braucht der
+     Eintrag eine `notiz` mit dem Grund (etwa dem Aufhebungsvermerk). Meldet `--hash-pruefen` für so einen Eintrag GEÄNDERT
+     (jetzt Text oder nicht mehr da): Feld entfernen, `--hash-nachtragen` laufen lassen, dann `python3 verify/hash_gate.py
+     --aktualisieren`. `verify/hash_gate.py` zählt Normen ohne Hash getrennt (Regeln im Docstring dort): Anlagen, künftige
+     (`gilt_ab`, dazu 30 Tage Nachfrist ab Inkrafttreten), außer Kraft getretene und solche mit `ohne_normtext` gar nicht,
+     `bekannt` (neuere Fassung bekannt; geht `ohne_normtext` vor) und alle übrigen (`ohne_grund`, echte Lücken) je gegen einen
+     Bestand in `verify/hash_bestand.json`, der nur sinken darf.
    * **Importe und Modultabelle werden erzeugt (seit 16. 12. 2026):** `AustrianLawLean.lean` (alle Module, alphabetisch)
      und `site/module.md` (Tabelle der Module, alphabetisch, Quelle der Seiten „Inhalt“) schreibt nur
      `python3 tools/module_erzeugen.py`; beide sind eingecheckt, aber nie von Hand zu ändern. Die Zeile eines Moduls steht
@@ -379,7 +387,11 @@ prüfbar und aussagekräftig** ist:
      `-- Modultabelle-Zeile: | [`…`](…) | … | … |`. Module ohne Zeile (Fragen, die meisten Fälle) stehen nicht in der
      Tabelle. Der Fließtext unter der Tabelle steht in `site/module-text.md`. Das Gate prüft mit
      `python3 tools/module_erzeugen.py --pruefen`, dass beide Dateien der erzeugten Fassung entsprechen; ein neues Modul ohne
-     erneutes Erzeugen ist also ein Fehler, wie früher ein fehlender Import. Übergabedateien (`uebergaben/`,
+     erneutes Erzeugen ist also ein Fehler, wie früher ein fehlender Import. **Neues ZPO-Modul mit Modultabelle:** Zusätzlich
+     `python3 tools/zpo_verweise.py` (schreibt `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean`, das Verweisbild der Seite
+     `diagramme/zpo.html`); es braucht die RIS-Gesamtfassung der ZPO im Zwischenspeicher (`python3 tools/verweise.py ZPO` holt sie), sonst
+     scheitert `verify/test_zpo_verweise.py` in `check_sources.sh`. `--pruefen` vergleicht mit dem lokalen Zwischenspeicher: Meldet es
+     VERALTET, weil dort eine neuere Gesamtfassung der ZPO liegt, neu erzeugen; ohne Zwischenspeicher (CI) wird der Vergleich übersprungen. Übergabedateien (`uebergaben/`,
      `--uebergabe-schreiben`) gibt es nicht mehr: Der Stand mergt je Eintrag, die erzeugten Dateien mergt der Treiber
      `merge=erzeugt` (Importe als Menge, Tabellenzeilen je Modul); danach `python3 tools/module_erzeugen.py`.
      **Branches von vor der Umstellung** (Tabelle von Hand, Import von Hand, Übergabedatei): nach `git merge`

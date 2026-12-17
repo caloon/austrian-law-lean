@@ -209,15 +209,30 @@ theorem beispiel_vorzeitig_und_kein_recht :
 
 /-! ### Das Diagramm der Rücktrittsfrist -/
 
+/-- Die Links der Knoten (`Grundlagen/DiagrammLinks.lean`): der Anfang und die Endzustände führen zu den Deklarationen dieses Moduls, alle zusätzlich zu § 3 KSchG im RIS
+    (`NOR40204682`). Die Knoten und Kanten bleiben unverändert (`verlinkt_knoten_id`). -/
+def verlinkt (d : Diagramm.Diagramm) : Diagramm.Diagramm :=
+  { d with knoten := d.knoten.map fun k =>
+      { k with
+        url := Grundlagen.DiagrammLinks.docs `AustrianLawLean.KSchG.RuecktrittAblauf
+          (if k.id == "erfuellt" then ``ausgeuebt else ``ruecktrittsfrist)
+        ris := Grundlagen.DiagrammLinks.risUrl "NOR40204682" } }
+
+/-- **Satz:** Die Links ändern keine Kennung und keine Kante: Die Knoten haben dieselben Kennungen und die Kanten sind dieselben. -/
+theorem verlinkt_knoten_id (d : Diagramm.Diagramm) :
+    (verlinkt d).knoten.map (·.id) = d.knoten.map (·.id) ∧ (verlinkt d).kanten = d.kanten := by
+  refine ⟨?_, rfl⟩
+  simp [verlinkt, List.map_map, Function.comp_def]
+
 /-- Das Diagramm der Rücktrittsfrist: Zustand zum Stichtag, Endzustände „rechtzeitig abgesendet“ und „Frist versäumt“. -/
 def diagramm (a : Datum) (urkunde : Option Datum) (evs : List (Ereignis Handlung)) (s : Datum) : Diagramm.Diagramm :=
-  Pflicht.diagramm (ruecktrittsfrist a urkunde) evs s "rechtzeitig abgesendet" "Frist versäumt"
+  verlinkt (Pflicht.diagramm (ruecktrittsfrist a urkunde) evs s "rechtzeitig abgesendet" "Frist versäumt")
 
 /-- Das Diagramm ohne Urkunde, am Tag nach dem Fristende, wenn nichts abgesendet wurde, mit der Annahme `hinderung := nein` (keine Hemmung): der
     Knoten „verletzt“ ist markiert. -/
 def diagrammBeispiel : Diagramm.Diagramm :=
-  Pflicht.diagramm ({ ruecktrittsfrist vertrag none with hinderung := .nein } : Pflicht Partei Handlung) []
-    ⟨2028, 3, 25⟩ "rechtzeitig abgesendet" "Frist versäumt"
+  verlinkt (Pflicht.diagramm ({ ruecktrittsfrist vertrag none with hinderung := .nein } : Pflicht Partei Handlung) []
+    ⟨2028, 3, 25⟩ "rechtzeitig abgesendet" "Frist versäumt")
 
 /-- **Das Diagramm zeigt den Zustand an Daten:** Im Beispiel ist der Knoten `verletzt` markiert; mit der abgesendeten Erklärung vom 24. März 2028 ist es der Knoten
     `erfuellt`. -/

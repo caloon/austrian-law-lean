@@ -190,8 +190,8 @@ python3 verify/test_kernlogik.py || fail=1
 #    `<Kürzel> Rz <Nr>` in Lean-Dateien gegen das Register und den Ratchet verify/richtlinien_bestand.json.
 python3 verify/richtlinien_gate.py || fail=1
 # 9. Hash des Normtextes (Issue #912, offline): jede Norm in stand.json mit `hash` hat Format `sha256:<64 Hex>`, eine bekannte
-#    `hash_art` (norm-text-v1) und ein `hash_stand`; die Zahl der Normen ohne Hash darf nur sinken (Ratchet
-#    verify/hash_bestand.json). Ob der Hash zum heutigen RIS-Text passt, prüft von Hand `python3 tools/ris.py stand --hash-pruefen`
+#    `hash_art` (norm-text-v1) und ein `hash_stand`; Normen ohne Hash zählen getrennt gegen verify/hash_bestand.json
+#    (Ratchet; Regeln im Docstring von verify/hash_gate.py). Ob der Hash zum heutigen RIS-Text passt, prüft von Hand `python3 tools/ris.py stand --hash-pruefen`
 #    (Netz, nie im Gate).
 python3 verify/hash_gate.py || fail=1
 # 10. Seiten „Gesetze“ (offline, Konzept abdeckung-grosse-gesetze.md): site/gesetze/*.json (Gliederung und Überschriften aus dem RIS,
@@ -243,6 +243,15 @@ if [ -d .ris-cache ] || [ -d "$(git rev-parse --path-format=absolute --git-commo
   fi
 else
   echo "gruppen_formal --pruefen übersprungen (kein Zwischenspeicher)"
+fi
+# 18. Diagramm „Verweise“ der Seite Zivilprozess (tools/zpo_verweise.py): `AustrianLawLean/ZPO/DiagrammVerweiseDaten.lean` stimmt mit dem überein, was der Erzeuger
+#     aus den Modultabellen der ZPO-Module und den Textverweisen der ZPO (Zwischenspeicher) erzeugt. Ohne Zwischenspeicher (Ausgang 2) nur die Offline-Tests.
+python3 verify/test_zpo_verweise.py || fail=1
+rc=0; python3 tools/zpo_verweise.py --pruefen > /dev/null 2>&1 || rc=$?  # set -e: Exit-Code abfangen, nicht abbrechen
+if [ "$rc" = 2 ]; then
+  echo "zpo_verweise --pruefen übersprungen (kein Zwischenspeicher mit der Gesamtfassung der ZPO)"
+elif [ "$rc" != 0 ]; then
+  python3 tools/zpo_verweise.py --pruefen || true; fail=1
 fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

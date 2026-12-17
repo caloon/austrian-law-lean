@@ -142,6 +142,39 @@ h3 { margin: 2rem 0 .4rem; font-size: 1.15rem; font-weight: 650; }
 li { margin: .25rem 0; }
 img { max-width: 100%; height: auto; display: block; }
 main img[src$=".svg"] { margin: 1rem auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: .6rem; }
+/* Eingebettete Diagramme (site/build.py `svg_inline`): Die Füllfarben der Graphviz-Knoten sind helle Töne mit schwarzer Schrift. Im Dunkelmodus kehrt der Filter
+   Hell und Dunkel des ganzen Bildes um (`invert`) und dreht die Farbtöne zurück (`hue-rotate`): Die Flächen werden dunkel, die Schrift hell, Grün bleibt grün und Rot rot.
+   Die Farben der Legende (`.farbe`) sind dieselben Töne wie `Knotenart.farbe` in `AustrianLawLean/Grundlagen/Diagramm.lean`. */
+:root {
+  --dot-flaeche: light-dark(#ffffff, #141414);
+  --dot-text: light-dark(#000000, #ebebeb);
+  /* Hervorhebung innerhalb des SVG: in beiden Modi derselbe Wert, weil der Filter im Dunkelmodus ihn mit dem Rest umkehrt (hell: #2b3a8c, dunkel erscheint er als #a9b5fa) */
+  --dot-akzent: light-dark(#2b3a8c, #2b3a8c);
+  --farbe-rand: light-dark(#000000, #ebebeb);
+  /* so erscheinen die Knotenfarben im Bild (hell: Knotenart.farbe, dunkel: nach dem Filter) */
+  --farbe-besteht: light-dark(#c7e9c0, #1b3816);
+  --farbe-ausgeschlossen: light-dark(#f4b6b6, #703c3c);
+  --farbe-offen: light-dark(#ffe9a8, #392700);
+  --farbe-ungeregelt: light-dark(#d0d0d0, #3c3c3c);
+  --farbe-start: light-dark(#dbe9f7, #1e2a36);
+}
+.dot-bild { margin: 1rem auto; padding: .6rem; background: var(--dot-flaeche); color: var(--dot-text); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+.dot-bild svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.dot-bild svg.breit { max-width: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .dot-bild svg { filter: invert(.92) hue-rotate(180deg); } }
+:root[data-theme=dark] .dot-bild svg { filter: invert(.92) hue-rotate(180deg); }
+.dot-bild a { cursor: pointer; }
+.dot-bild a:is(:hover, :focus-visible) :is(path, polygon, ellipse) { stroke: var(--dot-akzent); stroke-width: 2.4; }
+.dot-bild a:is(:hover, :focus-visible) text { fill: var(--dot-akzent); text-decoration: underline; }
+.dot-bild a:focus-visible { outline: 2px solid var(--dot-akzent); outline-offset: 2px; }
+details.verweise { margin: .5rem 0 1.5rem; }
+details.verweise summary { cursor: pointer; color: var(--accent); font-family: var(--sans); }
+details.verweise table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+details.verweise :is(th, td) { text-align: left; padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+details.verweise ul { font-size: .92rem; }
+.farbe { display: inline-block; width: .9em; height: .9em; border: 1px solid var(--farbe-rand); border-radius: 2px; vertical-align: -.1em; }
+.farbe.besteht { background: var(--farbe-besteht); } .farbe.ausgeschlossen { background: var(--farbe-ausgeschlossen); } .farbe.offen { background: var(--farbe-offen); }
+.farbe.ungeregelt { background: var(--farbe-ungeregelt); } .farbe.start { background: var(--farbe-start); }
 .absender { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0 1.8rem; font: 1.05rem/1.35 var(--sans); color: var(--muted); }
 .absender b { color: var(--fg); font-size: 1.3rem; }
 .absender .zeichen { width: 3.9rem; height: 3.3rem; }

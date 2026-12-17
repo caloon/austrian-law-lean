@@ -3,11 +3,15 @@ import AustrianLawLean.ABGB.Verzug
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.EMRK.EingriffAblauf
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
+import AustrianLawLean.ZPO.DiagrammAblauf
+import AustrianLawLean.ZPO.DiagrammVerfahrensgang
+import AustrianLawLean.ZPO.DiagrammVerweise
+import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
 
-Aufruf (aus dem Wurzelverzeichnis des Projekts, nach `lake build` der fünf Module):
+Aufruf (aus dem Wurzelverzeichnis des Projekts, nach `lake build` der Module):
 
     tools/begrenzt.sh lake env lean --run tools/DotExport.lean [Verzeichnis]
 
@@ -27,7 +31,13 @@ def beispiele : List (String × Diagramm) :=
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
     ("stufenbau-konflikt", Grundlagen.StufenbauDiagramm.konfliktBeispiel),
-    ("stufenbau-fehlerkalkuel", Grundlagen.StufenbauDiagramm.fehlerkalkuelBeispiel) ]
+    ("stufenbau-fehlerkalkuel", Grundlagen.StufenbauDiagramm.fehlerkalkuelBeispiel),
+    ("zpo-ablauf", ZPO.DiagrammAblauf.ablaufDiagramm),
+    ("zpo-mahnverfahren", ZPO.DiagrammVerfahrensgang.mahnDiagramm),
+    ("zpo-berufung", ZPO.DiagrammVerfahrensgang.berufungDiagramm),
+    ("zpo-revision", ZPO.DiagrammVerfahrensgang.revisionDiagramm),
+    ("zpo-wiedereinsetzung", ZPO.DiagrammWiedereinsetzung.wiedereinsetzungDiagramm),
+    ("zpo-verweise", ZPO.DiagrammVerweise.verweisDiagramm) ]
 
 def main (args : List String) : IO Unit := do
   let verz := args.headD "site/dot"

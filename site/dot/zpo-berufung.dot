@@ -1,0 +1,19 @@
+digraph "Zulässige Berufungsgründe (§ 501 ZPO)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zulässige Berufungsgründe (§ 501 ZPO)"; labelloc=t; fontname="Helvetica";
+  "urteil" [label="Urteil erster Instanz\nzugestellt (§ 464 Abs 2)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.berufungsfristBeginn", tooltip="Urteil erster Instanz zugestellt (§ 464 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039811/NOR12039811.html", fillcolor="#dbe9f7"];
+  "grund" [label="Berufungsgrund?\n(§ 501 Abs 1)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.Berufungsgrund", tooltip="Berufungsgrund? (§ 501 Abs 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106070/NOR40106070.html", fillcolor="#f2f2f2"];
+  "bAusnahme" [label="Streitigkeit nach § 502 Abs 4 und 5?\n(§ 501 Abs 2)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.berufungsgrundZulaessig", tooltip="Streitigkeit nach § 502 Abs 4 und 5? (§ 501 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106070/NOR40106070.html", fillcolor="#f2f2f2"];
+  "bGrenze" [label="Streitgegenstand über der Grenze?\n2 700 € (Entscheidung bis 31. 12. 2026),\nsonst 3 500 € (§ 636 Abs 7)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.grenzeBagatelle", tooltip="Streitgegenstand über der Grenze? 2 700 € (Entscheidung bis 31. 12. 2026), sonst 3 500 € (§ 636 Abs 7)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279836/NOR40279836.html", fillcolor="#f2f2f2"];
+  "bZulaessig" [label="Berufungsgrund zulässig", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.berufungsgrundZulaessig", tooltip="Berufungsgrund zulässig", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106070/NOR40106070.html", fillcolor="#c7e9c0", peripheries=2];
+  "bUnzulaessig" [label="Berufungsgrund nicht zulässig\n(nur Nichtigkeit und rechtliche Beurteilung)", URL="docs/AustrianLawLean/ZPO/Verfahrensgang.html#AustrianLawLean.ZPO.Verfahrensgang.bagatelle_nur_nichtigkeit_und_recht", tooltip="Berufungsgrund nicht zulässig (nur Nichtigkeit und rechtliche Beurteilung)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106070/NOR40106070.html", fillcolor="#f4b6b6", peripheries=2];
+  "urteil" -> "grund" [label="Berufung binnen 28 Tagen\n(§ 464 Abs 1)", style=dashed];
+  "grund" -> "bZulaessig" [label="Nichtigkeit oder unrichtige\nrechtliche Beurteilung"];
+  "grund" -> "bAusnahme" [label="übrige Gründe\n(etwa Tatsachenrüge)"];
+  "bAusnahme" -> "bZulaessig" [label="ja"];
+  "bAusnahme" -> "bGrenze" [label="nein"];
+  "bGrenze" -> "bZulaessig" [label="ja"];
+  "bGrenze" -> "bUnzulaessig" [label="nein"];
+}
