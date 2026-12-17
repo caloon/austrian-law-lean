@@ -471,15 +471,15 @@ def ohneDoppelte {α : Type} [BEq α] (zahl : α → Nat) (l : List α) : Bool :
 def datumNr (d : Datum) : Nat := d.jahr * 10000 + d.monat * 100 + d.tag
 
 /-- Der Tag der Wirksamkeit als Zahl: `none` ist 0, sonst das Datum. -/
-def tagNr : Option Datum → Nat
+def notarTagNr : Option Datum → Nat
   | none => 0
   | some d => datumNr d + 1
 
 /-- Die Zahl zum Schlüssel einer Maßnahme (`schluessel`). -/
-def schluesselNr (k : Option Datum × Art × Option String × Option String × Option String) : Nat := tagNr k.1
+def schluesselNr (k : Option Datum × Art × Option String × Option String × Option String) : Nat := notarTagNr k.1
 
 /-- Die Zahl zum genauen Schlüssel einer Maßnahme (`schluesselGenau`). -/
-def schluesselGenauNr (k : (Option Datum × Option Nat × Option Nat) × Art × Option String × Option String × Option String) : Nat := tagNr k.1.1
+def schluesselGenauNr (k : (Option Datum × Option Nat × Option Nat) × Art × Option String × Option String × Option String) : Nat := notarTagNr k.1.1
 
 /-- Die Zahl zum Schlüssel einer Verordnung (`verordnungSchluessel`, `norSchluessel`): das Inkrafttreten. -/
 def verordnungNr (k : Datum × String) : Nat := datumNr k.1
