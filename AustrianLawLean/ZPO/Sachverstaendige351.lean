@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.ZeugenAusbleiben333
 /-!
 # Beweis durch Sachverständige: Bestellung, Aufnahme durch den Richter, Folgepflicht und Säumnis (§§ 351 bis 354 ZPO)
 
-Das Modul erfasst die Bestellung der Sachverständigen nach Einvernehmung der Parteien mit dem Vorrang öffentlich bestellter Sachverständiger und die Ersetzung (§ 351), die Aufnahme des Beweises durch einen beauftragten oder ersuchten Richter samt Überlassung der Auswahl und Bekanntgabe der Namen (§ 352), die Pflicht, der Bestellung Folge zu leisten, und die Enthebung (§ 353) sowie Kostenersatz, Ordnungs- und Mutwillensstrafe, anderen Sachverständigen und Schadenshaftung bei Weigerung, Säumnis und Ausbleiben (§ 354). Wo der Text einen unbestimmten Begriff nennt (nothwendig, besondere Umstände, genügender Grund, mutwillig), steht eine **Wertung** mit offenem Ausgang; wo er schweigt, antwortet das Modell `nichtGeregelt`. Pflicht erfüllt heißt `besteht`, verfehlt `ausgeschlossen`; „kann“ ist eine Befugnis. Die Mindestfrist für das Gutachten (OGH RS0111566) rechnet in Tagen (vier Wochen = 28 Tage), ohne Kalender; die Frist setzt das Gericht.
+Das Modul erfasst die Bestellung der Sachverständigen nach Einvernehmung der Parteien mit dem Vorrang öffentlich bestellter Sachverständiger und die Ersetzung (§ 351), die Aufnahme des Beweises durch einen beauftragten oder ersuchten Richter samt Überlassung der Auswahl und Bekanntgabe der Namen (§ 352), die Pflicht, der Bestellung Folge zu leisten, und die Enthebung (§ 353) sowie Kostenersatz, Ordnungs- und Mutwillensstrafe, anderen Sachverständigen und Schadenshaftung bei Weigerung, Säumnis und Ausbleiben (§ 354). Wo der Text einen unbestimmten Begriff nennt (nothwendig, besondere Umstände, genügender Grund, mutwillig), steht eine **Wertung** mit offenem Ausgang; wo er schweigt, antwortet das Modell `nichtGeregelt`. Pflicht erfüllt heißt `besteht`, verfehlt `ausgeschlossen`; „kann … wenn“ ist eine Befugnis (Lesart in den Annahmen). Die Mindestfrist für das Gutachten (OGH RS0111566) rechnet in Tagen (vier Wochen = 28 Tage), ohne Kalender; die Frist setzt das Gericht.
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 351 (`NOR12020487`), § 352 (`NOR12020488`), § 353 (`NOR12020489`), § 354 (`NOR40243665`).
 
@@ -35,7 +35,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (41 T
 * § 351, OGH **RS0040607** (`ECLI:AT:OGH0002:1970:RS0040607`, 6Ob139/70; 4Ob523/71; 5Ob194/72; 5Ob162/73 (5Ob163/73); 5Ob674/76; 2Ob565/76; 5Ob574/77 (5Ob575/77); 7Ob737/80; 2Ob539/81; 2Ob159/81; 2Ob16/82 (2Ob17/82; 2Ob18/82); 5Ob577/82; 4Ob80/83; 4Ob561/87; 4Ob52/88 (4Ob55/88); 6Ob547/89 (6Ob548/89); 5Ob1006/92; 8Ob543/92 (8Ob1530/92); 2Ob511/92; 2Ob544/92; 2Ob550/92; 1Ob258/97s; 4Ob309/97p; 6Ob113/98f; 2Ob209/99w; 1Ob113/00z; 6Ob277/00d; 1Ob211/01p; 2Ob17/02t; 1Ob98/02x; 9Ob217/02f; 1Ob275/02a; 4Ob171/03f; 3Ob272/03a; 1Ob10/04h; 10Ob69/04a; 7Ob21/05x; 7Ob64/05w; 6Ob76/06d; 2Ob8/06z; 8Ob109/08z; 6Ob35/13k; 2Ob42/16i; 2Ob64/16z; 8Ob20/22g; 9ObA33/23b; 10ObS36/26f; 2026-05-19): »Die Auswahl eines Sachverständigen liegt im Ermessen des Gerichts; in der Bestellung einer Person zum Sachverständigen drückt sich die Meinung des Gerichts aus, dass diese Person die erforderliche Sachkenntnis besitze. Diese Überzeugung des Gerichts ist überprüfbar und es kann der Beschluss, mit dem die Person des Sachverständigen bestimmt wird, angefochten werden.« Einordnung: Die Auswahl des Sachverständigen liegt im Ermessen des Gerichts; die Überzeugung des Gerichts von der Sachkenntnis ist überprüfbar, und der Beschluss, mit dem die Person bestimmt wird, kann angefochten werden; steht in Spannung zu RS0040578 (siehe Spannungen); modelliert in `anfechtungDerAuswahl`.
 * § 351, OGH **RS0040566** (`ECLI:AT:OGH0002:1983:RS0040566`, 7Ob682/83; 2Ob8/06z; 10ObS36/26f; 2026-05-19): »Das Gericht ist bei der Auswahl des Sachverständigen an keinen Vorschlag der Parteien gebunden.« Einordnung: Das Gericht ist bei der Auswahl des Sachverständigen an keinen Vorschlag der Parteien gebunden; modelliert in `bindungAnParteivorschlag`.
 * § 351, OGH **RS0040586** (`ECLI:AT:OGH0002:1975:RS0040586`, 8Ob160/75; 1Ob706/79; 4Ob529/80; 8Ob152/82; 7Ob682/83; 2Ob57/85; 1Ob7/87; 3Ob518/88; 10ObS135/88; 10ObS22/91; 10ObS315/91; 10ObS317/91; 10ObS86/92; 10ObS83/93; 10ObS98/93; 3Ob130/97g; 10ObS348/00z; 10ObS352/00p; 10ObS280/02b; 5Ob206/10w; 16Ok8/10; 3Ob230/11m; 4Ob56/14k; 10Ob15/14z; 3Ob68/14t; 7Ob126/14a; 3Ob184/17f; 4Ob188/20f; 10ObS57/22p; 10ObS16/23k; 10ObS5/23t; 10ObS42/23h; 4Ob146/25m; 1Ob176/25a; 2026-01-27): »Die Beurteilung der Frage, ob zur Kontrolle einer Sachverhaltsfeststellung auf Grund eines Sachverständigenbeweises ein Kontrollbeweis erforderlich ist, gehört zur irrevisiblen Beweiswürdigung (vgl EvBl 1962/133; EFSlg 8966).« Einordnung: Die Frage, ob zur Kontrolle einer Feststellung aufgrund eines Sachverständigenbeweises ein Kontrollbeweis erforderlich ist, gehört zur irrevisiblen Beweiswürdigung; Beweiswürdigung und Revisionsrecht, nicht modelliert.
-* § 351, OGH **RG0000204** (`ECLI:AT:OLG0639:2023:RG0000204`, 6R4/23i; 2023-01-25): »Unzulässigkeit eines Rekurses des Sachverständigen gegen seine Enthebung.« Einordnung: Unzulässigkeit eines Rekurses des Sachverständigen gegen seine Enthebung; modelliert in `enthebungsbeschlussAnfechtbar` (der allgemeinere Rechtssatz RS0040311 deckt auch den Sachverständigen).
+* § 351, OLG Graz **RG0000204** (`ECLI:AT:OLG0639:2023:RG0000204`, 6R4/23i; 2023-01-25): »Unzulässigkeit eines Rekurses des Sachverständigen gegen seine Enthebung.« Einordnung: Unzulässigkeit eines Rekurses des Sachverständigen gegen seine Enthebung; modelliert in `enthebungsbeschlussAnfechtbar` (der allgemeinere Rechtssatz RS0040311 deckt auch den Sachverständigen).
 * § 351, OGH **RS0040592** (`ECLI:AT:OGH0002:1968:RS0040592`, 2Ob94/68; 8Ob244/70 (8Ob245/70); 1Ob208/71; 1Ob100/73; 7Ob144/73; 4Ob577/74; 3Ob224/74; 2Ob15/75; 8Ob164/75; 7Ob55/76; 7Ob577/77; 8Ob201/77 (8Ob202/77); 2Ob109/78; 4Ob80/80; 6Ob721/81; 1Ob720/81; 5Ob578/82; 5Ob598/82 (5Ob599/82); 4Ob38/82; 7Ob506/83; 8Ob67/86; 3Ob657/86 (3Ob658/86); 9ObS21/87; 2Ob528/87; 10ObS266/89; 1Ob140/99s; 16Ok9/01; 10ObS19/02w; 7Ob316/01y; 7Ob53/02y; 6Ob172/02s; 8Ob110/02p; 6Ob119/03y; 8Ob152/03s; 6Ob49/04f; 9Ob3/05i; 10ObS151/13y; 6Ob193/16z; 9Ob90/18b; 6Ob55/19k; 9Ob47/19f; 2019-09-23): »Das Gericht ist nicht verpflichtet, allfällige Widersprüche zwischen einem Privatgutachten, auch wenn dieser Gutachter generell gerichtlich beeidet ist, und dem Gutachten eines vom Gericht zur Erstattung eines Gutachtens in einer bestimmten Rechtssache herangezogenen Sachverständigen aufzuklären. Es kann sich vielmehr ohne weitere Erhebungen dem ihm als verlässlich erscheinenden Gutachten anschließen.« Einordnung: Das Gericht ist nicht verpflichtet, Widersprüche zwischen einem Privatgutachten und dem Gutachten des gerichtlich bestellten Sachverständigen aufzuklären; modelliert in `aufklaerungspflichtBeiPrivatgutachten`.
 * § 351, OGH **RS0040641** (`ECLI:AT:OGH0002:1972:RS0040641`, 9Os41/72; 14Os129/05k; 17Os11/17x; 2017-09-25): »Die Tätigkeit eines ad hoc vom Gericht oder einer Verwaltungsbehörde herangezogenen Sachverständigen, der weder als Organ der Gerichtsbarkeit oder Verwaltung noch als Amtsperson, sondern nur als Beweismittel in Erscheinung tritt, fällt nicht unter § 101 StG.« Einordnung: Die Tätigkeit eines ad hoc vom Gericht oder einer Verwaltungsbehörde herangezogenen Sachverständigen fällt nicht unter § 101 StG; Strafrecht (Amtsträger), nicht modelliert.
 * § 351, OGH **RS0040311** (`ECLI:AT:OGH0002:1962:RS0040311`, 1Ob187/62; 2Ob302/65; 2Ob325/65; 8Ob54/70; 4Ob523/71; 5Ob83/71; 5Ob82/71; Okt18/74 (Okt19/74); 6Ob697/87; 6Ob547/89 (6Ob548/89); 5Ob617/89; 7Ob619/92; 1Ob211/01p; 2Ob268/01b; 1Ob98/02x; 6Ob283/03s; 10Ob69/04a; 2Ob42/16i; 2016-03-17): »Der Beschluß, mit dem ein Sachverständiger enthoben wird, ist unanfechtbar.« Einordnung: Der Beschluss, mit dem ein Sachverständiger enthoben wird, ist unanfechtbar; modelliert in `enthebungsbeschlussAnfechtbar`.
@@ -44,7 +44,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (41 T
 * § 351, OGH **RS0040570** (`ECLI:AT:OGH0002:1986:RS0040570`, 8Ob67/86; 8Ob110/02p; 16Ok8/10; 10ObS77/14t; 2014-07-15): »Zur Ausschöpfung aller angebotenen Beweismittel zählt auch ein Privatgutachten, die erschöpfende Einvernahme des Privatgutachters als sachverständiger Zeuge und die daraufhin allenfalls erforderliche ergänzende Einvernahme des gerichtlich bestellten Sachverständigen.« Einordnung: Zur Ausschöpfung aller angebotenen Beweismittel zählt auch ein Privatgutachten, die erschöpfende Einvernahme des Privatgutachters als sachverständiger Zeuge und die darauf allenfalls erforderliche ergänzende Einvernahme des gerichtlich bestellten Sachverständigen; der Privatgutachter ist dann Zeuge (`ZeugenRechtsmittel345.rolleDesSachkundigen`); die Beweisausschöpfung selbst ist nicht modelliert.
 * § 352, OGH **RS0040649** (`ECLI:AT:OGH0002:1990:RS0040649`, 8Nd512/90; 7Nd3/94; 9Nd501/02; 6Ob9/05z; 2005-02-17): »Das ersuchte Gericht ist zur Aufnahme eines Sachverständigenbeweises im Rechtshilfeweg zuständig, wenn der Sachverständige in seinem Sprengel tätig werden soll. Besteht aber keinerlei Nahebeziehung des ersuchten Gerichtes zu der begehrten Rechtshilfehandlung, etwa weil im Sprengel des ersuchten Gerichtes kein Sachverständiger in der Sachverständigenliste eingetragen ist, kann die Zuständigkeit dieses Gerichtes auch nicht mit dem Argument der Zweckmäßigkeit begründet werden. Das ersuchte Gericht ist dann unzuständig.« Einordnung: Das ersuchte Gericht ist zur Aufnahme eines Sachverständigenbeweises im Rechtshilfeweg zuständig, wenn der Sachverständige in seinem Sprengel tätig werden soll; besteht keine Nahebeziehung (etwa weil im Sprengel kein Sachverständiger in der Liste steht), kann die Zuständigkeit auch nicht mit Zweckmäßigkeit begründet werden; modelliert in `ersuchtesGerichtZustaendig`.
 * § 354, OGH **RS0111566** (`ECLI:AT:OGH0002:1999:RS0111566`, 1Ob349/98z; 1Ob222/13y; 2014-02-27): »Diese Frist für die Abfassung einer Entscheidung, der gewöhnlich ein mehr oder weniger umfangreiches Beweisverfahren vorausgegangen ist, kann auf den im Durchschnitt einzuräumenden Zeitbedarf für die schriftliche Abfassung und Abgabe eines Gutachtens nach Beendigung der Befundaufnahme übertragen werden, weil die Anforderungen an die Abfassung eines Urteils unter Erörterung der Beweisergebnisse jenen der Gutachtenserstattung unter Verarbeitung des erhobenen Befunds vergleichbar sind. Dem Sachverständigen ist nach dem Untersuchungstermin zumindest ein Zeitraum von vier Wochen für die Erarbeitung, Abfassung, Korrektur und Abgabe von Befund und Gutachten zuzugestehen, soweit nicht aus besonderen Gründen eine kürzere Frist möglich oder geboten ist.« Einordnung: Dem Sachverständigen ist nach dem Untersuchungstermin zumindest ein Zeitraum von vier Wochen für Erarbeitung, Abfassung, Korrektur und Abgabe von Befund und Gutachten zuzugestehen, soweit nicht aus besonderen Gründen eine kürzere Frist möglich oder geboten ist; modelliert in `gutachtensfristAngemessen`.
-* § 354, OGH **RG0000035** (`ECLI:AT:OLG0639:2004:RG0000035`, 2R208/03f; 2004-01-08): »Verhängung einer Ordnungsstrafe für säumigen Sachverständigen bei nicht genügender Entschuldigung.« Einordnung: Verhängung einer Ordnungsstrafe für den säumigen Sachverständigen bei nicht genügender Entschuldigung; modelliert in `ordnungsstrafeSachverstaendiger` (Fall `fristversaeumnis`).
+* § 354, OLG Graz **RG0000035** (`ECLI:AT:OLG0639:2004:RG0000035`, 2R208/03f; 2004-01-08): »Verhängung einer Ordnungsstrafe für säumigen Sachverständigen bei nicht genügender Entschuldigung.« Einordnung: Verhängung einer Ordnungsstrafe für den säumigen Sachverständigen bei nicht genügender Entschuldigung; modelliert in `ordnungsstrafeSachverstaendiger` (Fall `fristversaeumnis`).
 * § 354, OGH **RS0111565** (`ECLI:AT:OGH0002:1999:RS0111565`, 1Ob349/98z; 1999-01-19): »Auf den Beweis durch Sachverständige im Verfahren außer Streitsachen ist unter anderem auch § 354 ZPO sinngemäß anzuwenden.« Einordnung: Auf den Beweis durch Sachverständige im Verfahren außer Streitsachen ist unter anderem § 354 sinngemäß anzuwenden; Außerstreitrecht (AußStrG), nicht modelliert.
 * § 354, OGH **RS0040549** (`ECLI:AT:OGH0002:1955:RS0040549`, 3Ob524/55; 1955-11-02): »Unanfechtbarkeit eines Beschlusses, wodurch den Parteien der Auftrag erteilt wurde, Buchhaltungsunterlagen (Urkunden, Korrespondenz etc) einem Sachverständigen zur Verfügung zu stellen.« Einordnung: Ein Beschluss, wodurch den Parteien der Auftrag erteilt wurde, Buchhaltungsunterlagen dem Sachverständigen zur Verfügung zu stellen, ist unanfechtbar; modelliert in `auftragUnterlagenAnfechtbar`.
 * § 320, RS0040535 (in `ZeugnisVerweigerung320` zu § 320 abgefragt und hierher verwiesen): Der Zeuge hat nur die Wahrnehmung von Tatsachen zu bekunden und darf nicht zu Bewertungsproblemen befragt werden; der Sachverständige liefert aufgrund seiner Sachkunde Erfahrungssätze, zieht daraus Schlüsse oder stellt mit deren Hilfe Tatsachen fest; modelliert in `befragungZulaessig`.
@@ -64,7 +64,8 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (41 T
 
 * **Ausbleiben ohne Entschuldigung (§ 354 Abs 1 Satz 1):** Für die Weigerung („ohne genügenden Grund“) und die Fristversäumnis („ohne genügende Entschuldigung“) nennt der Text die Entschuldigung, für das Ausbleiben trotz ordnungsgemäßer Ladung nicht. Das Modell verlangt für das Ausbleiben nur die ordnungsgemäße Ladung; ob das entschuldigte Ausbleiben erfasst ist, bleibt der sinngemäßen Anwendung des § 333 Abs 2 überlassen (`verfehlung354`).
 * **„Oder“ bei der Strafe (§ 354 Abs 1 Satz 1):** „Ordnungsstrafe oder bei mutwilliger Verweigerung der Abgabe des Gutachtens … Mutwillensstrafe“; ob bei mutwilliger Verweigerung die Mutwillensstrafe an die Stelle der Ordnungsstrafe tritt oder neben sie, sagt der Text nicht; das Modell lässt die Ordnungsstrafe dann offen (`ordnungsstrafeSachverstaendiger`).
-* **Sinngemäß (§ 354 Abs 1 Satz 2):** Der Text nennt die §§ 326, 333 und 334, nicht, was „sinngemäß“ im Einzelnen ändert; das Modell nimmt die Frist des § 334 und die Aufhebung nach § 333 Abs 2 unverändert an (`kostenfeststellungAntragSachverstaendiger`, `ordnungsstrafenAufhebenSachverstaendiger`).
+* **Sinngemäß (§ 354 Abs 1 Satz 2):** Der Text nennt die §§ 326, 333 und 334, nicht, was „sinngemäß“ im Einzelnen ändert; das Modell nimmt die Frist des § 334 und die Aufhebung nach § 333 Abs 2 unverändert an (`kostenfeststellungAntragSachverstaendiger`, `ordnungsstrafenAufhebenSachverstaendiger`) und übernimmt in `sinngemaessAnwendbar354` das Ergebnis der Zielnorm, das der Aufrufer übergibt.
+* **Kürzere Gutachtensfrist (OGH RS0111566):** Der Rechtssatz (RS0111566) sagt: »Dem Sachverständigen ist nach dem Untersuchungstermin zumindest ein Zeitraum von vier Wochen für die Erarbeitung, Abfassung, Korrektur und Abgabe von Befund und Gutachten zuzugestehen, soweit nicht aus besonderen Gründen eine kürzere Frist möglich oder geboten ist.«, aber nicht, wie kurz; das Modell lässt eine Frist unter 28 Tagen auch bei vorliegenden besonderen Gründen `offen` (`gutachtensfristAngemessen`, Satz `kuerzere_frist_nie_besteht`).
 * **Einvernehmung der Parteien (§ 351 Abs 1 Satz 1):** Der Text sagt, dass die Bestellung „sofort nach Einvernehmung der Parteien“ geschieht, nicht, was bei fehlender Einvernehmung gilt; das Modell lässt es dann offen (`bestellungZuErfolgen`).
 * **Überlassung der Auswahl (§ 352 Abs 2 Satz 1):** Der Text sagt „in diesem Falle“ für die Aufnahme durch den Richter; ob das auch bei sonstigen Gründen gilt, regelt er nicht (‚nicht geregelt‘: `auswahlDemRichterUeberlassbar`).
 
@@ -73,12 +74,13 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 351 (41 T
 * **Bestellung (`bestellung_351_beispiele`):** Das Gericht bestellt nach Einvernehmung der Parteien; öffentlich bestellte Sachverständige gehen vor, wenn nicht besondere Umstände etwas anderes nothwendig machen; es ist an Parteivorschläge nicht gebunden (OGH RS0040566); ein anderer kann bestellt werden.
 * **Richter (`richter_352_beispiele`, `zustaendigkeit_ersuchtes_gericht_unabhaengig_von_zweckmaessigkeit`):** Die Aufnahme durch den beauftragten oder ersuchten Richter erfordert einen nicht vorführbaren Gegenstand oder erhebliche Schwierigkeiten; das ersuchte Gericht ist nur bei Nahebeziehung zuständig, auch wenn es zweckmäßig wäre (OGH RS0040649).
 * **Folgepflicht (`folgepflicht_353_beispiele`):** Jede der drei Gruppen genügt allein; ein Zeugnisverweigerungsgrund begründet die Enthebung; Beamte sind bei Untersagung oder besonderer Anordnung zu entheben.
-* **Säumnis (`kosten_354_beispiele`, `gutachtensfrist_grenzen`):** Kostenersatz und Ordnungsstrafe bei den drei Verfehlungen, Mutwillensstrafe nur bei mutwilliger Weigerung; die Frist für das Gutachten beträgt mindestens vier Wochen (28 Tage), außer aus besonderen Gründen kürzer.
+* **Säumnis (`kosten_354_beispiele`, `gutachtensfrist_grenzen`):** Kostenersatz und Ordnungsstrafe bei den drei Verfehlungen, Mutwillensstrafe nur bei mutwilliger Weigerung; die Frist für das Gutachten beträgt mindestens vier Wochen (28 Tage); eine kürzere ist bei besonderen Gründen nur offen, weil der Rechtssatz kein Maß nennt.
 
 **Annahmen:**
 
 * Die Zerlegung des RIS-Textes ist nicht künstlich; jeder Absatz und Satz ist einer eigenen Stelle zugeordnet.
-* Kodierung wie in `ZeugnisVerweigerung320`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, „kann“ = Befugnis (`befugnis`), ‚Norm schweigt‘ = `nichtGeregelt`.
+* Kodierung wie in `ZeugnisVerweigerung320`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
+* **Lesart ‚kann … wenn‘ (Befugnis; § 352 Abs 1 und Abs 2):** Ist die Voraussetzung erfüllt, besteht die Befugnis; fehlt sie, regelt der Satz nichts (‚nicht geregelt‘), kein Umkehrschluss auf ‚ausgeschlossen‘; ist sie offen, ist das Ergebnis offen (Satz `lesart_kann_wenn_352`). Dieselbe Lesart gilt in `ZeugenAusbleiben333`.
 * „Sinngemäß“ wird als unveränderte Übernahme der Frist des § 334 und der Aufhebung nach § 333 Abs 2 gerechnet; die Ähnlichkeit ist in den Sätzen `kostenfeststellung_sachverstaendiger_wie_zeuge` und `aufhebung_sachverstaendiger_wie_zeuge` als Gleichheit ausgesprochen.
 * Vier Wochen sind 28 Tage (RS0111566); der Rechtssatz nennt „zumindest“, daher eine Untergrenze.
 * Der Sachverständige im Sinn des § 351 ist der gerichtlich bestellte; der Privatgutachter und der sachverständige Zeuge sind in `ZeugenRechtsmittel345` erfasst.
@@ -91,6 +93,8 @@ Nicht abgebildet sind die Gutachtensinhalte, die Gebühren des Sachverständigen
 
 `tools/mutiere.py` (`-j 2`): 63 Mutanten, 59 gültig, 53 getötet, 6 überlebt, 4 ungültig. Alle überlebenden Mutanten vertauschen die Operanden von `Wertung.und` oder `Wertung.oder` oder die Argumente einer symmetrischen Funktion; sie sind gleichwertig und daher nicht zu brechen (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`). Sätze ohne brechenden Mutanten (3 von 8): `zustaendigkeit_ersuchtes_gericht_unabhaengig_von_zweckmaessigkeit`, `kostenfeststellung_sachverstaendiger_wie_zeuge`, `aufhebung_sachverstaendiger_wie_zeuge`. Ohne gültigen Mutanten des Werkzeugs: `bedachtAufOeffentlichBestellte`, `befragungZulaessig`, `enthebungBegehrbar`, `verfehlung354`, `kostenfeststellungAntragSachverstaendiger`, `ordnungsstrafenAufhebenSachverstaendiger`. Von Hand mutiert (das Modul neu übersetzt, alle getötet): `bedachtAufOeffentlichBestellte` ohne `Wertung.nicht` und `befragungZulaessig` (Sachverständiger oder Zeuge anderer Gegenstand) brechen `bestellung_351_beispiele`; `enthebungBegehrbar` mit `befugnis` bricht `folgepflicht_353_beispiele`; `verfehlung354` (Ausbleiben, Weigerung) bricht `kosten_354_beispiele`; `kostenfeststellungAntragSachverstaendiger` mit anderem Anlass bricht `kostenfeststellung_sachverstaendiger_wie_zeuge`; `ordnungsstrafenAufhebenSachverstaendiger` mit `befugnis` bricht `aufhebung_sachverstaendiger_wie_zeuge`; `ersuchtesGerichtZustaendig` mit Abhängigkeit von der Zweckmäßigkeit bricht `zustaendigkeit_ersuchtes_gericht_unabhaengig_von_zweckmaessigkeit`.
 
+Nach den Review-Fixes (17. 12. 2026; `richterAufnahmeSachverstaendigenbeweis`, `auswahlOhneParteienvernehmung`, `sinngemaessAnwendbar354`, `gutachtensfristAngemessen`, `-j 2`): 15 Mutanten, 14 gültig, 13 getötet, 1 überlebt (Vertauschen der Operanden von `Wertung.oder`, gleichwertig). Von Hand mutiert (getötet): `richterAufnahmeSachverstaendigenbeweis` mit der Lesart ‚fehlt → ausgeschlossen‘ bricht `richter_352_beispiele` und `lesart_kann_wenn_352`; `gutachtensfristAngemessen` mit `besteht` bei vorliegenden besonderen Gründen bricht `gutachtensfrist_grenzen` und `kuerzere_frist_nie_besteht`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 351, 352, 353, 354 ZPO, OGH RS0040607, RS0040578, RS0040566, RS0040311, RS0040649, RS0111566, RS0040535 | `bestellung_351_beispiele`, `richter_352_beispiele`, `folgepflicht_353_beispiele`, `kosten_354_beispiele`, `gutachtensfrist_grenzen`
@@ -99,7 +103,6 @@ namespace AustrianLawLean.ZPO.Sachverstaendige351
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.ZeugenRechtsmittel345 (Rolle)
 open AustrianLawLean.ZPO.ZeugenAusbleiben333 (kostenfeststellungAntrag ordnungsstrafenAufzuheben Kostenanlass)
 
@@ -163,20 +166,20 @@ def befragungZulaessig (r : Rolle) (g : Fragegegenstand) : Ausgang :=
 
 /-! ## Aufnahme durch den beauftragten oder ersuchten Richter (§ 352) -/
 
-/-- Kann die Aufnahme des Sachverständigenbeweises durch einen beauftragten oder ersuchten Richter erfolgen? Befugt (`besteht`), wenn der zu besichtigende Gegenstand nicht vor das erkennende Gericht gebracht werden kann oder die Aufnahme vor ihm aus anderen Gründen erheblichen Schwierigkeiten unterliegen würde (Wertungen: eine genügt; fehlen beide, `ausgeschlossen`; sonst `offen`).
+/-- Kann die Aufnahme des Sachverständigenbeweises durch einen beauftragten oder ersuchten Richter erfolgen? Befugt (`besteht`), wenn der zu besichtigende Gegenstand nicht vor das erkennende Gericht gebracht werden kann oder die Aufnahme vor ihm aus anderen Gründen erheblichen Schwierigkeiten unterliegen würde (Wertungen: eine genügt; fehlen beide, regelt Abs 1 nichts (`nichtGeregelt`, Lesart ‚kann … wenn‘ in den Annahmen); sonst `offen`).
     * @key p352/abs1 -/
 def richterAufnahmeSachverstaendigenbeweis (gegenstandNichtVorGerichtZuBringen erheblicheSchwierigkeiten : Wertung) : Ausgang :=
-  befugnis (Wertung.oder gegenstandNichtVorGerichtZuBringen erheblicheSchwierigkeiten)
+  Ausgang.ausWertung (Wertung.oder gegenstandNichtVorGerichtZuBringen erheblicheSchwierigkeiten)
 
 /-- Kann die Bestimmung der Anzahl und die Auswahl dem mit der Beweisaufnahme betrauten Richter überlassen werden? Befugt (`besteht`) bei Aufnahme durch den beauftragten oder ersuchten Richter („in diesem Falle“); sonst regelt der Satz nichts (`nichtGeregelt`).
     * @key p352/abs2/satz1 -/
 def auswahlDemRichterUeberlassbar (durchBeauftragtenOderErsuchtenRichter : Bool) : Ausgang :=
   if durchBeauftragtenOderErsuchtenRichter then .besteht else .nichtGeregelt
 
-/-- Kann die Auswahl ohne vorgängige Vernehmung der Parteien geschehen? Befugt (`besteht`) bei Aufnahme durch den Richter, wenn das zur Vermeidung von Verzögerungen oder eines unverhältnismäßigen Aufwandes dienlich erscheint (Wertung: `ja` besteht, `nein` ausgeschlossen, `offen` offen); sonst regelt der Satz nichts (`nichtGeregelt`).
+/-- Kann die Auswahl ohne vorgängige Vernehmung der Parteien geschehen? Befugt (`besteht`) bei Aufnahme durch den Richter, wenn das zur Vermeidung von Verzögerungen oder eines unverhältnismäßigen Aufwandes dienlich erscheint (Wertung: `ja` besteht, `nein` nicht geregelt, `offen` offen; Lesart ‚kann … wenn‘); sonst regelt der Satz nichts (`nichtGeregelt`).
     * @key p352/abs2/satz1 -/
 def auswahlOhneParteienvernehmung (durchBeauftragtenOderErsuchtenRichter : Bool) (dienlichZurVermeidungVonVerzoegerungOderAufwand : Wertung) : Ausgang :=
-  if durchBeauftragtenOderErsuchtenRichter then befugnis dienlichZurVermeidungVonVerzoegerungOderAufwand else .nichtGeregelt
+  if durchBeauftragtenOderErsuchtenRichter then Ausgang.ausWertung dienlichZurVermeidungVonVerzoegerungOderAufwand else .nichtGeregelt
 
 /-- Sind die Namen der bestellten Sachverständigen den Parteien bekannt gegeben worden? Pflicht erfüllt (`besteht`), wenn gleichzeitig mit der Verständigung vor der zur Beweisaufnahme bestimmten Tagsatzung; sonst verfehlt (`ausgeschlossen`); ohne Bestellung durch den beauftragten oder ersuchten Richter regelt Satz 2 nichts (`nichtGeregelt`).
     * @key p352/abs2/satz2 -/
@@ -244,10 +247,10 @@ def mutwillensstrafeSachverstaendiger (v : Verfehlung) (verfehlungVorliegt mutwi
   | .weigerung => Ausgang.ausWertung (Wertung.und verfehlungVorliegt mutwilligeVerweigerung)
   | _ => .nichtGeregelt
 
-/-- Ist der Beschluss anzuwenden, wie §§ 326, 333 und 334 es für den Zeugen vorsehen? Ja (`besteht`) für diese drei Bestimmungen, sinngemäß; für andere Bestimmungen regelt Satz 2 nichts (`nichtGeregelt`).
+/-- Gilt die Zielnorm für die Beschlussfassungen über den Sachverständigen? Die Verweisung übernimmt die Voraussetzungen der Zielnorm: Für §§ 326, 333 und 334 ist das Ergebnis das der Zielnorm, sinngemäß (der Aufrufer übergibt es; für § 334 und § 333 Abs 2 sind es die Aliasse `kostenfeststellungAntragSachverstaendiger` und `ordnungsstrafenAufhebenSachverstaendiger`); für andere Bestimmungen regelt Satz 2 nichts (`nichtGeregelt`).
     * @key p354/abs1/satz2 -/
-def sinngemaessAnwendbar354 (paragraph : Nat) : Ausgang :=
-  if paragraph = 326 || paragraph = 333 || paragraph = 334 then .besteht else .nichtGeregelt
+def sinngemaessAnwendbar354 (paragraph : Nat) (zielnorm : Ausgang) : Ausgang :=
+  if paragraph = 326 || paragraph = 333 || paragraph = 334 then zielnorm else .nichtGeregelt
 
 /-- Der Antrag auf Feststellung der Kosten des Sachverständigen: wie beim Ausbleiben des Zeugen (§ 334 Satz 2, sinngemäß) in vierzehn Tagen nach Rechtskraft des Beschlusses, mit Verschiebung nach § 126 Abs 2. -/
 def kostenfeststellungAntragSachverstaendiger := kostenfeststellungAntrag Kostenanlass.ausbleiben333
@@ -272,9 +275,12 @@ def auftragUnterlagenAnfechtbar (istAuftragAnParteien : Bool) : Ausgang :=
 /-- Die Mindestfrist in Tagen für die Erarbeitung, Abfassung und Abgabe von Befund und Gutachten nach dem Untersuchungstermin: vier Wochen (OGH RS0111566). -/
 def gutachtensfristMindestTage : Nat := 28
 
-/-- Ist die gesetzte Frist für das Gutachten angemessen? Ja (`besteht`), wenn sie nach dem Untersuchungstermin mindestens vier Wochen beträgt; eine kürzere nur, wenn aus besonderen Gründen eine kürzere Frist möglich oder geboten ist (`besteht`), sonst nicht (`ausgeschlossen`; OGH RS0111566). -/
-def gutachtensfristAngemessen (fristTageNachUntersuchung : Nat) (kuerzereAusBesonderenGruendenMoeglichOderGeboten : Bool) : Ausgang :=
-  if gutachtensfristMindestTage ≤ fristTageNachUntersuchung || kuerzereAusBesonderenGruendenMoeglichOderGeboten then .besteht else .ausgeschlossen
+/-- Ist die gesetzte Frist für das Gutachten angemessen? Ja (`besteht`), wenn sie nach dem Untersuchungstermin mindestens vier Wochen beträgt. Eine kürzere Frist ist nur zulässig, soweit aus besonderen Gründen eine kürzere Frist möglich oder geboten ist (Wertung `kuerzereAusBesonderenGruendenMoeglichOderGeboten`); der Rechtssatz nennt kein Maß für die Verkürzung, daher bleibt die kürzere Frist auch bei vorliegenden Gründen `offen` (nie `besteht`); liegen sie feststehend nicht vor, ist die Frist nicht angemessen (`ausgeschlossen`; OGH RS0111566). -/
+def gutachtensfristAngemessen (fristTageNachUntersuchung : Nat) (kuerzereAusBesonderenGruendenMoeglichOderGeboten : Wertung) : Ausgang :=
+  if gutachtensfristMindestTage ≤ fristTageNachUntersuchung then .besteht
+  else match kuerzereAusBesonderenGruendenMoeglichOderGeboten with
+    | .nein => .ausgeschlossen
+    | _ => .offen
 
 /-! ## Beispiele und Sätze -/
 
@@ -299,10 +305,10 @@ theorem bestellung_351_beispiele :
 /-- § 352: Aufnahme durch den Richter (eine Voraussetzung genügt, feststehend vor offen), Überlassung der Auswahl, Auswahl ohne Parteienvernehmung, Bekanntgabe der Namen, Zuständigkeit des ersuchten Gerichts. -/
 theorem richter_352_beispiele :
     richterAufnahmeSachverstaendigenbeweis .ja .nein = .besteht ∧ richterAufnahmeSachverstaendigenbeweis .nein .ja = .besteht ∧
-    richterAufnahmeSachverstaendigenbeweis .nein .nein = .ausgeschlossen ∧ richterAufnahmeSachverstaendigenbeweis .offen .nein = .offen ∧
+    richterAufnahmeSachverstaendigenbeweis .nein .nein = .nichtGeregelt ∧ richterAufnahmeSachverstaendigenbeweis .offen .nein = .offen ∧
     richterAufnahmeSachverstaendigenbeweis .offen .ja = .besteht ∧
     auswahlDemRichterUeberlassbar true = .besteht ∧ auswahlDemRichterUeberlassbar false = .nichtGeregelt ∧
-    auswahlOhneParteienvernehmung true .ja = .besteht ∧ auswahlOhneParteienvernehmung true .nein = .ausgeschlossen ∧
+    auswahlOhneParteienvernehmung true .ja = .besteht ∧ auswahlOhneParteienvernehmung true .nein = .nichtGeregelt ∧
     auswahlOhneParteienvernehmung true .offen = .offen ∧ auswahlOhneParteienvernehmung false .ja = .nichtGeregelt ∧
     namenBekanntgeben true true = .besteht ∧ namenBekanntgeben true false = .ausgeschlossen ∧ namenBekanntgeben false true = .nichtGeregelt ∧
     ersuchtesGerichtZustaendig true false false = .besteht ∧ ersuchtesGerichtZustaendig false true false = .ausgeschlossen ∧
@@ -333,8 +339,12 @@ theorem kosten_354_beispiele :
     ordnungsstrafeSachverstaendiger .fristversaeumnis .offen .nein = .offen ∧
     mutwillensstrafeSachverstaendiger .weigerung .ja .ja = .besteht ∧ mutwillensstrafeSachverstaendiger .weigerung .ja .nein = .nichtGeregelt ∧
     mutwillensstrafeSachverstaendiger .weigerung .ja .offen = .offen ∧ mutwillensstrafeSachverstaendiger .fristversaeumnis .ja .ja = .nichtGeregelt ∧
-    sinngemaessAnwendbar354 326 = .besteht ∧ sinngemaessAnwendbar354 333 = .besteht ∧ sinngemaessAnwendbar354 334 = .besteht ∧
-    sinngemaessAnwendbar354 335 = .nichtGeregelt ∧
+    sinngemaessAnwendbar354 326 .besteht = .besteht ∧ sinngemaessAnwendbar354 333 .offen = .offen ∧ sinngemaessAnwendbar354 334 .ausgeschlossen = .ausgeschlossen ∧
+    sinngemaessAnwendbar354 335 .besteht = .nichtGeregelt ∧
+    sinngemaessAnwendbar354 334 (kostenfeststellungAntragSachverstaendiger AustrianLawLean.Grundlagen.Fristende.kalender2026 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 11) (AustrianLawLean.AVG.Fristen.tagNr 2026 12 28) true) = .besteht ∧
+    sinngemaessAnwendbar354 334 (kostenfeststellungAntragSachverstaendiger AustrianLawLean.Grundlagen.Fristende.kalender2026 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 11) (AustrianLawLean.AVG.Fristen.tagNr 2026 12 29) true) = .ausgeschlossen ∧
+    sinngemaessAnwendbar354 333 (ordnungsstrafenAufhebenSachverstaendiger .ja) = .besteht ∧
+    sinngemaessAnwendbar354 333 (ordnungsstrafenAufhebenSachverstaendiger .nein) = .nichtGeregelt ∧
     anderenSachverstaendigenNachVerfehlung true = .besteht ∧ anderenSachverstaendigenNachVerfehlung false = .nichtGeregelt ∧
     schadenshaftungSachverstaendiger .ja .ja .ja = .besteht ∧ schadenshaftungSachverstaendiger .ja .nein .ja = .nichtGeregelt ∧
     schadenshaftungSachverstaendiger .ja .offen .ja = .offen ∧
@@ -343,8 +353,23 @@ theorem kosten_354_beispiele :
 /-- OGH RS0111566: Mindestens vier Wochen (28 Tage); kürzer nur aus besonderen Gründen. -/
 theorem gutachtensfrist_grenzen :
     gutachtensfristMindestTage = 28 ∧
-    gutachtensfristAngemessen 28 false = .besteht ∧ gutachtensfristAngemessen 27 false = .ausgeschlossen ∧
-    gutachtensfristAngemessen 14 true = .besteht ∧ gutachtensfristAngemessen 90 false = .besteht := by decide
+    gutachtensfristAngemessen 28 .nein = .besteht ∧ gutachtensfristAngemessen 27 .nein = .ausgeschlossen ∧
+    gutachtensfristAngemessen 28 .ja = .besteht ∧ gutachtensfristAngemessen 90 .nein = .besteht ∧
+    gutachtensfristAngemessen 14 .ja = .offen ∧ gutachtensfristAngemessen 27 .ja = .offen ∧ gutachtensfristAngemessen 14 .offen = .offen ∧
+    gutachtensfristAngemessen 0 .ja = .offen := by decide
+
+/-- OGH RS0111566: Eine Frist unter vier Wochen ist nie schon deshalb angemessen, weil besondere Gründe vorliegen können; der Rechtssatz nennt kein Maß der Verkürzung. -/
+theorem kuerzere_frist_nie_besteht (tage : Nat) (w : Wertung) (h : tage < gutachtensfristMindestTage) :
+    gutachtensfristAngemessen tage w ≠ .besteht := by
+  unfold gutachtensfristAngemessen
+  have : ¬ gutachtensfristMindestTage ≤ tage := Nat.not_le.mpr h
+  simp only [this, ite_false]
+  cases w <;> simp
+
+/-- Lesart ‚kann … wenn‘: Fehlen beide Voraussetzungen der Aufnahme durch den Richter (§ 352 Abs 1) oder die Dienlichkeit der Auswahl ohne Parteienvernehmung (§ 352 Abs 2), regelt der Satz nichts; ‚ausgeschlossen‘ folgt daraus nicht. -/
+theorem lesart_kann_wenn_352 :
+    richterAufnahmeSachverstaendigenbeweis .nein .nein = .nichtGeregelt ∧ richterAufnahmeSachverstaendigenbeweis .nein .nein ≠ .ausgeschlossen ∧
+    auswahlOhneParteienvernehmung true .nein = .nichtGeregelt ∧ auswahlOhneParteienvernehmung true .nein ≠ .ausgeschlossen := by decide
 
 /-- Die Frist für den Antrag auf Kostenfeststellung gilt für den Sachverständigen wie für den ausgebliebenen Zeugen (sinngemäß, § 354 Abs 1 Satz 2). -/
 theorem kostenfeststellung_sachverstaendiger_wie_zeuge (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (rk tag : AustrianLawLean.AVG.Fristen.Tag) (v : Bool) :

@@ -46,7 +46,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 320 (19 Treffer, 9 nicht abgefragt), § 322 (1), § 323 (2), § 324 (5), § 325 (2), § 326 (4). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 320, OGH **RS0122811** (`ECLI:AT:OGH0002:2004:RS0122811`, 4Ob228/04i; 2004-12-21): »Die Verschwiegenheitspflichten schützen in aller Regel denjenigen, dessen Umstände (Informationen) vertraulich bleiben sollen. Daher ist regelmäßig eine Entbindung von der Verschwiegenheitspflicht möglich und wirksam. Wo außer den Interessen des Betroffenen auch noch andere Rechtsgüter geschützt sind, ist eine Entbindung nicht vorgesehen, wie etwa bei der vom § 320 Z 2 ZPO geregelten Verschwiegenheitspflicht Geistlicher, die aus diesem Grund auch Zeugnisunfähigkeit begründet.« Einordnung: Entbindung von der Verschwiegenheit ist möglich, wo die Pflicht den Betroffenen schützt; bei Geistlichen (Z 2) gibt es sie nicht, die Zeugnisunfähigkeit besteht fort; modelliert in `zeugnisverbotZ2` ohne Entbindungsfeld, in `zeugnisverbotZ3` mit Wertung `vonPflichtEntbunden` (die Wortlaut-Entbindung der Z 3).
-* § 320, OGH **RS0040555** (`ECLI:AT:OGH0002:1962:RS0040555`, 5Ob36/62; 5Ob79/70; 1Ob217/73; 4Ob593/80; 4Ob543/82; 4Ob196/11v; 2012-02-28): »Ob eine Geisteskrankheit von der Vernehmung als Zeuge oder als Partei ausschließt, ist Sache der richterlichen Beweiswürdigung.« Einordnung: Ob eine Geisteskrankheit von der Vernehmung ausschließt, ist Sache der Beweiswürdigung; deshalb sind die Unfähigkeiten der Z 1 Wertungen, keine Tatsachenfelder (`zeugnisverbotZ1`).
+* § 320, OGH **RS0040555** (`ECLI:AT:OGH0002:1962:RS0040555`, 5Ob36/62; 5Ob79/70; 1Ob217/73; 4Ob593/80; 4Ob543/82; 4Ob196/11v; 2012-02-28): »Ob eine Geisteskrankheit von der Vernehmung als Zeuge oder als Partei ausschließt, ist Sache der richterlichen Beweiswürdigung.« Einordnung: Ob eine Geisteskrankheit von der Vernehmung ausschließt, ist Sache der Beweiswürdigung (der Rechtssatz betrifft nur die Geisteskrankheit); das Modell führt die Unfähigkeiten der Z 1 als Wertungen, weil der Wortlaut unbestimmte Begriffe nennt, nicht aus diesem Rechtssatz allein (`zeugnisverbotZ1`).
 * § 320, OGH **RS0040539** (`ECLI:AT:OGH0002:1972:RS0040539`, 1Ob93/72; 7Ob233/07a; 2007-11-28): »Die Bestimmung des § 349 Abs 1 ZPO, dass gegen die Entscheidung über die Rechtmäßigkeit der Weigerung einer Aussage ein abgesondertes Rechtsmittel nicht stattfindet, gilt nur für Fälle der Verweigerung des Zeugnisses (§ 321 ZPO), nicht aber für Fälle der Unzulässigkeit des Zeugnisses (§ 320 ZPO). Beschlüsse, die Fälle des § 320 ZPO betreffen, sind auch abgesondert anfechtbar.« Einordnung: Der Rechtsmittelausschluss des § 349 Abs 1 gilt nur für die Verweigerung des Zeugnisses (§ 321), nicht für die Unzulässigkeit (§ 320); modelliert in `ZeugenRechtsmittel345.abgesondertesRechtsmittel349` (Fall `unzulaessigkeit320`); dieselbe Entscheidung ist auch zu §§ 324 und 349 abgefragt.
 * § 320, OGH **RS0115756** (`ECLI:AT:OGH0002:2001:RS0115756`, 1Ob151/01i; 2001-09-25): »Entgegen F. Graf, der unter anderem das Beratungsgeheimnis bewusst ausklammert, ist beim hypothetischen Nachvollzug gerichtlicher Ermessensentscheidungen die Vernehmung der im Vorprozess zuständigen Richter, jedenfalls dann, wenn Senate entschieden, als Eingriff in das Beratungsgeheimnis, von dem sie von ihren Vorgesetzten nicht entbunden werden können, in analoger Anwendung des § 320 Z 3 ZPO nicht zulässig. Es handelt sich dabei um ein von Amts wegen zu beachtendes Beweisaufnahmeverbot.« Einordnung: Die Vernehmung der im Vorprozess zuständigen Richter ist wegen des Beratungsgeheimnisses in analoger Anwendung von Z 3 unzulässig, ein von Amts wegen zu beachtendes Beweisaufnahmeverbot; **Analogie**, nicht modelliert (Z 3 nennt Beamte und gesetzliche Geheimhaltung; ob das Beratungsgeheimnis darunter fällt, ist eine Wertung der Eingabe `gesetzlicheGeheimhaltungspflicht`).
 * § 320, OGH **RS0040525** (`ECLI:AT:OGH0002:1987:RS0040525`, 13Os126/87; 14Os114/91; 1991-10-29): »Die Parteien haben kein subjektives öffentliches Recht, daß Beamte vom Amtsgeheimnis entbunden werden. VfGH vom 18.06.1956, B 232/55« Einordnung: Die Parteien haben kein subjektives öffentliches Recht darauf, dass Beamte vom Amtsgeheimnis entbunden werden; die Entbindung ist Eingabe (Wertung), das Modell leitet sie nicht ab.
@@ -54,7 +54,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 320 (19 T
 * § 322, OGH **RS0130444** (`ECLI:AT:OGH0002:2015:RS0130444`, 8Ob23/15p; 2015-09-29): »Der Begriff der "Handlungen" iSd § 322 ZPO ist eng auszulegen. Allerdings sind die Beweggründe und Motive, die den Zeugen zu bestimmten Handlungen veranlasst haben und die für das richtige Verständnis der äußeren Umstände erforderlich scheinen, untrennbar mit diesen Handlungen verbunden, sodass die Beantwortung von darauf gerichteten und zulässigen Fragen unter den Voraussetzungen des § 322 ZPO nicht verweigert werden darf.« Einordnung: Der Begriff „Handlungen“ ist eng auszulegen, die mit ihnen untrennbar verbundenen, für das Verständnis erforderlichen Beweggründe zählen aber dazu; modelliert in `Gegenstand.beweggrundZurHandlung` (Wertung der Erforderlichkeit).
 * § 323, OGH **RS0108824** (`ECLI:AT:OGH0002:1997:RS0108824`, 1Ob310/97p; 6Ob252/08i; 2009-01-15): »Gründe, die eine Aussageverweigerung rechtfertigen können, sind nicht von Amts wegen wahrzunehmen. Es ist allein Sache des Zeugen, Gründe für eine Aussageverweigerung vorzubringen.« Einordnung: Gründe für eine Aussageverweigerung sind nicht von Amts wegen wahrzunehmen, es ist allein Sache des Zeugen, sie vorzubringen; modelliert in `vonAmtswegenWahrzunehmen` (Gründe der Verweigerung nach § 321, nicht die Zeugnisunfähigkeit des § 320).
 * § 323, OGH **RS0037160** (`ECLI:AT:OGH0002:1957:RS0037160`, 1Ob91/57; 1Ob184/64; 1Ob58/65; 1Ob4/73; 7Ob139/74; 1Ob739/79; 4Ob46/84; 8Ob214/97x; 1Ob270/98g; 9Ob154/03t; 6Ob138/10b; 6Ob155/19s; 9ObA63/23i; 2023-09-27): »Eine Partei kann sich auf eine Verletzung der Vorschriften der §§ 321, 323 und 324 ZPO nur berufen, wenn sie den Vorgang im Sinne des § 196 ZPO gerügt hat.« Einordnung: Auf eine Verletzung der §§ 321, 323 und 324 kann sich eine Partei nur berufen, wenn sie den Vorgang im Sinne des § 196 gerügt hat; modelliert in `Wiedereroeffnung194.berufungAufVerletzung321bis324`, hier nicht wiederholt (auch zu § 324 abgefragt).
-* § 324, OGH **RS0040565** (`ECLI:AT:OGH0002:1966:RS0040565`, 5Ob194/66; 6Ob685/79; 5Ob584/80; 1Ob8/94 (1Ob9/94); 2Ob61/13d; 8Ob23/15p; 1Ob231/22k; 2022-12-20): »Wird die Entscheidung, die Aussagenverweigerung des Zeugen sei ungerechtfertigt, zusammen mit der Entscheidung der Verlängerung einer Geldstrafe (§ 325 Abs 1 ZPO) mit Rekurs bekämpft, so ist dieses Rechtsmittel gegen die erstere Entscheidung zulässig, weil die Entscheidung über die Geldstrafe eine nächstfolgende anfechtbare Entscheidung darstellt (§ 515 ZPO).« Einordnung: Wird die Entscheidung, die Weigerung sei ungerechtfertigt, zusammen mit der Entscheidung über die Verlängerung einer Geldstrafe bekämpft, ist der Rekurs zulässig; Rechtsmittelfrage, modelliert in `ZeugenRechtsmittel345.abgesondertesRechtsmittel349` (Fall `mitNaechstfolgenderEntscheidung`); auch zu §§ 325 und 349 abgefragt.
+* § 324, OGH **RS0040565** (`ECLI:AT:OGH0002:1966:RS0040565`, 5Ob194/66; 6Ob685/79; 5Ob584/80; 1Ob8/94 (1Ob9/94); 2Ob61/13d; 8Ob23/15p; 1Ob231/22k; 2022-12-20): »Wird die Entscheidung, die Aussagenverweigerung des Zeugen sei ungerechtfertigt, zusammen mit der Entscheidung der Verlängerung einer Geldstrafe (§ 325 Abs 1 ZPO) mit Rekurs bekämpft, so ist dieses Rechtsmittel gegen die erstere Entscheidung zulässig, weil die Entscheidung über die Geldstrafe eine nächstfolgende anfechtbare Entscheidung darstellt (§ 515 ZPO).« Einordnung: Wird die Entscheidung, die Weigerung sei ungerechtfertigt, zusammen mit der Entscheidung über die Verlängerung einer Geldstrafe bekämpft, ist der Rekurs zulässig; Rechtsmittelfrage, modelliert in `ZeugenRechtsmittel345.abgesondertesRechtsmittel349` (Fall `unrechtmaessigerklaerungMitGeldstrafe`); auch zu §§ 325 und 349 abgefragt.
 * § 324, gelesen, nicht verwertet: RS0037369 (Nimmt eine Partei die Entschlagung ohne Rüge hin, ist die Wiederaufnahme ausgeschlossen: Wiederaufnahme, nicht modelliert), RS0040541 (Beschluss, dass ein aussagebereiter Zeuge wegen Verschwiegenheitspflicht nicht vernommen werden darf, nicht abgesondert anfechtbar: modelliert beim § 349, `ZeugenRechtsmittel345`).
 * § 325, OGH **RS0040572** (`ECLI:AT:OGH0002:1985:RS0040572`, 6Ob656/83 (6Ob657/83; 6Ob658/83); 1Ob270/98g; 2Ob273/01p; 3Ob189/17s; 10Ob18/26h; 2026-04-21): »Den Parteien des Rechtsstreites steht keinerlei unmittelbare Einflußnahme darauf zu, ob und welche im § 325 ZPO zur Durchsetzung der Aussagepflicht vorgesehenen Mittel das Gericht anwendet. Das Gericht wendet die Zwangsmittel - im Interesse der Aufrechterhaltung staatlicher Autorität - von Amts wegen nach seinem pflichtgemäßen Ermessen an. Eine von den Prozeßparteien dabei als Fehler des Gerichtes gewertete Unterlassung könnte höchstens als Verfahrensmangel bei der Anfechtung der Sachentscheidung geltend gemacht werden.« Einordnung: Die Parteien haben keine unmittelbare Einflussnahme darauf, ob und welche Zwangsmittel das Gericht anwendet; es wendet sie von Amts wegen nach pflichtgemäßem Ermessen an; das Modell kennt keinen Parteiantrag (`zwangsmittelVonAmtswegen`: Fälle des Abs 1 Satz 1 ohne Antragsfeld).
 * § 326, OGH **RS0040576** (`ECLI:AT:OGH0002:1987:RS0040576`, 9ObA7/87; 1987-05-20): »Die Kostenersatzpflicht nach § 326 Abs 2 ZPO setzt nicht die Verhängung einer Beugestrafe voraus, sondern greift schon dann Platz, wenn durch die ungerechtfertigte Verweigerung eine Verzögerung eintritt und zusätzliche Kosten verursacht werden.« Einordnung: Die Kostenersatzpflicht nach Abs 2 setzt keine Beugestrafe voraus; modelliert in `kostenersatzpflicht` (Beugestrafe ohne Wirkung, Satz `beugestrafe_unerheblich_fuer_kostenersatz`).
@@ -69,7 +69,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 320 (19 T
 * **Beauftragter Richter in § 325 Abs 2 Satz 1:** Der Text nennt nur den „ersuchten“ Richter, nicht den beauftragten (anders als § 324 Abs 1 und § 326 Abs 1 Satz 2). Das Modell antwortet für den beauftragten Richter ‚nicht geregelt‘ (`zustaendigFuerZwangsmittel`).
 * **Zuständigkeit für den Kostenersatzbeschluss (§ 326 Abs 3 Satz 2):** Das Gesetz weist ihn dem erkennenden Gericht zu und sagt für die Mutwillensstrafe, dass „auch“ der beauftragte oder ersuchte Richter berechtigt ist; für den Kostenersatz anderer Organe sagt es nichts (`beschlussBerechtigt`: ‚nicht geregelt‘).
 * **Beginn und Bestimmtheit der Haftdauer (§ 325 Abs 1 Satz 2):** Der Zeitpunkt der „Beendigung des Processes in der Instanz“ steht beim Anordnen der Haft meist nicht fest; das Modell lässt dann die Zulässigkeit offen (`haftdauerZulaessig`).
-* **Z 1 (§ 320):** Ob Unfähigkeit der Mitteilung und der Wahrnehmung im Einzelfall vorliegt, ist nach OGH RS0040555 Beweiswürdigung; das Modell nimmt keine Tatsache an (Wertung je Alternative).
+* **Z 1 (§ 320):** Ob Unfähigkeit der Mitteilung und der Wahrnehmung im Einzelfall vorliegt, ist ein unbestimmter Begriff; nach OGH RS0040555 ist es für die Geisteskrankheit Beweiswürdigung; das Modell nimmt keine Tatsache an (Wertung je Alternative).
 
 ## Befunde
 
@@ -83,6 +83,9 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 320 (19 T
 
 * Die Zerlegung des RIS-Textes in „§ 322 Satz 1“ und „Satz 2“ (und ebenso in § 334 und andere Stellen) beruht auf dem Abkürzungspunkt von „§.“ und zerlegt keinen eigenen Rechtssatz: Beide Teile gehören zu einem Satz und sind gemeinsam zugeordnet.
 * Kodierung „Norm schweigt“ wie in `UrkundenVorlageVerweigerung305`: `Ausgang.nichtGeregelt`; ‚besteht‘ heißt bei Verboten: Das Verbot gilt.
+* **Lesart ‚steht dem Gericht zu‘ (Zuständigkeit):** Die Zuweisung an ein Organ sagt nicht ausdrücklich, dass andere Organe es nicht dürfen; für sie regelt der Satz nichts (‚nicht geregelt‘), nicht ‚ausgeschlossen‘ (§ 326 Abs 1 Satz 1, § 326 Abs 3 Satz 2, § 325 Abs 2 Satz 1; Satz `zustaendigkeit_326_beispiele`). Ausdrückliche Gebote an ein Organ („muss in jedem Falle“) bleiben ‚ausgeschlossen‘.
+* **Lesart ‚kann … wenn‘:** Siehe `ZeugenAusbleiben333` und `ZeugenLadung327`: Voraussetzung erfüllt → Befugnis; Voraussetzung fehlt → nicht geregelt; offen → offen.
+* Ob eine Weigerung „ungerechtfertigt“ ist (§ 326 Abs 2 und 3), entscheidet der Beschluss nach § 324; das Modell führt es als Wertung der Eingabe, nicht als Tatsache (`schadenshaftung`, `kostenersatzpflicht`).
 * Die RIS-Anmerkung zu § 320 („Zur Entbindung von der Geheimhaltungspflicht siehe § 46 BDG 1979, BGBl. Nr. 333/1979“) verweist für die Entbindung der Beamten auf ein anderes Gesetz; das Modell prüft sie nicht, die Entbindung ist eine Wertung der Eingabe (Z 3).
 * Sechs Wochen sind 42 Tage; die Haft ist eine Höchstdauer, keine Frist mit Kalender (kein Fristende).
 
@@ -96,6 +99,8 @@ Nicht abgebildet sind außerdem die Verfahrensregeln der Execution (Exekutionsor
 
 `tools/mutiere.py` (`-j 2`): 57 Mutanten, 53 gültig, 46 getötet, 7 überlebt, 4 ungültig. Alle überlebenden Mutanten vertauschen die Operanden von `Wertung.und` oder `Wertung.oder` oder die Argumente einer symmetrischen Funktion; sie sind gleichwertig und daher nicht zu brechen (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`). Zwei davon ersetzen `zeugnisverbotZ2` durch `zeugnisverbotZ4` und umgekehrt: beide Funktionen rechnen dieselbe Verknüpfung zweier Tatsachen, der Ersatz ist gleichwertig. Sätze ohne brechenden Mutanten (3 von 11): `weigerung_322_beispiele`, `beugestrafe_unerheblich_fuer_kostenersatz`, `beugestrafe_unerheblich_fuer_mutwillensstrafe`. Ohne gültigen Mutanten des Werkzeugs: `weigerungWegenNachteil`, `grundAngegeben`, `entscheiderUeberWeigerung`, `zwangsmittelVonAmtswegen`, `entscheidetUeberFortgang`, `ohneMuendlicheVerhandlung`, `mutwillensstrafe326`, `beschlussBerechtigt`. Von Hand mutiert (je 1 bis 3 Änderungen, das Modul neu übersetzt, alle getötet): `weigerungWegenNachteil` (Ausgänge für sonstige Gegenstände, andere Gründe, Beweggrund `nein`, vierter Gegenstand) bricht `weigerung_322_beispiele`; `grundAngegeben` mit `spaeter` `besteht` bricht `angabe_323_beispiele`; `entscheiderUeberWeigerung` bricht `zustaendigkeit_324_beispiele`; `zwangsmittelVonAmtswegen` bricht `haft_hoechstdauer_grenzen`; `entscheidetUeberFortgang` und `ohneMuendlicheVerhandlung` und `beschlussBerechtigt` brechen `zustaendigkeit_326_beispiele`; `mutwillensstrafe326` mit `befugnis` bricht `folgen_326_beispiele`, mit Abhängigkeit von der Beugestrafe bricht sie auch `beugestrafe_unerheblich_fuer_mutwillensstrafe`; `kostenersatzpflicht` mit Abhängigkeit von der Beugestrafe bricht `beugestrafe_unerheblich_fuer_kostenersatz`.
 
+Nach den Review-Fixes (17. 12. 2026; `entscheidetUeberFortgang`, `schadenshaftung`, `kostenersatzpflicht`, `-j 2`): 4 Mutanten, 4 gültig, 2 getötet, 2 überlebt. Die Überlebenden vertauschen die Operanden von `Wertung.und` (kommutativ, gleichwertig). Von Hand mutiert (getötet): `entscheidetUeberFortgang` mit `ausgeschlossen` für die Richter bricht `zustaendigkeit_326_beispiele`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 320, 322, 323, 324, 325, 326 ZPO, OGH RS0122811, RS0040539, RS0130444, RS0040576, RS0040574 | `zeugnisverbot_beispiele`, `feststehend_schlaegt_offen_320`, `beugestrafe_unerheblich_fuer_kostenersatz`, `haft_hoechstdauer_grenzen`
@@ -107,7 +112,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Zeugnisunfähigkeit (§ 320) -/
 
-/-- **§ 320 Z 1:** Ist die Person unfähig, ihre Wahrnehmungen mitzuteilen, oder war sie zur Zeit, auf die sich ihre Aussage beziehen soll, unfähig, die zu beweisende Tatsache wahrzunehmen? Die beiden Alternativen sind Wertungen (OGH RS0040555: Beweiswürdigung); `ja`, wenn eine feststeht.
+/-- **§ 320 Z 1:** Ist die Person unfähig, ihre Wahrnehmungen mitzuteilen, oder war sie zur Zeit, auf die sich ihre Aussage beziehen soll, unfähig, die zu beweisende Tatsache wahrzunehmen? Die beiden Alternativen sind unbestimmte Begriffe und daher Wertungen; `ja`, wenn eine feststeht. (OGH RS0040555 sagt nur zur Geisteskrankheit, ob sie von der Vernehmung ausschließt, sei Sache der Beweiswürdigung; für andere Unfähigkeiten sagt er nichts.)
     * @key p320/z1 -/
 def zeugnisverbotZ1 (unfaehigZurMitteilung unfaehigZurWahrnehmung : Wertung) : Wertung :=
   Wertung.oder unfaehigZurMitteilung unfaehigZurWahrnehmung
@@ -314,11 +319,11 @@ def anhoerungVorBeschluss (gehoert : Bool) : Ausgang :=
 
 /-! ## Folgen der ungerechtfertigten Weigerung (§ 326) -/
 
-/-- Wer entscheidet darüber, ob und wie der Fortgang des Verfahrens in der Hauptsache beeinflusst wird? Das erkennende Gericht (`besteht`); der beauftragte oder ersuchte Richter nicht (`ausgeschlossen`; er hat das Prozessgericht in Kenntnis zu setzen, Satz 2 „deshalb“).
+/-- Wer entscheidet darüber, ob und wie der Fortgang des Verfahrens in der Hauptsache beeinflusst wird? Das erkennende Gericht (`besteht`); für den beauftragten oder ersuchten Richter regelt Satz 1 nichts (`nichtGeregelt`, Lesart ‚steht dem Gericht zu‘ im Modulkopf: die Zuweisung an das erkennende Gericht sagt nicht ausdrücklich, dass der Richter es nicht darf; Satz 2 verpflichtet ihn „deshalb“, das Prozessgericht in Kenntnis zu setzen).
     * @key p326/abs1/satz1 -/
 def entscheidetUeberFortgang : Organ → Ausgang
   | .erkennendesGericht => .besteht
-  | .beauftragterRichter | .ersuchterRichter => .ausgeschlossen
+  | .beauftragterRichter | .ersuchterRichter => .nichtGeregelt
 
 /-- Hat der beauftragte oder ersuchte Richter das Prozessgericht von den Vorfällen ohne Aufschub in Kenntnis gesetzt? Pflicht erfüllt (`besteht`) oder verfehlt (`ausgeschlossen`), wenn ein Vorfall vorliegt und der Richter beauftragt oder ersucht ist; sonst regelt Satz 2 nichts (`nichtGeregelt`).
     * @key p326/abs1/satz2 -/
@@ -332,15 +337,15 @@ def ohneMuendlicheVerhandlung : Organ → Ausgang
   | .erkennendesGericht => .besteht
   | .beauftragterRichter | .ersuchterRichter => .nichtGeregelt
 
-/-- Haftet der Zeuge den Parteien für den Schaden aus der Vereitlung oder Verzögerung der Beweisführung? Ja (`besteht`) bei ungerechtfertigter Weigerung, soweit der Schaden dadurch verursacht ist (Wertung: `ja` besteht, `nein` nicht geregelt, `offen` offen); ohne ungerechtfertigte Weigerung regelt Abs 2 nichts (`nichtGeregelt`).
+/-- Haftet der Zeuge den Parteien für den Schaden aus der Vereitlung oder Verzögerung der Beweisführung? Ja (`besteht`) bei ungerechtfertigter Weigerung, soweit der Schaden dadurch verursacht ist (beides Wertungen: `ja` besteht, `nein` nicht geregelt, `offen` offen; ob die Weigerung ungerechtfertigt ist, entscheidet der Beschluss nach § 324 und ist daher kein Bool; ein feststehendes `nein` schlägt ein `offen`); ohne ungerechtfertigte Weigerung regelt Abs 2 nichts (`nichtGeregelt`).
     * @key p326/abs2 -/
-def schadenshaftung (ungerechtfertigteWeigerung : Bool) (schadenDurchVereitelungOderVerzoegerung : Wertung) : Ausgang :=
-  if ungerechtfertigteWeigerung then Ausgang.ausWertung schadenDurchVereitelungOderVerzoegerung else .nichtGeregelt
+def schadenshaftung (ungerechtfertigteWeigerung : Wertung) (schadenDurchVereitelungOderVerzoegerung : Wertung) : Ausgang :=
+  Ausgang.ausWertung (Wertung.und ungerechtfertigteWeigerung schadenDurchVereitelungOderVerzoegerung)
 
-/-- Ist der Zeuge zum Ersatz der durch die Weigerung verursachten Kosten verpflichtet? Ja (`besteht`) bei ungerechtfertigter Weigerung, soweit die Kosten dadurch verursacht sind (Wertung); ob eine Beugestrafe verhängt wurde, ist unerheblich (OGH RS0040576; Satz `beugestrafe_unerheblich_fuer_kostenersatz`).
+/-- Ist der Zeuge zum Ersatz der durch die Weigerung verursachten Kosten verpflichtet? Ja (`besteht`) bei ungerechtfertigter Weigerung (Wertung, siehe `schadenshaftung`), soweit die Kosten dadurch verursacht sind (Wertung); ob eine Beugestrafe verhängt wurde, ist unerheblich (OGH RS0040576; Satz `beugestrafe_unerheblich_fuer_kostenersatz`).
     * @key p326/abs2 -/
-def kostenersatzpflicht (ungerechtfertigteWeigerung : Bool) (_beugestrafeVerhaengt : Bool) (kostenDurchWeigerungVerursacht : Wertung) : Ausgang :=
-  if ungerechtfertigteWeigerung then Ausgang.ausWertung kostenDurchWeigerungVerursacht else .nichtGeregelt
+def kostenersatzpflicht (ungerechtfertigteWeigerung : Wertung) (_beugestrafeVerhaengt : Bool) (kostenDurchWeigerungVerursacht : Wertung) : Ausgang :=
+  Ausgang.ausWertung (Wertung.und ungerechtfertigteWeigerung kostenDurchWeigerungVerursacht)
 
 /-- Ist gegen den Zeugen überdies eine Mutwillensstrafe zu verhängen? Ja (`besteht`), wenn die Weigerung mutwillig war (Wertung: `ja` besteht, `nein` nicht geregelt, `offen` offen); eine Beugestrafe ist dafür nicht nötig (OGH RS0040574; Satz `beugestrafe_unerheblich_fuer_mutwillensstrafe`). Der Betrag unterliegt dem Höchstbetrag des § 220 Abs 1 (`Strafen220.mutwillensstrafeZulaessig`).
     * @key p326/abs3/satz1 -/
@@ -437,8 +442,8 @@ theorem zustaendigkeit_325_beispiele :
 
 /-- § 326 Abs 1 und 3 Satz 2: Zuständigkeiten, Mitteilungspflicht, Entscheidung ohne Verhandlung, Beschlüsse. -/
 theorem zustaendigkeit_326_beispiele :
-    entscheidetUeberFortgang .erkennendesGericht = .besteht ∧ entscheidetUeberFortgang .ersuchterRichter = .ausgeschlossen ∧
-    entscheidetUeberFortgang .beauftragterRichter = .ausgeschlossen ∧
+    entscheidetUeberFortgang .erkennendesGericht = .besteht ∧ entscheidetUeberFortgang .ersuchterRichter = .nichtGeregelt ∧
+    entscheidetUeberFortgang .beauftragterRichter = .nichtGeregelt ∧
     mitteilungAnProzessgericht .ersuchterRichter true true = .besteht ∧ mitteilungAnProzessgericht .ersuchterRichter true false = .ausgeschlossen ∧
     mitteilungAnProzessgericht .beauftragterRichter false false = .nichtGeregelt ∧ mitteilungAnProzessgericht .erkennendesGericht true false = .nichtGeregelt ∧
     ohneMuendlicheVerhandlung .erkennendesGericht = .besteht ∧ ohneMuendlicheVerhandlung .ersuchterRichter = .nichtGeregelt ∧
@@ -447,14 +452,15 @@ theorem zustaendigkeit_326_beispiele :
 
 /-- § 326 Abs 2 und 3 Satz 1: Haftung, Kostenersatz und Mutwillensstrafe samt den offenen und verneinten Wertungen; ohne ungerechtfertigte Weigerung regelt Abs 2 nichts. -/
 theorem folgen_326_beispiele :
-    schadenshaftung true .ja = .besteht ∧ schadenshaftung true .nein = .nichtGeregelt ∧ schadenshaftung true .offen = .offen ∧
-    schadenshaftung false .ja = .nichtGeregelt ∧
-    kostenersatzpflicht true false .ja = .besteht ∧ kostenersatzpflicht true false .nein = .nichtGeregelt ∧
-    kostenersatzpflicht false false .ja = .nichtGeregelt ∧
+    schadenshaftung .ja .ja = .besteht ∧ schadenshaftung .ja .nein = .nichtGeregelt ∧ schadenshaftung .ja .offen = .offen ∧
+    schadenshaftung .nein .ja = .nichtGeregelt ∧ schadenshaftung .offen .ja = .offen ∧ schadenshaftung .offen .nein = .nichtGeregelt ∧
+    kostenersatzpflicht .ja false .ja = .besteht ∧ kostenersatzpflicht .ja false .nein = .nichtGeregelt ∧
+    kostenersatzpflicht .nein false .ja = .nichtGeregelt ∧ kostenersatzpflicht .offen false .ja = .offen ∧
+    kostenersatzpflicht .offen false .nein = .nichtGeregelt ∧
     mutwillensstrafe326 .ja true = .besteht ∧ mutwillensstrafe326 .nein true = .nichtGeregelt ∧ mutwillensstrafe326 .offen false = .offen := by decide
 
 /-- OGH RS0040576: Der Kostenersatz hängt nicht davon ab, ob eine Beugestrafe verhängt wurde (ausgewiesen: Folge der Definition). -/
-theorem beugestrafe_unerheblich_fuer_kostenersatz (u : Bool) (w : Wertung) :
+theorem beugestrafe_unerheblich_fuer_kostenersatz (u : Wertung) (w : Wertung) :
     kostenersatzpflicht u true w = kostenersatzpflicht u false w := rfl
 
 /-- OGH RS0040574: Die Mutwillensstrafe hängt nicht davon ab, ob eine Beugestrafe verhängt wurde (ausgewiesen: Folge der Definition). -/

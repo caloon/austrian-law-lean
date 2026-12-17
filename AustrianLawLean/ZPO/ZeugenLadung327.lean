@@ -55,7 +55,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 327 (3 Tr
 * § 328, OGH **RS0040401** (`ECLI:AT:OGH0002:1958:RS0040401`, 2Ob664/57; 7Ob62/01w; 2001-03-30): »Kein abgesondertes Rechtsmittel, wenn die Vernehmung eines Zeugen im Rechtshilfeweg angeordnet wird. Wenn sich das Gericht die Beschlußfassung über einen Antrag auf Vernehmung von Zeugen vor dem erkennenden Gericht vorbehält, liegt auch keine gerichtliche Entscheidung vor.« Einordnung: Gegen die Anordnung der Vernehmung im Rechtshilfeweg gibt es kein abgesondertes Rechtsmittel, und wenn sich das Gericht die Beschlussfassung vorbehält, liegt keine Entscheidung vor; modelliert in `anordnungImRechtshilfewegAnfechtbar`.
 * § 328, gelesen, nicht verwertet: RS0040593 (das ersuchte Gericht kann die Zweckmäßigkeit des Ersuchens nicht prüfen; modelliert in `Beweisaufnahme276.zweckmaessigkeitPruefbar`), RS0040612 (Untersuchungsgrundsatz im Verfahren nach dem UeKindG: nicht alle Zeugen vor dem erkennenden Gericht; anderes Verfahren, nicht Gegenstand dieses Moduls).
 * § 329, OGH **RS0104144** (`ECLI:AT:OGH0002:1975:RS0104144`, 7Ob299/74; 10Os4/77; 11Os76/79; 13Os48/81; 13Os202/84; 11Os63/87; 13Os10/91 (13Os11/91); 4Ob542/95; 1995-06-13): »Die Nichtangabe des Vornamens eines Zeugen macht einen Beweisantrag noch nicht untauglich.« Einordnung: Die Nichtangabe des Vornamens eines Zeugen macht einen Beweisantrag noch nicht untauglich; modelliert in `untauglichkeitWegenFehlendemVornamen`.
-* § 329, OGH **RWZ0000100** (`ECLI:AT:LG00003:2006:RWZ0000100`, 40R253/06m; 2006-12-13): »Der Vorname des Zeugen ist im Beweisanbot zwingend bekanntzugeben, zumal die Zwangsfolgen für das Ausbleiben eines ordnungsgemäß geladenen Zeugen nur dann anwendbar sind. Die Nichtladung jenes Zeugen stellt keine Mangelhaftigkeit des Verfahrens dar.« Einordnung: Der Vorname ist im Beweisanbot zwingend bekanntzugeben, weil die Zwangsfolgen des Ausbleibens nur bei ordnungsgemäß geladenem Zeugen anwendbar sind (Entscheidung eines Landesgerichts als Rechtsmittelgericht); steht mit dem OGH-Rechtssatz RS0104144 in Spannung (siehe unten) und wird nicht fest verdrahtet.
+* § 329, LG für Zivilrechtssachen Wien **RWZ0000100** (`ECLI:AT:LG00003:2006:RWZ0000100`, 40R253/06m; 2006-12-13): »Der Vorname des Zeugen ist im Beweisanbot zwingend bekanntzugeben, zumal die Zwangsfolgen für das Ausbleiben eines ordnungsgemäß geladenen Zeugen nur dann anwendbar sind. Die Nichtladung jenes Zeugen stellt keine Mangelhaftigkeit des Verfahrens dar.« Einordnung: Der Vorname ist im Beweisanbot zwingend bekanntzugeben, weil die Zwangsfolgen des Ausbleibens nur bei ordnungsgemäß geladenem Zeugen anwendbar sind (Entscheidung eines Landesgerichts als Rechtsmittelgericht); steht mit dem OGH-Rechtssatz RS0104144 in Spannung (siehe unten) und wird nicht fest verdrahtet.
 * § 332, OGH und OLG, gelesen, nicht verwertet im Einzelnen: RW0000386, RW0000918, RW0001026, RW0000917, RS0132303, RW0000181 (alle zu Aufträgen über Kostenvorschüsse, überwiegend für Sachverständigengebühren oder im Außerstreit- und Kartellverfahren; die Frage der Anfechtung ist in `vorschussbeschlussAnfechtbar` nach dem Wortlaut des Abs 2 Satz 2 geführt, die Instanzentscheidungen beruhen auf Gebührenrecht und Verfahrensordnungen außerhalb dieses Moduls), RS0034650 und RS0034625 (Folgen des Nichterlags für das Fortführen des Prozesses, zum Sachverständigenbeweis: nicht modelliert).
 * § 332, OLG **RW0000073** (`ECLI:AT:OLG0009:2002:RW0000073`, 16R203/02v; 2022-09-19; keine wörtliche Wiedergabe): Einordnung: Beschlüsse über Sachverständigengebührenvorschüsse seien über einer früheren Betragsgrenze von 2 500 Euro auch dem Grunde nach anfechtbar, § 332 Abs 2 sei nur sinngemäß anzuwenden; Entscheidung eines Oberlandesgerichts zum Sachverständigenvorschuss, der geltende Text nennt 4 000 Euro (siehe Wortlautfragen); nicht modelliert.
 * § 332, OLG **RW0000700** (`ECLI:AT:OLG0009:2000:RW0000700`, 17R142/00b; 2018-05-28; keine wörtliche Wiedergabe): Einordnung: nennt als Grenze 30 000 Schilling, über der auch die Beweispflicht überprüfbar sei; zu einer früheren Betragsgrenze, durch den geltenden Betrag überholt; nicht modelliert.
@@ -75,11 +75,11 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 327 (3 Tr
 
 * **Betragsgrenzen in § 332 Abs 2 Satz 2:** Oberlandesgerichte nennen frühere Grenzen (2 500 Euro und 30 000 Schilling); der geltende Text nennt 4 000 Euro. Das Modell rechnet nach dem Text (`vorschussbeschlussAnfechtbar`).
 * **Zustellung der ersten Ladung (§ 329 Abs 1 Satz 2):** Der Text sagt, die erstmalige Ladung „hat ohne Zustellnachweis zu erfolgen“; er sagt nicht, was eine Ladung mit Zustellnachweis für die Folgen des Ausbleibens bedeutet (`erstladungOhneZustellnachweis`: ‚verfehlt‘ ist nicht ‚unwirksam‘).
-* **Reichweite der Befugnis in § 328 Abs 1:** Die Ziffern 1 bis 4 sind alternativ gelesen („wenn“); der Text sagt nicht ausdrücklich, ob jede genügt (`richterAufnahmeMoeglich`).
+* **Reichweite der Befugnis in § 328 Abs 1:** Die Ziffern 1 bis 4 sind alternativ gelesen („wenn“); der Text sagt nicht ausdrücklich, ob jede genügt und ob die vier Ziffern abschließend sind. Das Modell lässt jede genügen und hält die Ziffern nicht für abschließend: Fehlt jede, regelt Abs 1 nichts (‚nicht geregelt‘, `richterAufnahmeMoeglich`).
 
 ## Befunde
 
-* **Richter und Wohnung (`richter_aufnahme_beispiele`, `wohnung_328_beispiele`):** Die Aufnahme durch den beauftragten oder ersuchten Richter ist befugt, wenn eine der vier Ziffern feststeht; fehlen alle feststehend, ist sie ausgeschlossen, bei offenen Wertungen offen. Wer die Wohnung nicht verlassen kann oder nicht zum Erscheinen im Gerichtshaus verpflichtet ist, wird in der Wohnung vernommen.
+* **Richter und Wohnung (`richter_aufnahme_beispiele`, `wohnung_328_beispiele`):** Die Aufnahme durch den beauftragten oder ersuchten Richter ist befugt, wenn eine der vier Ziffern feststeht; fehlen alle feststehend, regelt Abs 1 nichts (nicht geregelt, kein Umkehrschluss), bei offenen Wertungen ist es offen. Wer die Wohnung nicht verlassen kann oder nicht zum Erscheinen im Gerichtshaus verpflichtet ist, wird in der Wohnung vernommen.
 * **Ladung vor das erkennende Gericht (`ladung_vor_erkennendes_gericht_beispiele`):** Auf Antrag ist zu laden, wenn der Aufwand der Z 3 betroffen ist und sich die Partei ausdrücklich bereit erklärt; liegt auch Z 2 vor, besteht dieses Antragsrecht nicht (OGH RS0040591).
 * **Ladung (`ladung_329_beispiele`):** Die Ladung ist vom Gericht auszufertigen, enthält Parteien, Gegenstand, Ort und Zeit sowie Belehrungen über Gebühren und Folgen; die erste Ladung ist ohne Zustellnachweis zu erlassen.
 * **Zustellung an Personen mit Dienstverhältnis (`zustellweg_330_beispiele`, `benachrichtigung_331_beispiele`):** Die Wege hängen von der Stellung der Person ab; der Vorgesetzte eines Beamten ist zu benachrichtigen, wenn eine Stellvertretung voraussichtlich nötig ist.
@@ -89,6 +89,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 327 (3 Tr
 
 * Die Zerlegung des RIS-Textes in „§ 328 Abs 4 Satz 2“ und „Satz 3“ beruht auf dem Abkürzungspunkt von „§.“ und zerlegt keinen eigenen Rechtssatz; beide Sätze sind gemeinsam zugeordnet.
 * Kodierung „Norm schweigt“ wie in `UrkundenVorlageVerweigerung305`: `Ausgang.nichtGeregelt`; Pflichten sind erfüllt (`besteht`) oder verfehlt (`ausgeschlossen`), die Folge eines Verstoßes sagt der Text nicht.
+* **Lesart ‚kann … wenn‘ (Befugnis):** Ist die Voraussetzung erfüllt, besteht die Befugnis; fehlt sie, regelt der Satz nichts (‚nicht geregelt‘), kein Umkehrschluss auf ‚ausgeschlossen‘; ist sie offen, ist das Ergebnis offen (§ 328 Abs 1, Satz `richter_aufnahme_beispiele`). Dieselbe Lesart gilt in `ZeugenAusbleiben333`, `ZeugenVernehmung339` und `Sachverstaendige351`.
 * Beträge in Cent: 200 Euro sind 20 000 Cent, 4 000 Euro sind 400 000 Cent (die Zahlen nennt der Text selbst).
 * § 328 Abs 3 (Mitglieder des kaiserlichen Hauses) ist nach der RIS-Anmerkung gegenstandslos (siehe unten).
 
@@ -104,6 +105,8 @@ Nicht abgebildet sind außerdem die Höhe der Zeugengebühren (Gebührenanspruch
 
 `tools/mutiere.py` (`-j 2`): 63 Mutanten, 57 gültig, 55 getötet, 2 überlebt, 6 ungültig. Alle überlebenden Mutanten vertauschen die Operanden von `Wertung.und` oder `Wertung.oder` oder die Argumente einer symmetrischen Funktion; sie sind gleichwertig und daher nicht zu brechen (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`). Sätze ohne brechenden Mutanten (0 von 11): –. Ohne gültigen Mutanten des Werkzeugs: `wuerdigungspflicht`, `zeugenaussageZulaessig`. Von Hand mutiert (das Modul neu übersetzt): `wuerdigungspflicht` mit `befugnis` bricht `wuerdigung_327_beispiele`; `zeugenaussageZulaessig` mit schriftlich `nichtGeregelt` bricht `rechtshilfe_328_beispiele`.
 
+Nach den Review-Fixes (17. 12. 2026; `richterAufnahmeMoeglich`, `ladungVorErkennendesGericht`, `-j 2`): 10 Mutanten, 9 gültig, 8 getötet, 1 überlebt (Vertauschen der Operanden von `Wertung.oder`, gleichwertig). Von Hand mutiert (getötet): `ladungVorErkennendesGericht` ohne die Prüfung der Umstände der Z 3 (Wertung `nein`) bricht `ladung_vor_erkennendes_gericht_beispiele`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 327, 328, 329, 330, 331, 332 ZPO, OGH RS0036711, RS0040584, RS0040591, RS0104144, RS0040614 | `richter_aufnahme_beispiele`, `vorschuss_332_grenzen`, `ladung_vor_erkennendes_gericht_beispiele`, `anfechtung_332_grenzen`
@@ -112,7 +115,6 @@ namespace AustrianLawLean.ZPO.ZeugenLadung327
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 
 /-! ## Würdigung der Zeugenaussage (§ 327) -/
 
@@ -131,14 +133,14 @@ def bindungAnWuerdigungErstgericht (imRechtshilfewegVernommen : Bool) : Ausgang 
 
 /-! ## Beweisaufnahme durch den beauftragten oder ersuchten Richter (§ 328) -/
 
-/-- Kann die Aufnahme des Zeugenbeweises durch einen beauftragten oder ersuchten Richter erfolgen? Befugt (`besteht`), wenn eine der vier Ziffern feststeht: die Vernehmung an Ort und Stelle der Ermittlung der Wahrheit förderlich erscheint (Z 1), die Beweisaufnahme vor dem erkennenden Gericht erheblichen Schwierigkeiten unterliegen würde (Z 2), die Vernehmung dort mit Rücksicht auf Entschädigung und Kosten einen unverhältnismäßig großen Aufwand verursachen würde (Z 3) oder der Zeuge am Erscheinen gehindert ist (Z 4); fehlen alle feststehend, ausgeschlossen; sonst offen. Z 1 bis 3 sind Wertungen.
+/-- Kann die Aufnahme des Zeugenbeweises durch einen beauftragten oder ersuchten Richter erfolgen? Befugt (`besteht`), wenn eine der vier Ziffern feststeht: die Vernehmung an Ort und Stelle der Ermittlung der Wahrheit förderlich erscheint (Z 1), die Beweisaufnahme vor dem erkennenden Gericht erheblichen Schwierigkeiten unterliegen würde (Z 2), die Vernehmung dort mit Rücksicht auf Entschädigung und Kosten einen unverhältnismäßig großen Aufwand verursachen würde (Z 3) oder der Zeuge am Erscheinen gehindert ist (Z 4); fehlen alle feststehend, regelt Abs 1 nichts (`nichtGeregelt`; Lesart ‚kann … wenn‘ im Modulkopf: die vier Ziffern gelten nicht als abschließend); sonst offen. Z 1 bis 3 sind Wertungen.
     * @key p328/abs1/satz1
     * @key p328/abs1/z1
     * @key p328/abs1/z2
     * @key p328/abs1/z3
     * @key p328/abs1/z4 -/
 def richterAufnahmeMoeglich (z1Foerderlich z2ErheblicheSchwierigkeiten z3UnverhaeltnismaessigerAufwand : Wertung) (z4AmErscheinenGehindert : Bool) : Ausgang :=
-  befugnis (Wertung.oder z1Foerderlich (Wertung.oder z2ErheblicheSchwierigkeiten (Wertung.oder z3UnverhaeltnismaessigerAufwand (Wertung.ofBool z4AmErscheinenGehindert))))
+  Ausgang.ausWertung (Wertung.oder z1Foerderlich (Wertung.oder z2ErheblicheSchwierigkeiten (Wertung.oder z3UnverhaeltnismaessigerAufwand (Wertung.ofBool z4AmErscheinenGehindert))))
 
 /-- Wird der Zeuge in seiner Wohnung vernommen? Ja (`besteht`), wenn er infolge Krankheit, Gebrechlichkeit oder aus anderen Gründen außerstande ist, die Wohnung zum Zwecke der Vernehmung zu verlassen (Wertung), oder infolge bestehender Anordnungen nicht verpflichtet ist, im Gerichtshaus zu erscheinen (Tatsache); sonst regelt Abs 2 nichts (`nichtGeregelt`).
     * @key p328/abs2 -/
@@ -153,16 +155,16 @@ inductive Bereitschaft where
   | nichtAusdruecklich
   deriving DecidableEq, Repr
 
-/-- Sind Zeugen auf Antrag zur Vernehmung vor das erkennende Gericht zu laden? Ja (`besteht`), wenn die Umstände der Z 3 vorliegen, ein Antrag gestellt ist, die Partei ausdrücklich bereit ist, den über die Kosten der Beweisaufnahme durch den ersuchten Richter hinausgehenden Aufwand ohne Ersatzanspruch zu tragen, und nicht zugleich Z 2 feststeht (OGH RS0040591: dann kein Antragsrecht); ist Z 2 offen, offen; fehlt die ausdrückliche Erklärung, ausgeschlossen; ohne Antrag oder ohne die Umstände der Z 3 regelt Abs 4 Satz 1 nichts (`nichtGeregelt`).
+/-- Sind Zeugen auf Antrag zur Vernehmung vor das erkennende Gericht zu laden? Ja (`besteht`), wenn die Umstände der Z 3 vorliegen (Wertung, wie in `richterAufnahmeMoeglich`), ein Antrag gestellt ist, die Partei ausdrücklich bereit ist, den über die Kosten der Beweisaufnahme durch den ersuchten Richter hinausgehenden Aufwand ohne Ersatzanspruch zu tragen, und nicht zugleich Z 2 feststeht (OGH RS0040591: dann kein Antragsrecht). Feststehend schlägt offen: Ohne Antrag oder bei feststehend fehlenden Umständen der Z 3 regelt Abs 4 Satz 1 nichts (`nichtGeregelt`); steht Z 2 fest, ausgeschlossen; fehlt die ausdrückliche Erklärung, ausgeschlossen; sonst, wenn Z 2 oder die Umstände der Z 3 offen sind, offen.
     * @key p328/abs4/satz1 -/
-def ladungVorErkennendesGericht (antragGestellt z3Umstaende : Bool) (b : Bereitschaft) (z2Erhebliche : Wertung) : Ausgang :=
-  if !antragGestellt || !z3Umstaende then .nichtGeregelt
+def ladungVorErkennendesGericht (antragGestellt : Bool) (z3Umstaende : Wertung) (b : Bereitschaft) (z2Erhebliche : Wertung) : Ausgang :=
+  if !antragGestellt || z3Umstaende = .nein then .nichtGeregelt
   else if z2Erhebliche = .ja then .ausgeschlossen
   else match b with
     | .nichtAusdruecklich => .ausgeschlossen
-    | .ausdruecklich => match z2Erhebliche with
-      | .nein => .besteht
-      | _ => .offen
+    | .ausdruecklich => match z2Erhebliche, z3Umstaende with
+      | .nein, .ja => .besteht
+      | _, _ => .offen
 
 /-- Die Form, in der ein Zeuge aussagt. -/
 inductive Aussageform where
@@ -265,7 +267,7 @@ inductive Ladungsweg where
   | anVorgesetzte
   deriving DecidableEq, Repr
 
-/-- Welcher Weg gilt für diese Person? Für die genannten Gruppen der Weg des Satzes; für andere Personen regeln §§ 330 nichts (`none`).
+/-- Welcher Weg gilt für diese Person? Für die genannten Gruppen der Weg des Satzes; für andere Personen regelt § 330 nichts (`none`).
     * @key p330/abs1
     * @key p330/abs2/satz1
     * @key p330/abs2/satz2 -/
@@ -342,13 +344,13 @@ theorem wuerdigung_327_beispiele :
     gegenbeweisantragTauglich true = .nichtGeregelt ∧ gegenbeweisantragTauglich false = .ausgeschlossen ∧
     bindungAnWuerdigungErstgericht true = .ausgeschlossen ∧ bindungAnWuerdigungErstgericht false = .nichtGeregelt := by decide
 
-/-- Richter: Eine Ziffer genügt (jede einzeln), fehlen alle, ausgeschlossen; offene Wertungen bleiben offen, ein feststehender Grund schlägt eine offene Wertung. -/
+/-- Richter: Eine Ziffer genügt (jede einzeln), fehlen alle, regelt Abs 1 nichts (Lesart ‚kann … wenn‘: kein Umkehrschluss auf ‚ausgeschlossen‘); offene Wertungen bleiben offen, ein feststehender Grund schlägt eine offene Wertung. -/
 theorem richter_aufnahme_beispiele :
     richterAufnahmeMoeglich .ja .nein .nein false = .besteht ∧
     richterAufnahmeMoeglich .nein .ja .nein false = .besteht ∧
     richterAufnahmeMoeglich .nein .nein .ja false = .besteht ∧
     richterAufnahmeMoeglich .nein .nein .nein true = .besteht ∧
-    richterAufnahmeMoeglich .nein .nein .nein false = .ausgeschlossen ∧
+    richterAufnahmeMoeglich .nein .nein .nein false = .nichtGeregelt ∧
     richterAufnahmeMoeglich .offen .nein .nein false = .offen ∧
     richterAufnahmeMoeglich .offen .nein .nein true = .besteht ∧
     richterAufnahmeMoeglich .offen .ja .offen false = .besteht := by decide
@@ -359,15 +361,19 @@ theorem wohnung_328_beispiele :
     vernehmungInWohnung .nein false = .nichtGeregelt ∧ vernehmungInWohnung .offen false = .offen ∧
     vernehmungInWohnung .offen true = .besteht := by decide
 
-/-- Ladung vor das erkennende Gericht: Antrag, Z 3, ausdrückliche Erklärung; Z 2 schließt das Antragsrecht aus (OGH RS0040591), eine nur offene Z 2 lässt es offen; ohne Antrag oder Z 3 regelt der Satz nichts. -/
+/-- Ladung vor das erkennende Gericht: Antrag, Z 3, ausdrückliche Erklärung; Z 2 schließt das Antragsrecht aus (OGH RS0040591), eine nur offene Z 2 oder offene Umstände der Z 3 lassen es offen; ohne Antrag oder bei feststehend fehlenden Umständen der Z 3 regelt der Satz nichts (feststehend vor offen). -/
 theorem ladung_vor_erkennendes_gericht_beispiele :
-    ladungVorErkennendesGericht true true .ausdruecklich .nein = .besteht ∧
-    ladungVorErkennendesGericht true true .nichtAusdruecklich .nein = .ausgeschlossen ∧
-    ladungVorErkennendesGericht true true .ausdruecklich .ja = .ausgeschlossen ∧
-    ladungVorErkennendesGericht true true .nichtAusdruecklich .ja = .ausgeschlossen ∧
-    ladungVorErkennendesGericht true true .ausdruecklich .offen = .offen ∧
-    ladungVorErkennendesGericht false true .ausdruecklich .nein = .nichtGeregelt ∧
-    ladungVorErkennendesGericht true false .ausdruecklich .nein = .nichtGeregelt := by decide
+    ladungVorErkennendesGericht true .ja .ausdruecklich .nein = .besteht ∧
+    ladungVorErkennendesGericht true .ja .nichtAusdruecklich .nein = .ausgeschlossen ∧
+    ladungVorErkennendesGericht true .ja .ausdruecklich .ja = .ausgeschlossen ∧
+    ladungVorErkennendesGericht true .ja .nichtAusdruecklich .ja = .ausgeschlossen ∧
+    ladungVorErkennendesGericht true .ja .ausdruecklich .offen = .offen ∧
+    ladungVorErkennendesGericht false .ja .ausdruecklich .nein = .nichtGeregelt ∧
+    ladungVorErkennendesGericht true .nein .ausdruecklich .nein = .nichtGeregelt ∧
+    ladungVorErkennendesGericht true .offen .ausdruecklich .nein = .offen ∧
+    ladungVorErkennendesGericht true .offen .ausdruecklich .ja = .ausgeschlossen ∧
+    ladungVorErkennendesGericht true .offen .nichtAusdruecklich .nein = .ausgeschlossen ∧
+    ladungVorErkennendesGericht true .nein .ausdruecklich .offen = .nichtGeregelt := by decide
 
 /-- Rechtsprechung zu § 328: Mündlich ja, schriftlich nein; Verlesung ohne Einspruch kein Mangel; Nichtigkeit bei Übertragung ohne Bedachtnahme; keine abgesonderte Anfechtung der Anordnung. -/
 theorem rechtshilfe_328_beispiele :

@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.ZeugenLadung327
 /-!
 # Ablauf der Zeugenvernehmung (§§ 339 bis 344 ZPO)
 
-Das Modul erfasst die Belehrung über die Verweigerungsrechte, die Einzelvernehmung, die Leitung der Vernehmung, das Verbot des Entfernens und die Gegenüberstellung (§ 339), die Befragung zur Person und zur Glaubwürdigkeit, die Fragen des Gerichts (§ 340), das Fragerecht der Parteien (§ 341), die Entscheidung über bestrittene oder unangemessene Fragen (§ 342), die Aufzeichnung der Aussage im Protokoll samt Pflichtvermerken (§ 343) sowie die wiederholte Vernehmung und die Versicherung unter Berufung auf den früheren Eid (§ 344). Wo der Text ein Erachten oder eine Notwendigkeit nennt (nothwendig, unzulässig, unangemessen), steht eine **Wertung** mit offenem Ausgang; wo er schweigt, antwortet das Modell `nichtGeregelt`. Pflicht erfüllt heißt `besteht`, Pflicht verfehlt `ausgeschlossen`; „kann“ ist eine Befugnis. Die Einzelheiten der Parteibeteiligung stehen in `BeweisaufnahmeAkten286` (§ 289) und werden hier nur verwendet.
+Das Modul erfasst die Belehrung über die Verweigerungsrechte, die Einzelvernehmung, die Leitung der Vernehmung, das Verbot des Entfernens und die Gegenüberstellung (§ 339), die Befragung zur Person und zur Glaubwürdigkeit, die Fragen des Gerichts (§ 340), das Fragerecht der Parteien (§ 341), die Entscheidung über bestrittene oder unangemessene Fragen (§ 342), die Aufzeichnung der Aussage im Protokoll samt Pflichtvermerken (§ 343) sowie die wiederholte Vernehmung und die Versicherung unter Berufung auf den früheren Eid (§ 344). Wo der Text ein Erachten oder eine Notwendigkeit nennt (nothwendig, unzulässig, unangemessen), steht eine **Wertung** mit offenem Ausgang; wo er schweigt, antwortet das Modell `nichtGeregelt`. Pflicht erfüllt heißt `besteht`, Pflicht verfehlt `ausgeschlossen`; „kann … wenn“ ist eine Befugnis (Lesart in den Annahmen). Die Einzelheiten der Parteibeteiligung stehen in `BeweisaufnahmeAkten286` (§ 289) und werden hier nur verwendet.
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 339 (`NOR12020475`), § 340 (`NOR40105207`), § 341 (`NOR12020477`), § 342 (`NOR12020478`), § 343 (`NOR12020479`), § 344 (`NOR12020480`).
 
@@ -46,19 +46,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 339 (5 Treffer), § 340 (2), § 341 (2), § 342 (1), § 343 (2), § 344 (1). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 339, OGH **RW0001066** (`ECLI:AT:OLG0009:2024:RW0001066`, 2R129/23i; 2024-02-29): »Der Umstand, dass ein Zeuge entgegen § 339 Abs 2 ZPO in Anwesenheit später abzuhörender Zeugen vernommen wird, verwirklicht keinen Verfahrensmangel, sondern ist im Rahmen der Beweiswürdigung zu berücksichtigen.« Einordnung: Die Vernehmung eines Zeugen entgegen § 339 Abs 2 in Anwesenheit später abzuhörender Zeugen ist kein Verfahrensmangel, sondern bei der Beweiswürdigung zu berücksichtigen; modelliert in `verstossGegenEinzelvernehmungAlsMangel`.
+* § 339, OLG Wien **RW0001066** (`ECLI:AT:OLG0009:2024:RW0001066`, 2R129/23i; 2024-02-29): »Der Umstand, dass ein Zeuge entgegen § 339 Abs 2 ZPO in Anwesenheit später abzuhörender Zeugen vernommen wird, verwirklicht keinen Verfahrensmangel, sondern ist im Rahmen der Beweiswürdigung zu berücksichtigen.« Einordnung: Die Vernehmung eines Zeugen entgegen § 339 Abs 2 in Anwesenheit später abzuhörender Zeugen ist kein Verfahrensmangel, sondern bei der Beweiswürdigung zu berücksichtigen; modelliert in `verstossGegenEinzelvernehmungAlsMangel`.
 * § 339, OGH **RS0040529** (`ECLI:AT:OGH0002:1974:RS0040529`, 2Ob236/74; 4Ob405/79; 1Ob572/80; 6Ob88/16h; 2016-05-30): »Die Entscheidung, ob Zeugen zum Zwecke der Wahrheitsfindung gegenüberzustellen sind, oder ob die Gegenüberstellung mit Rücksicht auf Klarheit, Bestimmtheit und Unzweideutigkeit einer der beiden Aussagen unterbleiben kann, fällt ausschließlich in das Gebiet der Beweiswürdigung.« Einordnung: Ob Zeugen gegenübergestellt werden oder die Gegenüberstellung unterbleiben kann, fällt ausschließlich in das Gebiet der Beweiswürdigung; modelliert in `unterbleibenDerGegenueberstellungAlsMangel` (kein Verfahrensmangel).
 * § 339, OGH **RS0108824** (`ECLI:AT:OGH0002:1997:RS0108824`, 1Ob310/97p; 6Ob252/08i; 2009-01-15): »Gründe, die eine Aussageverweigerung rechtfertigen können, sind nicht von Amts wegen wahrzunehmen. Es ist allein Sache des Zeugen, Gründe für eine Aussageverweigerung vorzubringen.« Einordnung: Gründe der Aussageverweigerung sind nicht von Amts wegen wahrzunehmen, es ist allein Sache des Zeugen, sie vorzubringen; modelliert in `ZeugnisVerweigerung320.vonAmtswegenWahrzunehmen`; die Belehrung nach § 339 Abs 1 bleibt davon unberührt (`belehrungErfolgt`).
-* § 339, OGH **RSP0000007** (`ECLI:AT:LG00199:2000:RSP0000007`, 36R78/00i; 2000-03-24): »Das Betreten einer an sich öffentlich zugänglichen, allerdings von der Klägerin gemieteten Rasenfläche vor ihrem Veranstaltungsgelände zu Demonstrationszwecken ist keine Besitzstörung, wenn die Beklagten nach einer Verweildauer von 3 bis 10 Minuten einer Aufforderung der Sicherheitsorgane, die Wiese zu verlassen, weil es sich um Privatgrund handle, sofort Folge leisten. Bei Vertretung zweier Beklagter durch einen Rechtsanwalt ist davon auszugehen, dass der Anwalt von beiden nach Kopfteilen entlohnt wird. Ein Kostenzuspruch an beide Beklagte mit einem Gesamtbetrag ist so auszulegen, dass jedem nur ein Kopfteil der Gesamtkostenforderung zustehen soll. Aktivzitate: MietSlg 29.021; MietSlg 30.013; REDOK 1247« Einordnung: Der Rechtssatz betrifft die Besitzstörung durch das Betreten einer Rasenfläche und die Aufteilung von Anwaltskosten auf zwei Beklagte nach Kopfteilen; ohne Bezug zur Belehrung oder Einzelvernehmung der Zeugen, der Treffer ist ein Sammelrechtssatz; nicht modelliert.
+* § 339, Landesgericht **RSP0000007** (`ECLI:AT:LG00199:2000:RSP0000007`, 36R78/00i; 2000-03-24): »Das Betreten einer an sich öffentlich zugänglichen, allerdings von der Klägerin gemieteten Rasenfläche vor ihrem Veranstaltungsgelände zu Demonstrationszwecken ist keine Besitzstörung, wenn die Beklagten nach einer Verweildauer von 3 bis 10 Minuten einer Aufforderung der Sicherheitsorgane, die Wiese zu verlassen, weil es sich um Privatgrund handle, sofort Folge leisten. Bei Vertretung zweier Beklagter durch einen Rechtsanwalt ist davon auszugehen, dass der Anwalt von beiden nach Kopfteilen entlohnt wird. Ein Kostenzuspruch an beide Beklagte mit einem Gesamtbetrag ist so auszulegen, dass jedem nur ein Kopfteil der Gesamtkostenforderung zustehen soll. Aktivzitate: MietSlg 29.021; MietSlg 30.013; REDOK 1247« Einordnung: Der Rechtssatz betrifft die Besitzstörung durch das Betreten einer Rasenfläche und die Aufteilung von Anwaltskosten auf zwei Beklagte nach Kopfteilen; ohne Bezug zur Belehrung oder Einzelvernehmung der Zeugen, der Treffer ist ein Sammelrechtssatz; nicht modelliert.
 * § 339, OGH **RS0040544** (`ECLI:AT:OGH0002:1988:RS0040544`, 13Os69/88; 1988-09-22): »Selbst eine aussagewillige Partei hat das Recht des § 321 ZPO auf Verweigerung der Beantwortung einzelner Fragen (mit Ausnahme des § 380 Abs 1, zweiter Satz, ZPO), sei die Aussage beeidet oder unbeeidet. Demnach ist auch die aussagewillige Partei zwingend wie ein Zeuge über das Recht der Verweigerung nach § 321 ZPO (mit Ausnahme des Abs 1 Z 2) zu belehren.« Einordnung: Auch die aussagewillige Partei hat das Recht des § 321 auf Verweigerung der Beantwortung einzelner Fragen (mit Ausnahme des § 380 Abs 1 zweiter Satz) und ist deshalb wie ein Zeuge über das Verweigerungsrecht nach § 321 (mit Ausnahme von Abs 1 Z 2) zu belehren; modelliert in `belehrungErfolgt` (Fall `aussagewilligePartei`).
 * § 340, OGH **RS0040532** (`ECLI:AT:OGH0002:1983:RS0040532`, 4Ob311/83; 1Ob28/86; 10Ob127/00z; 3Ob235/01g; 6Ob84/09k; 10Ob37/15m; 4Ob26/18d; 2018-02-20): »Durch die Vorgangsweise des Prozessgerichtes erster Instanz, welches seine Feststellungen ausschließlich auf zwei "eidesstättige Erklärungen" gestützt hat, ohne deren Verfasser in der mündlichen Streitverhandlung als Zeugen zu vernehmen, wurde das Gebot der Mündlichkeit des Zeugenbeweises missachtet und damit eines der Grundprinzipien des österreichischen Verfahrensrechtes verletzt.« Einordnung: Stützt das Gericht seine Feststellungen ausschließlich auf zwei eidesstättige Erklärungen, ohne deren Verfasser mündlich als Zeugen zu vernehmen, verletzt es das Gebot der Mündlichkeit des Zeugenbeweises; modelliert in `ZeugenLadung327.zeugenaussageZulaessig` (Aussageform schriftlich).
 * § 340, OGH **RS0036711** (`ECLI:AT:OGH0002:1986:RS0036711`, 1Ob28/86; 10Ob127/00z; 3Ob235/01g; 9Ob106/03h; 10Ob37/15m; 1Ob39/15i; 2015-10-22): »Zeugen sind im Verfahren mündlich zu vernehmen; schriftliche Zeugenaussagen sind dem österreichischen Recht fremd. Schriftliche Zeugenaussagen laufen sowohl dem Grundsatz der Unmittelbarkeit als auch dem Gebot der Mündlichkeit zuwider und sind somit als Beweismittel unzulässig.« Einordnung: Zeugen sind mündlich zu vernehmen, schriftliche Zeugenaussagen sind als Beweismittel unzulässig (Unmittelbarkeit, Mündlichkeit); modelliert in `ZeugenLadung327.zeugenaussageZulaessig`, hier nicht wiederholt.
-* § 341, OGH **RI0100196** (`ECLI:AT:OLG0819:2023:RI0100196`, 13Ra30/23v; 23Rs4/24w; 2024-02-27): »Hat es eine rechtsanwaltlich vertretene Partei unterlassen, im Zuge einer Parteieneinvernahme der Gegenpartei an diese in einer ganz bestimmten, nun in der Berufung aufgeworfenen Richtung weitergehende Detailfragen zu stellen (§§ 380 Abs 1 iVm 341 Abs 1 und 289 Abs 1 ZPO), bedeutet dies ein der berufungswerbenden Partei zuzurechnendes (§ 39 ZPO) Versäumnis: Wenn die rechtsfreundliche Vertretung der Berufungswerberin die Gelegenheit verstreichen ließ, selbst solche ergänzenden Fragen zu stellen, kann das Unterbleiben weiterer Klarstellungen weder als Verfahrensmangel noch als Mangel des Beweisverfahrens erfolgreich geltend gemacht werden.« Einordnung: Lässt eine anwaltlich vertretene Partei die Gelegenheit zu weiteren Detailfragen bei der Parteieneinvernahme verstreichen, ist das ihr zuzurechnendes Versäumnis und kein Verfahrensmangel; modelliert in `BeweisaufnahmeAkten286.unterlasseneFrageAlsMangel`, hier nicht wiederholt.
+* § 341, OLG Innsbruck **RI0100196** (`ECLI:AT:OLG0819:2023:RI0100196`, 13Ra30/23v; 23Rs4/24w; 2024-02-27): »Hat es eine rechtsanwaltlich vertretene Partei unterlassen, im Zuge einer Parteieneinvernahme der Gegenpartei an diese in einer ganz bestimmten, nun in der Berufung aufgeworfenen Richtung weitergehende Detailfragen zu stellen (§§ 380 Abs 1 iVm 341 Abs 1 und 289 Abs 1 ZPO), bedeutet dies ein der berufungswerbenden Partei zuzurechnendes (§ 39 ZPO) Versäumnis: Wenn die rechtsfreundliche Vertretung der Berufungswerberin die Gelegenheit verstreichen ließ, selbst solche ergänzenden Fragen zu stellen, kann das Unterbleiben weiterer Klarstellungen weder als Verfahrensmangel noch als Mangel des Beweisverfahrens erfolgreich geltend gemacht werden.« Einordnung: Lässt eine anwaltlich vertretene Partei die Gelegenheit zu weiteren Detailfragen bei der Parteieneinvernahme verstreichen, ist das ihr zuzurechnendes Versäumnis und kein Verfahrensmangel; modelliert in `BeweisaufnahmeAkten286.unterlasseneFrageAlsMangel`, hier nicht wiederholt.
 * § 341, OGH **RS0040376** (`ECLI:AT:OGH0002:1971:RS0040376`, 1Ob85/71; 1Ob102/74; 7Ob76/75; 7Ob53/75; 4Ob340/78; 1Ob520/81; 3Ob585/81; 6Ob724/83; 7Ob686/88; 3Ob111/01x; 6Ob245/07h; 1Ob116/08b; 9Ob47/08i; 6Ob216/14d; 4Ob88/18x; 2018-06-11): »Den Parteien steht auch bei einer vom Gericht angeordneten schriftlichen Begutachtung das Fragerecht zu; auch sie (und nicht nur das Gericht) können das "Verlangen" im Sinne des § 357, 2.Satz stellen (unter Heranziehung der Lehre Pollaks und Neumanns gegen jene Faschings).« Einordnung: Den Parteien steht auch bei einer vom Gericht angeordneten schriftlichen Begutachtung das Fragerecht zu; modelliert in `BeweisaufnahmeAkten286.fragerecht` (Befragter schriftlich begutachtender Sachverständiger); betrifft den Sachverständigen, nicht den Zeugen, und steht bei § 357.
 * § 342, OGH **RS0040376** (`ECLI:AT:OGH0002:1971:RS0040376`, 1Ob85/71; 1Ob102/74; 7Ob76/75; 7Ob53/75; 4Ob340/78; 1Ob520/81; 3Ob585/81; 6Ob724/83; 7Ob686/88; 3Ob111/01x; 6Ob245/07h; 1Ob116/08b; 9Ob47/08i; 6Ob216/14d; 4Ob88/18x; 2018-06-11): »Den Parteien steht auch bei einer vom Gericht angeordneten schriftlichen Begutachtung das Fragerecht zu; auch sie (und nicht nur das Gericht) können das "Verlangen" im Sinne des § 357, 2.Satz stellen (unter Heranziehung der Lehre Pollaks und Neumanns gegen jene Faschings).« Einordnung: Dieselbe Entscheidung ist auch zu § 342 abgefragt; Fragerecht bei schriftlicher Begutachtung, siehe zu § 341; für die Entscheidung über bestrittene Fragen nach § 342 enthält der Rechtssatz keine eigene Regel; nicht modelliert.
 * § 343, OGH **RS0037253** (`ECLI:AT:OGH0002:1956:RS0037253`, 7Ob373/56; 2Ob100/67; 1967-04-28): »Es handelt sich um eine Protokollierungserleichterung, wenn es im Verhandlungsprotokoll des Berufungsgerichtes heißt, daß Zeugen und Parteien angegeben haben "wie in ersten Instanz".« Einordnung: Der Verweis „wie in erster Instanz“ im Verhandlungsprotokoll des Berufungsgerichts ist eine Protokollierungserleichterung; Einordnung ohne eigene Rechtsfolge, nicht modelliert.
 * § 343, OGH **RS0040536** (`ECLI:AT:OGH0002:1954:RS0040536`, 5Os264/54; 1954-12-10): »Die Zeugenaussage ist nach Abschluß der Protokollierung als beendet anzusehen und eine in einem späteren Zeitpunkt in einer neuerlichen Verhandlung erfolgte neuerliche Vernehmung als neue, selbständige Zeugenaussage zu werten.« Einordnung: Nach Abschluss der Protokollierung gilt die Zeugenaussage als beendet; eine spätere neuerliche Vernehmung ist eine neue, selbständige Zeugenaussage; modelliert in `neueSelbstaendigeAussage`.
-* § 344, OGH **RS0040538** (`ECLI:AT:OGH0002:1954:RS0040538`, 5Os264/54; 1954-12-10): »Die Erinnerung an den abgelegten Eid hat dieselbe Wirkung wie die neuerliche Ablegung des Eides.« Einordnung: Die Erinnerung an den abgelegten Eid hat dieselbe Wirkung wie die neuerliche Ablegung des Eides; modelliert in `eidwirkung` (Satz `eidwirkung_gleich`).
+* § 344, OGH **RS0040538** (`ECLI:AT:OGH0002:1954:RS0040538`, 5Os264/54; 1954-12-10): »Die Erinnerung an den abgelegten Eid hat dieselbe Wirkung wie die neuerliche Ablegung des Eides.« Einordnung: Die Erinnerung an den abgelegten Eid hat dieselbe Wirkung wie die neuerliche Ablegung des Eides; nicht modelliert: Der Rechtssatz sagt nur, dass die Wirkung gleich ist; das wäre eine Konstante (beide Formen ‚besteht‘) und keine Rechenregel. Die Anordnung der Versicherung statt des Eides steht in `versicherungStattEid`.
 
 ## Spannungen
 
@@ -72,15 +72,16 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 339 (5 Tr
 
 ## Befunde
 
-* **Belehrung und Einzelvernehmung (`belehrung_339_beispiele`, `vernehmung_339_beispiele`):** Zeugen sind über die Verweigerungsrechte zu belehren, aussagewillige Parteien ebenso (ausgenommen die Ausnahme der Z 2); die Einzelvernehmung ist Pflicht, ihr Verstoß ist aber kein Verfahrensmangel (OGH RW0001066), ebenso das Unterbleiben der Gegenüberstellung (OGH RS0040529).
+* **Belehrung und Einzelvernehmung (`belehrung_339_beispiele`, `vernehmung_339_beispiele`):** Zeugen sind über die Verweigerungsrechte zu belehren, aussagewillige Parteien ebenso (ausgenommen die Ausnahme der Z 2); die Einzelvernehmung ist Pflicht, ihr Verstoß ist aber kein Verfahrensmangel (OLG Wien RW0001066), ebenso das Unterbleiben der Gegenüberstellung (OGH RS0040529).
 * **Wohnort (`personalien_340_beispiele`):** Die Befragung zum Wohnort hat zu unterbleiben, wenn die Voraussetzungen des § 76 Abs 2 vorliegen (`SchriftsatzInhalt.absehenVonZeugenWohnort`); bleiben sie offen, bleibt die Befragung offen.
 * **Fragen (`fragerecht_341_beispiele`, `fragen_342_beispiele`):** Das Fragerecht der Parteien richtet sich nach § 289 (`BeweisaufnahmeAkten286.fragerecht`); die Entscheidung des beauftragten oder ersuchten Richters über bestrittene Fragen ist vorläufig und vom erkennenden Gericht abänderbar.
-* **Protokoll (`protokoll_343_beispiele`) und Wiederholung (`wiederholung_344_beispiele`, `eidwirkung_gleich`):** Die Vermerke über Eid, anwesende Parteien und Einwendungen sind Pflicht; die Erinnerung an den früheren Eid wirkt wie ein neuer Eid (OGH RS0040538).
+* **Protokoll (`protokoll_343_beispiele`) und Wiederholung (`wiederholung_344_beispiele`):** Die Vermerke über Eid, anwesende Parteien und Einwendungen sind Pflicht; bei wiederholter oder nachträglicher Vernehmung kann die Versicherung unter Berufung auf den früheren Eid angeordnet werden (die gleiche Wirkung nach OGH RS0040538 ist nicht modelliert, siehe Rechtsprechung).
 
 **Annahmen:**
 
 * Die Zerlegung des RIS-Textes in „§ 339 Abs 1 Satz 1“ und „Satz 2“, „§ 341 Abs 1 Satz 1“ und „Satz 2“ beruht auf dem Abkürzungspunkt von „§.“ und zerlegt keinen eigenen Rechtssatz: Beide Teile gehören zu einem Satz und sind gemeinsam zugeordnet.
-* Kodierung wie in `ZeugnisVerweigerung320` und `ZeugenAusbleiben333`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, „kann“ = Befugnis (`befugnis`), ‚Norm schweigt‘ = `nichtGeregelt`.
+* Kodierung wie in `ZeugnisVerweigerung320` und `ZeugenAusbleiben333`: Pflicht erfüllt = `besteht`, verfehlt = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
+* **Lesart ‚kann … wenn‘:** Das Gesetz nennt die Voraussetzung einer Befugnis neben der Grundregel. Ist sie erfüllt, besteht die Befugnis; fehlt sie, regelt der Satz nichts (‚nicht geregelt‘), kein Umkehrschluss auf ‚ausgeschlossen‘; ist sie offen, ist das Ergebnis offen (§ 342 Abs 2, Satz `lesart_kann_wenn_342`). Ausdrückliche Ausschlüsse („muss in jedem Falle“, „nur“) bleiben ‚ausgeschlossen‘.
 * Die „richterliche Erlaubnis“ zum Entfernen (§ 339 Abs 3) ist als erteilt oder nicht erteilt eingegeben; wer sie erteilt, sagt der Text nicht.
 * Die Religionsfrage (§ 340 Abs 1 Satz 4) setzt voraus, dass der Zeuge beeidet werden soll; ohne Beeidigung regelt der Satz nichts.
 
@@ -90,17 +91,18 @@ Nicht abgebildet sind die Beweiswürdigung, die Rechtsmittel gegen die Entscheid
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`): 58 Mutanten, 53 gültig, 52 getötet, 1 überlebt, 5 ungültig. Alle überlebenden Mutanten vertauschen die Operanden von `Wertung.und` oder `Wertung.oder` oder die Argumente einer symmetrischen Funktion; sie sind gleichwertig und daher nicht zu brechen (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`). Sätze ohne brechenden Mutanten (1 von 9): `eidwirkung_gleich`. Ohne gültigen Mutanten des Werkzeugs: `gegenueberstellungMoeglich`, `befragungZurPerson`, `glaubwuerdigkeitsfragen`, `senatsmitgliedFragerecht`, `entscheidungVorlaeufig`, `eidwirkung`. Von Hand mutiert (das Modul neu übersetzt, alle getötet): `gegenueberstellungMoeglich` mit `befugnis` bricht `belehrung_339_beispiele`; `befragungZurPerson` (Wohnort offen, Name) und `glaubwuerdigkeitsfragen` mit `befugnis` und `senatsmitgliedFragerecht` brechen `personalien_340_beispiele`; `entscheidungVorlaeufig` bricht `fragen_342_beispiele`; `eidwirkung` mit der Erinnerung `nichtGeregelt` bricht `eidwirkung_gleich` und `wiederholung_344_beispiele`.
+`tools/mutiere.py` (`-j 2`): 58 Mutanten, 53 gültig, 52 getötet, 1 überlebt, 5 ungültig. Alle überlebenden Mutanten vertauschen die Operanden von `Wertung.und` oder `Wertung.oder` oder die Argumente einer symmetrischen Funktion; sie sind gleichwertig und daher nicht zu brechen (Sätze `wertung_und_komm` und `wertung_oder_komm` in `BeweisaufnahmeAkten286`). Sätze ohne brechenden Mutanten (1 von 9): zuvor `eidwirkung_gleich`, der Satz ist mit `eidwirkung` entfallen (Review: Konstante). Ohne gültigen Mutanten des Werkzeugs: `gegenueberstellungMoeglich`, `befragungZurPerson`, `glaubwuerdigkeitsfragen`, `senatsmitgliedFragerecht`, `entscheidungVorlaeufig`. Von Hand mutiert (das Modul neu übersetzt, alle getötet): `gegenueberstellungMoeglich` mit `befugnis` bricht `belehrung_339_beispiele`; `befragungZurPerson` (Wohnort offen, Name) und `glaubwuerdigkeitsfragen` mit `befugnis` und `senatsmitgliedFragerecht` brechen `personalien_340_beispiele`; `entscheidungVorlaeufig` bricht `fragen_342_beispiele`.
+
+Nach den Review-Fixes (17. 12. 2026; `antwortUnberuecksichtigt`, `-j 2`): 2 Mutanten, 2 gültig, 2 getötet. Von Hand mutiert (getötet): `antwortUnberuecksichtigt` mit `befugnis`-Lesart (`nein` → ausgeschlossen) bricht `fragen_342_beispiele` und `lesart_kann_wenn_342`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 339, 340, 341, 342, 343, 344 ZPO, OGH RW0001066, RS0040529, RS0040544, RS0040536, RS0040538 | `belehrung_339_beispiele`, `vernehmung_339_beispiele`, `eidwirkung_gleich`, `personalien_340_beispiele`, `protokoll_343_beispiele`, `wiederholung_344_beispiele`
+-- Modultabelle: §§ 339, 340, 341, 342, 343, 344 ZPO, OGH RS0040529, RS0040544, RS0040536, OLG RW0001066 | `belehrung_339_beispiele`, `vernehmung_339_beispiele`, `personalien_340_beispiele`, `protokoll_343_beispiele`, `wiederholung_344_beispiele`
 
 namespace AustrianLawLean.ZPO.ZeugenVernehmung339
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.ZeugnisVerweigerung320 (Organ)
 open AustrianLawLean.ZPO.BeweisaufnahmeAkten286 (Befragter Fragenweg fragerecht)
 
@@ -126,7 +128,7 @@ def belehrungErfolgt (v : Vernommener) (verweigerungsrechtNachAbs1Z2 belehrt : B
 def einzelvernehmung (inAbwesenheitDerSpaeterenZeugen : Bool) : Ausgang :=
   if inAbwesenheitDerSpaeterenZeugen then .besteht else .ausgeschlossen
 
-/-- Ist ein Verstoß gegen die Einzelvernehmung ein Verfahrensmangel? Nein (`ausgeschlossen`; OGH RW0001066: er ist bei der Beweiswürdigung zu berücksichtigen); ohne Verstoß regelt der Rechtssatz nichts (`nichtGeregelt`). -/
+/-- Ist ein Verstoß gegen die Einzelvernehmung ein Verfahrensmangel? Nein (`ausgeschlossen`; OLG Wien RW0001066: er ist bei der Beweiswürdigung zu berücksichtigen); ohne Verstoß regelt der Rechtssatz nichts (`nichtGeregelt`). -/
 def verstossGegenEinzelvernehmungAlsMangel (verstoss : Bool) : Ausgang :=
   if verstoss then .ausgeschlossen else .nichtGeregelt
 
@@ -229,10 +231,10 @@ def entscheidungVorlaeufig (o : Organ) : Ausgang :=
   | .erkennendesGericht => .nichtGeregelt
   | .beauftragterRichter | .ersuchterRichter => .besteht
 
-/-- Kann das erkennende Gericht aussprechen, dass die auf eine unzulässige Frage erteilte Antwort unberücksichtigt bleibt? Befugt (`besteht`), wenn die Frage bei der Vernehmung vor einem beauftragten oder ersuchten Richter gestellt wurde und unzulässig war (Wertung: `ja` besteht, `nein` ausgeschlossen, `offen` offen); bei Vernehmung vor dem erkennenden Gericht regelt Abs 2 nichts (`nichtGeregelt`).
+/-- Kann das erkennende Gericht aussprechen, dass die auf eine unzulässige Frage erteilte Antwort unberücksichtigt bleibt? Befugt (`besteht`), wenn die Frage bei der Vernehmung vor einem beauftragten oder ersuchten Richter gestellt wurde und unzulässig war (Wertung: `ja` besteht, `nein` nicht geregelt, `offen` offen; Lesart ‚kann … wenn‘ wie im Modulkopf); bei Vernehmung vor dem erkennenden Gericht regelt Abs 2 nichts (`nichtGeregelt`).
     * @key p342/abs2 -/
 def antwortUnberuecksichtigt (vorBeauftragtemOderErsuchtemGestellt : Bool) (frageUnzulaessig : Wertung) : Ausgang :=
-  if vorBeauftragtemOderErsuchtemGestellt then befugnis frageUnzulaessig else .nichtGeregelt
+  if vorBeauftragtemOderErsuchtemGestellt then Ausgang.ausWertung frageUnzulaessig else .nichtGeregelt
 
 /-! ## Protokollierung der Aussage (§ 343) -/
 
@@ -295,20 +297,6 @@ def wiederholteVernehmungMoeglich (weigerungUnzulaessigErachtet nichtOrdnungsgem
 def versicherungStattEid (wiederholteOderNachtraeglicheVernehmung : Bool) : Ausgang :=
   if wiederholteOderNachtraeglicheVernehmung then .besteht else .nichtGeregelt
 
-/-- Die Art, in der die Wahrheit der Aussage bekräftigt wird. -/
-inductive Eidform where
-  /-- Neuerliche Ablegung des Eides. -/
-  | neuerlicheAblegung
-  /-- Erinnerung an den früher abgelegten Eid (Versicherung nach Abs 2). -/
-  | erinnerungAnFruehherenEid
-  deriving DecidableEq, Repr
-
-/-- Hat die Bekräftigung die Wirkung des Eides? Ja (`besteht`) für die neuerliche Ablegung und für die Erinnerung an den früher abgelegten Eid (OGH RS0040538: dieselbe Wirkung; Satz `eidwirkung_gleich`). -/
-def eidwirkung (e : Eidform) : Ausgang :=
-  match e with
-  | .neuerlicheAblegung => .besteht
-  | .erinnerungAnFruehherenEid => .besteht
-
 /-! ## Beispiele und Sätze -/
 
 /-- § 339 Abs 1 und 4 (OGH RS0040544): Belehrung des Zeugen immer, der aussagewilligen Partei außer beim Verweigerungsrecht der Z 2; die Gegenüberstellung bei abweichenden Aussagen. -/
@@ -355,8 +343,12 @@ theorem fragen_342_beispiele :
     entscheidungUeberFrage true false = .nichtGeregelt ∧
     entscheidungVorlaeufig .beauftragterRichter = .besteht ∧ entscheidungVorlaeufig .ersuchterRichter = .besteht ∧
     entscheidungVorlaeufig .erkennendesGericht = .nichtGeregelt ∧
-    antwortUnberuecksichtigt true .ja = .besteht ∧ antwortUnberuecksichtigt true .nein = .ausgeschlossen ∧
+    antwortUnberuecksichtigt true .ja = .besteht ∧ antwortUnberuecksichtigt true .nein = .nichtGeregelt ∧
     antwortUnberuecksichtigt true .offen = .offen ∧ antwortUnberuecksichtigt false .ja = .nichtGeregelt := by decide
+
+/-- Lesart ‚kann … wenn‘: Fehlt die Voraussetzung der Befugnis (die Frage war nicht unzulässig), regelt § 342 Abs 2 nichts; ‚ausgeschlossen‘ folgt daraus nicht. -/
+theorem lesart_kann_wenn_342 :
+    antwortUnberuecksichtigt true .nein = .nichtGeregelt ∧ antwortUnberuecksichtigt true .nein ≠ .ausgeschlossen := by decide
 
 /-- § 343: Aufzeichnung (wesentlicher Inhalt oder Wortlaut), Verhandlungsprotokoll, Vorlegen oder Vorlesen, Pflichtvermerke, selbständige neue Aussage. -/
 theorem protokoll_343_beispiele :
@@ -377,8 +369,5 @@ theorem wiederholung_344_beispiele :
     wiederholteVernehmungMoeglich .nein .nein .nein false = .nichtGeregelt ∧
     wiederholteVernehmungMoeglich .offen .nein .nein false = .offen ∧ wiederholteVernehmungMoeglich .offen .ja .nein false = .besteht ∧
     versicherungStattEid true = .besteht ∧ versicherungStattEid false = .nichtGeregelt := by decide
-
-/-- OGH RS0040538: Die Erinnerung an den abgelegten Eid hat dieselbe Wirkung wie die neuerliche Ablegung. -/
-theorem eidwirkung_gleich : eidwirkung .erinnerungAnFruehherenEid = eidwirkung .neuerlicheAblegung := rfl
 
 end AustrianLawLean.ZPO.ZeugenVernehmung339

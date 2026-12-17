@@ -1,3 +1,4 @@
+import AustrianLawLean.ZPO.UrkundenVorlage299
 import AustrianLawLean.ZPO.UrkundenVorlageVerweigerung305
 import AustrianLawLean.ZPO.UrkundenEchtheit311
 
@@ -28,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 317 (0 Treffer, Hinweis des Werkzeugs: das sagt nur, dass unter „ZPO §317“ nichts verzeichnet ist), § 318 (2 Treffer), § 319 (6 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 318, OGH **RS0040515** (`ECLI:AT:OGH0002:1937:RS0040515`, 4Os1125/36; 1937-02-15): »Ein Grenzstein, der seine Gültigkeit als solcher verloren hat, ist nicht eine zur Bestimmung der Grenze gesetzte Markung im Sinne des § 199 lit e StG. Doch kann er als Beweismittel im Sinne des § 318 ZPO in Betracht kommen.« Einordnung: Ein Grenzstein, der seine Gültigkeit als Grenzzeichen verloren hat, kommt als Beweismittel nach Abs 1 in Betracht; er ist wie ein ähnliches Zeichen zu würdigen (modelliert als Zeichenart `ungueltigGewordenerGrenzstein` in `wuerdigungNachAbs1`; der Rechtssatz sagt nicht, wie die Würdigung ausgeht).
+* § 318, OGH **RS0040515** (`ECLI:AT:OGH0002:1937:RS0040515`, 4Os1125/36; 1937-02-15): »Ein Grenzstein, der seine Gültigkeit als solcher verloren hat, ist nicht eine zur Bestimmung der Grenze gesetzte Markung im Sinne des § 199 lit e StG. Doch kann er als Beweismittel im Sinne des § 318 ZPO in Betracht kommen.« Einordnung: Ein Grenzstein, der seine Gültigkeit als Grenzzeichen verloren hat, kann als Beweismittel nach § 318 in Betracht kommen; ob und wie Abs 1 für ihn gilt und wie die Würdigung ausgeht, sagt der Rechtssatz nicht (modelliert als Zeichenart `ungueltigGewordenerGrenzstein` in `wuerdigungNachAbs1` mit offenem Ausgang).
 * § 318, OGH **RS0040503** (`ECLI:AT:OGH0002:1952:RS0040503`, 3Ob743/51; 1952-01-09): »Für das Begehren auf Gestattung des Augenscheines in einem zwischen dem Kläger und einem Dritten anhängigen Prozeß ist der Rechtsweg zulässig.« Einordnung: Der Rechtsweg für das Begehren auf Gestattung des Augenscheins gegen einen Dritten betrifft nicht die Beweiskraft von Zeichen nach Abs 1; nicht modelliert.
 * § 319, OGH **RS0126769** (`ECLI:AT:OGH0002:2011:RS0126769`, 3Ob28/11f; 4Ob9/17b; 3Ob34/24g; 2024-04-03): »Wenn das Erstgericht spruchmäßig a) die nicht geschwärzten Teile einer von der einen Prozesspartei vorgelegten Urkunde als entscheidungswesentlich feststellt, b) nur diese Teile an die andere Prozesspartei weiterleitet und c) die ungeschwärzte vollständige Urkunde zum Akt nimmt, diese Urkunde aber von der Akteneinsicht ausschließt, handelt es sich um eine einheitliche Anordnung iSd § 298 Abs 2 ZPO, die gemäß § 319 Abs 1 ZPO unanfechtbar ist.« Einordnung: Eine einheitliche Anordnung nach § 298 Abs 2 ist insgesamt unanfechtbar, auch wenn ein Teil davon (Ausschluss der Akteneinsicht) für sich nicht ausdrücklich genannt ist; modelliert in `rechtsmittelNachAbs1` (Fall `p298`), die Zerlegung in Teile wird nicht gebildet.
 * § 319, OGH **RS0040520** (`ECLI:AT:OGH0002:1979:RS0040520`, 4Ob532/79; 5Ob185/20x; 2020-11-05): »Angesichts des Wortlautes der Vorschrift des § 319 Abs 2 ZPO und ihres deutlich erkennbaren Normzweckes kann ein Zweifel darüber nicht bestehen, daß diese Rechtsmittelbeschränkung auch für abweisende Beschlüsse gilt (hier: Beschluß nach § 303 ZPO).« Einordnung: Die Rechtsmittelbeschränkung des Abs 2 gilt auch für abweisende Beschlüsse; modelliert in `abgesondertesRechtsmittelNachAbs2` (der Inhalt des Beschlusses ohne Wirkung, Satz `abs2_gilt_auch_bei_abweisung`).
@@ -40,7 +41,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 317 (0 Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Bezug des Relativsatzes in Abs 1 (§ 318):** „… welche die Parteien für ihren Verkehr erwiesenermaßen gebraucht haben“ kann sich auf die Kerb- oder Spannhölzer allein oder auf alle vorher genannten Zeichen beziehen. Das Modell führt beide Lesarten (`wuerdigungNachAbs1`, Eingabe ‚Bezug des Relativsatzes‘ als Wertung, keine Voreinstellung); sie unterscheiden sich, wenn der Gebrauch nicht erwiesen ist (`lesarten_318_gehen_auseinander`).
+* **Bezug des Relativsatzes in Abs 1 (§ 318):** „… welche die Parteien für ihren Verkehr erwiesenermaßen gebraucht haben“ kann sich auf die Kerb- oder Spannhölzer allein oder auf alle vorher genannten Zeichen beziehen. Das Modell führt beide Lesarten (`wuerdigungNachAbs1`, Eingabe relativsatzBeziehtAlleZeichen als Wertung, keine Voreinstellung); sie unterscheiden sich, wenn der Gebrauch nicht erwiesen ist (`lesarten_318_gehen_auseinander`).
 * **Gerichtliche Erneuerung (§ 317 Abs 1):** Der Text sagt nicht, in welchem Verfahren und durch welches Gericht die „gerichtliche Erneuerung“ erfolgt; das Modell prüft nur Antragsberechtigung, Kostentragung und Ladung.
 * **„Rechtsmittel nicht zulässig“ (Abs 1) und „abgesondertes Rechtsmittel“ (Abs 2):** Die Fassungen unterscheiden sich im Wortlaut: Abs 1 schließt ein Rechtsmittel aus, Abs 2 nur ein abgesondertes. Das Modell führt beide getrennt (`rechtsmittelNachAbs1`, `abgesondertesRechtsmittelNachAbs2`); ob ein Rechtsmittel gegen die Entscheidung in der Hauptsache bei Abs 1 mitgemeint ist, regelt das Modell nicht.
 
@@ -48,12 +49,13 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 317 (0 Tr
 
 * **Ladung (`ladung_317_beispiele`, `ladung_317_feststehend_vor_offen`):** Die Ladung ist nur vollständig, wenn jede Person geladen ist, wider die die Urkunde nach Lage der Sache zum Beweise dienen soll; steht die Pflicht fest und fehlt die Ladung, ist es ein Verstoß, auch wenn bei einer anderen Person die Frage noch offen ist. Annahme: Die Frage, wider wen die Urkunde dient, ist eine Wertung je Person.
 * **Rechtsmittelausschluss (`abs1_319_beispiele`, `abs2_gilt_auch_bei_abweisung`, `sachverstaendiger_unerheblich`):** Abs 1 und Abs 2 bilden zwei getrennte Gruppen; bei § 309 sind nur die Absätze 1 und 2 genannt. Der Ausschluss nach Abs 2 gilt nach dem OGH auch für abweisende Beschlüsse und auch bei Beiziehung eines Sachverständigen.
-* **Auskunftssachen (`sinngemaess_318_beispiele`):** §§ 303 bis 309 gelten sinngemäß, §§ 302 und 310 nicht.
+* **Auskunftssachen (`sinngemaess_318_beispiele`):** §§ 303 bis 309 gelten sinngemäß mit den Voraussetzungen der Zielnorm, §§ 302 und 310 nicht.
 
 **Annahmen:**
 
 * Die Zerlegung des RIS-Textes in „§ 318 Abs 2 Satz 1“ („Die Bestimmungen der §§.“) und „Satz 2“ und ebenso in § 319 beruht auf dem Abkürzungspunkt von „§§.“ und zerlegt keinen eigenen Rechtssatz: Beide Teile gehören zu einem Satz und sind gemeinsam zugeordnet.
 * Kodierung „Norm schweigt“ wie in `UrkundenVorlageVerweigerung305`: `Ausgang.nichtGeregelt`; `Ausgang.ausgeschlossen` nur, wo der Text ausschließt.
+* „Sinngemäß“ (§ 318 Abs 2) wird als Übernahme des Ergebnisses der Zielnorm (§§ 303 bis 309) gerechnet, ohne Anpassung an die Besonderheiten einer Auskunftssache; was dort anders gilt, sagt der Text nicht.
 * „Beteiligter“ (§ 317 Abs 1 Satz 1) ist eine Tatsachenangabe des Aufrufers (`Antragsteller.beteiligter`), keine eigene Prüfung des Modells.
 
 ## Nicht modelliert
@@ -62,7 +64,9 @@ Keine Stelle der §§ 317 bis 319 bleibt unmodelliert: Alle Absätze und Sätze 
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`): 33 Mutanten, 31 gültig, 31 getötet, 0 überlebt, 2 ungültig. Sätze ohne brechenden Mutanten (4 von 10): `ungueltiger_grenzstein_wie_zeichen`, `abs2_319_beispiele`, `abs2_gilt_auch_bei_abweisung`, `sachverstaendiger_unerheblich`. Ohne gültigen Mutanten des Werkzeugs: `erneuerungsKosten`, `abgesondertesRechtsmittelNachAbs2`. Von Hand mutiert (das Modul neu übersetzt): `erneuerungsKosten` mit Aussteller `besteht` bricht `erneuerung_317_beispiele`; `abgesondertesRechtsmittelNachAbs2` mit `p316` `nichtGeregelt` bricht `abs2_319_beispiele`, mit Abhängigkeit vom Inhalt bricht `abs2_gilt_auch_bei_abweisung`, mit Abhängigkeit vom Sachverständigen bricht `sachverstaendiger_unerheblich`; `wuerdigungNachAbs1` mit eigener Zeile für den ungültig gewordenen Grenzstein bricht `ungueltiger_grenzstein_wie_zeichen`.
+`tools/mutiere.py` (`-j 2`): 33 Mutanten, 31 gültig, 31 getötet, 0 überlebt, 2 ungültig. Sätze ohne brechenden Mutanten (4 von 10): `ungueltiger_grenzstein_offen`, `abs2_319_beispiele`, `abs2_gilt_auch_bei_abweisung`, `sachverstaendiger_unerheblich`. Ohne gültigen Mutanten des Werkzeugs: `erneuerungsKosten`, `abgesondertesRechtsmittelNachAbs2`. Von Hand mutiert (das Modul neu übersetzt): `erneuerungsKosten` mit Aussteller `besteht` bricht `erneuerung_317_beispiele`; `abgesondertesRechtsmittelNachAbs2` mit `p316` `nichtGeregelt` bricht `abs2_319_beispiele`, mit Abhängigkeit vom Inhalt bricht `abs2_gilt_auch_bei_abweisung`, mit Abhängigkeit vom Sachverständigen bricht `sachverstaendiger_unerheblich`; `wuerdigungNachAbs1` mit eigener Zeile für den ungültig gewordenen Grenzstein bricht `ungueltiger_grenzstein_offen`.
+
+Nach den Review-Fixes (17. 12. 2026; `wuerdigungNachAbs1`, `sinngemaessAnwendbar318`, `-j 2`): 13 Mutanten, 11 gültig, 9 getötet, 2 überlebt. Die zwei Überlebenden verschoben die Obergrenze 309 von `sinngemaessAnwendbar318`; der Beispielsatz prüfte dort mit der Zielnorm ‚nicht geregelt‘ und unterschied sie nicht vom Ausgang für andere Paragraphen. Der Satz `sinngemaess_318_beispiele` prüft jetzt § 309 mit der Zielnorm `besteht`; zweiter Lauf nur für `sinngemaessAnwendbar318`: 8 Mutanten, 8 gültig, 8 getötet. Von Hand mutiert (getötet): `wuerdigungNachAbs1` mit dem ungültig gewordenen Grenzstein wie ein Zeichen bricht `ungueltiger_grenzstein_offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,7 +159,7 @@ def verhaltenDesAusstellers (weigert : Bool) : Weg → Ausgang
 inductive Zeichenart where
   /-- Denkmal, Grenzzeichen, Markstein, Aich- oder Heimpfahl und ähnliche Zeichen. -/
   | zeichen
-  /-- Ein Grenzstein, der seine Gültigkeit als Grenzzeichen verloren hat (OGH RS0040515: kommt als Beweismittel in Betracht). -/
+  /-- Ein Grenzstein, der seine Gültigkeit als Grenzzeichen verloren hat (OGH RS0040515: ‚kann als Beweismittel in Betracht kommen‘; ob und wie Abs 1 für ihn gilt, sagt der Rechtssatz nicht). -/
   | ungueltigGewordenerGrenzstein
   /-- Kerb- oder Spannholz. -/
   | kerbOderSpannholz
@@ -166,18 +170,19 @@ inductive Zeichenart where
 def wuerdigungNachAbs1 (z : Zeichenart) (erwiesenGebraucht : Bool) (relativsatzBeziehtAlleZeichen : Wertung) : Ausgang :=
   match z with
   | .kerbOderSpannholz => if erwiesenGebraucht then .besteht else .nichtGeregelt
-  | .zeichen | .ungueltigGewordenerGrenzstein =>
+  | .ungueltigGewordenerGrenzstein => .offen
+  | .zeichen =>
     if erwiesenGebraucht then .besteht
     else match relativsatzBeziehtAlleZeichen with
       | .ja => .nichtGeregelt
       | .nein => .besteht
       | .offen => .offen
 
-/-- Gelten die Bestimmungen der §§ 303 bis 309 auf die Vorlegung von Auskunftssachen? Sinngemäß ja (`besteht`) für die Paragraphen 303 bis 309, für andere regelt Abs 2 nichts (`nichtGeregelt`).
+/-- Gilt die Zielnorm für die Vorlegung von Auskunftssachen? Die Verweisung übernimmt die Voraussetzungen der Zielnorm: Für die Paragraphen 303 bis 309 ist das Ergebnis das der Zielnorm (der Aufrufer übergibt es, etwa `UrkundenVorlage299.vorlageAuftragbar` für § 303); es ist also `besteht` nur, wenn die Zielnorm `besteht`, und `offen`, wenn deren Voraussetzungen offen sind. Für andere Paragraphen regelt Abs 2 nichts (`nichtGeregelt`). Was „sinngemäß“ an der Zielnorm ändert, ist nicht modelliert (Annahme: nichts, siehe ‚Annahmen‘).
     * @key p318/abs2/satz1
     * @key p318/abs2/satz2 -/
-def sinngemaessAnwendbar318 (paragraph : Nat) : Ausgang :=
-  if 303 ≤ paragraph && paragraph ≤ 309 then .besteht else .nichtGeregelt
+def sinngemaessAnwendbar318 (paragraph : Nat) (zielnorm : Ausgang) : Ausgang :=
+  if 303 ≤ paragraph && paragraph ≤ 309 then zielnorm else .nichtGeregelt
 
 /-! ## Rechtsmittelausschluss (§ 319) -/
 
@@ -263,14 +268,21 @@ theorem lesarten_318_gehen_auseinander :
     wuerdigungNachAbs1 .kerbOderSpannholz false .nein = .nichtGeregelt ∧
     wuerdigungNachAbs1 .kerbOderSpannholz true .offen = .besteht := by decide
 
-/-- Der ungültig gewordene Grenzstein wird wie ein Zeichen gewürdigt (OGH RS0040515), in jeder Lesart (ausgewiesen: Folge der Definition). -/
-theorem ungueltiger_grenzstein_wie_zeichen (e : Bool) (w : Wertung) :
-    wuerdigungNachAbs1 .ungueltigGewordenerGrenzstein e w = wuerdigungNachAbs1 .zeichen e w := rfl
+/-- Beim ungültig gewordenen Grenzstein bleibt offen, ob und wie Abs 1 gilt (OGH RS0040515 sagt nur ‚in Betracht kommen‘), in jeder Lesart und bei jedem Gebrauch; anders als bei einem Zeichen mit erwiesenem Gebrauch ist es nie `besteht` (ausgewiesen: Folge der Definition). -/
+theorem ungueltiger_grenzstein_offen (e : Bool) (w : Wertung) :
+    wuerdigungNachAbs1 .ungueltigGewordenerGrenzstein e w = .offen ∧
+    wuerdigungNachAbs1 .ungueltigGewordenerGrenzstein true .ja ≠ wuerdigungNachAbs1 .zeichen true .ja := by
+  refine ⟨rfl, by decide⟩
 
-/-- Sinngemäße Anwendung: 303 und 309 gelten, 302 und 310 nicht (beidseitige Grenzen). -/
+/-- Sinngemäße Anwendung: 303 und 309 gelten mit dem Ergebnis der Zielnorm, 302 und 310 nicht (beidseitige Grenzen); die Voraussetzungen der Zielnorm werden übernommen: Für § 303 (`UrkundenVorlage299.vorlageAuftragbar`) gilt die Vorlage bei einer Auskunftssache nur beim Gegner, der Besitz behauptet und Antrag gestellt hat; ist die Erheblichkeit offen, bleibt es offen; fehlt der Antrag, regelt die Verweisung nichts. -/
 theorem sinngemaess_318_beispiele :
-    sinngemaessAnwendbar318 302 = .nichtGeregelt ∧ sinngemaessAnwendbar318 303 = .besteht ∧
-    sinngemaessAnwendbar318 306 = .besteht ∧ sinngemaessAnwendbar318 309 = .besteht ∧ sinngemaessAnwendbar318 310 = .nichtGeregelt := by decide
+    sinngemaessAnwendbar318 302 .besteht = .nichtGeregelt ∧ sinngemaessAnwendbar318 303 .besteht = .besteht ∧
+    sinngemaessAnwendbar318 306 .offen = .offen ∧ sinngemaessAnwendbar318 309 .besteht = .besteht ∧
+    sinngemaessAnwendbar318 310 .besteht = .nichtGeregelt ∧
+    sinngemaessAnwendbar318 303 (UrkundenVorlage299.vorlageAuftragbar .gegner true .ja true) = .besteht ∧
+    sinngemaessAnwendbar318 303 (UrkundenVorlage299.vorlageAuftragbar .gegner true .offen true) = .offen ∧
+    sinngemaessAnwendbar318 303 (UrkundenVorlage299.vorlageAuftragbar .gegner true .ja false) = .nichtGeregelt ∧
+    sinngemaessAnwendbar318 303 (UrkundenVorlage299.vorlageAuftragbar .streitgenoessischerNebenintervenient true .ja true) = .ausgeschlossen := by decide
 
 /-- Abs 1: Die genannten Bestimmungen schließen aus, § 309 nur mit den Absätzen 1 und 2, andere Bestimmungen nicht. -/
 theorem abs1_319_beispiele :
