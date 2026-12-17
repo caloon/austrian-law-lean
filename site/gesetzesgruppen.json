@@ -6,7 +6,7 @@
    "name": "Notarstellen-Verordnungen",
    "menuename": "Notarstellen",
    "einheit": ["Verordnung", "Verordnungen"],
-   "beschreibung": "Verordnungen des Justizministeriums, die eine Notarstelle errichten, verlegen oder auflassen, die Notarstellen eines Sprengels festlegen oder das Verfahren bei der Bewerbung und Besetzung regeln. Jede ist für sich sehr kurz (meist ein Paragraph und das Kopfdokument).",
+   "beschreibung": "Verordnungen des Justizministeriums, die eine Notarstelle errichten, verlegen oder auflassen, die Notarstellen eines Sprengels festlegen oder das Verfahren bei der Bewerbung und Besetzung regeln. Jede ist für sich sehr kurz (meist ein Paragraph und der Kopf).",
    "regel": {"titel": "Notarstelle", "typ": ["V"], "kreis": ["Bund"]},
    "regel_text": "Typ V (Verordnung) im Bundesrecht, Kurztitel enthält „Notarstelle“ oder „Notarstellen“.",
    "rechtsgrundlagen": [["Bund", "10001677"], ["Bund", "10002267"], ["Bund", "10001679"], ["Bund", "10002803"], ["Bund", "20010533"], ["Bund", "20010541"]],

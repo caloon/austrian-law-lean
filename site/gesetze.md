@@ -6,7 +6,7 @@ Diese Seite zeigt, **welche Paragraphen eines Gesetzes das Projekt erfasst hat**
 führt von den **Sachgebieten** unten (Zahlen und Anteil im Modell) auf die Seite eines Sachgebiets mit der Tabelle seiner Gesetze. In jeder
 dieser Tabellen führt ein Klick auf das Kürzel zur Seite des Gesetzes mit der Gliederung und den Anteilen und von dort zu den Tabellen aller
 Paragraphen mit Überschrift, Status und Lean-Modul; der Titel führt zum Gesetz im RIS. Eine eigene Seite haben bisher die Gesetze, deren Gliederung
-abgeholt ist (zuerst die Gesetze mit den meisten erfassten Dokumenten); bei den übrigen steht das Kürzel ohne Link. [Was die Zahlen heißen](#wie-gezahlt-wird),
+abgeholt ist (zuerst die Gesetze mit den meisten erfassten Bestimmungen); bei den übrigen steht das Kürzel ohne Link. [Was die Zahlen heißen](#wie-gezahlt-wird),
 steht darunter.
 
 Sehr viele kleine Vorschriften derselben Art (etwa rund 240 Verordnungen, die je eine Notarstelle errichten) stehen gesammelt auf
@@ -19,12 +19,12 @@ eigenen Seiten: [Gruppen kleiner Gesetze und Verordnungen](gesetze/gruppen.html)
 
 ## Wie gezählt wird
 
-* Gezählt wird jedes **geltende Dokument des [RIS](https://www.ris.bka.gv.at)** (Paragraph, Artikel, Anlage; das Kopfdokument
-  „§ 0“ mit dem Titel des Gesetzes zählt mit), genau wie auf der [Karte](karte.html).
-* Die Dokumente, die die Instanzen einer **formal erfassten Gruppe** kleiner Vorschriften nennen (Schema und Instanz in Lean; nicht
-  jedes Dokument der Verordnung), zählen als erfasst, auf der [Karte](karte.html) und in den Summen der [Sachgebiete](gesetze.html#sachgebiete), ein Dokument
+* Gezählt wird jede **geltende Bestimmung des [RIS](https://www.ris.bka.gv.at)**. Eine **Bestimmung** ist ein Dokument des RIS (Paragraph, Artikel, Anlage …;
+  der Kopf „§ 0“ mit dem Titel des Gesetzes zählt mit), genau wie auf der [Karte](karte.html).
+* Die Bestimmungen, die die Instanzen einer **formal erfassten Gruppe** kleiner Vorschriften nennen (Schema und Instanz in Lean; nicht
+  jede Bestimmung der Verordnung), zählen als erfasst, auf der [Karte](karte.html) und in den Summen der [Sachgebiete](gesetze.html#sachgebiete), eine Bestimmung
   höchstens einmal; einzeln stehen sie auf den Seiten ihrer [Gruppe](gesetze/gruppen.html).
-* **Erfasst** heißt: Der Paragraph steht in [`stand.json`](stand.json) mit Hash des Normtexts (bei einem Dokument ohne Normtext, etwa dem
+* **Erfasst** heißt: Der Paragraph steht in [`stand.json`](stand.json) mit Hash des Normtexts (bei einer Bestimmung ohne Normtext, etwa dem
   Kopf „§ 0“ mit dem Titel des Gesetzes, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn (Wortlaut am RIS-Text
   geprüft). **Nicht erfasst** ist alles andere. Der Hash des leeren Textes zählt nicht als Hash.
 * Auf den Seiten der Paragraphen zeigt ein **grüner Punkt**, dass der Paragraph erfasst ist: im Modell zitiert, Wortlaut am RIS-Text geprüft.
@@ -39,6 +39,6 @@ eigenen Seiten: [Gruppen kleiner Gesetze und Verordnungen](gesetze/gruppen.html)
   Module nennen den Paragraphen, aber es ist kein Hash des Normtexts gespeichert (etwa weil eine künftige Fassung angekündigt ist, dann
   steht das im Tooltip). Kein Punkt heißt nicht erfasst. Das verlinkte Modul zeigt, was genau im Modell steht. Neben dem Modul stehen
   die Fälle, Fragen, Prüfungen und Befunde, die den Paragraphen zitieren, als Links.
-* Überschriften und Gliederung der Gesetze stammen aus den RIS-Dokumenten selbst (`tools/gesetze_gliederung.py`, einmal
+* Überschriften und Gliederung der Gesetze stammen aus den Bestimmungen des RIS selbst (`tools/gesetze_gliederung.py`, einmal
   abgeholt und im Repository abgelegt). Die Zahl zeigt **Umfang, nicht Qualität**: Ein erfasster Paragraph ist ein Versuch
   mit Beweisen im Modell und kein geprüftes Recht.

@@ -6,8 +6,8 @@ Läuft ohne Netzwerkzugriff und nur mit der Standardbibliothek (im Gate über ve
 
 Geprüft wird: dass der Leser die Instanzen der erzeugten `…Daten.lean` richtig liest (jede Dokumentnummer im Block, auch positionale wie
 beim `Nachtrag`; nicht die Dokumente der Rechtsgrundlagen und Abbildungen), und abbricht, wenn eine Datei nichts liefert; dass die Instanzen der formal erfassten Gruppen als im Modell zählen (synthetisch und an den echten
-Daten); dass ein Dokument höchstens einmal zählt (Überschneidung mit `stand/`); dass Gruppen ohne Daten (nur Navigation) nichts zählen;
-dass die Nummern der Instanzen Dokumente ihres Gesetzes sind; und dass Karte, Kartendaten, Bild und Gruppenseiten dieselbe Zahl führen.
+Daten); dass eine Bestimmung höchstens einmal zählt (Überschneidung mit `stand/`); dass Gruppen ohne Daten (nur Navigation) nichts zählen;
+dass die Nummern der Instanzen Bestimmungen ihres Gesetzes sind; und dass Karte, Kartendaten, Bild und Gruppenseiten dieselbe Zahl führen.
 """
 from __future__ import annotations
 
@@ -267,14 +267,14 @@ class Ausgabe(unittest.TestCase):
         stand = {"normen": [norm("1", "NOR1", "ABC")]}
         gruppen = [inst("g", "1", "NOR1", "NOR2"), inst("g", "2", "NOR5", "NOR6")]
         svg = uk.zeichnen(umfang_klein(), stand, gruppen)
-        self.assertIn("Im Modell: 4 von 17 Dokumenten", svg)
+        self.assertIn("Im Modell: 4 von 17 Bestimmungen", svg)
         self.assertIn("(23,53 %)", svg)
         self.assertIn("in 2 von 4 Gesetzen", svg)
-        self.assertIn("Darunter 3 Dokumente in 2 Vorschriften formal erfasster Gruppen", svg)
+        self.assertIn("Darunter 3 Bestimmungen in 2 Vorschriften formal erfasster Gruppen", svg)
         self.assertEqual(svg.count('class="m q"'), 1, "gestrichelt nur, wo alles über die Gruppe zählt (Nr. 2), nicht bei Nr. 1 mit stand/")
         self.assertIn('class="m"', svg)
         ohne = uk.zeichnen(umfang_klein(), stand, [])
-        self.assertIn("Im Modell: 1 von 17 Dokumenten", ohne)
+        self.assertIn("Im Modell: 1 von 17 Bestimmungen", ohne)
         self.assertNotIn('class="m q"', ohne)
 
     def test_svg_texte_laufen_nicht_ueber_die_breite(self) -> None:

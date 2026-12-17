@@ -6,7 +6,7 @@ Läuft ohne Netzwerkzugriff und nur mit der Standardbibliothek (im Gate über ve
 
 Geprüft wird: die Regel einer Gruppe (Titelmuster, Typ, Rechtskreis, Ausnahmen, Liste); dass jeder Eintrag aus
 `site/umfang.json` höchstens einer Gruppe angehört und eine doppelte Zuordnung den Bau abbricht; die Zählungen der Seiten
-gegen `site/umfang.json` (unabhängig nachgezählt) und dass die Summen der Dokumente im RIS gleich bleiben (was im Modell zählt, prüft
+gegen `site/umfang.json` (unabhängig nachgezählt) und dass die Summen der Bestimmungen im RIS gleich bleiben (was im Modell zählt, prüft
 `verify/test_umfang_karte.py`); dass Gesetze mit
 Lean-Modulen in der Liste aller Gesetze einzeln bleiben; die Orte aus den Titeln der Notarstellen-Verordnungen und ihre
 Zuordnung zu Gemeinde und Bundesland (Wiener Bezirke zu Wien, nichts geraten); die Karte (Stufen, Zahlen je Land); und die Grafiken
@@ -117,7 +117,7 @@ class Zaehlung(unittest.TestCase):
         self.assertTrue(all(z["typ"] == "V" and z["kreis"] == "Bund" for z in d["zeilen"]))
 
     def test_summen_unveraendert(self) -> None:
-        """Die Gruppen ändern nichts an der Gesamtzahl der Dokumente im RIS (site/umfang.json); die Zahl im Modell: test_umfang_karte.py."""
+        """Die Gruppen ändern nichts an der Gesamtzahl der Bestimmungen im RIS (site/umfang.json); die Zahl im Modell: test_umfang_karte.py."""
         for kreis, soll in UMFANG["dokumente"].items():
             ist = sum(e["dokumente"] for e in UMFANG["gesetze"] if (e["kreis"] == "Bund") == (kreis == "Bund"))
             self.assertEqual(ist, soll, kreis)

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Zeichnet die Karte „Wie weit ist das Projekt“: eine Treemap aller geltenden RIS-Dokumente je Gesetz, darin die
+"""Zeichnet die Karte „Wie weit ist das Projekt“: eine Treemap aller geltenden RIS-Bestimmungen je Gesetz, darin die
 Gesetze, zu denen das Projekt Bestimmungen formalisiert hat.
 
     python3 tools/umfang_karte.py [--umfang site/umfang.json] [--stand stand/] [--aus site/umfang.svg]
 
-Fläche je Kasten = Zahl der geltenden Dokumente des Gesetzes (meist Paragraphen, Artikel, Anlagen; `tools/ris_umfang.py`).
-Farbe = Anteil der Dokumente, die `stand/` für dieses Gesetz als formalisiert führt (grau: keine). Dazu zählen die Dokumente
+Fläche je Kasten = Zahl der geltenden Bestimmungen des Gesetzes (meist Paragraphen, Artikel, Anlagen; `tools/ris_umfang.py`).
+Farbe = Anteil der Bestimmungen, die `stand/` für dieses Gesetz als formalisiert führt (grau: keine). Dazu zählen die Bestimmungen
 der Vorschriften, die eine formal erfasste Gruppe kleiner Vorschriften als Instanz führt (`tools/gruppen_erfasst.py`, AGENTS.md 3.2);
-sie haben denselben Farbton und einen gestrichelten Rand. Ein Dokument zählt höchstens einmal, auch wenn `stand/` und eine Gruppe es
+sie haben denselben Farbton und einen gestrichelten Rand. Eine Bestimmung zählt höchstens einmal, auch wenn `stand/` und eine Gruppe sie
 beide nennen. Die Karte zeigt Umfang, nicht Qualität: Ein Paragraph im Modell ist kein vollständig geprüftes Recht (siehe
 Haftungsausschluss).
 """
@@ -164,7 +164,7 @@ def zeichnen(umfang: dict, stand: dict, gruppen: list[gruppen_erfasst.Instanz] |
     teile.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="{B}" height="{H}" '
         f'font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" '
-        f'aria-label="Treemap der geltenden RIS-Dokumente je Gesetz, grün die Gesetze mit Modell">')
+        f'aria-label="Treemap der geltenden RIS-Bestimmungen je Gesetz, grün die Gesetze mit Modell">')
     teile.append("""<style>
 :root{--bg:#ffffff;--zelle:#e4e6ea;--rand:#ffffff;--text:#1c1f24;--sub:#555b66;--kreis:#2a2f38}
 @media (prefers-color-scheme: dark){:root{--bg:#14171c;--zelle:#2b3038;--rand:#14171c;--text:#e8eaee;--sub:#a4abb8;--kreis:#d6dae2}}
@@ -172,8 +172,8 @@ def zeichnen(umfang: dict, stand: dict, gruppen: list[gruppen_erfasst.Instanz] |
 text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke-width:2}
 </style>""")
     teile.append(f'<rect width="{B}" height="{H}" fill="var(--bg)"/>')
-    teile.append(f'<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Geltende RIS-Dokumente je Gesetz</text>')
-    teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Fläche = Dokumente des Gesetzes im RIS (Stand {escape(str(umfang.get("stand")))}) · '
+    teile.append(f'<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Geltende RIS-Bestimmungen je Gesetz</text>')
+    teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Fläche = Bestimmungen des Gesetzes im RIS (Stand {escape(str(umfang.get("stand")))}) · '
                  f'grün = formalisiert, dunkler = größerer Anteil · gestrichelt = als Gruppe erfasst</text>')
     zonen = squarify(summen, 6, KOPF, B - 12, H - KOPF - FUSS)
     for kreis, (zx, zy, zw, zh), summe in zip(reihe, zonen, summen):
@@ -188,7 +188,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
             if k in deckung or w * h < 80.0:  # kleine Kästen weglassen (der Grund zeigt sie als graue Fläche), hält das Bild klein (unter 0,5 MB)
                 continue
             teile.append(f'<rect class="k" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="var(--zelle)">'
-                         f'<title>{escape((g["titel"] or g["gesetzesnummer"])[:70])} ({g["dokumente"]} Dokumente)</title></rect>')
+                         f'<title>{escape((g["titel"] or g["gesetzesnummer"])[:70])} ({g["dokumente"]} {"Bestimmung" if g["dokumente"] == 1 else "Bestimmungen"})</title></rect>')
         for g, (x, y, w, h) in zip(liste, zellen):
             k = (kreis, g["gesetzesnummer"])
             if k not in deckung:
@@ -202,7 +202,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                 teile.append(f'<rect class="m{q}" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="{farbe(d / g["dokumente"])}"/>')
                 continue
             teile.append(f'<rect class="m{q}" x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" fill="{farbe(d / g["dokumente"])}">'
-                         f'<title>{escape(wer)}{d} von {g["dokumente"]} Dokumenten im Modell ({d / g["dokumente"]:.0%}){gr}; {escape(g["titel"])}</title></rect>')
+                         f'<title>{escape(wer)}{d} von {g["dokumente"]} {"Bestimmung" if g["dokumente"] == 1 else "Bestimmungen"} im Modell ({d / g["dokumente"]:.0%}){gr}; {escape(g["titel"])}</title></rect>')
         for g, (x, y, w, h) in zip(liste, zellen):
             k = (kreis, g["gesetzesnummer"])
             if w > 46 and h > 13 and (k in deckung or w * h > 5200):
@@ -213,18 +213,18 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                                  f'{attr} pointer-events="none">{escape(t)}</text>')
         teile.append(f'<rect class="g" x="{zx:.1f}" y="{zy:.1f}" width="{zw:.1f}" height="{zh:.1f}"/>')
         if zh > 40 and zw > 90:
-            name = f"{kreis} · {_z(summe)} Dokumente"
-            if len(name) * 12 * 0.6 > zw - 8:  # schmale Zone (Wien): ohne „Dokumente“, damit die Beschriftung in die Zone passt
+            name = f"{kreis} · {_z(summe)} Bestimmungen"
+            if len(name) * 12 * 0.6 > zw - 8:  # schmale Zone (Wien): ohne „Bestimmungen“, damit die Beschriftung in die Zone passt
                 name = f"{kreis} · {_z(summe)}"
             teile.append(f'<text x="{zx + 4:.1f}" y="{zy + 11.5:.1f}" font-size="12" font-weight="700" pointer-events="none">{escape(name)}</text>')
     anteil = erfasst / alle if alle else 0
     aus_gruppen = sum(dk.davon_gruppe(k, g["dokumente"]) for g in gesetze for k in [(g["kreis"], g["gesetzesnummer"])])
     in_gruppen = sum(1 for g in gesetze if (g["kreis"], g["gesetzesnummer"]) in dk.aus_gruppe)
     # Fuß in zwei Zeilen, damit nichts über die Breite läuft (jede Zeile unter etwa 1 000 px bei B = 1 200; `verify/test_umfang_karte.py` prüft die Länge).
-    teile.append(f'<text x="12" y="{H - 24}" font-size="13" font-weight="600">Im Modell: {_z(erfasst)} von {_z(alle)} Dokumenten '
+    teile.append(f'<text x="12" y="{H - 24}" font-size="13" font-weight="600">Im Modell: {_z(erfasst)} von {_z(alle)} Bestimmungen '
                  f'({_prozent(anteil)}) in {_z(mit_modell)} von {_z(len(gesetze))} Gesetzen.</text>')
     teile.append(f'<text x="{B - 12}" y="{H - 24}" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität · Quelle: RIS (CC BY 4.0), stand/, Gruppen</text>')
-    teile.append(f'<text x="12" y="{H - 8}" font-size="11" class="s">Darunter {_z(aus_gruppen)} Dokumente in {_z(in_gruppen)} Vorschriften formal erfasster Gruppen. '
+    teile.append(f'<text x="12" y="{H - 8}" font-size="11" class="s">Darunter {_z(aus_gruppen)} Bestimmungen in {_z(in_gruppen)} Vorschriften formal erfasster Gruppen. '
                  f'Ohne {_z(ausserhalb + dk.gruppen_ohne_gesetz)} Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>')
     teile.append("</svg>")
     return "\n".join(teile) + "\n"

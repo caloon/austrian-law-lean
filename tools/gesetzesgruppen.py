@@ -4,17 +4,17 @@
 
 Die Gruppen stehen in `site/gesetzesgruppen.json` (Name, Beschreibung, Regel, optional Karte). `zuordnen` ordnet jeden Eintrag
 aus `site/umfang.json` **höchstens einer** Gruppe zu (passt ein Eintrag auf zwei Regeln, bricht der Bau ab). Gruppiert wird nur
-für die Darstellung: Die Gesamtzahlen der Dokumente in `site/umfang.json` ändern sich nicht, und ein Gesetz mit Lean-Modulen
+für die Darstellung: Die Gesamtzahlen der Bestimmungen in `site/umfang.json` ändern sich nicht, und ein Gesetz mit Lean-Modulen
 (Rechtsstand `stand/`) bleibt immer auch einzeln in den Listen (AGENTS.md 3b: Listen nur nach einer logischen Regel teilen, nie
 nach Länge). Was im Modell ist, zählt aber auch für die Mitglieder einer **formal erfassten** Gruppe (Schema und Instanzen in Lean,
-`tools/gruppen_formal.py`): Ihre Dokumente (`tools/gruppen_erfasst.py`) zählen wie die aus `stand/` auf der Umfangskarte und in den
-Zahlen (`tools/umfang_karte.py`, `Deckung`), ein Dokument höchstens einmal. Eine Gruppe, die nur Navigation ist, zählt nichts.
+`tools/gruppen_formal.py`): Ihre Bestimmungen (`tools/gruppen_erfasst.py`) zählen wie die aus `stand/` auf der Umfangskarte und in den
+Zahlen (`tools/umfang_karte.py`, `Deckung`), eine Bestimmung höchstens einmal. Eine Gruppe, die nur Navigation ist, zählt nichts.
 
 Karten (nur für Gruppen mit räumlichem Bezug): Orte aus dem Titel werden über die Gemeinden von Statistik Austria
 (`site/gruppen-geo.json`, `tools/gruppen_geo.py`, CC BY 4.0) einer Gemeinde und damit einem Bundesland zugeordnet. Was nicht
 eindeutig ist, wird nicht geraten, sondern als „nicht zugeordnet“ aufgeführt.
 
-    python3 tools/gesetzesgruppen.py              # Übersicht: Gruppen, Einträge, Dokumente, nicht zugeordnete Orte
+    python3 tools/gesetzesgruppen.py              # Übersicht: Gruppen, Einträge, Bestimmungen, nicht zugeordnete Orte
     python3 tools/gesetzesgruppen.py --daten DIR  # schreibt DIR/gruppen/<id>.json (das macht `site/build.py --daten`)
 
 Grafiken (`grafik` in `site/gesetzesgruppen.json`): Wo eine Darstellung etwas zeigt, liest eine Funktion aus den Titeln der Gruppe
@@ -642,7 +642,7 @@ def ort_eintrag(name: str | None, gefunden: dict | None) -> dict:
 def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, str], dict],
                  orte: Orte | None, datei: str | None = None) -> dict:
     """Die Daten der Seite einer Gruppe. `dk` ist die `Deckung` der Umfangskarte (`tools/umfang_karte.py`): dieselbe Zählung der
-    Dokumente im Modell wie auf der Karte; `datei` die Lean-Datei mit den Instanzen, wenn die Gruppe formal erfasst ist."""
+    Bestimmungen im Modell wie auf der Karte; `datei` die Lean-Datei mit den Instanzen, wenn die Gruppe formal erfasst ist."""
     zeilen = []
     nicht_zugeordnet = []
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
@@ -766,11 +766,11 @@ def alle_daten(root: Path = ROOT, orte: Orte | None = None) -> list[dict]:
 
 
 def uebersicht(root: Path = ROOT) -> tuple[list[dict], set[tuple[str, str]]]:
-    """Für die Liste aller Gesetze: je Gruppe eine Zeile (Name, Seite, Zahl der Einträge und Dokumente, davon im Modell) und die
+    """Für die Liste aller Gesetze: je Gruppe eine Zeile (Name, Seite, Zahl der Einträge und Bestimmungen, davon im Modell) und die
     Schlüssel (Rechtskreis, Gesetzesnummer), die dort nicht mehr einzeln stehen (gruppiert und ohne Lean-Modul).
 
-    Im Modell sind die Einträge, zu denen `stand/` oder die Instanzen der Gruppe Dokumente führen (`Deckung`): `modell_n` Einträge
-    mit `modell_x` von `modell_dokumente` Dokumenten; `zusatz_n`, `zusatz_x`, `zusatz_dokumente` nur die davon, die nicht einzeln in
+    Im Modell sind die Einträge, zu denen `stand/` oder die Instanzen der Gruppe Bestimmungen führen (`Deckung`): `modell_n` Einträge
+    mit `modell_x` von `modell_dokumente` Bestimmungen; `zusatz_n`, `zusatz_x`, `zusatz_dokumente` nur die davon, die nicht einzeln in
     der Liste aller Gesetze stehen (sie kommen zu deren Summen dazu, ohne etwas doppelt zu zählen)."""
     gruppen = laden(root)
     umfang_liste = json.loads((root / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
@@ -821,7 +821,7 @@ def main() -> int:
         print(f"FEHLER: {exc}", file=sys.stderr)
         return 1
     for d in daten:
-        print(f"{d['id']:28} {d['n']:4} {d['einheit'][1]:15} {d['dokumente']:5} Dokumente, im Modell {d['im_modell']} Einträge mit {d['dokumente_modell']} Dokumenten"
+        print(f"{d['id']:28} {d['n']:4} {d['einheit'][1]:15} {d['dokumente']:5} Bestimmungen, im Modell {d['im_modell']} Einträge mit {d['dokumente_modell']} Bestimmungen"
               + (f", nicht zugeordnet {len(d['nicht_zugeordnet'])}" if d["art"] else ""))
         for nz in d["nicht_zugeordnet"]:
             print(f"    {d['zeilen'][nz['zeile']]['titel']!r}: {nz['ort']!r} – {nz['grund']}")
