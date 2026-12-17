@@ -183,3 +183,7 @@ Aus demselben Grund steht im Satz `gz_faecher_vollstaendig` nur ‚Anzahl und Zu
 
 Balken je Jahr oder Jahrzehnt mit Aufhebung, Feststellung und Kompetenzfeststellung (gestapelt); daneben der Anteil Gesetz (Art 140) gegen Verordnung (Art 139); dazu die Verteilung der Fristen
 (Monate zwischen Erkenntnis und Außerkrafttreten mit den Obergrenzen 6/12/18 Monate als Linien) und die Verletzungen als markierte Punkte mit Link auf `site/fehler/`.
+
+## Gate (17. 12. 2026)
+
+Nach Merge von `origin/main` und zwei Fix-Runden grün: alle 19 Prüfungen 0.
