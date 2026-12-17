@@ -44,7 +44,7 @@ Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG
 * **Straßen, die seit dem 1. April 2002 an ein Land übertragen wurden, gibt es nur über § 5a, und davor nichts (`uebertragene_strasse_nie_z1`):** Entstand der Schaden vor dem 1. Jänner 2005, gibt es für eine solche Straße keine Fondsmittel,
   auch nicht nach § 3 Z 1. Das folgt aus dem Zusammenlesen von § 3 Z 1 letzter Satz und § 5a Abs 1 zweiter Satz (Lesart: der Wortlaut „ausschließlich gemäß § 5a“ schließt Z 1 aus).
 * **Kürzung hält die Mittel ein (`gekuerzt_summe_le`):** Reichen die 10 Millionen Euro nicht, ist die Summe der gekürzten Ersätze nie höher als die Mittel; ein Land mit größerem Ersatz bekommt nie weniger als ein Land mit kleinerem (`gekuerzt_mono`).
-* **Die Rücklage ist nie über 30 Millionen Euro und verliert nichts (`ruecklage_summe`):** Rücklage und Überschuss ergeben zusammen genau Vorjahresrücklage plus Reserve.
+* **Die Rücklage ist nie über 30 Millionen Euro und verliert nichts (`ruecklage_summe`; nur die Grundregel des § 5 Abs 1 Satz 3, ohne die Erhöhung der Grenze für 2004 nach § 5 Abs 2a und ohne die gesondert geführte Rücklage nach § 5a Abs 5):** Rücklage und Überschuss ergeben zusammen genau Vorjahresrücklage plus Reserve.
 * **Der Feuerwehr-Zuschuss nach Volkszahl gibt nie mehr aus als die 20 Millionen Euro (`volkszahl_summe_le`).**
 
 ## Nicht modelliert

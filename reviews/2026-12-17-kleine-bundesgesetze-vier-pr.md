@@ -25,12 +25,13 @@ Danach geändert:
 
 | Punkt | Änderung |
 |---|---|
-| Hausstil: wörtliche Rechtsprechung stand in „…“ | 30 Zitate aus Rechtssätzen in »…« gesetzt; `tools/hinweise.py` prüft jetzt 20 davon gegen den gespeicherten Wortlaut (0 Fehler), eigene Wörter in ‚…‘ |
-| `ZivMediatG/Eintragung.lean`: „Art 1 Abs 2 Satz 2 EuFrÜb“ | Die Ausnahme für zurückberechnete Fristen steht in Art 1 Abs 1 letzter Satz; die Nicht-Verschiebung des letzten Antragstags ist jetzt als Lesart mit Grund (VwGH Ra 2020/03/0048, Rechtssatz L01: zumindest drei Monate für die Behörde) und mit dem Gegenbeispiel (15. 3. 2031 ist ein Samstag) im Kopf und an `fenster_grenzen` genannt |
-| `JournG/Kuendigung.lean`: Zählung des § 4 fest verdrahtet, ohne Satz zur anderen Lesart | `kuendigungsfristMonateSpaet`, `lesarten_zaehlung`, `lesarten_hoechstens_ein_monat`; Frage `frage_kuendigungsfrist_sieben_jahre` antwortet „Im Modell ja, nach einer Lesart“ und nennt fünf Monate nach der anderen |
-| Befund zu § 4 JournG sprach von „der Kündigungsfrist“ | jetzt „die gesetzliche Kündigungsfrist des § 4“ (eine längere Vereinbarung bleibt möglich) |
-| `LiegTeilG/Aufforderung.lean`: `einspruchHemmt` (Fund A 3.1, nur der Docstring war angepasst) | umbenannt in `einspruchRechtzeitig`, Satz `einspruch_vor_ende_rechtzeitig` |
-| `site/befunde.md`, LiegTeilG: „darf …, wenn“ | „nur …, wenn“, mit „offenbar“ und der Dienstbarkeit (§ 13 Abs 3 und Abs 4 Z 4) |
+| Hausstil: wörtliche Rechtsprechung stand in „…“ statt »…« | 31 Zitate aus Rechtssätzen in »…« gesetzt; `tools/hinweise.py` prüft jetzt 20 davon gegen den gespeicherten Wortlaut (0 Fehler), eigene Wörter in ‚…‘ |
+| `ZivMediatG/Eintragung.lean`: ‚Art 1 Abs 2 Satz 2 EuFrÜb‘ | Die Ausnahme für zurückberechnete Fristen steht in Art 1 Abs 1 letzter Satz; die Nicht-Verschiebung des letzten Antragstags ist jetzt als Lesart mit Grund (VwGH Ra 2020/03/0048, Rechtssatz L01: zumindest drei Monate für die Behörde) und mit dem Gegenbeispiel (15. 3. 2031 ist ein Samstag) im Kopf und an `fenster_grenzen` genannt |
+| `JournG/Kuendigung.lean`: Zählung des § 4 fest verdrahtet, ohne Satz zur anderen Lesart | `kuendigungsfristMonateSpaet`, `lesarten_zaehlung`, `lesarten_hoechstens_ein_monat`; Frage `frage_kuendigungsfrist_sieben_jahre` antwortet ‚Im Modell ja, nach einer Lesart‘ und nennt fünf Monate nach der anderen |
+| Befund zu § 4 JournG sprach von ‚der Kündigungsfrist‘ | jetzt ‚die gesetzliche Kündigungsfrist des § 4‘ (eine längere Vereinbarung bleibt möglich) |
+| `LiegTeilG/Aufforderung.lean`: `einspruchHemmt` (Bericht A, Klasse 3 Nr. 1; nur der Docstring war angepasst) | umbenannt in `einspruchRechtzeitig`, Satz `einspruch_vor_ende_rechtzeitig` |
+| `KatFG/Landesmittel.lean`, Befund zur Rücklage (Bericht A, Klasse 4 Nr. 3) | nennt jetzt die Grundregel des § 5 Abs 1 Satz 3 und was außen vor bleibt (§ 5 Abs 2a, § 5a Abs 5) |
+| `site/befunde.md`, LiegTeilG: ‚darf …, wenn‘ | ‚nur …, wenn‘, mit ‚offenbar‘ und der Dienstbarkeit (§ 13 Abs 3 und Abs 4 Z 4) |
 
 ## Bericht A (Rechtstext, Logik, Lean)
 
