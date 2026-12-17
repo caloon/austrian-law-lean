@@ -224,3 +224,32 @@ Die Anrainer-Antwort sagt „bei 50,01 m wäre ich es nicht mehr“, ohne die Le
 | B 11 Fragen Oberösterreich | Bebauungsplan in der Frage, Lesart der Grenze in beiden Antworten. |
 | B 12 `site/befunde.md` | Zeile neu: Vorbehalte für Oberösterreich und Tirol, Satznamen zu jeder Zahl. |
 | B 13 Prosa | Kärntner Befund (15,00/15,01 m), oberösterreichischer Messpunkt wörtlich, Konstruktor `zustimmungZuErteilen`, Tirol Untergrenze auch für Landesstraßen L geprüft, unterirdisch auch für Landesstraßen B, Kärntner Modultabelle „§ 48 (§§ 47, 49 als Verweis)“, Tiroler Frage „hielte § 49 ein“. |
+
+## D. Umsetzung der Prüfung vom 17. 12. 2026 (Folgeprüfung PR #1152)
+
+Die Befunde 2.1 bis 4.8 der Folgeprüfung sind in `OoeStrG`, `KtnStrG`, `StmkStrG`, `TirStrG`, `Fragen/Strassen.lean`, `site/befunde.md` und `stand/` umgesetzt.
+Gate-Teile: Module mit `--wfail` gebaut, `tools/hinweise.py`, `tools/zitate.py`, `verify/zitate_gate.py`, `module_erzeugen.py --pruefen`, `verify/check_sources.sh` grün; Mutation mit `-j 2` für die vier Module.
+
+| Befund | Erledigung |
+|---|---|
+| 2.1 Oö Rechtsprechung | Mit dem RIS-Kürzel `LStG OÖ 1991` (nicht „Oö. StrG 1991“) abgefragt: 17 Rechtssätze des VwGH zu § 18 gelesen und im Kopf nach Fassung, Instanz und Reichweite eingeordnet (99/05/0137 X01, 97/05/0340, 2003/05/0202, 2006/05/0060 u. a.); wörtliche Zitate in »…« hinter der ECLI (von `tools/hinweise.py` gegen die gespeicherten Rechtssätze geprüft). Die Fassung von 1999 kennt nur die gefahrlose Benützbarkeit; die Rechtssätze sagen zu den Rücksichten auf künftige Straßenbaumaßnahmen nichts. Die Aussage „Zustimmung nicht zu erteilen“ steht nur im Entscheidungstext 99/05/0137 und ist als solche getrennt (`pruefeNachVwgh`, nur für das Merkmal der gefahrlosen Benützbarkeit). `stand/`: Abfragekürzel `LStG OÖ 1991 §18` berichtigt, `gesichtet` über `tools/stand_patch.py` gefüllt (ebenso für Tirol, Steiermark, Kärnten). Tirol: Ra 2016/06/0113 (Rechtssatz L04) zitiert und eingeordnet (betrifft Abs 5 und 7). Steiermark: Kürzel `LStVwG Stmk 1964` (2 Rechtssätze, 2008/06/0092 zu § 24 Abs 1 Satz 2 und 3), Kärnten: Kürzel `LStG Krnt 2017` ohne Treffer zu §§ 7, 47 bis 49; im Kopf vermerkt. Der PR-Text wird im Kommentar des PR berichtigt, nicht hier. |
+| 2.2 Ktn § 49 Abs 1 Satz 2 | Im Kopf wörtlich zitiert; die Antwort in `Fragen/Strassen.lean` nennt die Einschränkung (im Modell nicht abgebildet). |
+| 3.1 Sammelwertungen | Je Merkmal eine Wertung: Oö `gefahrlosBeeintraechtigt` und `kuenftigBeeintraechtigt` (Kleene-„oder“), Ktn `Ruecksichten` (fünf Felder, § 47 Abs 4), Stmk `Ruecksichten` (drei Felder), Tirol `Schutzinteressen` (fünf Felder, § 2 Abs 9 lit a bis e). Die Sätze `…_monoton_exakt` laufen über die Belegung der einzelnen Wertungen (`Grundlagen.WertungSchnittstelle`). |
+| 3.2 Ktn Lesart im Code | Sonstige Anlagen ohne Untergrenze: Ergebnis `lesartOffen` statt „zulässig“ (`sonstige_untergrenze_lesart_offen`). |
+| 3.3 Stmk Einfriedung | Anlagen `einfriedung`, `einfriedungUndBauwerk`, `schneedurchlaessigerZaun` mit sicherer und äußerster Grenze; zwischen beiden ‚Lesart offen‘. |
+| 3.4 Tir Annahmen | `Strasse.landesBFreilandstrecke` und `landesBandereStrecke` (Landesstraße B ohne Freilandstatus: übrige Straßen, 5 m), Bauland mit Abs 2 Satz 1 für Landesstraßen B auf Freilandstrecken (`bauland_landes_b_freiland`), Einfriedung an Landesstraßen L: `einzelfallNachAbs5` statt `nichtGeregelt` (`einfriedung_landes_l_einzelfall`). |
+| 3.5 Handlung und Voraussetzung | Die Zustimmung (Tatsache, `Bool`) und die Voraussetzung (Wertung) sind getrennt; Ergebnisse `zustimmungZugelassen`, `zustimmungNichtGedeckt`, `zuNah`, in Kärnten `ausnahmeZugelassen`, `zulassungNichtGedeckt`. |
+| 3.6 Oö Anrainer | Bezugspunkt „neben der öffentlichen Straße“ und nächster Punkt des Grundstücks als Annahmen genannt (Kopf, Frage). |
+| 3.7 Frage Kärnten | Antwort lautet: nur in berücksichtigungswürdigen Fällen und auf Antrag, nicht unter 2 m; ob ein solcher Fall vorliegt, sagt das Modell nicht. |
+| 4.1 Zitatformen | Ergebnisbezeichnungen und eigene Wörter in ‚…‘ (Oö, Ktn, Stmk, Tirol, Fragen). |
+| 4.2 Namen | `schneezaun` → `schneedurchlaessigerZaun` (alle Verwender), `bauten_landes_15` → `zeilen_grenzen`, `einfriedung_landes_l_offen` → `einfriedung_landes_l_einzelfall`, doppeltes `zustimmungNoetig` entfernt; `frage_stmk_schneezaun` → `frage_stmk_schneedurchlaessiger_zaun` (beweist jetzt auch das „Nein“: keine sichere Grenze). |
+| 4.3 Befund | Zeile in `site/befunde.md` neu gefasst (Bereich nach Abs 1, „Neu- und Zubauten von Gebäuden“, Straßenart und Ortsgebiet als Annahme, `mindest_tabelle` nur für die Tabelle). |
+| 4.4 Oö Reihenfolge | Die Ausnahme nach § 8 Abs 2 Z 3 geht dem Bebauungsplan vor (`ausnahme_vor_bebauungsplan`), der Bebauungsplan ist eine Wertung. |
+| 4.5 Quellen | Kärnten § 7 (`LKT40011339`) und Oö § 8 (`LOO40024689`) in Kopf und `stand/` (mit Hash). |
+| 4.6 `Verfeinerbar` | Im Befund: Die Exaktheit betrifft nur die Wertungen; `lesartOffen` zählt als entschieden. |
+| 4.7 Mutationslücken | Tirol: Satz `zustimmung_ohne_untergrenze_lesart` (Abstand 0), Satz zu unterirdischen Anlagen an Landesstraßen B ohne Freilandstatus (299 cm). Oö: `zone_nach_innen` bindet keine Definition (es folgt aus jeder Schwelle); `zone_gdw` bindet die Grenzen 800 und 1500. |
+| 4.8 Polarität | In allen vier Modulen einheitlich `ja` = beeinträchtigt; die Zustimmung ist in Ktn und Tirol eine eigene Tatsache. |
+
+**Mutation (`-j 2`), verbleibende überlebende Mutanten, alle gleichwertig:** Oö `beeintraechtigt`/`kern`/`pruefeNachVwgh` (Vertauschen der Argumente der Kleene-„oder“-Verknüpfung, die kommutativ ist; in `pruefeNachVwgh` entscheidet danach nur das getrennt übergebene Merkmal), Ktn, Stmk, Tirol `…belegung` (Zweig `| _ => .offen` ist für die Nummern 0 bis 4 bzw. 0 bis 2 unerreichbar), Tirol `zustimmungUntergrenze` für Landesstraßen B ohne Freilandstatus (Untergrenze 5 m = Mindestabstand 5 m, die Untergrenze greift nie). Sätze ohne brechenden Mutanten: Oö, Stmk `zone_nach_innen` (gilt für jede Schwelle; die Grenzen binden `zone_gdw` und `zeilen_grenzen`), Tirol Hilfssätze.
+
+**Nicht umgesetzt:** Nichts. (Keine Änderung am PR-Text.)

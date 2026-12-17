@@ -25,6 +25,21 @@
       "land": "Oberösterreich",
       "gesetzesnummer": "10000313",
       "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40024689",
+      "hash": "sha256:af17a642594e47a255c6b1964d416cbf427ed933faa74011a69c7ac6134aecc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Z 3 (öffentliche Straßen, Verkehrsflächen ohne Zustimmungspflicht nach § 18 Abs 1)"
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000313",
+      "art": "§",
       "nummer": "18",
       "dokumentnummer": "LOO40024696",
       "hash": "sha256:56fdc72c395b5890e1000b7c324cc06f00c9d591cbcff617444cb2a93585704b",
@@ -49,16 +64,6 @@
         "AustrianLawLean/OoeStrG/Bauabstand.lean"
       ],
       "notiz": "nur Abs 3 Z 3 (15 m), nur zitiert"
-    }
-  ],
-  "judikatur": [
-    {
-      "gesichtet": [],
-      "norm": "Oö. StrG 1991 § 18",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/OoeStrG/Bauabstand.lean"
-      ]
     }
   ]
 }

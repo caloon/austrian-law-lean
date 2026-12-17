@@ -10,6 +10,21 @@
       "land": "Kärnten",
       "gesetzesnummer": "20000303",
       "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40011339",
+      "hash": "sha256:30b168b0d2e62323f5cccd35c8c150eb954cb8671710b726a9ad97df6c12bf58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Bauabstand.lean"
+      ],
+      "notiz": "Abs 2 (Ortsgebiet) und Abs 3 (Straßenrand)"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
       "nummer": "47",
       "dokumentnummer": "LKT40018195",
       "hash": "sha256:15f6037cb17f6c97fe5b18c7c6b40999ba0e04dff827b186bd63f1a0cfccdd97",
