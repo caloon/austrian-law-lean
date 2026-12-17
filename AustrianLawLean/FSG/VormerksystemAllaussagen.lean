@@ -7,6 +7,7 @@ Fassung: wie `FSG/Vormerksystem.lean` (RIS, geltende Fassung am 4. Dezember 2026
 die Wortlaute stehen im Kopf von `FSG/Vormerksystem.lean`). Dieses Modul fügt **nur Sätze und Beispiele** hinzu und ändert keine Definition. `FSG/Vormerksystem.lean` prüft
 einzelne Registerstände (`decide`) und beweist die Monotonie in der Liste der früheren Vormerkungen; hier stehen die Fensterregeln und die Vorrangordnung **für alle Monate
 und alle Registerstände mit höchstens zwei früheren Delikten** (für längere Listen sind nur die allgemeinen Sätze zu Vorrang, Monotonie und Zeitverschiebung bewiesen; Beispiele mit drei früheren Delikten stehen bei `dritte_drei_fruehere`).
+Die Sätze `ein_fruehere_folge`, `dritte_grenzen` und `nach_fenster_nur_vormerkung` gelten nur ohne frühere Maßnahme (`massnahmeBereits`), ohne Tateinheit und ohne Nachschulung oder begleitende Maßnahme; was die Sätze sonst voraussetzen, steht an ihnen.
 
 Wortlaut, auf den sich die Sätze beziehen: § 30a Abs 4 Satz 1 und 2 FSG („nur dann ein, wenn die die jeweiligen Rechtsfolgen auslösenden Delikte innerhalb von zwei Jahren begangen wurden.
 Wurde innerhalb dieses zweijährigen Zeitraumes ein zweites Vormerkdelikt begangen, so verlängert sich der Zeitraum auf drei Jahre.“), § 30b Abs 1 Z 2 („anlässlich einer zweiten zu berücksichtigenden
@@ -15,22 +16,22 @@ Vormerkung (§ 30a Abs. 4)“), § 30b Abs 2 Z 2 und 3 („eine Nachschulung gem
 von der Anordnung einer besonderen Maßnahme Abstand genommen wurde“).
 
 Alle Sätze gelten unter den **Annahmen von `FSG/Vormerksystem.lean`**: Zeitpunkte sind ganze Monate, innerhalb von zwei (drei) Jahren heißt höchstens 24 (36) Monate später (**Lesart**, das Gesetz
-rechnet in Jahren und Tagen), die Liste `fruehere` enthält nur zu berücksichtigende Vormerkungen, die zeitlich vor dem neuen Delikt liegen sollen (**eigene Annahme dieses Moduls**, das Modell prüft das nicht: ein „früheres“ Delikt
-nach dem neuen wird von der Zwei-Jahres-Prüfung übergangen, siehe `fruehere_nach_neuem_ohne_wirkung`; die Drei-Jahres-Prüfung ist dafür nicht untersucht). Das Monatsraster ist eine Lesart: Der gleiche Monat zählt (`p ≤ t`), die Grenze `p + 24` ist inklusive. § 30b Abs 1 Z 2 hat den Zusatz „sofern wegen des ersten Deliktes nicht bereits eine Maßnahme gemäß Z 1 angeordnet wurde“; er steckt im Modell im Parameter `massnahmeBereits` (dann Z 15), nicht in einer eigenen Prüfung.
+rechnet in Jahren und Tagen), die Liste `fruehere` enthält nur zu berücksichtigende Vormerkungen, die zeitlich vor dem neuen Delikt liegen sollen (**eigene Annahme dieses Moduls**, das Modell prüft das nicht: ein ‚früheres‘ Delikt
+nach dem neuen wird von der Zwei-Jahres-Prüfung übergangen, siehe `fruehere_nach_neuem_ohne_wirkung`; die Drei-Jahres-Prüfung ist dafür nicht untersucht). Das Monatsraster ist eine Lesart: Der gleiche Monat zählt (`p ≤ t`), die Grenze `p + 24` ist inklusive. Tagesgenau ist ‚zwei Jahre‘ bei genau 24 Monaten und abweichendem Tag im Monat nicht entschieden (sicher sind nur höchstens 23 Monate ‚ja‘ und mindestens 25 ‚nein‘); die scharfen Grenzen unten sind Grenzen des Rasters, nicht des Gesetzes. § 30b Abs 1 Z 2 hat den Zusatz „sofern wegen des ersten Deliktes nicht bereits eine Maßnahme gemäß Z 1 angeordnet wurde“; er steckt im Modell im Parameter `massnahmeBereits` (dann Z 15), nicht in einer eigenen Prüfung.
 
 ## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen und in den Fragen)
 
-* **Zwei-Jahres-Fenster:** Ein früheres Delikt im Monat `p` löst für ein neues im Monat `t` die „zweite Vormerkung“ genau aus, wenn `p ≤ t ≤ p + 24` (`zweite_gdw`, Entfaltung der Definition; scharf: `zweite_grenzen`).
+* **Zwei-Jahres-Fenster:** Ein früheres Delikt im Monat `p` löst für ein neues im Monat `t` die ‚zweite Vormerkung‘ genau aus, wenn `p ≤ t ≤ p + 24` (`zweite_gdw`, Entfaltung der Definition; scharf im Monatsraster: `zweite_grenzen`). In § 30b Abs 1 Z 2 heißt es „einer zweiten zu berücksichtigenden Vormerkung (§ 30a Abs. 4)“.
   Mit einem früheren Delikt allein ergibt das genau dann eine besondere Maßnahme, sonst bleibt es bei der Vormerkung (`ein_fruehere_folge`).
 * **Drei-Jahres-Fenster:** Bei zwei früheren Delikten `a`, `b` gilt Z 14 genau dann, wenn das spätere der beiden höchstens 24 Monate nach dem früheren liegt und das neue Delikt nicht vor dem späteren und
-  höchstens 36 Monate nach dem früheren (`dritte_zwei_gdw`, Entfaltung der Definition; scharf: `dritte_grenzen`; nie bei mehr als 24 Monaten Abstand der beiden: `dritte_nie_bei_langem_abstand`). Bei weniger als zwei früheren Delikten gibt es nie Z 14 (`dritte_braucht_zwei`).
-  **Grenze der Ordnung (Beispiel, kein ∀):** Z 14 kann gelten, ohne dass das Delikt eine „zweite Vormerkung“ im Zwei-Jahres-Fenster wäre (`z14_ohne_zweite`): Zwei Delikte im Monat 0, das dritte im Monat 36.
+  höchstens 36 Monate nach dem früheren (`dritte_zwei_gdw`, Entfaltung der Definition, Lesart des Grundmoduls, siehe Befunde; scharf im Monatsraster: `dritte_grenzen`; nie bei mehr als 24 Monaten Abstand der beiden: `dritte_nie_bei_langem_abstand`). Bei weniger als zwei früheren Delikten gibt es nie Z 14 (`dritte_braucht_zwei`).
+  **Grenze der Ordnung (Beispiel, kein ∀):** Z 14 kann gelten, ohne dass das Delikt eine ‚zweite Vormerkung‘ im Zwei-Jahres-Fenster wäre (`z14_ohne_zweite`): Zwei Delikte im Monat 0, das dritte im Monat 36.
 * **Z 15 hat im Modell kein Zeitfenster:** Es hängt nur an `massnahmeBereits` (Eingabe), auch bei leerer Liste und beliebigem Monat (`z15_ohne_fenster`); § 30a Abs 4 Satz 1 verlangt das Fenster auch für Z 15, das Modell schiebt es in die Eingabe.
 * **Vorrang:** Z 14 setzt sich gegen alles durch, auch gegen eine angeordnete Nachschulung oder Tateinheit (`folge_z14_gdw`); Z 15 gilt genau, wenn kein Z 14 vorliegt und schon eine Maßnahme angeordnet oder davon
   Abstand genommen wurde (`folge_z15_gdw`); die reine Vormerkung genau dann, wenn nichts davon zutrifft (`folge_nur_vormerkung_gdw`); die besondere Maßnahme und der Abstand davon sind die beiden Ausgänge der Mitte (`folge_massnahme_gdw`).
 * **Nachschulung und begleitende Maßnahme** ändern das Ergebnis nur dort, wo sonst eine besondere Maßnahme angeordnet würde, und dann in den Abstand (`nachschulung_aendert_nur_massnahme`, `begleitend_aendert_nur_massnahme`); nie bei Z 14 oder Z 15.
 * **Tateinheit und frühere Maßnahme** machen die Folge nie milder (`tateinheit_nie_milder`, `massnahme_bereits_nie_milder`).
-* **Zeitverschiebung:** Alle Monate um dasselbe `k` zu verschieben ändert die Folge nie (`folge_zeitverschiebung`): Das Modell rechnet nur mit Abständen, nicht mit dem Bezugspunkt.
+* **Zeitverschiebung (Eigenschaft des Monatsrasters, kein Befund über das Recht):** Alle Monate um dasselbe `k` zu verschieben ändert die Folge nie (`folge_zeitverschiebung`): Das Modell rechnet nur mit Abständen, nicht mit dem Bezugspunkt; der Kalender ist wegen der Monatslängen nicht verschiebungsinvariant.
 * **Nach den Fenstern:** Liegt das neue Delikt jenseits aller Fenster (mehr als 24 Monate nach dem früheren bzw. mehr als 36 nach dem ersten von zwei), bleibt es bei der Vormerkung, solange keine Maßnahme angeordnet wurde und keine Tateinheit vorliegt
   (`nach_fenster_nur_vormerkung`).
 
@@ -42,21 +43,21 @@ Keine eigene. Die Abfrage und die Begründung stehen im Kopf von `FSG/Vormerksys
 
 Alle Befunde gelten für ganze Monate als Zeitpunkte und unter den Lesarten von `FSG/Vormerksystem.lean`.
 
-* **Das dritte Fenster hängt am früheren der beiden Delikte, nicht am späteren** (`dritte_grenzen`, für alle `a ≤ b ≤ a + 24`; so schon die Definition `dritteImFenster` des Grundmoduls): Delikte in den Monaten 0 und 24 und ein neues im Monat 36 sind Z 14, im Monat 37 nicht mehr Z 14 (dort folgt die besondere Maßnahme, wenn das zweite Delikt höchstens 24 Monate zurückliegt, hier Monat 24: `dritte_drei_fruehere`); Delikte in den Monaten 12 und 24 und
-  ein neues im Monat 48 ebenso (12 + 36), im Monat 49 nicht. Das Fenster beginnt nie neu mit dem zweiten Delikt.
+* **Das dritte Fenster hängt nach der Lesart des Grundmoduls am früheren der beiden Delikte** (`dritte_grenzen`, für alle `a ≤ b ≤ a + 24`; so schon die Definition `dritteImFenster` des Grundmoduls; scharf im Monatsraster, nicht im Gesetz): Delikte in den Monaten 0 und 24 und ein neues im Monat 36 sind Z 14, im Monat 37 nicht mehr Z 14 (dort folgt die besondere Maßnahme, wenn das zweite Delikt höchstens 24 Monate zurückliegt, hier Monat 24: `dritte_drei_fruehere`); Delikte in den Monaten 12 und 24 und
+  ein neues im Monat 48 ebenso (12 + 36), im Monat 49 nicht. Ob der Zeitraum des Satzes 2 stattdessen mit dem zweiten Delikt neu beginnt (dann bis 24 + 36 = 60 Monate), entscheidet der Wortlaut nicht (siehe den nächsten Punkt); die Sätze zeigen nur, was die Lesart des Grundmoduls ergibt.
 * **Z 14 hat ein längeres Fenster als die zweite Vormerkung** (`z14_ohne_zweite`): Zwei frühere Delikte im Monat 0 und ein neues im Monat 36 sind Z 14, obwohl das neue Delikt vom einzelnen früheren (Monat 0) mehr als 24 Monate entfernt ist und
   allein nur eine Vormerkung wäre. Das ist eine **Lesart** von § 30a Abs 4 Satz 2 („Wurde innerhalb dieses zweijährigen Zeitraumes ein zweites Vormerkdelikt begangen, so verlängert sich der Zeitraum auf drei Jahre“): Der Zeitraum beginnt mit dem früheren der beiden Delikte; das sagt der Wortlaut nicht ausdrücklich.
 * **Eine Nachschulung wirkt nur in der Mitte** (`nachschulung_aendert_nur_massnahme`): Bei Z 14 oder Z 15 und bei der reinen Vormerkung ändert sie nichts; § 30b Abs 2 Z 1 stellt Z 14 und 15 ausdrücklich voran.
 
 ## Nicht modelliert
 
-Wie in `FSG/Vormerksystem.lean` (Liste der vorzumerkenden Delikte, Rechtskraft, Löschung, Wahl der besonderen Maßnahme, Entziehungsdauer). Zusätzlich: tagesgenaue Fristen (das Modell rechnet in ganzen Monaten);
+Wie in `FSG/Vormerksystem.lean` (Liste der vorzumerkenden Delikte, Rechtskraft, Löschung, Wahl der besonderen Maßnahme, Entziehungsdauer). Zusätzlich: tagesgenaue Fristen (das Modell rechnet in ganzen Monaten, bei genau 24 oder 36 Monaten ist das tagesgenau offen);
 die Reihenfolge der Einträge in `fruehere` spielt für die Sätze über ein oder zwei frühere Delikte keine Rolle (`dritte_zwei_gdw` ist symmetrisch in `a` und `b`), für längere Listen ist sie nicht untersucht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30a, 30b FSG, § 7 Abs 3 Z 14 und 15 FSG | `zweite_grenzen`, `dritte_grenzen`, `folge_zeitverschiebung`, `nachschulung_aendert_nur_massnahme`, `nach_fenster_nur_vormerkung`
+-- Modultabelle: §§ 30a, 30b FSG, § 7 Abs 3 Z 14 und 15 FSG | `zweite_grenzen`, `dritte_grenzen`, `nachschulung_aendert_nur_massnahme`, `nach_fenster_nur_vormerkung`
 
 namespace AustrianLawLean.FSG.VormerksystemAllaussagen
 
@@ -70,8 +71,8 @@ theorem zweite_gdw (r : Register) (t : Nat) :
     zweiteImFenster r t = true ↔ ∃ p ∈ r.fruehere, p ≤ t ∧ t ≤ p + 24 := by
   simp [zweiteImFenster, List.any_eq_true]
 
-/-- Scharfe Grenzen des Zwei-Jahres-Fensters für jedes frühere Delikt `p`: Der Monat `p + 24` ist noch im Fenster, `p + 25` nicht; derselbe Monat `p` ist im Fenster, ein Monat davor nicht (das Delikt
-    liegt dann vor dem „früheren“, siehe `fruehere_nach_neuem_ohne_wirkung`). -/
+/-- Scharfe Grenzen des Zwei-Jahres-Fensters im Monatsraster für jedes frühere Delikt `p`: Der Monat `p + 24` ist noch im Fenster, `p + 25` nicht; derselbe Monat `p` ist im Fenster, ein Monat davor nicht (das Delikt
+    liegt dann vor dem ‚früheren‘, siehe `fruehere_nach_neuem_ohne_wirkung`). -/
 theorem zweite_grenzen (p : Nat) :
     zweiteImFenster { fruehere := [p] } (p + 24) = true ∧ zweiteImFenster { fruehere := [p] } (p + 25) = false ∧
     zweiteImFenster { fruehere := [p] } p = true ∧ (0 < p → zweiteImFenster { fruehere := [p] } (p - 1) = false) := by
@@ -94,7 +95,7 @@ theorem ein_fruehere_folge (p t : Nat) :
 
 example : folge { fruehere := [0] } { monat := 24 } = .besondereMassnahme ∧ folge { fruehere := [0] } { monat := 25 } = .nurVormerkung := by decide
 
-/-- Ein „früheres“ Delikt, das nach dem neuen liegt (`t < p`), löst das Zwei-Jahres-Fenster nie aus. **Grenze des Modells:** Die Liste `fruehere` setzt die zeitliche Reihenfolge voraus und prüft sie nicht;
+/-- Ein ‚früheres‘ Delikt, das nach dem neuen liegt (`t < p`), löst das Zwei-Jahres-Fenster nie aus. **Grenze des Modells:** Die Liste `fruehere` setzt die zeitliche Reihenfolge voraus und prüft sie nicht;
     das Modell setzt sie voraus (eigene Annahme dieses Moduls, siehe Modulkopf). -/
 theorem fruehere_nach_neuem_ohne_wirkung (p t : Nat) (h : t < p) :
     zweiteImFenster { fruehere := [p] } t = false := by
@@ -122,7 +123,7 @@ theorem dritte_zwei_gdw (a b t : Nat) :
       max a b ≤ min a b + 24 ∧ max a b ≤ t ∧ t ≤ min a b + 36 := by
   simp [dritteImFenster, paare, and_assoc]
 
-/-- Scharfe Grenzen des Drei-Jahres-Fensters (für jedes `a ≤ b ≤ a + 24`): Der Monat `a + 36` ist noch Z 14 (wenn `b ≤ a + 36`, hier immer), `a + 37` nicht mehr. -/
+/-- Scharfe Grenzen des Drei-Jahres-Fensters im Monatsraster (für jedes `a ≤ b ≤ a + 24`): Der Monat `a + 36` ist noch Z 14 (wenn `b ≤ a + 36`, hier immer), `a + 37` nicht mehr. -/
 theorem dritte_grenzen (a b : Nat) (hab : a ≤ b) (hb : b ≤ a + 24) :
     dritteImFenster { fruehere := [a, b] } (a + 36) = true ∧ dritteImFenster { fruehere := [a, b] } (a + 37) = false := by
   refine ⟨?_, ?_⟩ <;> simp [dritteImFenster, paare] <;> omega
@@ -136,7 +137,7 @@ example : dritteImFenster { fruehere := [0, 26] } 30 = false ∧ dritteImFenster
     dritteImFenster { fruehere := [12, 24] } 48 = true ∧ dritteImFenster { fruehere := [12, 24] } 49 = false ∧
     dritteImFenster { fruehere := [0, 25] } 30 = false := by decide
 
-/-- Grenze der Ordnung: Z 14 kann gelten, ohne dass das Delikt eine „zweite Vormerkung“ im Zwei-Jahres-Fenster wäre. Zwei frühere Delikte im Monat 0, ein neues im Monat 36:
+/-- Grenze der Ordnung: Z 14 kann gelten, ohne dass das Delikt eine ‚zweite Vormerkung‘ im Zwei-Jahres-Fenster wäre. Zwei frühere Delikte im Monat 0, ein neues im Monat 36:
     Z 14 (Drei-Jahres-Fenster, weil das zweite Delikt innerhalb der ersten zwei Jahre liegt), aber `zweiteImFenster` ist falsch. Die Eigenschaft, dass Z 14 die zweite Vormerkung impliziert, gilt im Modell **nicht**. -/
 theorem z14_ohne_zweite :
     dritteImFenster { fruehere := [0, 0] } 36 = true ∧ zweiteImFenster { fruehere := [0, 0] } 36 = false ∧
@@ -315,7 +316,7 @@ theorem zweite_zeitverschiebung (r : Register) (t k : Nat) :
   simp only [Bool.and_eq_true, decide_eq_true_eq]
   omega
 
-/-- Zeitverschiebung: Verschiebt man alle früheren Delikte und das neue Delikt um dieselbe Zahl `k` von Monaten, bleibt die Folge gleich. -/
+/-- Zeitverschiebung (Eigenschaft des Monatsrasters, nicht des Rechts; der Kalender ist wegen der Monatslängen nicht verschiebungsinvariant): Verschiebt man alle früheren Delikte und das neue Delikt um dieselbe Zahl `k` von Monaten, bleibt die Folge gleich. -/
 theorem folge_zeitverschiebung (r : Register) (d : NeuesDelikt) (k : Nat) :
     folge (verschiebe r k) { d with monat := d.monat + k } = folge r d := by
   unfold folge
