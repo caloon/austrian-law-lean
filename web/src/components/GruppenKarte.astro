@@ -1,10 +1,11 @@
 ---
 // Österreich-Karte einer Gesetzesgruppe (tools/gesetzesgruppen.py, `karte_daten`): Bundesländer nach Zahl der Einträge eingefärbt,
-// dazu je Ort ein Punkt. Statisches SVG ohne fremde Dateien; Geodaten von Statistik Austria (CC BY 4.0, site/gruppen-geo.json).
+// dazu je Ort ein Punkt; früher eigene Gemeinden und Ortschaften, die keine heutige Gemeinde sind, als hohler Punkt. Statisches SVG
+// ohne fremde Dateien; Geodaten von Statistik Austria (CC BY 4.0, site/gruppen-geo.json).
 // Farbe ist nie die einzige Information: Jedes Land trägt seine Zahl als Text, jeder Kreis und jedes Land hat einen Titel
 // (Tooltip), und die Tabelle darunter nennt Ort und Bundesland. Hover und Fokus zeigen die Einträge im Kasten unter der Karte
 // (web/src/scripts/gruppenkarte.ts, nachgeladen); ohne JavaScript bleiben Titel und Tabelle.
-interface Ort { name: string; land: string; x: number; y: number; n: number; zeilen: number[] }
+interface Ort { name: string; land: string; x: number; y: number; n: number; ort: boolean; gemeinde: string | null; zeilen: number[] }
 interface Land { name: string; d: string; mitte: [number, number]; n: number; stufe: number; zeilen: number[] }
 interface Props {
   karte: { breite: number; hoehe: number; stufen: string[]; laender: Land[]; orte: Ort[]; quelle: string; lizenz: string;
@@ -15,6 +16,8 @@ interface Props {
 const { karte, einheit, wasOrt } = Astro.props;
 const wort = (n: number) => `${n} ${n === 1 ? einheit[0] : einheit[1]}`;
 const radius = (n: number) => (2.2 + 1.3 * Math.sqrt(n)).toFixed(1);
+const hohl = karte.orte.some((o) => o.ort);
+const titel = (o: Ort) => o.ort ? `${o.name} (${o.land}; keine heutige Gemeinde, liegt in ${o.gemeinde}): ${wort(o.n)}` : `${o.name} (${o.land}): ${wort(o.n)}`;
 const beschreibung = karte.laender.map((l) => `${l.name} ${l.n}`).join(', ');
 ---
 <figure class="gruppen-karte">
@@ -23,15 +26,15 @@ const beschreibung = karte.laender.map((l) => `${l.name} ${l.n}`).join(', ');
   <g class={`land stufe-${l.stufe}`} tabindex="0" data-zeilen={l.zeilen.join(',')}><title>{l.name}: {wort(l.n)}</title><path d={l.d} /></g>)}
 </g>
 <g class="orte">{karte.orte.map((o) =>
-  <circle class="ort" cx={o.x} cy={o.y} r={radius(o.n)} tabindex="0" data-zeilen={o.zeilen.join(',')}><title>{o.name} ({o.land}): {wort(o.n)}</title></circle>)}
+  <circle class={o.ort ? 'ort ort-frueher' : 'ort'} cx={o.x} cy={o.y} r={radius(o.n)} tabindex="0" data-zeilen={o.zeilen.join(',')}><title>{titel(o)}</title></circle>)}
 </g>
 <g class="zahlen" aria-hidden="true">{karte.laender.map((l) =>
   <text x={l.mitte[0]} y={l.mitte[1]} dy={l.name === 'Wien' ? -9 : 0}>{l.n}</text>)}
 </g>
 </svg>
 <figcaption>
-<div class="legende" aria-label="Legende"><span class="titel">{einheit[1]} je Bundesland:</span> <span><i class="stufe-0"></i>0</span>{karte.stufen.map((s, i) => s && <span><i class={`stufe-${i + 1}`}></i>{s}</span>)} <span><i class="punkt"></i>{wasOrt}, größer bei mehr Einträgen</span></div>
+<div class="legende" aria-label="Legende"><span class="titel">{einheit[1]} je Bundesland:</span> <span><i class="stufe-0"></i>0</span>{karte.stufen.map((s, i) => s && <span><i class={`stufe-${i + 1}`}></i>{s}</span>)} <span><i class="punkt"></i>{wasOrt}, größer bei mehr Einträgen</span>{hohl && <span><i class="punkt hohl"></i>früher eigene Gemeinde oder Ortschaft, heute Teil einer anderen Gemeinde</span>}</div>
 <p class="karte-info" aria-live="polite">Zeigen oder antippen: ein Bundesland oder einen Punkt; die {einheit[1]} erscheinen hier. Ein Klick hält die Auswahl fest.</p>
-<p class="quelle">Grenzen und Orte: <a href={karte.meta_url}>{karte.quelle}</a>, Lizenz <a href={karte.lizenz_url}>{karte.lizenz}</a>; vereinfacht (tools/gruppen_geo.py).</p>
+<p class="quelle">Grenzen, Orte und frühere Gemeinden: <a href={karte.meta_url}>{karte.quelle}</a>, Lizenz <a href={karte.lizenz_url}>{karte.lizenz}</a>; Grenzen vereinfacht (tools/gruppen_geo.py). Die Seite lädt davon nichts nach: Die Punkte stehen als Zahlen im Quelltext.</p>
 </figcaption>
 </figure>

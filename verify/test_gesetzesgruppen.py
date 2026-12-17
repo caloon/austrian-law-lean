@@ -15,6 +15,7 @@ Verordnung zählt genau einmal, Lücken stimmen).
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 import unittest
@@ -280,7 +281,9 @@ class Titelparser(unittest.TestCase):
 
     def test_strassen_orte_nicht_geraten(self) -> None:
         orte = gg.Orte(GEO)
-        self.assertIsNone(orte.suchen("Keniaten in Tirol")[0], "Schreibfehler im RIS-Titel wird nicht korrigiert")
+        k = orte.suchen("Keniaten in Tirol")[0]
+        self.assertEqual((k["gemeinde"], k["art"]), ("Kematen in Tirol", "schreibung"), "Schreibfehler: Gemeinde gemeint, Art vermerkt")
+        self.assertIn("Keniaten in Tirol", k["hinweis"], "der Titel wird nicht still korrigiert: Der Hinweis nennt beide Schreibweisen")
         self.assertIsNotNone(orte.suchen("Villach")[0])
         self.assertEqual(orte.suchen("Wien")[0]["land"], "Wien")
 
@@ -477,6 +480,146 @@ class VolleTitel(unittest.TestCase):
             self.assertTrue(t.startswith(nr[n].strip()[:60].split("  ")[0].split(" ")[0]), k)
             self.assertEqual(t, gg.glatt(t), "keine doppelten Leerzeichen")
             self.assertGreaterEqual(len(t), len(" ".join(nr[n].split())) - 1, "der volle Titel ist nie kürzer als der gekürzte")
+
+
+class OrteKeineGemeinde(unittest.TestCase):
+    """Orte im Titel, die keine heutige Gemeinde sind (frühere Gemeinden, Ortschaften, Kurzformen, Schreibfehler): echte Fälle aus den
+    Titeln der Straßenverläufe und der Wappen-Kundmachungen."""
+    orte = gg.Orte(GEO)
+    daten = {d["id"]: d for d in gg.alle_daten()}
+
+    def test_fruehere_gemeinden_der_steiermark_2015(self) -> None:
+        soll = {"Gundersdorf": "Sankt Stefan ob Stainz", "Greisdorf": "Sankt Stefan ob Stainz", "Grambach": "Raaba-Grambach",
+                "Raaba": "Raaba-Grambach", "Unterpremstätten": "Premstätten", "Seiersberg": "Seiersberg-Pirka",
+                "Spielfeld": "Straß in Steiermark", "Röthelstein": "Frohnleiten", "Aflenz Land": "Aflenz",
+                "Sankt Johann-Köppling": "Söding-Sankt Johann", "Krottendorf": "Weiz"}
+        for ort, gemeinde in soll.items():
+            k, grund = self.orte.suchen(ort)
+            self.assertIsNotNone(k, f"{ort}: {grund}")
+            self.assertEqual((k["gemeinde"], k["land"], k["art"]), (gemeinde, "Steiermark", "frueher"), ort)
+            self.assertIn("eigene Gemeinde", k["hinweis"])
+
+    def test_fruehere_gemeinde_stimmt_mit_der_ortschaft_ueberein(self) -> None:
+        """Zweite, unabhängige Quelle: Die Ortschaft gleichen Namens (Ortschaften-Mittelpunkte) liegt in derselben heutigen Gemeinde."""
+        for ort, e in GEO["frueher"].items():
+            if ort in GEO["ortschaften"] and ort != "Aflenz Land":
+                gem = {o["gem"] for o in GEO["ortschaften"][ort]}
+                self.assertTrue(any(f["gem"] in gem for f in e), f"{ort}: {gem} gegen {[f['gem'] for f in e]}")
+
+    def test_umbenannt_ist_derselbe_punkt(self) -> None:
+        k = self.orte.suchen("Neudorf bei Staatz", "Niederösterreich")[0]
+        self.assertEqual((k["gemeinde"], k["art"]), ("Neudorf im Weinviertel", "umbenannt"))
+        self.assertIn("gleiche Gemeindekennziffer", k["hinweis"])
+
+    def test_schreibfehler_werden_nicht_still_korrigiert(self) -> None:
+        for titel, gemeint in (("Wels-Siezenheim", "Wals-Siezenheim"), ("Keniaten in Tirol", "Kematen in Tirol"),
+                               ("Prinzendorf", "Prinzersdorf"), ("Velden am Wörthersee", "Velden am Wörther See")):
+            k, grund = self.orte.suchen(titel)
+            self.assertIsNotNone(k, grund)
+            self.assertEqual((k["gemeinde"], k["art"]), (gemeint, "schreibung"))
+            self.assertIn(f"„{titel}“", k["hinweis"])
+        # In der Tabelle bleibt der Name aus dem Titel; die Gemeinde ist die gemeinte
+        z = next(z for z in self.daten["strassenverlauf"]["zeilen"] if "Wels-Siezenheim" in z["titel"])
+        o = next(o for o in z["orte"] if o["name"] == "Wels-Siezenheim")
+        self.assertEqual((o["gemeinde"], o["land"], o["art"]), ("Wals-Siezenheim", "Salzburg", "schreibung"))
+        # Die Namen in `TITEL_ABWEICHUNG` sind keine Gemeinden (sonst käme die Abweichung nie zum Zug); die gemeinten sind welche
+        for titel, (gemeint, was, beleg) in gg.TITEL_ABWEICHUNG.items():
+            self.assertNotIn(titel, GEO["gemeinden"], titel)
+            self.assertIn(gemeint, GEO["gemeinden"], titel)
+            self.assertTrue(was and beleg, titel)
+
+    def test_prinzendorf_nicht_bei_der_zaya(self) -> None:
+        """Es gibt eine Ortschaft „Prinzendorf an der Zaya“ im Weinviertel; die Verordnung betrifft die B 1 bei St. Pölten."""
+        k = self.orte.suchen("Prinzendorf", naehe=[(450.6, 90.5)])[0]  # Hafnerbach
+        self.assertEqual(k["gemeinde"], "Prinzersdorf")
+        self.assertLess(abs(k["x"] - 453.1) + abs(k["y"] - 93.3), 1)
+
+    def test_kurzform_nur_wenn_eindeutig(self) -> None:
+        self.assertIn("mehrere", self.orte.suchen("Krems")[1], "Krems an der Donau und Krems in Kärnten")
+        bei_traismauer = [(448.6, 75.1)]
+        self.assertEqual(self.orte.suchen("Krems", naehe=bei_traismauer)[0]["gemeinde"], "Krems an der Donau")
+        bei_villach = [(330.0, 250.0)]
+        self.assertEqual(self.orte.suchen("Krems", naehe=bei_villach)[0]["gemeinde"], "Krems in Kärnten")
+        self.assertIsNone(self.orte.suchen("Krems", naehe=[(150.0, 200.0)])[0], "in Tirol ist keines nah genug: nicht raten")
+        k = self.orte.suchen("Wolkersdorf", naehe=[(523.4, 78.1)])[0]  # Gerasdorf bei Wien
+        self.assertEqual((k["gemeinde"], k["art"]), ("Wolkersdorf im Weinviertel", "kurzform"))
+        k = self.orte.suchen("Erlach", "Niederösterreich")[0]
+        self.assertEqual(k["gemeinde"], "Bad Erlach")
+
+    def test_mehrdeutige_ortschaften_bleiben_offen(self) -> None:
+        k, grund = self.orte.suchen("Grünau", "Niederösterreich")
+        self.assertIsNone(k)
+        self.assertIn("mehrere Ortschaften", grund)
+        for ort in ("Ellend", "Kleinneusiedl", "Priglitz"):
+            self.assertIsNone(self.orte.suchen(ort, "Niederösterreich")[0], ort)
+
+    def test_gruppe_strassen(self) -> None:
+        d = self.daten["strassenverlauf"]
+        offen = [n for n in d["nicht_zugeordnet"] if n["ort"]]
+        self.assertEqual(offen, [], "jeder Ort im Titel ist einer Gemeinde zugeordnet")
+        for n in d["nicht_zugeordnet"]:
+            self.assertEqual(n["grund"], "nennt keine Gemeinde im Titel")
+        k = d["karte"]
+        hohl = {o["name"] for o in k["orte"] if o["ort"]}
+        self.assertIn("Gundersdorf", hohl)
+        self.assertIn("Aflenz Land", hohl)
+        self.assertNotIn("Wolkersdorf", hohl, "Kurzform einer heutigen Gemeinde ist kein hohler Punkt")
+        for o in k["orte"]:
+            if o["ort"]:  # ein hohler Punkt ist nie eine heutige Gemeinde gleichen Namens und nennt die Gemeinde, in der er liegt
+                self.assertTrue(o["gemeinde"] and o["gemeinde"] != o["name"], o)
+        # Zahl je Land weiterhin unabhängig nachgezählt
+        for land in k["laender"]:
+            soll = sum(1 for z in d["zeilen"] if any(o["land"] == land["name"] for o in z["orte"]))
+            self.assertEqual(land["n"], soll, land["name"])
+
+    def test_gruppe_wappen(self) -> None:
+        d = self.daten["gemeindewappen-noe"]
+        z = {x["titel"]: x["orte"][0] for x in d["zeilen"]}
+        self.assertEqual(z["Wappen Gemeindefarben Traunstein"]["gemeinde"], "Bad Traunstein")
+        self.assertEqual(z["Wappen Gemeindefarben Rossatz"]["art"], "ortschaft")
+        self.assertEqual(z["Wappen Gemeindefarben Rossatz"]["gemeinde"], "Rossatz-Arnsdorf")
+        self.assertEqual(z["Wappen Gemeindefarben Nußdorf an der Traisen"]["gemeinde"], "Nußdorf ob der Traisen")
+        self.assertIsNone(z["Wappen Gemeindefarben Grünau"]["land"], "mehrere Ortschaften in Niederösterreich: nicht geraten")
+        for x in d["zeilen"]:
+            for o in x["orte"]:
+                if o["land"]:
+                    self.assertEqual(o["land"], "Niederösterreich", o)
+
+    def test_umrechnung_der_karte(self) -> None:
+        """Die Punkte der Karte sind MGI/Austria Lambert (EPSG:31287) in km: Hier die Umrechnung einer bekannten Länge und Breite
+        (Lambert-Kegelprojektion mit zwei Standardparallelen auf dem Bessel-Ellipsoid, ohne Datumsverschiebung von ~0,2 km) gegen
+        den Punkt der Gemeinde in `site/gruppen-geo.json`; Gemeindepunkt = Schwerpunkt der größten Fläche, daher einige km Spielraum."""
+        a, f = 6377397.155, 1 / 299.1528128
+        e = math.sqrt(2 * f - f * f)
+        rad = math.radians
+
+        def m(p: float) -> float:
+            return math.cos(p) / math.sqrt(1 - e * e * math.sin(p) ** 2)
+
+        def t(p: float) -> float:
+            return math.tan(math.pi / 4 - p / 2) / ((1 - e * math.sin(p)) / (1 + e * math.sin(p))) ** (e / 2)
+
+        p1, p2, p0, l0 = rad(49), rad(46), rad(47.5), rad(13 + 1 / 3)
+        n = (math.log(m(p1)) - math.log(m(p2))) / (math.log(t(p1)) - math.log(t(p2)))
+        ff = m(p1) / (n * t(p1) ** n)
+        rho0 = a * ff * t(p0) ** n
+
+        def km(lat: float, lon: float) -> tuple[float, float]:
+            rho = a * ff * t(rad(lat)) ** n
+            th = n * (rad(lon) - l0)
+            east, north = 400000 + rho * math.sin(th), 400000 + rho0 - rho * math.cos(th)
+            x0, y1, rand = GEO["ursprung"]
+            return (east - x0) / 1000 + rand, (y1 - north) / 1000 + rand
+
+        for gemeinde, (lat, lon) in {"Graz": (47.0707, 15.4382), "Innsbruck": (47.2685, 11.3933), "Salzburg": (47.7981, 13.0467),
+                                      "Klagenfurt am Wörthersee": (46.6228, 14.3076), "Krems an der Donau": (48.4097, 15.6139)}.items():
+            _, x, y = GEO["gemeinden"][gemeinde][0]
+            ex, ey = km(lat, lon)
+            self.assertLess(math.hypot(x - ex, y - ey), 6.0, f"{gemeinde}: Karte {x},{y} gegen berechnet {ex:.1f},{ey:.1f}")
+        # und ein früher selbständiger Ort (Schwerpunkt der Gemeinde Spielfeld, Grenzübergang 46,70 N, 15,63 E)
+        s = GEO["frueher"]["Spielfeld"][0]
+        ex, ey = km(46.703, 15.633)
+        self.assertLess(math.hypot(s["x"] - ex, s["y"] - ey), 3.0)
 
 
 if __name__ == "__main__":
