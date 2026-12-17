@@ -125,7 +125,7 @@ structure Aufhebung where
   mitAblauf : Option Datum
   deriving DecidableEq, Repr
 
-/-- Das Außerkrafttreten, das die Verordnung selbst nennt (BGBl. II Nr. 273/2021: „tritt mit Ablauf des 22. August 2021 außer Kraft“, dort für § 1 Z 1 lit. a): der Tag, mit dessen Ablauf sie (oder eine Bestimmung von ihr) außer Kraft tritt, und ob nur ein Teil gemeint ist (`teilweise`: etwa § 1 Z 1 lit. a,
+/-- Das Außerkrafttreten, das die Verordnung selbst nennt (BGBl. II Nr. 273/2021: Außerkrafttreten mit Ablauf des 22. 8. 2021, dort für § 1 Z 1 lit. a): der Tag, mit dessen Ablauf sie (oder eine Bestimmung von ihr) außer Kraft tritt, und ob nur ein Teil gemeint ist (`teilweise`: etwa § 1 Z 1 lit. a,
 nicht die ganze Verordnung). -/
 structure AusserKraft where
   mitAblauf : Datum
