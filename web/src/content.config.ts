@@ -178,8 +178,12 @@ const grundrechte = defineCollection({
 
 // Seiten gesetze/gruppen/<id>.html (tools/gesetzesgruppen.py, Regeln in site/gesetzesgruppen.json): gleichartige kleine Gesetze
 // und Verordnungen je Gruppe in einer Tabelle, bei räumlichem Bezug mit Karte (Geodaten: site/gruppen-geo.json, Statistik Austria).
+// Ein Ort aus dem Titel. `art`: wie er zugeordnet wurde (heutige Gemeinde, im Titel anders geschriebene Gemeinde, umbenannte oder
+// früher eigene Gemeinde, Kurzform, Ortschaft); `hinweis` begründet jede Zuordnung, die keine heutige Gemeinde mit diesem Namen ist.
 const ortZ = z.object({ name: z.string().nullable(), gemeinde: z.string().nullable(), land: z.string().nullable(),
-                        x: z.number().nullable(), y: z.number().nullable() });
+                        x: z.number().nullable(), y: z.number().nullable(),
+                        art: z.enum(['gemeinde', 'schreibung', 'umbenannt', 'frueher', 'kurzform', 'ortschaft']).nullable(),
+                        hinweis: z.string().nullable(), seite: z.string().nullable() });  // `seite`: Unterseite unter „Abweichungen im RIS“
 const grafikZeilen = z.array(z.number().int().nonnegative());
 const grafikOhne = z.array(z.object({ zeile: z.number().int().nonnegative(), grund: z.string() }));
 const grafik = z.object({
@@ -221,7 +225,8 @@ const gruppen = defineCollection({
       laender: z.array(z.object({ name: z.string(), d: z.string(), mitte: z.tuple([z.number(), z.number()]),
                                   n: z.number().int(), stufe: z.number().int(), zeilen: z.array(z.number().int()) })),
       orte: z.array(z.object({ name: z.string(), land: z.string(), x: z.number(), y: z.number(), n: z.number().int(),
-                               zeilen: z.array(z.number().int()) })),
+                               ort: z.boolean(),  // true: früher eigene Gemeinde oder Ortschaft, keine heutige Gemeinde (hohler Punkt)
+                               gemeinde: z.string().nullable(), zeilen: z.array(z.number().int()) })),
       quelle: z.string(), lizenz: z.string(), lizenz_url: z.url(), meta_url: z.url(),
     }).nullable(),
   }),
