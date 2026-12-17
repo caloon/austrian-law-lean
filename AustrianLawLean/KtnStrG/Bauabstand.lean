@@ -172,11 +172,14 @@ theorem abs2_mindest_vier : abs2Pruefe .gebaeude 400 nein = .ausreichend ∧ abs
   decide
 
 /-- **Satz (Untergrenze der Ausnahme, § 48 Abs 2 Satz 2):** Bei Gebäuden genügen zwei Meter, bei Einfriedungen ein Meter, darunter
-    nicht (je die Grenze und ein Zentimeter darunter). Die Ausnahme ist bis zur Untergrenze wirksam. -/
+    nicht (je die Grenze und ein Zentimeter darunter). Die Ausnahme ist bis zur Untergrenze wirksam; darunter ist das Ergebnis
+    „zu nah“, gleich wie die Wertung ausgeht. -/
 theorem ausnahme_untergrenze :
     abs2Pruefe .gebaeude 200 ja = .ausnahmeZulaessig ∧ abs2Pruefe .gebaeude 199 ja = .zuNah ∧
-      abs2Pruefe .einfriedung 100 ja = .ausnahmeZulaessig ∧ abs2Pruefe .einfriedung 99 ja = .zuNah := by
-  decide
+      abs2Pruefe .einfriedung 100 ja = .ausnahmeZulaessig ∧ abs2Pruefe .einfriedung 99 ja = .zuNah ∧
+      ∀ w : Wertung, abs2Pruefe .gebaeude 199 w = .zuNah ∧ abs2Pruefe .einfriedung 99 w = .zuNah := by
+  refine ⟨by decide, by decide, by decide, by decide, fun w => ?_⟩
+  cases w <;> decide
 
 /-- **Satz (sonstige Anlagen ohne Untergrenze, Lesart):** Für sonstige Anlagen nennt der Wortlaut keine Untergrenze der Ausnahme; die
     Ausnahme ist dann nur durch die Wertung begrenzt. Ohne Ausnahme bleibt es bei „zu nah“. -/
