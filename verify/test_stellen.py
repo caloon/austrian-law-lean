@@ -160,6 +160,14 @@ except saetze.TextFehlt as e:
 pruefe([saetze.offenes_recht_pid("10001622", x) for x in ("art10@NOR12160106", "art10@NOR12160107", "art10p1")]
        == ["art10", "art10_0107", "art101"], "Kennungen offenesrecht.at")
 
+# Dokumentkopf „Art. 1 § 1“ (AlVG) passt zu § 1, aber nicht zu § 11 und nicht zu Art. 1 ohne Paragraph (#1159)
+pruefe(saetze.kopf_passt("Art. 1 § 1", "p1"), "Art. 1 § 1 passt zu § 1")
+pruefe(saetze.kopf_passt("§ 1", "p1"), "§ 1 passt zu § 1")
+pruefe(not saetze.kopf_passt("Art. 1 § 11", "p1"), "Art. 1 § 11 passt nicht zu § 1")
+pruefe(not saetze.kopf_passt("Art. 1 § 1", "p11"), "Art. 1 § 1 passt nicht zu § 11")
+pruefe(not saetze.kopf_passt("Art. 1", "p1"), "Art. 1 passt nicht zu § 1")
+pruefe(not saetze.kopf_passt("§ 1", "art1p1"), "§ 1 passt nicht zu Art. 1 § 1")
+
 # Kein stiller Rückfall auf die Gesamtfassung: fehlt das Dokument, gibt es bei mehrdeutiger Bezeichnung keinen Text
 with tempfile.TemporaryDirectory() as d:
     import shutil
