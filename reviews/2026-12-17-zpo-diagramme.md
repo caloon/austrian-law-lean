@@ -90,3 +90,7 @@ Sichtprüfung im Dunkelmodus im Browser. Axiome der neuen Sätze: nur `propext`,
 Entscheidung 5 der ersten Fassung (Dunkelmodus) ist damit getroffen: Filter, siehe 7. Ein voller Lauf `tools/dot_export.sh` schreibt `stufenbau.svg` neu (Graphviz-Schrift); ich habe sie zurückgesetzt, gesperrte Dateien sind unverändert.
 
 Keine Rechtsauskunft.
+
+## Gate (17. 12. 2026)
+
+Erster Lauf: alle Spalten 0 außer den Negativkontrollen. Die Grundprobe `check_sources.sh` in der Kopie ohne `.ris-cache` schlug fehl (Schritt 18, der muss-Befund des Reviews). Nach dem Review-Fix zweiter Lauf: alle Spalten 0, Negativkontrollen grün.
