@@ -1212,6 +1212,7 @@ import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
+import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -1262,6 +1263,7 @@ import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
 import AustrianLawLean.Fragen.ParteienMeldung
+import AustrianLawLean.Fragen.ParteienSpendenGrenzen
 import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.Pensionskasse
 import AustrianLawLean.Fragen.PensionskasseErtrag
@@ -1557,6 +1559,7 @@ import AustrianLawLean.KBGG.Gesetzeskopf
 import AustrianLawLean.KBGG.GleichzeitigerBezug
 import AustrianLawLean.KBGG.InkrafttretenUebergangValorisierung
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
+import AustrianLawLean.KBGG.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.KBGG.KinderbetreuungsgeldDatenbank
 import AustrianLawLean.KBGG.KrankenversicherungZustaendigkeit
 import AustrianLawLean.KBGG.Leistungsarten
@@ -1833,6 +1836,7 @@ import AustrianLawLean.PartG.Meldung
 import AustrianLawLean.PartG.MeldungFristen
 import AustrianLawLean.PartG.Sanktionen
 import AustrianLawLean.PartG.Spenden
+import AustrianLawLean.PartG.SpendenAllaussagen
 import AustrianLawLean.PartG.Unvereinbarkeit
 import AustrianLawLean.PartG.Valorisierung
 import AustrianLawLean.PartG.Wahlwerbung
