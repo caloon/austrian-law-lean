@@ -45,7 +45,7 @@ Abgefragt (14. 12. 2026): `ris.py judikatur --suchworte "Wohnbauförderungsgeset
 keiner mit einer Norm des Wohnbauförderungsgesetzes unter den Normen; die Treffer betreffen die Grundsteuerbefreiung und
 andere Landesgesetze) und beim `Vwgh` (1 Treffer). Der Treffer des `Vwgh`:
 **VwGH Ra 2017/01/0013 (6. 11. 2018, ECLI:AT:VWGH:2018:RA2017010013.L07)**, zu §§ 15 ff des hier modellierten Gesetzes „WFG Vlbg 1989“ in
-früherer Fassung (Wohnbeihilferichtlinien 2009 bis 2015): „Bei der Wohnbeihilfe handelt es sich demnach um keine Sozialhilfeleistung, zumal sie - anders als die Leistungen zur Sicherung des Wohnbedarfs im Sinne des § 4 Abs. 1 lit b iVm § 5 Abs. 2 Vbg. Mindestsicherungsgesetz - nicht der Befriedigung des existenziellen Wohnbedarfs Hilfsbedürftiger dient" (Hervorhebung nicht im Original; Urteilszitat, Auszug). Das ist eine
+früherer Fassung (Wohnbeihilferichtlinien 2009 bis 2015): »Bei der Wohnbeihilfe handelt es sich demnach um keine Sozialhilfeleistung, zumal sie - anders als die Leistungen zur Sicherung des Wohnbedarfs im Sinne des § 4 Abs. 1 lit b iVm § 5 Abs. 2 Vbg. Mindestsicherungsgesetz - nicht der Befriedigung des existenziellen Wohnbedarfs Hilfsbedürftiger dient« (Auszug). Das ist eine
 Einordnung, die über den Gesetzeswortlaut hinausgeht. Sie gilt für die Wohnbeihilfe nach den Richtlinien des jeweiligen Jahres
 und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbeihilfe genannt.
 
@@ -84,7 +84,7 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 
 * **Lesart: Die Wohnbeihilfe wird ganzzahlig gerechnet.** Der zumutbare Aufwand `prozent * einkommen / 100` wird abgerundet, die
   Beihilfe entsprechend aufgerundet (ein Cent Unterschied bei gebrochenen Beträgen). Das Gesetz sagt nichts über Rundung.
-* **Lesart: „Dies gilt nicht für Mietwohnungen“ (§ 4 Abs 2 Satz 2) nimmt beide Voraussetzungen des Abs 2 aus, Bedarf und
+* **Lesart: „Dies gilt nicht für Förderungen zur Errichtung und zum Ersterwerb von Mietwohnungen.“ (§ 4 Abs 2 Satz 2) nimmt beide Voraussetzungen des Abs 2 aus, Bedarf und
   Einkommen.** Das Modell liest den Satz auf den ganzen Abs 2 bezogen; nach dem Wortlaut kann man auch nur lit b gemeint sehen,
   dann verlangte die Mietwohnung weiterhin den dringenden Bedarf. Die Staatsbürgerschaft nach § 3 Abs 2 lit a gilt in jedem Fall.
 * **Lesart: „Eigenbedarf“ und „Eigenheim“ in § 3 Abs 2 Z 2 sind Begriffe ohne Definition im Gesetz.** Das Modell nimmt sie als
