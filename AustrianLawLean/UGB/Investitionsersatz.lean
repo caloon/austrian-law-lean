@@ -38,7 +38,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * Abs 1 nennt Investitionen, die der Unternehmer „nach dem Vertriebsbindungsvertrag … zu tätigen verpflichtet war“. Für Investitionen ohne diese Verpflichtung sagt Abs 1 nichts: Sie gehen mit null in den Betrag ein, ohne dass der Text sagt, sie seien nicht ersatzfähig (andere Anspruchsgründe bleiben unberührt).
 * Abs 2 sagt „Der Anspruch besteht nicht, wenn“ und nennt drei Fälle: eine hinreichende Bedingung für den Ausschluss. Liegt keiner vor, folgt aus Abs 2 nicht schon, dass der Anspruch besteht (`offen`, soweit Abs 1 und Abs 3 nicht mehr sagen). In lit a nimmt „es sei denn, dass dafür ein dem bindenden Unternehmer zurechenbarer wichtiger Grund vorlag“ die Kündigung des gebundenen Unternehmers vom Ausschluss aus.
 * Abs 3 sagt „mitgeteilt hat“. Ob der Zeitpunkt der Absendung oder des Zugangs der Mitteilung maßgebend ist, sagt der Text nicht; ebenso nicht, ob die Mitteilung einer Form bedarf. Das Modell rechnet beide Zeitpunkte: Stimmen sie überein, steht das Ergebnis fest, sonst ist es `offen`.
-* Abs 3 knüpft an die „Beendigung des Vertragsverhältnisses“; die Beendigung ist hier ein Tag (Eingabe). Wann bei Kündigungen mit Kündigungsfrist „Beendigung“ eintritt, sagt der Text nicht.
+* Abs 3 knüpft an die „Beendigung des Vertragsverhältnisses“; die Beendigung ist hier ein Tag (Eingabe). Die Mitteilung muss „innerhalb eines Jahres nach“ der Beendigung erfolgen; ob eine Mitteilung vor der Beendigung oder am Beendigungstag selbst genügt, sagt der Text nicht (`offen`). Wann bei Kündigungen mit Kündigungsfrist „Beendigung“ eintritt, sagt der Text nicht.
 * Abs 4 verbietet die Aufhebung oder Beschränkung „im Voraus“; wovor, sagt der Text nicht (vor der Beendigung, vor dem Entstehen des Anspruchs, vor der Mitteilung): Das Modell nimmt „im Voraus“ als Wertung (Eingabe). Ob eine Vereinbarung nach der Beendigung zulässig ist, sagt Abs 4 nicht (`offen`).
 * Abs 5 lässt den Ausgleichsanspruch nach § 24 HVertrG „unberührt“; ob beide Ansprüche nebeneinander in voller Höhe gebühren, sagt der Text nicht ausdrücklich.
 
@@ -47,8 +47,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Teilnahme und Beendigung (`abs1_voraussetzungen_gdw`, `abs1_beispiele`):** Die Voraussetzungen des Abs 1 (vertikales Vertriebsbindungssystem, Teilnahme als gebundener Unternehmer oder selbständiger Handelsvertreter, Beendigung) stehen fest, wenn alle drei gegeben sind; fehlt das System, steht fest, dass Abs 1 keinen Anspruch gibt; vor der Beendigung bleibt es offen.
 * **Betrag (`erfasster_teil_beispiele`, `erfasster_teil_nie_ueber_investition`, `erfasster_teil_ohne_verpflichtung_null`):** Der erfasste Teil einer Investition ist ihr Betrag abzüglich des amortisierten und des angemessen verwertbaren Teils, nie mehr als der Betrag, und null ohne vertragliche Verpflichtung.
 * **Ausschluss (`ausschluss_lit_a_beispiele`, `ausschluss_beispiele`):** Kündigt der gebundene Unternehmer ohne einen dem bindenden Unternehmer zurechenbaren wichtigen Grund, ist der Anspruch ausgeschlossen; mit einem solchen Grund greift lit a nicht. Kündigt der bindende Unternehmer aus einem dem gebundenen zurechenbaren wichtigen Grund oder überbindet der gebundene Unternehmer vereinbarungsgemäß die Rechte und Pflichten, ist der Anspruch ausgeschlossen.
-* **Mitteilungsfrist (`mitteilungsfrist_beispiele`, `mitteilung_beispiele`, `verlust_beispiele`):** Die Mitteilung ist rechtzeitig bis zum Ende des Jahres nach der Beendigung (Jahrestag, bei einem freien Tag je nach Regel verschoben: am Samstag, 6. 3. 2027, rechnet Art 5 EuFrÜb bis Montag, 8. 3. 2027, § 903 ABGB nur bis Samstag; am Staatsfeiertag Samstag, 1. 5. 2027, rechnen beide bis Montag, 3. 5. 2027); ohne Mitteilung steht der Verlust erst nach dem Fristende fest.
-* **Gesamtergebnis (`anspruch_feststehend_schlaegt_offen`, `ersatz_beispiele`):** Ein feststehender Ausschluss oder Verlust macht den Anspruch zu `nein`, auch wenn die Voraussetzungen des Abs 1 noch offen sind; sonst ist der Anspruch `ja` nur, wenn Abs 1 erfüllt ist und weder Ausschluss noch Verlust vorliegt.
+* **Mitteilungsfrist (`mitteilungsfrist_beispiele`, `mitteilung_beispiele`, `mitteilung_vor_beendigung_offen`, `verlust_beispiele`):** Die Mitteilung ist rechtzeitig bis zum Ende des Jahres nach der Beendigung (Jahrestag, bei einem freien Tag je nach Regel verschoben: am Samstag, 6. 3. 2027, rechnet Art 5 EuFrÜb bis Montag, 8. 3. 2027, § 903 ABGB nur bis Samstag; am Staatsfeiertag Samstag, 1. 5. 2027, rechnen beide bis Montag, 3. 5. 2027); ohne Mitteilung steht der Verlust erst nach dem Fristende fest; eine Mitteilung vor der Beendigung oder am Tag der Beendigung sagt der Text nicht (`offen`).
+* **Gesamtergebnis (`anspruch_feststehend_schlaegt_offen`, `ersatz_beispiele`):** Ein feststehender Ausschluss oder Verlust macht den Anspruch zu `nein`, auch wenn die Voraussetzungen des Abs 1 noch offen sind (der Ersatz nach § 454 ist dann null, andere Ansprüche bleiben unberührt); sonst ist der Anspruch `ja` nur, wenn Abs 1 erfüllt ist und weder Ausschluss noch Verlust vorliegt.
 * **Unabdingbarkeit (`vereinbarung_beispiele`):** Eine im Voraus getroffene Vereinbarung, die den Anspruch zum Nachteil des gebundenen Unternehmers aufhebt oder beschränkt, ist wirkungslos; für andere Vereinbarungen sagt Abs 4 nichts (`offen`).
 
 **Annahmen:**
@@ -199,11 +199,12 @@ def mitteilungsfrist (regel : Regel) (kalender : Fristkalender) (beendigung : Da
 /-- Zwei Lesarten (Absendung oder Zugang): stimmen sie überein, steht das Ergebnis fest, sonst ist es `offen`. -/
 def lesartenGleich (a z : Wertung) : Wertung := if a = z then a else .offen
 
-/-- § 454 Abs 3: Ist die Mitteilung des gebundenen Unternehmers, „dass er seine Rechte geltend macht“, binnen der Frist erfolgt? Zählt der Zeitpunkt der Absendung oder des Zugangs (offen), werden beide gerechnet: Stimmen sie überein, steht das Ergebnis fest, sonst ist es `offen`. Eine Mitteilung ohne diesen Inhalt zählt nicht (`nein`).
+/-- § 454 Abs 3: Ist die Mitteilung des gebundenen Unternehmers, „dass er seine Rechte geltend macht“, binnen der Frist erfolgt? Zählt der Zeitpunkt der Absendung oder des Zugangs (offen), werden beide gerechnet: Stimmen sie überein, steht das Ergebnis fest, sonst ist es `offen`. Eine Mitteilung ohne diesen Inhalt zählt nicht (`nein`). Der Text spricht von einem Jahr „nach“ der Beendigung; eine Mitteilung vor der Beendigung oder am Tag der Beendigung selbst (der Tag der Beendigung ist nicht mitgerechnet, siehe Kopf) sagt der Text nicht (Lesart, ob sie genügt: `offen`; Satz `mitteilung_vor_beendigung_offen`).
     @key p454/abs3 -/
 def mitteilungRechtzeitig (regel : Regel) (kalender : Fristkalender) (beendigung : Datum) (m : Mitteilung) : Wertung :=
   let e := mitteilungsfrist regel kalender beendigung
-  if m.inhaltGeltendmachung then lesartenGleich (e.rechtzeitig m.abgesendetAm.toTag) (e.rechtzeitig m.zugegangenAm.toTag) else .nein
+  let tagWertung (d : Datum) : Wertung := if Datum.le d beendigung then .offen else e.rechtzeitig d.toTag
+  if m.inhaltGeltendmachung then lesartenGleich (tagWertung m.abgesendetAm) (tagWertung m.zugegangenAm) else .nein
 
 /-- § 454 Abs 3: Der gebundene Unternehmer verliert den Anspruch, wenn er dem bindenden Unternehmer nicht innerhalb eines Jahres nach Beendigung mitgeteilt hat, dass er seine Rechte geltend macht: Der Verlust nach Abs 3 steht fest (`ja`), wenn es keine Mitteilung dieses Inhalts gab und die Frist am Stichtag abgelaufen ist oder die Mitteilung verspätet war; er steht nicht fest (`nein`), solange die Frist noch läuft oder eine rechtzeitige Mitteilung vorliegt; dazwischen (offene Lesart oder offenes Fristende) ist er `offen`. Die Regel gilt für den Teilnehmer nur, wenn die erste Eingabe es sagt.
     @key p454/abs3 -/
@@ -232,6 +233,14 @@ theorem mitteilung_beispiele :
     mitteilungRechtzeitig .art5 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2027, 3, 8⟩, ⟨2027, 3, 8⟩, false⟩ = .nein ∧
     mitteilungRechtzeitig .abgb903 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2027, 3, 6⟩, ⟨2027, 3, 6⟩, true⟩ = .ja ∧
     mitteilungRechtzeitig .abgb903 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2027, 3, 7⟩, ⟨2027, 3, 7⟩, true⟩ = .nein := by decide +kernel
+
+/-- **Befund (Abs 3, Lesart):** Eine Mitteilung mit dem Inhalt vor der Beendigung (Absendung und Zugang am 1. 1. 2025, Beendigung 6. 3. 2026) oder am Tag der Beendigung selbst ist nicht `ja`, sondern `offen`; am Tag danach (7. 3. 2026) ist sie rechtzeitig. Der Verlust bleibt dann `offen`. -/
+theorem mitteilung_vor_beendigung_offen :
+    mitteilungRechtzeitig .art5 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2025, 1, 1⟩, ⟨2025, 1, 1⟩, true⟩ = .offen ∧
+    mitteilungRechtzeitig .art5 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2026, 3, 6⟩, ⟨2026, 3, 6⟩, true⟩ = .offen ∧
+    mitteilungRechtzeitig .art5 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2026, 3, 7⟩, ⟨2026, 3, 7⟩, true⟩ = .ja ∧
+    mitteilungRechtzeitig .art5 (argKalender .nein) ⟨2026, 3, 6⟩ ⟨⟨2025, 1, 1⟩, ⟨2025, 1, 1⟩, false⟩ = .nein ∧
+    verlustNachAbs3 .ja .art5 (argKalender .nein) ⟨2026, 3, 6⟩ (some ⟨⟨2025, 1, 1⟩, ⟨2025, 1, 1⟩, true⟩) ⟨2027, 3, 20⟩ = .offen := by decide +kernel
 
 /-- Beispiele zum Verlust (Beendigung 6. 3. 2026, gebundener Unternehmer, Regel Art 5 EuFrÜb): ohne Mitteilung ist der Anspruch am letzten Tag der Frist (Montag, 8. 3. 2027) noch nicht verloren, am Dienstag danach verloren; mit rechtzeitiger Mitteilung nie; beim selbständigen Handelsvertreter folgt der Verlust der offenen Lesart. -/
 theorem verlust_beispiele :
@@ -275,18 +284,18 @@ theorem anspruch_feststehend_schlaegt_offen (v u l : Wertung) (h : u = .ja ∨ l
 theorem anspruch_gdw (v u l : Wertung) : anspruchBesteht v u l = .ja ↔ v = .ja ∧ u = .nein ∧ l = .nein := by
   cases v <;> cases u <;> cases l <;> simp [anspruchBesteht, Wertung.und, Wertung.oder, Wertung.nicht]
 
-/-- Der ersatzfähige Betrag in Cent: der erfasste Teil bei bestehendem Anspruch, null bei feststehend nicht bestehendem, `none`, solange offen ist, ob der Anspruch besteht. -/
-def ersatzCent (anspruch : Wertung) (erfasstCent : Nat) : Option Nat :=
+/-- Der nach § 454 ersatzfähige Betrag in Cent: der erfasste Teil bei bestehendem Anspruch; `some 0` heißt nur, dass § 454 nichts gibt (der Anspruch besteht feststehend nicht, sei es wegen Abs 1, eines Ausschlusses oder des Verlusts); andere Ansprüche, etwa nach § 24 HVertrG, sind damit nicht verneint (Abs 5); `none`, solange offen ist, ob der Anspruch besteht. -/
+def ersatzNach454Cent (anspruch : Wertung) (erfasstCent : Nat) : Option Nat :=
   match anspruch with
   | .ja => some erfasstCent
   | .nein => some 0
   | .offen => none
 
 theorem ersatz_beispiele :
-    ersatzCent (anspruchBesteht .ja .nein .nein) 51000 = some 51000 ∧ ersatzCent (anspruchBesteht .ja .ja .nein) 51000 = some 0 ∧
-    ersatzCent (anspruchBesteht .ja .nein .ja) 51000 = some 0 ∧ ersatzCent (anspruchBesteht .offen .ja .nein) 51000 = some 0 ∧
-    ersatzCent (anspruchBesteht .offen .nein .nein) 51000 = none ∧ ersatzCent (anspruchBesteht .ja .offen .nein) 51000 = none ∧
-    ersatzCent (anspruchBesteht .nein .nein .nein) 51000 = some 0 := by decide
+    ersatzNach454Cent (anspruchBesteht .ja .nein .nein) 51000 = some 51000 ∧ ersatzNach454Cent (anspruchBesteht .ja .ja .nein) 51000 = some 0 ∧
+    ersatzNach454Cent (anspruchBesteht .ja .nein .ja) 51000 = some 0 ∧ ersatzNach454Cent (anspruchBesteht .offen .ja .nein) 51000 = some 0 ∧
+    ersatzNach454Cent (anspruchBesteht .offen .nein .nein) 51000 = none ∧ ersatzNach454Cent (anspruchBesteht .ja .offen .nein) 51000 = none ∧
+    ersatzNach454Cent (anspruchBesteht .nein .nein .nein) 51000 = some 0 := by decide
 
 /-- Wer unter die Regeln der Abs 2 bis 4 fällt, mit und ohne Lesart zum Handelsvertreter (Gegenprobe zur Mutationsprüfung). -/
 theorem regeln_gelten_beispiele :

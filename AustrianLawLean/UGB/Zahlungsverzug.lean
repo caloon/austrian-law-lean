@@ -7,7 +7,7 @@ import AustrianLawLean.KSchG.Ruecktrittsfolgen
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 455 (`NOR40148643`), § 456 (`NOR40148644`), § 457 (`NOR40148645`).
 
-Viertes Buch, Achter Abschnitt „Zahlungsverzug“ (§ 5 Satz 2 knüpft seinen Anwendungsbereich an § 455, siehe `AnwendungsbereichBuecher`). Modelliert ist, für welche Rechtsgeschäfte der Abschnitt gilt (§ 455), der gesetzliche Verzugszinssatz von 9,2 Prozentpunkten über dem Basiszinssatz mit dem halbjährlichen Stichtag des Basiszinssatzes und dem Ersatz durch den Zinssatz des § 1000 Abs 1 ABGB für den Teil der Verzögerung, für den der Schuldner nicht verantwortlich ist (§ 456), und die Obergrenze von 30 Tagen für ein Abnahme- oder Überprüfungsverfahren mit der Ausnahme einer ausdrücklichen und nicht grob nachteiligen längeren Frist (§ 457). Der Basiszinssatz selbst steht nicht im Text und ist eine Eingabe; die vier vom Hundert des § 1000 Abs 1 ABGB kommen aus `KSchG.Ruecktrittsfolgen.gesetzlicheZinsenCent`, dem Baustein, den auch `ABGB.Verzugszinsen` verwendet. Die Entschädigung für Betreibungskosten und die grob nachteiligen Bestimmungen stehen im Modul `EntschaedigungBetreibungskosten`. Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen`, nie `nein`, es sei denn, eine notwendige Bedingung fehlt feststehend.
+Viertes Buch, Achter Abschnitt „Zahlungsverzug“ (§ 5 Satz 2 knüpft seinen Anwendungsbereich an § 455, siehe `AnwendungsbereichBuecher`). Modelliert ist, für welche Rechtsgeschäfte der Abschnitt gilt (§ 455), der gesetzliche Verzugszinssatz von 9,2 Prozentpunkten über dem Basiszinssatz mit dem halbjährlichen Stichtag des Basiszinssatzes und dem Ersatz durch den Zinssatz des § 1000 Abs 1 ABGB für den Teil der Verzögerung, für den der Schuldner nicht verantwortlich ist (§ 456), und ob § 457 die Dauer eines Abnahme- oder Überprüfungsverfahrens verbietet: Obergrenze von 30 Tagen, darüber nur bei ausdrücklicher und nicht grob nachteiliger Vereinbarung nicht verboten (§ 457; die Zulässigkeit nach anderen Vorschriften sagt § 457 nicht). Der Basiszinssatz selbst steht nicht im Text und ist eine Eingabe; die vier vom Hundert des § 1000 Abs 1 ABGB kommen aus `KSchG.Ruecktrittsfolgen.gesetzlicheZinsenCent`, dem Baustein, den auch `ABGB.Verzugszinsen` verwendet. Die Entschädigung für Betreibungskosten und die grob nachteiligen Bestimmungen stehen im Modul `EntschaedigungBetreibungskosten`. Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen`, nie `nein`, es sei denn, eine notwendige Bedingung fehlt feststehend.
 
 **Zählweise (Annahme):** Zinsen auf ein Jahr zu 365 Tagen, abgerundet auf ganze Cent (wie `KSchG.Ruecktrittsfolgen.gesetzlicheZinsenCent`); Zinssätze in Basispunkten (ein Basispunkt ist ein Hundertstel eines Prozentpunkts, 9,2 Prozentpunkte sind 920 Basispunkte). Ein Halbjahr ist das Kalenderhalbjahr (Beginn 1. 1. und 1. 7.; Lesart, siehe „Wortlautfragen“).
 
@@ -55,14 +55,15 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 455 (0 Tr
 * **Anwendungsbereich (`abschnitt_gilt_symmetrisch`, `abschnitt_beispiele`):** Der Abschnitt gilt für Rechtsgeschäfte zwischen Unternehmern und zwischen einem Unternehmer und einer juristischen Person des öffentlichen Rechts, unabhängig von der Reihenfolge der Parteien; für andere Paarungen sagt § 455 nichts.
 * **Verzugszinssatz (`zinssatz_beispiele`, `zinssatz_monoton`):** Der Satz ist der Basiszinssatz plus 920 Basispunkte; für den nicht verantwortlichen Teil gilt der Satz des § 1000 Abs 1 ABGB (vier vom Hundert), bei offener Verantwortung steht der Satz nicht fest (`none`).
 * **Halbjahr (`halbjahr_gleich`, `halbjahr_beispiele`):** Innerhalb eines Kalenderhalbjahrs gilt der Basiszinssatz seines ersten Kalendertags; am 30. 6. der des 1. 1., am 1. 7. der des 1. 7.
-* **Zinsen (`zinsen_beispiele`, `zinsen_monoton_in_tagen`, `zinsen_bei_400bp_wie_abgb`):** Bei verantwortlicher Verzögerung gebühren Zinsen zum Satz des § 456, bei nicht verantwortlicher zum gesetzlichen Satz; sie wachsen mit den Tagen, und bei einem Satz von 400 Basispunkten stimmen beide Rechnungen überein.
+* **Zinsen (`zinsen_beispiele`, `zinsen_monoton_in_tagen`, `zinsen_bei_400bp_wie_abgb`, `zinsen_ein_abschnitt`, `zinsen_zwei_halbjahre`):** Bei verantwortlicher Verzögerung gebühren Zinsen zum Satz des § 456, bei nicht verantwortlicher zum gesetzlichen Satz; sie wachsen mit den Tagen, und bei einem Satz von 400 Basispunkten stimmen beide Rechnungen überein. Reicht die Verzögerung über eine Halbjahresgrenze, sind die Zinsen die Summe der Abschnitte, jeder mit dem Basiszinssatz seines Halbjahres (zum Beispiel 67 Cent statt 66 oder 69 bei einem einzigen Satz).
 * **Forderungsart (`forderungsart_unerheblich`):** Dass die Geldforderung eine Hauptleistung, eine Nebenpflicht oder Schadenersatz betrifft, ändert nichts (RS0120608).
 * **Geschäftsanteile (`kaufpreis_geschaeftsanteile_spannung`, `lesarten_gleich_ausser_geschaeftsanteile`):** Beim Kaufpreis für Geschäftsanteile unter GmbH-Gesellschaftern gehen Wortlaut und Rechtssatz auseinander (Ergebnis `offen`), es sei denn, beide betreiben ein Unternehmen mit Anteilshandel (beide Lesarten `ja`).
-* **Abnahmeverfahren (`abnahme_grenzfaelle`, `abnahme_beispiele`):** Bis zu 30 Tagen steht § 457 nicht entgegen; darüber nur bei ausdrücklicher Vereinbarung und nicht grob nachteiligem Ergebnis; ohne ausdrückliche Vereinbarung oder bei feststehender grober Nachteiligkeit ist die längere Frist nicht zulässig.
+* **Abnahmeverfahren (`abnahme_grenzfaelle`, `abnahme_bis_grenze`, `abnahme_ueber_grenze`, `abnahme_beispiele`):** Bis zu 30 Tagen verbietet § 457 die Dauer nicht (die Obergrenze verbietet nur das Darüber; ob sie sonst zulässig ist, sagt § 457 nicht); darüber steht § 457 nur bei ausdrücklicher Vereinbarung und nicht grob nachteiligem Ergebnis nicht entgegen; ohne ausdrückliche Vereinbarung oder bei feststehender grober Nachteiligkeit ist die längere Dauer nach § 457 verboten.
 
 **Annahmen:**
 * Beträge in ganzen Cent, Zinssätze in Basispunkten, 365 Tage je Jahr (siehe Kopf). Der Basiszinssatz ist eine Eingabe (zum Beispiel aus einer Tabelle je Halbjahr); die Zahlen der Beispiele sind keine amtlichen Werte.
 * Wer Unternehmer ist und was eine Verzögerung ist, entscheidet der Aufrufer; § 455 bis § 457 definieren es nicht.
+* Die Dauer des Abnahmeverfahrens (§ 457) ist eine Höchstdauer in Tagen ab Empfang oder Erbringung und Eingabe: Ob der Empfangstag mitzählt, sagt der Text nicht, und die Höchstdauer wird nicht auf einen Werktag verschoben (keine Frist für eine Handlung, daher kein Fristende mit Kalender). Das Modell fragt, ob § 457 die Dauer verbietet; „zulässig“ sagt es nicht.
 
 ## Nicht modelliert
 
@@ -71,7 +72,7 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 455 (0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 455 bis 457 UGB, OGH RS0120608, RS0132432 (Anwendungsbereich, Verzugszinssatz mit Halbjahres-Basiszinssatz, nicht verantwortliche Verzögerung, Abnahmeverfahren) | `abschnitt_gilt_symmetrisch`, `zinssatz_beispiele`, `halbjahr_beispiele`, `zinsen_beispiele`, `forderungsart_unerheblich`, `kaufpreis_geschaeftsanteile_spannung`, `abnahme_grenzfaelle`
+-- Modultabelle: §§ 455 bis 457 UGB, OGH RS0120608, RS0132432 (Anwendungsbereich, Verzugszinssatz mit Halbjahres-Basiszinssatz, nicht verantwortliche Verzögerung, Abnahmeverfahren) | `abschnitt_gilt_symmetrisch`, `zinssatz_beispiele`, `halbjahr_beispiele`, `zinsen_beispiele`, `zinsen_zwei_halbjahre`, `forderungsart_unerheblich`, `kaufpreis_geschaeftsanteile_spannung`, `abnahme_grenzfaelle`
 
 namespace AustrianLawLean.UGB.Zahlungsverzug
 
@@ -172,6 +173,35 @@ def zinsenCent (verantwortlich : Wertung) (basiszinssatzBp : Int) (kapitalCent t
   | .nein => some (gesetzlicheZinsenCent kapitalCent tage)
   | .offen => none
 
+/-- Ein Zeitabschnitt der Verzögerung für die Zinsrechnung: ein Tag des Abschnitts (er bestimmt das Halbjahr und damit den maßgeblichen Basiszinssatz), die Zahl der Tage und die Verantwortung des Schuldners in diesem Abschnitt. Ein Abschnitt darf die Grenze eines Halbjahres nicht überschreiten (der Aufrufer teilt dort). -/
+structure Abschnitt where
+  tag : Datum
+  tage : Nat
+  verantwortlich : Wertung
+
+/-- § 456 Satz 1 bis 3 über mehrere Abschnitte: Die Zinsen sind die Summe der Zinsen der Abschnitte, jeder mit dem Basiszinssatz seines Halbjahres (`massgeblicherBasiszinssatzBp`, Satz 2) und seiner Verantwortung (Satz 3); `none`, wenn ein Abschnitt keinen feststehenden Satz hat. `zinsenCent` rechnet dagegen mit einem einzigen Basiszinssatz für die ganze Dauer und ist nur innerhalb eines Halbjahres der Maßstab.
+    @key p456/t1/satz1, p456/t1/satz2, p456/t1/satz3 -/
+def zinsenCentAbschnitte (basiszinssatzAm : Datum → Int) (kapitalCent : Nat) : List Abschnitt → Option Nat
+  | [] => some 0
+  | a :: rest =>
+    match zinsenCent a.verantwortlich (massgeblicherBasiszinssatzBp basiszinssatzAm a.tag) kapitalCent a.tage, zinsenCentAbschnitte basiszinssatzAm kapitalCent rest with
+    | some x, some y => some (x + y)
+    | _, _ => none
+
+/-- **Befund (§ 456 Satz 2):** Ein einziger Abschnitt rechnet wie `zinsenCent` mit dem Basiszinssatz seines Halbjahres. -/
+theorem zinsen_ein_abschnitt (f : Datum → Int) (k : Nat) (a : Abschnitt) :
+    zinsenCentAbschnitte f k [a] = zinsenCent a.verantwortlich (massgeblicherBasiszinssatzBp f a.tag) k a.tage := by
+  simp only [zinsenCentAbschnitte]
+  cases h : zinsenCent a.verantwortlich (massgeblicherBasiszinssatzBp f a.tag) k a.tage <;> simp
+
+/-- Beispiel über die Halbjahresgrenze (Zahlen erfunden, Kapital 100 000 Cent, Verantwortung `ja`): Der 30. 6. 2026 (maßgeblich 3,00 Prozent, 12,20 Prozent) bringt einen Tag Zinsen von 33 Cent, der 1. 7. 2026 (3,50 Prozent, 12,70 Prozent) einen von 34 Cent, zusammen 67 Cent; ein einziger Satz für beide Tage ergäbe 66 (3,00 Prozent) oder 69 Cent (3,50 Prozent). Mit offener Verantwortung im zweiten Abschnitt gibt es keine Zahl; ohne Verantwortung dort gilt für ihn der Satz des § 1000 Abs 1 ABGB (33 plus 10 Cent). -/
+theorem zinsen_zwei_halbjahre :
+    let f : Datum → Int := fun d => if d = ⟨2026, 1, 1⟩ then 300 else if d = ⟨2026, 7, 1⟩ then 350 else 0
+    zinsenCentAbschnitte f 100000 [⟨⟨2026, 6, 30⟩, 1, .ja⟩, ⟨⟨2026, 7, 1⟩, 1, .ja⟩] = some 67 ∧
+    zinsenCent .ja 300 100000 2 = some 66 ∧ zinsenCent .ja 350 100000 2 = some 69 ∧
+    zinsenCentAbschnitte f 100000 [⟨⟨2026, 6, 30⟩, 1, .ja⟩, ⟨⟨2026, 7, 1⟩, 1, .offen⟩] = none ∧
+    zinsenCentAbschnitte f 100000 [⟨⟨2026, 6, 30⟩, 1, .ja⟩, ⟨⟨2026, 7, 1⟩, 1, .nein⟩] = some 43 := by decide
+
 /-- **Befund (§ 456):** Mit mehr Tagen gebühren nie weniger Zinsen. -/
 theorem zinsen_monoton_in_tagen (v : Wertung) (b : Int) (k t t' : Nat) (h : t ≤ t') (z z' : Nat)
     (hz : zinsenCent v b k t = some z) (hz' : zinsenCent v b k t' = some z') : z ≤ z' := by
@@ -212,10 +242,10 @@ inductive Forderungsart where
   | schadenersatz
   deriving DecidableEq, Repr
 
-/-- § 456 Satz 1 nach dem Wortlaut: Die Verzugszinsen des § 456 gelten bei einer Verzögerung der Zahlung einer Geldforderung (`ja`), wenn der Abschnitt nach § 455 gilt; ist die Forderung keine Geldforderung, gilt Satz 1 nicht (`nein`); sonst folgt das Ergebnis den Wertungen. Die Art der Forderung ist unerheblich (RS0120608: auch Schadenersatz, jeder Vertragstyp, Hauptleistung oder Nebenpflicht).
+/-- § 456 Satz 1 nach dem Wortlaut: Die Verzugszinsen des § 456 gelten bei einer Verzögerung der Zahlung einer Geldforderung (`ja`), wenn der Abschnitt nach § 455 gilt; ist die Forderung keine Geldforderung, sagt Satz 1 nichts (`offen`, wie bei `abschnittGilt` für andere Paarungen; nicht `nein`); sonst folgt das Ergebnis den Wertungen. Die Art der Forderung ist unerheblich (RS0120608: auch Schadenersatz, jeder Vertragstyp, Hauptleistung oder Nebenpflicht).
     @key p456/t1/satz1 -/
 def verzugszinsenGeltenWortlaut (a b : Partei) (geldforderung : Bool) (verzoegerung : Wertung) (_art : Forderungsart) : Wertung :=
-  Wertung.und (abschnittGilt a b) (Wertung.und (Wertung.ofBool geldforderung) verzoegerung)
+  Wertung.und (abschnittGilt a b) (Wertung.und (if geldforderung then .ja else .offen) verzoegerung)
 
 /-- **Befund (RS0120608):** Die Art der Forderung ändert das Ergebnis nicht (ausgewiesen: der Parameter wird nicht gelesen, weil der Rechtssatz sie ausdrücklich für unerheblich erklärt). -/
 theorem forderungsart_unerheblich (a b : Partei) (g : Bool) (v : Wertung) (x y : Forderungsart) :
@@ -255,38 +285,46 @@ theorem lesarten_gleich_ausser_geschaeftsanteile (a b : Partei) (g : Bool) (v : 
   unfold verzugszinsenGelten verzugszinsenGeltenRechtssatz lesartenGleich
   rcases hk with hk | hk <;> subst hk <;> simp
 
-/-- Beispiele: Geldforderung und Verzögerung zwischen Unternehmern `ja`; keine Geldforderung `nein`; Verbraucher auf einer Seite: offen; offene Verzögerung: offen; die Art der Forderung ändert nichts. -/
+/-- Beispiele: Geldforderung und Verzögerung zwischen Unternehmern `ja`; keine Geldforderung `offen`; Verbraucher auf einer Seite: offen; offene Verzögerung: offen; die Art der Forderung ändert nichts. -/
 theorem verzugszinsen_beispiele :
     verzugszinsenGelten .unternehmer .unternehmer true .ja .schadenersatz false .nein = .ja ∧
-    verzugszinsenGelten .unternehmer .unternehmer false .ja .hauptleistung false .nein = .nein ∧
+    verzugszinsenGelten .unternehmer .unternehmer false .ja .hauptleistung false .nein = .offen ∧
     verzugszinsenGelten .unternehmer .andere true .ja .hauptleistung false .nein = .offen ∧
     verzugszinsenGelten .unternehmer .unternehmer true .offen .nebenpflicht false .nein = .offen ∧
-    verzugszinsenGelten .unternehmer .juristischePersonOeffentlichenRechts true .nein .hauptleistung false .nein = .nein := by decide
+    verzugszinsenGelten .unternehmer .juristischePersonOeffentlichenRechts true .nein .hauptleistung false .nein = .nein ∧
+    verzugszinsenGelten .unternehmer .unternehmer false .nein .hauptleistung false .nein = .nein := by decide
 
 /-! ## § 457: Abnahme- oder Überprüfungsverfahren -/
 
 /-- Die Obergrenze für die Dauer eines Abnahme- oder Überprüfungsverfahrens ab Empfang der Ware oder Erbringung der Dienstleistung in Tagen (§ 457 Satz 1). -/
 def hoechstdauerTage : Nat := 30
 
-/-- § 457: Ist die Dauer des Abnahme- oder Überprüfungsverfahrens (in Tagen ab Empfang oder Erbringung) zulässig? Bis zu 30 Tagen steht § 457 nicht entgegen (`ja`, Satz 1; sonstige Grenzen des Rechts sind nicht geprüft); eine längere Frist kann nur ausdrücklich vereinbart werden (sonst `nein`) und ist nur zulässig, soweit dies für den Gläubiger nicht grob nachteilig ist (grob nachteilig `ja`: `nein`); sind beide Bedingungen erfüllt, folgt nichts weiter (`offen`: notwendige, keine hinreichende Bedingung).
+/-- § 457: Verbietet § 457 die Dauer des Abnahme- oder Überprüfungsverfahrens (in Tagen ab Empfang oder Erbringung)? Eine Dauer über 30 Tage ohne ausdrückliche Vereinbarung ist verboten (`ja`), ebenso eine ausdrücklich vereinbarte längere Dauer, die für den Gläubiger grob nachteilig ist (`ja`); bis 30 Tage oder bei ausdrücklicher Vereinbarung ohne grobe Nachteiligkeit steht § 457 nicht entgegen (`nein`: § 457 verbietet es nicht; ob die Dauer nach anderen Vorschriften zulässig ist, sagt § 457 nicht, und „zulässig“ wird nicht behauptet); ist die grobe Nachteiligkeit offen, ist es `offen`. Satz 1 setzt nur die Obergrenze („höchstens 30 Tage“), Satz 2 nennt notwendige Bedingungen („nur ausdrücklich“, „nur zulässig, soweit … nicht grob nachteilig“).
     @key p457/t1/satz1, p457/t1/satz2 -/
-def dauerZulaessig (dauerTage : Nat) (ausdruecklichVereinbart : Bool) (grobNachteiligFuerGlaeubiger : Wertung) : Wertung :=
-  if dauerTage ≤ hoechstdauerTage then .ja
-  else if ausdruecklichVereinbart then (match grobNachteiligFuerGlaeubiger with | .ja => .nein | _ => .offen)
-  else .nein
+def dauerVerboten (dauerTage : Nat) (ausdruecklichVereinbart : Bool) (grobNachteiligFuerGlaeubiger : Wertung) : Wertung :=
+  if dauerTage ≤ hoechstdauerTage then .nein
+  else if ausdruecklichVereinbart then (match grobNachteiligFuerGlaeubiger with | .ja => .ja | .nein => .nein | .offen => .offen)
+  else .ja
 
-/-- Grenzfälle (beidseitig): 30 Tage `ja`, 31 Tage ohne ausdrückliche Vereinbarung `nein`, mit ausdrücklicher Vereinbarung und nicht grob nachteilig `offen`, bei grober Nachteiligkeit `nein`. -/
+/-- Grenzfälle (beidseitig): 30 Tage steht § 457 nicht entgegen (`nein`, auch ohne ausdrückliche Vereinbarung), 31 Tage ohne ausdrückliche Vereinbarung ist verboten (`ja`), mit ausdrücklicher Vereinbarung nicht grob nachteilig `nein`, grob nachteilig `ja`, offen `offen`; 0 Tage `nein`. -/
 theorem abnahme_grenzfaelle :
-    dauerZulaessig 30 false .ja = .ja ∧ dauerZulaessig 31 false .nein = .nein ∧ dauerZulaessig 31 true .nein = .offen ∧
-    dauerZulaessig 31 true .ja = .nein ∧ dauerZulaessig 31 true .offen = .offen ∧ dauerZulaessig 0 false .nein = .ja := by decide
+    dauerVerboten 30 false .ja = .nein ∧ dauerVerboten 30 false .nein = .nein ∧ dauerVerboten 31 false .nein = .ja ∧
+    dauerVerboten 31 true .nein = .nein ∧ dauerVerboten 31 true .ja = .ja ∧ dauerVerboten 31 true .offen = .offen ∧
+    dauerVerboten 0 false .nein = .nein := by decide
 
-/-- **Befund (§ 457):** Die Zulässigkeit steht über 30 Tagen genau bei ausdrücklicher Vereinbarung und nicht feststehender grober Nachteiligkeit nicht fest (`offen`); sonst steht das Gegenteil fest (`nein`). -/
+/-- **Befund (§ 457):** Über 30 Tagen ist die Dauer feststehend verboten genau dann, wenn sie nicht ausdrücklich vereinbart oder grob nachteilig ist; § 457 steht ihr feststehend nicht entgegen genau dann, wenn sie ausdrücklich vereinbart und nicht grob nachteilig ist; sonst bleibt es `offen`. -/
 theorem abnahme_ueber_grenze (d : Nat) (e : Bool) (g : Wertung) (h : hoechstdauerTage < d) :
-    (dauerZulaessig d e g = .offen ↔ e = true ∧ g ≠ .ja) ∧ (dauerZulaessig d e g = .nein ↔ e = false ∨ g = .ja) := by
+    (dauerVerboten d e g = .ja ↔ e = false ∨ g = .ja) ∧ (dauerVerboten d e g = .nein ↔ e = true ∧ g = .nein) ∧
+    (dauerVerboten d e g = .offen ↔ e = true ∧ g = .offen) := by
   have h' : ¬ d ≤ hoechstdauerTage := by omega
-  cases e <;> cases g <;> simp [dauerZulaessig, h']
+  cases e <;> cases g <;> simp [dauerVerboten, h']
+
+/-- **Befund (§ 457 Satz 1):** Bis zu 30 Tagen verbietet § 457 die Dauer nicht, gleichgültig, was sonst eingegeben ist (die Obergrenze verbietet nur das Darüber). -/
+theorem abnahme_bis_grenze (d : Nat) (e : Bool) (g : Wertung) (h : d ≤ hoechstdauerTage) : dauerVerboten d e g = .nein := by
+  simp [dauerVerboten, h]
 
 theorem abnahme_beispiele :
-    dauerZulaessig 29 true .ja = .ja ∧ dauerZulaessig 60 true .nein = .offen ∧ dauerZulaessig 60 false .nein = .nein := by decide
+    dauerVerboten 29 true .ja = .nein ∧ dauerVerboten 60 true .nein = .nein ∧ dauerVerboten 60 false .nein = .ja ∧
+    dauerVerboten 60 true .ja = .ja ∧ dauerVerboten 60 true .offen = .offen := by decide
 
 end AustrianLawLean.UGB.Zahlungsverzug

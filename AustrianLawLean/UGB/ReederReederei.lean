@@ -6,7 +6,7 @@ import AustrianLawLean.UGB.AllgemeineVorschriften
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 484 (`NOR12022015`), § 485 (`NOR12022016`), § 486 (`NOR12022017`), § 486a (`NOR40070075`), § 487 (`NOR12022018`), § 488 (`NOR12022019`).
 
-Fünftes Buch „Seehandel“, Zweiter Abschnitt „Reeder und Reederei“. Der RIS-Text der §§ 484 bis 488 trägt keinen Aufhebungsvermerk (Inkrafttreten 1. 3. 1939; § 486a als eigene Bestimmung); wie weit die Aufhebung von 1940 (nur bei § 474 vermerkt) reicht, ist nicht geprüft, und die Seite „Fehler im Gesetz“ zu § 5 UGB (`ugb-5-satz-2-fuenftes-buch`) nennt das Fünfte Buch aufgehoben. Das Modell rechnet nach dem RIS-Text, ohne Aussage zur Geltung. Modelliert ist, wer Reeder ist (§ 484), wann der Reeder für das Verschulden der Besatzung verantwortlich ist und dass er gegenüber Ladungsbeteiligten nur soweit haftet, wie der Verfrachter zu haften hat (§ 485), wann die Haftung auf Schiff und Fracht beschränkt ist und wann nicht (§ 486, mit der Ausnahme in Absatz 2), die Erstreckung auf nicht erwerbsmäßige Verwendung (§ 486a), die persönliche Haftung für Forderungen der Besatzung (§ 487) und der Gerichtsstand am Heimatshafen (§ 488). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; „nein“ steht nur, wo der Text es ausdrücklich ausschließt (§ 487) oder eine notwendige Bedingung feststehend fehlt (§ 485 Satz 2).
+Fünftes Buch ‚Seehandel‘, Zweiter Abschnitt ‚Reeder und Reederei‘. Inkrafttreten laut RIS: §§ 484, 486, 487 und 488 am 1. 3. 1939, § 485 am 1. 1. 1940, § 486a (eigene Bestimmung) am 1. 1. 2007. **Geltung (RIS, 17. 12. 2026):** Das Fünfte Buch steht im RIS in der geltenden Fassung des UGB ohne Außerkrafttretensdatum und wurde zuletzt 2005 vom Gesetzgeber geändert (HaRÄG, BGBl. I Nr. 120/2005: § 486a neu, §§ 489 bis 510 aufgehoben, § 906 Abs 14 und 19 UGB); davor 1990 (Inkrafttreten 1. 8. 1990 bei § 474, § 479 und § 483). Als aufgehoben vermerkt ist nur § 474 (‚Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940‘); bei § 521 und § 566 Abs 2 steht der Vermerk ‚derogiert, zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen. Das Buch ist damit formell geltendes Recht ohne praktischen Anwendungsfall; die RIS-Konsolidierung ist nicht authentisch, und der Text von dRGBl. I S 1609/1940 und die Materialien zum HaRÄG sind nicht gelesen. Das Modell rechnet nach dem RIS-Text. Modelliert ist, wer Reeder ist (§ 484), wann der Reeder für das Verschulden der Besatzung verantwortlich ist und dass er gegenüber Ladungsbeteiligten nur soweit haftet, wie der Verfrachter zu haften hat (§ 485), wann die Haftung auf Schiff und Fracht beschränkt ist und wann nicht (§ 486, mit der Ausnahme in Absatz 2), die Erstreckung auf nicht erwerbsmäßige Verwendung (§ 486a), die persönliche Haftung für Forderungen der Besatzung (§ 487) und der Gerichtsstand am Heimatshafen (§ 488). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; „nein“ steht nur, wo der Text es ausdrücklich ausschließt (§ 487) oder eine notwendige Bedingung feststehend fehlt (§ 485 Satz 2).
 
 Zitate:
 * **§ 484 UGB:**
@@ -47,15 +47,15 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 ## Befunde
 
 * **Reeder (`reeder_gdw`, `reeder_beispiele`):** Reeder ist, wer Eigentümer eines ihm zum Erwerb durch die Seefahrt dienenden Schiffes ist; wer eines von beidem nicht erfüllt, ist nicht damit ausgeschlossen (`offen`).
-* **Verantwortung für die Besatzung (`verantwortung_gdw`, `ladung_nur_wenn_verfrachter`, `verantwortung_beispiele`):** Der Reeder ist verantwortlich, wenn alle drei Voraussetzungen vorliegen; gegenüber Ladungsbeteiligten zusätzlich nur, wenn der Verfrachter haftet, sonst nicht.
-* **Beschränkung auf Schiff und Fracht (`beschraenkung_z3_immer`, `beschraenkung_ausnahme`, `beschraenkung_besatzung_nie`, `beschraenkung_beispiele`):** Bei Verschulden einer Person der Besatzung (Z 3) haftet der Reeder nur mit Schiff und Fracht; bei Z 1 und 2 nur, solange ihn kein eigenes Verschulden trifft und er die Erfüllung nicht besonders gewährleistet hat; für Besatzungsforderungen nicht beschränkt.
-* **Nicht erwerbsmäßige Verwendung (`erstreckung_beispiele`):** § 486a erstreckt nur § 485 und § 486 Abs 1 Z 3 auf Schiffe, die nicht des Erwerbes wegen verwendet werden; Z 1, Z 2 und § 487 bleiben offen.
+* **Verantwortung für die Besatzung (`verantwortung_gdw`, `ladung_nur_wenn_verfrachter`, `verantwortung_beispiele`):** Der Reeder (oder der nach § 486a Erfasste) ist verantwortlich, wenn alle drei Voraussetzungen vorliegen; gegenüber Ladungsbeteiligten zusätzlich nur, wenn der Verfrachter haftet, sonst nicht.
+* **Beschränkung auf Schiff und Fracht (`beschraenkung_z3_immer`, `beschraenkung_ausnahme`, `beschraenkung_besatzung_nein`, `beschraenkung_beispiele`):** Beim Reeder (oder dem nach § 486a Erfassten) haftet er bei Verschulden einer Person der Besatzung (Z 3) nur mit Schiff und Fracht; bei Z 1 und 2 nur, solange ihn kein eigenes Verschulden trifft und er die Erfüllung nicht besonders gewährleistet hat; für Besatzungsforderungen nicht beschränkt.
+* **Nicht erwerbsmäßige Verwendung (`erstreckung_beispiele`, `erfasst_beispiele`):** § 486a erstreckt nur § 485 und § 486 Abs 1 Z 3 auf Schiffe, die nicht des Erwerbes wegen verwendet werden; Z 1, Z 2 und § 487 bleiben offen. Die Erstreckung wirkt im Modell über `ReederReederei.erfasst` auf `ReederReederei.verantwortlich` und `nurMitSchiffUndFracht`: Der Eigentümer eines nicht erwerbsmäßig verwendeten Schiffes verantwortet nach § 485 und haftet bei Besatzungsverschulden nur mit Schiff und Fracht; für den Eigentümer eines dem Erwerb dienenden Schiffes folgt das aus § 484 (nicht aus § 486a).
 * **Besatzungsforderungen (`persoenlich_beispiele`):** Für Forderungen der Besatzung aus Dienst- und Heuerverträgen haftet der Reeder persönlich.
 * **Gerichtsstand (`gerichtsstand_art_unerheblich`, `gerichtsstand_beispiele`):** Der Reeder kann am Gericht des Heimatshafens belangt werden, gleichgültig ob persönlich oder nur mit Schiff und Fracht; ein anderes Gericht lässt § 488 offen.
 
 **Annahmen:**
 * Tatsachen (Eigentum, Schaden, Verschulden, Ausführung der Dienstverrichtungen, Gewährleistung) sind Eingaben; unbestimmte Rechtsbegriffe sind Wertungen mit Voreinstellung `offen`.
-* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; die Geltung des Fünften Buches ist nicht geprüft (siehe Kopf).
+* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, ohne praktischen Anwendungsfall).
 
 ## Nicht modelliert
 
@@ -64,7 +64,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 484 bis 488 UGB (Seehandel: Reeder, Verantwortung für die Schiffsbesatzung, Haftung nur mit Schiff und Fracht samt Ausnahme, Besatzungsforderungen persönlich, Gerichtsstand Heimatshafen) | `reeder_gdw`, `verantwortung_gdw`, `ladung_nur_wenn_verfrachter`, `beschraenkung_z3_immer`, `beschraenkung_ausnahme`, `beschraenkung_besatzung_nie`, `gerichtsstand_art_unerheblich`
+-- Modultabelle: §§ 484 bis 488 UGB (Seehandel: Reeder, Verantwortung für die Schiffsbesatzung, Haftung nur mit Schiff und Fracht samt Ausnahme, Besatzungsforderungen persönlich, Gerichtsstand Heimatshafen) | `reeder_gdw`, `verantwortung_gdw`, `ladung_nur_wenn_verfrachter`, `beschraenkung_z3_immer`, `beschraenkung_ausnahme`, `beschraenkung_besatzung_nein`, `gerichtsstand_art_unerheblich`
 
 namespace AustrianLawLean.UGB.ReederReederei
 
@@ -95,27 +95,28 @@ theorem reeder_beispiele :
 
 /-! ## § 485: Verantwortung für die Schiffsbesatzung -/
 
-/-- § 485 Satz 1 und 2: Der Reeder ist für den Schaden verantwortlich, den eine Person der Schiffsbesatzung einem Dritten durch ihr Verschulden in Ausführung ihrer Dienstverrichtungen zufügt (`ja` nur, wenn alle drei Voraussetzungen `ja` sind, sonst `offen`); den Ladungsbeteiligten haftet er nur soweit, wie der Verfrachter ein Verschulden der Besatzung zu vertreten hat: gegenüber Ladungsbeteiligten ist die Verantwortung zusätzlich an das Vertretenmüssen des Verfrachters gebunden (Kleene-Verknüpfung: fehlt es feststehend, steht `nein` fest; ist es offen, bleibt es offen).
+/-- § 485 Satz 1 und 2: Der Reeder ist für den Schaden verantwortlich, den eine Person der Schiffsbesatzung einem Dritten durch ihr Verschulden in Ausführung ihrer Dienstverrichtungen zufügt (`ja` nur, wenn der Verantwortliche Reeder (oder nach § 486a Erfasster, siehe `ReederReederei.erfasst`) und alle drei weiteren Voraussetzungen `ja` sind, sonst `offen`); den Ladungsbeteiligten haftet er nur soweit, wie der Verfrachter ein Verschulden der Besatzung zu vertreten hat: gegenüber Ladungsbeteiligten ist die Verantwortung zusätzlich an das Vertretenmüssen des Verfrachters gebunden (Kleene-Verknüpfung: fehlt es feststehend, steht `nein` fest; ist es offen, bleibt es offen).
     @key p485/t1/satz1, p485/t1/satz2 -/
-def verantwortlich (schadenEinesDritten verschuldenEinerBesatzungsperson inAusfuehrungDerDienstverrichtungen : Wertung)
+def verantwortlich (reeder : Wertung) (schadenEinesDritten verschuldenEinerBesatzungsperson inAusfuehrungDerDienstverrichtungen : Wertung)
     (gegenueberLadungsbeteiligten : Bool) (verfrachterHatVerschuldenZuVertreten : Wertung := .offen) : Wertung :=
-  let satz1 := nurJa (Wertung.und (Wertung.und schadenEinesDritten verschuldenEinerBesatzungsperson) inAusfuehrungDerDienstverrichtungen)
+  let satz1 := nurJa (Wertung.und (Wertung.und (Wertung.und reeder schadenEinesDritten) verschuldenEinerBesatzungsperson) inAusfuehrungDerDienstverrichtungen)
   if gegenueberLadungsbeteiligten then Wertung.und satz1 verfrachterHatVerschuldenZuVertreten else satz1
 
-/-- **Befund (§ 485 Satz 1):** Gegenüber einem Dritten außerhalb der Ladungsbeteiligten ist der Reeder genau dann verantwortlich, wenn alle drei Voraussetzungen feststehen. -/
-theorem verantwortung_gdw (a b c v : Wertung) :
-    verantwortlich a b c false v = .ja ↔ a = .ja ∧ b = .ja ∧ c = .ja := by
-  cases a <;> cases b <;> cases c <;> simp [verantwortlich, nurJa, Wertung.und]
+/-- **Befund (§ 485 Satz 1):** Gegenüber einem Dritten außerhalb der Ladungsbeteiligten ist der Reeder genau dann verantwortlich, wenn er Reeder (oder nach § 486a erfasst) ist und alle drei weiteren Voraussetzungen feststehen. -/
+theorem verantwortung_gdw (r a b c v : Wertung) :
+    verantwortlich r a b c false v = .ja ↔ r = .ja ∧ a = .ja ∧ b = .ja ∧ c = .ja := by
+  cases r <;> cases a <;> cases b <;> cases c <;> simp [verantwortlich, nurJa, Wertung.und]
 
 /-- **Befund (§ 485 Satz 2):** Haftet der Verfrachter feststehend nicht, haftet der Reeder den Ladungsbeteiligten nicht. -/
-theorem ladung_nur_wenn_verfrachter (a b c : Wertung) :
-    verantwortlich a b c true .nein = .nein := by
-  cases a <;> cases b <;> cases c <;> simp [verantwortlich, nurJa, Wertung.und]
+theorem ladung_nur_wenn_verfrachter (r a b c : Wertung) :
+    verantwortlich r a b c true .nein = .nein := by
+  cases r <;> cases a <;> cases b <;> cases c <;> simp [verantwortlich, nurJa, Wertung.und]
 
 theorem verantwortung_beispiele :
-    verantwortlich .ja .ja .ja false = .ja ∧ verantwortlich .ja .nein .ja false = .offen ∧
-    verantwortlich .ja .ja .ja true .ja = .ja ∧ verantwortlich .ja .ja .ja true .nein = .nein ∧
-    verantwortlich .ja .ja .ja true .offen = .offen ∧ verantwortlich .ja .ja .offen true .ja = .offen := by decide
+    verantwortlich .ja .ja .ja .ja false = .ja ∧ verantwortlich .ja .ja .nein .ja false = .offen ∧
+    verantwortlich .ja .ja .ja .ja true .ja = .ja ∧ verantwortlich .ja .ja .ja .ja true .nein = .nein ∧
+    verantwortlich .ja .ja .ja .ja true .offen = .offen ∧ verantwortlich .ja .ja .ja .offen true .ja = .offen ∧
+    verantwortlich .offen .ja .ja .ja false = .offen ∧ verantwortlich .nein .ja .ja .ja false = .offen := by decide
 
 /-! ## § 486: Haftung nur mit Schiff und Fracht -/
 
@@ -133,32 +134,36 @@ inductive Anspruchsgrund where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 486 Abs 1 und 2 (mit § 487): Der Reeder haftet für den Anspruch eines Dritten nicht persönlich, sondern nur mit Schiff und Fracht, in den Fällen der Z 1 und Z 2 (Abs 2: nicht, wenn den Reeder selbst in Ansehung der Vertragserfüllung ein Verschulden trifft oder er die Vertragserfüllung besonders gewährleistet hat: Kleene-`nicht (oder …)`) und der Z 3 (ohne Ausnahme); für Forderungen der Besatzung aus Dienst- und Heuerverträgen gilt die Beschränkung nach § 487 nicht (`nein`); für andere Ansprüche sagt § 486 nichts (`offen`).
+/-- § 486 Abs 1 und 2 (mit § 487): Der Reeder (oder nach § 486a Erfasste, siehe `ReederReederei.erfasst`; sonst sagt der Text nichts, `offen`) haftet für den Anspruch eines Dritten nicht persönlich, sondern nur mit Schiff und Fracht, in den Fällen der Z 1 und Z 2 (Abs 2: nicht, wenn den Reeder selbst in Ansehung der Vertragserfüllung ein Verschulden trifft oder er die Vertragserfüllung besonders gewährleistet hat: Kleene-`nicht (oder …)`) und der Z 3 (ohne Ausnahme); für Forderungen der Besatzung aus Dienst- und Heuerverträgen gilt die Beschränkung nach § 487 nicht (`nein`); für andere Ansprüche sagt § 486 nichts (`offen`).
     @key p486/abs1/satz1, p486/abs1/z1, p486/abs1/z2, p486/abs1/z3, p486/abs2 -/
-def nurMitSchiffUndFracht (grund : Anspruchsgrund) (reederVerschuldetInAnsehungDerVertragserfuellung : Wertung := .offen)
+def nurMitSchiffUndFracht (reeder : Wertung) (grund : Anspruchsgrund) (reederVerschuldetInAnsehungDerVertragserfuellung : Wertung := .offen)
     (reederHatBesondersGewaehrleistet : Wertung := .offen) : Wertung :=
-  match grund with
-  | .schiffergeschaeft | .vertragDesReeders =>
-    Wertung.nicht (Wertung.oder reederVerschuldetInAnsehungDerVertragserfuellung reederHatBesondersGewaehrleistet)
-  | .besatzungsverschulden => .ja
-  | .besatzungsforderung => .nein
-  | .sonstiger => .offen
+  if reeder = .ja then
+    match grund with
+    | .schiffergeschaeft | .vertragDesReeders =>
+      Wertung.nicht (Wertung.oder reederVerschuldetInAnsehungDerVertragserfuellung reederHatBesondersGewaehrleistet)
+    | .besatzungsverschulden => .ja
+    | .besatzungsforderung => .nein
+    | .sonstiger => .offen
+  else .offen
 
-/-- **Befund (§ 486 Abs 1 Z 3):** Bei Verschulden einer Person der Besatzung haftet der Reeder nur mit Schiff und Fracht, unabhängig von Verschulden und Gewährleistung beim Vertrag. -/
-theorem beschraenkung_z3_immer (v g : Wertung) : nurMitSchiffUndFracht .besatzungsverschulden v g = .ja := rfl
+/-- **Befund (§ 486 Abs 1 Z 3):** Beim Reeder haftet der Reeder bei Verschulden einer Person der Besatzung nur mit Schiff und Fracht, unabhängig von Verschulden und Gewährleistung beim Vertrag; ohne feststehende Reedereigenschaft ist es `offen`. -/
+theorem beschraenkung_z3_immer (r v g : Wertung) : nurMitSchiffUndFracht r .besatzungsverschulden v g = .ja ↔ r = .ja := by
+  cases r <;> simp [nurMitSchiffUndFracht]
 
-/-- **Befund (§ 486 Abs 2):** Bei Z 1 und Z 2 entfällt die Beschränkung, wenn den Reeder ein Verschulden trifft oder er besonders gewährleistet hat; sie gilt feststehend nur, wenn beides ausgeschlossen ist. -/
+/-- **Befund (§ 486 Abs 2):** Beim Reeder entfällt die Beschränkung bei Z 1 und Z 2, wenn ihn ein Verschulden trifft oder er besonders gewährleistet hat; sie gilt feststehend nur, wenn beides ausgeschlossen ist. -/
 theorem beschraenkung_ausnahme (z : Anspruchsgrund) (hz : z = .schiffergeschaeft ∨ z = .vertragDesReeders) (v g : Wertung) :
-    (nurMitSchiffUndFracht z v g = .nein ↔ v = .ja ∨ g = .ja) ∧ (nurMitSchiffUndFracht z v g = .ja ↔ v = .nein ∧ g = .nein) := by
+    (nurMitSchiffUndFracht .ja z v g = .nein ↔ v = .ja ∨ g = .ja) ∧ (nurMitSchiffUndFracht .ja z v g = .ja ↔ v = .nein ∧ g = .nein) := by
   rcases hz with rfl | rfl <;> cases v <;> cases g <;> simp [nurMitSchiffUndFracht, Wertung.nicht, Wertung.oder]
 
-/-- **Befund (§ 487):** Für Forderungen der Besatzung gilt die Beschränkung nie. -/
-theorem beschraenkung_besatzung_nie (v g : Wertung) : nurMitSchiffUndFracht .besatzungsforderung v g = .nein := rfl
+/-- **Befund (§ 487):** Beim Reeder gilt für Forderungen der Besatzung die Beschränkung nicht (`nein`), gleichgültig, was bei Z 1 und 2 vorliegt. -/
+theorem beschraenkung_besatzung_nein (v g : Wertung) : nurMitSchiffUndFracht .ja .besatzungsforderung v g = .nein := rfl
 
 theorem beschraenkung_beispiele :
-    nurMitSchiffUndFracht .schiffergeschaeft .nein .nein = .ja ∧ nurMitSchiffUndFracht .schiffergeschaeft .ja .nein = .nein ∧
-    nurMitSchiffUndFracht .vertragDesReeders .nein .ja = .nein ∧ nurMitSchiffUndFracht .vertragDesReeders .offen .nein = .offen ∧
-    nurMitSchiffUndFracht .sonstiger .nein .nein = .offen := by decide
+    nurMitSchiffUndFracht .ja .schiffergeschaeft .nein .nein = .ja ∧ nurMitSchiffUndFracht .ja .schiffergeschaeft .ja .nein = .nein ∧
+    nurMitSchiffUndFracht .ja .vertragDesReeders .nein .ja = .nein ∧ nurMitSchiffUndFracht .ja .vertragDesReeders .offen .nein = .offen ∧
+    nurMitSchiffUndFracht .ja .sonstiger .nein .nein = .offen ∧
+    nurMitSchiffUndFracht .offen .besatzungsverschulden .nein .nein = .offen ∧ nurMitSchiffUndFracht .nein .besatzungsforderung .nein .nein = .offen := by decide
 
 /-! ## § 486a: Verwendung nicht des Erwerbes wegen -/
 
@@ -172,18 +177,33 @@ inductive Vorschrift where
   | par488
   deriving DecidableEq, Repr
 
-/-- § 486a: Die Vorschriften des § 485 und des § 486 Abs 1 Z 3 finden auch Anwendung, wenn die Verwendung eines Schiffes zur Seefahrt nicht des Erwerbes wegen erfolgt: Bei erwerbsmäßiger Verwendung gelten sie (`ja`); bei nicht erwerbsmäßiger Verwendung gelten genau diese beiden (`ja`), für die übrigen Vorschriften sagt § 486a nichts (`offen`).
+/-- § 486a: Die Vorschriften des § 485 und des § 486 Abs 1 Z 3 finden auch Anwendung, wenn die Verwendung eines Schiffes zur Seefahrt nicht des Erwerbes wegen erfolgt: Dient das Schiff nicht dem Erwerb (`nein`), gelten genau diese beiden Vorschriften (`ja`), für die übrigen sagt § 486a nichts (`offen`); dient es dem Erwerb oder ist das offen, sagt § 486a nichts (`offen`; dass der Eigentümer dann Reeder ist und die Vorschriften für ihn gelten, folgt aus § 484, nicht aus § 486a, siehe `ReederReederei.erfasst`).
     @key p486a/t1 -/
-def anwendbar (v : Vorschrift) (erwerbswegen : Bool) : Wertung :=
-  if erwerbswegen then .ja else
-  match v with
-  | .par485 | .par486Abs1Z3 => .ja
-  | _ => .offen
+def anwendbar (v : Vorschrift) (schiffDientZumErwerb : Wertung := .offen) : Wertung :=
+  if schiffDientZumErwerb = .nein then
+    match v with
+    | .par485 | .par486Abs1Z3 => .ja
+    | _ => .offen
+  else .offen
+
+/-- Ob der Eigentümer von der Vorschrift erfasst ist (Eingabe `reeder` für `ReederReederei.verantwortlich` und `nurMitSchiffUndFracht`): als Reeder nach § 484 (`istReeder`: Eigentümer eines dem Erwerb durch die Seefahrt dienenden Schiffes) oder, bei nicht erwerbsmäßiger Verwendung, soweit § 486a die Vorschrift erstreckt (`ReederReederei.anwendbar`); sonst `offen`. -/
+def erfasst (v : Vorschrift) (eigentuemer : Bool) (schiffDientZumErwerb : Wertung := .offen) : Wertung :=
+  if eigentuemer then Wertung.oder (istReeder true schiffDientZumErwerb) (anwendbar v schiffDientZumErwerb) else .offen
 
 theorem erstreckung_beispiele :
-    anwendbar .par485 false = .ja ∧ anwendbar .par486Abs1Z3 false = .ja ∧ anwendbar .par486Abs1Z1 false = .offen ∧
-    anwendbar .par486Abs1Z2 false = .offen ∧ anwendbar .par487 false = .offen ∧ anwendbar .par488 false = .offen ∧
-    anwendbar .par486Abs1Z1 true = .ja := by decide
+    anwendbar .par485 .nein = .ja ∧ anwendbar .par486Abs1Z3 .nein = .ja ∧ anwendbar .par486Abs1Z1 .nein = .offen ∧
+    anwendbar .par486Abs1Z2 .nein = .offen ∧ anwendbar .par487 .nein = .offen ∧ anwendbar .par488 .nein = .offen ∧
+    anwendbar .par486Abs1Z1 .ja = .offen ∧ anwendbar .par485 .ja = .offen ∧ anwendbar .par485 .offen = .offen ∧ anwendbar .par485 = .offen := by decide
+
+/-- Beispiele zur Verbindung: Der Eigentümer eines nicht des Erwerbes wegen verwendeten Schiffes ist für § 485 und § 486 Abs 1 Z 3 erfasst (nur nach § 486a), für Z 1, Z 2 und § 487 nicht; der Eigentümer eines dem Erwerb dienenden Schiffes ist Reeder (nach § 484); ohne Eigentum sagt der Text nichts. Damit verantwortet der nicht erwerbsmäßige Eigentümer den Schaden nach § 485 (`ja`) und haftet bei Besatzungsverschulden nur mit Schiff und Fracht (`ja`), während für Z 1 `offen` bleibt. -/
+theorem erfasst_beispiele :
+    erfasst .par485 true .nein = .ja ∧ erfasst .par486Abs1Z3 true .nein = .ja ∧ erfasst .par486Abs1Z1 true .nein = .offen ∧
+    erfasst .par487 true .nein = .offen ∧ erfasst .par485 true .ja = .ja ∧ erfasst .par486Abs1Z1 true .ja = .ja ∧
+    erfasst .par485 true .offen = .offen ∧ erfasst .par485 false .nein = .offen ∧
+    verantwortlich (erfasst .par485 true .nein) .ja .ja .ja false = .ja ∧
+    verantwortlich (erfasst .par485 true .offen) .ja .ja .ja false = .offen ∧
+    nurMitSchiffUndFracht (erfasst .par486Abs1Z3 true .nein) .besatzungsverschulden = .ja ∧
+    nurMitSchiffUndFracht (erfasst .par486Abs1Z1 true .nein) .schiffergeschaeft .nein .nein = .offen := by decide
 
 /-! ## § 487: Forderungen der Besatzung -/
 
@@ -194,7 +214,7 @@ def haftetPersoenlich (forderungEinerBesatzungspersonAusDienstOderHeuervertrag :
 
 theorem persoenlich_beispiele :
     haftetPersoenlich true = .ja ∧ haftetPersoenlich false = .offen ∧
-    nurMitSchiffUndFracht .besatzungsforderung .offen .offen = .nein := by decide
+    nurMitSchiffUndFracht .ja .besatzungsforderung .offen .offen = .nein := by decide
 
 /-! ## § 488: Gerichtsstand -/
 
@@ -222,7 +242,7 @@ theorem gerichtsstand_beispiele :
 
 /-- Voreinstellungen (offen) als Gegenprobe zur Mutationsprüfung. -/
 theorem voreinstellungen_offen :
-    istReeder true = .offen ∧ verantwortlich .ja .ja .ja true = .offen ∧ nurMitSchiffUndFracht .schiffergeschaeft = .offen ∧
-    nurMitSchiffUndFracht .schiffergeschaeft .nein = .offen ∧ nurMitSchiffUndFracht .vertragDesReeders .offen .nein = .offen := by decide
+    istReeder true = .offen ∧ erfasst .par485 true = .offen ∧ verantwortlich .ja .ja .ja .ja true = .offen ∧ nurMitSchiffUndFracht .ja .schiffergeschaeft = .offen ∧
+    nurMitSchiffUndFracht .ja .schiffergeschaeft .nein = .offen ∧ nurMitSchiffUndFracht .ja .vertragDesReeders .offen .nein = .offen := by decide
 
 end AustrianLawLean.UGB.ReederReederei

@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 517 (`NOR12022048`), § 518 (`NOR12022049`), § 519 (`NOR12022050`), § 520 (`NOR12022051`), § 521 (`NOR12022052`).
 
-Fünftes Buch „Seehandel“, Vierter Abschnitt „Schiffer“. Der RIS-Text der §§ 517 bis 521 trägt keinen Aufhebungsvermerk (Inkrafttreten 1. 3. 1939); wie weit die Aufhebung von 1940 (nur bei § 474 vermerkt) reicht, ist nicht geprüft, und die Seite „Fehler im Gesetz“ zu § 5 UGB (`ugb-5-satz-2-fuenftes-buch`) nennt das Fünfte Buch aufgehoben. Das Modell rechnet nach dem RIS-Text, ohne Aussage zur Geltung. Modelliert ist, wann der Schiffer das Schiff nicht verlassen darf (§ 517), dass ein Schiffsrat den Schiffer nicht bindet (§ 518), wer das Tagebuch führt und ab wann (§ 519), was und wann einzutragen ist und wer unterschreibt (§ 520) und die Befreiung kleinerer Fahrzeuge durch Landesgesetz (§ 521). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; „nein“ steht nur, wo der Text es ausdrücklich bestimmt (§ 518, Ausnahmen in § 517 Abs 3 und § 520 Abs 4, § 521).
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Schiffer‘ (Inkrafttreten der §§ 517 bis 521: 1. 3. 1939). **Geltung (RIS, 17. 12. 2026):** Das Fünfte Buch steht im RIS in der geltenden Fassung des UGB ohne Außerkrafttretensdatum und wurde zuletzt 2005 vom Gesetzgeber geändert (HaRÄG, BGBl. I Nr. 120/2005: § 486a neu, §§ 489 bis 510 aufgehoben, § 906 Abs 14 und 19 UGB); davor 1990 (Inkrafttreten 1. 8. 1990 bei § 474, § 479 und § 483). Als aufgehoben vermerkt ist nur § 474 (‚Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940‘); bei § 521 und § 566 Abs 2 steht der Vermerk ‚derogiert, zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen. Das Buch ist damit formell geltendes Recht ohne praktischen Anwendungsfall; die RIS-Konsolidierung ist nicht authentisch, und der Text von dRGBl. I S 1609/1940 und die Materialien zum HaRÄG sind nicht gelesen. Das Modell rechnet nach dem RIS-Text. Modelliert ist, wann der Schiffer das Schiff nicht verlassen darf (§ 517), dass ein Schiffsrat den Schiffer nicht bindet (§ 518), wer das Tagebuch führt und ab wann (§ 519), was und wann einzutragen ist und wer unterschreibt (§ 520). **§ 521 ist nicht modelliert:** Er lässt Landesgesetze kleinere Fahrzeuge vom Tagebuch befreien; das RIS vermerkt ihn als derogiert (nur der Bundesgesetzgeber ist zuständig), eine wirksame Befreiung durch Landesgesetz nimmt das Modell deshalb nicht an. Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; ‚nein‘ steht nur, wo der Text es ausdrücklich bestimmt (§ 518, Ausnahmen in § 517 Abs 3 und § 520 Abs 4).
 
 Zitate:
 * **§ 517 UGB:**
@@ -37,33 +37,35 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 517, § 5
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 517 Abs 1 sagt „nur in dringenden Fällen“ und verlangt vorher einen geeigneten Vertreter: Das Modell rechnet „nur wenn“ als notwendige Bedingung (ohne dringenden Fall ist das Verlassen unzulässig; mit dringendem Fall ohne Vertreter ebenfalls; mit beidem sagt der Text nicht, dass es zulässig ist). Was ein „dringender Fall“ ist, ist eine Wertung als Eingabe.
+* § 517 Abs 1 sagt „nur in dringenden Fällen“ und verlangt vorher einen geeigneten Vertreter: Das Modell rechnet „nur wenn“ als notwendige Bedingung (ohne dringenden Fall ist das Verlassen unzulässig; ohne zuvor bestellten Vertreter ebenfalls, auch wenn ein dringender Fall offen ist; mit dringendem Fall und Vertreter sagt der Text nicht, dass es zulässig ist). Was ein „dringender Fall“ ist, ist eine Wertung als Eingabe.
 * § 517 Abs 2 sagt „Dasselbe gilt auch … wenn das Schiff in einem nicht sicheren Hafen oder auf einer nicht sicheren Reede liegt“; ob es in einem sicheren Hafen vor dem Laden und nach dem Löschen zulässig ist, sagt der Text nicht (`offen`, nicht „erlaubt“).
 * § 517 Abs 3 verlangt die Anwesenheit „bei drohender Gefahr oder wenn das Schiff sich in See befindet“, ausgenommen eine „dringende Notwendigkeit“; ob Abs 3 neben Abs 1 und 2 gilt, wenn der Steuermann an Bord bleibt, sagt der Text nicht: Das Modell rechnet beide nebeneinander (Abs 1 und 2 verlangen das gleichzeitige Verlassen).
 * § 520 Abs 1 sagt „Von Tag zu Tag“ ohne Vorbehalt, Abs 4 sagt „täglich“ mit dem Vorbehalt „soweit nicht die Umstände es hindern“. Für die Eintragungen des Abs 1 rechnet das Modell beide Lesarten (nur Abs 1; Abs 1 mit dem Vorbehalt des Abs 4); weichen sie ab, ist das Ergebnis `offen` (`taeglich_abs1_lesarten`).
 * § 520 sagt nicht, welche Rechtsfolge fehlende Eintragungen oder eine fehlende Unterschrift haben (Unwirksamkeit, Beweiswert); das Modell rechnet nur, ob die Pflicht erfüllt ist.
-* § 521 sagt „Küstenfahrern und dergleichen“; was ein kleineres Fahrzeug ist, bestimmt der Text nicht (Wertung als Eingabe). Ob ein Landesgesetz besteht, ist ebenfalls eine Eingabe.
+* § 520 Abs 2 und 3 sagen, was „einzutragen“ ist (Lot, Lotse, Personalveränderung, Schiffsratsbeschluss, Unfall, strafbare Handlung, Disziplinarstrafe, Geburts- und Sterbefall); die Eintragung setzt voraus, dass das Vorkommnis eingetreten ist (Wertung als Eingabe, Voreinstellung `offen`). Nur die Eintragungen des Abs 1 (Wind und Wetter, Kurse, Breite und Länge, Wasserstand) sind ohne Bedingung zu erfassen.
+* § 521 ist nicht modelliert (RIS-Vermerk ‚derogiert, zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘): Ein Landesgesetz kann das Tagebuch nach § 519 Abs 1 danach nicht wirksam abbedingen; ob § 480 Abs 2 UGB mit denselben Landesgesetzen ebenso derogiert ist, sagt das RIS nicht (dort kein Vermerk). § 519 Abs 1 bleibt die allgemeine Pflicht.
 
 ## Befunde
 
-* **Verlassen des Schiffes (`verlassen_gdw`, `verlassen_ohne_vertreter`, `verlassen_nie_nein`, `an_bord_gdw`, `an_bord_ausnahme`, `anwesenheit_beispiele`):** Während des Ladens bis zum Löschen darf der Schiffer das Schiff nicht gleichzeitig mit dem Steuermann verlassen, außer in dringenden Fällen und nur mit Vertreter; dasselbe gilt vor und nach dem Laden in einem unsicheren Hafen; bei drohender Gefahr oder in See muss er an Bord sein, außer bei dringender Notwendigkeit.
-* **Schiffsrat (`schiffsrat_wirkung`, `schiffsrat_beispiele`):** Der Schiffer ist an die Beschlüsse eines Schiffsrates in Gefahr nicht gebunden und bleibt für seine Maßregeln verantwortlich.
-* **Tagebuch führen (`tagebuch_beispiele`, `fuehrung_beispiele`):** Auf jedem Schiff ist ein Tagebuch zu führen; erheblicher Begebenheiten sind seit dem Einnehmen der Ladung oder des Ballastes einzutragen; der Steuermann führt es, bei Verhinderung der Schiffer selbst oder ein geeigneter Schiffsmann unter dessen Aufsicht.
-* **Eintragungen (`eintragung_gdw`, `taeglich_abs1_lesarten`, `taeglich_beispiele`, `unterschrift_beispiele`):** Die genannten Eintragungen sind vorzunehmen, täglich, soweit die Umstände es nicht hindern; das Tagebuch ist von Schiffer und Steuermann zu unterschreiben.
-* **Kleinere Fahrzeuge (`tagebuch_erforderlich_gdw`, `befreiung_beispiele`):** Ein Tagebuch ist nicht erforderlich, wenn ein kleineres Fahrzeug durch Landesgesetz befreit ist; sonst ist es erforderlich.
+* **Verlassen des Schiffes (`verlassen_gdw`, `verlassen_ohne_vertreter`, `verlassen_nie_nein`, `an_bord_gdw`, `an_bord_ausnahme`, `anwesenheit_beispiele`):** Während des Ladens bis zum Löschen darf der Schiffer das Schiff nicht gleichzeitig mit dem Steuermann verlassen, außer in dringenden Fällen und nur mit Vertreter; dasselbe gilt vor und nach dem Laden in einem unsicheren Hafen; ohne zuvor bestellten Vertreter ist das Verlassen unzulässig, auch wenn ein dringender Fall offen ist; bei drohender Gefahr oder in See muss er an Bord sein, außer bei dringender Notwendigkeit.
+* **Schiffsrat (`schiffsrat_wirkung`, `schiffsrat_beispiele`):** Der Schiffer ist an die Beschlüsse eines Schiffsrates, der in Fällen der Gefahr gehalten wurde, nicht gebunden und bleibt für seine Maßregeln verantwortlich; für andere Schiffsräte sagt § 518 nichts.
+* **Tagebuch führen (`tagebuch_beispiele`, `fuehrung_beispiele`):** Auf jedem Schiff ist ein Tagebuch zu führen; erhebliche Begebenheiten sind seit dem Einnehmen der Ladung oder des Ballastes einzutragen; der Steuermann führt es, bei Verhinderung der Schiffer selbst oder ein geeigneter Schiffsmann unter dessen Aufsicht.
+* **Eintragungen (`eintragung_gdw`, `einzutragen_beispiele`, `taeglich_abs1_lesarten`, `taeglich_beispiele`, `unterschrift_beispiele`):** Die Eintragungen des Abs 1 sind ohne weitere Bedingung zu erfassen; die Arten von Vorkommnissen des Abs 2 und 3 sind einzutragen, wenn sie eintreten (tritt keines ein oder ist es offen, ist das Ergebnis `offen`); sie geschehen täglich, soweit die Umstände es nicht hindern; das Tagebuch ist von Schiffer und Steuermann zu unterschreiben.
 
 **Annahmen:**
 * Tatsachen (Phase der Reise, Verlassen, Vertreter, Unterschrift) sind Eingaben; unbestimmte Rechtsbegriffe (dringender Fall, sicherer Hafen, drohende Gefahr, dringende Notwendigkeit, erhebliche Begebenheit, kleineres Fahrzeug) sind Wertungen mit Voreinstellung `offen`.
-* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; die Geltung des Fünften Buches ist nicht geprüft (siehe Kopf).
+* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, ohne praktischen Anwendungsfall).
 
 ## Nicht modelliert
 
-* Der Inhalt der einzelnen Eintragungen, Form und Aufbewahrung des Tagebuchs, die Rechtsfolgen von Verstößen und der Inhalt der Landesgesetze nach § 521.
+* Der Inhalt der einzelnen Eintragungen, Form und Aufbewahrung des Tagebuchs und die Rechtsfolgen von Verstößen.
+
+* @nicht-modelliert p521/t1: Im RIS als derogiert vermerkt (‚zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘); eine Befreiung kleinerer Fahrzeuge durch Landesgesetz ist danach keine wirksame Rechtsfolge, die das Modell rechnen könnte.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 517 bis 521 UGB (Seehandel: Schiffer verlässt das Schiff nicht gleichzeitig mit dem Steuermann, Schiffsrat bindet nicht, Tagebuch führen und täglich einzutragen, Unterschrift, Befreiung kleinerer Fahrzeuge) | `verlassen_gdw`, `verlassen_ohne_vertreter`, `an_bord_ausnahme`, `schiffsrat_wirkung`, `eintragung_gdw`, `taeglich_abs1_lesarten`, `tagebuch_erforderlich_gdw`
+-- Modultabelle: §§ 517 bis 521 UGB (Seehandel: Schiffer verlässt das Schiff nicht gleichzeitig mit dem Steuermann, Schiffsrat bindet nicht, Tagebuch führen und täglich einzutragen, Unterschrift; § 521 nicht modelliert) | `verlassen_gdw`, `verlassen_ohne_vertreter`, `an_bord_ausnahme`, `schiffsrat_wirkung`, `eintragung_gdw`, `taeglich_abs1_lesarten`
 
 namespace AustrianLawLean.UGB.SchifferAnwesenheitTagebuch
 
@@ -89,17 +91,18 @@ inductive Phase where
 structure Lage where
   phase : Phase
   /-- Der Schiffer verlässt das Schiff gleichzeitig mit dem Steuermann (Abs 1 und 2). -/
-  verlaesstGleichzeitigMitSteuermann : Bool := false
+  verlaesstGleichzeitigMitSteuermann : Bool
   /-- Das Schiff liegt in einem sicheren Hafen oder auf einer sicheren Reede. -/
   hafenOderReedeSicher : Wertung := .offen
   /-- Es liegt ein dringender Fall vor. -/
   dringenderFall : Wertung := .offen
   /-- Der Schiffer hat zuvor einen geeigneten Vertreter bestellt. -/
-  vertreterBestellt : Bool := false
+  vertreterBestellt : Bool
   /-- Der Schiffer ist abwesend (nicht an Bord). -/
-  schifferAbwesend : Bool := false
+  schifferAbwesend : Bool
   drohendeGefahr : Wertung := .offen
-  inSee : Bool := false
+  /-- Das Schiff befindet sich in See (Abs 3). -/
+  inSee : Bool
   /-- Eine dringende Notwendigkeit rechtfertigt die Abwesenheit. -/
   dringendeNotwendigkeit : Wertung := .offen
   deriving DecidableEq, Repr
@@ -111,11 +114,9 @@ def regelGilt (l : Lage) : Wertung :=
   | .vomLadenBisLoeschung => .ja
   | .vorLadenOderNachLoeschung => nurJa (Wertung.nicht l.hafenOderReedeSicher)
 
-/-- Ist die Regel des Abs 1 oder 2 anzuwenden: unzulässig ohne dringenden Fall oder ohne Vertreter, sonst offen. -/
+/-- Gilt die Regel des Abs 1 oder 2: unzulässig (`ja`), wenn kein dringender Fall vorliegt (`nein`) oder kein Vertreter zuvor bestellt ist (auch bei offenem dringendem Fall: ohne dringenden Fall nie, im dringenden Fall nur mit zuvor bestelltem Vertreter, also in beiden Fällen unzulässig; feststehend schlägt offen); sonst sagt der Text nichts (`offen`). -/
 def verbotBeiGeltung (l : Lage) : Wertung :=
-  if l.dringenderFall = .nein then .ja
-  else if (l.dringenderFall = .ja && !l.vertreterBestellt) = true then .ja
-  else .offen
+  if l.dringenderFall = .nein ∨ l.vertreterBestellt = false then .ja else .offen
 
 def verlassenUnzulaessig (l : Lage) : Wertung :=
   if l.verlaesstGleichzeitigMitSteuermann then (if regelGilt l = .ja then verbotBeiGeltung l else .offen) else .offen
@@ -135,18 +136,21 @@ theorem verlassen_gdw (l : Lage) (h1 : l.verlaesstGleichzeitigMitSteuermann = tr
     (h3 : l.dringenderFall = .nein) : verlassenUnzulaessig l = .ja := by
   simp [verlassenUnzulaessig, regelGilt, verbotBeiGeltung, h1, h2, h3]
 
-/-- **Befund (§ 517 Abs 1):** Auch in einem dringenden Fall ist das Verlassen unzulässig, wenn der Vertreter nicht bestellt ist. -/
+/-- **Befund (§ 517 Abs 1):** Ist der Vertreter nicht zuvor bestellt, ist das Verlassen unzulässig, ob der Fall dringend ist (`ja`), nicht dringend (`nein`) oder offen. -/
 theorem verlassen_ohne_vertreter (l : Lage) (h1 : l.verlaesstGleichzeitigMitSteuermann = true) (h2 : l.phase = .vomLadenBisLoeschung)
-    (h3 : l.dringenderFall = .ja) (h4 : l.vertreterBestellt = false) : verlassenUnzulaessig l = .ja := by
+    (h4 : l.vertreterBestellt = false) : verlassenUnzulaessig l = .ja := by
+  simp [verlassenUnzulaessig, regelGilt, verbotBeiGeltung, h1, h2, h4]
+
+/-- **Befund (§ 517 Abs 1):** Ist ein Vertreter bestellt und der Fall nicht feststehend ohne Dringlichkeit, sagt der Text nicht, dass das Verlassen unzulässig ist (`offen`, nicht `nein`). -/
+theorem verlassen_mit_vertreter_offen (l : Lage) (h1 : l.verlaesstGleichzeitigMitSteuermann = true) (h2 : l.phase = .vomLadenBisLoeschung)
+    (h3 : l.dringenderFall ≠ .nein) (h4 : l.vertreterBestellt = true) : verlassenUnzulaessig l = .offen := by
   simp [verlassenUnzulaessig, regelGilt, verbotBeiGeltung, h1, h2, h3, h4]
 
 /-- **Befund (§ 517 Abs 1, 2):** Der Text sagt nie, dass das Verlassen zulässig ist (nie `nein`). -/
 theorem verlassen_nie_nein (l : Lage) : verlassenUnzulaessig l ≠ .nein := by
   have h : verbotBeiGeltung l ≠ .nein := by
     unfold verbotBeiGeltung
-    split
-    · simp
-    · split <;> simp
+    split <;> simp
   unfold verlassenUnzulaessig
   split
   · split
@@ -164,18 +168,21 @@ theorem an_bord_ausnahme (l : Lage) (h1 : l.schifferAbwesend = true) (h2 : l.inS
     anBordPflicht l = .nein := by
   rcases hd : l.drohendeGefahr <;> simp [anBordPflicht, h1, h2, h3, hd, Wertung.oder, Wertung.nicht, Wertung.ofBool]
 
+/-- Beispiele zu § 517 (Phase, Verlassen, Vertreter, Abwesenheit und See sind in jedem Beispiel ausdrücklich angegeben, nichts steht still voreingestellt): kein dringender Fall `ja`; dringender Fall ohne Vertreter `ja`; offener dringender Fall ohne Vertreter `ja`; offener dringender Fall mit Vertreter `offen`; dringender Fall mit Vertreter `offen`. -/
 theorem anwesenheit_beispiele :
-    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, dringenderFall := .nein } = .ja ∧
-    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, dringenderFall := .ja } = .ja ∧
-    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, dringenderFall := .ja, vertreterBestellt := true } = .offen ∧
-    verlassenUnzulaessig { phase := .vorLadenOderNachLoeschung, verlaesstGleichzeitigMitSteuermann := true, hafenOderReedeSicher := .nein, dringenderFall := .nein } = .ja ∧
-    verlassenUnzulaessig { phase := .vorLadenOderNachLoeschung, verlaesstGleichzeitigMitSteuermann := true, hafenOderReedeSicher := .ja, dringenderFall := .nein } = .offen ∧
-    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, dringenderFall := .nein } = .offen ∧
-    anBordPflicht { phase := .vomLadenBisLoeschung, schifferAbwesend := true, inSee := true, dringendeNotwendigkeit := .nein } = .ja ∧
-    anBordPflicht { phase := .vomLadenBisLoeschung, schifferAbwesend := true, inSee := true, dringendeNotwendigkeit := .ja } = .nein ∧
-    anBordPflicht { phase := .vomLadenBisLoeschung, schifferAbwesend := true, inSee := false, drohendeGefahr := .nein } = .offen ∧
-    anBordPflicht { phase := .vomLadenBisLoeschung, schifferAbwesend := false, inSee := true } = .offen ∧
-    abwesenheitUnzulaessig { phase := .vomLadenBisLoeschung, schifferAbwesend := true, inSee := true, dringendeNotwendigkeit := .nein } = .ja := by
+    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := false, schifferAbwesend := false, inSee := false, dringenderFall := .nein } = .ja ∧
+    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := false, schifferAbwesend := false, inSee := false, dringenderFall := .ja } = .ja ∧
+    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := false, schifferAbwesend := false, inSee := false, dringenderFall := .offen } = .ja ∧
+    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := true, schifferAbwesend := false, inSee := false, dringenderFall := .offen } = .offen ∧
+    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := true, schifferAbwesend := false, inSee := false, dringenderFall := .ja } = .offen ∧
+    verlassenUnzulaessig { phase := .vorLadenOderNachLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := false, schifferAbwesend := false, inSee := false, hafenOderReedeSicher := .nein, dringenderFall := .nein } = .ja ∧
+    verlassenUnzulaessig { phase := .vorLadenOderNachLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := false, schifferAbwesend := false, inSee := false, hafenOderReedeSicher := .ja, dringenderFall := .nein } = .offen ∧
+    verlassenUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := false, inSee := false, dringenderFall := .nein } = .offen ∧
+    anBordPflicht { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := true, inSee := true, dringendeNotwendigkeit := .nein } = .ja ∧
+    anBordPflicht { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := true, inSee := true, dringendeNotwendigkeit := .ja } = .nein ∧
+    anBordPflicht { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := true, inSee := false, drohendeGefahr := .nein } = .offen ∧
+    anBordPflicht { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := false, inSee := true } = .offen ∧
+    abwesenheitUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := true, inSee := true, dringendeNotwendigkeit := .nein } = .ja := by
   decide
 
 /-! ## § 518: Schiffsrat -/
@@ -187,7 +194,7 @@ def gebundenAnBeschluesse (schiffsratInGefahrGehalten : Bool) : Wertung := if sc
 /-- Der Schiffer bleibt für seine Maßregeln verantwortlich (§ 518). -/
 def bleibtVerantwortlich (schiffsratInGefahrGehalten : Bool) : Wertung := if schiffsratInGefahrGehalten then .ja else .offen
 
-/-- **Befund (§ 518):** Der Schiffsrat bindet den Schiffer nie und nimmt ihm die Verantwortung nicht. -/
+/-- **Befund (§ 518):** Ein Schiffsrat, der in Fällen der Gefahr gehalten wurde, bindet den Schiffer nicht und nimmt ihm die Verantwortung nicht; für andere Schiffsräte sagt § 518 nichts (`schiffsrat_beispiele`). -/
 theorem schiffsrat_wirkung : gebundenAnBeschluesse true = .nein ∧ bleibtVerantwortlich true = .ja := by decide
 
 theorem schiffsrat_beispiele :
@@ -266,23 +273,31 @@ def istAbs1 (e : Eintrag) : Bool :=
   | .windWetter | .kurseEntfernungen | .breiteLaenge | .wasserstandPumpen => true
   | _ => false
 
-/-- § 520 Abs 1 bis 3: Die genannten Eintragungen sind in das Tagebuch einzutragen (`ja`); für andere Eintragungen sagt § 520 nichts (`offen`).
+/-- § 520 Abs 1 bis 3: Die Eintragungen des Abs 1 („von Tag zu Tag“) sind ohne weitere Bedingung einzutragen (`ja`); die Vorkommnisse des Abs 2 und 3 (Lot, Lotse, Personalveränderung, Schiffsratsbeschluss, Unfall, strafbare Handlung, Disziplinarstrafe, Geburts- und Sterbefall) sind einzutragen (`ja`), wenn sie eingetreten sind (Eingabe); ob sie eingetreten sind, ist sonst offen (`offen`); für andere Eintragungen sagt § 520 nichts (`offen`).
     @key p520/abs1, p520/abs2, p520/abs3 -/
-def einzutragen (e : Eintrag) : Wertung :=
+def einzutragen (e : Eintrag) (eingetreten : Wertung := .offen) : Wertung :=
   match e with
   | .anderer => .offen
-  | _ => .ja
+  | _ => if istAbs1 e then .ja else nurJa eingetreten
 
-/-- **Befund (§ 520 Abs 1 bis 3):** Genau die zwölf genannten Eintragungen sind einzutragen; für andere bleibt es offen, nie `nein`. -/
-theorem eintragung_gdw (e : Eintrag) : (einzutragen e = .ja ↔ e ≠ .anderer) ∧ einzutragen e ≠ .nein := by
-  cases e <;> simp [einzutragen]
+/-- **Befund (§ 520 Abs 1 bis 3):** Einzutragen sind die Eintragungen des Abs 1 ohne Bedingung und die Arten von Vorkommnissen der Abs 2 und 3, wenn sie eintreten; für andere Eintragungen und solange das Eintreten nicht feststeht bleibt es offen, nie `nein`. -/
+theorem eintragung_gdw (e : Eintrag) (w : Wertung) :
+    (einzutragen e w = .ja ↔ (e ≠ .anderer ∧ (istAbs1 e = true ∨ w = .ja))) ∧ einzutragen e w ≠ .nein := by
+  cases e <;> cases w <;> simp [einzutragen, istAbs1, nurJa]
 
-/-- § 520 Abs 4 (mit Abs 1): Die Eintragungen müssen, soweit nicht die Umstände es hindern, täglich geschehen: Täglich geboten (`ja`), wenn die Umstände es nicht hindern (`nein`); hindern sie es (`ja`), besteht das Gebot nicht (`nein`). Für die Eintragungen des Abs 1 („von Tag zu Tag“, ohne Vorbehalt) werden beide Lesarten gerechnet (nur Abs 1; Abs 1 mit dem Vorbehalt des Abs 4); weichen sie ab, ist es `offen`; für andere Eintragungen sagt § 520 nichts (`offen`).
+theorem einzutragen_beispiele :
+    einzutragen .windWetter = .ja ∧ einzutragen .windWetter .nein = .ja ∧
+    einzutragen .strafbareHandlung = .offen ∧ einzutragen .strafbareHandlung .ja = .ja ∧ einzutragen .strafbareHandlung .nein = .offen ∧
+    einzutragen .unfall .ja = .ja ∧ einzutragen .geburtOderSterbefall .offen = .offen ∧ einzutragen .anderer .ja = .offen := by decide
+
+/-- § 520 Abs 4 (mit Abs 1): Die Eintragungen müssen, soweit nicht die Umstände es hindern, täglich geschehen: Täglich geboten (`ja`), wenn die Umstände es nicht hindern (`nein`); hindern sie es (`ja`), besteht das Gebot nicht (`nein`). Für die Eintragungen des Abs 1 („von Tag zu Tag“, ohne Vorbehalt) werden beide Lesarten gerechnet (nur Abs 1; Abs 1 mit dem Vorbehalt des Abs 4); weichen sie ab, ist es `offen`; für die Vorkommnisse der Abs 2 und 3 nur, wenn sie eingetreten sind (sonst `offen`); für andere Eintragungen sagt § 520 nichts (`offen`).
     @key p520/abs4 -/
-def taeglichGeboten (e : Eintrag) (umstaendeHindern : Wertung := .offen) : Wertung :=
+def taeglichGeboten (e : Eintrag) (umstaendeHindern : Wertung := .offen) (eingetreten : Wertung := .offen) : Wertung :=
   match e with
   | .anderer => .offen
-  | _ => if istAbs1 e then lesartenGleich .ja (Wertung.nicht umstaendeHindern) else Wertung.nicht umstaendeHindern
+  | _ =>
+    if istAbs1 e then lesartenGleich .ja (Wertung.nicht umstaendeHindern)
+    else if einzutragen e eingetreten = .ja then Wertung.nicht umstaendeHindern else .offen
 
 /-- **Befund (§ 520 Abs 1 und 4):** Für die Eintragungen des Abs 1 stimmen die beiden Lesarten nur überein, wenn die Umstände die tägliche Eintragung nicht hindern; hindern sie sie, ist das Ergebnis offen. -/
 theorem taeglich_abs1_lesarten (e : Eintrag) (h : istAbs1 e = true) (u : Wertung) :
@@ -291,8 +306,9 @@ theorem taeglich_abs1_lesarten (e : Eintrag) (h : istAbs1 e = true) (u : Wertung
 
 theorem taeglich_beispiele :
     taeglichGeboten .windWetter .nein = .ja ∧ taeglichGeboten .windWetter .ja = .offen ∧ taeglichGeboten .windWetter .offen = .offen ∧
-    taeglichGeboten .unfall .nein = .ja ∧ taeglichGeboten .unfall .ja = .nein ∧ taeglichGeboten .unfall .offen = .offen ∧
-    taeglichGeboten .anderer .nein = .offen := by decide
+    taeglichGeboten .unfall .nein .ja = .ja ∧ taeglichGeboten .unfall .ja .ja = .nein ∧ taeglichGeboten .unfall .offen .ja = .offen ∧
+    taeglichGeboten .unfall .nein .offen = .offen ∧ taeglichGeboten .unfall .nein .nein = .offen ∧
+    taeglichGeboten .anderer .nein = .offen ∧ taeglichGeboten .windWetter .nein .nein = .ja := by decide
 
 /-- § 520 Abs 5: Das Tagebuch ist von dem Schiffer und dem Steuermanne zu unterschreiben: Die Pflicht ist erfüllt (`ja`), wenn beide unterschrieben haben, nicht erfüllt (`nein`), wenn einer fehlt.
     @key p520/abs5 -/
@@ -303,33 +319,16 @@ theorem unterschrift_beispiele :
     unterschriftErfuellt true true = .ja ∧ unterschriftErfuellt true false = .nein ∧
     unterschriftErfuellt false true = .nein ∧ unterschriftErfuellt false false = .nein := by decide
 
-/-! ## § 521: Kleinere Fahrzeuge -/
-
-/-- § 521: Die Landesgesetze können bestimmen, dass auf kleineren Fahrzeugen (Küstenfahrern und dergleichen) die Führung eines Tagebuches nicht erforderlich ist: Ein Tagebuch ist erforderlich (`ja`), außer das Fahrzeug ist ein kleineres und ein Landesgesetz befreit es (dann `nein`); bei offenen Voraussetzungen ist es `offen`.
-    @key p521/t1 -/
-def tagebuchErforderlich (kleineresFahrzeug : Wertung) (landesgesetzBefreit : Wertung := .offen) : Wertung :=
-  Wertung.nicht (Wertung.und kleineresFahrzeug landesgesetzBefreit)
-
-/-- **Befund (§ 521):** Ein Tagebuch ist feststehend nicht erforderlich genau dann, wenn das Fahrzeug ein kleineres ist und ein Landesgesetz es befreit. -/
-theorem tagebuch_erforderlich_gdw (k l : Wertung) :
-    tagebuchErforderlich k l = .nein ↔ k = .ja ∧ l = .ja := by
-  cases k <;> cases l <;> simp [tagebuchErforderlich, Wertung.und, Wertung.nicht]
-
-theorem befreiung_beispiele :
-    tagebuchErforderlich .ja .ja = .nein ∧ tagebuchErforderlich .ja .nein = .ja ∧ tagebuchErforderlich .nein .ja = .ja ∧
-    tagebuchErforderlich .ja .offen = .offen ∧ tagebuchErforderlich .offen .offen = .offen := by decide
-
 /-- Voreinstellungen (offen) und Gegenproben zur Mutationsprüfung. -/
 theorem voreinstellungen_offen :
-    taeglichGeboten .unfall = .offen ∧ taeglichGeboten .windWetter = .offen ∧ fuehrungNachAbs2 true .schiffsmann = .offen ∧
-    tagebuchErforderlich .ja = .offen := by decide
+    taeglichGeboten .unfall = .offen ∧ taeglichGeboten .unfall .nein = .offen ∧ taeglichGeboten .unfall .offen .ja = .offen ∧ taeglichGeboten .unfall (eingetreten := .ja) = .offen ∧ taeglichGeboten .windWetter = .offen ∧ fuehrungNachAbs2 true .schiffsmann = .offen := by decide
 
 theorem fuehrung_gegenprobe :
     fuehrungNachAbs2 false .schifferSelbst = .offen ∧ fuehrungNachAbs2 false .schiffsmann .ja = .offen ∧
     fuehrungNachAbs2 true .steuermann .ja = .offen := by decide
 
 theorem abwesenheit_gegenprobe :
-    abwesenheitUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, dringenderFall := .nein } = .ja ∧
-    abwesenheitUnzulaessig { phase := .vomLadenBisLoeschung } = .offen := by decide
+    abwesenheitUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := true, vertreterBestellt := false, schifferAbwesend := false, inSee := false, dringenderFall := .nein } = .ja ∧
+    abwesenheitUnzulaessig { phase := .vomLadenBisLoeschung, verlaesstGleichzeitigMitSteuermann := false, vertreterBestellt := false, schifferAbwesend := false, inSee := false } = .offen := by decide
 
 end AustrianLawLean.UGB.SchifferAnwesenheitTagebuch

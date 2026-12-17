@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 474 (`NOR12021903`), § 476 (`NOR12022007`), § 477 (`NOR12022008`), § 478 (`NOR12022009`), § 479 (`NOR12022010`), § 480 (`NOR12022011`).
 
-Fünftes Buch „Seehandel“, Erster Abschnitt „Allgemeine Vorschriften“. § 474 trägt im RIS die Anmerkung, er sei durch Art. 1 Z 2, dRGBl. I S 1609/1940 aufgehoben; die §§ 476 bis 480 stehen im RIS in der geltenden Fassung (Inkrafttreten 1. 3. 1939) ohne einen solchen Vermerk. Wie weit die Aufhebung von 1940 reicht und ob und wo die §§ 476 ff in Österreich noch angewandt werden, ist nicht geprüft; die Seite „Fehler im Gesetz“ zu § 5 UGB (`ugb-5-satz-2-fuenftes-buch`) nennt das Fünfte Buch aufgehoben. Das Modell rechnet die Vorschriften nach ihrem Text und trifft keine Aussage über ihre Geltung. Modelliert ist, wem bei der Veräußerung eines Schiffes oder einer Schiffspart während der Reise der Gewinn oder Verlust der laufenden Reise zufällt (§ 476), dass die persönlichen Verpflichtungen des Veräußerers gegen Dritte unberührt bleiben (§ 477), was als Zubehör eines Schiffes gilt (§ 478), wann ein seeuntüchtig gewordenes Schiff als reparaturunfähig oder reparaturunwürdig gilt (§ 479) und was der Heimatshafen ist und wie weit Landesgesetze die Vorschriften auf andere Häfen des Reviers ausdehnen können (§ 480). Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen` oder `none`, nie `nein`, es sei denn, eine notwendige Bedingung fehlt feststehend.
+Fünftes Buch ‚Seehandel‘, Erster Abschnitt ‚Allgemeine Vorschriften‘ (Inkrafttreten laut RIS: §§ 476 bis 478 und § 480 am 1. 3. 1939, § 474 und § 479 am 1. 8. 1990). **Geltung (RIS, 17. 12. 2026):** Das Fünfte Buch steht im RIS in der geltenden Fassung des UGB ohne Außerkrafttretensdatum und wurde zuletzt 2005 vom Gesetzgeber geändert (HaRÄG, BGBl. I Nr. 120/2005: § 486a neu, §§ 489 bis 510 aufgehoben, § 906 Abs 14 und 19 UGB); davor 1990 (Inkrafttreten 1. 8. 1990 bei § 474, § 479 und § 483). Als aufgehoben vermerkt ist nur § 474 (‚Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940‘); bei § 521 und § 566 Abs 2 steht der Vermerk ‚derogiert, zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen. Das Buch ist damit formell geltendes Recht ohne praktischen Anwendungsfall; die RIS-Konsolidierung ist nicht authentisch, und der Text von dRGBl. I S 1609/1940 und die Materialien zum HaRÄG sind nicht gelesen. Das Modell rechnet die Vorschriften nach ihrem Text. Modelliert ist, wem bei der Veräußerung eines Schiffes oder einer Schiffspart während der Reise der Gewinn oder Verlust der laufenden Reise zufällt (§ 476), dass die persönlichen Verpflichtungen des Veräußerers gegen Dritte unberührt bleiben (§ 477), was als Zubehör eines Schiffes gilt (§ 478), wann ein seeuntüchtig gewordenes Schiff als reparaturunfähig oder reparaturunwürdig gilt (§ 479) und was der Heimatshafen ist und wie weit Landesgesetze die Vorschriften auf andere Häfen des Reviers ausdehnen können (§ 480). Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen` oder `none`, nie `nein`, es sei denn, eine notwendige Bedingung fehlt feststehend.
 
 Zitate:
 * **§ 474 UGB:**
@@ -36,13 +36,13 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 474, § 4
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 474 trägt die Anmerkung der Aufhebung, die §§ 476 bis 480 nicht. Ob das Fünfte Buch insgesamt noch gilt, ist hier nicht geprüft (Materialien und die Fassung der Verordnung von 1940 nicht gelesen); die Module zum Fünften Buch rechnen den RIS-Text, ohne Aussage zur Geltung.
+* § 474 trägt die Anmerkung der Aufhebung, die §§ 476 bis 480 nicht: Sie stehen im RIS in der geltenden Fassung (siehe ‚Geltung‘ im Kopf); was die Verordnung von 1940 über § 474 hinaus regelte, ist nicht gelesen.
 * § 476 sagt „in Ermangelung einer anderen Vereinbarung anzunehmen“: eine Auslegungsregel. Mit Vereinbarung bestimmt diese, was dem Erwerber gebührt; das Modell nimmt den vereinbarten Anteil des Erwerbers als Eingabe. „der Gewinn der laufenden Reise“ nennt das Ergebnis der ganzen laufenden Reise (nicht nur des Teils nach der Veräußerung); das Modell rechnet es als eine Zahl, die der Aufrufer angibt. Wird das Schiff nicht während der Reise veräußert, sagt § 476 nichts (`none`).
 * § 477 sagt „wird in den persönlichen Verpflichtungen des Veräußerers gegen Dritte nichts geändert“; was mit Verpflichtungen geschieht, die dingliche Rechte am Schiff betreffen, oder ob der Erwerber zusätzlich haftet, sagt der Text nicht.
 * § 478 Abs 2 sagt „Im Zweifel“: Die Vermutung gilt, solange der Zweifel nicht ausgeräumt ist; wer den Gegenbeweis führen muss und wann der Zweifel ausgeräumt ist, sagt der Text nicht (Wertung als Eingabe). Für Gegenstände, die nicht im Schiffsinventar stehen, sagt Abs 2 nichts (`offen`).
 * § 479 Z 1 nennt drei Fälle, in denen die Reparatur nicht möglich ist: überhaupt nicht, oder nicht am Ort und das Schiff kann auch nicht zum Hafen gebracht werden, wo die Reparatur auszuführen wäre; was „möglich“ und „bewerkstelligt“ heißt (wirtschaftlich oder technisch), sagt der Text nicht (Tatsachen als Eingabe). § 479 sagt „gilt … als reparaturunfähig, wenn“; ob in anderen Fällen ebenfalls Reparaturunfähigkeit angenommen wird, sagt der Text nicht (`offen`, nicht `nein`).
 * § 479 Z 2 Satz 2 sagt für den früheren Wert außerhalb einer Reise: „derjenige, welchen das Schiff, bevor es seeuntüchtig geworden ist, gehabt oder bei gehöriger Ausrüstung gehabt haben würde“. Welcher der beiden Werte (der tatsächliche oder der bei gehöriger Ausrüstung) maßgebend ist, wenn sie verschieden sind, sagt der Text nicht: Das Modell rechnet beide; stimmen die Ergebnisse überein, steht es fest, sonst ist es `offen` (`unwuerdig_wert_lesarten_beispiele`). Der Satz 2 für die Seeuntüchtigkeit „während einer Reise“ nennt den Wert beim Antritt der Reise.
-* § 480 Abs 1 spricht von „der Hafen, von welchem aus die Seefahrt mit dem Schiffe betrieben wird“ im Singular; werden mehrere Häfen genannt oder keiner, sagt der Text nichts (`none`). Abs 2 sagt „alle oder einige Häfen des Reviers“: Ob ein Landesgesetz dies bestimmt hat, ist eine Eingabe; für Häfen außerhalb des Reviers sagt Abs 2 nichts.
+* § 480 Abs 1 spricht von „der Hafen, von welchem aus die Seefahrt mit dem Schiffe betrieben wird“ im Singular; werden mehrere Häfen genannt oder keiner, sagt der Text nichts (`none`). Abs 2 sagt „alle oder einige Häfen des Reviers“: Ob ein Landesgesetz dies bestimmt hat, ist eine Eingabe; für Häfen außerhalb des Reviers sagt Abs 2 nichts. **Ob ein Landesgesetz die Vorschriften wirksam ausdehnen kann, ist ungeklärt:** Beim gleichlautenden Vorbehalt zugunsten der Landesgesetze in § 521 und § 566 Abs 2 vermerkt das RIS ‚derogiert, zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘; bei § 480 Abs 2 steht kein solcher Vermerk, und der Schluss auf dieselbe Wirkung ist nicht belegt. Das Modell führt die Wirksamkeit als Wertung mit Voreinstellung `offen`; für andere Häfen des Reviers liefert es nur dann `ja`, wenn sie ausdrücklich als `ja` eingegeben wird.
 
 ## Befunde
 
@@ -51,11 +51,11 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Zubehör (`zubehoer_beispiele`, `boote_immer_zubehoer`):** Schiffsboote sind Zubehör, auch ohne Eintragung; eingetragene Gegenstände im Zweifel auch, solange der Zweifel nicht ausgeräumt ist.
 * **Reparaturunfähig (`reparaturunfaehig_beispiele`):** Ein seeuntüchtig gewordenes Schiff gilt als reparaturunfähig, wenn die Reparatur überhaupt nicht möglich ist oder weder am Ort bewerkstelligt noch das Schiff zum Hafen gebracht werden kann.
 * **Reparaturunwürdig (`unwuerdig_grenze`, `unwuerdig_wert_lesarten_beispiele`, `unwuerdig_beispiele`):** Reparaturunwürdig ist es, wenn die Kosten ohne Abzug mehr als drei Viertel des früheren Werts betragen: genau drei Viertel genügen nicht (75 000 Cent bei 100 000 Cent Wert), ein Cent mehr genügt; bei verschiedenen möglichen Werten außerhalb einer Reise ist es offen, sobald die Werte verschieden ausgehen.
-* **Heimatshafen (`heimatshafen_beispiele`, `vorschriften_hafen_beispiele`):** Heimatshafen ist der einzige Hafen, von dem aus die Seefahrt betrieben wird; Vorschriften über den Aufenthalt im Heimatshafen gelten dort, in anderen Häfen des Reviers nur, wenn ein Landesgesetz sie darauf ausdehnt.
+* **Heimatshafen (`heimatshafen_beispiele`, `vorschriften_hafen_beispiele`):** Heimatshafen ist der einzige Hafen, von dem aus die Seefahrt betrieben wird; Vorschriften über den Aufenthalt im Heimatshafen beziehen sich auf diesen Hafen selbst; für andere Häfen des Reviers ist das Ergebnis `offen`, solange die Wirksamkeit einer Ausdehnung durch Landesgesetz nicht ausdrücklich als `ja` eingegeben wird (der Vorbehalt zugunsten der Landesgesetze ist bei § 521 im RIS als derogiert vermerkt, bei § 480 Abs 2 nicht).
 
 **Annahmen:**
 * Beträge in ganzen Cent (Gewinn positiv, Verlust negativ). Häfen sind Namen (Zeichenketten).
-* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; die Geltung des Fünften Buches ist nicht geprüft (siehe Kopf).
+* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, ohne praktischen Anwendungsfall).
 
 ## Nicht modelliert
 
@@ -209,19 +209,23 @@ def heimatshafen (haefenVonDenenAusBetriebenWird : List Hafen) : Option Hafen :=
 theorem heimatshafen_beispiele :
     heimatshafen ["Triest"] = some "Triest" ∧ heimatshafen [] = none ∧ heimatshafen ["Triest", "Pola"] = none := by decide
 
-/-- § 480 Abs 2: Die Vorschriften dieses Gesetzbuchs, welche sich auf den Aufenthalt des Schiffes im Heimatshafen beziehen, können durch die Landesgesetze auf alle oder einige Häfen des Reviers des Heimatshafens ausgedehnt werden: im Heimatshafen selbst gelten sie (`ja`); in einem anderen Hafen des Reviers, wenn ein Landesgesetz ihn einbezieht (`ja`); sonst sagt der Text nichts (`offen`).
+/-- § 480 Abs 2: Die Vorschriften dieses Gesetzbuchs, welche sich auf den Aufenthalt des Schiffes im Heimatshafen beziehen, können durch die Landesgesetze auf alle oder einige Häfen des Reviers des Heimatshafens ausgedehnt werden: im Heimatshafen selbst beziehen sie sich auf den Hafen (`ja`, schon nach ihrem eigenen Inhalt, nicht erst nach Abs 2); in einem anderen Hafen des Reviers, den ein Landesgesetz einbezieht, nur dann `ja`, wenn die Wirksamkeit dieses Landesgesetzes als `ja` eingegeben ist (Voreinstellung `offen`: ob ein Landesgesetz hier wirksam ausdehnen kann, ist ungeklärt, siehe Kopf); sonst sagt der Text nichts (`offen`).
     @key p480/abs2 -/
-def vorschriftenGeltenImHafen (heimat : Hafen) (revier : List Hafen) (vomLandesgesetzEinbezogen : List Hafen) (hafen : Hafen) : Wertung :=
+def vorschriftenGeltenImHafen (heimat : Hafen) (revier : List Hafen) (vomLandesgesetzEinbezogen : List Hafen) (hafen : Hafen)
+    (landesgesetzWirksam : Wertung := .offen) : Wertung :=
   if hafen = heimat then .ja
-  else if revier.contains hafen && vomLandesgesetzEinbezogen.contains hafen then .ja
+  else if revier.contains hafen && vomLandesgesetzEinbezogen.contains hafen then (if landesgesetzWirksam = .ja then .ja else .offen)
   else .offen
 
+/-- Beispiele: Im Heimatshafen `ja`; in einem vom Landesgesetz einbezogenen Hafen des Reviers `ja` nur bei ausdrücklich eingegebener Wirksamkeit, sonst `offen` (auch bei `nein`); ein nicht einbezogener oder fremder Hafen bleibt `offen`. -/
 theorem vorschriften_hafen_beispiele :
     vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Triest" = .ja ∧
-    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Muggia" = .ja ∧
-    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Pola" = .offen ∧
-    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia"] ["Pola"] "Pola" = .offen ∧
-    vorschriftenGeltenImHafen "Triest" ["Triest"] [] "Genua" = .offen := by decide
+    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Muggia" = .offen ∧
+    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Muggia" .ja = .ja ∧
+    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Muggia" .nein = .offen ∧
+    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia", "Pola"] ["Muggia"] "Pola" .ja = .offen ∧
+    vorschriftenGeltenImHafen "Triest" ["Triest", "Muggia"] ["Pola"] "Pola" .ja = .offen ∧
+    vorschriftenGeltenImHafen "Triest" ["Triest"] [] "Genua" .ja = .offen := by decide
 
 /-- Gegenproben zur Mutationsprüfung: ohne Angabe zur Widerlegung bleibt die Vermutung offen; die Reihenfolge von Kosten und Wert wirkt bei beiden Lesarten (Wert 100 000 oder 90 000 Cent, Kosten 70 000 Cent). -/
 theorem zubehoer_voreinstellung : zubehoer .andererGegenstand true = .offen ∧ zubehoer .andererGegenstand false = .offen := by decide

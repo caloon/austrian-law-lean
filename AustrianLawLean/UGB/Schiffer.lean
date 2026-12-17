@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 511 (`NOR12022042`), § 512 (`NOR12022043`), § 513 (`NOR12022044`), § 514 (`NOR12022045`), § 515 (`NOR12022046`), § 516 (`NOR12022047`).
 
-Fünftes Buch „Seehandel“, Vierter Abschnitt „Schiffer“. Der RIS-Text der §§ 511 bis 516 trägt keinen Aufhebungsvermerk (Inkrafttreten 1. 3. 1939); wie weit die Aufhebung von 1940 (nur bei § 474 vermerkt) reicht, ist nicht geprüft, und die Seite „Fehler im Gesetz“ zu § 5 UGB (`ugb-5-satz-2-fuenftes-buch`) nennt das Fünfte Buch aufgehoben. Das Modell rechnet nach dem RIS-Text, ohne Aussage zur Geltung. Modelliert ist die Sorgfaltspflicht und Haftung des Schiffers (§ 511), gegenüber wem er haftet und was die Anweisung des Reeders ändert (§ 512), die Pflichten vor dem Antritt der Reise (§ 513), zu Laden, Löschen, Stauung und Ballast (§ 514), die Ersatzpflichten bei Auslandsvorschriften und Kriegskontrebande (§ 515) und der Antritt der Reise samt Vertretung bei Verhinderung (§ 516). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; „nein“ steht nur, wo der Text es ausdrücklich bestimmt (§ 512 Abs 2) oder eine notwendige Bedingung feststehend fehlt (§ 516 Abs 2 Satz 2).
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Schiffer‘. Der RIS-Text der §§ 511 bis 516 trägt keinen Aufhebungsvermerk (Inkrafttreten 1. 3. 1939). **Geltung (RIS, 17. 12. 2026):** Das Fünfte Buch steht im RIS in der geltenden Fassung des UGB ohne Außerkrafttretensdatum und wurde zuletzt 2005 vom Gesetzgeber geändert (HaRÄG, BGBl. I Nr. 120/2005: § 486a neu, §§ 489 bis 510 aufgehoben, § 906 Abs 14 und 19 UGB); davor 1990 (Inkrafttreten 1. 8. 1990 bei § 474, § 479 und § 483). Als aufgehoben vermerkt ist nur § 474 (‚Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940‘); bei § 521 und § 566 Abs 2 steht der Vermerk ‚derogiert, zur Gesetzgebung ist nur der Bundesgesetzgeber zuständig (Art. 10 Abs. 1 Z 6 und 9 B-VG)‘; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen. Das Buch ist damit formell geltendes Recht ohne praktischen Anwendungsfall; die RIS-Konsolidierung ist nicht authentisch, und der Text von dRGBl. I S 1609/1940 und die Materialien zum HaRÄG sind nicht gelesen. Das Modell rechnet nach dem RIS-Text. Modelliert ist die Sorgfaltspflicht und Haftung des Schiffers (§ 511), gegenüber wem er haftet und was die Anweisung des Reeders ändert (§ 512), die Pflichten vor dem Antritt der Reise (§ 513), zu Laden, Löschen, Stauung und Ballast (§ 514), die Ersatzpflichten bei Auslandsvorschriften und Kriegskontrebande (§ 515) und der Antritt der Reise samt Vertretung bei Verhinderung (§ 516). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; „nein“ steht nur, wo der Text es ausdrücklich bestimmt (§ 512 Abs 2) oder eine notwendige Bedingung feststehend fehlt (§ 516 Abs 2 Satz 2).
 
 Zitate:
 * **§ 511 UGB:**
@@ -53,16 +53,16 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Reisevorbereitung (`vorbereitung_gdw`, `vorbereitung_eines_fehlt`, `vorbereitung_beispiele`):** Die Pflicht nach § 513 ist erfüllt, wenn alle fünf Zustände vorliegen; fehlt einer feststehend, ist sie nicht erfüllt.
 * **Laden, Löschen, Stauung, Ballast (`stauer_unerheblich`, `lade_pflicht_gdw`, `ballast_pflicht_gdw`, `lade_beispiele`):** Die Pflicht gilt auch, wenn besondere Stauer die Stauung bewirken; sie ist erfüllt, wenn Gerätschaften und Stauung tüchtig sind, das Schiff nicht überladen ist und Ballast und Garnierung vorhanden sind.
 * **Ersatzpflichten (`ersatz_ausland_gdw`, `ersatz_kontrebande_gdw`, `ersatz_beispiele`):** Der Schiffer ersetzt den Schaden aus der Nichtbeachtung ausländischer Vorschriften und aus dem Laden von Gütern, die er als Kriegskontrebande kannte oder kennen musste.
-* **Antritt der Reise (`antritt_gdw`, `anordnung_oder_ersatz_schiffer`, `gebote_nie_beide`, `antritt_beispiele`):** Ist das Schiff segelfertig, hat der Schiffer die Reise bei der ersten günstigen Gelegenheit anzutreten. Ist er verhindert, ist die Anordnung des Reeders einzuholen, wenn Zeit und Umstände es gestatten, sonst ein anderer Schiffer einzusetzen; beides zugleich ist nie geboten.
+* **Antritt der Reise (`antritt_gdw`, `aufhalten_beispiele`, `anordnung_oder_ersatz_schiffer`, `gebote_nie_beide`, `antritt_beispiele`):** Ist das Schiff segelfertig, hat der Schiffer die Reise bei der ersten günstigen Gelegenheit anzutreten. Ist er verhindert, darf er den Abgang oder die Weiterfahrt nicht ungebührlich aufhalten (`aufhalten_beispiele`); die Anordnung des Reeders ist einzuholen (samt ungesäumter Anzeige und Vorkehrungen, im Modell ein Gebot), wenn Zeit und Umstände es gestatten, sonst ein anderer Schiffer einzusetzen; beides zugleich ist nie geboten.
 * **Stellvertreter (`stellvertreter_nur_bei_wahlverschulden`, `stellvertreter_beispiele`):** Für den Stellvertreter ist der Schiffer nur verantwortlich, wenn ihn bei der Wahl ein Verschulden trifft; fehlt es feststehend, ist er nicht verantwortlich, trifft es zu, ist die Verantwortung nicht festgestellt (notwendige, nicht hinreichende Bedingung).
 
 **Annahmen:**
 * Tatsachen (Verhinderung, Segelfertigkeit, Einsetzen eines anderen Schiffers) sind Eingaben; unbestimmte Rechtsbegriffe (Verschulden, Schaden, Seetüchtigkeit, Zeit und Umstände) sind Wertungen mit Voreinstellung `offen`.
-* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; die Geltung des Fünften Buches ist nicht geprüft (siehe Kopf).
+* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, ohne praktischen Anwendungsfall).
 
 ## Nicht modelliert
 
-* Höhe und Berechnung des Schadens, Beweislast, die Anforderungen an die Sorgfalt eines ordentlichen Schiffers im Einzelnen, die Rechte des Reeders gegen den Schiffer und das Verhältnis der Haftungen untereinander.
+* Höhe und Berechnung des Schadens, Beweislast, die Anforderungen an die Sorgfalt eines ordentlichen Schiffers im Einzelnen, die Rechte des Reeders gegen den Schiffer und das Verhältnis der Haftungen untereinander, und welche der drei Pflichten des § 516 Abs 2 Satz 1 (Anordnung einholen, ungesäumt anzeigen, geeignete Vorkehrungen) im Einzelnen erfüllt ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -257,12 +257,17 @@ theorem antritt_gdw (s : Bool) (g : Wertung) :
     (antrittGeboten s g = .ja ↔ s = true ∧ g = .ja) ∧ antrittGeboten s g ≠ .nein := by
   cases s <;> cases g <;> simp [antrittGeboten, nurJa]
 
-/-- § 516 Abs 2 Satz 1: Ist der Schiffer verhindert, das Schiff zu führen, muss er, wenn Zeit und Umstände gestatten, die Anordnung des Reeders einholen, diesem ungesäumt die Verhinderung anzeigen und für die Zwischenzeit die geeigneten Vorkehrungen treffen (`ja`, wenn Zeit und Umstände es gestatten; sonst `offen`).
+/-- § 516 Abs 2 Satz 1, erster Teil: Auch wenn er verhindert ist, das Schiff zu führen, darf der Schiffer den Abgang des Schiffes oder die Weiterfahrt nicht ungebührlich aufhalten: Ist er verhindert, hält er den Abgang oder die Weiterfahrt auf und ist das Aufhalten ungebührlich (`ja`), ist es unzulässig (`ja`); sonst sagt der Text nichts (`offen`; ein Verbot erlaubt nicht schon das Gegenteil).
+    @key p516/abs2/satz1 -/
+def aufhaltenUnzulaessig (verhindert haeltAbgangOderWeiterfahrtAuf : Bool) (ungebuehrlich : Wertung := .offen) : Wertung :=
+  if verhindert && haeltAbgangOderWeiterfahrtAuf then nurJa ungebuehrlich else .offen
+
+/-- § 516 Abs 2 Satz 1, zweiter Teil: Ist der Schiffer verhindert, das Schiff zu führen, muss er, wenn Zeit und Umstände gestatten, die Anordnung des Reeders einholen, diesem ungesäumt die Verhinderung anzeigen und für die Zwischenzeit die geeigneten Vorkehrungen treffen (`ja`, wenn Zeit und Umstände es gestatten; sonst `offen`). Der Text nennt diese drei Pflichten in einem Satz unter derselben Bedingung; das Modell bündelt sie zu einem Gebot (welche der drei erfüllt ist, rechnet es nicht).
     @key p516/abs2/satz1 -/
 def anordnungEinholenGeboten (verhindert : Bool) (zeitUndUmstaendeGestatten : Wertung) : Wertung :=
   if verhindert then nurJa zeitUndUmstaendeGestatten else .offen
 
-/-- § 516 Abs 2 Satz 1, zweiter Teil: Im entgegengesetzten Falle (Zeit und Umstände gestatten es nicht) hat er einen anderen Schiffer einzusetzen (`ja`, wenn Zeit und Umstände es feststehend nicht gestatten; sonst `offen`).
+/-- § 516 Abs 2 Satz 1, dritter Teil: Im entgegengesetzten Falle (Zeit und Umstände gestatten es nicht) hat er einen anderen Schiffer einzusetzen (`ja`, wenn Zeit und Umstände es feststehend nicht gestatten; sonst `offen`).
     @key p516/abs2/satz1 -/
 def anderenSchifferEinsetzenGeboten (verhindert : Bool) (zeitUndUmstaendeGestatten : Wertung) : Wertung :=
   if verhindert then nurJa (Wertung.nicht zeitUndUmstaendeGestatten) else .offen
@@ -286,6 +291,10 @@ def verantwortlichFuerStellvertreter (stellvertreterEingesetzt : Bool) (verschul
 theorem stellvertreter_nur_bei_wahlverschulden (v : Wertung) :
     verantwortlichFuerStellvertreter true v ≠ .ja ∧ (verantwortlichFuerStellvertreter true v = .nein ↔ v = .nein) := by
   cases v <;> simp [verantwortlichFuerStellvertreter]
+
+theorem aufhalten_beispiele :
+    aufhaltenUnzulaessig true true .ja = .ja ∧ aufhaltenUnzulaessig true true .nein = .offen ∧ aufhaltenUnzulaessig true true .offen = .offen ∧
+    aufhaltenUnzulaessig true false .ja = .offen ∧ aufhaltenUnzulaessig false true .ja = .offen ∧ aufhaltenUnzulaessig true true = .offen := by decide
 
 theorem antritt_beispiele :
     antrittGeboten true .ja = .ja ∧ antrittGeboten true .nein = .offen ∧ antrittGeboten false .ja = .offen ∧

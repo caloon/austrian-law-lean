@@ -4,24 +4,15 @@ import AustrianLawLean.UGB.Ladeschein
 /-!
 # Wirkungen der Übergabe des Ladescheins und Beförderung von Briefen (§§ 450, 451 UGB)
 
-Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 450 (`NOR40070074`), § 451 (`NOR40098024`), § 454 (`NOR40165295`).
+Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 450 (`NOR40070074`), § 451 (`NOR40098024`).
 
-Viertes Buch, Sechster Abschnitt „Frachtgeschäft“, Schluss des Ladescheinrechts. Modelliert ist, dass die Übergabe des Ladescheins an den durch den Schein zur Empfangnahme Legitimierten für den Erwerb von Rechten am Gut dieselben Wirkungen hat wie die Übergabe des Gutes, sobald der Frachtführer das Gut übernommen hat (§ 450), und dass auf die Beförderung von Briefen und briefähnlichen Sendungen nicht der Abschnitt über das Frachtgeschäft, sondern das allgemeine Zivil- und Unternehmensrecht anzuwenden ist (§ 451). Wer zum Empfang legitimiert ist, rechnet das Modul `Ladeschein` (`Ladeschein.legitimiert`), das hier wiederverwendet wird. Was die Übergabe des Gutes selbst für den Rechtserwerb bewirkt, steht im ABGB und ist hier eine Eingabe, nicht nachgebildet. Der Investitionsersatz des § 454 steht im Modul `Investitionsersatz`. Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen`, nie `nein`, es sei denn, eine notwendige Bedingung fehlt feststehend.
+Viertes Buch, Sechster Abschnitt „Frachtgeschäft“, Schluss des Ladescheinrechts. Modelliert ist, dass die Übergabe des Ladescheins an den durch den Schein zur Empfangnahme Legitimierten für den Erwerb von Rechten am Gut dieselben Wirkungen hat wie die Übergabe des Gutes, sobald der Frachtführer das Gut übernommen hat (§ 450), und dass auf die Beförderung von Briefen und briefähnlichen Sendungen nicht der Abschnitt über das Frachtgeschäft, sondern das allgemeine Zivil- und Unternehmensrecht anzuwenden ist (§ 451). Wer zum Empfang legitimiert ist, rechnet das Modul `Ladeschein` (`Ladeschein.legitimiert`), das hier wiederverwendet wird. Was die Übergabe des Gutes selbst für den Rechtserwerb bewirkt, steht im ABGB und ist hier eine Eingabe, nicht nachgebildet. Wo der Text zu einem Fall schweigt, ist das Ergebnis `offen`, nie `nein`, es sei denn, eine notwendige Bedingung fehlt feststehend.
 
 Zitate:
 * **§ 450 UGB:**
   * § 450: „Die Übergabe des Ladescheins an denjenigen, welcher durch den Schein zur Empfangnahme des Gutes legitimiert wird, hat, wenn das Gut von dem Frachtführer übernommen ist, für den Erwerb von Rechten an dem Gute dieselben Wirkungen wie die Übergabe des Gutes.“
 * **§ 451 UGB:**
   * § 451: „Auf die Beförderung von Briefen und briefähnlichen Sendungen sind nicht die Bestimmungen des sechsten Abschnitts (Frachtgeschäft), sondern jene des allgemeinen Zivil- und Unternehmensrechts anzuwenden.“
-* **§ 454 UGB:**
-  * § 454 Abs 1: „Ein Unternehmer, der an einem vertikalen Vertriebsbindungssystem als gebundener Unternehmer oder als selbständiger Handelsvertreter (§ 1 HVertrG) teilnimmt, hat bei Beendigung des Vertragsverhältnisses mit dem bindenden Unternehmer Anspruch auf Ersatz von Investitionen, die er nach dem Vertriebsbindungsvertrag für einen einheitlichen Vertrieb zu tätigen verpflichtet war, soweit sie bei der Vertragsbeendigung weder amortisiert noch angemessen verwertbar sind.“
-  * § 454 Abs 2 Satz 1: „Der Anspruch besteht nicht, wenn“
-  * § 454 Abs 2 lit a: „der gebundene Unternehmer das Vertragsverhältnis gekündigt oder vorzeitig aufgelöst hat, es sei denn, dass dafür ein dem bindenden Unternehmer zurechenbarer wichtiger Grund vorlag,“
-  * § 454 Abs 2 lit b: „der bindende Unternehmer das Vertragsverhältnis aus einem dem gebundenen Unternehmer zurechenbaren wichtigen Grund gekündigt oder vorzeitig aufgelöst hat oder“
-  * § 454 Abs 2 lit c: „der gebundene Unternehmer gemäß einer Vereinbarung mit dem bindenden Unternehmer die Rechte und Pflichten, die er nach dem Vertrag hat, einem Dritten überbindet.“
-  * § 454 Abs 3: „Der gebundene Unternehmer verliert den Anspruch, wenn er dem bindenden Unternehmer nicht innerhalb eines Jahres nach Beendigung des Vertragsverhältnisses mitgeteilt hat, dass er seine Rechte geltend macht.“
-  * § 454 Abs 4: „Ansprüche nach Abs. 1 können zum Nachteil des gebundenen Unternehmers im Voraus durch Vereinbarung weder aufgehoben noch beschränkt werden.“
-  * § 454 Abs 5: „Der Ausgleichsanspruch nach § 24 HVertrG bleibt von dieser Bestimmung unberührt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
