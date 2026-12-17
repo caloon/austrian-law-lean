@@ -90,6 +90,7 @@ namespace AustrianLawLean.UGB.SchifferKrankenfuersorge
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Regel)
 open AustrianLawLean.UGB.Schiffer (nurJa)
 open AustrianLawLean.UGB.SchifferEntlassungHeuer (anspruchBisAblauf Wahl)
 
@@ -271,8 +272,8 @@ theorem nach_verlassen_gdw (a : Bool) (m : Wertung) :
     (fuersorgeNachVerlassenImAusland a m = .ja ↔ a = true ∧ m = .ja) ∧ fuersorgeNachVerlassenImAusland a m ≠ .nein := by
   cases a <;> cases m <;> simp [fuersorgeNachVerlassenImAusland, nurJa]
 
-/-- Ob die Krankenfürsorge durch Ablauf von 26 Wochen seit dem Ereignistag noch nicht beendet ist: `ja` bis zum rechnerischen Ende (182 Tage nach dem Ereignistag) einschließlich, `nein` nach dem spätesten möglichen Ende (Art 5 EuFrÜb, Karfreitag offen), dazwischen `offen`. -/
-def nichtDurchZeitablaufBeendet (ereignistag tag : Datum) : Wertung := anspruchBisAblauf (endeNach26Wochen ereignistag 0) tag
+/-- Ob die Krankenfürsorge durch Ablauf von 26 Wochen seit dem Ereignistag noch nicht beendet ist: `ja` bis zum rechnerischen Ende (182 Tage nach dem Ereignistag) einschließlich, `nein` nach dem spätesten möglichen Ende (Rahmen der Verschiebung `r`, Voreinstellung Art 5 EuFrÜb, Karfreitag offen), dazwischen `offen`. Der Rahmen ist ein Parameter (AGENTS 3d): Entscheidet ein anderer Träger, kann eine andere Regel gelten. -/
+def nichtDurchZeitablaufBeendet (ereignistag tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung := anspruchBisAblauf (endeNach26Wochen ereignistag 0) tag r
 
 /-- § 553 Abs 8 Satz 2: Die Krankenfürsorge endet mit dem Ablauf der 26. Woche nach dem Verlassen des Schiffes; sie endet schon vorher, wenn der Schiffer vorher in das Inland zurückbefördert ist oder zurückkehrt: Am Tag der Rückkehr gibt das Modell `offen`, davor `ja` (nicht beendet), danach `nein`.
     @key p553/abs8/satz2 -/
@@ -281,18 +282,18 @@ def nichtDurchRueckkehrBeendet (tag : Datum) (rueckkehr : Option Datum) : Wertun
   | none => .ja
   | some r => if tag.toTag < r.toTag then .ja else if tag.toTag = r.toTag then .offen else .nein
 
-/-- § 553 Abs 8 Satz 2 (beide Endgründe zusammen): Die Krankenfürsorge besteht nach dem Verlassen des Schiffes im Ausland fort (`ja`), solange weder die 26 Wochen abgelaufen sind noch der Schiffer zurückgekehrt ist; ist eines davon eingetreten, ist sie beendet (`nein`); sonst `offen`.
+/-- § 553 Abs 8 Satz 2 (nur die beiden Endgründe): Keiner der beiden Endgründe ist eingetreten (`ja`), solange weder die 26 Wochen abgelaufen sind noch der Schiffer zurückgekehrt ist; ist einer davon eingetreten, ist die Fürsorge beendet (`nein`); sonst `offen`. Das Ergebnis `ja` heißt **nicht**, dass die Fürsorge besteht: Die Voraussetzungen des Satzes 1 (Ausland, Verlassen wegen der Krankheit), die Ausnahme des Abs 1 Satz 2 und der Ausschluss des § 553c gehen hier nicht ein (zusammen: `fuersorgeNachVerlassenBesteht`).
     @key p553/abs8/satz2 -/
-def fuersorgeImAuslandBesteht (verlassen tag : Datum) (rueckkehr : Option Datum) : Wertung :=
-  Wertung.und (nichtDurchZeitablaufBeendet verlassen tag) (nichtDurchRueckkehrBeendet tag rueckkehr)
+def nichtDurchEndgrundBeendet (verlassen tag : Datum) (rueckkehr : Option Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  Wertung.und (nichtDurchZeitablaufBeendet verlassen tag r) (nichtDurchRueckkehrBeendet tag rueckkehr)
 
 /-- **Befund (§ 553 Abs 8 Satz 2):** Ohne Rückkehr entscheidet nur der Zeitablauf; mit Rückkehr nach dem Tag der Rückkehr ist sie beendet. -/
-theorem rueckkehr_gdw (v t : Datum) (r : Datum) :
-    fuersorgeImAuslandBesteht v t none = nichtDurchZeitablaufBeendet v t ∧
-    (r.toTag < t.toTag → fuersorgeImAuslandBesteht v t (some r) = .nein) ∧
-    (t.toTag < r.toTag → fuersorgeImAuslandBesteht v t (some r) = nichtDurchZeitablaufBeendet v t) := by
-  unfold fuersorgeImAuslandBesteht
-  generalize nichtDurchZeitablaufBeendet v t = z
+theorem rueckkehr_gdw (v t : Datum) (r : Datum) (g : Regel) :
+    nichtDurchEndgrundBeendet v t none g = nichtDurchZeitablaufBeendet v t g ∧
+    (r.toTag < t.toTag → nichtDurchEndgrundBeendet v t (some r) g = .nein) ∧
+    (t.toTag < r.toTag → nichtDurchEndgrundBeendet v t (some r) g = nichtDurchZeitablaufBeendet v t g) := by
+  unfold nichtDurchEndgrundBeendet
+  generalize nichtDurchZeitablaufBeendet v t g = z
   refine ⟨?_, ?_, ?_⟩
   · cases z <;> simp [nichtDurchRueckkehrBeendet, Wertung.und]
   · intro h
@@ -310,10 +311,16 @@ theorem ende26_beispiele :
     nichtDurchZeitablaufBeendet ⟨2026, 6, 26⟩ ⟨2026, 12, 28⟩ = .offen ∧ nichtDurchZeitablaufBeendet ⟨2026, 6, 26⟩ ⟨2026, 12, 29⟩ = .nein ∧
     nichtDurchZeitablaufBeendet ⟨2026, 9, 25⟩ ⟨2027, 3, 26⟩ = .ja ∧ nichtDurchZeitablaufBeendet ⟨2026, 9, 25⟩ ⟨2027, 3, 27⟩ = .offen ∧
     nichtDurchZeitablaufBeendet ⟨2026, 9, 25⟩ ⟨2027, 3, 30⟩ = .offen ∧ nichtDurchZeitablaufBeendet ⟨2026, 9, 25⟩ ⟨2027, 3, 31⟩ = .nein ∧
-    fuersorgeImAuslandBesteht ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ (some ⟨2027, 6, 1⟩) = .ja ∧
-    fuersorgeImAuslandBesteht ⟨2027, 1, 2⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩) = .offen ∧
-    fuersorgeImAuslandBesteht ⟨2027, 1, 2⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 6, 1⟩) = .nein ∧
-    fuersorgeImAuslandBesteht ⟨2027, 1, 2⟩ ⟨2027, 6, 2⟩ none = .ja := by decide +kernel
+    nichtDurchEndgrundBeendet ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ (some ⟨2027, 6, 1⟩) = .ja ∧
+    nichtDurchEndgrundBeendet ⟨2027, 1, 2⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩) = .offen ∧
+    nichtDurchEndgrundBeendet ⟨2027, 1, 2⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 6, 1⟩) = .nein ∧
+    nichtDurchEndgrundBeendet ⟨2027, 1, 2⟩ ⟨2027, 6, 2⟩ none = .ja := by decide +kernel
+
+/-- **Befund (§ 553 Abs 8 Satz 2, Rahmen der Verschiebung):** Der Rahmen ist ein Parameter, nicht fest verdrahtet: Das rechnerische Ende der 26 Wochen bei Verlassen am Samstag, 2. 1. 2027, ist Samstag, 3. 7. 2027. Nach Art 5 EuFrÜb (Voreinstellung) rückt es auf Montag, 5. 7.: am Sonntag, 4. 7., ist die Zeit `offen`. Nach § 903 ABGB rückt ein Samstag nicht (nur Sonn- und Feiertage): am 4. 7. ist die Zeit abgelaufen (`nein`); am Montag, 5. 7., ebenfalls. -/
+theorem ende26_rahmen_beispiele :
+    nichtDurchZeitablaufBeendet ⟨2027, 1, 2⟩ ⟨2027, 7, 4⟩ = .offen ∧ nichtDurchZeitablaufBeendet ⟨2027, 1, 2⟩ ⟨2027, 7, 4⟩ Regel.abgb903 = .nein ∧
+    nichtDurchZeitablaufBeendet ⟨2027, 1, 2⟩ ⟨2027, 7, 3⟩ Regel.abgb903 = .ja ∧ nichtDurchZeitablaufBeendet ⟨2027, 1, 2⟩ ⟨2027, 7, 5⟩ Regel.abgb903 = .nein ∧
+    nichtDurchEndgrundBeendet ⟨2027, 1, 2⟩ ⟨2027, 7, 4⟩ none Regel.abgb903 = .nein := by decide +kernel
 
 /-- § 553 Abs 9: Ist der Schiffer nicht gegen Krankheit nach der Reichsversicherungsordnung versichert, so endet die Krankenfürsorge, wenn er die Reise nicht angetreten hat, mit dem Ablauf der 26. Woche seit der Erkrankung oder Verletzung, andernfalls mit dem Ablauf der 26. Woche seit dem Verlassen des Schiffes: Der Ereignistag ist die Erkrankung (Reise nicht angetreten) oder das Verlassen (Reise angetreten).
     @key p553/abs9 -/
@@ -321,16 +328,16 @@ def ereignistagNichtVersicherte (reiseAngetreten : Bool) (erkrankung verlassen :
 
 /-- § 553 Abs 9 (Ergebnis): Bei feststehend fehlender Versicherung ist die Fürsorge nicht durch Zeitablauf beendet (`ja`), nach dem Ende beendet (`nein`) und dazwischen `offen`; ist die Versicherung nicht feststehend ‚nein‘, sagt Abs 9 nichts (`offen`).
     @key p553/abs9 -/
-def nichtVersicherteNochNichtBeendet (nichtVersichert : Wertung) (reiseAngetreten : Bool) (erkrankung verlassen tag : Datum) : Wertung :=
+def nichtVersicherteNochNichtBeendet (nichtVersichert : Wertung) (reiseAngetreten : Bool) (erkrankung verlassen tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
   match nichtVersichert with
-  | .ja => nichtDurchZeitablaufBeendet (ereignistagNichtVersicherte reiseAngetreten erkrankung verlassen) tag
+  | .ja => nichtDurchZeitablaufBeendet (ereignistagNichtVersicherte reiseAngetreten erkrankung verlassen) tag r
   | _ => .offen
 
 /-- **Befund (§ 553 Abs 9):** Bei Nichtversicherten zählt der Tag der Erkrankung, wenn die Reise nicht angetreten ist, sonst der Tag des Verlassens; ohne feststehende Nichtversicherung nichts. -/
-theorem nichtversichert_gdw (r : Bool) (e v t : Datum) (w : Wertung) :
-    (r = false → nichtVersicherteNochNichtBeendet .ja r e v t = nichtDurchZeitablaufBeendet e t) ∧
-    (r = true → nichtVersicherteNochNichtBeendet .ja r e v t = nichtDurchZeitablaufBeendet v t) ∧
-    (w ≠ .ja → nichtVersicherteNochNichtBeendet w r e v t = .offen) := by
+theorem nichtversichert_gdw (r : Bool) (e v t : Datum) (w : Wertung) (g : Regel) :
+    (r = false → nichtVersicherteNochNichtBeendet .ja r e v t g = nichtDurchZeitablaufBeendet e t g) ∧
+    (r = true → nichtVersicherteNochNichtBeendet .ja r e v t g = nichtDurchZeitablaufBeendet v t g) ∧
+    (w ≠ .ja → nichtVersicherteNochNichtBeendet w r e v t g = .offen) := by
   refine ⟨?_, ?_, ?_⟩
   · intro h; subst h; rfl
   · intro h; subst h; rfl
@@ -390,18 +397,18 @@ theorem rueckbefoerderung_553a_gdw (a b : Wertung) (w : Wahl) :
     @key p553b/abs1/satz1 -/
 def heuerBezugBis (reiseAngetreten : Bool) (einstellungDesDienstes verlaesstSchiff : Datum) : Datum := if reiseAngetreten then verlaesstSchiff else einstellungDesDienstes
 
-/-- § 553b Abs 1 Satz 1 (Ergebnis für einen Tag): Vor dem Grenztag `ja`, am Grenztag `offen` (ob ‚bis zu‘ den Tag einschließt, sagt der Text nicht), nach dem Grenztag `offen` (§ 553b gibt dann nichts, ordnet aber auch nichts ‚nein‘ an).
+/-- § 553b Abs 1 Satz 1 (nur die Zeit): Ein Tag liegt vor dem Grenztag (`ja`), am Grenztag `offen` (ob ‚bis zu‘ den Tag einschließt, sagt der Text nicht), nach dem Grenztag `offen` (§ 553b gibt dann nichts, ordnet aber auch nichts ‚nein‘ an). Das Ergebnis `ja` heißt **nicht**, dass die Heuer bezogen wird: Der Schiffer muss erkrankt oder verletzt sein, und § 553c schließt § 553b aus (zusammen: `beziehtHeuer`).
     @key p553b/abs1/satz1 -/
-def beziehtHeuer (reiseAngetreten : Bool) (einstellungDesDienstes verlaesstSchiff tag : Datum) : Wertung :=
+def liegtVorHeuerGrenztag (reiseAngetreten : Bool) (einstellungDesDienstes verlaesstSchiff tag : Datum) : Wertung :=
   if tag.toTag < (heuerBezugBis reiseAngetreten einstellungDesDienstes verlaesstSchiff).toTag then .ja else .offen
 
-/-- **Befund (§ 553b Abs 1 Satz 1):** Vor dem Grenztag besteht der Bezug feststehend; ab dem Grenztag nicht feststehend; die Wahl des Grenztags hängt von der Reise ab. -/
+/-- **Befund (§ 553b Abs 1 Satz 1):** Vor dem Grenztag liegt der Tag feststehend; ab dem Grenztag nicht feststehend; die Wahl des Grenztags hängt von der Reise ab. -/
 theorem heuerbezug_gdw (r : Bool) (e v t : Datum) :
-    (beziehtHeuer r e v t = .ja ↔ t.toTag < (heuerBezugBis r e v).toTag) ∧ beziehtHeuer r e v t ≠ .nein ∧
+    (liegtVorHeuerGrenztag r e v t = .ja ↔ t.toTag < (heuerBezugBis r e v).toTag) ∧ liegtVorHeuerGrenztag r e v t ≠ .nein ∧
     heuerBezugBis true e v = v ∧ heuerBezugBis false e v = e := by
   refine ⟨?_, ?_, rfl, rfl⟩
-  · unfold beziehtHeuer; split <;> simp_all
-  · unfold beziehtHeuer; split <;> simp
+  · unfold liegtVorHeuerGrenztag; split <;> simp_all
+  · unfold liegtVorHeuerGrenztag; split <;> simp
 
 /-- § 553b Abs 1 Satz 2: Der Bezug der Heuer wird während des Aufenthalts in einer Krankenanstalt nicht gekürzt (`nein`: nicht gekürzt); sonst sagt Satz 2 nichts (`offen`).
     @key p553b/abs1/satz2 -/
@@ -415,22 +422,24 @@ theorem krankenanstalt_nicht_gekuerzt (k : Bool) : (heuerGekuerzt k = .nein ↔ 
     @key p553b/abs2 -/
 def belohnungAnspruch (beiVerteidigungDesSchiffes zuSchadenGekommen : Wertung) : Wertung := nurJa (Wertung.und beiVerteidigungDesSchiffes zuSchadenGekommen)
 
-/-- § 553b Abs 2 (Betrag): Die Belohnung ist angemessen und erforderlichenfalls vom Richter zu bestimmen: Eine vereinbarte Belohnung (Cent) geht vor, sonst gilt die richterlich bestimmte; ohne beides ist kein Betrag bestimmt (`none`).
+/-- § 553b Abs 2 (Betrag): Die Belohnung ist ‚angemessen, erforderlichenfalls von dem Richter zu bestimmen‘. Dass eine vereinbarte Belohnung vorgeht, sagt der Text nicht. Das Modell übernimmt daher den richterlich bestimmten Betrag; einen vereinbarten Betrag (Cent) nur, wenn er feststehend angemessen ist (Eingabe ‚vereinbarte Belohnung angemessen‘ = `ja`, Voreinstellung offen) und kein richterlich bestimmter vorliegt; sonst ist kein Betrag bestimmt (`none`).
     @key p553b/abs2 -/
-def belohnungBetrag (vereinbartCent richterlichCent : Option Nat) : Option Nat :=
-  match vereinbartCent with
+def belohnungBetrag (vereinbartCent richterlichCent : Option Nat) (vereinbarungAngemessen : Wertung := .offen) : Option Nat :=
+  match richterlichCent with
   | some b => some b
-  | none => richterlichCent
+  | none => if vereinbarungAngemessen = .ja then vereinbartCent else none
 
-/-- **Befund (§ 553b Abs 2):** Anspruch feststehend genau bei Verteidigung und Schaden; sonst offen. Der vereinbarte Betrag geht vor, der richterliche gilt nur ohne Vereinbarung. -/
-theorem belohnung_gdw (v s : Wertung) (a b : Option Nat) :
+/-- **Befund (§ 553b Abs 2):** Anspruch feststehend genau bei Verteidigung und Schaden; sonst offen. Ein richterlich bestimmter Betrag gilt immer; ein vereinbarter nur, wenn kein richterlicher vorliegt und er feststehend angemessen ist. Ein vereinbarter, nicht feststehend angemessener Betrag wird nie als Ergebnis geliefert. -/
+theorem belohnung_gdw (v s : Wertung) (a b : Option Nat) (w : Wertung) :
     (belohnungAnspruch v s = .ja ↔ v = .ja ∧ s = .ja) ∧ belohnungAnspruch v s ≠ .nein ∧
-    (a.isSome → belohnungBetrag a b = a) ∧ (a = none → belohnungBetrag a b = b) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+    (b.isSome → belohnungBetrag a b w = b) ∧ (b = none → w = .ja → belohnungBetrag a b w = a) ∧
+    (w ≠ .ja → b = none → belohnungBetrag a b w = none) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · cases v <;> cases s <;> simp [belohnungAnspruch, nurJa, Wertung.und]
   · cases v <;> cases s <;> simp [belohnungAnspruch, nurJa, Wertung.und]
-  · intro h; cases a <;> simp_all [belohnungBetrag]
-  · intro h; subst h; rfl
+  · intro h; cases b <;> simp_all [belohnungBetrag]
+  · intro h hw; subst h; simp [belohnungBetrag, hw]
+  · intro hw h; subst h; simp [belohnungBetrag, hw]
 
 /-! ## § 553c: Ausschluss -/
 
@@ -456,15 +465,63 @@ theorem gesamt_gdw (a e : Wertung) :
     (reederTraegtKostenGesamt a e = .ja ↔ a = .nein ∧ e = .ja) ∧ (a = .ja → reederTraegtKostenGesamt a e = .nein) := by
   cases a <;> cases e <;> simp [reederTraegtKostenGesamt]
 
+/-- § 553b Abs 1 Satz 1 (Bezug der Heuer): Der erkrankte oder verletzte Schiffer bezieht die Heuer bis zum Grenztag (`liegtVorHeuerGrenztag`); der Ausschluss des § 553c (strafbare Handlung, widerrechtliches Verlassen) nimmt den Anspruch (`nein`, wie bei § 553 Abs 1). Ist der Schiffer nicht erkrankt oder verletzt, sagt Satz 1 nichts (`offen`). Der Grenztag selbst und die Tage danach sind `offen`.
+    @key p553b/abs1/satz1 -/
+def beziehtHeuer (erkranktOderVerletzt : Bool) (ausschluss : Wertung) (reiseAngetreten : Bool) (einstellungDesDienstes verlaesstSchiff tag : Datum) : Wertung :=
+  if erkranktOderVerletzt then reederTraegtKostenGesamt ausschluss (liegtVorHeuerGrenztag reiseAngetreten einstellungDesDienstes verlaesstSchiff tag) else .offen
+
+/-- **Befund (§ 553b Abs 1 Satz 1):** Der Bezug besteht feststehend nur beim erkrankten oder verletzten Schiffer, vor dem Grenztag und wenn der Ausschluss des § 553c feststehend fehlt; bei feststehendem Ausschluss nicht (sofern erkrankt oder verletzt); sonst offen. -/
+theorem heuerbezug_voraussetzungen (k : Bool) (a : Wertung) (r : Bool) (e v t : Datum) :
+    (beziehtHeuer k a r e v t = .ja ↔ k = true ∧ a = .nein ∧ t.toTag < (heuerBezugBis r e v).toTag) ∧
+    (k = true → a = .ja → beziehtHeuer k a r e v t = .nein) ∧
+    (k = false → beziehtHeuer k a r e v t = .offen) := by
+  refine ⟨?_, ?_, ?_⟩
+  · cases k
+    · simp [beziehtHeuer]
+    · have h1 := (heuerbezug_gdw r e v t).1
+      simp only [beziehtHeuer, ite_true, true_and]
+      by_cases ht : t.toTag < (heuerBezugBis r e v).toTag
+      · have hl : liegtVorHeuerGrenztag r e v t = .ja := h1.mpr ht
+        rw [hl]; cases a <;> simp [reederTraegtKostenGesamt, ht]
+      · have hl : liegtVorHeuerGrenztag r e v t ≠ .ja := fun h => ht (h1.mp h)
+        have hn : liegtVorHeuerGrenztag r e v t ≠ .nein := (heuerbezug_gdw r e v t).2.1
+        cases hh : liegtVorHeuerGrenztag r e v t
+        · exact absurd hh hl
+        · exact absurd hh hn
+        · cases a <;> simp [reederTraegtKostenGesamt, ht]
+  · intro hk ha; subst hk; subst ha; simp [beziehtHeuer, reederTraegtKostenGesamt]
+  · intro hk; subst hk; simp [beziehtHeuer]
+
+/-- § 553 Abs 8 (Fürsorge nach dem Verlassen, zusammen): Die Krankenfürsorge besteht im Ausland nach dem Verlassen des Schiffes fort (`ja`), wenn Satz 1 gilt (Ausland, Verlassen wegen der Krankheit feststehend), die Ausnahme des Abs 1 Satz 2 feststehend nicht vorliegt, der Ausschluss des § 553c feststehend fehlt und keiner der beiden Endgründe des Satzes 2 (26 Wochen, Rückkehr) eingetreten ist. Eine feststehende Ausnahme ergibt `nein` (die Verpflichtung des Reeders tritt dann nicht ein), ein feststehender Endgrund oder Ausschluss ergibt `nein`, wenn Satz 1 gilt; sonst `offen`.
+    @key p553/abs8 -/
+def fuersorgeNachVerlassenBesteht (imAusland : Bool) (musstWegenKrankheitVerlassen ausnahme ausschluss : Wertung)
+    (verlassen tag : Datum) (rueckkehr : Option Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+  match Wertung.und (fuersorgeNachVerlassenImAusland imAusland musstWegenKrankheitVerlassen) (Wertung.nicht ausnahme) with
+  | .ja => reederTraegtKostenGesamt ausschluss (nichtDurchEndgrundBeendet verlassen tag rueckkehr r)
+  | .nein => .nein
+  | .offen => .offen
+
+/-- **Befund (§ 553 Abs 8):** Das Ergebnis `ja` setzt Satz 1 (Ausland, Verlassen wegen der Krankheit), fehlende Ausnahme, fehlenden Ausschluss und fehlende Endgründe voraus; ohne Aufenthalt im Ausland und ohne feststehende Ausnahme sagt Abs 8 nichts (`offen`); eine feststehende Ausnahme ergibt `nein`. -/
+theorem fuersorge_nach_verlassen_voraussetzungen (a : Bool) (m x s : Wertung) (v t : Datum) (rk : Option Datum) (r : Regel) :
+    (fuersorgeNachVerlassenBesteht a m x s v t rk r = .ja ↔
+      a = true ∧ m = .ja ∧ x = .nein ∧ s = .nein ∧ nichtDurchEndgrundBeendet v t rk r = .ja) ∧
+    (a = false → x ≠ .ja → fuersorgeNachVerlassenBesteht a m x s v t rk r = .offen) ∧
+    (x = .ja → fuersorgeNachVerlassenBesteht a m x s v t rk r = .nein) := by
+  refine ⟨?_, ?_, ?_⟩
+  · cases a <;> cases m <;> cases x <;> cases s <;> cases hh : nichtDurchEndgrundBeendet v t rk r <;>
+      simp [fuersorgeNachVerlassenBesteht, fuersorgeNachVerlassenImAusland, nurJa, Wertung.und, Wertung.nicht, reederTraegtKostenGesamt, hh]
+  · intro h hx; subst h; cases m <;> cases x <;> simp_all [fuersorgeNachVerlassenBesteht, fuersorgeNachVerlassenImAusland, Wertung.und, Wertung.nicht]
+  · intro hx; subst hx; cases a <;> cases m <;> simp [fuersorgeNachVerlassenBesteht, fuersorgeNachVerlassenImAusland, nurJa, Wertung.und, Wertung.nicht]
+
 theorem gesamt_beispiele :
     reederTraegtKostenGesamt (ausgeschlossen .nein .nein) (reederTraegtKosten .ja .ja .ja .nein) = .ja ∧
     reederTraegtKostenGesamt (ausgeschlossen .ja .nein) (reederTraegtKosten .ja .ja .ja .nein) = .nein ∧
     reederTraegtKostenGesamt (ausgeschlossen .nein .offen) (reederTraegtKosten .ja .ja .ja .nein) = .offen ∧
     reederTraegtKostenGesamt (ausgeschlossen .offen .nein) (reederTraegtKosten .ja .ja .ja .ja) = .nein ∧
-    heuerGekuerzt true = .nein ∧ beziehtHeuer false ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 4⟩ = .ja ∧
-    beziehtHeuer false ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 5⟩ = .offen ∧ beziehtHeuer true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .ja ∧
-    beziehtHeuer true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 20⟩ = .offen ∧
-    belohnungBetrag (some 100) (some 200) = some 100 ∧ belohnungBetrag none (some 200) = some 200 ∧ belohnungBetrag none none = none ∧
+    heuerGekuerzt true = .nein ∧ beziehtHeuer true .nein false ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 4⟩ = .ja ∧
+    belohnungBetrag (some 100) (some 200) = some 200 ∧ belohnungBetrag (some 100) (some 200) .ja = some 200 ∧ belohnungBetrag none (some 200) = some 200 ∧
+    belohnungBetrag (some 100) none = none ∧ belohnungBetrag (some 100) none .nein = none ∧ belohnungBetrag (some 100) none .ja = some 100 ∧
+    belohnungBetrag none none = none ∧ belohnungBetrag none none .ja = none ∧
     anspruchNach553a .nein .nein .freieRueckbefoerderung = .ja ∧ anspruchNach553a .nein .nein .beides = .nein ∧
     anspruchNach553a .ja .nein .entsprechendeVerguetung = .offen ∧ anspruchNach553a .offen .nein .entsprechendeVerguetung = .offen ∧
     fuersorgeUmfasst .verpflegung = .ja ∧ fuersorgeUmfasst (.arzneiOderHeilmittel .offen) = .offen ∧ fuersorgeUmfasst (.arzneiOderHeilmittel .ja) = .ja ∧
@@ -485,5 +542,20 @@ theorem gesamt_beispiele :
     nichtVersicherteNochNichtBeendet .ja true ⟨2027, 1, 2⟩ ⟨2026, 1, 1⟩ ⟨2027, 7, 3⟩ = .nein ∧
     nichtVersicherteNochNichtBeendet .ja true ⟨2027, 1, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 7, 3⟩ = .ja ∧
     nichtVersicherteNochNichtBeendet .nein false ⟨2027, 1, 2⟩ ⟨2027, 3, 1⟩ ⟨2027, 7, 3⟩ = .offen := by decide +kernel
+
+/-- Beispiele zu § 553b Abs 1 und § 553 Abs 8 (zusammen mit Ausnahme, Ausschluss und Endgründen). -/
+theorem heuer_fuersorge_beispiele :
+    beziehtHeuer true .nein false ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 5⟩ = .offen ∧ beziehtHeuer true .nein true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .ja ∧
+    beziehtHeuer true .nein true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 20⟩ = .offen ∧
+    beziehtHeuer false .nein true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .offen ∧ beziehtHeuer true .ja true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .nein ∧
+    beziehtHeuer true .offen true ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .offen ∧
+    fuersorgeNachVerlassenBesteht true .ja .nein .nein ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ none = .ja ∧
+    fuersorgeNachVerlassenBesteht true .ja .nein .nein ⟨2027, 1, 2⟩ ⟨2027, 7, 6⟩ none = .nein ∧
+    fuersorgeNachVerlassenBesteht true .ja .nein .nein ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ (some ⟨2027, 5, 1⟩) = .nein ∧
+    fuersorgeNachVerlassenBesteht true .ja .ja .nein ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ none = .nein ∧
+    fuersorgeNachVerlassenBesteht true .ja .nein .ja ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ none = .nein ∧
+    fuersorgeNachVerlassenBesteht true .ja .nein .offen ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ none = .offen ∧
+    fuersorgeNachVerlassenBesteht false .ja .nein .nein ⟨2027, 1, 2⟩ ⟨2027, 7, 6⟩ none = .offen ∧
+    fuersorgeNachVerlassenBesteht true .offen .nein .nein ⟨2027, 1, 2⟩ ⟨2027, 5, 31⟩ none = .offen := by decide +kernel
 
 end AustrianLawLean.UGB.SchifferKrankenfuersorge

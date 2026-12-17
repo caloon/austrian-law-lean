@@ -32,23 +32,23 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 534, § 5
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 534 Abs 1 sagt, die §§ 526 bis 530 seien dem Reeder gegenüber maßgebend, ‚soweit nicht der Reeder diese Befugnisse beschränkt hat‘: ‚soweit‘ ist eine Bezugsgröße (nur insoweit, als beschränkt wurde). Das Modell führt die Beschränkung je Befugnis als Wertung und sagt ‚maßgebend‘ nur, wenn sie feststehend nicht besteht; bei einer feststehenden Beschränkung ist sie maßgebend, und der Text sagt nicht, welche Vorschrift dann gilt. Der Wortlaut beschreibt das Verhältnis zum Reeder (Innenverhältnis); die Wirkung nach außen steht in § 531.
+* § 534 Abs 1 sagt, die §§ 526 bis 530 seien dem Reeder gegenüber maßgebend, ‚soweit nicht der Reeder diese Befugnisse beschränkt hat‘: ‚soweit‘ ist eine Bezugsgröße (nur insoweit, als beschränkt wurde). Das Modell führt die Beschränkung je Befugnis als Wertung und sagt ‚maßgebend‘ nur, wenn sie feststehend nicht besteht; bei einer feststehenden Beschränkung sind die §§ 526 bis 530 insoweit nicht maßgebend, und der Text sagt nicht, welche Vorschrift dann gilt. Der Wortlaut beschreibt das Verhältnis zum Reeder (Innenverhältnis); die Wirkung nach außen steht in § 531.
 * § 534 Abs 2 nennt Gegenstände der Unterrichtung (Zustand des Schiffes, Begebnisse der Reisen, geschlossene Verträge, anhängige Prozesse) und Fälle des Nachsuchens um Verhaltungsmaßregeln: ‚namentlich in den Fällen der §§ 528, 530‘, bei Änderung oder Einstellung der Reise und bei außergewöhnlichen Reparaturen und Anschaffungen. Der Text verlangt das Nachsuchen ‚in allen erheblichen Fällen‘; was ‚erheblich‘ ist und wann ‚die Umstände es gestatten‘, sagt er nicht (Wertungen). Das Nachsuchen entfällt feststehend, wenn die Umstände es feststehend nicht gestatten; sonst ist es offen, ob es geboten ist, wenn der Anlass nicht feststeht. ‚Fortlaufend‘ nennt keine Frist: kein Termin.
 * § 534 Abs 3 sagt ‚darf er nur im Falle der Notwendigkeit schreiten‘: eine notwendige Bedingung, die auch gilt, wenn der Schiffer die Mittel des Reeders hat. Bei vorhandener Notwendigkeit ist das Ergebnis offen. Was ‚außergewöhnlich‘ ist, sagt der Text nicht (Eingabe über die Art).
-* § 534 Abs 4 sagt ‚diejenige Maßregel … welche für den Reeder mit dem geringsten Nachteile verbunden ist‘: Wie der Nachteil gemessen wird (Geld, Zeit, Risiko) und wie Nachteile verglichen werden, sagt der Text nicht; das Modell nimmt eine Zahl als Eingabe (Nachteil je Maßregel in Cent) und sagt ‚ja‘ nur für die Maßregel, die allen anderen gegenüber feststehend den geringsten Nachteil hat, ‚nein‘ für eine, die einen höheren Nachteil als eine andere hat, und ‚offen‘ bei Gleichstand. Die Bedingung ‚nicht anders verschaffen kann‘ ist eine Tatsache.
+* § 534 Abs 4 sagt ‚diejenige Maßregel … welche für den Reeder mit dem geringsten Nachteile verbunden ist‘: Wie der Nachteil gemessen wird (Geld, Zeit, Risiko) und wie Nachteile verglichen werden, sagt der Text nicht; das Modell nimmt eine Zahl als Eingabe (Nachteil je Maßregel in Cent) und sagt ‚ja‘ nur für die Maßregel, die allen anderen gegenüber feststehend den geringsten Nachteil hat, ‚nein‘ für eine, die einen höheren Nachteil als eine andere hat, und ‚offen‘ bei Gleichstand. Der Vergleich setzt voraus, dass es mehrere Maßregeln gibt (Abs 4 spricht von ‚diejenige Maßregel … welche … mit dem geringsten Nachteile verbunden ist‘, § 539 vom Abhelfen ‚durch verschiedene Maßregeln‘): Ist keine andere Maßregel eingegeben, ist das Ergebnis ‚offen‘ (nicht ‚ja‘ für die einzige). Die Bedingung ‚nicht anders verschaffen kann‘ ist eine Tatsache.
 * § 534 Abs 5 sagt ‚nach der Rückkehr in den Heimatshafen und außerdem, so oft es verlangt wird‘: ob die Pflicht auch ohne Verlangen nach der Rückkehr besteht und wann sie zu erfüllen ist, sagt der Text nicht (keine Frist).
 * § 543 sagt ‚außer der Fracht … gleichviel unter welchem Namen‘: Was eine Belohnung oder Entschädigung ist, die nicht Fracht ist, sagt der Text nicht (Eingabe); Zuwendungen anderer Personen als Befrachter, Ablader oder Ladungsempfänger nennt § 543 nicht.
-* § 544 Satz 1 sagt ‚ohne Einwilligung des Reeders für eigene Rechnung keine Güter verladen‘; mit Einwilligung ist die Verladung nach dem Wortlaut nicht untersagt, der Text sagt aber nicht ausdrücklich, dass sie erlaubt ist (offen). Satz 2 sagt, der Schiffer habe die höchste bedungene Fracht zu erstatten, ‚unbeschadet des Anspruchs des Reeders auf den Ersatz eines ihm verursachten höheren Schadens‘: Ob die Fracht auf den höheren Schaden angerechnet wird (dann ist der Anspruch das Maximum von Fracht und Schaden) oder ob der höhere Schaden neben der Fracht zu ersetzen ist (dann die Summe), sagt der Text nicht. Das Modell gibt beide Beträge als Spanne an, mit der Fracht als Untergrenze, und entscheidet nicht. ‚Die höchste … bedungene Fracht‘ nimmt das Modell als größte der eingegebenen Frachten für solche Reisen und Güter am Abladungsorte zur Abladungszeit; ohne eingegebene Fracht ist der Betrag nicht angegeben (kein Wert, nicht null).
+* § 544 Satz 1 sagt ‚ohne Einwilligung des Reeders für eigene Rechnung keine Güter verladen‘; mit Einwilligung ist die Verladung nach dem Wortlaut nicht untersagt, der Text sagt aber nicht ausdrücklich, dass sie erlaubt ist (offen). Satz 2 sagt, der Schiffer habe die höchste bedungene Fracht zu erstatten, ‚unbeschadet des Anspruchs des Reeders auf den Ersatz eines ihm verursachten höheren Schadens‘: Satz 2 gilt nur, wenn der Schiffer ‚dieser Vorschrift zuwider‘ handelt, also nach Satz 1 für eigene Rechnung ohne Einwilligung verlädt (Eingabe: Verladung für eigene Rechnung und Einwilligung; ohne feststehenden Verstoß ist der Betrag nicht bestimmt, `none`). Ob die Fracht auf den höheren Schaden angerechnet wird (dann ist der Anspruch das Maximum von Fracht und Schaden) oder ob der höhere Schaden neben der Fracht zu ersetzen ist (dann die Summe), sagt der Text nicht. Das Modell gibt beide Beträge als Spanne an, mit der Fracht als Untergrenze, und entscheidet nicht. ‚Die höchste … bedungene Fracht‘ nimmt das Modell als größte der eingegebenen Frachten für solche Reisen und Güter am Abladungsorte zur Abladungszeit; ohne eingegebene Fracht ist der Betrag nicht angegeben (kein Wert, nicht null).
 
 ## Befunde
 
 * **Befugnisse (`massgebend_gdw`):** Die §§ 526 bis 530 sind dem Reeder gegenüber maßgebend, soweit er die Befugnisse nicht beschränkt hat; bei feststehender Beschränkung nicht, bei offener offen.
 * **Unterrichtung und Verhaltensmaßregeln (`kenntnis_gdw`, `nachsuchen_gdw`, `nachsuchen_beispiele`):** Der Schiffer hat den Reeder über die vier Gegenstände fortlaufend zu unterrichten; Verhaltungsmaßregeln sind nachzusuchen in den genannten Fällen und in allen erheblichen Fällen, sofern die Umstände es gestatten; ohne Gestattung der Umstände entfällt die Pflicht.
 * **Außergewöhnliche Reparaturen (`schreiten_gdw`, `mittel_unerheblich`):** Ohne Notwendigkeit darf der Schiffer nicht schreiten, auch wenn er Mittel des Reeders zur Verfügung hat.
-* **Geringster Nachteil (`massregel_gdw`, `massregel_beispiele`):** Geboten ist die Maßregel mit dem feststehend geringsten Nachteil; bei Gleichstand ist es offen.
+* **Geringster Nachteil (`massregel_gdw`, `massregel_beispiele`):** Geboten ist die Maßregel mit dem feststehend geringsten Nachteil gegenüber mindestens einer anderen Maßregel; bei Gleichstand und ohne andere Maßregel ist es offen.
 * **Rechnung (`rechnung_gdw`):** Rechnung ist nach der Rückkehr in den Heimatshafen und auf Verlangen zu legen.
 * **Zuwendungen (`einnahme_gdw`, `einnahmen_beispiele`):** Zuwendungen von Befrachter, Ablader und Ladungsempfänger außer der Fracht sind dem Reeder als Einnahme in Rechnung zu bringen; die Fracht selbst und Zuwendungen anderer Personen nicht (offen).
-* **Eigene Güter (`verbot_gdw`, `erstattung_gdw`, `erstattung_beispiele`):** Das Verladen für eigene Rechnung ohne feststehend fehlende Einwilligung ist verboten; zu erstatten ist mindestens die höchste bedungene Fracht, bei höherem Schaden bis zur Summe von Fracht und Schaden.
+* **Eigene Güter (`verbot_gdw`, `erstattung_gdw`, `erstattung_nur_bei_verstoss`, `erstattung_beispiele`):** Das Verladen für eigene Rechnung ohne feststehend fehlende Einwilligung ist verboten; nur bei feststehendem Verstoß ist die höchste bedungene Fracht zu erstatten (sonst nicht bestimmt), bei höherem Schaden bis zur Summe von Fracht und Schaden.
 
 **Annahmen:**
 * Beträge in ganzen Cent. ‚Nachteil‘ ist als Zahl in Cent eingegeben (der Text nennt keine Maßeinheit). Tatsachen (Anlass, Vorhandensein einer Weisung) sind Pflichteingaben; unbestimmte Rechtsbegriffe (erheblich, Gestattung durch die Umstände, Notwendigkeit, Einwilligung) sind Wertungen mit Voreinstellung ‚offen‘.
@@ -70,7 +70,7 @@ open AustrianLawLean.UGB.Schiffer (nurJa)
 
 /-! ## § 534 Abs 1: Umfang der Befugnisse im Verhältnis zum Reeder -/
 
-/-- § 534 Abs 1: Auch dem Reeder gegenüber sind für den Umfang der Befugnisse des Schiffers die Vorschriften der §§ 526 bis 530 maßgebend, soweit nicht der Reeder diese Befugnisse beschränkt hat: Hat der Reeder die Befugnis feststehend nicht beschränkt, sind sie maßgebend (`ja`); hat er sie beschränkt, insoweit nicht (`nein`); sonst `offen`.
+/-- § 534 Abs 1: Auch dem Reeder gegenüber sind für den Umfang der Befugnisse des Schiffers die Vorschriften der §§ 526 bis 530 maßgebend, soweit nicht der Reeder diese Befugnisse beschränkt hat: Hat der Reeder die Befugnis feststehend nicht beschränkt, sind sie maßgebend (`ja`); hat er sie beschränkt, sind sie insoweit nicht maßgebend (`nein`); sonst `offen`.
     @key p534/abs1 -/
 def massgebendNach526bis530 (reederHatBefugnisBeschraenkt : Wertung) : Wertung := Wertung.nicht reederHatBefugnisBeschraenkt
 
@@ -156,10 +156,11 @@ theorem mittel_unerheblich (n : Wertung) : darfSchreiten n true = darfSchreiten 
 
 /-! ## § 534 Abs 4: Maßregel mit dem geringsten Nachteil -/
 
-/-- § 534 Abs 4 (Vergleich): Eine Maßregel mit Nachteil `nachteilCent` ist geboten (`ja`), wenn jede andere in Betracht kommende Maßregel einen höheren Nachteil hat; sie ist nicht geboten (`nein`), wenn eine andere einen geringeren hat; bei Gleichstand mit der geringsten `offen` (der Text sagt nicht, welche von mehreren gleichwertigen zu wählen ist).
+/-- § 534 Abs 4 (Vergleich): Eine Maßregel mit Nachteil `nachteilCent` ist geboten (`ja`), wenn es mindestens eine andere in Betracht kommende Maßregel gibt und jede andere einen höheren Nachteil hat; sie ist nicht geboten (`nein`), wenn eine andere einen geringeren hat; bei Gleichstand mit der geringsten `offen` (der Text sagt nicht, welche von mehreren gleichwertigen zu wählen ist). Ohne andere Maßregel (`andere = []`) gibt es nichts zu vergleichen: `offen` (§ 539 setzt voraus, dass der Schiffer durch verschiedene Maßregeln abhelfen kann).
     @key p534/abs4 -/
 def massregelMitGeringstemNachteil (nachteilCent : Nat) (andere : List Nat) : Wertung :=
-  if andere.any (fun a => a < nachteilCent) then .nein
+  if andere.isEmpty then .offen
+  else if andere.any (fun a => a < nachteilCent) then .nein
   else if andere.all (fun a => nachteilCent < a) then .ja
   else .offen
 
@@ -168,29 +169,43 @@ def massregelMitGeringstemNachteil (nachteilCent : Nat) (andere : List Nat) : We
 def massregelGeboten (nichtAndersAlsDurchBodmereiOderVerkauf : Bool) (nachteilCent : Nat) (andere : List Nat) : Wertung :=
   if nichtAndersAlsDurchBodmereiOderVerkauf then massregelMitGeringstemNachteil nachteilCent andere else .offen
 
-/-- **Befund (§ 534 Abs 4):** Die Maßregel ist geboten genau dann, wenn jede andere einen höheren Nachteil hat; nicht geboten genau dann, wenn eine andere einen geringeren hat; sonst Gleichstand. -/
+/-- **Befund (§ 534 Abs 4):** Die Maßregel ist geboten genau dann, wenn es eine andere Maßregel gibt und jede andere einen höheren Nachteil hat; nicht geboten genau dann, wenn eine andere einen geringeren hat; sonst Gleichstand. Ohne andere Maßregel ist das Ergebnis offen. -/
 theorem massregel_gdw (n : Nat) (andere : List Nat) :
-    (massregelMitGeringstemNachteil n andere = .ja ↔ ∀ a ∈ andere, n < a) ∧
-    (massregelMitGeringstemNachteil n andere = .nein ↔ ∃ a ∈ andere, a < n) := by
+    (massregelMitGeringstemNachteil n andere = .ja ↔ andere ≠ [] ∧ ∀ a ∈ andere, n < a) ∧
+    (massregelMitGeringstemNachteil n andere = .nein ↔ ∃ a ∈ andere, a < n) ∧
+    (andere = [] → massregelMitGeringstemNachteil n andere = .offen) := by
   unfold massregelMitGeringstemNachteil
-  by_cases h1 : ∃ a ∈ andere, a < n
-  · have h1' : andere.any (fun a => decide (a < n)) = true := by simpa using h1
-    have h2 : ¬ ∀ a ∈ andere, n < a := by
-      intro h
-      obtain ⟨a, ha, hlt⟩ := h1
-      have := h a ha
-      omega
-    simp [h1', h1, h2]
-  · have h1' : ¬ andere.any (fun a => decide (a < n)) = true := by simpa using h1
-    by_cases h3 : ∀ a ∈ andere, n < a
-    · have h3' : andere.all (fun a => decide (n < a)) = true := by simpa using h3
-      simpa [h1', h1, h3'] using h3
-    · have h3' : ¬ andere.all (fun a => decide (n < a)) = true := by simpa using h3
-      simp [h1', h1, h3', h3]
+  by_cases hl : andere = []
+  · subst hl; simp
+  · have hne : andere.isEmpty = false := by
+      cases andere with
+      | nil => exact absurd rfl hl
+      | cons _ _ => rfl
+    simp only [hne, Bool.false_eq_true, ↓reduceIte]
+    refine ⟨?_, ?_, fun h => absurd h hl⟩
+    · by_cases h1 : ∃ a ∈ andere, a < n
+      · have h1' : andere.any (fun a => decide (a < n)) = true := by simpa using h1
+        have h2 : ¬ ∀ a ∈ andere, n < a := by
+          intro h
+          obtain ⟨a, ha, hlt⟩ := h1
+          have := h a ha
+          omega
+        simp [h1', h2]
+      · have h1' : ¬ andere.any (fun a => decide (a < n)) = true := by simpa using h1
+        by_cases h3 : ∀ a ∈ andere, n < a
+        · have h3' : andere.all (fun a => decide (n < a)) = true := by simpa using h3
+          simpa [h1', h3', hl] using h3
+        · have h3' : ¬ andere.all (fun a => decide (n < a)) = true := by simpa using h3
+          simp [h1', h3', h3]
+    · by_cases h1 : ∃ a ∈ andere, a < n
+      · have h1' : andere.any (fun a => decide (a < n)) = true := by simpa using h1
+        simp [h1', h1]
+      · have h1' : ¬ andere.any (fun a => decide (a < n)) = true := by simpa using h1
+        by_cases h3 : andere.all (fun a => decide (n < a)) = true <;> simp [h1', h3, h1]
 
 theorem massregel_beispiele :
     massregelMitGeringstemNachteil 100 [101, 500] = .ja ∧ massregelMitGeringstemNachteil 100 [100, 500] = .offen ∧
-    massregelMitGeringstemNachteil 100 [99, 500] = .nein ∧ massregelMitGeringstemNachteil 100 [] = .ja ∧
+    massregelMitGeringstemNachteil 100 [99, 500] = .nein ∧ massregelMitGeringstemNachteil 100 [] = .offen ∧ massregelGeboten true 100 [] = .offen ∧ massregelMitGeringstemNachteil 100 [101] = .ja ∧
     massregelGeboten true 100 [101] = .ja ∧ massregelGeboten false 100 [101] = .offen ∧ massregelGeboten false 100 [99] = .offen ∧
     massregelGeboten true 100 [100] = .offen ∧ massregelGeboten true 100 [99] = .nein := by decide
 
@@ -267,28 +282,40 @@ structure Spanne where
 /-- Die höchste am Abladungsorte zur Abladungszeit für solche Reisen und Güter bedungene Fracht: die größte der eingegebenen Frachten; ohne eingegebene Fracht `none` (nicht null). -/
 def hoechsteFracht (frachtenCent : List Nat) : Option Nat := frachtenCent.max?
 
-/-- § 544 Satz 2: Handelt der Schiffer zuwider, hat er dem Reeder die höchste bedungene Fracht zu erstatten, unbeschadet des Anspruchs auf den Ersatz eines höheren Schadens: Ist der Schaden nicht höher als die Fracht, ist der Anspruch die Fracht; ist er höher, liegt der Anspruch zwischen dem Schaden (wenn die Fracht angerechnet wird) und der Summe (wenn nicht): Das Modell gibt die Spanne an, nicht eine der Lesarten. Ohne eingegebene Fracht ist der Betrag nicht angegeben (`none`).
+/-- § 544 Satz 2: Handelt der Schiffer dieser Vorschrift zuwider (Satz 1: Verladung für eigene Rechnung, Einwilligung fehlt feststehend), hat er dem Reeder die höchste bedungene Fracht zu erstatten, unbeschadet des Anspruchs auf den Ersatz eines höheren Schadens: Ist der Schaden nicht höher als die Fracht, ist der Anspruch die Fracht; ist er höher, liegt der Anspruch zwischen dem Schaden (wenn die Fracht angerechnet wird) und der Summe (wenn nicht): Das Modell gibt die Spanne an, nicht eine der Lesarten. Steht der Verstoß nicht fest (`verladenVerboten` nicht `ja`), ist der Betrag nicht bestimmt (`none`); ohne eingegebene Fracht ebenfalls nicht angegeben (`none`).
     @key p544/t1/satz2 -/
-def erstattungsanspruch (frachtenCent : List Nat) (schadenCent : Nat) : Option Spanne :=
-  match hoechsteFracht frachtenCent with
-  | none => none
-  | some f => if schadenCent ≤ f then some ⟨f, f⟩ else some ⟨schadenCent, f + schadenCent⟩
+def erstattungsanspruch (fuerEigeneRechnung : Bool) (einwilligungDesReeders : Wertung) (frachtenCent : List Nat) (schadenCent : Nat) : Option Spanne :=
+  if verladenVerboten fuerEigeneRechnung einwilligungDesReeders = .ja then
+    (match hoechsteFracht frachtenCent with
+      | none => none
+      | some f => if schadenCent ≤ f then some ⟨f, f⟩ else some ⟨schadenCent, f + schadenCent⟩)
+  else none
 
 /-- **Befund (§ 544 Satz 2):** Die Spanne beginnt nie unter der höchsten bedungenen Fracht und nie unter dem Schaden; ist der Schaden nicht höher als die Fracht, ist sie ein einziger Betrag. -/
 theorem erstattung_gdw (fr : List Nat) (s f : Nat) (h : hoechsteFracht fr = some f) :
-    (∃ sp, erstattungsanspruch fr s = some sp ∧ f ≤ sp.vonCent ∧ s ≤ sp.vonCent ∧ sp.vonCent ≤ sp.bisCent) ∧
-    (s ≤ f → erstattungsanspruch fr s = some ⟨f, f⟩) := by
+    (∃ sp, erstattungsanspruch true .nein fr s = some sp ∧ f ≤ sp.vonCent ∧ s ≤ sp.vonCent ∧ sp.vonCent ≤ sp.bisCent) ∧
+    (s ≤ f → erstattungsanspruch true .nein fr s = some ⟨f, f⟩) := by
   unfold erstattungsanspruch
   rw [h]
   by_cases hs : s ≤ f
-  · simp [hs]
-  · simp [hs]
+  · simp [hs, verladenVerboten]
+  · simp [hs, verladenVerboten]
     omega
+
+/-- **Befund (§ 544 Satz 2):** Ein Erstattungsanspruch ist nur bestimmt, wenn der Verstoß gegen Satz 1 feststeht: für eigene Rechnung verladen und die Einwilligung fehlt feststehend. Mit Einwilligung, bei offener Einwilligung oder ohne Verladung für eigene Rechnung ist er nicht bestimmt (`none`), gleichgültig, wie hoch Fracht und Schaden sind. -/
+theorem erstattung_nur_bei_verstoss (e : Bool) (w : Wertung) (fr : List Nat) (s : Nat) (sp : Spanne)
+    (h : erstattungsanspruch e w fr s = some sp) : e = true ∧ w = .nein := by
+  unfold erstattungsanspruch at h
+  by_cases hv : verladenVerboten e w = .ja
+  · exact (verbot_gdw e w).1.mp hv
+  · simp [hv] at h
 
 theorem erstattung_beispiele :
     hoechsteFracht [800, 1200, 1000] = some 1200 ∧ hoechsteFracht [] = none ∧ hoechsteFracht [5] = some 5 ∧
-    erstattungsanspruch [800, 1200] 1200 = some ⟨1200, 1200⟩ ∧ erstattungsanspruch [800, 1200] 1201 = some ⟨1201, 2401⟩ ∧
-    erstattungsanspruch [800, 1200] 0 = some ⟨1200, 1200⟩ ∧ erstattungsanspruch [] 5000 = none ∧
+    erstattungsanspruch true .nein [800, 1200] 1200 = some ⟨1200, 1200⟩ ∧ erstattungsanspruch true .nein [800, 1200] 1201 = some ⟨1201, 2401⟩ ∧
+    erstattungsanspruch true .nein [800, 1200] 0 = some ⟨1200, 1200⟩ ∧ erstattungsanspruch true .nein [] 5000 = none ∧
+    erstattungsanspruch true .ja [800, 1200] 5000 = none ∧ erstattungsanspruch true .offen [800, 1200] 5000 = none ∧
+    erstattungsanspruch false .nein [800, 1200] 5000 = none ∧
     verladenVerboten true .nein = .ja ∧ verladenVerboten true .ja = .offen ∧ verladenVerboten true .offen = .offen ∧
     verladenVerboten false .nein = .offen ∧
     rechnungZuLegen true false = .ja ∧ rechnungZuLegen false true = .ja ∧ rechnungZuLegen false false = .offen ∧

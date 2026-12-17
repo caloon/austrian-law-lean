@@ -40,9 +40,9 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 522, § 5
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 522 Abs 2 zählt drei Orte der Verklarung auf, getrennt durch Strichpunkte. Ob an einem Ort genügt oder bei einem Unfall mit Nothafen und späterem Bestimmungshafen an beiden Orten zu verklaren ist, sagt der Text nicht. Das Modell prüft jeden Ort einzeln gegen seinen Fall und sagt für jeden Ort, an dem der Text die Verklarung nennt, ‚ja‘; es entscheidet nicht, ob die Pflicht an einem Ort die an einem anderen ersetzt (Satz ‚Orte nicht ausschließend‘). Für jeden anderen Ort ist das Ergebnis offen, nicht ‚nein‘. „am ersten geeigneten Orte“ (dritter Fall) ist ein unbestimmter Begriff: Eingabe als Wertung. „ohne Verzug“ nennt keine Zahl und keinen Zeitpunkt: Eingabe als Wertung.
+* § 522 Abs 2 zählt drei Orte der Verklarung auf, getrennt durch Strichpunkte. Ob an einem Ort genügt oder bei einem Unfall mit Nothafen und späterem Bestimmungshafen an beiden Orten zu verklaren ist, sagt der Text nicht. Das Modell prüft jeden Ort einzeln gegen seinen Fall und sagt für jeden Ort, an dem der Text die Verklarung nennt, ‚ja‘; es entscheidet nicht, ob die Pflicht an einem Ort die an einem anderen ersetzt (Satz ‚Orte nicht ausschließend‘). Für jeden anderen Ort ist das Ergebnis offen, nicht ‚nein‘. „am ersten geeigneten Orte“ (dritter Fall) ist ein unbestimmter Begriff: Eingabe als Wertung. „ohne Verzug“ nennt keine Zahl und keinen Zeitpunkt: Eingabe als Wertung ‚ohne Verzug‘ (Voreinstellung offen) in `verklarungOhneVerzug`; sie hängt nicht am Ort. Der zweite Fall („im Nothafen, sofern in diesem repariert oder gelöscht wird“) hängt je Nothafen daran, ob in diesem Hafen repariert oder gelöscht wird: Eingabe ist die Liste der Häfen, in denen das geschieht, nicht ein Wert für alle Nothäfen.
 * § 522 Abs 3 sagt, der im Range nächste Schiffsoffizier sei berechtigt und verpflichtet, wenn der Schiffer gestorben oder außerstande ist. Ob der Schiffer in diesem Fall auch noch verpflichtet bleibt (außerstande heißt nicht ‚gestorben‘), und was gilt, wenn der nächste Offizier ebenfalls verhindert ist, sagt der Text nicht: offen.
-* § 523 verlangt ‚einen Bericht über die erheblichen Begebenheiten der Reise, namentlich eine vollständige und deutliche Erzählung‘. Ob ‚namentlich‘ die Erzählung der Unfälle zur Mindestanforderung macht oder nur ein Beispiel nennt, sagt der Text nicht; das Modell führt die Erzählung der Unfälle (vollständig, deutlich, unter Angabe der Mittel) und den Bericht über die erheblichen Begebenheiten je als eigenes Merkmal und verlangt für ‚ja‘ alle.
+* § 523 verlangt ‚einen Bericht über die erheblichen Begebenheiten der Reise, namentlich eine vollständige und deutliche Erzählung‘. Ob ‚namentlich‘ (‚insbesondere‘) die Erzählung der Unfälle zur Mindestanforderung macht oder nur ein Beispiel nennt, sagt der Text nicht. Das Modell entscheidet das nicht: Die Lesart ist eine Eingabe (Voreinstellung offen; `ja` = Erzählung samt Vollständigkeit, Deutlichkeit und Mitteln gehört zum Pflichtinhalt, `nein` = sie ist nur ein Beispiel des Berichts). Fehlt der Bericht über die erheblichen Begebenheiten feststehend, ist der Inhalt in jeder Lesart `nein`; fehlt nur ein Merkmal der Erzählung, hängt das Ergebnis an der Lesart (offen, solange sie offen ist; Satz `inhalt_lesarten_beispiele`).
 * § 524 Abs 1 verlangt die Anmeldung ‚unter Vorlegung des Tagebuchs‘; Abs 5 Satz 2 regelt den Fall, dass das Tagebuch nicht beigebracht werden kann oder nicht geführt ist (Angabe des Grundes). Ob die Anmeldung ohne Tagebuch unwirksam ist, sagt der Text nicht; das Modell behandelt das fehlende Tagebuch nicht als Mangel der Anmeldung (offen), sondern verlangt den Grund. Die Anmeldung ist nur im ‚Gebiete dieses Gesetzbuchs‘ geregelt; welches Gebiet das heute ist und welches Gericht ‚zuständig‘ ist, sagt der Text nicht (Eingabe).
 * § 524 Abs 2 sagt ‚sobald als tunlich‘, § 524 Abs 3 ‚sofern die Umstände einen solchen Aufenthalt gestatten‘: unbestimmte Begriffe, keine Fristen; Eingaben als Wertungen. § 524 Abs 4 nennt drei Gruppen (Interessenten von Schiff, Interessenten von Ladung, sonst bei dem Unfalle Beteiligte); wer ‚Interessent‘ ist, sagt der Text nicht (Eingabe über die Gruppe).
 * § 525 Abs 2 verpflichtet zum Beschwören ‚der Schiffer und die zugezogenen übrigen Personen der Schiffsbesatzung‘. Ob eine vom Richter nach Abs 1 vernommene weitere Person ‚zugezogen‘ ist, sagt der Text nicht: offen. § 525 Abs 3 nennt weder eine Dauer der Aufbewahrung noch, wer ‚Beteiligter‘ ist: Eingabe.
@@ -50,8 +50,9 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 ## Befunde
 
 * **Pflicht zur Verklarung (`verklarung_geboten_gdw`, `zuziehung_gdw`, `pflichtiger_beispiele`):** Bei einem Unfall während der Reise ist die Verklarung abzulegen; sie ist mit allen Personen der Besatzung oder einer genügenden Anzahl abzulegen (feststehend ‚nein‘ nur, wenn weder alle noch genügend viele zugezogen sind); bei Tod oder Unfähigkeit des Schiffers ist der im Range nächste Schiffsoffizier berechtigt und verpflichtet, andere Offiziere nicht.
-* **Ort (`ort_gdw`, `orte_nicht_ausschliessend`, `ort_beispiele`):** Jeder der drei Orte des Abs 2 ist ‚ja‘ nur unter den Voraussetzungen seines Falles; jeder andere Ort bleibt offen, nie ‚nein‘.
-* **Inhalt (`inhalt_gdw`, `inhalt_beispiele`):** Der Inhalt ist ‚ja‘ nur, wenn alle Merkmale ‚ja‘ sind, ‚nein‘ schon, wenn eines feststehend fehlt, sonst offen.
+* **Ort (`ort_gdw`, `orte_nicht_ausschliessend`, `ort_beispiele`, `nothafen_je_hafen`, `erster_bestimmungshafen_reihenfolge`):** Jeder der drei Orte des Abs 2 ist ‚ja‘ nur unter den Voraussetzungen seines Falles; jeder andere Ort bleibt offen, nie ‚nein‘. Im Nothafen gilt der zweite Fall nur für den Hafen, in dem repariert oder gelöscht wird; bei mehreren Bestimmungshäfen zählt die Reihenfolge, in der das Schiff sie nach dem Unfall erreicht, nicht die Reihenfolge der Reiseplanung.
+* **Inhalt (`inhalt_gdw`, `inhalt_beispiele`, `inhalt_lesarten_beispiele`):** Der Inhalt ist ‚ja‘ nur, wenn der Bericht und (bei der Lesart ‚Pflichtmerkmal‘) auch die Merkmale der Erzählung ‚ja‘ sind; fehlt der Bericht feststehend, ist er ‚nein‘; fehlt nur ein Merkmal der Erzählung, entscheidet die Lesart, und solange sie offen ist, ist das Ergebnis offen.
+* **Ohne Verzug (`ohne_verzug_beispiele`):** ‚Ohne Verzug‘ ist eine eigene Wertung und mit dem Ort nicht verknüpft.
 * **Anmeldung (`anmeldung_gdw`, `tagebuch_grund_gdw`, `anmeldung_beispiele`):** Fehlt das Verzeichnis der Besatzung feststehend, ist die Anmeldung mangelhaft; ein fehlendes Tagebuch ändert das Ergebnis nicht, verlangt aber die Angabe des Grundes; außerhalb des Gebiets des Gesetzbuchs sagt § 524 Abs 1 nichts.
 * **Gericht und Beteiligte (`aufnahme_gdw`, `termin_gdw`, `beiwohnen_beispiele`, `vertreter_unerheblich`):** Das Gericht hat nach Eingang der Anmeldung aufzunehmen; verzögert ist die Aufnahme nur, wenn ‚sobald als tunlich‘ feststehend verfehlt ist; ob der Beteiligte selbst oder durch einen Vertreter beiwohnt, ändert nichts.
 * **Vernehmung, Eid, Abschrift (`vernehmung_beispiele`, `eid_beispiele`, `abschrift_gdw`, `urschrift_beispiele`):** Der Schiffer und die zugezogenen Personen haben zu beschwören; ob eine vom Richter vernommene weitere Person es muss, ist offen; die beglaubigte Abschrift gebührt dem Beteiligten auf Verlangen.
@@ -137,13 +138,13 @@ structure Reiselage where
   nachDemUnfallErreicht : List Hafen
   /-- Die Nothäfen, in die das Schiff eingelaufen ist. -/
   nothaefen : List Hafen
-  /-- Wird im Nothafen repariert oder gelöscht? -/
-  repariertOderGeloescht : Bool
+  /-- Die Nothäfen, in denen repariert oder gelöscht wird (Teilmenge von `nothaefen`; je Hafen, nicht für alle zugleich). -/
+  repariertOderGeloeschtIn : List Hafen
   /-- Endet die Reise, ohne dass der Bestimmungshafen erreicht wird? -/
   reiseEndetOhneBestimmungshafen : Bool
   deriving DecidableEq, Repr
 
-/-- Der Bestimmungshafen, den das Schiff nach dem Unfall zuerst erreicht (bei einem einzigen Bestimmungshafen dieser, sofern erreicht); `none`, wenn keiner erreicht wird. -/
+/-- Der Bestimmungshafen, den das Schiff nach dem Unfall zuerst erreicht (Reihenfolge des Erreichens nach dem Unfall, nicht die der Bestimmungshäfen; bei einem einzigen Bestimmungshafen dieser, sofern erreicht); `none`, wenn keiner erreicht wird. -/
 def ersterBestimmungshafen (l : Reiselage) : Option Hafen :=
   l.nachDemUnfallErreicht.find? (fun h => l.bestimmungshaefen.contains h)
 
@@ -152,10 +153,10 @@ def ersterBestimmungshafen (l : Reiselage) : Option Hafen :=
 def ortBestimmungshafen (ort : Hafen) (l : Reiselage) : Wertung :=
   if ersterBestimmungshafen l = some ort then .ja else .offen
 
-/-- § 522 Abs 2 (zweiter Fall): Im Nothafen ist zu verklaren, sofern in diesem repariert oder gelöscht wird (`ja`); sonst sagt dieser Fall nichts (`offen`).
+/-- § 522 Abs 2 (zweiter Fall): Im Nothafen ist zu verklaren, sofern in diesem repariert oder gelöscht wird (`ja`, nur für den Hafen, in dem das geschieht); für jeden anderen Ort, auch für einen anderen Nothafen, sagt dieser Fall nichts (`offen`).
     @key p522/abs2 -/
 def ortNothafen (ort : Hafen) (l : Reiselage) : Wertung :=
-  if l.nothaefen.contains ort && l.repariertOderGeloescht then .ja else .offen
+  if l.nothaefen.contains ort && l.repariertOderGeloeschtIn.contains ort then .ja else .offen
 
 /-- § 522 Abs 2 (dritter Fall): Am ersten geeigneten Orte ist zu verklaren, wenn die Reise endet, ohne dass der Bestimmungshafen erreicht wird: ‚erster geeigneter Ort‘ ist eine Wertung über den Ort (`ja` nur, wenn sie `ja` ist und die Reise ohne Bestimmungshafen endet, sonst `offen`).
     @key p522/abs2 -/
@@ -166,6 +167,16 @@ def ortErsterGeeigneterOrt (l : Reiselage) (ersterGeeigneterOrt : Wertung := .of
     @key p522/abs2 -/
 def ortGeboten (ort : Hafen) (l : Reiselage) (ersterGeeigneterOrt : Wertung := .offen) : Wertung :=
   nurJa (Wertung.oder (Wertung.oder (ortBestimmungshafen ort l) (ortNothafen ort l)) (ortErsterGeeigneterOrt l ersterGeeigneterOrt))
+
+/-- § 522 Abs 2 (‚ohne Verzug‘): Die Verklarung ist ohne Verzug zu bewirken. ‚Ohne Verzug‘ nennt keine Zahl und keinen Zeitpunkt: Die Wertung ist Eingabe (Voreinstellung offen) und gilt nur, wenn sich ein Unfall während der Reise ereignete; sonst sagt Abs 2 nichts (`offen`). `ja` heißt: ohne Verzug bewirkt; die Wertung hängt nicht am Ort.
+    @key p522/abs2 -/
+def verklarungOhneVerzug (unfallWaehrendDerReise : Bool) (ohneVerzug : Wertung := .offen) : Wertung :=
+  if unfallWaehrendDerReise then ohneVerzug else .offen
+
+/-- Beispiele zu ‚ohne Verzug‘: Die Eingabe wird durchgereicht (`ja`, `nein`, `offen`), ohne Unfall sagt der Text nichts, die Voreinstellung ist offen; die Wertung ist vom Ort unabhängig. -/
+theorem ohne_verzug_beispiele :
+    verklarungOhneVerzug true .ja = .ja ∧ verklarungOhneVerzug true .nein = .nein ∧ verklarungOhneVerzug true = .offen ∧
+    verklarungOhneVerzug false .ja = .offen ∧ verklarungOhneVerzug false .nein = .offen := by decide
 
 /-- **Befund (§ 522 Abs 2):** Der Ort ist feststehend geboten genau dann, wenn einer der drei Fälle ihn nennt; sonst offen, nie `nein`. -/
 theorem ort_gdw (o : Hafen) (l : Reiselage) (w : Wertung) :
@@ -178,7 +189,7 @@ theorem ort_gdw (o : Hafen) (l : Reiselage) (w : Wertung) :
 /-- Beispiel: Ein Unfall; das Schiff läuft in den Nothafen Muggia ein und wird dort repariert, erreicht danach Triest (Bestimmungshafen) und später Pola (zweiter Bestimmungshafen). -/
 def beispielLage : Reiselage :=
   { bestimmungshaefen := ["Triest", "Pola"], nachDemUnfallErreicht := ["Muggia", "Triest", "Pola"], nothaefen := ["Muggia"],
-    repariertOderGeloescht := true, reiseEndetOhneBestimmungshafen := false }
+    repariertOderGeloeschtIn := ["Muggia"], reiseEndetOhneBestimmungshafen := false }
 
 /-- **Befund (§ 522 Abs 2, Wortlautfrage):** Im Beispiel sind der Nothafen (zweiter Fall) und der zuerst erreichte Bestimmungshafen (erster Fall) beide `ja`: Das Modell schließt die Verklarung an einem Ort nicht durch die an einem anderen aus; Pola als später erreichter Bestimmungshafen ist offen, nicht `nein`. -/
 theorem orte_nicht_ausschliessend :
@@ -186,12 +197,29 @@ theorem orte_nicht_ausschliessend :
 
 /-- Beispiele zum Ort: wird im Nothafen nicht repariert oder gelöscht, ist der Nothafen offen; endet die Reise ohne Bestimmungshafen, hängt der Ort an der Wertung ‚erster geeigneter Ort‘; ohne erreichten Bestimmungshafen gibt es keinen ersten Bestimmungshafen. -/
 theorem ort_beispiele :
-    ortGeboten "Muggia" { beispielLage with repariertOderGeloescht := false } = .offen ∧
+    ortGeboten "Muggia" { beispielLage with repariertOderGeloeschtIn := [] } = .offen ∧
     ortGeboten "Genua" { beispielLage with reiseEndetOhneBestimmungshafen := true } .ja = .ja ∧
     ortGeboten "Genua" { beispielLage with reiseEndetOhneBestimmungshafen := true } .nein = .offen ∧
     ortGeboten "Genua" { beispielLage with reiseEndetOhneBestimmungshafen := false } .ja = .offen ∧
     ersterBestimmungshafen { beispielLage with nachDemUnfallErreicht := ["Muggia"] } = none ∧
     ersterBestimmungshafen beispielLage = some "Triest" := by decide
+
+/-- Zwei Nothäfen, nur in einem wird repariert oder gelöscht: Der zweite Fall gilt je Hafen (`ja` nur für Muggia, Pirano bleibt `offen`); die Gegenprobe dazu (Flag für alle Nothäfen) hätte beide `ja` gegeben. -/
+def beispielZweiNothaefen : Reiselage :=
+  { bestimmungshaefen := ["Triest"], nachDemUnfallErreicht := ["Muggia", "Pirano"], nothaefen := ["Muggia", "Pirano"],
+    repariertOderGeloeschtIn := ["Muggia"], reiseEndetOhneBestimmungshafen := false }
+
+/-- **Befund (§ 522 Abs 2, zweiter Fall):** Bei mehreren Nothäfen gilt der Fall nur für den Hafen, in dem repariert oder gelöscht wird; ein Hafen, der kein Nothafen ist, auch dann nicht. -/
+theorem nothafen_je_hafen :
+    ortGeboten "Muggia" beispielZweiNothaefen = .ja ∧ ortGeboten "Pirano" beispielZweiNothaefen = .offen ∧
+    ortGeboten "Genua" { beispielZweiNothaefen with repariertOderGeloeschtIn := ["Genua"] } = .offen := by decide
+
+/-- **Befund (§ 522 Abs 2, erster Fall):** Bei mehreren Bestimmungshäfen zählt der Hafen, den das Schiff nach dem Unfall zuerst erreicht, nicht der erste der Liste der Bestimmungshäfen: Sind „Pola“ und „Triest“ die Bestimmungshäfen (in dieser Reihenfolge), erreicht das Schiff aber erst Triest, dann Pola, so ist Triest der erste, und nur dort ist `ja`. -/
+theorem erster_bestimmungshafen_reihenfolge :
+    ersterBestimmungshafen { beispielLage with bestimmungshaefen := ["Pola", "Triest"], nachDemUnfallErreicht := ["Triest", "Pola"] } = some "Triest" ∧
+    ortBestimmungshafen "Triest" { beispielLage with bestimmungshaefen := ["Pola", "Triest"], nachDemUnfallErreicht := ["Triest", "Pola"] } = .ja ∧
+    ortBestimmungshafen "Pola" { beispielLage with bestimmungshaefen := ["Pola", "Triest"], nachDemUnfallErreicht := ["Triest", "Pola"] } = .offen ∧
+    ersterBestimmungshafen { beispielLage with bestimmungshaefen := ["Triest", "Pola"], nachDemUnfallErreicht := ["Pola", "Triest"] } = some "Pola" := by decide
 
 /-! ## § 523: Inhalt der Verklarung -/
 
@@ -207,23 +235,48 @@ structure Inhalt where
   mittelAngegeben : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 523: Die Verklarung muss einen Bericht über die erheblichen Begebenheiten der Reise, namentlich eine vollständige und deutliche Erzählung der erlittenen Unfälle unter Angabe der zur Abwendung oder Verringerung der Nachteile angewendeten Mittel, enthalten: Jedes Merkmal ist eine Wertung; der Inhalt entspricht (`ja`), wenn alle `ja` sind, genügt nicht (`nein`), sobald eines feststehend fehlt, sonst `offen`.
-    @key p523/t1 -/
-def inhaltEntspricht (i : Inhalt) : Wertung :=
-  Wertung.und (Wertung.und i.berichtUeberErheblicheBegebenheiten i.erzaehlungVollstaendig) (Wertung.und i.erzaehlungDeutlich i.mittelAngegeben)
+/-- Zwei Lesarten stimmen überein: Ergebnis; sonst `offen` (die Lesart entscheidet das Modell nicht). -/
+def lesartenGleich (a b : Wertung) : Wertung := if a = b then a else .offen
 
-/-- **Befund (§ 523):** Der Inhalt entspricht feststehend genau dann, wenn alle vier Merkmale `ja` sind; er entspricht feststehend nicht, sobald ein Merkmal `nein` ist (auch wenn andere offen sind). -/
+/-- § 523: Die Verklarung muss einen Bericht über die erheblichen Begebenheiten der Reise, namentlich eine vollständige und deutliche Erzählung der erlittenen Unfälle unter Angabe der zur Abwendung oder Verringerung der Nachteile angewendeten Mittel, enthalten. ‚Namentlich‘ lässt zwei Lesarten: (1) Die Erzählung (vollständig, deutlich, mit Mitteln) gehört zum Pflichtinhalt: Der Inhalt entspricht (`ja`), wenn alle vier Merkmale `ja` sind, nicht (`nein`), sobald eines feststehend fehlt. (2) Sie ist nur ein Beispiel des Berichts: Es kommt allein auf den Bericht über die erheblichen Begebenheiten an. Welche Lesart gilt, ist eine Eingabe (Voreinstellung offen): Bei `offen` gilt das Ergebnis nur, wenn beide Lesarten dasselbe ergeben, sonst `offen`.
+    @key p523/t1 -/
+def inhaltEntspricht (i : Inhalt) (erzaehlungPflichtmerkmal : Wertung := .offen) : Wertung :=
+  let streng := Wertung.und (Wertung.und i.berichtUeberErheblicheBegebenheiten i.erzaehlungVollstaendig) (Wertung.und i.erzaehlungDeutlich i.mittelAngegeben)
+  let beispiel := i.berichtUeberErheblicheBegebenheiten
+  match erzaehlungPflichtmerkmal with
+  | .ja => streng
+  | .nein => beispiel
+  | .offen => lesartenGleich streng beispiel
+
+/-- **Befund (§ 523, Lesart ‚Pflichtmerkmal‘):** Gehört die Erzählung zum Pflichtinhalt, entspricht der Inhalt feststehend genau dann, wenn alle vier Merkmale `ja` sind; er entspricht feststehend nicht, sobald ein Merkmal `nein` ist (auch wenn andere offen sind). -/
 theorem inhalt_gdw (i : Inhalt) :
-    (inhaltEntspricht i = .ja ↔ i.berichtUeberErheblicheBegebenheiten = .ja ∧ i.erzaehlungVollstaendig = .ja ∧ i.erzaehlungDeutlich = .ja ∧ i.mittelAngegeben = .ja) ∧
-    (inhaltEntspricht i = .nein ↔ i.berichtUeberErheblicheBegebenheiten = .nein ∨ i.erzaehlungVollstaendig = .nein ∨ i.erzaehlungDeutlich = .nein ∨ i.mittelAngegeben = .nein) := by
+    (inhaltEntspricht i .ja = .ja ↔ i.berichtUeberErheblicheBegebenheiten = .ja ∧ i.erzaehlungVollstaendig = .ja ∧ i.erzaehlungDeutlich = .ja ∧ i.mittelAngegeben = .ja) ∧
+    (inhaltEntspricht i .ja = .nein ↔ i.berichtUeberErheblicheBegebenheiten = .nein ∨ i.erzaehlungVollstaendig = .nein ∨ i.erzaehlungDeutlich = .nein ∨ i.mittelAngegeben = .nein) := by
   obtain ⟨a, b, c, d⟩ := i
   cases a <;> cases b <;> cases c <;> cases d <;> simp [inhaltEntspricht, Wertung.und]
 
+/-- **Befund (§ 523, alle Lesarten):** Fehlt der Bericht über die erheblichen Begebenheiten feststehend, entspricht der Inhalt in jeder Lesart nicht (`nein`); ist der Bericht feststehend da, ist der Inhalt nur bei der Lesart ‚nur Beispiel‘ allein davon abhängig. -/
+theorem inhalt_bericht_alle_lesarten (i : Inhalt) (w : Wertung) :
+    (i.berichtUeberErheblicheBegebenheiten = .nein → inhaltEntspricht i w = .nein) ∧
+    (inhaltEntspricht i .nein = i.berichtUeberErheblicheBegebenheiten) := by
+  obtain ⟨a, b, c, d⟩ := i
+  refine ⟨?_, ?_⟩
+  · intro h; cases w <;> cases b <;> cases c <;> cases d <;> simp_all [inhaltEntspricht, Wertung.und, lesartenGleich]
+  · rfl
+
 theorem inhalt_beispiele :
-    inhaltEntspricht ⟨.ja, .ja, .ja, .ja⟩ = .ja ∧ inhaltEntspricht ⟨.ja, .nein, .ja, .ja⟩ = .nein ∧
-    inhaltEntspricht ⟨.ja, .ja, .offen, .ja⟩ = .offen ∧ inhaltEntspricht ⟨.offen, .ja, .ja, .nein⟩ = .nein ∧
-    inhaltEntspricht ⟨.nein, .ja, .ja, .ja⟩ = .nein ∧ inhaltEntspricht ⟨.ja, .ja, .ja, .nein⟩ = .nein ∧
-    inhaltEntspricht ⟨.ja, .ja, .nein, .ja⟩ = .nein ∧ inhaltEntspricht {} = .offen := by decide
+    inhaltEntspricht ⟨.ja, .ja, .ja, .ja⟩ .ja = .ja ∧ inhaltEntspricht ⟨.ja, .nein, .ja, .ja⟩ .ja = .nein ∧
+    inhaltEntspricht ⟨.ja, .ja, .offen, .ja⟩ .ja = .offen ∧ inhaltEntspricht ⟨.offen, .ja, .ja, .nein⟩ .ja = .nein ∧
+    inhaltEntspricht ⟨.nein, .ja, .ja, .ja⟩ .ja = .nein ∧ inhaltEntspricht ⟨.ja, .ja, .ja, .nein⟩ .ja = .nein ∧
+    inhaltEntspricht ⟨.ja, .ja, .nein, .ja⟩ .ja = .nein ∧ inhaltEntspricht {} .ja = .offen ∧ inhaltEntspricht {} = .offen := by decide
+
+/-- **Befund (§ 523, Lesart ‚namentlich‘):** An einem Beispiel gezeigt: Der Bericht über die erheblichen Begebenheiten ist `ja`, die Erzählung der Unfälle aber feststehend unvollständig. Bei ‚Pflichtmerkmal‘ ist der Inhalt `nein`, bei ‚nur Beispiel‘ `ja`, und solange die Lesart offen ist, `offen`. Ist der Bericht selbst feststehend nicht da, ist der Inhalt in allen drei Fällen `nein`. -/
+theorem inhalt_lesarten_beispiele :
+    inhaltEntspricht ⟨.ja, .nein, .ja, .ja⟩ .ja = .nein ∧ inhaltEntspricht ⟨.ja, .nein, .ja, .ja⟩ .nein = .ja ∧
+    inhaltEntspricht ⟨.ja, .nein, .ja, .ja⟩ .offen = .offen ∧ inhaltEntspricht ⟨.ja, .nein, .ja, .ja⟩ = .offen ∧
+    inhaltEntspricht ⟨.ja, .ja, .ja, .nein⟩ .nein = .ja ∧ inhaltEntspricht ⟨.ja, .ja, .ja, .nein⟩ = .offen ∧
+    inhaltEntspricht ⟨.nein, .ja, .ja, .ja⟩ .ja = .nein ∧ inhaltEntspricht ⟨.nein, .ja, .ja, .ja⟩ .nein = .nein ∧
+    inhaltEntspricht ⟨.nein, .ja, .ja, .ja⟩ .offen = .nein ∧ inhaltEntspricht ⟨.ja, .ja, .ja, .ja⟩ .offen = .ja := by decide
 
 /-! ## § 524: Anmeldung, Aufnahme, Beiwohnen, Tagebuch -/
 
@@ -388,7 +441,7 @@ theorem anmeldung_beispiele :
 
 /-- Voreinstellungen (offen) als Gegenprobe zur Mutationsprüfung. -/
 theorem voreinstellungen_offen :
-    zuziehungGenuegt false = .offen ∧ ortGeboten "Genua" beispielLage = .offen ∧ inhaltEntspricht {} = .offen ∧
+    zuziehungGenuegt false = .offen ∧ ortGeboten "Genua" beispielLage = .offen ∧ inhaltEntspricht {} .ja = .offen ∧ inhaltEntspricht {} = .offen ∧
     anmeldungEntspricht true .vorgelegt true = .offen ∧ darfVernehmen true = .offen ∧ darfFragenVorlegen true = .offen ∧
     ortErsterGeeigneterOrt { beispielLage with reiseEndetOhneBestimmungshafen := true } = .offen ∧
     ortGeboten "Genua" { beispielLage with reiseEndetOhneBestimmungshafen := true } = .offen := by decide

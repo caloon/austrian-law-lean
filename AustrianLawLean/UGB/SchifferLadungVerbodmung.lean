@@ -49,7 +49,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 535 Abs 1 sagt ‚nach Möglichkeit‘: Die Pflicht besteht, soweit sie möglich ist; was möglich ist, sagt der Text nicht (Wertung). Der Text sagt auch nicht, ob die Pflicht vor oder nach Abs 2 gilt.
 * § 535 Abs 2 ordnet die Vorgehensweise: ‚wenn tunlich ihre Anweisungen einzuholen und, soweit es den Verhältnissen entspricht, zu befolgen, sonst aber nach eigenem Ermessen zu verfahren‘. Ob sich ‚sonst‘ nur auf den Fall bezieht, dass das Einholen nicht tunlich ist, oder auch auf den Fall, dass eine eingeholte Anweisung den Verhältnissen nicht entspricht, sagt der Wortlaut nicht ausdrücklich. Das Modell liest ‚sonst‘ als Gegenstück zu beiden Bedingungen (Lesart); der Satz ‚Vorgehen: beide Lesarten‘ zeigt an Beispielen, wo die Lesart das Ergebnis bestimmt. Wo die Voraussetzungen nicht feststehen, ist das Ergebnis offen. Ob ‚soweit‘ eine teilweise Befolgung bedeutet, sagt der Text nicht und ist nicht modelliert. ‚Tunlichst‘ und ‚schleunigst‘ nennen keine Zahl und keine Frist.
 * § 535 Abs 3 nennt Befugnisse ‚namentlich auch‘ in ‚solchen Fällen‘ (den Fällen des Abs 2). Die Befugnis zum Verkauf und zur Verbodmung steht unter der Bedingung ‚äußerstenfalls, wenn ein erheblicher Verlust … anders nicht abzuwenden ist‘: Ist das feststehend nicht der Fall, fehlt die Befugnis (nein); sonst offen. Ob ‚namentlich‘ weitere, ungenannte Befugnisse einschließt, sagt der Text nicht; für andere Maßnahmen ist das Ergebnis offen.
-* § 536 Abs 1 sagt ‚je nachdem es den Verhältnissen und den möglichst zu berücksichtigenden Anweisungen entspricht‘; das Modell liest das als notwendige Bedingung der jeweiligen Wahl (entspricht sie feststehend nicht, ist der Schiffer zu ihr nicht befugt). ‚Möglichst zu berücksichtigenden Anweisungen‘ nennt kein Gewicht der Anweisungen gegenüber den Verhältnissen. § 536 Abs 2 verweist auf § 632; dessen Inhalt ist nicht gelesen und hier nicht modelliert.
+* § 536 Abs 1 sagt ‚je nachdem es den Verhältnissen und den möglichst zu berücksichtigenden Anweisungen entspricht‘; das Modell liest das als notwendige Bedingung der jeweiligen Wahl (entspricht sie feststehend nicht, ist der Schiffer zu ihr nicht befugt). ‚Möglichst zu berücksichtigenden Anweisungen‘ nennt kein Gewicht der Anweisungen gegenüber den Verhältnissen. § 536 Abs 2 verweist auf § 632; dessen Inhalt ist nicht gelesen und hier nicht modelliert: Das Modell zeigt nur, wann der Verweis greift (`verweisAuf632Greift`), nicht, wie nach § 632 zu verfahren ist.
 * § 537 sagt, der Schiffer sei auf den persönlichen Kredit der Ladungsbeteiligten ‚nur auf Grund einer … Vollmacht befugt‘; dasselbe gilt nach dem Wortlaut außerhalb des § 535 nicht ausdrücklich (offen).
 * § 538 sagt ‚nur befugt, soweit es zum Zwecke der Fortsetzung der Reise notwendig ist‘: Die Befugnis reicht höchstens so weit, wie es notwendig ist; das Modell vergleicht Beträge in Cent als Obergrenze. Der Wortlaut sagt nicht, nach welchem Maß der Umfang gemessen wird (Wert, Menge, Zahl der Ladungsteile): Die Zahl in Cent ist eine Eingabe.
 * § 539 spricht von dem geringsten Nachteil ‚für die Beteiligten‘, § 540 Abs 1 und Abs 3 vom Schaden ‚für den Reeder‘, § 534 Abs 4 von dem Nachteil ‚für den Reeder‘. Wer die ‚Beteiligten‘ sind und wie die Nachteile mehrerer Beteiligter zusammenzurechnen sind, sagt der Text nicht: Das Modell vergleicht eine Zahl je Maßregel (Eingabe).
@@ -72,7 +72,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 ## Nicht modelliert
 
-* Der Inhalt des § 632 (Auflösung des Frachtvertrags), des § 658 (Wert und Ersatz) und des § 680 Abs 2 (Verbodmung), die Rechtsfolgen der Verbodmung, die Begriffe der großen Haverei und der Ladungsbeteiligten im Einzelnen und die Haftung des Schiffers bei Überschreiten seiner Befugnisse (siehe das Modul zur Sorgfalt und Haftung des Schiffers, Paket 10).
+* Der Inhalt des § 632 (Auflösung des Frachtvertrags; § 536 Abs 2 ist nur als Verweis erfasst), des § 658 (Wert und Ersatz) und des § 680 Abs 2 (Verbodmung), die Rechtsfolgen der Verbodmung, die Begriffe der großen Haverei und der Ladungsbeteiligten im Einzelnen und die Haftung des Schiffers bei Überschreiten seiner Befugnisse (siehe das Modul zur Sorgfalt und Haftung des Schiffers, Paket 10).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -244,16 +244,16 @@ theorem weg_gdw (w : Weg) (z : Bool) (e : Wertung) :
     (wegBefugt w z e = .ja ↔ w ≠ .andere ∧ z = true ∧ e = .ja) ∧ (wegBefugt w z e = .nein ↔ w ≠ .andere ∧ z = true ∧ e = .nein) := by
   cases w <;> cases z <;> cases e <;> simp [wegBefugt]
 
-/-- § 536 Abs 2: Im Falle der Auflösung des Frachtvertrags hat der Schiffer nach den Vorschriften des § 632 zu verfahren (`ja`: § 632 ist anzuwenden; sein Inhalt ist hier nicht modelliert); sonst sagt Abs 2 nichts (`offen`).
+/-- § 536 Abs 2 (reine Verweisnorm): Im Falle der Auflösung des Frachtvertrags hat der Schiffer nach den Vorschriften des § 632 zu verfahren. Das Ergebnis sagt nur, **ob der Verweis greift** (`ja`: der Frachtvertrag ist aufgelöst, § 632 ist anzuwenden); es sagt nichts über das Verfahren selbst. Die Voraussetzungen und Rechtsfolgen des § 632 sind nicht gelesen und hier nicht modelliert (Folgepaket); ohne Auflösung sagt Abs 2 nichts (`offen`).
     @key p536/abs2 -/
-def verfahrenNach632 (frachtvertragAufgeloest : Bool) : Wertung := if frachtvertragAufgeloest then .ja else .offen
+def verweisAuf632Greift (frachtvertragAufgeloest : Bool) : Wertung := if frachtvertragAufgeloest then .ja else .offen
 
 theorem weg_beispiele :
     wegBefugt .andereRichtungFortsetzen true .ja = .ja ∧ wegBefugt .aufZeitEinstellen true .ja = .ja ∧
     wegBefugt .zumAbgangshafenZurueckkehren true .ja = .ja ∧ wegBefugt .aufZeitEinstellen true .nein = .nein ∧
     wegBefugt .aufZeitEinstellen true .offen = .offen ∧ wegBefugt .aufZeitEinstellen false .ja = .offen ∧
     wegBefugt .andere true .ja = .offen ∧ wegBefugt .aufZeitEinstellen true = .offen ∧
-    verfahrenNach632 true = .ja ∧ verfahrenNach632 false = .offen := by decide
+    verweisAuf632Greift true = .ja ∧ verweisAuf632Greift false = .offen := by decide
 
 /-! ## §§ 537 und 538: Kredit der Ladungsbeteiligten, Befugnis außerhalb des § 535 -/
 
@@ -291,18 +291,18 @@ theorem ausserhalb_beispiele :
 
 /-! ## §§ 539 und 540: Maßregel, Voraussetzungen, Verbodmung vor Verkauf -/
 
-/-- § 539: Gründet sich das Bedürfnis auf eine große Haverei und kann der Schiffer ihm durch verschiedene Maßregeln abhelfen, so hat er die Maßregel zu ergreifen, die für die Beteiligten mit dem geringsten Nachteil verbunden ist: Bei großer Haverei ist die Maßregel geboten (`ja`), wenn jede andere einen höheren Nachteil hat; nicht geboten (`nein`), wenn eine andere einen geringeren hat; bei Gleichstand `offen`; ohne große Haverei sagt § 539 nichts (`offen`).
+/-- § 539: Gründet sich das Bedürfnis auf eine große Haverei und kann der Schiffer ihm durch verschiedene Maßregeln abhelfen, so hat er die Maßregel zu ergreifen, die für die Beteiligten mit dem geringsten Nachteil verbunden ist: Bei großer Haverei ist die Maßregel geboten (`ja`), wenn jede andere einen höheren Nachteil hat; nicht geboten (`nein`), wenn eine andere einen geringeren hat; bei Gleichstand `offen`; ohne große Haverei sagt § 539 nichts (`offen`). § 539 setzt voraus, dass dem Bedürfnis durch verschiedene Maßregeln abgeholfen werden kann: ohne andere Maßregel (`andere = []`) gibt es nichts zu vergleichen, das Ergebnis ist `offen` (nicht `ja` für die einzige).
     @key p539/t1 -/
 def massregelBeiGrosserHaverei (grosseHaverei : Bool) (nachteilCent : Nat) (andere : List Nat) : Wertung :=
   if grosseHaverei then massregelMitGeringstemNachteil nachteilCent andere else .offen
 
-/-- **Befund (§ 539):** Bei großer Haverei ist die Maßregel geboten genau dann, wenn jede andere einen höheren Nachteil hat. -/
+/-- **Befund (§ 539):** Bei großer Haverei ist die Maßregel geboten genau dann, wenn es eine andere Maßregel gibt und jede andere einen höheren Nachteil hat; ohne andere Maßregel ist das Ergebnis offen. -/
 theorem haverei_massregel_gdw (g : Bool) (n : Nat) (andere : List Nat) :
-    (massregelBeiGrosserHaverei g n andere = .ja ↔ g = true ∧ ∀ a ∈ andere, n < a) := by
+    (massregelBeiGrosserHaverei g n andere = .ja ↔ g = true ∧ andere ≠ [] ∧ ∀ a ∈ andere, n < a) := by
   cases g
   · simp [massregelBeiGrosserHaverei]
   · simp only [massregelBeiGrosserHaverei, ite_true]
-    exact (SchifferPflichtenReeder.massregel_gdw n andere).1.trans (by simp)
+    exact (SchifferPflichtenReeder.massregel_gdw n andere).1.trans ⟨fun h => ⟨trivial, h⟩, fun h => h.2⟩
 
 /-- § 540 Abs 1: Liegt der Fall einer großen Haverei nicht vor, so ist der Schiffer zur Verbodmung der Ladung oder zur Verfügung über Ladungsteile durch Verkauf oder Verwendung nur befugt, wenn er dem Bedürfnis auf anderem Wege nicht abhelfen kann oder die Wahl eines anderen Mittels einen unverhältnismäßigen Schaden für den Reeder zur Folge haben würde: Fehlen beide Voraussetzungen feststehend, ist er nicht befugt (`nein`); sonst `offen`; bei großer Haverei sagt Abs 1 nichts (`offen`).
     @key p540/abs1 -/
@@ -338,6 +338,7 @@ theorem vorrang_gdw (f : Bool) (w : Wertung) :
 theorem verbodmung_beispiele :
     massregelBeiGrosserHaverei true 100 [101] = .ja ∧ massregelBeiGrosserHaverei true 100 [100] = .offen ∧
     massregelBeiGrosserHaverei true 100 [99] = .nein ∧ massregelBeiGrosserHaverei false 100 [101] = .offen ∧
+    massregelBeiGrosserHaverei true 100 [] = .offen ∧ massregelBeiGrosserHaverei false 100 [] = .offen ∧
     verbodmungOderVerfuegungBefugt false .ja .nein = .nein ∧ verbodmungOderVerfuegungBefugt false .nein .nein = .offen ∧
     verbodmungOderVerfuegungBefugt false .ja .ja = .offen ∧ verbodmungOderVerfuegungBefugt false .offen .nein = .offen ∧
     verbodmungOderVerfuegungBefugt true .ja .nein = .offen ∧ verbodmungOderVerfuegungBefugt false = .offen ∧

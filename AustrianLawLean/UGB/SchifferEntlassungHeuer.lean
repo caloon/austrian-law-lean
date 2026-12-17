@@ -54,21 +54,21 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 545 Satz 1 spricht von der Enthebung ‚aus dieser Funktion‘, die §§ 546 bis 549 von der ‚Entlassung‘. Ob die Enthebung die Beendigung des Arbeitsverhältnisses ist oder nur die Entziehung der Funktion, sagt der Text nicht; § 545 Satz 2 sagt, die Rechte aus dem Arbeitsvertrag würden ‚hiedurch nicht berührt‘, während §§ 546 bis 548 bei der Entlassung die Heuer auf das Verdiente beschränken. Das Modell stellt beide Aussagen nebeneinander und verbindet sie nicht (die Enthebung selbst ist keine Entlassung im Sinn der §§ 546 bis 548).
 * § 546 knüpft an ‚untüchtig befunden‘ und ‚seiner Pflicht nicht genügt‘; wer befindet und welcher Pflicht, sagt der Text nicht (Wertung). § 547 Abs 1 nennt Krieg, Embargo, Blockade, Ein- oder Ausfuhrverbot und ‚einen anderen Schiff oder Ladung betreffenden Zufall‘: Das Modell fasst die Gründe als Wertung zusammen.
 * § 547 Abs 2 Satz 1 sagt ‚nach seiner Wahl entweder … oder‘: die beiden Ansprüche stehen nebeneinander, nicht zusammen (die Wahl beider ist ‚nein‘). § 547 Abs 2 Satz 2 sagt ‚Tagesbetrag seiner Heuer‘; ob der Tagesbetrag ein Dreißigstel der Monatsheuer ist (§ 549 Satz 3), sagt § 547 nicht ausdrücklich: Das Modell nimmt den Tagesbetrag als Eingabe; die Dreißigstel-Rechnung ist in § 549 Satz 3 geregelt und wird nur dort verwendet. ‚Darüber hinaus‘ lässt offen, ob die Entschädigung neben der Vergütung nach Satz 1 oder anstelle von ihr zusteht; das Modell rechnet nur die Entschädigung.
-* § 548 spricht von ‚der Heuer für einen Monat und für die nach § 73 der Seemannsordnung zu berechnende voraussichtliche Dauer seiner Reise nach dem Rückbeförderungshafen‘. Ob die Dauer in Tagen oder Monaten gerechnet wird und ob ‚die Heuer für einen Monat und für die … Dauer‘ zwei Beträge nennt (Monat und Dauer) oder einen (die Dauer, mindestens ein Monat), sagt der Text nicht; § 73 der Seemannsordnung ist nicht gelesen. Das Modell liest zwei Beträge (ein Monat und die Dauer in Tagen) und rechnet die Tage nach § 549 Satz 3 mit dreißig Tagen je Monat; die Dauer ist eine Eingabe.
+* § 548 spricht von ‚der Heuer für einen Monat und für die nach § 73 der Seemannsordnung zu berechnende voraussichtliche Dauer seiner Reise nach dem Rückbeförderungshafen‘. Ob die Dauer in Tagen oder Monaten gerechnet wird und ob ‚die Heuer für einen Monat und für die … Dauer‘ zwei Beträge nennt (Monat und Dauer) oder einen (die Dauer, mindestens ein Monat), sagt der Text nicht; § 73 der Seemannsordnung ist nicht gelesen. Das Modell entscheidet das nicht, sondern gibt beide Lesarten als Spanne an (`Spanne548`: unten ‚die Dauer, mindestens ein Monat‘, oben ‚ein Monat und die Dauer‘, die Tage nach § 549 Satz 3 mit dreißig Tagen je Monat); die Dauer ist eine Eingabe. Satz `entschaedigung_548_beispiele` zeigt den Unterschied an einem Beispiel.
 * § 549 Satz 1 nennt ‚das Verhältnis der geleisteten Dienste sowie des etwa zurückgelegten Teiles der Reise‘ ohne Formel; wie die beiden Verhältnisse zusammenwirken, sagt der Text nicht: Das Modell nimmt das maßgebende Verhältnis als Eingabe (ein Teil des Ganzen, höchstens 1). Satz 2 setzt die ‚durchschnittliche Dauer der Reise‘ in Ansatz, ohne zu sagen, wie ein Bruchteil eines Monats gerechnet wird: Das Modell rechnet die Dauer in ganzen Monaten (Eingabe) und die Monatsheuer als Bruch. Satz 3 gilt dem Wortlaut nach ‚bei Berechnung der Heuer für einzelne Tage‘; ob er auch außerhalb der Fälle der §§ 546 bis 548 gilt, sagt der Text nicht.
 * § 550 sagt ‚auf freie Rückbeförderung … und auf Fortbezug der Heuer während der Reise oder nach seiner Wahl auf eine entsprechende Vergütung‘: Ob die Vergütung nur an die Stelle des Fortbezugs der Heuer oder auch an die der Rückbeförderung tritt, sagt der Wortlaut nicht. Das Modell sagt ‚nein‘ nur zur gleichzeitigen Wahl von Fortbezug und Vergütung und lässt die gleichzeitige Wahl von Rückbeförderung und Vergütung offen.
-* § 551 Abs 2 Satz 1 sagt ‚seit der ersten Abreise zwei oder drei Jahre verflossen‘ und knüpft die Dauer an den Hafen ‚zur Zeit der Kündigung‘. Das Modell rechnet die Zeit vom Tag der ersten Abreise nach Jahrestagen (der letzte Tag ist der Tag der gleichen Zahl; fehlt er, der letzte Tag des Monats) und nimmt an, dass der Anspruch am Tag nach dem Ablauf besteht. Ob ein Ende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag verschoben wird, ordnet das UGB nicht an; die Verschiebung nach dem Übereinkommen über die Berechnung von Fristen dient für Fristen, innerhalb derer eine Handlung vorzunehmen ist, ob sie auch für den Beginn eines Rechts gilt, ist offen. Das Modell gibt `ja` erst nach dem spätesten, `nein` bis zum rechnerischen Ende und dazwischen `offen`. ‚Europäischer Hafen‘ regelt das Modul zu § 483 (Paket 10): Das Modell übernimmt dessen Wertung.
-* § 551 Abs 2 Satz 2 sagt ‚die zu seiner Ersetzung erforderliche Zeit‘ und ‚jedenfalls die laufende Reise‘; die erforderliche Zeit nennt keine Zahl (Wertung). § 551 Abs 3 sagt ‚sofort nach der Kündigung‘: keine Frist (Wertung).
+* § 551 Abs 2 Satz 1 sagt ‚seit der ersten Abreise zwei oder drei Jahre verflossen‘ und knüpft die Dauer an den Hafen ‚zur Zeit der Kündigung‘. Das Modell rechnet die Zeit vom Tag der ersten Abreise nach Jahrestagen (der letzte Tag ist der Tag der gleichen Zahl; fehlt er, der letzte Tag des Monats) und nimmt an, dass der Anspruch am Tag nach dem Ablauf besteht. Ob ein Ende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag verschoben wird, ordnet das UGB nicht an; die Verschiebung nach dem Übereinkommen über die Berechnung von Fristen dient für Fristen, innerhalb derer eine Handlung vorzunehmen ist, ob sie auch für den Beginn eines Rechts gilt, ist offen. Für die Frage, ob die Zeit verflossen ist (`zweiOderDreiJahreVerflossen`), gibt das Modell `ja` erst nach dem spätesten, `nein` bis zum rechnerischen Ende und dazwischen `offen`. Das Recht nach Satz 1 (`entlassungFordernKann`) besteht feststehend, wenn die Zeit feststehend verflossen ist; davor sagt Satz 1 nichts (nicht geregelt, nie ‚nein‘): ‚wenn … verflossen sind‘ nennt eine hinreichende, nicht die einzige Bedingung, und ob der Schiffer vorher (etwa nach Abs 1 oder vereinbart) entlassen werden kann, sagt Satz 1 nicht. Satz 1 gilt für den nach Abs 1 auf unbestimmte Zeit angestellten Schiffer, der eine Reise angetreten hat (Pflichteingaben); fehlt eine der beiden Voraussetzungen, sagt Satz 1 nichts (nicht geregelt). ‚Europäischer Hafen‘ regelt das Modul zu § 483 (Paket 10): Das Modell übernimmt dessen Wertung.
+* § 551 Abs 2 Satz 2 sagt ‚die zu seiner Ersetzung erforderliche Zeit‘ und ‚jedenfalls die laufende Reise‘; die erforderliche Zeit nennt keine Zahl (Wertung). Satz 2 gilt nur ‚in einem solchen Falle‘, also wenn der Schiffer seine Entlassung nach Satz 1 fordert (Pflichteingabe ‚Entlassung nach Satz 1 gefordert‘; sonst nicht geregelt). Nach Ablauf der erforderlichen Zeit sagt der Text nichts mehr (nicht geregelt, nicht ‚nein‘): ‚inzwischen‘ begrenzt die Pflicht, ordnet aber keine Freiheit an, wie das ‚bis‘ in Abs 1. § 551 Abs 3 sagt ‚sofort nach der Kündigung‘: keine Frist (Wertung).
 * § 552 Satz 1 sagt ‚auf sein Verlangen‘ und ‚unfreiwilligen Entlassung‘ ohne Frist; Satz 2 lässt das Recht erlöschen, wenn er die Erklärung ‚ohne Grund verzögert‘: keine Zahl von Tagen; ob die Verzögerung ohne Grund ist, ist eine Wertung. Wer die Sachverständigen bestimmt und wie der Schätzwert ermittelt wird, sagt der Text nicht (nicht modelliert).
 
 ## Befunde
 
 * **Enthebung (`enthebbar_gdw`, `gegenteil_unerheblich`):** Der Schiffer kann jederzeit enthoben werden, auch wenn das Gegenteil vereinbart ist.
 * **Heuer bei Entlassung (`verdiente_heuer_gdw`, `verdiente_heuer_beispiele`):** Bei Untüchtigkeit oder Pflichtverletzung und bei Zufall erhält er nur die verdiente Heuer (bei unbestimmter Anstellung beim Zufall erst nach Übernahme einer Reise); aus anderen Gründen bei unbestimmter Anstellung nach Übernahme einer Reise gerade nicht nur diese, sondern eine Entschädigung dazu.
-* **Entschädigung (`schiffbruch_gedeckelt`, `schiffbruch_grenzen`, `entschaedigung_548_beispiele`):** Die Entschädigung nach Schiffbruch beträgt Tagesbetrag mal Tage, höchstens zwei Monatsheuern (beidseitig); die Entschädigung nach § 548 ist eine Monatsheuer plus die Heuer für die Dauer.
+* **Entschädigung (`schiffbruch_gedeckelt`, `schiffbruch_grenzen`, `entschaedigung_548_beispiele`):** Die Entschädigung nach Schiffbruch beträgt Tagesbetrag mal Tage, höchstens zwei Monatsheuern (beidseitig); die Entschädigung nach § 548 liegt zwischen der Heuer für die Dauer (mindestens ein Monat) und einer Monatsheuer plus der Heuer für die Dauer (die Lesart entscheidet das Modell nicht).
 * **Berechnung der Heuer (`bausch_beispiele`, `tagesheuer_dreissig`):** Bei Bausch und Bogen nach dem Verhältnis; für Tage ein Dreißigstel der Monatsheuer.
 * **Rückbeförderung (`wahl_gdw`, `rueckbefoerderung_beispiele`, `anspruch_550_gdw`):** Rückbeförderung oder Vergütung nach Wahl, nicht beides; bei Rückreise ohne Heimatshafen Anspruch auf Rückbeförderung und Fortbezug oder Vergütung.
-* **Kündigung (`entlassung_fordern_beispiele`, `bleibt_im_dienst_gdw`):** Nach zwei Jahren bei europäischem, drei Jahren bei außereuropäischem Hafen; bei offenem Hafen `offen`, solange die Ergebnisse auseinandergehen; Fristende an Wochenende und Feiertag beidseitig.
+* **Kündigung (`entlassung_fordern_beispiele`, `entlassung_fordern_voraussetzungen`, `entlassung_fordern_nie_nein`, `bleibt_im_dienst_gdw`):** Nach zwei Jahren bei europäischem, drei Jahren bei außereuropäischem Hafen; bei offenem Hafen `offen`, solange die Ergebnisse auseinandergehen; Fristende an Wochenende und Feiertag beidseitig. Das Recht nach Satz 1 besteht feststehend oder ist nicht geregelt, nie ‚nein‘ (`entlassung_fordern_nie_nein`), und braucht Anstellung auf unbestimmte Zeit und Reiseantritt; die Pflicht nach Satz 2 gilt nur bei Entlassung nach Satz 1 und endet nach der erforderlichen Zeit nicht mit ‚nein‘, sondern ist dann nicht geregelt.
 * **Schiffspart (`schiffspart_gdw`, `erloschen_gdw`):** Übernahme auf Verlangen bei unfreiwilliger Entlassung gegen den Schätzungswert; erloschen bei Verzögerung ohne Grund.
 
 **Annahmen:**
@@ -110,6 +110,12 @@ def plus (a b : Betrag) : Betrag := ⟨a.zaehlerCent * b.nenner + b.zaehlerCent 
 
 /-- Zwei Beträge sind gleich (Kreuzmultiplikation). -/
 def gleich (a b : Betrag) : Bool := a.zaehlerCent * b.nenner == b.zaehlerCent * a.nenner
+
+/-- Der erste Betrag ist höchstens so groß wie der zweite (Kreuzmultiplikation, Nenner nicht null). -/
+def hoechstens (a b : Betrag) : Bool := decide (a.zaehlerCent * b.nenner ≤ b.zaehlerCent * a.nenner)
+
+/-- Der größere von zwei Beträgen (bei gleichem Wert der zweite). -/
+def groesser (a b : Betrag) : Betrag := if hoechstens a b then b else a
 
 end Betrag
 
@@ -249,10 +255,19 @@ theorem tagesheuer_dreissig (m : Betrag) (hm : m.nenner ≠ 0) :
 /-- Die Heuer für `tage` Tage nach § 549 Satz 3. -/
 def heuerFuerTage (monatsheuer : Betrag) (tage : Nat) : Betrag := (tagesheuer monatsheuer).mal tage
 
-/-- § 548 (Betrag): Die Entschädigung ist die Heuer für einen Monat und die Heuer für die voraussichtliche Dauer der Reise nach dem Rückbeförderungshafen (Dauer in Tagen, Eingabe), die Tage nach § 549 Satz 3 mit dreißig Tagen je Monat.
+/-- Die Entschädigung nach § 548 als Spanne zweier Lesarten (Beträge als Bruch von Cent). -/
+structure Spanne548 where
+  /-- Lesart ‚die Heuer für die voraussichtliche Dauer, mindestens für einen Monat‘ (ein Betrag). -/
+  dauerMindestensMonat : Betrag
+  /-- Lesart ‚die Heuer für einen Monat und für die Dauer‘ (zwei Beträge). -/
+  monatPlusDauer : Betrag
+  deriving DecidableEq, Repr
+
+/-- § 548 (Betrag): Die Entschädigung ist die Heuer für einen Monat und für die voraussichtliche Dauer der Reise nach dem Rückbeförderungshafen (Dauer in Tagen, Eingabe), die Tage nach § 549 Satz 3 mit dreißig Tagen je Monat. Der Wortlaut lässt zwei Lesarten (zwei Beträge oder ein Betrag, mindestens ein Monat): Das Modell gibt beide an (`Spanne548`) und entscheidet nicht.
     @key p548/t1 -/
-def entschaedigungNach548 (monatsheuer : Betrag) (dauerDerRueckreiseTage : Nat) : Betrag :=
-  Betrag.plus monatsheuer (heuerFuerTage monatsheuer dauerDerRueckreiseTage)
+def entschaedigungNach548 (monatsheuer : Betrag) (dauerDerRueckreiseTage : Nat) : Spanne548 :=
+  let dauer := heuerFuerTage monatsheuer dauerDerRueckreiseTage
+  { dauerMindestensMonat := Betrag.groesser monatsheuer dauer, monatPlusDauer := Betrag.plus monatsheuer dauer }
 
 theorem bausch_beispiele :
     verdienteBauschHeuer 120000 1 4 = some ⟨120000, 4⟩ ∧ verdienteBauschHeuer 120000 1 1 = some ⟨120000, 1⟩ ∧ Betrag.gleich (Betrag.plus ⟨1, 2⟩ ⟨1, 3⟩) ⟨5, 6⟩ = true ∧ Betrag.gleich (Betrag.plus ⟨1, 2⟩ ⟨1, 3⟩) ⟨2, 5⟩ = false ∧ verdienteBauschHeuer 120000 4 4 = some ⟨480000, 4⟩ ∧
@@ -262,10 +277,22 @@ theorem bausch_beispiele :
     Betrag.gleich (heuerFuerTage ⟨30000, 1⟩ 15) ⟨15000, 1⟩ = true ∧ Betrag.gleich (heuerFuerTage ⟨30000, 1⟩ 1) ⟨1000, 1⟩ = true ∧
     Betrag.gleich (heuerFuerTage ⟨30000, 1⟩ 1) ⟨1001, 1⟩ = false := by decide
 
-/-- Beispiele zu § 548: Monatsheuer 3 000,00 Euro (300 000 Cent): Entschädigung für einen Monat und 20 Tage: 5 000,00 Euro (500 000 Cent); bei 0 Tagen ein Monat. -/
+/-- Beispiele zu § 548 (beide Lesarten): Monatsheuer 3 000,00 Euro (300 000 Cent), Dauer 20 Tage (Tagesheuer 100,00 Euro). ‚Ein Monat und die Dauer‘ gibt 5 000,00 Euro (300 000 plus 200 000 Cent); ‚die Dauer, mindestens ein Monat‘ gibt nur 3 000,00 Euro (die Dauer von 2 000,00 Euro liegt unter einem Monat). Bei 45 Tagen (4 500,00 Euro) liegt die zweite Lesart bei 4 500,00 Euro, die erste bei 7 500,00 Euro; bei 0 Tagen ist es in beiden ein Monat. Die Lesarten gehen also auseinander, sobald die Dauer größer als null ist. -/
 theorem entschaedigung_548_beispiele :
-    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 20) ⟨500000, 1⟩ = true ∧ Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 0) ⟨300000, 1⟩ = true ∧
-    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 1) ⟨310000, 1⟩ = true ∧ Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 20) ⟨499999, 1⟩ = false := by decide
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 20).monatPlusDauer ⟨500000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 20).dauerMindestensMonat ⟨300000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 45).monatPlusDauer ⟨750000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 45).dauerMindestensMonat ⟨450000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 0).monatPlusDauer ⟨300000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 0).dauerMindestensMonat ⟨300000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 1).monatPlusDauer ⟨310000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 20).monatPlusDauer ⟨499999, 1⟩ = false ∧
+    Betrag.gleich (entschaedigungNach548 ⟨300000, 1⟩ 20).dauerMindestensMonat ⟨499999, 1⟩ = false ∧
+    Betrag.gleich (entschaedigungNach548 ⟨100000, 3⟩ 45).dauerMindestensMonat ⟨50000, 1⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨100000, 3⟩ 45).monatPlusDauer ⟨250000, 3⟩ = true ∧
+    Betrag.gleich (entschaedigungNach548 ⟨100000, 3⟩ 20).dauerMindestensMonat ⟨100000, 3⟩ = true ∧
+    (entschaedigungNach548 ⟨300000, 1⟩ 30).dauerMindestensMonat = ⟨9000000, 30⟩ ∧
+    Betrag.groesser ⟨1, 2⟩ ⟨2, 4⟩ = ⟨2, 4⟩ ∧ Betrag.groesser ⟨2, 4⟩ ⟨1, 2⟩ = ⟨1, 2⟩ ∧ Betrag.groesser ⟨1, 2⟩ ⟨1, 3⟩ = ⟨1, 2⟩ ∧ Betrag.groesser ⟨1, 3⟩ ⟨1, 2⟩ = ⟨1, 2⟩ ∧ Betrag.hoechstens ⟨1, 3⟩ ⟨1, 2⟩ = true ∧ Betrag.hoechstens ⟨1, 2⟩ ⟨1, 3⟩ = false := by decide
 
 /-! ## § 547 Abs 2 und 3: Rückbeförderung, Vergütung, Schiffbruch -/
 
@@ -357,9 +384,9 @@ inductive Anspruch550 where
   | entsprechendeVerguetung
   deriving DecidableEq, Repr
 
-/-- § 550: Endet die Rückreise des Schiffes nicht in dem Heimatshafen und war der Schiffer für die Ausreise und die Rückreise oder auf unbestimmte Zeit angestellt, so hat er Anspruch auf freie Rückbeförderung nach dem Hafen, wo er geheuert worden ist, und auf Fortbezug der Heuer während der Reise oder nach seiner Wahl auf eine entsprechende Vergütung: Die drei Ansprüche bestehen unter diesen Voraussetzungen (`ja`, die Vergütung als Wahl); sonst sagt § 550 nichts (`offen`).
+/-- § 550: Endet die Rückreise des Schiffes nicht in dem Heimatshafen und war der Schiffer für die Ausreise und die Rückreise oder auf unbestimmte Zeit angestellt, so hat er Anspruch auf freie Rückbeförderung nach dem Hafen, wo er geheuert worden ist, und auf Fortbezug der Heuer während der Reise oder nach seiner Wahl auf eine entsprechende Vergütung: Die Ansprüche (freie Rückbeförderung, Fortbezug der Heuer, nach Wahl entsprechende Vergütung) haben nach dem Text alle dieselben Voraussetzungen, deshalb gibt die Funktion für sie ein gemeinsames Ergebnis (`ja` unter diesen Voraussetzungen); welche Ansprüche zugleich gewählt werden können, regelt `zugleichBeanspruchbar`. Sonst sagt § 550 nichts (`offen`).
     @key p550/t1 -/
-def anspruchNach550 (rueckreiseEndetNichtImHeimatshafen : Bool) (a : Anstellung550) (_anspruch : Anspruch550) : Wertung :=
+def anspruchNach550 (rueckreiseEndetNichtImHeimatshafen : Bool) (a : Anstellung550) : Wertung :=
   if rueckreiseEndetNichtImHeimatshafen then
     (match a with
       | .fuerAusreiseUndRueckreise | .aufUnbestimmteZeit => .ja
@@ -377,13 +404,13 @@ def zugleichBeanspruchbar (a b : Anspruch550) : Wertung :=
   | _, _ => .ja
 
 /-- **Befund (§ 550):** Die Ansprüche bestehen genau bei Rückreise ohne Heimatshafen und den beiden Anstellungsarten; sonst offen, nie ‚nein‘. -/
-theorem anspruch_550_gdw (r : Bool) (a : Anstellung550) (x : Anspruch550) :
-    (anspruchNach550 r a x = .ja ↔ r = true ∧ a ≠ .andere) ∧ anspruchNach550 r a x ≠ .nein := by
+theorem anspruch_550_gdw (r : Bool) (a : Anstellung550) :
+    (anspruchNach550 r a = .ja ↔ r = true ∧ a ≠ .andere) ∧ anspruchNach550 r a ≠ .nein := by
   cases r <;> cases a <;> simp [anspruchNach550]
 
 theorem anspruch_550_beispiele :
-    anspruchNach550 true .fuerAusreiseUndRueckreise .freieRueckbefoerderung = .ja ∧ anspruchNach550 true .aufUnbestimmteZeit .entsprechendeVerguetung = .ja ∧
-    anspruchNach550 true .andere .freieRueckbefoerderung = .offen ∧ anspruchNach550 false .aufUnbestimmteZeit .freieRueckbefoerderung = .offen ∧
+    anspruchNach550 true .fuerAusreiseUndRueckreise = .ja ∧ anspruchNach550 true .aufUnbestimmteZeit = .ja ∧
+    anspruchNach550 true .andere = .offen ∧ anspruchNach550 false .aufUnbestimmteZeit = .offen ∧
     zugleichBeanspruchbar .entsprechendeVerguetung .fortbezugDerHeuerWaehrendDerReise = .nein ∧
     zugleichBeanspruchbar .fortbezugDerHeuerWaehrendDerReise .entsprechendeVerguetung = .nein ∧
     zugleichBeanspruchbar .freieRueckbefoerderung .entsprechendeVerguetung = .offen ∧
@@ -403,9 +430,9 @@ theorem bleibt_im_dienst_gdw (u a z e : Bool) :
     (mussImDienstVerbleiben u a z e = .ja ↔ u = true ∧ a = true ∧ (z = false ∨ e = false)) ∧ mussImDienstVerbleiben u a z e ≠ .nein := by
   cases u <;> cases a <;> cases z <;> cases e <;> simp [mussImDienstVerbleiben]
 
-/-- § 551 Abs 2 Satz 1: Der auf unbestimmte Zeit angestellte Schiffer kann seine Entlassung fordern, wenn seit der ersten Abreise zwei oder drei Jahre verflossen sind, je nachdem sich das Schiff zur Zeit der Kündigung in einem europäischen oder außereuropäischen Hafen befindet: Mit der Dauer nach dem Hafen (zwei oder drei Jahre; bei offener Einordnung des Hafens müssen beide Lesarten übereinstimmen) rechnet das Modell vom Tag der ersten Abreise den Jahrestag; `nein` bis zum rechnerischen Ende, `ja` nach dem spätesten Ende (Art 5 EuFrÜb), dazwischen `offen`.
+/-- § 551 Abs 2 Satz 1 (Zeit): Sind seit der ersten Abreise zwei oder drei Jahre verflossen, je nachdem sich das Schiff zur Zeit der Kündigung in einem europäischen oder außereuropäischen Hafen befindet? Mit der Dauer nach dem Hafen (zwei oder drei Jahre; bei offener Einordnung des Hafens müssen beide Lesarten übereinstimmen) rechnet das Modell vom Tag der ersten Abreise den Jahrestag; `nein` bis zum rechnerischen Ende, `ja` nach dem spätesten Ende (Art 5 EuFrÜb), dazwischen `offen`. Das ist nur die Frage nach der Zeit, nicht das Recht auf Entlassung (`entlassungFordernKann`).
     @key p551/abs2/satz1 -/
-def entlassungFordernKann (ersteAbreise tagDerKuendigung : Datum) (europaeischerHafenZurZeitDerKuendigung : Wertung) (r : Regel := Regel.zivilrecht) : Wertung :=
+def zweiOderDreiJahreVerflossen (ersteAbreise tagDerKuendigung : Datum) (europaeischerHafenZurZeitDerKuendigung : Wertung) (r : Regel := Regel.zivilrecht) : Wertung :=
   let zwei := rechtNachAblauf (Datum.plusJahre ersteAbreise 2) tagDerKuendigung r
   let drei := rechtNachAblauf (Datum.plusJahre ersteAbreise 3) tagDerKuendigung r
   match europaeischerHafenZurZeitDerKuendigung with
@@ -413,27 +440,56 @@ def entlassungFordernKann (ersteAbreise tagDerKuendigung : Datum) (europaeischer
   | .nein => drei
   | .offen => lesartenGleich zwei drei
 
+/-- § 551 Abs 2 Satz 1: Der nach Abs 1 auf unbestimmte Zeit angestellte Schiffer, der eine Reise angetreten hat, kann seine Entlassung fordern, wenn seit der ersten Abreise zwei oder drei Jahre verflossen sind: Sind die Voraussetzungen (Anstellung auf unbestimmte Zeit, Reiseantritt) erfüllt und ist die Zeit feststehend verflossen (`zweiOderDreiJahreVerflossen`), besteht das Recht (`ja`); sonst sagt Satz 1 nichts (`offen`, nie `nein`): Der Wortlaut nennt mit ‚wenn … verflossen sind‘ eine hinreichende, nicht die einzige Bedingung; ob der Schiffer vorher entlassen werden kann, sagt Satz 1 nicht.
+    @key p551/abs2/satz1 -/
+def entlassungFordernKann (aufUnbestimmteZeitAngestellt reiseAngetreten : Bool) (ersteAbreise tagDerKuendigung : Datum)
+    (europaeischerHafenZurZeitDerKuendigung : Wertung) (r : Regel := Regel.zivilrecht) : Wertung :=
+  if aufUnbestimmteZeitAngestellt && reiseAngetreten then
+    nurJa (zweiOderDreiJahreVerflossen ersteAbreise tagDerKuendigung europaeischerHafenZurZeitDerKuendigung r)
+  else .offen
+
 /-- Die Dauer nach dem Hafen: ein Hafen am Mittelländischen, Schwarzen oder Asowschen Meer ist europäisch (§ 483), sonst nach der gewöhnlichen Einordnung (Wertung). Die Wertung für `entlassungFordernKann` kommt daraus. -/
 def hafenEuropaeisch (meer : Meer) (gewoehnlichEuropaeisch : Wertung := .offen) : Wertung := europaeischerHafen meer gewoehnlichEuropaeisch
 
-/-- Beispiele (Zwei- und Dreijahresfrist, beidseitig): Erste Abreise am Donnerstag, 13. 3. 2025; zwei Jahre enden am Samstag, 13. 3. 2027, nach Art 5 EuFrÜb am Montag, 15. 3. (Entlassung erst ab Dienstag, 16. 3., sicher); am Samstag selbst noch nicht, am Sonntag und Montag `offen`. Bei außereuropäischem Hafen (drei Jahre) endet die Zeit am Montag, 13. 3. 2028 (keine Verschiebung): bis dahin `nein`, ab 14. 3. `ja`. Bei offenem Hafen gehen die Lesarten (zwei oder drei Jahre) bis 13. 3. 2028 auseinander (`offen`); erst danach `ja`. Erste Abreise am Freitag, 26. 3. 2025: Das Ende nach zwei Jahren ist der Karfreitag, 26. 3. 2027 (Karfreitag offen): bis dahin `nein`, vom 27. bis 30. 3. `offen`, ab 31. 3. `ja`. Ein Datum vor der Zeit ist nie `ja`. -/
+/-- Beispiele zur Zeit (`zweiOderDreiJahreVerflossen`; Zwei- und Dreijahresfrist, beidseitig): Erste Abreise am Donnerstag, 13. 3. 2025; zwei Jahre enden am Samstag, 13. 3. 2027, nach Art 5 EuFrÜb am Montag, 15. 3. (Entlassung erst ab Dienstag, 16. 3., sicher); am Samstag selbst noch nicht, am Sonntag und Montag `offen`. Bei außereuropäischem Hafen (drei Jahre) endet die Zeit am Montag, 13. 3. 2028 (keine Verschiebung): bis dahin `nein`, ab 14. 3. `ja`. Bei offenem Hafen gehen die Lesarten (zwei oder drei Jahre) bis 13. 3. 2028 auseinander (`offen`); erst danach `ja`. Erste Abreise am Freitag, 26. 3. 2025: Das Ende nach zwei Jahren ist der Karfreitag, 26. 3. 2027 (Karfreitag offen): bis dahin `nein`, vom 27. bis 30. 3. `offen`, ab 31. 3. `ja`. Ein Datum vor der Zeit ist nie `ja`. -/
 theorem entlassung_fordern_beispiele :
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 12⟩ .ja = .nein ∧ entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 13⟩ .ja = .nein ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 14⟩ .ja = .offen ∧ entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 15⟩ .ja = .offen ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .ja = .ja ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2028, 3, 13⟩ .nein = .nein ∧ entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2028, 3, 14⟩ .nein = .ja ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2028, 3, 15⟩ .nein = .ja ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 12⟩ .offen = .nein ∧ entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .offen = .offen ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2028, 3, 15⟩ .offen = .ja ∧
-    entlassungFordernKann ⟨2025, 3, 26⟩ ⟨2027, 3, 26⟩ .ja = .nein ∧ entlassungFordernKann ⟨2025, 3, 26⟩ ⟨2027, 3, 27⟩ .ja = .offen ∧
-    entlassungFordernKann ⟨2025, 3, 26⟩ ⟨2027, 3, 30⟩ .ja = .offen ∧ entlassungFordernKann ⟨2025, 3, 26⟩ ⟨2027, 3, 31⟩ .ja = .ja ∧
-    entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 14⟩ .ja Regel.abgb903 = .ja ∧ entlassungFordernKann ⟨2025, 3, 13⟩ ⟨2027, 3, 13⟩ .ja Regel.abgb903 = .nein ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 12⟩ .ja = .nein ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 13⟩ .ja = .nein ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 14⟩ .ja = .offen ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 15⟩ .ja = .offen ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .ja = .ja ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2028, 3, 13⟩ .nein = .nein ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2028, 3, 14⟩ .nein = .ja ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2028, 3, 15⟩ .nein = .ja ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 12⟩ .offen = .nein ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .offen = .offen ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2028, 3, 15⟩ .offen = .ja ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 26⟩ ⟨2027, 3, 26⟩ .ja = .nein ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 26⟩ ⟨2027, 3, 27⟩ .ja = .offen ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 26⟩ ⟨2027, 3, 30⟩ .ja = .offen ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 26⟩ ⟨2027, 3, 31⟩ .ja = .ja ∧
+    zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 14⟩ .ja Regel.abgb903 = .ja ∧ zweiOderDreiJahreVerflossen ⟨2025, 3, 13⟩ ⟨2027, 3, 13⟩ .ja Regel.abgb903 = .nein ∧
     hafenEuropaeisch .schwarz = .ja ∧ hafenEuropaeisch .anderes = .offen ∧ hafenEuropaeisch .anderes .nein = .nein := by decide +kernel
 
-/-- § 551 Abs 2 Satz 2: Der Schiffer hat in einem solchen Falle dem Reeder die zu seiner Ersetzung erforderliche Zeit zu gewähren und den Dienst inzwischen fortzusetzen, jedenfalls die laufende Reise zu beendigen: Solange die laufende Reise nicht beendet ist, besteht die Pflicht (`ja`); ist sie beendet, besteht sie, solange die erforderliche Zeit nicht verstrichen ist (`ja`), und entfällt, wenn sie verstrichen ist (`nein`); sonst `offen`.
+/-- **Befund (§ 551 Abs 2 Satz 1):** Das Recht, die Entlassung zu fordern, ist nie `nein` (der Text sagt nur, wann es besteht, nicht, wann nicht), und es besteht feststehend nur beim auf unbestimmte Zeit angestellten Schiffer, der eine Reise angetreten hat, und wenn die Zeit feststehend verflossen ist. -/
+theorem entlassung_fordern_nie_nein (u a : Bool) (e t : Datum) (h : Wertung) (r : Regel) :
+    entlassungFordernKann u a e t h r ≠ .nein ∧
+    (entlassungFordernKann u a e t h r = .ja ↔ u = true ∧ a = true ∧ zweiOderDreiJahreVerflossen e t h r = .ja) := by
+  unfold entlassungFordernKann nurJa
+  cases u <;> cases a <;> simp <;> split <;> simp_all
+
+/-- Beispiele zum Recht nach § 551 Abs 2 Satz 1 (erste Abreise 13. 3. 2025, europäischer Hafen): Vor Ablauf der zwei Jahre (12. 3. 2027) sagt Satz 1 nichts (`offen`, nicht `nein`), ebenso am rechnerischen Ende und in der Zeit bis zum spätesten Ende (14. und 15. 3. 2027); am 16. 3. 2027 besteht das Recht (`ja`). Ohne Anstellung auf unbestimmte Zeit oder ohne Reiseantritt sagt Satz 1 auch nach Ablauf nichts (`offen`). -/
+theorem entlassung_fordern_voraussetzungen :
+    entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2027, 3, 12⟩ .ja = .offen ∧ entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2027, 3, 13⟩ .ja = .offen ∧
+    entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2027, 3, 14⟩ .ja = .offen ∧ entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .ja = .ja ∧
+    entlassungFordernKann false true ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .ja = .offen ∧ entlassungFordernKann true false ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .ja = .offen ∧
+    entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2028, 3, 13⟩ .nein = .offen ∧ entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2028, 3, 14⟩ .nein = .ja ∧
+    entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2027, 3, 16⟩ .offen = .offen ∧ entlassungFordernKann true true ⟨2025, 3, 13⟩ ⟨2028, 3, 15⟩ .offen = .ja := by decide +kernel
+
+/-- § 551 Abs 2 Satz 2: Der Schiffer hat in einem solchen Falle (Entlassung nach Satz 1 gefordert) dem Reeder die zu seiner Ersetzung erforderliche Zeit zu gewähren und den Dienst inzwischen fortzusetzen, jedenfalls die laufende Reise zu beendigen: Wird die Entlassung nach Satz 1 nicht gefordert, sagt Satz 2 nichts (`offen`). Sonst besteht die Pflicht, solange die laufende Reise nicht beendet ist (`ja`); ist sie beendet, besteht sie, solange die erforderliche Zeit nicht verstrichen ist (`ja`); ist sie verstrichen oder offen, sagt der Text nichts (`offen`, nicht `nein`: ‚inzwischen‘ begrenzt die Pflicht, ordnet aber keine Freiheit an, wie das ‚bis‘ in Abs 1).
     @key p551/abs2/satz2 -/
-def dienstFortsetzenPflicht (laufendeReiseBeendet : Bool) (erforderlicheZeitZurErsetzungVerstrichen : Wertung) : Wertung :=
-  if laufendeReiseBeendet then Wertung.nicht erforderlicheZeitZurErsetzungVerstrichen else .ja
+def dienstFortsetzenPflicht (entlassungNachSatz1Gefordert laufendeReiseBeendet : Bool) (erforderlicheZeitZurErsetzungVerstrichen : Wertung) : Wertung :=
+  if entlassungNachSatz1Gefordert then
+    (if laufendeReiseBeendet then
+      (match erforderlicheZeitZurErsetzungVerstrichen with
+        | .nein => .ja
+        | _ => .offen)
+    else .ja)
+  else .offen
 
 /-- § 551 Abs 3: Ordnet der Reeder sofort nach der Kündigung die Rückreise an, so ist der Schiffer verpflichtet, das Schiff zurückzuführen (`ja`); wurde die Rückreise nicht sofort angeordnet oder gar nicht, sagt Abs 3 nichts (`offen`).
     @key p551/abs3 -/
@@ -444,8 +500,9 @@ theorem dienst_beispiele :
     mussImDienstVerbleiben true true false false = .ja ∧ mussImDienstVerbleiben true true true false = .ja ∧ mussImDienstVerbleiben true true false true = .ja ∧
     mussImDienstVerbleiben true true true true = .offen ∧ mussImDienstVerbleiben true false false false = .offen ∧
     mussImDienstVerbleiben false true false false = .offen ∧
-    dienstFortsetzenPflicht false .ja = .ja ∧ dienstFortsetzenPflicht false .nein = .ja ∧ dienstFortsetzenPflicht true .nein = .ja ∧
-    dienstFortsetzenPflicht true .ja = .nein ∧ dienstFortsetzenPflicht true .offen = .offen ∧
+    dienstFortsetzenPflicht true false .ja = .ja ∧ dienstFortsetzenPflicht true false .nein = .ja ∧ dienstFortsetzenPflicht true true .nein = .ja ∧
+    dienstFortsetzenPflicht true true .ja = .offen ∧ dienstFortsetzenPflicht true true .offen = .offen ∧
+    dienstFortsetzenPflicht false false .nein = .offen ∧ dienstFortsetzenPflicht false true .nein = .offen ∧ dienstFortsetzenPflicht false false .ja = .offen ∧
     zurueckfuehrenPflicht true .ja = .ja ∧ zurueckfuehrenPflicht true .nein = .offen ∧ zurueckfuehrenPflicht true = .offen ∧
     zurueckfuehrenPflicht false .ja = .offen := by decide
 
