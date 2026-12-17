@@ -185,3 +185,7 @@ Review: `reviews/2026-12-17-gruppe-section-control-review.md` (Commit `f85f91ed`
 1. Die fünf Auffälligkeiten sind am BGBl-PDF bestätigt (Fehler im BGBl, nicht im RIS); ob etwas davon nach `site/fehler/` oder an offenesrecht.at geht, ist nicht entschieden und nichts ist gemeldet.
 2. Die 8 teilweise erfassten Verordnungen (Rampen, Gegenverkehr) bräuchten ein Schema für Rampenabschnitte; sie sind jetzt ehrlich `offen`.
 3. Die 14 offenen Ortsnamen (Anschlussstellen, Stadtteile) ließen sich nur mit anderen Quellen als den Statistik-Austria-Datensätzen zuordnen; nicht geraten.
+
+## Gate (17. 12. 2026)
+
+Nach Fix, Merge von `origin/main` und zwei Nachbesserungen (historische Fassungen von § 98a/§ 100 StVO unter `historisch`; Zitat aus BGBl. II 273/2021 als Umschreibung) grün: alle 19 Prüfungen 0.
