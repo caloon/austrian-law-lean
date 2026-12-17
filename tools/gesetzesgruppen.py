@@ -58,18 +58,21 @@ NAEHE_KM = 30.0  # so nah muss eine Ortschaft oder Kurzform an einem anderen Ort
 # „Titel nennt X, gemeint Y“: Schreibfehler und abweichende Schreibweisen in Titeln des RIS. Jede Zeile ist eine Einzelfallentscheidung
 # mit Beleg und wird auf der Seite der Gruppe sichtbar gemacht (nicht still korrigiert); sie kommen nur zum Zug, wenn der Name im
 # Titel keine heutige Gemeinde ist. Beleg „Text“: Der Langtitel im Text der Verordnung selbst (§ 0, StF) schreibt den Namen anders als
-# der Titel im RIS (abgerufen am 17. 12. 2026). Die ersten drei sind außerdem Kandidaten für die Seite „Abweichungen im RIS“.
+# der Titel im RIS (abgerufen am 17. 12. 2026). Die ersten drei sind unter „Abweichungen im RIS“ eingetragen (`ABWEICHUNG_SEITE`), am Bundesgesetzblatt nachgeprüft.
 TITEL_ABWEICHUNG = {
     "Wels-Siezenheim": ("Wals-Siezenheim", "Schreibfehler im RIS-Titel",
-                        "Der Text der Verordnung (BGBl. Nr. 593/1993) schreibt „Wals-Siezenheim“, nur der Titel im RIS „Wels-Siezenheim“."),
+                        "Der Text der Verordnung (BGBl. Nr. 593/1993) schreibt „Wals-Siezenheim“; „Wels-Siezenheim“ steht nur im Titel im RIS und im "
+                        "Inhaltsverzeichnis des Stücks."),
     "Keniaten in Tirol": ("Kematen in Tirol", "Schreibfehler im RIS-Titel",
-                          "Der Text der Verordnung (BGBl. Nr. 757/1990) schreibt „Kematen in Tirol“, nur der Titel im RIS „Keniaten in Tirol“."),
+                          "Der Text der Verordnung (BGBl. Nr. 757/1990) schreibt „Kematen in Tirol“; „Keniaten in Tirol“ steht nur im Titel im RIS und im "
+                          "Inhaltsverzeichnis des Stücks."),
     "Prinzendorf": ("Prinzersdorf", "Schreibfehler im RIS-Titel",
                     "Der Text der Verordnung (BGBl. II Nr. 73/2002) schreibt „Prinzersdorf“ (an der B 1 zwischen Hafnerbach und St. Pölten, "
-                    "wie die anderen Gemeinden im Titel im Bezirk St. Pölten), nur der Titel im RIS „Prinzendorf“."),
+                    "wie die anderen Gemeinden im Titel im Bezirk St. Pölten); „Prinzendorf“ steht nur im Titel im RIS und im Inhaltsverzeichnis des Stücks."),
     "Velden am Wörthersee": ("Velden am Wörther See", "andere Schreibweise",
-                             "Amtlich heißt die Gemeinde „Velden am Wörther See“ (Statistik Austria); der Titel der Verordnung zur selben "
-                             "Anschlussstelle (Ausbau) schreibt so."),
+                             "Amtlich heißt die Gemeinde „Velden am Wörther See“ (Statistik Austria). Die Verordnung zur Anschlussstelle "
+                             "Velden/West (Vollausbau, Nr. 10011679) schreibt „Velden am Wörthersee“, die zur selben Anschlussstelle "
+                             "(Ausbau, Nr. 10012129) „Velden am Wörther See“."),
     "Kirchschlag/Bucklige Welt": ("Kirchschlag in der Buckligen Welt", "gekürzter Name im Titel",
                                   "Der Titel kürzt den Namen der Gemeinde mit Schrägstrich ab; es gibt nur diese Gemeinde."),
     "Mitterbach/Erlaufsee": ("Mitterbach am Erlaufsee", "gekürzter Name im Titel",
@@ -78,10 +81,23 @@ TITEL_ABWEICHUNG = {
                               "Der Titel kürzt den Namen der Gemeinde mit Schrägstrich ab; es gibt nur diese Gemeinde."),
     "Pfaffenschlag bei Waidhofen an der Thaya": ("Pfaffenschlag bei Waidhofen a.d.Thaya", "andere Schreibweise",
                                                  "Statistik Austria schreibt den Namen der Gemeinde mit „a.d.Thaya“ abgekürzt."),
-    "Nußdorf an der Traisen": ("Nußdorf ob der Traisen", "anderer Name",
-                               "Die Kundmachung von 1975 nennt die Gemeinde im Bezirk St. Pölten so; heute heißt die Gemeinde dort "
-                               "„Nußdorf ob der Traisen“ (nach den Daten von Statistik Austria die einzige Gemeinde dieses Namens)."),
+    "Nußdorf an der Traisen": ("Nußdorf ob der Traisen", "abweichender Name",
+                               "Die Kundmachung (LGBl. 1210/27-0, 1975) nennt den politischen Bezirk St. Pölten; dort gibt es nur die Gemeinde "
+                               "„Nußdorf ob der Traisen“ (Statistik Austria, Kennziffer 31928). Dass die Gemeinde damals anders hieß, ist nicht belegt."),
 }
+
+
+# Seite unter „Abweichungen im RIS“ (`site/ris-abweichungen/`) zu den Schreibfehlern im RIS-Titel; die Gruppenseite verlinkt sie.
+ABWEICHUNG_SEITE = {"Wels-Siezenheim": "ris-abweichungen/bgbl-1993-593-wels-siezenheim.html",
+                    "Keniaten in Tirol": "ris-abweichungen/bgbl-1990-757-keniaten.html",
+                    "Prinzendorf": "ris-abweichungen/bgbl-ii-2002-73-prinzendorf.html"}
+
+# Bezirk, den der Text der Kundmachung (Wappenverleihung, NÖ) beim Namen nennt; die gewählte Gemeinde liegt dort. Das belegt die
+# Zuordnung bei Kurzform und Ortschaft über den Namen hinaus (nachgelesen am 17. 12. 2026). Ein leerer Wert heißt: Die Kundmachung
+# nennt keinen Bezirk (Erlach, Zeiselmauer); dort trägt nur, dass der Name im Land eindeutig ist. Fehlt der Name hier, wurde der Text
+# nicht auf einen Bezirk geprüft; dort zählt die Nähe der anderen Orte des Titels (Straßenverlauf).
+BEZIRK_BELEG = {"Irnfritz": "Horn", "Traunstein": "Zwettl", "Rossatz": "Melk", "Götzendorf": "Bruck an der Leitha",
+                "Wimpassing": "Neunkirchen", "Gerasdorf": "Wien-Umgebung", "Erlach": "", "Zeiselmauer": ""}
 
 
 # --- Regeln und Zuordnung -------------------------------------------------------------------------------------------------
@@ -233,7 +249,7 @@ class Orte:
 
     def suchen(self, ort: str, land: str | None = None, naehe: list[tuple[float, float]] | None = None,
                stufen: tuple[str, ...] = STUFEN_ALLE) -> tuple[dict | None, str]:
-        """Ergebnis: ({name, gemeinde, land, x, y, art, hinweis} oder None, Grund). `land` schränkt die Suche auf ein Bundesland
+        """Ergebnis: ({name, gemeinde, land, x, y, art, hinweis, seite} oder None, Grund). `land` schränkt die Suche auf ein Bundesland
         ein, `naehe` (Punkte der anderen, schon zugeordneten Orte desselben Titels) hilft bei mehreren Treffern und prüft Kurzform
         und Ortschaft; `stufen` begrenzt die Stufen (siehe die Klasse)."""
         self.gefragt.add(ort)
@@ -273,6 +289,7 @@ class Orte:
         if stufe_ == "schreibung":
             gemeint, was, beleg = TITEL_ABWEICHUNG[ort]
             r["hinweis"] = f"Der Titel schreibt „{ort}“, gemeint ist die Gemeinde „{gemeint}“ ({was}). {beleg}"
+            r["seite"] = ABWEICHUNG_SEITE.get(ort)
         elif stufe_ == "frueher":
             if k["kz"] == k["gkz"]:
                 r["art"] = "umbenannt"
@@ -282,12 +299,24 @@ class Orte:
                 r["hinweis"] = (f"„{k['name']}“ war am 1. 1. {k['stand']} noch eine eigene Gemeinde (Kennziffer {k['kz']}) und ist heute Teil "
                                 f"der Gemeinde {k['gemeinde']}; der Punkt ist der Schwerpunkt der früheren Gemeinde.")
         elif stufe_ == "kurzform":
-            r["hinweis"] = (f"Der Titel nennt nur „{ort}“; gemeint ist die Gemeinde {k['gemeinde']}: Das ist die einzige Gemeinde, "
-                            "deren Name so beginnt, im Land bzw. in der Nähe der anderen Orte des Titels.")
+            r["hinweis"] = (f"Der Titel nennt nur „{ort}“; gemeint ist " + ("vermutlich " if BEZIRK_BELEG.get(ort) == "" else "")
+                            + f"die Gemeinde {k['gemeinde']}. " + self._beleg(ort, "Gemeinde mit diesem Namensanfang"))
         else:
             r["hinweis"] = (f"„{k['name']}“ ist eine Ortschaft, keine Gemeinde; sie liegt in der Gemeinde {k['gemeinde']} "
-                            "(Punkt: Ortschaft).")
+                            "(Punkt: Ortschaft). " + self._beleg(ort, "Ortschaft dieses Namens"))
         return r
+
+    @staticmethod
+    def _beleg(ort: str, was: str) -> str:
+        """Satz zum Beleg einer Kurzform- oder Ortschafts-Zuordnung: der Bezirk, den die Kundmachung nennt (`BEZIRK_BELEG`), sonst
+        ausdrücklich nur die Eindeutigkeit des Namens."""
+        bezirk = BEZIRK_BELEG.get(ort)
+        if bezirk:
+            return f"Die Kundmachung nennt den Bezirk {bezirk}; die Gemeinde liegt dort."
+        ort_text = f"die einzige {was} im Land bzw. in der Nähe der anderen Orte des Titels"
+        if bezirk == "":
+            return f"Die Kundmachung nennt keinen Bezirk; belegt ist nur, dass es {ort_text} ist."
+        return f"Es ist {ort_text}."
 
     def ergaenzen(self, praefix: str) -> str | None:
         """Der volle Name zu einem abgeschnittenen Ort („Wien-Simm“ → „Wien-Simmering“), wenn genau eine Gemeinde (oder ein
@@ -603,9 +632,9 @@ def karte_daten(geo: dict, zeilen: list[dict]) -> dict:
 
 
 def ort_eintrag(name: str | None, gefunden: dict | None) -> dict:
-    """Ein Ort in einer Zeile: Name im Titel, Gemeinde, Land, Punkt, Art der Zuordnung und Hinweis (alles None, wenn nicht zugeordnet)."""
-    leer = {"gemeinde": None, "land": None, "x": None, "y": None, "art": None, "hinweis": None}
-    return {"name": name, **{k: (gefunden or leer)[k] for k in leer}}
+    """Ein Ort in einer Zeile: Name im Titel, Gemeinde, Land, Punkt, Art der Zuordnung, Hinweis und ggf. Seite zur Abweichung im RIS (alles None, wenn nicht zugeordnet)."""
+    leer = {"gemeinde": None, "land": None, "x": None, "y": None, "art": None, "hinweis": None, "seite": None}
+    return {"name": name, **{k: (gefunden or leer).get(k) for k in leer}}
 
 
 def gruppe_daten(g: dict, mitglieder: list[dict], modell: set[tuple[str, str]], umfang: dict[tuple[str, str], dict],

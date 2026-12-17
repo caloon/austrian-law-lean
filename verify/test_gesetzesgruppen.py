@@ -17,7 +17,9 @@ from __future__ import annotations
 import json
 import math
 import re
+import struct
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import gesetzesgruppen as gg  # noqa: E402
+import gruppen_geo as gv  # noqa: E402
 
 UMFANG = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
 GEO = json.loads((ROOT / "site" / "gruppen-geo.json").read_text(encoding="utf-8"))
@@ -546,6 +549,42 @@ class OrteKeineGemeinde(unittest.TestCase):
         k = self.orte.suchen("Erlach", "Niederösterreich")[0]
         self.assertEqual(k["gemeinde"], "Bad Erlach")
 
+    def test_kurzform_und_ortschaft_nennen_den_beleg(self) -> None:
+        """Wo die Kundmachung einen Bezirk nennt, steht er als Beleg im Hinweis; wo nicht (Erlach, Zeiselmauer), steht dort, dass nur
+        die Eindeutigkeit des Namens trägt, und die Kurzform heißt „vermutlich“."""
+        for ort, art, gemeinde in (("Götzendorf", "kurzform", "Götzendorf an der Leitha"), ("Wimpassing", "kurzform", "Wimpassing im Schwarzatale"),
+                                   ("Gerasdorf", "kurzform", "Gerasdorf bei Wien"), ("Traunstein", "kurzform", "Bad Traunstein"),
+                                   ("Irnfritz", "ortschaft", "Irnfritz-Messern"), ("Rossatz", "ortschaft", "Rossatz-Arnsdorf")):
+            k = self.orte.suchen(ort, "Niederösterreich")[0]
+            self.assertEqual((k["gemeinde"], k["art"]), (gemeinde, art), ort)
+            self.assertIn(f"Bezirk {gg.BEZIRK_BELEG[ort]}", k["hinweis"], ort)
+            self.assertNotIn("vermutlich", k["hinweis"], ort)
+        k = self.orte.suchen("Erlach", "Niederösterreich")[0]
+        self.assertIn("vermutlich", k["hinweis"])
+        self.assertIn("keinen Bezirk", k["hinweis"])
+        k = self.orte.suchen("Zeiselmauer", "Niederösterreich")[0]
+        self.assertEqual((k["gemeinde"], k["art"]), ("Zeiselmauer-Wolfpassing", "ortschaft"))
+        self.assertIn("keinen Bezirk", k["hinweis"])
+        self.assertIn("nur", k["hinweis"])
+        # Straßenverlauf: kein Bezirk geprüft, die Nähe der anderen Orte trägt
+        k = self.orte.suchen("Wolkersdorf", naehe=[(523.4, 78.1)])[0]
+        self.assertNotIn("Kundmachung", k["hinweis"])
+        self.assertIn("Nähe der anderen Orte", k["hinweis"])
+
+    def test_abweichungen_behaupten_keine_umbenennung(self) -> None:
+        k = self.orte.suchen("Nußdorf an der Traisen", "Niederösterreich")[0]
+        self.assertEqual((k["gemeinde"], k["art"]), ("Nußdorf ob der Traisen", "schreibung"))
+        self.assertNotIn("heute heißt", k["hinweis"])
+        self.assertIn("Bezirk St. Pölten", k["hinweis"])
+        self.assertIn("nicht belegt", k["hinweis"])
+        # Velden: der Hinweis sagt, welche Verordnung wie schreibt
+        k = self.orte.suchen("Velden am Wörthersee")[0]
+        self.assertIn("10011679", k["hinweis"])
+        self.assertIn("10012129", k["hinweis"])
+        # Die Schlüssel von `BEZIRK_BELEG` kommen in den Daten der Wappen-Gruppe vor
+        wappen = {o["name"] for x in self.daten["gemeindewappen-noe"]["zeilen"] for o in x["orte"]}
+        self.assertTrue(set(gg.BEZIRK_BELEG) <= wappen, set(gg.BEZIRK_BELEG) - wappen)
+
     def test_mehrdeutige_ortschaften_bleiben_offen(self) -> None:
         k, grund = self.orte.suchen("Grünau", "Niederösterreich")
         self.assertIsNone(k)
@@ -620,6 +659,47 @@ class OrteKeineGemeinde(unittest.TestCase):
         s = GEO["frueher"]["Spielfeld"][0]
         ex, ey = km(46.703, 15.633)
         self.assertLess(math.hypot(s["x"] - ex, s["y"] - ey), 3.0)
+
+
+class GruppenGeoHilfen(unittest.TestCase):
+    """Die kleinen Rechenhilfen in `tools/gruppen_geo.py` (Geometrie, Namensvarianten, Punkt-Shapefile)."""
+
+    QUADRAT = [(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0), (0.0, 0.0)]
+    LOCH = [(4.0, 4.0), (6.0, 4.0), (6.0, 6.0), (4.0, 6.0), (4.0, 4.0)]
+
+    def test_im_polygon(self) -> None:
+        self.assertTrue(gv.im_polygon((1.0, 1.0), [self.QUADRAT]))
+        self.assertFalse(gv.im_polygon((11.0, 5.0), [self.QUADRAT]))
+        self.assertFalse(gv.im_polygon((-1.0, -1.0), [self.QUADRAT]))
+        self.assertFalse(gv.im_polygon((5.0, 5.0), [self.QUADRAT, self.LOCH]), "im Loch liegt der Punkt nicht im Polygon")
+        self.assertTrue(gv.im_polygon((2.0, 5.0), [self.QUADRAT, self.LOCH]))
+
+    def test_schwerpunkt(self) -> None:
+        flaeche, (x, y) = gv.flaeche_schwerpunkt(self.QUADRAT[:-1])
+        self.assertAlmostEqual(flaeche, 100.0)
+        self.assertAlmostEqual(x, 5.0)
+        self.assertAlmostEqual(y, 5.0)
+
+    def test_namensvarianten(self) -> None:
+        v = gv.namensvarianten("Sankt Johann-Köppling")
+        self.assertEqual(v[0], "Sankt Johann-Köppling", "der Name selbst zuerst")
+        self.assertIn("St. Johann-Köppling", v)
+        self.assertIn("Sankt Johann Köppling", v)
+        self.assertEqual(len(v), len(set(v)), "keine Doppelten")
+
+    def test_punkte_lesen(self) -> None:
+        punkte = [(100.5, 200.25), (-3.0, 4.0)]
+        inhalt = b""
+        for i, (x, y) in enumerate(punkte, 1):
+            inhalt += struct.pack(">II", i, 10) + struct.pack("<idd", 1, x, y)
+        kopf = struct.pack(">i", 9994) + bytes(20) + struct.pack(">i", (100 + len(inhalt)) // 2) + struct.pack("<ii", 1000, 1) + bytes(64)
+        with tempfile.TemporaryDirectory() as d:
+            pfad = Path(d) / "p.shp"
+            pfad.write_bytes(kopf + inhalt)
+            self.assertEqual(gv.punkte_lesen(pfad), punkte)
+            pfad.write_bytes(kopf[:32] + struct.pack("<i", 5) + kopf[36:] + inhalt)  # Polygon statt Punkt
+            with self.assertRaises(ValueError):
+                gv.punkte_lesen(pfad)
 
 
 if __name__ == "__main__":

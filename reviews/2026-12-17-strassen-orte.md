@@ -79,7 +79,7 @@ Wien-Umgebung ✓), Götzendorf → Götzendorf an der Leitha, Erlach → Bad Er
   mit dem Text der Kundmachung (Bezirk) oder einer Gemeindeänderungs-Liste vor 2011; nicht Teil dieses Auftrags.
 * Notarstellen (4): „Matz“ (Titel im Datensatz abgeschnitten, Ort unvollständig), dreimal Verfahren/Sprengel ohne Ort.
 
-## Kandidaten für „Abweichungen im RIS“ (nicht eingetragen)
+## Kandidaten für „Abweichungen im RIS“ (inzwischen eingetragen, siehe unten „RIS-Abweichungen“)
 
 Der RIS-Titel (Kurztitel/Langtitel in den Metadaten) weicht vom Langtitel im Text der Verordnung ab, geprüft am 17. 12. 2026 im RIS:
 Nr. 10012216 („Wels-Siezenheim“ statt Wals-Siezenheim), Nr. 10012009 („Keniaten in Tirol“ statt Kematen in Tirol), Nr. 20001810 („Prinzendorf“ statt Prinzersdorf).
@@ -92,3 +92,51 @@ Velden am Wörthersee und die Wappen-Kürzungen sind Schreibweisen, keine Fehler
 `verify/test_gesetzesgruppen.py` (10 neue Tests, 51 gesamt, grün), `DEVELOPMENT.md`.
 Geprüft: Bau mit Astro (2283 Seiten), `verify/check_links.py` (keine Fehler an den Gruppenseiten; 163 Fehler „Modul … gibt es in der API nicht“ stammen vom veralteten API-Index
 im Hauptverzeichnis, nicht von dieser Änderung), Seitengröße (Straßenverlauf 138 KB, Wappen 171 KB, beide wie bisher Listen), Sichtprüfung hell/dunkel bei 1280 und 375 px.
+
+## Review-Befunde
+
+Review: `/tmp/claude-1000/review-strassen-orte.md` (kein Muss-Befund). Stand je Befund:
+
+| Befund | Stand |
+|---|---|
+| S1 Statistik Austria im Impressum | erledigt: Zeile „Karten der Gesetzesgruppen“ in `site/impressum.md`, Abschnitt „Urheberrecht und Lizenzen“ (Quelle, CC BY 4.0, Namensnennung, „lädt nichts nach“) |
+| S2 Nußdorf an der Traisen | erledigt: Art „abweichender Name“; der Hinweis nennt den Bezirk St. Pölten aus der Kundmachung (LGBl. 1210/27-0), die einzige Gemeinde dort (Kennziffer 31928) und sagt, dass eine frühere andere Bezeichnung nicht belegt ist; „heute heißt“ ist weg |
+| S3 Velden | erledigt: Der Hinweis nennt beide Verordnungen mit Nummer und Schreibweise (10011679 „Wörthersee“, 10012129 „Wörther See“) |
+| S4 Kurzform/Ortschaft | erledigt: Neue Tabelle `BEZIRK_BELEG` in `tools/gesetzesgruppen.py` (Götzendorf: Bruck an der Leitha, Wimpassing: Neunkirchen, Rossatz: Melk, Gerasdorf: Wien-Umgebung, Traunstein: Zwettl, Irnfritz: Horn). Der Hinweis nennt den Bezirk als Beleg; bei Erlach und Zeiselmauer steht „gemeint ist vermutlich“, „die Kundmachung nennt keinen Bezirk“ und „belegt ist nur“, dass der Name im Land eindeutig ist. Wolkersdorf und Krems (Straßenverlauf) sagen, dass die Nähe der anderen Orte des Titels trägt. Geprüft: Bezirke aus den Rohtexten (`~/scratch/strassen-orte/roh/ris_*.html`) nachgelesen; Erlach (LGBl. 1212/54-0) und Zeiselmauer (1212/42-0) nennen keinen |
+| K1 Größe `gruppen-geo.json` | bewusst nicht geändert (nicht ausgeliefert, +7,8 %) |
+| K2 Nähe-Prüfung bei „frueher“ | nicht geändert: mit den echten Daten nicht erreichbar; bleibt offen für eine neue Namensliste |
+| K3 `TITEL_ABWEICHUNG` nach Namen | nicht geändert; neu ein Test, dass `BEZIRK_BELEG` nur Namen enthält, die in den Daten vorkommen |
+| K4 Legendentext | erledigt: „früher eigene Gemeinde oder Ortschaft, heute Teil einer Gemeinde“ (`GruppenKarte.astro`) |
+| K5 Hinweis nur als `title` | nicht geändert: derselbe Text steht im Abschnitt „Orte mit besonderer Zuordnung“ |
+| K6 Testlücken | erledigt: 6 neue Tests (57 gesamt): `im_polygon` (auch mit Loch), `flaeche_schwerpunkt`, `namensvarianten`, `punkte_lesen` (selbstgebautes Punkt-Shapefile, Fehler bei Polygon-Datei), Kurzform für Götzendorf/Wimpassing/Gerasdorf/Traunstein, Ortschaft für Irnfritz/Rossatz/Zeiselmauer, Belegsätze, Nußdorf und Velden. Nicht getestet: `orte_ergaenzen` (braucht Shapefiles und `.dbf`; das Werkzeug erzeugt aber `site/gruppen-geo.json` bitgleich, siehe Review) |
+| K7 `umbenannt` | nicht geändert (gleiche Koordinaten, siehe Review) |
+
+## RIS-Abweichungen
+
+Die drei Fälle sind unter [Abweichungen im RIS](../site/ris-abweichungen.md) eingetragen (je eine Datei in `site/ris-abweichungen/`).
+Geprüft am authentischen Bundesgesetzblatt, PDF aus dem RIS (`BgblPdf`, abgerufen am 17. 12. 2026, 1 Anfrage je Sekunde, Rohdateien
+in `~/scratch/strassen-orte/bgbl`, nicht im Repo; Text mit `pdftotext -layout`):
+
+| Fall | Fundstelle (PDF) | Inhaltsverzeichnis des Stücks | Verordnung selbst (Überschrift, Text, Planauflage) |
+|---|---|---|---|
+| Nr. 10012216 | BGBl. Nr. 593/1993, 216. Stück, 26. 8. 1993 (`1993_593_0`) | „… Gemeinden Salzburg und **Wels**-Siezenheim“ | „Wals-Siezenheim“ (dreimal) |
+| Nr. 10012009 | BGBl. Nr. 757/1990, 294. Stück, 14. 12. 1990 (`1990_757_0`) | „… Gemeinde **Keniaten** in Tirol“ | „Kematen in Tirol“ (dreimal) |
+| Nr. 20001810 | BGBl. II Nr. 73/2002, 15. 2. 2002 (`2002_73_2`) | „… Markersdorf-Haindorf und **Prinzendorf**“ | „Prinzersdorf“ (viermal, auch „Umfahrung von Prinzersdorf“) |
+
+**Wichtig für die Einordnung:** Der Fehler steht in allen drei Fällen schon im Inhaltsverzeichnis des Bundesgesetzblatt-Stücks; das RIS hat
+den Kurztitel von dort übernommen. Die Verordnung selbst (Überschrift und Text, also die Kundmachung) schreibt die Gemeinde richtig.
+Die Unterseiten sagen das ausdrücklich („steht so schon im Inhaltsverzeichnis des Stücks“); der Text im RIS (Langtitel, Volltext) stimmt
+mit der Verordnung im Bundesgesetzblatt überein, nur der Kurztitel nicht. Aus der Sicht der Seite „Abweichungen im RIS“ (RIS gegen
+authentischen Text) ist das eine Abweichung des Titels von der Verordnung, nicht des Volltexts; wer das anders einordnen will, kann die
+drei Dateien wieder herausnehmen.
+
+**Technik:** `modul` darf auch `tools/gesetzesgruppen.py` sein (`RIS_ABWEICHUNG_WERKZEUGE` und `ris_abweichung_modul_gueltig` in
+`site/build.py`; sonst nur Lean-Dateien unter `AustrianLawLean/`). Die Seite zeigt dann „Werkzeug:“ statt „Modul:“. Die Einordnung nach Thema
+(`modul_thema`) liefert für das Werkzeug und für `AustrianLawLean/Gruppen/` das neue Thema 9 „Kleine Vorschriften“ (`THEMEN_ZUSATZ`,
+`THEMA_GESETZ`, `THEMA_DATEI`); Folge: Die Module der Gruppen stehen in „Alles, was erfasst ist“ unter „9. Kleine Vorschriften“ statt unter „Weitere“.
+Kopf von `build.py` und `site/ris-abweichungen.md` nennen die Regel. Die Gruppenseite verlinkt bei den drei Orten die Abweichungsseite
+(`ABWEICHUNG_SEITE`, Feld `seite` je Ort in den Daten, `web/src/content.config.ts`, `[gruppe].astro`).
+
+**Prüfung:** `python3 verify/test_gesetzesgruppen.py` 57 Tests grün; Datenbau (`site/build.py`) und Astro-Bau (2286 Seiten) laufen;
+`verify/check_links.py` ohne Fehler an den geänderten Seiten (die übrigen 163 Fehler „Modul … gibt es in der API nicht“ stammen vom veralteten
+API-Index aus dem Scratch-Verzeichnis); Seitengröße: Straßenverlauf 139 KB, Wappen 171 KB (Listen), Unterseiten je 8 KB.

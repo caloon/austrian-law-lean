@@ -50,7 +50,7 @@ const datum = (s: string) => { const [j, m, t] = s.split('-'); return `${Number(
 {umwege.length > 0 && <>
 <h2 id="zuordnung">Orte mit besonderer Zuordnung</h2>
 <p>{umwege.length} Orte im Titel sind keine heutige Gemeinde mit genau diesem Namen. Sie sind nur dort zugeordnet, wo es eindeutig ist, und hier mit Begründung aufgeführt: Viele frühere Gemeinden sind bei Zusammenlegungen (etwa Steiermark 2015) oder Umbenennungen aufgegangen; Kurzformen und Ortschaften gelten nur, wenn kein anderer Ort dieses Namens im Land oder in der Nähe der anderen Orte im Titel infrage kommt. <b>Schreibfehler im Titel sind nicht korrigiert</b>: Die Tabelle nennt den Namen, wie der Titel im RIS ihn schreibt, und die Gemeinde, die gemeint ist.</p>
-<ul class="zuordnung">{umwege.map(({ z, o }) => <li><a class="ris" href={z.href}>{z.titel}</a>: Ort „{o.name}“ → {o.gemeinde} ({o.land}), <i>{artName[o.art!]}</i>. {o.hinweis}</li>)}</ul>
+<ul class="zuordnung">{umwege.map(({ z, o }) => <li><a class="ris" href={z.href}>{z.titel}</a>: Ort „{o.name}“ → {o.gemeinde} ({o.land}), <i>{artName[o.art!]}</i>. {o.hinweis}{o.seite && <> <a href={ziel(o.seite)}>Die Abweichung im RIS</a>.</>}</li>)}</ul>
 </>}
 <h2 id="nicht-zugeordnet">Nicht zugeordnet</h2>
 {g.nicht_zugeordnet.length === 0 ? <p>Alle Orte ließen sich einer Gemeinde zuordnen.</p> : <>

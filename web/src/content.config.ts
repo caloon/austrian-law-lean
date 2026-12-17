@@ -178,7 +178,7 @@ const grundrechte = defineCollection({
 const ortZ = z.object({ name: z.string().nullable(), gemeinde: z.string().nullable(), land: z.string().nullable(),
                         x: z.number().nullable(), y: z.number().nullable(),
                         art: z.enum(['gemeinde', 'schreibung', 'umbenannt', 'frueher', 'kurzform', 'ortschaft']).nullable(),
-                        hinweis: z.string().nullable() });
+                        hinweis: z.string().nullable(), seite: z.string().nullable() });  // `seite`: Unterseite unter „Abweichungen im RIS“
 const grafikZeilen = z.array(z.number().int().nonnegative());
 const grafikOhne = z.array(z.object({ zeile: z.number().int().nonnegative(), grund: z.string() }));
 const grafik = z.object({
