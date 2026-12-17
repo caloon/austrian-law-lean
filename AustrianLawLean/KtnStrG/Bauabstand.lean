@@ -29,34 +29,41 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt am 16. 12. 2026 (Leser r1216-2, VwGH; Lvwg und Vfgh nicht abgefragt): Wortsuche `K-StrG 2017 Bauten`, ein Treffer:
+Abgefragt am 16. 12. 2026 (VwGH; Lvwg und Vfgh nicht abgefragt): Wortsuche `K-StrG 2017 Bauten`, ein Treffer:
 VwGH Ra 2026/06/0065, 15. 9. 2026 (Beschluss). Er nennt § 47 und § 49 K-StrG 2017, nicht § 48; zur 15-m-Zone steht darin nichts.
 Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich allein auf den Wortlaut.
 
 ## Befunde
 
-* **Die 15-m-Zone gilt für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (Annahme, `abs1Pruefe` prüft die Straßenart nicht; `abs1_grenze` beweist nur 15/16 m):** Auf einer
-  Landesstraße ist eine bauliche Anlage in 15,00 m Abstand ohne Ausnahme verboten, in 15,01 m nicht. Die Grenze gehört zur Zone
+* **Die 15-m-Zone gilt für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (Annahme, `abs1Pruefe` prüft die
+  Straßenart nicht; `abs1_grenze` prüft 15,00/15,01 m):** Auf einer solchen Straße ist eine bauliche Anlage in 15,00 m Abstand ohne
+  Ausnahme verboten, in 15,01 m erfasst Abs 1 sie nicht. Die Grenze gehört zur Zone
   (Lesart: „innerhalb einer Entfernung von 15 m“ als Abstand ≤ 15 m). Abstände rechnet das Modell in ganzen Zentimetern.
 * **Auf anderen Straßen gilt eine Mindestentfernung von vier Metern (`abs2_mindest_vier`):** Darunter hilft nur eine Ausnahme,
   und die Ausnahme hat eine Untergrenze: zwei Meter bei Gebäuden, ein Meter bei Einfriedungen. Für „sonstige Anlagen“ nennt
   der Wortlaut keine Untergrenze (`sonstige_ohne_untergrenze`, Lesart unten).
-* **Die Ausnahme ist nicht unbegrenzt (`ausnahme_untergrenze`):** Der Wortlaut begrenzt nur die Zustimmung; ob sie erteilt wird,
-  ist eine Wertung (Parameter `ausnahme`, `offen` ist möglich; der Satz selbst prüft nur `ja`).
+* **Die Ausnahme ist nicht unbegrenzt (`ausnahme_untergrenze`):** Auch eine zugelassene geringere Entfernung darf zwei Meter bei
+  Gebäuden und einen Meter bei Einfriedungen nicht unterschreiten; darunter ist das Ergebnis „zu nah“, gleich wie die Wertung ausgeht.
 * **Abs 1 ohne Ermessen:** Die Straßenverwaltung „hat“ Ausnahmen zuzustimmen, soweit die Rücksichten der Straßenerhaltung nicht
-  beeinträchtigt werden; die Wertung `ja` bedeutet dort, dass die Zustimmung zu erteilen ist. Dass sie bei Beeinträchtigung zu
-  versagen ist, ist der Umkehrschluss (Lesart).
-* **Ermessen (Abs 2):** Die Straßenverwaltung „darf“ in berücksichtigungswürdigen Fällen auf Antrag zulassen. Das Modell führt
-  die Ausnahme als Wertung (Ermessen), nicht als Anspruch. Das Merkmal „berücksichtigungswürdig“ ist eine Wertung und nicht
-  formalisiert; die Wertung `ja` heißt deshalb nur „Ausnahme erteilbar“.
+  beeinträchtigt werden. Die Wertung ‚nichtBeeintraechtigt‘ ist die Rechtsfrage; `ja` ergibt „Ausnahme zuzustimmen“. Ist die
+  Beeinträchtigung festgestellt, sagt das Modell nur, dass die Pflicht zur Zustimmung nicht greift und das Verbot ohne Ausnahme
+  gilt (`keineAusnahmepflicht`), nicht, dass eine Ausnahme unzulässig wäre (der Wortlaut sagt das nicht; VwGH 28. 9. 1999,
+  99/05/0137 hielt die Zustimmung bei der gleich gebauten oberösterreichischen Regel dann für nicht zu erteilen, hier nur als
+  Analogie).
+* **Ermessen (Abs 2):** Die Straßenverwaltung „darf“ in berücksichtigungswürdigen Fällen auf Antrag zulassen. Die Wertung
+  `zugelassen` heißt: Eine geringere Entfernung ist zugelassen (von der Straßenverwaltung oder nach § 49 Abs 1 von der
+  Straßenbehörde); das Modell bildet weder das Merkmal „berücksichtigungswürdig“ noch das Ermessen eigens ab.
 * **Offen nur, wo die Wertung entscheidet (`abs1_monoton_exakt`, `abs2_monoton_exakt`):** Beide Prüfungen sind in der Wertung
   monoton und exakt; außerhalb der Zone, bei eingehaltenen vier Metern und unter der Untergrenze ist das Ergebnis entschieden.
+* **Merkmale der Wertung:** „Rücksichten der Straßenerhaltung (§ 47 Abs. 4)“ umfassen mehrere Rücksichten; das Modell führt sie in
+  einer Wertung, nicht je Rücksicht.
 
 ## Nicht modelliert
 
 * **§ 47 (Bauten im Ortsgebiet):** Baulinie (Abs 1) und Abstandsvorschriften der Bebauungspläne (Abs 2) sind nicht formalisiert;
   die Straßenbehörde-Ausnahme nach Abs 3 ist nur als Wortlaut genannt.
-* **§ 49 Abs 1 (Ersatzentscheidung der Straßenbehörde nach sechs Wochen):** nur der Wortlaut; das Modell liefert bei `nein` „verboten“ bzw. „zu nah“, ohne das Verfahren.
+* **§ 49 Abs 1 (Ersatzentscheidung der Straßenbehörde nach sechs Wochen):** Das Verfahren ist nicht modelliert. In Abs 1 ändert es
+  nichts an der Pflicht zur Zustimmung; in Abs 2 zählt die Wertung `zugelassen` auch eine Bewilligung der Straßenbehörde.
 * **§ 48 Abs 3 (größere Entfernung für gastgewerbliche und ähnliche Betriebe):** eine Wertung der Straßenverwaltung, nicht modelliert.
 * **Die Bauordnung 1996 (§ 6 lit a und b, § 7 Abs 1):** nur als Verweis; das Modell nennt die Anlagen nicht.
 * **Der Straßenrand (§ 7 Abs 3):** Das Modell nimmt den Abstand bereits vom Straßenrand gemessen an.
@@ -67,10 +74,11 @@ Eine Entscheidung zu § 48 wurde nicht gefunden. Alles Folgende stützt sich all
   Abgrenzung (§ 7 Abs 2) sind nicht geprüft.
 * **Sonstige Anlagen ohne Untergrenze (Abs 2):** Der Wortlaut nennt für sonstige Anlagen keine Untergrenze der Ausnahme. Das Modell
   liest das als Lesart: Die Ausnahme ist dann ohne Untergrenze möglich, nur durch die Wertung begrenzt.
-* **§ 49 Abs 2 bis 4 (Beseitigung, Schneeräumung):** nur der Wortlaut in der Übersicht.
+* **§ 49 Abs 2 bis 4 (Beseitigung, Schneeräumung):** nicht modelliert.
+* **§ 51 (Bäume, Sträucher und Hecken an Straßen):** eine eigene Entfernung von 4 m, nicht modelliert.
 -/
 
--- Modultabelle: §§ 47 bis 49 K-StrG 2017 | `abs1_grenze`, `abs2_mindest_vier`, `ausnahme_untergrenze`, `sonstige_ohne_untergrenze`, `abs2_monoton_exakt`
+-- Modultabelle: § 48 K-StrG 2017 (§§ 47, 49 als Verweis) | `abs1_grenze`, `abs2_mindest_vier`, `ausnahme_untergrenze`, `sonstige_ohne_untergrenze`, `abs2_monoton_exakt`
 
 namespace AustrianLawLean.KtnStrG.Bauabstand
 
@@ -102,11 +110,12 @@ def ausnahmeUntergrenze : Anlage → Option Nat
 inductive Ergebnis1 where
   /-- Außerhalb der 15-m-Zone (§ 48 Abs 1 erfasst nur innerhalb). -/
   | ausserhalbZone
-  /-- Innerhalb der Zone; die Ausnahme ist zu erteilen, weil die Rücksichten der Straßenerhaltung nicht beeinträchtigt werden
-     (Wertung ja; Abs 1 Satz 2 sagt „hat … zuzustimmen“, anders als Abs 2 kein Ermessen). -/
-  | ausnahmeZulaessig
-  /-- Innerhalb der Zone, Ausnahme nicht zu erteilen (Wertung nein): verboten. -/
-  | verboten
+  /-- Innerhalb der Zone; der Ausnahme ist zuzustimmen, weil die Rücksichten der Straßenerhaltung nicht beeinträchtigt werden
+     (Abs 1 Satz 2 „hat … zuzustimmen“, anders als Abs 2 kein Ermessen). -/
+  | ausnahmeZuzustimmen
+  /-- Innerhalb der Zone, Beeinträchtigung festgestellt: Das Verbot gilt, eine Pflicht zur Zustimmung besteht nicht. Ob eine Ausnahme
+      dennoch erteilt werden dürfte, sagt der Wortlaut nicht (kein Umkehrschluss). -/
+  | keineAusnahmepflicht
   /-- Innerhalb der Zone, Ausnahme offen. -/
   | offen
   deriving DecidableEq, Repr
@@ -114,13 +123,13 @@ inductive Ergebnis1 where
 /-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
 instance : Verfeinerbar Ergebnis1 := Verfeinerbar.flach Ergebnis1.offen
 
-/-- § 48 Abs 1: `ausnahme` ist die Wertung, ob die Straßenverwaltung die Ausnahme zustimmt (Rücksichten der Straßenerhaltung
-    nicht beeinträchtigt). -/
-def abs1Pruefe (abstand : Nat) (ausnahme : Wertung) : Ergebnis1 :=
+/-- § 48 Abs 1: ‚nichtBeeintraechtigt‘ ist die Wertung, ob durch die Ausnahme Rücksichten der Straßenerhaltung (§ 47 Abs 4) nicht
+    beeinträchtigt werden (`ja`: nicht beeinträchtigt). -/
+def abs1Pruefe (abstand : Nat) (nichtBeeintraechtigt : Wertung) : Ergebnis1 :=
   if decide (abstand ≤ landesZone) then
-    match ausnahme with
-    | ja => .ausnahmeZulaessig
-    | nein => .verboten
+    match nichtBeeintraechtigt with
+    | ja => .ausnahmeZuzustimmen
+    | nein => .keineAusnahmepflicht
     | offen => .offen
   else .ausserhalbZone
 
@@ -128,9 +137,9 @@ def abs1Pruefe (abstand : Nat) (ausnahme : Wertung) : Ergebnis1 :=
 inductive Ergebnis2 where
   /-- Mindestentfernung von vier Metern eingehalten. -/
   | ausreichend
-  /-- Unterschritten, die Ausnahme kann in berücksichtigungswürdigen Fällen erteilt werden (Wertung ja, über der Untergrenze). -/
+  /-- Unterschritten, nicht unter der Untergrenze, und die geringere Entfernung ist zugelassen (Wertung `zugelassen` ja). -/
   | ausnahmeZulaessig
-  /-- Unterschritten, und die Ausnahme scheidet aus (Wertung nein oder unter der Untergrenze). -/
+  /-- Unterschritten, und keine geringere Entfernung ist zugelassen (Wertung nein) oder die Untergrenze ist unterschritten. -/
   | zuNah
   /-- Unterschritten, Ausnahme offen. -/
   | offen
@@ -139,12 +148,13 @@ inductive Ergebnis2 where
 /-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
 instance : Verfeinerbar Ergebnis2 := Verfeinerbar.flach Ergebnis2.offen
 
-/-- § 48 Abs 2: `ausnahme` ist die Wertung, ob die Straßenverwaltung auf Antrag eine geringere Entfernung zulässt. Fehlt im
-    Wortlaut eine Untergrenze (sonstige Anlagen), gilt die Untergrenze 0 (Lesart). -/
-def abs2Pruefe (anlage : Anlage) (abstand : Nat) (ausnahme : Wertung) : Ergebnis2 :=
+/-- § 48 Abs 2: `zugelassen` ist die Wertung, ob auf Antrag eine geringere Entfernung zugelassen ist (Straßenverwaltung „in
+    berücksichtigungswürdigen Fällen“, Ermessen; nach § 49 Abs 1 auch die Straßenbehörde). Fehlt im Wortlaut eine Untergrenze
+    (sonstige Anlagen), gilt die Untergrenze 0 (Lesart). -/
+def abs2Pruefe (anlage : Anlage) (abstand : Nat) (zugelassen : Wertung) : Ergebnis2 :=
   if decide (mindestEntfernung ≤ abstand) then .ausreichend
   else if decide ((ausnahmeUntergrenze anlage).getD 0 ≤ abstand) then
-    match ausnahme with
+    match zugelassen with
     | ja => .ausnahmeZulaessig
     | nein => .zuNah
     | offen => .offen
@@ -152,9 +162,9 @@ def abs2Pruefe (anlage : Anlage) (abstand : Nat) (ausnahme : Wertung) : Ergebnis
 
 /-! ## Sätze -/
 
-/-- **Satz (Zonengrenze, § 48 Abs 1):** Auf einer Landesstraße ist eine Anlage in 15,00 m Abstand ohne Ausnahme verboten, in
-    15,01 m liegt sie außerhalb der Zone. -/
-theorem abs1_grenze : abs1Pruefe 1500 nein = .verboten ∧ abs1Pruefe 1501 nein = .ausserhalbZone := by
+/-- **Satz (Zonengrenze, § 48 Abs 1):** Auf einer Landesstraße liegt eine Anlage in 15,00 m Abstand in der Zone (bei festgestellter
+    Beeinträchtigung: Verbot ohne Pflicht zur Ausnahme), in 15,01 m außerhalb. -/
+theorem abs1_grenze : abs1Pruefe 1500 nein = .keineAusnahmepflicht ∧ abs1Pruefe 1501 nein = .ausserhalbZone := by
   decide
 
 /-- **Satz (Mindestentfernung, § 48 Abs 2):** Bei 4,00 m ist die Entfernung eingehalten, bei 3,99 m nicht. -/
@@ -190,7 +200,7 @@ theorem abs1_monoton_exakt (abstand : Nat) :
     letI := Verfeinerbar.flach Ergebnis1.offen
     Monoton (abs1Pruefe abstand) ∧ Exakt (abs1Pruefe abstand) := by
   by_cases h : abstand ≤ landesZone
-  · exact flach_monoton_exakt Ergebnis1.offen (fun w : Wertung => w) (fun _ => .ausnahmeZulaessig) (fun _ => .verboten)
+  · exact flach_monoton_exakt Ergebnis1.offen (fun w : Wertung => w) (fun _ => .ausnahmeZuzustimmen) (fun _ => .keineAusnahmepflicht)
       (fun w => by cases w <;> simp [abs1Pruefe, h]) (fun _ _ hw => hw) exakt_wertung
       (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by decide) (fun _ => by decide) (fun _ _ => by decide)
   · have hc : ∀ w, abs1Pruefe abstand w = .ausserhalbZone := fun w => by simp [abs1Pruefe, h]
@@ -219,17 +229,18 @@ theorem abs2_monoton_exakt (anlage : Anlage) (abstand : Nat) :
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Beispiel: Ein Gebäude in 10 m Abstand von einer Landesstraße außerhalb des Ortsgebiets ist ohne Ausnahme verboten. -/
-example : abs1Pruefe 1000 nein = .verboten := by decide
+/-- Beispiel: Ein Gebäude in 10 m Abstand von einer Landesstraße außerhalb des Ortsgebiets, das Rücksichten der Straßenerhaltung
+    beeinträchtigt: Das Verbot gilt, und die Straßenverwaltung muss keine Ausnahme zustimmen. -/
+example : abs1Pruefe 1000 nein = .keineAusnahmepflicht := by decide
 
-/-- Beispiel: Eine Einfriedung in 1 m Abstand von einer anderen Straße ist mit Ausnahme zulässig. -/
+/-- Beispiel: Eine Einfriedung in 1 m Abstand von einer anderen Straße ist zulässig, wenn die geringere Entfernung zugelassen ist. -/
 example : abs2Pruefe .einfriedung 100 ja = .ausnahmeZulaessig := by decide
 
-/-- Beispiel: Eine Ausnahme ist für die Straßenverwaltung offen, wenn die Rücksichten offen sind. -/
+/-- Beispiel: Ist offen, ob die Rücksichten beeinträchtigt werden, bleibt das Ergebnis offen. -/
 example : abs1Pruefe 1200 offen = .offen := by decide
 
-/-- Beispiel: In 15 m Abstand mit Wertung ja ist die Ausnahme zu erteilen (Abs 1 Satz 2). -/
-example : abs1Pruefe 1500 ja = .ausnahmeZulaessig := by decide
+/-- Beispiel: In 15 m Abstand, Rücksichten nicht beeinträchtigt: der Ausnahme ist zuzustimmen (Abs 1 Satz 2). -/
+example : abs1Pruefe 1500 ja = .ausnahmeZuzustimmen := by decide
 
 /-- Beispiel: Ein Gebäude in 3 m Abstand, Wertung offen: offen. -/
 example : abs2Pruefe .gebaeude 300 offen = .offen := by decide

@@ -36,20 +36,26 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt am 16. 12. 2026 (Leser r1216-2, VwGH; Lvwg und Vfgh nicht abgefragt): Wortsuche `Tiroler Straßengesetz Abstand`,
+Abgefragt am 16. 12. 2026 (VwGH; Lvwg und Vfgh nicht abgefragt): Wortsuche `Tiroler Straßengesetz Abstand`,
 19 Treffer. Gelesen wurde nur VwGH Ra 2021/06/0195, 19. 10. 2023: Er nennt § 49 nicht; der „Abstand“ dort betrifft die Belagsränder.
 Die übrigen Treffer (u. a. Ra 2016/06/0113) wurden nicht gelesen. Keine Entscheidung zu § 49 Abs 2 bis 4 gefunden. Alles Folgende
 stützt sich allein auf den Wortlaut.
 
 ## Befunde
 
-* **Der Abstand hängt an der Straßenart und an der Anlage (`mindest_tabelle`):** Auf Landesstraßen B und L sind oberirdische
-  Anlagen 10 m entfernt zu halten, auf anderen Straßen 5 m; unterirdische Anlagen auf allen Landesstraßen 3 m. Die Grenzen gehören
+* **Der Abstand hängt an der Straßenart und an der Anlage (`mindest_tabelle`):** Auf Landesstraßen B (Freilandstrecke) und L sind
+  oberirdische bauliche Anlagen außer Einfriedungen 10 m entfernt zu halten, auf anderen Straßen 5 m; unterirdische Anlagen auf allen
+  Landesstraßen 3 m. Die Grenzen gehören
   zur Zone, die man einhalten muss („mindestens“ heißt Abstand ≥ Grenze; der Satz prüft je die Grenze und einen Zentimeter
   darunter). Abstände rechnet das Modell in ganzen Zentimetern.
 * **Für Einfriedungen auf Landesstraßen L gibt es keine feste Grenze (`einfriedung_landes_l_offen`):** Abs 2 lit a nimmt sie aus,
   Abs 5 lässt die Behörde einen Abstand im Einzelfall festsetzen (höchstens 10 m). Unter 10 m sagt das Modell „nicht geregelt“;
   ab 10 m ist jeder Abstand eingehalten, den die Behörde nach Abs 5 festsetzen darf („ausreichend“).
+* **Einfriedungen an Landesstraßen B hängen ebenfalls an einer Lesart (`einfriedung_landes_b_lesart`):** Abs 2 Satz 1 nimmt
+  Einfriedungen nicht aus und nennt nur Abs 4 („unbeschadet des Abs. 4“), was für 10 m spricht. Abs 5 Satz 2 begrenzt aber die
+  Festsetzung für Einfriedungen „bei Landesstraßen“ auf höchstens 10 m, was neben einem festen Abstand von 10 m kaum Raum hätte, und
+  Abs 6 knüpft die Beseitigung nur an „Abs. 2 lit. a oder b oder nach Abs. 4“, nicht an Satz 1. Unter 10 m ist das Ergebnis
+  `lesartOffen`, ab 10 m „ausreichend“.
 * **Einfriedungen an übrigen Straßen hängen an einer offenen Lesart (`einfriedung_uebrige_lesart`):** Abs 2 lit a lässt sich so
   lesen, dass nur Einfriedungen an Landesstraßen L ausgenommen sind (dann 5 m), oder so, dass Einfriedungen insgesamt ausgenommen
   sind und nur Abs 5 gilt („von Landesstraßen L mindestens 10 m, von den übrigen Straßen mindestens 5 m“ als Abstandsangabe, und
@@ -59,15 +65,17 @@ stützt sich allein auf den Wortlaut.
   kann weniger zustimmen, aber nicht unter 5 m bei Neu- und Zubauten von Gebäuden an Landesstraßen. Bei anderen Anlagen und Straßen
   nennt der Wortlaut keine Untergrenze; das Modell liest das als Zustimmung ohne Untergrenze (Lesart). Die Zustimmung ist dann
   Wertung (ja/nein/offen), wie bei den übrigen Fällen.
-* **Offen nur, wo die Zustimmung entscheidet (`pruefe_monoton_exakt`):** Bei festen Tatsachen ist `pruefe` in der Wertung monoton
-  und exakt; offen ist das Ergebnis nur zwischen Untergrenze und Mindestabstand bei offener Zustimmung.
+* **Offen in der Zustimmung nur, wo sie entscheidet (`pruefe_monoton_exakt`):** Bei festen Tatsachen ist `pruefe` in der Wertung
+  der Zustimmung monoton und exakt; offen in dieser Wertung ist das Ergebnis nur zwischen Untergrenze und Mindestabstand bei offener
+  Zustimmung. Daneben bleibt `lesartOffen` für die Einfriedungen (offene Lesart, unabhängig von der Zustimmung).
 * **Im Bauland gilt grundsätzlich die Bauordnung:** Nach Abs 1 gilt dort die Tiroler Bauordnung 2022; Abs 2 Satz 1 („Abweichend vom
   Abs. 1“) regelt aber Landesstraßen B auf Freilandstrecken auch dort. Das Modell rechnet für das Bauland nichts, sondern sagt
   „nicht modelliert“.
 
 ## Nicht modelliert
 
-* **Tiroler Bauordnung 2022 (Abs 1):** Abstände im Bauland und in Bebauungsplangebieten.
+* **Tiroler Bauordnung 2022 (Abs 1):** Abstände im Bauland, auf Sonder- und Vorbehaltsflächen und in Freilandgebieten mit
+  Bebauungsplan; das Modell fasst all das unter `Lage.bauland`.
 * **Landesstraßen B nur auf Freilandstrecken (Abs 2 Satz 1):** Die 10 m gelten für Landesstraßen B auf den als Freilandstraßen im
   Sinn der StVO 1960 geltenden Strecken. Das Modell rechnet für Landesstraßen B stets mit 10 m, ohne die Strecke zu prüfen
   (Lesart: Freilandstrecke angenommen); für andere Strecken einer Landesstraße B käme nach dem Wortlaut („von den übrigen
@@ -75,14 +83,15 @@ stützt sich allein auf den Wortlaut.
 * **Abs 8 (sinngemäße Geltung für Stellplätze, Aufschüttungen, ortsfeste Anlagen):** nicht modelliert.
 * **Abs 5 (Festsetzung für Einfriedungen) und Abs 3 (Messpunkt):** Die Festsetzung im Einzelfall ist nicht modelliert, nur ihre
   Höchstgrenzen (Satz 2); das Modell nimmt den Abstand vom gemessenen Punkt.
-* **Einfriedungen auf Landesstraßen B:** Abs 2 Satz 1 nimmt Einfriedungen nicht aus und nennt nur Abs 4, nicht Abs 5; das Modell
-  rechnet sie als oberirdische bauliche Anlagen mit 10 m (Wortlaut von Satz 1; dass Abs 5 auch hier gelten soll, ist nicht
-  modelliert).
 * **Abs 4 Satz 3 und 4 (schriftlich, Beschränkungen):** nicht modelliert.
-* **Abs 6 (Beseitigung) und Abs 7 (Einfriedung):** nur der Wortlaut; das Modell beschreibt die Folge nicht.
+* **Merkmale der Wertung:** Die Schutzinteressen der Straße (§ 2 Abs 9) und das Ermessen („kann … zustimmen“) stehen in einer
+  Wertung `zustimmung` (`ja`: der Straßenverwalter stimmt zu), nicht je Merkmal.
+* **Abs 6 (Beseitigung) und Abs 7 (Einfriedung):** nicht modelliert; das Modell beschreibt die Folge nicht. Dass Abs 6 Abs 2 Satz 1
+  nicht nennt, ist eine Wortlautfrage (siehe Befund zu Landesstraßen B).
+* **§ 50 (Ablagerungen und Bäume an Straßen):** eigener Abstand von 5 m, nicht modelliert.
 -/
 
--- Modultabelle: § 49 Tiroler Straßengesetz | `mindest_tabelle`, `zustimmung_untergrenze_gebaeude`, `einfriedung_landes_l_offen`, `einfriedung_uebrige_lesart`, `pruefe_monoton_exakt`
+-- Modultabelle: § 49 Tiroler Straßengesetz | `mindest_tabelle`, `zustimmung_untergrenze_gebaeude`, `einfriedung_landes_l_offen`, `einfriedung_landes_b_lesart`, `einfriedung_uebrige_lesart`, `pruefe_monoton_exakt`
 
 namespace AustrianLawLean.TirStrG.Bauabstand
 
@@ -92,7 +101,7 @@ open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Straßenart nach § 49 Abs 2. -/
 inductive Strasse where
-  /-- Landesstraße B. -/
+  /-- Landesstraße B; das Modell nimmt an, dass die Strecke als Freilandstraße im Sinn der StVO 1960 gilt (Abs 2 Satz 1). -/
   | landesB
   /-- Landesstraße L. -/
   | landesL
@@ -112,17 +121,22 @@ inductive Anlage where
   | unterirdisch
   deriving DecidableEq, Repr
 
-/-- Lage: im Bauland oder Bebauungsplangebiet (dann Tiroler Bauordnung, nicht modelliert) oder im Freiland. -/
+/-- Lage nach § 49 Abs 1. -/
 inductive Lage where
+  /-- Außerhalb des Bereichs nach Abs 1: kein Bauland, keine Sonder- oder Vorbehaltsfläche, kein Freiland mit Bebauungsplan. -/
   | freiland
+  /-- Im Bereich nach Abs 1 (Bauland, Sonder- und Vorbehaltsflächen, Freiland mit Bebauungsplan): Tiroler Bauordnung 2022, nicht
+      modelliert; dort gilt Abs 2 Satz 1 für Landesstraßen B auf Freilandstrecken trotzdem („Abweichend vom Abs. 1“), auch das
+      rechnet das Modell nicht. -/
   | bauland
   deriving DecidableEq, Repr
 
 /-- § 49 Abs 2: Mindestabstand in Zentimetern ohne Zustimmung (alle Abstände des Moduls sind ganze Zentimeter, gemessen nach
-    Abs 3). `none`: der Wortlaut nennt für diese Kombination keine feste Grenze (Einfriedung an Landesstraße L: Abs 2 lit a nimmt
-    sie aus; unterirdische Anlage an übrigen Straßen: lit b nennt nur Landesstraßen; Einfriedung an übrigen Straßen: offene
-    Lesart, siehe `pruefe`). -/
+    Abs 3). `none`: der Wortlaut nennt für diese Kombination keine sichere feste Grenze (Einfriedung an Landesstraße L: Abs 2 lit a
+    nimmt sie aus; unterirdische Anlage an übrigen Straßen: lit b nennt nur Landesstraßen; Einfriedung an Landesstraße B oder an
+    übrigen Straßen: offene Lesart, siehe `ohneZustimmung`). -/
 def mindestAbstand : Strasse → Anlage → Option Nat
+  | .landesB, .einfriedung => none
   | .landesB, .unterirdisch => some 300
   | .landesB, _ => some 1000
   | .landesL, .einfriedung => none
@@ -150,7 +164,7 @@ def einfriedungHoechst : Strasse → Nat
 inductive Ergebnis where
   /-- Mindestabstand eingehalten (bei Einfriedungen ohne feste Grenze: kein nach Abs 5 zulässiger Abstand ist größer). -/
   | ausreichend
-  /-- Unterschritten, der Straßenverwalter kann zustimmen (Wertung ja, über der Untergrenze, Ermessen). -/
+  /-- Unterschritten, nicht unter der Untergrenze, und der Straßenverwalter stimmt dem geringeren Abstand zu (Wertung ja). -/
   | zustimmungZulaessig
   /-- Unterschritten, ohne Zustimmung oder unter der Untergrenze: Verstoß gegen Abs 2; Abs 6 knüpft daran die Beseitigung auf
       Antrag des Straßenverwalters (das Modell rechnet die Folge nicht). -/
@@ -158,8 +172,8 @@ inductive Ergebnis where
   /-- Keine feste Grenze im Wortlaut (Einfriedung auf Landesstraße L unter 10 m: Abs 5 Einzelfall; unterirdische Anlage an einer
       übrigen Straße). -/
   | nichtGeregelt
-  /-- Einfriedung an einer übrigen Straße unter 5 m: Ob Abs 2 lit a sie mit 5 m erfasst oder nur Abs 5 gilt, ist eine offene Lesart
-      (Dateikopf); das Modell entscheidet sie nicht. -/
+  /-- Einfriedung an einer Landesstraße B unter 10 m oder an einer übrigen Straße unter 5 m: Ob Abs 2 sie mit einem festen Abstand
+      erfasst oder nur Abs 5 gilt, ist eine offene Lesart (Dateikopf); das Modell entscheidet sie nicht. -/
   | lesartOffen
   /-- Im Bauland gilt die Tiroler Bauordnung; nicht modelliert. -/
   | imBaulandNichtModelliert
@@ -178,6 +192,8 @@ def ohneZustimmung (lage : Lage) (strasse : Strasse) (anlage : Anlage) (abstand 
   | .bauland => some .imBaulandNichtModelliert
   | .freiland =>
     match strasse, anlage with
+    | .landesB, .einfriedung =>
+      some (if decide (einfriedungHoechst .landesB ≤ abstand) then .ausreichend else .lesartOffen)
     | .landesL, .einfriedung =>
       some (if decide (einfriedungHoechst .landesL ≤ abstand) then .ausreichend else .nichtGeregelt)
     | .andere, .einfriedung =>
@@ -190,8 +206,9 @@ def ohneZustimmung (lage : Lage) (strasse : Strasse) (anlage : Anlage) (abstand 
         else if decide ((zustimmungUntergrenze strasse anlage).getD 0 ≤ abstand) then none
         else some .zuNah
 
-/-- § 49 Abs 2 bis 5. `zustimmung` ist die Wertung, ob der Straßenverwalter einem geringeren Abstand zustimmt (Abs 4: soweit mit
-    den Schutzinteressen der Straße vereinbar); sie zählt nur, wo `ohneZustimmung` kein Ergebnis liefert. -/
+/-- § 49 Abs 2 bis 5. `zustimmung` ist die Wertung, ob der Straßenverwalter einem geringeren Abstand zustimmt (`ja`: er stimmt zu;
+    Abs 4: er „kann“ zustimmen, soweit dies mit den Schutzinteressen der Straße vereinbar ist); sie zählt nur, wo `ohneZustimmung`
+    kein Ergebnis liefert. -/
 def pruefe (lage : Lage) (strasse : Strasse) (anlage : Anlage) (abstand : Nat) (zustimmung : Wertung) : Ergebnis :=
   match ohneZustimmung lage strasse anlage abstand with
   | some e => e
@@ -214,7 +231,9 @@ theorem mindest_tabelle :
       pruefe .freiland .andere .oberirdisch 500 nein = .ausreichend ∧
       pruefe .freiland .andere .oberirdisch 499 nein = .zuNah ∧
       pruefe .freiland .landesB .oberirdisch 1000 nein = .ausreichend ∧
-      pruefe .freiland .landesB .oberirdisch 999 nein = .zuNah := by
+      pruefe .freiland .landesB .oberirdisch 999 nein = .zuNah ∧
+      pruefe .freiland .landesB .unterirdisch 300 nein = .ausreichend ∧
+      pruefe .freiland .landesB .unterirdisch 299 nein = .zuNah := by
   decide
 
 /-- **Satz (Untergrenze der Zustimmung, § 49 Abs 4):** Bei Gebäuden an Landesstraßen ist die Zustimmung bis 5 m zulässig, darunter
@@ -222,6 +241,8 @@ theorem mindest_tabelle :
 theorem zustimmung_untergrenze_gebaeude :
     pruefe .freiland .landesB .gebaeude 500 ja = .zustimmungZulaessig ∧
       pruefe .freiland .landesB .gebaeude 499 ja = .zuNah ∧
+      pruefe .freiland .landesL .gebaeude 500 ja = .zustimmungZulaessig ∧
+      pruefe .freiland .landesL .gebaeude 499 ja = .zuNah ∧
       pruefe .freiland .andere .gebaeude 200 ja = .zustimmungZulaessig ∧
       pruefe .freiland .andere .gebaeude 200 nein = .zuNah := by
   decide
@@ -232,6 +253,16 @@ theorem einfriedung_landes_l_offen :
     pruefe .freiland .landesL .einfriedung 0 nein = .nichtGeregelt ∧
       pruefe .freiland .landesL .einfriedung 999 ja = .nichtGeregelt ∧
       pruefe .freiland .landesL .einfriedung 1000 nein = .ausreichend := by
+  decide
+
+/-- **Satz (Einfriedung an Landesstraße B, offene Lesart):** Unter 10 m hängt das Ergebnis an der Lesart von Abs 2 Satz 1 und
+    Abs 5 und bleibt offen, auch mit Zustimmung; ab 10 m sind beide Lesarten eingehalten. Eine sonstige oberirdische Anlage in
+    demselben Abstand ist dagegen zu nah. -/
+theorem einfriedung_landes_b_lesart :
+    pruefe .freiland .landesB .einfriedung 999 nein = .lesartOffen ∧
+      pruefe .freiland .landesB .einfriedung 0 ja = .lesartOffen ∧
+      pruefe .freiland .landesB .einfriedung 1000 nein = .ausreichend ∧
+      pruefe .freiland .landesB .oberirdisch 999 nein = .zuNah := by
   decide
 
 /-- **Satz (Einfriedung an übrigen Straßen, offene Lesart):** Unter 5 m hängt das Ergebnis an der Lesart von Abs 2 lit a und bleibt

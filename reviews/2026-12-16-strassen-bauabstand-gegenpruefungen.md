@@ -4,8 +4,8 @@ Gemini nicht verfügbar (Kontingent erschöpft). Frische Claude-Agenten nach dem
 
 # Review (Claude 1): Bauabstand OÖ, Kärnten, Steiermark, Tirol und Fragen/Strassen
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` gegen die RIS-Seiten unter
-`fleet/state/ris-web/strassen-bauabstand-vier-laender/A*-par*.html.txt`. Nichts gebaut, keine Datei geändert.
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` gegen die abgerufenen RIS-Seiten der zitierten Paragraphen. Nichts
+gebaut, keine Datei geändert.
 
 ## Allgemein bestätigt (kein Fund)
 
