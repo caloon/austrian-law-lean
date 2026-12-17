@@ -102,8 +102,8 @@
    "menuename": "Section Control",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Verordnungen, die eine Messstrecke für die abschnittsbezogene Geschwindigkeitsüberwachung (Section Control) auf einer Autobahn oder Schnellstraße festlegen.",
-   "regel": {"titel": "^Section Control-Messstreckenverordnung", "typ": ["V"], "kreis": ["Bund"]},
-   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Section Control-Messstreckenverordnung“.",
+   "regel": {"titel": "^(\\d+\\.\\s)?Section Control-Messstreckenverordnung", "typ": ["V"], "kreis": ["Bund"]},
+   "regel_text": "Typ V im Bundesrecht, Kurztitel beginnt mit „Section Control-Messstreckenverordnung“ (auch mit vorangestellter Zählung wie „2. Section Control-Messstreckenverordnung“).",
    "rechtsgrundlagen": [["Bund", "10011336"], ["Bund", "20002988"]],
    "karte": "section-control",
    "grafik": "section-control"

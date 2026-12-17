@@ -1391,7 +1391,7 @@ class TestSectionControl(unittest.TestCase):
         self.assertEqual([gf.sc_meter(x) for x in ("73,05", "7", "0,5", "0,23", "321,34")], [73050, 7000, 500, 230, 321340])
         self.assertEqual(gf.sc_laenge("auf einer Länge von 4,5 km"), 4500)
         self.assertEqual(gf.sc_laenge("mit einer Länge von 800 m"), 800)
-        self.assertIsNone(gf.sc_laenge(SC_P1_KLAGENFURT))          # keine der 44 Verordnungen nennt eine Länge
+        self.assertIsNone(gf.sc_laenge(SC_P1_KLAGENFURT))          # keine der 45 Verordnungen nennt eine Länge
 
     def test_titel_strasse(self) -> None:
         self.assertEqual(gf.sc_titel_strasse("Section Control-Messstreckenverordnung A 9 Schartnerkogeltunnel 2023"), ("A", 9))
@@ -1418,6 +1418,14 @@ class TestSectionControl(unittest.TestCase):
         self.assertIsNone(gf.sc_abschnitte(SC_P1_HUMMELHOF))
         self.assertIsNone(gf.sc_abschnitte("§ 1. ... festgelegt: 1. die Strecke von km 1,0 bzw. km 2,0 bis km 3,0."))
         self.assertIsNone(gf.sc_abschnitte("§ 1. ... 2. für die Fahrtrichtung Krems der Abschnitt der Richtungsfahrbahn Krems zwischen k 2,745 und km 6,725."))
+
+    def test_abschnitte_knoten_allgemein_nicht_geraten(self) -> None:
+        # ein Knoten als Ortsangabe (nicht als Name der Richtungsfahrbahn) gilt für jeden Knoten, nicht nur für Linz, Stockerau und Prater
+        for knoten in ("Knoten Vösendorf", "Knoten Haid", "Knotens Asten"):
+            self.assertIsNone(gf.sc_abschnitte(f"§ 1. Im Bereich des {knoten} wird der Abschnitt zwischen km 1,0 und km 2,0 festgelegt."), knoten)
+        # als Name der Richtungsfahrbahn oder der Fahrtrichtung bleibt er lesbar
+        self.assertEqual(gf.sc_abschnitte("§ 1. ... festgelegt: auf der Richtungsfahrbahn Knoten Haid der Abschnitt zwischen km 1,0 und km 2,0."),
+                         [gf.ScAbschnitt("Knoten Haid", False, None, 1000, 2000, None)])
 
     def test_abschnitte_eine_kilometerangabe_ohne_paar_ist_nicht_gelesen(self) -> None:
         self.assertIsNone(gf.sc_abschnitte("§ 1. Messstrecke ist der Abschnitt von km 5,0 der A 2 Süd Autobahn."))
@@ -1448,6 +1456,26 @@ class TestSectionControl(unittest.TestCase):
         self.assertIsNone(gf.sc_inkraft_text(["§ 3. Die Verordnung wird aufgehoben."]))
         self.assertEqual(gf.sc_aufhebungen(["§ 3. Die Verordnung (Section Control-Messstreckenverordnung Nordumfahrung Klagenfurt 2017-2018) vom 22. September 2017, BGBl. II Nr. 260/2017, wird aufgehoben."]),
                          [gf.ScAufhebung(("II", 260, 2017), None)])
+
+    def test_eigenes_ausserkrafttreten(self) -> None:
+        """BGBl. II Nr. 273/2021 (S 33), § 3: ein Teil der Verordnung tritt selbst außer Kraft; BGBl. II Nr. 380/2016 und 429/2008 sind Aufhebungen anderer Verordnungen, kein eigenes Ende."""
+        t273 = ("§ 3. § 1 Z 1 lit. a und Z 2 sowie § 2 tritt mit Ablauf des Tages der Kundmachung in Kraft. § 1 Z 1 lit. b tritt mit 25. August 2021 in Kraft; "
+                "§ 1 Z 1 lit. a tritt mit Ablauf des 22. August 2021 außer Kraft.")
+        self.assertEqual(gf.sc_ausser_kraft_text([t273]), gf.ScAusserKraft("2021-08-22", True))
+        self.assertEqual(gf.sc_aufhebungen([t273]), [])                      # keine BGBl.-Fundstelle: keine Aufhebung einer anderen Verordnung
+        self.assertEqual(gf.sc_ausser_kraft_text(["§ 3. Diese Verordnung tritt mit Ablauf des 31.12.2030 außer Kraft."]), gf.ScAusserKraft("2030-12-31", False))
+        self.assertEqual(gf.sc_ausser_kraft_text(["§ 3. (1) Diese Verordnung tritt mit 24.8.2017 in Kraft. (2) Diese Verordnung tritt mit Ablauf des 1. März 2031 außer Kraft."]),
+                         gf.ScAusserKraft("2031-03-01", False))
+        t380 = ("§ 3. Diese Verordnung tritt mit 24.8.2017 in Kraft; die Verordnung des Bundesministers für Verkehr, Innovation und Technologie vom 12. Dezember 2016, "
+                "BGBl. II Nr. 380/2016, tritt mit Ablauf des 23.8.2017 außer Kraft.")
+        self.assertIsNone(gf.sc_ausser_kraft_text([t380]))
+        self.assertIsNone(gf.sc_ausser_kraft_text(["§ 3. Die Verordnung wird aufgehoben."]))
+
+    def test_titel_mit_zaehlung(self) -> None:
+        """„2. Section Control-Messstreckenverordnung A 4 Fischamend-Bruck 2022“ (BGBl. II Nr. 278/2022; im RIS mit geschütztem Leerzeichen): der Präfix wird auch mit der Zählung entfernt."""
+        kt = "2.\xa0Section Control-Messstreckenverordnung A\xa04 Fischamend-Bruck 2022"
+        self.assertEqual(gf.sc_titel_strasse(kt), ("A", 4))
+        self.assertEqual([n for n, _, _ in gf.sc_orte(kt, "x", "")], ["Fischamend", "Bruck"])
 
     def test_aufhebung_nennt_die_fassung_nicht_als_eigene(self) -> None:
         self.assertEqual(gf.sc_aufhebungen([self.quelle().text("NOR40175340")]), [gf.ScAufhebung(("II", 169, 2007), "2015-10-15")])
@@ -1502,7 +1530,7 @@ class TestSectionControl(unittest.TestCase):
             text = gf.section_control_lean(self.quelle(), [])
         self.assertIn("def daten : List Verordnung := [", text)
         self.assertIn('gesetzesnummer := "20010150", nor := "NOR40200435", bestimmungen := ["NOR40200432", "NOR40200433", "NOR40200434"]', text)
-        self.assertIn("ausgabe := some ⟨2018, 2, 23⟩, inkraft := ⟨2018, 2, 24⟩, inkraftText := none", text)
+        self.assertIn("ausgabe := some ⟨2018, 2, 23⟩, inkraft := ⟨2018, 2, 24⟩, inkraftText := none,\n    ausserKraftText := none,", text)
         self.assertIn('grundlage := some ⟨"98a", "1", none, none⟩', text)
         self.assertIn("einrichtung := some .bildverarbeitend, ankuendigung := some .ankuendigen", text)
         self.assertIn('abschnitte := some [⟨some "Wien", false, some "Italien", 321340, 327550, none⟩, ⟨some "Wien", false, some "Wien", 327570, 321550, none⟩]', text)

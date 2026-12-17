@@ -2371,11 +2371,11 @@ def vfgh_lean(q: Quelle, offen: list[str]) -> str:
 # („Section Control“) festlegt (§ 98a Abs 1 StVO 1960; zwei ältere Verordnungen stützen sich auf § 100 Abs 5b StVO 1960). Was ein Muster nicht
 # sicher trifft, ist `None`: Abschnitte mit Rampen, „bzw.“ oder Anmerkungen des RIS werden nicht zerlegt (`sc_abschnitte`), nie geraten.
 
-SC_PRAEFIX = re.compile(r"^Section Control-?\s?Messstreckenverordnung\s*")
+SC_PRAEFIX = re.compile(r"^(?:\d\.\s*)?Section Control-?\s?Messstreckenverordnung\s*")      # auch „2. Section Control-Messstreckenverordnung …“ (BGBl. II Nr. 278/2022)
 SC_STRASSE = re.compile(r"(?<![\w.])(?P<a>[AS]) ?(?P<n>\d{1,3})(?![\w])")
 SC_STRASSE_TEXT = re.compile(r"(?:\bder|\bauf der|\bim Zuge der) (?P<a>[AS]) ?(?P<n>\d{1,3})(?![\w])")
 SC_KM = r"(?P<{n}>\d{{1,3}}(?:,\d{{1,3}})?)"
-SC_KOMPLEX = re.compile(r"Rampe|bzw\.|Anm\.|Anschlussstelle|\bk\s+\d|Knotens? (?:Linz|Stockerau|Prater)")
+SC_KOMPLEX = re.compile(r"Rampe|bzw\.|Anm\.|Anschlussstelle|\bk\s+\d|(?<!Richtungsfahrbahn )(?<!Fahrtrichtung )Knotens? [A-ZÄÖÜ]")
 SC_ITEM_KM = re.compile(r"km\s*" + SC_KM.format(n="a") + r"\s+(?:und|bis)\s+(?:km\s*)?" + SC_KM.format(n="b"))
 _SC_NAME = r"[A-ZÄÖÜ][\wäöüß.-]*(?: [A-ZÄÖÜ][\wäöüß.-]*)*"
 SC_FAHRBAHN = re.compile(r"Richtungsfahrbahn (?P<n>" + _SC_NAME + ")")
@@ -2524,6 +2524,27 @@ def sc_inkraft_text(texte: list[str]) -> str | None:
 
 
 @dataclass
+class ScAusserKraft:
+    mit_ablauf: str                                    # der Tag, mit dessen Ablauf die Verordnung (oder ein Teil) außer Kraft tritt
+    teilweise: bool                                    # nur ein Teil („§ 1 Z 1 lit. a tritt mit Ablauf des 22. August 2021 außer Kraft“), nicht „Diese Verordnung“
+
+
+def sc_ausser_kraft_text(texte: list[str]) -> ScAusserKraft | None:
+    """Das Außerkrafttreten, das die Verordnung für sich selbst nennt („§ 1 Z 1 lit. a tritt mit Ablauf des 22. August 2021 außer Kraft“, „Diese
+    Verordnung tritt mit Ablauf des … außer Kraft“): ein Satz mit „tritt mit Ablauf des <Tag> außer Kraft“, in dem keine BGBl.-Fundstelle steht
+    (sonst hebt die Verordnung eine andere auf, `sc_aufhebungen`). `None`, wo keiner steht; bei mehreren der erste (die Gruppe hat nur einen Fall)."""
+    for t in texte:
+        for seg in re.split(r"(?<=aufgehoben\.)\s+|(?<=Kraft\.)\s+|;\s+|\s+(?=\(\d\)\s)", " ".join(t.split())):
+            if "BGBl." in seg:
+                continue
+            for muster in (SC_DATUM_WORT, SC_DATUM_ZIFFERN):
+                m = re.search(r"tritt mit Ablauf des " + muster.pattern + r"\s+außer Kraft", seg)
+                if m:
+                    return ScAusserKraft(sc_datum(m), "Diese Verordnung tritt mit Ablauf" not in seg)
+    return None
+
+
+@dataclass
 class ScAufhebung:
     bgbl: tuple[str, int, int]
     mit_ablauf: str | None                             # „tritt mit Ablauf des 23.8.2017 außer Kraft“ (Tag, nach dessen Ablauf die Wirkung endet)
@@ -2629,6 +2650,7 @@ class Sc:
     ausgabe: str | None
     inkraft: str
     inkraft_text: str | None
+    ausser_kraft_text: ScAusserKraft | None
     grundlage: ScGrundlage | None
     einrichtung: str | None
     ankuendigung: str | None
@@ -2664,7 +2686,7 @@ def sc(q: Quelle, e: Eintrag, offen: list[str]) -> Sc:
     langtitel = re.sub(r"\s+", " ", k0["titel"].split("<br/>")[0].replace("\xa0", " "))
     strassen = sc_strassen(p1)
     abschnitte = sc_abschnitte(p1)
-    v = Sc(e.gesetzesnummer, k0["nor"], [f["nor"] for f in rest], k0["kurztitel"], nr, jahr, ausgabe, k0["inkraft"], sc_inkraft_text(bodies),
+    v = Sc(e.gesetzesnummer, k0["nor"], [f["nor"] for f in rest], k0["kurztitel"], nr, jahr, ausgabe, k0["inkraft"], sc_inkraft_text(bodies), sc_ausser_kraft_text(bodies),
            sc_grundlage(q.text(k0["nor"])), sc_einrichtung(p1), sc_ankuendigung(bodies), sc_titel_strasse(k0["kurztitel"]), strassen, abschnitte,
            sc_aufhebungen([t for f, t in texte.items() if f != "§ 1" and t] + ([p1] if "Anm." in p1 else [])), sc_orte(k0["kurztitel"], langtitel, p1),
            k0["aenderung"])
@@ -2717,6 +2739,7 @@ def section_control_lean(q: Quelle, offen: list[str]) -> str:
                  f"    gesetzesnummer := {lean_string(v.gesetzesnummer)}, nor := {lean_string(v.nor)}, "
                  f"bestimmungen := [{', '.join(lean_string(x) for x in v.nors)}],\n"
                  f"    ausgabe := {lean_datum(v.ausgabe)}, inkraft := {lean_datum_pflicht(v.inkraft)}, inkraftText := {lean_datum(v.inkraft_text)},\n"
+                 f"    ausserKraftText := {'none' if v.ausser_kraft_text is None else 'some ⟨' + lean_datum_pflicht(v.ausser_kraft_text.mit_ablauf) + ', ' + ('true' if v.ausser_kraft_text.teilweise else 'false') + '⟩'},\n"
                  f"    grundlage := {lean_sc_grundlage(v.grundlage)},\n"
                  f"    einrichtung := {'none' if v.einrichtung is None else 'some .' + v.einrichtung}, "
                  f"ankuendigung := {'none' if v.ankuendigung is None else 'some .' + v.ankuendigung},\n"

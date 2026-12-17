@@ -607,6 +607,14 @@ SC_ORTE = re.compile(r"\n    orte := \[(.*?)\],\n")
 SC_ORT = re.compile(r'⟨"((?:[^"\\]|\\.)*)", \.(ort|knoten|anschlussstelle|bauwerk), \.(titel|text)⟩')
 SC_STRASSEN = re.compile(r"\n    titelStrasse := .*?strassen := (none|some \[(.*?)\]),\n")
 SC_STRASSE = re.compile(r"⟨\.(autobahn|schnellstrasse), (\d+)⟩")
+SC_ABSCHNITTE = re.compile(r"\n    abschnitte := (?:none|some \[(.*?)\]),\n")
+SC_ABSCHNITT = re.compile(r'⟨(?:some "[^"]*"|none), (?:true|false), (?:some "[^"]*"|none), (\d+), (\d+), (?:some "[^"]*"|none)⟩')
+# Die Länder, durch die die Straße führt (nur die Straßen, deren Verlauf die Titel der Gruppe `strassenverlauf` eindeutig auf diese Länder
+# beschränken); sie entscheiden bei mehrdeutigen Namen („Gmünd“, „Heiligenkreuz“) und weisen Treffer in anderen Ländern ab („Urfahr“).
+SC_STRASSE_LAENDER = {"A 7": {"Oberösterreich"}, "A 8": {"Oberösterreich"}, "A 9": {"Oberösterreich", "Steiermark"},
+                      "A 10": {"Salzburg", "Kärnten"}, "A 12": {"Tirol"}, "A 14": {"Vorarlberg"}, "A 21": {"Niederösterreich"},
+                      "A 23": {"Wien"}, "S 6": {"Niederösterreich", "Steiermark"}, "S 33": {"Niederösterreich"}}
+SC_ABSTAND_KM = 10.0  # um so viel darf ein Treffer, der keine Gemeinde mit diesem Namen ist, weiter weg liegen als die längste Messstrecke
 
 
 def mehrdeutige_gemeinden(orte: Orte, name: str) -> list[dict]:
@@ -633,7 +641,10 @@ def section_control_instanzen(pfad: Path) -> dict[str, dict]:
             continue
         o = SC_ORTE.search(block)
         st = SC_STRASSEN.search(block)
+        ab = SC_ABSCHNITTE.search(block)
+        laengen = [abs(int(b) - int(a)) / 1000 for a, b in SC_ABSCHNITT.findall(ab.group(1) or "")] if ab else []
         aus[m.group(1)] = {
+            "laenge_km": max(laengen, default=None),
             "orte": [(n.replace('\\"', '"'), a, h) for n, a, h in SC_ORT.findall(o.group(1))] if o else [],
             "strassen": [f"{'A' if a == 'autobahn' else 'S'} {n}" for a, n in SC_STRASSE.findall(st.group(2) or "")] if st else []}
     return aus
@@ -676,6 +687,73 @@ def ort_eintrag(name: str | None, gefunden: dict | None) -> dict:
     """Ein Ort in einer Zeile: Name im Titel, Gemeinde, Land, Punkt, Art der Zuordnung, Hinweis und ggf. Seite zur Abweichung im RIS (alles None, wenn nicht zugeordnet)."""
     leer = {"gemeinde": None, "land": None, "x": None, "y": None, "art": None, "hinweis": None, "seite": None}
     return {"name": name, **{k: (gefunden or leer).get(k) for k in leer}}
+
+
+def _sc_treffer(k: dict, hinweis: str) -> dict:
+    return {"gemeinde": k["gemeinde"], "land": k["land"], "x": k["x"], "y": k["y"], "art": "gemeinde", "hinweis": hinweis}
+
+
+def sc_orte_zuordnen(orte: Orte | None, inst: dict | None) -> list[tuple[str, dict | None, str]]:
+    """Die Orte einer Verordnung der Gruppe `section-control` als (Name, Treffer, Grund). Es wird nie geraten: Ein Name, der mehrere
+    Gemeinden meint, wird nur zugeordnet, wenn die Straße (`SC_STRASSE_LAENDER`) oder die anderen Orte derselben Verordnung genau eine
+    übrig lassen; ein Treffer, der keine Gemeinde dieses Namens ist (Ortschaft, frühere Gemeinde, Kurzform) und in einem Land liegt, durch
+    das die Straße nicht führt, oder weiter von den sicheren Orten entfernt als die längste Messstrecke (plus `SC_ABSTAND_KM`), wird
+    abgewiesen („Urfahr“ in Leiben, „Hochstraß“ in Stössing)."""
+    namen = (inst or {"orte": []})["orte"]
+    laender: set[str] | None = None
+    for st in (inst or {}).get("strassen", []):
+        if st not in SC_STRASSE_LAENDER:
+            laender = None
+            break
+        laender = (laender or set()) | SC_STRASSE_LAENDER[st]
+    im_land = (lambda k: laender is None or k["land"] in laender)
+    ergebnis: list[tuple[str, dict | None, str]] = []
+    for name, art, herkunft in namen:
+        if art == "bauwerk":                  # ein Tunnel, eine Brücke oder eine Hochstraße ist keine Gemeinde: nicht geraten
+            ergebnis.append((name, None, "Bauwerk (Tunnel, Brücke oder Hochstraße), kein Ort"))
+        elif orte and (viele := mehrdeutige_gemeinden(orte, name)) and len(viele) > 1:    # „Gmünd“ gibt es zweimal: nicht den ersten Treffer nehmen
+            im = [k for k in viele if im_land(k)]
+            im = [k for k in im if k["gemeinde"] == name] or im
+            if laender and len({k["gemeinde"] for k in im}) == 1:
+                ergebnis.append((name, _sc_treffer(im[0], "Der Name ist mehrdeutig; gewählt ist die einzige dieser Gemeinden in einem Land, "
+                                                           "durch das die Straße führt (" + ", ".join(sorted(laender)) + ")."), ""))
+            else:
+                ergebnis.append((name, None, "Name mehrdeutig: " + "; ".join(sorted(f"{k['gemeinde']} ({k['land']})" for k in viele))))
+        else:
+            ergebnis.append((name, *(orte.suchen(name, stufen=STUFEN_STARK) if orte else (None, "keine Geodaten"))))
+    if not orte:
+        return ergebnis
+    naehe = [(t["x"], t["y"]) for _, t, _ in ergebnis if t]   # zweiter Durchgang: nur bei den schon zugeordneten Orten derselben Verordnung (Nähe)
+    for i, (name, t, grund) in enumerate(ergebnis):
+        if t is not None or grund.startswith("Bauwerk"):
+            continue
+        if grund.startswith("Name mehrdeutig"):
+            nah = [k for k in mehrdeutige_gemeinden(orte, name) if naehe and Orte._nah(k, naehe) and im_land(k)]
+            nah = [k for k in nah if k["gemeinde"] == name] or nah    # der Gemeinde mit genau diesem Namen den Vorrang, wenn sie nah liegt
+            if len({k["gemeinde"] for k in nah}) == 1:
+                ergebnis[i] = (name, _sc_treffer(nah[0], "Der Name ist mehrdeutig; gewählt ist die Gemeinde in der Nähe der anderen Orte "
+                                                         "dieser Verordnung."), "")
+        else:
+            gefunden, g2 = orte.suchen(name, naehe=naehe or None)
+            if gefunden is None and "/" in name:     # „Spittal/Millstätter See“: der Name vor dem Schrägstrich, nur in der Nähe anderer Orte
+                kurz, g3 = orte.suchen(name.split("/")[0], naehe=naehe or None) if naehe else (None, g2)
+                if kurz is not None and kurz["art"] == "kurzform":
+                    kurz["hinweis"] = (f"Der Titel nennt „{name}“ (eine Anschlussstelle); gemeint ist die Gemeinde {kurz['gemeinde']} "
+                                       f"(Name vor dem Schrägstrich, die einzige so beginnende Gemeinde in der Nähe der anderen Orte dieser Verordnung).")
+                    gefunden, g2 = kurz, ""
+            ergebnis[i] = (name, gefunden, g2)
+    sicher = [(t["x"], t["y"]) for _, t, _ in ergebnis if t and t["art"] == "gemeinde" and not t.get("hinweis")]
+    laenge = (inst or {}).get("laenge_km")
+    for i, (name, t, grund) in enumerate(ergebnis):    # dritter Durchgang: unmögliche Treffer abweisen
+        if t is None or t["art"] == "gemeinde":
+            continue
+        if not im_land(t):
+            ergebnis[i] = (name, None, f"Treffer {t['gemeinde']} liegt in {t['land']}, die Straße führt nicht dorthin")
+        elif laenge is not None and sicher:
+            d = min(((t["x"] - x) ** 2 + (t["y"] - y) ** 2) ** 0.5 for x, y in sicher)
+            if d > laenge + SC_ABSTAND_KM:
+                ergebnis[i] = (name, None, f"Treffer {t['gemeinde']} liegt {d:.0f} km von den sicheren Orten, die Messstrecke ist nur {laenge:.1f} km lang")
+    return ergebnis
 
 
 def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, str], dict],
@@ -723,26 +801,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
             if inst is None or not inst["orte"]:
                 nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None,
                                          "grund": "keine Instanz im Modell" if inst is None else "nennt keinen Ort im Titel oder Text"})
-            ergebnis = []
-            for name, art, herkunft in (inst or {"orte": []})["orte"]:
-                if art == "bauwerk":                  # ein Tunnel, eine Brücke oder eine Hochstraße ist keine Gemeinde: nicht geraten
-                    ergebnis.append((name, None, "Bauwerk (Tunnel, Brücke oder Hochstraße), kein Ort"))
-                elif orte and (viele := mehrdeutig(orte, name)):    # „Gmünd“ gibt es zweimal: nicht den ersten Treffer nehmen
-                    ergebnis.append((name, None, "Name mehrdeutig: " + "; ".join(f"{g} ({l})" for g, l in viele)))
-                else:
-                    ergebnis.append((name, *(orte.suchen(name, stufen=STUFEN_STARK) if orte else (None, "keine Geodaten"))))
-            if orte:    # zweiter Durchgang: nur bei den schon zugeordneten Orten derselben Verordnung (Nähe), nie geraten
-                naehe = [(t["x"], t["y"]) for _, t, _ in ergebnis if t]
-                for i, (name, t, grund) in enumerate(ergebnis):
-                    if t is None and grund.startswith("Name mehrdeutig"):
-                        nah = [k for k in mehrdeutige_gemeinden(orte, name) if naehe and Orte._nah(k, naehe)]
-                        nah = [k for k in nah if k["gemeinde"] == name] or nah    # der Gemeinde mit genau diesem Namen den Vorrang, wenn sie nah liegt
-                        if len({k["gemeinde"] for k in nah}) == 1:
-                            k = nah[0]
-                            ergebnis[i] = (name, {"gemeinde": k["gemeinde"], "land": k["land"], "x": k["x"], "y": k["y"], "art": "gemeinde",
-                                                  "hinweis": "Der Name ist mehrdeutig; gewählt ist die Gemeinde in der Nähe der anderen Orte dieser Verordnung."}, "")
-                    elif t is None and not grund.startswith("Bauwerk"):
-                        ergebnis[i] = (name, *orte.suchen(name, naehe=naehe or None))
+            ergebnis = sc_orte_zuordnen(orte, inst)
             for name, gefunden, grund in ergebnis:
                 z["orte"].append(ort_eintrag(name, gefunden))
                 if gefunden is None:
