@@ -514,6 +514,11 @@ theorem ehegatte_und_kinder_verdraengen_andere (bs : List Bewerber) (c : Bewerbe
   have hc2 := (rang_gruppe c).mp hk
   exact (rang_gruppe b).mpr (Nat.le_trans hc2 h)
 
+/-- Anwendung von `ehegatte_und_kinder_verdraengen_andere`: Bewerben sich ein Mitwirkender, der bewirtschaftet hat, und ein
+    Enkelkind, das es nicht getan hat, kommt nur jemand aus der ersten Gruppe in Betracht. -/
+example (b : Bewerber) (hb : b ∈ inBetracht [⟨.mitwirkender, true⟩, ⟨.enkel, false⟩]) : b.ersteGruppe = true :=
+  ehegatte_und_kinder_verdraengen_andere _ ⟨.enkel, false⟩ (by decide) rfl b hb
+
 /-- **RS0126069** (Beispiele, Nicht-Leerheit): Ein Kind, das den Kleingarten bewirtschaftet hat, geht dem Ehegatten vor, der es
     nicht getan hat; ein Enkelkind gehört zur ersten Gruppe und geht dem Mitwirkenden vor; haben Ehegatte und Kind beide
     bewirtschaftet, kommen beide in Betracht; ohne Ehegatten und Kinder geht der Mitwirkende, der bewirtschaftet hat, dem
