@@ -38,7 +38,7 @@ structure Verweis where
   beispiel : String
   deriving DecidableEq, Repr
 
-/-- Die 68 Module der ZPO mit Modultabelle. -/
+/-- Die 75 Module der ZPO mit Modultabelle. -/
 def module : List Modul :=
   [ { name := "Akten218", bestimmungen := "§§ 218, 219", kurz := "§§ 218, 219", nor := "NOR12020352" },
     { name := "Auktorbenennung", bestimmungen := "§§ 22 bis 25", kurz := "§§ 22 bis 25", nor := "NOR40030158" },
@@ -49,6 +49,7 @@ def module : List Modul :=
     { name := "BeweisaufnahmeAusland290", bestimmungen := "§§ 290, 291, 291a, 291b, 291c", kurz := "§§ 290, 291, …", nor := "NOR12020426" },
     { name := "BeweisaufnahmeRichter282", bestimmungen := "§§ 282, 283, 284, 285", kurz := "§§ 282, 283, 284, 285", nor := "NOR12020418" },
     { name := "Beweisregeln266", bestimmungen := "§§ 266, 267, 269, 270, 271, 272, 273, 274, 275", kurz := "§§ 266, 267, …", nor := "NOR12020401" },
+    { name := "ErneuerungUrkunden317", bestimmungen := "§§ 317, 318, 319", kurz := "§§ 317, 318, 319", nor := "NOR40072250" },
     { name := "EuropaeischesMahnverfahren252", bestimmungen := "§ 252", kurz := "§ 252", nor := "NOR40105047" },
     { name := "Feiertagsruhe221", bestimmungen := "§ 221", kurz := "§ 221", nor := "NOR40125514" },
     { name := "FristenFestsetzung", bestimmungen := "§§ 123, 124, 128, 129", kurz := "§§ 123, 124, 128, 129", nor := "NOR12020256" },
@@ -75,6 +76,7 @@ def module : List Modul :=
     { name := "Prozessvollmacht", bestimmungen := "§§ 30 bis 33", kurz := "§§ 30 bis 33", nor := "NOR40192651" },
     { name := "PsychosozialeProzessbegleitung", bestimmungen := "§ 73b", kurz := "§ 73b", nor := "NOR40243642" },
     { name := "RuhenVerfahren168", bestimmungen := "§§ 168 bis 170", kurz := "§§ 168 bis 170", nor := "NOR12020301" },
+    { name := "Sachverstaendige351", bestimmungen := "§§ 351, 352, 353, 354", kurz := "§§ 351, 352, 353, 354", nor := "NOR12020487" },
     { name := "SchriftsatzBeleidigung", bestimmungen := "§§ 86, 86a", kurz := "§§ 86, 86a", nor := "NOR12020219" },
     { name := "SchriftsatzInhalt", bestimmungen := "§§ 74 bis 78", kurz := "§§ 74 bis 78", nor := "NOR12020207" },
     { name := "SchriftsatzVerbesserung", bestimmungen := "§§ 79, 81 bis 85", kurz := "§§ 79, 81 bis 85", nor := "NOR12020212" },
@@ -105,11 +107,16 @@ def module : List Modul :=
     { name := "VersaeumungWiedereinsetzung", bestimmungen := "§§ 144 bis 150, 152 bis 154", kurz := "§§ 144, 145, …", nor := "NOR12020277" },
     { name := "VorbereitendeTagsatzung257", bestimmungen := "§§ 257, 258, 259", kurz := "§§ 257, 258, 259", nor := "NOR40030237" },
     { name := "Wiedereroeffnung194", bestimmungen := "§§ 194, 195, 196", kurz := "§§ 194, 195, 196", nor := "NOR12020327" },
+    { name := "ZeugenAusbleiben333", bestimmungen := "§§ 333, 334, 335, 336, 337, 338", kurz := "§§ 333, 334, …", nor := "NOR12020469" },
+    { name := "ZeugenLadung327", bestimmungen := "§§ 327, 328, 329, 330, 331, 332", kurz := "§§ 327, 328, …", nor := "NOR12020463" },
+    { name := "ZeugenRechtsmittel345", bestimmungen := "§§ 345, 348, 349, 350", kurz := "§§ 345, 348, 349, 350", nor := "NOR12020481" },
+    { name := "ZeugenVernehmung339", bestimmungen := "§§ 339, 340, 341, 342, 343, 344", kurz := "§§ 339, 340, …", nor := "NOR12020475" },
+    { name := "ZeugnisVerweigerung320", bestimmungen := "§§ 320, 322, 323, 324, 325, 326", kurz := "§§ 320, 322, …", nor := "NOR40271318" },
     { name := "ZustellungOeffentlichKurator", bestimmungen := "§§ 112, 115 bis 119", kurz := "§§ 112, 115 bis 119", nor := "NOR40007669" },
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 78 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 93 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
   [ { von := "Auktorbenennung", nach := "Nebenintervention", anzahl := 2, beispiel := "§ 25 → § 18" },
     { von := "Bevollmaechtigte34", nach := "Auktorbenennung", anzahl := 1, beispiel := "§ 36 → § 25" },
@@ -119,6 +126,11 @@ def verweise : List Verweis :=
     { von := "BeweisaufnahmeAusland290", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 291 → § 286" },
     { von := "BeweisaufnahmeAusland290", nach := "BeweisaufnahmeRichter282", anzahl := 1, beispiel := "§ 291 → § 283" },
     { von := "BeweisaufnahmeRichter282", nach := "Beweisaufnahme276", anzahl := 1, beispiel := "§ 283 → § 279" },
+    { von := "ErneuerungUrkunden317", nach := "Prozessfaehigkeit", anzahl := 1, beispiel := "§ 319 → § 2" },
+    { von := "ErneuerungUrkunden317", nach := "UrkundenEchtheit311", anzahl := 3, beispiel := "§ 319 → § 314" },
+    { von := "ErneuerungUrkunden317", nach := "UrkundenVorlage299", anzahl := 6, beispiel := "§ 318 → § 303" },
+    { von := "ErneuerungUrkunden317", nach := "UrkundenVorlageVerweigerung305", anzahl := 8, beispiel := "§ 318 → § 305" },
+    { von := "ErneuerungUrkunden317", nach := "Urkundenbeweis292", anzahl := 1, beispiel := "§ 319 → § 298" },
     { von := "EuropaeischesMahnverfahren252", nach := "Klagebeantwortung239", anzahl := 1, beispiel := "§ 252 → § 240" },
     { von := "EuropaeischesMahnverfahren252", nach := "VersaeumungWiedereinsetzung", anzahl := 3, beispiel := "§ 252 → § 146" },
     { von := "EuropaeischesMahnverfahren252", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 252 → § 257" },
@@ -146,6 +158,8 @@ def verweise : List Verweis :=
     { von := "Prozessleitung180", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 185 → § 27" },
     { von := "Prozessvertretung", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 29 → § 27" },
     { von := "Prozessvollmacht", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 31 → § 16" },
+    { von := "Sachverstaendige351", nach := "ZeugenAusbleiben333", anzahl := 2, beispiel := "§ 354 → § 333" },
+    { von := "Sachverstaendige351", nach := "ZeugnisVerweigerung320", anzahl := 1, beispiel := "§ 354 → § 326" },
     { von := "SchriftsatzInhalt", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 75 → § 28" },
     { von := "SchriftsatzVerbesserung", nach := "SchriftsatzInhalt", anzahl := 2, beispiel := "§ 84 → § 75" },
     { von := "SchriftsatzVerbesserung", nach := "VerfahrenshilfeFristlauf", anzahl := 1, beispiel := "§ 85 → § 73" },
@@ -186,6 +200,14 @@ def verweise : List Verweis :=
     { von := "Wiedereroeffnung194", nach := "Prozessleitung180", anzahl := 8, beispiel := "§ 195 → § 180" },
     { von := "Wiedereroeffnung194", nach := "Verbindung187", anzahl := 6, beispiel := "§ 195 → § 187" },
     { von := "Wiedereroeffnung194", nach := "VerhandlungsSchluss193", anzahl := 2, beispiel := "§ 194 → § 193" },
+    { von := "ZeugenAusbleiben333", nach := "Beweisaufnahme276", anzahl := 1, beispiel := "§ 335 → § 279" },
+    { von := "ZeugenAusbleiben333", nach := "ZeugnisVerweigerung320", anzahl := 1, beispiel := "§ 334 → § 326" },
+    { von := "ZeugenLadung327", nach := "Beweisaufnahme276", anzahl := 1, beispiel := "§ 332 → § 279" },
+    { von := "ZeugenRechtsmittel345", nach := "ZeugenAusbleiben333", anzahl := 2, beispiel := "§ 349 → § 335" },
+    { von := "ZeugenRechtsmittel345", nach := "ZeugenLadung327", anzahl := 1, beispiel := "§ 349 → § 332" },
+    { von := "ZeugenRechtsmittel345", nach := "ZeugenVernehmung339", anzahl := 4, beispiel := "§ 349 → § 339" },
+    { von := "ZeugenVernehmung339", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 341 → § 289" },
+    { von := "ZeugenVernehmung339", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 340 → § 76" },
     { von := "ZustellungOeffentlichKurator", nach := "Prozessfaehigkeitsmangel", anzahl := 1, beispiel := "§ 116 → § 9" },
     { von := "ZustellungZivilprozess", nach := "Bevollmaechtigte34", anzahl := 1, beispiel := "§ 93 → § 36" },
     { von := "ZustellungZivilprozess", nach := "ZustellungOeffentlichKurator", anzahl := 1, beispiel := "§ 92 → § 115" } ]

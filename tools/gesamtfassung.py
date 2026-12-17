@@ -659,7 +659,7 @@ def hash_nachtragen(pfad: str | None, kurz: str | None = None, datum: str | None
                             f"Dokuments gleicht keiner der {len(kand)} so bezeichneten Bestimmungen der Gesamtfassung vom "
                             f"{datum} (ältere Fassung?)")
                     continue
-            if len(kand) == 1 and not norm_text(kand[0]):
+            if len(kand) == 1 and not norm_text(kand[0]) and "hash" not in n:   # ein vorhandener (etwa von Hand gesetzter) Hash bleibt
                 # die Bestimmung steht in der Gesamtfassung, aber ohne Normtext (Gesetzeskopf § 0, „Aufgehoben“): kein Hash möglich;
                 # das Datum der Feststellung kommt in stand.json, `--hash-pruefen` meldet, wenn später Text da ist
                 ersetzt[id(n)] = _mit_feld(n, "ohne_normtext", datum)
