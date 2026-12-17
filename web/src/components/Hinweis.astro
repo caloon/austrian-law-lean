@@ -1,0 +1,8 @@
+---
+// Hinweis unter der Überschrift einer aufgehobenen oder überholten Bestimmung (`hinweis_html` in tools/gesetze_seite.py): der Text aus
+// `stand/` (Vermerk des RIS, Ende der Fassung) und, wo `stand/` es sicher sagt, der Link auf die Zeile des Nachfolgers.
+import { ziel } from '../lib/ziel';
+interface Props { h: { text: string | null; ersetzt: { href: string; bez: string } | null } | null }
+const { h } = Astro.props;
+---
+{h && <small class="vermerk">{h.text}{h.text && h.ersetzt && '; '}{h.ersetzt && <>heute: <a href={ziel(h.ersetzt.href)}>{h.ersetzt.bez}</a></>}</small>}

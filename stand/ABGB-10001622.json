@@ -12087,16 +12087,18 @@
       "gesetzesnummer": "10001622",
       "art": "§",
       "nummer": "184",
-      "dokumentnummer": "NOR12017905",
+      "dokumentnummer": "NOR40146796",
+      "hash": "sha256:16bf023c34bab935a1c6c3ca1bc2af1843a69e98abea06ed9163b1e28ff7a92e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "historisch": [
+        "NOR12017905"
+      ],
       "dateien": [
         "AustrianLawLean/ABGB/AdoptionEnde.lean",
         "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
       ],
-      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar. Seit 1. 2. 2013 steht unter § 184 ABGB ein anderer Gegenstand (Pflegeeltern, NOR40146796): kein Altverweis der Dokumentnummer und keine Textänderung, sondern dieselbe Paragraphennummer mit neuem Inhalt; in `bekannt`, damit `ris.py stand` sie nicht als neue Fassung meldet. AdoptionEnde zitiert die Nummer für die alte Widerrufsregel; ObsorgePflegeeltern modelliert die heutige Fassung (NOR40146796, Textstand 15. 12. 2026, Hash sha256:16bf023c34bab935a1c6c3ca1bc2af1843a69e98abea06ed9163b1e28ff7a92e); eine neue Fassung meldet `ris.py stand` über die Dokumentnummer in `bekannt`.",
-      "ausser_kraft": "2013-01-31",
-      "bekannt": [
-        "NOR40146796"
-      ]
+      "notiz": "Geltende Fassung seit 1. 2. 2013 (KindNamRÄG 2013, BGBl. I Nr. 15/2013): Pflegeeltern, modelliert in ObsorgePflegeeltern. Unter derselben Nummer stand bis 31. 1. 2013 die Widerrufsregel zur Adoption (NOR12017905, als historisch geführt), die AdoptionEnde als Normgeschichte zitiert (Issue #92); im RIS nur mit --datum 2013-01-31 abrufbar."
     },
     {
       "kurz": "ABGB",

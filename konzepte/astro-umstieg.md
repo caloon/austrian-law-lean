@@ -388,8 +388,7 @@ Links erzeugen wie heute, die Gleichstand-Prüfung bleibt also streng; eine gewo
 * **Weg:** Jeder Platzhalter wird nur noch erzeugt, wo er steht (`platzhalter` in `seite_text`), damit im zweiten Durchgang genau
   seine Einschübe entstehen. Markdown-Tabellen eines Platzhalters gehen über `md_tabelle_einschub` / `md_tabelle_daten` als Tabelle
   (sortierbar nur, wenn der Kopf in `SORTIERBARE_MD_TABELLEN` steht; ein Kopf mit Links kommt als `html` der Spalte).
-* **`gesetze.html`:** `<!-- GESETZE_KARTEN -->` als Daten (`karten_daten` aus `tools/gesetze_seite.py`) für
-  `web/src/components/GesetzeKarten.astro` (mit `Balken.astro`); `<!-- GESETZE_TABELLE -->` ist nur noch die Zahl `top`,
+* **`gesetze.html`:** (die Karten `<!-- GESETZE_KARTEN -->` gibt es seit 17. 12. 2026 nicht mehr) `<!-- GESETZE_TABELLE -->` ist nur noch die Zahl `top`,
   `GesetzeUebersicht.astro` nimmt die Zeilen aus `gesetze-alle.json`. Die Tabelle selbst steckt jetzt in `GesetzeTabelle.astro`,
   die auch `gesetze/alle.html` nutzt (dort sortierbar).
 * **`steuern.html`:** `<!-- STEUERN_KENNZAHL -->` als Zahlen für `SteuernKennzahl.astro`; Übersicht und Länder als Tabellen.

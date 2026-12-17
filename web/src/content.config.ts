@@ -26,10 +26,7 @@ const seiten = defineCollection({
       }) }),
       z.object({ karten: z.object({ klasse: z.string().optional(),
                                     eintraege: z.array(z.object({ href: z.string(), titel: z.string(), kurz: z.string() })) }) }),
-      // gesetze.html: hervorgehobene Gesetze (Pfade ab der Wurzel) und die ersten `top` Zeilen der Liste aller Gesetze
-      z.object({ gesetzeKarten: z.object({ eintraege: z.array(z.object({
-        href: z.string(), kurz: z.string(), titel: z.string(), x: z.number().int().nonnegative(), n: z.number().int().nonnegative(),
-      })) }) }),
+      // gesetze.html: die ersten `top` Zeilen der Liste aller Gesetze
       z.object({ gesetzeUebersicht: z.object({ top: z.number().int().positive() }) }),
       // karte.html: die Umfangskarte, ihre Daten als eigene Datei der Seite (nachgeladen)
       z.object({ umfangKarte: z.object({ daten: z.string(), rangliste: z.string() }) }),
@@ -44,22 +41,32 @@ const seiten = defineCollection({
 // Seiten „Gesetze“ (tools/gesetze_seite.py): je Gesetz die Gliederung und die Seiten seiner Einheiten mit allen Paragraphen.
 const anteil = { x: z.number().int().nonnegative(), n: z.number().int().nonnegative() };
 const pfad = z.string().regex(/^gesetze\/[a-z0-9-]+(\/[a-z0-9-]+)?\.html$/);
-const module = z.object({ links: z.array(z.object({ name: z.string(), href: z.string() })), zusatz: z.string() });
+// Zelle „Lean-Module“: Links auf die Module, dazu je Art (Fälle, Fragen, Prüfungen, Befunde) die Seiten, die den Paragraphen zitieren
+const module = z.object({
+  links: z.array(z.object({ name: z.string(), href: z.string() })),
+  weitere: z.array(z.object({ bez: z.string(), eintraege: z.array(z.object({ href: z.string(), titel: z.string() })).min(1) })),
+});
+// Zustand eines Paragraphen (tools/gesetze_seite.py, `status_von`): formalisiert und erfasst (beide grün), erfasst nicht formalisiert (nf),
+// unklar (kein Hash; kuenftig: mit angekündigter künftiger Fassung), nicht erfasst
+const status = z.enum(['formal', 'ja', 'nf', 'unklar', 'kuenftig', 'nein']);
+// Hinweis zu einer aufgehobenen oder überholten Bestimmung: Text aus `stand/` (RIS-Vermerk, Ende der Fassung) und, wo `stand/` es sicher sagt,
+// der Link auf die Zeile des Nachfolgers in der geltenden Fassung
+const hinweis = z.object({ text: z.string().nullable(), ersetzt: z.object({ href: z.string(), bez: z.string() }).nullable() });
 const gesetze = defineCollection({
   loader: glob({ pattern: '*.json', base: '.daten/gesetze' }),
   schema: z.object({
     pfad, kurz: z.string(), titel: z.string(), gesetzesnummer: z.string(), fassung: z.string(), ris: z.url(), ...anteil,
     gliederung: z.array(z.discriminatedUnion('art', [
       z.object({ art: z.literal('gl'), tiefe: z.number().int().nonnegative(), name: z.string(), href: z.string().nullable(), ...anteil }),
-      z.object({ art: z.literal('teile'), teile: z.array(z.object({ bez: z.string(), href: z.string(), ...anteil })) }),
+      z.object({ art: z.literal('teile'), tiefe: z.number().int().nonnegative(), teile: z.array(z.object({ bez: z.string(), href: z.string(), ...anteil })) }),
       z.object({ art: z.literal('kopf'), href: z.string(), ...anteil }),
     ])),
-    ausserhalb: z.array(z.object({ ris: z.url(), bez: z.string(), hinweis: z.string(), module })),
+    ausserhalb: z.array(z.object({ ris: z.url(), bez: z.string(), status, hinweis: z.string(), zusatz: hinweis.nullable(), module })),
     einheiten: z.array(z.object({
       pfad, titel: z.string(), ...anteil,
       reihen: z.array(z.discriminatedUnion('art', [
         z.object({ art: z.literal('gruppe'), id: z.string(), tiefe: z.number().int(), name: z.string(), ...anteil }),
-        z.object({ art: z.literal('zeile'), nr: z.string(), ris: z.url(), ueberschrift: z.string(), erfasst: z.boolean(),
+        z.object({ art: z.literal('zeile'), nr: z.string(), ris: z.url(), ueberschrift: z.string(), status, id: z.string().nullable(), hinweis: hinweis.nullable(),
                    module: module.nullable() }),
       ])),
     })),
@@ -68,7 +75,7 @@ const gesetze = defineCollection({
 
 // gesetze/alle.html: Übersicht der Sachgebiete (RIS-Index) und Gruppen kleiner Gesetze; `zeilen` liefert Top-40 für gesetze.html.
 const gesetzZeile = z.object({
-  kurz: z.string(), titel: z.string(), kreis: z.string(), href: z.string(), ris: z.boolean(),
+  kurz: z.string(), titel: z.string(), kreis: z.string(), href: z.string(), ris: z.boolean(), risHref: z.url(),
   index: z.string(), ...anteil,
 });
 const gesetzeAlle = defineCollection({
