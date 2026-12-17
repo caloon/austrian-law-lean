@@ -1,13 +1,12 @@
 ---
 // Die Umfangskarte auf karte.html (`SEITE_HTML` in tools/umfang_karte.py) ohne eingebettete Daten: Gerüst, Stil und Legende stehen
 // im HTML, die Daten (`daten`, eine Datei der Seite) und das Zeichnen (scripts/umfangkarte.ts) lädt grund.ts erst, wenn die Karte
-// sichtbar wird. Ohne JavaScript bleibt das Bild umfang.svg weiter unten auf der Seite. Danach die Rangliste als HTML aus Python
-// (`rangliste_html`).
+// sichtbar wird. Ohne JavaScript bleibt das Bild umfang.svg weiter unten auf der Seite.
 import { farbe } from '../lib/zahlen';
 import { ziel } from '../lib/ziel';
 
-interface Props { daten: string; rangliste: string }
-const { daten, rangliste } = Astro.props;
+interface Props { daten: string }
+const { daten } = Astro.props;
 const stufen = [0.01, 0.05, 0.10, 0.25, 0.50, 1.0];
 const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)}">${Math.round(100 * s)}%</span>`).join(' ');
 ---
@@ -33,4 +32,4 @@ const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)
 <b>Gestrichelter Rand</b> = als Gruppe erfasst: eine Verordnung oder ein Gesetz, das eine <a href={ziel('gesetze/gruppen.html')}>formal erfasste Gruppe kleiner Vorschriften</a> als Instanz führt; der Farbton zählt wie sonst den Anteil der Dokumente.</p>
 <div id="uk-info" class="info">Klick auf die Überschrift eines Landes (oder des Bundes) zoomt hinein, Klick auf ein Gesetz zeigt Einzelheiten, Fahren über einen Kasten den Titel.</div>
 <div class="tip" id="uk-tip"></div>
-</div><Fragment set:html={rangliste} />
+</div>

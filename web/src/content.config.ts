@@ -29,7 +29,7 @@ const seiten = defineCollection({
       // gesetze.html: die ersten `top` Zeilen der Liste aller Gesetze
       z.object({ gesetzeUebersicht: z.object({ top: z.number().int().positive() }) }),
       // karte.html: die Umfangskarte, ihre Daten als eigene Datei der Seite (nachgeladen)
-      z.object({ umfangKarte: z.object({ daten: z.string(), rangliste: z.string() }) }),
+      z.object({ umfangKarte: z.object({ daten: z.string() }) }),
       // steuern.html: Zählung der Liste
       z.object({ steuernKennzahl: z.object({ alle: z.number().int(), abgeschafft: z.number().int(), land: z.number().int(),
                                              bund: z.number().int(), modelliert: z.number().int() }) }),

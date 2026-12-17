@@ -3,7 +3,11 @@
 
 Eine Gruppe ist formal erfasst, wenn `tools/gruppen_formal.py` sie in `GRUPPEN` führt: Schema und Instanzen in
 `AustrianLawLean/Gruppen/<Name>Daten.lean` (AGENTS.md 3.2). Jede Instanz ist eine Vorschrift (Rechtskreis, Gesetzesnummer) und
-trägt die Dokumentnummern ihrer Dokumente im RIS: `nor`, weitere Felder `nor…` (etwa `norGrad`, `norKopf`) und `bestimmungen`.
+trägt die Dokumentnummern ihrer Dokumente im RIS: `nor`, weitere Felder `nor…` (etwa `norGrad`, `norKopf`), `bestimmungen` und
+Nummern, die positional stehen (etwa `Nachtrag` bei den Kaufkraftzulagen). Gelesen wird darum **jede** Zeichenkette `"NOR…"` im Block
+einer Instanz; ausgenommen sind nur die Dokumente der Rechtsgrundlagen (`Beleg.fassung "NOR…"`) und die Abbildungen der Münzen
+(`abbildung := some "NOR…"`): beides sind Verweise auf Dokumente, die die Instanz nicht als ihre führt. Das ist robuster als eine Liste
+der Felder: ein neues Feld mit einer Dokumentnummer zählt von selbst.
 Dieses Werkzeug liest sie aus den erzeugten Dateien (offline, ohne RIS, ohne den Zwischenspeicher). Eine neue Gruppe kommt mit ihrem
 Eintrag in `GRUPPEN` von selbst dazu; Gruppen, die nur Navigation sind (`site/gesetzesgruppen.json`), haben keine Datei und zählen nicht.
 
@@ -31,8 +35,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 _INSTANZ = re.compile(r"(?m)^  \{ ")              # eine Instanz beginnt mit „  { “ (Einrückung der erzeugten Listen)
 _NUMMER = re.compile(r'\bgesetzesnummer\s*:=\s*"(\d+)"')
-_NOR = re.compile(r'\bnor\w*\s*:=\s*(?:some\s+)?"(NOR\d+)"')
-_BESTIMMUNGEN = re.compile(r"\bbestimmungen\s*:=\s*\[([^\]]*)\]")
+# Jede Dokumentnummer als Zeichenkette; Gruppe 1 hält, was davor steht, wenn es ein Verweis ist (zählt nicht).
+_NOR = re.compile(r'(Beleg\.fassung\s+|\babbildung\s*:=\s*(?:some\s+)?)?"(NOR\d+)"')
+_GESETZESNUMMER_ZEILE = re.compile(r'\bgesetzesnummer\s*:=\s*"\d+"')
 
 
 @dataclass(frozen=True)
@@ -51,9 +56,7 @@ def lesen(text: str) -> list[tuple[str, frozenset[str]]]:
         m = _NUMMER.search(block)
         if not m:
             continue
-        nors = set(_NOR.findall(block))
-        for b in _BESTIMMUNGEN.findall(block):
-            nors.update(re.findall(r'"(NOR\d+)"', b))
+        nors = {nor for verweis, nor in _NOR.findall(block) if not verweis}
         aus.append((m.group(1), frozenset(nors)))
     return aus
 
@@ -87,7 +90,14 @@ def instanzen(root: Path = ROOT, umfang: list[dict] | None = None) -> list[Insta
         if not pfad.exists():
             raise ValueError(f"Gruppe {gid}: {datei} fehlt (python3 tools/gruppen_formal.py)")
         kreise = _kreise(gruppen[gid], umfang)
-        for nr, nors in lesen(pfad.read_text(encoding="utf-8")):
+        text = pfad.read_text(encoding="utf-8")
+        gelesen = lesen(text)
+        erwartet = len(_GESETZESNUMMER_ZEILE.findall(text))
+        if not gelesen or len(gelesen) != erwartet or not all(nors for _, nors in gelesen):
+            raise ValueError(f"Gruppe {gid}: {datei} liefert {len(gelesen)} Instanzen (mit Dokumenten: {sum(bool(n) for _, n in gelesen)}), "
+                             f"erwartet {erwartet} (Zeilen `gesetzesnummer :=`); hat sich das Format der erzeugten Datei geändert? "
+                             f"(`_INSTANZ` und `_NOR` in tools/gruppen_erfasst.py)")
+        for nr, nors in gelesen:
             aus.append(Instanz(gid, kreise.get(nr), nr, nors))
     return aus
 

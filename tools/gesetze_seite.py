@@ -1086,7 +1086,7 @@ def gruppen_html(gruppen: list[dict]) -> str:
                      + '</li>' for g in gruppen)
     return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in dieser Liste, sondern je Gruppe auf einer '
             'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in '
-            'Lean), zählen die Dokumente ihrer Instanzen als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch hier:</p>'
+            'Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch hier:</p>'
             f'<ul class="gruppen-liste">{punkte}</ul>')
 
 

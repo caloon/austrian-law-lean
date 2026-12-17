@@ -130,6 +130,15 @@ def farbe(anteil: float) -> str:
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
+def _z(n: int) -> str:
+    """Zahl mit Leerzeichen als Tausendertrennung (wie auf den Seiten)."""
+    return f"{n:,}".replace(",", " ")
+
+
+def _prozent(anteil: float) -> str:
+    return f"{100 * anteil:.2f}".replace(".", ",") + " %"
+
+
 def kurztext(s: str, breite: float, schrift: float) -> str:
     n = int(breite / (schrift * 0.56))
     if n < 4:
@@ -164,8 +173,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 </style>""")
     teile.append(f'<rect width="{B}" height="{H}" fill="var(--bg)"/>')
     teile.append(f'<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Geltende RIS-Dokumente je Gesetz</text>')
-    teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Fläche = Zahl der Dokumente (meist Paragraphen) des Gesetzes im RIS, Stand {escape(str(umfang.get("stand")))}; '
-                 f'grün = Gesetze, aus denen das Projekt Bestimmungen formalisiert hat (dunkler = größerer Anteil); gestrichelt = als Gruppe erfasst</text>')
+    teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Fläche = Dokumente des Gesetzes im RIS (Stand {escape(str(umfang.get("stand")))}) · '
+                 f'grün = formalisiert, dunkler = größerer Anteil · gestrichelt = als Gruppe erfasst</text>')
     zonen = squarify(summen, 6, KOPF, B - 12, H - KOPF - FUSS)
     for kreis, (zx, zy, zw, zh), summe in zip(reihe, zonen, summen):
         liste = sorted(kreise[kreis], key=lambda g: -g["dokumente"])
@@ -204,16 +213,19 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                                  f'{attr} pointer-events="none">{escape(t)}</text>')
         teile.append(f'<rect class="g" x="{zx:.1f}" y="{zy:.1f}" width="{zw:.1f}" height="{zh:.1f}"/>')
         if zh > 40 and zw > 90:
-            teile.append(f'<text x="{zx + 4:.1f}" y="{zy + 11.5:.1f}" font-size="12" font-weight="700" pointer-events="none">'
-                         f'{escape(kreis)} · {summe:,} Dokumente</text>'.replace(",", " "))
+            name = f"{kreis} · {_z(summe)} Dokumente"
+            if len(name) * 12 * 0.6 > zw - 8:  # schmale Zone (Wien): ohne „Dokumente“, damit die Beschriftung in die Zone passt
+                name = f"{kreis} · {_z(summe)}"
+            teile.append(f'<text x="{zx + 4:.1f}" y="{zy + 11.5:.1f}" font-size="12" font-weight="700" pointer-events="none">{escape(name)}</text>')
     anteil = erfasst / alle if alle else 0
     aus_gruppen = sum(dk.davon_gruppe(k, g["dokumente"]) for g in gesetze for k in [(g["kreis"], g["gesetzesnummer"])])
     in_gruppen = sum(1 for g in gesetze if (g["kreis"], g["gesetzesnummer"]) in dk.aus_gruppe)
-    teile.append(f'<text x="12" y="{H - 14}" font-size="13" font-weight="600">Im Modell: {erfasst:,} von {alle:,} Dokumenten '
-                 f'({anteil:.2%}) in {mit_modell} von {len(gesetze):,} Gesetzen (darunter {aus_gruppen:,} Dokumente in {in_gruppen} Vorschriften '
-                 f'formal erfasster Gruppen).</text>'.replace(",", " "))
-    teile.append(f'<text x="{B - 12}" y="{H - 14}" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), '
-                 f'stand/, Gruppen. Ohne {ausserhalb + dk.gruppen_ohne_gesetz} Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>')
+    # Fuß in zwei Zeilen, damit nichts über die Breite läuft (jede Zeile unter etwa 1 000 px bei B = 1 200; `verify/test_umfang_karte.py` prüft die Länge).
+    teile.append(f'<text x="12" y="{H - 24}" font-size="13" font-weight="600">Im Modell: {_z(erfasst)} von {_z(alle)} Dokumenten '
+                 f'({_prozent(anteil)}) in {_z(mit_modell)} von {_z(len(gesetze))} Gesetzen.</text>')
+    teile.append(f'<text x="{B - 12}" y="{H - 24}" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität · Quelle: RIS (CC BY 4.0), stand/, Gruppen</text>')
+    teile.append(f'<text x="12" y="{H - 8}" font-size="11" class="s">Darunter {_z(aus_gruppen)} Dokumente in {_z(in_gruppen)} Vorschriften formal erfasster Gruppen. '
+                 f'Ohne {_z(ausserhalb + dk.gruppen_ohne_gesetz)} Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>')
     teile.append("</svg>")
     return "\n".join(teile) + "\n"
 
@@ -221,32 +233,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 def kurztitel(titel: str, laenge: int = 90) -> str:
     """Titel für Tooltip und Suche, auf `laenge` Zeichen gekürzt (hält die Seite klein)."""
     return titel if len(titel) <= laenge else titel[: laenge - 1].rstrip() + "…"
-
-
-def rangliste_html(umfang: dict, stand: dict, n: int = 20, mindest: int = 30, gruppen: list[gruppen_erfasst.Instanz] | None = None) -> str:
-    """Tabelle der am weitesten abgedeckten Gesetze (mindestens `mindest` Dokumente im RIS), nach Anteil sortiert."""
-    gesetze = umfang["gesetze"]
-    vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
-    dk = Deckung(stand, vorhanden, gruppen)
-    zeilen = []
-    for g in gesetze:
-        k = (g["kreis"], g["gesetzesnummer"])
-        if k in dk.anzahl and g["dokumente"] >= mindest:
-            d = dk.im_modell(k, g["dokumente"])
-            zeilen.append((d / g["dokumente"], d, g, dk.namen.get(k) or g["titel"] or g["gesetzesnummer"]))
-    zeilen.sort(key=lambda z: (-z[0], -z[2]["dokumente"]))
-    reihen = "".join(
-        f'<tr><td>{escape(name)}</td><td>{escape((g["titel"] or "")[:70])}</td>'
-        f'<td style="text-align:right">{d} von {g["dokumente"]}</td>'
-        f'<td style="background:{farbe(anteil)};text-align:right">{anteil:.0%}</td></tr>'
-        for anteil, d, g, name in zeilen[:n]
-    )
-    return (
-        f'<h2>Am weitesten abgedeckt</h2><p>Gesetze mit mindestens {mindest} Dokumenten im RIS, nach Anteil der Dokumente im '
-        'Modell. Gezählt wird wie oben (auch die Dokumente der formal erfassten Gruppen); ein Anteil sagt nichts über die Qualität (siehe Hinweis oben).</p>'
-        '<div class="table-wrap"><table><thead><tr><th>Kürzel</th><th>Gesetz</th><th>Dokumente im Modell</th><th>Anteil</th></tr></thead>'
-        f'<tbody>{reihen}</tbody></table></div>'
-    )
 
 
 def karte_daten(umfang: dict, stand: dict, seiten: dict[str, str] | None = None,

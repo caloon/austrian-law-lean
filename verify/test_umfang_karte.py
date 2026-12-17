@@ -4,16 +4,18 @@
 Läuft ohne Netzwerkzugriff und nur mit der Standardbibliothek (im Gate über verify/check_sources.sh):
     python3 verify/test_umfang_karte.py
 
-Geprüft wird: dass der Leser die Instanzen der erzeugten `…Daten.lean` richtig liest (`nor`, `norGrad`, `bestimmungen`, nicht die
-Dokumente der Rechtsgrundlagen); dass die Instanzen der formal erfassten Gruppen als im Modell zählen (synthetisch und an den echten
+Geprüft wird: dass der Leser die Instanzen der erzeugten `…Daten.lean` richtig liest (jede Dokumentnummer im Block, auch positionale wie
+beim `Nachtrag`; nicht die Dokumente der Rechtsgrundlagen und Abbildungen), und abbricht, wenn eine Datei nichts liefert; dass die Instanzen der formal erfassten Gruppen als im Modell zählen (synthetisch und an den echten
 Daten); dass ein Dokument höchstens einmal zählt (Überschneidung mit `stand/`); dass Gruppen ohne Daten (nur Navigation) nichts zählen;
-und dass Karte, Rangliste, Kartendaten und Gruppenseiten dieselbe Zahl führen.
+dass die Nummern der Instanzen Dokumente ihres Gesetzes sind; und dass Karte, Kartendaten, Bild und Gruppenseiten dieselbe Zahl führen.
 """
 from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,6 +27,7 @@ import gruppen_erfasst as ge  # noqa: E402
 import gruppen_formal  # noqa: E402
 import stand_daten  # noqa: E402
 import umfang_karte as uk  # noqa: E402
+import zwischenspeicher  # noqa: E402
 
 UMFANG = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
 
@@ -45,6 +48,11 @@ def daten : List Verordnung := [
     verordnet := none },
   { bgbl := ⟨BglTeil.ii, 19, 2000⟩,
     gesetzesnummer := "20000356", nor := "NOR30000388", norKopf := "NOR30005978" },
+  { monat := some ⟨2020, 11⟩, bgbl := ⟨BglTeil.ii, 468, 2020⟩,
+    nachtraege := [⟨some ⟨2020, 7⟩, some [⟨66, Satz.prozent 5⟩], "NOR40226854"⟩],
+    gesetzesnummer := "20011294", nor := "NOR40226853", norKopf := "NOR40226855" },
+  { titel := "Münze", abbildung := some "NOR12345678", grundlagen := [Beleg.fassung "NOR12128763" none],
+    gesetzesnummer := "10004184", nor := "NOR12000001" },
 ]
 '''
 
@@ -70,12 +78,23 @@ class Lesen(unittest.TestCase):
             ("20000355", frozenset({"NOR30000387", "NOR40003230"})),                      # nor, norGrad (some "…")
             ("10001691", frozenset({"NOR11001713", "NOR40012584", "NOR40016162"})),       # nor, bestimmungen (Liste)
             ("20000356", frozenset({"NOR30000388", "NOR30005978"})),                      # nor, norKopf
+            ("20011294", frozenset({"NOR40226853", "NOR40226854", "NOR40226855"})),       # nor, norKopf und die positionale Nummer im Nachtrag
+            ("10004184", frozenset({"NOR12000001"})),                                      # nor; Abbildung und Rechtsgrundlage zählen nicht
         ])
 
     def test_rechtsgrundlagen_zaehlen_nicht(self) -> None:
         alle = set().union(*(d for _, d in ge.lesen(DATEI)))
         self.assertNotIn("NOR12128762", alle, "Beleg.fassung einer Rechtsgrundlage ist kein Dokument der Instanz")
         self.assertNotIn("NOR99999999", alle, "Block ohne gesetzesnummer ist keine Instanz")
+        self.assertNotIn("NOR12128763", alle)
+
+    def test_abbildung_zaehlt_nicht(self) -> None:
+        alle = set().union(*(d for _, d in ge.lesen(DATEI)))
+        self.assertNotIn("NOR12345678", alle, "die Abbildung einer Münze ist ein Verweis, kein Dokument der Instanz")
+
+    def test_positionale_nummer_zaehlt(self) -> None:
+        alle = set().union(*(d for _, d in ge.lesen(DATEI)))
+        self.assertIn("NOR40226854", alle, "Nummer im Nachtrag (positional, ohne Feldnamen)")
 
     def test_leere_datei(self) -> None:
         self.assertEqual(ge.lesen("def daten : List X := []\n"), [])
@@ -104,14 +123,54 @@ class Echt(unittest.TestCase):
             self.assertGreater(len(meine), 0, gid)
 
     def test_dokumente_unabhaengig_nachgezaehlt(self) -> None:
-        """Die Dokumentnummern aller `nor…`-Felder und `bestimmungen` der Datei, ohne Blockzerlegung gesammelt."""
+        """Alle `NOR…` der Datei nach dem allgemeinen Muster, ohne Blockzerlegung und ohne Feldnamen: abgezogen werden nur die
+        Verweise (`Beleg.fassung "…"`, `abbildung := some "…"`) und Blöcke ohne Gesetzesnummer (Belege der Münzen). Was der Leser nicht
+        sieht, fällt hier als Lücke auf (so fehlten einmal die positionalen Nummern der Nachträge)."""
         for gid, datei in ge.dateien().items():
             text = (ROOT / datei).read_text(encoding="utf-8")
-            nors = re.findall(r'\bnor\w*\s*:=\s*(?:some\s+)?"(NOR\d+)"', text)
-            for b in re.findall(r"bestimmungen\s*:=\s*\[([^\]]*)\]", text):
-                nors += re.findall(r"NOR\d+", b)
+            text = re.sub(r'Beleg\.fassung\s+"NOR\d+"', "", text)
+            text = re.sub(r'\babbildung\s*:=\s*(?:some\s+)?"NOR\d+"', "", text)
+            instanzen = [b for b in re.split(r"(?m)^  \{ ", text)[1:] if "gesetzesnummer :=" in b]
+            nors = [n for b in instanzen for n in re.findall(r"NOR\d+", b)]
             meine = [i for i in self.liste if i.gruppe == gid]
-            self.assertEqual(sum(len(i.dokumente) for i in meine), len(set(nors)), gid)
+            gelesen = set().union(*(i.dokumente for i in meine))
+            self.assertEqual(sorted(set(nors) - gelesen), [], f"{gid}: Nummern in den Daten, die der Leser nicht zählt")
+            self.assertEqual(sorted(gelesen - set(nors)), [], f"{gid}: Nummern, die nicht in den Daten stehen")
+            self.assertEqual(sum(len(i.dokumente) for i in meine), len(set(nors)), f"{gid}: eine Nummer steht in zwei Instanzen")
+
+    def test_nummern_sind_dokumente_ihres_gesetzes(self) -> None:
+        """Eine Nummer, die nicht zum Gesetz der Instanz gehört (Tippfehler im Erzeuger, überholte Fassung), würde still mitzählen; der
+        Deckel bei den Dokumenten des Gesetzes verdeckt es meist. Offline gegen `site/umfang.json` (nicht mehr als das Gesetz Dokumente hat,
+        mit einer kleinen Zugabe für den jüngeren Stichtag der Daten) und, wo der Zwischenspeicher die Dokumente des Gesetzes führt
+        (`.ris-cache/gruppen/<Gesetzesnummer>_<Stichtag>.json`, auch der des Haupt-Checkouts), gegen deren Nummern."""
+        umfang = {(e["kreis"], e["gesetzesnummer"]): e["dokumente"] for e in UMFANG["gesetze"]}
+        geprueft = 0
+        for i in self.liste:
+            self.assertLessEqual(len(i.dokumente), umfang[(i.kreis, i.gesetzesnummer)] + 2, f"{i.gruppe} {i.gesetzesnummer}: mehr Nummern als Dokumente")
+            datei = zwischenspeicher.finde(f"{gruppen_formal.UNTER}/{i.gesetzesnummer}_{gruppen_formal.STICHTAG}.json", ROOT)
+            if datei is None:
+                continue
+            ids = {d["Data"]["Metadaten"]["Technisch"]["ID"] for d in json.loads(datei.read_text(encoding="utf-8"))}
+            self.assertEqual(sorted(i.dokumente - ids), [], f"{i.gruppe} {i.gesetzesnummer}: Nummer ist kein Dokument des Gesetzes")
+            geprueft += 1
+        if geprueft == 0:
+            print("  (kein Zwischenspeicher mit den Dokumenten der Gruppen: nur gegen site/umfang.json geprüft)", file=sys.stderr)
+
+    def test_leser_bricht_ab_wenn_datei_nichts_liefert(self) -> None:
+        """Format der erzeugten Datei geändert (Einrückung): keine stille 0 für die Gruppe, sondern ein Fehler beim Lesen."""
+        gid, datei = next(iter(ge.dateien().items()))
+        with tempfile.TemporaryDirectory() as t:
+            wurzel = Path(t)
+            (wurzel / "site").mkdir()
+            shutil.copy(ROOT / "site" / "gesetzesgruppen.json", wurzel / "site" / "gesetzesgruppen.json")
+            for d in ge.dateien().values():
+                (wurzel / d).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / d, wurzel / d)
+            self.assertTrue(ge.instanzen(wurzel, UMFANG["gesetze"]), "unveränderte Daten lesen sich")
+            text = (wurzel / datei).read_text(encoding="utf-8")
+            (wurzel / datei).write_text(re.sub(r"(?m)^  \{ ", "    { ", text), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, gid):
+                ge.instanzen(wurzel, UMFANG["gesetze"])
 
     def test_rechtskreis_gefunden_und_ein_gesetz_eine_gruppe(self) -> None:
         self.assertEqual([i for i in self.liste if i.kreis is None], [], "jede Instanz steht in site/umfang.json")
@@ -209,20 +268,34 @@ class Ausgabe(unittest.TestCase):
         gruppen = [inst("g", "1", "NOR1", "NOR2"), inst("g", "2", "NOR5", "NOR6")]
         svg = uk.zeichnen(umfang_klein(), stand, gruppen)
         self.assertIn("Im Modell: 4 von 17 Dokumenten", svg)
+        self.assertIn("(23,53 %)", svg)
         self.assertIn("in 2 von 4 Gesetzen", svg)
-        self.assertIn("darunter 3 Dokumente in 2 Vorschriften formal erfasster Gruppen", svg)
+        self.assertIn("Darunter 3 Dokumente in 2 Vorschriften formal erfasster Gruppen", svg)
         self.assertEqual(svg.count('class="m q"'), 1, "gestrichelt nur, wo alles über die Gruppe zählt (Nr. 2), nicht bei Nr. 1 mit stand/")
         self.assertIn('class="m"', svg)
         ohne = uk.zeichnen(umfang_klein(), stand, [])
         self.assertIn("Im Modell: 1 von 17 Dokumenten", ohne)
         self.assertNotIn('class="m q"', ohne)
 
-    def test_rangliste_mit_gruppe(self) -> None:
-        stand = {"normen": [norm("1", "NOR1", "ABC")]}
-        html = uk.rangliste_html(umfang_klein(), stand, mindest=1, gruppen=[inst("g", "2", "NOR5", "NOR6")])
-        self.assertIn("2 von 2", html)          # die Gruppe, ohne Kürzel mit dem Titel
-        self.assertIn("Verordnung A", html)
-        self.assertIn("1 von 4", html)
+    def test_svg_texte_laufen_nicht_ueber_die_breite(self) -> None:
+        """Jede Textzeile des Bildes muss in die Breite passen; geschätzt mit einer breiten Schrift (0,58 em je Zeichen; echte Zeichen
+        sind schmaler), links und rechts in derselben Zeile ohne Überlagerung. Mit den echten Daten, im Bild darf die Länge nicht wachsen."""
+        svg = uk.zeichnen(UMFANG, stand_daten.laden(ROOT))
+        zeilen: dict[str, list[tuple[float, float]]] = {}   # y → [(von, bis)]
+        for m in re.finditer(r'<text x="([\d.]+)" y="(\d+(?:\.\d+)?)" font-size="([\d.]+)"([^>]*)>([^<]*)</text>', svg):
+            x, y, groesse, rest, inhalt = float(m[1]), m[2], float(m[3]), m[4], m[5]
+            if "pointer-events" in rest:   # Beschriftungen der Kästen
+                continue
+            breite = 0.58 * groesse * len(inhalt) * (1.07 if "font-weight" in rest else 1)
+            von, bis = (x - breite, x) if "text-anchor=\"end\"" in rest else (x, x + breite)
+            self.assertGreaterEqual(von, 0, inhalt)
+            self.assertLessEqual(bis, uk.B, f"läuft über die Breite: {inhalt[:60]}")
+            zeilen.setdefault(y, []).append((von, bis))
+        self.assertTrue(zeilen)
+        for y, teile in zeilen.items():
+            teile.sort()
+            for (a1, b1), (a2, b2) in zip(teile, teile[1:]):
+                self.assertLess(b1, a2, f"Texte in der Zeile y={y} überlagern sich")
 
 
 class Gruppenseiten(unittest.TestCase):

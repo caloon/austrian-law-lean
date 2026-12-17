@@ -32,6 +32,6 @@ const gesamtN = alle.sachgebiete.reduce((s, sg) => s + sg.n, 0) + alle.gruppen.r
 })}</tbody></table></div>
 
 <h2 id="gruppen-kleiner-gesetze">Gruppen kleiner Gesetze und Verordnungen</h2>
-<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer eigenen Seite (<a href={ziel('gesetze/gruppen.html')}>alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in Lean), zählen die Dokumente ihrer Instanzen als im Modell und stehen in den Summen oben; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>
+<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer eigenen Seite (<a href={ziel('gesetze/gruppen.html')}>alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in Lean), zählen die Dokumente, die ihre Instanzen nennen, als im Modell und stehen in den Summen oben; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>
 <ul class="gruppen-liste">{alle.gruppen.map((g) => <li><a href={ziel(g.href)}>{g.name}</a>: {zahl(g.n)} {g.einheit}, {zahl(g.dokumente)} Dokumente{g.modell_n > 0 ? <>, davon {zahl(g.modell_x)} im Modell ({g.formal ? 'formal erfasst' : 'Lean-Modul'})</> : ''}</li>)}</ul>
 </Seite>
