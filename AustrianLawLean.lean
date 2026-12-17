@@ -2287,6 +2287,12 @@ import AustrianLawLean.UGB.RuegeAliudAufbewahrung
 import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
 import AustrianLawLean.UGB.Schiffer
 import AustrianLawLean.UGB.SchifferAnwesenheitTagebuch
+import AustrianLawLean.UGB.SchifferEntlassungHeuer
+import AustrianLawLean.UGB.SchifferKrankenfuersorge
+import AustrianLawLean.UGB.SchifferKreditVerkauf
+import AustrianLawLean.UGB.SchifferLadungVerbodmung
+import AustrianLawLean.UGB.SchifferPflichtenReeder
+import AustrianLawLean.UGB.SchifferVertretungsbefugnis
 import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
 import AustrianLawLean.UGB.Speditionsgeschaeft
 import AustrianLawLean.UGB.StilleGesellschaft
@@ -2299,6 +2305,7 @@ import AustrianLawLean.UGB.UnternehmensbezogeneGeschaefte
 import AustrianLawLean.UGB.UnternehmensuebergangHaftung
 import AustrianLawLean.UGB.Unternehmer
 import AustrianLawLean.UGB.VerfuegungsrechtEmpfaenger
+import AustrianLawLean.UGB.Verklarung
 import AustrianLawLean.UGB.Warenkauf
 import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
