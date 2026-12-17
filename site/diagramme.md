@@ -13,4 +13,8 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
     <b>Stufenbau der Rechtsordnung</b>
     <span>Wer steht über wem (Verfassung, Gesetz, Verordnung, Bescheid, dazu das Unionsrecht), wer gewinnt bei einem Normkonflikt (lex superior, posterior, specialis) und was gilt, bis eine rangwidrige Norm aufgehoben ist.</span>
   </a>
+  <a class="entry-card" href="diagramme/zpo.html">
+    <b>Zivilprozess (ZPO)</b>
+    <span>Gang eines Verfahrens erster Instanz mit Fristen, Mahnverfahren, Berufung und Revision, Wiedereinsetzung und die Verweise zwischen den Modulen; jeder Knoten ein Link auf Lean-Deklaration und Gesetzestext.</span>
+  </a>
 </div>

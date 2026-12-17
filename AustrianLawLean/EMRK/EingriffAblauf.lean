@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Diagramm
+import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.EMRK.Eingriff
 
 /-!
@@ -66,25 +67,29 @@ def Ergebnis.knotenId : Ergebnis → String
   | .offen .ziel => "offenZiel"
   | .offen .verhaeltnismaessigkeit => "offenVerhaeltnis"
 
+/-- Die Adresse einer Deklaration von `EMRK/Eingriff.lean` in der API-Dokumentation (Link der Knoten, `Grundlagen/DiagrammLinks.lean`). -/
+def ziel (decl : Lean.Name) : String :=
+  Grundlagen.DiagrammLinks.docs `AustrianLawLean.EMRK.Eingriff decl
+
 /-- Das Diagramm der Eingriffsprüfung (vier Entscheidungsknoten, elf Endknoten, 14 Kanten). -/
 def diagramm : Diagramm where
   titel := "Eingriffsprüfung (Art 8, 10, 11 EMRK)"
   knoten :=
-    [ { id := "start", beschriftung := "Schutzbereich\neröffnet? (Abs 1)", art := .anfang },
-      { id := "eingriff", beschriftung := "Eingriff\nin die Ausübung?", art := .zwischen },
-      { id := "mangel", beschriftung := "Mangel steht fest?\n(Grundlage, Ziel, Abwägung)", art := .zwischen },
-      { id := "offenStufe", beschriftung := "Stufe offen?", art := .zwischen },
-      { id := "nichtBetroffen", beschriftung := "nicht betroffen", art := .ende },
-      { id := "keinEingriff", beschriftung := "kein Eingriff", art := .ende },
-      { id := "verletztGrundlage", beschriftung := "verletzt:\nkeine gesetzliche Grundlage", art := .verletzt },
-      { id := "verletztZiel", beschriftung := "verletzt:\nkein legitimes Ziel", art := .verletzt },
-      { id := "verletztVerhaeltnis", beschriftung := "verletzt:\nunverhältnismäßig", art := .verletzt },
-      { id := "offenSchutzbereich", beschriftung := "offen:\nSchutzbereich", art := .offen },
-      { id := "offenEingriff", beschriftung := "offen:\nEingriff", art := .offen },
-      { id := "offenGrundlage", beschriftung := "offen:\ngesetzliche Grundlage", art := .offen },
-      { id := "offenZiel", beschriftung := "offen:\nZielverfolgung", art := .offen },
-      { id := "offenVerhaeltnis", beschriftung := "offen:\nVerhältnismäßigkeit", art := .offen },
-      { id := "gerechtfertigt", beschriftung := "gerechtfertigt", art := .erfuellt } ]
+    [ { id := "start", beschriftung := "Schutzbereich\neröffnet? (Abs 1)", art := .anfang, url := ziel ``Eingriff.Sachverhalt },
+      { id := "eingriff", beschriftung := "Eingriff\nin die Ausübung?", art := .zwischen, url := ziel ``Eingriff.Sachverhalt },
+      { id := "mangel", beschriftung := "Mangel steht fest?\n(Grundlage, Ziel, Abwägung)", art := .zwischen, url := ziel ``Eingriff.mangel? },
+      { id := "offenStufe", beschriftung := "Stufe offen?", art := .zwischen, url := ziel ``Eingriff.erstOffen },
+      { id := "nichtBetroffen", beschriftung := "nicht betroffen", art := .ende, url := ziel ``Eingriff.Ergebnis },
+      { id := "keinEingriff", beschriftung := "kein Eingriff", art := .ende, url := ziel ``Eingriff.Ergebnis },
+      { id := "verletztGrundlage", beschriftung := "verletzt:\nkeine gesetzliche Grundlage", art := .verletzt, url := ziel ``Eingriff.Mangel },
+      { id := "verletztZiel", beschriftung := "verletzt:\nkein legitimes Ziel", art := .verletzt, url := ziel ``Eingriff.Mangel },
+      { id := "verletztVerhaeltnis", beschriftung := "verletzt:\nunverhältnismäßig", art := .verletzt, url := ziel ``Eingriff.Mangel },
+      { id := "offenSchutzbereich", beschriftung := "offen:\nSchutzbereich", art := .offen, url := ziel ``Eingriff.Stufe },
+      { id := "offenEingriff", beschriftung := "offen:\nEingriff", art := .offen, url := ziel ``Eingriff.Stufe },
+      { id := "offenGrundlage", beschriftung := "offen:\ngesetzliche Grundlage", art := .offen, url := ziel ``Eingriff.Stufe },
+      { id := "offenZiel", beschriftung := "offen:\nZielverfolgung", art := .offen, url := ziel ``Eingriff.Stufe },
+      { id := "offenVerhaeltnis", beschriftung := "offen:\nVerhältnismäßigkeit", art := .offen, url := ziel ``Eingriff.Stufe },
+      { id := "gerechtfertigt", beschriftung := "gerechtfertigt", art := .erfuellt, url := ziel ``Eingriff.pruefe } ]
   kanten :=
     [ { von := "start", nach := "nichtBetroffen", beschriftung := "nein" },
       { von := "start", nach := "offenSchutzbereich", beschriftung := "offen" },
