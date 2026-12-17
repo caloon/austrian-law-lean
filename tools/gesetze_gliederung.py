@@ -15,9 +15,10 @@ im Dokument des ersten Paragraphen der Einheit). Jede Abfrage geht über die hö
 ZustG, KSchG zusammen rund 2 100), also einmal und mit Zwischenspeicher.
 
 `pruefen` ist die Offline-Prüfung dieser Dateien (Aufbau, eindeutige Dokumentnummern, Zahl gleich dem Kopf, Zahl
-gleich `site/umfang.json`); sie läuft im Gate über `verify/test_gesetze.py`.
+gleich `site/umfang.json`); sie läuft im Gate über `verify/test_gesetze.py`. Dazu meldet sie als Warnung (kein Fehler) Überschriften ohne
+Gliederungswort, die mitten in einer Einheit auf der obersten Ebene landen (`warnungen`).
 
-Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel, hervorgehoben), danach
+Ein weiteres Gesetz aufnehmen: Eintrag in `site/gesetze/liste.json` (kurz, gesetzesnummer, titel), danach
 `python3 tools/gesetze_gliederung.py abholen --gesetz <kurz>`; Seiten und Tabelle entstehen beim Bau (`tools/gesetze_seite.py`).
 Nur Bundesrecht.
 
@@ -193,6 +194,21 @@ def pruefe(kurz: str, verzeichnis: Path = AUSGABE, umfang: Path | None = ROOT / 
     return fehler
 
 
+def warnungen(kurz: str, verzeichnis: Path = AUSGABE) -> list[str]:
+    """Hinweise (keine Fehler) zur Gliederung eines Gesetzes. Eine Überschrift ohne Gliederungswort („Teil“, „Titel“, …), die mitten in einer
+    offenen Einheit steht und trotzdem eine Einheit auf der obersten Ebene beginnt, ist meist ein Zwischentitel, den das RIS als `g1`
+    führt (UGB § 115 „Geschäftsführung durch mehrere Gesellschafter;“ im Zweiten Titel): Die Zahlen der Einheiten darüber werden dann zu
+    klein. Abhilfe: in der Datei den Typ auf `g1min` setzen (Gliederungspunkt unterhalb der offenen Einheit), nachdem die Stelle im RIS
+    angesehen wurde (höchstens 1 Abruf je Sekunde)."""
+    import gesetze_seite   # (gesetze_seite importiert dieses Modul)
+    wurzel = gesetze_seite.gliederung_bauen(laden(kurz, verzeichnis)["eintraege"])
+    if not wurzel.verrutscht:
+        return []
+    beispiele = "; ".join(f"{nr}: „{text[:50]}“" for nr, text in wurzel.verrutscht[:3])
+    return [f"{kurz}: {len(wurzel.verrutscht)} Überschrift(en) ohne Gliederungswort in einer offenen Einheit stehen auf der obersten Ebene "
+            f"(Typ `g1min` setzen, wenn es ein Zwischentitel ist), zum Beispiel {beispiele}"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("befehl", choices=["abholen", "pruefen"])
@@ -210,6 +226,9 @@ def main() -> int:
             abholen_gesetz(kurz, a.datum, Path(a.cache), Path(a.aus))
         return 0
     fehler = [f for kurz in welche for f in pruefe(kurz, Path(a.aus))]
+    for kurz in welche:
+        for w in warnungen(kurz, Path(a.aus)):
+            print("WARNUNG:", w, file=sys.stderr)
     for f in fehler:
         print("FEHLER:", f, file=sys.stderr)
     if not fehler:

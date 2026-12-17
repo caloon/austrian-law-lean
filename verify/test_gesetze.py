@@ -4,10 +4,11 @@
 Läuft ohne Netzwerkzugriff und nur mit der Standardbibliothek (im Gate über verify/check_sources.sh):
     python3 verify/test_gesetze.py
 
-Geprüft wird: Aufbau der abgelegten Dateien; dass die Zahlen der Karten und Seiten mit `stand.json` übereinstimmen
+Geprüft wird: Aufbau der abgelegten Dateien; dass die Zahlen der Seiten mit `stand.json` übereinstimmen
 (unabhängig nachgezählt); dass jeder Paragraph der Datei und jede Norm aus `stand.json` unter dem Gesetz auf genau
-einer Seite vorkommt; die Größe jeder erzeugten Seite; und, dass sich eine absichtlich verfälschte Eingabe bemerkbar
-macht (Mutationstests der Tests selbst).
+einer Seite vorkommt; die Punkte der Spalte „Status“ (gegen die Tags der Module und gegen die Zahl „erfasst“); die Links
+der Tabelle der Gesetze und der Zelle „Lean-Module“; die Größe jeder erzeugten Seite; und, dass sich eine absichtlich
+verfälschte Eingabe bemerkbar macht (Mutationstests der Tests selbst).
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import gesetze_gliederung as gg  # noqa: E402
 import gesetze_seite as gs  # noqa: E402
+import stellen  # noqa: E402
 
 # Die Gesetzesseiten bleiben unter 60 KB (Grenze nach AGENTS.md 3b: 100 KB); das HTML-Gerüst um den Text braucht rund 2 KB.
 MD_MAX = 58000
@@ -48,6 +50,42 @@ def kopie_mit(aenderung) -> Path:
     return wurzel
 
 
+def stand_aendern(w: Path, aenderung) -> None:
+    """Ändert `stand.json` einer Arbeitskopie: `aenderung(normen)` bekommt die Liste der Normen."""
+    f = w / "stand.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    aenderung(d["normen"])
+    f.write_text(json.dumps(d), encoding="utf-8")
+
+
+ABGB = "10001622"
+ALT, NEU = "NOR12017905", "NOR40146796"   # ABGB § 184: Widerrufsregel bis 31. 1. 2013, heute die Pflegeeltern
+
+
+def abgb_184_wie_vor_ef9e751a(w: Path) -> None:
+    """ABGB § 184 so, wie `stand/` ihn vor dem Commit ef9e751a führte: die alte Dokumentnummer, `ausser_kraft`, die heutige Fassung nur
+    unter `bekannt`, kein Hash; die Zeile NOR40146796 der geltenden Fassung hat dann keinen Eintrag."""
+    def aendern(normen: list[dict]) -> None:
+        n = next(n for n in normen if n["gesetzesnummer"] == ABGB and n["nummer"] == "184" and n["dokumentnummer"] == NEU)
+        for k in ("hash", "hash_art", "hash_stand", "historisch"):
+            n.pop(k, None)
+        n.update({"dokumentnummer": ALT, "ausser_kraft": "2013-01-31", "bekannt": [NEU],
+                  "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert; seit 1. 2. 2013 steht unter § 184 ein anderer Gegenstand"})
+    stand_aendern(w, aendern)
+
+
+def abgb_184_mit_eigenem_alten_eintrag(w: Path) -> None:
+    """Weg (1) von `nachfolger_zuordnen`: die heutige Fassung führt die alte Dokumentnummer unter `historisch`, und die alte hat
+    außerdem einen eigenen Eintrag (aufgehoben)."""
+    def aendern(normen: list[dict]) -> None:
+        heute = next(n for n in normen if n["gesetzesnummer"] == ABGB and n["nummer"] == "184" and n["dokumentnummer"] == NEU)
+        assert ALT in heute.get("historisch", []), "ABGB § 184 führt die alte Dokumentnummer nicht mehr unter historisch"
+        normen.append({"kurz": "ABGB", "gesetzesnummer": ABGB, "art": "§", "nummer": "184", "dokumentnummer": ALT,
+                       "dateien": ["AustrianLawLean/ABGB/AdoptionEnde.lean"], "ausser_kraft": "2013-01-31",
+                       "notiz": "Widerrufsregel bis 31. 1. 2013"})
+    stand_aendern(w, aendern)
+
+
 class TestDaten(unittest.TestCase):
     def test_liste(self) -> None:
         liste = gg.gesetze_liste()
@@ -59,8 +97,7 @@ class TestDaten(unittest.TestCase):
         for g in liste:
             self.assertRegex(g["gesetzesnummer"], r"^\d{8}$")
             self.assertTrue(g["titel"])
-            self.assertIsInstance(g.get("hervorgehoben", False), bool)
-        self.assertTrue(any(g.get("hervorgehoben") for g in liste), "keine hervorgehobenen Gesetze")
+            self.assertNotIn("hervorgehoben", g, "die Karten oben auf gesetze.html gibt es nicht mehr")
 
     def test_dateien_pruefen(self) -> None:
         for g in gg.gesetze_liste():
@@ -142,23 +179,66 @@ class TestGliederung(unittest.TestCase):
         self.assertEqual([k.name for k in theil.kinder[0].kinder], ["I. Begriffe", "II. Entstehung"])
 
 
+    def test_artikel_ueberschrift_gehoert_zu_den_artikeln(self) -> None:
+        """AlVG: „Artikel I“ (Typ `art`) vor dem ersten Abschnitt beginnt die Artikel; eine Anmerkung (Typ `art`) tut es nicht."""
+        es = [self.eintrag("1", [["art", "Artikel I"]]), self.eintrag("2", []),
+              self.eintrag("3", [["g1", "1. Abschnitt"], ["g2", "Anfang"]]), self.eintrag("4", [["art", "(Anm.: aus BGBl. 1/2000)"]]),
+              self.eintrag("5", [["art", "I. Aus dem Charakter der Persönlichkeit."]])]
+        w = gs.gliederung_bauen(es)
+        self.assertEqual([(k.name, len(k.alle())) for k in w.kinder], [("Anhänge und Artikel", 2), ("1. Abschnitt · Anfang", 3)])
+        self.assertEqual(w.zeilen, [])
+
+    def test_zwischentitel_g1min_und_warnung(self) -> None:
+        """UGB § 115: eine Überschrift ohne Gliederungswort im Zweiten Titel mit Typ `g1min` ist ein Gliederungspunkt darunter; als `g1` landet
+        sie auf der obersten Ebene (die Zahlen der Einheiten darüber werden zu klein), und `gesetze_gliederung.warnungen` meldet das."""
+        def baum(typ: str) -> gs.Knoten:
+            return gs.gliederung_bauen([self.eintrag("1", [["g1", "Zweiter Titel"], ["g2", "Rechte"]]), self.eintrag("2", []),
+                                        self.eintrag("3", [[typ, "Geschäftsführung durch mehrere;"]]), self.eintrag("4", []),
+                                        self.eintrag("5", [["g1", "Dritter Titel"]]), self.eintrag("6", [])])
+        gut, schlecht = baum("g1min"), baum("g1")
+        self.assertEqual([(k.name, len(k.alle())) for k in gut.kinder], [("Zweiter Titel · Rechte", 4), ("Dritter Titel", 2)])
+        self.assertEqual([k.name for k in gut.kinder[0].kinder], ["Geschäftsführung durch mehrere;"])
+        self.assertEqual(gut.verrutscht, [])
+        self.assertEqual([k.name for k in schlecht.kinder], ["Zweiter Titel · Rechte", "Geschäftsführung durch mehrere;"])
+        self.assertEqual([k.name for k in schlecht.kinder[1].kinder], ["Dritter Titel"])   # und die folgenden Titel hängen darunter
+        self.assertEqual(schlecht.verrutscht, [("3", "Geschäftsführung durch mehrere;")])
+        # die echte Datei: UGB ohne Warnung; mit dem Typ `g1` wie im RIS meldet die Prüfung den Fall
+        self.assertEqual(gg.warnungen("UGB"), [])
+
+        def zurueck(w: Path) -> None:
+            f = w / "site" / "gesetze" / "UGB.json"
+            t = f.read_text(encoding="utf-8")
+            self.assertEqual(t.count('[["g1min","Geschäftsführung durch mehrere Gesellschafter;"]]'), 1)
+            f.write_text(t.replace('[["g1min","Geschäftsführung durch mehrere', '[["g1","Geschäftsführung durch mehrere'), encoding="utf-8")
+        w = kopie_mit(zurueck)
+        try:
+            meldungen = gg.warnungen("UGB", w / "site" / "gesetze")
+        finally:
+            shutil.rmtree(w)
+        self.assertEqual(len(meldungen), 1)
+        self.assertIn("§ 115", meldungen[0])
+
+
 class TestSeiten(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.karten, cls.tabelle, cls.seiten, cls.zahlen = gs.baue(ROOT)
+        cls.tabelle, cls.seiten, cls.zahlen = gs.baue(ROOT)
         cls.stand = stand_laden()
 
     def seiten_von(self, kurz: str) -> list[dict]:
         return [s for s in self.seiten if s["rel_url"].startswith(f"gesetze/{gs.gesetz_seitenname(kurz)}/")]
 
     def test_zahlen_wie_stand_json(self) -> None:
-        """Unabhängig nachgezählt: erfasst = Norm in stand.json mit Hash und Modulen, deren Dokumentnummer in der Liste steht."""
+        """Unabhängig nachgezählt: erfasst = Norm in stand.json mit Modulen und mit Hash (nicht dem des leeren Textes) oder mit dem Vermerk
+        `ohne_normtext`, deren Dokumentnummer in der Liste steht."""
+        leer = "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         for z in self.zahlen["detail"]:
             daten = gg.laden(z["kurz"])
             nors = {e["nor"] for e in daten["eintraege"]}
             erfasst = {n["dokumentnummer"] for n in self.stand["normen"]
                        if n["gesetzesnummer"] == z["gesetzesnummer"] and not n.get("land")
-                       and n.get("hash") and n.get("dateien") and n["dokumentnummer"] in nors}
+                       and n.get("dateien") and ((n.get("hash") and n["hash"] != leer) or n.get("ohne_normtext"))
+                       and n["dokumentnummer"] in nors}
             self.assertEqual(z["erfasst"], len(erfasst), z["kurz"])
             self.assertEqual(z["gesamt"], len(daten["eintraege"]), z["kurz"])
             self.assertLessEqual(z["erfasst"], z["gesamt"])
@@ -183,19 +263,246 @@ class TestSeiten(unittest.TestCase):
                                         "steht nicht in site/gesetze/*.json (Liste veraltet? `tools/gesetze_gliederung.py abholen`)")
 
     def test_status_in_den_tabellen(self) -> None:
-        """Die Zeilen „erfasst“ der Tabellen sind so viele wie die Zahl der Karte, alle Zeilen so viele wie im RIS."""
+        """Grüne und grün umrandete Punkte zusammen sind so viele wie „erfasst“ (plus die Zeilen, die außer Kraft sind, keinen Hash tragen und
+        deshalb trotz umrandetem Punkt nicht zählen), alle Zeilen (mit „nicht erfasst“ ohne Punkt) so viele wie im RIS."""
         for z in self.zahlen["detail"]:
             md = "".join(s["md"] for s in self.seiten_von(z["kurz"]))
-            self.assertEqual(md.count('<td class="ja">erfasst</td>'), z["erfasst"], z["kurz"])
-            self.assertEqual(md.count('<td class="ja">erfasst</td>') + md.count('<td class="nein">nicht erfasst</td>'),
-                             z["gesamt"], z["kurz"])
+            ja, nf = md.count('<td class="st ja"'), md.count('<td class="st nf"')
+            unklar = md.count('<td class="st unklar"')
+            nein = md.count('<td class="st"><span class="sr">nicht erfasst</span></td>')
+            nicht_gezaehlt = 0
+            for d in gg.laden(z["kurz"])["eintraege"]:
+                n = z["stand_map"].get(d["nor"], {})
+                if n.get("status") == "nf" and not n.get("ohne_normtext") and not gs.hat_hash(n):
+                    self.assertTrue(n.get("ausser_kraft"), f'{z["kurz"]} {d["nr"]}: umrandet ohne Hash, aber nicht aufgehoben')
+                    nicht_gezaehlt += 1
+            self.assertEqual(ja + nf - nicht_gezaehlt, z["erfasst"], z["kurz"])
+            self.assertEqual(ja + nf + unklar + nein, z["gesamt"], z["kurz"])
+            self.assertNotIn('<td class="ja">', md)
+            for seite in self.seiten_von(z["kurz"]):   # Legende über jeder Tabelle, alle Zustände benannt, mit Link auf „Wie gezählt wird“
+                self.assertEqual(seite["md"].count('<p class="legende">'), 1, seite["rel_url"])
+                for text in ("</span> erfasst · ", "erfasst, nicht formalisiert", "</span> unklar", "kein Punkt: nicht erfasst",
+                             'href="gesetze.html#wie-gezahlt-wird"'):
+                    self.assertIn(text, seite["md"], seite["rel_url"])
 
-    def test_karten_zeigen_die_zahlen(self) -> None:
-        hervor = {g["kurz"] for g in gg.gesetze_liste() if g.get("hervorgehoben")}
+    def test_aufgehobene_zaehlen_nicht_mit_aber_behalten_den_punkt(self) -> None:
+        """Entscheidung zu „erfasst“: `ohne_normtext` mit Modul zählt als erfasst; eine aufgehobene Bestimmung steht nicht in der geltenden
+        Fassung (nicht in y), bekommt aber in der Tabelle „Im Modell, aber nicht in der geltenden Fassung“ weiter den umrandeten Punkt."""
+        zitiert = {"dateien": ["AustrianLawLean/X.lean"]}
+        self.assertTrue(gs.erfasst_ist({**zitiert, "hash": "sha256:00"}))
+        self.assertTrue(gs.erfasst_ist({**zitiert, "ohne_normtext": "2026-12-17"}))
+        self.assertFalse(gs.erfasst_ist({**zitiert, "ausser_kraft": "2020-01-01"}))
+        self.assertFalse(gs.erfasst_ist({"hash": "sha256:00", "dateien": []}))
+        self.assertFalse(gs.erfasst_ist({"ohne_normtext": "2026-12-17"}))
+        ugb = next(z for z in self.zahlen["detail"] if z["kurz"] == "UGB")
+        ont = [d for d in gg.laden("UGB")["eintraege"] if ugb["stand_map"].get(d["nor"], {}).get("ohne_normtext")]
+        self.assertTrue(ont, "UGB: kein Eintrag mit ohne_normtext mehr, Test anpassen")
+        for d in ont:
+            self.assertEqual(ugb["stand_map"][d["nor"]]["status"], "nf", d["nr"])
+        alvg = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alvg.html")
+        tabelle = alvg.split("## Im Modell, aber nicht in der geltenden Fassung")[1]
+        self.assertIn('<td class="st nf"', tabelle)
+        self.assertIn("auch wenn der Punkt „erfasst“ sagt", tabelle)
+
+    def test_leerer_hash_ist_kein_hash(self) -> None:
+        leer = gs.LEERER_HASH
+        self.assertEqual(leer, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        zitiert = {"dateien": ["AustrianLawLean/X.lean"], "hash": leer}
+        self.assertFalse(gs.erfasst_ist(zitiert))
+        d = {"nr": "§ 3", "nor": "NOR1"}
+        self.assertEqual(gs.status_von(d, zitiert, "1", {}), "unklar")                         # grau, nicht grün
+        self.assertEqual(gs.status_von(d, {**zitiert, "ausser_kraft": "1979-09-30"}, "1", {}), "nf")   # aufgehoben: Ring, zählt nicht mit
+        self.assertEqual(gs.status_von(d, {**zitiert, "hash": "sha256:00"}, "1", {}), "ja")
+
+    def test_formalisiert_wie_in_den_modulen(self) -> None:
+        """Unabhängig aus dem Quelltext: Jeder Paragraph, den ein Modul mit `@key <Gesetzesnummer>/p…` nennt und der erfasst ist, trägt
+        den „formalisiert“-Zustand; ein erfasster Paragraph ohne irgendein Tag ist trotzdem grün (erfasst), nie grau."""
+        # Aus dem Quelltext der Module, ohne `tools/stellen.py` (nur die Gesetzesnummer der Kurzform kommt aus dem Modulkopf): je Tag die
+        # Schlüssel „<Gesetzesnummer>/p12“ oder kurz „p12/abs1“, auch mit „@NOR…“; bei `@nicht-modelliert` steht der Grund hinter dem „:“
+        mit_key: set[tuple[str, str]] = set()
+        mit_nm: set[tuple[str, str]] = set()
+        for datei in (ROOT / "AustrianLawLean").rglob("*.lean"):
+            text = datei.read_text(encoding="utf-8")
+            gnr = stellen.gesetzesnummern_im_kopf(text)
+            for m in re.finditer(r"@(key|nicht-modelliert)[ \t]+([^\n]*)", text):
+                art, rest = m.groups()
+                for tok in re.split(r"[,\s]+", rest.partition(":")[0] if art == "nicht-modelliert" else rest):
+                    k = re.fullmatch(r"(?:(\d{8})/)?(p\d+[a-z]*)(?:@NOR\d+)?(?:/\S*)?", tok)
+                    g = k and (k.group(1) or (gnr[0] if len(gnr) == 1 else None))
+                    if g:
+                        (mit_key if art == "key" else mit_nm).add((g, k.group(2)))
+        irgendwo = mit_key | mit_nm
+        gesehen = 0
+        nf_gesehen = 0
         for z in self.zahlen["detail"]:
-            text = f'{gs.zahl(z["erfasst"])} von {gs.zahl(z["gesamt"])} Paragraphen erfasst'
-            self.assertEqual(text in self.karten, z["kurz"] in hervor, z["kurz"])
-            self.assertEqual(f'href="{z["rel_url"]}"' in self.karten, z["kurz"] in hervor, z["kurz"])
+            daten = gg.laden(z["kurz"])
+            for d in daten["eintraege"]:
+                norm = z["stand_map"].get(d["nor"])
+                if norm is None or not gs.erfasst_ist(norm) or not d["nr"].startswith("§ "):
+                    continue
+                pid = "p" + d["nr"][2:].replace(" ", "").lower()
+                if (z["gesetzesnummer"], pid) in mit_key:
+                    self.assertEqual(norm["status"], "formal", f'{z["kurz"]} {d["nr"]}')
+                    gesehen += 1
+                elif (z["gesetzesnummer"], pid) not in irgendwo and not norm.get("ausser_kraft") and not norm.get("ohne_normtext"):
+                    self.assertIn(norm["status"], ("ja", "formal"), f'{z["kurz"]} {d["nr"]}')   # nie „nf“ ohne ein Tag
+                if norm["status"] == "nf" and not norm.get("ausser_kraft") and not norm.get("ohne_normtext"):
+                    # Gegenrichtung: „nf“ nur mit mindestens einem @nicht-modelliert und ohne @key
+                    self.assertIn((z["gesetzesnummer"], pid), mit_nm, f'{z["kurz"]} {d["nr"]}: „nf“ ohne @nicht-modelliert')
+                    self.assertNotIn((z["gesetzesnummer"], pid), mit_key, f'{z["kurz"]} {d["nr"]}: „nf“ trotz @key')
+                    nf_gesehen += 1
+        self.assertGreater(gesehen, 100, "kaum formalisierte Paragraphen gefunden: Muster der Tags prüfen")
+        self.assertGreater(nf_gesehen, 5, "kaum „nf“-Paragraphen gefunden: Muster der Tags prüfen")
+
+    def test_status_von(self) -> None:
+        """Die Entscheidung des Punkts, Fall für Fall (Index: (Gesetzesnummer, Kennung, Dokumentnummer) -> [@key, @nicht-modelliert])."""
+        d = {"nr": "§ 12", "nor": "NOR1"}
+        voll = {"hash": "sha256:00", "dateien": ["AustrianLawLean/X.lean"]}
+        idx = {("1", "p12", None): [0, 1], ("1", "p13", None): [2, 1], ("1", "p14", "NOR9"): [1, 0]}
+        status = lambda eintrag, norm: gs.status_von(eintrag, norm, "1", idx)   # noqa: E731
+        zitiert = {"dateien": ["AustrianLawLean/X.lean"]}
+        self.assertEqual(status(d, None), "nein")
+        self.assertEqual(status(d, {"dateien": []}), "nein")
+        self.assertEqual(status(d, zitiert), "unklar")                                        # kein Hash, nichts bekannt
+        self.assertEqual(status(d, {**zitiert, "bekannt": ["NOR7"]}), "kuenftig")             # kein Hash, künftige Fassung angekündigt
+        self.assertEqual(status(d, {**zitiert, "gilt_ab": "2999-01-01"}), "kuenftig")         # noch nicht in Kraft: keine geltende Fassung
+        self.assertEqual(status({"nr": "Anl. 1", "nor": "NOR5"}, zitiert), "unklar")          # Anlage ohne Hash: grau
+        self.assertEqual(status({"nr": "Anl. 1", "nor": "NOR5"}, voll), "ja")                 # Anlage mit Hash und ohne Tag: erfasst
+        self.assertEqual(status(d, {**zitiert, "ohne_normtext": True}), "nf")                 # kein Hash, aber bewusst ohne Normtext
+        self.assertEqual(status(d, {**zitiert, "ausser_kraft": "2020-01-01"}), "nf")
+        self.assertEqual(status(d, voll), "nf")                                               # alle Stellen @nicht-modelliert
+        self.assertEqual(status({"nr": "§ 13", "nor": "NOR2"}, voll), "formal")              # @key schlägt @nicht-modelliert
+        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, voll), "ja")                  # kein Tag: erfasst, nicht „unklar“
+        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, {**voll, "ausser_kraft": "2020-01-01"}), "nf")
+        self.assertEqual(status({"nr": "§ 99", "nor": "NOR3"}, {**voll, "ohne_normtext": True}), "nf")
+        self.assertEqual(status({"nr": "§ 14", "nor": "NOR9"}, voll), "formal")              # Schlüssel mit Dokumentnummer
+        self.assertEqual(status({"nr": "§ 14", "nor": "NOR8"}, voll), "ja")                  # eine andere Bestimmung gleicher Nummer
+        self.assertEqual(gs.status_von({"nr": "§ 12", "nor": "NOR1"}, voll, "2", idx), "ja")   # anderes Gesetz: keine Tags
+        # nur_nor: Tags ohne eigene Dokumentnummer zählen nicht
+        self.assertEqual(gs.status_von({"nr": "§ 12", "nor": "NOR1"}, voll, "1", idx, nur_nor=True), "ja")
+        self.assertEqual(gs.status_von({"nr": "§ 14", "nor": "NOR9"}, voll, "1", idx, nur_nor=True), "formal")
+
+    def test_status_punkt_hat_textalternative(self) -> None:
+        for status in ("formal", "ja", "nf", "unklar", "kuenftig"):
+            html = gs.punkt_html(status)
+            self.assertIn(f'<span class="sr">{gs.STATUS_KURZ[status]}</span>', html)         # versteckter Text für Screenreader und Filter
+            self.assertRegex(html, r'^<td class="st (ja|nf|unklar)"')                         # der Punkt kommt aus der Klasse
+            self.assertEqual(" title=" in html, bool(gs.STATUS_TITEL[status]), status)        # Tooltip nur, wo er etwas erklärt
+        self.assertIn("künftige Fassung angekündigt", gs.STATUS_TITEL["kuenftig"])
+        self.assertEqual(gs.STATUS_KURZ["formal"], "erfasst, formalisiert")                   # „erfasst“ kommt vor, damit Filter und Suche es finden
+        self.assertEqual(gs.STATUS_TITEL["formal"], "mindestens eine Stelle formalisiert")   # mehr als der Text der Zelle sagt
+        self.assertIn('title="unklar: kein Hash des Normtexts gespeichert"', gs.punkt_html("unklar"))   # Anlage ohne Hash
+        self.assertEqual(gs.punkt_html("nein"), '<td class="st"><span class="sr">nicht erfasst</span></td>')   # kein Punkt, Text bleibt
+
+    def test_status_wie_in_astro(self) -> None:
+        """Die Tabellen der Zustände stehen zweimal: in Python (`tools/gesetze_seite.py`, die Tests laufen dagegen) und in Astro
+        (`web/src/components/StatusPunkt.astro`, `StatusLegende.astro`; das wird veröffentlicht). Sie müssen übereinstimmen."""
+        punkt = (ROOT / "web" / "src" / "components" / "StatusPunkt.astro").read_text(encoding="utf-8")
+        for name, tabelle in (("kurz", gs.STATUS_KURZ), ("titel", gs.STATUS_TITEL), ("klasse", gs.STATUS_KLASSE)):
+            m = re.search(rf"const {name} = \{{(.*?)\}}\[status\]", punkt, re.S)
+            self.assertIsNotNone(m, name)
+            paare = dict(re.findall(r"(\w+):\s*'((?:[^'\\]|\\.)*)'", m.group(1)))
+            self.assertEqual(paare, tabelle, f"StatusPunkt.astro: {name}")
+        self.assertEqual(re.search(r"status: '([^}]*)' }", punkt).group(1).split("' | '"), list(gs.STATUS_KURZ))
+        legende = (ROOT / "web" / "src" / "components" / "StatusLegende.astro").read_text(encoding="utf-8").split("---\n", 2)[2].strip()
+        gleich = lambda t: re.sub(r'href=(\{[^}]*\}|"[^"]*")', "href=", t)   # noqa: E731  (der Link wird in Astro mit `ziel()` gebildet)
+        self.assertEqual(gleich(legende), gleich(gs.legende_html()))
+
+    def test_nachfolger_nur_aus_sicheren_daten(self) -> None:
+        """Link auf den Nachfolger nur, wo `stand/` es sagt: überholte Dokumentnummer unter `historisch` eines Eintrags, oder
+        `ausser_kraft` mit genau einem `bekannt`, das eine Zeile der geltenden Fassung ist."""
+        zeilen = {"NOR2": {}, "NOR3": {}, "NOR5": {}}
+        normen = [{"dokumentnummer": "NOR1", "ausser_kraft": "2013-01-31", "bekannt": ["NOR2"]},    # Fall § 184
+                  {"dokumentnummer": "NOR4"},
+                  {"dokumentnummer": "NOR3", "historisch": ["NOR4", "NOR0"]},                      # NOR4 ist die ältere Fassung von NOR3; NOR0 hat keinen Eintrag
+                  {"dokumentnummer": "NOR6", "ausser_kraft": "2000-01-01", "bekannt": ["NOR7"]},   # NOR7 ist keine Zeile: nichts raten
+                  {"dokumentnummer": "NOR8", "bekannt": ["NOR5"]},                                  # ohne ausser_kraft: Richtung unklar
+                  {"dokumentnummer": "NOR9", "ausser_kraft": "2000-01-01", "bekannt": ["NOR2", "NOR5"]}]   # zwei Kandidaten
+        self.assertEqual(gs.nachfolger_zuordnen(normen, zeilen), {"NOR1": "NOR2", "NOR4": "NOR3"})
+
+    def test_notiz_kurz(self) -> None:
+        """Die Spalte „Hinweis“ wiederholt nichts, was `hinweis_text` schon sagt, und schneidet nicht mitten im Wort ab."""
+        self.assertEqual(gs.notiz_kurz({"ausser_kraft": "2025-03-31", "notiz": "außer Kraft seit 1.4.2025 " * 10}), "")
+        self.assertEqual(gs.notiz_kurz({"notiz": "aufgehoben; RIS-Vermerk „Aufgehoben durch Art. 1“, ohne Normtext"}), "")
+        self.assertEqual(gs.notiz_kurz({"notiz": "Kurz."}), "Kurz.")
+        lang = {"notiz": "Erster Satz über BGBl. I Nr. 15/2013 steht hier. " + "Zweiter Satz mit vielen Wörtern und Zahlen " * 6}
+        self.assertEqual(gs.notiz_kurz(lang), "Erster Satz über BGBl. I Nr. 15/2013 steht hier.")
+        ohne_punkt = gs.notiz_kurz({"notiz": "wort " * 60})
+        self.assertTrue(ohne_punkt.endswith(" …") and len(ohne_punkt) <= 142 and "wor …" not in ohne_punkt, ohne_punkt)
+
+    def test_hinweis_text(self) -> None:
+        self.assertEqual(gs.hinweis_text({"notiz": "aufgehoben; RIS-Vermerk „Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940“, ohne Normtext"}),
+                         "RIS-Vermerk: Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940")
+        self.assertEqual(gs.hinweis_text({"ausser_kraft": "2013-01-31", "notiz": "Normgeschichte"}), "Fassung gilt bis 31. 1. 2013")
+        self.assertIsNone(gs.hinweis_text({"notiz": "Abs 1 zitiert"}))
+
+    def seite_der_kopie(self, aenderung) -> list[dict]:
+        w = kopie_mit(aenderung)
+        try:
+            return gs.baue(w)[1]
+        finally:
+            shutil.rmtree(w)
+
+    def pruefe_184(self, seiten: list[dict]) -> None:
+        """Die aufgehobene Widerrufsregel (§ 184 bis 2013) verlinkt auf die Zeile der geltenden Fassung (Pflegeeltern), die ihren Anker trägt."""
+        haupt = next(s["md"] for s in seiten if s["rel_url"] == "gesetze/abgb.html")
+        m = re.search(r'heute: <a href="(gesetze/abgb/[a-z0-9-]+\.html)#(NOR\d{8})">§ 184', haupt)
+        self.assertIsNotNone(m, "kein Link vom aufgehobenen § 184 auf die geltende Fassung")
+        self.assertEqual(m.group(2), NEU)
+        seite = next(s["md"] for s in seiten if s["rel_url"] == m.group(1))
+        self.assertIn(f'<tr id="{NEU}">', seite)
+        self.assertIn("Fassung gilt bis 31. 1. 2013", haupt)
+        self.assertEqual(sum(s["md"].count(' id="NOR') for s in seiten if s["rel_url"].startswith("gesetze/abgb/")), 1)
+
+    def test_aufgehobene_mit_hinweis_und_link(self) -> None:
+        """Weg (2): ABGB § 184 wie vor dem Commit ef9e751a (Widerrufsregel bis 2013 aufgehoben, die heutige Fassung nur unter `bekannt`,
+        ohne eigenen Eintrag) verlinkt auf die Zeile der geltenden Fassung; UGB § 474 zeigt den Vermerk des RIS. Der Fall steht nicht
+        mehr in `stand/` und wird darum in einer Arbeitskopie nachgestellt."""
+        self.pruefe_184(self.seite_der_kopie(abgb_184_wie_vor_ef9e751a))
+        ugb = "".join(s["md"] for s in self.seiten_von("UGB"))
+        self.assertIn("RIS-Vermerk: Aufgehoben durch Art. 1 Z 2, dRGBl. I S 1609/1940", ugb)
+
+    def test_aufgehobene_nachfolger_ueber_historisch(self) -> None:
+        """Weg (1): die überholte Dokumentnummer hat einen eigenen Eintrag und steht unter `historisch` der heutigen Fassung; der Link
+        geht auf deren Zeile (auf Seitenebene, nicht nur im Einheitentest von `nachfolger_zuordnen`)."""
+        self.pruefe_184(self.seite_der_kopie(abgb_184_mit_eigenem_alten_eintrag))
+
+    def test_geltende_fassung_ohne_alten_eintrag_hat_keinen_hinweis(self) -> None:
+        """Wie heute in `stand/`: § 184 ist die geltende Fassung; es gibt keine überholte Zeile und keinen „heute:“-Link."""
+        haupt = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/abgb.html")
+        self.assertNotIn("heute: <a", haupt)
+        self.assertEqual(sum(s["md"].count(' id="NOR') for s in self.seiten if s["rel_url"].startswith("gesetze/abgb/")), 0)
+
+    def test_module_zelle_mit_links(self) -> None:
+        """„Fälle: 1, 2 · Frage: 1“: jede Zahl verlinkt die Seite (Titel als `title`), ohne bekanntes Ziel die Übersicht."""
+        ziele = {"AustrianLawLean/Faelle/A.lean": {"href": "faelle/a.html", "titel": "Fall 1.1: A"},
+                 "AustrianLawLean/Faelle/B.lean": {"href": "faelle/b.html", "titel": "Fall 1.2: B"},
+                 "AustrianLawLean/Fragen/F.lean": {"href": "fragen/f.html", "titel": "Fragen: F"}}
+        daten = gs.module_daten(["AustrianLawLean/ABGB/X.lean", "AustrianLawLean/Faelle/A.lean", "AustrianLawLean/Faelle/B.lean",
+                                 "AustrianLawLean/Fragen/F.lean", "AustrianLawLean/Pruefungen/P.lean"], ziele)
+        self.assertEqual([w["bez"] for w in daten["weitere"]], ["Fälle", "Frage", "Prüfung"])
+        html = gs.modul_zelle(daten)
+        self.assertIn('Fälle: <a href="faelle/a.html" title="Fall 1.1: A" aria-label="Fall 1.1: A">1</a>, '
+                      '<a href="faelle/b.html" title="Fall 1.2: B" aria-label="Fall 1.2: B">2</a>', html)   # Screenreader lesen den Titel, nicht „1“
+        self.assertIn('Frage: <a href="fragen/f.html" title="Fragen: F" aria-label="Fragen: F"', html)
+        self.assertIn('Prüfung: <a href="pruefungen.html" title="P" aria-label="P"', html)   # ohne Ziel: die Übersicht
+        self.assertNotIn("dazu 2", html)
+        self.assertEqual(gs.modul_zelle(gs.module_daten(["AustrianLawLean/ABGB/X.lean"])), '<a href="docs/AustrianLawLean/ABGB/X.html">ABGB/X</a>')
+
+    def test_module_zellen_der_seiten_haben_links(self) -> None:
+        """Beim Bau mit Zielen: Kein „dazu 2 Fälle“ als bloßer Text mehr; jede Zahl ist ein Link mit Titel. Die Ziele kommen aus den Dateien
+        unter `AustrianLawLean/Faelle/` (nicht aus einer festen Liste), die Seiten zitieren sie, soweit `stand/` sie nennt."""
+        namen = sorted(p.stem for p in (ROOT / "AustrianLawLean" / "Faelle").glob("*.lean"))
+        self.assertGreater(len(namen), 5)
+        ziele = {f"AustrianLawLean/Faelle/{n}.lean": {"href": f"faelle/{n.lower()}.html", "titel": f"Fall {n}"} for n in namen}
+        _, seiten, _ = gs.baue(ROOT, ziele)
+        md = "".join(s["md"] for s in seiten)
+        self.assertNotIn("<small>dazu ", md)
+        self.assertIn('<small class="dazu">', md)
+        gefunden = re.findall(r'<a href="(faelle/[a-z0-9_]+\.html)" title="(Fall [^"]+)" aria-label="\2">\d+</a>', md)
+        self.assertTrue(gefunden, "kein Link auf einen Fall in den Zellen „Lean-Module“")
+        for href, titel in gefunden:
+            self.assertEqual(href, f"faelle/{titel.removeprefix('Fall ').lower()}.html")
 
     def test_tabelle_aller_gesetze(self) -> None:
         stand = self.stand
@@ -212,7 +519,61 @@ class TestSeiten(unittest.TestCase):
             self.assertIn(f'href="{sg["pfad"]}"', alle_seite)
         sg_md = "".join(s["md"] for s in sg_seiten)
         self.assertEqual(sg_md.count("<tr><td>"), len(self.zahlen["alle"]))
-        self.assertNotIn("Offenes Recht", self.karten + self.tabelle + alle_seite + sg_md)
+        self.assertNotIn("Offenes Recht", self.tabelle + alle_seite + sg_md)
+        self.assertNotIn("entry-card", self.tabelle)   # die Karten der hervorgehobenen Gesetze gibt es nicht mehr
+
+    def test_kuerzel_fuehrt_auf_die_seite_des_gesetzes(self) -> None:
+        """In der Tabelle führt das Kürzel auf `gesetze/<kürzel>.html`, wo es eine gibt (das RIS bleibt als kleiner Zusatzlink);
+        sonst wie bisher auf das RIS."""
+        for z in self.zahlen["alle"][:gs.TOP]:
+            zeile = next(r for r in self.tabelle.split("<tr>") if f">{gs.e(z['kurz'])}</a></td>" in r)
+            if z["detail"]:
+                self.assertIn(f'<td><a href="{z["detail"]}">{gs.e(z["kurz"])}</a></td>', zeile, z["kurz"])
+                self.assertIn('<small><a class="ris" href="https://www.ris.bka.gv.at/', zeile, z["kurz"])
+            else:
+                self.assertIn(f'<td><a class="ris" href="https://www.ris.bka.gv.at/', zeile, z["kurz"])
+                self.assertNotIn("<small>", zeile, z["kurz"])
+        self.assertTrue(any(z["detail"] for z in self.zahlen["alle"][:gs.TOP]))
+
+    def test_gliederung_mit_schmalem_balken(self) -> None:
+        """Jede Zeile der Gliederung: Name links, Zahl und schmaler Fortschrittsbalken rechts, eingerückt über `--t`; keine dicken Balken."""
+        for z in self.zahlen["detail"]:
+            haupt = next(s["md"] for s in self.seiten if s["rel_url"] == z["rel_url"])
+            zeilen = re.findall(r'<div class="gl" style="--t:(\d+)">', haupt)
+            self.assertTrue(zeilen, z["kurz"])
+            self.assertEqual(len(zeilen), haupt.count('<progress class="fb"'), z["kurz"])
+            self.assertEqual(len(zeilen), haupt.count('<span class="gw">'), z["kurz"])
+            self.assertEqual(haupt.count('class="balken"'), 1, "nur der Balken im Kopf der Seite")
+
+    def test_gliederung_summiert_sich_zur_gesamtzahl(self) -> None:
+        """Die Zeilen der obersten Ebene (`--t:0`) ergeben zusammen die Zahl im Kopf der Seite (auch § 0 ist in einer Zeile mitgezählt)."""
+        zeile = re.compile(r'<div class="gl" style="--t:0"><span class="gn">.*?</span><span class="gw">([\d ]+) von ([\d ]+) · ')
+        for z in self.zahlen["detail"]:
+            haupt = next(s["md"] for s in self.seiten if s["rel_url"] == z["rel_url"])
+            paare = [(int(x.replace("\u00a0", "").replace(" ", "")), int(y.replace("\u00a0", "").replace(" ", ""))) for x, y in zeile.findall(haupt)]
+            self.assertTrue(paare, z["kurz"])
+            self.assertEqual((sum(x for x, _ in paare), sum(y for _, y in paare)), (z["erfasst"], z["gesamt"]), z["kurz"])
+            for tabelle in self.seiten_von(z["kurz"]):   # und die Zahl der Einheit steht auf ihrer Seite wieder
+                self.assertRegex(tabelle["md"], r"\d+ von \d+ Paragraphen erfasst", tabelle["rel_url"])
+
+    def test_prozent_nie_100_bei_fehlenden(self) -> None:
+        """„100 %“ steht nur, wenn nichts fehlt; sonst höchstens „99,9 %“ (abgerundet). Dasselbe tut `web/src/lib/zahlen.ts`."""
+        self.assertEqual(gs.prozent(1380, 1380), "100\u00a0%")
+        self.assertEqual(gs.prozent(1379, 1380), "99,9\u00a0%")
+        self.assertEqual(gs.prozent(455, 456), "99,7\u00a0%")
+        self.assertEqual(gs.prozent(186, 187), "99\u00a0%")
+        self.assertEqual(gs.prozent(0, 5), "0\u00a0%")
+        self.assertEqual(gs.prozent(5, 1000), "0,5\u00a0%")
+        self.assertEqual(gs.prozent(999999, 1000000), "99,9\u00a0%")
+        ts = (ROOT / "web" / "src" / "lib" / "zahlen.ts").read_text(encoding="utf-8")
+        self.assertIn("if (x < y && rundeGerade(p) >= 100) return", ts)
+        gesehen = 0
+        for seite in self.seiten:   # auf den Seiten der Gesetze steht „(100 %)“ nur, wo nichts fehlt
+            for x, y, p in re.findall(r"(\d[\d\u00a0 ]*) von (\d[\d\u00a0 ]*) (?:Paragraphen erfasst \(|· )(\d+[,\d]*)\u00a0%", seite["md"]):
+                gesehen += 1
+                if p == "100":
+                    self.assertEqual(x, y, seite["rel_url"])
+        self.assertGreater(gesehen, 100)
 
     def test_seitengroesse(self) -> None:
         for s in self.seiten:
@@ -299,7 +660,7 @@ class TestMutation(unittest.TestCase):
     """Die Tests schlagen an, wenn die Eingaben verfälscht werden (Mutationstests der Tests)."""
 
     def test_stand_veraendert(self) -> None:
-        z0 = gs.baue(ROOT)[3]["detail"]
+        z0 = gs.baue(ROOT)[2]["detail"]
 
         def hash_entfernen(w: Path) -> None:
             f = w / "stand.json"
@@ -310,14 +671,14 @@ class TestMutation(unittest.TestCase):
 
         w = kopie_mit(hash_entfernen)
         try:
-            z1 = gs.baue(w)[3]["detail"]
+            z1 = gs.baue(w)[2]["detail"]
         finally:
             shutil.rmtree(w)
         self.assertEqual(z1[0]["erfasst"], z0[0]["erfasst"] - 1)
 
     def test_neue_norm_ohne_seite_faellt_auf(self) -> None:
         """Eine Norm in stand.json mit unbekannter Dokumentnummer erscheint unter „nicht in der geltenden Fassung“."""
-        z0 = gs.baue(ROOT)[3]["detail"][0]
+        z0 = gs.baue(ROOT)[2]["detail"][0]
 
         def norm_dazu(w: Path) -> None:
             f = w / "stand.json"
@@ -328,7 +689,7 @@ class TestMutation(unittest.TestCase):
 
         w = kopie_mit(norm_dazu)
         try:
-            _, _, seiten, z1 = gs.baue(w)
+            _, seiten, z1 = gs.baue(w)
         finally:
             shutil.rmtree(w)
         self.assertEqual(z1["detail"][0]["ausserhalb"], z0["ausserhalb"] + 1)

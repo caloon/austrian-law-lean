@@ -2566,7 +2566,20 @@ def main() -> None:
         raise SystemExit(f"FEHLER (Richtlinien): {exc}") from exc
     import gesetze_seite
     try:
-        _, _, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT)
+        # Seiten der Fälle, Praxisfälle, Prüfungen und Fragen, die einen Paragraphen zitieren: die Zahlen der Spalte „Lean-Module“
+        # auf den Seiten unter gesetze/ werden Links (Pfad der Lean-Datei → Seite und Titel)
+        modul_ziele: dict[str, dict] = {}
+        for liste in (faelle, praxisfaelle, pruefungen):
+            for e in liste:
+                modul_ziele[e["quelle_datei"]] = {"href": e["rel_url"], "titel": e["titel"]}
+        for e in fragen:
+            for q in e.get("quellen_dateien", []):
+                modul_ziele.setdefault(q, {"href": e["rel_url"], "titel": f"Fragen: {e['titel']}"})
+        # Fragen.lean steht auf mehreren Seiten (je Abschnitt eine) und Befunde/Register.lean auf allen Seiten der Befunde:
+        # diese beiden Dateien zeigen auf die Übersicht
+        modul_ziele["AustrianLawLean/Fragen.lean"] = {"href": "fragen.html", "titel": "Fragen"}
+        modul_ziele["AustrianLawLean/Befunde/Register.lean"] = {"href": "befunde.html", "titel": "Befunde"}
+        _, gesetze_liste, gesetze_zahlen = gesetze_seite.baue(ROOT, modul_ziele)
         DATEN_GESETZE.update(
             gesetze=[d["daten"] for d in gesetze_zahlen["detail"]],
             alle=gesetze_zahlen["alle_daten"],
@@ -2605,7 +2618,6 @@ def main() -> None:
         if "<!-- DOT:" in text or "<!-- LEAN:" in text or "<!-- SVG:" in text or "<!-- ZPO_OHNE_VERWEIS" in text:
             text = dot_platzhalter(text)
         platzhalter = {
-            "GESETZE_KARTEN": lambda: einschub({"gesetzeKarten": {"eintraege": gesetze_zahlen["karten_daten"]}}),
             "GESETZE_TABELLE": lambda: einschub({"gesetzeUebersicht": {"top": gesetze_seite.TOP}}),
             "STEUERN_KENNZAHL": lambda: steuern_kennzahl(steuer_zeilen),
             "STEUERN_UEBERSICHT": lambda: steuern_uebersicht(steuer_zeilen),

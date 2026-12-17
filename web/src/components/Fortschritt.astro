@@ -1,0 +1,8 @@
+---
+// Schmaler Fortschrittsbalken einer Gliederungszeile (`fortschritt` in tools/gesetze_seite.py, Stil `progress.fb` in style.css). Die Zahlen
+// stehen daneben als Text; der Balken ist für Screenreader versteckt, damit nichts doppelt vorgelesen wird.
+import { prozent } from '../lib/zahlen';
+interface Props { x: number; n: number }
+const { x, n } = Astro.props;
+---
+<progress class="fb" value={x} max={Math.max(n, 1)} aria-hidden="true">{prozent(x, n)}</progress>

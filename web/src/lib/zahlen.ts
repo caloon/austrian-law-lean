@@ -17,10 +17,12 @@ export function zahl(n: number): string {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
 
-/** Anteil x von y in Prozent: ganze Zahl ab 10 %, sonst eine Stelle mit Komma (`prozent` in tools/gesetze_seite.py). */
+/** Anteil x von y in Prozent: ganze Zahl ab 10 %, sonst eine Stelle mit Komma (`prozent` in tools/gesetze_seite.py). „100 %“ steht nur bei
+ *  x = y; fehlt etwas, zeigt die Zahl höchstens „99,9 %“ (abgerundet, nie aufgerundet). */
 export function prozent(x: number, y: number): string {
   if (y <= 0 || x <= 0) return '0 %';
   const p = (100 * x) / y;
+  if (x < y && rundeGerade(p) >= 100) return `${Math.min(Math.floor(p * 10) / 10, 99.9).toFixed(1).replace('.', ',')} %`;
   if (p >= 10 || Math.abs(p - rundeGerade(p)) < 0.05) return `${rundeGerade(p)} %`;
   return `${eineStelle(p).replace('.', ',')} %`;
 }
