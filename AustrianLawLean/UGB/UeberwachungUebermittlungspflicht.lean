@@ -165,7 +165,7 @@ def aufzufordern (entsprichtVorschriften : Bool) : Bool := !entsprichtVorschrift
 /-- Das Ende der Frist nach § 281c Abs 2 Satz 2: vier Wochen (28 Tage) nach Zustellung der Aufforderung. -/
 def aufforderungsfristEnde (zustellung : Datum) : Datum := zustellung.plusTage 28
 
-/-- Ob eine Übermittlung nach Zustellung der Aufforderung noch rechtzeitig ist (`rechtzeitigBis`: am Fristende `ja`; an einem Tag, an dem bei freiem Fristende der nächste Werktag noch zählen könnte, `offen`; danach `nein`). -/
+/-- Ob eine Übermittlung nach Zustellung der Aufforderung noch rechtzeitig ist (`rechtzeitigBis`: am Fristende `ja`; bei freiem Fristende bis zum nächsten Werktag `ja`, danach `nein`; `offen` nur am Karfreitag). -/
 def nachAufforderungRechtzeitig (zustellung uebermittlung : Datum) : Wertung := rechtzeitigBis (aufforderungsfristEnde zustellung) uebermittlung
 
 /-- § 281c Abs 2 Satz 3: Ist die Frist verstrichen, ohne dass die Unterlagen vorschriftsgemäß übermittelt wurden, hat das Firmenbuchgericht ein Zwangsstrafverfahren nach § 283 zu führen, bis die Unterlagen vorschriftsgemäß übermittelt sind.

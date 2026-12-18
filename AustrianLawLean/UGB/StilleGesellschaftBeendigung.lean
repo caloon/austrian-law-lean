@@ -64,7 +64,7 @@ Nicht abgefragt: VwGH und VfGH. 0 Treffer heißt nur: Unter der Norm ist im RIS 
 * § 184 Abs 1 Satz 2 sagt „kann … jederzeit kündigen“ bei wichtigem Grund; was gilt ohne wichtigen Grund, regelt der Verweis in Satz 1 (§§ 132 und 134), der in diesem Paket nicht modelliert ist. Das Modell antwortet bei fehlendem wichtigen Grund `nein` im Sinn von „kein Recht nach Satz 2“, nicht „keine Kündigung“.
 * § 185 Abs 2 Satz 1 spricht vom „Konkursverfahren“, § 187 und § 188 vom „Insolvenzverfahren“ und der „Insolvenzmasse“; das Modell behandelt sie als dasselbe Verfahren.
 * § 187 Abs 2: Der „Betrag, welcher zur Deckung seines Anteils am Verlust erforderlich ist“, ist nach dem Wortlaut nicht näher bestimmt; das Modell rechnet den Verlustanteil abzüglich der bereits geleisteten Einlage (**Lesart**, ohne Rechtsprechung).
-* § 188 Abs 1: „in dem letzten Jahr vor der Eröffnung“ ist eine rückgerechnete Frist; zwei Lesarten (`RechnungslegungFristen.fruehesterTag`), dazwischen `offen`; ob der Tag der Eröffnung selbst „vor der Eröffnung“ liegt, sagt der Text nicht (`vorDerEroeffnung`: `offen`).
+* § 188 Abs 1: „in dem letzten Jahr vor der Eröffnung“ ist eine rückgerechnete Frist; zwei Lesarten (`RechnungslegungFristen.fruehesterTag`), dazwischen `offen`; ob der Tag der Eröffnung selbst „vor der Eröffnung“ liegt, sagt der Text nicht (`vorDerEroeffnung`: `offen`). Dass das Rückblickfenster als zurückberechnete Frist mit möglichem vorangehendem Werktag gilt, ist eine Annahme (Analogie zu den Erklärungsfristen; siehe `Grundlagen.Fristende`, Annahme 10, und die Annahmen in `RechnungslegungFristen`).
 
 ## Befunde
 
@@ -396,11 +396,13 @@ theorem anfechtung_jahresgrenze :
     anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 16⟩ } = .nein := by decide +kernel
 
 /-- § 188 Abs 1 Satz 1: Fällt der gerechnete erste Tag auf einen Sonntag (Eröffnung Montag, 21. 6. 2027; ein Jahr zurück: Sonntag, 21. 6. 2026), ist offen, ob der Sonntag
-    oder der Montag (22. 6. 2026) der erste Tag ist: am Sonntag `offen`, am Montag `ja`, am Samstag davor `nein`. -/
+    oder der vorangehende Werktag (Samstag, 20. 6. 2026; der Samstag zählt rückwärts als Werktag) der erste Tag ist; der nächste Werktag ist keine Lesart: am Sonntag und am Montag `ja`, am Samstag `offen`, am Freitag davor `nein`. -/
 theorem anfechtung_sonntag_offen :
-    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 21⟩ } = .offen ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 21⟩ } = .ja ∧
     anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 22⟩ } = .ja ∧
-    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 20⟩ } = .nein := by
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 20⟩ } = .offen ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 19⟩ } = .nein ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 18⟩ } = .nein := by
   decide +kernel
 
 /-- § 188 Abs 1 Satz 1: Wer anficht. -/

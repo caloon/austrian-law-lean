@@ -30,8 +30,8 @@ open AustrianLawLean.AVG.Fristen AustrianLawLean.ABGB.VerjaehrungHemmung in
 /-- **Frage:** Meine Verjährungsfrist endet am Sonntag, dem 6. Dezember 2026. Ist meine Klage, die am Montag, dem
     7. Dezember 2026, bei Gericht einlangt, noch rechtzeitig?
     **Antwort:** Ja, nach der Rechtsprechung gilt § 903 Satz 3 ABGB (Sonntag oder anerkannter Feiertag, dann der
-    nächstfolgende Werktag) auch für Verjährungsfristen (OGH 4 Ob 546/92); nach dem bloßen Wortlaut wäre die Klage
-    zu spät. -/
+    nächstfolgende Werktag) auch für Verjährungsfristen (OGH 1 Ob 55/13i, RS0017550: Verjährungsende an einem Sonntag; Art 5 des Fristenübereinkommens daneben). Der
+    Wortlaut des § 903 Satz 3 allein, der Verjährungsfristen nicht nennt, würde die Klage zu spät machen; dieser Lesart folgt die Rechtsprechung nicht. -/
 theorem frage_sonntag :
     rechtzeitigRsp kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 7) = true := by
   decide

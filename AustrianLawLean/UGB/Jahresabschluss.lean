@@ -36,8 +36,8 @@ nichts verzeichnet; **keine Rechtsprechung gefunden** (nicht: es gibt keine).
 ## Spannungen
 
 * **Wortlautfrage zu § 193 Abs 2:** „in den ersten neun Monaten des Geschäftsjahrs für das vorangegangene Geschäftsjahr“: Das Modell rechnet die neun Monate ab dem Beginn des folgenden Geschäftsjahrs
-  (der Beginntag zählt mit; Beginn 1. 1. heißt Ende 30. 9.). Ob ein Fristende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt der Text nicht; das Modell führt die zwei Lesarten
-  (`RechnungslegungFristen.rechtzeitigBis`), dazwischen `offen`.
+  (der Beginntag zählt mit; Beginn 1. 1. heißt Ende 30. 9.). Ein Fristende auf einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb; OGH 1 Ob 55/13i, RS0017550, siehe `Grundlagen.Fristende`);
+  das Modell rechnet es mit `RechnungslegungFristen.rechtzeitigBis`, `offen` nur bei einem Ende am Karfreitag.
 * **Wortlautfrage zu § 193 Abs 4 und § 195:** Abs 4 nennt Bilanz und Gewinn- und Verlustrechnung; ob ein Anhang (§ 222) zum Jahresabschluss gehört, regelt das Dritte Buch für Kapitalgesellschaften an anderer Stelle (nicht modelliert).
 * **Wortlautfrage zu § 195 Satz 3:** „möglichst getreues Bild der Vermögens- und Ertragslage“ ohne die Finanzlage, die § 222 Abs 2 für Kapitalgesellschaften nennt; das Modell folgt dem Wortlaut des § 195.
 * **Wortlautfrage zu § 194 Satz 3:** „Mehrere unbeschränkt haftende Gesellschafter“: Bei einem einzigen Vollhafter sagt der Satz nichts; das Modell antwortet `offen` (nicht `nein`).
@@ -103,7 +103,7 @@ def aufzustellen : Anlass → Aufzustellen
   | .sonstiger => .nichtGeregelt
 
 /-- Abs 2: Ob der Jahresabschluss am `aufstellungstag` rechtzeitig aufgestellt ist: in den ersten neun Monaten des folgenden Geschäftsjahrs, das am `folgeBeginn` beginnt.
-    `ja` bis zum letzten Tag der neun Monate, `nein` nach dem nach Art 5 EuFrÜb verschobenen Ende, dazwischen `offen` (Lesarten, siehe Spannungen).
+    `ja` bis zum letzten Tag der neun Monate, der nach Art 5 EuFrÜb auf den nächsten Werktag rückt, `nein` danach (`offen` nur am Karfreitag).
     @key 10001702/p193/abs2 -/
 def aufgestelltRechtzeitig (folgeBeginn aufstellungstag : Datum) : Wertung :=
   rechtzeitigBis (monateAbBeginn folgeBeginn 9) aufstellungstag
@@ -221,9 +221,9 @@ theorem aufstellung_frist_beidseitig :
     aufgestelltRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 9, 30⟩ = .ja ∧ aufgestelltRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 10, 1⟩ = .nein ∧
     aufgestelltRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 15⟩ = .ja := by decide +kernel
 
-/-- § 193 Abs 2 bei einem Fristende auf einem Samstag: Folgejahr ab 1. 1. 2028, Ende am 30. 9. 2028 (Samstag): am Samstag `ja`, am Montag 2. 10. `offen`, am Dienstag 3. 10. `nein`. -/
+/-- § 193 Abs 2 bei einem Fristende auf einem Samstag: Folgejahr ab 1. 1. 2028, Ende am 30. 9. 2028 (Samstag): am Samstag und am Montag 2. 10. `ja`, am Dienstag 3. 10. `nein`. -/
 theorem aufstellung_frist_samstag :
-    aufgestelltRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 9, 30⟩ = .ja ∧ aufgestelltRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 10, 2⟩ = .offen ∧
+    aufgestelltRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 9, 30⟩ = .ja ∧ aufgestelltRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 10, 2⟩ = .ja ∧
     aufgestelltRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 10, 3⟩ = .nein := by decide +kernel
 
 /-- § 193 Abs 3 beidseitig: Beginn 1. 1. 2028: Ende 31. 12. 2028 genügt, 1. 1. 2029 überschreitet; Beginn 1. 3. 2027: 29. 2. 2028 genügt, 1. 3. 2028 überschreitet; ein Rumpfgeschäftsjahr genügt. -/
