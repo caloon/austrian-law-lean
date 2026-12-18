@@ -136,3 +136,7 @@ dem Zweig des PR. Dieser Bericht (Klassen 1 bis 4 oben) und das Review sind unab
 * B-KUVG: Frage behauptet „erhöhte Witwenrente“ nur noch als Beispiel (3 000 Euro); `beispiel_ueberschuss` (§ 111) gestrichen; Abschnitt Rechtsprechung ergänzt.
 * Mutation: ein Überlebender je in BPGG (`Staffel`, strenger als nötig) und KOVG (`satz`, `getD`) durch je einen neuen Satz getötet.
 * Geprüft ohne Gate, Vollbau und npm: `lake build` je Modul, `hinweise.py`, `zitate.py`, `module_erzeugen.py --pruefen`, `verify/check_sources.sh`.
+
+## Gate (18. 12. 2026)
+
+Volles Gate nach dem Review-Commit grün (19 Spalten 0).
