@@ -22,8 +22,8 @@ Weißkirchen an der Traun“. Von der A 23 oder der Südosttangente steht dort n
 
 Der Kurztitel im RIS gehört also zu einer anderen Verordnung (der A 23 in Wien); Langtitel und Wortlaut stimmen mit dem Bundesgesetzblatt überein.
 
-Das Inkrafttretensdatum des RIS (8. 11. 2005) ist der Ausgabetag. Nach § 11 Abs. 1 BGBlG 2004 treten Verlautbarungen ohne eigene Bestimmung „mit Ablauf des
-Tages der Freigabe zur Abfrage“ in Kraft; der Tag danach, der 9. 11. 2005, wäre der erste Tag der Geltung. Das ist eine Folgerung aus dem Gesetz, kein Wortlaut des
+Das Inkrafttretensdatum des RIS (8. 11. 2005) ist der Ausgabetag. Nach § 11 Abs. 1 BGBlG 2004 treten Verlautbarungen ohne eigene Bestimmung sinngemäß ‚mit Ablauf des
+Tages der Freigabe zur Abfrage‘ in Kraft; der Tag danach, der 9. 11. 2005, wäre der erste Tag der Geltung. Das ist eine Folgerung aus dem Gesetz, kein Wortlaut des
 Bundesgesetzblatts.
 
 ## Was das Modell tut
