@@ -27,7 +27,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 * § 159 Abs 1 nimmt Ansprüche aus, die gegen die Gesellschaft „einer kürzeren Verjährung“ unterliegen. Ob dann nur die kürzere Dauer gilt (gerechnet ab dem Beginn nach Abs 2 und 3) oder die kürzere Verjährung samt ihrem eigenen Beginn (dem gegen die Gesellschaft), sagt der Wortlaut nicht. Das Modell rechnet beide Lesarten und gibt dazwischen `offen` (`endeDerVerjaehrung`). Ohne bekannten Beginn gegen die Gesellschaft (`beginnGegenGesellschaft = none`, kürzere Frist) ist das Ende unbestimmt (`none`) und `verjaehrt` durchgängig `offen` (`ohne_beginn_gegen_gesellschaft_offen`).
 * Offen ist auch, ob die fünf Jahre ab Eintragung oder Fälligkeit (§ 159 Abs 1) bei der kürzeren Verjährung mit eigenem Beginn (erste Lesart) eine absolute Obergrenze bilden. Das Modell deckelt nicht; wäre es so, stünde nach Ablauf der fünf Jahre sicher `ja`.
 * § 159 Abs 3 lässt die Verjährung „mit dem Zeitpunkt der Fälligkeit“ beginnen, Abs 2 „mit dem Ende des Tages“ der Eintragung. Innerhalb desselben Kalendertags ergibt sich kein verschiedenes Fristende (die Frist von fünf Jahren endet mit Ablauf des Tages, der durch seine Zahl dem Tag des Ereignisses entspricht, § 902 Abs 2 ABGB); das Modell rechnet daher mit Kalendertagen und unterscheidet nicht nach der Uhrzeit.
-* Ob eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, auf den nächsten Werktag verschoben wird (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), ist für Verjährungsfristen nicht entschieden; das Modell rechnet beide Lesarten mit `OGGesellschafterpflichten.verjaehrungsende` (Karfreitag offen) und gibt dazwischen `offen`, wie das OG-Modul zu § 113.
+* Eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, endet am nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb; OGH 1 Ob 55/13i, 7 Ob 157/07z, RS0017550, siehe `Grundlagen.Fristende`); das Modell rechnet das Ende mit `OGGesellschafterpflichten.verjaehrungsende` (nur der Karfreitag bleibt `offen`), wie das OG-Modul zu § 113. Für den Samstag fand sich keine Entscheidung zu einer Verjährung nach 2012 (Annahme).
 * § 159 Abs 4 spricht von der „Unterbrechung der Verjährung“; das Modell führt, wer von ihr erfasst wird (`unterbrechungWirktGegenueber`), nicht die Voraussetzungen der Unterbrechung selbst.
 * Wie sich § 159 zu § 160 Abs 1 verhält (Nachhaftung des ausgeschiedenen Gesellschafters; Modul `Personengesellschaften`), sagt § 159 nicht; beide Vorschriften werden getrennt modelliert.
 
@@ -35,7 +35,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 159 (0 Tr
 
 * **Fünf Jahre ab Eintragung (`verjaehrungsbeginn`, `endeDerVerjaehrung`, `verjaehrt`):** Die Verjährung der Ansprüche gegen einen Gesellschafter aus Gesellschaftsverbindlichkeiten läuft fünf Jahre ab der Eintragung der Auflösung, bei späterer Fälligkeit ab dieser (`nachhaftung_beginn_beispiele`, `grenzfall_fuenf_jahre`).
 * **Kürzere Verjährung (`lesarten_kuerzere_frist`, `ohne_beginn_gegen_gesellschaft_offen`):** Unterliegt der Anspruch gegen die Gesellschaft einer kürzeren Verjährung, ist das Ergebnis zwischen den Lesarten `offen`; ist der Beginn gegen die Gesellschaft nicht angegeben (`beginnGegenGesellschaft = none`), liefert `endeDerVerjaehrung` `none` und `verjaehrt` durchgängig `offen`.
-* **Fristende am Wochenende (`grenzfall_wochenende`):** Fällt das rechnerische Ende auf einen Samstag, ist das Ergebnis bis zum nächsten Werktag `offen`.
+* **Fristende am Wochenende (`grenzfall_wochenende`):** Fällt das rechnerische Ende auf einen Samstag, endet die Verjährung am nächsten Werktag; bis dahin ist der Anspruch nicht verjährt (nur ein Ende am Karfreitag bleibt `offen`).
 * **Unterbrechung (`unterbrechungWirktGegenueber`):** Die Unterbrechung gegenüber der aufgelösten Gesellschaft wirkt gegenüber den Gesellschaftern, die ihr zur Zeit der Auflösung angehörten; für andere sagt Abs 4 nichts (`none`).
 
 **Annahmen:**
@@ -134,11 +134,11 @@ theorem grenzfall_spaete_faelligkeit :
     verjaehrt { beispielFrueh with faelligAm := ⟨2027, 6, 1⟩ } ⟨2032, 6, 1⟩ = .nein ∧ verjaehrt { beispielFrueh with faelligAm := ⟨2027, 6, 1⟩ } ⟨2032, 6, 2⟩ = .ja ∧
     verjaehrt { beispielFrueh with faelligAm := ⟨2027, 6, 1⟩ } ⟨2032, 3, 16⟩ = .nein := by decide +kernel
 
-/-- Grenzfall (Lesarten zum Fristende): Eintragung am 15. 3. 2026: Das rechnerische Ende ist Samstag, 15. 3. 2031; ohne Verschiebung am 16. 3. verjährt, mit Verschiebung erst nach Montag, 17. 3. Am 15. 3. nicht verjährt, am 16. und 17. 3. `offen`, am 18. 3. verjährt. -/
+/-- Grenzfall (Fristende am Wochenende): Eintragung am 15. 3. 2026: Das rechnerische Ende ist Samstag, 15. 3. 2031; die Frist endet erst am Montag, 17. 3. Am 15., 16. und 17. 3. nicht verjährt, am 18. 3. verjährt. -/
 theorem grenzfall_wochenende :
     verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 15⟩ = .nein ∧
-    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 16⟩ = .offen ∧
-    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 17⟩ = .offen ∧
+    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 16⟩ = .nein ∧
+    verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 17⟩ = .nein ∧
     verjaehrt { beispielFrueh with aufloesungEingetragenAm := some ⟨2026, 3, 15⟩, faelligAm := ⟨2026, 1, 1⟩ } ⟨2031, 3, 18⟩ = .ja := by decide +kernel
 
 /-- Kürzere Verjährung gegen die Gesellschaft (36 Monate, Beginn gegen die Gesellschaft am 1. 1. 2027): Nach Lesart B (ab 15. 3. 2027) endet sie am 15. 3. 2030, nach Lesart A am 1. 1. 2030 (Neujahr, Verschiebung auf 2. 1.).

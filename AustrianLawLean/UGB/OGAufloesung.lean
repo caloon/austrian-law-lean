@@ -44,7 +44,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 131 (2 Tr
 * § 131 Z 3 und 5: Die vier Formen („rechtskräftige Eröffnung“, „Abänderung der Bezeichnung“, „rechtskräftige Nichteröffnung“, „Aufhebung“) lösen auf; andere Insolvenzereignisse (etwa die Eröffnung ohne Rechtskraft) nennt der Text nicht und das Modell wertet sie als kein Grund nach Z 3 oder 5.
 * § 131 Z 4: „sofern sich aus dem Gesellschaftsvertrag nichts anderes ergibt“: Der Vertrag kann etwas anderes bestimmen (Fortsetzung mit den Erben, Ausscheiden); das Modell nimmt das als Eingabe.
 * § 131 Z 6: Die Kündigung löst auf, wenn sie nach § 132 zulässig und rechtzeitig ist; die Wertung wird in das Ereignis übernommen.
-* § 132 Abs 1: „mindestens sechs Monate vor diesem Zeitpunkte“ ist eine zurückgerechnete Frist (vom Schluss des Geschäftsjahres). Ob ein Fristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist für zurückgerechnete Fristen strittig: Art 1 Abs 1 EuFrÜb nimmt sie aus, die Rechtsprechung wendet auf rückzurechnende materiellrechtliche Fristen des Privatrechts aber die §§ 902 bis 904 ABGB an (RS0116194), und die Frage ist bei der Fristrückrechnung „strittig“ (OGH 1 Ob 9/03k; so die Darstellung in `Grundlagen.Fristende`). Das Modell rechnet den spätesten rechnerischen Tag (`Datum.plusMonate` mit Klemmregel, § 902 Abs 2 ABGB: Kündigung zum 31. 12. spätestens am 30. 6.) und kennt zwei Lesarten: ohne Verschiebung endet die Frist an diesem Tag, mit Verschiebung am nächsten Werktag; dazwischen gibt es `Wertung.offen` (wie bei § 113 Abs 3 in `OGGesellschafterpflichten`). Beispiel: Schluss 31. 12. 2029, spätester rechnerischer Tag Samstag, 30. 6. 2029; eine Kündigung am Montag, 2. 7. 2029 ist `Wertung.offen`.
+* § 132 Abs 1: „mindestens sechs Monate vor diesem Zeitpunkte“ ist eine zurückgerechnete Frist (vom Schluss des Geschäftsjahres). Art 1 Abs 1 EuFrÜb nimmt zurückberechnete Fristen aus, Art 5 gilt also nicht; für rückzurechnende materiellrechtliche Fristen des Privatrechts gelten die §§ 902 bis 904 ABGB. Wie ein Ende an einem freien Tag zurückzurechnen ist, ließ der OGH offen (10 ObS 90/20p, Rn 25: „spiegelbildliche“ Anwendung des § 903 Satz 3 ABGB, also der **vorangehende** Werktag, nach den Vorinstanzen und der überwiegenden Lehre; so die Darstellung in `Grundlagen.Fristende`). Das Modell rechnet den spätesten rechnerischen Tag (`Datum.plusMonate` mit Klemmregel, § 902 Abs 2 ABGB: Kündigung zum 31. 12. spätestens am 30. 6.) und kennt zwei Lesarten (`Fristfunktion.rueckwaerts`): das rechnerische Ende (der freie Tag ändert nichts) und der vorangehende Werktag; dazwischen gibt es `Wertung.offen` (wie bei § 113 Abs 3 in `OGGesellschafterpflichten`). Der nächste Werktag ist keine Lesart: Eine Kündigung, die erst dann zugeht, ist jedenfalls verspätet. Beispiel: Schluss 31. 12. 2029, spätester rechnerischer Tag Samstag, 30. 6. 2029; eine Kündigung am Freitag, 29. 6. 2029 ist `Wertung.ja`, am Samstag, 30. 6. `Wertung.offen`, am Montag, 2. 7. 2029 `Wertung.nein`. Dass für rückzurechnende materiellrechtliche Fristen des Privatrechts die §§ 902 bis 904 ABGB gelten, sagt RS0116194.
 * § 132 Abs 1: „nur für den Schluß eines Geschäftsjahrs erfolgen“ und „sie muß mindestens sechs Monate vor diesem Zeitpunkte stattfinden“ nennen notwendige Bedingungen und sagt nicht, dass sie genügen: Fehlt eine, ist das Ergebnis `Wertung.nein`; sind beide erfüllt, `Wertung.offen` (kein Umkehrschluss).
 * § 132 Abs 1: „Gesellschaft für unbestimmte Zeit“: Für eine befristete Gesellschaft sagt § 132 Abs 1 nichts (`Wertung.offen`); § 134 stellt die Gesellschaft auf Lebenszeit und die stillschweigend fortgesetzte gleich.
 * § 132 Abs 2: „angemessene Verlängerung der Kündigungsfrist“ ist eine Wertung; eine unangemessene Verlängerung ist eine Erschwerung „in anderer Weise“ und nichtig.
@@ -62,7 +62,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 131 (2 Tr
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 54 Mutanten, 48 gültig, 44 getötet, 4 überlebt, 6 ungültig. Die Überlebenden sind gleichwertig: Der Suchlauf in `spaetesterKuendigungstag` hat 400 Schritte Vorrat, gebraucht werden höchstens rund 190, ein Schritt mehr oder weniger ändert nichts (zwei Mutanten); `kuendigungsfristEnde` mit `argKalender .ja` statt `.offen` ändert nur den frühesten Wert, nicht den spätesten (`.spaet`, wie bei `OGGesellschafterpflichten.verjaehrungsende`); `kuendigungZulaessig` vertauscht die Argumente von `Wertung.und` (kommutativ). Für `kuendigungRechtzeitig` gab es keinen gültigen Werkzeug-Mutanten; Handmutant (Tag um 30 verschoben) wird getötet. Alle Sätze haben einen brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 und nach der Umstellung auf `Fristfunktion.rueckwaerts` am 18. Dezember 2026 mit `tools/mutiere.py`: 54 Mutanten, 48 gültig, 44 getötet, 4 überlebt, 6 ungültig. Die Überlebenden sind gleichwertig: Der Suchlauf in `spaetesterKuendigungstag` hat 400 Schritte Vorrat, gebraucht werden höchstens rund 190, ein Schritt mehr oder weniger ändert nichts (zwei Mutanten); `kuendigungsfristEnde` mit `argKalender .ja` statt `.offen` ändert nichts, weil die Rückwärtsrechnung (`vorangehenderWerktag`) den Karfreitag nicht als freien Tag kennt und die Wertung zur Notifikation dort keine Rolle spielt; `kuendigungZulaessig` vertauscht die Argumente von `Wertung.und` (kommutativ). Für `kuendigungRechtzeitig` gab es keinen gültigen Werkzeug-Mutanten; Handmutant (Tag um 30 verschoben) wird getötet. Alle Sätze haben einen brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -77,7 +77,7 @@ namespace AustrianLawLean.UGB.OGAufloesung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Regel Ende argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Ende argKalender)
 
 /-! ## § 131: Auflösungsgründe -/
 
@@ -218,7 +218,7 @@ theorem og_aufloesung_dauer_beispiele :
   decide
 
 /-- Ohne Verschiebung: Sechs Monate nach dem Tag der Kündigung liegen nicht nach dem Schluss des Geschäftsjahrs (`Datum.plusMonate` mit Klemmregel, § 902 Abs 2 ABGB).
-    Das ist die erste Lesart der zurückgerechneten Frist (siehe Spannungen). -/
+    Das ist die erste Lesart der zurückgerechneten Frist (der freie Tag ändert nichts), das späteste Ende von `kuendigungsfristEnde`. -/
 def kuendigungRechtzeitigOhneVerschiebung (kuendigung schlussDesGeschaeftsjahrs : Datum) : Bool :=
   Datum.le (Datum.plusMonate kuendigung 6) schlussDesGeschaeftsjahrs
 
@@ -232,14 +232,13 @@ def spaetesterKuendigungstagSuche : Nat → Datum → Nat → Nat
 /-- Der späteste rechnerische Tag der Kündigung zum Schluss des Geschäftsjahrs (als Tageszahl). -/
 def spaetesterKuendigungstag (schluss : Datum) : Nat := spaetesterKuendigungstagSuche 400 schluss schluss.toTag
 
-/-- § 132 Abs 1: Das Ende der Frist, innerhalb deren die Kündigung zu erfolgen hat, wenn offen ist, ob ein freier Tag am Fristende auf den nächsten Werktag rückt
-    (Art 5 EuFrÜb nach der Rechtsprechung zu §§ 902 bis 904 ABGB, RS0116194) oder nicht (Art 1 Abs 1 EuFrÜb nimmt zurückberechnete Fristen aus; „strittig“ nach 1 Ob 9/03k):
-    der rechnerische Tag als frühestes, der verschobene als spätestes Ende. -/
+/-- § 132 Abs 1: Das Ende der Frist, innerhalb deren die Kündigung zu erfolgen hat (zurückberechnet, `Fristfunktion.rueckwaerts`): zwischen dem **vorangehenden Werktag** (spiegelbildlich zu § 903 Satz 3 ABGB, 10 ObS 90/20p)
+    als frühestem und dem rechnerischen Tag (der freie Tag ändert nichts) als spätestem Ende; Art 5 EuFrÜb gilt nicht (Art 1 Abs 1 letzter Satz), der nächste Werktag ist keine Lesart. -/
 def kuendigungsfristEnde (schluss : Datum) : Ende :=
-  Ende.aus (spaetesterKuendigungstag schluss) ((Regel.zivilrecht.ende (argKalender .offen) (spaetesterKuendigungstag schluss)).spaet)
+  Fristfunktion.rueckwaerts.ende (argKalender .offen) (spaetesterKuendigungstag schluss)
 
-/-- § 132 Abs 1: Ob die Kündigung am Tag `kuendigung` mindestens sechs Monate vor dem Schluss des Geschäftsjahrs erfolgt: `ja` bis zum rechnerischen Ende, `nein` nach dem
-    verschobenen Ende, dazwischen `offen`. -/
+/-- § 132 Abs 1: Ob die Kündigung am Tag `kuendigung` mindestens sechs Monate vor dem Schluss des Geschäftsjahrs erfolgt: `ja` bis zum vorangehenden Werktag, `nein` nach dem
+    rechnerischen Ende, dazwischen `offen`. -/
 def kuendigungRechtzeitig (kuendigung schlussDesGeschaeftsjahrs : Datum) : Wertung :=
   (kuendigungsfristEnde schlussDesGeschaeftsjahrs).rechtzeitig kuendigung.toTag
 
@@ -266,12 +265,14 @@ theorem og_aufloesung_kuendigung_beispiele :
     kuendigungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 2, 28⟩ = .nein ∧
     -- am Schluss selbst und danach nicht
     kuendigungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .nein ∧
-    -- Schluss 31. 12. 2029: spätester rechnerischer Tag Samstag, 30. 6. 2029; Montag, der 2. 7., ist offen, Dienstag, der 3. 7., zu spät
+    -- Schluss 31. 12. 2029: spätester rechnerischer Tag Samstag, 30. 6. 2029; Freitag, der 29. 6. (vorangehender Werktag), ist rechtzeitig, der Samstag offen, Sonntag, 1. 7., und Montag, 2. 7., sind zu spät
+    -- (der nächste Werktag, Montag, 2. 7., ist keine Lesart: `nein`)
     spaetesterKuendigungstag ⟨2029, 12, 31⟩ = (Datum.toTag ⟨2029, 6, 30⟩) ∧
-    kuendigungRechtzeitig ⟨2029, 6, 30⟩ ⟨2029, 12, 31⟩ = .ja ∧ kuendigungRechtzeitig ⟨2029, 7, 1⟩ ⟨2029, 12, 31⟩ = .offen ∧
-    kuendigungRechtzeitig ⟨2029, 7, 2⟩ ⟨2029, 12, 31⟩ = .offen ∧ kuendigungRechtzeitig ⟨2029, 7, 3⟩ ⟨2029, 12, 31⟩ = .nein ∧
-    -- Karfreitag als spätester Tag (Schluss 3. 10. 2026, spätester Tag Freitag, 3. 4. 2026): bis dahin rechtzeitig, danach offen
-    kuendigungRechtzeitig ⟨2026, 4, 3⟩ ⟨2026, 10, 3⟩ = .ja ∧ kuendigungRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 10, 3⟩ = .offen ∧
+    kuendigungRechtzeitig ⟨2029, 6, 29⟩ ⟨2029, 12, 31⟩ = .ja ∧ kuendigungRechtzeitig ⟨2029, 6, 30⟩ ⟨2029, 12, 31⟩ = .offen ∧
+    kuendigungRechtzeitig ⟨2029, 7, 1⟩ ⟨2029, 12, 31⟩ = .nein ∧
+    kuendigungRechtzeitig ⟨2029, 7, 2⟩ ⟨2029, 12, 31⟩ = .nein ∧
+    -- Karfreitag als spätester Tag (Schluss 3. 10. 2026, spätester Tag Freitag, 3. 4. 2026): rückwärts kein freier Tag, bis dahin rechtzeitig, danach nicht
+    kuendigungRechtzeitig ⟨2026, 4, 3⟩ ⟨2026, 10, 3⟩ = .ja ∧ kuendigungRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 10, 3⟩ = .nein ∧
     -- die erste Lesart (ohne Verschiebung) ist die frühere Grenze; am Grenztag selbst (sechs Monate genau bis zum Schluss) rechtzeitig
     kuendigungRechtzeitigOhneVerschiebung ⟨2025, 12, 31⟩ ⟨2026, 6, 30⟩ = true ∧
     kuendigungRechtzeitigOhneVerschiebung ⟨2029, 6, 30⟩ ⟨2029, 12, 31⟩ = true ∧ kuendigungRechtzeitigOhneVerschiebung ⟨2029, 7, 1⟩ ⟨2029, 12, 31⟩ = false ∧
@@ -279,7 +280,8 @@ theorem og_aufloesung_kuendigung_beispiele :
     kuendigungZulaessig .unbestimmt true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
     kuendigungZulaessig .unbestimmt true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
     kuendigungZulaessig .unbestimmt false ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .nein ∧
-    kuendigungZulaessig .unbestimmt true ⟨2029, 7, 2⟩ ⟨2029, 12, 31⟩ = .offen ∧
+    kuendigungZulaessig .unbestimmt true ⟨2029, 6, 30⟩ ⟨2029, 12, 31⟩ = .offen ∧
+    kuendigungZulaessig .unbestimmt true ⟨2029, 7, 2⟩ ⟨2029, 12, 31⟩ = .nein ∧
     kuendigungZulaessig .lebenszeit true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen ∧
     kuendigungZulaessig .stillschweigendFortgesetzt true ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧
     kuendigungZulaessig (.bestimmt ⟨2030, 1, 1⟩) true ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = .offen := by

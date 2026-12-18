@@ -46,7 +46,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 420 Abs 1 bindet den Aufwendungsersatz an das, was der Lagerhalter „den Umständen nach für erforderlich halten durfte“. Ob sich diese Einschränkung nur auf die „sonst für das Gut gemachten Aufwendungen“ bezieht oder auch auf die „Auslagen für Fracht und Zölle“, sagt der Satzbau nicht; das Modell führt beide Lesarten (`Reichweite`).
 * § 420 Abs 1: Haben die Parteien ein Lagergeld bedungen und gibt es ein ortsübliches, nimmt das Modell das bedungene (der Vertrag geht vor); der Text sagt „bedungene oder ortsübliche“ (`lagergeldAnspruch`).
 * § 420 Abs 2 Satz 2: Der „entsprechende Teil“ bei Teilrücknahme ist nach dem Wortlaut nicht nach Menge oder Wert bestimmt; das Modell rechnet mit einem Verhältnis, das der Aufrufer wählt (`entsprechenderTeil`). Ob die „Sicherung“ durch das verbleibende Gut „nicht ausreicht“, ist eine Wertung der Eingabe; ist sie `nein`, nennt der Text keinen Betrag, nur dass es nicht beim Teil bleibt (`teilbetragZuBerichtigen`: `none`).
-* § 420 Abs 2 Satz 2: „nach dem Ablaufe von je drei Monaten seit der Einlieferung“ endet nach § 902 Abs 2 ABGB an dem Tag, der dem Einlieferungstag in der Zahl entspricht. Das UGB ordnet nicht an, ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt. Das Modell rechnet das Fristende einheitlich nach der Regel aus `Grundlagen.Fristende`, die als Eingabe `r` mit der dokumentierten Voreinstellung des Zivilrechts `Regel.zivilrecht` (Art 5 EuFrÜb, Haralds Entscheidung Paket G) geführt wird, mit offenem Karfreitag (`zeitraumEnde`); dieselbe Voreinstellung rechnen alle Fristen dieses Pakets (Lieferfrist, Wochenfrist, Dreitagesfrist, Sperre der Rücknahme). Ob Art 5 auch für einen Zeitraum bis zur Fälligkeit gilt, in dem keine Handlung vorzunehmen ist, ist nicht entschieden: Das Modell folgt hier der Voreinstellung und nimmt keine eigene Lesart; wer eine andere Regel will, wählt sie ausdrücklich. Die Verjährung (`RuecknahmeGutes`, `Ablieferungshindernisse`) übernimmt dagegen das Fristende des Spediteurs (`SpeditionFesteSpesenVerjaehrung`), das ein Ende an einem freien Tag `offen` lässt.
+* § 420 Abs 2 Satz 2: „nach dem Ablaufe von je drei Monaten seit der Einlieferung“ endet nach § 902 Abs 2 ABGB an dem Tag, der dem Einlieferungstag in der Zahl entspricht. Das ist ein **reiner Zeitablauf** (keine Handlung ist vor Ablauf vorzunehmen): Er rückt nicht auf den nächsten Werktag (Art 5 EuFrÜb und § 903 Satz 3 ABGB betreffen Fristen, vor deren Ablauf eine Handlung vorzunehmen ist; Erläuternder Bericht zum Übereinkommen, Nr 30; siehe `Grundlagen.Fristende`). Das Modell rechnet ihn mit der Regel `Regel.keine` als Voreinstellung der Eingabe `r` (`zeitraumEnde`); wer eine andere Regel will, wählt sie ausdrücklich. Die Fristen mit Handlung dieses Pakets (Lieferfrist, Wochenfrist, Dreitagesfrist) rechnen dagegen mit `Regel.zivilrecht` (Art 5 EuFrÜb, Haralds Entscheidung Paket G); die Sperre der Rücknahme (`RuecknahmeGutes`) ist wie dieser Zeitraum ein Zeitablauf. Die Verjährung (`RuecknahmeGutes`, `Ablieferungshindernisse`) übernimmt dagegen das Fristende des Spediteurs (`SpeditionFesteSpesenVerjaehrung`), das ein Ende an einem freien Tag `offen` lässt.
 * § 421 sagt, das Pfandrecht bestehe, „solange er es im Besitze hat, insbesondere mittels Konnossements, Ladescheins oder Lagerscheins darüber verfügen kann“: Das Modell behandelt Besitz und Verfügung mittels eines der Papiere als die beiden Fälle (wie bei § 397); eine Verfügungsmacht auf andere Weise kennt es nicht, ohne beides besteht das Pfandrecht nicht.
 
 ## Befunde
@@ -56,11 +56,11 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Benachrichtigung und Schadenersatz (`benachrichtigung_beispiele`, `ersatz_lesarten`, `ohne_verschulden_unabhaengig`):** Ohne Veränderung am Gut besteht die Pflicht nicht; mit Veränderung folgt sie der Wertung, ob eine Entwertung zu befürchten ist. Ohne Verschuldenserfordernis genügt das Versäumnis (und ein Schaden), mit Verschuldenserfordernis nicht; die Wertung zum Verschulden spielt in der ersten Lesart keine Rolle.
 * **Gestattungspflicht (`gestattung_beispiele`, `gestattung_ausserhalb_offen`):** Besichtigung und Probenentnahme sind während der Geschäftsstunden zu gestatten, Erhaltungshandlungen nur, wenn sie notwendig sind; außerhalb der Geschäftsstunden sagt § 418 nichts.
 * **Sammellagerung (`vermischung_beispiele`, `eigentum_beispiele`, `auslieferung_grenzfall`):** Ohne Gestattung ist die Vermischung nicht befugt; auch bei zulässiger Vermischung erwirbt der Lagerhalter nicht das Eigentum und darf den gebührenden Anteil ohne Genehmigung der übrigen ausliefern (Menge höchstens der Anteil: ja; ein Stück mehr: `offen`). Bei Eigentumsübergang mit Rückgewährpflicht gilt der Abschnitt nicht.
-* **Lagerkosten (`erstattung_beispiele`, `faelligkeit_beispiele`, `faelligkeit_wochenende`, `faelligkeit_karfreitag`, `teilbetrag_beispiele`):** Das bedungene Lagergeld geht dem ortsüblichen vor; Aufwendungen sind nach beiden Lesarten der Reichweite verschieden zu ersetzen; bare Auslagen sind ab ihrer Entstehung fällig, die sonstigen Lagerkosten am Tag nach Ablauf der Dreimonatsfrist (am Ende selbst nicht, am Tag danach ja; bei einem Ende an einem Samstag nach der Regel, Voreinstellung `Regel.zivilrecht`: am nächsten Werktag, nicht am Samstag; Karfreitag offen), bei Rücknahme in der Zwischenzeit (auch am letzten Tag der Dreimonatsfrist) mit der Rücknahme.
+* **Lagerkosten (`erstattung_beispiele`, `faelligkeit_beispiele`, `faelligkeit_wochenende`, `faelligkeit_karfreitag`, `teilbetrag_beispiele`):** Das bedungene Lagergeld geht dem ortsüblichen vor; Aufwendungen sind nach beiden Lesarten der Reichweite verschieden zu ersetzen; bare Auslagen sind ab ihrer Entstehung fällig, die sonstigen Lagerkosten am Tag nach Ablauf der Dreimonatsfrist (am Ende selbst nicht, am Tag danach ja; bei einem Ende an einem Samstag nach der Regel, Voreinstellung `Regel.keine`: schon am Tag danach, kein Rücken auf den nächsten Werktag), bei Rücknahme in der Zwischenzeit (auch am letzten Tag der Dreimonatsfrist) mit der Rücknahme.
 * **Pfandrecht (`pfandrecht_beispiele`, `pfandrecht_ohne_besitz`):** Besitz oder Verfügung mittels Papier genügt für die Lagerkosten; ohne beides besteht es nicht; für andere Forderungen sagt § 421 nichts.
 
 **Annahmen:**
-* Geld in ganzen Cent; Tage sind Kalendertage; Fristen rechnen nach `Grundlagen.Datum` (Monatsfrist mit Klemmregel) und `Grundlagen.Fristende` (Art 5 EuFrÜb als Voreinstellung des Zivilrechts).
+* Geld in ganzen Cent; Tage sind Kalendertage; Fristen rechnen nach `Grundlagen.Datum` (Monatsfrist mit Klemmregel) und `Grundlagen.Fristende` (Art 5 EuFrÜb als Voreinstellung des Zivilrechts für Fristen mit Handlung, kein Rücken bei reinem Zeitablauf).
 * Der Zeitraum, in dem die Kosten entstanden sind (die wievielte Dreimonatsfrist), und die Menge oder der Wert der Teilrücknahme sind Eingaben.
 * „Unverzüglich“ ist eine Wertung der Eingabe, nicht aus Tagen berechnet.
 
@@ -316,17 +316,17 @@ def barAuslagenFaellig (entstandenAm tag : Datum) : Wertung := Wertung.ofBool (D
 /-- Das rechnerische Ende der `k`-ten Dreimonatsfrist seit der Einlieferung: `3 * k` Monate nach dem Einlieferungstag (§ 902 Abs 2 ABGB, Klemmregel). -/
 def dreimonatsEnde (einlieferung : Datum) (k : Nat) : Datum := Datum.plusMonate einlieferung (3 * k)
 
-/-- Das Ende eines Zeitraums bis zur Fälligkeit, wenn es an einem Samstag, Sonntag oder Feiertag liegt: nach der Regel `r` aus `Grundlagen.Fristende` (Voreinstellung `Regel.zivilrecht`, Art 5 EuFrÜb; das UGB ordnet dazu nichts an), mit offenem Karfreitag. Dieselbe Regel rechnen alle Fristen dieses Pakets. -/
-def zeitraumEnde (rechnerisch : Datum) (r : Regel := Regel.zivilrecht) : Ende :=
+/-- Das Ende eines Zeitraums bis zur Fälligkeit (reiner Zeitablauf, keine Handlung vor Ablauf): nach der Regel `r` aus `Grundlagen.Fristende`, Voreinstellung `Regel.keine` (kein Rücken auf den nächsten Werktag, Erläuternder Bericht zum EuFrÜb, Nr 30). Mit `Regel.zivilrecht` rückt ein Ende an einem freien Tag (Art 5 EuFrÜb, Karfreitag offen). -/
+def zeitraumEnde (rechnerisch : Datum) (r : Regel := Regel.keine) : Ende :=
   r.ende (argKalender .offen) rechnerisch.toTag
 
 /-- Ist der Zeitraum, der am rechnerischen Tag endet, am `tag` abgelaufen? `nein` bis zum Ende einschließlich, `ja` danach, bei offenem Karfreitag dazwischen `offen`. -/
-def zeitraumAbgelaufen (rechnerisch tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+def zeitraumAbgelaufen (rechnerisch tag : Datum) (r : Regel := Regel.keine) : Wertung :=
   Wertung.nicht ((zeitraumEnde rechnerisch r).rechtzeitig tag.toTag)
 
 /-- § 420 Abs 2 Satz 2: Die sonstigen Lagerkosten des `k`-ten Zeitraums sind nach dem Ablauf von je drei Monaten seit der Einlieferung zu erstatten, oder, wenn das Gut in der Zwischenzeit zurückgenommen wird, bei der Rücknahme (ab dem Rücknahmetag fällig). „In der Zwischenzeit“ heißt: Der Zeitraum ist am Rücknahmetag noch nicht abgelaufen (`zeitraumAbgelaufen`), auch am letzten Tag des Zeitraums nicht; ist das wegen des offenen Karfreitags offen, ist die Fälligkeit vor dem Rücknahmetag `nein`, ab ihm `ja`, dazwischen `offen`.
     @key p420/abs2/satz2 -/
-def sonstigeKostenFaellig (einlieferung : Datum) (k : Nat) (rueckgenommenAm : Option Datum) (tag : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
+def sonstigeKostenFaellig (einlieferung : Datum) (k : Nat) (rueckgenommenAm : Option Datum) (tag : Datum) (r : Regel := Regel.keine) : Wertung :=
   let ende := dreimonatsEnde einlieferung k
   match rueckgenommenAm with
   | some rueck =>
@@ -355,25 +355,26 @@ theorem faelligkeit_beispiele :
     sonstigeKostenFaellig ⟨2027, 1, 15⟩ 2 none ⟨2027, 7, 16⟩ = .ja ∧
     barAuslagenFaellig ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ = .nein ∧ barAuslagenFaellig ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .ja := by decide +kernel
 
-/-- Beispiel (Fristende an einem freien Tag): Einlieferung am Sonntag, 17. 1. 2027; die Dreimonatsfrist endet rechnerisch am Samstag, 17. 4. 2027. Nach `Regel.zivilrecht` (Voreinstellung, Art 5 EuFrÜb) rückt das Ende auf Montag, 19. 4.: am Samstag, Sonntag und Montag noch nicht fällig, ab Dienstag, 20. 4., fällig. Nach `Regel.abgb903` (Samstag nicht erwähnt) endet sie am Samstag: schon am Sonntag fällig. Bei Rücknahme am Montag, 19. 4. (am letzten Tag der verschobenen Frist) sind die Kosten noch in der Zwischenzeit mit der Rücknahme fällig, bei Rücknahme am 20. 4. erst ab diesem Tag. -/
+/-- Beispiel (Ende an einem freien Tag, Zeitablauf ohne Verschiebung): Einlieferung am Sonntag, 17. 1. 2027; die Dreimonatsfrist endet rechnerisch am Samstag, 17. 4. 2027. Der Zeitraum rückt nicht (Voreinstellung `Regel.keine`): Am Samstag noch nicht fällig, ab Sonntag, 18. 4., fällig. Zum Vergleich nach `Regel.zivilrecht` (Art 5 EuFrÜb, wenn man die Regel für Handlungsfristen auch hier anwendete) rückt das Ende auf Montag, 19. 4.: bis Montag noch nicht fällig, ab Dienstag, 20. 4., fällig; bei Rücknahme am Montag, 19. 4., sind die Kosten noch in der Zwischenzeit mit der Rücknahme fällig, bei Rücknahme am 20. 4. erst ab diesem Tag. Ohne Verschiebung: Rücknahme am Sonntag, 18. 4. (der Zeitraum ist abgelaufen), keine Fälligkeit mit der Rücknahme, aber die Fälligkeit nach Ablauf besteht ab diesem Tag. -/
 theorem faelligkeit_wochenende :
     sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 17⟩ = .nein ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 18⟩ = .nein ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 19⟩ = .nein ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 20⟩ = .ja ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 17⟩ Regel.abgb903 = .nein ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 18⟩ Regel.abgb903 = .ja ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 (some ⟨2027, 4, 19⟩) ⟨2027, 4, 19⟩ = .ja ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 (some ⟨2027, 4, 20⟩) ⟨2027, 4, 19⟩ = .nein ∧
-    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 (some ⟨2027, 4, 20⟩) ⟨2027, 4, 20⟩ = .ja := by decide +kernel
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 18⟩ = .ja ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 17⟩ Regel.zivilrecht = .nein ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 18⟩ Regel.zivilrecht = .nein ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 19⟩ Regel.zivilrecht = .nein ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 none ⟨2027, 4, 20⟩ Regel.zivilrecht = .ja ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 (some ⟨2027, 4, 19⟩) ⟨2027, 4, 19⟩ Regel.zivilrecht = .ja ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 (some ⟨2027, 4, 20⟩) ⟨2027, 4, 19⟩ Regel.zivilrecht = .nein ∧
+    sonstigeKostenFaellig ⟨2027, 1, 17⟩ 1 (some ⟨2027, 4, 20⟩) ⟨2027, 4, 20⟩ Regel.zivilrecht = .ja := by decide +kernel
 
-/-- Beispiel (Karfreitag): Einlieferung am 26. 12. 2026; die Dreimonatsfrist endet rechnerisch am Karfreitag, 26. 3. 2027. Ob er als freier Tag gilt, ist offen (Issue #832): Am Karfreitag noch nicht fällig, vom Samstag bis Dienstag, 30. 3. (nach Ostermontag), `offen`, ab Mittwoch, 31. 3., fällig; bei Rücknahme am Samstag, 27. 3. (offen, ob in der Zwischenzeit) ist die Fälligkeit am Karfreitag `nein`, ab der Rücknahme `ja`, dazwischen `offen`. -/
+/-- Beispiel (Karfreitag, nur bei ausdrücklich gewählter Regel `Regel.zivilrecht`): Einlieferung am 26. 12. 2026; die Dreimonatsfrist endet rechnerisch am Karfreitag, 26. 3. 2027. Ob er als freier Tag gilt, ist offen (Issue #832): Am Karfreitag noch nicht fällig, vom Samstag bis Dienstag, 30. 3. (nach Ostermontag), `offen`, ab Mittwoch, 31. 3., fällig; bei Rücknahme am Samstag, 27. 3. (offen, ob in der Zwischenzeit) ist die Fälligkeit am Karfreitag `nein`, ab der Rücknahme `ja`, dazwischen `offen`. Mit der Voreinstellung `Regel.keine` ist ab Samstag, 27. 3., fällig. -/
 theorem faelligkeit_karfreitag :
-    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 26⟩ = .nein ∧ sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 27⟩ = .offen ∧
-    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 30⟩ = .offen ∧ sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 31⟩ = .ja ∧
-    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 (some ⟨2027, 3, 29⟩) ⟨2027, 3, 26⟩ = .nein ∧
-    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 (some ⟨2027, 3, 29⟩) ⟨2027, 3, 27⟩ = .offen ∧
-    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 (some ⟨2027, 3, 29⟩) ⟨2027, 3, 29⟩ = .ja := by decide +kernel
+    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 26⟩ Regel.zivilrecht = .nein ∧ sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 27⟩ Regel.zivilrecht = .offen ∧
+    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 30⟩ Regel.zivilrecht = .offen ∧ sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 31⟩ Regel.zivilrecht = .ja ∧
+    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 (some ⟨2027, 3, 29⟩) ⟨2027, 3, 26⟩ Regel.zivilrecht = .nein ∧
+    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 (some ⟨2027, 3, 29⟩) ⟨2027, 3, 27⟩ Regel.zivilrecht = .offen ∧
+    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 (some ⟨2027, 3, 29⟩) ⟨2027, 3, 29⟩ Regel.zivilrecht = .ja ∧
+    sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 26⟩ = .nein ∧ sonstigeKostenFaellig ⟨2026, 12, 26⟩ 1 none ⟨2027, 3, 27⟩ = .ja := by decide +kernel
 
 /-- § 420 Abs 2 Satz 2 (Teilrücknahme): Der zu berichtigende entsprechende Teil der Kosten nach einem Verhältnis `zaehler` zu `nenner` (Menge oder Wert; der Text bestimmt den Maßstab nicht, ihn wählt der Aufrufer).
     @key p420/abs2/satz2 -/

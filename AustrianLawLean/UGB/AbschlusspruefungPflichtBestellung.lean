@@ -118,7 +118,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 268 (0 Tr
 * § 268 Abs 3 Satz 1 und 2 („können … sein“, „ist zulässig“): Sie nennen die Zulässigkeit, schließen andere Personen nicht aus; das Modell gibt `none` für andere.
 * § 269 Abs 1a: „soweit nicht die Verordnung (EU) Nr. 537/2014 … anzuwenden ist“ ist als Vorrang der Verordnung (Bool) gelesen; wo im Einzelnen die Verordnung vorgeht, ist nicht Gegenstand dieses Moduls.
 * § 270 Abs 3 Satz 1: „erreichen“ heißt mindestens fünf Prozent (50 Promille) oder 350 000 Euro; ob der Betrag „anteilig“ am Nennkapital oder am Kurswert gemeint ist, sagt der Satz nicht (Eingabe in Cent).
-* § 270 Abs 3 Satz 2 und 3: „binnen einem Monat nach dem Tag“ ist vorwärts mit der Klemmregel des § 902 ABGB (`Datum.plusMonate`) gerechnet; endet die Frist an einem freien Tag, ist das Ergebnis `offen` (Art 5 EuFrÜb). Satz 3 gilt nach seinem Wortlaut für Gründe, die „erst nach der Wahl“ bekannt wurden oder eintraten.
+* § 270 Abs 3 Satz 2 und 3: „binnen einem Monat nach dem Tag“ ist vorwärts mit der Klemmregel des § 902 ABGB (`Datum.plusMonate`) gerechnet; endet die Frist an einem freien Tag, rückt das Ende auf den nächsten Werktag (Art 5 EuFrÜb, OGH RS0017550; `offen` nur am Karfreitag). Satz 3 gilt nach seinem Wortlaut für Gründe, die „erst nach der Wahl“ bekannt wurden oder eintraten.
 * § 270 Abs 3 Satz 4: „seit mindestens drei Monaten vor dem Tag der Hauptversammlung“ ist als zurückgerechnete Frist (`spaetesterTag`) gelesen; der Tag der Aktienübernahme darf nicht nach dem spätesten Tag liegen.
 * § 270 Abs 3a Satz 2: „seit mindestens drei Monaten vor der Antragstellung“ ebenso mit dem Tag der Antragstellung.
 * § 270a: Sind sowohl die Voraussetzung der Z 1 (öffentliche Ausschreibung) als auch die der Z 2 (gemeinsame Bestellung mehrerer Prüfer) erfüllt, sagt der Text nicht, ob 20 oder 24 Jahre gelten (`Laufzeit.offen`). Die Sätze 1 und 2 des Vorspanns und der Ziffern sind durch die Verweise auf Art. 17 Abs. 1 Unterabs. 2 der Verordnung (EU) Nr. 537/2014 getrennt; das Modell liest sie als einen Zusammenhang.
@@ -583,9 +583,9 @@ def musterantrag : Antrag :=
 theorem pruefung_antrag_beispiele :
     antragZulaessig musterantrag = .ja ∧
     antragZulaessig { musterantrag with antragstag := ⟨2027, 7, 10⟩ } = .ja ∧
-    antragZulaessig { musterantrag with antragstag := ⟨2027, 7, 12⟩ } = .offen ∧
+    antragZulaessig { musterantrag with antragstag := ⟨2027, 7, 12⟩ } = .ja ∧
     antragZulaessig { musterantrag with antragstag := ⟨2027, 7, 13⟩ } = .nein ∧
-    antragZulaessig { musterantrag with antragstag := ⟨2027, 7, 11⟩ } = .offen ∧
+    antragZulaessig { musterantrag with antragstag := ⟨2027, 7, 11⟩ } = .ja ∧
     antragZulaessig { musterantrag with vermerkErteilt := true } = .nein ∧
     antragZulaessig { musterantrag with antragsteller := .gesellschafter } = .nein ∧
     antragZulaessig { musterantrag with antragsteller := .gesellschafter, stimmrechtePromille := 50, widerspruchErklaert := true } = .ja ∧

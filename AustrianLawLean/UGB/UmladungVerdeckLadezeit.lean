@@ -59,7 +59,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 567 Abs 2 sagt ‚mit dem auf die Anzeige folgenden Tage beginnt die Ladezeit‘. **Lesart des Modells:** Der Folgetag ist der erste Tag der Ladezeit und zählt mit (Ende = Beginntag + Dauer − 1; `ladezeitEnde`); sechs Tage ab Anzeige am 14. 12. 2026 enden also am 20. 12. (Beispiel `zeit_beispiele`, dort auch ein Tag Dauer: Ende am Beginntag selbst). Eine zweite Zählweise, bei der der Beginntag nicht mitzählt (Ende = Beginntag + Dauer), hat im Wortlaut keine Stütze, denn der Text lässt die Ladezeit mit dem Folgetag selbst beginnen, nicht erst mit dem Tag danach; sie führt das Modell deshalb nicht. Literatur oder Handelsbrauch zu einer abweichenden Zählung sind nicht gelesen. Wer sie für richtig hält, erhöht die Dauer um einen Tag.
 * Ob das Ende der Ladezeit oder Überliegezeit, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag rückt, sagen die §§ 567 bis 570 nicht; für das Zivilrecht kommt Art 5 EuFrÜb in Betracht (Voreinstellung `Regel.zivilrecht`, mit offener Wertung zum Karfreitag). **Offene Lesart:** Das Modell rechnet ohne Verschiebung (frühestes Ende) und mit ihr (spätestes Ende) und gibt dazwischen `offen` (`anspruchBisAblauf`). Dafür, dass ein Ende ohne Verschiebung auf einen freien Tag fallen kann, spricht § 573 Abs 1 UGB (Modul zum Liegegeld und zur Berechnung der Ladezeit): ‚Bei der Berechnung der Lade- und Überliegezeit werden die Tage in ununterbrochen fortlaufender Reihenfolge gezählt; insbesondere kommen in Ansatz die Sonntage und die Feiertage‘. Der Text regelt aber das Zählen der Tage, nicht das Ende der Frist, und sagt nicht, dass eine Verschiebung nach Art 5 EuFrÜb ausgeschlossen ist; auch § 570 Abs 3 (‚in allen Fällen als ununterbrochen fortlaufende Tage nach dem Kalender‘) betrifft nur die drei Tage der Erklärung. Ob § 573 Abs 1 die Verschiebung ausschließt, ist Auslegung; das Modell entscheidet sie nicht und bleibt bei `offen`.
 * § 569 Abs 2 sagt ‚nachdem der Verfrachter dem Befrachter erklärt hat‘ und ‚an welchem Tage er die Ladezeit für abgelaufen halte‘. Ob die Überliegezeit noch am Tag der Erklärung (bzw. am erklärten Tag) oder erst am Tag danach beginnt, sagt der Text nicht: Das Modell gibt am maßgeblichen Tag selbst `offen`, davor `nein`, danach (bei abgelaufener Ladezeit) `ja`. Der maßgebliche Tag ist bei Satz 1 der Tag der Erklärung und bei Satz 2 der erklärte Tag.
-* § 570 Abs 1 Satz 2 und Abs 2 rechnen drei Tage ‚vor dem Ablaufe‘ (rückwärts) und ‚seit dem Tage der Abgabe‘ (vorwärts); Abs 3 sagt, es seien ununterbrochen fortlaufende Kalendertage. Ob bei der Rückwärtsrechnung ein auf einen freien Tag fallendes Ende nach Art 5 EuFrÜb verschoben wird, ist offen (Art 1 EuFrÜb erfasst zurückberechnete Fristen nach seinem Wortlaut nicht): Das Modell rechnet die Rückwärtsfrist vom rechnerischen Ende ohne und vom spätesten möglichen Ende mit Verschiebung und gibt dazwischen `offen` (`erklaerungRechtzeitig`). Ob der Tag der Abgabe bei der Vorwärtsrechnung nicht mitzählt, sagt der Text nicht; das Modell zählt den Tag der Abgabe nicht mit (drei volle Tage danach).
+* § 570 Abs 1 Satz 2 und Abs 2 rechnen drei Tage ‚vor dem Ablaufe‘ (rückwärts) und ‚seit dem Tage der Abgabe‘ (vorwärts); Abs 3 sagt, es seien ununterbrochen fortlaufende Kalendertage. Die Rückwärtsrechnung ist eine zurückberechnete Frist: Art 5 EuFrÜb gilt nicht (Art 1 Abs 1 letzter Satz), und für rückzurechnende materiellrechtliche Fristen gelten die §§ 902 bis 904 ABGB. Fällt der letzte Tag der Erklärung (drei Tage vor dem rechnerischen Ende) auf einen freien Tag, ist offen (10 ObS 90/20p), ob der freie Tag nichts ändert oder der **vorangehende** Werktag gilt; der **nächste** Werktag ist keine Lesart (eine später zugehende Erklärung wäre jedenfalls zu spät). Das Modell rechnet beide Enden (`Fristfunktion.rueckwaerts`) und gibt dazwischen `offen` (`erklaerungRechtzeitig`); das Ende der Wartezeit selbst wird dabei nicht verschoben. Ob der Tag der Abgabe bei der Vorwärtsrechnung nicht mitzählt, sagt der Text nicht; das Modell zählt den Tag der Abgabe nicht mit (drei volle Tage danach). Dass für rückzurechnende materiellrechtliche Fristen des Privatrechts die §§ 902 bis 904 ABGB gelten, sagt RS0116194.
 
 ## Befunde
 
@@ -86,7 +86,7 @@ namespace AustrianLawLean.UGB.UmladungVerdeckLadezeit
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Ende argKalender)
 open AustrianLawLean.UGB.Schiffer (nurJa)
 open AustrianLawLean.UGB.SchifferEntlassungHeuer (anspruchBisAblauf rechtNachAblauf)
 open AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz (Vertragsgegenstand)
@@ -324,30 +324,30 @@ theorem ueberliegezeit_beginn_vertraglich (n : Wertung) (t : Option Datum) (tag 
 theorem ueberliegezeit_beginn_ohne_erklaerung (n : Wertung) (tag : Datum) :
     ueberliegezeitBegonnen false n none tag = .nein := rfl
 
-/-- § 570 Abs 1 Satz 2: Der Verfrachter muss seinen Willen, nicht länger zu warten, spätestens drei Tage vor dem Ablauf erklären. Die Erklärung ist rechtzeitig (`ja`), wenn sie spätestens drei Kalendertage vor dem rechnerischen Ende abgegeben ist, verspätet (`nein`), wenn sie auch drei Kalendertage vor dem spätesten möglichen Ende (mit Verschiebung nach `r`) zu spät kommt, dazwischen `offen`. Die drei Tage sind Kalendertage (Abs 3).
+/-- § 570 Abs 1 Satz 2: Das Ende der Frist für die Erklärung des Verfrachters, nicht länger zu warten: drei Tage vor dem Ablauf, **zurückberechnet** (`Fristfunktion.rueckwaerts`, Art 1 Abs 1 letzter Satz EuFrÜb:
+    keine Verschiebung nach Art 5). Der letzte Tag ist der rechnerische Tag drei Kalendertage vor dem Ende (Abs 3); fällt er auf einen freien Tag, ist das Ende offen zwischen dem rechnerischen Tag und dem
+    vorangehenden Werktag (10 ObS 90/20p), nie der nächste Werktag. -/
+def erklaerungEnde (ende : Datum) : Ende :=
+  Fristfunktion.rueckwaerts.ende (argKalender .offen) (ende.toTag - 3)
+
+/-- § 570 Abs 1 Satz 2: Der Verfrachter muss seinen Willen, nicht länger zu warten, spätestens drei Tage vor dem Ablauf erklären. Die Erklärung ist rechtzeitig (`ja`), wenn sie spätestens am vorangehenden Werktag
+    vor dem letzten rechnerischen Tag (drei Kalendertage vor dem Ende) abgegeben ist, verspätet (`nein`), wenn sie nach diesem Tag abgegeben ist, dazwischen `offen`. Die drei Tage sind Kalendertage (Abs 3).
     @key p570/abs1/satz2, p570/abs3 -/
-def erklaerungRechtzeitig (ende erklaerung : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
-  if erklaerung.toTag + 3 ≤ ende.toTag then .ja
-  else if (r.ende (argKalender .offen) ende.toTag).spaet < erklaerung.toTag + 3 then .nein
-  else .offen
+def erklaerungRechtzeitig (ende erklaerung : Datum) : Wertung :=
+  (erklaerungEnde ende).rechtzeitig erklaerung.toTag
 
-/-- **Befund (§ 570 Abs 1 Satz 2):** Eine Erklärung spätestens drei Kalendertage vor dem rechnerischen Ende ist rechtzeitig. -/
-theorem erklaerung_rechtzeitig_ja (ende erkl : Datum) (r : Regel) (h : erkl.toTag + 3 ≤ ende.toTag) :
-    erklaerungRechtzeitig ende erkl r = .ja := by
-  simp [erklaerungRechtzeitig, h]
+/-- **Befund (§ 570 Abs 1 Satz 2):** Eine Erklärung spätestens am vorangehenden Werktag vor dem letzten rechnerischen Tag ist rechtzeitig. -/
+theorem erklaerung_rechtzeitig_ja (ende erkl : Datum)
+    (h : erkl.toTag ≤ AustrianLawLean.Grundlagen.Fristende.vorangehenderWerktag (argKalender .offen) (ende.toTag - 3)) :
+    erklaerungRechtzeitig ende erkl = .ja :=
+  AustrianLawLean.Grundlagen.Fristende.rueckwaerts_bis_vorangehendem_werktag _ _ _ h
 
-/-- **Befund (§ 570 Abs 1 Satz 2):** Eine Erklärung, die auch vom spätesten möglichen Ende drei Kalendertage zurück nicht mehr rechtzeitig ist, ist verspätet. -/
-theorem erklaerung_rechtzeitig_nein (ende erkl : Datum) (r : Regel)
-    (h : (r.ende (argKalender .offen) ende.toTag).spaet < erkl.toTag + 3) :
-    erklaerungRechtzeitig ende erkl r = .nein := by
-  have h2 : ¬ (erkl.toTag + 3 ≤ ende.toTag) := by
-    have h1 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher r (argKalender .offen) ende.toTag
-    have h4 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_le_spaet r (argKalender .offen) ende.toTag
-    intro hh
-    exact absurd (Nat.lt_of_le_of_lt (Nat.le_trans h1 h4) h) (by omega)
-  simp [erklaerungRechtzeitig, h, h2]
+/-- **Befund (§ 570 Abs 1 Satz 2):** Eine Erklärung nach dem letzten rechnerischen Tag (mehr als drei Kalendertage vor dem Ende ist sie nicht mehr abgegeben) ist verspätet; der nächste Werktag nach einem freien Tag rettet sie nicht. -/
+theorem erklaerung_rechtzeitig_nein (ende erkl : Datum) (h : ende.toTag - 3 < erkl.toTag) :
+    erklaerungRechtzeitig ende erkl = .nein :=
+  AustrianLawLean.Grundlagen.Fristende.rueckwaerts_nach_rechnerisch_verspaetet _ _ _ h
 
-/-- § 570 Abs 1 Satz 1 und Abs 2: Nach dem Ablauf der Ladezeit oder (bei vereinbarter Überliegezeit) der Überliegezeit ist der Verfrachter nicht mehr zum Warten verpflichtet; ist die Erklärung nach Satz 2 nicht rechtzeitig abgegeben, so läuft die Zeit nicht eher ab, als bis die Erklärung nachgeholt ist und seit dem Tag der Abgabe drei Tage verstrichen sind. Die Pflicht zu warten besteht am Tag `tag` (`ja`) bis zum Ablauf, ohne jede Erklärung immer, nach dem Ablauf besteht sie nicht mehr (`nein`); wo das Ende offen ist (Verschiebung), `offen`. Ist die Erklärung feststehend verspätet, so liegt das rechnerische Ende vor dem Tag, der drei Tage nach der Abgabe liegt (`erklaerung_verspaetet_ende_vor`), und das spätere Ende ist dieser Tag. Ist die Rechtzeitigkeit der Erklärung offen, so liegt das spätere Ende (drei Tage nach der Abgabe) höchstens beim spätesten möglichen Ende des rechnerischen Endes (sonst wäre sie feststehend verspätet): Die Lesart ‚verspätet‘ ändert dann nichts Neues, und es gilt das Ergebnis für das rechnerische Ende allein. `ende` ist das rechnerische Ende der letzten Wartezeit (Ladezeit oder Überliegezeit).
+/-- § 570 Abs 1 Satz 1 und Abs 2: Nach dem Ablauf der Ladezeit oder (bei vereinbarter Überliegezeit) der Überliegezeit ist der Verfrachter nicht mehr zum Warten verpflichtet; ist die Erklärung nach Satz 2 nicht rechtzeitig abgegeben, so läuft die Zeit nicht eher ab, als bis die Erklärung nachgeholt ist und seit dem Tag der Abgabe drei Tage verstrichen sind. Die Pflicht zu warten besteht am Tag `tag` (`ja`) bis zum Ablauf, ohne jede Erklärung immer, nach dem Ablauf besteht sie nicht mehr (`nein`); wo das Ende offen ist (Verschiebung), `offen`. Ist die Erklärung feststehend verspätet, so liegt das rechnerische Ende vor dem Tag, der drei Tage nach der Abgabe liegt (`erklaerung_verspaetet_ende_vor`), und das spätere Ende ist dieser Tag. Ist die Rechtzeitigkeit der Erklärung offen, so liegt das spätere Ende (drei Tage nach der Abgabe) nicht nach dem rechnerischen Ende (die Abgabe liegt höchstens am letzten rechnerischen Tag, drei Kalendertage davor): Die Lesart ‚verspätet‘ ändert dann nichts Neues, und es gilt das Ergebnis für das rechnerische Ende allein. `ende` ist das rechnerische Ende der letzten Wartezeit (Ladezeit oder Überliegezeit).
     @key p570/abs1/satz1, p570/abs2 -/
 def wartepflicht (ende : Datum) (erklaerung : Option Datum) (tag : Datum) : Wertung :=
   match erklaerung with
@@ -366,17 +366,13 @@ theorem wartepflicht_rechtzeitig (ende e tag : Datum) (h : erklaerungRechtzeitig
     wartepflicht ende (some e) tag = anspruchBisAblauf ende tag := by
   simp [wartepflicht, h]
 
-/-- Hilfssatz: Ist die Erklärung feststehend verspätet, so liegt das rechnerische Ende vor dem Tag, der drei Tage nach der Abgabe liegt (das späteste mögliche Ende ist nicht früher als das rechnerische). -/
+/-- Hilfssatz: Ist die Erklärung feststehend verspätet, so liegt das rechnerische Ende vor dem Tag, der drei Tage nach der Abgabe liegt (die Abgabe liegt nach dem letzten rechnerischen Tag). -/
 theorem erklaerung_verspaetet_ende_vor (ende e : Datum) (h : erklaerungRechtzeitig ende e = .nein) :
     ende.toTag < e.toTag + 3 := by
-  unfold erklaerungRechtzeitig at h
-  by_cases h1 : e.toTag + 3 ≤ ende.toTag
-  · simp [h1] at h
-  · by_cases h2 : (Regel.zivilrecht.ende (argKalender .offen) ende.toTag).spaet < e.toTag + 3
-    · have h4 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender .offen) ende.toTag
-      have h5 := AustrianLawLean.Grundlagen.Fristende.ende_frueh_le_spaet Regel.zivilrecht (argKalender .offen) ende.toTag
-      omega
-    · simp [h1, h2] at h
+  have h1 := AustrianLawLean.Grundlagen.Fristende.spaet_lt_of_rechtzeitig_nein _ _ h
+  rw [erklaerungEnde, AustrianLawLean.Grundlagen.Fristende.rueckwaerts_spaet] at h1
+  have h2 : ende.toTag - 3 < e.toTag := h1
+  omega
 
 /-- **Befund (§ 570 Abs 2):** Bei verspäteter Erklärung besteht die Wartepflicht jedenfalls noch bis drei Tage nach dem Tag der Abgabe der Erklärung. -/
 theorem wartepflicht_verspaetet (ende e tag : Datum) (h : erklaerungRechtzeitig ende e = .nein) (hb : tag.toTag ≤ ende.toTag ∨ tag.toTag ≤ e.toTag + 3) :
@@ -407,16 +403,25 @@ theorem zeit_beispiele :
     ueberliegezeitBegonnen false .ja (some ⟨2026, 12, 20⟩) ⟨2026, 12, 22⟩ = .ja ∧
     ueberliegezeitBegonnen false .nein (some ⟨2026, 12, 20⟩) ⟨2026, 12, 22⟩ = .nein ∧
     ueberliegezeitBegonnen true .nein none ⟨2026, 12, 30⟩ = .nein ∧
-    erklaerungRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 20⟩ = .ja ∧
+    -- Ende Mittwoch, 23. 12.: letzter rechnerischer Tag Sonntag, 20. 12.; vorangehender Werktag Freitag, 18. 12.
+    erklaerungRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 17⟩ = .ja ∧
+    erklaerungRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 18⟩ = .ja ∧
+    erklaerungRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 19⟩ = .offen ∧
+    erklaerungRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 20⟩ = .offen ∧
     erklaerungRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 21⟩ = .nein ∧
-    erklaerungRechtzeitig ⟨2026, 12, 20⟩ ⟨2026, 12, 18⟩ = .offen ∧
+    -- Ende Sonntag, 20. 12.: letzter rechnerischer Tag Donnerstag, 17. 12. (Werktag): kein Spielraum
+    erklaerungRechtzeitig ⟨2026, 12, 20⟩ ⟨2026, 12, 17⟩ = .ja ∧
+    erklaerungRechtzeitig ⟨2026, 12, 20⟩ ⟨2026, 12, 18⟩ = .nein ∧
     wartepflicht ⟨2026, 12, 23⟩ (some ⟨2026, 12, 17⟩) ⟨2026, 12, 23⟩ = .ja ∧
     wartepflicht ⟨2026, 12, 23⟩ (some ⟨2026, 12, 17⟩) ⟨2026, 12, 24⟩ = .nein ∧
     wartepflicht ⟨2026, 12, 23⟩ (some ⟨2026, 12, 21⟩) ⟨2026, 12, 24⟩ = .ja ∧
     wartepflicht ⟨2026, 12, 23⟩ (some ⟨2026, 12, 21⟩) ⟨2026, 12, 25⟩ = .nein ∧
-    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 18⟩) ⟨2026, 12, 21⟩ = .offen ∧
-    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 18⟩) ⟨2026, 12, 22⟩ = .nein ∧
-    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 18⟩) ⟨2026, 12, 20⟩ = .ja := by
+    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 17⟩) ⟨2026, 12, 21⟩ = .offen ∧
+    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 17⟩) ⟨2026, 12, 22⟩ = .nein ∧
+    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 17⟩) ⟨2026, 12, 20⟩ = .ja ∧
+    -- verspätete Erklärung am 18. 12.: die Wartezeit läuft bis drei Tage nach der Abgabe (Montag, 21. 12.)
+    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 18⟩) ⟨2026, 12, 21⟩ = .ja ∧
+    wartepflicht ⟨2026, 12, 20⟩ (some ⟨2026, 12, 18⟩) ⟨2026, 12, 22⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.UGB.UmladungVerdeckLadezeit

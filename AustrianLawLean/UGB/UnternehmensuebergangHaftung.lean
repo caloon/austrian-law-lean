@@ -58,10 +58,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 38 (15 Tr
 
 **Wortlautfragen (ohne Rechtsprechung):**
 * § 38 Abs 2 Satz 1 verlangt den Hinweis auf das Widerspruchsrecht in der Mitteilung, sagt aber nicht, ob die Frist von drei Monaten ohne den Hinweis läuft. Das Modell gibt dann nach dem rechnerischen Ende `offen` statt `nein` (`widerspruchMoeglich`).
-* § 38 Abs 2 Satz 1 nennt keine Regel für ein Fristende an einem freien Tag; das Modell rechnet das rechnerische und das nach `Fristende.Regel.zivilrecht` verschobene Ende und gibt dazwischen `offen` (`widerspruch_fristgrenzen`).
+* § 38 Abs 2 Satz 1 nennt keine Regel für ein Fristende an einem freien Tag; der Widerspruch ist eine Erklärung, vor deren Ablauf sie zugehen muss, ein Ende an einem freien Tag rückt daher auf den nächsten Werktag (`Fristfunktion.zivilrecht`: § 903 Satz 3 ABGB, Art 5 EuFrÜb; OGH 1 Ob 55/13i, RS0017550, `Grundlagen.Fristende`); `offen` ist es nur bei einem Ende am Karfreitag (`widerspruch_fristgrenzen`).
 * § 39 Satz 1 („vor Ablauf von fünf Jahren nach dem Unternehmensübergang fällig“) und § 10 Abs 1b (zumindest einen Monat lang) nennen den Endtag nicht; das Modell rechnet einheitlich nach § 902 Abs 2 ABGB: Die Frist endet mit Ablauf des Tages, der dem Ereignistag nach Jahren oder Monaten entspricht, dieser Tag zählt noch dazu (`veraeussererHaftetFuerFaelligkeit`, `veraeusserer_haftung_grenzen`). Ob der Übergang innerhalb des Tages einen früheren Schluss rechtfertigt, sagt der Text nicht; das Modell zieht diesen Schluss nicht. Die Fünfjahresgrenze ist eine Höchstgrenze und wird nicht auf einen Werktag verschoben. Übernimmt der Erwerber nicht, begrenzt § 39 die Veräußererhaftung nicht (Ergebnis `offen`).
 * § 39 Satz 2 („längstens jedoch in drei Jahren“) nennt den Beginn der Dreijahresgrenze nicht; das Modell rechnet nur ihre Länge (`hoechstverjaehrungMonate`).
-* § 40 Abs 2 Satz 1 („spätestens drei Monate nach Einantwortung“) nennt keine Regel für ein Ende an einem freien Tag; wie beim Widerspruch rechnet das Modell beide Enden (`erbeEinstellungRechtzeitig`).
+* § 40 Abs 2 Satz 1 („spätestens drei Monate nach Einantwortung“) nennt keine Regel für ein Ende an einem freien Tag; wie beim Widerspruch rückt ein Ende an einem freien Tag auf den nächsten Werktag (`erbeEinstellungRechtzeitig`).
 * § 40 Abs 2 Satz 2 („oder“ zwischen Bestellung eines gesetzlichen Vertreters und Eintritt der Geschäftsfähigkeit): Das Modell nimmt das Ereignis, das tatsächlich eintritt (Feld `ereignis` von `Vertretung.ohneVertreter`), nicht beide.
 
 ## Befunde
@@ -101,7 +101,6 @@ namespace AustrianLawLean.UGB.UnternehmensuebergangHaftung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
-open AustrianLawLean.UGB.FirmenbuchFuehrung (endeBeiderLesarten)
 
 /-! ## § 38 Abs 1, 5, 5a: Anwendungsbereich und Übernahme -/
 
@@ -217,14 +216,14 @@ def widerspruchsberechtigt : Dritter → Option Bool
   | .sicherheitenbesteller => some true
   | .sonstiger => none
 
-/-- § 38 Abs 2 Satz 1: Der Widerspruch ist binnen dreier Monate nach der Mitteilung möglich (`ja` bis zum rechnerischen Ende, `nein` nach dem spätesten verschobenen Ende, dazwischen `offen`). Ohne Mitteilung
+/-- § 38 Abs 2 Satz 1: Der Widerspruch ist binnen dreier Monate nach der Mitteilung möglich (`ja` bis zum Ende, das auf den nächsten Werktag rückt, `nein` danach; `offen` nur bei einem Ende am Karfreitag). Ohne Mitteilung
     läuft keine Frist (`ja`). Fehlt in der Mitteilung der Hinweis auf das Widerspruchsrecht, sagt der Text nicht, ob die Frist läuft: Nach dem Ende gilt `offen` statt `nein`.
     @key p38/abs2/satz1 -/
 def widerspruchMoeglich (k : Fristkalender) (mitteilung : Option Datum) (hinweisImmitteilung : Bool) (widerspruch : Datum) : Wertung :=
   match mitteilung with
   | none => .ja
   | some m =>
-    match (endeBeiderLesarten Regel.zivilrecht k (Datum.plusMonate m 3).toTag).rechtzeitig widerspruch.toTag with
+    match (Regel.zivilrecht.ende k (Datum.plusMonate m 3).toTag).rechtzeitig widerspruch.toTag with
     | .nein => if hinweisImmitteilung then .nein else .offen
     | w => w
 
@@ -332,16 +331,16 @@ inductive Vertretung where
   | ohneVertreter (ereignis : Option Datum)
 
 /-- § 40 Abs 2: Stellt der Erbe die Fortführung spätestens drei Monate nach der Einantwortung ein, entfällt die unbeschränkte Haftung. Ist der Erbe nicht geschäftsfähig und ohne gesetzlichen Vertreter, endet die Frist
-    nicht vor Ablauf von drei Monaten seit dem Ereignis (Bestellung eines Vertreters, Eintritt der Geschäftsfähigkeit); solange keines eintritt, läuft keine Frist (`ja`). `ja` bis zum rechnerischen Ende, `nein` nach dem
-    spätesten verschobenen Ende, dazwischen `offen`.
+    nicht vor Ablauf von drei Monaten seit dem Ereignis (Bestellung eines Vertreters, Eintritt der Geschäftsfähigkeit); solange keines eintritt, läuft keine Frist (`ja`). `ja` bis zum Ende, das auf den nächsten Werktag rückt, `nein` danach
+    (`offen` nur bei einem Ende am Karfreitag).
     @key p40/abs2/satz1
     @key p40/abs2/satz2 -/
 def erbeEinstellungRechtzeitig (k : Fristkalender) (einantwortung : Datum) (v : Vertretung) (einstellung : Datum) : Wertung :=
   match v with
   | .ohneVertreter none => .ja
-  | .normal => (endeBeiderLesarten Regel.zivilrecht k (Datum.plusMonate einantwortung 3).toTag).rechtzeitig einstellung.toTag
+  | .normal => (Regel.zivilrecht.ende k (Datum.plusMonate einantwortung 3).toTag).rechtzeitig einstellung.toTag
   | .ohneVertreter (some e) =>
-    (endeBeiderLesarten Regel.zivilrecht k (max (Datum.plusMonate einantwortung 3).toTag (Datum.plusMonate e 3).toTag)).rechtzeitig einstellung.toTag
+    (Regel.zivilrecht.ende k (max (Datum.plusMonate einantwortung 3).toTag (Datum.plusMonate e 3).toTag)).rechtzeitig einstellung.toTag
 
 /-- § 40 Abs 1 und Abs 2: Führt der Erbe das zum Nachlass gehörende Unternehmen fort, haftet er für die unternehmensbezogenen Verbindlichkeiten unbeschränkt, unbeschadet seiner Haftung als Erbe; die Haftung tritt nicht ein, wenn die
     Fortführung rechtzeitig eingestellt (`eingestelltRechtzeitig`; ohne Einstellung `nein`) oder die Haftung in sinngemäßer Anwendung des § 38 Abs 4 ausgeschlossen wird (`ausschlussWirkt`; Kleene-Oder).
@@ -383,13 +382,13 @@ theorem widerspruchsberechtigt_beispiele :
     widerspruchsberechtigt .sonstiger = none := by decide
 
 /-- Fristgrenzen des Widerspruchs, beidseitig: Mitteilung am 5. 10. 2026, rechnerisches Ende Dienstag, 5. 1. 2027 (kein freier Tag); bis dahin `ja`, am 6. 1. 2027 `nein`. Mitteilung 5. 9. 2026
-    (Samstag): Ende Samstag, 5. 12. 2026, verschoben Montag, 7. 12. 2026: am 5. 12. `ja`, am 6. und 7. 12. `offen`, am 8. 12. `nein`. Ohne Mitteilung läuft keine Frist. -/
+    (Samstag): Ende Samstag, 5. 12. 2026, rückt auf Montag, 7. 12. 2026: bis 7. 12. `ja`, am 8. 12. `nein`. Ohne Mitteilung läuft keine Frist. -/
 theorem widerspruch_fristgrenzen :
     widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 10, 5⟩) true ⟨2027, 1, 5⟩ = .ja ∧
     widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 10, 5⟩) true ⟨2027, 1, 6⟩ = .nein ∧
     widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 9, 5⟩) true ⟨2026, 12, 5⟩ = .ja ∧
-    widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 9, 5⟩) true ⟨2026, 12, 6⟩ = .offen ∧
-    widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 9, 5⟩) true ⟨2026, 12, 7⟩ = .offen ∧
+    widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 9, 5⟩) true ⟨2026, 12, 6⟩ = .ja ∧
+    widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 9, 5⟩) true ⟨2026, 12, 7⟩ = .ja ∧
     widerspruchMoeglich (Fristende.argKalender) (some ⟨2026, 9, 5⟩) true ⟨2026, 12, 8⟩ = .nein ∧
     widerspruchMoeglich (Fristende.argKalender) none true ⟨2030, 1, 1⟩ = .ja := by decide +kernel
 
@@ -462,18 +461,18 @@ theorem erbe_haftung_beispiele :
     erbeHaftetUnbeschraenkt true .nein .ja = .nein ∧ erbeHaftetUnbeschraenkt true .ja .offen = .nein ∧
     erbeHaftetUnbeschraenkt true .offen .nein = .offen ∧ erbeHaftetUnbeschraenkt false .offen .offen = .nein := by decide
 
-/-- Erbe, Frist beidseitig (Einantwortung 5. 9. 2026, Samstag; rechnerisches Ende Samstag, 5. 12. 2026, verschoben Montag, 7. 12. 2026): 5. 12. `ja`; 6. und 7. 12. `offen`; 8. 12. `nein`.
-    Ohne Vertreter und ohne Ereignis läuft keine Frist; mit Ereignis am 20. 12. 2026 endet sie nicht vor dem 20. 3. 2027 (Samstag, verschoben auf Montag, 22. 3. 2027). -/
+/-- Erbe, Frist beidseitig (Einantwortung 5. 9. 2026, Samstag; rechnerisches Ende Samstag, 5. 12. 2026, rückt auf Montag, 7. 12. 2026): bis 7. 12. `ja`; 8. 12. `nein`.
+    Ohne Vertreter und ohne Ereignis läuft keine Frist; mit Ereignis am 20. 12. 2026 endet sie nicht vor dem 20. 3. 2027 (Samstag, rückt auf Montag, 22. 3. 2027). -/
 theorem erbe_frist_grenzen :
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ .normal ⟨2026, 12, 5⟩ = .ja ∧
-    erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ .normal ⟨2026, 12, 6⟩ = .offen ∧
+    erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ .normal ⟨2026, 12, 6⟩ = .ja ∧
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ .normal ⟨2026, 12, 8⟩ = .nein ∧
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter none) ⟨2035, 1, 1⟩ = .ja ∧
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 12, 20⟩)) ⟨2027, 3, 20⟩ = .ja ∧
-    erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 12, 20⟩)) ⟨2027, 3, 21⟩ = .offen ∧
+    erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 12, 20⟩)) ⟨2027, 3, 21⟩ = .ja ∧
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 12, 20⟩)) ⟨2027, 3, 23⟩ = .nein ∧
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 5, 1⟩)) ⟨2026, 12, 5⟩ = .ja ∧
-    erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 5, 1⟩)) ⟨2026, 12, 6⟩ = .offen ∧
+    erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 5, 1⟩)) ⟨2026, 12, 6⟩ = .ja ∧
     erbeEinstellungRechtzeitig (Fristende.argKalender) ⟨2026, 9, 5⟩ (.ohneVertreter (some ⟨2026, 5, 1⟩)) ⟨2026, 12, 8⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.UGB.UnternehmensuebergangHaftung

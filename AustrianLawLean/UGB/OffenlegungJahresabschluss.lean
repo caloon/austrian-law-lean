@@ -68,7 +68,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 277 (18 T
 ## Spannungen
 
 **Wortlautfragen und Rechtsprechung** (die Rechtssätze zu § 277 betreffen überwiegend die Zwangsstrafen nach § 283; sie sind oben eingeordnet):
-* § 277 Abs 1 Satz 1: „spätestens neun Monate nach dem Abschlussstichtag“ ist vorwärts mit der Klemmregel des § 902 ABGB (`Datum.plusMonate`) gerechnet; endet die Frist an einem freien Tag, ist offen, ob am nächsten Werktag noch rechtzeitig eingereicht werden kann (Art 5 EuFrÜb, `rechtzeitigBis`).
+* § 277 Abs 1 Satz 1: „spätestens neun Monate nach dem Abschlussstichtag“ ist vorwärts mit der Klemmregel des § 902 ABGB (`Datum.plusMonate`) gerechnet; endet die Frist an einem freien Tag, kann am nächsten Werktag noch rechtzeitig eingereicht werden (Art 5 EuFrÜb, OGH RS0017550; `rechtzeitigBis`; offen nur am Karfreitag).
 * § 277 Abs 1 Z 2 bis 6 und Schlussteil Satz 1: Die Unterlagen nach Z 2, 5 und 6 sind nach Satz 1 binnen neun Monaten einzureichen; nur wenn zur Wahrung der Frist allein die Unterlagen nach Z 1, 3 und 4 eingereicht werden, sind sie unverzüglich nach Vorliegen nachzureichen. Ob die Z 3 und 4 für jede Gesellschaft gelten, sagt § 277 nicht (sie sind „gegebenenfalls“ zu erstellen).
 * § 277 Abs 1 Z 7: „die zeitgleich vorzulegen sind“: Der Zeitpunkt richtet sich nach der anderen Bestimmung. Der Einleitungssatz („spätestens neun Monate nach dem Abschlussstichtag“) steht vor allen Z 1 bis 7; das Modell führt daher `Frist.binnenNeunMonatenUndZeitgleich`. Die engere Lesart, Z 7 nenne nur das „Wann“ und nehme die Neunmonatsfrist aus, ist möglich; sie würde `Frist.zeitgleich` ergeben (der Konstruktor bleibt für diese Lesart im Typ).
 * § 277 Abs 1 Schlussteil Satz 2: Für die Änderung bei nachträglicher Prüfung oder Feststellung nennt der Satz keine Frist (`Frist.keineFristAngabe`).
@@ -123,7 +123,7 @@ open AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung (abschlussPruefungsp
 /-! ## § 277 Abs 1: Die Einreichungsfrist -/
 
 /-- § 277 Abs 1 Satz 1: Die Einreichung hat spätestens neun Monate nach dem Abschlussstichtag zu erfolgen: Die Frist endet neun Monate nach dem Stichtag (Klemmregel des § 902 ABGB, `Datum.plusMonate`). Ist das rechnerische
-    Fristende ein freier Tag, ist offen, ob die Einreichung am nächsten Werktag noch rechtzeitig ist (`rechtzeitigBis`, Art 5 EuFrÜb). Die Pflicht trifft Kapitalgesellschaften, die den Aufstellungspflichten unterliegen.
+    Fristende ein freier Tag, ist die Einreichung am nächsten Werktag noch rechtzeitig (`rechtzeitigBis`, Art 5 EuFrÜb; `offen` nur am Karfreitag). Die Pflicht trifft Kapitalgesellschaften, die den Aufstellungspflichten unterliegen.
     @key 10001702/p277/abs1/satz1 -/
 def einreichungRechtzeitig (stichtag einreichung : Datum) : Wertung := rechtzeitigBis (stichtag.plusMonate 9) einreichung
 
@@ -195,11 +195,11 @@ theorem offenlegung_frist_beispiele :
     frist false .aenderung = .keineFristAngabe := by decide
 
 /-- Beidseitig am Fristende: Stichtag 31. 12. 2026, neun Monate: das rechnerische Ende ist der 30. 9. 2027 (Donnerstag, ein Werktag); der 1. 10. 2027 ist verspätet. Stichtag 30. 6. 2027: Ende am 30. 3. 2028 (Donnerstag).
-    Stichtag 31. 5. 2027: Ende am 29. 2. 2028 (Klemmregel, Schaltjahr). Stichtag 31. 12. 2027: Ende am 30. 9. 2028 (Samstag); am Samstag `ja`, am Montag, 2. 10. 2028, `offen`, am Dienstag `nein`. -/
+    Stichtag 31. 5. 2027: Ende am 29. 2. 2028 (Klemmregel, Schaltjahr). Stichtag 31. 12. 2027: Ende am 30. 9. 2028 (Samstag); am Samstag und am Montag, 2. 10. 2028, `ja`, am Dienstag `nein`. -/
 theorem offenlegung_einreichung_grenzen :
     einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 9, 30⟩ = .ja ∧ einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein ∧
     einreichungRechtzeitig ⟨2027, 6, 30⟩ ⟨2028, 3, 30⟩ = .ja ∧ einreichungRechtzeitig ⟨2027, 6, 30⟩ ⟨2028, 3, 31⟩ = .nein ∧
-    einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 9, 30⟩ = .ja ∧ einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 10, 2⟩ = .offen ∧
+    einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 9, 30⟩ = .ja ∧ einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 10, 2⟩ = .ja ∧
     einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 10, 3⟩ = .nein ∧ einreichungRechtzeitig ⟨2027, 5, 31⟩ ⟨2028, 2, 29⟩ = .ja := by decide +kernel
 
 /-- RS0127129: Zur Wahrung der Frist des § 277 reicht die Einreichung eines vorläufigen Jahresabschlusses aus. Die Rechtzeitigkeit hängt nicht davon ab, ob der Abschluss vorläufig ist. -/

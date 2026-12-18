@@ -47,7 +47,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 201 (1 Tr
 ## Spannungen
 
 * **Wortlautfrage zu § 201 Abs 2 Z 4 lit b:** Wird eine Erkenntnis erst nach der Aufstellung bekannt, sagt der Wortlaut nichts; das Modell gibt `offen`, nicht `nein`.
-* **Wortlautfrage zu § 202 Abs 2 Z 1 Satz 2:** „höchstens neun Monate vor der Anmeldung“ ist eine zurückgerechnete Frist. Ob der Stichtag auf einem freien Tag verschoben wird, ist offen (`RechnungslegungFristen.fruehesterTag`, zwei Lesarten).
+* **Wortlautfrage zu § 202 Abs 2 Z 1 Satz 2:** „höchstens neun Monate vor der Anmeldung“ ist eine zurückgerechnete Frist. Fällt der gerechnete Tag auf einen freien Tag, ist offen, ob er gilt oder der vorangehende Werktag (nie der nächste; `RechnungslegungFristen.fruehesterTag`, zwei Lesarten).
 * **Wortlautfrage zu § 202 Abs 2 Z 1 Satz 3:** „dürfen die steuerrechtlichen Werte angesetzt werden“ nennt keine Bilanz; das Modell lässt sie an die Stelle der Buchwerte treten.
 * **Wortlautfrage zu § 201 Abs 3 Satz 1:** „§ 195 dritter Satz“ ist die Zielsetzung des möglichst getreuen Bildes; ob die Zielsetzung beachtet ist, ist eine Eingabe (Wertung).
 
@@ -254,10 +254,11 @@ theorem umgruendung_ansatz :
     umgruendungsAnsatz true 500 800 = 500 ∧ umgruendungsAnsatz false 500 800 = 800 ∧ steuerwerteZulaessig false = true ∧ steuerwerteZulaessig true = false := by decide
 
 /-- Z 1 Satz 2: Anmeldung am 30. 9. 2026: neun Monate zurück ist der 30. 12. 2025 (Dienstag); ein Stichtag am 30. 12. 2025 ist zulässig, der 29. 12. 2025 nicht mehr.
-    Fällt der gerechnete Tag auf einen Sonntag (Anmeldung 29. 3. 2026 gibt 29. 6. 2025), ist offen, ob dieser Tag oder der Montag der früheste ist. -/
+    Fällt der gerechnete Tag auf einen Sonntag (Anmeldung 29. 3. 2026 gibt 29. 6. 2025), ist offen, ob dieser Tag oder der vorangehende Werktag (Freitag, 27. 6. 2025) der früheste ist; der nächste Werktag ist keine Lesart. -/
 theorem umgruendung_stichtag :
     stichtagZulaessig ⟨2026, 9, 30⟩ ⟨2025, 12, 30⟩ = .ja ∧ stichtagZulaessig ⟨2026, 9, 30⟩ ⟨2025, 12, 29⟩ = .nein ∧
-    stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 28⟩ = .nein ∧ stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 29⟩ = .offen ∧ stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 30⟩ = .ja := by decide +kernel
+    stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 26⟩ = .nein ∧ stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 27⟩ = .offen ∧ stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 28⟩ = .offen ∧
+    stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 29⟩ = .ja ∧ stichtagZulaessig ⟨2026, 3, 29⟩ ⟨2025, 6, 30⟩ = .ja := by decide +kernel
 
 /-- Z 2 und 3: Gegenleistung 600 + 100 + 50 = 750, fortgeführte Werte 500: Unterschiedsbetrag 250; davon 180 zuordenbar (Mehrwert) und 70 Firmenwert; Mehrwert und Rest ergeben den Unterschiedsbetrag; ein unter
     den fortgeführten Werten liegender Betrag gibt keinen Unterschiedsbetrag. -/

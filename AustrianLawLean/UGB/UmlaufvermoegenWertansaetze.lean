@@ -43,7 +43,7 @@ verzeichnet; **keine Rechtsprechung gefunden** (nicht: es gibt keine).
 * **Wortlautfrage zu § 208 Abs 1:** „im Umfang der Werterhöhung unter Berücksichtigung der Abschreibungen, die inzwischen vorzunehmen gewesen wären“: Das Modell liest es als Obergrenze der fortgeführten Anschaffungs- oder
   Herstellungskosten (**Lesart**, ohne Rechtsprechung); die fortgeführten Kosten liefert der Aufrufer.
 * **Wortlautfrage zu § 209 Abs 1 Satz 2:** „mindestens alle fünf Jahre“: Die Bestandsaufnahme ist spätestens an dem Tag fällig, der dem Tag der letzten im fünften Jahr danach entspricht (§ 902 Abs 2 ABGB);
-  fällt der Tag auf einen freien Tag, ist offen, ob er verschoben wird (`RechnungslegungFristen.rechtzeitigBis`).
+  fällt der Tag auf einen freien Tag, rückt er auf den nächsten Werktag (`RechnungslegungFristen.rechtzeitigBis`, Art 5 EuFrÜb, RS0017550; offen nur am Karfreitag).
 * **Wortlautfrage zu § 209 Abs 2 Satz 2:** „in einer sonstigen bestimmten Folge“ nennt weitere Verbrauchsfolgen als FIFO und LIFO; das Modell rechnet nur diese beiden.
 * **Redaktionelle Anmerkung zu § 208 Abs 3:** „(Anm.: aufgehoben durch BGBl. I Nr. 22/2015)“ ist keine Norm.
 

@@ -67,8 +67,9 @@ Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die erste
   6. Dezember 2026): „§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber
   für Verjährungsfristen und Klagsausschlußfristen. Fällt der letzte Tag der Dreimonatsfrist des § 38 Abs 1
   VersVG auf einen Sonntag oder anerkannten Feiertag, so muß die Klage spätestens am vorangegangenen
-  letzten Werktag bei Gericht eingebracht werden.“ Das Fristende der Dreimonatsfrist rückt also nach der
-  Rechtsprechung (anders als bei § 903 Satz 3 ABGB) auf den vorangehenden Werktag vor; das Modell
+  letzten Werktag bei Gericht eingebracht werden.“ Das war die Rechtsprechung bis 1965; sie ist überholt: Das RIS führt
+  die Entscheidungen seit 2 Ob 15/65 und auch 4 Ob 546/92 als ‚gegenteilig‘, und RS0017550 wendet § 903 letzter Satz auch auf Verjährungsfristen an
+  (`Grundlagen.Fristende`). Das Fristende der Dreimonatsfrist rückt daher auf den **nächsten** Werktag; das Modell
   rechnet das Ende ohne diese Anpassung (`plusMonate faelligkeit 3`), siehe „Nicht modelliert“.
 * **RS0038785** (OGH, 3 Ob 503/58 vom 12. März 1959, SZ 32/35; zu § 38 Abs 1): „Fordert der Versicherer
   nach Ablauf der im § 38 Abs 1 VersVG vorgesehenen Frist die Prämie gerichtlich oder außergerichtlich
@@ -151,8 +152,8 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
   Rücktrittsrecht am Tag nach Fristablauf verlangt (Modellannahme, nicht Wortlaut).
 * Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
   Zahlungsart, Prämienzahlung durch Dritte, Sonderregeln für die Lebensversicherung.
-* Die Anpassung des Fristendes der Dreimonatsfrist an Sonn- und Feiertage: nach RS0017546 rückt das Ende
-  auf den vorangehenden Werktag vor (nicht auf den folgenden, § 903 Satz 3 ABGB gilt dafür nicht).
+* Die Anpassung des Fristendes der Dreimonatsfrist an Sonn- und Feiertage: Das Ende rückt auf den nächsten Werktag
+  (RS0017550, Art 5 EuFrÜb, `Grundlagen.Fristende`; die ältere Linie RS0017546 ist überholt).
 
 Keine Rechtsauskunft. Siehe README.
 -/

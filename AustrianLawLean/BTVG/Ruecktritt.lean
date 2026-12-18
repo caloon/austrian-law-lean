@@ -48,8 +48,8 @@ gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlich
 einhelliger Rechtsprechung gilt § 903 dritter Satz ABGB, soferne gesetzlich nicht anderes bestimmt ist, für alle
 materiellrechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“
 Dass das auch für die gesetzliche Frist des § 5 Abs 2 und 3 gilt, ist eine Anwendung; eine Entscheidung zum BTVG fand sich nicht.
-Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte „nur für rechtsgeschäftliche Fristen oder Termine“) entscheidet
-nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
+Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte „nur für rechtsgeschäftliche Fristen oder Termine“) ist überholt
+(das RIS führt die Entscheidungen seit 2 Ob 15/65 als ‚gegenteilig‘, siehe `Grundlagen.Fristende`) und schließt eine gesetzliche Rücktrittsfrist nicht aus.
 
 ## Lesarten
 
@@ -69,9 +69,9 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
   (Karfreitag bis Ostermontag; 25. bis 28. Dezember, wenn der 25. ein Donnerstag ist; 23. bis 26. Dezember, wenn der 25. ein
   Montag ist); das ist nachgerechnet für die Jahre
   2000 bis 2399, nicht in Lean bewiesen. **Mit Kalender** (`pruefenKalender`, der Vertragsschluss als Tageszahl) entscheidet das Modell nach Art 5: Ein Ende am Samstag
-  rückt auf den Montag, nur ein Ende am Karfreitag bleibt wegen der offenen Notifikation offen. Ob § 903 Satz 3 ABGB
-  auch für Ausschlussfristen gilt, beurteilen die Rechtssätze des OGH verschieden (RS0017546 gegen RS0017550, siehe die
-  Spannung in `GlBG/Fristen.lean`); für das Erlöschen nach sechs Wochen fand sich keine Entscheidung. Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist.
+  rückt auf den Montag, nur ein Ende am Karfreitag bleibt wegen der offenen Notifikation offen. Dass § 903 Satz 3 ABGB
+  auch für Verjährungs- und Ausschlussfristen gilt, folgt aus RS0017550 (die ältere Linie RS0017546 ist überholt, siehe die
+  Spannung in `GlBG/Fristen.lean` und `Grundlagen.Fristende`); für das Erlöschen nach sechs Wochen fand sich keine Entscheidung. Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist.
 * **„eine Woche vor Abgabe“ (Abs 1):** Eine Information, die genau sieben Tage vor der Vertragserklärung einlangt, gilt als
   rechtzeitig (`vorlauf_grenze`).
 * **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß (nicht zitiert, nicht modelliert); das Modell nimmt den Tag,

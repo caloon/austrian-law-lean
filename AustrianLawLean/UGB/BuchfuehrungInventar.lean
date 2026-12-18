@@ -44,7 +44,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 190 (2 Tr
 ## Spannungen
 
 * **Wortlautfrage zu § 190 Abs 4 und § 190 Abs 5:** RS0126674 und RS0126675 nennen „§ 190 Abs 5 UGB“ als Buchführungsvorschrift für den Buchvermerk; der Wortlaut des Abs 5 regelt die elektronische Buchführung, das Verbot der Veränderung steht in Abs 4. Der Rechtssatz meint nach seinem Inhalt (Veränderung unter Löschung der ursprünglichen Daten) das Verbot des Abs 4; das Modell führt ihn bei Abs 4 und Abs 5 (`zessionUnwirksamWegenBuchvermerk`).
-* **Wortlautfrage zu § 192 Abs 3 Z 1:** „innerhalb der letzten drei Monate vor oder der ersten beiden Monate nach dem Schluß des Geschäftsjahrs“: Die Rückrechnung der drei Monate rechnet das Modell wie RS0116194 spiegelbildlich (Hilfsmodul `RechnungslegungFristen`); die zwei Monate danach als Frist, deren Ende auf einem freien Tag offen verschoben wird.
+* **Wortlautfrage zu § 192 Abs 3 Z 1:** „innerhalb der letzten drei Monate vor oder der ersten beiden Monate nach dem Schluß des Geschäftsjahrs“: Die Rückrechnung der drei Monate rechnet das Modell wie RS0116194 spiegelbildlich (Hilfsmodul `RechnungslegungFristen`); die zwei Monate danach als Frist, deren Ende auf einem freien Tag auf den nächsten Werktag rückt (offen nur am Karfreitag).
 * **Wortlautfrage zu § 192 Abs 1 und Abs 2:** Abs 1 sagt „im Regelfall“; Abs 2 nennt die Ausnahme nur für die Inventur zum Schluss eines Geschäftsjahrs. Für die Inventur zu Beginn des Unternehmens (§ 191 Abs 1) nennt der Text keine Ausnahme; das Modell antwortet dort mit dem Regelfall.
 
 ## Befunde
@@ -229,7 +229,7 @@ def koerperlicheAufnahmeErforderlich (schlussInventur : Bool) (verfahrenEntspric
   if schlussInventur then Wertung.nicht (Wertung.und verfahrenEntsprichtGob bestandGesichert) else .ja
 
 /-- Abs 3 Z 1: Ob der Tag des besonderen Inventars innerhalb der letzten drei Monate vor oder der ersten beiden Monate nach dem Schluss des Geschäftsjahrs liegt (Rückrechnung in zwei
-    Lesarten, Vorwärtsrechnung mit offener Verschiebung; `RechnungslegungFristen`). **Lesart der zwei Monate nach dem Schluss:** der gleiche Tag zwei Monate danach (Schluss 30. 6.: 30. 8.) oder das Ende des zweiten Kalendermonats danach (31. 8.); die Tage dazwischen sind `offen`. Die drei Monate davor: ab dem Tag, dessen drei Monate (Klemmregel) den Schluss erreichen (Schluss 31. 12.: 1. 10.), oder dem 30. 9. (gleiche Zahl); dazwischen `offen`.
+    Lesarten, Vorwärtsrechnung mit Verschiebung auf den nächsten Werktag; `RechnungslegungFristen`). **Lesart der zwei Monate nach dem Schluss:** der gleiche Tag zwei Monate danach (Schluss 30. 6.: 30. 8.) oder das Ende des zweiten Kalendermonats danach (31. 8.); die Tage dazwischen sind `offen`. Die drei Monate davor: ab dem Tag, dessen drei Monate (Klemmregel) den Schluss erreichen (Schluss 31. 12.: 1. 10.), oder dem 30. 9. (gleiche Zahl); dazwischen `offen`.
     @key 10001702/p192/abs3/z1 -/
 def inventurFenster (schluss tag : Datum) : Wertung :=
   Wertung.und (nichtFrueherAls (fruehesterTag schluss 3) tag)
@@ -326,10 +326,10 @@ theorem inventurfenster_beidseitig :
     inventurFenster ⟨2027, 12, 31⟩ ⟨2027, 12, 31⟩ = .ja ∧ inventurFenster ⟨2027, 12, 31⟩ ⟨2028, 2, 29⟩ = .ja ∧
     inventurFenster ⟨2027, 12, 31⟩ ⟨2028, 3, 1⟩ = .nein := by decide +kernel
 
-/-- Der Februarfall (kein Schaltjahr): Schluss am 31. 12. 2026: zwei Monate danach ist der 28. 2. 2027 (Sonntag; am 1. 3. 2027, Montag, noch offen, am 2. 3. 2027 nicht mehr);
+/-- Der Februarfall (kein Schaltjahr): Schluss am 31. 12. 2026: zwei Monate danach ist der 28. 2. 2027 (Sonntag; der Montag, 1. 3. 2027, ist wegen der Verschiebung noch `ja`, am 2. 3. 2027 nicht mehr);
     der 28. 2. selbst ist `ja`. -/
 theorem inventurfenster_februar :
-    inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧ inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧ inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
     inventurFenster ⟨2026, 12, 31⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
 
 /-- Der Schluss am Monatsende vor einem 31-Tage-Monat: Schluss 30. 6. 2027: Bis zum 30. 8. (gleiche Zahl) `ja`, der 31. 8. (Ende des zweiten Kalendermonats) `offen`, ab 1. 9. `nein`;

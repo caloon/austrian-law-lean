@@ -77,8 +77,10 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird“ endet, auf den nächstfolgenden Werktag,
   und Art 1 Abs 1 erfasst Fristen des „Zivil-, Handels- und Verwaltungsrechts“, auch Fristen „durch Gesetz“. Der OGH wendet das
   Übereinkommen im Zivilrecht „unmittelbar“ an (5 Ob 147/98y zu Art 3 und 4 bei einer dreijährigen materiellrechtlichen Frist; RS0060996
-  zu Art 5 im Grundbuchsverfahren); eine Entscheidung, die Art 5 auf eine Verjährungsfrist des ABGB anwendet, fand sich nicht
-  (Abfrage 13. Dezember 2026). Das Modell wendet den Wortlaut von Art 1 und Art 5 an (Näheres und die gelesenen Entscheidungen in
+  zu Art 5 im Grundbuchsverfahren). Auf **Verjährungsfristen des ABGB** wendet der OGH das Fristende nach § 903 Satz 3 und Art 5 an: RS0017550
+  (der Rechtssatz nennt Verjährungsfristen ausdrücklich), 1 Ob 55/13i (Verjährung, Ende an einem Sonntag; Art 5 neben § 903) und 7 Ob 157/07z (Samstag); der Zugang
+  einer Erklärung am verschobenen Tag genügt (RS0122645). Wortlaut der Entscheidungen und die gegenläufigen Rechtssätze (RS0017546) in `Grundlagen.Fristende`
+  (Rechtsprechung, gelesen 18. Dezember 2026; für ein Samstag-Ende nach 2012 fand sich keine OGH-Entscheidung). Das Modell wendet den Wortlaut von Art 1 und Art 5 an (Näheres und die gelesenen Entscheidungen in
   `Grundlagen.Fristende`): Die Voreinstellung des Zivilrechts ist `Fristende.Regel.zivilrecht` = `art5`, das Ende auf einem Samstag
   rückt auf den Montag (`endeZivil`, `samstag_wortlaut_und_art5`). Die frühere Aussage dieses Moduls, ein Samstag verschiebe nichts,
   weil das Hemmungsgesetz aufgehoben sei, ist damit überholt; sie galt nur für den bloßen Wortlaut des § 903 Satz 3 (`endeMitFeiertag`).
@@ -182,7 +184,7 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
 
 **Wortlaut:** § 903 Satz 3 ABGB nennt „einen Sonntag oder anerkannten Feiertag“ (`NOR12018627`). Art 5 EuFrÜb: „Fällt jedoch der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt.“ (`NOR12010626`)
 
-**Rechtsprechung:** Das Hemmungsgesetz BGBl Nr 37/1961 ist seit 31. 12. 2011 aufgehoben. OGH 5 Ob 147/98y: Das Übereinkommen gilt im Zivilrecht „unmittelbar, unter Verdrängung entgegenstehender oder regelungsgleicher Vorschriften des innerstaatlichen Rechts“ (zu Art 3 und 4); OGH 3 Ob 40/99z und 6 Ob 138/18i lassen die Verdrängung „offen“, 6 Ob 138/18i rechnet Art 5 daneben; RS0060996 wendet Art 5 im Grundbuchsverfahren an. Keine Entscheidung zu Art 5 und der Verjährungsfrist des ABGB.
+**Rechtsprechung:** Das Hemmungsgesetz BGBl Nr 37/1961 ist seit 31. 12. 2011 aufgehoben. OGH 5 Ob 147/98y: Das Übereinkommen gilt im Zivilrecht „unmittelbar, unter Verdrängung entgegenstehender oder regelungsgleicher Vorschriften des innerstaatlichen Rechts“ (zu Art 3 und 4); OGH 3 Ob 40/99z und 6 Ob 138/18i lassen die Verdrängung „offen“, 6 Ob 138/18i rechnet Art 5 daneben. Zur Verjährungsfrist des ABGB: 1 Ob 55/13i (Sonntag, Art 5 neben § 903), 7 Ob 157/07z (Samstag), RS0017550; Näheres in `Grundlagen.Fristende`. Im Grundbuchsverfahren wendet RS0060996 Art 5 an.
 
 **Modell:** Die Voreinstellung des Zivilrechts ist Art 5 (Anwendung des Wortlauts, `Grundlagen.Fristende`): `endeZivil` verschiebt ein Ende auf einem Samstag auf den Montag; `endeMitFeiertag` bleibt die Rechnung nach dem bloßen Wortlaut des § 903 Satz 3 (`samstag_wortlaut_und_art5`). Ein Ende am Karfreitag ist wegen der offenen Notifikation `offen` (`Ende.offen`).
 

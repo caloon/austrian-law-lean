@@ -396,11 +396,13 @@ theorem anfechtung_jahresgrenze :
     anfechtbarNachParagraph188 { beispielRueckgewaehr with vereinbarung := ⟨2027, 6, 16⟩ } = .nein := by decide +kernel
 
 /-- § 188 Abs 1 Satz 1: Fällt der gerechnete erste Tag auf einen Sonntag (Eröffnung Montag, 21. 6. 2027; ein Jahr zurück: Sonntag, 21. 6. 2026), ist offen, ob der Sonntag
-    oder der Montag (22. 6. 2026) der erste Tag ist: am Sonntag `offen`, am Montag `ja`, am Samstag davor `nein`. -/
+    oder der vorangehende Werktag (Freitag, 19. 6. 2026) der erste Tag ist; der nächste Werktag ist keine Lesart: am Sonntag und am Montag `ja`, am Samstag und Freitag `offen`, am Donnerstag davor `nein`. -/
 theorem anfechtung_sonntag_offen :
-    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 21⟩ } = .offen ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 21⟩ } = .ja ∧
     anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 22⟩ } = .ja ∧
-    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 20⟩ } = .nein := by
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 20⟩ } = .offen ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 19⟩ } = .offen ∧
+    anfechtbarNachParagraph188 { beispielRueckgewaehr with eroeffnung := ⟨2027, 6, 21⟩, vereinbarung := ⟨2026, 6, 18⟩ } = .nein := by
   decide +kernel
 
 /-- § 188 Abs 1 Satz 1: Wer anficht. -/
