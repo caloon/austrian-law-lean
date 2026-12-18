@@ -1513,6 +1513,9 @@ import AustrianLawLean.Grundlagen.Unionsrecht
 import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Gruppen.AdrKundmachungen
+import AustrianLawLean.Gruppen.AdrKundmachungenDaten
+import AustrianLawLean.Gruppen.AdrKundmachungenPruefung
 import AustrianLawLean.Gruppen.AkademischeGrade
 import AustrianLawLean.Gruppen.AkademischeGradeDaten
 import AustrianLawLean.Gruppen.AkademischeGradePruefung

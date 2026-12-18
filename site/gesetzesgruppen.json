@@ -90,10 +90,10 @@
    "name": "Kundmachungen zum ADR",
    "menuename": "ADR-Kundmachungen",
    "einheit": ["Kundmachung", "Kundmachungen"],
-   "beschreibung": "Kundmachungen zum Übereinkommen über die internationale Beförderung gefährlicher Güter auf der Straße (ADR), vor allem Sondervereinbarungen und ihr Widerruf. Das ADR selbst (ein Staatsvertrag) gehört nicht dazu.",
-   "regel": {"titel": "^ADR", "typ": ["K"], "kreis": ["Bund"]},
-   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „ADR“.",
-   "rechtsgrundlagen": [],
+   "beschreibung": "Kundmachungen zum Übereinkommen über die internationale Beförderung gefährlicher Güter auf der Straße (ADR), die Sondervereinbarungen selbst und ihr Widerruf. Das ADR selbst (ein Staatsvertrag) gehört nicht dazu.",
+   "regel": {"titel": "^ADR", "typ": ["K", "Vertrag – Multilateral"], "kreis": ["Bund"], "ohne": ["10011448"]},
+   "regel_text": "Typ K und Sondervereinbarungen (Typ „Vertrag – Multilateral“) im Bundesrecht, Kurztitel beginnt mit „ADR“; ohne das ADR selbst (Gesetzesnummer 10011448).",
+   "rechtsgrundlagen": [["Bund", "10011448"], ["Bund", "10000816"], ["Bund", "10001415"], ["Bund", "20002988"]],
    "karte": null
   },
   {
