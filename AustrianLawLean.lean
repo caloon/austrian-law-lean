@@ -1211,6 +1211,7 @@ import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender
+import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
@@ -1234,6 +1235,7 @@ import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
@@ -1623,6 +1625,7 @@ import AustrianLawLean.KHVG.LaufzeitAllaussagen
 import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
 import AustrianLawLean.KJBG.Altersgrenzen
+import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
@@ -1665,6 +1668,7 @@ import AustrianLawLean.KSchG.Vertretungsmacht
 import AustrianLawLean.KSchG.Verzug
 import AustrianLawLean.KSchG.Werkleistungen
 import AustrianLawLean.KSchG.Wiederkehrend
+import AustrianLawLean.KSchG.WiederkehrendAllaussagen
 import AustrianLawLean.KSchG.Zusatzzahlungen
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich

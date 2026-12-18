@@ -76,6 +76,7 @@
         "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/LAG/Ruhezeit.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
