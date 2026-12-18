@@ -161,7 +161,7 @@ def einzelrichterUebtAus (verfahrenVorBezirksgericht : Bool) (o : Organ431) : Au
 /-! ## Anleitung und Belehrung (§ 432) -/
 
 /-- **§ 432 Abs 1:** Der Richter hat Parteien, die rechtsunkundig und nicht durch Rechtsanwälte vertreten sind, erforderlichenfalls die zur Vornahme ihrer Prozesshandlungen nötige Anleitung zu geben und sie über die
-    mit ihren Handlungen oder Unterlassungen verbundenen Rechtsfolgen zu belehren. Anwaltliche Vertretung schließt die Pflicht aus der Vorschrift aus (`nichtGeregelt`, der Text nennt sie nicht); ob die Partei
+    mit ihren Handlungen oder Unterlassungen verbundenen Rechtsfolgen zu belehren. Der Text knüpft die Pflicht an das Fehlen anwaltlicher Vertretung („nicht durch Rechtsanwälte vertreten“); mit Vertretung sagt er nichts (`nichtGeregelt`); ob die Partei
     rechtsunkundig ist und die Anleitung erforderlich, sind Wertungen (`ja` beider: `besteht`; ein feststehendes `nein`: `nichtGeregelt`; sonst `offen`).
     * @key p432/abs1 -/
 def anleitungUndBelehrung (anwaltlichVertreten : Bool) (rechtsunkundig erforderlich : Wertung) : Ausgang :=

@@ -64,7 +64,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zu § 460
 
 **Rechtsprechung:** OGH RS0129912: »Streitigkeiten über einen Anspruch nach § 97 ABGB sind auch dann als nicht rein vermögensrechtliche Streitigkeiten aus dem Eheverhältnis anzusehen, wenn das Leistungsbegehren auf Geld lautet. Ein Versäumungsurteil ist daher nicht zulässig.«
 
-**Modell:** `erledigungZulaessig` führt die Lesart als Pflichtparameter (`Lesart460Z9`): Nach dem Wortlaut allein schließt Z 9 nur das Versäumungsurteil nach § 442 aus, nach OGH RS0129912 jedes Versäumungsurteil in solchen Streitigkeiten. Das Modell entscheidet nicht, `lesarten_z9_verschieden` zeigt den Unterschied für ein Versäumungsurteil außerhalb des § 442.
+**Modell:** `erledigungZulaessig` führt die Lesart als Pflichtparameter (`Lesart460Z9`) und die Eingabe `anspruchNachParagraph97Abgb` (der Rechtssatz betrifft nur Streitigkeiten über einen solchen Anspruch; bei einer Scheidungssache bleibt auch die Lesart `nichtGeregelt`, `lesart_z9_nur_bei_paragraph97`): Nach dem Wortlaut allein schließt Z 9 nur das Versäumungsurteil nach § 442 aus, nach OGH RS0129912 jedes Versäumungsurteil in solchen Streitigkeiten. Das Modell entscheidet nicht, `lesarten_z9_verschieden` zeigt den Unterschied für ein Versäumungsurteil außerhalb des § 442.
 
 ### Sinngemäße Anwendung der Z 8 im Nichtigkeits- und Wiederaufnahmsprozess
 **Art:** Analogie
@@ -77,7 +77,8 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zu § 460
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Reichweite der Z 4 Satz 2 und 3:** Satz 1 nennt ausdrücklich das Verfahren über die Nichtigerklärung oder die Feststellung des Bestehens oder Nichtbestehens einer Ehe; ob Satz 2 (Unberücksichtigung verspäteten Vorbringens) und Satz 3 (§ 179 gilt nicht) nur dort oder in allen Verfahren des § 460 gelten, sagt der Wortlaut nicht. Das Modell führt die Lesart als Pflichtparameter ohne Standardwert (`Reichweite460Z4`, Satz `lesarten_z4_verschieden`).
+* **Reichweite der Z 4 Satz 1 zweiter Teil, Satz 2 und 3:** Satz 1 nennt ausdrücklich das Verfahren über die Nichtigerklärung oder die Feststellung des Bestehens oder Nichtbestehens einer Ehe für die amtswegige Aufklärung; ob der zweite Teil des Satzes 1 („der § 183 Abs. 2 gilt nicht“, hinter einem Semikolon, ohne eigenes Verfahren), Satz 2 (Unberücksichtigung verspäteten Vorbringens) und Satz 3 (§ 179 gilt nicht) nur dort oder in allen Verfahren des § 460 gelten, sagt der Wortlaut nicht. Das Modell führt die Lesart als Pflichtparameter ohne Standardwert (`Reichweite460Z4`, Sätze `lesarten_z4_verschieden`, `lesarten_z4_183_verschieden`). Eine dritte Lesart (nur Ehesachen im engeren Sinn, ohne die Streitigkeiten nach § 49 Abs 2 Z 2b JN) führt das Modell nicht.
+* **‚Nicht erwiesenes Tatsachenvorbringen‘ (Z 4 Satz 2):** Der Satz spricht nur von nicht erwiesenem Tatsachenvorbringen und von Beweisangeboten; der Gegenstand ist eine Eingabe (`Vorbringen460`), bei bereits erwiesenem Vorbringen ist der Ausgang `nichtGeregelt` (`z4_beispiele`).
 * **Beginn der sechs Wochen (Z 6a Satz 4):** Der Text nennt „sechs Wochen“, ohne den Beginn zu sagen; das Modell zählt ab dem Tag der Erstreckung (`sechsWochenFristEnde`). Es ist eine Sollvorschrift für das Gericht, keine Frist für eine Parteihandlung; der Karfreitag bleibt als offene Wertung des Kalenders erhalten.
 * **„Offenbar“ und „wichtige Gründe“ (Z 1 und Z 11):** Wertungen der Eingabe (`aufforderungZumPersoenlichenErscheinen`, `verstaendigungDesSozialversicherungstraegers`).
 * **„Tunlich“ (Z 7):** Ob der Versöhnungsversuch in jeder Lage tunlich ist, ist eine Wertung (`versoehnungInJederLage`).
@@ -89,11 +90,11 @@ Das Modul `Ehesachen460` bildet § 460 in 45 Definitionen und Typen ab; alle Sä
 
 * **Geltungsbereich (`geltung460_beispiele`):** Die Bestimmungen gelten in Ehesachen und in anderen nicht rein vermögensrechtlichen Ehegattenstreitigkeiten; ein Anspruch nach § 97 ABGB zählt auch bei einem Geldbegehren dazu (OGH RS0129912).
 * **Erscheinen und Öffentlichkeit (`erscheinen_beispiele`):** Das Gericht soll zum persönlichen Erscheinen auffordern, wenn nicht wichtige Gründe entgegenstehen; die Teilnahme per Bild- und Tonübertragung setzt anwaltliche Vertretung voraus; zur vorbereitenden Tagsatzung ist die Partei stellig zu machen, nicht die informierte Person; die Verhandlung ist nicht öffentlich.
-* **Amtswegige Aufklärung und Präklusion (`z4_beispiele`, `lesarten_z4_verschieden`):** Im Verfahren über Nichtigerklärung oder Feststellung klärt das Gericht von Amts wegen auf und § 183 Abs 2 gilt nicht; die Unberücksichtigung verspäteten Vorbringens verlangt Verspätung, fehlenden Zweifel an der Verschleppung und erhebliche Verzögerung, ihre Reichweite hängt von der Lesart ab.
+* **Amtswegige Aufklärung und Präklusion (`z4_beispiele`, `lesarten_z4_verschieden`, `lesarten_z4_183_verschieden`):** Im Verfahren über Nichtigerklärung oder Feststellung klärt das Gericht von Amts wegen auf; dass § 183 Abs 2 nicht gilt, hängt ebenso von der Lesart ab wie die Präklusion; die Unberücksichtigung verspäteten Vorbringens verlangt Verspätung, fehlenden Zweifel an der Verschleppung und erhebliche Verzögerung, ihre Reichweite hängt von der Lesart ab.
 * **Säumnis, Protokoll, Beratung (`saeumnis_protokoll_beispiele`, `beratung6a_beispiele`):** Bei Ausbleiben des Klägers ist die Klage auf Antrag des Beklagten als zurückgenommen zu erklären, der Rekurs ist zweiseitig; das Protokoll enthält die Angaben der Z 6; auf die Beratung ist hinzuweisen, die Tagsatzung zu erstrecken, eine neuerliche Erstreckung aus diesem Grund ist ausgeschlossen.
 * **Sechs Wochen (`sechs_wochen_beispiel`):** Bei Erstreckung am 13. 11. 2026 liegt ein Termin bis zum 25. 12. 2026 sicher innerhalb der sechs Wochen, der 28. 12. nur, wenn der Feiertag das Ende verschiebt (offen), der 29. 12. nicht mehr.
 * **Versöhnung und Tod (`versoehnung_tod_beispiele`):** Am Beginn der Verhandlung ist die Versöhnung zu versuchen; stirbt ein Ehegatte vor der Rechtskraft, ist die Hauptsache erledigt, der Rechtsstreit nur wegen der Kosten fortsetzbar und ein ergangenes Urteil wirkungslos; Ausfertigungen ohne Gründe sind auf Verlangen auszustellen.
-* **Unzulässige Erledigungsarten (`erledigung9_beispiele`, `lesarten_z9_verschieden`):** Verzichts- und Anerkenntnisurteile, Vergleiche und Versäumungsurteile nach § 442 sind ausgeschlossen, andere Versäumungsurteile nach der Lesart.
+* **Unzulässige Erledigungsarten (`erledigung9_beispiele`, `lesarten_z9_verschieden`, `lesart_z9_nur_bei_paragraph97`):** Verzichts- und Anerkenntnisurteile, Vergleiche und Versäumungsurteile nach § 442 sind ausgeschlossen, andere Versäumungsurteile nach der Lesart.
 * **Scheidung und Krankenversicherung (`scheidung10_beispiele`, `krankenversicherung11_beispiele`, `wertungen460_monoton`):** Der Antrag nach § 55a EheG unterbricht den Scheidungsstreit, die Scheidungsklage gilt mit Rechtskraft des Beschlusses als zurückgenommen und die Kosten sind gegeneinander aufzuheben; die Verständigung des Sozialversicherungsträgers erfolgt nur mit Zustimmung des Ehegatten und mit den vorgeschriebenen Angaben.
 
 **Annahmen:**
@@ -113,19 +114,20 @@ Nicht abgebildet sind das Rechtsmittelrecht in Ehesachen (RS0041671), das materi
 Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 98 Mutanten, 94 gültig, 93 getötet, 1 überlebt, 4 ungültig (Fehler in einer Definition; zählen nicht).
 * **Sätze ohne brechenden Mutanten (3 von 13):** `erledigung9_beispiele`, `lesarten_z9_verschieden`, `wertungen460_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (gezielte Handmutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (5):** `aufforderungZumPersoenlichenErscheinen`, `erscheinenDurchsetzen`, `stelligZuMachenZurVorbereitendenTagsatzung`, `verhandlungInnerhalbSechsWochen`, `erledigungZulaessig`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
+* **Definitionen ohne gültigen Mutanten (4, Stand des ersten Laufs):** `aufforderungZumPersoenlichenErscheinen`, `erscheinenDurchsetzen`, `stelligZuMachenZurVorbereitendenTagsatzung`, `verhandlungInnerhalbSechsWochen`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
 * **Überlebende (1), alle gleichwertig:** Vertauschung von Erstreckungstag und Tagesanzahl in `sechsWochenFristEnde` (beide gehen nur als Summe in `tagesfristEndeOffen` ein, die Addition ist kommutativ).
-* **Gezielte Handmutanten (29, alle gültig und getötet):**
+* **Gezielte Handmutanten (28 des ersten Laufs, alle gültig und getötet; zu den nach dem Review geänderten Definitionen siehe den Nachlauf):**
   * `aufforderungZumPersoenlichenErscheinen`: offen als nicht geregelt; offen als besteht: bricht `erscheinen_beispiele`, `wertungen460_monoton`.
   * `erscheinenDurchsetzen`: offen als nicht geregelt; offen als besteht: bricht `erscheinen_beispiele`, `wertungen460_monoton`.
   * `stelligZuMachenZurVorbereitendenTagsatzung`: Partei nicht geregelt; informierte Person besteht; andere ausgeschlossen: bricht `erscheinen_beispiele`.
   * `verhandlungInnerhalbSechsWochen`: Termin plus eins; Termin minus eins; offen als nicht geregelt; offen als besteht: bricht `sechs_wochen_beispiel`.
   * `sechsWochenFristEnde`: 41 Tage; 43 Tage; Erstreckungstag plus eins: bricht `sechs_wochen_beispiel`.
-  * `erledigungZulaessig`: Verzicht nicht geregelt; Anerkenntnis besteht; Vergleich nicht geregelt; § 442 besteht; Lesart nur § 442 entscheidet; Lesart jedes Versäumungsurteil nicht geregelt; andere ausgeschlossen: bricht `erledigung9_beispiele`, `lesarten_z9_verschieden`.
   * `tagsatzungZuErstrecken`: offen als nicht geregelt; offen als besteht: bricht `beratung6a_beispiele`, `wertungen460_monoton`.
   * `versoehnungInJederLage`: offen als nicht geregelt; offen als besteht: bricht `versoehnung_tod_beispiele`, `wertungen460_monoton`.
   * `verstaendigungDesSozialversicherungstraegers`: offen als nicht geregelt; offen als besteht: bricht `krankenversicherung11_beispiele`, `wertungen460_monoton`.
   * `besondereBestimmungenDerEhesachenGelten`: offen als nicht geregelt; offen als besteht: bricht `geltung460_beispiele`, `wertungen460_monoton`.
+
+* **Nachlauf nach dem Review (18. Dezember 2026, `tools/mutiere.py --def paragraph183Abs2Anwendbar --def z4SonderregelnGelten --def verspaetetesVorbringenUnberuecksichtigt --def erledigungZulaessig`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Lesart und Eingabe zu Z 4 Satz 1 zweiter Teil, Gegenstand `Vorbringen460` in Z 4 Satz 2, Eingabe `anspruchNachParagraph97Abgb` in Z 9; `z4Satz2Satz3Gelten` heißt jetzt `z4SonderregelnGelten`): 15 Mutanten, 13 gültig, 13 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition; zählen nicht); jede hat gültige Mutanten. Gezielte Handmutanten dazu (alle gültig und getötet): `erledigungZulaessig`: Lesart ‚jedes Versäumungsurteil‘ ohne Eingabe zu § 97 ABGB: bricht `lesart_z9_nur_bei_paragraph97`. `paragraph183Abs2Anwendbar`: Lesart ignoriert (immer die enge): bricht `lesarten_z4_183_verschieden`, `z4_beispiele`. `verspaetetesVorbringenUnberuecksichtigt`: Gegenstand nicht gelesen; Beweisangebot wie erwiesenes Vorbringen: bricht `z4_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -202,8 +204,9 @@ inductive Verfahren460 where
   | ehegattenstreitigkeit
   deriving DecidableEq, Repr
 
-/-- Die Lesart zur Reichweite der Sätze 2 und 3 der Ziffer 4: Satz 1 nennt ausdrücklich das Verfahren über die Nichtigerklärung oder Feststellung; ob die Sätze 2 und 3 (Präklusion verspäteten Vorbringens,
-    § 179) nur dort oder in allen Verfahren des § 460 gelten, sagt der Wortlaut nicht. Die Lesart ist ein Pflichtparameter ohne Standardwert; das Modell entscheidet sie nicht (Satz `lesarten_z4_verschieden`).
+/-- Die Lesart zur Reichweite der Sonderregeln der Ziffer 4 hinter Satz 1 erster Teil: Satz 1 nennt ausdrücklich das Verfahren über die Nichtigerklärung oder Feststellung für die amtswegige Aufklärung; ob der
+    zweite Teil des Satzes 1 („der § 183 Abs. 2 gilt nicht“, hinter dem Semikolon, ohne eigenes Verfahren) und die Sätze 2 und 3 (Präklusion verspäteten Vorbringens, § 179) nur dort oder in allen Verfahren des
+    § 460 gelten, sagt der Wortlaut nicht. Die Lesart ist ein Pflichtparameter ohne Standardwert; das Modell entscheidet sie nicht (Sätze `lesarten_z4_verschieden`, `lesarten_z4_183_verschieden`).
     * Wortlautfrage, keine Stelle des Gesetzes. -/
 inductive Reichweite460Z4 where
   /-- Nur im Verfahren über Nichtigerklärung oder Feststellung. -/
@@ -212,36 +215,48 @@ inductive Reichweite460Z4 where
   | alleVerfahrenNach460
   deriving DecidableEq, Repr
 
-/-- Ob die Sätze 2 und 3 der Ziffer 4 im Verfahren gelten. -/
-def z4Satz2Satz3Gelten (l : Reichweite460Z4) (v : Verfahren460) : Bool :=
+/-- Ob die Sonderregeln der Ziffer 4 (Satz 1 zweiter Teil, Sätze 2 und 3) im Verfahren gelten. -/
+def z4SonderregelnGelten (l : Reichweite460Z4) (v : Verfahren460) : Bool :=
   match l with
   | .alleVerfahrenNach460 => true
   | .nurNichtigerklaerungUndFeststellung => v == .nichtigerklaerungOderFeststellung
 
 /-- **§ 460 Z 4 Satz 1:** Im Verfahren über die Nichtigerklärung oder die Feststellung des Bestehens oder Nichtbestehens einer Ehe hat das Gericht von Amts wegen dafür zu sorgen, dass alle für die Entscheidung
-    maßgeblichen tatsächlichen Umstände aufgeklärt werden (`besteht`); in anderen Verfahren regelt der Satz nichts. § 183 Abs 2 gilt dort nicht (`paragraph183Abs2Anwendbar`).
+    maßgeblichen tatsächlichen Umstände aufgeklärt werden (`besteht`); in anderen Verfahren regelt der Satz nichts. Zu § 183 Abs 2 siehe `paragraph183Abs2Anwendbar` (Reichweite nach der Lesart).
     * @key p460/z4/satz1 -/
 def amtswegigeAufklaerung (v : Verfahren460) : Ausgang :=
   if v == .nichtigerklaerungOderFeststellung then .besteht else .nichtGeregelt
 
-/-- **§ 460 Z 4 Satz 1 zweiter Teil:** § 183 Abs 2 gilt nicht (`ausgeschlossen` im Verfahren über Nichtigerklärung oder Feststellung; sonst `nichtGeregelt`).
+/-- **§ 460 Z 4 Satz 1 zweiter Teil:** „§ 183 Abs. 2 gilt nicht“ steht hinter dem Semikolon und nennt kein eigenes Verfahren; ob es nur im Verfahren über die Nichtigerklärung oder Feststellung oder in allen
+    Verfahren des § 460 gilt, sagt der Wortlaut nicht (wie bei Satz 2 und 3). Die Reichweite richtet sich nach der Lesart `l`: `ausgeschlossen` dort, wo sie gilt; sonst `nichtGeregelt`.
     * @key p460/z4/satz1 -/
-def paragraph183Abs2Anwendbar (v : Verfahren460) : Ausgang :=
-  if v == .nichtigerklaerungOderFeststellung then .ausgeschlossen else .nichtGeregelt
+def paragraph183Abs2Anwendbar (l : Reichweite460Z4) (v : Verfahren460) : Ausgang :=
+  if z4SonderregelnGelten l v then .ausgeschlossen else .nichtGeregelt
+
+/-- Der Gegenstand, den das Gericht nach Ziffer 4 Satz 2 verspätet vorgebracht bekommt. -/
+inductive Vorbringen460 where
+  /-- Tatsachenvorbringen, das nicht erwiesen ist (nur dieses kann „unberücksichtigt“ bleiben). -/
+  | nichtErwiesenesTatsachenvorbringen
+  /-- Tatsachenvorbringen, das schon erwiesen ist: Der Satz spricht nur von nicht erwiesenem Vorbringen. -/
+  | erwiesenesTatsachenvorbringen
+  /-- Ein Beweisangebot (die Aufnahme des Beweises kann unterbleiben). -/
+  | beweisangebot
+  deriving DecidableEq, Repr
 
 /-- **§ 460 Z 4 Satz 2:** Das Gericht kann nicht erwiesenes Tatsachenvorbringen unberücksichtigt lassen und von der Aufnahme von Beweisen Abstand nehmen, wenn solche Tatsachen oder Beweise von einer Partei verspätet
     vorgebracht beziehungsweise angeboten werden und bei sorgfältiger Berücksichtigung aller Umstände kein vernünftiger Zweifel besteht, dass damit das Verfahren verschleppt werden soll und die Zulassung die
-    Erledigung des Verfahrens erheblich verzögern würde. `besteht`, wenn alles zutrifft (die drei Wertungen); fehlt eine Voraussetzung feststehend: `nichtGeregelt`; sonst `offen`. Die Reichweite richtet sich nach der Lesart.
+    Erledigung des Verfahrens erheblich verzögern würde. `besteht`, wenn alles zutrifft (die drei Wertungen); fehlt eine Voraussetzung feststehend: `nichtGeregelt`; sonst `offen`. Der Gegenstand ist ein nicht erwiesenes
+    Tatsachenvorbringen oder ein Beweisangebot; bei bereits erwiesenem Vorbringen sagt der Satz nichts (`nichtGeregelt`). Die Reichweite richtet sich nach der Lesart.
     * @key p460/z4/satz2 -/
-def verspaetetesVorbringenUnberuecksichtigt (l : Reichweite460Z4) (v : Verfahren460) (verspaetetVorgebracht : Bool)
+def verspaetetesVorbringenUnberuecksichtigt (l : Reichweite460Z4) (v : Verfahren460) (gegenstand : Vorbringen460) (verspaetetVorgebracht : Bool)
     (keinVernuenftigerZweifelAnVerschleppung erheblicheVerzoegerung : Wertung) : Ausgang :=
-  if !z4Satz2Satz3Gelten l v || !verspaetetVorgebracht then .nichtGeregelt
+  if !z4SonderregelnGelten l v || gegenstand == .erwiesenesTatsachenvorbringen || !verspaetetVorgebracht then .nichtGeregelt
   else Ausgang.ausWertung (Wertung.und keinVernuenftigerZweifelAnVerschleppung erheblicheVerzoegerung)
 
 /-- **§ 460 Z 4 Satz 3:** § 179 gilt nicht (`ausgeschlossen` dort, wo die Sätze 2 und 3 gelten; sonst `nichtGeregelt`).
     * @key p460/z4/satz3 -/
 def paragraph179InEhesachenAnwendbar (l : Reichweite460Z4) (v : Verfahren460) : Ausgang :=
-  if z4Satz2Satz3Gelten l v then .ausgeschlossen else .nichtGeregelt
+  if z4SonderregelnGelten l v then .ausgeschlossen else .nichtGeregelt
 
 /-! ## Säumnis, Protokoll, Beratung (Z 5 bis 6a) -/
 
@@ -374,7 +389,8 @@ inductive Erledigungsart460 where
   deriving DecidableEq, Repr
 
 /-- Die Lesart zur Reichweite des Versäumungsurteilsverbots der Ziffer 9: Der Wortlaut schließt nur § 442 aus; der OGH leitet für Ansprüche nach § 97 ABGB aus der Natur der nicht rein vermögensrechtlichen
-    Streitigkeit ab, dass ein Versäumungsurteil überhaupt nicht zulässig ist (RS0129912). Pflichtparameter ohne Standardwert (Satz `lesarten_z9_verschieden`).
+    Streitigkeit ab, dass ein Versäumungsurteil überhaupt nicht zulässig ist (RS0129912). Pflichtparameter ohne Standardwert (Sätze `lesarten_z9_verschieden`, `lesart_z9_nur_bei_paragraph97`); die Lesart wirkt nur bei
+    einem Anspruch nach § 97 ABGB.
     * Wortlautfrage und Spannung, keine Stelle des Gesetzes. -/
 inductive Lesart460Z9 where
   /-- Nur der Wortlaut: § 442 ist nicht anzuwenden; zu anderen Versäumungsurteilen sagt Ziffer 9 nichts. -/
@@ -384,9 +400,10 @@ inductive Lesart460Z9 where
   deriving DecidableEq, Repr
 
 /-- **§ 460 Z 9:** Urteile auf Grund eines Verzichts oder eines Anerkenntnisses sowie Vergleiche sind unzulässig, § 442 ist nicht anzuwenden: `ausgeschlossen` für die drei ersten Arten und für das Versäumungsurteil
-    nach § 442; zu anderen Versäumungsurteilen sagt der Wortlaut nichts (`nichtGeregelt`), nach RS0129912 sind auch sie `ausgeschlossen`.
+    nach § 442; zu anderen Versäumungsurteilen sagt der Wortlaut nichts (`nichtGeregelt`), nach RS0129912 sind auch sie `ausgeschlossen`, aber nur in »Streitigkeiten über einen Anspruch nach § 97 ABGB« (Eingabe
+    `anspruchNachParagraph97Abgb`): In einer Scheidungssache oder einer anderen Streitigkeit bleibt es auch nach dieser Lesart `nichtGeregelt` (Satz `lesart_z9_nur_bei_paragraph97`).
     * @key p460/z9 -/
-def erledigungZulaessig (l : Lesart460Z9) : Erledigungsart460 → Ausgang
+def erledigungZulaessig (l : Lesart460Z9) (anspruchNachParagraph97Abgb : Bool) : Erledigungsart460 → Ausgang
   | .verzichtsurteil => .ausgeschlossen
   | .anerkenntnisurteil => .ausgeschlossen
   | .vergleich => .ausgeschlossen
@@ -394,7 +411,7 @@ def erledigungZulaessig (l : Lesart460Z9) : Erledigungsart460 → Ausgang
   | .anderesVersaeumungsurteil =>
     match l with
     | .nurParagraph442 => .nichtGeregelt
-    | .jedesVersaeumungsurteil => .ausgeschlossen
+    | .jedesVersaeumungsurteil => if anspruchNachParagraph97Abgb then .ausgeschlossen else .nichtGeregelt
   | .andere => .nichtGeregelt
 
 /-! ## Einvernehmliche Scheidung (Z 10, 10a) -/
@@ -480,15 +497,20 @@ theorem erscheinen_beispiele :
 /-- Amtswegige Aufklärung und Präklusion nach Ziffer 4 in beiden Lesarten. -/
 theorem z4_beispiele :
     amtswegigeAufklaerung .nichtigerklaerungOderFeststellung = .besteht ∧ amtswegigeAufklaerung .andereEhesache = .nichtGeregelt ∧
-    paragraph183Abs2Anwendbar .nichtigerklaerungOderFeststellung = .ausgeschlossen ∧ paragraph183Abs2Anwendbar .ehegattenstreitigkeit = .nichtGeregelt ∧
-    verspaetetesVorbringenUnberuecksichtigt .nurNichtigerklaerungUndFeststellung .nichtigerklaerungOderFeststellung true .ja .ja = .besteht ∧
-    verspaetetesVorbringenUnberuecksichtigt .nurNichtigerklaerungUndFeststellung .andereEhesache true .ja .ja = .nichtGeregelt ∧
-    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache true .ja .ja = .besteht ∧
-    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache false .ja .ja = .nichtGeregelt ∧
-    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache true .nein .ja = .nichtGeregelt ∧
-    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache true .ja .nein = .nichtGeregelt ∧
-    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache true .offen .ja = .offen ∧
-    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache true .nein .offen = .nichtGeregelt ∧
+    paragraph183Abs2Anwendbar .nurNichtigerklaerungUndFeststellung .nichtigerklaerungOderFeststellung = .ausgeschlossen ∧
+    paragraph183Abs2Anwendbar .nurNichtigerklaerungUndFeststellung .ehegattenstreitigkeit = .nichtGeregelt ∧
+    paragraph183Abs2Anwendbar .alleVerfahrenNach460 .andereEhesache = .ausgeschlossen ∧
+    paragraph183Abs2Anwendbar .alleVerfahrenNach460 .ehegattenstreitigkeit = .ausgeschlossen ∧
+    verspaetetesVorbringenUnberuecksichtigt .nurNichtigerklaerungUndFeststellung .nichtigerklaerungOderFeststellung .nichtErwiesenesTatsachenvorbringen true .ja .ja = .besteht ∧
+    verspaetetesVorbringenUnberuecksichtigt .nurNichtigerklaerungUndFeststellung .andereEhesache .nichtErwiesenesTatsachenvorbringen true .ja .ja = .nichtGeregelt ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .nichtErwiesenesTatsachenvorbringen true .ja .ja = .besteht ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .nichtErwiesenesTatsachenvorbringen false .ja .ja = .nichtGeregelt ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .nichtErwiesenesTatsachenvorbringen true .nein .ja = .nichtGeregelt ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .nichtErwiesenesTatsachenvorbringen true .ja .nein = .nichtGeregelt ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .nichtErwiesenesTatsachenvorbringen true .offen .ja = .offen ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .nichtErwiesenesTatsachenvorbringen true .nein .offen = .nichtGeregelt ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .erwiesenesTatsachenvorbringen true .ja .ja = .nichtGeregelt ∧
+    verspaetetesVorbringenUnberuecksichtigt .alleVerfahrenNach460 .andereEhesache .beweisangebot true .ja .ja = .besteht ∧
     paragraph179InEhesachenAnwendbar .nurNichtigerklaerungUndFeststellung .nichtigerklaerungOderFeststellung = .ausgeschlossen ∧
     paragraph179InEhesachenAnwendbar .nurNichtigerklaerungUndFeststellung .andereEhesache = .nichtGeregelt ∧
     paragraph179InEhesachenAnwendbar .alleVerfahrenNach460 .andereEhesache = .ausgeschlossen := by decide
@@ -496,6 +518,12 @@ theorem z4_beispiele :
 /-- Die beiden Lesarten zur Reichweite der Ziffer 4 führen für eine andere Ehesache zu verschiedenen Ergebnissen; das Modell entscheidet nicht. -/
 theorem lesarten_z4_verschieden :
     paragraph179InEhesachenAnwendbar .nurNichtigerklaerungUndFeststellung .andereEhesache ≠ paragraph179InEhesachenAnwendbar .alleVerfahrenNach460 .andereEhesache := by decide
+
+/-- Die beiden Lesarten zur Reichweite der Ziffer 4 führen auch für „§ 183 Abs. 2 gilt nicht“ (Satz 1 zweiter Teil) zu verschiedenen Ergebnissen: In einer anderen Ehesache oder einer Streitigkeit nach § 49 Abs 2 Z 2b JN
+    ist es nach der engen Lesart `nichtGeregelt`, nach der weiten `ausgeschlossen`; das Modell entscheidet nicht. -/
+theorem lesarten_z4_183_verschieden :
+    paragraph183Abs2Anwendbar .nurNichtigerklaerungUndFeststellung .andereEhesache ≠ paragraph183Abs2Anwendbar .alleVerfahrenNach460 .andereEhesache ∧
+    paragraph183Abs2Anwendbar .nurNichtigerklaerungUndFeststellung .ehegattenstreitigkeit ≠ paragraph183Abs2Anwendbar .alleVerfahrenNach460 .ehegattenstreitigkeit := by decide
 
 /-- Säumnis des Klägers, Protokoll. -/
 theorem saeumnis_protokoll_beispiele :
@@ -538,15 +566,23 @@ theorem versoehnung_tod_beispiele :
 
 /-- Unzulässige Erledigungsarten: Verzicht, Anerkenntnis, Vergleich und § 442 immer; andere Versäumungsurteile je nach Lesart. -/
 theorem erledigung9_beispiele :
-    erledigungZulaessig .nurParagraph442 .verzichtsurteil = .ausgeschlossen ∧ erledigungZulaessig .nurParagraph442 .anerkenntnisurteil = .ausgeschlossen ∧
-    erledigungZulaessig .nurParagraph442 .vergleich = .ausgeschlossen ∧ erledigungZulaessig .nurParagraph442 .versaeumungsurteilNach442 = .ausgeschlossen ∧
-    erledigungZulaessig .nurParagraph442 .anderesVersaeumungsurteil = .nichtGeregelt ∧
-    erledigungZulaessig .jedesVersaeumungsurteil .anderesVersaeumungsurteil = .ausgeschlossen ∧
-    erledigungZulaessig .nurParagraph442 .andere = .nichtGeregelt ∧ erledigungZulaessig .jedesVersaeumungsurteil .andere = .nichtGeregelt := by decide
+    erledigungZulaessig .nurParagraph442 true .verzichtsurteil = .ausgeschlossen ∧ erledigungZulaessig .nurParagraph442 true .anerkenntnisurteil = .ausgeschlossen ∧
+    erledigungZulaessig .nurParagraph442 true .vergleich = .ausgeschlossen ∧ erledigungZulaessig .nurParagraph442 true .versaeumungsurteilNach442 = .ausgeschlossen ∧
+    erledigungZulaessig .nurParagraph442 true .anderesVersaeumungsurteil = .nichtGeregelt ∧
+    erledigungZulaessig .jedesVersaeumungsurteil true .anderesVersaeumungsurteil = .ausgeschlossen ∧
+    erledigungZulaessig .nurParagraph442 true .andere = .nichtGeregelt ∧ erledigungZulaessig .jedesVersaeumungsurteil true .andere = .nichtGeregelt := by decide
 
 /-- Die beiden Lesarten zu Ziffer 9 führen für ein anderes Versäumungsurteil zu verschiedenen Ergebnissen; das Modell entscheidet nicht (Spannung zum Wortlaut). -/
 theorem lesarten_z9_verschieden :
-    erledigungZulaessig .nurParagraph442 .anderesVersaeumungsurteil ≠ erledigungZulaessig .jedesVersaeumungsurteil .anderesVersaeumungsurteil := by decide
+    erledigungZulaessig .nurParagraph442 true .anderesVersaeumungsurteil ≠ erledigungZulaessig .jedesVersaeumungsurteil true .anderesVersaeumungsurteil := by decide
+
+/-- Die Lesart nach RS0129912 wirkt nur bei einem Anspruch nach § 97 ABGB: Ohne ihn (etwa bei einer Scheidungssache) bleibt ein anderes Versäumungsurteil auch nach dieser Lesart `nichtGeregelt`, beide Lesarten
+    geben dasselbe Ergebnis; die Erledigungsarten des Wortlauts (Verzicht, Anerkenntnis, Vergleich, § 442) bleiben `ausgeschlossen`. -/
+theorem lesart_z9_nur_bei_paragraph97 :
+    erledigungZulaessig .jedesVersaeumungsurteil false .anderesVersaeumungsurteil = .nichtGeregelt ∧
+    erledigungZulaessig .nurParagraph442 false .anderesVersaeumungsurteil = .nichtGeregelt ∧
+    erledigungZulaessig .jedesVersaeumungsurteil false .versaeumungsurteilNach442 = .ausgeschlossen ∧
+    erledigungZulaessig .jedesVersaeumungsurteil false .vergleich = .ausgeschlossen := by decide
 
 /-- Einvernehmliche Scheidung und Verfahrenshilfe. -/
 theorem scheidung10_beispiele :

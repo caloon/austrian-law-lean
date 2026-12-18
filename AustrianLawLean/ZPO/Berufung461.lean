@@ -39,7 +39,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 461 (66 Treffer), § 462 (38 Treffer), § 463 (12 Treffer), § 465 (24 Treffer), § 466 (8 Treffer), § 467 (133 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 461, OGH **RS0017881** (`ECLI:AT:OGH0002:1992:RS0017881`, 7Ob604/92; 3Ob50/93; 3Ob146/93; 1Ob638/95; 1Ob2066/96x; 1Ob2054/96g; 10Ob2319/96v; 1Ob2419/96h; 3Ob281/98i; 3Ob45/00i; 8Ob264/00g; 3Ob77/03z; 2Ob53/06t; 4Ob181/07g; 2Ob96/08v; 5Ob149/10p; 5Ob78/11y; 5Ob76/14h; 5Ob102/14g; 5Ob63/18b; 3Ob241/19s; 3Ob240/19v; 10ObS20/21w; 8ObA12/22f; 1Ob131/22d; 5Ob37/23m; 3Ob92/24m; 6Ob45/24x; 2Ob39/25m; 4Nc5/25k; 1Ob85/25v; 6Ob83/26p; 2Ob101/26f; 2026-07-28): »Für die Beurteilung des Inhaltes einer Prozesserklärung sind objektive Maßstäbe anzuwenden und nicht die Auslegungsregeln für Privatrechtsgeschäfte; es kommt daher nicht auf den tatsächlichen (inneren) Willen der Partei, sondern ausschließlich darauf an, wie die Erklärung unter Berücksichtigung der konkreten gesetzlichen Regelung, des Prozesszweckes und der dem Gericht und Gegner bekannten Prozesslage und Aktenlage objektiv verstanden werden muss.« Einordnung: Für die Beurteilung einer Prozesserklärung gelten objektive Maßstäbe, nicht die Auslegungsregeln für Privatrechtsgeschäfte; die Auslegung der Berufungsschrift steht im Modell als Wertung der Eingabe (`Berufungsschrift467`), der Rechtssatz selbst ist nicht modelliert.
-* § 461, OGH **RS0036258** (`ECLI:AT:OGH0002:1973:RS0036258`, 5Ob91/73; 7Ob182/73; 4Ob552/75; 3Ob73/75; 6Ob72/75 (6Ob73/75); 2Ob206/75; 3Ob83/75 (3Ob164/75); 5Ob195/75; 1Ob210/75 (1Ob211/75); 7Ob255/75 (7Ob256/75); 1Ob620/76; 6Ob517/77; 7Ob532/77 (7Ob533/77); 2Ob267/77 (2Ob268/77); 3Ob127/78; 1Ob710/78; 8Ob192/78; 2Ob222/78; 6Ob581/79; 1Ob660/79; 2Ob149/80; 6Ob811/81; 8Ob529/81; 7Ob808/81; 5Ob652/82; 2Ob168/82; 1Ob756/82; 2Ob262/82; 1Ob584/83; 2Ob603/82 (2Ob604/82); 1Ob41/87; 3Ob1557/92 (3Ob1558/92; 3Ob1582/92; 3Ob1583/92); 1Ob117/03t; 9Ob36/04s; 7Ob120/04d; 9Ob47/05k; 7Ob277/05v; 4Ob50/06s; 4Ob5/07z; 16Ok5/07; 8Ob33/08y; 9Ob45/08w; 2Ob140/08i; 3Ob33/09p; 6Ob19/09a; 6Ob227/09i; 6Ob61/09b; 7Ob49/10x; 5Ob195/10b; 3Ob177/10s; 5Ob94/11a; 1Ob9/11x; 5Ob28/12x; 1Ob63/12i; 7Ob145/12t; 4Ob9/13x; 5Ob156/13x; 2Ob173/12y; 2Ob142/13s; 1Ob198/13v; 2Ob53/13b; 4Ob88/14s; 3Ob73/14b; 2Ob8/14m; 1Ob151/14h; 2Ob143/14i; 5Ob109/14m; 6Ob211/14v; 10ObS65/15d; 8Ob107/15s; 4Ob161/15b; 1Ob28/16y; 6Ob63/16g; 6Ob158/16b; 9Ob12/17f; 4Ob9/18d; 6Ob77/18v (6Ob78/18s); 7Ob81/18i; 7Ob112/18y; 9Ob73/18b; 4Ob188/19d; 2Ob151/19y; 9Ob75/19y; 2Ob90/20d; 6Ob71/20i (6Ob189/20t); 4Ob22/21w; 2Ob153/21w; 4Ob162/21h; 8Ob87/22k; 4Ob186/21p; 1Ob46/23f; 5Ob121/23i; 4Ob125/23w; 6Ob218/23m; 8Ob29/24h; 5Ob86/24v; 2Ob162/24y; 10Ob9/25h; 7Ob61/25h; 4Ob187/24i; 4Ob90/25a; 1Ob90/25d; 3Ob138/25b; 1Ob161/25w; 5Ob147/25s; 1Ob74/26b; 7Ob101/26t; 5Ob72/26p; 2026-10-01): »Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise.« Einordnung: Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise; modelliert in `behandlungTrotzUnrichtigerBenennung` (Satz `benennung_unschaedlich`).
+* § 461, OGH **RS0036258** (`ECLI:AT:OGH0002:1973:RS0036258`, 5Ob91/73; 7Ob182/73; 4Ob552/75; 3Ob73/75; 6Ob72/75 (6Ob73/75); 2Ob206/75; 3Ob83/75 (3Ob164/75); 5Ob195/75; 1Ob210/75 (1Ob211/75); 7Ob255/75 (7Ob256/75); 1Ob620/76; 6Ob517/77; 7Ob532/77 (7Ob533/77); 2Ob267/77 (2Ob268/77); 3Ob127/78; 1Ob710/78; 8Ob192/78; 2Ob222/78; 6Ob581/79; 1Ob660/79; 2Ob149/80; 6Ob811/81; 8Ob529/81; 7Ob808/81; 5Ob652/82; 2Ob168/82; 1Ob756/82; 2Ob262/82; 1Ob584/83; 2Ob603/82 (2Ob604/82); 1Ob41/87; 3Ob1557/92 (3Ob1558/92; 3Ob1582/92; 3Ob1583/92); 1Ob117/03t; 9Ob36/04s; 7Ob120/04d; 9Ob47/05k; 7Ob277/05v; 4Ob50/06s; 4Ob5/07z; 16Ok5/07; 8Ob33/08y; 9Ob45/08w; 2Ob140/08i; 3Ob33/09p; 6Ob19/09a; 6Ob227/09i; 6Ob61/09b; 7Ob49/10x; 5Ob195/10b; 3Ob177/10s; 5Ob94/11a; 1Ob9/11x; 5Ob28/12x; 1Ob63/12i; 7Ob145/12t; 4Ob9/13x; 5Ob156/13x; 2Ob173/12y; 2Ob142/13s; 1Ob198/13v; 2Ob53/13b; 4Ob88/14s; 3Ob73/14b; 2Ob8/14m; 1Ob151/14h; 2Ob143/14i; 5Ob109/14m; 6Ob211/14v; 10ObS65/15d; 8Ob107/15s; 4Ob161/15b; 1Ob28/16y; 6Ob63/16g; 6Ob158/16b; 9Ob12/17f; 4Ob9/18d; 6Ob77/18v (6Ob78/18s); 7Ob81/18i; 7Ob112/18y; 9Ob73/18b; 4Ob188/19d; 2Ob151/19y; 9Ob75/19y; 2Ob90/20d; 6Ob71/20i (6Ob189/20t); 4Ob22/21w; 2Ob153/21w; 4Ob162/21h; 8Ob87/22k; 4Ob186/21p; 1Ob46/23f; 5Ob121/23i; 4Ob125/23w; 6Ob218/23m; 8Ob29/24h; 5Ob86/24v; 2Ob162/24y; 10Ob9/25h; 7Ob61/25h; 4Ob187/24i; 4Ob90/25a; 1Ob90/25d; 3Ob138/25b; 1Ob161/25w; 5Ob147/25s; 1Ob74/26b; 7Ob101/26t; 5Ob72/26p; 2026-10-01): »Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise.« Einordnung: Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise; modelliert in `behandlungTrotzUnrichtigerBenennung` (Satz `unrichtige_benennung_beispiele`).
 * § 461, OGH **RS0040285** (`ECLI:AT:OGH0002:1950:RS0040285`, 1Ob213/50; 2Ob406/57; 3Ob127/59; 1Ob229/62 (1Ob245/62); 5Ob118/64 (5Ob120/64); 8Ob355/64; 8Ob67/66; 2Ob83/67; 6Ob196/68; 6Ob63/71; 1Ob61/74 (1Ob62/74; 1Ob63/74); 8Ob193/75 (8Ob195/75); 7Ob255/75 (7Ob256/75); 2Ob138/76; 2Ob44/76; 2Ob541/77; 2Ob141/78; 1Ob502/79; 2Ob584/79; 1Ob712/80; 8Ob535/80; 5Ob524/82; 7Ob766/82; 1Ob254/09y; 10ObS66/16b; 3Ob18/17v; 4Ob233/16t; 8Ob169/18p; 1Ob140/19y; 3Ob146/21y; 4Ob162/21h; 10ObS48/22i; 10ObS54/22x; 2Ob11/26w; 10ObS12/26a; 10ObS89/26z; 2026-10-19): »Hat das Erstgericht die Klage wegen Unzulässigkeit des Rechtsweges unrichtigerweise in Urteilsform zurückgewiesen, so steht dagegen nur der Rekurs offen und wird die Bestimmung des § 528 ZPO hiedurch nicht ausgeschlossen (siehe auch JBl 1947/173; GlUNF 3988 und 4009).« Einordnung: Wurde die Klage wegen Unzulässigkeit des Rechtswegs unrichtigerweise in Urteilsform zurückgewiesen, steht nur der Rekurs offen; modelliert in `berufungStatthaftNachVorgeschriebenerForm` (Satz `rechtsweg_in_urteilsform`).
 * § 461, OGH **RS0041679** (`ECLI:AT:OGH0002:1964:RS0041679`, 6Ob195/64; 8Ob261/66; 8Ob114/70; 4Ob23/79; 4Ob39/82; 3Ob580/82; 1Ob608/94; 2Ob31/06g; 5Ob13/09m; 9ObA26/10d; 7Ob147/11k; 7Ob217/14h; 3Ob66/26s; 2026-09-29): »Nach ständiger Rechtsprechung ist das Rechtsmittel nicht erst nach Zustellung der Entscheidung, sondern schon von dem Zeitpunkt an zulässig, in dem die Bindung des Gerichtes an seine Entscheidung eingetreten ist (vgl SZ XXI/2).« Einordnung: Das Rechtsmittel ist schon von dem Zeitpunkt an zulässig, in dem die Bindung des Gerichts an seine Entscheidung eingetreten ist; Zeitpunkt der Rechtsmittelerhebung, nicht modelliert.
 * § 461, OGH **RS0041746** (`ECLI:AT:OGH0002:1972:RS0041746`, 6Ob179/72; 1Ob39/73; 4Ob615/75; 3Ob545/76; 4Ob536/76; 5Ob576/77; 8Ob590/78; 3Ob10/80; 3Ob25/80; 5Ob303/81; 7Ob506/84; 4Ob370/84; 4Ob368/85; 7Ob679/85; 3Ob53/86; 8Ob634/88; 3Ob57/89 (3Ob58/89); 4Ob534/90; 4Ob138/90 (4Ob1036/90); 1Ob1006/90; 7Ob599/91; 7Ob560/92; 4Ob47/94; 4Ob576/94; 7Ob43/02b; 8ObA90/06b; 6Ob99/07p; 5Ob119/08y; 4Ob194/08w; 4Ob33/11y; 4Ob206/11i; 4Ob147/12i; 7Ob1/13t; 4Ob123/13m; 4Ob163/13v; 4Ob134/13d; 4Ob98/14m; 1Ob28/16y; 5Ob164/16b (5Ob167/16v); 3Ob48/17f; 3Ob103/17v; 3Ob137/17v; 8Ob1/17f; 8Ob68/17h; 8Ob52/18g; 8Ob74/18t; 3Ob20/19s; 3Ob18/18w; 4Ob159/19i; 1Ob129/21h; 9Ob75/21a; 8Ob156/22g; 8Ob155/22k; 8Ob154/22p; 10ObS101/22h; 10ObS61/23b; 8ObA44/23p; 8Ob77/25v; 1Ob96/25m; 3Ob151/25i; 10ObS16/26i; 3Ob90/26w; 4Ob155/25k (4Ob156/25g); 3Ob126/26i; 2026-09-29): »Eine Beschwer liegt dann vor, wenn der Rechtsmittelwerber in seinem Rechtsschutzbegehren durch die angefochtene Entscheidung beeinträchtigt wird, er also ein Bedürfnis auf Rechtsschutz gegenüber der angefochtenen Entscheidung hat. Der Kläger kann sich durch die Zurückweisung des Rekurses des Beklagten nicht beschwert erachten.« Einordnung: Eine Beschwer liegt vor, wenn der Rechtsmittelwerber durch die angefochtene Entscheidung in seinem Rechtsschutzbegehren beeinträchtigt wird; modelliert in `beschwerVorhanden`.
@@ -65,7 +65,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 461 (66 T
 * § 463, OGH **RS0041531** (`ECLI:AT:OGH0002:1962:RS0041531`, 2Ob162/62 (2Ob170/62); 4Ob33/78 (4Ob34/78); 2Ob200/78; 5Ob584/79; 4Ob54/92; 1Ob546/95 (1Ob551/95); 10ObS363/02h; 8ObS16/03s; 9Ob35/05w; 9Ob82/14w; 3Ob64/17h; 10ObS76/22g; 2023-03-21): »Eine Urteilsergänzung kommt nur im Falle eines versehentlichen Übergehens eines Anspruchs in Betracht; hat das Gericht die Entscheidung über einen Anspruch - selbst unbegründeter Weise - abgelehnt, was aus den Gründen zu entnehmen sein wird, dann muss ein Antrag auf Urteilsergänzung erfolglos bleiben (die Anfechtbarkeit der Entscheidung mit Berufung bzw Revision bleibt gewahrt).« Einordnung: Eine Urteilsergänzung kommt nur beim versehentlichen Übergehen eines Anspruchs in Betracht, nicht bei abgelehnter Entscheidung; gehört zu § 423, nicht modelliert.
 * § 463, OGH **RS0041815** (`ECLI:AT:OGH0002:1982:RS0041815`, 7Ob17/82; 2Ob632/86; 9Ob70/08x; 7Ob154/13t; 2013-10-16): »Im Berufungsurteil muss der Sachverhalt nur soweit dargestellt werden, als er zum Verständnis der Erledigung der Berufungsgründe und Anträge und zur Überprüfung der Entscheidung unbedingt erforderlich ist (Fasching IV 299). Eine allgemeine Verweisung auf die Feststellungen des Erstgericht (S.....) genügt daher, wenn bei der Behandlung der einzelnen Berufungsgründe auf die strittigen Fragen eingegangen wird.« Einordnung: Im Berufungsurteil muss der Sachverhalt nur so weit dargestellt werden, wie es zum Verständnis der Erledigung der Berufungsgründe und zur Überprüfung unbedingt erforderlich ist; Inhalt des Berufungsurteils, nicht modelliert.
 * § 463, OGH **RS0043461** (`ECLI:AT:OGH0002:1973:RS0043461`, 1Ob268/72; 2Ob78/73; 5Ob171/74; 5Ob254/74; 7Ob281/74; 7Ob193/75; 7Ob811/76; 7Ob32/77; 8Ob195/77; 8Ob202/78; 7Ob6/79; 2Ob57/79; 7Ob760/79; 7Ob739/80; 5Ob566/81; 7Ob812/81; 8Ob97/82; 7Ob613/82; 8Ob165/82; 3Ob185/82; 7Ob630/83; 7Ob38/83; 4Ob518/85; 4Ob101/88; 7Ob628/89; 10ObS300/91; 10ObS348/91; 9ObA288/92; 10ObS72/93; 8ObA212/95; 10Ob515/95; 7Ob203/99z; 7Ob11/01w; 6Ob55/01h; 8Ob69/01g; 10ObS102/01z; 10ObS4/03s; 7Ob28/04z; 1Ob173/05f; 2Ob294/05g; 1Ob17/08v; 3Ob105/08z; 1Ob238/08v; 1Ob122/09m; 3Ob201/09v; 10Ob25/11s; 3Ob113/11f; 3Ob90/11y; 8Ob92/11d; 1Ob147/11s; 5Ob155/11x; 3Ob55/12b; 1Ob25/13b; 7Ob46/14m; 4Ob110/14a; 4Ob49/15g; 9ObA160/15t; 10Ob71/16p; 3Ob39/17g; 8ObA65/16s; 1Ob202/17p; 6Ob83/18a; 6Ob215/18p; 8Ob55/19z; 7Ob185/20m; 1Ob2/21g; 3Ob166/23t; 10ObS89/23w; 10Ob37/23y; 1Ob152/24w; 7Ob36/25g; 10ObS36/26f; 2026-05-19): »Es begründet einen Verfahrensmangel, wenn das Berufungsgericht von den tatsächlichen Feststellungen des Erstgerichtes ohne Wiederholung der Beweisaufnahmen abgeht.« Einordnung: Es begründet einen Verfahrensmangel, wenn das Berufungsgericht von den tatsächlichen Feststellungen des Erstgerichts ohne Wiederholung der Beweisaufnahmen abgeht; modelliert in `verfahrensmangelBeiAbgehenOhneBeweiswiederholung`.
-* § 463, OGH **RS0123464** (`ECLI:AT:OGH0002:2008:RS0123464`, 8Ob33/08y; 8Ob128/08v; 1Ob118/22t; 2022-07-14): »Eine dem § 261 Abs 3 ZPO entsprechende Bestimmung ist dem drittinstanzlichen Verfahren fremd und kann auch nicht über die „Generalklauseln“ der §§ 513, 463 Abs 1 ZPO in das Revisionsverfahren einbezogen werden.« Einordnung: Eine dem § 261 Abs 3 entsprechende Bestimmung ist dem Revisionsverfahren fremd und kann nicht über die Generalklauseln der §§ 513, 463 Abs 1 einbezogen werden; Revisionsverfahren, nicht modelliert.
+* § 463, OGH **RS0123464** (`ECLI:AT:OGH0002:2008:RS0123464`, 8Ob33/08y; 8Ob128/08v; 1Ob118/22t; 2022-07-14): »Eine dem § 261 Abs 3 ZPO entsprechende Bestimmung ist dem drittinstanzlichen Verfahren fremd und kann auch nicht über die „Generalklauseln“ der §§ 513, 463 Abs 1 ZPO in das Revisionsverfahren einbezogen werden.« Einordnung: Eine dem § 261 Abs 3 entsprechende Bestimmung ist dem Revisionsverfahren fremd und kann nicht über die Generalklauseln der §§ 513, 463 Abs 1 einbezogen werden; Revisionsverfahren, nicht modelliert. Vermerk zur Zeichensetzung: Das RIS schreibt das schließende Anführungszeichen hinter ‚Generalklauseln‘ als gerades Zeichen (U+0022), das Modul setzt hier das typografische (U+201C), damit „…“ im Kopf paarig bleibt (`tools/zitate.py`); sonst ist der Wortlaut unverändert.
 * § 463, OGH **RS0134437** (`ECLI:AT:OGH0002:2023:RS0134437`, 2Ob73/23h; 2023-07-25): »Auch eine gekürzte Urteilsausfertigung iSd § 417a ZPO nach mündlicher Verkündung des Urteils stellt ein Urteil mit allen Rechtskraftwirkungen dar. Dies gilt auch dann, wenn die gekürzte Urteilsausfertigung unzulässig war. Daraus folgt, dass auch die Zustellung einer – kraft der rechtzeitigen Berufungsanmeldung – unzulässigen gekürzten Urteilsausfertigung die vierwöchige Berufungsfrist nach § 463 ZPO auslöst.« Einordnung: Auch eine gekürzte Urteilsausfertigung nach § 417a stellt ein Urteil mit allen Rechtskraftwirkungen dar, auch wenn sie unzulässig war, und die Zustellung einer kraft rechtzeitiger Berufung nachgetragenen Ausfertigung wirkt anders; gehört zu § 417a, nicht modelliert.
 * § 463, OGH **RS0135530** (`ECLI:AT:OGH0002:2025:RS0135530`, 4Ob45/25h; 4Ob133/25z; 2025-09-29): »Die Parteien können gemäß § 164 ZPO die Fortsetzung eines unterbrochenen Verfahrens beantragen. Dies gilt auch für das Verfahren in höheren Instanzen (§ 513 ZPO iVm § 463 ZPO).« Einordnung: Die Parteien können die Fortsetzung eines unterbrochenen Verfahrens beantragen, auch in höheren Instanzen (§ 513 in Verbindung mit § 463); modelliert in `vorschriftenDerGerichtshoefeAnwendbar` (Beschreibung).
 * § 465, OGH **RS0035704** (`ECLI:AT:OGH0002:1968:RS0035704`, 1Ob154/68; 5Ob588/81; 8Ob79/03f; 2003-06-26): »Wurde das Vollmachtsverhältnis einvernehmlich gelöst, ist der Rechtsanwalt weder berechtigt noch verpflichtet, weiterhin für seinen ehemaligen Mandanten einzuschreiten. Ein vom Rechtsanwalt hernach dennoch "vorsichtsweise" eingebrachtes Rechtsmittel ist verfahrensrechtlich belanglos.« Einordnung: Wurde das Vollmachtsverhältnis einvernehmlich gelöst, ist ein vom Rechtsanwalt dennoch ‚vorsichtsweise‘ eingebrachtes Rechtsmittel verfahrensrechtlich belanglos; Vollmachtsrecht, nicht modelliert.
@@ -87,12 +87,12 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 461 (66 T
 * § 467, OGH **RS0036385** (`ECLI:AT:OGH0002:1965:RS0036385`, 3Ob54/65; 8Ob313/65; 8Ob72/66; 8Ob132/66; 5Ob226/70; 5Ob147/71; 7Ob207/71; 8Ob145/74; 6Ob678/83; 3Ob167/83; 5Ob587/85; 3Ob74/87; 4Ob574/87; 6Ob547/88; 3Ob1019/88; 8Ob527/89; 3Ob571/90; 3Ob562/91 (3Ob563/91); 3Ob110/91 (3Ob111/91; 3Ob112/91); 7Ob503/92; 7Ob502/92; 5Ob1586/92 (5Ob1587/92); 7Ob623/92; 8Ob1672/92; 8Ob1524/93; 7Ob1549/94; 8Ob528/94; 8Ob527/94; 1Ob589/95; 5Ob427/97y; 10ObS376/98m; 2Ob204/01s; 7Ob198/01w; 1Ob196/04m; 10Ob66/05m; 3Ob304/05k; 3Ob185/06m; 6Ob67/07g; 1Ob94/09v; 3Ob185/09s; 8Ob104/09s; 1Ob211/09z; 9ObA118/09g; 8Ob35/10w; 1Ob167/10f; 3Ob11/11f; 8Ob36/11v; 1Ob78/11v; 1Ob50/11a; 8Ob49/11f; 3Ob137/11k; 1Ob197/11v; 8Ob90/11k; 1Ob28/12t; 2Ob201/15w; 8Nc36/16k; 7Ob50/17d; 1Ob193/17i; 5Ob129/18h; 3Ob26/19y (3Ob36/19v); 3Ob14/20k (3Ob15/20g); 6Ob181/20s; 5Ob51/21t; 10ObS126/23m; 1Ob96/25m; 8Ob97/25k; 3Ob135/26p; 2026-09-29): »Wenn der Rechtsmittelwerber trotz wiederholt gegebener Rechtsbelehrungen die Formvorschrift des § 467 Z 5 ZPO absichtlich verletzt (um Rechtsanwaltskosten zu sparen), dann steht in klarer und eindeutiger Weise fest, dass die Vorschriften der §§ 84, 85 ZPO nur missbraucht werden sollen. Das mangelhafte Rechtsmittel ist ohne Gewährung einer Frist gemäß § 85 Abs 2 ZPO zurückzuweisen.« Einordnung: Verletzt der Rechtsmittelwerber trotz wiederholter Belehrung die Formvorschrift des § 467 Z 5 absichtlich, werden die §§ 84, 85 nur missbraucht und das mangelhafte Rechtsmittel ist ohne Verbesserungsfrist zurückzuweisen; modelliert in `zurueckweisungOhneVerbesserungsfrist` (Wertung).
 * § 467, OGH **RS0041503** (`ECLI:AT:OGH0002:1981:RS0041503`, 5Ob779/80; 5Ob710/82; 1Ob838/82; 3Ob120/89 (3Ob121/89); 10ObS84/90; 10ObS89/91; 10ObS82/92; 10ObS222/98i; 7Ob134/06s; 9Ob71/09w; 1Ob85/11y; 9Ob36/14f; 5Ob134/18v; 10Ob36/21y; 10ObS138/22z; 10ObS100/23p; 10Ob63/24y; 2Ob63/25s; 17Ob16/25i; 7Ob60/26p; 2026-08-18): »Die Nichterledigung eines Teiles des Anspruchs muss im Rechtsmittel gerügt werden, es genügt nicht, dass der Antrag des aus anderen Gründen erhobenen Rechtsmittels allgemein auf vollinhaltliche Anspruchsstattgebung gerichtet ist.« Einordnung: Die Nichterledigung eines Teils des Anspruchs muss im Rechtsmittel gerügt werden, ein allgemein auf vollinhaltliche Stattgebung gerichteter Antrag genügt nicht; modelliert in `unerledigterAnspruchsteilGeruegt`.
 * § 467, OGH **RS0041761** (`ECLI:AT:OGH0002:1976:RS0041761`, 7Ob673/76; 8Ob138/78; 4Ob60/78; 8Ob585/78; 8Ob95/79; 8Ob113/79; 3Ob553/79; 8Ob158/79; 1Ob724/79; 8Ob132/79 (8Ob133/79); 6Ob693/83; 6Ob696/83; 6Ob177/15w; 2Ob41/16t; 16Ok11/25s; 8Ob154/25t; 9Ob52/26a; 5Ob126/26d; 2026-10-22): »Sind die Rechtsmittelgründe unzulässigerweise nicht getrennt ausgeführt, gehen Unklarheiten zu Lasten des Rechtsmittelwerbers.« Einordnung: Sind die Rechtsmittelgründe unzulässigerweise nicht getrennt ausgeführt, gehen Unklarheiten zu Lasten des Rechtsmittelwerbers; modelliert in `gruendeAusreichendAbgegrenzt`.
-* § 467, OGH **RS0041771** (`ECLI:AT:OGH0002:1970:RS0041771`, 5Ob128/70; 6Ob230/70; 5Ob6/71; 5Ob14/71; 1Ob112/71; 2Ob440/70; 2Ob156/71; 2Ob91/72; 7Ob190/72; 7Ob198/72; 1Ob205/72; 2Ob177/72 (2Ob178/72); 8Ob55/73; 1Ob37/74; 1Ob82/74; 7Ob9/75; 4Ob518/75; 8Ob32/76; 2Ob19/77; 4Ob83/77; 1Ob634/77; 2Ob214/77; 5Ob694/77; 2Ob17/78; 8Ob56/78; 2Ob171/78; 6Ob736/78; 7Ob634/79; 7Ob692/79 (7Ob693/79); 4Ob409/79; 7Ob601/81; 6Ob526/82; 2Ob32/82; 2Ob141/83; 2Ob183/03f; 5Ob14/10k; 3Ob71/26a; 2026-06-23): »Das Fehlen der Anfechtungserklärung in der Revision hat dann nicht die Verwerfung des Rechtsmittels zur Folge, wenn sich aus den Anträgen und der Begründung der Revision der Umfang der Anfechtung ergibt.« Einordnung: Das Fehlen der Anfechtungserklärung hat nicht die Verwerfung des Rechtsmittels zur Folge, wenn sich der Umfang der Anfechtung aus Anträgen und Begründung ergibt; modelliert in `berufungsschriftErfuellt`.
+* § 467, OGH **RS0041771** (`ECLI:AT:OGH0002:1970:RS0041771`, 5Ob128/70; 6Ob230/70; 5Ob6/71; 5Ob14/71; 1Ob112/71; 2Ob440/70; 2Ob156/71; 2Ob91/72; 7Ob190/72; 7Ob198/72; 1Ob205/72; 2Ob177/72 (2Ob178/72); 8Ob55/73; 1Ob37/74; 1Ob82/74; 7Ob9/75; 4Ob518/75; 8Ob32/76; 2Ob19/77; 4Ob83/77; 1Ob634/77; 2Ob214/77; 5Ob694/77; 2Ob17/78; 8Ob56/78; 2Ob171/78; 6Ob736/78; 7Ob634/79; 7Ob692/79 (7Ob693/79); 4Ob409/79; 7Ob601/81; 6Ob526/82; 2Ob32/82; 2Ob141/83; 2Ob183/03f; 5Ob14/10k; 3Ob71/26a; 2026-06-23): »Das Fehlen der Anfechtungserklärung in der Revision hat dann nicht die Verwerfung des Rechtsmittels zur Folge, wenn sich aus den Anträgen und der Begründung der Revision der Umfang der Anfechtung ergibt.« Einordnung: Das Fehlen der Anfechtungserklärung hat nicht die Verwerfung des Rechtsmittels zur Folge, wenn sich der Umfang der Anfechtung aus Anträgen und Begründung ergibt; der Rechtssatz spricht nur von der **Revision** und gilt für die Berufung nur als **Analogie** (Spannung ‚Fehlende Anfechtungserklärung: Rechtssatz zur Revision‘); modelliert in `berufungsschriftErfuellt` (Eingabe `analogieZurRevision`).
 * § 467, OGH **RS0041911** (`ECLI:AT:OGH0002:1975:RS0041911`, 1Ob318/75; 7Ob544/76; 4Ob56/76; 7Ob53/76 (7Ob54/76); 4Ob14/77; 8Ob138/78; 4Ob60/78; 8Ob56/79; 8Ob113/79; 1Ob724/79; 5Ob21/82; 6Ob809/82; 5Ob536/89; 6Ob38/10x; 6Ob177/15w; 9ObA99/20d; 16Ok11/25s; 8Ob154/25t; 9Ob52/26a; 2026-07-31): »Sind die Rechtsmittelgründe nicht getrennt ausgeführt schadet dies nicht, soweit sich die Zugehörigkeit der Ausführungen zu dem einen oder anderen Rechtsmittelgrund erkennen lässt.« Einordnung: Nicht getrennt ausgeführte Rechtsmittelgründe schaden nicht, soweit sich die Zugehörigkeit der Ausführungen zu einem Rechtsmittelgrund erkennen lässt; modelliert in `gruendeAusreichendAbgegrenzt`.
 * § 467, OGH **RS0042142** (`ECLI:AT:OGH0002:1976:RS0042142`, 4Ob115/76 (4Ob116/76); 4Ob33/78 (4Ob34/78); 4Ob25/79 (4Ob26/79); 4Ob95/82 (4Ob96/82); 4Ob20/82 (4Ob21/82); 7Ob641/84; 1Ob542/90; 3Ob149/01k; 6Ob238/07d; 5Ob173/10t; 5Ob175/10m; 5Ob174/10i; 2Ob122/11x; 9ObA1/18i; 4Ob9/18d; 10ObS117/20h; 4Ob172/22f; 3Ob71/26a; 2026-06-23): »Der Berufungsantrag zur Abgrenzung des Anfechtungsumfanges bedarf keiner besonderen Formulierung; es genügt, wenn der Zusammenhang der Berufungsschrift verlässlich erkennen lässt, was der Berufungswerber erreichen will. Berufungsgründe und Berufungsantrag stehen in einem logischen Zusammenhang (Fasching ZP IV 170), sodass bei der Beurteilung des Umfanges der Anfechtung auch die Berufungsgründe zu berücksichtigen sind. Ein Vergreifen im Ausdruck bei der Formulierung des Berufungsantrages schadet nicht.« Einordnung: Der Berufungsantrag bedarf keiner besonderen Formulierung, es genügt, wenn der Zusammenhang der Berufungsschrift verlässlich erkennen lässt, was der Berufungswerber erreichen will; modelliert in `berufungsschriftErfuellt` (Wertung der Erkennbarkeit).
 * § 467, OGH **RS0042215** (`ECLI:AT:OGH0002:1938:RS0042215`, 3Ob425/38; 4Ob234/53; 2Ob794/51; 2Ob227/51; 2Ob629/38; 3Ob594/54; 2Ob954/54; 1Ob497/50; 1Ob567/52; 2Ob322/59; 4Ob15/54; 4Ob41/57; 1Ob466/61; 7Ob14/62; 2Ob238/62; 8Ob136/63; 5Ob278/63; 7Ob267/63; 4Ob518/65 (4Ob519/65); 8Ob73/66 (8Ob74/66); 2Ob46/68; 6Ob39/69; 5Ob158/69 (5Ob159/69); 1Ob114/70; 5Ob201/70; 2Ob399/70; 1Ob140/71; 1Ob255/71; 1Ob140/72; 2Ob222/73; 3Ob192/74; 2Ob79/76; 1Ob272/77 (2Ob273/77); 4Ob33/78 (4Ob34/78); 8Ob85/81; 7Ob641/84; 9Ob272/98k; 3Ob40/01f; 3Ob223/04x; 7Ob297/04h; 7Ob272/07m; 2Ob122/11x; 3Ob71/26a; 2026-06-23): »Beruht der in der Berufungsschrift enthaltene Berufungsantrag auf einem offenbaren Fehler und erhellt der richtige Antrag aus den geltend gemachten Berufungsgründen, darf die Berufung nicht zurückgewiesen werden.« Einordnung: Beruht der Berufungsantrag auf einem offenbaren Fehler und erhellt der richtige Antrag aus den Berufungsgründen, darf die Berufung nicht zurückgewiesen werden; modelliert in `berufungsschriftErfuellt`.
 * § 467, OGH **RS0043603** (`ECLI:AT:OGH0002:1987:RS0043603`, 10ObS102/87; 10ObS266/88; 7Ob32/00g; 10ObS120/00w; 9ObA339/00v; 10ObS20/01s; 10ObS67/01b; 7Ob233/01t; 10ObS173/02t; 10ObS235/02k; 8ObA211/02s; 1Ob99/03w; 3Ob142/03h; 8ObA76/04s; 10Ob30/04s; 1Ob221/04p; 6Ob274/04v; 4Ob53/07h; 8Ob22/08f; 9Ob15/08h; 8ObA80/07h; 2Ob96/08v; 7Ob234/08z; 8Ob77/09w; 7Ob230/08m; 10ObS150/09w; 3Ob240/09d; 16Ok1/10; 5Ob195/09a; 7Ob121/10k; 5Ob12/11t; 7Ob41/11x; 5Ob166/10p; 5Ob91/11k; 4Ob78/11s; 3Ob116/11x; 3Ob198/11f; 1Ob70/12v; 9ObA56/11t; 7Ob170/11t; 7Ob126/11x; 2Ob84/12k; 5Ob121/12y; 5Ob199/12v; 3Ob15/13x; 9Ob33/13p; 4Ob164/12i; 1Ob89/13i; 7Ob114/13k; 9ObA18/13g; 1Ob114/13s; 8ObA67/13f; 5Ob237/13h; 1Ob35/14z; 4Ob126/14d; 7Ob160/14a; 9ObA125/14v; 1Ob216/14t; 7Ob206/14s; 5Ob80/14x; 9ObA152/14i; 8ObA71/14w; 9ObA11/15f; 1Ob10/15z; 10ObS47/15g; 3Ob67/15x; 9ObA80/15b; 4Ob114/15s; 4Ob107/15m; 7Ob170/15y; 9Ob66/15v; 8ObA42/15g; 9ObA76/15i; 1Ob224/15w; 9ObA160/15t; 9ObA54/16f; 8ObA12/16x; 9ObA148/16d; 9ObA17/17s; 7Ob7/17f; 9ObA56/17a; 7Ob25/17b; 7Ob37/17t; 2Ob226/16y; 1Ob208/17w; 3Ob221/17x; 6Ob84/18y; 9ObA39/18b; 8ObA13/18x; 1Ob102/18h; 10ObS102/18z; 1Ob11/19b; 8Ob24/18i; 1Ob51/19k; 5Ob224/18d; 1Ob69/19g; 3Ob184/19h; 1Ob87/20f; 3Ob24/20f; 4Ob137/20f; 1Ob137/20h; 3Ob201/20k; 10ObS25/21f; 1Ob100/21v; 4Ob106/21y; 1Ob122/21d; 1Ob162/21m; 4Ob172/21d; 7Ob148/21x; 9Ob2/22t; 9Ob11/22s; 10ObS118/22h; 10ObS8/23h; 6Ob85/22a; 7Ob3/23a; 9ObA82/22g; 1Ob48/23z; 10ObS47/23v; 1Ob64/23b; 3Ob55/23v; 9ObA4/23p; 10ObS61/23b; 1Ob94/23i; 10ObS99/23s; 6Ob171/23z; 1Ob116/23z; 1Ob170/23s; 2Ob182/23p; 10ObS124/23t; 2Ob222/23w; 4Ob192/23y; 9ObA74/23g; 7Ob211/23i; 4Ob222/22h; 10ObS12/24y; 10Ob4/24x; 4Ob127/23i; 10Ob23/23i; 10ObS16/24m; 10ObS14/24t; 10ObS28/24a; 10Ob17/24h; 8Ob13/24f; 6Ob91/24m; 10ObS57/24s; 4Ob129/24k; 10obs83/24i; 7Ob147/24d; 3Ob136/24g; 1Ob111/24s; 5Ob117/24b; 2Ob173/24s; 6Ob216/24v; 17Ob18/24g; 2Ob184/24h; 5Ob15/24b; 10Ob59/24k; 4Ob17/25s; 9Ob105/24t; 10ObS1/25g; 8ObA61/24i; 1Ob149/24d; 9ObA98/24p; 5Ob223/24s; 1Ob194/24x; 6Ob206/25z; 1Ob196/25t; 1Ob118/25x; 9ObA86/25z; 9ObA21/26t; 3Ob67/26p; 1Ob45/26p; 7Ob176/24v; 7Ob1/26m; 2026-06-24): »Die Rechtsrüge ist nicht dem Gesetz gemäß ausgeführt, wenn nicht dargelegt wird, aus welchen Gründen - ausgehend vom von den Vorinstanzen festgestellten Sachverhalt - die rechtliche Beurteilung der Sache durch das Berufungsgericht unrichtig erscheint (§ 2 Abs 1 ASGG).« Einordnung: Die Rechtsrüge ist nicht dem Gesetz gemäß ausgeführt, wenn nicht dargelegt wird, aus welchen Gründen die rechtliche Beurteilung ausgehend vom festgestellten Sachverhalt unrichtig erscheint; modelliert in `rechtsruegeGesetzmaessigAusgefuehrt`.
-* § 467, OGH **RS0109220** (`ECLI:AT:OGH0002:1997:RS0109220`, 2Ob180/97b; 6Ob256/03w; 10Ob55/11b; 8Ob57/21x; 4Ob26/22k; 3Ob71/26a; 2026-06-23): »Ist aus der Anfechtungserklärung und den Ausführungen der Revision zweifelsfrei zu entnehmen, wie weit das Berufungsurteil angefochten wurde, schadet auch ein verfehlter Rechtsmittelantrag nicht.« Einordnung: Ist aus der Anfechtungserklärung und den Ausführungen zweifelsfrei zu entnehmen, wie weit das Urteil angefochten wurde, schadet auch ein verfehlter Rechtsmittelantrag nicht; modelliert in `berufungsschriftErfuellt`.
+* § 467, OGH **RS0109220** (`ECLI:AT:OGH0002:1997:RS0109220`, 2Ob180/97b; 6Ob256/03w; 10Ob55/11b; 8Ob57/21x; 4Ob26/22k; 3Ob71/26a; 2026-06-23): »Ist aus der Anfechtungserklärung und den Ausführungen der Revision zweifelsfrei zu entnehmen, wie weit das Berufungsurteil angefochten wurde, schadet auch ein verfehlter Rechtsmittelantrag nicht.« Einordnung: Ist aus der Anfechtungserklärung und den Ausführungen zweifelsfrei zu entnehmen, wie weit das Urteil angefochten wurde, schadet auch ein verfehlter Rechtsmittelantrag nicht; der Rechtssatz spricht von der **Revision** (Analogie für die Berufung) und von einem **verfehlten**, nicht von einem **fehlenden** Antrag; modelliert in `berufungsschriftErfuellt`.
 
 Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zu §§ 466 und 467 (Rückersatzpflicht des Unterhaltsschuldners nach § 22 UVG: RS0119441; Hypothekarklage und Mahnverfahren: RSP0000021; Individualisierung mehrerer Schadenersatzansprüche in der Klage: RS0031014).
 
@@ -116,32 +116,41 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zu §§ 4
 
 **Modell:** Die beiden Rechtssätze des OGH liegen nebeneinander: Nach RS0041880 entscheidet allein die vom Gesetz vorgeschriebene Form (`berufungStatthaftNachVorgeschriebenerForm`, Satz `gewaehlte_form_aendert_nichts`), nach RS0041859 gilt ein dem Inhalt der Entscheidung entsprechendes Rechtsmittel trotz verfehlter Form als zulässig (`rechtsmittelNachInhaltZulaessig`). Das Modell führt beide als eigene Definition und löst den Widerspruch nicht auf; der Wortlaut von § 461 Abs 1 nennt nur das Urteil erster Instanz (`statthaft461_beispiele`).
 
+### Fehlende Anfechtungserklärung: Rechtssatz zur Revision
+**Art:** Analogie
+
+**Wortlaut:** § 467 Z 3 ZPO (`NOR40124569`): „die bestimmte Erklärung, inwieweit das Urtheil angefochten wird, die ebenso bestimmte kurze Bezeichnung der Gründe der Anfechtung (Berufungsgründe), und die Erklärung, ob die Aufhebung oder eine Abänderung des Urtheiles, und welche beantragt werde (Berufungsantrag);“
+
+**Rechtsprechung:** OGH RS0041771: »Das Fehlen der Anfechtungserklärung in der Revision hat dann nicht die Verwerfung des Rechtsmittels zur Folge, wenn sich aus den Anträgen und der Begründung der Revision der Umfang der Anfechtung ergibt.« OGH RS0109220: »Ist aus der Anfechtungserklärung und den Ausführungen der Revision zweifelsfrei zu entnehmen, wie weit das Berufungsurteil angefochten wurde, schadet auch ein verfehlter Rechtsmittelantrag nicht.« Zur Berufung selbst: OGH RS0042142 (‚Vergreifen im Ausdruck‘ beim Berufungsantrag schadet nicht) und RS0042215 (offenbarer Fehler im Berufungsantrag, der richtige Antrag erhellt aus den Berufungsgründen).
+
+**Modell:** Die beiden Rechtssätze zur Revision sind für die Berufung nur eine **Analogie** (andere Verfahrensart: Revision statt Berufung); den Wortlaut des Rechtssatzes überdehnen sie nicht, solange das Modell sie so nennt. `berufungsschriftErfuellt` führt sie als Wertung der Eingabe `analogieZurRevision` ohne Standardwert: Trägt die Analogie nicht, bleibt eine fehlende Anfechtungserklärung ein Mangel (`anfechtungserklaerung_fehlt_nur_analogie`). Ein **verfehlter** Antrag (RS0042142, RS0042215 zur Berufung, RS0109220 zur Revision) schadet nicht, wenn der Umfang erkennbar ist; ein **fehlender** Antrag ist von den Rechtssätzen nicht gedeckt: Das Ergebnis bleibt `offen` (`antrag_verfehlt_oder_fehlend`, Eingabe `berufungsantragGestellt`).
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Erhebung zu Protokoll (§ 465):** Der Text nennt die „Überreichung eines vorbereitenden Schriftsatzes“ beim Prozessgericht erster Instanz; OGH RS0035574 sagt, dass die Erklärung der Berufung zu gerichtlichem Protokoll auch durch einen Machthaber erfolgen kann, und setzt damit die Möglichkeit voraus, ohne sie ausdrücklich auszusprechen. Das Modell schließt die Form zu Protokoll nicht aus (`berufungErhoben`: `nichtGeregelt`).
 * **Beginn der Anmeldefrist (§ 461 Abs 2):** Maßgeblich ist die Zustellung der Protokollsabschrift; ob eine Zustellung an Parteien in Verschiedenen Zeitpunkten den Beginn für jede Partei gesondert bestimmt, sagt der Text nicht, das Modell rechnet je Partei (`anmeldefristEnde`).
 * **„Sofort nach der Verkündung“ (§ 461 Abs 2):** Der Text sagt nicht, wie lange „sofort“ dauert; das Modell kennt die Anmeldung nur als Eingabe (`Anmeldung461.sofortMuendlich`).
 * **Zahl der Berufungsgründe (§ 467 Z 3):** Der Text verlangt die „ebenso bestimmte kurze Bezeichnung der Gründe“; ob die Gründe getrennt auszuführen sind, folgt erst aus der Rechtsprechung (RS0041911, RS0041761); die Frage wird als Wertung geführt (`gruendeAusreichendAbgegrenzt`).
-* **Berufungsantrag (§ 467 Z 3):** Ein verfehlter oder fehlender Antrag schadet nach der Rechtsprechung nicht, wenn der Umfang der Anfechtung erkennbar ist (RS0109220, RS0042215); das Modell lässt für Umfang und Antrag genügen, dass einer der beiden erfüllt ist (`berufungsschriftErfuellt`).
+* **Berufungsantrag (§ 467 Z 3):** Ein **verfehlter** Antrag schadet nach der Rechtsprechung nicht, wenn der Umfang der Anfechtung erkennbar ist (RS0042142 und RS0042215 zur Berufung, RS0109220 zur Revision, dort Analogie); für einen **fehlenden** Antrag gibt es keinen Rechtssatz, das Modell lässt ihn `offen` (Eingabe `berufungsantragGestellt`, Satz `antrag_verfehlt_oder_fehlend`). Z 3 letzter Teil verlangt die Erklärung, ob Aufhebung oder Abänderung beantragt wird; ob eine fehlende Anfechtungserklärung bei vorhandenem Antrag schadet, hängt an der Analogie zur Revision (RS0041771, Eingabe `analogieZurRevision`, Satz `anfechtungserklaerung_fehlt_nur_analogie`).
 
 ## Befunde
 
 Das Modul `Berufung461` bildet § 461 bis § 467 (ohne § 464) in 35 Definitionen und Typen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
-* **Statthaftigkeit und Beschwer (`statthaft461_beispiele`, `gewaehlte_form_aendert_nichts`, `rechtsweg_in_urteilsform`, `benennung_unschaedlich`, `beschwer_beispiele`):** Die Berufung findet gegen Urteile erster Instanz statt; die gewählte Form und die Benennung ändern nichts; die Beschwer muss bei der Einlegung gegeben sein und bis zur Entscheidung fortbestehen.
+* **Statthaftigkeit und Beschwer (`statthaft461_beispiele`, `gewaehlte_form_aendert_nichts`, `rechtsweg_in_urteilsform`, `unrichtige_benennung_beispiele`, `beschwer_beispiele`):** Die Berufung findet gegen Urteile erster Instanz statt; die gewählte Form und die Benennung ändern nichts; die Beschwer muss bei der Einlegung gegeben sein und bis zur Entscheidung fortbestehen.
 * **Anmeldung (`anmeldefrist_beispiel`, `anmeldung461_beispiele`):** Bei Zustellung der Protokollsabschrift am 11. 12. 2026 endet die Anmeldefrist von vierzehn Tagen am 28. 12. 2026 (der 25. 12. ist ein Feiertag), bei Zustellung am 10. 12. am 24. 12.; die Anmeldung am 28. 12. ist rechtzeitig, am 29. 12. nicht mehr; ein Antrag nach § 464 Abs 3 gilt als Anmeldung.
 * **Umfang der Überprüfung (`erklaerung_aendert_umfang_nicht`, `ueberpruefung462_beispiele`, `ueberpruefbar_monoton`):** Der Berufungsantrag bestimmt den Umfang, nicht die vorausgeschickte Erklärung; außerhalb der Anträge ist die Entscheidung nur bei untrennbarem Sachzusammenhang überprüfbar; Überschreitung der Anträge begründet Nichtigkeit; vorausgegangene Beschlüsse unterliegen der Beurteilung, wenn keiner der drei Ausschlüsse vorliegt.
 * **Verfahren (`verfahren463_beispiele`):** Die Vorschriften der Gerichtshöfe gelten, soweit keine Abweichung besteht; im Berufungsverfahren ist anwaltliche Vertretung erforderlich, ein Vollmachtswiderruf ohne neuen Rechtsanwalt ist unwirksam.
 * **Erhebung und Einmaligkeit (`erhebung465_beispiele`):** Die Berufung wird durch einen vorbereitenden Schriftsatz beim Prozessgericht erster Instanz erhoben; weitere Schriften zur selben Entscheidung sind ausgeschlossen, ausgenommen zwei Entscheidungen in einer Ausfertigung und die Ergänzung nach einer Berichtigung.
 * **Hemmung (`hemmung466_beispiele`):** Die Rechtskraft wird nur im angefochtenen Teil und nur bei rechtzeitiger, zulässiger Berufung ohne Rechtsmittelverzicht gehemmt.
-* **Berufungsschrift (`berufungsschrift467_beispiele`, `fehlen_schlaegt_offen`, `berufungsschrift_monoton`, `berufungsgruende467_beispiele`):** Fehlt ein Erfordernis feststehend, ist die Berufungsschrift mangelhaft, offene Wertungen bleiben offen und ein feststehendes Fehlen schlägt eine offene Wertung; ein verfehlter Antrag schadet nicht, wenn der Umfang der Anfechtung aus der Erklärung erkennbar ist, und umgekehrt.
+* **Berufungsschrift (`berufungsschrift467_beispiele`, `antrag_verfehlt_oder_fehlend`, `anfechtungserklaerung_fehlt_nur_analogie`, `fehlen_schlaegt_offen`, `berufungsschrift_monoton`, `berufungsschrift_monoton_analogie`, `berufungsgruende467_beispiele`):** Fehlt ein Erfordernis feststehend, ist die Berufungsschrift mangelhaft, offene Wertungen bleiben offen und ein feststehendes Fehlen schlägt eine offene Wertung; ein verfehlter Antrag schadet nicht, wenn der Umfang der Anfechtung aus der Erklärung erkennbar ist; ein fehlender Antrag bleibt offen; die fehlende Erklärung bei vorhandenem Antrag hängt an der Analogie zur Revision.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
 * Die Anmeldefrist ist eine Handlungsfrist nach § 126 Abs 2 und rechnet ab dem Tag nach der Zustellung der Protokollsabschrift.
 * Die Erfordernisse der Berufungsschrift (Z 1 bis 4) sind Wertungen der Eingabe (Auslegung im Einzelfall); ein feststehendes Fehlen schlägt eine offene Wertung.
-* Anfechtungserklärung und Berufungsantrag ersetzen einander, wenn sich der Umfang der Anfechtung aus einem von beiden erkennen lässt (RS0109220, RS0042215, RS0041771); fehlen beide feststehend, fehlt die Anfechtung.
+* Ein verfehlter (aber gestellter) Berufungsantrag schadet nicht, wenn die Anfechtungserklärung den Umfang erkennen lässt (RS0042142, RS0042215, RS0109220); die umgekehrte Richtung (Antrag ersetzt die fehlende Erklärung, RS0041771) beruht auf der Analogie zur Revision und ist eine Wertung der Eingabe (`analogieZurRevision`); ein fehlender Antrag bleibt `offen`; fehlen Erklärung und Antrag feststehend, fehlt die Anfechtung.
 * Ob ein untrennbarer Sachzusammenhang vorliegt, ist eine Wertung der Eingabe.
 
 ## Nicht modelliert
@@ -150,24 +159,26 @@ Nicht abgebildet sind die Auslegung von Prozesserklärungen (RS0017881), der Zei
 
 ## Mutationstest
 
-Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 91 Mutanten, 85 gültig, 83 getötet, 2 überlebt, 6 ungültig (Fehler in einer Definition; zählen nicht).
-* **Sätze ohne brechenden Mutanten (5 von 17):** `gewaehlte_form_aendert_nichts`, `benennung_unschaedlich`, `erklaerung_aendert_umfang_nicht`, `ueberpruefbar_monoton`, `berufungsschrift_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (gezielte Handmutanten, siehe unten).
+Vollständiger Lauf mit `tools/mutiere.py` nach dem Review (18. Dezember 2026, `-j 2`, über das ganze Modul; die Zahlen sind die Ausgabe dieses Laufs): 99 Mutanten, 92 gültig, 91 getötet, 1 überlebt, 7 ungültig (Fehler in einer Definition; zählen nicht). Der frühere Lauf vor dem Review (91 Mutanten) ist durch die Änderungen an `berufungsschriftErfuellt` und `behandlungTrotzUnrichtigerBenennung` überholt; seine Zahlen gelten nicht mehr.
+* **Sätze ohne brechenden Mutanten (5 von 22):** `gewaehlte_form_aendert_nichts`, `erklaerung_aendert_umfang_nicht`, `ueberpruefbar_monoton`, `ausgangDerBerufungsschrift_monoton`, `berufungsschrift_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (gezielte Handmutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (3):** `behandlungTrotzUnrichtigerBenennung`, `umfangDerUeberpruefung`, `weitereRechtsmittelschriftZulaessig`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
-* **Überlebende (2), alle gleichwertig:** Vertauschung von Zustellungstag und Tagesanzahl in `anmeldefristEnde` (Summe, die Addition ist kommutativ) und Vertauschung der beiden Operanden von `Wertung.und` in `berufungsschriftErfuellt` (die Verknüpfung ist kommutativ).
-* **Gezielte Handmutanten (19, alle gültig und getötet):**
+* **Definitionen ohne gültigen Mutanten (2):** `umfangDerUeberpruefung`, `weitereRechtsmittelschriftZulaessig`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
+* **Überlebende (1), gleichwertig:** Vertauschung von Zustellungstag und Tagesanzahl in `anmeldefristEnde` (beide gehen nur als Summe in `tagesfristEnde` ein, die Addition ist kommutativ). Die frühere Vertauschung der Operanden von `Wertung.und` in `berufungsschriftErfuellt` entfällt: Die Definition ist nach dem Review in `umfangUndAntragErfuellt`, `ausgangDerBerufungsschrift` und `berufungsschriftErfuellt` zerlegt.
+* **Gezielte Handmutanten (25, alle gültig und getötet):**
   * `ueberpruefbar`: offen als ausgeschlossen; offen als besteht; ja ausgeschlossen: bricht `ueberpruefbar_monoton`, `ueberpruefung462_beispiele`.
   * `weitereRechtsmittelschriftZulaessig`: weitere Schrift besteht; zwei Entscheidungen ausgeschlossen; Berichtigung nicht geregelt; anderer ausgeschlossen: bricht `erhebung465_beispiele`.
   * `umfangDerUeberpruefung`: Erklärung entscheidet: bricht `anmeldung461_beispiele`, `erklaerung_aendert_umfang_nicht`, `ueberpruefung462_beispiele`.
-  * `behandlungTrotzUnrichtigerBenennung`: nur bei richtiger Benennung; nur bei unrichtiger Benennung: bricht `benennung_unschaedlich`, `rechtsweg_in_urteilsform`.
+  * `behandlungTrotzUnrichtigerBenennung`: Benennung unrichtig als `nichtGeregelt`; ohne Fallunterscheidung stets `besteht`: bricht `unrichtige_benennung_beispiele`.
   * `berufungStatthaftNachVorgeschriebenerForm`: gewählte Form entscheidet: bricht `gewaehlte_form_aendert_nichts`, `rechtsweg_in_urteilsform`, `statthaft461_beispiele`.
-  * `berufungsschriftErfuellt`: offen als ausgeschlossen; offen als besteht; Antrag und Umfang beide nötig; nur der Umfang zählt; nur der Antrag zählt: bricht `berufungsschrift467_beispiele`, `berufungsschrift_monoton`.
-  * `vollstaendigeBerufungsschrift`: Antrag fehlt: bricht `berufungsschrift467_beispiele`.
+  * `ausgangDerBerufungsschrift`: offen als `besteht`; Unterschrift verkehrt: bricht `ausgangDerBerufungsschrift_monoton`, `berufungsschrift467_beispiele`, `antrag_verfehlt_oder_fehlend`.
+  * `umfangUndAntragErfuellt`: fehlender Antrag als `nein`; fehlender Antrag liest nur den Umfang; Analogie nicht gelesen; Umfang und Antrag verknüpft statt alternativ; Analogie negiert: bricht `antrag_verfehlt_oder_fehlend`, `anfechtungserklaerung_fehlt_nur_analogie`, `umfangUndAntrag_monoton`.
+  * `berufungsschriftErfuellt`: Berufungsgericht negiert; Wertung zur Analogie negiert: bricht `berufungsschrift_monoton`, `berufungsschrift_monoton_analogie`, `berufungsschrift467_beispiele`.
+  * `vollstaendigeBerufungsschrift`: Antrag nicht erfüllt; Antrag nicht gestellt; Umfang fehlt: bricht `berufungsschrift467_beispiele`, `antrag_verfehlt_oder_fehlend`, `anfechtungserklaerung_fehlt_nur_analogie`.
   * `anmeldefristEnde`: 15 Tage; 13 Tage: bricht `anmeldefrist_beispiel`, `anmeldung461_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 461 bis 463, 465 bis 467 ZPO, OGH RS0036258, RS0040285, RS0041746, RS0041770, RS0041859, RS0041880, RS0041347, RS0041333, RS0041569, RS0035749, RS0036570, RS0043461, RS0041666, RS0043274, RS0041841, RS0117289, RS0036385, RS0041503, RS0109220, RS0043603 | `statthaft461_beispiele`, `gewaehlte_form_aendert_nichts`, `rechtsweg_in_urteilsform`, `benennung_unschaedlich`, `beschwer_beispiele`, `anmeldefrist_beispiel`, `anmeldung461_beispiele`, `erklaerung_aendert_umfang_nicht`, `ueberpruefung462_beispiele`, `ueberpruefbar_monoton`, `verfahren463_beispiele`, `erhebung465_beispiele`, `hemmung466_beispiele`, `berufungsschrift467_beispiele`, `fehlen_schlaegt_offen`, `berufungsschrift_monoton`, `berufungsgruende467_beispiele`
+-- Modultabelle: §§ 461 bis 463, 465 bis 467 ZPO, OGH RS0036258, RS0040285, RS0041746, RS0041770, RS0041859, RS0041880, RS0041347, RS0041333, RS0041569, RS0035749, RS0036570, RS0043461, RS0041666, RS0043274, RS0041841, RS0117289, RS0036385, RS0041503, RS0109220, RS0043603 | `statthaft461_beispiele`, `gewaehlte_form_aendert_nichts`, `rechtsweg_in_urteilsform`, `unrichtige_benennung_beispiele`, `beschwer_beispiele`, `anmeldefrist_beispiel`, `anmeldung461_beispiele`, `erklaerung_aendert_umfang_nicht`, `ueberpruefung462_beispiele`, `ueberpruefbar_monoton`, `verfahren463_beispiele`, `erhebung465_beispiele`, `hemmung466_beispiele`, `berufungsschrift467_beispiele`, `fehlen_schlaegt_offen`, `berufungsschrift_monoton`, `berufungsgruende467_beispiele`
 
 namespace AustrianLawLean.ZPO.Berufung461
 
@@ -205,10 +216,12 @@ def berufungStatthaftNachVorgeschriebenerForm (vorgeschriebeneForm : Entscheidun
 def rechtsmittelNachInhaltZulaessig (gerichtVergreiftSichInForm rechtsmittelEntsprichtDemInhalt : Bool) : Ausgang :=
   if gerichtVergreiftSichInForm && rechtsmittelEntsprichtDemInhalt then .besteht else .nichtGeregelt
 
-/-- Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise (OGH RS0036258: `besteht`, gleich ob die Benennung richtig ist; Satz
-    `benennung_unschaedlich`).
+/-- Die unrichtige Benennung eines Rechtsmittels hindert nicht dessen Behandlung in einer dem Gesetz entsprechenden Weise (OGH RS0036258): Ist das Rechtsmittel unrichtig benannt, `besteht` die Behandlung
+    in der gesetzmäßigen Weise; bei richtiger Benennung sagt der Rechtssatz nichts (`nichtGeregelt`). Der Satz `unrichtige_benennung_beispiele` zeigt beides; die Definition ist die Aussage des Rechtssatzes über die unrichtige
+    Benennung, nicht mehr.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 461. -/
-def behandlungTrotzUnrichtigerBenennung (_benennungRichtig : Bool) : Ausgang := .besteht
+def behandlungTrotzUnrichtigerBenennung (benennungUnrichtig : Bool) : Ausgang :=
+  if benennungUnrichtig then .besteht else .nichtGeregelt
 
 /-- Eine Beschwer liegt vor, wenn die gefällte Entscheidung von der beantragten zu Ungunsten des Rechtsmittelwerbers abweicht oder dieser in seinem Rechtsschutzbegehren beeinträchtigt wird (OGH RS0043917,
     RS0041746, RS0118925: `besteht`); sonst regelt der Rechtssatz nichts.
@@ -412,34 +425,57 @@ structure Berufungsschrift467 where
   anfechtungsumfang : Wertung
   /-- Z 3: Die ebenso bestimmte kurze Bezeichnung der Gründe der Anfechtung (Berufungsgründe). -/
   berufungsgruende : Wertung
-  /-- Z 3: Die Erklärung, ob die Aufhebung oder eine Abänderung des Urteils und welche beantragt wird (Berufungsantrag). -/
+  /-- Z 3: Die Erklärung, ob die Aufhebung oder eine Abänderung des Urteils und welche beantragt wird (Berufungsantrag): Ist ein Antrag gestellt (`berufungsantragGestellt`), sagt die Wertung, ob er den Erfordernissen
+      entspricht (`ja`), verfehlt ist (`nein`, ein verfehlter oder falsch formulierter Antrag) oder offen ist. -/
   berufungsantrag : Wertung
+  /-- Z 3: Ist überhaupt ein Berufungsantrag gestellt (Tatfrage)? Fehlt er ganz, ist er nicht ‚verfehlt‘: Dafür gibt es keinen Rechtssatz, das Ergebnis bleibt offen (Satz `antrag_verfehlt_oder_fehlend`). -/
+  berufungsantragGestellt : Bool
   /-- Z 4: Das tatsächliche Vorbringen und die Beweismittel, durch die die Wahrheit der Berufungsgründe erwiesen werden kann. -/
   tatsachenvorbringenUndBeweismittel : Wertung
   /-- Z 5: Die Unterschrift eines Rechtsanwalts. -/
   unterschriftEinesRechtsanwalts : Bool
 
 /-- Die Berufungsschrift, bei der alle Erfordernisse erfüllt sind. -/
-def vollstaendigeBerufungsschrift : Berufungsschrift467 := ⟨.ja, .ja, .ja, .ja, .ja, .ja, true⟩
+def vollstaendigeBerufungsschrift : Berufungsschrift467 := ⟨.ja, .ja, .ja, .ja, .ja, true, .ja, true⟩
 
-/-- **§ 467 Satz 1, Z 1 bis 5:** Die Berufungsschrift muss nebst den allgemeinen Erfordernissen enthalten: das Berufungsgericht (Z 1), das angefochtene Urteil (Z 2), die bestimmte Erklärung des Anfechtungsumfangs, die
-    Berufungsgründe und den Berufungsantrag (Z 3), das tatsächliche Vorbringen und die Beweismittel (Z 4) und die Unterschrift eines Rechtsanwalts (Z 5): `besteht`, wenn alle erfüllt sind; fehlt eines feststehend:
-    `ausgeschlossen` (Formgebrechen; §§ 84, 85); sonst `offen`. Ein verfehlter oder fehlender Berufungsantrag schadet nicht, wenn aus der Anfechtungserklärung und den Ausführungen zweifelsfrei der Umfang der
-    Anfechtung hervorgeht, und das Fehlen der Anfechtungserklärung schadet nicht, wenn sich der Umfang aus den Anträgen und der Begründung ergibt (OGH RS0109220, RS0042215, RS0042142, RS0041771): Das Modell
-    lässt deshalb für den Umfang und den Antrag genügen, dass einer der beiden erfüllt ist (Z 3 erster und letzter Teil); fehlen beide feststehend, fehlt die Anfechtung.
+/-- **§ 467 Z 3 (Umfang und Antrag):** Die Wertung, ob die Erklärung des Anfechtungsumfangs und der Berufungsantrag zusammen genügen. Ist ein Antrag gestellt: Die Erklärung des Umfangs genügt (auch bei verfehltem
+    Antrag), oder der Antrag genügt, wenn die Analogie zur Revision trägt (`analogieZurRevision`). Fehlt der Antrag ganz, ist die Wertung `offen`, außer der Umfang fehlt feststehend (`nein`).
+    Einzelheiten: `berufungsschriftErfuellt`.
+    * @key p467/z3 -/
+def umfangUndAntragErfuellt (analogieZurRevision : Wertung) (b : Berufungsschrift467) : Wertung :=
+  if b.berufungsantragGestellt then Wertung.oder b.anfechtungsumfang (Wertung.und analogieZurRevision b.berufungsantrag)
+  else Wertung.und .offen b.anfechtungsumfang
+
+/-- Der Ausgang aus der Wertung der Erfordernisse: Fehlt die Unterschrift eines Rechtsanwalts (Z 5, eine Tatsache), ist die Berufungsschrift mangelhaft (`ausgeschlossen`); sonst bestimmt die Wertung `w` aller
+    Wertungs-Erfordernisse den Ausgang (`ja` ⇒ `besteht`, `nein` ⇒ `ausgeschlossen`, `offen` ⇒ `offen`).
+    * @key p467/z5 -/
+def ausgangDerBerufungsschrift (unterschriftEinesRechtsanwalts : Bool) (w : Wertung) : Ausgang :=
+  if !unterschriftEinesRechtsanwalts then .ausgeschlossen
+  else match w with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen
+
+/-- **§ 467 Satz 1, Z 1 bis 5:** Die Berufungsschrift muss nebst den allgemeinen Erfordernissen enthalten: das Berufungsgericht (Z 1), das angefochtene Urteil (Z 2), die bestimmte Erklärung des Anfechtungsumfangs,
+    die Berufungsgründe und den Berufungsantrag (Z 3), das tatsächliche Vorbringen und die Beweismittel (Z 4) und die Unterschrift eines Rechtsanwalts (Z 5): `besteht`, wenn alle erfüllt sind; fehlt eines feststehend:
+    `ausgeschlossen` (Formgebrechen; §§ 84, 85); sonst `offen`. Zu Z 3 (Umfang und Antrag) gilt:
+    * **Verfehlter Antrag** (ein Antrag ist gestellt, aber verfehlt oder falsch formuliert): schadet nicht, wenn sich der Umfang der Anfechtung erkennen lässt (OGH RS0042142 und RS0042215 zur Berufung, ebenso RS0109220,
+      der von der Revision spricht: Analogie).
+    * **Fehlende Anfechtungserklärung** bei erkennbarem Antrag: schadet nach RS0041771 nicht, wenn sich der Umfang aus Anträgen und Begründung ergibt; der Rechtssatz spricht aber nur von der **Revision** und ist hier
+      eine **Analogie** (Spannung ‚Fehlende Anfechtungserklärung: Rechtssatz zur Revision‘). Ob sie trägt, ist eine Wertung der Eingabe `analogieZurRevision` ohne Standardwert (`ja`: die Analogie trägt, `nein`: die
+      fehlende Erklärung bleibt ein Mangel, `offen`: bleibt offen); Satz `anfechtungserklaerung_fehlt_nur_analogie` zeigt den Unterschied.
+    * **Fehlender Antrag** (`berufungsantragGestellt = false`): Z 3 letzter Teil verlangt die Erklärung, ob Aufhebung oder Abänderung beantragt wird; die Rechtssätze sagen nur etwas über einen **verfehlten**, nicht über
+      einen **fehlenden** Antrag. Das Ergebnis ist deshalb `offen` (wenn nichts anderes feststehend fehlt); der Satz `antrag_verfehlt_oder_fehlend` zeigt den Unterschied.
     * @key p467/t1/satz1
     * @key p467/z1
     * @key p467/z2
     * @key p467/z3
     * @key p467/z4
     * @key p467/z5 -/
-def berufungsschriftErfuellt (b : Berufungsschrift467) : Ausgang :=
-  if !b.unterschriftEinesRechtsanwalts then .ausgeschlossen
-  else match Wertung.und b.berufungsgericht (Wertung.und b.angefochtenesUrteil
-      (Wertung.und (Wertung.oder b.anfechtungsumfang b.berufungsantrag) (Wertung.und b.berufungsgruende b.tatsachenvorbringenUndBeweismittel))) with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+def berufungsschriftErfuellt (analogieZurRevision : Wertung) (b : Berufungsschrift467) : Ausgang :=
+  ausgangDerBerufungsschrift b.unterschriftEinesRechtsanwalts
+    (Wertung.und b.berufungsgericht (Wertung.und b.angefochtenesUrteil
+      (Wertung.und (umfangUndAntragErfuellt analogieZurRevision b) (Wertung.und b.berufungsgruende b.tatsachenvorbringenUndBeweismittel))))
 
 /-- Wenn der Rechtsmittelwerber trotz wiederholt gegebener Rechtsbelehrungen die Formvorschrift des § 467 Z 5 absichtlich verletzt, um Rechtsanwaltskosten zu sparen, stehen §§ 84, 85 nur missbraucht;
     das mangelhafte Rechtsmittel ist ohne Gewährung einer Frist nach § 85 Abs 2 zurückzuweisen (OGH RS0036385). Ob der Missbrauch feststeht, ist eine Wertung: `ja` ⇒ `besteht` (Zurückweisung ohne Frist), `offen` ⇒ `offen`,
@@ -486,8 +522,9 @@ theorem rechtsweg_in_urteilsform :
     berufungStatthaftNachVorgeschriebenerForm .beschluss .urteil true = .nichtGeregelt ∧
     berufungStatthaftNachVorgeschriebenerForm .urteil .beschluss true = .besteht := by decide
 
-/-- Die unrichtige Benennung eines Rechtsmittels ändert an der Behandlung nichts. -/
-theorem benennung_unschaedlich (b : Bool) : behandlungTrotzUnrichtigerBenennung b = behandlungTrotzUnrichtigerBenennung (!b) := rfl
+/-- Die unrichtige Benennung eines Rechtsmittels hindert die Behandlung nicht (RS0036258); bei richtiger Benennung sagt der Rechtssatz nichts. -/
+theorem unrichtige_benennung_beispiele :
+    behandlungTrotzUnrichtigerBenennung true = .besteht ∧ behandlungTrotzUnrichtigerBenennung false = .nichtGeregelt := by decide
 
 /-- Rechtsmittel nach Inhalt, Beschwer. -/
 theorem beschwer_beispiele :
@@ -559,38 +596,78 @@ theorem hemmung466_beispiele :
     hemmungDerRechtskraft .unangefochten true true false = .ausgeschlossen ∧
     verstossGegenSchlechterstellungsverbot true = .ausgeschlossen ∧ verstossGegenSchlechterstellungsverbot false = .nichtGeregelt := by decide
 
-/-- Die Berufungsschrift: alle Erfordernisse erfüllt; fehlt eines feststehend, ist sie mangelhaft; offene Wertungen bleiben offen; ein verfehlter Antrag schadet nicht, wenn der Umfang der Anfechtung erkennbar ist. -/
+/-- Die Berufungsschrift (die Wertung zur Analogie ist hier `ja`; ihr Einfluss steht in `anfechtungserklaerung_fehlt_nur_analogie`): alle Erfordernisse erfüllt; fehlt eines feststehend, ist sie mangelhaft; offene
+    Wertungen bleiben offen; ein verfehlter Antrag (gestellt, aber verfehlt) schadet nicht, wenn der Umfang der Anfechtung erkennbar ist. -/
 theorem berufungsschrift467_beispiele :
-    berufungsschriftErfuellt vollstaendigeBerufungsschrift = .besteht ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with unterschriftEinesRechtsanwalts := false } = .ausgeschlossen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsgericht := .nein } = .ausgeschlossen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with angefochtenesUrteil := .nein } = .ausgeschlossen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein, berufungsantrag := .nein } = .ausgeschlossen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsgruende := .nein } = .ausgeschlossen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsantrag := .nein } = .besteht ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with tatsachenvorbringenUndBeweismittel := .nein } = .ausgeschlossen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsgericht := .offen } = .offen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsantrag := .offen, anfechtungsumfang := .offen } = .offen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsantrag := .offen } = .besteht ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein } = .besteht ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein, berufungsantrag := .offen } = .offen ∧
-    berufungsschriftErfuellt { vollstaendigeBerufungsschrift with berufungsgericht := .nein, tatsachenvorbringenUndBeweismittel := .offen } = .ausgeschlossen := by decide
+    berufungsschriftErfuellt .ja vollstaendigeBerufungsschrift = .besteht ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with unterschriftEinesRechtsanwalts := false } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsgericht := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with angefochtenesUrteil := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein, berufungsantrag := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsgruende := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantrag := .nein } = .besteht ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with tatsachenvorbringenUndBeweismittel := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsgericht := .offen } = .offen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantrag := .offen, anfechtungsumfang := .offen } = .offen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantrag := .offen } = .besteht ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein } = .besteht ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein, berufungsantrag := .offen } = .offen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsgericht := .nein, tatsachenvorbringenUndBeweismittel := .offen } = .ausgeschlossen := by decide
 
 /-- Ein feststehendes Fehlen schlägt eine offene Wertung der anderen Erfordernisse (Feststehend schlägt offen). -/
-theorem fehlen_schlaegt_offen (b : Berufungsschrift467) (h : b.berufungsgruende = .nein) (hu : b.unterschriftEinesRechtsanwalts = true) :
-    berufungsschriftErfuellt { b with berufungsgericht := .offen } = .ausgeschlossen := by
-  obtain ⟨a, c, d, e, f, g, i⟩ := b
+theorem fehlen_schlaegt_offen (r : Wertung) (b : Berufungsschrift467) (h : b.berufungsgruende = .nein) (hu : b.unterschriftEinesRechtsanwalts = true) :
+    berufungsschriftErfuellt r { b with berufungsgericht := .offen } = .ausgeschlossen := by
+  obtain ⟨a, c, d, e, f, f', g, i⟩ := b
   simp only at h hu
   subst h; subst hu
-  cases c <;> cases d <;> cases f <;> cases g <;> rfl
+  cases r <;> cases c <;> cases d <;> cases f <;> cases f' <;> cases g <;> rfl
+
+/-- Der Ausgang aus der Wertung ist monoton (Schnittstelle `Grundlagen.WertungSchnittstelle`). -/
+theorem ausgangDerBerufungsschrift_monoton (u : Bool) : Monoton (ausgangDerBerufungsschrift u) := by
+  intro w w' h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  cases u <;> cases w <;> cases w' <;> revert h <;> decide
 
 /-- Die Berufungsschrift ist monoton im Erfordernis ‚Berufungsgericht‘: Wird die offene Wertung festgelegt, ändert sich nichts an einem feststehenden Ergebnis. -/
-theorem berufungsschrift_monoton (b : Berufungsschrift467) :
-    Monoton (fun w : Wertung => berufungsschriftErfuellt { b with berufungsgericht := w }) := by
+theorem berufungsschrift_monoton (r : Wertung) (b : Berufungsschrift467) :
+    Monoton (fun w : Wertung => berufungsschriftErfuellt r { b with berufungsgericht := w }) := by
   intro z z' h
-  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
-  obtain ⟨a, c, d, e, f, g, i⟩ := b
-  cases a <;> cases c <;> cases d <;> cases e <;> cases f <;> cases g <;> cases i <;> cases z <;> cases z' <;> revert h <;> decide
+  exact ausgangDerBerufungsschrift_monoton _ _ _ (Wertung.und_mono h (Wertung.verfeinert_refl _))
+
+/-- Die Wertung zu Umfang und Antrag ist monoton in der Wertung zur Analogie. -/
+theorem umfangUndAntrag_monoton (b : Berufungsschrift467) : Monoton (fun w : Wertung => umfangUndAntragErfuellt w b) := by
+  intro z z' h
+  unfold umfangUndAntragErfuellt
+  split
+  · exact Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono h (Wertung.verfeinert_refl _))
+  · exact Wertung.verfeinert_refl _
+
+/-- Die Berufungsschrift ist auch monoton in der Wertung zur Analogie: Wird sie festgelegt, ändert sich ein feststehendes Ergebnis nicht. -/
+theorem berufungsschrift_monoton_analogie (b : Berufungsschrift467) :
+    Monoton (fun w : Wertung => berufungsschriftErfuellt w b) := by
+  intro z z' h
+  exact ausgangDerBerufungsschrift_monoton _ _ _ (Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (umfangUndAntrag_monoton b _ _ h) (Wertung.verfeinert_refl _))))
+
+/-- **Verfehlter und fehlender Antrag** (Z 3 letzter Teil): Ein gestellter, aber verfehlter Antrag schadet nicht, wenn sich der Umfang aus der Anfechtungserklärung ergibt (`besteht`, bei jeder Wertung zur Analogie). Fehlt
+    der Antrag ganz, gibt es dafür keinen Rechtssatz: Das Ergebnis ist `offen`, wenn nichts anderes feststehend fehlt; fehlt zugleich die Erklärung des Umfangs oder ein anderes Erfordernis feststehend, ist die Berufungsschrift
+    `ausgeschlossen` (Feststehend schlägt offen). -/
+theorem antrag_verfehlt_oder_fehlend :
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantrag := .nein } = .besteht ∧
+    berufungsschriftErfuellt .nein { vollstaendigeBerufungsschrift with berufungsantrag := .nein } = .besteht ∧
+    berufungsschriftErfuellt .offen { vollstaendigeBerufungsschrift with berufungsantrag := .nein } = .besteht ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantrag := .nein, berufungsantragGestellt := false } = .offen ∧
+    berufungsschriftErfuellt .nein { vollstaendigeBerufungsschrift with berufungsantrag := .nein, berufungsantragGestellt := false } = .offen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantragGestellt := false, anfechtungsumfang := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with berufungsantragGestellt := false, berufungsgruende := .nein } = .ausgeschlossen := by decide
+
+/-- **Fehlende Anfechtungserklärung** bei erkennbarem Antrag: Das Ergebnis hängt an der Analogie zur Revision (RS0041771 spricht nur von der Revision). Trägt die Analogie (`ja`), schadet das Fehlen nicht (`besteht`); trägt
+    sie nicht (`nein`), bleibt es ein Formmangel (`ausgeschlossen`); ist es offen, bleibt das Ergebnis `offen`. Ist die Erklärung vorhanden, ist die Analogie ohne Belang. -/
+theorem anfechtungserklaerung_fehlt_nur_analogie :
+    berufungsschriftErfuellt .ja { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein } = .besteht ∧
+    berufungsschriftErfuellt .nein { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein } = .ausgeschlossen ∧
+    berufungsschriftErfuellt .offen { vollstaendigeBerufungsschrift with anfechtungsumfang := .nein } = .offen ∧
+    berufungsschriftErfuellt .nein vollstaendigeBerufungsschrift = .besteht ∧ berufungsschriftErfuellt .offen vollstaendigeBerufungsschrift = .besteht := by decide
 
 /-- Formmangel der Unterschrift und Rechtsrüge, unerledigter Anspruchsteil, Abgrenzung der Gründe. -/
 theorem berufungsgruende467_beispiele :

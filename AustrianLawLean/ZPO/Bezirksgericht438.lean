@@ -96,6 +96,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zum Vollstreckungs- 
 
 * **„Tunlichst“ und „anzunehmen“ (§ 440 Abs 1):** Ob das Beweisverfahren in der vorbereitenden Tagsatzung tunlich ist und ob anzunehmen ist, dass sich der Beklagte nicht einlassen werde, sind Wertungen der Eingabe (`beweisverfahrenSchonInVorbereitenderTagsatzung`, `vorbereitendeTagsatzungBeschraenkbar`).
 * **Anwaltliche Vertretung (§ 440 Abs 3):** „Sind die Parteien durch Rechtsanwälte vertreten“ lässt offen, ob beide Parteien vertreten sein müssen; das Modell verlangt beide (`wechselVorbereitenderSchriftsaetzeAuftragbar`).
+* **„Nur … Parteien“ (§ 440 Abs 5):** Der Auftrag zur schriftlichen Feststellung kann „nur“ anwaltlich vertretenen Parteien erteilt werden: Das ist eine notwendige Bedingung (ohne Vertretung `ausgeschlossen`), mit Vertretung bleibt es ein Ermessen des Richters (`nichtGeregelt`, `schriftlicheFeststellungAuftragbar`, `vorbereitung440_beispiele`).
 * **Einlassung und Klagebeantwortung (§ 441 Satz 2):** § 240 verknüpft die Beschränkung mit der Klagebeantwortung, § 441 mit der Einlassung; das Modell setzt die Einlassung der unterlassenen Rüge in der Klagebeantwortung gleich (`unzustaendigkeitNachEinlassungImBezirksgericht`).
 * **Kosten des Widerspruchs (§ 442a Abs 2):** „Anspruch auf Ersatz der Kosten … nur, wenn“ ist eine notwendige Bedingung: mit Auftrag nach § 440 Abs 3 ist sie erfüllt, aber nicht hinreichend (`kostenersatzBeiWiderspruch`).
 
@@ -104,7 +105,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zum Vollstreckungs- 
 Das Modul `Bezirksgericht438` bildet § 438 bis § 442a in 28 Definitionen und Typen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Ladung und Gerichtstage (`ladung438_beispiele`, `gerichtstag439_beispiele`):** Die Ladung des Beklagten ist vollständig mit Beschlussausfertigung, Klage oder Protokollabschrift, Aufforderung zur Mitnahme und Antragstellung sowie Bekanntgabe der Nachteile; bei protokollarischer Ergänzung kommt die Abschrift des Protokolls hinzu. Gerichtstage ohne Vorladung müssen im Voraus festgesetzt und angeschlagen sein.
-* **Vorbereitung (`vorbereitung440_beispiele`, `kostenvorschuss_grenze`, `vorbereitung_monoton`):** Im bezirksgerichtlichen Verfahren entfällt die Klagebeantwortungspflicht des zweiten Teils; die schriftliche Feststellung von Anträgen kann nur anwaltlich vertretenen Parteien aufgetragen werden; die Höhe eines Kostenvorschusses ist erst über 2 000 Euro (200 000 Cent) sofort anfechtbar.
+* **Vorbereitung (`vorbereitung440_beispiele`, `kostenvorschuss_grenze`, `vorbereitung_monoton`):** Im bezirksgerichtlichen Verfahren entfällt die Klagebeantwortungspflicht des zweiten Teils; die schriftliche Feststellung von Anträgen kann nur anwaltlich vertretenen Parteien aufgetragen werden (ohne Vertretung `ausgeschlossen`, mit Vertretung bleibt es Ermessen: `nichtGeregelt`); die Höhe eines Kostenvorschusses ist erst über 2 000 Euro (200 000 Cent) sofort anfechtbar.
 * **Einrede der Unzuständigkeit (`einrede441_beispiele`, `richterwechsel_belebt_einrede_nicht`, `nach_einlassung441_wie_240`):** Die Einrede ist vor der Einlassung vorzubringen; nach ihr gilt § 240; der Richterwechsel belebt eine verspätete Einrede nicht.
 * **Versäumungsurteil und Widerspruch (`versaeumungsurteil442_beispiele`, `erledigung442_wie_396`, `rechtsprechung442_beispiele`, `widerspruch442a_beispiele`, `europaeischer_zahlungsbefehl_wie_innerstaatlicher`, `klageausdehnung_hebt_ausschluss_auf`, `widerspruch_form_und_kosten_beispiele`, `bezeichnung_gleichgueltig`):** § 442 führt auf § 396 zurück; der Widerspruch steht dem Beklagten einmal zu und ist nach Einspruch gegen einen Zahlungsbefehl oder Einwendungen im Mandats- oder Bestandverfahren ausgeschlossen, außer im Umfang einer Klageausdehnung; der Kostenersatz setzt einen Auftrag nach § 440 Abs 3 voraus.
 
@@ -133,6 +134,8 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 86 Mutanten, 84 gü
   * `alsWiderspruchAnzusehen`: Bezeichnung wirksam; Bezeichnung als Widerspruch nötig: bricht `bezeichnung_gleichgueltig`, `widerspruch_form_und_kosten_beispiele`.
   * `beweisverfahrenSchonInVorbereitenderTagsatzung`: offen als nicht geregelt; offen als besteht: bricht `vorbereitung440_beispiele`, `vorbereitung_monoton`.
   * `vorbereitendeTagsatzungBeschraenkbar`: offen als nicht geregelt; offen als besteht; nein als besteht: bricht `vorbereitung440_beispiele`, `vorbereitung_monoton`.
+
+* **Nachlauf nach dem Review (18. Dezember 2026, `tools/mutiere.py --def schriftlicheFeststellungAuftragbar`, `-j 2`):** Die Definition wurde nach dem Review geändert (mit anwaltlicher Vertretung `nichtGeregelt`, ohne `ausgeschlossen`): 2 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 0 ungültig. Gezielte Handmutanten dazu (alle gültig und getötet): mit Vertretung `besteht`; ohne Vertretung `nichtGeregelt`: bricht `vorbereitung440_beispiele`. Die übrigen Definitionen sind nicht geändert (die Änderung an `alsWiderspruchAnzusehen` betrifft nur den Docstring).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -231,11 +234,12 @@ def wechselVorbereitenderSchriftsaetzeAuftragbar (klaegerAnwaltlichVertreten bek
   if klaegerAnwaltlichVertreten && beklagterAnwaltlichVertreten then .besteht else .nichtGeregelt
 
 /-- **§ 440 Abs 5 Satz 1 und 2:** Der Auftrag zur schriftlichen Feststellung von Anträgen und Erklärungen (§ 265) kann vom Richter nur Parteien erteilt werden, die bei der mündlichen Verhandlung durch
-    Rechtsanwälte vertreten sind: `besteht` bei anwaltlicher Vertretung, sonst `ausgeschlossen`. (Der Satz ist im Rechtsinformationssystem hinter der Abkürzung „§.“ in zwei Teile getrennt.)
+    Rechtsanwälte vertreten sind. ‚Nur‘ nennt eine notwendige Bedingung: Ohne anwaltliche Vertretung ist der Auftrag `ausgeschlossen`; mit Vertretung ist die Bedingung erfüllt, aber nicht hinreichend, die Befugnis
+    (‚kann‘) bleibt Ermessen des Richters und der Text sagt nichts weiter (`nichtGeregelt`, nicht `besteht`). (Der Satz ist im Rechtsinformationssystem hinter der Abkürzung „§.“ in zwei Teile getrennt.)
     * @key p440/abs5/satz1
     * @key p440/abs5/satz2 -/
 def schriftlicheFeststellungAuftragbar (anwaltlichVertretenInVerhandlung : Bool) : Ausgang :=
-  if anwaltlichVertretenInVerhandlung then .besteht else .ausgeschlossen
+  if anwaltlichVertretenInVerhandlung then .nichtGeregelt else .ausgeschlossen
 
 /-- **§ 440 Abs 6:** Die Höhe eines aufgetragenen Kostenvorschusses kann schon dann angefochten werden (§ 332 Abs 2), wenn der Gesamtbetrag der der Partei aufgetragenen Vorschüsse 2 000 Euro übersteigt
     (Beträge in Cent): bei mehr als 200 000 Cent `besteht` die sofortige Anfechtbarkeit; bei 200 000 Cent oder weniger regelt der Absatz nichts (§ 332 Abs 2 gilt unverändert).
@@ -339,7 +343,7 @@ def widerspruchGegenVersaeumungsurteil442 (l : Lage442a) : Ausgang :=
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 442a. -/
 def saeumnisBeiVerhalten (v : Verhalten) : Ausgang := if gleichgestelltDemAusbleiben v then .besteht else .nichtGeregelt
 
-/-- Für den Widerspruch sieht das Gesetz keine besonderen Formerfordernisse vor, insbesondere ist das Wort „Widerspruch“ nicht erforderlich (OGH RS0039818): Ein als „Berufung“ bezeichneter Schriftsatz
+/-- Für den Widerspruch sieht das Gesetz keine besonderen Formerfordernisse vor, insbesondere ist das Wort ‚Widerspruch‘ nicht erforderlich (OGH RS0039818): Ein als ‚Berufung‘ bezeichneter Schriftsatz
     ohne Berufungsantrag, der sich gegen ein in der ersten Tagsatzung ergangenes Versäumungsurteil wendet und die Anberaumung einer mündlichen Verhandlung beantragt, ist als Widerspruch anzusehen (RS0040919). Die
     Bezeichnung ändert daran nichts (Satz `bezeichnung_gleichgueltig`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 442a. -/
@@ -383,7 +387,7 @@ theorem vorbereitung440_beispiele :
     beantwortungspflichtDesBeklagtenAnwendbar true = .ausgeschlossen ∧ beantwortungspflichtDesBeklagtenAnwendbar false = .nichtGeregelt ∧
     wechselVorbereitenderSchriftsaetzeAuftragbar true true = .besteht ∧ wechselVorbereitenderSchriftsaetzeAuftragbar true false = .nichtGeregelt ∧
     wechselVorbereitenderSchriftsaetzeAuftragbar false true = .nichtGeregelt ∧ wechselVorbereitenderSchriftsaetzeAuftragbar false false = .nichtGeregelt ∧
-    schriftlicheFeststellungAuftragbar true = .besteht ∧ schriftlicheFeststellungAuftragbar false = .ausgeschlossen := by decide
+    schriftlicheFeststellungAuftragbar true = .nichtGeregelt ∧ schriftlicheFeststellungAuftragbar false = .ausgeschlossen := by decide
 
 /-- Grenze des Kostenvorschusses: erst über 2 000 Euro (200 000 Cent) ist die Höhe sofort anfechtbar. -/
 theorem kostenvorschuss_grenze :

@@ -47,7 +47,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zum Rechtszug in Sch
 * **„In der Regel“ (§ 443):** Ob eine Ausnahme von der Protokollierung nach § 211 vorliegt, ist eine Wertung der Eingabe (`protokollierungNachParagraph211`: `offen` bleibt `offen`); der Text nennt keine Ausnahmen.
 * **Beisatz „auf Antrag“ (§ 446):** Der Text verweist auf § 259 Abs 3; ob der Beisatz auch ohne Antrag zulässig ist, sagt er nicht, das Modell setzt ohne Antrag `nichtGeregelt` (`beisatzImUrteilAnzufuehren`).
 * **Beide Hinweise (§ 447):** „Insbesondere“ hervorzuheben sind die Anwaltspflicht für die Ergreifung des Rechtsmittels und für das Rechtsmittelverfahren; das Modell verlangt beide (`hinweisAufAnwaltspflichtInAusfertigung`).
-* **„Begründet“ (§ 448 Z 3):** Gemeint ist wohl ‚mit Begründung versehen‘, nicht ‚berechtigt‘; das Modell lässt die Lesart offen und nimmt die Wertung als Eingabe (`zustellungAnKlaeger`).
+* **„Begründet“ (§ 448 Z 3):** Gemeint ist wohl ‚mit Begründung versehen‘, nicht ‚berechtigt‘; das Modell entscheidet das nicht: Die Lesart ist ein Pflichtparameter ohne Standardwert (`Lesart448Z3`), die Tatfrage (Begründung vorhanden) und die Rechtsfrage (berechtigt, eine Wertung) stehen getrennt, und `lesarten_z3_verschieden` zeigt den Unterschied (`zustellungAnKlaeger`).
 * **Anwaltliche Vertretung (§ 448 Z 2):** Der Text spricht vom Beklagten, der nicht durch einen Rechtsanwalt vertreten ist; für anwaltlich vertretene Beklagte regelt er nichts (`protokollBeimAufenthaltsgericht`: `nichtGeregelt`).
 
 ## Befunde
@@ -75,15 +75,15 @@ Nicht abgebildet sind die Besetzung des Berufungsgerichts bei fehlendem Beisatz 
 Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 15 Mutanten, 15 gültig, 15 getötet, 0 überlebt, 0 ungültig (Fehler in einer Definition; zählen nicht).
 * **Sätze ohne brechenden Mutanten (4 von 8):** `protokollierung_monoton`, `einspruch_ohne_anwalt_unabhaengig`, `einspruch_ausfertigung_unabhaengig`, `mahnverfahren_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (gezielte Handmutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (4):** `fehlenderHinweisVerlaengertFristNicht`, `einspruchOhneAnwaltsvertretung`, `zustellungAnKlaeger`, `vorgehenNachParagraph440ff`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
+* **Definitionen ohne gültigen Mutanten (2, Stand des ersten Laufs):** `einspruchOhneAnwaltsvertretung`, `vorgehenNachParagraph440ff`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
 * **Überlebende (0):** –
-* **Gezielte Handmutanten (14, alle gültig und getötet):**
+* **Gezielte Handmutanten (12 des ersten Laufs, alle gültig und getötet; zu den beiden nach dem Review geänderten Definitionen siehe den Nachlauf):**
   * `protokollierungNachParagraph211`: offen als Ausnahme; offen als keine Ausnahme: bricht `protokollierung443_beispiele`, `protokollierung_monoton`.
   * `einspruchOhneAnwaltsvertretung`: Erheben nur ohne Anwalt; Zurücknahme nur mit Anwalt; Zurücknahme nicht geregelt; andere besteht: bricht `einspruch_ohne_anwalt_unabhaengig`, `mahnverfahren448_beispiele`.
   * `schriftlicherEinspruchGenuegt`: einfache Ausfertigung wirksam; Rubriken wirksam: bricht `einspruch_ausfertigung_unabhaengig`, `einspruch_ohne_anwalt_unabhaengig`.
-  * `zustellungAnKlaeger`: offen als nicht geregelt; offen als besteht: bricht `mahnverfahren448_beispiele`, `mahnverfahren_monoton`.
   * `vorgehenNachParagraph440ff`: offen als nicht geregelt; offen als besteht: bricht `mahnverfahren448_beispiele`, `mahnverfahren_monoton`.
-  * `fehlenderHinweisVerlaengertFristNicht`: Wirkung andere; besteht: bricht `hinweis447_beispiele`.
+
+* **Nachlauf nach dem Review (18. Dezember 2026, `tools/mutiere.py --def fehlenderHinweisVerlaengertFristNicht --def zustellungAnKlaeger`, `-j 2`):** Beide Definitionen wurden nach dem Review geändert (Eingabe `hinweisFehlt`; Lesart `Lesart448Z3` mit getrennter Tat- und Rechtsfrage): 4 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 0 ungültig; jede Definition hat gültige Mutanten und einen Killer. Gezielte Handmutanten dazu (alle gültig und getötet): `fehlenderHinweisVerlaengertFristNicht`: Wirkung ohne Fallunterscheidung: bricht `hinweis447_beispiele`. `zustellungAnKlaeger`: bei offener Wertung `nichtGeregelt`: bricht `mahnverfahren448_beispiele`, `mahnverfahren_monoton`; Lesart ‚berechtigt‘ liest die Tatfrage: bricht `lesarten_z3_verschieden`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,9 +155,11 @@ def beisatzImUrteilAnzufuehren (g : Gerichtsart446) (b : Gerichtsbarkeit446) (e 
 def hinweisAufAnwaltspflichtInAusfertigung (fuerDieErgreifungHervorgehoben fuerDasRechtsmittelverfahrenHervorgehoben : Bool) : Ausgang :=
   if fuerDieErgreifungHervorgehoben && fuerDasRechtsmittelverfahrenHervorgehoben then .besteht else .ausgeschlossen
 
-/-- Ein fehlender Hinweis verlängert die Rechtsmittelfrist nicht: Er ändert nichts an der Verspätung der Berufung (OGH RS0109747); die Rechtsfolge entspricht `Bezirksgericht431.wirkungDesBelehrungsmangels`.
+/-- Ein fehlender Hinweis verlängert die Rechtsmittelfrist nicht: Er ändert nichts an der Verspätung der Berufung (OGH RS0109747); die Rechtsfolge entspricht `Bezirksgericht431.wirkungDesBelehrungsmangels`
+    (`ausgeschlossen`, wenn der Hinweis fehlt). Der Rechtssatz betrifft den Fall, dass die Belehrung unterblieben ist; ist der Hinweis erteilt, sagt er nichts (`nichtGeregelt`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 447. -/
-def fehlenderHinweisVerlaengertFristNicht : Ausgang := wirkungDesBelehrungsmangels .rechtsmittelfristVerlaengerung
+def fehlenderHinweisVerlaengertFristNicht (hinweisFehlt : Bool) : Ausgang :=
+  if hinweisFehlt then wirkungDesBelehrungsmangels .rechtsmittelfristVerlaengerung else .nichtGeregelt
 
 /-! ## Bezirksgerichtliches Mahnverfahren (§ 448) -/
 
@@ -217,10 +219,24 @@ def protokollBeimAufenthaltsgericht (a : Anbringen448) (beklagterAnwaltlichVertr
 def protokollUnverzueglichUebersenden (beimAufenthaltsgerichtZuProtokoll : Bool) : Ausgang :=
   if beimAufenthaltsgerichtZuProtokoll then .besteht else .nichtGeregelt
 
-/-- **§ 448 Z 3:** Ist der Einspruch begründet, ist dem Kläger eine Ausfertigung oder Abschrift des Schriftsatzes oder des ihn ersetzenden Protokolls zuzustellen. ‚Begründet‘ ist eine Wertung des Gerichts
-    (Wortlautfrage: gemeint ist wohl ‚mit Begründung versehen‘, nicht ‚berechtigt‘; das Modell lässt das offen): `ja` ⇒ `besteht`, `offen` ⇒ `offen`, `nein` ⇒ `nichtGeregelt`.
+/-- Die Lesart des Wortes „begründet“ in Z 3: Der Text sagt nicht, ob der Einspruch ‚mit einer Begründung versehen‘ sein muss (eine Tatfrage) oder ‚berechtigt‘ sein muss (eine Rechtsfrage und Wertung des Gerichts).
+    Pflichtparameter ohne Standardwert; das Modell entscheidet nicht (Satz `lesarten_z3_verschieden`).
+    * Wortlautfrage, keine Stelle des Gesetzes. -/
+inductive Lesart448Z3 where
+  /-- Der Einspruch enthält eine Begründung (Tatfrage, ob und was der Schriftsatz begründet). -/
+  | mitBegruendungVersehen
+  /-- Der Einspruch ist berechtigt (Wertung des Gerichts). -/
+  | berechtigt
+  deriving DecidableEq, Repr
+
+/-- **§ 448 Z 3:** Ist der Einspruch begründet, ist dem Kläger eine Ausfertigung oder Abschrift des Schriftsatzes oder des ihn ersetzenden Protokolls zuzustellen. Die Wortlautfrage, was ‚begründet‘ heißt, führt die
+    Lesart `l` (`Lesart448Z3`) als Eingabe, und Tat- und Rechtsfrage stehen getrennt: Nach der Lesart ‚mit Begründung versehen‘ entscheidet die Tatsache `einspruchMitBegruendung` (`besteht`, sonst `nichtGeregelt`), nach
+    der Lesart ‚berechtigt‘ die Wertung `einspruchBerechtigt` (`ja` ⇒ `besteht`, `offen` ⇒ `offen`, `nein` ⇒ `nichtGeregelt`); die jeweils andere Eingabe wird nicht gelesen.
     * @key p448/z3 -/
-def zustellungAnKlaeger (einspruchBegruendet : Wertung) : Ausgang := Ausgang.ausWertung einspruchBegruendet
+def zustellungAnKlaeger (l : Lesart448Z3) (einspruchMitBegruendung : Bool) (einspruchBerechtigt : Wertung) : Ausgang :=
+  match l with
+  | .mitBegruendungVersehen => if einspruchMitBegruendung then .besteht else .nichtGeregelt
+  | .berechtigt => Ausgang.ausWertung einspruchBerechtigt
 
 /-- **§ 448 Z 4:** Ist ordnungsgemäß Einspruch erhoben worden, hat das Gericht nach den §§ 440 ff vorzugehen. ‚Ordnungsgemäß‘ ist eine Wertung (`ja` ⇒ `besteht`, `offen` ⇒ `offen`, `nein` ⇒ `nichtGeregelt`).
     * @key p448/z4 -/
@@ -254,7 +270,7 @@ theorem beisatz446_beispiele :
 theorem hinweis447_beispiele :
     hinweisAufAnwaltspflichtInAusfertigung true true = .besteht ∧ hinweisAufAnwaltspflichtInAusfertigung true false = .ausgeschlossen ∧
     hinweisAufAnwaltspflichtInAusfertigung false true = .ausgeschlossen ∧ hinweisAufAnwaltspflichtInAusfertigung false false = .ausgeschlossen ∧
-    fehlenderHinweisVerlaengertFristNicht = .ausgeschlossen := by decide
+    fehlenderHinweisVerlaengertFristNicht true = .ausgeschlossen ∧ fehlenderHinweisVerlaengertFristNicht false = .nichtGeregelt := by decide
 
 /-- Mahnverfahren: Geltung der Besonderheiten. -/
 theorem mahnverfahren448_beispiele :
@@ -266,7 +282,8 @@ theorem mahnverfahren448_beispiele :
     protokollBeimAufenthaltsgericht .einspruch false = .besteht ∧ protokollBeimAufenthaltsgericht .wiedereinsetzungsantrag false = .besteht ∧
     protokollBeimAufenthaltsgericht .einspruch true = .nichtGeregelt ∧ protokollBeimAufenthaltsgericht .anderes false = .nichtGeregelt ∧
     protokollUnverzueglichUebersenden true = .besteht ∧ protokollUnverzueglichUebersenden false = .nichtGeregelt ∧
-    zustellungAnKlaeger .ja = .besteht ∧ zustellungAnKlaeger .nein = .nichtGeregelt ∧ zustellungAnKlaeger .offen = .offen ∧
+    zustellungAnKlaeger .berechtigt false .ja = .besteht ∧ zustellungAnKlaeger .berechtigt false .nein = .nichtGeregelt ∧ zustellungAnKlaeger .berechtigt false .offen = .offen ∧
+    zustellungAnKlaeger .mitBegruendungVersehen true .nein = .besteht ∧ zustellungAnKlaeger .mitBegruendungVersehen false .ja = .nichtGeregelt ∧
     vorgehenNachParagraph440ff .ja = .besteht ∧ vorgehenNachParagraph440ff .nein = .nichtGeregelt ∧ vorgehenNachParagraph440ff .offen = .offen := by decide
 
 /-- Der Einspruch und seine Zurücknahme bedürfen keiner Anwaltsvertretung: das Ergebnis hängt nicht davon ab, ob der Beklagte anwaltlich vertreten ist. -/
@@ -278,9 +295,15 @@ theorem einspruch_ohne_anwalt_unabhaengig (h : Handlung448) :
 theorem einspruch_ausfertigung_unabhaengig (a b c d : Bool) :
     schriftlicherEinspruchGenuegt a b c = schriftlicherEinspruchGenuegt a d d := rfl
 
+/-- Die beiden Lesarten von „begründet“ führen zu verschiedenen Ergebnissen: Ein Einspruch mit Begründung, den das Gericht nicht für berechtigt hält, ist nach der Lesart ‚mit Begründung versehen‘ `besteht`, nach der
+    Lesart ‚berechtigt‘ `nichtGeregelt`; ein berechtigter, aber unbegründeter Einspruch (etwa mündlich zu Protokoll) umgekehrt. Das Modell entscheidet nicht. -/
+theorem lesarten_z3_verschieden :
+    zustellungAnKlaeger .mitBegruendungVersehen true .nein = .besteht ∧ zustellungAnKlaeger .berechtigt true .nein = .nichtGeregelt ∧
+    zustellungAnKlaeger .mitBegruendungVersehen false .ja = .nichtGeregelt ∧ zustellungAnKlaeger .berechtigt false .ja = .besteht := by decide
+
 /-- Die Zustellungs- und die Vorgehensregel sind monoton in der Wertung. -/
-theorem mahnverfahren_monoton :
-    Monoton zustellungAnKlaeger ∧ Monoton vorgehenNachParagraph440ff := by
-  constructor <;> (intro z z' h; simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *; cases z <;> cases z' <;> revert h <;> decide)
+theorem mahnverfahren_monoton (l : Lesart448Z3) (b : Bool) :
+    Monoton (zustellungAnKlaeger l b) ∧ Monoton vorgehenNachParagraph440ff := by
+  constructor <;> (intro z z' h; simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *; cases l <;> cases b <;> cases z <;> cases z' <;> revert h <;> decide)
 
 end AustrianLawLean.ZPO.Bezirksgericht443

@@ -44,14 +44,14 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 427 (5 Tr
 * § 429, OGH **RS0041459** (`ECLI:AT:OGH0002:1971:RS0041459`, 3Ob35/71; 1Ob173/73; 1973-10-31): »Ein auf der Rückseite einer Beschlußausfertigung maschinschriftlich angebrachter Kostenvorschußerlagsauftrag, für dessen Herkunft und Richtigkeit weder eine Stampiglie noch eine Unterschrift verantwortlich zeichnet, ist keine wirksame, eine Frist in Gang setzende Beschlußausfertigung.« Einordnung: Ein maschinschriftlich auf der Rückseite angebrachter Auftrag ohne Stampiglie oder Unterschrift ist keine wirksame, die Frist in Gang setzende Beschlussausfertigung; Unterfertigung der Ausfertigung, nicht modelliert.
 * § 429, OGH **RS0041465** (`ECLI:AT:OGH0002:1964:RS0041465`, 7Ob284/64; 1964-11-04): »Fehlende Bezeichnung des Gerichtes, Nichtaufscheinen der Namen der Senatsmitglieder keine Nichtigkeit.« Einordnung: Die fehlende Bezeichnung des Gerichts und das Nichtaufscheinen der Namen der Senatsmitglieder bewirken keine Nichtigkeit; modelliert in `fehlenWirdNichtigkeit`.
 * § 429, OLG Wien (zweite Instanz, Rechtssatz RW0000712; nicht OGH) **RW0000712** (`ECLI:AT:OLG0009:1998:RW0000712`, 7Ra304/98x; 1998-10-21): »Keine Nichtigkeit, wenn die Unterfertigungsstampiglie auf der Beschlußausfertigung fehlt, insbesondere wenn die den Rekurs erhebende Partei auf Grund einer solchen gemäß § 149 Abs 1 lit b Geo fehlerhaften Beschlußausfertigung den Lauf der Rechtsmittelfrist als in Gang gesetzt erachtet (§ 416 Abs 1 bzw. § 429 ZPO).   Zur Aufhebung der Bestätigung der Vollstreckbarkeit (§ 7 Abs 3 EO) und Heilung von Zustellungsmängeln (§§ 17, 21 ZustG).« Einordnung: Keine Nichtigkeit, wenn die Unterfertigungsstampiglie auf der Beschlussausfertigung fehlt; die Folgen fehlender Angaben bildet `fehlenWirdNichtigkeit` nur für die dort genannten Angaben ab, die Unterfertigung der Ausfertigung ist nicht modelliert.
-* § 430, LG (zweite Instanz, Rechtssatz RKL0000007; nicht OGH) **RKL0000007** (`ECLI:AT:LGKL729:2006:RKL0000007`, 3R87/06p; 2006-03-08): »Divergenzen zwischen der Urschrift und der Ausfertigung gerichtlicher Beschlüsse sind zufolge §§ 419, 430 ZPO durch Berichtigung der Ausfertigung zu beseitigen. Anders als bei Unrichtigkeit der Urschrift kann es bei bloßer Unrichtigkeit der Ausfertigung, aber Richtigkeit der Urschrift der gerichtlichen Entscheidung zu keiner Änderung dieser Entscheidung im Rechtsmittelweg kommen, weil die vom Gericht tatsächlich getroffene Anordnung richtig ist.« Einordnung: Divergenzen zwischen Urschrift und Ausfertigung sind nach §§ 419, 430 durch Berichtigung der Ausfertigung zu beseitigen, bei bloßer Unrichtigkeit der Ausfertigung gibt es keine Änderung der Entscheidung; modelliert in `abweichungDerAusfertigungImRechtsmittel`.
+* § 430, LG (zweite Instanz, Rechtssatz RKL0000007; nicht OGH) **RKL0000007** (`ECLI:AT:LGKL729:2006:RKL0000007`, 3R87/06p; 2006-03-08): »Divergenzen zwischen der Urschrift und der Ausfertigung gerichtlicher Beschlüsse sind zufolge §§ 419, 430 ZPO durch Berichtigung der Ausfertigung zu beseitigen. Anders als bei Unrichtigkeit der Urschrift kann es bei bloßer Unrichtigkeit der Ausfertigung, aber Richtigkeit der Urschrift der gerichtlichen Entscheidung zu keiner Änderung dieser Entscheidung im Rechtsmittelweg kommen, weil die vom Gericht tatsächlich getroffene Anordnung richtig ist.« Einordnung: Divergenzen zwischen Urschrift und Ausfertigung sind nach §§ 419, 430 durch Berichtigung der Ausfertigung zu beseitigen, bei bloßer Unrichtigkeit der Ausfertigung gibt es keine Änderung der Entscheidung; modelliert in `abweichungDerAusfertigungImRechtsmittel` (Eingabe: nur die Ausfertigung ist unrichtig, die Urschrift richtig).
 * § 430, OGH **RS0002488** (`ECLI:AT:OGH0002:1983:RS0002488`, 3Ob102/83; 3Ob111/83; 3Ob135/83; 7Ob1504/83; 1Ob731/83; 6Ob742/83; 2Ob206/83; 3Ob154/83; 6Ob793/83; 3Ob133/83; 3Ob174/83; 3Ob179/83; 3Ob159/83; 3Ob185/83; 3Ob156/83; 3Ob181/83; 3Ob187/83; 3Ob172/83; 8Ob505/84; 2Ob9/84; 8Ob533/84; 3Ob36/84; 3Ob53/84; 2Ob1021/84; 8Ob535/84 (8Ob536/84); 3Ob79/84; 1Ob622/84; 8Ob33/84; 3Ob93/84; 3Ob109/84; 3Ob89/84; 2Ob664/84; 1Ob717/84; 3Ob6/85 (3Ob7/85-3Ob11/85); 1Ob559/85; 8Ob620/84; 8Ob1/85; 3Ob86/85; 8Ob561/85; 2Ob32/85; 3Ob94/85; 2Ob1032/85; 3Ob95/85; 3Ob117/85; 3Ob611/85; 3Ob605/85; 2Ob646/85; 3Ob5/86; 3Ob15/86; 8Ob644/85; 7Ob571/86 (7Ob1519/86); 8Ob24/86; 8Ob535/86; 8Ob63/86; 3Ob644/86; 2Ob9/87; 7Ob546/87; 2Ob590/87; 10ObS5/87; 3Ob103/87; 3Ob550/87; 4Ob380/87; 4Ob583/87; 10ObS157/87; 9ObA175/87; 10ObS1/88; 3Ob1/88; 3Ob537/88; 2Ob107/88; 6Ob683/88; 4Ob617/88; 2Ob1075/89; 8Ob647/89; 2Ob148/89 (2Ob149/89); 2Ob109/89; 5Ob635/89; 4Ob167/89; 9ObA36/90; 3Ob6/90; 3Ob79/90; 2Ob504/91; 2Ob529/91; 8Ob613/91; 8Ob1657/91 (8Ob1658/91); 2Ob562/92; 8Ob20/92; 6Ob1019/95; 8Ob2091/96z; 9ObA267/01g; 10ObS312/02h; 7Ob306/03f; 10ObS141/06t; 7Ob20/07b; 2Ob110/07a; 2Ob191/07p; 2Ob105/11x; 5Ob221/14g; 4Ob9/17b; 10ObS68/22f; 6Ob206/22w; 2023-10-23): »Hat das Gericht zweiter Instanz den gemäß § 500 Abs 3 ZPO zwingenden Ausspruch, ob der Revisionsrekurs nach § 502 Abs 4 Z 1 zulässig ist, unterlassen, so stellt diese Unterlassung eine offenbare Unrichtigkeit der Ausfertigung der Entscheidung des Gerichtes zweiter Instanz dar, die nach den gemäß § 78 EO auch im Exekutionsverfahren anzuwendenden §§ 430 und 419 ZPO berichtigt werden kann und wegen der Notwendigkeit des übergangenen Ausspruches auch berichtigt werden muss.« Einordnung: Die Unterlassung des nach § 500 Abs 3 zwingenden Ausspruchs über die Zulässigkeit des Revisionsrekurses ist eine offenbare Unrichtigkeit, die nach §§ 430, 419 berichtigt werden kann und muss; modelliert in `berichtigungDesBeschlussesMoeglich` (offenbare Unrichtigkeit), der Einzelfall des Ausspruchs nach § 500 Abs 3 nicht.
 * § 430, OGH **RS0005774** (`ECLI:AT:OGH0002:1961:RS0005774`, 6Ob225/61; 5Ob117/61; 5Ob316/62; 2Ob182/66 (2OB183/66); 4Ob513/69; 6Ob197/71; 5Ob24/72; 5Ob269/73; 3Ob620/77 (3Ob621/77); 4Ob548/79; 5Ob2/80; 4Ob590/83; 6Ob579/88 (6Ob609/88); 8Ob641/88 (8Ob642/88); 6Ob9/92; 7Ob616/94; 5Ob2319/96g; 6Ob118/97i; 6Ob191/98a; 2Ob205/02i (2Ob206/02m); 1Ob126/04t; 5Ob283/08s; 2009-01-13): »Die Bestimmungen der §§ 419, 423, 430 ZPO sind auch im Außerstreitverfahren heranzuziehen. Vgl JBl 1937,457« Einordnung: Die §§ 419, 423, 430 sind auch im Außerstreitverfahren heranzuziehen; Außerstreitverfahren, nicht modelliert.
 * § 430, OGH **RS0037976** (`ECLI:AT:OGH0002:1966:RS0037976`, 7Ob67/64; 4Ob506/89; 9Ob353/98x; 1Ob150/05y; 3Ob125/14z; 2Ob163/16h (2Ob209/16y); 9ObA68/17s; 16Ok3/23m; 2023-05-11): »Das Vorliegen eines Rechtsschutzbedürfnisses ist die Voraussetzung für die Zulässigkeit eines Berichtigungsantrages.« Einordnung: Das Rechtsschutzbedürfnis ist Voraussetzung für die Zulässigkeit eines Berichtigungsantrags; modelliert in `berichtigungsantragRechtsschutzbeduerfnis`.
 * § 430, OGH **RS0041425** (`ECLI:AT:OGH0002:1975:RS0041425`, 3Ob37/75; 5Ob584/79; 6Ob579/88 (6Ob609/88); 3Ob317/97g; 9ObA113/14d; 9Ob82/14w; 2Ob46/19g; 5Ob224/18d; 4Ob166/19v (4Ob187/19g); 2019-10-24): »1./ Das dem Ergänzungsantrag stattgebende Urteil ist ein völlig selbständiges Urteil mit allen Urteilswirkungen, das mit Berufung und gegebenenfalls mit Revision anfechtbar ist. 2./ Dies gilt auch für Ergänzungsbeschlüsse, da für diese gemäß § 430 ZPO die §§ 423, 424 ZPO gelten. 3./ Ein Ergänzungsbeschluss ist mit Rekurs bekämpfbar, wenn die in ihm enthaltene Entscheidung - wäre sie als selbständiger Beschluss und nicht als Ergänzungsbeschluss ergangen - selbständig anfechtbar wäre. 4./ Diese für Ergänzungsurteile (Ergänzungsbeschlüsse) geltenden Grundsätze sind auch anwendbar, wenn die durch die Unvollständigkeit der Entscheidung beschwerte Partei den Weg der Berufung oder des Rekurses gewählt hat und in der Folge eine Entscheidung ergangen ist, mit der der bisher unerledigte Teil des Begehrens erledigt wurde. Auch in diesem Falle handelt es sich um eine selbständige Entscheidung, deren Anfechtbarkeit gesondert zu prüfen und zu beurteilen ist.« Einordnung: Das dem Ergänzungsantrag stattgebende Urteil ist ein selbständiges, anfechtbares Urteil; das gilt auch für Ergänzungsbeschlüsse, die mit Rekurs bekämpfbar sind, wenn die Entscheidung als selbständiger Beschluss anfechtbar wäre; modelliert in `ergaenzungsbeschlussMitRekursBekaempfbar`.
 * § 430, OGH **RS0041446** (`ECLI:AT:OGH0002:1953:RS0041446`, 3Ob618/53; 2Ob364/70; 1Ob126/70; 1Ob122/71; 5Ob65/72; 2Ob294/75; 4Ob306/78; 9ObA45/78; 7Ob593/92; 9ObA99/94; 4Ob511/94; 7Ob562/94; 7Ob2026/96h; 1Ob151/97f; 6Ob176/97v; 4Ob299/98v; 4Ob227/99g; 7Ob145/00z; 10Ob99/00g; 8Ob280/01m; 8ObA167/01v; 10Ob34/04d; 3Ob25/05f; 7Ob280/04h; 3Ob225/06v; 2Ob208/08i; 10ObS146/09g; 10ObS154/10k; 3Ob36/13k; 2Ob238/17i; 1Ob69/21k; 2021-11-16): »Stellt sich ein Postaufgabevermerk (§ 108 Abs 3 Geo), auf Grund dessen eine Revision vom OGH als verspätet zurückgewiesen wurde, nachträglich als unrichtig heraus, dann hat der OGH in analoger Anwendung des § 522 ZPO dem "Berichtigungsantrag" des Revisionswerbers Folge zu geben, seinen Zurückweisungsbeschluss aufzuheben und über die Revision sachlich zu entscheiden.« Einordnung: Stellt sich ein Postaufgabevermerk, auf Grund dessen der OGH eine Revision als verspätet zurückwies, nachträglich als unrichtig heraus, kann der OGH analog § 522 dem „Berichtigungsantrag“ folgen und die Zurückweisung aufheben; Revisionsverfahren, nicht modelliert.
 * § 430, OGH **RS0041471** (`ECLI:AT:OGH0002:1974:RS0041471`, 3Ob173/74; 3Ob38/84; 7Ob266/00v; 6Ob141/04k; 8Ob55/21b; 3Ob71/26a; 2026-06-23): »Die unvollständige Erledigung der Rekursanträge stellt einen Verfahrensmangel dar, der in analoger Anwendung des § 496 Abs 1 Z 1 ZPO mit Rekurs geltend gemacht werden kann.« Einordnung: Die unvollständige Erledigung der Rekursanträge ist ein Verfahrensmangel, der in analoger Anwendung des § 496 Abs 1 Z 1 mit Rekurs geltend gemacht werden kann; Rekursrecht, nicht modelliert.
-* § 430, OGH **RS0041530** (`ECLI:AT:OGH0002:1970:RS0041530`, 3Ob88/70; 5Ob169/74; 3Ob32/83; 2Ob679/85; 4Ob524/94; 9ObA14/01a; 7Ob262/03k; 6Ob99/08i; 2Ob179/09a; 8Ob1/15b; 7Ob121/15t; 6Ob128/20x; 5Ob216/21g; 2Ob46/24i; 6Ob54/26y; 2026-06-30): »Divergenzen zwischen der Urschrift und der Ausfertigung gerichtlicher Beschlüsse sind durch Berichtigung der Ausfertigung zu beseitigen. Bei bloßer Unrichtigkeit der Ausfertigung kann es zu keiner Abänderung dieser Entscheidung im Rechtsmittelwege kommen.« Einordnung: Divergenzen zwischen Urschrift und Ausfertigung werden durch Berichtigung der Ausfertigung beseitigt, bei bloßer Unrichtigkeit der Ausfertigung gibt es keine Abänderung im Rechtsmittelweg; modelliert in `abweichungDerAusfertigungImRechtsmittel`.
+* § 430, OGH **RS0041530** (`ECLI:AT:OGH0002:1970:RS0041530`, 3Ob88/70; 5Ob169/74; 3Ob32/83; 2Ob679/85; 4Ob524/94; 9ObA14/01a; 7Ob262/03k; 6Ob99/08i; 2Ob179/09a; 8Ob1/15b; 7Ob121/15t; 6Ob128/20x; 5Ob216/21g; 2Ob46/24i; 6Ob54/26y; 2026-06-30): »Divergenzen zwischen der Urschrift und der Ausfertigung gerichtlicher Beschlüsse sind durch Berichtigung der Ausfertigung zu beseitigen. Bei bloßer Unrichtigkeit der Ausfertigung kann es zu keiner Abänderung dieser Entscheidung im Rechtsmittelwege kommen.« Einordnung: Divergenzen zwischen Urschrift und Ausfertigung werden durch Berichtigung der Ausfertigung beseitigt, bei bloßer Unrichtigkeit der Ausfertigung gibt es keine Abänderung im Rechtsmittelweg; modelliert in `abweichungDerAusfertigungImRechtsmittel` (Eingabe: nur die Ausfertigung ist unrichtig, die Urschrift richtig).
 * § 430, OGH **RS0041597** (`ECLI:AT:OGH0002:1992:RS0041597`, 7Ob593/92; 4Ob2377/96d; 4Ob2379/96y; 5Ob13/05f; 9Ob44/08y; 3Ob151/08i; 2008-09-03): »Hat bereits eine Vorinstanz Verspätung eines Rechtsmittels angenommen, so kann dies nur mit einem Rechtsmittel und nicht mit einem Berichtigungsantrag bekämpft werden. SZ 60/192 gilt nur für Fälle, in denen der OGH unrichtig von einer Verspätung ausgegangen ist.« Einordnung: Hat bereits eine Vorinstanz die Verspätung eines Rechtsmittels angenommen, kann dies nur mit Rechtsmittel, nicht mit Berichtigungsantrag bekämpft werden; Rechtsmittelrecht, nicht modelliert.
 * § 430, OGH **RS0041765** (`ECLI:AT:OGH0002:1963:RS0041765`, 5Ob71/63; 7Ob721/83 (7Ob722/83); 4Ob153/83; 6Ob201/02f; 2Ob163/07w; 2008-02-14): »Im Falle der Berichtigung des Berufungsurteils in der nach § 528 Abs 1 ZPO unanfechtbaren Kostenentscheidung beginnt die Revisionsfrist nicht mit der Zustellung der berichtigten Ausfertigung der Berufungsentscheidung neu zu laufen.« Einordnung: Bei Berichtigung der unanfechtbaren Kostenentscheidung des Berufungsurteils beginnt die Revisionsfrist nicht neu; Frist des Rechtsmittels, nicht modelliert (die Hemmung durch den Ergänzungsantrag steht in `ergaenzungHemmtFristBeimBeschluss`).
 
@@ -61,7 +61,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zum Exekutionsverfah
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Zustellung an den Gegner (§ 427 Abs 2):** Der Text sagt „ist dem Gegner nur auf Ansuchen des Antragstellers zuzustellen“; ob die Zustellung ohne Ansuchen verboten oder nur nicht vorgeschrieben ist, sagt er nicht. Das Modell liest ‚nur auf Ansuchen‘ als Ausschluss ohne Ansuchen (`zustellungAnGegnerBeiAbweisung`: `ausgeschlossen`), mit Ansuchen `besteht` die Zustellung.
+* **Zustellung an den Gegner (§ 427 Abs 2):** Der Text sagt „ist dem Gegner nur auf Ansuchen des Antragstellers zuzustellen“; ob die Zustellung ohne Ansuchen verboten oder nur nicht vorgeschrieben ist, sagt er nicht. Das Modell liest ‚nur‘ als notwendige Bedingung (ohne Ansuchen `ausgeschlossen`) und lässt für den Fall mit Ansuchen die Lesart als Pflichtparameter offen (`Lesart427Abs2`: Zustellung geboten, `besteht`, oder nur die Bedingung erfüllt, `nichtGeregelt`; `zustellungAnGegnerBeiAbweisung`, `lesarten_427_verschieden`).
 * **Zwei Unterschriften (§ 429 Abs 1):** Der Text nennt den Vorsitzenden und „außerdem“ den Richter, der den Beschluss gefasst hat; ob beide Rollen dieselbe Person erfassen können, sagt er nicht. Das Modell nennt beide Funktionen (`urschriftUnterzeichner`).
 * **Zielverweisung (§ 430):** § 430 nennt Ausfertigungen, Auszüge, Berichtigung und Ergänzung und verweist auf §§ 418, 419, 423 und 424, ohne jeden Gegenstand einem Ziel zuzuordnen; das Modell ordnet nach dem Inhalt der Ziele zu.
 * **Nichtigkeit wegen Begründungsmangels (§ 428):** OLG Graz RG0000183 und OLG Innsbruck RL0000163 nehmen für einzelne Beschlüsse Nichtigkeit bei Mängeln der Begründung oder des Spruchs an, OGH RS0006676 verneint sie für abweisende Verfügungen im Außerstreitverfahren; die Rechtssätze betreffen verschiedene Verfahrensarten und Mängel, § 428 sagt zur Folge nichts. Das Modell bildet nur die Pflicht ab (`begruendungspflichtBeiBeschluss`).
@@ -92,15 +92,16 @@ Nicht abgebildet sind die Rechtsmittelfragen zu Beschlüssen (Rekursrecht, Revis
 Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 41 Mutanten, 36 gültig, 36 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition; zählen nicht).
 * **Sätze ohne brechenden Mutanten (5 von 15):** `begruendungsinhalt_monoton`, `beschluss_berichtigung_wie_urteil`, `beschluss_entscheidungswille_nie_berichtigbar`, `berichtigung430_beispiele`, `rechtsschutzbeduerfnis_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (gezielte Handmutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (5):** `fehlenWirdNichtigkeit`, `berichtigungDesBeschlussesMoeglich`, `ergaenzungHemmtFristBeimBeschluss`, `abweichungDerAusfertigungImRechtsmittel`, `berichtigungsantragRechtsschutzbeduerfnis`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
+* **Definitionen ohne gültigen Mutanten (4, Stand des ersten Laufs):** `fehlenWirdNichtigkeit`, `berichtigungDesBeschlussesMoeglich`, `ergaenzungHemmtFristBeimBeschluss`, `berichtigungsantragRechtsschutzbeduerfnis`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; offene Wertungen entscheiden; Zweige und Literale ändern), siehe unten: alle gebildet, gültig und getötet, 0 überlebt.
 * **Überlebende (0):** –
-* **Gezielte Handmutanten (15, alle gültig und getötet):**
+* **Gezielte Handmutanten (14 des ersten Laufs, alle gültig und getötet; zu den beiden nach dem Review geänderten Definitionen siehe den Nachlauf):**
   * `begruendungMussAntraegeUndSachverhaltEnthalten`: offen als nein entschieden; offen als ja entschieden: bricht `begruendungsinhalt_beispiele`, `begruendungsinhalt_monoton`.
   * `berichtigungDesBeschlussesMoeglich`: Offenbarkeit fest nein; Fehlerart fest; immer besteht: bricht `ausfertigung429_beispiele`, `berichtigung430_beispiele`, `beschluss_berichtigung_wie_urteil`, `beschluss_entscheidungswille_nie_berichtigbar`.
   * `ergaenzungHemmtFristBeimBeschluss`: nicht geregelt; besteht: bricht `ergaenzung_beschluss_beispiele`.
-  * `abweichungDerAusfertigungImRechtsmittel`: nicht geregelt; besteht: bricht `berichtigung430_beispiele`.
   * `berichtigungsantragRechtsschutzbeduerfnis`: ja besteht; nein nicht geregelt; offen als nein: bricht `berichtigung430_beispiele`, `rechtsschutzbeduerfnis_monoton`.
   * `fehlenWirdNichtigkeit`: Gericht nicht geregelt; Senatsmitglieder besteht; Parteien ausgeschlossen: bricht `ausfertigung429_beispiele`.
+
+* **Nachlauf nach dem Review (18. Dezember 2026, `tools/mutiere.py --def zustellungAnGegnerBeiAbweisung --def abweichungDerAusfertigungImRechtsmittel`, `-j 2`):** Beide Definitionen wurden nach dem Review geändert (Lesart `Lesart427Abs2` zu ‚nur auf Ansuchen‘, Eingabe und Fallunterscheidung zur Abweichung der Ausfertigung): 6 Mutanten, 6 gültig, 6 getötet, 0 überlebt, 0 ungültig; Definitionen ohne Killer und ohne gültigen Mutanten: keine. Die Sätze ohne brechenden Mutanten dieses Laufs betreffen nur Definitionen, die nicht mutiert wurden. Gezielte Handmutanten dazu (alle gültig und getötet): `abweichungDerAusfertigungImRechtsmittel`: Änderung im Rechtsmittelweg stets ausgeschlossen; Berichtigung stets `besteht`: bricht `berichtigung430_beispiele`. `zustellungAnGegnerBeiAbweisung`: ohne Ansuchen `nichtGeregelt`; Lesart ‚nur notwendige Bedingung‘ mit Ansuchen `besteht`: bricht `zustellung427_beispiele`, `zustellung_an_gegner_nur_auf_ansuchen`, `lesarten_427_verschieden`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -123,13 +124,27 @@ open AustrianLawLean.ZPO.Urteilsberichtigung419 (Fehlerart419 Luecke423)
 def bekanntgabeDurchZustellung (ausserhalbEinerTagsatzung : Bool) : Ausgang :=
   if ausserhalbEinerTagsatzung then .besteht else .nichtGeregelt
 
+/-- Die Lesart zu „nur auf Ansuchen“ in § 427 Abs 2: Der Text sagt „ist dem Gegner nur auf Ansuchen des Antragstellers zuzustellen“. ‚Nur‘ nennt eine notwendige Bedingung (ohne Ansuchen keine Zustellung); ob mit
+    Ansuchen die Zustellung zur Pflicht wird oder nur die Bedingung erfüllt ist, sagt der Text nicht. Pflichtparameter ohne Standardwert (Satz `lesarten_427_verschieden`).
+    * Wortlautfrage, keine Stelle des Gesetzes. -/
+inductive Lesart427Abs2 where
+  /-- Mit Ansuchen ist die Zustellung geboten („ist … zuzustellen“, auf Ansuchen). -/
+  | pflichtMitAnsuchen
+  /-- Das Ansuchen ist nur notwendige Bedingung; mit Ansuchen sagt der Text nichts weiter. -/
+  | nurNotwendigeBedingung
+  deriving DecidableEq, Repr
+
 /-- **§ 427 Abs 2:** Ein Bescheid, durch den ein Antrag einer Partei ohne vorhergehende Vernehmung des Gegners abgewiesen wird, ist dem Gegner nur auf Ansuchen des Antragstellers zuzustellen: Ohne
-    Ansuchen ist die Zustellung an den Gegner `ausgeschlossen`, mit Ansuchen `besteht` sie (Lesart: der Text sagt ‚ist zuzustellen‘ und knüpft nur an das Ansuchen). Wurde der Gegner vernommen oder der Antrag nicht
-    abgewiesen, regelt der Absatz nichts (`nichtGeregelt`). Eine Klage, die von Amts wegen wegen Unzuständigkeit zurückgewiesen wird, ist ein solcher Fall (OGH RS0041455: Zustellung nur an den Kläger).
+    Ansuchen ist die Zustellung an den Gegner `ausgeschlossen` (‚nur‘: notwendige Bedingung). Mit Ansuchen hängt der Ausgang von der Lesart `l` ab: `besteht` nach der Lesart ‚Pflicht mit Ansuchen‘, `nichtGeregelt` nach der
+    Lesart ‚nur notwendige Bedingung‘. Wurde der Gegner vernommen oder der Antrag nicht abgewiesen, regelt der Absatz nichts (`nichtGeregelt`). Eine Klage, die von Amts wegen wegen Unzuständigkeit zurückgewiesen wird,
+    ist ein solcher Fall (OGH RS0041455: Zustellung nur an den Kläger).
     * @key p427/abs2 -/
-def zustellungAnGegnerBeiAbweisung (abgewiesenOhneVernehmungDesGegners ansuchenDesAntragstellers : Bool) : Ausgang :=
+def zustellungAnGegnerBeiAbweisung (l : Lesart427Abs2) (abgewiesenOhneVernehmungDesGegners ansuchenDesAntragstellers : Bool) : Ausgang :=
   if !abgewiesenOhneVernehmungDesGegners then .nichtGeregelt
-  else if ansuchenDesAntragstellers then .besteht else .ausgeschlossen
+  else if !ansuchenDesAntragstellers then .ausgeschlossen
+  else match l with
+    | .pflichtMitAnsuchen => .besteht
+    | .nurNotwendigeBedingung => .nichtGeregelt
 
 /-! ## Begründung der Beschlüsse (§ 428) -/
 
@@ -250,10 +265,24 @@ def auszugAusBeschlussVollstaendig (beschlussspruch gerichtUndRichter parteien :
 def auszugAusBeschlussErteilbar (ausfertigungenAnParteienZugestellt : Bool) : Ausgang :=
   AustrianLawLean.ZPO.Urteilsfaellung412.auszugErteilbar ausfertigungenAnParteienZugestellt
 
-/-- Eine bloße Unrichtigkeit der Ausfertigung bei richtiger Urschrift kann nicht im Rechtsmittelweg geändert werden (OGH RS0041530, LG Klagenfurt RKL0000007): Die Abweichung wird durch Berichtigung der Ausfertigung
-    beseitigt (`besteht`), eine Änderung der Entscheidung im Rechtsmittelweg ist `ausgeschlossen`.
+/-- Der Weg, auf dem eine Abweichung zwischen Urschrift und Ausfertigung behoben werden soll. -/
+inductive Abhilfe430 where
+  /-- Berichtigung der Ausfertigung. -/
+  | berichtigungDerAusfertigung
+  /-- Änderung der Entscheidung im Rechtsmittelweg. -/
+  | aenderungImRechtsmittelweg
+  /-- Ein anderer Weg. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- Eine bloße Unrichtigkeit der Ausfertigung bei richtiger Urschrift (Eingabe `nurAusfertigungUnrichtigUrschriftRichtig`) kann nicht im Rechtsmittelweg geändert werden (OGH RS0041530, LG Klagenfurt RKL0000007):
+    Die Abweichung wird durch Berichtigung der Ausfertigung beseitigt (`besteht`), eine Änderung der Entscheidung im Rechtsmittelweg ist `ausgeschlossen`; für einen anderen Weg oder bei unrichtiger Urschrift sagen die
+    Rechtssätze nichts (`nichtGeregelt`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 430. -/
-def abweichungDerAusfertigungImRechtsmittel : Ausgang := .ausgeschlossen
+def abweichungDerAusfertigungImRechtsmittel (nurAusfertigungUnrichtigUrschriftRichtig : Bool) : Abhilfe430 → Ausgang
+  | .berichtigungDerAusfertigung => if nurAusfertigungUnrichtigUrschriftRichtig then .besteht else .nichtGeregelt
+  | .aenderungImRechtsmittelweg => if nurAusfertigungUnrichtigUrschriftRichtig then .ausgeschlossen else .nichtGeregelt
+  | .anderer => .nichtGeregelt
 
 /-- Das Rechtsschutzbedürfnis ist Voraussetzung der Zulässigkeit eines Berichtigungsantrags (OGH RS0037976): Fehlt es feststehend, ist der Antrag `ausgeschlossen`; ist es gegeben, folgt daraus nicht schon die
     Zulässigkeit (`nichtGeregelt`); offen bleibt `offen`.
@@ -276,13 +305,21 @@ def ergaenzungsbeschlussMitRekursBekaempfbar (alsSelbstaendigerBeschlussAnfechtb
     ist so ein Fall, RS0041455: ohne Ansuchen keine Zustellung an den Beklagten). -/
 theorem zustellung427_beispiele :
     bekanntgabeDurchZustellung true = .besteht ∧ bekanntgabeDurchZustellung false = .nichtGeregelt ∧
-    zustellungAnGegnerBeiAbweisung true false = .ausgeschlossen ∧ zustellungAnGegnerBeiAbweisung true true = .besteht ∧
-    zustellungAnGegnerBeiAbweisung false false = .nichtGeregelt ∧ zustellungAnGegnerBeiAbweisung false true = .nichtGeregelt := by decide
+    zustellungAnGegnerBeiAbweisung .pflichtMitAnsuchen true false = .ausgeschlossen ∧ zustellungAnGegnerBeiAbweisung .pflichtMitAnsuchen true true = .besteht ∧
+    zustellungAnGegnerBeiAbweisung .nurNotwendigeBedingung true false = .ausgeschlossen ∧ zustellungAnGegnerBeiAbweisung .nurNotwendigeBedingung true true = .nichtGeregelt ∧
+    zustellungAnGegnerBeiAbweisung .pflichtMitAnsuchen false false = .nichtGeregelt ∧ zustellungAnGegnerBeiAbweisung .pflichtMitAnsuchen false true = .nichtGeregelt ∧
+    zustellungAnGegnerBeiAbweisung .nurNotwendigeBedingung false true = .nichtGeregelt := by decide
 
-/-- ‚Nur auf Ansuchen‘: Ist der Antrag ohne Vernehmung des Gegners abgewiesen worden, entscheidet allein das Ansuchen über die Zustellung an den Gegner. -/
-theorem zustellung_an_gegner_nur_auf_ansuchen (a : Bool) :
-    zustellungAnGegnerBeiAbweisung true a = (if a then .besteht else .ausgeschlossen) := by
-  cases a <;> rfl
+/-- ‚Nur auf Ansuchen‘: Ist der Antrag ohne Vernehmung des Gegners abgewiesen worden, ist die Zustellung an den Gegner ohne Ansuchen nach jeder Lesart `ausgeschlossen`; mit Ansuchen entscheidet die Lesart. -/
+theorem zustellung_an_gegner_nur_auf_ansuchen (l : Lesart427Abs2) :
+    zustellungAnGegnerBeiAbweisung l true false = .ausgeschlossen ∧
+    zustellungAnGegnerBeiAbweisung l true true = (match l with | .pflichtMitAnsuchen => .besteht | .nurNotwendigeBedingung => .nichtGeregelt) := by
+  cases l <;> exact ⟨rfl, rfl⟩
+
+/-- Die beiden Lesarten zu „nur auf Ansuchen“ unterscheiden sich in dem Fall, dass der Antragsteller das Ansuchen stellt: Nach der einen ist die Zustellung geboten (`besteht`), nach der anderen sagt der Text nichts
+    (`nichtGeregelt`); das Modell entscheidet nicht. -/
+theorem lesarten_427_verschieden :
+    zustellungAnGegnerBeiAbweisung .pflichtMitAnsuchen true true ≠ zustellungAnGegnerBeiAbweisung .nurNotwendigeBedingung true true := by decide
 
 /-- Begründungspflicht: bei widerstreitenden Anträgen und bei Abweisung; bei einem anderen Beschluss (etwa der Bestellung eines Sachverständigen) regelt der Absatz nichts. -/
 theorem begruendung428_beispiele :
@@ -342,7 +379,11 @@ theorem beschluss_entscheidungswille_nie_berichtigbar (w : Wertung) :
 theorem berichtigung430_beispiele :
     berichtigungDesBeschlussesMoeglich .schreibOderRechnungsfehler .nein = .besteht ∧ berichtigungDesBeschlussesMoeglich .andereUnrichtigkeit .offen = .offen ∧
     berichtigungDesBeschlussesMoeglich .abweichungDerAusfertigung .nein = .besteht ∧
-    abweichungDerAusfertigungImRechtsmittel = .ausgeschlossen ∧
+    abweichungDerAusfertigungImRechtsmittel true .aenderungImRechtsmittelweg = .ausgeschlossen ∧
+    abweichungDerAusfertigungImRechtsmittel true .berichtigungDerAusfertigung = .besteht ∧
+    abweichungDerAusfertigungImRechtsmittel false .aenderungImRechtsmittelweg = .nichtGeregelt ∧
+    abweichungDerAusfertigungImRechtsmittel false .berichtigungDerAusfertigung = .nichtGeregelt ∧
+    abweichungDerAusfertigungImRechtsmittel true .anderer = .nichtGeregelt ∧
     berichtigungsantragRechtsschutzbeduerfnis .nein = .ausgeschlossen ∧ berichtigungsantragRechtsschutzbeduerfnis .ja = .nichtGeregelt ∧
     berichtigungsantragRechtsschutzbeduerfnis .offen = .offen := by decide
 
