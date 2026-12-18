@@ -131,3 +131,7 @@ Der Review steht in `reviews/2026-12-18-gruppe-adr-kundmachungen-review.md` (Com
 **Handmutanten der Daten** (in `adr_handmutanten_felder` als Satz): `seite` bei Nr. 232/1996, `staaten` bei Nr. 564/1995 und Nr. 120/1990, `stelle` bei Nr. 120/1990 (zwei Arten) werden von den Konsistenzsätzen gefangen; Frankreich statt Vereinigtes Königreich bei Nr. 120/1990 und eine verkürzte `grundlage` bei Nr. 564/1995 von der Ratsche `adr_felder_zaehlt`.
 
 **Offen:** K5 (Unterzeichnung 1995/96 nicht gelesen); Staaten bei einem Widerruf haben keine zweite Quelle (nur die Ratsche); Linkprüfung der Namen in Code-Schrift gegen die API nicht gelaufen (kein Webseitenbau, nur nachgesehen, dass die neuen Namen eindeutig sind); `--zwischen-neu` nicht gelaufen.
+
+## Gate (18. 12. 2026)
+
+Erster Lauf auf 8027cb2e: `src` rot (acht zitierte Fassungen fehlten in `stand/`), dadurch auch `neg` (Grundprobe). Nach dem Fix (649599ce, main gemergt) volles Gate grün: build, src, ax, ris, richtlinien, verweise, hoeflich, snap, links, kern, size, dot, neg, golden, karte, stellen, hinweise, zitate und werkzeuge.
