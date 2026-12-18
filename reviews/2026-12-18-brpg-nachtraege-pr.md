@@ -4,9 +4,8 @@ Zwei Prüfungen durch Claude-Subagenten (Gemini nicht verfügbar): A Gesetz gege
 
 ## A: Gesetz, Modell, Prosa
 Geprüft: der Diff gegen `upstream/main`.
-(`AnerkennungAllaussagen`, `WiederholungAllaussagen`, `Zugang`, `Fragen/BerufsreifepruefungAnerkennung`, `site/module.md`), die
-`NOR40192072` (§ 7), `NOR40192069` (§ 3), `NOR40275529` (§ 1). Die ErläutRV (368 BlgNR XXVIII. GP, 577 BlgNR XXIII. GP,
-975 BlgNR XXII. GP) liegen weder im Cache noch in `sources/`; ich konnte sie nicht lesen und prüfe nur, ob die Prosa mehr sagt,
+Normtexte: `.ris-cache/NOR40275531` (§ 8b), `NOR40192074` (§ 9), `NOR40192072` (§ 7), `NOR40192069` (§ 3), `NOR40275529` (§ 1). Die ErläutRV (368 BlgNR XXVIII. GP, 577 BlgNR XXIII. GP,
+975 BlgNR XXII. GP) lagen dem Prüfer nicht vor (der Verfasser hat die tragenden Stellen am 18. 12. 2026 auf parlament.gv.at nachgelesen); der Prüfer prüft nur, ob die Prosa mehr sagt,
 als ihre eigenen Zitate tragen. Nicht kompiliert (nur gelesen).
 
 ## Gesamtbild
