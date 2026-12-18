@@ -80,7 +80,8 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/KOVG/Minderung.lean",
-        "AustrianLawLean/KOVG/Rente.lean"
+        "AustrianLawLean/KOVG/Rente.lean",
+        "AustrianLawLean/KOVG/RenteAllaussagen.lean"
       ]
     },
     {
@@ -106,7 +107,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KOVG/Rente.lean"
+        "AustrianLawLean/KOVG/Rente.lean",
+        "AustrianLawLean/KOVG/RenteAllaussagen.lean"
       ]
     }
   ],

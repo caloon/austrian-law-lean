@@ -79,6 +79,15 @@ theorem frage_ruhepause_zwei_mal_15 :
     LAG.Ruhezeit.ruhepauseGenuegt 540 false [15, 15] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [15, 15] = true := by
   decide
 
+/-- **Frage:** Ich arbeite neun Stunden am Tag und habe eine Pause von 20 und eine von 10 Minuten. Das sind zusammen 30 Minuten: Reicht das?
+    **Antwort:** Nein, nach der Lesart des Modells (**Lesart**, Issue #927): § 162 Satz 1 LAG verlangt „eine Ruhepause von mindestens einer halben Stunde“, Satz 2 lässt (Lesart) nur zwei Pausen von je einer Viertelstunde zu, und
+    eine andere Teilung kann nach Satz 3 durch Kollektivvertrag oder Betriebsvereinbarung zugelassen werden (nicht modelliert; dass sonst keine andere Teilung gilt, ist Lesart). Eine Entscheidung zu § 162 LAG 2021 wurde im RIS nicht gefunden; auch zu § 11 AZG fand sich keine zur Zusammenrechnung (RS0102995 verlangt nur, dass die Pausen im Voraus umfangmäßig feststehen, und trägt diese Antwort nicht). Mit einer abweichenden Regelung nach Satz 3 kann es anders sein.
+    Zum Vergleich die andere Lesart (`LAG.Ruhezeit.ruhepauseGenuegtSumme`: Pausen werden zusammengezählt, die Summe von 30 Minuten genügt): Nach ihr genügte 20 + 10, nach dem Modell nicht; das Beispiel zeigt nur den Unterschied und entscheidet ihn nicht. -/
+theorem frage_ruhepause_zwanzig_zehn :
+    LAG.Ruhezeit.ruhepauseGenuegt 540 false [20, 10] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [20, 10] = false ∧
+    LAG.Ruhezeit.ruhepauseGenuegtSumme 540 false [20, 10] = true := by
+  decide
+
 /-- **Frage:** Im Schichtbetrieb auf einem Gutsbetrieb habe ich in vier Wochen zweimal nur 24 Stunden Wochenruhe, dafür zweimal 48 Stunden. Ist das zulässig?
     **Antwort:** Ja. Die wöchentliche Ruhezeit darf in den Fällen des § 163 Abs 4 bis auf 24 Stunden gekürzt werden, wenn (Fall des Abs 4 als gegeben angenommen) in einem Durchrechnungszeitraum von vier Wochen im Durchschnitt 36 Stunden gesichert sind (Abs 5): 24 + 24 + 48 + 48 = 144 Stunden, Durchschnitt genau 36.
     Nur eine Stunde weniger (24, 24, 48, 47) genügt nicht. -/

@@ -294,7 +294,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean",
+        "AustrianLawLean/BKUVG/HinterbliebenenrenteAllaussagen.lean"
       ],
       "notiz": "Witwen(Witwer)rente 20 oder 40 v. H., Abfertigung 35-fach, Wiederaufleben nach 2,5 Jahren"
     },
@@ -308,7 +309,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean",
+        "AustrianLawLean/BKUVG/HinterbliebenenrenteAllaussagen.lean"
       ],
       "notiz": "Waisenrente 20 v. H. einfach, 30 v. H. doppelt verwaist (OGH RS0084457)"
     },
@@ -322,7 +324,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean",
+        "AustrianLawLean/BKUVG/HinterbliebenenrenteAllaussagen.lean"
       ],
       "notiz": "Höchstausmaß 80 v. H. der Bemessungsgrundlage, verhältnismäßige Kürzung"
     }
