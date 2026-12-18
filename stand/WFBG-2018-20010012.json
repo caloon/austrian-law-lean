@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean",
+        "AustrianLawLean/WFBG/BeitragAllaussagen.lean"
       ],
       "notiz": "Abgabepflichtige; ab 2027 gleichlautend"
     },
@@ -28,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean",
+        "AustrianLawLean/WFBG/BeitragAllaussagen.lean"
       ],
       "notiz": "Bemessungsgrundlage und Tarifvorbehalt; ab 2027 gleichlautend"
     }

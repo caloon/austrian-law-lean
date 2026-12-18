@@ -15,7 +15,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean",
+        "AustrianLawLean/WFBG/BeitragAllaussagen.lean"
       ],
       "land": "Tirol",
       "notiz": "Tarif 0,5 Prozent"

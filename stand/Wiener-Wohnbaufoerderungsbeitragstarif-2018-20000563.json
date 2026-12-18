@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean",
+        "AustrianLawLean/WFBG/BeitragAllaussagen.lean"
       ],
       "land": "Wien",
       "notiz": "Abs 1: Tarif 0,75 Prozent; Fassung ab 1.1.2026"
