@@ -23,7 +23,7 @@ def forscherin52 : ProfilA :=
     **Antwort:** Ja, im Modell genau 70: Qualifikation 40 (PhD 40, Forschung 20, gedeckelt auf 40), Erfahrung
     20 (zwei Halbjahre in Österreich zu je 10), Sprache 10, Alter 0 (ab 46 Jahren). Schon mit einem MINT-Abschluss statt PhD und ohne
     Forschung wären es nur 60. Die zehn Punkte je Halbjahr in Österreich folgen dem Tabellenwortlaut (Annahme 4
-    in `AuslBG.Punkte`). Das Alter allein schließt die Mindestpunkte in keiner Anlage aus (`alter_sperrt_nicht`); ob die
+    in `AuslBG.Punkte`). Das Alter allein schließt im Modell die Mindestpunkte in keiner Anlage aus (`alter_allein_sperrt_im_modell_nicht`; das Modell koppelt Alter und Berufserfahrung nicht); ob die
     Beschäftigung Ihrer Qualifikation entspricht und § 4 Abs 1 AuslBG (ohne Z 1) erfüllt ist, prüft das
     Modell nicht aus den Punkten. -/
 theorem frage_phd_ueber_45 :
@@ -40,9 +40,13 @@ def erfahrenOhneQualifikation : ProfilA :=
 /-- **Frage:** Ich habe keinen Studienabschluss der Anlage A, kein Führungsgehalt, keine Forschung und keine Auszeichnung, dafür
     sehr viel Berufserfahrung in Österreich, gutes Deutsch, bin 30 und habe in Österreich ein ganzes Studium
     absolviert (aber ohne Abschluss). Reichen die Punkte der Anlage A irgendwann?
-    **Antwort:** Nein. Ohne Qualifikationspunkte sind in Anlage A höchstens 60 Punkte möglich (Erfahrung 20,
+    **Antwort:** Im Modell nein; es führt das Studium in Österreich (bis 10 Punkte) und den Abschluss (Qualifikation, mindestens 20 Punkte)
+    getrennt führt. Ohne Qualifikationspunkte sind in Anlage A höchstens 60 Punkte möglich (Erfahrung 20,
     Sprache 10, Alter 20, Studium in Österreich 10), gefordert sind 70. Das gilt für jede Eingabe
-    (`anlageA_ohne_qualifikation_nie_70`), nicht nur für dieses Profil. -/
+    (`anlageA_ohne_qualifikation_nie_70`), nicht nur für dieses Profil. Die Schranke 60 ist eine Modellschranke: Anlage A nennt das
+    Studium in Österreich „gesamtes Diplom- oder Bachelor- und Masterstudium“; ein solches vollendetes Studium schließt praktisch einen Abschluss ein, und dann kämen
+    Qualifikationspunkte hinzu (ob der Abschluss die Anforderung „vierjährige Mindestdauer“ der Anlage A erfüllt, ist eine Frage des Einzelfalls und
+    nicht modelliert). Das Profil „ganzes Studium ohne Abschluss“ ist daher eine Modellkombination, kein typischer Fall. -/
 theorem frage_ohne_qualifikation_anlage_a :
     (∀ p : ProfilA, qualifikationA p = 0 → punkteA p < mindestpunkteA) ∧
     punkteA erfahrenOhneQualifikation = 60 := by

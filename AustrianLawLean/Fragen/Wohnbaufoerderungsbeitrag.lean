@@ -25,13 +25,16 @@ open AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag AustrianLawLean.WFBG.Beitrag
     **Antwort:** Nein (Annahmen: Wien, Höchstbeitragsgrundlage 2026, laufendes Entgelt, Rundung nach unten). Die Bemessungsgrundlage ist
     je Dienstverhältnis begrenzt (§ 2 Abs 1 letzter Satz WFBG 2018): Jede Stelle hat für sich 5 000 Euro Bemessungsgrundlage, beide liegen
     unter der Höchstbeitragsgrundlage von 6 930 Euro, zusammen sind es 10 000 Euro; in Wien zahlt man je Stelle 37,50 Euro. Hätte eine einzige
-    Stelle 10 000 Euro gezahlt, wären es nur 6 930 Euro Bemessungsgrundlage und 51,97 Euro Beitrag (`bemessung_zwei_dienstverhaeltnisse` gilt
-    für alle Entgelte). -/
+    Stelle 10 000 Euro gezahlt, wären es nur 6 930 Euro Bemessungsgrundlage und 51,97 Euro Beitrag. Für alle Entgelte zeigt `bemessung_zwei_dienstverhaeltnisse` (erster Teil
+    des Satzes), dass die Summe der beiden Bemessungsgrundlagen nie kleiner ist als die Bemessungsgrundlage des zusammengerechneten Entgelts; hier ist sie echt größer. Eine
+    Mehrfachversicherung nach dem ASVG ist nicht Gegenstand von § 2 Abs 1 WFBG 2018 und im Modell nicht erfasst. -/
 theorem frage_zwei_stellen :
+    (∀ a b : Nat, bemessung ASVG.Beitragsgrundlage.hbgTag2026 (a + b) ≤
+      bemessung ASVG.Beitragsgrundlage.hbgTag2026 a + bemessung ASVG.Beitragsgrundlage.hbgTag2026 b) ∧
     bemessung ASVG.Beitragsgrundlage.hbgTag2026 500000 + bemessung ASVG.Beitragsgrundlage.hbgTag2026 500000 = 1000000 ∧
     bemessung ASVG.Beitragsgrundlage.hbgTag2026 1000000 = 693000 ∧
-    beitrag .wien 500000 = some 3750 ∧ beitrag .wien 693000 = some 5197 := by
-  decide
+    beitrag .wien 500000 = some 3750 ∧ beitrag .wien 693000 = some 5197 :=
+  ⟨bemessung_zwei_dienstverhaeltnisse _, by decide⟩
 
 open AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag AustrianLawLean.WFBG.BeitragAllaussagen in
 /-- **Frage:** Zahle ich in Wien auf dieselbe Bemessungsgrundlage mehr Wohnbauförderungsbeitrag als in Tirol?

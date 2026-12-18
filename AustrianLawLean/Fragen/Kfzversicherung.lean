@@ -92,8 +92,9 @@ theorem frage_summe_bus_plaetze :
 open KHVG.Versicherungssumme in
 open KHVG.VersicherungssummeAllaussagen in
 /-- **Frage:** Bei einem Unfall mit einem Pkw hat das Opfer 7 000 000 Euro Personenschaden, sonst nichts. Zahlt die Versicherung nur bis 6 450 000 Euro?
-    **Antwort:** Nein, im Modell (Lesart; der Wortlaut sagt es nicht ausdrücklich): Die 6 450 000 Euro sind der Teil, der innerhalb der Pauschalsumme „jedenfalls“ für Personenschäden voll zu decken ist
-    (§ 9 Abs 4 Z 1 lit d KHVG), keine Obergrenze. Gedeckt sind Personen- und Sachschäden zusammen bis 7 790 000 Euro (§ 9 Abs 2, 3 Z 4 KHVG). Das ist die
+    **Antwort:** Im Modell (Lesart): nein; offen, denn der Wortlaut sagt es nicht ausdrücklich. Das Gesetz sagt „jedenfalls … voll zu decken“ (Mindestgarantie); das Modell liest die
+    6 450 000 Euro als den Teil, der innerhalb der Pauschalsumme für Personenschäden voll zu decken ist
+    (§ 9 Abs 4 Z 1 lit d KHVG), und nicht als Obergrenze. Gedeckt sind Personen- und Sachschäden zusammen bis 7 790 000 Euro (§ 9 Abs 2, 3 Z 4 KHVG). Das ist die
     **Lesart** des Moduls `Versicherungssumme`; Rechtsprechung dazu ist nicht gefunden (`gedeckt_ohne_teilgrenzen`, `gedeckt_voll_gdw`). Angenommen: ein Pkw als „alle anderen Fahrzeuge“, kein Gefahrgut, keine höhere vereinbarte Summe, die Summe steht für den Fall allein zur Verfügung. -/
 theorem frage_personenschaden_ueber_teil :
     personenTeil { art := .sonstiges } < 700000000 ∧

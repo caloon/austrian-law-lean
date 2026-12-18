@@ -4,7 +4,9 @@ import AustrianLawLean.KHVG.Versicherungssumme
 # Allaussagen zur gesetzlichen Versicherungssumme der Kfz-Haftpflicht (Ergänzung zu `KHVG/Versicherungssumme.lean`)
 
 Fassung: wie `KHVG/Versicherungssumme.lean` (RIS, geltende Fassung am 5. Dezember 2026, KHVG 1994, Gesetzesnummer 10012323: § 9
-`NOR40256446`, § 10 `NOR12154635`). Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition. Wortlaut von § 9 Abs 3 bis 6 und
+`NOR40256446`, § 10 `NOR12154635`). Für die Begriffsbestimmung „Omnibus“ (Bemerkung bei `omnibus_lkw`) kommt dazu: KFG 1967 (Gesetzesnummer 10011384) § 2 (`NOR40277000`, am 18. Dezember 2026
+im RIS gelesen): „7. Omnibus ein Kraftwagen (Z. 3), der nach seiner Bauart und Ausrüstung zur Beförderung von Personen bestimmt ist und außer dem Lenkerplatz für mehr als acht Personen Plätze aufweist;“.
+Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition. Wortlaut von § 9 Abs 3 bis 6 und
 § 10, die Lesart zu § 9 Abs 4 Z 1 lit b und die Rechtsprechung stehen im Kopf von `KHVG/Versicherungssumme.lean`; hier wird nichts davon neu
 behauptet. Die Beispiele dort prüfen einzelne Fahrzeuge und Beträge (`decide`); hier stehen Aussagen **für alle Platzzahlen, Schäden und
 Kapitalwerte**.
@@ -22,13 +24,15 @@ Kapitalwerte**.
   vom Platz 19 an bei Platz 20, 25, 30, … (jeweils der erste Platz einer neuen Fünfergruppe über 19) um genau 3 900 000 Euro, sonst nie. Der Omnibusanhänger steigt ab Platz
   11, dann 16, 21, … Der Lkw springt von acht auf neun Plätze um 7 790 000 Euro (Z 4 gegen Z 1).
 * **Monotonie in den Plätzen (`pauschal_monoton_plaetze`):** Für jede Fahrzeugart gilt: Mehr Plätze machen die Pauschalsumme nie kleiner.
-* **Untergrenze (`pauschal_mindestens`, `gesamtsumme_mindestens`; die Sätze der Pauschalsumme gelten für jeden Wert des Feldes `gefahrgut`, das die Rechnung nicht liest, also nur für Fahrzeuge ohne Gefahrgut im Sinn von Abs 6):** Jedes Fahrzeug hat im Modell eine Pauschalsumme von mindestens 7 790 000 Euro,
-  samt Vermögenschäden mindestens 7 870 000 Euro; der Omnibus mit höchstens acht Plätzen hat im Modell das Doppelte des Lkw gleicher Platzzahl
-  (`omnibus_lkw`: ab neun Plätzen sind beide gleich; nach der Begriffsbestimmung des § 2 Abs 1 Z 7 KFG 1967 hat ein Omnibus außer dem Lenkerplatz Plätze für mehr als acht Personen, dort kommt der Fall also nicht vor; ob dieser Begriff für das KHVG gilt, ist nicht geprüft, das Modell kennt keine Untergrenze). Das folgt aus dem Wortlaut von Abs 3 Z 1 („Omnibusse mit nicht mehr als 19 Plätzen“, keine Untergrenze)
-  und ist Lesart des Wortlauts, nicht Rechtsprechung.
+* **Untergrenze (`pauschal_mindestens`, `gesamtsumme_mindestens`, beide für Fahrzeuge ohne Gefahrgut: Hypothese `f.gefahrgut = false`; die Rechnung liest das Feld nicht, Abs 6 ist mit `gedeckt` nicht verbunden):** Jedes Fahrzeug ohne Gefahrgut hat im Modell eine Pauschalsumme von mindestens 7 790 000 Euro,
+  samt Vermögenschäden mindestens 7 870 000 Euro.
+* **Omnibus bis acht Plätze (`omnibus_lkw`, Modellfolge):** Das Modell kennt für den Omnibus keine Untergrenze der Platzzahl; so hätte ein Omnibus mit höchstens acht Plätzen das
+  Doppelte des Lkw gleicher Platzzahl (ab neun Plätzen sind beide gleich). Das folgt aus dem Wortlaut von Abs 3 Z 1 („Omnibusse mit nicht mehr als 19 Plätzen“, keine Untergrenze)
+  und ist Lesart des Wortlauts, nicht Rechtsprechung. Nach § 2 Abs 1 Z 7 KFG 1967 (`NOR40277000`, Wortlaut im Kopf oben) weist ein Omnibus außer dem Lenkerplatz Plätze für mehr als acht Personen auf; der
+  Fall bis acht Plätze kommt danach nicht vor, sofern dieser Begriff für das KHVG gilt (das ist nicht geprüft). Der Satz ist deshalb eine Aussage über das Modell, keine über Omnibusse.
 * **Deckung (`gedeckt`):** Der Versicherer deckt nie mehr als den Schaden (`gedeckt_le_schaden`) und nie mehr als die Gesamtsumme
   (`gedeckt_le_gesamtsumme`); mehr Schaden bedeutet nie weniger Deckung (`gedeckt_monoton`). Der Schaden ist **genau dann** voll gedeckt, wenn Personen- und
-  Sachschäden zusammen die Pauschalsumme und die Vermögenschäden 80 000 Euro nicht übersteigen (`gedeckt_voll_gdw`). Die Beträge des Abs 4 sind Untergrenzen innerhalb der Pauschalsumme
+  Sachschäden zusammen die Pauschalsumme und die Vermögenschäden 80 000 Euro nicht übersteigen (`gedeckt_voll_gdw`, ausgewiesene Umformung der Definition von `gedeckt` mit `min`). Die Beträge des Abs 4 sind Untergrenzen innerhalb der Pauschalsumme
   („jedenfalls … voll zu decken“), keine Obergrenzen je Schadensart: Ein Personenschaden über dem Personenteil ist gedeckt, solange die Pauschalsumme reicht
   (`gedeckt_ohne_teilgrenzen`; das ist die **Lesart** des Moduls `Versicherungssumme`, `gedeckt` rechnet Personen- und Sachschäden zusammen gegen die
   Pauschalsumme nach Abs 2).
@@ -41,7 +45,7 @@ Kapitalwerte**.
 Die Sätze zu `stufen`, den Pauschalsummen, den Sprungstellen und der Rente sind Folgerungen aus den Definitionen im Modul `Versicherungssumme`, keine bloßen
 Entfaltungen mit `rfl`; die geschlossenen Formen (`pauschal_omnibus` u. a.) entfalten die Definition in je einer Fahrzeugart und sind als **ausgewiesene Entfaltung**
 gekennzeichnet. Das Feld `Fahrzeug.gefahrgut` liest keine Definition des Moduls `Versicherungssumme`; § 9 Abs 6 (`gefahrgutSummen`) ist mit `gedeckt` nicht verbunden. Das ist hier nicht
-behoben. `gefahrgut_sach_ueber_sachteil` ist nur ein Zahlenvergleich (Abs 6 Z 3 gegen den Sachteil des Abs 4 Z 2) und belegt nicht, dass `gedeckt` Gefahrgut ignoriert; dass `gedeckt` nur für Fahrzeuge ohne Gefahrgut gilt, sagt der Docstring von `gedeckt`.
+behoben; dass `gedeckt` nur für Fahrzeuge ohne Gefahrgut gilt, sagt der Docstring von `gedeckt`, und die Untergrenzen dieses Moduls setzen es voraus.
 
 ## Nicht bewiesen
 
@@ -50,7 +54,7 @@ behoben. `gefahrgut_sach_ueber_sachteil` ist nur ein Zahlenvergleich (Abs 6 Z 3 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 Abs 3 bis 6, § 10 KHVG (Allaussagen) | `stufen_angefangen`, `pauschal_monoton_plaetze`, `gedeckt_voll_gdw`, `rente_verhaeltnis`
+-- Modultabelle: § 9 Abs 3 bis 6, § 10 KHVG (Allaussagen) | `stufen_angefangen`, `pauschal_monoton_plaetze`, `gedeckt_ohne_teilgrenzen`, `rente_verhaeltnis`
 
 namespace AustrianLawLean.KHVG.VersicherungssummeAllaussagen
 
@@ -134,7 +138,7 @@ theorem pauschal_lkw_sprung_bei_neun (g : Bool) :
   rw [pauschal_lkw, pauschal_lkw]
   decide
 
-/-- Der Omnibus hat bis acht Plätze das Doppelte des Lkw gleicher Platzzahl, ab neun Plätzen sind beide gleich (Lesart des Wortlauts von Abs 3 Z 1: keine Untergrenze der Platzzahl für den Omnibus). -/
+/-- Modellfolge (kein Schlüsselsatz): Der Omnibus hat bis acht Plätze das Doppelte des Lkw gleicher Platzzahl, ab neun Plätzen sind beide gleich (Lesart des Wortlauts von Abs 3 Z 1: keine Untergrenze der Platzzahl für den Omnibus). Nach § 2 Abs 1 Z 7 KFG 1967 (`NOR40277000`) hat ein Omnibus außer dem Lenkerplatz Plätze für mehr als acht Personen; der Fall bis acht Plätze kommt dann nicht vor (ob der Begriff für das KHVG gilt, ist nicht geprüft). Ausgewiesene Entfaltung der geschlossenen Formen. -/
 theorem omnibus_lkw (p : Nat) (g : Bool) :
     pauschal { art := .omnibus, plaetze := p, gefahrgut := g } =
       pauschal { art := .lkw, plaetze := p, gefahrgut := g } + (if p ≤ 8 then 779000000 else 0) := by
@@ -164,17 +168,18 @@ theorem pauschal_monoton_plaetze (a : Art) (p q : Nat) (g : Bool) (h : p ≤ q) 
   · rw [pauschal_sonstiges, pauschal_sonstiges]
     exact Nat.le_refl _
 
-/-- Jedes Fahrzeug hat im Modell eine Pauschalsumme von mindestens 7 790 000 Euro. -/
-theorem pauschal_mindestens (f : Fahrzeug) : 779000000 ≤ pauschal f := by
+/-- Jedes Fahrzeug ohne Gefahrgut hat im Modell eine Pauschalsumme von mindestens 7 790 000 Euro. Die Rechnung liest `gefahrgut` nicht; die Hypothese beschränkt die Aussage
+    auf Fahrzeuge ohne Gefahrgut (Abs 6 ist mit `pauschal` und `gedeckt` nicht verbunden). -/
+theorem pauschal_mindestens (f : Fahrzeug) (_hg : f.gefahrgut = false) : 779000000 ≤ pauschal f := by
   have h := pauschal_ist_summe_der_teile f
   unfold pauschal pauschalZ
   generalize zeile f = z
   have : 779000000 ≤ pauschalGrund z := by cases z <;> decide
   omega
 
-/-- Samt der Summe für bloße Vermögenschäden (Abs 5) mindestens 7 870 000 Euro. -/
-theorem gesamtsumme_mindestens (f : Fahrzeug) : 787000000 ≤ gesamtsumme f := by
-  have := pauschal_mindestens f
+/-- Samt der Summe für bloße Vermögenschäden (Abs 5) mindestens 7 870 000 Euro (für Fahrzeuge ohne Gefahrgut, wie `pauschal_mindestens`). -/
+theorem gesamtsumme_mindestens (f : Fahrzeug) (hg : f.gefahrgut = false) : 787000000 ≤ gesamtsumme f := by
+  have := pauschal_mindestens f hg
   unfold gesamtsumme vermoegenSumme
   omega
 
@@ -204,7 +209,7 @@ theorem gedeckt_monoton (f : Fahrzeug) (p s v p' s' v' : Nat) (hp : p ≤ p') (h
   unfold gedeckt
   omega
 
-/-- Der Schaden ist genau dann voll gedeckt, wenn Personen- und Sachschäden zusammen die Pauschalsumme und die bloßen Vermögenschäden 80 000 Euro nicht übersteigen. -/
+/-- Ausgewiesene Umformung (Definition von `gedeckt` mit `min`, `omega`; kein Schlüsselsatz): Der Schaden ist genau dann voll gedeckt, wenn Personen- und Sachschäden zusammen die Pauschalsumme und die bloßen Vermögenschäden 80 000 Euro nicht übersteigen. -/
 theorem gedeckt_voll_gdw (f : Fahrzeug) (p s v : Nat) :
     gedeckt f p s v = p + s + v ↔ (p + s ≤ pauschal f ∧ v ≤ vermoegenSumme) := by
   unfold gedeckt
@@ -223,10 +228,6 @@ example :
     gedeckt { art := .sonstiges } 700000000 0 0 = 700000000 ∧
     personenTeil { art := .sonstiges } < 700000000 ∧
     gedeckt { art := .sonstiges } 800000000 0 0 = 779000000 := by
-  decide
-
-/-- Gefahrgut (Abs 6 Z 3): Die Summe für Sachschäden insgesamt ist mehr als das Zehnfache des Sachteils des Abs 4 Z 2. Reiner Zahlenvergleich ohne Aussage über `gedeckt`; ausgewiesene Entfaltung. -/
-theorem gefahrgut_sach_ueber_sachteil : 10 * sachTeil < gefahrgutSummen.sachInsgesamt := by
   decide
 
 /-! ## Rente (§ 10) -/

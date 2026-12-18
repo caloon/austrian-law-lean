@@ -55,8 +55,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KHVG/Versicherungssumme.lean",
         "AustrianLawLean/Faelle/Kfzhaftpflicht.lean",
+        "AustrianLawLean/Fragen/Kfzversicherung.lean",
+        "AustrianLawLean/KHVG/Versicherungssumme.lean",
         "AustrianLawLean/KHVG/VersicherungssummeAllaussagen.lean"
       ]
     },

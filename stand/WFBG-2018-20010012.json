@@ -29,8 +29,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean",
-        "AustrianLawLean/WFBG/BeitragAllaussagen.lean"
+        "AustrianLawLean/Fragen/Wohnbaufoerderungsbeitrag.lean",
+        "AustrianLawLean/WFBG/BeitragAllaussagen.lean",
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
       ],
       "notiz": "Bemessungsgrundlage und Tarifvorbehalt; ab 2027 gleichlautend"
     }

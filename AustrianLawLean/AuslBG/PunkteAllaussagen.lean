@@ -3,10 +3,11 @@ import AustrianLawLean.AuslBG.Punkte
 /-!
 # Punktesystem des AuslBG (Anlagen A bis C): Aussagen für alle Eingaben
 
-Fassung: RIS, geltende Fassung am 17. Dezember 2026, CC BY 4.0. AuslBG (Gesetzesnummer 10008365):
+Fassung: RIS, Stand des Zwischenspeichers `GF_10008365_2026-12-13` (Gesamtfassung vom 13. Dezember 2026, in `stand/` als `hash_stand` 2026-12-13), CC BY 4.0.
+Diese Fassung wurde nicht neu abgerufen; ob das AuslBG seither geändert wurde, ist nicht geprüft. AuslBG (Gesetzesnummer 10008365):
 § 12 (`NOR40245601`), § 12a (`NOR40257948`), § 12b (`NOR40245602`), § 12c (`NOR40245603`), Anlage A
 (`NOR40252044`), Anlage B (`NOR40252045`), Anlage C (`NOR40252046`). Die Tabellen der drei Anlagen sind
-am 17. Dezember 2026 gegen den RIS-Text gelesen; Punktwerte, Höchstpunkte je Gruppe, Summen (100, 90 plus 5,
+im Review von PR #1168 am 18. Dezember 2026 gegen den Zwischenspeicher-Text (Stand 13. Dezember) gelesen; Punktwerte, Höchstpunkte je Gruppe, Summen (100, 90 plus 5,
 90 plus 20 plus 5) und Mindestpunkte (70, 55, 55) stimmen mit `AuslBG.Punkte` überein.
 
 `AuslBG.Punkte` rechnet die Punkte und prüft Einzelwerte sowie drei Obergrenzen. Dieses Modul sagt, was
@@ -21,15 +22,16 @@ darüber hinaus für **jede** Eingabe gilt, und zeigt es an Zahlenbeispielen:
   es mit ihnen auch die Zulassung nicht schwerer (`zulassungHochqualifiziert_mono`,
   `zulassungFachkraft_mono_punkte`, `zulassungSchluesselkraft_mono_punkte`).
 * **Anlage A: ohne Qualifikationspunkte höchstens 60, also nie 70** (`anlageA_ohne_qualifikation_hoechstens_60`, `anlageA_ohne_qualifikation_nie_70`); wer 70 erreicht, hat
-  mindestens 20 Qualifikationspunkte (`anlageA_70_braucht_qualifikation`). In keiner der Anlagen A bis C
-  macht ein Alter die Mindestpunkte unerreichbar: Zu jedem Alter gibt es ein Profil mit den Mindestpunkten
-  (`alter_sperrt_nicht`, Zeuge ist das Höchstprofil mit diesem Alter).
+  mindestens 20 Qualifikationspunkte (`anlageA_70_braucht_qualifikation`). Das Alter allein führt im Modell zu keiner Sperre:
+  Zu jedem Alter gibt es im Modell ein Profil mit den Mindestpunkten (`alter_allein_sperrt_im_modell_nicht`). Der Zeuge ist das
+  Höchstprofil mit eingesetztem Alter; **das Modell koppelt Alter, Berufserfahrung und Abschluss nicht** (für Alter 20 hat der Zeuge Habilitation und
+  zehn Jahre Berufserfahrung); der Satz sagt daher nichts darüber, ob eine wirkliche Person dieses Alters die Punkte erreichen kann.
 * **Sprachpunkte sättigen**: Mit Deutsch B1 und Englisch B1 sind die 25 Punkte der Anlagen B und C voll,
   weitere Sprachen ändern nichts (`spracheBC_gedeckelt`); in Anlage A genügt Deutsch A2 (`spracheA_deutsch_a2`).
 * **Englisch A1** zählt im Modell nur in Anlage A; Beispiel und Gegenbeispiel zu ‚Sprachpunkte A höchstens B/C‘
   (`englisch_a1_beispiel_anlage_a`).
 * **Mindestentgelt der sonstigen Schlüsselkraft** (§ 12b Z 1): die Grenze liegt bei ungerader Höchstbeitragsgrundlage
-  auf der aufgerundeten Hälfte (`entgelt_schluesselkraft_grenze`), das Entgelt wirkt nur in eine Richtung
+  auf der aufgerundeten Hälfte (`entgelt_schluesselkraft_grenze`, Umformung der Definition), das Entgelt wirkt nur in eine Richtung
   (`zulassungSchluesselkraft_mono_entgelt`).
 * **Blaue Karte EU** (§ 12c Abs 1): eine Erhöhung durch Verordnung kann die Zulassung nur erschweren
   (`blaueKarte_faktor_antiton`); mehr Jahresgehalt macht sie nie schwerer (`blaueKarte_gehalt_mono`).
@@ -56,7 +58,9 @@ bildet nur den Wortlaut von § 12a Abs 1 Z 1 und Z 2 als zwei getrennte Vorausse
   und Studium in Österreich zusammen genügen nie. Qualifikationspunkte sind in der Tabelle in Stufen zu 20 und mehr
   vergeben (`qualifikationA_null_oder_ab_20`); wer 70 erreicht, hat deshalb mindestens 20 davon
   (`anlageA_70_braucht_qualifikation`).
-* **Das Alter schließt im Modell nie aus** (Anlagen A bis C): mit 99 Jahren ist 70 beziehungsweise 55 noch erreichbar.
+* **Das Alter schließt im Modell allein nie aus** (Anlagen A bis C): Für jedes Alter gibt es ein Modellprofil mit 70 beziehungsweise 55 Punkten
+  (`alter_allein_sperrt_im_modell_nicht`). Das Modell koppelt Alter und Berufserfahrung/Abschluss nicht; das Profil mit 99 Jahren hat Höchstwerte in
+  den übrigen Kriterien (in Anlage A 80 von 100 Punkten, also nur 10 Punkte Spielraum); eine Aussage über wirkliche Personen ist das nicht.
 * **Annahmen:** Alle Aussagen gelten für das Modell aus `AuslBG.Punkte` mit dessen Lesarten (Alter in vollendeten
   Lebensjahren, Erfahrung in Halbjahren, die bessere Sprache in Anlage A, Entgelt ohne Sonderzahlungen).
   ‚In jedem Kriterium mindestens so günstig‘ ist die im Modul definierte Ordnung (`ProfilA.besser` usw.), keine Wertung des
@@ -70,7 +74,7 @@ bildet nur den Wortlaut von § 12a Abs 1 Z 1 und Z 2 als zwei getrennte Vorausse
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlagen A bis C AuslBG (§§ 12, 12a, 12b, 12c): Allaussagen | `punkteA_mono`, `anlageA_70_braucht_qualifikation`, `alter_sperrt_nicht`, `hoechstpunkte_scharf_a`, `spracheBC_gedeckelt`, `entgelt_schluesselkraft_grenze`, `blaueKarte_faktor_antiton`
+-- Modultabelle: Anlagen A bis C AuslBG (§§ 12, 12a, 12b, 12c): Allaussagen | `punkteA_mono`, `anlageA_70_braucht_qualifikation`, `hoechstpunkte_scharf_a`, `alterA_stufen`, `spracheBC_gedeckelt`, `zulassungSchluesselkraft_mono_entgelt`, `blaueKarte_faktor_antiton`
 
 namespace AustrianLawLean.AuslBG.PunkteAllaussagen
 
@@ -401,9 +405,10 @@ theorem anlageA_70_braucht_qualifikation (p : ProfilA) (h : mindestpunkteA ≤ p
     omega
   · exact h20
 
-/-- In keiner Anlage schließt das Alter die Mindestpunkte aus: Zu jedem Alter gibt es ein Profil
-    dieses Alters mit den Mindestpunkten (Modell, Annahme 3 in `AuslBG.Punkte`). -/
-theorem alter_sperrt_nicht (a : Nat) :
+/-- Im Modell schließt das Alter allein die Mindestpunkte in keiner Anlage aus: Zu jedem Alter gibt es ein Profil
+    dieses Alters mit den Mindestpunkten (Modell, Annahme 3 in `AuslBG.Punkte`). Der Zeuge ist das Höchstprofil mit eingesetztem Alter;
+    das Modell koppelt Alter und Berufserfahrung/Abschluss nicht, der Satz ist keine Aussage über wirkliche Personen dieses Alters. -/
+theorem alter_allein_sperrt_im_modell_nicht (a : Nat) :
     (∃ p : ProfilA, p.alter = a ∧ mindestpunkteA ≤ punkteA p) ∧
     (∃ p : ProfilB, p.alter = a ∧ mindestpunkteB ≤ punkteB p) ∧
     (∃ p : ProfilC, p.alter = a ∧ mindestpunkteC ≤ punkteC p) := by
@@ -468,7 +473,7 @@ theorem englisch_a1_beispiel_anlage_a :
 
 /-! ## Mindestentgelt der sonstigen Schlüsselkraft (§ 12b Z 1) -/
 
-/-- Die Grenze liegt genau bei der aufgerundeten Hälfte der monatlichen Höchstbeitragsgrundlage in Cent:
+/-- Ausgewiesene Umformung (Definition von `entgeltSchluesselkraftOk`, `hbg ≤ 2 * b`; kein Schlüsselsatz): Die Grenze liegt genau bei der aufgerundeten Hälfte der monatlichen Höchstbeitragsgrundlage in Cent:
     Bei gerader Grundlage bei der Hälfte, bei ungerader einen halben Cent darüber. Das Modell rundet nicht; der
     Satz sagt nur, welcher ganze Cent genügt. -/
 theorem entgelt_schluesselkraft_grenze (hbg b : Nat) :
@@ -495,7 +500,7 @@ example :
 
 /-! ## Blaue Karte EU (§ 12c Abs 1): Gehalt und Faktor -/
 
-/-- Eine Erhöhung des Faktors durch Verordnung (100 bis 150 vH des Durchschnitts) kann die Zulassung nie
+/-- Eine Erhöhung des Faktors durch Verordnung (nach § 12c Abs 1 zwischen 100 und 150 vH des Durchschnitts vorgesehen; der Satz gilt für jeden Faktor) kann die Zulassung nie
     erleichtern: Wer beim höheren Faktor zugelassen wird, wird es auch beim niedrigeren. -/
 theorem blaueKarte_faktor_antiton (st ikt : Bool) (gehalt schnitt f f' : Nat) (r n a : Bool)
     (h : f ≤ f')
@@ -539,7 +544,7 @@ def ohneQualifikation : ProfilA :=
     studiumAT := .gesamt }
 
 /-- Beispiele zu `anlageA_ohne_qualifikation_nie_70`, `anlageA_70_braucht_qualifikation` und
-    `alter_sperrt_nicht`: ohne Qualifikation höchstens 60 (Erfahrung 20, Deutsch A2 10, 35 Jahre 20,
+    `alter_allein_sperrt_im_modell_nicht`: ohne Qualifikation höchstens 60 (Erfahrung 20, Deutsch A2 10, 35 Jahre 20,
     Studium in Österreich 10); mit 99 Jahren und Habilitation 80. -/
 example :
     qualifikationA ohneQualifikation = 0 ∧ punkteA ohneQualifikation = 60 ∧

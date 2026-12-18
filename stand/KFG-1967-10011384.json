@@ -318,6 +318,20 @@
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean"
       ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277000",
+      "hash": "sha256:1897c3cbe9421df3c545e494b03492576d5a5b9451b145bc371085aec432fd54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/KHVG/VersicherungssummeAllaussagen.lean"
+      ],
+      "notiz": "Z 7 Omnibus (Begriffsbestimmung) zitiert; Geltung für das KHVG nicht geprüft"
     }
   ],
   "judikatur": [

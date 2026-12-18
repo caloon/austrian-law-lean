@@ -20,7 +20,7 @@ Krankenversicherung nach dem Allgemeinen Sozialversicherungsgesetz, BGBl. Nr. 18
   Beitrag meist nicht.
 * **Über der Höchstbeitragsgrundlage kein Mehrbeitrag (`beitrag_ueber_deckel_gleich`):** Wer 30 mal die tägliche Höchstbeitragsgrundlage oder mehr
   verdient, zahlt im Monat denselben Beitrag wie auf der Höchstbeitragsgrundlage; der Höchstbeitrag ist `hoechstbeitrag`.
-* **Rundung (`beitrag_abrundung`):** Der Beitrag ist nie mehr als der genaue Satz und um weniger als einen Cent kleiner. **Annahme des Modells**
+* **Rundung (`beitrag_abrundung`, ausgewiesene Umformung der Ganzzahldivision, kein Schlüsselsatz):** Der Beitrag ist nie mehr als der genaue Satz und um weniger als einen Cent kleiner. **Annahme des Modells**
   (Rundung ist im Normtext nicht geregelt, siehe Hauptmodul).
 * **Wiener Mehrbelastung (`wien_mindestens_andere`, `wien_gleich_gdw`, `wien_mehrbelastung_hoechstens`):** Wien zahlt in keinem Fall weniger
   als ein anderes Land. Beide Beträge sind gleich genau dann, wenn die Bemessungsgrundlage unter 134 Cent liegt (beide 0) oder zwischen 200 und 266 Cent
@@ -38,7 +38,7 @@ seinen Tarif, gelten sie für Wien nur, solange Wien mehr verlangt als jedes and
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2 WFBG 2018 und Landestarife (Allaussagen zu `WFBG.Wohnbaufoerderungsbeitrag`) | `beitrag_monoton`, `beitrag_ueber_deckel_gleich`, `beitrag_abrundung`, `wien_gleich_gdw`, `wien_ab_267_mehr`, `wien_mehrbelastung_hoechstens`, `bemessung_zwei_gleich`
+-- Modultabelle: §§ 1, 2 WFBG 2018 und Landestarife (Allaussagen zu `WFBG.Wohnbaufoerderungsbeitrag`) | `beitrag_monoton`, `beitrag_ueber_deckel_gleich`, `wien_gleich_gdw`, `wien_ab_267_mehr`, `wien_mehrbelastung_hoechstens`, `bemessung_zwei_gleich`
 
 namespace AustrianLawLean.WFBG.BeitragAllaussagen
 
@@ -100,7 +100,7 @@ example :
     beitrag .wien (bemessung ASVG.Beitragsgrundlage.hbgTag2026 690000) = some 5175 := by
   decide
 
-/-- Befund (Rundung, Annahme des Modells): Der Beitrag ist höchstens der genaue Satz und um weniger als einen Cent kleiner: für jedes
+/-- Ausgewiesene Umformung (Eigenschaft der Ganzzahldivision, kein Schlüsselsatz). Befund (Rundung, Annahme des Modells): Der Beitrag ist höchstens der genaue Satz und um weniger als einen Cent kleiner: für jedes
     Land und jede Bemessungsgrundlage `x` mit `beitrag = some x` gilt `x * 10000 ≤ bgl * satz` und `bgl * satz < (x + 1) * 10000`. -/
 theorem beitrag_abrundung (l : Land) (bgl x : Nat) (h : beitrag l bgl = some x) :
     x * 10000 ≤ bgl * satz l ∧ bgl * satz l < (x + 1) * 10000 := by
