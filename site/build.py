@@ -490,8 +490,8 @@ def ris_abweichung_seiten() -> list[dict]:
     for f in ris_abweichungen_laden():
         zurueck = '<p class="quelle"><a href="../ris-abweichungen.html">← Alle Abweichungen</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n"
-              "*Inoffiziell, keine Rechtsauskunft. Maßgeblich ist das authentische Bundesgesetzblatt; diese Seite vergleicht "
-              "es mit dem Text im RIS.*\n\n"
+              "*Inoffiziell, keine Rechtsauskunft. Maßgeblich ist das authentische Bundes- oder "
+              "Landesgesetzblatt; diese Seite vergleicht es mit dem Text im RIS.*\n\n"
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
               f"* **Im RIS:** {f['ris']}\n"
               f"* **{'Modul' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})\n\n"

@@ -53,7 +53,7 @@ Was fehlt, ist immer `none`, nie geraten:
 
 * **Kundmachung (7 fehlen, nur Salzburg):** 94/1987, 22/2000 und 83, 84, 95, 96, 97/2000. Das RIS führt die Köpfe der Salzburger Landesgesetzblätter erst ab 2001; die gedruckten Stücke liegen im ÖNB-Portal ANNO, das hinter einer Cloudflare-Sperre liegt (nicht abgerufen).
   Das RIS führt den Ausgabetag für 16 Rechtsakte (Burgenland 18/2000, 66/2002, 24/2003, 51/2004, 50/2004, 22/2006, 24/2007, 62/2007, 49/2009, 71/2012, 44/2025; Salzburg 44/2001, 33/2008, 53/2023; Tirol 20/2024; Vorarlberg 76/2019); die **43 Burgenländischen vor 2000** stammen aus dem Kopf des gedruckten Stücks (siehe „Quelle der Ausgabetage“).
-* **Eingang (Rechtsgrundlage laut Wortlaut) fehlt bei 11:** die 8 Salzburger Stadterhebungen und Reutte (Gesetze haben keinen Ermächtigungseingang), Steinbrunn (Burgenland 2006, Verordnung ohne Eingang, 20000487) und Mogersdorf (Beschluss 1964: ‚Auf Grund des § 1 Abs. 3 der burgenländischen Gemeindeordnung‘ ohne Fundstelle, nicht geraten).
+* **Eingang (Rechtsgrundlage laut Wortlaut) fehlt bei 10:** die 7 Salzburger Stadterhebungen und Reutte (Gesetze haben keinen Ermächtigungseingang), Steinbrunn (Burgenland 2006, Verordnung ohne Eingang, 20000487) und Mogersdorf (Beschluss 1964: ‚Auf Grund des § 1 Abs. 3 der burgenländischen Gemeindeordnung‘ ohne Fundstelle, nicht geraten).
 * **Tag der Erlassung fehlt bei 1:** Egg (Vorarlberg 2019; der Titel nennt kein Datum).
 
 ### Quelle der Ausgabetage (Burgenland, 31 Stücke, 43 Rechtsakte)
@@ -256,3 +256,7 @@ Der Review (`reviews/2026-12-17-gruppe-markt-stadt-review.md`, mit Anhang der La
 **Offen für Harald:** (1) der Rechtsbefund `inkraftNachKundmachung` (14 Fälle): Rechtssatz oder Hinweis? (2) Aufnahme der Erhebungen der übrigen Länder (Steiermark 63, Oberösterreich 63, Kärnten 2, Vorarlberg 4, Tirol 1, Wels). (3) Salzburg 1987 und 2000: sieben Ausgabetage nur über ANNO oder Archive.
 
 **Nicht geprüft:** Gate und Vollbau (Auftrag), Anzeige im Browser (kein Dev-Server), `astro check`, der Wortlaut der 66 Rechtsakte gegen die gedruckten Stücke (nur die Köpfe der 31 Burgenländischen Stücke und die Texte der Auffälligkeiten sind gelesen), Salzburg 1987/2000 am Original, Vorarlberg und Tirol am Original, der Text des Burgenlands vor 1992 gegen die Gemeindeordnung 1965.
+
+## Nachprüfung und Gate (18. 12. 2026)
+
+Nachprüfung (`-review-2.md`): alle 18 Befunde behoben oder als Entscheidung benannt; drei Soll-Punkte danach behoben (Vorspann der Abweichungsseiten nennt Bundes- oder Landesgesetzblatt, zwei Sätze auf der Seite Purbach/Neufeld, Zählung der fehlenden Eingänge 10 statt 11). Volles Gate vor diesen Korrekturen grün (19 Spalten 0); danach erneut, siehe Commit.

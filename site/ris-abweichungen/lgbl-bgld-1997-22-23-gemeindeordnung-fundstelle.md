@@ -9,7 +9,7 @@ kurz: Die Eingänge der beiden Verordnungen nennen im RIS die Gemeindeordnung �
 
 ## Text im RIS
 
-Der Eingang beider Verordnungen lautet im RIS: „Aufgrund des § 3 Abs. 2 der Burgenländischen Gemeindeordnung, LGBl. Nr. 37/2965, wird verordnet:“ ([Purbach](https://www.ris.bka.gv.at/eli/lgbl/BU/1997/22/P0/LBG30000334), [Neufeld](https://www.ris.bka.gv.at/eli/lgbl/BU/1997/23/P0/LBG30000333); Abfrage am 18. 12. 2026). Alle übrigen Verordnungen der Gruppe nennen die Gemeindeordnung mit „LGBl. Nr. 37/1965“.
+Der Eingang beider Verordnungen lautet im RIS: „Aufgrund des § 3 Abs. 2 der Burgenländischen Gemeindeordnung, LGBl. Nr. 37/2965, wird verordnet:“ ([Purbach](https://www.ris.bka.gv.at/eli/lgbl/BU/1997/22/P0/LBG30000334), [Neufeld](https://www.ris.bka.gv.at/eli/lgbl/BU/1997/23/P0/LBG30000333); Abfrage am 18. 12. 2026). Die übrigen Verordnungen der Gruppe, die sich auf die Gemeindeordnung 1965 stützen, nennen sie mit „LGBl. Nr. 37/1965“ (die jüngeren stützen sich auf die Gemeindeordnung 2003).
 
 ## Text im Landesgesetzblatt
 
@@ -17,4 +17,4 @@ Auf Seite 49 des 9. Stücks 1997 ([PDF der Landesregierung](https://apps.bgld.gv
 
 ## Was das Modell tut
 
-Die Gruppe [Markt- und Stadterhebungen der Länder](../gesetze/gruppen/markt-stadterhebung.html) gibt die Fundstelle des Eingangs wörtlich so wieder, wie das RIS sie schreibt (`⟨37, some 2965⟩`), und weist den Unterschied mit der Prüfung `ordnungFundstelle` als `nein` aus (Hinweis, kein Verstoß): Zwei von 48 Eingängen weichen von der häufigsten Fundstelle ab.
+Die Gruppe [Markt- und Stadterhebungen der Länder](../gesetze/gruppen/markt-stadterhebung.html) gibt die Fundstelle des Eingangs wörtlich so wieder, wie das RIS sie schreibt (`⟨37, some 2965⟩`), und weist den Unterschied mit der Prüfung `ordnungFundstelle` als `nein` aus (Hinweis, kein Verstoß): Zwei der 45 Eingänge, die die Gemeindeordnung 1965 nennen, weichen von der häufigsten Fundstelle ab.
