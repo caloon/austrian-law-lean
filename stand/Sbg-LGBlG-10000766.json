@@ -1,0 +1,22 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000766",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. LGBlG",
+      "gesetzesnummer": "10000766",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB12008157",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Gesetz über das Landesgesetzblatt, außer Kraft seit 1.4.2005 (Landes-Verlautbarungsgesetz, 20000379). Fassung vom 4.6.1993 bis 31.3.2005. Inkrafttreten nach Ablauf des Tages der Ausgabe (Gruppe markt-stadterhebung)",
+      "land": "Salzburg",
+      "ausser_kraft": "2005-03-31"
+    }
+  ]
+}

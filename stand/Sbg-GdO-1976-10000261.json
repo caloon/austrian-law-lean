@@ -1,0 +1,22 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000261",
+  "indizes": [
+    "2 Gemeindewesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. GdO 1976",
+      "gesetzesnummer": "10000261",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12003121",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "außer Kraft seit 1.12.1994 (Gemeindeordnung 1994, 10000813). Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 3 Abs 1 Stadt durch Landesgesetz, Abs 2 Markt durch Beschluss der Landesregierung (Kundmachung), für Rechtsakte mit Erlassung vom 3.8.1976 bis 30.11.1994",
+      "land": "Salzburg",
+      "ausser_kraft": "1994-11-30"
+    }
+  ]
+}

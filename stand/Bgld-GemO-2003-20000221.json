@@ -1,0 +1,24 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000221",
+  "indizes": [
+    "1000 Gemeindeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40004107",
+      "hash": "sha256:69e6b0ff6106b839fac1f57ac46dec3ad154d6c9600d6c61fc34784cf3082739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 3 Abs 1 Marktgemeinde, Abs 2 Stadtgemeinde",
+      "land": "Burgenland"
+    }
+  ]
+}

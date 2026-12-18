@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001240",
+  "indizes": [
+    "2 Gemeindewesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40023417",
+      "hash": "sha256:831e7b3d948ece53fb691d91ba0a663f01348ac622cf887dadd61bb2de507455",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 2 Abs 2 Markt und Stadt",
+      "land": "Salzburg"
+    }
+  ]
+}

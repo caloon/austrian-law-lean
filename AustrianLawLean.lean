@@ -1488,6 +1488,9 @@ import AustrianLawLean.Gruppen.Fundstelle
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
+import AustrianLawLean.Gruppen.MarktStadt
+import AustrianLawLean.Gruppen.MarktStadtDaten
+import AustrianLawLean.Gruppen.MarktStadtPruefung
 import AustrianLawLean.Gruppen.Notarstellen
 import AustrianLawLean.Gruppen.NotarstellenDaten
 import AustrianLawLean.Gruppen.NotarstellenPruefung

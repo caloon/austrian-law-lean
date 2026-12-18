@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000379",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. L-VerlautG",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40006566",
+      "hash": "sha256:87b1cf93a712424dcb70164ce68b18974474227055a5fc6ad93fbf3aae27e44f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Inkrafttreten der Verordnungen der Gruppe markt-stadterhebung (Folgetag der Kundmachung)",
+      "land": "Salzburg"
+    }
+  ]
+}

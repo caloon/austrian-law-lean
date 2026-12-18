@@ -109,6 +109,17 @@
    "grafik": "section-control"
   },
   {
+   "id": "markt-stadterhebung",
+   "name": "Markt- und Stadterhebungen der Länder",
+   "menuename": "Markt- und Stadterhebungen",
+   "einheit": ["Rechtsakt", "Rechtsakte"],
+   "beschreibung": "Verordnungen der Landesregierungen und Gesetze der Landtage, mit denen eine Gemeinde die Bezeichnung „Marktgemeinde“ oder „Stadtgemeinde“ (in Salzburg „Markt“ oder „Stadt“) erhält. Jeder Rechtsakt ist für sich sehr kurz (ein bis drei Paragraphen und der Kopf). Die Gruppe ist der Bestand des konsolidierten Landesrechts im RIS (Burgenland, Salzburg, Tirol, Vorarlberg), keine vollständige Liste: Die übrigen Länder führen ihre Erhebungen im RIS nur als Kundmachung im Landesgesetzblatt, sie gehören nicht dazu.",
+   "regel": {"titel": "^(Weiter)?[Vv]erleihung des Rechte?s? zur Führung der Bezeichnung|^Verordnung der Landesregierung über die Verleihung des Rechte?s? zur Führung|^Stadterhebung|Erklärung (der )?(Gemeinde .+ )?zum Markt\\b|zur Stadt(gemeinde)? erhoben|^Erhebung der Marktgemeinde .* zur Stadt(gemeinde)?\\b", "kreis": ["Burgenland", "Salzburg", "Tirol", "Vorarlberg"]},
+   "regel_text": "Konsolidiertes Landesrecht des Burgenlands, Salzburgs, Tirols und Vorarlbergs (nicht die Landesgesetzblätter der übrigen Länder), Kurztitel beginnt mit „Verleihung des Rechtes zur Führung der Bezeichnung …“ (auch „Weiterverleihung“), mit „Stadterhebung“ oder „Erhebung der Marktgemeinde … zur Stadtgemeinde“ oder nennt die „Erklärung … zum Markt“ oder „… zur Stadt erhoben“.",
+   "rechtsgrundlagen": [["Burgenland", "20000221"], ["Salzburg", "20001240"], ["Tirol", "20000101"], ["Vorarlberg", "20000047"], ["Burgenland", "10000141"], ["Salzburg", "20000379"], ["Tirol", "20000888"], ["Vorarlberg", "20000033"]],
+   "karte": "markt-stadt"
+  },
+  {
    "id": "embleme",
    "name": "Schutz von Namen und Emblemen internationaler Organisationen",
    "menuename": "Namen und Embleme",

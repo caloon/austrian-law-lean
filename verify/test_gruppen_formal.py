@@ -1541,6 +1541,230 @@ class TestSectionControl(unittest.TestCase):
         self.assertEqual(gf.GRUPPEN["section-control"][0], "AustrianLawLean/Gruppen/SectionControlDaten.lean")
 
 
+class MsQuelle(FakeQuelle):
+    """Wie `FakeQuelle`, mit den Blöcken (Absätze des RIS-HTML) und den Tagen der Kundmachung aus dem Speicher."""
+
+    def __init__(self, docs, bloecke: dict[str, dict[str, list[str]]], lgbl: dict[tuple[str, int, int], list[list[str]]]) -> None:
+        super().__init__(docs, {})
+        self._bloecke, self._lgbl = bloecke, lgbl
+
+    def bloecke(self, nor: str, url: str) -> dict[str, list[str]]:
+        return self._bloecke[nor]
+
+    def lgbl_kundmachung(self, land: str, nr: int, jahr: int) -> list[list[str]]:
+        return self._lgbl.get((land, nr, jahr), [])
+
+
+def ms_doc(nor: str, bez: str, organ: str, inkraft: str, kurztitel: str, gnr: str) -> dict:
+    d = fake_doc(nor, bez, organ, inkraft, kurztitel, "", gnr)
+    d["Data"]["Dokumentliste"] = {"ContentReference": {"ContentType": "MainDocument", "Urls": {"ContentUrl": {"DataType": "Html", "Url": f"https://ris.example/{nor}.html"}}}}
+    return d
+
+
+# Echte Texte (RIS, Landesrecht konsolidiert, CC BY 4.0, abgerufen am 16. 12. 2026)
+MS_PRAEAMBEL_BGLD_1965 = "Auf Grund des § 3 Abs. 1 der Burgenländischen Gemeindeordnung, LGBL. Nr. 37/1965 in der geltenden Fassung, wird verordnet:"
+MS_PRAEAMBEL_BGLD_TIPPFEHLER = "Aufgrund des § 3 Abs. 2 der Burgenländischen Gemeindeordnung, LGBl. Nr. 37/2965, wird verordnet:"
+MS_PRAEAMBEL_BGLD_2003_OHNE_JAHR = "Auf Grund des § 3 Abs. 1 der Burgenländischen Gemeindeordnung 2003, LGBl. Nr. 55, wird verordnet:"
+MS_PRAEAMBEL_KEMETEN = ("Auf Grund des § 3 Abs. 1 der Burgenländischen Gemeindeordnung 2003 - Bgld. GemO 2003, LGBl. Nr. 55/2003, in der Fassung des Landesverfassungsgesetzes "
+                        "LGBl. Nr. 18/2022, wird verordnet:")
+MS_PRAEAMBEL_EGG = "Auf Grund des § 13 Abs. 2 des Gemeindegesetzes, LGBl.Nr. 40/1985, wird verordnet:"
+MS_PRAEAMBEL_MARIAPFARR = "Gemäß § 2 Abs 2 der Salzburger Gemeindeordnung 2019, LGBl Nr 9/2020, in der geltenden Fassung wird verordnet:"
+MS_EUGENDORF = ("Auf Grund des § 3 Abs. 2 der Salzburger Gemeindeordnung 1976, LGBl. Nr. 56, in der geltenden Fassung wird kundgemacht:",
+                "Die Salzburger Landesregierung hat mit Beschluß vom 14. Oktober 1987 die Gemeinde Eugendorf, politischer Bezirk Salzburg-Umgebung, zum Markt erklärt.")
+MS_MOGERSDORF = "Auf Grund des § 1 Abs. 3 der burgenländischen Gemeindeordnung wird der Gemeinde Mogersdorf das Recht zur Führung der Bezeichnung „Marktgemeinde” verliehen"
+MS_V_GROSSPETERSDORF = "Der Gemeinde Großpetersdorf wird das Recht zur Führung der Bezeichnung „Marktgemeinde“ verliehen."
+MS_V_NEUFELD = "Die Marktgemeinde Neufeld an der Leitha wird das Recht zur Führung der Bezeichnung „Stadtgemeinde“ verliehen."
+MS_V_NEUSTIFT = "Der Gemeinde Neustift an der Lafnitz wir das Recht zur Führung der Bezeichnung \"Marktgemeinde\" verliehen."
+MS_V_REUTTE = "Der Marktgemeinde Reutte wird die Bezeichnung „Stadtgemeinde“ verliehen."
+MS_V_MARIAPFARR = "Die Gemeinde Mariapfarr im politischen Bezirk Tamsweg wird zum Markt erklärt. Sie führt den Namen „Marktgemeinde Mariapfarr“."
+MS_V_STADT_SBG = "Die Marktgemeinde St Johann im Pongau, politischer Bezirk St Johann im Pongau, wird mit Wirksamkeit vom 24. Juni 2000 zur Stadt erhoben."
+MS_WEITER = ["§ 1", "§ 1. Nachstehenden Gemeinden wird das Recht zur Führung der Bezeichnung \"Marktgemeinde\" weiterverliehen:", "Bezirk Neusiedl am See:", "Kittsee",
+             "Bezirk Oberpullendorf:", "Draßmarkt", "Markt Sankt Martin", "Bezirk Jennersdorf", "Deutsch Kaltenbrunn", "§ 2. Diese Verordnung tritt rückwirkend mit 1.1.1971 in Kraft."]
+MS_WEITER_STADT = ["§ 1", "Nachstehende Gemeinden wird das Recht zur Führung der Bezeichnung “Stadtgemeinde” weiterverliehen:", "Mattersburg", "Oberwart", "Pinkafeld", "§ 2",
+                   "Diese Verordnung tritt rückwirkend mit 1.1 1971 in Kraft."]
+
+
+class TestMarktStadt(unittest.TestCase):
+    def test_datum(self) -> None:
+        self.assertEqual(gf.ms_datum("25. Jänner 2000"), "2000-01-25")
+        self.assertEqual(gf.ms_datum("1. Feber 1982"), "1982-02-01")
+        self.assertEqual(gf.ms_datum("01.03.2000"), "2000-03-01")
+        self.assertEqual(gf.ms_datum("1.1.1971"), "1971-01-01")
+        self.assertEqual(gf.ms_datum("1.1 1971"), "1971-01-01")       # der Punkt fehlt im RIS-Text von LGBl. Nr. 4/1973
+        self.assertIsNone(gf.ms_datum("Jänner 2000"))
+        self.assertIsNone(gf.ms_datum("31. Smarch 2000"))
+
+    def test_eingang(self) -> None:
+        o: list[str] = []
+        self.assertEqual(gf.ms_eingang([MS_PRAEAMBEL_BGLD_1965], o, "1"), gf.MsGrundlage("bgld1965", 3, 1, (37, 1965)))
+        self.assertEqual(gf.ms_eingang([MS_PRAEAMBEL_BGLD_TIPPFEHLER], o, "2"), gf.MsGrundlage("bgld1965", 3, 2, (37, 2965)), "der Schreibfehler bleibt, wie er im RIS steht")
+        self.assertEqual(gf.ms_eingang([MS_PRAEAMBEL_BGLD_2003_OHNE_JAHR], o, "3"), gf.MsGrundlage("bgld2003", 3, 1, (55, None)))
+        self.assertEqual(gf.ms_eingang([MS_PRAEAMBEL_KEMETEN], o, "4"), gf.MsGrundlage("bgld2003", 3, 1, (55, 2003)))
+        self.assertEqual(gf.ms_eingang([MS_PRAEAMBEL_EGG], o, "5"), gf.MsGrundlage("vbg1985", 13, 2, (40, 1985)))
+        self.assertEqual(gf.ms_eingang([MS_PRAEAMBEL_MARIAPFARR], o, "6"), gf.MsGrundlage("sbg2019", 2, 2, (9, 2020)))
+        self.assertEqual(gf.ms_eingang(list(MS_EUGENDORF), o, "7"), gf.MsGrundlage("sbg1976", 3, 2, (56, None)))
+        self.assertEqual(o, [])
+        # kein Eingang im Text (Steinbrunn 2006): kein Befund, keine Meldung
+        self.assertIsNone(gf.ms_eingang(["Der Gemeinde Steinbrunn wird das Recht zur Führung der Bezeichnung „Marktgemeinde“ verliehen."], o, "8"))
+        self.assertEqual(o, [])
+        # „burgenländische Gemeindeordnung“ ohne Fundstelle (Mogersdorf 1964): nicht die von 1965 geraten
+        self.assertIsNone(gf.ms_eingang([MS_MOGERSDORF], o, "9"))
+        self.assertEqual(o, ["9: Gemeindeordnung im Eingang nicht erkannt (burgenländischen Gemeindeordnung)"])
+        # eine unbekannte Gemeindeordnung: nicht gelesen
+        o = []
+        self.assertIsNone(gf.ms_eingang(["Auf Grund des § 5 Abs. 1 der Kärntner Allgemeinen Gemeindeordnung, LGBl. Nr. 1/2000, wird verordnet:"], o, "10"))
+        self.assertEqual(len(o), 1)
+
+    def test_inkraft_text(self) -> None:
+        o: list[str] = []
+        f = lambda *t: gf.ms_inkraft_text(list(t), o, "1")  # noqa: E731
+        self.assertEqual(f("§ 2 Diese Verordnung tritt mit 1. März 2000 in Kraft."), ("am", "2000-03-01"))
+        self.assertEqual(f("Diese Verordnung tritt am 1. Oktober 1998 in Kraft."), ("am", "1998-10-01"))
+        self.assertEqual(f("Diese Verordnung tritt mit 1. Feber 1982 in Kraft."), ("am", "1982-02-01"))
+        self.assertEqual(f("Diese Verordnung tritt am 01.01.2020 in Kraft."), ("am", "2020-01-01"))
+        self.assertEqual(f("Diese Verordnung tritt rückwirkend mit 1.1.1971 in Kraft."), ("rueckwirkend", "1971-01-01"))
+        self.assertEqual(f(*MS_WEITER_STADT), ("rueckwirkend", "1971-01-01"))
+        self.assertEqual(f("Diese Verordnung tritt mit dem der Kundmachung folgenden Tag in Kraft."), ("folgetag", None))
+        self.assertEqual(f("Dieses Gesetz tritt mit dem Ablauf des Tages der Kundmachung in Kraft."), ("folgetag", None))
+        self.assertEqual(f(MS_V_STADT_SBG), ("am", "2000-06-24"), "„mit Wirksamkeit vom“ ist ein Tag im Wortlaut")
+        self.assertEqual(f(MS_V_GROSSPETERSDORF), ("keine", None), "kein Satz über das Inkrafttreten (Art.-1-Verordnungen 2002 bis 2012)")
+        self.assertEqual(o, [])
+        # ein Satz über Kraft, den kein Muster trifft: nicht gelesen, nie als „keine“ geraten
+        self.assertIsNone(f("Diese Verordnung tritt nach Maßgabe des § 5 in Kraft."))
+        self.assertEqual(len(o), 1)
+        # zwei verschiedene Tage: nicht gelesen
+        self.assertIsNone(f("Diese Verordnung tritt mit 1. März 2000 in Kraft.", "Sie tritt am 1. April 2000 in Kraft."))
+
+    def test_verleihungen(self) -> None:
+        o: list[str] = []
+        v = lambda land, *t: gf.ms_verleihungen(land, list(t), o, "1")  # noqa: E731
+        self.assertEqual(v("Burgenland", "§ 1", MS_V_GROSSPETERSDORF), [gf.MsVerleihung("Großpetersdorf", "markt", "Marktgemeinde", None, False, None)])
+        self.assertEqual(v("Burgenland", MS_V_NEUFELD), [gf.MsVerleihung("Neufeld an der Leitha", "stadt", "Stadtgemeinde", "markt", False, None)], "„Die Marktgemeinde X“: schon Markt")
+        self.assertEqual(v("Burgenland", MS_V_NEUSTIFT)[0].gemeinde, "Neustift an der Lafnitz", "„wir“ statt „wird“ im RIS-Text")
+        self.assertEqual(v("Burgenland", MS_MOGERSDORF), [gf.MsVerleihung("Mogersdorf", "markt", "Marktgemeinde", None, False, None)])
+        self.assertEqual(v("Tirol", MS_V_REUTTE), [gf.MsVerleihung("Reutte", "stadt", "Stadtgemeinde", "markt", False, None)])
+        self.assertEqual(v("Salzburg", MS_V_MARIAPFARR), [gf.MsVerleihung("Mariapfarr", "markt", "Markt", None, False, "Tamsweg")])
+        self.assertEqual(v("Salzburg", *MS_EUGENDORF), [gf.MsVerleihung("Eugendorf", "markt", "Markt", None, False, "Salzburg-Umgebung")])
+        self.assertEqual(v("Salzburg", MS_V_STADT_SBG), [gf.MsVerleihung("St Johann im Pongau", "stadt", "Stadt", "markt", False, "St Johann im Pongau")])
+        # Weiterverleihung: je Gemeinde ein Absatz, der Bezirk aus der Überschrift, die Liste endet vor dem nächsten Paragraphen
+        w = v("Burgenland", *MS_WEITER)
+        self.assertEqual([(x.gemeinde, x.bezirk, x.weiter, x.stufe) for x in w],
+                         [("Kittsee", "Neusiedl am See", True, "markt"), ("Draßmarkt", "Oberpullendorf", True, "markt"), ("Markt Sankt Martin", "Oberpullendorf", True, "markt"),
+                          ("Deutsch Kaltenbrunn", "Jennersdorf", True, "markt")])
+        s = v("Burgenland", *MS_WEITER_STADT)
+        self.assertEqual([(x.gemeinde, x.stufe, x.bezeichnung) for x in s], [("Mattersburg", "stadt", "Stadtgemeinde"), ("Oberwart", "stadt", "Stadtgemeinde"), ("Pinkafeld", "stadt", "Stadtgemeinde")])
+        self.assertEqual(o, [])
+        # kein Muster trifft: leer und eine Meldung (nicht geraten)
+        self.assertEqual(v("Burgenland", "§ 1 Etwas ganz anderes."), [])
+        self.assertEqual(o, ["1: Verleihung im Wortlaut nicht gelesen"])
+
+    def test_titel(self) -> None:
+        self.assertEqual(gf.ms_titel_stufe('Verordnung der Burgenländischen Landesregierung vom 25. Jänner 2000 betreffend die Verleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Großpetersdorf'), "markt")
+        self.assertEqual(gf.ms_titel_stufe('Verordnung ... Bezeichnung "Stadtgemeinde" an die Marktgemeinde Neufeld an der Leitha'), "stadt")
+        self.assertEqual(gf.ms_titel_stufe("Gesetz vom 20. März 2024, mit dem der Marktgemeinde Reutte die Bezeichnung „Stadtgemeinde“ verliehen wird"), "stadt")
+        self.assertEqual(gf.ms_titel_stufe("Verordnung der Salzburger Landesregierung vom 17. Juli 2023, mit der die Gemeinde Mariapfarr zum Markt erklärt wird"), "markt")
+        self.assertEqual(gf.ms_titel_stufe("Gesetz vom 29. März 2000, mit dem die Marktgemeinde Bischofshofen zur Stadt erhoben wird"), "stadt")
+        self.assertIsNone(gf.ms_titel_stufe("Verordnung über etwas ganz anderes"))
+        self.assertEqual(gf.ms_titel_gemeinde('Verordnung ... "Marktgemeinde" an die Gemeinde Großpetersdorf'), "Großpetersdorf")
+        self.assertEqual(gf.ms_titel_gemeinde('Verordnung ... "Stadtgemeinde" an die Marktgemeinde Neufeld an der Leitha'), "Neufeld an der Leitha")
+        self.assertEqual(gf.ms_titel_gemeinde("Verordnung ... „Marktgemeinde” an die Gemeinde Sankt Michael im Burgenland."), "Sankt Michael im Burgenland")
+        self.assertEqual(gf.ms_titel_gemeinde("Kundmachung der Salzburger Landesregierung vom 2. November 1987 über die Erklärung der Gemeinde Eugendorf zum Markt StF: LGBl Nr 94/1987"), "Eugendorf")
+        self.assertEqual(gf.ms_titel_gemeinde("Gesetz vom 29. März 2000, mit dem die Marktgemeinde St Johann im Pongau zur Stadt erhoben wird StF: LGBl Nr 83/2000"), "St Johann im Pongau")
+        self.assertEqual(gf.ms_titel_gemeinde("Gesetz vom 20. März 2024, mit dem der Marktgemeinde Reutte die Bezeichnung „Stadtgemeinde“ verliehen wird"), "Reutte")
+        self.assertEqual(gf.ms_titel_gemeinde("Verordnung der Salzburger Landesregierung vom 17. Juli 2023, mit der die Gemeinde Mariapfarr zum Markt erklärt wird"), "Mariapfarr")
+        self.assertIsNone(gf.ms_titel_gemeinde('Verordnung ... betreffend die Weiterverleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an jene Gemeinden, deren Recht untergegangen ist'))
+
+    def test_kundmachung(self) -> None:
+        q = MsQuelle({}, {}, {("Burgenland", 18, 2000): [["Lgbl", "2000-02-11", "LGBl. Nr. 18/2000 Stück 8"]],
+                              ("Burgenland", 66, 2002): [["LgblAuth", "2002-06-25", "LGBl. Nr. 66/2002"], ["Lgbl", "2002-06-25", "LGBl. Nr. 66/2002 Stück 3"]],
+                              ("Burgenland", 5, 1990): [["Lgbl", "1990-01-02", "LGBl. Nr. 5/1990"], ["Lgbl", "1990-01-03", "LGBl. Nr. 5/1990"]],
+                              ("Burgenland", 6, 1990): [["Lgbl", "1990-01-02", "LGBl. Nr. 16/1990"]]})
+        o: list[str] = []
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (18, 2000), o, "a"), ("2000-02-11", "RIS (Lgbl)"))
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (66, 2002), o, "b"), ("2002-06-25", "RIS (Lgbl)"), "zwei Treffer mit demselben Tag")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (19, 1964), o, "c"), ("1964-07-15", gf.MS_BGLD_TAG[(1964, 19)][1]), "das RIS führt die Nummer nicht: Kopf des gedruckten Stücks")
+        self.assertEqual(o, [])
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (5, 1990), o, "d"), (None, None), "zwei verschiedene Tage: nicht geraten")
+        self.assertEqual(len(o), 1)
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (6, 1990), o, "e"), (None, None), "die Fundstelle des Treffers ist eine andere Nummer")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", None, o, "f"), (None, None))
+        self.assertEqual(gf.ms_kundmachung(q, "Salzburg", (94, 1987), o, "g"), (None, None), "Salzburg: kein Tag im RIS, kein gedrucktes Stück gelesen")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (999, 1964), o, "h"), (None, None))
+
+    def test_ms_ausgabetage(self) -> None:
+        """Die 31 gedruckten Stücke des Burgenlands (Kopf: Ausgegeben und versendet am): Zahl, Eindeutigkeit, Beleg."""
+        self.assertEqual(len(gf.MS_BGLD_AUSGABE), 31)
+        nummern = [(j, n) for j, _, _, nrn in gf.MS_BGLD_AUSGABE for n in nrn]
+        self.assertEqual(len(nummern), 43)
+        self.assertEqual(len(set(nummern)), 43, "keine Fundstelle doppelt")
+        self.assertEqual(len({(j, st) for j, st, _, _ in gf.MS_BGLD_AUSGABE}), 31, "kein Stück doppelt")
+        for j, st, tag, nrn in gf.MS_BGLD_AUSGABE:
+            self.assertRegex(tag, r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(int(tag[:4]), j, "der Ausgabetag liegt im Jahr des Stücks")
+            self.assertEqual(gf.MS_BGLD_TAG[(j, nrn[0])], (tag, f"LGBl. Burgenland {j}, {st}. Stück (gedruckt; Kopf: Ausgegeben und versendet am)"))
+        self.assertNotIn("„", "".join(b for _, b in gf.MS_BGLD_TAG.values()), "die Zitatprüfung liest „…“ als Zitat")
+        # Stücke desselben Jahres: höheres Stück, späterer (oder gleicher) Tag
+        for j in {j for j, _, _, _ in gf.MS_BGLD_AUSGABE}:
+            f = sorted((st, tag) for jj, st, tag, _ in gf.MS_BGLD_AUSGABE if jj == j)
+            self.assertEqual(f, sorted(f, key=lambda x: x[1]), f"{j}: Stückzahl und Ausgabetag wachsen gemeinsam")
+
+    def test_ms_lesarten(self) -> None:
+        self.assertEqual(sorted(gf.MS_LESARTEN), ["20000402", "20000410", "20000412"])
+        self.assertEqual(gf.lean_ms_lesarten([]), "[]")
+        self.assertEqual(gf.lean_ms_lesarten(gf.MS_LESARTEN["20000402"]), '[("Sankt Martin im Burgenland", "Sankt Michael im Burgenland")]')
+
+    def quelle(self) -> MsQuelle:
+        docs = {"Burgenland:20000036": [
+            ms_doc("LBG30000042", "§ 0", "LGBl.Nr. 18/2000", "2000-03-01", 'Verleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Großpetersdorf', "20000036"),
+            ms_doc("LBG40000435", "§ 1", "LGBl.Nr. 18/2000", "2000-03-01", "x", "20000036"), ms_doc("LBG40000436", "§ 2", "LGBl.Nr. 18/2000", "2000-03-01", "x", "20000036")]}
+        bl = {"LBG30000042": {"Langtitel": ['Verordnung der Burgenländischen Landesregierung vom 25. Jänner 2000 betreffend die Verleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Großpetersdorf',
+                                            "StF: LGBl. Nr. 18/2000"],
+                              "Präambel/Promulgationsklausel": [MS_PRAEAMBEL_BGLD_1965]},
+              "LBG40000435": {"Text": ["§ 1", MS_V_GROSSPETERSDORF]}, "LBG40000436": {"Text": ["§ 2", "Diese Verordnung tritt mit 1. März 2000 in Kraft."]}}
+        return MsQuelle(docs, bl, {("Burgenland", 18, 2000): [["Lgbl", "2000-02-11", "LGBl. Nr. 18/2000 Stück 8"]]})
+
+    def test_rechtsakt(self) -> None:
+        offen: list[str] = []
+        a = gf.ms(self.quelle(), gf.Eintrag("20000036", "x", "Burgenland"), offen)
+        self.assertEqual((a.land, a.art, a.lgbl, a.erlassen, a.kundmachung, a.inkraft), ("Burgenland", "verordnung", (18, 2000), "2000-01-25", "2000-02-11", "2000-03-01"))
+        self.assertEqual((a.nor, a.nors, a.inkraft_text, a.titel_stufe, a.titel_gemeinde), ("LBG30000042", ["LBG40000435", "LBG40000436"], ("am", "2000-03-01"), "markt", "Großpetersdorf"))
+        self.assertEqual(a.grundlage, gf.MsGrundlage("bgld1965", 3, 1, (37, 1965)))
+        self.assertEqual([x.gemeinde for x in a.verleihungen], ["Großpetersdorf"])
+        self.assertEqual(offen, [])
+        self.assertEqual(a.titel, 'Verleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Großpetersdorf')
+
+    def test_ohne_kundmachung_im_ris(self) -> None:
+        q = self.quelle()
+        q._lgbl = {}
+        a = gf.ms(q, gf.Eintrag("20000036", "x", "Burgenland"), [])
+        self.assertIsNone(a.kundmachung)
+
+    def test_lean_ausgabe(self) -> None:
+        q = self.quelle()
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: [gf.Eintrag("20000036", "x", "Burgenland")]):
+            text = gf.markt_stadt_lean(q, [])
+        self.assertIn("import AustrianLawLean.Gruppen.MarktStadt", text)
+        self.assertIn("def daten : List Rechtsakt := [", text)
+        self.assertIn('gesetzesnummer := "20000036", nor := "LBG30000042", bestimmungen := ["LBG40000435", "LBG40000436"]', text)
+        self.assertIn('erlassen := some ⟨2000, 1, 25⟩, kundmachung := some ⟨2000, 2, 11⟩, kundmachungBeleg := some "RIS (Lgbl)", inkraft := some ⟨2000, 3, 1⟩,', text)
+        self.assertIn("lesarten := [],", text)
+        self.assertIn("inkraftText := some (.am ⟨2000, 3, 1⟩),", text)
+        self.assertIn("grundlage := some ⟨.bgld1965, 3, some 1, some ⟨37, some 1965⟩⟩,", text)
+        self.assertIn('verleihungen := [⟨"Großpetersdorf", .markt, "Marktgemeinde", none, false, none⟩] }', text)
+        self.assertIn('titel := "Verleihung des Rechtes zur Führung der Bezeichnung \\"Marktgemeinde\\" an die Gemeinde Großpetersdorf"', text)
+
+    def test_anfuehrungszeichen_im_titel(self) -> None:
+        """Die Zitatprüfung (`tools/zitate.py`) liest „…“ als Zitat; der Titel der Instanz hat deshalb gerade Anführungszeichen."""
+        q = self.quelle()
+        docs = q._docs["Burgenland:20000036"]
+        docs[0]["Data"]["Metadaten"]["Bundesrecht"]["Kurztitel"] = "Verleihung des Rechtes zur Führung der Bezeichnung „Marktgemeinde” an die Gemeinde Großpetersdorf"
+        a = gf.ms(q, gf.Eintrag("20000036", "x", "Burgenland"), [])
+        self.assertEqual(a.titel, 'Verleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Großpetersdorf')
+
+    def test_registriert(self) -> None:
+        self.assertEqual(gf.GRUPPEN["markt-stadterhebung"][0], "AustrianLawLean/Gruppen/MarktStadtDaten.lean")
+
+
 class TestSpeicher(unittest.TestCase):
     def test_fehlendes_dokument_ohne_holen(self) -> None:
         with self.assertRaises(gf.NichtImSpeicher):

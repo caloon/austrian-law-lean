@@ -183,7 +183,8 @@ const grundrechte = defineCollection({
 const ortZ = z.object({ name: z.string().nullable(), gemeinde: z.string().nullable(), land: z.string().nullable(),
                         x: z.number().nullable(), y: z.number().nullable(),
                         art: z.enum(['gemeinde', 'schreibung', 'umbenannt', 'frueher', 'kurzform', 'ortschaft']).nullable(),
-                        hinweis: z.string().nullable(), seite: z.string().nullable() });  // `seite`: Unterseite unter „Abweichungen im RIS“
+                        hinweis: z.string().nullable(), seite: z.string().nullable(),  // `seite`: Unterseite unter „Abweichungen im RIS“
+                        stufe: z.enum(['markt', 'stadt']).optional() });  // nur bei den Markt- und Stadterhebungen: Stufe der Verleihung
 const grafikZeilen = z.array(z.number().int().nonnegative());
 const grafikOhne = z.array(z.object({ zeile: z.number().int().nonnegative(), grund: z.string() }));
 const grafik = z.object({
@@ -211,7 +212,7 @@ const gruppen = defineCollection({
     dokumente_modell: z.number().int().nonnegative(),  // Dokumente im Modell, gezählt wie auf der Umfangskarte (stand/ und Instanzen)
     formal: z.boolean(), datei: z.string().nullable(),  // formal erfasst (Schema und Instanzen in Lean): die Datei mit den Instanzen
     kreise: z.array(z.string()), rechtsgrundlagen: z.array(z.object({ titel: z.string(), href: z.url() })),
-    art: z.enum(['notare', 'gemeinden', 'strassen', 'section-control']).nullable(),
+    art: z.enum(['notare', 'gemeinden', 'strassen', 'section-control', 'markt-stadt']).nullable(),
     spalte_art: z.string().nullable(),  // Kopf der Spalte „art“ in der Tabelle (z. B. „Art“, „Straße“)
     grafik: grafik.nullable(),  // Raster, Leiste oder Balken aus den Titeln (tools/gesetzesgruppen.py, `grafik`)
     zeilen: z.array(z.object({
@@ -226,7 +227,8 @@ const gruppen = defineCollection({
                                   n: z.number().int(), stufe: z.number().int(), zeilen: z.array(z.number().int()) })),
       orte: z.array(z.object({ name: z.string(), land: z.string(), x: z.number(), y: z.number(), n: z.number().int(),
                                ort: z.boolean(),  // true: früher eigene Gemeinde oder Ortschaft, keine heutige Gemeinde (hohler Punkt)
-                               gemeinde: z.string().nullable(), zeilen: z.array(z.number().int()) })),
+                               gemeinde: z.string().nullable(), zeilen: z.array(z.number().int()),
+                               stufe: z.enum(['markt', 'stadt']).optional() })),  // nur bei den Markt- und Stadterhebungen: die höhere Stufe der Gemeinde
       quelle: z.string(), lizenz: z.string(), lizenz_url: z.url(), meta_url: z.url(),
     }).nullable(),
   }),

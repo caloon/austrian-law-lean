@@ -1,0 +1,24 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000047",
+  "indizes": [
+    "05 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. GG",
+      "gesetzesnummer": "20000047",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40000617",
+      "hash": "sha256:cccea5d86bd1ea821ad7487ca4a8d2ec947f7cbbbcfe2a9296a1d50dfc4816bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 13 Abs 1 Stadt, Abs 2 Marktgemeinde",
+      "land": "Vorarlberg"
+    }
+  ]
+}

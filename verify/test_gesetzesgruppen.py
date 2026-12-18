@@ -99,6 +99,39 @@ class Regel(unittest.TestCase):
         self.assertEqual(len(alle), 45)
         self.assertEqual(zu[("Bund", "20011962")], "section-control")
 
+    def test_markt_stadt_titelregel(self) -> None:
+        """Die Regel der Gruppe `markt-stadterhebung`: die Titel der Länder (Burgenland, Salzburg, Tirol, Vorarlberg) aus dem RIS, nicht aber Änderungen von Gemeindegrenzen,
+        Standortverordnungen oder Landesrecht anderer Länder; jeder passende Titel in `site/umfang.json` ist in der Gruppe (66, Burgenland 54, Salzburg 10, Tirol 1, Vorarlberg 1)."""
+        regel = next(g for g in gg.laden() if g["id"] == "markt-stadterhebung")["regel"]
+        for kreis, titel, typ in (
+                ("Burgenland", 'Verleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Großpetersdorf', "V"),
+                ("Burgenland", 'Weiterverleihung des Rechtes zur Führung der Bezeichnung "Marktgemeinde" an mehrere Gemeinden', "V"),
+                ("Burgenland", 'Verleihung des Rechts zur Führung der Bezeichnung "Marktgemeinde" an die Gemeinde Neustift an der Lafnitz', "V"),
+                ("Salzburg", "Erklärung der Gemeinde Eugendorf zum Markt", "K"),
+                ("Salzburg", "Gemeinde Mariapfarr; Erklärung zum Markt", "V"),
+                ("Salzburg", "Stadterhebung - Marktgemeinde St Johann im Pongau", "LG"),
+                ("Salzburg", "Gesetz mit dem die Marktgemeinde Mittersill zur Stadt erhoben wird", "LG"),
+                ("Tirol", "Erhebung der Marktgemeinde Reutte zur Stadtgemeinde", "LG"),
+                ("Tirol", "Erhebung der Marktgemeinde Wörgl zur Stadt", "LG"),
+                ("Vorarlberg", "Verordnung der Landesregierung über die Verleihung des Rechtes zur Führung der Bezeichnung „Marktgemeinde“ an die Gemeinde Egg", "V")):
+            with self.subTest(titel=titel):
+                self.assertTrue(gg.passt(regel, eintrag(titel, typ, kreis)))
+        # andere Länder: dieselben Wörter treffen nicht (ihre Erhebungen stehen im RIS nur als Kundmachung im Landesgesetzblatt, nicht im konsolidierten Bestand der Gruppe)
+        for kreis in ("Kärnten", "Niederösterreich", "Oberösterreich", "Steiermark", "Wien", "Bund"):
+            self.assertFalse(gg.passt(regel, eintrag("Erklärung der Gemeinde X zum Markt", "V", kreis)), kreis)
+        # Verwandtes, das nicht dazugehört: Grenzänderungen, Standortverordnungen, Gemeindevereinigungen
+        for kreis, titel in (("Salzburg", "Erklärung zum Marktplatz"), ("Tirol", "Erklärung der Gemeinde X zum Marktgebiet"),
+                             ("Salzburg", "Grenze zwischen der Gemeinde Hollersbach im Pinzgau und der Stadtgemeinde Mittersill; Änderung"),
+                             ("Salzburg", "Standortverordnung Stadtgemeinde Mittersill – Projekt im Bereich der GP 88/1, KG Mittersill Schloss"),
+                             ("Burgenland", "Gemeindestrukturverbesserungsgesetz"), ("Tirol", "Wildbäche im Bezirk Reutte, Festlegung der Einzugsgebiete")):
+            self.assertFalse(gg.passt(regel, eintrag(titel, "V", kreis)), titel)
+        alle = [e for e in UMFANG["gesetze"] if gg.passt(regel, e)]
+        zu = gg.zuordnen(UMFANG["gesetze"], gg.laden())
+        self.assertEqual(sorted(k for k, i in zu.items() if i == "markt-stadterhebung"), sorted((e["kreis"], e["gesetzesnummer"]) for e in alle))
+        from collections import Counter
+        self.assertEqual(Counter(e["kreis"] for e in alle), Counter({"Burgenland": 54, "Salzburg": 10, "Tirol": 1, "Vorarlberg": 1}))
+        self.assertEqual(len(alle), 66)
+
     def test_echte_gruppen_ohne_doppel(self) -> None:
         gruppen = gg.laden()
         zu = gg.zuordnen(UMFANG["gesetze"], gruppen)   # bricht bei doppelter Zuordnung ab
@@ -513,6 +546,116 @@ class Grafiken(unittest.TestCase):
                                          "strassen": ["A 9", "S 3"]})
         self.assertEqual(r["20000002"], {"laenge_km": None, "orte": [], "strassen": []})
         self.assertEqual(gg.section_control_instanzen(Path("/nicht/vorhanden.lean")), {})
+
+    def test_markt_stadt_instanzen_lesen(self) -> None:
+        import tempfile
+        text = ('def daten : List Rechtsakt := [\n'
+                '  { titel := "T", land := .burgenland, art := .verordnung,\n    lgbl := some ⟨5, some 1973⟩,\n'
+                '    gesetzesnummer := "20000420", nor := "LBG1", bestimmungen := ["LBG2"],\n'
+                '    erlassen := some ⟨1973, 1, 24⟩, kundmachung := none, inkraft := some ⟨1971, 1, 1⟩,\n    inkraftText := some (.rueckwirkend ⟨1971, 1, 1⟩),\n'
+                '    titelStufe := some .markt, titelGemeinde := none,\n    grundlage := none,\n'
+                '    verleihungen := [⟨"Kittsee", .markt, "Marktgemeinde", none, true, some "Neusiedl am See"⟩, ⟨"Markt Allhau", .markt, "Marktgemeinde", none, true, none⟩] },\n'
+                '  { titel := "U", land := .salzburg, art := .gesetz,\n    lgbl := none,\n'
+                '    gesetzesnummer := "20000070", nor := "LSB1", bestimmungen := [],\n'
+                '    erlassen := none, kundmachung := none, inkraft := none,\n    inkraftText := none,\n'
+                '    titelStufe := some .stadt, titelGemeinde := some "St Johann im Pongau",\n    grundlage := none,\n'
+                '    verleihungen := [⟨"St Johann im Pongau", .stadt, "Stadt", some .markt, false, some "St Johann im Pongau"⟩] }\n]\n')
+        with tempfile.TemporaryDirectory() as t:
+            pfad = Path(t) / "D.lean"
+            pfad.write_text(text, encoding="utf-8")
+            r = gg.markt_stadt_instanzen(pfad)
+        self.assertEqual(r["20000420"], {"nr": "20000420", "lesarten": {}, "land": "Burgenland", "titel_gemeinde": None,
+                                         "verleihungen": [("Kittsee", "markt", "Marktgemeinde"), ("Markt Allhau", "markt", "Marktgemeinde")]})
+        self.assertEqual(r["20000070"], {"nr": "20000070", "lesarten": {}, "land": "Salzburg", "titel_gemeinde": "St Johann im Pongau", "verleihungen": [("St Johann im Pongau", "stadt", "Stadt")]})
+        # Lesart: das RIS schreibt den Namen anders als das gedruckte Landesgesetzblatt
+        text2 = text.replace('grundlage := none,\n    verleihungen := [⟨"St Johann im Pongau"', 'grundlage := none, lesarten := [("St Johann im Pongau", "St. Johann im Pongau"), ("A", "B")],\n    verleihungen := [⟨"St Johann im Pongau"')
+        self.assertNotEqual(text, text2)
+        with tempfile.TemporaryDirectory() as t:
+            pfad = Path(t) / "D.lean"
+            pfad.write_text(text2, encoding="utf-8")
+            r2 = gg.markt_stadt_instanzen(pfad)
+        self.assertEqual(r2["20000070"]["lesarten"], {"St Johann im Pongau": "St. Johann im Pongau", "A": "B"})
+        self.assertEqual(r2["20000420"]["lesarten"], {})
+        self.assertEqual(gg.markt_stadt_instanzen(Path("/nicht/vorhanden.lean")), {})
+
+    def test_markt_stadt_zuordnung_regeln(self) -> None:
+        geo = json.loads((gg.ROOT / "site" / "gruppen-geo.json").read_text(encoding="utf-8"))
+        orte = gg.Orte(geo)
+        def inst(land, *v, titel=None): return {"land": land, "titel_gemeinde": titel, "verleihungen": list(v)}
+        def sicht(i): return [(n, t["gemeinde"] if t else None, t["land"] if t else None, st) for n, t, _, st, _ in gg.ms_orte_zuordnen(orte, i)]
+        # „St Johann im Pongau“ (ohne Punkt) ist die Gemeinde „St. Johann im Pongau“, „St. Michael im Burgenland“ die Gemeinde „Sankt Michael im Burgenland“ (so schreibt Statistik Austria);
+        # gesucht wird nur im Land des Rechtsakts
+        self.assertEqual(sicht(inst("Salzburg", ("St Johann im Pongau", "stadt", "Stadt"))), [("St Johann im Pongau", "St. Johann im Pongau", "Salzburg", "stadt")])
+        self.assertEqual(sicht(inst("Burgenland", ("St. Michael im Burgenland", "markt", "Marktgemeinde"))), [("St. Michael im Burgenland", "Sankt Michael im Burgenland", "Burgenland", "markt")])
+        self.assertEqual(sicht(inst("Burgenland", ("Illmitz", "markt", "Marktgemeinde")))[0][1:3], ("Illmitz", "Burgenland"))
+        # „Sankt Martin im Burgenland“ gibt es als Gemeinde nicht: ohne Lesart nicht geraten
+        self.assertEqual(sicht(inst("Burgenland", ("Sankt Martin im Burgenland", "markt", "Marktgemeinde"), titel="Sankt Martin im Burgenland")), [("Sankt Martin im Burgenland", None, None, "markt")])
+        # mit der Lesart (LGBl. Nr. 63/1993 schreibt „Sankt Michael im Burgenland“) wird sie zugeordnet, mit Hinweis und Seite unter „Abweichungen im RIS“
+        les = {"nr": "20000402", "lesarten": {"Sankt Martin im Burgenland": "Sankt Michael im Burgenland"}, **inst("Burgenland", ("Sankt Martin im Burgenland", "markt", "Marktgemeinde"), titel="Sankt Martin im Burgenland")}
+        z = gg.ms_orte_zuordnen(orte, les)
+        self.assertEqual((z[0][1]["gemeinde"], z[0][1]["land"], z[0][2]), ("Sankt Michael im Burgenland", "Burgenland", ""))
+        self.assertIn("Landesgesetzblatt", z[0][1]["hinweis"])
+        self.assertEqual(z[0][1]["seite"], "ris-abweichungen/lgbl-bgld-1993-63-sankt-michael.html")
+        # eine Lesart, die keine Gemeinde nennt, wird nicht geraten
+        self.assertIsNone(gg.ms_orte_zuordnen(orte, {"nr": "1", "lesarten": {"X": "Y"}, **inst("Burgenland", ("X", "markt", "Marktgemeinde"))})[0][1])
+        # Schreibfehler im Titel (LGBl. Nr. 10/1977): der Wortlaut nennt die Gemeinde richtig, Hinweis und Seite
+        j = gg.ms_orte_zuordnen(orte, {"nr": "20000424", "lesarten": {}, **inst("Burgenland", ("Jennersdorf", "stadt", "Stadtgemeinde"), titel="Jennerdorf")})
+        self.assertEqual(j[0][1]["gemeinde"], "Jennersdorf")
+        self.assertEqual(j[0][1]["seite"], "ris-abweichungen/lgbl-bgld-1977-10-jennersdorf.html")
+        self.assertIn("Jennerdorf", j[0][1]["hinweis"])
+        # ohne Seite (andere Gesetzesnummer) keine Seite und kein Hinweis
+        self.assertIsNone(gg.ms_orte_zuordnen(orte, {"nr": "1", "lesarten": {}, **inst("Burgenland", ("Jennersdorf", "stadt", "Stadtgemeinde"), titel="Jennerdorf")})[0][1].get("seite"))
+        # Schreibfehler im Wortlaut (RIS-Text von LGBl. Nr. 20/1971): die Gemeinde, die der Titel nennt, mit Hinweis; bei mehreren Gemeinden im Rechtsakt nie
+        z = gg.ms_orte_zuordnen(orte, inst("Burgenland", ("Heiligekreuz im Lafnitztal", "markt", "Marktgemeinde"), titel="Heiligenkreuz im Lafnitztal"))
+        self.assertEqual(z[0][1]["gemeinde"], "Heiligenkreuz im Lafnitztal")
+        self.assertIn("Schreibfehler", z[0][1]["hinweis"])
+        self.assertIsNone(gg.ms_orte_zuordnen(orte, inst("Burgenland", ("Heiligekreuz im Lafnitztal", "markt", "Marktgemeinde"), ("Illmitz", "markt", "Marktgemeinde"), titel="Illmitz"))[0][1])
+        # das Land des Rechtsakts zählt: Illmitz gibt es nur im Burgenland
+        self.assertIsNone(gg.ms_orte_zuordnen(orte, inst("Tirol", ("Illmitz", "markt", "Marktgemeinde")))[0][1])
+        self.assertEqual(gg.ms_orte_zuordnen(orte, None), [])
+
+    def test_markt_stadt_karte(self) -> None:
+        d = self.daten["markt-stadterhebung"]
+        self.assertEqual((d["art"], d["spalte_art"], d["formal"], d["n"], d["dokumente"]), ("markt-stadt", "Bezeichnung", True, 66, 180))
+        self.assertEqual(d["im_modell"], 66)
+        self.assertEqual(d["dokumente_modell"], 180)
+        self.assertEqual(sorted(d["kreise"]), ["Burgenland", "Salzburg", "Tirol", "Vorarlberg"])
+        k = d["karte"]
+        for o in k["orte"]:
+            self.assertIn(o["stufe"], ("markt", "stadt"))
+        for land in k["laender"]:
+            soll = sum(1 for z in d["zeilen"] if any(o["land"] == land["name"] for o in z["orte"]))
+            self.assertEqual(land["n"], soll, land["name"])
+        # nur Länder mit Rechtsakten tragen Zahlen (alle Rechtsakte sind zuzuordnen: Sankt Michael im Burgenland über die Lesart)
+        self.assertEqual({l["name"]: l["n"] for l in k["laender"] if l["n"]}, {"Burgenland": 54, "Salzburg": 10, "Tirol": 1, "Vorarlberg": 1})
+        orte = {(o["land"], o["name"]): o for o in k["orte"]}
+        # bei beiden Stufen derselben Gemeinde steht die Stadt (Güssing: Markt 1973, Stadt 1973; ein Punkt, zwei Zeilen)
+        self.assertEqual(orte[("Burgenland", "Güssing")]["stufe"], "stadt")
+        self.assertEqual(len(orte[("Burgenland", "Güssing")]["zeilen"]), 2)
+        self.assertEqual(orte[("Salzburg", "St. Johann im Pongau")]["stufe"], "stadt")
+        self.assertEqual(orte[("Tirol", "Reutte")]["stufe"], "stadt")
+        self.assertEqual(orte[("Vorarlberg", "Egg")]["stufe"], "markt")
+        self.assertEqual(orte[("Salzburg", "Mariapfarr")]["stufe"], "markt")
+        # was sich nicht zuordnen ließ, steht unter „nicht zugeordnet“ (nie geraten): hier nichts mehr
+        self.assertEqual([(d["zeilen"][n["zeile"]]["nr"], n["ort"]) for n in d["nicht_zugeordnet"]], [])
+        zeile = {z["nr"]: z for z in d["zeilen"]}
+        # „Sankt Martin im Burgenland“ im RIS ist laut Landesgesetzblatt Sankt Michael im Burgenland (Lesart, Hinweis und Seite)
+        o402 = zeile["20000402"]["orte"][0]
+        self.assertEqual((o402["gemeinde"], o402["land"]), ("Sankt Michael im Burgenland", "Burgenland"))
+        self.assertIn("Landesgesetzblatt", o402["hinweis"])
+        self.assertEqual(o402["seite"], "ris-abweichungen/lgbl-bgld-1993-63-sankt-michael.html")
+        # beide Verleihungen (1977 und 1993) liegen auf einem Punkt
+        self.assertEqual(len(orte[("Burgenland", "Sankt Michael im Burgenland")]["zeilen"]), 2)
+        self.assertEqual(zeile["20000420"]["art"], "Marktgemeinde")
+        self.assertEqual(len(zeile["20000420"]["orte"]), 20)
+        self.assertEqual(zeile["20000070"]["art"], "Stadt")
+        # andere Gruppen tragen keine Stufe: ihre Karten ändern sich nicht
+        for gid in ("notare", "section-control", "strassenverlauf", "gemeindewappen-noe"):
+            for o in self.daten[gid]["karte"]["orte"]:
+                self.assertNotIn("stufe", o)
+            for z in self.daten[gid]["zeilen"]:
+                for o in z["orte"]:
+                    self.assertNotIn("stufe", o)
 
     def test_strassenverlauf_karte_und_balken(self) -> None:
         d = self.daten["strassenverlauf"]
