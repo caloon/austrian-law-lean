@@ -29,3 +29,5 @@ andereMerkmale  # Parameter von nichtReinVermoegensrechtlicheEhegattenstreitigke
 untrennbarerSachzusammenhang  # Parameter von ueberpruefbar (ZPO.Berufung461), keine eigene Deklaration
 rechtsmittelverzichtErklaert  # Parameter von hemmungDerRechtskraft (ZPO.Berufung461), keine eigene Deklaration
 uebrigeVoraussetzungen  # Parameter von berufungNachAnmeldungErhebbar (ZPO.Berufung461), keine eigene Deklaration
+analogieZurRevision  # Parameter von berufungsschriftErfuellt (ZPO Berufung461), keine eigene Deklaration
+anspruchNachParagraph97Abgb  # Parameter von erledigungZulaessig (ZPO Ehesachen460), keine eigene Deklaration

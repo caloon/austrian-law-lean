@@ -90,13 +90,13 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zum Vollstreckungs- 
 
 **Rechtsprechung:** OGH RS0124119: »Dehnt der Kläger nach einem Einspruch gegen einen Zahlungsbefehl das Klagebegehren aus und ergeht darüber ein Versäumungsurteil, so ist der Widerspruch gegen das Versäumungsurteil ungeachtet des § 442a Abs 1 Satz 2 ZPO im Umfang der Klageausdehnung zulässig.«
 
-**Modell:** `ausschlussNachVorverfahren` lässt Satz 2 im Umfang der Klageausdehnung nicht ausschließen (`betrifftNurKlageausdehnung`: `nichtGeregelt`); `klageausdehnung_hebt_ausschluss_auf` zeigt den Unterschied zum Wortlaut. Den Einspruch gegen den Europäischen Zahlungsbefehl behandelt das Modell wie den innerstaatlichen (OGH RS0130319, `europaeischer_zahlungsbefehl_wie_innerstaatlicher`).
+**Modell:** `ausschlussNachVorverfahren` lässt Satz 2 im Umfang der Klageausdehnung nicht ausschließen (`betrifftNurKlageausdehnung`: ‚nicht geregelt‘); `klageausdehnung_hebt_ausschluss_auf` zeigt den Unterschied zum Wortlaut. Den Einspruch gegen den Europäischen Zahlungsbefehl behandelt das Modell wie den innerstaatlichen (OGH RS0130319, `europaeischer_zahlungsbefehl_wie_innerstaatlicher`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **„Tunlichst“ und „anzunehmen“ (§ 440 Abs 1):** Ob das Beweisverfahren in der vorbereitenden Tagsatzung tunlich ist und ob anzunehmen ist, dass sich der Beklagte nicht einlassen werde, sind Wertungen der Eingabe (`beweisverfahrenSchonInVorbereitenderTagsatzung`, `vorbereitendeTagsatzungBeschraenkbar`).
 * **Anwaltliche Vertretung (§ 440 Abs 3):** „Sind die Parteien durch Rechtsanwälte vertreten“ lässt offen, ob beide Parteien vertreten sein müssen; das Modell verlangt beide (`wechselVorbereitenderSchriftsaetzeAuftragbar`).
-* **„Nur … Parteien“ (§ 440 Abs 5):** Der Auftrag zur schriftlichen Feststellung kann „nur“ anwaltlich vertretenen Parteien erteilt werden: Das ist eine notwendige Bedingung (ohne Vertretung `ausgeschlossen`), mit Vertretung bleibt es ein Ermessen des Richters (`nichtGeregelt`, `schriftlicheFeststellungAuftragbar`, `vorbereitung440_beispiele`).
+* **„Nur … Parteien“ (§ 440 Abs 5):** Der Auftrag zur schriftlichen Feststellung kann „nur“ anwaltlich vertretenen Parteien erteilt werden: Das ist eine notwendige Bedingung (ohne Vertretung `ausgeschlossen`), mit Vertretung bleibt es ein Ermessen des Richters (‚nicht geregelt‘, `schriftlicheFeststellungAuftragbar`, `vorbereitung440_beispiele`).
 * **Einlassung und Klagebeantwortung (§ 441 Satz 2):** § 240 verknüpft die Beschränkung mit der Klagebeantwortung, § 441 mit der Einlassung; das Modell setzt die Einlassung der unterlassenen Rüge in der Klagebeantwortung gleich (`unzustaendigkeitNachEinlassungImBezirksgericht`).
 * **Kosten des Widerspruchs (§ 442a Abs 2):** „Anspruch auf Ersatz der Kosten … nur, wenn“ ist eine notwendige Bedingung: mit Auftrag nach § 440 Abs 3 ist sie erfüllt, aber nicht hinreichend (`kostenersatzBeiWiderspruch`).
 
