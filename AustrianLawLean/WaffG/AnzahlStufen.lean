@@ -34,8 +34,8 @@ zehn« zu erhalten. Das Modul formalisiert dieses „stufenweise“ als Folge vo
 vorangegangenen Festsetzung (Z 2); ein Schritt nach Abs 2 Satz 2 steht nur am Anfang (seine fünf Jahre laufen ab der unbefristeten Bewilligung,
 die vor allen Festsetzungen liegt; `alleGueltig` verlangt das). § 23 Abs 2 Satz 5 nennt die Erhöhung nach Satz 2 selbst eine „Festsetzung“; ob sie
 die Frist des Abs 2b Z 2 **neu beginnen lässt**, sagt das Gesetz nicht. Das Modell nimmt an, dass sie sie neu beginnen lässt (die Folge zählt die
-Jahre fortlaufend). Wäre es anders (Frist ab der ersten Festsetzung), könnte der Weg über Abs 2 schneller sein (nach dieser Lesart etwa fünfzehn statt zwanzig Jahre;
-nicht ausgeführt); die Dauer von zwanzig Jahren gilt daher nur für die Lesart des Modells. Für Folgen ganz ohne Schritt nach Abs 2 Satz 2 ist die
+Jahre fortlaufend). Wäre es anders (Frist ab der ersten Festsetzung), könnte der Weg über Abs 2 schneller sein (wie viel schneller, ist nicht ausgeführt und
+nicht bewiesen); die Dauer von zwanzig Jahren gilt daher nur für die Lesart des Modells. Für Folgen ganz ohne Schritt nach Abs 2 Satz 2 ist die
 Frage ohne Belang (`nur_abs2b_zehn_braucht_zwanzig_jahre`). (2) Nicht erfasst ist die Rechtfertigung nach Abs 2 Satz 3 und 4 (Jagd, Schießsport nach § 11b, Sammeln): Sie steht im Ermessen der Behörde
 und kann eine größere Anzahl auch früher und über zehn erlauben (`WaffG.Anzahl.mitRechtfertigung`). Die Dauer von zwanzig Jahren gilt daher nur
 für den Weg ohne sie. (3) Die Anzahl der Kategorie-A-Waffen und das Einrechnen (Abs 2 Satz 5) sind nicht Teil des Verlaufs. (4) Gerechnet wird

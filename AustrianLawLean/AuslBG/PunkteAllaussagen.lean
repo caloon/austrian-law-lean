@@ -20,7 +20,7 @@ darüber hinaus für **jede** Eingabe gilt, und zeigt es an Zahlenbeispielen:
   (`punkteA_mono`, `punkteB_mono`, `punkteC_mono`) und, wo die Zulassung an den Mindestpunkten hängt, erreicht
   es mit ihnen auch die Zulassung nicht schwerer (`zulassungHochqualifiziert_mono`,
   `zulassungFachkraft_mono_punkte`, `zulassungSchluesselkraft_mono_punkte`).
-* **Anlage A: ohne Qualifikationspunkte nie 70** (`anlageA_ohne_qualifikation_nie_70`); wer 70 erreicht, hat
+* **Anlage A: ohne Qualifikationspunkte höchstens 60, also nie 70** (`anlageA_ohne_qualifikation_hoechstens_60`, `anlageA_ohne_qualifikation_nie_70`); wer 70 erreicht, hat
   mindestens 20 Qualifikationspunkte (`anlageA_70_braucht_qualifikation`). In keiner der Anlagen A bis C
   macht ein Alter die Mindestpunkte unerreichbar: Zu jedem Alter gibt es ein Profil mit den Mindestpunkten
   (`alter_sperrt_nicht`, Zeuge ist das Höchstprofil mit diesem Alter).
@@ -370,19 +370,27 @@ theorem qualifikationA_null_oder_ab_20 (p : ProfilA) :
     simp [abschlussPunkte, gehaltPunkte]
 
 /-- Anlage A: Ohne Qualifikationspunkte sind höchstens 60 Punkte möglich (Erfahrung 20, Sprachen 10, Alter 20,
-    Studium in Österreich 10), also nie die 70. -/
-theorem anlageA_ohne_qualifikation_nie_70 (p : ProfilA) (h : qualifikationA p = 0) :
-    punkteA p < mindestpunkteA := by
+    Studium in Österreich 10); die 60 werden im Beispiel `ohneQualifikation` erreicht. -/
+theorem anlageA_ohne_qualifikation_hoechstens_60 (p : ProfilA) (h : qualifikationA p = 0) :
+    punkteA p ≤ 60 := by
   have h2 : erfahrungA p.erfahrung ≤ 20 := by unfold erfahrungA; omega
   have h3 : spracheA p.sprachen ≤ 10 := by unfold spracheA; omega
   have := alterA_le' p.alter
   have := studiumAT_le' p.studiumAT
-  unfold punkteA mindestpunkteA
+  unfold punkteA
   omega
 where
   alterA_le' (a : Nat) : alterA a ≤ 20 := by
     unfold alterA; split <;> (try split) <;> (try split) <;> omega
   studiumAT_le' (s : StudiumAT) : studiumATPunkte s ≤ 10 := by cases s <;> decide
+
+/-- Anlage A: Ohne Qualifikationspunkte werden die Mindestpunkte nie erreicht (Folgerung aus
+    `anlageA_ohne_qualifikation_hoechstens_60`). -/
+theorem anlageA_ohne_qualifikation_nie_70 (p : ProfilA) (h : qualifikationA p = 0) :
+    punkteA p < mindestpunkteA := by
+  have := anlageA_ohne_qualifikation_hoechstens_60 p h
+  unfold mindestpunkteA
+  omega
 
 /-- Anlage A: Wer die 70 Punkte erreicht, hat mindestens 20 Qualifikationspunkte, also wenigstens einen der
     vier Posten Studienabschluss, Führungsgehalt, Forschung oder Auszeichnung. -/
