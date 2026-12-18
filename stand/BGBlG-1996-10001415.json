@@ -1,0 +1,20 @@
+{
+  "gesetzesnummer": "10001415",
+  "indizes": [
+    "18 Kundmachungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BGBlG 1996",
+      "gesetzesnummer": "10001415",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12015591",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Abs 1: Beginn der Rechtsverbindlichkeit ‚nach Ablauf des Tages der Kundmachung‘ (Tag der Herausgabe und Versendung des Bundesgesetzblattes); im RIS ‚Bundesgesetzblatt 1996‘ (BGBl. Nr. 660/1996), aufgehoben durch BGBl. I Nr. 100/2003; zitiert in der Fassung vom 1. 1. 1997 bis 31. 12. 2003 (Gruppe strassenverlauf), im RIS nur mit --datum abrufbar",
+      "ausser_kraft": "2003-12-31"
+    }
+  ]
+}

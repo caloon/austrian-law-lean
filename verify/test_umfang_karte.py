@@ -158,6 +158,12 @@ class Echt(unittest.TestCase):
             if datei is None:
                 continue
             ids = {d["Data"]["Metadaten"]["Technisch"]["ID"] for d in json.loads(datei.read_text(encoding="utf-8"))}
+            # Fassungen vom anderen Tag (Stammfassung einer später geänderten Landesverordnung, `Quelle.bestimmungen_am`) liegen im selben Zwischenspeicher
+            # unter `<Name ohne Stichtag>_<Datum>.json`; ihre Nummern gehören ebenfalls zum Gesetz.
+            vorn = name[: -len(f"{gruppen_formal.STICHTAG}.json")]
+            for ordner in zwischenspeicher.leseverzeichnisse(ROOT):
+                for andere in sorted((ordner / gruppen_formal.UNTER).glob(f"{vorn}????-??-??.json")):
+                    ids |= {d["Data"]["Metadaten"]["Technisch"]["ID"] for d in json.loads(andere.read_text(encoding="utf-8"))}
             self.assertEqual(sorted(i.dokumente - ids), [], f"{i.gruppe} {i.gesetzesnummer}: Nummer ist kein Dokument des Gesetzes")
             geprueft += 1
         if geprueft == 0:

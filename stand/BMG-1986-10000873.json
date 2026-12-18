@@ -1,0 +1,33 @@
+{
+  "gesetzesnummer": "10000873",
+  "indizes": [
+    "14/01 Verwaltungsorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "BMG 1986",
+      "gesetzesnummer": "10000873",
+      "art": "Anl.",
+      "nummer": "2K",
+      "dokumentnummer": "NOR40103952",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Anlage zu § 2, Teil K (Bundesministerium für Verkehr, Innovation und Technologie) Z 4: Angelegenheiten der Bundesstraßen; zitiert in der Fassung vom 1. 2. 2009 bis 30. 6. 2012 (die Fassungen der Teile, die die Bundesstraßen einem Ressort zuweisen, von 21. 2. 1986 bis 30. 6. 2012, Gruppe strassenverlauf; Zuständigkeit der verordnenden Stelle); danach sind die Teile zusammengelegt und nicht mehr ohne Deutung lesbar; im RIS nur mit --datum abrufbar",
+      "historisch": [
+        "NOR12011691",
+        "NOR12011932",
+        "NOR12015154",
+        "NOR12015852",
+        "NOR12016111",
+        "NOR12016174",
+        "NOR40005118",
+        "NOR40040419",
+        "NOR40053683",
+        "NOR40086336",
+        "NOR40095782"
+      ],
+      "ausser_kraft": "2012-06-30"
+    }
+  ]
+}

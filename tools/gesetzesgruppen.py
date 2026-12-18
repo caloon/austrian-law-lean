@@ -730,6 +730,43 @@ def section_control_instanzen(pfad: Path) -> dict[str, dict]:
     return aus
 
 
+SV_TITEL = re.compile(r'\{ titel := "((?:[^"\\]|\\.)*)"')
+SV_STRASSEN_FELD = re.compile(r"\n    strassen := \[(.*?)\], strassenLangtitel := \[(.*?)\],\n")
+SV_TITELHINWEIS = re.compile(r'titelHinweis := (?:some "((?:[^"\\]|\\.)*)"|none)')
+SV_STRASSE_ART = re.compile(r'⟨\.(autobahn|schnellstrasse|bundesstrasse|landesstrasse), (\d+), "([a-z]?)"⟩')
+SV_GEMEINDEN = re.compile(r"\n    gemeinden := \[(.*?)\],\n    laender := \[(.*?)\],")
+SV_NAME = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def strassenverlauf_instanzen(pfad: Path) -> dict[str, dict]:
+    """Gesetzesnummer → {"titel": Titel, "strassen": ["A 1", …], "orte": [(Name, "ort", "text")], "laender": {…}, "hinweis": …} aus den Instanzen der
+    Gruppe `strassenverlauf` (`AustrianLawLean/Gruppen/StrassenverlaufDaten.lean`, erzeugt von `tools/gruppen_formal.py`). Die Gemeinden und
+    Länder stehen dort aus dem Kurztitel, dem Langtitel und dem Wortlaut der Verordnung; die Karte liest sie von dort und nicht noch einmal aus
+    dem (auf 100 Zeichen gekürzten) Titel. Die Straßen sind die, die gelten (`Verordnung.strassenGelten`): die des Kurztitels, wo der Langtitel
+    sie bestätigt oder keine nennt, sonst die des Langtitels (bei Widerspruch steht der `hinweis`, `strassen_kurztitel` die Straßen des Kurztitels).
+    Fehlt die Datei, ist das Ergebnis leer."""
+    if not pfad.exists():
+        return {}
+    aus: dict[str, dict] = {}
+    for block in SC_BLOCK.split(pfad.read_text(encoding="utf-8"))[1:]:
+        m, t, st, g = SC_NUMMER.search(block), SV_TITEL.match("{ " + block), SV_STRASSEN_FELD.search(block), SV_GEMEINDEN.search(block)
+        if not (m and t and g):
+            continue
+        entsp = lambda x: x.replace('\\"', '"')
+        namen = lambda x: [f"{ {'autobahn': 'A', 'schnellstrasse': 'S', 'bundesstrasse': 'B', 'landesstrasse': 'L'}[a] } {n}{s}"
+                           for a, n, s in SV_STRASSE_ART.findall(x)]
+        kurz, lang = (namen(st.group(1)), namen(st.group(2))) if st else ([], [])
+        gelten = kurz if not lang or all(k in lang for k in kurz) else lang      # wie `Verordnung.strassenGelten`
+        h = SV_TITELHINWEIS.search(block)
+        aus[m.group(1)] = {
+            "titel": entsp(t.group(1)),
+            "strassen": gelten, "strassen_kurztitel": kurz,
+            "hinweis": entsp(h.group(1)) if h and h.group(1) else None,
+            "orte": [(entsp(n), "ort", "text") for n in SV_NAME.findall(g.group(1))],
+            "laender": {entsp(n) for n in SV_NAME.findall(g.group(2))}}
+    return aus
+
+
 MS_TITELGEMEINDE = re.compile(r'\n    titelStufe := .*?, titelGemeinde := (?:some "((?:[^"\\]|\\.)*)"|none),\n')
 MS_LESARTEN = re.compile(r"\blesarten := \[(.*?)\],\n    verleihungen := ")
 MS_LESART = re.compile(r'\("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\)')
@@ -855,6 +892,8 @@ def sc_orte_zuordnen(orte: Orte | None, inst: dict | None) -> list[tuple[str, di
             laender = None
             break
         laender = (laender or set()) | SC_STRASSE_LAENDER[st]
+    if (inst or {}).get("laender"):         # die Instanz nennt die berührten Länder selbst (Gruppe `strassenverlauf`)
+        laender = set(inst["laender"])
     im_land = (lambda k: laender is None or k["land"] in laender)
     ergebnis: list[tuple[str, dict | None, str]] = []
     for name, art, herkunft in namen:
@@ -894,6 +933,11 @@ def sc_orte_zuordnen(orte: Orte | None, inst: dict | None) -> list[tuple[str, di
     sicher = [(t["x"], t["y"]) for _, t, _ in ergebnis if t and t["art"] == "gemeinde" and not t.get("hinweis")]
     laenge = (inst or {}).get("laenge_km")
     for i, (name, t, grund) in enumerate(ergebnis):    # dritter Durchgang: unmögliche Treffer abweisen
+        if t is not None and t["art"] == "gemeinde" and (inst or {}).get("laender") and t["land"] not in inst["laender"] and not t.get("hinweis"):
+            # nur bei Instanzen, die ihre Länder selbst nennen (Gruppe `strassenverlauf`): Name und Länder der Verordnung widersprechen einander
+            ergebnis[i] = (name, None, f"Gemeinde {t['gemeinde']} liegt in {t['land']}, die Verordnung berührt laut Wortlaut nur " + ", ".join(sorted(inst["laender"]))
+                           + " (Kurztitel und Wortlaut widersprechen einander)")
+            continue
         if t is None or t["art"] == "gemeinde":
             continue
         if not im_land(t):
@@ -914,13 +958,30 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
     instanzen_sc = section_control_instanzen(ROOT / datei) if g["karte"] == "section-control" and datei else {}
     instanzen_ms = markt_stadt_instanzen(ROOT / datei) if g["karte"] == "markt-stadt" and datei else {}
     instanzen_gw = gemeindewappen_instanzen(ROOT / datei) if g["karte"] == "gemeinden" and datei else {}
+    instanzen_sv = strassenverlauf_instanzen(ROOT / datei) if g["karte"] == "strassen" and datei else {}
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
         schluessel = (e["kreis"], e["gesetzesnummer"])
         x = dk.im_modell(schluessel, e["dokumente"])
         z = {"titel": e["titel"], "href": ris_link(e), "kreis": e["kreis"], "typ": e["typ"], "nr": e["gesetzesnummer"],
              "dokumente": e["dokumente"], "gekuerzt": e.get("gekuerzt", len(e["titel"]) >= TITEL_MAX),
              "modell": x > 0, "x": x, "gruppe": dk.davon_gruppe(schluessel, e["dokumente"]) > 0, "art": None, "orte": []}
-        if g["karte"] in ("notare", "strassen"):
+        if g["karte"] == "strassen" and datei:
+            inst = instanzen_sv.get(e["gesetzesnummer"])
+            if inst:    # Kurztitel, Straßen und Gemeinden aus der Instanz (nicht aus dem gekürzten Titel in `site/umfang.json`)
+                z["titel"], z["gekuerzt"] = inst["titel"], False
+            z["art"] = ", ".join(inst["strassen"]) if inst and inst["strassen"] else "–"
+            if inst and inst.get("hinweis"):     # Kurztitel des RIS und Langtitel widersprechen einander: die Zeile sagt es, der Ort trägt den Hinweis
+                z["art"] += " (Kurztitel im RIS weicht ab)"
+            if inst is None or not inst["orte"]:
+                nicht_zugeordnet.append({"zeile": len(zeilen), "ort": None,
+                                         "grund": "keine Instanz im Modell" if inst is None else "nennt keine Gemeinde im Titel oder Text"})
+            for name, gefunden, grund in sc_orte_zuordnen(orte, inst):
+                if gefunden is not None and inst.get("hinweis") and not gefunden.get("hinweis"):
+                    gefunden = {**gefunden, "hinweis": inst["hinweis"]}
+                z["orte"].append(ort_eintrag(name, gefunden))
+                if gefunden is None:
+                    nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
+        elif g["karte"] in ("notare", "strassen"):
             strassen = g["karte"] == "strassen"
             z["art"] = ", ".join(strassen_im_titel(e["titel"])) or "–" if strassen else notar_art(e["titel"])
             namen, gekuerzt = strassen_orte(e["titel"]) if strassen else notar_orte(e["titel"])
