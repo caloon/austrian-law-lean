@@ -14,7 +14,7 @@ open KJSG Grundlagen
 /-- **Frage:** Ich bin 16 und trinke zu Hause in Kärnten ein Bier. Ist das nach § 12 Abs 1 K-JSG verboten?
 **Antwort:** Nein nach § 12 Abs 1 (nach Abs 2 Satz 2 je nach Promillewert doch verboten): Dort ist Alkohol nur bis zum vollendeten 16. Lebensjahr verboten (für jedes Alter
 genau unter 16), und § 12 nennt keinen Ort. Aber Abs 2 Satz 2 begrenzt den Konsum für Jugendliche ab 16 auf weniger als
-0,5 Promille: bei 0,5 Promille ist das Bier verboten, bei 0,4 nicht. Annahmen: Bier ohne gebrannten Alkohol; Blutalkohol in
+0,5 Promille: nach dem Blutwert (Lesart: beide Grenzen gelten kumulativ, der „oder“-Wortlaut mit der Atemluftgrenze ist nicht modelliert) ist das Bier bei 0,5 Promille verboten, bei 0,4 nicht. Annahmen: Bier ohne gebrannten Alkohol; Blutalkohol in
 Zehntelpromille (die Atemluftgrenze von 0,25 mg/l gilt alternativ und ist nicht modelliert). `stoffVerboten` allein zeigt die Promillegrenze nicht. -/
 theorem frage_bier_mit_16 :
     stoffVerboten 16 .bierWein .konsumieren Ort.privat false = false ∧

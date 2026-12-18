@@ -46,7 +46,7 @@ triftiger Grund), nicht für das ganze Gesetz.
   ärztliche Anordnung die Handlung verbietet (`abgabeVerboten_gdw_stoffVerboten`; gleiche Lücke bei der
   Promillegrenze, s. u.). Der Satz zeigt nur, dass die beiden Definitionen übereinstimmen. Der Wortlaut von Abs 5 knüpft an „nach dieser Bestimmung“
   verbotene Waren an; ob die Abgabe aufgrund ärztlicher Anordnung (etwa durch eine Apotheke)
-  verboten bleibt, sagt er nicht: Das Modell lässt sie verboten (Lesart,
+  verboten bleibt, ist offen; der Satzbau („nach dieser Bestimmung nicht erwerben … dürfen“) spricht eher dafür, dass sie erlaubt ist, wenn der Erwerb nach Abs 4 Satz 2 erlaubt ist. Das Modell lässt sie dennoch verboten (feste Lesart gegen diesen Satzbau, nicht vom Wortlaut getragen; der Name unten meint nur Konsum und Besitz,
   `heilzweck_nur_rauschmittel`). In `stoffVerboten` sind Ort und Handlung ohne Einfluss, weil § 12 keine
   Ortsbeschränkung nennt (`stoffVerboten_ort_handlung_egal`); die Promillegrenze des Abs 2 Satz 2 trifft
   nur den Konsum und steht außerhalb dieser Funktion.
@@ -134,7 +134,7 @@ theorem abgabeVerboten_gdw_stoffVerboten (alter : Nat) (s : Stoff) (h : Handlung
 /-- Bei ärztlicher Anordnung zu Heilzwecken (§ 12 Abs 4 Satz 2) entfällt nur das Verbot für
     Rauschmittel. Die Abgabe bleibt im Modell verboten: Lesart, Abs 5 hat keine ausdrückliche
     Heilzweck-Ausnahme; ob die Abgabe auf ärztliche Anordnung trotz Abs 4 Satz 2 verboten bleibt,
-    sagt der Wortlaut nicht (der zweite Teil des Satzes entfaltet nur die Definition `abgabeVerboten`). Für alle Alter unter 18 und alle Orte. -/
+    ist offen; der Satzbau von Abs 5 („nach dieser Bestimmung nicht erwerben … dürfen“) spricht eher für das Gegenteil, das Modell wählt die strengere Lesart (der zweite Teil des Satzes entfaltet nur die Definition `abgabeVerboten`). Für alle Alter unter 18 und alle Orte. -/
 theorem heilzweck_nur_rauschmittel (alter : Nat) (hj : alter < 18) (s : Stoff) (h : Handlung) (o : Ort) :
     stoffVerboten alter s h o true = (if s = .rauschmittel then false else stoffVerboten alter s h o false) ∧
     (s = .rauschmittel → abgabeVerboten alter s o = true) := by

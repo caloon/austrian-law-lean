@@ -62,7 +62,7 @@ wörtlich übereinstimmt, gibt es keine Rechtssätze, die sagen, ob kürzere Pau
   und sind solcherart nicht als Ruhepausen iSd § 11 Abs 1 AZG … sondern als Arbeitszeit zu qualifizieren.« Das betrifft unbestimmte Unterbrechungen, nicht
   zwei bestimmte Pausen.
 * Unterschied im Wortlaut: § 11 Abs 1 Satz 2 AZG nennt zusätzlich „drei Ruhepausen von je zehn Minuten“; § 162 Satz 2 LAG nur zwei von
-  je einer Viertelstunde, Satz 3 lässt „eine andere Teilung“ nur durch Kollektivvertrag oder Betriebsvereinbarung zu. Zehnminutenpausen
+  je einer Viertelstunde, Satz 3 sieht „eine andere Teilung“ durch Kollektivvertrag oder Betriebsvereinbarung vor (Befugnis; dass nur so eine andere Teilung möglich ist, ist ein Schluss aus Satz 2 und 3, also eine Lesart). Zehnminutenpausen
   tragen im LAG also keine Teilung nach Satz 2 (`ruhepause_keine_zusammenzaehlung`; `teilungErlaubt` bildet nur Satz 2 ab, eine Regelung nach Satz 3 ist nicht modelliert).
 
 ## Befunde
@@ -204,7 +204,7 @@ def ruhepauseGenuegt (tagesarbeitszeitMinuten : Nat) (teilungErlaubt : Bool) (pa
 
 /-- Allaussage (§ 162 Satz 1 und 2, **Lesart** ohne Zusammenzählung, Refs #927): Auch mit erlaubter Teilung nach Satz 2 genügen weder eine
     Pause unter 30 Minuten noch eine einzige Pause von mindestens 15 Minuten, solange nicht zwei Pausen von mindestens 15 Minuten
-    vorliegen. Beispiel neun Stunden, Pausen 20 und 10 Minuten: genügt weder ohne noch mit Teilung. -/
+    vorliegen. Der Satz entfaltet `ruhepauseGenuegt` (ausgewiesen als Entfaltung): Die Lesart ohne Zusammenzählung steckt in der Definition, nicht im Beweis. Beispiel neun Stunden, Pausen 20 und 10 Minuten: genügt weder ohne noch mit Teilung. -/
 theorem ruhepause_keine_zusammenzaehlung (t : Nat) (b : Bool) (pausen : List Nat)
     (h30 : ∀ p ∈ pausen, p < 30) (h15 : (pausen.filter (fun p => decide (15 ≤ p))).length < 2) (ht : 360 < t) :
     ruhepauseGenuegt t b pausen = false := by
