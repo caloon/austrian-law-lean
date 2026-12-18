@@ -22,8 +22,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH 1 Ob 9/03k** (25. 3. 2003): Der Entscheidungstext nennt die Frage, was bei der Fristrückrechnung gilt, wenn der letzte Tag auf einen Samstag,
   Sonn- oder Feiertag fällt, im bürgerlichen Recht ‚strittig‘ (nur im Entscheidungstext, nicht in einem Rechtssatz). Das Modell hält deshalb beide
   Lesarten offen (siehe `fruehesterTag`).
-* **OGH 10 ObS 90/20p** (1. 9. 2020, `JJT_20200901_OGH0002_010OBS00090_20P0000_000`, Rn 17 f, 25): § 903 Satz 3 ABGB normiere ›eine Ablaufhemmung für materiell-rechtliche (vorwärtsberechnete) Fristen des Privatrechts‹;
-  ob bei einer rückgerechneten Frist der vorangehende Werktag gilt („spiegelbildlich“), ließ der OGH offen. Die zwei Lesarten sind daher das rechnerische Ende und der **vorangehende** Werktag, nicht der nächste
+* **OGH 10 ObS 90/20p** (1. 9. 2020, `JJT_20200901_OGH0002_010OBS00090_20P0000_000`, Rn 17 f, 25): § 903 Satz 3 ABGB normiere »eine Ablaufhemmung für materiell-rechtliche (vorwärtsberechnete) Fristen des Privatrechts«;
+  ob bei einer rückgerechneten Frist der vorangehende Werktag gilt (‚spiegelbildlich‘), ließ der OGH offen. Die zwei Lesarten sind daher das rechnerische Ende und der **vorangehende** Werktag, nicht der nächste
   (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`).
 * **Vorwärtsfristen mit Handlung** (Einreichung, Aufstellung, Erklärung, Verjährung): § 903 Satz 3 ABGB und Art 5 EuFrÜb rücken ein Fristende an einem freien Tag auf den nächsten Werktag (OGH 1 Ob 55/13i, 7 Ob 157/07z, RS0017550; siehe
   `Grundlagen.Fristende`); das Modell rechnet sie mit `Regel.zivilrecht`, offen bleibt nur der Karfreitag (`rechtzeitigBis`).
@@ -40,14 +40,17 @@ Nicht abgefragt: VwGH und VfGH; Rechtsprechung zu den Fristen der §§ 192, 202 
 
 * **Eine Rückrechnung für alle Module (`rueckrechnung_klemmgrenze`, `spaetesterTag_wie_og`):** Die Rückrechnung ist die von `OGAufloesung` (§ 132 Abs 1), auf beliebige Monatszahlen verallgemeinert: Ein Tag liegt „mindestens“ (oder „höchstens“) `n` Monate vor dem Ereignis, wenn die vorwärts gerechnete Frist (Klemmregel des § 902 Abs 2 ABGB) nicht nach (oder nicht vor) dem Ereignis endet.
   Für sechs Monate vor dem 28. 2. 2026 ist der späteste Tag der 31. 8. 2025 (wie in `OGAufloesung`), der früheste der 28. 8. 2025; die Tage dazwischen erfüllen beides. Nach der spiegelbildlichen Rechnung der Rechtsprechung (siehe oben) wäre der späteste Tag der 28. 8. 2025 (`monateFrueher`); `OGAufloesung` nimmt die Vorwärtsrechnung (31. 8.), `OGAufloesung` ist Paket 2 und hier nicht geändert.
-* **Rückwärts: rechnerisch oder vorangehender Werktag (`fruehesterTag_samstag`, `nichtFrueherAls_beidseitig`):** Art 5 EuFrÜb gilt rückwärts nicht (Art 1 Abs 1 letzter Satz); fällt der gerechnete Tag auf einen freien Tag (Samstag, Sonntag, Feiertag), ist offen, ob der Tag selbst
-  oder der vorangehende Werktag gilt. Der nächste Werktag ist keine Lesart (`Fristfunktion.rueckwaerts`).
+* **Rückwärts: rechnerisch oder vorangehender Werktag (`fruehesterTag_samstag`, `nichtFrueherAls_beidseitig`):** Art 5 EuFrÜb gilt rückwärts nicht (Art 1 Abs 1 letzter Satz); fällt der gerechnete Tag auf einen Sonntag oder Feiertag, ist offen, ob der Tag selbst
+  oder der vorangehende Werktag gilt (nur ein Sonntag oder Feiertag, der Samstag bleibt: beide Lesarten stimmen dort überein). Der nächste Werktag ist keine Lesart (`Fristfunktion.rueckwaerts`).
 * **Vorwärts mit Handlung (`rechtzeitigBis_beispiel`):** Endet eine Frist (Handlung vor Ablauf) auf einem Samstag, Sonntag oder Feiertag, rückt das Ende auf den nächsten Werktag (OGH 1 Ob 55/13i, 7 Ob 157/07z; `Regel.zivilrecht`, Art 5 EuFrÜb);
   offen bleibt nur ein Ende am Karfreitag (`rechtzeitigBis_karfreitag`). Der Wortlaut des § 903 Satz 3 allein (nur Sonntag und Feiertag) ist eine Vergleichsrechnung (`Regel.abgb903`), keine Lesart des Modells.
 
 **Annahmen:** Zeiten sind ganze Tage; die Feiertage kommen vom Kalender `Fristende.argKalender` mit offener Notifikation des Karfreitags.
 Das Ereignis, von dem zurückgerechnet wird, gilt als Tag der Eintragung, Anmeldung oder des Geschäftsjahresschlusses selbst; ob der Ereignistag bei der
 Rückrechnung mitzählt, sagt die Rechtsprechung nicht (die Rückrechnung zählt den Tag mit dem entsprechenden Monatstag als noch zulässig, wie in RS0116194).
+Dass die Rückblickfenster der Module (zum Beispiel ‚innerhalb von 24 Monaten vor‘, ‚höchstens neun Monate vor‘, ‚letzten drei Monate vor‘) zurückberechnete Fristen mit möglichem vorangehendem Werktag sind, ist eine Annahme: 10 ObS 90/20p betraf eine
+Erklärungsfrist (§ 5a Abs 2 KBGG), keine Frist des Rechnungslegungsrechts. Ebenso ist die Behandlung von Aufstellung, Einreichung und Offenlegung als Handlungsfristen mit der Voreinstellung des Zivilrechts (`rechtzeitigBis`) eine Analogie
+zur privatrechtlichen Verjährungs- und Erklärungsfrist, kein Rechtssatz zum UGB.
 
 ## Nicht modelliert
 
@@ -157,17 +160,18 @@ theorem spaetesterTag_wie_og :
   decide +kernel
 
 /-- Der gerechnete Tag 30. 9. 2026 (Mittwoch) ist ein Werktag, die Lesarten stimmen überein. Der 27. 9. 2026 (Sonntag, aus 27. 12. 2026) ist offen zwischen dem vorangehenden Werktag,
-    Freitag, 25. 9. 2026, und dem Sonntag selbst; der 26. 9. 2026 (Samstag, aus 26. 12. 2026) ist offen zwischen Freitag, 25. 9., und dem Samstag selbst. Der nächste Werktag (Montag, 28. 9.) ist keine Lesart. -/
+    Samstag, 26. 9. 2026 (der Samstag zählt rückwärts als Werktag, `Grundlagen.Fristende` Annahme 8), und dem Sonntag selbst; der 26. 9. 2026 (Samstag, aus 26. 12. 2026) bleibt der Samstag (beide Lesarten stimmen überein, `Ende.am`).
+    Der nächste Werktag (Montag, 28. 9.) ist keine Lesart. -/
 theorem fruehesterTag_samstag :
     (fruehesterTag ⟨2026, 12, 30⟩ 3 = .am (Datum.toTag ⟨2026, 9, 30⟩)) ∧
-    (fruehesterTag ⟨2026, 12, 27⟩ 3 = .offen (Datum.toTag ⟨2026, 9, 25⟩) (Datum.toTag ⟨2026, 9, 27⟩)) ∧
-    (fruehesterTag ⟨2026, 12, 26⟩ 3 = .offen (Datum.toTag ⟨2026, 9, 25⟩) (Datum.toTag ⟨2026, 9, 26⟩)) := by decide +kernel
+    (fruehesterTag ⟨2026, 12, 27⟩ 3 = .offen (Datum.toTag ⟨2026, 9, 26⟩) (Datum.toTag ⟨2026, 9, 27⟩)) ∧
+    (fruehesterTag ⟨2026, 12, 26⟩ 3 = .am (Datum.toTag ⟨2026, 9, 26⟩)) := by decide +kernel
 
-/-- Beidseitig an der Grenze (Ereignis Sonntag, 27. 12. 2026; der gerechnete Tag ist der Sonntag, 27. 9.): Vor dem vorangehenden Werktag (Freitag, 25. 9.) `nein`, bis zum Sonntag `offen`, am gerechneten Tag
+/-- Beidseitig an der Grenze (Ereignis Sonntag, 27. 12. 2026; der gerechnete Tag ist der Sonntag, 27. 9.): Vor dem vorangehenden Werktag (Samstag, 26. 9.) `nein`, am Samstag `offen`, am gerechneten Tag
     selbst `ja`; der Montag, 28. 9., ist wie jeder spätere Tag `ja`. -/
 theorem nichtFrueherAls_beidseitig :
     let e := fruehesterTag ⟨2026, 12, 27⟩ 3
-    nichtFrueherAls e ⟨2026, 9, 24⟩ = .nein ∧ nichtFrueherAls e ⟨2026, 9, 25⟩ = .offen ∧ nichtFrueherAls e ⟨2026, 9, 26⟩ = .offen ∧
+    nichtFrueherAls e ⟨2026, 9, 25⟩ = .nein ∧ nichtFrueherAls e ⟨2026, 9, 26⟩ = .offen ∧
     nichtFrueherAls e ⟨2026, 9, 27⟩ = .ja ∧ nichtFrueherAls e ⟨2026, 9, 28⟩ = .ja := by
   decide +kernel
 

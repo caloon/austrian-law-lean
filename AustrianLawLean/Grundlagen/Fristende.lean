@@ -86,14 +86,16 @@ Zugang einer Erklärung, Zahlung) vorzunehmen ist, gibt es ständige Rechtsprech
   Eine datumsmäßig festgelegte Frist ist also **nicht ohne Weiteres abbedungen**; die Wahl von `Regel.keine` ist Auslegung im Einzelfall und Sache des Aufrufers. Zur Abweichung durch Gesetz sagt OLG Wien
   8 Rs 110/25t (zweitinstanzlich): »Das EuFrÜb derogiert gesetzliche Abweichungen und verdrängt damit regelungsgleiche Vorschriften«; das steht in Spannung zu RS0028167 (siehe „Spannungen“).
 * **Reine Zeitablauf-Fristen:** Der Erläuternde Bericht zum Übereinkommen (ETS 76, Nr 30) nennt als Anwendungsfall die Handlung vor Ablauf (Klage zur Unterbrechung der Verjährung, Rechtsmittel, Zahlung von Steuern) und schließt Bestimmungen aus,
-  die nur an den Zeitablauf Rechtsfolgen knüpfen; OGH 10 ObS 160/20g (26. 2. 2021, Rn 15 bis 18) und OLG Wien 33 R 165/25i (22. 1. 2026, Benutzungsschonfrist) folgen dem. Das Modell rechnet solche
-  Fristen mit `Fristfunktion.zeitablauf` ohne Verschiebung.
+  die nur an den Zeitablauf Rechtsfolgen knüpfen; das trägt die Einordnung als Auslegungshilfe, der Bericht ist nicht verbindlich. Von der Rechtsprechung reicht weniger weit: **OGH 10 ObS 160/20g** (26. 2. 2021, Rn 17 f) wendet das Übereinkommen
+  nicht auf eine Altersstufe an (Vollendung des 18. Lebensmonats; Punkt 8 des Berichts: keine ‚Frist‘ im Sinn der Konvention), und **OLG Wien 33 R 165/25i** (22. 1. 2026, zweitinstanzlich; Benutzungsschonfrist des Markenrechts, Punkt 3): »keine Frist im Sinne des Europäische Übereinkommens zur Fristenberechnung«,
+  »innerhalb derer ein prozessualer oder materiell-rechtlicher Schritt vorzunehmen wäre«, sondern eine Zeitdauer). Eine Entscheidung, die Sperr-, Warte- oder Kündigungsfristen ausdrücklich als bloßen Zeitablauf von Art 5 ausnimmt, fand sich nicht: Diese Einordnung ist eine Folgerung aus Art 5 („vor deren Ablauf eine Handlung vorzunehmen ist“) und dem Bericht, also eine Annahme des Modells, die der Aufrufer mit der Wahl der Fristfunktion trifft.
+  Das Modell rechnet solche Fristen mit `Fristfunktion.zeitablauf` ohne Verschiebung.
 * **Zurückberechnete Fristen:** **OGH RS0116194** (`ECLI:AT:OGH0002:2001:RS0116194`, 5 Ob 137/01k): »Art 1 Abs 1 letzter Satz Eur Fristenübk nimmt ausdrücklich vom Anwendungsbereich des Eur Fristenübk jene Fristen aus, die
   zurückberechnet werden. Das bedeutet, dass für rückzurechnende materiellrechtliche Fristen des Privatrechts die Zivilkomputationsregeln der §§ 902 bis 904 ABGB gelten.« **OGH 10 ObS 90/20p** (1. 9. 2020,
   `JJT_20200901_OGH0002_010OBS00090_20P0000_000`, Rn 17 f, 25): § 903 Satz 3 normiere »eine Ablaufhemmung für materiell-rechtliche (vorwärtsberechnete) Fristen des Privatrechts«; bei der rückgerechneten Frist des
-  § 5a Abs 2 KBGG sei »eine andere Interessenslage gegeben«. Ob § 903 Satz 3 „spiegelbildlich“ anzuwenden ist (der vorangehende Werktag, so die Vorinstanzen und die überwiegende Lehre), ließ der OGH offen (Rn 25); Kolmasch
+  § 5a Abs 2 KBGG sei »eine andere Interessenslage gegeben«. Ob § 903 Satz 3 spiegelbildlich anzuwenden ist (der vorangehende Werktag, so die Vorinstanzen und die überwiegende Lehre), ließ der OGH offen (Rn 25); Kolmasch
   (Zak 2014/452, nach den Zitaten der Entscheidung, nicht gelesen) lässt den freien Tag weder verlängernd noch verkürzend wirken. Das Modell hat dafür beide Lesarten: das rechnerische Ende und den vorangehenden Werktag,
-  nie den **nächsten** Werktag (`Fristfunktion.rueckwaerts`, `rueckwaerts_spaet`).
+  nie den **nächsten** Werktag (`Fristfunktion.rueckwaerts`; das ist die Konstruktion des Modells, belegt durch 10 ObS 90/20p und Art 1 Abs 1 letzter Satz, nicht durch einen Satz). Beim **Samstag** sind beide Lesarten gleich (§ 903 Satz 3 nennt den Samstag nicht; ohne Wirkung des freien Tages bleibt er auch): Das Ende bleibt dann der Samstag (`Ende.am`, `samstag_rueckwaerts`).
 * **OGH RS0060996** (`ECLI:AT:OGH0002:1991:RS0060996`, 5 Ob 100/90 bis 5 Ob 135/18s; Normen GBG § 81 Abs 2, § 123 Abs 1, Eur Fristenübk
   Art 1 und Art 5): „Samstage, Sonntage und gesetzliche Feiertage werden zwar grundsätzlich bei der Berechnung der Frist mitgezählt. Fällt
   aber der letzte Tag einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen solchen Tag, so wird die Frist dahin verlängert,
@@ -194,9 +196,10 @@ fällt, ist bei `Regel.art5` dann `Ende.offen` (frühestens der Karfreitag selbs
   § 33 Abs 2 AVG weniger weit als unter Art 5.
 * **Fristfunktion (`Fristfunktion.ende`, `fristfunktion_beispiele`):** Der Aufrufer sagt, ob bis zum Ende eine **Handlung** vorzunehmen ist (Verjährung, Klage, Zugang einer Erklärung, Zahlung: das Ende rückt nach der gewählten Regel,
   im Zivilrecht `Regel.zivilrecht`), ob nur der **Zeitablauf** wirkt (das Ende rückt nicht: `zeitablauf_ende`) oder ob die Frist **zurückberechnet** ist („mindestens … vor“: `rueckwaerts`). Rückwärts ist das Ende offen zwischen dem
-  rechnerischen Ende und dem **vorangehenden** Werktag; der nächste Werktag ist keine Lesart (`rueckwaerts_spaet`, `rueckwaerts_nie_spaeter`): Wer nach dem rechnerischen Ende handelt, ist verspätet
+  rechnerischen Ende und dem **vorangehenden** Werktag; der nächste Werktag ist keine Lesart des Modells (per Konstruktion, `rueckwaerts_spaet` ist nur die ausgewiesene Entfaltung; den Beleg liefern 10 ObS 90/20p und Art 1 Abs 1 letzter Satz EuFrÜb; `rueckwaerts_nie_spaeter`): Wer nach dem rechnerischen Ende handelt, ist verspätet
   (`rueckwaerts_nach_rechnerisch_verspaetet`), wer bis zum vorangehenden Werktag handelt, rechtzeitig (`rueckwaerts_bis_vorangehendem_werktag`). Der vorangehende Werktag liegt nie nach dem rechnerischen Ende, ist monoton und
-  idempotent (`vorangehenderWerktag_le`, `vorangehenderWerktag_mono`, `vorangehenderWerktag_idempotent`). Fällt ein Ende auf den Karfreitag, ist es rückwärts nicht offen (kein Feiertag nach dem ARG; Art 5 gilt rückwärts nicht).
+  idempotent (`vorangehenderWerktag_le`, `vorangehenderWerktag_mono`, `vorangehenderWerktag_idempotent`). Fällt ein Ende auf einen Samstag, stimmen beide Lesarten überein: Es bleibt der Samstag (`samstag_rueckwaerts`).
+  Fällt ein Ende auf den Karfreitag, ist es rückwärts nicht offen (kein Feiertag nach dem ARG; Art 5 gilt rückwärts nicht).
 * **Samstag, Freitag, Sonntag, Montag (`ende_beispiele_dezember_2026`):** Ein Ende am Freitag, 4. 12. 2026 und am Montag, 7. 12. bleibt in allen
   Regeln; am Samstag, 5. 12. rückt es nur unter `abgb903` nicht (5. 12.), sonst auf Montag, 7. 12.; am Sonntag, 6. 12. rücken es alle auf Montag.
   Der Feiertag Dienstag, 8. 12. rückt in allen Regeln auf den 9. 12.; der 24. 12. 2026 (Donnerstag) nur unter `avg33` (auf Montag, 28. 12.).
@@ -225,8 +228,12 @@ folgende freie Tage (`AVG.Fristen.maxVerschiebung`; im Kalender 2026 bis 2027 si
 den Beginn, Hemmung und Unterbrechung rechnen die Fachmodule. (5) Art 3 Abs 2 (Handlung am letzten Tag nur während der gewöhnlichen Amts- oder
 Geschäftsstunden) ist nicht modelliert. (6) Die Verschiebung ändert nur den letzten Tag: Eine Erklärung muss an ihm **zugehen** (RS0122645), die Absendung genügt nicht. (7) Ein Termin ohne ausdrückliche
 Frist („spätestens zum 30. Juni“) wird wie eine Handlungsfrist gerechnet: RS0017537 nennt ‚Erklärungstermine‘, der Erläuternde Bericht (Nr 1) Zahlungsfristen; eine Entscheidung zum Samstag-Termin fand sich nicht (Annahme, keine Lesart).
-(8) „Werktag“ der Rückwärtsrechnung ist Montag bis Freitag ohne anerkannten Feiertag (ohne den Karfreitag); ob der Samstag Werktag ist, sagt 10 ObS 90/20p nicht. Die Wahl der Fristfunktion (Handlung, Zeitablauf, rückwärts) und der Regel
+(8) ‚Werktag‘ der Rückwärtsrechnung ist wie in § 903 Satz 3 ABGB jeder Tag außer Sonntag und anerkanntem Feiertag (der Samstag zählt mit; ohne den Karfreitag). 10 ObS 90/20p entscheidet die
+Samstagsfrage nicht; beide Lesarten (spiegelbildliches § 903, ohne Wirkung des freien Tages) lassen aber ein Ende am Samstag auf dem Samstag, darum liefert das Modell dort `Ende.am` (`samstag_rueckwaerts`). Eine dritte Lesart, die den Samstag
+rückwärts wie nach Art 5 als frei behandelt (Ende am Freitag), setzt Art 5 rückwärts voraus und ist wegen Art 1 Abs 1 letzter Satz (RS0116194) keine Lesart des Modells. Die Wahl der Fristfunktion (Handlung, Zeitablauf, rückwärts) und der Regel
 (Abbedingung, gesetzliche Abweichung) trifft der Aufrufer nach der Art der Frist; die Grundlage rät sie nicht. (9) Bei Verfahrensfristen und Fristen des Verwaltungsrechts wählt der Aufrufer `avg33`, `zpo126` oder `art5` (VwGH 95/18/0786).
+(10) Ob ein ‚Rückblickfenster‘ (zum Beispiel „innerhalb von 24 Monaten vor“, „höchstens neun Monate vor“, „letzten drei Monate vor“) und die Einreichung von Rechnungslegungsunterlagen an der Verjährungs- und Handlungsfristlinie hängen, ist eine Analogie zu den
+privatrechtlichen Handlungs- und Rückwärtsfristen: 10 ObS 90/20p betraf eine Erklärungsfrist (§ 5a Abs 2 KBGG), keine Rechnungslegungsfrist; die Fachmodule weisen sie bei ihren Fristen aus.
 
 ## Nicht modelliert
 
@@ -235,19 +242,18 @@ Frist („spätestens zum 30. Juni“) wird wie eine Handlungsfrist gerechnet: R
   Österreichs: dort gilt `Regel.art5` nicht; der Aufrufer wählt die Regel), die Frage, ob die Frist verfahrensrechtlich oder materiellrechtlich ist
   (nach VwGH 95/18/0786 entscheidet das für `avg33` gegenüber `art5` im Verwaltungsrecht).
 * Das Recht anderer Staaten; ob eine Vereinbarung oder ein Gesetz von § 903 Satz 3 abweicht (Art 1 Abs 1 lit c, § 903 Satz 3 „vorbehaltlich gegenteiliger Vereinbarung“): Das Modell hat dafür `Regel.keine`, die Auslegung im Einzelfall bleibt beim Aufrufer.
-* Ob der Samstag bei der Rückwärtsrechnung ein Werktag ist (Annahme 8); die Lehrmeinung von Kolmasch (nach den Zitaten von 10 ObS 90/20p, nicht gelesen).
+* Die Lehrmeinung von Kolmasch (nach den Zitaten von 10 ObS 90/20p, nicht gelesen) und ob Art 5 rückwärts eine dritte Lesart ergäbe (Annahme 8): Der Samstag am rechnerischen Ende bleibt rückwärts auf dem Samstag.
 
 ## Mutationstest
 
-Geprüft am 18. Dezember 2026 mit `tools/mutiere.py`: 95 Mutanten, 86 gültig, 82 getötet, 4 überlebt, 9 ungültig. Überlebende, alle gleichwertig: `fristendeAvg33` mit `false` statt `true` und mit `argKalender .ja` statt `.offen`
-und `endeAvgOderArt5` mit `argKalender .ja` statt `.offen` (`Regel.avg33` kennt den Karfreitag immer als freien Tag, die Wertung zur Notifikation spielt dort keine Rolle). Der vierte, die Voreinstellung
-`argKalender (w := .ja)`, wird seitdem von `argKalender_vorgabe` getötet. Die neuen Definitionen `Fristfunktion`, `vorangehenderWerktag` und `Regel.keine` haben brechende Sätze
-(`vorangehenderWerktag_*`, `rueckwaerts_*`, `zeitablauf_*`, `fristfunktion_beispiele`). Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 18. Dezember 2026 (nach dem Review-Fix zum Samstag) mit `tools/mutiere.py`: 95 Mutanten, 86 gültig, 82 getötet, 4 überlebt, 9 ungültig. Überlebende, alle gleichwertig: `fristendeAvg33` mit `false` statt `true` und mit `argKalender .ja` statt `.offen`
+und `endeAvgOderArt5` mit `argKalender .ja` statt `.offen` (`Regel.avg33` kennt den Karfreitag immer als freien Tag, die Wertung zur Notifikation spielt dort keine Rolle) sowie `vorangehenderWerktag` mit `karfreitagFrei := true` statt `false`
+(`Regel.abgb903` liest das Flag nicht: der Karfreitag ist rückwärts nie frei). Die Voreinstellung `argKalender (w := .ja)` wird von `argKalender_vorgabe` getötet. Die übrigen Mutanten von `vorangehenderWerktag` werden getötet (die Beispiele zum Samstag, `samstag_rueckwaerts` und `fristfunktion_beispiele`, binden die Definition). Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fristende an einem freien Tag: Art 5 EuFrÜb, § 903 Satz 3 ABGB, § 33 Abs 2 AVG, § 126 ZPO in einer Regel; Fristfunktion (Handlung, Zeitablauf, rückwärts); Karfreitag als offene Wertung | `ende_keine_le_abgb903`, `rueckwaerts_spaet`, `rueckwaerts_nach_rechnerisch_verspaetet`, `fristfunktion_beispiele`, `ende_abgb903_le_art5`, `ende_art5_le_avg33`, `ende_mono`, `verschiebe_idempotent`, `ende_monoton`, `ende_exakt`, `rechtzeitig_monoton`, `rechtzeitig_exakt`, `ende_beispiele_dezember_2026`, `karfreitag_ende_beispiele`, `samstag_regeln_unterscheiden`
+-- Modultabelle: Fristende an einem freien Tag: Art 5 EuFrÜb, § 903 Satz 3 ABGB, § 33 Abs 2 AVG, § 126 ZPO in einer Regel; Fristfunktion (Handlung, Zeitablauf, rückwärts); Karfreitag als offene Wertung | `ende_keine_le_abgb903`, `samstag_rueckwaerts`, `rueckwaerts_nach_rechnerisch_verspaetet`, `fristfunktion_beispiele`, `ende_abgb903_le_art5`, `ende_art5_le_avg33`, `ende_mono`, `verschiebe_idempotent`, `ende_monoton`, `ende_exakt`, `rechtzeitig_monoton`, `rechtzeitig_exakt`, `ende_beispiele_dezember_2026`, `karfreitag_ende_beispiele`, `samstag_regeln_unterscheiden`
 
 namespace AustrianLawLean.Grundlagen.Fristende
 
@@ -379,12 +385,13 @@ def rueckVerschiebeP (fr : Tag → Bool) : Nat → Nat → Nat
   | 0, t => t
   | n + 1, t => if fr t && decide (0 < t) then rueckVerschiebeP fr n (t - 1) else t
 
-/-- **Der vorangehende Werktag** (für zurückberechnete Fristen, „mindestens … vor“): ab `t` rückwärts der erste Tag, der kein Samstag, Sonntag und kein anerkannter
-    Feiertag ist (Werktag = Montag bis Freitag ohne Feiertag, wie `Regel.art5` ohne den Karfreitag). Das ist die zweite Lesart bei zurückberechneten Fristen (OGH 10 ObS 90/20p:
-    „spiegelbildlich“ zu § 903 Satz 3 ABGB, nach der überwiegenden Lehre; der OGH ließ es offen). Ob der Samstag ein Werktag ist, sagt die Entscheidung nicht; zählt man ihn nicht
-    als Werktag, liegt die Lesart früher, nie später. -/
+/-- **Der vorangehende Werktag** (für zurückberechnete Fristen, „mindestens … vor“): ab `t` rückwärts der erste Tag, der kein Sonntag und kein anerkannter Feiertag ist
+    (Werktag wie in § 903 Satz 3 ABGB, `Regel.abgb903`: **der Samstag zählt als Werktag**, der Karfreitag ist kein Feiertag nach dem ARG). Das ist die zweite Lesart bei zurückberechneten Fristen
+    (OGH 10 ObS 90/20p: § 903 Satz 3 ABGB ‚spiegelbildlich‘ angewendet, so die Vorinstanzen und die überwiegende Lehre; der OGH ließ es offen). Fällt das rechnerische Ende auf einen Samstag, liefern
+    beide Lesarten denselben Tag: die spiegelbildliche Anwendung von § 903 Satz 3 lässt ihn stehen (er nennt den Samstag nicht), und die Lehrmeinung ohne Wirkung des freien Tages auch; das Ende ist dann
+    `Ende.am` (kein `offen`). Art 5 EuFrÜb (Samstag frei) gilt rückwärts nicht (Art 1 Abs 1 letzter Satz, RS0116194) und ist darum keine Lesart. -/
 def vorangehenderWerktag (k : Fristkalender) (t : Tag) : Tag :=
-  rueckVerschiebeP (Regel.art5.frei k false) maxVerschiebung t
+  rueckVerschiebeP (Regel.abgb903.frei k false) maxVerschiebung t
 
 /-! ## Die Fristfunktion: vorwärts, nur Zeitablauf, rückwärts -/
 
@@ -393,11 +400,11 @@ def vorangehenderWerktag (k : Fristkalender) (t : Tag) : Tag :=
     * `handlung r`: Vorwärts berechnete Frist, bis zu deren Ende eine **Handlung** vorzunehmen ist (Klage, **Zugang** einer Erklärung, Zahlung oder Leistung, Antrag): Verjährungs-,
       Präklusiv- und Verfallsfristen, Rücktritts-, Widerspruchs- und Mahnfristen, Zahlungs- und Abrechnungstermine. Das Ende rückt nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`;
       bei Abbedingung oder gesetzlicher Abweichung `Regel.keine`).
-    * `zeitablauf`: Nur der **Zeitablauf** hat die Rechtsfolge (Sperre „nicht vor Ablauf“, Mindestdauer, Wartefrist, Laufzeit, Alter): Art 5 EuFrÜb gilt dort nicht (Erläuternder Bericht zum
-      Übereinkommen, Nr 30: ‚not applicable with regard to other provisions stipulating, for instance, that the mere passing of a certain period of time entails certain legal effects‘;
-      OGH 10 ObS 160/20g, OLG Wien 33 R 165/25i); das Ende ist das rechnerische.
+    * `zeitablauf`: Nur der **Zeitablauf** hat die Rechtsfolge (Sperre ‚nicht vor Ablauf‘, Mindestdauer, Wartefrist, Laufzeit, Alter): Art 5 EuFrÜb gilt dort nach dem Erläuternden Bericht zum
+      Übereinkommen nicht (Nr 30: ‚not applicable with regard to other provisions stipulating, for instance, that the mere passing of a certain period of time entails certain legal effects‘). Die Rechtsprechung
+      reicht nur bis zu Altersstufen (OGH 10 ObS 160/20g) und einer Zeitdauer (OLG Wien 33 R 165/25i, siehe Kopf); die Einordnung der übrigen Fristen ist eine Annahme des Aufrufers. Das Ende ist das rechnerische.
     * `rueckwaerts`: **Zurückberechnete** Frist („mindestens … vor“): Art 5 gilt nicht (Art 1 Abs 1 letzter Satz, RS0116194). Das Ende ist zwischen zwei Lesarten offen, nie der nächste
-      Werktag: kein Einfluss des freien Tages (das rechnerische Ende) oder der vorangehende Werktag (`vorangehenderWerktag`). -/
+      Werktag: kein Einfluss des freien Tages (das rechnerische Ende) oder der vorangehende Werktag (`vorangehenderWerktag`; der Samstag zählt dort als Werktag, beide Lesarten stimmen dann überein). -/
 inductive Fristfunktion where
   /-- Vorwärts, bis zum Ende ist eine Handlung vorzunehmen; das Ende rückt nach der Regel `r`. -/
   | handlung (r : Regel)
@@ -673,13 +680,13 @@ theorem vorangehenderWerktag_mono (k : Fristkalender) (t t' : Tag) (h : t ≤ t'
   rueckVerschiebeP_mono _ _ _ _ h
 
 /-- Ein Werktag als rechnerisches Ende bleibt das Ende (rückwärts). -/
-theorem vorangehenderWerktag_werktag (k : Fristkalender) (t : Tag) (h : Regel.art5.frei k false t = false) :
+theorem vorangehenderWerktag_werktag (k : Fristkalender) (t : Tag) (h : Regel.abgb903.frei k false t = false) :
     vorangehenderWerktag k t = t :=
   rueckVerschiebeP_werktag_bleibt _ _ _ (Or.inl h)
 
 /-- **Idempotenz (rückwärts):** Liegt in den 14 Tagen bis zum Ende ein Werktag, bleibt der vorangehende Werktag bei einer zweiten Rechnung gleich. -/
 theorem vorangehenderWerktag_idempotent (k : Fristkalender) (t : Tag)
-    (h : ∃ i, i < maxVerschiebung ∧ i ≤ t ∧ Regel.art5.frei k false (t - i) = false) :
+    (h : ∃ i, i < maxVerschiebung ∧ i ≤ t ∧ Regel.abgb903.frei k false (t - i) = false) :
     vorangehenderWerktag k (vorangehenderWerktag k t) = vorangehenderWerktag k t :=
   rueckVerschiebeP_werktag_bleibt _ _ _ (Or.inl (rueckVerschiebeP_werktag _ _ _ h))
 
@@ -1090,25 +1097,27 @@ theorem ende_keine_le_abgb903 (k : Fristkalender) (kf : Bool) (t : Tag) :
   rw [verschiebe_keine]
   exact verschiebe_nie_frueher _ _ _ _
 
-/-- **Zeitablauf-Fristen rücken nicht:** Das Ende ist das rechnerische (Erläuternder Bericht Nr 30), dasselbe wie bei Abbedingung. -/
+/-- *Ausgewiesen (Entfaltung der Definition `Fristfunktion.ende`, `rfl`):* Bei einer Zeitablauf-Frist ist das Ende das rechnerische (Erläuternder Bericht Nr 30). Das ist die Modellierung, kein Beweis
+    der Rechtslage; die Einordnung trägt der Bericht. -/
 theorem zeitablauf_ende (k : Fristkalender) (t : Tag) : Fristfunktion.zeitablauf.ende k t = .am t := rfl
 
-/-- Zeitablauf und Abbedingung haben dasselbe Ende (das rechnerische). -/
+/-- *Ausgewiesen (fast definitorisch; folgt aus `ende_keine`):* Zeitablauf und Abbedingung haben dasselbe Ende (das rechnerische); `Lagergeschaeft` rechnet mit `Regel.keine` direkt, das ist dieselbe Frist. -/
 theorem zeitablauf_eq_keine (k : Fristkalender) (t : Tag) :
     Fristfunktion.zeitablauf.ende k t = (Fristfunktion.handlung .keine).ende k t := by
   show Ende.am t = Regel.keine.ende k t
   rw [ende_keine]
 
-/-- **Das späteste Ende einer Rückwärtsfrist ist das rechnerische, nie ein späterer Tag:** Der nächste Werktag ist keine Lesart. -/
+/-- *Ausgewiesen (Entfaltung der Definition `Fristfunktion.ende`):* Das späteste Ende einer Rückwärtsfrist ist das rechnerische, nie ein späterer Tag. Dass der nächste Werktag keine Lesart ist, gilt per
+    Konstruktion des Modells; den Beleg liefern 10 ObS 90/20p (§ 903 Satz 3 betrifft vorwärts berechnete Fristen) und Art 1 Abs 1 letzter Satz EuFrÜb, nicht dieser Satz. -/
 theorem rueckwaerts_spaet (k : Fristkalender) (t : Tag) : (Fristfunktion.rueckwaerts.ende k t).spaet = t :=
   aus_spaet _ _
 
-/-- Das früheste Ende einer Rückwärtsfrist ist der vorangehende Werktag. -/
+/-- *Ausgewiesen (Entfaltung der Definition `Fristfunktion.ende`):* Das früheste Ende einer Rückwärtsfrist ist der vorangehende Werktag. -/
 theorem rueckwaerts_frueh (k : Fristkalender) (t : Tag) :
     (Fristfunktion.rueckwaerts.ende k t).frueh = vorangehenderWerktag k t :=
   aus_frueh _ _
 
-/-- **Beide Enden einer Rückwärtsfrist liegen nie nach dem rechnerischen Ende.** -/
+/-- **Beide Enden einer Rückwärtsfrist liegen nie nach dem rechnerischen Ende** (für jedes `t`; folgt aus `vorangehenderWerktag_le`, die Rückwärtsrechnung rückt nie vor). -/
 theorem rueckwaerts_nie_spaeter (k : Fristkalender) (t : Tag) :
     (Fristfunktion.rueckwaerts.ende k t).frueh ≤ t ∧ (Fristfunktion.rueckwaerts.ende k t).spaet ≤ t := by
   rw [rueckwaerts_frueh, rueckwaerts_spaet]
@@ -1126,6 +1135,15 @@ theorem rueckwaerts_bis_vorangehendem_werktag (k : Fristkalender) (t tag : Tag) 
     (Fristfunktion.rueckwaerts.ende k t).rechtzeitig tag = .ja := by
   apply rechtzeitig_ja_wenn_le_frueh
   rw [rueckwaerts_frueh]; exact h
+
+/-- **Rückwärtsfrist, Ende an einem Samstag:** Beide Lesarten (spiegelbildliches § 903 Satz 3, das den Samstag nicht nennt, und die Lehrmeinung ohne Wirkung des freien Tages, Annahme 8)
+    lassen das Ende auf dem Samstag; das Modell liefert dann `Ende.am`, nicht `offen`. Ist der Samstag ein anerkannter Feiertag, gilt der Satz nicht (Voraussetzung `hf`). -/
+theorem samstag_rueckwaerts (k : Fristkalender) (t : Tag) (hs : wtNr t = 5) (hf : anerkannterFeiertag k t = false) :
+    Fristfunktion.rueckwaerts.ende k t = .am t := by
+  have h : Regel.abgb903.frei k false t = false := by simp [Regel.frei, hs, hf]
+  show Ende.aus (vorangehenderWerktag k t) t = .am t
+  rw [vorangehenderWerktag_werktag k t h]
+  simp [Ende.aus]
 
 /-- **Vorwärts mit Handlung:** Das früheste Ende liegt nie vor dem rechnerischen Ende (Verschiebung nie rückwärts), gleich welche Regel. -/
 theorem handlung_nie_frueher (r : Regel) (k : Fristkalender) (t : Tag) :
@@ -1470,8 +1488,8 @@ theorem ende_kalender2026_eq_argKalender_offen (r : Regel) (t : Tag)
     r.ende kalender2026 t = r.ende (argKalender .offen) t :=
   ende_kalender2026_eq_argKalender r .offen t h1 h2
 
-/-- Die Voreinstellung von `argKalender` ist die offene Notifikation des Karfreitags (`Wertung.offen`): Wer `argKalender` ohne Wertung verwendet,
-    rechnet mit `argKalender .offen`. -/
+/-- *Ausgewiesen (Entfaltung der Voreinstellung, `rfl`):* Die Voreinstellung von `argKalender` ist die offene Notifikation des Karfreitags (`Wertung.offen`): Wer `argKalender` ohne Wertung verwendet,
+    rechnet mit `argKalender .offen`. Der Satz hält die Voreinstellung fest, damit eine Mutation von `.offen` auffällt. -/
 theorem argKalender_vorgabe : argKalender = argKalender .offen := rfl
 
 /-- Nicht-Leerheit von `ende_kalender2026_eq_argKalender`: Karfreitag 2026 (3. 4., `art5`), Mariä Empfängnis
@@ -1509,8 +1527,8 @@ theorem rechtzeitig_beispiele :
     *Vorwärts, Handlung, Voreinstellung des Zivilrechts* (`Regel.zivilrecht`): Ein Ende am Freitag, 4. 12., bleibt; am Samstag, 5. 12., und am Sonntag, 6. 12., rückt es auf Montag, 7. 12.;
     der Feiertag Dienstag, 8. 12., rückt auf den 9. 12.; der 24. 12. (Donnerstag) rückt nicht; der Karfreitag, 3. 4., ist offen (3. oder 7. 4.).
     *Abbedingung* (`Regel.keine`): Kein Ende rückt. *Zeitablauf*: Kein Ende rückt (Samstag, Sonntag, Feiertag).
-    *Rückwärts*: Ein Ende am Freitag, 4. 12., bleibt; am Samstag, 5. 12., ist es zwischen dem 4. 12. (vorangehender Werktag) und dem 5. 12. offen; am Sonntag, 6. 12., zwischen dem 4. und dem
-    6. 12.; am Feiertag, Dienstag, 8. 12., zwischen dem 7. und dem 8. 12.; nie ist der 7. 12. (der nächste Werktag nach dem Sonntag) ein mögliches Ende; der Karfreitag, 3. 4., ist rückwärts
+    *Rückwärts*: Ein Ende am Freitag, 4. 12., bleibt; am Samstag, 5. 12., bleibt es (beide Lesarten stimmen überein, Annahme 8); am Sonntag, 6. 12., ist es zwischen dem 5. 12. (vorangehender Werktag) und dem
+    6. 12. offen; am Feiertag, Dienstag, 8. 12., zwischen dem 7. und dem 8. 12.; nie ist der 7. 12. (der nächste Werktag nach dem Sonntag) ein mögliches Ende; der Karfreitag, 3. 4., ist rückwärts
     nicht offen (er ist kein Feiertag nach dem ARG und Art 5 gilt rückwärts nicht). -/
 theorem fristfunktion_beispiele :
     -- vorwärts, Handlung, Zivilrecht
@@ -1530,12 +1548,14 @@ theorem fristfunktion_beispiele :
     Fristfunktion.zeitablauf.ende kalender2026 (tagNr 2026 12 8) = .am (tagNr 2026 12 8) ∧
     -- rückwärts
     Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 4) = .am (tagNr 2026 12 4) ∧
-    Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 5) = .offen (tagNr 2026 12 4) (tagNr 2026 12 5) ∧
-    Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6) = .offen (tagNr 2026 12 4) (tagNr 2026 12 6) ∧
+    Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 5) = .am (tagNr 2026 12 5) ∧
+    Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6) = .offen (tagNr 2026 12 5) (tagNr 2026 12 6) ∧
     Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 8) = .offen (tagNr 2026 12 7) (tagNr 2026 12 8) ∧
     Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 4 3) = .am (tagNr 2026 4 3) ∧
     (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6)).rechtzeitig (tagNr 2026 12 4) = .ja ∧
-    (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6)).rechtzeitig (tagNr 2026 12 5) = .offen ∧
+    (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6)).rechtzeitig (tagNr 2026 12 5) = .ja ∧
+    (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 5)).rechtzeitig (tagNr 2026 12 5) = .ja ∧
+    (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 5)).rechtzeitig (tagNr 2026 12 6) = .nein ∧
     (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6)).rechtzeitig (tagNr 2026 12 6) = .offen ∧
     (Fristfunktion.rueckwaerts.ende kalender2026 (tagNr 2026 12 6)).rechtzeitig (tagNr 2026 12 7) = .nein := by
   decide

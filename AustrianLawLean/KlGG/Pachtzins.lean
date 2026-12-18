@@ -300,12 +300,12 @@ theorem bekanntmachung_lesarten :
     bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .ja := by
   decide +kernel
 
-/-- **Ein freier Tag am rechnerischen Ende wird nicht auf den nächsten Werktag gerückt** (§ 11a Abs 1 Satz 3): Beginn am Montag, 15. März 2027. Der rechnerisch letzte Tag (14 Tage davor) ist Montag, 1. März;
-    nach der strengeren Zählung Sonntag, 28. Februar, dessen vorangehender Werktag Freitag, 26. Februar. Bekanntmachung am 26. Februar `ja`; am Samstag, 27., Sonntag, 28. Februar und Montag, 1. März `offen`;
-    am Dienstag, 2. März `nein` (der nächste Werktag nach einem freien Tag ist keine Lesart). -/
+/-- **Ein freier Tag bei der strengeren Zählung rückt nie auf den nächsten Werktag** (§ 11a Abs 1 Satz 3): Beginn am Montag, 15. März 2027. Der rechnerisch letzte Tag (14 Tage davor) ist Montag, 1. März;
+    nach der strengeren Zählung Sonntag, 28. Februar, dessen vorangehender Werktag der Samstag, 27. Februar (der Samstag zählt rückwärts als Werktag, `Fristende.vorangehenderWerktag`). Bekanntmachung bis zum Samstag, 27. Februar `ja`;
+    am Sonntag, 28. Februar und Montag, 1. März `offen`; am Dienstag, 2. März `nein` (der nächste Werktag nach einem freien Tag ist keine Lesart). -/
 theorem bekanntmachung_freier_tag :
     bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 26⟩ ⟨2027, 3, 15⟩ = .ja ∧
-    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 27⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 27⟩ ⟨2027, 3, 15⟩ = .ja ∧
     bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 28⟩ ⟨2027, 3, 15⟩ = .offen ∧
     bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧
     bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = .nein := by
