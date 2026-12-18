@@ -90,3 +90,7 @@ Lean im PATH (der Lean-Teil braucht `lake env`); der Test dauert 7 s.
 Probe nach dem Fix: `python3 verify/test_mutiere.py` OK; `--def ende` an `Scheidemuenzen.lean` mit `--saetze-in …Pruefung.lean -j 2`:
 4 Mutanten, 4 getötet, 54 s, Warnung zum Zwischenmodul `ScheidemuenzenDaten` (0 Sätze), keine Build-Warnung (Build aktuell); Ctrl-C
 nach 22 s: Ausgang 130, kein Lean-Prozess, Arbeitsverzeichnis entfernt.
+
+## Gate (18. 12. 2026)
+
+Nach Fix und Merge von `origin/main` grün: alle 19 Prüfungen 0 (Negativkontrollen gelaufen, weil `tools/` geändert).
