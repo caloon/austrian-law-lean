@@ -1,7 +1,7 @@
 import AustrianLawLean.Bauordnung.GartenhausGrenzen
 
 /-!
-# Fragen: Wie groß darf das Gartenhaus sein, bis es etwas kostet?
+# Fragen: Wie groß darf das Gartenhaus sein, bis es ein Verfahren braucht?
 
 Beispielfragen an `Bauordnung.GartenhausGrenzen`. Die Antworten gelten im Modell: Gartenhaus im Hausgarten
 (Bauland, geländegleich, eingehaltene Abstände, keine Schutzzone, noch keine Freistellung genutzt) mit
@@ -13,8 +13,8 @@ namespace AustrianLawLean.Fragen.BauenGrenzen
 
 open Grundlagen Grundlagen.Bauen Bauordnung.GartenhausGrenzen
 
-/-- **Frage:** Mein Gartenhaus hat 11 m² Grundfläche (2,50 m hoch, freistehend). In welchen Ländern darf ich
-    es im Hausgarten ohne Baubewilligung, Anzeige oder Mitteilung aufstellen?
+/-- **Frage:** Mein Gartenhaus hat 11 m² Grundfläche (2,50 m hoch, freistehend). In welchen Ländern braucht es im
+    Hausgarten weder Baubewilligung noch Anzeige noch Mitteilung (verfahrensfrei; ob es sonst zulässig ist, sagt das Modell nicht)?
     **Antwort (im Modell):** In Wien, Salzburg, Oberösterreich und Tirol (dort ist es frei); in den übrigen fünf
     Ländern nicht: Niederösterreich verlangt die Baubewilligung, die Steiermark, Kärnten und das Burgenland eine
     Mitteilung, Vorarlberg eine Anzeige (`streifen_10_bis_12`, `grenze_steiermark`, `grenze_kaernten`, `grenze_burgenland`,
@@ -33,14 +33,18 @@ theorem frage_elf_quadratmeter :
 
 /-- **Frage:** Kann ich ein Gartenhaus mit 45 m² irgendwo in Österreich mit einer bloßen Mitteilung oder
     Anzeige errichten?
-    **Antwort:** In acht Ländern Nein (im Modell): Über 40 m² verlangen sie die Baubewilligung (auch im
-    vereinfachten Verfahren). Für das Burgenland weiß das Modell es nicht (`none`): Das heißt weder „Nein“
-    noch „frei“, der Satz schließt nur Mitteilung, Anzeige und frei für die Länder mit Antwort aus
-    (`ueber_40_qm_immer_bewilligung`). -/
-theorem frage_fuenfundvierzig_quadratmeter (land : Bundesland) :
-    ∀ v, Bauordnung.verfahren land (haus (qm 45)) Lage.hausgarten = some v →
-      v = .bewilligung ∨ v = .bewilligungVereinfacht :=
-  ueber_40_qm_immer_bewilligung land (qm 45) (by decide)
+    **Antwort (im Modell):** In den acht Ländern außer dem Burgenland Nein: Jedes dieser acht Länder hat für 45 m² eine
+    Antwort (`ausser_burgenland_antwort`), und sie lautet Baubewilligung, in der Steiermark auch im vereinfachten Verfahren
+    (`ueber_40_qm_immer_bewilligung`). Für das Burgenland weiß das Modell es nicht (`none`): Das heißt weder ‚Nein‘
+    noch ‚frei‘, das Modell antwortet dort nicht. -/
+theorem frage_fuenfundvierzig_quadratmeter :
+    (∀ land : Bundesland, land ≠ .burgenland →
+      ∃ v, Bauordnung.verfahren land (haus (qm 45)) Lage.hausgarten = some v ∧
+        (v = .bewilligung ∨ v = .bewilligungVereinfacht)) ∧
+    Bauordnung.verfahren .burgenland (haus (qm 45)) Lage.hausgarten = none := by
+  refine ⟨fun land h => ?_, by decide⟩
+  obtain ⟨v, hv⟩ := ausser_burgenland_antwort land (qm 45) h
+  exact ⟨v, hv, ueber_40_qm_immer_bewilligung land (qm 45) (by decide) v hv⟩
 
 /-- **Frage:** Gilt ein Gartenhaus mit 15 m² in Oberösterreich als frei?
     **Antwort:** Ja, bis einschließlich 15 m²; mit 15 m² und einem Quadratdezimeter ist es

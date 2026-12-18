@@ -114,3 +114,11 @@ Keine Rechtsauskunft. Siehe README.
 | Klasse 4.4, `frage_elf_quadratmeter` | Antwort umformuliert: die übrigen fünf Länder stehen im Nein-Teil. |
 | Dazu (Schlussdurchsicht) | Modulkopf von `Bauordnung/GartenhausGrenzen.lean` und `site/befunde.md`: „kein Land mit Antwort“ statt „kein Land“, Burgenland über 20 m² als `none` genannt (wie der Klasse-2-Fund). |
 | Klasse 4.3, 4.5, 4.7 | Zur Kenntnis genommen, nicht geändert (schwächer als das Modell oder Darstellung; keine falsche Aussage). |
+
+## Review und Fix (PR #1171)
+
+Review: `reviews/2026-12-18-pr1171-review.md`. Behoben im Review-Commit: Burgenland-Aussage ehrlich als Schweigen des Modells
+(`nie_frei_in_drei_laendern_burgenland_schweigt`), die 45-m²-Frage mit bewiesener Antwort der acht Länder (`ausser_burgenland_antwort`),
+Rundung über 100 Cent als Lesart mit Beispiel (110 Cent ergeben 100, wörtlich 150), `hoehe_seite_ohne_einfluss` und
+`zustimmung_am_fristende` nicht mehr in den Modultabellen, eigene Wörter in ‚…‘, `stand/` über `integrieren.py --eintraege`, Lesart
+des Fristendes im Docstring von `ausgang`. Offen: Fristende ohne Verschiebung nach § 33 Abs 2 AVG (Issue folgt).

@@ -100,7 +100,7 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `zustimmung_am_fristende`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`
+-- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`
 
 namespace AustrianLawLean.WKlG.Verfahren
 
@@ -304,7 +304,9 @@ inductive Ausgang
   | unwirksam
   deriving DecidableEq, Repr
 
-/-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). Reihenfolge: rechtskräftige Untersagung oder
+/-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). **Lesart:** Das Fristende ist kalendarisch ohne Verschiebung
+    gerechnet (`untersagungsfristEnde`, `plusMonate`); fällt es auf einen Samstag, Sonntag oder Feiertag, verschiebt das Modell es nicht
+    (§ 33 Abs 2 AVG, siehe Kopf, „Nicht modelliert“). Reihenfolge: rechtskräftige Untersagung oder
     Versagung (**Lesart**: sie gehen einer fehlenden Zustimmung vor, denn der Bescheid steht fest), fehlende Zustimmung, Unwirksamkeit
     nach Abs 13, dann die Bewilligungsfiktion des Abs 10, sobald beide Fristen abgelaufen sind und keine Einwendung
     anhängig ist; sonst `schwebend`. **Lesart:** Die Fiktion tritt mit dem Tag nach dem Ende der späteren Frist ein; dass die

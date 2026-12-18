@@ -8,16 +8,21 @@ wo das Ausgangsmodul die 50-Cent-Rundung, die Schwelle von sechs Monaten und die
 prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut und Dokumentnummern von § 4 Abs 1 Z 5, Abs 5
 und § 5 EisbBFG stehen im Kopf von `EisbBFG.Entschaedigung` (geltende Fassung 10. Dezember 2026, `NOR40263470`, `NOR40263471`); die 4-Euro-Grenze steht in § 9 Abs 3 Satz 2 EisbBFG (`NOR40263482`, „Erstattungsbeträge unter vier Euro pro Person können von einer Auszahlung ausgeschlossen werden“).
 
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, Eisenbahn-Beförderungs- und Fahrgastrechtegesetz (EisbBFG, Gesetzesnummer `20008278`): § 4 (`NOR40263470`), § 5 (`NOR40263471`), § 9 (`NOR40263482`).
+
 Alle Sätze gelten für das **Modell**: Die doppelte Ganzzahldivision (Bahnanteil durch Laufzeit, dann durch zehn) und die Bezugsgröße
 der 4-Euro-Grenze sind dort Lesarten (`BagatellLesart`). Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
 
 ## Befunde
 
-* **50-Cent-Rundung (`runde50Cent_abstand`, `runde50Cent_gleich_gdw`, `runde50Cent_null_gdw`):** Die Rundung weicht nie um mehr als 25 Cent
-  nach unten und nie um mehr als 24 Cent nach oben vom Ausgangsbetrag ab; beide Schranken werden erreicht (25 Cent ergeben 0, 26 Cent ergeben 50).
-  Sie ändert einen Betrag genau dann nicht, wenn er ein Vielfaches von 50 Cent ist, und ergibt genau dann 0, wenn der Betrag höchstens 25 Cent beträgt.
-  Zusammen mit `runde50Cent_durch_50_teilbar` (Ausgangsmodul) legen diese Schranken das Ergebnis für jeden Betrag fest. Die Fortsetzung der Wortlautbereiche
-  „1 bis 25 Cent sowie von 51 bis 75 Cent“ auf höhere Beträge (Rest 1 bis 25 modulo 50 abrunden) ist Lesart des Modells, nicht Wortlaut.
+* **50-Cent-Rundung (`runde50Cent_abstand`, `runde50Cent_gleich_gdw`, `runde50Cent_null_gdw`):** Der Wortlaut nennt nur Beträge bis 100 Cent
+  („Beträge von 1 bis 25 Cent sowie von 51 bis 75 Cent abgerundet und alle anderen Beträge aufgerundet“). Das Modell setzt das für höhere Beträge
+  nach dem Rest modulo 50 fort (**Lesart ‚je 50 Cent wiederholt‘**): Rest 1 bis 25 wird abgerundet, jeder andere Rest aufgerundet. Wörtlich fielen 101 bis 125 Cent
+  unter ‚alle anderen‘ und würden aufgerundet (110 Cent auf 150); das Modell ergibt 100 (Beispiel nach `runde50Cent_gleich_gdw`). Unter dieser Lesart
+  weicht die Rundung nie um mehr als 25 Cent nach unten und nie um mehr als 24 Cent nach oben vom Ausgangsbetrag ab (`runde50Cent_abstand`, beide Schranken
+  werden erreicht: 25 Cent ergeben 0, 26 Cent ergeben 50) und ändert einen Betrag genau dann nicht, wenn er ein Vielfaches von 50 Cent ist (`runde50Cent_gleich_gdw`).
+  Zusammen mit `runde50Cent_durch_50_teilbar` (Ausgangsmodul) legen diese Schranken das Ergebnis für jeden Betrag fest. Nur `runde50Cent_null_gdw` (Ergebnis 0 genau
+  bei höchstens 25 Cent) liegt im Wortlaut, denn jeder Betrag über 25 Cent wird auch wörtlich nicht auf 0 abgerundet.
 * **Monatsbetrag (`monatsEntschaedigungCent_monoton`, `monatsEntschaedigungCent_null_gdw`):** Bei gleicher Laufzeit steigt der Betrag je verfehltem Monat
   mit dem Bahnanteil nie ab. Im Modell ist er null, solange der Monatsanteil unter 2,60 Euro liegt (259 Cent null, 260 Cent 50 Cent). Annahme:
   anwendbare Karte nach § 3 und Laufzeit über null (für die Nullgrenze; die Monotonie braucht das nicht); die Lesart ist das Abschneiden von Cent-Bruchteilen (das Gesetz sagt „mindestens 10%“ und rundet danach).
@@ -25,7 +30,7 @@ der 4-Euro-Grenze sind dort Lesarten (`BagatellLesart`). Was ein Satz über das 
   sechs Monaten (§ 4 Abs 5 gegenüber § 5), für jede Karte und beide Einstellungen der Bagatellgrenze. Für Laufzeit 0 und Karten außerhalb von § 3 hat diese Art keine Rechtsaussage.
 * **Bagatell-Lesarten (`einzelmonat_nie_mehr_als_gesamtbetrag`, `bagatell_null_oder_mindestens_400`):** Die Lesart je Einzelmonat zahlt nie mehr aus als die Lesart
   je Gesamtbetrag der Karte; unter sechs Monaten ist die ausgezahlte Summe mit Bagatellgrenze beider Lesarten null oder mindestens 400 Cent. Welche Lesart das Gesetz
-  meint, entscheidet kein Satz (Analogie, Rechtsprechung im RIS nicht gefunden, siehe `EisbBFG.Entschaedigung.BagatellLesart`).
+  meint, entscheidet kein Satz (Analogie, Rechtsprechung zu dieser Frage im RIS nicht gefunden, siehe `EisbBFG.Entschaedigung.BagatellLesart`).
 
 ## Nicht modelliert
 
@@ -42,7 +47,8 @@ namespace AustrianLawLean.EisbBFG.Entschaedigung
 /-! ## 50-Cent-Rundung -/
 
 /-- § 4 Abs 1 Z 5 Satz 3 EisbBFG (Rundung): für **jeden** Betrag weicht das Ergebnis höchstens 25 Cent nach unten
-und höchstens 24 Cent nach oben ab. Aussage über das Modell `runde50Cent`. -/
+und höchstens 24 Cent nach oben ab. Aussage über das Modell `runde50Cent` unter der **Lesart ‚je 50 Cent wiederholt‘** (siehe Kopf); für Beträge
+über 100 Cent sagt der Wortlaut nicht dasselbe (Beispiel nach `runde50Cent_gleich_gdw`). -/
 theorem runde50Cent_abstand (c : Nat) :
     runde50Cent c ≤ c + 24 ∧ c ≤ runde50Cent c + 25 := by
   unfold runde50Cent
@@ -54,7 +60,8 @@ theorem runde50Cent_abstand (c : Nat) :
 example : runde50Cent 25 + 25 = 25 ∧ 26 + 24 = runde50Cent 26 ∧
     runde50Cent 1025 + 25 = 1025 ∧ 1026 + 24 = runde50Cent 1026 := by decide
 
-/-- § 4 Abs 1 Z 5 Satz 3 EisbBFG: Die Rundung ändert einen Betrag genau dann nicht, wenn er ein Vielfaches von 50 Cent ist. -/
+/-- § 4 Abs 1 Z 5 Satz 3 EisbBFG: Die Rundung ändert einen Betrag genau dann nicht, wenn er ein Vielfaches von 50 Cent ist
+(Modell unter der **Lesart ‚je 50 Cent wiederholt‘**, siehe Kopf). -/
 theorem runde50Cent_gleich_gdw (c : Nat) : runde50Cent c = c ↔ c % 50 = 0 := by
   unfold runde50Cent
   by_cases h1 : c % 50 = 0
@@ -63,7 +70,12 @@ theorem runde50Cent_gleich_gdw (c : Nat) : runde50Cent c = c ↔ c % 50 = 0 := b
 
 example : runde50Cent 150 = 150 ∧ runde50Cent 151 ≠ 151 ∧ runde50Cent 149 ≠ 149 := by decide
 
-/-- § 4 Abs 1 Z 5 Satz 3 EisbBFG („Beträge von 1 bis 25 Cent … abgerundet“): Das Ergebnis ist genau dann null, wenn der Betrag höchstens 25 Cent beträgt. -/
+/-- Lesart gegen Wortlaut (Unterschied an einem Beispiel): 110 Cent liegen über der im Wortlaut genannten Spanne bis 100 Cent. Das Modell setzt je 50 Cent
+fort (Rest 10, abrunden: 100); wörtlich fielen 101 bis 125 Cent unter ‚alle anderen Beträge‘ und würden auf 150 aufgerundet. Das Modell ergibt 100, nicht 150. -/
+example : runde50Cent 110 = 100 ∧ runde50Cent 110 ≠ 150 ∧ runde50Cent 125 = 100 ∧ runde50Cent 126 = 150 := by decide
+
+/-- § 4 Abs 1 Z 5 Satz 3 EisbBFG („Beträge von 1 bis 25 Cent … abgerundet“): Das Ergebnis ist genau dann null, wenn der Betrag höchstens 25 Cent beträgt
+(liegt im Wortlaut: höhere Beträge werden auch wörtlich nicht auf null abgerundet). -/
 theorem runde50Cent_null_gdw (c : Nat) : runde50Cent c = 0 ↔ c ≤ 25 := by
   unfold runde50Cent
   by_cases h1 : c % 50 = 0

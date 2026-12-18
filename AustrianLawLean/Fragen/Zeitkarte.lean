@@ -5,6 +5,8 @@ import AustrianLawLean.EisbBFG.ZeitkarteAllaussagen
 
 Beispielfragen an das Modul `EisbBFG.ZeitkarteAllaussagen`. Die Antworten gelten im Modell (Fassung 10. Dezember 2026, siehe Dateikopf von
 `EisbBFG.Entschaedigung`). Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, Eisenbahn-Beförderungs- und Fahrgastrechtegesetz (EisbBFG, Gesetzesnummer `20008278`): § 4 (`NOR40263470`), § 5 (`NOR40263471`), § 9 (`NOR40263482`).
 -/
 
 namespace AustrianLawLean.Fragen.Zeitkarte
@@ -35,7 +37,7 @@ je Monat oder für die Summe?
 **Antwort:** Offen: § 5 Satz 3 EisbBFG verweist auf § 9 Abs 3 Satz 2 („unter vier Euro pro Person“), und das Gesetz sagt nicht, worauf sich die Grenze bei einer Zeitkarte
 bezieht. Je Einzelmonat wären es 0 Euro, bezogen auf die Summe 6 Euro; die Einzelmonats-Lesart zahlt nie mehr als die Summen-Lesart (`einzelmonat_nie_mehr_als_gesamtbetrag`).
 Annahmen: Das Unternehmen wendet die Grenze an (§ 9 Abs 3 Satz 2: „können … ausgeschlossen werden“); eine dritte Lesart, „pro Person“ als Summe über alle Karten der Person, ist nicht modelliert.
-Rechtsprechung im RIS: nicht gefunden. -/
+Rechtsprechung im RIS zu dieser Frage: nicht gefunden. -/
 theorem frage_vier_euro :
     (zeitkartenEntschaedigungNach .jeEinzelmonat ⟨5, 15000, 2, true⟩ true).2 = 0 ∧
     (zeitkartenEntschaedigungNach .gesamtbetragProKarte ⟨5, 15000, 2, true⟩ true).2 = 600 ∧
