@@ -76,3 +76,11 @@ Gegen den Gesetzestext (§ 67a und § 104 EStG, § 9 KommStG, §§ 3, 5, 6, 8 Er
 * KommStG: Auch `aufteilung` hängt an der Lesart Abrundung (mit kaufmännischer Rundung bei zweimal 146 050 Cent 87,64 gegen 87,63 Euro); im Kopf und im Docstring ergänzt.
 * Stand: `KommStG/SteuerAllaussagen.lean` bei § 9 KommStG eingetragen.
 
+
+## Review und Fix (18. 12. 2026, PR #1164)
+
+Review: `reviews/2026-12-18-pr1164-review.md` (Urteil „nach Fixes mergen“; eine Muss-Stelle, acht Soll-, zehn Kann-Punkte). Die Fixes stehen in einem eigenen Review-Commit; die Erledigung je Punkt steht am Ende des Reviews.
+
+* **M1 (Antragsfrist § 6 Abs 6 ErdgasAbgG):** „für jede Verwendung verspätet“ und „nie“ sind gestrichen; die Sätze `antrag_gdw` und `antrag_scharf` sind als Jahresgranularität ohne Fristverschiebung gekennzeichnet. Neu `antragEnde` und `antragRechtzeitigAm` über `Grundlagen.Fristende` (Fristfunktion als Eingabe), `antrag_ende_nie_vor_31_12` und `antrag_ende_sonntag_2028`: Bei Ende am Sonntag, 31. 12. 2028, ist ein Antrag am 2. 1. 2029 ohne Verschiebung verspätet, nach § 108 Abs 3 BAO und nach Art 5 EuFrÜb rechtzeitig. Welche Regel die Frist erfasst, ist offene Lesart (Rechtsprechung nicht gesucht). Noch offen: `antragRechtzeitig` im Bestand (`Energieabgaben.Gemeinsam`, auch ElAbgG und KohleAbgG) auf `Fristende` umstellen; das gehört in ein eigenes Issue.
+* **Soll- und Kann-Punkte:** S1 bis S8 und K1 bis K5, K7 bis K9 behoben (Einzelheiten im Review). Nicht geändert: K6 (Stand-Notizen im Bestand). Der Stand wurde nur über `tools/integrieren.py --eintraege` ergänzt. Eine `…W`-Sicht beim Kinderzuschlag (K9) fehlt weiter; sie gehört in ein eigenes Issue.
+* **Geprüft:** `lake build` je geänderter Modul (acht Module, grün), `tools/stellen.py --streng` (keine Opt-in-Module), `tools/hinweise.py` (0 Fehler, 0 Hinweise), `tools/zitate.py` (OK), `tools/module_erzeugen.py --pruefen` (OK), `verify/check_sources.sh` (OK). Mutation (K10) nur für `antragEnde`: 7 von 8 gültigen Mutanten getötet; der überlebende (Karfreitags-Wertung `.ja` statt `.offen`) ist hier ohne Wirkung, weil der 31. Dezember nie Karfreitag ist. Für die übrigen Module ist keine Mutation gelaufen (nicht geändert). Kein Gate, kein Vollbau, kein npm.

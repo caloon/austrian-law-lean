@@ -1,10 +1,11 @@
 import AustrianLawLean.ErdgasAbgG.Abgabe
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Erdgasabgabe: Sätze, Rundung, Vergütung und Fristen für alle Eingaben (§§ 1, 3 bis 6, 8 ErdgasAbgG)
+# Erdgasabgabe: Sätze, Rundung, Vergütung und Fristen für alle Eingaben (§§ 1 bis 6, 8 ErdgasAbgG)
 
-Fassung: wie `AustrianLawLean.ErdgasAbgG.Abgabe` (RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0; § 1 `NOR40254822`,
-§ 3 `NOR40254824`, § 4 `NOR40254825`, § 5 `NOR40218273`, § 6 `NOR40258751`, § 8 `NOR40258752`). Dieses Modul ändert keine Definition;
+Fassung: wie `AustrianLawLean.ErdgasAbgG.Abgabe` (RIS, geltende Fassung vom 7. Dezember 2026, am 17. Dezember 2026 gegen den Zwischenspeicher gelesen, Text unverändert, CC BY 4.0). ErdgasAbgG (Gesetzesnummer `10005028`): § 1 (`NOR40254822`), § 2 (`NOR40254823`), § 3 (`NOR40254824`), § 4 (`NOR40254825`), § 5 (`NOR40218273`), § 6 (`NOR40258751`), § 8 (`NOR40258752`). Dieses Modul ändert keine Definition;
 es beweist für alle Zeitpunkte, Mengen und Verwendungen, was `Abgabe` nur an einzelnen Werten mit `decide` prüft.
 
 Wortlaut (wie im Kopf von `Abgabe`): § 5 Abs 2: „Die Abgabe beträgt 0,066 Euro je m 3 .“ § 8 Abs 6: „Abweichend von § 5 Abs. 2 und 4,
@@ -18,19 +19,19 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
 
 ## Befunde
 
-* **Der Satz nimmt ab Mai 2022 nie ab und hat nur vier Werte** (`satz_nur_vier_werte`, `satz_monoton_zeit`, `satz_none_gdw`): Für jeden Zeitpunkt
+* **Der Satz nimmt ab Mai 2022 nie ab und hat nur vier Werte** (`satz_nur_vier_werte`, `satz_none_gdw`; `satz_monoton_zeit` und `satz_wasserstoff_unter_erdgas` sind ausgewiesen: sie entfalten die Satztabelle `satz`): Für jeden Zeitpunkt
   (Monate 1 bis 12; die Sätze rechnen mit dem Monatsindex) und jeden Energieträger ist der Satz 1 196, 6 600, 380 oder 2 100 Millicent je m³ (oder nicht modelliert, genau vor dem 1. Mai 2022);
   zu einem späteren Zeitpunkt ist er nie niedriger als zu einem früheren (beide ab Mai 2022; für Vorgänge nach dem 30. April 2022 senkte
   § 8 Abs 6 den Satz von 0,066 auf 0,01196 Euro je m³, davor rechnet das Modell nicht). Biogas hat denselben Satz wie Erdgas (`satz_biogas_wie_erdgas`),
-  Wasserstoff stets einen niedrigeren (`satz_wasserstoff_unter_erdgas`); Biogas und Wasserstoff sind nach dem Stand vom 7. Dezember 2026
+  Wasserstoff stets einen niedrigeren (`satz_wasserstoff_unter_erdgas`, ausgewiesen); Biogas und Wasserstoff sind nach dem Stand vom 7. Dezember 2026
   aber nicht Steuergegenstand (`steuergegenstand` in `Abgabe`, Kundmachungsvorbehalt), der Satz gälte erst mit Kundmachung. Der Sprung am 1. Jänner 2025 ist der einzige Wechsel zwischen
-  Mai 2022 und Dezember 2026 (`satz_konstant_zwischen`).
+  Mai 2022 und Dezember 2026 (`satz_konstant_zwischen`; überschneidet sich teils mit `Abgabe.satz_ab_2025` und `Abgabe.satz_2022_2024`).
 * **Die Absenkung 2022 bis 2024 ist für jede Menge über null (Erdgas und Biogas) etwas weniger als ein Fünftel, in Cent nicht** (`abgabe_absenkung_millicent`,
-  `absenkung_in_cent_nicht_immer`): In Millicent ist der Satz ab 2025 für jede Menge über null mehr als das Fünffache und weniger als das
+  `absenkung_in_cent_nicht_immer`; Mengen in ganzen m³, `k : Nat`; `abgabe_absenkung_millicent` ist ein Rechenbeleg über die Zahlen 1 196 und 6 600, die Bindung an die Zeiträume tragen `satz_konstant_zwischen` und die Beispiele): In Millicent ist der Satz ab 2025 für jede Menge über null mehr als das Fünffache und weniger als das
   Sechsfache des abgesenkten. Nach der Rundung auf Cent gilt weniger als das Sechsfache nicht für jede Menge: 1 m³ kostet 2023 1 Cent,
   2025 aber 7 Cent (mehr als das Sechsfache).
 * **Rundung (Lesart der Rechnung je Kalendermonat)** (`cent_erdgas_voll`, `cent_erdgas_genau_gdw`, `rundung_teilung`,
-  `abgabe_teilung_erdgas`): Bei 0,066 Euro je m³ sind es für jede Menge `k` genau `(66 k + 5) / 10` Cent, und der Betrag ist genau dann
+  `abgabe_teilung_erdgas`): Bei 0,066 Euro je m³ sind es für jede Menge `k` (ganze m³) genau `(66 k + 5) / 10` Cent, und der Betrag ist genau dann
   ein ganzer Cent-Betrag, wenn `k` durch 5 teilbar ist. Dass § 6 Abs 1 Satz 1 eine Berechnung „für die im Kalendermonat gelieferte oder
   verbrauchte bzw. weitergeleitete Menge“ verlangt, ist der Grund, die Menge eines Monats zu **einem** Betrag zu rechnen. Die Rundung auf Cent selbst ist § 204 BAO (`Energieabgaben.Gemeinsam.inCentGerundet`); dass sie auf den Monatsbetrag angewandt wird,
   gehört zur selben Lesart. Eine Rundung je Lieferung wäre eine andere Lesart und ist nicht modelliert; bei Zerlegung in zwei
@@ -42,11 +43,16 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
   Treibstoff wird für keinen Stoff vergütet. Erdgas zum Verheizen nie, Wasserstoff zum Verheizen, wenn nachweislich versteuert, genau mit Kundmachung
   (`verheizen_erdgas_nie`, `verheizen_wasserstoff_gdw_kundmachung`). Die Kundmachung ändert nie einen bestehenden Grund
   (`kundmachung_aendert_nichts_bestehendes`); ohne sie gibt es Gründe nur für Erdgas (`ohne_kundmachung_nur_erdgas`).
-* **Antrag und Fälligkeit für jedes Jahr und jeden Monat** (`antrag_gdw`, `antrag_scharf`, `faelligkeit_index`; ausgewiesen: sie entfalten
-  `antragRechtzeitig` und `faelligkeit`): Der Antrag ist genau dann
-  rechtzeitig, wenn er spätestens im Jahr nach der Verwendung gestellt wird (das nächste Jahr ja, das übernächste nie); die Fälligkeit
-  liegt für jeden Monat genau zwei Monate später. Das Modell prüft nicht, dass der Antrag nach der Verwendung liegt: Ein Antrag in einem
-  Jahr vor der Verwendung gilt als rechtzeitig (`antrag_vor_verwendung`; Grenze des Modells, nicht des Gesetzes).
+* **Antrag und Fälligkeit** (`antrag_gdw`, `antrag_scharf`, `faelligkeit_index`; ausgewiesen: sie entfalten `antragRechtzeitig` und `faelligkeit`;
+  Fristende mit Kalender: `antragEnde`, `antrag_ende_nie_vor_31_12`, `antrag_ende_sonntag_2028`): Mit **Jahresgranularität**, also ohne Fristverschiebung, ist der Antrag
+  genau dann rechtzeitig, wenn das Antragsjahr höchstens das Jahr nach der Verwendung ist; die Sätze rechnen die ersten Tage des übernächsten Jahres mit (Grenze des Modells). Das rechnerische Fristende ist der 31. Dezember des Jahres nach der Verwendung. Fällt er auf einen Samstag, Sonntag oder Feiertag
+  (31. 12. 2022 Samstag, 31. 12. 2023 Sonntag, 31. 12. 2028 Sonntag, danach Neujahr), rückt er nach Art 5 EuFrÜb
+  oder § 108 Abs 3 BAO (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember) auf den nächsten Werktag, hier den 2. Jänner. **Ob eine dieser Regeln auf
+  die Frist des § 6 Abs 6 wirkt (Handlungsfrist „bei sonstigem Verlust des Anspruchs“), ist offene Lesart:**
+  `antragEnde` nimmt die Fristfunktion als Eingabe (`Fristfunktion.handlung Regel.keine` rechnet ohne Verschiebung, `.handlung Regel.avg33` wie § 108
+  Abs 3 BAO, `.handlung Regel.art5` nach Art 5 EuFrÜb); am 2. 1. 2029 geben sie verschiedene Ergebnisse (`antrag_ende_sonntag_2028`).
+  Die Fälligkeit liegt für jeden Monat genau zwei Monate später (ohne den 15. als Tag). Das Modell prüft nicht, dass der Antrag nach der Verwendung liegt:
+  Ein Antrag in einem Jahr vor der Verwendung gilt als rechtzeitig (`antrag_vor_verwendung`; Grenze des Modells, nicht des Gesetzes).
 * **Steuerbarkeit für jeden Sachverhalt des Modells** (`tatbestaende_ausserhalb`, `lieferung_gdw`, `verbrauch_gdw`,
   `selbsthergestellt_nur_mehr`, `haftender_nie_schuldner`; `lieferung_gdw` und `verbrauch_gdw` sind ausgewiesen: sie entfalten `tatbestaende`; Weiterlieferung nur ganz oder gar nicht, Lesart in `Vorgang.zurWeiterlieferung`): Außerhalb des Steuergebiets entsteht nie ein Tatbestand. Die Lieferung ist Tatbestand genau bei Lieferung im
   Steuergebiet ohne Bestimmung zur Weiterlieferung, der Verbrauch genau bei Verbrauch durch ein Erdgasunternehmen, von selbst hergestelltem
@@ -56,23 +62,29 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
 
 * **„im Steuergebiet“ in § 1 Abs 1 Z 2:** Der Satz `tatbestaende_ausserhalb` folgt der Lesart des Ausgangsmoduls, dass die Ortsangabe beide Alternativen erfasst; im Wortlaut steht sie nur hinter der zweiten.
 * Bewiesen sind Teilungen in zwei Teilmengen; Aussagen über zehn Lieferungen (70 gegen 66 Cent) sind Rechenbeispiele, kein Satz.
-* Die Fälligkeit rechnet nur den Monat, nicht den 15. als Tag.
+* Die Fälligkeit rechnet nur den Monat, nicht den 15. als Tag (und verschiebt keinen 15. auf einen freien Tag).
+* **Antragsfrist (§ 6 Abs 6):** Rechtlich eine Frist, vor deren Ablauf eine Handlung (der Antrag) vorzunehmen ist; ihr rechnerisches Ende ist der 31. Dezember des
+  Jahres nach der Verwendung. `antragRechtzeitig` (Bestand in `Energieabgaben.Gemeinsam`) vergleicht nur Jahreszahlen und rechnet damit ohne Fristverschiebung.
+  `antragEnde` rechnet mit `Grundlagen.Fristende`, die Fristfunktion ist Eingabe, weil offen ist, ob § 108 Abs 3 BAO oder Art 5 EuFrÜb die Frist erfasst
+  (die Rechtsprechung dazu wurde nicht gesucht); es gibt hier keine Voreinstellung.
+* **Mengen** sind ganze m³ (`Nat`); Bruchteile sind nicht darstellbar.
 
 ## Nicht modelliert
 
 Wie in `Abgabe` (Kombinierte Nomenklatur, Erhebung, Zwölftel-Vorauszahlung, Jahresabgabenerklärung, Aufzeichnungspflichten,
-Weiterlieferung nur ganz oder gar nicht, Vorgänge vor dem 1. Mai 2022, Anträge nur für volle Kalendermonate nach § 6 Abs 6, gemischte
+Weiterlieferung nur ganz oder gar nicht, Vorgänge vor dem 1. Mai 2022, Anträge nur für volle Kalendermonate nach § 6 Abs 6, Fristverschiebung in `antragRechtzeitig` (dafür `antragEnde`; welche Regel gilt, ist offen), gemischte
 Verwendung mit mehreren Zwecken). Die Rundung je Lieferung ist nicht modelliert (siehe Befunde).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3 bis 6, 8 ErdgasAbgG (Sätze, Rundung, Vergütung und Fristen für alle Eingaben) | `satz_monoton_zeit`, `satz_wasserstoff_unter_erdgas`, `cent_erdgas_voll`, `cent_erdgas_genau_gdw`, `abgabe_teilung_erdgas`, `kundmachung_aendert_nichts_bestehendes`, `selbsthergestellt_nur_mehr`
+-- Modultabelle: §§ 1 bis 6, 8 ErdgasAbgG (Sätze, Rundung, Vergütung und Fristen für alle Eingaben) | `satz_nur_vier_werte`, `satz_none_gdw`, `cent_erdgas_voll`, `cent_erdgas_genau_gdw`, `abgabe_teilung_erdgas`, `kundmachung_aendert_nichts_bestehendes`, `selbsthergestellt_nur_mehr`
 
 namespace AustrianLawLean.ErdgasAbgG.AbgabeAllaussagen
 
 open Energieabgaben.Gemeinsam
 open ErdgasAbgG.Abgabe
+open Grundlagen (Datum)
 
 /-! ## Sätze (§ 5, § 8 Abs 6) -/
 
@@ -96,7 +108,7 @@ theorem satz_nur_vier_werte (z : Zeitpunkt) (t : Energietraeger) (a : Nat) (h : 
 example : satz ⟨2023, 1⟩ .erdgas = some 1196 ∧ satz ⟨2026, 1⟩ .erdgas = some 6600 ∧
     satz ⟨2023, 1⟩ .wasserstoff = some 380 ∧ satz ⟨2026, 1⟩ .wasserstoff = some 2100 := by decide
 
-/-- Der Satz nimmt mit der Zeit nie ab: Ist er zu beiden Zeitpunkten bestimmt (also ab Mai 2022, `satz_none_gdw`), ist er später nie
+/-- (Ausgewiesen: entfaltet die Satztabelle `satz`.) Der Satz nimmt mit der Zeit nie ab: Ist er zu beiden Zeitpunkten bestimmt (also ab Mai 2022, `satz_none_gdw`), ist er später nie
     niedriger. Über den 1. Mai 2022 hinweg gilt das nicht: Davor galten 0,066 Euro je m³, das Modell kennt diese Vorgänge nicht. -/
 theorem satz_monoton_zeit (z1 z2 : Zeitpunkt) (t : Energietraeger) (h : z1.index ≤ z2.index) (a b : Nat)
     (h1 : satz z1 t = some a) (h2 : satz z2 t = some b) : a ≤ b := by
@@ -125,7 +137,7 @@ theorem satz_biogas_wie_erdgas (z : Zeitpunkt) : satz z .biogas = satz z .erdgas
   unfold satz
   by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> simp [p, q]
 
-/-- Wasserstoff hat zu jedem Zeitpunkt einen niedrigeren Satz als Erdgas (0,021 gegen 0,066 Euro, 0,0038 gegen 0,01196 Euro). -/
+/-- (Ausgewiesen: entfaltet die Satztabelle `satz`.) Wasserstoff hat zu jedem Zeitpunkt einen niedrigeren Satz als Erdgas (0,021 gegen 0,066 Euro, 0,0038 gegen 0,01196 Euro). -/
 theorem satz_wasserstoff_unter_erdgas (z : Zeitpunkt) (w e : Nat) (hw : satz z .wasserstoff = some w) (he : satz z .erdgas = some e) :
     w < e := by
   unfold satz at hw he
@@ -137,7 +149,7 @@ example : satz ⟨2026, 1⟩ .wasserstoff = some 2100 ∧ satz ⟨2026, 1⟩ .er
 
 /-! ## Absenkung 2022 bis 2024 und Rundung -/
 
-/-- Für jede Menge über null ist die Abgabe ab 2025 (in Millicent) mehr als das Fünffache und weniger als das Sechsfache der abgesenkten
+/-- (Rechenbeleg über die Zahlen 1 196 und 6 600, nicht über `satz`.) Für jede Menge über null ist die Abgabe ab 2025 (in Millicent) mehr als das Fünffache und weniger als das Sechsfache der abgesenkten
     Abgabe (5 mal 1 196 ist 5 980, 6 mal 1 196 ist 7 176; 6 600 liegt dazwischen). -/
 theorem abgabe_absenkung_millicent (k : Nat) (hk : 0 < k) :
     5 * abgabe k 1196 < abgabe k 6600 ∧ abgabe k 6600 < 6 * abgabe k 1196 := by
@@ -302,20 +314,51 @@ example :
 
 /-! ## Fristen (§ 6 Abs 1 und 6) -/
 
-/-- § 6 Abs 6: Der Antrag ist genau dann rechtzeitig, wenn er spätestens im Kalenderjahr nach der Verwendung gestellt wird (ausgewiesen:
-    entfaltet `antragRechtzeitig`). -/
+/-- § 6 Abs 6, **Jahresgranularität ohne Fristverschiebung** (ausgewiesen: entfaltet `antragRechtzeitig`, das nur Jahreszahlen vergleicht): Der Antrag ist genau
+    dann rechtzeitig, wenn das Antragsjahr höchstens das Jahr nach der Verwendung ist. Eine Verschiebung des Fristendes (31. Dezember) auf einen freien Tag ist darin
+    nicht modelliert; dafür `antragEnde`. -/
 theorem antrag_gdw (verwendungsjahr antragsjahr : Nat) :
     antragRechtzeitig verwendungsjahr antragsjahr = true ↔ antragsjahr ≤ verwendungsjahr + 1 := by
   unfold antragRechtzeitig
   simp
 
-/-- Scharf: Im Jahr nach der Verwendung ist der Antrag rechtzeitig, im übernächsten Jahr für jede Verwendung verspätet. -/
+/-- Scharf, nur auf Jahresebene und ohne Fristverschiebung: Im Jahr nach der Verwendung gilt der Antrag als rechtzeitig, im übernächsten Jahr als verspätet.
+    Der 1. und 2. Jänner des übernächsten Jahres sind hier mitgemeint, obwohl ein Fristende am 31. Dezember auf einem freien Tag dorthin rücken könnte (`antrag_ende_sonntag_2028`): Das Modell rechnet nur Jahreszahlen. -/
 theorem antrag_scharf (j : Nat) : antragRechtzeitig j (j + 1) = true ∧ antragRechtzeitig j (j + 2) = false := by
   unfold antragRechtzeitig
   simp
 
-/-- Beispiel zu `antrag_scharf`: Verwendung 2026, Antrag 2027 ja, 2028 nein. -/
+/-- Beispiel zu `antrag_scharf` (Jahresebene): Verwendung 2026, Antrag 2027 ja, 2028 nein. -/
 example : antragRechtzeitig 2026 2027 = true ∧ antragRechtzeitig 2026 2028 = false := by decide
+
+/-- Das Fristende der Antragsfrist des § 6 Abs 6 mit Kalender: Das rechnerische Ende ist der 31. Dezember des auf die Verwendung folgenden Kalenderjahrs
+    („bis zum Ablauf des auf die Verwendung folgenden Kalenderjahrs“); die Fristfunktion `f` (Eingabe) sagt, ob und wie es auf einen freien Tag rückt.
+    Ob § 108 Abs 3 BAO (`Fristfunktion.handlung Regel.avg33`) oder Art 5 EuFrÜb (`.handlung Regel.art5`) die Frist erfasst, ist offene Lesart; `.handlung Regel.keine`
+    rechnet ohne Verschiebung. Kalender: Feiertage nach § 7 ARG, Karfreitag offen (`argKalender`). -/
+def antragEnde (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjahr : Nat) : Grundlagen.Fristende.Ende :=
+  f.ende (Grundlagen.Fristende.argKalender .offen) (Datum.toTag ⟨verwendungsjahr + 1, 12, 31⟩)
+
+/-- Der Antrag am Tag `tag` ist rechtzeitig nach dem Fristende `antragEnde` (`ja`, `nein`, bei offenem Karfreitag auch `offen`). -/
+def antragRechtzeitigAm (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjahr : Nat) (tag : Datum) : Grundlagen.Wertung.Wertung :=
+  (antragEnde f verwendungsjahr).rechtzeitig tag.toTag
+
+/-- Das Fristende der Antragsfrist liegt nie vor dem 31. Dezember des Jahres nach der Verwendung, für jede Fristfunktion mit Handlungsregel (Verschiebung nie rückwärts). -/
+theorem antrag_ende_nie_vor_31_12 (r : Grundlagen.Fristende.Regel) (j : Nat) :
+    Datum.toTag ⟨j + 1, 12, 31⟩ ≤ (antragEnde (.handlung r) j).frueh := by
+  unfold antragEnde Grundlagen.Fristende.Fristfunktion.ende
+  exact Grundlagen.Fristende.ende_frueh_nie_frueher r _ _
+
+/-- Beispiel: Verwendung 2027, das rechnerische Ende ist Sonntag, der 31. Dezember 2028, danach Neujahr. Ohne Verschiebung (`Regel.keine`) ist der Antrag am Dienstag,
+    2. Jänner 2029 verspätet, nach § 108 Abs 3 BAO (`avg33`) und nach Art 5 EuFrÜb rechtzeitig; am Freitag, 29. Dezember 2028 ist er nach allen drei Rechnungen rechtzeitig, am 3. Jänner 2029 nach allen verspätet. -/
+theorem antrag_ende_sonntag_2028 :
+    Datum.wochentag ⟨2028, 12, 31⟩ = 6 ∧
+    antragRechtzeitigAm (.handlung .keine) 2027 ⟨2029, 1, 2⟩ = .nein ∧
+    antragRechtzeitigAm (.handlung .avg33) 2027 ⟨2029, 1, 2⟩ = .ja ∧
+    antragRechtzeitigAm (.handlung .art5) 2027 ⟨2029, 1, 2⟩ = .ja ∧
+    antragRechtzeitigAm (.handlung .keine) 2027 ⟨2028, 12, 29⟩ = .ja ∧
+    antragRechtzeitigAm (.handlung .avg33) 2027 ⟨2029, 1, 3⟩ = .nein ∧
+    antragRechtzeitigAm (.handlung .art5) 2027 ⟨2029, 1, 3⟩ = .nein := by
+  decide +kernel
 
 /-- Grenze des Modells: Ein Antrag in einem Jahr vor der Verwendung gilt als rechtzeitig; dass der Antrag nach der Verwendung zu liegen
     hat (nur für volle Kalendermonate, § 6 Abs 6), ist nicht modelliert. -/

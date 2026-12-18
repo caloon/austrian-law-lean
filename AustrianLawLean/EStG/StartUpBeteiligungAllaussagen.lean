@@ -8,7 +8,7 @@ Dieses Modul beweist Aussagen über `EStG.StartUpBeteiligung` für **alle** Eing
 (`NOR40258475`) und Fassung (geltende Fassung vom 15. Dezember 2026) stehen im Kopf von `EStG.StartUpBeteiligung`.
 
 Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext. Wo das Modell eine Lesart wählt (Zählung der Jahresfristen,
-Aufteilung 75 % zu 25 %, Annahme für ein noch bestehendes Dienstverhältnis), steht das im Docstring des Ausgangsmoduls `EStG.StartUpBeteiligung` (dort die Definitionen) und, wo ein Satz sie braucht, in seinem eigenen. Die Sätze über Jahresfristen (`dreiJahre_mono`, `ausschuettung_*`, `besteuerungsweg_*`) übernehmen die Zählweise des Ausgangsmoduls (Jahrestag gehört noch zur Frist; keine Verschiebung nach § 903 ABGB modelliert).
+Aufteilung 75 % zu 25 %, Annahme für ein noch bestehendes Dienstverhältnis), steht das im Docstring des Ausgangsmoduls `EStG.StartUpBeteiligung` (dort die Definitionen) und, wo ein Satz sie braucht, in seinem eigenen. Die Sätze über Jahresfristen (`dreiJahre_mono`, `ausschuettung_*`, `besteuerungsweg_*`) übernehmen die Zählweise des Ausgangsmoduls (Jahrestag gehört noch zur Frist); eine Verschiebung eines Fristendes auf einen freien Tag ist nicht modelliert (Einordnung der Fristen: Abschnitt „Lesarten“, Bausteine: `Grundlagen.Fristende`).
 
 ## Befunde
 
@@ -19,7 +19,7 @@ Aufteilung 75 % zu 25 %, Annahme für ein noch bestehendes Dienstverhältnis), s
   (offene Wertungen daneben ändern daran nichts); `ja` genau dann, wenn alle sieben Voraussetzungen feststehend erfüllt sind. Eine Gegenleistung über dem Nennwert
   führt nie zu `nein`, nur zu `offen` (`gilltAlsUnentgeltlich_nie_nein`).
 * **Zehnjahresfrist (`zehnJahresfrist_ja_gdw`, `zehnJahresfrist_nein_gdw`, `zehnJahresfrist_offen_gdw`):** Für jedes Gründungsjahr und jeden Abgabetag sind
-  ja, nein und offen genau beschrieben: ja in den zehn Kalenderjahren nach dem Gründungsjahr, nein davor und danach, offen im Gründungsjahr selbst und ohne feststehendes Gründungsjahr.
+  auf **Jahresebene, ohne Verschiebung des Fristendes (31. Dezember des Jahres Gründung plus zehn) auf einen freien Tag** (offene Lesart, siehe „Lesarten“), ja, nein und offen genau beschrieben: ja in den zehn Kalenderjahren nach dem Gründungsjahr, nein davor und danach, offen im Gründungsjahr selbst und ohne feststehendes Gründungsjahr.
 * **Begünstigter Teil bei der Zehn-Prozent-Grenze (`beguenstigterTeil_*`):** Er übersteigt weder die abgegebenen Anteile noch zehn Prozent, bringt die Beteiligung
   nie über zehn Prozent, ist bei erreichter Grenze null und sonst bei einer Abgabe über null positiv, und er wächst mit der Abgabe und fällt mit der Vorbeteiligung.
 * **Zufluss (`zugeflossen_gdw`):** Der Vorteil ist genau dann zugeflossen, wenn Veräußerung, Liquidation, Tod, Wegfall der Arbeitgeberpflichten, eine nicht durch Erklärung aufgeschobene
@@ -32,6 +32,9 @@ Aufteilung 75 % zu 25 %, Annahme für ein noch bestehendes Dienstverhältnis), s
 
 ## Lesarten (Nachtrag nach Review)
 
+* **Einordnung der Fristen nach `Grundlagen.Fristende`:** Die **Zehnjahresfrist** (Abs 2 Z 3: „innerhalb von zehn Jahren … gewährt“) ist eine Frist, innerhalb der eine Handlung (Gewährung) vorzunehmen ist; ihr rechnerisches Ende
+  (31. Dezember des Jahres Gründung plus zehn, etwa 2028 bei Gründung 2018, ein Sonntag) könnte nach `Fristfunktion.handlung` auf einen Werktag rücken. Ob und nach welcher Regel, ist offene Lesart; das Modell vergleicht nur Jahreszahlen (nicht verschoben).
+  Die **Dreijahres-** und die **Zweijahresfrist** (Abs 4: Wartefristen, an deren Ablauf eine Rechtsfolge hängt) sind `Fristfunktion.zeitablauf`, also gerade ohne Verschiebung (rechnerisches Ende).
 * **Wirtschaftsjahr über zwölf Monate:** Das Modell aliquotiert nur unter zwölf Monaten; bei 13 Monaten gilt die volle Grenze. Der Wortlaut („nicht zwölf Kalendermonate umfassenden Wirtschaftsjahres“) lässt auch eine Aliquotierung über zwölf Monate zu; das ist eine offene Lesart, kein Befund.
 * **Abzug der Zahlungen nach Abs 4 Z 1:** Das Modell zieht sie auch vom Veräußerungserlös ab; grammatisch bezieht sich die Minderung auf „der gemeine Wert“. Das ist eine Lesart des Ausgangsmoduls.
 * Die Aussage zu `beguenstigterTeil_haelt_grenze` gilt unter der Hypothese `v ≤ zehnProzentBp`.
@@ -108,7 +111,7 @@ example : alle [.ja, .offen, .nein] = .nein ∧ alle [.ja, .offen] = .offen ∧ 
 
 /-! ## Unternehmensmerkmale (Abs 2 Z 2) -/
 
-/-- `@key p67a/abs2/z2/litb` Bei höchstens zwölf Monaten Wirtschaftsjahr: Die Umsatzvoraussetzung ist genau dann erfüllt, wenn die Umsatzerlöse
+/-- Bei höchstens zwölf Monaten Wirtschaftsjahr: Die Umsatzvoraussetzung ist genau dann erfüllt, wenn die Umsatzerlöse
     höchstens `40 000 000 € · Monate / 12` betragen (abgerundet auf ganze Cent). Das ist die Form der Aliquotierung im Modell
     (Lesart: der Text sagt nur „aliquotiert“). -/
 theorem litb_gdw (u : Unternehmen) (h : u.wirtschaftsjahrMonate ≤ 12) :
@@ -132,9 +135,9 @@ theorem litb_mono_monate (u : Unternehmen) (m m' : Nat) (h : m ≤ m')
   simp only at *
   split at hl <;> split <;> simp only [decide_eq_true_eq] at * <;> omega
 
+/-- Beispiele zur Aliquotierung unter zwölf Monaten und zur vollen Grenze bei zwölf Monaten; Monate über zwölf (Lesart) sind hier nicht festgelegt. -/
 example : litb { musterUnternehmen with wirtschaftsjahrMonate := 6, umsatzerloeseCent := 2000000000 } = true ∧
     litb { musterUnternehmen with wirtschaftsjahrMonate := 5, umsatzerloeseCent := 2000000000 } = false ∧
-    litb { musterUnternehmen with wirtschaftsjahrMonate := 13, umsatzerloeseCent := 4000000001 } = false ∧
     litb { musterUnternehmen with wirtschaftsjahrMonate := 12, umsatzerloeseCent := 2000000000 } = true := by decide
 
 /-- Höhere Umsatzerlöse erfüllen die Voraussetzung nie leichter: Gilt sie für `u'`, so für jeden kleineren Umsatz bei gleichen Monaten. -/
@@ -178,7 +181,8 @@ theorem zehnJahresfrist_ja_gdw (g : Option Nat) (d : Datum) :
     by_cases h1 : d.jahr < y <;> by_cases h2 : d.jahr = y <;> by_cases h3 : d.jahr ≤ y + 10 <;>
       simp [h1, h2, h3] <;> omega
 
-/-- Die Zehnjahresfrist ist genau dann `nein`, wenn das Gründungsjahr feststeht und die Abgabe vor dem Gründungsjahr oder nach dem zehnten Folgejahr liegt. -/
+/-- Die Zehnjahresfrist ist genau dann `nein`, wenn das Gründungsjahr feststeht und die Abgabe vor dem Gründungsjahr oder nach dem zehnten Folgejahr liegt
+    (Jahresebene: eine Verschiebung des Fristendes am 31. Dezember auf einen freien Tag ist nicht modelliert, offene Lesart). -/
 theorem zehnJahresfrist_nein_gdw (g : Option Nat) (d : Datum) :
     zehnJahresfrist g d = .nein ↔ ∃ y, g = some y ∧ (d.jahr < y ∨ y + 10 < d.jahr) := by
   cases g with

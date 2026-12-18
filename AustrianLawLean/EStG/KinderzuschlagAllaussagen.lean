@@ -4,8 +4,8 @@ import AustrianLawLean.EStG.Kinderzuschlag
 # Kinderzuschlag (§ 104 EStG 1988): Allaussagen statt Einzelwerte
 
 Dieses Modul beweist Aussagen über `EStG.Kinderzuschlag` für **alle** Eingaben (Jahre, Monate, Beträge, Geburtsdaten, Einkünfte), wo das Ausgangsmodul
-einzelne Werte mit `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern und Fassungsdatum
-(geltende Fassung 15. Dezember 2026, § 104 `NOR40274904`, § 105 `NOR40018905`, § 106 `NOR40115101`) stehen im Kopf von `EStG.Kinderzuschlag`.
+einzelne Werte mit `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummer und Fassungsdatum
+(geltende Fassung 15. Dezember 2026, § 104 `NOR40274904`) stehen im Kopf von `EStG.Kinderzuschlag`.
 Neue wörtliche Zitate enthält dieses Modul nicht.
 
 Alle Sätze gelten für das **Modell** (Beträge, Grenzbeträge und Rundung auf zehn Cent sind dort aus den Fußnoten und dem Wortlaut des Abs 4 gebildet, siehe
@@ -20,7 +20,7 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
 
 * **Das Bescheidjahr ist je Anspruchszeitraum konstant, springt im Juli um eins und fällt nie (`bescheidjahr_anspruchszeitraum`, `bescheidjahr_sprung_im_juli`, `bescheidjahr_mono`):**
   Für jedes Jahr `j` zählt in jedem Monat von Juli `j` bis Juni `j + 1` der Bescheid des Jahres `j - 1`; der Wert fällt mit der Zeit nie. Die Sätze folgen aus der Definition (ausgewiesen).
-* **Zu jedem Monat mit Betrag gibt es einen Grenzbetrag, die Umkehrung gilt nicht (`betrag_hat_grenzbetrag`, `betrag_ohne_grenzbetrag_gegenbeispiel`):** Zu jedem gültigen Monat mit einem Kinderzuschlagsbetrag
+* **Zu jedem Monat mit Betrag gibt es einen Grenzbetrag, die Umkehrung gilt nicht (`betrag_hat_grenzbetrag`, `grenzbetrag_ohne_betrag_gegenbeispiel`):** Zu jedem gültigen Monat mit einem Kinderzuschlagsbetrag
   gibt es im Modell einen Grenzbetrag; von Jänner bis Juni 2028 gibt es für das Bescheidjahr 2026 noch einen Grenzbetrag, aber keinen Betrag mehr.
 * **Der Betrag sinkt nie, hat nur drei Werte und ändert sich innerhalb eines Anspruchszeitraums (`betrag_mono`, `betrag_nur_drei_werte`, `betrag_wechselt_im_anspruchszeitraum`):**
   Zwischen Dezember 2025 und Jänner 2026 gilt dasselbe Bescheidjahr, der Betrag wechselt aber von 60 auf 61,60 Euro (nach Abs 4 Satz 1 wird der Kinderzuschlag erstmals ab Jänner 2026 vervielfacht,
@@ -35,13 +35,13 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
   Offen ist es höchstens in einem einzigen Monat, dem Vormonat bei einem Geburtstag am Monatsersten (Lesart zur Vollendung des Lebensjahres, siehe `EStG.Kinderzuschlag.vorAchtzehntemGeburtstagsmonat`).
 * **Der Anspruch eines Monats, vollständig beschrieben (`kinderzuschlag_zu_gdw`, `kinderzuschlag_offen_gdw`, `kinderzuschlag_offen_nur_monatserster`):** `zu c` genau dann, wenn alle sieben Bedingungen des Modells erfüllt sind
   (Betrag vorhanden und gleich `c`, Grenzbetrag eingehalten, Kinderabsetzbetrag gewährt, Einkünfte nach § 2 Abs 3 Z 1 bis 4, Z 1, Z 3 und `ja` beim 18. Geburtstag). `lesartOffen` nur, wenn alles
-  andere schon feststeht und nur die Lesart zum Monatsersten fehlt: Innerhalb der Wertung schlägt Feststehendes Offenes. Bei sonst unveränderten Verhältnissen können mehr Gesamtbetrag der Einkünfte den Anspruch nur beenden, nie begründen (`kinderzuschlag_mono_einkuenfte`; nur für diesen Posten bewiesen, nicht für sonstige Bezüge und völkerrechtlich steuerfreie Einkünfte).
-* **Grenze des Modells (`betragOffen_vor_nein`):** Für einen Monat ohne Betrag (etwa Jänner 2028) antwortet `kinderzuschlag` mit `betragOffen`, auch wenn schon aus anderen Gründen feststeht, dass der Zuschlag nicht zusteht (der Satz zeigt es am fehlenden Kinderabsetzbetrag; dasselbe gilt für jeden anderen feststehenden Ausschluss, etwa das Alter ab 18). Für die praktische Antwort „steht nicht zu“ wäre `stehtNichtZu` ehrlicher (AGENTS.md 3.2, „Feststehend schlägt offen“). Das Modul ändert die Definition nicht; der Satz hält den Unterschied fest.
+  andere schon feststeht und nur die Lesart zum Monatsersten fehlt: Innerhalb der Wertung schlägt Feststehendes Offenes. Bei sonst unveränderten Verhältnissen können mehr Gesamtbetrag der Einkünfte den Anspruch nur beenden, nie begründen (`kinderzuschlag_mono_einkuenfte`; nur für diesen Posten bewiesen, nicht für sonstige Bezüge und völkerrechtlich steuerfreie Einkünfte; der Gesamtbetrag der Einkünfte ist eine natürliche Zahl, ein Verlust (negativer Gesamtbetrag) ist im Modell nicht darstellbar).
+* **Grenze des Modells (`betragOffen_vor_nein`; eine `…W`-Sicht fehlt im Ausgangsmodul, siehe „Lesarten“):** Für einen Monat ohne Betrag (etwa Jänner 2028) antwortet `kinderzuschlag` mit `betragOffen`, auch wenn schon aus anderen Gründen feststeht, dass der Zuschlag nicht zusteht (der Satz zeigt es am fehlenden Kinderabsetzbetrag; dasselbe gilt für jeden anderen feststehenden Ausschluss, etwa das Alter ab 18). Für die praktische Antwort „steht nicht zu“ wäre `stehtNichtZu` ehrlicher (AGENTS.md 3.2, „Feststehend schlägt offen“). Das Modul ändert die Definition nicht; der Satz hält den Unterschied fest.
 
 ## Lesarten (Nachtrag nach Review)
 
 * `kinderzuschlag` antwortet bei fehlendem Betrag `betragOffen`, auch wenn ein Ausschluss feststeht; eine `…W`-Sicht fehlt im Ausgangsmodul und ist hier nicht ergänzt (Grenze des Modells, Entscheidung beim Maintainer).
-* `betrag_ohne_grenzbetrag_gegenbeispiel` zeigt einen Monat mit Grenzbetrag ohne Betrag (Jänner 2028); „mono“-Sätze gelten für gültige Monate.
+* `grenzbetrag_ohne_betrag_gegenbeispiel` zeigt einen Monat mit Grenzbetrag ohne Betrag (Jänner 2028); „mono“-Sätze gelten für gültige Monate.
 
 ## Nicht modelliert
 
@@ -130,7 +130,7 @@ example : (grenzbetrag (bescheidjahr 2025 7)).isSome = true :=
   betrag_hat_grenzbetrag 2025 7 (by decide) (by decide) (by decide)
 
 /-- **Satz (Gegenbeispiel zur Umkehrung; Tabellenwerte, ausgewiesen):** Die Umkehrung gilt nicht: Für Jänner 2028 (Bescheidjahr 2026) gibt es einen Grenzbetrag, aber keinen Betrag. -/
-theorem betrag_ohne_grenzbetrag_gegenbeispiel :
+theorem grenzbetrag_ohne_betrag_gegenbeispiel :
     kinderzuschlagBetrag 2028 1 = none ∧ (grenzbetrag (bescheidjahr 2028 1)).isSome = true := by decide
 
 /-- **Satz (ausgewiesen: folgt aus der Tabelle; Betrag sinkt nie, im Modell wächst er von 60 über 61,60 auf 63,70 Euro):** Für zwei gültige Monate mit Betrag ist der Betrag des späteren nie kleiner als der des früheren (Cent). -/
@@ -460,7 +460,7 @@ theorem kinderzuschlag_offen_nur_monatserster (f : Fall) (h : kinderzuschlag f =
 /-- Beispiel: Geburt am 1. November 2008, Oktober 2026. -/
 example : (⟨2008, 11, 1⟩ : Datum).tag = 1 ∧ monatsnummer 2026 10 + 1 = monatsnummer (2008 + 18) 11 := by decide
 
-/-- **Satz (weniger Einkünfte schaden nie):** Steht der Kinderzuschlag zu, steht er mit niedrigerem Gesamtbetrag der Einkünfte (sonst unverändert) in gleicher Höhe zu. -/
+/-- **Satz (weniger Einkünfte schaden nie; der Gesamtbetrag der Einkünfte ist hier eine natürliche Zahl, Verlustjahre mit negativem Gesamtbetrag sind nicht darstellbar):** Steht der Kinderzuschlag zu, steht er mit niedrigerem Gesamtbetrag der Einkünfte (sonst unverändert) in gleicher Höhe zu. -/
 theorem kinderzuschlag_mono_einkuenfte (f : Fall) (c x : Nat) (hx : x ≤ f.gesamtbetragEinkuenfte)
     (h : kinderzuschlag f = .zu c) : kinderzuschlag { f with gesamtbetragEinkuenfte := x } = .zu c := by
   rw [kinderzuschlag_zu_gdw] at h ⊢

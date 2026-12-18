@@ -30,11 +30,11 @@ theorem frage_sprung :
     ∀ b : Nat, steuer b ≤ 1095 ∨ 4380 ≤ steuer b :=
   ⟨by decide, by decide, steuer_luecke⟩
 
-/-- **Frage:** Kann ich die Kommunalsteuer erhöhen, indem ich die Löhne auf zwei Unternehmen aufteile?
-**Antwort:** Nein. Im Modell ist die Summe der beiden Steuern für jede Aufteilung höchstens so hoch wie die
-Steuer auf die zusammengerechnete Bemessungsgrundlage; bei zweimal 1 460 Euro ist sie mit 21,90 Euro gegen
-87,60 Euro deutlich niedriger, in manchen Fällen gleich hoch. Ob eine Aufteilung steuerlich anzuerkennen ist,
-sagt das Modell nicht. -/
+/-- **Frage:** Kann die Aufteilung der Löhne auf zwei Unternehmen die Kommunalsteuer senken, und kann sie sie erhöhen?
+**Antwort:** Im Modell senken ja, erhöhen nie. Die Summe der beiden Steuern ist für jede Aufteilung höchstens so hoch wie die
+Steuer auf die zusammengerechnete Bemessungsgrundlage (der Allsatz `aufteilung` steht im Typ); bei zweimal 1 460 Euro ist sie mit 21,90 Euro gegen
+87,60 Euro deutlich niedriger, in manchen Fällen gleich hoch. Ob eine Aufteilung steuerlich anzuerkennen ist (etwa Missbrauch, § 22 BAO),
+ist nicht modelliert; das ist keine Anleitung. -/
 theorem frage_aufteilung :
     (∀ a b : Nat, steuer a + steuer b ≤ steuer (a + b)) ∧
     steuer 146000 + steuer 146000 = 2190 ∧ steuer 292000 = 8760 :=

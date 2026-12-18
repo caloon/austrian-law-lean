@@ -29,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean"
       ],
       "notiz": "Steuerschuldner"
     },

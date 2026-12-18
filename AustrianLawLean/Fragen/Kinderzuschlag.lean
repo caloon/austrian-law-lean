@@ -43,9 +43,12 @@ theorem frage_betrag_jahreswechsel :
     kinderzuschlagBetrag 2026 1 = some 6160 := betrag_wechselt_im_anspruchszeitraum
 
 /-- **Frage:** Ich verdiene weniger als die Grenze (Gesamtbetrag der Einkünfte 20 000 Euro, sonstige Bezüge 2 000 Euro, Alleinerzieherin, Bescheid 2025): Kann ich den Kinderzuschlag verlieren,
-    weil die Einkünfte niedriger sind? **Antwort:** Nein. Wer bei höherem Gesamtbetrag der Einkünfte Anspruch hat, hat ihn bei niedrigeren Einkünften (sonst gleiche Verhältnisse: Kind unter 18, Kinderabsetzbetrag gewährt, Einkünfte nach § 2 Abs 3 Z 1 bis 4 und Z 1 erfüllt, Bescheid desselben Jahres) in gleicher Höhe
-    (`kinderzuschlag_mono_einkuenfte`); im Modell zählen die Einkünfte nur über den Grenzbetrag, nicht als Staffel. -/
+    weil die Einkünfte niedriger sind? **Antwort:** Im Modell nein. Das Beispiel zeigt den Zuschlag von 61,60 Euro bei 20 000 Euro; der Allsatz steht mit im Typ: Wer bei höherem Gesamtbetrag der Einkünfte Anspruch hat, hat ihn bei niedrigeren Einkünften (sonst gleiche Verhältnisse: Kind unter 18, Kinderabsetzbetrag gewährt, Einkünfte nach § 2 Abs 3 Z 1 bis 4 und Z 1 erfüllt, Bescheid desselben Jahres) in gleicher Höhe
+    (`kinderzuschlag_mono_einkuenfte`); im Modell zählen die Einkünfte nur über den Grenzbetrag, nicht als Staffel, und der Gesamtbetrag der Einkünfte ist eine natürliche Zahl (ein Verlust ist nicht darstellbar). -/
 theorem frage_weniger_einkuenfte :
-    kinderzuschlag { beispiel with gesamtbetragEinkuenfte := 2000000 } = .zu 6160 := by decide +kernel
+    kinderzuschlag { beispiel with gesamtbetragEinkuenfte := 2000000 } = .zu 6160 ∧
+    (∀ (f : Fall) (c x : Nat), x ≤ f.gesamtbetragEinkuenfte → kinderzuschlag f = .zu c →
+      kinderzuschlag { f with gesamtbetragEinkuenfte := x } = .zu c) :=
+  ⟨by decide +kernel, kinderzuschlag_mono_einkuenfte⟩
 
 end AustrianLawLean.Fragen.Kinderzuschlag

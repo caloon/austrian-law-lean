@@ -22,22 +22,28 @@ theorem frage_umsatz_kurzes_wirtschaftsjahr :
   decide
 
 open AustrianLawLean.EStG.StartUpBeteiligung AustrianLawLean.EStG.StartUpBeteiligungAllaussagen in
+open AustrianLawLean.Grundlagen (Datum) in
 /-- **Frage:** Ich habe Anteile im Jahr 2030 erhalten, das Unternehmen wurde 2020 gegründet. Wie sieht es mit der Zehnjahresfrist aus, wenn die Anteile 2031 gewährt worden wären,
     und wenn das Gründungsjahr nicht klar ist?
     **Antwort:** 2030: Ja, 2031: Nein; ohne feststehendes Gründungsjahr: Offen (nach dem Modell). Die Anteile müssen „innerhalb von zehn Jahren nach Ablauf des Kalenderjahres der Gründung“
-    gewährt werden (§ 67a Abs 2 Z 3 EStG); das Modell rechnet die zehn Kalenderjahre nach dem Gründungsjahr (2021 bis 2030). Für jedes Gründungsjahr und jeden Abgabetag ist das so
-    beschrieben (`zehnJahresfrist_ja_gdw`, `zehnJahresfrist_nein_gdw`). Eine Abgabe im Gründungsjahr selbst lässt das Modell `offen` (`zehnJahresfrist_offen_gdw`). -/
+    gewährt werden (§ 67a Abs 2 Z 3 EStG); das Modell rechnet die zehn Kalenderjahre nach dem Gründungsjahr (2021 bis 2030) auf **Jahresebene**: Die Jahresgrenze (31. Dezember des zehnten Jahres) wird nicht auf einen freien Tag verschoben (offene Lesart, siehe Kopf des Moduls). Für jedes Gründungsjahr und jeden Abgabetag ist das so
+    beschrieben (die Äquivalenzen `zehnJahresfrist_ja_gdw` und `zehnJahresfrist_nein_gdw` stehen im Typ). Eine Abgabe im Gründungsjahr selbst lässt das Modell `offen` (`zehnJahresfrist_offen_gdw`, nicht im Typ). -/
 theorem frage_zehnjahresfrist :
     zehnJahresfrist (some 2020) ⟨2030, 3, 1⟩ = .ja ∧ zehnJahresfrist (some 2020) ⟨2031, 3, 1⟩ = .nein ∧
-    zehnJahresfrist none ⟨2030, 3, 1⟩ = .offen := by decide
+    zehnJahresfrist none ⟨2030, 3, 1⟩ = .offen ∧
+    (∀ (g : Option Nat) (d : Datum), zehnJahresfrist g d = .ja ↔ ∃ y, g = some y ∧ y < d.jahr ∧ d.jahr ≤ y + 10) ∧
+    (∀ (g : Option Nat) (d : Datum), zehnJahresfrist g d = .nein ↔ ∃ y, g = some y ∧ (d.jahr < y ∨ y + 10 < d.jahr)) :=
+  ⟨by decide, by decide, by decide, zehnJahresfrist_ja_gdw, zehnJahresfrist_nein_gdw⟩
 
 open AustrianLawLean.EStG.StartUpBeteiligung AustrianLawLean.EStG.StartUpBeteiligungAllaussagen in
 /-- **Frage:** Der geldwerte Vorteil beträgt 100 000 Euro (keine Zahlungen nach Abs 2 Z 1). Wie hoch ist die Steuer auf den Teil mit dem festen Satz von 27,5 %, wenn der feste Satz gilt, und kann sie
     je 100 Euro Vorteil jemals mehr als 20,625 Euro betragen?
     **Antwort:** 20 625 Euro; und nein (nach dem Modell). 75 % des Vorteils werden mit 27,5 % erfasst (§ 67a Abs 4 Z 2), das sind 20,625 % des Vorteils; mehr kann es für keinen Vorteil werden
-    (`festSteuer_obere_schranke`), bei Vielfachen von 8 Euro wird dieser Wert genau erreicht (`festSteuer_scharf`). Die übrigen 25 % erfasst das Modell nach § 67 Abs 10 (**Lesart**, der Text sagt
+    (`festSteuer_obere_schranke` steht im Typ), bei Vielfachen von 8 Euro wird dieser Wert genau erreicht (`festSteuer_scharf`). Die übrigen 25 % erfasst das Modell nach § 67 Abs 10 (**Lesart**, der Text sagt
     es für den Rest nur mit „soweit“). -/
 theorem frage_fester_satz_hoechstens :
-    festSteuerCent 10000000 = 2062500 ∧ 160 * festSteuerCent 10000000 ≤ 33 * 10000000 := by decide
+    festSteuerCent 10000000 = 2062500 ∧ 160 * festSteuerCent 10000000 ≤ 33 * 10000000 ∧
+    (∀ v : Nat, 160 * festSteuerCent v ≤ 33 * v) :=
+  ⟨by decide, by decide, festSteuer_obere_schranke⟩
 
 end AustrianLawLean.Fragen.StartUpBeteiligung

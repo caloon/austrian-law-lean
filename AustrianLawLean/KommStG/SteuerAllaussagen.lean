@@ -3,8 +3,7 @@ import AustrianLawLean.KommStG.Kommunalsteuer
 /-!
 # Kommunalsteuer: der Steuersatz des § 9 für jede Bemessungsgrundlage (Allaussagen)
 
-Fassung: RIS, geltende Fassung am 17. Dezember 2026. KommStG 1993 (Gesetzesnummer `10004841`): § 9 (`NOR40025065`), § 5 Abs 1
-(`NOR40259170`). Dieses Modul ändert `KommStG.Kommunalsteuer` nicht; es beweist, was dort für
+Fassung: RIS, geltende Fassung am 17. Dezember 2026. KommStG 1993 (Gesetzesnummer `10004841`): § 2 (`NOR40105890`), § 5 (`NOR40259170`), § 9 (`NOR40025065`). Dieses Modul ändert `KommStG.Kommunalsteuer` nicht; es beweist, was dort für
 einzelne Werte (`sprung_bei_1460`, `beispiel_4000`) oder nur als Abschätzung (`bis_1095_steuerfrei`)
 steht, für jede Bemessungsgrundlage.
 
