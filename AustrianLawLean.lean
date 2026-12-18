@@ -743,6 +743,7 @@ import AustrianLawLean.EPG.Unterhalt
 import AustrianLawLean.ErbStG.Altrecht
 import AustrianLawLean.ErbStG.Rest
 import AustrianLawLean.ErdgasAbgG.Abgabe
+import AustrianLawLean.ErdgasAbgG.AbgabeAllaussagen
 import AustrianLawLean.ESAEG.Anlegerentschaedigung
 import AustrianLawLean.ESAEG.Deckung
 import AustrianLawLean.ESAEG.Erstattung
@@ -774,6 +775,7 @@ import AustrianLawLean.EStG.Jahresausgleich
 import AustrianLawLean.EStG.Kapitalertraege
 import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
 import AustrianLawLean.EStG.Kinderzuschlag
+import AustrianLawLean.EStG.KinderzuschlagAllaussagen
 import AustrianLawLean.EStG.Krypto
 import AustrianLawLean.EStG.KryptoAbzug
 import AustrianLawLean.EStG.Leitungsrechte
@@ -798,6 +800,7 @@ import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
 import AustrianLawLean.EStG.SonstigeEinkuenfte
 import AustrianLawLean.EStG.Spendenabzug
 import AustrianLawLean.EStG.StartUpBeteiligung
+import AustrianLawLean.EStG.StartUpBeteiligungAllaussagen
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.EStG.Tarifstellen
 import AustrianLawLean.EStG.Uebergang1989
@@ -1148,6 +1151,7 @@ import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
 import AustrianLawLean.Fragen.ErbeUndStiften
+import AustrianLawLean.Fragen.Erdgasabgabe
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.Fragen.Fachhochschule
@@ -1224,10 +1228,12 @@ import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
+import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
+import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.Konsumentenschutz
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.Kraftstoff
@@ -1305,6 +1311,7 @@ import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
+import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
@@ -1637,6 +1644,7 @@ import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
 import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
+import AustrianLawLean.KommStG.SteuerAllaussagen
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
