@@ -40,6 +40,10 @@ jobs:
         run: python3 verify/test_hoeflich.py -v
       - name: Offline-Tests für den Verweisgraphen (tools/verweisgraph.py, Fixtures ohne Netz)
         run: python3 verify/test_verweisgraph.py -v
+      - name: Tests für das Mutationswerkzeug (tools/mutiere.py, mit Lean an künstlichen Probemodulen)
+        env:
+          BEGRENZT_MAX: 64G
+        run: python3 verify/test_mutiere.py
       - name: Ausgaben der Prüfungsseiten gegen die Schnappschüsse prüfen (verify/snapshots/pruefungen)
         env:
           # Ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher); eine kleine Grenze lässt Lean
