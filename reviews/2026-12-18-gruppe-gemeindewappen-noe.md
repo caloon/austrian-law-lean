@@ -201,3 +201,7 @@ Der Review (`reviews/2026-12-18-gruppe-gemeindewappen-noe-review.md`, Commit ea8
 **Kann/Auffälligkeiten:** Priglitz-Kurztitel, ‚derTriesting‘, Hennersdorf ‚Bildung‘, Schwarzenbach (Ausgabe vor Bescheid), Prellenkirchen (Inkrafttreten vor Ausgabe), Mitterndorf, Rabenstein, Aspangberg-St. Peter und Drasenhofen stehen im Abschnitt „Auffälligkeiten“ als RIS-Kandidaten mit dem Vergleich `LrKons`/`LgblNO`. **Keine Seite, keine Meldung.**
 
 **Noch offen / bewusst nicht gemacht:** Gablitz hat keinen Ausgabetag (fehlt im Altbestand); die Norm für ‚Inkrafttreten = Ausgabetag + 1‘ ist nicht geprüft; Beschreibung, Farben und Bezirk haben keinen Satz; die Daten-Instanzen sind nur von Hand mutiert (22 Handmutanten). Vor dem 25. 10. 2007 und für die Norm selbst bleibt das Ergebnis `offen`.
+
+## Gate (18. 12. 2026)
+
+Volles Gate auf 56072a21 (Fix e0dd2aff mit origin/main 870bcb18): alle Spalten 0, FERTIG. Danach origin/main 12f32cc1 (PR #1172) konfliktfrei nachgezogen, `module_erzeugen --pruefen` grün.
