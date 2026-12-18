@@ -239,6 +239,80 @@ class Quelle:
             p = self._schreibziel(name)
         return json.loads(p.read_text(encoding="utf-8"))
 
+    LGBLNO_SUCHWOERTER = ("Gemeindefarben", "Wappens", "Gemeindewappens")
+
+    def lgblno_wappen(self) -> list[dict]:
+        """Die Kundmachungen über Wappen und Gemeindefarben im Altbestand des Landesgesetzblatts Niederösterreich (RIS, Anwendung `LgblNO`, 1972 bis 2014):
+        je Dokument `id` (`LRNI_…`), `titel`, `gliederung` (die Fundstelle der Loseblattfassung, ‚1210/1-0‘), `ausgabe` (Ausgabetag, ISO) und `stueck` (Stücknummer).
+        Drei Titelsuchen (`LGBLNO_SUCHWOERTER`), je Seite zu 100 Dokumenten, im Zwischenspeicher als eine Datei."""
+        name = "lgblno_wappen.json"
+        p = self._datei(name)
+        if p is None:
+            if not self.holen:
+                raise NichtImSpeicher("LgblNO: Kundmachungen über Wappen und Gemeindefarben")
+            aus: dict[str, dict] = {}
+            for wort in self.LGBLNO_SUCHWOERTER:
+                seite = 1
+                while True:
+                    hits, docs = ris.abfrage("Landesrecht", {"Applikation": "LgblNO", "Titel": wort, "DokumenteProSeite": "OneHundred", "Seitennummer": str(seite)})
+                    for d in docs:
+                        md = d["Data"]["Metadaten"]
+                        lg = md["Landesrecht"]["LgblNO"]
+                        aus[md["Technisch"]["ID"]] = {"id": md["Technisch"]["ID"], "titel": re.sub(r"\s+", " ", md["Landesrecht"]["Titel"]).strip(),
+                                                      "gliederung": lg.get("Gliederungszahl", ""), "ausgabe": lg.get("Ausgabedatum") or None,
+                                                      "stueck": lg.get("StueckNummer") or None}
+                    if seite * 100 >= hits or not docs:
+                        break
+                    seite += 1
+            liste = sorted(aus.values(), key=lambda x: x["id"])
+            self._schreibziel(name).write_text(json.dumps(liste, ensure_ascii=False, indent=1), encoding="utf-8")
+            p = self._schreibziel(name)
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    def lgblno_gemo(self) -> list[dict]:
+        """Die Stufen des Gesamttexts der NÖ Gemeindeordnung 1973 in der Loseblattfassung des Landesgesetzblatts (`LgblNO`, Gliederungszahl ‚1000-13‘ bis ‚1000-23‘):
+        je Stufe `id`, `gliederung`, `ausgabe`, `stueck` und `paragraph4` (der Wortlaut von § 4 ‚Wappen und Farben‘ ohne den von § 5)."""
+        name = "lgblno_gemo.json"
+        p = self._datei(name)
+        if p is None:
+            if not self.holen:
+                raise NichtImSpeicher("LgblNO: Stufen der NÖ Gemeindeordnung 1973")
+            _, docs = ris.abfrage("Landesrecht", {"Applikation": "LgblNO", "Titel": "Gemeindeordnung", "DokumenteProSeite": "Fifty"})
+            stufen = []
+            for d in docs:
+                md = d["Data"]["Metadaten"]
+                lg = md["Landesrecht"]["LgblNO"]
+                if not re.fullmatch(r"1000-\d+", lg.get("Gliederungszahl", "")):
+                    continue
+                nr = md["Technisch"]["ID"]
+                raw = ris.get(ris.html_url(d)).decode("utf-8", "replace")
+                raw = re.sub(r'(?s)<span class="sr-only">.*?</span>', "", raw)
+                raw = re.sub(r"(?s)<(style|script|head)[^>]*>.*?</\1>", " ", raw)
+                t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw))).strip()
+                m = re.search(r"§ 4 Wappen und Farben (.*?) § 5 Siegel", t)
+                stufen.append({"id": nr, "gliederung": lg["Gliederungszahl"], "ausgabe": lg.get("Ausgabedatum"), "stueck": lg.get("StueckNummer"),
+                               "paragraph4": m.group(1).strip() if m else None})
+            stufen.sort(key=lambda x: int(x["gliederung"].split("-")[1]))
+            self._schreibziel(name).write_text(json.dumps(stufen, ensure_ascii=False, indent=1), encoding="utf-8")
+            p = self._schreibziel(name)
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    def lgblno_text(self, nr: str) -> str:
+        """Der Text der Kundmachung `nr` (`LRNI_…`) in der Abschrift des Landesgesetzblatts im RIS (`LgblNO`), ein Absatz je Zeile."""
+        name = f"lgblno_{nr}.txt"
+        p = self._datei(name)
+        if p is None:
+            if not self.holen:
+                raise NichtImSpeicher(f"LgblNO {nr}")
+            raw = ris.get(f"https://ogd.ris.bka.gv.at/Dokumente/LgblNO/{nr}/{nr}.html").decode("utf-8", "replace")
+            raw = re.sub(r'(?s)<span class="sr-only">.*?</span>', "", raw)
+            raw = re.sub(r"(?s)<(style|script|head)[^>]*>.*?</\1>", " ", raw)
+            raw = re.sub(r"(?i)</(?:p|div|h\d|tr)>|<br\s*/?>", "\n", raw)
+            t = "\n".join(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", z))).strip() for z in raw.split("\n"))
+            self._schreibziel(name).write_text(re.sub(r"\n{2,}", "\n", t).strip(), encoding="utf-8")
+            p = self._schreibziel(name)
+        return p.read_text(encoding="utf-8")
+
 
 # --- Einträge der Gruppe ---------------------------------------------------------------------------------------------------
 
@@ -3150,9 +3224,10 @@ GW_GEMEINDE_BEZIRK = re.compile(rf"(?:der|dem|die|den) (?P<b>{_GW_BEZ}) (?P<g>[^
 GW_GEMEINDE_OHNE = re.compile(rf"(?:der|dem|die|den) (?P<b>{_GW_BEZ}) (?P<g>[^,:]+?)(?: das| bestätigt| hat| gemäß|,)")
 GW_GEMEINDE_FARBEN = re.compile(rf"vom Gemeinderat (?:der|des) (?P<b>{_GW_BEZ}) (?P<g>.+?)(?: festgesetzten| beschlossenen| festgesetzen| genehmigten|\s+“)")
 GW_FARBEN = re.compile(rf"Gemeindefarben (?:sind )?{_GW_ANF}(?P<f>[^“”„\"‚‘]+){_GW_ANF}")
-GW_TITEL_AKT = re.compile(r"über die (?P<a>Verleihung|Bestätigung und Besserung|Bestätigung|Bildung|Änderung) (?:eines |des )(?:Gemeinde)?[Ww]appens")
+GW_TITEL_AKT = re.compile(r"über die (?P<a>Verleihung|Bestätigung und Besserung|Bestätigung|Bildung|Änderung) (?:eines |des )(?:gebesserten )?(?:Gemeinde)?[Ww]appens")
 GW_TITEL_AKT2 = re.compile(r"^(?:Kundmachung(?: der NÖ Landesregierung)?(?: vom [^ ]+ \S+ \d{4})?) über die Verleihung eines Wappens an")
 GW_TITEL_GEMEINDE = re.compile(rf"(?:für die|an die|der) (?P<b>{_GW_BEZ}) (?P<g>[^,]+?)(?: und (?:die )?Genehmigung der Gemeindefarben)?(?:, {_GW_BEZIRK} .+)?$")
+GW_FRUEHER = re.compile(rf"mit Bescheid[^,]*? vom ({_GW_TAG})[^.]*? verliehene")
 GW_FUNDSTELLE_LOSE = re.compile(r"^LGBl\. (\d{3,4})/(\d+)-(\d+)$")
 GW_FUNDSTELLE_NR = re.compile(r"^LGBl\. Nr\. (\d+)/(\d{4})$")
 
@@ -3184,7 +3259,12 @@ class Gw:
     farben_gemeinderat: bool = False             # der Farbensatz nennt den Gemeinderat als den, der die Farben festgesetzt hat („die vom Gemeinderat … festgesetzten Gemeindefarben“)
     kund_eingang: tuple[str | None, int | None, bool] | None = None    # der Eingang der Kundmachung („verlautbart gemäß § 4 Abs. 2 …“, Präambel)
     zusatz: str | None = None                    # weiterer Absatz zwischen Beschreibung und Farben (Änderung eines Wappens), wörtlich
-    gemeinde_status: str = "unbekannt"           # heute | frueher | unbekannt (Gemeindeliste Statistik Austria)
+    gemeinde_status: str = "unbekannt"           # heute | frueher | umbenannt | unbekannt (Gemeindeliste Statistik Austria, `gesetzesgruppen.gw_suchen`)
+    ort: str = ""                                # Name der Gemeinde nach dem Kurztitel
+    titel_vor: str = ""                          # der Teil des Kurztitels vor diesem Namen
+    stueck: str | None = None                    # Stücknummer (auch mit Buchstaben, ‚22b‘) des Landesgesetzblatts (LgblNO), wo das RIS sie führt
+    frueherer_bescheid: str | None = None        # Tag des Bescheids eines früheren Wappens, das der Zusatz nennt („das mit Bescheid … vom 14. April 1982 verliehene Gemeindewappen“)
+    umbenennung: tuple[str, int, int, str] | None = None    # (neuer Name, LGBl-Nummer, Jahr, Inkrafttreten): Umbenennung der Gemeinde nach der Kundmachung
 
 
 def gw_ordnung(t: str) -> str | None:
@@ -3213,12 +3293,12 @@ def gw_text(s: str | None) -> str | None:
 
 def gw_beschreibung(absaetze: list[str]) -> str | None:
     """Die Beschreibung des Wappens: der Absatz nach dem Verleihungssatz, ohne die Anführungszeichen des RIS (wörtlich, keine Deutung); None, wo der Wortlaut weniger
-    als drei Absätze hat (Verleihungssatz, Beschreibung, Farben) oder mehr als vier."""
-    if len(absaetze) not in (3, 4):
+    als zwei Absätze hat (Verleihungssatz, Beschreibung; ohne Farben, wenn nur das Wappen verliehen wird) oder mehr als vier (Verleihungssatz, Beschreibung, weiterer Absatz, Farben)."""
+    if len(absaetze) not in (2, 3, 4):
         return None
     b = absaetze[1].strip()
     b = re.sub(rf"^{_GW_ANF}\s*", "", b)
-    b = re.sub(rf"\s*{_GW_ANF}$", "", b)
+    b = re.sub(rf"\s*{_GW_ANF}(\.?)$", r"\1", b)     # das schließende Anführungszeichen, auch wo der Punkt dahinter steht („… wird”.“)
     return b or None
 
 
@@ -3248,7 +3328,7 @@ def gw(q: Quelle, e: Eintrag, offen: list[str], orte=None) -> Gw:
         fs = ("nr", int(m.group(1)), int(m.group(2)), None)
     if fs is None:
         offen.append(f"{gnr}: Fundstelle nicht gelesen ({k['organ']!r})")
-    kund, beleg = (None, None)
+    kund, beleg, stueck = (None, None, None)
     if fs is not None and fs[0] == "nr":
         treffer = q.lgbl_kundmachung(land, fs[1], fs[2])
         tage = {t[1] for t in treffer if t[1] and re.search(rf"\bNr\.? ?{fs[1]}/{fs[2]}\b", t[2])}
@@ -3256,8 +3336,20 @@ def gw(q: Quelle, e: Eintrag, offen: list[str], orte=None) -> Gw:
             kund, beleg = next(iter(tage)), "RIS (LgblAuth)"
         elif len(tage) > 1:
             offen.append(f"{gnr}: LGBl. Nr. {fs[1]}/{fs[2]}: mehrere Tage der Kundmachung im RIS ({sorted(tage)})")
+    elif fs is not None:
+        gz = f"{fs[1]}/{fs[2]}-{fs[3]}"
+        treffer = [x for x in q.lgblno_wappen() if x["gliederung"] == gz]
+        if len(treffer) == 1 and treffer[0]["ausgabe"]:
+            kund, beleg = treffer[0]["ausgabe"], "RIS (LgblNO)"
+            stueck = treffer[0]["stueck"] or None
+        elif len(treffer) > 1:
+            offen.append(f"{gnr}: LGBl. {gz}: mehrere Treffer im RIS (LgblNO)")
+        else:
+            offen.append(f"{gnr}: LGBl. {gz}: kein Ausgabetag im RIS (LgblNO), Tag der Kundmachung bleibt none")
+    farben_nur = len(texte) == 1 and bool(GW_FARBEN.search(texte[0]))          # nur die Gemeindefarben werden genehmigt (kein Wappen im Wortlaut)
+    wappen_nur = len(texte) == 2 and not GW_FARBEN.search(texte[1])             # nur das Wappen wird verliehen (Verleihungssatz und Beschreibung)
     t0 = texte[0] if texte else ""
-    t2 = texte[-1] if len(texte) > 1 else ""
+    t2 = texte[0] if farben_nur else texte[-1] if len(texte) > 2 else texte[1] if len(texte) == 2 and not wappen_nur else ""
     titel_m = GW_TITEL_GEMEINDE.search(lang)
     titel_tag_m = re.search(rf"\bvom ({_GW_TAG})", lang)
     bm = GW_BESCHEID.search(t0)
@@ -3273,7 +3365,9 @@ def gw(q: Quelle, e: Eintrag, offen: list[str], orte=None) -> Gw:
     else:
         gemeinde, bez, bezirk = vorn, None, None
         offen.append(f"{gnr}: Gemeinde im Wortlaut nicht gelesen")
-    if re.search(r"bestätigt", t0):
+    if farben_nur:
+        akt = None
+    elif re.search(r"bestätigt", t0):
         akt = "bestaetigtGebessert" if "Besserung" in t0 else "bestaetigt"
     elif re.search(r"verliehen", t0):
         akt = "verliehen"
@@ -3284,25 +3378,33 @@ def gw(q: Quelle, e: Eintrag, offen: list[str], orte=None) -> Gw:
     titel_akt = ({"Verleihung": "verliehen", "Bestätigung": "bestaetigt", "Bestätigung und Besserung": "bestaetigtGebessert", "Bildung": "gebildet",
                   "Änderung": "geaendert"}[ta.group("a")] if ta
                  else "verliehen" if GW_TITEL_AKT2.search(lang) else None)
-    fm = GW_FARBEN.search(t2)
+    fm = GW_FARBEN.search(t2) if t2 else None
     farben_akt = ("abgeleitet" if re.search(r"abgeleiteten Gemeindefarben", t2) else "genehmigt" if re.search(r"genehmigt", t2) else None) if fm else None
-    wappen_eingang = gw_eingang(t0, offen, gnr)
-    farben_eingang = gw_eingang(t2, offen, gnr)
+    wappen_eingang = None if farben_nur else gw_eingang(t0, offen, gnr)
+    farben_eingang = gw_eingang(t2, offen, gnr) if t2 else None
     praeambel = " ".join(bk.get("Präambel/Promulgationsklausel", []))
     kund_eingang = gw_eingang(praeambel, offen, gnr) if praeambel else None
     zusatz = " ".join(texte[2:-1]) if len(texte) == 4 else None
-    if len(texte) not in (3, 4):
+    if len(texte) not in (3, 4) and not (farben_nur or wappen_nur):
         offen.append(f"{gnr}: Wortlaut hat {len(texte)} Absätze statt 3 oder 4, Beschreibung und Farben nicht gelesen")
-    if "§ 4" in t0 and wappen_eingang is None:
+    if "§ 4" in t0 and not farben_nur and wappen_eingang is None:
         offen.append(f"{gnr}: Eingang im ersten Absatz nicht gelesen")
     if "§ 4" in t2 and farben_eingang is None:
         offen.append(f"{gnr}: Eingang im Farbensatz nicht gelesen")
     if praeambel and kund_eingang is None:
         offen.append(f"{gnr}: Eingang der Kundmachung nicht gelesen")
+    frueher_m = GW_FRUEHER.search(zusatz) if zusatz else None
+    titel_ganz = re.sub(r"[„“”]", '"', k["kurztitel"].replace("\r\n", " ")).strip()
+    vor, ort = gw_titel_teile(titel_ganz)
     status = "unbekannt"
     if orte is not None:
-        status = gw_gemeinde_status(orte, gemeinde)
-    return Gw(titel=re.sub(r"[„“”]", '"', k["kurztitel"].replace("\r\n", " ")).strip(), gesetzesnummer=gnr, nor=k["nor"],
+        status = gw_gemeinde_status(orte, ort, gemeinde)
+    umb = GW_UMBENENNUNG.get(ort)
+    if status == "umbenannt" and umb is None:
+        status = "frueher"
+    if umb is not None and status != "umbenannt":
+        offen.append(f"{gnr}: {ort}: Umbenennung in der Tafel, aber die Gemeindeliste kennt sie nicht als Umbenennung (Status {status})")
+    return Gw(titel=titel_ganz, gesetzesnummer=gnr, nor=k["nor"], ort=ort, frueherer_bescheid=ms_datum(frueher_m.group(1)) if frueher_m else None, titel_vor=vor, stueck=stueck, umbenennung=umb if status == "umbenannt" else None,
               nors=[d["nor"] for d in sorted(rumpf, key=lambda x: x["nor"])], fundstelle=fs,
               titel_tag=ms_datum(titel_tag_m.group(1)) if titel_tag_m else None, bescheid=ms_datum(bm.group(1)) if bm else None,
               organ=bool(GW_ORGAN.search(t0)), kundmachung=kund, kundmachung_beleg=beleg, inkraft=inkraft, gemeinde=gemeinde,
@@ -3312,22 +3414,41 @@ def gw(q: Quelle, e: Eintrag, offen: list[str], orte=None) -> Gw:
               kund_eingang=kund_eingang, zusatz=gw_text(zusatz), farben_gemeinderat=bool(re.search(r"vom Gemeinderat", t2)))
 
 
-def gw_gemeinde_status(orte, gemeinde: str) -> str:
-    """Steht die Gemeinde in der Gemeindeliste der Statistik Austria (Stand 1. 1. 2026, Niederösterreich): `heute`; ist sie dort keine eigene Gemeinde mehr, aber im
-    Stand 2011 oder 2014 (Zusammenlegung, Umbenennung): `frueher`; sonst `unbekannt` (kein Treffer oder mehrdeutig, nie geraten)."""
-    heute = orte._gemeinden(gemeinde, "Niederösterreich")
-    if len({(k["gemeinde"], k["x"], k["y"]) for k in heute}) == 1:
-        return "heute"
-    if heute:
+def gw_gemeinde_status(orte, ort: str, gemeinde: str) -> str:
+    """Der Status der Gemeinde (`heute`, `frueher`, `umbenannt`, `unbekannt`) in der Gemeindeliste der Statistik Austria (Stand 1. 1. 2026, früher 2011 und 2014): zuerst
+    der Name im Kurztitel (`ort`), dann, wo er nichts findet, der im Wortlaut (`gemeinde`); finden beide verschiedene Gemeinden, ist es `unbekannt` (nie geraten).
+    Dieselbe Zuordnung (`gesetzesgruppen.gw_suchen`) benutzt die Karte der Gruppenseite."""
+    rk, _, sk = gesetzesgruppen.gw_suchen(orte, ort)
+    if gemeinde == ort:
+        return sk
+    rw, _, sw = gesetzesgruppen.gw_suchen(orte, gemeinde)
+    if rk is None:
+        return sw if rw is not None else "unbekannt"
+    if rw is not None and rw["gemeinde"] != rk["gemeinde"]:
         return "unbekannt"
-    frueher = orte._historisch(orte.frueher, gemeinde, "Niederösterreich", "frueher")
-    return "frueher" if len({(k["gemeinde"], k["x"], k["y"]) for k in frueher}) == 1 else "unbekannt"
+    return sk
 
 
-def gw_ort(titel: str) -> str:
-    """Der Name der Gemeinde nach dem Kurztitel („Wappen Gemeindefarben X“ ergibt „X“); sonst der ganze Titel."""
-    vor = "Wappen Gemeindefarben "
-    return titel[len(vor):] if titel.startswith(vor) else titel
+_GW_ORT_MUSTER: list = []
+
+
+def gw_titel_teile(titel: str) -> tuple[str, str]:
+    """(der Teil des Kurztitels vor dem Namen der Gemeinde, der Name) nach den Mustern `ort_muster` der Gruppe in `site/gesetzesgruppen.json`
+    („Wappen Gemeindefarben Eichgraben“ → („Wappen Gemeindefarben “, „Eichgraben“)); sonst („“, ganzer Titel)."""
+    if not _GW_ORT_MUSTER:
+        _GW_ORT_MUSTER.extend(re.compile(p) for p in next(g for g in gesetzesgruppen.laden() if g["id"] == "gemeindewappen-noe")["ort_muster"])
+    for rx in _GW_ORT_MUSTER:
+        m = rx.search(titel)
+        if m:
+            return titel[:m.start(1)], m.group(1).strip()
+    return "", titel
+
+
+# Umbenennungen der Gemeinden, im RIS als Kundmachung des Landes belegt (LGBl-Nummer, Jahr; Inkrafttreten im RIS): Name im Kurztitel → (neuer Name, Nummer, Jahr, Inkrafttreten).
+# Nachgelesen am 18. 12. 2026 (Landesrecht NÖ, Index „12 Gemeindename, Wappen und Farben“): Weißenkirchen an der Perschling (Bescheid 10. 2. 2015, § 2 Abs 1 und 3 GemO 1973)
+# und Neudorf bei Staatz (Bescheid 26. 4. 2019, § 2 Abs 1 und 5 GemO 1973).
+GW_UMBENENNUNG = {"Weißenkirchen an der Perschling": ("Perschling", 108, 2015, "2015-12-01"),
+                  "Neudorf bei Staatz": ("Neudorf im Weinviertel", 33, 2019, "2019-04-30")}
 
 
 def gw_zahl(s: str) -> int:
@@ -3344,6 +3465,10 @@ def lean_gw_fundstelle(f: tuple[str, int, int, int | None] | None) -> str:
     return f"some (.lose {f[1]} {f[2]} {f[3]})" if f[0] == "lose" else f"some (.nummer {f[1]} {f[2]})"
 
 
+def lean_gw_umbenennung(u: tuple[str, int, int, str] | None) -> str:
+    return "none" if u is None else f"some ⟨{lean_string(u[0])}, {u[1]}, {u[2]}, {lean_datum_pflicht(u[3])}⟩"
+
+
 def lean_gw_eingang(g: tuple[str | None, int | None, bool] | None) -> str:
     return "none" if g is None else f"some ⟨{'none' if g[0] is None else 'some .' + g[0]}, {lean_option_nat(g[1])}, {'true' if g[2] else 'false'}⟩"
 
@@ -3358,16 +3483,16 @@ def gemeindewappen_lean(q: Quelle, offen: list[str]) -> str:
          "(Kurztitel ‚Wappen Gemeindefarben …‘), nach Tag des Bescheids und Gesetzesnummer geordnet. Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/\n"
          "def daten : List Kundmachung := [\n"]
     for i, v in enumerate(liste):
-        z.append(f"  {{ titel := {lean_string(v.titel)}, ort := {lean_string(gw_ort(v.titel))}, ortNr := {gw_zahl(gw_ort(v.titel))}, gesetzesnummer := {lean_string(v.gesetzesnummer)}, nor := {lean_string(v.nor)}, "
+        z.append(f"  {{ titel := {lean_string(v.titel)}, titelVor := {lean_string(v.titel_vor)}, ort := {lean_string(v.ort)}, ortNr := {gw_zahl(v.ort)}, gesetzesnummer := {lean_string(v.gesetzesnummer)}, nor := {lean_string(v.nor)}, "
                  f"bestimmungen := [{', '.join(lean_string(x) for x in v.nors)}],\n"
                  f"    fundstelle := {lean_gw_fundstelle(v.fundstelle)}, titelTag := {lean_datum(v.titel_tag)}, bescheid := {lean_datum(v.bescheid)}, organ := {'true' if v.organ else 'false'},\n"
-                 f"    kundmachung := {lean_datum(v.kundmachung)}, kundmachungBeleg := {lean_option_string(v.kundmachung_beleg)}, inkraft := {lean_datum(v.inkraft)},\n"
+                 f"    kundmachung := {lean_datum(v.kundmachung)}, kundmachungBeleg := {lean_option_string(v.kundmachung_beleg)}, stueck := {lean_option_string(v.stueck)}, inkraft := {lean_datum(v.inkraft)},\n"
                  f"    gemeinde := {lean_string(v.gemeinde)}, gemeindeTitel := {lean_option_string(v.gemeinde_titel)}, bezeichnung := {'none' if v.bezeichnung is None else 'some .' + v.bezeichnung}, "
-                 f"bezirk := {lean_option_string(v.bezirk)}, gemeindeStatus := .{v.gemeinde_status},\n"
+                 f"bezirk := {lean_option_string(v.bezirk)}, gemeindeStatus := .{v.gemeinde_status}, umbenennung := {lean_gw_umbenennung(v.umbenennung)},\n"
                  f"    wappenAkt := {'none' if v.wappen_akt is None else 'some .' + v.wappen_akt}, titelAkt := {'none' if v.titel_akt is None else 'some .' + v.titel_akt}, "
                  f"wappenEingang := {lean_gw_eingang(v.wappen_eingang)}, beschreibung := {lean_option_string(v.beschreibung)},\n"
                  f"    farbenAkt := {'none' if v.farben_akt is None else 'some .' + v.farben_akt}, farbenEingang := {lean_gw_eingang(v.farben_eingang)}, farben := {lean_option_string(v.farben)}, farbenGemeinderat := {'true' if v.farben_gemeinderat else 'false'},\n"
-                 f"    kundEingang := {lean_gw_eingang(v.kund_eingang)}, zusatz := {lean_option_string(v.zusatz)} }}"
+                 f"    kundEingang := {lean_gw_eingang(v.kund_eingang)}, zusatz := {lean_option_string(v.zusatz)}, fruehererBescheid := {lean_datum(v.frueherer_bescheid)} }}"
                  f"{',' if i + 1 < len(liste) else ''}\n")
     z.append("]\n\nend AustrianLawLean.Gruppen.Gemeindewappen\n")
     return "".join(z)

@@ -52,6 +52,8 @@ LAND = {"LWI": "LrW", "LNO": "LrNO", "LOO": "LrOO", "LSB": "LrSbg", "LST": "LrSt
 
 
 def url(nr: str) -> str:
+    if nr.startswith("LRNI_"):  # Altbestand des Landesgesetzblatts NÖ (LgblNO)
+        return f"https://ogd.ris.bka.gv.at/Dokumente/LgblNO/{nr}/{nr}.html"
     if nr.startswith("NOR"):
         return f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nr}/{nr}.html"
     return f"https://www.ris.bka.gv.at/Dokumente/{LAND[nr[:3]]}/{nr}/{nr}.html"
@@ -214,7 +216,7 @@ def norm(s: str) -> str:
 
 def pruefen(datei: Path, *, quellen_dir: Path | None = None, judikatur_dir: Path | None = None) -> int:
     src = datei.read_text(encoding="utf-8")
-    nummern = sorted(set(re.findall(r"(?:NOR|L[A-Z]{2})[0-9]{5,}", src)))
+    nummern = sorted(set(re.findall(r"(?:NOR|L[A-Z]{2})[0-9]{5,}|LRNI_[0-9]{7}", src)))
     rl_texte = richtlinien_texte(datei, src, quellen_dir=quellen_dir)
     jud_fehlt: list[str] = []
     jud_texte = judikatur_texte(src, judikatur_dir=judikatur_dir, fehlend=jud_fehlt)

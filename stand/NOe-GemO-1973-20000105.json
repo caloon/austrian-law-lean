@@ -17,10 +17,21 @@
       "dateien": [
         "AustrianLawLean/Gruppen/Gemeindewappen.lean"
       ],
-      "notiz": "Gemeindewappen und Gemeindefarben (Gruppe gemeindewappen-noe): Abs 1 Verleihung des Wappens und Kundmachung, Abs 2 Gemeindefarben; das RIS führt die Fassungen erst ab 1. 1. 2015",
+      "notiz": "Gemeindewappen und Gemeindefarben (Gruppe gemeindewappen-noe): Abs 1 Verleihung des Wappens und Kundmachung, Abs 2 Gemeindefarben; Fassungen ab 25. 10. 2007 aus dem Altbestand LgblNO (LRNI_2007084 bis LRNI_2014039, Gesamttextstufen 1000-13 bis 1000-23, wortgleich), LrKons erst ab 1. 1. 2015; davor offen",
       "land": "Niederösterreich",
       "historisch": [
-        "LNO40001669"
+        "LNO40001669",
+        "LRNI_2007084",
+        "LRNI_2009024",
+        "LRNI_2009085",
+        "LRNI_2009116",
+        "LRNI_2011066",
+        "LRNI_2012027",
+        "LRNI_2012028",
+        "LRNI_2012050",
+        "LRNI_2012128",
+        "LRNI_2013060",
+        "LRNI_2014039"
       ]
     }
   ]
