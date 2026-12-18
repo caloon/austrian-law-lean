@@ -80,7 +80,7 @@ Das Modul `Urteilsberichtigung419` bildet § 419, § 423, § 424 in 24 Definitio
 
 * **Berichtigung (`berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`):** Schreib- und Rechnungsfehler, Abweichungen der Ausfertigung und übergangene Angaben jederzeit, andere Unrichtigkeiten nur, wenn offenbar; keine Berichtigung zur Änderung des Entscheidungswillens; Urschrift, Zustellung und Abforderung.
 * **Rechtsmittelfristen (`rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`):** Die beiden Lesarten und die Ausnahme für die unanfechtbare Kostenentscheidung.
-* **Ergänzung (`ergaenzung_beispiele`, `antragsfrist_beispiele`, `ergaenzung_form_beispiele`):** Nur beim versehentlichen Übergehen; Antrag binnen vierzehn Tagen nach Zustellung mit dem Feiertagsfall Weihnachten 2026; Verhandlung nur auf den nicht erledigten Teil; Ergänzungsurteil oder Beschluss; die Verhandlung hemmt die Rechtsmittelfristen nicht.
+* **Ergänzung (`ergaenzung_beispiele`, `ergaenzungsantragsfrist_beispiele`, `ergaenzung_form_beispiele`):** Nur beim versehentlichen Übergehen; Antrag binnen vierzehn Tagen nach Zustellung mit dem Feiertagsfall Weihnachten 2026; Verhandlung nur auf den nicht erledigten Teil; Ergänzungsurteil oder Beschluss; die Verhandlung hemmt die Rechtsmittelfristen nicht.
 
 **Annahmen:**
 
@@ -110,7 +110,7 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 419, 423, 424 ZPO, OGH RS0041362, RS0041519, RS0041527, RS0041601, RS0041760, RS0041797, RS0039606, RS0041490, RS0041531, RS0041577, RS0041765, RS0041786 | `berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`, `rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`, `ergaenzung_beispiele`, `antragsfrist_beispiele`, `ergaenzung_form_beispiele`
+-- Modultabelle: §§ 419, 423, 424 ZPO, OGH RS0041362, RS0041519, RS0041527, RS0041601, RS0041760, RS0041797, RS0039606, RS0041490, RS0041531, RS0041577, RS0041765, RS0041786 | `berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`, `rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`, `ergaenzung_beispiele`, `ergaenzungsantragsfrist_beispiele`, `ergaenzung_form_beispiele`
 
 namespace AustrianLawLean.ZPO.Urteilsberichtigung419
 
@@ -372,7 +372,7 @@ theorem ergaenzung_beispiele :
     ergaenzungsurteilZuFaellen .keine kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) true true = .nichtGeregelt := by decide
 
 /-- Antragsfrist: Zustellung am 10. 12. 2026 → Ende 24. 12.; Zustellung am 11. 12. → 25. 12. (Feiertag), verschoben auf Montag 28. 12. (§ 126 Abs 2). -/
-theorem antragsfrist_beispiele :
+theorem ergaenzungsantragsfrist_beispiele :
     ergaenzungsfristEnde kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
     ergaenzungsfristEnde kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 ∧
     ergaenzungsantragRechtzeitig kalender2026 (tagNr 2026 12 11) (tagNr 2026 12 28) true = .besteht ∧
