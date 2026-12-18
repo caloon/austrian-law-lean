@@ -124,8 +124,8 @@ theorem abs6_abstand_pv (bgl : Nat) :
     ASVG.Beitragsgrundlage.beitrag]
   omega
 
-/-- Beide Enden von `abs6_abstand_pv` werden erreicht: bei 120 Cent Beitragsgrundlage zahlt die Pensionsversicherung 10 statt 9 Cent mehr
-    (`120 · 67 / 10000 = 0`, also einen Cent über der unteren Schranke), bei 0 Cent genau die untere Schranke. -/
+/-- Beide Enden von `abs6_abstand_pv` werden erreicht: bei 120 Cent Beitragsgrundlage zahlt die Pensionsversicherung 10 statt 9 Cent, also einen Cent
+    mehr (`120 · 67 / 10000 = 0`, einen Cent über der unteren Schranke), bei 0 Cent genau die untere Schranke. -/
 theorem abs6_abstand_pv_erreicht :
     (∃ bgl, (teile2027 false true bgl).pensionsversicherung - (GSVG.Beitrag.pvPerson2027 true bgl).ausMitteln = bgl * 67 / 10000 + 1) ∧
     (∃ bgl, (teile2027 false true bgl).pensionsversicherung - (GSVG.Beitrag.pvPerson2027 true bgl).ausMitteln = bgl * 67 / 10000) :=
@@ -151,7 +151,7 @@ theorem teile2027_mono (pflege abs6 : Bool) (a b : Nat) (h : a ≤ b) :
       pvGesamt, pvBund, pvVersicherte] <;>
     refine ⟨?_, ?_, ?_⟩ <;> first | exact key _ | exact Nat.le_refl _
 
-/-- Beispiel zu `teile2027_mono`: von 8 085,00 auf 8 085,01 Euro wächst kein Teil kleiner. -/
+/-- Beispiel zu `teile2027_mono`: von 8 085,00 auf 8 085,01 Euro wird kein Teil kleiner. -/
 example : (teile2027 false true 808500).versicherte ≤ (teile2027 false true 808501).versicherte ∧
     (teile2027 false true 808500).pensionsversicherung ≤ (teile2027 false true 808501).pensionsversicherung ∧
     (teile2027 false true 808500).bund ≤ (teile2027 false true 808501).bund := by decide

@@ -11,24 +11,28 @@ namespace AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 
 open AustrianLawLean.FSVG.Beitrag AustrianLawLean.FSVG.BeitragAllaussagen
 
-/-- **Frage:** Eine Ärztin arbeitet nach dem Regelpensionsalter weiter (Fälle des § 27 Abs 6 GSVG) und hat 8 085,00 Euro Beitragsgrundlage im Monat. Wird
+/-- **Frage:** Eine Ärztin bezieht nach dem Regelpensionsalter ihre Alterspension und arbeitet daneben weiter (angenommen: ein Fall des § 27 Abs 6 GSVG) und hat 8 085,00 Euro Beitragsgrundlage im Monat. Wird
     ihr Pensionsversicherungsbeitrag nach dem FSVG ab 2027 insgesamt um mehr als zwei Cent gegenüber dem abgerundeten Gesamtbeitrag von 22,8 % gekürzt, weil
     Versicherte, Pensionsversicherung und Bund je für sich abrunden?
-    **Antwort:** Nein. Auf 8 085,00 Euro ergeben die drei Teile 1 843,37 Euro, der Gesamtbeitrag 1 843,38 Euro (das Beispiel); für jede Beitragsgrundlage fehlen höchstens zwei Cent
+    **Antwort:** Nein, im Modell. Auf 8 085,00 Euro ergeben die drei Teile 1 843,37 Euro, der Gesamtbeitrag 1 843,38 Euro (das Beispiel); für jede Beitragsgrundlage fehlen höchstens zwei Cent
     (`dreiteilung_hoechstens_zwei_cent`), mehr als der Gesamtbeitrag kommt nie heraus (`dreiteilung_nie_mehr`). -/
 theorem frage_abrundung :
+    (∀ bgl, beitrag bgl pvGesamt ≤
+      (teile2027 false true bgl).versicherte + (teile2027 false true bgl).pensionsversicherung + (teile2027 false true bgl).bund + 2) ∧
     beitrag GSVG.Beitragsgrundlage.hbgMonat2026 pvGesamt = 184338 ∧
     (teile2027 false true GSVG.Beitragsgrundlage.hbgMonat2026).versicherte +
       (teile2027 false true GSVG.Beitragsgrundlage.hbgMonat2026).pensionsversicherung +
       (teile2027 false true GSVG.Beitragsgrundlage.hbgMonat2026).bund = 184337 :=
-  ⟨by decide, by decide⟩
+  ⟨dreiteilung_hoechstens_zwei_cent, by decide, by decide⟩
 
 /-- **Frage:** Zahlt eine nach dem FSVG pflichtversicherte Person in den Fällen des § 27 Abs 6 GSVG ab 2027 auf jede Beitragsgrundlage mindestens 0,83 Prozentpunkte
     (abgerundet) mehr selbst als eine nach dem GSVG versicherte Person?
     **Antwort:** Ja, im Modell. Das Beispiel bei 4 000,00 Euro zeigt 33,20 Euro mehr; für jede Beitragsgrundlage `bgl` ist der Mehrbetrag mindestens `bgl · 83 / 10000` und höchstens ein Cent mehr als dieser Wert
     (`abs6_abstand_person`); im Beispiel 440,40 gegenüber 407,20 Euro. -/
 theorem frage_mehrbetrag :
-    (teile2027 false true 400000).versicherte - (GSVG.Beitrag.pvPerson2027 true 400000).selbst = 3320 := by decide
+    (∀ bgl, bgl * 83 / 10000 ≤ (teile2027 false true bgl).versicherte - (GSVG.Beitrag.pvPerson2027 true bgl).selbst) ∧
+    (teile2027 false true 400000).versicherte - (GSVG.Beitrag.pvPerson2027 true 400000).selbst = 3320 :=
+  ⟨fun bgl => (abs6_abstand_person bgl).1, by decide⟩
 
 /-- **Frage:** Ändert sich der Beitrag, den der Bund trägt, wenn die Person in den Fällen des § 27 Abs 6 GSVG ab 2027 nur 11,01 % selbst zahlt?
     **Antwort:** Nein, im Modell (das Beispiel zeigt es bei 4 000,00 Euro, allgemein `abs6_bund_unveraendert`). Der Anteil des Bundes (2,8 %) ist derselbe (Lesart: die Maßgabe in § 8 Satz 4 FSVG

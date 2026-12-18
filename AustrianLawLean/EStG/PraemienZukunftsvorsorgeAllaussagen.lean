@@ -18,17 +18,18 @@ Gesetz sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalte
   keiner zu viel), wächst mit den Aufwendungen nie nachlassend, übersteigt sie nie, ist für Körperschaften nie höher als für Steuerpflichtige im Sinn des § 1
   EStG und für Gebäude nie höher als für sonstige Wirtschaftsgüter. Teilt man die Aufwendungen auf zwei Verzeichnisse auf, ist die Summe der Prämien nie höher
   als die Prämie der Summe und um höchstens einen Cent niedriger (Annahme: Abrunden je Verzeichnis; das Gesetz sagt zur Rundung nichts).
-* **Investitionszuwachsprämie § 108e (`differenz_null_gdw`, `differenz_mono_summe`, `investitionszuwachs_gdw_jahr`, `investitionszuwachspraemie_abrundung`):**
+* **Investitionszuwachsprämie § 108e (`differenz_null_gdw`, `differenz_mono_summe`, `differenz_anti_anderer_anspruch`, `differenz_anti_durchschnitt`,
+  `investitionszuwachs_gdw_jahr`, `investitionszuwachspraemie_abrundung`, `investitionszuwachspraemie_le_zehntel`):**
   Der Investitionszuwachs besteht im Modell nur für 2002 bis 2004 (für jedes andere Jahr `none`); die Differenz ist genau dann null, wenn die begünstigten Kosten (abzüglich der Kosten mit anderem Anspruch) den Dreijahresdurchschnitt nicht
   übersteigen, sie fällt nie bei höheren Kosten, und sie steigt nie bei höherem Durchschnitt oder höheren Kosten mit anderem Anspruch.
   Die Prämie ist die abgerundete Zehntel-Zahl und nie höher als ein Zehntel der Kosten (Lesart: Abrunden).
 * **Lehrlingsausbildungsprämie § 108f (`praemienhoehe_zwischen`, `praemienhoehe_ohne_mangelberuf`, `lehrlingspraemie_betrag_eigenschaften`,
-  `lehrlingspraemie_verordnung_unerheblich`):** Der Prämienbetrag liegt für jede Verordnung zwischen 1 000 und 2 000 Euro (Lesart: Kappung einer Verordnung außerhalb dieses Bereichs, der Wortlaut schweigt dazu), die Verordnung ist ohne Mangelberuf
+  `lehrlingspraemie_verordnung_unerheblich`, `lehrlingspraemie_anspruch_unabhaengig`, `lehrlingspraemie_keine_unabhaengig`):** Der Prämienbetrag liegt für jede Verordnung zwischen 1 000 und 2 000 Euro (Lesart: Kappung einer Verordnung außerhalb dieses Bereichs, der Wortlaut schweigt dazu), die Verordnung ist ohne Mangelberuf
   unerheblich, und ein Betrag wird nur zugesprochen, wenn kein Lehrlingsfreibetrag geltend gemacht wird, das Lehrverhältnis vor dem 28. Juni 2008 begann
   und das Veranlagungsjahr nicht nach 2012 liegt. Ob eine Prämie überhaupt zusteht, hängt weder von Mangelberuf noch von der Verordnung ab.
   Die Frist des Abs 4 liefert nur dann einen nichtleeren Zeitraum, wenn die Rechtskraft nach dem Ende des Wirtschaftsjahres liegt (`geltendmachung_fenster`).
 * **Zukunftsvorsorge § 108g (`erstattung_gdw_voraussetzungen`, `erstattung_nur_laufend`, `erstattung_hoechstleistung`, `erstattung_saettigung`,
-  `erstattung_mono_praemie`, `verzicht_unter_fuenfzig`):** Eine Erstattung gibt es im Modell genau dann, wenn die geprüften Voraussetzungen vorliegen (der Antrag nach Abs 1 und 3 ist nicht geprüft); Einmalprämien (jeder Art) und
+  `erstattung_mono_praemie`, `erstattung_nicht_bei_alterspension`, `verzicht_unter_fuenfzig`):** Eine Erstattung gibt es im Modell genau dann, wenn die geprüften Voraussetzungen vorliegen (der Antrag nach Abs 1 und 3 ist nicht geprüft); Einmalprämien (jeder Art) und
   Bezieher einer Alterspension bekommen nie eine. Die Erstattung ist nie höher als der Satz auf die Höchstleistung, steigt mit der Prämie nie fallend und bleibt
   ab der Höchstleistung gleich. Unter 50 Jahren zählt nur der Verzicht auf zehn Jahre. Annahme: der Prozentsatz nach § 108 und die Höchstbeitragsgrundlage
   sind Parameter des Modells; die Beispielwerte in den `example`s sind angenommen und nicht der Kundmachung entnommen.
@@ -227,6 +228,23 @@ theorem lehrlingspraemie_anspruch_unabhaengig (j : Jahr) (m m' : Bool) (v v' : O
   unfold lehrlingspraemie
   simp [h1, h2, h3, h4, h5, h6, Nat.not_lt.mpr h7]
 
+/-- Die Gegenrichtung zu `lehrlingspraemie_anspruch_unabhaengig`: Steht keine Prämie zu, bleibt es für jeden Mangelberuf und jede Verordnung beim selben Grund. -/
+theorem lehrlingspraemie_keine_unabhaengig (j : Jahr) (m m' : Bool) (v v' : Option Nat) (g : KeinAnspruch)
+    (h : lehrlingspraemie j m v = .keine g) :
+    lehrlingspraemie j m' v' = .keine g := by
+  cases h' : lehrlingspraemie j m' v' with
+  | betrag c =>
+    have := lehrlingspraemie_anspruch_unabhaengig j m' m v' v c h'
+    rw [h] at this
+    cases this
+  | keine g' =>
+    unfold lehrlingspraemie at h h'
+    by_cases h1 : j.aufwendungenAbziehbar = true <;> by_cases h2 : j.lehrverhaeltnisAufrecht = true <;>
+      by_cases h3 : j.definitivNachProbezeit = true <;> by_cases h4 : j.imJahrSchonInAnspruch = true <;>
+      by_cases h5 : j.lehrlingsfreibetragGeltendGemacht = true <;>
+      by_cases h6 : Datum.lt j.lehrverhaeltnisBeginn ⟨2008, 6, 28⟩ = true <;>
+      by_cases h7 : 2012 < j.veranlagungsjahr <;> simp_all
+
 /-- Ohne Mangelberuf ist die Verordnung für den ganzen Anspruch unerheblich (Allaussage über alle Jahre und Verordnungen). -/
 theorem lehrlingspraemie_verordnung_unerheblich (j : Jahr) (v w : Option Nat) :
     lehrlingspraemie j false v = lehrlingspraemie j false w := by
@@ -340,7 +358,7 @@ theorem hoechstleistung_mono (a b : Nat) (h : a ≤ b) : hoechstleistungCent a �
   unfold hoechstleistungCent
   exact Nat.div_le_div_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h))
 
-/-- Beispiel (angenommene Beitragsgrundlage von 6 000 Euro je Monat und Prozentsatz nach § 108 von 0, keine Kundmachungswerte): Höchstleistung 3 304,80 Euro,
+/-- Beispiel (angenommene Höchstbeitragsgrundlage von 6 000 Euro je Monat und Prozentsatz nach § 108 von 0, keine Kundmachungswerte): Höchstleistung 3 304,80 Euro,
     Erstattung bei Prämie 1 000,00 Euro 27,50 Euro, bei Prämie 3 304,80 Euro und bei Prämie 10 000,00 Euro je 90,88 Euro (Sättigung). -/
 example :
     hoechstleistungCent 600000 = 330480 ∧
