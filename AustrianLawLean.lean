@@ -410,6 +410,7 @@ import AustrianLawLean.AStG.Anwendungsbereich
 import AustrianLawLean.AStG.Beispielfall
 import AustrianLawLean.AStG.Informationspflicht
 import AustrianLawLean.AStG.Verfahren
+import AustrianLawLean.AStG.VerfahrenAllaussagen
 import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Beitragsgrundlage
@@ -1258,6 +1259,7 @@ import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.Landesverfassungen
+import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
@@ -1323,6 +1325,7 @@ import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.Streitbeilegung
+import AustrianLawLean.Fragen.StreitbeilegungFristen
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
 import AustrianLawLean.Fragen.Studium
@@ -1353,6 +1356,7 @@ import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
+import AustrianLawLean.Fragen.VersicherungBeendigung
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -2470,6 +2474,7 @@ import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.VersStG.Steuersatz
 import AustrianLawLean.VersStG.Steuerschuld
 import AustrianLawLean.VersVG.Beendigung
+import AustrianLawLean.VersVG.BeendigungAllaussagen
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemienverzug
 import AustrianLawLean.VfGG.Amtspflichten

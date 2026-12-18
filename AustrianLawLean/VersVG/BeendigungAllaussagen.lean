@@ -65,6 +65,8 @@ Verschiebung von Fristenden nach § 903 ABGB, Widerruf einer Kündigung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5c, 8, 96 VersVG (Ergänzung zu `VersVG/Beendigung.lean`; Rechtsprechung dort) | `status_rechtzeitig_gdw`, `rechtzeitig_am_letzten_tag`, `erloschen_schlaegt_fehlende_information`, `verbraucher_termin_nicht_vor_drei_jahren`, `verbraucher_modellgrenze_103_jahre`, `kuendigungNachFall_tag_danach`, `wirkung_versicherer_28_bis_31`
+
 namespace AustrianLawLean.VersVG.BeendigungAllaussagen
 
 open AVG.Fristen
