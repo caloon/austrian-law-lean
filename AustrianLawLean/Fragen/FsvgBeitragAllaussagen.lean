@@ -11,9 +11,9 @@ namespace AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 
 open AustrianLawLean.FSVG.Beitrag AustrianLawLean.FSVG.BeitragAllaussagen
 
-/-- **Frage:** Eine Ärztin bezieht nach dem Regelpensionsalter ihre Alterspension und arbeitet daneben weiter (angenommen: ein Fall des § 27 Abs 6 GSVG) und hat 8 085,00 Euro Beitragsgrundlage im Monat. Wird
-    ihr Pensionsversicherungsbeitrag nach dem FSVG ab 2027 insgesamt um mehr als zwei Cent gegenüber dem abgerundeten Gesamtbeitrag von 22,8 % gekürzt, weil
-    Versicherte, Pensionsversicherung und Bund je für sich abrunden?
+/-- **Frage:** Eine Ärztin bezieht nach dem Regelpensionsalter ihre Alterspension und arbeitet daneben weiter (angenommen: ein Fall des § 27 Abs 6 GSVG) und hat 8 085,00 Euro Beitragsgrundlage im Monat. Liegt
+    die Summe der drei Teile (Versicherte, Pensionsversicherung, Bund) nach dem FSVG ab 2027 um mehr als zwei Cent unter dem abgerundeten Gesamtbeitrag von 22,8 %, weil
+    jeder Teil für sich abgerundet wird?
     **Antwort:** Nein, im Modell. Auf 8 085,00 Euro ergeben die drei Teile 1 843,37 Euro, der Gesamtbeitrag 1 843,38 Euro (das Beispiel); für jede Beitragsgrundlage fehlen höchstens zwei Cent
     (`dreiteilung_hoechstens_zwei_cent`), mehr als der Gesamtbeitrag kommt nie heraus (`dreiteilung_nie_mehr`). -/
 theorem frage_abrundung :
@@ -35,11 +35,14 @@ theorem frage_mehrbetrag :
   ⟨fun bgl => (abs6_abstand_person bgl).1, by decide⟩
 
 /-- **Frage:** Ändert sich der Beitrag, den der Bund trägt, wenn die Person in den Fällen des § 27 Abs 6 GSVG ab 2027 nur 11,01 % selbst zahlt?
-    **Antwort:** Nein, im Modell (das Beispiel zeigt es bei 4 000,00 Euro, allgemein `abs6_bund_unveraendert`). Der Anteil des Bundes (2,8 %) ist derselbe (Lesart: die Maßgabe in § 8 Satz 4 FSVG
-    betrifft nur den Anteil der Person). Im Pflegefall nach § 33 Abs 9 GSVG trägt der Bund im Modell den ganzen Beitrag, ob die Fälle des § 27 Abs 6 GSVG
-    vorliegen oder nicht (`pflege_abs6_unerheblich`, Lesart: der Pflegefall geht vor). -/
+    **Antwort:** Nein, im Modell. Der Anteil des Bundes (2,8 %) ist für jede Beitragsgrundlage derselbe (`abs6_bund_unveraendert`; Lesart: die Maßgabe in § 8 Satz 4 FSVG
+    betrifft nur den Anteil der Person, zum Bund sagt der Wortlaut nichts); das Beispiel zeigt es bei 4 000,00 Euro. Im Pflegefall nach § 33 Abs 9 GSVG trägt der Bund im Modell den ganzen
+    Beitrag, ob die Fälle des § 27 Abs 6 GSVG vorliegen oder nicht, für jede Beitragsgrundlage (`pflege_abs6_unerheblich`; Lesart: der Pflegefall geht vor, der Wortlaut sagt zum
+    Zusammentreffen nichts). Beide Sätze entfalten `teile2027`, die Frage zeigt also die Lesarten, keinen Rechtssatz. -/
 theorem frage_bund :
-    (teile2027 false true 400000).bund = (teile2027 false false 400000).bund ∧
-    teile2027 true true 400000 = teile2027 true false 400000 := by decide
+    (∀ bgl, (teile2027 false true bgl).bund = (teile2027 false false bgl).bund) ∧
+    (∀ bgl, teile2027 true true bgl = teile2027 true false bgl) ∧
+    (teile2027 false true 400000).bund = (teile2027 false false 400000).bund :=
+  ⟨fun bgl => abs6_bund_unveraendert bgl, fun bgl => pflege_abs6_unerheblich bgl, by decide⟩
 
 end AustrianLawLean.Fragen.FsvgBeitragAllaussagen

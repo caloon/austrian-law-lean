@@ -4,7 +4,7 @@ import AustrianLawLean.EStG.PraemienZukunftsvorsorge
 # Prämien nach §§ 108d bis 108g EStG 1988: Allaussagen statt Einzelwerte
 
 Dieses Modul beweist Aussagen über `EStG.PraemienZukunftsvorsorge` für **alle** Eingaben (Aufwendungen, Anschaffungskosten, Verordnungsbeträge,
-Prämien, Tage), wo das Ausgangsmodul einzelne Werte prüft (`sonderpraemie_beispiele`, `lehrlingspraemie_beispiele`, `erstattung_beispiele`,
+Prämien, Tage), wo das Ausgangsmodul einzelne Werte prüft (`sonderpraemie_beispiele`, `lehrlingspraemie_beispiele`, `EStG.PraemienZukunftsvorsorge.erstattung_beispiele`,
 `praemienhoehe_grenzen`). Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Fassungsdatum (15. Dezember 2026) und
 Dokumentnummern (`NOR40069485`, `NOR40051941`, `NOR40099707`, `NOR40263380`) stehen im Kopf von `EStG.PraemienZukunftsvorsorge`.
 
@@ -13,26 +13,35 @@ Gesetz sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalte
 
 ## Befunde
 
-* **Sonderprämie § 108d (`sonderpraemie_abrundung`, `sonderpraemie_mono`, `sonderpraemie_le_aufwendung`, `sonderpraemie_koerperschaft_le`,
-  `sonderpraemie_gebaeude_le`, `sonderpraemie_teilung`):** Im Modell ist die Prämie für jede Aufwendung die abgerundete Prozentzahl (kein Cent fehlt und
-  keiner zu viel), wächst mit den Aufwendungen nie nachlassend, übersteigt sie nie, ist für Körperschaften nie höher als für Steuerpflichtige im Sinn des § 1
+* **Sonderprämie § 108d (`sonderpraemie_mono`, `sonderpraemie_le_aufwendung`, `sonderpraemie_koerperschaft_le`, `sonderpraemie_gebaeude_le`,
+  `sonderpraemie_teilung`):** Im Modell wächst die Prämie mit den Aufwendungen nie nachlassend, übersteigt sie nie, ist für Körperschaften nie höher als für Steuerpflichtige im Sinn des § 1
   EStG und für Gebäude nie höher als für sonstige Wirtschaftsgüter. Teilt man die Aufwendungen auf zwei Verzeichnisse auf, ist die Summe der Prämien nie höher
   als die Prämie der Summe und um höchstens einen Cent niedriger (Annahme: Abrunden je Verzeichnis; das Gesetz sagt zur Rundung nichts).
-* **Investitionszuwachsprämie § 108e (`differenz_null_gdw`, `differenz_mono_summe`, `differenz_anti_anderer_anspruch`, `differenz_anti_durchschnitt`,
-  `investitionszuwachs_gdw_jahr`, `investitionszuwachspraemie_abrundung`, `investitionszuwachspraemie_le_zehntel`):**
-  Der Investitionszuwachs besteht im Modell nur für 2002 bis 2004 (für jedes andere Jahr `none`); die Differenz ist genau dann null, wenn die begünstigten Kosten (abzüglich der Kosten mit anderem Anspruch) den Dreijahresdurchschnitt nicht
-  übersteigen, sie fällt nie bei höheren Kosten, und sie steigt nie bei höherem Durchschnitt oder höheren Kosten mit anderem Anspruch.
-  Die Prämie ist die abgerundete Zehntel-Zahl und nie höher als ein Zehntel der Kosten (Lesart: Abrunden).
-* **Lehrlingsausbildungsprämie § 108f (`praemienhoehe_zwischen`, `praemienhoehe_ohne_mangelberuf`, `lehrlingspraemie_betrag_eigenschaften`,
-  `lehrlingspraemie_verordnung_unerheblich`, `lehrlingspraemie_anspruch_unabhaengig`, `lehrlingspraemie_keine_unabhaengig`):** Der Prämienbetrag liegt für jede Verordnung zwischen 1 000 und 2 000 Euro (Lesart: Kappung einer Verordnung außerhalb dieses Bereichs, der Wortlaut schweigt dazu), die Verordnung ist ohne Mangelberuf
-  unerheblich, und ein Betrag wird nur zugesprochen, wenn kein Lehrlingsfreibetrag geltend gemacht wird, das Lehrverhältnis vor dem 28. Juni 2008 begann
-  und das Veranlagungsjahr nicht nach 2012 liegt. Ob eine Prämie überhaupt zusteht, hängt weder von Mangelberuf noch von der Verordnung ab.
-  Die Frist des Abs 4 liefert nur dann einen nichtleeren Zeitraum, wenn die Rechtskraft nach dem Ende des Wirtschaftsjahres liegt (`geltendmachung_fenster`).
-* **Zukunftsvorsorge § 108g (`erstattung_gdw_voraussetzungen`, `erstattung_nur_laufend`, `erstattung_hoechstleistung`, `erstattung_saettigung`,
-  `erstattung_mono_praemie`, `erstattung_nicht_bei_alterspension`, `verzicht_unter_fuenfzig`):** Eine Erstattung gibt es im Modell genau dann, wenn die geprüften Voraussetzungen vorliegen (der Antrag nach Abs 1 und 3 ist nicht geprüft); Einmalprämien (jeder Art) und
-  Bezieher einer Alterspension bekommen nie eine. Die Erstattung ist nie höher als der Satz auf die Höchstleistung, steigt mit der Prämie nie fallend und bleibt
-  ab der Höchstleistung gleich. Unter 50 Jahren zählt nur der Verzicht auf zehn Jahre. Annahme: der Prozentsatz nach § 108 und die Höchstbeitragsgrundlage
-  sind Parameter des Modells; die Beispielwerte in den `example`s sind angenommen und nicht der Kundmachung entnommen.
+* **Investitionszuwachsprämie § 108e (`differenz_mono_summe`, `differenz_anti_anderer_anspruch`, `differenz_anti_durchschnitt`,
+  `investitionszuwachspraemie_le_zehntel`):** Die Differenz fällt nie bei höheren Kosten und steigt nie bei höherem Durchschnitt oder höheren Kosten mit anderem Anspruch
+  (abgeschnittene Subtraktion: eine negative Differenz ist kein Zuwachs). Der Zuwachs ist im Modell nur für 2002 bis 2004 definiert (sonst `none`). Die Prämie ist nie höher als ein
+  Zehntel der Kosten (Lesart: Abrunden).
+* **Lehrlingsausbildungsprämie § 108f (`lehrlingspraemie_anspruch_unabhaengig`, `lehrlingspraemie_keine_unabhaengig`,
+  `lehrlingspraemie_verordnung_unerheblich`):** Ob eine Prämie zusteht (und mit welchem Grund keine), hängt weder von Mangelberuf noch von der Verordnung ab; nur die Höhe tut es.
+  Ohne Mangelberuf ist die Verordnung für den ganzen Anspruch unerheblich. **Lesart (Kappung):** Im Modell liegt der Prämienbetrag für jede Verordnung zwischen 1 000 und 2 000 Euro,
+  weil `praemienhoeheCent` eine Verordnung über 2 000 Euro auf 2 000 Euro kappt und eine darunter nicht berücksichtigt. § 108f Abs 2 Satz 4 ermächtigt nur zur Erhöhung „auf bis zu 2 000 Euro“;
+  was eine Verordnung außerhalb dieses Rahmens bewirkt, sagt der Wortlaut nicht (der Satz `praemienhoehe_zwischen` ist ausgewiesen, siehe unten). Die Frist des Abs 4 liefert nur dann einen
+  nichtleeren Zeitraum, wenn die Rechtskraft nach dem Ende des Wirtschaftsjahres liegt (`geltendmachung_fenster`).
+* **Zukunftsvorsorge § 108g (`erstattung_mono_praemie`, `erstattung_hoechstleistung`, `verzicht_unter_fuenfzig`):** Die Erstattung ist nie höher als der Satz auf die Höchstleistung und steigt mit der
+  Prämie nie fallend (beide Fälle erstattungsfähig). Unter 50 Jahren zählt nur der Verzicht auf zehn Jahre. Ab der Höchstleistung bleibt die Erstattung im Modell gleich (ausgewiesen, siehe unten).
+  Annahme: der Prozentsatz nach § 108 und die Höchstbeitragsgrundlage sind Parameter des Modells; die Beispielwerte in den `example`s sind angenommen und nicht der Kundmachung entnommen.
+
+## Ausgewiesene Entfaltungen (keine Befunde)
+
+Diese Sätze entfalten Definitionen des Ausgangsmoduls und sind keine Schlüsselsätze; was sie über das Modell sagen, steht, wo nötig, bei den Befunden:
+
+* § 108d: `sonderpraemie_abrundung` (die Prämie ist die abgerundete Prozentzahl, Lesart Abrunden).
+* § 108e: `differenz_null_gdw` (null genau dann, wenn die begünstigten Kosten den Durchschnitt nicht übersteigen), `investitionszuwachs_gdw_jahr` (nur 2002 bis 2004 definiert),
+  `investitionszuwachspraemie_abrundung`.
+* § 108f: `praemienhoehe_zwischen` (Lesart Kappung, siehe oben), `praemienhoehe_ohne_mangelberuf`, `praemienhoehe_verordnung`, `lehrlingspraemie_betrag_eigenschaften`
+  (die Verzweigungskette von `lehrlingspraemie` als Konjunktion).
+* § 108g: `erstattung_gdw_voraussetzungen` (Antrag nach Abs 1 und 3 nicht geprüft), `erstattung_nur_laufend` (Einmalprämien nach § 108i Abs 1 Z 2 und 3, Übertragung und Überweisung, und jede andere
+  Beitragsart als der laufende Beitrag), `erstattung_nicht_bei_alterspension` (gesetzliche Alterspension), `erstattung_saettigung` (ab der Höchstleistung gleich; Lesart: Abs 2 deckelt die Prämie, bevor der Satz angewendet wird).
 
 ## Nicht modelliert
 
@@ -43,7 +52,7 @@ die Höchstbeitragsgrundlage bleiben Parameter; welche Werte sie in einem Jahr h
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 108d bis 108g EStG (Allaussagen) | `sonderpraemie_teilung`, `lehrlingspraemie_betrag_eigenschaften`, `differenz_anti_durchschnitt`, `erstattung_saettigung`
+-- Modultabelle: §§ 108d bis 108g EStG (Allaussagen) | `sonderpraemie_teilung`, `lehrlingspraemie_anspruch_unabhaengig`, `differenz_anti_durchschnitt`, `erstattung_mono_praemie`
 
 namespace AustrianLawLean.EStG.PraemienZukunftsvorsorge
 
@@ -125,8 +134,8 @@ theorem differenz_anti_durchschnitt (s a d d' : Nat) (h : d ≤ d') : differenz 
   unfold differenz
   omega
 
-/-- Der Investitionszuwachs besteht genau für die Kalenderjahre 2002, 2003 und 2004; für jedes andere Jahr nennt Abs 3 keinen (`none`). Ausgewiesen als
-    Entfaltung der Fallunterscheidung in `investitionszuwachs`, hier mit der Allaussage über alle Jahre. -/
+/-- Ausgewiesen (Entfaltung der Fallunterscheidung in `investitionszuwachs`, hier mit der Allaussage über alle Jahre): Der Investitionszuwachs ist genau für die Kalenderjahre
+    2002, 2003 und 2004 definiert; für jedes andere Jahr nennt Abs 3 keinen (`none`). In den drei Jahren ist er auch bei Differenz 0 ein Wert (`some 0`). -/
 theorem investitionszuwachs_gdw_jahr (jahr s a d : Nat) :
     investitionszuwachs jahr s a d ≠ none ↔ 2002 ≤ jahr ∧ jahr ≤ 2004 := by
   unfold investitionszuwachs
@@ -174,12 +183,14 @@ theorem ahkMehrjaehrig_append (xs ys : List Nat) :
 
 /-! ## § 108f: Lehrlingsausbildungsprämie -/
 
-/-- Die Prämienhöhe liegt im Modell für jede Verordnung und jeden Mangelberuf zwischen 1 000 und 2 000 Euro (Abs 2 Satz 4: Erhöhung auf bis zu 2 000 Euro). Lesart: eine Verordnung über 2 000 Euro wird auf 2 000 Euro gekappt und eine unter 1 000 Euro nicht berücksichtigt; der Wortlaut sagt dazu nichts. -/
+/-- Ausgewiesen (Entfaltung der Kappung `max 100000 (min v 200000)` in `praemienhoeheCent`; liest nur die Klammerung der Definition ab): Die Prämienhöhe liegt im Modell
+    für jede Verordnung und jeden Mangelberuf zwischen 1 000 und 2 000 Euro. **Lesart:** Abs 2 Satz 4 ermächtigt nur zur Erhöhung „auf bis zu 2 000 Euro“; das Modell kappt eine Verordnung über
+    2 000 Euro auf 2 000 Euro und berücksichtigt eine unter 1 000 Euro nicht. Was eine solche Verordnung bewirkt, sagt der Wortlaut nicht. Den Inhalt innerhalb des Rahmens trägt `praemienhoehe_verordnung`. -/
 theorem praemienhoehe_zwischen (m : Bool) (v : Option Nat) :
     100000 ≤ praemienhoeheCent m v ∧ praemienhoeheCent m v ≤ 200000 := by
   cases m <;> cases v <;> simp only [praemienhoeheCent] <;> omega
 
-/-- Ohne Mangelberuf ist die Verordnung unerheblich: der Betrag ist 1 000 Euro. -/
+/-- Ausgewiesen (Entfaltung von `praemienhoeheCent`): Ohne Mangelberuf ist die Verordnung unerheblich, der Betrag ist 1 000 Euro. -/
 theorem praemienhoehe_ohne_mangelberuf (v : Option Nat) : praemienhoeheCent false v = 100000 := by
   cases v <;> rfl
 
@@ -189,7 +200,8 @@ theorem praemienhoehe_mono (v w : Nat) (h : v ≤ w) :
   simp only [praemienhoeheCent]
   omega
 
-/-- Liegt die verordnete Höhe zwischen 1 000 und 2 000 Euro, gilt sie unverändert; darunter gilt 1 000 Euro und darüber 2 000 Euro. -/
+/-- Ausgewiesen (Entfaltung der Kappung in `praemienhoeheCent`): Liegt die verordnete Höhe zwischen 1 000 und 2 000 Euro, gilt sie unverändert (so ermächtigt es Abs 2 Satz 4);
+    darunter gilt 1 000 Euro und darüber 2 000 Euro (die beiden letzten Fälle sind die Lesart der Kappung, siehe `praemienhoehe_zwischen`). -/
 theorem praemienhoehe_verordnung (v : Nat) :
     (100000 ≤ v → v ≤ 200000 → praemienhoeheCent true (some v) = v) ∧
     (v ≤ 100000 → praemienhoeheCent true (some v) = 100000) ∧
@@ -197,7 +209,7 @@ theorem praemienhoehe_verordnung (v : Nat) :
   simp only [praemienhoeheCent]
   omega
 
-/-- Ein zugesprochener Betrag hat die Höhe nach `praemienhoeheCent`, liegt zwischen 1 000 und 2 000 Euro, und es sind erfüllt: kein Lehrlingsfreibetrag, Beginn des
+/-- Ausgewiesen (die Verzweigungskette von `lehrlingspraemie` als Konjunktion): Ein zugesprochener Betrag hat die Höhe nach `praemienhoeheCent`, liegt zwischen 1 000 und 2 000 Euro, und es sind erfüllt: kein Lehrlingsfreibetrag, Beginn des
     Lehrverhältnisses vor dem 28. Juni 2008, Veranlagungsjahr nicht nach 2012, Aufwendungen abziehbar, Lehrverhältnis aufrecht, definitiv, nicht schon in
     Anspruch genommen. -/
 theorem lehrlingspraemie_betrag_eigenschaften (j : Jahr) (m : Bool) (v : Option Nat) (c : Nat)
@@ -274,10 +286,11 @@ theorem geltendmachung_leer (ende r : Datum) (h : Datum.le r ende = true) (e : D
     rw [h1] at h2
     cases h2
 
-/-- Beispiel zu `geltendmachung_fenster`: Wirtschaftsjahr bis 31. 12. 2010, Rechtskraft 1. 6. 2012: Einreichung am 1. 1. 2011 zulässig; Rechtskraft schon am
-    31. 12. 2010: keine Einreichung zulässig. -/
+/-- Beispiel zu `geltendmachung_fenster`: Wirtschaftsjahr bis 31. 12. 2010, Rechtskraft 1. 6. 2012: Einreichung am 1. 1. 2011 und am Tag der Rechtskraft selbst zulässig
+    (Abs 4 Satz 1: „bis zum Eintritt der Rechtskraft“); Rechtskraft schon am 31. 12. 2010: keine Einreichung zulässig. -/
 example :
     geltendmachungZulaessig ⟨2010, 12, 31⟩ ⟨2011, 1, 1⟩ ⟨2012, 6, 1⟩ = true ∧
+    geltendmachungZulaessig ⟨2010, 12, 31⟩ ⟨2012, 6, 1⟩ ⟨2012, 6, 1⟩ = true ∧
     geltendmachungZulaessig ⟨2010, 12, 31⟩ ⟨2011, 1, 1⟩ ⟨2010, 12, 31⟩ = false ∧
     geltendmachungZulaessig ⟨2010, 12, 31⟩ ⟨2010, 12, 31⟩ ⟨2010, 12, 31⟩ = false := by decide
 
@@ -289,7 +302,8 @@ theorem erstattung_gdw_voraussetzungen (z : Zukunftsvorsorge) (p hb s : Nat) :
   unfold erstattungCent
   by_cases h : erstattungVoraussetzungen z = true <;> simp [h]
 
-/-- Einmalprämien (Übertragung und Überweisung) und jede andere Beitragsart als der laufende Beitrag bekommen nie eine Erstattung. -/
+/-- Ausgewiesen (Entfaltung von `erstattungVoraussetzungen`; wiederholt zum Teil `uebertragung_keine_erstattung` aus dem Ausgangsmodul): Einmalprämien nach § 108i Abs 1 Z 2 und 3
+    (Übertragung und Überweisung, ausgenommen nach § 108g Abs 1 Schlussteil Satz 3) und jede andere Beitragsart als der laufende Beitrag bekommen im Modell nie eine Erstattung. -/
 theorem erstattung_nur_laufend (z : Zukunftsvorsorge) (h : z.beitragsart ≠ .laufend) (p hb s : Nat) :
     erstattungCent z p hb s = none := by
   have : erstattungVoraussetzungen z = false := by
@@ -297,7 +311,7 @@ theorem erstattung_nur_laufend (z : Zukunftsvorsorge) (h : z.beitragsart ≠ .la
     simp [h]
   simp [erstattungCent, this]
 
-/-- Wer eine gesetzliche Alterspension bezieht, bekommt nie eine Erstattung. -/
+/-- Ausgewiesen (Entfaltung von `erstattungVoraussetzungen`, § 108g Abs 1 Z 1): Wer eine gesetzliche Alterspension bezieht, bekommt im Modell nie eine Erstattung (eine private Rente zählt nicht). -/
 theorem erstattung_nicht_bei_alterspension (z : Zukunftsvorsorge) (h : z.beziehtAlterspension = true) (p hb s : Nat) :
     erstattungCent z p hb s = none := by
   have : erstattungVoraussetzungen z = false := by
@@ -345,7 +359,8 @@ theorem erstattung_mono_praemie (z : Zukunftsvorsorge) (p q hb s e f : Nat) (hpq
     exact Nat.div_le_div_right (Nat.mul_le_mul_right _ (by omega : min p (hoechstleistungCent hb) ≤ min q (hoechstleistungCent hb)))
   · simp [erstattungCent, hv] at he
 
-/-- Ab der Höchstleistung ändert eine höhere Prämie die Erstattung nicht mehr (Sättigung durch Abs 2). -/
+/-- Ausgewiesen (Entfaltung der Deckelung `min p (hoechstleistungCent hb)` in `erstattungCent`, `Nat.min_eq_right`): Ab der Höchstleistung ändert eine höhere Prämie die Erstattung nicht mehr.
+    Lesart von Abs 2: das Modell deckelt die Prämie (die Bemessungsgrundlage) bei der Höchstleistung und wendet erst dann den Satz an; Abs 2 spricht von „Leistungen“, Abs 1 Schlussteil von der „Prämie“. -/
 theorem erstattung_saettigung (z : Zukunftsvorsorge) (p q hb s : Nat) (hp : hoechstleistungCent hb ≤ p) (hpq : p ≤ q) :
     erstattungCent z p hb s = erstattungCent z q hb s := by
   unfold erstattungCent
@@ -359,10 +374,12 @@ theorem hoechstleistung_mono (a b : Nat) (h : a ≤ b) : hoechstleistungCent a �
   exact Nat.div_le_div_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h))
 
 /-- Beispiel (angenommene Höchstbeitragsgrundlage von 6 000 Euro je Monat und Prozentsatz nach § 108 von 0, keine Kundmachungswerte): Höchstleistung 3 304,80 Euro,
-    Erstattung bei Prämie 1 000,00 Euro 27,50 Euro, bei Prämie 3 304,80 Euro und bei Prämie 10 000,00 Euro je 90,88 Euro (Sättigung). -/
+    Erstattung bei Prämie 1 000,00 Euro 27,50 Euro, bei Prämie 3 304,80 Euro und bei Prämie 10 000,00 Euro je 90,88 Euro (Sättigung); bei einem angenommenen Prozentsatz
+    nach § 108 von 0,25 % (25 Basispunkte) gilt der Satz 3,00 % (Abs 1 Schlussteil Satz 2: 2,75 % zuzüglich) und die Erstattung bei Prämie 1 000,00 Euro ist 30,00 Euro. -/
 example :
     hoechstleistungCent 600000 = 330480 ∧
     erstattungCent beispielZukunftsvorsorge 100000 600000 0 = some 2750 ∧
+    erstattungCent beispielZukunftsvorsorge 100000 600000 25 = some 3000 ∧
     erstattungCent beispielZukunftsvorsorge 330480 600000 0 = some 9088 ∧
     erstattungCent beispielZukunftsvorsorge 1000000 600000 0 = some 9088 := by decide
 

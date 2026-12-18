@@ -79,7 +79,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/FSVG/Beitrag.lean"
+        "AustrianLawLean/FSVG/Beitrag.lean",
+        "AustrianLawLean/FSVG/BeitragAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40280819"
@@ -109,7 +110,8 @@
       "hash_stand": "2026-12-16",
       "notiz": "Schlussbestimmung: § 8 letzter Satz ab 1. Jänner 2027",
       "dateien": [
-        "AustrianLawLean/FSVG/Beitrag.lean"
+        "AustrianLawLean/FSVG/Beitrag.lean",
+        "AustrianLawLean/FSVG/BeitragAllaussagen.lean"
       ]
     }
   ],

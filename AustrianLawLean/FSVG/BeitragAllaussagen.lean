@@ -3,8 +3,9 @@ import AustrianLawLean.FSVG.Beitrag
 /-!
 # Beitrag in der Pensionsversicherung nach dem FSVG (§ 8): die Sätze für alle Beitragsgrundlagen
 
-Fassung: wie `AustrianLawLean.FSVG.Beitrag` (RIS, geltende Fassung am 13. Dezember 2026; § 8 bis 31. Dezember 2026 `NOR40060190`,
-§ 8 ab 1. Jänner 2027 `NOR40280819`; § 27 Abs 6 GSVG nach `GSVG.Beitrag`). Dieses Modul ändert keine Definition von `Beitrag`;
+Fassung: wie `AustrianLawLean.FSVG.Beitrag` (RIS, geltende Fassung am 13. Dezember 2026), Freiberuflichen-Sozialversicherungsgesetz, Gesetzesnummer `10008423`:
+§ 8 (`NOR40060190`) bis 31. Dezember 2026 (die Fassung ab 1. Jänner 2027 ist `NOR40280819`), § 38 (`NOR40280820`); § 27 Abs 6 GSVG nach `GSVG.Beitrag`.
+Dieses Modul ändert keine Definition von `Beitrag`;
 es beweist für jede Beitragsgrundlage, was dort laut Befund nur am Beispiel (`dreiteilung_zwei_cent`) oder als schwache Ungleichung
 (`abs6_2027_mindestens_gsvg`) steht. Kein neues Zitat des Gesetzestextes, keine Rechtsprechung; Wortlaut und Rechtsprechung stehen im Kopf von `Beitrag`.
 
@@ -13,21 +14,31 @@ Normtext regelt die Rundung nicht).
 
 ## Befunde
 
-* **Dreiteilung ab 2027: höchstens zwei Cent Verlust, und die Grenze wird erreicht** (`dreiteilung_nie_mehr`, `dreiteilung_hoechstens_zwei_cent`,
-  `dreiteilung_zwei_cent_erreicht`): In den Fällen des § 27 Abs 6 GSVG (Eingabe `abs6`, ohne Pflegefall) ergeben die drei auf Cent
-  abgerundeten Teile (Versicherte, Pensionsversicherung, Bund) für jede Beitragsgrundlage nie mehr als der abgerundete Gesamtbeitrag
-  von 22,8 % und höchstens zwei Cent weniger. Das schließt die Lücke, die `Beitrag` offen lässt (dort steht nur das Beispiel `dreiteilung_zwei_cent`).
+* **Dreiteilung ab 2027: die drei abgerundeten Teile liegen höchstens zwei Cent unter dem abgerundeten Gesamtbeitrag, und die Grenze wird erreicht**
+  (`dreiteilung_nie_mehr`, `dreiteilung_hoechstens_zwei_cent`, `dreiteilung_zwei_cent_erreicht`): In den Fällen des § 27 Abs 6 GSVG (Eingabe `abs6`,
+  ohne Pflegefall) ergeben die drei auf Cent abgerundeten Teile (Versicherte, Pensionsversicherung, Bund) für jede Beitragsgrundlage nie mehr als der
+  abgerundete Gesamtbeitrag von 22,8 % und höchstens zwei Cent weniger (die Abweichung entsteht beim Abrunden, sie trifft keinen der Beteiligten allein).
+  Das schließt die Lücke, die `Beitrag` offen lässt (dort steht nur das Beispiel `dreiteilung_zwei_cent`).
   Bei der Zweiteilung ist es höchstens ein Cent (`teile_hoechstens_ein_cent_weniger` in `Beitrag`).
 * **Der Anteil der Person samt Pensionsversicherung bleibt bei 20 %** (`abs6_person_und_pv`): Versicherte und Pensionsversicherung zusammen
-  ergeben nie mehr als der abgerundete Beitrag von 20 % und höchstens einen Cent weniger; der Bund zahlt im Modell in den Fällen des § 27 Abs 6 GSVG dasselbe wie sonst (`abs6_bund_unveraendert`, **Lesart**: der Wortlaut ordnet die Maßgabe nur für den Anteil der Person an, ausdrücklich gesagt ist es für den Bund nicht; ausgewiesen, Entfaltung von `teile2027`).
+  ergeben nie mehr als der abgerundete Beitrag von 20 % und höchstens einen Cent weniger.
 * **Abstand zum GSVG ab 2027, auf einen Cent eingeschlossen** (`abs6_abstand_person`, `abs6_abstand_pv`): In den Fällen des § 27 Abs 6 GSVG zahlt die Person nach dem FSVG
   (11,01 %) gegenüber dem GSVG (10,18 %) für jede Beitragsgrundlage `bgl` mindestens `bgl · 83 / 10000` und höchstens einen Cent mehr
   als diese abgerundeten 0,83 Prozentpunkte (die Differenz zweier abgerundeter Beträge). Beide Enden werden erreicht
   (`abs6_abstand_person_erreicht`, `abs6_abstand_pv_erreicht`). Die Pensionsversicherung zahlt nach dem FSVG (8,99 %) gegenüber dem GSVG (8,32 %) entsprechend `bgl · 67 / 10000` bis ein Cent mehr (8,99 − 8,32 = 0,67).
   Beide Abstände zusammen sind 1,5 Prozentpunkte (0,83 + 0,67), so viel wie der Unterschied der Anteile von 20 % und 18,5 %; das ist eine Rechnung der Prozentsätze, kein Satz des Moduls.
-* **Ohne die Fälle des § 27 Abs 6 GSVG bleibt es bei der Fassung bis 2026** (`ohne_abs6_wie_2026`, ausgewiesen als Entfaltung von `teile2027`): Für jede Beitragsgrundlage, mit oder ohne Pflegefall (Eingabe `abs6`).
-* **Pflegefall: § 27 Abs 6 GSVG ist im Modell unerheblich** (`pflege_abs6_unerheblich`, ausgewiesen: Der Pflegefall geht in `teile2027` vor; **Lesart**, der Wortlaut sagt zum Zusammentreffen nichts): Trägt der Bund nach § 33 Abs 9 GSVG den ganzen Beitrag, ist es für jede Beitragsgrundlage gleich, ob die Fälle des § 27 Abs 6 GSVG vorliegen.
 * **Jeder Teil ist monoton in der Beitragsgrundlage** (`teile2027_mono`): Eine höhere Beitragsgrundlage macht keinen der drei Teile kleiner (alle Fälle).
+* **Lesarten, die `teile2027` fest verdrahtet** (Befund 1 bis 3 gelten nur unter ihnen): der Anteil des Bundes (2,8 %) bleibt in den Fällen des § 27 Abs 6 GSVG
+  unverändert (der Wortlaut ordnet die Maßgabe nur für den auf die Person entfallenden Teil an, zum Bund sagt er nichts), und der Pflegefall nach § 33 Abs 9 GSVG geht vor
+  (der Wortlaut sagt zum Zusammentreffen mit § 27 Abs 6 GSVG nichts). Die Sätze dazu entfalten nur `teile2027` und stehen unten bei den ausgewiesenen Entfaltungen.
+
+## Ausgewiesene Entfaltungen (keine Befunde)
+
+Diese Sätze entfalten `teile2027` und zeigen die Lesarten an einem Beispiel; sie sind keine Schlüsselsätze:
+
+* `abs6_bund_unveraendert` (Lesart: Bund unverändert): der Bund zahlt in den Fällen des § 27 Abs 6 GSVG dasselbe wie sonst.
+* `ohne_abs6_wie_2026`: ohne die Fälle des § 27 Abs 6 GSVG bleibt es bei der Fassung bis 2026, mit oder ohne Pflegefall.
+* `pflege_abs6_unerheblich` (Lesart: Pflegefall vor Abs 6): trägt der Bund nach § 33 Abs 9 GSVG den ganzen Beitrag, ist es gleich, ob die Fälle des § 27 Abs 6 GSVG vorliegen.
 
 ## Nicht modelliert
 

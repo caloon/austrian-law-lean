@@ -68,3 +68,11 @@ Klasse 1: 0. Klasse 2: 0. Klasse 3: 5. Klasse 4: 7.
 | K4-2 Name im Docstring | „Für jede Prämie“ |
 | K4-3 | Lesart Abrunden genannt |
 | K4-4 bis 7 | Frage 1 beweist jetzt beide Richtungen; übrige Punkte bleiben als Hinweise (Satznamen im Befund unvollständig, Gegenrichtung von `lehrlingspraemie_anspruch_unabhaengig` folgt durch Vertauschen, Lesart Deckelung vor Satz in Abs 2 steht im Ausgangsmodul) |
+
+## Review und Fix (PR #1172, 18. 12. 2026)
+
+Review: `reviews/2026-12-18-pr1172-review.md` (nach Fixes mergen; Klasse 1 und 2: 0). Behoben im Review-Commit: Die Kappung der Verordnung (§ 108f Abs 2 Satz 4) steht auf der Seite, im Modul-Befund und in der Frage als Lesart, und die Frage beginnt mit „Im Modell nein, der Wortlaut sagt es nicht“;
+`praemienhoehe_zwischen` ist ausgewiesen, der Fragesatz trägt jetzt `praemienhoehe_verordnung` und `praemienhoehe_ohne_mangelberuf` (gehaltvoller als die bloße Klammerablesung). Zwölf Entfaltungssätze stehen als „ausgewiesen“ in einem eigenen Abschnitt, nicht mehr in Befundliste und Modultabelle
+(neu in der Tabelle: `sonderpraemie_teilung`, `lehrlingspraemie_anspruch_unabhaengig`, `differenz_anti_durchschnitt`, `erstattung_mono_praemie`). Dazu: Titel, Lean-Namen und Annahme in `site/befunde.md`, „gesetzliche Alterspension“ in der Frage, Einmalprämien nach § 108i Abs 1 Z 2 und 3,
+„definiert“ statt „besteht“ beim Investitionszuwachs, Lesart der Deckelung in § 108g Abs 2, zwei neue Beispielwerte (Tag der Rechtskraft, Prozentsatz nach § 108 von 25 Basispunkten) gegen Mutanten.
+Mutation: 414 Mutanten in `PraemienZukunftsvorsorge.lean`, 7 Überlebende alle außerhalb des Gegenstands (§§ 108h, 108i); Einzelheiten im Review.

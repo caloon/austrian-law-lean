@@ -61,3 +61,10 @@ Klasse 1: 0. Klasse 2: 0. Klasse 3: 2. Klasse 4: 3.
 | 3 (Klasse 4, „genau bestimmt“) | Befundtitel jetzt „auf einen Cent eingeschlossen“; neuer Satz `abs6_abstand_pv_erreicht` (beide Enden auch für die Pensionsversicherung). |
 | 4 (Klasse 4, Fragen) | Antworten nennen, dass das Beispiel einen Einzelwert zeigt und der Satz den Allgemeinfall; `frage_bund` benennt die Lesart. Die Frage bleibt bei zwei Sachverhalten, die beide ausgewiesen sind. |
 | 5 (Klasse 4, Wortlaut) | „wächst“ durch „ist monoton“ ersetzt; die veralteten Stellen „nicht bewiesen“ im Befund von `FSVG/Beitrag.lean` verweisen jetzt auf die neuen Sätze (nur Prosa). |
+
+## Review und Fix (PR #1172, 18. 12. 2026)
+
+Review: `reviews/2026-12-18-pr1172-review.md`. Behoben im Review-Commit: Titel und Text der Seite „Befunde“ sagen nur noch, was bewiesen ist (die drei abgerundeten Teile liegen höchstens zwei Cent unter dem Gesamtbeitrag; der Mehrbetrag der Person liegt auf einen Cent eingeschlossen bei 0,83 Prozentpunkten),
+„Verlust“ und „gekürzt“ sind ersetzt. Die Entfaltungssätze `abs6_bund_unveraendert`, `ohne_abs6_wie_2026` und `pflege_abs6_unerheblich` stehen in einem eigenen Abschnitt „Ausgewiesene Entfaltungen“, die Lesarten (Bund unverändert, Pflegefall vor Abs 6) bleiben Befund.
+`frage_bund` trägt die Allsätze `abs6_bund_unveraendert` und `pflege_abs6_unerheblich`. `stand/FSVG-10008423.json`: `BeitragAllaussagen.lean` in `dateien` von § 8 und § 38 (über `tools/integrieren.py --eintraege`, Zeile `Fassung:` angepasst).
+Mutation: 76 Mutanten in `FSVG/Beitrag.lean`, 1 Überlebender (`bglPv`, nicht Gegenstand dieses PR); mit `sorry` im Ausgangsmodul binden alle neuen Sätze.
