@@ -300,3 +300,7 @@ Review: `reviews/2026-12-18-pr1169-review.md` (Urteil: nach Fixes mergen; 1 muss
 Schwelle 30 statt 36) und bleibt einer: Vertauschen der Argumente von `Wertung.und` in `zugang` (gleichwertig, Kleene-`und` ist vertauschbar). `AnerkennungAllaussagen`: 12 Mutanten, 0 überlebt. `WiederholungAllaussagen` hat keine eigene Definition.
 Gegen die Sätze der beiden Module mutiert (`--saetze-in`) wurden `anerkennung`, `gesamt`, `teilergebnis`, `vorKommission`, `fruehesteWiederholung`, `weitererAntritt` in `Pruefung`: 47 Mutanten, 1 überlebte (`teilergebnis`, `ausstehend` gegen `wiederholbar`);
 gefangen durch ein neues Beispiel zu `teilergebnis` in `AnerkennungAllaussagen`.
+
+## Gate (18. 12. 2026)
+
+Volles Gate auf c6b5fe03 (mit origin/main): build=0 src=0 ax=0 ris=0 richtlinien=0 verweise=0 hoeflich=0 snap=0 links=0 kern=0 size=0 dot=0 neg=0 golden=0 karte=0 stellen=0 hinweise=0 zitate=0 werkzeuge=0, FERTIG.
