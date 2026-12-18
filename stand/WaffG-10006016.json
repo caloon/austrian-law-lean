@@ -215,7 +215,8 @@
       "dateien": [
         "AustrianLawLean/WaffG/Anzahl.lean",
         "AustrianLawLean/Faelle/Jungjaeger.lean",
-        "AustrianLawLean/Fragen/Waffen.lean"
+        "AustrianLawLean/Fragen/Waffen.lean",
+        "AustrianLawLean/WaffG/AnzahlStufen.lean"
       ],
       "notiz": "Abs 1 bis 3"
     },
